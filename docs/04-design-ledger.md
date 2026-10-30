@@ -49,3 +49,30 @@ same shape.
 | hopfSpec machinery | MIGRATE to Mathlib `AlgebraicGeometry/Group/Affine.lean` (`hopfSpec`, Full/Faithful proved) — TODO item; repo Yoneda chain retires |
 | File map | conventions §4 node-driven placement table; 1000-line cap |
 | Universe style | `Type*`; named universes only at scheme/bundled-category pins |
+
+## Unitary Shimura correspondences (proposed blueprint, 2026-10-30)
+
+These rows record the proposed ABPTV statements before any new Lean
+definitions are introduced. They do not amend the settled algebraic-group
+definitions above. The present contribution consists of mathematical
+blueprint nodes; all ABPTV Lean witnesses and alignment reviews remain pending.
+
+| Surface | Proposed mathematical definition and comparison |
+|---|---|
+| Central double cover | An exact sequence of Lie groups with central kernel of order two; take the covering map and its properties as specified objects, rather than define a cover by its Lie algebra |
+| Shared algebraic extension | The proposed underlying algebraic structure is `RealCoveringGroup.AlgebraicDoubleCover` from `jiajunma/realcoveringgroup` at `be76493e5a4a835dd723eece3037feb048febff8`; compatibility with the prescribed Lean version must be checked before adding a dependency. Topological and smooth covering properties are additional requirements |
+| Genuine representation | The nonidentity element of the covering kernel acts as minus the identity; retain the underlying representation and this additional condition |
+| Principal series | Normalized smooth parabolic induction, followed by its Harish-Chandra module; Mathlib's algebraic induction is a different construction and requires a comparison theorem before use |
+| Distinguished irreducible representation | The unique irreducible composition factor containing the specified pseudospherical compact type, not a quotient chosen without a uniqueness theorem |
+| Unitarizability | Existence of a positive definite invariant Hermitian form on the Harish-Chandra module, together with the standard globalization comparison when a Hilbert-space assertion is made |
+| Multiplicity space | The literal ABPTV convention `Hom_M(V_mu, V_mu0)`; any opposite Hom convention requires an explicit duality theorem |
+| Petite compact type | ABPTV Definition 4.9: every eigenvalue of `d mu(i Z_alpha)` has absolute value at most two; the bounds for fine and pseudospherical types are one and one half |
+| Weyl operator | A specified ordered product of rank-one rational endomorphisms along a chosen reduced expression; independence of expressions is a separate theorem |
+| Form comparison | Positive semidefiniteness on a principal-series multiplicity space; positive definiteness only on the quotient by the radical |
+| Parameter comparison | Pullback by `d Psi`, with doubled coroots at metaplectic roots; explicitly retain Weyl equivariance and the map's direction |
+| Theta correspondence | The oscillator-representation construction, its character twist and nonvanishing assertions; do not replace the definition by equality of infinitesimal characters |
+
+Mathematical home: `RepresentationTheory.RealCoveringGroups`. Permanent
+node namespace: `unitary_shimura`. Algebraic prerequisites refer to the
+existing `covers`, `tori`, and `root_data` nodes. The main targets are
+ABPTV Theorems 1.4 and 1.5. Conjectures 1.3 and 7.1 remain conjectural.

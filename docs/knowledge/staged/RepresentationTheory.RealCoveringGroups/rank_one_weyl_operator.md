@@ -1,0 +1,73 @@
+---
+id: unitary_shimura.rank_one_weyl_operator
+title: "Rank-one Weyl operators and their ordered products"
+kind: definition
+status: staged
+primary_topic: RepresentationTheory.RealCoveringGroups
+topics:
+  - RepresentationTheory.RealCoveringGroups
+uses:
+  - unitary_shimura.notation
+source:
+  spans:
+    - artifact: abptv-unitary-shimura-2007
+      locator: "Equations (13.1)-(13.5), pp. 736-737"
+generality:
+  reviewed: true
+  prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
+  verdict: "The statement retains the specified assumptions; no Lean proof or independent statement review is asserted."
+tags:
+  - unitary-shimura
+  - abptv
+---
+
+# Rank-one Weyl operators and their ordered products
+
+Let \(W\) be a finite Weyl group with chosen simple reflections and let
+\(\sigma:W\to\operatorname{U}(E)\) be a unitary representation on a
+finite-dimensional complex Hermitian space \(E\). For a simple reflection
+\(s_\alpha\), write \(S=\sigma(s_\alpha)\). For \(z\in\mathbb C\setminus\{-1\}\), define
+\[
+R(S,z)=\frac{I+zS}{1+z}.
+\]
+Since \(S^2=I\), the maps \(P_+=(I+S)/2\) and \(P_-=(I-S)/2\)
+are orthogonal projections onto the \(+1\) and \(-1\) eigenspaces, and
+\[
+R(S,z)=P_++\frac{1-z}{1+z}P_-.
+\]
+Indeed \(S^*=S^{-1}=S\), the projection identities follow by expansion,
+and the displayed formula follows after multiplying by \(1+z\).
+
+For \(x\in\mathbb R\) with \(x\ne-1\), \(R(S,x)\) is self-adjoint.
+If the \(-1\) eigenspace is nonzero, then
+\[
+R(S,x)\text{ is positive semidefinite}\quad\Longleftrightarrow\quad -1<x\leq1.
+\]
+If that eigenspace is zero, \(R(S,x)=I\) for every allowed \(x\).
+These assertions follow by writing a vector as its orthogonal \(+1\)
+and \(-1\) components and observing that \((1-x)/(1+x)\geq0\)
+holds precisely on the stated interval.
+
+Fix a reduced expression \(w=s_{\alpha_r}\cdots s_{\alpha_1}\), and put
+\(w_i=s_{\alpha_i}\cdots s_{\alpha_1}\), with \(w_0=1\) in this paragraph
+only. For positive constants \(\tau_\alpha\), define
+\[
+A_{\sigma,\tau}(\underline w,\nu)=
+R\bigl(\sigma(s_{\alpha_r}),\tau_{\alpha_r}\langle w_{r-1}\nu,\alpha_r^\vee\rangle\bigr)
+\cdots
+R\bigl(\sigma(s_{\alpha_1}),\tau_{\alpha_1}\langle\nu,\alpha_1^\vee\rangle\bigr).
+\]
+Here \(\underline w\) denotes the specified expression. The expression is
+defined only when every denominator is nonzero. The empty product is \(I\).
+For the linear group put \(\tau_\alpha=1\); for the nonlinear comparison
+put \(\tau_\alpha=2\) at metaplectic roots and \(1\) at the remaining roots.
+Independence of the reduced expression is not included in this definition.
+
+The projections above commute because they belong to a single involution.
+No assertion that products belonging to different simple reflections are
+positive semidefinite is made. Positivity of the long operator is supplied
+by its interpretation as an invariant Hermitian form.
+
+**Source.** ABPTV, equations (13.1)--(13.5), pp. 736--737. The paper explicitly
+omits the proof of independence of reduced expressions; choosing an expression
+as part of the datum suffices for the comparison below.

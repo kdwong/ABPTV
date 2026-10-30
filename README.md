@@ -1,3 +1,20 @@
+# ABPTV: unitary Shimura correspondences
+
+This private mathematical project develops a formalization blueprint for
+Adams--Barbasch--Paul--Trapa--Vogan, *Unitary Shimura correspondences for
+split real groups* (JAMS 20, 2007).
+
+Begin with the [blueprint and principal statements](ABPTV.md).
+The mathematical entries are drafts; no completed Lean proof of the
+principal theorems is claimed.
+
+The project retains the history and definitions of
+[Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).
+The inherited Lean project is under [lean](lean), with its prescribed
+version recorded in [lean-toolchain](lean/lean-toolchain).
+
+---
+
 # A Knowledge Base for the Langlands Program
 
 ## Goal

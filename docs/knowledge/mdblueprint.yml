@@ -1,6 +1,6 @@
 site:
-  title: Reductive Linear Algebraic Groups Knowledge DAG
-  short_title: Reductive Groups
+  title: Langlands and Unitary Shimura Correspondences
+  short_title: ABPTV Blueprint
 math:
   macros:
     "\\xrightarrow": "\\overset{#1}{\\longrightarrow}"
@@ -15,7 +15,7 @@ lean:
       title: LanglandsLean
       local_path: ../../lean
       web_url: https://github.com/Langlandsproject/Langlands
-      revision: main
+      revision: 64203c5ffe43d9cb599d3b13b68237fbae150c77
       source_url_template: "{web_url}/blob/{revision}/lean/{path}#L{line}"
 graph:
   max_visible_nodes: 120
@@ -24,6 +24,11 @@ graph:
 sources:
   require_source_spans: false
   library:
+  - id: abptv-unitary-shimura-2007
+    title: "Unitary Shimura correspondences for split real groups, J. Amer. Math. Soc. 20 (2007), 701-751"
+    short: ABPTV
+    authors: "J. Adams, D. Barbasch, A. Paul, P. Trapa, and D. A. Vogan, Jr."
+    url: https://doi.org/10.1090/S0894-0347-06-00530-3
   - id: borel-linear-algebraic-groups
     title: Linear Algebraic Groups
     short: Borel LAG
@@ -133,6 +138,8 @@ sources:
     short: Voskresenskii Tori
     authors: V. E. Voskresenskii
 topics:
+- id: RepresentationTheory.RealCoveringGroups
+  title: Real Covering Groups and Unitary Shimura Correspondences
 - id: Foundations
   title: Foundations
 - id: AlgebraicGroups.AffineGroupSchemes

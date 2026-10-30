@@ -29,6 +29,7 @@ DEFAULT_PAGES_SUBDIR = "Langlands"
 EXPECTED_ROOT_TOPICS = {
     "Foundations",
     "AlgebraicGroups",
+    "RepresentationTheory",
 }
 
 

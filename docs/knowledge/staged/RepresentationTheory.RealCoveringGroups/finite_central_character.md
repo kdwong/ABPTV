@@ -1,0 +1,58 @@
+---
+id: unitary_shimura.finite_central_character
+title: "Genuine irreducible representations of a finite central double cover"
+kind: proposition
+status: staged
+primary_topic: RepresentationTheory.RealCoveringGroups
+topics:
+  - RepresentationTheory.RealCoveringGroups
+uses:
+  - unitary_shimura.central_cover_pairing
+source:
+  spans:
+    - artifact: abptv-unitary-shimura-2007
+      locator: "Finite specialization of Proposition 2.2, p. 706"
+generality:
+  reviewed: true
+  prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
+  verdict: "The statement retains the specified assumptions; no Lean proof or independent statement review is asserted."
+tags:
+  - unitary-shimura
+  - abptv
+---
+
+# Genuine irreducible representations of a finite central double cover
+
+Let \(p:\widetilde H\twoheadrightarrow H\) be a central double cover
+of finite groups with \(H\) abelian. Put \(Z=Z(\widetilde H)\).
+For every character \(\chi:Z\to\mathbb C^\times\) with
+\(\chi(\epsilon)=-1\), there is exactly one isomorphism class of
+irreducible complex representations \(\pi_\chi\) on which each
+\(z\in Z\) acts by the scalar \(\chi(z)\). If
+\(d=\dim\pi_\chi\), then
+\[
+d^2=[\widetilde H:Z],\qquad
+\operatorname{Ind}_{Z}^{\widetilde H}(\chi)\simeq\pi_\chi^{\oplus d}.
+\]
+
+*Proof.* The induced representation is nonzero and is completely reducible
+by Maschke's theorem. Each irreducible constituent has central character
+\(\chi\). If \(g\notin Z\), there is an \(h\) with
+\(hgh^{-1}=\epsilon g\), because a nontrivial commutator lies in the
+two-element kernel. The character of a genuine representation is invariant
+under conjugation and changes sign under multiplication by \(\epsilon\).
+It therefore vanishes at \(g\).
+An irreducible representation with central character \(\chi\) and
+dimension \(e\) has character \(e\chi\) on \(Z\) and zero elsewhere.
+For two such irreducible characters with dimensions \(e_1,e_2\), their
+inner product is \(|Z|e_1e_2/|\widetilde H|>0\), since the one-dimensional
+character \(\chi\) of a finite group has absolute value one. Character orthogonality implies
+that the representations are isomorphic. Self-orthogonality gives
+\(d^2=|\widetilde H|/|Z|\). Finally the induced representation has
+dimension \([\widetilde H:Z]=d^2\), so its multiplicity is \(d\).
+\(\square\)
+
+**Scope.** This is the finite-group specialization of [ABPTV, Proposition 2.2],
+p. 706, sufficient for \(\widetilde M\). [ABPTV, Proposition 2.2] also treats covers
+of abelian Lie groups with finite component group. That additional assertion
+requires a separate reduction to a finite projective representation.

@@ -9,16 +9,9 @@ from scripts.publish_md import Paths, verify_artifacts
 
 
 ROOT_TOPICS = [
-    "foundational_inputs",
-    "linear_algebraic_groups",
-    "descent_and_forms",
-    "reductive_structure",
-    "root_data_and_duality",
-    "classical_and_exceptional_groups",
-    "buildings_and_parahorics",
-    "kottwitz_structures",
-    "nilpotent_orbits",
-    "bd_covers",
+    "Foundations",
+    "AlgebraicGroups",
+    "RepresentationTheory",
 ]
 
 

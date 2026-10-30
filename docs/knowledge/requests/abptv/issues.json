@@ -1,0 +1,64 @@
+{
+  "I": {
+    "number": 1,
+    "url": "https://github.com/kdwong/ABPTV/issues/1",
+    "title": "Central double covers and the lattice radical",
+    "depends": []
+  },
+  "II": {
+    "number": 2,
+    "url": "https://github.com/kdwong/ABPTV/issues/2",
+    "title": "Rank-one Weyl operators and the parameter comparison",
+    "depends": []
+  },
+  "III": {
+    "number": 3,
+    "url": "https://github.com/kdwong/ABPTV/issues/3",
+    "title": "Pseudospherical compact types and distinguished factors",
+    "depends": [
+      "I"
+    ]
+  },
+  "IV": {
+    "number": 4,
+    "url": "https://github.com/kdwong/ABPTV/issues/4",
+    "title": "Classical petite Weyl constituents",
+    "depends": [
+      "III"
+    ]
+  },
+  "V": {
+    "number": 5,
+    "url": "https://github.com/kdwong/ABPTV/issues/5",
+    "title": "Invariant forms, analytic intertwining, and petite positivity",
+    "depends": [
+      "II",
+      "III",
+      "IV"
+    ]
+  },
+  "VI": {
+    "number": 6,
+    "url": "https://github.com/kdwong/ABPTV/issues/6",
+    "title": "Real-parameter classical injection",
+    "depends": [
+      "V"
+    ]
+  },
+  "VII": {
+    "number": 7,
+    "url": "https://github.com/kdwong/ABPTV/issues/7",
+    "title": "Complex-parameter reduction and Theorem 1.4",
+    "depends": [
+      "VI"
+    ]
+  },
+  "VIII": {
+    "number": 8,
+    "url": "https://github.com/kdwong/ABPTV/issues/8",
+    "title": "Howe correspondence and Theorem 1.5",
+    "depends": [
+      "VII"
+    ]
+  }
+}
