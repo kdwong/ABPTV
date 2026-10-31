@@ -7,6 +7,22 @@ Press **Ctrl+Shift+O** to navigate its sections.
 
 ## 1. Read the mathematical blueprint
 
+For the rendered mathematical pages, use **Terminal > Run Task >
+ABPTV: View mathematical blueprint** in Visual Studio Code.
+Keep that task running while reading. It opens the
+[ABPTV catalogue](http://127.0.0.1:8765/RepresentationTheory/RealCoveringGroups/index.html)
+in the browser.
+
+The [ABPTV dependency graph](http://127.0.0.1:8765/dep_graph_document.html?topic=RepresentationTheory.RealCoveringGroups)
+opens the 24 ABPTV entries and their mathematical dependencies directly.
+The catalogue also has an **Open the ABPTV dependency graph** link.
+Click a statement to read its mathematical content and prerequisites.
+Use **Zoom in** to enlarge the graph and drag to move it; **Reset view**
+restores the complete graph. All entries are drafts awaiting formal proof.
+
+The catalogue is the formatted mathematical blueprint. The Markdown
+documents below are its editable sources and the project reading guide.
+
 The [complete blueprint](ABPTV.md) contains the principal statements,
 their proof dependencies, conventions, and the proposed divisions of work.
 The principal targets are ABPTV Theorems 1.4 and 1.5.
