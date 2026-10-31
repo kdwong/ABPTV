@@ -1,5 +1,9 @@
 # Verification of the ABPTV blueprint
 
+This record concerns the initial blueprint contribution. The subsequent
+Lean installation and library import check are recorded separately in the
+[local environment record](abptv-lean-environment.md).
+
 The contribution contains 24 proposed mathematical entries under
 `staged/RepresentationTheory.RealCoveringGroups/`. Every entry has status
 `staged`; none asserts mathematical admission, a checked Lean proof, or
@@ -9,7 +13,7 @@ The inherited Langlands revision is
 `64203c5ffe43d9cb599d3b13b68237fbae150c77`. The project specifies Lean and
 mathlib `v4.33.0`; mathlib is fixed at
 `db584cd6d46c92f209a44c0f1c829460d327499d`. The system default Lean
-`4.20.0-rc5` is a different version. The validation described below does not
+`4.20.0-rc5` was the version in use at that stage. The validation described below does not
 compile the inherited Lean library or prove the ABPTV statements.
 
 The checks used the public `mdblueprint` source

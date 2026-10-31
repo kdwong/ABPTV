@@ -160,9 +160,10 @@ cite the publication.
 
 The inherited Lean project fixes `leanprover/lean4:v4.33.0` and mathlib
 revision `db584cd6d46c92f209a44c0f1c829460d327499d` in its manifest.
-The system default Lean version is a different version; the prescribed
-version is selected by entering the `lean` directory. This contribution
-does not change the inherited Lean sources or claim a build of them.
+The [local environment record](docs/knowledge/reviews/abptv-lean-environment.md)
+records the installation of Lean 4.33, the prepared mathlib files, and
+the successful library import check. The inherited Langlands sources
+have not been subjected to a complete project build in this contribution.
 
 The Markdown blueprint follows the original repository's conventions.
 For a local preview, use `tools.knowledge.check`,

@@ -65,16 +65,20 @@ The outline is available locally and in the
 All 24 new mathematical entries are drafts. The ABPTV proofs have not yet
 been formalized in Lean.
 
-The Lean 4 extension is installed in Visual Studio Code. The inherited
-project prescribes Lean **4.33.0**. That toolchain and this checkout's
-mathlib dependencies still require installation before proof checking.
+The Lean 4 extension and Lean **4.33.0** are installed. Lean 4.33.0 is
+the default version and is selected correctly by this project.
+The prescribed dependency sources and precompiled mathlib files are
+prepared. A full `import Mathlib` check succeeded. The
+[local environment record](docs/knowledge/reviews/abptv-lean-environment.md)
+contains the versions and checks.
 Jiajun Ma's covering-group project currently prescribes Lean **4.24.0**;
 compatibility of the shared declarations is the first preparation step.
 
 ## 6. The next session
 
 1. Review Divisions I and II with the collaborator and divide the initial work.
-2. Establish the common Lean and mathlib versions for the shared definitions.
+2. Check Jiajun Ma's existing definitions against the prescribed Lean 4.33
+   and mathlib versions before sharing those declarations.
 3. Prepare the formal statement of the commutator-pairing lemma using the
    existing algebraic double-cover definition.
 4. Prove well-definedness, multiplicativity, alternation, and the assertion
