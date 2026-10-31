@@ -121,9 +121,10 @@ records places where the printed formulas require particular care.
 
 ## Status and relation to the workshop requirements
 
-All new mathematical entries are drafts under
-`docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/`.
-They contain definitions, precise statements, mathematical proofs where
+The mathematical entries are under
+`docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/` when admitted,
+and under `docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/`
+while proposed. They contain definitions, precise statements, mathematical proofs where
 provided, exact source locations, and explicit dependency lists.
 The commutator-pairing lemma now has a checked Lean proof and an independent
 alignment review. Its complete formal statement is
@@ -136,8 +137,11 @@ formula, and the induced-representation decomposition; see its
 [verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
 The character-vanishing lemma, central-character definitions, and constituent
 existence and induction results have their own linked entries. The broader
-Lie-group case is not asserted. Blueprint admission remains separate:
-these entries remain staged because their prerequisite notation is not yet admitted.
+Lie-group case is not asserted. The six checked theorem entries now have
+status `proved`, and their two checked definition entries have status
+`formalized`. Their algebraic hypotheses are independent of the broader
+Lie-group notation entry; see the
+[admission decision](docs/knowledge/reviews/abptv-algebraic-admission-2026-10-31.md).
 
 The workshop requires checked Lean proofs, agreement between the written
 and formal statements, and records of the checked revisions, dependencies,

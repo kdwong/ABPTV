@@ -2,7 +2,7 @@
 id: unitary_shimura.central_character_existence
 title: "Existence of an irreducible representation with a prescribed central character"
 kind: theorem
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -19,6 +19,10 @@ verification:
   statement: accepted
   proof: accepted
   alignment: aligned
+generality:
+  reviewed: true
+  prompt: "Does existence require an abelian quotient, a double cover, or a genuine character?"
+  verdict: "No. The checked theorem applies to every finite group and every complex-valued character of its center, with no further group-theoretic assumptions."
 tags:
   - unitary-shimura
   - abptv

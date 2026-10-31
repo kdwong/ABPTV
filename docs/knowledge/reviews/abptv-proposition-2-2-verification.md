@@ -113,8 +113,10 @@ mdblueprint checkout retains the previous
 indexing adjustment that excludes `.lake` dependencies while indexing all
 project sources.
 
-The entries remain under `staged/` because the common notation entry has
-not yet been admitted. Their checked Lean proofs and accepted statement
-alignment are recorded separately from blueprint admission. The reading guide
-now points to the combined theorem and identifies the lattice radical lemma
-as the next assertion in Division I.
+At this verification checkpoint the entries were still staged. The subsequent
+[admission decision](abptv-algebraic-admission-2026-10-31.md) established that
+their algebraic hypotheses are independent of the broader Lie-group notation
+entry. The completed theorem entries are now `proved`, and their definitions
+are `formalized`, under `nodes/RepresentationTheory.RealCoveringGroups/`.
+Their mathematical bodies and Lean declarations are unchanged. The reading
+guide identifies the lattice radical lemma as the next assertion in Division I.

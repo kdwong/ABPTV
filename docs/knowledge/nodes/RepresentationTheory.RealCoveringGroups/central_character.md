@@ -2,12 +2,11 @@
 id: unitary_shimura.central_character
 title: "Central character of a complex representation"
 kind: definition
-status: staged
+status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
-uses:
-  - unitary_shimura.notation
+uses: []
 lean:
   repository: langlands
   modules:
@@ -18,6 +17,10 @@ verification:
   definition: accepted
   proof: accepted
   alignment: aligned
+generality:
+  reviewed: true
+  prompt: "Is the scalar-action definition stated for arbitrary complex representations?"
+  verdict: "Yes. The group and complex vector space are arbitrary; neither irreducibility nor finite dimension is required. Complex coefficients are the deliberate scope of ABPTV."
 tags:
   - unitary-shimura
   - abptv

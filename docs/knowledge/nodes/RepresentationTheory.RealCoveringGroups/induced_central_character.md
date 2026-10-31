@@ -2,7 +2,7 @@
 id: unitary_shimura.induced_central_character
 title: "Induction from a genuine central character"
 kind: theorem
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -20,6 +20,10 @@ verification:
   statement: accepted
   proof: accepted
   alignment: aligned
+generality:
+  reviewed: true
+  prompt: "Is the induction statement the exact finite-group specialization needed for Proposition 2.2?"
+  verdict: "Yes. For a given genuine irreducible finite-dimensional complex representation, it proves the full induced decomposition with multiplicity equal to its dimension. No analytic induction or Lie-group extension is asserted."
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007

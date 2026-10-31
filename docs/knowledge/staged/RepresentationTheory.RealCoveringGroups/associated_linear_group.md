@@ -9,6 +9,7 @@ topics:
 uses:
 - unitary_shimura.notation
 - unitary_shimura.pseudospherical_types
+- unitary_shimura.lattice_radical
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -136,7 +137,10 @@ nonmetaplectic roots, respectively. The transpose identity follows by evaluation
 \Psi(M^\sharp)=Z_0(M).
 \]
 
-**Proof.** Identify \(M=R^\vee/2R^\vee\). The commutator formula of ABPTV, equation (3.3), gives
+**Proof.** Identify \(M=R^\vee/2R^\vee\). Apply the
+[[node:unitary_shimura.lattice_radical|lattice-radical lemma]] to the
+normalized form on \(R^\vee\), whose dual lattice is \(\Gamma(P)\),
+and the commutator formula of ABPTV, equation (3.3). This gives
 \[
 Z_0(M)=\frac{2\Gamma(P)\cap R^\vee}{2R^\vee}.
 \]

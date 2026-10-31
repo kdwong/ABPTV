@@ -86,7 +86,8 @@ to exclude `.lake` dependency and build directories when indexing this
 repository. Every project source remains in scope. Lean itself checks the
 imported dependencies normally.
 
-The lemma remains under `staged/` because its prerequisite
-`unitary_shimura.notation` has not yet been admitted. Its statement, written
-proof, and alignment are accepted. Blueprint admission status is distinct
-from the completed Lean proof of this lemma.
+At the original verification checkpoint the lemma remained under `staged/`.
+The subsequent [admission decision](abptv-algebraic-admission-2026-10-31.md)
+removed the unnecessary dependency on the broader Lie-group notation entry.
+The lemma is now under `nodes/RepresentationTheory.RealCoveringGroups/`
+with status `proved`; its mathematical statement and Lean proof are unchanged.

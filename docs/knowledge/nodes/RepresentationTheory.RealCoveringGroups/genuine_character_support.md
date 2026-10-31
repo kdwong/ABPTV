@@ -2,7 +2,7 @@
 id: unitary_shimura.genuine_character_support
 title: "The character of a genuine representation vanishes outside the center"
 kind: lemma
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -18,6 +18,10 @@ verification:
   statement: accepted
   proof: accepted
   alignment: aligned
+generality:
+  reviewed: true
+  prompt: "Are group finiteness and irreducibility unnecessary for character vanishing?"
+  verdict: "Yes. The checked theorem requires only an algebraic double cover of an abelian group and a genuine finite-dimensional complex representation."
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007

@@ -2,12 +2,11 @@
 id: unitary_shimura.central_cover_pairing
 title: "The commutator pairing of a double cover of an abelian group"
 kind: lemma
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
-uses:
-  - unitary_shimura.notation
+uses: []
 lean:
   repository: langlands
   modules:

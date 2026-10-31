@@ -1,7 +1,9 @@
 # Real Covering Groups and Unitary Shimura Correspondences
 
-The entries below await blueprint admission. Each entry records its Lean
-declarations and their verification status separately.
+This catalogue includes both proposed and admitted entries. Six algebraic
+theorem entries are proved in Lean, and two definitions are formalized;
+their sources are under `nodes/RepresentationTheory.RealCoveringGroups/`.
+The remaining entries await admission and formalization.
 
 - [[node:unitary_shimura.associated_linear_group|The Associated Split Linear Group]]
 - [[node:unitary_shimura.central_cover_pairing|The commutator pairing of a double cover of an abelian group]]

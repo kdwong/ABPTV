@@ -2,7 +2,7 @@
 id: unitary_shimura.genuine_central_character_uniqueness
 title: "Uniqueness and dimension for a genuine irreducible central character"
 kind: theorem
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -19,6 +19,10 @@ verification:
   statement: accepted
   proof: accepted
   alignment: aligned
+generality:
+  reviewed: true
+  prompt: "Are the finite-group scope and the assumptions on the two representations explicit?"
+  verdict: "Yes. Both given representations are irreducible and finite-dimensional over the complex numbers. Only the first is assumed genuine; the common central character suffices. Existence and the Lie-group extension are separate assertions."
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007

@@ -38,7 +38,7 @@ mathematical site provides the fully rendered formulas and linked concepts.
 
 | Division | Subject | First mathematical statement |
 |---|---|---|
-| I | Central double covers and lattices | [Commutator pairing](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/central_cover_pairing.md) |
+| I | Central double covers and lattices | [Commutator pairing](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/central_cover_pairing.md) |
 | II | Rank-one Weyl operators | [Operators and eigenspaces](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_weyl_operator.md) |
 | III | Pseudospherical types and distinguished factors | [Pseudospherical compact types](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md) |
 | IV | Classical petite Weyl constituents | [Equality of Weyl constituents](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/petite_weyl_constituents.md) |
@@ -90,19 +90,11 @@ The outline is available locally and in the
 [private repository](https://github.com/kdwong/ABPTV).
 The commutator-pairing lemma and the finite central-character theorem,
 together with the latter's intermediate results, have checked Lean proofs.
-The Lie-group extension of Proposition 2.2 remains separate. The mathematical
-entries remain in the staged blueprint because their prerequisite notation
-has not yet been admitted; this does not alter the checked Lean proofs.
-
-The Lean 4 extension and Lean **4.33.0** are installed. Lean 4.33.0 is
-the default version and is selected correctly by this project.
-The prescribed dependency sources and precompiled mathlib files are
-prepared. A full `import Mathlib` check succeeded. The
-[local environment record](docs/knowledge/reviews/abptv-lean-environment.md)
-contains the versions and checks.
-Jiajun Ma's pinned source prescribes Lean **4.24.0**. Its unchanged
-double-cover and genuine-representation modules have been checked with this
-project's Lean **4.33.0**.
+The Lie-group extension of Proposition 2.2 remains separate. The six completed
+theorem entries now have status **proved**, and the two checked definitions
+have status **formalized**. They are under
+`docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/`.
+The remaining proposed assertions are still under `staged/`.
 
 ## 6. The next session
 
@@ -110,7 +102,7 @@ project's Lean **4.33.0**.
 2. Read the commutator-pairing and finite central-character proofs and their
    verification records.
 3. Continue with the lattice radical lemma in Division I.
-4. Review the shared notation entry before admitting these blueprint entries.
+4. Review the shared notation entry as a prerequisite for the later Lie-group assertions.
 
 The general unitary Shimura conjecture remains distinguished from the two
 proved theorems that constitute the principal targets.

@@ -8,6 +8,7 @@ topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.notation
+- unitary_shimura.finite_central_character
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -58,7 +59,7 @@ An irreducible complex representation \(\mu\) of \(\widetilde K\) has **level at
 **Proof.** The first assertion is the covering-group theorem cited in [ABPTV, Lemma 4.5]. For \(m\in\widetilde M\), conjugation sends \(Z_\beta\) to \(Z_\beta\) or \(-Z_\beta\). Since \(\widetilde m_\beta^{-1}=\widetilde m_\beta\) for a nonmetaplectic root, exponentiation proves the second assertion. The operator \(\widetilde\delta(\widetilde m_\beta)\) then has eigenvalues in \(\{\pm1\}\), so excluding \(-1\) is equivalent to its being the identity. For a metaplectic root, genuineness gives
 \(\widetilde\delta(\widetilde m_\alpha)^2=-\operatorname{id}\); its eigenvalues are therefore \(\pm i\), and the pseudospherical condition is automatic.
 
-For the last assertion, irreducible genuine representations of \(\widetilde M\) are determined by their central characters, by [ABPTV, Proposition 2.2]. Conjugation by a representative \(\exp(\pi Z_\alpha/2)\) fixes that character: for a nonmetaplectic root the possible additional factor is \(\widetilde m_\alpha\), on which the character is trivial; for a metaplectic root the centrality of the element being conjugated forces the relevant root character to equal \(1\). This is the calculation of equations (4.12)-(4.16). Thus every simple reflection fixes the central character, and hence the isomorphism class. \(\square\)
+For the last assertion, irreducible genuine representations of \(\widetilde M\) are determined by their central characters, by the [[node:unitary_shimura.finite_central_character|finite central-character theorem]] ([ABPTV, Proposition 2.2]). Conjugation by a representative \(\exp(\pi Z_\alpha/2)\) fixes that character: for a nonmetaplectic root the possible additional factor is \(\widetilde m_\alpha\), on which the character is trivial; for a metaplectic root the centrality of the element being conjugated forces the relevant root character to equal \(1\). This is the calculation of equations (4.12)-(4.16). Thus every simple reflection fixes the central character, and hence the isomorphism class. \(\square\)
 
 **Proposition ([ABPTV, Proposition 5.2]).** Under the hypotheses of the preceding lemma, every irreducible pseudospherical representation \(\widetilde\delta\) of \(\widetilde M\) extends to a unique irreducible pseudospherical representation \(\mu_0=\mu(\widetilde\delta)\) of \(\widetilde K\). Restriction and extension give mutually inverse bijections on isomorphism classes.
 

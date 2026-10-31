@@ -2,7 +2,7 @@
 id: unitary_shimura.finite_central_character
 title: "Genuine irreducible representations of a finite central double cover"
 kind: proposition
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups

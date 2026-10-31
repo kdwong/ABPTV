@@ -2,7 +2,7 @@
 id: unitary_shimura.central_character_representation
 title: "The one-dimensional representation associated to a central character"
 kind: definition
-status: staged
+status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -18,6 +18,10 @@ verification:
   definition: accepted
   proof: accepted
   alignment: aligned
+generality:
+  reviewed: true
+  prompt: "Does the associated one-dimensional representation require finiteness or a cover?"
+  verdict: "No. It is defined for every complex-valued character of the center of an arbitrary group."
 tags:
   - unitary-shimura
   - abptv
