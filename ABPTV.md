@@ -129,8 +129,15 @@ The commutator-pairing lemma now has a checked Lean proof and an independent
 alignment review. Its complete formal statement is
 `Langlands.RealCoveringGroups.commutatorPairing_spec`; see the
 [verification record](docs/knowledge/reviews/abptv-commutator-pairing-verification.md).
-The other 23 entries remain unformalized. Blueprint admission is separate:
-the lemma remains staged because its prerequisite entry is not yet admitted.
+The finite-group case of ABPTV Proposition 2.2 is also proved in
+`Langlands.RealCoveringGroups.finite_central_character_spec`. It includes
+existence and uniqueness for a genuine central character, the dimension-square
+formula, and the induced-representation decomposition; see its
+[verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
+The character-vanishing lemma, central-character definitions, and constituent
+existence and induction results have their own linked entries. The broader
+Lie-group case is not asserted. Blueprint admission remains separate:
+these entries remain staged because their prerequisite notation is not yet admitted.
 
 The workshop requires checked Lean proofs, agreement between the written
 and formal statements, and records of the checked revisions, dependencies,

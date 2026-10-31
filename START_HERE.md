@@ -14,12 +14,13 @@ Keep that task running while reading. It opens the
 in the browser.
 
 The [ABPTV dependency graph](http://127.0.0.1:8765/dep_graph_document.html?topic=RepresentationTheory.RealCoveringGroups)
-opens the 24 ABPTV entries and their mathematical dependencies directly.
+opens the ABPTV entries and their mathematical dependencies directly.
 The catalogue also has an **Open the ABPTV dependency graph** link.
 Click a statement to read its mathematical content and prerequisites.
 Use **Zoom in** to enlarge the graph and drag to move it; **Reset view**
 restores the complete graph. Admission status and Lean verification are
-recorded separately; the commutator-pairing lemma now has a checked Lean proof.
+recorded separately; the commutator-pairing lemma and the finite-group case
+of Proposition 2.2 have checked Lean proofs.
 
 The catalogue is the formatted mathematical blueprint. The Markdown
 documents below are its editable sources and the project reading guide.
@@ -29,7 +30,7 @@ their proof dependencies, conventions, and the proposed divisions of work.
 The principal targets are ABPTV Theorems 1.4 and 1.5.
 
 The [catalog of mathematical entries](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/topics.md)
-lists the 24 proposed definitions, lemmas, and theorems.
+lists the proposed definitions, lemmas, and theorems.
 The entries use the project's mdblueprint notation; the generated local
 mathematical site provides the fully rendered formulas and linked concepts.
 
@@ -52,7 +53,7 @@ Divisions I and the abstract identities in II are suitable initial tasks
 for two contributors. Their application to the actual groups requires
 the constructions and comparison theorems in III and V.
 
-## 3. Read the first formal proof
+## 3. Read the formal proofs
 
 The commutator-pairing lemma in Division I is proved in
 [CommutatorPairing.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CommutatorPairing.lean).
@@ -62,9 +63,16 @@ It imports Jiajun Ma's unchanged `AlgebraicDoubleCover` definition.
 The [verification record](docs/knowledge/reviews/abptv-commutator-pairing-verification.md)
 records the compiler, dependency revisions, alignment review, and axiom checks.
 
-The next mathematical assertions are the
-[finite central-character theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/finite_central_character.md)
-and the [lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/lattice_radical.md).
+The finite-group case of ABPTV Proposition 2.2 is proved in
+[FiniteClassification.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteClassification.lean).
+Its final theorem, `Langlands.RealCoveringGroups.finite_central_character_spec`,
+states existence, uniqueness up to equivalence, the dimension-square formula,
+and the induced-representation decomposition. The preceding files contain
+the character-vanishing, existence, orthogonality, and induction arguments.
+See the [verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
+
+The next assertion in Division I is the
+[lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/lattice_radical.md).
 
 ## 4. Locate the material
 
@@ -80,9 +88,11 @@ and the [lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealC
 
 The outline is available locally and in the
 [private repository](https://github.com/kdwong/ABPTV).
-The commutator-pairing lemma has a checked Lean proof. The other 23 entries
-have not yet been formalized. All 24 entries remain in the staged blueprint;
-admission of the lemma also requires admission of its prerequisite entry.
+The commutator-pairing lemma and the finite central-character theorem,
+together with the latter's intermediate results, have checked Lean proofs.
+The Lie-group extension of Proposition 2.2 remains separate. The mathematical
+entries remain in the staged blueprint because their prerequisite notation
+has not yet been admitted; this does not alter the checked Lean proofs.
 
 The Lean 4 extension and Lean **4.33.0** are installed. Lean 4.33.0 is
 the default version and is selected correctly by this project.
@@ -91,14 +101,15 @@ prepared. A full `import Mathlib` check succeeded. The
 [local environment record](docs/knowledge/reviews/abptv-lean-environment.md)
 contains the versions and checks.
 Jiajun Ma's pinned source prescribes Lean **4.24.0**. Its unchanged
-double-cover module has now been checked with this project's Lean **4.33.0**.
+double-cover and genuine-representation modules have been checked with this
+project's Lean **4.33.0**.
 
 ## 6. The next session
 
 1. Review Divisions I and II with the collaborator and divide the initial work.
-2. Read the proved commutator-pairing lemma and its verification record.
-3. Choose the lattice radical lemma or the finite central-character theorem
-   as the next assertion in Division I.
+2. Read the commutator-pairing and finite central-character proofs and their
+   verification records.
+3. Continue with the lattice radical lemma in Division I.
 4. Review the shared notation entry before admitting these blueprint entries.
 
 The general unitary Shimura conjecture remains distinguished from the two

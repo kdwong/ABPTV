@@ -91,3 +91,20 @@ definition without modification. Its mathematical home is
 | Radical | `commutatorRadical C : Subgroup G`, defined by `∀ y, commutatorPairing C x y = 1`; it is not defined as the image of the center |
 | Center comparison | Prove `(Subgroup.center E).map C.proj = commutatorRadical C` from the preceding definitions |
 | Scope | Arbitrary groups `E` and abelian groups `G`, without finiteness or topological assumptions; the kernel subtype is the literal kernel, with its inherited group operations |
+
+## Genuine characters and Proposition 2.2 (2026-10-31)
+
+The next unit is the finite-group specialization already specified by
+`unitary_shimura.finite_central_character`. Its proof begins with the
+character-support assertion in ABPTV Proposition 2.2, p. 706.
+
+| Surface | Definition and formal representation |
+|---|---|
+| Genuine representation | Import Ma's existing `AlgebraicDoubleCover.IsGenuine`; the distinguished kernel element acts as negative identity |
+| Character | Mathlib's `Representation.character`, the trace of the representing endomorphism, on a finite-dimensional complex vector space |
+| Central character | `chi : Subgroup.center E →* ℂˣ`; `HasCentralCharacter rho chi` means that every central element acts on every vector by the scalar `chi z`. This is a condition on the given representation, not a trace identity used as its definition |
+| One-dimensional central representation | `centralCharacterRepresentation chi` is the representation on `ℂ` with `z` acting by `a ↦ chi(z) * a`; the standard scalar-action homomorphism constructs precisely this action. No corresponding named construction was found in the pinned representation-theory sources |
+| Induction and existence | Use Mathlib's `Rep.ind`, `Rep.coind`, and their finite-index comparison. The finite-group algebraic induction here is not the analytic principal-series induction elsewhere in the paper. Existential irreducible representations use the existing bundled `FDRep` category |
+| Support assertion | For every genuine finite-dimensional complex representation and every `g` outside the center, `rho.character g = 0`. This step does not require finiteness of the group or irreducibility |
+| Irreducibility and equivalence | Use Mathlib's `Representation.IsIrreducible` and `Representation.Equiv`; no alternative representation structure |
+| Finite-group target | Existence, uniqueness up to equivalence, the dimension-square formula, and the induced-representation decomposition are distinct obligations. Conditional uniqueness or dimension results alone do not establish the entire proposition |

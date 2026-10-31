@@ -8,6 +8,20 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.central_cover_pairing
+  - unitary_shimura.genuine_character_support
+  - unitary_shimura.genuine_central_character_uniqueness
+  - unitary_shimura.central_character_existence
+  - unitary_shimura.induced_central_character
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
+  declarations:
+    - Langlands.RealCoveringGroups.finite_central_character_spec
+verification:
+  statement: accepted
+  proof: accepted
+  alignment: aligned
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -15,7 +29,7 @@ source:
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
-  verdict: "The statement retains the specified assumptions; no Lean proof or independent statement review is asserted."
+  verdict: "The full finite-group statement is proved and independently aligned, including uniqueness among arbitrary irreducible complex representations. The broader Lie-group case is excluded explicitly."
 tags:
   - unitary-shimura
   - abptv
@@ -35,7 +49,11 @@ d^2=[\widetilde H:Z],\qquad
 \operatorname{Ind}_{Z}^{\widetilde H}(\chi)\simeq\pi_\chi^{\oplus d}.
 \]
 
-*Proof.* The induced representation is nonzero and is completely reducible
+*Proof.* Every irreducible complex representation of a finite group is
+finite-dimensional: the translates of any nonzero vector span a nonzero
+invariant subspace, which is the whole representation by irreducibility,
+and there are only finitely many translates.
+The induced representation is nonzero and is completely reducible
 by Maschke's theorem. Each irreducible constituent has central character
 \(\chi\). If \(g\notin Z\), there is an \(h\) with
 \(hgh^{-1}=\epsilon g\), because a nontrivial commutator lies in the
