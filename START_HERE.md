@@ -18,7 +18,8 @@ opens the 24 ABPTV entries and their mathematical dependencies directly.
 The catalogue also has an **Open the ABPTV dependency graph** link.
 Click a statement to read its mathematical content and prerequisites.
 Use **Zoom in** to enlarge the graph and drag to move it; **Reset view**
-restores the complete graph. All entries are drafts awaiting formal proof.
+restores the complete graph. Admission status and Lean verification are
+recorded separately; the commutator-pairing lemma now has a checked Lean proof.
 
 The catalogue is the formatted mathematical blueprint. The Markdown
 documents below are its editable sources and the project reading guide.
@@ -51,14 +52,15 @@ Divisions I and the abstract identities in II are suitable initial tasks
 for two contributors. Their application to the actual groups requires
 the constructions and comparison theorems in III and V.
 
-## 3. Begin with the shared double-cover definitions
+## 3. Read the first formal proof
 
-The first proposed proof is the commutator-pairing lemma in Division I.
-Before writing its formal statement, read the
-[assessment of Jiajun Ma's existing definitions](docs/knowledge/reviews/abptv-realcoveringgroup-reuse.md).
-His algebraic double-cover definition and genuine-representation predicate
-are relevant common foundations. A common Lean version must be checked
-before those declarations are shared.
+The commutator-pairing lemma in Division I is proved in
+[CommutatorPairing.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CommutatorPairing.lean).
+Open this file in Visual Studio Code. The final theorem
+`Langlands.RealCoveringGroups.commutatorPairing_spec` contains all clauses.
+It imports Jiajun Ma's unchanged `AlgebraicDoubleCover` definition.
+The [verification record](docs/knowledge/reviews/abptv-commutator-pairing-verification.md)
+records the compiler, dependency revisions, alignment review, and axiom checks.
 
 The next mathematical assertions are the
 [finite central-character theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/finite_central_character.md)
@@ -78,8 +80,9 @@ and the [lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealC
 
 The outline is available locally and in the
 [private repository](https://github.com/kdwong/ABPTV).
-All 24 new mathematical entries are drafts. The ABPTV proofs have not yet
-been formalized in Lean.
+The commutator-pairing lemma has a checked Lean proof. The other 23 entries
+have not yet been formalized. All 24 entries remain in the staged blueprint;
+admission of the lemma also requires admission of its prerequisite entry.
 
 The Lean 4 extension and Lean **4.33.0** are installed. Lean 4.33.0 is
 the default version and is selected correctly by this project.
@@ -87,18 +90,16 @@ The prescribed dependency sources and precompiled mathlib files are
 prepared. A full `import Mathlib` check succeeded. The
 [local environment record](docs/knowledge/reviews/abptv-lean-environment.md)
 contains the versions and checks.
-Jiajun Ma's covering-group project currently prescribes Lean **4.24.0**;
-compatibility of the shared declarations is the first preparation step.
+Jiajun Ma's pinned source prescribes Lean **4.24.0**. Its unchanged
+double-cover module has now been checked with this project's Lean **4.33.0**.
 
 ## 6. The next session
 
 1. Review Divisions I and II with the collaborator and divide the initial work.
-2. Check Jiajun Ma's existing definitions against the prescribed Lean 4.33
-   and mathlib versions before sharing those declarations.
-3. Prepare the formal statement of the commutator-pairing lemma using the
-   existing algebraic double-cover definition.
-4. Prove well-definedness, multiplicativity, alternation, and the assertion
-   identifying the image of the center with the radical.
+2. Read the proved commutator-pairing lemma and its verification record.
+3. Choose the lattice radical lemma or the finite central-character theorem
+   as the next assertion in Division I.
+4. Review the shared notation entry before admitting these blueprint entries.
 
 The general unitary Shimura conjecture remains distinguished from the two
 proved theorems that constitute the principal targets.

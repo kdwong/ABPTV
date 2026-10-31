@@ -1,2 +1,3 @@
 import LanglandsLean.AlgebraicGeometry
 import LanglandsLean.AlgebraicGroups
+import LanglandsLean.RepresentationTheory

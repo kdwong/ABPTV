@@ -98,7 +98,7 @@ def prepare_preview(site: Path) -> None:
             '<section id="abptv-graph-link" aria-label="ABPTV dependency graph">\n'
             f'  <p><strong><a href="../../{GRAPH}">Open the ABPTV dependency graph</a></strong></p>\n'
             '  <p>Click a statement to read its mathematical content and prerequisites. '
-            'All ABPTV entries are drafts; no completed Lean proof is asserted.</p>\n'
+            'Each entry records its blueprint admission status and any verified Lean results.</p>\n'
             '</section>\n\n'
         )
         catalogue = catalogue.replace(anchor, link + anchor)

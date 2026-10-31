@@ -76,3 +76,18 @@ Mathematical home: `RepresentationTheory.RealCoveringGroups`. Permanent
 node namespace: `unitary_shimura`. Algebraic prerequisites refer to the
 existing `covers`, `tori`, and `root_data` nodes. The main targets are
 ABPTV Theorems 1.4 and 1.5. Conjectures 1.3 and 7.1 remain conjectural.
+
+## Commutator pairing (2026-10-31)
+
+The requested first formalization uses the existing algebraic extension
+definition without modification. Its mathematical home is
+`RepresentationTheory.RealCoveringGroups`, node
+`unitary_shimura.central_cover_pairing`.
+
+| Surface | Definition and formal representation |
+|---|---|
+| Cover | Import `RealCoveringGroup.AlgebraicDoubleCover` at the recorded revision; retain the root project's Lean 4.33 and mathlib versions |
+| Pairing | For lifts of `x,y`, take their commutator `x̃*ỹ*x̃⁻¹*ỹ⁻¹`; `commutatorPairing C x y : C.proj.ker`, with independence of the lifts proved explicitly |
+| Radical | `commutatorRadical C : Subgroup G`, defined by `∀ y, commutatorPairing C x y = 1`; it is not defined as the image of the center |
+| Center comparison | Prove `(Subgroup.center E).map C.proj = commutatorRadical C` from the preceding definitions |
+| Scope | Arbitrary groups `E` and abelian groups `G`, without finiteness or topological assumptions; the kernel subtype is the literal kernel, with its inherited group operations |

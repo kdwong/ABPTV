@@ -71,3 +71,8 @@ library check do not constitute a proof of an ABPTV theorem or a complete
 build of the inherited Langlands declarations. Compatibility of Jiajun Ma's
 covering-group declarations with this prescribed version remains a
 separate formalization task.
+
+Subsequent verification on 2026-10-31: the unchanged double-cover module
+and the commutator-pairing lemma have now been checked with Lean 4.33.
+See the [lemma verification record](abptv-commutator-pairing-verification.md)
+for the resulting statements, dependency revisions, and axiom audit.

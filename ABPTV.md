@@ -124,9 +124,13 @@ records places where the printed formulas require particular care.
 All new mathematical entries are drafts under
 `docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/`.
 They contain definitions, precise statements, mathematical proofs where
-provided, exact source locations, and explicit dependency lists. They are
-not admitted entries or completed Lean theorems. No new ABPTV theorem is
-assigned a Lean declaration or a verified alignment status.
+provided, exact source locations, and explicit dependency lists.
+The commutator-pairing lemma now has a checked Lean proof and an independent
+alignment review. Its complete formal statement is
+`Langlands.RealCoveringGroups.commutatorPairing_spec`; see the
+[verification record](docs/knowledge/reviews/abptv-commutator-pairing-verification.md).
+The other 23 entries remain unformalized. Blueprint admission is separate:
+the lemma remains staged because its prerequisite entry is not yet admitted.
 
 The workshop requires checked Lean proofs, agreement between the written
 and formal statements, and records of the checked revisions, dependencies,
@@ -144,8 +148,9 @@ the checks actually performed on this contribution.
 The [shared-foundation assessment](docs/knowledge/reviews/abptv-realcoveringgroup-reuse.md)
 examines Jiajun Ma's `realcoveringgroup` project. Its existing algebraic
 double-cover and genuine-representation declarations are relevant to
-Divisions I and III. They should be reused after a common-version check;
-the proposed Harish-Chandra and analytic definitions there remain planned.
+Divisions I and III. The double-cover module is now imported unchanged from
+the pinned source and has been checked with Lean 4.33. The proposed
+Harish-Chandra and analytic definitions there remain planned.
 
 ## Repository and reproducibility
 
@@ -171,6 +176,6 @@ For a local preview, use `tools.knowledge.check`,
 from the mdblueprint package. A preview of the private work should remain
 local or use hosting whose access is restricted to the collaborators.
 
-Mathematical attribution belongs to the cited authors. The new exposition
-is submitted for independent mathematical review; no completed independent
-proof review is asserted.
+Mathematical attribution belongs to the cited authors. The commutator-pairing
+lemma has undergone source review, formal verification, and alignment review.
+The remaining exposition is submitted for independent mathematical review.

@@ -86,9 +86,12 @@ from the main ABPTV targets.
 The source prescribes Lean `v4.24.0` and mathlib revision
 `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Our inherited project
 prescribes Lean `v4.33.0` and mathlib revision
-`db584cd6d46c92f209a44c0f1c829460d327499d`. Compatibility with the latter
-has not been checked in this contribution. No dependency has yet been
-added and no source file has been copied.
+`db584cd6d46c92f209a44c0f1c829460d327499d`.
+On 2026-10-31, the unchanged `RealCoveringGroup.Groups.DoubleCover` module
+was compiled successfully with the latter versions. The source revision above
+is now a pinned dependency; its definitions are imported rather than copied.
+All nine previous dependency revisions are retained. This compatibility check
+concerns the double-cover module, not every declaration in the external project.
 
 The source's
 [recorded successful check](https://github.com/jiajunma/realcoveringgroup/actions/runs/40639556428)

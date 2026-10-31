@@ -8,6 +8,24 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.notation
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommutatorPairing
+  declarations:
+    - Langlands.RealCoveringGroups.commutator_eq_of_proj_eq
+    - Langlands.RealCoveringGroups.commutatorPairing
+    - Langlands.RealCoveringGroups.commutatorPairing_apply_proj
+    - Langlands.RealCoveringGroups.commutatorPairing_mul_left
+    - Langlands.RealCoveringGroups.commutatorPairing_mul_right
+    - Langlands.RealCoveringGroups.commutatorPairing_self
+    - Langlands.RealCoveringGroups.commutatorRadical
+    - Langlands.RealCoveringGroups.map_center_eq_commutatorRadical
+    - Langlands.RealCoveringGroups.commutatorPairing_spec
+verification:
+  statement: accepted
+  proof: accepted
+  alignment: aligned
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -15,7 +33,7 @@ source:
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
-  verdict: "The statement retains the specified assumptions; no Lean proof or independent statement review is asserted."
+  verdict: "The full Lean specification has been independently reviewed against all clauses, with no additional finiteness or topological assumptions."
 tags:
   - unitary-shimura
   - abptv

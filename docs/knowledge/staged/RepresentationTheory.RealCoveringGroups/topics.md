@@ -1,7 +1,8 @@
 # Real Covering Groups and Unitary Shimura Correspondences
 
-All entries below are proposed mathematical statements submitted for review.
-No completed ABPTV Lean proof is asserted.
+The entries below await blueprint admission. The commutator-pairing lemma
+has a checked Lean proof and an independent alignment review; the other
+entries have not yet been formalized.
 
 - [[node:unitary_shimura.associated_linear_group|The Associated Split Linear Group]]
 - [[node:unitary_shimura.central_cover_pairing|The commutator pairing of a double cover of an abelian group]]
