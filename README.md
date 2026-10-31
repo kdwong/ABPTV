@@ -4,7 +4,9 @@ This private mathematical project develops a formalization blueprint for
 Adams--Barbasch--Paul--Trapa--Vogan, *Unitary Shimura correspondences for
 split real groups* (JAMS 20, 2007).
 
-Begin with the [blueprint and principal statements](ABPTV.md).
+For local reading, open [ABPTV.code-workspace](ABPTV.code-workspace) in
+Visual Studio Code and read [Start Here](START_HERE.md).
+The [blueprint and principal statements](ABPTV.md) give the complete outline.
 The mathematical entries are drafts; no completed Lean proof of the
 principal theorems is claimed.
 

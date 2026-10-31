@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "name": "ABPTV",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "ABPTV${separator}${activeEditorShort}${separator}${appName}",
+    "workbench.startupEditor": "none",
+    "workbench.editor.enablePreview": false,
+    "markdown.preview.math.enabled": true,
+    "outline.collapseItems": "alwaysExpand",
+    "lean4.alwaysAskBeforeInstallingLeanVersions": true,
+    "files.exclude": {
+      "**/.lake": true,
+      "**/__pycache__": true
+    },
+    "search.exclude": {
+      "**/.lake": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "leanprover.lean4"
+    ]
+  }
+}
