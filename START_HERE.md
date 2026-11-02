@@ -114,7 +114,7 @@ The outline is available locally and in the
 [private repository](https://github.com/kdwong/ABPTV).
 The commutator-pairing lemma and the finite central-character theorem,
 together with the latter's intermediate results, have checked Lean proofs.
-The Lie-group extension of Proposition 2.2 remains separate. The 29 completed
+The Lie-group extension of Proposition 2.2 remains separate. The 31 completed
 result entries have status **proved**, and the 17 checked definition entries
 have status **formalized**. They are under
 `docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/`.

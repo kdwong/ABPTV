@@ -34,6 +34,7 @@ The theorem entries listed below have checked Lean proofs in their stated scopes
 - [[node:unitary_shimura.normalized_root_rotations|Normalized compact root rotations]] — formalized on supplied curves.
 - [[node:unitary_shimura.one_parameter_subgroups|Existence and uniqueness of smooth one-parameter subgroups]] — proved.
 - [[node:unitary_shimura.semisimple_root_normalization|Root homomorphism existence, canonical coroots, and sign uniqueness]] — proved in the stated semisimple Cartan setting.
+- [[node:unitary_shimura.ambient_cartan_root_normalization|Normalized root homomorphisms from the original ambient Cartan]] — proved; the derived Cartan and its nonzero root are constructed by intersection and restriction.
 - [[node:unitary_shimura.normalized_root_rotation_existence|Existence and uniqueness of normalized compact rotations]] — proved for the stated actual finite-kernel compact map.
 - [[node:unitary_shimura.normalized_root_rotation_sign|Existence and sign uniqueness of normalized root rotations]] — proved under the stated derived-Cartan hypotheses; constructs both objects in the original covering subgroup, derives the differential range, and gives the exponential formula.
 - [[node:unitary_shimura.lie_group_exponential|The actual Lie-group exponential and prescribed endpoints]] — formalized.
@@ -45,7 +46,9 @@ The theorem entries listed below have checked Lean proofs in their stated scopes
 - [[node:unitary_shimura.rank_one_lie_integration|Universal integration and descent of rank-one Lie homomorphisms]] — proved; constructs the unique smooth map on the original universal cover, including for the constructed derived-Cartan root homomorphism. Descent to real SL2 remains equivalent to the stated two-pi condition.
 - [[node:unitary_shimura.sl2_compact_generator_period|The two-pi identity in finite-dimensional rank-one representations]] — proved for every finite-dimensional complex representation, without a spectral or period hypothesis. The linear integration theorem applies it through a given faithful smooth representation.
 - [[node:unitary_shimura.linear_rank_one_integration|Unique integration on the original real SL2 into a linear Lie group]] — proved for a given faithful smooth finite-dimensional representation; also constructs the normalized Lie and group maps under the stated actual derived-Cartan hypotheses.
+- [[node:unitary_shimura.sl2_half_rotation_diagonal|Half-rotation and diagonal exponentials]] — proved for every finite-dimensional complex representation; identifies the actual represented image of minus the identity under the integrated rank-one map.
 - [[node:unitary_shimura.affine_rank_one_integration|Integration on the original algebraic real-point group and its double cover]] — proved from every prescribed Lie homomorphism; constructs the faithful representation, smooth base map, actual covering lift and rotation periods.
+- [[node:unitary_shimura.root_rotation_fixed_subgroup|Constructed root rotations in the original Cartan-fixed subgroup]] — proved under the explicit original ambient-Cartan and subgroup-Lie hypotheses, with integration, smooth lifted curves, periods, sign uniqueness and actual representation spectra.
 - [[node:unitary_shimura.metaplectic_roots|Metaplecticity as smooth nonfactorization]] — formalized for the specified rank-one map.
 - [[node:unitary_shimura.rank_one_cover_factorization|Lifting and factorization of rank-one homomorphisms]] — proved; the continuous lift is constructed from the given base homomorphism, and smooth conclusions retain explicit local-diffeomorphism hypotheses.
 - [[node:unitary_shimura.rank_one_cover_endpoint|Prescribed endpoint comparison]] — proved from the stated curve or actual derivative comparisons.
@@ -62,7 +65,5 @@ The theorem entries listed below have checked Lean proofs in their stated scopes
 - [[node:unitary_shimura.compact_type_level|Spectral level on existing compact types]] — formalized.
 - [[node:unitary_shimura.root_element_spectral_lemmas|Root-element spectral consequences]] — proved.
 - [[node:unitary_shimura.pseudospherical_types|Pseudospherical, fine, and petite types]] — formalized on the specified normalized root family.
-
-- [[node:unitary_shimura.ambient_cartan_root_normalization|Normalized root homomorphisms from the original ambient Cartan]] — proved; the derived Cartan and its nonzero root are constructed by intersection and restriction.
 
 The [complete topic catalogue](../../staged/RepresentationTheory.RealCoveringGroups/topics.md) also includes the remaining proposed assertions.
