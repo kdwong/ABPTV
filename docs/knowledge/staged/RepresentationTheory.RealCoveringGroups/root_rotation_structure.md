@@ -31,6 +31,7 @@ uses:
 - unitary_shimura.sl2_compact_generator_period
 - unitary_shimura.linear_rank_one_integration
 - unitary_shimura.affine_rank_one_integration
+- unitary_shimura.ambient_cartan_root_normalization
 - affine_group_schemes.real_points_linear_representation
 source:
   spans:
@@ -41,7 +42,7 @@ source:
 generality:
   reviewed: true
   prompt: Are the original integration, sign, membership, and period assertions retained as theorem obligations?
-  verdict: The original real algebraic group now has a constructed faithful continuous matrix representation. Automatic smoothness and the proved two-pi identity construct the unique smooth map on the original real SL2 integrating every prescribed sl2 Lie homomorphism, without a faithful representation hypothesis. A combined theorem constructs its lift through the original smooth central double cover and its actual rotation, periods and square alternatives. The normalized Lie homomorphism and sign theorem retain the explicit central-radical and derived-Cartan hypotheses. Deducing the necessary algebraic and Cartan comparisons from the original group, identifying its algebraic coroot and proving the endpoint lies in the original M remain unproved; the full statement has no Lean witness.
+  verdict: The original real algebraic group has a constructed faithful continuous matrix representation and the unique smooth rank-one integration. The derived Cartan and its nonzero root are now constructed from the original ambient splitting Cartan; normalization, sign uniqueness and the group integration no longer require a separately supplied derived Cartan or root. The central-radical and ambient Cartan comparisons from the original algebraic group remain explicit. The lift through the original smooth central double cover and its periods are constructed for every given Lie homomorphism. Identifying the algebraic coroot at every nonzero real parameter and proving membership in the original M remain unproved; the full statement has no Lean witness.
 verification: {}
 ---
 
@@ -101,7 +102,7 @@ The following order follows the mathematical argument of ABPTV. A proved conditi
 
 | Step | Assertions and existing results | Present scope |
 |---|---|---|
-| 1. Normalize the root homomorphism | [[node:unitary_shimura.semisimple_root_normalization|Cartan-compatible root homomorphisms]] construct the homomorphism, identify its Lie algebra coroot, and prove the sign ambiguity. | The semisimple theorem is proved. The derived-algebra extension also constructs homomorphisms in the original ambient algebra with a possibly nonzero center, under central-radical and specified derived-Cartan hypotheses. Deducing these hypotheses and identifying the roots from the original algebraic group remain unproved. |
+| 1. Normalize the root homomorphism | [[node:unitary_shimura.semisimple_root_normalization|Cartan-compatible root homomorphisms]] construct the homomorphism and prove the sign ambiguity. [[node:unitary_shimura.ambient_cartan_root_normalization|Normalization for the original ambient Cartan]] constructs the derived Cartan and the restricted nonzero root. | The Cartan intersection is proved to be a splitting Cartan in the actual derived ideal. Every original nonzero Lie root restricts to a nonzero root there; its normalized homomorphism satisfies the original ambient root equations and sign uniqueness. Central radical, the splitting ambient Cartan, and the Cartan-involution hypotheses remain explicit. Their deduction and identification from the original algebraic group remain unproved. |
 | 2. Construct the compact rotation | [[node:unitary_shimura.normalized_root_rotation_sign|Existence and sign uniqueness from Cartan hypotheses]] now combines root normalization with [[node:unitary_shimura.one_parameter_subgroups|one-parameter existence]], [[node:unitary_shimura.normalized_root_rotation_existence|normalized rotation existence]], and [[node:unitary_shimura.lie_group_exponential|the exponential characterization]]. Neither the homomorphism nor the curve is assumed in this combined result. | The combined derived-Cartan theorem now constructs both objects in the original covering subgroup, permits a nonzero ambient center, and proves the required differential-range equality internally. It retains the explicit central-radical and derived-Cartan hypotheses. The curve is unique up to reversal, and its value at pi is unique up to inversion. |
 | 3. Integrate the rank-one homomorphism and compare the coroot | [[node:unitary_shimura.affine_rank_one_integration|Integration on the original algebraic real-point group]] constructs the unique smooth map on real SL2 for every prescribed Lie homomorphism. It constructs the faithful representation from the original scheme and proves its smoothness. | The smooth integration and its full differential are proved on the original group without a representation hypothesis. Its lift through the actual smooth double cover, rotation and periods are also constructed in one theorem. Constructing the normalized Lie homomorphism from the original algebraic root, the algebraic coroot identity for all nonzero real parameters, and endpoint membership in the original M remain unproved. The existing algebraic cocharacter comparison applies once its algebraic maps and differential identities have been established. |
 | 4. Construct and lift through the source cover | [[node:unitary_shimura.sl2_iwasawa_coordinates|Iwasawa coordinates]], [[node:unitary_shimura.sl2_lie_group|the original special-linear Lie group]], and [[node:unitary_shimura.sl2_tangent_matrix|its tangent Lie algebra]] provide the rank-one foundations. Construct the connected double cover, then lift the integrated root map through the target cover. | The connected source double cover, its group law, smooth structure, and locally diffeomorphic projection are constructed. Every given smooth base homomorphism now has a unique smooth lift through the original smooth target double cover. The target projection is proved locally diffeomorphic for its prescribed atlases; no extra inverse-smoothness hypothesis remains. |
@@ -129,19 +130,21 @@ assumption. Its application to the actual universal integration is now proved in
 a given faithful smooth finite-dimensional representation forces the
 two-pi rotation to vanish in the target group and gives the unique
 smooth integration on the original real SL2, with its full differential.
-The normalized-root corollary constructs both maps under the stated
-derived-Cartan hypotheses. The faithful representation is now constructed
-from the original algebraic group by the affine integration theorem.
-The algebraic coroot comparison and the derived-Cartan comparisons
-remain separate obligations.
+The normalized-root corollaries construct both maps under the stated
+Cartan hypotheses. The newer corollary starts with the original ambient
+Cartan and constructs the derived Cartan and the restricted nonzero root.
+The faithful representation is constructed from the original algebraic
+group by the affine integration theorem. The algebraic coroot comparison
+and the deduction of central radical and the ambient Cartan hypotheses
+from the original algebraic group remain separate obligations.
 
 The algebraic continuation required here is now proved in [[node:tori.cocharacter_real_points|cocharacters determined by positive real values]]. The stronger [[node:tori.cocharacter_differential|differential determination theorem]] proves that two actual algebraic cocharacters with smooth real-point maps are equal if their actual differentials at the identity agree; equality on the tangent vector $1$ suffices. Thus they agree at $-1$. This uses the original group-scheme homomorphisms, the derived one-parameter subgroup law, and regular functions on the multiplicative group scheme. It neither infers algebraicity from smoothness nor constructs the algebraic root homomorphism.
 
 For Step 4, the classical covering argument uses the Iwasawa identification $\pi_1(\mathrm{SL}_2(\mathbb R))\simeq\mathbb Z$. The connected double cover corresponds to $2\mathbb Z$. The composite with a root homomorphism lifts through a double cover because its monodromy, valued in a group of order two, vanishes on $2\mathbb Z$. Uniqueness of the identity-based lift gives the homomorphism law. The checked construction realizes this argument directly: lift to the explicitly constructed simply connected covering group, observe that a two-element target kernel kills its four-pi subgroup, and descend to the quotient. No general fundamental-group computation is assumed in this Lean proof.
 
-The connected smooth source double cover is now constructed, including its two-element central kernel and nontrivial two-pi rotation. The remaining algebraic assertions are the construction of the algebraic root homomorphisms and coroots, their smooth real-point comparison with the normalized Lie homomorphisms, and identification of the supplied derived Cartan and roots with those of the original algebraic group. The new cocharacter theorem proves the diagonal identity from equality of the actual differentials once the algebraic maps and their smoothness have been established. Evaluation at $-1$ then supplies the endpoint comparison needed for membership in $\widetilde M$.
+The connected smooth source double cover is now constructed, including its two-element central kernel and nontrivial two-pi rotation. The derived Cartan and its nonzero root are constructed from the original ambient Lie Cartan. The remaining algebraic assertions are the construction of the algebraic root homomorphisms and coroots, their smooth real-point comparison with the normalized Lie homomorphisms, and identification of the ambient Cartan and roots with those of the original algebraic group. The cocharacter theorem proves the diagonal identity from equality of the actual differentials once the algebraic maps and their smoothness have been established. Evaluation at $-1$ then supplies the endpoint comparison needed for membership in $\widetilde M$.
 
-The compact differential-range condition is also now proved in [[node:unitary_shimura.cartan_fixed_differential|the fixed-subgroup and covering-preimage theorem]]. Combining it with normalization in the actual derived ideal constructs both the Lie homomorphism and the smooth rotation in the original covering subgroup. This combined theorem allows a nonzero ambient center and assumes neither a normalized homomorphism, a rotation, nor the required range equality. Its central-radical and derived-Cartan hypotheses remain explicit; they still have to be deduced from the full algebraic setting.
+The compact differential-range condition is also now proved in [[node:unitary_shimura.cartan_fixed_differential|the fixed-subgroup and covering-preimage theorem]]. Combining it with normalization in the actual derived ideal constructs both the Lie homomorphism and the smooth rotation in the original covering subgroup. This combined theorem allows a nonzero ambient center and assumes neither a normalized homomorphism, a rotation, nor the required range equality. The new [[node:root_data.derived_cartan|Cartan-intersection theorem]] constructs the derived Cartan from an ambient splitting Cartan, and the new root comparison constructs the restricted nonzero root. Deducing central radical and identifying the ambient Cartan and its roots from the original algebraic group remain separate assertions.
 
 The target smooth-cover comparison is now proved in [[node:unitary_shimura.rank_one_cover_factorization|the covering differential theorem]]. A smooth finite-kernel covering homomorphism between the prescribed finite-dimensional Hausdorff real Lie groups without boundary is a local diffeomorphism. Its inverse is proved smooth for the original atlases; no replacement smooth structure or equality of dimensions is assumed. Thus the additional local-inverse hypothesis in the earlier smooth lifting theorem follows from the original smooth-cover hypotheses. The algebraic root-homomorphism and reductive comparison obligations remain unchanged.
 
@@ -314,5 +317,7 @@ and the derived ideal has nondegenerate intrinsic Killing form. The
 normalization, universal integration, linear integration and covered
 fixed-subgroup rotation theorems consequently no longer assume ideal
 complements or complete reducibility of the adjoint representation.
-The deduction of central radical and the supplied Cartan comparison
-from the original algebraic group remain to be proved.
+The derived Cartan and the nonzero restricted root are now constructed
+from the original ambient Lie Cartan, and the normalization and sign
+theorems use its original root. The deduction of central radical and the
+ambient Cartan comparison from the original algebraic group remain to be proved.

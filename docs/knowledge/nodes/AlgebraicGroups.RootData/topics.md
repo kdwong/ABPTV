@@ -55,5 +55,7 @@ These groups are a human execution order only; they do not create DAG edges.
 
 ## Details To Discuss
 
+- [[node:root_data.derived_cartan|The Cartan subalgebra in the derived ideal]] — proved, using the original Cartan, center and ideal inclusions.
+
 
 - Refine this list as the category is expanded.

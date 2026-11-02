@@ -1,4 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
+import LanglandsLean.AlgebraicGroups.RootData.DerivedCartan
 
 /-!
 # Root data

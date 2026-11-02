@@ -11,6 +11,7 @@ uses:
 - unitary_shimura.linear_rank_one_integration
 - unitary_shimura.semisimple_root_normalization
 - unitary_shimura.integrated_root_rotation_periods
+- unitary_shimura.ambient_cartan_root_normalization
 lean:
   repository: langlands
   modules:
@@ -27,6 +28,7 @@ lean:
   - Langlands.RealCoveringGroups.existsUnique_rankOneHom_of_algebraicGroup
   - Langlands.RealCoveringGroups.exists_rankOneHom_and_smooth_cover_rotation_of_algebraicGroup
   - Langlands.RealCoveringGroups.exists_derived_cartan_root_rankOneHom_of_algebraicGroup
+  - Langlands.RealCoveringGroups.exists_ambient_cartan_root_rankOneHom_of_algebraicGroup
 verification:
   statement: accepted
   proof: accepted
@@ -34,7 +36,8 @@ verification:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: Integration paragraph following (4.3), p. 710; rotation and square assertions following (4.7), p. 711
+    locator: Integration paragraph following (4.3), p. 710; rotation and square assertions following
+      (4.7), p. 711
 ---
 
 # Rank-one integration for the original real algebraic group
@@ -123,3 +126,12 @@ For every root $\alpha$ of $(\mathfrak d,\mathfrak b)$, there exist a nonzero no
 **Proof.** The checked reductive decomposition gives nondegeneracy of the Killing form on the actual derived ideal from central radical alone. Apply the [[node:unitary_shimura.semisimple_root_normalization|derived-Cartan normalization theorem]] there and then apply the original algebraic-group integration theorem to the constructed homomorphism. $\square$
 
 The central-radical and supplied derived-Cartan hypotheses in this corollary are explicit. Their derivation and identification from the original algebraic group, and the comparison with its algebraic coroot, are not conclusions of the corollary.
+
+
+**Corollary (the original ambient Cartan).** Retain the original algebraic group and Lie structure of the theorem, and suppose that the solvable radical of \(\mathfrak g=\operatorname{Lie}(G)\) is central. Let \(\mathfrak a\subseteq\mathfrak g\) be a splitting Cartan subalgebra. Let \(\theta\) be a smooth group automorphism with smooth inverse whose differential is \(-1\) on \(\mathfrak a\) and restricts to a Cartan involution on the actual derived ideal.
+
+For every root \(\alpha\) of the original \(\mathfrak a\), the intersection \(\mathfrak a\cap[\mathfrak g,\mathfrak g]\) is a splitting Cartan subalgebra of the actual derived ideal, and the restriction of \(\alpha\) is a nonzero root there. There exist a nonzero normalized Lie homomorphism \(\varphi_\alpha\), satisfying the original \(\alpha\)-eigenspace equations on \(\mathfrak a\), and its unique smooth integration \(\Phi_\alpha:\mathrm{SL}_2(\mathbb R)\to G\), with full differential \(d\Phi_{\alpha,1}=\varphi_\alpha\circ T\). The diagonal generator maps to the canonical Lie coroot of the restricted root, included into the original \(\mathfrak g\).
+
+**Proof.** Apply [[node:unitary_shimura.ambient_cartan_root_normalization|normalization for the original ambient Cartan]] and then the original algebraic-group integration theorem to the constructed homomorphism. \(\square\)
+
+This corollary constructs the derived Cartan and its root; neither is supplied separately. The central-radical hypothesis, the identification of the ambient Cartan and its roots with the original algebraic torus, and the algebraic coroot comparison remain explicit obligations of the full root-rotation theorem.

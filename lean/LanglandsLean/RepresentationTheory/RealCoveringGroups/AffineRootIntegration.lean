@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
 
 /-!
 # Constructed normalized root maps on the original algebraic real points
@@ -63,6 +64,48 @@ variable [HasCentralRadical ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ))]
 local instance affineRootIntegrationDerivedKilling :
     IsKilling ℝ (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) :=
   isKilling_derivedSeries
+
+section AmbientCartan
+
+variable (a : LieSubalgebra ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)))
+  [a.IsCartanSubalgebra]
+  [IsTriangularizable ℝ a (GroupLieAlgebra I (points ℝ 𝔾 ℝ))]
+
+local instance affineAmbientDerivedCartan :
+    (a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl).IsCartanSubalgebra :=
+  isCartanSubalgebra_comap_derivedSeries a
+
+/-- Construct the normalized Lie homomorphism and its unique smooth integration on the
+original real SL2 for a root of the original ambient Cartan. The derived Cartan and
+its nonzero root are constructed by intersection and restriction.
+
+Blueprint: unitary_shimura.affine_rank_one_integration
+-/
+theorem exists_ambient_cartan_root_rankOneHom_of_algebraicGroup
+    (θ : MulAut (points ℝ 𝔾 ℝ))
+    (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
+    (hCartan : IsCartanInvolution (derivedLieEquiv (mulAutDifferential θ hθ hθi)))
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra I (points ℝ 𝔾 ℝ)) =
+      -(h : GroupLieAlgebra I (points ℝ 𝔾 ℝ))) (α : a.root) :
+    ∃ β : (a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl).root,
+      (∀ h : a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl,
+        β.1 h = α.1 ⟨h.1.1, h.2⟩) ∧
+      ∃ φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I (points ℝ 𝔾 ℝ),
+        φ ≠ 0 ∧
+        φ sl2H = ((IsKilling.coroot β.1 :
+          derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) :
+            GroupLieAlgebra I (points ℝ 𝔾 ℝ)) ∧
+        φ sl2E ∈ weightSpace (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) (α.1 : a → ℝ) ∧
+        (∀ X, φ (sl2NegativeTranspose X) = mulAutDifferential θ hθ hθi (φ X)) ∧
+        ∃! Φ : RealCoveringGroup.RealSL 2 →* points ℝ 𝔾 ℝ,
+          ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ Φ ∧
+          ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
+            mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I Φ 1 X = φ (sl2TangentLieEquiv X) := by
+  obtain ⟨β, hβ, φ, hφ, hH, hE, hτ⟩ :=
+    exists_ambient_cartan_root_sl2Hom a (mulAutDifferential θ hθ hθi) hCartan ha α
+  exact ⟨β, hβ, φ, hφ, hH, hE, hτ, existsUnique_rankOneHom_of_algebraicGroup 𝔾 φ⟩
+
+end AmbientCartan
 
 variable (b : LieSubalgebra ℝ (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1))
   [b.IsCartanSubalgebra]

@@ -63,4 +63,6 @@ The theorem entries listed below have checked Lean proofs in their stated scopes
 - [[node:unitary_shimura.root_element_spectral_lemmas|Root-element spectral consequences]] — proved.
 - [[node:unitary_shimura.pseudospherical_types|Pseudospherical, fine, and petite types]] — formalized on the specified normalized root family.
 
+- [[node:unitary_shimura.ambient_cartan_root_normalization|Normalized root homomorphisms from the original ambient Cartan]] — proved; the derived Cartan and its nonzero root are constructed by intersection and restriction.
+
 The [complete topic catalogue](../../staged/RepresentationTheory.RealCoveringGroups/topics.md) also includes the remaining proposed assertions.
