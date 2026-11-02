@@ -24,8 +24,8 @@ verification:
   alignment: aligned
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Finite specialization of Proposition 2.2, p. 706"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Proposition 2.2, p. 706
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -36,6 +36,8 @@ tags:
 ---
 
 # Genuine irreducible representations of a finite central double cover
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 706. This is the finite-group specialization. ABPTV allows an abelian Lie group with finite component group; the present checked theorem does not assert that full Lie-group generality.
 
 Let \(p:\widetilde H\twoheadrightarrow H\) be a central double cover
 of finite groups with \(H\) abelian. Put \(Z=Z(\widetilde H)\).
@@ -70,7 +72,7 @@ that the representations are isomorphic. Self-orthogonality gives
 dimension \([\widetilde H:Z]=d^2\), so its multiplicity is \(d\).
 \(\square\)
 
-**Scope.** This is the finite-group specialization of [ABPTV, Proposition 2.2],
-p. 706, sufficient for \(\widetilde M\). [ABPTV, Proposition 2.2] also treats covers
+**Scope.** This is the finite-group specialization of [ABPTV, Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3),
+p. 706, sufficient for \(\widetilde M\). [ABPTV, Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3) also treats covers
 of abelian Lie groups with finite component group. That additional assertion
 requires a separate reduction to a finite projective representation.

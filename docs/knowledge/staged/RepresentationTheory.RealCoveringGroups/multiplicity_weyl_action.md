@@ -7,15 +7,15 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.pseudospherical_weyl_invariance
 - unitary_shimura.notation
 - unitary_shimura.pseudospherical_types
 - unitary_shimura.distinguished_factor
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Lemma 10.2, equations (10.4) and (10.6), Definitions 10.5 and 10.7; pp. 727-729"
-    format: section
-    note: "The contravariant multiplicity space and the descended Weyl group action."
+    locator: Lemma 10.2, equation (10.4), Definition 10.5, equation (10.6), and Definition
+      10.7, pp. 727-729
 generality:
   reviewed: true
   prompt: "Does the construction avoid assuming that the multiplicity representation is irreducible?"
@@ -26,6 +26,8 @@ tags:
 ---
 
 # The Weyl Action on Compact Multiplicity Spaces
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Lemma 10.2](https://doi.org/10.1090/S0894-0347-06-00530-3), equation (10.4), [Definition 10.5](https://doi.org/10.1090/S0894-0347-06-00530-3), equation (10.6), and [Definition 10.7](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 727-729. This entry collects the Weyl action on the stated compact multiplicity spaces and the associated sets of Weyl representations. The paper's hypotheses and its use of the extending compact type are retained.
 
 Use the [[node:unitary_shimura.notation|fixed group notation]]. Fix an irreducible [[node:unitary_shimura.pseudospherical_types|pseudospherical representation]]
 \((\widetilde\delta,F_{\widetilde\delta})\) of \(\widetilde M\), and its extension
@@ -95,7 +97,7 @@ For a linear group the same definitions are used with its pseudospherical charac
 
 **Remark.** The representation \(\sigma_\mu\) need not be irreducible. In particular, one must compare all its irreducible constituents rather than assign a single Weyl class to each compact type without further hypotheses.
 
-**Remark.** [ABPTV, Lemma 10.2] first uses the covariant space
+**Remark.** [ABPTV, Lemma 10.2](https://doi.org/10.1090/S0894-0347-06-00530-3) first uses the covariant space
 \(\operatorname{Hom}_{\widetilde M}(F_{\widetilde\delta},V_\mu)\).
 Its evaluation isomorphism on the \(\widetilde\delta\)-isotypic subspace is
 \[
@@ -109,5 +111,3 @@ This covariant multiplicity space is dual to the convention used above.
 Comparing the two conventions therefore requires duality. Finite Weyl-group
 irreducible representations are self-dual, so the sets of irreducible classes
 agree; the two Hom spaces are not equal by definition.
-
-**Source.** J. Adams, D. Barbasch, A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences for split real groups*, J. Amer. Math. Soc. **20** (2007), 701-751, [ABPTV, Lemma 10.2], equations (10.4) and (10.6), and Definitions 10.5 and 10.7, pp. 727-729. [DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).

@@ -6,8 +6,8 @@ Construct the action of the Weyl group on Hom_M(V_mu,V_mu0), prove independence 
 
 Mathematical entries:
 
-- [`unitary_shimura.notation`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/notation.md)
-- [`unitary_shimura.pseudospherical_types`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md)
+- [`unitary_shimura.notation`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/notation.md)
+- [`unitary_shimura.pseudospherical_types`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md)
 - [`unitary_shimura.distinguished_factor`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/distinguished_factor.md)
 - [`unitary_shimura.associated_linear_group`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/associated_linear_group.md)
 - [`unitary_shimura.multiplicity_weyl_action`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/multiplicity_weyl_action.md)

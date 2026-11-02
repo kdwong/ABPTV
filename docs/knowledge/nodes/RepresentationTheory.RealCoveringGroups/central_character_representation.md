@@ -25,9 +25,15 @@ generality:
 tags:
   - unitary-shimura
   - abptv
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Proposition 2.2 and its proof, p. 706
 ---
 
 # The one-dimensional representation associated to a central character
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3) and its proof, p. 706. The central character is regarded as a one-dimensional representation when forming induction from the center. This entry supplies that standard construction explicitly.
 
 Let \(E\) be a group and let \(\chi:Z(E)\to\mathbb C^\times\)
 be a group homomorphism. The **one-dimensional representation associated

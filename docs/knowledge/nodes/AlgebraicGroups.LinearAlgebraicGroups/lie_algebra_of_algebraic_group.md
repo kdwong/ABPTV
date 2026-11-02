@@ -11,10 +11,12 @@ uses:
 - linear_algebraic_groups.smoothness_tangent_spaces_lie_algebras
 source:
   spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Notation preceding equation (4.3), p. 710
   - artifact: springer-linear-algebraic-groups
-    locator: "Section 4.4"
+    locator: Section 4.4
     format: section
-    note: "Section 4.4: the Lie algebra as tangent space at the identity and its functoriality."
+    note: 'Section 4.4: the Lie algebra as tangent space at the identity and its functoriality.'
 verification:
   definition: accepted
   proof: not_applicable
@@ -31,6 +33,8 @@ tags:
 ---
 
 # Lie Algebra of an Algebraic Group
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Notation preceding equation (4.3), p. 710. This is standard algebraic background for the Lie algebras attached to the real and algebraic groups used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
 Let \(G\) be a linear algebraic group over a field \(k\). Its **Lie
 algebra** is the tangent space at the identity:

@@ -11,7 +11,7 @@ The Renard--Trapa papers listed in the same task constitute a separate undertaki
 
 Fix the split real group, its connected double cover, the pseudospherical
 representations, and the parameter map \(D^t=d\Psi^t\) as in the
-[definitions](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/notation.md)
+[definitions](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/notation.md)
 and the [associated linear group](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/associated_linear_group.md).
 
 **Theorem A (ABPTV, Theorem 1.4).** For every classical group in the stated
@@ -137,11 +137,29 @@ formula, and the induced-representation decomposition; see its
 [verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
 The character-vanishing lemma, central-character definitions, and constituent
 existence and induction results have their own linked entries. The broader
-Lie-group case is not asserted. The six checked theorem entries now have
-status `proved`, and their two checked definition entries have status
-`formalized`. Their algebraic hypotheses are independent of the broader
+Lie-group case is not asserted. The eleven checked theorem entries now have
+status `proved` in the ABPTV topic, and its fourteen checked definition entries
+have status `formalized`. The earlier algebraic results are independent of the broader
 Lie-group notation entry; see the
 [admission decision](docs/knowledge/reviews/abptv-algebraic-admission-2026-10-31.md).
+
+The notation entry now defines compatible choices on the original groups
+and actual subgroups. Its 32 accompanying declarations and the seven shared
+unipotent-radical declarations complete the conditional defining content;
+see the [verification record](docs/knowledge/reviews/abptv-notation-definition-verification-2026-11-01.md).
+The original existence and comparison assertions remain explicit staged
+goals: [real-point Lie structures](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_points_lie_structure.md),
+[Borel--Cartan comparisons](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/borel_cartan_comparison.md),
+and [the connected double cover](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/connected_double_cover_existence.md).
+Both main theorem goals depend on those assertions. The conditional
+definitions do not prove them.
+
+The [pseudospherical, fine, and petite type definitions](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md)
+now use actual normalized compact root rotations and actual representation
+differentials. Their isomorphism and sign invariance and threshold
+implications are checked. The original rank-one, Weyl, extension, and
+linear-group assertions remain separate staged goals; see their
+[verification record](docs/knowledge/reviews/abptv-pseudospherical-verification-2026-11-01.md).
 
 The workshop requires checked Lean proofs, agreement between the written
 and formal statements, and records of the checked revisions, dependencies,

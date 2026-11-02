@@ -14,7 +14,12 @@ import LanglandsLean.AlgebraicGeometry.Gm
 import LanglandsLean.AlgebraicGeometry.Examples.Ga
 import LanglandsLean.AlgebraicGeometry.Examples.MuN
 import LanglandsLean.AlgebraicGeometry.Examples.GLn
+import LanglandsLean.AlgebraicGeometry.GeneralLinearHopf
 import LanglandsLean.AlgebraicGeometry.Examples.GLV
+import LanglandsLean.AlgebraicGeometry.RealPoints
+import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
+import LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup
+import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 
 /-!
 # AlgebraicGeometry umbrella

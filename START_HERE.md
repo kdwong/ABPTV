@@ -40,7 +40,7 @@ mathematical site provides the fully rendered formulas and linked concepts.
 |---|---|---|
 | I | Central double covers and lattices | [Commutator pairing](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/central_cover_pairing.md) |
 | II | Rank-one Weyl operators | [Operators and eigenspaces](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_weyl_operator.md) |
-| III | Pseudospherical types and distinguished factors | [Pseudospherical compact types](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md) |
+| III | Pseudospherical types and distinguished factors | [Pseudospherical compact types](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md) |
 | IV | Classical petite Weyl constituents | [Equality of Weyl constituents](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/petite_weyl_constituents.md) |
 | V | Intertwining operators and invariant forms | [Unitarity criterion](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/distinguished_unitarity_criterion.md) |
 | VI | Classical injection for real parameters | [Real-parameter theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_classical_injection.md) |
@@ -71,8 +71,32 @@ and the induced-representation decomposition. The preceding files contain
 the character-vanishing, existence, orthogonality, and induction arguments.
 See the [verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
 
-The next assertion in Division I is the
-[lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/lattice_radical.md).
+The [foundational notation entry](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/notation.md)
+now defines the compatible choices explicitly.
+Its covering and Hermitian constituents are treated in
+[CoveringSubgroups.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringSubgroups.lean)
+and [InvariantHermitianForms.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/InvariantHermitianForms.lean).
+The additional foundations are now in
+[CartanInvolution.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanInvolution.lean),
+[SmoothLocallyFinite.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothLocallyFinite.lean),
+and [HarishChandraModules.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HarishChandraModules.lean).
+The shared algebraic-group foundations are
+[RealPoints.lean](lean/LanglandsLean/AlgebraicGeometry/RealPoints.lean) and
+[CentralIsogeny.lean](lean/LanglandsLean/AlgebraicGroups/ReductiveGroups/CentralIsogeny.lean).
+The Lie-theoretic continuation adds
+[CartanDecomposition.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanDecomposition.lean),
+[AlgebraicSubgroup.lean](lean/LanglandsLean/AlgebraicGeometry/AlgebraicSubgroup.lean),
+[GeometricSubgroups.lean](lean/LanglandsLean/AlgebraicGroups/ReductiveGroups/GeometricSubgroups.lean),
+and [LieRootSystem.lean](lean/LanglandsLean/AlgebraicGroups/RootData/LieRootSystem.lean).
+The three principal definitions are now in
+[SplitRealGroup.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitRealGroup.lean),
+[CentralDoubleCover.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CentralDoubleCover.lean),
+and [HermitianHarishChandraModules.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HermitianHarishChandraModules.lean).
+The [current verification record](docs/knowledge/reviews/abptv-notation-definition-verification-2026-11-01.md)
+distinguishes these conditional definitions from the three remaining
+existence and comparison theorem goals, which are linked from the notation entry.
+The [lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/lattice_radical.md)
+remains a subsequent algebraic target.
 
 ## 4. Locate the material
 
@@ -90,19 +114,25 @@ The outline is available locally and in the
 [private repository](https://github.com/kdwong/ABPTV).
 The commutator-pairing lemma and the finite central-character theorem,
 together with the latter's intermediate results, have checked Lean proofs.
-The Lie-group extension of Proposition 2.2 remains separate. The six completed
-theorem entries now have status **proved**, and the two checked definitions
+The Lie-group extension of Proposition 2.2 remains separate. The 28 completed
+result entries have status **proved**, and the 17 checked definition entries
 have status **formalized**. They are under
 `docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/`.
 The remaining proposed assertions are still under `staged/`.
+
+ABPTV Definition 4.9 is formalized on specified normalized root rotations
+in [PseudosphericalTypes.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean).
+The rank-one geometric assertions and Proposition 5.2 remain separate goals;
+see the [verification record](docs/knowledge/reviews/abptv-pseudospherical-verification-2026-11-01.md).
 
 ## 6. The next session
 
 1. Review Divisions I and II with the collaborator and divide the initial work.
 2. Read the commutator-pairing and finite central-character proofs and their
    verification records.
-3. Continue with the lattice radical lemma in Division I.
-4. Review the shared notation entry as a prerequisite for the later Lie-group assertions.
+3. Address the separate real-point Lie-structure, Borel--Cartan comparison,
+   and connected-cover existence goals, retaining the existing definitions.
+4. Complete the lattice radical lemma before its application to the actual covering group.
 
 The general unitary Shimura conjecture remains distinguished from the two
 proved theorems that constitute the principal targets.

@@ -15,9 +15,7 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Section 13, equations (13.8)-(13.9), Theorem 13.10, page 738"
-    format: section
-    note: "J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Equations (13.8)-(13.9) and Theorem 13.10, p. 738
 generality:
   reviewed: true
   prompt: "Are real dominance, the Hermitian condition, normalization, and reducibility parameters retained?"
@@ -28,6 +26,8 @@ tags:
 ---
 
 # Unitarity and the Long Intertwining Operator
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Equations (13.8)-(13.9) and [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 738. This is the invariant-form criterion for real dominant parameters. The theorem concerns the distinguished constituent and positivity of the long intertwining operator on every compact type.
 
 Use the [[node:unitary_shimura.notation|split-group notation]] and fix an
 irreducible genuine [[node:unitary_shimura.pseudospherical_types|pseudospherical]]
@@ -62,7 +62,7 @@ T_\mu(\nu)=T(w_0,\mu,\widetilde\delta,\nu)\in\operatorname{End}(E_\mu).
 The compact-group invariant positive definite forms on \(V_\mu\) and
 \(V_{\mu_0}\) give the usual Hilbert space form on \(E_\mu\).
 
-**Theorem ([ABPTV, Theorem 13.10]).** Suppose that
+**Theorem ([ABPTV, Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Suppose that
 \(\nu\in\mathfrak a^*\) is real and dominant. Then
 \(J(\widetilde\delta,\nu)\) admits a nonzero invariant Hermitian form if
 and only if \(w_0\nu=-\nu\). When this condition holds, normalize the form
@@ -81,7 +81,7 @@ distinguished factor at parameter \(-\nu\), for real \(\nu\).
 The uniqueness and Weyl-orbit characterization of distinguished factors
 then give the Hermitian condition \(w_0\nu=-\nu\) when \(\nu\) is
 dominant. These principal-series duality assertions are the external
-representation-theoretic results used in [ABPTV, Theorem 13.10]; ABPTV cites
+representation-theoretic results used in [ABPTV, Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3); ABPTV cites
 Knapp, *Representation Theory of Semisimple Groups*, Chapter VII, and
 Barbasch's spherical-unitarity results for the linear case and the same
 argument for the cover.

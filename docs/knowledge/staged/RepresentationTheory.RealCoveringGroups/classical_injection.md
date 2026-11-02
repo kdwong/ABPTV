@@ -7,6 +7,8 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.borel_cartan_comparison
+- unitary_shimura.connected_double_cover_existence
 - unitary_shimura.associated_linear_group
 - unitary_shimura.real_classical_injection
 - unitary_shimura.complex_parameter_reduction
@@ -14,9 +16,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Theorem 1.4, page 703; Proposition 8.1, pages 724-726; Theorem 13.24, page 741"
-    format: section
-    note: "J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Theorem 1.4, p. 703; Proposition 8.1, pp. 724-726; Theorem 13.24, p.
+      741
 generality:
   reviewed: true
   prompt: "Does the main inclusion cover arbitrary complex parameters while keeping the classical-type and pseudospherical hypotheses?"
@@ -27,6 +28,8 @@ tags:
 ---
 
 # The Classical Unitary Shimura Injection
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 703; [Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 724-726; [Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The main injection is [ABPTV, Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3). [ABPTV, Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3) proves the real-parameter assertion, and [ABPTV, Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3) supplies the reduction used to obtain the full parameter statement.
 
 Let \(G\) be the split real form of a simple simply connected complex
 algebraic group of classical type. Let \(\widetilde G\to G\) be its
@@ -55,7 +58,7 @@ J_{G^\sharp}(\delta^\sharp,\lambda)\text{ is unitarizable}\}.
 The distinguished factors are those of the
 [[node:unitary_shimura.distinguished_factor|distinguished-factor theorem]].
 
-**Theorem (Adams--Barbasch--Paul--Trapa--Vogan, [ABPTV, Theorem 1.4]).**
+**Theorem (Adams--Barbasch--Paul--Trapa--Vogan, [ABPTV, Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3)).**
 For every pseudospherical \(\delta^\sharp\), the restriction of \(D^t\)
 is an injection
 \[

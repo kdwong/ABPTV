@@ -1,0 +1,681 @@
+--- a/Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean
++++ b/Compat/RingInverse.lean
+@@ -5,180 +5,17 @@
+ -/
+ module
+ 
+-public import Mathlib.Algebra.Group.Units.Hom
+-public import Mathlib.Algebra.GroupWithZero.Commute
+-public import Mathlib.Algebra.GroupWithZero.Hom
++public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+ 
+-/-!
+-# Further lemmas about units in a `MonoidWithZero` or a `GroupWithZero`.
++/-! The unit inverse lemma from Mathlib revision 2cabef97b63d3275776b8b060d802de6a6fa1055. Its older hom-class coercion spelling is used. -/
+ 
+--/
+-
+-@[expose] public section
+-
+-assert_not_exists DenselyOrdered MulAction Ring
+-
++public section
+ open scoped Ring
+-
+-variable {M M₀ G₀ M₀' G₀' F F' : Type*}
+-variable [MonoidWithZero M₀]
+-
+-section MonoidWithZero
+-
+-variable [MonoidWithZero M₀'] [FunLike F M₀ M₀']
++variable {M₀ M₀' F : Type*} [MonoidWithZero M₀] [MonoidWithZero M₀'] [FunLike F M₀ M₀']
+ 
+ protected theorem IsUnit.map_ringInverse [MonoidHomClass F M₀ M₀'] (f : F) {a : M₀} (h : IsUnit a) :
+     f a⁻¹ʳ = (f a)⁻¹ʳ := by
+-  lift a to M₀ˣ using h
+-  simpa [Ring.inverse_unit] using (Ring.inverse_unit (Units.map (.ofClass f) a)).symm
++  obtain ⟨a, rfl⟩ := h
++  simpa [Ring.inverse_unit] using (Ring.inverse_unit (Units.map ((f : M₀ →* M₀')) a)).symm
+ 
+-/-- A homomorphism which reflects units commutes with `Ring.inverse`. This does not require any
+-`IsUnit` assumption. The `IsLocalHom f` hypothesis is satisfied when `f` is an isomorphism.
+-Not marked `simp` to prevent frequent instance searches for `IsLocalHom _`. -/
+-theorem map_ringInverse [MonoidWithZeroHomClass F M₀ M₀'] (f : F) [IsLocalHom f] (a : M₀) :
+-    f a⁻¹ʳ = (f a)⁻¹ʳ := by
+-  by_cases h : IsUnit a
+-  · exact h.map_ringInverse f
+-  · rw [Ring.inverse_non_unit _ h, Ring.inverse_non_unit _ (h <| IsUnit.of_map f a ·), map_zero]
+ 
+-theorem isLocalHom_iff_map_ringInverse [MonoidWithZeroHomClass F M₀ M₀'] [Nontrivial M₀'] (f : F) :
+-    IsLocalHom f ↔ ∀ a, f a⁻¹ʳ = (f a)⁻¹ʳ := by
+-  refine ⟨fun _ ↦ map_ringInverse f, fun h ↦ ⟨fun a ha ↦ by_contra fun ha' ↦ ?_⟩⟩
+-  rw [Ring.isUnit_iff_inverse_ne_zero] at ha
+-  exact ha <| by rw [← h a, Ring.inverse_non_unit _ ha', map_zero]
+-
+-end MonoidWithZero
+-
+-section Monoid
+-
+-variable [Monoid M] [GroupWithZero G₀]
+-
+-lemma isLocalHom_of_exists_map_ne_one [FunLike F G₀ M] [MonoidHomClass F G₀ M] {f : F}
+-    (hf : ∃ x : G₀, f x ≠ 1) : IsLocalHom f where
+-  map_nonunit a h := by
+-    rcases eq_or_ne a 0 with (rfl | h)
+-    · obtain ⟨t, ht⟩ := hf
+-      refine (ht ?_).elim
+-      have := map_mul f t 0
+-      rw [← one_mul (f (t * 0)), mul_zero] at this
+-      exact (h.mul_right_cancel this).symm
+-    · exact ⟨⟨a, a⁻¹, mul_inv_cancel₀ h, inv_mul_cancel₀ h⟩, rfl⟩
+-
+-instance [FunLike F G₀ M₀] [MonoidWithZeroHomClass F G₀ M₀] [Nontrivial M₀]
+-    (f : F) : IsLocalHom f :=
+-  isLocalHom_of_exists_map_ne_one ⟨0, by simp⟩
+-
+--- not marked `simp` even at low priority because it applies unwanted in too many scenarios
+-theorem map_inv_eq_ringInverse_map [FunLike F G₀ M₀]
+-    [MonoidWithZeroHomClass F G₀ M₀] (f : F) (a : G₀) :
+-    f a⁻¹ = (f a)⁻¹ʳ := by
+-  obtain (rfl | ha) := eq_or_ne a 0
+-  · simp
+-  · simpa using IsUnit.mk0 a ha |>.map_ringInverse f
+-
+-end Monoid
+-
+-section GroupWithZero
+-
+-namespace Commute
+-
+-variable [GroupWithZero G₀] {a b c d : G₀}
+-
+-/-- The `MonoidWithZero` version of `div_eq_div_iff_mul_eq_mul`. -/
+-protected lemma div_eq_div_iff (hbd : Commute b d) (hb : b ≠ 0) (hd : d ≠ 0) :
+-    a / b = c / d ↔ a * d = c * b :=
+-  hbd.div_eq_div_iff_of_isUnit hb.isUnit hd.isUnit
+-
+-/-- The `MonoidWithZero` version of `mul_inv_eq_mul_inv_iff_mul_eq_mul`. -/
+-protected lemma mul_inv_eq_mul_inv_iff (hbd : Commute b d) (hb : b ≠ 0) (hd : d ≠ 0) :
+-    a * b⁻¹ = c * d⁻¹ ↔ a * d = c * b :=
+-  hbd.mul_inv_eq_mul_inv_iff_of_isUnit hb.isUnit hd.isUnit
+-
+-/-- The `MonoidWithZero` version of `inv_mul_eq_inv_mul_iff_mul_eq_mul`. -/
+-protected lemma inv_mul_eq_inv_mul_iff (hbd : Commute b d) (hb : b ≠ 0) (hd : d ≠ 0) :
+-    b⁻¹ * a = d⁻¹ * c ↔ d * a = b * c :=
+-  hbd.inv_mul_eq_inv_mul_iff_of_isUnit hb.isUnit hd.isUnit
+-
+-end Commute
+-
+-section MulZeroOneClass
+-
+-variable [GroupWithZero G₀] [MulZeroOneClass M₀'] [Nontrivial M₀'] [FunLike F G₀ M₀']
+-  [MonoidWithZeroHomClass F G₀ M₀']
+-  (f : F) {a : G₀}
+-
+-theorem map_ne_zero : f a ≠ 0 ↔ a ≠ 0 := by
+-  refine ⟨fun hfa ha => hfa <| ha.symm ▸ map_zero f, ?_⟩
+-  intro hx H
+-  lift a to G₀ˣ using isUnit_iff_ne_zero.mpr hx
+-  apply one_ne_zero (α := M₀')
+-  rw [← map_one f, ← Units.mul_inv a, map_mul, H, zero_mul]
+-
+-@[simp]
+-theorem map_eq_zero : f a = 0 ↔ a = 0 :=
+-  not_iff_not.1 (map_ne_zero f)
+-
+-end MulZeroOneClass
+-
+-section MonoidWithZero
+-
+-variable [GroupWithZero G₀] [Nontrivial M₀] [MonoidWithZero M₀'] [FunLike F G₀ M₀]
+-  [MonoidWithZeroHomClass F G₀ M₀] [FunLike F' G₀ M₀']
+-  (f : F) {a : G₀}
+-
+-theorem eq_on_inv₀ [MonoidWithZeroHomClass F' G₀ M₀'] (f g : F') (h : f a = g a) :
+-    f a⁻¹ = g a⁻¹ := by
+-  rcases eq_or_ne a 0 with (rfl | ha)
+-  · rw [inv_zero, map_zero, map_zero]
+-  · exact (IsUnit.mk0 a ha).eq_on_inv f g h
+-
+-end MonoidWithZero
+-
+-section GroupWithZero
+-
+-variable [GroupWithZero G₀] [GroupWithZero G₀'] [FunLike F G₀ G₀']
+-  [MonoidWithZeroHomClass F G₀ G₀'] (f : F) (a b : G₀)
+-
+-/-- A monoid homomorphism between groups with zeros sending `0` to `0` sends `a⁻¹` to `(f a)⁻¹`. -/
+-@[simp]
+-theorem map_inv₀ : f a⁻¹ = (f a)⁻¹ := by
+-  simpa using map_ringInverse f a
+-
+-@[simp]
+-theorem map_div₀ : f (a / b) = f a / f b :=
+-  map_div' f (map_inv₀ f) a b
+-
+-end GroupWithZero
+-
+-/-- We define the inverse as a `MonoidWithZeroHom` by extending the inverse map by zero
+-on non-units. -/
+-noncomputable def MonoidWithZero.inverse {M : Type*} [CommMonoidWithZero M] :
+-    M →*₀ M where
+-  toFun := Ring.inverse
+-  map_zero' := Ring.inverse_zero _
+-  map_one' := Ring.inverse_one _
+-  map_mul' x y := (Ring.mul_inverse_rev x y).trans (mul_comm _ _)
+-
+-@[simp]
+-theorem MonoidWithZero.coe_inverse {M : Type*} [CommMonoidWithZero M] :
+-    (MonoidWithZero.inverse : M → M) = Ring.inverse :=
+-  rfl
+-
+-@[simp]
+-theorem MonoidWithZero.inverse_apply {M : Type*} [CommMonoidWithZero M] (a : M) :
+-    MonoidWithZero.inverse a = a⁻¹ʳ :=
+-  rfl
+-
+-/-- Inversion on a commutative group with zero, considered as a monoid with zero homomorphism. -/
+-def invMonoidWithZeroHom {G₀ : Type*} [CommGroupWithZero G₀] : G₀ →*₀ G₀ :=
+-  { invMonoidHom with map_zero' := inv_zero }
+-
+-/-- If a monoid homomorphism `f` between two `GroupWithZero`s maps `0` to `0`, then it maps `x^n`,
+-`n : ℤ`, to `(f x)^n`. -/
+-@[simp]
+-theorem map_zpow₀ {F G₀ G₀' : Type*} [GroupWithZero G₀] [GroupWithZero G₀'] [FunLike F G₀ G₀']
+-    [MonoidWithZeroHomClass F G₀ G₀'] (f : F) (x : G₀) (n : ℤ) : f (x ^ n) = f x ^ n :=
+-  map_zpow' f (map_inv₀ f) x n
+-
+-end GroupWithZero
+-
+--- a/TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Coordinate/HopfAlgebra.lean
++++ b/TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Coordinate/HopfAlgebra.lean
+@@ -4,6 +4,7 @@
+ Authors: The Tau Ceti contributors
+ -/
+ module
++public import Compat.RingInverse
+ 
+ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+ public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
+--- a/TauCeti/Algebra/Coalgebra/Comodule/Cat.lean
++++ b/TauCeti/Algebra/Coalgebra/Comodule/Cat.lean
+@@ -101,14 +101,6 @@
+ /-- Addition of categorical morphisms is pointwise addition of comodule morphisms. -/
+ instance homAdd (M N : ComoduleCat.{u, v, w} R C) : Add (M ⟶ N) :=
+   inferInstanceAs (Add (Comodule.Hom R C M N))
+-
+-/-- Categorical morphisms reuse pointwise zero evaluation of comodule morphisms. -/
+-instance homIsZeroApply (M N : ComoduleCat.{u, v, w} R C) : IsZeroApply (M ⟶ N) :=
+-  inferInstanceAs (IsZeroApply (Comodule.Hom R C M N))
+-
+-/-- Categorical morphisms reuse pointwise addition evaluation of comodule morphisms. -/
+-instance homIsAddApply (M N : ComoduleCat.{u, v, w} R C) : IsAddApply (M ⟶ N) :=
+-  inferInstanceAs (IsAddApply (Comodule.Hom R C M N))
+ 
+ /-- Categorical morphisms form an additive commutative monoid under pointwise operations. -/
+ instance homAddCommMonoid (M N : ComoduleCat.{u, v, w} R C) : AddCommMonoid (M ⟶ N) :=
+--- a/TauCeti/Algebra/Coalgebra/Comodule/Hom.lean
++++ b/TauCeti/Algebra/Coalgebra/Comodule/Hom.lean
+@@ -87,12 +87,6 @@
+ @[simp]
+ theorem add_apply (f g : Hom R C M N) (m : M) : (f + g) m = f m + g m :=
+   rfl
+-
+-/-- The zero comodule morphism evaluates pointwise, as required by Mathlib's `FunLike` API. -/
+-instance : IsZeroApply (Hom R C M N) where
+-
+-/-- Addition of comodule morphisms evaluates pointwise, as required by Mathlib's `FunLike` API. -/
+-instance : IsAddApply (Hom R C M N) where
+ 
+ /-- Scalar multiplication of comodule morphisms is pointwise scalar multiplication. -/
+ @[simp]
+--- a/TauCeti/Algebra/Coalgebra/Comodule/Regular.lean
++++ b/TauCeti/Algebra/Coalgebra/Comodule/Regular.lean
+@@ -139,11 +139,13 @@
+             (Comodule.tensorCombine (R := R) (C := H) (M := H) (N := H) (a ⊗ₜ[R] b)) =
+           TensorProduct.map (LinearMap.mul' R H) (LinearMap.mul' R H)
+             (TensorProduct.tensorTensorTensorComm R H H H H (a ⊗ₜ[R] b)) := by
+-      induction a using TensorProduct.inductionOn with
++      induction a using TensorProduct.induction_on with
++      | zero => simp
+       | add a₁ a₂ ha₁ ha₂ =>
+         simp only [TensorProduct.add_tmul, map_add, ha₁, ha₂]
+       | tmul a₁ a₂ =>
+-        induction b using TensorProduct.inductionOn with
++        induction b using TensorProduct.induction_on with
++        | zero => simp
+         | add b₁ b₂ hb₁ hb₂ =>
+           simp only [TensorProduct.tmul_add, map_add, hb₁, hb₂]
+         | tmul b₁ b₂ => simp
+--- a/TauCeti/Algebra/Coalgebra/Comodule/TensorProduct.lean
++++ b/TauCeti/Algebra/Coalgebra/Comodule/TensorProduct.lean
+@@ -137,15 +137,18 @@
+           (tensorCombine (R := R) (C := C) (M := M) (N := N) (x ⊗ₜ[R] y) ⊗ₜ[R] z)) =
+       tensorCombine (R := R) (C := C) (M := M) (N := N ⊗[R] P)
+         (x ⊗ₜ[R] tensorCombine (R := R) (C := C) (M := N) (N := P) (y ⊗ₜ[R] z)) := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | add x₁ x₂ hx₁ hx₂ =>
+     simpa only [add_tmul, LinearMap.map_add] using congrArg₂ (· + ·) hx₁ hx₂
+   | tmul m c =>
+-    induction y using TensorProduct.inductionOn with
++    induction y using TensorProduct.induction_on with
++    | zero => simp
+     | add y₁ y₂ hy₁ hy₂ =>
+       simpa only [tmul_add, add_tmul, LinearMap.map_add] using congrArg₂ (· + ·) hy₁ hy₂
+     | tmul n d =>
+-      induction z using TensorProduct.inductionOn with
++      induction z using TensorProduct.induction_on with
++      | zero => simp
+       | add z₁ z₂ hz₁ hz₂ =>
+         simpa only [tmul_add, LinearMap.map_add] using congrArg₂ (· + ·) hz₁ hz₂
+       | tmul p e => simp [mul_assoc]
+@@ -174,7 +177,8 @@
+         (tensorCombine (R := R) (C := C) (M := R) (N := M)
+           ((r ⊗ₜ[R] (1 : C)) ⊗ₜ[R] x)) =
+       r • x := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | add x y hx hy =>
+     simpa only [tmul_add, LinearMap.map_add, smul_add] using congrArg₂ (· + ·) hx hy
+   | tmul m c =>
+@@ -197,7 +201,8 @@
+         (tensorCombine (R := R) (C := C) (M := M) (N := R)
+           (x ⊗ₜ[R] (r ⊗ₜ[R] (1 : C)))) =
+       r • x := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | add x y hx hy =>
+     simpa only [add_tmul, LinearMap.map_add, smul_add] using congrArg₂ (· + ·) hx hy
+   | tmul m c =>
+@@ -230,11 +235,13 @@
+     TensorProduct.map (TensorProduct.comm R M N).toLinearMap LinearMap.id
+         (tensorCombine (R := R) (C := C) (M := M) (N := N) (x ⊗ₜ[R] y)) =
+       tensorCombine (R := R) (C := C) (M := N) (N := M) (y ⊗ₜ[R] x) := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | add x₁ x₂ hx₁ hx₂ =>
+     simpa only [add_tmul, tmul_add, LinearMap.map_add] using congrArg₂ (· + ·) hx₁ hx₂
+   | tmul m c =>
+-    induction y using TensorProduct.inductionOn with
++    induction y using TensorProduct.induction_on with
++    | zero => simp
+     | add y₁ y₂ hy₁ hy₂ =>
+       simpa only [tmul_add, add_tmul, LinearMap.map_add] using congrArg₂ (· + ·) hy₁ hy₂
+     | tmul n d => simp [mul_comm]
+@@ -332,10 +339,12 @@
+         (tensorCombine (R := R) (C := A) (M := M) (N := N) (p ⊗ₜ[R] q)) =
+       (TensorProduct.AlgebraTensorModule.distribBaseChange R A M N).symm
+         (TensorProduct.comm R M A p ⊗ₜ[A] TensorProduct.comm R N A q) := by
+-  induction p using TensorProduct.inductionOn with
++  induction p using TensorProduct.induction_on with
++  | zero => simp
+   | add p p' hp hp' => simpa only [add_tmul, map_add] using congrArg₂ (fun a b ↦ a + b) hp hp'
+   | tmul m a =>
+-      induction q using TensorProduct.inductionOn with
++      induction q using TensorProduct.induction_on with
++      | zero => simp
+       | add q q' hq hq' =>
+           simpa only [tmul_add, map_add] using congrArg₂ (fun x y ↦ x + y) hq hq'
+       | tmul n b => simp
+@@ -360,10 +369,12 @@
+         TensorProduct.map (TensorProduct.assoc R M C C).toLinearMap
+           (TensorProduct.assoc R N C C).toLinearMap := by
+   refine TensorProduct.ext_fourfold' fun w x y z => ?_
+-  induction w using TensorProduct.inductionOn with
++  induction w using TensorProduct.induction_on with
++  | zero => simp
+   | add p q hp hq => simp only [add_tmul, map_add, hp, hq]
+   | tmul m a =>
+-    induction y using TensorProduct.inductionOn with
++    induction y using TensorProduct.induction_on with
++    | zero => simp
+     | add p q hp hq => simp only [add_tmul, tmul_add, map_add, hp, hq]
+     | tmul n b => simp [Algebra.TensorProduct.tmul_mul_tmul]
+ 
+--- a/TauCeti/Algebra/Coalgebra/Convolution.lean
++++ b/TauCeti/Algebra/Coalgebra/Convolution.lean
+@@ -321,19 +321,6 @@
+ variable [CommSemiring B] [Semiring B'] [Algebra B B'] [Algebra R B] [Algebra R B']
+   [IsScalarTower R B B']
+ 
+-/-- Taking coordinates in a basis of `B'` over `B` is linear over the convolution algebra with
+-coefficients in `B`, which acts on maps into `B'` through post-composition with
+-`algebraMap B B'`. -/
+-theorem _root_.Module.Basis.convCoordEquiv_convPostcomp_mul [_root_.Coalgebra R C]
+-    (b : Module.Basis ι B B') (f : WithConv (C →ₗ[R] B)) (φ : WithConv (C →ₗ[R] B')) (i : ι) :
+-    b.convCoordEquiv R C ((IsScalarTower.toAlgHom R B B').convPostcomp (C := C) f * φ) i =
+-      f * b.convCoordEquiv R C φ i := by
+-  ext c
+-  simp only [Module.Basis.convCoordEquiv_apply, AlgHom.convPostcomp_apply_ofConv,
+-    _root_.LinearMap.convMul_apply, _root_.LinearMap.comp_apply, ofConv_toConv]
+-  induction (CoalgebraStruct.comul c : C ⊗[R] C) with
+-  | tmul x y => simp [← Algebra.smul_def]
+-  | add x y hx hy => simp_all [map_add]
+ 
+ end Basis
+ 
+@@ -354,6 +341,7 @@
+     (hf : ∀ c, f c ∈ I) (hg : ∀ c, g c ∈ J) (c : C) : (f * g) c ∈ I * J := by
+   rw [convMul_apply]
+   induction (CoalgebraStruct.comul c : C ⊗[R] C) with
++  | zero => simp
+   | tmul x y => simpa using Ideal.mul_mem_mul (hf x) (hg y)
+   | add x y hx hy => simpa [map_add] using add_mem hx hy
+ 
+--- a/TauCeti/Algebra/Coalgebra/Subcoalgebra/Basic.lean
++++ b/TauCeti/Algebra/Coalgebra/Subcoalgebra/Basic.lean
+@@ -102,7 +102,7 @@
+   smul_mem {D} r {_} hc := D.carrier.smul_mem r hc
+ 
+ instance : PartialOrder (Subcoalgebra R C) :=
+-  .ofSetLike (Subcoalgebra R C)
++  .ofSetLike (Subcoalgebra R C) C
+ 
+ /-- The underlying submodule of a subcoalgebra. -/
+ @[expose] def toSubmodule (D : Subcoalgebra R C) : Submodule R C :=
+--- a/TauCeti/Algebra/Coalgebra/Subcomodule/Basic.lean
++++ b/TauCeti/Algebra/Coalgebra/Subcomodule/Basic.lean
+@@ -101,7 +101,7 @@
+   smul_mem {N} r {_} hm := N.carrier.smul_mem r hm
+ 
+ instance : PartialOrder (Subcomodule R C M) :=
+-  .ofSetLike (Subcomodule R C M)
++  .ofSetLike (Subcomodule R C M) M
+ 
+ /-- The underlying submodule of a subcomodule. -/
+ @[expose] def toSubmodule (N : Subcomodule R C M) : Submodule R M :=
+@@ -161,6 +161,7 @@
+   rw [← hx]
+   clear hx hm
+   induction x with
++  | zero => simpa using N.carrier.zero_mem
+   | tmul y c => simpa using N.carrier.smul_mem (f c) y.2
+   | add a b ha hb => simpa only [map_add] using add_mem ha hb
+ 
+@@ -329,8 +330,7 @@
+ theorem map_le_iff {A : Subcomodule R C M} {f : Comodule.Hom R C M N} {B : Subcomodule R C N} :
+     A.map f ≤ B ↔ ∀ ⦃m⦄, m ∈ A → f m ∈ B := by
+   rw [← toSubmodule_le_toSubmodule, map_toSubmodule, Submodule.map_le_iff_le_comap]
+-  simp only [IsConcreteLE.le_iff, Submodule.mem_comap, mem_toSubmodule,
+-    Comodule.Hom.coe_toLinearMap]
++  rfl
+ 
+ /-- The image construction is monotone in the source subcomodule. -/
+ theorem map_mono (f : Comodule.Hom R C M N) {A B : Subcomodule R C M} (hAB : A ≤ B) :
+--- a/TauCeti/Algebra/Coalgebra/Subcomodule/Finite.lean
++++ b/TauCeti/Algebra/Coalgebra/Subcomodule/Finite.lean
+@@ -76,7 +76,8 @@
+         ((Comodule.coact (R := R) (C := C) (M := M)).rTensor C x) i =
+       Comodule.coact (R := R) (C := C) (M := M)
+         (TensorProduct.equivFinsuppOfBasisRight b x i) := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | tmul m c => simp
+   | add x y hx hy => simp [hx, hy]
+ 
+@@ -87,7 +88,8 @@
+         ((TensorProduct.assoc R M C C).symm (m ⊗ₜ[R] x)) i =
+       m ⊗ₜ[R]
+         TensorProduct.rid R C ((b.coord i).lTensor C x) := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | tmul c d => simp
+   | add x y hx hy =>
+       simp only [TensorProduct.tmul_add, map_add, Finsupp.add_apply, hx, hy]
+--- a/TauCeti/Algebra/Coalgebra/Subcomodule/Induced.lean
++++ b/TauCeti/Algebra/Coalgebra/Subcomodule/Induced.lean
+@@ -126,6 +126,7 @@
+       ((SMulMemClass.subtype N).rTensor C).rTensor C
+         ((TensorProduct.assoc R N C C).symm (Coalgebra.comul.lTensor N t)) := by
+   induction t with
++  | zero => simp
+   | tmul n c =>
+       simp only [LinearMap.rTensor_def, LinearMap.lTensor_def, TensorProduct.map_tmul,
+         LinearMap.id_coe, id_eq]
+--- a/TauCeti/Algebra/HopfAlgebra/Basic.lean
++++ b/TauCeti/Algebra/HopfAlgebra/Basic.lean
+@@ -45,34 +45,36 @@
+ theorem coe_comp_antipode (φ : F) :
+     (φ : A →ₗ[R] B).comp (HopfAlgebra.antipode R (A := A)) =
+       (HopfAlgebra.antipode R (A := B)).comp (φ : A →ₗ[R] B) := by
+-  have hφ : (CoalgHom.ofClass φ).toLinearMap = (φ : A →ₗ[R] B) := by
++  have hφ : ((φ : A →ₗc[R] B)).toLinearMap = (φ : A →ₗ[R] B) := by
+     ext a
+     simp
++  have hφa : (φ : A →ₐ[R] B).toLinearMap = (φ : A →ₗ[R] B) := by
++    ext a
++    rfl
+   apply WithConv.toConv_injective
+   apply left_inv_eq_right_inv (a := toConv (φ : A →ₗ[R] B))
+   · apply WithConv.ofConv_injective
+     calc
+-      _ = (AlgHom.ofClass φ).toLinearMap.comp
++      _ = ((φ : A →ₐ[R] B)).toLinearMap.comp
+           (toConv (HopfAlgebra.antipode R (A := A)) *
+             toConv (LinearMap.id : A →ₗ[R] A)).ofConv := by
+-        simpa only [ofConv_toConv, AlgHom.toLinearMap_eq_coe,
+-          AlgHomClass.linearMapOfClass_ofClass, LinearMap.comp_id] using
+-          (LinearMap.algHom_comp_convMul_distrib (AlgHom.ofClass φ)
++        simpa only [ofConv_toConv, hφa, LinearMap.comp_id] using
++          (LinearMap.algHom_comp_convMul_distrib ((φ : A →ₐ[R] B))
+             (toConv (HopfAlgebra.antipode R)) (toConv LinearMap.id)).symm
+       _ = _ := by
+         rw [LinearMap.antipode_mul_id]
+-        exact LinearMap.algHom_comp_convOne (AlgHom.ofClass φ)
++        exact LinearMap.algHom_comp_convOne ((φ : A →ₐ[R] B))
+   · apply WithConv.ofConv_injective
+     calc
+       _ = (toConv (LinearMap.id : B →ₗ[R] B) *
+           toConv (HopfAlgebra.antipode R (A := B))).ofConv.comp
+-          (CoalgHom.ofClass φ).toLinearMap := by
++          ((φ : A →ₗc[R] B)).toLinearMap := by
+         simpa only [ofConv_toConv, hφ, LinearMap.id_comp] using
+           (LinearMap.convMul_comp_coalgHom_distrib (toConv LinearMap.id)
+-            (toConv (HopfAlgebra.antipode R)) (CoalgHom.ofClass φ)).symm
++            (toConv (HopfAlgebra.antipode R)) ((φ : A →ₗc[R] B))).symm
+       _ = _ := by
+         rw [LinearMap.id_mul_antipode]
+-        exact LinearMap.convOne_comp_coalgHom (CoalgHom.ofClass φ)
++        exact LinearMap.convOne_comp_coalgHom ((φ : A →ₗc[R] B))
+ 
+ /-- A bialgebra-hom-like map between Hopf algebras commutes with the antipodes, pointwise. -/
+ @[simp]
+--- a/TauCeti/Algebra/HopfAlgebra/HopfIdeal/Basic.lean
++++ b/TauCeti/Algebra/HopfAlgebra/HopfIdeal/Basic.lean
+@@ -102,7 +102,7 @@
+   smul_mem {I} h {_} hx := I.carrier.mul_mem_left h hx
+ 
+ instance : PartialOrder (HopfIdeal R H) :=
+-  .ofSetLike (HopfIdeal R H)
++  .ofSetLike (HopfIdeal R H) H
+ 
+ /-- The underlying ideal of a Hopf ideal. -/
+ @[expose] def toIdeal (I : HopfIdeal R H) : Ideal H :=
+--- a/TauCeti/Algebra/HopfAlgebra/HopfIdeal/Map.lean
++++ b/TauCeti/Algebra/HopfAlgebra/HopfIdeal/Map.lean
+@@ -147,7 +147,7 @@
+     [(Ideal.map (f : H →+* K) I.toIdeal).IsTwoSided] :
+     I.map f ≤ J ↔ ∀ ⦃x : H⦄, x ∈ I → f x ∈ J := by
+   rw [← toIdeal_le_toIdeal, map_toIdeal, Ideal.map_le_iff_le_comap]
+-  simp only [IsConcreteLE.le_iff, Ideal.mem_comap, mem_toIdeal, RingHom.coe_coe]
++  simp only [SetLike.le_def, Ideal.mem_comap, mem_toIdeal, RingHom.coe_coe]
+ 
+ /-- For a surjective morphism, membership in the image Hopf ideal means being the value
+ of a member. -/
+--- a/TauCeti/Algebra/HopfAlgebra/TensorShear.lean
++++ b/TauCeti/Algebra/HopfAlgebra/TensorShear.lean
+@@ -91,6 +91,7 @@
+     includeLeft_apply, AlgHom.convMul_apply]
+   congr 1
+   induction Coalgebra.comul (R := R) b with
++  | zero => simp
+   | tmul x y =>
+     -- Expand the convolution inverse's antipode action on this pure tensor.
+     change (HopfAlgebra.antipodeAlgHom R H x ⊗ₜ[R] 1) * (1 ⊗ₜ[R] y) = _
+@@ -121,10 +122,12 @@
+       tensorShearMulLeftInvRight (R := R) y =
+         Φ (TensorProduct.assoc R H H H ((Coalgebra.comul (R := R)).rTensor H y)) := by
+     induction y with
++    | zero => simp
+     | add y z hy hz => simp only [map_add, hy, hz]
+     | tmul a b =>
+       simp only [tensorShearMulLeftInvRight_tmul, LinearMap.rTensor_tmul]
+       induction Coalgebra.comul (R := R) a with
++      | zero => simp
+       | add y z hy hz => simp only [add_mul, map_add, TensorProduct.add_tmul, hy, hz]
+       | tmul c d => simp [Φ]
+   have hΦ : Φ ∘ₗ (Coalgebra.comul (R := R) (A := H)).lTensor H =
+--- a/TauCeti/Algebra/TensorProduct/BaseChange.lean
++++ b/TauCeti/Algebra/TensorProduct/BaseChange.lean
+@@ -88,7 +88,8 @@
+         ((TensorProduct.AlgebraTensorModule.distribBaseChange R A M N).symm
+           (y ⊗ₜ[A] ((1 : A) ⊗ₜ[R] n)))) =
+       TensorProduct.lid R M (l.rTensor M y) ⊗ₜ[R] n := by
+-  induction y using TensorProduct.inductionOn with
++  induction y using TensorProduct.induction_on with
++  | zero => simp
+   | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
+   | tmul a m =>
+     rw [← TensorProduct.AlgebraTensorModule.distribBaseChange_tmul, LinearEquiv.symm_apply_apply]
+@@ -117,10 +118,12 @@
+   Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct
+     (_root_.TensorProduct.AlgebraTensorModule.distribBaseChange K L A B)
+     (fun l₁ l₂ z₁ z₂ => by
+-      induction z₁ using TensorProduct.inductionOn with
++      induction z₁ using TensorProduct.induction_on with
++      | zero => simp
+       | add x y hx hy => simp [TensorProduct.tmul_add, add_mul, hx, hy]
+       | tmul a₁ b₁ =>
+-        induction z₂ using TensorProduct.inductionOn with
++        induction z₂ using TensorProduct.induction_on with
++        | zero => simp
+         | add x y hx hy => simp [TensorProduct.tmul_add, mul_add, hx, hy]
+         | tmul a₂ b₂ => simp [Algebra.TensorProduct.tmul_mul_tmul])
+     (by simp [Algebra.TensorProduct.one_def])
+@@ -363,7 +366,8 @@
+ /-- The scalar-factor action is semilinear for the corresponding automorphism of `L`. -/
+ theorem smul_smulₛₗ (σ : L ≃ₐ[K] L) (a : L) (x : L ⊗[K] A) :
+     σ • (a • x) = σ a • σ • x := by
+-  induction x using TensorProduct.inductionOn with
++  induction x using TensorProduct.induction_on with
++  | zero => simp
+   | add x y hx hy => simp [smul_add, hx, hy]
+   | tmul b x => simp [TensorProduct.smul_tmul']
+ 
+@@ -484,7 +488,8 @@
+ /-- For `L`-automorphisms acting on `L`, the right-factor action is `baseChangeAutHom`. -/
+ theorem rightMulSemiringAction_smul_eq_baseChangeAutHom (σ : L ≃ₐ[K] L) (z : A ⊗[K] L) :
+     σ • z = TauCeti.Algebra.TensorProduct.baseChangeAutHom A L σ z := by
+-  induction z using TensorProduct.inductionOn with
++  induction z using TensorProduct.induction_on with
++  | zero => simp
+   | tmul a x => simp
+   | add x y hx hy => simp only [smul_add, map_add, hx, hy]
+ 
+--- a/TauCeti/CategoryTheory/Comma/Over.lean
++++ b/TauCeti/CategoryTheory/Comma/Over.lean
+@@ -49,30 +49,6 @@
+     [IsIso φ] : IsIso φ.left :=
+   (Over.forget X).map_isIso φ
+ 
+-/-- Base change along `f : T ⟶ S` of a morphism `g : A ⟶ B` over `S` is the pullback of `g.left`
+-along the projection `B ×_S T ⟶ B`: the square formed by `A ×_S T ⟶ B ×_S T`, the two first
+-projections and `g.left` is cartesian. -/
+-theorem isPullback_pullback_map_left {C : Type u} [Category.{v} C] {S T : C} (f : T ⟶ S)
+-    [HasPullbacksAlong f] {A B : Over S} (g : A ⟶ B) :
+-    IsPullback ((Over.pullback f).map g).left (pullback.fst A.hom f) (pullback.fst B.hom f)
+-      g.left := by
+-  refine IsPullback.of_right ?_ (by simp) (IsPullback.of_hasPullback B.hom f).flip
+-  simpa using (IsPullback.of_hasPullback A.hom f).flip
+-
+-/-- The identification `T ×_S X ≅ T ×_{S'} (S' ×_S X)` of the two base changes of `f : X ⟶ S` to
+-an object `T` over `S'`, where `T` lies over `S` through `g : S' ⟶ S`, commutes with the morphisms
+-induced by a morphism `φ : T ⟶ T'` over `S'`. -/
+-@[reassoc]
+-theorem pullbackRightPullbackFstIso_inv_comp_pullback_map {C : Type u} [Category.{v} C]
+-    [HasPullbacks C] {S S' X : C} (f : X ⟶ S) (g : S' ⟶ S) {T T' : Over S'} (φ : T ⟶ T') :
+-    (pullbackRightPullbackFstIso g f T.hom).inv ≫ ((Over.pullback (pullback.fst g f)).map φ).left =
+-      ((Over.pullback f).map ((Over.map g).map φ)).left ≫
+-        (pullbackRightPullbackFstIso g f T'.hom).inv := by
+-  apply pullback.hom_ext
+-  · simp
+-  · apply pullback.hom_ext
+-    · simp
+-    · simp
+ 
+ end Over
+ 
+--- a/TauCeti/LinearAlgebra/Matrix/NonsingularInverse.lean
++++ b/TauCeti/LinearAlgebra/Matrix/NonsingularInverse.lean
+@@ -35,7 +35,16 @@
+     A⁻¹.map f = (A.map f)⁻¹ := by
+   have hdet : f A.det = (A.map f).det := RingHom.map_det (f : R →+* S) A
+   have hadj : A.adjugate.map f = (A.map f).adjugate := RingHom.map_adjugate (f : R →+* S) A
+-  rw [inv_def, inv_def, ← hdet, ← hadj, ← map_ringInverse f]
++  have hi (a : R) : f (Ring.inverse a) = Ring.inverse (f a) := by
++    by_cases ha : IsUnit a
++    · obtain ⟨u, rfl⟩ := ha
++      change f (Ring.inverse (u : R)) =
++        Ring.inverse (↑(Units.map (f : R →+* S).toMonoidHom u) : S)
++      rw [Ring.inverse_unit, Ring.inverse_unit]
++      exact congrArg Units.val (map_inv (Units.map (f : R →+* S).toMonoidHom) u)
++    · rw [Ring.inverse_non_unit _ ha, map_zero,
++        Ring.inverse_non_unit _ (fun h => ha (isUnit_of_map_unit f a h))]
++  rw [inv_def, inv_def, ← hdet, ← hadj, ← hi]
+   ext i j
+   simp
+ 
+--- a/TauCeti/LinearAlgebra/TensorProduct/Basic.lean
++++ b/TauCeti/LinearAlgebra/TensorProduct/Basic.lean
+@@ -105,7 +105,8 @@
+     (phi : N' →ₗ[R] R) (f : M →ₗ[R] M') (g : N →ₗ[R] N') (t : M ⊗[R] N) :
+     tensorComponent phi (TensorProduct.map f g t) =
+       f (tensorComponent (phi.comp g) t) := by
+-  induction t using TensorProduct.inductionOn with
++  induction t using TensorProduct.induction_on with
++  | zero => simp
+   | add x y hx hy => simp only [map_add, hx, hy]
+   | tmul m n => simp
+ 
+@@ -120,10 +121,12 @@
+ theorem tensorComponent_assoc_symm (phi : P →ₗ[R] R) (u : M ⊗[R] (N ⊗[R] P)) :
+     LinearMap.tensorComponent phi ((TensorProduct.assoc R M N P).symm u) =
+       (LinearMap.tensorComponent phi).lTensor M u := by
+-  induction u using TensorProduct.inductionOn with
++  induction u using TensorProduct.induction_on with
++  | zero => simp
+   | add u v hu hv => simp only [map_add, hu, hv]
+   | tmul m v =>
+-    induction v using TensorProduct.inductionOn with
++    induction v using TensorProduct.induction_on with
++    | zero => simp
+     | add v w hv hw => simp only [tmul_add, map_add, hv, hw]
+     | tmul n p =>
+       simp only [TensorProduct.assoc_symm_tmul, LinearMap.tensorComponent_tmul,
+@@ -153,7 +156,8 @@
+ @[simp]
+ theorem rid_rTensor_apply (f : M →ₗ[R] N) (t : M ⊗[R] R) :
+     TensorProduct.rid R N (rTensor R f t) = f (TensorProduct.rid R M t) := by
+-  induction t using TensorProduct.inductionOn with
++  induction t using TensorProduct.induction_on with
++  | zero => simp
+   | tmul m r => simp
+   | add x y hx hy => simp only [map_add, hx, hy]
+ 
+--- a/TauCeti/RingTheory/Flat/TensorProduct.lean
++++ b/TauCeti/RingTheory/Flat/TensorProduct.lean
+@@ -136,6 +136,7 @@
+         ((AlgebraTensorModule.assoc R B B A M N).restrictScalars R).toLinearMap := by
+     refine TensorProduct.ext' fun x n ↦ ?_
+     induction x with
++    | zero => simp
+     | tmul a m => simp
+     | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
+   rw [h]

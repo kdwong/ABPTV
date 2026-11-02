@@ -13,8 +13,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Introduction, p. 702; equations (13.1)-(13.2), pp. 736-737"
-    format: section
+    locator: Rank-one complementary-series example, p. 702; equations (13.1)-(13.2),
+      pp. 736-737
 generality:
   reviewed: true
   prompt: "Does the scalar calculation distinguish the finite Weyl calculation from the analytic complementary-series assertion?"
@@ -25,6 +25,8 @@ tags:
 ---
 
 # The Rank-One Parameter Scaling and the Endpoint Radical
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Rank-one complementary-series example, p. 702; equations (13.1)-(13.2), pp. 736-737. The paper gives the parameter scaling and the rank-one Weyl factor. The explicit endpoint-radical calculation below is an auxiliary linear-algebra consequence; it does not itself establish the complete analytic complementary series.
 
 Let \(W=\{1,s\}\) act on a Hermitian space \(E=E_+\oplus E_-\),
 where \(s\) acts by \(+1\) on \(E_+\) and \(-1\) on \(E_-\).
@@ -52,4 +54,4 @@ This finite-dimensional calculation verifies the factor of two and the
 endpoint behavior. To identify the complementary series of the group,
 one must additionally identify the factor with the actual compact-type
 intertwining operator and apply the invariant-form criterion. The complete
-rank-one complementary-series sets are stated in [ABPTV, p. 702].
+rank-one complementary-series sets are stated in [ABPTV, p. 702](https://doi.org/10.1090/S0894-0347-06-00530-3).

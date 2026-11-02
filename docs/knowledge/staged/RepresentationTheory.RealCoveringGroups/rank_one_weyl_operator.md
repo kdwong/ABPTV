@@ -10,8 +10,8 @@ uses:
   - unitary_shimura.notation
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Equations (13.1)-(13.5), pp. 736-737"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Equations (13.1)-(13.5), pp. 736-737
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -22,6 +22,8 @@ tags:
 ---
 
 # Rank-one Weyl operators and their ordered products
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Equations (13.1)-(13.5), pp. 736-737. These are the paper's rank-one Weyl factors, their parameter-dependent products, and the relations used for the standard operators.
 
 Let \(W\) be a finite Weyl group with chosen simple reflections and let
 \(\sigma:W\to\operatorname{U}(E)\) be a unitary representation on a
@@ -67,7 +69,3 @@ The projections above commute because they belong to a single involution.
 No assertion that products belonging to different simple reflections are
 positive semidefinite is made. Positivity of the long operator is supplied
 by its interpretation as an invariant Hermitian form.
-
-**Source.** ABPTV, equations (13.1)--(13.5), pp. 736--737. The paper explicitly
-omits the proof of independence of reduced expressions; choosing an expression
-as part of the datum suffices for the comparison below.

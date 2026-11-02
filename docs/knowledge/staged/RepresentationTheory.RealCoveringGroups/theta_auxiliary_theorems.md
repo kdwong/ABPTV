@@ -13,9 +13,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Facts 0-2, equations (14.3)-(14.5), Lemmas 14.6 and 14.8, and their proofs, pages 743-750"
-    format: section
-    note: "External inputs are [Ba1], [AB, Theorem 8.4], [Li1], [Li2], [Li3], [Li4] and [Pr]. J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Facts 0(a)-0(b), 1, and 2, pp. 743-744; equations (14.3)-(14.5), pp.
+      744-745; Lemmas 14.6 and 14.8 and their proofs, pp. 745-750
 generality:
   reviewed: true
   prompt: "Are the rank bounds, the meaning of real coordinates, and the external classification inputs retained exactly?"
@@ -26,6 +25,8 @@ tags:
 ---
 
 # Auxiliary Theorems for the Symplectic Unitarity Equivalence
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Facts 0(a)-0(b), 1, and 2, pp. 743-744; equations (14.3)-(14.5), pp. 744-745; Lemmas 14.6 and 14.8 and their proofs, pp. 745-750. This entry collects the auxiliary bounds, low-rank assertions, and positivity results used in Section 14. The paper gives distinct justifications for these assertions; their conjunction is not a single numbered ABPTV theorem.
 
 Fix the [[node:unitary_shimura.theta_correspondence|theta-correspondence choices]]
 and a positive integer \(n\). For every nonnegative integer \(m\), put

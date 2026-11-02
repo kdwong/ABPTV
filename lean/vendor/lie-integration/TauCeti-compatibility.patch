@@ -1,0 +1,518 @@
+--- a/TauCeti/Algebra/Group/Action/Pow.lean
++++ b/TauCeti/Algebra/Group/Action/Pow.lean
+@@ -54,3 +54,4 @@
+   rw [← Nat.sub_add_cancel hmn, pow_add, ← smul_eq_mul, smul_assoc, h, smul_zero]
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Basic.lean
++++ b/TauCeti/Algebra/Lie/Basic.lean
+@@ -472,3 +472,4 @@
+   exact LinearMap.ext fun m => LinearMap.mem_eqLocus.mp (hle (LieSubmodule.mem_top m))
+ 
+ end LinearMap
++
+--- a/TauCeti/Algebra/Lie/CompleteReducibility.lean
++++ b/TauCeti/Algebra/Lie/CompleteReducibility.lean
+@@ -431,3 +431,4 @@
+ end Invariant
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/GeneralLinear/Basic.lean
++++ b/TauCeti/Algebra/Lie/GeneralLinear/Basic.lean
+@@ -364,3 +364,4 @@
+   exact center_matrix_ne_bot R n (LieAlgebra.center_eq_bot R (Matrix n n R))
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/GeneralLinear/Finrank.lean
++++ b/TauCeti/Algebra/Lie/GeneralLinear/Finrank.lean
+@@ -76,7 +76,7 @@
+       apply neg_add_eq_zero.mpr
+       apply Finset.sum_congr rfl
+       intro k _
+-      rw [dite_eq_right k.property]
++      rw [dif_neg k.property]
+       rfl⟩
+   left_inv A := by
+     apply Subtype.ext
+@@ -93,7 +93,7 @@
+     · rfl
+   right_inv g := by
+     funext p
+-    exact dite_eq_right p.property
++    exact dif_neg p.property
+ 
+ /-- The free entry coordinates read the corresponding matrix entries. -/
+ @[simp]
+@@ -151,7 +151,7 @@
+ 
+ section Finrank
+ 
+-variable (R n) [CommRing R] [StrongRankCondition R]
++variable (R n) [CommRing R] [Nontrivial R] [StrongRankCondition R]
+ 
+ /-- **The rank of `sl n R`**: `finrank R (sl n R) = (card n) ^ 2 - 1`.
+ 
+@@ -161,7 +161,10 @@
+ theorem finrank_sl :
+     finrank R (SpecialLinear.sl n R) = Fintype.card n ^ 2 - 1 := by
+   rcases isEmpty_or_nonempty n with hn | ⟨⟨i₀⟩⟩
+-  · simp [Module.finrank_zero_of_subsingleton]
++  · have : IsEmpty n := hn
++    have : Subsingleton (SpecialLinear.sl n R) := inferInstance
++    rw [Module.finrank_zero_of_subsingleton]
++    simp
+   · rw [(specialLinearEntryEquiv (R := R) i₀).finrank_eq]
+     simp [Fintype.card_subtype_compl, sq]
+ 
+@@ -219,3 +222,4 @@
+ end Field
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Matrix/Single.lean
++++ b/TauCeti/Algebra/Lie/Matrix/Single.lean
+@@ -83,3 +83,4 @@
+   simp [two_mul, single_add, single_neg, sub_eq_add_neg]
+ 
+ end Matrix
++
+--- a/TauCeti/Algebra/Lie/Sl2/Basic.lean
++++ b/TauCeti/Algebra/Lie/Sl2/Basic.lean
+@@ -599,3 +599,4 @@
+ end Perfect
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Sl2/Casimir.lean
++++ b/TauCeti/Algebra/Lie/Sl2/Casimir.lean
+@@ -313,3 +313,4 @@
+ end Irreducible
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Sl2/Classification.lean
++++ b/TauCeti/Algebra/Lie/Sl2/Classification.lean
+@@ -230,3 +230,4 @@
+ end Sl2Std
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Sl2/CompleteReducibility.lean
++++ b/TauCeti/Algebra/Lie/Sl2/CompleteReducibility.lean
+@@ -157,3 +157,4 @@
+     (toLieSubalgebra_isSl2Triple_single_eq_top (R := K) (zero_ne_one : (0 : Fin 2) ≠ 1)) N
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Sl2/Spectrum.lean
++++ b/TauCeti/Algebra/Lie/Sl2/Spectrum.lean
+@@ -398,3 +398,4 @@
+   TauCeti.exists_int_of_hasEigenvalue (M := M) t (α.hasEigenvalueAt h)
+ 
+ end IsSl2Triple
++
+--- a/TauCeti/Algebra/Lie/Sl2/Standard.lean
++++ b/TauCeti/Algebra/Lie/Sl2/Standard.lean
+@@ -112,7 +112,7 @@
+ 
+ The construction and the bracket identities are stated over an arbitrary commutative ring. The
+ Cartan eigenspaces and the kernels of the raising and lowering operators need the integer
+-coefficients `i`, `n - i` and `2(i - j)` only to be torsion-free (`HasUniqueDiv K`), while
++coefficients `i`, `n - i` and `2(i - j)` only to be torsion-free (`IsAddTorsionFree K`), while
+ `TauCeti.Sl2Std.eigenspace_diag_eq_bot` requires `NoZeroDivisors K` to cancel an arbitrary scalar
+ `n - 2i - μ`. The multiplicity count holds over any nontrivial commutative ring without additive
+ torsion; a field of characteristic zero is used for irreducibility, where the ladder coefficients
+@@ -266,12 +266,12 @@
+     raise K n (lower K n v) i = (((i : ℕ) : K) + 1) * ((n : K) - (i : ℕ)) * v i := by
+   by_cases h : (i : ℕ) < n
+   · have hidx : (⟨(i : ℕ) + 1 - 1, by omega⟩ : Fin (n + 1)) = i := by ext; simp
+-    rw [raise_apply, dite_eq_left h, lower_apply, dite_eq_left (Nat.succ_pos _)]
++    rw [raise_apply, dif_pos h, lower_apply, dif_pos (Nat.succ_pos _)]
+     simp only [hidx]
+     push_cast
+     ring
+   · have hi : (i : ℕ) = n := by omega
+-    rw [raise_apply, dite_eq_right h, hi]
++    rw [raise_apply, dif_neg h, hi]
+     ring
+ 
+ /-- Lowering after raising is diagonal, with eigenvalue `i(n - i + 1)` at index `i`. -/
+@@ -280,12 +280,12 @@
+   by_cases h : 0 < (i : ℕ)
+   · have hlt : (i : ℕ) - 1 < n := by omega
+     have hidx : (⟨(i : ℕ) - 1 + 1, by omega⟩ : Fin (n + 1)) = i := by ext; simp; omega
+-    rw [lower_apply, dite_eq_left h, raise_apply, dite_eq_left hlt]
++    rw [lower_apply, dif_pos h, raise_apply, dif_pos hlt]
+     simp only [hidx]
+     rw [Nat.cast_sub h, Nat.cast_one]
+     ring
+   · have hi : (i : ℕ) = 0 := by omega
+-    rw [lower_apply, dite_eq_right h, hi]
++    rw [lower_apply, dif_neg h, hi]
+     ring
+ 
+ /-- The `sl₂` relation `⁅e, f⁆ = h` for the ladder operators: the two diagonal operators of
+@@ -305,10 +305,10 @@
+     LinearMap.smul_apply, smul_apply, diag_apply (raise K n v), raise_apply (diag K n v),
+     raise_apply v]
+   by_cases h : (i : ℕ) < n
+-  · rw [dite_eq_left h, dite_eq_left h, diag_apply]
++  · rw [dif_pos h, dif_pos h, diag_apply]
+     push_cast
+     ring
+-  · rw [dite_eq_right h, dite_eq_right h]
++  · rw [dif_neg h, dif_neg h]
+     ring
+ 
+ /-- The `sl₂` relation `⁅h, f⁆ = -2f` for the ladder operators. -/
+@@ -319,10 +319,10 @@
+     LinearMap.neg_apply, neg_apply, LinearMap.smul_apply, smul_apply, diag_apply (lower K n v),
+     lower_apply (diag K n v), lower_apply v]
+   by_cases h : 0 < (i : ℕ)
+-  · rw [dite_eq_left h, dite_eq_left h, diag_apply]
++  · rw [dif_pos h, dif_pos h, diag_apply]
+     rw [Nat.cast_sub h, Nat.cast_one]
+     ring
+-  · rw [dite_eq_right h, dite_eq_right h]
++  · rw [dif_neg h, dif_neg h]
+     ring
+ 
+ /-! ### The representation -/
+@@ -353,8 +353,8 @@
+   inferInstanceAs (Nontrivial (Fin (n + 1) → K))
+ instance [Subsingleton K] : Subsingleton (Sl2Std K n) :=
+   inferInstanceAs (Subsingleton (Fin (n + 1) → K))
+-instance [HasUniqueDiv K] : HasUniqueDiv (Sl2Std K n) :=
+-  inferInstanceAs (HasUniqueDiv (Fin (n + 1) → K))
++instance [IsAddTorsionFree K] : IsAddTorsionFree (Sl2Std K n) :=
++  inferInstanceAs (IsAddTorsionFree (Fin (n + 1) → K))
+ 
+ /-- The coordinate basis `v₀, …, vₙ` of `V(n)`, a weight basis for the Cartan operator. -/
+ noncomputable def basis : Basis (Fin (n + 1)) K (Sl2Std K n) :=
+@@ -428,26 +428,26 @@
+     intro j hj
+     rw [raise_apply]
+     by_cases hjn : (j : ℕ) < n
+-    · rw [dite_eq_left hjn, basis_apply, ite_eq_right, mul_zero]
++    · rw [dif_pos hjn, basis_apply, if_neg, mul_zero]
+       intro hc
+       have := congrArg Fin.val hc
+       simp only at this
+       omega
+-    · rw [dite_eq_right hjn]
++    · rw [dif_neg hjn]
+   funext j
+   rw [smul_apply, basis_apply]
+   by_cases hj : (j : ℕ) + 1 = (i : ℕ)
+   · have hjn : (j : ℕ) < n := by omega
+     have h1 : (⟨(j : ℕ) + 1, by omega⟩ : Fin (n + 1)) = i := by ext; simp [hj]
+     have h2 : j = (⟨(i : ℕ) - 1, by omega⟩ : Fin (n + 1)) := by ext; simp; omega
+-    rw [raise_apply, dite_eq_left hjn, basis_apply, h1, ite_eq_left rfl, ite_eq_left h2, ← hj]
++    rw [raise_apply, dif_pos hjn, basis_apply, h1, if_pos rfl, if_pos h2, ← hj]
+     push_cast
+     ring
+   · rw [hjne j hj]
+     rcases Nat.eq_zero_or_pos (i : ℕ) with hi0 | hi0
+     · have hc0 : ((i : ℕ) : K) = 0 := by rw [hi0]; simp
+       rw [hc0, zero_mul]
+-    · rw [ite_eq_right, mul_zero]
++    · rw [if_neg, mul_zero]
+       intro hc
+       have := congrArg Fin.val hc
+       simp only at this
+@@ -466,7 +466,7 @@
+   rw [diag_apply, smul_apply, basis_apply]
+   by_cases hji : j = i
+   · rw [hji]
+-  · rw [ite_eq_right hji, mul_zero, mul_zero]
++  · rw [if_neg hji, mul_zero, mul_zero]
+ 
+ /-- The lowering operator on the coordinate basis: `f · vᵢ = (n - i) · vᵢ₊₁`, for `i < n`. -/
+ theorem lower_basis (i : Fin (n + 1)) (h : (i : ℕ) < n) :
+@@ -477,19 +477,19 @@
+   · have hj0 : 0 < (j : ℕ) := by omega
+     have h1 : j = (⟨(i : ℕ) + 1, by omega⟩ : Fin (n + 1)) := by ext; simp [hj]
+     have h2 : (⟨(j : ℕ) - 1, by omega⟩ : Fin (n + 1)) = i := by ext; simp [hj]
+-    rw [dite_eq_left hj0, basis_apply, h2, ite_eq_left rfl, ite_eq_left h1, hj]
++    rw [dif_pos hj0, basis_apply, h2, if_pos rfl, if_pos h1, hj]
+     push_cast
+     ring
+   · have h1 : ¬ (j = (⟨(i : ℕ) + 1, by omega⟩ : Fin (n + 1))) := fun hc => hj (by rw [hc])
+-    rw [ite_eq_right h1, mul_zero]
++    rw [if_neg h1, mul_zero]
+     by_cases hj0 : 0 < (j : ℕ)
+     · have h2 : ¬ ((⟨(j : ℕ) - 1, by omega⟩ : Fin (n + 1)) = i) := by
+         intro hc
+         have := congrArg Fin.val hc
+         simp only at this
+         omega
+-      rw [dite_eq_left hj0, basis_apply, ite_eq_right h2, mul_zero]
+-    · rw [dite_eq_right hj0]
++      rw [dif_pos hj0, basis_apply, if_neg h2, mul_zero]
++    · rw [dif_neg hj0]
+ 
+ /-- The lowering operator kills the lowest weight vector `vₙ`. This is the counterpart at the
+ bottom of the string of `TauCeti.Sl2Std.raise_basis_zero`, and the case `i = n` that
+@@ -499,12 +499,12 @@
+   funext j
+   rw [lower_apply, zero_apply]
+   by_cases hj0 : 0 < (j : ℕ)
+-  · rw [dite_eq_left hj0, basis_apply, ite_eq_right, mul_zero]
++  · rw [dif_pos hj0, basis_apply, if_neg, mul_zero]
+     intro hc
+     have := congrArg Fin.val hc
+     simp only [Fin.val_last] at this
+     omega
+-  · rw [dite_eq_right hj0]
++  · rw [dif_neg hj0]
+ 
+ /-- **The lowering operator walks `v₀` along the coordinate basis.** After `i` steps the highest
+ weight vector has become `vᵢ`, scaled by the product `n(n - 1)⋯(n - i + 1)` of the coefficients
+@@ -543,15 +543,15 @@
+     exact if_congr (by simp [Fin.ext_iff]) rfl rfl
+   · next hi =>
+     have hj := j.isLt
+-    rw [zero_apply, eq_comm, ite_eq_right (by omega)]
++    rw [zero_apply, eq_comm, if_neg (by omega)]
+ 
+ /-- Inside the weight string the extension by zero is the coordinate basis vector itself. -/
+ theorem basisVector_eq_basis (h : i < n + 1) : basisVector K n i = basis K n ⟨i, h⟩ :=
+-  dite_eq_left h
++  dif_pos h
+ 
+ /-- Past the end of the weight string the extension by zero vanishes. -/
+ theorem basisVector_eq_zero (h : n < i) : basisVector K n i = 0 :=
+-  dite_eq_right (by omega)
++  dif_neg (by omega)
+ 
+ /-- The Cartan operator scales the `i`-th coordinate basis vector by `n - 2i`, uniformly in `i`:
+ past the end of the string both sides vanish. -/
+@@ -614,7 +614,7 @@
+   | succ k ih =>
+       rw [pow_succ', Module.End.mul_apply, raise_apply]
+       have hi : (i : ℕ) < n := by omega
+-      rw [dite_eq_left hi]
++      rw [dif_pos hi]
+       let j : Fin (n + 1) := ⟨(i : ℕ) + 1, by omega⟩
+       have hj : (j : ℕ) + k ≤ n := by dsimp [j]; omega
+       have hj_eq : (j : ℕ) + k = (i : ℕ) + (k + 1) := by dsimp [j]; omega
+@@ -635,8 +635,8 @@
+   | succ k ih =>
+     rw [pow_succ', Module.End.mul_apply, raise_apply]
+     by_cases hi : (i : ℕ) < n
+-    · rw [dite_eq_left hi, ih ⟨(i : ℕ) + 1, by omega⟩ (by rw [Fin.val_mk]; omega), mul_zero]
+-    · rw [dite_eq_right hi]
++    · rw [dif_pos hi, ih ⟨(i : ℕ) + 1, by omega⟩ (by rw [Fin.val_mk]; omega), mul_zero]
++    · rw [dif_neg hi]
+ 
+ /-- The `k`-th power of the raising operator reads coordinate `i + k` with coefficient
+ `(i + k)_(k)`, and vanishes when `i + k > n`. -/
+@@ -676,7 +676,7 @@
+   | succ k ih =>
+       rw [pow_succ', Module.End.mul_apply, lower_apply]
+       have hi : 0 < (i : ℕ) := by omega
+-      rw [dite_eq_left hi]
++      rw [dif_pos hi]
+       let j : Fin (n + 1) := ⟨(i : ℕ) - 1, by omega⟩
+       have hj : k ≤ (j : ℕ) := by dsimp [j]; omega
+       rw [ih j hj]
+@@ -708,11 +708,11 @@
+   | succ k ih =>
+       rw [pow_succ', Module.End.mul_apply, lower_apply]
+       by_cases hi : 0 < (i : ℕ)
+-      · rw [dite_eq_left hi]
++      · rw [dif_pos hi]
+         let j : Fin (n + 1) := ⟨(i : ℕ) - 1, by omega⟩
+         have hj : (j : ℕ) < k := by dsimp [j]; omega
+         rw [ih j hj, mul_zero]
+-      · rw [dite_eq_right hi]
++      · rw [dif_neg hi]
+ 
+ /-- The `k`-th power of the lowering operator reads coordinate `i - k` with coefficient
+ `(n - i + k)_(k)`, and vanishes when `k > i`. -/
+@@ -771,7 +771,7 @@
+   h_ne_zero := by
+     intro hc
+     have h0 : diag K n (basis K n 0) 0 = (0 : Sl2Std K n) 0 := by rw [hc]; rfl
+-    rw [diag_apply, basis_apply, zero_apply, ite_eq_left rfl, Fin.val_zero, mul_one,
++    rw [diag_apply, basis_apply, zero_apply, if_pos rfl, Fin.val_zero, mul_one,
+       Nat.cast_zero, mul_zero, sub_zero] at h0
+     exact hn h0
+   lie_e_f := lie_raise_lower
+@@ -790,7 +790,7 @@
+ weight `n - 2i` is exactly the line spanned by `vᵢ`: a vector of that eigenvalue has its `j`th
+ coordinate killed by `2(i - j)`, which in a ring without additive torsion vanishes only at
+ `j = i`. -/
+-theorem eigenspace_diag [HasUniqueDiv K] (i : Fin (n + 1)) :
++theorem eigenspace_diag [IsAddTorsionFree K] (i : Fin (n + 1)) :
+     Module.End.eigenspace (diag K n) ((n : K) - 2 * (i : ℕ)) = K ∙ basis K n i := by
+   refine le_antisymm (fun v hv => ?_) ?_
+   · rw [Module.End.mem_eigenspace_iff] at hv
+@@ -798,8 +798,8 @@
+     funext j
+     rw [smul_apply, basis_apply]
+     by_cases hji : j = i
+-    · rw [hji, ite_eq_left rfl, mul_one]
+-    · rw [ite_eq_right hji, mul_zero]
++    · rw [hji, if_pos rfl, mul_one]
++    · rw [if_neg hji, mul_zero]
+       -- The `j`th coordinate satisfies both the eigenvalue at `j` and the eigenvalue at `i`.
+       have hcoord : ((n : K) - 2 * (j : ℕ)) * v j = ((n : K) - 2 * (i : ℕ)) * v j := by
+         rw [← diag_apply, hv, smul_apply]
+@@ -835,13 +835,13 @@
+ /-- **The kernel of the raising operator is the highest weight line.** Without additive torsion the
+ coefficients `i + 1` have trivial kernel, so a vector killed by `e` has all coordinates but the
+ zeroth equal to zero. -/
+-theorem eq_smul_basis_zero_of_raise_eq_zero [HasUniqueDiv K] {v : Sl2Std K n}
++theorem eq_smul_basis_zero_of_raise_eq_zero [IsAddTorsionFree K] {v : Sl2Std K n}
+     (h : raise K n v = 0) : v = v 0 • basis K n 0 := by
+   funext i
+   rw [smul_apply, basis_apply]
+   by_cases hi : i = 0
+-  · rw [hi, ite_eq_left rfl, mul_one]
+-  · rw [ite_eq_right hi, mul_zero]
++  · rw [hi, if_pos rfl, mul_one]
++  · rw [if_neg hi, mul_zero]
+     have hbound := i.isLt
+     have hi0 : 0 < (i : ℕ) := by
+       rcases Nat.eq_zero_or_pos (i : ℕ) with h0 | h0
+@@ -850,7 +850,7 @@
+     have hlt : (i : ℕ) - 1 < n := by omega
+     have h' : raise K n v ⟨(i : ℕ) - 1, by omega⟩ = 0 := by rw [h, zero_apply]
+     have hidx : (⟨(i : ℕ) - 1 + 1, by omega⟩ : Fin (n + 1)) = i := by ext; simp; omega
+-    rw [raise_apply, dite_eq_left hlt, hidx] at h'
++    rw [raise_apply, dif_pos hlt, hidx] at h'
+     have hnsmul : ((i : ℕ) - 1 + 1) • v i = 0 := by
+       rwa [← Nat.cast_smul_eq_nsmul K, Nat.cast_add, Nat.cast_one, smul_eq_mul]
+     have hne : (i : ℕ) - 1 + 1 ≠ 0 := by omega
+@@ -861,18 +861,18 @@
+ /-- **The kernel of the lowering operator is the lowest weight line.** Without additive torsion the
+ coefficients `n - i + 1` have trivial kernel until the end of the string, so a vector killed by `f`
+ has all coordinates but the last equal to zero. -/
+-theorem eq_smul_basis_last_of_lower_eq_zero [HasUniqueDiv K] {v : Sl2Std K n}
++theorem eq_smul_basis_last_of_lower_eq_zero [IsAddTorsionFree K] {v : Sl2Std K n}
+     (h : lower K n v = 0) : v = v (Fin.last n) • basis K n (Fin.last n) := by
+   funext j
+   rw [smul_apply, basis_apply]
+   by_cases hj : j = Fin.last n
+-  · rw [hj, ite_eq_left rfl, mul_one]
++  · rw [hj, if_pos rfl, mul_one]
+   · have hjn : (j : ℕ) < n := by
+       have h1 := j.isLt
+       have h2 : (j : ℕ) ≠ n := fun hc => hj (Fin.ext hc)
+       omega
+     have hzero := congrFun h (⟨(j : ℕ) + 1, by omega⟩ : Fin (n + 1))
+-    rw [lower_apply, dite_eq_left (Nat.succ_pos (j : ℕ)), zero_apply] at hzero
++    rw [lower_apply, dif_pos (Nat.succ_pos (j : ℕ)), zero_apply] at hzero
+     have hback : (⟨((⟨(j : ℕ) + 1, by omega⟩ : Fin (n + 1)) : ℕ) - 1, by omega⟩ :
+         Fin (n + 1)) = j := by ext; simp
+     rw [hback] at hzero
+@@ -881,12 +881,12 @@
+       simp only [Nat.cast_add, Nat.cast_one] at hzero
+       linear_combination hzero
+     have hvj : v j = 0 := (smul_eq_zero_iff_right (Nat.sub_ne_zero_of_lt hjn)).mp hnsmul
+-    rw [hvj, ite_eq_right hj, mul_zero]
++    rw [hvj, if_neg hj, mul_zero]
+ 
+ /-! ### The multiplicity of the weights -/
+ 
+ /-- **The weights of `V(n)` have multiplicity one**: each Cartan eigenspace is a line. -/
+-theorem finrank_eigenspace_diag [Nontrivial K] [HasUniqueDiv K] (i : Fin (n + 1)) :
++theorem finrank_eigenspace_diag [Nontrivial K] [IsAddTorsionFree K] (i : Fin (n + 1)) :
+     Module.finrank K (Module.End.eigenspace (diag K n) ((n : K) - 2 * (i : ℕ))) = 1 := by
+   rw [eigenspace_diag]
+   have hli : LinearIndependent K (fun _ : Fin 1 => basis K n i) :=
+@@ -1116,3 +1116,4 @@
+ end Triple
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Sl2/WeightString.lean
++++ b/TauCeti/Algebra/Lie/Sl2/WeightString.lean
+@@ -461,3 +461,4 @@
+ end Domain
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Subalgebra/Top.lean
++++ b/TauCeti/Algebra/Lie/Subalgebra/Top.lean
+@@ -108,3 +108,4 @@
+   (rfl)
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Submodule/Atom.lean
++++ b/TauCeti/Algebra/Lie/Submodule/Atom.lean
+@@ -148,7 +148,7 @@
+     obtain ⟨x, rfl⟩ := LieSubmodule.Quotient.surjective_mk' N q
+     rw [Ne, LieSubmodule.Quotient.mk_eq_zero] at hq
+     refine ⟨fun htop ↦ hq (htop ▸ LieSubmodule.mem_top x), fun P hP ↦ ?_⟩
+-    obtain ⟨y, hyP, hyN⟩ := IsConcreteLE.exists_of_lt hP
++    obtain ⟨y, hyP, hyN⟩ := SetLike.exists_of_lt hP
+     have hmap : P.map (LieSubmodule.Quotient.mk' N) = ⊤ := by
+       refine (IsSimpleOrder.eq_bot_or_eq_top _).resolve_left fun hbot ↦ hyN ?_
+       have hmem : LieSubmodule.Quotient.mk' N y ∈ P.map (LieSubmodule.Quotient.mk' N) :=
+@@ -186,3 +186,4 @@
+       exact (LieSubmodule.Quotient.mk_eq_zero _).mpr hx
+ 
+ end TauCeti
++
+--- a/TauCeti/Algebra/Lie/Submodule/Finrank.lean
++++ b/TauCeti/Algebra/Lie/Submodule/Finrank.lean
+@@ -70,3 +70,4 @@
+   rfl
+ 
+ end LieSubalgebra
++
+--- a/TauCeti/LinearAlgebra/Dual/Lemmas.lean
++++ b/TauCeti/LinearAlgebra/Dual/Lemmas.lean
+@@ -101,6 +101,7 @@
+   convert h.comp Subtype.val Subtype.val_injective using 1
+   ext i
+   simp [Function.update_of_ne i.2, sub_eq_add_neg]
++  all_goals rfl
+ 
+ /-- If `X` is a family of `finrank K V` linearly independent vectors and `f (X j) ≠ 0`, the vectors
+ `X i - (f (X i) / f (X j)) • X j`, `i ≠ j`, span the kernel of `f`. Together with
+@@ -216,3 +217,4 @@
+ end Separation
+ 
+ end LinearIndependent
++
+--- a/TauCeti/LinearAlgebra/Eigenspace/BaseChange.lean
++++ b/TauCeti/LinearAlgebra/Eigenspace/BaseChange.lean
+@@ -30,3 +30,4 @@
+   simp
+ 
+ end Module.End
++
+--- a/TauCeti/LinearAlgebra/TensorProduct/Kernel.lean
++++ b/TauCeti/LinearAlgebra/TensorProduct/Kernel.lean
+@@ -56,7 +56,7 @@
+ theorem ker_baseChange_of_flat [Module.Flat R A] (f : M →ₗ[R] N) :
+     ker (f.baseChange A) = (ker f).baseChange A := by
+   have h : Function.Exact ((ker f).subtype.baseChange A) (f.baseChange A) := by
+-    simpa only [baseChange_eq_lTensor] using
++    simpa only [baseChange_eq_ltensor] using
+       Module.Flat.lTensor_exact A f.exact_subtype_ker_map
+   exact h.linearMap_ker_eq
+ 
+@@ -79,11 +79,13 @@
+   -- `f` factors as the surjection `M → range f` followed by the inclusion `range f → N`, which
+   -- stays injective after extending scalars because its cokernel is flat.
+   have hinj : Function.Injective ((range f).subtype.baseChange A) := by
+-    rw [baseChange_eq_lTensor]
++    rw [baseChange_eq_ltensor]
+     exact lTensor_injective_of_exact_of_flat _ (range f).mkQ_surjective _
+       (range f).injective_subtype (exact_subtype_mkQ _) A
+-  rw [← f.subtype_comp_rangeRestrict, baseChange_comp, ker_comp_of_ker_eq_bot _ (ker_eq_bot.2 hinj),
++  have hfcomp : (range f).subtype.comp f.rangeRestrict = f := rfl
++  rw [← hfcomp, baseChange_comp, ker_comp_of_ker_eq_bot _ (ker_eq_bot.2 hinj),
+     ker_baseChange_of_surjective A _ f.surjective_rangeRestrict, ker_comp_of_ker_eq_bot _
+       (range f).ker_subtype]
+ 
+ end LinearMap
++

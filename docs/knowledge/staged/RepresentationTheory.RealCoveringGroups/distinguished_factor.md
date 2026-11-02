@@ -7,14 +7,14 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.pseudospherical_extension
 - unitary_shimura.notation
 - unitary_shimura.pseudospherical_types
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Definition 5.5 and the paragraphs following it; pp. 718-719"
-    format: section
-    note: "Multiplicity one and the distinguished irreducible composition factor."
+    locator: Definition 5.5 and its following discussion, p. 718; Proposition 5.6,
+      pp. 718-719
 generality:
   reviewed: true
   prompt: "Is the distinguished constituent defined at all complex parameters, including reducibility parameters?"
@@ -25,6 +25,8 @@ tags:
 ---
 
 # The Distinguished Pseudospherical Constituent
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Definition 5.5](https://doi.org/10.1090/S0894-0347-06-00530-3) and its following discussion, p. 718; [Proposition 5.6](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 718-719. The distinguished irreducible constituent is defined by occurrence of the specified pseudospherical compact type. The discussion also identifies its Langlands subquotient and infinitesimal-character characterization.
 
 Use the [[node:unitary_shimura.notation|fixed split-group conventions]]. Fix an irreducible genuine [[node:unitary_shimura.pseudospherical_types|pseudospherical representation]] \(\widetilde\delta\) of \(\widetilde M\), on a complex vector space \(F_{\widetilde\delta}\), and write \(\mu_0=\mu(\widetilde\delta)\) for its pseudospherical extension to \(\widetilde K\).
 
@@ -80,7 +82,7 @@ The final space has dimension one by Schur's lemma, since
 
 **Proof.** The principal series Harish-Chandra module has finite length. The operation of taking the \(\mu_0\)-multiplicity space is exact because finite-dimensional representations of a compact group are completely reducible. Along a composition series, the multiplicity of \(\mu_0\) is consequently the sum of its multiplicities in the successive irreducible factors. The preceding lemma states that this sum is one. Exactly one factor therefore contributes, and its contribution is one. \(\square\)
 
-**Definition ([ABPTV, Definition 5.5]).** The **distinguished pseudospherical constituent**
+**Definition ([ABPTV, Definition 5.5](https://doi.org/10.1090/S0894-0347-06-00530-3)).** The **distinguished pseudospherical constituent**
 \[
 J_{\widetilde G}(\widetilde\delta,\nu)
 \]
@@ -97,5 +99,3 @@ For a split linear group, the same definition applies to a pseudospherical chara
 **Remark.** This definition selects an irreducible composition factor, rather than asserting that the entire principal series is irreducible or unitary. When the real part of \(\nu\) is dominant, ABPTV realizes this factor as the image of the normalized long intertwining operator. The relation between that image, the radical of the associated Hermitian form, and the quotient is part of the [[node:unitary_shimura.distinguished_unitarity_criterion|unitarity criterion]].
 
 **Remark.** Harish-Chandra's subquotient theorem, together with the Weyl invariance of \(\widetilde\delta\), implies that this is the unique irreducible representation containing \(\mu_0\) and having the infinitesimal character specified by the orbit \(W\nu\). Thus the parameter is specified modulo the Weyl group. This uniqueness theorem is an additional representation-theoretic input; multiplicity one inside a single principal series does not by itself prove uniqueness among all irreducible representations.
-
-**Source.** J. Adams, D. Barbasch, A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences for split real groups*, J. Amer. Math. Soc. **20** (2007), 701-751, [ABPTV, Definition 5.5] and the subsequent discussion, pp. 718-719; see also the introduction, pp. 701-704. [DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).

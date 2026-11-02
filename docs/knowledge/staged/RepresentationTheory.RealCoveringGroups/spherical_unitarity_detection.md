@@ -13,9 +13,7 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Definition 13.11 and Theorem 13.23, pages 738-741"
-    format: section
-    note: "Theorem 13.23 is attributed to D. Barbasch [Ba1]. J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Definition 13.11, p. 738, and Theorem 13.23, p. 741
 generality:
   reviewed: true
   prompt: "Is the external detection theorem confined to the classical linear spherical setting in which it is invoked?"
@@ -26,6 +24,8 @@ tags:
 ---
 
 # Detection of Spherical Unitarity for Classical Linear Groups
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Definition 13.11](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 738, and [Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The definition specifies what it means for compact types to detect unitarity. The theorem is the detection result for classical linear groups, attributed in ABPTV to [Ba1].
 
 Let \(H\) be a classical linear split real reductive group, with maximal
 compact subgroup \(K_H\), split Cartan Lie algebra \(\mathfrak a_H\),
@@ -43,7 +43,7 @@ is Hermitian, the form normalized to be positive on its spherical line is
 positive definite on the whole representation if and only if it is
 positive semidefinite on all isotypic components indexed by \(\Sigma\).
 
-**Theorem (Barbasch; [ABPTV, Theorem 13.23]).** For a classical linear
+**Theorem (Barbasch; [ABPTV, Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3)).** For a classical linear
 group \(H\), the family \(\Sigma_{K_H}(H,1)\) detects spherical unitarity
 at real infinitesimal character. Equivalently, for every real dominant
 \(\lambda\) for which \(J_H(\lambda)\) is Hermitian,
@@ -58,7 +58,7 @@ are those of the
 [[node:unitary_shimura.distinguished_unitarity_criterion|long-intertwiner criterion]].
 
 **Proof reference.** This is an external prerequisite. ABPTV attributes
-[ABPTV, Theorem 13.23] to Barbasch's *Spherical unitary dual of split classical
+[ABPTV, Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3) to Barbasch's *Spherical unitary dual of split classical
 groups*, cited as [Ba1] in that paper. The implication from unitarity to
 the displayed positivity is immediate from restriction of an invariant
 positive form. The converse is the substantive external theorem; it is

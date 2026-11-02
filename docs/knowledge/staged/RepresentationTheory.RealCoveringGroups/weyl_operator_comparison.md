@@ -11,8 +11,8 @@ uses:
   - unitary_shimura.associated_linear_group
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Lemma 13.7, p. 737"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Lemma 13.7, p. 737
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -23,6 +23,8 @@ tags:
 ---
 
 # Equality of the Weyl operators under the parameter comparison
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Lemma 13.7](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 737. This is the equality of the Weyl-operator expressions under the torus parameter comparison.
 
 Use the root correspondence \(\alpha\leftrightarrow\alpha^\sharp\) and
 the Weyl-equivariant isomorphism \(D=d\Psi:\mathfrak a^\sharp\to\mathfrak a\)
@@ -53,5 +55,3 @@ The proof applies to arbitrary complex parameters on the common domain of
 definition. Assertions about adjoints or positivity require the additional
 real-parameter and Hermitian hypotheses stated in
 [[node:unitary_shimura.distinguished_unitarity_criterion|the unitarity criterion]].
-
-**Source.** [ABPTV, Lemma 13.7], p. 737.

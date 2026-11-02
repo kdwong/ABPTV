@@ -1,5 +1,8 @@
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorus
+import LanglandsLean.AlgebraicGroups.Tori.SplitTorusScheme
 import LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
+import LanglandsLean.AlgebraicGroups.Tori.CocharacterRealPoints
+import LanglandsLean.AlgebraicGroups.Tori.CocharacterDifferential
 import LanglandsLean.AlgebraicGroups.Tori.TwistedGroupAlgebra
 import LanglandsLean.AlgebraicGroups.Tori.CharLattice
 import LanglandsLean.AlgebraicGroups.Tori.Torus

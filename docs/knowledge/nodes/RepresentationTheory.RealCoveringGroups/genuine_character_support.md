@@ -24,14 +24,16 @@ generality:
   verdict: "Yes. The checked theorem requires only an algebraic double cover of an abelian group and a genuine finite-dimensional complex representation."
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Proof of Proposition 2.2, first paragraph, p. 706"
+  - artifact: abptv-unitary-shimura-2007
+    locator: First paragraph of the proof of Proposition 2.2, p. 706
 tags:
   - unitary-shimura
   - abptv
 ---
 
 # The character of a genuine representation vanishes outside the center
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), First paragraph of the proof of [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 706. This is the character-vanishing step of that proof, stated for the finite-dimensional representation and central double cover specified below.
 
 Let \(p:E\twoheadrightarrow G\) be a central double cover with
 \(\ker p=\{1,\epsilon\}\), and suppose that \(G\) is abelian.

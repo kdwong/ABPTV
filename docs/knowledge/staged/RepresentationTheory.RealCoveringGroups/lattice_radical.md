@@ -10,8 +10,8 @@ uses:
   - unitary_shimura.central_cover_pairing
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Lemma 3.8 and equation (3.9), p. 708"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Lemma 3.8 and equation (3.9), p. 708; commutator formula (3.3), p. 707
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -22,6 +22,8 @@ tags:
 ---
 
 # The radical of an even lattice modulo two
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Lemma 3.8](https://doi.org/10.1090/S0894-0347-06-00530-3) and equation (3.9), p. 708; commutator formula (3.3), p. 707. The abstract even-lattice lemma isolates the lattice calculation used in [ABPTV, Lemma 3.8](https://doi.org/10.1090/S0894-0347-06-00530-3). Its application to the actual covering group additionally needs (3.3); the general lattice statement alone is not the full covering-group assertion.
 
 Let \(L\) be a finite free \(\mathbb Z\)-module with a symmetric bilinear
 form \(B:L\times L\to\mathbb Z\). Suppose \(B(x,x)\) is even for all
@@ -49,7 +51,7 @@ The assertion about the center follows from
 
 ## Remarks
 
-The source is [ABPTV, Lemma 3.8] and equation (3.9), p. 708.
+The source is [ABPTV, Lemma 3.8](https://doi.org/10.1090/S0894-0347-06-00530-3) and equation (3.9), p. 708.
 For the coroot lattice, \(L^*=\Gamma(P)\) in the notation of
 [[node:unitary_shimura.associated_linear_group|the associated linear group]].
 The identification with the actual covering group also requires the

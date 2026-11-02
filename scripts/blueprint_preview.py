@@ -5,18 +5,20 @@ repeatable adjustments supply direct topic links, wrapped titles, and zoom.
 """
 
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 
 
 TOPIC = "RepresentationTheory.RealCoveringGroups"
 GRAPH = f"dep_graph_document.html?topic={TOPIC}"
-MARKER = "// ABPTV preview: open a requested topic before the first rendering."
+LEGACY_MARKER = "// ABPTV preview: open a requested topic before the first rendering."
+MARKER = "// ABPTV preview: open the statement graph by default."
 GRAPH_ANCHOR = """    renderDot(topicOverviewToDot(data));
   }
 
   async function fetchTopicSubgraph"""
-GRAPH_REPLACEMENT = f"""    {MARKER}
+LEGACY_GRAPH_REPLACEMENT = f"""    {LEGACY_MARKER}
     const requestedTopic = new URLSearchParams(window.location.search).get("topic");
     if (requestedTopic) {{
       const subgraph = await fetchTopicSubgraph(requestedTopic);
@@ -27,6 +29,36 @@ GRAPH_REPLACEMENT = f"""    {MARKER}
   }}
 
   async function fetchTopicSubgraph"""
+GRAPH_REPLACEMENT = f"""    {MARKER}
+    const params = new URLSearchParams(window.location.search);
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const requestedTopic = params.get("topic")
+      || (hash.startsWith("topic:") ? hash.slice(6) : null);
+    if (requestedTopic || params.get("view") !== "subjects") {{
+      const subgraph = await fetchTopicSubgraph(requestedTopic || "{TOPIC}");
+      renderExpandedTopic(subgraph);
+      if (hash && !hash.startsWith("topic:")) await showNodeDetail(hash);
+      return;
+    }}
+    renderDot(topicOverviewToDot(data));
+  }}
+
+  async function fetchTopicSubgraph"""
+NAVIGATION_MARKER = "// ABPTV preview: subject boxes are navigation, not theorem dependencies."
+OVERVIEW_EDGES = """    (data.edges || []).forEach((edge) => {
+      lines.push(`\\t${dotQuote(topicGraphId(edge.from))} -> ${dotQuote(topicGraphId(edge.to))} [style=dashed];`);
+    });"""
+VIEW_DESCRIPTION = """    // ABPTV preview: identify the displayed mathematical graph.
+    const topic = graphState.currentTopicSubgraph?.topic;
+    const heading = document.getElementById("doc_title");
+    const description = document.getElementById("abptv-graph-description");
+    if (heading) heading.textContent = isOverview ? "Subject navigation"
+      : topic?.id === "RepresentationTheory.RealCoveringGroups" ? "ABPTV dependency graph"
+      : `${topic?.title || "Topic"}: dependencies`;
+    if (description) description.textContent = isOverview
+      ? "Select a subject to see its statements and dependencies."
+      : "Each arrow points from a prerequisite to a statement that uses it. The ABPTV view includes individual external prerequisites and dependents.";
+"""
 LABEL_MARKER = "// ABPTV preview: wrap long mathematical titles."
 LABEL_FUNCTION = f"""  {LABEL_MARKER}
   function abptvGraphLabel(title) {{
@@ -61,20 +93,83 @@ ZOOM_REPLACEMENT = f"""    {ZOOM_MARKER}
       }}
     }});
 {ZOOM_ANCHOR}"""
+DATA_FETCHES = (
+    ('await fetch(nodePayloadUrl(nodeId))',
+     'await fetch(nodePayloadUrl(nodeId), {cache: "no-store"})'),
+    ('await fetch(config.topicOverviewUrl)',
+     'await fetch(config.topicOverviewUrl, {cache: "no-store"})'),
+    ('await fetch(`${baseUrl}/${encodeURIComponent(topicId)}.json`)',
+     'await fetch(`${baseUrl}/${encodeURIComponent(topicId)}.json`, {cache: "no-store"})'),
+)
+
+
+def statement_subgraph(site: Path) -> tuple[Path, str, int]:
+    """Replace aggregate boundary boxes by their actual mathematical statements.
+
+    Identifying unrelated statements in one subject box can introduce cycles.
+    The induced graph on ABPTV entries and their immediate neighbours instead
+    retains exactly the corresponding edges of the full statement graph.
+    """
+    path = site / "subgraphs" / "topics" / f"{TOPIC}.json"
+    subgraph = json.loads(path.read_text(encoding="utf-8"))
+    full = json.loads((site / "graph.json").read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in full["nodes"]}
+    internal = [node for node in subgraph["nodes"] if not node.get("abptv_external")]
+    internal_ids = {node["id"] for node in internal}
+    neighbours = {
+        edge[end] for edge in full["edges"] for end in ("from", "to")
+        if edge["from"] in internal_ids or edge["to"] in internal_ids
+    } - internal_ids
+    external = []
+    for node_id in sorted(neighbours):
+        node = nodes[node_id]
+        payload_path = f"node_payloads/{node_id.replace('.', '_')}.json"
+        payload = json.loads((site / payload_path).read_text(encoding="utf-8"))
+        external.append({
+            "id": node_id, "title": node["title"], "kind": node["kind"],
+            "status": node["status"], "href": payload["href"],
+            "payload": payload_path, "abptv_external": True,
+        })
+    visible_ids = internal_ids | neighbours
+    subgraph["nodes"] = internal + external
+    subgraph["edges"] = [
+        {"kind": "uses", **edge} for edge in full["edges"]
+        if edge["from"] in visible_ids and edge["to"] in visible_ids
+    ]
+    subgraph["boundary_topics"] = []
+    subgraph["boundary_edges"] = []
+    subgraph["counts"]["boundary_topics"] = 0
+    subgraph["counts"]["external_nodes"] = len(external)
+    for key in ("visible_nodes_without_proof_plans", "visible_nodes_with_selected_proof_plans"):
+        subgraph["counts"][key] = 1 + len(subgraph["nodes"])
+    return path, json.dumps(subgraph, ensure_ascii=False, indent=2) + "\n", len(subgraph["nodes"])
 
 
 def prepare_preview(site: Path) -> None:
     """Apply the navigation adjustment again after each mdblueprint generation."""
     graph_path = site / "graph.js"
-    graph_page_path = site / "dep_graph_document.html"
     catalogue_path = site / "RepresentationTheory" / "RealCoveringGroups" / "index.html"
     graph = graph_path.read_text(encoding="utf-8")
-    graph_page = graph_page_path.read_text(encoding="utf-8")
     catalogue = catalogue_path.read_text(encoding="utf-8")
+    subgraph_path, subgraph, statement_count = statement_subgraph(site)
+    if LEGACY_MARKER in graph:
+        if graph.count(LEGACY_GRAPH_REPLACEMENT) != 1:
+            raise ValueError("The previous preview adjustment has changed; review its migration.")
+        graph = graph.replace(LEGACY_GRAPH_REPLACEMENT, GRAPH_ANCHOR)
     if MARKER not in graph:
         if graph.count(GRAPH_ANCHOR) != 1:
             raise ValueError("The mdblueprint graph viewer has changed; review the preview adjustment.")
         graph = graph.replace(GRAPH_ANCHOR, GRAPH_REPLACEMENT)
+    if NAVIGATION_MARKER not in graph:
+        if graph.count(OVERVIEW_EDGES) != 1:
+            raise ValueError("The mdblueprint subject overview has changed; review the preview adjustment.")
+        graph = graph.replace(OVERVIEW_EDGES, f"    {NAVIGATION_MARKER}")
+        anchor = '    const isFallback = mode === "topic-fallback";'
+        if graph.count(anchor) != 1:
+            raise ValueError("The mdblueprint navigation has changed; review the preview adjustment.")
+        graph = graph.replace(anchor, anchor + "\n" + VIEW_DESCRIPTION)
+        graph = graph.replace('rootButton.textContent = "Topic overview";',
+                              'rootButton.textContent = "Subject navigation";')
     if LABEL_MARKER not in graph:
         anchor = "  function topicSubgraphToDot(data) {"
         if graph.count(anchor) != 1 or graph.count("label: node.title,") != 1:
@@ -89,6 +184,13 @@ def prepare_preview(site: Path) -> None:
         if graph.count(ZOOM_INIT) != 1:
             raise ValueError("The mdblueprint zoom initialization has changed; review the preview adjustment.")
         graph = graph.replace(ZOOM_INIT, ZOOM_INIT_FIXED)
+
+    # Reload mathematical entries and topic graphs after a preview rebuild.
+    for original_fetch, fresh_fetch in DATA_FETCHES:
+        if fresh_fetch not in graph:
+            if graph.count(original_fetch) != 1:
+                raise ValueError("The mdblueprint graph requests have changed; review the preview adjustment.")
+            graph = graph.replace(original_fetch, fresh_fetch)
 
     if 'id="abptv-graph-link"' not in catalogue:
         anchor = '<div class="topic-meta">'
@@ -105,33 +207,51 @@ def prepare_preview(site: Path) -> None:
 
     # A fresh asset URL also updates already-open previews using the old viewer.
     revision = sha256(graph.encode("utf-8")).hexdigest()[:12]
-    updated_graph_page, asset_count = re.subn(
-        r'src="graph\.js(?:\?abptv-preview=[^"]*)?"',
-        f'src="graph.js?abptv-preview={revision}"',
-        graph_page,
-    )
-    if asset_count != 1:
-        raise ValueError("The mdblueprint graph asset has changed; review the preview adjustment.")
-    if 'id="graph-zoom-in-button"' not in updated_graph_page:
-        anchor = '<button id="graph-reset-view-button"'
-        if updated_graph_page.count(anchor) != 1:
-            raise ValueError("The mdblueprint graph buttons have changed; review the preview adjustment.")
-        updated_graph_page = updated_graph_page.replace(anchor, (
-            '<button id="graph-zoom-in-button" type="button">Zoom in</button>\n'
-            '<button id="graph-zoom-out-button" type="button">Zoom out</button>\n'
-            + anchor
-        ))
-    # Validate all anchors before changing any generated files.
-    if graph_path.read_text(encoding="utf-8") != graph:
-        graph_path.write_text(graph, encoding="utf-8")
-    if catalogue_path.read_text(encoding="utf-8") != catalogue:
-        catalogue_path.write_text(catalogue, encoding="utf-8")
-    if graph_page != updated_graph_page:
-        graph_page_path.write_text(updated_graph_page, encoding="utf-8")
-    for page in catalogue_path.parent.glob("*.html"):
-        original = page.read_text(encoding="utf-8")
-        updated = original.replace(
-            'href="../../dep_graph_document.html"', f'href="../../{GRAPH}"'
+    updates = {graph_path: graph, catalogue_path: catalogue, subgraph_path: subgraph}
+    for page_path in (site / "dep_graph_document.html", site / "graph.html"):
+        page = page_path.read_text(encoding="utf-8")
+        updated, asset_count = re.subn(
+            r'src="graph\.js(?:\?abptv-preview=[^"]*)?"',
+            f'src="graph.js?abptv-preview={revision}"', page,
         )
+        if asset_count != 1:
+            raise ValueError("The mdblueprint graph asset has changed; review the preview adjustment.")
+        if 'id="graph-zoom-in-button"' not in updated:
+            anchor = '<button id="graph-reset-view-button"'
+            if updated.count(anchor) != 1:
+                raise ValueError("The mdblueprint graph buttons have changed; review the preview adjustment.")
+            updated = updated.replace(anchor, (
+                '<button id="graph-zoom-in-button" type="button">Zoom in</button>\n'
+                '<button id="graph-zoom-out-button" type="button">Zoom out</button>\n' + anchor
+            ))
+        if 'id="abptv-graph-description"' not in updated:
+            anchor = '<nav id="graph-breadcrumbs"'
+            if updated.count(anchor) != 1:
+                raise ValueError("The mdblueprint graph page has changed; review the preview adjustment.")
+            updated = updated.replace(anchor, (
+                '<p id="abptv-graph-description" aria-live="polite"></p>\n'
+                f'<p><a href="{GRAPH}">ABPTV dependency graph</a></p>\n' + anchor
+            ))
+        updated = updated.replace('>Topic overview</button>', '>Subject navigation</button>')
+        config_pattern = r'(<script id="graph-config" type="application/json">)(.*?)(</script>)'
+        def update_config(match: re.Match) -> str:
+            config = json.loads(match[2])
+            config["maxExpandNodes"] = max(config["maxExpandNodes"], statement_count)
+            config["maxVisibleNodes"] = max(config["maxVisibleNodes"], statement_count + 1)
+            return match[1] + json.dumps(config) + match[3]
+        updated, count = re.subn(config_pattern, update_config, updated)
+        if count != 1:
+            raise ValueError("The mdblueprint graph configuration has changed; review the preview adjustment.")
+        updates[page_path] = updated
+    # Validate all anchors before changing any generated files.
+    # Other sidebar links may remain bare: the viewer itself now defaults to
+    # ABPTV. Only these entry pages need an explicit shareable topic URL.
+    for page in (site / "index.html", catalogue_path, site / "dep_graph_document.html", site / "graph.html"):
+        original = updates[page] if page in updates else page.read_text(encoding="utf-8")
+        updated = re.sub(r'href="((?:\.\./)*)dep_graph_document\.html"',
+                         lambda match: f'href="{match[1]}{GRAPH}"', original)
         if original != updated:
-            page.write_text(updated, encoding="utf-8")
+            updates[page] = updated
+    for path, updated in updates.items():
+        if path.read_text(encoding="utf-8") != updated:
+            path.write_text(updated, encoding="utf-8")

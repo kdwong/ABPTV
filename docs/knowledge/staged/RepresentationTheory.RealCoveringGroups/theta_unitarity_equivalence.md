@@ -7,6 +7,8 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.borel_cartan_comparison
+- unitary_shimura.connected_double_cover_existence
 - unitary_shimura.theta_correspondence
 - unitary_shimura.theta_auxiliary_theorems
 - unitary_shimura.classical_injection
@@ -15,9 +17,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Theorem 1.5, page 704; Lemma 14.1 and Theorem 14.2, pages 743-750"
-    format: section
-    note: "J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Theorem 1.5, p. 704; Lemma 14.1 and Theorem 14.2, p. 743, with proof
+      through p. 750
 generality:
   reviewed: true
   prompt: "Is the equivalence restricted to the pseudospherical metaplectic representations and their specified nonzero theta lifts?"
@@ -29,6 +30,8 @@ tags:
 
 # Unitarity Equivalence for the Symplectic Shimura Correspondence
 
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 704; [Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 743, with proof through p. 750. This is the symplectic unitarity equivalence, with the parameter identification supplied by [ABPTV, Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and the proof developed in Section 14.
+
 Let \(n\geq1\), let \(\operatorname{Mp}(2n,\mathbb R)\) be the connected
 nontrivial double cover of \(\operatorname{Sp}(2n,\mathbb R)\), and let
 \(\widetilde K\) be the inverse image of \(U(n)\). Fix the genuine
@@ -38,7 +41,7 @@ pullback of the determinant character of \(U(n)\), and put
 oscillator and orthogonal character choices of the
 [[node:unitary_shimura.theta_correspondence|modified theta correspondence]].
 
-**Theorem (Adams--Barbasch--Paul--Trapa--Vogan, [ABPTV, Theorem 14.2]).**
+**Theorem (Adams--Barbasch--Paul--Trapa--Vogan, [ABPTV, Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3)).**
 For every \(\nu\in\mathbb C^n\),
 \[
 J_{O(n+1,n)}(\nu)\text{ is unitarizable}
@@ -103,7 +106,7 @@ unitarizable. The
 [[node:unitary_shimura.classical_injection|classical inclusion theorem]]
 implies unitarizability of the corresponding spherical representation
 of \(SO(n+1,n)\). The linear component and local-isomorphism comparison
-of [ABPTV, Lemma 4.20] identifies this condition with unitarizability of
+of [ABPTV, Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3) identifies this condition with unitarizability of
 \(J_{O(n+1,n)}(\nu)\). This proves the converse.
 
 The same-rank parameter theorem identifies these two representations
@@ -111,7 +114,7 @@ under modified theta correspondence and proves nonvanishing. Howe
 duality makes the two directions inverse on the resulting irreducible
 representations. This proves the claimed bijection. \(\square\)
 
-**Corollary ([ABPTV, Theorem 1.5]).** Let \(\pi\) be an irreducible
+**Corollary ([ABPTV, Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Let \(\pi\) be an irreducible
 admissible genuine representation of \(\operatorname{Mp}(2n,\mathbb R)\)
 containing \(\det^{1/2}\). Its Howe correspondent \(\theta(\pi)\) in
 the split odd-orthogonal group is nonzero, and
@@ -130,6 +133,6 @@ That character is unitary, so the twist preserves unitarizability.
 The theorem proves the equivalence. Restriction from \(O(n+1,n)\) to
 \(SO(n+1,n)\) preserves the spherical distinguished factor and its
 unitarizability condition: both are compared through the common identity
-component \(SO(n+1,n)^0\), using [ABPTV, Lemma 4.20]. This gives the
-\(SO(n+1,n)\) formulation of [ABPTV, Theorem 1.5], without an assumption
+component \(SO(n+1,n)^0\), using [ABPTV, Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3). This gives the
+\(SO(n+1,n)\) formulation of [ABPTV, Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), without an assumption
 that the full real special orthogonal group is connected. \(\square\)

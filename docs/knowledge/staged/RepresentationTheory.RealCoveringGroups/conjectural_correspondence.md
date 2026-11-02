@@ -11,8 +11,8 @@ uses:
   - unitary_shimura.associated_linear_group
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Conjectures 1.3 and 7.1, pp. 703 and 723"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Conjecture 1.3, p. 703, and Conjecture 7.1, p. 723
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -23,6 +23,8 @@ tags:
 ---
 
 # The conjectural unitary Shimura correspondence
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Conjecture 1.3](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 703, and [Conjecture 7.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 723. This entry records the conjectural correspondence in the paper. Its conjectural status is retained; the separate classical injection and symplectic equivalence are the proved results stated by ABPTV.
 
 Let \(G\), its connected double cover \(\widetilde G\), the associated
 linear group \(G^\sharp\), the parameter isomorphism \(D^t\), and the
@@ -58,5 +60,3 @@ containing \(\det^{1/2}\).
 Neither assertion is a proof of the displayed conjecture for arbitrary
 split simple groups. The present statement records the status of the
 assertions in ABPTV; it does not assert that no subsequent work exists.
-
-**Source.** ABPTV, pp. 703 and 723, and the proved results cited above.

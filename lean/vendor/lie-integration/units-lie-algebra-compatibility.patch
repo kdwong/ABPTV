@@ -1,0 +1,13 @@
+--- a/LieGroups/LinearLieAlgebra.lean
++++ b/LieGroups/LinearLieAlgebra.lean
+@@ -23,7 +23,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance unitsLieAlgebraMinSmoothnessLEInfty : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ attribute [local instance] LieRing.ofAssociativeRing
+ 

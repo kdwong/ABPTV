@@ -26,9 +26,15 @@ tags:
 - algebraic-group
 - definition
 - linear-algebraic-groups
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Opening paragraph of Section 1, p. 701
 ---
 
 # Algebraic Group over a Base
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Opening paragraph of Section 1, p. 701. This is standard algebraic background for the real and complex algebraic groups used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
 Let \(S\) be a scheme. An **algebraic group over \(S\)** is an
 [[node:affine_group_schemes.affine_group_scheme_definition|affine group scheme]]

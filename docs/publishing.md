@@ -11,6 +11,7 @@ The default command:
 - checks `docs/knowledge` with mdblueprint;
 - runs `lean_reverse_check` to gate on Lean ↔ MD link drift;
 - builds a temporary static site;
+- applies the ABPTV graph display in `scripts/blueprint_preview.py`;
 - verifies the generated graph artifacts;
 - runs browser render checks on representative pages;
 - syncs the result to `~/mydoc/jiajunma.github.io/Langlands`.
@@ -44,3 +45,15 @@ Environment variables:
 
 The script deliberately stages only the `Langlands` subdirectory in the Pages
 repository, so unrelated files in that checkout are left alone.
+
+The dependency page opens the ABPTV statements by default. Arrows point from
+prerequisites to their dependents. External prerequisites and dependents appear
+as individual statements: combining them into subject boxes can create apparent
+cycles even when the statement graph is acyclic. The separate subject navigation
+view displays links to subjects without dependency arrows.
+
+For a local preview built directly with `tools.knowledge.publish`, call
+`scripts.blueprint_preview.prepare_preview(Path(site_directory))` after each
+generation, or use `scripts/open_blueprint.py`, which applies this adjustment
+before serving. Both `dep_graph_document.html` and `graph.html` use the same view;
+`?topic=...` selects another topic and `?view=subjects` opens subject navigation.

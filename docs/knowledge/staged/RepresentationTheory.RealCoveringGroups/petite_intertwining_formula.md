@@ -15,9 +15,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Lemma 13.13, equations (13.14)-(13.17), Proposition 13.18, Corollary 13.19; pp. 738-741"
-    format: section
-    note: "Normalized rank-one eigenvalues and their agreement with Weyl operators."
+    locator: Lemma 13.13 and equations (13.14)-(13.17), pp. 739-740; Proposition 13.18
+      and Corollary 13.19, pp. 740-741
 generality:
   reviewed: true
   prompt: "Are the rational formulas restricted to their actual domain of definition and to petite compact types?"
@@ -28,6 +27,8 @@ tags:
 ---
 
 # Intertwining Operators on Petite Multiplicity Spaces
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Lemma 13.13](https://doi.org/10.1090/S0894-0347-06-00530-3) and equations (13.14)-(13.17), pp. 739-740; [Proposition 13.18](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Corollary 13.19](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 740-741. These passages compute the rank-one factors and identify the full intertwining operators on petite compact multiplicity spaces.
 
 Fix an irreducible genuine [[node:unitary_shimura.pseudospherical_types|pseudospherical]]
 \(\widetilde M\)-representation \(\widetilde\delta\) and its extension \(\mu_0\).
@@ -49,7 +50,7 @@ T(w,\mu,\widetilde\delta,\nu)\in
 Existence, meromorphic continuation, and factorization of these standard
 intertwining operators are analytic prerequisites.
 
-**Theorem ([ABPTV, Proposition 13.18]).** Suppose that \(\mu\) is petite. Let
+**Theorem ([ABPTV, Proposition 13.18](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Suppose that \(\mu\) is petite. Let
 \(\alpha\) be a simple root, set \(x=\langle\nu,\alpha^\vee\rangle\), and let
 \(\sigma_\mu\) be the Weyl representation on
 \(V_\mu[\widetilde\delta]\). Then, as a meromorphic identity,
@@ -85,7 +86,7 @@ representation is genuine, only \(k\in\mathbb Z+1/2\) contribute.
 The petite bound therefore leaves only \(k=0,2\) in the first case and
 \(k=1/2,3/2\) in the second.
 
-The normalized rank-one integral calculation of [ABPTV, Lemma 13.13] gives
+The normalized rank-one integral calculation of [ABPTV, Lemma 13.13](https://doi.org/10.1090/S0894-0347-06-00530-3) gives
 the scalar \(1\) for \(k=0,1/2\), and, for \(k\geq3/2\), the scalar
 \[
 \prod_{j=0}^{\lfloor(k-1)/2\rfloor}
@@ -104,7 +105,7 @@ equation (13.17)(b). Comparing the four scalars gives the claimed formula.
 The equality holds where all denominators are nonzero and hence as an
 identity of meromorphic operators. \(\square\)
 
-**Corollary ([ABPTV, Corollary 13.19]).** Choose a reduced expression
+**Corollary ([ABPTV, Corollary 13.19](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Choose a reduced expression
 \[
 w=s_{\alpha_r}\cdots s_{\alpha_1},
 \qquad
@@ -149,9 +150,3 @@ order convention, the roots \((w^{(i-1)})^{-1}\alpha_i\) form the set
 \(\{\beta>0:w\beta<0\}\). The inverse in the definition of
 \(\Delta^+(w)\) on ABPTV p. 737 must be changed for this equality;
 the distinction disappears for the longest element.
-
-**Source.** J. Adams, D. Barbasch, A. Paul, P. Trapa, and D. A. Vogan, Jr.,
-*Unitary Shimura correspondences for split real groups*, J. Amer. Math. Soc.
-**20** (2007), 701-751, [ABPTV, Lemma 13.13], equations (13.14)-(13.17),
-[ABPTV, Proposition 13.18], and [ABPTV, Corollary 13.19], pp. 738-741.
-[DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).

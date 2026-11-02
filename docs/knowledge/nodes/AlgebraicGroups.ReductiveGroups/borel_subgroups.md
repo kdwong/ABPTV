@@ -20,9 +20,15 @@ generality:
 tags:
 - borel-subgroups
 - reductive-structure
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Section 1, p. 701, and Definition 4.1, p. 709
 ---
 
 # Borel Subgroups
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701, and [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 709. This is standard algebraic background for the chosen Borel subgroup used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
 A **Borel subgroup** of a connected reductive (or more generally,
 connected smooth affine) algebraic group \(G\) is a **maximal connected

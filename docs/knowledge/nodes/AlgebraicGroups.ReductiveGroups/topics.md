@@ -5,16 +5,21 @@ This catalog lists topic-level nodes under the `reductive_structure` mathematica
 ## Topic Nodes
 
 - [[node:reductive_groups.borel_subgroups|Borel Subgroups]]
+- [[node:reductive_groups.geometric_borel_definition|Geometric Borel subgroups]]
+- [[node:reductive_groups.geometric_almost_simple_definition|Geometric semisimplicity and almost-simplicity]]
 - [[node:reductive_groups.central_isogenies|Central Isogenies]]
+- [[node:reductive_groups.central_isogeny_definition|Central isogenies and algebraic simple connectedness]]
 - [[node:reductive_groups.derived_group_center_adjoint_sc_cover|Derived Group, Center, Adjoint Group, and Simply Connected Cover]]
 - [[node:reductive_groups.diagonalizable_groups|Diagonalizable Groups]]
 - [[node:reductive_groups.levi_subgroups_and_unipotent_radicals|Levi Subgroups and Unipotent Radicals]]
 - [[node:reductive_groups.maximal_tori|Maximal Tori]]
+- [[node:reductive_groups.split_maximal_torus_definition|Geometrically maximal tori and split maximal tori]]
 - [[node:reductive_groups.parabolic_subgroups|Parabolic Subgroups]]
 - [[node:reductive_groups.reductive_groups|Reductive Groups]]
 - [[node:reductive_groups.semisimple_groups|Semisimple Groups]]
 - [[node:reductive_groups.solvable_groups|Solvable Groups]]
 - [[node:reductive_groups.unipotent_groups|Unipotent Groups]]
+- [[node:reductive_groups.unipotent_radical_definition|Unipotent algebraic groups and the unipotent radical]]
 
 ## Springer Structure Nodes
 
@@ -49,5 +54,6 @@ These groups are a human execution order only; they do not create DAG edges.
 - #39 Phase M3: [[node:reductive_groups.parabolic_f_subgroups_levi_decomposition|Levi Decomposition for Parabolic F-Subgroups]].
 
 ## Details To Discuss
+
 
 - Refine this list as the category is expanded.

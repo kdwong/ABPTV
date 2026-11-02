@@ -26,14 +26,16 @@ generality:
   verdict: "Yes. For a given genuine irreducible finite-dimensional complex representation, it proves the full induced decomposition with multiplicity equal to its dimension. No analytic induction or Lie-group extension is asserted."
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Proposition 2.2, p. 706; finite-group specialization"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Proposition 2.2 and its proof, p. 706
 tags:
   - unitary-shimura
   - abptv
 ---
 
 # Induction from a genuine central character
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3) and its proof, p. 706. This is the finite-group induction and multiplicity assertion in that proposition. The broader Lie-group case is not claimed by the present finite theorem.
 
 Let \(p:E\twoheadrightarrow G\) be a central double cover of finite groups,
 with \(\ker p=\{1,\epsilon\}\), and suppose that \(G\) is abelian.

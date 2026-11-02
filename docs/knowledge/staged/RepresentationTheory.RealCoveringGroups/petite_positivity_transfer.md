@@ -18,9 +18,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Proposition 13.18, Corollary 13.19, Proposition 13.21 and Corollary 13.22, pages 740-741"
-    format: section
-    note: "J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Proposition 13.18, Corollary 13.19, Proposition 13.21, and Corollary
+      13.22, pp. 740-741
 generality:
   reviewed: true
   prompt: "Does positivity transfer require classical type or only the equality of Weyl constituents?"
@@ -31,6 +30,8 @@ tags:
 ---
 
 # Transfer of Positivity on Petite Compact Types
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 13.18](https://doi.org/10.1090/S0894-0347-06-00530-3), [Corollary 13.19](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 13.21](https://doi.org/10.1090/S0894-0347-06-00530-3), and [Corollary 13.22](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 740-741. This entry collects the comparison and positivity implications used to transfer unitarity from the nonlinear group to the associated linear group.
 
 Use the [[node:unitary_shimura.associated_linear_group|associated linear group]]
 \(G^\sharp\), the comparison \(D^t=(d\Psi)^t\), and the
@@ -51,7 +52,7 @@ The normalized operators on petite multiplicity spaces are given by the
 using the same chosen reduced expression for the Weyl element on both
 sides of the comparison.
 
-**Proposition ([ABPTV, Proposition 13.21]).** Assume
+**Proposition ([ABPTV, Proposition 13.21](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Assume
 \[
 \Sigma_W(\widetilde G,\widetilde\delta)=\Sigma_W(G^\sharp,1).
 \]

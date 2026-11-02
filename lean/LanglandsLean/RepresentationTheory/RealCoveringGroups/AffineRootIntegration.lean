@@ -1,0 +1,97 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
+
+/-!
+# Constructed normalized root maps on the original algebraic real points
+
+The home node is `unitary_shimura.affine_rank_one_integration`, in
+`RepresentationTheory.RealCoveringGroups`. This is the normalized-root
+application of the integration paragraph following ABPTV (4.3), p. 710.
+
+The normalized Lie homomorphism and the smooth homomorphism on the original
+real SL2 are both constructed. No faithful representation, normalized map,
+period, or ideal-complement hypothesis is supplied. The central-radical and
+specified derived-Cartan hypotheses remain explicit.
+
+## Conversion glossary
+
+The group is the original `points ℝ G ℝ` with `realPointsTopology G` and its
+given compatible finite-dimensional boundaryless real Lie structure. The
+Cartan is a subalgebra of the actual derived ideal of its actual tangent
+Lie algebra. Its canonical coroot and eigenspace use the original
+inclusions. The automorphism on this algebra is the actual differential
+of the original smooth group automorphism. The source is Ma's original
+matrix SL2 with the already proved tangent Lie equivalence.
+-/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieModule
+open scoped Manifold ContDiff
+
+namespace Langlands.RealCoveringGroups
+
+open Langlands.AlgebraicGeometry
+
+variable (𝔾 : Scheme) [𝔾.Over (Spec (.of ℝ))]
+  [IsAlgebraicGroup 𝔾 (Spec (.of ℝ))]
+
+local instance affineRootIntegrationTopology : TopologicalSpace (points ℝ 𝔾 ℝ) :=
+  realPointsTopology 𝔾
+
+local instance affineRootIntegrationT2Space : T2Space (points ℝ 𝔾 ℝ) := by
+  have : IsAffine 𝔾 := isAffine_of_isAffineHom (𝔾 ↘ Spec (.of ℝ))
+  exact realPoints_t2Space 𝔾
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [ChartedSpace H (points ℝ 𝔾 ℝ)] [LieGroup I ∞ (points ℝ 𝔾 ℝ)]
+
+local instance affineRootIntegrationLieGroupMinSmoothness :
+    LieGroup I (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
+  LieGroup.of_le (n := ∞) (by
+    rw [minSmoothness_of_isRCLikeNormedField]
+    exact ENat.LEInfty.out)
+
+local instance affineRootIntegrationTangentFiniteDimensional :
+    FiniteDimensional ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) := by
+  change FiniteDimensional ℝ E
+  infer_instance
+
+variable [HasCentralRadical ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ))]
+
+local instance affineRootIntegrationDerivedKilling :
+    IsKilling ℝ (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) :=
+  isKilling_derivedSeries
+
+variable (b : LieSubalgebra ℝ (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1))
+  [b.IsCartanSubalgebra]
+  [IsTriangularizable ℝ b (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1)]
+  (θ : MulAut (points ℝ 𝔾 ℝ))
+
+/-- Construct the nonzero normalized Lie homomorphism and its unique smooth integration on the original real SL2 into the original algebraic real-point group, under the explicit actual derived-Cartan hypotheses and central radical alone.
+
+Blueprint: unitary_shimura.affine_rank_one_integration
+-/
+theorem exists_derived_cartan_root_rankOneHom_of_algebraicGroup
+    (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
+    (hCartan : IsCartanInvolution (derivedLieEquiv (mulAutDifferential θ hθ hθi)))
+    (hb : ∀ h : b, derivedLieEquiv (mulAutDifferential θ hθ hθi)
+      (h : derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) =
+        -(h : derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1))
+    (α : b.root) :
+    ∃ φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I (points ℝ 𝔾 ℝ),
+      φ ≠ 0 ∧
+      φ sl2H = ((IsKilling.coroot α.1 : derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) :
+        GroupLieAlgebra I (points ℝ 𝔾 ℝ)) ∧
+      φ sl2E ∈ weightSpace (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) (α.1 : b → ℝ) ∧
+      (∀ X, φ (sl2NegativeTranspose X) = mulAutDifferential θ hθ hθi (φ X)) ∧
+      ∃! Φ : RealCoveringGroup.RealSL 2 →* points ℝ 𝔾 ℝ,
+        ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ Φ ∧
+        ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
+          mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I Φ 1 X = φ (sl2TangentLieEquiv X) := by
+  obtain ⟨φ, hφ, hH, hE, hτ⟩ :=
+    exists_derived_cartan_root_sl2Hom b (mulAutDifferential θ hθ hθi) hCartan hb α
+  exact ⟨φ, hφ, hH, hE, hτ, existsUnique_rankOneHom_of_algebraicGroup 𝔾 φ⟩
+
+end Langlands.RealCoveringGroups

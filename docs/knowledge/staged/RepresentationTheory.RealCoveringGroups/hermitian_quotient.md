@@ -10,8 +10,8 @@ uses:
   - unitary_shimura.notation
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Theorem 13.10, p. 738; elementary linear-algebra prerequisite"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Theorem 13.10, p. 738
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -22,6 +22,8 @@ tags:
 ---
 
 # Positive semidefinite forms and the quotient by the radical
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 738. The positive-semidefinite form and its radical quotient are elementary Hermitian linear algebra supporting the paper's criterion. ABPTV does not state the general quotient lemma as a separately numbered result.
 
 Let \(V\) be a complex vector space and \(h\) a positive semidefinite
 Hermitian form on \(V\). Define
@@ -64,6 +66,3 @@ Consequently a positive semidefinite long intertwining operator gives a
 positive definite form on its quotient by the kernel. Identifying that
 quotient with the distinguished irreducible factor requires the separate
 [[node:unitary_shimura.distinguished_unitarity_criterion|intertwining theorem]].
-
-**Source.** Elementary Hermitian linear algebra; its application is [ABPTV, Theorem 13.10], p. 738. The quotient argument above does not itself establish
-the assertion about the image of a principal-series intertwining operator.

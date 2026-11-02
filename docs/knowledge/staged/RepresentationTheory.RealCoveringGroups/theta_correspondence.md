@@ -14,9 +14,7 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Section 14 and Lemma 14.1, pages 742-743"
-    format: section
-    note: "The definition uses Howe duality [H2]; the parameter comparison cites [AB, Theorem 5.1]. J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Section 14, pp. 742-743, especially Lemma 14.1, p. 743
 generality:
   reviewed: true
   prompt: "Are the oscillator, orthogonal character twist, and possibility of a zero theta lift made explicit?"
@@ -27,6 +25,8 @@ tags:
 ---
 
 # The Orthogonal-Metaplectic Theta Correspondence
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 14, pp. 742-743, especially [Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 743. These passages specify the orthogonal-metaplectic correspondence and its identification on the relevant distinguished representations.
 
 Let \(V\) be a real quadratic space of signature \((p,q)\), and let
 \(W_n\) be a real symplectic space of dimension \(2n\). The tensor
@@ -89,7 +89,7 @@ oscillator, as defined in Adams--Barbasch, *Genuine representations of the
 metaplectic group*, Section 2. The required compact-type calculation is
 [AB, Proposition 2.1], as cited in ABPTV, Section 14.
 
-**Lemma ([ABPTV, Lemma 14.1]).** Let \(n\geq1\), and let
+**Lemma ([ABPTV, Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Let \(n\geq1\), and let
 \(\widetilde\delta\) be the restriction of \(\det^{1/2}\) to
 \(\widetilde M\). With the preceding compatible choices, for every
 \(\nu\in\mathbb C^n\),

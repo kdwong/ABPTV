@@ -25,14 +25,16 @@ generality:
   verdict: "Yes. Both given representations are irreducible and finite-dimensional over the complex numbers. Only the first is assumed genuine; the common central character suffices. Existence and the Lie-group extension are separate assertions."
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Proposition 2.2 and its proof, p. 706; finite-group specialization"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Proposition 2.2 and its proof, p. 706
 tags:
   - unitary-shimura
   - abptv
 ---
 
 # Uniqueness and dimension for a genuine irreducible central character
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3) and its proof, p. 706. This entry proves uniqueness and the dimension formula in the finite-group specialization, using the character-support argument and finite representation theory.
 
 Let \(p:E\twoheadrightarrow G\) be a central double cover of finite groups,
 with \(\ker p=\{1,\epsilon\}\), and suppose that \(G\) is abelian.
@@ -61,4 +63,4 @@ gives \(|Z(E)|d^2=|E|\), proving the second assertion. \(\square\)
 
 This theorem assumes that the representations exist. Existence and the
 decomposition of the representation induced from \(\chi\) are separate assertions
-of the finite case of [ABPTV, Proposition 2.2], p. 706.
+of the finite case of [ABPTV, Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 706.

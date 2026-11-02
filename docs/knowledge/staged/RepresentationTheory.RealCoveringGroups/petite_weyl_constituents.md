@@ -14,9 +14,8 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Definition 9.1, Proposition 9.2, Lemma 10.9, Proposition 11.1, and Proposition 12.11; pp. 726-736"
-    format: section
-    note: "Petite Weyl representations and their realization by compact types."
+    locator: Definition 9.1 and Proposition 9.2, pp. 726-727; Lemma 10.9, p. 729;
+      Proposition 11.1, p. 729; Proposition 12.11, p. 736
 generality:
   reviewed: true
   prompt: "Is the equality of Weyl constituents confined to the root systems established in the paper?"
@@ -28,10 +27,12 @@ tags:
 
 # Petite Weyl Constituents
 
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Definition 9.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Proposition 9.2](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 726-727; [Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 729; [Proposition 11.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 729; [Proposition 12.11](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 736. This entry combines the definition of petite Weyl representations with the occurrence and comparison results proved in Sections 9-12. It is a collection of these assertions, not a new numbered ABPTV theorem.
+
 Use the [[node:unitary_shimura.notation|fixed root system and Weyl group]],
 and the [[node:unitary_shimura.multiplicity_weyl_action|multiplicity-space convention]].
 
-**Definition ([ABPTV, Definition 9.1]).** A complex representation \(\sigma\)
+**Definition ([ABPTV, Definition 9.1](https://doi.org/10.1090/S0894-0347-06-00530-3)).** A complex representation \(\sigma\)
 of a finite Weyl group \(W\) is **petite** if the following conditions hold.
 
 1. For every pair of adjacent simple roots \(\alpha,\beta\), the restriction of \(\sigma\) to the rank-two subgroup
@@ -43,7 +44,7 @@ The second condition concerns a subgroup of type \(A_2\) and is needed only
 in type \(G_2\). Write \(\mathcal P(W)\) for the set of isomorphism classes
 of irreducible petite representations.
 
-**Theorem ([ABPTV, Proposition 12.11]).** Suppose that \(G\) is classical or
+**Theorem ([ABPTV, Proposition 12.11](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Suppose that \(G\) is classical or
 simply laced. For every irreducible genuine pseudospherical representation
 \(\widetilde\delta\) of \(\widetilde M\),
 \[
@@ -57,7 +58,7 @@ If \(G\) is classical, the associated split linear group
 Here the second equality uses the identity component of \(G^\sharp\), or
 equivalently its trivial pseudospherical character.
 
-**Proof.** For simply laced \(G\), [ABPTV, Proposition 11.1] constructs a bijection
+**Proof.** For simply laced \(G\), [ABPTV, Proposition 11.1](https://doi.org/10.1090/S0894-0347-06-00530-3) constructs a bijection
 between irreducible genuine petite \(\widetilde K\)-types and pairs
 \((\widetilde\delta,\sigma)\), where \(\widetilde\delta\) is irreducible genuine
 pseudospherical and \(\sigma\) is irreducible petite. The construction starts
@@ -66,7 +67,7 @@ with the representation of \(\widetilde M'\) on
 is uniquely determined by the level bound. Existence reduces to the
 two-dimensional and four-dimensional representations of
 \(\operatorname{SU}(2)\), and to their restrictions to the quaternion and
-binary octahedral groups, as described in [ABPTV, Example 11.4] and the proof on p. 730.
+binary octahedral groups, as described in [ABPTV, Example 11.4](https://doi.org/10.1090/S0894-0347-06-00530-3) and the proof on p. 730.
 The exclusion of the sign representation of \(W(A_2)\) is exactly the
 condition that excludes the remaining genuine representation of the binary
 octahedral group. Conversely, restricting a petite \(\widetilde K\)-type
@@ -76,13 +77,13 @@ first equality in the simply laced cases.
 For the remaining classical root systems, types \(B\) and \(C\), the first
 equality is the explicit calculation of Lemmas 12.5 and 12.10. The type \(C\)
 calculation tensors with \(\det^{\mp1/2}\) and applies the linear compact-type
-calculation of [ABPTV, Lemma 12.4]. The type \(B\) calculation restricts to the
+calculation of [ABPTV, Lemma 12.4](https://doi.org/10.1090/S0894-0347-06-00530-3). The type \(B\) calculation restricts to the
 type \(D\) subgroup and uses the decomposition of a tensor product of spin
 representations into exterior powers; the separate parity cases are given
 in Table 6. These calculations are needed both to produce every required
 Weyl constituent and to exclude additional constituents.
 
-For a classical split linear group, the second equality is [ABPTV, Lemma 10.9], attributed to Barbasch. Applying that result to \(G^\sharp\)
+For a classical split linear group, the second equality is [ABPTV, Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3), attributed to Barbasch. Applying that result to \(G^\sharp\)
 gives the assertion because its root system is again classical and its Weyl
 group is identified with \(W\). \(\square\)
 
@@ -98,17 +99,17 @@ representations are the Specht representations indexed by partitions
 \((n-k,k)\), with \(0\leq k\leq\lfloor n/2\rfloor\). A Specht representation
 means the irreducible complex representation attached to a partition by the
 ordinary Young-symmetrizer construction. This is the type \(A\) case of
-[ABPTV, Proposition 9.2]. The relevant compact highest weights are
+[ABPTV, Proposition 9.2](https://doi.org/10.1090/S0894-0347-06-00530-3). The relevant compact highest weights are
 \((2^k,0,\ldots,0)\) on the linear side and
 \((\frac32^k,\frac12,\ldots,\frac12)\), with the parity signs specified in
-[ABPTV, Lemma 12.2], on the nonlinear side.
+[ABPTV, Lemma 12.2](https://doi.org/10.1090/S0894-0347-06-00530-3), on the nonlinear side.
 
-**Remark.** [ABPTV, Proposition 9.2] states the classical classification without a
+**Remark.** [ABPTV, Proposition 9.2](https://doi.org/10.1090/S0894-0347-06-00530-3) states the classical classification without a
 proof. Its use as an equivalent description of \(\mathcal P(W)\) requires
-that classification as an additional theorem. Replacing [ABPTV, Definition 9.1] by
+that classification as an additional theorem. Replacing [ABPTV, Definition 9.1](https://doi.org/10.1090/S0894-0347-06-00530-3) by
 the list of representations does not establish equivalence of the two definitions.
 
-**Remark (indexing check).** The first two rows of [ABPTV, Lemma 12.5], p. 733, exhibit the following indexing discrepancy, which requires independent review before their individual entries are adopted.
+**Remark (indexing check).** The first two rows of [ABPTV, Lemma 12.5](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 733, exhibit the following indexing discrepancy, which requires independent review before their individual entries are adopted.
 In the first row the underbrace \(k\) is printed beneath the \(1/2\)-coordinates,
 and in the second beneath the \(-1/2\)-coordinates, while the Weyl label is
 \((n-k)\times(k)\). Here
@@ -129,15 +130,5 @@ V_{(\frac32^k,-\frac12^{n-k})}[\widetilde\delta_-]
 \]
 In a tuple, \(c^r\) denotes \(r\) consecutive coordinates equal to \(c\).
 These formulas follow by tensoring with \(\det^{\mp1/2}\) and applying
-[ABPTV, Lemma 12.4]. This correction only reindexes the families and does not alter
+[ABPTV, Lemma 12.4](https://doi.org/10.1090/S0894-0347-06-00530-3). This correction only reindexes the families and does not alter
 the equality of sets of Weyl constituents.
-
-**Source.** J. Adams, D. Barbasch, A. Paul, P. Trapa, and D. A. Vogan, Jr.,
-*Unitary Shimura correspondences for split real groups*, J. Amer. Math. Soc.
-**20** (2007), 701-751, [ABPTV, Definition 9.1], [ABPTV, Proposition 9.2], [ABPTV, Lemma 10.9],
-[ABPTV, Proposition 11.1], Lemmas 12.5 and 12.10, and [ABPTV, Proposition 12.11].
-[DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).
-The linear calculations are attributed there to D. Barbasch,
-*Relevant and petite K-types for split groups*, in *Functional Analysis VIII*,
-Various Publ. Ser. **47**, Aarhus Univ. (2004), 35-71, and to the paper's
-reference [Ba1].

@@ -20,9 +20,15 @@ tags:
 - root-pairing
 - mathlib-aligned
 - root-data-and-duality
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Definitions 1.6-1.7, pp. 704-705, and Definition 6.1, p. 719
 ---
 
 # Root Systems
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Definitions 1.6-1.7, pp. 704-705, and [Definition 6.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 719. This is standard algebraic background for the root and coroot systems used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
 The project uses Mathlib's abstract interface. A root system is not defined
 first as a finite subset of a real Euclidean space. Instead, roots and coroots

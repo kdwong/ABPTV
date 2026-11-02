@@ -24,9 +24,15 @@ generality:
 tags:
   - unitary-shimura
   - abptv
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Proposition 2.2 and its proof, p. 706
 ---
 
 # Central character of a complex representation
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3) and its proof, p. 706. The scalar action of the center is the central character used in that proposition. This entry states the standard definition explicitly; ABPTV does not give it a separate definition number.
 
 Let \(E\) be a group, let \(V\) be a complex vector space, and let
 \(\rho:E\to\operatorname{GL}(V)\) be a representation. Write

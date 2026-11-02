@@ -26,9 +26,16 @@ generality:
 tags:
   - unitary-shimura
   - abptv
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Proof of Proposition 2.2, p. 706, beginning with induction of a prescribed
+      central character
 ---
 
 # Existence of an irreducible representation with a prescribed central character
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Proof of [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 706, beginning with induction of a prescribed central character. This auxiliary theorem treats every finite group and every character of its center. It proves the finite existence step used in the paper, without imposing the extra double-cover or genuineness assumptions.
 
 Let \(E\) be a finite group and let \(\chi:Z(E)\to\mathbb C^\times\)
 be a group homomorphism. There exists an irreducible representation of \(E\)

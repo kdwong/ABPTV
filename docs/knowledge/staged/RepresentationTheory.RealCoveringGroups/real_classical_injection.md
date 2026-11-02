@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.linear_pseudospherical_types
 - unitary_shimura.associated_linear_group
 - unitary_shimura.distinguished_unitarity_criterion
 - unitary_shimura.petite_weyl_constituents
@@ -15,9 +16,7 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Corollary 13.22 and Theorem 13.24, page 741; Section 13's restriction to real infinitesimal character"
-    format: section
-    note: "J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Corollary 13.22 and Theorem 13.24, p. 741
 generality:
   reviewed: true
   prompt: "Does the proof claim only the direction and parameter range supplied by petite positivity and linear detection?"
@@ -29,6 +28,8 @@ tags:
 
 # Classical Complementary-Series Inclusion at Real Parameters
 
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Corollary 13.22](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. This is the real-parameter implication proved in Section 13. The reduction in [ABPTV, Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3) is required for the full complex-parameter injection.
+
 Let \(G\) be the split real form of a simple simply connected complex
 algebraic group of classical type. Let \(\widetilde G\to G\) be its
 connected nontrivial double cover. Fix an irreducible genuine
@@ -37,7 +38,7 @@ representation \(\widetilde\delta\) of \(\widetilde M\), and let
 \(G^\sharp\) and \(D^t=(d\Psi)^t\) be the
 [[node:unitary_shimura.associated_linear_group|associated linear group and parameter comparison]].
 
-**Theorem (ABPTV, real-parameter assertion of [ABPTV, Theorem 13.24]).** For every
+**Theorem (ABPTV, real-parameter assertion of [ABPTV, Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3)).** For every
 \(\nu\in\mathfrak a^*\),
 \[
 J_{\widetilde G}(\widetilde\delta,\nu)\text{ unitarizable}

@@ -13,9 +13,7 @@ uses:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Proposition 8.1 and equations (8.2)-(8.4), pages 724-726"
-    format: section
-    note: "The one-direction assertion follows from the proof of Proposition 8.1. J. Adams, D. Barbasch, A. Paul, P. Trapa and D. A. Vogan Jr., Unitary Shimura correspondences for split real groups, JAMS 20 (2007), 701-751; https://doi.org/10.1090/S0894-0347-06-00530-3."
+    locator: Proposition 8.1 and equations (8.2)-(8.4), pp. 724-726
 generality:
   reviewed: true
   prompt: "Does the complex-parameter deduction state every required assertion on simple Levi factors, including trivial restricted covers?"
@@ -26,6 +24,8 @@ tags:
 ---
 
 # Reduction of the Complementary-Series Inclusion to Real Parameters
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and equations (8.2)-(8.4), pp. 724-726. This is the paper's reduction from general parameters to the real-parameter assertions for the specified Levi subgroups.
 
 Let \(G\), \(\widetilde G\), \(\widetilde\delta\), \(G^\sharp\),
 and \(D^t=(d\Psi)^t\) be as in the
@@ -44,7 +44,7 @@ the irreducible constituents of the restriction of \(\widetilde\delta\)
 to \(\widetilde M\cap\widetilde G_E\). These constituents are
 pseudospherical.
 
-**Proposition (one-direction form of [ABPTV, Proposition 8.1]).** Suppose
+**Proposition (one-direction form of [ABPTV, Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Suppose
 that, for every such \(E\) for which \(\widetilde G_E\to G_E\) is
 nontrivial, every \(\widetilde\delta_E\) as above, and every real
 parameter \(\lambda\in\mathfrak a_E^*\), one has
@@ -134,5 +134,5 @@ conclusion.
 
 Finally, a pseudospherical linear inducing character restricts to the
 trivial character on the identity component and changes only the component
-character. [ABPTV, Lemma 4.20] shows that this change preserves
+character. [ABPTV, Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3) shows that this change preserves
 unitarizability. \(\square\)

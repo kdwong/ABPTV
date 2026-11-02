@@ -7,15 +7,15 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.pseudospherical_weyl_invariance
 - unitary_shimura.notation
 - unitary_shimura.pseudospherical_types
 - unitary_shimura.lattice_radical
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: "Equations (3.4)-(3.9), Definition 6.1, equation (6.2), Lemma 6.3; pp. 707-708 and 719-720"
-    format: section
-    note: "The lattice construction, parameter normalization, and torus image."
+    locator: Definitions 1.6-1.7, pp. 704-705; equations (3.4)-(3.9), pp. 707-708;
+      Definition 6.1, equation (6.2), and Lemma 6.3, pp. 719-720
 generality:
   reviewed: true
   prompt: "Does the construction retain the actual cocharacter lattice and the distinction between root lengths?"
@@ -26,6 +26,8 @@ tags:
 ---
 
 # The Associated Split Linear Group
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Definitions 1.6-1.7, pp. 704-705; equations (3.4)-(3.9), pp. 707-708; [Definition 6.1](https://doi.org/10.1090/S0894-0347-06-00530-3), equation (6.2), and [Lemma 6.3](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 719-720. This entry collects the construction of the associated split linear group, its lattice, and the torus comparison from these passages.
 
 Retain the [[node:unitary_shimura.notation|split simple simply connected group]] \(G\) and its nontrivial double cover. Write \(\Delta\subseteq\mathfrak a^*\) for its root system, \(R\) for the root lattice, \(R^\vee\) for the coroot lattice, and \(P=\operatorname{Hom}_{\mathbb Z}(R^\vee,\mathbb Z)\) for the weight lattice. Write
 \[
@@ -50,7 +52,7 @@ If the roots have two lengths, let \(c\in\{2,3\}\) be the ratio of long to short
 \]
 Indeed, the defining equation of \(\Gamma\), applied to the root-coroot pairing, determines this scalar. The map \(\Gamma\) is Weyl equivariant.
 
-**Definition ([ABPTV, Definition 6.1]).** Define a root system \(\Delta^\sharp\), a root correspondence, and a lattice \(L\) as follows.
+**Definition ([ABPTV, Definition 6.1](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Define a root system \(\Delta^\sharp\), a root correspondence, and a lattice \(L\) as follows.
 
 If \(\Delta\) is simply laced or has type \(G_2\), set
 \[
@@ -130,7 +132,7 @@ In the second case \((\alpha^\sharp)^\vee=\alpha\), so its image is
 nonmetaplectic roots, respectively. The transpose identity follows by evaluation.
 \(\square\)
 
-**Proposition ([ABPTV, Lemma 6.3]).** For a subgroup \(H\subseteq G\), write
+**Proposition ([ABPTV, Lemma 6.3](https://doi.org/10.1090/S0894-0347-06-00530-3)).** For a subgroup \(H\subseteq G\), write
 \(Z_0(H)\) for the image in \(H\) of \(Z(\widetilde H)\). Then
 \[
 \Psi(A^\sharp)=Z_0(A),\qquad
@@ -154,5 +156,3 @@ The assertion for \(A\) follows. \(\square\)
 
 **Example.** If \(G=\operatorname{Sp}(2n,\mathbb R)\), the construction gives
 \(G^\sharp=\operatorname{SO}(n+1,n)\), and \(d\Psi\) is the identity in the usual coordinate realizations. For a simply laced group, or a group of type \(G_2\), the local identification of the two Lie algebras makes \(d\Psi\) multiplication by \(2\). These identifications concern parameters; the integral lattice remains part of the definition of \(\mathbf G^\sharp\).
-
-**Source.** J. Adams, D. Barbasch, A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences for split real groups*, J. Amer. Math. Soc. **20** (2007), 701-751, Lemmas 3.5 and 3.8, [ABPTV, Definition 6.1], equation (6.2), [ABPTV, Lemma 6.3], and Table 3. [DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).

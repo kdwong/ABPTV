@@ -2,20 +2,28 @@
 id: linear_algebraic_groups.embedding_theorem
 title: Embedding Theorem for Algebraic Groups
 kind: theorem
-status: admitted
+status: proved
 primary_topic: AlgebraicGroups.LinearAlgebraicGroups
 topics:
 - AlgebraicGroups.LinearAlgebraicGroups
 uses:
+- affine_group_schemes.affine_general_linear_hopf
 - affine_group_schemes.algebraic_group_definition
 - affine_group_schemes.faithful_linear_representation_definition
 - affine_group_schemes.hopf_spec_essential_image_affine
 - affine_group_schemes.representation_equals_comodule
 - affine_group_schemes.finite_dim_subcomodule_lemma
 - affine_group_schemes.regular_representation_example
+lean:
+  repository: langlands
+  modules:
+  - LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups.Embedding
+  declarations:
+  - Langlands.AlgebraicGeometry.exists_closedImmersion_generalLinear
 verification:
   statement: accepted
   proof: accepted
+  alignment: aligned
 generality:
   reviewed: true
   prompt: "Is the theorem stated for arbitrary algebraic groups over an arbitrary field?"
@@ -99,3 +107,21 @@ is a closed immersion.
 *Step 5: conclude.* The pair \((W, \rho)\) is a faithful
 finite-dimensional representation of \(G\).  
 \(\square\)
+
+
+## Original group-scheme formulation
+
+For every field $k$ and every original scheme $G$ carrying the
+project's algebraic-group structure over $\operatorname{Spec}k$,
+there exist a nonnegative integer $n$ and a morphism of group schemes
+from that same $G$ to the original determinant-localization general
+linear group over $\operatorname{Spec}k$ whose underlying scheme
+morphism is a closed immersion. Neither the embedding nor a faithful
+representation is assumed. No smoothness, connectedness, perfection,
+or characteristic hypothesis is required.
+
+**Source in ABPTV.** The integration paragraph following (4.3),
+p. 710, uses the linearity of the algebraic group. This embedding
+theorem is standard background for that step, rather than a
+separately numbered statement of
+[ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3).

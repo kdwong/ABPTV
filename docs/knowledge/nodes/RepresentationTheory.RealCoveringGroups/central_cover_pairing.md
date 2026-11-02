@@ -27,8 +27,8 @@ verification:
   alignment: aligned
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: "Equation (2.3), p. 706"
+  - artifact: abptv-unitary-shimura-2007
+    locator: Paragraph preceding equation (2.3), and equation (2.3), p. 706
 generality:
   reviewed: true
   prompt: "Are the mathematical assumptions and the scope of this proposed statement explicit?"
@@ -39,6 +39,8 @@ tags:
 ---
 
 # The commutator pairing of a double cover of an abelian group
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Paragraph preceding equation (2.3), and equation (2.3), p. 706. The paper defines the commutator using arbitrary lifts and identifies the inverse image of its radical with the center. This entry makes the lift-independence and pairing identities explicit.
 
 Let \(p:\widetilde H\twoheadrightarrow H\) be a surjective group
 homomorphism with central kernel \(C=\{1,\epsilon\}\) of order two,
@@ -66,5 +68,3 @@ They establish multiplicativity; \([u,u]=1\) establishes alternation.
 A lift of \(x\) belongs to \(Z(\widetilde H)\) exactly when it commutes
 with every lift of every \(y\in H\). Surjectivity identifies this condition
 with the defining condition for the radical. \(\square\)
-
-**Source.** ABPTV, equation (2.3), p. 706.

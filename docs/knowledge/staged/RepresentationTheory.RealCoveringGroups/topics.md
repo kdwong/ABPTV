@@ -1,7 +1,7 @@
 # Real Covering Groups and Unitary Shimura Correspondences
 
-This catalogue includes both proposed and admitted entries. Six algebraic
-theorem entries are proved in Lean, and two definitions are formalized;
+This catalogue includes both proposed and admitted entries. Twenty-two
+theorem entries are proved in Lean, and seventeen definition entries are formalized;
 their sources are under `nodes/RepresentationTheory.RealCoveringGroups/`.
 The remaining entries await admission and formalization.
 
@@ -23,10 +23,51 @@ The remaining entries await admission and formalization.
 - [[node:unitary_shimura.lattice_radical|The radical of an even lattice modulo two]]
 - [[node:unitary_shimura.multiplicity_weyl_action|The Weyl Action on Compact Multiplicity Spaces]]
 - [[node:unitary_shimura.notation|Split real groups, central covers, and Hermitian modules]]
+- [[node:unitary_shimura.real_points_lie_structure|Real-point Lie structures and the tangent comparison]]
+- [[node:unitary_shimura.borel_cartan_comparison|Borel subgroups, Cartan subgroups, and positive Lie roots]]
+- [[node:unitary_shimura.connected_double_cover_existence|Existence and uniqueness of the connected double cover]]
+- [[node:unitary_shimura.split_real_group_definition|The split simply connected almost-simple real algebraic group]]
+- [[node:unitary_shimura.central_double_cover_definition|Topological and smooth central double covers]]
+- [[node:unitary_shimura.hermitian_harish_chandra_modules|Hermitian and unitarizable Harish-Chandra modules]]
+- [[node:unitary_shimura.lie_group_differential|The actual differential of a smooth Lie-group automorphism]]
+- [[node:unitary_shimura.covering_subgroups|Central double covers and inverse images of subgroups]]
+- [[node:unitary_shimura.invariant_hermitian_forms|Invariant Hermitian forms and unitarizability of specified actions]]
+- [[node:unitary_shimura.cartan_involutions|Cartan involutions and the actual differential]]
+- [[node:unitary_shimura.cartan_decomposition|Cartan eigenspace decomposition and Killing-form signs]]
+- [[node:unitary_shimura.smooth_locally_finite|Smooth locally finite actions and admissibility]]
+- [[node:unitary_shimura.harish_chandra_modules|Harish-Chandra modules with finite-kernel compact maps]]
 - [[node:unitary_shimura.petite_intertwining_formula|Intertwining Operators on Petite Multiplicity Spaces]]
 - [[node:unitary_shimura.petite_positivity_transfer|Transfer of Positivity on Petite Compact Types]]
 - [[node:unitary_shimura.petite_weyl_constituents|Petite Weyl Constituents]]
 - [[node:unitary_shimura.pseudospherical_types|Pseudospherical and Petite Compact Types]]
+- [[node:unitary_shimura.normalized_root_homomorphisms|Normalized rank-one Lie homomorphisms]]
+- [[node:unitary_shimura.normalized_root_rotations|Normalized compact root rotations and prescribed root elements]]
+- [[node:unitary_shimura.compact_representation_differential|The actual differential of a smooth finite representation]]
+- [[node:unitary_shimura.compact_type_level|Spectral level of compact types]]
+- [[node:unitary_shimura.root_element_spectral_lemmas|Eigenvalues of root elements in a central double cover]]
+- [[node:unitary_shimura.metaplectic_roots|Metaplectic roots and rank-one covering homomorphisms]]
+- [[node:unitary_shimura.one_parameter_subgroups|Existence and uniqueness of smooth one-parameter subgroups]]
+- [[node:unitary_shimura.semisimple_root_normalization|Cartan-compatible root homomorphisms in the semisimple setting]]
+- [[node:unitary_shimura.normalized_root_rotation_existence|Existence and uniqueness of normalized compact root rotations]]
+- [[node:unitary_shimura.rank_one_cover_factorization|Factorization and kernel images of rank-one covers]]
+- [[node:unitary_shimura.rank_one_cover_endpoint|Identification of prescribed root endpoints by covering lifts]]
+- [[node:unitary_shimura.periodic_compact_spectrum|Spectra of periodic one-parameter subgroups]]
+- [[node:unitary_shimura.normalized_root_rotation_sign|Sign changes of normalized compact root rotations]]
+- [[node:unitary_shimura.lie_group_exponential|The actual Lie-group exponential and root endpoints]]
+- [[node:unitary_shimura.rank_one_rotation_lift|The actual rank-one source rotation and its lift]]
+- [[node:unitary_shimura.sl2_iwasawa_coordinates|Iwasawa coordinates on the original real special linear group]]
+- [[node:unitary_shimura.connected_rank_one_rotation_period|The nontrivial two-pi value in a connected double cover]]
+- [[node:unitary_shimura.rank_one_lie_integration|Universal integration and the exact descent criterion]]
+- [[node:unitary_shimura.sl2_compact_generator_period|The two-pi identity in finite-dimensional rank-one representations]]
+- [[node:unitary_shimura.linear_rank_one_integration|Integration into a group with an actual faithful smooth linear representation]]
+- [[node:unitary_shimura.affine_rank_one_integration|Integration on the original algebraic real-point group and its double cover]] — proved from every prescribed Lie homomorphism; constructs the faithful representation, smooth base map, actual covering lift and rotation periods.
+- [[node:unitary_shimura.integrated_root_rotation_periods|Periods and squares from actual rank-one maps]]
+- [[node:unitary_shimura.sl2_lie_group|The smooth Lie-group structure on the original real special linear group]]
+- [[node:unitary_shimura.root_rotation_structure|Existence, sign uniqueness, and periods of normalized root rotations]]
+- [[node:unitary_shimura.pseudospherical_weyl_invariance|Metaplectic roots, centrality, and Weyl invariance of pseudospherical types]]
+- [[node:unitary_shimura.pseudospherical_extension|Extension of pseudospherical types to the compact group]]
+- [[node:unitary_shimura.pseudospherical_central_character_exceptions|Exceptional global central characters of pseudospherical types]]
+- [[node:unitary_shimura.linear_pseudospherical_types|Pseudospherical types of possibly disconnected split linear groups]]
 - [[node:unitary_shimura.rank_one_example|The Rank-One Parameter Scaling and the Endpoint Radical]]
 - [[node:unitary_shimura.rank_one_weyl_operator|Rank-one Weyl operators and their ordered products]]
 - [[node:unitary_shimura.real_classical_injection|Classical Complementary-Series Inclusion at Real Parameters]]

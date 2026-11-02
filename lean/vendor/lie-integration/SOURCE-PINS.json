@@ -1,0 +1,1435 @@
+{
+  "sources": {
+    "LieGroups": [
+      "ramlaf/lean-LieGroups",
+      "a8a082a47a0be44919942743a941c6b46bd07649"
+    ],
+    "DifferentialGeometry": [
+      "ramlaf/differential-geometry",
+      "e5037f9aab11133255430d9d7bc4137ef29df238"
+    ],
+    "TauCeti": [
+      "TauCetiProject/TauCeti",
+      "634a8ec47d4dcde270b20916368f5ab2497ab353"
+    ],
+    "MathlibForward": [
+      "leanprover-community/mathlib4",
+      "2cabef97b63d3275776b8b060d802de6a6fa1055"
+    ]
+  },
+  "upstream_lean": "v4.34.0-rc2",
+  "checked_lean": "v4.33.0",
+  "checked_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "hash_convention": "UTF-8 source bytes with LF line endings",
+  "modules": [
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne",
+      "upstream_sha256": "318d9c41aa59b82ceb551f444b8d5eef9359fa3df7651ac2cf0d5109595a4030",
+      "local_sha256": "318d9c41aa59b82ceb551f444b8d5eef9359fa3df7651ac2cf0d5109595a4030",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative",
+      "upstream_sha256": "73ca9bc039f481091e9dc960a020dba23c938d15390e3f0cfe35fff5421bb6b1",
+      "local_sha256": "73ca9bc039f481091e9dc960a020dba23c938d15390e3f0cfe35fff5421bb6b1",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative",
+      "upstream_sha256": "86bca93be77798873d5db412ac4947aabdc15dfdfbe269bf15db44e24889a325",
+      "local_sha256": "86bca93be77798873d5db412ac4947aabdc15dfdfbe269bf15db44e24889a325",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator",
+      "upstream_sha256": "9fec6b76b61eecb0cb7f47832ccd26e527b96705f2cdb21a6f120a7ebf3101d9",
+      "local_sha256": "9fec6b76b61eecb0cb7f47832ccd26e527b96705f2cdb21a6f120a7ebf3101d9",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.Defs",
+      "upstream_sha256": "a8d253ab4deb62b09fdc9b340bbd1bd5a2ba979074c4236a48bb31af802b8f9e",
+      "local_sha256": "a8d253ab4deb62b09fdc9b340bbd1bd5a2ba979074c4236a48bb31af802b8f9e",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.GlobalExistence",
+      "upstream_sha256": "b0786da3e44e94765ede87c8dfe9b52a667acabedf4595a315eaf57e68d3f150",
+      "local_sha256": "b0786da3e44e94765ede87c8dfe9b52a667acabedf4595a315eaf57e68d3f150",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ContDiffOnK",
+      "upstream_sha256": "4d51388fc215c210624678414ab3272881b10e2f1ac298cbcbe72ea3ffa0eea0",
+      "local_sha256": "4d51388fc215c210624678414ab3272881b10e2f1ac298cbcbe72ea3ffa0eea0",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ContDiffOnTop",
+      "upstream_sha256": "9887d7f3a261b26e634d3d8068770e64a212c57cc0da2813ee8761c291222afa",
+      "local_sha256": "9887d7f3a261b26e634d3d8068770e64a212c57cc0da2813ee8761c291222afa",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalCoproductDerivative",
+      "upstream_sha256": "d0ebc0ff22e92416c85964db894a831518d90ec96e59606702c804ec9762c0e2",
+      "local_sha256": "d0ebc0ff22e92416c85964db894a831518d90ec96e59606702c804ec9762c0e2",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelOneSmoothness",
+      "upstream_sha256": "293c80469a7bfd47a161d49b48adc2d33cdb6a4ad885c9394f6aa543be057036",
+      "local_sha256": "293c80469a7bfd47a161d49b48adc2d33cdb6a4ad885c9394f6aa543be057036",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelOneWitness",
+      "upstream_sha256": "62234ed518261181075b62e1a0a95bb8807bc00069b130b6b20d5df5fee26b65",
+      "local_sha256": "62234ed518261181075b62e1a0a95bb8807bc00069b130b6b20d5df5fee26b65",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelZeroWitness",
+      "upstream_sha256": "f06d98b3ba13b5f40fa0091ce5a5ee3efe4934c37f87b826a36b71e4c05c4a94",
+      "local_sha256": "f06d98b3ba13b5f40fa0091ce5a5ee3efe4934c37f87b826a36b71e4c05c4a94",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLinearMapSmoothness",
+      "upstream_sha256": "0796f2138ff6971caa0425ddb1f335e5ea967edfd3921f27fee7482b1ce22bf2",
+      "local_sha256": "0796f2138ff6971caa0425ddb1f335e5ea967edfd3921f27fee7482b1ce22bf2",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalMapContDiffOnK",
+      "upstream_sha256": "c79dc5dd771b1e21efba04bc8db4e6d86394ece15b346ae2f0084a70f8a22a8d",
+      "local_sha256": "c79dc5dd771b1e21efba04bc8db4e6d86394ece15b346ae2f0084a70f8a22a8d",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalOrbitComparison",
+      "upstream_sha256": "58ec0a650a94a706656ac9cbbeeb88223b43d4234cfd287c52fb755024bd8a7a",
+      "local_sha256": "58ec0a650a94a706656ac9cbbeeb88223b43d4234cfd287c52fb755024bd8a7a",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalSuccessorWitness",
+      "upstream_sha256": "c6f1205268fd417dee60d73a37ef18abe5f0a954445c7909f099563e26bf3db1",
+      "local_sha256": "c6f1205268fd417dee60d73a37ef18abe5f0a954445c7909f099563e26bf3db1",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.Inhomogeneous",
+      "upstream_sha256": "714e92f2973bb420072f457e667b27e256ee072bff977f93f8869c85eeaa59b4",
+      "local_sha256": "714e92f2973bb420072f457e667b27e256ee072bff977f93f8869c85eeaa59b4",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.JointContinuity",
+      "upstream_sha256": "27333b49e308d2b7723e08f9a0ec075099cee7d9586937bb1e7893561cafba45",
+      "local_sha256": "27333b49e308d2b7723e08f9a0ec075099cee7d9586937bb1e7893561cafba45",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.ParametricLinearODE",
+      "upstream_sha256": "68b1276174456a197eccb5f2e3bdbc631b56f1878cfa07b66b4c57f37efa8c9d",
+      "local_sha256": "68b1276174456a197eccb5f2e3bdbc631b56f1878cfa07b66b4c57f37efa8c9d",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.SolutionOperator",
+      "upstream_sha256": "4d1b20df8e09eded3971b1d00e860015385288c4665faed8910ce90590c8f362",
+      "local_sha256": "4d1b20df8e09eded3971b1d00e860015385288c4665faed8910ce90590c8f362",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.Flow.Variational",
+      "upstream_sha256": "857a4e900bc707d0697f82ea293a20c59cf0ca16edf6bd820ebadca02a38a2c9",
+      "local_sha256": "857a4e900bc707d0697f82ea293a20c59cf0ca16edf6bd820ebadca02a38a2c9",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard",
+      "upstream_sha256": "0a41d571e1ccdf06134cd0cd3161b588f16cdd1e1332e7056f3b20e296c5004a",
+      "local_sha256": "0a41d571e1ccdf06134cd0cd3161b588f16cdd1e1332e7056f3b20e296c5004a",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PointwiseLocal",
+      "upstream_sha256": "4161663043de57e571034971aa824d27606a6b349dd9e942cd3626a64df7ec39",
+      "local_sha256": "4161663043de57e571034971aa824d27606a6b349dd9e942cd3626a64df7ec39",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence",
+      "upstream_sha256": "6357b22971e66f26dcf5f4ee45ee502937e67d87bff6778e79ea787afabe295e",
+      "local_sha256": "6357b22971e66f26dcf5f4ee45ee502937e67d87bff6778e79ea787afabe295e",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Parameter",
+      "upstream_sha256": "1ffb02f993b990181175e77a9bb6abf447783fbf3f8c28aab74dfd00371775d9",
+      "local_sha256": "1ffb02f993b990181175e77a9bb6abf447783fbf3f8c28aab74dfd00371775d9",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC",
+      "upstream_sha256": "b0e575ed8cf6233dd80f2f8d6fc9e91cb177f420ef27a6a968261a1a362db156",
+      "local_sha256": "b0e575ed8cf6233dd80f2f8d6fc9e91cb177f420ef27a6a968261a1a362db156",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE",
+      "upstream_sha256": "7c2ddc6352d0e185d368368ed9f507a6c83fae5d18dc9369fd66cfe889a26b70",
+      "local_sha256": "7c2ddc6352d0e185d368368ed9f507a6c83fae5d18dc9369fd66cfe889a26b70",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Bundle.PartialMfderiv.Basic",
+      "upstream_sha256": "38278e953b83921c0c79b5b368150b5dd2f35a2646079ffa190ff46bc1a5e957",
+      "local_sha256": "38278e953b83921c0c79b5b368150b5dd2f35a2646079ffa190ff46bc1a5e957",
+      "adapted": false
+    },
+    {
+      "module": "DifferentialGeometry.Topology.Covering.SimplyConnected",
+      "upstream_sha256": "190c2c636604376ef4489d684e70e36eff2a9fe55c5778bfe13b199c2e83fb9f",
+      "local_sha256": "190c2c636604376ef4489d684e70e36eff2a9fe55c5778bfe13b199c2e83fb9f",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.CommutingFlows",
+      "upstream_sha256": "c3312d0308c270ec6ffd15beefea17fe713ac8d68b6b257df37b401fe6db2dec",
+      "local_sha256": "c3312d0308c270ec6ffd15beefea17fe713ac8d68b6b257df37b401fe6db2dec",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.FrobeniusChart",
+      "upstream_sha256": "8996efd8900515b74e247a2cdc916d21a2aa9b20994e5eaa9c27221e54748e18",
+      "local_sha256": "8996efd8900515b74e247a2cdc916d21a2aa9b20994e5eaa9c27221e54748e18",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.FrobeniusFlow",
+      "upstream_sha256": "a8b127eff4e4400eb00cc4d1484ad09929820a6974e76c6d48fc688223ffb123",
+      "local_sha256": "a8b127eff4e4400eb00cc4d1484ad09929820a6974e76c6d48fc688223ffb123",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.FrobeniusFrame",
+      "upstream_sha256": "c082ac5392e3661bc2e516702f1cc0cc4fdc97e1d0686996436ad229b5b61935",
+      "local_sha256": "c082ac5392e3661bc2e516702f1cc0cc4fdc97e1d0686996436ad229b5b61935",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.LocalSmoothExtension",
+      "upstream_sha256": "dbd061427f3e0a385c49dff24b08d277e758cfeeee7962d63d745e31df8c05f2",
+      "local_sha256": "dbd061427f3e0a385c49dff24b08d277e758cfeeee7962d63d745e31df8c05f2",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.ParametricCommutingFlows",
+      "upstream_sha256": "8dfdee549209bda679e84db68bebf46cce3c82027e7a5b3506b3ce97487eb417",
+      "local_sha256": "c6f1243affec3c58edb6640bd2baea80fb8306b6fd30bb5247e0da4da3da82da",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.Analysis.ParametricIntegralCurve",
+      "upstream_sha256": "1f1d40d0d106682838fb84bde3053c04a36f63faa3f7bb78b0263639084358db",
+      "local_sha256": "1f1d40d0d106682838fb84bde3053c04a36f63faa3f7bb78b0263639084358db",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Analysis.SmoothLocalInverse",
+      "upstream_sha256": "4fa96f97b5fd677599660d92d6605d3b35e2a554f3a626af5d7c5152ce16b1bf",
+      "local_sha256": "4fa96f97b5fd677599660d92d6605d3b35e2a554f3a626af5d7c5152ce16b1bf",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.ConnectedGeneration",
+      "upstream_sha256": "687c21edc231e7ec34a6b26a8ac63afe3f4769c5301b55c5b2bc1b98638fa3a0",
+      "local_sha256": "687c21edc231e7ec34a6b26a8ac63afe3f4769c5301b55c5b2bc1b98638fa3a0",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.ConnectedSubgroup",
+      "upstream_sha256": "1b2a42f57481cd87481be00d3adeba1c1a0669f08d5b1173165dd5925c16ee08",
+      "local_sha256": "0a1a82ce289253c5e9524d14117ba70b39b9eded6cf8ff12a494637d05ab3409",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.CoveringGroup",
+      "upstream_sha256": "151c3beea7e73a11d0b1338058f0bec8bf3e4d9617e2dda41f9a874dbddab80e",
+      "local_sha256": "151c3beea7e73a11d0b1338058f0bec8bf3e4d9617e2dda41f9a874dbddab80e",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Exponential",
+      "upstream_sha256": "c92aa0ab26cc98d39e12c0539693aafe331ffce232947a212c4858a63676dca9",
+      "local_sha256": "450a7e6b5c1835cfa778377c1ad393fda93e794626693629b7e0caf1dff48181",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.ExponentialLocalChart",
+      "upstream_sha256": "3d0e6e1e828f541232ea7c12d740009d0257a65bf29b15e2070e2f214f1e3c41",
+      "local_sha256": "3d0e6e1e828f541232ea7c12d740009d0257a65bf29b15e2070e2f214f1e3c41",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.ExponentialSmooth",
+      "upstream_sha256": "9cfb95961338f71cc685a4d62dda037a87e00f82ce332c53d1e100132efbeb3a",
+      "local_sha256": "9cfb95961338f71cc685a4d62dda037a87e00f82ce332c53d1e100132efbeb3a",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.GraphIntegration",
+      "upstream_sha256": "18601cf8eb1a4445092d3500ac86e0e1de7ee993a27b3fdaea6991bfa2237260",
+      "local_sha256": "20e7b5ea79ccccef4175c0402b925090ae022fbb3a395ae2eb86486970eda64c",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.GraphIntegrationLocalDiffeomorph",
+      "upstream_sha256": "e1566403014b0572ef11423ac1dd8129a5295428554b589d2e494cd1fc397bc3",
+      "local_sha256": "08195e552fc5b2b750c353117dee18eb5c192ce590635abb4cb1459d70393da1",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.HomomorphismDifferential",
+      "upstream_sha256": "61c5d7f122e31f02589f0251b6637d5045b4838811dda3255c91bd974e35c45c",
+      "local_sha256": "61c5d7f122e31f02589f0251b6637d5045b4838811dda3255c91bd974e35c45c",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.HomomorphismLieAlgebra",
+      "upstream_sha256": "fb11381ff88ec947706e31c30b266099963d13d64cd978e4aaadc1d5d521d32b",
+      "local_sha256": "ec357c981a5660ac248ca5cecb0b81f726f72ac54e8ae58a687f1bbae3bb70cb",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.HomomorphismUniqueness",
+      "upstream_sha256": "417da7d7e764b79509ffe538bd410848a88fe3f4e831943e576ec1ba4093c943",
+      "local_sha256": "417da7d7e764b79509ffe538bd410848a88fe3f4e831943e576ec1ba4093c943",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.ImmersedLieSubgroup",
+      "upstream_sha256": "1a8c078837267cf893a9f13b9bbf2fe32a8d9d2923ebd451e896e9ff52c366c9",
+      "local_sha256": "ece7051fb2d8530c2344cba8c4213d366ffb7d756488c2604bed6436a40df860",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.InvariantDistribution",
+      "upstream_sha256": "23c0fbbd26ba7f54d6b48f6b445ff3654d3c21b1f6a9b3e5ecdd6d43d47504c8",
+      "local_sha256": "88fcec3a556ef50f35c1b3d2f9016c98295abc11d5503fc9e6fa639b95daf6b1",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.InvariantDistributionInvolutive",
+      "upstream_sha256": "63314f4d8a0f993dac121dd365383fcc9340a9602b244c56813432e25d5c4d99",
+      "local_sha256": "d79d3da757c38dcf663f2278f6bee87807a312899c3a72de48890f2ba3591984",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.InvariantFieldCoordinates",
+      "upstream_sha256": "60c09fa1a3850d0d27e4bdf2c85882b714079584f56a3ab93b18eacf1a8b18e6",
+      "local_sha256": "60c09fa1a3850d0d27e4bdf2c85882b714079584f56a3ab93b18eacf1a8b18e6",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.InvariantFoliationCharts",
+      "upstream_sha256": "8c6041feb213cd3758a4cf7eef9cbd8deec1ed7141c0f1e67c09f21502527cfb",
+      "local_sha256": "bc91951b58383bc5389846af7128f137d304ffac8a23c6ab9adabd6eacf66bdf",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.InvariantFrameCoordinates",
+      "upstream_sha256": "9846b8a4a75445bacff3a5179f545d011ec315c63bad631ff5f3d78387567392",
+      "local_sha256": "fa2b85c677312c7f824c4bdb26bb066edf8250c4b423d09744bb569f98bc3c0b",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.InvariantFrameInvolutive",
+      "upstream_sha256": "afe31e4a48914f09b99bc3c3b652050868d6df8f52b509d02642e65efc21c253",
+      "local_sha256": "f5f18e841b082dc76e177987fbbca4e7584fc9b874e0975ca847cebd0d786574",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.InvariantLeafOperations",
+      "upstream_sha256": "45636516e6d97b61aa4c3d624847fb9cccc443d26d7c0ed1d54285de8adf43f1",
+      "local_sha256": "44ddc51667585aeab48b68749e4b94bada2b56aba387a30adc604b0d147db767",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.LieEquivalenceIntegration",
+      "upstream_sha256": "8eeb2a156ee2f9ea9da68d12dd23055f4528e1efab4cbf535b7eace43543a059",
+      "local_sha256": "c4b3334d7390f4de7c9ff578ca722c7e0733255d5ec5e6cdfe0e5c34ea9003a9",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.LieHomomorphismGraph",
+      "upstream_sha256": "76ff9ef56bc6077fb500507de5f237a511fc3541b4f717cf6896c07625acc8a4",
+      "local_sha256": "9350e695e6d7190b27c24c79da9a041bebc2fb67baa6fbfe32790d3c575e6c38",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.LieHomomorphismIntegration",
+      "upstream_sha256": "e7620a15ef0d28804cede0f6511787e7c8839aefa57bbc62041b0580df93a77b",
+      "local_sha256": "1d5944310396123c4f65ebb6343723f6984e424411e33a704dcd26be7af38ca8",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.LieII",
+      "upstream_sha256": "28cfb44da266664506a9379ddbc176ba221441773945e2063c9d82124dcc92a2",
+      "local_sha256": "9f860447e710551e71bb2b2ddecb6db0e7db3aacd6656fd1301b6ba941ffda4e",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.LieSubalgebraIntegration",
+      "upstream_sha256": "5145c3a08713d37cb61a0651632ecc497a8879c18ee37e0ad6abe71244be11df",
+      "local_sha256": "63814a7c9061f25e11c5a3362ea488a38f3c7c6155f0147024923768bef15deb",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.Manifold.FoliationAtlas",
+      "upstream_sha256": "1cc44a53861e723175153bcd80097670932638762b8c10f77f331c66d8ddbffd",
+      "local_sha256": "1cc44a53861e723175153bcd80097670932638762b8c10f77f331c66d8ddbffd",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.FoliationDistribution",
+      "upstream_sha256": "bd8b8d9d7809474b79330c80f51463b99ea67bd272286757716a408b02a9262d",
+      "local_sha256": "bd8b8d9d7809474b79330c80f51463b99ea67bd272286757716a408b02a9262d",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.FoliationHorizontalLifting",
+      "upstream_sha256": "e6fc43f641a825289ace704bb04bda4122ffe5a1c40d6d766253c741b471641b",
+      "local_sha256": "e6fc43f641a825289ace704bb04bda4122ffe5a1c40d6d766253c741b471641b",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.FoliationImmersion",
+      "upstream_sha256": "51537ca495ba45ffb7435823aeee4675c8acff73854ee6408b4988eac4d5a662",
+      "local_sha256": "51537ca495ba45ffb7435823aeee4675c8acff73854ee6408b4988eac4d5a662",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.FoliationLeafGroup",
+      "upstream_sha256": "f0671b1b3ce13fb55eaa5cfa110a12beb7b438e17f1597ac3a89e1d20f525cfc",
+      "local_sha256": "f0671b1b3ce13fb55eaa5cfa110a12beb7b438e17f1597ac3a89e1d20f525cfc",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.FoliationTangent",
+      "upstream_sha256": "984acf93df20b529fb93e3785ad03f92fce0bb938ad885b3e0939a92668a59f7",
+      "local_sha256": "984acf93df20b529fb93e3785ad03f92fce0bb938ad885b3e0939a92668a59f7",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.ImmersionLocalInverse",
+      "upstream_sha256": "944f156c8735809135478d6bcc08f0f72511e96418ebf7ca09bbcdc1a9558b1a",
+      "local_sha256": "66d82acce4d8bfa1017d414fdf699a8aaed0c1176e1d3a9f1933228d36de1c8f",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.Manifold.IntegralCurveSmooth",
+      "upstream_sha256": "46e19b56c752168b7e077cdc948aa4a28db2d9c35076c60536d306b4e88cf4f3",
+      "local_sha256": "2d6804343dd99622a8e4727d25fd9b8e9d9b19583ac3faf7de5c4bb289654f41",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.Manifold.InteriorChartHomeomorph",
+      "upstream_sha256": "b7c4bdb229be267f805a07e7b7c7fb2e96e5d9081566599a54893cb6e0d208b8",
+      "local_sha256": "b7c4bdb229be267f805a07e7b7c7fb2e96e5d9081566599a54893cb6e0d208b8",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.LocalGroupInverse",
+      "upstream_sha256": "5edd7b1a97b17b1c2622ca95cec92949b3c3b24eb5339550cb648d1ce1e20160",
+      "local_sha256": "5edd7b1a97b17b1c2622ca95cec92949b3c3b24eb5339550cb648d1ce1e20160",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.LocalGroupOperations",
+      "upstream_sha256": "919beaae5eae081d5dcf1bb96a159eecc8d7af96b0d0d1863248a1ddf1e86112",
+      "local_sha256": "919beaae5eae081d5dcf1bb96a159eecc8d7af96b0d0d1863248a1ddf1e86112",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.LocalSections",
+      "upstream_sha256": "d78a0f5776f877a467a9b58a1534fbe511c0fff5e548ba8b0ea9b8739be14628",
+      "local_sha256": "d78a0f5776f877a467a9b58a1534fbe511c0fff5e548ba8b0ea9b8739be14628",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.QuotientSlice",
+      "upstream_sha256": "97afd285fc187f3d5759298adeab656edd150d58b062c9a0e8834b0412d1404f",
+      "local_sha256": "97afd285fc187f3d5759298adeab656edd150d58b062c9a0e8834b0412d1404f",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.Manifold.RelatedVectorFields",
+      "upstream_sha256": "fcc8c6e094f60af6c391a81c89f286126cc63ad3117d74065faa33f55f814a19",
+      "local_sha256": "7ccae0c1a7d4b98665bb973fc06427f8c065ac85d9be56022e7625404617057d",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.Manifold.SubmersionDifferential",
+      "upstream_sha256": "15c79613a943ac07e5681a4803b99861a5ad964f7a03604b430cb4a7c543a447",
+      "local_sha256": "15c79613a943ac07e5681a4803b99861a5ad964f7a03604b430cb4a7c543a447",
+      "adapted": false
+    },
+    {
+      "module": "LieGroups.OneParameterSubgroup",
+      "upstream_sha256": "5adc36dbdfcccbdb61c8c92f18cea9de2c4438dde91c4985dfa87b819a89ab07",
+      "local_sha256": "a8198e1fb69938c227b0f499373f5eea3df911893f90768ba332d3a6dca29816",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.SubgroupTangent",
+      "upstream_sha256": "c6422a4951a85a14b413b2a46ed6920a3ca1dab8574e10b978e2f987f31bd3b7",
+      "local_sha256": "c6422a4951a85a14b413b2a46ed6920a3ca1dab8574e10b978e2f987f31bd3b7",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Group.Action.Pow",
+      "upstream_sha256": "cda75a71118a643847e50b5433534aefaa1531f4209d5ee161128f684e405347",
+      "local_sha256": "b91dd77dcb2bac1b4f9c502d3e4c38eaed023715c76155e789f617ce07f12c75",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Basic",
+      "upstream_sha256": "8093134d053e0937fce4ff6488e4ba75f1a038cfcb1177381285e99500bd084e",
+      "local_sha256": "567500ff5de61acd9305cdd46b51ee5534f9aa5a3c6d5407ae14352e96b9c9ad",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.CompleteReducibility",
+      "upstream_sha256": "6ebd1e44fa42b792b5daa79914eeb0e1b44438dc56bd2b7817578d9263c40b55",
+      "local_sha256": "7e7329f6b5722930569bb106c370af00495807a620c0396d046ab066ef5f764d",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.GeneralLinear.Basic",
+      "upstream_sha256": "5232b6fb24ebd640fdf43b76f3e51a6f1e0b4da596b41f703205b62c02355444",
+      "local_sha256": "94eb3622225e7456a9a75f0fe7d3fc895c8104047aa5b044946e75cb3f3204d0",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.GeneralLinear.Finrank",
+      "upstream_sha256": "5f8b52c0efcdaef4ad3ea7e153900db9fc062eeed5eaafd937356f034ef0e5fa",
+      "local_sha256": "1e39e8f365417eccdbd95dee7426e0694721b343790389bcc582993bad31e006",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Matrix.Single",
+      "upstream_sha256": "64d9f95980984facef2f745e487038121bb770bbda32a609170f88693450b2af",
+      "local_sha256": "1bbeb961db5ece00659429a9dc647ee2f16aedc15de5f259d344010d1b819d4d",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.Basic",
+      "upstream_sha256": "db5f68a4d561af861434dc368d652917a8d1d1bc246c6b55d59987c373372bd3",
+      "local_sha256": "9c6b35e7d72203fbb5768ce1ae1a870b08ce73cc67425729ee6c4c57583706ea",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.Casimir",
+      "upstream_sha256": "aff711a8fde1ddecfd46a7718e45f0df7f928a04f27f78da0b9d9060b4e798cd",
+      "local_sha256": "60984a52948e177de7f1c26fb16bf9b4e1065c99b8afd3c5b60bb04aaf8dee91",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.Classification",
+      "upstream_sha256": "fd6a8953ec3d8b43e6fbc9348c5412a12d4ae5277bd835ab12aba198156b344b",
+      "local_sha256": "f4586962582bf43e64f05364bc4754599ba623f6b40896f65e361e469e5c3253",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.CompleteReducibility",
+      "upstream_sha256": "c2ae05f114d2b7d82919a98713d26c111c8dd6912a626009e1741ab31e8e0f66",
+      "local_sha256": "3265e4f0eb23ff2408bace8224670dd8d23233df4433d87028c9c4e01861f9c5",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.Spectrum",
+      "upstream_sha256": "b835aa0e64cb803ff6881dafcf2ddcc161f9ee0a07e841c1a5a6ddd7e5ac20fb",
+      "local_sha256": "0551738baf6e020b86e44a68154c7ec75ee3c55026a51abbb91961e8f24234bd",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.Standard",
+      "upstream_sha256": "437790d825e5892f4f4396f4fb6715975c7daffceb86de3ea915ae1d5c1fca09",
+      "local_sha256": "a40cf463d57d23b6d70e14dc0ca92306edb172fdde49e399390be49bf2932b25",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Sl2.WeightString",
+      "upstream_sha256": "1f8e37cb4914033657ec6f80fec10cfc2adcf8cb34538233cf4f1605bc2300ac",
+      "local_sha256": "07931e7448ac29221a57a03a87a97f63da6f8b0fce5e5fe32e6eb5f2a9424991",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Subalgebra.Top",
+      "upstream_sha256": "558757479d50253fd297a033194e59baa3b668745e6593f8b7eb2d3c09aafc0d",
+      "local_sha256": "4fc9c82ae1b6ff94b728ce19bfd8be4189d77439899752b7ef0bd09332eeb60a",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Submodule.Atom",
+      "upstream_sha256": "d6e640a6d92a3bba16c105815241e22d88ed71a5290941e34ac2ffffdafb6f34",
+      "local_sha256": "54e9478a856d5e07c3c72f3fb3c7ff5d26bd4d5ba4ca4e0663f050862b436dcf",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Submodule.Finrank",
+      "upstream_sha256": "71231aa890bf94fd348d6e703ce625688cadb11aa028628de7a86e960ba8306d",
+      "local_sha256": "6f2a7421027ce9466399375aa68306e078761d5c307037261a1448525b851720",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.LinearAlgebra.Dual.Lemmas",
+      "upstream_sha256": "8518a16a9d7cedb1bf1ac310a93eb17668a79ef7d263e604367119bd0a54302f",
+      "local_sha256": "cec07f6461f2674dcc47a80eda88213476d20d49a8b7e94c8d3873fb776836ea",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.LinearAlgebra.Eigenspace.BaseChange",
+      "upstream_sha256": "6c7edf40ee6f97e1614026d22de23bd1ae3bf2c164e0df55e41ee091eb54d485",
+      "local_sha256": "faa98ae21270b4e706421a3e94a1237e05332bae51d42a74a0c7262c158fd358",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.LinearAlgebra.TensorProduct.Kernel",
+      "upstream_sha256": "c32566557678a199d76eee627f54c82e5a3f52996e5a9001701fb1d57be7e5ba",
+      "local_sha256": "67f59f3cba6e83107ec130c30d0c0c85c7347c4535d3b4da3d496e619d5da7de",
+      "adapted": true
+    },
+    {
+      "module": "LieGroups.LinearLieAlgebra",
+      "upstream_sha256": "501213f88a682a30e7dca9c12a7b9e8ecc6154867cadc3cedf22543f946a7206",
+      "local_sha256": "9cd361061044be427206e2a12afad639cb613372ff3c585bb00f2f226a90b817",
+      "adapted": true
+    },
+    {
+      "module": "Compat.RingInverse",
+      "upstream_sha256": "db83f01cb3945c64abd9c36539184082684bfa92d354030640c7c4e149877240",
+      "local_sha256": "19ba59503235ed1d1bf5885d39873f2adc889c91d0caa9f11662283b99f11cc2",
+      "adapted": true,
+      "repository": "leanprover-community/mathlib4",
+      "revision": "2cabef97b63d3275776b8b060d802de6a6fa1055",
+      "upstream_path": "Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean",
+      "extraction": "IsUnit.map_ringInverse"
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic",
+      "upstream_sha256": "51e4253595c6943262d12a5623e3ed8b93e29f7bfd6579713321a6eabe0c14c8",
+      "local_sha256": "51e4253595c6943262d12a5623e3ed8b93e29f7bfd6579713321a6eabe0c14c8",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints",
+      "upstream_sha256": "994991de3a083b55a4bb76167edd5f39c021d97e82126ee1b2f85f560293433f",
+      "local_sha256": "994991de3a083b55a4bb76167edd5f39c021d97e82126ee1b2f85f560293433f",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda",
+      "upstream_sha256": "8a67100bd98c2d68b1a3aad967d8c8721dca5cfae6aec7d014c687844fb6f9b2",
+      "local_sha256": "8a67100bd98c2d68b1a3aad967d8c8721dca5cfae6aec7d014c687844fb6f9b2",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat",
+      "upstream_sha256": "d3c5071b195bcfabdc5f70455973923c3939e2450293847badfb324d118d8497",
+      "local_sha256": "d3c5071b195bcfabdc5f70455973923c3939e2450293847badfb324d118d8497",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints",
+      "upstream_sha256": "203c338045cca72e780bb3d3fefaf1fc5d6daa978b66da5106ed64e4ecc03b47",
+      "local_sha256": "203c338045cca72e780bb3d3fefaf1fc5d6daa978b66da5106ed64e4ecc03b47",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra",
+      "upstream_sha256": "192a82d8a5483b90596bad7f2d75cff0e897bd862fd2f6f9aaa27210e78f06a9",
+      "local_sha256": "28a3592af8b7e1b6f85e8cc87c743363e12afd7e8edeadc952b39fad825340eb",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints",
+      "upstream_sha256": "6f5dc2be1e93c8f3ea1ae2adcb62153b4b2163c9714c2dac57369ee839c9abf4",
+      "local_sha256": "6f5dc2be1e93c8f3ea1ae2adcb62153b4b2163c9714c2dac57369ee839c9abf4",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme",
+      "upstream_sha256": "f261028a59510ecfda902992629a09903949e82658fa29f68afeec8e792c986f",
+      "local_sha256": "f261028a59510ecfda902992629a09903949e82658fa29f68afeec8e792c986f",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation",
+      "upstream_sha256": "458ec2a5c30b5d1b3b0460f06c34132e1b93e8245381efaeeb31caa67ff846ae",
+      "local_sha256": "458ec2a5c30b5d1b3b0460f06c34132e1b93e8245381efaeeb31caa67ff846ae",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.Hopf.Map",
+      "upstream_sha256": "d12dbb06dd840e0511d049ca95681b5d43aa642d6f01892b5b02b87366a0fb2b",
+      "local_sha256": "d12dbb06dd840e0511d049ca95681b5d43aa642d6f01892b5b02b87366a0fb2b",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic",
+      "upstream_sha256": "e8e48afd320bb8eb692d840026f0b436c91b57bc9570157a3aa73dc1df14a367",
+      "local_sha256": "e8e48afd320bb8eb692d840026f0b436c91b57bc9570157a3aa73dc1df14a367",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic",
+      "upstream_sha256": "563dd3bf34b018ed5d6971be666d046430d01281002dbe8808ed14c34136ad8a",
+      "local_sha256": "563dd3bf34b018ed5d6971be666d046430d01281002dbe8808ed14c34136ad8a",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Bialgebra",
+      "upstream_sha256": "a45e13a2a84012623620542a75b5534f03553b446b57371d7aaf52bc66213f12",
+      "local_sha256": "a45e13a2a84012623620542a75b5534f03553b446b57371d7aaf52bc66213f12",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.PointsFunctor",
+      "upstream_sha256": "e2f0a41c53575415dcad9e4c7f28727a734e91718c9c7cbeee2fc69e07a5912f",
+      "local_sha256": "e2f0a41c53575415dcad9e4c7f28727a734e91718c9c7cbeee2fc69e07a5912f",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.Product",
+      "upstream_sha256": "2e98ef22534a9c4da02ff9ab7048fb2057f3a982563a6cb5174319019c0313d7",
+      "local_sha256": "2e98ef22534a9c4da02ff9ab7048fb2057f3a982563a6cb5174319019c0313d7",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.Representation.Coordinate",
+      "upstream_sha256": "645208cebef75c2c333f6141bdf190c5ea6ad8bfed585047fb7bd3f8240c2dc4",
+      "local_sha256": "645208cebef75c2c333f6141bdf190c5ea6ad8bfed585047fb7bd3f8240c2dc4",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.AlgebraicGroup.Representation.Embedding",
+      "upstream_sha256": "17fb39048f8fb2c6fd0c607e94ac50f5510ea82c5afc1b912bd4acbc361208da",
+      "local_sha256": "17fb39048f8fb2c6fd0c607e94ac50f5510ea82c5afc1b912bd4acbc361208da",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Bialgebra.Hom.Basic",
+      "upstream_sha256": "a11a28222cb7daa5218907bba17f83d8ad4f19e9bf21fbded140e7b16bd389ac",
+      "local_sha256": "a11a28222cb7daa5218907bba17f83d8ad4f19e9bf21fbded140e7b16bd389ac",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Bialgebra.Quotient",
+      "upstream_sha256": "651832d49c4f9d821aef3934c374a4a42d3bf474e33aec2b819bf5d36b719b79",
+      "local_sha256": "651832d49c4f9d821aef3934c374a4a42d3bf474e33aec2b819bf5d36b719b79",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Bialgebra.TensorProduct",
+      "upstream_sha256": "2413d02bcfe3289391ace1748857bd2c78a10154c5f1a54586634ea237279d3b",
+      "local_sha256": "2413d02bcfe3289391ace1748857bd2c78a10154c5f1a54586634ea237279d3b",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Basic",
+      "upstream_sha256": "91f7a876cbb751eac3e62b61359d8a6a21e48fe700c2eaad72ab90798c0abbe2",
+      "local_sha256": "91f7a876cbb751eac3e62b61359d8a6a21e48fe700c2eaad72ab90798c0abbe2",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Cat",
+      "upstream_sha256": "ae0d4d7487a1a3b698e49bac45cc3b27554ad0773d1ce61408199c5529f46dbf",
+      "local_sha256": "82b3bdfbbee43fd6a04bec9d920e200c46acbe7c2e89741d7dac3b7eddb1623d",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Corestrict",
+      "upstream_sha256": "cb267995d80632818068eb152f07bf3f55087b4b1f02fab5c2078986fae67394",
+      "local_sha256": "cb267995d80632818068eb152f07bf3f55087b4b1f02fab5c2078986fae67394",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic",
+      "upstream_sha256": "100edcbdc3235fc0061090f7abd018a17b4f8cde33814e5fc7fd55291ba602b2",
+      "local_sha256": "100edcbdc3235fc0061090f7abd018a17b4f8cde33814e5fc7fd55291ba602b2",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Hom",
+      "upstream_sha256": "cf6f74c9067491f90a68332921db03f372e627e6736a59f44b2d6633634c7f68",
+      "local_sha256": "1c0db01bcfa6df2e61395531c22dafd269704f597d137b84a43190e4a20978a2",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin",
+      "upstream_sha256": "4fe9a13e4e18f0adf150fe25f2e25311cf584c323ee080d8df68d97cf68b18d0",
+      "local_sha256": "4fe9a13e4e18f0adf150fe25f2e25311cf584c323ee080d8df68d97cf68b18d0",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic",
+      "upstream_sha256": "93f0538d1eac8e85fed6e4736a9096afe9dcf6c898328aa08b3aacf20754fd8c",
+      "local_sha256": "93f0538d1eac8e85fed6e4736a9096afe9dcf6c898328aa08b3aacf20754fd8c",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul",
+      "upstream_sha256": "a35810317df19e720cc55d83d34d2bc4860ccb2f4cda94337e42007945ab34ff",
+      "local_sha256": "a35810317df19e720cc55d83d34d2bc4860ccb2f4cda94337e42007945ab34ff",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Finite",
+      "upstream_sha256": "f730cc7ccdffdf7d1422c5b31854bd4465c9524817d28ebce5d69d17d2a30308",
+      "local_sha256": "f730cc7ccdffdf7d1422c5b31854bd4465c9524817d28ebce5d69d17d2a30308",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FiniteType",
+      "upstream_sha256": "5e360b71e2ec48ae8e10a1dac5377d630dac53bdc9de74a7cc3c3e2fe3b8581f",
+      "local_sha256": "5e360b71e2ec48ae8e10a1dac5377d630dac53bdc9de74a7cc3c3e2fe3b8581f",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix",
+      "upstream_sha256": "ca7c1a2d7c6b3f3cfaee5109f167826ccbe96906777dc094b50ad7425633cc8a",
+      "local_sha256": "ca7c1a2d7c6b3f3cfaee5109f167826ccbe96906777dc094b50ad7425633cc8a",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular",
+      "upstream_sha256": "2b60e7bba28168d6380c7fa781990f58946d38a1f1a80fe29dbddacb96cdc2fd",
+      "local_sha256": "2b60e7bba28168d6380c7fa781990f58946d38a1f1a80fe29dbddacb96cdc2fd",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra",
+      "upstream_sha256": "2f1a694a2bee77c7a315da368740a4e6735b1b66eace0d7e42c1ceb2ba31ce56",
+      "local_sha256": "2f1a694a2bee77c7a315da368740a4e6735b1b66eace0d7e42c1ceb2ba31ce56",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Regular",
+      "upstream_sha256": "5a13d8ef47bc7b287ff6ed4cf638bfcb2d6307dd7b0dc5edb56e096ff998f5ff",
+      "local_sha256": "dca5a7ee59807aa2925dcff36754f1148107c0bd2567f0416d374eaae662bd69",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.TensorProduct",
+      "upstream_sha256": "e1187f4903a6ddb6ab1e427bede481737769af4aad8061cec1934b5a01912849",
+      "local_sha256": "ef7a6d4414a9fbe7e96550445b7315459a260c3a9a15bd029d0e2bacbd90bb64",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Trivial",
+      "upstream_sha256": "ff2d6f90bf3a9f9af80c0d271d3d73707c2503f1352606cbdc747ee4c8327780",
+      "local_sha256": "ff2d6f90bf3a9f9af80c0d271d3d73707c2503f1352606cbdc747ee4c8327780",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Comodule.Zero",
+      "upstream_sha256": "31bb94cabeea07fb3d5c6cfe2998518c9d23a541b3573f150071c599a3298dff",
+      "local_sha256": "31bb94cabeea07fb3d5c6cfe2998518c9d23a541b3573f150071c599a3298dff",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Convolution",
+      "upstream_sha256": "10c742ffec3e4669f7ec553838f676a8b9437cd95e35a72cb6141f2a2d5a5d65",
+      "local_sha256": "d7b31d0820ea99861f8d1bb1309097c544b750a538a47bbc1a1be8218ca5c8e0",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic",
+      "upstream_sha256": "c7f056fdd957e5af88ff687a801df7c4e25a5e318ae408002c4798a12a001c89",
+      "local_sha256": "ea0549fa41e9c253855d18b31b6d8f2521a99ae4662851aee0947fcf0b69ca9d",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite",
+      "upstream_sha256": "21ab9e0c6a8da0623f78a1a7a7aad331af70e4676f6fed44b6fbeab3a6e02752",
+      "local_sha256": "21ab9e0c6a8da0623f78a1a7a7aad331af70e4676f6fed44b6fbeab3a6e02752",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice",
+      "upstream_sha256": "48cbd0025983a5ca0eaac711f61a8d99fcc81de4a0c40f3010abc83121e9b2a6",
+      "local_sha256": "48cbd0025983a5ca0eaac711f61a8d99fcc81de4a0c40f3010abc83121e9b2a6",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule",
+      "upstream_sha256": "115b60e4bd824a9136f9ef7120ad0946c37023726b319b89b410823073cad7c4",
+      "local_sha256": "115b60e4bd824a9136f9ef7120ad0946c37023726b319b89b410823073cad7c4",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcomodule.Basic",
+      "upstream_sha256": "2b9ef35ecef34d1d2509559ba95041c8ef51a95826cc264630be4371e3b7076f",
+      "local_sha256": "b3bf9cf4a6caa53c487a5a4abbf96b3928302d58b1b0ea57c21e01eedd12a723",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcomodule.Finite",
+      "upstream_sha256": "cab93392b2871166a231db23ca1072d8b64069ef25335fc3ab4c3618f81ddc2b",
+      "local_sha256": "1a83cbcfdd6431f85f7e1c35f17040c3e403a513f88e8fb93c46bd2b6aed090b",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcomodule.Induced",
+      "upstream_sha256": "a2b73dba02b835cd8c6583321cb36cf0b7209e8422b53684712d25b32017b23b",
+      "local_sha256": "788a2dcffc0f39d6e21e8c81ee74a53603d5c11fed4df2887efc406a01e5bff9",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Coalgebra.Subcomodule.Lattice",
+      "upstream_sha256": "60dfd2942cb9b6d3cd34aa2e8fef5bc7b9b71448837129f79142f5524e3ac827",
+      "local_sha256": "60dfd2942cb9b6d3cd34aa2e8fef5bc7b9b71448837129f79142f5524e3ac827",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.HopfAlgebra.Basic",
+      "upstream_sha256": "a95ef6a1f87f3991325be46e37c15331bbbdacd54ec02be6bf66175bb454bf50",
+      "local_sha256": "95bebffc7ebf0a54888012f9d91491f749f23c0fc74f31e23d73ef65a522bb40",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic",
+      "upstream_sha256": "bc929c0fff496c97a04c851afe9bc76e73d4716f9bff4c33b1d8bd4e79db8465",
+      "local_sha256": "6d4d5ae6a23f6ea0265861b3eaa4dc4bc300e50e1928fa0fca2912cf48890a5e",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Comap",
+      "upstream_sha256": "036d2040ef6df8c6d7bd63e2165f355cb358ad604ca4f2553fa21fedbbef63f9",
+      "local_sha256": "036d2040ef6df8c6d7bd63e2165f355cb358ad604ca4f2553fa21fedbbef63f9",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel",
+      "upstream_sha256": "3b549956dbe1eaec99634e35a26b42a066ebb7d2ec6dfe925585d489e5945662",
+      "local_sha256": "3b549956dbe1eaec99634e35a26b42a066ebb7d2ec6dfe925585d489e5945662",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map",
+      "upstream_sha256": "82c8d2ccb82542e47857af58412521fb826173e6eb32876534975ce41bb27229",
+      "local_sha256": "e5c173d7b9d4b59578112ea2d72f57e35c94179b9caf394dfef940ac781044dd",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.HopfAlgebra.TensorShear",
+      "upstream_sha256": "3ad6b0926a2296d17b5e56b50882ebc0c44f23b9a96cd8de3816d8268df3ef73",
+      "local_sha256": "f6dcfe446327062036c4f55e439533612481a83bcb607221fdd3cac637ebc58d",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.TensorProduct.BaseChange",
+      "upstream_sha256": "b8de2e996ee67bc30ea7068ef7b06a6b558d5195dbc36f027ec22c169d3bf35d",
+      "local_sha256": "d8bf800bcdafb5d3f25379e85dd3ab68330275b40c57eb99f066c6884bd8e95d",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.TensorProduct.Ideal",
+      "upstream_sha256": "0e1baf327a2cc315c13beb76a474c8b188318fa85e4e7c84236e161bf2611bf9",
+      "local_sha256": "0e1baf327a2cc315c13beb76a474c8b188318fa85e4e7c84236e161bf2611bf9",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.TensorProduct.Maps",
+      "upstream_sha256": "951c952f2754cdb31371ab7db391c907d323d530c3ef13362868e49b960b0208",
+      "local_sha256": "951c952f2754cdb31371ab7db391c907d323d530c3ef13362868e49b960b0208",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.AffineGroupScheme.Basic",
+      "upstream_sha256": "45a9e3a684b480453672c79e64ae12aa0ef94ea2c6fc7491a770296b7d26ddba",
+      "local_sha256": "45a9e3a684b480453672c79e64ae12aa0ef94ea2c6fc7491a770296b7d26ddba",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion",
+      "upstream_sha256": "da0004bcb12812fa8c49bb684853839452b40c397bd4a5169bf02222cd625890",
+      "local_sha256": "da0004bcb12812fa8c49bb684853839452b40c397bd4a5169bf02222cd625890",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence",
+      "upstream_sha256": "f7b93170383e5b3c65db5fe88e5a6ad9bd55b9c1a518c129daaf5fff25a48493",
+      "local_sha256": "f7b93170383e5b3c65db5fe88e5a6ad9bd55b9c1a518c129daaf5fff25a48493",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType",
+      "upstream_sha256": "190469bb772bd45c6e6424d7dbed0983c085bfd561de659a797def9129271f79",
+      "local_sha256": "190469bb772bd45c6e6424d7dbed0983c085bfd561de659a797def9129271f79",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec",
+      "upstream_sha256": "841d0af194dfd475d54fe0563daf441744c9c733dd4bf7dbae4213d39a5ab4ee",
+      "local_sha256": "841d0af194dfd475d54fe0563daf441744c9c733dd4bf7dbae4213d39a5ab4ee",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.GroupScheme.Points",
+      "upstream_sha256": "b8c2ed667bc6dcceb9d7ef47102986b559a4afdf53954d9a85f4bfe9058e511e",
+      "local_sha256": "b8c2ed667bc6dcceb9d7ef47102986b559a4afdf53954d9a85f4bfe9058e511e",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic",
+      "upstream_sha256": "48c81613b2876ded306847ca94f3aec84c3e849e57607e6caaadc3be6cc19c25",
+      "local_sha256": "48c81613b2876ded306847ca94f3aec84c3e849e57607e6caaadc3be6cc19c25",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.CategoryTheory.Comma.Over",
+      "upstream_sha256": "7c830ef535d8ec89d1e799032cb7be07816b6294249812e3ba676273fa749dca",
+      "local_sha256": "2c06e2ca990634aaf42c46187692e718c4ae7274529e84094361722a35ea5a03",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.LinearAlgebra.Matrix.NonsingularInverse",
+      "upstream_sha256": "fc39d551c7b4b97938642f53f2ddca4b2b2a2e879d51dee30d002edbb148a782",
+      "local_sha256": "cc3c17bf86c5a321e20ab78fe250e9a93ab62d1599c1dcaa26b2d0f843cbe648",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.LinearAlgebra.TensorProduct.Basic",
+      "upstream_sha256": "89973312e10ab1ec576696183f02386ba4905ee99c103b51a0dcbb0f590e012c",
+      "local_sha256": "1578b66157af5096f2f5a11ef9b124c05a22d422748d7bb63a2fcecd71b99b65",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.RingTheory.Flat.TensorProduct",
+      "upstream_sha256": "a0a3e3be06d9f7c029c04f2152bf68f141a9185d755e4f56085cb0565f6f9162",
+      "local_sha256": "40fc4e2e6647247cba8d7345490663f03ab71f15a1264aa342d4bd62fe8267ad",
+      "adapted": true
+    },
+    {
+      "module": "Compat.SmoothConstAction",
+      "upstream_sha256": "aca83888b6ac96bf40f9960681cea2b7c0f080e0be60835a763d2accdb894558",
+      "local_sha256": "276f79df9caadb4965bec64cdce76f4ea15c5285fedf646f87aa5ab8cbbc6c6c",
+      "adapted": true,
+      "repository": "leanprover-community/mathlib4",
+      "revision": "2cabef97b63d3275776b8b060d802de6a6fa1055",
+      "upstream_path": "Mathlib/Geometry/Manifold/Algebra/SMul.lean",
+      "extraction": "ContMDiffConstSMul, ContMDiffConstVAdd and elementary instances"
+    },
+    {
+      "module": "Compat.TangentMapRegularity",
+      "upstream_sha256": "aee4964b3a1ab78f236b6dd5ccf8b60fd900ebc40158d01858be7c3c5f42f5f8",
+      "local_sha256": "be5f28d6acb1c9a0bdda011a920d3006f674e37c1eea1d5a96b8fbb3d4314a2a",
+      "adapted": true,
+      "repository": "leanprover-community/mathlib4",
+      "revision": "2cabef97b63d3275776b8b060d802de6a6fa1055",
+      "upstream_path": "Mathlib/Geometry/Manifold/ContMDiffMFDeriv.lean",
+      "extraction": "ContMDiffWithinAt.contMDiffWithinAt_tangentMap and ContMDiffAt.contMDiffAt_tangentMap"
+    },
+    {
+      "module": "Compat.VectorChainRule",
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_sha256": "c264de7f41cab3b5eb99baf616433b225737e4b236237c6f41ba89ddb5db5537",
+      "adapted": true,
+      "repository": "local",
+      "extraction": "Vector-valued chain rule from pinned Mathlib mfderiv_comp_apply and canonical tangent identification"
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.BumpFunction.Cutoff",
+      "upstream_sha256": "399481138f9fbc96576bf75def20bdae4d1aa8622828a47bc629b1ae7300b22b",
+      "local_sha256": "cfcc8630b3f99536699332c15218038d1dffac8c9529f7efcc8cf1ac1ea74ce1",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension",
+      "upstream_sha256": "2daba494166c18b11aaccf39aecc2b1abebe07235897404d8a491909114181a3",
+      "local_sha256": "2daba494166c18b11aaccf39aecc2b1abebe07235897404d8a491909114181a3",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.ContinuousLinearMapInverse",
+      "upstream_sha256": "162e334391d3c0ecfc40f196ab070587969d52f15b8dbc8221ded1db96880b61",
+      "local_sha256": "162e334391d3c0ecfc40f196ab070587969d52f15b8dbc8221ded1db96880b61",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.ContinuousMap",
+      "upstream_sha256": "bb3c5c0a890f569d4144c5efdc561b5ccc7d4281ccfd39a4b1242e8097f24ef7",
+      "local_sha256": "bb3c5c0a890f569d4144c5efdc561b5ccc7d4281ccfd39a4b1242e8097f24ef7",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.Hadamard",
+      "upstream_sha256": "b8a811820b817cea7848b7c7000ddfd5bb20cd6616b094f127c8e811f5e02df9",
+      "local_sha256": "b8a811820b817cea7848b7c7000ddfd5bb20cd6616b094f127c8e811f5e02df9",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.ImplicitFunctionTheorem",
+      "upstream_sha256": "f82f2c90f45dec7566c831787ada86ebd2c449e4518dc9fcfcc1bc485e5b2f64",
+      "local_sha256": "f82f2c90f45dec7566c831787ada86ebd2c449e4518dc9fcfcc1bc485e5b2f64",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.InverseFunctionTheorem",
+      "upstream_sha256": "a3a9516dfb69965bbfd1800043a9ae5f75d2198ea892e674d784573063cd73f2",
+      "local_sha256": "a3a9516dfb69965bbfd1800043a9ae5f75d2198ea892e674d784573063cd73f2",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.ParametricIntegral",
+      "upstream_sha256": "0688bff5629ae4da88f7d938cb86444b0ba8b3fa808f905c3a1bce263429b4d6",
+      "local_sha256": "0688bff5629ae4da88f7d938cb86444b0ba8b3fa808f905c3a1bce263429b4d6",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Calculus.RescaledDerivative",
+      "upstream_sha256": "a6a9366d9cdd80c58fae3648e98dc252e20ae826c9573c4ce216ddaec50cc2b8",
+      "local_sha256": "a6a9366d9cdd80c58fae3648e98dc252e20ae826c9573c4ce216ddaec50cc2b8",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.Convex.Segment",
+      "upstream_sha256": "5abf6f0382839ea2ae94c24452a3fc2f989ef0414cba25eec6622cc25b7af90d",
+      "local_sha256": "5abf6f0382839ea2ae94c24452a3fc2f989ef0414cba25eec6622cc25b7af90d",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.ODE.Regularity",
+      "upstream_sha256": "e2df97be2f18a12be015dc12bfb6dcab9d5129509c1e438dbe8c179a801fe48a",
+      "local_sha256": "e2df97be2f18a12be015dc12bfb6dcab9d5129509c1e438dbe8c179a801fe48a",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.ODE.SmoothParameter",
+      "upstream_sha256": "c0c1e64e37494a08fadb7e2bac71a76f8d0d9b6eeaeec0650df4372e1e657deb",
+      "local_sha256": "c0c1e64e37494a08fadb7e2bac71a76f8d0d9b6eeaeec0650df4372e1e657deb",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Analysis.SpecialFunctions.SmoothTransition",
+      "upstream_sha256": "b910e98c7bda408827bf3352a0ac484a0e15f482a798f0793bf36fa8fe59f901",
+      "local_sha256": "b910e98c7bda408827bf3352a0ac484a0e15f482a798f0793bf36fa8fe59f901",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.AutomaticSmoothness",
+      "upstream_sha256": "266eda58f5bc8c74a39735c028f8f5f712181723057b954aae27fe956d89acde",
+      "local_sha256": "d704919003ef8df2ba3a15e479f0c9514851a09e9c812943347b08a557bd2e43",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Basic",
+      "upstream_sha256": "5e266fb14ff350562b64419e621b5f84490457bee1cfa753a90e18bda269b081",
+      "local_sha256": "5e266fb14ff350562b64419e621b5f84490457bee1cfa753a90e18bda269b081",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.Basic",
+      "upstream_sha256": "ac21a7a65309f89fd5f01b1cc5c7a8756c160a4a8737ed7187c986de52727f9f",
+      "local_sha256": "ac21a7a65309f89fd5f01b1cc5c7a8756c160a4a8737ed7187c986de52727f9f",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.Classification",
+      "upstream_sha256": "c37965d3748884ea39c17bcc7f9ec20e82e9175f3767e79472ee6504ae82a3ee",
+      "local_sha256": "c37965d3748884ea39c17bcc7f9ec20e82e9175f3767e79472ee6504ae82a3ee",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.Derivative.Basic",
+      "upstream_sha256": "8c386f4c9d9e7d1d5cfbc8cef88f70f8773f4193af898ca3a4fe420586672043",
+      "local_sha256": "8c386f4c9d9e7d1d5cfbc8cef88f70f8773f4193af898ca3a4fe420586672043",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.Derivative.Log",
+      "upstream_sha256": "9ea1db00ea4fabc085d77591e7f8dae7205336bde62fdb72718f38f5b26b8137",
+      "local_sha256": "9ea1db00ea4fabc085d77591e7f8dae7205336bde62fdb72718f38f5b26b8137",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.LocalInverse",
+      "upstream_sha256": "5173d0aa86407a6e67371334e75ea4ad4c2de88b1c9132aa858d0d84daa53ca4",
+      "local_sha256": "5173d0aa86407a6e67371334e75ea4ad4c2de88b1c9132aa858d0d84daa53ca4",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.ParameterDependence",
+      "upstream_sha256": "933408832e4e63ba93bd21fd530dee247141d84775da7ee61e0f3fd0bd630637",
+      "local_sha256": "933408832e4e63ba93bd21fd530dee247141d84775da7ee61e0f3fd0bd630637",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.Smoothness",
+      "upstream_sha256": "3e9f706b8ce51b0f66c3acb1c19e09cc18b8595765de7448b732d021beebd272",
+      "local_sha256": "3e9f706b8ce51b0f66c3acb1c19e09cc18b8595765de7448b732d021beebd272",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Exponential.Trotter",
+      "upstream_sha256": "b6a1ad1543edac45d078cec87a00e3e1ae084cb56c887f1601f5367f0506ba78",
+      "local_sha256": "b6a1ad1543edac45d078cec87a00e3e1ae084cb56c887f1601f5367f0506ba78",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.IntegralCurve",
+      "upstream_sha256": "77ed1977787b29e2fe1e3d84bbb1591a53d5f0449048db96b06993e9bbf28d5c",
+      "local_sha256": "77ed1977787b29e2fe1e3d84bbb1591a53d5f0449048db96b06993e9bbf28d5c",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Interior",
+      "upstream_sha256": "a321ecab5193e4c59e44864ef430bcb3f82f1f3764dededb4257a89b09d2f1c5",
+      "local_sha256": "a321ecab5193e4c59e44864ef430bcb3f82f1f3764dededb4257a89b09d2f1c5",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.InvariantVectorField.Basic",
+      "upstream_sha256": "6dabb1073ca503680ba4ffb224531b74321013478fbad5c7554f8d1e2729bb2d",
+      "local_sha256": "6dabb1073ca503680ba4ffb224531b74321013478fbad5c7554f8d1e2729bb2d",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.RightInvariantVectorField",
+      "upstream_sha256": "8a4e6a0aa3c9d3b1057f04ba84e80ccf735cd611780c5f679ecc5c5e49ad60b9",
+      "local_sha256": "8a4e6a0aa3c9d3b1057f04ba84e80ccf735cd611780c5f679ecc5c5e49ad60b9",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation",
+      "upstream_sha256": "cd46ce075182f0a8ebe6bedfc4fd92842f2acd1ab6b83663003ac7e499c3c2ea",
+      "local_sha256": "cd46ce075182f0a8ebe6bedfc4fd92842f2acd1ab6b83663003ac7e499c3c2ea",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.Algebra.Monoid",
+      "upstream_sha256": "045fbcce2b8ae9025e0813a504b714b7806c06904553e581ff16fc8d5676113b",
+      "local_sha256": "30ca9a283de276072a5f5e99b8379a8a46c6cd28901334a74f46c30583c26eb2",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.Algebra.SMul",
+      "upstream_sha256": "bd2622787bd1fe6cd5c1c5ed0c34b800fea0446e33745655468cd8a186c88fc4",
+      "local_sha256": "229cbe60644d80acfa0bd159aa7f52aebcacbe1aea583c488a1b300603d38562",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.ContMDiff.Defs",
+      "upstream_sha256": "516fe1e31537aa77a78539fa6ae81459e173c2f7de0c2a0af0d0d901adb55011",
+      "local_sha256": "516fe1e31537aa77a78539fa6ae81459e173c2f7de0c2a0af0d0d901adb55011",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.ContMDiff.Prod",
+      "upstream_sha256": "10184e171bd51e374b1d3e8e5919378d92e7bac57ba4813ca1f27381c8c4e279",
+      "local_sha256": "10184e171bd51e374b1d3e8e5919378d92e7bac57ba4813ca1f27381c8c4e279",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars",
+      "upstream_sha256": "32f8d60e84affe58d06c5208b50d80da2c8dcec187cb5ca7ea5da74bf72b7209",
+      "local_sha256": "32f8d60e84affe58d06c5208b50d80da2c8dcec187cb5ca7ea5da74bf72b7209",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.ContMDiff.Subtype",
+      "upstream_sha256": "fba9a98bb88ae3cd5a594febd5427e53460e444f18e46a3ec059afd151b0afe7",
+      "local_sha256": "fba9a98bb88ae3cd5a594febd5427e53460e444f18e46a3ec059afd151b0afe7",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.DerivationBundle",
+      "upstream_sha256": "03d7572bd8be73f67d31284d9cc4481bef10f6c568afba72cf03c68da568a067",
+      "local_sha256": "03d7572bd8be73f67d31284d9cc4481bef10f6c568afba72cf03c68da568a067",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.IntegralCurve.Basic",
+      "upstream_sha256": "513844de94ef2596e27de5619c600e1c6b1ab65c95a9aa6014b360f4e5f09554",
+      "local_sha256": "2c0e0f714ee09ce6a6f531552274c28dac020b6169464ab9e8e07178d128f5a4",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.IntegralCurve.Regularity",
+      "upstream_sha256": "9c25738afb798f2dfb7882da381aaedb93b213f4ee0580bdeec4176cf81d17a4",
+      "local_sha256": "9c25738afb798f2dfb7882da381aaedb93b213f4ee0580bdeec4176cf81d17a4",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic",
+      "upstream_sha256": "74a7aaf10bf99579359b7105fba77a7c98779c3f259d35a3e1804d79a964edaa",
+      "local_sha256": "7f194453e89c50b195ce8e9b63c6883cdaa0b4ae9de8aef3a460a6f37cb26da3",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective",
+      "upstream_sha256": "5d76db9a2de20184bc936aec0290954d3e6b33b88f875d59131eb3790de4d170",
+      "local_sha256": "2807705f6111d742ccc50d12e264be232d8e042f91d020ae1703ab945db467fe",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset",
+      "upstream_sha256": "4062906d821bee089bb665f40c411438da46708f98b7eceb7f9f4a57d0a569cb",
+      "local_sha256": "4062906d821bee089bb665f40c411438da46708f98b7eceb7f9f4a57d0a569cb",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.LocallyFlat.Basic",
+      "upstream_sha256": "a57294a97641dc8cd87a5828ef8ad90d8acd7f8a865609b99c3921ed9e3ecbd1",
+      "local_sha256": "f30f739c103dfac77bd840447e372534f9544acd11bc84f54e62fc1fe54a2f46",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.MFDeriv.Curve",
+      "upstream_sha256": "da50e09231b28f3ec2577c752d21d38d81923ff3b2a688aa4d903e4b00533839",
+      "local_sha256": "da50e09231b28f3ec2577c752d21d38d81923ff3b2a688aa4d903e4b00533839",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.MFDeriv.NormedSpace",
+      "upstream_sha256": "2f9fc502ffd9793bde969c7faf5b3a8940101fef599e79e41dfa969abf43d762",
+      "local_sha256": "d79b7308d65f43ef7f5ae8ed8ba1eea60fe7aa7ebf1d1622683d970c98e9c312",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.VectorField.LieBracket",
+      "upstream_sha256": "b35bdf9dd8e93a716d50d16c51e5a27b4479a491bcf0b1b6f14871131fa90598",
+      "local_sha256": "17de1784b313f5a8285244cf4e8b9200c3c05424b069261bf387ea9f1d036def",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.VectorField.Regularity",
+      "upstream_sha256": "0b52fb076c95ee1afb60e54e79cf33ba475c0d07a7d08f2c804107f6f40650fe",
+      "local_sha256": "f3add62a8543bbc3906c23aad34bd598709c19470d2d7cd455ea50e2218b9067",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Geometry.Manifold.VectorField.Related",
+      "upstream_sha256": "0a6fa348ffc2a67b31936f89737731f1cb1ad7a47e277f6402f8ae4cd392b088",
+      "local_sha256": "2205eecd30392481fdb5b28995b972fc778e89fc6f3044479b2c88b1ddc2e3ae",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.MeasureTheory.Constructions.UnitInterval",
+      "upstream_sha256": "b315fc5f340c2103ef443c886c6ad2a6d608670988cb7cc06fe94cadc9bd2f96",
+      "local_sha256": "b315fc5f340c2103ef443c886c6ad2a6d608670988cb7cc06fe94cadc9bd2f96",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible",
+      "upstream_sha256": "00518492f421a2d42d7fe589f8712651ab8a4e906848b216d63a69ff58373aab",
+      "local_sha256": "5645a109913f3632bda32e89e0fd2f9b1bc757584186f75c6aeaa022d5e84797",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Topology.Compactness.Normed",
+      "upstream_sha256": "f43bca8524ac4ae01c271cfb0c3f796ac08468f9bd0fd3e618ca5b7cf120ce47",
+      "local_sha256": "f43bca8524ac4ae01c271cfb0c3f796ac08468f9bd0fd3e618ca5b7cf120ce47",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Topology.EMetricSpace.Lipschitz",
+      "upstream_sha256": "2456cbbff8988c6024f843ffd817c59092559ea6855fac693fda456bef5370e5",
+      "local_sha256": "2456cbbff8988c6024f843ffd817c59092559ea6855fac693fda456bef5370e5",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Topology.Homeomorph.SetCongr",
+      "upstream_sha256": "ca5fbacdc8e453babcfa60836cf646cd34ff13ece81329986df68fd381eeea84",
+      "local_sha256": "ca5fbacdc8e453babcfa60836cf646cd34ff13ece81329986df68fd381eeea84",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Topology.OpenPartialHomeomorph.Constructions",
+      "upstream_sha256": "da6286cc13b5e8af0b4a22e0be3b7292cfa4aa39eb92a5ba04676b572a58ba75",
+      "local_sha256": "ee8c6b30b8dfe9a64936ad9425d2b2467d90595cbf178d0e8c97de7fa36df286",
+      "adapted": true
+    },
+    {
+      "module": "Compat.AdjointCasimir",
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_sha256": "e122ad2485a3ad01a1fb94ef00f658707a1b87c2aed1a564e87038ea9b312000",
+      "adapted": true,
+      "repository": "local",
+      "extraction": "Direct adjoint Casimir proof using the checked pinned Casimir and quotient constructions"
+    },
+    {
+      "module": "Compat.CentralIdealComplement",
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_sha256": "7072f39197b94337f5b2d6815c66de0c0cf8c4e5cb9381706217fecbc0286ea3",
+      "adapted": true,
+      "repository": "local",
+      "extraction": "Direct adjoint Casimir proof using the checked pinned Casimir and quotient constructions"
+    },
+    {
+      "module": "Compat.LieIdealQuotient",
+      "upstream_sha256": "47fc966bfc1021db90a92ae50878b9dc29e8113ccc2af58dbbff1d7ee5aa4757",
+      "local_sha256": "9e6334fbb0477517f9414926dd2446e80c13279dfa5d5fc3815626bc01a932b3",
+      "adapted": true,
+      "repository": "leanprover-community/mathlib4",
+      "revision": "2cabef97b63d3275776b8b060d802de6a6fa1055",
+      "upstream_path": "Mathlib/Algebra/Lie/Quotient.lean",
+      "extraction": "LieIdeal.mkQ and elementary quotient identities on the unchanged quotient carrier"
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Killing.DualBasis",
+      "upstream_sha256": "f19a60563f60279ed3335b4e7721a4834638ec246f0be7e0f8df925763b52672",
+      "local_sha256": "f19a60563f60279ed3335b4e7721a4834638ec246f0be7e0f8df925763b52672",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Quotient",
+      "upstream_sha256": "bc21414f1b2321aadc42cc3329adfe8721fe0258a5f4de7266f700cb7dce66b3",
+      "local_sha256": "2779c3617dc85f213cee41d1252778ea44c350395b34d8b5087e9bdb40ee92d8",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Reductive.Basic",
+      "upstream_sha256": "1f938cbe3674f04690dcfb6d175f40b2db2848bb0d9f89ac140819a08a272bf9",
+      "local_sha256": "4c49895c04278b83abd192e2d88ce9f8e2061c1479b2d380105edbfa7f14efae",
+      "adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Solvable.Basic",
+      "upstream_sha256": "60f25fb1c22f48c3f8c03bccb3d6dfc32ac06c8a5b8aab64e998168875383a68",
+      "local_sha256": "60f25fb1c22f48c3f8c03bccb3d6dfc32ac06c8a5b8aab64e998168875383a68",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.Basic",
+      "upstream_sha256": "88697205f41c8e2c5a78920482288d079db16889b44c60f7d4f1f50056af163d",
+      "local_sha256": "88697205f41c8e2c5a78920482288d079db16889b44c60f7d4f1f50056af163d",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.Casimir",
+      "upstream_sha256": "fc15e88e1995481a1f4a48649c207c066f0230b9cdf451cbb46209a6951711e8",
+      "local_sha256": "fc15e88e1995481a1f4a48649c207c066f0230b9cdf451cbb46209a6951711e8",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.Module",
+      "upstream_sha256": "ff74854809f966183f68675d7372141eb500460b4b3e89ac35928b8381079b2a",
+      "local_sha256": "ff74854809f966183f68675d7372141eb500460b4b3e89ac35928b8381079b2a",
+      "adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.Weights.Central",
+      "upstream_sha256": "f6d38fde17f1d970766189a331de2ad1c55967ad6a7d1fd88b26a1c2b6c5954b",
+      "local_sha256": "eded1f0c3d10d857c0312ed69a7438c356f9ce657a08b6d760f072d80e45ad57",
+      "adapted": true
+    }
+  ],
+  "tauceti_upstream_lean": "v4.36.0-rc1"
+}
