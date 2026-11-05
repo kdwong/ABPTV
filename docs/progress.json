@@ -21,6 +21,11 @@
       "date": "2026-11-05",
       "title": "Publication checkpoint saved",
       "description": "The current mathematical sources were saved at 23:33 HKT for verification and GitHub publication. Subsequent proof work continues separately."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Verified checkpoint published to GitHub",
+      "description": "The complete Lean check passed and the saved project checkpoint was pushed. Short proof statuses and the offline record are included."
     }
   ],
   "checks": [
@@ -51,10 +56,12 @@
     {
       "id": "github",
       "label": "GitHub update",
-      "status": "pending",
-      "description": "The changes are saved locally. The branch has not yet been pushed."
+      "status": "passed",
+      "description": "Checkpoint bcd4a1a72340 was pushed to codex/abptv-blueprint."
     }
   ],
   "source_checkpoint": "b1784e9191877bc8ae742ccc31a5b458c48dc68d",
-  "verified_at": "2026-11-06T00:54:12+08:00"
+  "verified_at": "2026-11-06T00:54:12+08:00",
+  "published_commit": "bcd4a1a72340472c0032690c54c6d62afce7c544",
+  "published_at": "2026-11-06T00:54:21+08:00"
 }

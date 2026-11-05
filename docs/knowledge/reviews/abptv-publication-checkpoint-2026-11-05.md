@@ -96,3 +96,5 @@ The fixed mathematical checkpoint captured at 2026-11-05T23:33:49.491499+08:00 p
 The publication was regenerated from these fixed sources. Its knowledge check reports zero errors and 26 existing warnings; reverse references report 1,543 agreements and zero conflicting references. All modules meet the 1,000-line limit. The 15 pre-existing design-lint findings remain separately recorded above.
 
 Subsequent working changes from the other running proof task are preserved outside this fixed publication checkpoint.
+
+GitHub publication succeeded on 2026-11-06T00:54:21+08:00: checkpoint `bcd4a1a72340472c0032690c54c6d62afce7c544` on `codex/abptv-blueprint`.
