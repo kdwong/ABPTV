@@ -9,6 +9,13 @@ import json
 from pathlib import Path
 import re
 
+if __package__:
+    from .paper_sections import prepare_paper_sections
+    from .proof_sections import prepare_proof_sections
+else:
+    from paper_sections import prepare_paper_sections
+    from proof_sections import prepare_proof_sections
+
 
 TOPIC = "RepresentationTheory.RealCoveringGroups"
 GRAPH = f"dep_graph_document.html?topic={TOPIC}"
@@ -145,7 +152,7 @@ def statement_subgraph(site: Path) -> tuple[Path, str, int]:
     return path, json.dumps(subgraph, ensure_ascii=False, indent=2) + "\n", len(subgraph["nodes"])
 
 
-def prepare_preview(site: Path) -> None:
+def prepare_preview(site: Path, *, knowledge_root: Path | None = None) -> None:
     """Apply the navigation adjustment again after each mdblueprint generation."""
     graph_path = site / "graph.js"
     catalogue_path = site / "RepresentationTheory" / "RealCoveringGroups" / "index.html"
@@ -192,6 +199,23 @@ def prepare_preview(site: Path) -> None:
                 raise ValueError("The mdblueprint graph requests have changed; review the preview adjustment.")
             graph = graph.replace(original_fetch, fresh_fetch)
 
+    completed_marker = "// ABPTV preview: completed statements display mathematical content."
+    if completed_marker not in graph:
+        anchor = "  function renderNodePayload(payload) {"
+        status = '<span class="thm-status thm-status-${escapeHtml(payload.status)}">${escapeHtml(payload.status)}</span>'
+        lean = "${renderLeanRefs(payload.lean_refs)}"
+        if any(graph.count(part) != 1 for part in (anchor, status, lean)):
+            raise ValueError("The mdblueprint statement details have changed; review the preview adjustment.")
+        replacement = f'''{anchor}
+    {completed_marker}
+    const completed = ["proved", "formalized"].includes(payload.status);
+    const status = `{status}`;'''
+        graph = graph.replace(anchor, replacement)
+        # Replace the original header, preserving the status template above.
+        graph = graph.replace("          " + status, "          ${status}")
+        graph = graph.replace(lean, '${completed ? "" : renderLeanRefs(payload.lean_refs)}')
+    graph = graph.replace('const status = completed ? "" : ', 'const status = ')
+
     if 'id="abptv-graph-link"' not in catalogue:
         anchor = '<div class="topic-meta">'
         if catalogue.count(anchor) != 1:
@@ -199,8 +223,7 @@ def prepare_preview(site: Path) -> None:
         link = (
             '<section id="abptv-graph-link" aria-label="ABPTV dependency graph">\n'
             f'  <p><strong><a href="../../{GRAPH}">Open the ABPTV dependency graph</a></strong></p>\n'
-            '  <p>Click a statement to read its mathematical content and prerequisites. '
-            'Each entry records its blueprint admission status and any verified Lean results.</p>\n'
+            '  <p>Select a statement to read its hypotheses, proof, and prerequisites.</p>\n'
             '</section>\n\n'
         )
         catalogue = catalogue.replace(anchor, link + anchor)
@@ -255,3 +278,8 @@ def prepare_preview(site: Path) -> None:
     for path, updated in updates.items():
         if path.read_text(encoding="utf-8") != updated:
             path.write_text(updated, encoding="utf-8")
+    if knowledge_root is None:
+        prepare_paper_sections(site)
+    else:
+        prepare_paper_sections(site, knowledge_root=knowledge_root)
+    prepare_proof_sections(site)

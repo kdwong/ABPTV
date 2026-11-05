@@ -9,10 +9,10 @@ summary: "The actual projected generators determine the actual compact curves th
 inputs:
   - docs/knowledge/mdblueprint.yml
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/normalized_root_rotation_sign.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/one_parameter_subgroups.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/semisimple_root_normalization.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/normalized_root_rotation_existence.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/normalized_root_rotations.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/01_lie_groups/one_parameter_subgroups.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_normalization/semisimple_root_normalization.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_normalization/normalized_root_rotation_existence.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_normalization/normalized_root_rotations.md
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedRootRotationSign.lean
 semantic_audit:
   formal_core: pass

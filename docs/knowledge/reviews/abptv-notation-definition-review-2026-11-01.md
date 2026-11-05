@@ -201,7 +201,7 @@ comparison proof. It is not an admission recommendation.
 agent: statement-verifier
 target:
   node_id: unitary_shimura.real_points_lie_structure
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_points_lie_structure.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/real_points_lie_structure.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap
@@ -220,7 +220,7 @@ generality:
 agent: statement-verifier
 target:
   node_id: unitary_shimura.borel_cartan_comparison
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/borel_cartan_comparison.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/borel_cartan_comparison.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap
@@ -239,7 +239,7 @@ generality:
 agent: statement-verifier
 target:
   node_id: unitary_shimura.connected_double_cover_existence
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/connected_double_cover_existence.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/connected_double_cover_existence.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap

@@ -174,8 +174,9 @@ theorem sl2HomDerived_eq_iff (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 
     (derivedSeries ℝ L 1).incl.comp ψ = φ ↔ ψ = sl2HomDerived φ := by
   constructor
   · intro h
-    ext X
-    exact DFunLike.congr_fun h X
+    apply LieHom.ext
+    intro X
+    exact Subtype.ext (DFunLike.congr_fun h X)
   · rintro rfl
     rfl
 
@@ -188,13 +189,15 @@ theorem sl2HomDerived_ne_zero_iff (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅�
   constructor
   · intro h hz
     apply h
-    ext X
+    apply LieHom.ext
+    intro X
+    apply Subtype.ext
     change φ X = 0
-    rw [hz]
-    rfl
+    exact DFunLike.congr_fun hz X
   · intro h hz
     apply h
-    ext X
+    apply LieHom.ext
+    intro X
     exact congrArg (fun ψ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ derivedSeries ℝ L 1 ↦ (ψ X : L)) hz
 
 /-- The restriction of an actual Lie automorphism to the actual derived ideal. The inverse is the restriction of the original inverse.
@@ -367,8 +370,9 @@ theorem exists_derived_cartan_root_sl2Hom (ϑ : L ≃ₗ⁅ℝ⁆ L)
   refine ⟨(derivedSeries ℝ L 1).incl.comp ψ, ?_, ?_, ?_, ?_⟩
   · intro hz
     apply hψ
-    ext X
-    exact congrArg (fun φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L ↦ φ X) hz
+    apply LieHom.ext
+    intro X
+    exact Subtype.ext (DFunLike.congr_fun hz X)
   · exact congrArg Subtype.val hh
   · apply (mem_weightSpace (M := L) (α.1 : b → ℝ) _).mpr
     intro h

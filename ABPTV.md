@@ -1,5 +1,15 @@
 # Formalization blueprint for unitary Shimura correspondences
 
+The [section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
+arranges the proved results and outstanding assertions in the order of the paper.
+General prerequisites precede Section 1. Section 4 separates the root-homomorphism
+construction, compact rotations and sign uniqueness, periods and squares, and
+the spectral corollary. Theorem I is proved under its original hypotheses.
+Theorem II is proved under
+its unchanged hypotheses on the supplied normalized homomorphisms; the
+period and spectral results are proved under their stated hypotheses. Compact-type
+applications and supplementary results follow.
+
 The principal targets are Theorems 1.4 and 1.5 of J. Adams, D. Barbasch,
 A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences
 for split real groups*, J. Amer. Math. Soc. **20** (2007), 701--751,
@@ -11,8 +21,8 @@ The Renard--Trapa papers listed in the same task constitute a separate undertaki
 
 Fix the split real group, its connected double cover, the pseudospherical
 representations, and the parameter map \(D^t=d\Psi^t\) as in the
-[definitions](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/notation.md)
-and the [associated linear group](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/associated_linear_group.md).
+[definitions](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/01_introduction/notation.md)
+and the [associated linear group](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/06_associated_linear_group/associated_linear_group.md).
 
 **Theorem A (ABPTV, Theorem 1.4).** For every classical group in the stated
 setting, \(D^t\) restricts to an injection
@@ -32,10 +42,10 @@ Howe correspondence with the choices specified in Section 14, is unitarizable
 if and only if \(\pi\) is unitarizable.
 
 The corresponding statements and proofs are in the
-[classical-injection entry](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/classical_injection.md)
-and the [theta-equivalence entry](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/theta_unitarity_equivalence.md).
+[classical-injection entry](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/classical_injection.md)
+and the [theta-equivalence entry](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_unitarity_equivalence.md).
 Conjectures 1.3 and 7.1 remain explicitly
-[conjectural](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/conjectural_correspondence.md)
+[conjectural](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/07_conjectural_correspondence/conjectural_correspondence.md)
 in this account of the paper.
 
 ## Order of the proofs
@@ -66,7 +76,7 @@ the induction principle for theta lifting, preservation of unitarity in
 the stable range, the classification of low-rank unitary representations,
 and the comparison of infinitesimal characters. These assertions are
 listed separately in the
-[theta prerequisites](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/theta_auxiliary_theorems.md).
+[theta prerequisites](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_auxiliary_theorems.md).
 They are not consequences of the finite Weyl-group identities.
 
 ## Proposed divisions of the formalization
@@ -136,10 +146,11 @@ existence and uniqueness for a genuine central character, the dimension-square
 formula, and the induced-representation decomposition; see its
 [verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
 The character-vanishing lemma, central-character definitions, and constituent
-existence and induction results have their own linked entries. The broader
-Lie-group case is not asserted. The eleven checked theorem entries now have
-status `proved` in the ABPTV topic, and its fourteen checked definition entries
-have status `formalized`. The earlier algebraic results are independent of the broader
+existence and induction results have their own linked entries. The general
+Lie-group form of Proposition 2.2 remains open in the formalization. The
+[current status review](docs/knowledge/reviews/abptv-project-status-2026-11-05.md)
+records the totals and the scope of the Section 5 and Section 8 results.
+The earlier algebraic results are independent of the broader
 Lie-group notation entry; see the
 [admission decision](docs/knowledge/reviews/abptv-algebraic-admission-2026-10-31.md).
 
@@ -148,18 +159,27 @@ and actual subgroups. Its 32 accompanying declarations and the seven shared
 unipotent-radical declarations complete the conditional defining content;
 see the [verification record](docs/knowledge/reviews/abptv-notation-definition-verification-2026-11-01.md).
 The original existence and comparison assertions remain explicit staged
-goals: [real-point Lie structures](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_points_lie_structure.md),
-[Borel--Cartan comparisons](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/borel_cartan_comparison.md),
-and [the connected double cover](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/connected_double_cover_existence.md).
+goals: [real-point Lie structures](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/real_points_lie_structure.md),
+[Borel--Cartan comparisons](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/borel_cartan_comparison.md),
+and [the connected double cover](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/connected_double_cover_existence.md).
 Both main theorem goals depend on those assertions. The conditional
 definitions do not prove them.
 
-The [pseudospherical, fine, and petite type definitions](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md)
+The [pseudospherical, fine, and petite type definitions](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/pseudospherical_types.md)
 now use actual normalized compact root rotations and actual representation
 differentials. Their isomorphism and sign invariance and threshold
-implications are checked. The original rank-one, Weyl, extension, and
-linear-group assertions remain separate staged goals; see their
-[verification record](docs/knowledge/reviews/abptv-pseudospherical-verification-2026-11-01.md).
+implications are checked. Theorem II now constructs the compact root rotations
+under its original hypotheses; see its
+[verification record](docs/knowledge/reviews/abptv-theorem-two-2026-11-04.md).
+Theorem I now constructs the normalized homomorphisms under its original
+hypotheses; see [its verification record](docs/knowledge/reviews/abptv-theorem-one-2026-11-04.md).
+The [Section 5 results](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/topics.md)
+give compact extension and the distinguished subquotient under explicit
+hypotheses. The full compact extension in Proposition 5.2 and the distinguished
+constituent for the groups in the paper remain proposed. The [Section 8 results](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md)
+give the centralizer, the unipotent radical, and normalization in stages.
+The full reduction to real infinitesimal character in Proposition 8.1 remains
+proposed.
 
 The workshop requires checked Lean proofs, agreement between the written
 and formal statements, and records of the checked revisions, dependencies,

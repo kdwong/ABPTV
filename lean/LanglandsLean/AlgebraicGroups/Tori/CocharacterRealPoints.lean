@@ -48,6 +48,14 @@ private theorem laurent_eq_zero_of_eval_pos (p : LaurentPolynomial ℝ)
     rw [← hq, hqzero, map_zero]
   exact (mul_eq_zero.mp hmul).resolve_right (LaurentPolynomial.isUnit_T _).ne_zero
 
+/-- A Laurent polynomial is zero if its value at every positive real unit is zero.
+
+Blueprint: tori.cocharacter_real_points
+-/
+theorem laurentPolynomial_eq_zero_of_eval_pos (p : LaurentPolynomial ℝ)
+    (h : ∀ x : ℝˣ, 0 < (x : ℝ) → LaurentPolynomial.eval₂ (RingHom.id ℝ) x p = 0) :
+    p = 0 := laurent_eq_zero_of_eval_pos p h
+
 private theorem laurent_eq_of_eval_pos (p q : LaurentPolynomial ℝ)
     (h : ∀ x : ℝˣ, 0 < (x : ℝ) → LaurentPolynomial.eval₂ (RingHom.id ℝ) x p =
       LaurentPolynomial.eval₂ (RingHom.id ℝ) x q) : p = q := by

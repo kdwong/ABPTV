@@ -17,6 +17,14 @@ from blueprint_preview import prepare_preview
 CATALOGUE = "/RepresentationTheory/RealCoveringGroups/index.html"
 
 
+class PreviewHandler(SimpleHTTPRequestHandler):
+    """Serve current proof statuses without retaining earlier responses."""
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
 class PreviewServer(ThreadingHTTPServer):
     # Windows otherwise permits two servers to bind the same listening port.
     allow_reuse_address = False
@@ -33,6 +41,10 @@ def main() -> None:
     parser.add_argument("--site", type=Path, default=repository.parent / "tmp" / "site")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-open", action="store_true", help="Serve without opening a browser")
+    parser.add_argument(
+        "--prepared", action="store_true",
+        help="Serve an already prepared publication without regenerating its catalogues",
+    )
     arguments = parser.parse_args()
     site = arguments.site.resolve()
     if not (site / CATALOGUE.lstrip("/")).is_file():
@@ -41,22 +53,24 @@ def main() -> None:
             "Generate the mdblueprint preview first, or supply --site."
         )
 
-    try:
-        prepare_preview(site)
-    except (OSError, ValueError) as error:
-        parser.error(str(error))
+    if not arguments.prepared:
+        try:
+            prepare_preview(site)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
 
     url = f"http://127.0.0.1:{arguments.port}{CATALOGUE}"
     try:
         server = PreviewServer(
             ("127.0.0.1", arguments.port),
-            partial(SimpleHTTPRequestHandler, directory=str(site)),
+            partial(PreviewHandler, directory=str(site)),
         )
     except OSError:
         try:
             with urlopen(url, timeout=3) as response:
                 existing = response.read(1024 * 1024)
-            if b"Langlands and Unitary Shimura Correspondences" not in existing:
+            if (b"Langlands and Unitary Shimura Correspondences" not in existing
+                    and b'id="abptv-graph-link"' not in existing):
                 raise ValueError("The port belongs to another service")
         except (OSError, URLError, ValueError) as probe_error:
             parser.error(f"Port {arguments.port} is unavailable; choose another --port. {probe_error}")

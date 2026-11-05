@@ -5,6 +5,22 @@ Open **ABPTV.code-workspace** to return to this project in Visual Studio Code.
 Press **Ctrl+Shift+V** to read this page as a Markdown preview.
 Press **Ctrl+Shift+O** to navigate its sections.
 
+Open [progress.html](progress.html) directly in a browser for the offline
+progress record. Its status list, section totals, search, and filters work
+without an internet connection or a running preview. Each mathematical entry
+retains its short Lean proof status, such as `proved`, `formalized`, or `staged`.
+
+To update the saved record, edit the dated events and verification results in
+`docs/progress.json`, then regenerate the page from the current mathematical
+entries. From this repository, use:
+
+```powershell
+& ../tmp/mdblueprint/.venv/Scripts/python.exe scripts/update_progress.py
+```
+
+The command updates the page's timestamp and derives every mathematical status
+from its source entry. It does not compile Lean or publish changes.
+
 ## 1. Read the mathematical blueprint
 
 For the rendered mathematical pages, use **Terminal > Run Task >
@@ -29,8 +45,13 @@ The [complete blueprint](ABPTV.md) contains the principal statements,
 their proof dependencies, conventions, and the proposed divisions of work.
 The principal targets are ABPTV Theorems 1.4 and 1.5.
 
-The [catalog of mathematical entries](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/topics.md)
-lists the proposed definitions, lemmas, and theorems.
+The [section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
+arranges the proved results, definitions, and outstanding assertions by paper
+section. General prerequisites appear first. Section 4 presents four separate
+root-rotation results: two construction theorems, the existing period theorem,
+and the existing spectral corollary. The former combined entry is a proof
+overview. The three comparisons A1.1–A1.3 and both construction theorems
+are proved under their stated hypotheses. Compact-type applications and supplementary assertions follow.
 The entries use the project's mdblueprint notation; the generated local
 mathematical site provides the fully rendered formulas and linked concepts.
 
@@ -38,14 +59,14 @@ mathematical site provides the fully rendered formulas and linked concepts.
 
 | Division | Subject | First mathematical statement |
 |---|---|---|
-| I | Central double covers and lattices | [Commutator pairing](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/central_cover_pairing.md) |
-| II | Rank-one Weyl operators | [Operators and eigenspaces](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_weyl_operator.md) |
-| III | Pseudospherical types and distinguished factors | [Pseudospherical compact types](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/pseudospherical_types.md) |
-| IV | Classical petite Weyl constituents | [Equality of Weyl constituents](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/petite_weyl_constituents.md) |
-| V | Intertwining operators and invariant forms | [Unitarity criterion](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/distinguished_unitarity_criterion.md) |
-| VI | Classical injection for real parameters | [Real-parameter theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_classical_injection.md) |
-| VII | Reduction for complex parameters | [Classical injection](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/classical_injection.md) |
-| VIII | Howe correspondence and unitarity equivalence | [Metaplectic theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/theta_unitarity_equivalence.md) |
+| I | Central double covers and lattices | [Commutator pairing](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/02_central_characters/central_cover_pairing.md) |
+| II | Rank-one Weyl operators | [Operators and eigenspaces](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/01_weyl_operators/rank_one_weyl_operator.md) |
+| III | Pseudospherical types and distinguished factors | [Pseudospherical compact types](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/pseudospherical_types.md) |
+| IV | Classical petite Weyl constituents | [Equality of Weyl constituents](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/petite_weyl_constituents.md) |
+| V | Intertwining operators and invariant forms | [Unitarity criterion](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/02_invariant_forms/distinguished_unitarity_criterion.md) |
+| VI | Classical injection for real parameters | [Real-parameter theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/real_classical_injection.md) |
+| VII | Reduction for complex parameters | [Classical injection](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/classical_injection.md) |
+| VIII | Howe correspondence and unitarity equivalence | [Metaplectic theorem](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_unitarity_equivalence.md) |
 
 The corresponding [eight tasks](https://github.com/kdwong/ABPTV/issues)
 record prerequisites and criteria for completion.
@@ -71,7 +92,7 @@ and the induced-representation decomposition. The preceding files contain
 the character-vanishing, existence, orthogonality, and induction arguments.
 See the [verification record](docs/knowledge/reviews/abptv-proposition-2-2-verification.md).
 
-The [foundational notation entry](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/notation.md)
+The [foundational notation entry](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/01_introduction/notation.md)
 now defines the compatible choices explicitly.
 Its covering and Hermitian constituents are treated in
 [CoveringSubgroups.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringSubgroups.lean)
@@ -95,13 +116,18 @@ and [HermitianHarishChandraModules.lean](lean/LanglandsLean/RepresentationTheory
 The [current verification record](docs/knowledge/reviews/abptv-notation-definition-verification-2026-11-01.md)
 distinguishes these conditional definitions from the three remaining
 existence and comparison theorem goals, which are linked from the notation entry.
-The [lattice radical lemma](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/lattice_radical.md)
-remains a subsequent algebraic target.
+The [lattice radical lemma](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/03_root_lattices/lattice_radical.md)
+now has checked proofs of reduction modulo two, alternation, the dual-lattice radical
+identity, and the center formula under the prescribed commutator hypothesis, in
+[LatticeRadical.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LatticeRadical.lean)
+and [LatticeCoverCenter.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LatticeCoverCenter.lean).
+The [verification record](docs/knowledge/reviews/abptv-lattice-radical-verification-2026-11-03.md)
+records the exact scope and checks.
 
 ## 4. Locate the material
 
 - [ABPTV.md](ABPTV.md): full outline and principal theorem statements.
-- [Mathematical entries](docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/topics.md): definitions, statements, and written proofs.
+- [Section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md): definitions, statements, and proofs in paper order.
 - [Mathlib survey](docs/knowledge/reviews/abptv-mathlib-survey.md): existing formal foundations.
 - [External references](docs/knowledge/reviews/abptv-external-references.md): exact sources and remaining analytic prerequisites.
 - [Source conventions](docs/knowledge/reviews/abptv-source-conventions.md): normalization and indexing questions.
@@ -114,25 +140,40 @@ The outline is available locally and in the
 [private repository](https://github.com/kdwong/ABPTV).
 The commutator-pairing lemma and the finite central-character theorem,
 together with the latter's intermediate results, have checked Lean proofs.
-The Lie-group extension of Proposition 2.2 remains separate. The 31 completed
-result entries have status **proved**, and the 17 checked definition entries
-have status **formalized**. They are under
-`docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/`.
-The remaining proposed assertions are still under `staged/`.
+The general Lie-group form of Proposition 2.2 remains open in the formalization.
+The [section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
+records the numbers of proved results, formalized definitions, and proposed
+assertions by paper section.
 
 ABPTV Definition 4.9 is formalized on specified normalized root rotations
 in [PseudosphericalTypes.lean](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean).
-The rank-one geometric assertions and Proposition 5.2 remain separate goals;
-see the [verification record](docs/knowledge/reviews/abptv-pseudospherical-verification-2026-11-01.md).
+Root-rotation Theorems I and II and the three comparisons A1.1–A1.3 are proved
+under their unchanged hypotheses.
+The [current status review](docs/knowledge/reviews/abptv-project-status-2026-11-05.md)
+records the hypotheses of the Section 5 and Section 8 results and the remaining
+assertions in Propositions 5.2 and 8.1. ABPTV Theorems 1.4 and 1.5 remain open
+in the formalization.
 
-## 6. The next session
+## 6. Continue the current proof
 
-1. Review Divisions I and II with the collaborator and divide the initial work.
-2. Read the commutator-pairing and finite central-character proofs and their
-   verification records.
-3. Address the separate real-point Lie-structure, Borel--Cartan comparison,
-   and connected-cover existence goals, retaining the existing definitions.
-4. Complete the lattice radical lemma before its application to the actual covering group.
+Use the [current workflow](docs/02-agent-workflow.md). Before editing, inspect
+ongoing work and assign disjoint files. Select an outstanding original
+assertion from [Section 4](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/topics.md)
+or [Section 5](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/topics.md),
+then establish the next hypothesis needed to apply its proved prerequisites.
+
+The Section 5 catalogue places the original assertions first and groups the
+supporting results by their mathematical role. Reuse the root-rotation
+construction, compact extension, multiplicity-one, and character-counting
+results under their precise hypotheses. Do not begin a second proof of an
+established prerequisite merely because its original application remains open.
+
+For a local refresh after a coherent set of changes, use
+`python scripts/refresh_blueprint.py`; open the result with
+`python scripts/open_blueprint.py --prepared`. The
+[publishing instructions](docs/publishing.md) give the path options and
+concurrency precautions. Verification of prose changes does not require a new
+whole-project Lean build.
 
 The general unitary Shimura conjecture remains distinguished from the two
-proved theorems that constitute the principal targets.
+principal theorems of ABPTV.

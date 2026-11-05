@@ -30,7 +30,9 @@ open scoped CategoryTheory.MonObj
 
 namespace Langlands.AlgebraicGeometry
 
-private theorem affine_factor_of_ker_le {X H G : Scheme} [IsAffine H] [IsAffine G]
+/-- A morphism to an affine scheme factors through an affine quotient when the pullback
+annihilates the ideal of the quotient. -/
+theorem affine_factor_of_ker_le {X H G : Scheme} [IsAffine H] [IsAffine G]
     (f : H ⟶ G) (hf : Function.Surjective f.appTop) (p : X ⟶ G)
     (hp : RingHom.ker f.appTop.hom ≤ RingHom.ker p.appTop.hom) :
     ∃ q : X ⟶ H, q ≫ f = p := by

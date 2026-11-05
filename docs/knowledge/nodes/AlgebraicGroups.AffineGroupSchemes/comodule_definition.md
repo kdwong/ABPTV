@@ -15,6 +15,9 @@ lean:
   declarations:
     - Langlands.AlgebraicGeometry.Comodule
     - Langlands.AlgebraicGeometry.Comodule.Hom
+    - Langlands.AlgebraicGeometry.Comodule.quotientFixedLine
+    - Langlands.AlgebraicGeometry.Comodule.quotientFixedLine_coaction_mkQ
+    - Langlands.AlgebraicGeometry.Comodule.contraction
 verification:
   definition: accepted
   proof: not_applicable
@@ -70,3 +73,19 @@ commuting with the coactions.
 When \(A\) is a Hopf algebra, \(A\)-comodules play the role of
 representations of the dual group scheme; see
 [[node:affine_group_schemes.representation_equals_comodule|representations equal comodules]].
+
+**Proposition.** Let \(R\) be a commutative ring, let \(A\) be an
+\(R\)-bialgebra, and let \(V\) be a right \(A\)-comodule. If
+\(\rho(v)=v\otimes 1\), then \(V/Rv\) inherits a unique coaction for which
+the quotient map \(q:V\to V/Rv\) is a comodule morphism.
+
+**Proof.** The map \((q\otimes\operatorname{id}_A)\rho\) kills \(v\)
+and hence kills \(Rv\). It induces a unique linear map on \(V/Rv\).
+The counit and coassociativity identities for the induced map follow by
+precomposing with the surjection \(q\) and applying the identities for
+\(\rho\). \(\square\)
+
+**Definition.** For a comodule over a field \(k\) and a \(k\)-linear
+functional \(\ell:A\to k\), the contraction of the coaction by \(\ell\)
+is the endomorphism \((\operatorname{id}_V\otimes\ell)\rho\), with
+\(V\otimes_k k\) identified with \(V\).

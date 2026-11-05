@@ -1,9 +1,12 @@
 import Mathlib.AlgebraicGeometry.Group.Affine
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.CategoryTheory.Monoidal.Cartesian.GrpLimits
 import Mathlib.CategoryTheory.Subobject.Lattice
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
+import Mathlib.CategoryTheory.Subobject.Limits
 
 /-!
 # Closed and normal subgroup schemes
@@ -180,5 +183,62 @@ def baseChangeSubgroupIso {T : Scheme.{u}} (f : T ⟶ S) (A : Grp (Over S))
       ((Over.pullback f).mapGrp).obj (P : Grp (Over S)) := by
   have := baseChange_preservesMonomorphisms f
   exact Subobject.underlyingIso (((Over.pullback f).mapGrp).map P.arrow)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Points of the existing equalizer subgroup are precisely the points on which
+the two original homomorphisms agree.
+
+Blueprint: affine_group_schemes.closed_normal_subgroups
+-/
+theorem mem_subgroupSchemePoints_equalizer_iff {B : Grp (Over S)}
+    (f g : A ⟶ B) (T : Over S) (p : T ⟶ A.X) :
+    p ∈ subgroupSchemePoints A (equalizerSubobject f g) T ↔
+      p ≫ f.hom.hom = p ≫ g.hom.hom := by
+  rw [mem_subgroupSchemePoints_iff]
+  constructor
+  · rintro ⟨q, rfl⟩
+    have h := congrArg (fun k ↦ k.hom.hom) (equalizerSubobject_arrow_comp f g)
+    simpa only [Grp.comp_hom_hom, Category.assoc] using
+      congrArg (fun k ↦ q ≫ k) h
+  · intro hp
+    let F := Grp.forget (Over S)
+    let hF := isLimitOfHasEqualizerOfPreservesLimit F f g
+    let q := hF.lift (Fork.ofι p hp)
+    refine ⟨q ≫ (equalizerSubobjectIso f g).inv.hom.hom, ?_⟩
+    have h := congrArg (fun k ↦ k.hom.hom) (equalizerSubobject_arrow' f g)
+    simp only [Grp.comp_hom_hom] at h
+    rw [Category.assoc, h]
+    exact Fork.IsLimit.lift_ι hF
+
+set_option backward.isDefEq.respectTransparency false in
+/-- An equalizer subgroup is closed when the target group scheme is separated
+over the base.
+
+Blueprint: affine_group_schemes.closed_normal_subgroups
+-/
+theorem isClosedSubgroupScheme_equalizer {B : Grp (Over S)} [IsSeparated B.X.hom]
+    (f g : A ⟶ B) : IsClosedSubgroupScheme A (equalizerSubobject f g) := by
+  let F := Grp.forget (Over S)
+  have hi : IsClosedImmersion (equalizer.ι f g).hom.hom.left := by
+    have : IsSeparated (F.obj B).hom := inferInstanceAs (IsSeparated B.X.hom)
+    have : IsIso (equalizerComparison f g F).left := by
+      change IsIso ((Over.forget S).map (equalizerComparison f g F))
+      infer_instance
+    have : IsClosedImmersion (equalizer.ι (F.map f) (F.map g)).left :=
+      isClosedImmersion_equalizer_ι_left (F.map f) (F.map g)
+    have h := congrArg (fun k ↦ k.left) (equalizerComparison_comp_π f g F)
+    change (equalizerComparison f g F).left ≫
+      (equalizer.ι (F.map f) (F.map g)).left = (equalizer.ι f g).hom.hom.left at h
+    rw [← h]
+    infer_instance
+  have h := congrArg (fun k ↦ k.hom.hom.left) (equalizerSubobject_arrow f g)
+  simp only [Grp.comp_hom_hom, Over.comp_left] at h
+  have : IsIso (equalizerSubobjectIso f g).hom.hom.hom.left := by
+    change IsIso (((Grp.forget (Over S)) ⋙ Over.forget S).map
+      (equalizerSubobjectIso f g).hom)
+    infer_instance
+  unfold IsClosedSubgroupScheme
+  rw [← h]
+  infer_instance
 
 end Langlands.AlgebraicGeometry

@@ -24,6 +24,7 @@ lean:
   declarations:
   - Langlands.Tori.gmRealPoint
   - Langlands.Tori.gmRealPoint_appTop_eq_eval
+  - Langlands.Tori.laurentPolynomial_eq_zero_of_eval_pos
   - Langlands.Tori.gm_hom_ext_of_pos
   - Langlands.Tori.cocharacter_ext_of_pos
   - Langlands.Tori.cocharacter_neg_one_eq_of_pos

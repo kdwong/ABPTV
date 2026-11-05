@@ -6,7 +6,7 @@ Check every indexed compact-type formula against the original pages, including t
 
 Mathematical entries:
 
-- [`unitary_shimura.petite_weyl_constituents`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/petite_weyl_constituents.md)
+- [`unitary_shimura.petite_weyl_constituents`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/petite_weyl_constituents.md)
 
 Prerequisite divisions: III.
 

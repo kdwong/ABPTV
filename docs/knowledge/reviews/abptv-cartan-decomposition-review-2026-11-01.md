@@ -8,7 +8,7 @@ created_at: "2026-11-01"
 inputs:
   - docs/knowledge/mdblueprint.yml
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/cartan_decomposition.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/cartan_involutions.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/01_lie_groups/cartan_involutions.md
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanDecomposition.lean
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanInvolution.lean
 summary: "The eigenspace decomposition, bracket relations, finite-dimensional Killing orthogonality, and Cartan signs are mathematically correct and collectively match the thirteen linked declarations."

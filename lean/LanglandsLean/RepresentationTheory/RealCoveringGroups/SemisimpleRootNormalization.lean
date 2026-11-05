@@ -105,7 +105,12 @@ theorem sl2HomOfTriple_F {h e f : L} (ht : IsSl2Triple h e f) : sl2HomOfTriple h
   change sl2F.val 0 0 • h + sl2F.val 0 1 • e + sl2F.val 1 0 • f = f
   norm_num [sl2F, SpecialLinear.val_single, Matrix.single]
 
-private theorem imageTriple (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0) :
+/-- A nonzero homomorphism from the real trace-zero two-by-two matrices
+takes the standard generators to an sl2 triple.
+
+Blueprint: unitary_shimura.semisimple_root_normalization
+-/
+theorem sl2Hom_imageTriple (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0) :
     IsSl2Triple (φ sl2H) (φ sl2E) (φ sl2F) := by
   have hh : φ sl2H ≠ 0 := by
     intro hh
@@ -236,6 +241,20 @@ theorem exists_cartan_root_sl2Hom (ϑ : L ≃ₗ⁅ℝ⁆ L) (hϑ : IsCartanInvo
     rw [map_add, map_add, map_smul, map_smul, map_smul, ha, hθe, hθf]
     module
 
+/-- A Cartan-compatible root homomorphism sends the lower generator into the opposite root space.
+
+Blueprint: unitary_shimura.semisimple_root_normalization
+-/
+theorem cartan_root_hom_F_mem_rootSpace (ϑ : L ≃ₗ⁅ℝ⁆ L)
+    (ha : ∀ h : a, ϑ (h : L) = -(h : L)) (α : a.root)
+    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+    (he : φ sl2E ∈ weightSpace L (α.1 : a → ℝ))
+    (hτ : ∀ X, φ (sl2NegativeTranspose X) = ϑ (φ X)) :
+    φ sl2F ∈ rootSpace a (-α.1) := by
+  rw [lower_image ϑ φ hτ]
+  exact (rootSpace a (-α.1)).neg_mem
+    (cartan_rootSpace_neg a ha _ (weightSpace_le_genWeightSpace L _ he))
+
 /-- Every nonzero Cartan-compatible root homomorphism has the existing canonical coroot as its diagonal image.
 
 Blueprint: unitary_shimura.semisimple_root_normalization
@@ -247,10 +266,8 @@ theorem cartan_root_hom_H_eq_coroot (ϑ : L ≃ₗ⁅ℝ⁆ L)
     (hτ : ∀ X, φ (sl2NegativeTranspose X) = ϑ (φ X)) :
     φ sl2H = (IsKilling.coroot α.1 : L) := by
   have he' : φ sl2E ∈ rootSpace a α.1 := (weightSpace_le_genWeightSpace L _) he
-  have hf : φ sl2F ∈ rootSpace a (-α.1) := by
-    rw [lower_image ϑ φ hτ]
-    exact (rootSpace a (-α.1)).neg_mem (cartan_rootSpace_neg a ha _ he')
-  exact (imageTriple φ hφ).h_eq_coroot (LieSubalgebra.isNonZero_coe_root α) he' hf
+  have hf := cartan_root_hom_F_mem_rootSpace a ϑ ha α φ he hτ
+  exact (sl2Hom_imageTriple φ hφ).h_eq_coroot (LieSubalgebra.isNonZero_coe_root α) he' hf
 
 /-- The compact generators of two nonzero Cartan-compatible root homomorphisms differ by at most sign.
 
@@ -269,7 +286,7 @@ theorem cartan_root_generator_eq_or_eq_neg (ϑ : L ≃ₗ⁅ℝ⁆ L)
   have heψ' : ψ sl2E ∈ rootSpace a α.1 := (weightSpace_le_genWeightSpace L _) heψ
   obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero'
     (K := ℝ) (⟨φ sl2E, heφ'⟩ : rootSpace a α.1)
-    (by simpa using (imageTriple φ hφ).e_ne_zero)).mp
+    (by simpa using (sl2Hom_imageTriple φ hφ).e_ne_zero)).mp
     (IsKilling.finrank_rootSpace_eq_one α.1 (LieSubalgebra.isNonZero_coe_root α))
     ⟨ψ sl2E, heψ'⟩
   have hte : t • φ sl2E = ψ sl2E := congrArg Subtype.val ht
@@ -289,7 +306,7 @@ theorem cartan_root_generator_eq_or_eq_neg (ϑ : L ≃ₗ⁅ℝ⁆ L)
       _ = ψ sl2H := by rw [← ψ.map_lie, sl2_isSl2Triple.lie_e_f]
       _ = φ sl2H := hH
   have hsq : t ^ 2 = (1 : ℝ) ^ 2 := by
-    have hc := smul_left_injective ℝ (imageTriple φ hφ).h_ne_zero
+    have hc := smul_left_injective ℝ (sl2Hom_imageTriple φ hφ).h_ne_zero
       (htH.trans (one_smul ℝ (φ sl2H)).symm)
     simpa only [pow_two, mul_one] using hc
   have hJ : normalizedRootGenerator ψ = t • normalizedRootGenerator φ := by
@@ -299,6 +316,70 @@ theorem cartan_root_generator_eq_or_eq_neg (ϑ : L ≃ₗ⁅ℝ⁆ L)
     simpa only [ht, one_smul] using hJ
   · right
     simpa only [ht, neg_one_smul] using hJ
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A real triple with diagonal member in the split Cartan and
+one-dimensional upper adjoint eigenspace determines a split root.
+Its compact direction is the prescribed normalized generator up to sign.
+
+Blueprint: unitary_shimura.semisimple_root_normalization
+-/
+theorem exists_normalizedRootGenerator_eq_or_eq_neg_of_sl2Triple
+    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : Function.Involutive θ) (ha : ∀ h : a, θ (h : L) = -(h : L))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+    (hφ : ∀ j, φ j ≠ 0)
+    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
+    (hτ : ∀ j V, φ j (sl2NegativeTranspose V) = θ (φ j V))
+    (H : a) (X Y : L) (ht : IsSl2Triple (H : L) X Y) (hXY : θ X = -Y)
+    (hline : ∀ W : L, ⁅(H : L), W⁆ = (2 : ℝ) • W → ∃ r : ℝ, r • X = W) :
+    ∃ j : a.root, X - Y = normalizedRootGenerator (φ j) ∨
+      X - Y = -normalizedRootGenerator (φ j) := by
+  obtain ⟨d, hd⟩ := Module.Projective.exists_dual_eq_one ℝ ht.e_ne_zero
+  let χ : Module.Dual ℝ a := d.comp (-((LieAlgebra.ad ℝ L X).comp a.incl.toLinearMap))
+  have hχ (h : a) : ⁅(h : L), X⁆ = χ h • X := by
+    have hcomm : ⁅(H : L), (h : L)⁆ = 0 := congrArg Subtype.val (trivial_lie_zero a a H h)
+    obtain ⟨r, hr⟩ := hline ⁅(h : L), X⁆ (by
+      rw [leibniz_lie, hcomm, zero_lie, zero_add, ht.lie_h_e_smul ℝ, lie_smul])
+    have hχr : χ h = r := by
+      change d (-⁅X, (h : L)⁆) = r
+      rw [lie_skew, ← hr, map_smul, hd, smul_eq_mul, mul_one]
+    exact hr.symm.trans (by rw [hχr])
+  have hX : X ∈ weightSpace L (χ : a → ℝ) := (mem_weightSpace _ _).mpr hχ
+  let w : Weight ℝ a L :=
+    ⟨(χ : a → ℝ), fun h ↦ ht.e_ne_zero (by
+      simpa only [h, LieSubmodule.mem_bot] using weightSpace_le_genWeightSpace L _ hX)⟩
+  have hnonzero : w.IsNonZero := by
+    intro hz
+    have hzH : χ H = 0 := congrFun hz H
+    have hs := hχ H
+    rw [hzH, zero_smul, ht.lie_h_e_smul ℝ] at hs
+    exact (smul_ne_zero (by norm_num) ht.e_ne_zero) hs
+  let j : a.root := ⟨w, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hnonzero⟩⟩
+  let ψ := sl2HomOfTriple ht
+  have hψ : ψ ≠ 0 := by
+    intro hz
+    apply ht.e_ne_zero
+    simpa only [ψ, sl2HomOfTriple_E, LieHom.zero_apply] using
+      congrArg (fun f : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L ↦ f sl2E) hz
+  have hY : θ Y = -X := by
+    have hz := congrArg θ hXY
+    rw [hθ X, map_neg] at hz
+    exact neg_eq_iff_eq_neg.mp hz.symm
+  have hθψ (T : SpecialLinear.sl (Fin 2) ℝ) :
+      ψ (sl2NegativeTranspose T) = θ (ψ T) := by
+    change (-T.val 0 0) • (H : L) + (-T.val 1 0) • X + (-T.val 0 1) • Y =
+      θ (T.val 0 0 • (H : L) + T.val 0 1 • X + T.val 1 0 • Y)
+    rw [map_add, map_add, map_smul, map_smul, map_smul, ha, hXY, hY]
+    module
+  have heψ : ψ sl2E ∈ weightSpace L (j.1 : a → ℝ) := by
+    change sl2HomOfTriple ht sl2E ∈ weightSpace L (χ : a → ℝ)
+    rwa [sl2HomOfTriple_E]
+  have hZ : normalizedRootGenerator ψ = X - Y := by
+    rw [normalizedRootGenerator_eq, show ψ sl2E = X from sl2HomOfTriple_E ht,
+      show ψ sl2F = Y from sl2HomOfTriple_F ht]
+  refine ⟨j, ?_⟩
+  simpa only [hZ] using cartan_root_generator_eq_or_eq_neg a θ ha j (φ j) ψ
+    (hφ j) hψ (he j) heψ (hτ j) hθψ
 
 end Killing
 

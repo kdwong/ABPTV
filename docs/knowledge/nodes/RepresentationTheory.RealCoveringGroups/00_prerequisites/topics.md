@@ -1,0 +1,42 @@
+# General prerequisites
+
+[Complete section catalogue](../topics.md)
+
+General Lie-group, representation-theoretic, and rank-one results used by ABPTV; these are not separately numbered assertions of the paper.
+
+## Lie groups and Cartan involutions
+
+[Open this group](01_lie_groups/topics.md)
+
+- [Cartan involutions and the actual differential at the identity](01_lie_groups/cartan_involutions.md) — definition formalized.
+- [The eigenspace decomposition of a Cartan involution](01_lie_groups/cartan_decomposition.md) — proved.
+- [The actual differential of a smooth Lie-group automorphism](01_lie_groups/lie_group_differential.md) — proved.
+- [Existence and uniqueness of smooth one-parameter subgroups](01_lie_groups/one_parameter_subgroups.md) — proved.
+- [The Lie-group exponential and its one-parameter characterization](01_lie_groups/lie_group_exponential.md) — definition formalized.
+
+## Representations and their differentials
+
+[Open this group](02_representations/topics.md)
+
+- [Smooth locally finite representations and finite compact multiplicities](02_representations/smooth_locally_finite.md) — definition formalized.
+- [Harish-Chandra modules for a real Lie group and a compact group](02_representations/harish_chandra_modules.md) — definition formalized.
+- [The actual differential of a smooth finite representation](02_representations/compact_representation_differential.md) — proved.
+- [Spectra of periodic one-parameter subgroups](02_representations/periodic_compact_spectrum.md) — proved.
+
+## The real special linear group
+
+[Open this group](03_special_linear_group/topics.md)
+
+- [Continuous Iwasawa coordinates for the real special linear group](03_special_linear_group/sl2_iwasawa_coordinates.md) — proved.
+- [The smooth Lie-group structure on the actual real special linear group](03_special_linear_group/sl2_lie_group.md) — definition formalized.
+- [The tangent Lie algebra of the real special linear group and its standard generators](03_special_linear_group/sl2_tangent_matrix.md) — proved.
+- [The two-pi identity for finite-dimensional rank-one representations](03_special_linear_group/sl2_compact_generator_period.md) — proved.
+
+## Shared algebraic prerequisites
+
+Algebraic groups, tori, and root systems retain their existing mathematical homes:
+
+- [Affine group schemes](../../AlgebraicGroups.AffineGroupSchemes/affine_group_scheme_definition.md).
+- [Tori and cocharacters](../../AlgebraicGroups.Tori/topics.md).
+- [Reductive groups](../../AlgebraicGroups.ReductiveGroups/topics.md).
+- [Root systems and Lie coroots](../../AlgebraicGroups.RootData/topics.md).

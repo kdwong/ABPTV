@@ -6,9 +6,14 @@ split real groups* (JAMS 20, 2007).
 
 For local reading, open [ABPTV.code-workspace](ABPTV.code-workspace) in
 Visual Studio Code and read [Start Here](START_HERE.md).
+The [offline progress page](progress.html) opens directly in a browser, without
+an internet connection or a local server. It retains the short Lean proof
+statuses and a dated record of progress.
 The [blueprint and principal statements](ABPTV.md) give the complete outline.
-The mathematical entries are drafts; no completed Lean proof of the
-principal theorems is claimed.
+The project contains proved results, formalized definitions, and proposed
+statements. The [current section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
+records their individual statuses. Root-rotation Theorems I and II are proved under their
+unchanged hypotheses; the two principal unitarity theorems remain outstanding.
 
 The project retains the history and definitions of
 [Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).
@@ -50,7 +55,7 @@ The project therefore has two coupled deliverables:
 1. A directed acyclic graph of mathematical nodes (definitions, lemmas,
    theorems, examples, proof plans) written in Markdown + KaTeX and
    published as a static knowledge site.
-2. A Lean 4 library (on Mathlib `v4.28.0`) that formalizes selected
+2. A Lean 4 library with pinned Mathlib dependencies that formalizes selected
    nodes and reports its alignment back into the knowledge graph, and
    is structured so that paper-specific formalizations can sit cleanly
    on top.
@@ -87,15 +92,15 @@ docs/
     staged/, reviews/, requests/  Pipeline working dirs (non-durable)
   superpowers/specs/            Design specs for project decisions
 lean/
-  lakefile.lean                 Mathlib v4.28.0
+  lakefile.lean                 Library configuration and pinned dependencies
   LanglandsLean/                Lean library, mirroring topic layout
 references/                     PDF references (Borel, Humphreys, Springer)
 scripts/publish_md.py           Build + verify + sync entry point
 ```
 
-The knowledge graph currently has on the order of 200 admitted nodes
-under `docs/knowledge/nodes/`, with the heaviest concentration in
-`linear_algebraic_groups/`.
+The [project status review](docs/knowledge/reviews/abptv-project-status-2026-11-05.md)
+records the current totals and distinguishes admitted entries, proved results,
+formalized definitions, and proposed assertions.
 
 ## How to join
 
@@ -133,7 +138,7 @@ Getting started takes three steps:
   the registered library in `docs/knowledge/mdblueprint.yml`, e.g.
   Bruhat–Tits I/II or Kaletha–Prasad) to nodes that lack provenance;
   see
-  [`docs/knowledge/references/bruhat-tits-sources.md`](docs/knowledge/references/bruhat-tits-sources.md).
+  [the reference library](docs/knowledge/mdblueprint.yml).
 - **Propose scope.** The theme catalog in
   [`docs/00-project-outline.md`](docs/00-project-outline.md) lists the
   long-run surface (trace formulas, Shimura varieties, …). Argue for
@@ -148,88 +153,31 @@ admitted node without a mathematician having read it.
 
 ## How development works
 
-The same four-step pipeline runs for every coherent unit of work
-(one definition + its immediate properties, one theorem + its lemmas,
-one phase milestone, …). The longer-form version with rationale lives
-in [`AGENTS.md`](AGENTS.md).
+Follow [Identify → Blueprint → Formalize → Link](docs/02-agent-workflow.md).
+The workflow specifies the choice of the next mathematical assertion,
+proof organization, focused verification, and coordination of simultaneous
+work. [AGENTS.md](AGENTS.md) locates the binding design requirements.
 
-### 1. Identify
-
-Pick the unit from a spec under `docs/superpowers/specs/` or from the
-phase roadmap. Before drafting anything, run a **Mathlib survey** via
-the Lean LSP MCP tools (`lean_local_search`, `lean_leansearch`,
-`lean_loogle`, plus targeted `grep` against
-`lean/.lake/packages/mathlib/Mathlib/`) and write a one-paragraph
-"Mathlib state" entry: what already exists, what alternatives the
-category-theoretic library packages, and what counts as a real gap.
-This distinguishes engineering gaps from mathematical gaps.
-
-### 2. Blueprint
-
-Write Markdown nodes under `docs/knowledge/nodes/<topic>/<id>.md`.
-Every node has YAML frontmatter (`id`, `title`, `kind`,
-`primary_topic`, `uses`, `verification`, `generality`, `tags`),
-KaTeX statements (`\(...\)`, `\[...\]`), a real natural-language
-proof in the body for theorems and lemmas, and a `uses:` list that
-keeps the DAG acyclic. The `lean:` field is left empty here and gets
-filled in step 4.
-
-Run the structural check until it reports `0 error(s)`:
-
-```bash
-cd ~/mycodes/mdblueprint
-uv run python -m tools.knowledge.check \
-  /Users/hoxide/mydoc/Langlands/docs/knowledge
-```
-
-### 3. Issue
-
-For each node (or tightly coupled cluster), open one GitHub issue on
-`Langlandsproject/Langlands` with title
-`[Phase X] <task>`, body linking the node id, acceptance criteria, and
-`Blocked by #N` lines that mirror the blueprint `uses` graph. Labels:
-`phase:X` + an `area:*` label. Phase milestones group issues.
-
-### 4. Execute
-
-Implement in Lean in DAG order. The primary interface for
-formalization is the **Lean LSP MCP** (`lean_diagnostic_messages`,
-`lean_goal`, `lean_hover_info`, `lean_multi_attempt`), **not** a shell
-`lake build`. After each focused edit run
-`lean_diagnostic_messages` on the file; use `lean_multi_attempt` to
-explore tactics without editing.
-
-When the Lean lands, update the corresponding blueprint node's
-`lean.modules`, `lean.declarations`, and
-`verification.alignment: aligned`, re-run the mdblueprint check,
-commit with the node id and issue number in the message, and close
-the issue with a comment naming the commit.
-
-Why this order? Writing the natural-language proof first forces
-honesty about what is actually provable and surfaces the right
-Mathlib hooks before any Lean is written. Issues-per-node keeps the
-formalization tractable — one PR = one node.
+Reuse the existing definitions and proved results. Completion of an original
+theorem requires its original hypotheses and conclusion; a conditional
+auxiliary theorem has its own, narrower completion criterion. The section
+catalogues distinguish these assertions.
 
 ## Publishing
 
-`scripts/publish_md.py` is the standard entry point. It runs the
-mdblueprint check, gates on `lean_reverse_check` (so Markdown
-`lean.declarations` and Lean `Blueprint:` markers cannot drift apart),
-builds a temporary static site, verifies graph artifacts, runs browser
-render checks, and syncs the result to the local Pages checkout.
+For the local mathematical blueprint, use:
 
 ```bash
-# Local dry run
-python3 scripts/publish_md.py
-
-# Publish to GitHub Pages
-python3 scripts/publish_md.py --commit-pages --push-pages
+python scripts/refresh_blueprint.py
+python scripts/open_blueprint.py --prepared
 ```
 
-Useful options: `--skip-reverse-check`, `--strict-reverse-links`,
-`--skip-render-check`, `--render-page <name>`,
-`--build-dir <path>`. Environment overrides: `MDBLUEPRINT_ROOT`,
-`PAGES_ROOT`. See [`docs/publishing.md`](docs/publishing.md).
+The refresh checks and prepares a complete replacement before changing the
+served site. It does not run a Lean build or update a remote repository.
+An unchanged source does not require another refresh.
+
+Remote publication uses `scripts/publish_md.py` and is a separate action.
+See [publishing](docs/publishing.md) for paths, verification, and options.
 
 ## Lean library
 
@@ -314,5 +262,5 @@ delimiters.
 - Publishing details: [`docs/publishing.md`](docs/publishing.md)
 - Affine group scheme design spec:
   [`docs/superpowers/specs/2026-05-23-affine-algebraic-group-design.md`](docs/superpowers/specs/2026-05-23-affine-algebraic-group-design.md)
-- GitHub: `Langlandsproject/Langlands` (issues labelled `phase:A`,
-  `phase:B`, `phase:D`, …)
+- Current project: [kdwong/ABPTV](https://github.com/kdwong/ABPTV).
+  The inherited Langlands project history remains in this repository.

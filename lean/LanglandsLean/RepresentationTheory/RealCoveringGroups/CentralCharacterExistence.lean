@@ -21,6 +21,38 @@ open scoped MonoidAlgebra
 
 variable {E : Type*} [Group E]
 
+/-- Every irreducible finite-dimensional complex representation has a central character. -/
+theorem exists_has_central_character_of_irreducible
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ E V) [Representation.IsIrreducible ρ] :
+    ∃ χ : Subgroup.center E →* ℂˣ, HasCentralCharacter ρ χ := by
+  let e : ℂ ≃ₐ[ℂ] ρ.IntertwiningMap ρ :=
+    AlgEquiv.ofBijective (Algebra.ofId ℂ (ρ.IntertwiningMap ρ))
+      Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed
+  let c : Subgroup.center E →* ρ.IntertwiningMap ρ :=
+    { toFun := fun z ↦ Representation.IntertwiningMap.centralMul ρ z z.property
+      map_one' := by
+        apply Representation.IntertwiningMap.ext
+        exact ρ.map_one
+      map_mul' := fun z w ↦ by
+        apply Representation.IntertwiningMap.ext
+        exact ρ.map_mul z w }
+  let χ : Subgroup.center E →* ℂˣ :=
+    (Units.map e.symm.toMonoidHom).comp c.toHomUnits
+  refine ⟨χ, fun z v ↦ ?_⟩
+  have hz : e (χ z : ℂ) = c z := e.apply_symm_apply (c z)
+  exact (congrArg (fun f : ρ.IntertwiningMap ρ ↦ f v) hz).symm
+
+/-- A nonzero complex representation has at most one central character. -/
+theorem HasCentralCharacter.eq {V : Type*} [AddCommGroup V] [Module ℂ V] [Nontrivial V]
+    {ρ : Representation ℂ E V} {χ ψ : Subgroup.center E →* ℂˣ}
+    (hχ : HasCentralCharacter ρ χ) (hψ : HasCentralCharacter ρ ψ) : χ = ψ := by
+  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  apply MonoidHom.ext
+  intro z
+  apply Units.ext
+  exact smul_left_injective ℂ hv ((hχ z v).symm.trans (hψ z v))
+
 /-- Coinduction from a character of the center has that central character. -/
 theorem has_central_character_coind (χ : Subgroup.center E →* ℂˣ) :
     HasCentralCharacter

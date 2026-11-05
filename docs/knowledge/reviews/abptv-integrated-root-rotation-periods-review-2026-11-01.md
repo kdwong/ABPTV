@@ -11,10 +11,10 @@ inputs:
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/integrated_root_rotation_periods.md
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_rotation_lift.md
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/connected_rank_one_rotation_period.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/rank_one_cover_endpoint.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/rank_one_cover_factorization.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/periodic_compact_spectrum.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/metaplectic_roots.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/03_coverings_and_periods/rank_one_cover_endpoint.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/03_coverings_and_periods/rank_one_cover_factorization.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/periodic_compact_spectrum.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/03_coverings_and_periods/metaplectic_roots.md
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/IntegratedRootRotationPeriods.lean
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticRootRotationPeriods.lean
 semantic_audit:

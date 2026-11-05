@@ -12,10 +12,10 @@ inputs:
   - docs/knowledge/mdblueprint.yml
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/normalized_root_homomorphisms.md
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/root_element_spectral_lemmas.md
-  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/root_rotation_structure.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/notation.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/lie_group_differential.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/central_double_cover_definition.md
+  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/root_rotation_structure.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/01_introduction/notation.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/01_lie_groups/lie_group_differential.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/01_introduction/central_double_cover_definition.md
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedRootHomomorphisms.lean
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RootElementSpectral.lean
   - lean/.lake/packages/realcoveringgroup/RealCoveringGroup/Representations/Genuine.lean

@@ -236,7 +236,7 @@ discussions do not constitute completed formal proofs.
 agent: statement-verifier
 target:
   node_id: unitary_shimura.root_rotation_structure
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/root_rotation_structure.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/root_rotation_structure.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap
@@ -265,7 +265,7 @@ proof concerns these stated structure theorems in their full scope.
 agent: statement-verifier
 target:
   node_id: unitary_shimura.pseudospherical_weyl_invariance
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/pseudospherical_weyl_invariance.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/06_compact_types/pseudospherical_weyl_invariance.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap
@@ -292,7 +292,7 @@ remain required formal proofs.
 agent: statement-verifier
 target:
   node_id: unitary_shimura.pseudospherical_extension
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/pseudospherical_extension.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_extension.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap
@@ -319,7 +319,7 @@ consequences of the new definitions.
 agent: statement-verifier
 target:
   node_id: unitary_shimura.linear_pseudospherical_types
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/linear_pseudospherical_types.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/06_compact_types/linear_pseudospherical_types.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap
@@ -346,7 +346,7 @@ proofs have not been obtained from the relative spectral predicates.
 agent: statement-verifier
 target:
   node_id: unitary_shimura.pseudospherical_central_character_exceptions
-  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/pseudospherical_central_character_exceptions.md
+  path: docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_central_character_exceptions.md
 decision: accepted
 statement_decision: accepted
 proof_decision: gap

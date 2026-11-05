@@ -16,9 +16,9 @@ inputs:
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_cover_endpoint.md
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/metaplectic_roots.md
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/one_parameter_subgroups.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/central_double_cover_definition.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/normalized_root_homomorphisms.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/normalized_root_rotations.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/01_introduction/central_double_cover_definition.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_normalization/normalized_root_homomorphisms.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_normalization/normalized_root_rotations.md
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneCoverFactorization.lean
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneCoverEndpoint.lean
 semantic_audit:

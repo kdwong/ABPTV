@@ -11,9 +11,9 @@ decision: accepted
 created_at: "2026-11-01"
 inputs:
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/notation.md
-  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_points_lie_structure.md
-  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/borel_cartan_comparison.md
-  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/connected_double_cover_existence.md
+  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/real_points_lie_structure.md
+  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/borel_cartan_comparison.md
+  - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/01_introduction/connected_double_cover_existence.md
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Notation.lean
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypes.lean
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothLocallyFinite.lean

@@ -9,6 +9,7 @@ topics:
 uses:
 - tori.split_torus
 - affine_group_schemes.group_algebra_scheme
+- affine_group_schemes.real_points_topology
 verification:
   definition: accepted
   proof: accepted
@@ -31,6 +32,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.AlgebraicGroups.Tori.SplitTorusScheme
+  - LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
   declarations:
   - Langlands.Tori.IsSplitTorus
   - Langlands.Tori.isSplitTorus_splitTorus
@@ -41,6 +43,12 @@ lean:
   - Langlands.Tori.isTorusSplitBy_iff_of_iso
   - Langlands.Tori.splitTorusPresentation
   - Langlands.Tori.isSplitTorus_spec
+  - Langlands.Tori.compactSubgroup_finite_and_sq_eq_one
+  - Langlands.Tori.mem_connectedComponent_one_iff_exists_square
+  - Langlands.Tori.eq_one_of_mem_connectedComponent_one_and_sq_eq_one
+  - Langlands.Tori.simplyConnectedSpace_connectedComponent_one
+  - Langlands.Tori.realPoints_mul_comm
+  - Langlands.Tori.eq_of_comp_squareRealPoints
 ---
 
 # Split tori as the existing group schemes
@@ -94,3 +102,87 @@ existing group schemes. Its target is $D_k(X^*(A))$. $\square$
 
 This proves the stated direction from the existing algebra predicate;
 it does not assert an unproved converse or identify unrelated group laws.
+
+**Proposition (compact subgroups on real points).** Let $T$ be a split
+torus over $\mathbb R$, and let $H$ be a compact subgroup of $T(\mathbb R)$
+for the [[node:affine_group_schemes.real_points_topology|regular-function
+topology]]. Then $H$ is finite and $h^2=1$ for every $h\in H$.
+
+**Proof.** A splitting identifies $T$ with $D_{\mathbb R}(L)$ for a
+lattice $L$. This identification is a homeomorphism on real points,
+since each direction is induced by an algebraic morphism. For $m\in L$,
+the group-algebra element $e^m$ defines the continuous multiplicative
+evaluation $\chi_m$ on the original real points. If $h\in H$ and
+$|\chi_m(h)|>1$, the sequence
+$|\chi_m(h^j)|=|\chi_m(h)|^j$ is unbounded, contrary to compactness.
+Applying the same argument to $h^{-1}$ gives $|\chi_m(h)|=1$.
+Thus $\chi_m(h^2)=1$ for all $m\in L$, so $h^2=1$ by the point
+description of $D_{\mathbb R}(L)$. Evaluation on a finite basis of $L$
+separates these points and takes values in a finite product of copies of
+$\{1,-1\}$. Therefore $H$ is finite. This completes the proof. $\square$
+
+**Proposition.** Let $T$ be a split torus over $\mathbb R$. The identity
+component of $T(\mathbb R)$ equals $\{t^2:t\in T(\mathbb R)\}$. If an
+element of this component has square one, it is the identity.
+
+**Proof.** Identify the real points with the homomorphisms from the
+character lattice to $\mathbb R^\times$. Evaluation at each character
+is continuous and hence has positive values on the identity component.
+For a point in that component, choose the positive square roots of its
+values on a lattice basis. These values extend to a homomorphism from
+the character lattice to $\mathbb R^\times$, whose square is the given
+point. Conversely the square of any point has positive values on a
+lattice basis. For each such value $r$, the function $s\mapsto\exp(s\log r)$
+joins $1$ to $r$. Extending these values from the basis gives a continuous
+path from the identity to the square. Finally, a positive real number
+with square one equals one, so all character values of an involution in
+the identity component equal one. $\square$
+
+**Proposition.** The identity component of the real points of a split
+torus over $\mathbb R$ is simply connected.
+
+**Proof.** Let $p$ belong to the identity component and let $0\leq t\leq1$.
+For a character $\chi$, assign to $\chi$ the value
+$\exp((1-t)\log\chi(p))$. Since all the values $\chi(p)$ are positive,
+this assignment is a homomorphism from the character lattice to
+$\mathbb R^\times$, so it gives a real point of the torus. The assignment
+is continuous in $(t,p)$ because each regular function is a finite
+linear combination of characters. For fixed $p$ the resulting path
+joins $p$ to the identity and stays in the identity component. This
+defines a contraction of that component. $\square$
+
+**Proposition (sign coordinates).** Let $T$ be a split real torus with
+a presentation $T\simeq D_{\mathbb R}(L)$, and let $(b_i)_{i\in I}$ be a
+basis of $L$. The subgroup of $T(\mathbb R)$ consisting of the points of
+square one is isomorphic to $\{1,-1\}^{I}$ under the map
+$t\mapsto(\chi_{b_i}(t))_{i\in I}$.
+
+**Proof.** A real point of $D_{\mathbb R}(L)$ is a character
+$L\to\mathbb R^\times$, and multiplication of points is pointwise
+multiplication of characters. The character of a point of square one takes
+values in $\{1,-1\}$. Every assignment of signs to the basis extends
+uniquely to a character $L\to\{1,-1\}$. This character defines a real
+point of square one and gives the inverse to the stated homomorphism.
+$\square$
+
+**Proposition (separation by square real points).** Let $T$ be a split
+torus over $\mathbb R$. Its real-point group is abelian. If $X$ is an
+affine scheme over $\mathbb R$ and two real morphisms $T\to X$ agree at
+every point of the form $p^2$ with $p\in T(\mathbb R)$, they are equal.
+
+**Proof.** Use a splitting $T\simeq D_{\mathbb R}(L)$. The real points
+are lattice homomorphisms to $\mathbb R^\times$, with pointwise
+multiplication, so they form an abelian group. Write $\chi_m$ for
+evaluation on $e^m\in\mathbb R[L]$. The functions
+$p\mapsto\chi_m(p)^2$ are multiplicative characters of $T(\mathbb R)$
+with values in $\mathbb R^\times$. They are pairwise distinct. Indeed,
+for $m\ne n$ choose an integral basis coordinate $\ell$ with
+$\ell(m)\ne\ell(n)$. The point corresponding to the character
+$x\mapsto 2^{\ell(x)}$ separates $\chi_m^2$ and $\chi_n^2$.
+Dedekind's independence of characters implies that the functions
+$p\mapsto\chi_m(p)^2$ are linearly independent over $\mathbb R$.
+Therefore a regular function $\sum_m c_m e^m$ that vanishes on all
+square points has all coefficients zero. Applying this to the
+difference of the two pullbacks of each regular function on $X$
+proves equality of the morphisms because $X$ is affine.
+This completes the proof. $\square$

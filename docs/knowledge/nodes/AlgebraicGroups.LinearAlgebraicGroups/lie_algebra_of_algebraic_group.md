@@ -52,6 +52,27 @@ The group law identifies this tangent space with the space of left-invariant
 derivations of \(k[G]\). The commutator of derivations gives
 \(\operatorname{Lie}(G)\) the structure of a Lie algebra over \(k\).
 
+More explicitly, let $\Delta\colon A\to A\otimes_k A$ be the comultiplication and let
+$\epsilon\colon A\to k$ be evaluation at the identity. Regard $k$ as an $A$-module via
+$\epsilon$. For a $k$-linear derivation $d\colon A\to k$, put
+$$
+L_d=(\operatorname{id}_A\otimes d)\Delta,
+$$
+where $A\otimes_k k$ is identified with $A$. Multiplicativity of $\Delta$, the
+Leibniz rule for $d$ with coefficient action through $\epsilon$, and the identity
+$(\operatorname{id}_A\otimes\epsilon)\Delta=\operatorname{id}_A$ give the Leibniz
+rule for $L_d$. Left invariance of a derivation
+$D\colon A\to A$ means $\Delta D=(\operatorname{id}_A\otimes D)\Delta$.
+Coassociativity gives left invariance of $L_d$. The two counit identities give
+$\epsilon L_d=d$ and $L_{\epsilon D}=D$ for every left-invariant $D$.
+For two derivations $d,d'\colon A\to k$ at the identity, the tangent bracket satisfies
+$$
+[d,d'](a)=\epsilon\bigl([L_d,L_{d'}](a)\bigr)=d(L_{d'}(a))-d'(L_d(a))
+\qquad(a\in A).
+$$
+The declarations `identityDerivationEquivLeftInvariant` and `identityDerivation_lie_apply`
+verify this identification and bracket formula.
+
 Every homomorphism \(f:G\to H\) induces a Lie algebra homomorphism
 \[
 df_e:\operatorname{Lie}(G)\to \operatorname{Lie}(H),

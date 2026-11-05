@@ -22,6 +22,7 @@ This catalog lists nodes under the `tori` mathematical category. It is for human
 
 - [[node:tori.cocharacter_real_points|Cocharacters are determined by their positive real values]]
 - [[node:tori.cocharacter_differential|Algebraic cocharacters are determined by their real differential]]
+- [[node:tori.cocharacter_neg_one_exponential|The value at minus one of an algebraic cocharacter]]
 - [[node:tori.multiplicative_type_characterization|Tori among Groups of Multiplicative Type]]
 - [[node:tori.f_tori_galois_module_classification|F-Tori Are Classified by Galois Modules]]
 - [[node:tori.splitting_field|The Minimal Splitting Field of a Torus]]

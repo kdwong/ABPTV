@@ -134,6 +134,15 @@ theorem contMDiff_lieGroupExp_smul (X : GroupLieAlgebra I G) :
   rw [heq]
   exact (parameterCurve_spec X).1
 
+/-- The exponential along a tangent line has its given generator as its
+derivative at zero. -/
+theorem mfderiv_lieGroupExp_smul_zero (X : GroupLieAlgebra I G) :
+    mfderiv 𝓘(ℝ, ℝ) I (fun t : ℝ ↦ lieGroupExp (I := I) (t • X)) 0 (1 : ℝ) = X := by
+  have he : (fun t : ℝ ↦ lieGroupExp (I := I) (t • X)) = parameterCurve X :=
+    funext fun t ↦ (parameterCurve_eq_exp_smul X t).symm
+  rw [he]
+  exact (parameterCurve_spec X).2.2.2
+
 /-- Along a single real tangent line, the exponential satisfies the one-parameter subgroup law.
 
 Blueprint: unitary_shimura.lie_group_exponential
@@ -200,6 +209,32 @@ theorem lieGroupExp_naturality (f : G →* D) (hf : ContMDiff I J ∞ f)
       lieGroupExp (I := J) (mfderiv I J f (1 : G) X) :=
     congrArg (fun Y : F ↦ lieGroupExp (I := J) (G := D) Y) hgen
   exact h.trans hExp
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A smooth endomorphism that fixes the kernel of a smooth character
+fixes the kernel of its differential. -/
+theorem mfderiv_eq_self_of_fixes_character_kernel
+    (χ : G →* ℝˣ) (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (s : G →* G) (hs : ContMDiff I I ∞ s)
+    (hfix : ∀ p, χ p = 1 → s p = p) (v : GroupLieAlgebra I G)
+    (hv : @Eq ℝ (mfderiv I 𝓘(ℝ, ℝ) χ (1 : G) v) 0) :
+    @Eq E (mfderiv I I s (1 : G) v) v := by
+  let γ : ℝ → G := fun t ↦ lieGroupExp (I := I) (t • v)
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := contMDiff_lieGroupExp_smul v
+  have hγ0 : γ 0 = 1 := by simp only [γ, zero_smul, lieGroupExp_zero]
+  have hdγ : @Eq E (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) v := mfderiv_lieGroupExp_smul_zero v
+  have he : (s : G → G) ∘ γ = γ := by
+    funext t
+    apply hfix
+    change χ (lieGroupExp (I := I) (t • v)) = 1
+    rw [lieGroupExp_naturality χ hχ, map_smul]
+    change lieGroupExp (I := 𝓘(ℝ, ℝ)) (t • (mfderiv I 𝓘(ℝ, ℝ) χ (1 : G) v : ℝ)) = 1
+    rw [hv, smul_zero, lieGroupExp_zero]
+  have hchain := mfderiv_comp_apply_of_eq (0 : ℝ)
+    (hs.mdifferentiableAt (x := (1 : G)) (by simp)) (hγ.mdifferentiableAt (by simp)) hγ0 (1 : ℝ)
+  change @Eq E (mfderiv 𝓘(ℝ, ℝ) I ((s : G → G) ∘ γ) 0 (1 : ℝ))
+    (mfderiv I I s (1 : G) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ))) at hchain
+  rw [he, hdγ] at hchain
+  exact hchain.symm
 
 section RootEndpoint
 

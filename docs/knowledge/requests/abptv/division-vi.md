@@ -6,8 +6,8 @@ If the detection theorem remains an assumption, name it in the formal theorem st
 
 Mathematical entries:
 
-- [`unitary_shimura.spherical_unitarity_detection`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/spherical_unitarity_detection.md)
-- [`unitary_shimura.real_classical_injection`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/real_classical_injection.md)
+- [`unitary_shimura.spherical_unitarity_detection`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/spherical_unitarity_detection.md)
+- [`unitary_shimura.real_classical_injection`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/real_classical_injection.md)
 
 Prerequisite divisions: V.
 

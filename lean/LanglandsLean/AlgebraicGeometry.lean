@@ -19,6 +19,7 @@ import LanglandsLean.AlgebraicGeometry.Examples.GLV
 import LanglandsLean.AlgebraicGeometry.RealPoints
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
 import LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup
+import LanglandsLean.AlgebraicGeometry.FixedSubgroupSmoothness
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 
 /-!

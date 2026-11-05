@@ -4,7 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # Spectra of periodic one-parameter subgroups
@@ -61,6 +62,121 @@ private theorem orbit_hasDerivAt_zero
     rfl
   exact he ▸ hd.differentiableAt.hasDerivAt
 
+set_option backward.isDefEq.respectTransparency false in
+/-- A linear intertwining identity along two smooth curves through the
+identity intertwines their imaginary orbit differentials.
+
+Blueprint: unitary_shimura.periodic_compact_spectrum
+-/
+theorem imaginaryFiniteRepresentationDifferential_intertwines_of_curves
+    {E' H' L W : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+    [Group L] [TopologicalSpace L] [ChartedSpace H' L]
+    [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
+    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (ρ : Representation ℂ K V) (σ : Representation ℂ L W)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hσ : IsSmoothFiniteRepresentation (I := J) hW σ)
+    (γ : ℝ → K) (η : ℝ → L) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
+    (hη : ContMDiff 𝓘(ℝ, ℝ) J ∞ η) (hγ₀ : γ 0 = 1) (hη₀ : η 0 = 1)
+    (F : V →ₗ[ℂ] W) (h : ∀ t v, F (ρ (γ t) v) = σ (η t) (F v)) (v : V) :
+    F (imaginaryFiniteRepresentationDifferential hV ρ hρ (rootCompactGenerator γ hγ₀) v) =
+      imaginaryFiniteRepresentationDifferential hW σ hσ (rootCompactGenerator η hη₀) (F v) := by
+  let := hV
+  let := hW
+  let e := (Module.finBasis ℂ V).equivFun
+  let f := (Module.finBasis ℂ W).equivFun
+  let A := (((f.toLinearMap.comp F).comp e.symm.toLinearMap).restrictScalars ℝ).toContinuousLinearMap
+  have hd := A.hasFDerivAt.comp_hasDerivAt 0 (orbit_hasDerivAt_zero hV ρ hρ e γ hγ hγ₀ v)
+  have he := orbit_hasDerivAt_zero hW σ hσ f η hη hη₀ (F v)
+  have hc : (A : _ → _) ∘ (fun t ↦ e (ρ (γ t) v)) = fun t ↦ f (σ (η t) (F v)) := by
+    funext t
+    simpa [A] using congrArg f (h t v)
+  rw [hc] at hd
+  simp only [imaginaryFiniteRepresentationDifferential_apply, map_smul]
+  apply congrArg (fun w : W ↦ Complex.I • w)
+  apply f.injective
+  simpa [A] using hd.unique he
+
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem orbit_hasDerivAt
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [Module.Finite ℂ F]
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (e : V ≃ₗ[ℂ] F) (γ : ℝ → K)
+    (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hmul : ∀ s t, γ (s + t) = γ s * γ t) (v : V) (t : ℝ) :
+    HasDerivAt (fun s ↦ e (ρ (γ s) v))
+      (e (ρ (γ t) (finiteOrbitDerivative hV ρ v (rootCompactGenerator (I := I) γ h0)))) t := by
+  let : FiniteDimensional ℝ F := FiniteDimensional.trans ℝ ℂ F
+  let L : F →L[ℝ] F :=
+    (((e.toLinearMap.comp (ρ (γ t))).comp e.symm.toLinearMap).restrictScalars ℝ).toContinuousLinearMap
+  have hL : (fun s ↦ L (e (ρ (γ s) v))) = fun s ↦ e (ρ (γ (t + s)) v) := by
+    funext s
+    simp [L, hmul, map_mul, Module.End.mul_apply]
+  have h := L.hasFDerivAt.comp_hasDerivAt 0 (orbit_hasDerivAt_zero hV ρ hρ e γ hs h0 v)
+  change HasDerivAt (fun s ↦ L (e (ρ (γ s) v)))
+    (L (e (finiteOrbitDerivative hV ρ v (rootCompactGenerator (I := I) γ h0)))) 0 at h
+  rw [hL] at h
+  have h' : HasDerivAt (fun s ↦ e (ρ (γ (t + s)) v))
+      (L (e (finiteOrbitDerivative hV ρ v (rootCompactGenerator (I := I) γ h0)))) (t - t) := by
+    simpa using h
+  simpa [L] using h'.comp_sub_const t t
+
+/-- If a smooth curve through the identity acts trivially, its actual
+representation differential is zero. -/
+theorem finiteRepresentationDifferential_eq_zero_of_trivial_curve
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hγ : ∀ t, ρ (γ t) = 1) :
+    finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0) = 0 := by
+  let := hV
+  let e := (Module.finBasis ℂ V).equivFun
+  ext v
+  have hd := orbit_hasDerivAt_zero hV ρ hρ e γ hs h0 v
+  have hc : (fun t ↦ e (ρ (γ t) v)) = fun _ ↦ e v := by
+    funext t
+    rw [hγ, Module.End.one_apply]
+  rw [hc] at hd
+  apply e.injective
+  simpa using hd.unique (hasDerivAt_const (x := (0 : ℝ)) (e v))
+
+set_option backward.isDefEq.respectTransparency false in
+/-- An intertwining identity along two curves through the identity
+differentiates to an intertwining identity of their orbit differentials.
+
+Blueprint: unitary_shimura.pseudospherical_quarter_transport
+-/
+theorem finiteRepresentationDifferential_mul_of_curve_intertwines
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ η : ℝ → K) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hη : ContMDiff 𝓘(ℝ, ℝ) I ∞ η)
+    (hγ₀ : γ 0 = 1) (hη₀ : η 0 = 1) (A : Module.End ℂ V)
+    (h : ∀ t, ρ (η t) * A = A * ρ (γ t)) :
+    finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) η hη₀) * A =
+      A * finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ hγ₀) := by
+  let := hV
+  let F := Fin (Module.finrank ℂ V) → ℂ
+  let e : V ≃ₗ[ℂ] F := (Module.finBasis ℂ V).equivFun
+  let L : F →L[ℝ] F :=
+    (((e.toLinearMap.comp A).comp e.symm.toLinearMap).restrictScalars ℝ).toContinuousLinearMap
+  ext v
+  have hg := L.hasFDerivAt.comp_hasDerivAt 0 (orbit_hasDerivAt_zero hV ρ hρ e γ hγ hγ₀ v)
+  have he := orbit_hasDerivAt_zero hV ρ hρ e η hη hη₀ (A v)
+  change HasDerivAt (fun t ↦ L (e (ρ (γ t) v)))
+    (L (e (finiteOrbitDerivative hV ρ v (rootCompactGenerator (I := I) γ hγ₀)))) 0 at hg
+  have hf : (fun t ↦ L (e (ρ (γ t) v))) = fun t ↦ e (ρ (η t) (A v)) := by
+    funext t
+    have ht := DFunLike.congr_fun (h t) v
+    change ρ (η t) (A v) = A (ρ (γ t) v) at ht
+    simpa [L] using (congrArg e ht).symm
+  rw [hf] at hg
+  apply e.injective
+  simpa [L, Module.End.mul_apply] using he.unique hg
+
 private theorem constant_of_linear_ode
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F]
@@ -91,25 +207,30 @@ private theorem orbit_eigenvector_evolution
   let F := Fin (Module.finrank ℂ V) → ℂ
   let e : V ≃ₗ[ℂ] F := (Module.finBasis ℂ V).equivFun
   let f : ℝ → F := fun s ↦ e (ρ (γ s) v)
-  have hzero : HasDerivAt f (b • e v) 0 := by
-    simpa only [hv, map_smul] using orbit_hasDerivAt_zero hV ρ hρ e γ hs h0 v
   have hd : ∀ s, HasDerivAt f (b • f s) s := by
     intro s
-    let L : F →L[ℝ] F :=
-      (((e.toLinearMap.comp (ρ (γ s))).comp e.symm.toLinearMap).restrictScalars ℝ).toContinuousLinearMap
-    have hL : (fun x ↦ L (f x)) = fun x ↦ f (s + x) := by
-      funext x
-      simp [L, f, hmul, map_mul, Module.End.mul_apply]
-    have hval : L (b • e v) = b • f s := by
-      simp [L, f]
-    have ht := L.hasFDerivAt.comp_hasDerivAt 0 hzero
-    change HasDerivAt (fun x ↦ L (f x)) (L (b • e v)) 0 at ht
-    rw [hL, hval] at ht
-    have ht' : HasDerivAt (fun x ↦ f (s + x)) (b • f s) (s - s) := by
-      simpa using ht
-    simpa using ht'.comp_sub_const s s
+    simpa only [f, hv, map_smul] using orbit_hasDerivAt hV ρ hρ e γ hs h0 hmul v s
   apply e.injective
   simpa [f, h0] using constant_of_linear_ode f b hd t
+
+
+/-- A vector of infinitesimal eigenvalue `b` evolves under the one-parameter
+subgroup by the scalar exponential `exp (b * t)`. -/
+theorem oneParameter_apply_of_eigenvector
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hmul : ∀ s t, γ (s + t) = γ s * γ t) (v : V) (b : ℂ)
+    (hv : finiteOrbitDerivative hV ρ v (rootCompactGenerator (I := I) γ h0) = b • v)
+    (t : ℝ) :
+    ρ (γ t) v = Complex.exp (b * (t : ℂ)) • v := by
+  have he := orbit_eigenvector_evolution hV ρ hρ γ hs h0 hmul v b hv t
+  calc
+    _ = Complex.exp (b * (t : ℂ)) •
+        (Complex.exp (-b * (t : ℂ)) • ρ (γ t) v) := by
+      rw [smul_smul, ← Complex.exp_add]
+      simp
+    _ = _ := congrArg (fun w : V ↦ Complex.exp (b * (t : ℂ)) • w) he
 
 /-- A positive actual period forces every eigenvalue of the actual imaginary differential to be an integral multiple of 2 pi divided by the period.
 
@@ -186,5 +307,89 @@ theorem four_pi_period_imaginary_eigenvalue
   push_cast
   field_simp
   ring
+
+
+
+private theorem eigenvector_of_generalized_eigenvector_step
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hmul : ∀ s t, γ (s + t) = γ s * γ t)
+    (T : ℝ) (hT : T ≠ 0) (hperiod : γ T = 1)
+    (v w : V) (b : ℂ)
+    (hv : finiteOrbitDerivative hV ρ v (rootCompactGenerator (I := I) γ h0) = b • v)
+    (hw : finiteOrbitDerivative hV ρ w (rootCompactGenerator (I := I) γ h0) = b • w + v) :
+    v = 0 := by
+  by_contra hv0
+  let := hV
+  let F := Fin (Module.finrank ℂ V) → ℂ
+  let e : V ≃ₗ[ℂ] F := (Module.finBasis ℂ V).equivFun
+  let f : ℝ → F := fun t ↦ Complex.exp (-b * (t : ℂ)) • e (ρ (γ t) w)
+  have hd (t : ℝ) : HasDerivAt f (e v) t := by
+    have hγ := orbit_hasDerivAt hV ρ hρ e γ hs h0 hmul w t
+    rw [hw, map_add, map_smul, map_add, map_smul] at hγ
+    have hexp : HasDerivAt (fun x : ℝ ↦ Complex.exp (-b * (x : ℂ)))
+        (Complex.exp (-b * (t : ℂ)) * (-b)) t := by
+      simpa using (((Complex.ofRealCLM.hasDerivAt (x := t)).const_mul (-b)).cexp)
+    have h := hexp.fun_smul hγ
+    have he := congrArg e (orbit_eigenvector_evolution hV ρ hρ γ hs h0 hmul v b hv t)
+    rw [map_smul] at he
+    change HasDerivAt f _ t at h
+    convert h using 1
+    rw [smul_add, smul_smul, he, mul_neg, neg_smul]
+    abel
+  let g : ℝ → F := f - (fun t : ℝ ↦ t • e v)
+  have hg (t : ℝ) : HasDerivAt g 0 t := by
+    simpa only [g, one_smul, sub_self] using (hd t).sub ((hasDerivAt_id' t).smul_const (e v))
+  have heq := is_const_of_deriv_eq_zero (fun t ↦ (hg t).differentiableAt)
+    (fun t ↦ (hg t).deriv) T 0
+  have he := orbit_eigenvector_evolution hV ρ hρ γ hs h0 hmul v b hv T
+  rw [hperiod, map_one, Module.End.one_apply] at he
+  have hExp : Complex.exp (-b * (T : ℂ)) = 1 :=
+    smul_left_injective ℂ hv0 (by simpa using he)
+  simp only [g, Pi.sub_apply, f, h0, hperiod, map_one, Module.End.one_apply, hExp,
+    one_smul, Complex.ofReal_zero, mul_zero, Complex.exp_zero, zero_smul, sub_zero] at heq
+  have hzero : T • e v = 0 := sub_eq_self.mp heq
+  have h := (smul_eq_zero.mp hzero).resolve_left hT
+  exact hv0 (e.injective (by simpa using h))
+
+/-- The infinitesimal generator of a smooth periodic action on a finite-dimensional
+complex vector space is spanned by its eigenspaces.
+
+Blueprint: unitary_shimura.pseudospherical_rotation_differential
+-/
+theorem iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hmul : ∀ s t, γ (s + t) = γ s * γ t)
+    (T : ℝ) (hT : T ≠ 0) (hperiod : γ T = 1) :
+    ⨆ b : ℂ, (finiteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (I := I) γ h0)).eigenspace b = ⊤ := by
+  let := hV
+  let D := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0)
+  change ⨆ b : ℂ, D.eigenspace b = ⊤
+  have hgeneralized (b : ℂ) (n : ℕ) : D.genEigenspace b n ≤ D.eigenspace b := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      intro w hw
+      let L : Module.End ℂ V := D - b • 1
+      have hw' : ((L ^ (n + 1)) : Module.End ℂ V) w = 0 := by
+        simpa only [Module.End.mem_genEigenspace_nat, LinearMap.mem_ker] using hw
+      have hlw : L w ∈ D.genEigenspace b n := by
+        rw [Module.End.mem_genEigenspace_nat, LinearMap.mem_ker]
+        simpa only [pow_succ, Module.End.mul_apply] using hw'
+      have hDlw := Module.End.mem_eigenspace_iff.mp (ih hlw)
+      have hDw : D w = b • w + L w := by
+        change D w = b • w + (D w - b • w)
+        abel
+      have hz := eigenvector_of_generalized_eigenvector_step hV ρ hρ γ hs h0 hmul
+        T hT hperiod (L w) w b hDlw hDw
+      exact Module.End.mem_eigenspace_iff.mpr (by simpa only [hz, add_zero] using hDw)
+  rw [← top_le_iff, ← D.iSup_maxGenEigenspace_eq_top]
+  refine iSup_le fun b ↦ ?_
+  rw [← D.iSup_genEigenspace_eq b]
+  exact iSup_le fun n ↦ (hgeneralized b n).trans (le_iSup D.eigenspace b)
 
 end Langlands.RealCoveringGroups

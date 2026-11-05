@@ -6,10 +6,10 @@ Prove the petite multiplicity-space formula and transfer of positive semidefinit
 
 Mathematical entries:
 
-- [`unitary_shimura.hermitian_quotient`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/hermitian_quotient.md)
-- [`unitary_shimura.distinguished_unitarity_criterion`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/distinguished_unitarity_criterion.md)
-- [`unitary_shimura.petite_intertwining_formula`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/petite_intertwining_formula.md)
-- [`unitary_shimura.petite_positivity_transfer`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/petite_positivity_transfer.md)
+- [`unitary_shimura.hermitian_quotient`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/02_invariant_forms/hermitian_quotient.md)
+- [`unitary_shimura.distinguished_unitarity_criterion`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/02_invariant_forms/distinguished_unitarity_criterion.md)
+- [`unitary_shimura.petite_intertwining_formula`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/petite_intertwining_formula.md)
+- [`unitary_shimura.petite_positivity_transfer`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/petite_positivity_transfer.md)
 
 Prerequisite divisions: II, III, IV.
 

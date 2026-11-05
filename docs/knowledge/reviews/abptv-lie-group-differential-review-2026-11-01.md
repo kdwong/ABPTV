@@ -8,7 +8,7 @@ created_at: "2026-11-01"
 inputs:
   - lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LieGroupDifferential.lean
   - docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/lie_group_differential.md
-  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/cartan_involutions.md
+  - docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/01_lie_groups/cartan_involutions.md
 semantic_audit:
   formal_core: pass
   non_descriptive: pass

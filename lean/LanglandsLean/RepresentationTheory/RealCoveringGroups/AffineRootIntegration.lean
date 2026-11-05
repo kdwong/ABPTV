@@ -1,6 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
 
 /-!
 # Constructed normalized root maps on the original algebraic real points
@@ -75,6 +76,11 @@ local instance affineAmbientDerivedCartan :
     (a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl).IsCartanSubalgebra :=
   isCartanSubalgebra_comap_derivedSeries a
 
+local instance affineAmbientDerivedTriangularizable :
+    IsTriangularizable ℝ (a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl)
+      (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) :=
+  Langlands.RootData.isTriangularizable_comap_ideal a _
+
 /-- Construct the normalized Lie homomorphism and its unique smooth integration on the
 original real SL2 for a root of the original ambient Cartan. The derived Cartan and
 its nonzero root are constructed by intersection and restriction.
@@ -104,6 +110,44 @@ theorem exists_ambient_cartan_root_rankOneHom_of_algebraicGroup
   obtain ⟨β, hβ, φ, hφ, hH, hE, hτ⟩ :=
     exists_ambient_cartan_root_sl2Hom a (mulAutDifferential θ hθ hθi) hCartan ha α
   exact ⟨β, hβ, φ, hφ, hH, hE, hτ, existsUnique_rankOneHom_of_algebraicGroup 𝔾 φ⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The normalized quarter rotation on the original algebraic real points
+induces the reflection of the ambient Cartan in its given Lie root. -/
+theorem exists_ambient_cartan_root_reflection_of_algebraicGroup
+    (θ : MulAut (points ℝ 𝔾 ℝ))
+    (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
+    (hCartan : IsCartanInvolution (derivedLieEquiv (mulAutDifferential θ hθ hθi)))
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra I (points ℝ 𝔾 ℝ)) =
+      -(h : GroupLieAlgebra I (points ℝ 𝔾 ℝ))) (α : a.root) :
+    ∃ β : (a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl).root,
+      (∀ h : a.comap (derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1).incl,
+        β.1 h = α.1 ⟨h.1.1, h.2⟩) ∧
+      ∃ n : points ℝ 𝔾 ℝ, ∀ x : a,
+        LieGroups.lieAdjoint (I := I) n x = (x : GroupLieAlgebra I (points ℝ 𝔾 ℝ)) -
+          α.1 x • ((IsKilling.coroot β.1 : derivedSeries ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) 1) :
+            GroupLieAlgebra I (points ℝ 𝔾 ℝ)) := by
+  obtain ⟨β, hβ, φ, _, hH, hE, hτ, Φ, ⟨hΦ, hd⟩, _⟩ :=
+    exists_ambient_cartan_root_rankOneHom_of_algebraicGroup 𝔾 a θ hθ hθi hCartan ha α
+  obtain ⟨m, ρ, hρi, hρc⟩ := exists_faithful_continuous_matrixRepresentation 𝔾
+  let R := complexRepresentationOfRealMatrices ρ
+  have hR : ContMDiff I 𝓘(ℝ, (Fin m → ℂ) →L[ℂ] (Fin m → ℂ)) ∞ R :=
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom R (continuous_complexRepresentationOfRealMatrices ρ hρc)
+  let Hβ := IsKilling.coroot β.1
+  have hHa : φ sl2H ∈ a := by
+    rw [hH]
+    exact Hβ.property
+  have hαH : (α.1 : a →ₗ[ℝ] ℝ) ⟨φ sl2H, hHa⟩ = 2 := by
+    have he : (⟨φ sl2H, hHa⟩ : a) = ⟨Hβ.1.1, Hβ.2⟩ := Subtype.ext hH
+    rw [he, Weight.toLinear_apply, ← hβ Hβ]
+    exact IsKilling.root_apply_coroot ((a.comap _).isNonZero_coe_root β)
+  refine ⟨β, hβ, Φ (sl2Rotation (Real.pi / 2)), fun x ↦ ?_⟩
+  rw [← hH]
+  exact rankOne_quarter_lieAdjoint_cartan_of_faithful R hR
+    (injective_complexRepresentationOfRealMatrices ρ hρi) a (α.1 : a →ₗ[ℝ] ℝ)
+    (mulAutDifferential θ hθ hθi) ha φ hHa hαH
+    (fun y ↦ (mem_weightSpace (M := GroupLieAlgebra I (points ℝ 𝔾 ℝ)) _ _).mp hE y)
+    hτ Φ hΦ hd x
 
 end AmbientCartan
 

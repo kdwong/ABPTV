@@ -1,5 +1,6 @@
 import RealCoveringGroup.Groups.DoubleCover
 import Mathlib.Topology.Covering.Basic
+import Mathlib.Topology.Algebra.Group.Pointwise
 
 /-!
 # Central double covers over subgroups
@@ -77,5 +78,61 @@ theorem preimage_proj_comp_ker_finite :
     fun x ↦ ⟨(x.val : E), x.property⟩
   exact Finite.of_injective f (fun x y h ↦
     Subtype.ext (Subtype.ext (congrArg (fun z : C.proj.ker ↦ (z : E)) h)))
+
+section Compact
+
+open Topology
+
+private theorem proj_eq_iff_eq_or_eq_mul (x y : E) :
+    C.proj x = C.proj y ↔ x = y ∨ x = C.z * y := by
+  constructor
+  · intro h
+    have hxy : C.proj (x / y) = 1 := by rw [map_div, h, div_self']
+    rcases (C.kernel_iff _).mp hxy with h' | h'
+    · exact Or.inl (by simpa only [div_mul_cancel, one_mul] using congrArg (· * y) h')
+    · exact Or.inr (by simpa only [div_mul_cancel] using congrArg (· * y) h')
+  · rintro (rfl | rfl) <;> simp [C.proj_z]
+
+variable [TopologicalSpace G] [TopologicalSpace E] [IsTopologicalGroup E]
+
+/-- The original projection of a topological central double cover is proper.
+
+Blueprint: unitary_shimura.covering_subgroups
+-/
+theorem proj_isProperMap (hp : IsCoveringMap (C.proj : E → G)) :
+    IsProperMap (C.proj : E → G) := by
+  refine isProperMap_iff_isClosedMap_and_compact_fibers.mpr ⟨hp.continuous, ?_, ?_⟩
+  · intro s hs
+    have heq : C.proj ⁻¹' (C.proj '' s) = s ∪ (fun y ↦ C.z * y) '' s := by
+      ext x
+      constructor
+      · rintro ⟨y, hy, hxy⟩
+        rcases (proj_eq_iff_eq_or_eq_mul C x y).mp hxy.symm with h | h
+        · exact Or.inl (by simpa only [h] using hy)
+        · exact Or.inr ⟨y, hy, h.symm⟩
+      · rintro (hx | ⟨y, hy, rfl⟩)
+        · exact ⟨x, hx, rfl⟩
+        · exact ⟨y, hy, ((proj_eq_iff_eq_or_eq_mul C _ _).mpr (Or.inr rfl)).symm⟩
+    apply ((hp.isQuotientMap C.surjective).isClosed_preimage).mp
+    rw [heq]
+    exact hs.union ((Homeomorph.mulLeft C.z).isClosedMap _ hs)
+  · intro y
+    obtain ⟨x, hx⟩ := C.surjective y
+    apply Set.Finite.isCompact
+    refine ((Set.finite_singleton (C.z * x)).insert x).subset ?_
+    intro u hu
+    have hux : C.proj u = C.proj x := (Set.mem_singleton_iff.mp hu).trans hx.symm
+    exact (proj_eq_iff_eq_or_eq_mul C u x).mp hux
+
+/-- The original inverse image of a compact subgroup under a central double cover is compact.
+
+Blueprint: unitary_shimura.covering_subgroups
+-/
+theorem preimage_compactSpace (hp : IsCoveringMap (C.proj : E → G)) [CompactSpace H] :
+    CompactSpace (C.preimage H) :=
+  isCompact_iff_compactSpace.mp ((proj_isProperMap C hp).isCompact_preimage
+    (isCompact_iff_compactSpace.mpr ‹CompactSpace H›))
+
+end Compact
 
 end Langlands.RealCoveringGroups

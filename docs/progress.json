@@ -1,0 +1,60 @@
+{
+  "title": "ABPTV progress",
+  "summary": "The metaplectic-root criterion, commutator formula, centrality, Weyl invariance, and character action are proved under their stated hypotheses. The principal unitarity theorems remain outstanding.",
+  "events": [
+    {
+      "date": "2026-11-05",
+      "title": "Metaplectic roots and Weyl invariance proved",
+      "description": "The original assertions of ABPTV Lemmas 4.5, 4.8, and 4.11 have formal proofs. The character action is free and transitive between any two classes; existence of a class is not asserted."
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Shorter proofs and clearer paper sections",
+      "description": "Independent lemmas and propositions are displayed separately. Each proof can be opened individually. Short Lean proof statuses are retained."
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Offline progress record added",
+      "description": "This page records the current mathematical statuses and dated progress. Reading, searching, and filtering require neither an internet connection nor a local server."
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Publication checkpoint saved",
+      "description": "The current mathematical sources were saved at 23:33 HKT for verification and GitHub publication. Subsequent proof work continues separately."
+    }
+  ],
+  "checks": [
+    {
+      "id": "original-axioms",
+      "label": "Original four assertions",
+      "status": "passed",
+      "description": "The four original assertions have checked formal proofs using only standard axioms."
+    },
+    {
+      "id": "full-build",
+      "label": "Complete Lean project",
+      "status": "passed",
+      "description": "The complete Lean build of the saved 23:33 HKT checkpoint passed: 9,309 tasks."
+    },
+    {
+      "id": "blueprint",
+      "label": "Blueprint and status badges",
+      "status": "passed",
+      "description": "All 426 published statuses agree. The saved checkpoint has no conflicting references; short proof statuses remain visible."
+    },
+    {
+      "id": "offline",
+      "label": "Offline progress page",
+      "status": "passed",
+      "description": "Reading, search, and filters were checked with networking disabled, on desktop and mobile layouts."
+    },
+    {
+      "id": "github",
+      "label": "GitHub update",
+      "status": "pending",
+      "description": "The changes are saved locally. The branch has not yet been pushed."
+    }
+  ],
+  "source_checkpoint": "b1784e9191877bc8ae742ccc31a5b458c48dc68d",
+  "verified_at": "2026-11-06T00:54:12+08:00"
+}
