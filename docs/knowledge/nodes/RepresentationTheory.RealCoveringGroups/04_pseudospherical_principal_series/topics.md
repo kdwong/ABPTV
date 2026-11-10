@@ -3,14 +3,14 @@
 [Complete section catalogue](../topics.md)
 
 The root-rotation constructions and their comparisons are proved under their
-stated hypotheses. The remaining original assertions concern compact types
-and their applications. The links below lead to their full statements and
+stated hypotheses. The highest-weight characterization in Lemma 4.18 is also proved,
+including constituent independence and half-integrality. The links below lead to their full statements and
 current proof status.
 
-## Remaining original assertions
+## Compact types and principal series
 
 - [Metaplectic roots, centrality, and Weyl invariance](02_compact_types/pseudospherical_weyl_invariance.md).
-- [Highest-weight characterization of level](../../../staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/highest_weight_level.md).
+- [Highest-weight characterization of level](02_compact_types/highest_weight_level.md) — Lemma 4.18 is proved.
 - [Pseudospherical types and principal series for possibly disconnected linear groups](../../../staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/linear_pseudospherical_types.md).
 
 The [compact-type catalogue](02_compact_types/topics.md) records the proved

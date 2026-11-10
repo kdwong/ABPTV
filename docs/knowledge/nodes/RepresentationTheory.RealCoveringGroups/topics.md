@@ -2,7 +2,9 @@
 
 The order below follows ABPTV. General prerequisites are listed separately. Each statement retains its original hypotheses and proof status; a proved conditional assertion is not an unconditional proof of its later application.
 
-As of 2026-11-05, this topic contains **111 proved results**, **20 formalized definitions**, **25 proposed entries**, and **one admitted proof overview**. The two principal unitarity theorems remain outstanding.
+As of 2026-11-11, this topic records **153 proved results**, **24 formalized definitions**, **64 proposed entries**, and **one admitted proof overview**. The two principal unitarity theorems remain outstanding.
+
+Lemma 4.18, the highest-weight characterization of compact-type level, is proved with constituent independence and half-integrality. Lemma 4.20 remains staged.
 
 Root-rotation Theorems I and II are proved under
 their unchanged hypotheses. Theorem II remains independent of I for supplied
@@ -11,11 +13,11 @@ individual statuses and section totals from the current mathematical entries.
 
 | Part | Proved results | Formalized definitions | Proposed entries |
 |---|---:|---:|---:|
-| [General prerequisites](00_prerequisites/topics.md) | 8 | 5 | 0 |
+| [General prerequisites](00_prerequisites/topics.md) | 26 | 8 | 40 |
 | [Section 1. Groups, coverings, and principal statements](01_introduction/topics.md) | 2 | 3 | 3 |
 | [Section 2. Representations of covers of abelian groups](02_central_characters/topics.md) | 6 | 2 | 0 |
 | [Section 3. The center of the covering Cartan](03_root_lattices/topics.md) | 1 | 0 | 0 |
-| [Section 4. Pseudospherical principal series](04_pseudospherical_principal_series/topics.md) | 27 | 5 | 2 |
+| [Section 4. Pseudospherical principal series](04_pseudospherical_principal_series/topics.md) | 51 | 6 | 1 |
 | [Section 5. Pseudospherical representations of nonlinear groups](05_pseudospherical_representations/topics.md) | 56 | 1 | 3 |
 | [Section 6. The associated linear group](06_associated_linear_group/topics.md) | 1 | 1 | 0 |
 | [Section 7. A conjectural Shimura correspondence](07_conjectural_correspondence/topics.md) | 3 | 1 | 1 |

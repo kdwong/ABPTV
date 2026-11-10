@@ -267,6 +267,30 @@ theorem surjective_componentQuotient_of_meets_components
   change x⁻¹ * (m : G) ∈ connectedComponent (1 : G)
   simpa only [inv_mul_cancel] using h
 
+/-- If a subgroup of the inducing subgroup meets every connected component,
+every group element is a product of an inducing-subgroup element and an
+element of the identity component.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_mul_identityComponent_of_meets_components
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (B M : Subgroup G) (hMB : M ≤ B)
+    (hM : ∀ x : G, ∃ m : M, (m : G) ∈ connectedComponent x) :
+    ∀ g : G, ∃ b : B, ∃ s : Subgroup.connectedComponentOfOne G, (b : G) * (s : G) = g := by
+  let G₀ := Subgroup.connectedComponentOfOne G
+  let : G₀.Normal := connectedComponentOfOne_normal G
+  let q := QuotientGroup.mk' G₀
+  have hq := surjective_componentQuotient_of_meets_components M hM
+  intro g
+  obtain ⟨m, hm⟩ := hq (q g)
+  have hm' : q (m : G) = q g := hm
+  have hs : (m : G)⁻¹ * g ∈ G₀ := by
+    apply (QuotientGroup.eq_one_iff _).mp
+    change q ((m : G)⁻¹ * g) = 1
+    rw [map_mul, map_inv, hm', inv_mul_cancel]
+  exact ⟨⟨m, hMB m.property⟩, ⟨(m : G)⁻¹ * g, hs⟩, mul_inv_cancel_left (m : G) g⟩
+
 /-- If a subgroup meets every component of a locally path-connected group,
 its inverse image under a covering homomorphism meets every component of
 the covering group. In particular every element of the cover is a product

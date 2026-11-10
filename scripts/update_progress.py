@@ -119,10 +119,7 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
     events = ''.join(f'<li><time datetime="{escape(event["date"], quote=True)}">'
                      f'{escape(event["date"])}</time><div><h3>{escape(event["title"])}</h3>'
                      f'<p>{escape(event["description"])}</p></div></li>'
-                     for event in record.get("events", []))
-    checks = ''.join(f'<li><div><strong>{escape(check["label"])}</strong>'
-                     f'<p>{escape(check["description"])}</p></div>{badge(check["status"])}</li>'
-                     for check in record.get("checks", []))
+                     for event in record.get("events", [])[:3])
     title = escape(record.get("title", "ABPTV progress"))
     return f'''<!doctype html>
 <html lang="en">
@@ -144,9 +141,8 @@ h1 {{font-weight:normal; font-size:clamp(2.5rem,6vw,4rem); line-height:1.1; marg
 h2 {{font-weight:normal; font-size:1.65rem; margin-bottom:16px}}
 h3 {{font-size:1.03rem; line-height:1.5; margin-bottom:7px}}
 header {{border-bottom:2px solid var(--ink); padding-bottom:28px; margin-bottom:28px}}
-.eyebrow,.muted,time,footer,.status-label,.controls,label,.badge,.counts,.summary-table {{font-family:Arial,Helvetica,sans-serif}}
+.eyebrow,.muted,time,.status-label,.controls,label,.badge,.counts,.summary-table {{font-family:Arial,Helvetica,sans-serif}}
 .eyebrow {{color:var(--muted); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px}}
-.intro {{max-width:850px; font-size:1.08rem; margin-bottom:12px}}
 .muted {{color:var(--muted); font-size:.84rem}}
 nav {{font-family:Arial,Helvetica,sans-serif; display:flex; flex-wrap:wrap; gap:18px; font-size:.88rem; margin-top:18px}}
 .counts {{display:flex; flex-wrap:wrap; gap:36px; padding:4px 0 27px; border-bottom:1px solid var(--line)}}
@@ -162,14 +158,11 @@ nav {{font-family:Arial,Helvetica,sans-serif; display:flex; flex-wrap:wrap; gap:
 .featured h3 a {{text-decoration:none}}
 .status-label {{font-size:.75rem; color:var(--muted); margin:15px 0 0}}
 .status-label .badge {{margin-left:5px}}
-.columns {{display:grid; grid-template-columns:1.3fr 1fr; gap:36px; margin:28px 0 36px}}
-.timeline,.checks {{padding:0; margin:0; list-style:none}}
+.recent {{margin:28px 0 36px}}
+.timeline {{padding:0; margin:0; list-style:none}}
 .timeline li {{display:grid; grid-template-columns:84px 1fr; gap:15px; padding:13px 0; border-top:1px solid var(--line)}}
 .timeline time {{font-size:.75rem; color:var(--muted); padding-top:3px}}
-.timeline p,.checks p {{font-size:.9rem; line-height:1.55; margin:0}}
-.checks li {{display:flex; justify-content:space-between; gap:15px; align-items:flex-start; padding:13px 0; border-top:1px solid var(--line)}}
-.checks strong {{font-size:.95rem}}
-.checks p {{color:var(--muted); margin-top:4px}}
+.timeline p {{font-size:.9rem; line-height:1.55; margin:0}}
 .table-wrap {{overflow-x:auto}}
 .summary-table {{width:100%; border-collapse:collapse; font-size:.82rem; margin-bottom:17px}}
 .summary-table th,.summary-table td {{padding:9px 12px; border-bottom:1px solid var(--line); text-align:right}}
@@ -189,25 +182,19 @@ input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid 
 .result a {{text-decoration:none}}
 .result a:hover {{text-decoration:underline}}
 [hidden] {{display:none!important}}
-footer {{border-top:2px solid var(--ink); margin-top:42px; padding-top:15px; color:var(--muted); font-size:.77rem}}
-@media(max-width:760px) {{main {{padding:28px 18px 45px}} .featured-grid,.columns {{grid-template-columns:1fr}} .counts {{gap:15px 25px}} .timeline li {{grid-template-columns:75px 1fr; gap:10px}} .controls>label {{width:100%}} .controls select {{width:100%}} .result {{font-size:.9rem; gap:12px}}}}
+@media(max-width:760px) {{.summary-table {{min-width:620px; table-layout:fixed}} .summary-table th:first-child {{width:240px}} main {{padding:28px 18px 45px}} .featured-grid {{grid-template-columns:1fr}} .counts {{gap:15px 25px}} .timeline li {{grid-template-columns:75px 1fr; gap:10px}} .controls>label {{width:100%}} .controls select {{width:100%}} .result {{font-size:.9rem; gap:12px}}}}
 @media print {{.controls,nav {{display:none}} body {{background:white}} main {{max-width:none; padding:0}} a {{color:inherit}} .featured,.result {{break-inside:avoid}}}}
 </style>
 </head>
 <body><main>
 <header>
-<p class="eyebrow">Mathematical formalization · Local record</p>
 <h1>{title}</h1>
-<p class="intro">{escape(record.get("summary", ""))}</p>
 <p class="muted">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · {len(entries)} mathematical entries · Available offline</p>
 <nav aria-label="Progress page"><a href="#recent">Recent progress</a><a href="#sections">Paper sections</a><a href="#results">All results</a></nav>
 </header>
 <div class="counts" aria-label="Recorded mathematical statuses">{count_cards}</div>
 <div class="featured-grid">{''.join(cards)}</div>
-<div class="columns">
-<section id="recent"><h2>Recent progress</h2><ol class="timeline">{events}</ol></section>
-<section id="verification"><h2>Verification and publication</h2><ul class="checks">{checks}</ul></section>
-</div>
+<section class="recent" id="recent"><h2>Recent progress</h2><ol class="timeline">{events}</ol></section>
 <section id="sections"><h2>Paper sections</h2>
 <div class="table-wrap"><table class="summary-table"><thead><tr><th scope="col">Section</th>{table_head}</tr></thead><tbody>{''.join(table_rows)}</tbody></table></div>
 <p class="legend">Lean proof status is retained exactly as recorded in each mathematical entry. <strong>proved</strong>: the stated assertion is proved, with all its hypotheses. <strong>formalized</strong>: a definition is formalized; existence is a separate assertion. <strong>staged</strong>: the assertion remains proposed. <strong>admitted</strong>: the entry is included in the blueprint; this label alone does not assert a Lean proof. Empty section counts do not assert completion.</p>
@@ -223,7 +210,6 @@ footer {{border-top:2px solid var(--ink); margin-top:42px; padding-top:15px; col
 {''.join(section_results)}
 <p id="empty" class="muted" hidden>No matching entries.</p>
 </section>
-<footer>This file contains its styles, search controls, and complete status list. It can be opened directly from disk. The dated record describes the saved sources at the time above; later changes appear after the page is regenerated.</footer>
 </main>
 <script>
 (() => {{

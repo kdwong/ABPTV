@@ -14,12 +14,14 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedTypeSubquotient
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientEquivalence
   declarations:
   - Langlands.RealCoveringGroups.algebraActionRepresentation
   - Langlands.RealCoveringGroups.algebraActionIntertwiner
   - Langlands.RealCoveringGroups.exists_distinguished_type_subquotient
   - Langlands.RealCoveringGroups.HasDistinguishedTypeSubquotient
   - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_of_finrank_eq_one
+  - Langlands.RealCoveringGroups.nonempty_linearEquiv_of_distinguished_type_subquotient
 verification:
   alignment: pending
 ---
@@ -74,3 +76,19 @@ multiple of \(f\). Hence \(P\subseteq S\), and the composite
 \(P\hookrightarrow S\to S/T\) is nonzero. By simplicity it is
 surjective, and its kernel is maximal proper in \(P\). The
 kernel is therefore \(N\). \(\square\)
+
+**Proposition.** Suppose that \(V\) has a distinguished simple
+\(A\)-subquotient \(D\) for \(U\). Let \(S\) and \(Q\) be
+\(A\)-modules, let \(j:S\to V\) be an injective \(A\)-linear
+map, and let \(q:S\to Q\) be a surjective \(A\)-linear map.
+If \(Q\) is simple and \(\operatorname{Hom}_K(U,Q)\ne0\), then
+\(Q\simeq D\) as \(A\)-modules.
+
+**Proof.** The map \(j\) identifies \(S\) with the submodule
+\(j(S)\) of \(V\). Under this identification, \(q\) induces a
+surjective \(A\)-linear map \(r:j(S)\to Q\). The first
+isomorphism theorem gives \(j(S)/\ker r\simeq Q\). This
+isomorphism is \(K\)-equivariant because the \(K\)-action is
+restriction of the \(A\)-action. Hence \(j(S)/\ker r\) is a
+simple subquotient of \(V\) containing \(U\). Distinguished
+subquotient uniqueness identifies it with \(D\). \(\square\)

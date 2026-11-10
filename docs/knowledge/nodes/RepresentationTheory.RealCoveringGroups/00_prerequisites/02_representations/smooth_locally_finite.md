@@ -11,6 +11,7 @@ lean:
   repository: langlands
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothRepresentationRestriction
   declarations:
     - Langlands.RealCoveringGroups.IsSmoothFiniteRepresentation
     - Langlands.RealCoveringGroups.IsLocallyFinite
@@ -20,6 +21,8 @@ lean:
     - Langlands.RealCoveringGroups.finiteOrbitDerivative
     - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_iff_contMDiff
     - Langlands.RealCoveringGroups.finiteOrbitDerivative_map
+    - Langlands.RealCoveringGroups.IsSmoothFiniteRepresentation.comp
+    - Langlands.RealCoveringGroups.IsSmoothLocallyFinite.comp
 verification:
   definition: accepted
   proof: accepted
@@ -68,3 +71,15 @@ $\tau$ of $K$. The vector space of intertwiners is the ordinary space of
 complex-linear maps commuting with the specified actions.
 Smooth local finiteness is a separate requirement in the definition of a
 Harish-Chandra module.
+
+**Proposition.** Let \(K'\) be a real Lie group and let
+\(f:K'\to K\) be a smooth homomorphism. If \(\rho\) is smooth
+and finite-dimensional, then \(\rho\circ f\) is smooth. If
+\(\rho\) is smooth and locally finite, then \(\rho\circ f\)
+is smooth and locally finite.
+
+**Proof.** An orbit map for \(\rho\circ f\) is the composition
+of an orbit map for \(\rho\) with \(f\), so it is smooth. Every
+finite-dimensional \(K\)-invariant subspace is also
+\(K'\)-invariant. Apply the first assertion to each such subspace
+in the definition of smooth local finiteness. \(\square\)

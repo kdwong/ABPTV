@@ -11,6 +11,7 @@ uses:
 - unitary_shimura.self_centralizing_compact_root_span
 - unitary_shimura.pseudospherical_quarter_equivariance
 - unitary_shimura.lie_group_exponential
+- unitary_shimura.one_parameter_subgroups
 - unitary_shimura.pseudospherical_conditional_compact_extension
 - unitary_shimura.compact_rotation_generation
 source:
@@ -30,6 +31,8 @@ lean:
   - Langlands.RealCoveringGroups.unitsLieAlgebraEquiv_lieAdjoint
   - Langlands.RealCoveringGroups.lieAdjoint_lieGroupExp_smul_eq_iff
   - Langlands.RealCoveringGroups.lieAdjoint_lieGroupExp_smul_eq_of_cubic
+  - Langlands.RealCoveringGroups.lieAdjoint_lieGroupExp_smul_eq_iff_of_finite_ker
+  - Langlands.RealCoveringGroups.lieAdjoint_lieGroupExp_smul_eq_of_cubic_of_finite_ker
   - Langlands.RealCoveringGroups.normalizedRotation_project_eq_lieGroupExp
   - Langlands.RealCoveringGroups.lieAdjoint_normalizedRotation_eq_of_scaled_cubic
   - Langlands.RealCoveringGroups.lieAdjoint_normalizedRotation_eq_of_rootLength_max
@@ -131,3 +134,31 @@ rotations have period $4\pi$. The
 [[node:unitary_shimura.compact_rotation_generation|uniqueness theorem]]
 therefore applies to any two smooth extensions of the stated level.
 $\square$
+
+**Lemma.** Let \(G\) be a finite-dimensional real Lie group, let \(A\)
+be a real Banach algebra with identity, and let
+\(\rho:G\to A^\times\) be a smooth homomorphism with finite kernel.
+Identify the Lie algebra of \(A^\times\) with \(A\), and write
+\(d\rho:\mathfrak g\to A\) for the resulting differential. For all
+\(Z,X,U\in\mathfrak g\) and \(t\in\mathbb R\),
+\[
+\operatorname{Ad}(\exp(tZ))X=U
+\quad\Longleftrightarrow\quad
+e^{t,d\rho(Z)}d\rho(X)e^{-t,d\rho(Z)}=d\rho(U).
+\]
+If \((\operatorname{ad}Z)^3X=-[Z,X]\), then
+\[
+\operatorname{Ad}(\exp(tZ))X
+=X+\sin(t)[Z,X]+(1-\cos(t))[Z,[Z,X]].
+\]
+
+**Proof.** The differential \(d\rho\) is injective. Indeed, for any
+\(V\) in its kernel, naturality of the exponential places the connected
+one-parameter subgroup \(\exp(\mathbb RV)\) in the finite kernel of
+\(\rho\). This subgroup is trivial, so differentiating gives \(V=0\).
+Naturality of the adjoint action and exponential identifies
+\(d\rho(\operatorname{Ad}(\exp(tZ))X)\) with the displayed algebra
+conjugation, proving the equivalence. The cubic relation is preserved by
+\(d\rho\), so the earlier Banach-algebra identity gives the asserted
+sine and cosine formula. Injectivity of \(d\rho\) completes the proof.
+\(\square\)

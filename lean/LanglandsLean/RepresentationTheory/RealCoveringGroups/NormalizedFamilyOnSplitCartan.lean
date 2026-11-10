@@ -58,7 +58,7 @@ local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.
 local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
   rw [minSmoothness_of_isRCLikeNormedField]
   exact ENat.LEInfty.out⟩
-local instance : IsAlgClosure ℝ ℂ where
+local instance normalizedFamilySplitCartanIsAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 

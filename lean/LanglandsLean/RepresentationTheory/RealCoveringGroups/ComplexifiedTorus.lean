@@ -1,6 +1,7 @@
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
@@ -407,5 +408,53 @@ theorem mem_realTorus_of_diagonalExponential
     (fun p ↦ ?_) v
   obtain ⟨u, hu⟩ := hsq p
   exact ⟨u, by rw [squarePointOfComplexifiedTorus_comp_arrow, hu]⟩
+
+attribute [local instance] lieInclusion_kernelTopology
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Inclusion of original subgroup schemes is preserved by their actual
+complexification.
+
+Blueprint: unitary_shimura.borel_cartan_comparison
+-/
+theorem baseChangeSubgroup_complex_mono
+    (G : Grp (Over (Spec R))) (P Q : Subobject G) (h : P ≤ Q) :
+    baseChangeSubgroup bRC G P ≤ baseChangeSubgroup bRC G Q := by
+  let F := (Over.pullback bRC).mapGrp
+  let eP := baseChangeSubgroupIso bRC G P
+  let eQ := baseChangeSubgroupIso bRC G Q
+  apply Subobject.le_of_comm (eP.hom ≫ F.map (Subobject.ofLE P Q h) ≫ eQ.inv)
+  calc
+    _ = eP.hom ≫ F.map (Subobject.ofLE P Q h) ≫ F.map Q.arrow := by
+      rw [Category.assoc, Category.assoc, baseChangeSubgroupIso_inv_comp_arrow]
+    _ = eP.hom ≫ F.map P.arrow := by
+      rw [← F.map_comp, Subobject.ofLE_arrow]
+    _ = _ := by rw [← baseChangeSubgroupIso_inv_comp_arrow G P, Iso.hom_inv_id_assoc]
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
+/-- Inclusion of the actual complexifications implies inclusion of the
+original real subgroup schemes when the source is smooth geometrically
+connected and the target is closed.
+
+Blueprint: unitary_shimura.borel_cartan_comparison
+-/
+theorem subgroupScheme_le_of_complexification_le
+    (G : Grp (Over (Spec R))) [IsAffine G.X.left] (P Q : Subobject G)
+    (hQ : IsClosedSubgroupScheme G Q)
+    [IsAffine (P : Grp (Over (Spec R))).X.left]
+    [Smooth (P : Grp (Over (Spec R))).X.hom]
+    [GeometricallyConnected (P : Grp (Over (Spec R))).X.hom]
+    (h : baseChangeSubgroup bRC G P ≤ baseChangeSubgroup bRC G Q) : P ≤ Q := by
+  apply subgroupScheme_le_of_open_realPoints_subset P Q hQ isOpen_univ ⟨1, Set.mem_univ _⟩
+  intro x _
+  apply mem_realPoints_of_mem_complexified G Q hQ (x ≫ P.arrow.hom.hom)
+  apply (subgroupSchemePoints_mono _ h (specOver ℂ ℂ))
+  apply (mem_subgroupSchemePoints_iff _ _ _ _).mpr
+  refine ⟨pointOfComplexification (P : Grp (Over (Spec R))).X
+    (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫ x) ≫
+      (baseChangeSubgroupIso bRC G P).inv.hom.hom, ?_⟩
+  rw [Category.assoc, ← Grp.comp_hom_hom, baseChangeSubgroupIso_inv_comp_arrow]
+  exact pointOfComplexification_natural P.arrow.hom.hom _
 
 end Langlands.RealCoveringGroups

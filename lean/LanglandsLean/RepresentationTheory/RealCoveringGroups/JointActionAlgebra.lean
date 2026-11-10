@@ -96,6 +96,91 @@ def jointActionModuleLieHom (W : Type*) [AddCommGroup W] [Module ℂ W] [Module 
   ((Algebra.lsmul ℂ ℂ W : A →ₐ[ℂ] Module.End ℂ W) : A →ₗ⁅ℂ⁆ Module.End ℂ W).comp
     (jointActionLieHom ρ σ)
 
+/-- Submodules of a module over the joint action algebra are exactly the
+complex subspaces invariant under its group and Lie algebra generators.
+
+Blueprint: unitary_shimura.joint_action_algebra
+-/
+theorem exists_jointActionModuleSubmodule_iff
+    {W : Type*} [AddCommGroup W] [Module ℂ W] [Module A W] [IsScalarTower ℂ A W]
+    (S : Submodule ℂ W) :
+    (∃ P : Submodule A W, P.restrictScalars ℂ = S) ↔
+      (∀ k w, w ∈ S → algebraActionRepresentation κ W k w ∈ S) ∧
+      (∀ X w, w ∈ S → jointActionModuleLieHom ρ σ W X w ∈ S) := by
+  constructor
+  · rintro ⟨P, rfl⟩
+    exact ⟨fun k w hw ↦ P.smul_mem (κ k) hw,
+      fun X w hw ↦ P.smul_mem (jointActionLieHom ρ σ X) hw⟩
+  · rintro ⟨hK, hLie⟩
+    refine ⟨{ S.toAddSubmonoid with smul_mem' := ?_ }, rfl⟩
+    rintro ⟨a, ha⟩ w hw
+    refine Algebra.adjoin_induction
+      (p := fun b hb ↦ ∀ v ∈ S, (⟨b, hb⟩ : A) • v ∈ S) ?_ ?_ ?_ ?_ ha w hw
+    · intro b hb v hv
+      rcases hb with ⟨k, rfl⟩ | ⟨X, rfl⟩
+      · exact hK k v hv
+      · exact hLie X v hv
+    · intro c v hv
+      change (algebraMap ℂ A c) • v ∈ S
+      rw [algebraMap_smul]
+      exact S.smul_mem c hv
+    · intro b c hb hc hB hC v hv
+      change ((⟨b, hb⟩ : A) + (⟨c, hc⟩ : A)) • v ∈ S
+      rw [add_smul]
+      exact S.add_mem (hB v hv) (hC v hv)
+    · intro b c hb hc hB hC v hv
+      change ((⟨b, hb⟩ : A) * (⟨c, hc⟩ : A)) • v ∈ S
+      rw [mul_smul]
+      exact hB _ (hC v hv)
+
+/-- Simplicity over the original joint action algebra is irreducibility
+under its original group and Lie algebra generators on any algebra module.
+
+Blueprint: unitary_shimura.joint_action_algebra
+-/
+theorem isSimpleModule_jointActionModule_iff
+    {W : Type*} [AddCommGroup W] [Module ℂ W] [Module A W] [IsScalarTower ℂ A W]
+    [Nontrivial W] :
+    IsSimpleModule A W ↔ ∀ S : Submodule ℂ W,
+      (∀ k w, w ∈ S → algebraActionRepresentation κ W k w ∈ S) →
+      (∀ X w, w ∈ S → jointActionModuleLieHom ρ σ W X w ∈ S) → S = ⊥ ∨ S = ⊤ := by
+  constructor
+  · intro h S hK hLie
+    let := h
+    obtain ⟨P, rfl⟩ := (exists_jointActionModuleSubmodule_iff ρ σ S).mpr ⟨hK, hLie⟩
+    rcases eq_bot_or_eq_top P with hP | hP
+    · left; simp [hP]
+    · right; simp [hP]
+  · intro h
+    apply (isSimpleModule_iff A W).mpr
+    refine ⟨fun P ↦ ?_⟩
+    obtain ⟨hK, hLie⟩ :=
+      (exists_jointActionModuleSubmodule_iff ρ σ (P.restrictScalars ℂ)).mp ⟨P, rfl⟩
+    rcases h _ hK hLie with hP | hP
+    · left
+      exact (Submodule.restrictScalars_injective ℂ A W) (by simpa using hP)
+    · right
+      exact (Submodule.restrictScalars_injective ℂ A W) (by simpa using hP)
+
+/-- The covariance of the original generators holds on every module over
+their joint action algebra, in particular on every algebra subquotient.
+
+Blueprint: unitary_shimura.joint_action_algebra
+-/
+theorem jointActionModuleLieHom_covariant
+    {W : Type*} [AddCommGroup W] [Module ℂ W] [Module A W] [IsScalarTower ℂ A W]
+    (adj : K → g → g)
+    (hcov : ∀ k X v, ρ k (σ X v) = σ (adj k X) (ρ k v))
+    (k : K) (X : g) (w : W) :
+    algebraActionRepresentation κ W k (jointActionModuleLieHom ρ σ W X w) =
+      jointActionModuleLieHom ρ σ W (adj k X) (algebraActionRepresentation κ W k w) := by
+  have he : κ k * jointActionLieHom ρ σ X = jointActionLieHom ρ σ (adj k X) * κ k := by
+    apply Subtype.ext
+    exact LinearMap.ext (hcov k X)
+  change κ k • (jointActionLieHom ρ σ X • w) =
+    jointActionLieHom ρ σ (adj k X) • (κ k • w)
+  rw [← mul_smul, ← mul_smul, he]
+
 set_option backward.isDefEq.respectTransparency false in
 private theorem jointAction_reorder_enveloping
     (hcov : ∀ k X, ∃ Y, ρ k * σ X = σ Y * ρ k) (k : K) (u : U) :

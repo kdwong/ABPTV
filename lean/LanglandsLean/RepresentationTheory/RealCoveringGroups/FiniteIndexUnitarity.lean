@@ -192,6 +192,30 @@ theorem isUnitarizable_comp_iff_of_surjective {K' : Type*} [Group K']
   · rintro ⟨b, hbK, hbL⟩
     exact ⟨b, fun k v w ↦ hbK (f k) v w, hbL⟩
 
+/-- An irreducible compatible pair is unitarizable precisely when its
+restriction to a subgroup of finite index is unitarizable.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem isUnitarizable_iff_comp_finiteIndex [Nontrivial V]
+    (H : Subgroup K) [H.FiniteIndex]
+    (ρ : Representation ℂ K V) (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V)
+    (adj : K → L → L)
+    (hcov : ∀ k X v, ρ k (σ X v) = σ (adj k X) (ρ k v))
+    (hirr : ∀ S : Submodule ℂ V,
+      (∀ k v, v ∈ S → ρ k v ∈ S) → (∀ X v, v ∈ S → σ X v ∈ S) → S = ⊥ ∨ S = ⊤) :
+    IsUnitarizable ρ σ ↔ IsUnitarizable (ρ.comp H.subtype) σ := by
+  constructor
+  · rintro ⟨b, hbK, hbL⟩
+    exact ⟨b, fun k v w ↦ hbK k v w, hbL⟩
+  · intro hU
+    have hid : (LinearMap.id : V →ₗ[ℂ] V) ≠ 0 := by
+      intro h
+      obtain ⟨v, hv⟩ := exists_ne (0 : V)
+      exact hv (DFunLike.congr_fun h v)
+    exact isUnitarizable_of_finiteIndex_equivariant_map H ρ σ adj hcov hirr
+      (ρ.comp H.subtype) σ LinearMap.id hid (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) hU
+
 end Langlands.RealCoveringGroups
 
 namespace Langlands.RealCoveringGroups

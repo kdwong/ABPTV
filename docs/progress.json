@@ -1,7 +1,257 @@
 {
   "title": "ABPTV progress",
-  "summary": "The metaplectic-root criterion, commutator formula, centrality, Weyl invariance, and character action are proved under their stated hypotheses. The principal unitarity theorems remain outstanding.",
+  "summary": "The original compact-type highest-weight criterion, metaplectic-root criterion, commutator formula, centrality, Weyl invariance and character action are proved under their stated hypotheses. The principal unitarity theorems and the separate remaining local-isomorphism comparisons are outstanding.",
   "events": [
+    {
+      "date": "2026-11-11",
+      "title": "Section 4 prerequisite statuses corrected",
+      "description": "The original torus-centralizer proposition and its fundamental-Cartan corollary are proved. The componentwise imaginary-root test set is formalized, with proved base independence, finiteness, and normalizer invariance. Their statements and all fifteen linked declarations have been checked. Section 4 now has 51 proved results, 6 formalized definitions, 1 staged entry concerning Lemmas 4.19–4.20, and 1 admitted proof overview."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Lemma 4.18 independently verified",
+      "description": "The original highest-weight criterion agrees with ABPTV Lemma 4.18, including the exceptional root sets, every identity-component constituent, independence of normalized generators, and half-integrality. Fresh formal verification confirms the complete original statement and standard axioms. The blueprint and offline-page checks have passed. The complete publication project and all additional linked modules passed the Lean check. Lemma 4.20 and the principal unitarity theorems remain outstanding."
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Original compact-type highest-weight characterization completed",
+      "description": "The complete original-cover target retains every normalized root family, prescribed compact positive base and irreducible identity-component constituent, together with the literal componentwise coroot test set and half-integrality. The full original type is independently checked at six distinct universe parameters, and both final declarations use only standard axioms. The exact checked source and object are integrated; the fixed 193-declaration source-acceptance cohort is complete. The separate Lemma 4.20 continuation is still unfinished."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Original Borel kernels and lifted Cartan projections",
+      "description": "The original positive split-torus projection kernel is homeomorphic to its full original Lie algebra. The actual unipotent specialization projection kernel is homeomorphic to the real points of the original smooth unipotent algebraic kernel. Both are contractible. Their product gives contractibility, simple connectedness and local path connectedness of the same original finite inducing kernel, together with its compact Cartan retraction. The geometric Borel application retains the original algebraic maps, component identities and positive-root differential and constructs the lifted retraction on actual inverse-image subgroups under every ambient covering. No kernel connectedness hypothesis is added. Six new declarations use only standard axioms. The full split centre and empty root system are retained. The actual lifted logarithm, spherical constituent and real unitarity comparisons, common finite central-cover construction and unrestricted Type I category remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Cartan projections and compact subgroups under finite coverings",
+      "description": "The original finite Cartan retraction lifts continuously through a covering when its original kernel is simply connected and locally path connected. The result is on the actual inverse-image inducing and Cartan subgroups, with commuting projections and the retraction identity. The lifted kernel is exactly the normal image of the identity-preserving section. Arbitrary finite coverings are proper and have compact or finite inverse-image subgroups as appropriate. For prescribed torus and finite projections, an explicit homeomorphism identifies the composite inducing kernel with the product of their two kernels and proves the required simple connectedness and local path connectedness from those factors. Eight declarations are checked with standard axioms. The original geometric Borel application, split-logarithm compatibility, spherical constituent and real unitarity comparisons, common finite central-cover construction, and unrestricted Type I category remain. The full Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Ambient fundamental Cartan preservation from the original compact projection",
+      "description": "For the original central double cover with semisimple ambient Lie algebra, normalization of the complex inverse-image compact Cartan now implies normalization of the original ambient real and complex fundamental Cartans. The proof derives the fixed tangent range and adjoint compatibility from the original projection differential and proves commutation with the Cartan involution from the original projected group element. No separate ambient normalization or equivariance hypothesis is supplied. The new assertion and forty-one earlier assertions have only standard axioms. Prescribed torus and positive-system identification, componentwise root-system recognition, reductive reduction, and the full highest-weight criterion remain outstanding."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Original geometric Borel principal-series restriction",
+      "description": "The original geometric Borel hypothesis now gives the complete original principal-series and distinguished restriction to the identity component and literal complementary-series equality, uniformly in every parameter. All root, coroot, integration, rotation and subgroup Lie constructions are supplied; Borel closedness and regularity are derived. The full split centre and empty root system are retained. The original normalized inducing characters agree under commuting Cartan maps, including the parameter and positive-root half-sum. The original normalized principal-series pullback also intertwines the actual complexified covering differential. All newly accepted declarations use only standard axioms. The unrestricted Type I category and the full original common finite central-cover comparison remain. Lemma 4.20 remains staged overall."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Original compact-root reflections and tested-coroot invariance",
+      "description": "Thirteen principal declarations establish compact-root reality, opposite conjugate root spaces, normalized compact rank-one triples, actual identity-component reflection representatives, and one positive functional on their coroots from a positive Cartan element. The ambient Killing pullback permits a center in the compact algebra. Preservation of a fundamental Cartan follows from preservation of its fixed part. Commuting complex Cartan transport preserves coroots, canonical lengths, and root-space involution signs, hence both tested coroot sets. Forty-one declarations including earlier comparisons have only standard axioms. Original differential equivariance and the prescribed torus and positive-system application, root-system recognition, reductive reduction, and the full original theorem remain outstanding."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Original Borel closedness and covering differentials",
+      "description": "The original split-linear root construction, original Borel regularity and closedness, finite-kernel centralizers, literal induced-function pullback, smoothness, compact finiteness and actual differentiation are checked. The real covering differential and its complexification are Lie equivalences. Ten new declarations and eleven affected previous declarations use only standard axioms. The combined original-group application remains unverified; the unrestricted Type I category and full spherical normalization, constituents and common finite central cover comparison remain. Lemma 4.20 is still staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Actual Cartan normalizer weights and finite-orbit highest-weight bounds",
+      "description": "The original representation now maps ordinary Cartan weight spaces exactly under normalizer conjugation, with the actual restricted complex adjoint equivalence. Nonzero spaces and weight evaluations are preserved. A maximal real functional on the actual finite tested orbit gives a dominant representative from represented reflection formulas and positivity of the functional on the reflection directions. The reflection formula is required only on the tested real directions inside the complex Cartan. The normalizer adjoint homomorphism is constructed and its multiplication law proved. Combining these assertions with real tested evaluations and actual highest-weight subtraction gives the norm criterion for the actual differentiated representation. Eight new declarations and twenty earlier assertions use only standard axioms. The original compact-root reflection and positivity application, prescribed torus and positive-system identifications, root-system recognition, and reductive reduction remain. The full characterization is still staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Ordinary compact roots, opposite roots, and actual highest-weight subtraction",
+      "description": "The original injective complexified Cartan map now gives ordinary adjoint root spaces by restricting ambient semisimple adjoint operators. A nondegenerate invariant form is constructed from the ambient Killing form on the actual compact algebra, including its central directions; root negation is derived. For the actual connected irreducible smooth representation, the semisimple fixed-Cartan hypotheses and a regular real evaluation now yield a usual highest vector and subtraction by genuine positive roots. Both triangular sums, negative ordinary spanning, opposite-root symmetry, and differentiated irreducibility are proved rather than supplied. Seven new principal assertions and thirteen earlier declarations use only standard axioms. The prescribed torus and positive-system identifications, compact Weyl chamber assertion, original root-system recognition, and reductive reduction remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Highest vectors for the actual constructed generalized-root algebra",
+      "description": "For every nonzero finite-dimensional complex Lie module and nilpotent Cartan, the constructed positive generalized-root algebra now has a usual highest-weight vector. A generalized weight maximizing real evaluation supplies an ordinary vector by Engel theorem; generalized root multiplication shows that every positive root operator kills it. Thus the existence theorem needs neither a supplied positive algebra nor an ordinary adjoint weight-space spanning hypothesis. The combined thirteen-declaration axiom report covers this result, the six compact-Cartan and triangular construction declarations, and six earlier assertions, using only standard axioms. Original compact positive-root identification, generalized-root subtraction, compact Weyl dominance, root-system recognition, and reductive reduction remain. The full characterization is staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Actual compact Cartans and constructed triangular root sums",
+      "description": "Under the original semisimple Cartan-involution and self-centralizing fundamental-Cartan hypotheses, the actual compact-subgroup differential inverse image is now proved to be a real Cartan and its actual complexification a complex Cartan. Normalization implies centralization by invariance and negative definiteness of the Killing form on the fixed algebra. Differential injectivity and its fixed range are derived for the original covering preimage. Positive and nonnegative root subalgebras are constructed from the existing generalized adjoint root spaces indexed by complex-linear weights. Their bracket closure follows from addition of root weights. The generalized-weight decomposition gives the negative-plus-nonnegative spanning assertion; regular real evaluation and the zero-root-space theorem give the Cartan-plus-positive assertion. All six new declarations and six earlier assertions have only standard axioms. The chosen positive-root identification, generalized-root highest-vector application, compact Weyl dominance, original root-system recognition, and reductive reduction remain. The full characterization is staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Actual differentiated irreducibility and highest-weight-vector existence",
+      "description": "For a connected real Lie group, a complex subspace preserved by the actual finite representation differential is preserved by the original group. Exponential invariance and connected generation therefore prove irreducibility of the actual complexified differentiated action of an irreducible representation. The finite-basis unit-group realization retains the original action and orbit differential. Highest-weight vectors are transcribed by the usual nonzero, Cartan-weight, and positive-annihilation conditions. A maximal generalized weight and Engel theorem give existence when the positive subalgebra is spanned by weight spaces positive on a prescribed Cartan element. For the actual original connected representation, the positive and negative weight spaces and triangular sums now give both a usual highest vector and the weight subtraction property, deriving differentiated irreducibility rather than assuming it. The seven new declarations and six relevant earlier assertions have only standard axioms. Original compact root decomposition and Weyl action, root-system recognition, and reductive reduction remain. The full characterization is still staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Highest-weight subtraction follows from the usual vector conditions",
+      "description": "In an irreducible complex Lie module, a nonzero vector whose line is preserved by a complementary subalgebra generates the whole module under the negative subalgebra. The Lie module identity proves the required invariance directly. When that vector is a Cartan-weight vector annihilated by the positive subalgebra, and the negative subalgebra is spanned by the prescribed negative weight spaces, every ordinary weight differs from the given highest weight by a nonnegative integral sum of the positive weights. Generation and the subtraction property are proved rather than imposed as a definition of highest weight. The fourteen-declaration axiom report covers these three assertions, the six preceding original-cover and Cartan pullback assertions, and five earlier comparisons; only standard axioms occur. Application to the original constituent, compact Weyl dominance, root-system recognition, and reductive reduction remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Original covering Cartan comparisons give the actual weight criterion",
+      "description": "Both ambient adjoint comparisons pull back through the actual smooth finite-kernel map to the represented subgroup. The converse constructs all represented coroot lifts. For the original covering preimage, the prescribed normalized root generators and integrated root homomorphisms then give the actual ordinary-weight level criterion and half-integrality. The original projection differential also restricts to a Lie isomorphism from the inverse-image ambient Cartan to its actual fixed part. Differential injectivity, the tangent range, represented lifts, and four-pi periods are derived rather than assumed. All six new declarations and five earlier assertions have only standard axioms. Identification with the prescribed maximal torus, the actual highest-weight and compact Weyl-dominance assertions, original root-system recognition, and componentwise reductive reduction remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Canonical distinguished constituents and complementary-series sets identified",
+      "description": "Under the established original distinguished restriction hypotheses, the actual normalized function restriction now identifies every original prescribed-type quotient with every spherical quotient for the literal canonical target on G0. Its compact and finite Cartan subgroups are the actual intersections in G0. The target distinguished constituent exists and is unique over its original generated action algebra. The unitarity comparison uses the actual real inclusion differential and its pure-tensor complexification formula. One fixed restricted finite projection gives equality of the literal complementary-series sets at the same parameter and half-sum, with each family using its own real Lie action. The original data-construction application from the split-linear hypotheses, the unrestricted Type I category and the common finite central-cover comparison remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Actual Cartan weights give the spectra, level bounds, and half-integrality",
+      "description": "The real and complex differentiated Lie homomorphisms are formalized with the original orbit differential as their underlying maps. On any prescribed nilpotent complex Lie subalgebra, the ordinary weight set is finite and its evaluations give exactly every actual differential spectrum. The generalized-weight decomposition and Engel theorem yield this identity. Both adjoint comparisons therefore imply the level criterion in terms of actual ordinary weights; the converse and actual four-pi periods give half-integrality of every tested ordinary-weight value. All eight new declarations and five relevant earlier assertions depend only on propext, Classical.choice, and Quot.sound. The original compact Cartan identification, highest-weight and compact Weyl dominance assertions, original root-system recognition, and componentwise reductive reduction remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "The actual representation differential preserves Lie brackets",
+      "description": "For the given smooth finite-dimensional complex representation of a finite-dimensional real Lie group, the actual real orbit differential and its existing complex-linear extension preserve the Lie bracket. A finite basis identifies the original action with a smooth homomorphism into the existing general linear group; evaluation of its differential agrees with the original orbit differential. No separate infinitesimal action is assumed. The two new bracket identities and six earlier spectral or root comparisons depend only on propext, Classical.choice, and Quot.sound. The original compact Cartan identifications, actual highest-weight theory, original root-system identifications, and componentwise reductive reduction remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Canonical spherical principal-series target and real differential identified",
+      "description": "The original-function principal-series restriction now has the literal normalized spherical series on the actual identity component as target. Its compact and finite Cartan subgroups are the actual intersections regarded as subgroups of that component. The finite projection is the original restricted map; the logarithm, parameter and positive-root half-sum are unchanged. The actual real inclusion differential and its complexification are retained, and the differentiated action of the target component is intertwined. Surjective changes of the compact acting group preserve the original finite vectors and functions. Surjective real Lie algebra precomposition preserves the literal invariant-form conditions. All seven declarations have only propext, Classical.choice and Quot.sound. Canonical distinguished-subquotient and complementary-series comparisons, the original data-construction application, the unrestricted Type I statement in its intended category and the common finite central-cover comparison remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Actual representation spectra identified under adjoint conjugacy",
+      "description": "The actual orbit differential and its existing complexification intertwine the adjoint action with the original finite-dimensional smooth representation. Adjoint-conjugate complex Lie algebra elements have exactly the same eigenvalues. Two-sided adjoint comparisons up to sign therefore identify the actual spectral level with absolute eigenvalue bounds on the tested complex directions, without assuming a spectral identity. The four new declarations and three relevant prior comparisons depend only on propext, Classical.choice, and Quot.sound. Original ambient and compact Lie algebra identifications, the actual highest-weight decomposition and Weyl dominance assertions, original root-system identifications, and componentwise reductive reduction remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Both odd-rank type-B coroot comparisons proved in the original cover",
+      "description": "Under the standard odd-rank B coordinate realization of the original split root system, a strongly orthogonal spanning family containing a strictly short member and representatives of both lengths is constructed. In the original smooth semisimple central double cover, every normalized split generator is compact-identity-component conjugate up to sign to a noncompact imaginary coroot at any prescribed fundamental Cartan. Conversely every noncompact imaginary coroot is so conjugate to an original normalized split generator multiplied by i. The short-root converse uses the compact difference-root reflection, and the full converse combines it with the established maximal-length assertion. All five new declarations and four relevant earlier comparisons have only propext, Classical.choice, and Quot.sound. Original root-system identifications, componentwise reductive reduction, and the actual highest-weight application remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Original coroot characters applied to distinguished principal-series restriction",
+      "description": "For the prescribed original normalized rank-one homomorphisms, compact rotations, algebraic roots and coroots, and torus differential equivalence, the original no-minus-one character condition now gives the full original-function principal-series restriction and explicit distinguished-constituent comparisons at every parameter. The compact Borel intersection is proved equal to the original compact torus intersection. Component meeting and character triviality on M intersect G0 are derived from the original component and coroot criteria. The compact extension is trivial on both K intersect G0 and K0 and is chosen once for all parameters. The central radical is derived from the compact real form; the opposite-root assertion is proved directly in the nilpotent Cartan setting, retaining arbitrary central directions. The new theorem has only propext, Classical.choice and Quot.sound. Application of the original data-construction theorems from the split-linear hypotheses, canonical spherical identity-component identifications, the general Type I assertion in its intended representation category and the finite central-cover comparison remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Standard long-root families and the type-B difference-root calculation proved",
+      "description": "The usual B, C, and F4 coordinate root sets and their squared-length bounds are formalized. For standard C, even-rank B, and F4 coordinates, the actual root pairing now has a constructed spanning orthogonal maximal-length family. For the original split Lie Cartan and normalized root homomorphisms these families are strongly orthogonal, have zero common root kernel, and have self-centralizing compact-generator span. No root family is assumed in these existence results. Two distinct nonopposite strictly short roots in standard B coordinates have a difference root with Cartan integers two and one. All thirteen new declarations have only propext, Classical.choice, and Quot.sound. Identification of the original irreducible components with these standard realizations, the odd-rank B selected family and application, componentwise reductive reduction, and actual highest-weight application remain. The full characterization is still staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Distinguished restriction proved for the original geometric Borel characters",
+      "description": "Under the explicit geometric Borel, split Cartan, integrated rank-one, compact real-form and component hypotheses, the same original inducing maps now give principal-series restriction and explicit equivalences of the restricted distinguished simple subquotients with the spherical distinguished representatives. The compact and complex infinitesimal actions are intertwined through the actual inclusion differential, and distinguished unitarizability is equivalent using the common ambient real Lie algebra. Every original scalar inducing representation trivial on M intersect G0 extends to the original compact subgroup by component quotient descent; one extension works for all parameters. Compact smooth local finiteness, the one-dimensional fixed spaces and existence of both distinguished constituents are proved. The single original-hypothesis application of the coroot-character criterion, identification with the canonical spherical compact subgroup and its own real Lie algebra, the general Type I assertion and the common finite central-cover comparison remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Compact root reflections and noncompact coroot conjugacy proved in the original cover",
+      "description": "Every compact imaginary root reflection, including its action on all coroots, is realized by the original inverse-image compact identity component under the stated semisimple hypotheses. A sum root with coroot value two is compact when both summands are noncompact. Consequently two noncompact coroots at a compact Cartan are conjugate in that same identity component when their difference is a root with Cartan integers two and one. A strongly orthogonal family with zero common root kernel has compact-generator span equal to its full centralizer. The six new declarations have only propext, Classical.choice, and Quot.sound. The actual root-family constructions and odd-rank type-B application, componentwise reductive reduction, and actual highest-weight application remain. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Both type-G2 generator–coroot comparisons proved in the original double cover",
+      "description": "Every normalized split generator in an irreducible type-G2 root system is conjugate up to sign, by the original inverse-image compact identity component, to a noncompact imaginary coroot at every prescribed fundamental Cartan. The proof constructs its strongly orthogonal long–short basis and proves its common root kernel is zero; no root family or short-root representative is assumed. Conversely, every noncompact imaginary coroot of either length in type G2 is conjugate up to sign to an original normalized split generator. The converse uses the fact that no nonparallel G2 root has Cartan integer two, yielding a one-dimensional coroot adjoint eigenspace without maximality. Both declarations have only propext, Classical.choice, and Quot.sound. The required nonexceptional long-root families, the odd-rank type-B noncompact short-coroot case, componentwise reductive reduction, and actual compact highest-weight application remain outstanding. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Forward short-root comparison proved at every prescribed fundamental Cartan",
+      "description": "Given a strongly orthogonal family of maximal-length roots with self-centralizing compact span in an irreducible split root system other than G2, every strictly short split generator in the original semisimple smooth central double cover is conjugate up to sign to a compact imaginary strictly short coroot of the same canonical squared length at any prescribed fundamental Cartan. The proof constructs the two selected long ends from the centralizer condition, then applies the proved compact half-bracket construction, covered rotation, Weyl transport, and fundamental-Cartan conjugacy. The root-detection, orthogonal-family half-sum, selected-plane, and covering-group assertions have only propext, Classical.choice, and Quot.sound. The appropriate families, exceptional noncompact short-coroot converses, componentwise reductive reduction, and actual highest-weight application remain outstanding. The original full theorem statement and written proof are unchanged; the characterization remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Original Borel principal-series restriction and scalar compact fixed space proved",
+      "description": "The original geometric Borel inducing maps and smooth global factors can now be chosen with the finite Cartan map restricting to the identity on the original compact Cartan. The normalized scalar inducing action therefore restricts to the original character. Under the explicit compact Cartan component and character conditions, restriction of the original functions identifies the principal series with the series having trivial finite part on the actual identity component. The logarithm, parameter, half-sum, compact action, and complex Lie algebra action through the actual inclusion differential are retained. Every compatible finite-dimensional boundaryless ambient Lie structure is allowed, and the earlier theorem statements are preserved. Separately, for K=M L and a smooth scalar character trivial on L, evaluation identifies the L-fixed space in the compact realization with the complex line; the original orbit functions give surjectivity. The original compact component and character identifications, the application of the fixed-space theorem and distinguished-constituent comparison, the general Type I assertion, and the common finite central-cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Weyl transport of original normalized generators proved in the double cover",
+      "description": "The exponential of half pi times an original normalized compact root generator realizes the root reflection on the original split Cartan in the identity component of the original inverse-image fixed subgroup. The same subgroup conjugates normalized generators along every split Weyl element, up to sign. Equal-length roots in any irreducible split root system therefore have conjugate normalized generators up to sign, including type G2. Only a faithful smooth real matrix representation of the base group is required. All four covering-group assertions and the root-system orbit theorem have only propext, Classical.choice, and Quot.sound. The remaining short-root representatives, required families, exceptional noncompact short-coroot converses, componentwise reductive reduction, and actual highest-weight application are still outstanding. The full characterization remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Weyl orbits of roots characterized by squared length",
+      "description": "For every finite irreducible reduced crystallographic root system and positive root form, two roots lie in the same Weyl orbit exactly when their squared root lengths agree. The proof applies to all types, including G2, and its axiom report contains only propext, Classical.choice, and Quot.sound. Its application to the original normalized generators in the smooth double cover is in progress. The highest-weight characterization remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Compact short coroots compared at every prescribed fundamental Cartan",
+      "description": "For an irreducible split semisimple root system other than G2 and a supplied strongly orthogonal family of maximal-length roots with self-centralizing compact span, every compact imaginary strictly short coroot at any prescribed fundamental Cartan is conjugate, up to sign, to a same-length original normalized split generator under the identity component of the original inverse-image compact subgroup. The faithful smooth real matrix representation is required only downstairs. The actual Cayley Cartan is constructed in the proof. The declaration is accepted with only propext, Classical.choice, and Quot.sound. Existence of the required families, forward comparison for arbitrary prescribed split short roots, exceptional cases, the componentwise reductive reduction, and the highest-weight application remain outstanding. The full highest-weight characterization remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Identity-component principal-series restriction derived from Cartan component conditions",
+      "description": "For a finite-dimensional real Lie group, a subgroup of the inducing group meeting every ambient component now supplies the product with the actual identity component. A finite inducing map preserving that component and a Cartan representation trivial on its identity-component intersection give triviality of the restricted finite inducing action. Restriction of the original functions therefore identifies the normalized principal series with the series having trivial finite part on the identity component, preserving the same split logarithm, parameter, half-sum, compact action, and the ambient complex Lie action through the actual complexified inclusion differential. Separately, an additive inducing logarithm vanishes on every subgroup whose elements have square one; the inducing action there is precisely the prescribed finite action composed with the finite map. The original Borel factor assertions have now been checked with only standard axioms. Geometric instantiation, the scalar spherical fixed-space calculation and distinguished-constituent comparison, the general Type I assertion, and the common finite central-cover comparison remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Compact coroot comparisons proved in the original double cover",
+      "description": "In the semisimple setting, the original smooth central double cover now has compact identity-component conjugacy of fundamental Cartans, conjugacy of anti-fixed vectors into the prescribed split Cartan, and both maximal-length coroot comparisons. For an irreducible root system other than G2 and a supplied strongly orthogonal family of maximal-length roots, every compact imaginary strictly short coroot at its Cayley Cartan is compared with a same-length normalized split generator. A faithful smooth real matrix representation is required only of the base group. All six covered assertions and four supporting or regression assertions were accepted with only propext, Classical.choice, and Quot.sound. Families in all required components, the remaining short-root comparisons and exceptional cases, the reductive reduction, and the actual highest-weight application remain outstanding. ABPTV Lemma 4.18 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Inducing and smooth global factors for the original geometric Borel proved",
+      "description": "Under the stated original smooth geometrically connected geometric Borel, split torus and Cartan differential identification, central ambient radical, and nontrivial integrated rank-one hypotheses, the actual Borel projection now gives a continuous finite Cartan homomorphism and smooth additive split logarithm on the original Borel point subgroup. The torus projection preserves ambient identity-component membership in both directions, and the finite map carries B intersect G0 into M intersect G0. The canonical positive-root differential image is preserved for every compatible prescribed finite-dimensional subgroup Lie structure. With the actual algebraic Cartan involution, compact real form, original Borel--Cartan intersection, and compatible boundaryless subgroup Lie structures, the same inducing maps occur together with smooth global Borel and compact factors. The Borel factor has trivial finite Cartan image and lies in G0; the compact factor belongs to G0 precisely when the original point does. Cartan negation, tangent bijectivity, discreteness of the compact intersection, compactness, and the compact component condition are derived. A nonzero ambient center and disconnected real points are retained. The general Type I assertion, normalized principal-series and distinguished-constituent assembly, and comparison through a common finite central cover remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Highest-weight proof work paused with the covered rotation verified",
+      "description": "Saved at the explicit request to preserve progress and pause. The finite-kernel exponential adjoint identities and the Lie algebra half-bracket reduction are accepted in their source modules. The quarter-angle rotation in the original central double cover is accepted as a temporary proof, using a faithful representation only of the base group. The full covered-converse temporary proof and the latest refactoring of the earlier group converse remain unchecked. The mathematical alignment of the added covered statements is pending. The original highest-weight characterization remains staged and incomplete."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Every compact strictly short coroot compared at the supplied Cayley Cartan",
+      "description": "For an irreducible split root system other than G2 and a supplied strongly orthogonal family of maximal-length roots, every compact imaginary strictly short coroot at the prescribed normalized Cayley Cartan is conjugate, up to sign, to a normalized split generator of the same root length under the compact identity component. The proof derives its two supporting long roots and coroot plane from imaginary-root coordinates; the group has a faithful smooth real matrix representation. Existence of the required all-long families, comparison at arbitrary prescribed fundamental Cartans, exceptional short-root cases, and the original reductive double-cover highest-weight application remain outstanding. ABPTV Lemma 4.18 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Compact short-coroot uniqueness in orthogonal long-root planes proved",
+      "description": "For an involution preserving a Cartan subalgebra of a complex semisimple Lie algebra, a compact imaginary short half-sum and a noncompact long end determine every compact coroot of that short length in their orthogonal plane, up to sign. A root-coordinate expansion supported on roots of twice the squared length reduces to two distinct members with coefficients one half or minus one half. These local assertions require neither irreducibility nor exclusion of type G2. Suitable families in all required components, the exceptional cases, and the application to the original reductive covering group and highest weights remain outstanding. ABPTV Lemma 4.18 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "The original geometric Borel filtration and torus projection proved",
+      "description": "For the original smooth geometrically connected geometric Borel and original split torus, the prescribed split Cartan and integrated rank-one family now give an ordered cocharacter filtration equal to that same Borel, with projection and section onto the original torus and the actual positive-root differential image. Solvability of the original real Borel point group and Cartan containment in its differential image are derived. The regular candidate is smooth, geometrically connected, and solvable over every real algebra; geometric Borel maximality and reflection of complexified inclusion prove equality over the real field. No nondegenerate ambient Killing form or connectedness of the real point group is imposed. Application of these original projection data to the inducing factors and smooth product theorem remains to be assembled. The general Type I assertion and common finite central-cover comparison also remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "The original regular split torus centralizer proved",
+      "description": "The actual algebraic centralizer of the exponential of a regular original split Cartan element is the original split torus, without nondegeneracy of the ambient Killing form. Its inclusion differential has image the kernel of the original adjoint action. A faithful diagonal realization makes each generalized root space an eigenspace for that Cartan element and identifies the regular Lie centralizer with the Cartan. Opposite specialization multiplication is dominant after every field extension; its universal injectivity gives geometric connectedness of the actual centralizer. The real-point group may be disconnected. The original Borel and its projection must still be identified with the resulting filtration and torus projection. The general Type I assertion and the common finite central-cover comparison also remain. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Regular Cartan directions and solvable differential images proved",
+      "description": "A closed set of original roots without opposites admits a regular element of the original split Cartan positive on every selected root. The Killing-form dual is taken only in the actual derived Cartan; a real affine-line perturbation avoids all original root hyperplanes. Combining root addition, opposite-root exclusion, and the original root-space decomposition places the actual differential image of a solvable group containing the Cartan in the Cartan plus the positive root spaces, under the prescribed nontrivial integrated rank-one hypotheses. The full ambient Lie algebra may have a nonzero central solvable radical. Application to the original Borel, its algebraic filtration and torus projection, the general Type I assertion, and the common finite central-cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Adjacent root brackets and root-addition closure proved",
+      "description": "The original root spaces contain vectors with nonzero bracket whenever the sum of the roots is a root, for a finite-dimensional real Lie algebra with central solvable radical and split Cartan. The proof uses a rank-one string in the actual derived ideal and the original Cartan and ideal inclusions. The roots whose full root spaces lie in a Lie subalgebra are therefore closed under addition. Opposite root spaces are excluded from a solvable differential image by the prescribed nontrivial integrated rank-one homomorphism. No nondegeneracy hypothesis is imposed on the full ambient Killing form. Application to the original Borel, a compatible positive chamber, the parabolic and torus-projection identifications, the general Type I assertion, and the finite central-cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Cartan-containing Lie subalgebras decomposed into root spaces",
+      "description": "A Lie subalgebra containing the split Cartan is the sum of the Cartan and precisely the generalized root spaces it contains, when the nonzero root spaces are one-dimensional. The proof uses Cartan invariance and the generalized weight decomposition, without a Killing-form hypothesis. This proves the subalgebra decomposition needed for the original Borel comparison. The nonzero adjacent-root bracket and root-addition arguments, original parabolic and torus-projection identifications, general Type I assertion, and finite central-cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Filtration differential images proved without a Killing-form hypothesis",
+      "description": "In a faithful ordered diagonal realization of an arbitrary original Cartan element, the actual specialization kernel has differential image equal to the positive generalized root spaces. With the prescribed algebraic torus section and projection and original Cartan differential image, the actual filtration subgroup has differential image equal to the Cartan plus these positive spaces. The matrix-entry power identity proves the comparison without a nondegenerate Killing form or passage to the derived ideal. The original minimal-parabolic and torus-projection identifications, transfer to the original real-point subgroup, the general Type I assertion, and the finite central-cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Tangent complement proved with central directions",
+      "description": "The Cartan plus positive generalized root spaces complement the fixed subalgebra of an involution negating the Cartan, without a nondegenerate Killing form. The existing semisimple theorem and its statement are retained. For the actual inducing and Cartan fixed subgroups, the sum of the original inclusion differentials is bijective once the inducing differential image is identified with the Cartan plus positive roots. The compact differential image and injectivity of both inclusion differentials are proved. The original minimal-parabolic, projection, and inducing differential-image identifications, the general Type I assertion, and the finite central-cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Common Lie algebra in principal-series restriction identified",
+      "description": "The complexification of the original open-subgroup inclusion differential is a complex Lie algebra isomorphism. Composing the restricted differentiated action with its inverse gives the action of the original ambient complex Lie algebra. Restriction of the normalized principal series intertwines this action and the compact group action at the same parameter and half-sum of positive roots. The original minimal-parabolic, torus projection, and tangent identifications, the general Type I assertion, and the finite central cover comparison remain outstanding. Lemma 4.20 remains staged."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Smooth global factors from Cartan projections proved",
+      "description": "The prescribed split torus factorization makes the finite Cartan map a retraction and places its kernel in the ambient identity component. Under the stated closedness, compactness, compact component, and tangent-sum hypotheses, multiplication gives smooth global factors in the original subgroups. The inducing factor lies in the ambient identity component; the compact factor has the same ambient component as the original point. The original minimal-parabolic, projection and tangent identifications, common Lie algebra normalization, general Type I assertion, and finite central cover comparison remain outstanding."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Specialization and inducing Cartan maps proved",
+      "description": "The original cocharacter specialization preserves membership in the ambient identity component. Under the stated algebraic filtration and original-torus projection identifications, the original inducing subgroup has a continuous finite Cartan projection and smooth split logarithm, with their prescribed product. The finite factor is trivial on the ambient identity-component intersection for a pseudospherical character. The geometric identifications, smooth global product factors, common Lie algebra normalization, general Type I assertion, and finite central cover comparison remain outstanding."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Original split Cartan factors and logarithm proved",
+      "description": "The original real split torus has continuous finite and positive Cartan factors. Its exponential is injective with image the identity component and gives a smooth additive logarithm. The finite projection takes values in the original compact Cartan and preserves membership in the ambient identity component. Extension to the original minimal parabolic, the smooth induction identifications, the general Type I assertion, and the finite central cover comparison remain outstanding."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Spherical constituent comparison under restriction proved",
+      "description": "An ambient restriction isomorphism intertwining the compact group and complex Lie algebra identifies the restricted distinguished simple subquotient with the spherical constituent and preserves and reflects unitarizability, under the stated hypotheses. The original inducing and smooth factorization identifications, the general Type I assertion, and the finite central cover comparison remain outstanding."
+    },
     {
       "date": "2026-11-05",
       "title": "Metaplectic roots and Weyl invariance proved",
@@ -30,6 +280,12 @@
   ],
   "checks": [
     {
+      "id": "compact-highest-weight",
+      "label": "Original compact-type highest-weight theorem",
+      "status": "passed",
+      "description": "Fresh verification on 11 November confirms the full original type at six independent universe parameters, the private Cartan-bracket lemma, and standard transitive axioms. All 193 selected declarations still match their source and dependency records."
+    },
+    {
       "id": "original-axioms",
       "label": "Original four assertions",
       "status": "passed",
@@ -39,29 +295,32 @@
       "id": "full-build",
       "label": "Complete Lean project",
       "status": "passed",
-      "description": "The complete Lean build of the saved 23:33 HKT checkpoint passed: 9,309 tasks."
+      "description": "The complete retained publication project and all 83 additional linked modules passed the ordinary Lean check, with all 873 owned source files unchanged. Fresh checks of both final theorems and all fifteen corrected-entry declarations allow only standard axioms. The 24 older admissions in six unchanged files are not dependencies of these assertions. This check does not cover concurrent unpublished work."
     },
     {
       "id": "blueprint",
       "label": "Blueprint and status badges",
       "status": "passed",
-      "description": "All 426 published statuses agree. The saved checkpoint has no conflicting references; short proof statuses remain visible."
+      "description": "The regenerated blueprint has no structural errors or conflicting references. Every displayed status agrees with its source, and all declaration and module links resolve. The principal theorem, the two corrected prerequisites, mathematical rendering, and dependency graph interactions were checked."
     },
     {
       "id": "offline",
       "label": "Offline progress page",
       "status": "passed",
-      "description": "Reading, search, and filters were checked with networking disabled, on desktop and mobile layouts."
+      "description": "The regenerated page passed desktop and mobile checks without network access. Counts and statuses agree with the mathematical entries; filters, the complete list without JavaScript, and all local source links were checked."
     },
     {
       "id": "github",
       "label": "GitHub update",
-      "status": "passed",
-      "description": "Checkpoint bcd4a1a72340 was pushed to codex/abptv-blueprint."
+      "status": "pending",
+      "description": "The verified mathematical sources and corrected blueprint entries are prepared for publication after the README-only commit 4483dad. The complete project and publication checks have passed."
     }
   ],
   "source_checkpoint": "b1784e9191877bc8ae742ccc31a5b458c48dc68d",
-  "verified_at": "2026-11-06T00:54:12+08:00",
+  "verified_at": "2026-11-10T20:14:36.889758+00:00",
   "published_commit": "bcd4a1a72340472c0032690c54c6d62afce7c544",
-  "published_at": "2026-11-06T00:54:21+08:00"
+  "published_at": "2026-11-06T00:54:21+08:00",
+  "reviewed_remote_commit": "4483dadacfc2aac4394f051e1d3410ce4eae3e17",
+  "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
+  "verification_scope": "Retained publication project: 873 owned Lean source files and all 83 additional linked modules; concurrent local proof work excluded."
 }

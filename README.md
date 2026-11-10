@@ -4,21 +4,6 @@ This private mathematical project develops a formalization blueprint for
 Adams--Barbasch--Paul--Trapa--Vogan, *Unitary Shimura correspondences for
 split real groups* (JAMS 20, 2007).
 
-
-## Recent progress (2026-11-10)
-
-- Focused local verification of the original compact-type highest-weight target
-  is complete. The full original statement at six independent universes, the
-  private bracket lemma and standard transitive axioms were checked. The fixed
-  API verification cohort is **193 of 193**.
-- The separate local-isomorphism continuation is **158 of 160**. Its
-  arbitrary-Cartan and original torus-map targets remain unfinished.
-- The complete-project build and mathematical-source publication gates are
-  still pending. The newly verified proof sources and catalogue adoption will
-  follow those gates. This documentation-only progress update does not claim
-  that the broader checks have passed.
-- The principal unitarity theorems remain outstanding.
-
 For local reading, open [ABPTV.code-workspace](ABPTV.code-workspace) in
 Visual Studio Code and read [Start Here](START_HERE.md).
 The [offline progress page](progress.html) opens directly in a browser, without
@@ -29,6 +14,27 @@ The project contains proved results, formalized definitions, and proposed
 statements. The [current section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
 records their individual statuses. Root-rotation Theorems I and II are proved under their
 unchanged hypotheses; the two principal unitarity theorems remain outstanding.
+
+## Recent progress (2026-11-11)
+
+ABPTV Lemma 4.18 is proved for the original compact representation and
+every irreducible identity-component constituent. The criterion retains
+the prescribed normalized root families, the componentwise imaginary-root
+set, and half-integrality. Fresh verification confirms the full original
+statement and standard transitive axioms. The complete publication project
+and its additional linked modules have passed the Lean check.
+The maximal-torus centralizer result is proved, and the componentwise
+imaginary-root definitions are formalized. Section 4 contains 51 proved
+results, 6 formalized definitions, 1 staged entry, and 1 admitted overview.
+
+Lemma 4.20 and the two principal unitarity theorems remain outstanding.
+This publication includes the checked mathematical sources and their
+blueprint entries, following the 10 November report of local progress.
+
+Read the [highest-weight theorem](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/highest_weight_level.md)
+and the [review](docs/knowledge/reviews/lemma_4_18_review_2026-11-11.md).
+The [offline progress page](progress.html) records individual mathematical
+statuses and dated progress.
 
 The project retains the history and definitions of
 [Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).

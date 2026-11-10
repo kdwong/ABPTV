@@ -252,4 +252,61 @@ theorem sum_pairingIn_pos_of_closedRootSet
   rw [← Finset.sum_sdiff (Finset.union_subset hD hE), hcancel, add_zero]
   exact hpos
 
+set_option maxHeartbeats 1200000 in
+/-- A Lie subalgebra containing the split Cartan is the sum of the Cartan
+and the generalized root spaces that it contains, when the nonzero root
+spaces are one-dimensional.
+
+Blueprint: unitary_shimura.borel_cartan_comparison
+-/
+theorem lieSubalgebra_eq_cartan_sup_iSup_rootSpace
+    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [LieModule.IsTriangularizable ℝ a L]
+    (hdim : ∀ α : a.root, Module.finrank ℝ (rootSpace a (α.1 : a → ℝ)) = 1)
+    (b : LieSubalgebra ℝ L) (hab : a ≤ b) :
+    b.toSubmodule = a.toSubmodule ⊔
+      (⨆ α : {α : a.root // (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ b.toSubmodule},
+        (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) := by
+  classical
+  let W : LieSubmodule ℝ a L := {
+    toSubmodule := b.toSubmodule
+    lie_mem := by
+      intro x y hy
+      exact b.lie_mem (hab x.property) hy }
+  refine le_antisymm ?_ (sup_le hab (iSup_le fun α ↦ α.2))
+  change W.toSubmodule ≤ _
+  have hd := congrArg LieSubmodule.toSubmodule
+    (LieModule.eq_iSup_inf_genWeightSpace (N := W))
+  rw [hd, LieSubmodule.iSup_toSubmodule]
+  refine iSup_le fun χ x hx ↦ ?_
+  change x ∈ b ∧ x ∈ rootSpace a χ at hx
+  by_cases hχ : (χ : a → ℝ) = 0
+  · have hxa : x ∈ a := by
+      have h := hx.2
+      rw [hχ, rootSpace_zero_eq] at h
+      exact h
+    exact (show a.toSubmodule ≤ _ from le_sup_left) hxa
+  · by_cases hxzero : x = 0
+    · simp [hxzero]
+    · let α : a.root := ⟨χ, by simpa [LieSubalgebra.root] using hχ⟩
+      have hxne : (⟨x, hx.2⟩ : rootSpace a χ) ≠ 0 := by
+        intro h
+        exact hxzero (congrArg Subtype.val h)
+      have hroot : (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ b.toSubmodule := by
+        intro y hy
+        obtain ⟨c, hc⟩ :=
+          (finrank_eq_one_iff_of_nonzero' (⟨x, hx.2⟩ : rootSpace a χ) hxne).mp
+            (hdim α) ⟨y, hy⟩
+        have he : c • x = y := congrArg Subtype.val hc
+        rw [← he]
+        exact b.smul_mem c hx.1
+      let β : {α : a.root // (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ b.toSubmodule} :=
+        ⟨α, hroot⟩
+      apply (show (⨆ α : {α : a.root //
+        (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ b.toSubmodule},
+        (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) ≤ _ from le_sup_right)
+      exact (le_iSup (fun α : {α : a.root //
+        (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ b.toSubmodule} ↦
+          (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) β) hx.2
+
 end Langlands.RealCoveringGroups

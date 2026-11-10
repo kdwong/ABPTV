@@ -12,6 +12,10 @@ uses:
   - unitary_shimura.linear_pseudospherical_criteria
   - unitary_shimura.self_centralizing_compact_root_span
   - unitary_shimura.strongly_orthogonal_rotations
+  - unitary_shimura.central_double_cover_definition
+  - unitary_shimura.covering_subgroups
+  - unitary_shimura.rank_one_cover_factorization
+  - unitary_shimura.compact_adjoint_conjugacy
 lean:
   repository: langlands
   modules:
@@ -26,6 +30,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootRankTwo
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactShortRootPlane
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointConjugacy
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredImaginaryCorootConjugacy
   declarations:
     - Langlands.RealCoveringGroups.weight_abs_le_iff_highestWeight_le
     - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_highestWeight_le
@@ -41,6 +46,10 @@ lean:
     - Langlands.RealCoveringGroups.exists_rootEquiv_of_complexCartan_map
     - Langlands.RealCoveringGroups.exists_root_detected_by_compact_eigenvector
     - Langlands.RealCoveringGroups.imaginary_root_is_compact_of_ne_neg
+    - Langlands.RealCoveringGroups.opposite_root_is_noncompact_of_imaginary_noncompact
+    - Langlands.RealCoveringGroups.eq_zero_of_rootSpace_coroot_value_four
+    - Langlands.RealCoveringGroups.opposite_root_is_compact_of_imaginary_compact
+    - Langlands.RealCoveringGroups.noncompact_imaginary_root_of_compact_short_and_noncompact_long
     - Langlands.RealCoveringGroups.exists_transported_root_of_sl2Triple
     - Langlands.RealCoveringGroups.root_isImaginary_and_noncompact_of_neg_eigenvector
     - Langlands.RealCoveringGroups.exists_noncompact_imaginaryCoroot_of_cayley
@@ -66,6 +75,8 @@ lean:
     - Langlands.RealCoveringGroups.exists_cayley_realCartan_of_stronglyOrthogonal
     - Langlands.RealCoveringGroups.vanishes_commonRootKernel_iff_eq_sum
     - Langlands.RealCoveringGroups.card_nonzero_coroot_coordinates_of_double_rootLength
+    - Langlands.RealCoveringGroups.exists_two_signed_root_coordinates_of_double_rootLength
+    - Langlands.RealCoveringGroups.imaginary_root_coordinates_of_cayley
     - Langlands.RealCoveringGroups.exists_cayley_realCartan_with_imaginary_root_coordinates
     - Langlands.RealCoveringGroups.exists_cayley_realCartan_fixes_commonRootKernel
     - Langlands.RealCoveringGroups.centralizes_commonRootKernel_of_cayley
@@ -78,7 +89,15 @@ lean:
     - Langlands.RealCoveringGroups.exists_brackets_normalizedShortGenerators
     - Langlands.RealCoveringGroups.exists_short_string_of_half_sum_orthogonal_long_roots
     - Langlands.RealCoveringGroups.coroot_eq_add_of_root_half_sum
+    - Langlands.RealCoveringGroups.exists_root_coroot_eq_signed_long_sum
     - Langlands.RealCoveringGroups.root_eq_of_pairing_two_in_orthogonal_root_plane
+    - Langlands.RealCoveringGroups.exists_signs_of_half_length_in_orthogonal_root_plane
+    - Langlands.RealCoveringGroups.compact_short_coroot_eq_or_eq_neg_in_orthogonal_root_plane
+    - Langlands.RealCoveringGroups.root_plane_of_coroot_plane
+    - Langlands.RealCoveringGroups.root_plane_iff_coroot_plane
+    - Langlands.RealCoveringGroups.exists_root_half_sum_of_signed_half_sum
+    - Langlands.RealCoveringGroups.rootLength_eq_two_mul_of_lt_of_isNotG2
+    - Langlands.RealCoveringGroups.compact_short_coroot_eq_or_eq_neg_of_common_long_coroot_plane
     - Langlands.RealCoveringGroups.compact_short_root_of_eigenvector_in_orthogonal_plane
     - Langlands.RealCoveringGroups.exists_fixed_minus_two_eigenvector_of_compact_plane
     - Langlands.RealCoveringGroups.exists_brackets_normalizedShortGenerators_both
@@ -90,6 +109,10 @@ lean:
     - Langlands.RealCoveringGroups.exists_compactIdentity_adjoint_eq_half_bracket_of_square
     - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_short_generator_to_signed_long_sum
     - Langlands.RealCoveringGroups.centralizes_fixedPart_iff_mem_of_selfCentralizing_fixedPart
+    - Langlands.RealCoveringGroups.exists_preimageIdentity_maps_fundamentalCartan
+    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_maximal_split_generator
+    - Langlands.RealCoveringGroups.exists_preimageIdentity_lieAdjoint_mem_of_splitCartan
+    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_maximal_noncompact_coroot
 verification:
   statement: accepted
   proof: accepted
@@ -309,6 +332,8 @@ negates. Applying the involution to the root equation for
 \(cX_\alpha\) shows that \(\beta\) is fixed as a functional, since
 \(cX_\alpha\ne0\). This proves that \(\beta\) is noncompact imaginary.
 \(\square\)
+
+
 
 **Lemma.** Let \(\mathfrak b\) be a Cartan subalgebra of a finite-dimensional
 complex semisimple Lie algebra \(\mathfrak l\), and let \(\beta\) have maximal
@@ -781,7 +806,7 @@ between their positive and negative root spaces vanish. Expanding
 gives \([Z_j,Z_\chi]=0\). \(\square\)
 
 **Corollary.** Let \(\mathfrak g\) be a split real semisimple Lie
-algebra whose root system has no component of type \(G_2\), and let
+algebra whose root system is irreducible and not of type \(G_2\), and let
 \(\theta\) be its Cartan involution. Fix a split Cartan
 \(\mathfrak a\) negated by \(\theta\), with the prescribed normalized
 root generators \(Z_j\). Suppose that \(\gamma,\alpha\) are
@@ -810,3 +835,422 @@ The common-kernel lemma therefore shows that
 \(1\otimes Z_\gamma\) and \(1\otimes Z_\alpha\) centralize
 \(\ker p\cap\ker q\). The same is true of \(x\) by its
 construction. \(\square\)
+
+**Lemma.** Let \(\gamma,\alpha,u,v\) be roots satisfying
+\[
+u=\gamma+\alpha,\qquad v=-\gamma+\alpha,\qquad
+\langle u,\gamma^\vee\rangle=\langle u,\alpha^\vee\rangle=2,
+\qquad \langle\alpha,u^\vee\rangle=1.
+\]
+Then
+\[
+\alpha^\vee=u^\vee+v^\vee,\qquad
+\gamma^\vee=u^\vee-v^\vee.
+\]
+For every \(r,s\in\{1,-1\}\), there is a root
+\(\delta\in\{\alpha,-\alpha,\gamma,-\gamma\}\) satisfying
+\[
+\delta=\tfrac12(ru-sv),\qquad
+\delta^\vee=ru^\vee-sv^\vee.
+\]
+
+**Proof.** The first coroot identity follows from
+\(u+v=2\alpha\) and the half-sum coroot lemma.
+Evaluating \(u=\gamma+\alpha\) on \(u^\vee\) gives
+\(\langle\gamma,u^\vee\rangle=1\). Applying the same lemma to
+\(u+(-v)=2\gamma\) gives the second coroot identity. For the ordered
+sign pairs \((r,s)=(1,1),(1,-1),(-1,1),(-1,-1)\), choose
+\(\delta=\gamma,\alpha,-\alpha,-\gamma\), respectively.
+The displayed identities give the required roots and coroots.
+\(\square\)
+
+**Lemma.** Let \(\mathfrak b\) be a Cartan subalgebra of a complex
+semisimple Lie algebra, let \(\theta\) be an involution preserving
+\(\mathfrak b\), and let \(\beta\) be imaginary. If \(\theta\)
+acts as \(-1\) on the \(\beta\)-root space, then \(\theta\) acts
+as \(-1\) on the \((-\beta)\)-root space.
+
+**Proof.** Choose a normalized root triple \(H,e,f\) for \(\beta\).
+The relation \([e,f]=H\ne0\) and the Killing-form bracket formula
+imply \(B(e,f)\ne0\). Suppose that a vector \(y\) in the
+\((-\beta)\)-root space satisfies \(\theta y\ne-y\).
+The root \(-\beta\) is imaginary, so the earlier compactness lemma
+implies \(\theta f=f\). Invariance of the Killing form gives
+\[
+B(e,f)=B(\theta e,\theta f)=B(-e,f)=-B(e,f),
+\]
+contrary to \(B(e,f)\ne0\). \(\square\)
+
+**Lemma.** Let \(\mathfrak b\) be a Cartan subalgebra of a complex
+semisimple Lie algebra \(\mathfrak g\), let \(\beta\) be a root, and
+let \(\chi\in\mathfrak b^*\). If \(\chi(\beta^\vee)=4\), then the
+\(\chi\)-root space is zero.
+
+**Proof.** If the \(\chi\)-root space contains a nonzero vector, then
+\(\chi\ne0\), so \(\chi\) is a root. In a reduced crystallographic
+root system, the Cartan integers belong to
+\(\{-3,-2,-1,0,1,2,3\}\). Thus
+\(\langle\chi,\beta^\vee\rangle\ne4\), a contradiction.
+\(\square\)
+
+**Lemma.** Let \(\theta\) be an involution preserving a Cartan subalgebra
+\(\mathfrak b\) of a complex semisimple Lie algebra. The opposite of a
+compact imaginary root is compact imaginary.
+
+**Proof.** Let \(\beta\) be compact imaginary, and choose a normalized
+root triple \(H,e,f\) for \(\beta\). As in the preceding opposite-root
+lemma, \(B(e,f)\ne0\). If \(\theta f=-f\), then
+\[
+B(e,f)=B(\theta e,\theta f)=B(e,-f)=-B(e,f),
+\]
+a contradiction. The root \(-\beta\) is imaginary, and its root space
+contains the vector \(f\) with \(\theta f\ne-f\). The compactness
+criterion therefore proves that \(-\beta\) is compact.
+\(\square\)
+
+**Lemma.** Let \(\theta\) be an involution preserving a Cartan subalgebra
+\(\mathfrak b\) of a complex semisimple Lie algebra. Let
+\(\beta,\gamma,u\) be roots such that
+\[
+u=\beta+\gamma,\qquad \langle u,\beta^\vee\rangle=2.
+\]
+If \(\beta\) is compact imaginary and \(u\) is noncompact imaginary,
+then \(\gamma\) is noncompact imaginary.
+
+**Proof.** Choose a normalized root triple
+\((\beta^\vee,e,f)\) for \(\beta\), and choose a nonzero vector
+\(y\) in the \(u\)-root space. Both \(e\) and \(f\) are fixed
+by \(\theta\), by the preceding lemma. The vector \([e,y]\) belongs
+to the \((\beta+u)\)-root space. Since
+\((\beta+u)(\beta^\vee)=4\), the first lemma gives \([e,y]=0\).
+Put \(w=[f,y]\). Then \(w\) belongs to the \(\gamma\)-root space,
+and the Jacobi identity gives
+\[
+[e,w]=[[e,f],y]+[f,[e,y]]=[\beta^\vee,y]=2y\ne0.
+\]
+Thus \(w\ne0\). Moreover,
+\[
+\theta w=[\theta f,\theta y]=[f,-y]=-w.
+\]
+The negative-eigenvector criterion proves that \(\gamma\) is
+noncompact imaginary. \(\square\)
+
+**Lemma.** Let \(R\) be a finite crystallographic root system in a
+Euclidean space, and write \(\ell(\eta)=(\eta,\eta)\) for its squared
+root length. Let \(u,v\in R\) be orthogonal, and let \(\delta\in R\)
+belong to their span. If
+\[
+\ell(u)=\ell(v)=2\ell(\delta),
+\]
+then there are \(r,s\in\{1,-1\}\) such that
+\[
+\delta=\tfrac12(ru+sv).
+\]
+
+**Proof.** Put \(m=\langle\delta,u^\vee\rangle\) and
+\(n=\langle\delta,v^\vee\rangle\). Orthogonality and the span
+assumption give \(\delta=(mu+nv)/2\). The Cauchy--Schwarz inequality
+and the squared-length ratio give \(m^2,n^2\leq2\). Integrality
+therefore gives \(m,n\in\{-1,0,1\}\). The squared-length identity gives
+\[
+2=m^2+n^2.
+\]
+Consequently \(m,n\in\{1,-1\}\), as required. \(\square\)
+
+**Proposition.** Let \(\theta\) be an involution preserving a Cartan
+subalgebra \(\mathfrak b\) of a complex semisimple Lie algebra, and let
+\(\ell\) be squared root length for a positive invariant form. Suppose
+that \(\beta,u,v\) are roots satisfying
+\[
+(u,v)=0,\qquad u+v=2\beta,\qquad
+\ell(u)=\ell(v)=2\ell(\beta).
+\]
+Suppose that \(\beta\) is compact imaginary and \(u\) is noncompact
+imaginary. For every compact imaginary root \(\delta\) in the span of
+\(u,v\) with \(\ell(\delta)=\ell(\beta)\), one has
+\[
+\delta^\vee=\beta^\vee\quad\text{or}\quad
+\delta^\vee=-\beta^\vee.
+\]
+
+**Proof.** Orthogonality gives
+\(\langle\beta,u^\vee\rangle=
+\langle\beta,v^\vee\rangle=1\). The root-length ratio therefore gives
+\(\langle u,\beta^\vee\rangle=2\). Let
+\(\gamma=s_v\beta=\beta-v=(u-v)/2\), where \(s_v\) denotes reflection
+in \(v\). Then \(u=\beta+\gamma\), so the preceding root-space lemma
+proves that \(\gamma\) and \(-\gamma\) are noncompact imaginary.
+By the preceding squared-length lemma,
+\(\delta\in\{\beta,-\beta,\gamma,-\gamma\}\). Compactness excludes
+the last two possibilities. The coroots of opposite roots are opposite,
+which proves the assertion. \(\square\)
+
+**Corollary.** Let \(R\) be the root system of a split Cartan subalgebra
+of a finite-dimensional real semisimple Lie algebra, and let \(\ell\)
+denote squared root length for a positive invariant form. Let
+\(S\subseteq R\) be finite and \(\alpha\in R\). Suppose that
+\[
+\ell(j)=2\ell(\alpha)\quad(j\in S),\qquad
+\alpha=\sum_{j\in S}\frac{\langle\alpha,j^\vee\rangle}{2}j.
+\]
+Then there are distinct roots \(u,v\in S\) and signs
+\(r,s\in\{1,-1\}\) such that
+\[
+\alpha=\tfrac12(ru+sv).
+\]
+
+**Proof.** Put \(m_j=\langle\alpha,j^\vee\rangle\) for \(j\in S\).
+The squared-length ratio gives
+\(\langle j,\alpha^\vee\rangle=2m_j\). Evaluating the assumed
+expansion on \(\alpha^\vee\) therefore gives
+\[
+2=\sum_{j\in S}m_j^2.
+\]
+The Cauchy--Schwarz inequality and integrality give
+\(m_j\in\{-1,0,1\}\). Consequently precisely two integers
+\(m_j\) are nonzero. Call their indices \(u,v\). The two nonzero
+integers give the required signs, while every other summand vanishes.
+\(\square\)
+
+**Lemma.** Let \(R\) be a finite reduced crystallographic root system.
+For any \(\delta,u,v\in R\),
+\[
+\delta\in\operatorname{span}\{u,v\}
+\quad\Longleftrightarrow\quad
+\delta^\vee\in\operatorname{span}\{u^\vee,v^\vee\}.
+\]
+The spans are taken over the scalar field of the root space.
+
+**Proof.** Let \(B_0\) be the canonical positive invariant form, and
+let \(\Phi\) be its polarization from the root space to the coroot
+space, characterized by
+\[
+\Phi(\eta)=\tfrac12B_0(\eta,\eta)\eta^\vee
+\qquad(\eta\in R).
+\]
+The map \(\Phi\) is a linear isomorphism, and each displayed scalar
+is nonzero. Therefore \(\Phi\) carries
+\(\operatorname{span}\{u,v\}\) onto
+\(\operatorname{span}\{u^\vee,v^\vee\}\), and it carries the line of
+\(\delta\) onto the line of \(\delta^\vee\). This proves the
+equivalence. \(\square\)
+
+**Proposition.** Let \(\theta\) be an involution preserving a Cartan
+subalgebra \(\mathfrak b\) of a complex semisimple Lie algebra.
+Let \(u,v\) be orthogonal noncompact imaginary roots. Let
+\(\beta,\delta\) be compact imaginary roots satisfying
+\[
+\ell(u)=\ell(v)=2\ell(\beta),\qquad
+\ell(\delta)=\ell(\beta),
+\]
+and suppose that both \(\beta^\vee\) and \(\delta^\vee\) belong to
+\(\operatorname{span}_{\mathbb C}\{u^\vee,v^\vee\}\). Then
+\(\delta^\vee=\beta^\vee\) or
+\(\delta^\vee=-\beta^\vee\).
+
+**Proof.** The preceding lemma places \(\beta\) and \(\delta\) in
+the span of \(u,v\). The squared-length lemma gives
+\(\beta=(ru+sv)/2\) for signs \(r,s\in\{1,-1\}\).
+The roots \(U=ru\) and \(V=sv\) are orthogonal noncompact imaginary
+roots of the original long length. Moreover, \(U+V=2\beta\), and
+\(\delta\) belongs to their span. The preceding plane uniqueness
+proposition applied to \(\beta,U,V,\delta\) proves the assertion.
+\(\square\)
+
+**Lemma.** Let \(\mathfrak a\) be a split Cartan subalgebra of a
+finite-dimensional real semisimple Lie algebra, let \(\theta\) be an
+involution negating \(\mathfrak a\), and let \(S\) be a finite
+strongly orthogonal family of roots. Suppose that a complex Lie algebra
+automorphism \(c\) fixes the common root kernel pointwise, every
+\(c(j^\vee)\) for \(j\in S\) is fixed by \(\theta\), and
+\(\mathfrak b=c(\mathfrak a_{\mathbb C})\) is invariant. For every
+root \(\beta\) of \(\mathfrak b\), there is a split root \(\alpha\)
+such that
+\[
+\beta(cH)=\alpha(H)\qquad(H\in\mathfrak a),
+\]
+and \(\beta\) is imaginary if and only if
+\[
+\alpha=\sum_{j\in S}\frac{\langle\alpha,j^\vee\rangle}{2}j.
+\]
+
+**Proof.** The root correspondence supplies \(\alpha\). Write
+\[
+H=H_0+\sum_{j\in S}\frac{j(H)}2j^\vee,
+\qquad H_0\in\bigcap_{j\in S}\ker j.
+\]
+The involution negates \(cH_0=H_0\) and fixes each \(c(j^\vee)\).
+Consequently invariance of the transported root under \(\theta\) is
+equivalent to the vanishing of \(\alpha\) on the common kernel.
+Evaluating the displayed decomposition proves that this vanishing is
+equivalent to the asserted root expansion. \(\square\)
+
+**Lemma.** Let \(u,v\) be orthogonal roots of a crystallographic root
+system, and suppose that \(\delta=(ru+sv)/2\) is a root for signs
+\(r,s\in\{1,-1\}\). There is a root \(\alpha\) of the same length
+as \(\delta\) satisfying \(u+v=2\alpha\).
+
+**Proof.** Pairing with the end coroots gives
+\(\langle\delta,u^\vee\rangle=r\) and
+\(\langle\delta,v^\vee\rangle=s\). For the ordered sign pairs
+\((1,1),(1,-1),(-1,1),(-1,-1)\), take
+\(\alpha=\delta,s_v\delta,s_u\delta,-\delta\), respectively.
+The reflection formula gives \(u+v=2\alpha\) in each case, and
+Weyl invariance preserves the length. \(\square\)
+
+**Lemma.** Let \(R\) be a finite reduced irreducible crystallographic
+root system other than \(G_2\), and let \(\ell\) be squared root
+length for a positive invariant form. For all roots \(i,j\) with
+\(\ell(i)<\ell(j)\), one has \(\ell(j)=2\ell(i)\).
+
+**Proof.** By irreducibility, there is a Weyl translate \(k\) of
+\(j\) that is not orthogonal to \(i\). The classification of
+crystallographic Cartan integers, together with
+\(\ell(i)<\ell(k)\), gives
+\(\langle i,k^\vee\rangle\in\{1,-1\}\). Exclusion of \(G_2\)
+bounds the absolute value of \(\langle k,i^\vee\rangle\) by two.
+The two Cartan integers have the same sign. Their absolute values
+cannot both be one, since their ratio is \(\ell(k)/\ell(i)>1\).
+Consequently that ratio is two. Weyl invariance gives
+\(\ell(k)=\ell(j)\), completing the proof. \(\square\)
+
+
+**Proposition (Conjugacy in the original central double cover).**
+Let \(p:\widetilde G\to G\) be a smooth central double cover of
+finite-dimensional real Lie groups with semisimple Lie algebras. Suppose
+that \(G\) admits a faithful smooth real matrix representation. Let
+\(\Theta\) be a smooth automorphism with smooth inverse whose
+differential is a Cartan involution, and suppose that
+\(K=G^\Theta\) is compact. Put \(\widetilde K=p^{-1}(K)\).
+Let \(\vartheta\) be the Lie algebra automorphism defined by
+\(dp\circ\vartheta=d\Theta\circ dp\), and write
+\(\widetilde{\mathfrak k}\) for its fixed Lie subalgebra.
+For \(j=1,2\), let \(\mathfrak b_j\) be a real Cartan subalgebra
+such that \(\mathfrak t_j=\mathfrak b_j\cap
+\widetilde{\mathfrak k}\) is self-centralizing in
+\(\widetilde{\mathfrak k}\); that is,
+\[
+\{X\in\widetilde{\mathfrak k}:[X,\mathfrak t_j]=0\}
+=\mathfrak t_j.
+\]
+There exists \(k\in\widetilde K^0\) such that
+\(\operatorname{Ad}(k)\mathfrak b_1=\mathfrak b_2\).
+
+**Proof.** The covering differential identifies the Killing forms and
+intertwines the two involutions, so \(\vartheta\) is a Cartan
+involution. The inverse image \(\widetilde K\) is compact because
+\(p\) is a finite covering. Pull back the faithful matrix
+representation along \(p\). The resulting smooth homomorphism has
+finite kernel, hence injective differential. The adjoint action of
+\(\widetilde K\) preserves \(\widetilde{\mathfrak k}\), and
+\(\exp(tX)\in\widetilde K^0\) for every
+\(X\in\widetilde{\mathfrak k}\) and \(t\in\mathbb R\), by
+naturality of the exponential. The compact adjoint conjugacy theorem,
+applied to the negative Killing form on
+\(\widetilde{\mathfrak k}\), therefore conjugates
+\(\mathfrak t_1\) to \(\mathfrak t_2\) by an element of
+\(\widetilde K^0\). Each \(\mathfrak b_j\) is the centralizer
+of \(\mathfrak t_j\) in the full real Lie algebra, by the
+self-centralizing fixed-part lemma. The same adjoint action consequently
+conjugates \(\mathfrak b_1\) to \(\mathfrak b_2\).
+\(\square\)
+
+
+**Proposition (A prescribed maximal-length generator in the cover).**
+Retain the covering groups, involutions, compactness, and faithful
+representation hypotheses of the preceding proposition. Let
+\(\mathfrak a\) be a split real Cartan subalgebra of
+\(\operatorname{Lie}(\widetilde G)\), negated by
+\(\vartheta\). For each root \(\eta\) of \(\mathfrak a\),
+fix a nonzero homomorphism
+\(\varphi_\eta:\mathfrak{sl}_2(\mathbb R)\to
+\operatorname{Lie}(\widetilde G)\) such that
+\(\varphi_\eta(E)\) belongs to the \(\eta\)-root space and
+\(\varphi_\eta(-A^{\mathsf T})=\vartheta\varphi_\eta(A)\)
+for every \(A\in\mathfrak{sl}_2(\mathbb R)\). Put
+\(Z_\eta=\varphi_\eta(E-F)\). Suppose that \(\alpha\) has
+maximal canonical squared length among all roots of \(\mathfrak a\).
+Let \(\mathfrak b\) be any \(\vartheta\)-stable real Cartan
+whose fixed part is self-centralizing in
+\(\widetilde{\mathfrak k}\). There are
+\(k\in\widetilde K^0\) and a noncompact imaginary root
+\(\beta\) of \(\mathfrak b_{\mathbb C}\) such that
+\[
+\beta^\vee=\operatorname{Ad}(k)(iZ_\alpha).
+\]
+The root \(\beta\) has maximal canonical squared length among
+all roots of \(\mathfrak b_{\mathbb C}\).
+
+**Proof.** The fundamental Cartan theorem with a prescribed
+maximal-length root supplies a fundamental Cartan
+\(\mathfrak b_1\) and a noncompact imaginary root there whose
+coroot is \(iZ_\alpha\) and whose canonical squared length is
+maximal. The preceding covering-group conjugacy proposition gives
+\(k\in\widetilde K^0\) carrying \(\mathfrak b_1\) to
+\(\mathfrak b\). Naturality of the adjoint action under \(p\),
+and the identity \(\Theta(p(k))=p(k)\), show that
+\(\operatorname{Ad}(k)\) commutes with \(\vartheta\).
+Consequently the induced correspondence of roots preserves imaginary
+roots and their compact or noncompact character. It also preserves
+coroots and canonical squared root lengths. Transporting the selected
+root proves the assertion. \(\square\)
+
+
+**Proposition (Conjugacy into the split Cartan in the cover).**
+Retain the covering-group hypotheses of the preceding two propositions.
+Let \(\mathfrak a\) be a real Lie subalgebra negated by
+\(\vartheta\), and let \(H\in\mathfrak a\) have centralizer
+exactly \(\mathfrak a\) in \(\operatorname{Lie}(\widetilde G)\).
+For every \(X\in\operatorname{Lie}(\widetilde G)\) satisfying
+\(\vartheta X=-X\), there exists \(k\in\widetilde K^0\) with
+\(\operatorname{Ad}(k)X\in\mathfrak a\).
+
+**Proof.** Write \(B\) for the Killing form on the covering Lie
+algebra. Its restriction to \(\widetilde{\mathfrak k}\) is
+negative definite. The compact adjoint stationary-pairing theorem,
+applied to \(B(H,\operatorname{Ad}(k)X)\) on
+\(\widetilde K^0\), gives \(k\) such that
+\[
+B(H,[Z,\operatorname{Ad}(k)X])=0
+\qquad(Z\in\widetilde{\mathfrak k}).
+\]
+Put \(Y=\operatorname{Ad}(k)X\). Since the adjoint action
+commutes with \(\vartheta\), both \(H\) and \(Y\) are
+negated by \(\vartheta\); hence \([H,Y]\) is fixed.
+Taking \(Z=[H,Y]\) and using invariance of \(B\) gives
+\(B([H,Y],[H,Y])=0\). Negative definiteness implies
+\([H,Y]=0\), so \(Y\in\mathfrak a\).
+The stationary-pairing theorem applies to the pullback of the faithful
+base representation because that pullback has finite kernel and
+injective differential; the required exponential paths lie in
+\(\widetilde K^0\), as in the covering-group Cartan-conjugacy
+proposition. \(\square\)
+
+**Proposition (The maximal-length noncompact converse in the cover).**
+Retain the covering-group hypotheses, split Cartan
+\(\mathfrak a\), and normalized homomorphisms \(\varphi_\eta\)
+of the prescribed-generator proposition. Let \(\mathfrak b\) be a
+real Lie subalgebra whose complexification is a Cartan subalgebra.
+Let \(\beta\) be a noncompact root of
+\(\mathfrak b_{\mathbb C}\) having maximal canonical squared
+length among its roots. Then there exist \(k\in\widetilde K^0\)
+and a root \(\alpha\) of \(\mathfrak a\) such that
+\[
+\operatorname{Ad}(k)\beta^\vee=iZ_\alpha
+\quad\text{or}\quad
+\operatorname{Ad}(k)\beta^\vee=-iZ_\alpha.
+\]
+
+**Proof.** The maximal-length noncompact-coroot theorem supplies a real
+\(\mathfrak{sl}_2\)-triple \((H,X,Y)\) with
+\(\vartheta H=-H\), \(\vartheta X=-Y\), and
+\(\beta^\vee=i(X-Y)\). The adjoint eigenspace of \(H\) for
+the eigenvalue \(2\) is the real line spanned by \(X\).
+Choose a regular element of the split Cartan, whose centralizer is that
+Cartan, and apply the preceding proposition to conjugate \(H\) into
+\(\mathfrak a\). The conjugated triple remains compatible with
+\(\vartheta\), and its eigenspace for the eigenvalue \(2\) remains
+one-dimensional. Sign uniqueness of normalized root triples therefore
+identifies its compact generator with \(Z_\alpha\) or
+\(-Z_\alpha\) for some root \(\alpha\). Complex linearity
+of the adjoint action gives the asserted equality. \(\square\)

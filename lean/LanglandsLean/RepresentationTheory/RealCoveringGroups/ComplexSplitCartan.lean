@@ -391,16 +391,17 @@ theorem exists_cayleyCartan_rootEquiv_preserves_length
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Scalar extension commutes with the image of a real Lie subalgebra
-under a real Lie automorphism.
+under a real Lie isomorphism.
 
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem complexifiedLieSubalgebra_map_lieEquiv
-    (a : LieSubalgebra ℝ L) (c : L ≃ₗ⁅ℝ⁆ L) :
+    {U V : Type*} [LieRing U] [LieAlgebra ℝ U] [LieRing V] [LieAlgebra ℝ V]
+    (a : LieSubalgebra ℝ U) (c : U ≃ₗ⁅ℝ⁆ V) :
     complexifiedLieSubalgebra (a.map c.toLieHom) =
       (complexifiedLieSubalgebra a).map (complexificationLieEquiv c).toLieHom := by
   let C := complexificationLieEquiv c
-  have hpart (l : ℂ →ₗ[ℝ] ℝ) (z : ℂ ⊗[ℝ] L) :
+  have hpart (l : ℂ →ₗ[ℝ] ℝ) (z : ℂ ⊗[ℝ] U) :
       complexificationPart l (C z) = c (complexificationPart l z) :=
     complexificationPart_baseChange l c.toLinearEquiv.toLinearMap z
   apply le_antisymm

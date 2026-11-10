@@ -12,6 +12,7 @@ uses:
 lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.InducedActionReparametrization
   declarations:
     - Langlands.RealCoveringGroups.rightTranslationDerivative
     - Langlands.RealCoveringGroups.rightTranslationDerivative_eq_invariantField
@@ -25,6 +26,7 @@ lean:
     - Langlands.RealCoveringGroups.differentiatedInducedAction_covariant
     - Langlands.RealCoveringGroups.differentiatedInducedAction_eq_finiteOrbitDerivative
     - Langlands.RealCoveringGroups.differentiatedInducedAction_intertwiningMap_finiteOrbitDerivative
+    - Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_comp_surjective
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -80,6 +82,20 @@ by real linearity in \(Y\). For \(k\in K\), covariance sends \(D_Yw\) to
 Thus \(U\) is \(K\)-invariant. Since each \(D_X\) is complex linear in
 the function, the bracket and covariance identities extend to the
 complexification. \(\square\)
+
+**Corollary.** Let \(q:K'\to K\) be a surjective group homomorphism, and
+let \(i:K\to G\) determine the compact action on the induced space. The
+identity on the original functions identifies the smooth finite induced
+space for \(i\circ q\) with the pullback along \(q\) of the smooth finite
+induced space for \(i\). This identification intertwines the complexified
+Lie algebra actions of \(G\).
+
+**Proof.** The two spaces have the same functions by the
+[[node:unitary_shimura.smooth_compact_realization|surjective change of the acting group]].
+For each real Lie algebra element \(X\), the value \((D_Xf)(g)\) is
+computed from the same function \(f\) and the same right translation in
+\(G\). Hence the identification commutes with \(D_X\). Complex linearity
+gives the assertion for the complexified Lie algebra. \(\square\)
 
 **Proposition.** Let \(i:K\to G\) be a smooth homomorphism of real Lie
 groups. Let \(S\) be a smooth finite-dimensional \(K\)-invariant subspace

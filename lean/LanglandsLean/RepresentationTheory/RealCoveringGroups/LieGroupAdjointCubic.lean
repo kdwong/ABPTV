@@ -119,4 +119,64 @@ theorem lieAdjoint_lieGroupExp_smul_eq_of_cubic
   simp only [map_add, map_smul, d.map_lie, Ring.lie_def, LinearMap.sub_apply,
     LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
 
+
+omit [FiniteDimensional ℝ E] in
+set_option backward.isDefEq.respectTransparency false in
+/-- A smooth realization with finite kernel detects the adjoint action of
+a group exponential by conjugation in its complete normed algebra.
+
+Blueprint: unitary_shimura.long_root_compact_adjoint
+-/
+theorem lieAdjoint_lieGroupExp_smul_eq_iff_of_finite_ker
+    (ρ : G →* Aˣ) (hρ : ContMDiff I 𝓘(ℝ, A) ∞ ρ) [Finite ρ.ker]
+    (Z X U : GroupLieAlgebra I G) (t : ℝ) :
+    let d := (LieGroups.unitsLieAlgebraEquiv (A := A)).toLieHom.comp (LieGroups.homLieHom ρ hρ)
+    LieGroups.lieAdjoint (I := I) (lieGroupExp (I := I) (t • Z)) X = U ↔
+      NormedSpace.exp (t • d Z) * d X * NormedSpace.exp ((-t) • d Z) = d U := by
+  let d := (LieGroups.unitsLieAlgebraEquiv (A := A)).toLieHom.comp (LieGroups.homLieHom ρ hρ)
+  have hdi : Function.Injective d :=
+    (LieGroups.unitsLieAlgebraEquiv (A := A)).injective.comp
+      (injective_mfderiv_of_finite_ker ρ hρ)
+  have hexp (s : ℝ) : (↑(ρ (lieGroupExp (I := I) (s • Z))) : A) =
+      NormedSpace.exp (s • d Z) := by
+    rw [lieGroupExp_naturality ρ hρ, units_val_lieGroupExp]
+    change NormedSpace.exp (d (s • Z)) = _
+    rw [map_smul]
+  have hInv : (↑((ρ (lieGroupExp (I := I) (t • Z)))⁻¹) : A) =
+      NormedSpace.exp ((-t) • d Z) := by
+    rw [← map_inv, ← lieGroupExp_neg, ← neg_smul]
+    exact hexp (-t)
+  have hAdj : d (LieGroups.lieAdjoint (I := I) (lieGroupExp (I := I) (t • Z)) X) =
+      NormedSpace.exp (t • d Z) * d X * NormedSpace.exp ((-t) • d Z) := by
+    change LieGroups.unitsLieAlgebraEquiv (LieGroups.homLieDifferential ρ _) = _
+    rw [LieGroups.homLieDifferential_adjoint ρ hρ, unitsLieAlgebraEquiv_lieAdjoint]
+    change (↑(ρ (lieGroupExp (I := I) (t • Z))) : A) * d X *
+      (↑((ρ (lieGroupExp (I := I) (t • Z)))⁻¹) : A) = _
+    rw [hexp, hInv]
+  change _ ↔ NormedSpace.exp (t • d Z) * d X * NormedSpace.exp ((-t) • d Z) = d U
+  rw [← hAdj, hdi.eq_iff]
+
+omit [FiniteDimensional ℝ E] in
+set_option backward.isDefEq.respectTransparency false in
+/-- For a smooth homomorphism with finite kernel, the adjoint action of an
+exponential obeys the sine and cosine formula under the cubic bracket identity.
+
+Blueprint: unitary_shimura.long_root_compact_adjoint
+-/
+theorem lieAdjoint_lieGroupExp_smul_eq_of_cubic_of_finite_ker
+    (ρ : G →* Aˣ) (hρ : ContMDiff I 𝓘(ℝ, A) ∞ ρ) [Finite ρ.ker]
+    (Z X : GroupLieAlgebra I G) (hc : ⁅Z, ⁅Z, ⁅Z, X⁆⁆⁆ = -⁅Z, X⁆) (t : ℝ) :
+    LieGroups.lieAdjoint (I := I) (lieGroupExp (I := I) (t • Z)) X =
+      X + Real.sin t • ⁅Z, X⁆ + (1 - Real.cos t) • ⁅Z, ⁅Z, X⁆⁆ := by
+  let d := (LieGroups.unitsLieAlgebraEquiv (A := A)).toLieHom.comp (LieGroups.homLieHom ρ hρ)
+  have hdc : let T := LinearMap.mulLeft ℝ (d Z) - LinearMap.mulRight ℝ (d Z)
+             T (T (T (d X))) = -T (d X) := by
+    simpa only [d.map_lie, map_neg, Ring.lie_def, LinearMap.sub_apply,
+      LinearMap.mulLeft_apply, LinearMap.mulRight_apply] using congrArg d hc
+  apply (lieAdjoint_lieGroupExp_smul_eq_iff_of_finite_ker ρ hρ Z X _ t).mpr
+  change NormedSpace.exp (t • d Z) * d X * NormedSpace.exp ((-t) • d Z) = d _
+  rw [exp_conj_eq_of_adjoint_cubic _ _ hdc]
+  simp only [map_add, map_smul, d.map_lie, Ring.lie_def, LinearMap.sub_apply,
+    LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
+
 end Langlands.RealCoveringGroups

@@ -36,10 +36,16 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterSpecialization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMorphisms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanWeights
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalSpecializationLieAlgebra
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationProduct
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationDominance
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanCentralizer
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanExponentialCentralizer
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RegularCartanFiltration
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRootSubgroups
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanExponentialDeterminant
@@ -74,6 +80,10 @@ lean:
     - Langlands.RealCoveringGroups.exists_cocharacterFiltration_imaginaryParameterRadical
     - Langlands.RealCoveringGroups.root_imaginaryParameterElement_pos_iff
     - Langlands.RealCoveringGroups.strictWeightRaising_eq_iSup_positiveRootSpace
+    - Langlands.RealCoveringGroups.matrix_weight_sub_eq_of_mem_rootSpace
+    - Langlands.RealCoveringGroups.strictWeightRaising_eq_iSup_positiveRootSpace_of_diagonal
+    - Langlands.RealCoveringGroups.specializationKernel_realDifferential_range_eq_positiveRootSpaces_of_diagonal
+    - Langlands.RealCoveringGroups.filtration_realDifferential_range_eq_cartan_sup_positiveRootSpaces
     - Langlands.RealCoveringGroups.det_eq_prod_of_rootSpace_scalars
     - Langlands.RealCoveringGroups.mem_specializationKernel_realDifferential_range_iff
     - Langlands.RealCoveringGroups.specializationKernel_realDifferential_range_eq_iSup_positiveRootSpace
@@ -100,6 +110,13 @@ lean:
     - Langlands.RealCoveringGroups.geometricallyConnected_of_connected_algClosed_scalarExtension
     - Langlands.RealCoveringGroups.algebraicCentralizer_imaginaryParameter_geometricallyConnected
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular
+    - Langlands.RealCoveringGroups.lie_eq_smul_of_mem_rootSpace_of_diagonal
+    - Langlands.RealCoveringGroups.ker_toEnd_eq_cartan_of_regular_of_diagonal
+    - Langlands.RealCoveringGroups.algebraicCentralizer_exp_realDifferential_range_eq_ker_toEnd
+    - Langlands.RealCoveringGroups.isDominant_scalarExtension_oppositeSpecializationProduct_of_diagonal
+    - Langlands.RealCoveringGroups.algebraicCentralizer_exp_geometricallyConnected_of_splitCartan
+    - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots
+    - Langlands.RealCoveringGroups.exists_regularCartan_filtration_splitTorus_projection
     - Langlands.RealCoveringGroups.isSolvable_cocharacterFiltration_points_of_splitTorus_specialization
     - Langlands.RealCoveringGroups.subgroupScheme_le_of_open_realPoints_subset
     - Langlands.RealCoveringGroups.subgroupScheme_le_of_spanning_exponentialLines
@@ -889,6 +906,222 @@ geometrically connected closed normal unipotent subgroup by the
 preceding results. It is therefore the greatest such subgroup.
 \(\square\)
 
+**Definition.** Let \(\mathfrak g\) be a finite-dimensional real Lie
+algebra with Cartan subalgebra \(\mathfrak a\). For a map
+\(\chi:\mathfrak a\to\mathbb R\), put
+\[
+\mathfrak g_\chi=\{x\in\mathfrak g:
+\text{ for every }h\in\mathfrak a\text{ there exists }k\in\mathbb N
+\text{ such that }(\operatorname{ad}h-\chi(h)\operatorname{id})^k x=0\}.
+\]
+This is the generalized weight space of \(\chi\). Write
+\(\Phi=\{\chi:\mathfrak a\to\mathbb R:
+\chi\ne0,\ \mathfrak g_\chi\ne\{0\}\}\).
+
+**Lemma (matrix entries of generalized weight vectors).** Let \(n\)
+be a nonnegative integer, let \(H\in\mathfrak a\), let
+\(D:\mathfrak g\to\mathfrak{gl}_n(\mathbb R)\) be a Lie algebra
+homomorphism, and suppose that
+\(D(H)=\operatorname{diag}(w_1,\ldots,w_n)\), where
+\(w_1,\ldots,w_n\in\mathbb R\). If \(x\in\mathfrak g_\chi\)
+and \(D(x)_{ij}\ne0\), then \(w_i-w_j=\chi(H)\).
+
+**Proof.** Put \(A=\operatorname{ad}H-\chi(H)\operatorname{id}\).
+The matrix commutator formula gives
+\[
+D(Ay)_{ij}=(w_i-w_j-\chi(H))D(y)_{ij}
+\qquad(y\in\mathfrak g).
+\]
+Induction gives, for every \(k\in\mathbb N\),
+\[
+D(A^k x)_{ij}=(w_i-w_j-\chi(H))^kD(x)_{ij}.
+\]
+Choose \(k\) with \(A^k x=0\), as permitted by the definition of
+\(\mathfrak g_\chi\). Since \(D(x)_{ij}\ne0\), the displayed
+identity forces \((w_i-w_j-\chi(H))^k=0\), and hence
+\(w_i-w_j=\chi(H)\). \(\square\)
+
+**Proposition (positive generalized weight spaces).** Retain this
+notation. Suppose that \(\operatorname{ad}h\) is triangularizable
+over \(\mathbb R\) for every \(h\in\mathfrak a\), and that
+\(D\) is injective. Define
+\[
+V_w=\{x\in\mathfrak g:D(x)_{ij}=0
+\text{ whenever }w_i\leq w_j\}.
+\]
+Then
+\[
+V_w=\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}\mathfrak g_\chi.
+\]
+
+**Proof.** The zero generalized weight space is \(\mathfrak a\).
+Apply the lemma to each \(h\in\mathfrak a\), with generalized
+weight zero. The matrix \(D(h)\) has entries only where
+\(w_i=w_j\). Consequently left and right multiplication by
+\(D(h)\) preserve the matrix condition defining \(V_w\).
+Indeed, if \(w_i\leq w_j\), a nonzero factor \(D(h)_{ik}\)
+requires \(w_k=w_i\leq w_j\), whereas a nonzero factor
+\(D(h)_{kj}\) requires \(w_i\leq w_j=w_k\). In each case the
+other factor vanishes for a vector of \(V_w\). Thus \(V_w\)
+is stable under the adjoint action of \(\mathfrak a\).
+
+The generalized weight decomposition for a triangularizable
+representation of a nilpotent Lie algebra gives
+\[
+V_w=\sum_\chi(V_w\cap\mathfrak g_\chi).
+\]
+If \(\chi(H)>0\), the lemma gives
+\(\mathfrak g_\chi\subseteq V_w\). If \(\chi(H)\leq0\) and
+\(x\in V_w\cap\mathfrak g_\chi\), every nonzero entry of
+\(D(x)\) would satisfy both \(w_i>w_j\) and
+\(w_i-w_j=\chi(H)\leq0\), a contradiction. Hence \(D(x)=0\)
+and \(x=0\), by injectivity. This proves the asserted sum.
+\(\square\)
+
+**Theorem (the specialization kernel at an arbitrary Cartan element).**
+Let \(G\) be a smooth affine real algebraic group, put
+\(\mathfrak g=\operatorname{Lie}(G(\mathbb R))\), and let
+\(\mathfrak a\) be a Cartan subalgebra such that
+\(\operatorname{ad}h\) is triangularizable over \(\mathbb R\)
+for every \(h\in\mathfrak a\). Fix \(H\in\mathfrak a\).
+Let \(n\) be a nonnegative integer and let
+\(f:G\hookrightarrow\operatorname{GL}_n\) be a closed
+algebraic embedding, and suppose that real numbers \(w_i\)
+satisfy
+\[
+f(\exp(tH))=\operatorname{diag}(e^{tw_1},\ldots,e^{tw_n})
+\qquad(t\in\mathbb R).
+\]
+Let \(m_i\in\mathbb Z\) satisfy
+\(m_i<m_j\Longleftrightarrow w_i<w_j\) for all \(i,j\).
+Let \(P\leq G\) be the closed weight-filtration subgroup defined
+by \(f\) and the weights \(m_i\). Let \(r:P\to P\) be an
+algebraic homomorphism whose matrix on every algebra-valued point
+is obtained by retaining precisely the entries with equal weights.
+Put \(U=\ker r\), and suppose that \(U\) is smooth. Then the
+differential image of the original inclusion \(U\hookrightarrow G\)
+is
+\[
+\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}\mathfrak g_\chi.
+\]
+
+**Proof.** Let \(D=df_1\). Naturality of the exponential and the
+given formula, differentiated at \(t=0\), give
+\(D(H)=\operatorname{diag}(w_1,\ldots,w_n)\). The homomorphism
+\(D\) is injective because \(f\) is a closed embedding. The
+dual-number criterion for the original specialization kernel gives
+\[
+x\in\operatorname{im}\bigl(\operatorname{Lie}(U(\mathbb R))
+\to\mathfrak g\bigr)
+\quad\Longleftrightarrow\quad
+D(x)_{ij}=0\text{ whenever }m_i\leq m_j.
+\]
+The order equivalence identifies these inequalities with
+\(w_i\leq w_j\). Apply the preceding proposition. \(\square\)
+
+**Corollary (the filtration differential image).** Retain the
+hypotheses of the theorem and suppose also that \(P\) is smooth.
+Let \(T\) be a smooth affine real algebraic group. Suppose that
+algebraic homomorphisms \(s:T\to P\) and \(p:P\to T\) satisfy
+\[
+p\circ s=\operatorname{id}_T,\qquad r=s\circ p.
+\]
+Let \(j:T\to G\) be the composite of \(s\) with the original
+inclusion of \(P\), and suppose that
+\(\operatorname{im}(dj_1)=\mathfrak a\). Then the differential
+image of the original inclusion \(P\hookrightarrow G\) is
+\[
+\mathfrak a+
+\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}\mathfrak g_\chi.
+\]
+
+**Proof.** Differentiating \(p\circ s=\operatorname{id}_T\)
+gives \(dp_1\,ds_1=\operatorname{id}\). Every
+\(v\in\operatorname{Lie}(P(\mathbb R))\) has the decomposition
+\[
+v=(v-ds_1dp_1v)+ds_1dp_1v.
+\]
+The first summand belongs to \(\ker(dr_1)\), which is the
+differential image of \(\operatorname{Lie}(U(\mathbb R))\)
+because \(U\) is the smooth algebraic kernel. The second summand
+belongs to the image of \(ds_1\). The chain rule for the original
+inclusions therefore expresses the differential image of \(P\)
+as the sum of the differential images of \(U\) and \(T\).
+Apply the theorem and the prescribed equality
+\(\operatorname{im}(dj_1)=\mathfrak a\). \(\square\)
+
+**Lemma (the diagonal Cartan action).** Let \(\mathfrak g\) be a
+real Lie algebra with Cartan subalgebra \(\mathfrak a\), and let
+\(H\in\mathfrak a\). Suppose that an injective Lie homomorphism
+\(D:\mathfrak g\to\mathfrak{gl}_n(\mathbb R)\) satisfies
+\(D(H)=\operatorname{diag}(w_1,\ldots,w_n)\). For every
+generalized weight \(\chi:\mathfrak a\to\mathbb R\) and every
+\(x\in\mathfrak g_\chi\), one has
+\[
+[H,x]=\chi(H)x.
+\]
+
+**Proof.** The preceding matrix weight calculation gives
+\(w_i-w_j=\chi(H)\) whenever \(D(x)_{ij}\ne0\). At a zero
+entry both sides of
+\[
+[D(H),D(x)]_{ij}=(w_i-w_j)D(x)_{ij}
+=\chi(H)D(x)_{ij}
+\]
+are zero. Hence \(D([H,x])=D(\chi(H)x)\), and injectivity
+of \(D\) gives the assertion. \(\square\)
+
+**Corollary (the regular Lie centralizer).** Retain the notation of
+the lemma. Suppose that \(\mathfrak g\) is finite-dimensional,
+that \(\operatorname{ad}h\) is triangularizable over
+\(\mathbb R\) for every \(h\in\mathfrak a\), and that
+\(\alpha(H)\ne0\) for every nonzero root \(\alpha\).
+Then \(\ker(\operatorname{ad}H)=\mathfrak a\).
+
+**Proof.** The zero generalized weight space is \(\mathfrak a\).
+The lemma therefore gives \([H,\mathfrak a]=0\). The kernel
+\(W=\ker(\operatorname{ad}H)\) is stable under
+\(\mathfrak a\): for \(h\in\mathfrak a\) and \(x\in W\),
+the Jacobi identity gives
+\[
+[H,[h,x]]=[[H,h],x]+[h,[H,x]]=0.
+\]
+The generalized weight decomposition thus gives
+\(W=\sum_\chi(W\cap\mathfrak g_\chi)\). If \(\chi\ne0\),
+the lemma and regularity imply that
+\(0=[H,x]=\chi(H)x\) only when \(x=0\). The zero-weight
+summand is \(\mathfrak a\), which proves the equality.
+\(\square\)
+
+**Lemma (the exponential centralizer differential).** Let \(G\) be
+a smooth affine real algebraic group, let \(j:A\to G\) be an
+algebraic homomorphism from a split real torus, and let
+\(H\in\operatorname{im}(dj_1)\). Put
+\(L=Z_G(\exp H)\). Under the differential of the original
+inclusion \(L\hookrightarrow G\), the image of
+\(\operatorname{Lie}(L(\mathbb R))\) is
+\(\ker(\operatorname{ad}H)\).
+
+**Proof.** The algebraic centralizer \(L\) is smooth by the
+split-torus exponential smoothness theorem. Its real points are the
+centralizer of the entire line \(\exp(\mathbb R H)\), by the
+[[node:unitary_shimura.algebraic_imaginary_centralizer|split-torus centralizer comparison]].
+Differentiation of curves in this group centralizer puts the
+inclusion differential image in \(\ker(\operatorname{ad}H)\).
+For this assertion one may pass through a faithful smooth matrix
+representation: differentiating commutation with every
+\(\exp(tH)\) gives precisely \([H,X]=0\).
+
+Conversely, suppose that \([H,X]=0\). In a faithful smooth
+matrix representation, the commuting tangent matrices have
+commuting exponentials. Hence \(\exp H\) commutes with
+\(\exp(tX)\) for every \(t\in\mathbb R\). Differentiating
+at zero gives \(\operatorname{Ad}(\exp H)X=X\). The smooth
+algebraic centralizer is the equalizer of conjugation by
+\(\exp H\) and the identity. The differential equalizer
+criterion therefore puts \(X\) in its inclusion differential
+image. This proves the reverse inclusion. \(\square\)
+
 **Proposition.** Let \(G\) be a smooth affine real algebraic group with
 semisimple Lie algebra \(\mathfrak g\), and let \(\mathfrak a\) be a
 split Cartan subalgebra of \(\mathfrak g\). Let \(\nu\colon
@@ -1142,24 +1375,53 @@ Consequently \(a\) preserves \(C=\overline{\{\xi\}}\), and
 so \(C=D\).
 \(\square\)
 
-**Proposition.** In the specialization splitting for the imaginary
-part of a parameter \(\nu\) on the original split Cartan, let
-\(P_+\) be the filtration subgroup and let \(U_-\) be the kernel of
-specialization for the opposite weights. Assume the ambient smooth
-affine real algebraic group \(G\) is geometrically connected. Then
+**Proposition (opposite multiplication for a split Cartan element).**
+Let \(G\) be a smooth geometrically connected affine real algebraic
+group. Let \(j:A\hookrightarrow G\) be a closed split torus whose
+inclusion differential has image a Cartan subalgebra
+\(\mathfrak a\subseteq\mathfrak g=\operatorname{Lie}(G(\mathbb R))\),
+and suppose that \(\operatorname{ad}h\) is triangularizable over
+\(\mathbb R\) for every \(h\in\mathfrak a\). Fix
+\(H\in\mathfrak a\), and choose a faithful diagonal realization
+and an ordered cocharacter of \(A\) as in the
+[[node:unitary_shimura.algebraic_imaginary_centralizer|ordered cocharacter theorem]].
+Let \(P_+\) and \(P_-\) be the filtration subgroups for the
+integral weights and their negatives, respectively. Let \(U_+\)
+and \(U_-\) be their specialization kernels, and put
+\(L=Z_G(\exp H)\). Then multiplication
 \[
 \mu\colon U_-\times_{\mathbb R}P_+\longrightarrow G
 \]
 is dominant after every field extension of \(\mathbb R\).
 
 **Proof.** The opposite weights are obtained by composing the
-cocharacter with inversion on \(\mathbb G_m\). The real exponential
-weights change sign under replacement of \(\nu\) by \(-\nu\). Thus the
-differential image of \(U_-(\mathbb R)\) is the sum of the root
-spaces with \(\operatorname{Im}\nu(\alpha^\vee)<0\). The differential
-image of \(P_+(\mathbb R)\) consists of the Cartan and the root spaces
-with \(\operatorname{Im}\nu(\alpha^\vee)\geq 0\). These images span
-the Lie algebra of \(G(\mathbb R)\).
+cocharacter with inversion on \(\mathbb G_m\); the real
+exponential weights change sign under \(H\mapsto-H\). The
+specialization kernels are smooth, and their differential images are
+\[
+\operatorname{im}(dU_-)=\sum_{\alpha(H)<0}\mathfrak g_\alpha,
+\qquad
+\operatorname{im}(dU_+)=\sum_{\alpha(H)>0}\mathfrak g_\alpha.
+\]
+The algebraic specialization is split by \(L\). Its differential
+therefore gives
+\[
+\operatorname{im}(dP_+)=
+\operatorname{im}(dU_+)+\operatorname{im}(dL)
+=\sum_{\alpha(H)>0}\mathfrak g_\alpha+
+\ker(\operatorname{ad}H).
+\]
+Here every differential is that of the original inclusion into
+\(G\), and the last equality is the exponential centralizer
+differential lemma. The diagonal Cartan action lemma puts every
+generalized weight space of value zero on \(H\) in this kernel.
+Every weight of negative value occurs in \(\operatorname{im}(dU_-)\),
+and every weight of positive value occurs in
+\(\operatorname{im}(dU_+)\). The generalized weight decomposition
+thus gives
+\[
+\operatorname{im}(dU_-)+\operatorname{im}(dP_+)=\mathfrak g.
+\]
 
 The map on the product of the two real Lie algebras obtained by
 exponentiating and multiplying has differential at zero equal to the
@@ -1172,7 +1434,8 @@ Consequently the homomorphism of affine coordinate algebras induced by
 preserves this injection and hence preserves dominance.
 \(\square\)
 
-**Corollary.** The algebraic Levi \(L=Z_G(\exp H_\nu)\) is
+**Corollary (geometric connectedness).** The algebraic centralizer
+\(L=Z_G(\exp H)\) is
 geometrically connected under the hypotheses of the preceding
 proposition.
 
@@ -1191,23 +1454,67 @@ descends from \(L_{\overline B}\) to \(L_B\), proving geometric
 connectedness.
 \(\square\)
 
-**Corollary.** Let \(A\) be the original split torus, and let
-\(\mathfrak a\) be the image of the differential of its inclusion.
-Retain the hypotheses of the preceding proposition. If \(H\in\mathfrak a\)
-has Lie centralizer \(\mathfrak a\), then \(Z_G(\exp H)=A\) as
-closed subgroup schemes of \(G\).
+**Corollary (the original regular torus).** Retain the hypotheses on
+\(G\), \(A\), and \(\mathfrak a\) in the preceding proposition.
+Let \(\Phi\) be the set of nonzero roots of \(\mathfrak a\).
+If \(H\in\mathfrak a\) satisfies \(\alpha(H)\ne0\) for every
+\(\alpha\in\Phi\), then
+\[
+Z_G(\exp H)=A
+\]
+as closed subgroup schemes of the original \(G\). No nondegeneracy
+of the Killing form of \(\mathfrak g\) is assumed.
 
-**Proof.** Let \(\kappa\) be the Killing form and choose the parameter
-\(\nu(X)=i\kappa(H,X)\) for \(X\in\mathfrak a\). Its imaginary
-part has Killing-form dual \(H\). By the preceding corollary and the
-smoothness theorem for the algebraic centralizer, \(Z_G(\exp H)\) is
-smooth and geometrically connected. Its Lie algebra has image
-\(\mathfrak a\) by the differential comparison and the hypothesis
-on \(H\). Algebraic subgroup inclusion from Lie inclusion gives
-\(Z_G(\exp H)\subseteq A\). Naturality of the exponential shows that
-\(\exp H\) is the image of a real point of \(A\). The torus is
-commutative, so its inclusion factors through the centralizer.
+**Proof.** The ordered diagonal realization differentiates to an
+injective matrix Lie homomorphism carrying \(H\) to a real diagonal
+matrix. The regular Lie centralizer corollary gives
+\(\ker(\operatorname{ad}H)=\mathfrak a\). The exponential
+centralizer differential lemma therefore identifies the differential
+image of \(Z_G(\exp H)\) with \(\mathfrak a\).
+
+The algebraic centralizer is smooth by the split-torus exponential
+smoothness theorem and geometrically connected by the preceding
+corollary. Algebraic subgroup inclusion from differential inclusion
+gives \(Z_G(\exp H)\subseteq A\). The original torus inclusion
+factors through \(Z_G(\exp H)\) by the split-torus exponential
+comparison. Thus \(A\subseteq Z_G(\exp H)\), proving equality.
 \(\square\)
+
+**Corollary (filtration over the original torus).** Retain the
+hypotheses on \(G\), \(A\), and \(\mathfrak a\) in the opposite
+multiplication proposition, and suppose that
+\(\alpha(H)\ne0\) for every nonzero root \(\alpha\).
+There exist an ordered cocharacter of the original \(A\), a
+faithful diagonal realization, and its closed filtration subgroup
+\(P\subseteq G\), together with algebraic homomorphisms
+\(s:A\to P\) and \(p:P\to A\), such that
+\[
+j_P\circ s=j_A,\qquad p\circ s=\operatorname{id}_A,
+\]
+and \(s\circ p\) is the original block-diagonal specialization.
+Here \(j_A\) and \(j_P\) denote the original inclusions into
+\(G\). The group \(P\) is smooth and geometrically connected.
+For every commutative real algebra \(R\), the group \(P(R)\)
+is solvable.
+
+**Proof.** Choose the ordered diagonal cocharacter from the original
+split torus. For every real unit \(u>1\), its centralizer is
+\(Z_G(\exp H)=A\), by the regular centralizer corollary.
+The algebraic specialization splitting therefore gives precisely
+the asserted section and projection onto the original torus.
+The specialization kernel is smooth. The isomorphism of schemes
+\(U\times_{\mathbb R}A\simeq P\) proves smoothness of \(P\).
+Dominance and universal injectivity of opposite multiplication imply
+that \(P\) is geometrically irreducible, by the argument in the
+geometric connectedness corollary. In particular, \(P\) is
+geometrically connected.
+
+On \(R\)-valued points, the kernel consists of matrices equal to
+the identity outside entries with strictly positive weight difference.
+Commutators successively raise the lower bound on those differences.
+Since the finite set of weights is bounded, the derived series of
+the kernel terminates. The quotient embeds in the abelian group
+\(A(R)\), so \(P(R)\) is solvable. \(\square\)
 
 **Corollary.** Suppose specialization of a cocharacter filtration
 subgroup \(P\) factors as \(P\to A\to P\), where \(A\) is a

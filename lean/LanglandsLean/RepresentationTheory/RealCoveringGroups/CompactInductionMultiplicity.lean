@@ -114,6 +114,23 @@ variable {EK HK K V : Type*} [Group K] [NormedAddCommGroup EK] [NormedSpace ℝ 
   [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V] [IsScalarTower ℝ ℂ V]
   (M : Subgroup K) (μ : Representation ℂ K V)
 
+/-- The original orbit functions of a smooth finite-dimensional compact type
+belong to the smooth compact-finite induced representation.
+
+Blueprint: unitary_shimura.smooth_compact_realization
+-/
+theorem exists_orbitFunction_smoothFiniteCoinduced_compact
+    [Module.Finite ℂ V]
+    (hμ : ∀ v : V, ContMDiff IK 𝓘(ℝ, V) ∞ (fun k ↦ μ k v)) (v : V) :
+    ∃ f : (smoothFiniteCoinducedSubrepresentation IK (MonoidHom.id K) M.subtype
+        (μ.comp M.subtype)).toSubmodule,
+      ∀ k : K, f.val.val k = μ k v := by
+  let f := orbitCoinducedMap M μ
+  have hf : f v ∈ smoothFiniteCoinducedSubrepresentation IK (MonoidHom.id K) M.subtype
+      (μ.comp M.subtype) :=
+    ⟨hμ v, f.range, ⟨v, rfl⟩, Module.Finite.range f.toLinearMap⟩
+  exact ⟨⟨f v, hf⟩, fun _ ↦ rfl⟩
+
 /-- The orbit functions of a smooth compact type belong to the smooth
 compact-finite induced representation. Hence the compact type has
 multiplicity one if its restriction to the inducing subgroup is irreducible.

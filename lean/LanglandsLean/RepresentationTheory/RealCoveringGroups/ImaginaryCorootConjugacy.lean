@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactShortCoroot
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootRankTwo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimultaneousCayleyCartan
@@ -453,5 +454,299 @@ theorem exists_compactIdentity_conjugates_short_generator_to_signed_long_sum
   rw [hrot]
   rw [hbr]
   module
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2400000 in
+/-- For a short root supported on two selected long roots, a compact
+identity-component rotation conjugates its prescribed imaginary generator
+to a compact imaginary coroot at the simultaneous Cayley Cartan.
+
+Blueprint: unitary_shimura.compact_short_coroot_of_cayley
+-/
+theorem exists_compactIdentity_conjugates_short_generator_of_cayley
+    {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
+    (θ : MulAut G) (hs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ)
+    (hi : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ.symm)
+    {n : ℕ} (ρ : G →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
+    (hρi : Function.Injective ρ)
+    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
+    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    [(IsKilling.rootSystem a).IsNotG2]
+    (ha : ∀ h : a, mulAutDifferential θ hs hi (h : GroupLieAlgebra 𝓘(ℝ, E) G) = -(h : _))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+    (hφ : ∀ j, φ j ≠ 0)
+    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace (GroupLieAlgebra 𝓘(ℝ, E) G) (j.1 : a → ℝ))
+    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = mulAutDifferential θ hs hi (φ j X))
+    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ)
+    (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
+      (IsKilling.rootSystem a).IsStronglyOrthogonal)
+    (hmax : ∀ j ∈ S, ∀ δ, B.rootLength δ ≤ B.rootLength j)
+    (α u v : a.root) (huS : u ∈ S) (hvS : v ∈ S) (huv : u ≠ v)
+    (hu : B.rootLength u = 2 * B.rootLength α) (hv : B.rootLength v = 2 * B.rootLength α)
+    (hsum : (IsKilling.rootSystem a).root u + (IsKilling.rootSystem a).root v =
+      (2 : ℝ) • (IsKilling.rootSystem a).root α)
+    (c : (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G) ≃ₗ⁅ℂ⁆
+      (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
+      c ((1 : ℂ) ⊗ₜ[ℝ] (w : GroupLieAlgebra 𝓘(ℝ, E) G)) =
+        (1 : ℂ) ⊗ₜ[ℝ] (w : GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hcH : ∀ j ∈ S,
+      c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : GroupLieAlgebra 𝓘(ℝ, E) G)) =
+      Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j))
+    (hcE : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] φ j sl2E) = (1 : ℂ) ⊗ₜ[ℝ] φ j sl2E +
+      Complex.I ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : GroupLieAlgebra 𝓘(ℝ, E) G) +
+        (1 : ℂ) ⊗ₜ[ℝ] φ j sl2F) :
+    let L := GroupLieAlgebra 𝓘(ℝ, E) G
+    let aC := complexifiedLieSubalgebra a
+    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    let bC := aC.map c.toLieHom
+    letI : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+    letI : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
+    (∀ z : bC, complexificationLieEquiv (mulAutDifferential θ hs hi) (z : ℂ ⊗[ℝ] L) ∈ bC) →
+      ∃ k : cartanFixedSubgroup θ, k ∈ connectedComponent (1 : cartanFixedSubgroup θ) ∧
+        ∃ β : bC.root,
+          ((IsKilling.coroot β.1 : bC) : ℂ ⊗[ℝ] L) =
+            complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+              (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α)) ∧
+          (∀ z : bC, ∃ z' : bC,
+            complexificationLieEquiv (mulAutDifferential θ hs hi) (z : ℂ ⊗[ℝ] L) =
+              (z' : ℂ ⊗[ℝ] L) ∧ β.1 z' = β.1 z) ∧
+          (∀ y ∈ rootSpace bC (β.1 : bC → ℂ),
+            complexificationLieEquiv (mulAutDifferential θ hs hi) y = y) ∧
+          ((IsKilling.rootSystem bC).posRootForm ℤ).rootLength β =
+            ((IsKilling.rootSystem a).posRootForm ℤ).rootLength α := by
+  intro L aC bC hstable
+  let ϑ := mulAutDifferential θ hs hi
+  let haC : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+  let hbC : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+  let hK : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
+  obtain ⟨hn, hno, hadd, hsub⟩ := hS huS hvS huv
+  have huv0 : (IsKilling.rootSystem a).pairing u v = 0 :=
+    (IsKilling.rootSystem a).pairing_eq_zero_of_add_notMem_of_sub_notMem hn hno hadd hsub
+  obtain ⟨γ, _, huEq, hvEq, huγ, hvγ, huα, hvα, hαu, hαv⟩ :=
+    exists_short_string_of_half_sum_orthogonal_long_roots a B α u v hu hv huv0 hsum
+  obtain ⟨β, hcor, hImag, hComp, hlen⟩ :=
+    exists_compact_imaginary_short_coroot_of_normalized_cayley a ϑ hθ ha φ hφ he hτ
+      B S hS hmax γ α u v huS hvS huv huEq hvEq huγ hvγ huα hvα hαu hαv c
+      hcU hcH hcE hstable
+  obtain ⟨_, _, _, _, _, hsq⟩ :=
+    exists_brackets_normalizedShortGenerators a ϑ hθ ha φ hφ he hτ γ α u v
+      huEq hvEq huγ hvγ huα hvα hαu hαv
+  have hfix : ϑ (normalizedRootGenerator (φ γ)) = normalizedRootGenerator (φ γ) := by
+    simpa only [sl2NegativeTranspose_compactGenerator, normalizedRootGenerator] using
+      (hτ γ sl2CompactGenerator).symm
+  obtain ⟨k, hk, hrot⟩ := exists_compactIdentity_adjoint_eq_half_bracket_of_square θ hs hi
+    ρ hρ hρi (normalizedRootGenerator (φ γ)) (normalizedRootGenerator (φ α)) hfix hsq
+  refine ⟨k, hk, β, ?_, hImag, hComp, hlen⟩
+  rw [hcor, complexificationLieEquiv_tmul]
+  change Complex.I ⊗ₜ[ℝ] ((2⁻¹ : ℝ) •
+    ⁅normalizedRootGenerator (φ γ), normalizedRootGenerator (φ α)⁆) =
+      Complex.I ⊗ₜ[ℝ] LieGroups.lieAdjoint (I := 𝓘(ℝ, E)) (k : G)
+        (normalizedRootGenerator (φ α))
+  rw [hrot]
+
+
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2400000 in
+/-- Every prescribed compact coroot of the short length in the selected
+long-coroot plane is conjugate, up to sign, to the normalized split generator
+by an element of the compact identity component.
+
+Blueprint: unitary_shimura.compact_short_coroot_of_cayley
+-/
+theorem exists_compactIdentity_conjugates_prescribed_compact_short_coroot_of_cayley_plane
+    {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
+    (θ : MulAut G) (hs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ)
+    (hi : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ.symm)
+    {n : ℕ} (ρ : G →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
+    (hρi : Function.Injective ρ)
+    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
+    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    [(IsKilling.rootSystem a).IsNotG2]
+    (ha : ∀ h : a, mulAutDifferential θ hs hi (h : GroupLieAlgebra 𝓘(ℝ, E) G) = -(h : _))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+    (hφ : ∀ j, φ j ≠ 0)
+    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace (GroupLieAlgebra 𝓘(ℝ, E) G) (j.1 : a → ℝ))
+    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = mulAutDifferential θ hs hi (φ j X))
+    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ)
+    (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
+      (IsKilling.rootSystem a).IsStronglyOrthogonal)
+    (hmax : ∀ j ∈ S, ∀ δ, B.rootLength δ ≤ B.rootLength j)
+    (α u v : a.root) (huS : u ∈ S) (hvS : v ∈ S) (huv : u ≠ v)
+    (hu : B.rootLength u = 2 * B.rootLength α) (hv : B.rootLength v = 2 * B.rootLength α)
+    (hsum : (IsKilling.rootSystem a).root u + (IsKilling.rootSystem a).root v =
+      (2 : ℝ) • (IsKilling.rootSystem a).root α)
+    (c : (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G) ≃ₗ⁅ℂ⁆
+      (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
+      c ((1 : ℂ) ⊗ₜ[ℝ] (w : GroupLieAlgebra 𝓘(ℝ, E) G)) =
+        (1 : ℂ) ⊗ₜ[ℝ] (w : GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hcH : ∀ j ∈ S,
+      c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : GroupLieAlgebra 𝓘(ℝ, E) G)) =
+      Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j))
+    (hcE : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] φ j sl2E) = (1 : ℂ) ⊗ₜ[ℝ] φ j sl2E +
+      Complex.I ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : GroupLieAlgebra 𝓘(ℝ, E) G) +
+        (1 : ℂ) ⊗ₜ[ℝ] φ j sl2F) :
+    let L := GroupLieAlgebra 𝓘(ℝ, E) G
+    let aC := complexifiedLieSubalgebra a
+    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    let bC := aC.map c.toLieHom
+    letI : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+    letI : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
+    (∀ z : bC, complexificationLieEquiv (mulAutDifferential θ hs hi) (z : ℂ ⊗[ℝ] L) ∈ bC) →
+      ∀ δ : bC.root,
+        ((IsKilling.rootSystem bC).posRootForm ℤ).rootLength δ =
+          ((IsKilling.rootSystem a).posRootForm ℤ).rootLength α →
+        (∃ t w : ℂ, ((IsKilling.coroot δ.1 : bC) : ℂ ⊗[ℝ] L) =
+          t • (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ u)) +
+            w • (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ v))) →
+        (∀ y ∈ rootSpace bC (δ.1 : bC → ℂ),
+          complexificationLieEquiv (mulAutDifferential θ hs hi) y = y) →
+        ∃ k : cartanFixedSubgroup θ, k ∈ connectedComponent (1 : cartanFixedSubgroup θ) ∧
+          (((IsKilling.coroot δ.1 : bC) : ℂ ⊗[ℝ] L) =
+            complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+              (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α)) ∨
+          ((IsKilling.coroot δ.1 : bC) : ℂ ⊗[ℝ] L) =
+            -complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+              (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α))) := by
+  intro L aC bC hstable δ hδlen hδplane hδC
+  let ϑ := mulAutDifferential θ hs hi
+  let haC : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+  let hbC : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+  let hK : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
+  obtain ⟨hn, hno, hadd, hsub⟩ := hS huS hvS huv
+  have huv0 : (IsKilling.rootSystem a).pairing u v = 0 :=
+    (IsKilling.rootSystem a).pairing_eq_zero_of_add_notMem_of_sub_notMem hn hno hadd hsub
+  obtain ⟨γ, _, huEq, hvEq, huγ, hvγ, huα, hvα, hαu, hαv⟩ :=
+    exists_short_string_of_half_sum_orthogonal_long_roots a B α u v hu hv huv0 hsum
+  have hsame := compact_short_coroot_eq_or_eq_neg_half_bracket_of_normalized_cayley
+    a ϑ hθ ha φ hφ he hτ B S hS hmax γ α u v huS hvS huv
+    huEq hvEq huγ hvγ huα hvα hαu hαv c hcU hcH hcE hstable δ hδlen hδplane hδC
+  obtain ⟨_, _, _, _, _, hsq⟩ :=
+    exists_brackets_normalizedShortGenerators a ϑ hθ ha φ hφ he hτ γ α u v
+      huEq hvEq huγ hvγ huα hvα hαu hαv
+  have hfix : ϑ (normalizedRootGenerator (φ γ)) = normalizedRootGenerator (φ γ) := by
+    simpa only [sl2NegativeTranspose_compactGenerator, normalizedRootGenerator] using
+      (hτ γ sl2CompactGenerator).symm
+  obtain ⟨k, hk, hrot⟩ := exists_compactIdentity_adjoint_eq_half_bracket_of_square θ hs hi
+    ρ hρ hρi (normalizedRootGenerator (φ γ)) (normalizedRootGenerator (φ α)) hfix hsq
+  have hrotC :
+      complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+        (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α)) = Complex.I ⊗ₜ[ℝ]
+          ((2⁻¹ : ℝ) • ⁅normalizedRootGenerator (φ γ), normalizedRootGenerator (φ α)⁆) := by
+    rw [complexificationLieEquiv_tmul]
+    change Complex.I ⊗ₜ[ℝ] LieGroups.lieAdjoint (I := 𝓘(ℝ, E)) (k : G)
+      (normalizedRootGenerator (φ α)) = _
+    rw [hrot]
+  refine ⟨k, hk, ?_⟩
+  rcases hsame with hsame | hsame
+  · exact Or.inl (hsame.trans hrotC.symm)
+  · exact Or.inr (hsame.trans (congrArg Neg.neg hrotC.symm))
+
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2600000 in
+/-- At the Cayley Cartan of a supplied family of maximal-length strongly
+orthogonal roots, every compact imaginary strictly short coroot is conjugate,
+up to sign, to a prescribed normalized split generator of the same root length
+by an element of the compact identity component.
+
+Blueprint: unitary_shimura.compact_short_coroot_of_cayley
+-/
+theorem exists_compactIdentity_conjugates_compact_short_coroot_of_cayley
+    {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
+    (θ : MulAut G) (hs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ)
+    (hi : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ.symm)
+    {n : ℕ} (ρ : G →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
+    (hρi : Function.Injective ρ)
+    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
+    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    [(IsKilling.rootSystem a).IsNotG2]
+    (ha : ∀ h : a, mulAutDifferential θ hs hi (h : GroupLieAlgebra 𝓘(ℝ, E) G) = -(h : _))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+    (hφ : ∀ j, φ j ≠ 0)
+    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace (GroupLieAlgebra 𝓘(ℝ, E) G) (j.1 : a → ℝ))
+    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = mulAutDifferential θ hs hi (φ j X))
+    (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
+      (IsKilling.rootSystem a).IsStronglyOrthogonal)
+    (hmax : ∀ j ∈ S, ∀ δ, ((IsKilling.rootSystem a).posRootForm ℤ).rootLength δ ≤
+      ((IsKilling.rootSystem a).posRootForm ℤ).rootLength j)
+    (c : (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G) ≃ₗ⁅ℂ⁆
+      (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
+      c ((1 : ℂ) ⊗ₜ[ℝ] (w : GroupLieAlgebra 𝓘(ℝ, E) G)) =
+        (1 : ℂ) ⊗ₜ[ℝ] (w : GroupLieAlgebra 𝓘(ℝ, E) G))
+    (hcH : ∀ j ∈ S,
+      c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : GroupLieAlgebra 𝓘(ℝ, E) G)) =
+      Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j))
+    (hcE : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] φ j sl2E) = (1 : ℂ) ⊗ₜ[ℝ] φ j sl2E +
+      Complex.I ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : GroupLieAlgebra 𝓘(ℝ, E) G) +
+        (1 : ℂ) ⊗ₜ[ℝ] φ j sl2F) :
+    let L := GroupLieAlgebra 𝓘(ℝ, E) G
+    let aC := complexifiedLieSubalgebra a
+    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    let bC := aC.map c.toLieHom
+    letI : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+    letI : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
+    (∀ z : bC, complexificationLieEquiv (mulAutDifferential θ hs hi) (z : ℂ ⊗[ℝ] L) ∈ bC) →
+      ∀ δ : bC.root,
+        (∀ z : bC, ∃ z' : bC,
+          complexificationLieEquiv (mulAutDifferential θ hs hi) (z : ℂ ⊗[ℝ] L) =
+            (z' : ℂ ⊗[ℝ] L) ∧ δ.1 z' = δ.1 z) →
+        (∀ y ∈ rootSpace bC (δ.1 : bC → ℂ),
+          complexificationLieEquiv (mulAutDifferential θ hs hi) y = y) →
+        (∃ η : bC.root, ((IsKilling.rootSystem bC).posRootForm ℤ).rootLength δ <
+          ((IsKilling.rootSystem bC).posRootForm ℤ).rootLength η) →
+        ∃ α : a.root,
+          ((IsKilling.rootSystem a).posRootForm ℤ).rootLength α =
+            ((IsKilling.rootSystem bC).posRootForm ℤ).rootLength δ ∧
+          ∃ k : cartanFixedSubgroup θ, k ∈ connectedComponent (1 : cartanFixedSubgroup θ) ∧
+            (((IsKilling.coroot δ.1 : bC) : ℂ ⊗[ℝ] L) =
+              complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+                (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α)) ∨
+            ((IsKilling.coroot δ.1 : bC) : ℂ ⊗[ℝ] L) =
+              -complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+                (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α))) := by
+  intro L aC bC hstable δ hδImag hδC hδshort
+  let ϑ := mulAutDifferential θ hs hi
+  let haC : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+  let hbC : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+  let hK : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
+  obtain ⟨α, γ, hαlen, hfix, hsq, hsame⟩ :=
+    exists_compact_short_coroot_eq_signed_half_bracket_of_cayley a ϑ hθ ha φ hφ he hτ
+      S hS hmax c hcU hcH hcE hstable δ hδImag hδC hδshort
+  obtain ⟨k, hk, hrot⟩ := exists_compactIdentity_adjoint_eq_half_bracket_of_square θ hs hi
+    ρ hρ hρi (normalizedRootGenerator (φ γ)) (normalizedRootGenerator (φ α)) hfix hsq
+  have hrotC :
+      complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (k : G))
+        (Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ α)) = Complex.I ⊗ₜ[ℝ]
+          ((2⁻¹ : ℝ) • ⁅normalizedRootGenerator (φ γ), normalizedRootGenerator (φ α)⁆) := by
+    rw [complexificationLieEquiv_tmul]
+    change Complex.I ⊗ₜ[ℝ] LieGroups.lieAdjoint (I := 𝓘(ℝ, E)) (k : G)
+      (normalizedRootGenerator (φ α)) = _
+    rw [hrot]
+  refine ⟨α, hαlen, k, hk, ?_⟩
+  rcases hsame with hsame | hsame
+  · exact Or.inl (hsame.trans hrotC.symm)
+  · exact Or.inr (hsame.trans (congrArg Neg.neg hrotC.symm))
 
 end Langlands.RealCoveringGroups

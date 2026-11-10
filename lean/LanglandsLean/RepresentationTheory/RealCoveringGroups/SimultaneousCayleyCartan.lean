@@ -870,4 +870,97 @@ theorem centralizes_commonRootKernel_of_cayley
   exact hw
 
 
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1500000 in
+/-- If a root has only the selected coroot coordinates and each selected
+root has twice its squared length, exactly two distinct selected roots
+express it as a signed half-sum.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem exists_two_signed_root_coordinates_of_double_rootLength
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ) (S : Finset a.root) (α : a.root)
+    (hLength : ∀ j ∈ S, B.rootLength j = 2 * B.rootLength α)
+    (hCoord : (α.1 : a →ₗ[ℝ] ℝ) =
+      ∑ j ∈ S, (α.1 (IsKilling.coroot j.1) / 2) • (j.1 : a →ₗ[ℝ] ℝ)) :
+    ∃ u ∈ S, ∃ v ∈ S, u ≠ v ∧ ∃ r s : ℝ,
+      (r = 1 ∨ r = -1) ∧ (s = 1 ∨ s = -1) ∧
+      (α.1 : a →ₗ[ℝ] ℝ) = (r / 2) • (u.1 : a →ₗ[ℝ] ℝ) +
+        (s / 2) • (v.1 : a →ₗ[ℝ] ℝ) := by
+  classical
+  let p (j : a.root) := (IsKilling.rootSystem a).pairingIn ℤ α j
+  obtain ⟨hsmall, hcard⟩ :=
+    card_nonzero_coroot_coordinates_of_double_rootLength a B S α hLength hCoord
+  change ∀ j ∈ S, p j ∈ ({-1, 0, 1} : Set ℤ) at hsmall
+  change (S.filter fun j ↦ p j ≠ 0).card = 2 at hcard
+  obtain ⟨u, v, hne, hfilter⟩ := Finset.card_eq_two.mp hcard
+  have hu : u ∈ S.filter fun j ↦ p j ≠ 0 := by rw [hfilter]; simp
+  have hv : v ∈ S.filter fun j ↦ p j ≠ 0 := by rw [hfilter]; simp
+  have huS := (Finset.mem_filter.mp hu).1
+  have hvS := (Finset.mem_filter.mp hv).1
+  have hsign (j : a.root) (hj : j ∈ S.filter fun j ↦ p j ≠ 0) :
+      (p j : ℝ) = 1 ∨ (p j : ℝ) = -1 := by
+    have hs := hsmall j (Finset.mem_filter.mp hj).1
+    have hn := (Finset.mem_filter.mp hj).2
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
+    rcases hs with hs | hs | hs
+    · right
+      norm_num [hs]
+    · exact (hn hs).elim
+    · left
+      norm_num [hs]
+  have hsum : (∑ j ∈ S, (α.1 (IsKilling.coroot j.1) / 2) • (j.1 : a →ₗ[ℝ] ℝ)) =
+      ∑ j ∈ S.filter (fun j ↦ p j ≠ 0),
+        (α.1 (IsKilling.coroot j.1) / 2) • (j.1 : a →ₗ[ℝ] ℝ) := by
+    symm
+    apply Finset.sum_subset (Finset.filter_subset _ _)
+    intro j hj hjn
+    have hzero : p j = 0 := by simpa only [Finset.mem_filter, hj, true_and, not_not] using hjn
+    have heval : α.1 (IsKilling.coroot j.1) = 0 := by
+      have h := (IsKilling.rootSystem a).algebraMap_pairingIn ℤ α j
+      change (algebraMap ℤ ℝ) (p j) = α.1 (IsKilling.coroot j.1) at h
+      rw [hzero, map_zero] at h
+      exact h.symm
+    rw [heval, zero_div, zero_smul]
+  refine ⟨u, huS, v, hvS, hne, (p u : ℝ), (p v : ℝ), hsign u hu, hsign v hv, ?_⟩
+  rw [hCoord, hsum, hfilter, Finset.sum_pair hne]
+  have hcast (j : a.root) : (p j : ℝ) = α.1 (IsKilling.coroot j.1) :=
+    (IsKilling.rootSystem a).algebraMap_pairingIn ℤ α j
+  rw [hcast u, hcast v]
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- At a Cayley Cartan fixing the common root kernel and making each
+selected coroot compact, imaginary roots are exactly the transported roots
+with the selected coroot-coordinate expansion.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem imaginary_root_coordinates_of_cayley
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (S : Finset a.root)
+    (hS : (↑S : Set a.root).Pairwise (IsKilling.rootSystem a).IsStronglyOrthogonal)
+    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ v : a, θ (v : L) = -(v : L))
+    (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
+    (hU : ∀ u ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
+      c ((1 : ℂ) ⊗ₜ[ℝ] (u : L)) = (1 : ℂ) ⊗ₜ[ℝ] (u : L))
+    (hH : ∀ j ∈ S,
+      complexificationLieEquiv θ (c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L))) =
+        c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L)))
+    (hStable : ∀ z ∈ (complexifiedLieSubalgebra a).map c.toLieHom,
+      complexificationLieEquiv θ z ∈ (complexifiedLieSubalgebra a).map c.toLieHom) :
+    let aC := complexifiedLieSubalgebra a
+    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    let bC := aC.map c.toLieHom
+    letI : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
+    ∀ β : bC.root, ∃ α : a.root,
+      (∀ v : a, ∀ hv : (1 : ℂ) ⊗ₜ[ℝ] (v : L) ∈ aC,
+        β.1 (aC.equivMapOfInjective (f := c.toLieHom) c.injective ⟨_, hv⟩) = (α.1 v : ℂ)) ∧
+      ((∀ z : bC, ∃ z' : bC, complexificationLieEquiv θ (z : ℂ ⊗[ℝ] L) =
+        (z' : ℂ ⊗[ℝ] L) ∧ β.1 z' = β.1 z) ↔
+        (α.1 : a →ₗ[ℝ] ℝ) = ∑ j ∈ S, (α.1 (IsKilling.coroot j.1) / 2) • (j.1 : a →ₗ[ℝ] ℝ)) := by
+  exact cayleyCartan_imaginary_root_coordinates a S hS θ ha c hU hH hStable
+
 end Langlands.RealCoveringGroups

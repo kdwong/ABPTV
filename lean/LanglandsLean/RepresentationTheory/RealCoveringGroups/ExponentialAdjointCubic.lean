@@ -13,7 +13,7 @@ namespace Langlands.RealCoveringGroups
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem eq_exp_conj_of_hasDerivAt_lie (Y : A) (F : ℝ → A)
+theorem eq_exp_conj_of_hasDerivAt_lie (Y : A) (F : ℝ → A)
     (hF : ∀ t, HasDerivAt F (Y * F t - F t * Y) t) (t : ℝ) :
     F t = NormedSpace.exp (t • Y) * F 0 * NormedSpace.exp ((-t) • Y) := by
   let G (s : ℝ) := NormedSpace.exp (s • (-Y)) * F s * NormedSpace.exp (s • Y)
@@ -74,5 +74,6 @@ theorem exp_conj_eq_of_adjoint_cubic (Y X : A)
     simpa only [zero_add] using hd
   have h0 : F 0 = X := by simp [F]
   simpa only [h0, F] using (eq_exp_conj_of_hasDerivAt_lie Y F hF t).symm
+
 
 end Langlands.RealCoveringGroups

@@ -8,6 +8,7 @@ topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.simply_connected_subgroup_lift
+- unitary_shimura.cartan_fixed_differential
 lean:
   repository: langlands
   modules:
@@ -17,6 +18,8 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaTangent
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedSubgroupDifferential
   declarations:
   - Langlands.RealCoveringGroups.exists_smooth_cover_product_factors
   - Langlands.RealCoveringGroups.exists_continuous_cover_lift_of_simplyConnected_factors
@@ -33,6 +36,10 @@ lean:
   - Langlands.RealCoveringGroups.subgroupSchemeIdentityComponent
   - Langlands.RealCoveringGroups.exists_lieGroup_subgroupSchemeIdentityComponent
   - Langlands.RealCoveringGroups.isCompl_cartan_sup_positiveRootSpaces_fixed
+  - Langlands.RealCoveringGroups.mem_rootSpace_neg_of_cartan_neg
+  - Langlands.RealCoveringGroups.isCompl_cartan_sup_positiveRootSpaces_fixed_of_involutive
+  - Langlands.RealCoveringGroups.bijective_tangent_sum_cartanFixedSubgroup
+  - Langlands.RealCoveringGroups.smooth_range_subtype_and_mfderiv_range
 verification:
   alignment: pending
 ---
@@ -136,7 +143,127 @@ to $S$ and apply the preceding lemma. The chain rule and the bijectivity
 of the differential of the open inclusion give the required equality
 of images. $\square$
 
-**Proposition.** Let $\mathfrak g$ be a finite-dimensional semisimple real
+**Definition.** Let \(\mathfrak g\) be a finite-dimensional real Lie
+algebra and let \(\mathfrak a\) be a Cartan subalgebra. For a map
+\(\chi:\mathfrak a\to\mathbb R\), its **generalized weight space**
+in the adjoint representation is
+\[
+\mathfrak g_\chi
+=\{x\in\mathfrak g:\text{ for every }h\in\mathfrak a
+\text{ there exists }n\geq0\text{ such that }
+(\operatorname{ad}h-\chi(h)\operatorname{id})^n x=0\}.
+\]
+Write
+\[
+\Phi=\{\chi:\mathfrak a\to\mathbb R:
+\chi\ne0,\ \mathfrak g_\chi\ne\{0\}\}.
+\]
+
+**Lemma (opposite generalized weight spaces).** With this notation,
+let \(\theta\) be a real Lie algebra automorphism satisfying
+\(\theta(h)=-h\) for every \(h\in\mathfrak a\). For every map
+\(\chi:\mathfrak a\to\mathbb R\), one has
+\(\theta(\mathfrak g_\chi)\subseteq\mathfrak g_{-\chi}\).
+
+**Proof.** Fix \(h\in\mathfrak a\), and put
+\[
+A_h=\operatorname{ad}h-\chi(h)\operatorname{id},
+\qquad B_h=\operatorname{ad}h+\chi(h)\operatorname{id}.
+\]
+Preservation of the bracket and the equality \(\theta(h)=-h\)
+give \(B_h\theta=-\theta A_h\). Induction on \(n\) gives
+\(B_h^n\theta=(-1)^n\theta A_h^n\) for every \(n\geq0\).
+If \(x\in\mathfrak g_\chi\), choose \(n\) with \(A_h^n x=0\).
+Then \(B_h^n\theta(x)=0\). This holds for every
+\(h\in\mathfrak a\), so \(\theta(x)\in\mathfrak g_{-\chi}\).
+\(\square\)
+
+**Theorem (the tangent complement).** Let \(\mathfrak g\) be a
+finite-dimensional real Lie algebra, and let \(\mathfrak a\) be a
+Cartan subalgebra such that \(\operatorname{ad}h\) is triangularizable
+over \(\mathbb R\) for every \(h\in\mathfrak a\). Let
+\(\theta\) be an involutive real Lie algebra automorphism satisfying
+\(\theta(h)=-h\) for every \(h\in\mathfrak a\). Let
+\(H\in\mathfrak a\) satisfy \(\chi(H)\ne0\) for every
+\(\chi\in\Phi\), and put
+\[
+\mathfrak n_H=\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}
+\mathfrak g_\chi,
+\qquad
+\mathfrak g^\theta=\{x\in\mathfrak g:\theta(x)=x\}.
+\]
+Then
+\[
+\mathfrak g=(\mathfrak a\oplus\mathfrak n_H)
+\oplus\mathfrak g^\theta.
+\]
+No nondegeneracy assumption on the Killing form is required.
+
+**Proof.** The generalized weight decomposition for the adjoint
+action of the nilpotent algebra \(\mathfrak a\) is a direct sum,
+and its zero generalized weight space is \(\mathfrak a\), since
+\(\mathfrak a\) is a Cartan subalgebra. The lemma carries every
+positive generalized weight space into the corresponding negative
+one. If \(x\in\mathfrak a+\mathfrak n_H\) is fixed by
+\(\theta\), its positive generalized weight components must
+therefore vanish, by uniqueness of the generalized weight
+decomposition. Thus \(x\in\mathfrak a\), so
+\(x=\theta(x)=-x\) and \(x=0\).
+
+Every generalized weight space with negative value at \(H\) lies
+in the sum of the two asserted subspaces: for a vector \(x\) in
+such a space, write
+\[
+x=-\theta(x)+(x+\theta(x)).
+\]
+The first summand lies in \(\mathfrak n_H\), and the second is
+fixed by \(\theta\). The generalized weight spaces with positive
+value at \(H\) lie in \(\mathfrak n_H\), and the zero
+generalized weight space is \(\mathfrak a\). The hypothesis on
+\(H\) exhausts all remaining generalized weight spaces. Hence
+the asserted subspaces span \(\mathfrak g\). This proves the
+direct sum decomposition. \(\square\)
+
+**Proposition (the original inclusion differentials).** Let \(G\)
+be a finite-dimensional real Lie group, let \(\theta\) be a smooth
+involutive automorphism, and put
+\(K=\{g\in G:\theta(g)=g\}\). Let \(B\leq G\). Give
+\(B\) and \(K\) finite-dimensional real Lie group structures with
+their inherited topologies and smooth inclusions \(\iota_B\)
+and \(\iota_K\). Put \(\mathfrak g=\operatorname{Lie}(G)\)
+and \(d\theta=d\theta_1\). Let \(\mathfrak a\) be a Cartan
+subalgebra of \(\mathfrak g\) such that
+\(\operatorname{ad}h\) is triangularizable over \(\mathbb R\)
+and \(d\theta(h)=-h\) for every \(h\in\mathfrak a\).
+Choose \(H\in\mathfrak a\) with \(\chi(H)\ne0\) for every
+\(\chi\in\Phi\), and define \(\mathfrak n_H\) as in the
+theorem. Suppose that
+\[
+\operatorname{im}(d\iota_B)=\mathfrak a+\mathfrak n_H.
+\]
+Then the sum of the original inclusion differentials
+\[
+\operatorname{Lie}(B)\oplus\operatorname{Lie}(K)
+\longrightarrow\mathfrak g,
+\qquad (X,Y)\longmapsto d\iota_B(X)+d\iota_K(Y),
+\]
+is bijective.
+
+**Proof.** The differential of a smooth injective homomorphism of
+finite-dimensional real Lie groups is injective. This applies to
+both original inclusions. The
+[[node:unitary_shimura.cartan_fixed_differential|fixed-subgroup differential theorem]]
+gives \(\operatorname{im}(d\iota_K)=\mathfrak g^{d\theta}\).
+The differential \(d\theta\) is involutive by the chain rule.
+The tangent complement theorem therefore makes the two images
+complementary. Their sum is all of \(\mathfrak g\), which gives
+surjectivity of the displayed map. If its value at \((X,Y)\)
+is zero, then \(d\iota_B(X)=-d\iota_K(Y)\) lies in the
+intersection of the two images, which is zero. Injectivity of
+both inclusion differentials gives \(X=0=Y\). Thus the displayed
+map is also injective. \(\square\)
+
+**Corollary.** Let $\mathfrak g$ be a finite-dimensional semisimple real
 Lie algebra with a split Cartan subalgebra $\mathfrak a$. Let $\theta$ be
 an involution of $\mathfrak g$ acting by $-1$ on $\mathfrak a$. For
 $H\in\mathfrak a$ such that $\alpha(H)\ne 0$ for every root $\alpha$, let
@@ -144,11 +271,26 @@ $\mathfrak n_H$ be the sum of the root spaces with $\alpha(H)>0$.
 Then $\mathfrak a+\mathfrak n_H$ and $\mathfrak g^\theta$ are complementary
 real vector subspaces of $\mathfrak g$.
 
-**Proof.** The involution carries the root space of $\alpha$ to the
-root space of $-\alpha$. Hence a fixed element of $\mathfrak a+\mathfrak n_H$
-has zero component in each positive root space by uniqueness of the root
-decomposition. It therefore lies in $\mathfrak a$, where the involution
-acts by $-1$, so it vanishes. For any $x$ in a negative root space, the
-identity $x=-\theta x+(x+\theta x)$ expresses $x$ as the sum of a positive
-root vector and a fixed vector. Since the Cartan and all root spaces span
-$\mathfrak g$, the two subspaces have sum $\mathfrak g$. $\square$
+**Proof.** For a split Cartan subalgebra of a semisimple real Lie algebra,
+the adjoint Cartan action is diagonalizable over \(\mathbb R\), and
+the nonzero generalized weight spaces are the ordinary root spaces.
+The theorem therefore applies. \(\square\)
+
+**Proposition (a prescribed compatible subgroup structure).** Let
+\(i:U\to G\) be a smooth homomorphism of finite-dimensional real Lie
+groups that is a closed topological embedding. Put \(B=i(U)\), with
+the topology induced from \(G\), and give \(B\) any finite-dimensional
+real Lie-group structure compatible with that topology. Then the
+inclusion \(\iota:B\hookrightarrow G\) is smooth and
+\[
+\operatorname{im}(d\iota_1)=\operatorname{im}(di_1).
+\]
+
+**Proof.** The homomorphism \(i\) induces a multiplicative
+homeomorphism \(e:B\to U\). Automatic smoothness of continuous
+homomorphisms between finite-dimensional real Lie groups makes
+\(e\) and \(e^{-1}\) smooth. Hence \(de_1\) is a linear
+isomorphism. The equality \(\iota=i\circ e\) proves smoothness
+of \(\iota\), and the chain rule gives
+\(d\iota_1=di_1\circ de_1\). Surjectivity of \(de_1\)
+proves the asserted equality of images. \(\square\)

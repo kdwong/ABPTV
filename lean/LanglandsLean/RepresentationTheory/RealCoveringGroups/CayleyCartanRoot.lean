@@ -469,6 +469,188 @@ theorem imaginary_root_is_compact_of_ne_neg
   have hw' : r • x = w := congrArg Subtype.val hr
   rw [← hw', map_smul, hfix]
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1300000 in
+/-- The opposite of a noncompact imaginary root is noncompact, by the
+nondegenerate Killing pairing between the opposite root spaces.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem opposite_root_is_noncompact_of_imaginary_noncompact
+    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra] (β : b.root)
+    (θ : L ≃ₗ⁅ℂ⁆ L) (hθ : Function.Involutive θ)
+    (hImag : ∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ β.1 z' = β.1 z)
+    (hNC : ∀ y ∈ rootSpace b (β.1 : b → ℂ), θ y = -y) :
+    ∀ y ∈ rootSpace b (-(β.1 : b → ℂ)), θ y = -y := by
+  let P := IsKilling.rootSystem b
+  let β' := P.reflectionPerm β β
+  let B := killingForm ℂ L
+  have hβ' : (β'.1 : b →ₗ[ℂ] ℂ) = -(β.1 : b →ₗ[ℂ] ℂ) := by
+    change P.root (P.reflectionPerm β β) = -P.root β
+    rw [P.root_reflectionPerm, P.reflection_apply_self]
+  have hImag' : ∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ β'.1 z' = β'.1 z := by
+    intro z
+    obtain ⟨z', hz', he⟩ := hImag z
+    refine ⟨z', hz', ?_⟩
+    change (β'.1 : b →ₗ[ℂ] ℂ) z' = (β'.1 : b →ₗ[ℂ] ℂ) z
+    rw [hβ', LinearMap.neg_apply, LinearMap.neg_apply]
+    exact congrArg Neg.neg he
+  have hmem (y : L) (hy : y ∈ rootSpace b (-(β.1 : b → ℂ))) :
+      y ∈ rootSpace b (β'.1 : b → ℂ) := by
+    change y ∈ rootSpace b ((β'.1 : b →ₗ[ℂ] ℂ) : b → ℂ)
+    rw [hβ', LinearMap.coe_neg]
+    exact hy
+  obtain ⟨H, e, f, ht, he, hf⟩ :=
+    IsKilling.exists_isSl2Triple_of_weight_isNonZero (b.isNonZero_coe_root β)
+  have hB : B e f ≠ 0 := by
+    intro hz
+    have hbr := IsKilling.lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg he hf
+    change ⁅e, f⁆ = B e f • _ at hbr
+    rw [hz, zero_smul] at hbr
+    exact ht.h_ne_zero (ht.lie_e_f.symm.trans hbr)
+  intro y hy
+  by_contra hny
+  have hfix := imaginary_root_is_compact_of_ne_neg b β' θ hθ hImag' y (hmem y hy) hny
+  have h := LieAlgebra.killingForm_of_equiv_apply θ e f
+  change B (θ e) (θ f) = B e f at h
+  rw [hNC e he, hfix f (hmem f hf), map_neg, LinearMap.neg_apply] at h
+  apply hB
+  linear_combination -(1 / 2 : ℂ) * h
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A root space whose functional takes the value four on a coroot is zero.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem eq_zero_of_rootSpace_coroot_value_four
+    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra] (β : b.root)
+    (χ : b →ₗ[ℂ] ℂ) (x : L) (hx : x ∈ rootSpace b (χ : b → ℂ))
+    (hχ : χ (IsKilling.coroot β.1) = 4) : x = 0 := by
+  by_contra hx₀
+  have hW : rootSpace b (χ : b → ℂ) ≠ ⊥ := fun hz ↦ hx₀ (by simpa only
+    [hz, LieSubmodule.mem_bot] using hx)
+  let w : Weight ℂ b L := ⟨(χ : b → ℂ), hW⟩
+  have hw : w.IsNonZero := by
+    intro hz
+    have hh := congrFun hz (IsKilling.coroot β.1)
+    change χ (IsKilling.coroot β.1) = 0 at hh
+    rw [hχ] at hh
+    norm_num at hh
+  let j : b.root := ⟨w, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw⟩⟩
+  let P := IsKilling.rootSystem b
+  have hcast : (algebraMap ℤ ℂ) (P.pairingIn ℤ j β) = χ (IsKilling.coroot β.1) :=
+    P.algebraMap_pairingIn ℤ j β
+  change (P.pairingIn ℤ j β : ℂ) = χ (IsKilling.coroot β.1) at hcast
+  have hpair := P.pairingIn_pairingIn_mem_set_of_isCrystal_of_isRed j β
+  have hfour : P.pairingIn ℤ j β = 4 := by
+    apply Int.cast_injective (α := ℂ)
+    simpa only [hχ, Int.cast_ofNat] using hcast
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hpair
+  omega
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The opposite of a compact imaginary root is compact.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem opposite_root_is_compact_of_imaginary_compact
+    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra] (β : b.root)
+    (θ : L ≃ₗ⁅ℂ⁆ L) (hθ : Function.Involutive θ)
+    (hImag : ∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ β.1 z' = β.1 z)
+    (hC : ∀ y ∈ rootSpace b (β.1 : b → ℂ), θ y = y) :
+    ∀ y ∈ rootSpace b (-(β.1 : b → ℂ)), θ y = y := by
+  let P := IsKilling.rootSystem b
+  let β' := P.reflectionPerm β β
+  let B := killingForm ℂ L
+  have hβ' : (β'.1 : b →ₗ[ℂ] ℂ) = -(β.1 : b →ₗ[ℂ] ℂ) := by
+    change P.root (P.reflectionPerm β β) = -P.root β
+    rw [P.root_reflectionPerm, P.reflection_apply_self]
+  have hImag' : ∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ β'.1 z' = β'.1 z := by
+    intro z
+    obtain ⟨z', hz', he⟩ := hImag z
+    refine ⟨z', hz', ?_⟩
+    change (β'.1 : b →ₗ[ℂ] ℂ) z' = (β'.1 : b →ₗ[ℂ] ℂ) z
+    rw [hβ', LinearMap.neg_apply, LinearMap.neg_apply]
+    exact congrArg Neg.neg he
+  have hmem (y : L) (hy : y ∈ rootSpace b (-(β.1 : b → ℂ))) :
+      y ∈ rootSpace b (β'.1 : b → ℂ) := by
+    change y ∈ rootSpace b ((β'.1 : b →ₗ[ℂ] ℂ) : b → ℂ)
+    rw [hβ', LinearMap.coe_neg]
+    exact hy
+  obtain ⟨H, e, f, ht, he, hf⟩ :=
+    IsKilling.exists_isSl2Triple_of_weight_isNonZero (b.isNonZero_coe_root β)
+  have hB : B e f ≠ 0 := by
+    intro hz
+    have hbr := IsKilling.lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg he hf
+    change ⁅e, f⁆ = B e f • _ at hbr
+    rw [hz, zero_smul] at hbr
+    exact ht.h_ne_zero (ht.lie_e_f.symm.trans hbr)
+  have hnf : θ f ≠ -f := by
+    intro hn
+    have h := LieAlgebra.killingForm_of_equiv_apply θ e f
+    change B (θ e) (θ f) = B e f at h
+    rw [hC e he, hn, map_neg] at h
+    apply hB
+    linear_combination -(1 / 2 : ℂ) * h
+  exact fun y hy ↦ imaginary_root_is_compact_of_ne_neg b β' θ hθ hImag'
+    f (hmem f hf) hnf y (hmem y hy)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- If a noncompact root is the sum of a compact imaginary root and a root,
+and takes the value two on the compact coroot, the remaining root is noncompact imaginary.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem noncompact_imaginary_root_of_compact_short_and_noncompact_long
+    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra]
+    (θ : L ≃ₗ⁅ℂ⁆ L) (hθ : Function.Involutive θ)
+    (hθb : ∀ z : b, θ (z : L) ∈ b)
+    (β γ u : b.root)
+    (hsum : (u.1 : b →ₗ[ℂ] ℂ) = (β.1 : b →ₗ[ℂ] ℂ) + (γ.1 : b →ₗ[ℂ] ℂ))
+    (huβ : u.1 (IsKilling.coroot β.1) = 2)
+    (hImag : ∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ β.1 z' = β.1 z)
+    (hC : ∀ y ∈ rootSpace b (β.1 : b → ℂ), θ y = y)
+    (hNC : ∀ y ∈ rootSpace b (u.1 : b → ℂ), θ y = -y) :
+    (∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ γ.1 z' = γ.1 z) ∧
+      (∀ y ∈ rootSpace b (γ.1 : b → ℂ), θ y = -y) := by
+  obtain ⟨H, e, f, ht, he, hf⟩ :=
+    IsKilling.exists_isSl2Triple_of_weight_isNonZero (b.isNonZero_coe_root β)
+  have hH : H = ((IsKilling.coroot β.1 : b) : L) :=
+    ht.h_eq_coroot (b.isNonZero_coe_root β) he hf
+  obtain ⟨y, hy, hy₀⟩ := u.1.exists_ne_zero
+  have hEy : ⁅e, y⁆ = 0 := by
+    apply eq_zero_of_rootSpace_coroot_value_four b β
+      ((β.1 : b →ₗ[ℂ] ℂ) + (u.1 : b →ₗ[ℂ] ℂ))
+      ⁅e, y⁆ (lie_mem_genWeightSpace_of_mem_genWeightSpace he hy)
+    rw [LinearMap.add_apply]
+    change β.1 (IsKilling.coroot β.1) + u.1 (IsKilling.coroot β.1) = 4
+    rw [IsKilling.root_apply_coroot (b.isNonZero_coe_root β), huβ]
+    norm_num
+  have hFy : ⁅f, y⁆ ∈ rootSpace b (γ.1 : b → ℂ) := by
+    have h := lie_mem_genWeightSpace_of_mem_genWeightSpace hf hy
+    change ⁅f, y⁆ ∈ rootSpace b
+      ((-(β.1 : b →ₗ[ℂ] ℂ) + (u.1 : b →ₗ[ℂ] ℂ)) : b → ℂ) at h
+    have heq : -(β.1 : b →ₗ[ℂ] ℂ) + (u.1 : b →ₗ[ℂ] ℂ) = γ.1 := by
+      rw [hsum]
+      abel
+    have heqFun : -(β.1 : b → ℂ) + (u.1 : b → ℂ) = (γ.1 : b → ℂ) :=
+      congrArg (fun p : b →ₗ[ℂ] ℂ ↦ (p : b → ℂ)) heq
+    exact (congrArg (fun p : b → ℂ ↦ ⁅f, y⁆ ∈ rootSpace b p) heqFun).mp h
+  have hEFy : ⁅e, ⁅f, y⁆⁆ = (2 : ℂ) • y := by
+    rw [leibniz_lie, ht.lie_e_f, hEy, lie_zero, add_zero, hH]
+    exact (IsKilling.lie_eq_smul_of_mem_rootSpace hy (IsKilling.coroot β.1)).trans
+      (by rw [huβ])
+  have hFy₀ : ⁅f, y⁆ ≠ 0 := by
+    intro hz
+    rw [hz, lie_zero] at hEFy
+    exact hy₀ ((smul_eq_zero.mp hEFy.symm).resolve_left (by norm_num))
+  have hθf : θ f = f :=
+    opposite_root_is_compact_of_imaginary_compact b β θ hθ hImag hC f hf
+  have hθFy : θ ⁅f, y⁆ = -⁅f, y⁆ := by
+    rw [θ.map_lie, hθf, hNC y hy, lie_neg]
+  exact root_isImaginary_and_noncompact_of_neg_eigenvector b γ ⁅f, y⁆ hFy hFy₀ θ hθb hθFy
+
 end RootTransport
 
 end Langlands.RealCoveringGroups

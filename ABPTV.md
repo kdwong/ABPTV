@@ -10,6 +10,11 @@ its unchanged hypotheses on the supplied normalized homomorphisms; the
 period and spectral results are proved under their stated hypotheses. Compact-type
 applications and supplementary results follow.
 
+The [highest-weight criterion of Lemma 4.18](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/highest_weight_level.md)
+is proved for the original compact types, including independence of the
+identity-component constituent and half-integrality of the tested pairings.
+Lemma 4.20 and the two principal unitarity theorems remain outstanding.
+
 The principal targets are Theorems 1.4 and 1.5 of J. Adams, D. Barbasch,
 A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences
 for split real groups*, J. Amer. Math. Soc. **20** (2007), 701--751,

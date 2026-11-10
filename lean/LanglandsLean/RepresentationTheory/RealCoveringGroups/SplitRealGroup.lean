@@ -21,7 +21,7 @@ namespace Langlands.RealCoveringGroups
 
 open Langlands.ReductiveGroups
 
-local instance : IsAlgClosure ℝ ℂ where
+local instance splitRealGroupIsAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 

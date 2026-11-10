@@ -241,17 +241,20 @@ theorem exists_realCartan_of_complexifiedSubmodule
   rw [LieSubalgebra.IsCartanSubalgebra.self_normalizing] at hxC
   exact (hone x).mp hxC
 
-/-- Scalar extension of an automorphism of a real Lie algebra.
+/-- Scalar extension of an isomorphism of real Lie algebras.
 
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
-def complexificationLieEquiv (e : L ≃ₗ⁅ℝ⁆ L) :
-    (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L) :=
-  { e.toLinearEquiv.baseChange ℝ ℂ L L with
+def complexificationLieEquiv {U V : Type*}
+    [LieRing U] [LieAlgebra ℝ U] [LieRing V] [LieAlgebra ℝ V] (e : U ≃ₗ⁅ℝ⁆ V) :
+    (ℂ ⊗[ℝ] U) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] V) :=
+  { e.toLinearEquiv.baseChange ℝ ℂ U V with
     map_lie' := (complexificationLieHom e.toLieHom).map_lie' }
 
 @[simp]
-theorem complexificationLieEquiv_tmul (e : L ≃ₗ⁅ℝ⁆ L) (c : ℂ) (x : L) :
+theorem complexificationLieEquiv_tmul {U V : Type*}
+    [LieRing U] [LieAlgebra ℝ U] [LieRing V] [LieAlgebra ℝ V]
+    (e : U ≃ₗ⁅ℝ⁆ V) (c : ℂ) (x : U) :
     complexificationLieEquiv e (c ⊗ₜ[ℝ] x) = c ⊗ₜ[ℝ] e x := rfl
 
 /-- A Lie automorphism preserving a real subalgebra also preserves its
