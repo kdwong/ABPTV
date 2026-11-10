@@ -4,6 +4,11 @@
   "events": [
     {
       "date": "2026-11-11",
+      "title": "Verified Lemma 4.18 published",
+      "description": "Commit 9c735938d58d publishes the checked original compact-type highest-weight theorem and its supporting proofs. The maximal-torus centralizer proposition is proved, and the componentwise imaginary-root definitions are formalized with their accompanying propositions proved. The complete publication project, the blueprint, and the offline page passed their checks. Lemma 4.20 and the principal unitarity theorems remain outstanding."
+    },
+    {
+      "date": "2026-11-11",
       "title": "Section 4 prerequisite statuses corrected",
       "description": "The original torus-centralizer proposition and its fundamental-Cartan corollary are proved. The componentwise imaginary-root test set is formalized, with proved base independence, finiteness, and normalizer invariance. Their statements and all fifteen linked declarations have been checked. Section 4 now has 51 proved results, 6 formalized definitions, 1 staged entry concerning Lemmas 4.19–4.20, and 1 admitted proof overview."
     },
@@ -312,14 +317,14 @@
     {
       "id": "github",
       "label": "GitHub update",
-      "status": "pending",
-      "description": "The verified mathematical sources and corrected blueprint entries are prepared for publication after the README-only commit 4483dad. The complete project and publication checks have passed."
+      "status": "passed",
+      "description": "The verified mathematical sources and corresponding blueprint entries were published to codex/abptv-blueprint in commit 9c735938d58d. The remote branch was checked after publication. Section 4 has 51 proved results, 6 formalized definitions, 1 staged entry, and 1 admitted overview."
     }
   ],
-  "source_checkpoint": "b1784e9191877bc8ae742ccc31a5b458c48dc68d",
+  "source_checkpoint": "9c735938d58d41136ce6780557384e3b63fa6b38",
   "verified_at": "2026-11-10T20:14:36.889758+00:00",
-  "published_commit": "bcd4a1a72340472c0032690c54c6d62afce7c544",
-  "published_at": "2026-11-06T00:54:21+08:00",
+  "published_commit": "9c735938d58d41136ce6780557384e3b63fa6b38",
+  "published_at": "2026-11-11T04:18:07+08:00",
   "reviewed_remote_commit": "4483dadacfc2aac4394f051e1d3410ce4eae3e17",
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Retained publication project: 873 owned Lean source files and all 83 additional linked modules; concurrent local proof work excluded."
