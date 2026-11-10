@@ -4,6 +4,21 @@ This private mathematical project develops a formalization blueprint for
 Adams--Barbasch--Paul--Trapa--Vogan, *Unitary Shimura correspondences for
 split real groups* (JAMS 20, 2007).
 
+
+## Recent progress (2026-11-10)
+
+- Focused local verification of the original compact-type highest-weight target
+  is complete. The full original statement at six independent universes, the
+  private bracket lemma and standard transitive axioms were checked. The fixed
+  API verification cohort is **193 of 193**.
+- The separate local-isomorphism continuation is **158 of 160**. Its
+  arbitrary-Cartan and original torus-map targets remain unfinished.
+- The complete-project build and mathematical-source publication gates are
+  still pending. The newly verified proof sources and catalogue adoption will
+  follow those gates. This documentation-only progress update does not claim
+  that the broader checks have passed.
+- The principal unitarity theorems remain outstanding.
+
 For local reading, open [ABPTV.code-workspace](ABPTV.code-workspace) in
 Visual Studio Code and read [Start Here](START_HERE.md).
 The [offline progress page](progress.html) opens directly in a browser, without
