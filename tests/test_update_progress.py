@@ -55,6 +55,12 @@ def test_page_is_complete_without_scripts_and_has_no_network_dependencies(tmp_pa
     assert 'Lean proof status' in page
     assert page.count('class="result"') == 2
     assert 'data-status="proved"' in page and 'data-status="staged"' in page
+    assert '<a href="#staged">Staged theorems</a>' in page
+    staged_index = page.split('<section id="staged">', 1)[1].split('</section>', 1)[0]
+    assert '<details><summary>04 roots <span class="muted">(1)</span></summary>' in staged_index
+    assert 'href="../docs/knowledge/staged/' in staged_index
+    assert 'Pending theorem' in staged_index
+    assert 'A &amp; B' not in staged_index
     assert 'href="../docs/knowledge/' in page
     assert 'fetch(' not in page
     assert '<link ' not in page

@@ -76,16 +76,18 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
         target = os.path.relpath(root / item["source"], output.parent).replace("\\", "/")
         return quote(target, safe="/._-")
 
+    def result_title(item: dict) -> str:
+        return f'<a href="{source_link(item)}">{escape(item["title"])}</a>'
+
     def result_row(item: dict) -> str:
         return (f'<li class="result" data-section="{escape(item["section"], quote=True)}" '
                 f'data-status="{escape(item["status"], quote=True)}">'
-                f'<a href="{source_link(item)}">{escape(item["title"])}</a>'
-                f'{badge(item["status"])}</li>')
+                f'{result_title(item)}{badge(item["status"])}</li>')
 
     count_cards = ''.join(f'<div><strong>{counts[status]}</strong>{badge(status)}</div>'
                           for status in statuses)
     table_head = ''.join(f'<th scope="col">{escape(status)}</th>' for status in statuses)
-    table_rows, section_results = [], []
+    table_rows, section_results, staged_sections = [], [], []
     for section, title in sections.items():
         selected = [item for item in entries if item["section"] == section]
         section_counts = Counter(item["status"] for item in selected)
@@ -98,6 +100,13 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
             f'<section class="results-section" id="{escape(section, quote=True)}">'
             f'<h3>{escape(title)}</h3>{note}<ul>{"".join(result_row(item) for item in selected)}</ul>'
             '</section>')
+        staged = [item for item in selected if item["status"] == "staged"]
+        if staged:
+            titles = ''.join(f'<li>{result_title(item)}</li>' for item in staged)
+            staged_sections.append(
+                f'<details><summary>{escape(title)} <span class="muted">({len(staged)})</span>'
+                f'</summary><ul>{titles}</ul></details>')
+    staged_index = ''.join(staged_sections) or '<p>No entries are currently staged.</p>'
     status_options = ''.join(f'<option value="{escape(status, quote=True)}">{escape(status)}</option>'
                              for status in statuses)
     section_options = ''.join(f'<option value="{escape(section, quote=True)}">{escape(title)}</option>'
@@ -150,6 +159,11 @@ nav {{font-family:Arial,Helvetica,sans-serif; display:flex; flex-wrap:wrap; gap:
 .summary-table thead th {{border-bottom:2px solid #9da6a7; font-weight:normal; color:var(--muted)}}
 .summary-table tbody th {{font-weight:normal}}
 .legend {{max-width:900px; color:var(--muted); font-size:.88rem; margin-bottom:35px}}
+#staged {{margin-bottom:36px}}
+#staged details {{border-bottom:1px solid var(--line)}}
+#staged summary {{cursor:pointer; padding:9px 0}}
+#staged ul {{margin:0 0 12px; padding-left:24px}}
+#staged li {{margin-bottom:4px}}
 .controls {{display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; margin:18px 0 8px}}
 label {{font-size:.76rem; color:var(--muted); display:block}}
 input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid #bac1c1; border-radius:4px; padding:8px 10px; background:white; color:var(--ink); font:14px Arial,sans-serif; max-width:100%}}
@@ -170,13 +184,17 @@ input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid 
 <header>
 <h1>{title}</h1>
 <p class="muted">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · {len(entries)} mathematical entries · Available offline</p>
-<nav aria-label="Progress page"><a href="#recent">Recent progress</a><a href="#sections">Paper sections</a><a href="#results">All results</a></nav>
+<nav aria-label="Progress page"><a href="#recent">Recent progress</a><a href="#sections">Paper sections</a><a href="#staged">Staged theorems</a><a href="#results">All results</a></nav>
 </header>
 <div class="counts" aria-label="Recorded mathematical statuses">{count_cards}</div>
 <section class="recent" id="recent"><h2>Recent progress</h2><ol class="timeline">{events}</ol></section>
 <section id="sections"><h2>Paper sections</h2>
 <div class="table-wrap"><table class="summary-table"><thead><tr><th scope="col">Section</th>{table_head}</tr></thead><tbody>{''.join(table_rows)}</tbody></table></div>
 <p class="legend">Lean proof status is retained exactly as recorded in each mathematical entry. <strong>proved</strong>: the stated assertion is proved, with all its hypotheses. <strong>formalized</strong>: a definition is formalized; existence is a separate assertion. <strong>staged</strong>: the assertion remains proposed. <strong>admitted</strong>: the entry is included in the blueprint; this label alone does not assert a Lean proof. Empty section counts do not assert completion.</p>
+</section>
+<section id="staged"><h2>Staged theorems and definitions</h2>
+<p class="muted">Expand a section to see its staged entries and open their local sources.</p>
+{staged_index}
 </section>
 <section id="results"><h2>All results</h2>
 <div class="controls" id="filters" hidden>

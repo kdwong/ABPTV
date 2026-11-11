@@ -55,6 +55,6 @@ stated in their entries.
 - [Self-centralization from the original torus inclusion](maximal_torus_lie_centralizer.md) — proposition and fundamental-Cartan corollary proved.
 - [The componentwise imaginary-root test set](highest_weight_tested_roots.md) — definitions formalized; base independence, finiteness, and normalizer invariance proved.
 - [Highest-weight characterization of the level of a compact type](highest_weight_level.md) — the complete original-cover criterion, constituent independence and half-integrality are verified with the original normalized families and literal componentwise test set.
-- [Pseudospherical types of possibly disconnected split linear groups](../../../../staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/linear_pseudospherical_types.md) — Lemma 4.19 is proved for the original compact groups. Lemma 4.20 remains staged.
+- [Pseudospherical types of possibly disconnected split linear groups](linear_pseudospherical_types.md) — Lemmas 4.19 and 4.20 are proved in the algebraic $(\mathfrak g,K)$-module category, including both prescribed-map comparisons.
 
 These subsequent theorems are not prerequisites for Part A. The extension of pseudospherical types and the distinguished constituent are treated in Section 5.

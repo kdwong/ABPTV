@@ -1,19 +1,28 @@
 # Formalization blueprint for unitary Shimura correspondences
 
-The [section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
-arranges the proved results and outstanding assertions in the order of the paper.
-General prerequisites precede Section 1. Section 4 separates the root-homomorphism
-construction, compact rotations and sign uniqueness, periods and squares, and
-the spectral corollary. Theorem I is proved under its original hypotheses.
-Theorem II is proved under
-its unchanged hypotheses on the supplied normalized homomorphisms; the
-period and spectral results are proved under their stated hypotheses. Compact-type
-applications and supplementary results follow.
+The blueprint follows the numbered results of ABPTV. Each entry gives the
+statement, its mathematical proof or a reference for a cited calculation,
+and the Lean verification of the indicated steps. A Lean reference to a
+specialization or a conditional assertion retains its stated hypotheses.
+The [supporting results](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md)
+include the prerequisite constructions and the formalization status of each entry.
 
-The [highest-weight criterion of Lemma 4.18](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/highest_weight_level.md)
-is proved for the original compact types, including independence of the
-identity-component constituent and half-integrality of the tested pairings.
-Lemma 4.20 and the two principal unitarity theorems remain outstanding.
+| Section | Numbered results |
+| --- | --- |
+| 1 | [Introduction and principal theorems](docs/knowledge/paper/01.md) |
+| 2 | [Representations of covers of abelian groups](docs/knowledge/paper/02.md) |
+| 3 | [The centre of the covering Cartan](docs/knowledge/paper/03.md) |
+| 4 | [Pseudospherical principal series](docs/knowledge/paper/04.md) |
+| 5 | [Pseudospherical representations of nonlinear groups](docs/knowledge/paper/05.md) |
+| 6 | [The associated linear group](docs/knowledge/paper/06.md) |
+| 7 | [The conjectural correspondence](docs/knowledge/paper/07.md) |
+| 8 | [Reduction to real infinitesimal character](docs/knowledge/paper/08.md) |
+| 9 | [Petite representations of the Weyl group](docs/knowledge/paper/09.md) |
+| 10 | [Action of the Weyl group](docs/knowledge/paper/10.md) |
+| 11 | [Petite compact types in the simply laced case](docs/knowledge/paper/11.md) |
+| 12 | [Petite compact types for classical groups](docs/knowledge/paper/12.md) |
+| 13 | [Intertwining operator methods](docs/knowledge/paper/13.md) |
+| 14 | [The metaplectic–orthogonal correspondence](docs/knowledge/paper/14.md) |
 
 The principal targets are Theorems 1.4 and 1.5 of J. Adams, D. Barbasch,
 A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences

@@ -8,6 +8,11 @@ import os
 from pathlib import Path
 import re
 
+if __package__:
+    from .paper_blueprint import numbered_blueprint
+else:
+    from paper_blueprint import numbered_blueprint
+
 TOPIC = "RepresentationTheory.RealCoveringGroups"
 KNOWLEDGE = Path(__file__).resolve().parents[1] / "docs" / "knowledge"
 CATALOGUES = KNOWLEDGE / "nodes" / TOPIC
@@ -51,6 +56,14 @@ def prepare_paper_sections(site: Path, *, knowledge_root: Path = KNOWLEDGE) -> N
         }
         .paper-proof th { border-bottom: 2px solid #b7bdc4; }
         .paper-proof th:first-child { width: 24%; }
+        .paper-catalogue h1 { overflow-wrap: anywhere; }
+        .paper-catalogue h2 { margin-top: 2rem; scroll-margin-top: 1rem; }
+        .paper-catalogue h3 { margin-top: 1.15rem; }
+        .paper-catalogue nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; padding: 0; }
+        .paper-catalogue nav li { margin: 0; }
+        .paper-catalogue code { overflow-wrap: anywhere; }
+        .paper-catalogue .lean-source { overflow: auto; padding: 1rem; }
+        .lean-source span:target { background: #f1e5aa; }
         </style>"""
         template = template.replace("</head>", style + "\n</head>")
     catalogues = sorted(catalogue_root.rglob("topics.md"))
@@ -190,18 +203,29 @@ def prepare_paper_sections(site: Path, *, knowledge_root: Path = KNOWLEDGE) -> N
         "outstanding proofs and constructions and the explicitly conjectural correspondence. "
         "The admitted root-rotation proof overview is recorded separately.</p>",
     ]
+    numbered = numbered_blueprint(knowledge_root, overview, entries,
+                                  f"../../dep_graph_document.html?topic={TOPIC}")
+
+    def wrap(title, content):
+        page = re.sub(r"<main>.*?</main>", lambda _: '<main>\n<div class="paper-catalogue">\n' +
+                      content + "\n</div>\n</main>", template, flags=re.S)
+        return re.sub(r"<title>.*?</title>", lambda _: "<title>" + escape(title) +
+                      " — ABPTV</title>", page)
+
     pages = {}
     for catalogue, destination in destinations.items():
         content = "\n".join(body) if catalogue == (catalogue_root / "topics.md").resolve() else (
             render_guide(catalogue)
         )
-        page = re.sub(r"<main>.*?</main>", lambda _: '<main>\n<div class="paper-catalogue">\n' +
-                      content + "\n</div>\n</main>",
-                      template, flags=re.S)
         title = catalogue.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
-        page = re.sub(r"<title>.*?</title>", lambda _: "<title>" + escape(title) +
-                      " — ABPTV</title>", page)
-        pages[destination] = page
+        if numbered and destination == overview:
+            pages[overview.with_name("supporting_results.html")] = wrap(
+                "Supporting results", '<p><a href="index.html">ABPTV blueprint</a></p>\n' + content)
+            pages[overview] = wrap("Unitary Shimura correspondences", numbered[0])
+        else:
+            pages[destination] = wrap(title, content)
+    if numbered:
+        pages.update({path: wrap(title, content) for path, (title, content) in numbered[1].items()})
     # Resolve every reference before writing generated pages.
     for destination, page in pages.items():
         destination.write_text(page, encoding="utf-8")

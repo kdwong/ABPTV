@@ -10,6 +10,43 @@ import pytest
 
 from scripts import blueprint_preview
 from scripts.blueprint_preview import GRAPH_REPLACEMENT, TOPIC, statement_subgraph
+from scripts.paper_blueprint import numbered_blueprint
+
+
+def test_numbered_proof_links_to_exact_lean_source(tmp_path: Path) -> None:
+    knowledge = tmp_path / 'docs/knowledge'
+    paper = knowledge / 'paper'
+    paper.mkdir(parents=True)
+    (paper / '04.md').write_text(
+        '# 4. Compact types\n\n'
+        '## Compact types and principal series\n\n'
+        '### Lemma 4.19 — A compact criterion\n\n'
+        '**Statement.** $x=x$.\n\n'
+        '**Proof.** Reflexivity.\n\n'
+        '#### Lean verification\n\n'
+        'Reflexivity is [[lean:Example.same]]. See [[node:criterion]].\n', encoding='utf-8',
+    )
+    lean = tmp_path / 'lean/LanglandsLean/Example.lean'
+    lean.parent.mkdir(parents=True)
+    lean.write_text('namespace Example\ntheorem same (x : Nat) : x = x := rfl\nend Example\n',
+                    encoding='utf-8')
+    overview = tmp_path / 'site/RepresentationTheory/RealCoveringGroups/index.html'
+    entries = {'criterion': {'id': 'unitary_shimura.criterion', 'title': 'Compact criterion',
+                             'href': 'RepresentationTheory/RealCoveringGroups/criterion.html',
+                             'lean_refs': [{'qualified_name': 'Example.same', 'status': 'resolved',
+                                            'module': 'LanglandsLean.Example', 'has_sorry': False,
+                                            'source_url': 'https://example.org/Example.lean#L2'}]}}
+    index, pages = numbered_blueprint(knowledge, overview, entries, '../../graph.html')
+    assert 'href="abptv_04.html#result-4-19"' in index
+    proof = pages[overview.with_name('abptv_04.html')][1]
+    assert '<h2>Compact types and principal series</h2>' in proof
+    assert '<h3 id="result-4-19">' in proof
+    assert '<strong>Proof.</strong> Reflexivity.' in proof
+    assert r'\(x=x\)' in proof
+    assert 'href="criterion.html"' in proof
+    assert 'href="lean_LanglandsLean.Example.html#L2"' in proof
+    source = pages[overview.with_name('lean_LanglandsLean.Example.html')][1]
+    assert '<span id="L2">' in source and 'theorem same' in source
 
 
 def test_external_statements_do_not_become_a_circular_subject_box(tmp_path: Path) -> None:

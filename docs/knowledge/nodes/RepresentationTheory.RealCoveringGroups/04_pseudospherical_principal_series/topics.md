@@ -4,18 +4,15 @@
 
 The root-rotation constructions and their comparisons are proved under their
 stated hypotheses. The highest-weight characterization in Lemma 4.18 is also proved,
-including constituent independence and half-integrality. The links below lead to their full statements and
-current proof status.
+including constituent independence and half-integrality. Lemmas 4.19 and 4.20 are proved in the algebraic $(\mathfrak g,K)$-module category, including the comparisons for every prescribed compatible Cartan map. The links below lead to their full statements and current proof status.
 
 ## Compact types and principal series
 
 - [Metaplectic roots, centrality, and Weyl invariance](02_compact_types/pseudospherical_weyl_invariance.md).
 - [Highest-weight characterization of level](02_compact_types/highest_weight_level.md) — Lemma 4.18 is proved.
-- [Pseudospherical types and principal series for possibly disconnected linear groups](../../../staged/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/linear_pseudospherical_types.md).
+- [Pseudospherical types and principal series for possibly disconnected linear groups](02_compact_types/linear_pseudospherical_types.md).
 
-The [compact-type catalogue](02_compact_types/topics.md) records the proved
-constituents and the remaining comparisons. Further work should establish
-those comparisons for the original objects and apply the existing results.
+The [compact-type catalogue](02_compact_types/topics.md) records the individual statements and their hypotheses.
 The construction theorems below need not be repeated.
 
 ## A. Four root-rotation results
@@ -34,7 +31,7 @@ The former combined statement is now a proof overview. The two construction theo
 
 [Definitions, spectral consequences, and subsequent representation-theoretic results](02_compact_types/topics.md).
 
-After Part A, the prescribed root elements and compact generators give the pseudospherical, fine, and petite conditions. The operator-square lemmas are proved. Root-length classification, centrality, Weyl invariance, and the assertions for possibly disconnected linear groups remain subsequent theorem goals with their own hypotheses. They are not used to construct the root rotations.
+After Part A, the prescribed root elements and compact generators give the pseudospherical, fine, and petite conditions. The operator-square lemmas are proved. Root-length classification, centrality, Weyl invariance, and the assertions for possibly disconnected linear groups are subsequent results with their own hypotheses. They are not used to construct the root rotations.
 
 ## C. Supplementary cocharacter construction
 

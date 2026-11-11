@@ -15,7 +15,7 @@ lean:
       title: LanglandsLean
       local_path: ../../lean
       web_url: https://github.com/kdwong/ABPTV
-      revision: codex/abptv-blueprint
+      revision: main
       source_url_template: "{web_url}/blob/{revision}/lean/{path}#L{line}"
 graph:
   max_visible_nodes: 120
