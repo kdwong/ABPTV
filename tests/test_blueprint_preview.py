@@ -26,21 +26,29 @@ def test_numbered_proof_links_to_exact_lean_source(tmp_path: Path) -> None:
         '#### Lean verification\n\n'
         'Reflexivity is [[lean:Example.same]]. See [[node:criterion]].\n', encoding='utf-8',
     )
+    (paper / 'status.json').write_text(json.dumps({
+        '4.19': {'coverage': 'complete', 'nodes': ['criterion'],
+                 'note': 'The complete assertion is verified.'}}), encoding='utf-8')
     lean = tmp_path / 'lean/LanglandsLean/Example.lean'
     lean.parent.mkdir(parents=True)
     lean.write_text('namespace Example\ntheorem same (x : Nat) : x = x := rfl\nend Example\n',
                     encoding='utf-8')
     overview = tmp_path / 'site/RepresentationTheory/RealCoveringGroups/index.html'
     entries = {'criterion': {'id': 'unitary_shimura.criterion', 'title': 'Compact criterion',
+                             'status': 'proved',
                              'href': 'RepresentationTheory/RealCoveringGroups/criterion.html',
                              'lean_refs': [{'qualified_name': 'Example.same', 'status': 'resolved',
                                             'module': 'LanglandsLean.Example', 'has_sorry': False,
                                             'source_url': 'https://example.org/Example.lean#L2'}]}}
     index, pages = numbered_blueprint(knowledge, overview, entries, '../../graph.html')
     assert 'href="abptv_04.html#result-4-19"' in index
+    assert 'data-paper-result="4.19" data-paper-status="proved"' in index
+    assert 'Proved in Lean' in index
     proof = pages[overview.with_name('abptv_04.html')][1]
     assert '<h2>Compact types and principal series</h2>' in proof
     assert '<h3 id="result-4-19">' in proof
+    assert 'data-paper-result="4.19" data-paper-status="proved"' in proof
+    assert 'The complete assertion is verified.' in proof
     assert '<strong>Proof.</strong> Reflexivity.' in proof
     assert r'\(x=x\)' in proof
     assert 'href="criterion.html"' in proof

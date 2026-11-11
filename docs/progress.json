@@ -4,6 +4,11 @@
   "events": [
     {
       "date": "2026-11-11",
+      "title": "Explicit Lean coverage for all 61 numbered paper entries",
+      "description": "The paper index, section pages, and offline report now distinguish complete proofs, formalized definitions, partial coverage, absent formalization, and conjectures. Each entry states its precise scope. Lemmas 4.18–4.20 remain together in Section 4. The relationship to Jia-Jun Ma’s shared foundations is documented."
+    },
+    {
+      "date": "2026-11-11",
       "title": "ABPTV Lemmas 4.18–4.20 in the checked Section 4 blueprint",
       "description": "The publication checkout passed the complete Lean build (9743 Lake jobs). Section 4 includes the highest-weight criterion of Lemma 4.18 and all three parts of Lemmas 4.19 and 4.20 in the algebraic (g,K)-module category. Lemma 4.20 retains the original normalized principal series, the full split centre, all complex parameters, and the prescribed Cartan and torus maps. The corresponding blueprint entry and Lean sources are available on main in 2697ca6cdc39. The two principal unitarity theorems remain outstanding."
     },

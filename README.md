@@ -6,7 +6,24 @@ split real groups* (JAMS 20, 2007).
 
 ## Formalization progress
 
-The 11 November 2026 report records the Lean statuses of the entries on `main`.
+The 11 November 2026 report distinguishes the **61 numbered paper entries**
+from the supporting mathematical entries.
+
+| Numbered paper entries | Count |
+| --- | ---: |
+| Proved in Lean | 7 |
+| Definition formalized | 7 |
+| Partially formalized | 23 |
+| Not formalized | 22 |
+| Conjecture | 2 |
+
+Each numbered entry has a visible status in the blueprint and offline report,
+with an explanation of the verified part and the outstanding assertion.
+Partial coverage does not establish the full paper theorem. Lemma 4.20 uses
+the stated algebraic $(\mathfrak g,K)$-module formulation.
+
+The following counts concern **supporting entries**, which may contribute to
+several numbered results.
 
 | Paper section | Proved | Formalized definitions | Staged |
 | --- | ---: | ---: | ---: |
@@ -25,6 +42,12 @@ Visual Studio Code and read [Start Here](START_HERE.md).
 
 The project retains the history and definitions of
 [Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).
+It also directly imports Jia-Jun Ma's
+[realcoveringgroup](https://github.com/jiajunma/realcoveringgroup) definitions
+of algebraic double covers, genuine representations, and matrix groups at a
+fixed revision. ABPTV has its own theorem programme and progress record.
+The [shared-foundation assessment](docs/knowledge/reviews/abptv-realcoveringgroup-reuse.md)
+explains the actual uses and the recommended relationship between the projects.
 The inherited Lean project is under [lean](lean), with its prescribed
 version recorded in [lean-toolchain](lean/lean-toolchain).
 

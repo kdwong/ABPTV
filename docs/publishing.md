@@ -1,5 +1,22 @@
 # Publishing the Knowledge Site
 
+The numbered ABPTV index and section pages read `paper/01.md` through
+`paper/14.md`. Every numbered entry has an explicit coverage assessment in
+`paper/status.json`, linked to its existing mathematical entries. The same
+assessment supplies the numbered list in the offline `progress.html`.
+The labels distinguish a proved assertion, a formalized definition, partial
+coverage, absent formalization, and a conjecture. A proved special case or
+prerequisite never establishes completion of the original numbered result.
+Partial entries state what is verified and what remains. The supporting-entry
+totals are displayed separately from the numbered-result totals.
+
+When a numbered result is completed, review its scope against the original
+statement, update its existing evidence records, and change its coverage
+assessment. Missing assessments and unknown evidence prevent generation.
+Incomplete or unresolved evidence cannot produce a completion label.
+These labels report the recorded proof status; refreshing the pages does not
+perform a new Lean check.
+
 The ABPTV catalogue follows the paper sections. Its source is the folder
 catalogues beneath `nodes/RepresentationTheory.RealCoveringGroups/`.
 `scripts/paper_sections.py`, called by `prepare_preview`, renders the section

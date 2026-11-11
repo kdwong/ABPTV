@@ -1,5 +1,12 @@
 # Design ledger (settled decisions — owner sign-off required to change)
 
+## Status of numbered ABPTV results (2026-11-11)
+
+| Surface | Mathematical meaning | Presentation and evidence |
+|---|---|---|
+| Numbered paper statements | A complete formal proof establishes the entire numbered assertion under its stated hypotheses. A formalized definition does not assert existence. A special case, conditional comparison, or proved prerequisite does not establish the full assertion. | Record the correspondence between each numbered statement and its existing mathematical entries in `docs/knowledge/paper/status.json`. Distinguish complete, partial, absent, and conjectural coverage; obtain completion labels from the linked entries and declarations. Use the same correspondence in the paper index, section pages, and offline progress report. Preserve the paper order and the single Section 4 page. |
+
+
 ## Differentiated finite-dimensional representations (2026-11-07)
 
 | Surface | Mathematical statement | Lean form and existing objects |

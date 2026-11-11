@@ -1,5 +1,48 @@
 # Shared foundations from RealCoveringGroup
 
+## Present relationship and recommendation (2026-11-11)
+
+ABPTV should remain an independently maintained project with one paper-ordered
+blueprint, while retaining compatible shared mathematical foundations.
+There are two distinct relationships:
+
+1. The repository inherits algebraic-group, torus, root-datum, and exposition
+   material from [Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).
+   That is its historical and mathematical foundation.
+2. The Lean project imports [Jia-Jun Ma's realcoveringgroup](https://github.com/jiajunma/realcoveringgroup)
+   at the fixed revision below. This is a direct mathematical dependency.
+   The present imports use all three substantive modules: algebraic double
+   covers, genuine representations, and matrix groups. Seven ABPTV source
+   files import these modules directly; further proofs use them through
+   those files.
+
+For example, `CommutatorPairing.lean` uses the original `AlgebraicDoubleCover`,
+`CentralCharacter.lean` uses its genuine-representation predicate, and
+`RankOneRotationLift.lean` uses its real special linear group. These are actual
+uses, not only acknowledgements. The displayed blueprint is organized around
+ABPTV's conclusions, so these foundational definitions occur below the main
+list of numbered results.
+
+Ma's current [project description](https://github.com/jiajunma/realcoveringgroup/blob/be76493e5a4a835dd723eece3037feb048febff8/README.md)
+centres on Renard–Trapa character theory and Kazhdan–Patterson lifting.
+ABPTV centres on pseudospherical types, intertwining operators, and the unitary
+Shimura correspondence. The shared definitions are valuable, but the two
+principal theorem programmes are distinct. The current external project
+does not supply completed Harish-Chandra-module, standard-module, or character
+theory constructions. Its proposed definitions must not be counted as
+available formal theorems.
+
+Retain the existing revision until a specific update has been checked with
+ABPTV's prescribed Lean and Mathlib versions. Keep ABPTV's statements, proofs,
+progress records, and release decisions in this repository. General results
+about central covers, genuineness, and Lie groups are suitable for a future
+shared library when their definitions and hypotheses agree. Compare full
+Cartans with connected split factors, covering kernels, normalized induction,
+and the module category explicitly before sharing further results. Preserve
+the inherited authorship and source history. Removing a working dependency or
+absorbing the whole external programme would not advance the current ABPTV
+proof obligations.
+
 The source examined is
 [jiajunma/realcoveringgroup](https://github.com/jiajunma/realcoveringgroup),
 revision `be76493e5a4a835dd723eece3037feb048febff8`.

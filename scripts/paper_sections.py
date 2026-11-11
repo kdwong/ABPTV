@@ -10,8 +10,10 @@ import re
 
 if __package__:
     from .paper_blueprint import numbered_blueprint
+    from .paper_status import STATUS_CSS
 else:
     from paper_blueprint import numbered_blueprint
+    from paper_status import STATUS_CSS
 
 TOPIC = "RepresentationTheory.RealCoveringGroups"
 KNOWLEDGE = Path(__file__).resolve().parents[1] / "docs" / "knowledge"
@@ -66,6 +68,9 @@ def prepare_paper_sections(site: Path, *, knowledge_root: Path = KNOWLEDGE) -> N
         .lean-source span:target { background: #f1e5aa; }
         </style>"""
         template = template.replace("</head>", style + "\n</head>")
+    if 'id="paper-status-style"' not in template:
+        template = template.replace("</head>", '<style id="paper-status-style">' +
+                                    STATUS_CSS + "</style>\n</head>")
     catalogues = sorted(catalogue_root.rglob("topics.md"))
     destinations = {}
     for catalogue in catalogues:

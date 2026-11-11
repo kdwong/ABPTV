@@ -7,12 +7,11 @@ import re
 
 import markdown
 
+if __package__:
+    from .paper_status import RESULT, SECTION, STATUS_HELP, read_paper_results, status_badge, status_counts
+else:
+    from paper_status import RESULT, SECTION, STATUS_HELP, read_paper_results, status_badge, status_counts
 
-SECTION = re.compile(r"\A# (\d+)\. ([^\n]+)\n")
-RESULT = re.compile(
-    r"^#{2,3} ((?:Definition|Lemma|Proposition|Theorem|Corollary|Conjecture) "
-    r"(\d+\.\d+)) — ([^\n]+)$", re.M
-)
 REFERENCE = re.compile(r"\[\[(node|lean|result):([^|\]]+)(?:\|([^\]]+))?\]\]")
 MATH = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|(?<!\$)\$(?!\$)[^\n$]+\$", re.S)
 
@@ -39,6 +38,7 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
         section_pages[page] = (heading[0].strip()[2:], text, matches)
 
     nodes = {entry["id"]: entry for entry in entries.values()}
+    coverage = {item["number"]: item for item in read_paper_results(knowledge_root, nodes)}
     declarations = {ref["qualified_name"]: ref for entry in nodes.values()
                     for ref in entry["lean_refs"] if ref.get("status") == "resolved"}
 
@@ -87,10 +87,26 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
         with_anchors = RESULT.sub(lambda match: match[0] +
                                   f' {{#result-{match[2].replace(".", "-")}}}', text)
         html = render(with_anchors)
+        for match in matches:
+            item = coverage[match[2]]
+            identifier = f'result-{match[2].replace(".", "-")}'
+            links = []
+            for entry in item["nodes"]:
+                href = os.path.relpath(site / entry["href"], overview.parent).replace("\\", "/")
+                links.append(f'<a href="{escape(href, quote=True)}">{escape(entry["title"])}</a>')
+            evidence = ' Verification records: ' + '; '.join(links) + '.' if links else ''
+            html = re.sub(
+                rf'(<h([23]) id="{identifier}">.*?)(</h\2>)',
+                lambda heading: heading[1] + ' ' + status_badge(item) + heading[3] +
+                f'<p class="paper-coverage" data-paper-result="{item["number"]}" '
+                f'data-paper-status="{item["status"]}"><strong>Lean coverage.</strong> '
+                f'{escape(item["note"])}{evidence}</p>', html, count=1,
+            )
         navigation = ['<nav aria-label="Paper section"><a href="index.html">ABPTV blueprint</a>']
         navigation.append('<ul>' + ''.join(f'<li><a href="{result_href(match[2])}">'
-                          f'{escape(match[1])}</a></li>' for match in matches) + '</ul></nav>')
-        pages[page] = (title, '\n'.join(navigation) + '\n' + html)
+                          f'{escape(match[1])}</a> {status_badge(coverage[match[2]])}</li>'
+                          for match in matches) + '</ul></nav>')
+        pages[page] = (title, '\n'.join(navigation) + STATUS_HELP + '\n' + html)
 
     for module, lines in indexed_sources.items():
         listing = "\n".join(f'<span id="L{i}"><a href="#L{i}" aria-label="Line {i}">{i:4}</a>  '
@@ -107,11 +123,26 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
         '<p><a href="https://doi.org/10.1090/S0894-0347-06-00530-3">Read the paper</a> · '
         '<a href="supporting_results.html">Supporting results and proof statuses</a> · '
         f'<a id="abptv-graph-link" href="{escape(graph, quote=True)}">Dependency graph</a></p>',
+        status_counts(list(coverage.values())),
+        STATUS_HELP,
     ]
     for page, (title, _, matches) in section_pages.items():
-        content.append(f'<section><h2><a href="{page.name}">{escape(title)}</a></h2><ul>')
+        content.append(f'<section><h2><a href="{page.name}">{escape(title)}</a></h2>'
+                       '<ul class="paper-result-list">')
         for match in matches:
             label = render(match[3]).removeprefix('<p>').removesuffix('</p>')
-            content.append(f'<li><a href="{result_href(match[2])}">{escape(match[1])}</a> {label}</li>')
+            item = coverage[match[2]]
+            content.append(f'<li data-paper-result="{item["number"]}" '
+                           f'data-paper-status="{item["status"]}"><a href="{result_href(match[2])}">'
+                           f'{escape(match[1])}</a> {label} {status_badge(item)}</li>')
         content.append('</ul></section>')
+    content.append(
+        '<p class="paper-status-help">Shared foundations: the inherited '
+        '<a href="https://github.com/Langlandsproject/Langlands">Langlands project</a> '
+        'and Jia-Jun Ma’s <a href="https://github.com/jiajunma/realcoveringgroup">'
+        'covering-group library</a>. ABPTV directly uses the latter’s algebraic double covers, '
+        'genuine representations, and matrix groups. '
+        '<a href="https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/reviews/'
+        'abptv-realcoveringgroup-reuse.md">Read the precise relationship</a>.</p>'
+    )
     return "\n".join(content), pages

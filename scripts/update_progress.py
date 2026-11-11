@@ -16,6 +16,10 @@ from urllib.parse import quote
 
 import yaml
 
+if __package__:
+    from .paper_status import STATUS_CSS, STATUS_HELP, read_paper_results, status_badge, status_counts
+else:
+    from paper_status import STATUS_CSS, STATUS_HELP, read_paper_results, status_badge, status_counts
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 TOPIC = "RepresentationTheory.RealCoveringGroups"
@@ -55,7 +59,12 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
             digest.update(source.encode("utf-8") + b"\0" + raw + b"\0")
             entries.append({"id": metadata["id"], "title": metadata["title"],
                             "status": metadata["status"], "section": section,
-                            "source": source})
+                            "source": source,
+                            "declarations": (metadata.get("lean") or {}).get("declarations", [])})
+    for path in sorted((knowledge / "paper").glob("*")):
+        if path.suffix in {".md", ".json"}:
+            digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0" +
+                          path.read_bytes() + b"\0")
     entries.sort(key=lambda item: (item["section"], item["title"].casefold(), item["id"]))
     return entries, dict(sorted(sections.items())), digest.hexdigest()
 
@@ -67,6 +76,8 @@ def badge(status: str) -> str:
 
 def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
     entries, sections, digest = read_entries(root)
+    paper = read_paper_results(root / "docs" / "knowledge",
+                              {entry["id"]: entry for entry in entries})
     counts = Counter(item["status"] for item in entries)
     statuses = sorted(counts, key=lambda status: (
         ["proved", "formalized", "staged", "admitted"].index(status)
@@ -83,6 +94,21 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
         return (f'<li class="result" data-section="{escape(item["section"], quote=True)}" '
                 f'data-status="{escape(item["status"], quote=True)}">'
                 f'{result_title(item)}{badge(item["status"])}</li>')
+
+    paper_sections = []
+    for section in dict.fromkeys(item["section"] for item in paper):
+        selected = [item for item in paper if item["section"] == section]
+        rows = []
+        for item in selected:
+            href = source_link({"source": item["source"].relative_to(root).as_posix()})
+            rows.append(f'<li data-paper-result="{item["number"]}" '
+                        f'data-paper-status="{item["status"]}"><a href="{href}">'
+                        f'{escape(item["name"])}</a> {status_badge(item)}'
+                        f'<p>{escape(item["title"])}. {escape(item["note"])}</p></li>')
+        paper_sections.append(f'<details><summary>{escape(selected[0]["section_title"])}</summary>'
+                              f'{status_counts(selected)}<ul>{"".join(rows)}</ul></details>')
+    paper_index = ('<section id="paper-results" class="paper-numbered"><h2>Numbered paper results</h2>'
+                   f'{status_counts(paper)}{STATUS_HELP}{"".join(paper_sections)}</section>' if paper else '')
 
     count_cards = ''.join(f'<div><strong>{counts[status]}</strong>{badge(status)}</div>'
                           for status in statuses)
@@ -125,6 +151,7 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
 <meta name="source-digest" content="{digest}">
 <title>{title}</title>
 <style>
+{STATUS_CSS}
 :root {{color-scheme:light; --ink:#252c32; --muted:#626d75; --paper:#fbfaf7; --line:#dddcd5; --accent:#28564f}}
 * {{box-sizing:border-box}}
 body {{margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 Georgia,"Times New Roman",serif}}
@@ -184,11 +211,13 @@ input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid 
 <header>
 <h1>{title}</h1>
 <p class="muted">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · {len(entries)} mathematical entries · Available offline</p>
-<nav aria-label="Progress page"><a href="#recent">Recent progress</a><a href="#sections">Paper sections</a><a href="#staged">Staged theorems</a><a href="#results">All results</a></nav>
+<nav aria-label="Progress page">{'<a href="#paper-results">Numbered results</a>' if paper else ''}<a href="#recent">Recent progress</a><a href="#sections">Supporting results</a><a href="#staged">Staged theorems</a><a href="#results">All supporting entries</a></nav>
 </header>
-<div class="counts" aria-label="Recorded mathematical statuses">{count_cards}</div>
+{paper_index}
 <section class="recent" id="recent"><h2>Recent progress</h2><ol class="timeline">{events}</ol></section>
-<section id="sections"><h2>Paper sections</h2>
+<section id="sections"><h2>Supporting results by paper section</h2>
+<p class="muted">These totals count supporting mathematical entries. One numbered paper result may use several entries.</p>
+<div class="counts" aria-label="Recorded mathematical statuses">{count_cards}</div>
 <div class="table-wrap"><table class="summary-table"><thead><tr><th scope="col">Section</th>{table_head}</tr></thead><tbody>{''.join(table_rows)}</tbody></table></div>
 <p class="legend">Lean proof status is retained exactly as recorded in each mathematical entry. <strong>proved</strong>: the stated assertion is proved, with all its hypotheses. <strong>formalized</strong>: a definition is formalized; existence is a separate assertion. <strong>staged</strong>: the assertion remains proposed. <strong>admitted</strong>: the entry is included in the blueprint; this label alone does not assert a Lean proof. Empty section counts do not assert completion.</p>
 </section>
@@ -196,7 +225,7 @@ input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid 
 <p class="muted">Expand a section to see its staged entries and open their local sources.</p>
 {staged_index}
 </section>
-<section id="results"><h2>All results</h2>
+<section id="results"><h2>All supporting entries</h2>
 <div class="controls" id="filters" hidden>
 <label class="search">Find a result<input id="search" type="search" placeholder="Title or mathematical subject" autocomplete="off"></label>
 <label>Lean proof status<select id="status"><option value="">All statuses</option>{status_options}</select></label>
