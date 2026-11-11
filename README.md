@@ -6,19 +6,19 @@ split real groups* (JAMS 20, 2007).
 
 ## Formalization progress
 
-The 11 November 2026 report records the following Lean statuses.
+The 11 November 2026 report records the Lean statuses of the entries on `main`.
 
 | Paper section | Proved | Formalized definitions | Staged |
 | --- | ---: | ---: | ---: |
-| §4. Pseudospherical principal series | 52 | 6 | 0 |
-| §5. Pseudospherical representations of nonlinear groups | 60 | 1 | 8 |
+| [§4. Pseudospherical principal series](docs/knowledge/paper/04.md#compact-types-and-principal-series) | 52 | 6 | 0 |
+| §5. Pseudospherical representations of nonlinear groups | 56 | 1 | 3 |
 
-The Lean proof of Lemma 4.18 is included in the published checkpoint. Lemmas 4.19 and 4.20 have been verified locally for split linear groups in the category of algebraic $(\mathfrak g,K)$-modules, and their Lean sources await publication. Section 4 also contains an organizational overview of the root-rotation proofs. The two principal unitarity theorems remain open in the formalization.
+The Lean proofs of Lemmas 4.18–4.20 are published together under **Compact types and principal series**. Lemmas 4.19 and 4.20 use the algebraic $(\mathfrak g,K)$-module category. Section 4 also contains an organizational overview of the root-rotation proofs. The two principal unitarity theorems remain open in the formalization.
 
 The remaining Section 5 assertions concern compact extension, central-character classification, normalizer transitivity, infinitesimal characters, and the distinguished constituent.
 
 - [Full progress report](progress.html). On GitHub, select **Download raw file** and open `progress.html` in a browser.
-- [Blueprint and principal statements](ABPTV.md), [section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md), and [published Lean checkpoint](https://github.com/kdwong/ABPTV/commit/9c735938d58d41136ce6780557384e3b63fa6b38).
+- [Blueprint and principal statements](ABPTV.md), [section catalogue](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/topics.md), and [published Lean checkpoint](https://github.com/kdwong/ABPTV/commit/2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c).
 
 For local reading, open [ABPTV.code-workspace](ABPTV.code-workspace) in
 Visual Studio Code and read [Start Here](START_HERE.md).

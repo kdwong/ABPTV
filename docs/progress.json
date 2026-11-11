@@ -4,8 +4,13 @@
   "events": [
     {
       "date": "2026-11-11",
+      "title": "ABPTV Lemmas 4.18–4.20 in the checked Section 4 blueprint",
+      "description": "The publication checkout passed the complete Lean build (9743 Lake jobs). Section 4 includes the highest-weight criterion of Lemma 4.18 and all three parts of Lemmas 4.19 and 4.20 in the algebraic (g,K)-module category. Lemma 4.20 retains the original normalized principal series, the full split centre, all complex parameters, and the prescribed Cartan and torus maps. The corresponding blueprint entry and Lean sources are available on main in 2697ca6cdc39. The two principal unitarity theorems remain outstanding."
+    },
+    {
+      "date": "2026-11-11",
       "title": "ABPTV Lemmas 4.19 and 4.20 verified in the algebraic category",
-      "description": "All three assertions of each lemma are proved for the original split linear groups in the algebraic (g,K)-module category. Unitarizability is existence of an invariant positive-definite Hermitian form. The prescribed Cartan and original torus comparisons retain all complex parameters, reducible principal series, the full split centre and the empty-root case. Both last proofs passed ordinary kernel, complete original-type, transitive axiom and context checks. All 160 supplementary supporting Lean files are verified, in addition to 61 existing collective references. The mathematical result entry is proved and aligned. These new formal proofs await the complete-project publication check and publication of their sources."
+      "description": "All three assertions of each lemma are proved for the original split linear groups in the algebraic (g,K)-module category. Unitarizability is existence of an invariant positive-definite Hermitian form. The prescribed Cartan and original torus comparisons retain all complex parameters, reducible principal series, the full split centre and the empty-root case. Both last proofs passed ordinary kernel, complete original-type, transitive axiom and context checks. All 160 supplementary supporting Lean files are verified, in addition to 61 existing collective references. The mathematical result entry is proved and aligned. This verification preceded the complete publication check recorded above."
     },
     {
       "date": "2026-11-11",
@@ -370,7 +375,7 @@
       "id": "full-build",
       "label": "Complete Lean project",
       "status": "passed",
-      "description": "The complete retained publication project and all 83 additional linked modules passed the ordinary Lean check, with all 873 owned source files unchanged. Fresh checks of both final theorems and all fifteen corrected-entry declarations allow only standard axioms. The 24 older admissions in six unchanged files are not dependencies of these assertions. This check does not cover concurrent unpublished work."
+      "description": "The complete publication checkout passed the Lean build (9743 jobs), including 714 project modules and their dependencies. The checked sources were unchanged during verification."
     },
     {
       "id": "blueprint",
@@ -388,30 +393,29 @@
       "id": "github",
       "label": "GitHub update",
       "status": "passed",
-      "description": "The verified mathematical sources and corresponding blueprint entries were published to codex/abptv-blueprint in commit 9c735938d58d. The remote branch was checked after publication. Section 4 has 51 proved results, 6 formalized definitions, 1 staged entry, and 1 admitted overview."
+      "description": "The verified sources for Lemmas 4.18–4.20 are included on main in 2697ca6cdc39."
     }
   ],
-  "source_checkpoint": "9c735938d58d41136ce6780557384e3b63fa6b38",
-  "verified_at": "2026-11-10T20:14:35.820285+00:00",
-  "published_commit": "9c735938d58d41136ce6780557384e3b63fa6b38",
-  "published_at": "2026-11-11T04:18:07+08:00",
+  "source_checkpoint": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
+  "verified_at": "2026-11-11T07:48:12.910857+00:00",
+  "published_commit": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
   "reviewed_remote_commit": "4483dadacfc2aac4394f051e1d3410ce4eae3e17",
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
-  "verification_scope": "Retained publication project: 873 owned Lean source files and all 83 additional linked modules; concurrent local proof work excluded.",
+  "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-11T09:30+08:00",
-    "source_digest": "5b8ae562153e83657f5d8ed57030ebac72764dcea7cbf88c5f26357978e71790",
+    "recorded_at": "2026-11-11T15:54+08:00",
+    "source_digest": "6a86e36cb4e4bfa5d4785eac460fd8516d4bd712cf5f7ef7899d7bac8aa82a34",
     "counts": {
-      "proved": 160,
+      "proved": 154,
       "formalized": 24,
-      "staged": 68,
+      "staged": 63,
       "admitted": 1
     },
     "section_counts": {
       "00_prerequisites": {
-        "proved": 27,
+        "proved": 26,
         "formalized": 8,
-        "staged": 41
+        "staged": 40
       },
       "01_introduction": {
         "staged": 3,
@@ -431,8 +435,8 @@
         "admitted": 1
       },
       "05_pseudospherical_representations": {
-        "proved": 60,
-        "staged": 8,
+        "proved": 56,
+        "staged": 3,
         "formalized": 1
       },
       "06_associated_linear_group": {
@@ -457,14 +461,13 @@
         "staged": 1
       },
       "13_intertwining_operators": {
-        "staged": 9,
-        "formalized": 2,
-        "proved": 1
+        "staged": 10,
+        "formalized": 2
       },
       "14_theta_correspondence": {
         "staged": 3
       }
     },
-    "scope": "Current local verification progress; the published mathematical-source checkpoint is recorded separately."
+    "scope": "Published mathematical entries"
   }
 }
