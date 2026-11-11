@@ -17,24 +17,23 @@ unchanged hypotheses; the two principal unitarity theorems remain outstanding.
 
 ## Recent progress (2026-11-11)
 
-ABPTV Lemma 4.18 is proved for the original compact representation and
-every irreducible identity-component constituent. The criterion retains
-the prescribed normalized root families, the componentwise imaginary-root
-set, and half-integrality. Fresh verification confirms the full original
-statement and standard transitive axioms. The complete publication project
-and its additional linked modules have passed the Lean check.
-The maximal-torus centralizer result is proved, and the componentwise
-imaginary-root definitions are formalized. Section 4 contains 51 proved
-results, 6 formalized definitions, 1 staged entry, and 1 admitted overview.
+Section 4 is complete locally in the agreed algebraic $(\mathfrak g,K)$-module
+formulation: 52 proved results, 6 formalized definitions, no staged entries,
+and one organizational overview. Lemmas 4.18, 4.19 and 4.20 are verified;
+the latter comparisons retain the prescribed Cartan maps and all complex
+parameters.
 
-Lemma 4.20 and the two principal unitarity theorems remain outstanding.
-This publication includes the checked mathematical sources and their
-blueprint entries, following the 10 November report of local progress.
+Section 5 records 60 proved entries, one formalized definition and eight
+staged entries. The remaining assertions concern compact extension,
+central-character classification, normalizer transitivity, and the complete
+infinitesimal-character and distinguished-constituent statements.
+Both principal unitarity theorems remain outstanding.
 
-Read the [highest-weight theorem](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/highest_weight_level.md)
-and the [review](docs/knowledge/reviews/lemma_4_18_review_2026-11-11.md).
-The [offline progress page](progress.html) records individual mathematical
-statuses and dated progress.
+The [offline progress page](progress.html) records the latest local
+verification. This progress report is published separately from the newer
+formal proofs. The published mathematical-source checkpoint remains
+[`9c735938d58d`](https://github.com/kdwong/ABPTV/commit/9c735938d58d41136ce6780557384e3b63fa6b38).
+Sources available in the published checkout remain linked from the page.
 
 The project retains the history and definitions of
 [Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).

@@ -1,11 +1,81 @@
 {
   "title": "ABPTV progress",
-  "summary": "The original compact-type highest-weight criterion, metaplectic-root criterion, commutator formula, centrality, Weyl invariance and character action are proved under their stated hypotheses. The principal unitarity theorems and the separate remaining local-isomorphism comparisons are outstanding.",
+  "summary": "The original compact-type highest-weight criterion, metaplectic-root criterion, commutator formula, centrality, Weyl invariance and character action are proved under their stated hypotheses. Lemmas 4.19 and 4.20, including the prescribed local-isomorphism comparisons, are proved in the algebraic representation category. The principal unitarity theorems remain outstanding.",
   "events": [
+    {
+      "date": "2026-11-11",
+      "title": "ABPTV Lemmas 4.19 and 4.20 verified in the algebraic category",
+      "description": "All three assertions of each lemma are proved for the original split linear groups in the algebraic (g,K)-module category. Unitarizability is existence of an invariant positive-definite Hermitian form. The prescribed Cartan and original torus comparisons retain all complex parameters, reducible principal series, the full split centre and the empty-root case. Both last proofs passed ordinary kernel, complete original-type, transitive axiom and context checks. All 160 supplementary supporting Lean files are verified, in addition to 61 existing collective references. The mathematical result entry is proved and aligned. These new formal proofs await the complete-project publication check and publication of their sources."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Normalized covering character proved with one fixed opposite projection",
+      "description": "The original covering Borel factorization now gives the infinitesimal character of the whole actual normalized induced representation. The original finite image of positive base roots is retained in the torus tangent coordinates. Both real evaluation identities and injectivity of the covering realization differential are derived from the stated original data. One opposite Harish-Chandra projection is chosen before quantifying over the parameter; uniqueness identifies all parameterwise projections with it. All three declarations in the new file have standard transitive axioms. Substitution of the original geometric witnesses, stable split-torus existence, both original finiteness assertions and fixed-character uniqueness remain outstanding. Section 5 remains at 60 proved entries, one formalized definition and eight staged entries; no complete catalogue entry is newly verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original split Cartan and covering Borel differential identified",
+      "description": "The actual inverse image of the original split Cartan under the covering differential is proved to be a split Cartan. Restriction identifies its roots and root spaces with the original ones, preserving the prescribed root values, positivity and regularity. The existing actual inverse-image subgroup inclusion consequently has differential image equal to its Cartan plus its own positive root sum. All 13 declarations in the new file and all 2 declarations of the existing covering-differential file have standard transitive axioms. Original geometric assembly, stable split-torus existence, finite generation, finite length and fixed-character uniqueness remain outstanding. Section 5 remains at 60 proved entries, one formalized definition and eight staged entries; no complete catalogue entry is newly verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Central scalar action derived from identity evaluation",
+      "description": "A central identity under evaluation at the identity now gives scalar action at every group point on the actual smooth compact-finite induced functions, for the connected compact subgroup and product decomposition. The proof uses an invariant intersection of kernels on a finite smooth compact orbit, the actual compact/Lie differential compatibility, and original left covariance. The original real Cartan and positive-root identities construct the normalized nu-plus-rho character through the opposite Harish-Chandra projection and prove HasInfinitesimalCharacter on the actual normalized principal series. All seven declarations use only standard axioms. The existing original compact-cover connectedness theorem also has standard transitive axioms. Full original geometric instantiation, fixed-character uniqueness and the two original finiteness assertions remain outstanding. Section 5 remains at 60 proved entries, one formalized definition and eight staged entries; no complete catalogue entry is newly verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original real and complex positive-root sums identified",
+      "description": "Every root of the actual complexified split Cartan restricts to an original real root. At every original real Cartan element, the existing complex positive subalgebra equals the scalar-extension image of the original real positive root sum. Real root regularity gives complex regularity, and vanishing on the real positive sum gives vanishing on the complete complex positive subalgebra. Together with the real Cartan weight, these facts construct the central parameter character and its identity under the specified linear evaluation. All 41 declarations of the strengthened root-space file, four declarations of the unchanged character file and eight declarations of the new comparison file use only standard axioms. The full original geometric constructions, scalar action at every group point and fixed-character uniqueness remain outstanding. Section 5 remains at 60 proved entries, one formalized definition and eight staged entries; no complete catalogue entry is newly verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original logarithm normalization and Cartan evaluation proved",
+      "description": "The discrete-Cartan and positive-exponential factorization determines the actual logarithm differential. The base Borel section identifies its value in the prescribed original Cartan coordinates. For the actual smooth double cover, the map from the inverse-image Borel to the base Borel is constructed through the original closed embedding; its smoothness and surjective differential are derived. Applying the verified inducing covariance identity to the actual normalized principal series gives the parameter-plus-positive-root-half-sum Cartan weight after evaluation at the identity. All seven declarations in the two new files use only standard axioms. The original geometric existence assertions, complex positive-root identification, scalar identity at every group point and fixed-character uniqueness remain outstanding. Section 5 remains at 60 proved entries, one formalized definition and eight staged entries; no additional complete catalogue entry is verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original complexified Cartan parameter constructed",
+      "description": "Every real-linear Cartan weight extends uniquely to a complex Lie character of the actual complexified image subalgebra, with prescribed values on each original real tensor generator. The proof uses scalar extension of the actual inclusion, injectivity from its real and imaginary parts, and the ordinary scalar-extension universal property. Real Cartan evaluation identities and vanishing extend by complex linearity. Combining this construction with the verified one-sided opposite Harish-Chandra projection constructs the central parameter character and its identity under the specified linear evaluation. All four declarations use only standard axioms. The actual logarithm-coordinate comparison, complex positive-root comparison, scalar action at every original group point and fixed-character uniqueness remain unfinished. Section 5 remains at 60 proved entries, one formalized definition and eight proposed entries; no additional complete catalogue entry is verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original inducing differentials for arbitrary Cartan type proved",
+      "description": "The actual normalized inducing action has differential given by the original parameter plus the positive-root half-sum for every discrete Cartan representation. The proof derives local constancy of the continuous Cartan projection. Differentiating actual left covariance gives the original vector-valued inducing differential at every group point and the actual Borel-tangent Lie-action evaluation at the identity. Under the stated original Borel differential-image comparison and an injective linear-realization differential, the full positive real root sum annihilates identity evaluation. The covering group itself need not have a faithful linear representation. All seventeen declarations use only standard axioms. The full original geometric comparisons, complexified Cartan-coordinate identification, central scalar identity at all points and fixed-character uniqueness remain unfinished. Section 5 remains at 60 proved entries, one formalized definition and eight proposed entries; no additional complete catalogue entry is verified."
+    },
     {
       "date": "2026-11-11",
       "title": "Verified Lemma 4.18 published",
       "description": "Commit 9c735938d58d publishes the checked original compact-type highest-weight theorem and its supporting proofs. The maximal-torus centralizer proposition is proved, and the componentwise imaginary-root definitions are formalized with their accompanying propositions proved. The complete publication project, the blueprint, and the offline page passed their checks. Lemma 4.20 and the principal unitarity theorems remain outstanding."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "One-sided central congruence and evaluation proved",
+      "description": "Every central element differs from its opposite Harish-Chandra Cartan projection by a positive-left term alone. The proof uses the genuine relative PBW basis and the original Cartan root weights. A separate theorem proves the ordinary enveloping evaluation identity for every linear evaluation having the stated Cartan weight and annihilating positive generators. All seventeen declarations use only standard axioms. The evaluation hypotheses for the actual original genuine inducing type, the scalar identity at every group point and uniqueness at fixed infinitesimal character remain unfinished. Section 5 remains at 60 proved entries, one formalized definition and eight proposed entries; no additional complete catalogue entry is verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original opposite Harish-Chandra projection proved",
+      "description": "Relative Poincare-Birkhoff-Witt multiplication and the ordinary nilpotent augmentations prove zero intersection of the Cartan enveloping image with the positive-left and negative-right subspace. The unique opposite Harish-Chandra projection and its ordinary Cartan parameter character are consequently constructed from the original hypotheses, with all public statements unchanged. All 28 declarations in the two completed files use only standard axioms. The scalar identity on actual normalized induced functions and uniqueness at fixed infinitesimal character remain unfinished. Section 5 remains at 60 proved entries, one formalized definition and eight proposed entries; no additional complete catalogue entry is verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Original geometric distinguished constituent verified",
+      "description": "The original geometric Borel and split torus yield the normalized inducing maps and smooth global Iwasawa factors on every smooth central double cover. For every irreducible finite-dimensional Cartan type with its stated smooth compact extension, the actual normalized principal series is admissible and smooth locally finite, the compact type has multiplicity one, and its distinguished irreducible joint subquotient exists and is unique. The stated Borel–Cartan intersection comparison remains a hypothesis. Finite generation, finite length and uniqueness at fixed infinitesimal character remain separate unfinished assertions. The complete displayed theorem and all its declarations use only standard axioms. Section 5 now has 60 proved results, one formalized definition and eight proposed entries; one catalogue theorem is newly verified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Cartan enveloping inclusion proved",
+      "description": "For every finite-dimensional complex Lie algebra with nondegenerate Killing form and every Cartan subalgebra, the canonical Cartan enveloping inclusion is injective. The proof uses the diagonal adjoint action on the original tensor algebra, nonzero products of original root vectors, and separation of Cartan polynomials by natural-number evaluations. The original Harish-Chandra projection now requires only zero intersection of the Cartan image with the nilpotent-term subspace. Its public statement is unchanged. All thirteen checked auxiliary declarations use only standard axioms. Section 5 remains at 59 proved results, one formalized definition and nine proposed entries; the original projection remains unfinished."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Triangular enveloping spanning proved",
+      "description": "The original Cartan image together with positive-left and negative-right terms spans the full universal enveloping algebra. The proof works over any commutative base ring under the precise Lie-subalgebra spanning and normalization hypotheses. It uses induction on the number of canonical generators and the commutator identity. The original Harish-Chandra projection derives these hypotheses from the already proved regular root decomposition. Its remaining PBW obligation is Cartan enveloping injectivity and zero intersection with the nilpotent-term subspace. All five checked auxiliary declarations use only standard axioms. Section 5 remains at 59 proved results, one formalized definition and nine proposed entries; the original projection and geometric distinguished-constituent theorem remain unverified."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Three Section 5 proof statuses reconciled",
+      "description": "The connected-abelian-cover theorem, standard symplectic compact-Cartan equality, and coordinate-rotation covering-center theorem are registered with their exact existing verified declarations. Current source/object pairs, ordinary proof checks and standard axioms have been revalidated. Section 5 now records 59 proved results, one formalized definition, nine staged entries and no admitted entries. These three status corrections register previously completed proofs. The original exceptional-family comparisons remain unfinished. Three new direct-complement assertions for the original Cartan and positive/negative generalized root sums are also verified; the triangular PBW theorem remains unfinished."
     },
     {
       "date": "2026-11-11",
@@ -322,10 +392,79 @@
     }
   ],
   "source_checkpoint": "9c735938d58d41136ce6780557384e3b63fa6b38",
-  "verified_at": "2026-11-10T20:14:36.889758+00:00",
+  "verified_at": "2026-11-10T20:14:35.820285+00:00",
   "published_commit": "9c735938d58d41136ce6780557384e3b63fa6b38",
   "published_at": "2026-11-11T04:18:07+08:00",
   "reviewed_remote_commit": "4483dadacfc2aac4394f051e1d3410ce4eae3e17",
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
-  "verification_scope": "Retained publication project: 873 owned Lean source files and all 83 additional linked modules; concurrent local proof work excluded."
+  "verification_scope": "Retained publication project: 873 owned Lean source files and all 83 additional linked modules; concurrent local proof work excluded.",
+  "progress_snapshot": {
+    "recorded_at": "2026-11-11T09:30+08:00",
+    "source_digest": "5b8ae562153e83657f5d8ed57030ebac72764dcea7cbf88c5f26357978e71790",
+    "counts": {
+      "proved": 160,
+      "formalized": 24,
+      "staged": 68,
+      "admitted": 1
+    },
+    "section_counts": {
+      "00_prerequisites": {
+        "proved": 27,
+        "formalized": 8,
+        "staged": 41
+      },
+      "01_introduction": {
+        "staged": 3,
+        "proved": 2,
+        "formalized": 3
+      },
+      "02_central_characters": {
+        "formalized": 2,
+        "proved": 6
+      },
+      "03_root_lattices": {
+        "proved": 1
+      },
+      "04_pseudospherical_principal_series": {
+        "proved": 52,
+        "formalized": 6,
+        "admitted": 1
+      },
+      "05_pseudospherical_representations": {
+        "proved": 60,
+        "staged": 8,
+        "formalized": 1
+      },
+      "06_associated_linear_group": {
+        "proved": 1,
+        "formalized": 1
+      },
+      "07_conjectural_correspondence": {
+        "formalized": 1,
+        "proved": 3,
+        "staged": 1
+      },
+      "08_real_parameters": {
+        "proved": 7,
+        "staged": 1
+      },
+      "09_petite_weyl_representations": {},
+      "10_weyl_actions": {
+        "staged": 1
+      },
+      "11_simply_laced_petite_types": {},
+      "12_classical_petite_types": {
+        "staged": 1
+      },
+      "13_intertwining_operators": {
+        "staged": 9,
+        "formalized": 2,
+        "proved": 1
+      },
+      "14_theta_correspondence": {
+        "staged": 3
+      }
+    },
+    "scope": "Current local verification progress; the published mathematical-source checkpoint is recorded separately."
+  }
 }

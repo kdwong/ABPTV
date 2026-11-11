@@ -20,11 +20,6 @@ import yaml
 REPOSITORY = Path(__file__).resolve().parents[1]
 TOPIC = "RepresentationTheory.RealCoveringGroups"
 HONG_KONG = timezone(timedelta(hours=8), "HKT")
-FEATURED = {
-    "unitary_shimura.pseudospherical_weyl_invariance": "ABPTV Lemmas 4.5, 4.8, and 4.11",
-    "unitary_shimura.classical_injection": "Principal result: ABPTV Theorem 1.4",
-    "unitary_shimura.theta_unitarity_equivalence": "Principal result: ABPTV Theorem 1.5",
-}
 
 
 def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
@@ -87,15 +82,6 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
                 f'<a href="{source_link(item)}">{escape(item["title"])}</a>'
                 f'{badge(item["status"])}</li>')
 
-    cards = []
-    by_id = {item["id"]: item for item in entries}
-    for identity, label in FEATURED.items():
-        if identity in by_id:
-            item = by_id[identity]
-            cards.append(f'<article class="featured"><p class="eyebrow">{escape(label)}</p>'
-                         f'<h3><a href="{source_link(item)}">{escape(item["title"])}</a></h3>'
-                         f'<p class="status-label">Lean proof status {badge(item["status"])}</p>'
-                         '</article>')
     count_cards = ''.join(f'<div><strong>{counts[status]}</strong>{badge(status)}</div>'
                           for status in statuses)
     table_head = ''.join(f'<th scope="col">{escape(status)}</th>' for status in statuses)
@@ -141,7 +127,7 @@ h1 {{font-weight:normal; font-size:clamp(2.5rem,6vw,4rem); line-height:1.1; marg
 h2 {{font-weight:normal; font-size:1.65rem; margin-bottom:16px}}
 h3 {{font-size:1.03rem; line-height:1.5; margin-bottom:7px}}
 header {{border-bottom:2px solid var(--ink); padding-bottom:28px; margin-bottom:28px}}
-.eyebrow,.muted,time,.status-label,.controls,label,.badge,.counts,.summary-table {{font-family:Arial,Helvetica,sans-serif}}
+.eyebrow,.muted,time,.controls,label,.badge,.counts,.summary-table {{font-family:Arial,Helvetica,sans-serif}}
 .eyebrow {{color:var(--muted); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px}}
 .muted {{color:var(--muted); font-size:.84rem}}
 nav {{font-family:Arial,Helvetica,sans-serif; display:flex; flex-wrap:wrap; gap:18px; font-size:.88rem; margin-top:18px}}
@@ -152,12 +138,6 @@ nav {{font-family:Arial,Helvetica,sans-serif; display:flex; flex-wrap:wrap; gap:
 .status-proved,.status-passed {{color:#215447; background:#e5efe9; border-color:#c3d9cb}}
 .status-formalized {{color:#34516f; background:#e9eef5; border-color:#cbd7e7}}
 .status-staged,.status-pending {{color:#806225; background:#f7efdb; border-color:#e9d8ae}}
-.featured-grid {{display:grid; grid-template-columns:2fr 1fr 1fr; gap:15px; margin:25px 0 32px}}
-.featured {{border:1px solid var(--line); background:#fff; padding:18px}}
-.featured .eyebrow {{font-size:.65rem; letter-spacing:.08em}}
-.featured h3 a {{text-decoration:none}}
-.status-label {{font-size:.75rem; color:var(--muted); margin:15px 0 0}}
-.status-label .badge {{margin-left:5px}}
 .recent {{margin:28px 0 36px}}
 .timeline {{padding:0; margin:0; list-style:none}}
 .timeline li {{display:grid; grid-template-columns:84px 1fr; gap:15px; padding:13px 0; border-top:1px solid var(--line)}}
@@ -182,8 +162,8 @@ input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid 
 .result a {{text-decoration:none}}
 .result a:hover {{text-decoration:underline}}
 [hidden] {{display:none!important}}
-@media(max-width:760px) {{.summary-table {{min-width:620px; table-layout:fixed}} .summary-table th:first-child {{width:240px}} main {{padding:28px 18px 45px}} .featured-grid {{grid-template-columns:1fr}} .counts {{gap:15px 25px}} .timeline li {{grid-template-columns:75px 1fr; gap:10px}} .controls>label {{width:100%}} .controls select {{width:100%}} .result {{font-size:.9rem; gap:12px}}}}
-@media print {{.controls,nav {{display:none}} body {{background:white}} main {{max-width:none; padding:0}} a {{color:inherit}} .featured,.result {{break-inside:avoid}}}}
+@media(max-width:760px) {{.summary-table {{min-width:620px; table-layout:fixed}} .summary-table th:first-child {{width:240px}} main {{padding:28px 18px 45px}} .counts {{gap:15px 25px}} .timeline li {{grid-template-columns:75px 1fr; gap:10px}} .controls>label {{width:100%}} .controls select {{width:100%}} .result {{font-size:.9rem; gap:12px}}}}
+@media print {{.controls,nav {{display:none}} body {{background:white}} main {{max-width:none; padding:0}} a {{color:inherit}} .result {{break-inside:avoid}}}}
 </style>
 </head>
 <body><main>
@@ -193,7 +173,6 @@ input,select {{display:block; min-height:42px; margin-top:5px; border:1px solid 
 <nav aria-label="Progress page"><a href="#recent">Recent progress</a><a href="#sections">Paper sections</a><a href="#results">All results</a></nav>
 </header>
 <div class="counts" aria-label="Recorded mathematical statuses">{count_cards}</div>
-<div class="featured-grid">{''.join(cards)}</div>
 <section class="recent" id="recent"><h2>Recent progress</h2><ol class="timeline">{events}</ol></section>
 <section id="sections"><h2>Paper sections</h2>
 <div class="table-wrap"><table class="summary-table"><thead><tr><th scope="col">Section</th>{table_head}</tr></thead><tbody>{''.join(table_rows)}</tbody></table></div>
