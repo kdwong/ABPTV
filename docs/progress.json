@@ -1,6 +1,72 @@
 {
   "title": "ABPTV progress",
   "summary": "The original compact-type highest-weight criterion, metaplectic-root criterion, commutator formula, centrality, Weyl invariance and character action are proved under their stated hypotheses. Lemmas 4.19 and 4.20, including the prescribed local-isomorphism comparisons, are proved in the algebraic representation category. The principal unitarity theorems remain outstanding.",
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "One Lean project and a blueprint following the paper.",
+      "complete": true
+    },
+    {
+      "id": "M1",
+      "title": "Lemmas 3.5, 4.5, 4.8, 4.11, and 4.18–4.20.",
+      "results": [
+        "3.5",
+        "4.5",
+        "4.8",
+        "4.11",
+        "4.18",
+        "4.19",
+        "4.20"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Covering Cartans and pseudospherical representations (§§2–5).",
+      "sections": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Associated linear groups and reduction to real infinitesimal character (§§6, 8).",
+      "sections": [
+        "6",
+        "8"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Petite compact types and Weyl-group representations (§§9–12).",
+      "sections": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Intertwining operators and positivity (§13).",
+      "sections": [
+        "13"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "The unitarity correspondences: Theorems 1.4–1.5 and §14.",
+      "results": [
+        "1.4",
+        "1.5"
+      ],
+      "sections": [
+        "14"
+      ]
+    }
+  ],
   "events": [
     {
       "date": "2026-11-11",

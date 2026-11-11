@@ -18,6 +18,8 @@ Open `progress.html` directly in a browser. Its mathematical catalogue and
 statuses remain readable without a network connection or JavaScript.
 `docs/progress.json` supplies the dated progress record; the mathematical
 entries and `docs/knowledge/paper/status.json` supply the coverage labels.
+The milestone checklist is shared by this page and the README. The same command
+updates both, deriving mathematical completion from the numbered-result statuses.
 
 ## Complete local blueprint
 

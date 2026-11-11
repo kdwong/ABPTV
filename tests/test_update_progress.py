@@ -46,15 +46,17 @@ def test_duplicate_identity_and_missing_status_are_rejected(tmp_path: Path) -> N
 def test_page_is_complete_without_scripts_and_has_no_network_dependencies(tmp_path: Path) -> None:
     _entry(tmp_path, identity="example.first", title="A & B <script>alert(1)</script>",
            status="proved")
-    _entry(tmp_path, identity="example.second", title="Pending theorem", status="staged",
+    _entry(tmp_path, identity="example.second", title="Pending theorem & <script>alert(1)</script>", status="staged",
            area="staged")
     page = progress.render_page(tmp_path, tmp_path / "saved" / "progress.html",
                                 {"summary": "A precise summary", "checks": [], "events": []},
                                 updated="2026-11-05T22:00+08:00")
-    assert 'A &amp; B &lt;script&gt;alert(1)&lt;/script&gt;' in page
+    assert 'Pending theorem &amp; &lt;script&gt;alert(1)&lt;/script&gt;' in page
     assert 'Lean proof status' in page
-    assert page.count('class="result"') == 2
-    assert 'data-status="proved"' in page and 'data-status="staged"' in page
+    assert 'All supporting entries' not in page
+    assert 'id="results"' not in page and 'id="filters"' not in page
+    assert 'class="badge status-proved"' in page and 'class="badge status-staged"' in page
+    assert '<script>' not in page
     assert '<a href="#staged">Staged theorems</a>' in page
     staged_index = page.split('<section id="staged">', 1)[1].split('</section>', 1)[0]
     assert '<details><summary>04 roots <span class="muted">(1)</span></summary>' in staged_index

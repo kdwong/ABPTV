@@ -1,5 +1,11 @@
 # Design ledger (settled decisions — owner sign-off required to change)
 
+## Concise progress and milestones (2026-11-11)
+
+| Surface | Mathematical meaning | Presentation |
+|---|---|---|
+| Project milestones | A mathematical milestone is complete only when every numbered assertion in its stated scope is proved or its definition formalized. Conjectures and partial results do not count as complete proofs. | At the owner's request, use a short README and the milestone-checklist format of Jia-Jun Ma's project. Record milestones once in `docs/progress.json`; derive their completion from the existing numbered-result assessments. Use the same checklist in the README and offline page. Remove the exhaustive supporting-entry list and retain the paper-section structure and precise theorem statuses. |
+
 ## ABPTV repository scope (2026-11-11)
 
 | Surface | Mathematical scope | Organization and verification |
