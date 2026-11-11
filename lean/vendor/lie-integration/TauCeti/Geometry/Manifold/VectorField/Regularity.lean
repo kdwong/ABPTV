@@ -1,0 +1,424 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+public import Compat.TangentMapRegularity
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import TauCeti.Geometry.Manifold.ContMDiff.Defs
+public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+
+/-!
+# Regularity of tangent-bundle-valued maps and directional derivatives
+
+This file records reusable regularity facts for maps into a tangent bundle and for applying the
+manifold differential of a function to tangent vectors whose base point varies.
+
+## Main results
+
+* `contMDiff_tangentBundle_mk_zero`: smoothness of the zero tangent vector over a varying point.
+* `contMDiff_tangentBundle_mk_constBase`: smoothness of a varying model vector over a fixed point.
+* `TauCeti.mdifferentiableAt_mvfderiv_apply`: a directional derivative of a `C²` function
+  along a differentiable vector field is differentiable at the point.
+* `ContMDiffAt.contMDiffAt_mvfderiv_apply`: applying the differential of a function that is
+  `C^n` at a point is `C^m` at every tangent vector over that point, when `m + 1 ≤ n`.
+* `ContMDiff.contMDiff_mvfderiv_apply`: applying the differential of a `C^n` function on the
+  tangent bundle is `C^m` when `m + 1 ≤ n`.
+* `ContMDiffOn.contMDiffOn_mvfderiv_apply`: the derivative of a `C^n` function along a `C^m`
+  vector field is `C^m` on an open set, when `m + 1 ≤ n`.
+* `ContMDiffOn.contMDiffOn_mvfderiv_snd_apply`: the partial derivative in the second variable of
+  a `C^n` function on a product, along a `C^m` family of tangent vectors, is jointly `C^m` on an
+  open set, when `m + 1 ≤ n`.
+* `ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_apply`: the lifted directional derivative
+  `z ↦ (f z, df_z ξ)` of a `C^n` map from an open subset of a normed space into a manifold is
+  `C^m` into the tangent bundle, when `m + 1 ≤ n`.
+* `VectorField.mpullbackWithin_extChartAt_symm_apply`: inverse-chart pullbacks are the
+  tangent-bundle coordinate expressions of vector fields.
+* `VectorField.mpullbackWithin_extChartAt_symm_self`: at the chart centre, the inverse-chart
+  pullback is the value of the field.
+* `MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm`:
+  differentiability of these coordinate expressions without a completeness assumption.
+* `TauCeti.fderivWithin_chart_apply_mpullbackWithin`: the chain rule identifies coordinate
+  directional derivatives with manifold directional derivatives.
+* `TauCeti.eventuallyEq_fderivWithin_chart_apply_mpullbackWithin`: this identification holds near
+  the chart centre within the model range.
+* `TauCeti.mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt` and its `At` and `On`
+  forms: a vector field on a normed space is differentiable in the manifold sense exactly when it
+  is differentiable as a map of the space.
+
+## References
+
+* [Lie groups and the Lie algebra correspondence roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RepresentationTheory/LieGroups/README.md),
+  Deliverable A, Layer 1, "The infinitesimal adjoint".
+-/
+
+public section
+
+open Bundle Manifold Set
+open scoped ContDiff Manifold
+
+section
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+  {n m : ℕ∞ω}
+
+/-- A constant model vector gives a smooth section of the tangent bundle of a model space. -/
+theorem contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const
+    (I : ModelWithCorners 𝕜 E H) (v : E) (n : ℕ∞ω) :
+    ContMDiff I I.tangent n
+      (fun x : H ↦ (tangentBundleModelSpaceHomeomorph I).symm (x, v)) := by
+  have hpair : ContMDiff I I.tangent n (fun x : H ↦ (x, v)) :=
+    contMDiff_id.prodMk contMDiff_const
+  rw [chartedSpaceSelf_prod] at hpair
+  exact contMDiff_tangentBundleModelSpaceHomeomorph_symm.comp hpair
+
+section TangentBundleInputs
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+
+/-- The zero tangent vector over a smoothly varying manifold point varies smoothly. -/
+theorem contMDiff_tangentBundle_mk_zero {f : N → M} (hf : ContMDiff J I n f) :
+    ContMDiff J I.tangent n
+      (fun p => TotalSpace.mk' E (f p) 0 : N → TangentBundle I M) :=
+  (contMDiff_zeroSection 𝕜 (TangentSpace I : M → Type _)).comp hf
+
+/-- A model-space vector placed in the tangent fiber over a fixed point varies smoothly. -/
+theorem contMDiff_tangentBundle_mk_constBase {v : N → E}
+    (hv : ContMDiff J 𝓘(𝕜, E) n v) (x : M) :
+    ContMDiff J I.tangent n
+      (fun p => TotalSpace.mk' E x (v p) : N → TangentBundle I M) := by
+  intro p
+  rw [Bundle.contMDiffAt_totalSpace]
+  constructor
+  · exact contMDiffAt_const
+  · have hx : x ∈ (extChartAt I x).source := mem_extChartAt_source _
+    have hfun :
+        (fun q : N =>
+          (trivializationAt E (TangentSpace I) x (TotalSpace.mk' E x (v q))).2) = v := by
+      funext q
+      rw [TangentBundle.trivializationAt_apply]
+      -- Both fibers are over `x`, so their coordinate change is the identity on the model space.
+      change tangentCoordChange I x x x (v q) = v q
+      rw [tangentCoordChange_self hx]
+    rw [hfun]
+    exact hv p
+
+end TangentBundleInputs
+
+/-- If `f` is `C^n` at a point, its differential evaluated on tangent vectors is `C^m` at
+every vector over that point, provided `m + 1 ≤ n`. -/
+theorem ContMDiffAt.contMDiffAt_mvfderiv_apply {f : M → F} {p : TangentBundle I M}
+    (hf : ContMDiffAt I 𝓘(𝕜, F) n f p.1) (hmn : m + 1 ≤ n) :
+    ContMDiffAt I.tangent 𝓘(𝕜, F) m
+      (fun q : TangentBundle I M ↦ mvfderiv I f q.1 q.2) p := by
+  have h := (contMDiff_snd_tangentBundle_modelSpace F 𝓘(𝕜, F) (n := m)).contMDiffAt.comp p
+    (hf.contMDiffAt_tangentMap hmn)
+  -- `NormedSpace.fromTangentSpace` is definitionally the identity on `F`, identifying
+  -- `TangentSpace 𝓘(𝕜, F) (f q.1)` with `F` in the equality below.
+  exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun q ↦
+    (mvfderiv_apply_eq_mfderiv_apply f q.1 q.2).trans tangentMap_snd.symm)
+
+/-- The map that applies the differential of a `C^n` function to tangent vectors is `C^m` on the
+tangent bundle when `m + 1 ≤ n`. -/
+theorem ContMDiff.contMDiff_mvfderiv_apply {f : M → F}
+    (hf : ContMDiff I 𝓘(𝕜, F) n f)
+    (hmn : m + 1 ≤ n) :
+    ContMDiff I.tangent 𝓘(𝕜, F) m
+      (fun p : TangentBundle I M => mvfderiv I f p.1 p.2) :=
+  fun p ↦ (hf p.1).contMDiffAt_mvfderiv_apply hmn
+
+/-- The derivative of a `C^n` function along a `C^m` vector field is `C^m` on an open set, when
+`m + 1 ≤ n`. This is the set-local form of `ContMDiff.contMDiff_mvfderiv_apply`: only the germ of
+`f` on the open set `s` enters, so it applies to functions built from sections that are smooth on
+a chart domain only. -/
+theorem ContMDiffOn.contMDiffOn_mvfderiv_apply {f : M → F} {s : Set M}
+    {A : Π y : M, TangentSpace I y}
+    (hf : ContMDiffOn I 𝓘(𝕜, F) n f s) (hs : IsOpen s)
+    (hA : ContMDiffOn I I.tangent m (fun y ↦ (TotalSpace.mk' E y (A y) : TangentBundle I M)) s)
+    (hmn : m + 1 ≤ n) :
+    ContMDiffOn I 𝓘(𝕜, F) m (fun y ↦ mvfderiv I f y (A y)) s := by
+  have htangent : ContMDiffOn I.tangent 𝓘(𝕜, F).tangent m (tangentMapWithin I 𝓘(𝕜, F) f s)
+      (π E (TangentSpace I) ⁻¹' s) :=
+    hf.contMDiffOn_tangentMapWithin hmn hs.uniqueMDiffOn
+  have hsnd : ContMDiff 𝓘(𝕜, F).tangent 𝓘(𝕜, F) m
+      (fun p : TangentBundle 𝓘(𝕜, F) F ↦ p.2) :=
+    contMDiff_snd_tangentBundle_modelSpace F 𝓘(𝕜, F)
+  have hproj : ContMDiffOn I.tangent 𝓘(𝕜, F) m
+      (fun p : TangentBundle I M ↦ (tangentMapWithin I 𝓘(𝕜, F) f s p).2)
+      (π E (TangentSpace I) ⁻¹' s) := hsnd.comp_contMDiffOn htangent
+  have hcomp := hproj.comp hA (fun y hy ↦ hy)
+  refine hcomp.congr fun y hy ↦ ?_
+  have hval : ((fun p : TangentBundle I M ↦ (tangentMapWithin I 𝓘(𝕜, F) f s p).2) ∘
+      (fun y : M ↦ (TotalSpace.mk' E y (A y) : TangentBundle I M))) y
+      = mfderivWithin I 𝓘(𝕜, F) f s y (A y) := by
+    exact tangentMapWithin_snd
+  rw [hval, mfderivWithin_of_isOpen hs hy, mvfderiv_apply_eq_mfderiv_apply]
+
+section Partial
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
+
+/-- The partial derivative in the second variable of a `C^n` function on a product, applied to a
+`C^m` family of tangent vectors, is jointly `C^m` on an open set, when `m + 1 ≤ n`. For a
+parameter manifold `N`, this is the joint regularity of the derivative along `M` of a family of
+functions on `M`, as the parameter varies. -/
+theorem ContMDiffOn.contMDiffOn_mvfderiv_snd_apply {f : N × M → F} {W : Set (N × M)}
+    {A : Π q : N × M, TangentSpace I q.2}
+    (hf : ContMDiffOn (J.prod I) 𝓘(𝕜, F) n f W) (hW : IsOpen W)
+    (hA : ContMDiffOn (J.prod I) I.tangent m
+      (fun q ↦ (TotalSpace.mk' E q.2 (A q) : TangentBundle I M)) W)
+    (hmn : m + 1 ≤ n) :
+    ContMDiffOn (J.prod I) 𝓘(𝕜, F) m (fun q ↦ mvfderiv I (fun y ↦ f (q.1, y)) q.2 (A q)) W := by
+  -- The tangent vector `(0, A q)` to the product, which has no component along `N`.
+  have hlift : ContMDiffOn (J.prod I) (J.prod I).tangent m
+      (fun q ↦ (equivTangentBundleProd J N I M).symm (⟨q.1, 0⟩, ⟨q.2, A q⟩)) W :=
+    contMDiff_equivTangentBundleProd_symm.comp_contMDiffOn
+      ((contMDiff_tangentBundle_mk_zero contMDiff_fst).contMDiffOn.prodMk hA)
+  refine (hf.contMDiffOn_mvfderiv_apply hW hlift hmn).congr fun q hq ↦ ?_
+  have hfq : MDifferentiableAt (J.prod I) 𝓘(𝕜, F) f q :=
+    ((hf q hq).contMDiffAt (hW.mem_nhds hq)).mdifferentiableAt
+      (ne_of_gt (lt_of_lt_of_le (by simp) hmn))
+  -- Differentiate `f` along the slice `y ↦ (q.1, y)`, whose differential is `inr`. The composite
+  -- is `fun y ↦ f (q.1, y)` and `inr v` is `(0, v)`, both by definition.
+  have h := mfderiv_comp_apply (I := I) (I' := J.prod I) (I'' := 𝓘(𝕜, F))
+    (g := f) (f := fun y : M ↦ (q.1, y)) q.2 hfq
+    (mdifferentiableAt_const.prodMk mdifferentiableAt_id) (A q)
+  change @Eq F (mfderiv I 𝓘(𝕜, F) (f ∘ (fun y : M ↦ (q.1, y))) q.2 (A q))
+    (mfderiv (J.prod I) 𝓘(𝕜, F) f q
+      (mfderiv I (J.prod I) (fun y : M ↦ (q.1, y)) q.2 (A q))) at h
+  rw [mfderiv_prod_right] at h
+  simp only [mvfderiv_apply_eq_mfderiv_apply]
+  convert! h using 1
+
+end Partial
+
+/-- **The lifted directional derivative of a `C^(m+1)` map is `C^m`.** If `f` is `C^n` on an open
+set `U` of a normed space and `m + 1 ≤ n`, then for every fixed direction `ξ` the map
+`z ↦ (f z, df_z ξ)` into the tangent bundle is `C^m` on `U`.  This is the regularity input for
+composing `df_z ξ` with `C^m` maps on the tangent bundle, such as a Riemannian metric. -/
+theorem ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_apply {f : F → M} {U : Set F}
+    (hf : ContMDiffOn 𝓘(𝕜, F) I n f U) (hmn : m + 1 ≤ n) (hU : IsOpen U) (ξ : F) :
+    ContMDiffOn 𝓘(𝕜, F) I.tangent m
+      (fun z ↦ TotalSpace.mk' E (f z) (mfderiv 𝓘(𝕜, F) I f z ξ)) U := by
+  -- restrict the bundled derivative `ContMDiffOn.contMDiffOn_tangentMapWithin` to the constant
+  -- section `z ↦ (z, ξ)` of `TF = F × F`; the within-set derivative is the unrestricted one
+  -- because `U` is open
+  have hconst : ContMDiff 𝓘(𝕜, F) 𝓘(𝕜, F).tangent m
+      (fun z : F ↦ (TotalSpace.mk' F z ξ : TangentBundle 𝓘(𝕜, F) F)) :=
+    (contMDiff_vectorSpace_iff_contDiff (V := fun _ : F ↦ ξ)).2 contDiff_const
+  have hcomp := (hf.contMDiffOn_tangentMapWithin hmn hU.uniqueMDiffOn).comp hconst.contMDiffOn
+    (fun z hz ↦ hz)
+  refine hcomp.congr fun z hz ↦ ?_
+  simp only [Function.comp_apply, tangentMapWithin, mfderivWithin_of_isOpen hU hz]
+
+namespace TauCeti
+
+/-- A vector field on a normed space is differentiable in the manifold sense iff it is
+differentiable in the vector space sense. This is the differentiable counterpart of Mathlib's
+`contMDiffWithinAt_vectorSpace_iff_contDiffWithinAt`. -/
+theorem mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt
+    {V : Π x : E, TangentSpace 𝓘(𝕜, E) x} {s : Set E} {x : E} :
+    MDiffAt[s] (T% V) x ↔ DifferentiableWithinAt 𝕜 V s x := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · exact MDifferentiableWithinAt.differentiableWithinAt <|
+      ((contMDiff_snd_tangentBundle_modelSpace E 𝓘(𝕜, E) (n := 1)).mdifferentiable one_ne_zero
+        _).comp_mdifferentiableWithinAt _ h
+  · refine (mdifferentiableWithinAt_totalSpace ..).2 ⟨mdifferentiableWithinAt_id, ?_⟩
+    convert! h.mdifferentiableWithinAt with y
+    simp
+
+/-- A vector field on a normed space is differentiable in the manifold sense iff it is
+differentiable in the vector space sense. -/
+theorem mdifferentiableAt_vectorSpace_iff_differentiableAt
+    {V : Π x : E, TangentSpace 𝓘(𝕜, E) x} {x : E} :
+    MDiffAt (T% V) x ↔ DifferentiableAt 𝕜 V x :=
+  mdifferentiableWithinAt_univ.symm.trans
+    (mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt.trans
+      differentiableWithinAt_univ)
+
+/-- A vector field on a normed space is differentiable in the manifold sense iff it is
+differentiable in the vector space sense. -/
+theorem mdifferentiableOn_vectorSpace_iff_differentiableOn
+    {V : Π x : E, TangentSpace 𝓘(𝕜, E) x} {s : Set E} :
+    MDiff[s] (T% V) ↔ DifferentiableOn 𝕜 V s := by
+  simp only [MDifferentiableOn, DifferentiableOn,
+    mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt]
+
+end TauCeti
+
+namespace VectorField
+
+variable {V : (x : M) → TangentSpace I x} {s : Set M} {x : M}
+
+/-- The pullback of a vector field along an inverse extended chart is its tangent-bundle
+coordinate expression on the chart source. -/
+theorem mpullbackWithin_extChartAt_symm_apply (V : (x : M) → TangentSpace I x) {y : M}
+    (hy : y ∈ (extChartAt I x).source) :
+    VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
+      (extChartAt I x y) =
+        (trivializationAt E (TangentSpace I) x (V y)).2 := by
+  rw [VectorField.mpullbackWithin_apply, (extChartAt I x).left_inv hy]
+  apply (isInvertible_mfderivWithin_extChartAt_symm
+    ((extChartAt I x).map_source hy)).inverse_apply_eq.mpr
+  have hy' : y ∈ (chartAt H x).source := by simpa only [extChartAt_source] using hy
+  rw [← TangentBundle.symmL_trivializationAt hy']
+  rw [← Trivialization.continuousLinearMapAt_apply_of_mem (R := 𝕜)
+    (trivializationAt E (TangentSpace I) x)
+    (by simpa using hy')]
+  exact (Trivialization.symmL_continuousLinearMapAt (R := 𝕜)
+    (trivializationAt E (TangentSpace I) x) (by simpa using hy') _).symm
+
+/-- At the centre of the preferred chart, the inverse-chart pullback of a vector field is the
+value of the field. -/
+theorem mpullbackWithin_extChartAt_symm_self (V : (x : M) → TangentSpace I x) (x : M) :
+    VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
+      (extChartAt I x x) = V x := by
+  rw [VectorField.mpullbackWithin_apply, extChartAt_to_inv]
+  exact mfderivWithin_extChartAt_symm_inverse_apply _
+
+end VectorField
+
+open Filter
+open scoped Topology
+
+variable {V : (x : M) → TangentSpace I x} {s : Set M} {x : M}
+
+/-- Differentiability of a vector field as a tangent-bundle section implies differentiability
+of its inverse-chart pullback within the corresponding chart set. No completeness of the model
+space is needed: the pullback agrees with the vector bundle's preferred fibre coordinates. -/
+theorem MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm
+    (hV : MDifferentiableWithinAt I I.tangent
+      (fun y ↦ (V y : TangentBundle I M)) s x) :
+    DifferentiableWithinAt 𝕜
+      (VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I))
+      ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
+  have hc := (mdifferentiableWithinAt_section I V).mp hV
+  have hd := hc.differentiableWithinAt_writtenInExtChartAt
+  simp only [writtenInExtChartAt, extChartAt_model_space_eq_id,
+    PartialEquiv.refl_coe, Function.comp_def, id_eq] at hd
+  have heq : (fun z ↦ (trivializationAt E (TangentSpace I) x
+      (V ((extChartAt I x).symm z))).2) =ᶠ[𝓝[range I] (extChartAt I x x)]
+      VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I) := by
+    filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with z hz
+    have hh := VectorField.mpullbackWithin_extChartAt_symm_apply V ((extChartAt I x).map_target hz)
+    rw [(extChartAt I x).right_inv hz] at hh
+    exact hh.symm
+  exact hd.congr_of_eventuallyEq
+    (heq.symm.filter_mono (nhdsWithin_mono _ inter_subset_right))
+    (by
+      rw [extChartAt_to_inv]
+      exact VectorField.mpullbackWithin_extChartAt_symm_apply V (mem_extChartAt_source x))
+
+namespace TauCeti
+
+section ChartDirectionalDerivatives
+
+open VectorField
+
+/-- In inverse-chart coordinates, applying the differential to the pullback of a vector field
+agrees with the manifold directional derivative. -/
+theorem fderivWithin_chart_apply_mpullbackWithin
+    {p : M → F} {U : ∀ y : M, TangentSpace I y} {x : M} {z : E}
+    (hz : z ∈ (extChartAt I x).target)
+    (hpz : MDiffAt p ((extChartAt I x).symm z)) :
+    (fderivWithin 𝕜 (p ∘ (extChartAt I x).symm) (Set.range I) z)
+        (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm U (Set.range I) z) =
+      mvfderiv I p ((extChartAt I x).symm z) (U ((extChartAt I x).symm z)) := by
+  -- `TangentSpace I _` is definitionally the model space `E`; no public rewrite lemma exposes the
+  -- coordinate composition in the form needed by the chain rule.
+  suffices h : (mfderiv[Set.range I] (p ∘ (extChartAt I x).symm) z)
+      ((mfderiv[Set.range I] (extChartAt I x).symm z).inverse
+        (U ((extChartAt I x).symm z))) =
+      (mfderiv% p ((extChartAt I x).symm z)) (U ((extChartAt I x).symm z)) by
+    rw [mfderivWithin_eq_fderivWithin] at h
+    exact h
+  have hunique : UniqueMDiffAt[Set.range I] z := by
+    rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]
+    exact I.uniqueDiffOn.uniqueDiffWithinAt (extChartAt_target_subset_range x hz)
+  rw [mfderiv_comp_mfderivWithin
+    (I := 𝓘(𝕜, E)) (I' := I) (I'' := 𝓘(𝕜, F))
+    (f := (extChartAt I x).symm) (g := p) (s := Set.range I) z hpz
+    (mdifferentiableWithinAt_extChartAt_symm hz) hunique]
+  rw [ContinuousLinearMap.comp_apply]
+  exact congrArg (mfderiv% p ((extChartAt I x).symm z))
+    ((isInvertible_mfderivWithin_extChartAt_symm hz).self_apply_inverse _)
+
+/-- Near the chart centre within the model range, the coordinate directional derivative
+agrees with the manifold directional derivative composed with the inverse chart. -/
+theorem eventuallyEq_fderivWithin_chart_apply_mpullbackWithin
+    {f : M → F} {U : ∀ y : M, TangentSpace I y} {x : M}
+    (hf : CMDiffAt n f x) (hn : 1 ≤ n) :
+    (fun z ↦ (fderivWithin 𝕜 (f ∘ (extChartAt I x).symm) (Set.range I) z)
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm U (Set.range I) z)) =ᶠ[
+      𝓝[Set.range I] (extChartAt I x x)]
+    (fun y ↦ mvfderiv I f y (U y)) ∘ (extChartAt I x).symm := by
+  have hf_eventually := hf.eventually_mdifferentiableAt hn
+  have hsymm_tendsto : Tendsto (extChartAt I x).symm
+      (𝓝[Set.range I] (extChartAt I x x)) (𝓝 x) := by
+    simpa only [extChartAt_to_inv] using
+      (contMDiffWithinAt_extChartAt_symm_range_self
+        (I := I) (n := 1) x).continuousWithinAt.tendsto
+  have htarget : ∀ᶠ z in 𝓝[Set.range I] (extChartAt I x x),
+      z ∈ (extChartAt I x).target :=
+    extChartAt_target_mem_nhdsWithin x
+  filter_upwards [htarget, hsymm_tendsto hf_eventually] with z hz hfz
+  exact fderivWithin_chart_apply_mpullbackWithin hz hfz
+
+end ChartDirectionalDerivatives
+
+end TauCeti
+
+end
+
+namespace TauCeti
+
+section DirectionalDerivative
+
+open Filter
+open scoped Topology
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I (minSmoothness 𝕜 2) M]
+
+/-- Let `f` be a vector-valued function that is `C^n` at `x` with `n ≥ minSmoothness 𝕜 2` (so `C²`
+over `ℝ` or `ℂ`), and let `U` be a vector field differentiable at `x`. Then the directional
+derivative `y ↦ df_y (U y)` is differentiable at `x`. -/
+theorem mdifferentiableAt_mvfderiv_apply
+    {f : M → F} {U : ∀ y : M, TangentSpace I y} {x : M}
+    (hf : CMDiffAt n f x) (hn : minSmoothness 𝕜 2 ≤ n)
+    (hU : MDiffAt (fun y ↦ (U y : TangentBundle I M)) x) :
+    MDiffAt (fun y ↦ mvfderiv I f y (U y)) x := by
+  have h2n : (2 : ℕ∞ω) ≤ n :=
+    (le_minSmoothness (𝕜 := 𝕜) (n := (2 : ℕ∞ω))).trans hn
+  have htangent : MDiffAt (fun y ↦ tangentMap I 𝓘(𝕜, F) f
+      (U y : TangentBundle I M)) x :=
+    ((hf.contMDiffAt_tangentMap (m := 1) (by norm_num; exact h2n)).mdifferentiableAt
+      (by norm_num)).comp x hU
+  have hsnd : MDiffAt (fun p : TangentBundle 𝓘(𝕜, F) F ↦ @id F p.2)
+      (tangentMap I 𝓘(𝕜, F) f (U x : TangentBundle I M)) :=
+    (contMDiff_snd_tangentBundle_modelSpace F 𝓘(𝕜, F)
+      (n := 1)).mdifferentiable (by norm_num) |>.mdifferentiableAt
+  apply (hsnd.comp x htangent).congr_of_eventuallyEq
+  filter_upwards with y
+  rw [Function.comp_apply, tangentMap_snd, mvfderiv_apply_eq_mfderiv_apply]
+  rfl
+
+end DirectionalDerivative
+
+end TauCeti

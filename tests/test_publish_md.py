@@ -5,7 +5,19 @@ from pathlib import Path
 
 import pytest
 
-from scripts.publish_md import Paths, verify_artifacts
+from scripts.publish_md import Paths, build_site, verify_artifacts
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_publishing_prepares_the_graph_after_generation(tmp_path: Path, monkeypatch, dry_run: bool) -> None:
+    paths = _paths(tmp_path)
+    calls = []
+    monkeypatch.setattr("scripts.publish_md.run", lambda *a, **k: calls.append("generated"))
+    monkeypatch.setattr("scripts.publish_md.prepare_preview", lambda site: calls.append(site))
+
+    build_site(paths, dry_run=dry_run)
+
+    assert calls == (["generated"] if dry_run else ["generated", paths.build_dir])
 
 
 ROOT_TOPICS = [

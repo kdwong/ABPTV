@@ -11,6 +11,7 @@ This catalog lists nodes under the `tori` mathematical category. It is for human
 
 - [[node:tori.torus_definition|Algebraic Torus]]
 - [[node:tori.split_torus|Split Torus]]
+- [[node:tori.split_torus_scheme|Split tori as the existing group schemes]]
 - [[node:tori.anisotropic_torus|Anisotropic Torus]]
 - [[node:tori.induced_torus|Induced Torus]]
 - [[node:tori.unramified_torus|Unramified Torus]]
@@ -19,6 +20,9 @@ This catalog lists nodes under the `tori` mathematical category. It is for human
 
 ## Theorems
 
+- [[node:tori.cocharacter_real_points|Cocharacters are determined by their positive real values]]
+- [[node:tori.cocharacter_differential|Algebraic cocharacters are determined by their real differential]]
+- [[node:tori.cocharacter_neg_one_exponential|The value at minus one of an algebraic cocharacter]]
 - [[node:tori.multiplicative_type_characterization|Tori among Groups of Multiplicative Type]]
 - [[node:tori.f_tori_galois_module_classification|F-Tori Are Classified by Galois Modules]]
 - [[node:tori.splitting_field|The Minimal Splitting Field of a Torus]]

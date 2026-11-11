@@ -30,7 +30,7 @@ namespace Langlands.RealCoveringGroups
 open scoped MonoidAlgebra
 
 /-- An irreducible complex representation of a finite group is finite-dimensional. -/
-private theorem finite_dimensional_of_irreducible {E V : Type*} [Group E] [Finite E]
+theorem finite_dimensional_of_irreducible {E V : Type*} [Group E] [Finite E]
     [AddCommGroup V] [Module ℂ V] (σ : Representation ℂ E V)
     [Representation.IsIrreducible σ] : FiniteDimensional ℂ V := by
   have : Nontrivial σ.asModule := IsSimpleModule.nontrivial ℂ[E] σ.asModule

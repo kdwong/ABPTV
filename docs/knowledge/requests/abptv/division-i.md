@@ -6,9 +6,9 @@ Retain the distinction between the finite theorem and the broader Lie-group asse
 
 Mathematical entries:
 
-- [`unitary_shimura.central_cover_pairing`](../../nodes/RepresentationTheory.RealCoveringGroups/central_cover_pairing.md)
-- [`unitary_shimura.finite_central_character`](../../nodes/RepresentationTheory.RealCoveringGroups/finite_central_character.md)
-- [`unitary_shimura.lattice_radical`](../../staged/RepresentationTheory.RealCoveringGroups/lattice_radical.md)
+- [`unitary_shimura.central_cover_pairing`](../../nodes/RepresentationTheory.RealCoveringGroups/02_central_characters/central_cover_pairing.md)
+- [`unitary_shimura.finite_central_character`](../../nodes/RepresentationTheory.RealCoveringGroups/02_central_characters/finite_central_character.md)
+- [`unitary_shimura.lattice_radical`](../../nodes/RepresentationTheory.RealCoveringGroups/03_root_lattices/lattice_radical.md)
 
 Prerequisite divisions: none; this is an independent starting point.
 

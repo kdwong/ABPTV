@@ -6,8 +6,8 @@ Retain the component-character and local-isomorphism comparisons on the linear s
 
 Mathematical entries:
 
-- [`unitary_shimura.complex_parameter_reduction`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/complex_parameter_reduction.md)
-- [`unitary_shimura.classical_injection`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/classical_injection.md)
+- [`unitary_shimura.complex_parameter_reduction`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/08_real_parameters/complex_parameter_reduction.md)
+- [`unitary_shimura.classical_injection`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/classical_injection.md)
 
 Prerequisite divisions: VI.
 

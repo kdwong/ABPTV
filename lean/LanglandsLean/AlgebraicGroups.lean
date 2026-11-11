@@ -1,6 +1,8 @@
 import LanglandsLean.AlgebraicGroups.Forms
 import LanglandsLean.AlgebraicGroups.ReductiveGroups
 import LanglandsLean.AlgebraicGroups.Tori
+import LanglandsLean.AlgebraicGroups.RootData
+import LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups
 
 /-!
 # Algebraic Groups

@@ -113,8 +113,15 @@ unmechanized. The standing countermeasures, in execution order:
    then audit the change-set against THIS file's rules and write the
    audit outcome — including findings beyond the change-set — into
    the commit message.
-5. **Gates.** `tools.knowledge.check` 0 errors,
-   `lean_reverse_check` 0 cross-mismatch, `lake build` green.
+5. **Verification.** During ordinary work, use the focused checks in
+   `docs/02-agent-workflow.md`. Before a commit touching mathematical entries
+   or Lean, retain all convention gates: `tools.knowledge.check` 0 errors,
+   `lean_reverse_check` 0 cross-mismatch, and a green full `lake build`.
+   Do not repeat whole-project checks after each local proof edit.
+6. **Concurrent work.** Inspect active work before editing, divide source files
+   between tasks, and preserve intervening changes. Do not stop another task's
+   processes or run competing builds in the same output directory. Give shared
+   catalogue and preview updates to one task after a coherent set of changes.
 
 ## Where the existing nodes live
 
@@ -130,6 +137,23 @@ The 11 topic-level stubs under `docs/knowledge/nodes/linear_algebraic_groups/`
 are intentionally broad; sub-nodes (definitions, theorems, lemmas,
 constructions, examples) belong under the same topic directory and depend
 on the topic-level node via `uses:`.
+
+### ABPTV paper sections
+
+Within `RepresentationTheory.RealCoveringGroups`, prose entries are arranged
+in numbered paper-section folders under both `nodes/` and `staged/`.
+Read that topic's `topics.md` for the section catalogue before adding or
+locating an entry. Section 4 has four separate root-rotation results:
+construction Theorems I and II, the existing period theorem III, and the
+existing spectral corollary IV. Their constituents live under `01_root_rotations`,
+followed by `02_compact_types` and `03_supplementary_results`. The former
+combined entry is a proof overview. Its three comparison assertions are
+prerequisites of the construction theorems. General prerequisites belong under
+`00_prerequisites`.
+These are expository divisions of one topic: retain the existing node ids,
+mathematical topic fields, and Lean module names. Each result has one source
+location. Shared algebraic results remain in their existing algebraic topics.
+The local preview renders these catalogues through `scripts/paper_sections.py`.
 
 ## Where the rules live (map, not content)
 
@@ -160,46 +184,42 @@ message** (owner directive, 2026-08-19).
 
 ## Build and check commands
 
-mdblueprint tools live in `~/mycodes/mdblueprint`. From this repo:
+The Windows checkout of mdblueprint is `../tmp/mdblueprint`, relative to this
+repository; its Python interpreter is `.venv/Scripts/python.exe`. The earlier
+`~/mycodes/mdblueprint` path applies only to installations that have that
+checkout. Run mdblueprint modules from the actual checkout directory and pass
+the absolute path to this repository's `docs/knowledge`:
 
-```bash
-# Design lint (mechanized review rules — run before every commit)
-python3 scripts/lint_design.py
-
-# Static structural + math preflight check
-cd ~/mycodes/mdblueprint
-uv run python -m tools.knowledge.check \
-  /Users/hoxide/mydoc/Langlands/docs/knowledge
-
-# Publish static site
-uv run python -m tools.knowledge.publish \
-  /Users/hoxide/mydoc/Langlands/docs/knowledge \
-  /tmp/langlands-mdblueprint-site
-
-# Browser render verification (requires chromium)
-uv run --extra browser python -m tools.knowledge.render_check \
-  /tmp/langlands-mdblueprint-site
+```text
+python -m tools.knowledge.check <knowledge-directory>
+python -m tools.knowledge.lean_reverse_check <knowledge-directory>
+python -m tools.knowledge.publish <knowledge-directory> <preview-directory>
+python -m tools.knowledge.render_check <preview-directory>
 ```
 
-Lean side is **not** normally checked with `lake build` during ordinary
-formalization. Use the lean4-skills below plus Lean LSP MCP for local,
-interactive feedback. `lake build` is reserved for explicit checkpoint,
-CI-parity, or release-style validation, because it is too heavy for normal
-proof iteration.
+Use the interpreter belonging to that checkout. From this repository,
+`python scripts/lint_design.py` checks design conventions.
+See `docs/publishing.md` for publication and preview preparation.
+`scripts/publish_md.py` checks knowledge and reverse references; it does not
+run a Lean build. Do not infer Lean verification from publication success.
 
-## Lean skills (installed — invoke by these exact names)
+For ordinary Lean work, use file-level diagnostics or `lake env lean <file>`
+from `lean/`. Compile only necessary dependencies when a file-level check
+cannot use an existing compiled dependency. Reserve the full `lake build`
+for the commit, checkpoint, and release requirements above. Coordinate all
+builds that share an output directory.
 
-From [cameronfreer/lean4-skills](https://github.com/cameronfreer/lean4-skills),
-installed at `~/.claude/skills/`. There is **no** skill named `lean4`;
-these are the real names:
+## Lean proof skill
 
-| Skill | When to invoke |
-|---|---|
-| `lean-sorry-crusher` | **Mandatory for every proof pass** — any session whose goal is filling `sorry`s in a Lean file. Plan/prover/review loop with state files. |
-| `lean-blueprint` | **Do not use for scaffolding here** (this repo uses mdblueprint, see "The one rule"). Reference only, for its Lean↔prose alignment conventions. |
+The installed workflow, confirmed in the owner-approved correction of
+2026-11-02, is
+`../tmp/lean4-skills/plugins/lean4/skills/lean4/SKILL.md`. Read and use it
+for proof passes. It supersedes the unavailable `lean-sorry-crusher` and
+the earlier `~/.claude/skills/` instructions. Preserve theorem statements;
+use file-level Lean checks when Lean LSP tools are unavailable.
 
-Statement-first passes (definitions + sorry'd statements) use the Lean
-LSP MCP calls below directly; the crusher takes over when proofs start.
+Do not use a Lean Blueprint skill to create scaffolding: this project uses
+mdblueprint. Statement-first passes may use the Lean LSP tools directly.
 
 Preferred Lean MCP calls:
 
@@ -276,10 +296,12 @@ GitHub: issues per phase (`phase:A` ...), repo `Langlandsproject/Langlands`.
 
 ## Standard workflow
 
-See `docs/02-agent-workflow.md` for the 4-step pipeline
-(Identify → Blueprint → Formalize → Link). Mathlib survey before
-drafting is mandatory; LSP diagnostics over shell `lake build` for
-the inner loop.
+See `docs/02-agent-workflow.md` for Identify → Blueprint → Formalize → Link,
+proof organization, concurrent work, verification scope, and the remaining
+applications in Sections 4 and 5. Reuse established results and recent source
+surveys. The next result should discharge a precise hypothesis needed for the
+original theorem. Issues and remote publication are not prerequisites for
+ordinary local proof work.
 
 ## Things that have burned us before
 

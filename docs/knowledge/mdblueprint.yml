@@ -24,6 +24,35 @@ graph:
 sources:
   require_source_spans: false
   library:
+  - id: milne-algebraic-groups-2022
+    title: "Algebraic Groups (2022 corrected reprint)"
+    short: Milne AG
+    authors: J. S. Milne
+    url: https://www.jmilne.org/math/Books/iAG2022.pdf
+  - id: milne-shimura-varieties-2005
+    title: "Introduction to Shimura Varieties, Clay Mathematics Proceedings 4 (2005)"
+    short: Milne SV
+    authors: J. S. Milne
+    url: https://www.jmilne.org/math/xnotes/svi2005.pdf
+  - id: milne-lie-algebraic-groups-2013
+    title: "Lie Algebras, Algebraic Groups, and Lie Groups, version 2.00 (2013)"
+    short: Milne LAG
+    authors: J. S. Milne
+    url: https://www.jmilne.org/math/CourseNotes/LAG.pdf
+  - id: adams-nonlinear-covers-2004
+    title: "Nonlinear covers of real groups, IMRN 2004, no. 75, 4031-4047"
+    short: Adams covers
+    authors: Jeffrey Adams
+    url: https://www.math.umd.edu/~jda/preprints/groupswithcovers.pdf
+  - id: knapp-lie-groups-beyond-introduction
+    title: "Lie Groups Beyond an Introduction, second edition (2023 digital edition)"
+    short: Knapp LG
+    authors: Anthony W. Knapp
+    url: https://www.math.stonybrook.edu/~aknapp/download/Beyond2-clickable.pdf
+  - id: mit-18-757-2023-lecture5
+    title: "Admissible representations and (g, K)-modules, MIT 18.757 Lecture 5 (2023)"
+    short: "MIT 18.757, Lecture 5"
+    url: https://ocw.mit.edu/courses/18-757-representations-of-lie-groups-fall-2023/mit18_757_f23_lec05.pdf
   - id: abptv-unitary-shimura-2007
     title: "Unitary Shimura correspondences for split real groups, J. Amer. Math. Soc. 20 (2007), 701-751"
     short: ABPTV
@@ -49,6 +78,7 @@ sources:
     title: Reductive Group Schemes
     short: Conrad RGS
     authors: Brian Conrad
+    url: https://math.stanford.edu/~conrad/papers/luminysga3.pdf
   - id: bruhat-tits-groupes-reductifs-i
     title: "Groupes reductifs sur un corps local, I: Donnees radicielles valuees (Publ. Math. IHES 41, 1972, 5-251)"
     short: Bruhat-Tits I

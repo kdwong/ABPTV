@@ -5,7 +5,20 @@
       "label": "ABPTV: View mathematical blueprint",
       "type": "process",
       "command": "python",
-      "args": ["-u", "${workspaceFolder}/scripts/open_blueprint.py"],
+      "args": ["-u", "${workspaceFolder}/scripts/open_blueprint.py", "--prepared"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "ABPTV: Refresh mathematical blueprint",
+      "type": "process",
+      "command": "python",
+      "args": ["-u", "${workspaceFolder}/scripts/refresh_blueprint.py"],
       "options": {"cwd": "${workspaceFolder}"},
       "problemMatcher": [],
       "presentation": {

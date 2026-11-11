@@ -1,0 +1,104 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
+import Mathlib.CategoryTheory.IsomorphismClasses
+import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+
+/-!
+# Central characters and isomorphism classes
+
+The home assertion is `unitary_shimura.finite_central_character`, in
+`RepresentationTheory.RealCoveringGroups`. Central characters give a bijection
+between the isomorphism classes in a full subcategory of finite-dimensional
+irreducible genuine representations and the corresponding set of characters.
+The full subcategory is defined by its given property of the original `FDRep`
+objects. Isomorphism classes are the quotient by Mathlib's existing categorical
+isomorphism relation. They are not defined to be central characters.
+-/
+
+noncomputable section
+open CategoryTheory
+open scoped MonoidAlgebra
+
+namespace Langlands.RealCoveringGroups
+
+set_option backward.isDefEq.respectTransparency false
+
+variable {A D : Type*} [CommGroup A] [Group D] [Fintype D]
+  (C : RealCoveringGroup.AlgebraicDoubleCover A D)
+
+omit [Fintype D] in
+private theorem hasCentralCharacter_of_iso {π σ : FDRep ℂ D} (e : π ≅ σ)
+    {χ : Subgroup.center D →* ℂˣ} (hχ : HasCentralCharacter π.ρ χ) :
+    HasCentralCharacter σ.ρ χ := by
+  intro z v
+  rw [FDRep.Iso.conj_ρ e (z : D)]
+  let l := FDRep.isoToLinearEquiv e
+  change l (π.ρ (z : D) (l.symm v)) = (χ z : ℂ) • v
+  rw [hχ, l.map_smul, l.apply_symm_apply]
+
+omit [Fintype D] in
+private theorem nonempty_iso_of_equiv {π σ : FDRep ℂ D}
+    (e : Representation.Equiv π.ρ σ.ρ) : Nonempty (π ≅ σ) := by
+  let F := forget₂ (FDRep ℂ D) (Rep ℂ D)
+  have e' : Representation.Equiv (F.obj π).ρ (F.obj σ).ρ := by
+    simpa only [F, FDRep.forget₂_ρ] using e
+  exact ⟨F.preimageIso (Rep.mkIso e')⟩
+
+variable (P : ObjectProperty (FDRep ℂ D)) (S : Set (Subgroup.center D →* ℂˣ))
+  (hS : ∀ χ ∈ S, (χ ⟨C.z, z_mem_center C⟩ : ℂ) = -1)
+  (hP : ∀ π : FDRep ℂ D,
+    P π ↔ Representation.IsIrreducible π.ρ ∧ ∃ χ : S, HasCentralCharacter π.ρ χ.1)
+
+/-- Central characters give the bijection from isomorphism classes of the given
+full subcategory to its specified set of genuine central characters.
+
+Blueprint: unitary_shimura.finite_central_character
+-/
+def centralCharacterEquiv : Quotient (isIsomorphicSetoid P.FullSubcategory) ≃ S := by
+  let f : P.FullSubcategory → S := fun π ↦ ((hP π.obj).mp π.property).2.choose
+  have hf (π : P.FullSubcategory) : HasCentralCharacter π.obj.ρ (f π).1 :=
+    ((hP π.obj).mp π.property).2.choose_spec
+  have hnontrivial (π : P.FullSubcategory) : Nontrivial π.obj := by
+    let ρ : Representation ℂ D π.obj := π.obj.ρ
+    have : Representation.IsIrreducible ρ := ((hP π.obj).mp π.property).1
+    have : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[D] ρ.asModule
+    exact ρ.asModuleEquiv.symm.toEquiv.nontrivial
+  have hresp {π σ : P.FullSubcategory} (e : π ≅ σ) : f π = f σ := by
+    have : Nontrivial σ.obj := hnontrivial σ
+    apply Subtype.ext
+    have hσ : HasCentralCharacter σ.obj.ρ (f π).1 :=
+      hasCentralCharacter_of_iso (P.ι.mapIso e) (hf π)
+    exact hσ.eq (hf σ)
+  let F : Quotient (isIsomorphicSetoid P.FullSubcategory) → S :=
+    Quotient.lift f fun _ _ ⟨e⟩ ↦ hresp e
+  apply Equiv.ofBijective F
+  constructor
+  · intro x y
+    refine Quotient.inductionOn₂ x y ?_
+    intro π σ heq
+    have : Representation.IsIrreducible π.obj.ρ := ((hP π.obj).mp π.property).1
+    have : Representation.IsIrreducible σ.obj.ρ := ((hP σ.obj).mp σ.property).1
+    have he : (f π).1 = (f σ).1 := congrArg Subtype.val heq
+    have hσ : HasCentralCharacter σ.obj.ρ (f π).1 := he.symm ▸ hf σ
+    obtain ⟨e⟩ := nonempty_equiv_of_genuine_central_character C
+      (is_genuine_of_has_central_character C (hf π) (hS _ (f π).property)) (hf π) hσ
+    obtain ⟨i⟩ := nonempty_iso_of_equiv e
+    exact Quotient.sound ⟨P.isoMk i⟩
+  · intro χ
+    obtain ⟨π, hirr, hχ⟩ := exists_irreducible_has_central_character χ.1
+    let X : P.FullSubcategory := ⟨π, (hP π).mpr ⟨hirr, χ, hχ⟩⟩
+    refine ⟨Quotient.mk _ X, ?_⟩
+    have : Nontrivial π := hnontrivial X
+    apply Subtype.ext
+    exact (hf X).eq hχ
+
+/-- Evaluation of the class bijection gives the actual scalar action of the
+center on every representative.
+
+Blueprint: unitary_shimura.finite_central_character
+-/
+theorem centralCharacterEquiv_hasCentralCharacter (π : P.FullSubcategory) :
+    HasCentralCharacter π.obj.ρ
+      (centralCharacterEquiv C P S hS hP (Quotient.mk _ π)).1 := by
+  exact ((hP π.obj).mp π.property).2.choose_spec
+
+end Langlands.RealCoveringGroups

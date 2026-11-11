@@ -6,9 +6,9 @@ Do not assume that a product of positive operators is positive. Do not assert in
 
 Mathematical entries:
 
-- [`unitary_shimura.rank_one_weyl_operator`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_weyl_operator.md)
-- [`unitary_shimura.weyl_operator_comparison`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/weyl_operator_comparison.md)
-- [`unitary_shimura.rank_one_example`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/rank_one_example.md)
+- [`unitary_shimura.rank_one_weyl_operator`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/01_weyl_operators/rank_one_weyl_operator.md)
+- [`unitary_shimura.weyl_operator_comparison`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/01_weyl_operators/weyl_operator_comparison.md)
+- [`unitary_shimura.rank_one_example`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/01_weyl_operators/rank_one_example.md)
 
 Prerequisite divisions: none; this is an independent starting point.
 

@@ -1,0 +1,982 @@
+{
+  "LieGroups.LieII": [
+    "LieGroups.LieEquivalenceIntegration",
+    "LieGroups.GraphIntegrationLocalDiffeomorph",
+    "LieGroups.CoveringGroup",
+    "DifferentialGeometry.Topology.Covering.SimplyConnected"
+  ],
+  "LieGroups.CoveringGroup": [],
+  "LieGroups.LieEquivalenceIntegration": [
+    "LieGroups.LieHomomorphismIntegration"
+  ],
+  "LieGroups.GraphIntegrationLocalDiffeomorph": [
+    "LieGroups.GraphIntegration"
+  ],
+  "DifferentialGeometry.Topology.Covering.SimplyConnected": [],
+  "LieGroups.LieHomomorphismIntegration": [
+    "LieGroups.HomomorphismUniqueness"
+  ],
+  "LieGroups.GraphIntegration": [
+    "LieGroups.LieHomomorphismGraph"
+  ],
+  "LieGroups.HomomorphismUniqueness": [
+    "LieGroups.ConnectedGeneration",
+    "LieGroups.HomomorphismLieAlgebra"
+  ],
+  "LieGroups.LieHomomorphismGraph": [
+    "LieGroups.LieSubalgebraIntegration",
+    "LieGroups.Manifold.QuotientSlice"
+  ],
+  "LieGroups.HomomorphismLieAlgebra": [
+    "LieGroups.HomomorphismDifferential",
+    "LieGroups.Manifold.RelatedVectorFields"
+  ],
+  "LieGroups.LieSubalgebraIntegration": [
+    "LieGroups.InvariantFoliationCharts",
+    "LieGroups.ImmersedLieSubgroup",
+    "LieGroups.InvariantLeafOperations",
+    "LieGroups.Manifold.FoliationImmersion",
+    "LieGroups.Manifold.FoliationTangent"
+  ],
+  "LieGroups.ConnectedGeneration": [
+    "LieGroups.ExponentialLocalChart"
+  ],
+  "LieGroups.Manifold.QuotientSlice": [
+    "LieGroups.ImmersedLieSubgroup",
+    "LieGroups.ExponentialLocalChart",
+    "LieGroups.Analysis.FrobeniusFrame"
+  ],
+  "LieGroups.HomomorphismDifferential": [
+    "LieGroups.Exponential"
+  ],
+  "LieGroups.ExponentialLocalChart": [
+    "LieGroups.ExponentialSmooth",
+    "LieGroups.Analysis.SmoothLocalInverse",
+    "LieGroups.Manifold.InteriorChartHomeomorph"
+  ],
+  "LieGroups.Analysis.FrobeniusFrame": [],
+  "LieGroups.InvariantFoliationCharts": [
+    "LieGroups.Analysis.FrobeniusFlow",
+    "LieGroups.InvariantFrameInvolutive",
+    "LieGroups.Manifold.InteriorChartHomeomorph",
+    "LieGroups.Manifold.FoliationDistribution"
+  ],
+  "LieGroups.ImmersedLieSubgroup": [
+    "LieGroups.ConnectedSubgroup",
+    "LieGroups.Manifold.ImmersionLocalInverse"
+  ],
+  "LieGroups.InvariantLeafOperations": [
+    "LieGroups.InvariantDistribution",
+    "LieGroups.Manifold.FoliationHorizontalLifting",
+    "LieGroups.Manifold.FoliationLeafGroup",
+    "LieGroups.Manifold.FoliationTangent",
+    "LieGroups.Manifold.LocalGroupInverse"
+  ],
+  "LieGroups.Manifold.RelatedVectorFields": [
+    "DifferentialGeometry.Bundle.PartialMfderiv.Basic"
+  ],
+  "LieGroups.Manifold.FoliationImmersion": [
+    "LieGroups.Manifold.FoliationAtlas"
+  ],
+  "LieGroups.Manifold.FoliationTangent": [
+    "LieGroups.Manifold.FoliationDistribution",
+    "LieGroups.Manifold.ImmersionLocalInverse"
+  ],
+  "LieGroups.Analysis.FrobeniusFlow": [
+    "LieGroups.Analysis.FrobeniusChart",
+    "LieGroups.Analysis.LocalSmoothExtension",
+    "LieGroups.Analysis.ParametricCommutingFlows",
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Parameter"
+  ],
+  "LieGroups.Exponential": [
+    "LieGroups.OneParameterSubgroup"
+  ],
+  "LieGroups.Analysis.SmoothLocalInverse": [],
+  "LieGroups.ExponentialSmooth": [
+    "LieGroups.Exponential",
+    "LieGroups.InvariantFieldCoordinates",
+    "LieGroups.Analysis.ParametricIntegralCurve"
+  ],
+  "LieGroups.InvariantDistribution": [
+    "LieGroups.OneParameterSubgroup"
+  ],
+  "LieGroups.ConnectedSubgroup": [
+    "LieGroups.ConnectedGeneration",
+    "LieGroups.HomomorphismLieAlgebra",
+    "LieGroups.SubgroupTangent"
+  ],
+  "LieGroups.Manifold.FoliationAtlas": [],
+  "LieGroups.InvariantFrameInvolutive": [
+    "LieGroups.InvariantFrameCoordinates",
+    "LieGroups.InvariantDistributionInvolutive"
+  ],
+  "LieGroups.Manifold.FoliationDistribution": [
+    "LieGroups.Manifold.FoliationAtlas"
+  ],
+  "LieGroups.Manifold.ImmersionLocalInverse": [],
+  "LieGroups.Manifold.FoliationHorizontalLifting": [
+    "LieGroups.Manifold.FoliationAtlas",
+    "LieGroups.Manifold.InteriorChartHomeomorph"
+  ],
+  "LieGroups.Manifold.InteriorChartHomeomorph": [],
+  "LieGroups.Manifold.FoliationLeafGroup": [
+    "LieGroups.Manifold.FoliationAtlas"
+  ],
+  "LieGroups.Manifold.LocalGroupInverse": [
+    "LieGroups.Manifold.LocalGroupOperations",
+    "LieGroups.Manifold.SubmersionDifferential",
+    "LieGroups.Manifold.InteriorChartHomeomorph"
+  ],
+  "DifferentialGeometry.Bundle.PartialMfderiv.Basic": [],
+  "LieGroups.Analysis.FrobeniusChart": [
+    "LieGroups.Analysis.FrobeniusFrame",
+    "LieGroups.Manifold.SubmersionDifferential"
+  ],
+  "LieGroups.Analysis.LocalSmoothExtension": [],
+  "LieGroups.InvariantDistributionInvolutive": [
+    "LieGroups.InvariantDistribution"
+  ],
+  "LieGroups.Analysis.ParametricIntegralCurve": [
+    "LieGroups.Analysis.LocalSmoothExtension",
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Parameter"
+  ],
+  "LieGroups.InvariantFrameCoordinates": [
+    "LieGroups.InvariantFieldCoordinates",
+    "LieGroups.InvariantDistribution"
+  ],
+  "LieGroups.Analysis.ParametricCommutingFlows": [
+    "LieGroups.Analysis.CommutingFlows"
+  ],
+  "LieGroups.Manifold.LocalGroupOperations": [],
+  "LieGroups.InvariantFieldCoordinates": [
+    "LieGroups.OneParameterSubgroup",
+    "LieGroups.Analysis.LocalSmoothExtension"
+  ],
+  "LieGroups.Manifold.SubmersionDifferential": [
+    "LieGroups.Manifold.LocalSections"
+  ],
+  "LieGroups.SubgroupTangent": [
+    "LieGroups.HomomorphismDifferential"
+  ],
+  "LieGroups.OneParameterSubgroup": [
+    "LieGroups.Manifold.IntegralCurveSmooth"
+  ],
+  "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Parameter": [
+    "DifferentialGeometry.Analysis.ODE.Flow.Defs",
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC"
+  ],
+  "LieGroups.Analysis.CommutingFlows": [
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE"
+  ],
+  "LieGroups.Manifold.LocalSections": [],
+  "LieGroups.Manifold.IntegralCurveSmooth": [],
+  "DifferentialGeometry.Analysis.ODE.Flow.Defs": [
+    "DifferentialGeometry.Analysis.ODE.Flow.Variational"
+  ],
+  "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC": [
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard",
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence",
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ContDiffOnTop"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.Variational": [],
+  "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence": [
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PointwiseLocal"
+  ],
+  "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard": [],
+  "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE": [
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.BanachIC"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ContDiffOnTop": [
+    "DifferentialGeometry.Analysis.ODE.Flow.ParametricLinearODE"
+  ],
+  "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PointwiseLocal": [
+    "DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.ParametricLinearODE": [
+    "DifferentialGeometry.Analysis.ODE.Flow.Inhomogeneous"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.Inhomogeneous": [
+    "DifferentialGeometry.Analysis.ODE.Flow.JointContinuity"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.JointContinuity": [
+    "DifferentialGeometry.Analysis.ODE.Flow.GlobalExistence"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.GlobalExistence": [
+    "DifferentialGeometry.Analysis.ODE.Flow.SolutionOperator"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.SolutionOperator": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLinearMapSmoothness"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLinearMapSmoothness": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelZeroWitness"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelZeroWitness": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalSuccessorWitness"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalSuccessorWitness": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelOneWitness"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelOneWitness": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalCoproductDerivative"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalCoproductDerivative": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelOneSmoothness"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalLevelOneSmoothness": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalOrbitComparison"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalOrbitComparison": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalMapContDiffOnK"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.VariationalMapContDiffOnK": [
+    "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ContDiffOnK"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ContDiffOnK": [
+    "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne": [
+    "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative": [
+    "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative": [
+    "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator"
+  ],
+  "DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator": [
+    "DifferentialGeometry.Analysis.ODE.Flow.Defs"
+  ],
+  "TauCeti.Algebra.Lie.Sl2.Spectrum": [
+    "TauCeti.Algebra.Lie.Sl2.CompleteReducibility",
+    "TauCeti.LinearAlgebra.Eigenspace.BaseChange"
+  ],
+  "TauCeti.Algebra.Lie.Sl2.CompleteReducibility": [
+    "TauCeti.Algebra.Lie.CompleteReducibility",
+    "TauCeti.Algebra.Lie.Sl2.Casimir"
+  ],
+  "TauCeti.LinearAlgebra.Eigenspace.BaseChange": [
+    "TauCeti.LinearAlgebra.TensorProduct.Kernel"
+  ],
+  "TauCeti.Algebra.Lie.CompleteReducibility": [
+    "TauCeti.Algebra.Lie.Submodule.Atom",
+    "TauCeti.Algebra.Lie.Submodule.Finrank"
+  ],
+  "TauCeti.Algebra.Lie.Sl2.Casimir": [
+    "TauCeti.Algebra.Lie.Sl2.Classification",
+    "TauCeti.Algebra.Lie.Basic",
+    "TauCeti.Algebra.Lie.Submodule.Atom"
+  ],
+  "TauCeti.LinearAlgebra.TensorProduct.Kernel": [],
+  "TauCeti.Algebra.Lie.Submodule.Atom": [],
+  "TauCeti.Algebra.Lie.Submodule.Finrank": [],
+  "TauCeti.Algebra.Lie.Sl2.Classification": [
+    "TauCeti.Algebra.Lie.Sl2.Standard"
+  ],
+  "TauCeti.Algebra.Lie.Basic": [],
+  "TauCeti.Algebra.Lie.Sl2.Standard": [
+    "TauCeti.Algebra.Lie.Sl2.Basic",
+    "TauCeti.Algebra.Lie.Sl2.WeightString",
+    "TauCeti.Algebra.Lie.Subalgebra.Top",
+    "TauCeti.Algebra.Group.Action.Pow"
+  ],
+  "TauCeti.Algebra.Lie.Sl2.Basic": [
+    "TauCeti.Algebra.Lie.GeneralLinear.Finrank"
+  ],
+  "TauCeti.Algebra.Lie.Sl2.WeightString": [
+    "TauCeti.Algebra.Lie.Sl2.Basic"
+  ],
+  "TauCeti.Algebra.Lie.Subalgebra.Top": [],
+  "TauCeti.Algebra.Group.Action.Pow": [],
+  "TauCeti.Algebra.Lie.GeneralLinear.Finrank": [
+    "TauCeti.Algebra.Lie.GeneralLinear.Basic",
+    "TauCeti.LinearAlgebra.Dual.Lemmas"
+  ],
+  "TauCeti.Algebra.Lie.GeneralLinear.Basic": [
+    "TauCeti.Algebra.Lie.Matrix.Single"
+  ],
+  "TauCeti.LinearAlgebra.Dual.Lemmas": [],
+  "TauCeti.Algebra.Lie.Matrix.Single": [],
+  "LieGroups.LinearLieAlgebra": [
+    "LieGroups.HomomorphismLieAlgebra",
+    "LieGroups.OneParameterSubgroup",
+    "Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra",
+    "Mathlib.Algebra.Lie.OfAssociative",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension"
+  ],
+  "Compat.RingInverse": [
+    "Mathlib.Algebra.GroupWithZero.Units.Lemmas"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic": [
+    "Mathlib.Algebra.Category.CommHopfAlgCat",
+    "TauCeti.Algebra.AlgebraicGroup.Hopf.Map",
+    "TauCeti.Algebra.AlgebraicGroup.PointsFunctor"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints": [
+    "TauCeti.AlgebraicGeometry.GroupScheme.Points",
+    "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic",
+    "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda": [
+    "Mathlib.CategoryTheory.Monoidal.Cartesian.Grp",
+    "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic",
+    "TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat": [
+    "Mathlib.Algebra.Category.CommAlgCat.FiniteType",
+    "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Basic"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints": [
+    "Mathlib.RingTheory.HopfAlgebra.Convolution"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra": [
+    "Compat.RingInverse",
+    "Mathlib.RingTheory.Localization.Away.AdjoinRoot",
+    "TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat",
+    "TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Bialgebra",
+    "TauCeti.LinearAlgebra.Matrix.NonsingularInverse"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints": [
+    "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs",
+    "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra",
+    "TauCeti.Algebra.AlgebraicGroup.PointsFunctor"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme": [
+    "TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints",
+    "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints",
+    "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation": [
+    "TauCeti.Algebra.AlgebraicGroup.Product",
+    "TauCeti.Algebra.Coalgebra.Convolution",
+    "Mathlib.Algebra.Group.End"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.Hopf.Map": [
+    "Mathlib.RingTheory.Bialgebra.Equiv",
+    "Mathlib.RingTheory.TensorProduct.Maps",
+    "TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic": [
+    "Mathlib.RingTheory.FiniteType",
+    "Mathlib.RingTheory.Nilpotent.Defs",
+    "Mathlib.CategoryTheory.ConcreteCategory.EpiMono",
+    "TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat",
+    "TauCeti.Algebra.Bialgebra.Quotient",
+    "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic",
+    "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Scheme.Basic": [
+    "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.MatrixMonoid.Bialgebra": [
+    "Mathlib.Algebra.Category.CommBialgCat",
+    "Mathlib.LinearAlgebra.Matrix.MvPolynomial",
+    "Mathlib.RingTheory.Coalgebra.GroupLike"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.PointsFunctor": [
+    "Mathlib.Algebra.Category.CommAlgCat.Basic",
+    "Mathlib.Algebra.Category.Grp.Basic",
+    "TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.Product": [
+    "TauCeti.Algebra.AlgebraicGroup.Hopf.Map",
+    "TauCeti.Algebra.Bialgebra.TensorProduct",
+    "TauCeti.Algebra.TensorProduct.Maps"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.Representation.Coordinate": [
+    "Mathlib.RingTheory.Coalgebra.CoassocSimps",
+    "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra",
+    "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints",
+    "TauCeti.Algebra.Coalgebra.Comodule.Corestrict",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix",
+    "TauCeti.Algebra.HopfAlgebra.Basic"
+  ],
+  "TauCeti.Algebra.AlgebraicGroup.Representation.Embedding": [
+    "TauCeti.Algebra.AlgebraicGroup.Representation.Coordinate",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FiniteType",
+    "TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence",
+    "TauCeti.CategoryTheory.Comma.Over"
+  ],
+  "TauCeti.Algebra.Bialgebra.Hom.Basic": [
+    "Mathlib.RingTheory.Bialgebra.Hom",
+    "Mathlib.RingTheory.Ideal.Maps"
+  ],
+  "TauCeti.Algebra.Bialgebra.Quotient": [
+    "Mathlib.RingTheory.Bialgebra.Quotient"
+  ],
+  "TauCeti.Algebra.Bialgebra.TensorProduct": [
+    "Mathlib.RingTheory.Bialgebra.TensorProduct",
+    "TauCeti.Algebra.TensorProduct.BaseChange"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Basic": [
+    "Mathlib.RingTheory.Coalgebra.Basic",
+    "TauCeti.LinearAlgebra.TensorProduct.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Cat": [
+    "Mathlib.Algebra.Category.ModuleCat.Semi",
+    "Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso",
+    "Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms",
+    "TauCeti.Algebra.Coalgebra.Comodule.Hom"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Corestrict": [
+    "Mathlib.RingTheory.Coalgebra.Hom",
+    "TauCeti.Algebra.Coalgebra.Comodule.Cat"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic": [
+    "Mathlib.CategoryTheory.ObjectProperty.ContainsZero",
+    "TauCeti.Algebra.Coalgebra.Comodule.Zero"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Hom": [
+    "Mathlib.Algebra.BigOperators.Pi",
+    "TauCeti.Algebra.Coalgebra.Comodule.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin": [
+    "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+    "Mathlib.LinearAlgebra.Span.Defs",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic": [
+    "Mathlib.RingTheory.Coalgebra.CoassocSimps",
+    "TauCeti.Algebra.Coalgebra.Comodule.Hom",
+    "TauCeti.Algebra.Coalgebra.Comodule.Trivial"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul": [
+    "Mathlib.RingTheory.Coalgebra.CoassocSimps",
+    "Mathlib.LinearAlgebra.TensorProduct.Basis",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Finite": [
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FiniteType": [
+    "Mathlib.RingTheory.FiniteType",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular",
+    "TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix": [
+    "Mathlib.RingTheory.Coalgebra.CoassocSimps",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.RingTheory.HopfAlgebra.Basic",
+    "TauCeti.Algebra.Coalgebra.Comodule.Corestrict",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular": [
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Adjoin",
+    "TauCeti.Algebra.Coalgebra.Comodule.Regular",
+    "TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Induced"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra": [
+    "Mathlib.LinearAlgebra.FreeModule.Finite.Basic",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Comul",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Finite",
+    "TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Regular": [
+    "Mathlib.RingTheory.Bialgebra.TensorProduct",
+    "TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic",
+    "TauCeti.Algebra.Coalgebra.Comodule.TensorProduct",
+    "TauCeti.Algebra.Coalgebra.Comodule.Trivial"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.TensorProduct": [
+    "Mathlib.RingTheory.Bialgebra.Basic",
+    "TauCeti.Algebra.Coalgebra.Comodule.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Trivial": [
+    "Mathlib.RingTheory.Bialgebra.GroupLike",
+    "TauCeti.Algebra.Coalgebra.Comodule.Cat"
+  ],
+  "TauCeti.Algebra.Coalgebra.Comodule.Zero": [
+    "TauCeti.Algebra.Coalgebra.Comodule.Cat"
+  ],
+  "TauCeti.Algebra.Coalgebra.Convolution": [
+    "Mathlib.RingTheory.Bialgebra.Convolution",
+    "Mathlib.RingTheory.Ideal.Operations"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic": [
+    "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+    "Mathlib.RingTheory.Coalgebra.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcoalgebra.Finite": [
+    "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+    "Mathlib.LinearAlgebra.FreeModule.PID",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Subcoalgebra",
+    "TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Finite",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Induced",
+    "TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Regular"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice": [
+    "Mathlib.LinearAlgebra.DFinsupp",
+    "Mathlib.RingTheory.Finiteness.Basic",
+    "TauCeti.Algebra.Coalgebra.Subcoalgebra.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule": [
+    "TauCeti.Algebra.Coalgebra.Subcoalgebra.Lattice",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Lattice"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcomodule.Basic": [
+    "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+    "Mathlib.RingTheory.Finiteness.Basic",
+    "Mathlib.RingTheory.Noetherian.Basic",
+    "TauCeti.Algebra.Coalgebra.Comodule.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcomodule.Finite": [
+    "Mathlib.LinearAlgebra.TensorProduct.Basis",
+    "Mathlib.Order.SupClosed",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Lattice",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Induced"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcomodule.Induced": [
+    "Mathlib.RingTheory.Flat.Basic",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Basic"
+  ],
+  "TauCeti.Algebra.Coalgebra.Subcomodule.Lattice": [
+    "Mathlib.LinearAlgebra.DFinsupp",
+    "Mathlib.RingTheory.Finiteness.Basic",
+    "TauCeti.Algebra.Coalgebra.Subcomodule.Basic"
+  ],
+  "TauCeti.Algebra.HopfAlgebra.Basic": [
+    "Mathlib.RingTheory.HopfAlgebra.Convolution",
+    "Mathlib.RingTheory.HopfAlgebra.Quotient"
+  ],
+  "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic": [
+    "Mathlib.LinearAlgebra.DFinsupp",
+    "Mathlib.RingTheory.HopfAlgebra.Quotient",
+    "TauCeti.Algebra.TensorProduct.Ideal",
+    "TauCeti.Algebra.HopfAlgebra.TensorShear"
+  ],
+  "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Comap": [
+    "TauCeti.Algebra.Bialgebra.Hom.Basic",
+    "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel"
+  ],
+  "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel": [
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.RingTheory.Flat.Basic",
+    "TauCeti.Algebra.Bialgebra.Quotient",
+    "TauCeti.Algebra.HopfAlgebra.Basic",
+    "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic",
+    "Mathlib.RingTheory.Nilpotent.Defs",
+    "TauCeti.Algebra.Bialgebra.Hom.Basic",
+    "TauCeti.RingTheory.Flat.TensorProduct"
+  ],
+  "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Map": [
+    "TauCeti.Algebra.HopfAlgebra.HopfIdeal.Comap"
+  ],
+  "TauCeti.Algebra.HopfAlgebra.TensorShear": [
+    "Mathlib.RingTheory.HopfAlgebra.Convolution",
+    "TauCeti.Algebra.Coalgebra.Convolution"
+  ],
+  "TauCeti.Algebra.TensorProduct.BaseChange": [
+    "Mathlib.LinearAlgebra.TensorProduct.Opposite",
+    "Mathlib.RingTheory.TensorProduct.Basic",
+    "Mathlib.LinearAlgebra.TensorProduct.Tower",
+    "Mathlib.RingTheory.TensorProduct.Maps"
+  ],
+  "TauCeti.Algebra.TensorProduct.Ideal": [
+    "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+    "Mathlib.RingTheory.Ideal.Quotient.Operations"
+  ],
+  "TauCeti.Algebra.TensorProduct.Maps": [
+    "Mathlib.RingTheory.TensorProduct.Maps"
+  ],
+  "TauCeti.AlgebraicGeometry.AffineGroupScheme.Basic": [
+    "Mathlib.AlgebraicGeometry.Group.Affine"
+  ],
+  "TauCeti.AlgebraicGeometry.AffineGroupScheme.ClosedImmersion": [
+    "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.Basic",
+    "TauCeti.CategoryTheory.Comma.Over"
+  ],
+  "TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence": [
+    "Mathlib.CategoryTheory.ObjectProperty.Opposite",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.Basic",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec"
+  ],
+  "TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType": [
+    "Mathlib.CategoryTheory.ObjectProperty.Opposite",
+    "TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.Equivalence",
+    "TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec"
+  ],
+  "TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec": [
+    "Mathlib.AlgebraicGeometry.Group.Affine",
+    "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+    "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+    "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+    "Mathlib.AlgebraicGeometry.Morphisms.FlatRank",
+    "Mathlib.RingTheory.Flat.EquationalCriterion",
+    "Mathlib.RingTheory.Finiteness.ModuleFinitePresentation",
+    "TauCeti.Algebra.Coalgebra.Convolution",
+    "TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic"
+  ],
+  "TauCeti.AlgebraicGeometry.GroupScheme.Points": [
+    "Mathlib.AlgebraicGeometry.Group.Affine"
+  ],
+  "TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic": [
+    "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+    "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+    "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+    "Mathlib.RingTheory.Finiteness.ModuleFinitePresentation",
+    "Mathlib.RingTheory.Flat.EquationalCriterion"
+  ],
+  "TauCeti.CategoryTheory.Comma.Over": [
+    "Mathlib.CategoryTheory.Comma.Over.Pullback",
+    "Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic"
+  ],
+  "TauCeti.LinearAlgebra.Matrix.NonsingularInverse": [
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+  ],
+  "TauCeti.LinearAlgebra.TensorProduct.Basic": [
+    "Mathlib.LinearAlgebra.TensorProduct.Associator",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma"
+  ],
+  "TauCeti.RingTheory.Flat.TensorProduct": [
+    "Mathlib.RingTheory.Flat.Basic",
+    "Mathlib.RingTheory.TensorProduct.Basic"
+  ],
+  "Compat.SmoothConstAction": [
+    "Mathlib.Geometry.Manifold.Algebra.SMul"
+  ],
+  "Compat.TangentMapRegularity": [
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv"
+  ],
+  "Compat.VectorChainRule": [
+    "TauCeti.Geometry.Manifold.MFDeriv.NormedSpace"
+  ],
+  "TauCeti.Analysis.Calculus.BumpFunction.Cutoff": [
+    "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+    "Mathlib.Analysis.Calculus.Gradient.Basic",
+    "Mathlib.Topology.MetricSpace.Holder",
+    "Mathlib.Topology.Compactness.SigmaCompact",
+    "Mathlib.Topology.Sets.Opens",
+    "Mathlib.Analysis.Calculus.Deriv.Support",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Geometry.Manifold.PartitionOfUnity",
+    "TauCeti.Analysis.SpecialFunctions.SmoothTransition"
+  ],
+  "TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension": [
+    "TauCeti.Analysis.Calculus.BumpFunction.Cutoff",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+  ],
+  "TauCeti.Analysis.Calculus.ContinuousLinearMapInverse": [
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible"
+  ],
+  "TauCeti.Analysis.Calculus.ContinuousMap": [
+    "Mathlib.Analysis.Calculus.ContDiff.Comp",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.Normed.Operator.Bilinear",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.Topology.ContinuousMap.Compact",
+    "Mathlib.Topology.ContinuousMap.Interval",
+    "Mathlib.Topology.UniformSpace.HeineCantor"
+  ],
+  "TauCeti.Analysis.Calculus.Hadamard": [
+    "Mathlib.Analysis.Calculus.TaylorIntegral",
+    "TauCeti.Analysis.Calculus.ParametricIntegral",
+    "TauCeti.MeasureTheory.Constructions.UnitInterval"
+  ],
+  "TauCeti.Analysis.Calculus.ImplicitFunctionTheorem": [
+    "Mathlib.Analysis.Calculus.ImplicitContDiff",
+    "Mathlib.Analysis.Calculus.ContDiff.Defs",
+    "TauCeti.Analysis.Calculus.InverseFunctionTheorem",
+    "TauCeti.Geometry.Manifold.LocallyFlat.Basic",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.MeanValue"
+  ],
+  "TauCeti.Analysis.Calculus.InverseFunctionTheorem": [
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+    "TauCeti.Analysis.Calculus.ContinuousLinearMapInverse"
+  ],
+  "TauCeti.Analysis.Calculus.ParametricIntegral": [
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "TauCeti.Topology.Compactness.Normed"
+  ],
+  "TauCeti.Analysis.Calculus.RescaledDerivative": [
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.SpecificLimits.Basic"
+  ],
+  "TauCeti.Analysis.Convex.Segment": [
+    "Mathlib.Analysis.Convex.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.Normed.Module.Ray",
+    "Mathlib.Order.Interval.Set.ProjIcc"
+  ],
+  "TauCeti.Analysis.ODE.Regularity": [
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv"
+  ],
+  "TauCeti.Analysis.ODE.SmoothParameter": [
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension",
+    "TauCeti.Analysis.Calculus.ContinuousMap",
+    "TauCeti.Analysis.Calculus.ImplicitFunctionTheorem"
+  ],
+  "TauCeti.Analysis.SpecialFunctions.SmoothTransition": [
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.MeasureTheory.Integral.Average",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "TauCeti.Topology.EMetricSpace.Lipschitz",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Measure.Haar.NormedSpace"
+  ],
+  "TauCeti.Geometry.Lie.AutomaticSmoothness": [
+    "TauCeti.Geometry.Lie.Exponential.Classification",
+    "TauCeti.Geometry.Lie.Exponential.Smoothness",
+    "TauCeti.Geometry.Lie.Exponential.Trotter",
+    "TauCeti.Geometry.Manifold.Algebra.Monoid"
+  ],
+  "TauCeti.Geometry.Lie.Basic": [
+    "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+    "Mathlib.Geometry.Manifold.Algebra.LieGroup"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.Basic": [
+    "TauCeti.Geometry.Lie.IntegralCurve",
+    "TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.Classification": [
+    "TauCeti.Geometry.Lie.Exponential.LocalInverse",
+    "Mathlib.Analysis.SpecificLimits.Normed"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.Derivative.Basic": [
+    "TauCeti.Geometry.Lie.Exponential.Smoothness",
+    "TauCeti.Geometry.Lie.Interior",
+    "TauCeti.Geometry.Lie.RightInvariantVectorField",
+    "TauCeti.Geometry.Manifold.ContMDiff.Prod"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.Derivative.Log": [
+    "TauCeti.Geometry.Lie.Exponential.LocalInverse"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.LocalInverse": [
+    "TauCeti.Geometry.Lie.Exponential.Derivative.Basic",
+    "Mathlib.Analysis.Calculus.FDeriv.OfCompLeft",
+    "TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.ParameterDependence": [
+    "TauCeti.Geometry.Lie.Exponential.Basic",
+    "Mathlib.Analysis.ODE.ExistUnique"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.Smoothness": [
+    "TauCeti.Analysis.ODE.SmoothParameter",
+    "TauCeti.Geometry.Lie.Exponential.ParameterDependence",
+    "Mathlib.Analysis.ODE.ExistUnique"
+  ],
+  "TauCeti.Geometry.Lie.Exponential.Trotter": [
+    "TauCeti.Analysis.Calculus.RescaledDerivative",
+    "TauCeti.Geometry.Lie.Exponential.Derivative.Log",
+    "TauCeti.Geometry.Lie.Interior"
+  ],
+  "TauCeti.Geometry.Lie.IntegralCurve": [
+    "Mathlib.Geometry.Manifold.IntegralCurve.UniformTime",
+    "TauCeti.Geometry.Manifold.IntegralCurve.Basic",
+    "TauCeti.Geometry.Lie.InvariantVectorField.Basic",
+    "TauCeti.Geometry.Manifold.IntegralCurve.Regularity"
+  ],
+  "TauCeti.Geometry.Lie.Interior": [
+    "Mathlib.Geometry.Manifold.Algebra.Monoid",
+    "Mathlib.Geometry.Manifold.Algebra.SMul",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+  ],
+  "TauCeti.Geometry.Lie.InvariantVectorField.Basic": [
+    "Mathlib.Geometry.Manifold.GroupLieAlgebra",
+    "TauCeti.Geometry.Lie.Basic",
+    "TauCeti.Geometry.Manifold.VectorField.Regularity",
+    "Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+  ],
+  "TauCeti.Geometry.Lie.RightInvariantVectorField": [
+    "TauCeti.Geometry.Lie.InvariantVectorField.Basic",
+    "Mathlib.Geometry.Manifold.VectorField.LieBracket",
+    "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection",
+    "TauCeti.Geometry.Manifold.VectorField.LieBracket",
+    "TauCeti.Geometry.Manifold.VectorField.Related"
+  ],
+  "TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation": [
+    "Mathlib.Geometry.Manifold.Algebra.LeftInvariantDerivation",
+    "TauCeti.Geometry.Manifold.DerivationBundle",
+    "TauCeti.Geometry.Lie.InvariantVectorField.Basic"
+  ],
+  "TauCeti.Geometry.Manifold.Algebra.Monoid": [
+    "TauCeti.Geometry.Manifold.Algebra.SMul"
+  ],
+  "TauCeti.Geometry.Manifold.Algebra.SMul": [
+    "Mathlib.Geometry.Manifold.Algebra.SMul",
+    "Compat.SmoothConstAction",
+    "Mathlib.GroupTheory.OrderOfElement",
+    "TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars"
+  ],
+  "TauCeti.Geometry.Manifold.ContMDiff.Defs": [
+    "Mathlib.Geometry.Manifold.MFDeriv.Basic"
+  ],
+  "TauCeti.Geometry.Manifold.ContMDiff.Prod": [
+    "TauCeti.Geometry.Manifold.ContMDiff.Defs"
+  ],
+  "TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars": [
+    "Mathlib.Geometry.Manifold.ContMDiff.Defs"
+  ],
+  "TauCeti.Geometry.Manifold.ContMDiff.Subtype": [
+    "Mathlib.Analysis.Calculus.AddTorsor.AffineMap",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "TauCeti.Analysis.Convex.Segment"
+  ],
+  "TauCeti.Geometry.Manifold.DerivationBundle": [
+    "Mathlib.Analysis.LocallyConvex.SeparatingDual",
+    "Mathlib.Geometry.Manifold.DerivationBundle",
+    "Mathlib.Geometry.Manifold.BumpFunction",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.FDeriv",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "TauCeti.Analysis.Calculus.Hadamard"
+  ],
+  "TauCeti.Geometry.Manifold.IntegralCurve.Basic": [
+    "Mathlib.Geometry.Manifold.IntegralCurve.Basic",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Analysis.ODE.ExistUnique",
+    "TauCeti.Geometry.Manifold.MFDeriv.Curve"
+  ],
+  "TauCeti.Geometry.Manifold.IntegralCurve.Regularity": [
+    "TauCeti.Geometry.Manifold.IntegralCurve.Basic",
+    "TauCeti.Analysis.ODE.Regularity",
+    "TauCeti.Geometry.Manifold.MFDeriv.Curve"
+  ],
+  "TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic": [
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "TauCeti.Analysis.Calculus.InverseFunctionTheorem",
+    "TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset",
+    "TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective",
+    "Mathlib.Geometry.Manifold.LocalDiffeomorph"
+  ],
+  "TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective": [
+    "Mathlib.Geometry.Manifold.LocalDiffeomorph"
+  ],
+  "TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset": [
+    "Mathlib.Geometry.Manifold.LocalDiffeomorph",
+    "TauCeti.Geometry.Manifold.ContMDiff.Subtype"
+  ],
+  "TauCeti.Geometry.Manifold.LocallyFlat.Basic": [
+    "Mathlib.Algebra.Group.Prod",
+    "Mathlib.Analysis.Normed.Module.Ball.Homeomorph",
+    "Mathlib.Geometry.Manifold.ChartedSpace",
+    "Mathlib.Topology.LocallyClosed",
+    "TauCeti.Topology.OpenPartialHomeomorph.Constructions",
+    "TauCeti.Topology.Homeomorph.SetCongr"
+  ],
+  "TauCeti.Geometry.Manifold.MFDeriv.Curve": [
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+    "Mathlib.Geometry.Manifold.VectorBundle.Basic",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv"
+  ],
+  "TauCeti.Geometry.Manifold.MFDeriv.NormedSpace": [
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+  ],
+  "TauCeti.Geometry.Manifold.VectorField.LieBracket": [
+    "Mathlib.Geometry.Manifold.VectorField.LieBracket",
+    "TauCeti.Geometry.Manifold.VectorField.Regularity"
+  ],
+  "TauCeti.Geometry.Manifold.VectorField.Regularity": [
+    "Compat.TangentMapRegularity",
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+    "Mathlib.Geometry.Manifold.VectorField.Pullback",
+    "TauCeti.Geometry.Manifold.ContMDiff.Defs",
+    "TauCeti.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+  ],
+  "TauCeti.Geometry.Manifold.VectorField.Related": [
+    "Compat.VectorChainRule",
+    "Mathlib.Geometry.Manifold.VectorField.LieBracket",
+    "TauCeti.Geometry.Manifold.MFDeriv.NormedSpace",
+    "TauCeti.Geometry.Manifold.VectorField.LieBracket",
+    "TauCeti.Geometry.Manifold.VectorField.Regularity"
+  ],
+  "TauCeti.MeasureTheory.Constructions.UnitInterval": [
+    "Mathlib.MeasureTheory.Constructions.UnitInterval",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.Probability.UniformOn",
+    "Mathlib.Algebra.Order.Floor.Semifield",
+    "Mathlib.MeasureTheory.Function.Floor"
+  ],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible": [
+    "Mathlib.Topology.Algebra.Module.Equiv",
+    "Mathlib.Topology.Algebra.Module.Equiv",
+    "Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap"
+  ],
+  "TauCeti.Topology.Compactness.Normed": [
+    "Mathlib.Analysis.Normed.Group.Bounded"
+  ],
+  "TauCeti.Topology.EMetricSpace.Lipschitz": [
+    "Mathlib.Topology.EMetricSpace.Lipschitz",
+    "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+  ],
+  "TauCeti.Topology.Homeomorph.SetCongr": [
+    "Mathlib.Topology.Homeomorph.Lemmas"
+  ],
+  "TauCeti.Topology.OpenPartialHomeomorph.Constructions": [
+    "Mathlib.Topology.OpenPartialHomeomorph.Constructions"
+  ],
+  "Compat.AdjointCasimir": [
+    "TauCeti.Algebra.Lie.UniversalEnveloping.Casimir"
+  ],
+  "Compat.CentralIdealComplement": [
+    "Compat.AdjointCasimir",
+    "TauCeti.Algebra.Lie.Quotient"
+  ],
+  "Compat.LieIdealQuotient": [
+    "Mathlib.Algebra.Lie.Quotient"
+  ],
+  "TauCeti.Algebra.Lie.Killing.DualBasis": [
+    "Mathlib.Algebra.Lie.Killing",
+    "Mathlib.LinearAlgebra.BilinearForm.Properties"
+  ],
+  "TauCeti.Algebra.Lie.Quotient": [
+    "Compat.LieIdealQuotient",
+    "Mathlib.LinearAlgebra.Projection"
+  ],
+  "TauCeti.Algebra.Lie.Reductive.Basic": [
+    "Mathlib.Algebra.Lie.CartanCriterion",
+    "TauCeti.Algebra.Lie.Solvable.Basic",
+    "TauCeti.Algebra.Lie.Weights.Central",
+    "Compat.CentralIdealComplement",
+    "Mathlib.Algebra.Lie.Normalizer",
+    "Mathlib.LinearAlgebra.BilinearForm.Orthogonal"
+  ],
+  "TauCeti.Algebra.Lie.Solvable.Basic": [
+    "Mathlib.Algebra.Lie.Semisimple.Basic",
+    "TauCeti.Algebra.Lie.Basic",
+    "TauCeti.Algebra.Lie.Quotient"
+  ],
+  "TauCeti.Algebra.Lie.UniversalEnveloping.Basic": [
+    "Mathlib.Algebra.Lie.UniversalEnveloping",
+    "Mathlib.RingTheory.FiniteType"
+  ],
+  "TauCeti.Algebra.Lie.UniversalEnveloping.Casimir": [
+    "TauCeti.Algebra.Lie.UniversalEnveloping.Basic",
+    "TauCeti.Algebra.Lie.Killing.DualBasis",
+    "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+    "TauCeti.Algebra.Lie.UniversalEnveloping.Module"
+  ],
+  "TauCeti.Algebra.Lie.UniversalEnveloping.Module": [
+    "Mathlib.RingTheory.SimpleModule.Basic",
+    "TauCeti.Algebra.Lie.Submodule.Atom",
+    "TauCeti.Algebra.Lie.UniversalEnveloping.Basic"
+  ],
+  "TauCeti.Algebra.Lie.Weights.Central": [
+    "Mathlib.Algebra.Lie.Semisimple.Basic",
+    "Mathlib.LinearAlgebra.Dual.Defs",
+    "Mathlib.LinearAlgebra.Eigenspace.Triangularizable"
+  ]
+}

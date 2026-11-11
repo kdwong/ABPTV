@@ -26,9 +26,15 @@ tags:
 - functor-of-points
 - theorem
 - linear-algebraic-groups
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Opening paragraph of Section 1, p. 701, and Definition 1.1, p. 702
 ---
 
 # R-Points of a Group Scheme Form a Group
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Opening paragraph of Section 1, p. 701, and [Definition 1.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 702. This is standard algebraic background for the real-points group of the algebraic group used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
 Let \(k\) be a field, \(G\) an affine group scheme over
 \(\operatorname{Spec} k\), and \(R\) a commutative \(k\)-algebra. Then

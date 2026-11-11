@@ -22,10 +22,12 @@ lean:
   - Langlands.Tori.IsSplitTorusAlgebra.isTorusAlgebra
 source:
   spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Section 1, p. 701; Definition 4.1, pp. 709-710
   - artifact: springer-linear-algebraic-groups
-    locator: "Section 13.2"
+    locator: Section 13.2
     format: section
-    note: "Split tori and the triviality of the Galois action."
+    note: Split tori and the triviality of the Galois action.
 verification:
   definition: accepted
   proof: not_applicable
@@ -42,6 +44,8 @@ tags:
 ---
 
 # Split Torus
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701; [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 709-710. This is standard algebraic background for the split algebraic torus used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
 A torus \(T\) over \(k\) is **split** if
 \(T \cong \mathbb{G}_{m,k}^{\,n}\) over \(k\) itself. Equivalently,

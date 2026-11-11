@@ -6,9 +6,9 @@ Prove Facts 0-2 with the exact rank bounds, including the exceptional case in st
 
 Mathematical entries:
 
-- [`unitary_shimura.theta_correspondence`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/theta_correspondence.md)
-- [`unitary_shimura.theta_auxiliary_theorems`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/theta_auxiliary_theorems.md)
-- [`unitary_shimura.theta_unitarity_equivalence`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/theta_unitarity_equivalence.md)
+- [`unitary_shimura.theta_correspondence`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_correspondence.md)
+- [`unitary_shimura.theta_auxiliary_theorems`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_auxiliary_theorems.md)
+- [`unitary_shimura.theta_unitarity_equivalence`](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_unitarity_equivalence.md)
 
 Prerequisite divisions: VII.
 

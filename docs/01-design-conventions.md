@@ -49,6 +49,12 @@ change policies.
   directory names — never ids.
 - Topic reorganizations are planned global migrations, not one-topic
   exceptions.
+- Within one topic, paper-section subfolders may organize its prose
+  sources. These are expository divisions, not additional mathematical
+  topics: the first-level topic directory, node ids, `primary_topic`,
+  `topics`, and corresponding Lean module names remain unchanged. Each
+  section has a `topics.md` reading guide; admitted and proposed statements
+  retain their separate `nodes/` and `staged/` locations.
 
 ## 3. Node id layer (identity — frozen)
 
@@ -116,7 +122,8 @@ change policies.
 - **Gates** before any commit touching either side:
   `tools.knowledge.check` — 0 errors;
   `tools.knowledge.lean_reverse_check` — 0 cross-mismatch;
-  `lake build` — green. All three run inside `scripts/publish_md.py`.
+  `lake build` — green. `scripts/publish_md.py` performs the two knowledge
+  checks; the Lean build must be run separately for the same checkpoint.
 
 ## 5. Mathematical conventions
 

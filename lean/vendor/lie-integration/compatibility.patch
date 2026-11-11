@@ -1,0 +1,344 @@
+--- a/LieGroups/Analysis/ParametricCommutingFlows.lean
++++ b/LieGroups/Analysis/ParametricCommutingFlows.lean
+@@ -21,6 +21,10 @@
+ open DifferentialGeometry.Analysis.ODE.Flow
+ 
+ namespace LieGroups.Analysis
++
++local instance : ENat.LEInfty (minSmoothness ℝ 2) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+   [NormedAddCommGroup E] [NormedSpace ℝ E]
+@@ -52,7 +56,7 @@
+   let eP : P × ℝ := (v, 0)
+   let eT : P × ℝ := (0, 1)
+   have hsymm : B eT eP = B eP eT :=
+-    (hAt (p, t) hpt).isSymmSndFDerivAt (by simp) eT eP
++    (hAt (p, t) hpt).isSymmSndFDerivAt (by exact ENat.LEInfty.out) eT eP
+   have htime : HasDerivAt (fun u : ℝ => (p, u)) eT t :=
+     (hasDerivAt_const t p).prodMk (hasDerivAt_id t)
+   have hDt : HasDerivAt (fun u => fderiv ℝ Φ (p, u)) (B eT) t :=
+--- a/LieGroups/ConnectedSubgroup.lean
++++ b/LieGroups/ConnectedSubgroup.lean
+@@ -30,7 +30,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/Exponential.lean
++++ b/LieGroups/Exponential.lean
+@@ -66,8 +66,7 @@
+ This is a derivative of a curve, not yet a statement about the full differential of `lieExp`. -/
+ theorem lieExp_smul_hasMFDerivAt_zero (v : GroupLieAlgebra I G) :
+     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun t : ℝ => lieExp (t • v)) 0
+-      ((1 : ℝ →L[ℝ] ℝ).smulRight
+-        (tangentSpaceCast I (1 : G) (lieExp ((0 : ℝ) • v)) v)) := by
++      ((1 : ℝ →L[ℝ] ℝ).smulRight v) := by
+   have h := oneParameterCurve_hasMFDerivAt_zero v
+   have heq : (fun t : ℝ => lieExp (t • v)) = oneParameterCurve v :=
+     funext (lieExp_smul v)
+--- a/LieGroups/GraphIntegration.lean
++++ b/LieGroups/GraphIntegration.lean
+@@ -21,7 +21,9 @@
+ namespace LieGroups
+ set_option backward.isDefEq.respectTransparency false
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {HE : Type*} [TopologicalSpace HE] {I : ModelWithCorners ℝ E HE}
+--- a/LieGroups/GraphIntegrationLocalDiffeomorph.lean
++++ b/LieGroups/GraphIntegrationLocalDiffeomorph.lean
+@@ -22,7 +22,9 @@
+ namespace LieGroups
+ set_option backward.isDefEq.respectTransparency false
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {HE : Type*} [TopologicalSpace HE] {I : ModelWithCorners ℝ E HE}
+--- a/LieGroups/HomomorphismLieAlgebra.lean
++++ b/LieGroups/HomomorphismLieAlgebra.lean
+@@ -26,7 +26,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/ImmersedLieSubgroup.lean
++++ b/LieGroups/ImmersedLieSubgroup.lean
+@@ -56,7 +56,9 @@
+ @[simp] theorem mem_subgroup (S : ImmersedLieSubgroup I G J K) (g : G) :
+     g ∈ S.subgroup ↔ ∃ k : K, S.toMonoidHom k = g := Iff.rfl
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ /-- The tangent Lie subalgebra, defined using the differentiated inclusion. -/
+ noncomputable def lieAlgebra [CompleteSpace E] [CompleteSpace F]
+--- a/LieGroups/InvariantDistribution.lean
++++ b/LieGroups/InvariantDistribution.lean
+@@ -26,7 +26,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/InvariantDistributionInvolutive.lean
++++ b/LieGroups/InvariantDistributionInvolutive.lean
+@@ -24,7 +24,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/InvariantFoliationCharts.lean
++++ b/LieGroups/InvariantFoliationCharts.lean
+@@ -23,7 +23,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/InvariantFrameCoordinates.lean
++++ b/LieGroups/InvariantFrameCoordinates.lean
+@@ -23,7 +23,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/InvariantFrameInvolutive.lean
++++ b/LieGroups/InvariantFrameInvolutive.lean
+@@ -22,7 +22,14 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance frameInvolutiveMinSmoothnessTwoLEInfty :
++    ENat.LEInfty (minSmoothness ℝ 2) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
++
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+@@ -106,7 +113,8 @@
+   have hb := mlieBracket_mem_invariantDistribution_of_eventually S hPV hPW
+     (hmem V hVS) (hmem W hWS)
+   have hn := VectorField.mpullback_mlieBracket
+-    (hV'.mdifferentiableAt (by simp)) (hW'.mdifferentiableAt (by simp)) hc (by simp)
++    (hV'.mdifferentiableAt (by simp)) (hW'.mdifferentiableAt (by simp)) hc
++    (by exact ENat.LEInfty.out)
+   have hval := hi.inverse_apply_eq.mp hn
+   have hEuclid : VectorField.mlieBracket 𝓘(ℝ, E) V W = VectorField.lieBracket ℝ V W := by
+     simpa only [VectorField.mlieBracketWithin_univ, VectorField.lieBracketWithin_univ] using
+--- a/LieGroups/InvariantLeafOperations.lean
++++ b/LieGroups/InvariantLeafOperations.lean
+@@ -26,7 +26,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E P Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+   [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+--- a/LieGroups/LieEquivalenceIntegration.lean
++++ b/LieGroups/LieEquivalenceIntegration.lean
+@@ -19,7 +19,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/LieHomomorphismGraph.lean
++++ b/LieGroups/LieHomomorphismGraph.lean
+@@ -24,7 +24,9 @@
+ 
+ set_option backward.isDefEq.respectTransparency false
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {HE : Type*} [TopologicalSpace HE] {I : ModelWithCorners ℝ E HE}
+--- a/LieGroups/LieHomomorphismIntegration.lean
++++ b/LieGroups/LieHomomorphismIntegration.lean
+@@ -19,7 +19,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/LieII.lean
++++ b/LieGroups/LieII.lean
+@@ -24,7 +24,9 @@
+ 
+ namespace LieGroups
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {HE : Type*} [TopologicalSpace HE] {I : ModelWithCorners ℝ E HE} [I.Boundaryless]
+@@ -40,7 +42,8 @@
+ theorem nonempty_lieHomomorphismIntegration [SimplyConnectedSpace G]
+     (φ : GroupLieAlgebra I G →ₗ⁅ℝ⁆ GroupLieAlgebra J K) :
+     Nonempty (LieHomomorphismIntegration φ) := by
+-  let : LocallyPathConnectedSpace HE := I.toHomeomorph.symm.locallyPathConnectedSpace
++  let : LocallyPathConnectedSpace HE :=
++    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
+   let : LocallyPathConnectedSpace G := ChartedSpace.locallyPathConnectedSpace HE G
+   obtain ⟨A⟩ := nonempty_lieHomomorphismGraphIntegration φ
+   let L := 𝓘(ℝ, lieSubalgebraModelSubmodule (lieHomomorphismGraph φ))
+--- a/LieGroups/LieSubalgebraIntegration.lean
++++ b/LieGroups/LieSubalgebraIntegration.lean
+@@ -26,7 +26,9 @@
+ 
+ universe uG
+ 
+-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by simp⟩
++local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+--- a/LieGroups/Manifold/ImmersionLocalInverse.lean
++++ b/LieGroups/Manifold/ImmersionLocalInverse.lean
+@@ -77,7 +77,7 @@
+   have hid : Function.Injective (mfderiv I I (g ∘ f) x) := by
+     rw [heq, mfderiv_id]
+     intro v w hvw
+-    exact (tangentSpaceCast I x (g (f x))).injective hvw
++    exact hvw
+   rw [hcomp] at hid
+   exact Function.Injective.of_comp hid
+ 
+--- a/LieGroups/Manifold/IntegralCurveSmooth.lean
++++ b/LieGroups/Manifold/IntegralCurveSmooth.lean
+@@ -42,10 +42,9 @@
+     refine ⟨hγ.continuous.continuousAt, ?_⟩
+     rw [contMDiffAt_iff_contDiffAt]
+     have hcoord := (contMDiffAt_iff_target.mp
+-      (((hV.of_le (by simp)).comp hn).contMDiffAt (x := t₀))).2.contDiffAt.snd
++      (((hV.of_le (m := n) (by exact ENat.LEInfty.out)).comp hn).contMDiffAt (x := t₀))).2.contDiffAt.snd
+     have hs : ContDiffAt ℝ n
+         (fun t => tangentCoordChange I (γ t) (γ t₀) (γ t) (V (γ t))) t₀ := by
+-      simp only [Function.comp_apply, FiberBundle.extChartAt, PartialEquiv.trans_apply] at hcoord
+       exact hcoord
+     rw [show ((n + 1 : ℕ) : ℕ∞ω) = (n : ℕ∞ω) + 1 by simp,
+       contDiffAt_succ_iff_hasFDerivAt]
+--- a/LieGroups/Manifold/RelatedVectorFields.lean
++++ b/LieGroups/Manifold/RelatedVectorFields.lean
+@@ -20,6 +20,11 @@
+ open scoped Topology Manifold ContDiff
+ 
+ namespace LieGroups.Manifold
++
++local instance relatedVectorFieldsMinSmoothnessLEInfty :
++    ENat.LEInfty (minSmoothness ℝ 2) := ⟨by
++  rw [minSmoothness_of_isRCLikeNormedField]
++  exact ENat.LEInfty.out⟩
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+@@ -70,8 +75,8 @@
+       (⟨Y', hY'⟩ : ContMDiffSection J F ∞ (TangentSpace J))).mdifferentiableAt (by simp)
+   rw [← mvfderiv_comp_apply x hqd (hfd x)]
+   rw [DifferentialGeometry.mvfderiv_apply_mlieBracket X Y (q ∘ f) x
+-    ((hX x).of_le (by simp)) ((hY x).of_le (by simp))
+-    ((hq.comp x (hf x)).of_le (by simp))]
++    ((hX x).of_le (by exact ENat.LEInfty.out)) ((hY x).of_le (by exact ENat.LEInfty.out))
++    ((hq.comp x (hf x)).of_le (by exact ENat.LEInfty.out))]
+   rw [hchainY, hchainX]
+   rw [show (fun y => mvfderiv J q (f y) (Y' (f y))) =
+       (fun y => mvfderiv J q y (Y' y)) ∘ f from rfl,
+@@ -80,8 +85,8 @@
+   rw [mvfderiv_comp_apply x hqY (hfd x), mvfderiv_comp_apply x hqX (hfd x),
+     hrelatedX x, hrelatedY x]
+   exact (DifferentialGeometry.mvfderiv_apply_mlieBracket X' Y' q (f x)
+-    ((hX' (f x)).of_le (by simp)) ((hY' (f x)).of_le (by simp))
+-    (hq.of_le (by simp))).symm
++    ((hX' (f x)).of_le (by exact ENat.LEInfty.out)) ((hY' (f x)).of_le (by exact ENat.LEInfty.out))
++    (hq.of_le (by exact ENat.LEInfty.out))).symm
+ 
+ set_option backward.isDefEq.respectTransparency false in
+ /-- The brackets of smooth vector fields related by a smooth map are again related. -/
+--- a/LieGroups/OneParameterSubgroup.lean
++++ b/LieGroups/OneParameterSubgroup.lean
+@@ -208,11 +208,10 @@
+ /-- The velocity at time zero is `v`, using `oneParameterCurve_zero` to identify its base point. -/
+ theorem oneParameterCurve_hasMFDerivAt_zero (v : GroupLieAlgebra I G) :
+     HasMFDerivAt 𝓘(ℝ, ℝ) I (oneParameterCurve v) 0
+-      ((1 : ℝ →L[ℝ] ℝ).smulRight
+-        (tangentSpaceCast I (1 : G) (oneParameterCurve v 0) v)) := by
++      ((1 : ℝ →L[ℝ] ℝ).smulRight v) := by
+   have h := oneParameterCurve_isMIntegralCurve v 0
+   have hv : mulInvariantVectorField v (oneParameterCurve v 0) =
+-      tangentSpaceCast I (1 : G) (oneParameterCurve v 0) v := by
++      v := by
+     rw [oneParameterCurve_zero]
+     exact mulInvariantVectorField_one v
+   rw [hv] at h

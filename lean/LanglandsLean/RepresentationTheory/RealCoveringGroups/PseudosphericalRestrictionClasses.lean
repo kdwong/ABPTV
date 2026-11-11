@@ -1,0 +1,339 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactGeneration
+
+/-! # Restriction of pseudospherical compact types -/
+
+noncomputable section
+
+open CategoryTheory LieAlgebra
+open scoped ContDiff Manifold
+
+namespace Langlands.RealCoveringGroups
+
+section Rotations
+
+variable {E H K V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [Group K] [TopologicalSpace K] [ChartedSpace H K]
+  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+  [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
+
+/-- Intertwining the endpoints of generating periodic pseudospherical rotations
+implies intertwining the two actions of the whole compact group.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+theorem intertwines_of_pseudospherical_rotation_endpoints
+    {J : Type*} (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (ρ : Representation ℂ K V) (σ : Representation ℂ K W)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hσ : IsSmoothFiniteRepresentation (I := I) hW σ)
+    (rot : J → ℝ → K)
+    (hs : ∀ j, ContMDiff 𝓘(ℝ, ℝ) I ∞ (rot j)) (h0 : ∀ j, rot j 0 = 1)
+    (hmul : ∀ j s t, rot j (s + t) = rot j s * rot j t)
+    (hperiod : ∀ j, rot j (4 * Real.pi) = 1)
+    (hρlevel : ∀ j z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (I := I) (rot j) (h0 j))).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
+    (hσlevel : ∀ j z, (imaginaryFiniteRepresentationDifferential hW σ hσ
+      (rootCompactGenerator (I := I) (rot j) (h0 j))).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
+    (hgen : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) = ⊤)
+    (F : V →ₗ[ℂ] W) (hends : ∀ j v, F (ρ (rot j Real.pi) v) = σ (rot j Real.pi) (F v)) :
+    ∀ g v, F (ρ g v) = σ g (F v) := by
+  have hinv (g : K) (h : ∀ v, F (ρ g v) = σ g (F v)) (v : V) :
+      F (ρ g⁻¹ v) = σ g⁻¹ (F v) := by
+    have he := h (ρ g⁻¹ v)
+    change F ((ρ g * ρ g⁻¹) v) = σ g (F (ρ g⁻¹ v)) at he
+    rw [← map_mul, mul_inv_cancel, map_one, Module.End.one_apply] at he
+    have he' := congrArg (σ g⁻¹) he
+    change σ g⁻¹ (F v) = (σ g⁻¹ * σ g) (F (ρ g⁻¹ v)) at he'
+    rw [← map_mul, inv_mul_cancel, map_one, Module.End.one_apply] at he'
+    exact he'.symm
+  have hrot (j : J) (t : ℝ) : ∀ v, F (ρ (rot j t) v) = σ (rot j t) (F v) := by
+    have hneg : rot j (-Real.pi) = (rot j Real.pi)⁻¹ := by
+      apply eq_inv_of_mul_eq_one_left
+      rw [← hmul, neg_add_cancel, h0]
+    have hneg' (v : V) : F (ρ (rot j (-Real.pi)) v) = σ (rot j (-Real.pi)) (F v) := by
+      rw [hneg]
+      exact hinv _ (hends j) v
+    let Z := rootCompactGenerator (I := I) (rot j) (h0 j)
+    let Dρ := finiteRepresentationDifferential hV ρ hρ Z
+    let Dσ := finiteRepresentationDifferential hW σ hσ Z
+    have hρD : Dρ = (1 / 4 : ℂ) • (ρ (rot j Real.pi) - ρ (rot j (-Real.pi))) :=
+      pseudospherical_rotation_differential hV ρ hρ _ (hs j) (h0 j) (hmul j) (hperiod j) (hρlevel j)
+    have hσD : Dσ = (1 / 4 : ℂ) • (σ (rot j Real.pi) - σ (rot j (-Real.pi))) :=
+      pseudospherical_rotation_differential hW σ hσ _ (hs j) (h0 j) (hmul j) (hperiod j) (hσlevel j)
+    have hD (v : V) : F (Dρ v) = Dσ (F v) := by
+      simp only [hρD, hσD, LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, hends, hneg']
+    have hspan : ⨆ z : ℂ, Dρ.eigenspace z = ⊤ :=
+      iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period hV ρ hρ (rot j)
+        (hs j) (h0 j) (hmul j) (4 * Real.pi) (by positivity) (hperiod j)
+    let L := F.comp (ρ (rot j t)) - (σ (rot j t)).comp F
+    have hker : (⨆ z : ℂ, Dρ.eigenspace z) ≤ LinearMap.ker L := by
+      refine iSup_le fun z v hv ↦ ?_
+      have hvρ : Dρ v = z • v := Module.End.mem_eigenspace_iff.mp hv
+      have hvσ : Dσ (F v) = z • F v := by rw [← hD, hvρ, map_smul]
+      change F (ρ (rot j t) v) - σ (rot j t) (F v) = 0
+      rw [oneParameter_apply_of_eigenvector hV ρ hρ _ (hs j) (h0 j) (hmul j) v z hvρ t,
+        oneParameter_apply_of_eigenvector hW σ hσ _ (hs j) (h0 j) (hmul j) (F v) z hvσ t,
+        map_smul, sub_self]
+    intro v
+    have hv : v ∈ LinearMap.ker L := hker (by rw [hspan]; exact Submodule.mem_top)
+    exact sub_eq_zero.mp (LinearMap.mem_ker.mp hv)
+  intro g
+  have hg : g ∈ Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) := by
+    rw [hgen]
+    exact Subgroup.mem_top g
+  refine Subgroup.closure_induction (p := fun x _ ↦ ∀ v, F (ρ x v) = σ x (F v)) ?_ ?_ ?_ ?_ hg
+  · rintro _ ⟨⟨j, t⟩, rfl⟩
+    exact hrot j t
+  · intro v
+    simp only [map_one, Module.End.one_apply]
+  · intro x y _ _ hx hy v
+    simp only [map_mul, Module.End.mul_apply, hx, hy]
+  · intro x _ hx
+    exact hinv x hx
+
+end Rotations
+
+section Normalized
+
+variable {EG HG G E : Type*}
+  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG] [FiniteDimensional ℝ EG]
+  [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG}
+  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
+  [BoundarylessManifold IG G] [T2Space G]
+  [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
+  {C : RealCoveringGroup.AlgebraicDoubleCover G E} {B M : Subgroup G}
+  {θ : MulAut G} {hθ : ContMDiff IG IG ∞ θ} {hθi : ContMDiff IG IG ∞ θ.symm}
+  {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
+  [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
+
+local notation "K̃[" c "," t "]" =>
+  RealCoveringGroup.AlgebraicDoubleCover.preimage c (cartanFixedSubgroup t)
+
+variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
+  [BoundarylessManifold IK K̃[C, θ]] [CompactSpace K̃[C, θ]] [PreconnectedSpace K̃[C, θ]]
+  {EA HA : Type*} [NormedAddCommGroup EA] [NormedSpace ℝ EA] [CompleteSpace EA]
+  [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
+  [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
+
+local instance : LieGroup IG (minSmoothness ℝ 3) G :=
+  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+
+local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
+  inferInstanceAs (FiniteDimensional ℝ EG)
+
+variable [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+  {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
+  {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
+  {rot : a.root → ℝ → K̃[C, θ]}
+  (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA)
+    C B (cartanFixedSubgroup θ) M θ hθ hθi a φ rot)
+  (hp : IsCoveringMap (C.proj : E → G))
+  (hi : ContMDiff IK IG ∞ (C.proj.comp (K̃[C, θ]).subtype))
+  (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
+  (hperiod : ∀ α, rot α (4 * Real.pi) = 1)
+
+include hp hi ha hperiod in
+/-- The restrictions of two smooth pseudospherical compact actions are
+isomorphic if and only if the compact actions are isomorphic.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+theorem nonempty_pseudospherical_compact_equiv_iff
+    {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+    [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
+    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (ρ : Representation ℂ K̃[C, θ] V) (σ : Representation ℂ K̃[C, θ] W)
+    (hρ : IsSmoothFiniteRepresentation (I := IK) hV ρ)
+    (hσ : IsSmoothFiniteRepresentation (I := IK) hW σ)
+    (hρlevel : HasRepresentationLevelAtMost hV ρ hρ (compactRootVectors hR) (1 / 2))
+    (hσlevel : HasRepresentationLevelAtMost hW σ hσ (compactRootVectors hR) (1 / 2)) :
+    Nonempty (Representation.Equiv ρ σ) ↔ Nonempty
+      (Representation.Equiv (ρ.comp (coveredCartanInclusion hR)) (σ.comp (coveredCartanInclusion hR))) := by
+  constructor
+  · rintro ⟨e⟩
+    exact ⟨Representation.Equiv.mk e.toLinearEquiv (fun g ↦
+      e.toIntertwiningMap.isIntertwining' (coveredCartanInclusion hR g))⟩
+  · rintro ⟨e⟩
+    have hgen : Subgroup.closure (Set.range fun p : a.root × ℝ ↦ rot p.1 p.2) = ⊤ := by
+      rw [closure_compactRootRotations_eq_connectedComponentOfOne hR hp hi ha]
+      apply SetLike.coe_injective
+      exact PreconnectedSpace.connectedComponent_eq_univ _
+    have hends (α : a.root) (v : V) : e (ρ (rot α Real.pi) v) = σ (rot α Real.pi) (e v) := by
+      have hm : coveredCartanInclusion hR (prescribedRootElements hR α) = rot α Real.pi := Subtype.ext rfl
+      have h := DFunLike.congr_fun (e.toIntertwiningMap.isIntertwining' (prescribedRootElements hR α)) v
+      change e (ρ (coveredCartanInclusion hR (prescribedRootElements hR α)) v) =
+        σ (coveredCartanInclusion hR (prescribedRootElements hR α)) (e v) at h
+      rwa [hm] at h
+    have he := intertwines_of_pseudospherical_rotation_endpoints hV hW ρ σ hρ hσ rot
+      (fun α ↦ (hR.2.2.2.2.2 α).2.1.1) (fun α ↦ (hR.2.2.2.2.2 α).2.1.2.1)
+      (fun α ↦ (hR.2.2.2.2.2 α).2.1.2.2.1) hperiod hρlevel.2 hσlevel.2 hgen
+      e.toLinearEquiv.toLinearMap hends
+    exact ⟨Representation.Equiv.mk e.toLinearEquiv (fun g ↦ LinearMap.ext (he g))⟩
+
+local instance {D : Type*} [Group D] (π : FDRep ℂ D) : Module ℝ π :=
+  Module.restrictScalars ℝ ℂ π
+
+local instance {D : Type*} [Group D] (π : FDRep ℂ D) : IsScalarTower ℝ ℂ π :=
+  IsScalarTower.restrictScalars ℝ ℂ π
+
+/-- The object property of being a smooth irreducible pseudospherical compact representation.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+def pseudosphericalCompactRepresentations : ObjectProperty (FDRep ℂ K̃[C, θ]) := fun τ ↦
+  ∃ hs : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ τ) τ.ρ,
+    Representation.IsIrreducible τ.ρ ∧
+      HasRepresentationLevelAtMost _ τ.ρ hs (compactRootVectors hR) (1 / 2)
+
+/-- The object property of being a pseudospherical representation of the covering Cartan.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+def pseudosphericalCartanRepresentations : ObjectProperty (FDRep ℂ (C.preimage M)) :=
+  fun τ ↦ IsPseudosphericalMType hR τ.ρ
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 800000 in
+private def pseudosphericalCompactClassEquiv :
+    Quotient (isIsomorphicSetoid (pseudosphericalCompactRepresentations hR).FullSubcategory) ≃
+      {τ : CompactType (I := IK) (K := K̃[C, θ]) // IsPseudosphericalCompactType hR τ} := by
+  let P := pseudosphericalCompactRepresentations hR
+  let f (τ : P.FullSubcategory) : {x : CompactType (I := IK) (K := K̃[C, θ]) //
+      IsPseudosphericalCompactType hR x} := by
+    let hs := τ.property.choose
+    let hirr := τ.property.choose_spec.1
+    exact ⟨compactTypeMk τ.obj hs hirr,
+      (hasCompactTypeLevelAtMost_mk (compactRootVectors hR) (1 / 2) τ.obj hs hirr).mpr
+        τ.property.choose_spec.2⟩
+  let q : Quotient (isIsomorphicSetoid P.FullSubcategory) →
+      {x : CompactType (I := IK) (K := K̃[C, θ]) // IsPseudosphericalCompactType hR x} :=
+    Quotient.lift f fun τ υ ⟨e⟩ ↦ Subtype.ext
+      ((compactTypeMk_eq_iff (I := IK) τ.obj υ.obj τ.property.choose τ.property.choose_spec.1
+        υ.property.choose υ.property.choose_spec.1).mpr ⟨P.ι.mapIso e⟩)
+  apply Equiv.ofBijective q
+  constructor
+  · intro x y
+    refine Quotient.inductionOn₂ x y ?_
+    intro τ υ heq
+    have he : (f τ).1 = (f υ).1 := congrArg Subtype.val heq
+    obtain ⟨e⟩ := (compactTypeMk_eq_iff (I := IK) τ.obj υ.obj τ.property.choose τ.property.choose_spec.1
+      υ.property.choose υ.property.choose_spec.1).mp he
+    exact Quotient.sound ⟨P.isoMk e⟩
+  · rintro ⟨x, hx⟩
+    obtain ⟨τ, rfl⟩ := Quotient.exists_rep x
+    have hlev : HasRepresentationLevelAtMost _ τ.obj.ρ τ.property.1 (compactRootVectors hR) (1 / 2) :=
+      (hasCompactTypeLevelAtMost_mk (compactRootVectors hR) (1 / 2)
+        τ.obj τ.property.1 τ.property.2).mp hx
+    let υ : P.FullSubcategory := ⟨τ.obj, τ.property.1, τ.property.2, hlev⟩
+    refine ⟨Quotient.mk _ υ, Subtype.ext ?_⟩
+    exact (compactTypeMk_eq_iff (I := IK) τ.obj τ.obj υ.property.choose υ.property.choose_spec.1
+      τ.property.1 τ.property.2).mpr ⟨Iso.refl _⟩
+
+private def representationEquivOfFDRepIso {D : Type*} [Group D] {π σ : FDRep ℂ D}
+    (e : π ≅ σ) : Representation.Equiv π.ρ σ.ρ := by
+  refine Representation.Equiv.mk (FDRep.isoToLinearEquiv e) ?_
+  intro g
+  ext v
+  rw [FDRep.Iso.conj_ρ e g]
+  simp
+
+set_option backward.isDefEq.respectTransparency false in
+private def fdRepIsoOfRepresentationEquiv {D : Type*} [Group D] {π σ : FDRep ℂ D}
+    (e : Representation.Equiv π.ρ σ.ρ) : π ≅ σ := by
+  let F := forget₂ (FDRep ℂ D) (Rep ℂ D)
+  have e' : Representation.Equiv (F.obj π).ρ (F.obj σ).ρ := by
+    simpa only [F, FDRep.forget₂_ρ] using e
+  exact F.preimageIso (Rep.mkIso e')
+
+include hp hi ha hperiod in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
+/-- Restriction is the bijection on pseudospherical isomorphism classes
+once every pseudospherical Cartan representation has a compact extension.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+def pseudosphericalRestrictionEquiv
+    (hex : ∀ π : FDRep ℂ (C.preimage M), IsPseudosphericalMType hR π.ρ →
+      ∃ (μ : Representation ℂ K̃[C, θ] π)
+        (hμ : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ π) μ),
+        μ.comp (coveredCartanInclusion hR) = π.ρ ∧ Representation.IsIrreducible μ ∧
+          HasRepresentationLevelAtMost _ μ hμ (compactRootVectors hR) (1 / 2)) :
+    {τ : CompactType (I := IK) (K := K̃[C, θ]) // IsPseudosphericalCompactType hR τ} ≃
+      Quotient (isIsomorphicSetoid (pseudosphericalCartanRepresentations hR).FullSubcategory) := by
+  let P := pseudosphericalCompactRepresentations hR
+  let Q := pseudosphericalCartanRepresentations hR
+  let R := Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)
+  let r (τ : P.FullSubcategory) : Q.FullSubcategory := ⟨R.obj τ.obj, by
+    obtain ⟨hs, hirr, hlev⟩ := τ.property
+    let := hirr
+    exact isPseudosphericalMType_comp_coveredCartanInclusion hR hp hi ha _ hperiod τ.obj.ρ hs hlev⟩
+  let q : Quotient (isIsomorphicSetoid P.FullSubcategory) → Quotient (isIsomorphicSetoid Q.FullSubcategory) :=
+    Quotient.lift (fun τ ↦ Quotient.mk _ (r τ)) fun τ υ ⟨e⟩ ↦
+      Quotient.sound ⟨Q.isoMk (R.mapIso (P.ι.mapIso e))⟩
+  refine (pseudosphericalCompactClassEquiv hR).symm.trans (Equiv.ofBijective q ?_)
+  constructor
+  · intro x y
+    refine Quotient.inductionOn₂ x y ?_
+    intro τ υ heq
+    have he : Quotient.mk (isIsomorphicSetoid Q.FullSubcategory) (r τ) = Quotient.mk _ (r υ) := heq
+    obtain ⟨e⟩ := Quotient.exact he
+    obtain ⟨hτ, _, hτlev⟩ := τ.property
+    obtain ⟨hυ, _, hυlev⟩ := υ.property
+    have h := (nonempty_pseudospherical_compact_equiv_iff hR hp hi ha hperiod _ _
+      τ.obj.ρ υ.obj.ρ hτ hυ hτlev hυlev).mpr
+      ⟨representationEquivOfFDRepIso (Q.ι.mapIso e)⟩
+    obtain ⟨i⟩ := h
+    exact Quotient.sound ⟨P.isoMk (fdRepIsoOfRepresentationEquiv i)⟩
+  · intro x
+    refine Quotient.inductionOn x ?_
+    intro π
+    obtain ⟨μ, hμ, hres, hirr, hlev⟩ := hex π.obj π.property
+    let τ : P.FullSubcategory := ⟨FDRep.of μ, hμ, hirr, hlev⟩
+    refine ⟨Quotient.mk _ τ, ?_⟩
+    change Quotient.mk (isIsomorphicSetoid Q.FullSubcategory) (r τ) = Quotient.mk _ π
+    have e : Representation.Equiv (r τ).obj.ρ π.obj.ρ := by
+      refine Representation.Equiv.mk (LinearEquiv.refl ℂ π.obj) ?_
+      intro g
+      change (LinearMap.id : π.obj →ₗ[ℂ] π.obj) ∘ₗ (μ.comp (coveredCartanInclusion hR)) g =
+        π.obj.ρ g ∘ₗ LinearMap.id
+      rw [hres, LinearMap.id_comp, LinearMap.comp_id]
+    exact Quotient.sound ⟨Q.isoMk (fdRepIsoOfRepresentationEquiv e)⟩
+
+include hp hi ha hperiod in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1400000 in
+/-- On a representative, the equivalence is the class of its restriction.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+theorem pseudosphericalRestrictionEquiv_apply_compactTypeMk
+    (hex : ∀ π : FDRep ℂ (C.preimage M), IsPseudosphericalMType hR π.ρ →
+      ∃ (μ : Representation ℂ K̃[C, θ] π)
+        (hμ : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ π) μ),
+        μ.comp (coveredCartanInclusion hR) = π.ρ ∧ Representation.IsIrreducible μ ∧
+          HasRepresentationLevelAtMost _ μ hμ (compactRootVectors hR) (1 / 2))
+    (τ : (pseudosphericalCompactRepresentations hR).FullSubcategory) :
+    let R := Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)
+    ∃ hres : pseudosphericalCartanRepresentations hR (R.obj τ.obj),
+      pseudosphericalRestrictionEquiv hR hp hi ha hperiod hex
+        ⟨compactTypeMk τ.obj τ.property.choose τ.property.choose_spec.1,
+          (hasCompactTypeLevelAtMost_mk (compactRootVectors hR) (1 / 2)
+            τ.obj τ.property.choose τ.property.choose_spec.1).mpr τ.property.choose_spec.2⟩ =
+        Quotient.mk _ ⟨R.obj τ.obj, hres⟩ := by
+  let R := Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)
+  have hres : pseudosphericalCartanRepresentations hR (R.obj τ.obj) := by
+    let := τ.property.choose_spec.1
+    exact isPseudosphericalMType_comp_coveredCartanInclusion hR hp hi ha _ hperiod
+      τ.obj.ρ τ.property.choose τ.property.choose_spec.2
+  refine ⟨hres, ?_⟩
+  change pseudosphericalRestrictionEquiv hR hp hi ha hperiod hex
+    (pseudosphericalCompactClassEquiv hR (Quotient.mk _ τ)) = Quotient.mk _ ⟨R.obj τ.obj, hres⟩
+  unfold pseudosphericalRestrictionEquiv
+  simp only [Equiv.trans_apply, Equiv.symm_apply_apply]
+  rfl
+
+end Normalized
+
+end Langlands.RealCoveringGroups

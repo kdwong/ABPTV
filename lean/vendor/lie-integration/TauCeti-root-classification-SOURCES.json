@@ -1,0 +1,781 @@
+{
+  "repository": "https://github.com/TauCetiProject/TauCeti",
+  "revision": "2b5dd6bd4220e96206255421178d4f5b51d963a0",
+  "verification": "Final statement drafted; dependency verification in progress on Lean 4.33.0",
+  "added": [
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classification.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/B/Datum.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/C/Datum.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/F4/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Classification.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Reindex.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/TripleEdge.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Isomorphism.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Weyl/CartanType.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/B/Model.lean",
+    "TauCeti/Algebra/Group/Submonoid/Closure.lean",
+    "TauCeti/Algebra/Group/Submonoid/Telescoping.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/C/Model.lean",
+    "TauCeti/LinearAlgebra/Matrix/Cartan/Classical.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Classification.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/NoBranch.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Dynkin.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Classification.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Components.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/UniqueBranch.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/TypeA.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean",
+    "TauCeti/LinearAlgebra/RootSystem/RankTwo.lean",
+    "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Height.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Weyl/Transport.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Weyl/Bases.lean",
+    "TauCeti/LinearAlgebra/Matrix/Dual.lean",
+    "TauCeti/Data/Finsupp/Weight.lean",
+    "TauCeti/Data/Fin/Basic.lean",
+    "TauCeti/LinearAlgebra/Matrix/Triangular.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Branchless.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/ForkedDoubleEdge.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/TwoDoubleEdges.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/E8Coordinates.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classical.lean",
+    "TauCeti/Combinatorics/SimpleGraph/BranchComponents.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/AffineD.lean",
+    "TauCeti/Combinatorics/SimpleGraph/PathGraph.lean",
+    "TauCeti/Combinatorics/SimpleGraph/Acyclic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Weyl/Orbit/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/EquivComp.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Weyl/Group.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Inversions/StrongExchange.lean",
+    "TauCeti/Data/Finsupp/Order.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Reindex.lean",
+    "TauCeti/LinearAlgebra/RootSystem/AdjoinPendant.lean",
+    "TauCeti/LinearAlgebra/Determinant/Basic.lean",
+    "TauCeti/LinearAlgebra/Matrix/PosDef/Basic.lean",
+    "TauCeti/LinearAlgebra/RootSystem/HomInvariance.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Inversions/Exchange.lean",
+    "TauCeti/LinearAlgebra/RootSystem/SimpleReflections.lean",
+    "TauCeti/Logic/Equiv/Fin/Basic.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Basic.lean",
+    "TauCeti/LinearAlgebra/Multilinear/Span.lean",
+    "TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Diagonalization.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Inversions/Basic.lean",
+    "TauCeti/LinearAlgebra/Determinant/Prod.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/SymplecticBasis.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Ideals.lean",
+    "TauCeti/LinearAlgebra/QuadraticForm/Diagonal/Basic.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Isometry.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Orthogonal.lean",
+    "TauCeti/LinearAlgebra/Matrix/Symmetric.lean",
+    "TauCeti/LinearAlgebra/RootSystem/Positive.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/LinearIndependent.lean",
+    "TauCeti/Algebra/Group/Subgroup/Map.lean",
+    "TauCeti/Algebra/Module/Equiv/AutCongr.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean",
+    "TauCeti/LinearAlgebra/Matrix/IsometryMatrices/Basic.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/BaseChange.lean",
+    "TauCeti/Algebra/BigOperators/Finset/OffDiagonal.lean",
+    "TauCeti/LinearAlgebra/Matrix/Alternating.lean",
+    "TauCeti/LinearAlgebra/Matrix/IdealEntries.lean",
+    "TauCeti/LinearAlgebra/BilinearForm/Prod.lean",
+    "TauCeti/LinearAlgebra/QuadraticForm/PosDef.lean",
+    "TauCeti/RingTheory/TensorProduct/IsBaseChange.lean",
+    "TauCeti/Algebra/Ring/Invertible.lean",
+    "TauCeti/LinearAlgebra/RootSystem/BaseChange/Pi.lean"
+  ],
+  "preserved": [],
+  "upstream": [
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classification.lean",
+      "blob": "a2f4e572f1d51bc7c074482213108572d9372118",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Classification.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Reindex.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/TripleEdge.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Isomorphism.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/CartanType.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/B/Datum.lean",
+      "blob": "0a19179c9714fd28f0429ae833d75b221585103c",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/B/Model.lean",
+        "TauCeti/Algebra/Group/Submonoid/Closure.lean",
+        "TauCeti/Algebra/Group/Submonoid/Telescoping.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/C/Datum.lean",
+      "blob": "aba3ce2178f9f6432e42f70e9090b2c1fcd2edd8",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/C/Model.lean",
+        "TauCeti/Algebra/Group/Submonoid/Telescoping.lean",
+        "TauCeti/LinearAlgebra/Matrix/Cartan/Classical.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/F4/Basic.lean",
+      "blob": "47a23527801f0e4cac0890fb70a15ae1dba342a2",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/Basic.lean",
+        "TauCeti/Algebra/Group/Submonoid/Closure.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Classification.lean",
+      "blob": "b824e848155a7b85414a133e64217e3c423cf1e7",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Classification.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/NoBranch.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Dynkin.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Reindex.lean",
+      "blob": "72877d18b49bca993c6b08a5f6785062f0cc3b77",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Classification.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Components.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/UniqueBranch.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/TypeA.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/TripleEdge.lean",
+      "blob": "685c1419ce2ad57fa4a073f496fc5626756c667f",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean",
+        "TauCeti/LinearAlgebra/RootSystem/RankTwo.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Isomorphism.lean",
+      "blob": "9bb447e4fdf81f2d0577aa5e07dbf07f6f606793",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Height.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Weyl/CartanType.lean",
+      "blob": "fdb41d4bb15da36cea4c4e5b4150db5b6551d147",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Isomorphism.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Transport.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Bases.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/Basic.lean",
+      "blob": "70b7a3861a66d466443fb7e9bd6dd83c8d783ad9",
+      "imports": [
+        "TauCeti/LinearAlgebra/Matrix/Dual.lean",
+        "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/B/Model.lean",
+      "blob": "bdef4f080b57f17c85285975f0999adf97d1e3d5",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/Algebra/Group/Submonoid/Closure.lean",
+      "blob": "b484af17dd566b699aef5d3e0dc8cd28baf70b3c",
+      "imports": [
+        "TauCeti/Data/Finsupp/Weight.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Algebra/Group/Submonoid/Telescoping.lean",
+      "blob": "ae43f8ff480d07ca1d12edf6f37f068d437bdfa3",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimplyConnectedRootDatum/C/Model.lean",
+      "blob": "f3e83df27b6f34a36da19d09c6edbef1eeab44f8",
+      "imports": [
+        "TauCeti/Data/Fin/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/Cartan/Classical.lean",
+      "blob": "2bffd348fe4d0f9d62049da2d7921f5924cd8243",
+      "imports": [
+        "TauCeti/LinearAlgebra/Matrix/Triangular.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Classification.lean",
+      "blob": "612c6ef97a45b24643334a8896220c39c174bf86",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/NoBranch.lean",
+      "blob": "73a0b089861e8ee2b7a65ee699518e3c7e879fbc",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Branchless.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/ForkedDoubleEdge.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/TwoDoubleEdges.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Dynkin.lean",
+      "blob": "671f377c9314a1571cc814721033731a5a968ea4",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/E8Coordinates.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Classification.lean",
+      "blob": "7fe71b6ac01c2f1e09708c53253967f596fbf152",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classical.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Dynkin.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Classification.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Components.lean",
+      "blob": "897dbed5653c5ac67f443d8b19b329e9efd25058",
+      "imports": [
+        "TauCeti/Combinatorics/SimpleGraph/BranchComponents.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/UniqueBranch.lean",
+      "blob": "877e00bf6275751211af019abbaf74f5a7e1740c",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/AffineD.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/TypeA.lean",
+      "blob": "ea68bfeed8e2cd391481b1e77f700af8c934b5ae",
+      "imports": [
+        "TauCeti/Combinatorics/SimpleGraph/PathGraph.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Classification.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean",
+      "blob": "4da1e81ebb788115fde86dc352043d666a3408cf",
+      "imports": [
+        "TauCeti/Combinatorics/SimpleGraph/Acyclic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/RankTwo.lean",
+      "blob": "03c514fb25459bf031f7a8b523a4640a6da9d626",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Classification.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Orbit/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean",
+      "blob": "13f877f0106234d4dc123dc33c22e20e93870fae",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Height.lean",
+      "blob": "0a3856456b9020c63f463f518d24f29f7ea36ebf",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Weyl/Transport.lean",
+      "blob": "98a47d00ccc7ee4778f62ce641f1419d2f373841",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/EquivComp.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Group.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Weyl/Bases.lean",
+      "blob": "8f62fe694698267b0793e3cd3d41f5bffbee5609",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Inversions/StrongExchange.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/Dual.lean",
+      "blob": "6e0e1cb0f1fbff0be857b38219b8a37eb9dbaf3e",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/Data/Finsupp/Weight.lean",
+      "blob": "a92973beba98b8586de67eaee21f51413f3c12d3",
+      "imports": [
+        "TauCeti/Data/Finsupp/Order.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Data/Fin/Basic.lean",
+      "blob": "9b98c2574a66487f70e0b1a28fb2093cb34ac06c",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/Triangular.lean",
+      "blob": "d7b5690ded411224fa0fca23a0e7f64c08c7bf84",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+      "blob": "8e59f8961c96d5e4dd0b2c712cb0690aee8d5230",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Branchless.lean",
+      "blob": "4a220c79aaaac7039cfb66165a5960b19db0fad1",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Reindex.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/TwoDoubleEdges.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/ForkedDoubleEdge.lean",
+      "blob": "237863393bf4884e7a281baab87e57842e8f55a9",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+        "TauCeti/LinearAlgebra/RootSystem/AdjoinPendant.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/TwoDoubleEdges.lean",
+      "blob": "41e7ef9a7ad96d9a66ca7bb0089e984a57bd27dc",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+      "blob": "6c0b0fd68f0635967812b860ec58cd56d688618a",
+      "imports": [
+        "TauCeti/LinearAlgebra/Determinant/Basic.lean",
+        "TauCeti/LinearAlgebra/Matrix/PosDef/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/E8Coordinates.lean",
+      "blob": "0540b7adb6bb128e465c63fd781262073502c19f",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Star/Basic.lean",
+      "blob": "ada257e0bbcffb9dcaf284e34385a3c15ed2b58e",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classical.lean",
+      "blob": "074caa51e65725b3dcd57fe912f1de7e888dca15",
+      "imports": [
+        "TauCeti/LinearAlgebra/Matrix/Triangular.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+        "TauCeti/LinearAlgebra/Matrix/PosDef/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Combinatorics/SimpleGraph/BranchComponents.lean",
+      "blob": "c8d05c319b069af0ba3fb98df76de2177e04e69f",
+      "imports": [
+        "TauCeti/Combinatorics/SimpleGraph/PathGraph.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/AffineD.lean",
+      "blob": "4f6f028a0aacddb034fe731824c2b3c7bdcce7dd",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Combinatorics/SimpleGraph/PathGraph.lean",
+      "blob": "2ebd7ff617bbb456375e6bebabbf748f03ff3797",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/Combinatorics/SimpleGraph/Acyclic.lean",
+      "blob": "8304892314b6d9a748bc585c4235ae32d69f5178",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Weyl/Orbit/Basic.lean",
+      "blob": "fb7c39e0086e586e5281d5ae731835d5cacbe8d5",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Group.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/EquivComp.lean",
+      "blob": "b3ddfd8ffef9ca0f845f8a76a36f4110f4e465aa",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Weyl/Group.lean",
+      "blob": "0f1203c860d3d87fe5ca87c0d79c773d6fda5d85",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/HomInvariance.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Inversions/StrongExchange.lean",
+      "blob": "436bcd84664bab392d2bb053ea86f1264ad29e8a",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Inversions/Exchange.lean",
+        "TauCeti/LinearAlgebra/RootSystem/SimpleReflections.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Data/Finsupp/Order.lean",
+      "blob": "ab10f08e2a9ffa30922d64a8985a2aa7672dc490",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Basic.lean",
+      "blob": "54a3fad9a3d695ae4e74d3debc350051647819bf",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classical.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Reindex.lean",
+      "blob": "4c5ab7e8bbc3a12b9ae7ac6749f0538a390cbb3e",
+      "imports": [
+        "TauCeti/Combinatorics/SimpleGraph/PathGraph.lean",
+        "TauCeti/Logic/Equiv/Fin/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/Diagram.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/DoubleEdge/Basic.lean",
+        "TauCeti/LinearAlgebra/RootSystem/FiniteType/TwoDoubleEdges.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/AdjoinPendant.lean",
+      "blob": "fbaccadf5aedcdb4bfbf9432ae54374035223cad",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Determinant/Basic.lean",
+      "blob": "a6832c4c73742c4da6df147fc2f5afd5d0ec647f",
+      "imports": [
+        "TauCeti/LinearAlgebra/BilinearForm/Basic.lean",
+        "TauCeti/LinearAlgebra/Multilinear/Span.lean",
+        "TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/PosDef/Basic.lean",
+      "blob": "36cfe4f156bcf3f7eaa4abcec8a82b905b38b92d",
+      "imports": [
+        "TauCeti/LinearAlgebra/BilinearForm/Diagonalization.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/HomInvariance.lean",
+      "blob": "0c556d4ef677fc5b4b0918eb5bfba0d29b9a2b44",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Inversions/Exchange.lean",
+      "blob": "f959b9453a796d26fd646b4ef053a3ef715ebfcd",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Inversions/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/SimpleReflections.lean",
+      "blob": "e8c7afc0058c2da9edbe8710dca567fa8eeeb92e",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Group.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Logic/Equiv/Fin/Basic.lean",
+      "blob": "c49b343cd0ef6079e0f2fcf35e078d216914db50",
+      "imports": [
+        "TauCeti/Data/Fin/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Basic.lean",
+      "blob": "e12de13424db897afa16a2b0b53e5ad6c8940b67",
+      "imports": [
+        "TauCeti/LinearAlgebra/Determinant/Prod.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Multilinear/Span.lean",
+      "blob": "67e0548d3430b7e7bc8068b1fefc69f19238adff",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean",
+      "blob": "860b77e10d1f200e16310bf32dff4fa5e45a16bc",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Diagonalization.lean",
+      "blob": "5cf3c4eefb8f36349930115b920d310f1e0cbbf7",
+      "imports": [
+        "TauCeti/LinearAlgebra/BilinearForm/SymplecticBasis.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/Ideals.lean",
+        "TauCeti/LinearAlgebra/QuadraticForm/Diagonal/Basic.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/Isometry.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/Orthogonal.lean",
+        "TauCeti/LinearAlgebra/Matrix/Symmetric.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Inversions/Basic.lean",
+      "blob": "1731599c9dfc3003803d3f33f86774f915ad7cf4",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Positive.lean",
+        "TauCeti/LinearAlgebra/RootSystem/Weyl/Group.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Determinant/Prod.lean",
+      "blob": "f5c50f6c4b8534cc4f9d71d2f84661ffdb6a1f5e",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/SymplecticBasis.lean",
+      "blob": "34af5cc58af1a7a886d8dcc8fde70bff286de9dc",
+      "imports": [
+        "TauCeti/LinearAlgebra/BilinearForm/LinearIndependent.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/Orthogonal.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Ideals.lean",
+      "blob": "89cf3e446a8ab39d117bb358622c6566bff1d0b2",
+      "imports": [
+        "TauCeti/LinearAlgebra/BilinearForm/Basic.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/QuadraticForm/Diagonal/Basic.lean",
+      "blob": "2facd1f2a5e4e4883aeb2f3600a9db89b25b3f98",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Isometry.lean",
+      "blob": "f4755f1f0325e02b7f4952289ef24852b6167d85",
+      "imports": [
+        "TauCeti/Algebra/Group/Subgroup/Map.lean",
+        "TauCeti/Algebra/Module/Equiv/AutCongr.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean",
+        "TauCeti/LinearAlgebra/Matrix/IsometryMatrices/Basic.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/BaseChange.lean",
+        "TauCeti/LinearAlgebra/BilinearForm/SymplecticBasis.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Orthogonal.lean",
+      "blob": "1422a4b1a27062f3b9775599f65176612ee0c8d4",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/Symmetric.lean",
+      "blob": "bc14621ef6a2f83d0a9af6064f4bc5e6bc5b44fb",
+      "imports": [
+        "TauCeti/Algebra/BigOperators/Finset/OffDiagonal.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/Positive.lean",
+      "blob": "f145b158feb8d1bb0448ab06b52e7f9bad1574db",
+      "imports": [
+        "TauCeti/LinearAlgebra/RootSystem/Height.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/LinearIndependent.lean",
+      "blob": "48b18f55324520e37c4f4f4869c87e363c3111e3",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/Algebra/Group/Subgroup/Map.lean",
+      "blob": "2d5dafdaa3cddcb60a1820cc2b510e1060099f16",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/Algebra/Module/Equiv/AutCongr.lean",
+      "blob": "bd4c8ad3c86ff862632a147e3d84053b06e51ed6",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean",
+      "blob": "dcc0a0ee17f44c0f9876608df01f6fe161e8f331",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/IsometryMatrices/Basic.lean",
+      "blob": "43d5d8ddb5cc3cc21684a40cb7ef8a03f397b315",
+      "imports": [
+        "TauCeti/LinearAlgebra/Matrix/Alternating.lean",
+        "TauCeti/LinearAlgebra/Matrix/IdealEntries.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/BaseChange.lean",
+      "blob": "28688285c9e7954f03bc62f5c045a1c988cd3293",
+      "imports": [
+        "TauCeti/LinearAlgebra/BilinearForm/Prod.lean",
+        "TauCeti/LinearAlgebra/QuadraticForm/PosDef.lean",
+        "TauCeti/RingTheory/TensorProduct/IsBaseChange.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/Algebra/BigOperators/Finset/OffDiagonal.lean",
+      "blob": "6d1bb32c3ed16f4d9dd195ebeae423c94484923b",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/Alternating.lean",
+      "blob": "d31bf5aaa6eed4f0a91ad933b514170a4cf958a1",
+      "imports": [
+        "TauCeti/Algebra/Ring/Invertible.lean"
+      ]
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/Matrix/IdealEntries.lean",
+      "blob": "13eeb037b796cc6a0328653c681e0dd19efc170e",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/BilinearForm/Prod.lean",
+      "blob": "b69d4a5ebdce3862267249866d0aac051ad80826",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/QuadraticForm/PosDef.lean",
+      "blob": "4c0e1271a8cae721212334876f78c383dd34b9df",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/RingTheory/TensorProduct/IsBaseChange.lean",
+      "blob": "e18bdb644aa6087d267bea409466f5e59aff33ae",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/Algebra/Ring/Invertible.lean",
+      "blob": "e319d7a7c8f3f32634db6e67a243a2a6212b9dca",
+      "imports": []
+    },
+    {
+      "path": "TauCeti/LinearAlgebra/RootSystem/BaseChange/Pi.lean",
+      "blob": "33fc3315107a5143f6d49bb8db1e9bdb3c4ddb63",
+      "imports": [
+        "TauCeti/LinearAlgebra/Matrix/Dual.lean"
+      ]
+    }
+  ],
+  "compatibility_edits": [
+    {
+      "file": "TauCeti/Data/Fin/Basic.lean",
+      "old_import": "Mathlib.Order.SuccPred.Fin",
+      "import": "Mathlib.Data.Fin.SuccPredOrder"
+    },
+    {
+      "file": "TauCeti/LinearAlgebra/Matrix/PosDef/Basic.lean",
+      "old_import": "Mathlib.Algebra.Order.Star.Rat",
+      "import": "Mathlib.Data.Rat.Star"
+    },
+    {
+      "file": "TauCeti/LinearAlgebra/RootSystem/Chain.lean",
+      "old_import": "Mathlib.LinearAlgebra.Matrix.Cartan.Basic",
+      "import": "Mathlib.LinearAlgebra.Matrix.Cartan"
+    },
+    {
+      "file": "TauCeti/LinearAlgebra/RootSystem/DynkinType.lean",
+      "old_import": "Mathlib.LinearAlgebra.Matrix.Cartan.Basic",
+      "import": "Compat.CartanMatrixE"
+    },
+    {
+      "file": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classical.lean",
+      "old_import": "Mathlib.Algebra.Order.Star.Rat",
+      "import": "Mathlib.Data.Rat.Star"
+    },
+    {
+      "file": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Classical.lean",
+      "old_import": "Mathlib.Order.SuccPred.Fin",
+      "import": "Mathlib.Data.Fin.SuccPredOrder"
+    },
+    {
+      "file": "TauCeti/LinearAlgebra/RootSystem/FiniteType/Dynkin.lean",
+      "old_import": "Mathlib.Algebra.Order.Star.Rat",
+      "import": "Mathlib.Data.Rat.Star"
+    }
+  ],
+  "mathlib_upstream_revision": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "mathlib_compatibility_sources": [
+    {
+      "local": "Compat/CartanMatrixE.lean",
+      "upstream": "Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+      "purpose": "The original generic E-family and its matrix properties on Mathlib 4.33."
+    },
+    {
+      "local": "Compat/RootPairingBaseMap.lean",
+      "upstream": [
+        "Mathlib/LinearAlgebra/RootSystem/Base.lean",
+        "Mathlib/LinearAlgebra/RootSystem/CartanMatrix.lean"
+      ],
+      "purpose": "The original base transport and Cartan matrix relabelling, using explicit 4.33 equivalence arguments."
+    }
+  ],
+  "compatibility_notes": [
+    "The original imports were adjusted to their existing Mathlib 4.33 counterparts.",
+    "Conditional simplification uses if_pos and if_neg on 4.33. The same two aliases were replaced in 235 proof references across 12 selected dependency files; comments and statements were retained.",
+    "Dependent conditional simplification uses dif_pos and dif_neg in 25 selected proof references; comments and statements were retained.",
+    "CartanMatrix.E exposes its original defining formula for kernel reduction across modules.",
+    "Base transport uses the actual root-index equivalence on finite supports and explicit 4.33 weight and coweight equivalences.",
+    "The regular-forest degree bound in SimpleGraph/Acyclic is proved from a longest path because the later edge-count lemma is absent on 4.33; its statement is unchanged.",
+    "Determinant/Basic uses the explicit alternating-map scalar evaluation lemma and if_neg.",
+    "BilinearForm/Orthogonal derives orthogonals of sums and singletons, and the symmetric dual-annihilator identification, directly from their original definitions; all public statements are unchanged.",
+    "SymplecticBasis identifies the orthogonal of the span of a pair with the two vanishing pairings by the universal property of the span.",
+    "BilinearForm/Ideals, BilinearForm/BaseChange and TensorProduct/IsBaseChange use the 4.33 tensor induction principle and include its zero cases explicitly.",
+    "Rational star-order instances come from the existing Mathlib.Data.Rat.Star module.",
+    "FiniteType/Basic calls the existing 4.33 positive symmetrization theorem under its original spelling exists_cartanMatrix_diagaonal_mul_posDef.",
+    "Matrix/Symmetric uses the transpose identity for the mixed bilinear term, and BilinearForm/Diagonalization evaluates singleton-span orthogonality directly.",
+    "Subgroup/Map proves the center image assertion from surjectivity and uses the original composites of monoid homomorphisms explicitly.",
+    "RootSystem/EquivComp writes the source and target root pairings explicitly in weightEquiv and coweightEquiv, as required by Mathlib 4.33.",
+    "HomInvariance derives preservation of the pairing from the defining transpose identity, supplying the missing Mathlib 4.33 lemma.",
+    "Weyl/Transport proves commutation with reflections directly from the transpose identity and the root-map identity.",
+    "Positive uses IsAddTorsionFree in place of HasUniqueDiv on the commutative additive groups. The pinned upstream definition and the 4.33 definition both require injectivity of nonzero natural scalar multiplication.",
+    "The E8 determinant proof identifies the generic E-family with the existing E8 matrix by the proved E_eight_eq identity.",
+    "BilinearForm/Prod retains all semiring-valued constructions and identities; the perfect-pairing instance uses commutative rings and additive groups, the definition domain of Mathlib 4.33 IsPerfPair. The final theorem uses real and complex vector spaces throughout.",
+    "Matrix/Dual retains its semiring-valued constructions; its perfect-pairing instance uses commutative rings, the definition domain of Mathlib 4.33 IsPerfPair.",
+    "The finite irreducible classification, base independence and equivalence invariance passed the focused Lean checks; axioms_classification.log records only propext, Classical.choice and Quot.sound. The required coordinate identifications and their exhaustive classification have also passed; axioms_coordinates.log records the same three standard axioms for all five checked assertions."
+  ]
+}

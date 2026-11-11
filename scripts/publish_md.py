@@ -20,6 +20,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
+if __package__:
+    from .blueprint_preview import prepare_preview
+else:
+    from blueprint_preview import prepare_preview
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_KNOWLEDGE_ROOT = REPO_ROOT / "docs" / "knowledge"
@@ -114,6 +119,8 @@ def build_site(paths: Paths, *, dry_run: bool) -> None:
         cwd=paths.mdblueprint_root,
         dry_run=dry_run,
     )
+    if not dry_run:
+        prepare_preview(paths.build_dir)
 
 
 def verify_artifacts(paths: Paths) -> None:

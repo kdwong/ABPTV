@@ -71,3 +71,22 @@ every algebraic group over a field is a closed subgroup of some
 [[node:linear_algebraic_groups.basic_examples|\(\operatorname{SL}_n = \ker(\det)\)]],
 together with subgroups of \(\operatorname{GL}_n\) cut out by symmetry
 conditions, gives rise to the classical group schemes.
+
+
+## Hopf structure on the existing affine-base construction
+
+Let $R$ be a commutative ring and let $n$ be a nonnegative integer.
+The existing ring $R[X_{ij}][\det(X)^{-1}]$ carries the Hopf structure
+displayed above. Applying the existing spectrum group-object
+construction equips the original scheme over $\operatorname{Spec}R$
+with its general linear group structure. The original coordinate ring,
+scheme, and structure morphism are retained. The construction agrees
+with the determinant-localization group scheme used in the reused
+embedding theorem; the two group objects are definitionally equal.
+
+These affine-base Hopf and group-object constructions are supplied in
+`GeneralLinearHopf.lean`. The general-base and smoothness assertions
+above are not certified merely by adding these constructions.
+
+The checked Hopf structure and its comparison on the original affine-base
+coordinate ring are recorded in [[node:affine_group_schemes.affine_general_linear_hopf|the affine-base Hopf comparison]].

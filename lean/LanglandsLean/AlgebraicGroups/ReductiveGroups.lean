@@ -1,4 +1,8 @@
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.Diagonalizable
+import LanglandsLean.AlgebraicGroups.ReductiveGroups.CentralIsogeny
+import LanglandsLean.AlgebraicGroups.ReductiveGroups.GeometricSubgroups
+import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorus
+import LanglandsLean.AlgebraicGroups.ReductiveGroups.UnipotentRadical
 
 /-!
 # Reductive groups
