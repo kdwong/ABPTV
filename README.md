@@ -4,11 +4,22 @@ This private mathematical project develops a formalization blueprint for
 Adams--Barbasch--Paul--Trapa--Vogan, *Unitary Shimura correspondences for
 split real groups* (JAMS 20, 2007).
 
+## Formalization progress
+
+The 11 November 2026 report records the following Lean statuses.
+
+| Paper section | Proved | Formalized definitions | Staged |
+| --- | ---: | ---: | ---: |
+| §4. Pseudospherical principal series | 52 | 6 | 0 |
+| §5. Pseudospherical representations of nonlinear groups | 60 | 1 | 8 |
+
+The Lean proof of Lemma 4.18 is published. Lemmas 4.19 and 4.20 have been verified locally for split linear groups in the category of algebraic $(\mathfrak g,K)$-modules, and their Lean sources await publication. The two principal unitarity theorems remain open in the formalization.
+
+- [Full progress report](https://github.com/kdwong/ABPTV/blob/codex/abptv-blueprint/progress.html). Select **Download raw file** and open `progress.html` in a browser for the dated updates and the complete list of results.
+- [Current blueprint](https://github.com/kdwong/ABPTV/blob/codex/abptv-blueprint/ABPTV.md) and [published Lean checkpoint, including Lemma 4.18](https://github.com/kdwong/ABPTV/commit/9c735938d58d41136ce6780557384e3b63fa6b38).
+
 For local reading, open [ABPTV.code-workspace](ABPTV.code-workspace) in
 Visual Studio Code and read [Start Here](START_HERE.md).
-The [blueprint and principal statements](ABPTV.md) give the complete outline.
-The mathematical entries are drafts; no completed Lean proof of the
-principal theorems is claimed.
 
 The project retains the history and definitions of
 [Langlandsproject/Langlands](https://github.com/Langlandsproject/Langlands).
