@@ -56,9 +56,9 @@ is an **almost direct product only**: in general
 
 **Counterexample to directness.** Let \(E/k\) be a separable quadratic
 extension and \(T = R_{E/k}\mathbb{G}_m\) (see
-[[node:tori.weil_restriction_of_tori]]). Then \(T_d = \mathbb{G}_m\)
+[Weil Restriction of Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/weil_restriction_of_tori.md)). Then \(T_d = \mathbb{G}_m\)
 (embedded diagonally), \(T_a\) is the norm-one torus
-[[node:tori.norm_one_torus]], and \(T_d \cap T_a = \mu_2\). On
+[Norm-One Torus of a Separable Extension](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/norm_one_torus.md), and \(T_d \cap T_a = \mu_2\). On
 character lattices, with \(\sigma\) the non-trivial element of
 \(\operatorname{Gal}(E/k)\) acting through the quadratic quotient:
 \(X^*(T) = \mathbb{Z}e_1 \oplus \mathbb{Z}e_2\) with

@@ -52,7 +52,7 @@ infrastructure used throughout the Langlands roadmap:
    [[node:affine_group_schemes.hopf_spec_functor|`hopfSpec`]].
 
 3. **Canonical examples.**
-   [[node:linear_algebraic_groups.basic_examples|Basic examples]] —
+   [Basic examples](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/basic_examples.md) —
    \(\mathbb{G}_a\), \(\mathbb{G}_m\), \(\mu_n\), \(\operatorname{GL}_n\),
    \(\operatorname{SL}_n\), tori, finite étale group schemes — provide
    the building blocks for everything that follows.
@@ -79,7 +79,7 @@ This topic supplies the foundational layer beneath
 parabolics, Borel subgroups),
 [[node:forms.forms_of_algebraic_groups|descent and forms]] (inner/outer forms,
 quasi-split groups), and
-[[node:buildings.bn_pairs_and_tits_systems|buildings and parahorics]] (the
+[buildings and parahorics](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Buildings/bn_pairs_and_tits_systems.md) (the
 local-field theory). Every later topic assumes the affine group-scheme
 infrastructure recorded here.
 

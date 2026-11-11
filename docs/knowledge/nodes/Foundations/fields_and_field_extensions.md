@@ -72,7 +72,7 @@ reductive groups, Bruhat decomposition) require a field hypothesis.
 - **Local field**: \(\mathbb{R}\), \(\mathbb{C}\), \(\mathbb{Q}_p\) or
   \(\mathbb{F}_q((t))\). Complete with respect to a discrete or
   archimedean valuation. See
-  [[node:foundations.local_fields|local fields]].
+  [local fields](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/Foundations/local_fields.md).
 - **Global field**: number field or function field of a curve over
   \(\mathbb{F}_q\).
 

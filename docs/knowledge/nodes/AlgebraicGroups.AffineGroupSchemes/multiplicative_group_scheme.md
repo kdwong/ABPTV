@@ -61,6 +61,6 @@ Its functor of points is identified by
 [[node:affine_group_schemes.multiplicative_group_scheme_points|the multiplicative points formula]].
 
 The group scheme \(\mathbb{G}_m\) is the rank-one case of the family of
-[[node:linear_algebraic_groups.basic_examples|split tori]] \(T = \mathbb{G}_m^n\);
+[split tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/basic_examples.md) \(T = \mathbb{G}_m^n\);
 its character lattice is \(X^*(\mathbb{G}_m) \cong \mathbb{Z}\), generated
 by the identity character \(T\).

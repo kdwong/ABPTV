@@ -80,8 +80,7 @@ show the statements to the owner before the proof pass.
       definition whose home node lives elsewhere moves elsewhere.
 
 - [ ] **Design lint**: `python3 scripts/lint_design.py` — new
-      findings in touched files are blockers (legacy findings are
-      tracked in TODO's lint batch).
+      findings in touched files are blockers (record pre-existing findings in the commit review).
 
 ## 4. Statements vs proofs
 - [ ] Statement-first work: `sorry` only as a proof placeholder, one
@@ -103,8 +102,8 @@ show the statements to the owner before the proof pass.
 Generation-order bias is intrinsic to how code gets produced; this
 list is the countermeasure because it runs post-generation.
 Independent review (owner, or a second model with
-`docs/superpowers/prompts/kb-formalization-plan-review.md`) remains
+`docs/design/review-prompt.md`) remains
 the strongest gate — mandatory for definition-layer commits,
 optional elsewhere. Where a rule is mechanically checkable, prefer a
 linter to a checklist line: pending tooling items are tracked in
-`docs/TODO.md` (Standing hygiene).
+`docs/04-design-ledger.md` (Standing hygiene).

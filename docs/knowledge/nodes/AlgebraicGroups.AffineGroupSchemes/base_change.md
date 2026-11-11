@@ -59,8 +59,8 @@ Many properties of algebraic groups are preserved by base change:
 | commutative | commutative | symmetry of multiplication preserved |
 
 The project's
-[[node:affine_group_schemes.base_change_preserves_algebraic_group|base
-change preservation lemma]] packages the algebraic-group preservation as
+[base
+change preservation lemma](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.AffineGroupSchemes/base_change_preserves_algebraic_group.md) packages the algebraic-group preservation as
 a Lean theorem, reusing Mathlib's `Scheme.GrpObjAsOverPullback`
 combined with the base-change-stability lemmas for `IsAffineHom` and
 `LocallyOfFiniteType`.

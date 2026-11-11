@@ -119,8 +119,8 @@ D_n \;(n \ge 4), \quad E_6, \quad E_7, \quad E_8, \quad F_4, \quad G_2.
 \]
 
 The classification is developed in
-[[node:root_data.classification_of_root_systems|Classification of
-Root Systems]].
+[Classification of
+Root Systems](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.RootData/classification_of_root_systems.md).
 
 ## Examples (Euclidean realizations)
 

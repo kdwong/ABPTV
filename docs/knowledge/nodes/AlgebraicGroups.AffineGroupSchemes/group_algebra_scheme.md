@@ -75,7 +75,7 @@ reference to the Hopf plumbing.
 Basic examples: \(D(\mathbb{Z}) = \mathbb{G}_m\)
 ([[node:affine_group_schemes.multiplicative_group_scheme]]),
 \(D(\mathbb{Z}/n) = \mu_n\)
-([[node:affine_group_schemes.roots_of_unity_group_scheme]]),
+([Roots of Unity Group Scheme μ_n](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.AffineGroupSchemes/roots_of_unity_group_scheme.md)),
 \(D(\mathbb{Z}^n) = \mathbb{G}_m^n\)
 ([[node:tori.split_torus|the split torus]]).
 

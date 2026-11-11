@@ -109,5 +109,5 @@ The possible chain lengths and the corresponding Cartan integers are:
 
 - [[node:root_data.root_pairing|Root Pairings]]
 - [[node:root_data.crystallographic_and_reduced|Crystallographic and Reduced Root Systems]]
-- [[node:root_data.cartan_matrices_and_dynkin_diagrams|Cartan Matrices and Dynkin Diagrams]]
-- [[node:root_data.classification_of_root_systems|Classification of Irreducible Root Systems]]
+- [Cartan Matrices and Dynkin Diagrams](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.RootData/cartan_matrices_and_dynkin_diagrams.md)
+- [Classification of Irreducible Root Systems](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.RootData/classification_of_root_systems.md)

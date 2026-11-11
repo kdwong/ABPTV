@@ -1,3 +1,5 @@
-import LanglandsLean.AlgebraicGeometry
-import LanglandsLean.AlgebraicGroups
-import LanglandsLean.RepresentationTheory
+import LanglandsLean.AlgebraicGeometry.FaithfulRepresentation
+import LanglandsLean.AlgebraicGroups.Forms.GaloisDescentStatements
+import LanglandsLean.AlgebraicGroups.Tori
+import LanglandsLean.AlgebraicGroups.RootData
+import LanglandsLean.RepresentationTheory.RealCoveringGroups

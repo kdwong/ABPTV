@@ -120,7 +120,7 @@ The following distinction governs verification:
 
 The full-build requirement before a commit does not require a full build after
 each local edit. A successful publication does not establish that Lean builds:
-`scripts/publish_md.py` checks knowledge and reverse references, but does not
+`scripts/refresh_blueprint.py` checks knowledge and reverse references, but does not
 run `lake build`.
 
 GitHub issues, comments, commits, and remote publication are separate actions.
@@ -129,21 +129,17 @@ helper lemma. Perform external actions only within the user's authorized
 scope. Local proof work does not require an issue, a commit, or a remote
 publication before the next assertion can be considered.
 
-## Priorities in Sections 4 and 5
+## Selecting the next assertion
 
-Read the current [Section 4 catalogue](knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/topics.md)
-and [Section 5 catalogue](knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/topics.md)
-before selecting work. These sources govern the current statuses; the table
-below specifies how to choose subsequent work, not an independent status record.
-
-| Principal assertion | Reuse and next obligation |
-|---|---|
-| Section 4 root rotations | Reuse Theorems I–IV and their proved comparisons. Investigate them again only for a concrete error or an unmet hypothesis in a subsequent application. The proof overview is not a further construction theorem. |
-| Proposition 5.2 | Start from the existing extension theorem on the original split Cartan. Discharge its remaining hypotheses from the original algebraic group assumptions: the prescribed Borel and Cartan comparisons, and the required simplicity of the real Lie algebra. Follow the precise remaining assertions in `pseudospherical_extension`. |
-| Distinguished constituent | Apply the established compact realization, multiplicity-one, and distinguished-subquotient results after constructing the original Iwasawa factors and component homomorphisms. The existing subquotient result allows an ambient module of arbitrary length; finite length remains necessary where a composition series is asserted. Keep finite generation and the Langlands characterization as separate obligations. |
-| Exceptional central characters | Apply the existing parity and character-counting results after proving the identifications of the original center, endpoint subgroup, and compact normalizer action. Do not repeat the abstract counting argument. |
+Read the current paper section and its supporting catalogue before selecting
+work. The numbered-result assessment in `docs/knowledge/paper/status.json`
+and the exact hypotheses of the supporting entries determine what remains.
+Reuse proved results; investigate them again only for a concrete error or an
+unmet hypothesis in a subsequent application. Keep all sections in the same
+project, and do not maintain a separate roadmap that can contradict the
+mathematical entries.
 
 At the end of a proof session, state which original hypothesis has been
 discharged, which original conclusion now follows, and the next exact
-mathematical assertion. If work yields only an auxiliary result, identify the
-application that requires it and the hypotheses still to be established.
+mathematical assertion. For an auxiliary result, identify the application
+that requires it and the hypotheses still to be established.

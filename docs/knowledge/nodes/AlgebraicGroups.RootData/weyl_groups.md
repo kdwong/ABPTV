@@ -186,7 +186,7 @@ includes all translations by cocharacters.
 
 For a detailed discussion of these gaps and the Coxeter presentation
 theorem, see
-[[node:root_data.weyl_group_coxeter_structure|Weyl Groups as Coxeter Groups]].
+[Weyl Groups as Coxeter Groups](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.RootData/weyl_group_coxeter_structure.md).
 
 ## References
 

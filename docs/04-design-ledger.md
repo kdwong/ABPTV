@@ -1,5 +1,11 @@
 # Design ledger (settled decisions — owner sign-off required to change)
 
+## ABPTV repository scope (2026-11-11)
+
+| Surface | Mathematical scope | Organization and verification |
+|---|---|---|
+| One ABPTV project | The numbered results of the ABPTV paper, their complete statements and proofs, and the prerequisites actually used in those proofs constitute the project. Partial and conditional results retain their exact hypotheses. | The owner requested an independent, uniform ABPTV repository with only necessary content. Retain all ABPTV entries, their transitive prerequisites, associated Lean declarations, verification records, and dependency provenance. Preserve unfinished local mathematical work. Remove unrelated inherited entries, obsolete plans, and duplicated generated pages; preserve historical material in Git. Keep stable mathematical identifiers and Lean module names. Use one default Lean build and one paper-ordered blueprint, with Lemmas 4.18–4.20 together in Section 4. |
+
 ## Status of numbered ABPTV results (2026-11-11)
 
 | Surface | Mathematical meaning | Presentation and evidence |

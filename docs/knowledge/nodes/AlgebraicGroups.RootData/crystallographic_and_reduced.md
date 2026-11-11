@@ -102,4 +102,4 @@ sense but do appear as relative root systems of non-split groups.
 - [[node:root_data.root_pairing|Root Pairings]]
 - [[node:root_data.root_systems|Root Systems]]
 - [[node:root_data.root_chains|Root Chains and the String Property]]
-- [[node:root_data.classification_of_root_systems|Classification of Irreducible Root Systems]]
+- [Classification of Irreducible Root Systems](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.RootData/classification_of_root_systems.md)

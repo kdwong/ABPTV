@@ -65,7 +65,7 @@ Fixed for every node of this topic and for downstream consumers.
 ## Core nodes
 
 - [[node:tori.torus_definition]] — the definition.
-- [[node:tori.multiplicative_type_characterization]] — tori among
+- [Tori among Groups of Multiplicative Type](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/multiplicative_type_characterization.md) — tori among
   groups of multiplicative type; the characteristic-\(p\) trichotomy.
 - [[node:tori.f_tori_galois_module_classification]] — the
   anti-equivalence with Galois lattices, the complete invariant.
@@ -76,13 +76,13 @@ Fixed for every node of this topic and for downstream consumers.
   subtori and quotients.
 - [[node:tori.split_anisotropic_decomposition]] — every torus is an
   almost direct product of the two extremes.
-- [[node:tori.weil_restriction_of_tori]], [[node:tori.norm_one_torus]],
-  [[node:tori.rank_one_classification]] — the basic examples.
-- [[node:tori.induced_torus]], [[node:tori.induced_resolution]] — the
+- [Weil Restriction of Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/weil_restriction_of_tori.md), [Norm-One Torus of a Separable Extension](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/norm_one_torus.md),
+  [Classification of Rank-One Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/rank_one_classification.md) — the basic examples.
+- [Induced Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/induced_torus.md), [Resolution of a Torus by Induced Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/induced_resolution.md) — the
   class that behaves like \(\mathbb{G}_m\), and the resolution of an
   arbitrary torus by it.
-- [[node:tori.unramified_torus]], [[node:tori.tamely_ramified_torus]],
-  [[node:tori.weakly_induced_torus]] — ramification classes over
+- [Unramified Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/unramified_torus.md), [Tamely Ramified Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/tamely_ramified_torus.md),
+  [Weakly Induced Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/weakly_induced_torus.md) — ramification classes over
   discretely valued fields.
 
 ## Planned extensions

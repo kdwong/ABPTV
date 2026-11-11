@@ -222,5 +222,5 @@ analog of Step 2 is that \(\mu \circ (S \otimes S) \circ \tau\) (with
 commutativity of \(A\) is exactly what lets us drop the swap
 \(\tau\) and conclude \(S(ab) = S(a) S(b)\) instead of
 \(S(b) S(a)\). See
-[[node:affine_group_schemes.antipode_anti_multiplicativity|the
-general anti-multiplicativity statement]].
+[the
+general anti-multiplicativity statement](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.AffineGroupSchemes/antipode_anti_multiplicativity.md).

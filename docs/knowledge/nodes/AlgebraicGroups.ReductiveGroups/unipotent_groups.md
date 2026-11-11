@@ -117,7 +117,7 @@ For any connected affine algebraic group \(H\) over \(\bar k\):
 ## Mathlib
 
 Not yet formalised. Examples like \(\mathbb{G}_a\) exist via the
-project's [[node:linear_algebraic_groups.basic_examples|basic examples]] node.
+project's [basic examples](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/basic_examples.md) node.
 
 ## Prerequisite Topics
 

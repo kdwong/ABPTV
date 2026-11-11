@@ -1,5 +1,5 @@
 site:
-  title: Langlands and Unitary Shimura Correspondences
+  title: ABPTV — Unitary Shimura Correspondences
   short_title: ABPTV Blueprint
 math:
   macros:
@@ -182,15 +182,7 @@ topics:
   title: Reductive Groups
 - id: AlgebraicGroups.RootData
   title: Root Data and Duality
-- id: AlgebraicGroups.ClassicalAndExceptionalGroups
-  title: Classical and Exceptional Groups
 - id: AlgebraicGroups.ConjugacyClasses
   title: Conjugacy Classes
 - id: AlgebraicGroups.Forms
   title: Forms and Galois Descent
-- id: AlgebraicGroups.Covers
-  title: Brylinski-Deligne and Metaplectic Covers
-- id: AlgebraicGroups.Buildings
-  title: Buildings and Parahorics
-- id: AlgebraicGroups.Kottwitz
-  title: Kottwitz Theory

@@ -18,9 +18,9 @@ import tempfile
 from typing import Iterator
 
 if __package__:
-    from .publish_md import Paths, verify_artifacts
+    from .blueprint_validation import verify_artifacts
 else:
-    from publish_md import Paths, verify_artifacts
+    from blueprint_validation import verify_artifacts
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -183,7 +183,7 @@ runpy.run_module(module, run_name='__main__')
 
 
 def verify_site(site: Path, paths: RefreshPaths) -> None:
-    verify_artifacts(Paths(paths.knowledge, paths.mdblueprint, site.parent, "unused", site))
+    verify_artifacts(site)
     graph = json.loads((site / "graph.json").read_text(encoding="utf-8"))
     ids = {node["id"] for node in graph["nodes"]}
     if len(ids) != len(graph["nodes"]):

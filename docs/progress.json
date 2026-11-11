@@ -4,6 +4,11 @@
   "events": [
     {
       "date": "2026-11-11",
+      "title": "One ABPTV repository, organized by the paper",
+      "description": "The repository now retains the ABPTV results, their required foundations, and verification records. Unrelated inherited material, obsolete plans, and duplicated generated pages have been removed. The default Lean build includes every published proof. The numbered-result statuses and the single Section 4 page are preserved."
+    },
+    {
+      "date": "2026-11-11",
       "title": "Explicit Lean coverage for all 61 numbered paper entries",
       "description": "The paper index, section pages, and offline report now distinguish complete proofs, formalized definitions, partial coverage, absent formalization, and conjectures. Each entry states its precise scope. Lemmas 4.18–4.20 remain together in Section 4. The relationship to Jia-Jun Ma’s shared foundations is documented."
     },

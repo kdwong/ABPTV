@@ -8,3 +8,8 @@ __pycache__/
 references/
 .worktrees/
 .goalview.md
+.env
+.env.*
+.pytest_cache/
+/tmp/
+/docs/blueprint/

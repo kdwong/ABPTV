@@ -106,11 +106,11 @@ at all places: \(H^1(K, G) \to \prod_v H^1(K_v, G)\) is injective.
 Recent work introduces refined notions of forms for representation
 theory:
 
-- **Pure inner forms** ([[node:forms.pure_inner_twists|Vogan]]) — refined to track
+- **Pure inner forms** ([Vogan](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Forms/pure_inner_twists.md)) — refined to track
   more representation-theoretic data;
-- **Rigid inner forms** ([[node:forms.rigid_inner_twists|Kaletha]]) — uses Galois
+- **Rigid inner forms** ([Kaletha](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Forms/rigid_inner_twists.md)) — uses Galois
   gerbes;
-- **Refined inner forms** ([[node:forms.kaletha_refined_inner_forms|Kaletha]]) — strictly
+- **Refined inner forms** ([Kaletha](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Forms/kaletha_refined_inner_forms.md)) — strictly
   finer than rigid.
 
 These refinements are needed for the proper formulation of the local

@@ -56,7 +56,7 @@ hypothesis for the theory:
   \(\operatorname{Spf} R[[T]]\) (not locally of finite type) and
   pro-objects assembled from infinitely many factors.
 - It includes all classical examples
-  ([[node:linear_algebraic_groups.basic_examples|basic examples]]):
+  ([basic examples](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/basic_examples.md)):
   \(\mathbb{G}_a\), \(\mathbb{G}_m\), \(\mu_n\),
   \(\operatorname{GL}_n\), \(\operatorname{SL}_n\), tori, finite étale
   group schemes.
@@ -96,8 +96,8 @@ formalisation roadmap:
    [[node:affine_group_schemes.faithful_linear_representation_definition|regular
    representation]] of \(G\) on \(A\) restricts to a faithful
    finite-dimensional sub-representation
-   ([[node:linear_algebraic_groups.affine_finite_type_faithful_representation|finite-type
-   faithful representation]]).
+   ([finite-type
+   faithful representation](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/affine_finite_type_faithful_representation.md)).
 4. **Smoothness vs étaleness.** In characteristic zero every algebraic
    group is smooth; in positive characteristic this fails (e.g.
    \(\mu_p\), \(\alpha_p\) are non-smooth).

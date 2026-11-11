@@ -81,7 +81,7 @@ The dictionary with group schemes:
 2. **Polynomial Hopf algebra \(R[T]\)** with primitive structure:
    \(\Delta(T) = T \otimes 1 + 1 \otimes T\), \(\varepsilon(T) = 0\),
    \(S(T) = -T\). Corresponds to
-   [[node:affine_group_schemes.additive_group_scheme|\(\mathbb{G}_a\)]].
+   [\(\mathbb{G}_a\)](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.AffineGroupSchemes/additive_group_scheme.md).
 
 3. **Laurent polynomial Hopf algebra \(R[T, T^{-1}]\)** with group-like
    structure: \(\Delta(T) = T \otimes T\), \(\varepsilon(T) = 1\),

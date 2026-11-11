@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib
+import os
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,8 @@ from scripts.mdblueprint_support import install_lean_index_compatibility
 
 @pytest.fixture
 def indexer(monkeypatch):
-    checkout = Path(__file__).resolve().parents[2] / "tmp" / "mdblueprint"
+    checkout = Path(os.environ.get("MDBLUEPRINT_ROOT",
+                                   Path(__file__).resolve().parents[2] / "tmp" / "mdblueprint"))
     if not (checkout / "tools" / "knowledge" / "lean_index.py").is_file():
         pytest.skip("The installed mdblueprint extractor is required")
     monkeypatch.syspath_prepend(str(checkout))

@@ -6,16 +6,14 @@ to this file are project-level decisions.
 
 ## 1. The two-layer principle: identity vs classification
 
-The knowledge base is built to grow to Stacks-Project scale. The
-central structural lesson from that scale is that **identity and
-classification must be separated**:
+The ABPTV blueprint distinguishes permanent mathematical identities
+from their organization by paper section and prerequisite topic:
 
 - **Identity** (node ids) is what everything hangs on — cross
   references, `uses:` edges, Lean `Blueprint:` markers, site URLs,
   and eventually citations from papers. Identity must be permanent.
 - **Classification** (topics) is navigation. It is *guaranteed* to be
-  reorganized repeatedly as the library expands across the outline's
-  fourteen themes (`docs/00-project-outline.md`). Classification must
+  reorganized as the ABPTV proofs develop (`ABPTV.md`). Classification must
   stay cheap to change.
 
 Embedding classification in identity converts every future
@@ -29,7 +27,7 @@ change policies.
   `AlgebraicGroups.Tori`, `AlgebraicGroups.ReductiveGroups`. Top-level
   segments are areas aligned with the outline themes.
 - Every topic is registered in `docs/knowledge/mdblueprint.yml` under
-  `topics:` (id + human title). `scripts/publish_md.py` keeps the
+  `topics:` (id + human title). `scripts/blueprint_validation.py` keeps the
   expected root-area list.
 - **Grammatical number**: a topic names a *class* of objects and is
   plural (`Tori`, `ReductiveGroups`, `Buildings`); a definition node or
@@ -82,7 +80,7 @@ change policies.
 
 - **Lean module tree mirrors the topic tree**: topic
   `AlgebraicGroups.Tori` ↔ modules `LanglandsLean.AlgebraicGroups.Tori.*`
-  with an umbrella module per topic and per area. Lean *namespaces*
+  with the default root importing the required topics. Lean *namespaces*
   stay short (`Langlands.Tori`) — namespaces are not paths, following
   Mathlib practice. (Legacy exception: `LanglandsLean/AlgebraicGeometry/`
   serves `AlgebraicGroups.AffineGroupSchemes` and predates the rule.)
@@ -122,7 +120,7 @@ change policies.
 - **Gates** before any commit touching either side:
   `tools.knowledge.check` — 0 errors;
   `tools.knowledge.lean_reverse_check` — 0 cross-mismatch;
-  `lake build` — green. `scripts/publish_md.py` performs the two knowledge
+  `lake build` — green. `scripts/refresh_blueprint.py` performs the two knowledge
   checks; the Lean build must be run separately for the same checkpoint.
 
 ## 5. Mathematical conventions
@@ -132,7 +130,7 @@ primary, forbidden terminology, etc.) live in the **topic entry
 node** of each topic — e.g. `tori.algebraic_tori` fixes `k_s` over
 `\bar k`, the cocharacter lattice as the working lattice, and bans
 "quasi-split torus". Design decisions that cut across topics (the
-κ-primitive order, Tier A/B layering) are recorded in `docs/TODO.md`
+κ-primitive order, Tier A/B layering) are recorded in `docs/04-design-ledger.md`
 goal preambles at decision time.
 
 ## 6. Faithfulness of formalization
@@ -140,9 +138,9 @@ goal preambles at decision time.
 - **A Lean definition must mirror the KB statement's mathematical
   form.** Equivalent or computed descriptions are theorems, never the
   definition. Example of the rule applied: `X^*(Spec A)` is *defined*
-  as Hopf-algebra homomorphisms `R[ℤ] →ₐc[R] A` with convolution
-  (the literal translation of `Hom_grp(G, 𝔾ₘ)`); the group-like
-  description is the theorem `diagGroupLikeEquiv`. Simplifying
+  as homomorphisms of algebraic groups `G → 𝔾ₘ`, using the existing
+  categorical morphisms. Hopf-algebra and group-like descriptions require
+  proved comparison theorems. Simplifying
   substitutions in definitions are review-blockers, even when
   provably equivalent.
 - **Every type conversion must be justified.** Wrappers

@@ -82,7 +82,7 @@ inner twisting.
 ### Reductive groups
 
 The largest interesting class: see
-[[node:forms.rational_forms_of_reductive_groups|reductive forms]].
+[reductive forms](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Forms/rational_forms_of_reductive_groups.md).
 
 ## Properties
 

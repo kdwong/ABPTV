@@ -77,7 +77,7 @@ For a connected reductive group \(G\) with root datum \(\Psi\):
 \pi_1(G) \;=\; \pi_1(\Psi) \;=\; X_*(T) / \mathbb{Z}\Phi^\vee.
 \]
 The combinatorial \(\pi_1\) agrees with the algebraic fundamental
-group ([[node:kottwitz.algebraic_fundamental_group|see node]]),
+group ([see node](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Kottwitz/algebraic_fundamental_group.md)),
 which for complex groups also agrees with the topological
 fundamental group of \(G(\mathbb{C})\).
 

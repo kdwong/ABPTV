@@ -68,7 +68,7 @@ The group scheme \(\operatorname{GL}_n\) is the target of the
 [[node:linear_algebraic_groups.embedding_theorem|embedding theorem]]:
 every algebraic group over a field is a closed subgroup of some
 \(\operatorname{GL}_n\). The closed subgroup
-[[node:linear_algebraic_groups.basic_examples|\(\operatorname{SL}_n = \ker(\det)\)]],
+[\(\operatorname{SL}_n = \ker(\det)\)](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/basic_examples.md),
 together with subgroups of \(\operatorname{GL}_n\) cut out by symmetry
 conditions, gives rise to the classical group schemes.
 
