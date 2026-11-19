@@ -24,8 +24,9 @@ are principal milestones within that goal.
 
 The checklist and offline report record the local formalization as of
 19 November 2026. The Lean sources on GitHub correspond to the earlier
-publication. Proposition 8.1 has been verified under the stated induction
-hypotheses and with the prescribed split realizations supplied as data.
+publication. Lemma 10.9 has been verified in full. Proposition 8.1 has
+been verified under the stated induction hypotheses and with the
+prescribed split realizations supplied as data.
 Whole-project verification of the current sources and the proofs of
 Theorems 1.4 and 1.5 remain outstanding.
 

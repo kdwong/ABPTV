@@ -70,6 +70,11 @@
   "events": [
     {
       "date": "2026-11-19",
+      "title": "Section 12 compact types and spherical detection",
+      "description": "Lemmas 12.2 and 12.5 are complete. The compact calculations in Lemmas 12.1, 12.4, 12.7, and 12.9 are verified, with the sufficiency of nonnegativity for spherical unitarizability still open in Lean. The verified even- and odd-spin components of Lemmas 12.8 and 12.10 are recorded. Definition 13.11 extends the spherical condition stated in Section 12."
+    },
+    {
+      "date": "2026-11-19",
       "title": "Reduction to real infinitesimal character",
       "description": "Proposition 8.1 is verified for the original normalized constituent families, with Knapp’s induction assertions and the based split realizations supplied as hypotheses. The reduction applies to all complex parameters and all linear pseudospherical inducing characters."
     },
@@ -80,8 +85,8 @@
     },
     {
       "date": "2026-11-17",
-      "title": "Lemma 10.9 for classical split groups",
-      "description": "The original classical split linear group has precisely the irreducible petite Weyl constituent classes for every pseudospherical character in the prescribed comparison. Each individual petite compact multiplicity is irreducible and petite. The general paper statement remains partial."
+      "title": "Lemma 10.9 verified in full",
+      "description": "Both assertions hold for every pseudospherical character of the original classical split linear group. The focused checks covered 88 declarations and the concluding proofs use only standard axioms."
     },
     {
       "date": "2026-11-11",
@@ -498,6 +503,13 @@
       "status": "passed",
       "description": "Both exact saved source files passed Lean on 19 November. The dominant-parameter theorem applies (8.2)(b), (8.3)(b), parameter transport, and both Cartan squares. The final theorem applies Weyl invariance for all complex parameters and all linear pseudospherical inducing characters. Both transitive axiom reports contain only propext, Classical.choice, and Quot.sound.",
       "scope": "The two principal source files were checked against the saved verified imports. Knapp's induction assertions, preservation of unitarizability by normalized induction, and the real-parameter hypothesis are explicit. Based split realizations of the connected subdiagrams and associated groups are supplied as data."
+    },
+    {
+      "id": "lemma109-original-classical",
+      "label": "Lemma 10.9 for the original classical split linear group",
+      "status": "passed",
+      "description": "The focused checks covered 88 declarations in 30 source files, including the compact identity theorem and both concluding declarations. The latter use only propext, Classical.choice, and Quot.sound.",
+      "scope": "The full statement of Lemma 10.9, which treats classical linear groups."
     }
   ],
   "source_checkpoint": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
@@ -507,21 +519,21 @@
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-19T09:43+08:00",
-    "source_digest": "e3a666b642baec64eb779e80ea5e6331906bc1a72c27ff72670a232a284ef103",
+    "recorded_at": "2026-11-19T10:01+08:00",
+    "source_digest": "8bf7cd109721fdc53ce3aeb28fef6a94e24b637ecb5574c238fb1d161d996a12",
     "scope": "Local formalization reported in a dated snapshot. The accompanying GitHub proof sources are from the earlier publication.",
     "paper_counts": {
       "formalized": 11,
       "conjecture": 2,
-      "partial": 12,
-      "proved": 23,
-      "not-formalized": 13
+      "partial": 15,
+      "proved": 24,
+      "not-formalized": 9
     },
     "paper_total": 61,
     "counts": {
-      "proved": 406,
+      "proved": 407,
       "formalized": 30,
-      "staged": 68
+      "staged": 67
     },
     "excluded_expository_topics": 1,
     "section_counts": {
@@ -575,8 +587,8 @@
         "proved": 4
       },
       "12": {
-        "proved": 159,
-        "staged": 10
+        "proved": 160,
+        "staged": 9
       },
       "13": {
         "staged": 9,
@@ -589,5 +601,5 @@
     }
   },
   "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
-  "verification_note": "The statuses record the local formalization. Proposition 8.1 passed focused Lean checks under the stated induction hypotheses and supplied split realizations. The blueprint snapshot passed structural checks with zero conflicting Lean references. Whole-project Lean verification of the current sources remains outstanding."
+  "verification_note": "The statuses record the local formalization. Both assertions of Lemma 10.9 passed focused Lean checks. Proposition 8.1 passed focused checks under the stated induction hypotheses and supplied split realizations. Whole-project Lean verification of the current sources remains outstanding."
 }
