@@ -71,7 +71,7 @@
     {
       "date": "2026-11-19",
       "title": "Section 12 compact types and spherical detection",
-      "description": "Lemmas 12.2 and 12.5 are complete. The compact calculations in Lemmas 12.1, 12.4, 12.7, and 12.9 are verified, with the sufficiency of nonnegativity for spherical unitarizability still open in Lean. The verified even- and odd-spin components of Lemmas 12.8 and 12.10 are recorded. Definition 13.11 extends the spherical condition stated in Section 12."
+      "description": "Lemmas 12.2, 12.4, 12.5, 12.7, and 12.9 are complete. The three linear symplectic and spin cases use Barbasch’s spherical detection as an accepted input. The compact calculations in Lemma 12.1 are verified and its detection proof remains open. The verified parts of Lemmas 12.8 and 12.10 are recorded."
     },
     {
       "date": "2026-11-19",
@@ -519,14 +519,14 @@
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-19T10:01+08:00",
-    "source_digest": "8bf7cd109721fdc53ce3aeb28fef6a94e24b637ecb5574c238fb1d161d996a12",
+    "recorded_at": "2026-11-19T10:20+08:00",
+    "source_digest": "25e9a47233acc74c7ac1283774dfc3819992ffa8a99ec5587e9848080654da57",
     "scope": "Local formalization reported in a dated snapshot. The accompanying GitHub proof sources are from the earlier publication.",
     "paper_counts": {
       "formalized": 11,
       "conjecture": 2,
-      "partial": 15,
-      "proved": 24,
+      "partial": 12,
+      "proved": 27,
       "not-formalized": 9
     },
     "paper_total": 61,
@@ -601,5 +601,5 @@
     }
   },
   "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
-  "verification_note": "The statuses record the local formalization. Both assertions of Lemma 10.9 passed focused Lean checks. Proposition 8.1 passed focused checks under the stated induction hypotheses and supplied split realizations. Whole-project Lean verification of the current sources remains outstanding."
+  "verification_note": "The statuses record the local formalization. Lemmas 12.4, 12.7, and 12.9 are proved with Barbasch’s spherical unitarity detection as an accepted input. Both assertions of Lemma 10.9 passed focused Lean checks. Proposition 8.1 passed focused checks under the stated induction hypotheses and supplied split realizations. Whole-project Lean verification of the current sources remains outstanding."
 }
