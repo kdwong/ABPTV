@@ -1,0 +1,102 @@
+--- a/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Decomposition.lean
++++ b/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Decomposition.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import Mathlib.Order.Sum.Order
++public import Mathlib.Data.Sum.Order
+ public import Mathlib.LinearAlgebra.Basis.Prod
+ public import Mathlib.LinearAlgebra.Basis.VectorSpace
+ public import Mathlib.LinearAlgebra.TensorProduct.Basis
+@@ -69,11 +69,11 @@
+   obtain ⟨i | j, rfl⟩ := toLex.surjective x
+   · simp only [sumExponentEquiv, Equiv.trans_apply, Finsupp.coe_add, Pi.add_apply]
+     simp [Finsupp.mapDomain_of_notMem_range,
+-      Finsupp.mapDomain_apply_of_injective (f := Sum.inlₗ (β := ιB))
++      Finsupp.mapDomain_apply (f := Sum.inlₗ (β := ιB))
+         (toLex.injective.comp Sum.inl_injective) α i]
+   · simp only [sumExponentEquiv, Equiv.trans_apply, Finsupp.coe_add, Pi.add_apply]
+     simp [Finsupp.mapDomain_of_notMem_range,
+-      Finsupp.mapDomain_apply_of_injective (f := Sum.inrₗ (α := ιA))
++      Finsupp.mapDomain_apply (f := Sum.inrₗ (α := ιA))
+         (toLex.injective.comp Sum.inr_injective) β j]
+ 
+ end Adapted
+--- a/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Evaluation.lean
++++ b/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Evaluation.lean
+@@ -61,6 +61,6 @@
+       rw [pbwMonomial_cons, pbwEval_ι_mul, ih htail,
+         pbwPolynomialRep_basis_monomial_of_le b 1 (fun j hj ↦ hle j (by simpa using hj))]
+       simp only [← Multiset.cons_coe, ← Multiset.singleton_add, Multiset.toFinsupp_add,
+-        Multiset.toFinsupp_singleton, X, monomial_mul_monomial, one_mul]
++      Multiset.toFinsupp_singleton, X, monomial_mul, one_mul]
+ 
+ end Module.Basis
+--- a/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Polynomial/Rep.lean
++++ b/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Polynomial/Rep.lean
+@@ -144,7 +144,7 @@
+ private theorem step_of_le (g : L →ₗ[R] S →ₗ[R] S) {l : ι} {σ : ι →₀ ℕ}
+     (h : ∀ i ∈ σ.support, l ≤ i) : step b g (b l) (monomial σ 1) = X l * monomial σ 1 := by
+   have hσ : (monomial σ 1 : S) = basisMonomials ι R σ := by simp
+-  rw [step, Basis.constr_basis, hσ, Basis.constr_basis, dite_eq_left_of_eq_true (eq_true h), hσ]
++  rw [step, Basis.constr_basis, hσ, Basis.constr_basis, dif_pos h, hσ]
+ 
+ private theorem step_of_lt (g : L →ₗ[R] S →ₗ[R] S) {l μ : ι} {τ : ι →₀ ℕ} (hμl : μ < l)
+     (hμτ : ∀ i ∈ τ.support, μ ≤ i) :
+@@ -157,7 +157,7 @@
+   have hσ : (monomial (Finsupp.single μ 1 + τ) 1 : S) =
+       basisMonomials ι R (Finsupp.single μ 1 + τ) := by simp
+   rw [step, Basis.constr_basis, hσ, Basis.constr_basis,
+-    dite_eq_right_of_eq_false (eq_false h)]
++    dif_neg h]
+   have hmin : (Finsupp.single μ 1 + τ).support.min' ⟨μ, hμ⟩ = μ :=
+     le_antisymm (Finset.min'_le _ _ hμ)
+       (Finset.le_min' _ _ _ (by simpa [Finsupp.support_add_eq_union] using hμτ))
+@@ -365,7 +365,7 @@
+   have hx : ((defect b).flip y).flip p = 0 := b.ext fun l ↦ by simpa using key l y p hp
+   have := LinearMap.congr_fun hx x
+   simp only [defect, LinearMap.flip_apply, LinearMap.mk₂_apply, LinearMap.zero_apply,
+-    LinearMap.sub_apply, mul_apply_eq_comp] at this
++    LinearMap.sub_apply, Module.End.mul_apply] at this
+   rw [← sub_eq_zero, ← this]
+   abel
+ 
+@@ -422,7 +422,7 @@
+   map_lie' {x y} := by
+     refine LinearMap.ext fun p ↦ ?_
+     simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LieRing.of_associative_ring_bracket,
+-      LinearMap.sub_apply, mul_apply_eq_comp,
++      LinearMap.sub_apply, Module.End.mul_apply,
+       commRel b p.totalDegree x y p ((mem_restrictTotalDegree ι _ p).2 le_rfl)]
+     abel
+ 
+--- a/TauCeti/RingTheory/MvPolynomial/RestrictTotalDegree.lean
++++ b/TauCeti/RingTheory/MvPolynomial/RestrictTotalDegree.lean
+@@ -199,7 +199,7 @@
+     {Q : (σ →₀ ℕ) → Prop} (hQ : ∀ s, Q s → s.degree ≤ e)
+     (h0 : ∀ x ∈ p, ∀ s, ¬Q s → x.coeff s = 0) (v : J → p) :
+     boundedCoefficientEquiv σ R J e (Submodule.inclusion hp ∘ v) =
+-      Function.ExtendByZero.linearMap R R
++      Function.ExtendByZero.linearMap R
+         (Prod.map (id : J → J) (Subtype.impEmbedding Q (fun s => s.degree ≤ e) hQ))
+         (fun i : J × Subtype Q => (v i.1 : MvPolynomial σ R).coeff i.2) := by
+   have hinj : Function.Injective
+@@ -224,7 +224,7 @@
+ theorem boundedCoefficientEquiv_inclusion_comp [Finite σ] {d d' : ℕ} (h : d ≤ d')
+     (v : J → restrictTotalDegree σ R d) :
+     boundedCoefficientEquiv σ R J d' (Submodule.inclusion (restrictTotalDegree_mono σ R h) ∘ v) =
+-      Function.ExtendByZero.linearMap R R (Prod.map (id : J → J)
++      Function.ExtendByZero.linearMap R (Prod.map (id : J → J)
+           (Subtype.impEmbedding (fun s : σ →₀ ℕ => s.degree ≤ d) (fun s => s.degree ≤ d')
+             fun _ hs => hs.trans h))
+         (boundedCoefficientEquiv σ R J d v) := by
+@@ -256,7 +256,7 @@
+     (v : J → homogeneousSubmodule σ R d) :
+     boundedCoefficientEquiv σ R J e
+         (Submodule.inclusion (homogeneousSubmodule_le_restrictTotalDegree σ R h) ∘ v) =
+-      Function.ExtendByZero.linearMap R R (Prod.map (id : J → J)
++      Function.ExtendByZero.linearMap R (Prod.map (id : J → J)
+           (Subtype.impEmbedding (fun s : σ →₀ ℕ => s.degree = d) (fun s => s.degree ≤ e)
+             fun _ hs => hs.le.trans h))
+         ((TauCeti.homogeneousMonomialBasis d).piEquivFun J v) := by

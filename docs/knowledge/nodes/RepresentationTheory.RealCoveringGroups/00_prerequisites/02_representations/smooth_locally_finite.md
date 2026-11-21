@@ -20,6 +20,8 @@ lean:
     - Langlands.RealCoveringGroups.IsSmoothLocallyFinite.isLocallyFinite
     - Langlands.RealCoveringGroups.finiteOrbitDerivative
     - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_iff_contMDiff
+    - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_of_representationEquiv
+    - Langlands.RealCoveringGroups.smoothFiniteRepresentation_change_realScalars
     - Langlands.RealCoveringGroups.finiteOrbitDerivative_map
     - Langlands.RealCoveringGroups.IsSmoothFiniteRepresentation.comp
     - Langlands.RealCoveringGroups.IsSmoothLocallyFinite.comp

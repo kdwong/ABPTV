@@ -106,17 +106,22 @@ private theorem typeB_signedWeight_eq {n : ℕ}
         e ⟨TauCeti.DynkinType.TypeB.axis u, TauCeti.DynkinType.TypeB.axis_lt u⟩ := by
   rw [TauCeti.DynkinType.TypeB.signedWeight_def, realVec_zsmul, he]
 
-/-- The real extension of the original type-B datum has the standard
-type-B roots in a basis made of its original classical weights.
+/-- The real extension of the original type B datum has the standard
+roots and ordered simple roots in its basis of classical weights.
 
 Blueprint: root_data.classical_root_datum_coordinates
 -/
-theorem exists_rootSetB_typeB_coordinateBaseChange (n : ℕ) :
+theorem exists_based_rootSetB_typeB_coordinateBaseChange (n : ℕ) :
     ∃ e : Basis (Fin n) ℝ (Fin n → ℝ),
       Set.range (TauCeti.rootPairingBaseChange ℝ
         (TauCeti.DynkinType.typeBSimplyConnectedRootDatum n)
         (TauCeti.DynkinType.toLinearMap_typeBSimplyConnectedRootDatum (n := n))).root =
-          rootSetB e := by
+          rootSetB e ∧
+      ∀ i : Fin n, (TauCeti.rootPairingBaseChange ℝ
+        (TauCeti.DynkinType.typeBSimplyConnectedRootDatum n)
+        (TauCeti.DynkinType.toLinearMap_typeBSimplyConnectedRootDatum (n := n))).root
+          (TauCeti.DynkinType.typeBSimpleIndex n i) =
+        if (i : ℕ) + 1 < n then e i - e (Order.succ i) else e i := by
   classical
   obtain ⟨e, he⟩ := exists_typeB_weight_basis n
   let Q := TauCeti.DynkinType.typeBSimplyConnectedRootDatum n
@@ -140,7 +145,29 @@ theorem exists_rootSetB_typeB_coordinateBaseChange (n : ℕ) :
       refine ⟨k, ?_⟩
       simpa only [P, TauCeti.root_rootPairingBaseChange, piAlgebraMap_eq_realVec]
         using congrArg realVec hk
-  refine ⟨e, ?_⟩
+  refine ⟨e, ?_, ?_⟩
+  swap
+  · intro i
+    change P.root (TauCeti.DynkinType.typeBSimpleIndex n i) = _
+    rw [TauCeti.root_rootPairingBaseChange, TauCeti.DynkinType.root_typeBSimpleIndex,
+      piAlgebraMap_eq_realVec]
+    have hi := i.isLt
+    by_cases h : (i : ℕ) + 1 < n
+    · have hs := Fin.val_orderSucc_of_lt (i := i) h
+      rw [if_pos h, he, he, hs, ← realVec_sub]
+      congr 1
+      funext k
+      have hk := k.isLt
+      simp only [Pi.sub_apply, TauCeti.DynkinType.TypeB.weight_apply, CartanMatrix.B,
+        Matrix.of_apply, Fin.ext_iff]
+      split_ifs <;> omega
+    · rw [if_neg h, he]
+      congr 1
+      funext k
+      have hk := k.isLt
+      simp only [TauCeti.DynkinType.TypeB.weight_apply, CartanMatrix.B,
+        Matrix.of_apply, Fin.ext_iff]
+      split_ifs <;> omega
   ext x
   rw [hrange]
   constructor
@@ -185,6 +212,20 @@ theorem exists_rootSetB_typeB_coordinateBaseChange (n : ℕ) :
       rw [TauCeti.DynkinType.TypeB.rootOfPair_of_ne huv, realVec_add,
         typeB_signedWeight_eq e he, typeB_signedWeight_eq e he, huε, hvη, hui', hvj']
 
+/-- The real extension of the original type B datum has the standard
+type B roots in its basis of classical weights.
+
+Blueprint: root_data.classical_root_datum_coordinates
+-/
+theorem exists_rootSetB_typeB_coordinateBaseChange (n : ℕ) :
+    ∃ e : Basis (Fin n) ℝ (Fin n → ℝ),
+      Set.range (TauCeti.rootPairingBaseChange ℝ
+        (TauCeti.DynkinType.typeBSimplyConnectedRootDatum n)
+        (TauCeti.DynkinType.toLinearMap_typeBSimplyConnectedRootDatum (n := n))).root =
+          rootSetB e := by
+  obtain ⟨e, he, _⟩ := exists_based_rootSetB_typeB_coordinateBaseChange n
+  exact ⟨e, he⟩
+
 private theorem typeC_signedWeight_eq {n : ℕ}
     (e : Basis (Fin n) ℝ (Fin n → ℝ))
     (he : ∀ i, e i = realVec (TauCeti.DynkinType.TypeC.weight n i))
@@ -198,12 +239,17 @@ type-C roots in a basis made of its original classical weights.
 
 Blueprint: root_data.classical_root_datum_coordinates
 -/
-theorem exists_rootSetC_typeC_coordinateBaseChange (n : ℕ) :
+theorem exists_based_rootSetC_typeC_coordinateBaseChange (n : ℕ) :
     ∃ e : Basis (Fin n) ℝ (Fin n → ℝ),
       Set.range (TauCeti.rootPairingBaseChange ℝ
         (TauCeti.DynkinType.typeCSimplyConnectedRootDatum n)
         (TauCeti.DynkinType.toLinearMap_typeCSimplyConnectedRootDatum (n := n))).root =
-          rootSetC e := by
+          rootSetC e ∧
+      ∀ i : Fin n, (TauCeti.rootPairingBaseChange ℝ
+        (TauCeti.DynkinType.typeCSimplyConnectedRootDatum n)
+        (TauCeti.DynkinType.toLinearMap_typeCSimplyConnectedRootDatum (n := n))).root
+          (TauCeti.DynkinType.typeCSimpleIndex n i) =
+        if (i : ℕ) + 1 < n then e i - e (Order.succ i) else e i + e i := by
   classical
   obtain ⟨e, he⟩ := exists_typeC_weight_basis n
   let Q := TauCeti.DynkinType.typeCSimplyConnectedRootDatum n
@@ -244,7 +290,29 @@ theorem exists_rootSetC_typeC_coordinateBaseChange (n : ℕ) :
     · refine ⟨TauCeti.DynkinType.typeCIndexEquiv n (j, i, !s), ?_⟩
       rw [hlt j i hgtij]
       cases s <;> simp <;> module
-  refine ⟨e, ?_⟩
+  refine ⟨e, ?_, ?_⟩
+  swap
+  · intro i
+    change P.root (TauCeti.DynkinType.typeCSimpleIndex n i) = _
+    rw [TauCeti.root_rootPairingBaseChange, TauCeti.DynkinType.root_typeCSimpleIndex,
+      piAlgebraMap_eq_realVec]
+    have hi := i.isLt
+    by_cases h : (i : ℕ) + 1 < n
+    · have hs := Fin.val_orderSucc_of_lt (i := i) h
+      rw [if_pos h, he, he, hs, ← realVec_sub]
+      congr 1
+      funext k
+      have hk := k.isLt
+      simp only [Pi.sub_apply, TauCeti.DynkinType.TypeC.weight_apply, CartanMatrix.C,
+        Matrix.of_apply, Fin.ext_iff]
+      split_ifs <;> omega
+    · rw [if_neg h, he, ← realVec_add]
+      congr 1
+      funext k
+      have hk := k.isLt
+      simp only [Pi.add_apply, TauCeti.DynkinType.TypeC.weight_apply, CartanMatrix.C,
+        Matrix.of_apply, Fin.ext_iff]
+      split_ifs <;> omega
   ext x
   constructor
   · rintro ⟨k, rfl⟩
@@ -270,5 +338,18 @@ theorem exists_rootSetC_typeC_coordinateBaseChange (n : ℕ) :
       · simpa [P, sub_eq_add_neg] using hdiff i j hij false
       · simpa [P, sub_eq_add_neg] using hdiff i j hij true
       · simpa [P] using hsum i j true
+
+/-- The real extension of the integral type-C datum has the standard root set.
+
+Blueprint: root_data.classical_root_datum_coordinates
+-/
+theorem exists_rootSetC_typeC_coordinateBaseChange (n : ℕ) :
+    ∃ e : Basis (Fin n) ℝ (Fin n → ℝ),
+      Set.range (TauCeti.rootPairingBaseChange ℝ
+        (TauCeti.DynkinType.typeCSimplyConnectedRootDatum n)
+        (TauCeti.DynkinType.toLinearMap_typeCSimplyConnectedRootDatum (n := n))).root =
+          rootSetC e := by
+  obtain ⟨e, he, _⟩ := exists_based_rootSetC_typeC_coordinateBaseChange n
+  exact ⟨e, he⟩
 
 end Langlands.RootData

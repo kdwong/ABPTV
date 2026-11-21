@@ -11,11 +11,13 @@ uses:
 - affine_group_schemes.general_linear_group_scheme
 - affine_group_schemes.real_points_topology
 - affine_group_schemes.real_points_closed_immersion
+- unitary_shimura.real_points_smooth_closed_embedding
 lean:
   repository: langlands
   modules:
   - LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsSmoothMatrixRepresentation
   declarations:
   - Langlands.AlgebraicGeometry.generalLinearRealPointHom
   - Langlands.AlgebraicGeometry.injective_generalLinearRealPointHom
@@ -24,6 +26,7 @@ lean:
   - Langlands.AlgebraicGeometry.exists_faithful_continuous_matrixRepresentation
   - Langlands.RealCoveringGroups.exists_generalLinear_coefficientMatrix
   - Langlands.RealCoveringGroups.generalLinear_differential_eq_dualNumber_snd
+  - Langlands.RealCoveringGroups.exists_faithful_smooth_realMatrixRepresentation
 verification:
   statement: accepted
   proof: accepted
@@ -66,6 +69,14 @@ with invertible matrices is a homeomorphism. The
 [[node:affine_group_schemes.real_points_closed_immersion|closed-immersion theorem]]
 applied before this homeomorphism gives the asserted closed embedding.
 This completes the proof. $\square$
+
+**Corollary.** If $\mathbf G$ is smooth, then $G$ admits a faithful
+smooth matrix representation in its original real-point atlas.
+
+**Proof.** Both $G$ and $\operatorname{GL}_n(\mathbb R)$ are
+finite-dimensional real Lie groups. The homomorphism given by the
+theorem is continuous, hence smooth by automatic smoothness of
+continuous Lie group homomorphisms. $\square$
 
 **Proposition.** Let $f:\mathbf G\to\operatorname{GL}_n$ be a morphism of
 real group schemes, and put $A=\mathcal O(\mathbf G)$. The pullbacks

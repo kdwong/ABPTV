@@ -29,8 +29,11 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
   declarations:
   - Langlands.RealCoveringGroups.cartanFixedSubgroups_lieStructure
+  - Langlands.RealCoveringGroups.isClosedEmbedding_complexPoints_closedImmersion
+  - Langlands.RealCoveringGroups.isCompact_realForm_of_closedImmersion
 generality:
   reviewed: true
   prompt: Are compatible structures constructed on the original fixed subgroup and covering preimage in the full reductive scope?
@@ -96,3 +99,21 @@ The original ambient covering projection $p$ is also a local diffeomorphism, by 
 The [[node:unitary_shimura.covering_subgroups|properness of the original covering projection]] and compactness of $K$ imply compactness of $\widetilde K=p^{-1}(K)$. This completes the proof. $\square$
 
 **Formal proof.** The declaration `cartanFixedSubgroups_lieStructure` applies the smooth closed-embedding theorem to the original algebraic equalizer and transports the structure along its real-point inclusion onto $K$. It then constructs the Lie structure on $\widetilde K$ and proves the two smooth embeddings, compactness, and the smooth central double covering and local diffeomorphism. The identification of the fixed Lie subalgebra used subsequently is the separate differential theorem cited above.
+
+**Proposition.** Let $i:\mathbf L\hookrightarrow\mathbf G$ be a
+closed immersion of affine real algebraic groups. Give their complex
+points the topology of evaluation of global regular functions. Then
+$i$ induces a closed embedding on complex points. If $\boldsymbol\theta$
+preserves $\mathbf L$ and the real form $U$ defined above is compact,
+the corresponding real form for the restriction of $\boldsymbol\theta$
+to $\mathbf L$ is compact.
+
+**Proof.** Pullback of regular functions along $i$ is surjective.
+Evaluation of lifts of the regular functions on $\mathbf L$ thus
+recovers the topology of $\mathbf L(\mathbb C)$. The image consists
+precisely of the complex points annihilating the kernel of pullback,
+because their evaluation homomorphisms factor through the quotient
+coordinate ring. The image is therefore closed. Since $i$ is real
+and commutes with the given involutions, its injectivity identifies
+the restricted real form with $i^{-1}(U)$. This inverse image is
+compact because $i$ is a closed embedding. $\square$

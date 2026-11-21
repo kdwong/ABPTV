@@ -28,17 +28,21 @@ namespace Langlands.RealCoveringGroups
 
 open Langlands.AlgebraicGeometry
 
-private theorem isCompact_orthogonalGroup (n : ℕ) :
-    IsCompact (Matrix.orthogonalGroup (Fin n) ℝ : Set (Matrix (Fin n) (Fin n) ℝ)) := by
+/-- The real orthogonal matrices on a finite coordinate set form a compact set.
+
+Blueprint: unitary_shimura.reductive_split_cartan_product
+-/
+theorem isCompact_orthogonalGroup_matrix (I : Type*) [Fintype I] [DecidableEq I] :
+    IsCompact (Matrix.orthogonalGroup I ℝ : Set (Matrix I I ℝ)) := by
   have hbox : IsCompact (Set.Icc (-1 : ℝ) 1) := isCompact_Icc
   refine hbox.matrix.of_isClosed_subset ?_ ?_
-  · have heq : (Matrix.orthogonalGroup (Fin n) ℝ : Set (Matrix (Fin n) (Fin n) ℝ)) =
-        {A | A * Aᵀ = 1} := Set.ext fun _ ↦ Matrix.mem_orthogonalGroup_iff (Fin n) ℝ
+  · have heq : (Matrix.orthogonalGroup I ℝ : Set (Matrix I I ℝ)) =
+        {A | A * Aᵀ = 1} := Set.ext fun _ ↦ Matrix.mem_orthogonalGroup_iff I ℝ
     rw [heq]
     exact isClosed_eq (continuous_id.mul continuous_id.matrix_transpose) continuous_const
   · intro A hA i j
-    have h := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ ↦ M i i)
-      ((Matrix.mem_orthogonalGroup_iff (Fin n) ℝ).mp hA)
+    have h := congrArg (fun M : Matrix I I ℝ ↦ M i i)
+      ((Matrix.mem_orthogonalGroup_iff I ℝ).mp hA)
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply_eq] at h
     have hle : A i j * A i j ≤ 1 := h ▸ Finset.single_le_sum
       (f := fun k ↦ A i k * A i k) (fun k _ ↦ mul_self_nonneg (A i k)) (Finset.mem_univ j)
@@ -62,7 +66,7 @@ private theorem isCompact_orthogonal_units (n : ℕ) :
       exact ⟨⟨g, hg⟩, Units.ext rfl⟩
   rw [← h]
   let : CompactSpace (Matrix.orthogonalGroup (Fin n) ℝ) :=
-    isCompact_iff_compactSpace.mp (isCompact_orthogonalGroup n)
+    isCompact_iff_compactSpace.mp (isCompact_orthogonalGroup_matrix (Fin n))
   exact isCompact_range hf
 
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
@@ -148,6 +152,117 @@ private theorem complexEvaluation_injective [IsAffine G] :
   ext a
   apply (Scheme.ΓSpecIso (.of ℂ)).commRingCatIsoToRingEquiv.injective
   exact DFunLike.congr_fun h a
+
+section ClosedImmersion
+
+variable {H : Scheme} [H.Over (Spec (.of ℝ))]
+  [GrpObj (Scheme.asOver H (Spec (.of ℝ)))]
+
+local instance cartanClosedImmersionComplexPointsTopology :
+    TopologicalSpace (points ℝ H ℂ) := complexPointsTopology H
+
+private theorem complexEvaluation_postcomp
+    (i : H.asOver (Spec (.of ℝ)) ⟶ G.asOver (Spec (.of ℝ)))
+    (z : points ℝ H ℂ) (a : Γ(G, ⊤)) :
+    complexEvaluation G (z ≫ i) a = complexEvaluation H z (i.left.appTop a) := by
+  change (((z.left ≫ i.left).appTop ≫ (Scheme.ΓSpecIso (.of ℂ)).hom) a) = _
+  rw [Scheme.Hom.comp_appTop]
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A closed immersion into an affine real algebraic group induces a closed
+embedding on complex points in the regular-function topology.
+
+Blueprint: unitary_shimura.cartan_fixed_lie_structure
+-/
+theorem isClosedEmbedding_complexPoints_closedImmersion [IsAffine G]
+    (i : H.asOver (Spec (.of ℝ)) ⟶ G.asOver (Spec (.of ℝ)))
+    [IsClosedImmersion i.left] : IsClosedEmbedding (fun z : points ℝ H ℂ ↦ z ≫ i) := by
+  obtain ⟨hH, hi⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine
+    (X := H) (Y := G) i.left
+  let : IsAffine H := hH
+  let j := fun z : points ℝ H ℂ ↦ z ≫ i
+  have hG : Continuous (fun z : points ℝ G ℂ ↦ fun a ↦ complexEvaluation G z a) :=
+    continuous_induced_dom
+  have hH' : Continuous (fun z : points ℝ H ℂ ↦ fun a ↦ complexEvaluation H z a) :=
+    continuous_induced_dom
+  have hj : Continuous j := by
+    change @Continuous _ _ _ (TopologicalSpace.induced
+      (fun z a ↦ complexEvaluation G z a) inferInstance) j
+    rw [continuous_induced_rng, continuous_pi_iff]
+    intro a
+    simpa only [j, Function.comp_def, complexEvaluation_postcomp] using
+      (continuous_apply (i.left.appTop a)).comp hH'
+  let v : points ℝ G ℂ → (Γ(H, ⊤) → ℂ) :=
+    fun z a ↦ complexEvaluation G z (Function.surjInv hi a)
+  have hv : Continuous v := continuous_pi fun a ↦
+    (continuous_apply (Function.surjInv hi a)).comp hG
+  have hvj : v ∘ j = fun z a ↦ complexEvaluation H z a := by
+    funext z a
+    exact (complexEvaluation_postcomp G i z _).trans
+      (congrArg (complexEvaluation H z) (Function.rightInverse_surjInv hi a))
+  have hinj : Function.Injective (fun z : points ℝ H ℂ ↦ fun a ↦ complexEvaluation H z a) :=
+    fun _ _ h ↦ complexEvaluation_injective H (RingHom.ext (congrFun h))
+  refine ⟨IsEmbedding.of_comp hj hv (by
+    rw [hvj]
+    exact hinj.isEmbedding_induced), ?_⟩
+  have hImage : Set.range j =
+      ⋂ a : Γ(G, ⊤), ⋂ (_ : i.left.appTop a = 0), {z | complexEvaluation G z a = 0} := by
+    ext z
+    simp only [Set.mem_range, Set.mem_iInter, Set.mem_ofPred_eq]
+    constructor
+    · rintro ⟨q, rfl⟩ a ha
+      change complexEvaluation G (q ≫ i) a = 0
+      rw [complexEvaluation_postcomp, ha, map_zero]
+    · intro hz
+      have hker : RingHom.ker i.left.appTop.hom ≤ RingHom.ker z.left.appTop.hom := by
+        intro a ha
+        change z.left.appTop a = 0
+        apply (Scheme.ΓSpecIso (.of ℂ)).commRingCatIsoToRingEquiv.injective
+        change complexEvaluation G z a = (Scheme.ΓSpecIso (.of ℂ)).hom 0
+        rw [show (Scheme.ΓSpecIso (.of ℂ)).hom 0 = 0 from
+          map_zero (Scheme.ΓSpecIso (.of ℂ)).hom.hom]
+        exact hz a ha
+      obtain ⟨q, hq⟩ := affine_factor_of_ker_le (H := H) (G := G) i.left hi z.left hker
+      let q' : points ℝ H ℂ := Over.homMk q (by
+        change q ≫ (H.asOver (Spec (.of ℝ))).hom = (specOver ℝ ℂ).hom
+        rw [← i.w, ← Category.assoc, hq]
+        exact z.w)
+      refine ⟨q', ?_⟩
+      apply Over.OverMorphism.ext
+      exact hq
+  rw [hImage]
+  exact isClosed_iInter fun a ↦ isClosed_iInter fun _ ↦
+    isClosed_eq ((continuous_apply a).comp hG) continuous_const
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The real form of a restricted involution is compact if the original
+real form is compact and the inclusion is a closed immersion.
+
+Blueprint: unitary_shimura.cartan_fixed_lie_structure
+-/
+theorem isCompact_realForm_of_closedImmersion [IsAffine G]
+    (i : H.asOver (Spec (.of ℝ)) ⟶ G.asOver (Spec (.of ℝ)))
+    [IsClosedImmersion i.left]
+    (f : G.asOver (Spec (.of ℝ)) ⟶ G.asOver (Spec (.of ℝ)))
+    (g : H.asOver (Spec (.of ℝ)) ⟶ H.asOver (Spec (.of ℝ)))
+    (hgi : g ≫ i = i ≫ f)
+    (hcompact : IsCompact {z : points ℝ G ℂ | z ≫ f = points.map ℝ G Complex.conjAe.toAlgHom z}) :
+    IsCompact {z : points ℝ H ℂ | z ≫ g = points.map ℝ H Complex.conjAe.toAlgHom z} := by
+  let j := fun z : points ℝ H ℂ ↦ z ≫ i
+  have hj : IsClosedEmbedding j := isClosedEmbedding_complexPoints_closedImmersion G i
+  have heq : {z : points ℝ H ℂ | z ≫ g = points.map ℝ H Complex.conjAe.toAlgHom z} =
+      j ⁻¹' {z : points ℝ G ℂ | z ≫ f = points.map ℝ G Complex.conjAe.toAlgHom z} := by
+    ext z
+    change (z ≫ g = points.map ℝ H Complex.conjAe.toAlgHom z) ↔
+      j z ≫ f = points.map ℝ G Complex.conjAe.toAlgHom (j z)
+    have h := hj.injective.eq_iff (a := z ≫ g)
+      (b := points.map ℝ H Complex.conjAe.toAlgHom z)
+    simpa only [j, points.map, Category.assoc, hgi] using h.symm
+  rw [heq]
+  exact hj.isCompact_preimage hcompact
+
+end ClosedImmersion
 
 private theorem complexEvaluation_ofReal (x : points ℝ G ℝ) (a : Γ(G, ⊤)) :
     complexEvaluation G (points.map ℝ G (Algebra.ofId ℝ ℂ) x) a =

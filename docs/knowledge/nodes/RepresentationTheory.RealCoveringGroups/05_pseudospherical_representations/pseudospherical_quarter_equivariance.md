@@ -23,6 +23,7 @@ lean:
   - Langlands.RealCoveringGroups.pseudosphericalEndpointOperator_eq_half_smul_of_square_eq_kernel
   - Langlands.RealCoveringGroups.pseudosphericalQuarterOperator_mul_endpoint
   - Langlands.RealCoveringGroups.sub_eq_commutator_of_quarter_intertwining
+  - Langlands.RealCoveringGroups.lieAdjoint_compactRootVector_of_conj
   - Langlands.RealCoveringGroups.pseudosphericalLinearAction_quarter_equivariant
   - Langlands.RealCoveringGroups.pseudosphericalLinearAction_quarter_bracket
 verification:

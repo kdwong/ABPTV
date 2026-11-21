@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 
 import pytest
@@ -48,21 +49,23 @@ def test_page_is_complete_without_scripts_and_has_no_network_dependencies(tmp_pa
            status="proved")
     _entry(tmp_path, identity="example.second", title="Pending theorem & <script>alert(1)</script>", status="staged",
            area="staged")
+    paper = tmp_path / "docs/knowledge/paper"
+    paper.mkdir()
+    (paper / "04.md").write_text("# 4. Roots\n\n## Lemma 4.1 — Root assertion\n", encoding="utf-8")
+    (paper / "status.json").write_text(json.dumps({"4.1": {
+        "coverage": "partial", "nodes": ["example.first", "example.second"],
+        "note": "The full assertion remains incomplete.", "depends_on": []}}), encoding="utf-8")
     page = progress.render_page(tmp_path, tmp_path / "saved" / "progress.html",
                                 {"summary": "A precise summary", "checks": [], "events": []},
                                 updated="2026-11-05T22:00+08:00")
     assert 'Pending theorem &amp; &lt;script&gt;alert(1)&lt;/script&gt;' in page
-    assert 'Lean proof status' in page
-    assert 'All supporting entries' not in page
-    assert 'id="results"' not in page and 'id="filters"' not in page
-    assert 'class="badge status-proved"' in page and 'class="badge status-staged"' in page
+    assert 'Scope and formal sources' in page
+    assert 'A precise summary' not in page
+    assert '<table' not in page
+    assert 'id="sections"' not in page and 'id="staged"' not in page
     assert '<script>' not in page
-    assert '<a href="#staged">Staged theorems</a>' in page
-    staged_index = page.split('<section id="staged">', 1)[1].split('</section>', 1)[0]
-    assert '<details><summary>04 roots <span class="muted">(1)</span></summary>' in staged_index
-    assert 'href="../docs/knowledge/staged/' in staged_index
-    assert 'Pending theorem' in staged_index
-    assert 'A &amp; B' not in staged_index
+    assert 'href="../docs/knowledge/staged/' in page
+    assert 'A &amp; B &lt;script&gt;' in page
     assert 'href="../docs/knowledge/' in page
     assert 'fetch(' not in page
     assert '<link ' not in page
@@ -78,3 +81,28 @@ def test_page_is_complete_without_scripts_and_has_no_network_dependencies(tmp_pa
     parser = Resources()
     parser.feed(page)
     parser.close()
+
+
+def test_section_aliases_are_combined_and_expository_topics_are_not_assertions(tmp_path):
+    _entry(tmp_path, identity="example.first", title="First", status="proved", section="03_root_lattices")
+    _entry(tmp_path, identity="example.second", title="Second", status="proved", section="03_covering_cartan")
+    guide = _entry(tmp_path, identity="example.guide", title="Reading guide", status="admitted",
+                   section="03_covering_cartan")
+    guide.write_text(guide.read_text().replace("status: admitted", "kind: topic\nstatus: admitted"))
+    entries, _, _ = progress.read_entries(tmp_path)
+    assert {entry["section"] for entry in entries} == {"3"}
+    page = progress.render_page(tmp_path, tmp_path / "progress.html", {}, updated="2026-11-12")
+    assert sum(entry.get("kind") != "topic" for entry in entries) == 2
+    assert '<table' not in page
+    assert 'Reading guide' not in page
+
+
+def test_milestones_and_paper_index_precede_optional_verification(tmp_path):
+    page = progress.render_page(tmp_path, tmp_path / "progress.html", {
+        "summary": "Present position must not be shown",
+        "milestones": [{"id": "M0", "title": "One project", "complete": True}],
+        "assessment": {"counting": [{"title": "What the former table counted", "description": "Obsolete"}]},
+    }, updated="2026-11-12")
+    assert page.index('id="milestones"') < page.index('id="paper-results"') < page.index('id="verification"')
+    assert 'Present position' not in page
+    assert 'What the former table counted' not in page

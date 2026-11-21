@@ -39,7 +39,7 @@ private theorem matrix_sqrt_eq_cfc_real {n : ℕ} (a : Matrix (Fin n) (Fin n) �
     · rw [max_eq_left (le_of_lt (lt_of_not_ge hx))]
   rw [CFC.sqrt_eq_cfc, cfc_nnreal_eq_real _ _ ha, hf]
 
-private theorem continuous_matrix_sqrt_comp {n : ℕ} {X : Type*} [TopologicalSpace X]
+theorem continuous_matrix_sqrt_comp {n : ℕ} {X : Type*} [TopologicalSpace X]
     (a : X → Matrix (Fin n) (Fin n) ℝ) (ha : Continuous a) (hpos : ∀ x, 0 ≤ a x) :
     Continuous (fun x ↦ CFC.sqrt (a x)) := by
   simp_rw [matrix_sqrt_eq_cfc_real _ (hpos _)]

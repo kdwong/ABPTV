@@ -328,6 +328,67 @@ private theorem diagonal_ext_of_squares [Module.Free ℤ L] {X : Over (Spec RR)}
   simpa only [Over.comp_left, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using hp
 
 set_option backward.isDefEq.respectTransparency false in
+private theorem diagonal_exists_monomial_of_regular_character [Module.Free ℤ L]
+    (v : (S ⟶ D) →* ℝ) (a : Coord)
+    (ha : ∀ p, diagonalEvaluation L p a = v p) :
+    ∃ m : L, ∀ p, v p = diagonalValue L m p := by
+  let r : (S ⟶ D) →* Module.End ℝ ℝ := (algebraMap ℝ (Module.End ℝ ℝ)).toMonoidHom.comp v
+  have hr (p : S ⟶ D) (x : ℝ) : r p x = v p * x := by
+    change (algebraMap ℝ (Module.End ℝ ℝ) (v p)) x = _
+    rw [Algebra.algebraMap_eq_smul_one]
+    rfl
+  have hreg (ℓ : ℝ →ₗ[ℝ] ℝ) : ∃ b : Coord, ∀ p : S ⟶ D,
+      diagonalEvaluation L p b = ℓ (r p 1) := by
+    refine ⟨ℓ 1 • a, fun p ↦ ?_⟩
+    rw [map_smul, ha, hr, mul_one]
+    calc
+      ℓ 1 • v p = v p • ℓ 1 := mul_comm _ _
+      _ = ℓ (v p • 1) := (ℓ.map_smul _ _).symm
+      _ = ℓ (v p) := by rw [smul_eq_mul, mul_one]
+  obtain ⟨s, w, hsum, hw⟩ := diagonal_exists_weight_sum L r (1 : ℝ) hreg
+  obtain ⟨j, hj⟩ : ∃ j : s, w j ≠ 0 := by
+    by_contra! hn
+    simp [hn] at hsum
+  have hv (p : S ⟶ D) : v p = diagonalValue L (j : L) p := by
+    apply mul_right_cancel₀ hj
+    have hh := hw j p
+    change r p (w j) = diagonalValue L (j : L) p • w j at hh
+    rw [hr, smul_eq_mul] at hh
+    exact hh
+  exact ⟨j, hv⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The regular coordinate of a character of a split diagonalizable group
+is a single lattice monomial. -/
+theorem exists_characterCoordinate_eq_diagonalMonomial [Module.Free ℤ L]
+    (χ : CharacterGroup RR (Grp.mk D)) :
+    ∃ m : L, characterCoordinate RR χ =
+      characterCoordinate RR (diagonalMonomialCharacter RR L m) := by
+  let D₁ := diagGroupOver RR ℤ
+  let χR : (S ⟶ D) →* (S ⟶ D₁) := ((yonedaGrp.map χ).app (op S)).hom
+  let v : (S ⟶ D) →* ℝ := (diagonalValueHom ℤ 1).comp χR
+  let e := Scheme.ΓSpecIso (.of Coord)
+  let a : Coord := e.hom (characterCoordinate RR χ)
+  have ha (p : S ⟶ D) : diagonalEvaluation L p a = v p := by
+    change (Scheme.ΓSpecIso RR).hom ((p.left.appTop
+      (e.inv (e.hom (characterCoordinate RR χ))))) = diagonalValue ℤ 1 (p ≫ χ.hom.hom)
+    rw [Iso.hom_inv_id_apply]
+    change (Scheme.ΓSpecIso RR).hom (p.left.appTop (χ.hom.hom.left.appTop _)) =
+      (Scheme.ΓSpecIso RR).hom ((p ≫ χ.hom.hom).left.appTop _)
+    rw [Over.comp_left, Scheme.Hom.comp_appTop]
+    rfl
+  obtain ⟨j, hv⟩ := diagonal_exists_monomial_of_regular_character L v a ha
+  refine ⟨j, ?_⟩
+  rw [characterCoordinate_diagonalMonomialCharacter]
+  apply e.commRingCatIsoToRingEquiv.injective
+  change a = e.hom (e.inv (AddMonoidAlgebra.single (j : L) 1))
+  rw [Iso.inv_hom_id_apply, ← sub_eq_zero]
+  apply diagonalEvaluation_eq_zero_of_squares L
+  intro p
+  rw [map_sub, ha, hv]
+  exact sub_self _
+
+set_option backward.isDefEq.respectTransparency false in
 /-- Every endomorphism of the original real multiplicative group scheme is an
 integer power of its identity morphism under the pointwise group law. -/
 theorem exists_multiplicativeGroup_hom_eq_zpow (f : 𝔾ₘ RR ⟶ 𝔾ₘ RR) :
@@ -348,29 +409,7 @@ theorem exists_multiplicativeGroup_hom_eq_zpow (f : 𝔾ₘ RR ⟶ 𝔾ₘ RR) :
       (Scheme.ΓSpecIso RR).hom ((p ≫ f.hom.hom).left.appTop (e.inv (AddMonoidAlgebra.single 1 1)))
     simp only [Over.comp_left, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
     rfl
-  let r : (S ⟶ D₁) →* Module.End ℝ ℝ := (algebraMap ℝ (Module.End ℝ ℝ)).toMonoidHom.comp v
-  have hr (p : S ⟶ D₁) (x : ℝ) : r p x = v p * x := by
-    change (algebraMap ℝ (Module.End ℝ ℝ) (v p)) x = _
-    rw [Algebra.algebraMap_eq_smul_one]
-    rfl
-  have hreg (ℓ : ℝ →ₗ[ℝ] ℝ) : ∃ b : C, ∀ p : S ⟶ D₁,
-      diagonalEvaluation ℤ p b = ℓ (r p 1) := by
-    refine ⟨ℓ 1 • a, fun p ↦ ?_⟩
-    rw [map_smul, ha, hr, mul_one]
-    calc
-      ℓ 1 • v p = v p • ℓ 1 := mul_comm _ _
-      _ = ℓ (v p • 1) := (ℓ.map_smul _ _).symm
-      _ = ℓ (v p) := by rw [smul_eq_mul, mul_one]
-  obtain ⟨s, w, hsum, hw⟩ := diagonal_exists_weight_sum ℤ r (1 : ℝ) hreg
-  obtain ⟨j, hj⟩ : ∃ j : s, w j ≠ 0 := by
-    by_contra! hn
-    simp [hn] at hsum
-  have hv (p : S ⟶ D₁) : v p = diagonalValue ℤ (j : ℤ) p := by
-    apply mul_right_cancel₀ hj
-    have hh := hw j p
-    change r p (w j) = diagonalValue ℤ (j : ℤ) p • w j at hh
-    rw [hr, smul_eq_mul] at hh
-    exact hh
+  obtain ⟨j, hv⟩ := diagonal_exists_monomial_of_regular_character ℤ v a ha
   have hpow (m : ℤ) (p : S ⟶ D₁) :
       diagonalValue ℤ m p = diagonalValue ℤ 1 p ^ m := by
     let u := (Units.map (Scheme.ΓSpecIso RR).hom.hom.toMonoidHom).comp

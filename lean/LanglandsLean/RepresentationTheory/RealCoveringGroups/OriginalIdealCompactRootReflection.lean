@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompactRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactImaginaryRootReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NoncompactCorootDifference
@@ -25,55 +26,6 @@ local instance originalIdealCompactRootReflectionRegularity :
 section ComplexReflection
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-private theorem compact_ideal_root_adjoint_on_cartan
-    [FiniteDimensional ℂ L] [IsKilling ℂ L]
-    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra] (β : b.root)
-    (E F : L) (ht : IsSl2Triple ((IsKilling.coroot β.1 : b) : L) E F)
-    (he : E ∈ rootSpace b (β.1 : b → ℂ))
-    (hf : F ∈ rootSpace b (-(β.1 : b → ℂ))) :
-    let U := (2⁻¹ : ℂ) • (E - F)
-    ∀ h : b,
-      ⁅U, ⁅U, (h : L)⁆⁆ = (-(2⁻¹ : ℂ) * β.1 h) •
-        ((IsKilling.coroot β.1 : b) : L) ∧
-      ⁅U, ⁅U, ⁅U, (h : L)⁆⁆⁆ = -⁅U, (h : L)⁆ := by
-  intro U h
-  let H : L := ((IsKilling.coroot β.1 : b) : L)
-  let Y := E - F
-  have hHE : ⁅H, E⁆ = (2 : ℂ) • E := ht.lie_h_e_smul ℂ
-  have hHF : ⁅H, F⁆ = -((2 : ℂ) • F) := ht.lie_lie_smul_f ℂ
-  have hhE : ⁅(h : L), E⁆ = β.1 h • E :=
-    IsKilling.lie_eq_smul_of_mem_rootSpace he h
-  have hhF : ⁅(h : L), F⁆ = -(β.1 h) • F := by
-    simpa only [Pi.neg_apply, LieSubalgebra.coe_bracket_of_module] using
-      IsKilling.lie_eq_smul_of_mem_rootSpace hf h
-  have hYH : ⁅Y, H⁆ = (-2 : ℂ) • (E + F) := by
-    dsimp only [Y]
-    rw [sub_lie, ← lie_skew E H, ← lie_skew F H, hHE, hHF]
-    module
-  have hYsum : ⁅Y, E + F⁆ = (2 : ℂ) • H := by
-    dsimp only [Y]
-    rw [lie_add, sub_lie, sub_lie, lie_self, lie_self, ht.lie_e_f,
-      ← lie_skew F E, ht.lie_e_f]
-    module
-  have hYh : ⁅Y, (h : L)⁆ = -(β.1 h) • (E + F) := by
-    dsimp only [Y]
-    rw [sub_lie, ← lie_skew E (h : L), ← lie_skew F (h : L), hhE, hhF]
-    module
-  have hYYh : ⁅Y, ⁅Y, (h : L)⁆⁆ = (-(2 : ℂ) * β.1 h) • H := by
-    rw [hYh, lie_smul, hYsum, smul_smul]
-    module
-  have hYYYh : ⁅Y, ⁅Y, ⁅Y, (h : L)⁆⁆⁆ = (-4 : ℂ) • ⁅Y, (h : L)⁆ := by
-    rw [hYYh, lie_smul, hYH, hYh, smul_smul, smul_smul]
-    module
-  constructor
-  · change ⁅(2⁻¹ : ℂ) • Y, ⁅(2⁻¹ : ℂ) • Y, (h : L)⁆⁆ = _
-    rw [smul_lie, smul_lie, lie_smul, hYYh]
-    module
-  · change ⁅(2⁻¹ : ℂ) • Y, ⁅(2⁻¹ : ℂ) • Y, ⁅(2⁻¹ : ℂ) • Y, (h : L)⁆⁆⁆ = _
-    rw [smul_lie, smul_lie, lie_smul, smul_lie, lie_smul, lie_smul, hYYYh]
-    module
 
 end ComplexReflection
 
@@ -150,7 +102,7 @@ theorem exists_compact_ideal_conjugates_coroots_of_compact_reflection
     apply complexifiedLieSubalgebra_linearMap_eq_zero_of_one_tmul b T
     intro X hX
     let XC : bC := ⟨(1 : ℂ) ⊗ₜ[ℝ] (X : Q), hX⟩
-    obtain ⟨h2, h3⟩ := compact_ideal_root_adjoint_on_cartan bC β Ec Fc htH he hf XC
+    obtain ⟨h2, h3⟩ := compact_root_adjoint_on_cartan bC β Ec Fc htH he hf XC
     rw [hU] at h2 h3
     have hCube : ⁅U, ⁅U, ⁅U, (X : Q)⁆⁆⁆ = -⁅U, (X : Q)⁆ := by
       simpa [XC, LieAlgebra.ExtendScalars.bracket_tmul, complexificationPart_tmul] using

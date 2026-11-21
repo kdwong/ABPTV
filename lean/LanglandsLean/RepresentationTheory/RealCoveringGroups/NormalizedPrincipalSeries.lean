@@ -129,6 +129,44 @@ local instance (B K : Subgroup G) (m : B →* M) (logA : B →* Multiplicative A
     (M := Representation.coindV B.subtype (normalizedInducingRepresentation m logA δ positiveRoots ν))
     (normalizedPrincipalSeries IG B K m logA δ positiveRoots ν).toSubmodule
 
+/-- Evaluation at the identity bounds the multiplicity of every
+finite-dimensional compact representation when the ambient group is the
+product of the inducing and compact subgroups.
+
+Blueprint: unitary_shimura.normalized_principal_series
+-/
+theorem finite_intertwiningMap_normalizedPrincipalSeries
+    {X : Type*} [AddCommGroup X] [Module ℂ X] [Module.Finite ℂ X]
+    (B K : Subgroup G)
+    (m : B →* M) (logA : B →* Multiplicative A) (δ : Representation ℂ M W)
+    (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
+    (hBK : ∀ g : G, ∃ (b : B) (k : K), (b : G) * (k : G) = g)
+    (τ : Representation ℂ K X) :
+    Module.Finite ℂ (τ.IntertwiningMap
+      (normalizedPrincipalSeries IG B K m logA δ positiveRoots ν).toRepresentation) := by
+  let P := normalizedPrincipalSeries IG B K m logA δ positiveRoots ν
+  let S := P.toSubmodule
+  let σ := normalizedInducingRepresentation m logA δ positiveRoots ν
+  let L : τ.IntertwiningMap P.toRepresentation →ₗ[ℂ] (X →ₗ[ℂ] W) :=
+    { toFun := fun f ↦ (LinearMap.proj (1 : G)).comp
+        ((Representation.coindV B.subtype σ).subtype.comp (S.subtype.comp f.toLinearMap))
+      map_add' := by intro f f'; ext v; rfl
+      map_smul' := by intro c f; ext v; rfl }
+  have hL : Function.Injective L := by
+    intro f f' he
+    ext v g
+    obtain ⟨b, k, rfl⟩ := hBK g
+    have heval (a : τ.IntertwiningMap P.toRepresentation) :
+        (a v).val.val ((b : G) * (k : G)) = σ b ((L a) (τ k v)) := by
+      have hk := congrArg (fun w : S ↦ w.val.val (1 : G))
+        (a.isIntertwining τ P.toRepresentation k v)
+      change (a (τ k v)).val.val 1 = (a v).val.val (1 * (k : G)) at hk
+      rw [one_mul] at hk
+      exact ((a v).val.property b (k : G)).trans (congrArg (σ b) hk.symm)
+    exact (heval f).trans ((congrArg (fun J : X →ₗ[ℂ] W ↦ σ b (J (τ k v))) he).trans
+      (heval f').symm)
+  exact FiniteDimensional.of_injective L hL
+
 /-- Evaluation at the identity gives finite compact multiplicities when
 the ambient group is the product of the inducing and compact subgroups.
 
@@ -141,29 +179,8 @@ theorem isAdmissible_normalizedPrincipalSeries {EK HK : Type*}
     (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
     (hBK : ∀ g : G, ∃ (b : B) (k : K), (b : G) * (k : G) = g) :
     IsAdmissible (I := IK) (normalizedPrincipalSeries IG B K m logA δ positiveRoots ν).toRepresentation := by
-  let P := normalizedPrincipalSeries IG B K m logA δ positiveRoots ν
-  let S := P.toSubmodule
-  let σ := normalizedInducingRepresentation m logA δ positiveRoots ν
   intro τ _ _
-  let L : Representation.IntertwiningMap τ.ρ P.toRepresentation →ₗ[ℂ] (τ →ₗ[ℂ] W) :=
-    { toFun := fun f ↦ (LinearMap.proj (1 : G)).comp
-        ((Representation.coindV B.subtype σ).subtype.comp (S.subtype.comp f.toLinearMap))
-      map_add' := by intro f f'; ext v; rfl
-      map_smul' := by intro c f; ext v; rfl }
-  have hL : Function.Injective L := by
-    intro f f' he
-    ext v g
-    obtain ⟨b, k, rfl⟩ := hBK g
-    have heval (a : Representation.IntertwiningMap τ.ρ P.toRepresentation) :
-        (a v).val.val ((b : G) * (k : G)) = σ b ((L a) (τ.ρ k v)) := by
-      have hk := congrArg (fun w : S ↦ w.val.val (1 : G))
-        (a.isIntertwining τ.ρ P.toRepresentation k v)
-      change (a (τ.ρ k v)).val.val 1 = (a v).val.val (1 * (k : G)) at hk
-      rw [one_mul] at hk
-      exact ((a v).val.property b (k : G)).trans (congrArg (σ b) hk.symm)
-    exact (heval f).trans ((congrArg (fun J : τ →ₗ[ℂ] W ↦ σ b (J (τ.ρ k v))) he).trans
-      (heval f').symm)
-  exact FiniteDimensional.of_injective L hL
+  exact finite_intertwiningMap_normalizedPrincipalSeries IG B K m logA δ positiveRoots ν hBK τ.ρ
 
 variable [CompleteSpace E] [FiniteDimensional ℝ E]
 
@@ -182,6 +199,54 @@ def normalizedPrincipalSeriesLieAction (B K : Subgroup G) (m : B →* M)
       Module.End ℂ (normalizedPrincipalSeries IG B K m logA δ positiveRoots ν).toSubmodule :=
   differentiatedInducedAction (I := IG) K.subtype B.subtype
     (normalizedInducingRepresentation m logA δ positiveRoots ν)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A central element of the ambient group lying in the finite Cartan acts
+on the normalized principal series and on every joint subquotient by the
+same scalar as on the inducing type.
+
+Blueprint: unitary_shimura.normalized_principal_series
+-/
+theorem normalizedPrincipalSeries_jointAction_globalCenter
+    (B K M : Subgroup G) (hMB : M ≤ B) (hMK : M ≤ K) (hZ : Subgroup.center G ≤ M)
+    (m : B →* M) (logA : B →* Multiplicative A) (δ : Representation ℂ M W)
+    (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
+    (hret : m.comp (Subgroup.inclusion hMB) = MonoidHom.id M)
+    (hlogM : logA.comp (Subgroup.inclusion hMB) = 1)
+    (χ : Subgroup.center G →* ℂˣ)
+    (hχ : ∀ z : Subgroup.center G, ∀ w : W,
+      δ (Subgroup.inclusion hZ z) w = (χ z : ℂ) • w) :
+    let P := normalizedPrincipalSeries IG B K m logA δ positiveRoots ν
+    let d := normalizedPrincipalSeriesLieAction IG B K m logA δ positiveRoots ν
+    let R := jointActionAlgebra P.toRepresentation d
+    ∀ (U : Type*) [AddCommGroup U] [Module ℂ U] [Module R U] [IsScalarTower ℂ R U]
+      (z : Subgroup.center G) (u : U),
+      algebraActionRepresentation (jointActionCompactHom P.toRepresentation d) U
+        (Subgroup.inclusion (hZ.trans hMK) z) u = (χ z : ℂ) • u := by
+  intro P d R U _ _ _ _ z u
+  let σ := normalizedInducingRepresentation m logA δ positiveRoots ν
+  let zM : M := Subgroup.inclusion hZ z
+  let zB : B := Subgroup.inclusion hMB zM
+  let zK : K := Subgroup.inclusion (hZ.trans hMK) z
+  have hs : σ.comp (Subgroup.inclusion hMB) = δ := by
+    change (normalizedInducingRepresentation m logA δ positiveRoots ν).comp _ = _
+    rw [normalizedInducingRepresentation_comp m logA δ positiveRoots ν _ hlogM,
+      hret, MonoidHom.comp_id]
+  have hscalar (w : W) : σ zB w = (χ z : ℂ) • w :=
+    (DFunLike.congr_fun (DFunLike.congr_fun hs zM) w).trans (hχ z w)
+  have hzR : jointActionCompactHom P.toRepresentation d zK = algebraMap ℂ R (χ z : ℂ) := by
+    apply Subtype.ext
+    apply LinearMap.ext
+    intro w
+    change P.toRepresentation zK w = (χ z : ℂ) • w
+    apply Subtype.ext
+    apply Subtype.ext
+    funext x
+    change w.val.val (x * (z : G)) = (χ z : ℂ) • w.val.val x
+    rw [Subgroup.mem_center_iff.mp z.property x]
+    exact (w.val.property zB x).trans (hscalar (w.val.val x))
+  change jointActionCompactHom P.toRepresentation d zK • u = (χ z : ℂ) • u
+  rw [hzR, IsScalarTower.algebraMap_smul]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in

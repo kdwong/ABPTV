@@ -26,6 +26,13 @@ tags:
 
 # The Orthogonal-Metaplectic Theta Correspondence
 
+**Admitted prerequisite for Theorem 14.2.** On 20 November 2026 the owner
+explicitly requested that Lemma 14.1 be admitted. Its same-rank parameter
+identification, nonvanishing, and inverse identification are therefore
+retained as hypotheses. The oscillator construction and the proof of
+Lemma 14.1 are not formalized in this deduction. In particular, the
+formal proof of Theorem 14.2 does not establish Lemma 14.1.
+
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 14, pp. 742-743, especially [Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 743. These passages specify the orthogonal-metaplectic correspondence and its identification on the relevant distinguished representations.
 
 Let \(V\) be a real quadratic space of signature \((p,q)\), and let

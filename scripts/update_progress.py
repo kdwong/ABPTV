@@ -17,13 +17,19 @@ from urllib.parse import quote
 import yaml
 
 if __package__:
-    from .paper_status import STATUS_CSS, STATUS_HELP, read_paper_results, status_badge, status_counts
+    from .paper_status import (LABELS, STATUS_CSS, admission_links, admissions_list,
+                               proved_parts, read_admissions, read_paper_results, status_badge)
 else:
-    from paper_status import STATUS_CSS, STATUS_HELP, read_paper_results, status_badge, status_counts
+    from paper_status import (LABELS, STATUS_CSS, admission_links, admissions_list,
+                              proved_parts, read_admissions, read_paper_results, status_badge)
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 TOPIC = "RepresentationTheory.RealCoveringGroups"
 HONG_KONG = timezone(timedelta(hours=8), "HKT")
+def section_key(folder: str) -> str:
+    """Group supporting entries by paper number, independently of folder names."""
+    match = re.match(r"^(\d{2})_", folder)
+    return str(int(match[1])) if match else folder
 
 
 def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
@@ -32,7 +38,11 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
     sections = {}
     for path in sorted((knowledge / "nodes" / TOPIC).glob("*/topics.md")):
         heading = path.read_text(encoding="utf-8-sig").splitlines()[0]
-        sections[path.parent.name] = heading.lstrip("# ").strip()
+        sections[section_key(path.parent.name)] = heading.lstrip("# ").strip()
+    for path in sorted((knowledge / "paper").glob("[0-9][0-9].md")):
+        heading = path.read_text(encoding="utf-8-sig").splitlines()[0]
+        sections[str(int(path.stem))] = heading.lstrip("# ").strip()
+    sections["0"] = "General prerequisites (this catalogue only)"
     entries, identities, digest = [], set(), sha256()
     for area in ("nodes", "staged"):
         folder = knowledge / area / TOPIC
@@ -52,13 +62,15 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
                 raise ValueError(f"Duplicate mathematical identity: {metadata['id']}")
             identities.add(metadata["id"])
             relative = path.relative_to(folder)
-            section = relative.parts[0] if len(relative.parts) > 1 else "other"
+            folder_name = relative.parts[0] if len(relative.parts) > 1 else "other"
+            section = section_key(folder_name)
             sections.setdefault(section, "Other entries" if section == "other" else
-                                section.replace("_", " "))
+                                folder_name.replace("_", " "))
             source = path.relative_to(root).as_posix()
             digest.update(source.encode("utf-8") + b"\0" + raw + b"\0")
             entries.append({"id": metadata["id"], "title": metadata["title"],
                             "status": metadata["status"], "section": section,
+                            "kind": metadata.get("kind"),
                             "source": source,
                             "declarations": (metadata.get("lean") or {}).get("declarations", [])})
     for path in sorted((knowledge / "paper").glob("*")):
@@ -66,12 +78,8 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
             digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0" +
                           path.read_bytes() + b"\0")
     entries.sort(key=lambda item: (item["section"], item["title"].casefold(), item["id"]))
-    return entries, dict(sorted(sections.items())), digest.hexdigest()
-
-
-def badge(status: str) -> str:
-    safe_class = re.sub(r"[^a-z0-9_-]", "-", status.casefold())
-    return f'<span class="badge status-{safe_class}">{escape(status)}</span>'
+    return entries, dict(sorted(sections.items(), key=lambda pair:
+                                (0, int(pair[0])) if pair[0].isdigit() else (1, pair[0]))), digest.hexdigest()
 
 
 def milestone_rows(record: dict, paper: list[dict]) -> list[dict]:
@@ -88,13 +96,16 @@ def milestone_rows(record: dict, paper: list[dict]) -> list[dict]:
         missing = numbers - by_number.keys()
         if missing:
             raise ValueError(f"Unknown milestone results: {sorted(missing)}")
-        complete = (all(by_number[number]["status"] in {"proved", "formalized"}
+        completed_statuses = {"proved", "proved-with-admissions", "formalized"}
+        if milestone.get("accepts_admitted_results", False):
+            completed_statuses.add("paper-input")
+        complete = (all(by_number[number]["status"] in completed_statuses
                         for number in numbers) if numbers else milestone.get("complete", False))
         rows.append({**milestone, "complete": complete})
     return rows
 
 
-def update_readme(root: Path, record: dict) -> None:
+def update_readme(root: Path, record: dict, paper: list[dict] | None = None) -> None:
     """Keep the README checklist consistent with the offline report."""
     path = root / "README.md"
     if not path.exists():
@@ -105,8 +116,9 @@ def update_readme(root: Path, record: dict) -> None:
         return
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
         raise ValueError("Invalid README milestone markers")
-    entries, _, _ = read_entries(root)
-    paper = read_paper_results(root / "docs" / "knowledge", {item["id"]: item for item in entries})
+    if paper is None:
+        entries, _, _ = read_entries(root)
+        paper = read_paper_results(root / "docs" / "knowledge", {item["id"]: item for item in entries})
     checklist = "\n".join(f'- [{"x" if item["complete"] else " "}] **{item["id"]}** '
                           f'{item["title"]}' for item in milestone_rows(record, paper))
     updated = text.split(start)[0] + start + "\n\n" + checklist + "\n\n" + end + text.split(end)[1]
@@ -114,142 +126,150 @@ def update_readme(root: Path, record: dict) -> None:
         path.write_text(updated, encoding="utf-8", newline="\n")
 
 
-def render_page(root: Path, output: Path, record: dict, *, updated: str) -> str:
-    entries, sections, digest = read_entries(root)
-    paper = read_paper_results(root / "docs" / "knowledge",
-                              {entry["id"]: entry for entry in entries})
-    counts = Counter(item["status"] for item in entries)
-    statuses = sorted(counts, key=lambda status: (
-        ["proved", "formalized", "staged", "admitted"].index(status)
-        if status in {"proved", "formalized", "staged", "admitted"} else 99, status))
+def render_page(root: Path, output: Path, record: dict, *, updated: str,
+                report: tuple | None = None) -> str:
+    if report is None:
+        entries, sections, digest = read_entries(root)
+        paper = read_paper_results(root / "docs" / "knowledge",
+                                  {entry["id"]: entry for entry in entries})
+    else:
+        entries, sections, digest, paper = report
+    by_number = {item["number"]: item for item in paper}
+    admissions = read_admissions(root / "docs" / "knowledge")
 
-    def source_link(item: dict) -> str:
-        target = os.path.relpath(root / item["source"], output.parent).replace("\\", "/")
+    def source_link(source: str | Path) -> str:
+        target = os.path.relpath(root / source, output.parent).replace("\\", "/")
         return quote(target, safe="/._-")
 
-    def result_title(item: dict) -> str:
-        return f'<a href="{source_link(item)}">{escape(item["title"])}</a>'
+    def anchor(number: str) -> str:
+        return "paper-result-" + number.replace(".", "-")
 
-    milestones = milestone_rows(record, paper)
-    checklist = ''.join(
-        f'<li data-milestone="{escape(item["id"], quote=True)}" '
-        f'data-complete="{str(item["complete"]).lower()}">'
-        f'<span class="milestone-check" role="img" '
-        f'aria-label="{"Complete" if item["complete"] else "Incomplete"}">'
-        f'{"✓" if item["complete"] else "□"}</span>'
-        f'<span><strong>{escape(item["id"])}</strong> {escape(item["title"])}</span></li>'
-        for item in milestones)
-    milestone_section = ('<section id="milestones"><h2>Milestones</h2>'
-                         f'<ul class="milestones">{checklist}</ul></section>' if milestones else '')
+    def dependency_link(dependency) -> str:
+        number = dependency if isinstance(dependency, str) else dependency["number"]
+        target = by_number[number]
+        part = "" if isinstance(dependency, str) else dependency.get("part", "")
+        label = target["name"] + (f" ({part})" if part else "")
+        state = {"partial": "partial", "not-formalized": "not formalized",
+                 "paper-input": "unproved input", "conjecture": "conjecture"}.get(target["status"])
+        if state:
+            label += f" — {state}"
+        return (f'<a class="dependency dependency-{target["status"]}" href="#{anchor(number)}" '
+                f'title="{escape(LABELS[target["status"]], quote=True)}">{escape(label)}</a>')
+
     paper_sections = []
     for section in dict.fromkeys(item["section"] for item in paper):
         selected = [item for item in paper if item["section"] == section]
         rows = []
         for item in selected:
-            href = source_link({"source": item["source"].relative_to(root).as_posix()})
-            rows.append(f'<li data-paper-result="{item["number"]}" '
-                        f'data-paper-status="{item["status"]}"><a href="{href}">'
-                        f'{escape(item["name"])}</a> {status_badge(item)}'
-                        f'<p>{escape(item["title"])}. {escape(item["note"])}</p></li>')
-        paper_sections.append(f'<details id="paper-section-{section}"><summary>{escape(selected[0]["section_title"])}</summary>'
-                              f'{status_counts(selected)}<ul>{"".join(rows)}</ul></details>')
-    paper_index = ('<section id="paper-results" class="paper-numbered"><h2>Numbered paper results</h2>'
-                   f'{status_counts(paper)}{STATUS_HELP}{"".join(paper_sections)}</section>' if paper else '')
+            dependencies = " · ".join(dependency_link(dep) for dep in item["dependencies"])
+            if not dependencies:
+                dependencies = ("Supporting theory; see formal sources." if item["dependencies_reviewed"]
+                                else "Dependency assessment pending.")
+            sources = ''.join(f'<li><a href="{source_link(node["source"])}">'
+                              f'{escape(node["title"])}</a> <span class="source-status">'
+                              f'({escape(node["status"])})</span></li>' for node in item["nodes"])
+            extra = (f'<p>{escape(item["dependency_note"])}</p>' if item["dependency_note"] else '')
+            rows.append(
+                f'<li id="{anchor(item["number"])}" data-paper-result="{item["number"]}" '
+                f'data-paper-status="{item["status"]}">'
+                f'<div class="result-heading"><a class="result-name" href="{source_link(item["source"])}">'
+                f'{escape(item["name"])}</a>{status_badge(item)}</div>'
+                f'<div class="result-title">{escape(item["title"])}</div>'
+                f'<p class="dependencies"><strong>Uses:</strong> {dependencies}</p>'
+                f'{admission_links(item, admissions, lambda identity: "#admission-" + identity)}'
+                f'{proved_parts(item, admissions, lambda identity: "#admission-" + identity)}'
+                '<details class="result-notes"><summary>Scope and formal sources</summary>'
+                f'<p>{escape(item["note"])}</p>{extra}'
+                f'<ul class="source-list">{sources}</ul></details></li>')
+        paper_sections.append(
+            f'<details class="paper-section" id="paper-section-{section}">'
+            f'<summary>{escape(selected[0]["section_title"])}</summary>'
+            f'<ul class="paper-entries">{"".join(rows)}</ul></details>')
 
-    count_cards = ''.join(f'<div><strong>{counts[status]}</strong>{badge(status)}</div>'
-                          for status in statuses)
-    table_head = ''.join(f'<th scope="col">{escape(status)}</th>' for status in statuses)
-    table_rows, staged_sections = [], []
-    for section, title in sections.items():
-        selected = [item for item in entries if item["section"] == section]
-        section_counts = Counter(item["status"] for item in selected)
-        cells = ''.join(f'<td>{section_counts[status]}</td>' for status in statuses)
-        number = section.split("_", 1)[0].lstrip("0")
-        catalogue = f"docs/knowledge/nodes/{TOPIC}/{section}/topics.md"
-        href = (f"#paper-section-{number}" if any(item["section"] == number for item in paper)
-                else source_link({"source": catalogue}) if (root / catalogue).is_file() else None)
-        heading = f'<a href="{href}">{escape(title)}</a>' if href else escape(title)
-        table_rows.append(f'<tr><th scope="row">{heading}</th>{cells}</tr>')
-        staged = [item for item in selected if item["status"] == "staged"]
-        if staged:
-            titles = ''.join(f'<li>{result_title(item)}</li>' for item in staged)
-            staged_sections.append(
-                f'<details><summary>{escape(title)} <span class="muted">({len(staged)})</span>'
-                f'</summary><ul>{titles}</ul></details>')
-    staged_index = ''.join(staged_sections) or '<p>No entries are currently staged.</p>'
+    milestones = milestone_rows(record, paper)
+    checklist = ''.join(
+        f'<li data-milestone="{escape(item["id"], quote=True)}" '
+        f'data-complete="{str(item["complete"]).lower()}">'
+        f'<span aria-label="{"Complete" if item["complete"] else "Incomplete"}">'
+        f'{"✓" if item["complete"] else "□"}</span> '
+        f'<span><strong>{escape(item["id"])}</strong> {escape(item["title"])}</span></li>'
+        for item in milestones)
+    milestone_section = (
+        '<details id="milestones"><summary>Project milestones</summary>'
+        f'<ul class="milestones">{checklist}</ul></details>' if milestones else '')
+    verification_record = record.get("verification_record")
+    verification_link = (
+        f'<p><a href="{source_link(verification_record)}">Verification record</a></p>'
+        if verification_record else '')
     title = escape(record.get("title", "ABPTV progress"))
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Offline record of ABPTV mathematical progress and Lean proof statuses.">
+<meta name="description" content="ABPTV paper statements, formalization status, and mathematical prerequisites.">
 <meta name="source-digest" content="{digest}">
 <title>{title}</title>
 <style>
 {STATUS_CSS}
 :root {{color-scheme:light; --ink:#252c32; --muted:#626d75; --paper:#fbfaf7; --line:#dddcd5; --accent:#28564f}}
 * {{box-sizing:border-box}}
-body {{margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 Georgia,"Times New Roman",serif}}
-main {{max-width:1120px; margin:auto; padding:44px 32px 70px}}
+body {{margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Georgia,"Times New Roman",serif}}
+main {{max-width:1080px; margin:auto; padding:32px 28px 48px}}
 a {{color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere}}
-a:hover {{color:#122f2b}}
-h1,h2,h3,p {{margin-top:0}}
-h1 {{font-weight:normal; font-size:clamp(2.5rem,6vw,4rem); line-height:1.1; margin-bottom:16px}}
-h2 {{font-weight:normal; font-size:1.65rem; margin-bottom:16px}}
-h3 {{font-size:1.03rem; line-height:1.5; margin-bottom:7px}}
-header {{border-bottom:2px solid var(--ink); padding-bottom:28px; margin-bottom:28px}}
-.muted,time,.badge,.counts,.summary-table {{font-family:Arial,Helvetica,sans-serif}}
-.muted {{color:var(--muted); font-size:.84rem}}
-nav {{font-family:Arial,Helvetica,sans-serif; display:flex; flex-wrap:wrap; gap:18px; font-size:.88rem; margin-top:18px}}
-.counts {{display:flex; flex-wrap:wrap; gap:36px; padding:4px 0 27px; border-bottom:1px solid var(--line)}}
-.counts div {{display:flex; align-items:center; gap:10px}}
-.counts strong {{font:normal 2rem Georgia,serif}}
-.badge {{display:inline-block; font-size:.75rem; line-height:1.5; padding:3px 9px; border:1px solid #cbd0d2; border-radius:5px; color:#4a565e; background:#edf0f1; white-space:nowrap}}
-.status-proved,.status-passed {{color:#215447; background:#e5efe9; border-color:#c3d9cb}}
-.status-formalized {{color:#34516f; background:#e9eef5; border-color:#cbd7e7}}
-.status-staged,.status-pending {{color:#806225; background:#f7efdb; border-color:#e9d8ae}}
-#milestones {{margin-bottom:36px}}
-.milestones {{list-style:none; padding:0; margin:0}}
-.milestones li {{display:flex; gap:12px; padding:8px 0; border-bottom:1px solid var(--line)}}
-.milestone-check {{flex:0 0 20px; font-family:Arial,Helvetica,sans-serif; color:var(--muted)}}
-[data-complete="true"] .milestone-check {{color:var(--accent)}}
-.table-wrap {{overflow-x:auto}}
-.summary-table {{width:100%; border-collapse:collapse; font-size:.82rem; margin-bottom:17px}}
-.summary-table th,.summary-table td {{padding:9px 12px; border-bottom:1px solid var(--line); text-align:right}}
-.summary-table th:first-child {{text-align:left; padding-left:0}}
-.summary-table thead th {{border-bottom:2px solid #9da6a7; font-weight:normal; color:var(--muted)}}
-.summary-table tbody th {{font-weight:normal}}
-.legend {{max-width:900px; color:var(--muted); font-size:.88rem; margin-bottom:35px}}
-#staged {{margin-bottom:36px}}
-#staged details {{border-bottom:1px solid var(--line)}}
-#staged summary {{cursor:pointer; padding:9px 0}}
-#staged ul {{margin:0 0 12px; padding-left:24px}}
-#staged li {{margin-bottom:4px}}
-@media(max-width:760px) {{.summary-table {{min-width:620px; table-layout:fixed}} .summary-table th:first-child {{width:240px}} main {{padding:28px 18px 45px}} .counts {{gap:15px 25px}}}}
-@media print {{nav {{display:none}} body {{background:white}} main {{max-width:none; padding:0}} a {{color:inherit}} .milestones li {{break-inside:avoid}}}}
+h1 {{font-weight:normal; font-size:2.6rem; line-height:1.1; margin:0 0 10px}}
+h2 {{font-weight:normal; font-size:1.6rem; margin:22px 0 10px}}
+header {{padding-bottom:16px; border-bottom:2px solid var(--ink); margin-bottom:8px}}
+.goal {{margin:0 0 6px}}
+.updated,.dependencies,.source-status,.result-notes,.verification {{font: .85rem/1.6 Arial,Helvetica,sans-serif}}
+.updated,.source-status {{color:var(--muted)}}
+summary {{cursor:pointer; padding:11px 0}}
+.paper-section {{border-bottom:1px solid var(--line); scroll-margin-top:18px}}
+.paper-section > summary {{font-size:1.05rem; font-weight:600}}
+.paper-entries,.milestones {{list-style:none; padding:0; margin:0}}
+.paper-entries > li {{padding:15px 16px; border-top:1px solid var(--line); scroll-margin-top:20px}}
+.paper-entries > li:target {{background:#f4efdb; border-left:3px solid #a78b3c}}
+.result-heading {{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 14px}}
+.result-name {{font-weight:bold}}
+.paper-badge {{margin-left:0}}
+.result-title {{margin-top:3px}}
+.dependencies {{margin:7px 0 0}}
+.dependency-partial,.dependency-not-formalized,.dependency-paper-input {{color:#805914}}
+.dependency-conjecture {{color:#694386}}
+.result-notes {{color:#495764}}
+.result-notes > summary {{padding:4px 0; color:var(--muted); font-size:.79rem}}
+.result-notes p {{margin:7px 0}}
+.admissions {{padding-left:23px; font-size:.92rem}}
+.admissions li {{margin:10px 0; scroll-margin-top:18px}}
+.admission-uses {{display:block; font:.82rem/1.6 Arial,Helvetica,sans-serif; color:var(--muted)}}
+.proved-part {{margin-top:10px; padding-left:12px; border-left:2px solid #a8cbb6; font:.85rem/1.6 Arial,Helvetica,sans-serif}}
+.proved-part p {{margin:5px 0}}
+.source-list {{padding-left:19px; margin:8px 0}}
+.source-list li {{margin:3px 0}}
+.milestones li {{display:flex; gap:9px; padding:5px 0; font-size:.92rem}}
+[data-complete="true"] > span:first-child {{color:var(--accent)}}
+#verification {{margin-top:22px; border-top:1px solid var(--line)}}
+.verification p {{margin:8px 0}}
+@media(max-width:600px) {{main {{padding:24px 17px 36px}} h1 {{font-size:2.2rem}} .paper-entries > li {{padding:13px 5px}}}}
+@media print {{body {{background:white}} main {{max-width:none; padding:0}} .paper-entries > li {{break-inside:avoid}}}}
 </style>
 </head>
 <body><main>
-<header>
-<h1>{title}</h1>
-<p class="muted">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · Available offline</p>
-<nav aria-label="Progress page">{'<a href="#milestones">Milestones</a>' if milestones else ''}{'<a href="#paper-results">Numbered results</a>' if paper else ''}<a href="#sections">Supporting results</a><a href="#staged">Staged theorems</a></nav>
+<header><h1>{title}</h1>
+<p class="goal">{escape(record.get("project_goal", "Formalize the whole ABPTV paper, including its required foundations."))}</p>
+<div class="updated">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · Available offline</div>
 </header>
 {milestone_section}
-{paper_index}
-<section id="sections"><h2>Supporting results by paper section</h2>
-<p class="muted">These totals count supporting mathematical entries. One numbered paper result may use several entries.</p>
-<div class="counts" aria-label="Recorded mathematical statuses">{count_cards}</div>
-<div class="table-wrap"><table class="summary-table"><thead><tr><th scope="col">Section</th>{table_head}</tr></thead><tbody>{''.join(table_rows)}</tbody></table></div>
-<p class="legend">Lean proof status: <strong>proved</strong> — the stated assertion is verified; <strong>formalized</strong> — a definition is verified; <strong>staged</strong> — incomplete; <strong>admitted</strong> — included without a proof claim. Section totals do not assert completion.</p>
+{admissions_list(admissions, paper, lambda number: "#" + anchor(number))}
+<section id="paper-results"><h2>Numbered paper results</h2>
+{"".join(paper_sections)}
 </section>
-<section id="staged"><h2>Staged theorems and definitions</h2>
-<p class="muted">Expand a section to see its staged entries and open their local sources.</p>
-{staged_index}
-</section>
-</main>
-</body></html>
+<details id="verification" class="verification"><summary>Dependency and verification notes</summary>
+<p>“Uses” lists direct mathematical prerequisites. “Scope and formal sources” gives the precise coverage and supporting Lean declarations.</p>
+<p>“Proved in Lean (with admitted result)” records a completed proof relative to the listed admissions. “Partially formalized” indicates a remaining mathematical proof obligation.</p>
+{verification_link}
+</details>
+</main></body></html>
 '''
 
 
@@ -263,15 +283,34 @@ def main() -> None:
     root = args.root.resolve()
     output = (args.output or root / "progress.html").resolve()
     record_path = (args.record or root / "docs" / "progress.json").resolve()
-    record = json.loads(record_path.read_text(encoding="utf-8-sig"))
+    record_text = record_path.read_text(encoding="utf-8-sig")
+    record = json.loads(record_text)
     updated = args.date or datetime.now(HONG_KONG).isoformat(timespec="minutes")
     # Build the complete page before replacing the previous saved record.
-    page = render_page(root, output, record, updated=updated)
+    entries, sections, digest = read_entries(root)
+    paper = read_paper_results(root / "docs" / "knowledge", {entry["id"]: entry for entry in entries})
+    page = render_page(root, output, record, updated=updated, report=(entries, sections, digest, paper))
+    supporting = [entry for entry in entries if entry.get("kind") != "topic"]
+    record["progress_snapshot"] = {
+        "recorded_at": updated,
+        "source_digest": digest,
+        "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
+        "paper_counts": dict(Counter(item["status"] for item in paper)),
+        "paper_total": len(paper),
+        "counts": dict(Counter(item["status"] for item in supporting)),
+        "excluded_expository_topics": len(entries) - len(supporting),
+        "section_counts": {section: dict(Counter(item["status"] for item in supporting
+                                                 if item["section"] == section))
+                           for section in sections},
+    }
+    if read_entries(root)[2] != digest or record_path.read_text(encoding="utf-8-sig") != record_text:
+        raise RuntimeError("Progress sources changed during preparation; the previous report is retained. Retry with stable sources.")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + ".new")
     temporary.write_text(page, encoding="utf-8", newline="\n")
     temporary.replace(output)
-    update_readme(root, record)
+    update_readme(root, record, paper)
+    record_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Offline progress page: {output}")
 
 

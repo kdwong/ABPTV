@@ -17,6 +17,12 @@ lean:
       web_url: https://github.com/kdwong/ABPTV
       revision: main
       source_url_template: "{web_url}/blob/{revision}/lean/{path}#L{line}"
+    - id: mathlib
+      title: Mathlib
+      local_path: ../../lean/.lake/packages/mathlib
+      web_url: https://github.com/leanprover-community/mathlib4
+      revision: db584cd6d46c92f209a44c0f1c829460d327499d
+      source_url_template: "{web_url}/blob/{revision}/{path}#L{line}"
 graph:
   max_visible_nodes: 120
   max_expand_nodes: 80
@@ -182,6 +188,8 @@ topics:
   title: Reductive Groups
 - id: AlgebraicGroups.RootData
   title: Root Data and Duality
+- id: AlgebraicGroups.ClassicalAndExceptionalGroups
+  title: Classical and Exceptional Groups
 - id: AlgebraicGroups.ConjugacyClasses
   title: Conjugacy Classes
 - id: AlgebraicGroups.Forms

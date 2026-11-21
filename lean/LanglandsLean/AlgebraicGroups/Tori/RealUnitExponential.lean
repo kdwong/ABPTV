@@ -16,7 +16,7 @@ The map is the ordinary real exponential regarded as a unit by its actual
 nonvanishing proof. The source is the usual real line, and the target is
 Mathlib's original real-unit manifold. Its actual chart is the original
 inclusion into the real field. No replacement manifold, tangent-space
-identification, or public definition is introduced.
+identification is introduced.
 -/
 noncomputable section
 
@@ -27,13 +27,15 @@ namespace Langlands.Tori
 
 set_option backward.isDefEq.respectTransparency false
 
-private def positiveUnit (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
+/-- The real exponential, regarded as a unit. Auxiliary notation, deliberately
+unmarked; the derivative assertions carry the mathematical references below. -/
+def positiveUnit (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
 
-private theorem positiveUnit_zero : positiveUnit 0 = 1 := by
+theorem positiveUnit_zero : positiveUnit 0 = 1 := by
   apply Units.ext
   exact Real.exp_zero
 
-private theorem contMDiff_positiveUnit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ positiveUnit := by
+theorem contMDiff_positiveUnit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ positiveUnit := by
   apply ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val
   exact Real.contDiff_exp.contMDiff
 

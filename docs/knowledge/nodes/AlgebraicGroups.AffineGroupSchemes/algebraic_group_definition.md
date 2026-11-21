@@ -2,7 +2,7 @@
 id: affine_group_schemes.algebraic_group_definition
 title: Algebraic Group over a Base
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.AffineGroupSchemes
 topics:
 - AlgebraicGroups.AffineGroupSchemes

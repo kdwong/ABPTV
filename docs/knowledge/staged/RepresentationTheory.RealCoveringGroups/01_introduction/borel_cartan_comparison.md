@@ -30,6 +30,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelRegularity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelClosedness
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelFiltration
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
   declarations:
   - Langlands.RealCoveringGroups.monoidHom_range_le_of_homLieDifferential_range_le
   - Langlands.RealCoveringGroups.monoidHom_eq_one_of_homLieDifferential_range_le_solvable
@@ -50,6 +51,7 @@ lean:
   - Langlands.RealCoveringGroups.smooth_geometricallyConnected_of_geometricBorel
   - Langlands.RealCoveringGroups.isClosedSubgroupScheme_of_geometricBorel
   - Langlands.RealCoveringGroups.exists_geometricBorel_filtration_splitTorus_projection
+  - Langlands.RealCoveringGroups.exists_stable_splitMaximalTorus_in_geometricBorel
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -79,6 +81,15 @@ This statement has no completed Lean proof. Conditional definitions of these obj
 
 For a smooth central double cover, its inverse image of $K$ has the
 compatible compact Lie-group structure used by the module definitions.
+
+**Proposition.** Let $\mathbf G$ be a smooth geometrically connected affine
+group over $\mathbb R$ admitting a split geometrically maximal torus. Let
+$\mathbf B$ be a real geometric Borel subgroup and let $\vartheta$ be an
+algebraic involution of $\mathbf G$ whose composition with complex
+conjugation defines a compact real form. Then $\mathbf B$ contains a
+split geometrically maximal torus whose real points are stable under
+$\vartheta$. This assertion is formalized by
+`exists_stable_splitMaximalTorus_in_geometricBorel`.
 
 **Lemma.** Let $f\colon S\to G$ and $j\colon H\to G$ be smooth
 homomorphisms of finite-dimensional real Lie groups, with $S$ connected.
@@ -580,4 +591,3 @@ original inclusion. The preceding proposition gives smoothness of
 finite type. The inclusion is a monomorphism, and is therefore separated.
 It is thus a proper monomorphism, hence a closed immersion.
 \(\square\)
-

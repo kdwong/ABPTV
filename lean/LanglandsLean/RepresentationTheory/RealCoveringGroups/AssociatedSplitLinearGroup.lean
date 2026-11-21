@@ -25,7 +25,7 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "Torus" T:arg => Subobject.underlying.obj T
 
-local instance associatedSplitLinearGroupIsAlgClosure : IsAlgClosure ℝ ℂ where
+local instance associatedSplitGroupIsAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 
@@ -269,3 +269,4 @@ end TorusComparison
 end Associated
 
 end Langlands.RealCoveringGroups
+

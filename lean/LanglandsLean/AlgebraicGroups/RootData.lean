@@ -1,5 +1,22 @@
 import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
+import LanglandsLean.AlgebraicGroups.RootData.LieEquivCartanScalars
 import LanglandsLean.AlgebraicGroups.RootData.DerivedCartan
+import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentIdeal
+import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
+import LanglandsLean.AlgebraicGroups.RootData.RootIdealGeneration
+import LanglandsLean.AlgebraicGroups.RootData.WeylRootLength
+import LanglandsLean.AlgebraicGroups.RootData.LongRootFamily
+import LanglandsLean.AlgebraicGroups.RootData.StandardRootSets
+import LanglandsLean.AlgebraicGroups.RootData.F4ShortRootTransport
+import LanglandsLean.AlgebraicGroups.RootData.TypeCShortRootTransport
+import LanglandsLean.AlgebraicGroups.RootData.SpanningLongRootFamilies
+import LanglandsLean.AlgebraicGroups.RootData.ShortRootDifferences
+import LanglandsLean.AlgebraicGroups.RootData.OddTypeBRootFamily
+import LanglandsLean.AlgebraicGroups.RootData.TypeBSimpleRootLengths
+import LanglandsLean.AlgebraicGroups.RootData.RecognizeTypeBRootSet
+import LanglandsLean.AlgebraicGroups.RootData.RecognizeTypeCRootSet
+import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
+import LanglandsLean.AlgebraicGroups.RootData.CartanDeterminantIndex
 
 /-!
 # Root data

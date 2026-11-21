@@ -1,0 +1,178 @@
+---
+id: unitary_shimura.theta_unitarity_equivalence
+title: Unitarity Equivalence for the Symplectic Shimura Correspondence
+kind: theorem
+status: proved
+primary_topic: RepresentationTheory.RealCoveringGroups
+topics:
+- RepresentationTheory.RealCoveringGroups
+uses:
+- unitary_shimura.borel_cartan_comparison
+- unitary_shimura.connected_double_cover_existence
+- unitary_shimura.theta_correspondence
+- unitary_shimura.theta_auxiliary_theorems
+- unitary_shimura.distinguished_factor
+- unitary_shimura.associated_linear_group
+- unitary_shimura.theta_parameter_comparison
+verification:
+  statement: accepted
+  proof: accepted
+  alignment: aligned
+lean:
+  repository: langlands
+  modules:
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaUnitarity
+  declarations:
+  - Langlands.RealCoveringGroups.JointRepresentation.IsUnitarizable
+  - Langlands.RealCoveringGroups.JointRepresentation.IsUnitarizableClass
+  - Langlands.RealCoveringGroups.theorem142_unitarizable
+  - Langlands.RealCoveringGroups.theorem142
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Theorem 1.5, p. 704; Lemma 14.1 and Theorem 14.2, p. 743, with proof
+      through p. 750
+generality:
+  reviewed: true
+  prompt: "Does the formal deduction cover Theorem 14.2 on the specified distinguished families, and are all admitted results and the further parametrization needed for Theorem 1.5 distinguished?"
+  verdict: "Yes. Both implications and the theta bijection cover all complex parameters on the supplied original distinguished isomorphism classes. Lemma 14.1, Facts 0–2, and the named external theta theorems are admitted. Theorem 1.5 additionally uses the parametrization of all irreducibles containing det^(1/2), as stated in its separate corollary."
+tags:
+- unitary-shimura
+- abptv
+---
+
+# Unitarity Equivalence for the Symplectic Shimura Correspondence
+
+**Scope of the formal deduction.** Lemma 14.1 and Facts 0(a), 0(b), 1,
+and 2 are explicitly admitted. Adams–Barbasch's induction principle,
+Li's stable-range and low-rank theorems, Przebinda's infinitesimal-character
+correspondence, and the joint-harmonics comparison are also explicitly
+admitted, as authorized by the owner on 20 November 2026. Their proofs
+are not formalized. Every admission remains a theorem hypothesis.
+
+The spherical orthogonal and specified pseudospherical metaplectic
+distinguished families, with their usual parametrization up to signed
+permutation, are supplied for all ranks. Their values are isomorphism
+classes of the existing joint compact-group and complexified-real-Lie-algebra
+representations. Unitarizability is the descent of the existing invariant
+positive definite Hermitian form condition to these isomorphism classes.
+The same-rank theta map is supplied on the ranges of these families.
+Its values and injectivity are the hypotheses `h14_1` and `h14_1_inj`.
+No total theta lift is asserted on representations for which the lift vanishes.
+
+The new mathematical argument proves the rank equality, cancellation with
+multiplicities, both unitarity implications, and bijectivity of the restriction.
+It covers all complex parameters. The reverse implication uses the admitted
+induction principle and stable-range theorem directly, without invoking
+Theorem 13.24 or a real-infinitesimal-character restriction.
+
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 704; [Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 743, with proof through p. 750. This is the symplectic unitarity equivalence, with the parameter identification supplied by [ABPTV, Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and the proof developed in Section 14.
+
+Let \(n\geq1\), let \(\operatorname{Mp}(2n,\mathbb R)\) be the connected
+nontrivial double cover of \(\operatorname{Sp}(2n,\mathbb R)\), and let
+\(\widetilde K\) be the inverse image of \(U(n)\). Fix the genuine
+character \(\det^{1/2}\) of \(\widetilde K\) whose square is the
+pullback of the determinant character of \(U(n)\), and put
+\(\widetilde\delta=\det^{1/2}|_{\widetilde M}\). Fix the compatible
+oscillator and orthogonal character choices of the
+[[node:unitary_shimura.theta_correspondence|modified theta correspondence]].
+
+**Theorem (Adams--Barbasch--Paul--Trapa--Vogan, [ABPTV, Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3)).**
+For every \(\nu\in\mathbb C^n\),
+\[
+J_{O(n+1,n)}(\nu)\text{ is unitarizable}
+\quad\Longleftrightarrow\quad
+J_{\operatorname{Mp}(2n,\mathbb R)}(\widetilde\delta,\nu)
+\text{ is unitarizable}.
+\]
+The same-rank modified theta correspondence is a bijection between the
+associated spherical and pseudospherical irreducible unitary
+representations. In terms of parameter sets,
+\[
+\operatorname{CS}(O(n+1,n))
+=\operatorname{CS}(\widetilde\delta,\operatorname{Mp}(2n,\mathbb R)).
+\]
+The equality is in the usual coordinates, for which the
+[[node:unitary_shimura.associated_linear_group|comparison map]] is the
+identity.
+
+**Proof.** Suppose first that \(J_{O(n+1,n)}(\nu)\) is unitarizable.
+Choose an integer \(m\geq n+2\), and put \(N=n+m\). By the
+[[node:unitary_shimura.theta_auxiliary_theorems|stability and low-rank theorems]],
+\(P_{n,m}(\nu)=J_{O(N+1,N)}(\nu\mid\rho_m)\) is an irreducible low-rank
+unitary representation. Li's classification, in the precise form stated
+there, supplies an irreducible unitary representation \(\tau\) of
+\(\operatorname{Mp}(2l,\mathbb R)\), with \(0\leq l\leq N/2\), whose
+orthogonal lift is \(P_{n,m}(\nu)\), after the joint-harmonics comparison
+has removed the character twist and made \(\tau\) pseudospherical.
+
+Let \(\lambda\in\mathbb C^l\) be the infinitesimal character of
+\(\tau\). The infinitesimal-character comparison gives equality of
+signed-permutation orbits
+\[
+(\lambda\mid\rho_{N-l})=(\nu\mid\rho_m).
+\]
+If \(l<n\), then \(N-l>m\). The largest coordinate
+\(N-l-1/2\) of \(\rho_{N-l}\) is larger than every coordinate of
+\(\rho_m\). Equality of the signed-permutation orbits therefore makes
+its absolute value the absolute value of a real coordinate of \(\nu\).
+It is larger than \(n-1/2\), contradicting the spherical coordinate
+bound. Hence \(l\geq n\).
+
+Suppose that \(l>n\). The inequality \(2l\leq n+m\) gives \(l<m\),
+while \(N-l<m\). The coordinate \(m-1/2\) of \(\rho_m\) cannot occur
+among the coordinates of \(\rho_{N-l}\). Its absolute value must
+therefore occur among the real coordinates of \(\lambda\). But
+\(m-1/2>l-1/2\), contradicting the pseudospherical metaplectic coordinate
+bound applied to the unitary representation \(\tau\). Thus \(l\leq n\),
+and consequently \(l=n\).
+
+For signed permutations, an orbit of a coordinate list is determined by
+the multiset of its coordinates modulo independent change of sign.
+Cancelling the common multiset supplied by \(\rho_m\) shows that
+\(\lambda\) and \(\nu\) belong to the same Weyl orbit. The
+[[node:unitary_shimura.distinguished_factor|uniqueness theorem for the distinguished factor]]
+with its fixed pseudospherical compact type therefore identifies
+\(\tau\) with
+\(J_{\operatorname{Mp}(2n,\mathbb R)}(\widetilde\delta,\nu)\).
+The latter is unitary, as required.
+
+Conversely, suppose that the metaplectic distinguished factor is
+unitarizable. Choose \(m=n+2\). The admitted induction principle (14.3)
+identifies its larger orthogonal lift with \(P_{n,m}(\nu)\).
+Because \(m\geq n\), the admitted stable-range theorem makes this lift
+unitarizable. Fact 1 then implies that \(J_{O(n+1,n)}(\nu)\) is
+unitarizable. This proves the converse for every complex parameter.
+
+The same-rank parameter theorem identifies these two representations
+under modified theta correspondence and proves nonvanishing. Howe
+duality makes the two directions inverse on the resulting irreducible
+representations. This proves the claimed bijection. \(\square\)
+
+**Corollary ([ABPTV, Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), a further mathematical consequence).** Let \(\pi\) be an irreducible
+admissible genuine representation of \(\operatorname{Mp}(2n,\mathbb R)\)
+containing \(\det^{1/2}\). Its Howe correspondent \(\theta(\pi)\) in
+the split odd-orthogonal group is nonzero, and
+\[
+\pi\text{ is unitarizable}
+\quad\Longleftrightarrow\quad
+\theta(\pi)\text{ is unitarizable}.
+\]
+
+**Proof.** The distinguished-factor theorem gives
+\(\pi\simeq J_{\operatorname{Mp}(2n,\mathbb R)}(\widetilde\delta,\nu)\)
+for some \(\nu\in\mathbb C^n\). The same-rank theta comparison
+identifies its correspondent with the corresponding spherical
+orthogonal representation, up to the fixed genuine character twist.
+That character is unitary, so the twist preserves unitarizability.
+The theorem proves the equivalence. Restriction from \(O(n+1,n)\) to
+\(SO(n+1,n)\) preserves the spherical distinguished factor and its
+unitarizability condition: both are compared through the common identity
+component \(SO(n+1,n)^0\), using [ABPTV, Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3). This gives the
+\(SO(n+1,n)\) formulation of [ABPTV, Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), without an assumption
+that the full real special orthogonal group is connected. \(\square\)
+
+The new Lean declarations establish Theorem 14.2 on the supplied distinguished
+families. This corollary additionally uses the parametrization of all the
+irreducible representations in its statement and the component comparison.
+No new formal proof of those additional assertions is claimed here.

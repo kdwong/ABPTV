@@ -1,30 +1,29 @@
 ---
 id: unitary_shimura.harish_chandra_modules
-title: "Harish-Chandra modules for a real Lie group and a compact group"
+title: Harish-Chandra modules for a real Lie group and a compact group
 kind: definition
 status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
-  - RepresentationTheory.RealCoveringGroups
+- RepresentationTheory.RealCoveringGroups
 uses:
-  - unitary_shimura.smooth_locally_finite
-  - unitary_shimura.invariant_hermitian_forms
-  - unitary_shimura.smooth_locally_finite_subrepresentations
-  - unitary_shimura.smooth_locally_finite_intertwiner_lifting
+- unitary_shimura.smooth_locally_finite
+- unitary_shimura.smooth_locally_finite_subrepresentations
+- unitary_shimura.smooth_locally_finite_intertwiner_lifting
 lean:
   repository: langlands
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraSubquotients
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraSubquotients
   declarations:
-    - Langlands.RealCoveringGroups.IsFinitelyGeneratedLieAction
-    - Langlands.RealCoveringGroups.envelopingAction_ι_apply
-    - Langlands.RealCoveringGroups.realLieAction
-    - Langlands.RealCoveringGroups.realLieAction_apply
-    - Langlands.RealCoveringGroups.IsHarishChandraModule
-    - Langlands.RealCoveringGroups.IsHarishChandraModule.isSmoothLocallyFinite
-    - Langlands.RealCoveringGroups.IsHarishChandraModule.isAdmissible
-    - Langlands.RealCoveringGroups.isHarishChandraModule_algebraAction_of_subquotient
+  - Langlands.RealCoveringGroups.IsFinitelyGeneratedLieAction
+  - Langlands.RealCoveringGroups.envelopingAction_ι_apply
+  - Langlands.RealCoveringGroups.realLieAction
+  - Langlands.RealCoveringGroups.realLieAction_apply
+  - Langlands.RealCoveringGroups.IsHarishChandraModule
+  - Langlands.RealCoveringGroups.IsHarishChandraModule.isSmoothLocallyFinite
+  - Langlands.RealCoveringGroups.IsHarishChandraModule.isAdmissible
+  - Langlands.RealCoveringGroups.isHarishChandraModule_algebraAction_of_subquotient
 verification:
   definition: accepted
   proof: accepted
@@ -32,18 +31,18 @@ verification:
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: Definition 5.5 and its following discussion, p. 718; Theorem 13.10, p.
-      738
+    locator: Definition 5.5 and its following discussion, p. 718; Theorem 13.10, p. 738
   - artifact: mit-18-757-2023-lecture5
-    locator: Definition 5.7, p. 30; finite-cover compact-group convention retained
-      explicitly
+    locator: Definition 5.7, p. 30; finite-cover compact-group convention retained explicitly
 generality:
   reviewed: true
-  prompt: "Are the compact differential and the adjoint action derived from the actual Lie groups?"
-  verdict: "Yes. The differential is the manifold derivative at the identity, the real Lie algebras are the actual tangent Lie algebras, and covariance uses the derivative of actual group conjugation. No independent algebraic substitute is assumed."
+  prompt: Are the compact differential and the adjoint action derived from the actual Lie groups?
+  verdict: Yes. The differential is the manifold derivative at the identity, the real Lie algebras are the
+    actual tangent Lie algebras, and covariance uses the derivative of actual group conjugation. No independent
+    algebraic substitute is assumed.
 tags:
-  - unitary-shimura
-  - abptv
+- unitary-shimura
+- abptv
 ---
 
 # Harish-Chandra modules for a real Lie group and a compact group

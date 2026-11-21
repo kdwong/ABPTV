@@ -27,6 +27,7 @@ lean:
     - Langlands.RealCoveringGroups.differentiatedInducedAction_eq_finiteOrbitDerivative
     - Langlands.RealCoveringGroups.differentiatedInducedAction_intertwiningMap_finiteOrbitDerivative
     - Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_comp_surjective
+    - Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_inducing_comp_surjective
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -96,6 +97,15 @@ For each real Lie algebra element \(X\), the value \((D_Xf)(g)\) is
 computed from the same function \(f\) and the same right translation in
 \(G\). Hence the identification commutes with \(D_X\). Complex linearity
 gives the assertion for the complexified Lie algebra. \(\square\)
+
+**Corollary.** Let $u:B'\to B$ be a surjective homomorphism. Replacing
+the inducing maps $\phi$ and $\sigma$ by $\phi\circ u$ and
+$\sigma\circ u$ gives the same smooth compact-finite functions
+and the same differentiated right action.
+
+**Proof.** Surjectivity identifies the two inducing conditions on
+functions on $G$. Smoothness and compact finiteness are therefore
+unchanged, and the derivative is taken on the same function. $\square$
 
 **Proposition.** Let \(i:K\to G\) be a smooth homomorphism of real Lie
 groups. Let \(S\) be a smooth finite-dimensional \(K\)-invariant subspace

@@ -1,3 +1,4 @@
+import Mathlib.Data.ZMod.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
@@ -7,6 +8,9 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormaliz
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootEndpointCommutator
 import LieGroups.HomomorphismLieAlgebra
+import LieGroups.HomomorphismUniqueness
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootProduct
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter
 
 /-!
 # Conjugation and centrality of normalized root elements
@@ -111,7 +115,8 @@ private theorem normalizedRootGenerator_map_eq_or_eq_neg
   have hf : f ≠ 0 := by
     intro hz
     apply hφ
-    ext X
+    apply DFunLike.ext
+    intro X
     change φ X = 0
     apply A.injective
     exact (DFunLike.congr_fun hz X).trans A.map_zero.symm
@@ -133,6 +138,99 @@ private theorem normalizedRootGenerator_map_eq_or_eq_neg
   exact ambient_cartan_root_generator_eq_or_eq_neg a ϑ ha β ψ f hψ hf heψ hef hτψ hτf
 
 end LieReflection
+
+section LinearCartanConjugation
+
+variable {EG HG G ET HT T EK HK : Type*}
+  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG] [CompleteSpace EG]
+  [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG}
+  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
+  [BoundarylessManifold IG G] [T2Space G]
+  [NormedAddCommGroup ET] [NormedSpace ℝ ET] [TopologicalSpace HT]
+  {IT : ModelWithCorners ℝ ET HT} [Group T] [TopologicalSpace T]
+  [ChartedSpace HT T] [LieGroup IT ∞ T]
+  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+  {IK : ModelWithCorners ℝ EK HK}
+
+local instance linearCartanConjugationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
+  rw [minSmoothness_of_isRCLikeNormedField]
+  exact ENat.LEInfty.out⟩
+
+local instance linearCartanConjugationFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
+  inferInstanceAs (FiniteDimensional ℝ EG)
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1800000 in
+/-- An element of the compact intersection with the split torus
+conjugates its normalized compact root curve to that curve or its
+parameter reversal.
+
+Blueprint: unitary_shimura.transported_root_rotations
+-/
+theorem normalizedRootRotation_conj_eq_or_reverse_of_torus_image
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
+    [ChartedSpace HK (cartanFixedSubgroup θ)] [LieGroup IK ∞ (cartanFixedSubgroup θ)]
+    [CompactSpace (cartanFixedSubgroup θ)]
+    (t : T →* G) (ht : ContMDiff IT IG ∞ t) (htc : ∀ u v : T, u * v = v * u)
+    (a : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [a.IsCartanSubalgebra]
+    [IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
+    (hta : (LieGroups.homLieDifferential (I := IT) (J := IG) t).toLinearMap.range = a.toSubmodule)
+    (ha : ∀ X : a, mulAutDifferential θ hθ hθi (X : GroupLieAlgebra IG G) = -(X : GroupLieAlgebra IG G))
+    (α : a.root) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)
+    (hφ : IsNormalizedRootHom (IG := IG) (IC := IK) a (cartanFixedSubgroup θ).subtype θ hθ hθi α φ)
+    (rot : ℝ → cartanFixedSubgroup θ)
+    (hr : IsNormalizedRootRotation (IG := IG) (IK := IK) (cartanFixedSubgroup θ).subtype φ rot)
+    (m : cartanFixedSubgroup θ) (hm : m.val ∈ t.range) :
+    (∀ s, m * rot s * m⁻¹ = rot s) ∨
+      (∀ s, m * rot s * m⁻¹ = rot (-s)) := by
+  let ad := LieGroups.lieAdjointEquiv (I := IG) m.val
+  obtain ⟨u, hu⟩ := hm
+  have hfix (X : a) : ad X.val = X.val := by
+    have hx : X.val ∈
+        (LieGroups.homLieDifferential (I := IT) (J := IG) t).toLinearMap.range := by
+      rw [hta]
+      exact X.property
+    obtain ⟨Y, hY⟩ := hx
+    have hconj : (MulAut.conj u).toMonoidHom = MonoidHom.id T := by
+      ext v
+      change u * v * u⁻¹ = v
+      rw [htc u v, mul_inv_cancel_right]
+    have hAd : LieGroups.lieAdjoint (I := IT) u Y = Y := by
+      simp only [LieGroups.lieAdjoint, hconj, LieGroups.homLieDifferential_id,
+        ContinuousLinearMap.id_apply]
+    have he := LieGroups.homLieDifferential_adjoint (I := IT) (J := IG) t ht u Y
+    change LieGroups.homLieDifferential (I := IT) (J := IG) t Y = X.val at hY
+    rw [hAd, hY, hu] at he
+    exact he.symm
+  have hmθ : θ m.val = m.val := m.property
+  let Z := normalizedRootGenerator φ
+  have hsign : ad Z = Z ∨ ad Z = -Z :=
+    normalizedRootGenerator_map_eq_or_eq_neg a (mulAutDifferential θ hθ hθi) ha ad
+      (LinearEquiv.refl ℝ a) hfix (mulAutDifferential_comm_lieAdjoint θ hθ hθi _ hmθ)
+      α α (fun _ ↦ rfl) φ φ hφ.2.1 hφ.2.2.2.1 hφ.2.2.2.2.2
+      hφ.2.1 hφ.2.2.2.1 hφ.2.2.2.2.2
+  let K := cartanFixedSubgroup θ
+  have hbase (s : ℝ) : (rot s).val = lieGroupExp (I := IG) (s • Z) := by
+    have h := oneParameter_eq_lieGroupExp (I := IG) (γ := fun t ↦ K.subtype (rot t))
+      (hφ.1.comp hr.1) (by rw [hr.2.1, map_one])
+      (fun t u ↦ (congrArg K.subtype (hr.2.2.1 t u)).trans (map_mul K.subtype _ _)) s
+    exact h.trans (congrArg (fun X : GroupLieAlgebra IG G ↦ lieGroupExp (I := IG) (s • X)) hr.2.2.2)
+  have hexp (s : ℝ) : m.val * (rot s).val * m.val⁻¹ = lieGroupExp (I := IG) (s • ad Z) := by
+    rw [hbase]
+    have he := lieGroupExp_naturality (I := IG) (J := IG) (MulAut.conj m.val).toMonoidHom
+      (LieGroups.contMDiff_conjugation (I := IG) m.val) (s • Z)
+    change _ = lieGroupExp (I := IG) (ad (s • Z)) at he
+    exact he.trans (congrArg (lieGroupExp (I := IG)) (ad.map_smul s Z))
+  rcases hsign with h | h
+  · exact Or.inl fun s ↦ Subtype.ext (by
+      change m.val * (rot s).val * m.val⁻¹ = (rot s).val
+      rw [hexp, h, ← hbase])
+  · exact Or.inr fun s ↦ Subtype.ext (by
+      change m.val * (rot s).val * m.val⁻¹ = (rot (-s)).val
+      rw [hexp, h, smul_neg, ← neg_smul, ← hbase])
+
+end LinearCartanConjugation
 
 section Reflection
 
@@ -216,12 +314,12 @@ variable {EG HG G E : Type*}
   [ChartedSpace HA (borelThetaIntersection θ B)]
   [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
+local instance normalizedRotationLieGroupRegularity : LieGroup IG (minSmoothness ℝ 3) G :=
   LieGroup.of_le (n := ∞) (by
     rw [minSmoothness_of_isRCLikeNormedField]
     exact ENat.LEInfty.out)
 
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
+local instance normalizedRotationLieAlgebraFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
   infer_instance
 
@@ -232,6 +330,23 @@ variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
     C B K M θ hθ hθi a φ γ)
 
 include hR
+
+omit [BoundarylessManifold IG G] [T2Space G] in
+private theorem lieAdjoint_fixes_normalized_cartan
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (x : C.preimage M) (h : a) :
+    LieGroups.lieAdjointEquiv (I := IG) (C.proj (x : E))
+      (h : GroupLieAlgebra IG G) = (h : GroupLieAlgebra IG G) := by
+  have hxM : C.proj (x : E) ∈ compactCartanIntersection θ B := by
+    rw [← hR.2.1]
+    exact x.property
+  have hA := hR.2.2.2.1
+  apply lieAdjoint_eq_self_of_centralizes_subgroup (borelThetaIntersection θ B)
+    (C.proj (x : E)) (hAcomm ⟨C.proj (x : E), hxM.1⟩) hA.1
+  let e := subgroupLieAlgebraEquiv (borelThetaIntersection θ B) hA
+  refine ⟨e.symm h, ?_⟩
+  exact (subgroupLieAlgebraEquiv_apply (borelThetaIntersection θ B) hA (e.symm h)).symm.trans
+    (congrArg (fun y : a ↦ (y : GroupLieAlgebra IG G)) (e.apply_symm_apply h))
 
 omit [BoundarylessManifold IG G] [T2Space G] in
 private theorem normalizedRootGenerator_lieAdjoint_eq_or_eq_neg
@@ -248,17 +363,8 @@ private theorem normalizedRootGenerator_lieAdjoint_eq_or_eq_neg
     rw [← hR.2.1]
     exact x.property
   have hxθ : θ (C.proj (x : E)) = C.proj (x : E) := hxM.2
-  have hA := hR.2.2.2.1
   have : IsTriangularizable ℝ a (GroupLieAlgebra IG G) := hR.2.2.2.2.1
-  have hfix : ∀ h : a, LieGroups.lieAdjointEquiv (I := IG) (C.proj (x : E))
-      (h : GroupLieAlgebra IG G) = (h : GroupLieAlgebra IG G) := by
-    intro h
-    apply lieAdjoint_eq_self_of_centralizes_subgroup (borelThetaIntersection θ B)
-      (C.proj (x : E)) (hAcomm ⟨C.proj (x : E), hxM.1⟩) hA.1
-    let e := subgroupLieAlgebraEquiv (borelThetaIntersection θ B) hA
-    refine ⟨e.symm h, ?_⟩
-    exact (subgroupLieAlgebraEquiv_apply (borelThetaIntersection θ B) hA (e.symm h)).symm.trans
-      (congrArg (fun y : a ↦ (y : GroupLieAlgebra IG G)) (e.apply_symm_apply h))
+  have hfix := lieAdjoint_fixes_normalized_cartan hR hAcomm x
   have hn := (hR.2.2.2.2.2 α).1
   exact normalizedRootGenerator_map_eq_or_eq_neg a (mulAutDifferential θ hθ hθi) ha
     (LieGroups.lieAdjointEquiv (I := IG) (C.proj (x : E))) (LinearEquiv.refl ℝ a) hfix
@@ -565,6 +671,335 @@ theorem nonempty_equiv_comp_rootRotation_pi_div_two_inv
         exact hcentral.symm.trans ((hrev Real.pi).trans
           (congrArg (fun k : C.preimage K ↦ (k : E)) (hγ.map_neg Real.pi)))
       exact Or.inr ⟨hinv, hmove⟩
+
+/-- A covering Cartan element commutes with the prescribed endpoint exactly
+when the endpoint is involutive or the projected element fixes the normalized
+compact root generator.
+
+Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
+-/
+theorem commute_prescribedRootElements_iff_lieAdjoint [IsTopologicalGroup E]
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi
+      (h : GroupLieAlgebra IG G) = -(h : GroupLieAlgebra IG G))
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (x : C.preimage M) (α : a.root) :
+    Commute x (prescribedRootElements hR α) ↔
+      (prescribedRootElements hR α : E) ^ 2 = 1 ∨
+        LieGroups.lieAdjoint (I := IG) (C.proj (x : E)) (normalizedRootGenerator (φ α)) =
+          normalizedRootGenerator (φ α) := by
+  let m := prescribedRootElements hR α
+  have hconj := normalizedRootRotation_conj_of_generators hR hp hi (x : E) α α
+  have hreverse (he : LieGroups.lieAdjoint (I := IG) (C.proj (x : E))
+      (normalizedRootGenerator (φ α)) = -normalizedRootGenerator (φ α)) :
+      (x : E) * (m : E) * (x : E)⁻¹ = (m : E)⁻¹ :=
+    (hconj.2 he Real.pi).trans
+      (congrArg (fun k : C.preimage K ↦ (k : E))
+        ((hR.2.2.2.2.2 α).2.1.map_neg Real.pi))
+  have hfixed (he : LieGroups.lieAdjoint (I := IG) (C.proj (x : E))
+      (normalizedRootGenerator (φ α)) = normalizedRootGenerator (φ α)) :
+      (x : E) * (m : E) * (x : E)⁻¹ = (m : E) := hconj.1 he Real.pi
+  have hcomm : Commute x m ↔ (x : E) * (m : E) * (x : E)⁻¹ = (m : E) := by
+    rw [mul_inv_eq_iff_eq_mul]
+    exact ⟨fun h ↦ congrArg (fun y : C.preimage M ↦ (y : E)) h.eq, fun h ↦ Subtype.ext h⟩
+  change Commute x m ↔ _
+  rw [hcomm]
+  constructor
+  · intro hx
+    rcases normalizedRootGenerator_lieAdjoint_eq_or_eq_neg hR ha hAcomm x α with he | he
+    · exact Or.inr he
+    · apply Or.inl
+      have hm := hx.symm.trans (hreverse he)
+      calc
+        (m : E) ^ 2 = (m : E) * (m : E) := pow_two _
+        _ = (m : E) * (m : E)⁻¹ := congrArg (fun y : E ↦ (m : E) * y) hm
+        _ = 1 := mul_inv_cancel _
+  · rintro (hsq | he)
+    · rcases normalizedRootGenerator_lieAdjoint_eq_or_eq_neg hR ha hAcomm x α with he | he
+      · exact hfixed he
+      · exact (hreverse he).trans (inv_eq_of_mul_eq_one_right ((pow_two _).symm.trans hsq))
+    · exact hfixed he
+
+omit hp hi [BoundarylessManifold IG G] [T2Space G] in
+/-- The action of the projected compact Cartan on the normalized compact
+root line is a sign character.
+
+Blueprint: unitary_shimura.projected_cartan_sign_generation
+-/
+theorem exists_normalizedRootGenerator_signHom
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi
+      (h : GroupLieAlgebra IG G) = -(h : GroupLieAlgebra IG G))
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (α : a.root) :
+    ∃ σ : M →* Multiplicative (ZMod 2), ∀ x : M,
+      σ x = 1 ↔ LieGroups.lieAdjoint (I := IG) (x : G)
+        (normalizedRootGenerator (φ α)) = normalizedRootGenerator (φ α) := by
+  classical
+  let Z := normalizedRootGenerator (φ α)
+  let A := LieGroups.lieAdjoint (I := IG) (G := G)
+  let u : Multiplicative (ZMod 2) := Multiplicative.ofAdd 1
+  have hu : u ≠ 1 := by decide
+  have hu₂ : u * u = 1 := by decide
+  have hZ : Z ≠ 0 := normalizedRootGenerator_ne_zero (φ α) (hR.2.2.2.2.2 α).1.2.1
+  have hne : -Z ≠ Z := by
+    intro h
+    have hz : (2 : ℝ) • Z = 0 := by
+      simpa only [neg_add_cancel, two_smul] using
+        (congrArg (fun Y ↦ Y + Z) h).symm
+    exact hZ ((smul_eq_zero.mp hz).resolve_left (by norm_num))
+  have hsign (x : M) : A (x : G) Z = Z ∨ A (x : G) Z = -Z := by
+    obtain ⟨y, hy⟩ := (preimageCover C M).surjective x
+    have hy' : C.proj (y : E) = (x : G) := congrArg Subtype.val hy
+    rw [← hy']
+    exact normalizedRootGenerator_lieAdjoint_eq_or_eq_neg hR ha hAcomm y α
+  have hmul (x y : M) : A ((x * y : M) : G) Z = A (x : G) (A (y : G) Z) := by
+    simp only [A, Subgroup.coe_mul, LieGroups.lieAdjoint_mul, ContinuousLinearMap.comp_apply]
+  let s (x : M) := if A (x : G) Z = Z then (1 : Multiplicative (ZMod 2)) else u
+  let σ : M →* Multiplicative (ZMod 2) :=
+    { toFun := s
+      map_one' := by simp [s, A, LieGroups.lieAdjoint_one]
+      map_mul' := fun x y ↦ by
+        change s (x * y) = s x * s y
+        unfold s
+        rw [hmul]
+        rcases hsign x with hx | hx <;> rcases hsign y with hy | hy <;>
+          simp [hx, hy, hne, hu₂] }
+  refine ⟨σ, fun x ↦ ?_⟩
+  change s x = 1 ↔ A (x : G) Z = Z
+  by_cases hx : A (x : G) Z = Z <;> simp [s, hx, hu]
+
+
+/-- When the prescribed endpoints generate the covering Cartan, its center
+is the subgroup whose adjoint action fixes the compact generators belonging
+to endpoints with nontrivial square.
+
+Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
+-/
+theorem mem_coveringCartan_center_iff_lieAdjoint [IsTopologicalGroup E]
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi
+      (h : GroupLieAlgebra IG G) = -(h : GroupLieAlgebra IG G))
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (hM : Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤)
+    (x : C.preimage M) :
+    x ∈ Subgroup.center (C.preimage M) ↔
+      ∀ α, (prescribedRootElements hR α : E) ^ 2 ≠ 1 →
+        LieGroups.lieAdjoint (I := IG) (C.proj (x : E)) (normalizedRootGenerator (φ α)) =
+          normalizedRootGenerator (φ α) := by
+  constructor
+  · intro hx α hsq
+    have hc : Commute x (prescribedRootElements hR α) :=
+      (Subgroup.mem_center_iff.mp hx (prescribedRootElements hR α)).symm
+    exact ((commute_prescribedRootElements_iff_lieAdjoint hR hp hi ha hAcomm x α).mp hc).resolve_left hsq
+  · intro hx
+    have he : Subgroup.closure (Set.range (prescribedRootElements hR)) ≤
+        Subgroup.centralizer ({x} : Set (C.preimage M)) := by
+      apply (Subgroup.closure_le _).mpr
+      rintro _ ⟨α, rfl⟩
+      apply Subgroup.mem_centralizer_iff.mpr
+      intro y hy
+      have hyx : y = x := Set.mem_singleton_iff.mp hy
+      subst y
+      apply (commute_prescribedRootElements_iff_lieAdjoint hR hp hi ha hAcomm x α).mpr
+      by_cases hsq : (prescribedRootElements hR α : E) ^ 2 = 1
+      · exact Or.inl hsq
+      · exact Or.inr (hx α hsq)
+    rw [hM] at he
+    apply Subgroup.mem_center_iff.mpr
+    intro y
+    exact (Subgroup.mem_centralizer_iff.mp (he (Subgroup.mem_top y)) x (by simp)).symm
+
+
+/-- If the projected element negates the normalized compact generator, its
+conjugate by the positive quarter rotation is multiplied by the endpoint.
+
+Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
+-/
+theorem quarterRotation_conj_eq_endpoint_mul_of_neg_lieAdjoint [IsTopologicalGroup E]
+    (x : C.preimage M) (α : a.root)
+    (he : LieGroups.lieAdjoint (I := IG) (C.proj (x : E)) (normalizedRootGenerator (φ α)) =
+      -normalizedRootGenerator (φ α)) :
+    let n : E := γ α (Real.pi / 2)
+    n * (x : E) * n⁻¹ = (prescribedRootElements hR α : E) * (x : E) := by
+  intro n
+  let m := prescribedRootElements hR α
+  have hγ := (hR.2.2.2.2.2 α).2.1
+  have hn : n ^ 2 = (m : E) := by
+    calc
+      n ^ 2 = (γ α (Real.pi / 2) : E) * (γ α (Real.pi / 2) : E) := pow_two n
+      _ = (γ α (Real.pi / 2 + Real.pi / 2) : E) :=
+        (congrArg (fun k : C.preimage K ↦ (k : E))
+          (hγ.2.2.1 (Real.pi / 2) (Real.pi / 2))).symm
+      _ = (m : E) := congrArg (fun t : ℝ ↦ (γ α t : E)) (by ring)
+  have hrev := (normalizedRootRotation_conj_of_generators hR hp hi (x : E) α α).2
+    he (-(Real.pi / 2))
+  rw [neg_neg, hγ.map_neg] at hrev
+  have hconj : (x : E) * n⁻¹ * (x : E)⁻¹ = n := hrev
+  calc
+    n * (x : E) * n⁻¹ = n * ((x : E) * n⁻¹) := mul_assoc _ _ _
+    _ = n * (n * (x : E)) := congrArg (fun y : E ↦ n * y) ((mul_inv_eq_iff_eq_mul).mp hconj)
+    _ = (m : E) * (x : E) := by rw [← mul_assoc, ← pow_two, hn]
+
+
+open scoped Classical in
+/-- Conjugation by the positive quarter rotation is determined by the sign
+of the projected adjoint action on the normalized compact generator.
+
+Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
+-/
+theorem quarterRotation_conj_eq_ite_of_lieAdjoint [IsTopologicalGroup E]
+    (x : C.preimage M) (α : a.root) (n : ℤ)
+    (he : LieGroups.lieAdjoint (I := IG) (C.proj (x : E)) (normalizedRootGenerator (φ α)) =
+      if Even n then normalizedRootGenerator (φ α) else -normalizedRootGenerator (φ α)) :
+    let w : E := γ α (Real.pi / 2)
+    w * (x : E) * w⁻¹ =
+      if Even n then (x : E) else (prescribedRootElements hR α : E) * (x : E) := by
+  intro w
+  by_cases hn : Even n
+  · rw [if_pos hn]
+    rw [if_pos hn] at he
+    have hcomm : Commute (x : E) w := (mul_inv_eq_iff_eq_mul).mp
+      ((normalizedRootRotation_conj_of_generators hR hp hi (x : E) α α).1 he (Real.pi / 2))
+    rw [← hcomm.eq, mul_assoc, mul_inv_cancel, mul_one]
+  · rw [if_neg hn]
+    rw [if_neg hn] at he
+    exact quarterRotation_conj_eq_endpoint_mul_of_neg_lieAdjoint hR hp hi x α he
+
+
+/-- A central element of the covering Cartan commutes with the whole root
+rotation whenever the prescribed endpoint has nontrivial square.
+
+Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
+-/
+theorem commute_rootRotation_of_mem_coveringCartan_center [IsTopologicalGroup E]
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi
+      (h : GroupLieAlgebra IG G) = -(h : GroupLieAlgebra IG G))
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (x : C.preimage M) (hx : x ∈ Subgroup.center (C.preimage M)) (α : a.root)
+    (hsq : (prescribedRootElements hR α : E) ^ 2 ≠ 1) (t : ℝ) :
+    Commute (x : E) (γ α t : E) := by
+  have hc : Commute x (prescribedRootElements hR α) :=
+    (Subgroup.mem_center_iff.mp hx (prescribedRootElements hR α)).symm
+  have hfix := ((commute_prescribedRootElements_iff_lieAdjoint hR hp hi ha hAcomm x α).mp hc)
+  exact (mul_inv_eq_iff_eq_mul).mp
+    ((normalizedRootRotation_conj_of_generators hR hp hi (x : E) α α).1
+      (hfix.resolve_left hsq) t)
+
+
+omit hi in
+/-- An element of the covering Cartan is globally central exactly when its
+projected adjoint action fixes every normalized compact root generator.
+
+Blueprint: unitary_shimura.original_compact_cartan_contains_center
+-/
+theorem mem_global_center_iff_fixes_normalized_generators
+    [IsTopologicalGroup E] [T2Space E] [ConnectedSpace E]
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (x : C.preimage M) :
+    (x : E) ∈ Subgroup.center E ↔
+      ∀ α, LieGroups.lieAdjoint (I := IG) (C.proj (x : E))
+        (normalizedRootGenerator (φ α)) = normalizedRootGenerator (φ α) := by
+  constructor
+  · intro hx α
+    let g := C.proj (x : E)
+    have hg : g ∈ Subgroup.center G := by
+      rw [center_eq_preimage_center_of_preconnected C] at hx
+      exact hx
+    have hc : (MulAut.conj g).toMonoidHom = MonoidHom.id G := by
+      apply MonoidHom.ext
+      intro y
+      change g * y * g⁻¹ = y
+      rw [← Subgroup.mem_center_iff.mp hg y, mul_assoc, mul_inv_cancel, mul_one]
+    change LieGroups.homLieDifferential (I := IG) (J := IG) (MulAut.conj g).toMonoidHom
+      (normalizedRootGenerator (φ α)) = normalizedRootGenerator (φ α)
+    rw [hc, LieGroups.homLieDifferential_id, ContinuousLinearMap.id_apply]
+  · intro hgen
+    let L := GroupLieAlgebra IG G
+    let g := C.proj ((x : C.preimage M) : E)
+    let A := LieGroups.lieAdjointEquiv (I := IG) g
+    have hfix : ∀ h : a, A (h : L) = (h : L) :=
+      lieAdjoint_fixes_normalized_cartan hR hAcomm x
+    have hgen' (α : a.root) :
+        A (normalizedRootGenerator (φ α)) = normalizedRootGenerator (φ α) := hgen α
+    let e : a.root → L := fun α ↦ φ α sl2E
+    have he (α : a.root) : A (e α) = e α := by
+      let H := φ α sl2H
+      let Z := normalizedRootGenerator (φ α)
+      have hH : A H = H := hfix ⟨H, (hR.2.2.2.2.2 α).1.2.2.1⟩
+      have hbr : ⁅H, Z⁆ = (2 : ℝ) • (φ α sl2E + φ α sl2F) := by
+        change ⁅φ α sl2H, normalizedRootGenerator (φ α)⁆ = _
+        have hF : ⁅sl2H, sl2F⁆ = -((2 : ℝ) • sl2F) := by
+          simpa only [two_smul] using sl2_isSl2Triple.lie_h_f_nsmul
+        rw [normalizedRootGenerator_eq, lie_sub, ← (φ α).map_lie, ← (φ α).map_lie,
+          sl2_isSl2Triple.lie_h_e_smul (R := ℝ), hF,
+          map_smul, map_neg, map_smul, sub_neg_eq_add, smul_add]
+      have heq : e α = (1 / 2 : ℝ) • Z + (1 / 4 : ℝ) • ⁅H, Z⁆ := by
+        rw [hbr]
+        change φ α sl2E = (1 / 2 : ℝ) • normalizedRootGenerator (φ α) + _
+        rw [normalizedRootGenerator_eq]
+        module
+      rw [heq, map_add, map_smul, map_smul, A.map_lie, hH, hgen' α]
+    have hne (α : a.root) : e α ≠ 0 := by
+      intro hz
+      have hf := (hR.2.2.2.2.2 α).1.2.2.2.2.2 sl2E
+      rw [sl2NegativeTranspose_E, map_neg, show φ α sl2E = 0 from hz, map_zero] at hf
+      exact normalizedRootGenerator_ne_zero (φ α) (hR.2.2.2.2.2 α).1.2.1
+        (by rw [normalizedRootGenerator_eq, show φ α sl2E = 0 from hz, neg_eq_zero.mp hf, sub_zero])
+    let : IsTriangularizable ℝ a L := hR.2.2.2.2.1
+    have hspan := sup_span_root_vectors_eq_top a e hne (fun α ↦
+      weightSpace_le_genWeightSpace L _ (hR.2.2.2.2.2 α).1.2.2.2.1)
+    let F : L →ₗ[ℝ] L := A.toLinearMap - LinearMap.id
+    have hker : a.toSubmodule ⊔ Submodule.span ℝ (Set.range e) ≤ F.ker := by
+      apply sup_le
+      · intro y hy
+        exact LinearMap.mem_ker.mpr (sub_eq_zero.mpr (hfix ⟨y, hy⟩))
+      · apply Submodule.span_le.mpr
+        rintro _ ⟨α, rfl⟩
+        exact LinearMap.mem_ker.mpr (sub_eq_zero.mpr (he α))
+    rw [hspan] at hker
+    have hAll (Y : L) : A Y = Y :=
+      sub_eq_zero.mp (LinearMap.mem_ker.mp (hker (Submodule.mem_top (x := Y))))
+    let : ConnectedSpace G := C.surjective.connectedSpace hp.continuous
+    let c := (MulAut.conj g).toMonoidHom
+    have hc : c = MonoidHom.id G := by
+      apply LieGroups.hom_eq_of_homLieDifferential_eq c (MonoidHom.id G)
+        (LieGroups.contMDiff_conjugation (I := IG) g) contMDiff_id
+      rw [LieGroups.homLieDifferential_id]
+      ext Y
+      exact hAll Y
+    rw [center_eq_preimage_center_of_preconnected C]
+    change g ∈ Subgroup.center G
+    apply Subgroup.mem_center_iff.mpr
+    intro y
+    have hy : g * y * g⁻¹ = y := DFunLike.congr_fun hc y
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using
+      (congrArg (fun q ↦ q * g) hy).symm
+
+
+
+
+/-- If every prescribed endpoint has nontrivial square, every element of the
+center of the covering Cartan is central in the connected covering group.
+
+Blueprint: unitary_shimura.covering_cartan_center_of_endpoint_squares
+-/
+theorem coveringCartan_center_le_global_center_of_endpoint_squares
+    [IsTopologicalGroup E] [T2Space E] [ConnectedSpace E]
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi
+      (h : GroupLieAlgebra IG G) = -(h : GroupLieAlgebra IG G))
+    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+    (hsq : ∀ α, (prescribedRootElements hR α : E) ^ 2 ≠ 1)
+    (x : Subgroup.center (C.preimage M)) :
+    ((x : C.preimage M) : E) ∈ Subgroup.center E := by
+  apply (mem_global_center_iff_fixes_normalized_generators hR hp hAcomm x).mpr
+  intro α
+  have hx : Commute (x : C.preimage M) (prescribedRootElements hR α) :=
+    (Subgroup.mem_center_iff.mp x.property (prescribedRootElements hR α)).symm
+  exact ((commute_prescribedRootElements_iff_lieAdjoint hR hp hi ha hAcomm x α).mp hx).resolve_left (hsq α)
 
 variable (f : a.root → (RealCoveringGroup.RealSL 2 →* G))
   (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f α))

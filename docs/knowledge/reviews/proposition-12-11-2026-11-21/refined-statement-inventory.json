@@ -1,0 +1,811 @@
+{
+  "unit": "named theorem or lemma; definitions and constructors are excluded",
+  "scope": "42 permanent Proposition 12.11 modules plus seven shared statements repaired or exposed in this task",
+  "counts": {
+    "verified": 100,
+    "remaining": 0
+  },
+  "total": 100,
+  "statements": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteChartComparison",
+      "declaration": "petiteWeylConstituents_eq_of_inducing_equiv",
+      "group": "common",
+      "line": 31,
+      "status": "verified",
+      "source_sha256": "fe0e4499e55c1efe85f8769fe49d8b0a9eb6237826c4df000890e1091f2c04ec"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteChartComparison",
+      "declaration": "petiteWeylConstituents_subset_of_smooth_identity",
+      "group": "common",
+      "line": 57,
+      "status": "verified",
+      "source_sha256": "fe0e4499e55c1efe85f8769fe49d8b0a9eb6237826c4df000890e1091f2c04ec"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteChartComparison",
+      "declaration": "petiteWeylConstituents_eq_of_smooth_identity_of_signed_rotations",
+      "group": "common",
+      "line": 80,
+      "status": "verified",
+      "source_sha256": "fe0e4499e55c1efe85f8769fe49d8b0a9eb6237826c4df000890e1091f2c04ec"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteChartComparison",
+      "declaration": "petiteWeylConstituents_eq_of_smooth_identity",
+      "group": "common",
+      "line": 105,
+      "status": "verified",
+      "source_sha256": "fe0e4499e55c1efe85f8769fe49d8b0a9eb6237826c4df000890e1091f2c04ec"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassBaseIndependence",
+      "declaration": "petiteIrreducibleWeylTypes_base_eq",
+      "group": "common",
+      "line": 12,
+      "status": "verified",
+      "source_sha256": "64a354d5b7682cee8c8d0dbcfd30f32f22b592f1822cd2a306250f597e086aed"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentStatement",
+      "declaration": "negates_original_splitCartan_lie",
+      "group": "common",
+      "line": 71,
+      "status": "verified",
+      "source_sha256": "a7595b069b5d018758a896919b035222918f921a324eba05884a50d61506113c"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentStatement",
+      "declaration": "original_normalized_rotations_eq_or_reverse",
+      "group": "common",
+      "line": 105,
+      "status": "verified",
+      "source_sha256": "a7595b069b5d018758a896919b035222918f921a324eba05884a50d61506113c"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentStatement",
+      "declaration": "existsUnique_petite_inducing_extension_for_family",
+      "group": "common",
+      "line": 143,
+      "status": "verified",
+      "source_sha256": "a7595b069b5d018758a896919b035222918f921a324eba05884a50d61506113c"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilies",
+      "declaration": "signedTwoRow_irreducible",
+      "group": "common",
+      "line": 39,
+      "status": "verified",
+      "source_sha256": "b4f5b472fac0730a530064b423d23840b73070ebadde54aaead21f07875256af"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilies",
+      "declaration": "irreducible_embedding_iff_equiv",
+      "group": "common",
+      "line": 48,
+      "status": "verified",
+      "source_sha256": "b4f5b472fac0730a530064b423d23840b73070ebadde54aaead21f07875256af"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassEquality",
+      "declaration": "petiteWeylConstituents_eq_of_iff",
+      "group": "common",
+      "line": 46,
+      "status": "verified",
+      "source_sha256": "e282863dc856bdfc54394c4887f17dfaf5b781f0eb9dfb5b9fed4cffd108545b"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanMultiplicityContainment",
+      "declaration": "nontrivial_compactMultiplicity_iff_contains",
+      "group": "common",
+      "line": 31,
+      "status": "verified",
+      "source_sha256": "4da48745e6013a7808689deb43aa90e560e4077df730796e65ab5e29cffa85b9"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassOccurrence",
+      "declaration": "weylTypeMk_mem_petiteWeylConstituents_iff_of_finite",
+      "group": "common",
+      "line": 39,
+      "status": "verified",
+      "source_sha256": "da2f98eb8b1de782c597b60d23340c44e70a439acb2ebe0894f651a3ba9d2ce0"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPetiteConstituents",
+      "declaration": "petiteWeylPullback_of_equiv",
+      "group": "common",
+      "line": 29,
+      "status": "verified",
+      "source_sha256": "de18b0d07240206dad96bdabcebc10cbca746f562b94b7a48ba92b9cde14142b"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPetiteConstituents",
+      "declaration": "typeBC_cartan_rank",
+      "group": "common",
+      "line": 41,
+      "status": "verified",
+      "source_sha256": "de18b0d07240206dad96bdabcebc10cbca746f562b94b7a48ba92b9cde14142b"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPetiteConstituents",
+      "declaration": "petiteWeyl_iff_signedSubset_or_twoRow",
+      "group": "common",
+      "line": 49,
+      "status": "verified",
+      "source_sha256": "de18b0d07240206dad96bdabcebc10cbca746f562b94b7a48ba92b9cde14142b"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPetiteConstituents",
+      "declaration": "embedding_iff_of_equiv",
+      "group": "common",
+      "line": 134,
+      "status": "verified",
+      "source_sha256": "de18b0d07240206dad96bdabcebc10cbca746f562b94b7a48ba92b9cde14142b"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPetiteConstituents",
+      "declaration": "petiteWeylConstituents_eq_of_signed_multiplicities",
+      "group": "common",
+      "line": 152,
+      "status": "verified",
+      "source_sha256": "de18b0d07240206dad96bdabcebc10cbca746f562b94b7a48ba92b9cde14142b"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBTableSixRows",
+      "declaration": "typeB_table_specht",
+      "group": "type B",
+      "line": 16,
+      "status": "verified",
+      "source_sha256": "217d6e1052e107ecacf888f98cf149decc59390a7938b19a4b3fc7c474999e85"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBTableSixRows",
+      "declaration": "typeB_table_subset",
+      "group": "type B",
+      "line": 22,
+      "status": "verified",
+      "source_sha256": "217d6e1052e107ecacf888f98cf149decc59390a7938b19a4b3fc7c474999e85"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBTableSixRowExhaustion",
+      "declaration": "irreducible_embeds_prod_iff",
+      "group": "type B",
+      "line": 18,
+      "status": "verified",
+      "source_sha256": "b448cc2e6337635dbfd9a43f1247a475c1573ce85dfc0beb87e8859708f1d820"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBTableSixRowExhaustion",
+      "declaration": "typeB_table_constituent",
+      "group": "type B",
+      "line": 39,
+      "status": "verified",
+      "source_sha256": "b448cc2e6337635dbfd9a43f1247a475c1573ce85dfc0beb87e8859708f1d820"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteConstituents",
+      "declaration": "typeB_petiteWeylConstituents_eq_of_tableSix",
+      "group": "type B",
+      "line": 39,
+      "status": "verified",
+      "source_sha256": "9abd60a04fd60fb4287cc3ff5ee511372c9cc1e546a5cb8eb30fadb8b6601d44"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentTarget",
+      "declaration": "OriginalCoveredPetiteConstituentEquality.for_normalized_family",
+      "group": "common",
+      "line": 63,
+      "status": "verified",
+      "source_sha256": "e8a377888bf24581bdd767716d5038d52fd74b1e8f2ced379ef31bd97b61efd1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentTarget",
+      "declaration": "OriginalCoveredPetiteConstituentEquality.for_prescribed_weyl",
+      "group": "common",
+      "line": 151,
+      "status": "verified",
+      "source_sha256": "e8a377888bf24581bdd767716d5038d52fd74b1e8f2ced379ef31bd97b61efd1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentTarget",
+      "declaration": "OriginalTypeBTableSix.constituentEquality",
+      "group": "common",
+      "line": 274,
+      "status": "verified",
+      "source_sha256": "e8a377888bf24581bdd767716d5038d52fd74b1e8f2ced379ef31bd97b61efd1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredCompactGenuineness",
+      "declaration": "compact_isGenuine_of_cartan_embedding",
+      "group": "common",
+      "line": 17,
+      "status": "verified",
+      "source_sha256": "fba9b6bc283fbcc031479c6fdfb0db975cd4a01e5ce55c17d7c77b7ef7384c58"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SimplyLacedPetiteConstituentNecessity",
+      "declaration": "isPetiteWeylRepresentation_of_genuineSimplyLacedOccurrence",
+      "group": "simply laced",
+      "line": 68,
+      "status": "verified",
+      "source_sha256": "f6b776194d1fb91442df1e4829a2b65c9144965068ecfb836cb07e580a34c469"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SimplyLacedPetiteConstituentRealization",
+      "declaration": "exists_injective_intertwiningMap_of_source_eq",
+      "group": "simply laced",
+      "line": 63,
+      "status": "verified",
+      "source_sha256": "4293a14b9763decf0df636cd0d9c4c809b75b3c4f5018812c599eb98279b7b82"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SimplyLacedPetiteConstituentRealization",
+      "declaration": "weylTypeMk_mem_genuineSimplyLacedPetiteConstituents",
+      "group": "simply laced",
+      "line": 75,
+      "status": "verified",
+      "source_sha256": "4293a14b9763decf0df636cd0d9c4c809b75b3c4f5018812c599eb98279b7b82"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SimplyLacedPetiteConstituents",
+      "declaration": "petiteWeylConstituents_eq_of_genuinePetiteCompactParametrization",
+      "group": "simply laced",
+      "line": 65,
+      "status": "verified",
+      "source_sha256": "1e694f0128df8dc2a21384de1e18a9170433e77e23c5d53399f5c6bb2641efae"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.EndpointPeriods",
+      "declaration": "AlgebraicDoubleCover.rotation_two_and_four_pi",
+      "group": "common",
+      "line": 13,
+      "status": "verified",
+      "source_sha256": "0937e3f4cf89b3169d2639b8cb23ac3ed7a38287636d9c8450f89e201f04e775"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimplyLacedPetiteConstituents",
+      "declaration": "exists_original_simplyLaced_petiteWeylConstituents",
+      "group": "simply laced",
+      "line": 71,
+      "status": "verified",
+      "source_sha256": "711fb0a896236215237b6dfa664188fb48f3fd9b5102e98b99abe8a98779ccbc"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCRotationDeterminantFromCoordinates",
+      "declaration": "exists_typeC_rotation_determinantWeights_of_coordinates",
+      "group": "type C",
+      "line": 45,
+      "status": "verified",
+      "source_sha256": "ad70e33ac50d8d882a028fa37f2965959eafdf11db2788c612f316f132029074"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDiagonalRecovery",
+      "declaration": "typeC_diagonalLieCartan_of_groupComparison",
+      "group": "type C",
+      "line": 18,
+      "status": "verified",
+      "source_sha256": "ffaf2fcf82b0e96d90f6c1ace0a62fc415384c3cad382c72c7776a7f4bb6ade4"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCoordinateReflections",
+      "declaration": "typeC_signedCoordinates_preserve_simple_reflections",
+      "group": "type C",
+      "line": 11,
+      "status": "verified",
+      "source_sha256": "8020e106573bae7b627cd04b6a18f69778bb46ca9646f63937666cfa897e9f99"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCBasedWeyl",
+      "declaration": "exists_typeC_based_weyl_of_prescribedQuarter",
+      "group": "type C",
+      "line": 58,
+      "status": "verified",
+      "source_sha256": "966ea69ca61c996e3bb3364810b3361bec2d8d9cf475f99c4b646b50d89ebead"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCHalfDeterminantLevel",
+      "declaration": "typeC_halfDeterminant_pseudospherical_level",
+      "group": "type C",
+      "line": 38,
+      "status": "verified",
+      "source_sha256": "3dc347ae4e622e88b315539e5bcb6bae6f21118e5033a0ae27d4c5086a18ee2d"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCWeylRecovery",
+      "declaration": "exists_original_typeC_metaplecticPetiteTable_and_basedWeyl_recovered",
+      "group": "type C",
+      "line": 80,
+      "status": "verified",
+      "source_sha256": "91aad796d00ba60134891f8b206dce3ee86f6c4b3b0cb0a377ec4f58022650ef"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPetiteConstituents",
+      "declaration": "evenWeight_injective",
+      "group": "type C",
+      "line": 50,
+      "status": "verified",
+      "source_sha256": "e881a1f812cb79bb5ade45233b2e3a7f502a938b61cd9869a9378f1bf405c952"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPetiteConstituents",
+      "declaration": "balancedWeight_injective",
+      "group": "type C",
+      "line": 67,
+      "status": "verified",
+      "source_sha256": "e881a1f812cb79bb5ade45233b2e3a7f502a938b61cd9869a9378f1bf405c952"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPetiteConstituents",
+      "declaration": "evenWeight_ne_positiveBalanced",
+      "group": "type C",
+      "line": 79,
+      "status": "verified",
+      "source_sha256": "e881a1f812cb79bb5ade45233b2e3a7f502a938b61cd9869a9378f1bf405c952"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPetiteConstituents",
+      "declaration": "typeC_petiteWeylConstituents_eq_of_metaplecticTable",
+      "group": "type C",
+      "line": 104,
+      "status": "verified",
+      "source_sha256": "e881a1f812cb79bb5ade45233b2e3a7f502a938b61cd9869a9378f1bf405c952"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteEqualSubgroups",
+      "declaration": "compactWeylEquivOfSubgroupEq_mk",
+      "group": "common",
+      "line": 29,
+      "status": "verified",
+      "source_sha256": "b650189c0f2c08b5e1c8b4300c645e47cda14316de3ee79a69428b75256d7193"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteEqualSubgroups",
+      "declaration": "petiteWeylConstituents_eq_of_equal_subgroups",
+      "group": "common",
+      "line": 43,
+      "status": "verified",
+      "source_sha256": "b650189c0f2c08b5e1c8b4300c645e47cda14316de3ee79a69428b75256d7193"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarInducingType",
+      "declaration": "isIrreducible_representation_on_complex",
+      "group": "common",
+      "line": 14,
+      "status": "verified",
+      "source_sha256": "551cca50f47698aced1ef57c3a778b1f2911138c958e856dbf2847a6cb498c19"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarInducingType",
+      "declaration": "nonempty_equiv_scalar_character_of_irreducible",
+      "group": "common",
+      "line": 33,
+      "status": "verified",
+      "source_sha256": "551cca50f47698aced1ef57c3a778b1f2911138c958e856dbf2847a6cb498c19"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCPetiteConstituents",
+      "declaration": "exists_original_typeC_petiteWeylConstituents",
+      "group": "type C",
+      "line": 56,
+      "status": "verified",
+      "source_sha256": "2e7e9b3467ed22ab0514dcc4a4bd9a668a18e3e06bce2b65bd066b3b7d2c368c"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteCartanAlternatives",
+      "declaration": "originalCoveredPetiteCartanAlternatives_of_cartanType",
+      "group": "common",
+      "line": 50,
+      "status": "verified",
+      "source_sha256": "bf8cd610980935f5ac1ae345d45225f7bb64597940663d14ae2d832cfce9cb41"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentsFromTableSix",
+      "declaration": "originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced_of_tableSix",
+      "group": "final assembly",
+      "line": 64,
+      "status": "verified",
+      "source_sha256": "dc042e699a8a14a1c856f793d9abbd4609ae6b18add4aa7c8e8bb5ab62a39912"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentsFromTableSix",
+      "declaration": "originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix",
+      "group": "final assembly",
+      "line": 121,
+      "status": "verified",
+      "source_sha256": "dc042e699a8a14a1c856f793d9abbd4609ae6b18add4aa7c8e8bb5ab62a39912"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalBasedWeyl",
+      "declaration": "exists_typeB_based_weyl_of_original_normalizerComparison",
+      "group": "type B",
+      "line": 103,
+      "status": "verified",
+      "source_sha256": "41ae920de3b326c891a8b38d88f7562b90ca1ae45f1707bba3dfbed6a37dd084"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalBasedWeyl",
+      "declaration": "exists_typeB_based_weyl_of_original_compactProduct",
+      "group": "type B",
+      "line": 177,
+      "status": "verified",
+      "source_sha256": "41ae920de3b326c891a8b38d88f7562b90ca1ae45f1707bba3dfbed6a37dd084"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalBasedWeyl",
+      "declaration": "typeB_compactProductNormalizerProjection_map_cartan",
+      "group": "type B",
+      "line": 214,
+      "status": "verified",
+      "source_sha256": "41ae920de3b326c891a8b38d88f7562b90ca1ae45f1707bba3dfbed6a37dd084"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLeftFactorRows",
+      "declaration": "exists_typeBOriginalLeftFactor_row",
+      "group": "type B",
+      "line": 72,
+      "status": "verified",
+      "source_sha256": "79c8f4708dd75932d74fc149308ec2e1850547251ca59670084ea97d55c7b7cc"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "signedQuotientOfCompactProduct",
+      "group": "type B",
+      "line": 94,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "exteriorRow_coordinate_ortho",
+      "group": "type B",
+      "line": 101,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "exteriorRow_coordinate_sq",
+      "group": "type B",
+      "line": 105,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "spinOnProductNormalizer_vector",
+      "group": "type B",
+      "line": 120,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "typeB_originalOddExteriorTableRow",
+      "group": "type B",
+      "line": 226,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "typeB_originalEvenExteriorMultiplicityAlternatives",
+      "group": "type B",
+      "line": 338,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "spinSign_mul_self",
+      "group": "type B",
+      "line": 382,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "spinSign_injective",
+      "group": "type B",
+      "line": 385,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "typeBHalfSpinSign_xor_parity",
+      "group": "type B",
+      "line": 391,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "typeB_originalEvenExteriorTableRow",
+      "group": "type B",
+      "line": 416,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "exists_typeB_rightCartanIntertwiner_of_originalMultiplicity",
+      "group": "type B",
+      "line": 473,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "typeB_originalSingleFactorTableRow",
+      "group": "type B",
+      "line": 573,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "exists_spinSign_of_square_eq_one",
+      "group": "type B",
+      "line": 614,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalTableRowMultiplicities",
+      "declaration": "exists_typeB_originalExteriorTableRow_for_inducing",
+      "group": "type B",
+      "line": 627,
+      "status": "verified",
+      "source_sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightSingleFactorRealization",
+      "declaration": "typeBRightCompactTwoRow_contravariantMultiplicity",
+      "group": "type B",
+      "line": 56,
+      "status": "verified",
+      "source_sha256": "8916e622c5b14e63f4cf9d9016b6c5126c8e600669a525b6759a8c48f4dd6bc9"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightSingleFactorRealization",
+      "declaration": "exists_typeBRightSingleFactorForTwoRow",
+      "group": "type B",
+      "line": 73,
+      "status": "verified",
+      "source_sha256": "8916e622c5b14e63f4cf9d9016b6c5126c8e600669a525b6759a8c48f4dd6bc9"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalSingleFactorExhaustion",
+      "declaration": "exists_typeB_originalSingleFactorTableRow_of_trivial_left",
+      "group": "type B",
+      "line": 63,
+      "status": "verified",
+      "source_sha256": "9dec28c695ecebb3bc80b24976e29ff30b0f33ca0b8427caa730bf4007f0f1c9"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalSingleFactorExhaustion",
+      "declaration": "exists_typeB_originalTableRow_of_petiteFactors",
+      "group": "type B",
+      "line": 132,
+      "status": "verified",
+      "source_sha256": "9dec28c695ecebb3bc80b24976e29ff30b0f33ca0b8427caa730bf4007f0f1c9"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "exists_levelZero_typeBOriginalTrivialFactor",
+      "group": "type B",
+      "line": 54,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "exists_levelOne_typeBOriginalExteriorFactor",
+      "group": "type B",
+      "line": 69,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "irreducible_typeBOriginalExteriorFactor",
+      "group": "type B",
+      "line": 98,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "exists_levelOne_typeBOriginalMiddleExteriorFactor",
+      "group": "type B",
+      "line": 113,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "originalSpin_coordinate_ortho",
+      "group": "type B",
+      "line": 168,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "originalSpin_coordinate_sq",
+      "group": "type B",
+      "line": 172,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "exists_levelHalf_typeBOriginalSpinOfClifford",
+      "group": "type B",
+      "line": 188,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "exists_levelHalf_typeBOriginalOddSpinFactor",
+      "group": "type B",
+      "line": 216,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPrescribedCompactFactors",
+      "declaration": "exists_levelHalf_typeBOriginalEvenHalfSpinFactor",
+      "group": "type B",
+      "line": 235,
+      "status": "verified",
+      "source_sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizedTableExhaustion",
+      "declaration": "exists_typeB_originalTableRow_of_normalized_family",
+      "group": "type B",
+      "line": 111,
+      "status": "verified",
+      "source_sha256": "f593d716cc24de5a529e1923d8c5c4a2747e7e6b106584b8690c1cf089aa8b40"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizedTableExhaustion",
+      "declaration": "exists_typeB_originalPetite_of_compactFactors",
+      "group": "type B",
+      "line": 243,
+      "status": "verified",
+      "source_sha256": "f593d716cc24de5a529e1923d8c5c4a2747e7e6b106584b8690c1cf089aa8b40"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizedTableExhaustion",
+      "declaration": "exists_typeB_originalPetiteForExteriorTableRow",
+      "group": "type B",
+      "line": 343,
+      "status": "verified",
+      "source_sha256": "f593d716cc24de5a529e1923d8c5c4a2747e7e6b106584b8690c1cf089aa8b40"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizedTableExhaustion",
+      "declaration": "exists_typeB_originalPetiteForSingleFactorTableRow",
+      "group": "type B",
+      "line": 531,
+      "status": "verified",
+      "source_sha256": "f593d716cc24de5a529e1923d8c5c4a2747e7e6b106584b8690c1cf089aa8b40"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeBTableSix",
+      "declaration": "OriginalTypeBTableSix.of_compactProduct",
+      "group": "final assembly",
+      "line": 88,
+      "status": "verified",
+      "source_sha256": "638639388fb324895235b003baed0d04c7d2ff4adc84999e6e23481e8675d041"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeBTableSix",
+      "declaration": "OriginalTypeBTableSix.of_normalized_compactProduct",
+      "group": "final assembly",
+      "line": 142,
+      "status": "verified",
+      "source_sha256": "638639388fb324895235b003baed0d04c7d2ff4adc84999e6e23481e8675d041"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeBTableSix",
+      "declaration": "exists_original_typeB_tableSix",
+      "group": "final assembly",
+      "line": 232,
+      "status": "verified",
+      "source_sha256": "638639388fb324895235b003baed0d04c7d2ff4adc84999e6e23481e8675d041"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituents",
+      "declaration": "originalCovered_proposition1211",
+      "group": "final assembly",
+      "line": 67,
+      "status": "verified",
+      "source_sha256": "75d81a9f2c05b14d590fe538350762721fea7939ed80b8f9c465937662c47f93"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituents",
+      "declaration": "originalCovered_proposition1211_for_normalized_family",
+      "group": "final assembly",
+      "line": 98,
+      "status": "verified",
+      "source_sha256": "75d81a9f2c05b14d590fe538350762721fea7939ed80b8f9c465937662c47f93"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilyPetiteness",
+      "declaration": "cartanMatrix_C_ne_zero_iff_B",
+      "group": "common",
+      "line": 20,
+      "status": "verified",
+      "source_sha256": "d5c1dc703a15de6cbca372973cc7bc52837f8eb4721d8b81aa3713374b46a4ad"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilyPetiteness",
+      "declaration": "signedSubset_and_twoRow_petite_of_based_weylEquiv",
+      "group": "common",
+      "line": 28,
+      "status": "verified",
+      "source_sha256": "d5c1dc703a15de6cbca372973cc7bc52837f8eb4721d8b81aa3713374b46a4ad"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan",
+      "declaration": "typeB_signedSubset_pair_eq_zero",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 1348,
+      "source_sha256": "41108f2ee2ac0b57dbf3911792b6a0efe71b1130880e9bee281166c558f2fbaf"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan",
+      "declaration": "typeB_unsignedSubset_pair_eq_zero",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 1361,
+      "source_sha256": "41108f2ee2ac0b57dbf3911792b6a0efe71b1130880e9bee281166c558f2fbaf"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan",
+      "declaration": "petite_of_labelled_pair_test",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 1637,
+      "source_sha256": "41108f2ee2ac0b57dbf3911792b6a0efe71b1130880e9bee281166c558f2fbaf"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan",
+      "declaration": "petite_comp_subrepresentation",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 1664,
+      "source_sha256": "41108f2ee2ac0b57dbf3911792b6a0efe71b1130880e9bee281166c558f2fbaf"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalProjectedRootRotations",
+      "declaration": "exists_typeB_referenceCompactCurves_with_weights",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 268,
+      "source_sha256": "f9ed2ef320fda5cd78cd508810084a246192511b5e270efa9185e3471a2dc372"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCartanClifford",
+      "declaration": "exists_spinCartan_coordinateEvenBasis_lift",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 335,
+      "source_sha256": "e18f25bf7786d4890d02c066962f7607c1f91be2c33d183adc648660199b370e"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFour",
+      "declaration": "compactMiddleExteriorProjection_surjective",
+      "group": "repaired shared prerequisites",
+      "status": "verified",
+      "line": 382,
+      "source_sha256": "c7a4740cdfbbe64273d70733e933ae844a910c6cc7d6c9bf940bed3ad19e2acc"
+    }
+  ]
+}

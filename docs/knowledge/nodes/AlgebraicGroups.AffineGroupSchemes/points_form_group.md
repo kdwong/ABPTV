@@ -2,7 +2,7 @@
 id: affine_group_schemes.points_form_group
 title: R-Points of a Group Scheme Form a Group
 kind: theorem
-status: admitted
+status: proved
 primary_topic: AlgebraicGroups.AffineGroupSchemes
 topics:
 - AlgebraicGroups.AffineGroupSchemes

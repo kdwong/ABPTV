@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationScheme
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
@@ -386,16 +387,6 @@ theorem algebraicCentralizer_realDifferential_range_eq_imaginaryParameterCentral
     rw [mfderiv_id]
     exact hfix
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem rmap_smooth {K G : Grp (Over S)}
-    [IsAffine K.X.left] [Smooth K.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
-    (i : K ⟶ G) : ContMDiff (Chart K) (Chart G) ∞ (rmap i) := by
-  let f := i.hom.hom.left
-  let : f.IsOver S := ⟨i.hom.hom.w⟩
-  let : IsMonHom (f.asOver S) := by
-    change IsMonHom i.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap K.X.left f
 
 private theorem rmap_comp {K L G : Grp (Over S)} (f : K ⟶ L) (g : L ⟶ G) :
     rmap (f ≫ g) = (rmap g).comp (rmap f) := by
@@ -415,7 +406,7 @@ private theorem rmap_differential_comp {K L G : Grp (Over S)}
   rw [rmap_comp]
   exact congrArg (fun D : Model K →L[ℝ] Model G ↦ D X)
     (LieGroups.homLieDifferential_comp (I := Chart K) (J := Chart L) (L := Chart G)
-      (rmap f) (rmap g) (rmap_smooth f) (rmap_smooth g))
+      (rmap f) (rmap g) (realGroupHom_smooth f) (realGroupHom_smooth g))
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
@@ -582,5 +573,6 @@ theorem imaginaryParameter_coroot_nonneg_iff_positive_or_vanishing_span
     · exact (root_imaginaryParameterElement_nonneg_iff a ν α.1
         (a.isNonZero_coe_root α)).mp (hpos α hp)
     · exact hz.ge
+
 
 end Langlands.RealCoveringGroups

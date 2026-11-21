@@ -9,8 +9,11 @@ topics:
 uses:
 - unitary_shimura.notation
 - unitary_shimura.pseudospherical_types
+- unitary_shimura.original_pseudospherical_central_character_bijection
 - unitary_shimura.multiplicity_weyl_action
+- unitary_shimura.petite_type_sets
 - unitary_shimura.associated_linear_group
+- unitary_shimura.original_petite_weyl_constituents
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -30,7 +33,7 @@ tags:
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Definition 9.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Proposition 9.2](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 726-727; [Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 729; [Proposition 11.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 729; [Proposition 12.11](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 736. This entry combines the definition of petite Weyl representations with the occurrence and comparison results proved in Sections 9-12. It is a collection of these assertions, not a new numbered ABPTV theorem.
 
 Use the [[node:unitary_shimura.notation|fixed root system and Weyl group]],
-and the [[node:unitary_shimura.multiplicity_weyl_action|multiplicity-space convention]].
+and the [[node:unitary_shimura.petite_type_sets|sets of petite compact types and their Weyl constituents]].
 
 **Definition ([ABPTV, Definition 9.1](https://doi.org/10.1090/S0894-0347-06-00530-3)).** A complex representation \(\sigma\)
 of a finite Weyl group \(W\) is **petite** if the following conditions hold.
@@ -61,7 +64,10 @@ equivalently its trivial pseudospherical character.
 **Proof.** For simply laced \(G\), [ABPTV, Proposition 11.1](https://doi.org/10.1090/S0894-0347-06-00530-3) constructs a bijection
 between irreducible genuine petite \(\widetilde K\)-types and pairs
 \((\widetilde\delta,\sigma)\), where \(\widetilde\delta\) is irreducible genuine
-pseudospherical and \(\sigma\) is irreducible petite. The construction starts
+pseudospherical and \(\sigma\) is irreducible petite. The
+[[node:unitary_shimura.original_pseudospherical_central_character_bijection|corrected Lemma 5.1(1)]]
+identifies the inducing type by its genuine central character in this
+simply laced case. The construction starts
 with the representation of \(\widetilde M'\) on
 \(F_{\widetilde\delta}\otimes E_\sigma\). Its extension to \(\widetilde K\)
 is uniquely determined by the level bound. Existence reduces to the
@@ -132,3 +138,9 @@ In a tuple, \(c^r\) denotes \(r\) consecutive coordinates equal to \(c\).
 These formulas follow by tensoring with \(\det^{\mp1/2}\) and applying
 [ABPTV, Lemma 12.4](https://doi.org/10.1090/S0894-0347-06-00530-3). This correction only reindexes the families and does not alter
 the equality of sets of Weyl constituents.
+
+**Remark (verification).** The nonlinear equality on the original
+connected cover is verified in
+[[node:unitary_shimura.original_petite_weyl_constituents|Petite Weyl constituents on the original nonlinear cover]].
+The present entry retains the additional linear comparison and its
+corollary as separate assertions.

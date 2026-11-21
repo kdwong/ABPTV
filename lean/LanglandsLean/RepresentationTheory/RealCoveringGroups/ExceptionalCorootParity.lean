@@ -96,20 +96,46 @@ theorem natCard_typeB_parity_quotient {ι : Type*} [Fintype ι]
   apply natCard_addQuotient_eq_two H f hker ⟨fun _ ↦ 1, hone⟩
   exact Int.cast_one
 
-/-- In type C the short coroots generate the even-sum lattice. In even
-rank the all-ones tuple lies in it, so adjoining that tuple leaves the
-quotient of order two.
+/-- In odd rank the radical of the type B coroot form consists of the
+even-coordinate tuples, so the quotient by the short coroots has order one.
 
 Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
 -/
-theorem natCard_typeC_parity_quotient {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (i₀ i₁ : ι) (hne : i₀ ≠ i₁) (hrank : Even (Fintype.card ι)) :
+theorem natCard_typeB_odd_parity_quotient {ι : Type*} [Fintype ι]
+    (i₀ : ι) (hrank : Odd (Fintype.card ι))
+    (L : AddSubgroup (ι → ℤ))
+    (hL : ∀ x, x ∈ L ↔ Even (∑ i, x i) ∧
+      ∀ y : ι → ℤ, Even (∑ i, y i) → Even (∑ i, x i * y i))
+    (H : AddSubgroup L)
+    (hH : ∀ x : L, x ∈ H ↔ ∀ i, Even (x.val i)) :
+    Nat.card (L ⧸ H) = 1 := by
+  have htop : H = ⊤ := by
+    apply top_unique
+    intro x _
+    obtain ⟨hsum, hpair⟩ := (hL x.val).mp x.property
+    have hparity := (forall_even_dotProduct_iff i₀ x.val).mp hpair
+    have hsum₀ := (cast_int_to_zmod_two_eq_zero_iff _).mpr hsum
+    push_cast at hsum₀
+    have hx₀ : (x.val i₀ : ZMod 2) = 0 := by
+      simpa only [hparity, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+        hrank.natCast_zmod_two, one_mul] using hsum₀
+    exact (hH x).mpr fun i ↦ (cast_int_to_zmod_two_eq_zero_iff _).mp
+      ((hparity i).trans hx₀)
+  rw [htop]
+  exact AddSubgroup.index_top
+
+/-- In type C the short coroots generate even-sum lattice, which has index two.
+
+Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
+-/
+theorem typeC_shortCoroot_closure_eq_evenSum {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (i₀ i₁ : ι) (hne : i₀ ≠ i₁) :
     let S : Set (ι → ℤ) :=
       {x | ∃ i j, i ≠ j ∧
         (x = Pi.single i 1 - Pi.single j 1 ∨ x = Pi.single i 1 + Pi.single j 1)}
     let H := AddSubgroup.closure S
     (∀ x, x ∈ H ↔ Even (∑ i, x i)) ∧
-      (fun _ : ι ↦ (1 : ℤ)) ∈ H ∧ Nat.card ((ι → ℤ) ⧸ H) = 2 := by
+      Nat.card ((ι → ℤ) ⧸ H) = 2 := by
   classical
   dsimp only
   let S : Set (ι → ℤ) :=
@@ -162,12 +188,28 @@ theorem natCard_typeC_parity_quotient {ι : Type*} [Fintype ι] [DecidableEq ι]
         rw [hf, cast_int_to_zmod_two_eq_zero_iff]
         simp [Pi.add_apply, Finset.sum_add_distrib]
   change (∀ x, x ∈ H ↔ Even (∑ i, x i)) ∧
-    (fun _ : ι ↦ (1 : ℤ)) ∈ H ∧ Nat.card ((ι → ℤ) ⧸ H) = 2
+    Nat.card ((ι → ℤ) ⧸ H) = 2
   have hmem (x : ι → ℤ) : x ∈ H ↔ Even (∑ i, x i) := by
     rw [← hker, AddMonoidHom.mem_ker, hf, cast_int_to_zmod_two_eq_zero_iff]
-  refine ⟨hmem, (hmem _).mpr ?_, natCard_addQuotient_eq_two H f hker (Pi.single i₀ 1) ?_⟩
-  · simpa using (show Even (Fintype.card ι : ℤ) by exact_mod_cast hrank)
-  · simp [hf]
+  exact ⟨hmem, natCard_addQuotient_eq_two H f hker (Pi.single i₀ 1) (by simp [hf])⟩
+
+/-- In type C the short coroots generate the even-sum lattice. In even
+rank the all-ones tuple lies in it, so adjoining that tuple leaves the
+quotient of order two.
+
+Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
+-/
+theorem natCard_typeC_parity_quotient {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (i₀ i₁ : ι) (hne : i₀ ≠ i₁) (hrank : Even (Fintype.card ι)) :
+    let S : Set (ι → ℤ) :=
+      {x | ∃ i j, i ≠ j ∧
+        (x = Pi.single i 1 - Pi.single j 1 ∨ x = Pi.single i 1 + Pi.single j 1)}
+    let H := AddSubgroup.closure S
+    (∀ x, x ∈ H ↔ Even (∑ i, x i)) ∧
+      (fun _ : ι ↦ (1 : ℤ)) ∈ H ∧ Nat.card ((ι → ℤ) ⧸ H) = 2 := by
+  obtain ⟨hmem, hcard⟩ := typeC_shortCoroot_closure_eq_evenSum i₀ i₁ hne
+  exact ⟨hmem, (hmem _).mpr (by
+    simpa using (show Even (Fintype.card ι : ℤ) by exact_mod_cast hrank)), hcard⟩
 
 /-- The short type B coroots generate the subgroup of the radical
 consisting of tuples with even coordinates.
@@ -288,5 +330,82 @@ theorem typeC_projected_shortCoroot_quotient
       ⟨Multiplicative.ofAdd (fun _ ↦ 1), hOne, rfl⟩
     rwa [AddSubgroup.toSubgroup_closure, MonoidHom.map_closure] at hmem
   · exact (natCard_quotient_projected_coroots S q hq hk').trans hCard
+
+/-- On the even-sum cocharacter lattice of type B, the half-sum character
+pairs to one with every positive short-root coroot. Every integral-coordinate
+character pairs evenly with the same coroot.
+
+Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
+-/
+theorem exists_typeB_character_odd_on_shortCoroots {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (Y : AddSubgroup (ι → ℤ)) (hY : ∀ x, x ∈ Y ↔ Even (∑ i, x i)) :
+    ∃ η : Y →+ ℤ, ∀ i, ∃ c : Y, (c : ι → ℤ) = Pi.single i 2 ∧ η c = 1 ∧
+      ∀ v : ι → ℤ, Even (∑ j, v j * c.val j) := by
+  let η : Y →+ ℤ := {
+    toFun := fun x ↦ (∑ j, x.val j) / 2
+    map_zero' := by simp
+    map_add' := fun x y ↦ by
+      change (∑ j, (x.val j + y.val j)) / 2 = (∑ j, x.val j) / 2 + (∑ j, y.val j) / 2
+      rw [Finset.sum_add_distrib]
+      obtain ⟨a, ha⟩ := (hY x.val).mp x.property
+      obtain ⟨b, hb⟩ := (hY y.val).mp y.property
+      omega }
+  refine ⟨η, fun i ↦ ?_⟩
+  have hc : (Pi.single i (2 : ℤ)) ∈ Y := (hY _).mpr (by simp)
+  let c : Y := ⟨Pi.single i (2 : ℤ), hc⟩
+  refine ⟨c, rfl, ?_, fun v ↦ ?_⟩
+  · change (∑ j, (Pi.single i (2 : ℤ) : ι → ℤ) j) / 2 = 1
+    simp
+  · change Even (∑ j, v j * (Pi.single i (2 : ℤ) : ι → ℤ) j)
+    have he : (∑ j, v j * (Pi.single i (2 : ℤ) : ι → ℤ) j) = v i * 2 := by
+      simp [Pi.single_apply, mul_ite]
+    rw [he]
+    exact ⟨v i, by ring⟩
+
+/-- In the standard coordinates of type F₄, the parity radical of the
+even-sum coroot lattice is generated by the short coroots (2e_i) and
+(e_1+e_2+e_3+e_4).
+
+Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
+-/
+theorem typeF4_radical_generated_by_shortCoroots
+    (L : AddSubgroup (Fin 4 → ℤ))
+    (hL : ∀ x, x ∈ L ↔ Even (∑ i, x i) ∧
+      ∀ y : Fin 4 → ℤ, Even (∑ i, y i) → Even (∑ i, x i * y i)) :
+    AddSubgroup.closure {x : L | (∃ i, x.val = Pi.single i 2) ∨
+      x.val = fun _ ↦ 1} = ⊤ := by
+  let S : Set L := {x : L | ∃ i, x.val = Pi.single i 2}
+  let H : AddSubgroup L := AddSubgroup.closure
+    {x : L | (∃ i, x.val = Pi.single i 2) ∨ x.val = fun _ ↦ 1}
+  have htwo (i : Fin 4) : (Pi.single i (2 : ℤ)) ∈ L := by
+    refine (hL _).mpr ⟨by simp, (forall_even_dotProduct_iff 0 _).mpr ?_⟩
+    have hz (j : Fin 4) : ((Pi.single i 2 : Fin 4 → ℤ) j : ZMod 2) = 0 := by
+      apply (cast_int_to_zmod_two_eq_zero_iff _).mpr
+      by_cases h : i = j <;> simp [h]
+    intro j
+    rw [hz j, hz 0]
+  let one : L := ⟨fun _ ↦ 1, (hL _).mpr ⟨by decide,
+    (forall_even_dotProduct_iff 0 _).mpr (fun _ ↦ rfl)⟩⟩
+  have hone : one ∈ H := AddSubgroup.subset_closure (Or.inr rfl)
+  have hSH : AddSubgroup.closure S ≤ H :=
+    (AddSubgroup.closure_le _).mpr fun _ hx ↦ AddSubgroup.subset_closure (Or.inl hx)
+  apply top_unique
+  intro x _
+  have hpar := (forall_even_dotProduct_iff 0 x.val).mp ((hL _).mp x.property).2
+  have heven (y : L) (hy : ∀ i, (y.val i : ZMod 2) = 0) : y ∈ H :=
+    hSH ((mem_typeB_shortCoroot_closure_iff L htwo y).mpr
+      fun i ↦ (cast_int_to_zmod_two_eq_zero_iff _).mp (hy i))
+  rcases (show (x.val 0 : ZMod 2) = 0 ∨ (x.val 0 : ZMod 2) = 1 by
+    generalize (x.val 0 : ZMod 2) = b
+    fin_cases b
+    · exact Or.inl rfl
+    · exact Or.inr rfl) with hzero | hone'
+  · exact heven x fun i ↦ (hpar i).trans hzero
+  · have hsub : x - one ∈ H := heven (x - one) fun i ↦ by
+      change ((x.val i - 1 : ℤ) : ZMod 2) = 0
+      rw [Int.cast_sub, Int.cast_one, hpar i, hone', sub_self]
+    simpa only [sub_add_cancel] using H.add_mem hsub hone
+
+
 
 end Langlands.RealCoveringGroups

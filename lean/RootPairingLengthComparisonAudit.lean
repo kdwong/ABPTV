@@ -1,0 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairingLengthComparison
+#print axioms Langlands.RealCoveringGroups.rootForm_root_self_eq_cast_of_pairingIn
+#print axioms Langlands.RealCoveringGroups.relativeRootLength_eq_real_ratio_of_pairingIn
+#print axioms Langlands.RealCoveringGroups.maximal_root_length_iff_of_pairingIn
+#print axioms Langlands.RealCoveringGroups.all_relativeRootLength_eq_one_iff_of_pairingIn
+#print axioms Langlands.RealCoveringGroups.isG2_iff_of_pairingIn

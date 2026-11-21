@@ -104,6 +104,44 @@ theorem finrank_intertwiningMap_coind_subrepresentation [FiniteDimensional ℂ V
 
 end Algebraic
 
+/-- If a compact type has irreducible restriction to the inducing subgroup,
+its occurrence in a subrepresentation of coinduction determines the
+irreducible inducing type.
+
+Blueprint: unitary_shimura.compact_induction_multiplicity_one
+-/
+theorem nonempty_equiv_restriction_of_coind_occurrence
+    {K U V : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
+    [AddCommGroup V] [Module ℂ V] (M : Subgroup K)
+    (μ : Representation ℂ K U) (δ : Representation ℂ M V)
+    [Representation.IsIrreducible (μ.comp M.subtype)] [Representation.IsIrreducible δ]
+    (W : Subrepresentation (Representation.coind M.subtype δ))
+    (f : μ.IntertwiningMap W.toRepresentation) (hf : f ≠ 0) :
+    Nonempty (Representation.Equiv (μ.comp M.subtype) δ) := by
+  have eval_translate (u : U) (k : K) :
+      (f (μ k u)).val.val 1 = (f u).val.val k := by
+    have h := congrArg (fun w : W.toSubmodule ↦ w.val.val (1 : K))
+      (f.isIntertwining μ W.toRepresentation k u)
+    change (f (μ k u)).val.val 1 = (f u).val.val (1 * k) at h
+    simpa only [one_mul] using h
+  let T : Representation.IntertwiningMap (μ.comp M.subtype) δ :=
+    ⟨(LinearMap.proj (1 : K)).comp
+        ((Representation.coindV M.subtype δ).subtype.comp
+          (W.toSubmodule.subtype.comp f.toLinearMap)), by
+      intro m
+      ext u
+      change (f (μ (m : K) u)).val.val 1 = δ m ((f u).val.val 1)
+      rw [eval_translate]
+      simpa only [mul_one, Subgroup.subtype_apply] using (f u).val.property m (1 : K)⟩
+  have hT : T ≠ 0 := by
+    intro h
+    apply hf
+    ext u k
+    change (f u).val.val k = 0
+    rw [← eval_translate]
+    exact DFunLike.congr_fun h (μ k u)
+  exact ⟨T.ofBijective ((Representation.IsIrreducible.bijective_or_eq_zero T).resolve_right hT)⟩
+
 section Smooth
 
 open scoped Manifold ContDiff

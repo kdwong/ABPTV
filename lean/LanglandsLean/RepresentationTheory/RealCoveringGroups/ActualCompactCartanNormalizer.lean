@@ -25,23 +25,6 @@ variable {E H K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [Group K] [TopologicalSpace K] [ChartedSpace H K] [LieGroup I ∞ K]
 
-private theorem adjoint_complex_one (z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
-    complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) (1 : K)) z = z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul c X => simp only [complexificationLieEquiv_tmul, LieGroups.lieAdjointEquiv_apply,
-      LieGroups.lieAdjoint_one, ContinuousLinearMap.id_apply]
-  | add z w hz hw => simp only [map_add, hz, hw]
-
-private theorem adjoint_complex_mul (g h : K) (z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
-    complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) (g * h)) z =
-      complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) g)
-        (complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) h) z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul c X => simp only [complexificationLieEquiv_tmul, LieGroups.lieAdjointEquiv_apply,
-      LieGroups.lieAdjoint_mul, ContinuousLinearMap.comp_apply]
-  | add z w hz hw => simp only [map_add, hz, hw]
 
 private theorem map_eq_iff_mem_of_lieEquiv
     {L : Type*} [LieRing L] [LieAlgebra ℂ L]
@@ -74,12 +57,12 @@ def compactCartanNormalizer (a : LieSubalgebra ℂ (ℂ ⊗[ℝ] GroupLieAlgebra
   carrier := {g | a.map (complexificationLieEquiv
     (LieGroups.lieAdjointEquiv (I := I) g)).toLieHom = a}
   one_mem' := (map_eq_iff_mem_of_lieEquiv a _).mpr fun x ↦ by
-    rw [adjoint_complex_one]
+    rw [complexifiedAdjoint_one]
   mul_mem' := by
     intro g h hg hh
     apply (map_eq_iff_mem_of_lieEquiv a _).mpr
     intro x
-    rw [adjoint_complex_mul, (map_eq_iff_mem_of_lieEquiv a _).mp hg,
+    rw [complexifiedAdjoint_mul, (map_eq_iff_mem_of_lieEquiv a _).mp hg,
       (map_eq_iff_mem_of_lieEquiv a _).mp hh]
   inv_mem' := by
     intro g hg
@@ -87,7 +70,7 @@ def compactCartanNormalizer (a : LieSubalgebra ℂ (ℂ ⊗[ℝ] GroupLieAlgebra
     intro x
     have h := (map_eq_iff_mem_of_lieEquiv a _).mp hg
       (complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) g⁻¹) x)
-    rw [← adjoint_complex_mul, mul_inv_cancel, adjoint_complex_one] at h
+    rw [← complexifiedAdjoint_mul, mul_inv_cancel, complexifiedAdjoint_one] at h
     exact h.symm
 
 /-- Membership supplies preservation by the same actual adjoint map.

@@ -8,7 +8,7 @@ import Mathlib.RingTheory.SimpleModule.Isotypic
 /-!
 # Induction from a genuine central character
 
-For a finite double cover of an abelian group, the representation induced from a
+For a double cover of an abelian group whose center has finite index, the representation induced from a
 genuine central character is a direct sum of copies of its unique irreducible
 representation. The multiplicity equals the dimension of that representation.
 
@@ -23,52 +23,18 @@ namespace Langlands.RealCoveringGroups
 open scoped MonoidAlgebra DirectSum
 
 private theorem finrank_coind_eq_index_mul
-    {E A : Type*} [Group E] [Finite E] [AddCommGroup A] [Module ℂ A]
-    [FiniteDimensional ℂ A] (S : Subgroup E) (σ : Representation ℂ S A) :
+    {E A : Type*} [Group E] [AddCommGroup A] [Module ℂ A]
+    [FiniteDimensional ℂ A] (S : Subgroup E) [S.FiniteIndex] (σ : Representation ℂ S A) :
     Module.finrank ℂ (Representation.coindV S.subtype σ) =
       S.index * Module.finrank ℂ A := by
   classical
-  let := QuotientGroup.rightRel S
   let Q := Quotient (QuotientGroup.rightRel S)
-  choose i hi using (Quotient.mk'_surjective (α := E))
-  let γ (g : E) : S := ⟨g * (i (Quotient.mk' g))⁻¹,
-    QuotientGroup.rightRel_apply.1 (Quotient.eq'.1 (hi (Quotient.mk' g)))⟩
-  have hmk (s : S) (g : E) : Quotient.mk' (s.1 * g) = Quotient.mk' g :=
-    Quotient.eq'.2 (QuotientGroup.rightRel_apply.2 (by simp))
-  have hγ (s : S) (g : E) : γ (s.1 * g) = s * γ g := by
-    ext
-    simp [mul_assoc, γ, hmk]
-  let f : Representation.coindV S.subtype σ →ₗ[ℂ] (Q → A) :=
-    LinearMap.pi fun q ↦ (LinearMap.proj (i q)).comp (Submodule.subtype _)
-  have hf : Function.Bijective f := by
-    constructor
-    · intro a b hab
-      apply Subtype.ext
-      funext g
-      have h := congrFun hab (Quotient.mk' g)
-      change a.1 (i (Quotient.mk' g)) = b.1 (i (Quotient.mk' g)) at h
-      have ha := a.2 (γ g) (i (Quotient.mk' g))
-      have hb := b.2 (γ g) (i (Quotient.mk' g))
-      simpa only [Subgroup.subtype_apply, γ, mul_assoc, inv_mul_cancel, mul_one] using
-        ha.trans ((congrArg (σ (γ g)) h).trans hb.symm)
-    · intro y
-      let x (g : E) : A := σ (γ g) (y (Quotient.mk' g))
-      have hx : x ∈ Representation.coindV S.subtype σ := by
-        intro s g
-        simp [x, ← Module.End.mul_apply, ← map_mul, hmk, hγ]
-      refine ⟨⟨x, hx⟩, ?_⟩
-      funext q
-      change σ (γ (i q)) (y (Quotient.mk' (i q))) = y q
-      have hγi : γ (i q) = 1 := by
-        ext
-        simp [γ, hi]
-      rw [hi, hγi, map_one]
-      rfl
-  let e := LinearEquiv.ofBijective f hf
-  let : Fintype Q := Fintype.ofFinite Q
+  let : Fintype (E ⧸ S) := Subgroup.fintypeQuotientOfFiniteIndex
+  let : Fintype Q := Fintype.ofEquiv _
+    (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
   calc
     Module.finrank ℂ (Representation.coindV S.subtype σ) =
-        Module.finrank ℂ (Q → A) := e.finrank_eq
+        Module.finrank ℂ (Q → A) := (coindEquivRightCosets S σ).finrank_eq
     _ = Nat.card Q * Module.finrank ℂ A := by
       rw [Module.finrank_pi_fintype]
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
@@ -78,10 +44,11 @@ private theorem finrank_coind_eq_index_mul
         Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel S)]
 
 private theorem exists_equiv_directSum_of_isIsotypic
-    {E V W : Type*} [Group E] [Finite E]
+    {E V W : Type*} [Group E]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     [AddCommGroup W] [Module ℂ W]
     (τ : Representation ℂ E V) (ρ : Representation ℂ E W)
+    [IsSemisimpleModule ℂ[E] τ.asModule]
     (h : IsIsotypicOfType ℂ[E] τ.asModule ρ.asModule) :
     ∃ n : ℕ, Nonempty (Representation.Equiv τ
       (Representation.directSum (fun _ : Fin n ↦ ρ))) := by
@@ -127,7 +94,7 @@ copies of its irreducible representation, with multiplicity equal to its dimensi
 Blueprint: unitary_shimura.induced_central_character
 -/
 theorem nonempty_equiv_ind_central_character
-    {G E V : Type*} [CommGroup G] [Group E] [Fintype E]
+    {G E V : Type*} [CommGroup G] [Group E] [(Subgroup.center E).FiniteIndex]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (C : RealCoveringGroup.AlgebraicDoubleCover G E) (ρ : Representation ℂ E V)
     [Representation.IsIrreducible ρ] {χ : Subgroup.center E →* ℂˣ}
@@ -142,6 +109,9 @@ theorem nonempty_equiv_ind_central_character
     Representation.coind (Subgroup.center E).subtype (centralCharacterRepresentation χ)
   let : AddCommGroup τ.asModule := inferInstanceAs (AddCommGroup U)
   have hτχ : HasCentralCharacter τ χ := has_central_character_coind χ
+  have : FiniteDimensional ℂ U :=
+    finiteDimensional_coind_of_finiteIndex (Subgroup.center E) (centralCharacterRepresentation χ)
+  have : IsSemisimpleModule ℂ[E] τ.asModule := hτχ.isSemisimpleModule
   have hisotypic : IsIsotypicOfType ℂ[E] τ.asModule ρ.asModule := by
     apply isIsotypic_of_equiv_ofModule τ ρ
     intro N hN

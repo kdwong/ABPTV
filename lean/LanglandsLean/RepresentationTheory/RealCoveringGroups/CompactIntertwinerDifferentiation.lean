@@ -32,7 +32,7 @@ differentials, without an ambient finite-generation assumption.
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
 theorem compact_intertwiner_differentiatedInduction_compact_differential
-    {E H EK HK G : Type*}
+    {E H EK HK G V : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H)
@@ -41,7 +41,9 @@ theorem compact_intertwiner_differentiatedInduction_compact_differential
     (B K : Subgroup G) (IK : ModelWithCorners ℝ EK HK)
     [ChartedSpace HK K] [LieGroup IK ∞ K]
     (hi : ContMDiff IK I ∞ (K.subtype : K → G))
-    (σ τ : Representation ℂ B ℂ) :
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V]
+    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
+    (σ τ : Representation ℂ B V) :
     let P := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype σ
     let Q := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype τ
     let dP := differentiatedInducedAction (I := I) K.subtype B.subtype σ
@@ -55,9 +57,6 @@ theorem compact_intertwiner_differentiatedInduction_compact_differential
   let P := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype σ
   let Q := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype τ
   let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
-  let : Module ℝ P.toSubmodule := Module.restrictScalars ℝ ℂ P.toSubmodule
-  let : IsScalarTower ℝ ℂ P.toSubmodule :=
-    IsScalarTower.restrictScalars ℝ ℂ P.toSubmodule
   intro T Y f
   have hρ := isSmoothLocallyFinite_smoothFiniteCoinduced I IK
     K.subtype B.subtype σ hi

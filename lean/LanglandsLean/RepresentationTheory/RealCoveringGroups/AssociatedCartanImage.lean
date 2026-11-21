@@ -162,7 +162,7 @@ variable {ι X Y : Type*} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Modu
 /-- The normalized form on the coroot space is characterized by
 `B(Γ λ, y) = ⟨λ,y⟩`.
 
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+Blueprint: unitary_shimura.normalized_coroot_form
 -/
 def normalizedCorootForm (long : ι) : BilinForm ℚ Y :=
   P.toLinearMap.comp (normalizedWeightToCoweight P long).symm.toLinearMap
@@ -222,7 +222,7 @@ private theorem normalizedCorootForm_mem_int [P.IsCrystallographic] (long : ι)
 form to the coroot lattice. The integers `t` are the reciprocals of the
 relative squared root lengths.
 
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+Blueprint: unitary_shimura.normalized_coroot_form
 -/
 def integralNormalizedCorootForm [P.IsCrystallographic] (long : ι)
     (t : ι → ℤ) (ht : ∀ i, (t i : ℚ) * relativeRootLength P long i = 1) :
@@ -239,6 +239,20 @@ def integralNormalizedCorootForm [P.IsCrystallographic] (long : ι)
     (Algebra.linearMap ℤ ℚ) (FaithfulSMul.algebraMap_injective ℤ ℚ)
     (normalizedCorootForm P long) (normalizedCorootForm_mem_int P long t ht) x y
 
+/-- Pairing a lattice element with a coroot in the normalized integral form
+is evaluation of the corresponding root times its reciprocal length factor. -/
+theorem integralNormalizedCorootForm_apply_coroot_right [P.IsCrystallographic]
+    (long : ι) (t : ι → ℤ) (ht : ∀ i, (t i : ℚ) * relativeRootLength P long i = 1)
+    (x : P.corootSpan ℤ) (i : ι) :
+    integralNormalizedCorootForm P long t ht x (P.corootSpanMem ℤ i) =
+      t i * P.root'In ℤ i x := by
+  apply Int.cast_injective (α := ℚ)
+  rw [Int.cast_mul, cast_integralNormalizedCorootForm, (normalizedCorootForm_isSymm P long).eq]
+  change normalizedCorootForm P long (P.coroot i) (x : Y) = _
+  rw [normalizedCorootForm_apply_coroot P long t ht]
+  congr 1
+  exact (P.algebraMap_root'In_apply ℤ i x).symm
+
 private theorem half_form_apply (long : ι)
     (B : BilinForm ℤ (P.corootSpan ℤ))
     (hB : ∀ x y : P.corootSpan ℤ, (B x y : ℚ) = normalizedCorootForm P long x y)
@@ -249,7 +263,7 @@ private theorem half_form_apply (long : ι)
 /-- In the dual case, the lattice map has image precisely the coroots whose
 pairings against the entire coroot lattice are even.
 
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+Blueprint: unitary_shimura.normalized_coroot_form
 -/
 theorem mem_range_associatedDualLatticeMap_iff (long : ι)
     (B : BilinForm ℤ (P.corootSpan ℤ))

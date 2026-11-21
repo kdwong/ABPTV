@@ -8,7 +8,6 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.lie_root_system
-  - unitary_shimura.highest_weight_spectral_comparison
 verification: {}
 ---
 

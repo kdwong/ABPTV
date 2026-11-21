@@ -1,3 +1,4 @@
+import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredImaginaryCorootConjugacy
 import Mathlib.LinearAlgebra.RootSystem.Finite.G2
@@ -75,20 +76,6 @@ private theorem g2_orthogonal_root_basis
     (fun h ↦ FaithfulSMul.algebraMap_injective ℤ ℝ
       (by rw [B.algebraMap_rootLength, B.algebraMap_rootLength]; exact h))
 
-private theorem stronglyOrthogonal_symm
-    {ι M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
-    (P : RootPairing ι ℝ M N) (i j : ι) (h : P.IsStronglyOrthogonal i j) :
-    P.IsStronglyOrthogonal j i := by
-  obtain ⟨hne, hn, hadd, hsub⟩ := h
-  refine ⟨hne.symm, ?_, ?_, ?_⟩
-  · intro he
-    exact hn (by rw [he, neg_neg])
-  · simpa only [add_comm] using hadd
-  · rintro ⟨k, hk⟩
-    apply hsub
-    refine ⟨P.reflectionPerm k k, ?_⟩
-    rw [P.root_reflectionPerm, P.reflection_apply_self, hk]
-    module
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in
@@ -121,7 +108,7 @@ theorem exists_g2_spanning_stronglyOrthogonal_family_intrinsic
     rcases hmax with hmax | hmax
     · exact isStronglyOrthogonal_of_rootLength_max_in_addSubgroup a B ⊤ u v
         (fun i _ ↦ hmax i) (by trivial) (by trivial) hvu0
-    · exact stronglyOrthogonal_symm P v u
+    · exact Langlands.RootData.stronglyOrthogonal_symm P v u
         (isStronglyOrthogonal_of_rootLength_max_in_addSubgroup a B ⊤ v u
           (fun i _ ↦ hmax i) (by trivial) (by trivial) huv0)
   have hS : (↑S : Set a.root).Pairwise P.IsStronglyOrthogonal := by
@@ -130,7 +117,7 @@ theorem exists_g2_spanning_stronglyOrthogonal_family_intrinsic
     rcases hi with hi | hi <;> rcases hj with hj | hj
     · exact (hij (hi.trans hj.symm)).elim
     · rw [hi, hj]; exact hso
-    · rw [hi, hj]; exact stronglyOrthogonal_symm P u v hso
+    · rw [hi, hj]; exact Langlands.RootData.stronglyOrthogonal_symm P u v hso
     · exact (hij (hi.trans hj.symm)).elim
   refine ⟨S, hS, ?_, ?_⟩
   · apply bot_unique

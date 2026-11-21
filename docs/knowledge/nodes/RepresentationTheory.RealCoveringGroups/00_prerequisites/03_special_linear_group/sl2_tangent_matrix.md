@@ -36,11 +36,15 @@ lean:
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_apply
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_symm_apply
   - Langlands.RealCoveringGroups.contMDiff_sl2Inclusion
+  - Langlands.RealCoveringGroups.mfderiv_sl2Entry_one
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_rotation_generator
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_map_lie
   - Langlands.RealCoveringGroups.sl2TangentLieEquiv
   - Langlands.RealCoveringGroups.contMDiff_sl2Diagonal
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_diagonal_generator
+  - Langlands.RealCoveringGroups.contMDiff_sl2Unipotent
+  - Langlands.RealCoveringGroups.sl2TangentLieEquiv_unipotent_generator
+  - Langlands.RealCoveringGroups.hasDerivAt_comp_sl2Unipotent
 ---
 
 # The tangent Lie algebra of the real special linear group and its standard generators
@@ -97,6 +101,13 @@ d\iota_1\bigl(dA_0(1)\bigr)=H,
 \qquad H=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
 \]
 This is the source differential used in the diagonal comparison preceding ABPTV (4.7), p. 711.
+
+The upper unipotent curve $U(u)=\begin{psmallmatrix}1&u\\0&1\end{psmallmatrix}$
+is also smooth in the original atlas. Its matrix derivative at zero is
+$E=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$. Hence its tangent is
+the inverse image of $E$ under $d\iota_1$. For any smooth map $f$ from
+$S$ to a real normed vector space, the derivative of $f\circ U$ at
+zero is $df_1\bigl((d\iota_1)^{-1}E\bigr)$ by the chain rule.
 
 **Proof.** Smoothness of the four matrix coefficients proves smoothness of the inclusion. Its expression in the global chart is
 $$

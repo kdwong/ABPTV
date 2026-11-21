@@ -13,10 +13,9 @@ uses:
 
 # Root Form and Positive Definiteness
 
-For a finite root pairing, there is a canonical `W`-invariant bilinear form on
-the weight space, the **root form**, which is positive definite on the span of
-roots. This is the algebraic analogue of the Killing form restricted to the
-Cartan subalgebra.
+For a finite root pairing, there is a canonical Weyl-invariant bilinear form
+on the weight space, the **root form**. Over an ordered field it is positive
+definite on the span of the roots.
 
 ## The Polarization map
 
@@ -37,19 +36,22 @@ theory. It lands in the span of coroots in \(N\).
 **Definition (Mathlib: `RootPairing.RootForm`).** The **root form** is the bilinear
 form \(B: M \times M \to R\) defined by
 \[
-  B(x, y) \;=\; \langle \Phi(x),\, y \rangle \;=\; \sum_{i : \iota} \langle x,\, \mathrm{coroot}(i) \rangle \cdot \langle y,\, \mathrm{coroot}(i) \rangle.
+  B(x, y) \;=\; \langle y,\, \Phi(x) \rangle \;=\; \sum_{i : \iota} \langle x,\, \mathrm{coroot}(i) \rangle \cdot \langle y,\, \mathrm{coroot}(i) \rangle.
 \]
 
 Equivalently, composing the polarization with the original perfect pairing:
-\(B = \langle \Phi(-), - \rangle\).
+\(B(x,y) = \langle y,\Phi(x)\rangle\).
 
-This mirrors the Killing form \(\kappa(x, y) = \mathrm{tr}(\mathrm{ad}(x) \circ
-\mathrm{ad}(y))\) on a semisimple Lie algebra: restricted to the Cartan subalgebra
-(identified with its dual via the roots), \(\kappa\) coincides with \(B\).
+For a split semisimple Lie algebra in characteristic zero with Cartan
+subalgebra $\mathfrak h$, the Killing form satisfies
+$$\kappa(H,H')=\sum_{\alpha}\alpha(H)\alpha(H')\qquad(H,H'\in\mathfrak h).$$
+This is the corresponding coroot-side form, which sums evaluations of roots
+on the Cartan. It must be distinguished from $B$ on the root space.
 
 ## Positive semidefiniteness
 
-**Theorem (Mathlib: `rootForm_self_sum_of_squares`).** For all \(x \in M\):
+**Theorem (Mathlib: `rootForm_self_sum_of_squares`).** Suppose that $R$ is
+an ordered field. For all \(x \in M\):
 \[
   B(x, x) \;=\; \sum_{i : \iota} \langle x,\, \mathrm{coroot}(i) \rangle^2 \;\ge\; 0.
 \]
@@ -72,7 +74,7 @@ rearrangement of the sum defining \(w \cdot \Phi(x)\).
 
 ## Positive definiteness on the root span
 
-**Theorem (Mathlib: `rootForm_pos_of_nonzero`, `rootForm_restrict_nondegenerate_of_ordered`).**
+**Theorem (Mathlib: `rootForm_pos_of_ne_zero`, `rootForm_restrict_nondegenerate_of_ordered`).**
 For a finite crystallographic root pairing over an ordered field, the root form \(B\)
 is **positive definite** on the \(R\)-span of the roots:
 \[
@@ -86,7 +88,7 @@ fields where \(B(x,x) = 0 \Rightarrow x = 0\) from the sum-of-squares).
 
 ## Consequences and applications
 
-The root form gives the span of roots a canonical structure of a Euclidean space:
+Over $\mathbb R$, the root form gives the span of roots a Euclidean inner product:
 
 1. **W as a Euclidean reflection group.** Since \(B\) is a \(W\)-invariant
    positive definite form on the root span, \(W\) embeds into the orthogonal
@@ -99,10 +101,10 @@ The root form gives the span of roots a canonical structure of a Euclidean space
    and the length ratios \(\|\alpha\|^2 / \|\beta\|^2 = B(\alpha,\alpha) / B(\beta,\beta)\)
    recover the classical geometry of the root system.
 
-3. **Connection to the Killing form.** For \(\mathfrak{g} = \mathrm{Lie}(G)\) a
-   semisimple Lie algebra over \(\mathbb{R}\) or \(\mathbb{C}\), the Killing form
-   \(\kappa|_{\mathfrak{h} \otimes \mathfrak{h}^*}\) agrees with the root form up
-   to a positive scalar, confirming that the root form is the "correct" inner product.
+3. **Connection to the Killing form.** The Cartan formula above follows
+   by taking the trace on the Cartan and the one-dimensional root spaces.
+   Over $\mathbb C$ it is a bilinear identity; it is not a positivity assertion
+   on the entire complex Cartan.
 
 ## Mathlib references
 
@@ -110,9 +112,10 @@ The root form gives the span of roots a canonical structure of a Euclidean space
 - `RootPairing.RootForm` — the bilinear form \(B\)
 - `rootForm_self_sum_of_squares` — positive semidefiniteness
 - `rootForm_reflection_reflection_apply` — Weyl invariance
-- `rootForm_pos_of_nonzero` — positivity on nonzero root-span elements
+- `rootForm_pos_of_ne_zero` — positivity on nonzero root-span elements
 - `rootForm_restrict_nondegenerate_of_ordered` — nondegeneracy over ordered fields
-- `Mathlib.LinearAlgebra.RootSystem.RootPositive` (or similar)
+- `Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear`
+- `Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate`
 
 ## Related nodes
 

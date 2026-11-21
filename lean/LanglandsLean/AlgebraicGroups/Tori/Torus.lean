@@ -135,11 +135,9 @@ theorem isTorusAlgebra_iff_gm_pow :
       ∃ n : ℕ, Nonempty ((E ⊗[k] A) ≃ₐc[E] AddMonoidAlgebra E (Fin n → ℤ)) := by
   sorry
 
-/- The twisted group algebra of a `Gal(E/k)`-lattice is a torus
-algebra. BLOCKED (not even statable yet): requires the
-`HopfAlgebra k (twistedGroupAlgebra k E M σ)` instance from the
-descent of the comultiplication — plan G0.C M3. Recorded here so the
-gap is visible at the definition site. -/
+/- The torus associated to a Galois lattice is constructed in
+`Classification.lean` using the descended Hopf structure on the twisted
+group algebra. -/
 
 end Torus
 

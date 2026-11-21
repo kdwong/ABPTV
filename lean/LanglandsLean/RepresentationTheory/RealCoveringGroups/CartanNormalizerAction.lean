@@ -31,7 +31,8 @@ variable {E H K V J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
 omit [I.Boundaryless] [T2Space K] in
-private theorem complexifiedAdjoint_one (z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
+/-- The identity acts identically under the complexified adjoint action. -/
+theorem complexifiedAdjoint_one (z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
     complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) (1 : K)) z = z := by
   induction z using TensorProduct.induction_on with
   | zero => exact map_zero _
@@ -41,7 +42,8 @@ private theorem complexifiedAdjoint_one (z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
   | add z w hz hw => simp only [map_add, hz, hw]
 
 omit [I.Boundaryless] [T2Space K] in
-private theorem complexifiedAdjoint_mul (g h : K)
+/-- Multiplication acts by composition under the complexified adjoint action. -/
+theorem complexifiedAdjoint_mul (g h : K)
     (z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
     complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) (g * h)) z =
       complexificationLieEquiv (LieGroups.lieAdjointEquiv (I := I) g)

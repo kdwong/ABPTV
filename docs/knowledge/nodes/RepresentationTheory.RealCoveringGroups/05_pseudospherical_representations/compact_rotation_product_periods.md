@@ -17,6 +17,7 @@ source:
 lean:
   repository: langlands
   modules:
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProductPeriods
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationDescent
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationTorusDescent

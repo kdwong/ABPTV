@@ -26,6 +26,26 @@ tags:
 
 # Auxiliary Theorems for the Symplectic Unitarity Equivalence
 
+**Admitted prerequisites.** The owner explicitly authorized admission of
+Facts 0(a), 0(b), 1, and 2 on 20 November 2026. The statements below are
+retained as the named hypotheses `h0a`, `h0b`, `h1`, and `h2` in the
+deduction of Theorem 14.2. Their proofs are not formalized here.
+The coordinate arguments of Lemmas 14.6 and 14.8 and the proofs of
+Facts 1 and 2 remain separate mathematical assertions.
+
+The owner also explicitly authorized admission of the external theta
+theorems listed below: Adams–Barbasch's induction principle with its
+joint-harmonics consequence (14.3), Li's stable-range preservation of
+unitarity, Li's low-rank unitary classification, the joint-harmonics
+comparison following (14.4), and Przebinda's infinitesimal-character
+correspondence (14.5). These theorems are assumed, rather than proved,
+in the formal deduction. The named hypotheses are `hinduction`,
+`hstable`, `hLi_harmonics`, and `hPrzebinda`; `hLi_harmonics` combines
+Li's conclusion with the stated joint-harmonics consequence.
+The predicate denoting low rank and the relation denoting a nonzero
+theta lift are supplied with these admitted statements; this deduction
+does not construct wavefront sets or oscillator representations.
+
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Facts 0(a)-0(b), 1, and 2, pp. 743-744; equations (14.3)-(14.5), pp. 744-745; Lemmas 14.6 and 14.8 and their proofs, pp. 745-750. This entry collects the auxiliary bounds, low-rank assertions, and positivity results used in Section 14. The paper gives distinct justifications for these assertions; their conjunction is not a single numbered ABPTV theorem.
 
 Fix the [[node:unitary_shimura.theta_correspondence|theta-correspondence choices]]

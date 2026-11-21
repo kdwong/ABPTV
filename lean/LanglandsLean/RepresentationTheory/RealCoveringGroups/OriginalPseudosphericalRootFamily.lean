@@ -300,7 +300,7 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in
 /-- The commutator formula for the prescribed endpoints on the original split Cartan.
 
-Blueprint: unitary_shimura.pseudospherical_weyl_invariance
+Blueprint: unitary_shimura.original_cartan_rank_one_calculations
 -/
 theorem exists_original_prescribedRootElements_commutator :
     let : IsClosedImmersion P.arrow.hom.hom.left := hP.1

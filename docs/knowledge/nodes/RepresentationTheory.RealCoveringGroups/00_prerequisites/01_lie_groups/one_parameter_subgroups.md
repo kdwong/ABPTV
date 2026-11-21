@@ -6,17 +6,17 @@ status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
-uses:
-- unitary_shimura.normalized_root_rotations
+uses: []
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: Integration paragraph following (4.3), p. 710; exponential formula (4.6),
-      p. 711
+    locator: Integration paragraph following (4.3), p. 710; exponential formula (4.6), p. 711
 generality:
   reviewed: true
-  prompt: Are all hypotheses and proper constituent restrictions explicit, without assuming the desired normalized root family?
-  verdict: The statement retains its exact stated scope and is not a witness for the full reductive root-rotation theorem.
+  prompt: Are all hypotheses and proper constituent restrictions explicit, without assuming the desired normalized
+    root family?
+  verdict: The statement retains its exact stated scope and is not a witness for the full reductive root-rotation
+    theorem.
 verification:
   statement: accepted
   proof: accepted

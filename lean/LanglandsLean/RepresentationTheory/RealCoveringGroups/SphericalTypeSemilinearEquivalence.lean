@@ -58,32 +58,6 @@ private theorem exists_algebraAction_equiv_of_semilinearEquiv
   exact ⟨eK, heC⟩
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem exists_original_quotient_image_semilinearEquiv
-    (E : A ≃ₐ[ℂ] B) (e : V ≃ₛₗ[E.toRingHom] W)
-    (P : Submodule A V) (N : Submodule A P) :
-    ∃ (R : Submodule B W) (S : Submodule B R),
-      Nonempty ((R ⧸ S) ≃ₛₗ[E.symm.toRingHom] (P ⧸ N)) := by
-  let sourceScalarSurjective : RingHomSurjective E.toRingHom := ⟨E.surjective⟩
-  let targetScalarSurjective : RingHomSurjective E.symm.toRingHom := ⟨E.symm.surjective⟩
-  let j : P →ₛₗ[E.toRingHom] W := e.toLinearMap.comp P.subtype
-  have hj : Function.Injective j := e.injective.comp Subtype.val_injective
-  let eP : P ≃ₛₗ[E.toRingHom] j.range := LinearEquiv.ofInjective j hj
-  let q : j.range →ₛₗ[E.symm.toRingHom] (P ⧸ N) :=
-    N.mkQ.comp eP.symm.toLinearMap
-  have hq : Function.Surjective q := N.mkQ_surjective.comp eP.symm.surjective
-  let l : (j.range ⧸ q.ker) →ₛₗ[E.symm.toRingHom] (P ⧸ N) :=
-    q.ker.liftQ q le_rfl
-  have hl : Function.Bijective l := by
-    refine ⟨LinearMap.ker_eq_bot.mp ?_, ?_⟩
-    · exact Submodule.ker_liftQ_eq_bot q.ker q le_rfl le_rfl
-    · intro y
-      obtain ⟨x, rfl⟩ := hq y
-      exact ⟨Submodule.Quotient.mk x, rfl⟩
-  let eQ : (j.range ⧸ q.ker) ≃ₛₗ[E.symm.toRingHom] (P ⧸ N) :=
-    { l, Equiv.ofBijective l hl with }
-  exact ⟨j.range, q.ker, ⟨eQ⟩⟩
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
 /-- An algebra isomorphism and its original ambient semilinear equivalence
 carry the distinguished spherical property to the original target quotients.

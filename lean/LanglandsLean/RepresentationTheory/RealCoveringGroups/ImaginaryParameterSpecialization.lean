@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
@@ -83,20 +84,6 @@ local instance normalFiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))
 
-private abbrev realHom {H G : Grp (Over S)} (f : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (Opposite.op pt)).hom
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem realHom_smooth {H G : Grp (Over S)}
-    [IsAffine H.X.left] [Smooth H.X.hom] [IsAffine G.X.left] [Smooth G.X.hom] (f : H ⟶ G) :
-    ContMDiff (Chart H) (Chart G) ∞ (realHom f) := by
-  let u := f.hom.hom.left
-  let : u.IsOver S := ⟨f.hom.hom.w⟩
-  let : IsMonHom (u.asOver S) := by
-    change IsMonHom f.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap H.X.left u
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
 /-- Conjugation by a real point of the ambient group gives a smooth
@@ -111,56 +98,56 @@ theorem exists_smooth_conjugation_realPoints_of_normal {K G : Grp (Over S)}
     [IsAffine (N : Grp (Over S)).X.left] [Smooth (N : Grp (Over S)).X.hom]
     (hN : IsNormalSubgroupScheme K N) (f : K ⟶ G) (p : pt ⟶ K.X) :
     let H := (N : Grp (Over S))
-    let q := realHom (N.arrow ≫ f)
+    let q := realGroupHom (N.arrow ≫ f)
     let D := LieGroups.homLieDifferential (I := Chart H) (J := Chart G) q
     ∃ c : (pt ⟶ H.X) ≃ₜ* (pt ⟶ H.X),
       ContMDiff (Chart H) (Chart H) ∞ c ∧ ContMDiff (Chart H) (Chart H) ∞ c.symm ∧
-      (∀ x : pt ⟶ H.X, realHom N.arrow (c x) = MulAut.conj p (realHom N.arrow x)) ∧
+      (∀ x : pt ⟶ H.X, realGroupHom N.arrow (c x) = MulAut.conj p (realGroupHom N.arrow x)) ∧
       ∀ v : Tangent H, D (LieGroups.homLieDifferential (I := Chart H) (J := Chart H)
-        c.toMulEquiv.toMonoidHom v) = LieGroups.lieAdjoint (I := Chart G) (realHom f p) (D v) := by
+        c.toMulEquiv.toMonoidHom v) = LieGroups.lieAdjoint (I := Chart G) (realGroupHom f p) (D v) := by
   let H := (N : Grp (Over S))
-  let i := realHom N.arrow
+  let i := realGroupHom N.arrow
   have hi : Function.Injective i := subgroupSchemePoints_injective K N pt
   obtain ⟨c, hc⟩ := exists_conjugation_restriction_of_normal N hN p
   obtain ⟨d, hd⟩ := exists_conjugation_restriction_of_normal N hN p⁻¹
   have hpoint (g : pt ⟶ K.X) (b : H ⟶ H)
       (hb : b.hom.hom ≫ N.arrow.hom.hom =
         N.arrow.hom.hom ≫ conjugationByRealPoint K.X.left g)
-      (x : pt ⟶ H.X) : i (realHom b x) = MulAut.conj g (i x) := by
+      (x : pt ⟶ H.X) : i (realGroupHom b x) = MulAut.conj g (i x) := by
     change (x ≫ b.hom.hom) ≫ N.arrow.hom.hom = _
     rw [Category.assoc, hb, ← Category.assoc, realPoint_comp_conjugationByRealPoint]
     rfl
   let e : (pt ⟶ H.X) ≃* (pt ⟶ H.X) := {
-    toFun := realHom c
-    invFun := realHom d
+    toFun := realGroupHom c
+    invFun := realGroupHom d
     left_inv := fun x ↦ hi (by
       rw [hpoint p⁻¹ d hd, hpoint p c hc]
       simp [MulAut.conj_apply, mul_assoc])
     right_inv := fun x ↦ hi (by
       rw [hpoint p c hc, hpoint p⁻¹ d hd]
       simp [MulAut.conj_apply, mul_assoc])
-    map_mul' := (realHom c).map_mul }
-  have hs := realHom_smooth c
-  have ht := realHom_smooth d
+    map_mul' := (realGroupHom c).map_mul }
+  have hs := realGroupHom_smooth c
+  have ht := realGroupHom_smooth d
   let C : (pt ⟶ H.X) ≃ₜ* (pt ⟶ H.X) := {
     toMulEquiv := e
     continuous_toFun := hs.continuous
     continuous_invFun := ht.continuous }
   refine ⟨C, hs, ht, hpoint p c hc, ?_⟩
   intro v
-  let q := realHom (N.arrow ≫ f)
-  have hq := realHom_smooth (N.arrow ≫ f)
-  let g := (MulAut.conj (realHom f p)).toMonoidHom
-  have hg := LieGroups.contMDiff_conjugation (I := Chart G) (realHom f p)
-  have hcomp : q.comp (realHom c) = g.comp q := by
+  let q := realGroupHom (N.arrow ≫ f)
+  have hq := realGroupHom_smooth (N.arrow ≫ f)
+  let g := (MulAut.conj (realGroupHom f p)).toMonoidHom
+  have hg := LieGroups.contMDiff_conjugation (I := Chart G) (realGroupHom f p)
+  have hcomp : q.comp (realGroupHom c) = g.comp q := by
     apply MonoidHom.ext
     intro x
-    change realHom f (i (realHom c x)) =
-      MulAut.conj (realHom f p) (realHom f (i x))
+    change realGroupHom f (i (realGroupHom c x)) =
+      MulAut.conj (realGroupHom f p) (realGroupHom f (i x))
     rw [hpoint p c hc]
     simp [MulAut.conj_apply]
   have hl := LieGroups.homLieDifferential_comp (I := Chart H) (J := Chart H) (L := Chart G)
-    (realHom c) q hs hq
+    (realGroupHom c) q hs hq
   have hr := LieGroups.homLieDifferential_comp (I := Chart H) (J := Chart G) (L := Chart G)
     q g hq hg
   rw [hcomp, hr] at hl
@@ -180,10 +167,10 @@ theorem adjoint_mem_range_realPointDifferential_of_normal {K G : Grp (Over S)}
     (hN : IsNormalSubgroupScheme K N) (f : K ⟶ G) (p : pt ⟶ K.X)
     (x : Tangent G)
     (hx : x ∈ (LieGroups.homLieDifferential (I := Chart (N : Grp (Over S)))
-      (J := Chart G) (realHom (N.arrow ≫ f))).toLinearMap.range) :
-    LieGroups.lieAdjoint (I := Chart G) (realHom f p) x ∈
+      (J := Chart G) (realGroupHom (N.arrow ≫ f))).toLinearMap.range) :
+    LieGroups.lieAdjoint (I := Chart G) (realGroupHom f p) x ∈
       (LieGroups.homLieDifferential (I := Chart (N : Grp (Over S)))
-        (J := Chart G) (realHom (N.arrow ≫ f))).toLinearMap.range := by
+        (J := Chart G) (realGroupHom (N.arrow ≫ f))).toLinearMap.range := by
   obtain ⟨c, _, _, _, hc⟩ := exists_smooth_conjugation_realPoints_of_normal N hN f p
   obtain ⟨v, rfl⟩ := hx
   exact ⟨_, hc v⟩
@@ -207,11 +194,11 @@ theorem imaginaryParameterSpecialization_differential_eq_zero
     (L : Subobject G) (hL : subgroupSchemePoints G L pt = imaginaryParameterGroupCentralizer a ν)
     (p : K ⟶ (L : Grp (Over S))) (s : (L : Grp (Over S)) ⟶ K) (hsp : s ≫ p = 𝟙 _) :
     LieGroups.homLieDifferential (I := Chart (N : Grp (Over S))) (J := Chart G)
-      (realHom (N.arrow ≫ p ≫ L.arrow)) = 0 := by
+      (realGroupHom (N.arrow ≫ p ≫ L.arrow)) = 0 := by
   let H := (N : Grp (Over S))
   let f := p ≫ L.arrow
-  let q := realHom (N.arrow ≫ f)
-  have hq := realHom_smooth (N.arrow ≫ f)
+  let q := realGroupHom (N.arrow ≫ f)
+  have hq := realGroupHom_smooth (N.arrow ≫ f)
   let d := LieGroups.homLieDifferential (I := Chart H) (J := Chart G) q
   let V := d.toLinearMap.range
   have hqL : q.range ≤ imaginaryParameterGroupCentralizer a ν := by
@@ -249,7 +236,7 @@ theorem imaginaryParameterSpecialization_differential_eq_zero
           rw [smul_lie, lie_smul, hx, smul_zero, smul_zero])
       rw [← hL] at hg
       obtain ⟨z, hz⟩ := (mem_subgroupSchemePoints_iff G L pt g).mp hg
-      have hzg : realHom f (z ≫ s.hom.hom) = g := by
+      have hzg : realGroupHom f (z ≫ s.hom.hom) = g := by
         change (z ≫ s.hom.hom) ≫ f.hom.hom = g
         rw [Category.assoc, show s.hom.hom ≫ f.hom.hom = L.arrow.hom.hom by
           have he : s ≫ f = L.arrow := by
@@ -344,7 +331,7 @@ theorem exists_cocharacterFiltration_imaginaryParameterRadical
     (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
     [LieModule.IsTriangularizable ℝ a (Tangent G)]
     (ha : (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (realHom j)).toLinearMap.range = a.toSubmodule)
+      (realGroupHom j)).toLinearMap.range = a.toSubmodule)
     (ν : a →ₗ[ℝ] ℂ) :
     ∃ (d : ℕ) (ρ : G ⟶ GeneralLinear.groupScheme ℝ d) (m : Fin d → ℤ)
       (c : Langlands.AlgebraicGeometry.𝔾ₘ RR ⟶ A) (P : Subobject G),
@@ -364,7 +351,7 @@ theorem exists_cocharacterFiltration_imaginaryParameterRadical
           (equalizerSubobject r (0 : (P : Grp (Over S)) ⟶ (P : Grp (Over S)))) := by
   let H : Tangent G := imaginaryParameterElement a ν
   have hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (realHom j)).toLinearMap.range := by
+      (realGroupHom j)).toLinearMap.range := by
     rw [ha]
     exact (imaginaryParameterElement a ν).property
   obtain ⟨d, ρ, m, c, P, hρ, hc, hP, hpoints, r, hr, s, p, _, hps, hsp, _⟩ :=
@@ -477,14 +464,14 @@ theorem exists_mulEquivHaarChar_conjugation_eq_exp_sum_roots
     [SecondCountableTopology (pt ⟶ (N : Grp (Over S)).X)]
     (mE : Measure (Model (N : Grp (Over S)))) [mE.IsAddHaarMeasure]
     (f : K ⟶ G) [IsClosedImmersion (N.arrow ≫ f).hom.hom.left]
-    (p : pt ⟶ K.X) (hp : realHom f p = lieGroupExp (I := Chart G) (Y : Tangent G))
+    (p : pt ⟶ K.X) (hp : realGroupHom f p = lieGroupExp (I := Chart G) (Y : Tangent G))
     (hV : (LieGroups.homLieDifferential (I := Chart (N : Grp (Over S)))
-      (J := Chart G) (realHom (N.arrow ≫ f))).toLinearMap.range =
+      (J := Chart G) (realGroupHom (N.arrow ≫ f))).toLinearMap.range =
         ⨆ i, (rootSpace a (α i).1).toSubmodule) :
     let H := (N : Grp (Over S))
     ∃ c : (pt ⟶ H.X) ≃ₜ* (pt ⟶ H.X),
       ContMDiff (Chart H) (Chart H) ∞ c ∧
-      (∀ x : pt ⟶ H.X, realHom N.arrow (c x) = MulAut.conj p (realHom N.arrow x)) ∧
+      (∀ x : pt ⟶ H.X, realGroupHom N.arrow (c x) = MulAut.conj p (realGroupHom N.arrow x)) ∧
       (mulEquivHaarChar c : ℝ≥0∞) = ENNReal.ofReal (Real.exp (∑ i, (α i).1 Y)) := by
   let H := (N : Grp (Over S))
   obtain ⟨c, hc, hci, hpoint, hDiff⟩ := exists_smooth_conjugation_realPoints_of_normal N hN f p
@@ -495,7 +482,7 @@ theorem exists_mulEquivHaarChar_conjugation_eq_exp_sum_roots
   let : IsMonHom (j.asOver S) := by
     change IsMonHom q.hom.hom
     infer_instance
-  let D := (LieGroups.homLieDifferential (I := Chart H) (J := Chart G) (realHom q)).toLinearMap
+  let D := (LieGroups.homLieDifferential (I := Chart H) (J := Chart G) (realGroupHom q)).toLinearMap
   have hDi : Function.Injective D := injective_mfderiv_realPointsMap_one H.X.left j
   let E := LinearEquiv.ofInjective D hDi
   let A := (LieGroups.homLieDifferential (I := Chart H) (J := Chart H)
@@ -521,7 +508,7 @@ theorem exists_mulEquivHaarChar_conjugation_eq_exp_sum_roots
     have hx : D (E.symm x) = (x : Tangent G) :=
       congrArg Subtype.val (E.apply_symm_apply x)
     calc
-      _ = LieGroups.lieAdjoint (I := Chart G) (realHom f p) (D (E.symm x)) := hDiff _
+      _ = LieGroups.lieAdjoint (I := Chart G) (realGroupHom f p) (D (E.symm x)) := hDiff _
       _ = T x := by rw [hp, hx]; rfl
   have hA : A.det = Real.exp (∑ i, (α i).1 Y) := by
     rw [← LinearMap.det_conj A E, hconj]
@@ -550,7 +537,7 @@ theorem exists_cartanExp_lift_of_imaginaryParameterCentralizer
     (L : Subobject G) (hL : subgroupSchemePoints G L pt = imaginaryParameterGroupCentralizer a ν)
     (f : K ⟶ G) (s : (L : Grp (Over S)) ⟶ K) (hs : s ≫ f = L.arrow) (Y : a) :
     ∃ z : pt ⟶ (L : Grp (Over S)).X,
-      realHom f (z ≫ s.hom.hom) = lieGroupExp (I := Chart G) (Y : Tangent G) := by
+      realGroupHom f (z ≫ s.hom.hom) = lieGroupExp (I := Chart G) (Y : Tangent G) := by
   obtain ⟨n, ρ₀, hρi, hρc⟩ := exists_faithful_continuous_matrixRepresentation G.X.left
   let M := Matrix (Fin n) (Fin n) ℝ
   let : CompleteSpace M := FiniteDimensional.complete ℝ M
@@ -599,7 +586,7 @@ theorem exists_imaginaryParameterLevi_conjugation_haarChar
     (mE : Measure (Model (U : Grp (Over S)))) [mE.IsAddHaarMeasure]
     [IsClosedImmersion (U.arrow ≫ f).hom.hom.left]
     (hV : (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S)))
-      (J := Chart G) (realHom (U.arrow ≫ f))).toLinearMap.range =
+      (J := Chart G) (realGroupHom (U.arrow ≫ f))).toLinearMap.range =
         ⨆ α : {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im},
           (rootSpace a α.1.1).toSubmodule)
     (Y : a) :
@@ -607,10 +594,10 @@ theorem exists_imaginaryParameterLevi_conjugation_haarChar
     letI : Fintype PositiveRoots := Fintype.ofFinite _
     let H := (U : Grp (Over S))
     ∃ (z : pt ⟶ (L : Grp (Over S)).X) (c : (pt ⟶ H.X) ≃ₜ* (pt ⟶ H.X)),
-      realHom f (z ≫ s.hom.hom) = lieGroupExp (I := Chart G) (Y : Tangent G) ∧
+      realGroupHom f (z ≫ s.hom.hom) = lieGroupExp (I := Chart G) (Y : Tangent G) ∧
       ContMDiff (Chart H) (Chart H) ∞ c ∧
-      (∀ x : pt ⟶ H.X, realHom U.arrow (c x) =
-        MulAut.conj (z ≫ s.hom.hom) (realHom U.arrow x)) ∧
+      (∀ x : pt ⟶ H.X, realGroupHom U.arrow (c x) =
+        MulAut.conj (z ≫ s.hom.hom) (realGroupHom U.arrow x)) ∧
       (mulEquivHaarChar c : ℝ≥0∞) = ENNReal.ofReal
         (Real.exp (∑ α : PositiveRoots, α.1.1 Y)) := by
   obtain ⟨z, hz⟩ := exists_cartanExp_lift_of_imaginaryParameterCentralizer a ν L hL f s hs Y
@@ -655,15 +642,15 @@ theorem exists_imaginaryParameterLevi_modularCharacter
     (mE : Measure (Model (U : Grp (Over S)))) [mE.IsAddHaarMeasure]
     [IsClosedImmersion (U.arrow ≫ f).hom.hom.left]
     (hV : (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S)))
-      (J := Chart G) (realHom (U.arrow ≫ f))).toLinearMap.range =
+      (J := Chart G) (realGroupHom (U.arrow ≫ f))).toLinearMap.range =
         ⨆ α : {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im},
           (rootSpace a α.1.1).toSubmodule)
     (Y : a) :
     let PositiveRoots := {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im}
     letI : Fintype PositiveRoots := Fintype.ofFinite _
     ∃ z : pt ⟶ (L : Grp (Over S)).X,
-      realHom f (realHom s z) = lieGroupExp (I := Chart G) (Y : Tangent G) ∧
-      (Measure.modularCharacter (realHom s z) : ℝ≥0∞) =
+      realGroupHom f (realGroupHom s z) = lieGroupExp (I := Chart G) (Y : Tangent G) ∧
+      (Measure.modularCharacter (realGroupHom s z) : ℝ≥0∞) =
         ENNReal.ofReal (Real.exp (∑ α : PositiveRoots, α.1.1 Y)) *
           (Measure.modularCharacter z : ℝ≥0∞) := by
   subst U
@@ -671,14 +658,14 @@ theorem exists_imaginaryParameterLevi_modularCharacter
   let H := (U : Grp (Over S))
   obtain ⟨e, he, _⟩ := exists_specializationKernel_realPointsHomeomorph r s p hps hsp
   let conjugation (z : pt ⟶ (L : Grp (Over S)).X) : (pt ⟶ H.X) ≃ₜ* (pt ⟶ H.X) :=
-    Classical.choose (exists_smooth_conjugation_realPoints_of_normal U hN f (realHom s z))
+    Classical.choose (exists_smooth_conjugation_realPoints_of_normal U hN f (realGroupHom s z))
   have hconj (z : pt ⟶ (L : Grp (Over S)).X) (x : pt ⟶ H.X) :
-      realHom U.arrow (conjugation z x) = MulAut.conj (realHom s z) (realHom U.arrow x) :=
+      realGroupHom U.arrow (conjugation z x) = MulAut.conj (realGroupHom s z) (realGroupHom U.arrow x) :=
     (Classical.choose_spec
-      (exists_smooth_conjugation_realPoints_of_normal U hN f (realHom s z))).2.2.1 x
+      (exists_smooth_conjugation_realPoints_of_normal U hN f (realGroupHom s z))).2.2.1 x
   have hcomm (z : pt ⟶ (L : Grp (Over S)).X) (x : pt ⟶ H.X) :
-      realHom s z * realHom U.arrow x =
-        realHom U.arrow (conjugation z x) * realHom s z := by
+      realGroupHom s z * realGroupHom U.arrow x =
+        realGroupHom U.arrow (conjugation z x) * realGroupHom s z := by
     rw [hconj, MulAut.conj_apply, inv_mul_cancel_right]
   obtain ⟨z, c, hz, _, hc, hchar⟩ :=
     exists_imaginaryParameterLevi_conjugation_haarChar a ν L hL f s hs U hN hUn mE hV Y
@@ -689,7 +676,7 @@ theorem exists_imaginaryParameterLevi_modularCharacter
     exact (hconj z x).trans (hc x).symm
   refine ⟨z, hz, ?_⟩
   rw [modularCharacter_eq_haarChar_mul_of_split
-    (realHom U.arrow) (realHom s) e he conjugation hcomm z, ENNReal.coe_mul, hcEq, hchar]
+    (realGroupHom U.arrow) (realGroupHom s) e he conjugation hcomm z, ENNReal.coe_mul, hcEq, hchar]
 
 end RestrictedCartanHaar
 

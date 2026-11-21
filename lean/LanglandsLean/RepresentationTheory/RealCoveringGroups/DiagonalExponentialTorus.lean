@@ -1,6 +1,6 @@
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorus
-import LanglandsLean.AlgebraicGroups.Tori.SplitTorusScheme
+import LanglandsLean.AlgebraicGroups.Tori.DiagonalWeightEmbedding
 import LanglandsLean.AlgebraicGroups.Tori.GeneralLinearWeightCocharacter
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.FreeModule.PID
@@ -92,96 +92,6 @@ private theorem eq_zero_of_forall_expWeightEvaluation (weights : M →+ (V →�
 open scoped TensorProduct
 open TauCeti
 
-variable {k : Type*} [Field k]
-
-@[instance_reducible]
-private def diagonalWeightComodule {n : ℕ} (w : Fin n → M) :
-    Comodule k (AddMonoidAlgebra k M) (Fin n → k) where
-  coact := (Pi.basisFun k (Fin n)).constr k fun j ↦
-    Pi.basisFun k (Fin n) j ⊗ₜ[k] AddMonoidAlgebra.single (w j) 1
-  coassoc := by
-    apply (Pi.basisFun k (Fin n)).ext
-    intro j
-    simp
-  lTensor_counit_comp_coact := by
-    apply (Pi.basisFun k (Fin n)).ext
-    intro j
-    simp
-
-private theorem diagonalWeightComodule_coefficientMatrix {n : ℕ} (w : Fin n → M) :
-    letI := diagonalWeightComodule (k := k) w
-    Comodule.coefficientMatrix (C := AddMonoidAlgebra k M) (Pi.basisFun k (Fin n)) =
-      Matrix.diagonal (fun j ↦ AddMonoidAlgebra.single (w j) (1 : k)) := by
-  let := diagonalWeightComodule (k := k) w
-  ext i j
-  rw [Comodule.coefficientMatrix_apply, Comodule.matrixCoefficient_def]
-  have hc : Comodule.coact (R := k) (C := AddMonoidAlgebra k M) (Pi.basisFun k (Fin n) j) =
-      Pi.basisFun k (Fin n) j ⊗ₜ[k] AddMonoidAlgebra.single (w j) 1 :=
-    (Pi.basisFun k (Fin n)).constr_basis k _ j
-  rw [hc]
-  by_cases h : i = j <;> simp [h, Module.Basis.coord_apply]
-
-private theorem surjective_coordinateBialgHom_of_span_eq_top {n : ℕ} (w : Fin n → M)
-    (hw : Submodule.span ℤ (Set.range w) = ⊤) :
-    letI := diagonalWeightComodule (k := k) w
-    Function.Surjective (Comodule.coordinateBialgHom (H := AddMonoidAlgebra k M)
-      (Pi.basisFun k (Fin n))) := by
-  let := diagonalWeightComodule (k := k) w
-  let φ := Comodule.coordinateBialgHom (H := AddMonoidAlgebra k M) (Pi.basisFun k (Fin n))
-  let L : AddSubgroup M :=
-    { carrier := {m | AddMonoidAlgebra.single m (1 : k) ∈ φ.toAlgHom.range}
-      zero_mem' := by
-        change AddMonoidAlgebra.single (0 : M) (1 : k) ∈ φ.toAlgHom.range
-        rw [← AddMonoidAlgebra.one_def]
-        exact φ.toAlgHom.range.one_mem
-      add_mem' := by
-        intro x y hx hy
-        change AddMonoidAlgebra.single (x + y) (1 : k) ∈ φ.toAlgHom.range
-        rw [← one_mul (1 : k), ← AddMonoidAlgebra.single_mul_single]
-        exact φ.toAlgHom.range.mul_mem hx hy
-      neg_mem' := by
-        rintro m ⟨a, ha⟩
-        refine ⟨HopfAlgebra.antipode k a, ?_⟩
-        change φ (HopfAlgebra.antipode k a) = AddMonoidAlgebra.single (-m) (1 : k)
-        rw [BialgHomClass.map_antipode, show φ a = AddMonoidAlgebra.single m (1 : k) from ha,
-          AddMonoidAlgebra.antipode_single, HopfAlgebra.antipode_one] }
-  have hweights : Set.range w ⊆ L := by
-    rintro _ ⟨j, rfl⟩
-    refine ⟨GeneralLinear.coordinateHopfAlgebraAlgEquiv k n
-      (GeneralLinear.coordinateRingMap k n (MvPolynomial.X (j, j))), ?_⟩
-    exact (Comodule.coordinateBialgHom_X (Pi.basisFun k (Fin n)) j j).trans (by
-      rw [diagonalWeightComodule_coefficientMatrix (k := k) w, Matrix.diagonal_apply_eq])
-  have hL := (AddSubgroup.closure_le L).mpr hweights
-  rw [← Submodule.span_int_eq_addSubgroupClosure, hw] at hL
-  intro a
-  suffices a ∈ φ.toAlgHom.range from this
-  induction a using AddMonoidAlgebra.induction_on with
-  | of m =>
-      exact hL (by simp : m ∈ (⊤ : Submodule ℤ M).toAddSubgroup)
-  | add a b ha hb =>
-      exact φ.toAlgHom.range.add_mem ha hb
-  | smul c a ha =>
-      exact φ.toAlgHom.range.smul_mem ha c
-
-/-- A generating family of lattice weights gives a surjective coordinate morphism
-from the general linear group, with the prescribed diagonal entries on points. -/
-private theorem exists_surjective_diagonalWeight_bialgHom {n : ℕ} (w : Fin n → M)
-    (hw : Submodule.span ℤ (Set.range w) = ⊤) :
-    ∃ φ : GeneralLinear.coordinateHopfAlgebra k n →ₐc[k] AddMonoidAlgebra k M,
-      Function.Surjective φ ∧
-      ∀ (B : Type*) [CommRing B] [Algebra k B] (e : AddMonoidAlgebra k M →ₐ[k] B),
-        (GeneralLinear.pointsMulEquiv n (WithConv.toConv (e.comp φ.toAlgHom)) :
-          Matrix (Fin n) (Fin n) B) =
-          Matrix.diagonal (fun i ↦ e (AddMonoidAlgebra.single (w i) 1)) := by
-  let := diagonalWeightComodule (k := k) w
-  refine ⟨Comodule.coordinateBialgHom (Pi.basisFun k (Fin n)),
-    surjective_coordinateBialgHom_of_span_eq_top (k := k) w hw, ?_⟩
-  intro B _ _ e
-  rw [AlgHom.pointsMulEquiv_comp_coordinateBialgHom,
-    diagonalWeightComodule_coefficientMatrix (k := k) w]
-  exact Matrix.diagonal_map (f := e) (map_zero e)
-
-
 section Scheme
 
 open _root_.AlgebraicGeometry CategoryTheory Opposite
@@ -192,89 +102,8 @@ open scoped CategoryTheory.MonObj
 universe u
 
 set_option backward.isDefEq.respectTransparency false in
-private def diagonalSpectrumIso {K L : Type u} [Field K] [AddCommGroup L] :
-    Grp.mk (diagGroupOver (.of K) L) ≅
-      (_root_.AlgebraicGeometry.hopfSpec (.of K)).obj
-        (op (CommHopfAlgCat.of K (AddMonoidAlgebra K L))) := by
-  let R : CommRingCat.{u} := CommRingCat.of K
-  let H := AddMonoidAlgebra K L
-  let Y := (_root_.AlgebraicGeometry.hopfSpec R).obj (op (CommHopfAlgCat.of K H))
-  let E : yonedaGrp.obj Y ≅ pointsPresheaf R H :=
-    NatIso.ofComponents (fun T ↦ by
-      letI : Algebra K Γ(T.unop.left, ⊤) := gammaAlgebra R T.unop
-      letI : Group (H →ₐ[K] Γ(T.unop.left, ⊤)) := AlgHomGroup.instGroup
-      let conv : WithConv (H →ₐ[K] Γ(T.unop.left, ⊤)) ≃*
-          (H →ₐ[K] Γ(T.unop.left, ⊤)) :=
-        { toEquiv := WithConv.equiv _
-          map_mul' := by intro a b; rfl }
-      exact MulEquiv.toGrpIso
-        ((TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv H T.unop).trans conv))
-      (by
-        intro T U f
-        apply GrpCat.hom_ext
-        apply MonoidHom.ext
-        intro p
-        let : Algebra K Γ(T.unop.left, ⊤) := gammaAlgebra R T.unop
-        let : Algebra K Γ(U.unop.left, ⊤) := gammaAlgebra R U.unop
-        change (WithConv.ofConv
-          (TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv H U.unop (f.unop ≫ p))) =
-            (gammaAlgHom R f.unop).comp (WithConv.ofConv
-              (TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv H T.unop p))
-        rw [TauCeti.CommHopfAlgCat.schemePointsAlgΓMulEquiv_precomp]
-        rfl)
-  exact yonedaGrpFullyFaithful.preimageIso
-    ((yonedaGrpObjIsoOfRepresentableBy (diagGroupOver R L) (pointsPresheaf R H)
-      (specRepresentability R H)).trans E.symm)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A generating family of lattice weights embeds the associated split torus
-into the general linear group with the prescribed diagonal matrix entries. -/
-private theorem exists_closedImmersion_diagonalWeights {K L : Type u} [Field K] [AddCommGroup L]
-    [Module.Finite ℤ L] [Module.Free ℤ L] {n : ℕ} (w : Fin n → L)
-    (hw : Submodule.span ℤ (Set.range w) = ⊤) :
-    let H := AddMonoidAlgebra K L
-    let D := (_root_.AlgebraicGeometry.hopfSpec (.of K)).obj (op (CommHopfAlgCat.of K H))
-    IsSplitTorus K D ∧
-    ∃ j : D ⟶ GeneralLinear.groupScheme K n, IsClosedImmersion j.hom.hom.left ∧
-      ∀ (B : Type u) [CommRing B] [Algebra K B] (e : H →ₐ[K] B),
-        let p : (Spec (.of B)).asOver (Spec (.of K)) ⟶ D.X :=
-          (Spec.map (CommRingCat.ofHom e.toRingHom)).asOver (Spec (.of K))
-        (GeneralLinear.schemePointsMulEquiv n B (p ≫ j.hom.hom) : Matrix (Fin n) (Fin n) B) =
-          Matrix.diagonal (fun i ↦ e (AddMonoidAlgebra.single (w i) 1)) := by
-  let H := AddMonoidAlgebra K L
-  let R := CommRingCat.of K
-  let D := (_root_.AlgebraicGeometry.hopfSpec R).obj (op (CommHopfAlgCat.of K H))
-  have hsplit : IsSplitTorus K D :=
-    IsSplitTorus.of_iso K (diagonalSpectrumIso (K := K) (L := L)).symm
-      (isSplitTorus_splitTorus K (FGModuleCat.of ℤ L))
-  obtain ⟨φ, hφ, hdiag⟩ := exists_surjective_diagonalWeight_bialgHom (k := K) w hw
-  let j : D ⟶ GeneralLinear.groupScheme K n :=
-    (_root_.AlgebraicGeometry.hopfSpec R).map (CommHopfAlgCat.ofHom φ).op ≫
-      eqToHom (GeneralLinear.groupScheme_def K n).symm
-  refine ⟨hsplit, j, ?_, ?_⟩
-  · exact (CommHopfAlgCat.isClosedImmersion_hopfSpec_map_comp_eqToHom_iff
-      (GeneralLinear.groupScheme_def K n) _).mpr hφ
-  · intro B _ _ e
-    let p : (Spec (.of B)).asOver (Spec R) ⟶ D.X :=
-      (Spec.map (CommRingCat.ofHom e.toRingHom)).asOver (Spec R)
-    have hp : p ≫ j.hom.hom =
-        GeneralLinear.groupSchemePointMulEquiv n B (WithConv.toConv (e.comp φ.toAlgHom)) := by
-      apply Over.OverMorphism.ext
-      rw [GeneralLinear.groupSchemePointMulEquiv_apply_left]
-      change Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom φ.toAlgHom.toRingHom) ≫
-          eqToHom (GeneralLinear.groupScheme_X_left K n).symm = _
-      rw [← Spec.map_comp_assoc]
-      rfl
-    change (GeneralLinear.schemePointsMulEquiv n B (p ≫ j.hom.hom) :
-      Matrix (Fin n) (Fin n) B) = _
-    rw [hp, GeneralLinear.schemePointsMulEquiv_groupSchemePointMulEquiv]
-    exact hdiag B e
-
-
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_groupHom_factor_of_separatingPoints
-    {K : Type u} [Field K] {D Y Z : Grp (Over (Spec (CommRingCat.of K)))}
+    {K : Type u} [Field K] {D Y Z : Grp (Over (Spec (CommRingCat.of K : CommRingCat.{u})))}
     [IsAffine Z.X.left] (i : Y ⟶ Z) [IsClosedImmersion i.hom.hom.left] (j : D ⟶ Z)
     {E : Type*} (p : E → (specOver K K ⟶ D.X))
     (hsep : ∀ a : Γ(D.X.left, ⊤),
@@ -689,6 +518,89 @@ theorem mem_maximalTorus_of_diagonalExponential {E : Type} [AddCommGroup E] [Mod
   have heq : P = Q := le_antisymm hle (hP.2 hQ hle)
   rw [heq]
   exact hgQ v
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A diagonal exponential family in a closed real algebraic matrix group
+is contained in a closed split torus of that group. Its points in the torus
+separate the regular functions on the torus. -/
+theorem exists_closedSplitTorus_of_real_diagonalExponential_family {E : Type}
+    [AddCommGroup E] [Module ℝ E] {n : ℕ}
+    (G : Grp (Over (Spec RR))) (i : G ⟶ GeneralLinear.groupScheme ℝ n)
+    [IsClosedImmersion i.hom.hom.left] (w : Fin n → E →ₗ[ℝ] ℝ) (g : E → (pt ⟶ G.X))
+    (hg : ∀ v, (GeneralLinear.schemePointsMulEquiv n ℝ (g v ≫ i.hom.hom) :
+      Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun a ↦ Real.exp (w a v))) :
+    ∃ (D : Grp (Over (Spec RR))) (j : D ⟶ G) (p : E → (pt ⟶ D.X)), IsSplitTorus ℝ D ∧
+      IsClosedImmersion j.hom.hom.left ∧ (∀ v, p v ≫ j.hom.hom = g v) ∧
+      ∀ a : Γ(D.X.left, ⊤),
+        (∀ v, (Scheme.ΓSpecIso RR).hom ((p v).left.appTop a) = 0) → a = 0 := by
+  let L := Submodule.span ℤ (Set.range w)
+  let w' (a : Fin n) : L := ⟨w a, Submodule.subset_span (Set.mem_range_self a)⟩
+  have hw' : Submodule.span ℤ (Set.range w') = ⊤ := by
+    apply Submodule.map_injective_of_injective L.subtype_injective
+    rw [Submodule.map_span, ← Set.range_comp, Submodule.map_top, Submodule.range_subtype]
+    rfl
+  let : Module.Finite ℤ L := Module.Finite.iff_fg.mpr (Submodule.fg_span (Set.finite_range w))
+  let : Module.Free ℤ L := Module.free_of_finite_type_torsion_free'
+  let H := AddMonoidAlgebra ℝ L
+  let D := (_root_.AlgebraicGeometry.hopfSpec RR).obj (op (CommHopfAlgCat.of ℝ H))
+  obtain ⟨hD, k, hk, hdiag⟩ := exists_closedImmersion_diagonalWeights (K := ℝ) w' hw'
+  let χ (l : L) : Multiplicative E →* ℝ :=
+    { toFun := fun v ↦ Real.exp ((l : E →ₗ[ℝ] ℝ) v.toAdd)
+      map_one' := by simp
+      map_mul' := fun u v ↦ by simp [toAdd_mul, map_add, Real.exp_add] }
+  have hχ : Function.Injective χ := by
+    intro x y h
+    apply Subtype.ext
+    ext v
+    exact Real.exp_injective (DFunLike.congr_fun h (Multiplicative.ofAdd v))
+  let eval (v : E) : H →ₐ[ℝ] ℝ :=
+    AddMonoidAlgebra.lift ℝ ℝ L
+      { toFun := fun l ↦ Real.exp ((l.toAdd : E →ₗ[ℝ] ℝ) v)
+        map_one' := by simp
+        map_mul' := fun a b ↦ by simp [toAdd_mul, Real.exp_add] }
+  let p (v : E) : pt ⟶ D.X :=
+    (Spec.map (CommRingCat.ofHom (eval v).toRingHom)).asOver (Spec RR)
+  have hsep (a : Γ(D.X.left, ⊤))
+      (ha : ∀ v, (Scheme.ΓSpecIso RR).hom ((p v).left.appTop a) = 0) : a = 0 := by
+    apply (Scheme.ΓSpecIso (.of H)).commRingCatIsoToRingEquiv.injective
+    rw [map_zero]
+    let a' := (Scheme.ΓSpecIso (.of H)).hom a
+    change a' = 0
+    apply AddMonoidAlgebra.coeff_injective
+    have hlin := (linearIndependent_monoidHom (Multiplicative E) ℝ).comp χ hχ
+    apply (linearIndependent_iff_injective_finsuppLinearCombination.mp hlin)
+    change Finsupp.linearCombination ℝ (fun l ↦ (χ l : Multiplicative E → ℝ)) a'.coeff = _
+    rw [show (0 : H).coeff = 0 from rfl, map_zero]
+    funext v
+    rw [Finsupp.linearCombination_apply]
+    simp only [Finsupp.sum, Finset.sum_apply, Pi.smul_apply, Pi.zero_apply]
+    have hv := ha v.toAdd
+    change ((Spec.map (CommRingCat.ofHom (eval v.toAdd).toRingHom)).appTop ≫
+      (Scheme.ΓSpecIso RR).hom) a = 0 at hv
+    rw [Scheme.ΓSpecIso_naturality] at hv
+    change eval v.toAdd a' = 0 at hv
+    dsimp only [eval] at hv
+    rw [AddMonoidAlgebra.lift_apply] at hv
+    exact hv
+  have hmat (v : E) :
+      (GeneralLinear.schemePointsMulEquiv n ℝ (p v ≫ k.hom.hom) :
+        Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun a ↦ Real.exp (w a v)) := by
+    simpa only [p, eval, AddMonoidAlgebra.lift_single, one_smul,
+      MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd, w'] using hdiag ℝ (eval v)
+  obtain ⟨j, hj⟩ := exists_groupHom_factor_of_separatingPoints i k p hsep (by
+    intro v
+    exact ⟨g v, (GeneralLinear.schemePointsMulEquiv n ℝ).injective
+      (Units.ext ((hg v).trans (hmat v).symm))⟩)
+  have hclosed : IsClosedImmersion (j.hom.hom.left ≫ i.hom.hom.left) := by
+    rw [← Over.comp_left, ← Grp.comp_hom_hom, hj]
+    exact hk
+  refine ⟨D, j, p, hD,
+    IsClosedImmersion.of_comp_isClosedImmersion j.hom.hom.left i.hom.hom.left, ?_, hsep⟩
+  let : Mono i.hom.hom := Over.mono_of_mono_left i.hom.hom
+  intro v
+  apply (cancel_mono i.hom.hom).mp
+  rw [Category.assoc, ← Grp.comp_hom_hom, hj]
+  exact (GeneralLinear.schemePointsMulEquiv n ℝ).injective (Units.ext ((hmat v).trans (hg v).symm))
 
 end Scheme
 

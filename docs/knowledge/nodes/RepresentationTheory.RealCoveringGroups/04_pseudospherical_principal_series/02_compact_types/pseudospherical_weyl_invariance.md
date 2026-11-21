@@ -1,6 +1,6 @@
 ---
 id: unitary_shimura.pseudospherical_weyl_invariance
-title: Metaplectic roots, centrality, and Weyl invariance of pseudospherical types
+title: Centrality and Weyl invariance of pseudospherical types
 kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
@@ -17,29 +17,24 @@ uses:
 - unitary_shimura.algebraic_cartan_lie_comparison
 - unitary_shimura.compact_cover_connectedness
 - unitary_shimura.covering_cartan_endpoint_generation
+- unitary_shimura.original_cartan_rank_one_calculations
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
-    locator: Lemma 4.5, p. 710; Lemma 4.8, p. 711; and Lemma 4.11, pp. 712-713
-  - artifact: adams-nonlinear-covers-2004
-    locator: Theorem 1.6; proof in Section 5
+    locator: Lemma 4.11, pp. 712–713
   - artifact: milne-algebraic-groups-2022
     locator: Theorem 21.51 and Note 21.56
 generality:
   reviewed: true
   prompt: Are all source restrictions retained, without claiming these geometric or analytic assertions follow from
     the spectral definitions?
-  verdict: Lemmas 4.5 and 4.8 retain their simple simply connected nontrivial-cover hypotheses. Lemma 4.11 is stated separately in the general reductive setting of Definition 4.1, including its character action. Free and pairwise transitive action does not assert nonemptiness. The original root-length criterion, commutator, centrality, Weyl invariance, and character action have Lean witnesses.
+  verdict: Lemma 4.11 is stated in the general reductive setting of Definition 4.1, including the character action on the set of genuine pseudospherical classes.
 lean:
   repository: langlands
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalRootFamily
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalWeylInvariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalClassAction
   declarations:
-    - Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion
-    - Langlands.RealCoveringGroups.exists_original_prescribedRootElements_commutator
     - Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl
     - Langlands.RealCoveringGroups.exists_original_pseudospherical_class_action
 verification:
@@ -48,7 +43,7 @@ verification:
   alignment: pending
 ---
 
-# Metaplectic roots, centrality, and Weyl invariance of pseudospherical types
+# Centrality and Weyl invariance of pseudospherical types
 
 Let $\mathbf G$ be a connected split reductive real algebraic group, let $G=\mathbf G(\mathbb R)$, and let $p:\widetilde G\to G$ be a central double cover with kernel $\{1,\epsilon\}$. Choose a compatible Cartan involution $\theta$ and a $\theta$-stable split maximal torus $A$. Put
 $$
@@ -63,11 +58,9 @@ A root is [[node:unitary_shimura.metaplectic_roots|metaplectic]] when the pullba
 
 An irreducible complex representation $\delta$ of $\widetilde M$ is **genuine** if $\delta(\epsilon)=-\operatorname{id}$. It is **pseudospherical** if $\delta(\widetilde m_\alpha)$ has no eigenvalue $-1$ for every root $\alpha$. Its central character $\chi_\delta:Z(\widetilde M)\to\mathbb C^\times$ is determined by $\delta(z)=\chi_\delta(z)\operatorname{id}$. The [[node:unitary_shimura.root_endpoint_and_weyl_comparisons|normalizer comparison]] identifies $W=N_K(A)/M$ with the algebraic Weyl group. Conjugation by lifts of normalizer elements defines its action on representation isomorphism classes.
 
-**Lemma (ABPTV 4.5).** Suppose that $\mathbf G$ is simple and simply connected and that $\widetilde G$ is connected. Outside type $G_2$, a root is metaplectic if and only if it is long. In type $G_2$, every root is metaplectic.
-
-**Proof.** Geometric almost-simplicity implies simplicity of $\operatorname{Lie}(G)$. Let $r$ be the rank of its root system. The [[node:unitary_shimura.covering_cartan_endpoint_generation|endpoint generation theorem]] and the [[node:unitary_shimura.compact_cover_connectedness|connectedness of the compact inverse image]] show that the $r$ simple endpoints generate $\widetilde M$. The split-torus rank comparison gives $|M|\geq 2^r$, hence $|\widetilde M|\geq 2^{r+1}$.
-
-If every simple endpoint had square one, signed conjugation would make these endpoints commute, giving $|\widetilde M|\leq 2^r$. Thus some simple endpoint has square $\epsilon$. The [[node:unitary_shimura.root_endpoint_and_weyl_comparisons|Cartan-parity and root-length comparisons]] then give square $\epsilon$ precisely for long roots outside type $G_2$, and for every root in type $G_2$. By [[node:unitary_shimura.integrated_root_rotation_periods|Theorem III]], square $\epsilon$ is equivalent to metaplecticity. $\square$
+For simple simply connected groups with connected double cover, the
+root-length criterion and the commutator of lifted coroot elements
+follow from the [[node:unitary_shimura.original_cartan_rank_one_calculations|Section 3 calculations]].
 
 **Proposition (ABPTV 4.11).** In the general reductive setting above, the following assertions hold.
 
@@ -101,29 +94,10 @@ $$
 $$
 The ratio of any two such characters is trivial on $\epsilon$ and on all nonmetaplectic endpoints. It therefore factors uniquely through $q$. This proves assertion 4. $\square$
 
-**Corollary (ABPTV 4.8).** Under the hypotheses of Lemma 4.5, use the commutator convention $\{x,y\}=xyx^{-1}y^{-1}$. For all roots $\alpha,\beta$,
-$$
-\{\widetilde m_\alpha,\widetilde m_\beta\}=
-\begin{cases}
-\epsilon^{\langle\alpha,\beta^\vee\rangle},
-  &\alpha,\beta\text{ are metaplectic},\\
-1,&\text{otherwise},
-\end{cases}
-$$
-where $\langle\alpha,\beta^\vee\rangle\in\mathbb Z$ is characterized by
-$\alpha(\beta^\vee(t))=t^{\langle\alpha,\beta^\vee\rangle}$ for all $t\in\mathbb R^\times$.
-
-**Proof.** If either root is nonmetaplectic, its endpoint is central. Otherwise put $n=\langle\alpha,\beta^\vee\rangle$. The [[node:unitary_shimura.algebraic_root_homomorphisms|coroot endpoint identity]] gives $p(\widetilde m_\beta)=\beta^\vee(-1)$. Hence
-$$
-\widetilde m_\beta\widetilde m_\alpha\widetilde m_\beta^{-1}
-=\widetilde m_\alpha^{(-1)^n}.
-$$
-Since $\widetilde m_\alpha^2=\epsilon$ and $\epsilon^{-1}=\epsilon$, the required commutator is $\epsilon^n$. $\square$
-
 **Remark.** Genuine pseudospherical classes may be absent in the general reductive setting. For $G=\operatorname{PGL}_2(\mathbb R)$, consider the double cover
 $$
 \widetilde G=\{g\in\operatorname{GL}_2(\mathbb R):\det g\in\{\pm1\}\}.
 $$
 Its root is nonmetaplectic, but $\widetilde m_\alpha=-I=\epsilon$. Genuineness and assertion 2 therefore impose incompatible endpoint actions.
 
-These are Lemmas 4.5, 4.8, and 4.11 of [ABPTV, pp. 710–713](https://doi.org/10.1090/S0894-0347-06-00530-3).
+This is Lemma 4.11 of [ABPTV, pp. 712–713](https://doi.org/10.1090/S0894-0347-06-00530-3).

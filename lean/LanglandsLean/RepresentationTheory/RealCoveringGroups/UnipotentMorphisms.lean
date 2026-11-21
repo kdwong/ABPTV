@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterPolynomialPowers
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationAlgebraPoints
 import Mathlib.Data.Real.Basic
@@ -142,23 +143,15 @@ theorem tangentPoint_eq_one_of_zero_realDifferential
     rw [hv', ← realPointTangentLieEquiv_natural H f v a, hf]
     simp
 
-private def powerEval {B : Type} [CommRing B] [Algebra ℝ B] (t : B) :
-    Polynomial B →ₐ[ℝ] B := (Polynomial.aeval t : Polynomial B →ₐ[B] B).restrictScalars ℝ
-
-private def infinitesimalEval (B : Type) [CommRing B] [Algebra ℝ B] :
-    Polynomial B →ₐ[ℝ] DualNumber B :=
-  (Polynomial.aeval (DualNumber.eps : DualNumber B) :
-    Polynomial B →ₐ[B] DualNumber B).restrictScalars ℝ
-
 private theorem fst_comp_infinitesimalEval (B : Type) [CommRing B] [Algebra ℝ B] :
-    (TrivSqZeroExt.fstHom ℝ B B).comp (infinitesimalEval B) = powerEval (0 : B) := by
+    (TrivSqZeroExt.fstHom ℝ B B).comp (polynomialTangentEvaluation B) = polynomialEvaluation (0 : B) := by
   apply Polynomial.algHom_ext'
   · apply AlgHom.ext
     intro b
-    change (infinitesimalEval B (Polynomial.C b)).fst = powerEval (0 : B) (Polynomial.C b)
-    simp [infinitesimalEval, powerEval, TrivSqZeroExt.algebraMap_eq_inl]
-  · change (infinitesimalEval B Polynomial.X).fst = powerEval (0 : B) Polynomial.X
-    simp [infinitesimalEval, powerEval]
+    change (polynomialTangentEvaluation B (Polynomial.C b)).fst = polynomialEvaluation (0 : B) (Polynomial.C b)
+    simp [polynomialTangentEvaluation, polynomialEvaluation, TrivSqZeroExt.algebraMap_eq_inl]
+  · change (polynomialTangentEvaluation B Polynomial.X).fst = polynomialEvaluation (0 : B) Polynomial.X
+    simp [polynomialTangentEvaluation, polynomialEvaluation]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
@@ -186,31 +179,31 @@ theorem unipotent_morphism_eq_zero_of_zero_realDifferential
       x ≫ f.asOver S = 1 := by
     have hn := isNilpotent_generalLinear_matrix_sub_one_of_unipotent H hH j B x
     obtain ⟨u, hu⟩ := exists_polynomialPowers_of_unipotentPoint j B x hn
-    let y := specOverHom ℝ (infinitesimalEval B) ≫ u
+    let y := specOverHom ℝ (polynomialTangentEvaluation B) ≫ u
     have hy : points.map ℝ H (TrivSqZeroExt.fstHom ℝ B B) y = 1 := by
       change specOverHom ℝ (TrivSqZeroExt.fstHom ℝ B B) ≫
-        specOverHom ℝ (infinitesimalEval B) ≫ u = 1
+        specOverHom ℝ (polynomialTangentEvaluation B) ≫ u = 1
       have he : specOverHom ℝ (TrivSqZeroExt.fstHom ℝ B B) ≫
-          specOverHom ℝ (infinitesimalEval B) = specOverHom ℝ (powerEval (0 : B)) := by
+          specOverHom ℝ (polynomialTangentEvaluation B) = specOverHom ℝ (polynomialEvaluation (0 : B)) := by
         rw [← fst_comp_infinitesimalEval]
         apply Over.OverMorphism.ext
         change Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom ℝ B B).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (infinitesimalEval B).toRingHom) = _
+          Spec.map (CommRingCat.ofHom (polynomialTangentEvaluation B).toRingHom) = _
         rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
         rfl
       rw [← Category.assoc, he]
-      have h0 : specOverHom ℝ (powerEval ((0 : ℕ) : B)) ≫ u = x ^ (0 : ℕ) := hu 0
+      have h0 : specOverHom ℝ (polynomialEvaluation ((0 : ℕ) : B)) ≫ u = x ^ (0 : ℕ) := hu 0
       simpa only [Nat.cast_zero, pow_zero] using h0
     have hfy := tangentPoint_eq_one_of_zero_realDifferential f hf B y hy
     let q : points ℝ H B →* points ℝ G B :=
       ((yonedaGrp.map (Grp.homMk (f.asOver S) : H' ⟶ G')).app (Opposite.op (specOver ℝ B))).hom
     let v := u ≫ f.asOver S
-    have hv (r : ℕ) : specOverHom ℝ (powerEval (r : B)) ≫ v = q x ^ r := by
-      change specOverHom ℝ (powerEval (r : B)) ≫ u ≫ f.asOver S = q x ^ r
-      rw [← Category.assoc, show specOverHom ℝ (powerEval (r : B)) ≫ u = x ^ r from hu r, ← map_pow]
+    have hv (r : ℕ) : specOverHom ℝ (polynomialEvaluation (r : B)) ≫ v = q x ^ r := by
+      change specOverHom ℝ (polynomialEvaluation (r : B)) ≫ u ≫ f.asOver S = q x ^ r
+      rw [← Category.assoc, show specOverHom ℝ (polynomialEvaluation (r : B)) ≫ u = x ^ r from hu r, ← map_pow]
       rfl
-    have hv₀ : specOverHom ℝ (infinitesimalEval B) ≫ v = 1 := by
-      change specOverHom ℝ (infinitesimalEval B) ≫ u ≫ f.asOver S = 1
+    have hv₀ : specOverHom ℝ (polynomialTangentEvaluation B) ≫ v = 1 := by
+      change specOverHom ℝ (polynomialTangentEvaluation B) ≫ u ≫ f.asOver S = 1
       rw [← Category.assoc]
       exact hfy
     have hmat (i l : Fin m) :

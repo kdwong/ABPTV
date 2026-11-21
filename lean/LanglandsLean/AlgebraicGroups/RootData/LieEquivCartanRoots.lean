@@ -1,4 +1,4 @@
-import LanglandsLean.AlgebraicGroups.RootData.CartanRootPairingTransport
+import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
 
 /-!
 # Original Cartan root pairings under Lie isomorphism

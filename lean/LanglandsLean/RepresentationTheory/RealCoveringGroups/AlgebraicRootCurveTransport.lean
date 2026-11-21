@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterPolynomialPowers
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurves
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
@@ -399,6 +400,50 @@ theorem exists_algebraic_curve_conj_complexPoint_of_normalizer_weight
   let : IsClosedImmersion j'.hom.hom.left := hj
   exact ⟨c, hc, algebraic_curve_conj_complexPoint_of_conj_tangent G d j'
     h k e f a b ha hb hhe hkf u v hu hv n c hconj⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A complex point of the original split torus at which the adjoint
+character takes a real value acts on the corresponding real root
+exponential by multiplying its parameter by that value. -/
+theorem complexTorus_conj_real_root_exponential
+    (i : T ⟶ G) [i.IsOver (Spec R)] [IsMonHom (i.asOver (Spec R))]
+    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
+    (χ : Langlands.Tori.CharacterGroup R (Grp.mk (T.asOver (Spec R))))
+    (hχ : χ ≠ (0 : Grp.mk (T.asOver (Spec R)) ⟶ 𝔾ₘ R))
+    (X : GroupLieAlgebra IG (points ℝ G ℝ))
+    (hX : IsAlgebraicAdjointWeight G T i χ X)
+    (q : points ℝ T ℂ) (s : ℝ)
+    (hs : pointAlgHom T q (Langlands.Tori.characterCoordinate R χ) = (s : ℂ))
+    (t : ℝ) :
+    let inc := specOverHom ℝ (Algebra.ofId ℝ ℂ)
+    MulAut.conj (q ≫ i.asOver (Spec R)) (inc ≫ lieGroupExp (I := IG) (t • X)) =
+      inc ≫ lieGroupExp (I := IG) ((s * t) • X) := by
+  let inc := specOverHom ℝ (Algebra.ofId ℝ ℂ)
+  obtain ⟨h, a, ha, hh⟩ := exists_bracket_eq_smul_of_algebraicAdjointRoot G T i hT χ hχ X hX
+  obtain ⟨d, j, hj⟩ := exists_closedImmersion_generalLinear (k := ℝ) G
+  let j' : H ⟶ TauCeti.GeneralLinear.groupScheme ℝ d := j
+  let : IsClosedImmersion j'.hom.hom.left := hj
+  obtain ⟨u, hu, _⟩ := exists_algebraic_curve_of_lie_eq_smul G (I := IG) d j' h X a ha hh
+  have hweight := hX ℂ q
+  dsimp only at hweight
+  rw [hs] at hweight
+  have hc := algebraic_curve_conj_complexPoint_of_conj_tangent G d j' h h X X a a ha ha hh hh
+    u u hu hu (q ≫ i.asOver (Spec R)) (s : ℂ) hweight (t : ℂ)
+  have hbase (x : ℝ) : inc ≫ lieGroupExp (I := IG) (x • X) =
+      specOverHom ℝ (Polynomial.aeval (x : ℂ)) ≫ u := by
+    have hpol : (Algebra.ofId ℝ ℂ).comp (Polynomial.aeval x) =
+        Polynomial.aeval (x : ℂ) := by
+      apply Polynomial.algHom_ext
+      simp
+    rw [← hu x, ← Category.assoc]
+    change (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫ specOverHom ℝ (Polynomial.aeval x)) ≫ u = _
+    rw [specOverHom_comp_of_comp, hpol]
+  change MulAut.conj (q ≫ i.asOver (Spec R)) (inc ≫ lieGroupExp (I := IG) (t • X)) =
+    inc ≫ lieGroupExp (I := IG) ((s * t) • X)
+  rw [hbase t, hbase (s * t)]
+  simpa only [Complex.ofReal_mul] using hc
+
+
 
 end SplitTorus
 

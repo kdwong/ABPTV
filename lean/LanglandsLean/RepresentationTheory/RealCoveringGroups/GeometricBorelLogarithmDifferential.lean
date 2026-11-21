@@ -198,4 +198,84 @@ theorem exists_geometricBorel_full_cartan_logarithm_differential
     j sR pR hspR hisR hj.injective hjs hBi hexp c.toLinearEquiv
     a c₀ ha hc₀ (compactCartanIntersection θ Q) hsquare m logA hlogs hfactor
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2200000 in
+/-- The original finite-positive factorization makes the Borel
+logarithm smooth in the compatible Borel Lie group structure.
+The torus projection and the logarithm are the specified ones.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem geometricBorel_logarithm_smooth_of_factorization
+    {G : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom]
+    (B T : Subobject G) (hB : IsClosedSubgroupScheme G B)
+    (hT : IsClosedSubgroupScheme G T) (hSplit : IsSplitTorus ℝ (T : Grp (Over S)))
+    [Smooth (B : Grp (Over S)).X.hom] :
+    let A := (T : Grp (Over S))
+    let C := (B : Grp (Over S))
+    let Q := subgroupSchemePoints G B pt
+    let : IsClosedImmersion T.arrow.hom.hom.left := hT
+    let : IsClosedImmersion B.arrow.hom.hom.left := hB
+    let : IsAffine A.X.left := isAffine_of_isAffineHom T.arrow.hom.hom.left
+    let : IsAffine C.X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
+    let : Smooth A.X.hom := hSplit.smooth
+    let i : (pt ⟶ C.X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
+    let j : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map T.arrow).app (op pt)).hom
+    let c := LieGroups.lieAlgebraModelEquiv (I := Chart A) (G := pt ⟶ A.X)
+    ∀ (θ : MulAut (pt ⟶ G.X)) [CompactSpace (cartanFixedSubgroup θ)],
+      borelThetaIntersection θ Q = subgroupSchemePoints G T pt →
+    ∀ {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
+      [FiniteDimensional ℝ EB] [ChartedSpace EB Q] [LieGroup 𝓘(ℝ, EB) ∞ Q],
+    ∀ (p : C ⟶ A) (m : Q →* compactCartanIntersection θ Q)
+      (logA : Q →* Multiplicative (Model A)),
+      (∀ x : pt ⟶ C.X, (m (i.rangeRestrict x) : pt ⟶ G.X) *
+        j (lieGroupExp (I := Chart A) (c.symm (logA (i.rangeRestrict x)).toAdd)) =
+          j (x ≫ p.hom.hom)) →
+      ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, Model A) ∞ (fun b : Q ↦ (logA b).toAdd) := by
+  intro A C Q _ _ _ _ _ i j c θ _ hA EB _ _ _ _ _ p m logA hfactor
+  let : Smooth (A.X.left ↘ S) := inferInstanceAs (Smooth A.X.hom)
+  let : CompleteSpace (Model A) := FiniteDimensional.complete ℝ (Model A)
+  let : CompleteSpace EB := FiniteDimensional.complete ℝ EB
+  let : IsTopologicalGroup Q := topologicalGroup_of_lieGroup 𝓘(ℝ, EB) ∞
+  let : IsTopologicalGroup (pt ⟶ A.X) := topologicalGroup_of_lieGroup (Chart A) ∞
+  have hi : IsClosedEmbedding i := isClosedEmbedding_realPoints_closedImmersion B.arrow.hom.hom
+  have hj : IsClosedEmbedding j := isClosedEmbedding_realPoints_closedImmersion T.arrow.hom.hom
+  let e : (pt ⟶ C.X) ≃* Q := MulEquiv.ofBijective i.rangeRestrict
+    ⟨fun _ _ h ↦ hi.injective (congrArg Subtype.val h),
+      fun ⟨_, x, hx⟩ ↦ ⟨x, Subtype.ext hx⟩⟩
+  have he : ∀ b : Q, i.rangeRestrict (e.symm b) = b := e.apply_symm_apply
+  have hec : Continuous (e.symm : Q → (pt ⟶ C.X)) := by
+    apply hi.isEmbedding.continuous_iff.mpr
+    have heq : (i : (pt ⟶ C.X) → (pt ⟶ G.X)) ∘ e.symm = Q.subtype :=
+      funext fun b ↦ congrArg Subtype.val (he b)
+    rw [heq]
+    exact continuous_subtype_val
+  let pQ : Q →* (pt ⟶ A.X) := (realGroupHom p).comp e.symm.toMonoidHom
+  have hpc : Continuous pQ := (realGroupHom_smooth p).continuous.comp hec
+  have hps : ContMDiff 𝓘(ℝ, EB) (Chart A) ∞ pQ :=
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom pQ hpc
+  let : CommGroup (pt ⟶ A.X) :=
+    { (inferInstance : Group (pt ⟶ A.X)) with mul_comm := realPoints_mul_comm A hSplit }
+  let M := (powMonoidHom (α := pt ⟶ A.X) 2).ker
+  obtain ⟨mT, logT, _, hlogTs, hprod, hmC, _⟩ :=
+    exists_smooth_splitTorus_cartan_logarithm A hSplit M (fun _ ↦ Iff.rfl)
+  let L := (c.toLinearEquiv.toAddEquiv.toAddMonoidHom.toMultiplicative).comp logT
+  have hLs : ContMDiff (Chart A) 𝓘(ℝ, Model A) ∞ (fun t ↦ (L t).toAdd) := hlogTs
+  have hex (X : Tangent A) : (L (lieGroupExp (I := Chart A) X)).toAdd = c X := by
+    have hcX : lieGroupExp (I := Chart A) X ∈ Subgroup.connectedComponentOfOne (pt ⟶ A.X) := by
+      change lieGroupExp (I := Chart A) X ∈
+        (Subgroup.connectedComponentOfOne (pt ⟶ A.X) : Set (pt ⟶ A.X))
+      rw [← range_splitTorus_lieGroupExp A hSplit]
+      exact ⟨X, rfl⟩
+    have h := hprod (lieGroupExp (I := Chart A) X)
+    rw [hmC _ hcX, Subgroup.coe_one, one_mul] at h
+    exact congrArg c (injective_splitTorus_lieGroupExp A hSplit h)
+  obtain ⟨_, hsquare⟩ := compactCartanIntersection_finite_and_sq_eq_one G T hT hSplit θ Q hA
+  have hfac (b : Q) : (m b : pt ⟶ G.X) *
+      j (lieGroupExp (I := Chart A) (c.symm (logA b).toAdd)) = j (pQ b) := by
+    have h := hfactor (e.symm b)
+    rwa [he b] at h
+  exact (original_borel_logarithm_eq_comp_torus_logarithm (Chart A) 𝓘(ℝ, EB)
+    j hj.injective pQ hps c.toLinearEquiv L hLs hex _ hsquare m logA hfac).2
+
 end Langlands.RealCoveringGroups

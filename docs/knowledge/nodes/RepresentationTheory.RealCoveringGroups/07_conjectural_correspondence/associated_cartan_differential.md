@@ -27,6 +27,7 @@ lean:
     - Langlands.RealCoveringGroups.characterDifferential
     - Langlands.RealCoveringGroups.characterDifferential_comp_eq_of_pow
     - Langlands.RealCoveringGroups.map_characterDifferential_kernels_of_pow
+    - Langlands.RealCoveringGroups.purelyImaginary_cartanParameterPullback_on_rootKernels_iff
     - Langlands.RealCoveringGroups.map_corootTangent_span_of_scale
     - Langlands.RealCoveringGroups.associatedRootCharacter_pullback_retained
     - Langlands.RealCoveringGroups.associatedRootCharacter_pullback_dual
@@ -111,6 +112,9 @@ and the identity \(\Gamma\alpha=\tfrac{m_\alpha}{2}\alpha^\vee\) give
 Perfectness of the pairing gives the character identity. The differential
 of the power map on \(\mathbb R^\times\) at the identity multiplies by
 \(m_\alpha\), which gives the second formula. For any subset of roots, the
-invertible differential therefore identifies the two common kernels. It
-also identifies the corresponding coroot spans, since each coroot tangent
-is carried to a nonzero scalar multiple of its counterpart. \(\square\)
+invertible differential therefore identifies the two common kernels.
+Consequently, the real part of a parameter vanishes on one common kernel
+if and only if the real part of its pullback vanishes on the other.
+The differential also identifies the corresponding coroot spans, since
+each coroot tangent is carried to a nonzero scalar multiple of its
+counterpart. \(\square\)

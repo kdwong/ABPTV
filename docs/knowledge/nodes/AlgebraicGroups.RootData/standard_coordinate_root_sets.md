@@ -1,6 +1,6 @@
 ---
 id: root_data.standard_coordinate_root_sets
-title: Standard coordinate root sets of types B, C, and F4
+title: Standard coordinate root sets of types B, C, D, and F4
 kind: definition
 status: formalized
 primary_topic: AlgebraicGroups.RootData
@@ -15,6 +15,7 @@ lean:
   declarations:
     - Langlands.RootData.rootSetB
     - Langlands.RootData.rootSetC
+    - Langlands.RootData.rootSetD
     - Langlands.RootData.rootSetF4
     - Langlands.RootData.form_self_le_of_mem_rootSetB
     - Langlands.RootData.form_self_le_of_mem_rootSetC
@@ -25,20 +26,22 @@ verification:
   alignment: aligned
 ---
 
-# Standard coordinate root sets of types B, C, and F4
+# Standard coordinate root sets of types B, C, D, and F4
 
 Let \(V\) be a finite-dimensional real vector space with basis
 \((e_i)_{i\in I}\). Each occurrence of a sign below means a scalar in
 \(\{1,-1\}\), and different signs are chosen independently.
 
-**Definition.** The standard coordinate sets of types \(B\) and \(C\)
+**Definition.** The standard coordinate sets of types \(B\), \(C\), and \(D\)
 relative to this basis are
 \[
 R_B(e)=\{\varepsilon e_i\}\cup
 \{\varepsilon e_i+\eta e_j:i\ne j\},
 \qquad
 R_C(e)=\{2\varepsilon e_i\}\cup
-\{\varepsilon e_i+\eta e_j:i\ne j\}.
+\{\varepsilon e_i+\eta e_j:i\ne j\},
+\qquad
+R_D(e)=\{\varepsilon e_i+\eta e_j:i\ne j\}.
 \]
 When \(I=\{0,1,2,3\}\), put
 \[

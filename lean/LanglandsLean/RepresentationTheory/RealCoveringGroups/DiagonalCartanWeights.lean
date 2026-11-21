@@ -20,7 +20,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private theorem diagonal_commutator_apply {n : ℕ} (w : Fin n → ℝ)
+theorem diagonal_commutator_apply {n : ℕ} (w : Fin n → ℝ)
     (X : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
     (⁅Matrix.diagonal w, X⁆ : Matrix (Fin n) (Fin n) ℝ) i j =
       (w i - w j) * X i j := by

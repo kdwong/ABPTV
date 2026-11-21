@@ -139,4 +139,25 @@ theorem IsNormalizedRootRotation.pi_mem_preimage_compactCartanIntersection
   exact map_neg_one_mem_compactCartanIntersection_of_cocharacter_differential
     𝔾 A f θ B hA hθ hθi φ hτ Φ hΦ hdΦ hd
 
+omit hA hτ in
+/-- The projected endpoint of the normalized compact rotation is the value
+at minus one of the given algebraic cocharacter in the ambient group.
+
+Blueprint: unitary_shimura.rank_one_coroot_comparison
+-/
+theorem IsNormalizedRootRotation.project_pi_eq_cocharacter_neg_one
+    {V EK HK : Type*} [Group V] [TopologicalSpace V]
+    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+    {IK : ModelWithCorners ℝ EK HK} {K : Subgroup (points ℝ 𝔾 ℝ)}
+    (C : RealCoveringGroup.AlgebraicDoubleCover (points ℝ 𝔾 ℝ) V)
+    [ChartedSpace HK (C.preimage K)]
+    (c : ℝ → C.preimage K)
+    (hc : IsNormalizedRootRotation (IG := I) (IK := IK)
+      (C.proj.comp (C.preimage K).subtype) φ c)
+    (hi : ContMDiff IK I ∞ (C.proj.comp (C.preimage K).subtype)) :
+    C.proj (c Real.pi : V) = cocharacterRealMap (f ≫ A.arrow) (-1) := by
+  change (C.proj.comp (C.preimage K).subtype) (c Real.pi) = _
+  rw [hc.project_pi_eq_map_neg_one hi Φ hΦ hdΦ]
+  exact map_neg_one_eq_cocharacter_of_differential 𝔾 (f ≫ A.arrow) φ Φ hΦ hdΦ hd
+
 end Langlands.RealCoveringGroups

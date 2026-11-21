@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
@@ -104,18 +105,6 @@ theorem monoidHom_eq_one_of_homLieDifferential_range_le_solvable
 local notation "S₂" => RealCoveringGroup.RealSL 2
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 
-private theorem sl2_eq_generator_sum (X : SpecialLinear.sl (Fin 2) ℝ) :
-    X = X.val 0 0 • sl2H + X.val 0 1 • sl2E + X.val 1 0 • sl2F := by
-  have ht : Matrix.trace X.val = 0 := X.property
-  have hdiag : X.val 1 1 = -X.val 0 0 := by
-    rw [Matrix.trace, Fin.sum_univ_two] at ht
-    change X.val 0 0 + X.val 1 1 = 0 at ht
-    linarith
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2H, sl2E, sl2F, SpecialLinear.val_singleSubSingle,
-      SpecialLinear.val_single, Matrix.single, hdiag]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in

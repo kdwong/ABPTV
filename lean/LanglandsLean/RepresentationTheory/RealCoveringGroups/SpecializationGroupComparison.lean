@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
@@ -19,7 +20,6 @@ open Langlands.AlgebraicGeometry Langlands.AlgebraicGeometry.AlgHomPointsPreshea
 open scoped CategoryTheory.MonObj MonoidalCategory TensorProduct ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
-
 
 
 local notation "RR" => CommRingCat.of ℝ
@@ -54,17 +54,6 @@ local instance lieInclusion_kernelFiniteDimensional (Q : Grp (Over S))
 
 private abbrev rmap {H G : Grp (Over S)} (f : H ⟶ G) :
     (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem rmap_smooth {K G : Grp (Over S)}
-    [IsAffine K.X.left] [Smooth K.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
-    (i : K ⟶ G) : ContMDiff (Chart K) (Chart G) ∞ (rmap i) := by
-  let f := i.hom.hom.left
-  let : f.IsOver S := ⟨i.hom.hom.w⟩
-  let : IsMonHom (f.asOver S) := by
-    change IsMonHom i.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap K.X.left f
 
 
 set_option backward.isDefEq.respectTransparency false in
@@ -172,9 +161,9 @@ theorem subgroupScheme_le_of_realDifferential_range_le
     change rmap P.arrow x = rmap Q.arrow (lieGroupExp (I := Chart K) Y)
     calc
       _ = rmap P.arrow (lieGroupExp (I := Chart H) X) := congrArg (rmap P.arrow) hxExp.symm
-      _ = lieGroupExp (I := Chart G) (dP X) := lieGroupExp_naturality _ (rmap_smooth P.arrow) _
+      _ = lieGroupExp (I := Chart G) (dP X) := lieGroupExp_naturality _ (realGroupHom_smooth P.arrow) _
       _ = lieGroupExp (I := Chart G) (dQ Y) := congrArg (lieGroupExp (I := Chart G)) hY'.symm
-      _ = _ := (lieGroupExp_naturality _ (rmap_smooth Q.arrow) _).symm
+      _ = _ := (lieGroupExp_naturality _ (realGroupHom_smooth Q.arrow) _).symm
   apply subgroupScheme_le_of_open_realPoints_subset P Q hQ E.open_target ⟨1, h1⟩
   intro x hx
   obtain ⟨y, hy⟩ := hfactor x hx

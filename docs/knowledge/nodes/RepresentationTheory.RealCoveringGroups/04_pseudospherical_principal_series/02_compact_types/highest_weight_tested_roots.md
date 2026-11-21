@@ -10,6 +10,10 @@ uses:
   - root_data.irreducible_root_system_classification
   - root_data.lie_root_system
   - unitary_shimura.fundamental_cartan_normalizer
+generality:
+  reviewed: true
+  prompt: Does the test set retain both signs, the exceptional component types and length comparisons within the original component?
+  verdict: Imaginarity is vanishing on the anti-fixed Cartan, and compactness and noncompactness are the two involution signs on the original root space. The exceptional rule applies to B_n with n at least two and odd, and to G2. Otherwise the predicates are noncompact and long, or compact and strictly short. No positivity is imposed. The auxiliary ambient base is independent of the compact positive base and does not affect either set.
 lean:
   repository: langlands
   modules:
@@ -29,8 +33,7 @@ lean:
     - Langlands.RealCoveringGroups.isNoncompactImaginaryRoot_iff_rootSpace_sign
     - Langlands.RealCoveringGroups.image_levelCorootSet_eq_of_normalizes
 verification:
-  statement: accepted
-  proof: accepted
+  definition: accepted
   alignment: aligned
 ---
 
@@ -59,7 +62,7 @@ and strictly short if \(\ell(\beta)<\ell(\gamma)\) for some
 
 **Definition.** The component test set \(\mathcal C_\Delta\) is the
 set of all noncompact imaginary roots when the component has valid Cartan
-type \(B_n\) with \(n\) odd, or type \(G_2\). In every other component,
+type \(B_n\) with \(n\geq2\) odd, or type \(G_2\). In every other component,
 \(\mathcal C_\Delta\) consists of the noncompact long imaginary roots
 and the compact strictly short imaginary roots. Its coroot set is
 \(\{\beta^\vee:\beta\in\mathcal C_\Delta\}\), with the original

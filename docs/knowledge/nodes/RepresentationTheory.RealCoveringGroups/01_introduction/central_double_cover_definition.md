@@ -30,6 +30,10 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverDifference
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullbackMonodromy
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRotationCoverDetection
   declarations:
   - Langlands.RealCoveringGroups.preimageCover
   - Langlands.RealCoveringGroups.preimageCover_proj
@@ -39,6 +43,24 @@ lean:
   - Langlands.RealCoveringGroups.IsTopologicalDoubleCover.preimageCover
   - Langlands.RealCoveringGroups.IsLieGroupDoubleCover
   - Langlands.RealCoveringGroups.IsLieGroupDoubleCover.isTopologicalDoubleCover
+  - Langlands.RealCoveringGroups.doubleCoverPullbackSubgroup
+  - Langlands.RealCoveringGroups.doubleCoverPullback
+  - Langlands.RealCoveringGroups.doubleCoverPullbackToTotal
+  - Langlands.RealCoveringGroups.doubleCoverPullback_commutes
+  - Langlands.RealCoveringGroups.exists_coverLift_of_doubleCoverPullback_section
+  - Langlands.RealCoveringGroups.exists_coverLift_of_doubleCoverPullback_equiv
+  - Langlands.RealCoveringGroups.isTopologicalDoubleCover_doubleCoverPullback
+  - Langlands.RealCoveringGroups.DoubleCoverDifference.pathConnectedSpace_of_joined_kernel
+  - Langlands.RealCoveringGroups.doubleCoverPullback_liftPath_returns_iff
+  - Langlands.RealCoveringGroups.map_rankOneRotationLift_eq_of_coverHom
+  - Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff
+  - Langlands.RealCoveringGroups.doubleCoverPullback_rankOneRotation_returns_iff
+  - Langlands.RealCoveringGroups.exists_doubleCoverPullback_section_of_not_pathConnected
+  - Langlands.RealCoveringGroups.exists_simpleRoot_of_length_invariant
+  - Langlands.RealCoveringGroups.simpleRotationMonodromy_of_allRootMonodromy
+  - Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff_of_simpleRotations
+  - Langlands.RealCoveringGroups.exists_doubleCoverPullback_equiv_of_simpleRotationMonodromy
+  - Langlands.RealCoveringGroups.doubleCoverPullback_classification_of_simpleRotationMonodromy
 ---
 
 # Topological and smooth central double covers
@@ -74,3 +96,106 @@ restriction results in
 Centrality and the order-two identity descend directly from their original
 equations. The covering-map assertion is restriction to the inverse image
 of $H$. $\square$
+
+**Proposition.** Let $p:\widetilde G\to G$ be a topological central
+double cover with distinguished kernel element $\epsilon$, and let
+$f:H\to G$ be a continuous homomorphism of topological groups.
+The subgroup $P=\{(h,g)\in H\times\widetilde G:f(h)=p(g)\}$
+with its subspace topology is a topological central double cover
+of $H$ under the first projection. Its distinguished kernel
+element is $(1,\epsilon)$, and the second projection $P\to\widetilde G$
+commutes with the two covering projections over $f$.
+
+**Proof.** The homomorphism identities show that $P$ is a subgroup.
+Surjectivity of the first projection follows from surjectivity of
+$p$, and its kernel is $\{(1,1),(1,\epsilon)\}$. The latter element
+is central. The product covering $1_H\times p$ restricts to a
+covering of the graph of $f$. The graph is homeomorphic to $H$
+by first projection, giving the asserted covering. The
+commutativity follows from the definition of $P$. $\square$
+
+**Lemma.** A topological central double cover of a path connected
+topological group is path connected if the two points over the
+identity can be joined by a path.
+
+**Proof.** Given a point of the covering group, lift a path from
+the base identity to its projection, starting at the covering
+identity. If the endpoint differs from the given point, it is
+its translate by the distinguished kernel element. Translate
+the lifted path by that element and concatenate with the path
+between the two points over the identity. $\square$
+
+**Proposition.** In the pullback cover above, a loop at the
+identity of $H$ lifts to a loop at the covering identity if and
+only if its image under $f$ lifts to a loop at the identity of
+$\widetilde G$. This applies to a full rotation in a rank-one
+subgroup whenever its homomorphism into $H$ is carried by $f$
+to the prescribed rank-one homomorphism into $G$.
+
+**Proof.** Project the lifted path in $P$ to $\widetilde G$.
+By uniqueness of path lifting, the result is the lift of the
+image loop. The endpoint of the lifted path in $P$ has first
+coordinate $1$. Thus it is the identity precisely when its
+second coordinate is the identity. The full-rotation assertion
+follows by composing the rotation path with the rank-one
+homomorphisms. $\square$
+
+**Corollary.** A continuous homomorphism of covers over a homomorphism
+of base groups that intertwines the prescribed rank-one homomorphisms
+also intertwines their lifted rotations starting at the identity.
+In particular, it preserves the prescribed values at the half-turn.
+
+**Proof.** The image of the source lift and the ambient lift have the
+same projection and agree at parameter zero. Uniqueness of lifting on
+the connected parameter space $\mathbb R$ gives equality. $\square$
+
+**Corollary.** If $H$ is path connected, $P$ is path connected
+precisely when some loop at the identity of $H$ has an image
+whose lift in $\widetilde G$ ends at $\epsilon$. If $H$ is also
+locally path connected and $P$ is disconnected, the projection
+$P\to H$ admits a continuous homomorphic section.
+
+**Proof.** A lift ending at $(1,\epsilon)$ joins the two
+points above the identity, and the preceding lemma applies.
+Conversely, a path joining these points projects to a loop
+with this endpoint. In the disconnected case the path component
+of the identity of $P$ is open and projects onto $H$ by path
+lifting. Its intersection with the kernel is trivial, so its
+projection is a bijective open homomorphism. The inverse gives
+the section. $\square$
+
+Composing a continuous homomorphic section with the second projection
+of the fibre product gives a continuous lift of the factor map to the
+ambient covering group. If a prescribed double cover of $H$ is
+equivalent to the pullback over $H$, the inverse equivalence followed by
+the second projection gives a continuous lift from the prescribed cover.
+The latter lift sends its distinguished involution to the distinguished
+involution of the ambient cover, because the involution in the fibre
+product is $(1,\epsilon)$.
+
+**Proposition.** Let $H$ be a Hausdorff, path connected and locally path
+connected topological group with a continuous rank-one homomorphism for
+each root of a finite reduced crystallographic root system. Fix a base
+of this root system. Suppose that for every connected double cover of $H$,
+the condition that a full rank-one rotation lifts to a loop depends only
+on the length of its root, and some root rotation has a nonclosed lift.
+Then some simple root rotation has a nonclosed lift in every connected
+double cover. If two connected double covers agree on which simple
+rotations lift to loops, they are equivalent over $H$.
+
+**Proof.** Every root is Weyl conjugate to a simple root and hence has
+the length of a simple root. For the second assertion, form the difference
+cover by taking the fibre product of the two covers over $H$ and quotienting
+by the diagonal subgroup generated by the pair of kernel involutions.
+The lift in the difference cover closes whenever both original lifts have
+the same return condition. Thus all simple rotations lift to loops in
+the difference cover. The first assertion implies that this cover is
+disconnected, so its projection admits a continuous homomorphic section.
+Given a point $x$ of the first cover, there is a unique point $y$ of the
+second cover above the same base point such that the class of $(x,y)$
+is the value of the section. The assignment $x\mapsto y$ is a
+homomorphism because the section is a homomorphism. It is bijective
+by the same construction with the two covers interchanged. In local
+trivializations, the section specifies a locally constant choice between
+the two lifts, so the homomorphism and its inverse are continuous.
+$\square$

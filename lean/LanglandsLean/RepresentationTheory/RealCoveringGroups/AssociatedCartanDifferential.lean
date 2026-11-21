@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealRootDatumCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedSplitLinearGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
@@ -27,6 +29,8 @@ local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "IU" => 𝓘(ℝ, ℝ)
 
 local instance cartanDiffOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
+local instance cartanDiffSmooth (Q : Grp (Over S)) [Smooth (Q.X.left ↘ S)] :
+    Smooth Q.X.hom := inferInstanceAs (Smooth (Q.X.left ↘ S))
 local instance cartanDiffGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
 local instance cartanDiffTopology (Q : Grp (Over S)) :
     TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
@@ -103,22 +107,12 @@ theorem im_cartanParameterPullback_eq_zero_iff (f : A ⟶ B) (ν : Model B →�
       (ν (cocharacterTangent c')).im = 0 :=
   im_transpose_coroot_eq_zero_iff ν (cartanMapDifferential f) _ _ m hm h
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem contMDiff_cartanMap (f : A ⟶ B) :
-    ContMDiff (Chart A) (Chart B) ∞
-      (show (pt ⟶ A.X) →* (pt ⟶ B.X) from ((yonedaGrp.map f).app (op pt)).hom) := by
-  let g := f.hom.hom.left
-  let : g.IsOver S := ⟨Over.w f.hom.hom⟩
-  let : IsMonHom (g.asOver S) := by
-    change IsMonHom f.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap A.X.left g
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem cartanMapDifferential_cocharacter (f : A ⟶ B) (c : CocharacterGroup R A) :
     cartanMapDifferential f (cocharacterTangent c) = cocharacterTangent (c ≫ f) := by
   let fR : (pt ⟶ A.X) →* (pt ⟶ B.X) := ((yonedaGrp.map f).app (op pt)).hom
-  have hf := contMDiff_cartanMap f
+  have hf := realGroupHom_smooth f
   have hc := contMDiff_cartanCocharacter c
   have hcomp : fR ∘ cocharacterRealMap c = cocharacterRealMap (c ≫ f) := by
     funext t
@@ -177,8 +171,8 @@ private theorem cartanMapDifferential_comp (f : A ⟶ B) (g : B ⟶ A) :
   change (mfderiv (Chart A) (Chart A) hR (1 : pt ⟶ A.X) v : Model A) = _
   rw [he]
   exact mfderiv_comp_apply_of_eq (1 : pt ⟶ A.X)
-    ((contMDiff_cartanMap g).mdifferentiableAt (x := (1 : pt ⟶ B.X)) (by simp))
-    ((contMDiff_cartanMap f).mdifferentiableAt (by simp)) (map_one fR) v
+    ((realGroupHom_smooth g).mdifferentiableAt (x := (1 : pt ⟶ B.X)) (by simp))
+    ((realGroupHom_smooth f).mdifferentiableAt (by simp)) (map_one fR) v
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem cartanMapDifferential_of_square (h : A ⟶ A)
@@ -204,25 +198,6 @@ section CharacterPairing
 variable {I X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   {D : RootDatum I X Y} {G : Grp (Over S)} {T : Subobject G}
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem character_eq_of_pairing (d : SplitRealRootDatum D G T)
-    (χ : CharacterGroup R (Torus T)) (x : X)
-    (h : ∀ y, (d.cocharacter y).hom.hom ≫ χ.hom.hom =
-      (𝟙 (multiplicativeGroup R)) ^ D.toLinearMap x y) : χ = d.character x := by
-  obtain ⟨x', rfl⟩ := d.character.surjective χ
-  congr 1
-  apply D.toPerfPair.injective
-  apply LinearMap.ext
-  intro y
-  change D.toLinearMap x' y = D.toLinearMap x y
-  let u : ℝˣ := Units.mk0 2 (by norm_num)
-  have hp := characterRealUnit_cocharacterRealMap_of_eq_zpow
-    (d.character x') (d.cocharacter y) _ (d.pairing x' y) u
-  have hq := characterRealUnit_cocharacterRealMap_of_eq_zpow
-    (d.character x') (d.cocharacter y) _ (h y) u
-  apply zpow_right_injective₀ (by norm_num : (0 : ℝ) < 2) (by norm_num)
-  have hv := congrArg (fun v : ℝˣ ↦ (v : ℝ)) (hp.symm.trans hq)
-  simpa [Units.val_zpow_eq_zpow_val, u] using hv
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem character_double_hom (d : SplitRealRootDatum D G T) (x : X) :
@@ -240,7 +215,7 @@ private theorem character_double_hom (d : SplitRealRootDatum D G T) (x : X) :
     change (d.character x).hom.hom ≫ q = _
     rw [show q = _ from rfl, MonObj.comp_mul, Category.comp_id]
   have h : χ = d.character (x + x) := by
-    apply character_eq_of_pairing d
+    apply SplitRealRootDatum.character_eq_of_pairing d
     intro y
     rw [hsq, MonObj.comp_mul, d.pairing, map_add, LinearMap.add_apply, zpow_add]
   exact (congrArg (fun k : CharacterGroup R (Torus T) ↦ k.hom.hom) h).symm.trans hsq
@@ -263,7 +238,7 @@ private theorem torusHom_ext_of_cocharacters (d : SplitRealRootDatum D G T)
   intro χ
   obtain ⟨x, hx⟩ := d.character.surjective (g ≫ χ)
   have hχ : f ≫ χ = d.character x := by
-    apply character_eq_of_pairing d
+    apply SplitRealRootDatum.character_eq_of_pairing d
     intro y
     change (d.cocharacter y ≫ (f ≫ χ)).hom.hom = _
     rw [← Category.assoc, h y, Category.assoc, ← hx]
@@ -361,7 +336,7 @@ private theorem characterDifferential_comp (f : A ⟶ B) (χ : CharacterGroup R 
   rw [he]
   exact mfderiv_comp_apply_of_eq (1 : pt ⟶ A.X)
     ((contMDiff_characterRealUnit B χ).mdifferentiableAt (x := (1 : pt ⟶ B.X)) (by simp))
-    ((contMDiff_cartanMap f).mdifferentiableAt (by simp)) (map_one fR) v
+    ((realGroupHom_smooth f).mdifferentiableAt (by simp)) (map_one fR) v
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem characterDifferential_square (χ ξ : CharacterGroup R A)
@@ -439,6 +414,34 @@ theorem map_characterDifferential_kernels_of_pow {J : Type*} (f : A ⟶ B)
   · intro hv
     refine ⟨v, fun j ↦ ?_, rfl⟩
     exact (mul_eq_zero.mp ((hc v j).symm.trans (hv j))).resolve_left (hn₀ j)
+
+/-- The Cartan parameter and its pullback are purely imaginary on the
+corresponding common root kernels under the associated root-character
+comparison.
+
+Blueprint: unitary_shimura.associated_cartan_differential
+-/
+theorem purelyImaginary_cartanParameterPullback_on_rootKernels_iff {J : Type*} (f : A ⟶ B)
+    (e : Model A ≃ₗ[ℝ] Model B) (he : e.toLinearMap = cartanMapDifferential f)
+    (χ : J → CharacterGroup R B) (ξ : J → CharacterGroup R A) (n : J → ℕ)
+    (hn : ∀ j, n j = 1 ∨ n j = 2)
+    (h : ∀ j, f.hom.hom ≫ (χ j).hom.hom = (ξ j).hom.hom ^ n j)
+    (ν : Model B →ₗ[ℝ] ℂ) :
+    (∀ v ∈ ⨅ j, (characterDifferential (ξ j)).ker, (cartanParameterPullback f ν v).re = 0) ↔
+      ∀ w ∈ ⨅ j, (characterDifferential (χ j)).ker, (ν w).re = 0 := by
+  let Z := ⨅ j, (characterDifferential (ξ j)).ker
+  let Z' := ⨅ j, (characterDifferential (χ j)).ker
+  have hmap : Z.map (cartanMapDifferential f) = Z' := by
+    rw [← he]
+    exact map_characterDifferential_kernels_of_pow f e he χ ξ n hn h
+  change (∀ v ∈ Z, (ν (cartanMapDifferential f v)).re = 0) ↔
+    ∀ w ∈ Z', (ν w).re = 0
+  rw [← hmap]
+  constructor
+  · rintro hz w ⟨v, hv, rfl⟩
+    exact hz v hv
+  · intro hz v hv
+    exact hz (cartanMapDifferential f v) ⟨v, hv, rfl⟩
 
 /-- Nonzero coroot scaling identifies the spans of the corresponding
 coroot tangents for any selected subsystem.
@@ -663,7 +666,7 @@ theorem associatedRootCharacter_pullback_retained [P.IsCrystallographic]
   let x := (associatedRootDatum P).root i
   let ψ := associatedLatticeMap P (associatedScaling : Y ≃ₗ[ℚ] Y).toLinearMap (P.corootSpan ℤ)
   have hχ : (f ≫ original.character ((Original).root i)) = sharp.character (x + x) := by
-    apply character_eq_of_pairing sharp
+    apply SplitRealRootDatum.character_eq_of_pairing sharp
     intro y
     change (sharp.cocharacter y).hom.hom ≫
       (f.hom.hom ≫ (original.character ((Original).root i)).hom.hom) = _
@@ -708,7 +711,7 @@ theorem associatedRootCharacter_pullback_dual [P.IsNotG2] (long : I)
     · exact ⟨2, Or.inr rfl, by norm_num [h]⟩
     · exact ⟨1, Or.inl rfl, by norm_num [h]⟩
   have hχ : (f ≫ original.character ((Original).root i)) = sharp.character (n • x) := by
-    apply character_eq_of_pairing sharp
+    apply SplitRealRootDatum.character_eq_of_pairing sharp
     intro y
     change (sharp.cocharacter y).hom.hom ≫
       (f.hom.hom ≫ (original.character ((Original).root i)).hom.hom) = _

@@ -12,4 +12,8 @@ references/
 .env.*
 .pytest_cache/
 /tmp/
+/lean/tmp/
+/tmp-*.log
+/tmp-*.exit
+/tmp-*.lean
 /docs/blueprint/

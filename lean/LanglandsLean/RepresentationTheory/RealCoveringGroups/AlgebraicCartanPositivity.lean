@@ -64,7 +64,12 @@ private theorem eq_zero_of_central_derived
   apply Subtype.ext
   exact (inner_self_eq_zero (𝕜 := ℝ)).mp (hD x.property)
 
-private theorem posDef_derived_cartanForm_of_inner
+/-- If the adjoint of `ad x` for a positive definite inner product is
+`ad (-ϑ x)`, the intrinsic derived Cartan form is positive definite.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
+theorem posDef_derived_cartanForm_of_inner
     {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
     (ϑ : L ≃ₗ⁅ℝ⁆ L) (q : InnerProductSpace.Core ℝ L)
     (hAdj : ∀ x y z : L, q.inner ⁅x, y⁆ z = q.inner y ⁅-(ϑ x), z⁆) :

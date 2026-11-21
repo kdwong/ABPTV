@@ -291,6 +291,37 @@ theorem splitTorus_reflection_hom_eq_of_coroot_tangent (hA : IsSplitTorus ℝ A)
 
 
 set_option backward.isDefEq.respectTransparency false in
+/-- An algebraic homomorphism from a split torus factors through a
+closed smooth subgroup when its tangent image lies in the tangent image
+of the subgroup. The factorization therefore holds on all real points.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_splitTorus_factor_of_tangent_range
+    {T : Grp (Over (Spec R))} [IsAffine T.X.left] [Smooth (T.X.left ↘ Spec R)]
+    (hA : IsSplitTorus ℝ A) (i : T ⟶ G) [IsClosedImmersion i.hom.hom.left] (f : A ⟶ G)
+    (hstable :
+      let j : (S ⟶ T.X) →* (S ⟶ G.X) := ((yonedaGrp.map i).app (op S)).hom
+      let k : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map f).app (op S)).hom
+      ∀ v : GroupLieAlgebra (Chart A) (S ⟶ A.X),
+        ∃ w : GroupLieAlgebra (Chart T) (S ⟶ T.X),
+          @Eq (Model G)
+            (mfderiv (Chart A) (Chart G) k (1 : S ⟶ A.X) v)
+            (mfderiv (Chart T) (Chart G) j (1 : S ⟶ T.X) w)) :
+    ∃ s : A ⟶ T, s ≫ i = f := by
+  let j : (S ⟶ T.X) →* (S ⟶ G.X) := ((yonedaGrp.map i).app (op S)).hom
+  let k : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map f).app (op S)).hom
+  have hj : ContMDiff (Chart T) (Chart G) ∞ j := contMDiff_yonedaGrp_realPoints i
+  have hk : ContMDiff (Chart A) (Chart G) ∞ k := contMDiff_yonedaGrp_realPoints f
+  apply exists_groupHom_factor_of_comp_squareRealPoints A hA i f
+  intro p
+  obtain ⟨v, hv⟩ := square_eq_torus_lieGroupExp hA p
+  obtain ⟨w, hw⟩ := hstable v
+  refine ⟨lieGroupExp (I := Chart T) w, ?_⟩
+  change j (lieGroupExp w) = k (p ^ 2)
+  rw [hv, lieGroupExp_naturality j hj w, lieGroupExp_naturality k hk v, hw]
+
+set_option backward.isDefEq.respectTransparency false in
 /-- An endomorphism preserving the tangent image of a closed split torus
 restricts to a homomorphism of the original torus scheme. -/
 theorem exists_torus_restriction_of_tangent_range (hA : IsSplitTorus ℝ A)
@@ -309,15 +340,19 @@ theorem exists_torus_restriction_of_tangent_range (hA : IsSplitTorus ℝ A)
   let k : (S ⟶ G.X) →* (S ⟶ G.X) := ((yonedaGrp.map f).app (op S)).hom
   have hj : ContMDiff (Chart A) (Chart G) ∞ j := contMDiff_yonedaGrp_realPoints i
   have hk : ContMDiff (Chart G) (Chart G) ∞ k := contMDiff_yonedaGrp_realPoints f
-  have hp (p : S ⟶ A.X) : ∃ q : S ⟶ A.X, q ≫ i.hom.hom = (p ^ 2) ≫ (i ≫ f).hom.hom := by
-    obtain ⟨v, hv⟩ := square_eq_torus_lieGroupExp hA p
-    obtain ⟨w, hw⟩ := hstable v
-    refine ⟨lieGroupExp (I := Chart A) w, ?_⟩
-    rw [Grp.comp_hom_hom, ← Category.assoc]
-    change j (lieGroupExp w) = k (j (p ^ 2))
-    rw [hv, lieGroupExp_naturality j hj w, lieGroupExp_naturality j hj v,
-      lieGroupExp_naturality k hk, hw]
-  exact exists_groupHom_factor_of_comp_squareRealPoints A hA i (i ≫ f) hp
+  have hcomp : ((yonedaGrp.map (i ≫ f)).app (op S)).hom = k.comp j := by
+    apply MonoidHom.ext
+    intro x
+    change x ≫ (i ≫ f).hom.hom = (x ≫ i.hom.hom) ≫ f.hom.hom
+    rw [Grp.comp_hom_hom, Category.assoc]
+  apply exists_splitTorus_factor_of_tangent_range hA i (i ≫ f)
+  dsimp only
+  intro v
+  obtain ⟨w, hw⟩ := hstable v
+  refine ⟨w, ?_⟩
+  rw [hcomp]
+  exact (mfderiv_comp_apply_of_eq (x := (1 : S ⟶ A.X))
+    (hk.mdifferentiableAt (by simp)) (hj.mdifferentiableAt (by simp)) j.map_one v).trans hw
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If the smooth adjoint action of a real point preserves the tangent image

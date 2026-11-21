@@ -15,9 +15,11 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedCompactRealization
   declarations:
   - Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient
   - Langlands.RealCoveringGroups.exists_distinguished_smoothFiniteCoinduced
+  - Langlands.RealCoveringGroups.hasDistinguishedJointTypeSubquotient_of_compact_equiv
 verification:
   alignment: pending
 ---
@@ -46,3 +48,15 @@ restriction to \(B\cap K\). This space is one-dimensional.
 The action of \(K\) on \(W\) is smooth locally finite. The
 [[node:unitary_shimura.distinguished_type_subquotient|multiplicity-one subquotient theorem]]
 applied to \(A\) and \(W\) gives the assertion. \(\square\)
+
+**Corollary.** Let $W_0$ be a smooth locally finite representation of
+$K$ in which a finite-dimensional smooth compact type $\mu$ occurs with
+multiplicity one. If $W$ is isomorphic to $W_0$ as a representation of
+$K$, then any complex Lie algebra action on $W$ has a distinguished
+simple subquotient for $\mu$.
+
+**Proof.** The compact isomorphism carries finite-dimensional smooth
+subrepresentations to finite-dimensional smooth subrepresentations.
+Postcomposition by the isomorphism gives a linear isomorphism of the
+$\mu$-multiplicity spaces. Apply the multiplicity-one subquotient
+theorem to the joint action on $W$. $\square$

@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedTransitivity
+import Mathlib.Geometry.Manifold.Algebra.SMul
 
 /-!
 # Normalization in induction in stages
@@ -12,7 +13,7 @@ half-sum of positive roots is additive over the Levi and complementary roots.
 
 noncomputable section
 
-open scoped Classical
+open scoped Classical ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
@@ -96,6 +97,49 @@ Blueprint: unitary_shimura.normalized_induction_stages
     (F : coindV ψ (scalarCharacterTwist χ (coind φ σ))) (g : G) :
     (coinducedTwistedTransitivity φ ψ χ σ F).val g = (F.val g).val 1 := rfl
 
+/-- Evaluation away from the intermediate identity includes the
+normalizing character on the intermediate group.
+
+Blueprint: unitary_shimura.normalized_induction_stages
+-/
+theorem coinducedTwistedTransitivity_eval
+    (F : coindV ψ (scalarCharacterTwist χ (coind φ σ))) (p : P) (g : G) :
+    (F.val g).val p =
+      (↑((χ p)⁻¹) : ℂ) • (coinducedTwistedTransitivity φ ψ χ σ F).val (ψ p * g) := by
+  have h := congrArg (fun f : coindV φ σ ↦ f.val 1) (F.property p g)
+  change (F.val (ψ p * g)).val 1 = (χ p : ℂ) • (F.val g).val (1 * p) at h
+  rw [coinducedTwistedTransitivity_apply, h, one_mul, smul_smul, ← Units.val_mul,
+    inv_mul_cancel, Units.val_one, one_smul]
+
+/-- Normalized transitivity preserves compact finiteness.
+
+Blueprint: unitary_shimura.normalized_induction_stages
+-/
+theorem mem_kFiniteVectors_coinducedTwistedTransitivity_iff {K : Type*} [Group K]
+    (i : K →* G) (F : coindV ψ (scalarCharacterTwist χ (coind φ σ))) :
+    coinducedTwistedTransitivity φ ψ χ σ F ∈
+        kFiniteVectors ((coind (ψ.comp φ) (scalarCharacterTwist (χ.comp φ) σ)).comp i) ↔
+      F ∈ kFiniteVectors ((coind ψ (scalarCharacterTwist χ (coind φ σ))).comp i) := by
+  let e := coinducedTwistedTransitivity φ ψ χ σ
+  let ρK : Representation ℂ K (coindV ψ (scalarCharacterTwist χ (coind φ σ))) :=
+    (coind ψ (scalarCharacterTwist χ (coind φ σ))).comp i
+  let τK : Representation ℂ K (coindV (ψ.comp φ) (scalarCharacterTwist (χ.comp φ) σ)) :=
+    (coind (ψ.comp φ) (scalarCharacterTwist (χ.comp φ) σ)).comp i
+  let eK : Representation.Equiv ρK τK :=
+    Representation.Equiv.mk e.toLinearEquiv (fun k ↦ e.toIntertwiningMap.isIntertwining' (i k))
+  change eK F ∈ kFiniteVectors τK ↔ F ∈ kFiniteVectors ρK
+  constructor
+  · intro h
+    have hh := map_mem_kFiniteVectors
+      (V := coindV (ψ.comp φ) (scalarCharacterTwist (χ.comp φ) σ))
+      (W := coindV ψ (scalarCharacterTwist χ (coind φ σ)))
+      (ρ := τK) (τ := ρK) eK.symm.toIntertwiningMap (v := eK F) h
+    exact (eK.symm_apply_apply F) ▸ hh
+  · exact map_mem_kFiniteVectors
+      (V := coindV ψ (scalarCharacterTwist χ (coind φ σ)))
+      (W := coindV (ψ.comp φ) (scalarCharacterTwist (χ.comp φ) σ))
+      (ρ := ρK) (τ := τK) eK.toIntertwiningMap
+
 variable {A M : Type*} [AddCommGroup A] [Module ℝ A] [Group M]
 
 /-- The exponential of a linear functional on the split logarithm is a
@@ -148,5 +192,47 @@ def normalizedInductionStages (m : B →* M) (logA : P →* Multiplicative A)
   dsimp only
   rw [normalizedInducingRepresentation_union φ m logA δ s t hst ν]
   exact coinducedTwistedTransitivity φ ψ _ _
+
+section Smooth
+
+variable {B P G V EP HP EG HG : Type*}
+  [Group B] [Group P] [Group G] [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V]
+  [IsScalarTower ℝ ℂ V]
+  [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP] [TopologicalSpace P]
+  {IP : ModelWithCorners ℝ EP HP} [ChartedSpace HP P]
+  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [TopologicalSpace HG] [TopologicalSpace G]
+  {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G] [LieGroup IG ∞ G]
+
+/-- If the intermediate homomorphism and the normalizing character
+are smooth, normalized transitivity identifies smoothness of the
+resulting function with joint smoothness of the iterated evaluations.
+
+Blueprint: unitary_shimura.normalized_induction_stages
+-/
+theorem contMDiff_coinducedTwistedTransitivity_iff
+    (φ : B →* P) (ψ : P →* G) (χ : P →* ℂˣ) (σ : Representation ℂ B V)
+    (hψ : ContMDiff IP IG ∞ ψ)
+    (hχ : ContMDiff IP 𝓘(ℝ, ℂ) ∞ (fun p ↦ (↑((χ p)⁻¹) : ℂ)))
+    (F : coindV ψ (scalarCharacterTwist χ (coind φ σ))) :
+    ContMDiff IG 𝓘(ℝ, V) ∞ (coinducedTwistedTransitivity φ ψ χ σ F).val ↔
+      ContMDiff (IP.prod IG) 𝓘(ℝ, V) ∞ (fun x : P × G ↦ (F.val x.2).val x.1) := by
+  let : ContMDiffSMul 𝓘(ℝ, ℂ) 𝓘(ℝ, V) ∞ ℂ V := ⟨by
+    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+    exact contDiff_smul.contMDiff⟩
+  constructor
+  · intro h
+    have hmul : ContMDiff (IP.prod IG) IG ∞ (fun x : P × G ↦ ψ x.1 * x.2) :=
+      (hψ.comp contMDiff_fst).mul contMDiff_snd
+    have hf := (hχ.comp contMDiff_fst).smul (h.comp hmul)
+    convert hf using 1
+    ext x
+    exact coinducedTwistedTransitivity_eval φ ψ χ σ F x.1 x.2
+  · intro h
+    have hi : ContMDiff IG (IP.prod IG) ∞ (fun g : G ↦ ((1 : P), g)) :=
+      contMDiff_const.prodMk contMDiff_id
+    change ContMDiff IG 𝓘(ℝ, V) ∞ (fun g ↦ (F.val g).val 1)
+    exact h.comp hi
+
+end Smooth
 
 end Langlands.RealCoveringGroups

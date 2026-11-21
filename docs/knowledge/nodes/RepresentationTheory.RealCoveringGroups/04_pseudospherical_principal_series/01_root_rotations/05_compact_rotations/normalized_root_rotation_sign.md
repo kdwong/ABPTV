@@ -28,6 +28,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationSign
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootFamilyComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootRotations
   declarations:
@@ -36,6 +37,7 @@ lean:
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.eq_or_reverse_of_generator_eq_or_eq_neg
   - Langlands.RealCoveringGroups.normalizedRootRotation_eq_or_reverse
   - Langlands.RealCoveringGroups.rootCoverElement_eq_or_inv_of_eq_or_reverse
+  - Langlands.RealCoveringGroups.isPseudosphericalMType_iff_of_normalizedRootFamilies
   - Langlands.RealCoveringGroups.exists_normalizedRootRotation_with_sign_uniqueness
   - Langlands.RealCoveringGroups.exists_reductiveRootRotation_with_sign_uniqueness
 ---
@@ -129,3 +131,20 @@ The kernel of $i$ is the original finite covering kernel. The projected-generato
 For another pair $(\psi,\delta)$, the derived-ideal sign theorem gives $\psi(J)=\varphi(J)$ or $\psi(J)=-\varphi(J)$. Apply the already proved equality-or-reversal theorem for actual normalized rotations. Finally, $\gamma(-\pi)=\gamma(\pi)^{-1}$ by the one-parameter subgroup law. This completes the proof. $\square$
 
 The theorem supplies both the Lie homomorphism and the actual curve, and derives the differential-range condition. The algebraic Cartan comparison, rank-one group integration, periods and membership of the endpoint in the inverse image of $M$ remain separate assertions.
+
+**Proposition.** Fix the original Borel subgroup, the Cartan involution,
+and the double cover. Suppose the involution acts by negation on the Lie
+algebra of the split Cartan. Then any two normalized families for these
+data define the same pseudospherical representations of the covered
+Cartan.
+
+**Proof.** The inclusion of the real Borel–Cartan intersection determines
+the same Lie subalgebra for either choice of Lie charts. With that
+identification, the two normalized generators for any given root agree
+up to sign. The identity homomorphism between the Lie charts on the
+covered compact group is smooth, so the rotation comparison applies
+in a common chart. The prescribed endpoints are therefore equal or
+inverse. For any complex representation $delta$ and group element
+$m$, multiplication by the inverse operator gives
+$delta(m)v=-v$ if and only if $delta(m^{-1})v=-v$. The two families
+impose the same spectral condition for every root. $square$

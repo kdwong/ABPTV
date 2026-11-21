@@ -25,7 +25,9 @@ local instance originalIdealLevelComparisonRegularity :
   rw [minSmoothness_of_isRCLikeNormedField]
   exact ENat.LEInfty.out⟩
 
-variable {EG HG G EK HK K A : Type*}
+universe u
+
+variable {EG : Type u} {HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
   [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG} [IG.Boundaryless]
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G] [T2Space G]
@@ -157,7 +159,7 @@ theorem original_ideal_levelCorootSet_comparisons
         ((htype Δa Δb .G2).mpr ht)
       let : P.IsG2 := hG2a
       have hG2b : R.IsG2 := by
-        have hgeneric {κ M N : Type _} [Fintype κ]
+        have hgeneric {κ M N : Type u} [Fintype κ]
             [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
             (S : RootPairing κ ℂ M N)
             [S.IsRootSystem] [S.IsCrystallographic] [S.IsReduced]

@@ -17,8 +17,10 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityExactness
   declarations:
   - Langlands.RealCoveringGroups.exists_intertwining_lift_of_smoothFinite
+  - Langlands.RealCoveringGroups.isSemisimpleRepresentation_of_smoothFinite
   - Langlands.RealCoveringGroups.exists_intertwining_lift_of_smoothLocallyFinite
   - Langlands.RealCoveringGroups.finrank_intertwiningMap_eq_add_of_smoothLocallyFinite
+  - Langlands.RealCoveringGroups.intertwiningMap_equiv_postcompRange_of_smoothLocallyFinite
 verification:
   alignment: pending
 ---
@@ -37,6 +39,16 @@ this implies continuity in the operator norm, since convergence on a
 basis is equivalent to convergence in that norm. Apply
 [[node:unitary_shimura.compact_intertwiner_lifting|Haar averaging of the linear lift]].
 \(\square\)
+
+**Corollary.** Every smooth finite-dimensional complex representation
+of a compact Hausdorff Lie group is semisimple.
+
+**Proof.** For an invariant subspace $S$ of $V$, the quotient action
+on $V/S$ is smooth since each orbit map is obtained by applying the
+quotient map to an orbit map in $V$. Apply the lemma to a linear
+section of $V\to V/S$ and the identity on $V/S$. The image of the
+resulting equivariant section is an invariant complement of $S$.
+$\square$
 
 **Theorem.** Let \(K\) be a compact Hausdorff Lie group, let \(U\) be a
 finite-dimensional smooth complex \(K\)-representation, and let
@@ -63,3 +75,13 @@ resulting lift with \(S\hookrightarrow V\). \(\square\)
 **Proof.** The kernel of postcomposition is precisely the space of
 intertwining maps with image contained in \(\ker q\). Apply
 rank–nullity to postcomposition, using its surjectivity. \(\square\)
+
+**Corollary.** Let $q:V\to W$ be an equivariant linear map, with $V$
+smooth locally finite and $U$ smooth finite dimensional. Then
+$\operatorname{Hom}_K(U,\operatorname{im}q)$ is canonically isomorphic
+to the range of postcomposition by $q$ in $\operatorname{Hom}_K(U,W)$.
+
+**Proof.** Postcomposition with the inclusion $\operatorname{im}q\hookrightarrow W$
+is injective. Its image is the range of postcomposition by $q$, by
+the theorem applied to the surjection $V\to\operatorname{im}q$.
+$\square$

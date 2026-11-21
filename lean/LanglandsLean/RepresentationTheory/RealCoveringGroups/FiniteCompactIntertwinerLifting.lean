@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIntertwinerLifting
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSmoothSubrepresentation
+import Mathlib.RepresentationTheory.Semisimple
 
 /-!
 # Equivariant lifting on finite-dimensional smooth subrepresentations
@@ -104,5 +105,94 @@ theorem exists_intertwining_lift_of_smoothFinite
   have h := ha' (eU u)
   change eW (q (eV.symm (a' (eU u)))) = eW (f (eU.symm (eU u))) at h
   simpa only [eU.symm_apply_apply] using h
+
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1400000 in
+/-- A smooth finite-dimensional representation of a compact Hausdorff
+group is semisimple. Averaging a section of the quotient by an invariant
+subspace produces an invariant complement.
+
+Blueprint: unitary_shimura.smooth_locally_finite_intertwiner_lifting
+-/
+theorem isSemisimpleRepresentation_of_smoothFinite
+    {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [Group K] [TopologicalSpace K] [ChartedSpace H K] [IsTopologicalGroup K]
+    [T2Space K] [CompactSpace K]
+    [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ) :
+    Representation.IsSemisimpleRepresentation ρ := by
+  let := hV
+  constructor
+  intro P
+  let S := P.toSubmodule
+  let τ := ρ.quotient S (fun g _ hx ↦ P.apply_mem_toSubmodule g hx)
+  let q : ρ.IntertwiningMap τ := ⟨S.mkQ, fun _ ↦ by ext; rfl⟩
+  have hq : Function.Surjective q := S.mkQ_surjective
+  have hτ : IsSmoothFiniteRepresentation (I := I) (inferInstance : Module.Finite ℂ (V ⧸ S)) τ := by
+    let e := (Module.finBasis ℂ (V ⧸ S)).equivFun
+    apply (isSmoothFiniteRepresentation_iff_contMDiff (I := I) inferInstance τ e).mpr
+    intro x
+    obtain ⟨v, rfl⟩ := hq x
+    have h := contMDiff_linearMap_finite_orbit hV ρ hρ (e.toLinearMap.comp S.mkQ) v
+    exact h.congr fun k ↦ congrArg e (q.isIntertwining ρ τ k v)
+  obtain ⟨ℓ, hℓ⟩ := q.toLinearMap.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hq)
+  obtain ⟨j, hj⟩ := exists_intertwining_lift_of_smoothFinite hτ hρ q
+    (Representation.IntertwiningMap.id τ) ℓ (fun x ↦ DFunLike.congr_fun hℓ x)
+  have hsection (x : V ⧸ S) : q (j x) = x := hj x
+  have hker : LinearMap.ker q.toLinearMap = S := S.ker_mkQ
+  have hcomp : IsCompl S (LinearMap.range j.toLinearMap) := by
+    constructor
+    · rw [disjoint_iff_inf_le]
+      intro v hv
+      obtain ⟨x, hx⟩ := hv.2
+      have hzero : q v = 0 := LinearMap.mem_ker.mp (hker.symm ▸ hv.1)
+      have hxzero : x = 0 := by rw [← hsection x, show j x = v from hx, hzero]
+      rw [← hx, hxzero, map_zero]
+      exact Submodule.zero_mem ⊥
+    · rw [codisjoint_iff_le_sup]
+      intro v _
+      have hv : v - j (q v) ∈ S := by
+        have hz : q (v - j (q v)) = 0 := by rw [map_sub, hsection, sub_self]
+        exact (SetLike.ext_iff.mp hker (v - j (q v))).mp (LinearMap.mem_ker.mpr hz)
+      exact Submodule.mem_sup.mpr
+        ⟨v - j (q v), hv, j (q v), ⟨q v, rfl⟩, sub_add_cancel _ _⟩
+  refine ⟨j.range, ?_⟩
+  constructor
+  · exact disjoint_iff.mpr (Subrepresentation.toSubmodule_injective hcomp.inf_eq_bot)
+  · exact codisjoint_iff.mpr (Subrepresentation.toSubmodule_injective hcomp.sup_eq_top)
+
+open scoped MonoidAlgebra
+
+/-- Every smooth locally finite representation of a compact Hausdorff
+group is semisimple.
+
+Blueprint: unitary_shimura.smooth_locally_finite_semisimple
+-/
+theorem isSemisimpleRepresentation_of_smoothLocallyFinite
+    {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [Group K] [TopologicalSpace K] [ChartedSpace H K] [IsTopologicalGroup K]
+    [T2Space K] [CompactSpace K]
+    [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+    (ρ : Representation ℂ K V) (hρ : IsSmoothLocallyFinite (I := I) ρ) :
+    Representation.IsSemisimpleRepresentation ρ := by
+  classical
+  choose S hv hS hs using hρ
+  let j (v : V) : (S v).toRepresentation.IntertwiningMap ρ :=
+    ⟨(S v).toSubmodule.subtype, fun k ↦ by ext; rfl⟩
+  let J (v : V) := Representation.IntertwiningMap.equivLinearMapAsModule _ _ (j v)
+  apply (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule ρ).mpr
+  refine isSemisimpleModule_of_isSemisimpleModule_submodule' (p := fun v ↦ LinearMap.range (J v)) ?_ ?_
+  · intro v
+    let := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mp
+      (isSemisimpleRepresentation_of_smoothFinite (hS v) (S v).toRepresentation (hs v))
+    exact IsSemisimpleModule.range (J v)
+  · apply top_unique
+    intro x _
+    let v := ρ.asModuleEquiv x
+    exact Submodule.mem_iSup_of_mem v ⟨⟨v, hv v⟩, rfl⟩
 
 end Langlands.RealCoveringGroups

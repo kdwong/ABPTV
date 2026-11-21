@@ -1,0 +1,311 @@
+{
+  "modules": [
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\InducingMultiplicityTransport.lean",
+      "lines": 65,
+      "sha256": "911611a4e24efcf9e5b88ec5e10b1964996e1e30b1043eed9290d4081e4bdfd2",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\PetiteChartComparison.lean",
+      "lines": 118,
+      "sha256": "fe0e4499e55c1efe85f8769fe49d8b0a9eb6237826c4df000890e1091f2c04ec",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\WeylClassSets.lean",
+      "lines": 27,
+      "sha256": "68273f162b6dec5720514185e8b30b228e66f466b012a4f877b684f1bbdfdbdb",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\WeylClassBaseIndependence.lean",
+      "lines": 27,
+      "sha256": "64a354d5b7682cee8c8d0dbcfd30f32f22b592f1822cd2a306250f597e086aed",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalCoveredPetiteConstituentStatement.lean",
+      "lines": 249,
+      "sha256": "a7595b069b5d018758a896919b035222918f921a324eba05884a50d61506113c",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SignedWeylFamilies.lean",
+      "lines": 68,
+      "sha256": "b4f5b472fac0730a530064b423d23840b73070ebadde54aaead21f07875256af",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\WeylClassEquality.lean",
+      "lines": 59,
+      "sha256": "e282863dc856bdfc54394c4887f17dfaf5b781f0eb9dfb5b9fed4cffd108545b",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CartanMultiplicityContainment.lean",
+      "lines": 62,
+      "sha256": "4da48745e6013a7808689deb43aa90e560e4077df730796e65ab5e29cffa85b9",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\WeylClassOccurrence.lean",
+      "lines": 64,
+      "sha256": "da2f98eb8b1de782c597b60d23340c44e70a439acb2ebe0894f651a3ba9d2ce0",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SignedPetiteConstituents.lean",
+      "lines": 211,
+      "sha256": "de18b0d07240206dad96bdabcebc10cbca746f562b94b7a48ba92b9cde14142b",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBTableSixRows.lean",
+      "lines": 86,
+      "sha256": "217d6e1052e107ecacf888f98cf149decc59390a7938b19a4b3fc7c474999e85",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBTableSixRowExhaustion.lean",
+      "lines": 77,
+      "sha256": "b448cc2e6337635dbfd9a43f1247a475c1573ce85dfc0beb87e8859708f1d820",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBPetiteConstituents.lean",
+      "lines": 81,
+      "sha256": "9abd60a04fd60fb4287cc3ff5ee511372c9cc1e546a5cb8eb30fadb8b6601d44",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalCoveredPetiteConstituentTarget.lean",
+      "lines": 328,
+      "sha256": "e8a377888bf24581bdd767716d5038d52fd74b1e8f2ced379ef31bd97b61efd1",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CoveredCompactGenuineness.lean",
+      "lines": 50,
+      "sha256": "fba9b6bc283fbcc031479c6fdfb0db975cd4a01e5ce55c17d7c77b7ef7384c58",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SimplyLacedPetiteConstituentNecessity.lean",
+      "lines": 119,
+      "sha256": "f6b776194d1fb91442df1e4829a2b65c9144965068ecfb836cb07e580a34c469",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SimplyLacedPetiteConstituentRealization.lean",
+      "lines": 124,
+      "sha256": "4293a14b9763decf0df636cd0d9c4c809b75b3c4f5018812c599eb98279b7b82",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SimplyLacedPetiteConstituents.lean",
+      "lines": 87,
+      "sha256": "1e694f0128df8dc2a21384de1e18a9170433e77e23c5d53399f5c6bb2641efae",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\EndpointPeriods.lean",
+      "lines": 28,
+      "sha256": "0937e3f4cf89b3169d2639b8cb23ac3ed7a38287636d9c8450f89e201f04e775",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalSimplyLacedPetiteConstituents.lean",
+      "lines": 163,
+      "sha256": "711fb0a896236215237b6dfa664188fb48f3fd9b5102e98b99abe8a98779ccbc",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCRotationDeterminantFromCoordinates.lean",
+      "lines": 74,
+      "sha256": "ad70e33ac50d8d882a028fa37f2965959eafdf11db2788c612f316f132029074",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCDiagonalRecovery.lean",
+      "lines": 86,
+      "sha256": "ffaf2fcf82b0e96d90f6c1ace0a62fc415384c3cad382c72c7776a7f4bb6ade4",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCCoordinateReflections.lean",
+      "lines": 36,
+      "sha256": "8020e106573bae7b627cd04b6a18f69778bb46ca9646f63937666cfa897e9f99",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCBasedWeyl.lean",
+      "lines": 94,
+      "sha256": "966ea69ca61c996e3bb3364810b3361bec2d8d9cf475f99c4b646b50d89ebead",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCHalfDeterminantLevel.lean",
+      "lines": 67,
+      "sha256": "3dc347ae4e622e88b315539e5bcb6bae6f21118e5033a0ae27d4c5086a18ee2d",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalTypeCWeylRecovery.lean",
+      "lines": 275,
+      "sha256": "91aad796d00ba60134891f8b206dce3ee86f6c4b3b0cb0a377ec4f58022650ef",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCPetiteConstituents.lean",
+      "lines": 193,
+      "sha256": "e881a1f812cb79bb5ade45233b2e3a7f502a938b61cd9869a9378f1bf405c952",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\PetiteEqualSubgroups.lean",
+      "lines": 85,
+      "sha256": "b650189c0f2c08b5e1c8b4300c645e47cda14316de3ee79a69428b75256d7193",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ScalarInducingType.lean",
+      "lines": 64,
+      "sha256": "551cca50f47698aced1ef57c3a778b1f2911138c958e856dbf2847a6cb498c19",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalTypeCPetiteConstituents.lean",
+      "lines": 196,
+      "sha256": "2e7e9b3467ed22ab0514dcc4a4bd9a668a18e3e06bce2b65bd066b3b7d2c368c",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalCoveredPetiteCartanAlternatives.lean",
+      "lines": 113,
+      "sha256": "bf8cd610980935f5ac1ae345d45225f7bb64597940663d14ae2d832cfce9cb41",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalCoveredPetiteConstituentsFromTableSix.lean",
+      "lines": 147,
+      "sha256": "dc042e699a8a14a1c856f793d9abbd4609ae6b18add4aa7c8e8bb5ab62a39912",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalBasedWeyl.lean",
+      "lines": 284,
+      "sha256": "41ae920de3b326c891a8b38d88f7562b90ca1ae45f1707bba3dfbed6a37dd084",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalLeftFactorRows.lean",
+      "lines": 128,
+      "sha256": "79c8f4708dd75932d74fc149308ec2e1850547251ca59670084ea97d55c7b7cc",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalTableRowMultiplicities.lean",
+      "lines": 720,
+      "sha256": "0fed469dd49d946dfdded56d936b7053cbac43c85a70d0ba314d6a57d6b0fa34",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBRightSingleFactorRealization.lean",
+      "lines": 101,
+      "sha256": "8916e622c5b14e63f4cf9d9016b6c5126c8e600669a525b6759a8c48f4dd6bc9",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalSingleFactorExhaustion.lean",
+      "lines": 196,
+      "sha256": "9dec28c695ecebb3bc80b24976e29ff30b0f33ca0b8427caa730bf4007f0f1c9",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalPrescribedCompactFactors.lean",
+      "lines": 260,
+      "sha256": "345247c6c760e247b5ec4b64278a37242847f0287c9795a358e01dbf3a13e800",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalNormalizedTableExhaustion.lean",
+      "lines": 610,
+      "sha256": "f593d716cc24de5a529e1923d8c5c4a2747e7e6b106584b8690c1cf089aa8b40",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalCoveredPetiteConstituents.lean",
+      "lines": 136,
+      "sha256": "75d81a9f2c05b14d590fe538350762721fea7939ed80b8f9c465937662c47f93",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SignedWeylFamilyPetiteness.lean",
+      "lines": 64,
+      "sha256": "d5c1dc703a15de6cbca372973cc7bc52837f8eb4721d8b81aa3713374b46a4ad",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalTypeBTableSix.lean",
+      "lines": 300,
+      "sha256": "638639388fb324895235b003baed0d04c7d2ff4adc84999e6e23481e8675d041",
+      "admissions": []
+    }
+  ],
+  "shared_prerequisites": [
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CliffordSpinExteriorAction.lean",
+      "lines": 113,
+      "sha256": "e46e07d65becd816f871859b4ff8e009da988ad81c5e271a7c1bd7001bb5e26d",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ClassicalWeylCartan.lean",
+      "lines": 1749,
+      "sha256": "41108f2ee2ac0b57dbf3911792b6a0efe71b1130880e9bee281166c558f2fbaf",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeBOriginalProjectedRootRotations.lean",
+      "lines": 416,
+      "sha256": "f9ed2ef320fda5cd78cd508810084a246192511b5e270efa9185e3471a2dc372",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OrthogonalHodgeOperator.lean",
+      "lines": 443,
+      "sha256": "f6e3acf3dc9fc90598f158427a706b910114107eb4304fa540f9c9489f1990c9",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeDTableFour.lean",
+      "lines": 459,
+      "sha256": "c7a4740cdfbbe64273d70733e933ae844a910c6cc7d6c9bf940bed3ad19e2acc",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SpinCartanClifford.lean",
+      "lines": 348,
+      "sha256": "e18f25bf7786d4890d02c066962f7607c1f91be2c33d183adc648660199b370e",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\MetaplecticPetiteWeights.lean",
+      "lines": 648,
+      "sha256": "0c87aefa6c4c95ccd5079a65173e415f31aafe7cfda15752265b6b9f6eec3947",
+      "admissions": []
+    },
+    {
+      "path": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeCMetaplecticPetiteTable.lean",
+      "lines": 351,
+      "sha256": "681757cfc74dc66324f3bfcc9fd289a50097b275a68fcbdee926c001ffe82ec5",
+      "admissions": []
+    }
+  ],
+  "over_line_limit": [],
+  "admissions": [],
+  "default_root_missing": [],
+  "new_module_count": 42,
+  "shared_prerequisite_count": 8
+}

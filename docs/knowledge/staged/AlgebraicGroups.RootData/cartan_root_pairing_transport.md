@@ -8,7 +8,7 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.lie_root_system
-  - unitary_shimura.fundamental_cartan_normalizer
+  - root_data.lie_equiv_cartan_roots
 verification: {}
 ---
 

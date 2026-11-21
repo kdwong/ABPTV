@@ -1,0 +1,136 @@
+{
+  "recorded_at_utc": "2026-11-21T05:39:01.277878+00:00",
+  "result": "verified",
+  "scope": "Proposition 12.11 on the original connected nonlinear double cover, for classical or simply laced Cartan type",
+  "counts": {
+    "verified": 100,
+    "remaining": 0
+  },
+  "total_tracked_statements": 100,
+  "focused_check": {
+    "command": "lake build +LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituents",
+    "exit_code": 0,
+    "ended_at": "2026-11-21T13:34:58.5955897+08:00",
+    "log": "tmp/prop1211/permanent-build-5.log",
+    "working_directory": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean",
+    "scope": "Final Proposition 12.11 module and its required imports only",
+    "LEAN_NUM_THREADS": "4"
+  },
+  "axiom_check": {
+    "log": "tmp/prop1211/permanent-proposition-axioms.log",
+    "ended_at": "2026-11-21T13:36:38.5930274+08:00",
+    "command": "lake env lean -j4 -s32768 tmp/prop1211/PermanentPropositionAxioms.lean",
+    "exit_code": 0,
+    "working_directory": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean"
+  },
+  "axiom_reports": [
+    {
+      "declaration": "Langlands.RealCoveringGroups.exteriorParity_creationContraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.cliffordSpinExteriorAction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_simplyLaced_petiteWeylConstituents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_typeC_petiteWeylConstituents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_typeB_tableSix",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "statement_inventory": "refined-statement-inventory.json",
+  "source_review": "permanent-source-review.json",
+  "mathematical_review": "permanent-mathematical-review.json",
+  "new_permanent_modules": 42,
+  "repaired_shared_prerequisites": 8,
+  "principal_declarations": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituents",
+      "declaration": "originalCovered_proposition1211",
+      "group": "final assembly",
+      "line": 67,
+      "status": "verified",
+      "source_sha256": "75d81a9f2c05b14d590fe538350762721fea7939ed80b8f9c465937662c47f93"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituents",
+      "declaration": "originalCovered_proposition1211_for_normalized_family",
+      "group": "final assembly",
+      "line": 98,
+      "status": "verified",
+      "source_sha256": "75d81a9f2c05b14d590fe538350762721fea7939ed80b8f9c465937662c47f93"
+    }
+  ],
+  "full_project_compilation": {
+    "performed": false,
+    "reason": "Explicitly deferred by the user; the earlier full build was cancelled."
+  },
+  "knowledge_checks": {
+    "final_status_refresh": {
+      "log": "tmp/prop1211/permanent-blueprint-final.log",
+      "command": "scripts/refresh_blueprint.py",
+      "ended_at": "2026-11-21T13:56:33.1061537+08:00",
+      "exit_code": 0
+    },
+    "knowledge_errors": 0,
+    "knowledge_warnings": 91,
+    "reverse_cross_mismatches": 0,
+    "published_proposition_status": "proved",
+    "generated_nodes": 705,
+    "generated_edges": 2336
+  },
+  "commit_or_push": false,
+  "canonical_artifacts": {
+    "tracked_statements_with_current_normal_artifact": 100,
+    "stale_or_missing": [],
+    "changed_reviewed_sources": []
+  },
+  "progress_refresh": {
+    "exit_code": 0,
+    "log": "tmp/prop1211/permanent-progress-final.log"
+  },
+  "completed_at_utc": "2026-11-21T05:57:37.879507+00:00"
+}

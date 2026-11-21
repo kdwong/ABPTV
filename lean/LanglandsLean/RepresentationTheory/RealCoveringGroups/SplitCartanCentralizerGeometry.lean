@@ -2,6 +2,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializat
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalSpecializationLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanExponentialCentralizer
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCentralizer
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
 
 /-!
 # Connected centralizers and regular elements of the original split Cartan
@@ -372,5 +374,109 @@ theorem algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots
     apply Grp.hom_ext
     exact hc
   exact le_antisymm hle hge
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The centralizer of all exponentials of the original split Cartan
+is the subgroup of real points of the original split torus.
+
+Blueprint: unitary_shimura.cocharacter_conjugation
+-/
+theorem centralizer_splitCartan_exponentials_eq_splitTorus
+    {G : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]
+    (P : Subobject G) (hP : IsClosedSubgroupScheme G P)
+    (hT : IsSplitTorus ℝ (P : Grp (Over S))) :
+    let T := (P : Grp (Over S))
+    let : IsClosedImmersion P.arrow.hom.hom.left := hP
+    let : IsAffine T.X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+    let : Smooth T.X.hom := hT.smooth
+    ∀ (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
+      [IsTriangularizable ℝ a (Tangent G)],
+      (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
+        (cartanRealMap P.arrow)).toLinearMap.range = a.toSubmodule →
+      Subgroup.centralizer ((lieGroupExp (I := Chart G)) '' (a : Set (Tangent G))) =
+        subgroupSchemePoints G P pt := by
+  dsimp only
+  let T := (P : Grp (Over S))
+  let : IsClosedImmersion P.arrow.hom.hom.left := hP
+  let : IsAffine T.X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+  let : Smooth T.X.hom := hT.smooth
+  intro a _ _ ha
+  have hroot (i : a.root) : ∃ x : a, (i.1 : a →ₗ[ℝ] ℝ) x ≠ 0 := by
+    by_contra! hz
+    exact a.isNonZero_coe_root i (funext hz)
+  obtain ⟨H, hreg⟩ := Module.Dual.exists_forall_ne_zero_of_forall_exists
+    (fun i : a.root ↦ (i.1 : a →ₗ[ℝ] ℝ)) hroot
+  let u := lieGroupExp (I := Chart G) (H : Tangent G)
+  have hu := algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots P hP hT a ha H hreg
+  change algebraicRealPointCentralizer G u = P at hu
+  have hcen : Subgroup.centralizer ({u} : Set (pt ⟶ G.X)) = subgroupSchemePoints G P pt := by
+    rw [← subgroupSchemePoints_algebraicRealPointCentralizer, hu]
+  apply le_antisymm
+  · intro x hx
+    rw [← hcen, Subgroup.mem_centralizer_iff]
+    intro y hy
+    obtain rfl := Set.mem_singleton_iff.mp hy
+    exact Subgroup.mem_centralizer_iff.mp hx u ⟨H, H.property, rfl⟩
+  · intro x hx
+    rw [Subgroup.mem_centralizer_iff]
+    rintro _ ⟨Y, hY, rfl⟩
+    let j := cartanRealMap P.arrow
+    let j₀ := P.arrow.hom.hom.left
+    let : j₀.IsOver S := ⟨Over.w P.arrow.hom.hom⟩
+    let : IsMonHom (j₀.asOver S) := inferInstanceAs (IsMonHom P.arrow.hom.hom)
+    have hj : ContMDiff (Chart T) (Chart G) ∞ j := contMDiff_realPointsMap T.X.left j₀
+    have hY' : Y ∈ (LieGroups.homLieDifferential (I := Chart T) (J := Chart G) j).toLinearMap.range :=
+      ha.symm ▸ hY
+    obtain ⟨Z, hZ⟩ := hY'
+    obtain ⟨t, ht⟩ := hx
+    change j t = x at ht
+    have he := lieGroupExp_naturality (I := Chart T) (J := Chart G) j hj Z
+    change j (lieGroupExp (I := Chart T) Z) =
+      lieGroupExp (I := Chart G)
+        ((LieGroups.homLieDifferential (I := Chart T) (J := Chart G) j).toLinearMap Z) at he
+    rw [hZ] at he
+    rw [← he, ← ht, ← map_mul, ← map_mul, realPoints_mul_comm T hT]
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1200000 in
+/-- Under a finite-kernel homomorphism, the subgroup centralizing the
+exponentials of the lifted split Cartan is the inverse image of the
+original split torus. The source may be the original Levi, or its cover.
+
+Blueprint: unitary_shimura.cocharacter_conjugation
+-/
+theorem centralizer_exponentialSubgroup_eq_comap_original_splitTorus
+    {G : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]
+    (P : Subobject G) (hP : IsClosedSubgroupScheme G P)
+    (hT : IsSplitTorus ℝ (P : Grp (Over S)))
+    {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [Group H] [TopologicalSpace H] [T2Space H] [IsTopologicalGroup H]
+    [ChartedSpace E H] [LieGroup 𝓘(ℝ, E) ∞ H]
+    (p : H →* (pt ⟶ G.X)) [Finite p.ker]
+    (hp : ContMDiff 𝓘(ℝ, E) (Chart G) ∞ p)
+    (W : Submodule ℝ (GroupLieAlgebra 𝓘(ℝ, E) H)) :
+    let T := (P : Grp (Over S))
+    let : IsClosedImmersion P.arrow.hom.hom.left := hP
+    let : IsAffine T.X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+    let : Smooth T.X.hom := hT.smooth
+    ∀ (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
+      [IsTriangularizable ℝ a (Tangent G)],
+      (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
+        (cartanRealMap P.arrow)).toLinearMap.range = a.toSubmodule →
+      W.map (LieGroups.homLieHom p hp).toLinearMap = a.toSubmodule →
+      Subgroup.centralizer (exponentialSubgroup (M := 𝓘(ℝ, E)) W : Set H) =
+        (subgroupSchemePoints G P pt).comap p := by
+  intro T instClosed instAffine instSmooth a _ _ ha hW
+  let A := exponentialSubgroup (M := 𝓘(ℝ, E)) W
+  let : ConnectedSpace A := isConnected_iff_connectedSpace.mp
+    (isPathConnected_exponentialSubgroup (M := 𝓘(ℝ, E)) W).isConnected
+  have himage : A.map p = exponentialSubgroup (M := Chart G) a.toSubmodule := by
+    rw [show A = exponentialSubgroup (M := 𝓘(ℝ, E)) W from rfl,
+      map_exponentialSubgroup_eq_of_differential p hp W, hW]
+  have hc : Subgroup.centralizer (p '' (A : Set H)) = subgroupSchemePoints G P pt := by
+    change Subgroup.centralizer (↑(A.map p) : Set (pt ⟶ G.X)) = _
+    rw [himage, exponentialSubgroup, Subgroup.centralizer_closure]
+    exact centralizer_splitCartan_exponentials_eq_splitTorus P hP hT a ha
+  rw [← hc, centralizer_comap_image_eq_of_finite_ker p A]
 
 end Langlands.RealCoveringGroups

@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-!
@@ -84,6 +84,34 @@ theorem HasRepresentationLevelAtMost.mono {hV : Module.Finite ℂ V}
     (h : HasRepresentationLevelAtMost hV ρ hρ Z c) (hcd : c ≤ d) :
     HasRepresentationLevelAtMost hV ρ hρ Z d :=
   ⟨h.1.trans hcd, fun α γ hγ ↦ (h.2 α γ hγ).trans hcd⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- An injective intertwiner carries every differential eigenvalue of the
+source to a differential eigenvalue of the target.
+
+Blueprint: unitary_shimura.compact_type_level
+-/
+theorem HasRepresentationLevelAtMost.of_injective_intertwining
+    {hV : Module.Finite ℂ V} {hW : Module.Finite ℂ W}
+    {ρ : Representation ℂ K V} {τ : Representation ℂ K W}
+    {hρ : IsSmoothFiniteRepresentation (I := I) hV ρ}
+    {hτ : IsSmoothFiniteRepresentation (I := I) hW τ}
+    {Z : ι → GroupLieAlgebra I K} {c : ℝ}
+    (h : HasRepresentationLevelAtMost hV ρ hρ Z c)
+    (j : Representation.IntertwiningMap τ ρ) (hj : Function.Injective j) :
+    HasRepresentationLevelAtMost hW τ hτ Z c := by
+  refine ⟨h.1, fun i b hb ↦ ?_⟩
+  obtain ⟨v, hv, hv₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (Module.End.hasEigenvalue_iff.mp hb)
+  have hdiff : j (imaginaryFiniteRepresentationDifferential hW τ hτ (Z i) v) =
+      imaginaryFiniteRepresentationDifferential hV ρ hρ (Z i) (j v) := by
+    simp only [imaginaryFiniteRepresentationDifferential_apply, map_smul]
+    congr 1
+    exact finiteRepresentationDifferential_natural_of_intertwining hV hW ρ τ hρ hτ
+      j.toLinearMap (j.isIntertwining τ ρ) (Z i) v
+  rw [Module.End.mem_eigenspace_iff.mp hv, map_smul] at hdiff
+  have hn : j v ≠ 0 := fun he ↦ hv₀ (hj (he.trans (map_zero j).symm))
+  exact h.2 i b (Module.End.hasEigenvalue_of_hasEigenvector
+    ⟨Module.End.mem_eigenspace_iff.mpr hdiff.symm, hn⟩)
 
 /-- Existing equivalent smooth representations have exactly the same spectral
 level relative to the same actual tangent family.

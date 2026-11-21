@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Standard coordinate root sets of types B, C, and F4
+# Standard coordinate root sets of types B, C, D, and F4
 
 Home node: `root_data.standard_coordinate_root_sets`.
 The coordinate sets are sets of vectors relative to a given real basis.
@@ -40,6 +40,15 @@ def rootSetC (e : Basis I ℝ V) : Set V :=
   {x | (∃ i ε, (ε = (1 : ℝ) ∨ ε = -1) ∧ x = (2 * ε) • e i) ∨
     ∃ i j, i ≠ j ∧ ∃ ε η : ℝ, (ε = 1 ∨ ε = -1) ∧
       (η = 1 ∨ η = -1) ∧ x = ε • e i + η • e j}
+
+/-- The standard D root set consists of the signed sums of two distinct
+basis vectors.
+
+Blueprint: root_data.standard_coordinate_root_sets
+-/
+def rootSetD (e : Basis I ℝ V) : Set V :=
+  {x | ∃ i j, i ≠ j ∧ ∃ ε η : ℝ, (ε = 1 ∨ ε = -1) ∧
+    (η = 1 ∨ η = -1) ∧ x = ε • e i + η • e j}
 
 /-- The standard F4 root set is the union of the standard B4 root set and
 the half-sums of the four basis vectors with independent signs.

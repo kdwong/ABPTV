@@ -54,7 +54,8 @@ def localHomeomorphPullbackChartedSpace : ChartedSpace V U where
 
 variable [NormedSpace ℝ V]
 
-private theorem pullback_isManifold [IsManifold 𝓘(ℝ, V) ∞ B] :
+/-- The atlas pulled back through a local homeomorphism is smooth. -/
+theorem localHomeomorphPullback_isManifold [IsManifold 𝓘(ℝ, V) ∞ B] :
     let := localHomeomorphPullbackChartedSpace (V := V) hf
     IsManifold 𝓘(ℝ, V) ∞ U := by
   let := localHomeomorphPullbackChartedSpace (V := V) hf
@@ -110,7 +111,9 @@ private theorem contMDiff_pullback_proj :
 variable {W P N : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   [TopologicalSpace P] [TopologicalSpace N] [ChartedSpace P N] {J : ModelWithCorners ℝ W P}
 
-private theorem contMDiffAt_into_pullback {g : N → U} {x : N} :
+/-- For the pullback atlas, smoothness at a point is equivalent to
+continuity there and smoothness after the local homeomorphism. -/
+theorem contMDiffAt_into_pullback {g : N → U} {x : N} :
     let := localHomeomorphPullbackChartedSpace (V := V) hf
     ContMDiffAt J 𝓘(ℝ, V) ∞ g x ↔
       ContinuousAt g x ∧ ContMDiffAt J 𝓘(ℝ, V) ∞ (f ∘ g) x := by
@@ -166,7 +169,7 @@ theorem localHomeomorphPullback_lieGroup (q : U →* B) (hq : IsLocalHomeomorph 
     let := localHomeomorphPullbackChartedSpace (V := V) hq
     LieGroup 𝓘(ℝ, V) ∞ U := by
   let := localHomeomorphPullbackChartedSpace (V := V) hq
-  let := pullback_isManifold (V := V) hq
+  let := localHomeomorphPullback_isManifold (V := V) hq
   have hs : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ q := contMDiff_pullback_proj hq
   exact {
     contMDiff_mul := by
@@ -291,7 +294,7 @@ def coverPreimageChartedSpace : ChartedSpace V (C.preimage H) :=
 theorem coverPreimage_isManifold [IsManifold 𝓘(ℝ, V) ∞ H] :
     let := coverPreimageChartedSpace (V := V) C H hp
     IsManifold 𝓘(ℝ, V) ∞ (C.preimage H) :=
-  pullback_isManifold (preimage_proj_isCoveringMap C H hp).isLocalHomeomorph
+  localHomeomorphPullback_isManifold (preimage_proj_isCoveringMap C H hp).isLocalHomeomorph
 
 /-- In the lifted structure the original restricted projection is a local diffeomorphism. -/
 theorem coverPreimage_proj_isLocalDiffeomorph :

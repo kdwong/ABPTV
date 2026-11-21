@@ -54,8 +54,11 @@ lean:
   - Langlands.RealCoveringGroups.complexifiedMatrixRepresentation_apply_realPoint
   - Langlands.RealCoveringGroups.exists_closedImmersion_complexifiedMatrixRepresentation_conj
   - Langlands.RealCoveringGroups.matrixLieDifferential_neg_transpose
+  - Langlands.RealCoveringGroups.posDef_derived_cartanForm_of_inner
   - Langlands.RealCoveringGroups.torusDifferential_range_isCartanSubalgebra_and_isTriangularizable_of_zero_weight
   - Langlands.RealCoveringGroups.torusDifferential_bijOn_algebraicRoots_and_finrank_of_zero_weight
+  - Langlands.RealCoveringGroups.realPointsMap_mem_center_iff_adjoint_weights
+  - Langlands.RealCoveringGroups.realPointsMap_cocharacter_neg_one_central_ne_one
   - Langlands.RealCoveringGroups.exists_lieGroup_borelThetaIntersection_prescribed
   - Langlands.RealCoveringGroups.exists_element_centralizer_eq_of_weight_decomposition
   - Langlands.RealCoveringGroups.exists_element_centralizer_eq_of_splitCartan
@@ -242,3 +245,23 @@ The inclusion $M\hookrightarrow\mathbb R$ extends to a linear functional on $M\o
 Suppose $X$ centralizes $\mathfrak a$. Its components $X_+=(X+\vartheta X)/2$ and $X_-=(X-\vartheta X)/2$ also centralize $\mathfrak a$. For either component $Y$, the endomorphisms in $\mathfrak a+\mathbb RY$ commute and are normal over $\mathbb C$: the elements of $\mathfrak a$ are self-adjoint, and $Y$ is either self-adjoint or skew-adjoint. They are therefore simultaneously diagonalizable over $\mathbb C$. In that basis the exponentials of $\mathfrak a+\mathbb RY$ form a diagonal exponential family to which the algebraic containment proposition applies inside the complexification of the faithfully embedded group.
 
 This family contains the scalar extensions of all squares of real torus points. Indeed, in split coordinates these squares have positive coordinates, so each is the exponential of an element of $\operatorname{Lie}(A)$; naturality of the exponential identifies its image with the exponential of an element of $\mathfrak a$. The density lemma and maximality of $\mathbf A_{\mathbb C}$ therefore imply that the whole family lies in $\mathbf A_{\mathbb C}$. By real descent, $\exp(tY)\in A$ for every real $t$. Since the original inclusion $A\hookrightarrow G$ is a smooth embedding, this curve is smooth as an $A$-valued curve. Differentiation at zero gives $Y\in\mathfrak a$. Hence both components, and therefore $X$, belong to $\mathfrak a$. The reverse inclusion follows from commutativity of $A$. $\square$
+
+**Proposition.** Let $\mathbf G$ be an affine real algebraic group whose
+real-point Lie group $G$ is connected, let $\mathbf T$ be a split real
+torus, and let $j:\mathbf T\to\mathbf G$ be an algebraic group homomorphism.
+An adjoint weight of $\mathbf T$ is a character occurring in its action on
+$\operatorname{Lie}(G)$ through $j$. For $t\in\mathbf T(\mathbb R)$, the
+element $j(t)$ is central if and only if every nontrivial adjoint weight
+takes the value $1$ at $t$. Suppose further that $j$ is a closed immersion
+and that a cocharacter $c$ of $\mathbf T$ has even pairing with every adjoint
+weight and odd pairing with some character of $\mathbf T$. Then $j(c(-1))$
+is central and differs from $1$.
+
+**Proof.** The Lie algebra is the sum of its adjoint weight spaces. Thus
+the indicated character condition is equivalent to the identity action
+of $t$ on the Lie algebra. On the connected group $G$, conjugation by $j(t)$
+is the identity if and only if its differential is the identity. For the
+cocharacter assertion, the integer pairing $\langle\chi,c\rangle$ is the
+exponent of $\chi\circ c$, so $\chi(c(-1))=(-1)^{\langle\chi,c\rangle}$.
+The even pairings imply centrality. The odd pairing distinguishes $c(-1)$
+from the identity, and $j$ is injective on real points. $\square$

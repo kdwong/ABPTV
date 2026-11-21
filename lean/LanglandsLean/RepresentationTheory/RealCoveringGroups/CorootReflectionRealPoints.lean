@@ -478,16 +478,14 @@ theorem characterRealValue_mvfderiv_eq_mfderiv
   exact h
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The integral exponent of the original character–cocharacter composite
-is its value on the cocharacter's infinitesimal generator. -/
-theorem character_cocharacter_pair_eq_zpow_of_differential
+/-- The differential on the infinitesimal generator of a cocharacter is
+the exponent of the character–cocharacter composite. -/
+theorem character_cocharacter_differential_eq_of_zpow
     (χ : CharacterGroup R A) (c : CocharacterGroup R A) (m : ℤ)
-    (h : mfderiv IA IU (characterRealUnit χ) (1 : S ⟶ A.X)
-      (mfderiv IU IA (cocharacterRealMap c) (1 : ℝˣ) (1 : ℝ)) = (m : ℝ)) :
-    c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ m := by
-  obtain ⟨n, hn⟩ := exists_multiplicativeGroup_hom_eq_zpow (c ≫ χ)
-  change c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ n at hn
-  have hpow := characterRealUnit_cocharacterRealMap_of_eq_zpow χ c n hn
+    (hm : c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ m) :
+    mfderiv IA IU (characterRealUnit χ) (1 : S ⟶ A.X)
+      (mfderiv IU IA (cocharacterRealMap c) (1 : ℝˣ) (1 : ℝ)) = (m : ℝ) := by
+  have hpow := characterRealUnit_cocharacterRealMap_of_eq_zpow χ c m hm
   have hc : ContMDiff IU IA ∞ (cocharacterRealMap c) := by
     let : TopologicalSpace (points ℝ A.X.left ℝ) := realPointsTopology A.X.left
     let : ChartedSpace (Fin (realPointsDimension A.X.left) → ℝ) (points ℝ A.X.left ℝ) :=
@@ -499,8 +497,20 @@ theorem character_cocharacter_pair_eq_zpow_of_differential
     (hχ.mdifferentiableAt (x := (1 : S ⟶ A.X)) (by simp))
     (hc.mdifferentiableAt (by simp)) (map_one (cocharacterRealMap c)) (1 : ℝ)
   have he := congrArg (fun f : ℝˣ → ℝˣ ↦ (mfderiv IU IU f (1 : ℝˣ) (1 : ℝ) : ℝ)) (funext hpow)
+  exact hcomp.symm.trans (he.trans (mfderiv_zpow_unit_one m))
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The integral exponent of the original character–cocharacter composite
+is its value on the cocharacter's infinitesimal generator. -/
+theorem character_cocharacter_pair_eq_zpow_of_differential
+    (χ : CharacterGroup R A) (c : CocharacterGroup R A) (m : ℤ)
+    (h : mfderiv IA IU (characterRealUnit χ) (1 : S ⟶ A.X)
+      (mfderiv IU IA (cocharacterRealMap c) (1 : ℝˣ) (1 : ℝ)) = (m : ℝ)) :
+    c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ m := by
+  obtain ⟨n, hn⟩ := exists_multiplicativeGroup_hom_eq_zpow (c ≫ χ)
+  change c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ n at hn
   have hnm : n = m := Int.cast_injective (α := ℝ)
-    ((mfderiv_zpow_unit_one n).symm.trans (he.symm.trans (hcomp.trans h)))
+    ((character_cocharacter_differential_eq_of_zpow A χ c n hn).symm.trans h)
   exact hnm ▸ hn
 
 set_option backward.isDefEq.respectTransparency false in

@@ -25,9 +25,15 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
   declarations:
   - Langlands.RealCoveringGroups.HasRepresentationLevelAtMost
+  - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_comp_eq_of_curves
+  - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_comp_of_restricted_rotations
+  - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_comp_of_restricted_or_reversed_rotations
+  - Langlands.RealCoveringGroups.rotationSpectralNormBound_of_conjugate_time_sign
   - Langlands.RealCoveringGroups.HasRepresentationLevelAtMost.mono
+  - Langlands.RealCoveringGroups.HasRepresentationLevelAtMost.of_injective_intertwining
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_of_equiv
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_of_sign
   - Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost
@@ -46,8 +52,40 @@ Let $K$ be a compact real Lie group, let $\mathcal T(K)$ be the existing set of 
 
 **Definition.** A representative $\mu$ has **level at most $c$ relative to this family** if $c\geq0$ and every $\gamma\in\mathbb C$ that is an eigenvalue of the actual operator $d\mu(iZ_\alpha)$ satisfies $\lvert\gamma\rvert\leq c$, for every $\alpha\in I$.
 
-**Proposition.** This condition is invariant under isomorphism and therefore defines a predicate on $\mathcal T(K)$. It is monotone in $c$. It is unchanged when any of the vectors $Z_\alpha$ is independently replaced by its negative.
+**Proposition.** This condition is invariant under isomorphism and therefore defines a predicate on $\mathcal T(K)$. It is monotone in $c$ and is inherited by any smooth subrepresentation. It is unchanged when any of the vectors $Z_\alpha$ is independently replaced by its negative.
 
-**Proof.** The actual differential intertwines under the same equivalence, so transporting a nonzero eigenvector preserves its eigenvalue. Negating a root vector negates its imaginary differential and all its eigenvalues, preserving their absolute values. Monotonicity follows from transitivity of the real order. $\square$
+**Proof.** The actual differential intertwines under the same equivalence, so transporting a nonzero eigenvector preserves its eigenvalue. An injective intertwiner sends each nonzero eigenvector of the subrepresentation to a nonzero eigenvector in the ambient representation. Negating a root vector negates its imaginary differential and all its eigenvalues, preserving their absolute values. Monotonicity follows from transitivity of the real order. $\square$
 
-The ABPTV bounds $1/2$, $1$, and $2$ are applied to the normalized actual root-rotation family in the pseudospherical-type definition, not to an unrelated family of endomorphisms.
+**Proposition.** Let $j\colon K'\to K$ be a smooth homomorphism of
+real Lie groups and let $\mu$ be a smooth finite-dimensional complex
+representation of $K$. Suppose each prescribed rotation $\gamma'$ in
+$K'$ satisfies $j\circ\gamma'=\gamma$ for a prescribed rotation $\gamma$
+in $K$. If $\mu$ has level at most $c$ for the ambient family, then
+$\mu\circ j$ has level at most $c$ for the subgroup family.
+
+**Proof.** The orbit curves of $\mu\circ j$ along $\gamma'$ and of
+$\mu$ along $\gamma$ coincide. Their imaginary differentials and
+hence their eigenvalues agree. Apply the ambient bound for each
+retained rotation. $\square$
+
+The ABPTV bounds $1/2$, $1$, and $2$ apply to the normalized
+root-rotation family in the pseudospherical-type definition.
+
+
+The restriction comparison also permits reversal of the parameter
+in any matched rotation. The imaginary differential changes sign
+under reversal. An eigenvalue of the reversed differential is the
+negative of an eigenvalue of the original differential, and these
+eigenvalues have the same norm.
+
+**Proposition.** Let $\gamma$ and $\eta$ be smooth curves through
+the identity of the compact group. Suppose $\eta(t)=g\gamma(ut)g^{-1}$
+for a fixed group element $g$ and $u\in\{1,-1\}$. Then every
+spectral norm bound for the imaginary differential of $\gamma$
+also holds for that of $\eta$.
+
+**Proof.** The action of $g^{-1}$ intertwines the actions of $\eta(t)$
+and $\gamma(ut)$ for every $t$. Differentiation intertwines their
+imaginary differentials, and the intertwiner is invertible.
+For $u=-1$, reversal negates the eigenvalue and preserves its
+absolute value. $\square$

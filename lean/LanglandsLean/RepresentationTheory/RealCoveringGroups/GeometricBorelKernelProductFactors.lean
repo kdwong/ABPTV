@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelInducingFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusProductFactors
@@ -45,18 +46,6 @@ local instance geometricBorelKernelProductAlgClosure : IsAlgClosure ℝ ℂ wher
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem realGroupHom_smooth {A G : Grp (Over S)}
-    [IsAffine A.X.left] [Smooth A.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
-    (j : A ⟶ G) :
-    ContMDiff (Chart A) (Chart G) ∞
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom) := by
-  let k := j.hom.hom.left
-  let : k.IsOver S := ⟨j.hom.hom.w⟩
-  let : IsMonHom (k.asOver S) := by
-    change IsMonHom j.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap A.X.left k
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in

@@ -203,7 +203,8 @@ theorem exists_faithful_cartanGram_of_compact_realForm_of_separates
   exact sub_eq_zero.mp h.symm
 
 open scoped MatrixOrder Matrix.Norms.L2Operator in
-private theorem exists_unit_transpose_mul_self_of_posDef {n : ℕ}
+/-- A positive definite real Gram matrix is a transpose times an invertible matrix. -/
+theorem exists_unit_transpose_mul_self_of_posDef {n : ℕ}
     {P : Matrix (Fin n) (Fin n) ℝ} (hP : P.PosDef) :
     ∃ S : (Matrix (Fin n) (Fin n) ℝ)ˣ,
       (S : Matrix (Fin n) (Fin n) ℝ)ᵀ * (S : Matrix (Fin n) (Fin n) ℝ) = P := by

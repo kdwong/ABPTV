@@ -24,6 +24,58 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
+/-- The Haar mean of a continuous orbit in finite-dimensional coordinates
+is fixed and preserves all invariant linear functionals.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_compact_fixed_mean_of_continuous_orbit
+    {K V : Type*}
+    [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
+    [AddCommGroup V] [Module ℂ V]
+    {n : ℕ} (ρ : Representation ℂ K V) (e : V ≃ₗ[ℂ] (Fin n → ℂ)) (x : V)
+    (hc : Continuous (fun k : K ↦ e (ρ k x))) :
+    ∃ a : ρ.invariants, ∀ l : V →ₗ[ℂ] ℂ,
+      (∀ (k : K) (v : V), l (ρ k v) = l v) → l (a : V) = l x := by
+  let W := Fin n → ℂ
+  let : MeasurableSpace K := borel K
+  let : BorelSpace K := ⟨rfl⟩
+  let μ : Measure K := Measure.haarMeasure (⊤ : PositiveCompacts K)
+  have hμ : μ Set.univ = 1 := by
+    simpa only [μ, PositiveCompacts.coe_top] using
+      (Measure.haarMeasure_self (K₀ := (⊤ : PositiveCompacts K)))
+  let f : K → W := fun k ↦ e (ρ k x)
+  have hfi : Integrable f μ :=
+    hc.integrable_of_hasCompactSupport (μ := μ) (HasCompactSupport.of_compactSpace f)
+  let aW : W := ∫ k, f k ∂μ
+  let aV : V := e.symm aW
+  have hfix (g : K) : ρ g aV = aV := by
+    let L : W →L[ℂ] W :=
+      (e.toLinearMap.comp ((ρ g).comp e.symm.toLinearMap)).toContinuousLinearMap
+    apply e.injective
+    change e (ρ g (e.symm aW)) = e (e.symm aW)
+    rw [e.apply_symm_apply]
+    change L (∫ k, f k ∂μ) = ∫ k, f k ∂μ
+    rw [← L.integral_comp_comm hfi]
+    have hshift (k : K) : L (f k) = f (g * k) := by
+      change e (ρ g (e.symm (e (ρ k x)))) = e (ρ (g * k) x)
+      rw [e.symm_apply_apply, map_mul, Module.End.mul_apply]
+    simp_rw [hshift]
+    exact integral_mul_left_eq_self f g
+  let a : ρ.invariants := ⟨aV, hfix⟩
+  refine ⟨a, ?_⟩
+  intro l hl
+  let lW : W →L[ℂ] ℂ :=
+    (l.comp e.symm.toLinearMap).toContinuousLinearMap
+  have hscalar (k : K) : lW (f k) = l x := by
+    change l (e.symm (e (ρ k x))) = l x
+    rw [e.symm_apply_apply]
+    exact hl k x
+  change lW (∫ k, f k ∂μ) = l x
+  rw [← lW.integral_comp_comm hfi]
+  simp only [hscalar, integral_const, measureReal_def, hμ, ENNReal.toReal_one, one_smul]
+
+set_option backward.isDefEq.respectTransparency false in
 /-- An original vector has a compact fixed mean preserving every
 original invariant scalar functional. Only its original finite-dimensional
 orbit subspace receives the norm used to form the integral.
@@ -41,47 +93,13 @@ theorem exists_compact_fixed_mean_preserving_invariant_functionals
       (∀ (k : K) (v : V), l (ρ k v) = l v) → l (a : V) = l x := by
   obtain ⟨S, hx, hS, hSs⟩ := hρ x
   let := hS
-  let W := Fin (Module.finrank ℂ S.toSubmodule) → ℂ
-  let e : S.toSubmodule ≃ₗ[ℂ] W := (Module.finBasis ℂ S.toSubmodule).equivFun
-  let : MeasurableSpace K := borel K
-  let : BorelSpace K := ⟨rfl⟩
-  let μ : Measure K := Measure.haarMeasure (⊤ : PositiveCompacts K)
-  have hμ : μ Set.univ = 1 := by
-    simpa only [μ, PositiveCompacts.coe_top] using
-      (Measure.haarMeasure_self (K₀ := (⊤ : PositiveCompacts K)))
+  let e := (Module.finBasis ℂ S.toSubmodule).equivFun
   let xS : S.toSubmodule := ⟨x, hx⟩
-  let f : K → W := fun k ↦ e (S.toRepresentation k xS)
-  have hsc := (isSmoothFiniteRepresentation_iff_contMDiff hS S.toRepresentation e).mp hSs
-  have hfc : Continuous f := (hsc xS).continuous
-  have hfi : Integrable f μ :=
-    hfc.integrable_of_hasCompactSupport (μ := μ) (HasCompactSupport.of_compactSpace f)
-  let aW : W := ∫ k, f k ∂μ
-  let aS : S.toSubmodule := e.symm aW
-  have hfix (g : K) : S.toRepresentation g aS = aS := by
-    let L : W →L[ℂ] W :=
-      (e.toLinearMap.comp ((S.toRepresentation g).comp e.symm.toLinearMap)).toContinuousLinearMap
-    apply e.injective
-    change e (S.toRepresentation g (e.symm aW)) = e (e.symm aW)
-    rw [e.apply_symm_apply]
-    change L (∫ k, f k ∂μ) = ∫ k, f k ∂μ
-    rw [← L.integral_comp_comm hfi]
-    have hshift (k : K) : L (f k) = f (g * k) := by
-      change e (S.toRepresentation g (e.symm (e (S.toRepresentation k xS)))) =
-        e (S.toRepresentation (g * k) xS)
-      rw [e.symm_apply_apply, map_mul, Module.End.mul_apply]
-    simp_rw [hshift]
-    exact integral_mul_left_eq_self f g
-  let a : ρ.invariants := ⟨(aS : V), fun g ↦ congrArg Subtype.val (hfix g)⟩
-  refine ⟨a, ?_⟩
-  intro l hl
-  let lW : W →L[ℂ] ℂ :=
-    ((l.comp S.toSubmodule.subtype).comp e.symm.toLinearMap).toContinuousLinearMap
-  have hscalar (k : K) : lW (f k) = l x := by
-    change l ((e.symm (e (S.toRepresentation k xS)) : S.toSubmodule) : V) = l x
-    rw [e.symm_apply_apply]
-    exact hl k x
-  change lW (∫ k, f k ∂μ) = l x
-  rw [← lW.integral_comp_comm hfi]
-  simp only [hscalar, integral_const, measureReal_def, hμ, ENNReal.toReal_one, one_smul]
+  have hc := (isSmoothFiniteRepresentation_iff_contMDiff hS S.toRepresentation e).mp hSs xS
+  obtain ⟨aS, ha⟩ :=
+    exists_compact_fixed_mean_of_continuous_orbit S.toRepresentation e xS hc.continuous
+  let a : ρ.invariants :=
+    ⟨(aS.val : V), fun g ↦ congrArg Subtype.val (aS.property g)⟩
+  exact ⟨a, fun l hl ↦ ha (l.comp S.toSubmodule.subtype) (fun g v ↦ hl g v.val)⟩
 
 end Langlands.RealCoveringGroups

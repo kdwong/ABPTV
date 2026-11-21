@@ -1,3 +1,4 @@
+import LieGroups.HomomorphismUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointTangent
 
 /-!
@@ -140,6 +141,119 @@ theorem mem_range_torusDifferential_iff_lieBracket_zero
     (lieAdjoint_fixed_iff_lieBracket_zero G T j hT X)
 
 set_option backward.isDefEq.respectTransparency false in
+/-- A point of a split torus in a connected real group is central exactly
+when every nontrivial algebraic adjoint weight takes the value one there.
+The weights and the point are those of the given algebraic torus.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
+theorem realPointsMap_mem_center_iff_adjoint_weights
+    [ConnectedSpace (points ℝ G ℝ)]
+    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))]
+    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
+    (t : points ℝ T ℝ) :
+    realPointsMap j t ∈ Subgroup.center (points ℝ G ℝ) ↔
+      ∀ (χ : Langlands.Tori.CharacterGroup R (Grp.mk (T.asOver (Spec R))))
+        (_ : χ ≠ (0 : Grp.mk (T.asOver (Spec R)) ⟶ 𝔾ₘ R))
+        (X : GroupLieAlgebra IG (points ℝ G ℝ)),
+        X ≠ 0 → IsAlgebraicAdjointWeight G T j χ X → characterRealUnit χ t = 1 := by
+  let g := realPointsMap j t
+  let V := GroupLieAlgebra IG (points ℝ G ℝ)
+  let A := LieGroups.lieAdjoint (I := IG) g
+  let c := (MulAut.conj g).toMonoidHom
+  have hcentral : g ∈ Subgroup.center (points ℝ G ℝ) ↔ c = MonoidHom.id _ := by
+    constructor
+    · intro hg
+      apply MonoidHom.ext
+      intro x
+      change g * x * g⁻¹ = x
+      rw [← Subgroup.mem_center_iff.mp hg x, mul_assoc, mul_inv_cancel, mul_one]
+    · intro hc
+      apply Subgroup.mem_center_iff.mpr
+      intro x
+      have hx : g * x * g⁻¹ = x := DFunLike.congr_fun hc x
+      simpa only [mul_assoc, inv_mul_cancel, mul_one] using
+        (congrArg (fun y ↦ y * g) hx).symm
+  have hdiff : c = MonoidHom.id _ ↔ A = ContinuousLinearMap.id ℝ V := by
+    constructor
+    · intro hc
+      change LieGroups.homLieDifferential (I := IG) (J := IG) c = _
+      rw [hc, LieGroups.homLieDifferential_id]
+    · intro hA
+      apply LieGroups.hom_eq_of_homLieDifferential_eq c (MonoidHom.id _)
+        (LieGroups.contMDiff_conjugation (I := IG) g) contMDiff_id
+      rw [LieGroups.homLieDifferential_id]
+      exact hA
+  change g ∈ Subgroup.center (points ℝ G ℝ) ↔ _
+  rw [hcentral, hdiff]
+  constructor
+  · intro hA χ _ X hX hχ
+    have he := (lieAdjoint_weight_iff_dualNumber_conjugation G T j hT χ X).mpr hχ t
+    change A X = (characterRealUnit χ t : ℝ) • X at he
+    rw [hA, ContinuousLinearMap.id_apply] at he
+    apply Units.ext
+    apply smul_left_injective ℝ hX
+    simpa only [Units.val_one, one_smul] using he.symm
+  · intro h
+    apply ContinuousLinearMap.ext
+    intro X
+    obtain ⟨n, χ, w, hX, hw⟩ := exists_character_adjoint_weight_sum G T j hT X
+    have hfixed (i : Fin n) : A (w i) = w i := by
+      by_cases hw₀ : w i = 0
+      · rw [hw₀, map_zero]
+      have he := (hw i).1 t
+      change A (w i) = (characterRealUnit (χ i) t : ℝ) • w i at he
+      have hvalue : (characterRealUnit (χ i) t : ℝ) = 1 := by
+        by_cases hχ₀ : χ i = (0 : Grp.mk (T.asOver (Spec R)) ⟶ 𝔾ₘ R)
+        · rw [hχ₀]
+          exact characterRealUnit_trivial_val T t
+        · exact congrArg Units.val (h (χ i) hχ₀ (w i) hw₀
+            ((lieAdjoint_weight_iff_dualNumber_conjugation G T j hT _ _).mp (hw i).1))
+      rwa [hvalue, one_smul] at he
+    change A X = X
+    calc
+      A X = ∑ i, A (w i) := by rw [hX, map_sum]
+      _ = ∑ i, w i := Finset.sum_congr rfl fun i _ ↦ hfixed i
+      _ = X := hX.symm
+
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- If a cocharacter pairs evenly with every algebraic adjoint root and
+oddly with some algebraic character, its value at minus one is a nonidentity
+central point of the given connected real group.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
+theorem realPointsMap_cocharacter_neg_one_central_ne_one
+    [ConnectedSpace (points ℝ G ℝ)]
+    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
+    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
+    (c : Langlands.Tori.CocharacterGroup R (Grp.mk (T.asOver (Spec R))))
+    (heven : ∀ (χ : Langlands.Tori.CharacterGroup R (Grp.mk (T.asOver (Spec R))))
+        (_ : χ ≠ (0 : Grp.mk (T.asOver (Spec R)) ⟶ 𝔾ₘ R))
+        (X : GroupLieAlgebra IG (points ℝ G ℝ)),
+        X ≠ 0 → IsAlgebraicAdjointWeight G T j χ X →
+        ∃ n : ℤ, Even n ∧ c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ n)
+    (ξ : Langlands.Tori.CharacterGroup R (Grp.mk (T.asOver (Spec R))))
+    (n : ℤ) (hn : Odd n) (hξ : c.hom.hom ≫ ξ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ n) :
+    let x := realPointsMap j (Langlands.Tori.cocharacterRealMap c (-1))
+    x ∈ Subgroup.center (points ℝ G ℝ) ∧ x ≠ 1 := by
+  constructor
+  · apply (realPointsMap_mem_center_iff_adjoint_weights G T j hT _).mpr
+    intro χ hχ X hX hweight
+    obtain ⟨k, hk, hpair⟩ := heven χ hχ X hX hweight
+    rw [characterRealUnit_cocharacterRealMap_of_eq_zpow χ c k hpair]
+    exact hk.neg_one_zpow
+  · intro hx
+    have ht : Langlands.Tori.cocharacterRealMap c (-1) = (1 : points ℝ T ℝ) :=
+      (realPointsMap_smoothClosedEmbedding T j).1.injective (hx.trans (realPointsMap j).map_one.symm)
+    have hv := characterRealUnit_cocharacterRealMap_of_eq_zpow ξ c n hξ (-1)
+    rw [ht, characterRealUnit_one, hn.neg_one_zpow] at hv
+    have h := congrArg Units.val hv
+    norm_num at h
+
+set_option backward.isDefEq.respectTransparency false in
 private def torusDifferentialEquiv
     (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j] :
     GroupLieAlgebra IT (points ℝ T ℝ) ≃ₗ⁅ℝ⁆
@@ -173,7 +287,7 @@ private theorem mem_weightSpace_torusDifferential_iff
     exact h (e.symm u)
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem iSup_weightSpace_torusDifferential_eq_top
+theorem iSup_weightSpace_torusDifferential_eq_top
     (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
     (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R)))) :
     ⨆ χ : Langlands.Tori.CharacterGroup R (Grp.mk (T.asOver (Spec R))),

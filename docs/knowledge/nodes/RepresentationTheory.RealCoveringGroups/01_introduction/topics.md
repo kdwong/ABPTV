@@ -16,4 +16,4 @@ The original groups, their central covers, and the two principal conclusions. Ex
 ## Principal conclusions
 
 - [The Classical Unitary Shimura Injection](../../../staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/classical_injection.md) — outstanding.
-- [Unitarity Equivalence for the Symplectic Shimura Correspondence](../../../staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_unitarity_equivalence.md) — outstanding.
+- [Unitarity Equivalence for the Symplectic Shimura Correspondence](../14_theta_correspondence/theta_unitarity_equivalence.md) — Theorem 14.2 is proved relative to its explicitly admitted prerequisites.

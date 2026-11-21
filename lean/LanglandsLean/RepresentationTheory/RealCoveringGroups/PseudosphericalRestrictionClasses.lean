@@ -92,6 +92,36 @@ theorem intertwines_of_pseudospherical_rotation_endpoints
   · intro x _ hx
     exact hinv x hx
 
+/-- Smooth compact actions of level at most one half on the same
+carrier coincide if they have the same Cartan restriction and the
+Cartan contains the half-turns of the generating rotations.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+theorem eq_of_pseudospherical_compact_restriction_eq_of_rotations
+    {M J : Type*} [Group M] (i : M →* K) (hV : Module.Finite ℂ V)
+    (ρ σ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hσ : IsSmoothFiniteRepresentation (I := I) hV σ)
+    (rot : J → ℝ → K)
+    (hs : ∀ j, ContMDiff 𝓘(ℝ, ℝ) I ∞ (rot j)) (h₀ : ∀ j, rot j 0 = 1)
+    (hmul : ∀ j s t, rot j (s + t) = rot j s * rot j t)
+    (hper : ∀ j, rot j (4 * Real.pi) = 1)
+    (hgen : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) = ⊤)
+    (hρlevel : HasRepresentationLevelAtMost hV ρ hρ
+      (fun j ↦ rootCompactGenerator (I := I) (rot j) (h₀ j)) (1 / 2))
+    (hσlevel : HasRepresentationLevelAtMost hV σ hσ
+      (fun j ↦ rootCompactGenerator (I := I) (rot j) (h₀ j)) (1 / 2))
+    (m : J → M) (hm : ∀ j, i (m j) = rot j Real.pi) (hres : ρ.comp i = σ.comp i) : ρ = σ := by
+  have hend (j : J) (v : V) : (LinearMap.id : V →ₗ[ℂ] V) (ρ (rot j Real.pi) v) =
+      σ (rot j Real.pi) ((LinearMap.id : V →ₗ[ℂ] V) v) := by
+    rw [← hm j]
+    exact DFunLike.congr_fun (DFunLike.congr_fun hres (m j)) v
+  apply MonoidHom.ext
+  intro k
+  exact LinearMap.ext (intertwines_of_pseudospherical_rotation_endpoints hV hV ρ σ hρ hσ rot
+    hs h₀ hmul hper hρlevel.2 hσlevel.2 hgen LinearMap.id hend k)
+
 end Rotations
 
 section Normalized
@@ -230,7 +260,8 @@ private def pseudosphericalCompactClassEquiv :
     exact (compactTypeMk_eq_iff (I := IK) τ.obj τ.obj υ.property.choose υ.property.choose_spec.1
       τ.property.1 τ.property.2).mpr ⟨Iso.refl _⟩
 
-private def representationEquivOfFDRepIso {D : Type*} [Group D] {π σ : FDRep ℂ D}
+/-- An isomorphism of finite-dimensional representations intertwines their actions. -/
+def representationEquivOfFDRepIso {D : Type*} [Group D] {π σ : FDRep ℂ D}
     (e : π ≅ σ) : Representation.Equiv π.ρ σ.ρ := by
   refine Representation.Equiv.mk (FDRep.isoToLinearEquiv e) ?_
   intro g
@@ -239,7 +270,8 @@ private def representationEquivOfFDRepIso {D : Type*} [Group D] {π σ : FDRep �
   simp
 
 set_option backward.isDefEq.respectTransparency false in
-private def fdRepIsoOfRepresentationEquiv {D : Type*} [Group D] {π σ : FDRep ℂ D}
+/-- An intertwining linear equivalence gives an isomorphism of finite-dimensional representations. -/
+def fdRepIsoOfRepresentationEquiv {D : Type*} [Group D] {π σ : FDRep ℂ D}
     (e : Representation.Equiv π.ρ σ.ρ) : π ≅ σ := by
   let F := forget₂ (FDRep ℂ D) (Rep ℂ D)
   have e' : Representation.Equiv (F.obj π).ρ (F.obj σ).ρ := by
@@ -333,6 +365,95 @@ theorem pseudosphericalRestrictionEquiv_apply_compactTypeMk
   unfold pseudosphericalRestrictionEquiv
   simp only [Equiv.trans_apply, Equiv.symm_apply_apply]
   rfl
+
+/-- The genuine irreducible pseudospherical compact representations.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+def genuinePseudosphericalCompactRepresentations : ObjectProperty (FDRep ℂ K̃[C, θ]) :=
+  fun τ ↦ pseudosphericalCompactRepresentations hR τ ∧
+    (preimageCover C (cartanFixedSubgroup θ)).IsGenuine τ.ρ
+
+/-- The genuine irreducible pseudospherical representations of the covered Cartan.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+def genuinePseudosphericalCartanRepresentations : ObjectProperty (FDRep ℂ (C.preimage M)) :=
+  fun τ ↦ pseudosphericalCartanRepresentations hR τ ∧ (preimageCover C M).IsGenuine τ.ρ
+
+include hp hi ha hperiod in
+/-- The restriction of a genuine pseudospherical compact representation
+is a genuine pseudospherical Cartan representation.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+theorem genuinePseudosphericalCompactRepresentations_restrict
+    (τ : FDRep ℂ K̃[C, θ]) (hτ : genuinePseudosphericalCompactRepresentations hR τ) :
+    genuinePseudosphericalCartanRepresentations hR
+      ((Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)).obj τ) := by
+  obtain ⟨⟨hs, hirr, hlevel⟩, hg⟩ := hτ
+  let := hirr
+  refine ⟨isPseudosphericalMType_comp_coveredCartanInclusion hR hp hi ha _ hperiod τ.ρ hs hlevel, ?_⟩
+  intro v
+  exact hg v
+
+include hp hi ha hperiod in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1800000 in
+/-- Restriction gives the bijection between the genuine compact and Cartan
+classes when each genuine Cartan representation has its compact extension.
+
+Blueprint: unitary_shimura.pseudospherical_restriction_classes
+-/
+theorem exists_genuine_pseudosphericalRestrictionEquiv
+    (hex : ∀ π : FDRep ℂ (C.preimage M), genuinePseudosphericalCartanRepresentations hR π →
+      ∃ (μ : Representation ℂ K̃[C, θ] π)
+        (hμ : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ π) μ),
+        μ.comp (coveredCartanInclusion hR) = π.ρ ∧ Representation.IsIrreducible μ ∧
+          HasRepresentationLevelAtMost _ μ hμ (compactRootVectors hR) (1 / 2)) :
+    let P := genuinePseudosphericalCompactRepresentations hR
+    let Q := genuinePseudosphericalCartanRepresentations hR
+    let res := Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)
+    ∃ e : Quotient (isIsomorphicSetoid P.FullSubcategory) ≃ Quotient (isIsomorphicSetoid Q.FullSubcategory),
+      ∀ τ : P.FullSubcategory, ∃ hres : Q (res.obj τ.obj),
+        e (Quotient.mk _ τ) = Quotient.mk _ ⟨res.obj τ.obj, hres⟩ := by
+  classical
+  intro P Q res
+  have hr (τ : P.FullSubcategory) : Q (res.obj τ.obj) :=
+    genuinePseudosphericalCompactRepresentations_restrict hR hp hi ha hperiod τ.obj τ.property
+  let r (τ : P.FullSubcategory) : Q.FullSubcategory := ⟨res.obj τ.obj, hr τ⟩
+  let q : Quotient (isIsomorphicSetoid P.FullSubcategory) →
+      Quotient (isIsomorphicSetoid Q.FullSubcategory) :=
+    Quotient.lift (fun τ ↦ Quotient.mk _ (r τ)) fun τ υ ⟨e⟩ ↦
+      Quotient.sound ⟨Q.isoMk (res.mapIso (P.ι.mapIso e))⟩
+  have hinj : Function.Injective q := by
+    intro x y
+    refine Quotient.inductionOn₂ x y ?_
+    intro τ υ heq
+    have he : Quotient.mk (isIsomorphicSetoid Q.FullSubcategory) (r τ) =
+        Quotient.mk _ (r υ) := heq
+    obtain ⟨e⟩ := Quotient.exact he
+    obtain ⟨hτ, _, hτlev⟩ := τ.property.1
+    obtain ⟨hυ, _, hυlev⟩ := υ.property.1
+    obtain ⟨i⟩ := (nonempty_pseudospherical_compact_equiv_iff hR hp hi ha hperiod _ _
+      τ.obj.ρ υ.obj.ρ hτ hυ hτlev hυlev).mpr
+      ⟨representationEquivOfFDRepIso (Q.ι.mapIso e)⟩
+    exact Quotient.sound ⟨P.isoMk (fdRepIsoOfRepresentationEquiv i)⟩
+  have hsurj : Function.Surjective q := by
+    intro x
+    refine Quotient.inductionOn x ?_
+    intro π
+    obtain ⟨μ, hμ, hres, hirr, hlev⟩ := hex π.obj π.property
+    have hg : (preimageCover C (cartanFixedSubgroup θ)).IsGenuine μ := by
+      intro v
+      exact (DFunLike.congr_fun (DFunLike.congr_fun hres (preimageCover C M).z) v).trans (π.property.2 v)
+    let τ : P.FullSubcategory := ⟨FDRep.of μ, ⟨hμ, hirr, hlev⟩, hg⟩
+    refine ⟨Quotient.mk _ τ, Quotient.sound ?_⟩
+    have heq : (r τ).obj.ρ = π.obj.ρ := hres
+    let e : Representation.Equiv (r τ).obj.ρ π.obj.ρ :=
+      Representation.Equiv.mk (LinearEquiv.refl ℂ π.obj) (by rw [heq]; exact fun _ ↦ rfl)
+    exact ⟨Q.isoMk (fdRepIsoOfRepresentationEquiv e)⟩
+  exact ⟨Equiv.ofBijective q ⟨hinj, hsurj⟩, fun τ ↦ ⟨hr τ, rfl⟩⟩
 
 end Normalized
 

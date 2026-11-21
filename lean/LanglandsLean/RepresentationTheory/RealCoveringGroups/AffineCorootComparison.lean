@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterNegativeExponential
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterSmoothRealPoints
 import LanglandsLean.AlgebraicGroups.Tori.RealUnitExponential
@@ -24,7 +25,7 @@ algebraicity of the rank-one homomorphism.
 
 `points`, `realPointsTopology`, `CocharacterGroup`, `cocharacterRealMap`,
 Ma's real SL2, its diagonal matrices, and its tangent Lie isomorphism are
-the existing ones. `positiveUnit` abbreviates the usual real exponential
+the existing ones. `Langlands.Tori.positiveUnit` abbreviates the usual real exponential
 regarded as a nonzero real number. The explicit `@Eq E` annotations use
 Mathlib's existing identification of each tangent-space carrier with the
 prescribed model vector space; they introduce no alternative tangent object.
@@ -45,15 +46,6 @@ local instance affineCorootSl2LieGroupMinSmoothness :
     rw [minSmoothness_of_isRCLikeNormedField]
     exact ENat.LEInfty.out)
 
-private def positiveUnit (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
-
-private theorem positiveUnit_zero : positiveUnit 0 = 1 := by
-  apply Units.ext
-  exact Real.exp_zero
-
-private theorem contMDiff_positiveUnit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ positiveUnit := by
-  apply ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val
-  exact Real.contDiff_exp.contMDiff
 
 variable (𝔾 : Scheme) [𝔾.Over (Spec (.of ℝ))]
   [IsAlgebraicGroup 𝔾 (Spec (.of ℝ))]
@@ -79,7 +71,7 @@ omit [I.Boundaryless] in
 private theorem mfderiv_cocharacter_positiveUnit_zero
     (f : CocharacterGroup (CommRingCat.of ℝ) (Grp.mk (𝔾.asOver (Spec (.of ℝ))))) :
     @Eq E
-      (mfderiv 𝓘(ℝ, ℝ) I (fun t ↦ cocharacterRealMap f (positiveUnit t)) 0 (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun t ↦ cocharacterRealMap f (Langlands.Tori.positiveUnit t)) 0 (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I (cocharacterRealMap f) (1 : ℝˣ) (1 : ℝ)) :=
   mfderiv_comp_real_exp_unit_zero (I := I) (cocharacterRealMap f)
     (contMDiff_cocharacterRealMap 𝔾 f)
@@ -120,10 +112,10 @@ theorem map_neg_one_eq_cocharacter_of_differential
         (TauCeti.GeneralLinear.schemePointsMulEquiv n ℝ ((gmRealPoint x ≫ f.hom.hom) ≫ r.hom.hom))
     rw [Category.assoc]
     rfl
-  let c : ℝ → points ℝ 𝔾 ℝ := fun t ↦ cocharacterRealMap f (positiveUnit t)
+  let c : ℝ → points ℝ 𝔾 ℝ := fun t ↦ cocharacterRealMap f (Langlands.Tori.positiveUnit t)
   have hcSmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ c :=
-    (contMDiff_cocharacterRealMap 𝔾 f).comp contMDiff_positiveUnit
-  have hc0 : c 0 = 1 := by simp only [c, positiveUnit_zero, map_one]
+    (contMDiff_cocharacterRealMap 𝔾 f).comp Langlands.Tori.contMDiff_positiveUnit
+  have hc0 : c 0 = 1 := by simp only [c, Langlands.Tori.positiveUnit_zero, map_one]
   have hdc : @Eq E (mfderiv 𝓘(ℝ, ℝ) I c 0 (1 : ℝ)) (φ sl2H) :=
     (mfderiv_cocharacter_positiveUnit_zero 𝔾 f).trans hd
   have hD := hasDerivAt_smoothRepresentation_curve R hR c hcSmooth hc0
@@ -131,28 +123,21 @@ theorem map_neg_one_eq_cocharacter_of_differential
   have hn := (generalLinear_cocharacter_neg_one_eq_exp_deriv n (f ≫ r)).2
   change (S (-1) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) =
     NormedSpace.exp (((Real.pi : ℂ) * Complex.I) • deriv
-      (fun t : ℝ ↦ (S (positiveUnit t) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))) 0) at hn
-  have hcurve : (fun t : ℝ ↦ (S (positiveUnit t) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))) =
+      (fun t : ℝ ↦ (S (Langlands.Tori.positiveUnit t) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))) 0) at hn
+  have hcurve : (fun t : ℝ ↦ (S (Langlands.Tori.positiveUnit t) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))) =
       fun t : ℝ ↦ (R (c t) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) := by
     funext t
-    exact congrArg Units.val (hS (positiveUnit t))
+    exact congrArg Units.val (hS (Langlands.Tori.positiveUnit t))
   rw [hS, hcurve, hD.deriv] at hn
   apply hRi
   apply Units.ext
   exact (smoothRepresentation_map_neg_one_eq_exp_pi_I_diagonal R hR φ Φ hΦ hdΦ).trans hn.symm
 
 private theorem positiveUnit_add (s t : ℝ) :
-    positiveUnit (s + t) = positiveUnit s * positiveUnit t := by
+    Langlands.Tori.positiveUnit (s + t) = Langlands.Tori.positiveUnit s * Langlands.Tori.positiveUnit t := by
   apply Units.ext
   exact Real.exp_add s t
 
-private theorem sl2Diagonal_add (s t : ℝ) :
-    sl2Diagonal (s + t) = sl2Diagonal s * sl2Diagonal t := by
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2Diagonal, Matrix.SpecialLinearGroup.coe_mul,
-      Matrix.SpecialLinearGroup.diag2_coe', Real.exp_add, mul_comm]
 
 private theorem diag2_neg_unit (x : ℝˣ) :
     Matrix.SpecialLinearGroup.diag2 (((-1 : ℝˣ) * x : ℝˣ) : ℝ) (Units.ne_zero _) =
@@ -206,20 +191,20 @@ theorem map_diag2_eq_cocharacter_of_differential
       (φ sl2H)) (x : ℝˣ) :
     Φ (Matrix.SpecialLinearGroup.diag2 (x : ℝ) x.ne_zero) = cocharacterRealMap f x := by
   have hcurves : (fun t : ℝ ↦ Φ (sl2Diagonal t)) =
-      fun t : ℝ ↦ cocharacterRealMap f (positiveUnit t) := by
+      fun t : ℝ ↦ cocharacterRealMap f (Langlands.Tori.positiveUnit t) := by
     refine smooth_oneParameter_eq_of_mfderiv_eq (hΦ.comp contMDiff_sl2Diagonal)
-      ((contMDiff_cocharacterRealMap 𝔾 f).comp contMDiff_positiveUnit) ?_ ?_ ?_ ?_ ?_
+      ((contMDiff_cocharacterRealMap 𝔾 f).comp Langlands.Tori.contMDiff_positiveUnit) ?_ ?_ ?_ ?_ ?_
     · simp only [sl2Diagonal_zero, map_one]
-    · simp only [positiveUnit_zero, map_one]
+    · simp only [Langlands.Tori.positiveUnit_zero, map_one]
     · intro s t
-      rw [sl2Diagonal_add, map_mul]
+      rw [sl2Diagonal_parameter_add, map_mul]
     · intro s t
       rw [positiveUnit_add, map_mul]
     · rw [mfderiv_map_sl2Diagonal 𝔾 Φ hΦ, hdΦ, sl2TangentLieEquiv.apply_symm_apply]
       exact ((mfderiv_cocharacter_positiveUnit_zero 𝔾 f).trans hd).symm
   have hpos (y : ℝˣ) (hy : 0 < (y : ℝ)) :
       Φ (Matrix.SpecialLinearGroup.diag2 (y : ℝ) y.ne_zero) = cocharacterRealMap f y := by
-    have hu : positiveUnit (Real.log (y : ℝ)) = y := by
+    have hu : Langlands.Tori.positiveUnit (Real.log (y : ℝ)) = y := by
       apply Units.ext
       exact Real.exp_log hy
     have hdiag : sl2Diagonal (Real.log (y : ℝ)) =

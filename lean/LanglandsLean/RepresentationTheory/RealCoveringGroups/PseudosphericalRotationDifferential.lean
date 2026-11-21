@@ -312,4 +312,121 @@ theorem not_hasEigenvalue_neg_one_of_pseudospherical_rotation
     simpa only [two_smul] using add_eq_zero_iff_eq_neg.mpr (hfix.symm.trans hvneg)
   exact hv0 ((smul_eq_zero.mp htwo).resolve_left (by norm_num))
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2500000 in
+/-- A pseudospherical rotation has only weight zero in the factoring
+case and has only weights one half and minus one half when its two-pi
+element acts by minus one.
+
+Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
+-/
+theorem exists_pseudospherical_rotation_weight_decomposition
+    {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [Group K] [TopologicalSpace K] [ChartedSpace H K]
+    [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hmul : ∀ s t, γ (s + t) = γ s * γ t)
+    (hperiod : γ (4 * Real.pi) = 1)
+    (hlevel : ∀ z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (I := I) γ h0)).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
+    (κ : ℝ)
+    (hTwo : (κ = 0 ∧ γ (2 * Real.pi) = 1) ∨
+      (κ = 1 / 2 ∧ ∀ v : V, ρ (γ (2 * Real.pi)) v = -v)) :
+    ∀ v : V, ∃ v₁ v₂ : V, v = v₁ + v₂ ∧
+      (∀ t : ℝ, ρ (γ t) v₁ = Complex.exp (((κ * t : ℝ) : ℂ) * Complex.I) • v₁) ∧
+      ∀ t : ℝ, ρ (γ t) v₂ = Complex.exp (((-κ * t : ℝ) : ℂ) * Complex.I) • v₂ := by
+  let D := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0)
+  let A := imaginaryFiniteRepresentationDifferential hV ρ hρ
+    (rootCompactGenerator (I := I) γ h0)
+  let W (b : ℝ) : Submodule ℂ V :=
+    ⨅ t : ℝ, LinearMap.ker (ρ (γ t) - Complex.exp (((b * t : ℝ) : ℂ) * Complex.I) • 1)
+  have hW (b : ℝ) (v : V) : v ∈ W b ↔
+      ∀ t : ℝ, ρ (γ t) v = Complex.exp (((b * t : ℝ) : ℂ) * Complex.I) • v := by
+    simp only [W, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero,
+      LinearMap.smul_apply, Module.End.one_apply]
+  have hspan : ⨆ z : ℂ, A.eigenspace z = ⊤ := by
+    rw [← top_le_iff, ← iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period
+      hV ρ hρ γ hs h0 hmul (4 * Real.pi) (by positivity) hperiod]
+    refine iSup_le fun b ↦ le_trans ?_ (le_iSup A.eigenspace (Complex.I * b))
+    intro v hv
+    apply Module.End.mem_eigenspace_iff.mpr
+    change Complex.I • D v = (Complex.I * b) • v
+    rw [Module.End.mem_eigenspace_iff.mp hv, smul_smul]
+  have hspan' : (⨆ z : ℂ, A.eigenspace z) ≤ W κ ⊔ W (-κ) := by
+    refine iSup_le fun z v hv ↦ ?_
+    by_cases hv0 : v = 0
+    · rw [hv0]
+      exact Submodule.zero_mem _
+    have hEig : A.HasEigenvalue z := Module.End.hasEigenvalue_of_hasEigenvector ⟨hv, hv0⟩
+    obtain ⟨n, hn⟩ := four_pi_period_imaginary_eigenvalue hV ρ hρ γ hs h0 hmul hperiod z hEig
+    have hb := hlevel z hEig
+    rw [hn, norm_div, Complex.norm_intCast, Complex.norm_ofNat, div_le_div_iff_of_pos_right
+      (by norm_num : (0 : ℝ) < 2)] at hb
+    have hnabs : |n| ≤ 1 := by exact_mod_cast hb
+    have hnsmall : n = -1 ∨ n = 0 ∨ n = 1 := by
+      obtain ⟨hl, hr⟩ := abs_le.mp hnabs
+      omega
+    let b : ℂ := -Complex.I * z
+    have hD : D v = b • v := by
+      have he := (Module.End.mem_eigenspace_iff.mp hv : A v = z • v)
+      change Complex.I • D v = z • v at he
+      calc
+        D v = (-Complex.I) • (Complex.I • D v) := by simp [smul_smul]
+        _ = b • v := by rw [he, smul_smul]
+    let q : ℝ := -(n : ℝ) / 2
+    have hOrbit (t : ℝ) : ρ (γ t) v = Complex.exp (((q * t : ℝ) : ℂ) * Complex.I) • v := by
+      have he := oneParameter_apply_of_eigenvector hV ρ hρ γ hs h0 hmul v b hD t
+      have hcast : b * (t : ℂ) = (((q * t : ℝ) : ℂ) * Complex.I) := by
+        dsimp only [b, q]
+        rw [hn]
+        push_cast
+        ring
+      rwa [hcast] at he
+    have hqsmall : q = -(1 / 2) ∨ q = 0 ∨ q = 1 / 2 := by
+      rcases hnsmall with hn' | hn' | hn'
+      · right; right
+        norm_num [q, hn']
+      · right; left
+        norm_num [q, hn']
+      · left
+        norm_num [q, hn']
+    have hne : -v ≠ v := by
+      intro h
+      have he : (2 : ℂ) • v = 0 := by
+        simpa only [two_smul, neg_add_cancel] using (congrArg (fun w ↦ w + v) h).symm
+      exact hv0 ((smul_eq_zero.mp he).resolve_left (by norm_num))
+    have hq : q = κ ∨ q = -κ := by
+      rcases hTwo with ⟨hκ, hTwo⟩ | ⟨hκ, hTwo⟩
+      · rw [hκ, neg_zero, or_self]
+        have he := hOrbit (2 * Real.pi)
+        rw [hTwo, map_one, Module.End.one_apply] at he
+        rcases hqsmall with hh | hh | hh
+        · rw [hh, show (((-(1 / 2 : ℝ) * (2 * Real.pi) : ℝ) : ℂ) * Complex.I) =
+              -(Real.pi : ℂ) * Complex.I by push_cast; ring,
+            neg_mul, Complex.exp_neg_pi_mul_I, neg_one_smul] at he
+          exact (hne he.symm).elim
+        · exact hh
+        · rw [hh, show ((((1 / 2 : ℝ) * (2 * Real.pi) : ℝ) : ℂ) * Complex.I) =
+              (Real.pi : ℂ) * Complex.I by push_cast; ring,
+            Complex.exp_pi_mul_I, neg_one_smul] at he
+          exact (hne he.symm).elim
+      · rw [hκ]
+        rcases hqsmall with hh | hh | hh
+        · exact Or.inr hh
+        · have he := hOrbit (2 * Real.pi)
+          rw [hTwo, hh, zero_mul, Complex.ofReal_zero, zero_mul, Complex.exp_zero, one_smul] at he
+          exact (hne he).elim
+        · exact Or.inl hh
+    rcases hq with hq | hq
+    · exact Submodule.mem_sup_left ((hW κ v).mpr (fun t ↦ hq ▸ hOrbit t))
+    · exact Submodule.mem_sup_right ((hW (-κ) v).mpr (fun t ↦ hq ▸ hOrbit t))
+  rw [hspan] at hspan'
+  intro v
+  have hv : v ∈ W κ ⊔ W (-κ) := hspan' (Submodule.mem_top)
+  obtain ⟨v₁, h₁, v₂, h₂, he⟩ := Submodule.mem_sup.mp hv
+  exact ⟨v₁, v₂, he.symm, (hW κ v₁).mp h₁, (hW (-κ) v₂).mp h₂⟩
+
 end Langlands.RealCoveringGroups

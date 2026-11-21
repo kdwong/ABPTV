@@ -2,25 +2,22 @@
 
 [Complete section catalogue](../topics.md)
 
-The three assertions below are the original objectives of this section.
-The subsequent results are arranged by their role in those assertions.
-Every proved result retains its stated hypotheses; a conditional extension
-or a multiplicity-one theorem does not establish its application to the
-original groups.
+The [numbered results](../../../paper/05.md) record the scope of the
+Section 5 formalization. The supporting results are arranged by topic.
 
-## Original assertions and remaining hypotheses
+## Original assertions
 
-- [Extension of pseudospherical types to the compact group](../../../staged/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_extension.md) — outstanding.
+- [Extension of pseudospherical types to the compact group](pseudospherical_extension.md) — proved. The compatible split torus is constructed for the given Borel.
 
-The remaining comparisons derive simplicity of the real Lie algebra from geometric almost-simplicity, identify the given Borel with the cocharacter filtration subgroup, and identify the opposite-filtration centralizer with the given split torus.
+- [Exceptional global central characters of pseudospherical types](pseudospherical_central_character_exceptions.md) — proved for the two named families of Lemma 5.1(2).
 
-- [Exceptional global central characters of pseudospherical types](../../../staged/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_central_character_exceptions.md) — outstanding.
+- [The distinguished constituent of the original normalized principal series](original_distinguished_constituent.md) — Definition 5.5 and its existence and uniqueness.
 
-The remaining comparisons identify the projected covering-Cartan centers with the lattice images, identify the projected nonmetaplectic endpoints, and prove exclusion of the covering involution from the relevant endpoint subgroup. The spin case also requires the base center and compact-normalizer transport.
+- [Pseudospherical class bijections at fixed infinitesimal character](original_pseudospherical_class_bijections.md) — proved with the corrected hypotheses in part (4).
 
-- [The Distinguished Pseudospherical Constituent](../../../staged/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/distinguished_factor.md) — outstanding.
+- [Infinitesimal character of a complex Lie-algebra module](infinitesimal_character.md) — includes the normalized parameter comparison.
 
-Application to the original principal series requires the geometric Iwasawa decomposition and its component homomorphisms. Finite generation of the full induced module and its finite-length formulation, the Langlands subquotient comparison, and the classification at fixed infinitesimal character remain separate assertions.
+- [Uniqueness of the pseudospherical constituent at fixed infinitesimal character](distinguished_factor.md) — identifies the actual Harish-Chandra modules.
 
 ## Compact extension
 
@@ -86,11 +83,18 @@ prerequisites. The extension theorems have distinct hypotheses.
 ## Exceptional central characters
 
 - [The center of a connected double cover](connected_cover_center.md)
+- [The original compact Cartan contains the base center](original_compact_cartan_contains_center.md)
+- [Central double covers of connected abelian groups](connected_abelian_cover.md)
 - [Number of extensions of a central character](central_character_extension_count.md)
 - [Parity quotients of the exceptional coroot lattices](exceptional_coroot_parity_quotients.md)
+- [The short-endpoint complement in type F₄ coordinates](f4_pseudospherical_center_complement.md)
 - [Count and common central restriction of genuine pseudospherical classes](pseudospherical_class_count.md)
+- [Bijection by global central restriction](pseudospherical_global_center_restriction.md)
+- [Global central characters when all roots are metaplectic](pseudospherical_global_center_all_metaplectic.md)
 - [Transport of normalized root rotations and equality of central endpoints](transported_root_rotations.md)
 - [The symplectic center and the coroot values at minus one](symplectic_center.md)
+- [The compact diagonal Cartan of the real symplectic group](symplectic_compact_cartan.md)
+- [Symplectic coordinate rotations and the covering Cartan center](symplectic_coordinate_rotations.md)
 
 ## The principal series and its distinguished constituent
 

@@ -10,6 +10,10 @@ uses:
   - unitary_shimura.maximal_connected_abelian_one_parameter
   - unitary_shimura.long_root_compact_adjoint
   - unitary_shimura.rank_one_cover_factorization
+generality:
+  reviewed: true
+  prompt: Does the proposition use the actual inclusion differential and only maximality among closed connected abelian subgroups?
+  verdict: The subgroup has its subspace topology and a compatible finite-dimensional Lie group structure. The proof uses its actual smooth inclusion, connectedness, abelianness and closed-subgroup maximality. The ambient smooth linear realization is required only to have finite kernel. The corollary retains the stated semisimple hypothesis and the prescribed inverse-image Cartan.
 lean:
   repository: langlands
   modules:
@@ -25,12 +29,15 @@ verification:
 
 # Self-centralization from the original torus inclusion
 
-Let \(K\) be a finite-dimensional real Lie group with a smooth
+Let \(K\) be a Hausdorff finite-dimensional real Lie group with a smooth
 homomorphism of finite kernel into the unit group of a complete normed
 real algebra. Let \(T\subseteq K\) be a connected abelian subgroup
 maximal among closed connected abelian subgroups. Give \(T\) a
-compatible finite-dimensional real Lie group structure for which the
-original inclusion \(i:T\to K\) is smooth. Write
+finite-dimensional real Lie group structure whose topology is the
+subspace topology and for which the inclusion \(i:T\to K\) is smooth.
+Put \(\mathfrak k=\operatorname{Lie}(K)\), and write
+\(di_1:\operatorname{Lie}(T)\to\mathfrak k\) for the differential
+at the identity. Set
 \(\mathfrak t=\operatorname{im}(di_1)\subseteq\mathfrak k\).
 
 **Proposition.** Every \(X\in\mathfrak k\) which centralizes

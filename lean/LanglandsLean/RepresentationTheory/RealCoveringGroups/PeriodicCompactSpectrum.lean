@@ -40,7 +40,12 @@ variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem orbit_hasDerivAt_zero
+/-- The derivative of a finite-dimensional orbit along a curve through
+the identity, expressed in any finite-dimensional normed coordinates.
+
+Blueprint: unitary_shimura.periodic_compact_spectrum
+-/
+theorem orbit_hasDerivAt_zero
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F] [Module.Finite ℂ F]
     (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
@@ -353,23 +358,23 @@ private theorem eigenvector_of_generalized_eigenvector_step
   have h := (smul_eq_zero.mp hzero).resolve_left hT
   exact hv0 (e.injective (by simpa using h))
 
-/-- The infinitesimal generator of a smooth periodic action on a finite-dimensional
-complex vector space is spanned by its eigenspaces.
+/-- For a smooth periodic action, each maximal generalized eigenspace
+of its infinitesimal generator is the corresponding eigenspace.
 
 Blueprint: unitary_shimura.pseudospherical_rotation_differential
 -/
-theorem iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period
+theorem maxGenEigenspace_finiteRepresentationDifferential_eq_eigenspace_of_period
     (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
     (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
     (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
     (hmul : ∀ s t, γ (s + t) = γ s * γ t)
-    (T : ℝ) (hT : T ≠ 0) (hperiod : γ T = 1) :
-    ⨆ b : ℂ, (finiteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := I) γ h0)).eigenspace b = ⊤ := by
+    (T : ℝ) (hT : T ≠ 0) (hperiod : γ T = 1) (b : ℂ) :
+    let D := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0)
+    D.maxGenEigenspace b = D.eigenspace b := by
   let := hV
   let D := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0)
-  change ⨆ b : ℂ, D.eigenspace b = ⊤
-  have hgeneralized (b : ℂ) (n : ℕ) : D.genEigenspace b n ≤ D.eigenspace b := by
+  change D.maxGenEigenspace b = D.eigenspace b
+  have hgeneralized (n : ℕ) : D.genEigenspace b n ≤ D.eigenspace b := by
     induction n with
     | zero => simp
     | succ n ih =>
@@ -387,9 +392,26 @@ theorem iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period
       have hz := eigenvector_of_generalized_eigenvector_step hV ρ hρ γ hs h0 hmul
         T hT hperiod (L w) w b hDlw hDw
       exact Module.End.mem_eigenspace_iff.mpr (by simpa only [hz, add_zero] using hDw)
-  rw [← top_le_iff, ← D.iSup_maxGenEigenspace_eq_top]
-  refine iSup_le fun b ↦ ?_
+  apply le_antisymm _ Module.End.eigenspace_le_maxGenEigenspace
   rw [← D.iSup_genEigenspace_eq b]
-  exact iSup_le fun n ↦ (hgeneralized b n).trans (le_iSup D.eigenspace b)
+  exact iSup_le hgeneralized
+
+/-- The infinitesimal generator of a smooth periodic action on a finite-dimensional
+complex vector space is spanned by its eigenspaces.
+
+Blueprint: unitary_shimura.pseudospherical_rotation_differential
+-/
+theorem iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
+    (hmul : ∀ s t, γ (s + t) = γ s * γ t)
+    (T : ℝ) (hT : T ≠ 0) (hperiod : γ T = 1) :
+    ⨆ b : ℂ, (finiteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (I := I) γ h0)).eigenspace b = ⊤ := by
+  let := hV
+  simp_rw [← maxGenEigenspace_finiteRepresentationDifferential_eq_eigenspace_of_period
+    hV ρ hρ γ hs h0 hmul T hT hperiod]
+  exact Module.End.iSup_maxGenEigenspace_eq_top _
 
 end Langlands.RealCoveringGroups

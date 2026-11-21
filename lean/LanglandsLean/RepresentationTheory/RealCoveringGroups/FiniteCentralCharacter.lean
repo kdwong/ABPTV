@@ -6,15 +6,15 @@ import Mathlib.GroupTheory.Index
 /-!
 # Genuine irreducible representations with a prescribed central character
 
-For a finite double cover of an abelian group, two genuine irreducible complex
-representations with the same central character are isomorphic. The square of the
-dimension of either representation is the index of the center.
+For a double cover of an abelian group whose center has finite index, two genuine
+irreducible complex representations with the same central character are isomorphic.
+The square of the dimension of either representation is the index of the center.
 
 ## Knowledge base
 
 The home node is `unitary_shimura.genuine_central_character_uniqueness`, in the topic
 `RepresentationTheory.RealCoveringGroups`. These results assume the representations
-are given; existence and the decomposition of an induced representation are separate results.
+are given. Existence and the decomposition of an induced representation are separate results.
 -/
 
 namespace Langlands.RealCoveringGroups
@@ -41,6 +41,138 @@ private theorem finrank_ne_zero_of_irreducible [Representation.IsIrreducible ρ]
   have : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[E] ρ.asModule
   have : Nontrivial V := ρ.asModuleEquiv.symm.toEquiv.nontrivial
   exact ne_of_gt Module.finrank_pos
+
+/-- If two representations have the same central character, the action on their
+space of linear maps descends to the quotient by the center. -/
+private def linHomQuotient (hρχ : HasCentralCharacter ρ χ)
+    (hσχ : HasCentralCharacter σ χ) :
+    Representation ℂ (E ⧸ Subgroup.center E) (V →ₗ[ℂ] W) := by
+  letI : Representation.IsTrivial ((Representation.linHom ρ σ).comp
+      (Subgroup.center E).subtype) :=
+    ⟨fun z ↦ by
+      ext f v
+      change σ (z : E) (f (ρ ((z : E)⁻¹) v)) = f v
+      rw [show (z : E)⁻¹ = ((z⁻¹ : Subgroup.center E) : E) from rfl,
+        hρχ z⁻¹, map_smul, map_smul, hσχ z, smul_smul,
+        ← Units.val_mul, ← map_mul, inv_mul_cancel, map_one, Units.val_one, one_smul]⟩
+  exact (Representation.linHom ρ σ).ofQuotient (Subgroup.center E)
+
+omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
+private theorem invariants_linHomQuotient (hρχ : HasCentralCharacter ρ χ)
+    (hσχ : HasCentralCharacter σ χ) :
+    (linHomQuotient hρχ hσχ).invariants = (Representation.linHom ρ σ).invariants := by
+  ext f
+  simp only [Representation.mem_invariants]
+  constructor
+  · intro h g
+    exact h (g : E ⧸ Subgroup.center E)
+  · intro h q
+    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
+    exact h g
+
+/-- For genuine representations with the same central character and finite central
+quotient, the dimension of the intertwining space times the index of the center
+equals the product of the dimensions. -/
+theorem finrank_intertwiningMap_mul_center_index [(Subgroup.center E).FiniteIndex]
+    (hρ : C.IsGenuine ρ) (hρχ : HasCentralCharacter ρ χ)
+    (hσχ : HasCentralCharacter σ χ) :
+    Module.finrank ℂ (ρ.IntertwiningMap σ) * (Subgroup.center E).index =
+      Module.finrank ℂ V * Module.finrank ℂ W := by
+  classical
+  let Q := E ⧸ Subgroup.center E
+  let : Fintype Q := Fintype.ofFinite Q
+  have hQ : (Nat.card Q : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+  let : Invertible (Nat.card Q : ℂ) := invertibleOfNonzero hQ
+  let τ := linHomQuotient hρχ hσχ
+  have hinv : τ.invariants = (Representation.linHom ρ σ).invariants :=
+    invariants_linHomQuotient hρχ hσχ
+  have htrace (g : E) : τ.character (g : Q) = ρ.character g⁻¹ * σ.character g :=
+    Representation.char_linHom ρ σ g
+  have hsum : ∑ q : Q, τ.character q = (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W := by
+    calc
+      _ = τ.character 1 := by
+        apply Finset.sum_eq_single 1
+        · intro q _ hq
+          obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
+          rw [htrace, character_eq_zero_of_not_mem_center C ρ hρ (by
+            intro hg
+            exact hq (QuotientGroup.eq_one_iff g |>.mpr (inv_mem_iff.mp hg))), zero_mul]
+        · simp
+      _ = _ := by
+        rw [← show ((1 : E) : Q) = 1 from rfl, htrace, inv_one,
+          Representation.char_one, Representation.char_one]
+  have havg := Representation.card_inv_mul_sum_char_eq_finrank τ
+  rw [hsum, hinv, (Representation.invariantsEquivIntertwiningMap ρ σ).finrank_eq] at havg
+  change (Nat.card Q : ℂ)⁻¹ * ((Module.finrank ℂ V : ℂ) * Module.finrank ℂ W) =
+    (Module.finrank ℂ (ρ.IntertwiningMap σ) : ℂ) at havg
+  have hc : (Module.finrank ℂ (ρ.IntertwiningMap σ) : ℂ) * (Nat.card Q : ℂ) =
+      (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W := by
+    rw [← havg, mul_comm _ (Nat.card Q : ℂ), ← mul_assoc, mul_inv_cancel₀ hQ, one_mul]
+  exact_mod_cast hc
+
+omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
+/-- With finite central quotient, averaging over the quotient turns a linear
+retraction between representations with the same central character into an
+equivariant retraction. -/
+theorem exists_intertwiningMap_leftInverse_of_central_character
+    [(Subgroup.center E).FiniteIndex]
+    (hρχ : HasCentralCharacter ρ χ) (hσχ : HasCentralCharacter σ χ)
+    (i : σ.IntertwiningMap ρ) (hi : Function.Injective i) :
+    ∃ p : ρ.IntertwiningMap σ, Function.LeftInverse p i := by
+  classical
+  obtain ⟨p, hp⟩ := i.toLinearMap.exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.mpr hi)
+  have hp' (x : W) : p (i x) = x := DFunLike.congr_fun hp x
+  let Q := E ⧸ Subgroup.center E
+  let : Fintype Q := Fintype.ofFinite Q
+  let : Invertible (Fintype.card Q : ℂ) :=
+    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
+  let τ := linHomQuotient hρχ hσχ
+  have ha : τ.averageMap p ∈ (Representation.linHom ρ σ).invariants := by
+    rw [← invariants_linHomQuotient hρχ hσχ]
+    exact τ.averageMap_invariant p
+  refine ⟨Representation.invariantsEquivIntertwiningMap ρ σ ⟨τ.averageMap p, ha⟩, ?_⟩
+  intro x
+  change (τ.averageMap p) (i x) = x
+  have hq (q : Q) : (τ q p) (i x) = x := by
+    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
+    change σ g (p (ρ g⁻¹ (i x))) = x
+    rw [← i.isIntertwining, hp']
+    simp [← Module.End.mul_apply, ← map_mul]
+  simp [Representation.averageMap, GroupAlgebra.average, map_sum, hq,
+    ← Nat.cast_smul_eq_nsmul ℂ, smul_smul]
+
+set_option backward.isDefEq.respectTransparency false in
+omit [FiniteDimensional ℂ V] in
+/-- If the center has finite index, every complex representation with a central
+character is completely reducible. -/
+theorem HasCentralCharacter.isSemisimpleModule [(Subgroup.center E).FiniteIndex]
+    (hρχ : HasCentralCharacter ρ χ) : IsSemisimpleModule ℂ[E] ρ.asModule := by
+  refine (isSemisimpleModule_iff ℂ[E] ρ.asModule).mpr ⟨fun N ↦ ?_⟩
+  let : Module ℂ (RestrictScalars ℂ ℂ[E] N) := RestrictScalars.module ℂ ℂ[E] N
+  let τ := Representation.ofModule (k := ℂ) (G := E) N
+  have hτχ : HasCentralCharacter τ χ := by
+    intro z v
+    apply Subtype.ext
+    change (MonoidAlgebra.single (z : E) 1 • v.1 : ρ.asModule) =
+      algebraMap ℂ ℂ[E] (χ z : ℂ) • v.1
+    rw [Representation.single_smul, one_smul, IsScalarTower.algebraMap_smul]
+    exact hρχ z v.1
+  let c : τ.asModule ≃ₗ[ℂ[E]] N :=
+    { toAddEquiv := τ.asModuleEquiv.toAddEquiv.trans (RestrictScalars.addEquiv ℂ ℂ[E] N)
+      map_smul' := fun r x ↦ Representation.smul_ofModule_asModule N r x }
+  let i : τ.IntertwiningMap ρ :=
+    (Representation.IntertwiningMap.equivLinearMapAsModule τ ρ).symm
+      (N.subtype.comp c.toLinearMap)
+  have hi : Function.Injective i := N.subtype_injective.comp c.injective
+  obtain ⟨p, hp⟩ := exists_intertwiningMap_leftInverse_of_central_character hρχ hτχ i hi
+  let P : ρ.asModule →ₗ[ℂ[E]] N := c.toLinearMap.comp
+    (Representation.IntertwiningMap.equivLinearMapAsModule ρ τ p)
+  refine ⟨P.ker, LinearMap.isCompl_of_proj ?_⟩
+  intro x
+  have hx := congrArg c (hp (c.symm x))
+  change P (N.subtype (c (c.symm x))) = c (c.symm x) at hx
+  simpa only [c.apply_symm_apply, Submodule.subtype_apply] using hx
 
 section Finite
 
@@ -87,58 +219,34 @@ theorem sum_character_mul_character_inv (hρ : C.IsGenuine ρ)
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
         Fintype.card_eq_nat_card, mul_assoc]
 
-/-- Two genuine irreducible complex representations of a finite double cover of an
-abelian group with the same central character are isomorphic.
--/
+end Finite
+
+variable [(Subgroup.center E).FiniteIndex]
+
+/-- Two genuine irreducible complex representations of a double cover of an abelian
+group with the same central character are isomorphic when the center has finite index. -/
 theorem nonempty_equiv_of_genuine_central_character
     [Representation.IsIrreducible ρ] [Representation.IsIrreducible σ]
     (hρ : C.IsGenuine ρ) (hρχ : HasCentralCharacter ρ χ)
     (hσχ : HasCentralCharacter σ χ) : Nonempty (Representation.Equiv ρ σ) := by
-  classical
-  have : Invertible (Nat.card E : ℂ) := invertibleOfNonzero (NeZero.ne (Nat.card E : ℂ))
-  have h := Representation.char_orthonormal ρ σ
-  rw [sum_character_mul_character_inv C hρ hρχ hσχ] at h
-  have hV : (Module.finrank ℂ V : ℂ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (finrank_ne_zero_of_irreducible (ρ := ρ))
-  have hW : (Module.finrank ℂ W : ℂ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (finrank_ne_zero_of_irreducible (ρ := σ))
-  have hz : (Nat.card (Subgroup.center E) : ℂ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.card_pos.ne')
-  have hE : (Nat.card E : ℂ) ≠ 0 := NeZero.ne _
-  have hne : (Nat.card E : ℂ)⁻¹ *
-      ((Nat.card (Subgroup.center E) : ℂ) * Module.finrank ℂ V * Module.finrank ℂ W) ≠ 0 :=
-    mul_ne_zero (inv_ne_zero hE) (mul_ne_zero (mul_ne_zero hz hV) hW)
-  by_cases he : Nonempty (Representation.Equiv σ ρ)
-  · exact ⟨he.some.symm⟩
-  · simp only [if_neg he] at h
-    exact (hne h).elim
+  by_contra h
+  have : IsEmpty (ρ.Equiv σ) := ⟨fun e ↦ h ⟨e⟩⟩
+  have hd := finrank_intertwiningMap_mul_center_index C hρ hρχ hσχ
+  rw [Module.finrank_eq_zero_of_subsingleton, zero_mul] at hd
+  exact mul_ne_zero (finrank_ne_zero_of_irreducible (ρ := ρ))
+    (finrank_ne_zero_of_irreducible (ρ := σ)) hd.symm
 
 /-- The square of the dimension of a genuine irreducible complex representation of a
-finite double cover of an abelian group is the index of the center.
--/
+double cover of an abelian group with finite central quotient is the index of the center. -/
 theorem finrank_sq_eq_center_index [Representation.IsIrreducible ρ]
     (hρ : C.IsGenuine ρ) (hρχ : HasCentralCharacter ρ χ) :
     Module.finrank ℂ V ^ 2 = (Subgroup.center E).index := by
-  classical
-  have : Invertible (Nat.card E : ℂ) := invertibleOfNonzero (NeZero.ne (Nat.card E : ℂ))
-  have h := Representation.char_orthonormal ρ ρ
-  rw [sum_character_mul_character_inv C hρ hρχ hρχ] at h
-  have he : Nonempty (Representation.Equiv ρ ρ) := ⟨Representation.Equiv.refl ρ⟩
-  simp only [if_pos he] at h
-  have hE : (Nat.card E : ℂ) ≠ 0 := NeZero.ne _
-  have hc : (Nat.card (Subgroup.center E) : ℂ) * (Module.finrank ℂ V : ℂ) ^ 2 =
-      (Nat.card E : ℂ) := by
-    have hm := congrArg (fun z : ℂ ↦ (Nat.card E : ℂ) * z) h
-    simpa [← mul_assoc, hE, pow_two] using hm
-  have hn : Nat.card (Subgroup.center E) * Module.finrank ℂ V ^ 2 = Nat.card E := by
-    exact_mod_cast hc
-  have hz : 0 < Nat.card (Subgroup.center E) := Nat.card_pos
-  apply Nat.eq_of_mul_eq_mul_left hz
-  exact hn.trans (Subgroup.card_mul_index (Subgroup.center E)).symm
+  simpa only [Representation.IsIrreducible.finrank_intertwiningMap_self, one_mul, pow_two]
+    using (finrank_intertwiningMap_mul_center_index C hρ hρχ hρχ).symm
 
-/-- Genuine irreducible representations of a finite double cover of an abelian group
-are determined by their central character, and their squared dimension is the index
-of the center.
+/-- Genuine irreducible representations of a double cover of an abelian group whose
+center has finite index are determined by their central character. Their squared
+dimension is the index of the center.
 
 Blueprint: unitary_shimura.genuine_central_character_uniqueness
 -/
@@ -150,7 +258,5 @@ theorem genuine_central_character_spec
       Module.finrank ℂ V ^ 2 = (Subgroup.center E).index :=
   ⟨nonempty_equiv_of_genuine_central_character C hρ hρχ hσχ,
     finrank_sq_eq_center_index C hρ hρχ⟩
-
-end Finite
 
 end Langlands.RealCoveringGroups

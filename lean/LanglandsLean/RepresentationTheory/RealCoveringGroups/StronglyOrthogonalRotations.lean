@@ -1,3 +1,5 @@
+import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProductPeriods
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
@@ -11,17 +13,6 @@ noncomputable section
 
 open scoped ContDiff Manifold
 open LieAlgebra LieModule
-
-/-- Two roots are strongly orthogonal if they are distinct and nonopposite and
-neither their sum nor their difference is a root.
-
-Blueprint: unitary_shimura.strongly_orthogonal_rotations
--/
-def RootPairing.IsStronglyOrthogonal {ι R M N : Type*} [CommRing R]
-    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    (P : RootPairing ι R M N) (i j : ι) : Prop :=
-  i ≠ j ∧ P.root i ≠ -P.root j ∧
-    P.root i + P.root j ∉ Set.range P.root ∧ P.root i - P.root j ∉ Set.range P.root
 
 namespace Langlands.RealCoveringGroups
 

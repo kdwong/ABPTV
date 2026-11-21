@@ -1,0 +1,251 @@
+{
+  "repository": "https://github.com/TauCetiProject/TauCeti",
+  "commit": "83769e442d55cda9d85b3927a93b286831c595ff",
+  "license": "Apache-2.0; original copyright and authorship retained",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "purpose": "Complete relative PBW multiplication equivalence for complementary free Lie subalgebras, needed for the original Section 5 Cartan projection.",
+  "files": [
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Decomposition",
+      "git_blob_sha": "2102b0f98910e76adc6d1878f3f2e209290d5095",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Decomposition.lean",
+      "imports": [
+        "Mathlib.Order.Sum.Order",
+        "Mathlib.LinearAlgebra.Basis.Prod",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.LinearAlgebra.TensorProduct.Basis",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis",
+        "TauCeti.Data.Multiset.Sort"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Decomposition.lean",
+      "upstream_sha256": "ae9e154096ad182bfe8b25da94432d062a2029477c724360a2ba7dd33cbade1f",
+      "adapted_sha256": "b0b193b91f510a7bcf57f5f5e341d4d8714f74e0b75a76088e42aad9b891ff84",
+      "compatibility_adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality",
+      "git_blob_sha": "a998609acae74179decc57d4e8c4e48f4f6d501d",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/Functoriality.lean",
+      "imports": [
+        "TauCeti.Algebra.Lie.UniversalEnveloping.Basic"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/Functoriality.lean",
+      "upstream_sha256": "43dec96448fdba466ad0f39e25cca23dc1d0c6b70005cd39900cbb69f210edf4",
+      "adapted_sha256": "43dec96448fdba466ad0f39e25cca23dc1d0c6b70005cd39900cbb69f210edf4",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis",
+      "git_blob_sha": "5260fcc3340c1fab22f3c571c97ffe2714a8b8fd",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Basis.lean",
+      "imports": [
+        "Mathlib.Data.Finset.Sort",
+        "TauCeti.Data.Finsupp.Multiset",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Evaluation",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Ordered"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Basis.lean",
+      "upstream_sha256": "77626ad8b20aabadaed0161519374bbe79de8280cc9884c48e52940fbbba4b53",
+      "adapted_sha256": "77626ad8b20aabadaed0161519374bbe79de8280cc9884c48e52940fbbba4b53",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.Data.Multiset.Sort",
+      "git_blob_sha": "1ce86745fd6c0c4995b556543b24b54cbb5dbe8d",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Data/Multiset/Sort.lean",
+      "imports": [
+        "Mathlib.Data.Multiset.Sort"
+      ],
+      "path": "TauCeti/Data/Multiset/Sort.lean",
+      "upstream_sha256": "7d4eef2ca7b272665845a934e6229c07cfc9a0e1839a060710bb506b8c91dcbc",
+      "adapted_sha256": "7d4eef2ca7b272665845a934e6229c07cfc9a0e1839a060710bb506b8c91dcbc",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.Data.Finsupp.Multiset",
+      "git_blob_sha": "02f8e1cf8656d502346f4abcd53366e71941662f",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Data/Finsupp/Multiset.lean",
+      "imports": [
+        "Mathlib.Data.Finsupp.Multiset",
+        "Mathlib.Data.Finsupp.Weight"
+      ],
+      "path": "TauCeti/Data/Finsupp/Multiset.lean",
+      "upstream_sha256": "c60717101c1f1eba39e8e5c0a851cf3efd381efab7001c98df3bc440f705fec8",
+      "adapted_sha256": "c60717101c1f1eba39e8e5c0a851cf3efd381efab7001c98df3bc440f705fec8",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Evaluation",
+      "git_blob_sha": "47f5ffed60724d056360c4eb8fa06e8419639f44",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Evaluation.lean",
+      "imports": [
+        "Mathlib.Data.Finsupp.Multiset",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Polynomial.Rep",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Evaluation.lean",
+      "upstream_sha256": "4544125371d8ce0fb92622377dcd66f46c8ad249374e675a540d329c177d750f",
+      "adapted_sha256": "efc4ab13e5f49492a7136ec7a548c978930ba9c811e5d314bef52f2df3de7787",
+      "compatibility_adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Ordered",
+      "git_blob_sha": "38d86480702957f14ea389ecebda68c72a009084",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Ordered.lean",
+      "imports": [
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Ordered.lean",
+      "upstream_sha256": "6dc258a672c86f81f5f506270ffdd539dc639011ad9ac686396690b788de8a18",
+      "adapted_sha256": "6dc258a672c86f81f5f506270ffdd539dc639011ad9ac686396690b788de8a18",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Polynomial.Rep",
+      "git_blob_sha": "2409d26da6a0cfa6fdad542be8ff38315398ef03",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Polynomial/Rep.lean",
+      "imports": [
+        "Mathlib.Algebra.Lie.OfAssociative",
+        "TauCeti.Data.Finsupp.Order",
+        "TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Polynomial/Rep.lean",
+      "upstream_sha256": "844201c552c118bb46a93be488234d95f055db858811c5976c60a8cf85054bbe",
+      "adapted_sha256": "8d9f4b52c302140790a31fab6e36377d90fa2a029e4ed11781832f0c466ba71d",
+      "compatibility_adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm",
+      "git_blob_sha": "66af068a26c37be240f96f329fedea4169b6d42e",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/LeadingTerm.lean",
+      "imports": [
+        "Mathlib.Data.Finsupp.Multiset",
+        "Mathlib.Data.List.Sort",
+        "Mathlib.Data.Multiset.Sort",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basic",
+        "TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/LeadingTerm.lean",
+      "upstream_sha256": "0370393c2a435a576b084dc16434ddd1cc788d10cfd3c1ae8d65f941e9d44b29",
+      "adapted_sha256": "0370393c2a435a576b084dc16434ddd1cc788d10cfd3c1ae8d65f941e9d44b29",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree",
+      "git_blob_sha": "a5fda37ef40e2ae4d64065ca9189983ab0f23fd2",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/RingTheory/MvPolynomial/RestrictTotalDegree.lean",
+      "imports": [
+        "TauCeti.Data.Finsupp.Weight",
+        "Mathlib.Algebra.Module.Submodule.Bilinear",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.Algebra.Order.Interval.Set.SuccPred",
+        "Mathlib.Algebra.Polynomial.Sequence",
+        "Mathlib.Data.Finsupp.Weight",
+        "Mathlib.RingTheory.MvPolynomial.Basic",
+        "TauCeti.RingTheory.MvPolynomial.Finrank",
+        "TauCeti.LinearAlgebra.Basis.Pi"
+      ],
+      "path": "TauCeti/RingTheory/MvPolynomial/RestrictTotalDegree.lean",
+      "upstream_sha256": "f1afbb66bb383607535d3aeb62606393dccda8a4b168869804336d50e2cc9583",
+      "adapted_sha256": "de2b4a6e014bed374239d70d3a87a67c86393727a9980f4172c0280d8f83f992",
+      "compatibility_adapted": true
+    },
+    {
+      "module": "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basic",
+      "git_blob_sha": "11a3c391b255baab71cb627c4b14965015d9b063",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Basic.lean",
+      "imports": [
+        "TauCeti.Algebra.Lie.UniversalEnveloping.Basic",
+        "TauCeti.Algebra.WordFiltration.Basic"
+      ],
+      "path": "TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Basic.lean",
+      "upstream_sha256": "e5863900a5d61401c91e7784e4dc04b37d192a8e4d08cfe7c29fea0d593a1369",
+      "adapted_sha256": "e5863900a5d61401c91e7784e4dc04b37d192a8e4d08cfe7c29fea0d593a1369",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.RingTheory.MvPolynomial.Finrank",
+      "git_blob_sha": "dd629093ede1e0a55a038c515ff922844de15316",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/RingTheory/MvPolynomial/Finrank.lean",
+      "imports": [
+        "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.InvariantBasisNumber",
+        "TauCeti.RingTheory.MvPolynomial.RestrictSupport",
+        "Mathlib.Algebra.Order.Antidiag.FinsuppEquiv",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.LinearAlgebra.Dimension.Constructions"
+      ],
+      "path": "TauCeti/RingTheory/MvPolynomial/Finrank.lean",
+      "upstream_sha256": "683bc77200cc9e67262c16d31071e365d648c904199910e5c5f9f3241fc51bc6",
+      "adapted_sha256": "683bc77200cc9e67262c16d31071e365d648c904199910e5c5f9f3241fc51bc6",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.LinearAlgebra.Basis.Pi",
+      "git_blob_sha": "2004874dfc896d9a61ffa77866584b06f37fc075",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/LinearAlgebra/Basis/Pi.lean",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.Pi"
+      ],
+      "path": "TauCeti/LinearAlgebra/Basis/Pi.lean",
+      "upstream_sha256": "cafc3b2b3f1979ec72c9f3fd8d62c59859f39a076b6d991eaa0540db2ab7f29f",
+      "adapted_sha256": "cafc3b2b3f1979ec72c9f3fd8d62c59859f39a076b6d991eaa0540db2ab7f29f",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.Algebra.WordFiltration.Basic",
+      "git_blob_sha": "9ac27231f7263002c814929a1bb2b1a7fb8f41b0",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/Algebra/WordFiltration/Basic.lean",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+        "Mathlib.RingTheory.FilteredAlgebra.Basic"
+      ],
+      "path": "TauCeti/Algebra/WordFiltration/Basic.lean",
+      "upstream_sha256": "9000e76a8f05febf61ad99d6e6f538f767e8024bd6d8f5051eed9daf79b21768",
+      "adapted_sha256": "9000e76a8f05febf61ad99d6e6f538f767e8024bd6d8f5051eed9daf79b21768",
+      "compatibility_adapted": false
+    },
+    {
+      "module": "TauCeti.RingTheory.MvPolynomial.RestrictSupport",
+      "git_blob_sha": "911c03b37e6d244d632411276769be861652502d",
+      "url": "https://github.com/TauCetiProject/TauCeti/blob/83769e442d55cda9d85b3927a93b286831c595ff/TauCeti/RingTheory/MvPolynomial/RestrictSupport.lean",
+      "imports": [
+        "Mathlib.RingTheory.MvPolynomial.Basic"
+      ],
+      "path": "TauCeti/RingTheory/MvPolynomial/RestrictSupport.lean",
+      "upstream_sha256": "6b0b1bda92060c9bd74218cbb40adb8e461ad9ff93a8ba368b8c33f4f22e6038",
+      "adapted_sha256": "6b0b1bda92060c9bd74218cbb40adb8e461ad9ff93a8ba368b8c33f4f22e6038",
+      "compatibility_adapted": false
+    }
+  ],
+  "existing_prerequisites": {
+    "TauCeti.Data.Finsupp.Weight": {
+      "source": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\vendor\\lie-integration\\TauCeti\\Data\\Finsupp\\Weight.lean",
+      "sha256": "25b295da83986117430de05d2834f8e84898cb7d02df6541a5ec9c9d93e0f7fa",
+      "copy": "C:\\Users\\kayue\\Desktop\\ABPTV\\tmp\\s5pbw\\candidate\\TauCeti\\Data\\Finsupp\\Weight.lean"
+    },
+    "TauCeti.Data.Finsupp.Order": {
+      "source": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\vendor\\lie-integration\\TauCeti\\Data\\Finsupp\\Order.lean",
+      "sha256": "27f8b9934683227bcfaa131ae3f315062930cb42820bb7457252f8665e0469ee",
+      "copy": "C:\\Users\\kayue\\Desktop\\ABPTV\\tmp\\s5pbw\\candidate\\TauCeti\\Data\\Finsupp\\Order.lean"
+    }
+  },
+  "verification": {
+    "normal_kernel": true,
+    "module_count": 17,
+    "declaration_count": 401,
+    "standard_axioms_only": true,
+    "no_sorryAx": true,
+    "record": "C:\\Users\\kayue\\Desktop\\ABPTV\\tmp\\s5pbw\\verified-pbw-receipt.json"
+  },
+  "compatibility_changes": [
+    "Use the pinned Mathlib.Data.Sum.Order import.",
+    "Use the pinned ExtendByZero.linearMap scalar specialization.",
+    "Use dif_pos, dif_neg and Module.End.mul_apply with the same mathematical identities.",
+    "Use the pinned monomial_mul and Finsupp.mapDomain_apply names."
+  ],
+  "global_toolchain_or_mathlib_change": false
+}

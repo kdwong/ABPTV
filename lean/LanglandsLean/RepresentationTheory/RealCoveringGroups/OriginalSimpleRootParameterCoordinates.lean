@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootInducingDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootGeometry
 import Mathlib.LinearAlgebra.Reflection
 import Mathlib.Tactic
@@ -167,5 +168,99 @@ theorem original_simple_root_normalized_parameter_coordinates
       simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
         hν₀, «hλ», hρ, smul_eq_mul, mul_one, zero_add, zero_sub] <;>
       push_cast <;> ring
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 5000000 in
+/-- The Borel tangent space separates into the coroot, the selected
+positive root, the kernel of that root on the Cartan, and the other
+positive root spaces.
+
+Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
+-/
+theorem exists_borel_rank_one_decomposition
+    {L U : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
+    [HasCentralRadical ℝ L] [AddCommGroup U] [Module ℝ U]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (H₀ : a) (α : a.root) (hpos : 0 < α.1 H₀)
+    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+    (hφ : φ ≠ 0) (hH : φ sl2H ∈ a) (hαH : α.1 ⟨φ sl2H, hH⟩ = 2)
+    (hE : φ sl2E ∈ weightSpace L (α.1 : a → ℝ))
+    (j : U →ₗ[ℝ] L) (hj : Function.Injective j)
+    (hB : j.range = a.toSubmodule ⊔
+      (⨆ β : {β : a.root // 0 < β.1 H₀}, (rootSpace a (β.1.1 : a → ℝ)).toSubmodule)) :
+    let C := ((LinearMap.ker (α.1 : a →ₗ[ℝ] ℝ)).map a.incl.toLinearMap).comap j
+    let S := (⨆ β : {β : a.root // 0 < β.1 H₀ ∧ β ≠ α},
+      (rootSpace a (β.1.1 : a → ℝ)).toSubmodule).comap j
+    ∃ YH YE : U, j YH = φ sl2H ∧ j YE = φ sl2E ∧
+      ∀ Y : U, ∃ (c d : ℝ) (Z W : U), Z ∈ C ∧ W ∈ S ∧
+        Y = c • YH + d • YE + Z + W := by
+  classical
+  intro C S
+  let N : Submodule ℝ L :=
+    ⨆ β : {β : a.root // 0 < β.1 H₀}, (rootSpace a (β.1.1 : a → ℝ)).toSubmodule
+  let S₀ : Submodule ℝ L :=
+    ⨆ β : {β : a.root // 0 < β.1 H₀ ∧ β ≠ α}, (rootSpace a (β.1.1 : a → ℝ)).toSubmodule
+  have haB : a.toSubmodule ≤ j.range := by rw [hB]; exact le_sup_left
+  have hNB : N ≤ j.range := by rw [hB]; exact le_sup_right
+  have hSN : S₀ ≤ N := iSup_le fun β ↦ le_iSup_of_le
+    (⟨β.1, β.property.1⟩ : {β : a.root // 0 < β.1 H₀}) le_rfl
+  have hEroot : φ sl2E ∈ rootSpace a (α.1 : a → ℝ) :=
+    weightSpace_le_genWeightSpace _ _ hE
+  have hEN : φ sl2E ∈ N :=
+    (le_iSup_of_le (⟨α, hpos⟩ : {β : a.root // 0 < β.1 H₀}) le_rfl :
+      (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ N) hEroot
+  obtain ⟨YH, hYH⟩ := haB hH
+  obtain ⟨YE, hYE⟩ := hNB hEN
+  let E₀ : Submodule ℝ L := Submodule.span ℝ ({φ sl2E} : Set L)
+  have hαspan : (rootSpace a (α.1 : a → ℝ)).toSubmodule ≤ E₀ := by
+    intro X hX
+    have hdim := (finrank_rootSpace_and_le_derivedSeries_of_hasCentralRadical a
+      (α.1 : a → ℝ) (a.isNonZero_coe_root α) α.1.genWeightSpace_ne_bot).1
+    let e : rootSpace a (α.1 : a → ℝ) := ⟨φ sl2E, hEroot⟩
+    have he : e ≠ 0 := by
+      intro hz
+      exact sl2Hom_upper_ne_zero_of_ne_zero φ hφ (congrArg Subtype.val hz)
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' e he).mp hdim ⟨X, hX⟩
+    exact Submodule.mem_span_singleton.mpr ⟨c, congrArg Subtype.val hc⟩
+  have hNparts : N ≤ E₀ ⊔ S₀ := by
+    refine iSup_le fun β ↦ ?_
+    by_cases hb : β.1 = α
+    · have hroot : (rootSpace a (β.1.1 : a → ℝ)).toSubmodule =
+          (rootSpace a (α.1 : a → ℝ)).toSubmodule := by rw [hb]
+      rw [hroot]
+      exact hαspan.trans le_sup_left
+    · have hroot : (rootSpace a (β.1.1 : a → ℝ)).toSubmodule ≤ S₀ :=
+        le_iSup_of_le
+          (⟨β.1, β.property, hb⟩ : {γ : a.root // 0 < γ.1 H₀ ∧ γ ≠ α}) le_rfl
+      exact hroot.trans le_sup_right
+  refine ⟨YH, YE, hYH, hYE, fun Y ↦ ?_⟩
+  have hY : j Y ∈ a.toSubmodule ⊔ N := hB ▸ LinearMap.mem_range_self j Y
+  obtain ⟨X, hX, P, hP, hYP⟩ := Submodule.mem_sup.mp hY
+  obtain ⟨D, hD, P₀, hP₀, hDP⟩ := Submodule.mem_sup.mp (hNparts hP)
+  obtain ⟨d, hd⟩ := Submodule.mem_span_singleton.mp hD
+  let Xₐ : a := ⟨X, hX⟩
+  let Hₐ : a := ⟨φ sl2H, hH⟩
+  let c : ℝ := α.1 Xₐ / 2
+  let X₀ : a := Xₐ - c • Hₐ
+  have hX₀ : α.1 X₀ = 0 := by
+    change (α.1 : a →ₗ[ℝ] ℝ) (Xₐ - (α.1 Xₐ / 2) • Hₐ) = 0
+    rw [map_sub, map_smul, show (α.1 : a →ₗ[ℝ] ℝ) Hₐ = 2 from hαH, smul_eq_mul]
+    change α.1 Xₐ - (α.1 Xₐ / 2) * 2 = 0
+    ring
+  obtain ⟨Z, hZ⟩ := haB X₀.property
+  obtain ⟨W, hW⟩ := hNB (hSN hP₀)
+  change j Z = (X₀ : L) at hZ
+  change j W = P₀ at hW
+  refine ⟨c, d, Z, W, ?_, ?_, ?_⟩
+  · exact ⟨X₀, hX₀, hZ.symm⟩
+  · change j W ∈ S₀
+    rw [hW]
+    exact hP₀
+  · apply hj
+    rw [map_add, map_add, map_add, map_smul, map_smul, hYH, hYE, hZ, hW,
+      ← hYP, ← hDP, ← hd]
+    change X + (d • φ sl2E + P₀) =
+      c • φ sl2H + d • φ sl2E + (X - c • φ sl2H) + P₀
+    abel
 
 end Langlands.RealCoveringGroups

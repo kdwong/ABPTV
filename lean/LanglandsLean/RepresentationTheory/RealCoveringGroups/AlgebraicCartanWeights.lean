@@ -63,23 +63,30 @@ theorem exists_element_centralizer_eq_of_weight_decomposition
     change ⁅(H : L), X⁆ = (0 : ℝ) • X at hh
     simpa only [zero_smul] using hh
 
-variable {L Λ : Type*} [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
+section
+
+variable {K L Λ : Type*} [Field K] [LieRing L] [LieAlgebra K L] (a : LieSubalgebra K L)
   [LieRing.IsNilpotent a]
 
 /-- If ordinary adjoint weight spaces span, the ordinary and generalized root spaces coincide. -/
-theorem rootSpace_eq_weightSpace_of_iSup_eq_top (χ : Λ → a → ℝ)
-    (hspan : ⨆ i, (weightSpace L (χ i)).toSubmodule = ⊤) (ψ : a → ℝ) :
+theorem rootSpace_eq_weightSpace_of_iSup_eq_top (χ : Λ → a → K)
+    (hspan : ⨆ i, (weightSpace L (χ i)).toSubmodule = ⊤) (ψ : a → K) :
     rootSpace a ψ = weightSpace L ψ := by
-  have htop : ⨆ η : a → ℝ, (weightSpace L η).toSubmodule = ⊤ := by
+  have htop : ⨆ η : a → K, (weightSpace L η).toSubmodule = ⊤ := by
     apply top_unique
     rw [← hspan]
-    exact iSup_le fun i ↦ le_iSup (fun η : a → ℝ ↦ (weightSpace L η).toSubmodule) (χ i)
-  have hind : iSupIndep (fun η : a → ℝ ↦ (rootSpace a η).toSubmodule) :=
-    LieSubmodule.iSupIndep_toSubmodule.mpr (iSupIndep_genWeightSpace ℝ a L)
+    exact iSup_le fun i ↦ le_iSup (fun η : a → K ↦ (weightSpace L η).toSubmodule) (χ i)
+  have hind : iSupIndep (fun η : a → K ↦ (rootSpace a η).toSubmodule) :=
+    LieSubmodule.iSupIndep_toSubmodule.mpr (iSupIndep_genWeightSpace K a L)
   have heq := (hind.le_iff_eq_of_iSup_eq_top htop).mp
     (fun η ↦ show (weightSpace L η).toSubmodule ≤ (rootSpace a η).toSubmodule from
       weightSpace_le_genWeightSpace L η)
   exact (LieSubmodule.toSubmodule_injective (congrFun heq ψ)).symm
+
+end
+
+variable {L Λ : Type*} [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
+  [LieRing.IsNilpotent a]
 
 /-- A spanning family of subspaces on which the adjoint action has distinct scalar
 weights gives the corresponding Lie root spaces. -/

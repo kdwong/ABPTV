@@ -9,6 +9,8 @@ topics:
 uses:
 - unitary_shimura.smooth_locally_finite
 - unitary_shimura.compact_induction_multiplicity_one
+- unitary_shimura.smooth_locally_finite_intertwiner_lifting
+- unitary_shimura.smooth_locally_finite_subrepresentations
 lean:
   repository: langlands
   modules:
@@ -31,6 +33,7 @@ lean:
   - Langlands.RealCoveringGroups.exists_equiv_smoothFiniteCoinduced_restriction
   - Langlands.RealCoveringGroups.finrank_intertwiningMap_smoothFiniteCoinduced_compact
   - Langlands.RealCoveringGroups.finrank_intertwiningMap_smoothFiniteCoinduced
+  - Langlands.RealCoveringGroups.nonempty_equiv_restriction_of_smoothFiniteCoinduced_subquotient
   - Langlands.RealCoveringGroups.finrank_invariants_eq_finrank_intertwiningMap_trivial
   - Langlands.RealCoveringGroups.finrank_invariants_smoothFiniteCoinduced_eq_one
   - Langlands.RealCoveringGroups.exists_orbitFunction_smoothFiniteCoinduced_compact
@@ -220,3 +223,20 @@ orbit maps of the basis vectors multiplied by the corresponding linear
 coordinate functions. The hypotheses on the factor maps are the
 geometric part of the Iwasawa decomposition. They must be established
 for the original real groups and their covers to apply the theorem there.
+
+**Proposition.** Retain the smooth compact realization hypotheses and
+assume that $K$ is compact Hausdorff. Let $\mu$ be a finite-dimensional
+smooth complex representation of $K$. Suppose that $\mu|_M$ and
+$\sigma|_M$ are irreducible. If a compact subquotient of the smooth
+$K$-finite induction admits a nonzero intertwiner from $\mu$, then
+$\mu|_M\simeq\sigma|_M$.
+
+**Proof.** The numerator of the subquotient has a smooth locally finite
+$K$-action, since it injects equivariantly into the induction. By
+[[node:unitary_shimura.smooth_locally_finite_intertwiner_lifting|compact exactness]],
+lift the nonzero intertwiner to the numerator and compose with the
+inclusion. Its image in the compact realization is still nonzero.
+Evaluation at the identity is a nonzero intertwiner of the two
+restrictions, by the
+[[node:unitary_shimura.compact_induction_multiplicity_one|coinduced occurrence lemma]].
+Schur's lemma gives the claimed isomorphism. $\square$

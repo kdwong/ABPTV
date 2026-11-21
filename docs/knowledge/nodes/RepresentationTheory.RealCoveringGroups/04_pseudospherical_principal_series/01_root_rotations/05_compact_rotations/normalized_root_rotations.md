@@ -26,10 +26,15 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRotationIdentityComponent
   declarations:
+  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.exists_identityComponent
   - Langlands.RealCoveringGroups.rootCompactGenerator
   - Langlands.RealCoveringGroups.rootCompactGenerator_eq_mfderiv
   - Langlands.RealCoveringGroups.rootCompactGenerator_reverse
+  - Langlands.RealCoveringGroups.rootCompactGenerator_comp_monoidHom
+  - Langlands.RealCoveringGroups.rootCompactGenerator_eq_or_neg_of_eq_or_reverse
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.map_neg
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.reverse_one_parameter
@@ -84,3 +89,24 @@ exponential at $\pi Z$, stated on supplied normalized curves. It does not
 construct such curves, prove their uniqueness, or assert their comparison
 with the integrated rank-one homomorphisms. Those are retained as separate
 structure-theorem goals.
+
+**Proposition.** Every prescribed normalized compact root rotation
+restricts to the compact identity component, with the same normalization
+relative to the original ambient group.
+
+**Proof.** The rotation is continuous and its image contains the
+identity. Since the parameter space is connected, the image lies
+in the identity component. This component is open in the compact
+Lie group. The restricted atlas makes the same curve smooth as a
+map into the component. Its one-parameter law and projected
+ambient derivative remain the original ones. $\square$
+
+**Lemma.** Let $c$ be a smooth homomorphism between Lie groups and
+let $\gamma$ be a smooth curve through the identity at $0$.
+The tangent at $0$ to $c\circ\gamma$ is the image under $dc$ of
+the tangent at $0$ to $\gamma$. If two based curves agree up to
+reversal of parameter, their tangent generators agree up to sign.
+
+**Proof.** The first assertion is the chain rule at $0$. The
+differential of $t\mapsto -t$ is multiplication by $-1$, which
+gives the second assertion. $\square$

@@ -13,6 +13,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterWeylSeparation
   declarations:
   - Langlands.RealCoveringGroups.imaginaryParameterElement
   - Langlands.RealCoveringGroups.imaginaryParameterCentralizer
@@ -24,6 +25,8 @@ lean:
   - Langlands.RealCoveringGroups.coroot_mem_span_vanishing_simple_iff
   - Langlands.RealCoveringGroups.im_transpose_coroot_eq_zero_iff
   - Langlands.RealCoveringGroups.norm_exp_parameter_eq_one_iff
+  - Langlands.RealCoveringGroups.imaginaryParameterElement_fixed_of_im_preserved
+  - Langlands.RealCoveringGroups.parameter_coroot_not_real_of_rootSpace_not_le_imaginaryParameterCentralizer
 verification:
   statement: accepted
   proof: accepted
@@ -108,3 +111,23 @@ which equals one exactly when \(\operatorname{Re}\lambda(X)=0\). \(\square\)
 These assertions concern the Lie centralizer and the exponential of the
 central parameter. Identification of the centralizer with the Lie algebra
 of the standard Levi subgroup and the induction comparison are separate.
+
+**Proposition.** Let \(e\) be a real Lie algebra automorphism of
+\(\mathfrak g\) preserving \(\mathfrak a\). If
+\(\operatorname{Im}\nu\circ e|_{\mathfrak a}=\operatorname{Im}\nu\),
+then \(e(H_\nu)=H_\nu\).
+
+**Proof.** For every \(X\in\mathfrak a\), invariance of the Killing form
+under \(e\) gives
+\[
+B(eH_\nu,eX)=B(H_\nu,X)=\operatorname{Im}\nu(X)
+=\operatorname{Im}\nu(eX)=B(H_\nu,eX).
+\]
+The restriction of \(B\) to \(\mathfrak a\) is nondegenerate and
+\(e\mathfrak a=\mathfrak a\). Thus \(eH_\nu=H_\nu\). \(\square\)
+
+**Corollary.** For every root \(\alpha\) whose root space is outside the
+Lie centralizer of \(H_\nu\), the value \(\nu(\alpha^\vee)\) is nonreal.
+
+**Proof.** If \(\nu(\alpha^\vee)\) were real, the root-space criterion
+would place the root space in the Lie centralizer. \(\square\)

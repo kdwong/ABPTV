@@ -10,6 +10,8 @@ uses:
   - unitary_shimura.integrated_root_rotation_periods
   - unitary_shimura.pseudospherical_types
   - unitary_shimura.connected_rank_one_rotation_period
+  - unitary_shimura.algebraic_cartan_lie_comparison
+  - unitary_shimura.ambient_cartan_root_normalization
   - tori.split_torus_scheme
 lean:
   repository: langlands
@@ -53,15 +55,25 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFlagComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2BruhatCell
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRank
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerWeylReflectionComparison
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteWeyl
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringNormalizerQuarterGeneration
   declarations:
+    - Langlands.RealCoveringGroups.exists_compactNormalizerQuotient_equiv_rootWeylGroup
+    - Langlands.RealCoveringGroups.exists_coveringNormalizer_quarter_generators
+    - Langlands.RealCoveringGroups.exists_weylGroup_equiv_of_reflection_generators
+    - Langlands.RealCoveringGroups.closure_eq_top_of_generating_quotient
     - Langlands.RealCoveringGroups.characterRealUnit_cocharacterRealMap_of_eq_zpow
     - Langlands.RealCoveringGroups.characterRealUnit_mul
     - Langlands.RealCoveringGroups.characterRealUnit_trivial
     - Langlands.RealCoveringGroups.exists_addSubgroup_characterTangentFunctional_trivial
     - Langlands.RealCoveringGroups.exists_addSubgroup_normalizedRootGenerator_sign_of_fixed_torus_point
     - Langlands.RealCoveringGroups.exists_addSubgroup_normalizedRootGenerator_sign_of_torus_point
+    - Langlands.RealCoveringGroups.proj_prescribedRootElements_mem_center_and_ne_one_of_pairing
     - Langlands.RealCoveringGroups.realPointsDimension_le_of_splitCartan_basis
     - Langlands.RealCoveringGroups.exists_endpoint_sq_eq_kernel_of_generates_of_card_le
+    - Langlands.RealCoveringGroups.prescribedRootElements_sq_criterion_of_algebraic_cartan
+    - Langlands.RealCoveringGroups.rankOneRotation_monodromy_of_algebraic_cartan
     - Langlands.RealCoveringGroups.isMetaplecticRankOneMap_criterion_of_algebraic_cartan
     - Langlands.RealCoveringGroups.exists_realPoint_posDef_sqrt_mem_connectedComponent
     - Langlands.RealCoveringGroups.cartanFixedSubgroup_connectedComponent_of_algebraic_matrix
@@ -69,6 +81,12 @@ lean:
     - Langlands.RealCoveringGroups.commutatorElement_prescribedRootElements
     - Langlands.RealCoveringGroups.normalizedRootGenerator_lieAdjoint_eq_smul_of_upper_root
     - Langlands.RealCoveringGroups.normalizedRootRotation_conj_of_upper_root_sign
+    - Langlands.RealCoveringGroups.commute_prescribedRootElements_iff_lieAdjoint
+    - Langlands.RealCoveringGroups.mem_coveringCartan_center_iff_lieAdjoint
+    - Langlands.RealCoveringGroups.commute_rootRotation_of_mem_coveringCartan_center
+    - Langlands.RealCoveringGroups.quarterRotation_conj_eq_endpoint_mul_of_neg_lieAdjoint
+    - Langlands.RealCoveringGroups.quarterRotation_conj_eq_ite_of_lieAdjoint
+    - Langlands.RealCoveringGroups.lieAdjoint_prescribedRootElement_eq_ite_pairingIn
     - Langlands.RealCoveringGroups.nonempty_equiv_comp_conj
     - Langlands.RealCoveringGroups.nonempty_equiv_comp_of_mem_closure
     - Langlands.RealCoveringGroups.nonempty_equiv_comp_of_quotient_generators
@@ -586,3 +604,97 @@ from the character lattice to the units of the dual numbers. Its
 values on the basis determine it. Thus the two points, and hence the two
 tangent vectors, agree. The linear map to $\mathbb R^r$ given by the
 monomial differentials is injective. $\square$
+
+**Proposition.** Consider a normalized root family for a connected cover
+of a split real group, with a closed embedding of the split torus. Assume
+the algebraic roots are identified with the roots of the split Lie Cartan
+by differentiation. Let $\beta$ be a root whose Lie coroot pairs evenly
+with every root. If the corresponding algebraic cocharacter pairs oddly
+with some character of the torus, the projection of the prescribed
+endpoint for $\beta$ is a nonidentity central element.
+
+**Proof.** The projected endpoint equals the value of the algebraic
+coroot at $-1$. The differential comparison identifies the pairing of
+that coroot with each algebraic adjoint root with the corresponding
+Lie root–coroot pairing. Apply the criterion for
+[[node:unitary_shimura.algebraic_cartan_lie_comparison|centrality of a torus point]]
+and use the odd pairing to distinguish the projected endpoint from the
+identity. $\square$
+
+**Proposition.** Let $\widetilde M$ be the covering Cartan of a
+normalized split root family. Assume that the split Cartan is abelian
+and that the differential of the Cartan involution negates its Lie
+algebra. An element $x\in\widetilde M$ commutes with the prescribed
+endpoint $\widetilde m_\alpha$ if and only if
+$\widetilde m_\alpha^2=1$ or $\operatorname{Ad}(p(x))$ fixes the
+normalized compact generator $Z_\alpha$. If the endpoints generate
+$\widetilde M$, the center consists precisely of the elements whose
+projected adjoint actions fix $Z_\alpha$ for every root with
+$\widetilde m_\alpha^2\ne1$.
+
+**Proof.** The adjoint action of $p(x)$ sends $Z_\alpha$ to
+$Z_\alpha$ or to $-Z_\alpha$. In the first case $x$ fixes the
+rotation and hence the endpoint under conjugation. In the second
+case it inverts the rotation and hence fixes the endpoint exactly
+when the endpoint equals its inverse. Commutation with a generating
+set is equivalent to centrality. $\square$
+
+**Corollary.** Put $n_\alpha=\gamma_\alpha(\pi/2)$. A central element
+of $\widetilde M$ commutes with the whole rotation $\gamma_\alpha$
+when $\widetilde m_\alpha^2\ne 1$. If the projected adjoint action of
+$x\in\widetilde M$ negates $Z_\alpha$, then
+$n_\alpha x n_\alpha^{-1}=\widetilde m_\alpha x$.
+
+**Proof.** In the first case the preceding proposition forces the
+positive sign in conjugation of the rotation. In the second case
+$x n_\alpha^{-1}x^{-1}=n_\alpha$. Multiplication by $n_\alpha$ on
+the left gives the formula, since $n_\alpha^2=\widetilde m_\alpha$.
+$\square$
+
+**Corollary.** The adjoint action of the projected endpoint of $\beta$
+on $Z_\alpha$ is multiplication by
+$(-1)^{\langle\alpha,\beta^\vee\rangle}$.
+
+**Proof.** The projected endpoint is the algebraic coroot evaluated at
+$-1$. Its eigenvalue on the upper root vector is the evaluation of
+the algebraic root character. The differential comparison identifies
+the algebraic character–cocharacter pairing with the Lie root–coroot
+pairing. The compact generator has the same eigenvalue as the upper
+root vector. $\square$
+
+**Lemma.** Let a group act faithfully on the weight space of a root system.
+Suppose the group is generated by elements indexed by the roots, with each
+element acting by the corresponding root reflection. Then there is an
+isomorphism from this group to the Weyl group carrying each given element
+to its root reflection.
+
+**Proof.** The two faithful actions have the same image in the general
+linear group, namely the subgroup generated by the root reflections.
+Compose the identification with the common image for the first group
+with the inverse identification for the Weyl group. $\square$
+
+**Proposition.** Let $A$ be the real points of a split maximal torus of a
+geometrically connected affine algebraic group, and put $M=K\cap A$.
+Suppose that the differentials of the algebraic roots give the roots of the
+split Lie Cartan $\mathfrak a$, and that the specified representatives in
+$K$ realize the derived coroot reflections. There is an isomorphism
+$N_K(A)/M\simeq W(\mathfrak a)$ taking every specified representative to
+its corresponding reflection.
+
+**Proof.** Conjugation gives an action on the real dual of the Lie algebra
+of $A$. An element in the kernel fixes the differentials of all algebraic
+roots. Injectivity of differentiation for characters of a split torus
+implies that it fixes each root character. The stabilizer of a positive
+system in the complex torus normalizer is the torus. Thus the kernel on
+$N_K(A)$ is $M$. The derived coroot reflections generate the quotient, and
+their differential actions are the reflections of $\mathfrak a$. The
+preceding lemma gives the asserted isomorphism. $\square$
+
+**Lemma.** A family of elements generates a group if its images generate
+a quotient and the subgroup generated by the family contains the kernel
+of the quotient map.
+
+**Proof.** Given an element of the group, choose an element of the
+generated subgroup with the same image in the quotient. The quotient of
+the two elements belongs to the kernel and hence to the generated
+subgroup. $\square$

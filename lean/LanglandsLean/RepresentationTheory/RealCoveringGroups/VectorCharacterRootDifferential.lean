@@ -168,4 +168,40 @@ theorem linearCharacter_eq_zero_of_ambient_rootSpace
 
 end Algebraic
 
+set_option backward.isDefEq.respectTransparency false in
+/-- A linear character of a Borel Lie algebra vanishes on the full
+positive-root sum of its ambient Lie algebra.
+
+Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
+-/
+theorem linearCharacter_eq_zero_of_ambient_positive_root_sum
+    {L U A : Type*}
+    [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [LieRing U] [LieAlgebra ℝ U]
+    [AddCommGroup A] [Module ℝ A]
+    (j : U →ₗ⁅ℝ⁆ L) (hj : Function.Injective j)
+    (D : U →ₗ[ℝ] A) (hD : ∀ X Y : U, D ⁅X, Y⁆ = 0)
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] (H₀ : a)
+    (hB : j.toLinearMap.range = a.toSubmodule ⊔
+      (⨆ β : {β : a.root // 0 < β.1 H₀}, (rootSpace a (β.1.1 : a → ℝ)).toSubmodule)) :
+    ∀ Y : U, j Y ∈ (⨆ β : {β : a.root // 0 < β.1 H₀},
+      (rootSpace a (β.1.1 : a → ℝ)).toSubmodule : Submodule ℝ L) → D Y = 0 := by
+  let N : Submodule ℝ L :=
+    ⨆ β : {β : a.root // 0 < β.1 H₀}, (rootSpace a (β.1.1 : a → ℝ)).toSubmodule
+  have haB : a.toSubmodule ≤ j.toLinearMap.range := by rw [hB]; exact le_sup_left
+  have hNB : N ≤ j.toLinearMap.range := by rw [hB]; exact le_sup_right
+  obtain ⟨Y₀, hY₀⟩ := haB H₀.property
+  have hY₀' : j Y₀ = (H₀ : L) := hY₀
+  have hvanish : N ≤ D.ker.map j.toLinearMap := by
+    refine iSup_le fun β X hX ↦ ?_
+    have hXN : X ∈ N := (le_iSup_of_le β le_rfl :
+      (rootSpace a (β.1.1 : a → ℝ)).toSubmodule ≤ N) hX
+    obtain ⟨W, hW⟩ := hNB hXN
+    change j W = X at hW
+    have hroot : j W ∈ rootSpace a (β.1.1 : a → ℝ) := hW.symm ▸ hX
+    exact ⟨W, linearCharacter_eq_zero_of_ambient_rootSpace D hD j hj a H₀ Y₀ hY₀'
+      (β.1.1 : a → ℝ) (ne_of_gt β.property) W hroot, hW⟩
+  intro Y hY
+  obtain ⟨W, hW, hWY⟩ := hvanish hY
+  exact hj hWY ▸ hW
+
 end Langlands.RealCoveringGroups

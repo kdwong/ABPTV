@@ -33,11 +33,13 @@ evaluations agree at the original group identity.
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
 theorem differentiatedInduction_intertwining_of_identity_evaluation
-    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {E H G V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H)
     [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
-    (B K : Subgroup G) (σ τ : Representation ℂ B ℂ)
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V]
+    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
+    (B K : Subgroup G) (σ τ : Representation ℂ B V)
     (hBK : ∀ g : G, ∃ b : B, ∃ u : K, (b : G) * (u : G) = g) :
     let P := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype σ
     let Q := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype τ

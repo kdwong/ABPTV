@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "scope": "Proposition 12.11 on the original connected nonlinear double cover; full-project compilation explicitly deferred.",
+  "mathematical_review": {
+    "groups": "Split simply connected almost simple real algebraic groups, of classical or simply laced Cartan type, with the original connected double cover and Cartan involution.",
+    "fixed_inducing_type": "Every irreducible genuine pseudospherical representation is quantified before the Table 6 row choices; equivalent inducing representatives are transported by proved representation equivalences.",
+    "constituent_space": "The existing compact multiplicity representation acts on Hom_M(V_mu,F_delta), with action kappa(g) composed with f composed with mu(g^-1).",
+    "petiteness": "The target uses IsPetiteWeylRepresentation, not a replacement by a list of classical representations. The comparison with the classical families is a proved theorem.",
+    "type_B": "The original compact orthogonal factors, spin covers and prescribed rotations construct OriginalTypeBTableSix. All three constructors passed the canonical focused check and standard-axiom report.",
+    "occurrence": "All signed-subset degrees and all inflated two-row Specht representations occur for each fixed inducing type, including the odd-rank middle exterior degree.",
+    "exhaustion": "Every eligible compact multiplicity is identified with a Table 6 row; the row-constituent theorem excludes other irreducible constituents.",
+    "normalization": "The normalized-family comparison respects quarter-turn representatives. Reversing a rotation gives the same root reflection.",
+    "extension": "The established uniqueness theorem identifies the compact extension; the conclusion does not quantify over an unprovided comparison representation.",
+    "conclusion": "Both final statements passed the normal canonical focused check and use only propext, Classical.choice and Quot.sound. All 100 tracked statements are verified."
+  },
+  "source_review": "permanent-source-review.json",
+  "statement_inventory": "refined-statement-inventory.json",
+  "design_review": "permanent-touched-design-review.json",
+  "axiom_report_table_six": "original-table-six-axioms.log",
+  "full_project_build": "Cancelled by explicit user instruction; no success claim.",
+  "commit_or_remote_publication": "Not requested and not performed."
+}

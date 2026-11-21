@@ -24,6 +24,7 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.existsUnique_pseudospherical_compact_extension_of_cartan_involution
   - Langlands.RealCoveringGroups.existsUnique_pseudospherical_compact_extension_of_irreducible_cartan
+  - Langlands.RealCoveringGroups.isIrreducible_of_restriction
 verification:
   alignment: pending
 ---

@@ -10,6 +10,9 @@ The following declarations have been incorporated into the principal sources:
   `exists_fixed_eigenvector_of_normalizedShortGenerators`, and
   `normalizedRootGenerator_centralizes_orthogonal_plane_complement`
   in `CompactShortRootPlane`.
+- `exists_fixed_eigenvector_centralizing_commonRootKernel_of_cayley`
+  in `CompactShortRootPlane` combines the eigenvector and centralizer
+  assertions for the same simultaneous Cayley transform.
 - `exists_cayley_realCartan_fixes_commonRootKernel` and
   `centralizes_commonRootKernel_of_cayley` in `SimultaneousCayleyCartan`.
 
@@ -24,11 +27,11 @@ Lean accepted the three affected modules and the dependent module
 `ImaginaryCorootConjugacy`, using the separate library at
 `C:/Users/kayue/Desktop/ABPTV/tmp/highest-weight-lean-lib`.
 The combined axiom report in `tmp/HighestWeightShortPlaneAxioms.lean` reports
-only `propext`, `Classical.choice`, and `Quot.sound` for all seven declarations.
-The report is preserved in `tmp/highest-weight-short-plane-axioms-20261105.log`.
+only `propext`, `Classical.choice`, and `Quot.sound` for all eight declarations.
+The report is preserved in `tmp/highest-weight-short-plane-final-axioms-20261105.log`.
 These paths are relative to `C:/Users/kayue/Desktop/ABPTV`.
 
-The knowledge-reference check reports 1540 matching references, 78 references
+The knowledge-reference check reports 1541 matching references, 78 references
 present only in Markdown, five present only in Lean, and no cross-mismatch.
 The knowledge check still reports the two previously recorded unresolved
 Harish–Chandra references and 27 warnings. Neither error concerns the changed
@@ -37,7 +40,7 @@ mathematical entry. Their declaration names are
 `isHarishChandraModule_jointActionModuleLieHom_of_simpleSubquotient`.
 
 The local rendering of `unitary_shimura.highest_weight_spectral_comparison`
-contains 755 rendered mathematical expressions and no rendering errors.
+contains 790 rendered mathematical expressions and no rendering errors.
 The expanded proofs of the new eigenvector and common-kernel assertions were
 also inspected visually. The rendering report is
 `tmp/highest-weight-render-20261105.json`.
@@ -56,3 +59,16 @@ original reductive covering group, and the application to its actual compact
 highest weights remain outstanding. The maximal-length comparison currently
 established for semisimple Lie algebras must also be applied component by
 component in the original reductive setting.
+
+For the next coroot identification, write \(H_j=j^\vee\). The required
+rank-two identities are
+\[
+H_\alpha=H_u+H_v,\qquad H_\gamma=H_u-H_v.
+\]
+For the signs \(r,s\) supplied by the normalized brackets, choose
+\(\delta\in\{\alpha,-\alpha,\gamma,-\gamma\}\) satisfying
+\(H_\delta=rH_u-sH_v\). The correspondence
+`exists_cayleyCartan_rootEquiv_preserves_length` then carries this coroot
+to \(i\otimes(rZ_u-sZ_v)\). Before applying the compactness criterion,
+imaginarity of the resulting short root and the involution signs on the
+two long end root spaces must be proved for this construction.

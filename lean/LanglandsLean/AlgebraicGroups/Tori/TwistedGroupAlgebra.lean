@@ -1,5 +1,6 @@
 import LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
 import LanglandsLean.AlgebraicGroups.Forms.GaloisDescent
+import LanglandsLean.AlgebraicGroups.Forms.HopfDescent
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.Algebra.Group.End
 
@@ -33,10 +34,9 @@ proved (no `sorry`):
 * `twistedGroupAlgebra_one` : for the trivial action the
   construction recovers `k[M]` inside `E[M]`.
 
-The `k`-Hopf structure on `twistedGroupAlgebra σ` (comultiplication by
-descent of `Δ_E`) is the next construction target; it requires
-`span_twistedGroupAlgebra_eq_top` and is deliberately not stated as a
-placeholder.
+The comultiplication, counit, and antipode commute with the semilinear
+action. Descent equips the fixed algebra with a Hopf algebra structure
+over `k` and identifies its scalar extension with `E[M]`.
 
 ## Knowledge base
 
@@ -45,6 +45,7 @@ placeholder.
 -/
 
 open AddMonoidAlgebra
+open scoped TensorProduct
 
 namespace Langlands.Tori
 
@@ -193,6 +194,88 @@ lemma semilinearAut_smul (γ : E ≃ₐ[k] E) (c : E) (f : AddMonoidAlgebra E M)
   | single m a =>
     rw [AddMonoidAlgebra.smul_single', semilinearAut_single, semilinearAut_single,
       AddMonoidAlgebra.smul_single', map_mul]
+
+private theorem semilinearHom_counit (γ : E ≃ₐ[k] E) (f : AddMonoidAlgebra E M) :
+    Coalgebra.counit (R := E) (semilinearHom k E M σ γ f) =
+      γ (Coalgebra.counit (R := E) f) := by
+  induction f using AddMonoidAlgebra.induction_linear with
+  | zero => simp
+  | add f g hf hg => simp only [map_add, hf, hg]
+  | single m c =>
+    change Coalgebra.counit (R := E) (semilinearAut k E M σ γ (single m c)) = _
+    simp [AddMonoidAlgebra.counit_single]
+
+private theorem semilinearHom_antipode (γ : E ≃ₐ[k] E) (f : AddMonoidAlgebra E M) :
+    semilinearHom k E M σ γ (HopfAlgebra.antipode E f) =
+      HopfAlgebra.antipode E (semilinearHom k E M σ γ f) := by
+  induction f using AddMonoidAlgebra.induction_linear with
+  | zero => simp
+  | add f g hf hg => simp only [map_add, hf, hg]
+  | single m c =>
+    change semilinearAut k E M σ γ (HopfAlgebra.antipode E (single m c)) =
+      HopfAlgebra.antipode E (semilinearAut k E M σ γ (single m c))
+    simp [AddMonoidAlgebra.antipode_single]
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem semilinearHom_comul (γ : E ≃ₐ[k] E) (f : AddMonoidAlgebra E M) :
+    Langlands.Forms.semilinearTensorSquare (semilinearHom k E M σ)
+      (semilinearAut_smul k E M σ) γ (Coalgebra.comul (R := E) f) =
+      Coalgebra.comul (R := E) (semilinearHom k E M σ γ f) := by
+  induction f using AddMonoidAlgebra.induction_linear with
+  | zero => simp only [map_zero]
+  | add f g hf hg => simp only [map_add, hf, hg]
+  | single m c =>
+    have h (n : M) (a : E) :
+        Coalgebra.comul (R := E) (single n a) = single n 1 ⊗ₜ[E] single n a := by
+      simp [AddMonoidAlgebra.comul_single]
+    rw [h, Langlands.Forms.semilinearTensorSquare_tmul]
+    change semilinearAut k E M σ γ (single m 1) ⊗ₜ[E]
+      semilinearAut k E M σ γ (single m c) =
+      Coalgebra.comul (R := E) (semilinearAut k E M σ γ (single m c))
+    simp [h]
+
+section HopfDescent
+
+variable [FiniteDimensional k E] [IsGalois k E]
+
+/-- The Hopf algebra on the fixed points of the semilinear lattice action. -/
+noncomputable instance twistedGroupAlgebraHopf :
+    HopfAlgebra k (twistedGroupAlgebra k E M σ) :=
+  Langlands.Forms.fixedHopfAlgebra (semilinearHom k E M σ)
+    (semilinearAut_smul k E M σ) (semilinearHom_comul k E M σ)
+    (semilinearHom_counit k E M σ) (semilinearHom_antipode k E M σ)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Extension of scalars recovers the group algebra of the lattice. -/
+noncomputable def twistedGroupAlgebraBaseChange :
+    letI := twistedGroupAlgebraHopf k E M σ
+    (E ⊗[k] twistedGroupAlgebra k E M σ) ≃ₐc[E] AddMonoidAlgebra E M :=
+  Langlands.Forms.fixedHopfAlgebraBaseChange (semilinearHom k E M σ)
+    (semilinearAut_smul k E M σ) (semilinearHom_comul k E M σ)
+    (semilinearHom_counit k E M σ) (semilinearHom_antipode k E M σ)
+
+noncomputable local instance : HopfAlgebra k (twistedGroupAlgebra k E M σ) :=
+  twistedGroupAlgebraHopf k E M σ
+
+@[simp]
+theorem twistedGroupAlgebraBaseChange_tmul (c : E) (a : twistedGroupAlgebra k E M σ) :
+    twistedGroupAlgebraBaseChange k E M σ (c ⊗ₜ[k] a) = c • (a : AddMonoidAlgebra E M) :=
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+theorem twistedGroupAlgebraBaseChange_galAlgAut (γ : E ≃ₐ[k] E)
+    (x : E ⊗[k] twistedGroupAlgebra k E M σ) :
+    twistedGroupAlgebraBaseChange k E M σ
+      (galAlgAut k E (twistedGroupAlgebra k E M σ) γ x) =
+      semilinearAut k E M σ γ (twistedGroupAlgebraBaseChange k E M σ x) := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp
+  | add x y hx hy => simp only [map_add, hx, hy]
+  | tmul c a =>
+    simp only [galAlgAut_tmul, twistedGroupAlgebraBaseChange_tmul, semilinearAut_smul]
+    exact congrArg (fun z : AddMonoidAlgebra E M ↦ γ c • z) (a.property γ).symm
+
+end HopfDescent
 
 /-- **Galois descent for the twisted group algebra** (the form
 property, surjectivity half): the fixed points of the semilinear

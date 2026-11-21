@@ -13,6 +13,10 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLowering
   declarations:
     - Langlands.RealCoveringGroups.lieSpan_eq_top_of_complementary_eigenvector
+    - Langlands.RealCoveringGroups.annihilatingLinearMap_eq_of_complementary_eigenvector
+    - Langlands.RealCoveringGroups.eigenspace_eq_span_singleton_of_negative_generation
+    - Langlands.RealCoveringGroups.eigenspace_inf_lieSpan_eq_span_singleton_of_negative_generation
+    - Langlands.RealCoveringGroups.exists_lieModuleEquiv_of_same_highestWeight
     - Langlands.RealCoveringGroups.highestWeight_sub_weight_mem_closure_of_negative_generation
     - Langlands.RealCoveringGroups.highestWeight_sub_weight_mem_closure_of_annihilated_positive
 verification:
@@ -53,6 +57,14 @@ multiplication preserve the assertion. Thus \(W\) is invariant under
 Since \(v\in W\) is nonzero and \(V\) is irreducible, \(W=V\).
 \(\square\)
 
+**Corollary.** Retain the hypotheses of the proposition. If two complex linear
+functionals on $V$ both vanish on $Xw$ for every $X\in\mathfrak n$ and
+$w\in V$ and agree at $v$, then they coincide.
+
+**Proof.** The kernel of their difference is an $\mathfrak n$-invariant
+subspace containing $v$. By the proposition the Lie span of $v$ under
+$\mathfrak n$ is $V$, so the difference is zero. $\square$
+
 For a triangular decomposition
 \(\mathfrak l=\mathfrak n_-\oplus\mathfrak h\oplus\mathfrak n_+\),
 a highest-weight vector means a nonzero \(\mathfrak h\)-weight
@@ -62,6 +74,10 @@ vector annihilated by \(\mathfrak n_+\). The proposition applies with
 subalgebra preserves the vector's line by the weight and annihilation
 conditions. The negative-root generation is therefore a consequence of
 the usual highest-weight conditions.
+
+**Corollary.** Retain the hypotheses of the proposition. Let $H\in\mathfrak l$ and $z\in\mathbb C$ satisfy $Hv=zv$. Suppose $\mathfrak n$ is contained in the sum of the eigenspaces of $\operatorname{ad}(H)$ whose eigenvalues have strictly negative real part. Then the $z$-eigenspace of $H$ on $V$ is $\mathbb C v$.
+
+**Proof.** Let $S$ be the sum of $\mathbb C v$ and all eigenspaces of $H$ on $V$ whose eigenvalues have real part strictly smaller than $\operatorname{Re}z$. If $[H,X]=\alpha X$ and $Hw=tw$, then $H(Xw)=(\alpha+t)Xw$. Hence $S$ is $\mathfrak n$-invariant. The proposition gives $S=V$. The eigenspaces of $H$ are independent, so any vector of eigenvalue $z$ in this sum lies in $\mathbb C v$. $\square$
 
 Let \(\mathfrak h\subseteq\mathfrak l\) be a nilpotent Lie subalgebra.
 For a linear functional \(\xi\in\mathfrak h^*\), write
@@ -116,3 +132,7 @@ satisfies \(\lambda-\xi\in C\).
 \(X\in\mathfrak n_+\), then
 \(Yv=Hv+Xv=\lambda(H)v\). Thus \(\mathfrak b\) preserves the line
 of \(v\), and the proposition applies. \(\square\)
+
+**Proposition.** In a triangular decomposition with a grading element $H$ whose adjoint eigenvalues on the negative root spaces have strictly negative real parts, let $V$ and $W$ be irreducible modules. If $v\in V$ and $w\in W$ are highest-weight vectors of the same weight, there is a module isomorphism carrying $v$ to $w$.
+
+**Proof.** Let $N$ be the Lie span of $(v,w)$ in $V\times W$, and write $z$ for the common eigenvalue of $H$. The negative subalgebra generates $N$, since the Borel preserves the line through $(v,w)$. The action of each negative root space strictly decreases the real part of the $H$-eigenvalue. Therefore the $z$-eigenspace of $H$ in $N$ is precisely $\mathbb C(v,w)$. The two projections of $N$ are surjective by irreducibility. If the first projection has nonzero kernel, the second projection maps that kernel onto $W$. This would give $(0,w)\in N$, an eigenvector of eigenvalue $z$ outside $\mathbb C(v,w)$. The same argument for the other projection proves that both are isomorphisms. Their composite, using the inverse of the first, carries $v$ to $w$. $\square$

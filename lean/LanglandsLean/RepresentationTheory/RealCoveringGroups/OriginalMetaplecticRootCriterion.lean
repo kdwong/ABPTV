@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalRootFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealLieSimplicity
 
@@ -11,24 +13,6 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-private theorem cartanInvolution_of_posDef_derived {L : Type*} [LieRing L] [LieAlgebra ℝ L]
-    [FiniteDimensional ℝ L] [IsKilling ℝ L] [HasCentralRadical ℝ L] (d : L ≃ₗ⁅ℝ⁆ L)
-    (hinv : Function.Involutive d) (hpos : (cartanForm (derivedLieEquiv d)).toQuadraticMap.PosDef) :
-    IsCartanInvolution d := by
-  have htop := (isCompl_center_derivedSeries (K := ℝ) (L := L)).sup_eq_top
-  rw [LieAlgebra.center_eq_bot, bot_sup_eq] at htop
-  let D := derivedSeries ℝ L 1
-  let e : D ≃ₗ⁅ℝ⁆ L := LieEquiv.ofBijective D.incl
-    ⟨Subtype.val_injective, fun x ↦ ⟨⟨x, by rw [show D = ⊤ from htop]; exact LieSubmodule.mem_top x⟩, rfl⟩⟩
-  refine ⟨hinv, ?_⟩
-  intro x hx
-  let y := e.symm x
-  have hy : y ≠ 0 := fun h ↦ hx (e.symm.injective (h.trans (e.symm.map_zero).symm))
-  have hp := hpos y hy
-  change 0 < -killingForm ℝ D y (derivedLieEquiv d y) at hp
-  have he : e (derivedLieEquiv d y) = d (e y) := rfl
-  rw [← LieAlgebra.killingForm_of_equiv_apply e, he, e.apply_symm_apply x] at hp
-  exact hp
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -92,7 +76,7 @@ set_option maxHeartbeats 2300000 in
 set_option synthInstance.maxHeartbeats 80000 in
 /-- The metaplectic-root criterion for the normalized homomorphisms on the original split Cartan.
 
-Blueprint: unitary_shimura.pseudospherical_weyl_invariance
+Blueprint: unitary_shimura.original_cartan_rank_one_calculations
 -/
 theorem exists_original_metaplectic_root_criterion
     [ConnectedSpace E]
@@ -138,12 +122,22 @@ theorem exists_original_metaplectic_root_criterion
                 (φ α (sl2TangentLieEquiv X))) ∧
             (∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, W) ∞ (F α)) ∧
             (∀ α, C.proj.comp (F α) = (f α).comp sl2DoubleCover.proj) ∧
+            ContMDiff IK (Chart G) ∞ (C.proj.comp (Kt).subtype) ∧
+            (∀ x : a, mulAutDifferential θ hs hsi (x : 𝔤) = -(x : 𝔤)) ∧
             let := hR.2.2.2.2.1
             let := (letI := hrad; isSimple_realLie_of_geometricallyAlmostSimple G hG)
             let Q := IsKilling.rootSystem a
             let form := Q.posRootForm ℤ
             (Q.IsNotG2 → ∀ α, metaplectic α ↔ ∀ β, form.rootLength β ≤ form.rootLength α) ∧
-            (Q.IsG2 → ∀ α, metaplectic α) := by
+            (Q.IsG2 → ∀ α, metaplectic α) ∧
+            ∃ eA : GroupLieAlgebra (Chart T[P]) (S ⟶ (T[P]).X) ≃ₗ[ℝ] a,
+              (∀ v, (eA v : 𝔤) = LieGroups.homLieDifferential
+                (I := Chart T[P]) (J := Chart G)
+                (show (S ⟶ (T[P]).X) →* (S ⟶ G.X) from ((yonedaGrp.map P.arrow).app (op S)).hom) v) ∧
+              (∀ α v, characterTangentFunctional T[P] (χ α) v = α.1 (eA v)) ∧
+              (∀ α, eA (mfderiv 𝓘(ℝ, ℝ) (Chart T[P]) (cocharacterRealMap (c α))
+                (1 : ℝˣ) (1 : ℝ)) = IsKilling.coroot α.1) ∧
+              Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤ := by
   classical
   let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
   let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
@@ -186,9 +180,9 @@ theorem exists_original_metaplectic_root_criterion
   let IA := 𝓘(ℝ, Fin nA → ℝ)
   let IK := 𝓘(ℝ, Fin nK → ℝ)
   refine ⟨nA, nK, cA, cK, hLA, hLK, hcomp, a, ha, hs, hsi, hrad, φ, rot, χ, c, f, F, hR,
-    hχ, hχall, hcoroot, hd, hf, hdf, hF, hproj, ?_⟩
+    hχ, hχall, hcoroot, hd, hf, hdf, hF, hproj, hi, hneg, ?_⟩
   let := (letI := hrad; isSimple_realLie_of_geometricallyAlmostSimple G hG)
-  have hcartan := cartanInvolution_of_posDef_derived (mulAutDifferential θ hs hsi)
+  have hcartan := isCartanInvolution_of_posDef_derived (mulAutDifferential θ hs hsi)
     (mfderiv_one_involutive θ hs hR.2.2.1) hpos
   have hJ : ContMDiff (Chart T[P]) (Chart G) ∞ J :=
     contMDiff_realPointsMap (T[P]).X.left P.arrow.hom.hom.left
@@ -206,9 +200,15 @@ theorem exists_original_metaplectic_root_criterion
     exact (hchain.symm.trans (hd α)).trans
       (normalizedRootHom_H_eq_coroot a (C.proj.comp (Kt).subtype) θ hs hsi hneg
         (hR.2.2.2.2.2 α).1)
-  exact isMetaplecticRankOneMap_criterion_of_algebraic_cartan
+  have hcriterion := isMetaplecticRankOneMap_criterion_of_algebraic_cartan
     (θ := θ) (hθ := hs) (hθi := hsi) (IK := IK) (IA := IA) (IE := 𝓘(ℝ, W))
     G P hP.1 hT ϑ hϑ hθ hc hA
     eA heA hp hR hi hcartan hneg χ (fun α ↦ (hχ α).2) hχd c hcd f hf hdf F hproj hF
+  let : ConnectedSpace Kt :=
+    connectedSpace_preimage_cartanFixedSubgroup_of_compact_realForm G ϑ hϑ θ hθ hc C hp
+  have hgen := prescribedRootElements_generate_of_algebraic_cartan
+    G P hP.1 hT hA eA heA hR hp hi hcartan hneg χ (fun α ↦ (hχ α).2) hχd c hcd f hf hdf
+  exact ⟨hcriterion.1, hcriterion.2, eA, heA, hχd, hcd, hgen⟩
+
 
 end Langlands.RealCoveringGroups

@@ -147,6 +147,81 @@ theorem prescribedRootElements_sq_reflectionPerm (α β : a.root) :
   · have he : MulAut.conj s (m α) = m r := h'
     rw [he]
 
+/-- The quarter rotation transports an involutive endpoint to the prescribed
+endpoint of the reflected root.
+
+Blueprint: unitary_shimura.transported_root_rotations
+-/
+theorem prescribedRootElements_reflectionPerm_of_involutive (α β : a.root)
+    (hα : prescribedRootElements hR α ^ 2 = 1) :
+    let n : E := γ β (Real.pi / 2)
+    (prescribedRootElements hR ((IsKilling.rootSystem a).reflectionPerm β α) : E) =
+      n * (prescribedRootElements hR α : E) * n⁻¹ := by
+  intro n
+  let r := (IsKilling.rootSystem a).reflectionPerm β α
+  let m (i : a.root) : E := prescribedRootElements hR i
+  have hr : (prescribedRootElements hR r) ^ 2 = 1 :=
+    (prescribedRootElements_sq_reflectionPerm hR f hf hdf hp ha ρ hρ hρi α β).trans hα
+  have hsq : m r ^ 2 = 1 := congrArg (fun y : C.preimage M ↦ (y : E)) hr
+  have hinv : (m r)⁻¹ = m r := inv_eq_of_mul_eq_one_right ((pow_two _).symm.trans hsq)
+  obtain ⟨ε, h⟩ := normalizedQuarterRotation_conj_eq_or_reverse hR f hf hdf hp ha ρ hρ hρi α β
+  have hπ := congrArg (fun x : K̃[C, θ] ↦ (x : E)) (h Real.pi)
+  cases ε
+  · have hrev : n * m α * n⁻¹ = (m r)⁻¹ :=
+      hπ.trans (congrArg Subtype.val ((hR.2.2.2.2.2 r).2.1.map_neg Real.pi))
+    exact (hrev.trans hinv).symm
+  · exact hπ.symm
+
+
+open scoped Classical in
+/-- On the projected compact Cartan, reflection transports a coroot sign by
+adding the reflecting coroot sign when the Cartan pairing is odd.
+
+Blueprint: unitary_shimura.projected_cartan_sign_generation
+-/
+theorem projected_prescribedRootElements_reflection_eq_ite
+    (hM : ∀ x : M, x ^ 2 = 1)
+    (α β : a.root)
+    (hparity : LieGroups.lieAdjoint (I := IG) (C.proj (prescribedRootElements hR α : E))
+      (normalizedRootGenerator (φ β)) =
+      if Even ((IsKilling.rootSystem a).pairingIn ℤ β α)
+      then normalizedRootGenerator (φ β) else -normalizedRootGenerator (φ β)) :
+    let p := (preimageCover C M).proj
+    let m := fun i ↦ p (prescribedRootElements hR i)
+    m ((IsKilling.rootSystem a).reflectionPerm β α) =
+      if Even ((IsKilling.rootSystem a).pairingIn ℤ β α)
+      then m α else m β * m α := by
+  intro p m
+  let r := (IsKilling.rootSystem a).reflectionPerm β α
+  let n : E := γ β (Real.pi / 2)
+  let n₀ := (IsKilling.rootSystem a).pairingIn ℤ β α
+  have ht : C.proj (n * (prescribedRootElements hR α : E) * n⁻¹) = (m r : G) := by
+    obtain ⟨ε, h⟩ := normalizedQuarterRotation_conj_eq_or_reverse hR f hf hdf hp ha ρ hρ hρi α β
+    have hπ := congrArg (fun x : K̃[C, θ] ↦ (x : E)) (h Real.pi)
+    cases ε
+    · have hre : n * (prescribedRootElements hR α : E) * n⁻¹ =
+          (prescribedRootElements hR r : E)⁻¹ :=
+        hπ.trans (congrArg Subtype.val ((hR.2.2.2.2.2 r).2.1.map_neg Real.pi))
+      have h' := congrArg C.proj hre
+      rw [map_inv] at h'
+      have hi : (m r)⁻¹ = m r :=
+        inv_eq_of_mul_eq_one_right ((pow_two _).symm.trans (hM (m r)))
+      exact h'.trans (congrArg (fun x : M ↦ (x : G)) hi)
+    · exact congrArg C.proj hπ
+  have he := quarterRotation_conj_eq_ite_of_lieAdjoint hR hp
+    (hR.2.2.2.2.2 β).1.1 (prescribedRootElements hR α) β n₀ hparity
+  have h := congrArg C.proj he
+  change C.proj (n * (prescribedRootElements hR α : E) * n⁻¹) = _ at h
+  rw [ht] at h
+  by_cases hn : Even n₀
+  · rw [if_pos hn] at h
+    rw [if_pos hn]
+    exact Subtype.ext h
+  · rw [if_neg hn, map_mul] at h
+    rw [if_neg hn]
+    exact Subtype.ext h
+
+
 /-- For the normalized root family, differential agreement at the simple
 roots implies agreement and the level bound at every root on any further
 covering group on which the action has been integrated.

@@ -1,0 +1,2 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanImageAssembly
+#print axioms Langlands.RealCoveringGroups.range_splitTorusMap_eq_doubleCover_center_image

@@ -33,6 +33,46 @@ local instance (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
   realPointsTopology G.X.left
 
 set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxHeartbeats 100000 in
+/-- The intersection of the original closed split torus with a compact
+subgroup is finite and consists of points of square one.
+
+Blueprint: unitary_shimura.compact_component_multiplicity
+-/
+theorem compact_inter_original_splitTorus_finite_and_sq_eq_one
+    (G : Grp (Over (Spec R))) [IsAffine G.X.left] (P : Subobject G)
+    (hP : IsClosedSubgroupScheme G P) (hT : Langlands.Tori.IsSplitTorus ℝ (P : Grp _))
+    (K : Subgroup (S ⟶ G.X)) [CompactSpace K] :
+    let M := subgroupSchemePoints G P S ⊓ K
+    Finite M ∧ ∀ x : M, x ^ 2 = 1 := by
+  intro M
+  let T : Grp (Over (Spec R)) := P
+  let f : (S ⟶ T.X) →* (S ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op S)).hom
+  let q : T.X.left.asOver (Spec R) ⟶ G.X.left.asOver (Spec R) := P.arrow.hom.hom
+  let : IsClosedImmersion q.left := hP
+  have hf : IsClosedEmbedding f := by
+    change @IsClosedEmbedding _ _ (realPointsTopology T.X.left) (realPointsTopology G.X.left)
+      (fun p : points ℝ T.X.left ℝ ↦ p ≫ q)
+    exact isClosedEmbedding_realPoints_closedImmersion q
+  let H := K.comap f
+  have hk : IsCompact (K : Set (S ⟶ G.X)) := isCompact_iff_compactSpace.mpr inferInstance
+  have hc : CompactSpace H := isCompact_iff_compactSpace.mp (hf.isProperMap.isCompact_preimage hk)
+  obtain ⟨hfin, hsq⟩ := @Langlands.Tori.compactSubgroup_finite_and_sq_eq_one T hT H hc
+  have heq : H.map f = M := by
+    change (K.comap f).map f = _
+    rw [Subgroup.map_comap_eq]
+    rfl
+  let : Group ↥M := M.toGroup
+  let : Group ↥(H.map f) := (H.map f).toGroup
+  let : Group ↥H := H.toGroup
+  let e : ↥(H.map f) ≃* ↥M := MulEquiv.subgroupCongr heq
+  let F : H →* M := e.toMonoidHom.comp (f.subgroupMap H)
+  have hF : Function.Surjective F := e.surjective.comp (f.subgroupMap_surjective H)
+  refine ⟨Finite.of_surjective F hF, fun x ↦ ?_⟩
+  obtain ⟨y, rfl⟩ := hF x
+  rw [← map_pow, hsq, map_one]
+
+set_option backward.isDefEq.respectTransparency false in
 /-- The original compact Cartan intersection is finite and consists of
 points of square one when the original Borel intersection is the real-point
 subgroup of a closed split torus and the original fixed subgroup is compact. -/
@@ -44,29 +84,16 @@ theorem compactCartanIntersection_finite_and_sq_eq_one
     [CompactSpace (cartanFixedSubgroup θ)] :
     Finite (compactCartanIntersection θ B) ∧
       ∀ x : compactCartanIntersection θ B, x ^ 2 = 1 := by
-  let T : Grp (Over (Spec R)) := P
-  let f : (S ⟶ T.X) →* (S ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op S)).hom
-  let q : T.X.left.asOver (Spec R) ⟶ G.X.left.asOver (Spec R) := P.arrow.hom.hom
-  let : IsClosedImmersion q.left := hP
-  have hf : IsClosedEmbedding f := by
-    change @IsClosedEmbedding _ _ (realPointsTopology T.X.left) (realPointsTopology G.X.left)
-      (fun p : points ℝ T.X.left ℝ ↦ p ≫ q)
-    exact isClosedEmbedding_realPoints_closedImmersion q
   let K := cartanFixedSubgroup θ
-  let H := K.comap f
-  have hk : IsCompact (K : Set (S ⟶ G.X)) := isCompact_iff_compactSpace.mpr inferInstance
-  have hc : CompactSpace H := isCompact_iff_compactSpace.mp (hf.isProperMap.isCompact_preimage hk)
-  obtain ⟨hfin, hsq⟩ := @Langlands.Tori.compactSubgroup_finite_and_sq_eq_one T hT H hc
-  have heq : H.map f = compactCartanIntersection θ B := by
-    change (K.comap f).map f = _
-    rw [Subgroup.map_comap_eq]
-    change subgroupSchemePoints G P S ⊓ K = _
-    rw [← hA]
-    rfl
-  rw [← heq]
-  refine ⟨Finite.of_surjective (f.subgroupMap H) (f.subgroupMap_surjective H), fun x ↦ ?_⟩
-  obtain ⟨y, rfl⟩ := f.subgroupMap_surjective H x
-  rw [← map_pow, hsq, map_one]
+  let M := subgroupSchemePoints G P S ⊓ K
+  let : Group ↥M := M.toGroup
+  let : Group ↥(compactCartanIntersection θ B) := (compactCartanIntersection θ B).toGroup
+  let e : compactCartanIntersection θ B ≃* ↥M :=
+    MulEquiv.subgroupCongr (congrArg (fun a : Subgroup (S ⟶ G.X) ↦ a ⊓ K) hA)
+  obtain ⟨hfin, hsq⟩ := compact_inter_original_splitTorus_finite_and_sq_eq_one G P hP hT K
+  let := hfin
+  refine ⟨Finite.of_injective e e.injective, fun x ↦ e.injective ?_⟩
+  rw [map_pow, map_one, hsq]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original algebraic involution acts by inversion on the original closed split

@@ -24,7 +24,7 @@ namespace Langlands.RealCoveringGroups
 set_option backward.isDefEq.respectTransparency false in
 /-- The pullback adjunction preserves pointwise multiplication on the points
 of a group object. -/
-private def pullbackPointMulEquiv {S T : Scheme} (f : T ⟶ S)
+def pullbackPointMulEquiv {S T : Scheme} (f : T ⟶ S)
     (G : Grp (Over S)) (X : Over T) :
     (X ⟶ ((Over.pullback f).mapGrp.obj G).X) ≃* ((Over.map f).obj X ⟶ G.X) where
   toEquiv := ((Over.mapPullbackAdj f).homEquiv X G.X).symm
@@ -43,6 +43,13 @@ private def pullbackPointMulEquiv {S T : Scheme} (f : T ⟶ S)
         lift_fst, lift_fst]
     · rw [← a.homEquiv_naturality_right_symm, Category.assoc, Functor.Monoidal.μ_snd,
         lift_snd, lift_snd]
+
+/-- The point corresponding by adjunction is the original point composed
+with the projection of the pullback. -/
+theorem pullbackPointMulEquiv_left {S T : Scheme} (f : T ⟶ S)
+    (G : Grp (Over S)) (X : Over T)
+    (p : X ⟶ ((Over.pullback f).mapGrp.obj G).X) :
+    (pullbackPointMulEquiv f G X p).left = p.left ≫ pullback.fst G.X.hom f := rfl
 
 private def matrixOfSchemePoint (k : Type) [Field k] (n : ℕ)
     (T : Over (Spec (CommRingCat.of k))) :
@@ -211,7 +218,7 @@ private def generalLinearComplexificationYoneda (n : ℕ) :
         matrixOfSchemePoint_precomp ℝ]
       rfl)
 
-private def generalLinearComplexification (n : ℕ) :
+def generalLinearComplexification (n : ℕ) :
     ((Over.pullback bRC).mapGrp.obj (GeneralLinear.groupScheme ℝ n)) ≅
       GeneralLinear.groupScheme ℂ n :=
   yonedaGrpFullyFaithful.preimageIso (generalLinearComplexificationYoneda n)
@@ -256,7 +263,7 @@ private theorem matrixOfSchemePoint_spec (k A : Type) [Field k] [CommRing A] [Al
   simp
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem schemePointsMulEquiv_complexification (n : ℕ)
+theorem schemePointsMulEquiv_complexification (n : ℕ)
     (p : specOver ℝ ℂ ⟶ (GeneralLinear.groupScheme ℝ n).X) :
     GeneralLinear.schemePointsMulEquiv n ℂ
       (pointOfComplexification _ p ≫ (generalLinearComplexification n).hom.hom.hom) =
@@ -378,13 +385,13 @@ private def conjugationByComplexPointYoneda (n : ℕ) (q : SC ⟶ (GL n).X) :
       change y * m p' * y⁻¹ = m (x * p' * x⁻¹)
       rw [map_mul, map_mul, map_inv, hm])
 
-private def generalLinearConjugation (n : ℕ) (u : Matrix.GeneralLinearGroup (Fin n) ℂ) :
+def generalLinearConjugation (n : ℕ) (u : Matrix.GeneralLinearGroup (Fin n) ℂ) :
     GL n ≅ GL n :=
   yonedaGrpFullyFaithful.preimageIso
     (conjugationByComplexPointYoneda n ((GeneralLinear.schemePointsMulEquiv n ℂ).symm u))
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem schemePointsMulEquiv_generalLinearConjugation
+theorem schemePointsMulEquiv_generalLinearConjugation
     (n : ℕ) (u : Matrix.GeneralLinearGroup (Fin n) ℂ) (p : SC ⟶ (GL n).X) :
     GeneralLinear.schemePointsMulEquiv n ℂ (p ≫ (generalLinearConjugation n u).hom.hom.hom) =
       u * GeneralLinear.schemePointsMulEquiv n ℂ p * u⁻¹ := by

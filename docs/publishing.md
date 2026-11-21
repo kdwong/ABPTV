@@ -18,8 +18,30 @@ Open `progress.html` directly in a browser. Its mathematical catalogue and
 statuses remain readable without a network connection or JavaScript.
 `docs/progress.json` supplies the dated progress record; the mathematical
 entries and `docs/knowledge/paper/status.json` supply the coverage labels.
+`docs/knowledge/paper/admissions.json` lists the admitted results. Their
+direct applications are recorded by `admissions` in `paper/status.json`.
+The corresponding mathematical record is `docs/knowledge/paper/admissions.md`.
+The entire “Admitted results” section is collapsed by default. When expanded,
+it displays “Some assumed facts in theta-correspondence” alongside the other
+entries, with all six facts visible without a second disclosure. This applies
+to that record, the offline report and the complete blueprint.
+A completed proof using an admitted result is labelled
+“Proved in Lean (with admitted result)”. Completed conditional parts of
+an otherwise unfinished assertion are listed separately under `proved_parts`;
+their scope and supporting declarations must be specified explicitly.
 The milestone checklist is shared by this page and the README. The same command
 updates both, deriving mathematical completion from the numbered-result statuses.
+The page begins with the milestones and numbered statements, arranged in the
+fourteen paper sections. Each entry gives its status and direct mathematical
+prerequisites. Its scope and formal sources are available in a disclosure below
+the statement. The `depends_on` lists in `paper/status.json` record mathematical
+dependence; they exclude mere cross-references, equivalent formulations, and
+later applications. A dependency on only part of a result is identified explicitly.
+These lists are not a substitute for checking the transitive axioms of a Lean proof.
+The page contains no aggregate progress tables or retrospective explanations.
+Earlier verification records retain their dates and do not certify later local
+sources. If the mathematical sources change during preparation, the previous
+report is retained.
 
 ## Complete local blueprint
 

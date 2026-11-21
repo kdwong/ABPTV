@@ -51,7 +51,8 @@ stated in their entries.
 - [Normalized generators and noncompact imaginary coroots in odd type B](odd_type_b_generator_conjugacy.md) — proves both comparisons at every prescribed fundamental Cartan of the original semisimple double cover under the standard-coordinate hypotheses.
 - [Linear compact types and finite-index unitarity criteria](linear_pseudospherical_criteria.md).
 
-- [Metaplectic roots, centrality, and Weyl invariance of pseudospherical types](pseudospherical_weyl_invariance.md) — the original normalized rank-one maps satisfy the root-length criterion of Lemma 4.5. The commutator formula and all four assertions of Lemma 4.11 are proved for the original split Cartan.
+- [The commutator of lifted coroot elements](original_coroot_commutator.md) — Lemma 4.8 follows from the normalized commutator in Section 3.
+- [Centrality and Weyl invariance of pseudospherical types](pseudospherical_weyl_invariance.md) — the four assertions of Lemma 4.11.
 - [Self-centralization from the original torus inclusion](maximal_torus_lie_centralizer.md) — proposition and fundamental-Cartan corollary proved.
 - [The componentwise imaginary-root test set](highest_weight_tested_roots.md) — definitions formalized; base independence, finiteness, and normalizer invariance proved.
 - [Highest-weight characterization of the level of a compact type](highest_weight_level.md) — the complete original-cover criterion, constituent independence and half-integrality are verified with the original normalized families and literal componentwise test set.

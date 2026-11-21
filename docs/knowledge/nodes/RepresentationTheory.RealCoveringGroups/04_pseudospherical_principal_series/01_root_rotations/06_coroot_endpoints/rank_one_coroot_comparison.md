@@ -30,6 +30,7 @@ lean:
   - Langlands.RealCoveringGroups.map_neg_one_mem_compactCartanIntersection_of_cocharacter_differential
   - Langlands.RealCoveringGroups.map_sl2RotationLift_pi_mem_preimage_compactCartanIntersection
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.pi_mem_preimage_compactCartanIntersection
+  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.project_pi_eq_cocharacter_neg_one
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -124,7 +125,8 @@ F(\widetilde r(\pi))\in p^{-1}(M).
 \]
 Furthermore, every normalized compact curve \(c:\mathbb R\to p^{-1}(K)\)
 for \(\varphi\), with the original subgroup Lie structure and smooth
-projection, satisfies \(c(\pi)\in p^{-1}(M)\).
+projection, satisfies $p(c(\pi))=\lambda_{\mathbb R}(-1)$ and hence
+$c(\pi)\in p^{-1}(M)$.
 
 **Proof.** The cocharacter value at minus one factors through the original
 inclusion of \(\mathbf A\), so it belongs to its actual real-point

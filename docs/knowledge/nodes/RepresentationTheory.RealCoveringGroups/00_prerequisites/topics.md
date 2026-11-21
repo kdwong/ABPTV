@@ -20,6 +20,9 @@ General Lie-group, representation-theoretic, and rank-one results used by ABPTV;
 
 - [Smooth locally finite representations and finite compact multiplicities](02_representations/smooth_locally_finite.md) — definition formalized.
 - [Harish-Chandra modules for a real Lie group and a compact group](02_representations/harish_chandra_modules.md) — definition formalized.
+- [[node:unitary_shimura.smooth_locally_finite_subrepresentations|Smooth compact actions on subquotients]].
+- [[node:unitary_shimura.invariant_hermitian_forms|Invariant Hermitian forms and unitarizability]].
+- [[node:unitary_shimura.hermitian_quotient|Positive semidefinite forms and the quotient by the radical]].
 - [The actual differential of a smooth finite representation](02_representations/compact_representation_differential.md) — proved.
 - [Spectra of periodic one-parameter subgroups](02_representations/periodic_compact_spectrum.md) — proved.
 
@@ -31,6 +34,14 @@ General Lie-group, representation-theoretic, and rank-one results used by ABPTV;
 - [The smooth Lie-group structure on the actual real special linear group](03_special_linear_group/sl2_lie_group.md) — definition formalized.
 - [The tangent Lie algebra of the real special linear group and its standard generators](03_special_linear_group/sl2_tangent_matrix.md) — proved.
 - [The two-pi identity for finite-dimensional rank-one representations](03_special_linear_group/sl2_compact_generator_period.md) — proved.
+
+## Finite symmetric groups
+
+- [[node:unitary_shimura.subset_permutation|Permutation actions on subsets]].
+- [[node:unitary_shimura.two_row_polytabloids|Two-row polytabloids and subset deletion]].
+
+These results precede the Weyl-group classification in Section 9 and the
+compact-type constructions in Section 12.
 
 ## Shared algebraic prerequisites
 

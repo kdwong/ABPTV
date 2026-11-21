@@ -2,13 +2,24 @@
 id: root_data.crystallographic_and_reduced
 title: Crystallographic and Reduced Root Systems
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.RootData
 topics:
 - AlgebraicGroups.RootData
 uses:
 - root_data.root_pairing
-- root_data.root_systems
+lean:
+  repository: mathlib
+  modules:
+  - Mathlib.LinearAlgebra.RootSystem.IsValuedIn
+  - Mathlib.LinearAlgebra.RootSystem.Reduced
+  declarations:
+  - RootPairing.IsCrystallographic
+  - RootPairing.IsReduced
+verification:
+  definition: accepted
+  proof: not_applicable
+  alignment: aligned
 ---
 
 # Crystallographic and Reduced Root Systems
@@ -45,20 +56,20 @@ multiple of another root. Precisely: if `i, j : ι` satisfy \(\mathrm{root}(j) =
 \mathrm{root}(i)\) for some \(c \in R\), then \(c = \pm 1\) (and `j` is either `i`
 or the index of \(-\mathrm{root}(i)\)). Mathlib: `RootPairing.IsReduced`.
 
-**Characterisation via Coxeter weights.** For a crystallographic root pairing, the
-reducedness condition is equivalent to the following: two roots are linearly independent
+**Linear dependence and Coxeter weights.** For a finite crystallographic root pairing
+over a field of characteristic zero, two roots are linearly independent
 in \(M\) if and only if their Coxeter weight satisfies
 \[
   \mathrm{coxeterWeight}(i, j) \ne 4.
 \]
-This is `linearIndependent_iff_coxeterWeight_ne_four` in Mathlib (proved in
-`Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas`). The case `coxeterWeight = 4`
-corresponds precisely to \(\mathrm{root}(j) = \pm 2 \cdot \mathrm{root}(i)\), i.e.\ a
-non-reduced configuration.
+This is `RootPairing.linearIndependent_iff_coxeterWeightIn_ne_four`.
+Coxeter weight four means that the roots are proportional. It occurs also
+when the roots are equal or opposite in a reduced root system; it is not
+a criterion for nonreducedness.
 
 ## Admissible Coxeter weights
 
-For a crystallographic root pairing, the Coxeter weight
+For a finite crystallographic root pairing over a field of characteristic zero, the Coxeter weight
 \(\langle \alpha, \beta^\vee \rangle \cdot \langle \beta, \alpha^\vee \rangle\)
 must lie in \(\{0, 1, 2, 3, 4\}\). The Cartan integer pairs
 \((\langle \alpha, \beta^\vee \rangle,\, \langle \beta, \alpha^\vee \rangle)\) are
@@ -67,10 +78,10 @@ further constrained; the admissible pairs (up to interchange) are:
 | Coxeter weight | Cartan integer pairs | Interpretation |
 |---|---|---|
 | 0 | \((0, 0)\) | Orthogonal roots |
-| 1 | \((1, 1)\) or \((-1, -1)\) | Equal-length, angle \(2\pi/3\) |
-| 2 | \((1, 2)\) or \((-1, -2)\) | Double bond (one root twice as long) |
+| 1 | \((1, 1)\) or \((-1, -1)\) | Equal lengths; angle $\pi/3$ or $2\pi/3$ |
+| 2 | \((1, 2)\) or \((-1, -2)\) | Squared lengths have ratio two |
 | 3 | \((1, 3)\) or \((-1, -3)\) | Triple bond (G₂) |
-| 4 | \((2, 2)\) or \((-2, -2)\) etc. | Proportional roots (non-reduced) |
+| 4 | $(2,2)$, $(-2,-2)$, $(1,4)$, $(-1,-4)$ | Proportional roots |
 
 These constraints are proved in `Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas`.
 
@@ -80,9 +91,9 @@ The root systems \(BC_n\) (sometimes written \(B_n C_n\)) are non-reduced: they
 contain roots of the form \(\alpha\) and \(2\alpha\) simultaneously. They arise
 naturally in two contexts:
 
-1. **Relative root systems of unitary groups**: For a unitary group \(\mathrm{U}(n)\)
-   over a local field \(F/F_0\), the relative root system (the non-zero weights of the
-   maximal \(F_0\)-split torus) is of type \(BC_n\) in general.
+1. **Relative root systems of unitary groups**: A quasi-split unitary group
+   in $2r+1$ variables for a quadratic field extension has relative root
+   system $BC_r$. Other unitary groups can have different relative root systems.
 2. **Iwahori–Matsumoto classification**: The admissible parameters for Hecke algebras
    associated to \(BC_n\) Coxeter systems include cases corresponding to the
    non-reduced root system.
@@ -92,9 +103,13 @@ sense but do appear as relative root systems of non-split groups.
 
 ## Mathlib references
 
+**Formal proof status.** The crystallographic and reduced conditions are
+formalized by the cited definitions. This label does not certify the
+relative-root examples or a classification theorem.
+
 - `IsCrystallographic` — typeclass for crystallographic root pairings
 - `RootPairing.IsReduced` — typeclass for reduced root pairings
-- `linearIndependent_iff_coxeterWeight_ne_four` — characterisation of reducedness
+- `RootPairing.linearIndependent_iff_coxeterWeightIn_ne_four` — criterion for linear independence
 - `Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas` — Coxeter weight bounds
 
 ## Related nodes

@@ -8,7 +8,8 @@ including constituent independence and half-integrality. Lemmas 4.19 and 4.20 ar
 
 ## Compact types and principal series
 
-- [Metaplectic roots, centrality, and Weyl invariance](02_compact_types/pseudospherical_weyl_invariance.md).
+- [The commutator of lifted coroot elements](02_compact_types/original_coroot_commutator.md).
+- [Centrality and Weyl invariance](02_compact_types/pseudospherical_weyl_invariance.md).
 - [Highest-weight characterization of level](02_compact_types/highest_weight_level.md) — Lemma 4.18 is proved.
 - [Pseudospherical types and principal series for possibly disconnected linear groups](02_compact_types/linear_pseudospherical_types.md).
 

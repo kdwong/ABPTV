@@ -1,3 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionEquiv
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootAdjoint
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
@@ -251,55 +254,6 @@ end Normalization
 section ComplexReflection
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-private theorem compact_root_adjoint_on_cartan
-    [FiniteDimensional ℂ L] [IsKilling ℂ L]
-    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra] (β : b.root)
-    (E F : L) (ht : IsSl2Triple ((IsKilling.coroot β.1 : b) : L) E F)
-    (he : E ∈ rootSpace b (β.1 : b → ℂ))
-    (hf : F ∈ rootSpace b (-(β.1 : b → ℂ))) :
-    let U := (2⁻¹ : ℂ) • (E - F)
-    ∀ h : b,
-      ⁅U, ⁅U, (h : L)⁆⁆ = (-(2⁻¹ : ℂ) * β.1 h) •
-        ((IsKilling.coroot β.1 : b) : L) ∧
-      ⁅U, ⁅U, ⁅U, (h : L)⁆⁆⁆ = -⁅U, (h : L)⁆ := by
-  intro U h
-  let H : L := ((IsKilling.coroot β.1 : b) : L)
-  let Y := E - F
-  have hHE : ⁅H, E⁆ = (2 : ℂ) • E := ht.lie_h_e_smul ℂ
-  have hHF : ⁅H, F⁆ = -((2 : ℂ) • F) := ht.lie_lie_smul_f ℂ
-  have hhE : ⁅(h : L), E⁆ = β.1 h • E :=
-    IsKilling.lie_eq_smul_of_mem_rootSpace he h
-  have hhF : ⁅(h : L), F⁆ = -(β.1 h) • F := by
-    simpa only [Pi.neg_apply, LieSubalgebra.coe_bracket_of_module] using
-      IsKilling.lie_eq_smul_of_mem_rootSpace hf h
-  have hYH : ⁅Y, H⁆ = (-2 : ℂ) • (E + F) := by
-    dsimp only [Y]
-    rw [sub_lie, ← lie_skew E H, ← lie_skew F H, hHE, hHF]
-    module
-  have hYsum : ⁅Y, E + F⁆ = (2 : ℂ) • H := by
-    dsimp only [Y]
-    rw [lie_add, sub_lie, sub_lie, lie_self, lie_self, ht.lie_e_f,
-      ← lie_skew F E, ht.lie_e_f]
-    module
-  have hYh : ⁅Y, (h : L)⁆ = -(β.1 h) • (E + F) := by
-    dsimp only [Y]
-    rw [sub_lie, ← lie_skew E (h : L), ← lie_skew F (h : L), hhE, hhF]
-    module
-  have hYYh : ⁅Y, ⁅Y, (h : L)⁆⁆ = (-(2 : ℂ) * β.1 h) • H := by
-    rw [hYh, lie_smul, hYsum, smul_smul]
-    module
-  have hYYYh : ⁅Y, ⁅Y, ⁅Y, (h : L)⁆⁆⁆ = (-4 : ℂ) • ⁅Y, (h : L)⁆ := by
-    rw [hYYh, lie_smul, hYH, hYh, smul_smul, smul_smul]
-    module
-  constructor
-  · change ⁅(2⁻¹ : ℂ) • Y, ⁅(2⁻¹ : ℂ) • Y, (h : L)⁆⁆ = _
-    rw [smul_lie, smul_lie, lie_smul, hYYh]
-    module
-  · change ⁅(2⁻¹ : ℂ) • Y, ⁅(2⁻¹ : ℂ) • Y, ⁅(2⁻¹ : ℂ) • Y, (h : L)⁆⁆⁆ = _
-    rw [smul_lie, smul_lie, lie_smul, smul_lie, lie_smul, lie_smul, hYYYh]
-    module
 
 end ComplexReflection
 
@@ -313,25 +267,6 @@ local instance {G E : Type*} [Group G] [TopologicalSpace G]
     FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) :=
   inferInstanceAs (FiniteDimensional ℝ E)
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem cartanInvolution_of_intertwining_lieEquiv
-    {L₁ L₂ : Type*} [LieRing L₁] [LieAlgebra ℝ L₁] [FiniteDimensional ℝ L₁]
-    [LieAlgebra.IsSemisimple ℝ L₁]
-    [LieRing L₂] [LieAlgebra ℝ L₂] [FiniteDimensional ℝ L₂]
-    [LieAlgebra.IsSemisimple ℝ L₂]
-    (e : L₁ ≃ₗ⁅ℝ⁆ L₂) (ϑ : L₁ ≃ₗ⁅ℝ⁆ L₁) (θ : L₂ ≃ₗ⁅ℝ⁆ L₂)
-    (hθ : IsCartanInvolution θ) (he : ∀ x, e (ϑ x) = θ (e x)) :
-    IsCartanInvolution ϑ := by
-  constructor
-  · intro x
-    exact e.injective ((he (ϑ x)).trans ((congrArg θ (he x)).trans (hθ.1 (e x))))
-  · intro x hx
-    have hxe : e x ≠ 0 := fun hz ↦ hx (e.injective (hz.trans e.map_zero.symm))
-    have h := hθ.2 (e x) hxe
-    change 0 < -killingForm ℝ L₂ (e x) (θ (e x)) at h
-    change 0 < -killingForm ℝ L₁ x (ϑ x)
-    rw [← LieAlgebra.killingForm_of_equiv_apply e x (ϑ x), he]
-    exact h
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2800000 in

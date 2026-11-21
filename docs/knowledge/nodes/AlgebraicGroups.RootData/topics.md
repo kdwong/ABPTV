@@ -22,6 +22,7 @@ Supporting mathematics retained for the ABPTV formalization.
 - [[node:root_data.short_root_differences_type_b|Short-root differences in standard type B coordinates]]
 - [[node:root_data.spanning_orthogonal_long_families|Spanning orthogonal long-root families in standard coordinates]]
 - [[node:root_data.standard_coordinate_root_sets|Standard coordinate root sets of types B, C, and F4]]
+- [[node:root_data.f4_short_root_transport|Short-root transport and parity in type F₄]]
 - [[node:root_data.derived_cartan|The Cartan subalgebra in the derived ideal]]
 - [[node:root_data.weyl_groups|Weyl Groups]]
 - [[node:root_data.weyl_orbits_by_root_length|Weyl orbits of roots of equal length]]

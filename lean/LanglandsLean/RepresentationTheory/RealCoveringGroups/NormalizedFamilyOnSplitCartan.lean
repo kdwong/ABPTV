@@ -1,10 +1,21 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealGroup
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelStableSplitTorus
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCartanIntersection
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoverConnectedness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedAlgebraicRootFamily
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalG2Bracket
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootReflection
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanLieComparison
+import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
 import Mathlib.Algebra.Lie.Weights.IsSimple
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
 import Mathlib.Analysis.Matrix.Normed
@@ -19,46 +30,29 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-private theorem cartanInvolution_of_posDef_derived {L : Type*} [LieRing L] [LieAlgebra ℝ L]
-    [FiniteDimensional ℝ L] [IsKilling ℝ L] [HasCentralRadical ℝ L] (d : L ≃ₗ⁅ℝ⁆ L)
-    (hinv : Function.Involutive d) (hpos : (cartanForm (derivedLieEquiv d)).toQuadraticMap.PosDef) :
-    IsCartanInvolution d := by
-  have htop := (isCompl_center_derivedSeries (K := ℝ) (L := L)).sup_eq_top
-  rw [LieAlgebra.center_eq_bot, bot_sup_eq] at htop
-  let D := derivedSeries ℝ L 1
-  let e : D ≃ₗ⁅ℝ⁆ L := LieEquiv.ofBijective D.incl
-    ⟨Subtype.val_injective, fun x ↦ ⟨⟨x, by rw [show D = ⊤ from htop]; exact LieSubmodule.mem_top x⟩, rfl⟩⟩
-  refine ⟨hinv, ?_⟩
-  intro x hx
-  let y := e.symm x
-  have hy : y ≠ 0 := fun h ↦ hx (e.symm.injective (h.trans (e.symm.map_zero).symm))
-  have hp := hpos y hy
-  change 0 < -killingForm ℝ D y (derivedLieEquiv d y) at hp
-  have he : e (derivedLieEquiv d y) = d (e y) := rfl
-  rw [← LieAlgebra.killingForm_of_equiv_apply e, he, e.apply_symm_apply x] at hp
-  exact hp
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
+local instance splitCartanFamilyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
+local instance splitCartanFamilyGrpObj (Y : Grp (Over (Spec R))) :
+    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
+local instance splitCartanFamilyTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
   realPointsTopology Y.X.left
-local instance (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
+local instance splitCartanFamilySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
     Smooth (Y.X.left ↘ Spec R) := h
-local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
+local instance splitCartanFamilyCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
     ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
+local instance splitCartanFamilyLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
     LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
+local instance splitCartanFamilyT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
   realPoints_t2Space Y.X.left
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
+local instance splitCartanFamilyRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
   rw [minSmoothness_of_isRCLikeNormedField]
   exact ENat.LEInfty.out⟩
-local instance normalizedFamilySplitCartanIsAlgClosure : IsAlgClosure ℝ ℂ where
+local instance splitCartanFamilyAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 
@@ -66,7 +60,8 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 variable (P : Subobject G)
 local notation "T[" p "]" => (p : Grp (Over (Spec R)))
 local notation "𝔤[" g "]" => GroupLieAlgebra (Chart g) (S ⟶ Grp.X g)
-local instance : FiniteDimensional ℝ 𝔤[G] := inferInstanceAs (FiniteDimensional ℝ (Model G))
+local instance splitCartanFamilyFinite : FiniteDimensional ℝ 𝔤[G] :=
+  inferInstanceAs (FiniteDimensional ℝ (Model G))
 
 variable [GeometricallyConnected (G.X.left ↘ Spec R)] [IsKilling ℝ 𝔤[G]]
   (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
@@ -123,9 +118,19 @@ theorem exists_normalized_family_on_splitCartan :
             (∀ α, @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ) (Chart G) (cocharacterRealMap (c α ≫ P.arrow))
               (1 : ℝˣ) (1 : ℝ)) (φ α sl2H)) ∧
             Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤ ∧
-            ∀ (χ : CharacterGroup R T[P]) (d : CocharacterGroup R T[P]), χ ≠ (0 : T[P] ⟶ 𝔾ₘ R) →
+            (∀ (χ : CharacterGroup R T[P]) (d : CocharacterGroup R T[P]), χ ≠ (0 : T[P] ⟶ 𝔾ₘ R) →
               (∃ X : 𝔤[G], X ≠ 0 ∧ IsAlgebraicAdjointWeight G.X.left (T[P]).X.left P.arrow.hom.hom.left χ X) →
-              IsAlgebraicCoroot P.arrow χ d → d ∈ Set.range c := by
+              IsAlgebraicCoroot P.arrow χ d → d ∈ Set.range c) ∧
+            ∃ (e : 𝔤[T[P]] ≃ₗ[ℝ] a) (χ : a.root → CharacterGroup R T[P]),
+              (let J : (S ⟶ (T[P]).X) →* (S ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op S)).hom
+               ∀ v, (e v : 𝔤[G]) = LieGroups.homLieDifferential
+                 (I := Chart T[P]) (J := Chart G) J v) ∧
+              (∀ α, IsAlgebraicAdjointWeight G.X.left (T[P]).X.left
+                P.arrow.hom.hom.left (χ α) (φ α sl2E)) ∧
+              (∀ α, χ α ≠ (0 : T[P] ⟶ 𝔾ₘ R)) ∧
+              (∀ α v, characterTangentFunctional T[P] (χ α) v = α.1 (e v)) ∧
+              ∀ α, e (mfderiv 𝓘(ℝ, ℝ) (Chart T[P]) (cocharacterRealMap (c α))
+                (1 : ℝˣ) (1 : ℝ)) = IsKilling.coroot α.1 := by
   classical
   let : Smooth (G.X.left ↘ Spec R) := ‹Smooth G.X.hom›
   let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
@@ -178,7 +183,7 @@ theorem exists_normalized_family_on_splitCartan :
     exact hs
   have hθder : mulAutDifferential θ hs hsi = dθ := LieEquiv.ext fun x ↦ (hdθ x).symm
   have hcartan : IsCartanInvolution (mulAutDifferential θ hs hsi) := by
-    apply cartanInvolution_of_posDef_derived
+    apply isCartanInvolution_of_posDef_derived
     · exact mfderiv_one_involutive θ hs hinv
     · rw [hθder]
       exact hpos
@@ -213,12 +218,13 @@ theorem exists_normalized_family_on_splitCartan :
     contMDiff_realPointsMap (T[P]).X.left P.arrow.hom.hom.left
   have hχ_exists (α : a.root) :
       ∃ χ : CharacterGroup R T[P],
+        χ ≠ (0 : T[P] ⟶ 𝔾ₘ R) ∧
         (fun x : a ↦ mvfderiv (Chart T[P]) (fun t ↦ (characterRealUnit χ t : ℝ)) 1
           (eA.symm x)) = (α.1 : a → ℝ) := by
-    obtain ⟨χ, _, hχ⟩ := hroots.surjOn
+    obtain ⟨χ, hχne, hχ⟩ := hroots.surjOn
       ⟨show (α.1 : a → ℝ) ≠ 0 from a.isNonZero_coe_root α, α.1.genWeightSpace_ne_bot⟩
-    exact ⟨χ, hχ⟩
-  choose χ hχd using hχ_exists
+    exact ⟨χ, hχne.1, hχ⟩
+  choose χ hχne hχd using hχ_exists
   have hG_id (x : 𝔤[G]) : eG x = x := by
     rw [heG, mfderiv_id]
     rfl
@@ -256,7 +262,8 @@ theorem exists_normalized_family_on_splitCartan :
     prescribedRootElements_generate_of_algebraic_cartan G P hP.1 hT hA eA.toLinearEquiv
       heA hR hp hi hcartan hneg' χ hχ hχd' c hcd f hf hdf
   refine ⟨nA, nK, cA, cKt, hLA, hLKt, hcomp, hconn, hi, a, hCartan, hs, hsi, hcartan, hneg',
-    φ, rot, f, c, hR, hf, hdf, fun α ↦ (hd α).trans (hH α).symm, hgen, ?_⟩
+    φ, rot, f, c, hR, hf, hdf, fun α ↦ (hd α).trans (hH α).symm, hgen, ?_,
+      ⟨eA.toLinearEquiv, χ, heA, hχ, hχne, hχd', hcd⟩⟩
   intro χ d hχ hw hcoroot
   let ψ (x : a) : ℝ := mvfderiv (Chart T[P]) (fun t ↦ (characterRealUnit χ t : ℝ)) 1 (eA.symm x)
   have hψ : ψ ≠ 0 ∧ rootSpace a ψ ≠ ⊥ := hroots.mapsTo ⟨hχ, hw⟩
@@ -281,6 +288,159 @@ theorem exists_normalized_family_on_splitCartan :
     (contMDiff_cocharacterRealMap (I := Chart G) G.X.left (c α ≫ P.arrow))
     (contMDiff_cocharacterRealMap (I := Chart G) G.X.left (d ≫ P.arrow))
   exact hdiag.symm
+
+include hP hT ϑ hϑ hθ hA hc hp in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3200000 in
+/-- Every continuous group automorphism of the original real group lifts
+uniquely to its given connected double cover. The common monodromy of the
+normalized full rotations is determined by the root lengths. -/
+theorem existsUnique_lift_on_splitCartan
+    [LieAlgebra.IsSimple ℝ 𝔤[G]] (f₀ : (S ⟶ G.X) ≃ₜ* (S ⟶ G.X)) :
+    ∃! α : E ≃ₜ* E, ∀ x, C.proj (α x) = f₀ (C.proj x) := by
+  classical
+  let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
+  let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+  let : Smooth (T[P]).X.hom := hT.smooth
+  let : Scheme.Hom.IsOver P.arrow.hom.hom.left (Spec R) := ⟨Over.w P.arrow.hom.hom⟩
+  let : GeometricallyConnected G.X.hom := ‹GeometricallyConnected (G.X.left ↘ Spec R)›
+  obtain ⟨nA, nK, cA, cK, hLA, hLK, hcomp, _, _, a, ha, hs, hsi, hcartan, hneg,
+    φ, r, f, c, hR, hf, hdf, _, _, _, e, χ, he, hχ, _, hχd, hcd⟩ :=
+    exists_normalized_family_on_splitCartan G P hP hT ϑ hϑ θ hθ B hA hc C hp
+  let := cA
+  let := cK
+  let := hLA
+  let := hLK
+  let := hcomp
+  let := ha
+  let := hR.2.2.2.2.1
+  exact existsUnique_cover_lift_of_algebraic_cartan G P hP.1 hT ϑ hϑ hθ hc hA
+    e he hp hR hcartan hneg χ hχ hχd c hcd f hf hdf f₀
+
+include hP hT ϑ hϑ hθ hA hc hp in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3200000 in
+open scoped Matrix.Norms.Operator in
+/-- The original split torus supplies a Cartan and a normalized rank-one
+family whose full-rotation monodromy is determined in every connected
+double cover.
+
+Blueprint: unitary_shimura.normalized_family_on_split_cartan
+-/
+theorem exists_rankOneRotation_monodromy_family_on_splitCartan
+    [LieAlgebra.IsSimple ℝ 𝔤[G]] :
+    let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
+    let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+    let : Smooth (T[P]).X.hom := hT.smooth
+    ∃ (a : LieSubalgebra ℝ 𝔤[G]) (ha : a.IsCartanSubalgebra)
+      (htri : IsTriangularizable ℝ a 𝔤[G]),
+      let := ha
+      let := htri
+      let J : (S ⟶ (T[P]).X) →* (S ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op S)).hom
+      (LieGroups.homLieDifferential (I := Chart T[P]) (J := Chart G) J).toLinearMap.range =
+        a.toSubmodule ∧
+      ∃ (dθ : 𝔤[G] ≃ₗ⁅ℝ⁆ 𝔤[G])
+        (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤[G])
+        (f : a.root → RealCoveringGroup.RealSL 2 →* (S ⟶ G.X))
+        (hf : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ (f i))
+        (r : a.root → ℝ → E)
+        (m : a.root → C.preimage (compactCartanIntersection θ B)),
+        IsCartanInvolution dθ ∧
+        (∀ x : a, dθ (x : 𝔤[G]) = -(x : 𝔤[G])) ∧
+        (∀ i, φ i ≠ 0) ∧
+        (∀ i, φ i sl2E ∈ weightSpace 𝔤[G] (i.1 : a → ℝ)) ∧
+        (∀ i, φ i sl2F ∈ rootSpace a (-i.1 : Weight ℝ a 𝔤[G])) ∧
+        (∀ i X, φ i (sl2NegativeTranspose X) = dθ (φ i X)) ∧
+        (∀ i (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
+          LieGroups.homLieDifferential (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (J := Chart G) (f i) X =
+            φ i (sl2TangentLieEquiv X)) ∧
+        let Q := IsKilling.rootSystem a
+        let form := Q.posRootForm ℤ
+        Finite (compactCartanIntersection θ B) ∧
+        Subgroup.closure (Set.range m) = ⊤ ∧
+        (∀ i, (m i : E) = r i Real.pi) ∧
+        (∀ i, Continuous (r i)) ∧
+        (∀ i, r i 0 = 1) ∧
+        (∀ i t, r i (-t) = (r i t)⁻¹) ∧
+        (∀ i t, C.proj (r i t) = f i (sl2Rotation t)) ∧
+        (∀ i k, ∃ u : ℝ, (u = 1 ∨ u = -1) ∧ ∀ t : ℝ,
+          r k (Real.pi / 2) * r i t * (r k (Real.pi / 2))⁻¹ =
+            r (Q.reflectionPerm k i) (u * t)) ∧
+        (∀ {F : Type*} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
+          [T2Space F] [ConnectedSpace F]
+          (D : RealCoveringGroup.AlgebraicDoubleCover (S ⟶ G.X) F)
+          (hD : IsCoveringMap (D.proj : F → (S ⟶ G.X))),
+          (∃ i, Q.IsG2 ∨ ∀ j, form.rootLength j ≤ form.rootLength i) ∧ (∀ i,
+            let loop := rankOneRotationLoop (f i) (hf i).continuous
+            hD.liftPath loop 1 (loop.source.trans D.proj.map_one.symm) 1 = 1 ↔
+              ¬ (Q.IsG2 ∨ ∀ j, form.rootLength j ≤ form.rootLength i))) := by
+  classical
+  let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
+  let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+  let : Smooth (T[P]).X.hom := hT.smooth
+  let : Scheme.Hom.IsOver P.arrow.hom.hom.left (Spec R) := ⟨Over.w P.arrow.hom.hom⟩
+  let : GeometricallyConnected G.X.hom := ‹GeometricallyConnected (G.X.left ↘ Spec R)›
+  obtain ⟨nA, nK, cA, cK, hLA, hLK, hcomp, _, hi, a, ha, hs, hsi, hcartan, hneg,
+    φ, r, f, c, hR, hf, hdf, _, hgen, _, e, χ, he, hχ, _, hχd, hcd⟩ :=
+    exists_normalized_family_on_splitCartan G P hP hT ϑ hϑ θ hθ B hA hc C hp
+  let := cA
+  let := cK
+  let := hLA
+  let := hLK
+  let := hcomp
+  let := ha
+  let htri := hR.2.2.2.2.1
+  let := htri
+  let dθ := mulAutDifferential θ hs hsi
+  have hnonzero (i : a.root) : φ i ≠ 0 := (hR.2.2.2.2.2 i).1.2.1
+  have hupper (i : a.root) : φ i sl2E ∈ weightSpace 𝔤[G] (i.1 : a → ℝ) :=
+    (hR.2.2.2.2.2 i).1.2.2.2.1
+  have hθφ (i : a.root) X : φ i (sl2NegativeTranspose X) = dθ (φ i X) :=
+    (hR.2.2.2.2.2 i).1.2.2.2.2.2 X
+  have hlower (i : a.root) : φ i sl2F ∈ rootSpace a (-i.1 : Weight ℝ a 𝔤[G]) :=
+    mem_rootSpace_sl2F_of_involution a dθ hneg _ (φ i) (hupper i) (hθφ i)
+  let r₀ (i : a.root) (t : ℝ) : E := (r i t : E)
+  let m := prescribedRootElements hR
+  let : CompactSpace (cartanFixedSubgroup θ) :=
+    cartanFixedSubgroup_compactSpace_of_compact_realForm G.X.left ϑ.hom.hom θ hθ hc
+  have hfin := (compactCartanIntersection_finite_and_sq_eq_one G P hP.1 hT θ B hA).1
+  have hrot (i : a.root) := (hR.2.2.2.2.2 i).2.1
+  refine ⟨a, ha, htri, ?_, dθ, φ, f, hf, r₀, m, hcartan, hneg, hnonzero, hupper, hlower,
+    hθφ, hdf, hfin, hgen, fun _ ↦ rfl, fun i ↦ continuous_subtype_val.comp (hrot i).1.continuous,
+    fun i ↦ congrArg Subtype.val (hrot i).2.1, fun i t ↦ congrArg Subtype.val ((hrot i).map_neg t),
+    fun i t ↦ congrFun ((hrot i).project_eq_map_sl2Rotation hi (f i) (hf i) (hdf i)) t, ?_, ?_⟩
+  · ext x
+    constructor
+    · rintro ⟨v, rfl⟩
+      exact (he v) ▸ (e v).property
+    · intro hx
+      refine ⟨e.symm ⟨x, hx⟩, ?_⟩
+      exact (he (e.symm ⟨x, hx⟩)).symm.trans
+        (congrArg (fun y : a ↦ (y : 𝔤[G])) (e.apply_symm_apply ⟨x, hx⟩))
+  · let : IsAlgebraicGroup G.X.left (Spec R) := {
+      toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
+      toLocallyOfFiniteType := inferInstance }
+    obtain ⟨d, inclusion, hinclusion⟩ := exists_closedImmersion_generalLinear (k := ℝ) G.X.left
+    let : IsClosedImmersion inclusion.hom.hom.left := hinclusion
+    let A := Matrix (Fin d) (Fin d) ℝ
+    let : CompleteSpace A := FiniteDimensional.complete ℝ A
+    let ρ : (S ⟶ G.X) →* Aˣ := generalLinearRealPointHom G.X.left d inclusion
+    have hρ : ContMDiff (Chart G) 𝓘(ℝ, A) ∞ ρ := TauCeti.Lie.contMDiff_of_continuous_monoidHom ρ
+      (continuous_generalLinearRealPointHom G.X.left d inclusion)
+    intro i k
+    obtain ⟨ε, hε⟩ := normalizedQuarterRotation_conj_eq_or_reverse hR f hf hdf hp hneg ρ hρ
+      (injective_generalLinearRealPointHom G.X.left d inclusion) i k
+    cases ε
+    · refine ⟨-1, Or.inr rfl, fun t ↦ ?_⟩
+      rw [neg_one_mul]
+      exact congrArg (fun x : C.preimage (cartanFixedSubgroup θ) ↦ (x : E)) (hε t)
+    · refine ⟨1, Or.inl rfl, fun t ↦ ?_⟩
+      rw [one_mul]
+      exact congrArg (fun x : C.preimage (cartanFixedSubgroup θ) ↦ (x : E)) (hε t)
+  · dsimp only
+    intro F _ _ _ _ _ D hD
+    exact rankOneRotation_monodromy_of_algebraic_cartan G P hP.1 hT ϑ hϑ hθ hc hA
+      e he hp hR hcartan hneg χ hχ hχd c hcd f hf hdf D hD
 
 section Extension
 
@@ -417,6 +577,128 @@ theorem exists_pseudospherical_extension_on_splitCartan :
       exact ⟨σ, hσ, hres, hirr, hlev⟩
     · intro τ
       exact pseudosphericalRestrictionEquiv_apply_compactTypeMk hR hp hi hneg hperiod _ τ
+
+omit [IsKilling ℝ 𝔤[G]] [LieAlgebra.IsSimple ℝ 𝔤[G]] in
+include hP hT ϑ hϑ hθ hA hc hp in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3200000 in
+/-- Geometric almost-simplicity and the original compact real form supply
+real Lie simplicity, so every pseudospherical Cartan type extends uniquely
+and restriction gives the specified bijection on isomorphism classes.
+The original Borel-intersection comparison remains explicit.
+
+Blueprint: unitary_shimura.pseudospherical_extension_on_split_cartan
+-/
+theorem exists_pseudospherical_extension_of_geometricallyAlmostSimple
+    (hG : IsGeometricallyAlmostSimple ℝ ℂ G) :
+    let A := borelThetaIntersection θ B
+    let Kt := C.preimage (cartanFixedSubgroup θ)
+    let Mt := C.preimage (compactCartanIntersection θ B)
+    ∃ (nA nK : ℕ) (cA : ChartedSpace (Fin nA → ℝ) A) (cK : ChartedSpace (Fin nK → ℝ) Kt),
+      let := cA
+      let := cK
+      let IA := 𝓘(ℝ, Fin nA → ℝ)
+      let IK := 𝓘(ℝ, Fin nK → ℝ)
+      ∃ (hLA : LieGroup IA ∞ A) (hLK : LieGroup IK ∞ Kt) (hcomp : CompactSpace Kt),
+        let := hLA
+        let := hLK
+        let := hcomp
+        ∃ (a : LieSubalgebra ℝ 𝔤[G]) (ha : a.IsCartanSubalgebra)
+          (hs : ContMDiff (Chart G) (Chart G) ∞ θ)
+          (hsi : ContMDiff (Chart G) (Chart G) ∞ θ.symm),
+          let := ha
+          ∃ (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤[G]) (rot : a.root → ℝ → Kt)
+            (hR : IsNormalizedRootFamily (IG := Chart G) (IK := IK) (IA := IA)
+              C B (cartanFixedSubgroup θ) (compactCartanIntersection θ B) θ hs hsi a φ rot),
+            (∀ (V : Type u) [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+              (hV : Module.Finite ℂ V) (δ : Representation ℂ Mt V),
+              IsPseudosphericalMType hR δ → ∃! σ : Representation ℂ Kt V,
+                isSmoothHalfLevelExtension (q := nK) hV (coveredCartanInclusion hR)
+                  (compactRootVectors hR) δ σ) ∧
+            ∃ q : {τ : CompactType (I := IK) (K := Kt) // IsPseudosphericalCompactType hR τ} ≃
+                Quotient (isIsomorphicSetoid (pseudosphericalCartanRepresentations hR).FullSubcategory),
+              ∀ τ : (pseudosphericalCompactRepresentations hR).FullSubcategory,
+                let res := Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)
+                ∃ hres : pseudosphericalCartanRepresentations hR (res.obj τ.obj),
+                  q ⟨compactTypeMk τ.obj τ.property.choose τ.property.choose_spec.1,
+                    (hasCompactTypeLevelAtMost_mk (compactRootVectors hR) (1 / 2)
+                      τ.obj τ.property.choose τ.property.choose_spec.1).mpr τ.property.choose_spec.2⟩ =
+                    Quotient.mk _ ⟨res.obj τ.obj, hres⟩ := by
+  let := isSimple_realLie_of_geometricallyAlmostSimple_of_compactRealForm G hG ϑ hϑ θ hθ hc
+  exact exists_pseudospherical_extension_on_splitCartan G P hP hT ϑ hϑ θ hθ B hA hc C hp
+
+section OriginalProposition
+
+omit [IsKilling ℝ 𝔤[G]] [LieAlgebra.IsSimple ℝ 𝔤[G]] in
+local instance originalExtensionSmooth : Smooth (G.X.left ↘ Spec R) := ‹Smooth G.X.hom›
+omit [IsKilling ℝ 𝔤[G]] [LieAlgebra.IsSimple ℝ 𝔤[G]] in
+local instance originalExtensionAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) := {
+  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
+  toLocallyOfFiniteType := inferInstance }
+
+omit [IsKilling ℝ 𝔤[G]] [LieAlgebra.IsSimple ℝ 𝔤[G]] in
+include ϑ hϑ hθ hc hp in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 4500000 in
+/-- Proposition 5.2 of ABPTV. The given group, geometric Borel,
+Cartan involution, compact real form and connected cover are retained.
+The original Borel/Cartan comparison is constructed inside the proof rather
+than added as a hypothesis. The compatible split maximal torus is constructed from the given algebraic Borel and involution.
+
+Blueprint: unitary_shimura.pseudospherical_extension
+-/
+theorem exists_original_pseudospherical_compact_extension
+    (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
+    (B₀ : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀) :
+    let Q := subgroupSchemePoints G B₀ S
+    let A := borelThetaIntersection θ Q
+    let Kt := C.preimage (cartanFixedSubgroup θ)
+    let Mt := C.preimage (compactCartanIntersection θ Q)
+    ∃ (nA nK : ℕ) (cA : ChartedSpace (Fin nA → ℝ) A) (cK : ChartedSpace (Fin nK → ℝ) Kt),
+      let := cA
+      let := cK
+      let IA := 𝓘(ℝ, Fin nA → ℝ)
+      let IK := 𝓘(ℝ, Fin nK → ℝ)
+      ∃ (hLA : LieGroup IA ∞ A) (hLK : LieGroup IK ∞ Kt) (hcomp : CompactSpace Kt),
+        let := hLA
+        let := hLK
+        let := hcomp
+        ∃ (a : LieSubalgebra ℝ 𝔤[G]) (ha : a.IsCartanSubalgebra)
+          (hs : ContMDiff (Chart G) (Chart G) ∞ θ)
+          (hsi : ContMDiff (Chart G) (Chart G) ∞ θ.symm),
+          let := ha
+          ∃ (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤[G]) (rot : a.root → ℝ → Kt)
+            (hR : IsNormalizedRootFamily (IG := Chart G) (IK := IK) (IA := IA)
+              C Q (cartanFixedSubgroup θ) (compactCartanIntersection θ Q) θ hs hsi a φ rot),
+            (∀ (V : Type u) [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+              (hV : Module.Finite ℂ V) (δ : Representation ℂ Mt V),
+              IsPseudosphericalMType hR δ → ∃! σ : Representation ℂ Kt V,
+                isSmoothHalfLevelExtension (q := nK) hV (coveredCartanInclusion hR)
+                  (compactRootVectors hR) δ σ) ∧
+            ∃ q : {τ : CompactType (I := IK) (K := Kt) // IsPseudosphericalCompactType hR τ} ≃
+                Quotient (isIsomorphicSetoid (pseudosphericalCartanRepresentations hR).FullSubcategory),
+              ∀ τ : (pseudosphericalCompactRepresentations hR).FullSubcategory,
+                let res := Action.res (FGModuleCat ℂ) (coveredCartanInclusion hR)
+                ∃ hres : pseudosphericalCartanRepresentations hR (res.obj τ.obj),
+                  q ⟨compactTypeMk τ.obj τ.property.choose τ.property.choose_spec.1,
+                    (hasCompactTypeLevelAtMost_mk (compactRootVectors hR) (1 / 2)
+                      τ.obj τ.property.choose τ.property.choose_spec.1).mpr τ.property.choose_spec.2⟩ =
+                    Quotient.mk _ ⟨res.obj τ.obj, hres⟩ := by
+  classical
+  have hGobj : Grp.mk (G.X.left.asOver (Spec R)) = G := by rfl
+  have hsimple' := hG.isGeometricallyAlmostSimple
+  have hsplit' := hG.hasSplitMaximalTorus
+  have hsimple : IsGeometricallyAlmostSimple ℝ ℂ G := hGobj ▸ hsimple'
+  have hsplit : HasSplitMaximalTorus ℝ ℂ G := hGobj ▸ hsplit'
+  let : GeometricallyConnected G.X.hom := ‹GeometricallyConnected (G.X.left ↘ Spec R)›
+  obtain ⟨T, hT, hSplit, hTB, hstable⟩ :=
+    exists_original_compatible_splitMaximalTorus G hsimple hsplit B₀ hB ϑ hϑ θ hθ hc
+  have hA := borelThetaIntersection_geometricBorel_eq_stable_splitTorus
+    G T B₀ hT hSplit hB hTB ϑ hϑ θ hθ hc hstable
+  exact exists_pseudospherical_extension_of_geometricallyAlmostSimple
+    G T hT hSplit ϑ hϑ θ hθ (subgroupSchemePoints G B₀ S) hA hc C hp hsimple
+
+end OriginalProposition
 
 end Extension
 

@@ -16,6 +16,34 @@ open Topology
 
 namespace Langlands.RealCoveringGroups
 
+/-- A Cartan retraction with connected kernel preserves the ambient
+identity component.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem cartanRetraction_mem_identityComponent_of_connected_kernel
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (B M : Subgroup G) (hMB : M ≤ B) (m : B →* M)
+    (hret : ∀ x : M, m (Subgroup.inclusion hMB x) = x)
+    [ConnectedSpace m.ker] (b : B) (hb : (b : G) ∈ Subgroup.connectedComponentOfOne G) :
+    (m b : G) ∈ Subgroup.connectedComponentOfOne G := by
+  let t : m.ker := ⟨b * (Subgroup.inclusion hMB (m b))⁻¹, by
+    rw [MonoidHom.mem_ker, map_mul, map_inv, hret, mul_inv_cancel]⟩
+  have ht : t ∈ connectedComponent (1 : m.ker) := by
+    rw [PreconnectedSpace.connectedComponent_eq_univ]
+    exact Set.mem_univ _
+  have hc : Continuous (fun x : m.ker ↦ ((x : B) : G)) :=
+    continuous_subtype_val.comp continuous_subtype_val
+  have htG : ((t : B) : G) ∈ Subgroup.connectedComponentOfOne G := by
+    change ((t : B) : G) ∈ connectedComponent (1 : G)
+    simpa only [Subgroup.coe_one] using hc.mapsTo_connectedComponent (1 : m.ker) ht
+  have hprod : ((t : B) : G) * (m b : G) = (b : G) := by
+    change (b : G) * (m b : G)⁻¹ * (m b : G) = (b : G)
+    rw [mul_assoc, inv_mul_cancel, mul_one]
+  rw [eq_inv_mul_iff_mul_eq.mpr hprod]
+  exact (Subgroup.connectedComponentOfOne G).mul_mem
+    ((Subgroup.connectedComponentOfOne G).inv_mem htG) hb
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
 /-- Restriction of the original retraction to the identity component

@@ -1,7 +1,5 @@
 """Render ABPTV section catalogues using the existing theorem pages."""
 
-from collections import Counter
-from datetime import date
 from html import escape
 import json
 import os
@@ -98,6 +96,9 @@ def prepare_paper_sections(site: Path, *, knowledge_root: Path = KNOWLEDGE) -> N
             destination = destinations[resolved]
         elif resolved in entries:
             destination = site / entries[resolved]["href"]
+        elif (resolved.parent == (knowledge_root / "paper").resolve()
+              and re.fullmatch(r"[0-9]{2}\.md", resolved.name) and resolved.is_file()):
+            destination = overview.with_name(f"abptv_{resolved.stem}.html")
         elif resolved.name == "topics.md" and resolved.is_file():
             destination = site / resolved.parent.name.replace(".", "/") / "index.html"
         elif resolved.suffix == ".md" and resolved.is_file():
@@ -171,43 +172,22 @@ def prepare_paper_sections(site: Path, *, knowledge_root: Path = KNOWLEDGE) -> N
             output.append("</ul>")
         return "\n".join(output)
 
-    counts = Counter(entry["status"] for entry in entries.values())
     body = [
-        "<h1>ABPTV: results by paper section</h1>",
+        "<h1>Supporting mathematical entries</h1>",
         '<section id="abptv-graph-link" aria-label="ABPTV dependency graph">',
         f'<p><a href="../../dep_graph_document.html?topic={TOPIC}">Open the dependency graph</a></p>',
         "</section>",
-        '<div class="topic-meta"><p>'
-        f'{counts["proved"]} proved results; {counts["formalized"]} formalized definitions; '
-        f'{counts["staged"]} proposed entries.</p></div>',
-        f'<p>Catalogue updated {date.today().isoformat()}.</p>',
-        "<p>General prerequisites precede the paper sections. Every proved statement retains "
-        "its stated hypotheses.</p>",
-        '<table class="paper-sections"><thead><tr><th scope="col">Part</th><th scope="col">Proved</th>'
-        '<th scope="col">Definitions</th><th scope="col">Proposed</th></tr></thead><tbody>',
+        '<ul>',
     ]
     for catalogue in catalogues:
         if catalogue.parent.parent != catalogue_root:
             continue
         title = catalogue.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
-        section = catalogue.parent.name
-        section_counts = Counter(
-            entry["status"] for source, entry in entries.items() if section in source.parts
-        )
         relative = catalogue.relative_to(catalogue_root).as_posix()
         body.append(
-            f'<tr><td><a href="{href(relative, catalogue_root / "topics.md")}">'
-            f'{escape(title)}</a></td><td>{section_counts["proved"]}</td>'
-            f'<td>{section_counts["formalized"]}</td><td>{section_counts["staged"]}</td></tr>'
+            f'<li><a href="{href(relative, catalogue_root / "topics.md")}">{escape(title)}</a></li>'
         )
-    body += [
-        "</tbody></table>",
-        "<p>Sections 9 and 11 refer to the shared petite-constituent assertion in Section 12; "
-        "their zero counts do not indicate completed proofs.</p>",
-        "<p>A formalized definition does not establish existence. Proposed entries include "
-        "outstanding proofs and constructions and the explicitly conjectural correspondence. "
-        "The admitted root-rotation proof overview is recorded separately.</p>",
-    ]
+    body.append('</ul>')
     numbered = numbered_blueprint(knowledge_root, overview, entries,
                                   f"../../dep_graph_document.html?topic={TOPIC}")
 

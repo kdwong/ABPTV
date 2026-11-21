@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanRootTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OddTypeBStronglyOrthogonal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompactRootReflection
 import LanglandsLean.AlgebraicGroups.RootData.ShortRootDifferences
@@ -22,92 +23,6 @@ local instance originalIdealOddShortCorootRegularity :
   rw [minSmoothness_of_isRCLikeNormedField]
   exact ENat.LEInfty.out⟩
 
-private theorem odd_ideal_rootEquiv_to_realCartan
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    [IsKilling ℂ (ℂ ⊗[ℝ] L)]
-    (a b : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
-    (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
-    (hbc : complexifiedLieSubalgebra b = (complexifiedLieSubalgebra a).map c.toLieHom) :
-    ∃ f : a.root ≃ (complexifiedLieSubalgebra b).root,
-      (∀ i, ((IsKilling.coroot (f i).1 : complexifiedLieSubalgebra b) : ℂ ⊗[ℝ] L) =
-        c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot i.1 : a) : L))) ∧
-      (∀ i j, (IsKilling.rootSystem a).pairingIn ℤ i j =
-        (IsKilling.rootSystem (complexifiedLieSubalgebra b)).pairingIn ℤ (f i) (f j)) ∧
-      ∀ i, ((IsKilling.rootSystem a).posRootForm ℤ).rootLength i =
-        ((IsKilling.rootSystem (complexifiedLieSubalgebra b)).posRootForm ℤ).rootLength (f i) := by
-  let aC := complexifiedLieSubalgebra a
-  let : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-  let t := aC.map c.toLieHom
-  let : t.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
-  obtain ⟨f, _, hcor, hpair, hlen⟩ := exists_cayleyCartan_rootEquiv_preserves_length a c
-  have hresult (d : LieSubalgebra ℂ (ℂ ⊗[ℝ] L)) (hd : d = t) [d.IsCartanSubalgebra] :
-      ∃ g : a.root ≃ d.root,
-        (∀ i, ((IsKilling.coroot (g i).1 : d) : ℂ ⊗[ℝ] L) =
-          c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot i.1 : a) : L))) ∧
-        (∀ i j, (IsKilling.rootSystem a).pairingIn ℤ i j =
-          (IsKilling.rootSystem d).pairingIn ℤ (g i) (g j)) ∧
-        ∀ i, ((IsKilling.rootSystem a).posRootForm ℤ).rootLength i =
-          ((IsKilling.rootSystem d).posRootForm ℤ).rootLength (g i) := by
-    subst d
-    exact ⟨f, hcor, hpair, hlen⟩
-  exact hresult (complexifiedLieSubalgebra b) hbc
-
-private theorem odd_ideal_root_sub_eq_of_pairingIn_eq
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    [IsKilling ℂ (ℂ ⊗[ℝ] L)]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (b : LieSubalgebra ℂ (ℂ ⊗[ℝ] L)) [b.IsCartanSubalgebra]
-    (f : a.root ≃ b.root)
-    (hpair : ∀ i j, (IsKilling.rootSystem a).pairingIn ℤ i j =
-      (IsKilling.rootSystem b).pairingIn ℤ (f i) (f j))
-    (i j k : a.root)
-    (hsub : (IsKilling.rootSystem a).root k =
-      (IsKilling.rootSystem a).root i - (IsKilling.rootSystem a).root j) :
-    ((f k).1 : b →ₗ[ℂ] ℂ) = ((f i).1 : b →ₗ[ℂ] ℂ) - ((f j).1 : b →ₗ[ℂ] ℂ) := by
-  let P := IsKilling.rootSystem a
-  let Q := IsKilling.rootSystem b
-  let D : b →ₗ[ℂ] ℂ := (f k).1 - ((f i).1 : b →ₗ[ℂ] ℂ) + ((f j).1 : b →ₗ[ℂ] ℂ)
-  have hzero (r : a.root) : D (Q.coroot (f r)) = 0 := by
-    have hz : P.pairingIn ℤ k r = P.pairingIn ℤ i r - P.pairingIn ℤ j r := by
-      apply FaithfulSMul.algebraMap_injective ℤ ℝ
-      rw [map_sub, P.algebraMap_pairingIn, P.algebraMap_pairingIn, P.algebraMap_pairingIn]
-      exact LinearMap.congr_fun hsub (IsKilling.coroot r.1)
-    change Q.pairing (f k) (f r) - Q.pairing (f i) (f r) + Q.pairing (f j) (f r) = 0
-    rw [← Q.algebraMap_pairingIn ℤ (f k) (f r),
-      ← Q.algebraMap_pairingIn ℤ (f i) (f r),
-      ← Q.algebraMap_pairingIn ℤ (f j) (f r),
-      ← hpair k r, ← hpair i r, ← hpair j r, hz, map_sub]
-    ring
-  have hle : Submodule.span ℂ (Set.range Q.coroot) ≤ D.ker := by
-    apply Submodule.span_le.mpr
-    rintro _ ⟨q, rfl⟩
-    obtain ⟨r, rfl⟩ := f.surjective q
-    exact hzero r
-  have hD : D = 0 := by
-    apply LinearMap.ker_eq_top.mp
-    apply top_unique
-    rw [← RootPairing.IsRootSystem.span_coroot_eq_top (P := Q)]
-    exact hle
-  have hid : D = ((f k).1 : b →ₗ[ℂ] ℂ) -
-      (((f i).1 : b →ₗ[ℂ] ℂ) - ((f j).1 : b →ₗ[ℂ] ℂ)) := by
-    dsimp only [D]
-    abel
-  exact sub_eq_zero.mp (hid.symm.trans hD)
-
-private theorem odd_ideal_noncompact_of_coroot_eq
-    {V : Type*} [LieRing V] [LieAlgebra ℂ V] [FiniteDimensional ℂ V] [IsKilling ℂ V]
-    (b d : LieSubalgebra ℂ V) [b.IsCartanSubalgebra] [d.IsCartanSubalgebra]
-    (hbd : b = d) (α : b.root) (β : d.root)
-    (hcor : ((IsKilling.coroot α.1 : b) : V) = ((IsKilling.coroot β.1 : d) : V))
-    (θ : V ≃ₗ⁅ℂ⁆ V) (hNC : ∀ z ∈ rootSpace b (α.1 : b → ℂ), θ z = -z) :
-    ∀ z ∈ rootSpace d (β.1 : d → ℂ), θ z = -z := by
-  subst d
-  have hEq : α = β := by
-    apply (IsKilling.rootSystem b).coroot.injective
-    exact Subtype.ext hcor
-  subst β
-  exact hNC
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -268,14 +183,14 @@ theorem exists_compact_ideal_conjugates_odd_b_noncompact_short_coroot
         · rintro ⟨x, hx, rfl⟩
           exact ⟨c x, ⟨x, hx, rfl⟩, rfl⟩
   obtain ⟨f, hcorf, hpairf, hlenf⟩ :=
-    odd_ideal_rootEquiv_to_realCartan a b c' hbc
+    exists_rootEquiv_to_realCartan_of_complex_map a b c' hbc
   have hcs : ((IsKilling.coroot (f j).1 : bC) : ℂ ⊗[ℝ] Q) =
       AC (Complex.I ⊗ₜ[ℝ] Z j) := by
     rw [hcorf]
     change AC (c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : Q))) = _
     rw [(hc j hj).1]
   have hNCs : ∀ z ∈ rootSpace bC ((f j).1 : bC → ℂ), ϑC z = -z := by
-    apply odd_ideal_noncompact_of_coroot_eq t' bC hMap (F β) (f j) ?_ ϑC hNC'
+    apply noncompact_of_coroot_eq_of_cartan_eq t' bC hMap (F β) (f j) ?_ ϑC hNC'
     exact (hcorF β).trans ((congrArg AC hcor).trans hcs.symm)
   have hfixed₁ (x : Q) (hx : x ∈ b₁) : θQ x = x := by
     have hxT : x ∈ Submodule.span ℝ (Z '' (↑S : Set a.root)) := hbT ▸ hx
@@ -336,7 +251,7 @@ theorem exists_compact_ideal_conjugates_odd_b_noncompact_short_coroot
       P B coords scale hscale
         (fun i k ↦ by by_cases h : i = k <;> simpa [h] using hform i k)
         hroots j r hjshort hrshort (Ne.symm hrj) hneg
-  have hdiff := odd_ideal_root_sub_eq_of_pairingIn_eq a bC f hpairf j r δ hδ
+  have hdiff := root_sub_eq_of_pairingIn_eq a bC f hpairf j r δ hδ
   have hδjZ : P.pairingIn ℤ δ j = 2 := by
     have h := (P.algebraMap_pairingIn ℤ δ j).trans hδj
     change (P.pairingIn ℤ δ j : ℝ) = 2 at h

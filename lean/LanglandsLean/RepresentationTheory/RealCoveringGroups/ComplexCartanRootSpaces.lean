@@ -95,7 +95,8 @@ theorem complexification_eq_parts {V : Type*} [AddCommGroup V] [Module ℝ V] (z
       simp only [map_add, TensorProduct.tmul_add]
       rw [← add_add_add_comm, ← hz, ← hw]
 
-private def complexificationLieHom {U V : Type*}
+/-- Scalar extension of a real Lie algebra homomorphism. -/
+def complexificationLieHom {U V : Type*}
     [LieRing U] [LieAlgebra ℝ U] [LieRing V] [LieAlgebra ℝ V] (f : U →ₗ⁅ℝ⁆ V) :
     (ℂ ⊗[ℝ] U) →ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] V) where
   toLinearMap := f.toLinearMap.baseChange ℂ
@@ -302,12 +303,12 @@ theorem complexifiedLieSubalgebra_linearMap_eq_zero_of_one_tmul
   have hv : f vC = 0 := hf v vC.property
   rw [hz, map_add, map_smul, hu, hv, smul_zero, add_zero]
 
-private def complexifiedRootFunctional (a : LieSubalgebra ℝ L) (r : a → ℝ)
+def complexifiedRootFunctional (a : LieSubalgebra ℝ L) (r : a → ℝ)
     (z : complexifiedLieSubalgebra a) : ℂ :=
   let h := (mem_complexifiedLieSubalgebra_iff a z).mp z.property
   (r ⟨_, h.1⟩ : ℂ) + (r ⟨_, h.2⟩ : ℂ) * Complex.I
 
-private theorem complexifiedRootFunctional_one_tmul (a : LieSubalgebra ℝ L)
+theorem complexifiedRootFunctional_one_tmul (a : LieSubalgebra ℝ L)
     (r : a →ₗ[ℝ] ℝ) (v : a) (hv : (1 : ℂ) ⊗ₜ[ℝ] (v : L) ∈ complexifiedLieSubalgebra a) :
     complexifiedRootFunctional a r ⟨_, hv⟩ = (r v : ℂ) := by
   have hr : complexificationPart Complex.reLm ((1 : ℂ) ⊗ₜ[ℝ] (v : L)) = v := by
@@ -319,16 +320,15 @@ private theorem complexifiedRootFunctional_one_tmul (a : LieSubalgebra ℝ L)
   simp
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem one_tmul_mem_complexified_rootSpace
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    (r : a → ℝ) {X : L} (hX : X ∈ rootSpace a r) :
+/-- An ordinary real adjoint weight extends to an ordinary complex adjoint weight. -/
+theorem one_tmul_mem_complexified_weightSpace
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra]
+    (r : a → ℝ) {X : L} (hX : X ∈ weightSpace L r) :
     let b := complexifiedLieSubalgebra a
     letI : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-    (1 : ℂ) ⊗ₜ[ℝ] X ∈ rootSpace b (complexifiedRootFunctional a r) := by
+    (1 : ℂ) ⊗ₜ[ℝ] X ∈ weightSpace (ℂ ⊗[ℝ] L) (complexifiedRootFunctional a r) := by
   intro b
   let hb : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-  apply weightSpace_le_genWeightSpace
   apply (mem_weightSpace _ _).mpr
   intro z
   obtain ⟨hr, hi⟩ := (mem_complexifiedLieSubalgebra_iff a z).mp z.property
@@ -336,8 +336,8 @@ private theorem one_tmul_mem_complexified_rootSpace
   let v : a := ⟨complexificationPart Complex.imLm z, hi⟩
   have hz : (z : ℂ ⊗[ℝ] L) = (1 : ℂ) ⊗ₜ[ℝ] (u : L) + Complex.I ⊗ₜ[ℝ] (v : L) :=
     complexification_eq_parts (z : ℂ ⊗[ℝ] L)
-  have hu : ⁅(u : L), X⁆ = r u • X := IsKilling.lie_eq_smul_of_mem_rootSpace hX u
-  have hv : ⁅(v : L), X⁆ = r v • X := IsKilling.lie_eq_smul_of_mem_rootSpace hX v
+  have hu : ⁅(u : L), X⁆ = r u • X := (mem_weightSpace _ _).mp hX u
+  have hv : ⁅(v : L), X⁆ = r v • X := (mem_weightSpace _ _).mp hX v
   change ⁅(z : ℂ ⊗[ℝ] L), (1 : ℂ) ⊗ₜ[ℝ] X⁆ =
     ((r u : ℂ) + (r v : ℂ) * Complex.I) • ((1 : ℂ) ⊗ₜ[ℝ] X)
   rw [hz, add_lie, LieAlgebra.ExtendScalars.bracket_tmul, LieAlgebra.ExtendScalars.bracket_tmul,
@@ -348,9 +348,51 @@ private theorem one_tmul_mem_complexified_rootSpace
   rw [mul_one ((r v : ℂ) * Complex.I)]
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem exists_real_root_of_complexified_root
+theorem one_tmul_mem_complexified_rootSpace
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
     [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L] :
+    (r : a → ℝ) {X : L} (hX : X ∈ rootSpace a r) :
+    let b := complexifiedLieSubalgebra a
+    letI : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    (1 : ℂ) ⊗ₜ[ℝ] X ∈ rootSpace b (complexifiedRootFunctional a r) := by
+  intro b
+  let : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+  apply weightSpace_le_genWeightSpace
+  apply one_tmul_mem_complexified_weightSpace a r
+  exact (mem_weightSpace _ _).mpr (IsKilling.lie_eq_smul_of_mem_rootSpace hX)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- If ordinary adjoint weights span over the reals, their scalar extensions
+span over the complex numbers. -/
+theorem iSup_complexified_weightSpace_eq_top
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra]
+    {ι : Type*} (χ : ι → a → ℝ)
+    (hspan : ⨆ i, (weightSpace L (χ i)).toSubmodule = ⊤) :
+    ⨆ i, (weightSpace (ℂ ⊗[ℝ] L) (complexifiedRootFunctional a (χ i))).toSubmodule = ⊤ := by
+  let W : Submodule ℂ (ℂ ⊗[ℝ] L) :=
+    ⨆ i, (weightSpace (ℂ ⊗[ℝ] L) (complexifiedRootFunctional a (χ i))).toSubmodule
+  let J := TensorProduct.mk ℝ ℂ L 1
+  have hJ : (⊤ : Submodule ℝ L) ≤ (W.restrictScalars ℝ).comap J := by
+    rw [← hspan]
+    apply iSup_le
+    intro i x hx
+    exact Submodule.mem_iSup_of_mem i (one_tmul_mem_complexified_weightSpace a (χ i) hx)
+  suffices h : ∀ x, x ∈ W from top_unique fun x _ ↦ h x
+  intro x
+  induction x using TensorProduct.induction_on with
+  | zero => exact W.zero_mem
+  | tmul s x =>
+    rw [TensorProduct.tmul_eq_smul_one_tmul]
+    exact W.smul_mem s (hJ (Submodule.mem_top : x ∈ (⊤ : Submodule ℝ L)))
+  | add x y hx hy => exact W.add_mem hx hy
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Every complex root is the extension of a real root if the real adjoint
+root spaces are ordinary weight spaces. -/
+theorem exists_real_root_of_complexified_root_of_rootSpace_eq_weightSpace
+    [FiniteDimensional ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (hweight : ∀ r, rootSpace a r = weightSpace L r) :
     let b := complexifiedLieSubalgebra a
     letI : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
     ∀ β : b.root, ∃ α : a.root, (β.1 : b → ℂ) = complexifiedRootFunctional a (α.1 : a → ℝ) := by
@@ -369,7 +411,8 @@ private theorem exists_real_root_of_complexified_root
     intro r x hx
     change J x ∈ T
     exact (le_iSup (fun s : Weight ℝ a L ↦ rootSpace b (q s)) r)
-      (one_tmul_mem_complexified_rootSpace a _ hx)
+      (weightSpace_le_genWeightSpace _ _
+        (one_tmul_mem_complexified_weightSpace a _ (hweight _ ▸ hx)))
   have hTop : T = ⊤ := by
     suffices h : ∀ z, z ∈ T from top_unique fun z _ ↦ h z
     intro z
@@ -394,6 +437,19 @@ private theorem exists_real_root_of_complexified_root
     funext z
     simp [q, complexifiedRootFunctional, show (r : a → ℝ) = 0 from hz]
   exact ⟨⟨r, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr₀⟩⟩, hr.symm⟩
+
+set_option backward.isDefEq.respectTransparency false in
+theorem exists_real_root_of_complexified_root
+    [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L] :
+    let b := complexifiedLieSubalgebra a
+    letI : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    ∀ β : b.root, ∃ α : a.root, (β.1 : b → ℂ) = complexifiedRootFunctional a (α.1 : a → ℝ) := by
+  apply exists_real_root_of_complexified_root_of_rootSpace_eq_weightSpace a
+  intro r
+  exact le_antisymm
+    (fun x hx ↦ (mem_weightSpace _ _).mpr (IsKilling.lie_eq_smul_of_mem_rootSpace hx))
+    (weightSpace_le_genWeightSpace L r)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Every root of an automorphic image of a complexified split Cartan,
@@ -739,5 +795,21 @@ theorem conjugate_parts_mem_opposite_rootSpace
   change ⁅(z : ℂ ⊗[ℝ] L), F⁆ = (-β.1 z) • F
   rw [neg_smul]
   exact eq_neg_of_add_eq_zero_left hz
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Every root of the actual complexified split Cartan restricts to a real
+root on the original real tensor generators. -/
+theorem exists_real_root_on_complexified_cartan
+    [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L] :
+    let b := complexifiedLieSubalgebra a
+    letI : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+    ∀ β : b.root, ∃ α : a.root, ∀ X : a,
+      ∀ hX : (1 : ℂ) ⊗ₜ[ℝ] (X : L) ∈ b, β.1 ⟨_, hX⟩ = (α.1 X : ℂ) := by
+  intro b β
+  let hb : b.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
+  obtain ⟨α, hα⟩ := exists_real_root_of_complexified_root a β
+  exact ⟨α, fun X hX ↦ (congrFun hα ⟨_, hX⟩).trans
+    (complexifiedRootFunctional_one_tmul a (α.1 : a →ₗ[ℝ] ℝ) X hX)⟩
 
 end Langlands.RealCoveringGroups

@@ -246,6 +246,40 @@ noncomputable def charLatticeMap (f : A →ₐc[k] B) :
         exact map_mul (Bialgebra.TensorProduct.map (BialgHom.id E E) f)
           x.val y.val }
 
+@[simp]
+theorem charLatticeMap_id :
+    charLatticeMap k E (BialgHom.id k A) = AddMonoidHom.id (CharLattice E (E ⊗[k] A)) := by
+  have h (z : E ⊗[k] A) :
+      Bialgebra.TensorProduct.map (BialgHom.id E E) (BialgHom.id k A) z = z := by
+    induction z using TensorProduct.induction_on with
+    | zero => simp
+    | tmul e a => rfl
+    | add x y hx hy => simp only [map_add, hx, hy]
+  apply AddMonoidHom.ext
+  intro x
+  apply congrArg Additive.ofMul
+  apply GroupLike.val_injective
+  exact h x.toMul.val
+
+variable {A B} in
+@[simp]
+theorem charLatticeMap_comp {C : Type*} [CommRing C] [HopfAlgebra k C]
+    (f : A →ₐc[k] B) (g : B →ₐc[k] C) :
+    charLatticeMap k E (g.comp f) = (charLatticeMap k E g).comp (charLatticeMap k E f) := by
+  have h (z : E ⊗[k] A) :
+      Bialgebra.TensorProduct.map (BialgHom.id E E) (g.comp f) z =
+        Bialgebra.TensorProduct.map (BialgHom.id E E) g
+          (Bialgebra.TensorProduct.map (BialgHom.id E E) f z) := by
+    induction z using TensorProduct.induction_on with
+    | zero => simp
+    | tmul e a => rfl
+    | add x y hx hy => simp only [map_add, hx, hy]
+  apply AddMonoidHom.ext
+  intro x
+  apply congrArg Additive.ofMul
+  apply GroupLike.val_injective
+  exact h x.toMul.val
+
 variable {A B} in
 /-- The induced lattice map is Galois-equivariant:
 `(γ ⊗ 1) ∘ (1 ⊗ f) = (1 ⊗ f) ∘ (γ ⊗ 1)`.

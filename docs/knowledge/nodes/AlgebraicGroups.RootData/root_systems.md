@@ -2,19 +2,26 @@
 id: root_data.root_systems
 title: Root Systems
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.RootData
 topics:
 - AlgebraicGroups.RootData
 uses:
 - root_data.root_pairing
+lean:
+  repository: mathlib
+  modules:
+  - Mathlib.LinearAlgebra.RootSystem.Defs
+  declarations:
+  - RootPairing.IsRootSystem
 verification:
   definition: accepted
   proof: not_applicable
+  alignment: aligned
 generality:
   reviewed: true
   prompt: "Is the definition stated through Mathlib's abstract root-pairing interface rather than a real Euclidean realization?"
-  verdict: "Yes. A root system is a RootPairing whose roots and coroots span the two ambient modules. Finiteness, crystallographicity, and reducedness are separate hypotheses, exactly as in Mathlib v4.28 and v4.32."
+  verdict: "A root system is a RootPairing whose roots and coroots span the two ambient modules. Finiteness, crystallographicity, and reducedness are separate hypotheses in the pinned Mathlib declaration."
 tags:
 - root-systems
 - root-pairing
@@ -108,6 +115,9 @@ The familiar Euclidean definition is a realization of this interface over
 \(\mathbb R\), not the primary definition.
 
 ## Classification
+
+**Formal proof status.** The spanning condition defining a root system is
+formalized. The classification and its realizations are separate assertions.
 
 Finite reduced crystallographic root systems decompose uniquely into
 irreducible ones, and the irreducible ones are classified by the connected

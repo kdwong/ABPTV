@@ -14,6 +14,7 @@ uses:
 - unitary_shimura.compact_cover_connectedness
 - unitary_shimura.covering_cartan_endpoint_generation
 - unitary_shimura.normalized_algebraic_root_family
+- unitary_shimura.root_endpoint_and_weyl_comparisons
 - unitary_shimura.semisimple_root_normalization
 - tori.cocharacter_differential
 lean:
@@ -22,11 +23,28 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
   declarations:
   - Langlands.RealCoveringGroups.exists_normalized_family_on_splitCartan
+  - Langlands.RealCoveringGroups.exists_rankOneRotation_monodromy_family_on_splitCartan
 verification:
   alignment: pending
 ---
 
 # The normalized root family on the original split Cartan
+
+If the real Lie algebra is simple, the normalized family also computes
+the full-rotation lifts in every connected double cover of $G(\mathbb R)$.
+The lift starting at the identity is nonclosed precisely at the long
+roots, with all roots included in type $G_2$. The same family identifies
+the split torus differential with the Cartan and gives the positive and
+negative root-space conditions for the differentials of its rank-one
+homomorphisms. The latter conditions follow from the normalization of
+the upper root vector and the Cartan involution, which negates the split
+Cartan and exchanges the two root spaces.
+For a prescribed connected double cover the same family supplies the
+lifted half-turns in the finite compact Cartan inverse image. These
+half-turns generate that inverse image. Conjugation by a lifted quarter
+turn reflects the root index, with a possible reversal of the rotation
+parameter. The reflection identity holds for the lifted curves by
+uniqueness of lifting from the identity.
 
 **Proposition.** Let $G$ be a smooth, geometrically connected affine
 algebraic group over $\mathbb R$ with semisimple real Lie algebra

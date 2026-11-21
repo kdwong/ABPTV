@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacter
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
 import Mathlib.RepresentationTheory.FiniteIndex
 import Mathlib.RepresentationTheory.Maschke
 import Mathlib.RepresentationTheory.FDRep
@@ -6,8 +6,8 @@ import Mathlib.RepresentationTheory.FDRep
 /-!
 # Existence of irreducible representations with a prescribed central character
 
-For every finite group, each complex character of its center is the central character
-of an irreducible finite-dimensional complex representation.
+If the center of a group has finite index, each complex character of the center
+is the central character of an irreducible finite-dimensional complex representation.
 
 ## Knowledge base
 
@@ -64,13 +64,69 @@ theorem has_central_character_coind (χ : Subgroup.center E →* ℂˣ) :
   rw [← (z.property.comm x).eq]
   exact (f.2 z x).trans (centralCharacterRepresentation_apply χ z (f.1 x))
 
+/-- Evaluation on representatives of the right cosets identifies coinduction
+with the space of functions on those cosets, after choosing representatives. -/
+noncomputable def coindEquivRightCosets
+    {E A : Type*} [Group E] [AddCommGroup A] [Module ℂ A]
+    (S : Subgroup E) (σ : Representation ℂ S A) :
+    Representation.coindV S.subtype σ ≃ₗ[ℂ] (Quotient (QuotientGroup.rightRel S) → A) := by
+  classical
+  let := QuotientGroup.rightRel S
+  let Q := Quotient (QuotientGroup.rightRel S)
+  choose i hi using (Quotient.mk'_surjective (α := E))
+  let γ (g : E) : S := ⟨g * (i (Quotient.mk' g))⁻¹,
+    QuotientGroup.rightRel_apply.1 (Quotient.eq'.1 (hi (Quotient.mk' g)))⟩
+  have hmk (s : S) (g : E) : Quotient.mk' (s.1 * g) = Quotient.mk' g :=
+    Quotient.eq'.2 (QuotientGroup.rightRel_apply.2 (by simp))
+  have hγ (s : S) (g : E) : γ (s.1 * g) = s * γ g := by
+    ext
+    simp [mul_assoc, γ, hmk]
+  let f : Representation.coindV S.subtype σ →ₗ[ℂ] (Q → A) :=
+    LinearMap.pi fun q ↦ (LinearMap.proj (i q)).comp (Submodule.subtype _)
+  have hf : Function.Bijective f := by
+    constructor
+    · intro a b hab
+      apply Subtype.ext
+      funext g
+      have h := congrFun hab (Quotient.mk' g)
+      change a.1 (i (Quotient.mk' g)) = b.1 (i (Quotient.mk' g)) at h
+      have ha := a.2 (γ g) (i (Quotient.mk' g))
+      have hb := b.2 (γ g) (i (Quotient.mk' g))
+      simpa only [Subgroup.subtype_apply, γ, mul_assoc, inv_mul_cancel, mul_one] using
+        ha.trans ((congrArg (σ (γ g)) h).trans hb.symm)
+    · intro y
+      let x (g : E) : A := σ (γ g) (y (Quotient.mk' g))
+      have hx : x ∈ Representation.coindV S.subtype σ := by
+        intro s g
+        simp [x, ← Module.End.mul_apply, ← map_mul, hmk, hγ]
+      refine ⟨⟨x, hx⟩, ?_⟩
+      funext q
+      change σ (γ (i q)) (y (Quotient.mk' (i q))) = y q
+      have hγi : γ (i q) = 1 := by
+        ext
+        simp [γ, hi]
+      rw [hi, hγi, map_one]
+      rfl
+  exact LinearEquiv.ofBijective f hf
+
+/-- Coinduction from a finite-index subgroup preserves finite dimension. -/
+theorem finiteDimensional_coind_of_finiteIndex
+    {E A : Type*} [Group E] [AddCommGroup A] [Module ℂ A] [FiniteDimensional ℂ A]
+    (S : Subgroup E) [S.FiniteIndex] (σ : Representation ℂ S A) :
+    FiniteDimensional ℂ (Representation.coindV S.subtype σ) := by
+  let : Fintype (E ⧸ S) := Subgroup.fintypeQuotientOfFiniteIndex
+  let : Fintype (Quotient (QuotientGroup.rightRel S)) := Fintype.ofEquiv _
+    (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
+  exact Module.Finite.equiv (coindEquivRightCosets S σ).symm
+
 set_option backward.isDefEq.respectTransparency false in
-/-- Every complex character of the center of a finite group is the central character
-of an irreducible finite-dimensional complex representation.
+/-- Every complex character of the center, when the center has finite index,
+is the central character of an irreducible finite-dimensional complex representation.
 
 Blueprint: unitary_shimura.central_character_existence
 -/
-theorem exists_irreducible_has_central_character [Finite E] (χ : Subgroup.center E →* ℂˣ) :
+theorem exists_irreducible_has_central_character [(Subgroup.center E).FiniteIndex]
+    (χ : Subgroup.center E →* ℂˣ) :
     ∃ W : FDRep ℂ E, Representation.IsIrreducible W.ρ ∧ HasCentralCharacter W.ρ χ := by
   classical
   let χρ := centralCharacterRepresentation χ
@@ -78,6 +134,9 @@ theorem exists_irreducible_has_central_character [Finite E] (χ : Subgroup.cente
   let V := Representation.coindV (Subgroup.center E).subtype χρ
   let ρ : Representation ℂ E V := Representation.coind (Subgroup.center E).subtype χρ
   have hcentral : HasCentralCharacter ρ χ := has_central_character_coind χ
+  have : FiniteDimensional ℂ V :=
+    finiteDimensional_coind_of_finiteIndex (Subgroup.center E) χρ
+  have : IsSemisimpleModule ℂ[E] ρ.asModule := hcentral.isSemisimpleModule
   let f : V := ⟨Rep.indToCoindAux A 1 1, fun z x ↦
     Rep.indToCoindAux_mul_snd 1 x 1 z⟩
   have hf : f ≠ 0 := by

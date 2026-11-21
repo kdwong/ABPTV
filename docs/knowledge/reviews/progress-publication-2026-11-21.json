@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-21",
+  "numbered_statements": 61,
+  "theta_assumptions": [
+    "14.1",
+    "ab-induction",
+    "facts-0-2",
+    "joint-harmonics",
+    "li-results",
+    "przebinda"
+  ],
+  "admitted_results_collapsed_by_default": true,
+  "theta_facts_visible_when_admitted_results_expanded": true,
+  "individual_admission_anchors_preserved": true,
+  "local_links_valid": true,
+  "proposition_12_11_current_scope_present": true,
+  "browser_inspection": "Stopped by the user; not certified."
+}

@@ -1,0 +1,80 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedComplement
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantSymbolRestriction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
+
+/-! # Injectivity of restriction of compact-invariant tensors -/
+
+noncomputable section
+
+open scoped TensorProduct
+
+namespace Langlands.RealCoveringGroups
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1100000 in
+/-- Evaluations from a real form meeting each compact orbit separate
+the compact-invariant tensors on its complexification.
+
+Blueprint: unitary_shimura.distinguished_factor
+-/
+theorem injOn_symmetricPower_restriction_of_real_orbits
+    {K X Y P H : Type*} [Group K] [AddCommGroup X] [Module ℝ X] [Module.Finite ℝ X]
+    [AddCommGroup Y] [Module ℝ Y] [AddCommGroup P] [Module ℂ P]
+    [AddCommGroup H] [Module ℂ H] [Module.Finite ℂ H]
+    (B : LinearMap.BilinForm ℝ X) (hB : B.Nondegenerate)
+    (e : (ℂ ⊗[ℝ] X) ≃ₗ[ℂ] P) (j : Y → X) (c : Y → Module.Dual ℂ H)
+    (p : P →ₗ[ℂ] H)
+    (hp : ∀ y v, c y (p (e v)) = B.baseChange ℂ ((1 : ℂ) ⊗ₜ[ℝ] j y) v)
+    (r : K → X →ₗ[ℝ] X) (hr : ∀ k x y, B (r k x) (r k y) = B x y)
+    (s : Representation ℂ K P) (hs : ∀ k v, s k (e v) = e ((r k).baseChange ℂ v))
+    (horbit : ∀ x, ∃ k y, r k x = j y)
+    (n : ℕ) (R : Representation ℂ K (Sym[ℂ]^n P))
+    (hR : ∀ k (v : Fin n → P), R k (SymmetricPower.tprod ℂ v) =
+      SymmetricPower.tprod ℂ (s k ∘ v))
+    (Q : Sym[ℂ]^n P →ₗ[ℂ] Sym[ℂ]^n H)
+    (hQ : ∀ v : Fin n → P, Q (SymmetricPower.tprod ℂ v) = SymmetricPower.tprod ℂ (p ∘ v)) :
+    Set.InjOn Q {a | ∀ k, R k a = a} := by
+  classical
+  obtain ⟨E, hE, hsep, hcov⟩ := exists_complexified_symbol_evaluation B hB n
+  obtain ⟨T, hT, hTi⟩ := exists_symmetricPower_linearEquiv e n
+  obtain ⟨F, hF, _⟩ := exists_symmetricPower_diagonal_evaluation (V := H) n
+  let L (x : X) := (E x).comp T.symm.toLinearMap
+  apply injOn_linearMap_of_orbit_evaluations (fun k x ↦ r k x) R j L (fun y ↦ F (c y)) Q
+    ?_ ?_ ?_ horbit
+  · intro a ha
+    apply T.symm.injective
+    rw [map_zero]
+    exact hsep _ ha
+  · intro k x a
+    obtain ⟨S, hS, _⟩ := existsUnique_symmetricPower_map ((r k).baseChange ℂ) n
+    have hEq : T.toLinearMap.comp S = (R k).comp T.toLinearMap := by
+      apply LinearMap.ext_on_range (SymmetricPower.span_tprod_eq_top ℂ (Fin n) (ℂ ⊗[ℝ] X))
+      intro v
+      change T (S (SymmetricPower.tprod ℂ v)) = R k (T (SymmetricPower.tprod ℂ v))
+      rw [hS, hT, hT, hR]
+      congr 1
+      funext i
+      exact (hs k (v i)).symm
+    have hEq' : T.symm (R k a) = S (T.symm a) := by
+      apply T.injective
+      rw [T.apply_symm_apply]
+      have h := LinearMap.congr_fun hEq (T.symm a)
+      change T (S (T.symm a)) = R k (T (T.symm a)) at h
+      rw [T.apply_symm_apply] at h
+      exact h.symm
+    change E (r k x) (T.symm (R k a)) = E x (T.symm a)
+    rw [hEq']
+    exact hcov (r k) (hr k) S hS x (T.symm a)
+  · intro y a
+    have he : (F (c y)).comp Q = L (j y) := by
+      apply LinearMap.ext_on_range (SymmetricPower.span_tprod_eq_top ℂ (Fin n) P)
+      intro v
+      change F (c y) (Q (SymmetricPower.tprod ℂ v)) =
+        E (j y) (T.symm (SymmetricPower.tprod ℂ v))
+      rw [hQ, hF, hTi, hE]
+      apply Finset.prod_congr rfl
+      intro i _
+      simpa only [Function.comp_apply, e.apply_symm_apply] using hp y (e.symm (v i))
+    exact LinearMap.congr_fun he a
+
+end Langlands.RealCoveringGroups

@@ -28,6 +28,7 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_intertwines_of_curves
   - Langlands.RealCoveringGroups.periodic_imaginary_differential_eigenvalue
+  - Langlands.RealCoveringGroups.orbit_hasDerivAt_zero
   - Langlands.RealCoveringGroups.two_pi_period_imaginary_eigenvalue
   - Langlands.RealCoveringGroups.four_pi_period_imaginary_eigenvalue
 ---

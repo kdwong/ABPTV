@@ -1,5 +1,22 @@
 # Pinned Lie II dependency for Lean 4.33
 
+## Root classification sources: unverified draft additions
+
+The 85 newly selected Tau Ceti sources for the finite root-system
+classification and the standard B, C, and F4 root data are pinned at
+`2b5dd6bd4220e96206255421178d4f5b51d963a0`. Their original module names,
+copyright notices, and Apache 2.0 license are retained.
+`TauCeti-root-classification-SOURCES.json` lists the exact source selection,
+upstream blob identifiers, and direct Tau Ceti imports. Existing package
+sources were preserved.
+
+These additions have **not** been compiled or admitted as local proof
+dependencies. The upstream Lean version is 4.36.0-rc2; this project remains
+on Lean 4.33.0. Compatibility adaptation and all verification are deferred
+under the user's instruction to draft the entire highest-weight level proof
+before checking it. Earlier verification statements below concern the
+previously selected sources only.
+
 This external package preserves the transitive proof sources of
 `LieGroups.LieII` from [Ramiro Lafuente's lean-LieGroups](https://github.com/ramlaf/lean-LieGroups/tree/a8a082a47a0be44919942743a941c6b46bd07649),
 including the required [DifferentialGeometry sources](https://github.com/ramlaf/differential-geometry/tree/e5037f9aab11133255430d9d7bc4137ef29df238).
@@ -146,3 +163,23 @@ recorded explicitly in the compatibility patch; it adds no hypothesis
 or axiom. All five principal source assertions have only propext,
 Classical.choice and Quot.sound. No highest-weight classification is
 included in this addition.
+
+
+## Verified relative PBW sources
+
+The fifteen sources listed in `TauCeti-pbw-SOURCES.json` are selected from
+Tau Ceti commit `83769e442d55cda9d85b3927a93b286831c595ff`. Their original
+module names, authorship and Apache 2.0 notices are preserved.
+`TauCeti-pbw-compatibility.patch` records the adaptations to the existing
+Lean 4.33.0 and Mathlib revision.
+
+The complete PBW basis and `LieSubalgebra.mulEquiv` identify the tensor
+product of the ordinary enveloping algebras of complementary free Lie
+subalgebras with the ordinary ambient enveloping algebra by multiplication.
+The polynomial representation supplies the linear-independence proof.
+
+All seventeen required modules, including two unchanged local
+prerequisites, were checked with the ordinary Lean kernel. All 401 owned
+declarations use only standard axioms. This supplies the relative PBW
+theorem needed for the outstanding zero-intersection assertion in the
+Section 5 Harish-Chandra projection.

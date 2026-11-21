@@ -172,4 +172,77 @@ theorem original_rootRotation_lieAdjoint_cartan_and_upper
   · rw [hproj, hnat, sl2Rotation_lieAdjoint_upper]
     simp only [map_add, map_smul, normalizedRootGenerator]
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3300000 in
+/-- An isomorphism on Lie algebras induced by the covering projection
+transfers both normalized adjoint formulas to the same lifted rotation.
+
+Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
+-/
+theorem covering_rootRotation_lieAdjoint_cartan_and_upper
+    {E H EG HG EK HK G G₀ K : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [TopologicalSpace H]
+    (I : ModelWithCorners ℝ E H)
+    [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
+    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG] [TopologicalSpace HG]
+    (I₀ : ModelWithCorners ℝ EG HG)
+    [Group G₀] [TopologicalSpace G₀] [ChartedSpace HG G₀] [LieGroup I₀ ∞ G₀]
+    [BoundarylessManifold I₀ G₀] [T2Space G₀]
+    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+    (IK : ModelWithCorners ℝ EK HK) [Group K] [TopologicalSpace K] [ChartedSpace HK K]
+    (i : K →* G) (hi : ContMDiff IK I ∞ i)
+    (q : G →* G₀) (hq : ContMDiff I I₀ ∞ q)
+    (e : GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ GroupLieAlgebra I₀ G₀)
+    (he : ∀ X, e X = LieGroups.homLieDifferential (I := I) (J := I₀) q X)
+    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I₀ G₀)
+    (r : ℝ → K) (hr : IsNormalizedRootRotation (IG := I₀) (IK := IK) (q.comp i) φ r)
+    (Φ : RealCoveringGroup.RealSL 2 →* G₀)
+    (hΦ : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I₀ ∞ Φ)
+    (hdΦ : ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
+      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I₀ Φ 1 X = φ (sl2TangentLieEquiv X)) :
+    let ψ := e.symm.toLieHom.comp φ
+    IsNormalizedRootRotation (IG := I) (IK := IK) i ψ r ∧
+    ∀ t : ℝ,
+      LieGroups.lieAdjoint (I := I) (i (r t)) (ψ sl2H) =
+        Real.cos (2 * t) • ψ sl2H - (2 * Real.sin (2 * t)) • ψ sl2E +
+          Real.sin (2 * t) • normalizedRootGenerator ψ ∧
+      LieGroups.lieAdjoint (I := I) (i (r t)) (ψ sl2E) =
+        (Real.sin (2 * t) / 2) • ψ sl2H + Real.cos (2 * t) • ψ sl2E +
+          Real.sin t ^ 2 • normalizedRootGenerator ψ := by
+  let ψ := e.symm.toLieHom.comp φ
+  have hψ (X) : e (ψ X) = φ X := e.apply_symm_apply (φ X)
+  have hZ : e (normalizedRootGenerator ψ) = normalizedRootGenerator φ :=
+    hψ sl2CompactGenerator
+  have hrot : IsNormalizedRootRotation (IG := I) (IK := IK) i ψ r := by
+    refine ⟨hr.1, hr.2.1, hr.2.2.1, e.injective ?_⟩
+    change e (mfderiv 𝓘(ℝ, ℝ) I (fun t ↦ i (r t)) 0 (1 : ℝ)) =
+      e (normalizedRootGenerator ψ)
+    rw [hZ, he]
+    have hc := mfderiv_comp_apply_of_eq (0 : ℝ)
+      (hq.mdifferentiableAt (x := (1 : G)) (by simp))
+      ((hi.comp hr.1).mdifferentiableAt (x := (0 : ℝ)) (by simp))
+      (show i (r 0) = (1 : G) by rw [hr.2.1, map_one]) (1 : ℝ)
+    exact hc.symm.trans hr.2.2.2
+  refine ⟨hrot, fun t ↦ ?_⟩
+  have h := original_rootRotation_lieAdjoint_cartan_and_upper I₀ IK
+    (q.comp i) (hq.comp hi) φ r hr Φ hΦ hdΦ t
+  have hAd (X : GroupLieAlgebra I G) :
+      e (LieGroups.lieAdjoint (I := I) (i (r t)) X) =
+        LieGroups.lieAdjoint (I := I₀) ((q.comp i) (r t)) (e X) := by
+    rw [he, he X]
+    exact LieGroups.homLieDifferential_adjoint q hq (i (r t)) X
+  constructor
+  · apply e.injective
+    change e (LieGroups.lieAdjoint (I := I) (i (r t)) (ψ sl2H)) =
+      e (Real.cos (2 * t) • ψ sl2H - (2 * Real.sin (2 * t)) • ψ sl2E +
+        Real.sin (2 * t) • normalizedRootGenerator ψ)
+    rw [hAd, map_add, map_sub, map_smul, map_smul, map_smul, hψ, hψ, hZ]
+    exact h.1
+  · apply e.injective
+    change e (LieGroups.lieAdjoint (I := I) (i (r t)) (ψ sl2E)) =
+      e ((Real.sin (2 * t) / 2) • ψ sl2H + Real.cos (2 * t) • ψ sl2E +
+        Real.sin t ^ 2 • normalizedRootGenerator ψ)
+    rw [hAd, map_add, map_add, map_smul, map_smul, map_smul, hψ, hψ, hZ]
+    exact h.2
+
 end Langlands.RealCoveringGroups

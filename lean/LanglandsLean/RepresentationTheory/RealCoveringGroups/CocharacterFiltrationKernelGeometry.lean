@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterPolynomialPowers
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationCoordinateAction
 
 /-!
@@ -399,45 +400,39 @@ theorem existsUnique_specializationKernel_point_of_tangent {G : Grp (Over S)} {n
   exact existsUnique_point_of_nilpotentTangent i B y L d
     (pow_eq_zero_of_le (Nat.le_succ _) hd) hM
 
-private def powerEvaluation {B : Type} [CommRing B] [Algebra ℝ B] (s : B) : Polynomial B →ₐ[ℝ] B :=
-  (Polynomial.aeval s : Polynomial B →ₐ[B] B).restrictScalars ℝ
-
-private def powerTangentEvaluation (B : Type) [CommRing B] [Algebra ℝ B] : Polynomial B →ₐ[ℝ] DualNumber B :=
-  (Polynomial.aeval (DualNumber.eps : DualNumber B) : Polynomial B →ₐ[B] DualNumber B).restrictScalars ℝ
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem polynomialPowerCurve_tangent_baseChange {B D : Type} [CommRing B] [CommRing D]
     [Algebra ℝ B] [Algebra ℝ D] {K : Grp (Over S)}
     (a : B →ₐ[ℝ] D) (x : specOver ℝ B ⟶ K.X) (u : specOver ℝ (Polynomial B) ⟶ K.X)
-    (hu : ∀ q : ℕ, specOverHom ℝ (powerEvaluation (q : B)) ≫ u = x ^ q) :
+    (hu : ∀ q : ℕ, specOverHom ℝ (polynomialEvaluation (q : B)) ≫ u = x ^ q) :
     let w := specOverHom ℝ (Polynomial.mapAlgHom a) ≫ u
-    (∀ q : ℕ, specOverHom ℝ (powerEvaluation (q : D)) ≫ w = (specOverHom ℝ a ≫ x) ^ q) ∧
-      specOverHom ℝ (powerTangentEvaluation D) ≫ w =
-        specOverHom ℝ (dualNumberBaseChange a 1) ≫ specOverHom ℝ (powerTangentEvaluation B) ≫ u := by
+    (∀ q : ℕ, specOverHom ℝ (polynomialEvaluation (q : D)) ≫ w = (specOverHom ℝ a ≫ x) ^ q) ∧
+      specOverHom ℝ (polynomialTangentEvaluation D) ≫ w =
+        specOverHom ℝ (dualNumberBaseChange a 1) ≫ specOverHom ℝ (polynomialTangentEvaluation B) ≫ u := by
   dsimp only
   constructor
   · intro q
-    have he : (powerEvaluation (q : D)).comp (Polynomial.mapAlgHom a) = a.comp (powerEvaluation (q : B)) := by
+    have he : (polynomialEvaluation (q : D)).comp (Polynomial.mapAlgHom a) = a.comp (polynomialEvaluation (q : B)) := by
       apply Polynomial.algHom_ext'
       · apply AlgHom.ext
         intro b
-        change powerEvaluation (q : D) (Polynomial.mapAlgHom a (Polynomial.C b)) =
-          a (powerEvaluation (q : B) (Polynomial.C b))
-        simp [powerEvaluation]
-      · simp [powerEvaluation]
+        change polynomialEvaluation (q : D) (Polynomial.mapAlgHom a (Polynomial.C b)) =
+          a (polynomialEvaluation (q : B) (Polynomial.C b))
+        simp [polynomialEvaluation]
+      · simp [polynomialEvaluation]
     rw [specOverHom_comp_assoc, he, ← specOverHom_comp_assoc, hu, MonObj.comp_pow]
-  · have he : (powerTangentEvaluation D).comp (Polynomial.mapAlgHom a) =
-        (dualNumberBaseChange a 1).comp (powerTangentEvaluation B) := by
+  · have he : (polynomialTangentEvaluation D).comp (Polynomial.mapAlgHom a) =
+        (dualNumberBaseChange a 1).comp (polynomialTangentEvaluation B) := by
       apply Polynomial.algHom_ext'
       · apply AlgHom.ext
         intro b
-        change powerTangentEvaluation D (Polynomial.mapAlgHom a (Polynomial.C b)) =
-          dualNumberBaseChange a 1 (powerTangentEvaluation B (Polynomial.C b))
-        simp [powerTangentEvaluation, TrivSqZeroExt.algebraMap_eq_inl, dualNumberBaseChange_apply]
+        change polynomialTangentEvaluation D (Polynomial.mapAlgHom a (Polynomial.C b)) =
+          dualNumberBaseChange a 1 (polynomialTangentEvaluation B (Polynomial.C b))
+        simp [polynomialTangentEvaluation, TrivSqZeroExt.algebraMap_eq_inl, dualNumberBaseChange_apply]
         rfl
-      · change powerTangentEvaluation D (Polynomial.mapAlgHom a Polynomial.X) =
-          dualNumberBaseChange a 1 (powerTangentEvaluation B Polynomial.X)
-        simp only [Polynomial.coe_mapAlgHom, Polynomial.map_X, powerTangentEvaluation,
+      · change polynomialTangentEvaluation D (Polynomial.mapAlgHom a Polynomial.X) =
+          dualNumberBaseChange a 1 (polynomialTangentEvaluation B Polynomial.X)
+        simp only [Polynomial.coe_mapAlgHom, Polynomial.map_X, polynomialTangentEvaluation,
           AlgHom.restrictScalars_apply, Polynomial.aeval_X, dualNumberBaseChange_apply]
         change (⟨0, 1⟩ : DualNumber D) = ⟨a 0, 1 * a 1⟩
         simp only [map_zero, map_one, mul_one]
@@ -538,31 +533,31 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem points_surjective_of_powerTangent {K : Grp (Over S)} [IsAffine K.X.left]
     (hcurve : ∀ (B : Type) [CommRing B] [Algebra ℝ B] (x : specOver ℝ B ⟶ K.X),
       ∃ v : specOver ℝ (Polynomial B) ⟶ K.X,
-        ∀ q : ℕ, specOverHom ℝ (powerEvaluation (q : B)) ≫ v = x ^ q)
+        ∀ q : ℕ, specOverHom ℝ (polynomialEvaluation (q : B)) ≫ v = x ^ q)
     (htangent : ∀ (B : Type) [CommRing B] [Algebra ℝ B] (y : specOver ℝ (DualNumber B) ⟶ K.X),
       specOverHom ℝ (TrivSqZeroExt.fstHom ℝ B B) ≫ y = 1 →
       ∃! x : specOver ℝ B ⟶ K.X, ∃ v : specOver ℝ (Polynomial B) ⟶ K.X,
-        (∀ q : ℕ, specOverHom ℝ (powerEvaluation (q : B)) ≫ v = x ^ q) ∧
-        specOverHom ℝ (powerTangentEvaluation B) ≫ v = y)
+        (∀ q : ℕ, specOverHom ℝ (polynomialEvaluation (q : B)) ≫ v = x ^ q) ∧
+        specOverHom ℝ (polynomialTangentEvaluation B) ≫ v = y)
     {B D : Type} [CommRing B] [CommRing D] [Algebra ℝ B] [Algebra ℝ D]
     (a : D →ₐ[ℝ] B) (ha : Function.Surjective a) :
     Function.Surjective (fun x : specOver ℝ D ⟶ K.X ↦ specOverHom ℝ a ≫ x) := by
   intro x
   obtain ⟨v, hv⟩ := hcurve B x
-  let y := specOverHom ℝ (powerTangentEvaluation B) ≫ v
+  let y := specOverHom ℝ (polynomialTangentEvaluation B) ≫ v
   have hy : specOverHom ℝ (TrivSqZeroExt.fstHom ℝ B B) ≫ y = 1 := by
-    have he : (TrivSqZeroExt.fstHom ℝ B B).comp (powerTangentEvaluation B) =
-        powerEvaluation (0 : B) := by
+    have he : (TrivSqZeroExt.fstHom ℝ B B).comp (polynomialTangentEvaluation B) =
+        polynomialEvaluation (0 : B) := by
       apply Polynomial.algHom_ext'
       · apply AlgHom.ext
         intro b
-        change (powerTangentEvaluation B (Polynomial.C b)).fst =
-          powerEvaluation (0 : B) (Polynomial.C b)
-        simp [powerTangentEvaluation, powerEvaluation, TrivSqZeroExt.algebraMap_eq_inl]
-      · change (powerTangentEvaluation B Polynomial.X).fst = powerEvaluation (0 : B) Polynomial.X
-        simp [powerTangentEvaluation, powerEvaluation]
+        change (polynomialTangentEvaluation B (Polynomial.C b)).fst =
+          polynomialEvaluation (0 : B) (Polynomial.C b)
+        simp [polynomialTangentEvaluation, polynomialEvaluation, TrivSqZeroExt.algebraMap_eq_inl]
+      · change (polynomialTangentEvaluation B Polynomial.X).fst = polynomialEvaluation (0 : B) Polynomial.X
+        simp [polynomialTangentEvaluation, polynomialEvaluation]
     change specOverHom ℝ (TrivSqZeroExt.fstHom ℝ B B) ≫
-      specOverHom ℝ (powerTangentEvaluation B) ≫ v = 1
+      specOverHom ℝ (polynomialTangentEvaluation B) ≫ v = 1
     rw [specOverHom_comp_assoc, he]
     simpa only [Nat.cast_zero, pow_zero] using hv 0
   obtain ⟨z, hz, hza⟩ := exists_tangentPoint_lift_of_surjective a ha y hy
@@ -610,7 +605,7 @@ theorem specializationKernel_smooth {G : Grp (Over S)} {n : ℕ}
   let : Algebra ℝ A := gammaAlgebra RR Q.X
   have hcurve (B : Type) [CommRing B] [Algebra ℝ B] (x : specOver ℝ B ⟶ Q.X) :
       ∃ v : specOver ℝ (Polynomial B) ⟶ Q.X,
-        ∀ q : ℕ, specOverHom ℝ (powerEvaluation (q : B)) ≫ v = x ^ q := by
+        ∀ q : ℕ, specOverHom ℝ (polynomialEvaluation (q : B)) ≫ v = x ^ q := by
     obtain ⟨v, hv, _⟩ := exists_specializationKernel_polynomialPowers f m P hP hpoints r hr B x
     exact ⟨v, hv.1⟩
   have hformal : Algebra.FormallySmooth ℝ A := by

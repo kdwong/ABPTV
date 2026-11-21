@@ -13,6 +13,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionMultiplicity
   declarations:
   - Langlands.RealCoveringGroups.finrank_intertwiningMap_coind_subrepresentation
+  - Langlands.RealCoveringGroups.nonempty_equiv_restriction_of_coind_occurrence
 verification:
   alignment: pending
 ---
@@ -40,3 +41,17 @@ By hypothesis, \(v\mapsto(k\mapsto\mu(k)v)\) defines a \(K\)-intertwining map
 whose evaluation is the identity. Schur's lemma gives
 \(\operatorname{End}_M(V)=\mathbb C\,\operatorname{id}_V\), so evaluation is
 an isomorphism. \(\square\)
+
+**Lemma.** Let $M\leq K$, let $\mu$ be a complex representation of $K$
+whose restriction to $M$ is irreducible, and let $\delta$ be an irreducible
+complex representation of $M$ on $U$. If $\mu$ admits a nonzero intertwiner
+into a $K$-subrepresentation of the functions $f:K\to U$ satisfying
+$f(mk)=\delta(m)f(k)$, with the right translation action, then
+$\mu|_M\simeq\delta$.
+
+**Proof.** Let $F$ be a nonzero intertwiner as above. Equivariance gives
+$F(v)(k)=F(\mu(k)v)(1)$ for every $v$ and $k$. Thus evaluation at $1$
+gives a nonzero linear map $v\mapsto F(v)(1)$. For $m\in M$, the defining
+covariance gives $F(\mu(m)v)(1)=F(v)(m)=\delta(m)F(v)(1)$, so this map
+intertwines the irreducible $M$-actions. It is an isomorphism by Schur's
+lemma. $\square$

@@ -52,6 +52,13 @@ def polynomialEvaluation {B : Type} [CommRing B] [Algebra ℝ B]
     (t : B) : Polynomial B →ₐ[ℝ] B :=
   (Polynomial.aeval t : Polynomial B →ₐ[B] B).restrictScalars ℝ
 
+/-- Evaluation at the infinitesimal element of the dual-number algebra,
+with scalars restricted to the real numbers. This auxiliary definition is deliberately unmarked. -/
+def polynomialTangentEvaluation (B : Type) [CommRing B] [Algebra ℝ B] :
+    Polynomial B →ₐ[ℝ] DualNumber B :=
+  (Polynomial.aeval (DualNumber.eps : DualNumber B) :
+    Polynomial B →ₐ[B] DualNumber B).restrictScalars ℝ
+
 set_option backward.isDefEq.respectTransparency false in
 /-- Polynomial curves into an affine real scheme over a coefficient algebra
 are determined by their values at all nonnegative integers.

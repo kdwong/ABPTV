@@ -2,11 +2,21 @@
 id: root_data.root_pairing
 title: Root Pairings (Unified Framework)
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.RootData
 topics:
 - AlgebraicGroups.RootData
 uses: []
+lean:
+  repository: mathlib
+  modules:
+  - Mathlib.LinearAlgebra.RootSystem.Defs
+  declarations:
+  - RootPairing
+verification:
+  definition: accepted
+  proof: not_applicable
+  alignment: aligned
 ---
 
 # Root Pairings (Unified Framework)
@@ -37,12 +47,19 @@ satisfying the following axioms:
   \[
     s_i(x) \;=\; x - \langle x,\, \mathrm{coroot}(i) \rangle \cdot \mathrm{root}(i).
   \]
+- **(Coroot reflection stability)** The same permutation satisfies
+  $$
+  \mathrm{coroot}(r_i(j))
+  =\mathrm{coroot}(j)-\langle\mathrm{root}(i),\mathrm{coroot}(j)\rangle
+    \mathrm{coroot}(i),
+  $$
+  where $r_i=\mathrm{reflectionPerm}(i)$.
 
 ## Special cases
 
-- **`RootSystem`**: A root pairing where the image of `root` spans `M` (i.e.\ the roots
-  generate the weight space). This specialises to the classical notion of a root system when
-  \(R = \mathbb{R}\).
+- **`RootSystem`**: A root pairing whose roots span $M$ and whose coroots span $N$.
+  Finiteness, crystallographicity, and reducedness are separate conditions;
+  see [[node:root_data.root_systems|root systems]].
 - **`RootDatum`**: A root pairing over \(R = \mathbb{Z}\) where `M` and `N` are finitely
   generated free \(\mathbb{Z}\)-modules (i.e.\ free abelian groups of finite rank) with a
   perfect \(\mathbb{Z}\)-bilinear pairing. This captures the algebraic-geometry notion of a
@@ -50,19 +67,20 @@ satisfying the following axioms:
 
 ## Key Mathlib results
 
-- **`RootPairing.ext`**: Coroots are uniquely determined by roots in characteristic zero
-  (when `2` is injective in `R`), since the normalisation condition pins down
-  `⟨root i, coroot i⟩ = 2` and the reflection permutation data.
-- **`RootPairing.mk'`**: A simplified constructor that accepts an explicit coroot function
-  and verifies the axioms, avoiding the need to supply `reflectionPerm` directly.
+- Equality of root pairings requires agreement of the perfect pairing,
+  the root and coroot families, and the reflection permutations.
+  The normalization $\langle\alpha_i,\alpha_i^\vee\rangle=2$ alone
+  does not determine a coroot.
+- Constructing a root pairing requires both reflection identities above
+  for the same permutation of the common index set.
 - **Coxeter weights**: The quantity
   \[
     \mathrm{coxeterWeight}(i, j) \;=\; \langle \mathrm{root}(i),\, \mathrm{coroot}(j) \rangle
     \cdot \langle \mathrm{root}(j),\, \mathrm{coroot}(i) \rangle
   \]
-  is defined in Mathlib as `RootPairing.coxeterWeight i j`. For finite root pairings, this
-  is bounded: \(\mathrm{coxeterWeight}(i, j) \le 4\).
-  (Proved as `RootPairing.coxeterWeight_le_four` for finite crystallographic pairings.)
+  is defined as `RootPairing.coxeterWeight`. For a finite crystallographic
+  pairing over a characteristic-zero field, its integral value belongs to
+  $\{0,1,2,3,4\}$; see `RootPairing.coxeterWeightIn_mem_set_of_isCrystallographic`.
 
 ## Motivation for the unified framework
 
@@ -72,7 +90,7 @@ data simultaneously, without duplicating proofs. The two classical objects diffe
 | | `RootSystem` | `RootDatum` |
 |---|---|---|
 | Base ring | Any (often \(\mathbb{R}\)) | \(\mathbb{Z}\) |
-| Extra axiom | Roots span \(M\) | Free finitely generated modules |
+| Extra axiom | Roots span $M$ and coroots span $N$ | Free finitely generated modules |
 | Classical source | Bourbaki root systems | Chevalley/Tits root data |
 
 ## References
@@ -82,6 +100,10 @@ data simultaneously, without duplicating proofs. The two classical objects diffe
 - Conrad, *Reductive Group Schemes* (2014), §1.
 
 ## Related nodes
+
+**Formal proof status.** The root-pairing definition is formalized by the
+existing Mathlib declaration. This status concerns the definition; the
+related root-system and root-datum assertions have their own entries.
 
 - [[node:root_data.root_systems|Root Systems]]
 - [[node:root_data.root_data|Root Data]]

@@ -1,63 +1,902 @@
 {
-  "1.1": {"coverage": "complete", "nodes": ["complementary_series_of_constituents"], "note": "The complementary-series set is defined for specified constituent families. Existence and identification of the original constituents are separate assertions in Section 5."},
-  "1.3": {"coverage": "conjecture", "nodes": ["conjectural_correspondence"], "note": "The general equality is a conjecture in the paper. The parameter map and complementary-series definitions do not prove the equality."},
-  "1.4": {"coverage": "partial", "nodes": ["associated_cartan_differential", "classical_injection"], "note": "The parameter isomorphism is verified. Unitarity transfer and the full Levi reduction remain incomplete."},
-  "1.5": {"coverage": "partial", "nodes": ["linear_pseudospherical_types", "theta_unitarity_equivalence"], "note": "The linear component comparison is verified. The theta-partner identification and unitarity equivalence remain incomplete."},
-  "1.6": {"coverage": "complete", "nodes": ["associated_linear_group"], "note": "The associated-group definition specifies the root system, integral lattice, and split realization. The Cartan image assertions are assessed separately in Section 6."},
-  "1.7": {"coverage": "complete", "nodes": ["associated_linear_group"], "note": "The dual realization of the associated-group definition is formalized. The additional character comparison in Lemma 6.4 remains incomplete."},
-  "2.2": {"coverage": "partial", "nodes": ["finite_central_character"], "note": "The finite-group case, including existence, uniqueness, dimension, and induction, is verified. The passage to general abelian Lie-group covers remains incomplete."},
-  "3.5": {"coverage": "complete", "nodes": ["associated_root_datum_and_cartan_image"], "note": "The normalized root–coroot identity is proved by normalizedWeightToCoweight_root in AssociatedRootDatum. Its relative root-length factor is the reciprocal of the paper's t(alpha)."},
-  "3.8": {"coverage": "partial", "nodes": ["lattice_radical", "central_cover_pairing"], "note": "The lattice-radical and centre-image arguments are verified under an explicit commutator hypothesis. Identification of that hypothesis for the original covering Cartan is still required."},
-  "3.10": {"coverage": "partial", "nodes": ["central_cover_pairing"], "note": "Bimultiplicativity of the abstract commutator pairing is verified. The torus Hilbert-symbol formula for the original cover remains an input."},
-  "3.12": {"coverage": "partial", "nodes": ["central_cover_pairing"], "note": "The abstract centre-image argument is verified. The simply laced and G2 specialization and the full centre equalities remain incomplete."},
-  "4.1": {"coverage": "complete", "nodes": ["notation"], "note": "The split-group, covering, and subgroup definitions are formalized. Existence and structural assertions have their own proofs and records."},
-  "4.4": {"coverage": "complete", "nodes": ["metaplectic_roots"], "note": "Metaplecticity is defined as failure of the actual lifted rank-one map to factor through the linear group."},
-  "4.5": {"coverage": "complete", "nodes": ["pseudospherical_weyl_invariance"], "note": "The root-length criterion is verified for the original split Cartan, including the G2 convention."},
-  "4.8": {"coverage": "complete", "nodes": ["pseudospherical_weyl_invariance"], "note": "The commutator formula is verified for the prescribed original coroot endpoints."},
-  "4.9": {"coverage": "complete", "nodes": ["compact_type_level", "pseudospherical_types"], "note": "The spectral level and the pseudospherical endpoint condition are formalized."},
-  "4.11": {"coverage": "complete", "nodes": ["pseudospherical_weyl_invariance"], "note": "Centrality, the endpoint criterion, Weyl invariance, and the character action are verified under the stated original-group hypotheses."},
-  "4.18": {"coverage": "complete", "nodes": ["highest_weight_level"], "note": "The highest-weight criterion, constituent independence, and half-integrality are verified for the original double cover and componentwise tested roots."},
-  "4.19": {"coverage": "complete", "nodes": ["linear_pseudospherical_types"], "note": "The compact and Cartan criteria and their component-character identifications are verified for possibly disconnected split linear groups."},
-  "4.20": {"coverage": "complete", "nodes": ["linear_pseudospherical_types"], "note": "The restriction and full-Cartan comparisons are verified in the algebraic (g,K)-module formulation. Unitarizability means existence of an invariant positive-definite Hermitian form."},
-  "5.1": {"coverage": "partial", "nodes": ["finite_central_character", "pseudospherical_weyl_invariance"], "note": "The finite central-character correspondence and endpoint criterion are verified. The full classification, including the two exceptional families, remains incomplete."},
-  "5.2": {"coverage": "partial", "nodes": ["long_root_compact_adjoint", "pseudospherical_extension"], "note": "Bracket calculations and a conditional compact extension are available. The complete original existence and descent argument remains incomplete."},
-  "5.4": {"coverage": "none", "nodes": [], "note": "The normalizer action and the required family comparisons have no completed formal proof recorded here."},
-  "5.5": {"coverage": "partial", "nodes": ["distinguished_type_subquotient", "distinguished_factor"], "note": "The constituent is constructed from a multiplicity-one hypothesis. Its complete characterization for the original principal series remains incomplete."},
-  "5.6": {"coverage": "partial", "nodes": ["distinguished_type_subquotient", "pseudospherical_weyl_invariance", "distinguished_factor"], "note": "The abstract constituent construction and inducing-type Weyl invariance are verified. The infinitesimal-character formula and full classification remain incomplete."},
-  "6.1": {"coverage": "complete", "nodes": ["associated_root_datum_and_cartan_image", "associated_linear_group"], "note": "The prescribed lattices, associated root data, and associated split-group definition are formalized. The centre-image comparison is a separate assertion."},
-  "6.3": {"coverage": "partial", "nodes": ["associated_root_datum_and_cartan_image", "associated_cartan_differential"], "note": "The lattice and torus computations and differential isomorphism are verified. The centre comparison still assumes the commutator formula and the required Cartan identifications."},
-  "6.4": {"coverage": "partial", "nodes": ["associated_root_datum_and_cartan_image", "pseudospherical_weyl_invariance"], "note": "Coroot scaling and the character action are verified. The full group-specific kernel and character identification remains incomplete."},
-  "7.1": {"coverage": "conjecture", "nodes": ["conjectural_correspondence"], "note": "The complementary-series equality remains conjectural. Formal definitions of its two sides do not constitute a proof."},
-  "8.1": {"coverage": "partial", "nodes": ["imaginary_parameter_group_centralizer", "complex_parameter_reduction"], "note": "The centralizer and real-parameter comparisons and induction in stages have verified parts. The original irreducibility and unitarity reduction remains incomplete."},
-  "9.1": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The rank-two exclusion defining petite Weyl representations has no completed formal definition recorded here."},
-  "9.2": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The classical classification of irreducible petite Weyl representations remains unformalized."},
-  "10.2": {"coverage": "partial", "nodes": ["pseudospherical_weyl_invariance", "multiplicity_weyl_action"], "note": "Weyl invariance of the inducing type is verified. The normalizer tensor–Hom equivalence and irreducibility comparison remain incomplete."},
-  "10.5": {"coverage": "none", "nodes": ["multiplicity_weyl_action"], "note": "The Weyl action on the specified compact multiplicity spaces remains unformalized."},
-  "10.7": {"coverage": "partial", "nodes": ["compact_type_level", "petite_weyl_constituents"], "note": "The compact level bound is formalized. The sets defined using the Weyl action on multiplicity spaces remain incomplete."},
-  "10.9": {"coverage": "partial", "nodes": ["linear_pseudospherical_types", "petite_weyl_constituents"], "note": "The component-character reduction is verified. The spherical Weyl-constituent calculation remains incomplete."},
-  "11.1": {"coverage": "partial", "nodes": ["highest_weight_level", "petite_weyl_constituents"], "note": "The level criterion is verified. The rank-two reconstruction, existence, and classification of petite types remain incomplete."},
-  "12.1": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The special linear family calculation, Weyl multiplicities, and detection assertion remain unformalized."},
-  "12.2": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The covering special linear family calculation, including the rank and sign choices, remains unformalized."},
-  "12.4": {"coverage": "none", "nodes": ["petite_weyl_constituents", "spherical_unitarity_detection"], "note": "The symplectic table and detection assertion remain unformalized. The general level criterion alone does not verify the table."},
-  "12.5": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The metaplectic table and the two determinant-twist calculations remain unformalized."},
-  "12.7": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The linear even-spin table, Weyl multiplicities, and detection assertion remain unformalized."},
-  "12.8": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The covering even-spin table and its half-spin comparisons remain unformalized."},
-  "12.9": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The linear odd-spin table and detection assertion remain unformalized."},
-  "12.10": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The covering odd-spin table, with the even- and odd-rank distinctions, remains unformalized."},
-  "12.11": {"coverage": "none", "nodes": ["petite_weyl_constituents"], "note": "The equality of the sets of petite Weyl constituents remains unformalized."},
-  "13.7": {"coverage": "partial", "nodes": ["associated_root_datum_and_cartan_image", "weyl_operator_comparison"], "note": "The associated-coroot scaling identity is verified. Equality of the ordered Weyl operators remains incomplete."},
-  "13.10": {"coverage": "partial", "nodes": ["invariant_hermitian_forms", "hermitian_quotient", "distinguished_unitarity_criterion"], "note": "Invariant Hermitian forms have formalized foundations. The actual Hermitian-dual parameter and long-intertwiner image identifications remain incomplete."},
-  "13.11": {"coverage": "partial", "nodes": ["hermitian_harish_chandra_modules", "spherical_unitarity_detection"], "note": "Hermitian and unitarizable modules are defined. The detection condition on the original compact isotypic components remains incomplete."},
-  "13.13": {"coverage": "none", "nodes": ["petite_intertwining_formula"], "note": "The normalized rank-one integral, scalar recurrence, and rational identity remain unformalized."},
-  "13.18": {"coverage": "none", "nodes": ["petite_intertwining_formula"], "note": "The simple-intertwiner formula on the actual petite multiplicity spaces remains unformalized."},
-  "13.19": {"coverage": "none", "nodes": ["petite_intertwining_formula"], "note": "The factorization and equality with Weyl operators on petite multiplicity spaces remain unformalized."},
-  "13.21": {"coverage": "none", "nodes": ["petite_positivity_transfer"], "note": "Transfer of positivity on the original compact multiplicity spaces remains unformalized."},
-  "13.22": {"coverage": "none", "nodes": ["real_classical_injection"], "note": "The real-parameter unitarity implication from positivity transfer and detection remains unformalized."},
-  "13.23": {"coverage": "none", "nodes": ["spherical_unitarity_detection"], "note": "Barbasch's spherical detection theorem is a cited mathematical input; it has no completed Lean proof recorded here."},
-  "13.24": {"coverage": "partial", "nodes": ["associated_cartan_differential", "classical_injection"], "note": "The parameter comparison is verified. The main unitarity inclusion, including its real-parameter and Levi arguments, remains incomplete."},
-  "14.1": {"coverage": "partial", "nodes": ["associated_cartan_differential", "theta_correspondence"], "note": "The Cartan parameter map is formalized. Joint harmonics and identification of the actual theta partner remain incomplete."},
-  "14.2": {"coverage": "partial", "nodes": ["linear_pseudospherical_types", "theta_unitarity_equivalence"], "note": "The linear component comparison is verified. The stable-range, low-rank, and theta-unitarity arguments remain incomplete."},
-  "14.6": {"coverage": "none", "nodes": ["theta_auxiliary_theorems"], "note": "The orthogonal coordinate bound, constant-signature argument, and Casimir comparison remain unformalized."},
-  "14.8": {"coverage": "none", "nodes": ["theta_auxiliary_theorems"], "note": "The metaplectic coordinate bound and the required intertwiner comparison remain unformalized."},
-  "14.12": {"coverage": "none", "nodes": ["theta_unitarity_equivalence", "petite_positivity_transfer"], "note": "Metaplectic unitarity detection remains unformalized; its theta-equivalence and positivity-transfer inputs are incomplete."}
+  "1.1": {
+    "coverage": "complete",
+    "nodes": [
+      "complementary_series_of_constituents"
+    ],
+    "note": "The complementary-series set is defined for specified constituent families. Existence and identification of the original constituents are separate assertions in Section 5.",
+    "depends_on": [
+      "5.5"
+    ]
+  },
+  "1.3": {
+    "coverage": "conjecture",
+    "nodes": [
+      "conjectural_correspondence"
+    ],
+    "note": "The general equality is a conjecture in the paper. The parameter map and complementary-series definitions do not prove the equality.",
+    "depends_on": [
+      "1.1",
+      "1.6",
+      "1.7",
+      "6.3"
+    ],
+    "dependency_note": "These definitions specify the conjecture; no proof of the conjecture is asserted. Conjecture 7.1 is its equivalent formulation, not a proof prerequisite."
+  },
+  "1.4": {
+    "coverage": "partial",
+    "nodes": [
+      "associated_cartan_differential",
+      "classical_injection"
+    ],
+    "note": "The parameter isomorphism and the real-parameter deduction of Theorem 13.24 are verified, with Theorem 13.23 explicitly admitted and the prerequisite hypotheses of Corollary 13.22 retained. The full arbitrary complex-parameter inclusion requires the additional one-directional Levi comparison and remains outstanding.",
+    "depends_on": [
+      "1.1",
+      "6.3",
+      "13.24"
+    ]
+  },
+  "1.5": {
+    "coverage": "partial",
+    "nodes": [
+      "linear_pseudospherical_types",
+      "theta_unitarity_equivalence"
+    ],
+    "note": "The linear component comparison is verified, and Theorem 14.2 is now proved on the supplied distinguished families under its explicitly admitted prerequisites. Lemma 14.1 is accepted as a paper input. The full formulation of Theorem 1.5 additionally requires the parametrization of every irreducible representation containing det^(1/2); no new formal proof of that additional assertion is claimed here.",
+    "depends_on": [
+      "4.20",
+      "14.1",
+      "14.2"
+    ]
+  },
+  "1.6": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_linear_group"
+    ],
+    "note": "The associated-group definition specifies the root system, integral lattice, and split realization. The Cartan image assertions are assessed separately in Section 6.",
+    "depends_on": [
+      "6.1"
+    ]
+  },
+  "1.7": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_linear_group"
+    ],
+    "note": "The dual realization of the associated-group definition is formalized. The character comparison is proved for the original geometric cover and chosen split realizations in Lemma 6.4; the full Cartan image assertion is assessed separately in Lemma 6.3.",
+    "depends_on": [
+      "6.1"
+    ]
+  },
+  "2.2": {
+    "coverage": "complete",
+    "nodes": [
+      "abelian_covering_central_character",
+      "finite_central_character"
+    ],
+    "note": "For a double cover of an abelian Lie group with finitely many connected components, Lean verifies the smooth central-character bijection, finite-dimensionality of irreducible smooth locally finite representations, the squared-dimension formula, and the decomposition of smooth induction.",
+    "depends_on": [],
+    "dependency_note": "Further prerequisites: Schur's lemma, finite-index induction, and averaging over the quotient by the centre."
+  },
+  "3.5": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image"
+    ],
+    "note": "The normalized root–coroot identity is proved by normalizedWeightToCoweight_root in AssociatedRootDatum. Its relative root-length factor is the reciprocal of the paper's t(alpha).",
+    "depends_on": [],
+    "dependency_note": "Further prerequisites: root data, the Weyl-invariant form, and the root–coroot pairing."
+  },
+  "3.8": {
+    "coverage": "complete",
+    "nodes": [
+      "original_cartan_lattice_center"
+    ],
+    "note": "Evaluation at minus one identifies the original compact Cartan with the coroot lattice modulo twice that lattice. The projected centre is the reduction of the intersection of the coroot lattice with twice the image of the weight lattice under the normalized weight-to-coweight map.",
+    "depends_on": [
+      "3.5"
+    ],
+    "dependency_note": "The squares and signed conjugation of lifted coroot elements are established in the Section 3 supporting proof."
+  },
+  "3.10": {
+    "coverage": "complete",
+    "nodes": [
+      "original_cartan_commutator"
+    ],
+    "note": "The real Hilbert-symbol formula is proved for every root and arbitrary lifts of points of the original split Cartan.",
+    "depends_on": [],
+    "dependency_note": "The Section 3 rank-one calculation supplies the square of each lifted coroot element."
+  },
+  "3.12": {
+    "coverage": "complete",
+    "nodes": [
+      "original_split_cartan_centers"
+    ],
+    "note": "Both centre equalities are verified for the prescribed Borel and connected double cover in simply laced type and type G2. The continuous section over the identity component is constructed in the proof.",
+    "depends_on": [
+      "3.10"
+    ]
+  },
+  "4.1": {
+    "coverage": "complete",
+    "nodes": [
+      "notation"
+    ],
+    "note": "The split-group, covering, and subgroup definitions are formalized. Existence and structural assertions have their own proofs and records.",
+    "depends_on": [],
+    "dependency_note": "The group, cover, Cartan, and representation-theoretic foundations are listed in the supporting sources."
+  },
+  "4.4": {
+    "coverage": "complete",
+    "nodes": [
+      "metaplectic_roots"
+    ],
+    "note": "Metaplecticity is defined as failure of the actual lifted rank-one map to factor through the linear group.",
+    "depends_on": [
+      "4.1"
+    ]
+  },
+  "4.5": {
+    "coverage": "complete",
+    "nodes": [
+      "original_cartan_rank_one_calculations"
+    ],
+    "note": "The root-length criterion is verified for the original split Cartan, including the G2 convention.",
+    "depends_on": [
+      "4.1",
+      "4.4"
+    ],
+    "dependency_note": "The square relation established for the proof of Lemma 3.8 and root-length classification give the criterion."
+  },
+  "4.8": {
+    "coverage": "complete",
+    "nodes": [
+      "original_coroot_commutator"
+    ],
+    "note": "The commutator formula is verified for the prescribed original coroot endpoints.",
+    "depends_on": [
+      {
+        "number": "3.8",
+        "part": "commutator formula in the proof"
+      },
+      "4.4",
+      "4.5"
+    ]
+  },
+  "4.9": {
+    "coverage": "complete",
+    "nodes": [
+      "compact_type_level",
+      "pseudospherical_types"
+    ],
+    "note": "The spectral level and the pseudospherical endpoint condition are formalized.",
+    "depends_on": [
+      "4.1",
+      "4.4"
+    ]
+  },
+  "4.11": {
+    "coverage": "complete",
+    "nodes": [
+      "pseudospherical_weyl_invariance"
+    ],
+    "note": "Centrality, the endpoint criterion, Weyl invariance, and the character action are verified under the stated original-group hypotheses.",
+    "depends_on": [
+      {
+        "number": "2.2",
+        "part": "finite-group case"
+      },
+      "4.5",
+      "4.8",
+      "4.9"
+    ]
+  },
+  "4.18": {
+    "coverage": "complete",
+    "nodes": [
+      "highest_weight_level"
+    ],
+    "note": "The highest-weight criterion, constituent independence, and half-integrality are verified for the original double cover and componentwise tested roots.",
+    "depends_on": [
+      "4.9"
+    ],
+    "dependency_note": "Further prerequisites: highest-weight theory, compact Cartan geometry, Cayley transforms, and the generator–coroot comparison in the supporting sources."
+  },
+  "4.19": {
+    "coverage": "complete",
+    "nodes": [
+      "linear_pseudospherical_types"
+    ],
+    "note": "The compact and Cartan criteria and their component-character identifications are verified for possibly disconnected split linear groups.",
+    "depends_on": [
+      "4.9"
+    ]
+  },
+  "4.20": {
+    "coverage": "complete",
+    "nodes": [
+      "linear_pseudospherical_types"
+    ],
+    "note": "The restriction and full-Cartan comparisons are verified in the algebraic (g,K)-module formulation. Unitarizability means existence of an invariant positive-definite Hermitian form.",
+    "depends_on": [
+      "4.19"
+    ],
+    "dependency_note": "The algebraic linear-group proof uses component characters and comparison of normalized induction. It does not require the nonlinear constituent construction of 5.5."
+  },
+  "5.1": {
+    "coverage": "complete",
+    "nodes": [
+      "finite_central_character",
+      "pseudospherical_weyl_invariance",
+      "pseudospherical_class_count",
+      "exceptional_coroot_parity_quotients",
+      "original_pseudospherical_central_character_bijection",
+      "original_pseudospherical_central_character_bijection_by_type",
+      "original_symplectic_exclusion",
+      "original_spin_exclusion",
+      "symplectic_pseudospherical_central_characters",
+      "spin_pseudospherical_central_characters"
+    ],
+    "note": "Lean verifies the corrected restriction bijection in part (1), including the named exclusions of all split Spin groups of rank at least two and all even-rank split symplectic groups. Both named families in part (2) are verified.",
+    "depends_on": [
+      "2.2",
+      "3.12",
+      "4.5",
+      "4.9",
+      "4.11"
+    ]
+  },
+  "5.2": {
+    "coverage": "complete",
+    "nodes": [
+      "pseudospherical_extension"
+    ],
+    "note": "For the given Borel and connected double cover, Lean verifies the unique same-space extension and the restriction bijection for all pseudospherical types.",
+    "depends_on": [
+      "4.9"
+    ],
+    "dependency_note": "Further prerequisites: the compatible split torus, the normalized compact root rotations, Lie algebra integration, and descent, as given in the supporting sources."
+  },
+  "5.4": {
+    "coverage": "complete",
+    "nodes": [
+      "pseudospherical_normalizer_transitivity"
+    ],
+    "note": "Lean verifies the lifts of complex normalizer conjugations to the original connected double cover and transitivity on both genuine pseudospherical type spaces.",
+    "depends_on": [
+      "5.2"
+    ],
+    "dependency_note": "The mathematical exposition also uses the compact types in Table 2 and lifts of complex normalizer conjugations."
+  },
+  "5.5": {
+    "coverage": "complete",
+    "nodes": [
+      "distinguished_type_subquotient",
+      "original_distinguished_constituent"
+    ],
+    "note": "Lean verifies multiplicity one and the unique irreducible constituent of the original normalized principal series containing the compact extension, for every genuine pseudospherical inducing type and complex parameter.",
+    "depends_on": [
+      "5.2"
+    ],
+    "dependency_note": "Further prerequisites: Frobenius reciprocity, compact multiplicity exactness, and the distinguished-subquotient construction. The recorded proof does not use the unfinished general finite-length argument for the entire induced representation."
+  },
+  "5.6": {
+    "coverage": "complete",
+    "nodes": [
+      "original_pseudospherical_class_bijections"
+    ],
+    "note": "Lean verifies the original class bijections in parts (1)–(3), using the distinguished constituents of Definition 5.5 at each normalized infinitesimal character. In corrected part (4), equality of the Cartan types for the two normalized families permits direct application of corrected Lemma 5.1(1) under its group exclusions. The central-character bijections evaluate by the scalar action on every representative.",
+    "depends_on": [
+      "5.1",
+      "5.2",
+      "5.5"
+    ],
+    "dependency_note": "Further prerequisites: the normalized infinitesimal-character comparison and fixed-character uniqueness. The central-character part uses corrected Lemma 5.1."
+  },
+  "6.1": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image",
+      "associated_linear_group"
+    ],
+    "note": "The prescribed lattices, associated root data, and associated split-group definition are formalized. The centre-image comparison is a separate assertion.",
+    "depends_on": [
+      "3.5"
+    ]
+  },
+  "6.3": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image",
+      "associated_cartan_differential"
+    ],
+    "note": "Lean verifies both centre-image equalities on the original embedded Cartans for the map prescribed by Definition 6.1 in every root-system case. The transitive axiom check reports only propext, Classical.choice, and Quot.sound.",
+    "depends_on": [
+      "3.8",
+      "3.12",
+      "6.1"
+    ]
+  },
+  "6.4": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_cartan_characters",
+      "associated_root_datum_and_cartan_image",
+      "pseudospherical_weyl_invariance"
+    ],
+    "note": "The original geometric declaration proves all four assertions for the actual compact Cartan map, including the identity-component equality and the extension-independent tensor action. The targeted kernel and axiom checks passed.",
+    "depends_on": [
+      "3.5",
+      "4.5",
+      "4.11",
+      "4.19",
+      "6.1",
+      {
+        "number": "6.3",
+        "part": "compact Cartan map"
+      }
+    ],
+    "dependency_note": "The proof constructs the compact Cartan map directly; it does not use the centre-image conclusion of Lemma 6.3."
+  },
+  "7.1": {
+    "coverage": "conjecture",
+    "nodes": [
+      "conjectural_correspondence"
+    ],
+    "note": "The complementary-series equality remains conjectural. Formal definitions of its two sides do not constitute a proof.",
+    "depends_on": [
+      "1.1",
+      "4.20",
+      "6.3",
+      "6.4"
+    ],
+    "dependency_note": "These results specify the two complementary series and their parameter comparison. Conjecture 1.3 is an equivalent formulation; Theorems 1.4 and 1.5 are consequences in special cases, not premises of this conjecture."
+  },
+  "8.1": {
+    "coverage": "complete",
+    "nodes": [
+      "imaginary_parameter_group_centralizer",
+      "imaginary_levi_components",
+      "imaginary_levi_cartan",
+      "normalized_induction_stages",
+      "compact_coinduction_exactness",
+      "compact_induction_haar_pairing",
+      "distinguished_paired_quotients",
+      "enveloping_hermitian_adjoint",
+      "hermitian_quotient",
+      "parabolic_compact_differential",
+      "normalized_parabolic_inducing_action",
+      "split_central_character_unitarity",
+      "tensor_product_unitarity",
+      "tensor_product_irreducibility",
+      "complex_parameter_reduction"
+    ],
+    "note": "The reduction to complex parameters is proved under the stated real-parameter hypothesis and Knapp induction results, with the prescribed split realizations supplied.",
+    "depends_on": [
+      "1.1",
+      "4.20",
+      "5.5",
+      "6.3"
+    ],
+    "dependency_note": "The Knapp induction assertions (8.2)(a) and (8.3)(a), the stated induction identities, and preservation of unitarizability by normalized parabolic induction are assumed as authorized. The real-parameter assertion for every connected Dynkin subset is the hypothesis of Proposition 8.1.",
+    "admissions": [
+      "knapp-induction"
+    ]
+  },
+  "9.1": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_weyl_definition"
+    ],
+    "note": "Both clauses of Definition 9.1 are formalized and kernel-checked: adjacent simple roots and adjacent long roots in every embedded G2 subsystem. No classification theorem is claimed.",
+    "depends_on": [],
+    "dependency_note": "Further prerequisites: root systems, simple reflections, and restriction of Weyl-group representations."
+  },
+  "9.2": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_classical_classification",
+      "petite_symmetric_group",
+      "petite_signed_permutation_group",
+      "petite_even_signed_permutation_group",
+      "petite_classical_weyl_comparison",
+      "signed_subset_representations"
+    ],
+    "note": "The classical Cartan types give Weyl-group identifications respecting the prescribed simple reflections. Lean verifies the exhaustive list for types A, B, C, and D, including both middle-degree constituents.",
+    "depends_on": [
+      "9.1"
+    ],
+    "dependency_note": "Uses the Cartan matrices, generation by simple reflections, the rank-two sign tests from Definition 9.1, and the irreducibility of the indicated subset representations."
+  },
+  "10.2": {
+    "coverage": "complete",
+    "nodes": [
+      "normalizer_type_correspondence"
+    ],
+    "note": "The tensor and covariant multiplicity constructions give inverse bijections of irreducible classes for the original compact normalizer. The formal proof includes the full real Weyl quotient, the conjugation formula, and the evaluation isomorphism.",
+    "depends_on": [
+      "4.1",
+      "4.19",
+      "5.2"
+    ]
+  },
+  "10.5": {
+    "coverage": "complete",
+    "nodes": [
+      "compact_multiplicity_weyl_action"
+    ],
+    "note": "The contravariant Hom space, its action of the compact normalizer quotient, formula (10.6), Frobenius reciprocity for the normalized principal series at every complex parameter, and the irreducibility criterion are verified.",
+    "depends_on": [
+      "5.2",
+      "10.2"
+    ]
+  },
+  "10.7": {
+    "coverage": "complete",
+    "nodes": [
+      "compact_multiplicity_weyl_action",
+      "petite_type_sets"
+    ],
+    "note": "Both sets in Definition 10.7 and equation (10.8) are verified, including independence of the compact and Weyl representatives.",
+    "depends_on": [
+      "4.9",
+      "10.5"
+    ]
+  },
+  "10.9": {
+    "coverage": "complete",
+    "nodes": [
+      "reductive_split_cartan_product"
+    ],
+    "note": "Both assertions are verified for every pseudospherical character of the original classical split linear group. The set of Weyl constituents is the set of irreducible petite classes, and each entire multiplicity of a petite compact type containing the inducing character is irreducible and petite. The Weyl identification sends the prescribed quarter turns to their root reflections and works for every simple base. The focused checks use only standard axioms.",
+    "depends_on": [
+      "4.18",
+      "4.19",
+      "9.1",
+      "9.2",
+      "10.5",
+      "10.7"
+    ],
+    "dependency_note": "Proposition 9.2 gives the exhaustive petite list of classical Weyl representations."
+  },
+  "11.1": {
+    "coverage": "complete",
+    "nodes": [
+      "genuine_petite_compact_parametrization"
+    ],
+    "note": "Lean verifies the bijection for the prescribed Borel and the original connected nonlinear double cover in simply laced type. It verifies existence and uniqueness up to isomorphism of the petite extensions, the Cartan isotypy, and the contravariant Weyl multiplicity.",
+    "depends_on": [
+      "5.2",
+      "9.1",
+      "10.2",
+      "10.5",
+      "10.7"
+    ]
+  },
+  "12.1": {
+    "coverage": "complete",
+    "nodes": [
+      "exterior_tensor_sign_invariants",
+      "two_row_polytabloids",
+      "exterior_tensor_compact_orbit",
+      "exterior_tensor_orbit_deletion",
+      "exterior_tensor_orbit_middle",
+      "exterior_tensor_orbit_spherical",
+      "type_a_compact_plane_rotation",
+      "type_a_compact_lie_algebra",
+      "orthogonal_exterior_weights",
+      "spherical_hermitian_uniqueness",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.18",
+      "4.20",
+      "10.5",
+      "9.2",
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ]
+  },
+  "12.2": {
+    "coverage": "complete",
+    "nodes": [
+      "type_a_genuine_petite_compact_types"
+    ],
+    "note": "The connected double cover of SL(n,R) has the prescribed spin or half-spin inducing types and precisely the genuine petite compact classes indexed by the second row length. The theorem computes the highest weights with their signs and the entire Weyl multiplicity for the actual compact normalizer quotient.",
+    "depends_on": [
+      "3.10",
+      "5.2",
+      "9.2",
+      "10.5",
+      "11.1"
+    ]
+  },
+  "12.4": {
+    "coverage": "complete",
+    "nodes": [
+      "type_c_symplectic_petite_table",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.18",
+      "10.5",
+      "9.2",
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ]
+  },
+  "12.5": {
+    "coverage": "complete",
+    "nodes": [
+      "metaplectic_determinant_twists"
+    ],
+    "note": "Lean verifies exhaustion and realization for the original connected metaplectic cover and prescribed geometric Borel. The theorem identifies the two genuine pseudospherical characters, computes the half-integral highest weights, and determines each full Weyl multiplicity representation.",
+    "depends_on": [
+      "4.18",
+      "5.2",
+      "10.5",
+      {
+        "number": "12.4",
+        "part": "compact-type table and Weyl multiplicities"
+      }
+    ]
+  },
+  "12.7": {
+    "coverage": "complete",
+    "nodes": [
+      "orthogonal_product_exterior_multiplicity",
+      "type_d_middle_exterior_tensor",
+      "orthogonal_exterior_weights",
+      "orthogonal_type_a_normalizer_projection",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.18",
+      "9.2",
+      "10.5",
+      {
+        "number": "12.1",
+        "part": "compact types and Weyl multiplicities"
+      },
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ]
+  },
+  "12.8": {
+    "coverage": "complete",
+    "nodes": [
+      "type_d_genuine_petite"
+    ],
+    "note": "Lean verifies all Table 5 rows on the original connected double cover in every rank at least three. The proof includes the prescribed Cartan and Weyl identifications, inducing chirality, the middle Hodge sign, the contravariant multiplicity, and exhaustion.",
+    "depends_on": [
+      "10.5",
+      {
+        "number": "12.2",
+        "part": "single-factor compact types and Weyl multiplicities"
+      },
+      {
+        "number": "12.7",
+        "part": "paired normalized rotations"
+      }
+    ]
+  },
+  "12.9": {
+    "coverage": "complete",
+    "nodes": [
+      "type_b_petite_table",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.9",
+      "4.18",
+      "9.2",
+      "10.5",
+      {
+        "number": "12.1",
+        "part": "compact types and Weyl multiplicities"
+      },
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ]
+  },
+  "12.10": {
+    "coverage": "complete",
+    "nodes": [
+      "type_b_exterior_degrees",
+      "type_b_exterior_tensor_multiplicity",
+      "type_b_middle_exterior_hodge",
+      "type_b_genuine_petite_table",
+      "type_b_rank_one_genuine_petite_table"
+    ],
+    "note": "The full original-group theorem exists_original_typeB_lemma1210 and the original rank-one companion are verified. The actual Clifford Spin covers, compact Cartan and common full Weyl quotient are constructed; exhaustion, converse, both parity tables, all Hodge signs and all inducing signs are included. All 382 fixed principal statements have accepted proofs and standard-axiom reports.",
+    "depends_on": [
+      "4.18",
+      "5.2",
+      "5.6",
+      "10.5",
+      {
+        "number": "12.8",
+        "part": "single-factor restriction to the even spin subgroup"
+      },
+      {
+        "number": "12.9",
+        "part": "spherical exterior multiplicities"
+      }
+    ],
+    "dependency_note": "The covered calculation uses the decomposition of the right spin tensor product into exterior powers, with a middle Hodge summand in even rank."
+  },
+  "12.11": {
+    "coverage": "complete",
+    "nodes": [
+      "reductive_split_cartan_product",
+      "genuine_petite_compact_parametrization",
+      "metaplectic_determinant_twists",
+      "original_petite_weyl_constituents"
+    ],
+    "note": "The permanent declarations originalCovered_proposition1211 and originalCovered_proposition1211_for_normalized_family prove the full equality on the original connected nonlinear cover, constructing Table 6 and preserving the Weyl identification of the prescribed normalized family. The focused module and dependency check passed on 2026-11-21; both declarations and the three case results use only propext, Classical.choice and Quot.sound. All 100 tracked statements are verified. Full-project compilation is deferred by user instruction.",
+    "depends_on": [
+      "9.2",
+      "10.7",
+      "10.9",
+      "11.1",
+      "12.5",
+      "12.10"
+    ]
+  },
+  "13.7": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image",
+      "weyl_operator_comparison"
+    ],
+    "note": "The complete ordered-product identity is verified for both prescribed associated Cartan maps, every Weyl representation, and every fixed reflection word. This includes the complexified Cartan transpose, equality of the ordinary domains, and the rational identity after scalar extension. Only standard Lean axioms occur.",
+    "depends_on": [
+      "4.5",
+      "6.1",
+      "6.3"
+    ],
+    "dependency_note": "The normalized factors, transformed-parameter ordered products, universal rational parameter, and nonvanishing of its denominators are formalized. The associated coroot and reflection identities prove the complete comparison; the actual principal-series intertwiner comparison belongs to 13.19."
+  },
+  "13.10": {
+    "coverage": "paper-input",
+    "nodes": [
+      "invariant_hermitian_forms",
+      "hermitian_quotient",
+      "distinguished_unitarity_criterion"
+    ],
+    "note": "Theorem 13.10 is an accepted paper input, as explicitly requested by the owner. Its invariant-form criterion and the identification with the normalized long intertwiner are retained as explicit hypotheses in subsequent deductions. No proof of Theorem 13.10 is asserted; the separately verified foundations for invariant forms and radical quotients remain available.",
+    "depends_on": [
+      "5.5",
+      "5.6"
+    ],
+    "dependency_note": "The Hermitian-dual parameter comparison, the distinguished-image identification, and the normalized invariant-form comparison belong to the admitted statement of Theorem 13.10. This admission has the same paper-input status as Theorem 13.23 and introduces no global axiom."
+  },
+  "13.11": {
+    "coverage": "complete",
+    "nodes": [
+      "unitarity_detection"
+    ],
+    "note": "The definitions of unitarity on a compact family, detection for a fixed inducing type, and spherical detection are formalized on the existing normalized principal series and distinguished quotient, for all complex inducing parameters. Positive rescaling and negative-vector statements are proved. The negative-eigenvalue comparison assumes Theorem 13.10 and the identification of restricted forms with the long-intertwiner matrices.",
+    "depends_on": [
+      "5.5"
+    ],
+    "dependency_note": "Definition 5.5 supplies the distinguished quotient and compact type. The three definitions do not require Theorem 13.10. The real dominant long-intertwiner characterization explicitly assumes its criterion and retains the identification of the restricted forms.",
+    "admissions": [
+      "13.10"
+    ]
+  },
+  "13.13": {
+    "coverage": "complete",
+    "nodes": [
+      "normalized_rank_one_scalars"
+    ],
+    "note": "The original normalized joint rank-one integral, its Frobenius comparison for every multiplicity map, all three scalar families, the exact floor-indexed product, excluded-space vanishing, and meromorphic existence and uniqueness passed 27 focused source checks and 54 standard-axiom checks.",
+    "depends_on": [
+      "4.4",
+      "4.9",
+      "5.2",
+      "5.5"
+    ],
+    "dependency_note": "The prescribed root rotation and pseudospherical compact extension supply the original period, endpoint action, and minimal weights. The scalar and preservation of the absolute-weight summands are proved, not assumed."
+  },
+  "13.18": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_simple_intertwiner"
+    ],
+    "note": "The actual petite compact multiplicity space has the normalized simple Weyl factor as a meromorphic identity, with all three eigenvalue formulas at ordinary parameters. The contributing-weight and quarter-rotation comparisons and the metaplectic kernel alternative are proved. Four focused source checks, the complete proof, and eleven standard-axiom checks passed.",
+    "depends_on": [
+      "4.9",
+      "10.5",
+      "13.13"
+    ]
+  },
+  "13.19": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_intertwining_formula"
+    ],
+    "note": "The linear and genuine-cover formulas are proved assuming factorization (13.12), including transformed parameters, meromorphic equality, and all common ordinary values.",
+    "depends_on": [
+      "10.5",
+      "13.18"
+    ],
+    "dependency_note": "Equation (13.12), normalized standard-intertwiner factorization, is assumed without formalization, as authorized by the owner on 20 November 2026. It is the explicit hypothesis hfactor.",
+    "admissions": [
+      "13.12"
+    ]
+  },
+  "13.21": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_positivity_transfer"
+    ],
+    "note": "Positivity transfer on the original compact multiplicity spaces is proved using Theorem 13.10 and factorization (13.12), including differing multiplicities, zero eigenvalues, and common removable ordinary values.",
+    "depends_on": [
+      "10.7",
+      "13.7",
+      "13.10",
+      "13.19"
+    ],
+    "dependency_note": "Theorem 13.10, including the normalized compact-family form identifications, is assumed as explicitly authorized on 20 November 2026. Equation (13.12) retains the accepted status used in 13.19. Both remain explicit theorem hypotheses; neither is proved here.",
+    "admissions": [
+      "13.10",
+      "13.12"
+    ]
+  },
+  "13.22": {
+    "coverage": "complete",
+    "nodes": [
+      "real_classical_injection"
+    ],
+    "note": "Both real-parameter inclusions, equality under both detection hypotheses, and injectivity are proved. The statements of Theorem 13.10 and Proposition 13.21 remain explicit hypotheses.",
+    "depends_on": [
+      "13.10",
+      "13.11",
+      "13.21"
+    ],
+    "dependency_note": "The normalized-Hermitian existence comparison from Theorem 13.10 and the statement of Proposition 13.21 are explicit theorem hypotheses, as requested. Their proofs are not verified by this deduction. No extension beyond the real-parameter scope of Section 13 is asserted.",
+    "admissions": [
+      "13.10"
+    ]
+  },
+  "13.23": {
+    "coverage": "paper-input",
+    "nodes": [
+      "spherical_unitarity_detection"
+    ],
+    "note": "Theorem 13.23 is the sole admitted spherical detection result for Lemmas 12.1, 12.4, 12.7, and 12.9, and is also used in Theorem 13.24. It is an explicit theorem hypothesis h13_23; no proof of the external theorem is asserted.",
+    "depends_on": [
+      "10.7",
+      "13.11"
+    ],
+    "dependency_note": "The four family-specific detection assertions are deductions to be proved from this admission and their comparison prerequisites. They are not assumptions used to prove Theorem 13.23. No additional global axiom is introduced."
+  },
+  "13.24": {
+    "coverage": "complete",
+    "nodes": [
+      "classical_real_inclusion"
+    ],
+    "note": "The real-parameter inclusion and injectivity are proved using the admitted Theorem 13.23 and the prerequisite statements retained in Corollary 13.22. The arbitrary complex-parameter assertion of Theorem 1.4 remains separate.",
+    "depends_on": [
+      "10.9",
+      "12.11",
+      "13.22",
+      "13.23"
+    ],
+    "dependency_note": "Theorem 13.23 is an explicitly authorized admitted hypothesis. The exact hreal13_10 and hreal13_21 prerequisite statements of Corollary 13.22 remain explicit; their proofs are not verified or their hypotheses removed by this deduction.",
+    "admissions": [
+      "13.10",
+      "13.23"
+    ]
+  },
+  "14.1": {
+    "coverage": "paper-input",
+    "nodes": [
+      "associated_cartan_differential",
+      "theta_correspondence"
+    ],
+    "note": "Lemma 14.1 is explicitly admitted by the owner for Theorem 14.2, including nonvanishing and the inverse identification on the distinguished families. Its proof and the oscillator construction are not formalized.",
+    "depends_on": [
+      "5.6",
+      "6.3"
+    ],
+    "dependency_note": "Additional prerequisites: the oscillator representation, joint harmonics, and the Adams–Barbasch infinitesimal-character correspondence."
+  },
+  "14.2": {
+    "coverage": "complete",
+    "nodes": [
+      "theta_parameter_comparison",
+      "theta_unitarity_equivalence"
+    ],
+    "note": "The unitarity equivalence and theta bijection are proved for all complex parameters on the supplied distinguished isomorphism classes, relative to the listed admissions.",
+    "depends_on": [
+      "5.6",
+      "14.1"
+    ],
+    "dependency_note": "Explicit admissions authorized on 20 November 2026: Lemma 14.1, Facts 0(a), 0(b), 1, and 2; Adams–Barbasch's induction principle with (14.3); Li's stable-range and low-rank theorems; the joint-harmonics comparison following (14.4); and Przebinda's infinitesimal-character correspondence (14.5). Their proofs are not formalized. The distinguished families retain their usual signed-permutation parametrization. Lemmas 14.6 and 14.8 remain unproved; their proofs are not required after admission of Fact 0.",
+    "admissions": [
+      "14.1",
+      "facts-0-2",
+      "ab-induction",
+      "li-results",
+      "joint-harmonics",
+      "przebinda"
+    ]
+  },
+  "14.6": {
+    "coverage": "none",
+    "nodes": [
+      "theta_auxiliary_theorems"
+    ],
+    "note": "The orthogonal coordinate bound, constant-signature argument, and Casimir comparison remain unformalized.",
+    "depends_on": [
+      "13.10",
+      "13.19"
+    ],
+    "dependency_note": "The constant-signature argument and the Casimir comparison are also required."
+  },
+  "14.8": {
+    "coverage": "none",
+    "nodes": [
+      "theta_auxiliary_theorems"
+    ],
+    "note": "The metaplectic coordinate bound and the required intertwiner comparison remain unformalized.",
+    "depends_on": [
+      "12.5",
+      "13.7",
+      "13.19",
+      "14.6"
+    ]
+  },
+  "14.12": {
+    "coverage": "none",
+    "nodes": [
+      "theta_unitarity_equivalence",
+      "petite_positivity_transfer"
+    ],
+    "note": "The theta equivalence is proved relative to the admissions of Theorem 14.2, and positivity transfer is recorded in Proposition 13.21. The deduction of the present metaplectic unitarity-detection assertion remains unformalized.",
+    "depends_on": [
+      "13.21",
+      "13.23",
+      "14.2"
+    ]
+  }
 }

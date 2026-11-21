@@ -1,3 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionEquiv
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExceptionalIdealRootGeometry
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredImaginaryCorootConjugacy
 import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 
@@ -27,160 +30,15 @@ local instance {G E : Type*} [Group G] [TopologicalSpace G]
 section Complex
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1200000 in
-private theorem eigenspace_ad_coroot_two_eq_rootSpace_of_isG2
-    [FiniteDimensional ℂ L] [IsKilling ℂ L]
-    (b : LieSubalgebra ℂ L) [b.IsCartanSubalgebra] (β : b.root)
-    [(IsKilling.rootSystem b).IsG2] :
-    (LieAlgebra.ad ℂ L ((IsKilling.coroot β.1 : b) : L)).eigenspace 2 =
-      (rootSpace b (β.1 : b → ℂ)).toSubmodule := by
-  classical
-  let P := IsKilling.rootSystem b
-  let H : b := IsKilling.coroot β.1
-  let N : LieSubmodule ℂ b L :=
-    { (LieAlgebra.ad ℂ L (H : L)).eigenspace 2 with
-      lie_mem := by
-        intro h x hx
-        have hx' : ⁅(H : L), x⁆ = (2 : ℂ) • x := Module.End.mem_eigenspace_iff.mp hx
-        apply Module.End.mem_eigenspace_iff.mpr
-        change ⁅(H : L), ⁅(h : L), x⁆⁆ = (2 : ℂ) • ⁅(h : L), x⁆
-        have hcomm : ⁅(H : L), (h : L)⁆ = 0 := by
-          exact congrArg Subtype.val (trivial_lie_zero b b H h)
-        rw [leibniz_lie, hcomm, zero_lie, zero_add, hx', lie_smul] }
-  change N.toSubmodule = _
-  apply le_antisymm
-  · change N ≤ rootSpace b (β.1 : b → ℂ)
-    rw [LieModule.eq_iSup_inf_genWeightSpace (N := N)]
-    apply iSup_le
-    intro χ x hx
-    obtain ⟨hxN, hxχ⟩ := hx
-    by_cases hx0 : x = 0
-    · simp [hx0]
-    have hval : χ H = 2 := smul_left_injective ℂ hx0
-      ((IsKilling.lie_eq_smul_of_mem_rootSpace hxχ H).symm.trans
-        (Module.End.mem_eigenspace_iff.mp hxN))
-    have hχ : χ.IsNonZero := by
-      intro hz
-      have hzH : χ H = 0 := congrFun hz H
-      rw [hzH] at hval
-      norm_num at hval
-    let δ : b.root := ⟨χ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hχ⟩⟩
-    have hδα : P.pairingIn ℤ δ β = 2 := by
-      have h := (P.algebraMap_pairingIn ℤ δ β).trans hval
-      apply FaithfulSMul.algebraMap_injective ℤ ℂ
-      simpa using h
-    have hδ : P.root δ = P.root β := by
-      by_contra hd
-      have hn : P.root δ ≠ -P.root β := by
-        intro he
-        have hv : χ H = -(2 : ℂ) := by
-          change P.root δ H = _
-          rw [he, LinearMap.neg_apply]
-          exact congrArg Neg.neg (P.pairing_same β)
-        rw [hval] at hv
-        norm_num at hv
-      have hbad := RootPairing.IsG2.pairingIn_mem_zero_one_three P δ β hd hn
-      norm_num [hδα] at hbad
-    have hδβ := P.root.injective hδ
-    have hχβ : χ = β.1 := congrArg Subtype.val hδβ
-    exact hχβ ▸ hxχ
-  · intro x hx
-    apply Module.End.mem_eigenspace_iff.mpr
-    change ⁅(H : L), x⁆ = (2 : ℂ) • x
-    exact (IsKilling.lie_eq_smul_of_mem_rootSpace hx H).trans (by
-      dsimp only [H]
-      rw [IsKilling.root_apply_coroot (b.isNonZero_coe_root β)])
 
 end Complex
 
 section Real
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1200000 in
-private theorem exists_real_sl2Triple_of_g2_noncompact_imaginaryCoroot
-    [FiniteDimensional ℝ L] [LieAlgebra.IsSemisimple ℝ L] [IsKilling ℂ (ℂ ⊗[ℝ] L)]
-    (b : LieSubalgebra ℝ L) [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
-    (β : (complexifiedLieSubalgebra b).root)
-    [(IsKilling.rootSystem (complexifiedLieSubalgebra b)).IsG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (hNC : ∀ z ∈ rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ),
-      complexificationLieEquiv θ z = -z) :
-    ∃ H X Y : L, IsSl2Triple H X Y ∧ θ H = -H ∧ θ X = -Y ∧
-      ((IsKilling.coroot β.1 : complexifiedLieSubalgebra b) : ℂ ⊗[ℝ] L) =
-        Complex.I ⊗ₜ[ℝ] (X - Y) ∧
-      ∀ W : L, ⁅H, W⁆ = (2 : ℝ) • W → ∃ r : ℝ, r • X = W := by
-  let C := ℂ ⊗[ℝ] L
-  let a := complexifiedLieSubalgebra b
-  let : LieAlgebra ℚ C := LieAlgebra.RestrictScalars.lieAlgebra ℚ ℂ C
-  let T : C := ((IsKilling.coroot β.1 : a) : C)
-  obtain ⟨u, v, Z, hu, hv, hT, ht, he, hf⟩ :=
-    exists_normalized_conjugate_root_triple b β θ hθ hNC
-  let E := (1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v
-  let F := (1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v
-  let E' := (-Complex.I) • E
-  let F' := Complex.I • F
-  have hβ : (β.1 : a → ℂ) ≠ 0 := a.isNonZero_coe_root β
-  have hE' : E' ∈ rootSpace a (β.1 : a → ℂ) := (rootSpace a _).smul_mem _ he
-  have hF' : F' ∈ rootSpace a (-(β.1 : a → ℂ)) := (rootSpace a _).smul_mem _ hf
-  have hTe : ⁅T, E'⁆ = (2 : ℂ) • E' := by
-    exact (IsKilling.lie_eq_smul_of_mem_rootSpace hE' (IsKilling.coroot β.1)).trans
-      (by rw [IsKilling.root_apply_coroot hβ])
-  have hTf : ⁅T, F'⁆ = (-2 : ℂ) • F' := by
-    exact (IsKilling.lie_eq_smul_of_mem_rootSpace hF' (IsKilling.coroot β.1)).trans
-      (by change (-β.1 (IsKilling.coroot β.1)) • F' = _; rw [IsKilling.root_apply_coroot hβ])
-  have hEF : ⁅E', F'⁆ = T := by
-    calc
-      ⁅E', F'⁆ = ⁅E, F⁆ := by
-        dsimp only [E', F']
-        rw [smul_lie (-Complex.I) E (Complex.I • F), lie_smul Complex.I E F,
-          smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
-      _ = T := ht.lie_e_f.trans hT.symm
-  obtain ⟨c, hc, _, _⟩ := exists_lieEquiv_cayley_of_sl2Triple E' F' T
-    (LieAlgebra.isNilpotent_ad_of_mem_rootSpace a hβ hE')
-    (LieAlgebra.isNilpotent_ad_of_mem_rootSpace a (neg_ne_zero.mpr hβ) hF')
-    hTe hTf hEF
-  have hc' : c T = (1 : ℂ) ⊗ₜ[ℝ] ((2 : ℝ) • u) := by
-    rw [hc]
-    dsimp only [E', F', E, F]
-    simp only [smul_sub, smul_smul, mul_neg, Complex.I_mul_I, neg_neg, one_smul, neg_one_smul,
-      sub_neg_eq_add, two_smul, TensorProduct.tmul_add]
-    abel
-  have hline : Module.finrank ℂ ((LieAlgebra.ad ℂ C T).eigenspace 2) = 1 := by
-    rw [eigenspace_ad_coroot_two_eq_rootSpace_of_isG2 a β]
-    exact IsKilling.finrank_rootSpace_eq_one β.1 hβ
-  obtain ⟨X, Y, ht', hXY, hZ⟩ :=
-    exists_real_sl2Triple_of_conjugate_complex_sl2Triple θ u v Z hu hv ht
-  refine ⟨(2 : ℝ) • u, X, Y, ht', ?_, hXY, hT.trans ?_, ?_⟩
-  · rw [map_smul, hu, smul_neg]
-  · rw [hZ]
-  · intro W hW
-    exact exists_real_smul_of_complex_ad_eigenspace _ X W ht'.e_ne_zero
-      (ht'.lie_h_e_smul ℝ) hW T c hc' hline
-
 
 end Real
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem cartanInvolution_of_intertwining_lieEquiv
-    {L₁ L₂ : Type*} [LieRing L₁] [LieAlgebra ℝ L₁] [FiniteDimensional ℝ L₁]
-    [LieAlgebra.IsSemisimple ℝ L₁]
-    [LieRing L₂] [LieAlgebra ℝ L₂] [FiniteDimensional ℝ L₂]
-    [LieAlgebra.IsSemisimple ℝ L₂]
-    (e : L₁ ≃ₗ⁅ℝ⁆ L₂) (ϑ : L₁ ≃ₗ⁅ℝ⁆ L₁) (θ : L₂ ≃ₗ⁅ℝ⁆ L₂)
-    (hθ : IsCartanInvolution θ) (he : ∀ x, e (ϑ x) = θ (e x)) :
-    IsCartanInvolution ϑ := by
-  constructor
-  · intro x
-    exact e.injective ((he (ϑ x)).trans ((congrArg θ (he x)).trans (hθ.1 (e x))))
-  · intro x hx
-    have hxe : e x ≠ 0 := fun hz ↦ hx (e.injective (hz.trans e.map_zero.symm))
-    have h := hθ.2 (e x) hxe
-    change 0 < -killingForm ℝ L₂ (e x) (θ (e x)) at h
-    change 0 < -killingForm ℝ L₁ x (ϑ x)
-    rw [← LieAlgebra.killingForm_of_equiv_apply e x (ϑ x), he]
-    exact h
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
@@ -244,7 +102,7 @@ theorem exists_preimageIdentity_conjugates_g2_noncompact_coroot
   obtain ⟨H₀, hH₀⟩ := exists_element_centralizer_eq_of_splitCartan a
     (fun x y ↦ congrArg Subtype.val (trivial_lie_zero a a x y))
   obtain ⟨H, X, Y, ht, hH, hXY, hT, hline⟩ :=
-    exists_real_sl2Triple_of_g2_noncompact_imaginaryCoroot b β ϑ hCartan hNC
+    exists_real_sl2Triple_of_g2_noncompact_imaginaryCoroot_intrinsic b β ϑ hCartan hNC
   obtain ⟨u, hu, hua⟩ :=
     exists_preimageIdentity_lieAdjoint_mem_of_splitCartan C hC θ hs hi ρ hρ hρi
       hθ ϑ hϑ a ha H₀ hH₀ H hH

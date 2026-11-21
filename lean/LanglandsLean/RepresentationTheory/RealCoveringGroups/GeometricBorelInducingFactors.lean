@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelFiltration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedSubgroupDifferential
@@ -42,37 +43,6 @@ local instance geometricBorelInducingAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem realGroupHom_smooth {A G : Grp (Over S)}
-    [IsAffine A.X.left] [Smooth A.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
-    (j : A ⟶ G) :
-    ContMDiff (Chart A) (Chart G) ∞
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom) := by
-  let k := j.hom.hom.left
-  let : k.IsOver S := ⟨j.hom.hom.w⟩
-  let : IsMonHom (k.asOver S) := by
-    change IsMonHom j.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap A.X.left k
-
-private theorem smooth_subgroup_subtype_and_mfderiv_range
-    {EU HU U EG HG G EB HB : Type*}
-    [NormedAddCommGroup EU] [NormedSpace ℝ EU] [FiniteDimensional ℝ EU]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-    [TopologicalSpace HU] [TopologicalSpace HG] [TopologicalSpace HB]
-    {IU : ModelWithCorners ℝ EU HU} {IG : ModelWithCorners ℝ EG HG}
-    (IB : ModelWithCorners ℝ EB HB)
-    [Group U] [TopologicalSpace U] [T2Space U] [ChartedSpace HU U] [LieGroup IU ∞ U]
-    [Group G] [TopologicalSpace G] [T2Space G] [ChartedSpace HG G] [LieGroup IG ∞ G]
-    (i : U →* G) (hi : IsClosedEmbedding i) (hs : ContMDiff IU IG ∞ i)
-    (B : Subgroup G) (hB : i.range = B)
-    [ChartedSpace HB B] [LieGroup IB ∞ B] :
-    ContMDiff IB IG ∞ B.subtype ∧
-      (mfderiv IB IG B.subtype 1).toLinearMap.range =
-        (mfderiv IU IG i 1).toLinearMap.range := by
-  subst B
-  exact smooth_range_subtype_and_mfderiv_range IB i hi hs
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in

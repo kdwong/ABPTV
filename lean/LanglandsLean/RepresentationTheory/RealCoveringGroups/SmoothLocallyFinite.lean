@@ -205,4 +205,53 @@ theorem finiteOrbitDerivative_map
 
 end Smooth
 
+/-- Smoothness in finite complex coordinates is independent of the
+presentation of the restricted real scalar action.
+
+Blueprint: unitary_shimura.smooth_locally_finite
+-/
+theorem smoothFiniteRepresentation_change_realScalars
+    {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [Group K] [TopologicalSpace K] [ChartedSpace H K]
+    [AddCommGroup V] [Module ℂ V] (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
+    {m₁ m₂ : Module ℝ V} {t₁ : let _ := m₁; IsScalarTower ℝ ℂ V}
+    {t₂ : let _ := m₂; IsScalarTower ℝ ℂ V}
+    (h : @IsSmoothFiniteRepresentation E H K V _ _ _ I _ _ _ _ _ m₁ t₁ hV ρ) :
+    @IsSmoothFiniteRepresentation E H K V _ _ _ I _ _ _ _ _ m₂ t₂ hV ρ := by
+  let := hV
+  let e := (Module.finBasis ℂ V).equivFun
+  have h' : ∀ v : V, ContMDiff I 𝓘(ℝ, Fin (Module.finrank ℂ V) → ℂ) ∞
+      (fun k ↦ e (ρ k v)) := by
+    let := m₁
+    let := t₁
+    exact (isSmoothFiniteRepresentation_iff_contMDiff hV ρ e).mp h
+  let := m₂
+  let := t₂
+  exact (isSmoothFiniteRepresentation_iff_contMDiff hV ρ e).mpr h'
+
+/-- A representation equivalence preserves smoothness of the orbit maps
+of a finite-dimensional representation.
+
+Blueprint: unitary_shimura.smooth_locally_finite
+-/
+theorem isSmoothFiniteRepresentation_of_representationEquiv
+    {U V E H L : Type*}
+    [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
+    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [Group L] [TopologicalSpace L] [ChartedSpace H L]
+    [Module ℝ U] [IsScalarTower ℝ ℂ U] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+    {μ : Representation ℂ L U} {ν : Representation ℂ L V}
+    (hμ : IsSmoothFiniteRepresentation (I := I) inferInstance μ) (e : μ.Equiv ν) :
+    IsSmoothFiniteRepresentation (I := I) inferInstance ν := by
+  let b := (Module.finBasis ℂ U).equivFun
+  apply (isSmoothFiniteRepresentation_iff_contMDiff _ ν (e.toLinearEquiv.symm.trans b)).mpr
+  intro v
+  have h := (isSmoothFiniteRepresentation_iff_contMDiff _ μ b).mp hμ (e.symm v)
+  have he (g : L) : (e.toLinearEquiv.symm.trans b) (ν g v) = b (μ g (e.symm v)) := by
+    change b (e.symm (ν g v)) = _
+    exact congrArg b (e.symm.toIntertwiningMap.isIntertwining ν μ g v)
+  simpa only [he] using h
+
 end Langlands.RealCoveringGroups

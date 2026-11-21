@@ -190,7 +190,11 @@ theorem exists_rootSpanEquiv_dual_derivedCartan_of_hasCentralRadical (e : V ≃�
     rw [← hq i x, q.apply_symm_apply j]
   exact ⟨LinearEquiv.ofBijective r ⟨hinj, hsurj⟩, hr⟩
 
+/-- The roots of the prescribed Cartan span the root system of the derived algebra,
+with the original root and coroot evaluations.
 
+Blueprint: unitary_shimura.reductive_cartan_root_system
+-/
 theorem exists_rootSystem_on_ambientRootSpan_of_hasCentralRadical (e : V ≃ₗ[F] a)
     (S : Set (Module.Dual F V))
     (hS : S = Set.range fun i : a.root ↦ (i.1 : a →ₗ[F] F).comp e.toLinearMap) :

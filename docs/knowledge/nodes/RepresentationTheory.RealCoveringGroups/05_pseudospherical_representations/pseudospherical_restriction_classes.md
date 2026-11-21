@@ -17,9 +17,14 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
   declarations:
   - Langlands.RealCoveringGroups.intertwines_of_pseudospherical_rotation_endpoints
+  - Langlands.RealCoveringGroups.eq_of_pseudospherical_compact_restriction_eq_of_rotations
   - Langlands.RealCoveringGroups.nonempty_pseudospherical_compact_equiv_iff
   - Langlands.RealCoveringGroups.pseudosphericalCompactRepresentations
   - Langlands.RealCoveringGroups.pseudosphericalCartanRepresentations
+  - Langlands.RealCoveringGroups.genuinePseudosphericalCompactRepresentations
+  - Langlands.RealCoveringGroups.genuinePseudosphericalCartanRepresentations
+  - Langlands.RealCoveringGroups.genuinePseudosphericalCompactRepresentations_restrict
+  - Langlands.RealCoveringGroups.exists_genuine_pseudosphericalRestrictionEquiv
   - Langlands.RealCoveringGroups.pseudosphericalRestrictionEquiv
   - Langlands.RealCoveringGroups.pseudosphericalRestrictionEquiv_apply_compactTypeMk
 verification:

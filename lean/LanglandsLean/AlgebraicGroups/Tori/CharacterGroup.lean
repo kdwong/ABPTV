@@ -386,8 +386,10 @@ noncomputable def charGroupCongr {A₁ : Type*} {A₂ : Type*}
     refine WithConv.ofConv_injective (BialgHom.ext fun x => ?_)
     simp
   map_mul' χ ψ := by
-    refine WithConv.ofConv_injective (BialgHom.ext fun x => ?_)
-    sorry -- proof: M5 (post-composition distributes over convolution)
+    apply WithConv.ofConv_injective
+    apply BialgHom.coe_toAlgHom_injective
+    exact AlgHom.comp_convMul_distrib e.toAlgEquiv.toAlgHom
+      (toConv χ.ofConv.toAlgHom) (toConv ψ.ofConv.toAlgHom)
 
 /-- The comultiplication commutes with the antipode on a
 cocommutative Hopf algebra (statement; proof: M0 pass — this is the

@@ -10,12 +10,14 @@ uses:
 - unitary_shimura.normalized_family_on_split_cartan
 - unitary_shimura.pseudospherical_cartan_compact_extension
 - unitary_shimura.pseudospherical_restriction_classes
+- unitary_shimura.real_lie_simplicity
 lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
   declarations:
   - Langlands.RealCoveringGroups.exists_pseudospherical_extension_on_splitCartan
+  - Langlands.RealCoveringGroups.exists_pseudospherical_extension_of_geometricallyAlmostSimple
 verification:
   alignment: pending
 ---
@@ -47,3 +49,21 @@ irreducibility and level. The normalized rotations have period $4\pi$.
 The [[node:unitary_shimura.pseudospherical_restriction_classes|restriction theorem]]
 therefore gives an injection on isomorphism classes, and the existence of
 the extension for every Cartan type proves surjectivity. $\square$
+
+
+**Corollary.** In the setting of the normalized-family proposition, replace
+its assumption that the real Lie algebra is semisimple, and the proposition's
+additional simplicity assumption, by geometric almost-simplicity of the
+original real algebraic group. Then the same unique compact extensions and
+restriction bijection exist. On every representative, the bijection is the
+isomorphism class of its actual restriction to \(\widetilde M\).
+The compact-real-form hypothesis and the equality
+\(B\cap\theta(B)=T(\mathbb R)\) are retained.
+
+**Proof.** The
+[[node:unitary_shimura.real_lie_simplicity|original real-Lie-simplicity theorem]]
+gives simplicity, hence semisimplicity, of the actual real-point Lie algebra.
+The proposition now applies with the original torus, involution, covering
+projection and subgroup inclusions. Its representative formula identifies
+the bijection with restriction, rather than an unspecified equivalence of
+sets. \(\square\)

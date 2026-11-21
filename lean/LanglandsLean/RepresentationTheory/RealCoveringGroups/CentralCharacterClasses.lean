@@ -22,10 +22,9 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-variable {A D : Type*} [CommGroup A] [Group D] [Fintype D]
+variable {A D : Type*} [CommGroup A] [Group D]
   (C : RealCoveringGroup.AlgebraicDoubleCover A D)
 
-omit [Fintype D] in
 private theorem hasCentralCharacter_of_iso {π σ : FDRep ℂ D} (e : π ≅ σ)
     {χ : Subgroup.center D →* ℂˣ} (hχ : HasCentralCharacter π.ρ χ) :
     HasCentralCharacter σ.ρ χ := by
@@ -35,7 +34,6 @@ private theorem hasCentralCharacter_of_iso {π σ : FDRep ℂ D} (e : π ≅ σ)
   change l (π.ρ (z : D) (l.symm v)) = (χ z : ℂ) • v
   rw [hχ, l.map_smul, l.apply_symm_apply]
 
-omit [Fintype D] in
 private theorem nonempty_iso_of_equiv {π σ : FDRep ℂ D}
     (e : Representation.Equiv π.ρ σ.ρ) : Nonempty (π ≅ σ) := by
   let F := forget₂ (FDRep ℂ D) (Rep ℂ D)
@@ -43,7 +41,8 @@ private theorem nonempty_iso_of_equiv {π σ : FDRep ℂ D}
     simpa only [F, FDRep.forget₂_ρ] using e
   exact ⟨F.preimageIso (Rep.mkIso e')⟩
 
-variable (P : ObjectProperty (FDRep ℂ D)) (S : Set (Subgroup.center D →* ℂˣ))
+variable [(Subgroup.center D).FiniteIndex]
+  (P : ObjectProperty (FDRep ℂ D)) (S : Set (Subgroup.center D →* ℂˣ))
   (hS : ∀ χ ∈ S, (χ ⟨C.z, z_mem_center C⟩ : ℂ) = -1)
   (hP : ∀ π : FDRep ℂ D,
     P π ↔ Representation.IsIrreducible π.ρ ∧ ∃ χ : S, HasCentralCharacter π.ρ χ.1)

@@ -162,7 +162,7 @@ variable (P : RootPairing ι ℚ X Y) [Fintype ι] [P.IsRootSystem]
 
 /-- The squared root length relative to the squared length of a chosen long root.
 
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+Blueprint: unitary_shimura.normalized_coroot_form
 -/
 def relativeRootLength (long i : ι) : ℚ :=
   P.RootForm (P.root i) (P.root i) / P.RootForm (P.root long) (P.root long)
@@ -171,7 +171,7 @@ def relativeRootLength (long i : ι) : ℚ :=
 polarization of the invariant root form normalized to give the chosen long
 root squared length two.
 
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+Blueprint: unitary_shimura.normalized_coroot_form
 -/
 def normalizedWeightToCoweight (long : ι) : X ≃ₗ[ℚ] Y :=
   P.PolarizationEquiv.trans (LinearEquiv.smulOfNeZero ℚ Y
@@ -413,6 +413,41 @@ def associatedDualRootDatum [P.IsNotG2] (long : ι)
     RootDatum ι (Dual ℤ L) L :=
   rootDatumOnCoweightLattice P.flip _ inf_le_left
     (corootSpan_le_associatedDualScaling_lattice P long (relativeRootLength_eq_one_or_half P long hmax))
+
+/-- The associated datum with retained root system has the original
+Cartan pairings, and both sides of the scaling identity are doubled.
+
+Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+-/
+theorem associatedRootDatum_pairing_scale [P.IsCrystallographic] (i j : ι) :
+    (2 : ℚ) * ((associatedRootDatum P).pairing i j : ℚ) = 2 * P.pairing i j := by
+  let L := associatedCocharacterLattice P (associatedScaling : Y ≃ₗ[ℚ] Y).toLinearMap
+    (P.corootSpan ℤ)
+  have hL : L ≤ integralCoweightLattice P := inf_le_left
+  exact congrArg ((2 : ℚ) * ·) (cast_rootOnCoweightLattice P L hL i
+    ((associatedRootDatum P).coroot j))
+
+/-- For the associated dual datum, multiplying the Cartan entry by the
+root multiplier gives the original entry times the coroot multiplier.
+
+Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+-/
+theorem associatedDualRootDatum_pairing_scale [P.IsNotG2] (long : ι)
+    (hmax : ∀ j, P.RootForm (P.root j) (P.root j) ≤ P.RootForm (P.root long) (P.root long))
+    (i j : ι) :
+    (2 * relativeRootLength P long i) * ((associatedDualRootDatum P long hmax).pairing i j : ℚ) =
+      (2 * relativeRootLength P long j) * P.pairing i j := by
+  let L := associatedCocharacterLattice P.flip (associatedDualScaling P long).toLinearMap
+    (P.corootSpan ℤ)
+  have hL : L ≤ integralCoweightLattice P.flip := inf_le_left
+  have hp : ((associatedDualRootDatum P long hmax).pairing i j : ℚ) = P.pairing j i :=
+    cast_rootOnCoweightLattice P.flip L hL i ((associatedDualRootDatum P long hmax).coroot j)
+  rw [hp]
+  have h := (P.toInvariantForm).pairing_mul_eq_pairing_mul_swap i j
+  change P.pairing j i * P.RootForm (P.root i) (P.root i) =
+    P.pairing i j * P.RootForm (P.root j) (P.root j) at h
+  unfold relativeRootLength
+  linear_combination (2 / P.RootForm (P.root long) (P.root long)) * h
 
 end Normalization
 

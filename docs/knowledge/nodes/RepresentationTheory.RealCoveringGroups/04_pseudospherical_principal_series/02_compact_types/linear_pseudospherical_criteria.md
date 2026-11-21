@@ -188,6 +188,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelOriginalLogarithms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteOriginalBorelPreimageComponents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelLogarithmDifferential
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelFiniteComponents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCartanNormalization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitTorusPositiveCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalData
@@ -261,6 +262,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootInducingDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootIntegralIntertwiner
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesSimpleReflection
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalSimpleRootReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSimpleReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricTorusMapComplementarySeries
@@ -349,6 +351,7 @@ lean:
     - Langlands.RealCoveringGroups.hasDistinguishedSubquotientRestrictionComparison_of_surjective_restriction_equiv
     - Langlands.RealCoveringGroups.invariants_comp_eq_of_surjective
     - Langlands.RealCoveringGroups.hasDistinguishedJointTypeSubquotient_trivial_of_surjective_comp
+    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_surjective_real_restriction_comparison
     - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_real_restriction_comparison
     - Langlands.RealCoveringGroups.exists_canonicalDistinguishedRestriction_of_distinguished
     - Langlands.RealCoveringGroups.exists_canonicalComplementarySeries_eq_of_distinguished
@@ -418,8 +421,10 @@ lean:
     - Langlands.RealCoveringGroups.exists_compactNormalizer_positive_translate_of_trace_root_data
     - Langlands.RealCoveringGroups.exists_compact_evenSineKernel_intertwiner
     - Langlands.RealCoveringGroups.exists_compact_fixed_mean_preserving_invariant_functionals
+    - Langlands.RealCoveringGroups.exists_compact_fixed_mean_of_continuous_orbit
     - Langlands.RealCoveringGroups.exists_compact_realNormalizer_action
     - Langlands.RealCoveringGroups.exists_componentCartan_projection_with_kernel_topology
+    - Langlands.RealCoveringGroups.cartanRetraction_mem_identityComponent_of_connected_kernel
     - Langlands.RealCoveringGroups.exists_connected_graph_central_coverings
     - Langlands.RealCoveringGroups.exists_covering_compact_retraction
     - Langlands.RealCoveringGroups.exists_covering_positiveCartan_logarithm
@@ -504,6 +509,7 @@ lean:
     - Langlands.RealCoveringGroups.finite_central_subgroup_of_irreducible_det_eq_one
     - Langlands.RealCoveringGroups.finite_central_subgroup_of_original_hermitian_representations
     - Langlands.RealCoveringGroups.finite_components_of_finite_character_connected_kernel
+    - Langlands.RealCoveringGroups.exists_geometricBorel_lieGroup_and_finite_components
     - Langlands.RealCoveringGroups.finite_components_original_borel_preimage
     - Langlands.RealCoveringGroups.finite_subgroup_comap_of_finite_kernel
     - Langlands.RealCoveringGroups.finite_subgroup_of_scalar_actions_and_det_eq_one
@@ -579,10 +585,12 @@ lean:
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_positiveRootSum_differential_zero
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_positiveRootSum_identity_zero
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_simple_reflection_unitarity
+    - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_original_spherical_simpleReflection
     - Langlands.RealCoveringGroups.original_normalizedRootHom_lower_weight
     - Langlands.RealCoveringGroups.original_normalized_root_cartan_pairing_two
     - Langlands.RealCoveringGroups.original_principalSeries_evenSineKernel_cartan_and_upper
     - Langlands.RealCoveringGroups.original_principalSeries_evenSineKernel_other_positive_eq_zero
+    - Langlands.RealCoveringGroups.original_principalSeries_weightedKernel_other_positive_eq_zero
     - Langlands.RealCoveringGroups.original_rootRotation_fixes_cartan_root_kernel
     - Langlands.RealCoveringGroups.original_rootRotation_lieAdjoint_cartan_and_upper
     - Langlands.RealCoveringGroups.original_simple_rootRotation_preserves_other_positive_root_sum
@@ -603,6 +611,7 @@ lean:
     - Langlands.RealCoveringGroups.positive_root_signs_of_positiveRootSpaceSum_eq
     - Langlands.RealCoveringGroups.positive_root_sub_simple_other
     - Langlands.RealCoveringGroups.prescribed_cartan_parameter_preimage_eq_of_target_invariance
+    - Langlands.RealCoveringGroups.prescribed_cartan_parameter_eq_iff_of_tangent_basis
     - Langlands.RealCoveringGroups.realLieSubalgebraNormalizer
     - Langlands.RealCoveringGroups.rightTranslationDerivative_eq_left_differential_adjoint
     - Langlands.RealCoveringGroups.rootBase_isPos_iff_of_positive_on_support
@@ -4803,6 +4812,22 @@ $\ker m\subseteq B^\circ$. The first isomorphism theorem identifies
 $B/\ker m$ with the finite subgroup $m(B)$ of $M$. The canonical
 surjection $B/\ker m\to B/B^\circ$ proves the assertion. $\square$
 
+**Corollary.** Let $\mathbf G$ be a smooth affine geometrically connected group
+over $\mathbb R$, and let $\mathbf T\subseteq\mathbf B$ be a split maximal
+torus contained in a geometric Borel subgroup. Let $\vartheta$ be an algebraic
+involution such that $\{z\in\mathbf G(\mathbb C)\mid
+\vartheta(z)=\overline z\}$ is compact and
+$\mathbf B(\mathbb R)\cap\vartheta(\mathbf B(\mathbb R))=
+\mathbf T(\mathbb R)$. Then $\mathbf B(\mathbb R)$ admits a real Lie group
+structure in its original topology and has finitely many connected
+components. The subgroup $\mathbf G(\mathbb R)^\vartheta$ is compact.
+
+**Proof.** The original geometric spherical construction supplies the
+Lie group structure, compactness, and the retraction of
+$\mathbf B(\mathbb R)$ to its finite compact Cartan subgroup. The kernel
+of this retraction is simply connected. The preceding lemma gives the
+finiteness of the component quotient. $\square$
+
 **Proposition (uniqueness of smooth vector characters).** Let $B$ be a
 finite-dimensional real Lie group with finitely many connected
 components, and let $V$ be a real normed vector space. A smooth
@@ -6388,6 +6413,25 @@ $z$. Since $r$ was arbitrary, the assertion holds for every original
 coefficient. $\square$
 
 
+**Proposition (spherical constituent comparison in a simple root).** Let
+$J(\nu)$ be the distinguished spherical subquotient of the original
+normalized principal series. Under the smooth factorization, Borel
+differential, and normalized rank-one hypotheses of the integral
+comparison, $J(\nu)$ and $J(s_\alpha\nu)$ are isomorphic for the compact
+group and complex Lie algebra actions for every complex $\nu$ and each
+positive simple root $\alpha$.
+
+**Proof.** Write $\nu=\nu_0+z\alpha/2$, where
+$z=\nu(\alpha^\vee)$ and $\nu_0(\alpha^\vee)=0$. The reflection sends
+$z$ to $-z$. At $z=2n+1$ the compact integral intertwines both actions
+and multiplies the restriction of the spherical vector to the compact
+group by $\int_0^\pi\sin^{2n}(t)\,dt$. This scalar is nonzero, and
+restriction to the compact group is injective by Borel covariance and
+the product decomposition. The comparison of distinguished compact-type
+subquotients along the affine line therefore gives the asserted
+isomorphism at $z$ and $-z$. $\square$
+
+
 **Lemma (differentiation of the compact-interval integral).**
 Let $F,F_1:\mathbb R^2\to\mathbb C$ be continuous, and suppose
 $\partial_xF(x,t)=F_1(x,t)$ for all $x,t\in\mathbb R$. For real
@@ -7386,6 +7430,11 @@ both groups gives the scalar-type assertion. All coordinate maps
 act on the original full Cartans, so the central parameters remain
 unchanged throughout. This completes the proof. $\square$
 
+To evaluate $F_0$ at the coordinates of a target Cartan basis,
+apply the inverse of the prescribed Cartan isomorphism to the
+corresponding tangent vectors. By linearity, equality of a
+transported parameter with a specified target parameter is
+equivalent to equality of their values on these basis vectors.
 
 ## Historical analytic alternatives
 

@@ -31,6 +31,7 @@ lean:
   - Langlands.RealCoveringGroups.representation_inverse_neg_eigenvector
   - Langlands.RealCoveringGroups.hasEigenvalue_inv_neg_one_iff
   - Langlands.RealCoveringGroups.representation_not_hasEigenvalue_neg_one_iff_eq_one
+  - Langlands.RealCoveringGroups.representation_eq_one_of_generated_by_involutions
   - Langlands.RealCoveringGroups.genuine_not_hasEigenvalue_neg_one
   - Langlands.RealCoveringGroups.genuine_eigenvalue_eq_I_or_neg_I
 ---

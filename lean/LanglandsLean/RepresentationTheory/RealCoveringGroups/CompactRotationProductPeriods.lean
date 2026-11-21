@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
 import Mathlib.Algebra.BigOperators.Group.List.Basic
@@ -21,17 +22,6 @@ local notation "S" => RealCoveringGroup.RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "IR" => 𝓘(ℝ, ℝ)
 
-/-- The positive diagonal matrices form a one-parameter subgroup.
-
-Blueprint: unitary_shimura.compact_rotation_product_periods
--/
-theorem sl2Diagonal_parameter_add (s t : ℝ) :
-    sl2Diagonal (s + t) = sl2Diagonal s * sl2Diagonal t := by
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2Diagonal, Matrix.SpecialLinearGroup.coe_mul,
-      Matrix.SpecialLinearGroup.diag2_coe', Real.exp_add, mul_comm]
 
 private theorem sin_eq_zero_of_commute_sl2Diagonal (t : ℝ)
     (h : Commute (sl2Rotation t) (sl2Diagonal 1)) : Real.sin t = 0 := by

@@ -101,7 +101,12 @@ theorem prescribedRootElements_generate_of_projected_generate
   · exact h.symm ▸ hx
   · exact h.symm ▸ U.mul_mem hzU hx
 
-private theorem isIrreducible_of_restriction {H K W : Type*} [Group H] [Group K]
+/-- A representation whose restriction to a subgroup is irreducible is itself
+irreducible.
+
+Blueprint: unitary_shimura.pseudospherical_cartan_compact_extension
+-/
+theorem isIrreducible_of_restriction {H K W : Type*} [Group H] [Group K]
     [AddCommGroup W] [Module ℂ W] (μ : Representation ℂ K W) (j : H →* K)
     [Representation.IsIrreducible (μ.comp j)] : Representation.IsIrreducible μ := by
   let : Nontrivial (Subrepresentation μ) := ⟨⟨⊥, ⊤, fun h ↦

@@ -1,4 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
+import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
@@ -85,6 +86,85 @@ theorem imaginaryParameterCentralizer_toSubmodule :
           ((le_iSup (fun β : Selected ↦ (rootSpace a β.val.val).toSubmodule) α) hx.2)
   · exact iSup_le fun α ↦ (rootSpace_le_imaginaryParameterCentralizer_iff
       a ν α.val.val (LieSubalgebra.isNonZero_coe_root α.val)).mpr α.property
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 900000 in
+/-- Intersecting the split Borel with the imaginary-parameter centralizer
+retains the Cartan and exactly the positive root spaces in the centralizer.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem borel_inf_imaginaryParameterCentralizer_toSubmodule
+    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (ν : a →ₗ[ℝ] ℂ) (H : a) (hH : ∀ α : a.root, α.1 H ≠ 0)
+    (b : LieSubalgebra ℝ L)
+    (hb : b.toSubmodule = a.toSubmodule ⊔
+      ⨆ α : {α : a.root // 0 < α.1 H}, (rootSpace a α.1.1).toSubmodule) :
+    (b ⊓ imaginaryParameterCentralizer a ν).toSubmodule = a.toSubmodule ⊔
+      ⨆ α : {α : a.root // 0 < α.1 H ∧ (ν (IsKilling.coroot α.1)).im = 0},
+        (rootSpace a α.1.1).toSubmodule := by
+  classical
+  let q := b ⊓ imaginaryParameterCentralizer a ν
+  let S := a.toSubmodule ⊔
+    ⨆ α : {α : a.root // 0 < α.1 H ∧ (ν (IsKilling.coroot α.1)).im = 0},
+      (rootSpace a α.1.1).toSubmodule
+  have hab : a ≤ b := by
+    intro X hX
+    change X ∈ b.toSubmodule
+    rw [hb]
+    exact Submodule.mem_sup_left hX
+  have haq : a ≤ q := fun X hX ↦ ⟨hab hX, cartan_le_imaginaryParameterCentralizer a ν hX⟩
+  let Q : LieSubmodule ℝ a L :=
+    { toSubmodule := q.toSubmodule
+      lie_mem := fun {X Y} hY ↦ q.lie_mem (haq X.property) hY }
+  change Q.toSubmodule = S
+  refine le_antisymm ?_ (sup_le haq ?_)
+  · have hdecomp := congrArg LieSubmodule.toSubmodule (eq_iSup_inf_genWeightSpace (N := Q))
+    rw [hdecomp, LieSubmodule.iSup_toSubmodule]
+    refine iSup_le fun χ X hX ↦ ?_
+    change X ∈ q ∧ X ∈ rootSpace a χ at hX
+    by_cases hz : χ.IsZero
+    · have hX0 := hX.2
+      rw [(Weight.coe_eq_zero_iff χ).mpr hz, rootSpace_zero_eq] at hX0
+      exact Submodule.mem_sup_left hX0
+    · by_cases hX0 : X = 0
+      · rw [hX0]
+        exact S.zero_mem
+      let α : a.root := ⟨χ, by simpa [LieSubalgebra.root] using hz⟩
+      have hreal := (mem_imaginaryParameterCentralizer_iff a ν χ hz hX.2 hX0).mp hX.1.2
+      have hp : 0 < α.1 H := by
+        by_contra hn
+        have hneg : α.1 H < 0 := lt_of_le_of_ne (le_of_not_gt hn) (hH α)
+        let U (η : a → ℝ) := (rootSpace a η).toSubmodule
+        let P : Set (a → ℝ) := {η | 0 ≤ η H}
+        let M : Set (a → ℝ) := {η | η H < 0}
+        have hd : Disjoint (⨆ η ∈ P, U η) (⨆ η ∈ M, U η) :=
+          (LieSubmodule.iSupIndep_toSubmodule.mpr (iSupIndep_genWeightSpace ℝ a L)).disjoint_biSup_biSup
+            (Set.disjoint_left.mpr fun η hp hm ↦ (not_lt_of_ge (show 0 ≤ η H from hp)) (show η H < 0 from hm))
+        have hbP : b.toSubmodule ≤ ⨆ η ∈ P, U η := by
+          rw [hb]
+          refine sup_le ?_ (iSup_le fun β ↦ ?_)
+          · have ha0 : a.toSubmodule = U 0 := by
+              change a.toSubmodule = (rootSpace a 0).toSubmodule
+              rw [rootSpace_zero_eq]
+              rfl
+            rw [ha0]
+            exact le_iSup₂ (f := fun η (_ : η ∈ P) ↦ U η) 0 (by change (0 : ℝ) ≤ 0; exact le_rfl)
+          · exact le_iSup₂ (f := fun η (_ : η ∈ P) ↦ U η) β.1.1 (le_of_lt β.2)
+        have hXM := (le_iSup₂ (f := fun η (_ : η ∈ M) ↦ U η) (χ : a → ℝ) hneg) hX.2
+        exact hX0 (Submodule.disjoint_def.mp hd X (hbP hX.1.1) hXM)
+      exact Submodule.mem_sup_right
+        ((le_iSup (fun β : {α : a.root // 0 < α.1 H ∧ (ν (IsKilling.coroot α.1)).im = 0} ↦
+          (rootSpace a β.1.1).toSubmodule) ⟨α, hp, hreal⟩) hX.2)
+  · refine iSup_le fun α X hX ↦ ⟨?_, ?_⟩
+    · change X ∈ b.toSubmodule
+      rw [hb]
+      exact Submodule.mem_sup_right
+        ((le_iSup (fun β : {α : a.root // 0 < α.1 H} ↦
+          (rootSpace a β.1.1).toSubmodule) ⟨α.1, α.2.1⟩) hX)
+    · exact (rootSpace_le_imaginaryParameterCentralizer_iff a ν α.1.1
+        (a.isNonZero_coe_root α.1)).mpr α.2.2 hX
 
 /-- The common root kernel is exactly the intersection of the center of the
 Lie centralizer with the original Cartan.
@@ -176,6 +256,68 @@ theorem isCompl_imaginaryLeviCorootSpan_imaginaryLeviCenterCartan :
   exact traceForm_self_ne_zero_of_ne_zero a hne (hxo x hx)
 
 omit [IsTriangularizable ℝ a L] in
+set_option backward.isDefEq.respectTransparency false in
+/-- A Cartan map carrying each simple coroot to its matched coroot
+has range equal to the span of the matched coroots.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem factorCartan_range_eq_span_simpleCoroots
+    {I X U : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup U] [Module ℝ U]
+    {P : RootPairing I ℝ X U} [P.IsRootSystem] (Δ : P.Base)
+    (E : Set a.root) (j : Δ.support ≃ E) (d : U →ₗ[ℝ] a)
+    (hd : ∀ i : Δ.support, d (P.coroot i) = IsKilling.coroot (j i).val.val) :
+    d.range = Submodule.span ℝ ((IsKilling.coroot ∘ Subtype.val) '' E) := by
+  rw [LinearMap.range_eq_map, ← Δ.toCoweightBasis.span_eq, Submodule.map_span]
+  congr 1
+  ext x
+  constructor
+  · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
+    exact ⟨(j i).val, (j i).property, by rw [Δ.toCoweightBasis_apply, hd]; rfl⟩
+  · rintro ⟨y, hy, rfl⟩
+    obtain ⟨i, hi⟩ := j.surjective ⟨y, hy⟩
+    refine ⟨Δ.toCoweightBasis i, ⟨i, rfl⟩, ?_⟩
+    rw [Δ.toCoweightBasis_apply, hd, hi]
+    rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- For a dominant imaginary part, the central Cartan and the factor
+Cartan ranges generated by the selected simple coroots span the Cartan.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem sup_iSup_factorCartan_ranges_eq_top
+    {ι : Type*} (Δ : (IsKilling.rootSystem a).Base)
+    (hdom : ∀ j ∈ Δ.support, 0 ≤ (ν (IsKilling.coroot j.1)).im)
+    (E : ι → Set a.root) (V : ι → Submodule ℝ a)
+    (hE : (⋃ i, E i) = {j : a.root | j ∈ Δ.support ∧ (ν (IsKilling.coroot j.1)).im = 0})
+    (hV : ∀ i, V i = Submodule.span ℝ ((IsKilling.coroot ∘ Subtype.val) '' E i)) :
+    imaginaryLeviCenterCartan a ν ⊔ (⨆ i, V i) = ⊤ := by
+  have hcoroot : (⨆ i, V i) = imaginaryLeviCorootSpan a ν := by
+    apply le_antisymm
+    · refine iSup_le fun i ↦ ?_
+      rw [hV i]
+      refine Submodule.span_le.mpr ?_
+      rintro _ ⟨j, hj, rfl⟩
+      have hz : (ν (IsKilling.coroot j.1)).im = 0 := by
+        have hj' : j ∈ ⋃ i, E i := Set.mem_iUnion.mpr ⟨i, hj⟩
+        rw [hE] at hj'
+        exact hj'.2
+      exact Submodule.subset_span ⟨⟨j, hz⟩, rfl⟩
+    · refine Submodule.span_le.mpr ?_
+      rintro _ ⟨j, rfl⟩
+      have hj := (coroot_mem_span_vanishing_simple_iff Δ ν hdom j.val).mpr j.property
+      apply (Submodule.span_le.mpr ?_) hj
+      rintro _ ⟨k, hk, rfl⟩
+      have hk' : k ∈ ⋃ i, E i := hE.symm ▸ hk
+      obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hk'
+      apply le_iSup V i
+      rw [hV i]
+      exact Submodule.subset_span ⟨k, hi, rfl⟩
+  rw [hcoroot]
+  exact (isCompl_imaginaryLeviCorootSpan_imaginaryLeviCenterCartan a ν).symm.sup_eq_top
+
+omit [IsTriangularizable ℝ a L] in
 /-- The imaginary part of the original parameter vanishes on the entire
 span of the Levi coroots.
 
@@ -186,6 +328,198 @@ theorem im_eq_zero_on_imaginaryLeviCorootSpan
   apply im_eq_zero_of_mem_span_of_coroots ν _ _ hx
   rintro _ ⟨α, rfl⟩
   exact α.property
+
+/-- The Killing-form dual of the imaginary part lies in the central
+Cartan of its Levi.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem imaginaryParameterElement_mem_imaginaryLeviCenterCartan :
+    imaginaryParameterElement a ν ∈ imaginaryLeviCenterCartan a ν := by
+  simp only [imaginaryLeviCenterCartan, Submodule.mem_iInf, LinearMap.mem_ker]
+  intro α
+  exact (root_imaginaryParameterElement_eq_zero_iff a ν α.val.val
+    (a.isNonZero_coe_root α.val)).mpr α.property
+
+/-- A root restricts to zero on the central Cartan of the Levi exactly
+when its coroot has zero imaginary parameter. Thus the dual of the
+imaginary part is regular for the nonzero restricted roots on that Cartan.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem root_restrict_imaginaryLeviCenterCartan_eq_zero_iff (α : a.root) :
+    (α.val : a →ₗ[ℝ] ℝ).comp (imaginaryLeviCenterCartan a ν).subtype = 0 ↔
+      (ν (IsKilling.coroot α.val)).im = 0 := by
+  constructor
+  · intro h
+    have hz := LinearMap.congr_fun h
+      ⟨imaginaryParameterElement a ν, imaginaryParameterElement_mem_imaginaryLeviCenterCartan a ν⟩
+    exact (root_imaginaryParameterElement_eq_zero_iff a ν α.val (a.isNonZero_coe_root α)).mp hz
+  · intro h
+    ext x
+    have hx := x.property
+    simp only [imaginaryLeviCenterCartan, Submodule.mem_iInf, LinearMap.mem_ker] at hx
+    exact hx ⟨α, h⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A split-Cartan equivalence with matching nonzero root and coroot scaling
+identifies the central Cartans of the imaginary-parameter Levis and preserves
+the purely imaginary central parameter condition.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem imaginaryLeviCenterCartan_map_and_purelyImaginary_iff
+    {L' : Type*} [LieRing L'] [LieAlgebra ℝ L'] [FiniteDimensional ℝ L'] [IsKilling ℝ L']
+    (b : LieSubalgebra ℝ L') [b.IsCartanSubalgebra] [IsTriangularizable ℝ b L']
+    (D : b ≃ₗ[ℝ] a) (e : b.root ≃ a.root)
+    (c d : b.root → ℝ) (hc : ∀ β, 0 < c β) (hd : ∀ β, d β ≠ 0)
+    (hcoroot : ∀ β : b.root, D (IsKilling.coroot β.val) = c β • IsKilling.coroot (e β).val)
+    (hroot : ∀ β : b.root, ∀ x : b, (e β).val (D x) = d β * β.val x) :
+    let Z := imaginaryLeviCenterCartan a ν
+    let Z' := imaginaryLeviCenterCartan b (ν.comp D.toLinearMap)
+    Z'.map D.toLinearMap = Z ∧
+      ((∀ x ∈ Z', ((ν.comp D.toLinearMap) x).re = 0) ↔ ∀ y ∈ Z, (ν y).re = 0) := by
+  intro Z Z'
+  have hs (β : b.root) : ((ν.comp D.toLinearMap) (IsKilling.coroot β.val)).im = 0 ↔
+      (ν (IsKilling.coroot (e β).val)).im = 0 :=
+    im_transpose_coroot_eq_zero_iff ν D.toLinearMap _ _ _ (hc β) (hcoroot β)
+  have hmem (x : b) : x ∈ Z' ↔ D x ∈ Z := by
+    simp only [Z', Z, imaginaryLeviCenterCartan, Submodule.mem_iInf, LinearMap.mem_ker]
+    constructor
+    · intro hx α
+      obtain ⟨β, hβ⟩ := e.surjective α.val
+      have hv := hx ⟨β, (hs β).mpr (hβ.symm ▸ α.property)⟩
+      change β.val x = 0 at hv
+      change α.val.val (D x) = 0
+      rw [← hβ]
+      rw [hroot, hv, mul_zero]
+    · intro hx β
+      have hv := hx ⟨e β.val, (hs β.val).mp β.property⟩
+      change (e β.val).val (D x) = 0 at hv
+      rw [hroot] at hv
+      exact (mul_eq_zero.mp hv).resolve_left (hd β.val)
+  have hmap : Z'.map D.toLinearMap = Z := by
+    ext y
+    obtain ⟨x, rfl⟩ := D.surjective y
+    rw [← hmem, Submodule.mem_map]
+    constructor
+    · rintro ⟨z, hz, he⟩
+      exact D.injective he ▸ hz
+    · exact fun hx ↦ ⟨x, hx, rfl⟩
+  refine ⟨hmap, ?_⟩
+  constructor
+  · intro hz y hy
+    obtain ⟨x, rfl⟩ := D.surjective y
+    exact hz x ((hmem x).mpr hy)
+  · exact fun hz x hx ↦ hz (D x) ((hmem x).mp hx)
+
+omit [IsTriangularizable ℝ a L] in
+set_option backward.isDefEq.respectTransparency false in
+/-- The associated Cartan equivalence identifies the coroot spans of
+each matched Levi component and restricts the transpose parameter
+comparison to those spans.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_leviComponentCorootSpan_equiv_and_parameter
+    {L' : Type*} [LieRing L'] [LieAlgebra ℝ L'] [FiniteDimensional ℝ L'] [IsKilling ℝ L']
+    (b : LieSubalgebra ℝ L') [b.IsCartanSubalgebra] [IsTriangularizable ℝ b L']
+    (D : b ≃ₗ[ℝ] a) (e : b.root ≃ a.root) (J : Set b.root)
+    (c : b.root → ℝ) (hc : ∀ β ∈ J, c β ≠ 0)
+    (hcoroot : ∀ β ∈ J, D (IsKilling.coroot β.val) = c β • IsKilling.coroot (e β).val)
+    (hJ : ∀ β ∈ J, (ν (IsKilling.coroot (e β).val)).im = 0) :
+    let A' := Submodule.span ℝ ((fun β : b.root ↦ IsKilling.coroot β.val) '' J)
+    let A := Submodule.span ℝ ((fun β : b.root ↦ IsKilling.coroot (e β).val) '' J)
+    ∃ F : A' ≃ₗ[ℝ] A,
+      (∀ x : A', (F x : a) = D (x : b)) ∧
+      (ν.comp D.toLinearMap).comp A'.subtype = (ν.comp A.subtype).comp F.toLinearMap ∧
+      (∀ x : A', (ν (D x)).im = 0) ∧ (∀ y : A, (ν y).im = 0) := by
+  intro A' A
+  have hmap : A'.map D.toLinearMap = A := by
+    change (Submodule.span ℝ _).map D.toLinearMap = Submodule.span ℝ _
+    rw [Submodule.map_span]
+    apply le_antisymm
+    · apply Submodule.span_le.mpr
+      rintro _ ⟨_, ⟨β, hβ, rfl⟩, rfl⟩
+      change D (IsKilling.coroot β.val) ∈ A
+      rw [hcoroot β hβ]
+      exact A.smul_mem _ (Submodule.subset_span ⟨β, hβ, rfl⟩)
+    · apply Submodule.span_le.mpr
+      rintro _ ⟨β, hβ, rfl⟩
+      have hv : D (IsKilling.coroot β.val) ∈
+          Submodule.span ℝ (D.toLinearMap '' ((fun α : b.root ↦ IsKilling.coroot α.val) '' J)) :=
+        Submodule.subset_span ⟨_, ⟨β, hβ, rfl⟩, rfl⟩
+      rw [hcoroot β hβ] at hv
+      have h := (Submodule.span ℝ
+        (D.toLinearMap '' ((fun α : b.root ↦ IsKilling.coroot α.val) '' J))).smul_mem
+          (c β)⁻¹ hv
+      change IsKilling.coroot (e β).val ∈
+        Submodule.span ℝ (D.toLinearMap '' ((fun α : b.root ↦ IsKilling.coroot α.val) '' J))
+      simpa only [smul_smul, inv_mul_cancel₀ (hc β hβ), one_smul] using h
+  let f : A' →ₗ[ℝ] A := (D.toLinearMap.comp A'.subtype).codRestrict A (fun x ↦
+    hmap ▸ Submodule.mem_map.mpr ⟨x, x.property, rfl⟩)
+  have hfi : Function.Injective f := fun x y h ↦
+    Subtype.ext (D.injective (congrArg Subtype.val h))
+  have hfs : Function.Surjective f := by
+    intro y
+    have hy : (y : a) ∈ A'.map D.toLinearMap := by rw [hmap]; exact y.property
+    obtain ⟨x, hx, he⟩ := Submodule.mem_map.mp hy
+    exact ⟨⟨x, hx⟩, Subtype.ext he⟩
+  let F := LinearEquiv.ofBijective f ⟨hfi, hfs⟩
+  have hA : A ≤ LinearMap.ker (Complex.imLm.comp ν) := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨β, hβ, rfl⟩
+    exact hJ β hβ
+  have hreal (y : A) : (ν y).im = 0 := hA y.property
+  exact ⟨F, fun _ ↦ rfl, LinearMap.ext fun _ ↦ rfl, fun x ↦ hreal (F x), hreal⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The same simple-root labels identify the vanishing Dynkin diagrams
+and their connected components under the associated Cartan map.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_matchedImaginaryLeviDynkinComponents
+    {L' : Type*} [LieRing L'] [LieAlgebra ℝ L'] [FiniteDimensional ℝ L'] [IsKilling ℝ L']
+    (b : LieSubalgebra ℝ L') [b.IsCartanSubalgebra] [IsTriangularizable ℝ b L']
+    (D : b ≃ₗ[ℝ] a) (e : b.root ≃ a.root)
+    (Δ : (IsKilling.rootSystem a).Base) (Δ' : (IsKilling.rootSystem b).Base)
+    (hbase : ∀ β : b.root, β ∈ Δ'.support ↔ e β ∈ Δ.support)
+    (c d : b.root → ℝ) (hc : ∀ β, 0 < c β) (hd : ∀ β, d β ≠ 0)
+    (hcoroot : ∀ β : b.root, D (IsKilling.coroot β.val) = c β • IsKilling.coroot (e β).val)
+    (hroot : ∀ β : b.root, ∀ x : b, (e β).val (D x) = d β * β.val x) :
+    let S := {α : a.root | α ∈ Δ.support ∧ (ν (IsKilling.coroot α.val)).im = 0}
+    let S' := {β : b.root | β ∈ Δ'.support ∧
+      ((ν.comp D.toLinearMap) (IsKilling.coroot β.val)).im = 0}
+    let p (i j : S) := i ≠ j ∧ (IsKilling.rootSystem a).pairing i.val j.val ≠ 0
+    let p' (i j : S') := i ≠ j ∧ (IsKilling.rootSystem b).pairing i.val j.val ≠ 0
+    ∃ F : S' ≃ S, (∀ i, (F i).val = e i.val) ∧
+      ∀ i j, Relation.EqvGen p' i j ↔ Relation.EqvGen p (F i) (F j) := by
+  intro S S' p p'
+  have hS (β : b.root) : β ∈ S' ↔ e β ∈ S :=
+    and_congr (hbase β) (im_transpose_coroot_eq_zero_iff ν D.toLinearMap _ _ _ (hc β) (hcoroot β))
+  let F := e.subtypeEquiv hS
+  have hpair (β γ : b.root) :
+      (IsKilling.rootSystem a).pairing (e β) (e γ) ≠ 0 ↔
+        (IsKilling.rootSystem b).pairing β γ ≠ 0 := by
+    have h : c γ * (IsKilling.rootSystem a).pairing (e β) (e γ) =
+        d β * (IsKilling.rootSystem b).pairing β γ := by
+      change c γ * (e β).val (IsKilling.coroot (e γ).val) = d β * β.val (IsKilling.coroot γ.val)
+      simpa only [hcoroot γ, map_smul, smul_eq_mul] using hroot β (IsKilling.coroot γ.val)
+    have hz : c γ * (IsKilling.rootSystem a).pairing (e β) (e γ) = 0 ↔
+        d β * (IsKilling.rootSystem b).pairing β γ = 0 := by rw [h]
+    simpa only [mul_eq_zero, (hc γ).ne', hd β, false_or] using not_congr hz
+  have hrel (i j : S') : p (F i) (F j) ↔ p' i j := by
+    exact and_congr (not_congr F.injective.eq_iff) (hpair i.val j.val)
+  have hinv (i j : S) : p i j → p' (F.symm i) (F.symm j) := by
+    intro h
+    apply (hrel _ _).mp
+    simpa only [Equiv.apply_symm_apply] using h
+  refine ⟨F, fun _ ↦ rfl, fun i j ↦ ⟨?_, ?_⟩⟩
+  · exact Langlands.RootData.eqvGen_of_relation_preserving F (fun x y ↦ (hrel x y).mpr)
+  · intro h
+    simpa only [Equiv.symm_apply_apply] using
+      Langlands.RootData.eqvGen_of_relation_preserving F.symm hinv h
 
 /-- The full center of the imaginary-parameter Lie centralizer is the
 image of the common root kernel in the original Cartan.

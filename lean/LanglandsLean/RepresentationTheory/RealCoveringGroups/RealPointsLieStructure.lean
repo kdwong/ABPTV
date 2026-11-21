@@ -594,7 +594,9 @@ private theorem derivationCongrAlgebras_apply {C : Type} [CommRing C] {S T : Alg
   subst V
   rfl
 
-private def realPointTangentCounitDerivationEquiv : TangentSpace I p ≃ₗ[ℝ] Derivation ℝ A ℝ :=
+/-- The real tangent space at the identity identifies linearly with the
+derivations of the coordinate algebra into the counit. -/
+def realPointTangentCounitDerivationEquiv : TangentSpace I p ≃ₗ[ℝ] Derivation ℝ A ℝ :=
   (realPointTangentDerivationEquiv G).trans (derivationCongrAlgebras
     (coordinateAlgebra_eq_evaluationAlgebra (.of ℝ) G).symm
     (realPointCounitAlgebra_eq_evaluation G).symm)

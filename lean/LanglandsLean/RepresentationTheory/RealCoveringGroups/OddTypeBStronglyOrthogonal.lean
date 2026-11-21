@@ -1,3 +1,4 @@
+import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
 import LanglandsLean.AlgebraicGroups.RootData.OddTypeBRootFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -16,21 +17,6 @@ open Module LieAlgebra LieModule
 open scoped Classical
 
 namespace Langlands.RealCoveringGroups
-
-private theorem stronglyOrthogonal_symm
-    {ι M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
-    (P : RootPairing ι ℝ M N) (i j : ι) (h : P.IsStronglyOrthogonal i j) :
-    P.IsStronglyOrthogonal j i := by
-  obtain ⟨hne, hn, hadd, hsub⟩ := h
-  refine ⟨hne.symm, ?_, ?_, ?_⟩
-  · intro he
-    exact hn (by rw [he, neg_neg])
-  · simpa only [add_comm] using hadd
-  · rintro ⟨k, hk⟩
-    apply hsub
-    refine ⟨P.reflectionPerm k k, ?_⟩
-    rw [P.root_reflectionPerm, P.reflection_apply_self, hk]
-    module
 
 
 /-- Standard odd-rank B coordinates construct a strongly orthogonal family
@@ -66,7 +52,7 @@ theorem exists_stronglyOrthogonal_family_with_short_of_rootSetB_odd
     intro i hi j hj hij
     by_cases his : i = s
     · have hjs : j ≠ s := fun h ↦ hij (his.trans h.symm)
-      apply stronglyOrthogonal_symm P j i
+      apply Langlands.RootData.stronglyOrthogonal_symm P j i
       apply isStronglyOrthogonal_of_rootLength_max_in_addSubgroup a B ⊤ j i
         (fun k _ ↦ hmax j hj hjs k) (by trivial) (by trivial)
       exact horth hi hj hij

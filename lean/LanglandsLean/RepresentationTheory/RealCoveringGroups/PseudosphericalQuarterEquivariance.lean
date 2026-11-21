@@ -58,7 +58,12 @@ omit [BoundarylessManifold IG G] [T2Space G] [IsTopologicalGroup E] [T2Space E]
   [FiniteDimensional ℝ EK] [BoundarylessManifold IK K̃[C, θ]]
   [IsKilling ℝ (GroupLieAlgebra IG G)] [IsTriangularizable ℝ a (GroupLieAlgebra IG G)] in
 set_option backward.isDefEq.respectTransparency false in
-private theorem lieAdjoint_compactRootVector_of_conj
+/-- A conjugation relation between normalized rotations induces the same
+relation on their tangent vectors, with a sign if the parameter is reversed.
+
+Blueprint: unitary_shimura.pseudospherical_quarter_equivariance
+-/
+theorem lieAdjoint_compactRootVector_of_conj
     (x : K̃[C, θ]) (α β : a.root) (ε : Bool)
     (hc : ∀ t : ℝ, x * γ α t * x⁻¹ = γ β (if ε then t else -t)) :
     LieGroups.lieAdjoint (I := IK) x (compactRootVectors hR α) =

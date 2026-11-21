@@ -2,12 +2,13 @@
 id: affine_group_schemes.faithful_linear_representation_definition
 title: Faithful Linear Representation
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.AffineGroupSchemes
 topics:
 - AlgebraicGroups.AffineGroupSchemes
 uses:
 - affine_group_schemes.algebraic_group_definition
+- affine_group_schemes.affine_general_linear_hopf
 lean:
   modules:
     - LanglandsLean.AlgebraicGeometry.FaithfulRepresentation
@@ -49,10 +50,11 @@ Equivalently, a faithful finite-dimensional representation exhibits \(G\)
 as a closed subgroup scheme of some scheme-theoretic
 \(\operatorname{GL}_n\).
 
-In the project's Lean development the data above is packaged as the
-structure \(\texttt{FaithfulLinearRepresentation}\,G\), with the
-scheme-theoretic \(\operatorname{GL}(V)\) abstracted as
-\(\texttt{GeneralLinearGroupSchemeModel}\,k\,V\) (an interface to be
-realized concretely in Phase D4). The existence statement
-([[node:linear_algebraic_groups.affine_finite_type_faithful_representation|embedding theorem]])
-is recorded as a separate node; its proof is the subject of Phase B.
+The formal definition requires an isomorphism of the target group scheme
+with the existing determinant-localization construction of
+$\operatorname{GL}_{n,k}$, where $n=\dim_k V$. A choice of basis identifies
+this group scheme with $\operatorname{GL}(V)$. An arbitrary group scheme
+does not satisfy this requirement merely by being a group scheme.
+
+This is a definition. The existence assertion is recorded separately in
+[[node:linear_algebraic_groups.affine_finite_type_faithful_representation|the embedding theorem]].

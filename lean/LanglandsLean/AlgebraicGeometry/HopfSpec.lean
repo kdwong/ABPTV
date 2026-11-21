@@ -10,8 +10,8 @@ import Mathlib.Algebra.Category.CommAlgCat.Monoidal
 
 ## Status
 
-* `algSpec R` (the Spec functor on `R`-algebras) **is implemented** as a
-  one-line composition of equivalences and `Over.post Scheme.Spec`.
+* `AlgebraicGeometry.algSpec R` is the relative spectrum functor in
+  Mathlib. Both Hopf constructions use this one definition.
 * `hopfSpecGrpObj` (the **object-level** Yoneda construction): for a
   concrete commutative `R`-Hopf algebra `A`, the affine scheme
   `Spec A` becomes a group object in `Over (Spec R)`. This is
@@ -42,25 +42,6 @@ open AlgebraicGeometry CategoryTheory Opposite
 namespace Langlands.AlgebraicGeometry
 
 universe v
-
-/-- The Spec functor on commutative `R`-algebras: an `R`-algebra `A` is
-sent to `Spec A`, viewed as a scheme over `Spec R` via the structure
-morphism induced by the `R`-algebra map.
-
-This is the one-line composition
-
-```
-(commAlgCatEquivUnder R).op.functor ⋙
-  (Over.opEquivOpUnder R).inverse ⋙
-  Over.post Scheme.Spec
-```
-
-and works in Mathlib master without further infrastructure. -/
-noncomputable def algSpec (R : CommRingCat) :
-    (CommAlgCat R)ᵒᵖ ⥤ Over (Scheme.Spec.obj (op R)) :=
-  (commAlgCatEquivUnder R).op.functor ⋙
-  (Over.opEquivOpUnder R).inverse ⋙
-  Over.post Scheme.Spec
 
 /-- The Spec functor lifted to commutative `R`-Hopf algebras and group
 schemes over `Spec R`.

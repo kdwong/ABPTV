@@ -1,0 +1,61 @@
+[
+  {
+    "id": "13.10",
+    "title": "Theorem 13.10",
+    "statement": "The distinguished irreducible module and its invariant Hermitian form are obtained from the normalized long intertwining operator.",
+    "number": "13.10"
+  },
+  {
+    "id": "13.12",
+    "title": "Factorization (13.12)",
+    "statement": "The normalized long intertwining operator factors into the operators for the constituent simple reflections."
+  },
+  {
+    "id": "13.23",
+    "title": "Barbasch's spherical unitarity detection (Theorem 13.23)",
+    "statement": "Nonnegativity on the full spherical petite compact family detects spherical unitarity.",
+    "number": "13.23"
+  },
+  {
+    "id": "knapp-induction",
+    "title": "Knapp's parabolic-induction results",
+    "statement": "The normalized induction identities and unitarity equivalences (8.2)(a) and (8.3)(a)."
+  },
+  {
+    "id": "14.1",
+    "group": "theta-correspondence",
+    "title": "Lemma 14.1",
+    "statement": "The same-rank theta correspondence identifies the distinguished orthogonal and metaplectic representations, including nonvanishing and the inverse identification.",
+    "number": "14.1"
+  },
+  {
+    "id": "facts-0-2",
+    "group": "theta-correspondence",
+    "title": "Section 14, Facts 0–2",
+    "statement": "The real-coordinate bounds, the unitarity equivalence after adjoining the specified coordinates, and the low-rank assertion."
+  },
+  {
+    "id": "ab-induction",
+    "group": "theta-correspondence",
+    "title": "Adams–Barbasch induction",
+    "statement": "The induction principle used in (14.3)."
+  },
+  {
+    "id": "li-results",
+    "group": "theta-correspondence",
+    "title": "Li's stable-range and low-rank theorems",
+    "statement": "Preservation of unitarity in the stable range and the realization of low-rank unitary representations as theta lifts."
+  },
+  {
+    "id": "joint-harmonics",
+    "group": "theta-correspondence",
+    "title": "Joint harmonics",
+    "statement": "The compact-type comparisons accompanying (14.3) and following (14.4), including removal of the orthogonal character twist."
+  },
+  {
+    "id": "przebinda",
+    "group": "theta-correspondence",
+    "title": "Przebinda's infinitesimal-character correspondence",
+    "statement": "The relation between infinitesimal characters in (14.5)."
+  }
+]

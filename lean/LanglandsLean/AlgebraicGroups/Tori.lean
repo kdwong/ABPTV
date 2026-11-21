@@ -1,5 +1,6 @@
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorus
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusScheme
+import LanglandsLean.AlgebraicGroups.Tori.DiagonalWeightEmbedding
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusDifferential
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints

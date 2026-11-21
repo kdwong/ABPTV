@@ -2,17 +2,23 @@
 id: root_data.root_data
 title: Root Data
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.RootData
 topics:
 - AlgebraicGroups.RootData
 uses:
-- tori.character_and_cocharacter_lattices
 - root_data.root_pairing
-- root_data.root_systems
+lean:
+  repository: mathlib
+  modules:
+  - Mathlib.LinearAlgebra.RootSystem.Defs
+  declarations:
+  - RootDatum
+  - RootPairing.flip
 verification:
   definition: accepted
   proof: not_applicable
+  alignment: aligned
 generality:
   reviewed: true
   prompt: "Is the root datum defined through Mathlib's integer RootPairing interface without incorrectly requiring the roots to span the character lattice integrally?"
@@ -105,6 +111,10 @@ on the integer root datum: that would require the roots to span \(X\) over
 isogeny form.
 
 ## Root datum of a reductive group
+
+**Formal proof status.** The abstract root-datum definition and its dual
+are formalized. Constructing a root datum from a reductive group is a
+separate assertion and is not certified by this definition.
 
 For a split connected reductive group \(G\) with split maximal torus \(T\),
 

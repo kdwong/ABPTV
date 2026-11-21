@@ -1,0 +1,147 @@
+---
+id: unitary_shimura.metaplectic_determinant_twists
+title: Determinant twists and metaplectic petite weights
+kind: lemma
+status: proved
+primary_topic: RepresentationTheory.RealCoveringGroups
+topics:
+- RepresentationTheory.RealCoveringGroups
+uses:
+- unitary_shimura.compact_multiplicity_weyl_action
+- unitary_shimura.spherical_central_quotient
+- unitary_shimura.type_c_phase_highest_weights
+- unitary_shimura.type_c_symplectic_petite_table
+source:
+  spans:
+  - artifact: abptv-unitary-shimura-2007
+    locator: Section 12.2 and Lemma 12.5, pp. 732–733
+lean:
+  repository: langlands
+  modules:
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCharacterDifferential
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPetiteWeights
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticHighestWeightShift
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPseudosphericalCharacters
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactDeterminantCover
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactDeterminantComparison
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactPhaseDimension
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootDeterminant
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticLevel
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticTableStatement
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCMetaplecticPetite
+  declarations:
+  - Langlands.RealCoveringGroups.symplecticCompactDeterminantCover
+  - Langlands.RealCoveringGroups.symplecticCompactHalfDeterminant
+  - Langlands.RealCoveringGroups.symplecticCompactHalfDeterminant_kernel
+  - Langlands.RealCoveringGroups.isTopologicalDoubleCover_symplecticCompactDeterminantCover
+  - Langlands.RealCoveringGroups.symplecticCompactHalfDeterminant_phases
+  - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_scalarCharacterTwist_hasEigenvalue_iff
+  - Langlands.RealCoveringGroups.exists_covering_characterTwist_descend_with_weylMultiplicity
+  - Langlands.RealCoveringGroups.exists_symplecticRelevantWeight_of_spherical_phase_bounds
+  - Langlands.RealCoveringGroups.symplecticRelevantWeight_metaplectic_window_iff
+  - Langlands.RealCoveringGroups.symplectic_multiplicity_of_metaplectic_highestWeight
+  - Langlands.RealCoveringGroups.exists_typeC_compactDeterminantCover_equiv
+  - Langlands.RealCoveringGroups.symplecticCompactDeterminant_of_normalizedRootRotation
+  - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_halfDeterminant_iff
+  - Langlands.RealCoveringGroups.typeC_phase_eigenvalue_between_highestWeight_entries
+  - Langlands.RealCoveringGroups.typeC_halfDeterminant_petite_iff
+  - Langlands.RealCoveringGroups.metaplectic_highestWeight_of_halfDeterminant
+  - Langlands.RealCoveringGroups.genuine_pseudospherical_scalar_action_iff
+  - Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table
+  - Langlands.RealCoveringGroups.exists_typeC_genuinePetite_of_shifted_highestWeight
+  - Langlands.RealCoveringGroups.HasTypeCMetaplecticHighestWeight
+  - Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable
+  - Langlands.RealCoveringGroups.typeCMetaplecticPetiteTable_of_coordinates
+  - Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable
+verification:
+  alignment: pending
+---
+
+# Determinant twists and metaplectic petite weights
+
+**Lemma.** Let $p:\widetilde G\to G$ be a surjective homomorphism with
+central kernel. Let $A,K\leq G$ and put $M=A\cap K$, $\widetilde
+K=p^{-1}(K)$, and $\widetilde M=p^{-1}(M)$. Let $\mu$ be an irreducible
+representation of $\widetilde K$ and let $\chi$ be a character of
+$\widetilde K$ whose restriction to $\ker p$ equals the scalar action of
+$\ker p$ on $\mu$. Then $\chi^{-1}\otimes\mu$ descends to an irreducible
+representation $\tau$ of $K$. Projection induces an isomorphism on the
+compact normalizer quotients, and
+$$
+\operatorname{Hom}_{\widetilde M}(\mu,\chi|_{\widetilde M})
+  \simeq \operatorname{Hom}_{M}(\tau,\mathbf1)
+$$
+intertwines their Weyl actions.
+
+**Proof.** The kernel acts trivially on the twist. The invariant subspaces
+of $\mu$ and its twist agree because each $\chi(g)$ is invertible.
+The map on intertwiners preserves the underlying linear map, and the
+two character factors cancel in the normalizer action. Surjectivity of
+$p$ identifies the compact normalizers and their Cartan intersections
+by inverse image, which induces the stated quotient isomorphism. $\square$
+
+**Lemma.** Let $K$ be the orthogonal symplectic group with complex
+coordinates $x-iy$, and let $d:K\to\mathbb C^\times$ be its determinant.
+The fiber product $\{(k,z):d(k)=z^2\}$ is a topological double cover with
+kernel generated by $(1,-1)$. On the lifted coordinate phases of angles
+$t=(t_1,\ldots,t_n)$ the second projection and its inverse have values
+$\exp(-i\sum_jt_j/2)$ and $\exp(i\sum_jt_j/2)$, respectively. These
+characters send the kernel generator to $-1$.
+
+**Proof.** The pullback of the squaring cover of $\mathbb C^\times$ gives
+the asserted cover. The compact matrix of the coordinate phases is
+diagonal with entries $\exp(-it_j)$. Taking its determinant and taking
+the continuous square root through the identity gives the formula.
+$\square$
+
+**Lemma.** Along a smooth curve through the identity, a smooth scalar
+character twist translates the spectrum of the imaginary orbit
+differential by $i$ times the derivative of the character along the curve.
+
+**Proof.** The twisted orbit is the product of the character and the
+original orbit. The product rule gives the original derivative plus
+the character derivative times the original vector. Multiplication by
+$i$ gives the imaginary differential. Its eigenvectors are unchanged
+and its eigenvalues are translated by the indicated scalar. $\square$
+
+**Lemma.** In the diagonal matrix realization, an irreducible compact
+type with a nonzero spherical multiplicity and the standard long and
+short phase bounds of level two has highest weight in one of the three
+families of [[node:unitary_shimura.type_c_symplectic_petite_table]].
+Among these weights, adding $1/2$ to all coordinates retains the negative
+even and balanced families under the coordinate bound. Subtracting $1/2$
+retains the positive even and balanced families. The whole spherical
+Weyl module in each retained family is the corresponding module in the
+linear symplectic table.
+
+**Proof.** The averaging argument, the decomposition into even phase
+weights, and the exclusion of positive root shifts in the proof of
+[[result:12.5]] establish exhaustiveness. The two shifts impose the
+respective integral intervals $[-2,1]$ and $[-1,2]$. The table and
+uniqueness of the compact highest-weight representation give the
+Weyl modules. $\square$
+
+The determinant on a normalized compact root rotation has exponent zero
+for a short root and exponent of absolute value one for a long root.
+The eigenvalues of a coordinate phase in an irreducible linear compact
+representation lie between the extreme coordinates of its highest weight.
+For a normalized family containing each coordinate phase up to orientation,
+the level-two bound on the determinant twist is equivalent to the linear
+level-two bound and the translated bound on the highest weight.
+The compact cover comparison uses equality of the full-turn monodromy to
+construct periodic coordinate phases in the difference of the two covers.
+If the difference cover were connected, these phases would generate its
+kernel, whereas their period lattice maps trivially to the kernel.
+The upper triangular matrix units act as before the twist because they
+are Lie brackets, on which the twisted and untwisted differentials agree.
+The diagonal weights translate by the character differential.
+For a cover in the prescribed matrix coordinates, the table gives both
+exhaustion and realization in the half-integral highest weights, with the
+entire Weyl multiplicity in each row. The comparison with the prescribed
+Borel identifies the original split Cartan and compact subgroup with the
+matrix subgroups. The normalized compact root rotations give the required
+coordinate phases, and the rank-one criterion supplies the nontrivial full
+turn on the original double cover. The two half-determinant characters
+then give precisely the genuine pseudospherical types of the original
+finite Cartan.

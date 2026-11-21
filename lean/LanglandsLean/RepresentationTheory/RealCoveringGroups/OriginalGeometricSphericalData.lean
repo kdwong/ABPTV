@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRegularDirection
@@ -41,29 +43,6 @@ local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 local notation "SL₂" => RealCoveringGroup.RealSL 2
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 
-private theorem originalSpherical_lower_root
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L]
-    (a : LieSubalgebra ℝ L) [LieRing.IsNilpotent a]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ X : a, θ (X : L) = -(X : L))
-    (α : a → ℝ) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hE : φ sl2E ∈ weightSpace L α)
-    (hθ : ∀ X, φ (sl2NegativeTranspose X) = θ (φ X)) :
-    φ sl2F ∈ rootSpace a (-α) := by
-  have hF : φ sl2F = -θ (φ sl2E) := by
-    have h := hθ sl2E
-    rw [sl2NegativeTranspose_E, map_neg] at h
-    exact neg_eq_iff_eq_neg.mp h
-  apply weightSpace_le_genWeightSpace L (-α)
-  apply (mem_weightSpace (M := L) _ _).mpr
-  intro X
-  have he := (mem_weightSpace (M := L) _ _).mp hE X
-  change ⁅(X : L), φ sl2E⁆ = α X • φ sl2E at he
-  change ⁅(X : L), φ sl2F⁆ = (-α) X • φ sl2F
-  calc
-    ⁅(X : L), φ sl2F⁆ = -θ ⁅-(X : L), φ sl2E⁆ := by
-      rw [hF, lie_neg, θ.map_lie, map_neg, ha, neg_neg]
-    _ = -θ ((-α X) • φ sl2E) := by rw [neg_lie, he, neg_smul]
-    _ = (-α) X • φ sl2F := by rw [map_smul, hF, smul_neg]; rfl
 
 set_option Elab.async false in
 set_option backward.isDefEq.respectTransparency false in
@@ -287,7 +266,7 @@ theorem exists_original_geometric_spherical_data :
   have hE (α : a.root) : φ α sl2E ∈ rootSpace a (α.1 : a → ℝ) :=
     weightSpace_le_genWeightSpace (Tangent G) _ (hφ α).2.2.2.1
   have hF (α : a.root) : φ α sl2F ∈ rootSpace a (-(α.1 : a → ℝ)) :=
-    originalSpherical_lower_root a (mulAutDifferential θ hs hi) ha (α.1 : a → ℝ)
+    mem_rootSpace_sl2F_of_involution a (mulAutDifferential θ hs hi) ha (α.1 : a → ℝ)
       (φ α) (hφ α).2.2.2.1 (hφ α).2.2.2.2.2
   obtain ⟨hrad, _, nR, R, hR, hRi, hRθ⟩ :=
     exists_original_algebraic_cartan_realization G ϑ hϑ θ hreal hc

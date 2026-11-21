@@ -1,0 +1,17 @@
+'Langlands.RealCoveringGroups.exteriorParity_creationContraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.cliffordSpinExteriorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.RealCoveringGroups.exists_original_simplyLaced_petiteWeylConstituents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.exists_original_typeC_petiteWeylConstituents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.exists_original_typeB_tableSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.RealCoveringGroups.originalCovered_proposition1211' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

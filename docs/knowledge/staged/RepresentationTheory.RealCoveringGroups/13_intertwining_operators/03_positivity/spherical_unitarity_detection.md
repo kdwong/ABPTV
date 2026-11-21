@@ -7,7 +7,6 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
-- unitary_shimura.petite_positivity_transfer
 - unitary_shimura.pseudospherical_types
 - unitary_shimura.distinguished_unitarity_criterion
 source:
@@ -24,6 +23,14 @@ tags:
 ---
 
 # Detection of Spherical Unitarity for Classical Linear Groups
+
+**Admitted theorem.** The owner explicitly requested on 20 November 2026
+that Theorem 13.23 be admitted. The deduction of
+[[node:unitary_shimura.classical_real_inclusion|Theorem 13.24]] therefore
+uses its statement as the named hypothesis `h13_23`, expressed by the
+existing `DetectsSphericalUnitarity` predicate. No Lean proof of this
+detection theorem is claimed. The assertion remains distinct from the
+proved deductions that use it.
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Definition 13.11](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 738, and [Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The definition specifies what it means for compact types to detect unitarity. The theorem is the detection result for classical linear groups, attributed in ABPTV to [Ba1].
 
@@ -57,7 +64,18 @@ Here the operators and their relation to the actual irreducible factor
 are those of the
 [[node:unitary_shimura.distinguished_unitarity_criterion|long-intertwiner criterion]].
 
-**Proof reference.** This is an external prerequisite. ABPTV attributes
+**Use in Section 12.** The owner requested on 20 November 2026 that this
+be the sole admitted detection theorem for Lemmas 12.1, 12.4, 12.7, and
+12.9. Their detection assertions are to be deduced by the
+[[node:unitary_shimura.spherical_petite_detection_reduction|common family comparison]],
+using the original form identifications, ordinary-operator naturality,
+and equality of irreducible Weyl supports. These comparisons remain
+explicit proof obligations for each application. The four detection
+assertions are not separately admitted, and are not used to prove this
+admitted theorem. Inclusion of a displayed family in the full petite
+family is insufficient for the required implication.
+
+ABPTV attributes
 [ABPTV, Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3) to Barbasch's *Spherical unitary dual of split classical
 groups*, cited as [Ba1] in that paper. The implication from unitarity to
 the displayed positivity is immediate from restriction of an invariant

@@ -81,6 +81,53 @@ theorem original_torus_section_logarithm
   have h := congrArg c hvector
   simpa only [c.apply_symm_apply] using h
 
+set_option backward.isDefEq.respectTransparency false in
+/-- The original finite-positive factorization recovers the Borel
+logarithm as the pullback of the split-torus logarithm. In particular,
+the original Borel logarithm is smooth when its torus projection is.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem original_borel_logarithm_eq_comp_torus_logarithm
+    {B EB HB V : Type*} [Group B] [TopologicalSpace B] [TopologicalSpace HB]
+    [NormedAddCommGroup EB] [NormedSpace ℝ EB] (IB : ModelWithCorners ℝ EB HB)
+    [ChartedSpace HB B] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (j : T →* G) (hj : Function.Injective j) (p : B →* T)
+    (hp : ContMDiff IB IT ∞ p) (c : GroupLieAlgebra IT T ≃ₗ[ℝ] V)
+    (logT : T →* Multiplicative V)
+    (hT : ContMDiff IT 𝓘(ℝ, V) ∞ (fun t ↦ (logT t).toAdd))
+    (hTex : ∀ X, (logT (lieGroupExp (I := IT) X)).toAdd = c X)
+    (M : Subgroup G) (hM : ∀ x : M, x ^ 2 = 1)
+    (m : B →* M) (logA : B →* Multiplicative V)
+    (hfactor : ∀ b : B, (m b : G) *
+      j (lieGroupExp (I := IT) (c.symm (logA b).toAdd)) = j (p b)) :
+    logA = logT.comp p ∧ ContMDiff IB 𝓘(ℝ, V) ∞ (fun b ↦ (logA b).toAdd) := by
+  have heq : logA = logT.comp p := by
+    apply MonoidHom.ext
+    intro b
+    let x := lieGroupExp (I := IT) (c.symm (logA b).toAdd)
+    let t := p b * x⁻¹
+    have ht : j t = (m b : G) := by
+      change j (p b * x⁻¹) = _
+      rw [map_mul, map_inv, ← hfactor b]
+      change (m b : G) * j x * (j x)⁻¹ = _
+      exact mul_inv_cancel_right _ _
+    have hpow : t ^ 2 = 1 := hj (by
+      rw [map_pow, ht, ← Subgroup.coe_pow, hM, Subgroup.coe_one, map_one])
+    have hzero : (logT t).toAdd = 0 := by
+      have h := congrArg (fun y ↦ (logT y).toAdd) hpow
+      have h₂ : (2 : ℝ) • (logT t).toAdd = 0 := by
+        simpa only [map_pow, map_one, toAdd_pow, toAdd_one, ← Nat.cast_smul_eq_nsmul ℝ,
+          Nat.cast_ofNat] using h
+      exact (smul_eq_zero.mp h₂).resolve_left (by norm_num)
+    have htx : t * x = p b := inv_mul_cancel_right _ _
+    have hlog : (logT (p b)).toAdd = (logA b).toAdd := by
+      rw [← htx, map_mul, toAdd_mul, hzero, zero_add]
+      change (logT (lieGroupExp (I := IT) (c.symm (logA b).toAdd))).toAdd = _
+      rw [hTex, c.apply_symm_apply]
+    exact congrArg Multiplicative.ofAdd hlog.symm
+  exact ⟨heq, heq.symm ▸ hT.comp hp⟩
+
 end TorusSection
 
 set_option backward.isDefEq.respectTransparency false in

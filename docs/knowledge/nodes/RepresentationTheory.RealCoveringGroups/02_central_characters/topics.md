@@ -2,7 +2,7 @@
 
 [Complete section catalogue](../topics.md)
 
-The commutator pairing and the finite-group case of Proposition 2.2. The finite theorem is distinguished from the broader Lie-group assertion.
+The commutator pairing and Proposition 2.2 for covers of abelian Lie groups with finitely many connected components.
 
 - [The commutator pairing of a double cover of an abelian group](central_cover_pairing.md) — proved.
 - [Central character of a complex representation](central_character.md) — definition formalized.
@@ -12,3 +12,4 @@ The commutator pairing and the finite-group case of Proposition 2.2. The finite 
 - [Uniqueness and dimension for a genuine irreducible central character](genuine_central_character_uniqueness.md) — proved.
 - [Induction from a genuine central character](induced_central_character.md) — proved.
 - [Genuine irreducible representations of a finite central double cover](finite_central_character.md) — proved.
+- [Genuine irreducible representations of a double cover of an abelian Lie group](abelian_covering_central_character.md) — proved.

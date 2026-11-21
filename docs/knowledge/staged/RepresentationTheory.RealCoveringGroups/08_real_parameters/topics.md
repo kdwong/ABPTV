@@ -2,4 +2,4 @@
 
 [Section catalogue](../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md)
 
-- [Reduction of the Complementary-Series Inclusion to Real Parameters](complex_parameter_reduction.md) — outstanding.
+- [Reduction of the Unitary Shimura Correspondence to Real Parameters](complex_parameter_reduction.md) — outstanding.

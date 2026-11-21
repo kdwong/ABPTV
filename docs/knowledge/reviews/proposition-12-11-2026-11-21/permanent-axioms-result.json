@@ -1,0 +1,6 @@
+{
+  "log": "tmp/prop1211/permanent-proposition-axioms.log",
+  "ended_at": "2026-11-21T13:36:38.5930274+08:00",
+  "command": "lake env lean -j4 -s32768 tmp/prop1211/PermanentPropositionAxioms.lean",
+  "exit_code": 0
+}

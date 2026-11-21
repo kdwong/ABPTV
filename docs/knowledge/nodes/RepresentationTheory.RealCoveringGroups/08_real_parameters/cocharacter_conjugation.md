@@ -116,6 +116,8 @@ lean:
     - Langlands.RealCoveringGroups.isDominant_scalarExtension_oppositeSpecializationProduct_of_diagonal
     - Langlands.RealCoveringGroups.algebraicCentralizer_exp_geometricallyConnected_of_splitCartan
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots
+    - Langlands.RealCoveringGroups.centralizer_splitCartan_exponentials_eq_splitTorus
+    - Langlands.RealCoveringGroups.centralizer_exponentialSubgroup_eq_comap_original_splitTorus
     - Langlands.RealCoveringGroups.exists_regularCartan_filtration_splitTorus_projection
     - Langlands.RealCoveringGroups.isSolvable_cocharacterFiltration_points_of_splitTorus_specialization
     - Langlands.RealCoveringGroups.subgroupScheme_le_of_open_realPoints_subset
@@ -1479,6 +1481,20 @@ gives \(Z_G(\exp H)\subseteq A\). The original torus inclusion
 factors through \(Z_G(\exp H)\) by the split-torus exponential
 comparison. Thus \(A\subseteq Z_G(\exp H)\), proving equality.
 \(\square\)
+
+**Corollary.** Retain the split Cartan hypotheses of the preceding
+corollary. The centralizer in the real-point group of the
+exponentials of all elements of the split Cartan is the group of
+real points of the original split torus.
+
+**Proof.** A finite union of proper real root hyperplanes cannot
+contain the Cartan. Choose a Cartan element outside their union.
+The preceding corollary applied to that element bounds the centralizer
+by the real points of the torus. Conversely, each Cartan element comes
+from the tangent space of the split torus, and naturality of
+exponentiation puts its exponential in that torus. The torus
+is abelian, so its real points centralize every such exponential.
+$\square$
 
 **Corollary (filtration over the original torus).** Retain the
 hypotheses on \(G\), \(A\), and \(\mathfrak a\) in the opposite

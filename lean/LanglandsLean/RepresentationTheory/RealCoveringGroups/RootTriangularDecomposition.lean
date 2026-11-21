@@ -155,4 +155,65 @@ theorem nonnegative_rootSubalgebra_eq_cartan_sup_positive
       exact iSup_le fun a ↦ iSup_le fun ha ↦
         le_iSup_of_le a (le_iSup_of_le (le_of_lt ha) le_rfl)
 
+
+/-- Positive real root evaluation and nonpositive real root evaluation
+partition the independent generalized root spaces of the original Lie algebra.
+
+Blueprint: unitary_shimura.root_triangular_decomposition
+-/
+theorem isCompl_positive_nonpositive_rootSubalgebra (H₀ : h) :
+    IsCompl (positiveRootSubalgebra h H₀).toSubmodule
+      (nonnegativeRootSubalgebra h (-H₀)).toSubmodule := by
+  have hind : iSupIndep fun a : Module.Dual ℂ h ↦
+      (rootSpace h (a : h → ℂ)).toSubmodule :=
+    LieSubmodule.iSupIndep_toSubmodule.mpr
+      ((iSupIndep_genWeightSpace ℂ h L).comp DFunLike.coe_injective)
+  have hdisj : Disjoint {a : Module.Dual ℂ h | 0 < (a H₀).re}
+      {a : Module.Dual ℂ h | 0 ≤ (a (-H₀)).re} := by
+    apply Set.disjoint_left.mpr
+    intro a ha hb
+    have hb' : (a H₀).re ≤ 0 := by
+      simpa only [Set.mem_ofPred_eq, map_neg, Complex.neg_re, neg_nonneg] using hb
+    exact (not_le_of_gt ha) hb'
+  constructor
+  · rw [positive_toSubmodule, nonnegative_toSubmodule]
+    exact hind.disjoint_biSup_biSup hdisj
+  · rw [codisjoint_iff]
+    simpa only [neg_neg] using negative_sup_nonnegative_rootSubalgebra_eq_top h (-H₀)
+
+/-- For a regular real root evaluation, the original positive root subalgebra
+is complementary to the sum of the original Cartan and negative root subalgebra.
+
+Blueprint: unitary_shimura.root_triangular_decomposition
+-/
+theorem isCompl_positive_cartan_sup_negative_rootSubalgebra
+    [h.IsCartanSubalgebra] (H₀ : h)
+    (hreg : ∀ a : Module.Dual ℂ h, rootSpace h (a : h → ℂ) ≠ ⊥ →
+      (a H₀).re = 0 → a = 0) :
+    IsCompl (positiveRootSubalgebra h H₀).toSubmodule
+      (h.toSubmodule ⊔ (positiveRootSubalgebra h (-H₀)).toSubmodule) := by
+  have hreg' : ∀ a : Module.Dual ℂ h, rootSpace h (a : h → ℂ) ≠ ⊥ →
+      (a (-H₀)).re = 0 → a = 0 := by
+    intro a ha he
+    apply hreg a ha
+    simpa only [map_neg, Complex.neg_re, neg_eq_zero] using he
+  rw [← nonnegative_rootSubalgebra_eq_cartan_sup_positive h (-H₀) hreg']
+  exact isCompl_positive_nonpositive_rootSubalgebra h H₀
+
+/-- The original Cartan has zero intersection with every positive root sum.
+
+Blueprint: unitary_shimura.root_triangular_decomposition
+-/
+theorem disjoint_cartan_positive_rootSubalgebra
+    [h.IsCartanSubalgebra] (H₀ : h) :
+    Disjoint h.toSubmodule (positiveRootSubalgebra h H₀).toSubmodule := by
+  have hz : (rootSpace h ((0 : Module.Dual ℂ h) : h → ℂ)).toSubmodule =
+      h.toSubmodule := by
+    rw [show ((0 : Module.Dual ℂ h) : h → ℂ) = 0 from rfl, rootSpace_zero_eq]
+    rfl
+  have hle : h.toSubmodule ≤ (nonnegativeRootSubalgebra h (-H₀)).toSubmodule := by
+    rw [← hz, nonnegative_toSubmodule]
+    exact le_iSup_of_le (0 : Module.Dual ℂ h) (le_iSup_of_le (by simp) le_rfl)
+  exact (isCompl_positive_nonpositive_rootSubalgebra h H₀).disjoint.symm.mono_left hle
+
 end Langlands.RealCoveringGroups

@@ -2,6 +2,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionMul
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothInducedCompactAction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
 
 /-!
 # The smooth compact realization of induction
@@ -117,5 +119,49 @@ theorem finrank_intertwiningMap_smoothFiniteCoinduced
     (smoothFiniteCoinducedSubrepresentation IK (MonoidHom.id K) (M).subtype σM).toRepresentation) = 1
   rw [hres]
   exact finrank_intertwiningMap_smoothFiniteCoinduced_compact M μ hμ
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A compact type occurring in a subquotient of the smooth induction
+determines the inducing type on the intersection, when both restrictions
+to that intersection are irreducible.
+
+Blueprint: unitary_shimura.smooth_compact_realization
+-/
+theorem nonempty_equiv_restriction_of_smoothFiniteCoinduced_subquotient
+    (hi : ContMDiff IK IG ∞ (K.subtype : K → G))
+    (b : G → B) (k : G → K) (hBK : ∀ g, (b g : G) * (k g : G) = g)
+    (hb : ContMDiff IG IB ∞ b) (hk : ContMDiff IG IK ∞ k)
+    (hσ : ∀ v : V, ContMDiff IB 𝓘(ℝ, V) ∞ (fun p : B ↦ σ p v))
+    [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
+    {U₀ S Q : Type*} [AddCommGroup U₀] [Module ℂ U₀] [Module ℝ U₀] [IsScalarTower ℝ ℂ U₀]
+    [Module.Finite ℂ U₀] [AddCommGroup S] [Module ℂ S] [Module ℝ S] [IsScalarTower ℝ ℂ S]
+    [AddCommGroup Q] [Module ℂ Q]
+    (μ : Representation ℂ K U₀) [Representation.IsIrreducible (μ.comp (M).subtype)]
+    [Representation.IsIrreducible σM]
+    (hμ : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ U₀) μ)
+    (τ : Representation ℂ K S) (η : Representation ℂ K Q)
+    (j : τ.IntertwiningMap (F).toRepresentation) (hj : Function.Injective j)
+    (q : τ.IntertwiningMap η) (hq : Function.Surjective q)
+    (f : μ.IntertwiningMap η) (hf : f ≠ 0) :
+    Nonempty (Representation.Equiv (μ.comp (M).subtype) σM) := by
+  have hF := isSmoothLocallyFinite_smoothFiniteCoinduced IG IK K.subtype B.subtype σ hi
+  have hτ := hF.of_injective j hj
+  obtain ⟨a, ha⟩ := exists_intertwining_lift_of_smoothLocallyFinite hμ hτ q hq f
+  obtain ⟨e, _⟩ := exists_equiv_smoothFiniteCoinduced_restriction IG B K IB IK σ
+    hi b k hBK hb hk (contMDiff_finiteRepresentation_action σ hσ)
+  let g := e.toIntertwiningMap.comp (j.comp a)
+  have hg : g ≠ 0 := by
+    intro he
+    apply hf
+    apply DFunLike.ext
+    intro u
+    have hu : a u = 0 := by
+      apply hj
+      apply e.injective
+      rw [map_zero, map_zero]
+      exact DFunLike.congr_fun he u
+    change f u = 0
+    rw [← ha u, hu, map_zero]
+  exact nonempty_equiv_restriction_of_coind_occurrence (M) μ σM (U) g hg
 
 end Langlands.RealCoveringGroups

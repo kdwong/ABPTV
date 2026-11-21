@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterSpecialization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
@@ -49,9 +50,6 @@ local instance leviMod_normalFiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))
 
-private abbrev realHom {H G : Grp (Over S)} (f : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (Opposite.op pt)).hom
-
 
 local instance leviModTopologicalGroup (Q : Grp (Over S)) [IsAffine Q.X.left] :
     IsTopologicalGroup (pt ⟶ Q.X) := realPoints_isTopologicalGroup (G := Q.X.left)
@@ -73,10 +71,10 @@ theorem imaginaryParameterLevi_modularCharacter_eq_one_of_mem_centerCartan
     [SecondCountableTopology (pt ⟶ (L : Grp (Over S)).X)]
     (hL : subgroupSchemePoints G L pt = imaginaryParameterGroupCentralizer a ν)
     (Z : a) (hZ : Z ∈ imaginaryLeviCenterCartan a ν) (z : pt ⟶ (L : Grp (Over S)).X)
-    (hz : realHom L.arrow z = lieGroupExp (I := Chart G) (Z : Tangent G)) :
+    (hz : realGroupHom L.arrow z = lieGroupExp (I := Chart G) (Z : Tangent G)) :
     Measure.modularCharacter z = 1 := by
   let H := (L : Grp (Over S))
-  let i := realHom L.arrow
+  let i := realGroupHom L.arrow
   have hi : Function.Injective i := subgroupSchemePoints_injective G L pt
   let f := L.arrow.hom.hom.left
   let : f.IsOver S := ⟨L.arrow.hom.hom.w⟩
@@ -133,7 +131,7 @@ theorem exists_corootExp_inversion_in_imaginaryParameterLevi
     (L : Subobject G) (hL : subgroupSchemePoints G L pt = imaginaryParameterGroupCentralizer a ν)
     (α : a.root) (hα : (ν (IsKilling.coroot α.1)).im = 0) :
     ∃ n : pt ⟶ (L : Grp (Over S)).X, ∀ (t : ℝ) (z : pt ⟶ (L : Grp (Over S)).X),
-      realHom L.arrow z = lieGroupExp (I := Chart G) (t • (IsKilling.coroot α.1 : Tangent G)) →
+      realGroupHom L.arrow z = lieGroupExp (I := Chart G) (t • (IsKilling.coroot α.1 : Tangent G)) →
         MulAut.conj n z = z⁻¹ := by
   let H := imaginaryParameterElement a ν
   have hroot := a.isNonZero_coe_root α
@@ -188,12 +186,12 @@ theorem exists_corootExp_inversion_in_imaginaryParameterLevi
     change LieGroups.lieAdjoint (I := Chart G) n (D (sl2TangentLieEquiv.symm sl2H)) =
       -D (sl2TangentLieEquiv.symm sl2H) at h
     rwa [hD] at h
-  have hi : Function.Injective (realHom L.arrow) := subgroupSchemePoints_injective G L pt
+  have hi : Function.Injective (realGroupHom L.arrow) := subgroupSchemePoints_injective G L pt
   apply hi
-  change realHom L.arrow (MulAut.conj q z) = realHom L.arrow z⁻¹
-  have hq' : realHom L.arrow q = n := hq
-  have hconj : realHom L.arrow (MulAut.conj q z) =
-      MulAut.conj n (realHom L.arrow z) := by simp only [MulAut.conj_apply, map_mul, map_inv, hq']
+  change realGroupHom L.arrow (MulAut.conj q z) = realGroupHom L.arrow z⁻¹
+  have hq' : realGroupHom L.arrow q = n := hq
+  have hconj : realGroupHom L.arrow (MulAut.conj q z) =
+      MulAut.conj n (realGroupHom L.arrow z) := by simp only [MulAut.conj_apply, map_mul, map_inv, hq']
   rw [hconj, map_inv, hz]
   change (MulAut.conj n).toMonoidHom
     (lieGroupExp (I := Chart G) (t • (IsKilling.coroot α.1 : Tangent G))) = _
@@ -222,9 +220,9 @@ theorem imaginaryParameterLevi_modularCharacter_eq_one_of_cartanExp
     [SecondCountableTopology (pt ⟶ (L : Grp (Over S)).X)]
     (hL : subgroupSchemePoints G L pt = imaginaryParameterGroupCentralizer a ν)
     (Y : a) (z : pt ⟶ (L : Grp (Over S)).X)
-    (hz : realHom L.arrow z = lieGroupExp (I := Chart G) (Y : Tangent G)) :
+    (hz : realGroupHom L.arrow z = lieGroupExp (I := Chart G) (Y : Tangent G)) :
     Measure.modularCharacter z = 1 := by
-  let i := realHom L.arrow
+  let i := realGroupHom L.arrow
   have hi : Function.Injective i := subgroupSchemePoints_injective G L pt
   have hexists (X : a) : ∃ y : pt ⟶ (L : Grp (Over S)).X,
       i y = lieGroupExp (I := Chart G) (X : Tangent G) := by
@@ -335,21 +333,21 @@ theorem exists_imaginaryParameterLevi_modularCharacter_eq_exp
     (mE : Measure (Model (U : Grp (Over S)))) [mE.IsAddHaarMeasure]
     [IsClosedImmersion (U.arrow ≫ f).hom.hom.left]
     (hV : (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S)))
-      (J := Chart G) (realHom (U.arrow ≫ f))).toLinearMap.range =
+      (J := Chart G) (realGroupHom (U.arrow ≫ f))).toLinearMap.range =
         ⨆ α : {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im},
           (rootSpace a α.1.1).toSubmodule)
     (Y : a) :
     let PositiveRoots := {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im}
     letI : Fintype PositiveRoots := Fintype.ofFinite _
     ∃ z : pt ⟶ (L : Grp (Over S)).X,
-      realHom f (realHom s z) = lieGroupExp (I := Chart G) (Y : Tangent G) ∧
-      (Measure.modularCharacter (realHom s z) : ℝ≥0∞) =
+      realGroupHom f (realGroupHom s z) = lieGroupExp (I := Chart G) (Y : Tangent G) ∧
+      (Measure.modularCharacter (realGroupHom s z) : ℝ≥0∞) =
         ENNReal.ofReal (Real.exp (∑ α : PositiveRoots, α.1.1 Y)) ∧
-      Real.sqrt (Measure.modularCharacter (realHom s z) : ℝ) =
+      Real.sqrt (Measure.modularCharacter (realGroupHom s z) : ℝ) =
         Real.exp ((∑ α : PositiveRoots, α.1.1 Y) / 2) := by
   obtain ⟨z, hz, hmod⟩ :=
     exists_imaginaryParameterLevi_modularCharacter a ν L hL f s hs p r hps hsp U hU hN hUn mE hV Y
-  have hzL : realHom L.arrow z = lieGroupExp (I := Chart G) (Y : Tangent G) := by
+  have hzL : realGroupHom L.arrow z = lieGroupExp (I := Chart G) (Y : Tangent G) := by
     have hcomp : s.hom.hom ≫ f.hom.hom = L.arrow.hom.hom :=
       congrArg (fun j ↦ j.hom.hom) hs
     change (z ≫ s.hom.hom) ≫ f.hom.hom = _ at hz

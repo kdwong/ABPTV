@@ -212,7 +212,7 @@ theorem exists_original_geometric_complementarySeries_prescribed_torus_maps
                 (∀ x : (Subgroup.connectedComponentOfOne (pt ⟶ G₂.X)).comap K₂.subtype,
                   μ₂ (x : K₂) = 1) ∧
                 C₁ δ₁ μ₁ = (fun ν : Model A₁ →ₗ[ℝ] ℂ ↦ ν.comp F.toLinearMap) ⁻¹'
-                  C₂ δ₂ μ₂ := by
+                C₂ δ₂ μ₂ := by
   classical
   let A₁ := (T₁ : Grp (Over S))
   let A₂ := (T₂ : Grp (Over S))

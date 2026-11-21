@@ -38,12 +38,12 @@ local instance originalSignedRootRegularity :
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4200000 in
-/-- An actual original compact element centralizing the original torus
-preserves or reverses the same actual normalized root rotation.
+/-- An original compact element centralizing the original torus
+preserves or reverses the projection of the normalized root rotation.
 
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
-theorem original_compact_rootRotation_signed_conjugation
+theorem original_compact_rootRotation_signed_projected_conjugation
     {EG HG ET HT EK HK G T K : Type*}
     [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
     [FiniteDimensional ℝ EG] [TopologicalSpace HG]
@@ -60,7 +60,7 @@ theorem original_compact_rootRotation_signed_conjugation
     [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
     (a : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [a.IsCartanSubalgebra]
     [IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
-    (i : K →* G) (hi : Function.Injective i)
+    (i : K →* G)
     (j : T →* G) (hj : ContMDiff IT IG ∞ j)
     (hja : (LieGroups.homLieDifferential (I := IT) (J := IG) j).toLinearMap.range =
       a.toSubmodule)
@@ -72,8 +72,8 @@ theorem original_compact_rootRotation_signed_conjugation
     (hφ : IsNormalizedRootHom (IG := IG) (IC := IK) a i θ hθ hθi α φ)
     (r : ℝ → K) (hr : IsNormalizedRootRotation (IG := IG) (IK := IK) i φ r)
     (m : K) (hmθ : θ (i m) = i m) (hmT : ∀ x : T, Commute (i m) (j x)) :
-    (∀ t : ℝ, r t * m = m * r t) ∨
-      (∀ t : ℝ, r t * m = m * r (-t)) := by
+    (∀ t : ℝ, i (r t) * i m = i m * i (r t)) ∨
+      (∀ t : ℝ, i (r t) * i m = i m * i (r (-t))) := by
   let x := i m
   let A := LieGroups.lieAdjointEquiv (I := IG) x
   let c := (MulAut.conj x).toMonoidHom
@@ -145,17 +145,56 @@ theorem original_compact_rootRotation_signed_conjugation
   rcases hgen with hplus | hminus
   · left
     intro t
-    apply hi
-    simp only [map_mul]
     have h : x * i (r t) * x⁻¹ = i (r t) := by rw [hconj, hplus, ← hbase]
     exact ((mul_inv_eq_iff_eq_mul).mp h).symm
   · right
     intro t
-    apply hi
-    simp only [map_mul]
     have h : x * i (r (-t)) * x⁻¹ = i (r t) := by
       rw [hconj, hminus]
       simpa only [neg_smul, smul_neg, neg_neg] using (hbase t).symm
     exact ((mul_inv_eq_iff_eq_mul).mp h).symm
+
+set_option backward.isDefEq.respectTransparency false in
+/-- An original compact element centralizing the original split Cartan
+preserves or reverses the original normalized root rotation.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem original_compact_rootRotation_signed_conjugation
+    {EG HG ET HT EK HK G T K : Type*}
+    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
+    [FiniteDimensional ℝ EG] [TopologicalSpace HG]
+    (IG : ModelWithCorners ℝ EG HG)
+    [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
+    [BoundarylessManifold IG G] [T2Space G]
+    [NormedAddCommGroup ET] [NormedSpace ℝ ET] [TopologicalSpace HT]
+    (IT : ModelWithCorners ℝ ET HT)
+    [Group T] [TopologicalSpace T] [ChartedSpace HT T] [LieGroup IT ∞ T]
+    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+    (IK : ModelWithCorners ℝ EK HK)
+    [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K]
+    [CompactSpace K]
+    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
+    (a : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [a.IsCartanSubalgebra]
+    [IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
+    (i : K →* G) (hi : Function.Injective i)
+    (j : T →* G) (hj : ContMDiff IT IG ∞ j)
+    (hja : (LieGroups.homLieDifferential (I := IT) (J := IG) j).toLinearMap.range =
+      a.toSubmodule)
+    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ)
+    (hθi : ContMDiff IG IG ∞ θ.symm)
+    (ha : ∀ X : a, mulAutDifferential θ hθ hθi (X : GroupLieAlgebra IG G) =
+      -(X : GroupLieAlgebra IG G))
+    (α : a.root) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)
+    (hφ : IsNormalizedRootHom (IG := IG) (IC := IK) a i θ hθ hθi α φ)
+    (r : ℝ → K) (hr : IsNormalizedRootRotation (IG := IG) (IK := IK) i φ r)
+    (m : K) (hmθ : θ (i m) = i m) (hmT : ∀ x : T, Commute (i m) (j x)) :
+    (∀ t : ℝ, r t * m = m * r t) ∨
+      (∀ t : ℝ, r t * m = m * r (-t)) := by
+  have h := original_compact_rootRotation_signed_projected_conjugation IG IT IK a i
+    j hj hja θ hθ hθi ha α φ hφ r hr m hmθ hmT
+  rcases h with h | h
+  · exact Or.inl fun t ↦ hi (by simpa only [map_mul] using h t)
+  · exact Or.inr fun t ↦ hi (by simpa only [map_mul] using h t)
 
 end Langlands.RealCoveringGroups

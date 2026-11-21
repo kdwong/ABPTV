@@ -17,10 +17,8 @@ lean:
   - LanglandsLean.AlgebraicGeometry.HopfSpec
   - LanglandsLean.AlgebraicGeometry.HopfSpecFunctor
   declarations:
-  - Langlands.AlgebraicGeometry.algSpec
   - Langlands.AlgebraicGeometry.hopfSpec
   - Langlands.AlgebraicGeometry.HopfSpecFunctor.algHomToHomOverGrp
-  - Langlands.AlgebraicGeometry.HopfSpecFunctor.algSpec
   - Langlands.AlgebraicGeometry.HopfSpecFunctor.gammaOver
   - Langlands.AlgebraicGeometry.HopfSpecFunctor.homOverGrpToAlgHom
   - Langlands.AlgebraicGeometry.HopfSpecFunctor.hopfSpec

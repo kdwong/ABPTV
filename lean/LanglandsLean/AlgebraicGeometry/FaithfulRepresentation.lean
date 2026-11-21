@@ -1,17 +1,15 @@
 import LanglandsLean.AlgebraicGeometry.IsAlgebraicGroup
+import LanglandsLean.AlgebraicGeometry.GeneralLinearHopf
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Faithful linear representations of algebraic groups (statement form)
 
-Statement-form definitions for the embedding theorem of affine algebraic
-groups: every algebraic group over a field admits a closed immersion into
-some general linear group. The actual proof lives in Phase B (Hopf algebra
-correspondence + comodule theory + regular representation argument).
-
-This file replaces the previous bundled scaffold. The new shape uses the
-project convention `(G : Scheme) [G.Over S] [IsAlgebraicGroup G S]`.
+Definitions for the embedding theorem of affine algebraic groups. The target
+is identified with the existing determinant-localization general linear group
+scheme. The embedding theorem itself is recorded separately in
+`linear_algebraic_groups.affine_finite_type_faithful_representation`.
 
 ## Main declarations
 
@@ -22,8 +20,8 @@ project convention `(G : Scheme) [G.Over S] [IsAlgebraicGroup G S]`.
   model that is also a closed immersion.
 * `HasFaithfulLinearRepresentation G`: existence of such a representation,
   stated as a `Prop`.
-* `exists_closedImmersion_to_generalLinear G`: corollary form — `G` is a
-  closed subgroup scheme of some `GL_n`.
+* `existsClosedImmersionToGeneralLinear k G`: the underlying scheme admits a
+  closed immersion into a general linear group scheme.
 
 ## GitHub issue
 
@@ -39,14 +37,17 @@ namespace Langlands.AlgebraicGeometry
 /-!
 ### Scheme-theoretic `GL(V)` interface
 
-Mathlib does not yet have a packaged `GL(V)` group scheme attached to a
-finite-dimensional vector space. We expose it as a small interface here,
-to be implemented by Phase D4 with a concrete `Spec ℤ[x_{ij}, det⁻¹]`
-construction.
+For a finite-dimensional vector space V, a choice of basis identifies GL(V)
+with GL_n, where n is the dimension of V. The isomorphism below is an
+isomorphism of group schemes with the existing determinant-localization
+construction, not merely an identification of the underlying schemes.
 -/
 
-/-- Interface for the scheme-theoretic general linear group attached to a
-finite-dimensional `k`-vector space `V`. -/
+/-- A group scheme identified with the general linear group of a
+finite-dimensional `k`-vector space `V`.
+
+Blueprint: affine_group_schemes.faithful_linear_representation_definition
+-/
 structure GeneralLinearGroupSchemeModel (k : Type u) [Field k] (V : Type v)
     [AddCommGroup V] [Module k V] [FiniteDimensional k V] where
   /-- The scheme modelling `GL(V)`. -/
@@ -55,6 +56,13 @@ structure GeneralLinearGroupSchemeModel (k : Type u) [Field k] (V : Type v)
   over : carrier.Over (Spec (.of k))
   /-- The group object structure on `GL(V)`. -/
   grpObj : GrpObj (Scheme.asOver carrier (Spec (.of k)))
+  /-- Identification with the determinant-localization general linear group
+  of rank `dim V`, as an isomorphism of group schemes over the given field. -/
+  generalLinearIso :
+    letI := over
+    letI := grpObj
+    Grp.mk (Scheme.asOver carrier (Spec (.of k))) ≅
+      TauCeti.GeneralLinear.groupScheme k (Module.finrank k V)
 
 attribute [instance] GeneralLinearGroupSchemeModel.over
 attribute [instance] GeneralLinearGroupSchemeModel.grpObj
@@ -67,7 +75,10 @@ attribute [instance] GeneralLinearGroupSchemeModel.grpObj
 over a field `k`: a finite-dimensional `k`-vector space `V`, a model
 `generalLinear` of `GL(V)`, a morphism of schemes `rho : G ⟶ generalLinear.carrier`
 that is compatible with the structure morphisms to `Spec k`, that is a
-group homomorphism, and that is a closed immersion. -/
+group homomorphism, and that is a closed immersion.
+
+Blueprint: affine_group_schemes.faithful_linear_representation_definition
+-/
 structure FaithfulLinearRepresentation
     {k : Type u} [Field k] (G : Scheme.{u})
     [G.Over (Spec (.of k))]
@@ -101,9 +112,9 @@ attribute [instance] FaithfulLinearRepresentation.isClosedImmersion_rho
 /-!
 ### Statement form of the embedding theorem
 
-The theorem itself (`exists_faithful_linear_representation`) is stated as
-a `Prop` and left unproved in this file. The proof is the goal of Phase B4
-(`Phase B — Hopf algebra correspondence + embedding theorem`).
+The following predicates record existence; defining a predicate does not
+prove it. The affine embedding theorem is proved separately for the concrete
+general linear group scheme.
 -/
 
 /-- Existence of a faithful finite-dimensional representation, as a `Prop`.
@@ -115,8 +126,9 @@ def HasFaithfulLinearRepresentation (k : Type u) [Field k] (G : Scheme.{u})
     [IsAlgebraicGroup G (Spec (.of k))] : Prop :=
   Nonempty (FaithfulLinearRepresentation (k := k) G)
 
-/-- Corollary form: `G` is a closed subgroup scheme of some scheme-theoretic
-`GL_n` over `Spec k`. -/
+/-- The underlying scheme of `G` admits a closed immersion into a general
+linear group scheme. Group compatibility is supplied by a faithful
+representation in the implication below. -/
 def existsClosedImmersionToGeneralLinear (k : Type u) [Field k] (G : Scheme.{u})
     [G.Over (Spec (.of k))]
     [IsAlgebraicGroup G (Spec (.of k))] : Prop :=

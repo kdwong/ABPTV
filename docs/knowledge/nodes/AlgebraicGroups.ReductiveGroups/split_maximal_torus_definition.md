@@ -33,12 +33,14 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorus
+  - LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorusRestriction
   declarations:
   - Langlands.ReductiveGroups.IsSplitTorusSubgroup
   - Langlands.ReductiveGroups.IsGeometricMaximalTorus
   - Langlands.ReductiveGroups.HasSplitMaximalTorus
   - Langlands.ReductiveGroups.IsGeometricMaximalTorus.isTorusSplitBy
   - Langlands.ReductiveGroups.IsGeometricMaximalTorus.baseChange_eq_of_le
+  - Langlands.ReductiveGroups.IsGeometricMaximalTorus.restrict
 ---
 
 # Geometrically maximal tori and split maximal tori
@@ -78,3 +80,18 @@ canonical representative is isomorphic to the pullback of $T$, giving
 the first assertion by invariance under group-scheme isomorphisms.
 The second assertion is maximality in the actual subobject order. The
 subgroup $Q$ is not required to descend to $k$. $\square$
+
+**Proposition.** Let $T$ be a geometrically maximal torus of $G$.
+If $L$ is a closed subgroup scheme of $G$ containing $T$, the
+inclusion $T\hookrightarrow L$ defines a geometrically maximal
+torus of $L$.
+
+**Proof.** The inclusion $T\hookrightarrow L$ is a closed immersion
+because $T\hookrightarrow G$ and $L\hookrightarrow G$ are closed
+immersions. Let $Q$ be a closed torus of $L_K$ containing $T_K$.
+The composite $Q\hookrightarrow L_K\hookrightarrow G_K$ is a
+closed immersion, so it represents a closed torus of $G_K$ containing
+$T_K$. Maximality in $G_K$ identifies these two subobjects. Since
+$L_K\hookrightarrow G_K$ is a monomorphism, equality of the composites
+gives equality of the two subobjects of $L_K$. Thus $Q=T_K$ in $L_K$.
+$\square$

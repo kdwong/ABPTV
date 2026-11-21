@@ -24,13 +24,22 @@ include the prerequisite constructions and the formalization status of each entr
 | 13 | [Intertwining operator methods](docs/knowledge/paper/13.md) |
 | 14 | [The metaplectic–orthogonal correspondence](docs/knowledge/paper/14.md) |
 
-The principal targets are Theorems 1.4 and 1.5 of J. Adams, D. Barbasch,
+The goal is to formalize the whole paper, including the required foundations.
+Theorems 1.4 and 1.5 are principal milestones. The source is J. Adams, D. Barbasch,
 A. Paul, P. Trapa, and D. A. Vogan, Jr., *Unitary Shimura correspondences
 for split real groups*, J. Amer. Math. Soc. **20** (2007), 701--751,
 [DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).
 
-The [offline report](progress.html) distinguishes complete proofs,
-formalized definitions, partial formalizations, assertions not yet formalized,
-and conjectures for every numbered entry. The two principal unitarity
+The [record of admitted results](docs/knowledge/paper/admissions.md) and
+the [offline report](progress.html) list the admitted results and their
+direct applications. Complete proofs using an admission are labelled
+“Proved in Lean (with admitted result)”. The report also distinguishes
+formalized definitions, unfinished proofs, assertions not yet formalized,
+and conjectures for every numbered entry. It lists the direct mathematical
+prerequisites of each entry and links to the corresponding status and formal
+sources. The two principal unitarity
 theorems remain outstanding. Lemmas 4.18–4.20 appear together in Section 4.
 See [README.md](README.md) for the project organization and build instructions.
+
+The [assessment of 12 November 2026](docs/knowledge/reviews/abptv-project-review-2026-11-12.md)
+records the mathematical scope and outstanding verification obligations at that date.

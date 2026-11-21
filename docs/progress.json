@@ -50,10 +50,11 @@
     },
     {
       "id": "M5",
-      "title": "Intertwining operators and positivity (§13).",
+      "title": "Intertwining operators and positivity (§13; relative to the admitted results).",
       "sections": [
         "13"
-      ]
+      ],
+      "accepts_admitted_results": true
     },
     {
       "id": "M6",
@@ -68,6 +69,64 @@
     }
   ],
   "events": [
+    {
+      "date": "2026-11-21",
+      "title": "Proposition 12.11 verified in permanent sources",
+      "description": "Proposition 12.11 is proved in its permanent original-cover formulation. Admitted results are recorded in docs/knowledge/paper/admissions.md. The entire Admitted results section is collapsed by default; its theta-correspondence entry displays all six facts when the section is expanded."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Theorem 13.10 is an accepted paper input",
+      "description": "Theorem 13.10 has the same accepted-paper-input status as Theorem 13.23. Its statement is assumed in subsequent deductions; no proof is asserted."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Theorem 14.2 under the explicitly admitted theta results",
+      "description": "Both unitarity implications and the theta bijection are verified for all complex parameters on the supplied distinguished isomorphism classes. Lemma 14.1, Facts 0–2, and the cited external theta theorems are explicitly admitted. The complete first draft was preserved before verification. Both new sources, three supporting sources, the complete proof, and seven standard-axiom reports passed. No whole-project build is asserted.",
+      "verification_record": "lean/tmp/theorem142/verification.json"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "One admitted spherical detection theorem",
+      "description": "Theorem 13.23 is the sole admitted detection result for Lemmas 12.1, 12.4, 12.7, and 12.9. The common deduction and the revised type A and type C conditional deductions passed their source and standard-axiom checks. The original-family comparisons remain explicit unproved obligations, and the four numbered results are recorded as partial.",
+      "verification_record": "lean/tmp/spherical-detection-1323/verification.json"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Theorem 13.24 with Theorem 13.23 admitted",
+      "description": "The complete real-parameter deduction passed its exact Lean source and complete-proof checks, with three standard-axiom reports. Theorem 13.23 is explicitly admitted. The prerequisite hypotheses of Corollary 13.22 are retained.",
+      "verification_record": "lean/tmp/theorem1324/verification.json"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Corollary 13.22: both inclusions under detection",
+      "description": "Both real-parameter complementary-series inclusions are proved on the original normalized principal series and distinguished ordinary quotients, with independent detection hypotheses, equality when both hold, and injectivity. The statements of Theorem 13.10 and Proposition 13.21 remain explicit hypotheses as requested. Three source checks, the complete proof, and nine standard-axiom reports passed. The complete first draft was preserved before verification."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Proposition 13.21 under the accepted Theorem 13.10 and (13.12)",
+      "description": "The original petite positivity equivalence is proved from both formalized cases of 13.19 and the parameter comparison 13.7. Equality of irreducible constituent sets suffices without equality of multiplicities. Zero eigenvalues and common removable values are included. Theorem 13.10 and (13.12) remain explicit accepted hypotheses. Four sources, the complete proof, and ten standard-axiom reports passed. No whole-project build is asserted."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Corollary 13.19 under the accepted standard-intertwiner factorization",
+      "description": "Both cases are proved on the original compact Weyl multiplicity spaces from Proposition 13.18, including meromorphic equality and common ordinary values. ABPTV (13.12), the normalized standard-intertwiner factorization theorem, is explicitly assumed without formalization as authorized by the owner. Two sources, the complete proof, and eleven standard-axiom reports passed. Whole-project verification remains outstanding."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Proposition 13.18: simple intertwiners on petite types",
+      "description": "The full normalized simple-intertwiner formula is proved on the actual compact Weyl multiplicity space, including the quarter-rotation signs, exclusion of incompatible weights, metaplectic kernel distinction, meromorphic identity and ordinary scalar values. Four supporting sources, the complete single-file proof, and all eleven standard-axiom checks passed. Corollary 13.19 and whole-project verification remain outstanding."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Lemma 13.13: original normalized rank-one scalars",
+      "description": "Lemma 13.13 is complete. The original positive-real root integral intertwines the compact and full complex Lie actions, is normalized on the pseudospherical extension, and agrees with the scalar action under original Frobenius reciprocity. All three weight families, the exact floor product, excluded spaces, meromorphic continuation, and ordinary values are included. All 27 supporting sources and all 54 standard-axiom checks passed."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Detection of unitarity by compact types",
+      "description": "Definition 13.11 is formalized in all three clauses on the original normalized principal series and its distinguished quotient, including all complex Hermitian parameters and the trivial-character specialization. Positive rescaling and negative-vector statements are proved. The negative-eigenvalue characterization retains Theorem 13.10 and the restricted-form identification as explicit hypotheses. Focused declaration checks passed; whole-project verification remains outstanding."
+    },
     {
       "date": "2026-11-19",
       "title": "Section 12 compact types and spherical detection",
@@ -89,6 +148,166 @@
       "description": "Both assertions hold for every pseudospherical character of the original classical split linear group. The focused checks covered 88 declarations and the concluding proofs use only standard axioms."
     },
     {
+      "date": "2026-11-15",
+      "title": "The split central series and the selected simple-factor tensor",
+      "description": "Evaluation identifies the split central series with its scalar line and gives the purely imaginary parameter criterion. The tensor of the specified distinguished factors yields the finite-index unitarity criterion under the compatible inducing and compact comparison hypotheses. Root and coroot scaling match the vanishing Dynkin components and the real restricted parameters."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Finite-index unitarity from the compact orbits",
+      "description": "The original normalized compact orbit lifts through the distinguished numerator. Irreducibility on the product Cartan gives multiplicity one for the selected normalized product. Their identity evaluations give the finite-index unitarity comparison. The covering pullback now uses the coordinatewise factor inclusions under the stated subgroup equalities."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Spherical factors and the product Cartan restriction",
+      "description": "A chosen split Cartan type identifies with the scalar type in the distinguished spherical series at the same parameter. Tensoring the factor equivalences transfers the selected Cartan summand to the compact product. The normalized inducing action restricts to the same Cartan type, and evaluation at the identity identifies the inducing inclusion with the compact lift when their linear maps agree."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Distinguished principal series of a selected covered Levi factor",
+      "description": "Each selected Cartan factor embeds in the restriction along its original factor homomorphism. For a connected covered factor the embedding transports genuineness and the pseudospherical half-turn condition. Under the normalized factor hypotheses the selected type extends to the compact group and determines the distinguished constituent at the given parameter. A selected split Cartan type is equivalent to the scalar trivial type."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Selection of finite Cartan tensor summands",
+      "description": "Irreducible representations of finite Cartan products decompose as indexed external tensors. One can select a split tensor summand of a nonzero pullback, retaining any prescribed factor constituent. The rotation comparison lifts the selected Cartan occurrence to the compact product with the compatible multiplicity-one orbit realization."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Unitarizability on the finite Levi tensor",
+      "description": "The positive form on a finite tensor has the product of the factor values on pure tensors. Unitarizability of the tensor is equivalent to unitarizability of every nonzero factor. The actual real tangent projections are jointly surjective, and the restriction of the complexified constituent action gives the required sum of real factor actions."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Simple constituents of the finite Levi product",
+      "description": "The complexified tangent projections give all factor directions. Jacobson density isolates a pure basis tensor in every nonzero invariant subspace when each factor is simple and has a compact type of multiplicity one. The tensor of the factor subquotients occurs as a simple subquotient of the smooth compact-finite principal series on the product, with its tensor compact type."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Equivariant functions on the finite Levi product",
+      "description": "The tensor of the factor functions embeds into the equivariant functions on the product and intertwines right translation. Tensor products of simultaneous evaluations separate the vectors. The map preserves smoothness and compact finiteness in a normed realization of the tensor coefficient. The sum of the factor derivatives in the projected tangent directions gives the complexified infinitesimal action intertwined by the same pointwise map."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Normalization on the finite Levi product",
+      "description": "The adjoint trace on the Borel Lie algebra adds across every finite family of commuting factors with independent ranges spanning that algebra. Factor Cartan and logarithm identities then transport the split inducing maps to the normalized coefficients. The pullback Lie structure on the covering product makes its projections and inclusions smooth, and the indexed external tensor admits the binary separation of one factor."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Principal series and the selected Levi inducing summand",
+      "description": "Restriction and pullback identify the original principal-series functions and their differentiated action on the covering product with the actual restricted coefficient. A split inducing summand transports through this equivalence. When the two compact occurrences agree at the identity, their equality on the product gives the finite-index comparison of the distinguished constituents' unitarizability. The rotations in the individual factors generate the compact product for any finite family."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "The compact type of two Levi factors",
+      "description": "Separate factor rotations generate the product compact group and preserve the common spectral bound on the smooth tensor. An inducing Cartan inclusion extends to the product compact type when the factor rotations map to ambient rotations up to orientation. Evaluation at the identity identifies the lifted original compact occurrence with the included product occurrence."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "The selected Levi constituent under finite-index restriction",
+      "description": "Lean verifies that the distinguished simple subquotient of the selected inducing summand embeds into the pullback of the original distinguished quotient when its compact occurrence lifts to the chosen summand. The original unitarizability condition then agrees with that of the embedded representation."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "The compact occurrence selected by a Levi Cartan summand",
+      "description": "Lean verifies that a selected Cartan inclusion identifies the product compact orbit functions and that the compact type has multiplicity one in that summand. The prescribed original compact occurrence lifts injectively to each distinguished quotient containing it. A simple image retaining a compact occurrence in the intersection with a joint summand is a subquotient of that summand."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Finite Cartan summands and their induced modules",
+      "description": "Lean verifies that a chosen first-factor Cartan constituent occurs in a split external tensor summand of the pullback, with the second type also occurring in the original second-factor restriction. The split maps preserve normalization under the Cartan identities and give split maps on smooth compact-finite coinduction compatible with differentiation."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Normalization of the Levi product inducing action",
+      "description": "The factor logarithms pull back in the prescribed Cartan coordinates, and the finite Cartan retractions commute with the factor maps under the connected kernel hypothesis. The three Borel adjoint trace identities identify the half sums for multiplication of two factors with bijective differential. The comparison still requires the actual factor maps and the finite Cartan and compact type intertwiners."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Inducing and compact subgroups under the Levi product map",
+      "description": "Lean verifies the inverse-image formulas under the connected positive solvable factorizations and split Cartan centralizer identities. The finite central kernel lies in the compact product, and the product compact Cartan maps onto the target intersection. The matched simple coroots and the central Cartan span the Levi Cartan, and multiplication takes the product of exponential subgroups to the exponential subgroup of the sum of their commuting differential images."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Descent of distinguished Levi product constituents",
+      "description": "Lean verifies descent of a product principal-series subquotient under surjective compact and Lie-algebra comparison. Under the specified compact-type occurrence and uniqueness hypotheses, the product constituent embeds in the pullback of the original finite-index restriction. For a split central line and a derived constituent this gives the unitarizability criterion for the original distinguished constituent. The hypotheses still require verification for the actual Levi factors."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Unitarizability on a finite-index Levi factor tensor",
+      "description": "Lean verifies that a factor tensor embedded in a finite-index restriction after surjective compact and real Lie algebra pullback detects unitarizability of the original irreducible module. For the split central line, the criterion is the vanishing of the real part of the central parameter. The geometric identification of the actual Levi constituents remains partial."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Simple subquotients in the Levi product comparison",
+      "description": "Lean verifies that the tensor product of the factor constituents occurs as a simple subquotient in the smooth compact-finite coinduced module on a product of two groups, with the differentiated right action and the product compact type. The multiplication of two commuting smooth factors is a local diffeomorphism when their differential sum is bijective. Specialization to the prescribed Levi factors remains partial."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Finite covering products and central parameters in Proposition 8.1",
+      "description": "Lean verifies a finite central covering of the Levi identity component by multiplication of connected factors under their stated differential, kernel, and center hypotheses. Matched root and coroot scaling identifies the central Cartans and the purely imaginary central parameter condition in (8.4)(a). Application to the actual factors and the remaining constituent comparisons are partial."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Products of inducing representations for Proposition 8.1",
+      "description": "The current formalization assumes the stated Knapp induction identities and unitarizability equivalences. Lean verifies the normalized inducing action on a product under the logarithm and half-sum comparisons. The injective tensor map on the smooth compact-finite induced spaces intertwines the compact and complexified Lie algebra actions. The Levi product formulas and the actual simple-factor comparisons remain partial."
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Levi parameters and associated Cartan entries",
+      "description": "Lean verifies real pullback of the parameter along a factor map intertwining the prescribed simple rank-one homomorphisms. The Cartan pairing of Definition 6.1 satisfies the scaling identity with the real metaplectic multipliers under preservation of the integral Cartan entries. Proposition 8.1 remains partial."
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Orthogonal highest-weight comparisons for Lemma 10.9",
+      "description": "Lean verifies the isotropic change of basis for the imaginary rotation directions in even and odd dimensions, the triangular decomposition, and uniqueness of the irreducible Lie module at a given highest weight. The rank-one relations give the long- and short-root dominance inequalities. Lemma 10.9 remains partial."
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Compact Cartan inducing actions on Levi factors",
+      "description": "Lean verifies the comparison of all rotations from the simple rank-one homomorphisms and the quarter-turn reflection identities. Under generation by the source half-turns, the split section gives the trivial inducing action on the compact Cartan. The connected cover comparison gives a genuine irreducible constituent satisfying the pseudospherical endpoint condition."
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Compact orthogonal Lie algebra and rotation weights for Lemma 10.9",
+      "description": "Lean identifies the compact Lie algebra in standard type A and its complexification with the real and complex skew-symmetric matrices under the stated smoothness hypotheses. A spectral bound of two on one standard plane implies the simultaneous integral weight decomposition with coordinates between minus two and two on any family of smooth rotations in pairwise disjoint standard planes. The full lemma remains partial."
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Double covers on the Levi factors of Proposition 8.1",
+      "description": "Lean verifies the full-rotation formula for the original split Cartan and the connectedness criterion for the pullback along the algebraic Levi factor isogeny under the rotation hypotheses. A connected pullback is equivalent to the prescribed double cover and preserves the distinguished involution. A disconnected pullback has a continuous homomorphic section."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Verified prerequisites retained in Section 5",
+      "description": "The infinitesimal-character definition and normalized parameter comparison, and the uniqueness theorem for the distinguished constituent at fixed infinitesimal character, are recorded as verified. The earlier composition-series proof notes are superseded by the direct construction of the distinguished irreducible subquotient. The active Section 5 catalogue has no staged entries."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "All five numbered results in Section 5 formalized",
+      "description": "The checked declaration for corrected Proposition 5.6 derives the central-character bijections by applying corrected Lemma 5.1(1) to the chosen normalized inducing family. Both exceptional-family assertions of Lemma 5.1(2) are verified. The broader supporting entries on infinitesimal characters and the full induced module remain staged."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Lemmas 5.4 and 6.4 verified",
+      "description": "The complex normalizer of the split real form acts transitively on the genuine pseudospherical types of both covering subgroups in Lemma 5.4. Lemma 6.4 verifies the four character comparisons for the actual associated compact Cartan map, including the identity-component equality and the independence of the tensor action from the choice of extension."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Corrected Lemma 5.1 verified and central characters in Proposition 5.6",
+      "description": "Lean verifies the restriction bijection in corrected Lemma 5.1(1), with the named exclusions of all split Spin groups of rank at least two and all even-rank split symplectic groups. Both named families in part (2) are verified. Proposition 5.6(1)–(3) is verified for the original geometric data and the distinguished constituents at each normalized infinitesimal character. The Lean declaration for corrected part (4) takes the restriction bijection of corrected Lemma 5.1(1) as a premise for the chosen inducing family."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Induction and invariant forms in Proposition 8.1",
+      "description": "The compact comparison in stages and its Lie algebra evaluation identities are verified under the stated smooth factorization hypotheses. Normalized induction preserves unitarizability under the stated geometric and normalization hypotheses. The converse is verified under irreducibility, multiplicity one, and existence of a nonzero invariant Levi Hermitian form. The full reduction through the original Levi subgroups remains incomplete."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Definition 5.5 formalized for the original normalized principal series",
+      "description": "For every genuine pseudospherical inducing type and complex parameter, Lean verifies multiplicity one for the compact extension and existence and uniqueness of the irreducible constituent containing it. The normalized induction uses the positive roots of the prescribed Borel. The constituent is represented by a quotient with its inherited compact and Lie algebra actions."
+    },
+    {
       "date": "2026-11-11",
       "title": "One ABPTV repository, organized by the paper",
       "description": "The repository now retains the ABPTV results, their required foundations, and verification records. Unrelated inherited material, obsolete plans, and duplicated generated pages have been removed. The default Lean build includes every published proof. The numbered-result statuses and the single Section 4 page are preserved."
@@ -102,6 +321,36 @@
       "date": "2026-11-11",
       "title": "ABPTV Lemmas 4.18–4.20 in the checked Section 4 blueprint",
       "description": "The publication checkout passed the complete Lean build (9743 Lake jobs). Section 4 includes the highest-weight criterion of Lemma 4.18 and all three parts of Lemmas 4.19 and 4.20 in the algebraic (g,K)-module category. Lemma 4.20 retains the original normalized principal series, the full split centre, all complex parameters, and the prescribed Cartan and torus maps. The corresponding blueprint entry and Lean sources are available on main in 2697ca6cdc39. The two principal unitarity theorems remain outstanding."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Central lifts reduced to homogeneous Chevalley restriction",
+      "description": "Weyl averaging gives invariant symmetric representatives of invariant filtered classes. Homogeneous Chevalley restriction supplies adjoint-invariant preimages whose symmetrizations give central lifts. This proves the full conditional surjectivity and Weyl-orbit comparison. The adjoint invariance and Cartan weight formula for homogeneous trace forms are also verified. Homogeneous Chevalley restriction itself remains outstanding."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Weyl-invariant image and leading-term lifting reduction verified",
+      "description": "Cartan evaluations separate the enveloping algebra, so the shifted opposite projection takes values in the Weyl-invariant subalgebra. Lifts modulo the preceding Poincaré–Birkhoff–Witt step give surjectivity and the converse Weyl-orbit implication. The leading Cartan comparison holds on every homogeneous symmetric tensor, and symmetrization represents every filtered class. The required adjoint-invariant lifts from homogeneous Chevalley restriction remain outstanding."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Weyl invariance of the normalized infinitesimal character verified",
+      "description": "For the prescribed positive roots of the complex Cartan, translation by their half-sum converts each affine reflection to the corresponding linear simple reflection. Evaluations of the opposite Harish–Chandra projection agree on every Weyl orbit of normalized parameters. Translation preserves leading terms, and the filtered lifting argument is verified. Homogeneous Chevalley restriction and the construction of the resulting invariant lifts remain outstanding."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Symmetrization and the leading Cartan projection verified",
+      "description": "Symmetrization preserves the leading Poincaré–Birkhoff–Witt term and sends adjoint-invariant tensors to the center of the enveloping algebra. The opposite Harish–Chandra projection preserves the filtration and applies the linear Cartan projection to each factor in the leading term. The formal surjectivity argument still requires homogeneous Chevalley restriction and the filtered lifting step."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Simple-reflection identity for the opposite projection verified",
+      "description": "The opposite Harish–Chandra projection gives equal evaluations at Cartan characters related by the affine reflection in any positive simple root. Relative PBW, the rank-one bracket identities and polynomial interpolation give the equality at all complex parameters. Finite-group invariants separate orbits of algebra characters. Applying the converse to infinitesimal characters still requires surjectivity onto the Weyl invariants. The original split-torus construction and the fixed-character classification remain staged."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Geometric principal-series infinitesimal character verified",
+      "description": "Given the original split maximal torus and its Borel intersection, the geometric theorem constructs the covering Cartan, retraction and logarithm. One opposite Harish–Chandra projection gives the infinitesimal character of the entire normalized principal series by evaluation at the parameter plus half the positive-root sum. The theorem and the joint-action subquotient corollary use only standard axioms. The construction of the torus and intersection from the full principal hypotheses and the fixed-character uniqueness assertion remain staged."
     },
     {
       "date": "2026-11-11",
@@ -510,6 +759,20 @@
       "status": "passed",
       "description": "The focused checks covered 88 declarations in 30 source files, including the compact identity theorem and both concluding declarations. The latter use only propext, Classical.choice, and Quot.sound.",
       "scope": "The full statement of Lemma 10.9, which treats classical linear groups."
+    },
+    {
+      "id": "lemma1313-original",
+      "label": "Lemma 13.13 in full",
+      "status": "passed",
+      "description": "All 27 exact supporting sources passed focused Lean checks; all 54 principal declarations use only propext, Classical.choice, and Quot.sound. Source hashes agree with their successful records.",
+      "scope": "The original normalized rank-one scalar assertion, including the original joint real intertwiner, actual multiplicity spaces, and meromorphic continuation. No whole-project build is asserted."
+    },
+    {
+      "id": "corollary1322-original",
+      "label": "Corollary 13.22 from formalized prerequisite statements",
+      "status": "passed",
+      "description": "Both real-parameter complementary-series inclusions are proved on the original normalized principal series and distinguished ordinary quotients, with independent detection hypotheses, equality when both hold, and injectivity. The statements of Theorem 13.10 and Proposition 13.21 remain explicit hypotheses as requested. Three source checks, the complete proof, and nine standard-axiom reports passed. The complete first draft was preserved before verification.",
+      "scope": "Both real-parameter inclusions, equality under both detections, and injectivity. Verification of Theorem 13.10 and Proposition 13.21 is outside this deduction; no whole-project build is asserted."
     }
   ],
   "source_checkpoint": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
@@ -519,21 +782,23 @@
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-19T10:20+08:00",
-    "source_digest": "25e9a47233acc74c7ac1283774dfc3819992ffa8a99ec5587e9848080654da57",
-    "scope": "Local formalization reported in a dated snapshot. The accompanying GitHub proof sources are from the earlier publication.",
+    "recorded_at": "2026-11-21T14:04+08:00",
+    "source_digest": "ef143c70cbe36bb8757b161738aa23c93afaaea93943c695d2e4f02e159ef5fd",
+    "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
-      "formalized": 11,
+      "formalized": 12,
       "conjecture": 2,
-      "partial": 12,
-      "proved": 27,
-      "not-formalized": 9
+      "partial": 2,
+      "proved": 29,
+      "proved-with-admissions": 10,
+      "paper-input": 3,
+      "not-formalized": 3
     },
     "paper_total": 61,
     "counts": {
-      "proved": 407,
-      "formalized": 30,
-      "staged": 67
+      "proved": 422,
+      "formalized": 32,
+      "staged": 61
     },
     "excluded_expository_topics": 1,
     "section_counts": {
@@ -587,19 +852,19 @@
         "proved": 4
       },
       "12": {
-        "proved": 160,
+        "proved": 165,
         "staged": 9
       },
       "13": {
-        "staged": 9,
-        "formalized": 2,
-        "proved": 3
+        "proved": 11,
+        "staged": 4,
+        "formalized": 4
       },
       "14": {
-        "staged": 3
+        "staged": 2,
+        "proved": 2
       }
     }
   },
-  "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
-  "verification_note": "The statuses record the local formalization. Lemmas 12.4, 12.7, and 12.9 are proved with Barbasch’s spherical unitarity detection as an accepted input. Both assertions of Lemma 10.9 passed focused Lean checks. Proposition 8.1 passed focused checks under the stated induction hypotheses and supplied split realizations. Whole-project Lean verification of the current sources remains outstanding."
+  "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations."
 }

@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.AlgebraicGroups.RootData.RootSimpleIdeal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionIdeals
 
@@ -16,18 +18,6 @@ open scoped Classical
 
 namespace Langlands.RealCoveringGroups
 
-private theorem component_sl2_decomposition (X : SpecialLinear.sl (Fin 2) ℝ) :
-    X = X.val 0 0 • sl2H + X.val 0 1 • sl2E + X.val 1 0 • sl2F := by
-  have ht : Matrix.trace X.val = 0 := X.property
-  have hdiag : X.val 1 1 = -X.val 0 0 := by
-    rw [Matrix.trace, Fin.sum_univ_two] at ht
-    change X.val 0 0 + X.val 1 1 = 0 at ht
-    linarith
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2H, sl2E, sl2F, SpecialLinear.val_singleSubSingle,
-      SpecialLinear.val_single, Matrix.single, hdiag]
 
 variable {D : Type*} [LieRing D] [LieAlgebra ℝ D] [FiniteDimensional ℝ D]
   [LieAlgebra.IsSemisimple ℝ D] [IsKilling ℝ D]
@@ -83,7 +73,7 @@ theorem exists_original_component_root_family
     rw [← sl2_isSl2Triple.lie_e_f, (φ (r β)).map_lie]
     exact I.lie_mem (hF β)
   have hmem (β : aI.root) (X : SpecialLinear.sl (Fin 2) ℝ) : φ (r β) X ∈ I := by
-    rw [component_sl2_decomposition X, map_add, map_add, map_smul, map_smul, map_smul]
+    rw [sl2_eq_generator_sum X, map_add, map_add, map_smul, map_smul, map_smul]
     exact I.add_mem (I.add_mem (I.smul_mem _ (hH β)) (I.smul_mem _ (hE β)))
       (I.smul_mem _ (hF β))
   let φI (β : aI.root) : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ I :=

@@ -8,9 +8,13 @@ import re
 import markdown
 
 if __package__:
-    from .paper_status import RESULT, SECTION, STATUS_HELP, read_paper_results, status_badge, status_counts
+    from .mdblueprint_support import install_lean_index_compatibility
+    from .paper_status import (RESULT, SECTION, STATUS_HELP, admission_links, admissions_list,
+                              proved_parts, read_admissions, read_paper_results, status_badge)
 else:
-    from paper_status import RESULT, SECTION, STATUS_HELP, read_paper_results, status_badge, status_counts
+    from mdblueprint_support import install_lean_index_compatibility
+    from paper_status import (RESULT, SECTION, STATUS_HELP, admission_links, admissions_list,
+                             proved_parts, read_admissions, read_paper_results, status_badge)
 
 REFERENCE = re.compile(r"\[\[(node|lean|result):([^|\]]+)(?:\|([^\]]+))?\]\]")
 MATH = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|(?<!\$)\$(?!\$)[^\n$]+\$", re.S)
@@ -39,13 +43,16 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
 
     nodes = {entry["id"]: entry for entry in entries.values()}
     coverage = {item["number"]: item for item in read_paper_results(knowledge_root, nodes)}
+    admissions = read_admissions(knowledge_root)
     declarations = {ref["qualified_name"]: ref for entry in nodes.values()
                     for ref in entry["lean_refs"] if ref.get("status") == "resolved"}
+    source_index = None
 
     def result_href(number: str) -> str:
         return f"{results[number][0].name}#result-{number.replace('.', '-')}"
 
     def resolve(match):
+        nonlocal source_index
         kind, key, label = match.groups()
         if kind == "result":
             return f"[{label or results[key][1]}]({result_href(key)})"
@@ -53,6 +60,22 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
             entry = nodes[key if "." in key else f"unitary_shimura.{key}"]
             href = os.path.relpath(site / entry["href"], overview.parent).replace("\\", "/")
             return f"[{label or entry['title']}]({href})"
+        if key not in declarations:
+            # A paper proof may cite an auxiliary lemma that is not one of a
+            # supporting entry's principal declarations. Resolve the actual
+            # source without assigning it a new mathematical status.
+            if source_index is None:
+                install_lean_index_compatibility()
+                from tools.knowledge.lean_index import index_lean_project
+                source_index = index_lean_project(lean_root / "LanglandsLean")
+            declaration = source_index.declarations.get(key)
+            if declaration is None:
+                raise ValueError(f"Unknown Lean declaration in paper: {key}")
+            declarations[key] = {
+                "module": "LanglandsLean." + declaration.module if declaration.module else None,
+                "source_url": f"#L{declaration.line}",
+                "has_sorry": declaration.has_sorry,
+            }
         ref = declarations[key]
         if ref.get("has_sorry") or not ref.get("module"):
             raise ValueError(f"The cited Lean declaration lacks a complete proof: {key}")
@@ -100,13 +123,17 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
                 lambda heading: heading[1] + ' ' + status_badge(item) + heading[3] +
                 f'<p class="paper-coverage" data-paper-result="{item["number"]}" '
                 f'data-paper-status="{item["status"]}"><strong>Lean coverage.</strong> '
-                f'{escape(item["note"])}{evidence}</p>', html, count=1,
+                f'{escape(item["note"])}{evidence}</p>' +
+                admission_links(item, admissions, lambda identity: "index.html#admission-" + identity) +
+                proved_parts(item, admissions, lambda identity: "index.html#admission-" + identity),
+                html, count=1,
             )
         navigation = ['<nav aria-label="Paper section"><a href="index.html">ABPTV blueprint</a>']
         navigation.append('<ul>' + ''.join(f'<li><a href="{result_href(match[2])}">'
                           f'{escape(match[1])}</a> {status_badge(coverage[match[2]])}</li>'
                           for match in matches) + '</ul></nav>')
-        pages[page] = (title, '\n'.join(navigation) + STATUS_HELP + '\n' + html)
+        pages[page] = (title, '\n'.join(navigation) + '\n' + html +
+                       '<details><summary>Reading the statuses</summary>' + STATUS_HELP + '</details>')
 
     for module, lines in indexed_sources.items():
         listing = "\n".join(f'<span id="L{i}"><a href="#L{i}" aria-label="Line {i}">{i:4}</a>  '
@@ -123,8 +150,7 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
         '<p><a href="https://doi.org/10.1090/S0894-0347-06-00530-3">Read the paper</a> · '
         '<a href="supporting_results.html">Supporting results and proof statuses</a> · '
         f'<a id="abptv-graph-link" href="{escape(graph, quote=True)}">Dependency graph</a></p>',
-        status_counts(list(coverage.values())),
-        STATUS_HELP,
+        admissions_list(admissions, list(coverage.values()), result_href),
     ]
     for page, (title, _, matches) in section_pages.items():
         content.append(f'<section><h2><a href="{page.name}">{escape(title)}</a></h2>'
@@ -137,12 +163,13 @@ def numbered_blueprint(knowledge_root: Path, overview: Path, entries: dict, grap
                            f'{escape(match[1])}</a> {label} {status_badge(item)}</li>')
         content.append('</ul></section>')
     content.append(
+        '<details><summary>Sources and status conventions</summary>' + STATUS_HELP +
         '<p class="paper-status-help">Shared foundations: the inherited '
         '<a href="https://github.com/Langlandsproject/Langlands">Langlands project</a> '
         'and Jia-Jun Ma’s <a href="https://github.com/jiajunma/realcoveringgroup">'
         'covering-group library</a>. ABPTV directly uses the latter’s algebraic double covers, '
         'genuine representations, and matrix groups. '
         '<a href="https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/reviews/'
-        'abptv-realcoveringgroup-reuse.md">Read the precise relationship</a>.</p>'
+        'abptv-realcoveringgroup-reuse.md">Read the precise relationship</a>.</p></details>'
     )
     return "\n".join(content), pages

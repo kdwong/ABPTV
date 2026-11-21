@@ -43,24 +43,6 @@ local instance geometricBorelKernelAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
 
-private theorem smooth_subgroup_subtype_and_mfderiv_range
-    {EU HU U EG HG G EB HB : Type*}
-    [NormedAddCommGroup EU] [NormedSpace ℝ EU] [FiniteDimensional ℝ EU]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-    [TopologicalSpace HU] [TopologicalSpace HG] [TopologicalSpace HB]
-    {IU : ModelWithCorners ℝ EU HU} {IG : ModelWithCorners ℝ EG HG}
-    (IB : ModelWithCorners ℝ EB HB)
-    [Group U] [TopologicalSpace U] [T2Space U] [ChartedSpace HU U] [LieGroup IU ∞ U]
-    [Group G] [TopologicalSpace G] [T2Space G] [ChartedSpace HG G] [LieGroup IG ∞ G]
-    (i : U →* G) (hi : IsClosedEmbedding i) (hs : ContMDiff IU IG ∞ i)
-    (B : Subgroup G) (hB : i.range = B)
-    [ChartedSpace HB B] [LieGroup IB ∞ B] :
-    ContMDiff IB IG ∞ B.subtype ∧
-      (mfderiv IB IG B.subtype 1).toLinearMap.range =
-        (mfderiv IU IG i 1).toLinearMap.range := by
-  subst B
-  exact smooth_range_subtype_and_mfderiv_range IB i hi hs
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in

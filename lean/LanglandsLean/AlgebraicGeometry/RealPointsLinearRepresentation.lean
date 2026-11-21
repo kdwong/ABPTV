@@ -212,6 +212,21 @@ private theorem continuous_generalLinearSchemePoints_symm :
       (congrArg (realPointsEvaluation (Spec (.of A)) p)
         ((Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm_apply_apply a)))
 
+open TauCeti.GeneralLinear in
+/-- A coordinate function on the general linear group is continuous when
+evaluated on real invertible matrices. -/
+theorem continuous_generalLinear_coordinate_eval (a : coordinateHopfAlgebra ℝ n) :
+    Continuous (fun g : Matrix.GeneralLinearGroup (Fin n) ℝ ↦
+      ((pointsMulEquiv (R := ℝ) n).symm g).ofConv a) := by
+  let e := schemePointsMulEquiv (R := ℝ) n ℝ
+  have h := (continuous_spec_coordinate (coordinateHopfAlgebra ℝ n) a).comp
+    (continuous_generalLinearSchemePoints_symm n)
+  refine h.congr fun g ↦ ?_
+  change ((Spec.mapMulEquiv (R := ℝ) (S := coordinateHopfAlgebra ℝ n) (T := ℝ)).symm
+    (e.symm g)).ofConv a = _
+  rw [← generalLinear_point_coordinate_eq n, schemePointsMulEquiv_symm_apply,
+    MulEquiv.symm_apply_apply]
+
 /-- The actual matrix homomorphism on the original real points is continuous for the existing regular-function topology.
 
 Blueprint: affine_group_schemes.real_points_linear_representation

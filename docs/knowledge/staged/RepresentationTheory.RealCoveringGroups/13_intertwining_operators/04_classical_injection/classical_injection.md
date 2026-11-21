@@ -10,7 +10,7 @@ uses:
 - unitary_shimura.borel_cartan_comparison
 - unitary_shimura.connected_double_cover_existence
 - unitary_shimura.associated_linear_group
-- unitary_shimura.real_classical_injection
+- unitary_shimura.classical_real_inclusion
 - unitary_shimura.complex_parameter_reduction
 - unitary_shimura.distinguished_factor
 source:
@@ -73,7 +73,7 @@ J_{G^\sharp}(\delta^\sharp,D^t\nu)\text{ unitarizable}.
 \]
 
 **Proof.** The
-[[node:unitary_shimura.real_classical_injection|real-parameter inclusion]]
+[[node:unitary_shimura.classical_real_inclusion|real-parameter inclusion]]
 holds for every classical simple factor. Every connected root subsystem
 spanned by simple roots of a classical root system is again classical.
 Thus every nontrivial restricted cover appearing in the

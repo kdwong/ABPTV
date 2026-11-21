@@ -1,6 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSmoothSubrepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteIntertwinerLifting
 import Mathlib.RepresentationTheory.Invariants
+import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Smooth local finiteness of subrepresentations
@@ -12,7 +13,7 @@ maps in finite-dimensional norms.
 
 noncomputable section
 
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
 
@@ -44,6 +45,28 @@ theorem isSmoothFiniteRepresentation_of_injective_intertwiner
   have h (k : K) : L (σ k (f v)) = ρ k v := by
     rw [← f.isIntertwining ρ σ k v, he]
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, h] using hv
+
+/-- A smooth locally finite irreducible representation is finite-dimensional
+and smooth. -/
+theorem IsSmoothLocallyFinite.finite_smooth_of_irreducible
+    [Representation.IsIrreducible ρ] (hρ : IsSmoothLocallyFinite (I := I) ρ) :
+    ∃ hV : Module.Finite ℂ V, IsSmoothFiniteRepresentation (I := I) hV ρ := by
+  let : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[K] ρ.asModule
+  let : Nontrivial V := ρ.asModuleEquiv.symm.toEquiv.nontrivial
+  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  obtain ⟨S, hvS, hS, hs⟩ := hρ v
+  have htop : S = ⊤ := (eq_bot_or_eq_top S).resolve_left (fun h ↦ by
+    rw [h] at hvS
+    exact hv ((Submodule.mem_bot ℂ).mp hvS))
+  have hstop : S.toSubmodule = ⊤ := congrArg Subrepresentation.toSubmodule htop
+  let j : ρ.IntertwiningMap S.toRepresentation :=
+    ⟨(LinearMap.id : V →ₗ[ℂ] V).codRestrict S.toSubmodule
+      (fun u ↦ by rw [hstop]; exact Submodule.mem_top),
+      fun k ↦ LinearMap.ext fun u ↦ Subtype.ext rfl⟩
+  have hj : Function.Injective j := fun _ _ h ↦ congrArg Subtype.val h
+  let := hS
+  let hV := Module.Finite.of_injective j.toLinearMap hj
+  exact ⟨hV, isSmoothFiniteRepresentation_of_injective_intertwiner j hj hV hS hs⟩
 
 /-- Smooth local finiteness is inherited under an equivariant injection.
 

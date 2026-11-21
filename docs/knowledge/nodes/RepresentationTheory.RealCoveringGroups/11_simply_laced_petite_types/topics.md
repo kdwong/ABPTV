@@ -2,6 +2,11 @@
 
 [Complete section catalogue](../topics.md)
 
-The simply laced assertion is presently included in the single petite-constituent comparison entry in Section 12.
+The following results establish the correspondence in Proposition 11.1.
+
+- [Differential determined by a petite quarter rotation](petite_rotation_differential.md).
+- [The rank-two relation for petite compact representations](petite_rank_two_relations.md).
+- [Integration and descent of prescribed petite rotations](petite_integrated_rotations.md).
+- [Parametrization of genuine petite compact types](genuine_petite_compact_parametrization.md).
 
 - [Petite Weyl Constituents](../../../staged/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/petite_weyl_constituents.md) — outstanding.

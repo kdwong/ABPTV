@@ -1,4 +1,5 @@
 import LanglandsLean.AlgebraicGeometry.AlgHomPointsPresheaf
+import Mathlib.AlgebraicGeometry.Group.Affine
 import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib.Algebra.Category.CommAlgCat.Basic
 import Mathlib.Algebra.Category.CommAlgCat.Monoidal
@@ -40,14 +41,6 @@ namespace Langlands.AlgebraicGeometry.HopfSpecFunctor
 universe u
 
 variable (R : CommRingCat.{u})
-
-/-- Local copy of `algSpec` (also defined in `HopfSpec.lean`, but we
-re-state it here to avoid a circular import). -/
-noncomputable def algSpec :
-    (CommAlgCat R)ᵒᵖ ⥤ Over (Scheme.Spec.obj (op R)) :=
-  (commAlgCatEquivUnder R).op.functor ⋙
-  (Over.opEquivOpUnder R).inverse ⋙
-  Over.post Scheme.Spec
 
 /-- The contravariant functor `(Over (Spec R))ᵒᵖ ⥤ CommAlgCat R` sending
 `op T` (for `T : Over (Spec R)`) to `Γ(T.left, ⊤)` as a commutative
@@ -337,6 +330,45 @@ noncomputable def pointsPresheafGrpMap {A A' : Grp ((CommAlgCat R)ᵒᵖ)}
       (((gammaOver R).map g).op ≫ h) ≫ f.hom.hom
     rw [Category.assoc]
 
+private theorem pointsPresheafGrpMap_id (A : Grp ((CommAlgCat R)ᵒᵖ)) :
+    pointsPresheafGrpMap R (𝟙 A) = 𝟙 _ := by
+  ext T x
+  show x ≫ (𝟙 A : A ⟶ A).hom.hom = x
+  change x ≫ 𝟙 A.X = x
+  exact Category.comp_id x
+
+private theorem pointsPresheafGrpMap_comp {A A' A'' : Grp ((CommAlgCat R)ᵒᵖ)}
+    (f : A ⟶ A') (g : A' ⟶ A'') :
+    pointsPresheafGrpMap R (f ≫ g) =
+      pointsPresheafGrpMap R f ≫ pointsPresheafGrpMap R g := by
+  ext T x
+  show x ≫ (f ≫ g).hom.hom = (x ≫ f.hom.hom) ≫ g.hom.hom
+  exact (Category.assoc x f.hom.hom g.hom.hom).symm
+
+private theorem iso_conjugate_comp {C : Type*} [Category* C]
+    {X Y Z X' Y' Z' : C} (eX : X ≅ X') (eY : Y ≅ Y') (eZ : Z ≅ Z')
+    (f : X' ⟶ Y') (g : Y' ⟶ Z') :
+    eX.hom ≫ (f ≫ g) ≫ eZ.inv =
+      (eX.hom ≫ f ≫ eY.inv) ≫ (eY.hom ≫ g ≫ eZ.inv) := by
+  simp only [Category.assoc, Iso.inv_hom_id_assoc]
+
+private noncomputable def representedGroup (A : Grp ((CommAlgCat R)ᵒᵖ)) :
+    Grp (Over (Scheme.Spec.obj (op R))) :=
+  { X := (algSpec R).obj A.X
+    grp := hopfSpecGrpObjFromGrp R A }
+
+private noncomputable def representedGroupIso (A : Grp ((CommAlgCat R)ᵒᵖ)) :
+    yonedaGrp.obj (representedGroup R A) ≅ pointsPresheafGrp R A :=
+  yonedaGrpObjIsoOfRepresentableBy ((algSpec R).obj A.X)
+    (pointsPresheafGrp R A) (pointsRepresentabilityGrp R A)
+
+private noncomputable def representedGroupMap {A A' : Grp ((CommAlgCat R)ᵒᵖ)}
+    (f : A ⟶ A') : representedGroup R A ⟶ representedGroup R A' :=
+  yonedaGrpFullyFaithful.preimage
+    ((representedGroupIso R A).hom ≫ pointsPresheafGrpMap R f ≫
+      (representedGroupIso R A').inv)
+
+set_option maxHeartbeats 800000 in
 /-- The functor-level `hopfSpec`: sends a group object in
 `(CommAlgCat R)ᵒᵖ` (≃ commutative `R`-Hopf algebra) to the corresponding
 affine group scheme over `Spec R`, via the Yoneda construction.
@@ -347,68 +379,21 @@ post-composition) along the representability isos to a `Grp` morphism
 on the scheme side, via `yonedaGrpFullyFaithful.preimage`. -/
 noncomputable def hopfSpec :
     Grp ((CommAlgCat R)ᵒᵖ) ⥤ Grp (Over (Scheme.Spec.obj (op R))) where
-  obj A :=
-    { X := (algSpec R).obj A.X
-      grp := hopfSpecGrpObjFromGrp R A }
-  map {A A'} f :=
-    letI : GrpObj ((algSpec R).obj A.X) := hopfSpecGrpObjFromGrp R A
-    letI : GrpObj ((algSpec R).obj A'.X) := hopfSpecGrpObjFromGrp R A'
-    yonedaGrpFullyFaithful.preimage
-      ((yonedaGrpObjIsoOfRepresentableBy ((algSpec R).obj A.X)
-          (pointsPresheafGrp R A) (pointsRepresentabilityGrp R A)).hom ≫
-        pointsPresheafGrpMap R f ≫
-        (yonedaGrpObjIsoOfRepresentableBy ((algSpec R).obj A'.X)
-          (pointsPresheafGrp R A') (pointsRepresentabilityGrp R A')).inv)
+  obj := representedGroup R
+  map := representedGroupMap R
   map_id A := by
-    letI : GrpObj ((algSpec R).obj A.X) := hopfSpecGrpObjFromGrp R A
+    dsimp only [representedGroupMap]
     apply yonedaGrpFullyFaithful.map_injective
-    rw [yonedaGrpFullyFaithful.map_preimage]
-    -- LHS: (representability iso .hom) ≫ pointsPresheafGrpMap (𝟙 A) ≫ (... .inv)
-    -- The middle map is post-comp by (𝟙 A).hom.hom = 𝟙 A.X = id, so middle is identity.
-    -- The .hom ≫ .inv = identity by Iso.hom_inv_id.
-    -- RHS: yonedaGrp.map (𝟙 _) = 𝟙 _.
-    ext T h
-    -- Reduce to: α.homEquiv.symm (α.homEquiv h ≫ 𝟙) = h via Iso composition.
-    show GrpCat.Hom.hom (NatTrans.app
-      ((yonedaGrpObjIsoOfRepresentableBy ((algSpec R).obj A.X)
-          (pointsPresheafGrp R A) (pointsRepresentabilityGrp R A)).hom ≫
-        pointsPresheafGrpMap R (𝟙 A) ≫
-        (yonedaGrpObjIsoOfRepresentableBy ((algSpec R).obj A.X)
-          (pointsPresheafGrp R A) (pointsRepresentabilityGrp R A)).inv) T) h = h
-    -- Compute: pointsPresheafGrpMap (𝟙 A) at T, x is x ≫ (𝟙 A).hom.hom = x ≫ 𝟙 = x.
-    -- So middle is identity nat trans.
-    have hmid : pointsPresheafGrpMap R (𝟙 A) = 𝟙 _ := by
-      ext T x
-      show x ≫ (𝟙 A : A ⟶ A).hom.hom = x
-      have : (𝟙 A : A ⟶ A).hom.hom = 𝟙 A.X := rfl
-      rw [this, Category.comp_id]
-    rw [hmid, Category.id_comp, Iso.hom_inv_id]
-    rfl
+    rw [yonedaGrpFullyFaithful.map_preimage, yonedaGrp.map_id,
+      pointsPresheafGrpMap_id, Category.id_comp, Iso.hom_inv_id]
   map_comp {A A' A''} f g := by
-    letI : GrpObj ((algSpec R).obj A.X) := hopfSpecGrpObjFromGrp R A
-    letI : GrpObj ((algSpec R).obj A'.X) := hopfSpecGrpObjFromGrp R A'
-    letI : GrpObj ((algSpec R).obj A''.X) := hopfSpecGrpObjFromGrp R A''
+    dsimp only [representedGroupMap]
     apply yonedaGrpFullyFaithful.map_injective
-    rw [Functor.map_comp, yonedaGrpFullyFaithful.map_preimage,
+    rw [yonedaGrp.map_comp, yonedaGrpFullyFaithful.map_preimage,
         yonedaGrpFullyFaithful.map_preimage, yonedaGrpFullyFaithful.map_preimage]
-    -- Both sides factor through the representability iso. The middle map
-    -- (post-composition by hom) composes: (f ≫ g).hom.hom = f.hom.hom ≫ g.hom.hom.
-    -- The .inv ≫ .hom in the middle of the RHS cancels.
-    have hcomp : pointsPresheafGrpMap R (f ≫ g) =
-        pointsPresheafGrpMap R f ≫ pointsPresheafGrpMap R g := by
-      ext T x
-      show x ≫ (f ≫ g).hom.hom = (x ≫ f.hom.hom) ≫ g.hom.hom
-      change x ≫ f.hom.hom ≫ g.hom.hom = _
-      rw [Category.assoc]
-    rw [hcomp]
-    -- Now LHS = iso.hom ≫ (f-comp ≫ g-comp) ≫ iso.inv
-    -- RHS = (iso.hom ≫ f-comp ≫ iso'.inv) ≫ (iso'.hom ≫ g-comp ≫ iso''.inv)
-    --     = iso.hom ≫ f-comp ≫ (iso'.inv ≫ iso'.hom) ≫ g-comp ≫ iso''.inv
-    --     = iso.hom ≫ f-comp ≫ g-comp ≫ iso''.inv  [Iso.inv_hom_id = 𝟙]
-    -- So they agree.
-    simp only [Category.assoc]
-    congr 1
-    rw [← Category.assoc (pointsPresheafGrpMap R f), Iso.inv_hom_id_assoc,
-        Category.assoc]
+    rw [pointsPresheafGrpMap_comp]
+    exact iso_conjugate_comp
+      (representedGroupIso R A) (representedGroupIso R A') (representedGroupIso R A'')
+      (pointsPresheafGrpMap R f) (pointsPresheafGrpMap R g)
 
 end Langlands.AlgebraicGeometry.HopfSpecFunctor

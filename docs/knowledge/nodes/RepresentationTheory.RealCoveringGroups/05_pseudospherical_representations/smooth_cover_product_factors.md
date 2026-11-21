@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.central_double_cover_definition
 - unitary_shimura.simply_connected_subgroup_lift
 - unitary_shimura.cartan_fixed_differential
 lean:
@@ -21,7 +22,12 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedSubgroupDifferential
   declarations:
+  - Langlands.RealCoveringGroups.contMDiff_of_comp_localDiffeomorph
+  - Langlands.RealCoveringGroups.exists_smooth_coverLift_of_doubleCoverPullback_section
+  - Langlands.RealCoveringGroups.exists_smooth_coverLift_of_doubleCoverPullback_equiv
+  - Langlands.RealCoveringGroups.exists_smooth_product_factors_of_lift
   - Langlands.RealCoveringGroups.exists_smooth_cover_product_factors
+  - Langlands.RealCoveringGroups.exists_smooth_product_factors_of_simplyConnected_positive
   - Langlands.RealCoveringGroups.exists_continuous_cover_lift_of_simplyConnected_factors
   - Langlands.RealCoveringGroups.preconnectedSpace_preimage_of_simplyConnected_factors
   - Langlands.RealCoveringGroups.bijective_subgroup_mul_of_mem_nhds_one_of_meets_components
@@ -61,6 +67,15 @@ smooth factor maps into \(p^{-1}(B)\) and \(p^{-1}(K)\).
 compositions with the restricted projections are smooth. Local
 inverses to those projections give smoothness of the factors.
 \(\square\)
+
+The same proof holds for any smooth homomorphism with the two
+specified local diffeomorphisms on subgroup inverse images. If the
+homomorphism is a covering and the map $b$ takes its values in a
+simply connected, locally path-connected subgroup $U$, restriction
+of the covering to $U$ has a continuous section preserving the
+identity. Composing it with $b$ and the projection gives the
+required lift. This applies to the restricted projection on the
+identity component of a pullback, including the split case.
 
 **Lemma.** Suppose \(p\) is a covering map and \(b(g)=a(g)n(g)\), where
 \(a:G\to A\) and \(n:G\to N\) are continuous maps into simply connected,

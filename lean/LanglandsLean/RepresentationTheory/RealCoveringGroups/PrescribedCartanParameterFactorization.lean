@@ -51,4 +51,37 @@ theorem prescribed_cartan_parameter_preimage_eq_of_target_invariance
   rw [hfactor, ← LinearMap.comp_assoc]
   exact (hinvariant (ν.comp F₀.toLinearMap)).symm
 
+/-- Equality under the prescribed complementary-series parameter map
+is determined by values on the target basis and its matched source
+vectors. The matching is expressed in the Cartan tangent spaces.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem prescribed_cartan_parameter_eq_iff_of_tangent_basis
+    {ι V₁ V₂ A₁ A₂ : Type*}
+    [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
+    [AddCommGroup A₁] [Module ℝ A₁] [AddCommGroup A₂] [Module ℝ A₂]
+    (c₁ : V₁ ≃ₗ[ℝ] A₁) (c₂ : V₂ ≃ₗ[ℝ] A₂) (f₀ : V₁ ≃ₗ[ℝ] V₂)
+    (b : Module.Basis ι ℝ A₂) (v : ι → A₁)
+    (h : ∀ i, f₀ (c₁.symm (v i)) = c₂.symm (b i))
+    (ν₁ : A₁ →ₗ[ℝ] ℂ) (ν₂ : A₂ →ₗ[ℝ] ℂ) :
+    ν₁.comp (c₂.symm.trans (f₀.symm.trans c₁)).toLinearMap = ν₂ ↔
+      ∀ i, ν₁ (v i) = ν₂ (b i) := by
+  let F := c₂.symm.trans (f₀.symm.trans c₁)
+  have hF (i : ι) : F (b i) = v i := by
+    change c₁ (f₀.symm (c₂.symm (b i))) = v i
+    rw [← h i, f₀.symm_apply_apply, c₁.apply_symm_apply]
+  change ν₁.comp F.toLinearMap = ν₂ ↔ _
+  constructor
+  · intro he i
+    have hv := DFunLike.congr_fun he (b i)
+    change ν₁ (F (b i)) = ν₂ (b i) at hv
+    simpa only [hF] using hv
+  · intro he
+    apply b.ext
+    intro i
+    change ν₁ (F (b i)) = ν₂ (b i)
+    rw [hF]
+    exact he i
+
 end Langlands.RealCoveringGroups

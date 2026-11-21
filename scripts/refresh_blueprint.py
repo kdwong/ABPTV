@@ -17,6 +17,8 @@ import sys
 import tempfile
 from typing import Iterator
 
+import yaml
+
 if __package__:
     from .blueprint_validation import verify_artifacts
 else:
@@ -94,11 +96,36 @@ def source_files(paths: RefreshPaths) -> dict[str, Path]:
     result = {}
     for prefix, root, suffixes in selections:
         for directory, folders, names in os.walk(root):
-            folders[:] = [name for name in folders if name not in {".lake", ".git", "__pycache__"}]
+            excluded = {".lake", ".git", "__pycache__"}
+            if prefix == "repository/lean" and Path(directory) == root:
+                excluded.add("tmp")
+            folders[:] = [name for name in folders if name not in excluded]
             for name in names:
                 if Path(name).suffix in suffixes:
                     path = Path(directory) / name
                     result[prefix + "/" + path.relative_to(root).as_posix()] = path
+    # Explicitly configured dependency sources are mathematical inputs too.
+    # The ordinary project walk omits .lake, which also contains these sources.
+    config = yaml.safe_load((paths.knowledge / "mdblueprint.yml").read_text(encoding="utf-8-sig")) or {}
+    for repository in (config.get("lean") or {}).get("repositories", []):
+        declared = repository.get("local_path")
+        if not declared:
+            continue
+        source = Path(os.path.abspath(paths.knowledge / declared))
+        project = Path(os.path.abspath(paths.repository))
+        if not source.is_relative_to(project):
+            raise ValueError("Snapshot publication requires project-relative Lean paths: " + str(source))
+        relative = source.relative_to(project)
+        if ".lake" not in relative.parts:
+            continue
+        if not source.is_dir():
+            raise ValueError("Configured Lean dependency is missing: " + str(source))
+        for directory, folders, names in os.walk(source):
+            folders[:] = [name for name in folders if name not in {".lake", ".git", "__pycache__"}]
+            for name in names:
+                if Path(name).suffix == ".lean":
+                    path = Path(directory) / name
+                    result["repository/" + relative.as_posix() + "/" + path.relative_to(source).as_posix()] = path
     return dict(sorted(result.items()))
 
 
@@ -121,15 +148,32 @@ def manifest_digest(manifest: dict[str, str]) -> str:
     return sha256(json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def filesystem_path(path: Path) -> Path:
+    """Keep nested Windows file operations independent of the MAX_PATH limit."""
+    path = path.resolve()
+    if os.name == "nt":
+        spelling = str(path)
+        if not spelling.startswith("\\\\?\\"):
+            path = Path("\\\\?\\UNC\\" + spelling[2:] if spelling.startswith("\\\\")
+                        else "\\\\?\\" + spelling)
+    return path
+
+
 def capture_sources(paths: RefreshPaths, destination: Path) -> tuple[RefreshPaths, dict[str, str]]:
     """Require stable sources only while making a private, complete copy."""
+    compiler_destination = destination.resolve() / "m"
+    # Preserve this spelling in every subsequent reader, not only copy2.
+    destination = filesystem_path(destination)
     before = source_manifest(paths)
     for name, source in source_files(paths).items():
         area, relative = name.split("/", 1)
         target = destination / ("r" if area == "repository" else "m") / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
-    copied = RefreshPaths(destination / "r", destination / "m", paths.python, paths.site)
+    # Jinja joins template names with POSIX separators, which Windows rejects
+    # after an extended-length prefix. Keep the compiler's short path ordinary;
+    # the deeply nested mathematical sources retain their extended-length path.
+    copied = RefreshPaths(destination / "r", compiler_destination, paths.python, paths.site)
     (copied.repository / "lean").mkdir(parents=True, exist_ok=True)
     if source_manifest(paths) != before or source_manifest(copied) != before:
         raise RuntimeError("Sources changed while being copied; the existing preview was preserved. Retry after the current save finishes.")
@@ -267,10 +311,12 @@ def refresh(paths: RefreshPaths) -> None:
         finally:
             # A failed rollback leaves the old site here for manual recovery.
             if installed or not previous.exists():
-                if work.parent != site.parent or not work.name.startswith(f".{site.name}.refresh-"):
+                cleanup = work.resolve()
+                if (cleanup != work or cleanup.parent != site.parent
+                        or not cleanup.name.startswith(f".{site.name}.refresh-")):
                     raise RuntimeError(f"Refusing cleanup outside the refresh directory: {work}")
                 try:
-                    shutil.rmtree(work)
+                    shutil.rmtree(filesystem_path(cleanup))
                 except OSError as error:
                     print(f"Temporary publication retained at {work}: {error}", file=sys.stderr)
 

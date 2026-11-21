@@ -69,6 +69,13 @@ tags:
 
 # F-Tori Are Classified by Galois Modules
 
+**Scope of the Lean theorem.** For every fixed finite Galois extension
+\(E/F\), `Langlands.Tori.toriClassification` gives the anti-equivalence
+between tori split by \(E\), in their coordinate Hopf algebra presentation,
+and finite free integral lattices with a \(\operatorname{Gal}(E/F)\)-action.
+The passage from these finite-level equivalences to the formulation over
+\(F_s\) below remains outside that Lean theorem.
+
 Let \(F_s/F\) be a separable closure with Galois group
 \(\Gamma=\operatorname{Gal}(F_s/F)\). The functor
 \[

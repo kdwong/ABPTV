@@ -5,65 +5,72 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
-  - RepresentationTheory.RealCoveringGroups
+- RepresentationTheory.RealCoveringGroups
 uses:
-  - root_data.root_data
-  - unitary_shimura.lattice_radical
+- root_data.root_data
+- unitary_shimura.lattice_radical
+- unitary_shimura.normalized_coroot_form
+- unitary_shimura.original_cartan_rank_one_calculations
 lean:
   repository: langlands
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedRootDatum
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanImage
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedRootDatum
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairingMetaplecticParity
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanImage
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanImage
   declarations:
-    - Langlands.RealCoveringGroups.integralCoweightLattice
-    - Langlands.RealCoveringGroups.associatedCocharacterLattice
-    - Langlands.RealCoveringGroups.associatedLatticeMap
-    - Langlands.RealCoveringGroups.rootOnCoweightLattice
-    - Langlands.RealCoveringGroups.rootDatumOnCoweightLattice
-    - Langlands.RealCoveringGroups.relativeRootLength
-    - Langlands.RealCoveringGroups.normalizedWeightToCoweight
-    - Langlands.RealCoveringGroups.associatedScaling
-    - Langlands.RealCoveringGroups.associatedDualScaling
-    - Langlands.RealCoveringGroups.associatedDualScaling_root
-    - Langlands.RealCoveringGroups.associatedDualScaling_reflection
-    - Langlands.RealCoveringGroups.relativeRootLength_eq_one_or_half
-    - Langlands.RealCoveringGroups.exists_relativeRootLength_eq_one_or_third
-    - Langlands.RealCoveringGroups.integralCoweightLattice_eq_corootSpan_of_isG2
-    - Langlands.RealCoveringGroups.associatedRootDatum
-    - Langlands.RealCoveringGroups.associatedDualRootDatum
-    - Langlands.RealCoveringGroups.associatedParameterMap_apply_coroot
-    - Langlands.RealCoveringGroups.associatedCompactCartanMap
-    - Langlands.RealCoveringGroups.associatedRealCartanMap
-    - Langlands.RealCoveringGroups.range_associatedCompactCartanMap_eq_map_center
-    - Langlands.RealCoveringGroups.range_prod_associatedCompactCartanMap_eq_map_center
-    - Langlands.RealCoveringGroups.normalizedCorootForm
-    - Langlands.RealCoveringGroups.integralNormalizedCorootForm
-    - Langlands.RealCoveringGroups.mem_range_associatedDualLatticeMap_iff
-    - Langlands.RealCoveringGroups.mem_range_associatedLatticeMap_iff
-    - Langlands.RealCoveringGroups.associatedCompactCartanMap_eq_zero_of_isG2
+  - Langlands.RealCoveringGroups.integralCoweightLattice
+  - Langlands.RealCoveringGroups.associatedCocharacterLattice
+  - Langlands.RealCoveringGroups.associatedLatticeMap
+  - Langlands.RealCoveringGroups.rootOnCoweightLattice
+  - Langlands.RealCoveringGroups.rootDatumOnCoweightLattice
+  - Langlands.RealCoveringGroups.associatedScaling
+  - Langlands.RealCoveringGroups.associatedDualScaling
+  - Langlands.RealCoveringGroups.associatedDualScaling_root
+  - Langlands.RealCoveringGroups.associatedDualScaling_reflection
+  - Langlands.RealCoveringGroups.relativeRootLength_eq_one_or_half
+  - Langlands.RealCoveringGroups.exists_relativeRootLength_eq_one_or_third
+  - Langlands.RealCoveringGroups.integralCoweightLattice_eq_corootSpan_of_isG2
+  - Langlands.RealCoveringGroups.associatedRootDatum
+  - Langlands.RealCoveringGroups.associatedDualRootDatum
+  - Langlands.RealCoveringGroups.associatedRootDatum_pairing_scale
+  - Langlands.RealCoveringGroups.associatedDualRootDatum_pairing_scale
+  - Langlands.RealCoveringGroups.associatedRootDatum_pairing_scale_of_real
+  - Langlands.RealCoveringGroups.associatedDualRootDatum_pairing_scale_of_real
+  - Langlands.RealCoveringGroups.associated_pairing_scale_of_real
+  - Langlands.RealCoveringGroups.associatedDualScaling_multiplier_of_maximal
+  - Langlands.RealCoveringGroups.associatedParameterMap_apply_coroot
+  - Langlands.RealCoveringGroups.associatedCompactCartanMap
+  - Langlands.RealCoveringGroups.associatedRealCartanMap
+  - Langlands.RealCoveringGroups.range_associatedCompactCartanMap_eq_map_center
+  - Langlands.RealCoveringGroups.range_prod_associatedCompactCartanMap_eq_map_center
+  - Langlands.RealCoveringGroups.mem_range_associatedLatticeMap_iff
+  - Langlands.RealCoveringGroups.associatedCompactCartanMap_eq_zero_of_isG2
+  - Langlands.RealCoveringGroups.exists_original_associated_cartan_images
 verification:
   statement: accepted
   proof: accepted
   alignment: pending
 source:
   spans:
-    - artifact: abptv-unitary-shimura-2007
-      locator: Definition 6.1, equation (6.2), and Lemma 6.3, pp. 719–720; equation (3.3), p. 707
+  - artifact: abptv-unitary-shimura-2007
+    locator: Definition 6.1, equation (6.2), and Lemma 6.3, pp. 719–720; equation (3.3), p. 707
 generality:
   reviewed: true
-  prompt: "Which hypotheses enter the Cartan image comparison?"
-  verdict: "The two lattice computations are separate from the double cover comparison. The commutator formula and the identification with the split Cartan factors remain explicit."
+  prompt: Which hypotheses enter the Cartan image comparison?
+  verdict: The comparison in split Cartan coordinates assumes the commutator formula. For the original connected
+    double cover the geometric theorem derives the formula and proves the two images on the embedded Cartans.
 tags:
-  - unitary-shimura
-  - abptv
+- unitary-shimura
+- abptv
 ---
 
 # The Associated Root Datum and Cartan Image
 
 **Source in ABPTV.** The root datum and lattice map are those of
-Definition 6.1 and equation (6.2), pp. 719–720. The center comparison
-gives Lemma 6.3 in split Cartan coordinates, under the commutator
-formula (3.3), p. 707.
+Definition 6.1 and equation (6.2), pp. 719–720. The two Cartan image
+equalities are Lemma 6.3, pp. 719–720. The comparison in split Cartan
+coordinates uses the commutator formula (3.3), p. 707.
 [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3)
 
 ## Definitions
@@ -113,6 +120,19 @@ root reflections. For every \(\alpha\in\Delta\),
 The transpose of the complex scalar extension evaluates on each
 associated coroot by the same factor.
 
+Write $d_i$ for this factor at a simple root $\alpha_i$. The Cartan
+entries of the original and associated systems satisfy
+$d_i c^\sharp_{ij}=d_j c_{ij}$. In the retained case $d_i=2$ for every
+$i$ and the pairings agree. In the dual case the Cartan entries are
+transposed. The identity then follows from the invariance of the
+root form, since $d_i$ is proportional to the squared length of
+$\alpha_i$.
+
+Under a bijection of the rational root indices with the real root
+indices that preserves all integral Cartan entries, the same identity
+holds with the Cartan entries of the real root system. The multiplier
+is two for a long root or for any root in type $G_2$, and one otherwise.
+
 **Proof.** The invariant form gives
 \(\Gamma(\alpha)=t(\alpha)^{-1}\alpha^\vee\). Since the form is
 reflection invariant, \(\Gamma\) intertwines the action on the root
@@ -128,7 +148,12 @@ evaluation pairing with its integral dual is perfect. Restricting
 each root functional to \(L\) preserves the root-coroot pairings and
 the reflection identities. These restricted functionals remain
 distinct because the associated coroots span the rational coroot
-space. The scalar extension is invertible because
+space. The integral Cartan entries determine the comparison of root
+lengths and the occurrence of type $G_2$. In the retained system all
+roots satisfy the real criterion for multiplier two. In the dual system
+twice the relative squared length is two at long roots and one at short
+roots. Transporting the Cartan entries along the bijection gives the
+asserted real comparison. The scalar extension is invertible because
 \(\psi_{\mathbb Q}\) is a linear isomorphism. The transpose formula
 follows by evaluation. \(\square\)
 
@@ -153,15 +178,8 @@ Then the image of \(f\times\overline\Psi\) is the projection of
 the center. In split Cartan coordinates \(U^\sharp\) and \(U\)
 are the positive factors.
 
-**Proof.** For every root \(\alpha\) and \(y\in R^\vee\),
-\[
-B(\alpha^\vee,y)=t(\alpha)\langle\alpha,y\rangle\in\mathbb Z.
-\]
-The coroots generate \(R^\vee\), which proves integrality. In the
-dual case, for \(x\in R^\vee\), the unique inverse image under
-\(\psi_{\mathbb Q}\) is \(\Gamma^{-1}(x/2)\). Its pairing with
-\(y\in R^\vee\) is \(B(x,y)/2\). It therefore belongs to \(P\)
-exactly when \(B(x,R^\vee)\subseteq 2\mathbb Z\).
+**Proof.** Integrality of $B$ and the asserted image in the dual case follow from
+[[node:unitary_shimura.normalized_coroot_form|the normalized coroot form and its even lattice]].
 
 In the unchanged cases the inverse image is \(x/2\). Since \(B\)
 is symmetric and \(t(\alpha)\) is odd, \(B(x,\alpha^\vee)\) is
@@ -182,12 +200,9 @@ precisely the allowed second coordinates. \(\square\)
 
 ## Scope
 
-The construction and comparisons concern a specified rational root
-system and its lattices. Realizing the root datum by a split group
-requires the existence theorem for split reductive groups. Applying
-the Cartan comparison to the original groups requires the
-identification of the prescribed rational map with the differential
-on the original split tori, and the covering commutator formula.
-The replacement of the factors in the coroot formula by the
-metaplectic-root criterion uses the identification of metaplectic
-roots in the original cover.
+Given a split realization of the associated root datum,
+`exists_original_associated_cartan_images` proves both Cartan image
+equalities for the original connected double cover. The proof identifies
+the prescribed cocharacter homomorphism using the differential of the
+original Cartan inclusion. It derives the covering commutator formula
+from the metaplectic-root criterion for the original cover.

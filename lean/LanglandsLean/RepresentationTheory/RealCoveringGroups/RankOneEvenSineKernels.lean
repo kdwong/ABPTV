@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic
@@ -185,5 +187,118 @@ theorem evenSineKernel_mass_pos (n : ℕ) :
   · refine ⟨Real.pi / 2, ⟨by positivity, by linarith [Real.pi_pos]⟩, ?_⟩
     rw [Real.sin_pi_div_two, one_pow]
     exact zero_lt_one
+
+/-- The centered positive-odd-parameter rank-one integral has a strictly
+positive real value on every compact weight of absolute value less than one.
+
+Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
+-/
+theorem evenSineKernel_centeredWeight_integral
+    (n : ℕ) (κ : ℝ) (hκ : |κ| < 1) :
+    let z := ∫ t in (0 : ℝ)..Real.pi,
+      ((Real.sin t ^ (2 * n) : ℝ) : ℂ) *
+        Complex.exp (((κ * (t - Real.pi / 2) : ℝ) : ℂ) * Complex.I)
+    0 < z.re ∧ z.im = 0 := by
+  let F (t : ℝ) : ℂ :=
+    ((Real.sin t ^ (2 * n) : ℝ) : ℂ) *
+      Complex.exp (((κ * (t - Real.pi / 2) : ℝ) : ℂ) * Complex.I)
+  change 0 < (∫ t in (0 : ℝ)..Real.pi, F t).re ∧
+    (∫ t in (0 : ℝ)..Real.pi, F t).im = 0
+  have hF : Continuous F := by dsimp [F]; fun_prop
+  have hi := hF.intervalIntegrable (μ := volume) 0 Real.pi
+  have hre (t : ℝ) : RCLike.re (F t) =
+      Real.sin t ^ (2 * n) * Real.cos (κ * (t - Real.pi / 2)) := by
+    change (F t).re = _
+    simp only [F, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+      Complex.exp_ofReal_mul_I_re]
+  have him (t : ℝ) : RCLike.im (F t) =
+      Real.sin t ^ (2 * n) * Real.sin (κ * (t - Real.pi / 2)) := by
+    change (F t).im = _
+    simp only [F, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
+      Complex.exp_ofReal_mul_I_im]
+  constructor
+  · change 0 < RCLike.re (∫ t in (0 : ℝ)..Real.pi, F t)
+    rw [← intervalIntegral.intervalIntegral_re hi]
+    simp only [hre]
+    apply intervalIntegral.integral_pos Real.pi_pos (by fun_prop)
+    · intro t ht
+      have ht' : |t - Real.pi / 2| ≤ Real.pi / 2 := abs_le.mpr
+        ⟨by linarith [ht.1], by linarith [ht.2]⟩
+      have hc : |κ * (t - Real.pi / 2)| < Real.pi / 2 := by
+        rw [abs_mul]
+        calc
+          _ ≤ |κ| * (Real.pi / 2) := mul_le_mul_of_nonneg_left ht' (abs_nonneg κ)
+          _ < 1 * (Real.pi / 2) := mul_lt_mul_of_pos_right hκ (half_pos Real.pi_pos)
+          _ = _ := one_mul _
+      rw [pow_mul]
+      exact mul_nonneg (pow_nonneg (sq_nonneg _) n) (Real.cos_pos_of_mem_Ioo (abs_lt.mp hc)).le
+    · refine ⟨Real.pi / 2, ⟨(half_pos Real.pi_pos).le, by linarith [Real.pi_pos]⟩, ?_⟩
+      simp
+  · change RCLike.im (∫ t in (0 : ℝ)..Real.pi, F t) = 0
+    rw [← intervalIntegral.intervalIntegral_im hi]
+    simp only [him]
+    let g (t : ℝ) := Real.sin t ^ (2 * n) * Real.sin (κ * (t - Real.pi / 2))
+    have hg (t : ℝ) : g (Real.pi - t) = -g t := by
+      dsimp only [g]
+      rw [Real.sin_pi_sub,
+        show κ * (Real.pi - t - Real.pi / 2) = -(κ * (t - Real.pi / 2)) by ring,
+        Real.sin_neg, mul_neg]
+    have he := intervalIntegral.integral_comp_sub_left (a := (0 : ℝ)) (b := Real.pi) g Real.pi
+    simp only [sub_self, sub_zero, hg, intervalIntegral.integral_neg] at he
+    change (∫ t in (0 : ℝ)..Real.pi, g t) = 0
+    linarith
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2300000 in
+/-- The original sine-kernel differential identities hold with values in
+the finite-dimensional inducing representation space.
+
+Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
+-/
+theorem evenSineKernel_cartan_and_root_integrals_vector
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V]
+    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V] [CompleteSpace V]
+    (n : ℕ) (F F' : ℝ → V) (hF : ∀ t, HasDerivAt F (F' t) t) (hF' : Continuous F') :
+    ((∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) •
+      ((((2 * n + 2 : ℕ) : ℂ) * (Real.cos (2 * t) : ℂ)) • F t +
+        (Real.sin (2 * t) : ℂ) • F' t)) =
+      -((2 * n : ℕ) : ℂ) • ∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) • F t) ∧
+    ((∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) •
+      ((((n + 1 : ℕ) : ℂ) * (Real.sin (2 * t) : ℂ)) • F t +
+        (Real.sin t : ℂ) ^ 2 • F' t)) = 0) := by
+  have hFc : Continuous F := continuous_iff_continuousAt.mpr fun t ↦ (hF t).continuousAt
+  let A (t : ℝ) := (Real.sin t : ℂ) ^ (2 * n) •
+    ((((2 * n + 2 : ℕ) : ℂ) * (Real.cos (2 * t) : ℂ)) • F t +
+      (Real.sin (2 * t) : ℂ) • F' t)
+  let B (t : ℝ) := (Real.sin t : ℂ) ^ (2 * n) • F t
+  let E (t : ℝ) := (Real.sin t : ℂ) ^ (2 * n) •
+    ((((n + 1 : ℕ) : ℂ) * (Real.sin (2 * t) : ℂ)) • F t +
+      (Real.sin t : ℂ) ^ 2 • F' t)
+  have hA : Continuous A := by dsimp only [A]; fun_prop
+  have hB : Continuous B := by dsimp only [B]; fun_prop
+  have hE : Continuous E := by dsimp only [E]; fun_prop
+  let b := Module.finBasis ℂ V
+  have hL (l : V →L[ℂ] ℂ) (t : ℝ) :
+      HasDerivAt (fun s : ℝ ↦ l (F s)) (l (F' t)) t :=
+    (l.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (hF t)
+  have hℓ (l : V →L[ℂ] ℂ) : Continuous (fun t : ℝ ↦ l (F' t)) :=
+    l.continuous.comp hF'
+  constructor
+  · apply b.repr.injective
+    ext j
+    let l : V →L[ℂ] ℂ := (b.coord j).toContinuousLinearMap
+    change l (∫ t in (0 : ℝ)..Real.pi, A t) =
+      l (-((2 * n : ℕ) : ℂ) • ∫ t in (0 : ℝ)..Real.pi, B t)
+    rw [map_smul, ← l.intervalIntegral_comp_comm (hA.intervalIntegrable 0 Real.pi),
+      ← l.intervalIntegral_comp_comm (hB.intervalIntegrable 0 Real.pi)]
+    simp only [A, B, map_smul, map_add, smul_eq_mul]
+    exact evenSineKernel_cartan_integral n _ _ (hL l) (hℓ l)
+  · apply b.repr.injective
+    ext j
+    let l : V →L[ℂ] ℂ := (b.coord j).toContinuousLinearMap
+    change l (∫ t in (0 : ℝ)..Real.pi, E t) = l 0
+    rw [map_zero, ← l.intervalIntegral_comp_comm (hE.intervalIntegrable 0 Real.pi)]
+    simp only [E, map_smul, map_add, smul_eq_mul]
+    exact evenSineKernel_root_integral n _ _ (hL l) (hℓ l)
 
 end Langlands.RealCoveringGroups

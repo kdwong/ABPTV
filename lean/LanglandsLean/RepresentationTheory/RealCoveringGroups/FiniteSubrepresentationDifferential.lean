@@ -12,7 +12,7 @@ Home node: `unitary_shimura.linear_pseudospherical_criteria`.
 
 noncomputable section
 
-open scoped ContDiff Manifold
+open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
@@ -103,5 +103,27 @@ theorem finiteRepresentationDifferential_natural_of_intertwining
     J.hasFDerivAt.hasMFDerivAt.mfderiv
   rw [heq, hJ] at hchain
   exact (congrArg (fun L : GroupLieAlgebra I G →L[ℝ] FV ↦ L X) hchain).symm
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Complexifying the actual differentials preserves the intertwining
+identity for a finite-dimensional group intertwiner.
+
+Blueprint: unitary_shimura.complexified_finite_intertwiner_naturality
+-/
+theorem complexifiedFiniteRepresentationDifferential_natural_of_intertwining
+    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (ρ : Representation ℂ G V) (τ : Representation ℂ G W)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hτ : IsSmoothFiniteRepresentation (I := I) hW τ)
+    (j : W →ₗ[ℂ] V) (hinter : ∀ g w, j (τ g w) = ρ g (j w))
+    (X : ℂ ⊗[ℝ] GroupLieAlgebra I G) (w : W) :
+    j (complexifiedFiniteRepresentationDifferential hW τ hτ X w) =
+      complexifiedFiniteRepresentationDifferential hV ρ hρ X (j w) := by
+  induction X using TensorProduct.induction_on with
+  | zero => simp
+  | tmul c Y =>
+      simp only [complexifiedFiniteRepresentationDifferential_tmul, LinearMap.smul_apply, map_smul,
+        finiteRepresentationDifferential_natural_of_intertwining hV hW ρ τ hρ hτ j hinter]
+  | add X Y hX hY => simp only [map_add, LinearMap.add_apply, hX, hY]
 
 end Langlands.RealCoveringGroups

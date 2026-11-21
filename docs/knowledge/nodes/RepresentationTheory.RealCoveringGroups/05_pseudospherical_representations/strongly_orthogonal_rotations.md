@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- root_data.strong_orthogonality
 - unitary_shimura.semisimple_root_normalization
 - unitary_shimura.pseudospherical_quarter_transport
 - unitary_shimura.compact_rotation_product_periods
@@ -19,7 +20,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.StronglyOrthogonalRotations
   declarations:
-  - RootPairing.IsStronglyOrthogonal
   - Langlands.RealCoveringGroups.sl2Hom_injective_of_ne_zero
   - Langlands.RealCoveringGroups.lie_eq_zero_of_stronglyOrthogonal_rootSpaces
   - Langlands.RealCoveringGroups.normalizedRootGenerator_lie_eq_zero_of_stronglyOrthogonal
@@ -31,9 +31,8 @@ verification:
 
 # Commutation of rotations for strongly orthogonal roots
 
-**Definition.** Two roots $\alpha$ and $\beta$ are *strongly orthogonal*
-if $\alpha\ne\beta$, $\alpha\ne-\beta$, and neither $\alpha+\beta$ nor
-$\alpha-\beta$ is a root.
+Use [[node:root_data.strong_orthogonality|strong orthogonality of roots]]
+in the sense of the root-data definition.
 
 **Lemma.** Every nonzero real Lie homomorphism from
 $\mathfrak{sl}_2(\mathbb R)$ is injective.

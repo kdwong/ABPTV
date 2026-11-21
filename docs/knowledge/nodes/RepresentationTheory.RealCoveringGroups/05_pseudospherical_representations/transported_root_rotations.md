@@ -17,12 +17,15 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalClassAction
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
   declarations:
   - Langlands.RealCoveringGroups.normalizedRootRotation_conj_eq_or_reverse_of_root_transport
+  - Langlands.RealCoveringGroups.normalizedRootRotation_conj_eq_or_reverse_of_torus_image
   - Langlands.RealCoveringGroups.root_apply_normalized_diagonal
   - Langlands.RealCoveringGroups.normalizedQuarterRotation_lieAdjoint_cartan_of_faithful
   - Langlands.RealCoveringGroups.normalizedQuarterRotation_lieAdjoint_cartan_derived_of_faithful
   - Langlands.RealCoveringGroups.kernel_not_mem_of_central_transported_endpoints
+  - Langlands.RealCoveringGroups.prescribedRootElements_reflectionPerm_of_involutive
 verification:
   alignment: pending
 ---
@@ -50,6 +53,21 @@ one-parameter subgroups after the corresponding choice of sign.
 Uniqueness of lifts from \(\mathbb R\) gives the stated equality
 in \(\widetilde G\). \(\square\)
 
+**Corollary.** In the linear group, let $A$ be the image of an
+abelian Lie group under a smooth homomorphism whose differential
+has image the split Cartan subalgebra. For each $m\in A\cap K$ and
+root $\alpha$, either $m\gamma_\alpha(t)m^{-1}=\gamma_\alpha(t)$
+for all $t\in\mathbb R$ or
+$m\gamma_\alpha(t)m^{-1}=\gamma_\alpha(-t)$ for all $t\in\mathbb R$.
+
+**Proof.** The adjoint action of $m$ fixes the split Cartan
+subalgebra pointwise by naturality of the differential and
+commutativity in the domain. As $m$ is fixed by the Cartan
+involution, conjugation by $m$ preserves the relations defining
+the normalized compact generator for $\alpha$. Uniqueness up
+to sign and the exponential formula for the normalized root
+curve give the two alternatives. $\square$
+
 **Proposition.** Assume that \(G\) has a faithful smooth representation
 in the units of a real Banach algebra and that \(\phi_\alpha\) is the
 differential of the given rank-one homomorphism. Put
@@ -71,6 +89,15 @@ with the infinitesimal generator of the rotation. This last
 assertion follows by exponentiating in the faithful realization.
 Decompose \(H\) as an element of \(\ker(\alpha)\) plus
 \(\alpha(H)H_\alpha/2\). \(\square\)
+
+**Corollary.** If the prescribed endpoint of a root $\beta$ is
+involutive, conjugation by the quarter rotation for $\alpha$ carries
+it to the prescribed endpoint of $s_\alpha\beta$.
+
+**Proof.** The preceding propositions identify conjugation of the
+rotations up to parameter reversal. Thus the conjugated endpoint is
+the endpoint of the reflected root or its inverse. It is involutive,
+so these two values agree. $\square$
 
 **Corollary.** In the setting of the
 [[node:unitary_shimura.pseudospherical_class_count|pseudospherical class count]],

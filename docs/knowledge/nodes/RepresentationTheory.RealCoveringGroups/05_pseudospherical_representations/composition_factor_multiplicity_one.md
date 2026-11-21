@@ -6,7 +6,8 @@ status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
-uses: []
+uses:
+- unitary_shimura.smooth_locally_finite_intertwiner_lifting
 lean:
   repository: langlands
   modules:
@@ -14,6 +15,7 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.existsUnique_compositionSeries_step
   - Langlands.RealCoveringGroups.exists_factor_of_multiplicity_one
+  - Langlands.RealCoveringGroups.existsUnique_compositionSeries_factor_of_compact_multiplicity_one
 verification:
   alignment: pending
 ---
@@ -43,3 +45,28 @@ one \(q_i\) is one and all the other \(q_i\) are zero.
 **Proof.** Apply the lemma to \(P(X)\) defined by \(m(X)>0\). All the
 values \(m(X_i)\) are either zero or one. The additive identity gives one
 at the unique transition and zero at every other step. \(\square\)
+
+**Corollary.** Let \(A\) be a unital complex algebra, let \(K\) be a
+compact Lie group, and let \(\kappa:K\to A^\times\) be a group
+homomorphism. Let \(V\) be an \(A\)-module whose restriction along
+\(\kappa\) is smooth and locally finite. This means that every vector
+lies in a finite-dimensional smooth \(K\)-subrepresentation. Suppose
+that \(\tau\) is a finite-dimensional smooth representation of \(K\)
+and that \(\dim_{\mathbb C}\operatorname{Hom}_K(\tau,V)=1\).
+For every composition series \(0=V_0\subsetneq\cdots\subsetneq V_r=V\)
+of \(A\)-submodules, there is exactly one index \(i\) for which
+\(\dim_{\mathbb C}\operatorname{Hom}_K(\tau,V_i/V_{i-1})=1\).
+All other factors have multiplicity zero.
+
+**Proof.** Set \(m(S)=\dim_{\mathbb C}\operatorname{Hom}_K(\tau,S)\)
+for each \(A\)-submodule \(S\subseteq V\). Inclusions of submodules
+induce injections on intertwining spaces, so \(m\) is increasing
+and finite. Its values at \(0\) and \(V\) are zero and one. Each
+\(V_i\) is smooth and locally finite under \(K\).
+By [[node:unitary_shimura.smooth_locally_finite_intertwiner_lifting|compact multiplicity exactness]],
+\[
+m(V_i)=m(V_{i-1})+
+\dim_{\mathbb C}\operatorname{Hom}_K(\tau,V_i/V_{i-1}).
+\]
+The preceding corollary applied to these identities gives the conclusion.
+\(\square\)

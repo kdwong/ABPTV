@@ -47,9 +47,9 @@ section Unitarity
 variable {L U : Type*} [LieRing L] [LieAlgebra ℝ L] [AddCommGroup U] [Module ℂ U]
   (d : (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ Module.End ℂ V) (μ : Representation ℂ K U)
 
-local instance (W : Type*) [AddCommGroup W] [Module ℂ W] : Module ℝ W :=
+local instance distinguishedConstituentRealModule (W : Type*) [AddCommGroup W] [Module ℂ W] : Module ℝ W :=
   Module.restrictScalars ℝ ℂ W
-local instance (W : Type*) [AddCommGroup W] [Module ℂ W] : IsScalarTower ℝ ℂ W :=
+local instance distinguishedConstituentScalarTower (W : Type*) [AddCommGroup W] [Module ℂ W] : IsScalarTower ℝ ℂ W :=
   IsScalarTower.restrictScalars ℝ ℂ W
 
 /-- A joint action module is unitarizable when its induced compact action

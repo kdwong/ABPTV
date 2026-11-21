@@ -16,6 +16,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRotationDifferential
   declarations:
+  - Langlands.RealCoveringGroups.maxGenEigenspace_finiteRepresentationDifferential_eq_eigenspace_of_period
   - Langlands.RealCoveringGroups.iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period
   - Langlands.RealCoveringGroups.pseudospherical_rotation_differential
   - Langlands.RealCoveringGroups.eqOn_subgroup_closure_of_pseudospherical_rotation_endpoints

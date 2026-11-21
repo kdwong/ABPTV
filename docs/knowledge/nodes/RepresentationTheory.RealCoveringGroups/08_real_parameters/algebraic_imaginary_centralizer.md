@@ -8,6 +8,7 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - affine_group_schemes.closed_normal_subgroups
+  - reductive_groups.split_maximal_torus_definition
   - unitary_shimura.imaginary_parameter_group_centralizer
   - unitary_shimura.imaginary_parameter_centralizer
   - unitary_shimura.algebraic_cartan_lie_comparison
@@ -15,6 +16,7 @@ uses:
 lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviMaximalTorus
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRealPointCentralizer
   declarations:
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer
@@ -24,6 +26,7 @@ lean:
     - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_splitTorus
     - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_iff_diagonal_blocks
     - Langlands.RealCoveringGroups.mem_algebraicCentralizer_exp_splitTorus
+    - Langlands.RealCoveringGroups.exists_original_splitMaximalTorus_exp_centralizer
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_le_of_splitTorus
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_eq_of_splitTorus
     - Langlands.RealCoveringGroups.exists_splitSubtorus_algebraicCentralizer_exp
@@ -49,6 +52,14 @@ homomorphism from a split real torus, and let \(H\) belong to the image of
 its differential. Write \(s=\exp H\in G(\mathbb R)\). The algebraic
 centralizer \(Z_G(s)\) is the equalizer of conjugation by \(s\) and the
 identity morphism of \(G\).
+
+If \(A\hookrightarrow G\) is a geometrically maximal split torus,
+its factorization through \(Z_G(s)\) exhibits a geometrically
+maximal split torus of \(Z_G(s)\). Indeed, the torus centralizes
+\(s\) after every base change. The factorization defines the same
+torus with its closed inclusion in the centralizer, and geometric
+maximality follows from
+[[node:reductive_groups.split_maximal_torus_definition|maximality in a closed intermediate subgroup]].
 
 **Lemma.** Let \(f\colon G\hookrightarrow\mathrm{GL}_{n,\mathbb R}\)
 be a closed immersion, and suppose that \(f(s)\) is diagonal with

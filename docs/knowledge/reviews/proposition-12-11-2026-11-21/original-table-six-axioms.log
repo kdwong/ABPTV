@@ -1,0 +1,7 @@
+'Langlands.RealCoveringGroups.OriginalTypeBTableSix.of_compactProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.OriginalTypeBTableSix.of_normalized_compactProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.RealCoveringGroups.exists_original_typeB_tableSix' depends on axioms: [propext, Classical.choice, Quot.sound]

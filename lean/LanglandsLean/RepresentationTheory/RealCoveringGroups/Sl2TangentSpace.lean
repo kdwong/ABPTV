@@ -215,6 +215,30 @@ theorem contMDiff_sl2Inclusion :
       (fun g : RealCoveringGroup.RealSL 2 => (g : Matrix (Fin 2) (Fin 2) ℝ)) := by
   exact contMDiff_pi_space.mpr (fun i => contMDiff_pi_space.mpr (contMDiff_sl2Entry i))
 
+/-- Differentiating a coefficient of the original matrix inclusion at the
+identity gives the corresponding coefficient of the matrix tangent.
+
+Blueprint: unitary_shimura.sl2_tangent_matrix
+-/
+theorem mfderiv_sl2Entry_one (i j : Fin 2)
+    (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)) :
+    mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ)
+      (fun g : RealCoveringGroup.RealSL 2 ↦ g.val i j) 1 X = sl2InclusionDifferential X i j := by
+  let M := Matrix (Fin 2) (Fin 2) ℝ
+  let f := fun g : RealCoveringGroup.RealSL 2 ↦ (g : M)
+  let L : M →L[ℝ] ℝ := (Matrix.entryLinearMap ℝ ℝ i j).toContinuousLinearMap
+  have hLsm : ContMDiff 𝓘(ℝ, M) 𝓘(ℝ, ℝ) ∞ L := L.contDiff.contMDiff
+  have hL : MDifferentiableAt 𝓘(ℝ, M) 𝓘(ℝ, ℝ) L (f 1) := hLsm.mdifferentiableAt (by simp)
+  have hf : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, M) f 1 :=
+    contMDiff_sl2Inclusion.mdifferentiableAt (by simp)
+  have h := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (I' := 𝓘(ℝ, M)) (I'' := 𝓘(ℝ, ℝ))
+    (1 : RealCoveringGroup.RealSL 2) hL hf X
+  change mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ)
+    (fun g : RealCoveringGroup.RealSL 2 ↦ g.val i j) 1 X =
+      mfderiv 𝓘(ℝ, M) 𝓘(ℝ, ℝ) L (f 1) (sl2InclusionDifferential X) at h
+  rw [mfderiv_eq_fderiv, ContinuousLinearMap.fderiv] at h
+  exact h
+
 /-- The actual derivative of the original matrix rotation corresponds to the existing standard compact generator.
 
 Blueprint: unitary_shimura.sl2_tangent_matrix

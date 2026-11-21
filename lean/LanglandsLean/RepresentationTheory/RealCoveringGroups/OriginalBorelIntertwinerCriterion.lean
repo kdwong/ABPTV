@@ -34,7 +34,7 @@ actual compact intertwiner, using the actual Iwasawa tangent sum.
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
 theorem differentiatedInduction_intertwining_of_borel_identity_evaluation
-    {E H EB HB EK HK G : Type*}
+    {E H EB HB EK HK G V : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H)
@@ -48,7 +48,9 @@ theorem differentiatedInduction_intertwining_of_borel_identity_evaluation
     (hBK : ∀ g : G, ∃ b : B, ∃ u : K, (b : G) * (u : G) = g)
     (hsum : Function.Surjective
       ((mfderiv IB I B.subtype 1).coprod (mfderiv IK I K.subtype 1)))
-    (σ τ : Representation ℂ B ℂ) :
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V]
+    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
+    (σ τ : Representation ℂ B V) :
     let P := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype σ
     let Q := smoothFiniteCoinducedSubrepresentation I K.subtype B.subtype τ
     let dP := differentiatedInducedAction (I := I) K.subtype B.subtype σ

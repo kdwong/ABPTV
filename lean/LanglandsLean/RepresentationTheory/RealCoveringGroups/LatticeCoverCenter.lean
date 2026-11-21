@@ -95,4 +95,63 @@ theorem map_center_eq_lattice_inter_dual
   rw [map_center_eq_modTwoBilinForm_ker B C hcomm, ← modTwoBilinForm_ker_eq]
   rfl
 
+/-- A surjective sign evaluation with kernel twice the lattice identifies the
+actual compact Cartan with the quotient of the lattice by twice the lattice.
+Under that identification the reduced radical is the image of the centre. -/
+theorem exists_sign_equiv_map_radical_eq_center {G : Type*} [CommGroup G]
+    (D : RealCoveringGroup.AlgebraicDoubleCover G E)
+    (q : Multiplicative L →* G) (hq : Function.Surjective q)
+    (hker : ∀ x : L, q (Multiplicative.ofAdd x) = 1 ↔
+      x ∈ (2 : ℤ) • (⊤ : Submodule ℤ L))
+    (hcomm : ∀ (x y : L) (a b : E),
+      D.proj a = q (Multiplicative.ofAdd x) → D.proj b = q (Multiplicative.ofAdd y) →
+      ⁅a, b⁆ = D.z ^ B x y) :
+    ∃ e : Multiplicative (L ⧸ (2 : ℤ) • (⊤ : Submodule ℤ L)) ≃* G,
+      (∀ x : L, e (Multiplicative.ofAdd (Submodule.Quotient.mk x)) =
+        q (Multiplicative.ofAdd x)) ∧
+      (modTwoBilinForm B).ker.toAddSubgroup.toSubgroup.map e.toMonoidHom =
+        (Subgroup.center E).map D.proj := by
+  let Q : Submodule ℤ L := (2 : ℤ) • (⊤ : Submodule ℤ L)
+  let qa : L →ₗ[ℤ] Additive G := q.toAdditiveRight.toIntLinearMap
+  have hqa : Q ≤ qa.ker := by
+    intro x hx
+    exact (hker x).mpr hx
+  let f : Multiplicative (L ⧸ Q) →* G :=
+    (Q.liftQ qa hqa).toAddMonoidHom.toMultiplicativeLeft
+  have hf (x : L) : f (Multiplicative.ofAdd (Submodule.Quotient.mk x)) =
+      q (Multiplicative.ofAdd x) := rfl
+  have hfi : Function.Injective f := by
+    apply (MonoidHom.ker_eq_bot_iff f).mp
+    ext p
+    obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective Q p.toAdd
+    have hp : Multiplicative.ofAdd (Submodule.Quotient.mk x) = p :=
+      congrArg Multiplicative.ofAdd hx
+    rw [← hp, MonoidHom.mem_ker, Subgroup.mem_bot, hf]
+    change q (Multiplicative.ofAdd x) = 1 ↔ (Submodule.Quotient.mk x : L ⧸ Q) = 0
+    exact (hker x).trans (Submodule.Quotient.mk_eq_zero (p := Q) (x := x)).symm
+  have hfs : Function.Surjective f := by
+    intro g
+    obtain ⟨x, rfl⟩ := hq g
+    exact ⟨Multiplicative.ofAdd (Submodule.Quotient.mk x.toAdd), hf x.toAdd⟩
+  let e := MulEquiv.ofBijective f ⟨hfi, hfs⟩
+  let Dq : RealCoveringGroup.AlgebraicDoubleCover (Multiplicative (L ⧸ Q)) E :=
+    { D with
+      proj := e.symm.toMonoidHom.comp D.proj
+      surjective := e.symm.surjective.comp D.surjective
+      kernel_iff := fun a ↦ by
+        change e.symm (D.proj a) = 1 ↔ a = 1 ∨ a = D.z
+        rw [← e.symm.map_one, e.symm.injective.eq_iff]
+        exact D.kernel_iff a }
+  have hp : e.toMonoidHom.comp Dq.proj = D.proj := by
+    ext a
+    exact e.apply_symm_apply (D.proj a)
+  have hc := map_center_eq_modTwoBilinForm_ker B Dq (fun x y a b ha hb ↦ by
+    apply hcomm x y a b
+    · exact (e.apply_symm_apply (D.proj a)).symm.trans
+        ((congrArg e ha).trans (hf x))
+    · exact (e.apply_symm_apply (D.proj b)).symm.trans
+        ((congrArg e hb).trans (hf y)))
+  refine ⟨e, hf, ?_⟩
+  rw [← hc, Subgroup.map_map, hp]
+
 end Langlands.RealCoveringGroups

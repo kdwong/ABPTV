@@ -2,7 +2,7 @@
 id: affine_group_schemes.points_functor_definition
 title: Functor of Points of a Group Scheme
 kind: definition
-status: admitted
+status: formalized
 primary_topic: AlgebraicGroups.AffineGroupSchemes
 topics:
 - AlgebraicGroups.AffineGroupSchemes

@@ -34,6 +34,16 @@ tags:
 
 # Galois Descent for Hopf Algebras
 
+In Lean, `fixedHopfAlgebra` constructs the Hopf structure on the
+fixed algebra, and `fixedHopfAlgebraBaseChange` gives the canonical
+isomorphism after extension of scalars. The isomorphism intertwines the
+coefficient action with the original semilinear action.
+`existsUnique_bialgHom_baseChange` gives descent and uniqueness of
+morphisms between scalar extensions. Conjugating by the two descent
+isomorphisms gives `existsUnique_fixedHopfAlgebraHom`, which identifies
+an equivariant morphism between arbitrary objects with its unique
+restriction to a morphism of their fixed Hopf algebras.
+
 Let \(E/k\) be a finite Galois extension with group
 \(\Gamma = \operatorname{Gal}(E/k)\). Let \(A\) be a commutative
 \(E\)-Hopf algebra equipped with a **semilinear \(\Gamma\)-action**:

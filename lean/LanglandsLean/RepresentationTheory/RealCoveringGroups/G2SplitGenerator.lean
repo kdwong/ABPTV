@@ -1,3 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionEquiv
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExceptionalIdealRootGeometry
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
+import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredRootWeylConjugacy
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 import Mathlib.LinearAlgebra.RootSystem.Finite.G2
@@ -26,162 +30,6 @@ local instance {G E : Type*} [Group G] [TopologicalSpace G]
     FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) :=
   inferInstanceAs (FiniteDimensional ℝ E)
 
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-private theorem g2_orthogonal_root_basis
-    {ι M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
-    [Fintype ι] (P : RootPairing ι ℝ M N) [P.IsRootSystem] [P.IsG2] :
-    ∃ u v : ι, P.pairing u v = 0 ∧ P.pairing v u = 0 ∧
-      Submodule.span ℝ {P.root u, P.root v} = ⊤ ∧
-      ∀ i : ι, (P.posRootForm ℤ).rootLength i = (P.posRootForm ℤ).rootLength u ∨
-        (P.posRootForm ℤ).rootLength i = (P.posRootForm ℤ).rootLength v := by
-  classical
-  let : P.EmbeddedG2 := RootPairing.IsG2.toEmbeddedG2 P
-  let u := threeShortAddTwoLong P
-  let v := short P
-  let B := P.posRootForm ℤ
-  have huv : P.pairing u v = 0 := by
-    rw [← P.algebraMap_pairingIn ℤ]
-    norm_num [u, v]
-  have hvu : P.pairing v u = 0 := by
-    rw [← P.algebraMap_pairingIn ℤ]
-    norm_num [u, v]
-  have huRoot : P.root u = (3 : ℝ) • P.root v + (2 : ℝ) • longRoot P :=
-    threeShortAddTwoLongRoot_eq P
-  have hspan : Submodule.span ℝ {P.root u, P.root v} = ⊤ := by
-    apply top_unique
-    rw [← RootPairing.EmbeddedG2.span_eq_top P]
-    apply Submodule.span_le.mpr
-    have hu : P.root u ∈ Submodule.span ℝ {P.root u, P.root v} :=
-      Submodule.subset_span (by simp)
-    have hv : P.root v ∈ Submodule.span ℝ {P.root u, P.root v} :=
-      Submodule.subset_span (by simp)
-    have hlong : longRoot P = (2⁻¹ : ℝ) • (P.root u - (3 : ℝ) • P.root v) := by
-      rw [huRoot]
-      module
-    intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-    rcases hx with rfl | rfl
-    · rw [hlong]
-      exact Submodule.smul_mem _ _ (Submodule.sub_mem _ hu (Submodule.smul_mem _ _ hv))
-    · exact hv
-  refine ⟨u, v, huv, hvu, hspan, ?_⟩
-  intro i
-  have hi := mem_allRoots P i
-  have hlen : B.toInvariantForm.form (P.root i) (P.root i) =
-        B.toInvariantForm.form (P.root u) (P.root u) ∨
-      B.toInvariantForm.form (P.root i) (P.root i) =
-        B.toInvariantForm.form (P.root v) (P.root v) := by
-    dsimp only [u, v]
-    simp only [allRoots, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi | hi | hi | hi | hi | hi | hi | hi | hi | hi | hi <;>
-      rw [hi] <;> simp only [map_neg, LinearMap.neg_apply, neg_neg,
-        shortAddLongRoot_shortRoot, twoShortAddLongRoot_shortRoot,
-        threeShortAddLongRoot_longRoot, threeShortAddTwoLongRoot_longRoot] <;> tauto
-  exact hlen.imp
-    (fun h ↦ FaithfulSMul.algebraMap_injective ℤ ℝ
-      (by rw [B.algebraMap_rootLength, B.algebraMap_rootLength]; exact h))
-    (fun h ↦ FaithfulSMul.algebraMap_injective ℤ ℝ
-      (by rw [B.algebraMap_rootLength, B.algebraMap_rootLength]; exact h))
-
-private theorem stronglyOrthogonal_symm
-    {ι M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
-    (P : RootPairing ι ℝ M N) (i j : ι) (h : P.IsStronglyOrthogonal i j) :
-    P.IsStronglyOrthogonal j i := by
-  obtain ⟨hne, hn, hadd, hsub⟩ := h
-  refine ⟨hne.symm, ?_, ?_, ?_⟩
-  · intro he
-    exact hn (by rw [he, neg_neg])
-  · simpa only [add_comm] using hadd
-  · rintro ⟨k, hk⟩
-    apply hsub
-    refine ⟨P.reflectionPerm k k, ?_⟩
-    rw [P.root_reflectionPerm, P.reflection_apply_self, hk]
-    module
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-private theorem exists_g2_spanning_stronglyOrthogonal_family
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsG2] :
-    ∃ S : Finset a.root,
-      (↑S : Set a.root).Pairwise (IsKilling.rootSystem a).IsStronglyOrthogonal ∧
-      (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)) = ⊥ ∧
-      ∀ i : a.root, ∃ j ∈ S,
-        ((IsKilling.rootSystem a).posRootForm ℤ).rootLength i =
-          ((IsKilling.rootSystem a).posRootForm ℤ).rootLength j := by
-  classical
-  let P := IsKilling.rootSystem a
-  let B := P.posRootForm ℤ
-  obtain ⟨u, v, huv0, hvu0, hspan, hlen⟩ := g2_orthogonal_root_basis P
-  let S : Finset a.root := {u, v}
-  change ∀ i, B.rootLength i = B.rootLength u ∨ B.rootLength i = B.rootLength v at hlen
-  have hmax : (∀ i, B.rootLength i ≤ B.rootLength u) ∨
-      (∀ i, B.rootLength i ≤ B.rootLength v) := by
-    by_cases hle : B.rootLength v ≤ B.rootLength u
-    · exact Or.inl (fun i ↦ by rcases hlen i with h | h <;> omega)
-    · exact Or.inr (fun i ↦ by rcases hlen i with h | h <;> omega)
-  have hso : P.IsStronglyOrthogonal u v := by
-    rcases hmax with hmax | hmax
-    · exact isStronglyOrthogonal_of_rootLength_max_in_addSubgroup a B ⊤ u v
-        (fun i _ ↦ hmax i) (by trivial) (by trivial) hvu0
-    · exact stronglyOrthogonal_symm P v u
-        (isStronglyOrthogonal_of_rootLength_max_in_addSubgroup a B ⊤ v u
-          (fun i _ ↦ hmax i) (by trivial) (by trivial) huv0)
-  have hS : (↑S : Set a.root).Pairwise P.IsStronglyOrthogonal := by
-    intro i hi j hj hij
-    simp only [S, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hi hj
-    rcases hi with hi | hi <;> rcases hj with hj | hj
-    · exact (hij (hi.trans hj.symm)).elim
-    · rw [hi, hj]; exact hso
-    · rw [hi, hj]; exact stronglyOrthogonal_symm P u v hso
-    · exact (hij (hi.trans hj.symm)).elim
-  refine ⟨S, hS, ?_, ?_⟩
-  · apply bot_unique
-    intro x hx
-    change x = 0
-    apply (Module.forall_dual_apply_eq_zero_iff ℝ x).mp
-    have hu : P.root u x = 0 := (iInf_le (fun j : S ↦ LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ))
-      ⟨u, by simp [S]⟩) hx
-    have hv : P.root v x = 0 := (iInf_le (fun j : S ↦ LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ))
-      ⟨v, by simp [S]⟩) hx
-    intro f
-    have hf : f ∈ Submodule.span ℝ {P.root u, P.root v} := hspan.symm ▸ Submodule.mem_top
-    induction hf using Submodule.span_induction with
-    | mem f hf =>
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hf
-      rcases hf with rfl | rfl
-      · exact hu
-      · exact hv
-    | zero => simp
-    | add f g hf hg ihf ihg => simpa only [LinearMap.add_apply, ihf, ihg, add_zero]
-    | smul r f hf ih => simpa only [LinearMap.smul_apply, ih, smul_zero]
-  · intro i
-    rcases hlen i with h | h
-    · exact ⟨u, by simp [S], h⟩
-    · exact ⟨v, by simp [S], h⟩
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem cartanInvolution_of_intertwining_lieEquiv
-    {L₁ L₂ : Type*} [LieRing L₁] [LieAlgebra ℝ L₁] [FiniteDimensional ℝ L₁]
-    [LieAlgebra.IsSemisimple ℝ L₁]
-    [LieRing L₂] [LieAlgebra ℝ L₂] [FiniteDimensional ℝ L₂]
-    [LieAlgebra.IsSemisimple ℝ L₂]
-    (e : L₁ ≃ₗ⁅ℝ⁆ L₂) (ϑ : L₁ ≃ₗ⁅ℝ⁆ L₁) (θ : L₂ ≃ₗ⁅ℝ⁆ L₂)
-    (hθ : IsCartanInvolution θ) (he : ∀ x, e (ϑ x) = θ (e x)) :
-    IsCartanInvolution ϑ := by
-  constructor
-  · intro x
-    exact e.injective ((he (ϑ x)).trans ((congrArg θ (he x)).trans (hθ.1 (e x))))
-  · intro x hx
-    have hxe : e x ≠ 0 := fun hz ↦ hx (e.injective (hz.trans e.map_zero.symm))
-    have h := hθ.2 (e x) hxe
-    change 0 < -killingForm ℝ L₂ (e x) (θ (e x)) at h
-    change 0 < -killingForm ℝ L₁ x (ϑ x)
-    rw [← LieAlgebra.killingForm_of_equiv_apply e x (ϑ x), he]
-    exact h
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3200000 in
@@ -252,7 +100,7 @@ theorem exists_preimageIdentity_conjugates_g2_split_generator
   have hCartan : IsCartanInvolution ϑ :=
     cartanInvolution_of_intertwining_lieEquiv e ϑ θd hθ hϑ
   let Z (j : a.root) := normalizedRootGenerator (φ j)
-  obtain ⟨S, hS, hker, hselect⟩ := exists_g2_spanning_stronglyOrthogonal_family a
+  obtain ⟨S, hS, hker, hselect⟩ := exists_g2_spanning_stronglyOrthogonal_family_intrinsic a
   obtain ⟨j, hj, hijlen⟩ := hselect i
   obtain ⟨w, hw, hW⟩ := exists_preimageIdentity_conjugates_generators_of_rootLength_eq
     C hC θ hs hi ρ hρ hρi a ϑ hϑ ha φ hφ he hτ i j hijlen
