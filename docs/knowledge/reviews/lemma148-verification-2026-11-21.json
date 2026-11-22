@@ -1,0 +1,86 @@
+{
+  "currentCertificate": false,
+  "supersededBy": "lemma148-section13-verification-2026-11-22.json",
+  "correction": "Historical conditional verification only. Extra admissions of (13.9) and the original rank-one comparison were not authorized; previous completion claims under the agreed hypotheses are withdrawn. See the current corrected sources and reports.",
+  "verified": true,
+  "verifiedUtc": "2026-11-21T09:47:21.521363+00:00",
+  "scope": "Lemma 14.8 on prescribed original actions, real factor, and reflection comparisons",
+  "admissions": [
+    "(8.3)(a)-(b)",
+    "Theorem 13.10",
+    "(13.9)",
+    "(13.12)"
+  ],
+  "suppliedProvedComparisons": [
+    "Lemma 12.5 reflection multiplicity",
+    "Lemma 13.7 and Corollary 13.19 simple ordinary operators"
+  ],
+  "usesTheorem142OrFact0b": false,
+  "axiomReports": 11,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wholeProjectBuildClaimed": false,
+  "checks": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticReflectionBound",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticReflectionBound.lean",
+      "sha256": "564dd2ba7a9a7ec592444281a02950534048b4a04d11146d669dec0e19f7d02c",
+      "exitCode": 0,
+      "log": "'Langlands.RealCoveringGroups.reflection_multiplicity_fpp_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.exists_negative_direction_of_not_nonnegative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.TypeBCoroots",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/TypeBCoroots.lean",
+      "sha256": "559c983d6f6cfb1968c0c2feaad9f953e7352ae04b76aeabacd83937cb7c91db",
+      "exitCode": 0,
+      "command": [
+        "lean",
+        "--setup",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\TypeBCoroots.setup.json",
+        "-R",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean",
+        "-o",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\checklib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SphericalFPP\\TypeBCoroots.olean",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SphericalFPP\\TypeBCoroots.lean"
+      ],
+      "log": "'Langlands.RealCoveringGroups.exists_typeB_simple_coroot_pairings' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticCoordinateBounds",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticCoordinateBounds.lean",
+      "sha256": "176d89ab2be72ae652dfe18812489ece1f013710ff16390012c85fafa6999410",
+      "exitCode": 0,
+      "command": [
+        "lean",
+        "--setup",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\MetaplecticCoordinateBounds.setup.json",
+        "-R",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean",
+        "-o",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\checklib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\MetaplecticCoordinateBounds.olean",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\MetaplecticCoordinateBounds.lean"
+      ],
+      "log": "'Langlands.RealCoveringGroups.metaplectic_simple_coroot_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148_first_real_coordinate_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "Complete",
+      "source": "lean/tmp/lemma148/Complete.lean",
+      "sha256": "960b5de8d28160c915b339616d5a969e40eb9b20742ac97f09f32dd9b8814332",
+      "exitCode": 0,
+      "command": [
+        "lean",
+        "--setup",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\Complete.setup.json",
+        "-R",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148",
+        "-o",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\checklib\\Complete.olean",
+        "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\lemma148\\Complete.lean"
+      ],
+      "log": "'Langlands.RealCoveringGroups.exists_negative_direction_of_not_nonnegative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.reflection_multiplicity_fpp_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.metaplectic_simple_coroot_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148_first_real_coordinate_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ]
+}

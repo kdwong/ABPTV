@@ -1,0 +1,63 @@
+{
+  "source": "tmp\\cor1412\\MetaplecticPrincipalSeriesBoundExplicitFactorsAudit.lean",
+  "sourceSha256": "99ce3708da358d4214f758907625e9c093b5e9649d8701a20958b7115641e06c",
+  "sourceUnchanged": true,
+  "startedUtc": "2026-11-21T19:18:21.697095+00:00",
+  "completedUtc": "2026-11-21T19:44:28.667518+00:00",
+  "command": [
+    "lean",
+    "-j1",
+    "tmp\\cor1412\\MetaplecticPrincipalSeriesBoundExplicitFactorsAudit.lean"
+  ],
+  "exitCode": 0,
+  "containsSorryAx": false,
+  "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\MetaplecticPrincipalSeriesBoundExplicitFactorsAudit.99ce3708da35.log",
+  "output": null,
+  "outputSha256": null,
+  "verificationPassed": true,
+  "installedSource": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean",
+  "installedSourceSha256": "f9be4188d91857b55b66117f84219cef71fd63305058836d3623adff2db94eaa",
+  "declarations": [
+    "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+    "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le"
+  ],
+  "admissions": [
+    "real-parameter-reduction",
+    "13.10",
+    "13.12"
+  ],
+  "installationDifference": "The same mathematical declarations; diagnostic import and command removed, explanatory comments added.",
+  "wholeProjectBuild": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "startedUtc": "2026-11-22T00:51:33.533586+00:00",
+    "completedUtc": "2026-11-22T01:06:33.526493+00:00",
+    "exitCode": 0,
+    "scope": "Complete default project build",
+    "moduleCount": 2107,
+    "sourceCount": 2566,
+    "sourceUnchanged": true,
+    "changedSources": [],
+    "missingModules": [],
+    "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\full-project-build-20261122.log",
+    "sourceManifestSha256": "e2c4bcdc66fd96e31ee45f0847de6664e2822f153c3172fc0adf7ed406a57acc",
+    "jobCount": 11154
+  },
+  "canonicalModuleBuild": {
+    "command": [
+      "lake",
+      "build",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPrincipalSeriesBound"
+    ],
+    "source": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\MetaplecticPrincipalSeriesBound.lean",
+    "sourceSha256": "f9be4188d91857b55b66117f84219cef71fd63305058836d3623adff2db94eaa",
+    "sourceUnchanged": true,
+    "startedUtc": "2026-11-21T19:57:12.746510+00:00",
+    "completedUtc": "2026-11-21T20:24:30.110049+00:00",
+    "exitCode": 0,
+    "scope": "Focused canonical module and dependencies; not a complete default project build",
+    "log": "tmp\\cor1412\\canonical-metaplectic-build.log"
+  }
+}

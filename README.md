@@ -23,17 +23,19 @@ are principal milestones within that goal.
 <!-- END ABPTV MILESTONES -->
 
 The checklist and offline report record the formalization as of
-21 November 2026. Proposition 12.11 has passed its focused verification
-in the permanent sources: all 100 tracked statements are verified,
-including construction of the original Table 6. Its final axiom reports
-contain only the standard Lean axioms.
-Lemmas 10.9 and 13.7 have been verified in full. Proposition 8.1 has
-been verified under the stated induction hypotheses and with the
-prescribed split realizations supplied as data.
-Whole-project verification of the current sources and the proofs of
-Theorems 1.4 and 1.5 remain outstanding. The full-project compilation is
-deferred at the user's request. Proofs using admitted results retain that
-qualification in the report and in the [record of admissions](docs/knowledge/paper/admissions.md).
+22 November 2026. Lemma 14.8 and Corollary 14.12 are proved under the
+agreed hypotheses. The required long-form symmetry and rank-one comparison
+are derived from Section 13. Theorem 14.2 uses the proved metaplectic
+bound, signed normalization and a sufficiently large auxiliary rank;
+its auxiliary Section 14 admissions are Facts 1–2. The precise original
+forms and parameter domains are recorded with the numbered results.
+
+The complete default Lean build passed with unchanged sources, all 111
+Python tests passed, and the blueprint checks reported zero errors and
+zero reference mismatches. The original orthogonal argument in Lemma 14.6
+and the full assertions of Theorems 1.4 and 1.5 remain outstanding.
+Proofs using admitted results retain that qualification in the
+[record of admissions](docs/knowledge/paper/admissions.md).
 
 Lemmas 4.19–4.20 use the algebraic $(\mathfrak g,K)$-module formulation.
 

@@ -26,12 +26,17 @@ tags:
 
 # Auxiliary Theorems for the Symplectic Unitarity Equivalence
 
-**Admitted prerequisites.** The owner explicitly authorized admission of
-Facts 0(a), 0(b), 1, and 2 on 20 November 2026. The statements below are
-retained as the named hypotheses `h0a`, `h0b`, `h1`, and `h2` in the
-deduction of Theorem 14.2. Their proofs are not formalized here.
-The coordinate arguments of Lemmas 14.6 and 14.8 and the proofs of
-Facts 1 and 2 remain separate mathematical assertions.
+**Admitted prerequisites.** Facts 1 and 2 remain admitted in the
+deduction of Theorem 14.2, as the named hypotheses `h1` and `h2`.
+Their proofs are not formalized here.
+The corrected deduction uses the proved
+[[node:unitary_shimura.metaplectic_coordinate_bound|bound of Lemma 14.8]],
+under the agreed Section 8/13 hypotheses. Signed normalization proves the
+absolute bound at each real metaplectic coordinate. The auxiliary rank is
+chosen above the fixed orthogonal parameter; hence the original orthogonal
+bound is not required. The bounds in Fact 0 are not independently admitted.
+The original proof of Lemma 14.6 retains the unfinished comparisons stated
+in its own entry.
 
 The owner also explicitly authorized admission of the external theta
 theorems listed below: Adams–Barbasch's induction principle with its

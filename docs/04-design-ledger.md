@@ -15056,7 +15056,34 @@ precisely identified existing project results. The owner subsequently
 expressly authorized the Section 8 reduction to real parameters as an
 admitted theorem. Retain that theorem with its unitarity equivalence as
 an explicit hypothesis; prove the particular type-B root identification.
-No other new admission is authorized.
+The owner also expressly authorized use of the Section 13 intertwining
+operator results without reproving them. In particular retain (13.3),
+(13.6), (13.12), Theorem 13.10 and the rank-one and multiplicity-space
+comparisons with their exact mathematical hypotheses. This authorization
+does not assert a new occurrence theorem for the reflection representation
+or change the scope of a petite-type comparison.
+
+The orthogonal specialization uses the existing bilinear-form isometry
+group of the real form with matrix diag(1,...,1,-1,...,-1). This is the
+full orthogonal group, with no determinant or connected-component
+restriction. Negating the form preserves that subgroup, so the two
+signature conventions in the question and the paper give the same full
+isometry group after identifying the defining quadratic spaces. The
+temporary names `splitOddOrthogonalForm` and `splitOddOrthogonalGroup`
+refer to this standard form and existing isometry-group construction;
+membership and the equality for the negated form must be proved. The
+zero-imaginary type-B factor and its coroot normalization are proved
+from the coordinate root set, rather than added to the analytic
+Section 8 admission as a new FPP premise.
+
+The final domain review restricts the original rank-one comparisons to
+nonnegative real arguments. A reduced-word lemma proves that every
+factor used in the dominant deformation has such an argument. No value
+of a full adjoint intertwiner at any negative pole is assumed or used.
+The full-operator adjoint identity is (13.9); (13.6) is its reflection
+matrix counterpart. The Section 8 comparison is used in the precise
+factor form (8.3)(a)--(b), with the zero-imaginary root factor proved
+separately. These are within the owner's explicit admissions.
 
 The owner corrected the presentation before publication: collapse the entire
 Admitted results section. Its theta-correspondence entry and six facts remain
@@ -15071,3 +15098,672 @@ statuses remain unproved. M6 remains incomplete: the additional assertions
 of Theorems 1.4 and 1.5, Lemmas 14.6 and 14.8, and Corollary 14.12 remain
 outstanding. Correct the stale Corollary 14.12 note to acknowledge the
 conditional theta equivalence already proved in Theorem 14.2.
+
+## 21 November 2026 — Record verified FPP and Lemma 14.6
+
+**Superseded completion decision.** The original-group conclusion and the
+independent admission of (13.9) recorded below were subsequently rejected.
+The additional comparisons are proof obligations under the agreed inputs,
+not authorized admissions. The current numbered status and the later
+22 November verification records govern the metaplectic and theta results.
+
+The owner requests that the verified conclusion be reflected in the project
+status. Promote the required local FPP proofs to permanent modules under
+`LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP`,
+preserving all theorem statements and mathematical hypotheses. Retain the
+initial drafts and their verification records. The default project imports
+must include the general theorem and the orthogonal specialization.
+
+The existing assertion `SphericalFPP` means that every real dominant unitary
+original spherical parameter has all simple-coroot pairings at most one.
+The verified Cartan restriction and original-intertwiner comparisons establish
+this assertion uniformly in the split finite root system. Lemma 14.6 follows
+for the full orthogonal group and complex parameters by the admitted
+real-parameter reduction. Neither assertion is an admitted result.
+
+Record the two conclusions in separate mathematical entries. Update 14.6 to
+“Proved in Lean (with admitted result)”, listing (8.3)(a)--(b), Theorem 13.10,
+(13.9), (13.12), and the rank-one and compact-multiplicity results of
+Lemma 13.13/(13.15)(a) exactly as retained in the verified deduction.
+The corresponding Section 13 theorem retains its independently verified
+scope. Preserve the separate status of Lemma 14.8, the existing assumptions
+of Theorem 14.2, and the remaining assertions of milestone M6.
+
+The update is local: no commit or remote publication is requested. Another
+whole-project build is active; do not interfere with it or use its output
+directory for competing checks. Verify the promoted modules in a private
+directory, then check mathematical references and refresh the local report.
+
+The owner subsequently questioned repeating verification of unchanged proofs.
+Retain the completed 44-check verification and the literal comparison of all
+32 relocated statements and proofs. The additional compilation was stopped
+after 25 successful checks. The two changed entries have 15 matching
+declaration references and no mismatch. The offline status is updated; a
+complete blueprint refresh is not asserted while concurrent edits prevent a
+stable source copy. No repeated mathematical verification is required merely
+to change the recorded status.
+
+## 21 November 2026 — Final applications on actual Harish–Chandra modules
+
+The owner requests reformulating FPP and the affected final applications
+using the existing `IsHarishChandraModule` and
+`IsHermitianHarishChandraModule` predicates. Preserve the common group and
+pair definitions. Do not replace them by a new collection of conclusions,
+and do not introduce a parallel definition of a Harish–Chandra module.
+
+The final FPP application must concern the actual K-finite normalized
+spherical principal series and its distinguished constituent. Supply the
+constituent's Harish–Chandra conditions from the existing simple-subquotient
+construction. Unitarity gives Hermitianity through the existing positive
+invariant form condition. Sphericity, parameter identification, real
+dominance, and the actual split group remain essential hypotheses; the
+Harish–Chandra condition alone is not an FPP theorem.
+
+Construct compatible root triples from `exists_cartan_root_sl2Hom` and
+`sl2Hom_imageTriple`. Use `exists_original_splitLinear_root_data` and
+`exists_original_geometric_spherical_root_data` for the actual Cartan,
+normalized root homomorphisms, compact rotations, and inducing maps.
+The final group-level assertion must not retain unrelated Cartan,
+bracket-preservation, centralizer-fixed-vector, or root-triple hypotheses.
+The original compact adjoint action and its derived restriction are the
+existing differential-of-conjugation construction. Preserve the full
+orthogonal group, central parameter directions, and the complex-parameter
+scope of Lemma 14.6.
+
+The authorized Section 8 reduction and specified Section 13 intertwiner
+results remain explicit admitted mathematical inputs. Do not hide any
+additional hypothesis in a definition. The full-principal-series
+finite-generation obligation in `OriginalPrincipalSeriesFiniteness` is
+not silently treated as proved; the already constructed Harish–Chandra
+property of simple subquotients is available independently.
+
+Keep the weaker generality of auxiliary algebraic lemmas. Review actual
+module applications in the related Section 14 conclusions separately.
+Retain verification of unchanged proofs, and check only new conclusions
+and the comparisons changed for this reformulation. The fixed new inventory
+contains eight proof tasks, recorded under `lean/tmp/fpp-harish-chandra`.
+
+The owner subsequently rejects the additional existential formulation
+`sphericalFPP_geometric_harishChandra`. Retain the existing `SphericalFPP`
+statement in `OriginalSphericalFPP.lean` unchanged. The extra declaration
+has been withdrawn from the permanent sources. Geometric existence results
+remain auxiliary lemmas used in proving this original assertion; they do
+not constitute another definition or final formulation of FPP.
+
+For the original-operator comparisons, follow the corrected admission
+record: (13.9) and the rank-one compact-picture comparison are deductions,
+not separate admitted inputs. `LongFormHermitian` takes the finite trace
+of the original Hermitian principal-series form. `RankOneIntegralComparison`,
+`CartanIntegralRestriction`, and `OriginalCartanIntegral` compute the
+original normalized integral on the Cartan from the verified Fourier
+moments of Lemma 13.13. At an ordinary meromorphic value use Mathlib's
+existing canonical meromorphic normal form; positive-real equality alone
+does not determine an arbitrarily assigned isolated value. The comparison
+at zero is proved in `OriginalCartanOrdinaryValue`. No new group, module,
+or FPP predicate is introduced.
+
+For the same original compact multiplicity, apply the existing smooth
+compact Frobenius equivalence and the existing compact induction Haar
+pairing. Taking its finite trace along a basis of the prescribed finite
+compact representation gives a positive pairing on `CompactMultiplicity`
+itself, with the literal integral of the original orbit coefficients.
+`OriginalMultiplicityPairing` proves positivity of the finite trace;
+`OriginalMultiplicityHaarPairing` specializes this construction to those
+original coefficient functions. Neither introduces a new representation
+space or assumes a separately chosen multiplicity pairing.
+
+For the same compact Frobenius equivalence, the original long operator
+acts by postcomposition. Its endomorphism of `CompactMultiplicity` is the
+conjugate of Mathlib's existing composition map by that equivalence. The
+form supplied by the admitted Theorem 13.10 is the Haar pairing with this
+operator inserted in the second argument. The original orbit coefficient
+formula therefore identifies the induced multiplicity form with its finite
+trace. Hermitian symmetry and nonnegativity follow from the principal-series
+form and are not further intertwining assumptions. This is the comparison
+proved in `OriginalMultiplicityLongForm`.
+
+At boundary parameters the comparison of the long operator is made on
+meromorphic germs along a regular parameter line. Finite basis comparisons
+give equality of the restricted linear maps on a common punctured
+neighbourhood. The existing ordered-product comparison then gives equality
+of their restrictions. If the reflection product is analytic at the
+parameter, equality of canonical meromorphic normal forms gives its ordinary
+value. `OrdinaryMatrixRestriction` proves this passage; it does not assume
+continuity of arbitrary representatives or strengthen the general definition
+of a meromorphic rank-one family.
+
+For the final original-family deduction, use `CompactMultiplicity B K`
+with its literal subgroup `B ∩ K`. This is precisely the spherical compact
+multiplicity; a second torus subgroup is unnecessary in this notation.
+The existing geometric Cartan-intersection theorem identifies `B ∩ K`
+with the original compact Cartan when proving its fixed-vector property.
+The existing normalized principal-series Frobenius theorem constructs
+evaluation isomorphisms at both the source and target parameters. Under
+these same isomorphisms, postcomposition by the original intertwiner gives
+the multiplicity operator. Its original principal-series invariant form,
+defined by the compact Haar integral, gives the finite-trace form on this
+same multiplicity space. `OriginalPrincipalSeriesForms` states this
+comparison on the actual principal series with its differentiated action.
+
+## 21 November 2026 — Metaplectic bound from the verified reflection obstruction
+
+The owner requests Lemma 14.8 from the verified proof of Lemma 14.6,
+followed by an updated progress webpage and GitHub publication. The
+reflection-multiplicity proof uses the same `original_long_form_fpp_obstruction`.
+It constructs orthonormal coordinates from a specified complex-linear
+identification of the original petite multiplicity with the complexified
+reflection representation, with its Weyl equivariance as in Lemma 12.5.
+No additional isometry assumption is imposed. The simple ordinary operator
+comparison is precisely (13.7)/(13.19); the long factorization and normalized
+Hermitian criterion retain their admitted Section 13 hypotheses.
+
+The original compact and real Lie actions and `IsUnitarizable` are retained.
+The Section 8 implication passes from the original complex-parameter
+constituent to the real metaplectic factor with inherited coordinates.
+The associated type-B base and coroot normalization are constructed by the
+proved `exists_typeB_simple_coroot_pairings`. Both pseudospherical signs
+are included whenever their original reflection identifications are supplied.
+Theorem 14.2 and Fact 0(b) are not used, since that would be circular.
+
+The new declarations are `reflection_multiplicity_fpp_obstruction`,
+`metaplectic_simple_coroot_le`, `lemma148`, and
+`lemma148_first_real_coordinate_le`. No new mathematical definition is
+introduced. The status must record the precise supplied representation
+comparisons; no conditional assertion may be reported as an unconditional
+construction of the original metaplectic objects.
+
+## 21 November 2026 — Corollary 14.12 after Lemma 14.8
+
+The final focused verification of Lemma 14.8 succeeded before work on
+Corollary 14.12 began. The owner requests the latter deduction from the
+admitted and formalized prerequisites, followed by the shared publication.
+
+Retain Definition 13.11 literally: nonnegativity is tested on the original
+compact isotypic subspaces of a normalized invariant Hermitian form. The
+metaplectic family is the petite family used for the inclusion of Theorem
+13.24. The ordinary comparison family is the full spherical petite family
+of the admitted Theorem 13.23. Equality of their irreducible Weyl supports
+and the Section 13 form identities are exactly the hypotheses of the proved
+`petite_positivity_transfer`; no detection theorem on the selected
+metaplectic family is assumed.
+
+Apply `theorem142_unitarizable` to the supplied original distinguished
+isomorphism classes with all its existing admitted hypotheses retained.
+Apply `petite_positivity_transfer` to the original normalized forms.
+Theorem 13.23 and the orthogonal-to-metaplectic implication then prove
+sufficiency. The normalized-form implication of the admitted Theorem 13.10
+proves necessity. The ordinary operator and form comparisons retain their
+precise parameter domain. No passage from real to arbitrary complex
+parameters is inferred merely from a rational operator identity. No new
+mathematical definition is introduced.
+
+The final faithfulness review adds the explicit original-principal-series
+application `lemma148_original_metaplectic`. Its groups are connected
+covering groups of the real symplectic matrix groups, with the supplied
+central double-cover projections and covering-map hypotheses. The inducing
+types are genuine representations of the original covering Cartans.
+The conclusion is the existing `IsUnitarizableDistinguishedConstituent`
+condition on `normalizedPrincipalSeries` and its differentiated Lie action.
+The reflection operators act on the actual `CompactMultiplicity` of the
+real metaplectic factor. Thus the application no longer requires a reader
+to specialize the abstract joint-action statement to the original induced
+representation. No definition or additional analytic admission is introduced.
+
+The owner subsequently requests that the Section 14 auxiliary-admissions
+entry list Facts 1–2 only. Facts 0(a) and 0(b) are the coordinate bounds
+supplied by Lemmas 14.6 and 14.8, with those lemmas' stated hypotheses.
+The general theta deduction retains the named coordinate-bound arguments;
+they are no longer independent admissions. Preserve the existing admission
+identifier and links while correcting its visible title and description.
+
+The owner rejects the separately listed adjoint identity (13.9) and
+rank-one compact-picture comparison as additional admissions. The agreed
+Section 13 inputs are retained without enlarging their mathematical scope.
+The two extra conditions in the present FPP statements must be proved
+from those inputs and the existing verified results. Until this is done,
+the earlier completion claims for Lemmas 14.6 and 14.8 and their dependent
+use in Corollary 14.12 are withdrawn. Removing the admission entries alone
+does not discharge the conditions. No publication of the present changes
+is authorized as a completed formalization under the agreed hypotheses.
+
+
+## 22 November 2026 — Original forms for genuine scalar inducing characters
+
+The multiplicity comparison for Lemma 14.8 must apply to the prescribed
+genuine inducing character, rather than only to the trivial character.
+The existing normalized principal-series Frobenius theorem and compact
+induction Haar pairing already permit an arbitrary scalar inducing
+representation. Taking their finite trace proves a positive pairing on the
+original `CompactMultiplicity`. Under the same evaluation isomorphisms,
+postcomposition by the original intertwiner gives the multiplicity operator.
+The original Haar formula for the invariant form supplied by Theorem 13.10
+then proves the trace identity, Hermitian symmetry, and nonnegativity.
+
+`CharacterPrincipalSeriesMultiplicityForms` proves this comparison without
+introducing a mathematical definition. Its hypotheses contain the original
+Iwasawa factors, the original subgroup inclusions and retraction, and the
+original principal-series Haar formula. Neither a separate adjoint identity
+nor a separate multiplicity trace identity is admitted. The previously
+verified spherical comparisons are retained without alteration.
+
+## 22 November 2026 — Full odd orthogonal group and its central projection
+
+For an odd-dimensional nondegenerate real bilinear space, use the existing
+full isometry group and existing special isometry group. The map
+$p(g)=\det(g)g$ is a surjective homomorphism with central kernel and fixes
+the special isometry subgroup. `OddOrthogonalProjection.lean` proves these
+assertions and their specialization to the original split orthogonal form.
+No replacement orthogonal group is defined. Smoothness and the equivalence
+of the original spherical principal series under this projection remain
+separate mathematical obligations. The algebraic projection alone does not
+establish Lemma 14.6 for the full orthogonal group.
+
+## 22 November 2026 — Cartan fixation in the prescribed original Borel family
+
+For an existing `IsOriginalGeometricBorelFactorization`, the prescribed
+torus differential has image equal to the prescribed Cartan. Every element
+of the original intersection of the Borel and compact subgroups belongs
+to this torus, by the existing Cartan-intersection identity. Commutativity
+of the split torus therefore gives pointwise fixation of the complexified
+derived Cartan under the actual derived adjoint representation. Apply the
+existing Killing-form embedding to this same compact multiplicity. No
+independent compact action, fixed-vector condition, or Cartan realization
+is assumed. These comparisons belong to the final original FPP deduction.
+
+For the Hermitian family required by the reflection obstruction, extend a
+real functional on the actual derived Cartan to the original full Cartan
+by zero on the centre. Use the existing projection onto the derived ideal
+along the centre, restricted to the original Cartan. Prove existence and
+uniqueness in the original inducing coordinates. This preserves all central
+directions of the original parameter space and supplies a genuine original
+parameter for every opposing derived parameter.
+
+The existing original split-group root construction also supplies the
+normalized root homomorphisms, rotations, and integrated rank-one groups
+for the prescribed Cartan: identify the two Cartans by their common torus
+differential, then retain the constructed maps without alteration. A
+faithful smooth matrix representation is supplied by the existing theorem
+for real points of smooth affine groups. These are consequences of the
+original geometric hypotheses, not extra assumptions on the FPP theorem.
+
+For the final meromorphic factorization, equality on positive real
+arguments determines the complete Cartan restriction as a meromorphic
+germ. Use finite bases of the Cartan and the actual adjoint representation
+to obtain one punctured neighbourhood on which the original restricted
+linear maps agree. This follows from the proved original rank-one integral
+and meromorphic uniqueness; it is not an extra rank-one comparison premise.
+
+`AssociatedPetiteSimpleFactors` applies the verified Proposition 13.18
+to the original multiplicity, the original quarter rotation, and its
+ordinary meromorphic rank-one family. The substitution
+$s=(1-\kappa)z$, for $\kappa=0$ or $1/2$, gives the normalized
+associated-root factor for every real $z\geq0$. The value at zero uses
+the same ordinary representative. No normalized scalar or auxiliary-dual
+operator comparison is supplied as a further hypothesis.
+
+## 22 November 2026 — FPP from forms on the original principal series
+
+The final form deduction retains the original full inducing parameter in
+every principal series and every long intertwiner. The actual evaluation
+Frobenius maps and original Haar pairing give the multiplicity trace and
+Hermitian symmetry as proved conclusions. For Hermitianity of the Cartan
+family, use the original real extension vanishing on the centre. For a
+given unitary parameter, use its own original principal-series form. Only
+their Cartan restrictions are compared; the complete multiplicity operators
+are not asserted to depend solely on the derived parameter. The supporting
+deduction `original_principalSeries_form_fpp` retains the proved Cartan
+restriction as an explicit lemma hypothesis. That restriction must be
+deduced from the original meromorphic factorization in its final
+application; it is not an additional admitted Section 13 assertion.
+
+The accompanying ordinary-value comparison applies the verified full
+Cartan germs to the actual factors of a nonconstant affine parameter line.
+Analyticity of the finite reflection product at the original dominant
+parameter identifies its value with the canonical ordinary value of the
+original long family. The canonical ordinary-value condition belongs to
+the specified original long-intertwiner construction. No continuity
+condition on freely assigned isolated values is introduced.
+
+`original_principalSeries_meromorphic_fpp` composes this ordinary-value
+comparison with `original_principalSeries_form_fpp`. A direction taking
+value one on every simple coroot is constructed from the coroot basis;
+all positive-coroot values are strictly positive. Consequently every
+factor along the chosen affine line has nonzero slope. The reduced-word
+factorization supplies every length-additive Cartan restriction required
+by the FPP proof, including at chamber walls. These restrictions are no
+longer independent premises of this deduction.
+
+For the actual geometric application, construct the evaluation Frobenius
+maps and Haar pairing for the prescribed original logarithm. The existing
+geometric theorem supplies the compact and Borel Lie structures, a
+continuous finite Cartan retraction, and smooth Iwasawa factors. Smoothness
+of the prescribed logarithm follows from its original torus factorization,
+and it vanishes on the finite compact intersection by the existing finite
+subgroup theorem. The scalar spherical induced action is definitionally
+independent of its finite Cartan retraction. Thus the prescribed principal
+series itself receives the constructed Frobenius maps; no comparison of
+different logarithms or a replacement principal series is needed.
+
+For the full odd orthogonal comparison, the determinant is injective on
+the kernel of the existing special-orthogonal projection: a kernel
+element acts by its determinant scalar. These determinants lie in
+$\{1,-1\}$, so the kernel is finite. Retain the identity section from the
+existing special isometry subgroup. This supplies the finite-kernel and
+section properties needed by the subsequent original-group comparison,
+without replacing the full orthogonal group by its identity component.
+
+The geometric Iwasawa assertions used for Frobenius reciprocity are
+proved separately from the assertions about spaces of intertwiners. The
+Iwasawa lemma retains the original subgroups and prescribed logarithm,
+and supplies their Lie structures, continuous finite retraction and smooth
+product factors. The subsequent Frobenius conclusion concerns the same
+prescribed normalized principal series. No additional geometric hypothesis
+or new representation is introduced by this separation.
+
+This Iwasawa assertion is `exists_original_geometric_iwasawa`, in
+`SphericalFPP/OriginalGeometricIwasawa.lean`. It uses the already proved
+normalized roots and the smooth product theorem directly. Its separate
+verification is retained when the subsequent Frobenius proof is revised.
+`OriginalGeometricForms.lean` applies it without choosing a different
+Cartan, logarithm, or principal series.
+
+## 22 November 2026 — Spherical FPP on the original geometric group
+
+The draft theorem `sphericalFPP` states the existing `SphericalFPP` for
+the original real points and prescribed geometric Borel normalization.
+Its derived Cartan, positive base, coroot coordinates, adjoint compact
+representation, evaluation maps, Haar pairing and Cartan matrices are
+constructed from the existing original-group theorems. The original full
+parameter is retained; the zero-central extension is used only for the
+Hermitian family required by the reflection argument.
+
+The Section 13 hypotheses concern the actual long intertwiners and the
+standard simple families on the same compact multiplicity. A simple
+family is specified in its defining sense as meromorphic continuation of
+the original normalized integral. Factorization (13.12) supplies these
+standard factors and the long-operator identity, uniformly under the
+original evaluation maps. The canonical ordinary value belongs to the
+original long-intertwiner construction in 13.10. The Cartan reflection
+formula, scalar values, Hermitian multiplicity symmetry, and matrix
+factorization are conclusions, never separate admitted hypotheses. No
+new FPP predicate or analytic structure is introduced.
+
+The combined draft is still under verification. Its presence does not
+establish completion of the all-group assertion. The original FPP and
+spherical unitarity definitions remain unchanged.
+
+The actual evaluation Frobenius maps and Haar pairing in this draft are
+chosen directly from the proved original-geometric construction before
+the Section 13 hypotheses are stated. Those hypotheses therefore concern
+these fixed original maps. The evaluation identity is a proved property
+of this choice, not a further universal premise over unspecified maps.
+
+`original_simple_integral_family_of_frobenius` in
+`SphericalFPP/OriginalSimpleIntegral.lean` derives the compact standard
+family from the actual principal-series simple intertwiner. The compact
+operator is defined by the original evaluation isomorphisms,
+postcomposition with that intertwiner, and the canonical subgroup
+identification. Its normalized compact integral is a conclusion of the
+existing original function-space integral theorem, not an additional
+admitted comparison. The only analytic hypotheses are meromorphy of the
+original restricted family and its defining original positive-real kernel.
+
+To use Theorem 13.10 explicitly on Harish--Chandra constituents, add the
+comparison `sphericalPrincipalSeriesUnitarizable_iff_hermitianHarishChandra`
+in `NormalizedSphericalHermitian.lean`. It expands the existing spherical
+unitarity abbreviation and proves that its very same simple spherical
+quotient admits a positive form satisfying the existing
+`IsHermitianHarishChandraModule`. Smooth compact inclusion and G=BK are
+the hypotheses of the already verified simple-subquotient theorem. No
+new representation or unitarity predicate is introduced.
+
+Correction: that supplementary existential equivalence repeats the earlier
+optional HermitianPrincipalSeries draft. Its quotient-instance difficulties
+do not belong to the final FPP deduction. Preserve the unsuccessful draft
+under `lean/tmp/fpp-harish-chandra` and use the already verified
+`normalized_simpleSubquotient_exists_hermitianHarishChandra` directly on the
+actual simple quotient. The original spherical unitarity abbreviation stays
+unchanged; no supplementary public assertion is required.
+
+In the final FPP statement, the necessary assertion of Theorem 13.10
+is stated for an actual simple spherical subquotient carrying a positive
+`IsHermitianHarishChandraModule` form. The subquotient is specified by an
+inclusion and a surjection for the algebra generated by the original
+compact and differentiated actions. The proof obtains this form directly
+from the verified simple-subquotient theorem. It does not assume a
+Harish--Chandra structure on the whole principal series or introduce a
+replacement unitarity predicate.
+
+The finite-trace proof uses only Hermitian symmetry of the principal-series
+form; its Lie invariance is not used. Add
+`original_principalSeries_hermitian_form_fpp` and
+`original_principalSeries_hermitian_meromorphic_fpp` with precisely this
+weaker form hypothesis. Move the existing deductions to these stronger
+results, and retain the existing theorem statements and docstrings as
+corollaries by taking the Hermitian component of each invariant form.
+The final actual-group theorem uses the minimal form assertion of 13.10,
+while its necessary unitarity assertion still applies to the full actual
+Hermitian Harish--Chandra constituent. No analytic admission is enlarged.
+
+For the actual principal space, write Hermitian symmetry by its defining
+equation, `star (H v w) = H w v` for all original vectors v,w. The final
+proof constructs the existing `LinearMap.IsSymm` from that equation when
+applying the verified finite-trace deduction. This is the same mathematical
+condition and introduces no new predicate or realization of the space.
+
+The strongest finite-trace statement uses the literal complex-valued Haar
+kernel on pairs of original vectors. Sesquilinearity is not used by the
+matrix obstruction. Add `original_principalSeries_haar_kernel_fpp` and
+`original_principalSeries_haar_kernel_meromorphic_fpp` for that kernel,
+and retain both existing invariant-form and Hermitian-form statements as
+corollaries by forgetting the form structure. The actual-group hypotheses
+then state symmetry and nonnegativity of the canonical long Haar kernel,
+while 13.10 is still applied to the full actual Hermitian Harish--Chandra
+constituent. This removes an unnecessary bundled principal-series form;
+no new representation, predicate, or analytic assertion is introduced.
+
+Fix the original root finset and normalized principal-series family once
+by local definitions before stating the analytic assertions. Install its
+scalar structures uniformly in the parameter, as in the existing
+`OriginalGeometricBorelPrincipalSeries` construction. Every subsequent
+operator, vector, quotient and differentiated action uses that same
+family. These are local names for the existing spaces, not an additional
+representation or an assumed identification.
+
+The orthogonal specialization must compare the base determined by the
+original positive system with the base supplied by the standard type-B
+root calculation. Add `rootBase_support_eq_of_isPos` in the existing
+RootData topic: two bases of the same finite crystallographic real root
+pairing with the same positive roots have the same support. The proof
+uses positive-root induction and integral root height. This comparison
+identifies their actual simple-coroot sets; it introduces no new notion
+of positivity or spherical unitarity.
+
+`exists_typeB_simple_coroot_pairings_for_positive_base` applies this
+comparison to the actual prescribed positive base. Positivity is tested
+by a real linear functional whose values on the type-B coordinate basis
+are strictly decreasing and positive. The conclusion gives the adjacent
+differences and twice the final coordinate for that prescribed base,
+rather than an unrelated chosen base. The proof reuses the existing
+type-B root-set and coroot calculations.
+
+For the full orthogonal application, the authorized Section 8 reduction
+must be used in its full linear-group scope. Equations (8.3)(a),(b) pass
+from the full ambient constituent to the full Levi and then to its real
+simple factors, including the finite central identifications. The paper
+explicitly removes the connectedness restriction in (8.3)(a). Thus a
+separate smooth determinant projection is not a necessary prerequisite
+if this admitted reduction is specialized to the original real type-B
+factor with its inherited parameter. The root and coroot identifications
+still require proofs; no additional geometric identification is admitted.
+
+
+The corrected original Lemma 14.8 and its weak endpoint passed the final
+focused check on 22 November 2026. Both theorems use only the three standard
+logical axioms. Their hypotheses specify the original Frobenius and Haar
+constructions, the original normalizer action (10.6), and the original
+rank-one integral with canonical ordinary values. The simple-factor formula
+and long-form symmetry are conclusions. The factorization hypothesis is
+written with literal original simple factors; this also removes an
+unresolved term caused by the earlier auxiliary factor notation.
+The exact checked source hash and unchanged-source receipt are retained in
+`lemma148-section13-verification-2026-11-22.json`. The full project build
+remains required before publication.
+
+Only the two original principal-series declarations witness the complete
+numbered Lemma 14.8. The earlier conditional reflection and coordinate
+implications retain their auxiliary role without being cited as complete
+original-group assertions. Three independent preliminary comparison proofs
+which are no longer used have been preserved under `lean/tmp/cor1412`;
+they do not form additional published prerequisites.
+
+
+## 22 November 2026 — The theta deduction with a larger auxiliary rank
+
+After completion of the corrected Lemma 14.8, continue the requested
+Corollary 14.12. For each fixed finite complex parameter ν, choose an integer
+m≥n+2 with |Reν_i|≤m−1/2 for every real coordinate. This elementary finite
+bound does not require unitarity. In the infinitesimal-character identity
+for the low-rank lift, l<n would force the largest coordinate of
+ρ_(n+m−l) above this bound and above ρ_m. Conversely n<l gives l<m; the
+largest coordinate of ρ_m would then violate the metaplectic bound l−1/2.
+Thus l=n using only the metaplectic coordinate bound.
+
+Add a strengthened pointwise theta deduction retaining the same accepted
+Facts 1–2 and external theta theorems, with the proved Lemma 14.8 bound as
+prerequisite. The old general declarations retain their existing arguments
+for compatibility. Corollary 14.12 can use the strengthened deduction and
+Proposition 13.21; no orthogonal coordinate bound is admitted or needed in
+this route. No mathematical definition is introduced.
+
+
+The signed normalization of an arbitrary finite complex parameter is proved
+using the existing `SignedCoordinateEquivalent`, finite index equivalences,
+and `Tuple.sort`. It retains all real coordinates with their multiplicities,
+including zero coordinates, and all nonreal coordinates. The subsequent
+theorem `real_coordinate_bound_of_signed_ordered_blocks` derives the
+absolute bound at every real coordinate from the ordered-block conclusion
+of Lemma 14.8 and the supplied signed-permutation parametrization. No new
+unitarity predicate or new mathematical definition is introduced.
+The strengthened theta statements in `ThetaMetaplecticUnitarity` use this
+proved passage and the large auxiliary rank comparison.
+
+## 22 November 2026 — Corrected theta and detection verification
+
+The signed-normalization, large-auxiliary-rank and original-family theta
+deductions passed their focused checks. Corollary 14.12 passed after the
+corrected original Lemma 14.8. Its exact statement retains the normalized
+original forms, full spherical petite counterpart and comparison domain of
+Proposition 13.21. No orthogonal coordinate bound is required. The current
+numbered witnesses for Theorem 14.2 are its two `of_lemma148` declarations;
+the old two-bound declarations retain auxiliary status. No new public
+mathematical definition is introduced. Historical reports are retained with
+explicit corrections to their completion and admission claims.
+
+The publication review walked `docs/03-review-checklist.md`: the corrected
+proofs use the existing original representations and definitions, all public
+conversions are explained, principal mathematical references match, no new
+`sorry` or axiom declaration occurs, and the new sources are below the size
+limit. The complete Python suite passed 111 tests. Design lint retains 50
+pre-existing findings in untouched sources and none in the reviewed files.
+The knowledge and reverse checks passed with zero errors and zero
+cross-mismatches; the retained one-sided-reference and old torus notices
+were read. The complete default Lean build remains the final proof gate.
+
+## 22 November 2026 — Final combined-import collision
+
+The complete default build passed the previously failing prerequisites and
+the corrected metaplectic/theta declarations, then exposed a duplicate
+automatically generated local-instance name between
+`DistinguishedSubquotientComparison` and `CompactInducedSimpleSubquotient`.
+Give the latter's canonical additive group instance on a submodule of the
+joint-action algebra an explicit distinct name. Its type and value remain
+identical. Only the latter module and the aggregate import depend on this
+name, so the checked mathematical prerequisites are preserved.
+Rerun the complete default build; retain the failed receipt and log.
+
+A second combined-import collision concerns the canonical real scalar tower
+on an original finite-dimensional compact representation. Give the local
+instance in `PetitePositivityTransfer` an explicit distinct name; retain
+its type and its exact restriction-of-scalars value. The mathematical
+statements and proofs of Proposition 13.21 are unchanged. Only six project
+modules depend on this file, and the full build will recheck them.
+
+The same scalar-tower name also occurs in the two following compact-family
+comparison modules. Give both original and partner scalar towers distinct
+local names in `PetiteConstituentComparison` and
+`OriginalPetitePositivityTransfer`. All four values remain the canonical
+restriction-of-scalars proofs, and every mathematical statement and proof
+is unchanged. Recheck the combined import after these names are distinct.
+
+The complete combined import shows that both the real module and scalar
+tower in the parallel component-character branch require local names.
+The final correction makes these two canonical instances private and
+explicitly named in `ComponentCharacterPetiteTypes`; their values are
+unchanged. Restore the three positivity/constituent comparison files to
+their preceding forms. Thus the final source change is confined to the
+parallel branch, preserving the original Proposition 13.21 sources. This
+supersedes the intermediate naming changes recorded above. Its 25 dependent
+modules do not include the long type D proof or Lemma 14.8. Recheck the
+complete default root and retain the failed intermediate receipts.
+
+The combined import next exposes the same naming issue for the canonical
+completeness instance in `FiniteRepresentationCartanWeights` and the
+independent coordinate-plane spectrum branch. Make the two auxiliary local
+instances in the former file private and explicitly named, retaining their
+exact values. This confines the correction to seven dependent modules and
+preserves the long type D and Lemma 14.8 proofs. A separate import-name check
+may inspect the aggregate without writing to the active build directory;
+it is diagnostic only and does not replace the complete build.
+
+## 22 November 2026 — Original type-B coordinates for the prescribed base
+
+The existing original matrix-Cartan comparison constructs the coordinate
+root set, whereas `TypeBPositiveCoroots` identifies a prescribed positive
+base from that root set. Compose these two proved comparisons in
+`SphericalFPP/OriginalPositiveTypeBCoroots.lean`, using evaluation at the
+actual positive regular Cartan element as the real functional. The original
+coordinate values of that element are strictly decreasing and positive.
+The conclusion concerns the same prescribed base and evaluates its actual
+coroots on every original Cartan functional. Name:
+`exists_original_typeB_simple_coroot_pairings_for_positive_base`.
+This is a comparison theorem under the existing orthogonal coordinate node,
+not a new root datum, positivity predicate, or geometric admission. The
+existing `OriginalTypeBCoroots` statements and their verification are retained.
+
+The aggregate-name inspection of 2105 compiled modules finds nine
+incompatible auxiliary instance names. The remaining scalar restrictions
+are confined to the orthogonal exterior-product branch and the three
+theta/detection files. Make these canonical local real-module and scalar-
+tower instances private and explicitly named. Their values, all principal
+statements and proofs, and the agreed admissions are unchanged. Together
+with the Cartan completeness correction this removes the remaining known
+import-name conflicts without changing the long type D proof or the original
+Lemma 14.8 source. The following complete build rechecks every affected
+module and the aggregate. The name inspection is diagnostic, not a proof
+certificate.
+
+## 22 November 2026 — Compact Iwasawa factors on the original double cover
+
+For the remaining actual Harish--Chandra applications in Section 14, derive
+the geometric hypotheses on the original covering subgroups. The existing
+original geometric Borel factorization supplies compact Lie charts and
+the product decomposition downstairs. Pull the compact charts back through
+the given central double cover, use properness for compactness and
+automatic smoothness for the actual inclusion, and lift the product
+decomposition using surjectivity. Record the comparison as
+`exists_original_geometric_cover_compact_iwasawa` in
+`OriginalGeometricCoverIwasawa.lean`. Its conclusion concerns the existing
+preimages under the same cover. No representation, unitarity predicate,
+auxiliary analytic package, or admission is introduced. The existing
+simple-subquotient Harish--Chandra theorem can then be applied directly.
+
+The complete default `lake build` passed on 22 November 2026
+(11154 jobs), with all 2566 recorded sources unchanged.
+The final publication checks again reported zero knowledge errors and zero
+reverse-reference cross-mismatches; all reviewed mathematical sources match
+that publication. The exact results and source digests are retained in the
+22 November verification records. The original orthogonal application is
+still partial, and Theorems 1.4 and 1.5 are not marked complete. The reviewed
+checkpoint includes only the required verified sources; other local
+unfinished proofs remain outside the publication.

@@ -84,9 +84,21 @@ therefore equals $m-1/2$ or its negative. Its absolute value exceeds
 $\ell-1/2$, again a contradiction. Hence $\ell\leq n$, so $\ell=n$.
 Cancel $Q(\rho_m)$ and apply the preceding lemma. $\square$
 
+**Remark (a larger auxiliary rank).** The same argument also proves the
+rank equality under the weaker hypothesis that every real coordinate of
+$\nu$ has absolute value at most $m-1/2$. Indeed, if $\ell<n$, then
+$s>m$, so the forced real coordinate $\pm(s-1/2)$ contradicts this weaker
+bound. The case $n<\ell$ is unchanged. This strengthened assertion is
+`theta_auxiliary_rank_eq_of_real_bound`, an auxiliary lemma in the same
+module. For each fixed finite $\nu$, an integer $m\geq n+2$ satisfying
+the weaker bound exists by the Archimedean property; this is
+`exists_auxiliary_rank_real_bound`. Thus the strengthened form used in the
+current theta proof requires no orthogonal coordinate theorem.
+
 The first lemma is `coordinateSquares_eq_iff` and
-`signedCoordinateEquivalent_of_append`. The rank assertion is
-`theta_auxiliary_rank_eq`; cancellation after substitution $\ell=n$ is
-also performed directly in `theorem142_unitarizable`.
-These finite-coordinate arguments have no admitted representation-theoretic
-prerequisites. They do not assert Facts 0(a) or 0(b).
+`signedCoordinateEquivalent_of_append`. The original auxiliary-rank lemma
+is `theta_auxiliary_rank_eq`. The strengthened auxiliary declarations
+just described retain their helper role without separate principal markers.
+Cancellation after substitution $\ell=n$ is performed in
+`theorem142_unitarizable_of_lemma148`.
+These finite-coordinate arguments have no representation-theoretic admissions.

@@ -118,7 +118,7 @@ theorem exists_lieEquiv_typeD_map_cartan_of_hasCartanType
   let : c.IsCartanSubalgebra := isCartanSubalgebra_typeDDiagonalCartan
   let : IsTriangularizable ℝ c M := isTriangularizable_typeDDiagonalCartan
   obtain ⟨b', e, he, _⟩ :=
-    exists_typeD_base_with_signed_reflections (P := IsKilling.rootSystem c) hr
+    exists_typeD_base_with_signed_reflections (P := IsKilling.rootSystem c) (by omega)
       typeDDiagonalDualBasis range_root_typeDDiagonalCartan
   exact exists_lieEquiv_map_cartan_of_hasCartanType b b' (.D (n + 2)) hb ⟨e, he⟩
 

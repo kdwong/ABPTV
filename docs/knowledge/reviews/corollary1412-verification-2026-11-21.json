@@ -1,0 +1,49 @@
+{
+  "currentCertificate": false,
+  "supersededBy": "corollary1412-verification-2026-11-22.json",
+  "correction": "Historical conditional verification only. Extra admissions of (13.9) and the original rank-one comparison were not authorized; previous completion claims under the agreed hypotheses are withdrawn. See the current corrected sources and reports.",
+  "verified": true,
+  "verifiedUtc": "2026-11-21T09:57:49.679223+00:00",
+  "result": "ABPTV Corollary 14.12 on the prescribed original normalized forms and compact families",
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticUnitarityDetection.lean",
+  "sha256": "5883e375c30e80829b210a7d2b6537e73d6ff9dd4b08361581c299a4f60af39a",
+  "invokedProvedTheorems": [
+    "Langlands.RealCoveringGroups.petite_positivity_transfer",
+    "Langlands.RealCoveringGroups.theorem142_unitarizable"
+  ],
+  "admittedResults": [
+    "Theorem 13.10",
+    "(13.12), through the supplied Corollary 13.19 identities",
+    "Theorem 13.23 on the full spherical petite family",
+    "Facts 1-2 and the existing external theta hypotheses of Theorem 14.2"
+  ],
+  "parameterDomain": "The common domain of the prescribed original normalized-form and ordinary-operator comparisons",
+  "metaplecticDetectionAssumed": false,
+  "originalCompactIsotypicSubspacesRetained": true,
+  "verifiedAfterLemma148": true,
+  "axiomReports": 9,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "prerequisiteSources": [
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaUnitarity.lean",
+      "sha256": "22bc60ecd87ca7ca4437309556bd65a04bdb6c2f1077a7fb5f5a5cbcebdcaf46"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaParameterComparison.lean",
+      "sha256": "363b689d619b8467f48411319702a5bfde110089bc9d26b74d9cdb1ddff576f7"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetitePositivityTransfer.lean",
+      "sha256": "2df82e4add79a598b46d749cbcef9e15c82c7ddf636ea94568329b7af4ff7a44"
+    }
+  ],
+  "logs": {
+    "Detection": "LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticUnitarityDetection.lean:142:0: warning: automatically included section variable(s) unused in theorem `Langlands.RealCoveringGroups.corollary1412`:\n  [AddCommGroup VM]\n  [Module ℂ VM]\n  [AddCommGroup VO]\n  [Module ℂ VO]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [AddCommGroup VM] [Module ℂ VM] [AddCommGroup VO] [Module ℂ VO] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'Langlands.RealCoveringGroups.corollary1412' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "Complete": "'Langlands.RealCoveringGroups.exists_negative_direction_of_not_nonnegative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.reflection_multiplicity_fpp_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.metaplectic_simple_coroot_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148_first_real_coordinate_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.corollary1412' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.petite_positivity_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.theorem142_unitarizable' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "wholeProjectBuildClaimed": false
+}

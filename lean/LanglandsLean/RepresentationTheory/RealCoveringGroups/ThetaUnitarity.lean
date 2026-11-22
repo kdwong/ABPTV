@@ -11,11 +11,13 @@ The orthogonal and metaplectic families consist of the specified distinguished
 isomorphism classes. Their invariance under signed permutations is part of
 their parametrization by compact type and infinitesimal character.
 
-Lemma 14.1 and Facts 0(a), 0(b), 1, and 2 are hypotheses. The induction
+Lemma 14.1 and Facts 1 and 2 retain their admitted status. The induction
 principle, Li's stable-range and low-rank results, the joint-harmonics
 comparison following (14.4), and Przebinda's character correspondence are
-also admitted hypotheses, as explicitly authorized by the owner. No proof
-of any of those prerequisites is asserted here.
+also admitted hypotheses, as explicitly authorized by the owner. The
+coordinate-bound arguments `h0a` and `h0b` are prerequisites to be supplied
+by Lemmas 14.6 and 14.8; they are not independent admitted facts. This
+general theta deduction retains those arguments explicitly.
 
 `hLi_harmonics` is Li's conclusion after joint harmonics has removed the
 orthogonal character twist and made the unitary source pseudospherical.
@@ -40,9 +42,9 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
+private local instance thetaUnitaryRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
   Module.restrictScalars ℝ ℂ V
-local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
+private local instance thetaUnitaryScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
   IsScalarTower.restrictScalars ℝ ℂ V
 
 namespace JointRepresentation
@@ -123,13 +125,16 @@ variable
     2 * l ≤ N → thetaLift l N (JM l lam) (JO N α) →
     coordinateSquares lam + coordinateSquares (rhoCoordinates (N - l)) = coordinateSquares α)
 
+/- The following two coordinate-bound variants are retained as auxiliary
+implications. The corrected deduction from Lemma 14.8 is in
+ThetaMetaplecticUnitarity. -/
+
 include hJM h0a h0b h1 h2 hinduction hstable hLi_harmonics hPrzebinda in
 /-- The pointwise assertion of Theorem 14.2 for all complex parameters.
 All admitted paper facts and external theta theorems remain visible hypotheses.
 The distinguished families carry their specified compact types and their
 usual signed-permutation parametrization.
 
-Blueprint: unitary_shimura.theta_unitarity_equivalence
 -/
 theorem theorem142_unitarizable (n : ℕ) (ν : Fin n → ℂ) :
     U (JO n ν) ↔ U (JM n ν) := by
@@ -164,7 +169,6 @@ unitarizable spherical and specified pseudospherical isomorphism classes.
 The identification and injectivity in `h14_1` and `h14_1_inj` are the
 admitted same-rank theta comparison and its inverse.
 
-Blueprint: unitary_shimura.theta_unitarity_equivalence
 -/
 theorem theorem142 (n : ℕ)
     (theta : Set.range (JO n) → Set.range (JM n))

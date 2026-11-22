@@ -178,8 +178,8 @@ variable {E H ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace ↥K] [ChartedSpace H ↥K] [LieGroup I ∞ ↥K] [CompactSpace ↥K]
 
-local instance (τ : FDRep ℂ K) : Module ℝ τ := Module.restrictScalars ℝ ℂ τ
-local instance (τ : FDRep ℂ K) : IsScalarTower ℝ ℂ τ :=
+private local instance componentPetiteRealModule (τ : FDRep ℂ K) : Module ℝ τ := Module.restrictScalars ℝ ℂ τ
+private local instance componentPetiteScalarTower (τ : FDRep ℂ K) : IsScalarTower ℝ ℂ τ :=
   IsScalarTower.restrictScalars ℝ ℂ τ
 
 local notation "iM[" A "," K "]" => cartanInclusion A K

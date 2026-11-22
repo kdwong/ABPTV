@@ -58,7 +58,7 @@ variable [IsKilling ℝ 𝔤[G]] [LieAlgebra.IsSimple ℝ 𝔤[G]]
 
 include hP hT ϑ hϑ hθ hA hc hp in
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 8000000 in
 /-- The class parametrization on the original split Cartan. -/
 theorem exists_petite_parametrization_on_splitCartan
     (hSL : ∀ (a : LieSubalgebra ℝ 𝔤[G]) [a.IsCartanSubalgebra]

@@ -194,4 +194,77 @@ theorem theta_auxiliary_rank_eq {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤
     linarith
   omega
 
+/-- A bound below the chosen auxiliary rank and the metaplectic bound
+force equality of ranks. The original parameter need not satisfy an
+orthogonal unitarity bound. -/
+theorem theta_auxiliary_rank_eq_of_real_bound {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤ n + m)
+    (ν : Fin n → ℂ) (lam : Fin l → ℂ)
+    (hν : ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (m : ℝ) - 1 / 2)
+    (hlam : ∀ i, (lam i).im = 0 → |(lam i).re| ≤ (l : ℝ) - 1 / 2)
+    (hchar : coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) =
+      coordinateSquares ν + coordinateSquares (rhoCoordinates m)) : l = n := by
+  have hnl : n ≤ l := by
+    by_contra h
+    have hln : l < n := by omega
+    have hsm : m < n + m - l := by omega
+    have hs : 0 < n + m - l := by omega
+    have hmem : ((((n + m - l : ℕ) : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
+        coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) :=
+      Multiset.mem_add.mpr (Or.inr (rho_square_mem (n + m - l) hs))
+    rw [hchar] at hmem
+    have hcast : (m : ℝ) < (n + m - l : ℕ) := by exact_mod_cast hsm
+    have h0 : 0 ≤ (n + m - l : ℕ) - (1 / 2 : ℝ) := by
+      have : (1 : ℝ) ≤ (n + m - l : ℕ) := by exact_mod_cast hs
+      linarith
+    have hnot := not_mem_rho_squares (s := m) (by linarith :
+      (m : ℝ) - 1 / 2 < (n + m - l : ℕ) - (1 / 2 : ℝ)) h0
+    have hbound := real_bound_of_square_mem ν ((m : ℝ) - 1 / 2)
+      ((n + m - l : ℕ) - (1 / 2 : ℝ)) h0 hν
+      ((Multiset.mem_add.mp hmem).resolve_right hnot)
+    have hnm : (n : ℝ) ≤ m := by exact_mod_cast (by omega : n ≤ m)
+    linarith
+  have hln : l ≤ n := by
+    by_contra h
+    have hnl' : n < l := by omega
+    have hlm : l < m := by omega
+    have hsm : n + m - l < m := by omega
+    have hm0 : 0 < m := by omega
+    have hmem : ((((m : ℕ) : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
+        coordinateSquares ν + coordinateSquares (rhoCoordinates m) :=
+      Multiset.mem_add.mpr (Or.inr (rho_square_mem m hm0))
+    rw [← hchar] at hmem
+    have hcast : (n + m - l : ℕ) < (m : ℝ) := by exact_mod_cast hsm
+    have h0 : 0 ≤ (m : ℝ) - 1 / 2 := by
+      have : (1 : ℝ) ≤ m := by exact_mod_cast hm0
+      linarith
+    have hnot := not_mem_rho_squares (s := n + m - l) (by linarith :
+      (n + m - l : ℕ) - (1 / 2 : ℝ) < (m : ℝ) - 1 / 2) h0
+    have hbound := real_bound_of_square_mem lam ((l : ℝ) - 1 / 2)
+      ((m : ℝ) - 1 / 2) h0 hlam
+      ((Multiset.mem_add.mp hmem).resolve_right hnot)
+    have hlm' : (l : ℝ) < m := by exact_mod_cast hlm
+    linarith
+  omega
+
+
+open scoped BigOperators
+
+/-- Every finite complex parameter admits an auxiliary rank above all its
+real coordinates. No unitarity assertion is assumed. -/
+theorem exists_auxiliary_rank_real_bound {n : ℕ} (ν : Fin n → ℂ) :
+    ∃ m : ℕ, n + 2 ≤ m ∧
+      ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (m : ℝ) - 1 / 2 := by
+  classical
+  obtain ⟨k, hk⟩ := exists_nat_gt ((∑ i : Fin n, |(ν i).re|) + 1)
+  refine ⟨n + 2 + k, by omega, ?_⟩
+  intro i _
+  have hi : |(ν i).re| ≤ ∑ j : Fin n, |(ν j).re| :=
+    Finset.single_le_sum (fun j _ ↦ abs_nonneg ((ν j).re)) (Finset.mem_univ i)
+  push_cast
+  linarith [show (0 : ℝ) ≤ (n : ℝ) from Nat.cast_nonneg n]
+
+
 end Langlands.RealCoveringGroups
+
+#print axioms Langlands.RealCoveringGroups.theta_auxiliary_rank_eq_of_real_bound
+#print axioms Langlands.RealCoveringGroups.exists_auxiliary_rank_real_bound

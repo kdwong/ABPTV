@@ -3,8 +3,9 @@
 <details>
 <summary>Admitted results</summary>
 
-The results listed below are assumed in the indicated deductions. Their
-proofs have not been formalized. An assumption supplied as a theorem hypothesis
+The results listed below are retained as hypotheses in the indicated deductions.
+Their proofs are not discharged by those deductions. Independently verified
+components retain the scope stated in their numbered entries. An assumption supplied as a theorem hypothesis
 remains an admitted mathematical result even when the resulting declaration
 uses only the standard Lean axioms. The numbered statements and their precise
 scopes are recorded in [status.json](status.json); the corresponding list for
@@ -14,26 +15,31 @@ the [offline progress report](../../../progress.html) is [admissions.json](admis
    Hermitian form are obtained from the normalized long intertwining operator.
    The Hermitian-dual parameter comparison and normalized form identifications
    are included in this assumption. **Direct uses:** Definition 13.11,
-   Proposition 13.21, Corollary 13.22, and Theorem 13.24. See [Section 13](13.md).
+   Proposition 13.21, Corollary 13.22, Theorem 13.24, and Lemmas 14.6 and 14.8. See [Section 13](13.md).
 2. **Factorization (13.12).** The normalized long intertwining operator factors
    into the operators for the constituent simple reflections.
-   **Direct uses:** Corollary 13.19 and Proposition 13.21.
+   **Direct uses:** Corollary 13.19, Proposition 13.21, and Lemmas 14.6 and 14.8.
 3. **Barbasch's spherical unitarity detection (Theorem 13.23).** Nonnegativity
    on the full spherical petite compact family detects spherical unitarity.
-   **Direct uses:** Lemmas 12.1, 12.4, 12.7, and 12.9, and Theorem 13.24.
+   **Direct uses:** Lemmas 12.1, 12.4, 12.7, and 12.9, Theorem 13.24, and Corollary 14.12.
    The four detection assertions use this single admitted result; they are
    not independent admissions. See [Section 12](12.md) and [Section 13](13.md).
 4. **Knapp's parabolic-induction results.** The normalized induction identities
    and unitarity equivalences (8.2)(a) and (8.3)(a).
    **Direct use:** Proposition 8.1. See [Section 8](08.md).
 
-5. **Some assumed facts in theta-correspondence.** The following six assumptions are used in [Theorem 14.2](14.md#theorem-142--equality-of-the-complementary-series).
+5. **Reduction to real parameters, (8.3)(a)--(b).** Unitarity passes to the
+   Levi centralizing the imaginary parameter and to its real semisimple
+   factors. The imaginary central character is removed by a unitary twist.
+   **Direct uses:** Lemmas 14.6 and 14.8. The particular type-B root factor is proved
+   separately. See [Section 14](14.md).
+6. **Some assumed facts in theta-correspondence.** The following six assumptions are used in [Theorem 14.2](14.md#theorem-142--equality-of-the-complementary-series).
 
    1. **Lemma 14.1.** The same-rank theta correspondence identifies the
       distinguished orthogonal and metaplectic representations, including
       nonvanishing and the inverse identification. **Direct use:** Theorem 14.2.
-   2. **Section 14, Facts 0–2.** The real-coordinate bounds, the unitarity
-      equivalence after adjoining the specified coordinates, and the low-rank
+   2. **Section 14, Facts 1–2.** The unitarity equivalence after adjoining
+      the specified coordinates and the low-rank
       assertion. **Direct use:** Theorem 14.2.
    3. **Adams–Barbasch induction.** The induction principle used in (14.3).
       **Direct use:** Theorem 14.2.
@@ -50,8 +56,12 @@ the [offline progress report](../../../progress.html) is [admissions.json](admis
 Theorem 14.2 is proved relative to these assumptions for all complex parameters
 on the supplied distinguished isomorphism classes. The construction of the
 oscillator representation and the proofs of the external theorems are not
-asserted. Lemmas 14.6 and 14.8 remain unproved; admitting Fact 0 permits the
-deduction of Theorem 14.2 without their proofs. See [Section 14](14.md).
+asserted. The corrected proof uses the proved Lemma 14.8 and signed
+normalization. An auxiliary rank chosen above the fixed parameter removes
+the orthogonal bound from the deduction of Theorem 14.2 and Corollary 14.12.
+The original orthogonal application in Lemma 14.6 remains unfinished;
+its remaining conditions are proof obligations, not additional admissions.
+See [Section 14](14.md).
 
 </details>
 
@@ -61,5 +71,4 @@ the three case results have axiom reports containing only `propext`,
 `Classical.choice`, and `Quot.sound`. The original Table 6 assertion is
 constructed within the proof, rather than retained as an additional hypothesis.
 The focused verification does not establish whole-project verification.
-The latter remains deferred at the user's request. Theorems 1.4 and 1.5
-remain outstanding.
+Theorems 1.4 and 1.5 remain outstanding.

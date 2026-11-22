@@ -27,10 +27,10 @@ local notation "I₁₂" => (ModelWithCorners.prod 𝓘(ℝ, ↥S₁) 𝓘(ℝ, 
 local notation "firstProjection" => MonoidHom.fst ↥K₁ ↥K₂
 local notation "secondProjection" => MonoidHom.snd ↥K₁ ↥K₂
 
-local instance (A : Type*) [AddCommGroup A] [Module ℂ A] : Module ℝ A :=
+private local instance orthogonalExteriorRealModule (A : Type*) [AddCommGroup A] [Module ℂ A] : Module ℝ A :=
   Module.restrictScalars ℝ ℂ A
 
-local instance (A : Type*) [AddCommGroup A] [Module ℂ A] : IsScalarTower ℝ ℂ A :=
+private local instance orthogonalExteriorScalarTower (A : Type*) [AddCommGroup A] [Module ℂ A] : IsScalarTower ℝ ℂ A :=
   IsScalarTower.restrictScalars ℝ ℂ A
 
 set_option backward.isDefEq.respectTransparency false in

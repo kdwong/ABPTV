@@ -846,12 +846,13 @@
       "theta_parameter_comparison",
       "theta_unitarity_equivalence"
     ],
-    "note": "The unitarity equivalence and theta bijection are proved for all complex parameters on the supplied distinguished isomorphism classes, relative to the listed admissions.",
+    "note": "Both unitarity implications and the theta bijection are proved on the supplied original distinguished isomorphism classes for all complex parameters. Signed normalization derives the absolute real-coordinate bound from the proved ordered-block Lemma 14.8. Choosing the auxiliary rank above the fixed orthogonal parameter proves rank equality without Lemma 14.6.",
     "depends_on": [
       "5.6",
-      "14.1"
+      "14.1",
+      "14.8"
     ],
-    "dependency_note": "Explicit admissions authorized on 20 November 2026: Lemma 14.1, Facts 0(a), 0(b), 1, and 2; Adams–Barbasch's induction principle with (14.3); Li's stable-range and low-rank theorems; the joint-harmonics comparison following (14.4); and Przebinda's infinitesimal-character correspondence (14.5). Their proofs are not formalized. The distinguished families retain their usual signed-permutation parametrization. Lemmas 14.6 and 14.8 remain unproved; their proofs are not required after admission of Fact 0.",
+    "dependency_note": "The agreed admissions remain Lemma 14.1, Facts 1–2, Adams–Barbasch induction, Li stable-range and low-rank theorems, joint harmonics and Przebinda infinitesimal-character correspondence. The supplied original families retain their signed-permutation parametrization. Lemma 14.8 is a proved prerequisite under its stated Section 8/13 inputs. No coordinate bound is independently admitted.",
     "admissions": [
       "14.1",
       "facts-0-2",
@@ -862,41 +863,63 @@
     ]
   },
   "14.6": {
-    "coverage": "none",
+    "coverage": "partial",
     "nodes": [
-      "theta_auxiliary_theorems"
+      "orthogonal_spherical_bound"
     ],
-    "note": "The orthogonal coordinate bound, constant-signature argument, and Casimir comparison remain unformalized.",
+    "note": "The coordinate deduction has been checked with explicit operator hypotheses. Completion under the agreed admissions still requires discharging the long-form Hermitian condition and the original rank-one Cartan comparison; neither is an additional admitted result.",
     "depends_on": [
       "13.10",
-      "13.19"
+      "13.13"
     ],
-    "dependency_note": "The constant-signature argument and the Casimir comparison are also required."
+    "dependency_note": "The accepted inputs remain the Section 8 real-parameter reduction, Theorem 13.10, and factorization (13.12). The two further operator conditions in the current formal deduction are proof obligations, not authorized admissions.",
+    "admissions": [
+      "real-parameter-reduction",
+      "13.10",
+      "13.12"
+    ]
   },
   "14.8": {
-    "coverage": "none",
+    "coverage": "complete",
     "nodes": [
-      "theta_auxiliary_theorems"
+      "metaplectic_coordinate_bound"
     ],
-    "note": "The metaplectic coordinate bound and the required intertwiner comparison remain unformalized.",
+    "note": "The original genuine metaplectic principal-series deduction and its weak coordinate endpoint are proved from the Section 8 reduction, the full original form construction of Theorem 13.10, and factorization (13.12). The original Haar trace proves the required Hermitian symmetry. Proposition 13.18 and canonical ordinary values prove the associated-root simple factor, including zero. Both genuine signs and the prescribed complex-parameter real factor are retained.",
     "depends_on": [
       "12.5",
       "13.7",
-      "13.19",
-      "14.6"
-    ]
+      "13.10",
+      "13.18"
+    ],
+    "admissions": [
+      "real-parameter-reduction",
+      "13.10",
+      "13.12"
+    ],
+    "dependency_note": "The proof reuses the finite reflection obstruction in the proof of Lemma 14.6; it does not assume the full orthogonal conclusion of Lemma 14.6. The compact Frobenius equivalences, positive Haar pairing and actual normalizer action are the existing original constructions. Neither (13.9) nor a rank-one/full-dual comparison is an additional admission."
   },
   "14.12": {
-    "coverage": "none",
+    "coverage": "complete",
     "nodes": [
-      "theta_unitarity_equivalence",
-      "petite_positivity_transfer"
+      "metaplectic_unitarity_detection"
     ],
-    "note": "The theta equivalence is proved relative to the admissions of Theorem 14.2, and positivity transfer is recorded in Proposition 13.21. The deduction of the present metaplectic unitarity-detection assertion remains unformalized.",
+    "note": "Original compact-family detection is proved from Proposition 13.21, admitted spherical detection 13.23, and the corrected theta deduction from the proved Lemma 14.8. The deduction retains the original normalized forms, compact isotypic subspaces and common comparison domain. The orthogonal bound of Lemma 14.6 is not required.",
     "depends_on": [
+      "13.10",
       "13.21",
       "13.23",
       "14.2"
+    ],
+    "dependency_note": "The ordinary-operator identities, normalized-form identifications and equality of irreducible Weyl supports are precisely the prerequisites of the proved Proposition 13.21. The theta invocation is theorem142_unitarizable_of_lemma148; signed normalization and the auxiliary-rank comparison are proved. The agreed theta hypotheses remain explicit. No metaplectic detection assertion is assumed and no extension beyond the supplied form-comparison domain is asserted.",
+    "admissions": [
+      "13.10",
+      "13.12",
+      "13.23",
+      "facts-0-2",
+      "ab-induction",
+      "li-results",
+      "joint-harmonics",
+      "przebinda"
     ]
   }
 }

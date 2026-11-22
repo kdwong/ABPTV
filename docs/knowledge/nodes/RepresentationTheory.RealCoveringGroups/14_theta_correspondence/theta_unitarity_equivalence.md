@@ -14,6 +14,7 @@ uses:
 - unitary_shimura.distinguished_factor
 - unitary_shimura.associated_linear_group
 - unitary_shimura.theta_parameter_comparison
+- unitary_shimura.metaplectic_coordinate_bound
 verification:
   statement: accepted
   proof: accepted
@@ -22,11 +23,12 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaUnitarity
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaMetaplecticUnitarity
   declarations:
   - Langlands.RealCoveringGroups.JointRepresentation.IsUnitarizable
   - Langlands.RealCoveringGroups.JointRepresentation.IsUnitarizableClass
-  - Langlands.RealCoveringGroups.theorem142_unitarizable
-  - Langlands.RealCoveringGroups.theorem142
+  - Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148
+  - Langlands.RealCoveringGroups.theorem142_of_lemma148
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -35,7 +37,7 @@ source:
 generality:
   reviewed: true
   prompt: "Does the formal deduction cover Theorem 14.2 on the specified distinguished families, and are all admitted results and the further parametrization needed for Theorem 1.5 distinguished?"
-  verdict: "Yes. Both implications and the theta bijection cover all complex parameters on the supplied original distinguished isomorphism classes. Lemma 14.1, Facts 0–2, and the named external theta theorems are admitted. Theorem 1.5 additionally uses the parametrization of all irreducibles containing det^(1/2), as stated in its separate corollary."
+  verdict: "Yes. Both implications and the theta bijection cover all complex parameters on the supplied original distinguished isomorphism classes. Lemma 14.1, Facts 1–2, and the named external theta theorems are admitted. The ordered-coordinate bound is the proved Lemma 14.8. Signed normalization gives its absolute real-coordinate consequence; an auxiliary rank chosen above the fixed parameter removes the need for the orthogonal bound of Lemma 14.6. Theorem 1.5 additionally uses the parametrization of all irreducibles containing det^(1/2), as stated in its separate corollary."
 tags:
 - unitary-shimura
 - abptv
@@ -43,12 +45,23 @@ tags:
 
 # Unitarity Equivalence for the Symplectic Shimura Correspondence
 
-**Scope of the formal deduction.** Lemma 14.1 and Facts 0(a), 0(b), 1,
-and 2 are explicitly admitted. Adams–Barbasch's induction principle,
+**Scope of the formal deduction.** Lemma 14.1 and Facts 1 and 2
+are explicitly admitted. Adams–Barbasch's induction principle,
 Li's stable-range and low-rank theorems, Przebinda's infinitesimal-character
 correspondence, and the joint-harmonics comparison are also explicitly
 admitted, as authorized by the owner on 20 November 2026. Their proofs
 are not formalized. Every admission remains a theorem hypothesis.
+
+The ordered-coordinate conclusion of
+[[node:unitary_shimura.metaplectic_coordinate_bound|Lemma 14.8]] is a proved
+prerequisite. Every complex parameter is signed-permutation equivalent to
+one with its real coordinates nonnegative and weakly decreasing, followed
+by its nonreal coordinates. Applying Lemma 14.8 to this real block proves
+that each real coordinate of a unitary rank-$l$ metaplectic constituent
+has absolute value at most $l-1/2$. The normalization preserves repeated
+and zero coordinates. Choosing the auxiliary rank above the fixed
+orthogonal parameter then proves the rank equality without the orthogonal
+bound of Lemma 14.6. Neither coordinate bound is an independent admission.
 
 The spherical orthogonal and specified pseudospherical metaplectic
 distinguished families, with their usual parametrization up to signed
@@ -97,7 +110,12 @@ The equality is in the usual coordinates, for which the
 identity.
 
 **Proof.** Suppose first that \(J_{O(n+1,n)}(\nu)\) is unitarizable.
-Choose an integer \(m\geq n+2\), and put \(N=n+m\). By the
+Choose an integer \(m\geq n+2\) such that
+\[
+|\operatorname{Re}\nu_i|\leq m-1/2\qquad(1\leq i\leq n).
+\]
+Such an integer exists because the parameter has finitely many coordinates.
+Put \(N=n+m\). By the
 [[node:unitary_shimura.theta_auxiliary_theorems|stability and low-rank theorems]],
 \(P_{n,m}(\nu)=J_{O(N+1,N)}(\nu\mid\rho_m)\) is an irreducible low-rank
 unitary representation. Li's classification, in the precise form stated
@@ -116,8 +134,8 @@ If \(l<n\), then \(N-l>m\). The largest coordinate
 \(N-l-1/2\) of \(\rho_{N-l}\) is larger than every coordinate of
 \(\rho_m\). Equality of the signed-permutation orbits therefore makes
 its absolute value the absolute value of a real coordinate of \(\nu\).
-It is larger than \(n-1/2\), contradicting the spherical coordinate
-bound. Hence \(l\geq n\).
+It is larger than \(m-1/2\), contradicting the choice of \(m\).
+Hence \(l\geq n\).
 
 Suppose that \(l>n\). The inequality \(2l\leq n+m\) gives \(l<m\),
 while \(N-l<m\). The coordinate \(m-1/2\) of \(\rho_m\) cannot occur

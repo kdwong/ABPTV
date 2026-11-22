@@ -84,7 +84,7 @@ end LieModule
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
+private local instance finiteCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
   rw [minSmoothness_of_isRCLikeNormedField]
   exact ENat.LEInfty.out⟩
 
@@ -94,7 +94,7 @@ variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LieGroup I ∞ K] [T2Space K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance finiteCartanCompleteSpace : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 /-- Eigenvalues of the actual differentiated action on a nilpotent complex
 Lie subalgebra are exactly the evaluations of its ordinary weights.

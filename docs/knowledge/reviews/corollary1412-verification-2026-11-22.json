@@ -1,0 +1,423 @@
+{
+  "verified": true,
+  "date": "2026-11-22",
+  "scope": "Corrected Theorem 14.2 on supplied original distinguished classes and Corollary 14.12 on the precise original comparison domain",
+  "sources": [
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaParameterComparison.lean",
+      "sha256": "847b5e60090e8c8515b9445cc35650789ff0491a45698315770769c6989d54c2"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealCoordinateNormalization.lean",
+      "sha256": "0258b76847f872a97374b25075db61d19fb697412a039e45c06049ced729a51a"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaMetaplecticUnitarity.lean",
+      "sha256": "3c3b064d049d3bbd062d6df22e1f6543e53a85e4da2f9a54a1c2fcbcc1ba678e"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticUnitarityDetection.lean",
+      "sha256": "779938f1728292759330e3dda7f5a819862834eba2f3df74475c693dd31e5fc3"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean",
+      "sha256": "f9be4188d91857b55b66117f84219cef71fd63305058836d3623adff2db94eaa"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CharacterPrincipalSeriesMultiplicityForms.lean",
+      "sha256": "edecc65a3aaed7f3770767569faf09263fee3c95e2c6e9ba01d2d3ec2d7d15bc"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedPetiteSimpleFactors.lean",
+      "sha256": "23a6d628e292eea5d281976a170051562a0c6f4a0eee85b86c89f1c028904fbe"
+    }
+  ],
+  "checks": [
+    {
+      "source": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaParameterComparison.lean",
+      "sourceSha256": "847b5e60090e8c8515b9445cc35650789ff0491a45698315770769c6989d54c2",
+      "sourceUnchanged": true,
+      "startedUtc": "2026-11-21T20:01:22.567695+00:00",
+      "completedUtc": "2026-11-21T20:02:03.505572+00:00",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "tmp\\cor1412\\correctionlib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaParameterComparison.olean",
+        "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaParameterComparison.lean"
+      ],
+      "exitCode": 0,
+      "containsSorryAx": false,
+      "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\ThetaParameterComparison.847b5e60090e.log",
+      "output": "tmp\\cor1412\\correctionlib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaParameterComparison.olean",
+      "outputSha256": "c0b7b797f41c244cb2c3d52ab776e73e2a33a920f783843fa151e9de5785ee7a",
+      "verificationPassed": true
+    },
+    {
+      "source": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\RealCoordinateNormalization.lean",
+      "sourceSha256": "0258b76847f872a97374b25075db61d19fb697412a039e45c06049ced729a51a",
+      "sourceUnchanged": true,
+      "startedUtc": "2026-11-21T20:20:45.179579+00:00",
+      "completedUtc": "2026-11-21T20:21:16.894253+00:00",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "tmp\\cor1412\\correctionlib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\RealCoordinateNormalization.olean",
+        "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\RealCoordinateNormalization.lean"
+      ],
+      "exitCode": 0,
+      "containsSorryAx": false,
+      "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\RealCoordinateNormalization.0258b76847f8.log",
+      "output": "tmp\\cor1412\\correctionlib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\RealCoordinateNormalization.olean",
+      "outputSha256": "4776136b78a96e7212987d6cf999ce0603a3be4fc63e575d855f6ce55b683366",
+      "verificationPassed": true
+    },
+    {
+      "source": "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaMetaplecticUnitarity.lean",
+      "sourceSha256": "9fd54db3adbe6eae13796f0356fed923d58e32268506f8f539ccd4b1152a3b5b",
+      "sourceUnchanged": true,
+      "startedUtc": "2026-11-21T20:29:28.042987+00:00",
+      "completedUtc": "2026-11-21T20:30:03.618623+00:00",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "tmp\\cor1412\\correctionlib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaMetaplecticUnitarity.olean",
+        "LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaMetaplecticUnitarity.lean"
+      ],
+      "exitCode": 0,
+      "containsSorryAx": false,
+      "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\ThetaMetaplecticUnitarity.9fd54db3adbe.log",
+      "output": "tmp\\cor1412\\correctionlib\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\ThetaMetaplecticUnitarity.olean",
+      "outputSha256": "313360f5df15dbacfe23bd99771cca451d2a98ae7e75a8fa8c477946c159fbd4",
+      "verificationPassed": true
+    },
+    {
+      "source": "tmp\\cor1412\\MetaplecticUnitarityDetectionCorrected.lean",
+      "sourceSha256": "1d21b4cb494a74b44dabe907a5995777b3ba23705dc8bd9e0b18b674270d664a",
+      "sourceUnchanged": true,
+      "startedUtc": "2026-11-21T20:32:15.361372+00:00",
+      "completedUtc": "2026-11-21T20:33:15.444940+00:00",
+      "command": [
+        "lean",
+        "-j1",
+        "tmp\\cor1412\\MetaplecticUnitarityDetectionCorrected.lean"
+      ],
+      "exitCode": 0,
+      "containsSorryAx": false,
+      "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\MetaplecticUnitarityDetectionCorrected.1d21b4cb494a.log",
+      "output": null,
+      "outputSha256": null,
+      "verificationPassed": true
+    }
+  ],
+  "installedDetectionMatchesCheckedDraft": false,
+  "provedPrerequisites": [
+    "Original Lemma 14.8 with both genuine signs",
+    "Signed normalization of finite complex parameters",
+    "Auxiliary rank comparison with rank chosen above the fixed parameter",
+    "Proposition 13.21 on original forms and compact multiplicities"
+  ],
+  "admissions": [
+    "Section 8 real-parameter reduction through Lemma 14.8",
+    "Full Theorem 13.10",
+    "Factorization (13.12)",
+    "Theorem 13.23 on the full spherical petite family",
+    "Lemma 14.1 for the same-rank bijection",
+    "Section 14 Facts 1–2",
+    "Adams–Barbasch induction",
+    "Li stable-range and low-rank theorems",
+    "Joint harmonics",
+    "Przebinda infinitesimal-character comparison"
+  ],
+  "independentAdjointIdentityAssumed": false,
+  "independentRankOneComparisonAssumed": false,
+  "orthogonalCoordinateBoundRequired": false,
+  "metaplecticDetectionAssumed": false,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "wholeProjectBuild": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "startedUtc": "2026-11-22T00:51:33.533586+00:00",
+    "completedUtc": "2026-11-22T01:06:33.526493+00:00",
+    "exitCode": 0,
+    "scope": "Complete default project build",
+    "moduleCount": 2107,
+    "sourceCount": 2566,
+    "sourceUnchanged": true,
+    "changedSources": [],
+    "missingModules": [],
+    "log": "C:\\Users\\kayue\\Desktop\\ABPTV\\Langlands\\lean\\tmp\\cor1412\\full-project-build-20261122.log",
+    "sourceManifestSha256": "e2c4bcdc66fd96e31ee45f0847de6664e2822f153c3172fc0adf7ed406a57acc",
+    "jobCount": 11154
+  },
+  "publicationChecks": {
+    "pythonTests": {
+      "command": "python -X utf8 -m pytest tests -q",
+      "exitCode": 0,
+      "passed": 111,
+      "durationSeconds": 16.48,
+      "log": "lean/tmp/cor1412/python-tests-final.log"
+    },
+    "designLint": {
+      "command": "python -X utf8 scripts/lint_design.py",
+      "exitCode": 1,
+      "preexistingFindings": 50,
+      "newFindingsInTouchedFiles": 0,
+      "log": "lean/tmp/cor1412/design-lint-final.log"
+    },
+    "knowledge": {
+      "errors": 0,
+      "warnings": 125,
+      "log": "lean/tmp/cor1412/blueprint-publication.log"
+    },
+    "reverseReferences": {
+      "matched": 5169,
+      "markdownOnly": 115,
+      "leanOnly": 407,
+      "crossMismatches": 0,
+      "log": "lean/tmp/cor1412/blueprint-publication.log"
+    },
+    "warningsReviewed": "The existing torus sorry-tracker notices and one-sided references are retained; current principal metaplectic, theta and detection declarations have matching references. Source-local citation and application-reference warnings do not add proof hypotheses.",
+    "blueprint": {
+      "site": "C:\\Users\\kayue\\Desktop\\ABPTV\\tmp\\site",
+      "sourceDigestSha256": "ff4a931e0fe83999c39a58fa16450c0a86d670c237258bb56a2c4614ac7953cd",
+      "generatedAtUtc": "2026-11-21T23:26:10.329804+00:00",
+      "reviewedMathematicalSourcesMatch": true,
+      "matchedSourceCount": 63,
+      "scope": "Lean, nodes, staged entries and paper sources in the reviewed checkpoint; later verification metadata does not change the mathematical sources."
+    }
+  },
+  "axiomReports": [
+    {
+      "declaration": "Langlands.RealCoveringGroups.theta_auxiliary_rank_eq_of_real_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_auxiliary_rank_real_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.eq_abs_re_or_neg_abs_re_of_im_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_signed_real_coordinate_block",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.real_coordinate_bound_of_signed_ordered_blocks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_of_metaplectic_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_of_lemma148",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.corollary1412",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "reviewChecklist": {
+    "source": "docs/03-review-checklist.md",
+    "conventionsRead": [
+      "topics",
+      "stable identifiers",
+      "references",
+      "faithfulness",
+      "naming"
+    ],
+    "correctedProofIntroducesMathematicalDefinitions": false,
+    "originalRepresentationObjectsRetained": true,
+    "existingDefinitionsInRequiredPrerequisites": "Original isometry subgroup, original SphericalFPP assertion and reduced-word factors retain their stated mathematical definitions and their separate partial application status.",
+    "conversionGlossariesReviewed": true,
+    "principalReferencesReviewed": true,
+    "newSorryOrAxiomDeclarations": false,
+    "maximumNewSourceLines": 443,
+    "newDesignLintFindings": 0,
+    "wholeProjectGate": "passed"
+  },
+  "privateInstanceOnlyDifferences": [
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaMetaplecticUnitarity.lean",
+      "currentSha256": "3c3b064d049d3bbd062d6df22e1f6543e53a85e4da2f9a54a1c2fcbcc1ba678e",
+      "focusedSha256": "9fd54db3adbe6eae13796f0356fed923d58e32268506f8f539ccd4b1152a3b5b",
+      "difference": "Only explicit private names for the same two canonical local instances. All principal statements and proofs are identical.",
+      "normalizedSourceEqual": true
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticUnitarityDetection.lean",
+      "currentSha256": "779938f1728292759330e3dda7f5a819862834eba2f3df74475c693dd31e5fc3",
+      "focusedSha256": "1d21b4cb494a74b44dabe907a5995777b3ba23705dc8bd9e0b18b674270d664a",
+      "difference": "Only explicit private names for the same two canonical local instances. All principal statements and proofs are identical.",
+      "normalizedSourceEqual": true
+    }
+  ],
+  "canonicalImportCorrections": {
+    "scope": "Private names for existing canonical local instances; every principal mathematical statement and proof is unchanged.",
+    "sources": [
+      {
+        "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaUnitarity.lean",
+        "sha256": "8b591a4d118af15db4e0836a6d8da23f4508c28b2030eef88d6543c3b3ec93c8"
+      },
+      {
+        "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalProductExteriorReduction.lean",
+        "sha256": "854740e8de39dc6797a01c2efe417fb417d4c1827ed0ec21c869c22827ce89aa"
+      },
+      {
+        "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteRepresentationCartanWeights.lean",
+        "sha256": "90609aab931d542de159d458603706c17409060174692825ced42c224b9812a3"
+      },
+      {
+        "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComponentCharacterPetiteTypes.lean",
+        "sha256": "f408b0faba4ceb0936608f83e1fd31b621a17710cf8fa5490063a1549dad75f9"
+      },
+      {
+        "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInducedSimpleSubquotient.lean",
+        "sha256": "aa4c05ae71518f4aea55ed822d4d140f12e6fcd4fb72dedf92154862487f5a4e"
+      }
+    ]
+  },
+  "installedDetectionMatchesCheckedDraftAfterPrivateInstanceNaming": true,
+  "canonicalAxiomReports": [
+    {
+      "declaration": "Langlands.RealCoveringGroups.corollary1412",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.eq_abs_re_or_neg_abs_re_of_im_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_auxiliary_rank_real_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_signed_real_coordinate_block",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.real_coordinate_bound_of_signed_ordered_blocks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_of_lemma148",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_of_metaplectic_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theta_auxiliary_rank_eq_of_real_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

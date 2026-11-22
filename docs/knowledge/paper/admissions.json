@@ -2,7 +2,7 @@
   {
     "id": "13.10",
     "title": "Theorem 13.10",
-    "statement": "The distinguished irreducible module and its invariant Hermitian form are obtained from the normalized long intertwining operator.",
+    "statement": "The distinguished irreducible module and its invariant Hermitian form are obtained from the normalized long intertwining operator, including the Hermitian-dual parameter comparison, the original invariant-form construction and the normalized compact-multiplicity form identifications.",
     "number": "13.10"
   },
   {
@@ -22,6 +22,11 @@
     "statement": "The normalized induction identities and unitarity equivalences (8.2)(a) and (8.3)(a)."
   },
   {
+    "id": "real-parameter-reduction",
+    "title": "Reduction to real parameters, (8.3)(a)-(b)",
+    "statement": "Unitarity passes to the Levi centralizing the imaginary parameter and to its real semisimple factors; the imaginary central character is removed by a unitary twist."
+  },
+  {
     "id": "14.1",
     "group": "theta-correspondence",
     "title": "Lemma 14.1",
@@ -31,8 +36,8 @@
   {
     "id": "facts-0-2",
     "group": "theta-correspondence",
-    "title": "Section 14, Facts 0–2",
-    "statement": "The real-coordinate bounds, the unitarity equivalence after adjoining the specified coordinates, and the low-rank assertion."
+    "title": "Section 14, Facts 1–2",
+    "statement": "The unitarity equivalence after adjoining the specified coordinates and the low-rank assertion."
   },
   {
     "id": "ab-induction",

@@ -57,7 +57,7 @@ variable (dV : g →ₗ⁅ℂ⁆ Module.End ℂ (smoothLocallyFinitePart IK (coi
 local notation "A" => jointActionAlgebra ρG dG
 local notation "κ" => jointActionCompactHom ρG dG
 
-local instance (P : Submodule A W) : AddCommGroup P :=
+local instance compactSubquotientSubmoduleAddCommGroup (P : Submodule A W) : AddCommGroup P :=
   Submodule.addCommGroup (R := A) (M := W) P
 
 set_option backward.isDefEq.respectTransparency false in

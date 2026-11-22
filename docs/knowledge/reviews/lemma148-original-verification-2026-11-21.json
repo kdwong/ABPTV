@@ -1,0 +1,54 @@
+{
+  "currentCertificate": false,
+  "supersededBy": "lemma148-section13-verification-2026-11-22.json",
+  "correction": "Historical conditional verification only. Extra admissions of (13.9) and the original rank-one comparison were not authorized; previous completion claims under the agreed hypotheses are withdrawn. See the current corrected sources and reports.",
+  "verified": true,
+  "verifiedUtc": "2026-11-21T10:35:08.318734+00:00",
+  "result": "Original normalized metaplectic principal-series statements of Lemma 14.8",
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean",
+  "sha256": "5f78e0e5053c6e559659605fc37d2a6a6e850a992539132eebc7870f5b012c50",
+  "declarations": [
+    "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+    "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le"
+  ],
+  "originalObjects": {
+    "groups": "Prescribed connected covering groups of the real symplectic matrix groups",
+    "inducingTypes": "Genuine representations of the original covering Cartans",
+    "unitarity": "IsUnitarizableDistinguishedConstituent on normalizedPrincipalSeries and normalizedPrincipalSeriesLieAction",
+    "operatorSpace": "The original CompactMultiplicity of the real metaplectic factor"
+  },
+  "admittedResults": [
+    "(8.3)(a)-(b)",
+    "Theorem 13.10",
+    "(13.9)",
+    "(13.12)"
+  ],
+  "suppliedProvedComparisons": [
+    "Lemma 12.5 reflection identification",
+    "Lemma 13.7 and Corollary 13.19 ordinary simple-operator comparison"
+  ],
+  "ordinaryDomain": "Nonnegative real reduced-word coroot arguments",
+  "axiomReports": 12,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "freshPrerequisite": {
+    "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedConstituentActions.lean",
+    "sha256": "6a66d46beccbba4cc7936ab7bca44b9e51a6dff99a01c658a697a17dcb4bd461",
+    "verification": "Current source rechecked before the joint check"
+  },
+  "jointCheckIncludes": [
+    "Both original statements",
+    "All five reflection-deduction declarations",
+    "Corollary 14.12",
+    "Proposition 13.21",
+    "Theorem 14.2 pointwise equivalence"
+  ],
+  "logs": {
+    "original": "LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean:130:0: warning: automatically included section variable(s) unused in theorem `Langlands.RealCoveringGroups.lemma148_original_metaplectic`:\n  [ConnectedSpace E₀]\n  [ConnectedSpace E₁]\n  [FiniteDimensional ℂ V₁]\n  hC₀\n  hC₁\n  hδ₀\n  hδ₁\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ConnectedSpace E₀] [ConnectedSpace E₁] [FiniteDimensional ℂ V₁] hC₀ hC₁ hδ₀ hδ₁ in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nLanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean:194:0: warning: automatically included section variable(s) unused in theorem `Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le`:\n  [ConnectedSpace E₀]\n  [ConnectedSpace E₁]\n  [FiniteDimensional ℂ V₁]\n  hC₀\n  hC₁\n  hδ₀\n  hδ₁\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [ConnectedSpace E₀] [ConnectedSpace E₁] [FiniteDimensional ℂ V₁] hC₀ hC₁ hδ₀ hδ₁ in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'Langlands.RealCoveringGroups.lemma148_original_metaplectic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "joint": "'Langlands.RealCoveringGroups.lemma148_original_metaplectic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.exists_negative_direction_of_not_nonnegative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.reflection_multiplicity_fpp_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.metaplectic_simple_coroot_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.lemma148_first_real_coordinate_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Langlands.RealCoveringGroups.corollary1412' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.petite_positivity_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Langlands.RealCoveringGroups.theorem142_unitarizable' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "wholeProjectBuildClaimed": false
+}

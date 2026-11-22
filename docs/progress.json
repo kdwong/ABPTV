@@ -70,6 +70,40 @@
   ],
   "events": [
     {
+      "date": "2026-11-22",
+      "title": "Corrected Lemma 14.8 and Corollary 14.12 from the agreed hypotheses",
+      "description": "The original long-form symmetry and associated-root rank-one factor are derived from the accepted Section 13 results. The original Lemma 14.8, both genuine signs and its weak endpoint passed verification. Proved signed normalization and a sufficiently large auxiliary rank yield Theorem 14.2 without the unfinished orthogonal bound. Corollary 14.12 follows from Proposition 13.21 and admitted full spherical detection 13.23, on the precise original comparison domain. Section 14 auxiliary admissions are Facts 1–2 only.",
+      "verification_record": "docs/knowledge/reviews/corollary1412-verification-2026-11-22.json"
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Additional Section 14 operator conditions remain proof obligations",
+      "description": "The separately listed admissions of (13.9) and the rank-one compact-picture comparison are withdrawn. The checked deductions still contain corresponding hypotheses, which must be discharged from the agreed inputs and verified Section 13 results. Completion labels for 14.6, 14.8, and the full dependence of 14.12 have been corrected pending that work. No publication has occurred.",
+      "verification_record": "docs/knowledge/reviews/section14-hypothesis-correction-2026-11-21.md"
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Section 14 auxiliary admissions reduced to Facts 1–2",
+      "description": "Facts 0(a) and 0(b) are the coordinate bounds supplied by Lemmas 14.6 and 14.8, under their stated hypotheses. The independent auxiliary admissions are now Fact 1, the unitarity equivalence after adjoining the specified coordinates, and Fact 2, the low-rank assertion. The cited external theta theorems retain their separate admitted status."
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Historical conditional check: Corollary 14.12 verified from positivity transfer and theta unitarity",
+      "description": "Superseded completion claim. These earlier checks retained extra operator conditions whose discharge was not established. The current corrected metaplectic and theta deductions are recorded on 22 November; the original orthogonal argument remains unfinished. The original metaplectic compact-family detection equivalence is proved by invoking Proposition 13.21 and Theorem 14.2 with their precise hypotheses. Theorem 13.23 remains admitted on the full spherical petite family. Original normalized forms, isotypic subspaces, and the common comparison domain are retained.",
+      "verification_record": "docs/knowledge/reviews/corollary1412-verification-2026-11-21.json"
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Historical conditional check: Lemma 14.8 verified from the reflection obstruction of Lemma 14.6",
+      "description": "Superseded completion claim. These earlier checks retained extra operator conditions whose discharge was not established. The current corrected metaplectic and theta deductions are recorded on 22 November; the original orthogonal argument remains unfinished. Both coordinate obstructions and the weak endpoint are proved directly for the distinguished subquotient of the original normalized metaplectic principal series, with genuine inducing types and the actual real-factor compact multiplicity. The prescribed reflection comparisons and Section 8/13 hypotheses are retained. Theorem 14.2 and Fact 0(b) are not used.",
+      "verification_record": "docs/knowledge/reviews/lemma148-original-verification-2026-11-21.json"
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Historical conditional check: Spherical FPP and Lemma 14.6 verified",
+      "description": "Superseded completion claim. These earlier checks retained extra operator conditions whose discharge was not established. The current corrected metaplectic and theta deductions are recorded on 22 November; the original orthogonal argument remains unfinished. Spherical FPP is proved for every split real linear root type and yields Lemma 14.6 for the original full orthogonal group with complex parameters, relative to the explicitly admitted Section 8 and Section 13 results. The thirteen proof tasks and forty-four focused draft checks passed; the required permanent modules and mathematical entries are linked. Lemma 14.8 and the remaining assertions of M6 retain their separate statuses."
+    },
+    {
       "date": "2026-11-21",
       "title": "Proposition 12.11 verified in permanent sources",
       "description": "Proposition 12.11 is proved in its permanent original-cover formulation. Admitted results are recorded in docs/knowledge/paper/admissions.md. The entire Admitted results section is collapsed by default; its theta-correspondence entry displays all six facts when the section is expanded."
@@ -782,23 +816,24 @@
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-21T14:04+08:00",
-    "source_digest": "ef143c70cbe36bb8757b161738aa23c93afaaea93943c695d2e4f02e159ef5fd",
+    "recorded_at": "2026-11-22T09:08+08:00",
+    "source_digest": "afc4b2782f08b58a510b38ef04f904a6165b84520c966aa2babf9f86f93e4b76",
     "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
       "formalized": 12,
       "conjecture": 2,
       "partial": 2,
       "proved": 29,
-      "proved-with-admissions": 10,
+      "proved-with-admissions": 12,
       "paper-input": 3,
-      "not-formalized": 3
+      "not-formalized": 1
     },
     "paper_total": 61,
     "counts": {
-      "proved": 422,
+      "proved": 424,
       "formalized": 32,
-      "staged": 61
+      "staged": 61,
+      "blocked": 2
     },
     "excluded_expository_topics": 1,
     "section_counts": {
@@ -862,7 +897,8 @@
       },
       "14": {
         "staged": 2,
-        "proved": 2
+        "proved": 4,
+        "blocked": 2
       }
     }
   },
