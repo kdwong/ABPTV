@@ -1,0 +1,90 @@
+{
+  "verified": true,
+  "completed_utc": "2026-11-23T06:08:43+00:00",
+  "lean": "leanprover/lean4:v4.33.0",
+  "verification": "Lean checked the general theorem and the orthogonal application. The transitive axioms below are from #print axioms.",
+  "build_command": "lake build LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original",
+  "scope": "The general spherical FPP for the prescribed split real group and the original odd orthogonal application, including the weak endpoint.",
+  "section_8": "The orthogonal deduction takes the real-parameter reduction (8.3) with its inherited paired Cartan coordinates as a hypothesis.",
+  "general_theorem_and_supporting_proofs_lines": 821,
+  "general_declaration_body_lines_including_the_preexisting_adjoint_module": 989,
+  "including_orthogonal_proofs_lines": 971,
+  "all_added_fpp_and_orthogonal_source_lines_including_relocated_definitions": 2261,
+  "line_count_method": "Physical lines of theorem and lemma values, including the line opening the proof and all continuation lines. The gross source count also includes imports, statements, comments, blank lines, and moved definitions.",
+  "axioms": {
+    "Langlands.RealCoveringGroups.SphericalFPP": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.OriginalSpherical.exists_frobenius_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.original_derived_cartan_rankOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.exists_derived_adjoint_cartan_factors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.sphericalFPP": [
+      "Classical.choice",
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.lemma146_original_orthogonal": [
+      "Classical.choice",
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.h146": [
+      "Classical.choice",
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": {
+    "lean/LanglandsLean/AlgebraicGroups/RootData/PositiveBaseSupport.lean": "d1f2a97a8a2a30de9030b59e0c4529bf19d45eddc9a720405b1bcedf72ecb95a",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexifiedDerivedAdjoint.lean": "6ef830c9aa4067916872cda77164e78858848bc71c30ac09590e23d01308fff4",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricBorelCartanIntersection.lean": "2aea5bfced32afc46084ef0eb7bdb1fffd6dee3250ce69354b0f701af417fa73",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricSpecifiedSphericalComparison.lean": "eecb073b313bc0d6c7518fd16a37d9935a0cbad133f4715af0a50da7f4ce199f",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothComplexifiedDerivedAdjoint.lean": "a004e1b790809c71e6d9e36a603381fac794608ef0a5b49d8ffe52dd85eddf9b",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/DerivedAdjointCartanFactors.lean": "9a2aec4987c544a209c2acca0645ef315e575eadc01b2a8e3e91bf165f4bf662",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/DerivedCartanParameter.lean": "0027692260cf2d649fcf75da5fdd3d5acbc1b242aea5ce467eea7c67cc618b0d",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/FiniteCartanReflectionFactors.lean": "b073a7eda6e707cff646a1f6bb1eef1781e3002e18c2012c1bfc39edfb79e568",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/HarishChandraFPP.lean": "f1bcaae9c653e7db3355f590955fc8c7f5a097e7e708d3491c5d589565d00d76",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/HarishChandraTypeB.lean": "3c0b3228c332d6828eadb27cf6d91e75f06ba7cca2656479d8e13f061d284d13",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Lemma146Original.lean": "aedc2a1cdd76eae94f02c71a1c343e0fdaafbf7c7004864c3c6abcedb1e473c4",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalCartanIntegral.lean": "b25b72d838ab3830443b497e19d0dbeba93898c71cadb7a8da270ccead9afe01",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalDerivedCartanOrbit.lean": "25134782b1f7333c44eea158b98850a04e5ac3ab1ec4348b3ce6e837ea522c04",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalFactorizationCartan.lean": "7b1f9301e29e0c8ba8e10ac97a13c40345830b4b0b14241d5ea3a5f1b2039767",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalGeometricParameters.lean": "27780ff783faff49bf62ab21d467fd1f4ab9e5b87289ba3161c21d08d6e818b8",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalMultiplicityFPP.lean": "3ab50cb02a9201a41fbd20ad6fe34d4083ec645071a1e16113e0e70820606f95",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalMultiplicityIntegral.lean": "02cae2e90111d89901c6e609ffcadafc4e5f987ea5186ce953bc3df66d4dac40",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalSimpleIntegral.lean": "6dd775ac6197374e6e661b1baa0796b7c52cb1cdc6f29ab2d06fbdd7139a6579",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalSphericalConstituent.lean": "b92e4fb3955eeed95fc7ff153d0b94283b3f354b44b84544ea8b7ecb005203b1",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalSphericalFPP.lean": "9385eb658bdac5b9b8c98f0ddbb6b0dbad5eac12d2d9264a216ca19cbec5b981",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalTypeBCoroots.lean": "fac29d269c923a5c7555b4175f47c8873e5dfdd2c856cbc6d115c5aebefced0b",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Section13SphericalIntertwiners.lean": "12ff5e0379fcca93bd021a6328e8645aa1dd5c135d33e1d8b281ba4abcab7249",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/TypeBPositiveCoroots.lean": "d907c9dc184c85d60762593647a1f8b3535fbaa906ee975655cfc9aad4938d21"
+  },
+  "source_sha256_newlines": "LF",
+  "checked_crlf_source_sha256": {
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/DerivedCartanParameter.lean": "6904df704fa1e39a75ae6a00d4776b734bc311df69bd8e6d1438510e14ae8fbd",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalCartanIntegral.lean": "543ea8f9749f7c9d9ae7f060b82ed8cf47f97ce5cda69727ffe572c74f7249c8",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalMultiplicityIntegral.lean": "490d17de4406c07c9b3c5aa35e2999883739b0f8d61c103d9eb261ef9269a937"
+  }
+}

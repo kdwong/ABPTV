@@ -2,7 +2,7 @@
 id: unitary_shimura.classical_injection
 title: The Classical Unitary Shimura Injection
 kind: theorem
-status: staged
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -13,6 +13,16 @@ uses:
 - unitary_shimura.classical_real_inclusion
 - unitary_shimura.complex_parameter_reduction
 - unitary_shimura.distinguished_factor
+verification:
+  statement: accepted
+  proof: accepted
+  alignment: aligned
+lean:
+  repository: langlands
+  modules:
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem14
+  declarations:
+  - Langlands.RealCoveringGroups.theorem14
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -85,6 +95,10 @@ linear isomorphism, so its complexified transpose \(D^t\) is injective.
 Its restriction to the nonlinear complementary-series set is therefore
 an injection into the stated linear complementary-series set.
 \(\square\)
+
+The Lean statement proves the displayed pointwise implication using Theorem
+13.24 and the admitted forward reduction of Section 8. The injectivity of the
+Cartan transpose is `parameterComparison_injective`.
 
 ## Remarks
 

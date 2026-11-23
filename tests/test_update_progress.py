@@ -3,9 +3,11 @@ from __future__ import annotations
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
+from scripts.lean_dependency_audit import audit
 from scripts import update_progress as progress
 
 
@@ -44,17 +46,33 @@ def test_duplicate_identity_and_missing_status_are_rejected(tmp_path: Path) -> N
         progress.read_entries(tmp_path)
 
 
-def test_page_is_complete_without_scripts_and_has_no_network_dependencies(tmp_path: Path) -> None:
+def test_page_embeds_the_dependency_graph_and_has_no_network_dependencies(tmp_path: Path) -> None:
     _entry(tmp_path, identity="example.first", title="A & B <script>alert(1)</script>",
            status="proved")
     _entry(tmp_path, identity="example.second", title="Pending theorem & <script>alert(1)</script>", status="staged",
            area="staged")
     paper = tmp_path / "docs/knowledge/paper"
     paper.mkdir()
-    (paper / "04.md").write_text("# 4. Roots\n\n## Lemma 4.1 — Root assertion\n", encoding="utf-8")
+    (paper / "04.md").write_text(
+        "# 4. Roots\n\n## Lemma 4.1 — Root assertion\n\n## Lemma 4.2 — Comparison\n"
+        "\n## Lemma 4.3 — Application\n",
+        encoding="utf-8")
     (paper / "status.json").write_text(json.dumps({"4.1": {
         "coverage": "partial", "nodes": ["example.first", "example.second"],
-        "note": "The full assertion remains incomplete.", "depends_on": []}}), encoding="utf-8")
+        "note": "The full assertion remains incomplete.", "depends_on": []}, "4.2": {
+        "coverage": "none", "note": "The comparison is pending.",
+        "depends_on": [{"number": "4.1", "part": "case A & B"}]}, "4.3": {
+        "coverage": "none", "note": "The application is pending."}}), encoding="utf-8")
+    (paper / "lean-dependencies.json").write_text(json.dumps({
+        "supporting": {}, "witnesses": {
+            "4.1": ["root"], "4.2": ["comparison"], "4.3": ["application"],
+        },
+        "scope": {"numbered_results": 3},
+        "edges": [
+            {"from": "4.1", "to": "4.2", "type": ["comparison", "root"]},
+            {"from": "4.2", "to": "4.3", "arguments": [["application", "hComparison"]]},
+        ],
+    }), encoding="utf-8")
     page = progress.render_page(tmp_path, tmp_path / "saved" / "progress.html",
                                 {"summary": "A precise summary", "checks": [], "events": []},
                                 updated="2026-11-05T22:00+08:00")
@@ -63,24 +81,68 @@ def test_page_is_complete_without_scripts_and_has_no_network_dependencies(tmp_pa
     assert 'A precise summary' not in page
     assert '<table' not in page
     assert 'id="sections"' not in page and 'id="staged"' not in page
-    assert '<script>' not in page
     assert 'href="../docs/knowledge/staged/' in page
     assert 'A &amp; B &lt;script&gt;' in page
     assert 'href="../docs/knowledge/' in page
     assert 'fetch(' not in page
     assert '<link ' not in page
     assert '2026-11-05T22:00+08:00' in page
+    assert page.index('id="verification"') < page.index('id="dependency-graph"')
+    graph = page.split('id="dependency-graph"', 1)[1]
+    assert graph.count('<svg ') == 1
+    svg = ElementTree.fromstring(graph[graph.index('<svg '):graph.index('</svg>') + len('</svg>')])
+    namespace = {"svg": "http://www.w3.org/2000/svg"}
+    arrows = {group.find("svg:title", namespace).text: group.find(".//svg:path", namespace)
+              for group in svg.findall(".//svg:g[@class='edge']", namespace)}
+    assert "stroke-dasharray" in arrows["4.1->4.2"].attrib
+    assert "stroke-dasharray" not in arrows["4.2->4.3"].attrib
+    assert 'Lemma 4.1 → Lemma 4.2 | Lean statement · comparison uses root' in graph
+    assert 'Lemma 4.2 → Lemma 4.3 | Explicit proof hypothesis · application uses hComparison' in graph
+    assert 'case A &amp; B' not in graph
+    assert 'Lemma 4.1 (case A &amp; B) — full result not formalized' in page
+    assert 'href="#paper-result-4-1"' in graph and 'href="#paper-result-4-2"' in graph
 
     class Resources(HTMLParser):
         def handle_starttag(self, tag, attrs):
             attributes = dict(attrs)
             assert not (tag == "script" and "src" in attributes)
-            for attribute in ("src", "href"):
+            for attribute in ("src", "href", "xlink:href"):
                 assert not attributes.get(attribute, "").startswith(("http:", "https:", "//"))
 
     parser = Resources()
     parser.feed(page)
     parser.close()
+
+
+def test_lean_dependencies_distinguish_shared_results_and_explicit_arguments():
+    declarations = {
+        name: {"type": types, "value": values, "used_parameters": parameters,
+               "module": "LanglandsLean.Example", "sorry": False}
+        for name, types, values, parameters in [
+            ("boundA", [], ["helperA"], []),
+            ("helperA", [], ["positivity"], []),
+            ("boundB", [], ["positivity"], []),
+            ("positivity", [], [], []),
+            ("equivalence", ["boundA"], [], ["hB"]),
+        ]
+    }
+    mapping = {
+        "numbered": {"14.2": ["equivalence"], "14.6": ["boundA"], "14.8": ["boundB"]},
+        "supporting": {"pos": {"label": "Positivity", "declarations": ["positivity"]}},
+        "arguments": [["14.8", "equivalence", "hB"]],
+    }
+    report = audit(declarations, mapping,
+                   {"14.2": {}, "14.6": {}, "14.8": {"depends_on": ["14.6"]}})
+    edges = {(edge["from"], edge["to"]): edge for edge in report["edges"]}
+    assert ("14.6", "14.8") not in edges
+    assert edges["pos", "14.6"]["value"] == ("boundA", "helperA", "positivity")
+    assert edges["pos", "14.8"]["value"] == ("boundB", "positivity")
+    assert edges["14.6", "14.2"]["type"] == ("equivalence", "boundA")
+    assert edges["14.8", "14.2"]["arguments"] == [["equivalence", "hB"]]
+    assert "value" not in edges["14.8", "14.2"]
+    assert report["comparison"]["paper_only"] == [
+        {"from": "14.6", "to": "14.8", "scope": "", "reachable_in_graph": False},
+    ]
 
 
 def test_section_aliases_are_combined_and_expository_topics_are_not_assertions(tmp_path):

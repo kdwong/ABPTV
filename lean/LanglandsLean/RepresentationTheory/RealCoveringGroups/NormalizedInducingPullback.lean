@@ -1,4 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
+import Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # Normalization under the original Cartan maps
@@ -62,4 +63,42 @@ theorem normalizedInducingRepresentation_comp_eq_of_cartan_maps
     Complex.exp ((ν.comp e.toLinearMap + ρhat) (loghat b).toAdd) • δ (pM (mhat b)) v
   rw [harg, hm]
 
+/-- Projection of the inducing subgroup across a finite kernel preserves
+the normalized spherical inducing character for every complex parameter.
+The descended split logarithm has the same target and positive roots. -/
+theorem exists_sphericalInducing_descend_of_finite_kernel
+    {G G' A M : Type*} [Group G] [Group G'] [Group M]
+    [AddCommGroup A] [Module ℝ A]
+    (p : G →* G') [Finite p.ker] (B : Subgroup G)
+    (m : B →* M) (logA : B →* Multiplicative A) :
+    let q := (p.comp B.subtype).rangeRestrict
+    ∃ l : (p.comp B.subtype).range →* Multiplicative A,
+      l.comp q = logA ∧
+      ∀ roots ν, (normalizedInducingRepresentation (1 : (p.comp B.subtype).range →* M) l
+        (Representation.trivial ℂ M ℂ) roots ν).comp q =
+          normalizedInducingRepresentation m logA (Representation.trivial ℂ M ℂ) roots ν := by
+  intro q
+  let f : q.ker → p.ker := fun x ↦ ⟨x.val.val, congrArg Subtype.val x.property⟩
+  have hf : Function.Injective f := by
+    intro x y h
+    have he := congrArg (fun z : p.ker ↦ (z : G)) h
+    exact Subtype.ext (Subtype.ext he)
+  let : Finite q.ker := Finite.of_injective f hf
+  let : IsAddTorsionFree A := IsAddTorsionFree.of_isTorsionFree ℝ A
+  have hker : q.ker ≤ logA.ker := by
+    intro x h
+    let z : q.ker := ⟨x, h⟩
+    have hz : IsOfFinOrder x := q.ker.subtype.isOfFinOrder (isOfFinOrder_of_finite z)
+    exact (logA.isOfFinOrder hz).eq_one'
+  let hq := (p.comp B.subtype).rangeRestrict_surjective
+  let l := q.liftOfSurjective hq ⟨logA, hker⟩
+  have hl : l.comp q = logA :=
+    q.liftOfRightInverse_comp _ (Function.rightInverse_surjInv hq) ⟨logA, hker⟩
+  refine ⟨l, hl, fun roots ν ↦ ?_⟩
+  ext b
+  have hb : l (q b) = logA b := DFunLike.congr_fun hl b
+  simp [normalizedInducingRepresentation, hb, Representation.trivial]
+
 end Langlands.RealCoveringGroups
+
+#print axioms Langlands.RealCoveringGroups.exists_sphericalInducing_descend_of_finite_kernel

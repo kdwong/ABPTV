@@ -192,6 +192,25 @@ theorem isUnitarizable_comp_iff_of_surjective {K' : Type*} [Group K']
   · rintro ⟨b, hbK, hbL⟩
     exact ⟨b, fun k v w ↦ hbK (f k) v w, hbL⟩
 
+/-- If the kernel acts trivially, the compact action descends along the
+surjection and preserves unitarizability for the same Lie algebra action. -/
+theorem exists_descendedCompactAction_unitarizable_iff {K' : Type*} [Group K']
+    (f : K' →* K) (hf : Function.Surjective f)
+    (ρ : Representation ℂ K' V) (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V)
+    (hker : ∀ z : f.ker, ρ z.val = 1) :
+    ∃ π : Representation ℂ K V, π.comp f = ρ ∧
+      (IsUnitarizable ρ σ ↔ IsUnitarizable π σ) := by
+  let : Representation.IsTrivial (ρ.comp f.ker.subtype) := ⟨hker⟩
+  let e := QuotientGroup.quotientKerEquivOfSurjective f hf
+  let π := (ρ.ofQuotient f.ker).comp e.symm.toMonoidHom
+  have he : π.comp f = ρ := by
+    ext g x
+    change ρ.ofQuotient f.ker (e.symm (f g)) x = ρ g x
+    rw [show e.symm (f g) = QuotientGroup.mk g from
+      e.symm_apply_apply (QuotientGroup.mk g)]
+    rfl
+  exact ⟨π, he, by simpa only [he] using isUnitarizable_comp_iff_of_surjective f hf π σ⟩
+
 /-- An irreducible compatible pair is unitarizable precisely when its
 restriction to a subgroup of finite index is unitarizable.
 

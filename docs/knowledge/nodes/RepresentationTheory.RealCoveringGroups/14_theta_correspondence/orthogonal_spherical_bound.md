@@ -2,7 +2,7 @@
 id: unitary_shimura.orthogonal_spherical_bound
 title: The Orthogonal Spherical Bound of Lemma 14.6
 kind: theorem
-status: blocked
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -12,8 +12,8 @@ uses:
 - unitary_shimura.type_b_original_cartan
 verification:
   statement: accepted
-  proof: gap
-  alignment: pending
+  proof: accepted
+  alignment: aligned
 lean:
   repository: langlands
   modules:
@@ -22,6 +22,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalTypeBCoroots
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ImaginaryTypeB
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealCoordinateNormalization
   declarations:
   - Langlands.RealCoveringGroups.splitOddOrthogonalForm
   - Langlands.RealCoveringGroups.splitOddOrthogonalGroup
@@ -30,7 +31,8 @@ lean:
   - Langlands.RealCoveringGroups.exists_original_typeB_simple_coroot_pairings
   - Langlands.RealCoveringGroups.typeB_imaginary_centralizer_root_decomposition
   - Langlands.RealCoveringGroups.lemma146_original_orthogonal
-  - Langlands.RealCoveringGroups.lemma146_first_real_coordinate_le
+  - Langlands.RealCoveringGroups.h146
+  - Langlands.RealCoveringGroups.fact0a_of_lemma146
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -38,19 +40,13 @@ source:
 generality:
   reviewed: true
   prompt: Are complex parameters, the full orthogonal group, its actual coroot normalization, and the weak endpoint retained?
-  verdict: The full bilinear isometry group, complex parameters, actual simple-coroot pairings, zero-imaginary root factor, and weak endpoint are retained in the statement. The earlier deduction is conditional on additional operator comparisons. The final general FPP deduction and the transport between the full orthogonal group and its special orthogonal quotient remain unfinished; the verified algebraic central projection alone does not establish this application.
+  verdict: The conclusion concerns the distinguished spherical constituent of the full orthogonal group. The Section 8 reduction supplies a unitary constituent of the specified semisimple real factor with the inherited real coordinates. The proved general spherical theorem applies to this factor in its paired Cartan. The proof includes arbitrary nonreal coordinates, rank one, and the weak endpoint.
 tags:
 - unitary-shimura
 - abptv
 ---
 
 # The Orthogonal Spherical Bound of Lemma 14.6
-
-**Verification correction (21 November 2026).** The current formal deduction
-retains additional operator conditions whose discharge under the agreed
-hypotheses has not yet been verified. These conditions are proof obligations,
-not additional admitted results. The earlier claim of completion under the
-agreed hypotheses is withdrawn pending that work.
 
 **Definition.** Let \(V=\mathbb R^{n+1}\oplus\mathbb R^n\) and put
 \[
@@ -81,36 +77,15 @@ that exactly the first \(r\geq1\) coordinates are real and that
 \]
 then \(J_G(\nu)\) is not unitarizable.
 
-**Proof.** Suppose that \(J_G(\nu)\) is unitary. Put
-\(\zeta=\operatorname{Im}\nu\). The admitted reduction gives unitary
-spherical constituents on the real semisimple factors of the Levi with
-root system
-\(\Phi_\zeta=\{\alpha:\langle\zeta,\alpha^\vee\rangle=0\}\).
-
-The roots of type \(B_n\) are the signed coordinate weights and the
-signed sums of two distinct coordinate weights. A root with one index
-among the first \(r\) and the other outside has nonzero imaginary
-coroot evaluation. Thus the centralizer root set splits into the full
-\(B_r\) root set on the first block and roots on the complementary
-block. In particular the first block is a direct root factor. This
-decomposition is proved by `typeB_imaginary_centralizer_root_decomposition`.
-The comparison with the imaginary-parameter Levi uses the actual Killing
-identification recorded in [[node:unitary_shimura.imaginary_levi_cartan]].
-
-The original type-\(B_r\) Cartan matrix and simple-root basis give
-the simple-coroot pairings
-\[
-\nu_i-\nu_{i+1}\quad(1\leq i<r),\qquad 2\nu_r.
-\]
-The comparison `exists_original_typeB_simple_coroot_pairings` derives
-these formulas in the project's original Cartan coordinates, using
-[[node:unitary_shimura.type_b_original_cartan]]. They also hold in rank one.
-The inherited real parameter is dominant. Applying the proved
-[[node:unitary_shimura.spherical_fpp|spherical FPP theorem]] gives
-\[
-\nu_i-\nu_{i+1}\leq1\quad(1\leq i<r),\qquad 2\nu_r\leq1,
-\]
-contradicting either hypothesis. This completes the proof. \(\square\)
+**Proof.** Apply (8.3)(a)–(b) to a unitarizable spherical constituent.
+The orthogonal factor on the zero coordinates of $\operatorname{Im}\nu$
+has type $B_r$ and inherits the real parameter $x=(\nu_1,\ldots,\nu_r)$.
+In the paired Cartan the simple coroots evaluate on $x$ as
+$x_i-x_{i+1}$ for $i<r$ and $2x_r$ for the final short root.
+Thus $x$ is dominant. Applying the
+[[node:unitary_shimura.spherical_fpp|spherical fundamental-parallelepiped theorem]]
+gives $x_i-x_{i+1}\leq1$ for every $i<r$ and $x_r\leq\tfrac12$,
+contradicting the hypothesis. $\square$
 
 **Corollary.** Under the same ordering, unitarity implies
 \(\nu_1\leq r-\tfrac12\leq n-\tfrac12\).
@@ -120,12 +95,17 @@ contradicting either hypothesis. This completes the proof. \(\square\)
 \nu_1=\nu_r+\sum_{i=1}^{r-1}(\nu_i-\nu_{i+1})
 \leq\tfrac12+(r-1)=r-\tfrac12.
 \]
-The necessary inequality permits equality. \(\square\)
+The necessary inequality permits equality. Signed Weyl invariance
+therefore gives \(\lvert\nu_i\rvert\leq n-\tfrac12\) for every real
+coordinate \(\nu_i\), which is Fact 0(a). When there are no real
+coordinates the assertion is vacuous. \(\square\)
 
-The original formal unitarity predicate is
-`SphericalPrincipalSeriesUnitarizable`. The principal declaration applies
-the proved general FPP theorem with the primitive Section 13 inputs;
-it does not retain a separate FPP hypothesis. The
-[verification review](../../../reviews/spherical-fpp-lemma-14-6-2026-11-21.md)
-records the exact hypotheses and the accepted deductions. The separate
-metaplectic assertion [[result:14.8]] retains its own status.
+The formal statement uses `SphericalPrincipalSeriesUnitarizable` for the
+distinguished constituent of the full orthogonal group. Its Section 8
+hypothesis identifies the real factor with its inherited Cartan coordinates.
+Given the identification of the factor's Lie algebra with the split
+orthogonal Lie algebra, the paired coordinates and their root identification are constructed in
+[[lean:Langlands.RealCoveringGroups.exists_typeBPairedLieEquiv_matching_originalCartan]].
+The signed-coordinate consequence is
+[[lean:Langlands.RealCoveringGroups.fact0a_of_lemma146]].
+The metaplectic bound is [[result:14.8]].

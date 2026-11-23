@@ -1,4 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaParameterComparison
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Coordinates
 import Mathlib.Data.Fin.Tuple.Sort
 
 /-! # Signed normalization of the real coordinates
@@ -6,8 +7,8 @@ import Mathlib.Data.Fin.Tuple.Sort
 Home entry: `unitary_shimura.theta_parameter_comparison`.
 The real coordinates of a finite complex parameter can be placed first,
 made nonnegative by independent signs, and placed in decreasing order.
-The other coordinates retain nonzero imaginary part. No unitarity bound
-is assumed in this finite-coordinate comparison.
+The other coordinates retain nonzero imaginary part. The strict
+nonunitarity alternatives in Lemma 14.6 imply the weak bound in Fact 0(a).
 
 `finCongr h` identifies the finite index sets using the displayed equality
 of their cardinalities. No coordinate is removed by this identification.
@@ -124,6 +125,26 @@ theorem real_coordinate_bound_of_signed_ordered_blocks
       linarith
     simpa only [h, Complex.neg_re, abs_neg] using hall (e i) hj
 
+/-- Fact 0(a) follows from the two strict alternatives in Lemma 14.6
+and signed Weyl invariance. The parameter may have nonreal coordinates.
+
+Blueprint: unitary_shimura.orthogonal_spherical_bound
+-/
+theorem fact0a_of_lemma146
+    (U : ∀ n : ℕ, (Fin n → ℂ) → Prop)
+    (hW : ∀ n (ν lam : Fin n → ℂ), SignedCoordinateEquivalent ν lam → U n ν → U n lam)
+    (h146 : ∀ (r s : ℕ) (x : Fin (r + 1) → ℝ) (z : Fin s → ℂ),
+      (∀ i : Fin r, x i.succ ≤ x i.castSucc) →
+      0 ≤ x (Fin.last r) → (∀ i, (z i).im ≠ 0) →
+      (1 / 2 < x (Fin.last r) ∨ ∃ i : Fin r, 1 < x i.castSucc - x i.succ) →
+      ¬ U (r + 1 + s) (Fin.append (fun i ↦ (x i : ℂ)) z))
+    (n : ℕ) (ν : Fin n → ℂ) (hu : U n ν) :
+    ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (n : ℝ) - 1 / 2 := by
+  apply real_coordinate_bound_of_signed_ordered_blocks U hW _ n ν hu
+  intro r s x z horder hnonneg hz hunit
+  by_contra! hlarge
+  exact h146 r s x z horder hnonneg hz
+    (typeB_violation_of_first_coordinate_gt x hlarge).symm hunit
 
 end Langlands.RealCoveringGroups
 
@@ -131,3 +152,4 @@ end Langlands.RealCoveringGroups
 #print axioms Langlands.RealCoveringGroups.exists_signed_real_coordinate_block
 
 #print axioms Langlands.RealCoveringGroups.real_coordinate_bound_of_signed_ordered_blocks
+#print axioms Langlands.RealCoveringGroups.fact0a_of_lemma146

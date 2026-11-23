@@ -4,8 +4,8 @@
 
 The orthogonal–metaplectic correspondence and its additional unitarity prerequisites.
 
-- [The Fundamental Parallelepiped Bound for Spherical Unitarity](spherical_fpp.md) — the finite reflection deduction is proved; the original all-type application retains unfinished comparisons.
-- [The Orthogonal Spherical Bound of Lemma 14.6](orthogonal_spherical_bound.md) — the conditional coordinate deduction is checked; its original-group comparison obligations remain unfinished.
+- [The Fundamental Parallelepiped Bound for Spherical Unitarity](spherical_fpp.md) proves the simple-coroot bounds for the distinguished spherical constituent of a split real group from the normalized Section 13 intertwiners.
+- [The Orthogonal Spherical Bound of Lemma 14.6](orthogonal_spherical_bound.md) applies the general theorem to the real orthogonal factor of (8.3) in its paired Cartan coordinates.
 
 - [The Orthogonal-Metaplectic Theta Correspondence](../../../staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_correspondence.md) — Lemma 14.1 is explicitly admitted for Theorem 14.2.
 - [Auxiliary Theorems for the Symplectic Unitarity Equivalence](../../../staged/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_auxiliary_theorems.md) — Facts 1–2 and the cited external theta theorems are explicitly admitted; the corrected theta argument uses proved Lemma 14.8 and a sufficiently large auxiliary rank.

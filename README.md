@@ -18,24 +18,28 @@ are principal milestones within that goal.
 - [x] **M3** Associated linear groups and reduction to real infinitesimal character (§§6, 8).
 - [x] **M4** Petite compact types and Weyl-group representations (§§9–12).
 - [x] **M5** Intertwining operators and positivity (§13; relative to the admitted results).
-- [ ] **M6** The unitarity correspondences: Theorems 1.4–1.5 and §14.
+- [x] **M6** The unitarity correspondences: Theorems 1.4–1.5 and §14 (relative to the admitted results).
 
 <!-- END ABPTV MILESTONES -->
 
 The checklist and offline report record the formalization as of
-22 November 2026. Lemma 14.8 and Corollary 14.12 are proved under the
+23 November 2026. Lemma 14.8 and Corollary 14.12 are proved under the
 agreed hypotheses. The required long-form symmetry and rank-one comparison
 are derived from Section 13. Theorem 14.2 uses the proved metaplectic
 bound, signed normalization and a sufficiently large auxiliary rank;
 its auxiliary Section 14 admissions are Facts 1–2. The precise original
 forms and parameter domains are recorded with the numbered results.
 
-The complete default Lean build passed with unchanged sources, all 111
-Python tests passed, and the blueprint checks reported zero errors and
-zero reference mismatches. The original orthogonal argument in Lemma 14.6
-and the full assertions of Theorems 1.4 and 1.5 remain outstanding.
-Proofs using admitted results retain that qualification in the
-[record of admissions](docs/knowledge/paper/admissions.md).
+Theorems 1.4 and 1.5 passed a joint focused Lean check. Theorem 1.4 uses
+Theorem 13.24 and the admitted forward Section 8 reduction. Theorem 1.5 uses
+Theorem 14.2 with the admitted same-rank identification of Lemma 14.1.
+Lemma 14.6 follows from the proved general spherical FPP theorem and
+the admitted Section 8 reduction. M6 is complete relative to the listed
+admitted results, including Lemma 14.1.
+See the [verification record](docs/knowledge/reviews/theorems-1-4-and-1-5-verification-2026-11-22.json)
+for Theorems 1.4 and 1.5, the
+[spherical FPP and Lemma 14.6 verification](docs/knowledge/reviews/spherical-fpp-lemma-14-6-verification-2026-11-23.json),
+and the [record of admissions](docs/knowledge/paper/admissions.md).
 
 Lemmas 4.19–4.20 use the algebraic $(\mathfrak g,K)$-module formulation.
 

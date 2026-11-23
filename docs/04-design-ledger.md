@@ -15758,6 +15758,130 @@ preimages under the same cover. No representation, unitarity predicate,
 auxiliary analytic package, or admission is introduced. The existing
 simple-subquotient Harish--Chandra theorem can then be applied directly.
 
+## 22 November 2026 — Algebraic statement of spherical FPP
+
+The owner explicitly requests the short theorem for the actual spherical
+Harish--Chandra constituent, with its compatible Lie algebra and compact
+group actions, and rejects Haar measure as part of the final formulation.
+Use a real linear functional on the split Cartan as the parameter. Define
+the principal-series parameter by its ordinary complex-valued extension,
+and obtain the same distinguished quotient from the existing
+`distinguishedJointRepresentation` construction. The unitarity hypothesis
+is the existing `IsUnitarizableHarishChandraModule`, not a new predicate.
+The conclusion evaluates the actual simple coroots. The actual group,
+Cartan, and principal-series identifications remain required constructions;
+arbitrary joint representations cannot stand in for this constituent.
+
+Preserve the unsuccessful long declaration, with its source hash and failed
+verification, under `lean/tmp/fpp-harish-chandra`. Replace its final theorem
+statement by the short declaration. State authorized Section 13 results
+separately when needed by the proof; do not add an FPP axiom or an admission
+of its coroot bound. A statement draft, including any unfinished proof,
+must remain explicitly unverified and must not increase the proof-task count.
+
+The supporting definitions in `SphericalFPP/OriginalSphericalConstituent`
+are `OriginalSpherical.parameter`, `positiveRoots`, `principalSeries`,
+`differential`, and `constituent`. The last is precisely the existing
+`distinguishedJointRepresentation` of this principal series. Prove
+`OriginalSpherical.hasDistinguishedConstituent` from the existing smooth
+factorization theorem, with trivial inducing and compact characters; no
+integration or newly supplied representation is involved.
+
+Keep the derived Cartan instances internal to the proofs defining
+`originalSphericalSimpleRoots` and `originalSphericalCoroot`. The former
+is the actual finite simple-root set from the proved positive-base
+comparison; the latter is the actual derived coroot included in the full
+Cartan. Their result types require no added reductivity or triangularity
+premises in `sphericalFPP`. Neither function defines a replacement root
+datum. These are ordinary preliminary Lie-theoretic definitions.
+
+For the algebraic compact pairing, prove
+`existsUnique_normalized_invariant_functional_of_semisimple` in
+`SphericalFPP/AlgebraicInvariantFunctional`. It concerns an ordinary
+semisimple complex representation with a one-dimensional fixed space.
+Existence is the extension property for semisimple modules applied to
+the trivial line spanned by the fixed vector. Uniqueness follows by
+splitting a nonzero map to the trivial representation and contradicting
+its vanishing on that line. This requires no topology or measure and
+introduces no admission. The existing compact complete-reducibility
+theorem supplies semisimplicity in the principal-series application.
+
+The finite-trace comparison in `SphericalFPP/AlgebraicMultiplicityTrace`
+first proves independence of the dual Hilbert--Schmidt sum from an
+orthonormal basis. Applying a normalized linear functional to the resulting
+constant matrix-coefficient sum gives the compact trace identity. State
+the lemmas with ordinary finite-dimensional Hermitian spaces and linear
+functionals. Neither positivity of an integral nor an additional admitted
+Frobenius-pairing comparison is required.
+
+On rereading the original paper, p. 738, the natural spaces in (13.8)
+already have the inherited finite-dimensional Hilbert structures, and
+Theorem 13.10 states its positivity criterion directly on those spaces.
+Use that accepted statement in the revised algebraic FPP proof. The
+preceding attempt to reconstruct the criterion from a principal-series
+Haar form imposed an unnecessary additional task. For a reducible finite
+compact representation, prove the passage from its irreducible orthogonal
+summands by naturality of the actual multiplicity operators. Do not admit
+that comparison independently, and retain the proved original Cartan
+embedding and rank-one comparison. The independent adjoint identity
+(13.9) is still not an additional admission.
+
+Construct the original Frobenius identification independently of its old
+Haar-pairing corollary in `SphericalFPP/OriginalSphericalMultiplicity`.
+The compact representation is the actual complexified derived adjoint
+representation. The map is evaluation at the identity on the actual
+normalized principal series, as in the existing proved Frobenius theorem.
+The inherited multiplicity form is the finite dual pairing, obtained from
+the existing positive finite-trace construction with scalar target C.
+When its basis is orthonormal for a compact-invariant form on the original
+representation, this is precisely the Hilbert structure preceding (13.9).
+No operator property or Cartan comparison is assumed by these constructions.
+
+Construct the scalar dual form first for `Hom_H(V,C)` with an abstract
+finite-dimensional representation V, and then specialize it to the actual
+derived adjoint multiplicity. This keeps the ordinary forgetful map to
+the algebraic dual independent of the original scheme-point notation.
+The statement and finite-trace formula are unchanged.
+
+## 22 November 2026 — Named Section 13 admission for the short FPP statement
+
+The owner expressly authorized the unproved intertwining-operator results
+of Section 13 and requested that they be used rather than derived. The
+short final theorem cannot invoke unnamed assumptions. State the relevant
+existence consequence as the named admitted declaration
+`section13_spherical_standard_intertwiners`, in
+`SphericalFPP/Section13SphericalIntertwiners.lean`.
+
+Its objects are the actual normalized principal series and the actual
+complexified derived adjoint multiplicity. Evaluation Frobenius maps are
+supplied with their defining proved identity. The conclusion asserts
+existence of the standard long and simple operators, ordinary values in
+the dominant chamber, the finite-multiplicity form assertions of 13.10,
+and reduced factorization (13.12). The simple operator is specified by
+its original positive-real normalized rank-one integral. The form clause
+uses the actual positive Hermitian Harish--Chandra spherical constituent.
+The finite-dimensional form of 13.10 is its orthogonal direct-sum
+formulation, justified mathematically by Lemma 13c in the draft.
+
+This is a combined statement of the already authorized paper results,
+not a new analytic structure or a new unitarity predicate. It contains
+no FPP inequality, Cartan embedding, scalar reflection formula, root
+identification, or independent adjoint identity (13.9). Those comparisons
+remain proof obligations discharged from the existing constructions.
+The custom axiom must be reported by name in every final axiom report;
+type acceptance of this admitted declaration is not a proved comparison
+and does not increase the fixed proof-task count.
+
+Specialize `exists_original_cartan_coordinates` first to the actual
+complexified derived adjoint representation of an arbitrary real Lie
+group, in `SphericalFPP/DerivedAdjointCartanCoordinates`. The original
+Cartan, its derived intersection, the actual group differential and its
+bracket preservation are fixed in that specialization. Its conclusion is
+the same coordinate construction as the existing theorem. This avoids
+repeating the bracket-preservation application inside the much larger
+original scheme-point statement; it introduces no action, root system,
+positivity hypothesis or admission.
+
 The complete default `lake build` passed on 22 November 2026
 (11154 jobs), with all 2566 recorded sources unchanged.
 The final publication checks again reported zero knowledge errors and zero
@@ -15767,3 +15891,190 @@ that publication. The exact results and source digests are retained in the
 still partial, and Theorems 1.4 and 1.5 are not marked complete. The reviewed
 checkpoint includes only the required verified sources; other local
 unfinished proofs remain outside the publication.
+
+
+## Theorems 1.4 and 1.5 from the established later results (22 November 2026)
+
+The requested statements are unchanged. Theorem 1.4 is the injection on
+the full complex complementary series, with parameter map given by the
+transpose of the original associated Cartan isomorphism. Its proof applies
+the forward real-parameter conclusion of Theorem 13.24 on the connected
+classical Levi factors and the forward argument of Proposition 8.1. The
+reverse real correspondence is not a premise. Injectivity follows from
+the original Cartan isomorphism.
+
+Theorem 1.5 quantifies over every irreducible admissible genuine
+metaplectic representation containing the prescribed compact character
+$\det^{1/2}$ and compares it with its original Howe correspondent. The
+proof must use the existing distinguished-constituent parametrization,
+Theorem 14.2, the accepted identification in Lemma 14.1, and the established
+orthogonal component comparison. A hypothesis merely asserting that the
+given representation already belongs to the distinguished family does not
+replace the requested statement.
+
+The proposed principal names are `theorem14` and `theorem15`, in the
+existing RealCoveringGroups topic. No second complementary-series or
+unitarizability definition is introduced. The initial helpers extract the
+one-directional Levi and Weyl arguments from the existing propositions;
+they are deliberately unmarked and do not witness the full numbered
+statements. The agreed external admissions remain explicit, and no new
+mathematical result is admitted.
+
+The forward algebraic Levi deduction retains the two existing normalized
+induction predicates. Its supporting condition on the connected simple
+factors is the implication from genuine unitarizability at a real
+parameter to spherical unitarizability at the associated parameter.
+The internal proposition `OriginalAlgebraicLeviInclusionHypotheses`
+collects these three conditions, in the same original realizations as
+`OriginalAlgebraicLeviHypotheses`. Its real condition must be supplied
+by the existing Theorem 13.24, rather than admitted. The final Theorem
+1.4 must not acquire a new real-parameter restriction.
+
+## Finite multiplicity deduction of spherical FPP (22 November 2026)
+
+The internal theorem `original_multiplicity_meromorphic_fpp` applies the
+already proved Cartan obstruction directly to the original finite
+multiplicity endomorphisms. Its parameters, Cartan embedding, simple
+integrals, ordinary values, reduced factorization, and Hermitian identities
+are explicit hypotheses. It introduces no new object or admission. A
+zero-central extension is used only to prove Hermitian symmetry of the
+Cartan matrix; positivity is evaluated at the original full parameter.
+The final theorem continues to use the existing Harish--Chandra condition.
+
+To reuse the original statements without duplicating definitions, expose
+the two existing normalized induction predicates and the four existing
+Cartan comparison lemmas under their existing names. Their statements and
+proofs are unchanged. This allows the forward deduction to use the same
+mathematical constructions as the established equivalence.
+
+## Finite central kernels of spherical constituents (22 November 2026)
+
+For the full odd orthogonal application, prove that a finite-order central
+element in the original inducing subgroup and compact subgroup acts
+trivially on every joint subquotient of the original normalized spherical
+series. The split logarithm vanishes on such an element by torsion freeness;
+coinduction then gives trivial right translation. The resulting equality
+in the existing joint action algebra passes to every constituent. The
+internal comparison `normalized_spherical_jointAction_finite_central`
+introduces neither a representation nor an admission. It supplies the
+necessary trivial-kernel assertion for the proved projection from the full
+odd isometry group; the smooth quotient comparison remains separate.
+
+The finite-central-action comparison is stated first as equality to the
+identity in the existing joint action algebra. This implies trivial action
+on every module over that algebra by the module axiom $1u=u$; hence it
+retains every original constituent. This equivalent algebraic statement
+avoids repeating the entire family of module structures in the original
+principal-series declaration. The full odd orthogonal specialization uses
+the same equality. No hypothesis or mathematical scope is removed.
+
+Owner correction, 22 November 2026: the Section 8 real-to-complex
+reduction is an explicitly authorized admitted input for Theorem 1.4.
+Do not reprove the Section 8 Levi construction or its forward variant.
+The duplicated supporting drafts have been archived under
+`lean/tmp/theorems14_15/superseded-section8-20261122/`; they are not active
+project modules. The six visibility changes to existing Section 8
+declarations have been reverted exactly. The full complex statement of
+Theorem 1.4 is to follow directly from the uniform real inclusion in
+Theorem 13.24 and this admitted reduction. No additional admission for
+Theorem 1.5 has been authorized by this correction.
+
+
+## Offline dependency graph (22 November 2026)
+
+The offline progress report displays direct numbered prerequisites at the
+end of the page. Each panel shows the arrows into one paper section and
+uses the same assessed dependencies as the numbered entries. Partial uses
+are marked on the corresponding arrows. The graph is generated as inline
+SVG and requires neither JavaScript nor external resources.
+
+
+## Offline blueprint-style dependency graph (22 November 2026)
+
+The owner requested the visual form of the Surreal blueprint graph.
+The numbered results and their direct prerequisites form one Graphviz
+diagram. Boxes denote definitions, ellipses denote results, and the
+legend records the formalization colors. The diagram and its controls
+are embedded in the offline report. The milestone criteria are given
+by the existing numbered-result and section lists.
+
+
+## Lean declaration dependencies (22 November 2026)
+
+The offline proof graph uses references in elaborated Lean expressions.
+A numbered vertex is associated with its reviewed declarations. A solid
+arrow records either a reference in a proof or definition or the use of a
+verified explicit proof hypothesis. References through supporting declarations
+lead to the nearest numbered witness. The arrow details distinguish references
+to declarations from uses of hypotheses. A dashed arrow records a reference
+occurring only in a statement. The paper prerequisites
+remain in status.json and are compared with the Lean graph. A shared
+calculation can have its own vertex, as for the positivity obstruction
+used in Lemmas 14.6 and 14.8.
+
+### Rank-one restriction in derived Cartan coordinates
+
+`exists_derived_adjoint_cartan_factors` combines the verified coordinate
+and rank-one integral lemmas for the actual complexified derived adjoint
+representation of a real Lie group. Its inputs are the actual normalized
+root homomorphisms, rotations, and simple integral families. It constructs
+the Cartan embedding, matrix representation, and positive-real reflection
+identities together. The complexified root comparison is performed inside
+this lemma. No additional paper result is admitted. The final spherical
+Harish--Chandra statement lies in `SphericalFPP/HarishChandraFPP.lean`.
+
+### The metaplectic bound in Theorem 14.2
+
+The original metaplectic family is given by the chosen distinguished
+constituents of the normalized principal series. Its realization records
+the prescribed symplectic cover, inducing and compact characters, and
+the original petite intertwiner comparisons appearing in Lemma 14.8.
+For a parameter with an ordered real block, the existing distinguished
+constituent comparison transfers unitarizability to the predicate in
+Lemma 14.8. The Section 8 reduction transfers that predicate to the real
+factor. Lemma 14.8 gives `h148` in the resulting family. Theorem 14.2
+applies the already proved signed normalization to obtain Fact 0(b).
+The conditional implications for abstract isomorphism-class families
+remain available as steps in this deduction.
+
+### Lemma 14.6 as a corollary of spherical FPP
+
+For a real parameter of a type $B$ factor, test a property of all simple
+coroot pairings on the adjacent differences and twice the last coordinate.
+Apply this comparison to dominance and to the upper bound supplied by
+spherical FPP. Section 8 supplies the unitary factor and its coordinates.
+The endpoint follows by summing the adjacent inequalities. The deduction
+retains the full orthogonal group, complex parameters and the original
+operator hypotheses. The proof of Theorem 14.2 is independent of this change.
+
+### The general spherical theorem and its orthogonal specialization
+
+For a real dominant parameter, unitarizability of the distinguished
+spherical Harish–Chandra constituent implies the bound on every simple
+coroot of the derived group. Apply the Section 13 form criterion to the
+original parameter. For the comparison of Hermitian forms on the derived
+Cartan use the extension of a real parameter that vanishes on the center.
+The factorization and ordinary-value assertions are used with their
+original full Cartan directions. For Lemma 14.6 apply this single theorem
+to the real factor supplied by (8.3)(a)–(b), retaining the nonreal
+coordinates of the original parameter in the hypothesis of that reduction.
+
+The requested conclusion is the original declaration `SphericalFPP`, with
+its complex-valued real parameter and the distinguished constituent of the
+normalized series. Theorem 13.10 applies to that same constituent. The
+geometric theorem `sphericalFPP` uses Frobenius evaluation at the identity
+and the normalized rank-one integral on the derived adjoint representation.
+Lemma 14.6 applies it to the real orthogonal factor in the paired Cartan
+coordinates supplied with (8.3).
+
+## Completion of M6 relative to the admitted results (23 November 2026)
+
+Theorems 1.4 and 1.5 and the deductions in Section 14 are recorded as
+proved under their stated hypotheses. Lemma 14.6 now follows from the
+general spherical FPP theorem. Lemma 14.1 remains an explicitly admitted
+paper result. Its status was the sole reason for the unchecked M6 entry.
+As for M5, qualify the milestone title by its dependence on the admitted
+results and count the explicitly admitted paper result toward this
+qualified completion. Retain its individual unproved status and every
+existing admission. This assessment uses the recorded focused Lean
+checks and does not assert a complete-project build.

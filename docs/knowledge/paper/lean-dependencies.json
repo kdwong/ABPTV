@@ -1,0 +1,3729 @@
+{
+  "scope": {
+    "import_root": "LanglandsLean",
+    "additional_modules": [
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteClassification"
+    ],
+    "modules": 2175,
+    "declarations": 43651,
+    "numbered_results": 61,
+    "numbered_results_with_declarations": 56
+  },
+  "witnesses": {
+    "1.1": [
+      "Langlands.RealCoveringGroups.complementarySeries",
+      "Langlands.RealCoveringGroups.distinguishedComplementarySeries",
+      "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+    ],
+    "1.3": [],
+    "1.4": [
+      "Langlands.RealCoveringGroups.theorem14"
+    ],
+    "1.5": [
+      "Langlands.RealCoveringGroups.theorem15"
+    ],
+    "1.6": [
+      "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained"
+    ],
+    "1.7": [
+      "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual"
+    ],
+    "2.2": [
+      "Langlands.RealCoveringGroups.smooth_abelian_covering_central_character_spec",
+      "Langlands.RealCoveringGroups.existsUnique_smooth_genuine_central_character"
+    ],
+    "3.5": [
+      "Langlands.RealCoveringGroups.associatedDualScaling_root",
+      "Langlands.RealCoveringGroups.associatedScaling",
+      "Langlands.RealCoveringGroups.associatedDualScaling"
+    ],
+    "3.8": [
+      "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center"
+    ],
+    "3.10": [
+      "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol"
+    ],
+    "3.12": [
+      "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2"
+    ],
+    "4.1": [
+      "Langlands.RealCoveringGroups.IsConnectedLieGroupDoubleCover",
+      "Langlands.RealCoveringGroups.cartanFixedSubgroup",
+      "Langlands.RealCoveringGroups.borelThetaIntersection",
+      "Langlands.RealCoveringGroups.compactCartanIntersection",
+      "Langlands.RealCoveringGroups.CompactType",
+      "Langlands.RealCoveringGroups.IsBorelPositiveSystem"
+    ],
+    "4.4": [
+      "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+    ],
+    "4.5": [
+      "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+    ],
+    "4.8": [
+      "Langlands.RealCoveringGroups.exists_original_prescribedRootElements_commutator_of_normalized",
+      "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized"
+    ],
+    "4.9": [
+      "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost",
+      "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost",
+      "Langlands.RealCoveringGroups.IsPseudosphericalMType",
+      "Langlands.RealCoveringGroups.IsPseudosphericalCompactType",
+      "Langlands.RealCoveringGroups.IsFineCompactType",
+      "Langlands.RealCoveringGroups.IsPetiteCompactType",
+      "Langlands.RealCoveringGroups.IsPseudosphericalRepresentation"
+    ],
+    "4.11": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_action"
+    ],
+    "4.18": [
+      "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level"
+    ],
+    "4.19": [
+      "Langlands.RealCoveringGroups.original_linear_pseudospherical_types"
+    ],
+    "4.20": [
+      "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+      "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps",
+      "Langlands.RealCoveringGroups.isUnitarizable_iff_comp_finiteIndex"
+    ],
+    "5.1": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection"
+    ],
+    "5.2": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension"
+    ],
+    "5.4": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity"
+    ],
+    "5.5": [
+      "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient",
+      "Langlands.RealCoveringGroups.distinguishedJointConstituent",
+      "Langlands.RealCoveringGroups.distinguishedJointRepresentation",
+      "Langlands.RealCoveringGroups.exists_original_distinguished_constituent"
+    ],
+    "5.6": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+      "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections"
+    ],
+    "6.1": [
+      "Langlands.RealCoveringGroups.associatedRootDatum",
+      "Langlands.RealCoveringGroups.associatedDualRootDatum",
+      "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup",
+      "Langlands.RealCoveringGroups.associatedSplitLinearGroup"
+    ],
+    "6.3": [
+      "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+      "Langlands.RealCoveringGroups.exists_cartanParameterPullback_equiv"
+    ],
+    "6.4": [
+      "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters"
+    ],
+    "7.1": [],
+    "8.1": [
+      "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+      "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff"
+    ],
+    "9.1": [
+      "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+    ],
+    "9.2": [
+      "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeA",
+      "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeC_in_coordinates",
+      "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeD"
+    ],
+    "10.2": [
+      "Langlands.RealCoveringGroups.originalNormalizerTypeEquiv",
+      "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv"
+    ],
+    "10.5": [
+      "Langlands.RealCoveringGroups.CompactMultiplicity",
+      "Langlands.RealCoveringGroups.compactMultiplicityRepresentation",
+      "Langlands.RealCoveringGroups.exists_compactMultiplicityEquiv_normalizedPrincipalSeries"
+    ],
+    "10.7": [
+      "Langlands.RealCoveringGroups.petiteCompactTypes",
+      "Langlands.RealCoveringGroups.petiteWeylConstituents",
+      "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+      "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents"
+    ],
+    "10.9": [
+      "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+      "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual"
+    ],
+    "11.1": [
+      "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection"
+    ],
+    "12.1": [
+      "Langlands.RealCoveringGroups.lemma12_1_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations"
+    ],
+    "12.2": [
+      "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification"
+    ],
+    "12.4": [
+      "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.symplectic_petite_table_and_spherical_detection"
+    ],
+    "12.5": [
+      "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+      "Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table",
+      "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable"
+    ],
+    "12.7": [
+      "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_exteriorEmbeddings"
+    ],
+    "12.8": [
+      "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification"
+    ],
+    "12.9": [
+      "Langlands.RealCoveringGroups.lemma12_9_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.lemma12_9_rankOne_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection"
+    ],
+    "12.10": [
+      "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+      "Langlands.RealCoveringGroups.exists_typeBRankOneOriginalTable_of_algebraic_group"
+    ],
+    "12.11": [
+      "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+      "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family"
+    ],
+    "13.7": [
+      "Langlands.RealCoveringGroups.associated_rational_weylWordOperator_eq",
+      "Langlands.RealCoveringGroups.associatedDual_rational_weylWordOperator_eq",
+      "Langlands.RealCoveringGroups.associated_complex_weylWordOperator_eq",
+      "Langlands.RealCoveringGroups.associatedDual_complex_weylWordOperator_eq"
+    ],
+    "13.10": [],
+    "13.11": [
+      "Langlands.RealCoveringGroups.DetectsUnitarity",
+      "Langlands.RealCoveringGroups.DetectsSphericalUnitarity",
+      "Langlands.RealCoveringGroups.IsNormalizedHermitianForm"
+    ],
+    "13.13": [
+      "Langlands.RealCoveringGroups.exists_original_rankOne_intertwiner_and_scalar_continuation",
+      "Langlands.RealCoveringGroups.isNormalizedRankOneMultiplicityFamily_of_original_integrals",
+      "Langlands.RealCoveringGroups.normalizedRankOneFamily_absoluteWeight_ordinary_formula"
+    ],
+    "13.18": [
+      "Langlands.RealCoveringGroups.original_petite_simple_intertwiner",
+      "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary",
+      "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary_of_extension"
+    ],
+    "13.19": [
+      "Langlands.RealCoveringGroups.original_petite_intertwiner_product",
+      "Langlands.RealCoveringGroups.compact_petite_intertwiner_product",
+      "Langlands.RealCoveringGroups.linear_petite_intertwiner_product"
+    ],
+    "13.21": [
+      "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+      "Langlands.RealCoveringGroups.petite_positivity_transfer"
+    ],
+    "13.22": [
+      "Langlands.RealCoveringGroups.corollary1322_real",
+      "Langlands.RealCoveringGroups.corollary1322"
+    ],
+    "13.23": [],
+    "13.24": [
+      "Langlands.RealCoveringGroups.theorem1324",
+      "Langlands.RealCoveringGroups.theorem1324_unitarizable",
+      "Langlands.RealCoveringGroups.theorem1324_injOn"
+    ],
+    "14.1": [],
+    "14.2": [
+      "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+      "Langlands.RealCoveringGroups.theorem142_original",
+      "Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound"
+    ],
+    "14.6": [
+      "Langlands.RealCoveringGroups.lemma146_original_orthogonal",
+      "Langlands.RealCoveringGroups.h146"
+    ],
+    "14.8": [
+      "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+      "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le"
+    ],
+    "14.12": [
+      "Langlands.RealCoveringGroups.corollary1412"
+    ],
+    "reflection-obstruction": [
+      "Langlands.RealCoveringGroups.canonical_cartan_fpp_obstruction",
+      "Langlands.RealCoveringGroups.original_long_form_fpp_obstruction"
+    ],
+    "spherical-fpp": [
+      "Langlands.RealCoveringGroups.sphericalFPP",
+      "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms"
+    ],
+    "metaplectic-parametrization": [
+      "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter"
+    ],
+    "orthogonal-restriction": [
+      "Langlands.RealCoveringGroups.JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex"
+    ],
+    "section8-forward-reduction": [],
+    "real-parameter-reduction": [],
+    "knapp-induction": [],
+    "13.12": [],
+    "facts-0-2": [],
+    "ab-induction": [],
+    "li-results": [],
+    "joint-harmonics": [],
+    "przebinda": []
+  },
+  "supporting": {
+    "reflection-obstruction": {
+      "label": "Reflection positivity obstruction"
+    },
+    "spherical-fpp": {
+      "label": "Spherical fundamental parallelepiped theorem"
+    },
+    "metaplectic-parametrization": {
+      "label": "Metaplectic parametrization"
+    },
+    "orthogonal-restriction": {
+      "label": "Orthogonal restriction"
+    },
+    "section8-forward-reduction": {
+      "label": "Section 8 forward reduction",
+      "admitted": true
+    },
+    "real-parameter-reduction": {
+      "label": "Section 8 reduction to real parameters",
+      "admitted": true
+    },
+    "knapp-induction": {
+      "label": "Knapp's parabolic induction results",
+      "admitted": true
+    },
+    "13.12": {
+      "label": "Factorization (13.12)",
+      "admitted": true
+    },
+    "facts-0-2": {
+      "label": "Section 14, Facts 1–2",
+      "admitted": true
+    },
+    "ab-induction": {
+      "label": "Adams–Barbasch induction",
+      "admitted": true
+    },
+    "li-results": {
+      "label": "Li's theta correspondence results",
+      "admitted": true
+    },
+    "joint-harmonics": {
+      "label": "Joint harmonics",
+      "admitted": true
+    },
+    "przebinda": {
+      "label": "Przebinda's correspondence",
+      "admitted": true
+    }
+  },
+  "lean_files": {
+    "Langlands.RealCoveringGroups.CompactMultiplicity": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactMultiplicityWeylAction.lean",
+    "Langlands.RealCoveringGroups.CompactType": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypes.lean",
+    "Langlands.RealCoveringGroups.DetectsSphericalUnitarity": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalSeriesUnitarityDetection.lean",
+    "Langlands.RealCoveringGroups.DetectsUnitarity": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalSeriesUnitarityDetection.lean",
+    "Langlands.RealCoveringGroups.GenuinePetiteCompactParametrization": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteClassStatement.lean",
+    "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypeLevel.lean",
+    "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedInducedConstituent.lean",
+    "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypeLevel.lean",
+    "Langlands.RealCoveringGroups.HasSphericalDistinguishedPrincipalSeriesRestriction": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ScalarDistinguishedRestriction.lean",
+    "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean",
+    "Langlands.RealCoveringGroups.IsBorelPositiveSystem": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RootParameters.lean",
+    "Langlands.RealCoveringGroups.IsConnectedLieGroupDoubleCover": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CentralDoubleCover.lean",
+    "Langlands.RealCoveringGroups.IsFineCompactType": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean",
+    "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneCoverFactorization.lean",
+    "Langlands.RealCoveringGroups.IsNormalizedHermitianForm": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactUnitarityDetection.lean",
+    "Langlands.RealCoveringGroups.IsPetiteCompactType": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean",
+    "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteWeylRepresentations.lean",
+    "Langlands.RealCoveringGroups.IsPseudosphericalCompactType": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean",
+    "Langlands.RealCoveringGroups.IsPseudosphericalMType": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean",
+    "Langlands.RealCoveringGroups.IsPseudosphericalRepresentation": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean",
+    "Langlands.RealCoveringGroups.IsSymplecticPetiteTableEntry": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCSymplecticPetiteTable.lean",
+    "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCMetaplecticTableStatement.lean",
+    "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedConstituentActions.lean",
+    "Langlands.RealCoveringGroups.JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOrthogonalRestriction.lean",
+    "Langlands.RealCoveringGroups.JointRepresentation.isUnitarizable_iff_comp_of_finiteIndex": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOrthogonalRestriction.lean",
+    "Langlands.RealCoveringGroups.MetaplecticPrincipalSeriesRealization.HasDistinguishedConstituent": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOriginalMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.MetaplecticPrincipalSeriesRealization.IsUnitarizable": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOriginalMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.OriginalAssociatedCartanCharacterCases": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAssociatedCartanCharacters.lean",
+    "Langlands.RealCoveringGroups.OriginalAssociatedCartanCharacterComparison": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAssociatedCartanCharacters.lean",
+    "Langlands.RealCoveringGroups.OriginalCoveredPetiteConstituentEquality": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteConstituentStatement.lean",
+    "Langlands.RealCoveringGroups.OriginalTypeBTableSix.of_normalized_compactProduct": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalTypeBTableSix.lean",
+    "Langlands.RealCoveringGroups.PetiteWeylClassification": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComponentCharacterPetiteClassification.lean",
+    "Langlands.RealCoveringGroups.SphericalPrincipalSeriesUnitarizable": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean",
+    "Langlands.RealCoveringGroups.associatedDualRootDatum": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean",
+    "Langlands.RealCoveringGroups.associatedDualScaling": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean",
+    "Langlands.RealCoveringGroups.associatedDualScaling_root": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean",
+    "Langlands.RealCoveringGroups.associatedDual_complex_weylWordOperator_eq": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedWeylOperators.lean",
+    "Langlands.RealCoveringGroups.associatedDual_rational_weylWordOperator_eq": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedWeylOperators.lean",
+    "Langlands.RealCoveringGroups.associatedRootDatum": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean",
+    "Langlands.RealCoveringGroups.associatedScaling": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean",
+    "Langlands.RealCoveringGroups.associatedSplitLinearGroup": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean",
+    "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedPetiteSimpleFactors.lean",
+    "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary_of_extension": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedPetiteSimpleFactors.lean",
+    "Langlands.RealCoveringGroups.associated_complex_weylWordOperator_eq": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedWeylOperators.lean",
+    "Langlands.RealCoveringGroups.associated_rational_weylWordOperator_eq": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedWeylOperators.lean",
+    "Langlands.RealCoveringGroups.borelThetaIntersection": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Notation.lean",
+    "Langlands.RealCoveringGroups.canonical_cartan_fpp_obstruction": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/CanonicalFPP.lean",
+    "Langlands.RealCoveringGroups.cartanFixedSubgroup": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Notation.lean",
+    "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalEndpointCommutatorAssembly.lean",
+    "Langlands.RealCoveringGroups.compactCartanIntersection": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Notation.lean",
+    "Langlands.RealCoveringGroups.compactMultiplicityRepresentation": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactMultiplicityWeylAction.lean",
+    "Langlands.RealCoveringGroups.compact_petite_intertwiner_product": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteIntertwinerProducts.lean",
+    "Langlands.RealCoveringGroups.complementarySeries": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplementarySeries.lean",
+    "Langlands.RealCoveringGroups.corollary1322": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalSeriesPetiteInclusions.lean",
+    "Langlands.RealCoveringGroups.corollary1322_real": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalSeriesPetiteInclusions.lean",
+    "Langlands.RealCoveringGroups.corollary1412": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticUnitarityDetection.lean",
+    "Langlands.RealCoveringGroups.coveredPetiteCompactTypes": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteTypeSets.lean",
+    "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteTypeSets.lean",
+    "Langlands.RealCoveringGroups.distinguishedComplementarySeries": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedConstituentActions.lean",
+    "Langlands.RealCoveringGroups.distinguishedJointConstituent": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ChosenDistinguishedConstituent.lean",
+    "Langlands.RealCoveringGroups.distinguishedJointRepresentation": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedDistinguishedHarishChandra.lean",
+    "Langlands.RealCoveringGroups.distinguished_subquotient_restriction": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedSubquotientRestriction.lean",
+    "Langlands.RealCoveringGroups.existsUnique_petite_inducing_extension_for_family": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteConstituentStatement.lean",
+    "Langlands.RealCoveringGroups.existsUnique_smooth_genuine_central_character": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothCentralCharacter.lean",
+    "Langlands.RealCoveringGroups.exists_actual_cartan_images_from_geometric_data": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ActualGeometricCartanImages.lean",
+    "Langlands.RealCoveringGroups.exists_cartanParameterPullback_equiv": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedCartanDifferential.lean",
+    "Langlands.RealCoveringGroups.exists_classical_reductive_reference_of_prescribed_roots": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalClassicalReferenceFamily.lean",
+    "Langlands.RealCoveringGroups.exists_compactMultiplicityEquiv_normalizedPrincipalSeries": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactMultiplicityPrincipalSeries.lean",
+    "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalClassBijections.lean",
+    "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticNormalizedParameter.lean",
+    "Langlands.RealCoveringGroups.exists_normalizedPrincipalSeries_component_constituent_comparison": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ScalarPrincipalSeriesRestriction.lean",
+    "Langlands.RealCoveringGroups.exists_originalClassicalIdentity_sphericalPetite": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalClassicalPetiteIdentity.lean",
+    "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalClassicalPetiteClassification.lean",
+    "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalClassicalPetiteClassification.lean",
+    "Langlands.RealCoveringGroups.exists_original_antiFixed_cartan_and_card_complexCenter_le_two": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanCenterBound.lean",
+    "Langlands.RealCoveringGroups.exists_original_associated_cartan_images": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAssociatedCartanImage.lean",
+    "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanCommutator.lean",
+    "Langlands.RealCoveringGroups.exists_original_central_character_bijection_for_normalizedRootFamily": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalCentralCharactersForFamily.lean",
+    "Langlands.RealCoveringGroups.exists_original_common_antiFixed_cartan_type": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSplitCartanClassification.lean",
+    "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanLatticeCenter.lean",
+    "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCompactTypeHighestWeight.lean",
+    "Langlands.RealCoveringGroups.exists_original_distinguished_constituent": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalDistinguishedConstituent.lean",
+    "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAssociatedCartanCharacters.lean",
+    "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricArbitraryCartanComplementarySeries.lean",
+    "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricTorusMapComplementarySeries.lean",
+    "Langlands.RealCoveringGroups.exists_original_geometric_genuine_inducing_data": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricGenuineInducingData.lean",
+    "Langlands.RealCoveringGroups.exists_original_geometric_spherical_root_data": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricSphericalRootData.lean",
+    "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalMetaplecticRootCriterion.lean",
+    "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPetiteParametrization.lean",
+    "Langlands.RealCoveringGroups.exists_original_prescribedRootElements_commutator_of_normalized": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanLatticeCenter.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalWeylInvariance.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_action": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalClassAction.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalClassBijections.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedFamilyOnSplitCartan.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalCentralCharacters.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalNormalizerTransitivity.lean",
+    "Langlands.RealCoveringGroups.exists_original_pseudospherical_root_data": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalRootFamily.lean",
+    "Langlands.RealCoveringGroups.exists_original_rankOne_intertwiner_and_scalar_continuation": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalRankOneScalarFamily.lean",
+    "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalLemma1210.lean",
+    "Langlands.RealCoveringGroups.exists_original_typeB_tableSix": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalTypeBTableSix.lean",
+    "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalTypeCMetaplecticPetite.lean",
+    "Langlands.RealCoveringGroups.exists_original_typeC_petiteWeylConstituents": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalTypeCPetiteConstituents.lean",
+    "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalGenuinePetite.lean",
+    "Langlands.RealCoveringGroups.exists_orthogonalProductCompactWeylEquiv_of_range_preimage": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalCompactNormalizerImage.lean",
+    "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteAlgebraicSplitCartan.lean",
+    "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan_with_cartan_data": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteAlgebraicSplitCartanParametrization.lean",
+    "Langlands.RealCoveringGroups.exists_semisimplePetiteReference_of_classicalSimpleCartan": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalSimplePetiteReference.lean",
+    "Langlands.RealCoveringGroups.exists_semisimplePetiteReference_of_classicalTypes": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteSimplePetiteReference.lean",
+    "Langlands.RealCoveringGroups.exists_symplecticBalanced_petite_with_twoRow": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCSymplecticPetiteTable.lean",
+    "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAGenuinePetiteClassification.lean",
+    "Langlands.RealCoveringGroups.exists_typeBCompactWeylEquiv_on_originalIdentityComponent": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalNormalizer.lean",
+    "Langlands.RealCoveringGroups.exists_typeBOriginalGenuinePetite_exhaustion_of_matrix_coordinates": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalGenuinePetiteExhaustion.lean",
+    "Langlands.RealCoveringGroups.exists_typeBOriginalGenuinePetite_exhaustion_of_normalized_roots": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalGenuinePetiteExhaustion.lean",
+    "Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalPetiteTable.lean",
+    "Langlands.RealCoveringGroups.exists_typeBRankOneOriginalTable_of_algebraic_group": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalRankOneTableMultiplicities.lean",
+    "Langlands.RealCoveringGroups.exists_typeBRightCompactTensor_twoRow_factor": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBRightCompactWeylNecessity.lean",
+    "Langlands.RealCoveringGroups.exists_typeBRightCompactTwoRow_of_cartan_quotient": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBRightCompactSingleFactorClassification.lean",
+    "Langlands.RealCoveringGroups.exists_typeCReference_sphericalPetite_with_quarter_turns": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCReferenceSphericalPetite.lean",
+    "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_and_individual_of_matrix_exponential": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPrescribedWeylReflection.lean",
+    "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_of_matrix_exponential": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPrescribedWeylReflection.lean",
+    "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_of_compactComparison": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCOriginalSphericalIdentity.lean",
+    "Langlands.RealCoveringGroups.exists_typeDReference_sphericalPetite_with_quarter_turns": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDReferenceSphericalPetite.lean",
+    "Langlands.RealCoveringGroups.exists_typeDReference_sphericalPetite_with_quarter_turns._proof_1_3": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDReferenceSphericalPetite.lean",
+    "Langlands.RealCoveringGroups.exists_typeDSpinActualTableRow": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDSpinActualTableRows.lean",
+    "Langlands.RealCoveringGroups.exists_typeDSpinProductTableRow": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDSpinProductTableRows.lean",
+    "Langlands.RealCoveringGroups.exists_typeDSpinRightSingleFactorRows": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDSpinSingleFactorRows.lean",
+    "Langlands.RealCoveringGroups.exists_typeDSpinRightTableFiveRows": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDSpinRightRows.lean",
+    "Langlands.RealCoveringGroups.exists_typeD_compactSpherical_irreducible_and_weylPetite": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalCompactWeylPetiteness.lean",
+    "Langlands.RealCoveringGroups.exists_typeD_compactSpherical_petite_iff_and_individual": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalCompactPetiteClassification.lean",
+    "Langlands.RealCoveringGroups.h146": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Lemma146Original.lean",
+    "Langlands.RealCoveringGroups.h148": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOriginalMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ScalarDistinguishedRestriction.lean",
+    "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean",
+    "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean",
+    "Langlands.RealCoveringGroups.isNormalizedRankOneMultiplicityFamily_of_original_integrals": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalStandardRankOneFamily.lean",
+    "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_restriction_equiv": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalSubquotientEquivalence.lean",
+    "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_trivial_of_restriction_equiv": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalSubquotientEquivalence.lean",
+    "Langlands.RealCoveringGroups.isUnitarizableJointAction_iff_comp_finiteIndex": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedSubquotientRestriction.lean",
+    "Langlands.RealCoveringGroups.isUnitarizable_iff_comp_finiteIndex": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteIndexUnitarity.lean",
+    "Langlands.RealCoveringGroups.lemma12_1_proved_with_theorem13_23": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalPetiteDetection.lean",
+    "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SymplecticPetiteExhaustion.lean",
+    "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalPetiteDetection.lean",
+    "Langlands.RealCoveringGroups.lemma12_9_proved_with_theorem13_23": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalPetiteDetection.lean",
+    "Langlands.RealCoveringGroups.lemma12_9_rankOne_proved_with_theorem13_23": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalPetiteDetection.lean",
+    "Langlands.RealCoveringGroups.lemma146_original_orthogonal": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Lemma146Original.lean",
+    "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean",
+    "Langlands.RealCoveringGroups.lemma148_original_metaplectic": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPrincipalSeriesBound.lean",
+    "Langlands.RealCoveringGroups.linear_petite_intertwiner_product": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteIntertwinerProducts.lean",
+    "Langlands.RealCoveringGroups.metaplectic_fact0b": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOriginalMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.nonempty_original_symplecticMulHomeomorph_of_antiFixed_cartan_type": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSymplecticExclusion.lean",
+    "Langlands.RealCoveringGroups.normalizedRankOneFamily_absoluteWeight_ordinary_formula": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/StandardRankOneMultiplicityFamily.lean",
+    "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicDominantComparison.lean",
+    "Langlands.RealCoveringGroups.originalAlgebraic_proposition81": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalProposition81.lean",
+    "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizerTypeCorrespondence.lean",
+    "Langlands.RealCoveringGroups.originalCoveredPetiteCartanAlternatives_of_cartanType": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteCartanAlternatives.lean",
+    "Langlands.RealCoveringGroups.originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteConstituentsFromTableSix.lean",
+    "Langlands.RealCoveringGroups.originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced_of_tableSix": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteConstituentsFromTableSix.lean",
+    "Langlands.RealCoveringGroups.originalCovered_proposition1211": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteConstituents.lean",
+    "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCoveredPetiteConstituents.lean",
+    "Langlands.RealCoveringGroups.originalNormalizerTypeEquiv": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizerTypeCorrespondence.lean",
+    "Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_borelFactorizations": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricSpecifiedSphericalComparison.lean",
+    "Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_specified_factorizations": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricSpecifiedSphericalComparison.lean",
+    "Langlands.RealCoveringGroups.original_linear_pseudospherical_types": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLinearPseudosphericalTypes.lean",
+    "Langlands.RealCoveringGroups.original_long_form_fpp_obstruction": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/AmbientLongForm.lean",
+    "Langlands.RealCoveringGroups.original_petite_intertwiner_product": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteIntertwinerProducts.lean",
+    "Langlands.RealCoveringGroups.original_petite_positivity_transfer": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPetitePositivityTransfer.lean",
+    "Langlands.RealCoveringGroups.original_petite_simple_intertwiner": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPetiteSimpleIntertwiner.lean",
+    "Langlands.RealCoveringGroups.original_pseudospherical_petiteClassification_of_spherical": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalPetiteClassification.lean",
+    "Langlands.RealCoveringGroups.original_simple_integral_family_of_frobenius": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalSimpleIntegral.lean",
+    "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSplitCartanCenters.lean",
+    "Langlands.RealCoveringGroups.original_typeB_lemma1210": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalLemma1210Algebraic.lean",
+    "Langlands.RealCoveringGroups.orthogonal_unitary_coordinate_bounds": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Lemma146Original.lean",
+    "Langlands.RealCoveringGroups.petiteCompactTypes": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteTypeSets.lean",
+    "Langlands.RealCoveringGroups.petiteIrreducibleWeylTypes": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/WeylClassSets.lean",
+    "Langlands.RealCoveringGroups.petiteWeylConstituents": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteTypeSets.lean",
+    "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeA": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalWeylCartan.lean",
+    "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeC_in_coordinates": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCWeylCoordinateClassification.lean",
+    "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeD": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalWeylCartan.lean",
+    "Langlands.RealCoveringGroups.petite_positivity_transfer": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetitePositivityTransfer.lean",
+    "Langlands.RealCoveringGroups.reflection_multiplicity_fpp_obstruction": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticReflectionBound.lean",
+    "Langlands.RealCoveringGroups.smooth_abelian_covering_central_character_spec": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothCentralCharacter.lean",
+    "Langlands.RealCoveringGroups.sphericalFPP": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/HarishChandraFPP.lean",
+    "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalMultiplicityFPP.lean",
+    "Langlands.RealCoveringGroups.sphericalFPP_typeB_original_coordinates": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Lemma146Original.lean",
+    "Langlands.RealCoveringGroups.symplectic_multiplicity_of_metaplectic_highestWeight": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticPetiteWeights.lean",
+    "Langlands.RealCoveringGroups.symplectic_petite_table_and_spherical_detection": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCSymplecticPetiteTable.lean",
+    "Langlands.RealCoveringGroups.theorem1324": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalComplementaryInclusion.lean",
+    "Langlands.RealCoveringGroups.theorem1324_injOn": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalComplementaryInclusion.lean",
+    "Langlands.RealCoveringGroups.theorem1324_unitarizable": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalComplementaryInclusion.lean",
+    "Langlands.RealCoveringGroups.theorem14": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem14.lean",
+    "Langlands.RealCoveringGroups.theorem142_original": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOriginalMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.theorem142_original_unitarizable": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOriginalMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaMetaplecticUnitarity.lean",
+    "Langlands.RealCoveringGroups.theorem15": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem15.lean",
+    "Langlands.RealCoveringGroups.typeACompact_exhaustion_of_trivial_negative": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalCompactPetiteFamilies.lean",
+    "Langlands.RealCoveringGroups.typeACompact_exhaustion_of_trivial_positive": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ClassicalCompactPetiteFamilies.lean",
+    "Langlands.RealCoveringGroups.typeAOrthogonalCompact_exhaustion_of_reference_bound": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeACayleyCompactExhaustion.lean",
+    "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAPairedCompactExhaustion.lean",
+    "Langlands.RealCoveringGroups.typeBOriginalCompactFactor_exhaustion": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalGenuinePetiteExhaustion.lean",
+    "Langlands.RealCoveringGroups.typeBOriginal_lemma1210_of_matrix_coordinates": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalLemma1210Matrix.lean",
+    "Langlands.RealCoveringGroups.typeB_compactTable_exhaustion_of_referenceRotationBounds": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalCompactTableExhaustion.lean",
+    "Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCMetaplecticPetiteTable.lean",
+    "Langlands.RealCoveringGroups.typeD_compactTable_exhaustion_of_referenceRotationBounds": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalCompactTableExhaustion.lean",
+    "Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_exteriorEmbeddings": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDSphericalExteriorReduction.lean",
+    "Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_referenceRotationBounds": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalCompactSphericalClassification.lean",
+    "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicDominantComparison.0.Langlands.RealCoveringGroups.geometricLeviFactor_spherical_and_cartan_square_coordinates": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicDominantComparison.lean",
+    "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteIdentity.0.Langlands.RealCoveringGroups.exists_classical_reductive_reference_with_prescribed_weyl_data": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalClassicalPetiteIdentity.lean",
+    "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries.0.Langlands.RealCoveringGroups.originalGeometricCartanComparisonProof": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricArbitraryCartanComplementarySeries.lean",
+    "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization.0.Langlands.RealCoveringGroups.originalPetiteParametrization": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPetiteParametrization.lean",
+    "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanCenters.0.Langlands.RealCoveringGroups.splitCartan_centers_of_compatible_torus": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSplitCartanCenters.lean"
+  },
+  "edges": [
+    {
+      "from": "1.1",
+      "to": "1.4",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "13.22",
+      "type": [
+        "Langlands.RealCoveringGroups.corollary1322",
+        "Langlands.RealCoveringGroups.distinguishedComplementarySeries"
+      ],
+      "value": [
+        "Langlands.RealCoveringGroups.corollary1322",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "13.24",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.distinguishedComplementarySeries"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.distinguishedComplementarySeries"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "14.2",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem142_original",
+        "Langlands.RealCoveringGroups.MetaplecticPrincipalSeriesRealization.IsUnitarizable",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "14.6",
+      "value": [
+        "Langlands.RealCoveringGroups.h146",
+        "Langlands.RealCoveringGroups.SphericalPrincipalSeriesUnitarizable",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "14.8",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "4.20",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps",
+        "Langlands.RealCoveringGroups.distinguishedComplementarySeries"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+        "Langlands.RealCoveringGroups.distinguishedComplementarySeries"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "5.6",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.exists_original_geometric_genuine_inducing_data",
+        "Langlands.RealCoveringGroups.HasSphericalDistinguishedPrincipalSeriesRestriction",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "8.1",
+      "value": [
+        "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "1.1",
+      "to": "spherical-fpp",
+      "value": [
+        "Langlands.RealCoveringGroups.sphericalFPP",
+        "Langlands.RealCoveringGroups.SphericalPrincipalSeriesUnitarizable",
+        "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "10.7",
+      "value": [
+        "Langlands.RealCoveringGroups.petiteWeylConstituents",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+        "Langlands.RealCoveringGroups.PetiteWeylClassification",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "11.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization.0.Langlands.RealCoveringGroups.originalPetiteParametrization",
+        "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan",
+        "Langlands.RealCoveringGroups.GenuinePetiteCompactParametrization",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.1",
+      "value": [
+        "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+        "Langlands.RealCoveringGroups.exists_original_typeB_tableSix",
+        "Langlands.RealCoveringGroups.OriginalTypeBTableSix.of_normalized_compactProduct",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.2",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.4",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.IsSymplecticPetiteTableEntry",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.5",
+      "value": [
+        "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.7",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.typeD_compactTable_exhaustion_of_referenceRotationBounds",
+        "Langlands.RealCoveringGroups.typeACompact_exhaustion_of_trivial_negative",
+        "Langlands.RealCoveringGroups.typeAOrthogonalCompact_exhaustion_of_reference_bound",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "12.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection",
+        "Langlands.RealCoveringGroups.exists_typeBCompactWeylEquiv_on_originalIdentityComponent",
+        "Langlands.RealCoveringGroups.exists_orthogonalProductCompactWeylEquiv_of_range_preimage",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "13.18",
+      "value": [
+        "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "13.19",
+      "value": [
+        "Langlands.RealCoveringGroups.compact_petite_intertwiner_product",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.compact_petite_intertwiner_product",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "13.21",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "14.8",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.5",
+      "to": "spherical-fpp",
+      "value": [
+        "Langlands.RealCoveringGroups.sphericalFPP",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms",
+        "Langlands.RealCoveringGroups.CompactMultiplicity"
+      ]
+    },
+    {
+      "from": "10.7",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+        "Langlands.RealCoveringGroups.PetiteWeylClassification",
+        "Langlands.RealCoveringGroups.petiteCompactTypes"
+      ]
+    },
+    {
+      "from": "10.7",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.OriginalCoveredPetiteConstituentEquality",
+        "Langlands.RealCoveringGroups.petiteWeylConstituents"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.petiteWeylConstituents"
+      ]
+    },
+    {
+      "from": "10.7",
+      "to": "12.4",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.petiteCompactTypes"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.petiteCompactTypes"
+      ]
+    },
+    {
+      "from": "10.7",
+      "to": "12.5",
+      "value": [
+        "Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table",
+        "Langlands.RealCoveringGroups.symplectic_multiplicity_of_metaplectic_highestWeight",
+        "Langlands.RealCoveringGroups.petiteCompactTypes"
+      ]
+    },
+    {
+      "from": "10.7",
+      "to": "13.21",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.petiteCompactTypes"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.petiteCompactTypes"
+      ]
+    },
+    {
+      "from": "12.1",
+      "to": "12.7",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.typeD_compactTable_exhaustion_of_referenceRotationBounds",
+        "Langlands.RealCoveringGroups.typeACompact_exhaustion_of_trivial_negative",
+        "Langlands.RealCoveringGroups.typeAOrthogonalCompact_exhaustion_of_reference_bound",
+        "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations"
+      ]
+    },
+    {
+      "from": "12.1",
+      "to": "12.9",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_9_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.typeB_compactTable_exhaustion_of_referenceRotationBounds",
+        "Langlands.RealCoveringGroups.typeACompact_exhaustion_of_trivial_positive",
+        "Langlands.RealCoveringGroups.typeAOrthogonalCompact_exhaustion_of_reference_bound",
+        "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations"
+      ]
+    },
+    {
+      "from": "12.2",
+      "to": "12.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.exists_typeDSpinActualTableRow",
+        "Langlands.RealCoveringGroups.exists_typeDSpinProductTableRow",
+        "Langlands.RealCoveringGroups.exists_typeDSpinRightTableFiveRows",
+        "Langlands.RealCoveringGroups.exists_typeDSpinRightSingleFactorRows",
+        "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification"
+      ]
+    },
+    {
+      "from": "12.5",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+        "Langlands.RealCoveringGroups.originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix",
+        "Langlands.RealCoveringGroups.originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced_of_tableSix",
+        "Langlands.RealCoveringGroups.exists_original_typeC_petiteWeylConstituents",
+        "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable"
+      ]
+    },
+    {
+      "from": "12.7",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual",
+        "Langlands.RealCoveringGroups.exists_originalClassicalIdentity_sphericalPetite",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteIdentity.0.Langlands.RealCoveringGroups.exists_classical_reductive_reference_with_prescribed_weyl_data",
+        "Langlands.RealCoveringGroups.exists_classical_reductive_reference_of_prescribed_roots",
+        "Langlands.RealCoveringGroups.exists_semisimplePetiteReference_of_classicalTypes",
+        "Langlands.RealCoveringGroups.exists_semisimplePetiteReference_of_classicalSimpleCartan",
+        "Langlands.RealCoveringGroups.exists_typeDReference_sphericalPetite_with_quarter_turns",
+        "Langlands.RealCoveringGroups.exists_typeDReference_sphericalPetite_with_quarter_turns._proof_1_3",
+        "Langlands.RealCoveringGroups.exists_typeD_compactSpherical_petite_iff_and_individual",
+        "Langlands.RealCoveringGroups.exists_typeD_compactSpherical_irreducible_and_weylPetite",
+        "Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_referenceRotationBounds",
+        "Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_exteriorEmbeddings"
+      ]
+    },
+    {
+      "from": "13.10",
+      "to": "13.21",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+          "h13_10"
+        ]
+      ]
+    },
+    {
+      "from": "13.10",
+      "to": "13.22",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.corollary1322",
+          "h13_10"
+        ]
+      ]
+    },
+    {
+      "from": "13.10",
+      "to": "13.24",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem1324_unitarizable",
+          "hreal13_10"
+        ]
+      ]
+    },
+    {
+      "from": "13.10",
+      "to": "14.12",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.corollary1412",
+          "h13_10"
+        ]
+      ]
+    },
+    {
+      "from": "13.10",
+      "to": "14.8",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+          "h13_10"
+        ]
+      ]
+    },
+    {
+      "from": "13.10",
+      "to": "spherical-fpp",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms",
+          "hordinary"
+        ],
+        [
+          "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms",
+          "hform"
+        ],
+        [
+          "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms",
+          "hunitary"
+        ]
+      ]
+    },
+    {
+      "from": "13.11",
+      "to": "1.4",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.DetectsSphericalUnitarity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.DetectsSphericalUnitarity"
+      ]
+    },
+    {
+      "from": "13.11",
+      "to": "13.22",
+      "value": [
+        "Langlands.RealCoveringGroups.corollary1322",
+        "Langlands.RealCoveringGroups.DetectsSphericalUnitarity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.corollary1322",
+        "Langlands.RealCoveringGroups.DetectsSphericalUnitarity"
+      ]
+    },
+    {
+      "from": "13.11",
+      "to": "13.24",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.DetectsSphericalUnitarity"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.DetectsSphericalUnitarity"
+      ]
+    },
+    {
+      "from": "13.11",
+      "to": "14.12",
+      "value": [
+        "Langlands.RealCoveringGroups.corollary1412",
+        "Langlands.RealCoveringGroups.IsNormalizedHermitianForm"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.corollary1412",
+        "Langlands.RealCoveringGroups.IsNormalizedHermitianForm"
+      ]
+    },
+    {
+      "from": "13.12",
+      "to": "13.19",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.original_petite_intertwiner_product",
+          "hfactor"
+        ]
+      ]
+    },
+    {
+      "from": "13.12",
+      "to": "13.21",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+          "hfactor"
+        ]
+      ]
+    },
+    {
+      "from": "13.12",
+      "to": "14.8",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+          "h13_12"
+        ]
+      ]
+    },
+    {
+      "from": "13.12",
+      "to": "spherical-fpp",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms",
+          "hfactor"
+        ]
+      ]
+    },
+    {
+      "from": "13.13",
+      "to": "spherical-fpp",
+      "value": [
+        "Langlands.RealCoveringGroups.sphericalFPP",
+        "Langlands.RealCoveringGroups.original_simple_integral_family_of_frobenius",
+        "Langlands.RealCoveringGroups.isNormalizedRankOneMultiplicityFamily_of_original_integrals"
+      ]
+    },
+    {
+      "from": "13.18",
+      "to": "13.19",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_intertwiner_product",
+        "Langlands.RealCoveringGroups.original_petite_simple_intertwiner"
+      ]
+    },
+    {
+      "from": "13.18",
+      "to": "14.8",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+        "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary_of_extension"
+      ]
+    },
+    {
+      "from": "13.19",
+      "to": "13.21",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.compact_petite_intertwiner_product"
+      ]
+    },
+    {
+      "from": "13.19",
+      "to": "14.12",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.corollary1412",
+          "h19"
+        ]
+      ]
+    },
+    {
+      "from": "13.21",
+      "to": "13.22",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.corollary1322",
+          "h13_21"
+        ]
+      ]
+    },
+    {
+      "from": "13.21",
+      "to": "13.24",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem1324_unitarizable",
+          "hreal13_21"
+        ]
+      ]
+    },
+    {
+      "from": "13.21",
+      "to": "14.12",
+      "value": [
+        "Langlands.RealCoveringGroups.corollary1412",
+        "Langlands.RealCoveringGroups.petite_positivity_transfer"
+      ]
+    },
+    {
+      "from": "13.22",
+      "to": "13.24",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.corollary1322_real"
+      ]
+    },
+    {
+      "from": "13.23",
+      "to": "12.1",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma12_1_proved_with_theorem13_23",
+          "h13_23"
+        ]
+      ]
+    },
+    {
+      "from": "13.23",
+      "to": "12.4",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+          "h13_23"
+        ]
+      ]
+    },
+    {
+      "from": "13.23",
+      "to": "12.7",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23",
+          "h13_23"
+        ]
+      ]
+    },
+    {
+      "from": "13.23",
+      "to": "12.9",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma12_9_proved_with_theorem13_23",
+          "h13_23"
+        ],
+        [
+          "Langlands.RealCoveringGroups.lemma12_9_rankOne_proved_with_theorem13_23",
+          "h13_23"
+        ]
+      ]
+    },
+    {
+      "from": "13.23",
+      "to": "13.24",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem1324_unitarizable",
+          "h13_23"
+        ]
+      ]
+    },
+    {
+      "from": "13.23",
+      "to": "14.12",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.corollary1412",
+          "h13_23"
+        ]
+      ]
+    },
+    {
+      "from": "13.24",
+      "to": "1.4",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.theorem1324_unitarizable"
+      ]
+    },
+    {
+      "from": "14.1",
+      "to": "1.5",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem15",
+          "h14_1"
+        ]
+      ]
+    },
+    {
+      "from": "14.1",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original",
+          "h14_1"
+        ]
+      ]
+    },
+    {
+      "from": "14.2",
+      "to": "1.5",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem15",
+          "h14_2"
+        ]
+      ]
+    },
+    {
+      "from": "14.2",
+      "to": "14.12",
+      "value": [
+        "Langlands.RealCoveringGroups.corollary1412",
+        "Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148",
+        "Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound"
+      ]
+    },
+    {
+      "from": "14.8",
+      "to": "14.12",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.corollary1412",
+          "h148"
+        ]
+      ]
+    },
+    {
+      "from": "14.8",
+      "to": "14.2",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem142_original",
+        "Langlands.RealCoveringGroups.metaplectic_fact0b",
+        "Langlands.RealCoveringGroups.h148",
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "1.6",
+      "value": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained",
+        "Langlands.RealCoveringGroups.associatedScaling"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "1.7",
+      "value": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "13.7",
+      "value": [
+        "Langlands.RealCoveringGroups.associatedDual_complex_weylWordOperator_eq",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.associatedDual_complex_weylWordOperator_eq",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "3.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "6.1",
+      "value": [
+        "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.associatedDualRootDatum",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "6.3",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ]
+    },
+    {
+      "from": "3.5",
+      "to": "6.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.OriginalAssociatedCartanCharacterCases",
+        "Langlands.RealCoveringGroups.associatedDualScaling"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "10.2",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "10.7",
+      "value": [
+        "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+        "Langlands.RealCoveringGroups.CompactType"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "11.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization.0.Langlands.RealCoveringGroups.originalPetiteParametrization",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.2",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.4",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.CompactType"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.CompactType"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "12.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "13.21",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.CompactType"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.CompactType"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "14.6",
+      "value": [
+        "Langlands.RealCoveringGroups.h146",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.h146",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "3.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "3.12",
+      "value": [
+        "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "3.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.11",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.18",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.19",
+      "value": [
+        "Langlands.RealCoveringGroups.original_linear_pseudospherical_types",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_linear_pseudospherical_types",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.20",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.8",
+      "value": [
+        "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "4.9",
+      "value": [
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost",
+        "Langlands.RealCoveringGroups.CompactType"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost",
+        "Langlands.RealCoveringGroups.CompactType"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "5.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "5.2",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension",
+        "Langlands.RealCoveringGroups.CompactType"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension",
+        "Langlands.RealCoveringGroups.CompactType"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "5.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "5.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_distinguished_constituent",
+        "Langlands.RealCoveringGroups.CompactType"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "5.6",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "6.3",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "6.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "8.1",
+      "value": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "metaplectic-parametrization",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+        "Langlands.RealCoveringGroups.borelThetaIntersection"
+      ]
+    },
+    {
+      "from": "4.1",
+      "to": "spherical-fpp",
+      "value": [
+        "Langlands.RealCoveringGroups.sphericalFPP",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.sphericalFPP",
+        "Langlands.RealCoveringGroups.cartanFixedSubgroup"
+      ]
+    },
+    {
+      "from": "4.19",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual",
+        "Langlands.RealCoveringGroups.original_pseudospherical_petiteClassification_of_spherical",
+        "Langlands.RealCoveringGroups.original_linear_pseudospherical_types"
+      ]
+    },
+    {
+      "from": "4.20",
+      "to": "5.6",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.exists_original_geometric_genuine_inducing_data",
+        "Langlands.RealCoveringGroups.exists_original_geometric_spherical_root_data",
+        "Langlands.RealCoveringGroups.hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction",
+        "Langlands.RealCoveringGroups.exists_normalizedPrincipalSeries_component_constituent_comparison",
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_trivial_of_restriction_equiv",
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_restriction_equiv",
+        "Langlands.RealCoveringGroups.distinguished_subquotient_restriction",
+        "Langlands.RealCoveringGroups.isUnitarizableJointAction_iff_comp_finiteIndex",
+        "Langlands.RealCoveringGroups.isUnitarizable_iff_comp_finiteIndex"
+      ]
+    },
+    {
+      "from": "4.20",
+      "to": "8.1",
+      "value": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicDominantComparison.0.Langlands.RealCoveringGroups.geometricLeviFactor_spherical_and_cartan_square_coordinates",
+        "Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_borelFactorizations",
+        "Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_specified_factorizations",
+        "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps"
+      ]
+    },
+    {
+      "from": "4.20",
+      "to": "orthogonal-restriction",
+      "value": [
+        "Langlands.RealCoveringGroups.JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex",
+        "Langlands.RealCoveringGroups.JointRepresentation.isUnitarizable_iff_comp_of_finiteIndex",
+        "Langlands.RealCoveringGroups.isUnitarizable_iff_comp_finiteIndex"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "11.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization.0.Langlands.RealCoveringGroups.originalPetiteParametrization",
+        "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan",
+        "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan_with_cartan_data",
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_root_data",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+        "Langlands.RealCoveringGroups.originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix",
+        "Langlands.RealCoveringGroups.originalCoveredPetiteCartanAlternatives_of_cartanType",
+        "Langlands.RealCoveringGroups.nonempty_original_symplecticMulHomeomorph_of_antiFixed_cartan_type",
+        "Langlands.RealCoveringGroups.exists_original_antiFixed_cartan_and_card_complexCenter_le_two",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "12.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "12.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan_with_cartan_data",
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_root_data",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "13.18",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_simple_intertwiner",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_petite_simple_intertwiner",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "13.19",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_intertwiner_product",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_petite_intertwiner_product",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "3.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "3.12",
+      "value": [
+        "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanCenters.0.Langlands.RealCoveringGroups.splitCartan_centers_of_compatible_torus",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "3.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "4.11",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "4.18",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level",
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_root_data",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "4.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "4.8",
+      "value": [
+        "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "5.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+        "Langlands.RealCoveringGroups.exists_original_common_antiFixed_cartan_type",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "6.3",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.exists_actual_cartan_images_from_geometric_data",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.4",
+      "to": "6.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+        "Langlands.RealCoveringGroups.originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix",
+        "Langlands.RealCoveringGroups.originalCoveredPetiteCartanAlternatives_of_cartanType",
+        "Langlands.RealCoveringGroups.nonempty_original_symplecticMulHomeomorph_of_antiFixed_cartan_type",
+        "Langlands.RealCoveringGroups.exists_original_antiFixed_cartan_and_card_complexCenter_le_two",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "12.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "3.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "3.12",
+      "value": [
+        "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanCenters.0.Langlands.RealCoveringGroups.splitCartan_centers_of_compatible_torus",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "3.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "4.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_prescribedRootElements_commutator_of_normalized",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "5.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+        "Langlands.RealCoveringGroups.exists_original_common_antiFixed_cartan_type",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "6.3",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.exists_actual_cartan_images_from_geometric_data",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.5",
+      "to": "6.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+      ]
+    },
+    {
+      "from": "4.8",
+      "to": "3.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center",
+        "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "10.7",
+      "value": [
+        "Langlands.RealCoveringGroups.petiteCompactTypes",
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual",
+        "Langlands.RealCoveringGroups.original_pseudospherical_petiteClassification_of_spherical",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "11.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization.0.Langlands.RealCoveringGroups.originalPetiteParametrization",
+        "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan",
+        "Langlands.RealCoveringGroups.GenuinePetiteCompactParametrization",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.1",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_1_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.OriginalCoveredPetiteConstituentEquality",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.2",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.4",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.exists_symplecticBalanced_petite_with_twoRow",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.5",
+      "value": [
+        "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.7",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "12.9",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma12_9_proved_with_theorem13_23",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "13.21",
+      "value": [
+        "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "4.11",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "4.18",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "4.19",
+      "value": [
+        "Langlands.RealCoveringGroups.original_linear_pseudospherical_types",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.original_linear_pseudospherical_types",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "5.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "5.2",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension",
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension",
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "5.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "5.5",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_distinguished_constituent",
+        "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "5.6",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "6.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.OriginalAssociatedCartanCharacterCases",
+        "Langlands.RealCoveringGroups.OriginalAssociatedCartanCharacterComparison",
+        "Langlands.RealCoveringGroups.IsPseudosphericalMType"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "8.1",
+      "value": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "4.9",
+      "to": "metaplectic-parametrization",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+        "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost"
+      ]
+    },
+    {
+      "from": "5.1",
+      "to": "5.6",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.exists_original_central_character_bijection_for_normalizedRootFamily",
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection"
+      ]
+    },
+    {
+      "from": "5.2",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+        "Langlands.RealCoveringGroups.exists_original_typeB_tableSix",
+        "Langlands.RealCoveringGroups.OriginalTypeBTableSix.of_normalized_compactProduct",
+        "Langlands.RealCoveringGroups.existsUnique_petite_inducing_extension_for_family",
+        "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "1.4",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.theorem14",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "13.11",
+      "value": [
+        "Langlands.RealCoveringGroups.DetectsUnitarity",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "13.22",
+      "value": [
+        "Langlands.RealCoveringGroups.corollary1322",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.corollary1322",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "13.24",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.theorem1324",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "14.2",
+      "value": [
+        "Langlands.RealCoveringGroups.theorem142_original",
+        "Langlands.RealCoveringGroups.MetaplecticPrincipalSeriesRealization.HasDistinguishedConstituent",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "4.20",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries.0.Langlands.RealCoveringGroups.originalGeometricCartanComparisonProof",
+        "Langlands.RealCoveringGroups.HasSphericalDistinguishedPrincipalSeriesRestriction",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "5.6",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "8.1",
+      "value": [
+        "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "5.5",
+      "to": "metaplectic-parametrization",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+        "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient"
+      ]
+    },
+    {
+      "from": "6.1",
+      "to": "1.6",
+      "value": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained",
+        "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained",
+        "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup"
+      ]
+    },
+    {
+      "from": "6.1",
+      "to": "1.7",
+      "value": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual",
+        "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual",
+        "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup"
+      ]
+    },
+    {
+      "from": "6.1",
+      "to": "6.3",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.associatedDualRootDatum"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+        "Langlands.RealCoveringGroups.associatedDualRootDatum"
+      ]
+    },
+    {
+      "from": "6.1",
+      "to": "6.4",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters",
+        "Langlands.RealCoveringGroups.OriginalAssociatedCartanCharacterCases",
+        "Langlands.RealCoveringGroups.associatedDualRootDatum"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+        "Langlands.RealCoveringGroups.PetiteWeylClassification",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "11.1",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization.0.Langlands.RealCoveringGroups.originalPetiteParametrization",
+        "Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan",
+        "Langlands.RealCoveringGroups.GenuinePetiteCompactParametrization",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "12.10",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.original_typeB_lemma1210",
+        "Langlands.RealCoveringGroups.typeBOriginal_lemma1210_of_matrix_coordinates",
+        "Langlands.RealCoveringGroups.exists_typeBOriginalGenuinePetite_exhaustion_of_matrix_coordinates",
+        "Langlands.RealCoveringGroups.exists_typeBOriginalGenuinePetite_exhaustion_of_normalized_roots",
+        "Langlands.RealCoveringGroups.typeBOriginalCompactFactor_exhaustion",
+        "Langlands.RealCoveringGroups.exists_typeBRightCompactTwoRow_of_cartan_quotient",
+        "Langlands.RealCoveringGroups.exists_typeBRightCompactTensor_twoRow_factor",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "12.11",
+      "value": [
+        "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family",
+        "Langlands.RealCoveringGroups.OriginalCoveredPetiteConstituentEquality",
+        "Langlands.RealCoveringGroups.petiteIrreducibleWeylTypes",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "12.2",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "12.8",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.1",
+      "to": "9.2",
+      "value": [
+        "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeA",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ],
+      "type": [
+        "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeA",
+        "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+      ]
+    },
+    {
+      "from": "9.2",
+      "to": "10.9",
+      "value": [
+        "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual",
+        "Langlands.RealCoveringGroups.exists_originalClassicalIdentity_sphericalPetite",
+        "_private.LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteIdentity.0.Langlands.RealCoveringGroups.exists_classical_reductive_reference_with_prescribed_weyl_data",
+        "Langlands.RealCoveringGroups.exists_classical_reductive_reference_of_prescribed_roots",
+        "Langlands.RealCoveringGroups.exists_semisimplePetiteReference_of_classicalTypes",
+        "Langlands.RealCoveringGroups.exists_semisimplePetiteReference_of_classicalSimpleCartan",
+        "Langlands.RealCoveringGroups.exists_typeCReference_sphericalPetite_with_quarter_turns",
+        "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_of_compactComparison",
+        "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_and_individual_of_matrix_exponential",
+        "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_of_matrix_exponential",
+        "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeC_in_coordinates"
+      ]
+    },
+    {
+      "from": "ab-induction",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "hinduction"
+        ]
+      ]
+    },
+    {
+      "from": "facts-0-2",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "h1"
+        ],
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "h2"
+        ]
+      ]
+    },
+    {
+      "from": "joint-harmonics",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "hLi_harmonics"
+        ]
+      ]
+    },
+    {
+      "from": "knapp-induction",
+      "to": "8.1",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+          "hInductionAndReal"
+        ]
+      ]
+    },
+    {
+      "from": "li-results",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "hstable"
+        ],
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "hLi_harmonics"
+        ]
+      ]
+    },
+    {
+      "from": "metaplectic-parametrization",
+      "to": "1.5",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem15",
+          "hParametrization"
+        ]
+      ]
+    },
+    {
+      "from": "orthogonal-restriction",
+      "to": "1.5",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem15",
+          "hRestriction"
+        ]
+      ]
+    },
+    {
+      "from": "przebinda",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "hPrzebinda"
+        ]
+      ]
+    },
+    {
+      "from": "real-parameter-reduction",
+      "to": "14.2",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+          "h8"
+        ]
+      ]
+    },
+    {
+      "from": "real-parameter-reduction",
+      "to": "14.6",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma146_original_orthogonal",
+          "h8"
+        ]
+      ]
+    },
+    {
+      "from": "real-parameter-reduction",
+      "to": "14.8",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+          "h8"
+        ]
+      ]
+    },
+    {
+      "from": "real-parameter-reduction",
+      "to": "8.1",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+          "hInductionAndReal"
+        ]
+      ]
+    },
+    {
+      "from": "reflection-obstruction",
+      "to": "14.8",
+      "value": [
+        "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+        "Langlands.RealCoveringGroups.reflection_multiplicity_fpp_obstruction",
+        "Langlands.RealCoveringGroups.original_long_form_fpp_obstruction"
+      ]
+    },
+    {
+      "from": "reflection-obstruction",
+      "to": "spherical-fpp",
+      "value": [
+        "Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms",
+        "Langlands.RealCoveringGroups.canonical_cartan_fpp_obstruction"
+      ]
+    },
+    {
+      "from": "section8-forward-reduction",
+      "to": "1.4",
+      "arguments": [
+        [
+          "Langlands.RealCoveringGroups.theorem14",
+          "hSection8"
+        ]
+      ]
+    },
+    {
+      "from": "spherical-fpp",
+      "to": "14.6",
+      "value": [
+        "Langlands.RealCoveringGroups.h146",
+        "Langlands.RealCoveringGroups.orthogonal_unitary_coordinate_bounds",
+        "Langlands.RealCoveringGroups.sphericalFPP_typeB_original_coordinates",
+        "Langlands.RealCoveringGroups.sphericalFPP"
+      ]
+    }
+  ],
+  "comparison": {
+    "paper_edges": 173,
+    "retained_pairs": 77,
+    "paper_only": [
+      {
+        "from": "1.1",
+        "to": "1.3",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "1.1",
+        "to": "7.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "1.6",
+        "to": "1.3",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "1.7",
+        "to": "1.3",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.2",
+        "to": "10.5",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.2",
+        "to": "11.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.7",
+        "to": "11.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.7",
+        "to": "13.23",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.9",
+        "to": "12.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.9",
+        "to": "12.11",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.9",
+        "to": "12.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.9",
+        "to": "12.7",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.9",
+        "to": "12.9",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "10.9",
+        "to": "13.24",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "11.1",
+        "to": "12.11",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "11.1",
+        "to": "12.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.10",
+        "to": "12.11",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.11",
+        "to": "13.24",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.4",
+        "to": "12.5",
+        "scope": "compact-type table and Weyl multiplicities",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.5",
+        "to": "14.8",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.7",
+        "to": "12.8",
+        "scope": "paired normalized rotations",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.8",
+        "to": "12.10",
+        "scope": "single-factor restriction to the even spin subgroup",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "12.9",
+        "to": "12.10",
+        "scope": "spherical exterior multiplicities",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "13.10",
+        "to": "14.6",
+        "scope": "",
+        "reachable_in_graph": true
+      },
+      {
+        "from": "13.11",
+        "to": "13.23",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "13.13",
+        "to": "13.18",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "13.13",
+        "to": "14.6",
+        "scope": "",
+        "reachable_in_graph": true
+      },
+      {
+        "from": "13.7",
+        "to": "13.21",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "13.7",
+        "to": "14.8",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "14.6",
+        "to": "14.2",
+        "scope": "orthogonal bound in Fact 0(a)",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "14.6",
+        "to": "14.8",
+        "scope": "finite reflection positivity obstruction in its proof",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "2.2",
+        "to": "4.11",
+        "scope": "finite-group case",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "2.2",
+        "to": "5.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "3.10",
+        "to": "12.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "3.10",
+        "to": "3.12",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "3.12",
+        "to": "5.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "3.12",
+        "to": "6.3",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "3.8",
+        "to": "4.8",
+        "scope": "commutator formula in the proof",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "3.8",
+        "to": "6.3",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.1",
+        "to": "4.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.11",
+        "to": "5.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.11",
+        "to": "6.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "10.9",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "12.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "12.10",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "12.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "12.5",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "12.7",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.18",
+        "to": "12.9",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.19",
+        "to": "10.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.19",
+        "to": "4.20",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.19",
+        "to": "6.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.20",
+        "to": "1.5",
+        "scope": "",
+        "reachable_in_graph": true
+      },
+      {
+        "from": "4.20",
+        "to": "12.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.20",
+        "to": "7.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.4",
+        "to": "13.13",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.4",
+        "to": "4.9",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.5",
+        "to": "13.7",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.5",
+        "to": "4.11",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.8",
+        "to": "4.11",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.9",
+        "to": "13.13",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "4.9",
+        "to": "13.18",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "10.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "10.5",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "11.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "12.10",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "12.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "12.5",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "13.13",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "5.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "5.5",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.2",
+        "to": "5.6",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.5",
+        "to": "1.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.5",
+        "to": "1.5",
+        "scope": "",
+        "reachable_in_graph": true
+      },
+      {
+        "from": "5.5",
+        "to": "13.10",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.5",
+        "to": "13.13",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.6",
+        "to": "12.10",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.6",
+        "to": "13.10",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.6",
+        "to": "14.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "5.6",
+        "to": "14.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.1",
+        "to": "13.7",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "1.3",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "1.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "13.7",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "14.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "6.4",
+        "scope": "compact Cartan map",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "7.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.3",
+        "to": "8.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "6.4",
+        "to": "7.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "8.1",
+        "to": "1.4",
+        "scope": "forward reduction, admitted here",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "9.2",
+        "to": "12.1",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "9.2",
+        "to": "12.11",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "9.2",
+        "to": "12.2",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "9.2",
+        "to": "12.4",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "9.2",
+        "to": "12.7",
+        "scope": "",
+        "reachable_in_graph": false
+      },
+      {
+        "from": "9.2",
+        "to": "12.9",
+        "scope": "",
+        "reachable_in_graph": false
+      }
+    ],
+    "lean_only_numbered": [
+      {
+        "from": "1.1",
+        "to": "13.22"
+      },
+      {
+        "from": "1.1",
+        "to": "13.24"
+      },
+      {
+        "from": "1.1",
+        "to": "14.2"
+      },
+      {
+        "from": "1.1",
+        "to": "14.6"
+      },
+      {
+        "from": "1.1",
+        "to": "14.8"
+      },
+      {
+        "from": "1.1",
+        "to": "4.20"
+      },
+      {
+        "from": "1.1",
+        "to": "5.6"
+      },
+      {
+        "from": "10.5",
+        "to": "12.11"
+      },
+      {
+        "from": "10.5",
+        "to": "13.21"
+      },
+      {
+        "from": "10.5",
+        "to": "14.8"
+      },
+      {
+        "from": "10.7",
+        "to": "12.4"
+      },
+      {
+        "from": "10.7",
+        "to": "12.5"
+      },
+      {
+        "from": "12.7",
+        "to": "10.9"
+      },
+      {
+        "from": "13.10",
+        "to": "13.24"
+      },
+      {
+        "from": "13.11",
+        "to": "1.4"
+      },
+      {
+        "from": "13.11",
+        "to": "13.24"
+      },
+      {
+        "from": "13.11",
+        "to": "14.12"
+      },
+      {
+        "from": "13.19",
+        "to": "14.12"
+      },
+      {
+        "from": "13.21",
+        "to": "13.24"
+      },
+      {
+        "from": "14.8",
+        "to": "14.12"
+      },
+      {
+        "from": "3.5",
+        "to": "1.6"
+      },
+      {
+        "from": "3.5",
+        "to": "1.7"
+      },
+      {
+        "from": "3.5",
+        "to": "13.7"
+      },
+      {
+        "from": "3.5",
+        "to": "6.3"
+      },
+      {
+        "from": "4.1",
+        "to": "10.7"
+      },
+      {
+        "from": "4.1",
+        "to": "10.9"
+      },
+      {
+        "from": "4.1",
+        "to": "11.1"
+      },
+      {
+        "from": "4.1",
+        "to": "12.10"
+      },
+      {
+        "from": "4.1",
+        "to": "12.11"
+      },
+      {
+        "from": "4.1",
+        "to": "12.2"
+      },
+      {
+        "from": "4.1",
+        "to": "12.4"
+      },
+      {
+        "from": "4.1",
+        "to": "12.5"
+      },
+      {
+        "from": "4.1",
+        "to": "12.8"
+      },
+      {
+        "from": "4.1",
+        "to": "12.9"
+      },
+      {
+        "from": "4.1",
+        "to": "13.21"
+      },
+      {
+        "from": "4.1",
+        "to": "14.6"
+      },
+      {
+        "from": "4.1",
+        "to": "3.10"
+      },
+      {
+        "from": "4.1",
+        "to": "3.12"
+      },
+      {
+        "from": "4.1",
+        "to": "3.8"
+      },
+      {
+        "from": "4.1",
+        "to": "4.11"
+      },
+      {
+        "from": "4.1",
+        "to": "4.18"
+      },
+      {
+        "from": "4.1",
+        "to": "4.19"
+      },
+      {
+        "from": "4.1",
+        "to": "4.20"
+      },
+      {
+        "from": "4.1",
+        "to": "4.8"
+      },
+      {
+        "from": "4.1",
+        "to": "5.1"
+      },
+      {
+        "from": "4.1",
+        "to": "5.2"
+      },
+      {
+        "from": "4.1",
+        "to": "5.4"
+      },
+      {
+        "from": "4.1",
+        "to": "5.5"
+      },
+      {
+        "from": "4.1",
+        "to": "5.6"
+      },
+      {
+        "from": "4.1",
+        "to": "6.3"
+      },
+      {
+        "from": "4.1",
+        "to": "6.4"
+      },
+      {
+        "from": "4.1",
+        "to": "8.1"
+      },
+      {
+        "from": "4.20",
+        "to": "5.6"
+      },
+      {
+        "from": "4.4",
+        "to": "11.1"
+      },
+      {
+        "from": "4.4",
+        "to": "12.11"
+      },
+      {
+        "from": "4.4",
+        "to": "12.5"
+      },
+      {
+        "from": "4.4",
+        "to": "12.8"
+      },
+      {
+        "from": "4.4",
+        "to": "13.18"
+      },
+      {
+        "from": "4.4",
+        "to": "13.19"
+      },
+      {
+        "from": "4.4",
+        "to": "3.10"
+      },
+      {
+        "from": "4.4",
+        "to": "3.12"
+      },
+      {
+        "from": "4.4",
+        "to": "3.8"
+      },
+      {
+        "from": "4.4",
+        "to": "4.11"
+      },
+      {
+        "from": "4.4",
+        "to": "4.18"
+      },
+      {
+        "from": "4.4",
+        "to": "5.1"
+      },
+      {
+        "from": "4.4",
+        "to": "6.3"
+      },
+      {
+        "from": "4.4",
+        "to": "6.4"
+      },
+      {
+        "from": "4.5",
+        "to": "12.11"
+      },
+      {
+        "from": "4.5",
+        "to": "12.5"
+      },
+      {
+        "from": "4.5",
+        "to": "3.10"
+      },
+      {
+        "from": "4.5",
+        "to": "3.12"
+      },
+      {
+        "from": "4.5",
+        "to": "3.8"
+      },
+      {
+        "from": "4.5",
+        "to": "6.3"
+      },
+      {
+        "from": "4.8",
+        "to": "3.8"
+      },
+      {
+        "from": "4.9",
+        "to": "10.9"
+      },
+      {
+        "from": "4.9",
+        "to": "11.1"
+      },
+      {
+        "from": "4.9",
+        "to": "12.1"
+      },
+      {
+        "from": "4.9",
+        "to": "12.10"
+      },
+      {
+        "from": "4.9",
+        "to": "12.11"
+      },
+      {
+        "from": "4.9",
+        "to": "12.2"
+      },
+      {
+        "from": "4.9",
+        "to": "12.4"
+      },
+      {
+        "from": "4.9",
+        "to": "12.5"
+      },
+      {
+        "from": "4.9",
+        "to": "12.7"
+      },
+      {
+        "from": "4.9",
+        "to": "12.8"
+      },
+      {
+        "from": "4.9",
+        "to": "13.21"
+      },
+      {
+        "from": "4.9",
+        "to": "5.4"
+      },
+      {
+        "from": "4.9",
+        "to": "5.5"
+      },
+      {
+        "from": "4.9",
+        "to": "5.6"
+      },
+      {
+        "from": "4.9",
+        "to": "6.4"
+      },
+      {
+        "from": "4.9",
+        "to": "8.1"
+      },
+      {
+        "from": "5.2",
+        "to": "12.11"
+      },
+      {
+        "from": "5.5",
+        "to": "1.4"
+      },
+      {
+        "from": "5.5",
+        "to": "13.22"
+      },
+      {
+        "from": "5.5",
+        "to": "13.24"
+      },
+      {
+        "from": "5.5",
+        "to": "14.2"
+      },
+      {
+        "from": "5.5",
+        "to": "4.20"
+      },
+      {
+        "from": "9.1",
+        "to": "12.10"
+      },
+      {
+        "from": "9.1",
+        "to": "12.11"
+      },
+      {
+        "from": "9.1",
+        "to": "12.2"
+      },
+      {
+        "from": "9.1",
+        "to": "12.8"
+      }
+    ]
+  }
+}

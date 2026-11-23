@@ -2,7 +2,7 @@
 id: unitary_shimura.spherical_fpp
 title: The Fundamental Parallelepiped Bound for Spherical Unitarity
 kind: theorem
-status: blocked
+status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -11,8 +11,8 @@ uses:
 - unitary_shimura.normalized_rank_one_scalars
 verification:
   statement: accepted
-  proof: gap
-  alignment: pending
+  proof: accepted
+  alignment: aligned
 lean:
   repository: langlands
   modules:
@@ -23,6 +23,8 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanCoordinates
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedWordDomain
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.SplitLinearFPP
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalMultiplicityFPP
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.HarishChandraFPP
   declarations:
   - Langlands.RealCoveringGroups.SphericalFPP
   - Langlands.RealCoveringGroups.reducedWeylFactors
@@ -31,6 +33,8 @@ lean:
   - Langlands.RealCoveringGroups.exists_original_cartan_coordinates
   - Langlands.RealCoveringGroups.nonneg_coroot_argument_of_reduced_product
   - Langlands.RealCoveringGroups.sphericalFPP_split_linear
+  - Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms
+  - Langlands.RealCoveringGroups.sphericalFPP
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -38,7 +42,7 @@ source:
 generality:
   reviewed: true
   prompt: Does the argument concern the original spherical representations in every split finite root type, with the original form and coroot normalizations?
-  verdict: The finite-root-system obstruction is verified uniformly, including exceptional types. The original principal-series forms, rank-one Cartan comparison, and geometric parameter comparison are verified separately. Their simultaneous application to the original spherical family with only the agreed Section 13 admissions remains unfinished. The earlier conditional theorem does not establish the complete assertion under those admissions.
+  verdict: The theorem applies to the distinguished constituent of the prescribed split real principal series in every finite reduced crystallographic type. It retains central directions and allows singular dominant parameters. The Section 13 hypothesis supplies the original normalized intertwiners, the long form, its ordinary values, and reduced factorization. The Cartan restriction and the upper bound are proved.
 tags:
 - unitary-shimura
 - abptv
@@ -46,18 +50,13 @@ tags:
 
 # The Fundamental Parallelepiped Bound for Spherical Unitarity
 
-**Verification correction (21 November 2026).** The current formal deduction
-retains additional operator conditions whose discharge under the agreed
-hypotheses has not yet been verified. These conditions are proof obligations,
-not additional admitted results. The earlier claim of completion under the
-agreed hypotheses is withdrawn pending that work.
-
 Let \(G\) be a split real reductive linear group in the setting of ABPTV.
 Fix a minimal parabolic subgroup \(MAN\), a maximal compact subgroup
 \(K\), and the associated split Cartan subalgebra \(\mathfrak a\).
-Let \(\mathfrak a_s\) be its intersection with the derived Lie algebra,
-let \(E=\mathfrak a_s^*\), and let \(\Delta\) be a simple system of
-the reduced root system. Write \(W\) for the Weyl group and \(w_0\)
+Let \(\mathfrak a_s\) be its intersection with the derived Lie algebra and
+put \(E=\mathfrak a_s^*\). Choose \(Y\in\mathfrak a\) with
+\(\alpha(Y)\ne0\) for every root \(\alpha\). Let \(\Delta\) be the simple
+system for the positive roots \(\alpha(Y)>0\). Write \(W\) for the Weyl group and \(w_0\)
 for its longest element. Let \(J_G(\lambda)\) denote the distinguished
 irreducible spherical constituent of the original normalized principal series.
 
@@ -77,11 +76,11 @@ These roots are positive when the word is reduced.
 
 **Admitted prerequisites.** The original long-form criterion of Theorem
 13.10 and the factorization (13.12) are the admitted Section 13 inputs.
-The long-form Hermitian condition and the rank-one compact-multiplicity
-comparison remain proof obligations in the present deduction. The latter
-uses only nonnegative real arguments and the compact weights \(0,\pm2\),
-whose scalars are \(1\) and \((1-z)/(1+z)\). The independently verified
-scope of the scalar theorem is recorded in [[result:13.13]].
+For the compact multiplicities the criterion supplies the Hermitian long form
+at an opposing parameter with zero central part. On the complexified derived
+Cartan the normalized rank-one integral has compact weights $0,\pm2$.
+The corresponding scalars are $1$ and $(1-z)/(1+z)$ by [[result:13.13]].
+Their common action at a wall follows by taking the ordinary value.
 
 **Theorem.** For every real dominant original spherical parameter
 \(\lambda\), unitarity of \(J_G(\lambda)\) implies
@@ -104,8 +103,13 @@ D^2H=-\tfrac12\alpha(H)\alpha^\vee,
 \qquad D^3H=-DH.
 \]
 The resulting cyclic subspace has compact weights \(0,\pm2\).
-Subject to the original rank-one comparison, the proved Section 13 scalars
-give the literal Cartan restriction
+Evaluation at the identity identifies the original spherical
+multiplicity with \(\operatorname{Hom}_M(\mathfrak g_{s,\mathbb C},\mathbb C)\).
+Under this identification, the original rank-one integral acts by the
+Section 13 scalars on the three compact weight spaces. The zero-weight
+space in the Cartan is the reflection hyperplane. The coroot line lies
+in the sum of the two nonzero weight spaces, whose scalars agree. Thus
+the Cartan restriction is
 \[
 R_\alpha(z)=\frac{I+zs_\alpha}{1+z}.
 \]
@@ -132,8 +136,16 @@ of its simple-coroot coefficients give
 \langle\nu,\beta^\vee\rangle>1,
 \qquad \langle\eta,\beta^\vee\rangle\geq1.
 \]
-The admitted factorization restricts on the Cartan to \(A(t)=B(t)C\),
-where \(C\) is the fixed Levi matrix. The outside-Levi factors in
+Extend each \(\nu_t\) by zero on the split center. All Cartan
+restrictions of the simple intertwiners depend only on the derived
+parameter. The restriction of the long form at the original parameter
+\(\lambda\) therefore agrees with the restriction at the zero-central
+extension of \(\nu_0\). The normalized factorization gives
+\(A(t)=B(t)C\) on the Cartan, where \(C\) is the fixed Levi matrix.
+To evaluate the factorization at an ordinary parameter, one may approach
+it along a strictly dominant real direction. Every limiting factor has
+argument \(z\geq0\), so its denominator \(1+z\) is nonzero and the
+meromorphic value equals the ordinary product. The outside-Levi factors in
 \(B(t)\) are invertible: their eigenvalues are \(1\) and
 \((1-z)/(1+z)\), with \(z>1\). Thus \(A(t)\) has constant rank.
 Every factor argument is nonnegative, as proved by the reduced-word
@@ -153,5 +165,8 @@ Only the Cartan restriction is asserted to have constant rank; the full
 adjoint representation is not required to be petite. \(\square\)
 
 The application to complex orthogonal parameters is
-[[node:unitary_shimura.orthogonal_spherical_bound|Lemma 14.6]]. The mathematical and
-verification review is [recorded separately](../../../reviews/spherical-fpp-lemma-14-6-2026-11-21.md).
+[[node:unitary_shimura.orthogonal_spherical_bound|Lemma 14.6]].
+The formal proof of [[lean:Langlands.RealCoveringGroups.sphericalFPP]]
+uses [[lean:Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners]]
+for the Section 13 assumptions stated above.
+[Verification of the general theorem and Lemma 14.6](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/reviews/spherical-fpp-lemma-14-6-verification-2026-11-23.json)

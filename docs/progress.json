@@ -1,5 +1,6 @@
 {
   "title": "ABPTV progress",
+  "verification_record": "docs/knowledge/reviews/theorems-1-4-and-1-5-verification-2026-11-22.json",
   "summary": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
   "milestones": [
     {
@@ -58,17 +59,30 @@
     },
     {
       "id": "M6",
-      "title": "The unitarity correspondences: Theorems 1.4–1.5 and §14.",
+      "title": "The unitarity correspondences: Theorems 1.4–1.5 and §14 (relative to the admitted results).",
       "results": [
         "1.4",
         "1.5"
       ],
       "sections": [
         "14"
-      ]
+      ],
+      "accepts_admitted_results": true
     }
   ],
   "events": [
+    {
+      "date": "2026-11-23",
+      "title": "General spherical FPP and Lemma 14.6",
+      "description": "The Section 13 normalized intertwiners give the fundamental parallelepiped bound for the distinguished spherical constituent of a split real group. Lemma 14.6 applies this theorem to the real orthogonal factor of (8.3). Its simple-coroot inequalities give the weak endpoint used in Fact 0(a).",
+      "verification_record": "docs/knowledge/reviews/spherical-fpp-lemma-14-6-verification-2026-11-23.json"
+    },
+    {
+      "date": "2026-11-22",
+      "title": "Theorems 1.4 and 1.5 verified",
+      "description": "A joint focused Lean check verifies Theorem 1.4 from Theorem 13.24 and the admitted forward Section 8 reduction. It verifies the pointwise Theorem 1.5 from the proved parametrization, the admitted Lemma 14.1, Theorem 14.2, and finite-index orthogonal restriction. The earlier conclusions enter through explicit proof arguments in the supplied-family context.",
+      "verification_record": "docs/knowledge/reviews/theorems-1-4-and-1-5-verification-2026-11-22.json"
+    },
     {
       "date": "2026-11-22",
       "title": "Corrected Lemma 14.8 and Corollary 14.12 from the agreed hypotheses",
@@ -816,24 +830,21 @@
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-22T09:08+08:00",
-    "source_digest": "afc4b2782f08b58a510b38ef04f904a6165b84520c966aa2babf9f86f93e4b76",
+    "recorded_at": "2026-11-23T16:39+08:00",
+    "source_digest": "29fc750835c7e5de8c745c353f0f7d0dd00deca651a84e1dabb733667c9d3dd1",
     "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
       "formalized": 12,
       "conjecture": 2,
-      "partial": 2,
+      "proved-with-admissions": 15,
       "proved": 29,
-      "proved-with-admissions": 12,
-      "paper-input": 3,
-      "not-formalized": 1
+      "paper-input": 3
     },
     "paper_total": 61,
     "counts": {
-      "proved": 424,
+      "proved": 427,
       "formalized": 32,
-      "staged": 61,
-      "blocked": 2
+      "staged": 60
     },
     "excluded_expository_topics": 1,
     "section_counts": {
@@ -891,14 +902,13 @@
         "staged": 9
       },
       "13": {
-        "proved": 11,
-        "staged": 4,
+        "proved": 12,
+        "staged": 3,
         "formalized": 4
       },
       "14": {
         "staged": 2,
-        "proved": 4,
-        "blocked": 2
+        "proved": 6
       }
     }
   },

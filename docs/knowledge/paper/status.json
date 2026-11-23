@@ -24,29 +24,40 @@
     "dependency_note": "These definitions specify the conjecture; no proof of the conjecture is asserted. Conjecture 7.1 is its equivalent formulation, not a proof prerequisite."
   },
   "1.4": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
       "associated_cartan_differential",
       "classical_injection"
     ],
-    "note": "The parameter isomorphism and the real-parameter deduction of Theorem 13.24 are verified, with Theorem 13.23 explicitly admitted and the prerequisite hypotheses of Corollary 13.22 retained. The full arbitrary complex-parameter inclusion requires the additional one-directional Levi comparison and remains outstanding.",
+    "note": "The pointwise inclusion for every complex parameter and every linear pseudospherical inducing character is verified by applying the admitted forward Section 8 reduction to Theorem 13.24. The transpose of the Cartan isomorphism is injective.",
     "depends_on": [
       "1.1",
       "6.3",
+      {
+        "number": "8.1",
+        "part": "forward reduction, admitted here"
+      },
       "13.24"
+    ],
+    "admissions": [
+      "section8-forward-reduction"
     ]
   },
   "1.5": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
       "linear_pseudospherical_types",
       "theta_unitarity_equivalence"
     ],
-    "note": "The linear component comparison is verified, and Theorem 14.2 is now proved on the supplied distinguished families under its explicitly admitted prerequisites. Lemma 14.1 is accepted as a paper input. The full formulation of Theorem 1.5 additionally requires the parametrization of every irreducible representation containing det^(1/2); no new formal proof of that additional assertion is claimed here.",
+    "note": "For every irreducible Harish-Chandra module containing the prescribed half-determinant compact type, the verified Section 5 parametrization identifies a normalized constituent. The pointwise proof uses this result, the admitted same-rank identification of Lemma 14.1, Theorem 14.2, and determinant-one restriction. Their conclusions are explicit proof arguments in the supplied-family context.",
     "depends_on": [
       "4.20",
+      "5.5",
       "14.1",
       "14.2"
+    ],
+    "admissions": [
+      "14.1"
     ]
   },
   "1.6": {
@@ -846,14 +857,19 @@
       "theta_parameter_comparison",
       "theta_unitarity_equivalence"
     ],
-    "note": "Both unitarity implications and the theta bijection are proved on the supplied original distinguished isomorphism classes for all complex parameters. Signed normalization derives the absolute real-coordinate bound from the proved ordered-block Lemma 14.8. Choosing the auxiliary rank above the fixed orthogonal parameter proves rank equality without Lemma 14.6.",
+    "note": "Both unitarity implications and the theta bijection are proved for all complex parameters on the supplied original orthogonal family and the chosen distinguished constituents of the normalized metaplectic principal series. Lemma 14.8 supplies h148 on these classes. Signed normalization then proves Fact 0(b), which the Lean proof invokes.",
     "depends_on": [
       "5.6",
       "14.1",
+      {
+        "number": "14.6",
+        "part": "orthogonal bound in Fact 0(a)"
+      },
       "14.8"
     ],
-    "dependency_note": "The agreed admissions remain Lemma 14.1, Facts 1–2, Adams–Barbasch induction, Li stable-range and low-rank theorems, joint harmonics and Przebinda infinitesimal-character correspondence. The supplied original families retain their signed-permutation parametrization. Lemma 14.8 is a proved prerequisite under its stated Section 8/13 inputs. No coordinate bound is independently admitted.",
+    "dependency_note": "The published proof uses Fact 0(a) from Lemma 14.6 to exclude a lift of rank less than n, and Fact 0(b) from Lemma 14.8 to exclude a rank greater than n. The Lean proof chooses the auxiliary rank for the given parameter and derives Fact 0(b) by applying Lemma 14.8 under its existing Section 8 and Section 13 inputs. The theta admissions remain Lemma 14.1, Facts 1–2, Adams–Barbasch induction, Li stable-range and low-rank theorems, joint harmonics and Przebinda infinitesimal-character correspondence.",
     "admissions": [
+      "real-parameter-reduction",
       "14.1",
       "facts-0-2",
       "ab-induction",
@@ -863,16 +879,16 @@
     ]
   },
   "14.6": {
-    "coverage": "partial",
+    "coverage": "complete",
     "nodes": [
       "orthogonal_spherical_bound"
     ],
-    "note": "The coordinate deduction has been checked with explicit operator hypotheses. Completion under the agreed admissions still requires discharging the long-form Hermitian condition and the original rank-one Cartan comparison; neither is an additional admitted result.",
+    "note": "For a unitary spherical constituent of the full odd orthogonal group, (8.3) supplies the real factor in its prescribed paired Cartan coordinates. The general spherical FPP theorem bounds the adjacent differences by one and the last real coordinate by one half. This proves Lemma 14.6 and its weak endpoint for arbitrary nonreal remaining coordinates.",
     "depends_on": [
       "13.10",
       "13.13"
     ],
-    "dependency_note": "The accepted inputs remain the Section 8 real-parameter reduction, Theorem 13.10, and factorization (13.12). The two further operator conditions in the current formal deduction are proof obligations, not authorized admissions.",
+    "dependency_note": "Section 8 identifies the unitary real factor with its inherited parameter. The general theorem uses the original normalized Section 13 intertwiners, their long form and ordinary values from Theorem 13.10, and factorization (13.12). The action of each simple intertwiner on the Cartan is proved from its rank-one integral.",
     "admissions": [
       "real-parameter-reduction",
       "13.10",
@@ -889,14 +905,18 @@
       "12.5",
       "13.7",
       "13.10",
-      "13.18"
+      "13.18",
+      {
+        "number": "14.6",
+        "part": "finite reflection positivity obstruction in its proof"
+      }
     ],
     "admissions": [
       "real-parameter-reduction",
       "13.10",
       "13.12"
     ],
-    "dependency_note": "The proof reuses the finite reflection obstruction in the proof of Lemma 14.6; it does not assume the full orthogonal conclusion of Lemma 14.6. The compact Frobenius equivalences, positive Haar pairing and actual normalizer action are the existing original constructions. Neither (13.9) nor a rank-one/full-dual comparison is an additional admission."
+    "dependency_note": "The proofs of Lemmas 14.6 and 14.8 both use canonical_cartan_fpp_obstruction. Lemma 14.8 applies this result through original_long_form_fpp_obstruction. The compact Frobenius equivalences, the positive Haar pairing and the normalizer action give the required comparisons, including (13.9)."
   },
   "14.12": {
     "coverage": "complete",

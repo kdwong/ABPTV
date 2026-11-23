@@ -27,6 +27,11 @@
     "statement": "Unitarity passes to the Levi centralizing the imaginary parameter and to its real semisimple factors; the imaginary central character is removed by a unitary twist."
   },
   {
+    "id": "section8-forward-reduction",
+    "title": "Forward reduction of Section 8 for Theorem 1.4",
+    "statement": "The real-parameter inclusions on the connected classical simple Levi factors imply the inclusion for all complex parameters and every linear pseudospherical inducing character."
+  },
+  {
     "id": "14.1",
     "group": "theta-correspondence",
     "title": "Lemma 14.1",

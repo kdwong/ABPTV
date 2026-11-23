@@ -1,0 +1,174 @@
+{
+  "additional_modules": [
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteClassification"
+  ],
+  "numbered": {
+    "1.1": ["complementarySeries", "distinguishedComplementarySeries", "IsUnitarizableDistinguishedConstituent"],
+    "1.3": [],
+    "1.4": ["theorem14"],
+    "1.5": ["theorem15"],
+    "1.6": ["isAssociatedSplitLinearGroup_iff_of_retained"],
+    "1.7": ["isAssociatedSplitLinearGroup_iff_of_dual"],
+    "2.2": ["smooth_abelian_covering_central_character_spec", "existsUnique_smooth_genuine_central_character"],
+    "3.5": ["associatedDualScaling_root", "associatedScaling", "associatedDualScaling"],
+    "3.8": ["exists_original_compact_cartan_lattice_center"],
+    "3.10": ["exists_original_cartan_commutator_eq_realHilbertSymbol"],
+    "3.12": ["original_splitCartan_centers_of_simplyLaced_or_G2"],
+    "4.1": ["IsConnectedLieGroupDoubleCover", "cartanFixedSubgroup", "borelThetaIntersection", "compactCartanIntersection", "CompactType", "IsBorelPositiveSystem"],
+    "4.4": ["IsMetaplecticRankOneMap"],
+    "4.5": ["exists_original_metaplectic_root_criterion"],
+    "4.8": ["exists_original_prescribedRootElements_commutator_of_normalized", "commutatorElement_original_coroots_eq_normalized"],
+    "4.9": ["HasRepresentationLevelAtMost", "HasCompactTypeLevelAtMost", "IsPseudosphericalMType", "IsPseudosphericalCompactType", "IsFineCompactType", "IsPetiteCompactType", "IsPseudosphericalRepresentation"],
+    "4.11": ["exists_original_pseudospherical_centrality_and_weyl", "exists_original_pseudospherical_class_action"],
+    "4.18": ["exists_original_compact_type_highestWeight_level"],
+    "4.19": ["original_linear_pseudospherical_types"],
+    "4.20": ["exists_original_geometric_complementarySeries_prescribed_cartan_maps", "exists_original_geometric_complementarySeries_prescribed_torus_maps", "isUnitarizable_iff_comp_finiteIndex"],
+    "5.1": ["exists_original_pseudospherical_global_central_character_bijection"],
+    "5.2": ["exists_original_pseudospherical_compact_extension"],
+    "5.4": ["exists_original_pseudospherical_normalizer_transitivity"],
+    "5.5": ["HasDistinguishedJointTypeSubquotient", "distinguishedJointConstituent", "distinguishedJointRepresentation", "exists_original_distinguished_constituent"],
+    "5.6": ["exists_original_pseudospherical_class_bijections", "exists_covering_pseudospherical_class_bijections"],
+    "6.1": ["associatedRootDatum", "associatedDualRootDatum", "IsAssociatedSplitLinearGroup", "associatedSplitLinearGroup"],
+    "6.3": ["exists_original_associated_cartan_images", "exists_cartanParameterPullback_equiv"],
+    "6.4": ["exists_original_geometric_associated_cartan_characters"],
+    "7.1": [],
+    "8.1": ["originalAlgebraic_proposition81", "originalAlgebraicLevis_dominant_ambientUnitary_iff"],
+    "9.1": ["IsPetiteWeylRepresentation"],
+    "9.2": ["petiteWeylRepresentation_typeA", "petiteWeylRepresentation_typeC_in_coordinates", "petiteWeylRepresentation_typeD"],
+    "10.2": ["originalNormalizerTypeEquiv", "originalCompactNormalizerWeylEquiv"],
+    "10.5": ["CompactMultiplicity", "compactMultiplicityRepresentation", "exists_compactMultiplicityEquiv_normalizedPrincipalSeries"],
+    "10.7": ["petiteCompactTypes", "petiteWeylConstituents", "coveredPetiteCompactTypes", "coveredPetiteWeylConstituents"],
+    "10.9": ["exists_originalClassical_petite_classification", "exists_originalClassical_petite_iff_and_individual"],
+    "11.1": ["exists_original_petite_compact_type_bijection"],
+    "12.1": ["lemma12_1_proved_with_theorem13_23", "typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations"],
+    "12.2": ["exists_typeA_genuine_petite_compact_classification"],
+    "12.4": ["lemma12_4_proved_with_theorem13_23", "symplectic_petite_table_and_spherical_detection"],
+    "12.5": ["exists_original_typeC_metaplecticPetiteTable", "typeC_genuinePetite_multiplicity_table", "IsTypeCMetaplecticPetiteTable"],
+    "12.7": ["lemma12_7_proved_with_theorem13_23", "typeD_sphericalMultiplicity_classEquiv_of_exteriorEmbeddings"],
+    "12.8": ["exists_original_typeD_genuine_petite_compact_classification"],
+    "12.9": ["lemma12_9_proved_with_theorem13_23", "lemma12_9_rankOne_proved_with_theorem13_23", "exists_typeBOriginal_petiteTable_projection"],
+    "12.10": ["exists_original_typeB_lemma1210", "exists_typeBRankOneOriginalTable_of_algebraic_group"],
+    "12.11": ["originalCovered_proposition1211", "originalCovered_proposition1211_for_normalized_family"],
+    "13.7": ["associated_rational_weylWordOperator_eq", "associatedDual_rational_weylWordOperator_eq", "associated_complex_weylWordOperator_eq", "associatedDual_complex_weylWordOperator_eq"],
+    "13.10": [],
+    "13.11": ["DetectsUnitarity", "DetectsSphericalUnitarity", "IsNormalizedHermitianForm"],
+    "13.13": ["exists_original_rankOne_intertwiner_and_scalar_continuation", "isNormalizedRankOneMultiplicityFamily_of_original_integrals", "normalizedRankOneFamily_absoluteWeight_ordinary_formula"],
+    "13.18": ["original_petite_simple_intertwiner", "associated_compact_petite_simple_intertwiner_ordinary", "associated_compact_petite_simple_intertwiner_ordinary_of_extension"],
+    "13.19": ["original_petite_intertwiner_product", "compact_petite_intertwiner_product", "linear_petite_intertwiner_product"],
+    "13.21": ["original_petite_positivity_transfer", "petite_positivity_transfer"],
+    "13.22": ["corollary1322_real", "corollary1322"],
+    "13.23": [],
+    "13.24": ["theorem1324", "theorem1324_unitarizable", "theorem1324_injOn"],
+    "14.1": [],
+    "14.2": ["theorem142_original_unitarizable", "theorem142_original", "theorem142_unitarizable_of_metaplectic_bound"],
+    "14.6": ["lemma146_original_orthogonal", "Langlands.RealCoveringGroups.h146"],
+    "14.8": ["lemma148_original_metaplectic", "lemma148_original_first_real_coordinate_le"],
+    "14.12": ["corollary1412"]
+  },
+  "supporting": {
+    "reflection-obstruction": {
+      "label": "Reflection positivity obstruction",
+      "declarations": ["canonical_cartan_fpp_obstruction", "original_long_form_fpp_obstruction"]
+    },
+    "spherical-fpp": {
+      "label": "Spherical fundamental parallelepiped theorem",
+      "declarations": ["sphericalFPP", "sphericalFPP_of_multiplicity_forms"]
+    },
+    "metaplectic-parametrization": {
+      "label": "Metaplectic parametrization",
+      "declarations": ["exists_metaplectic_normalized_parameter"]
+    },
+    "orthogonal-restriction": {
+      "label": "Orthogonal restriction",
+      "declarations": ["isUnitarizableClass_iff_comp_of_finiteIndex"]
+    },
+    "section8-forward-reduction": {
+      "label": "Section 8 forward reduction",
+      "declarations": [],
+      "admitted": true
+    },
+    "real-parameter-reduction": {
+      "label": "Section 8 reduction to real parameters",
+      "declarations": [],
+      "admitted": true
+    },
+    "knapp-induction": {
+      "label": "Knapp's parabolic induction results",
+      "declarations": [],
+      "admitted": true
+    },
+    "13.12": {
+      "label": "Factorization (13.12)",
+      "declarations": [],
+      "admitted": true
+    },
+    "facts-0-2": {
+      "label": "Section 14, Facts 1–2",
+      "declarations": [],
+      "admitted": true
+    },
+    "ab-induction": {
+      "label": "Adams–Barbasch induction",
+      "declarations": [],
+      "admitted": true
+    },
+    "li-results": {
+      "label": "Li's theta correspondence results",
+      "declarations": [],
+      "admitted": true
+    },
+    "joint-harmonics": {
+      "label": "Joint harmonics",
+      "declarations": [],
+      "admitted": true
+    },
+    "przebinda": {
+      "label": "Przebinda's correspondence",
+      "declarations": [],
+      "admitted": true
+    }
+  },
+  "arguments": [
+    ["section8-forward-reduction", "theorem14", "hSection8"],
+    ["metaplectic-parametrization", "theorem15", "hParametrization"],
+    ["14.1", "theorem15", "h14_1"],
+    ["14.2", "theorem15", "h14_2"],
+    ["orthogonal-restriction", "theorem15", "hRestriction"],
+    ["knapp-induction", "originalAlgebraic_proposition81", "hInductionAndReal"],
+    ["real-parameter-reduction", "originalAlgebraic_proposition81", "hInductionAndReal"],
+    ["13.23", "lemma12_1_proved_with_theorem13_23", "h13_23"],
+    ["13.23", "lemma12_4_proved_with_theorem13_23", "h13_23"],
+    ["13.23", "lemma12_7_proved_with_theorem13_23", "h13_23"],
+    ["13.23", "lemma12_9_proved_with_theorem13_23", "h13_23"],
+    ["13.23", "lemma12_9_rankOne_proved_with_theorem13_23", "h13_23"],
+    ["13.12", "original_petite_intertwiner_product", "hfactor"],
+    ["13.12", "original_petite_positivity_transfer", "hfactor"],
+    ["13.10", "original_petite_positivity_transfer", "h13_10"],
+    ["13.10", "corollary1322", "h13_10"],
+    ["13.21", "corollary1322", "h13_21"],
+    ["13.10", "theorem1324_unitarizable", "hreal13_10"],
+    ["13.21", "theorem1324_unitarizable", "hreal13_21"],
+    ["13.23", "theorem1324_unitarizable", "h13_23"],
+    ["14.1", "theorem142_original", "h14_1"],
+    ["real-parameter-reduction", "theorem142_original_unitarizable", "h8"],
+    ["facts-0-2", "theorem142_original_unitarizable", "h1"],
+    ["facts-0-2", "theorem142_original_unitarizable", "h2"],
+    ["ab-induction", "theorem142_original_unitarizable", "hinduction"],
+    ["li-results", "theorem142_original_unitarizable", "hstable"],
+    ["li-results", "theorem142_original_unitarizable", "hLi_harmonics"],
+    ["joint-harmonics", "theorem142_original_unitarizable", "hLi_harmonics"],
+    ["przebinda", "theorem142_original_unitarizable", "hPrzebinda"],
+    ["real-parameter-reduction", "lemma146_original_orthogonal", "h8"],
+    ["13.12", "sphericalFPP_of_multiplicity_forms", "hfactor"],
+    ["13.10", "sphericalFPP_of_multiplicity_forms", "hordinary"],
+    ["13.10", "sphericalFPP_of_multiplicity_forms", "hform"],
+    ["13.10", "sphericalFPP_of_multiplicity_forms", "hunitary"],
+    ["real-parameter-reduction", "lemma148_original_metaplectic", "h8"],
+    ["13.12", "lemma148_original_metaplectic", "h13_12"],
+    ["13.10", "lemma148_original_metaplectic", "h13_10"],
+    ["13.10", "corollary1412", "h13_10"],
+    ["13.19", "corollary1412", "h19"],
+    ["13.23", "corollary1412", "h13_23"],
+    ["14.8", "corollary1412", "h148"]
+  ]
+}

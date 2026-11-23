@@ -24,11 +24,16 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaUnitarity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaMetaplecticUnitarity
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaOriginalMetaplecticUnitarity
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem15
   declarations:
   - Langlands.RealCoveringGroups.JointRepresentation.IsUnitarizable
   - Langlands.RealCoveringGroups.JointRepresentation.IsUnitarizableClass
   - Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148
   - Langlands.RealCoveringGroups.theorem142_of_lemma148
+  - Langlands.RealCoveringGroups.theorem142_original_unitarizable
+  - Langlands.RealCoveringGroups.theorem142_original
+  - Langlands.RealCoveringGroups.theorem15
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -52,16 +57,19 @@ correspondence, and the joint-harmonics comparison are also explicitly
 admitted, as authorized by the owner on 20 November 2026. Their proofs
 are not formalized. Every admission remains a theorem hypothesis.
 
-The ordered-coordinate conclusion of
-[[node:unitary_shimura.metaplectic_coordinate_bound|Lemma 14.8]] is a proved
-prerequisite. Every complex parameter is signed-permutation equivalent to
+The Lean declaration `h148` proves the ordered-coordinate bound on the
+chosen distinguished classes by applying
+[[node:unitary_shimura.metaplectic_coordinate_bound|Lemma 14.8]].
+Its realization retains the original Section 8 reduction and Section 13
+intertwiner comparisons. Every complex parameter is signed-permutation equivalent to
 one with its real coordinates nonnegative and weakly decreasing, followed
 by its nonreal coordinates. Applying Lemma 14.8 to this real block proves
 that each real coordinate of a unitary rank-$l$ metaplectic constituent
 has absolute value at most $l-1/2$. The normalization preserves repeated
 and zero coordinates. Choosing the auxiliary rank above the fixed
 orthogonal parameter then proves the rank equality without the orthogonal
-bound of Lemma 14.6. Neither coordinate bound is an independent admission.
+bound of Lemma 14.6. The original-family declarations invoke the resulting
+`metaplectic_fact0b`.
 
 The spherical orthogonal and specified pseudospherical metaplectic
 distinguished families, with their usual parametrization up to signed
@@ -190,7 +198,9 @@ component \(SO(n+1,n)^0\), using [ABPTV, Lemma 4.20](https://doi.org/10.1090/S08
 \(SO(n+1,n)\) formulation of [ABPTV, Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), without an assumption
 that the full real special orthogonal group is connected. \(\square\)
 
-The new Lean declarations establish Theorem 14.2 on the supplied distinguished
-families. This corollary additionally uses the parametrization of all the
-irreducible representations in its statement and the component comparison.
-No new formal proof of those additional assertions is claimed here.
+The Lean declaration `theorem15` uses Theorem 14.2 on the supplied
+distinguished families. Its parametrization is verified by
+`exists_metaplectic_normalized_parameter`, and the determinant-one
+comparison follows from the verified finite-index restriction theorem
+`JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex`.
+The comparison of Lemma 14.1 is the admitted same-rank identification.

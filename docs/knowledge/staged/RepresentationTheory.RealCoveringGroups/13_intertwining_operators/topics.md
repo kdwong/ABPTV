@@ -8,4 +8,3 @@
 - [Positive semidefinite forms and the quotient by the radical](02_invariant_forms/hermitian_quotient.md) — outstanding.
 - [Unitarity and the Long Intertwining Operator](02_invariant_forms/distinguished_unitarity_criterion.md) — Theorem 13.10 is an accepted paper input (unproved).
 - [Detection of Spherical Unitarity for Classical Linear Groups](03_positivity/spherical_unitarity_detection.md) — outstanding.
-- [The Classical Unitary Shimura Injection](04_classical_injection/classical_injection.md) — outstanding.

@@ -15,7 +15,7 @@ Lemma 14.1 and Facts 1 and 2 retain their admitted status. The induction
 principle, Li's stable-range and low-rank results, the joint-harmonics
 comparison following (14.4), and Przebinda's character correspondence are
 also admitted hypotheses, as explicitly authorized by the owner. The
-coordinate-bound arguments `h0a` and `h0b` are prerequisites to be supplied
+coordinate-bound arguments `h146` and `h148` are prerequisites to be supplied
 by Lemmas 14.6 and 14.8; they are not independent admitted facts. This
 general theta deduction retains those arguments explicitly.
 
@@ -101,9 +101,9 @@ variable
     (fun _ : JointRepresentation.{0} (KM l) (ℂ ⊗[ℝ] LM l) ↦ True) →
     JointRepresentation.IsomorphismClasses
       (fun _ : JointRepresentation.{0} (KO N) (ℂ ⊗[ℝ] LO N) ↦ True) → Prop)
-  (h0a : ∀ n (ν : Fin n → ℂ), U (JO n ν) →
+  (h146 : ∀ n (ν : Fin n → ℂ), U (JO n ν) →
     ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (n : ℝ) - 1 / 2)
-  (h0b : ∀ l (lam : Fin l → ℂ), U (JM l lam) →
+  (h148 : ∀ l (lam : Fin l → ℂ), U (JM l lam) →
     ∀ i, (lam i).im = 0 → |(lam i).re| ≤ (l : ℝ) - 1 / 2)
   (h1 : ∀ n m (ν : Fin n → ℂ), n ≤ m →
     (U (JO (n + m) (Fin.append ν (rhoCoordinates m))) ↔ U (JO n ν)))
@@ -129,7 +129,7 @@ variable
 implications. The corrected deduction from Lemma 14.8 is in
 ThetaMetaplecticUnitarity. -/
 
-include hJM h0a h0b h1 h2 hinduction hstable hLi_harmonics hPrzebinda in
+include hJM h146 h148 h1 h2 hinduction hstable hLi_harmonics hPrzebinda in
 /-- The pointwise assertion of Theorem 14.2 for all complex parameters.
 All admitted paper facts and external theta theorems remain visible hypotheses.
 The distinguished families carry their specified compact types and their
@@ -149,7 +149,7 @@ theorem theorem142_unitarizable (n : ℕ) (ν : Fin n → ℂ) :
     have hchar := hPrzebinda l (n + m) lam (Fin.append ν (rhoCoordinates m)) hl hθ
     rw [coordinateSquares_append] at hchar
     have hln : l = n := theta_auxiliary_rank_eq hm hl ν lam
-      (h0a n ν hν) (h0b l lam hlam) hchar
+      (h146 n ν hν) (h148 l lam hlam) hchar
     subst l
     have hsub : n + m - n = m := by omega
     rw [hsub] at hchar
@@ -163,7 +163,7 @@ theorem theorem142_unitarizable (n : ℕ) (ν : Fin n → ℂ) :
       (hinduction n (n + 2) ν) hν
     exact (h1 n (n + 2) ν hnm).mp hπ
 
-include hJM h0a h0b h1 h2 hinduction hstable hLi_harmonics hPrzebinda in
+include hJM h146 h148 h1 h2 hinduction hstable hLi_harmonics hPrzebinda in
 /-- Theorem 14.2: the same-rank theta map restricts to a bijection of the
 unitarizable spherical and specified pseudospherical isomorphism classes.
 The identification and injectivity in `h14_1` and `h14_1_inj` are the
@@ -176,7 +176,7 @@ theorem theorem142 (n : ℕ)
     (h14_1_inj : Function.Injective theta) :
     Set.BijOn theta {π | U π.val} {τ | U τ.val} := by
   have hunit := theorem142_unitarizable KO KM LO LM JO JM hJM lowRank thetaLift
-    h0a h0b h1 h2 hinduction hstable hLi_harmonics hPrzebinda n
+    h146 h148 h1 h2 hinduction hstable hLi_harmonics hPrzebinda n
   refine ⟨?_, h14_1_inj.injOn, ?_⟩
   · rintro ⟨π, ⟨ν, rfl⟩⟩ hπ
     change U (theta ⟨JO n ν, ⟨ν, rfl⟩⟩).val

@@ -33,11 +33,15 @@ the [offline progress report](../../../progress.html) is [admissions.json](admis
    factors. The imaginary central character is removed by a unitary twist.
    **Direct uses:** Lemmas 14.6 and 14.8. The particular type-B root factor is proved
    separately. See [Section 14](14.md).
-6. **Some assumed facts in theta-correspondence.** The following six assumptions are used in [Theorem 14.2](14.md#theorem-142--equality-of-the-complementary-series).
+6. **Forward reduction of Section 8 for Theorem 1.4.** The real-parameter
+   inclusions on the connected classical simple Levi factors imply the
+   inclusion for all complex parameters and every linear pseudospherical
+   inducing character. **Direct use:** Theorem 1.4. See [Section 8](08.md).
+7. **Some assumed facts in theta-correspondence.** The following six assumptions are used in [Theorem 14.2](14.md#theorem-142--equality-of-the-complementary-series).
 
    1. **Lemma 14.1.** The same-rank theta correspondence identifies the
       distinguished orthogonal and metaplectic representations, including
-      nonvanishing and the inverse identification. **Direct use:** Theorem 14.2.
+      nonvanishing and the inverse identification. **Direct uses:** Theorems 1.5 and 14.2.
    2. **Section 14, Facts 1–2.** The unitarity equivalence after adjoining
       the specified coordinates and the low-rank
       assertion. **Direct use:** Theorem 14.2.
@@ -59,8 +63,9 @@ oscillator representation and the proofs of the external theorems are not
 asserted. The corrected proof uses the proved Lemma 14.8 and signed
 normalization. An auxiliary rank chosen above the fixed parameter removes
 the orthogonal bound from the deduction of Theorem 14.2 and Corollary 14.12.
-The original orthogonal application in Lemma 14.6 remains unfinished;
-its remaining conditions are proof obligations, not additional admissions.
+Lemma 14.6 applies the general spherical theorem to the real factor
+specified by (8.3), with the Cartan coordinates inherited from the full
+orthogonal parameter. Its rank-one Cartan calculation is proved.
 See [Section 14](14.md).
 
 </details>
@@ -71,4 +76,3 @@ the three case results have axiom reports containing only `propext`,
 `Classical.choice`, and `Quot.sound`. The original Table 6 assertion is
 constructed within the proof, rather than retained as an additional hypothesis.
 The focused verification does not establish whole-project verification.
-Theorems 1.4 and 1.5 remain outstanding.

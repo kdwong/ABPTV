@@ -1,0 +1,116 @@
+{
+  "verified": true,
+  "date": "2026-11-22",
+  "scope": "Joint focused Lean verification of Theorems 1.4 and 1.5 and their listed supporting declarations.",
+  "completed_utc": "2026-11-22T05:55:31.544386+00:00",
+  "exit_code": 0,
+  "sources": [
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MultilinearDiagonalVanishing.lean",
+      "sha256": "51447318208cc25e896012692fbdcdcfec9c2d996a2c0bae797561735d65758a"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MultilinearPartialDiagonal.lean",
+      "sha256": "76357d6f7e537181176386247997b37840747ea0fdb08702c937e296868c1e3f"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/IrreducibleHarishChandraCharacter.lean",
+      "sha256": "93b6298f0bf9027285d82a45646ee8c987c9de231ffff70f2fc49f68ffd7a075"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanInvariantMultilinear.lean",
+      "sha256": "3fec7489de7b7690614879710da402386e9548c08ce7088485fb23f8c74818c5"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/EnvelopingLeadingSymbol.lean",
+      "sha256": "86835525d7740a5240ff98460649857a7921371bf4b12667c66b9d258b2d1439"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HarishChandraProjectionInjectivity.lean",
+      "sha256": "dafb2a1306f392fde60b6a7880c0221e02c9b0f35315ec6dff02f975a7b7d171"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HarishChandraCharacterEvaluation.lean",
+      "sha256": "cf7a1b52e7438e8f0f465bba2baec9d8fb890d0f6db793a079510df298ba7dd9"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalParametrization.lean",
+      "sha256": "fa2e3af8b898815ee76d5860df3c9fbd75c5443e7d7a3c495558c272778d705f"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalExhaustion.lean",
+      "sha256": "09ac3d97992121f0a9bc24350197e097be0dcbbf88ec09006150885d339ce575"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalFamily.lean",
+      "sha256": "4bb8a7c1b277b9c5dd9669068670b85f126629cf0e4482ddb75df1e4b2931127"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem15.lean",
+      "sha256": "e0acbe42bc8feaaa41f5b97b40c0a5c1eb69a8df18a3da970212ae0db2b98693"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticNormalizedParameter.lean",
+      "sha256": "fae9c51436247d62056cc367fa7866a488b7e7cf95e56b6585a03f2ca6045564"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ThetaOrthogonalRestriction.lean",
+      "sha256": "0aab3a7c2ee681af823cb17ba480b5ee37157e080a333ce2d9133637b0c8d508"
+    },
+    {
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem14.lean",
+      "sha256": "fe56bd401c03e032a8c760cc2c5f0c3aee3c040deed48f86a2a06d0e7dd74be0"
+    }
+  ],
+  "axiom_reports": [
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem14",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_covering_pseudospherical_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "proof_inputs": {
+    "1.4": "Theorem 13.24 and the admitted forward Section 8 reduction.",
+    "1.5": "The verified parametrization, admitted Lemma 14.1, Theorem 14.2, and the verified finite-index restriction. Their conclusions are explicit proof arguments in the supplied-family context."
+  },
+  "source_sha256_newlines": "LF",
+  "checked_crlf_source_sha256": {
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalParametrization.lean": "7b649fcf8977268fe24048662dd468ffa967a09f678a47eaf5609cc1d72ae769",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalFamily.lean": "4963a5969aeba86e70a579d748ca2b3a2b806ba72406d373b0e67a1b414569f8"
+  }
+}

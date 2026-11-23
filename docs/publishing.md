@@ -14,6 +14,7 @@ From the repository root:
 python scripts/update_progress.py
 ```
 
+Regeneration uses Graphviz (`dot` on the path).
 Open `progress.html` directly in a browser. Its mathematical catalogue and
 statuses remain readable without a network connection or JavaScript.
 `docs/progress.json` supplies the dated progress record; the mathematical
@@ -38,6 +39,35 @@ the statement. The `depends_on` lists in `paper/status.json` record mathematical
 dependence; they exclude mere cross-references, equivalent formulations, and
 later applications. A dependency on only part of a result is identified explicitly.
 These lists are not a substitute for checking the transitive axioms of a Lean proof.
+The dependency graph at the bottom follows the elaborated Lean declarations.
+`docs/knowledge/paper/lean-dependency-sources.json` associates each numbered
+result with its principal declarations and identifies proof arguments whose
+mathematical meaning was checked in the source. The generated
+`docs/knowledge/paper/lean-dependencies.json` gives the declaration paths
+supporting the arrows and compares them with the paper prerequisites. A path
+through auxiliary declarations stops at the first selected declaration.
+Solid arrows record references in proofs or definitions and uses of explicit
+proof hypotheses. Dashed arrows record references occurring only in statements.
+Each arrow identifies its evidence. The embedded zoom and pan controls work offline.
+
+Regenerate the dependency record after changing Lean proofs or their numbered
+associations. In PowerShell, run the following from `lean/`.
+
+```powershell
+lake build +LanglandsLean:olean `
+    +LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteClassification:olean
+New-Item -ItemType Directory -Force tmp | Out-Null
+lake env lean --run ../scripts/LeanProofDependencies.lean `
+    ../docs/knowledge/paper/lean-dependency-sources.json tmp/lean-proof-dependencies.jsonl
+```
+
+Then run the following from the repository root.
+
+```text
+python scripts/lean_dependency_audit.py lean/tmp/lean-proof-dependencies.jsonl
+python scripts/update_progress.py
+```
+
 The page contains no aggregate progress tables or retrospective explanations.
 Earlier verification records retain their dates and do not certify later local
 sources. If the mathematical sources change during preparation, the previous

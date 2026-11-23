@@ -199,4 +199,68 @@ theorem borelThetaIntersection_geometricBorel_eq_stable_splitTorus
       rw [algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots
         T hT.1 hSplit a hrange H hreg]
 
+/-- The image of the torus differential in the given Cartan coordinates. -/
+theorem torus_range_of_cartan_coordinates
+    {U V L : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+    [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
+    (d : U →ₗ[ℝ] L) (t : U ≃ₗ[ℝ] V) (c : a ≃ₗ[ℝ] V)
+    (hc : ∀ x, (c.symm (t x) : L) = d x) :
+    d.range = a.toSubmodule := by
+  let b := t.trans c.symm
+  ext y
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact (hc x) ▸ (b x).property
+  · intro hy
+    obtain ⟨x, hx⟩ := b.surjective ⟨y, hy⟩
+    exact ⟨x, (hc x).symm.trans (congrArg Subtype.val hx)⟩
+
+/-- The specified Cartan coordinates and inducing maps are those of a
+geometric Borel factorization. The projection of a Borel point to the
+split torus is the finite Cartan value times the exponential of the
+logarithm.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+structure IsOriginalGeometricBorelFactorization
+    (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]
+    (T B : Subobject G) [IsAffine (T : Grp (Over S)).X.left] [Smooth (T : Grp (Over S)).X.hom]
+    (θ : MulAut (pt ⟶ G.X))
+    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
+    (Y : a) (c : a ≃ₗ[ℝ] Model (T : Grp (Over S)))
+    (m : subgroupSchemePoints G B pt →*
+      ↥(subgroupSchemePoints G B pt ⊓ cartanFixedSubgroup θ))
+    (logA : subgroupSchemePoints G B pt →* Multiplicative (Model (T : Grp (Over S)))) : Prop where
+  maximalTorus : IsGeometricMaximalTorus ℝ ℂ G T
+  splitTorus : IsSplitTorus ℝ (T : Grp (Over S))
+  borel : IsGeometricBorelSubgroup ℝ ℂ G B
+  torus_le_borel : T ≤ B
+  cartanIntersection : borelThetaIntersection θ (subgroupSchemePoints G B pt) = subgroupSchemePoints G T pt
+  involution : ∃ τ : G ⟶ G, τ ≫ τ = 𝟙 G ∧
+    (∀ x, θ x = x ≫ τ.hom.hom) ∧
+    @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
+      {z | z ≫ τ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z}
+  torusProjection :
+    let A := (T : Grp (Over S))
+    let Q := (B : Grp (Over S))
+    let : IsClosedImmersion T.arrow.hom.hom.left := maximalTorus.1
+    let : IsClosedImmersion B.arrow.hom.hom.left := isClosedSubgroupScheme_of_geometricBorel G B borel
+    let : IsAffine A.X.left := isAffine_of_isAffineHom T.arrow.hom.hom.left
+    let : IsAffine Q.X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
+    let : Smooth A.X.hom := splitTorus.smooth
+    let : Smooth Q.X.hom := (smooth_geometricallyConnected_of_geometricBorel G B borel).1
+    let i : (pt ⟶ Q.X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
+    let j : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map T.arrow).app (op pt)).hom
+    let cT := LieGroups.lieAlgebraModelEquiv (I := Chart A) (G := pt ⟶ A.X)
+    ∃ (s : A ⟶ Q) (p : Q ⟶ A),
+      (LieGroups.homLieDifferential (I := Chart Q) (J := Chart G) i).toLinearMap.range =
+        a.toSubmodule ⊔ (⨆ α : {α : a.root // 0 < α.val Y},
+          (rootSpace a (α.val.val : a → ℝ)).toSubmodule) ∧
+      (∀ X : Tangent A, (c.symm (cT X) : Tangent G) =
+        LieGroups.homLieDifferential (I := Chart A) (J := Chart G) j X) ∧
+      s ≫ B.arrow = T.arrow ∧ s ≫ p = 𝟙 A ∧
+      ∀ x : pt ⟶ Q.X, (m (i.rangeRestrict x) : pt ⟶ G.X) *
+        j (lieGroupExp (I := Chart A) (cT.symm (logA (i.rangeRestrict x)).toAdd)) =
+          j (x ≫ p.hom.hom)
+
 end Langlands.RealCoveringGroups

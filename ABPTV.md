@@ -37,8 +37,8 @@ direct applications. Complete proofs using an admission are labelled
 formalized definitions, unfinished proofs, assertions not yet formalized,
 and conjectures for every numbered entry. It lists the direct mathematical
 prerequisites of each entry and links to the corresponding status and formal
-sources. The two principal unitarity
-theorems remain outstanding. Lemmas 4.18–4.20 appear together in Section 4.
+sources. Theorems 1.4 and 1.5 are proved relative to their recorded
+admissions. Lemmas 4.18–4.20 appear together in Section 4.
 See [README.md](README.md) for the project organization and build instructions.
 
 The [assessment of 12 November 2026](docs/knowledge/reviews/abptv-project-review-2026-11-12.md)

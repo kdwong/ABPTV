@@ -19,6 +19,16 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance] isCartanSubalgebra_typeBDiagonalCartan
   isTriangularizable_typeBDiagonalCartan LieRing.ofAssociativeRing
 
+/-- The coefficient of a functional in the coordinate dual basis is its value
+on the corresponding coordinate vector. -/
+theorem dual_basis_coefficient_in_coordinates {V : Type*} [AddCommGroup V] [Module ℝ V] {n : ℕ}
+    (x : V ≃ₗ[ℝ] (Fin n → ℝ)) (e : Basis (Fin n) ℝ (Dual ℝ V))
+    (he : ∀ i H, e i H = x H i) (q : Dual ℝ V) (i : Fin n) :
+    e.equivFun q i = q (x.symm (Pi.single i 1)) := by
+  have h := congrArg (fun v : Dual ℝ V ↦ v (x.symm (Pi.single i 1))) (e.sum_repr q)
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply] at h
+  simpa [LinearMap.sum_apply, he, Basis.equivFun_apply, Pi.single_apply] using h
+
 set_option backward.isDefEq.respectTransparency false in
 /-- The project's original paired odd-orthogonal Cartan coordinates
 have adjacent-difference and twice-final-coordinate simple coroot
@@ -46,11 +56,7 @@ theorem exists_original_typeB_simple_coroot_pairings
   obtain ⟨e, he, hroots⟩ := exists_rootSetB_of_typeB_pairedRootWeights a x u hu
   obtain ⟨b, s, _, _, hchain, hlast⟩ :=
     exists_typeB_simple_coroot_pairings (IsKilling.rootSystem a) e hroots
-  have hcoords (q : Dual ℝ a) (i : Fin (r + 1)) :
-      e.equivFun q i = q (x.symm (Pi.single i 1)) := by
-    have h := congrArg (fun v : Dual ℝ a ↦ v (x.symm (Pi.single i 1))) (e.sum_repr q)
-    simp only [LinearMap.sum_apply, LinearMap.smul_apply] at h
-    simpa [LinearMap.sum_apply, he, Basis.equivFun_apply, Pi.single_apply] using h
+  have hcoords := dual_basis_coefficient_in_coordinates x e he
   refine ⟨b, s, ?_, ?_⟩
   · intro q i
     have h := hchain q i

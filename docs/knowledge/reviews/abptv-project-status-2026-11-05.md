@@ -76,7 +76,7 @@ assertions recorded separately where needed.
 - Theorem 1.4, the classical complementary-series injection, and Theorem
   1.5, the metaplectic unitarity equivalence under the Howe correspondence,
   remain open in the formalization. The general unitary Shimura
-  correspondence remains conjectural. [Theorem 1.4](../staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/classical_injection.md),
+  correspondence remains conjectural. [Theorem 1.4](../nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/04_classical_injection/classical_injection.md),
   [Theorem 1.5](../nodes/RepresentationTheory.RealCoveringGroups/14_theta_correspondence/theta_unitarity_equivalence.md),
   [conjectural correspondence](../staged/RepresentationTheory.RealCoveringGroups/07_conjectural_correspondence/conjectural_correspondence.md)
 

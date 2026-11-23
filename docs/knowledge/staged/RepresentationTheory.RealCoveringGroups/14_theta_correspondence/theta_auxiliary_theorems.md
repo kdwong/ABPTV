@@ -35,8 +35,8 @@ under the agreed Section 8/13 hypotheses. Signed normalization proves the
 absolute bound at each real metaplectic coordinate. The auxiliary rank is
 chosen above the fixed orthogonal parameter; hence the original orthogonal
 bound is not required. The bounds in Fact 0 are not independently admitted.
-The original proof of Lemma 14.6 retains the unfinished comparisons stated
-in its own entry.
+The [[node:unitary_shimura.orthogonal_spherical_bound|proof of Lemma 14.6]]
+applies the general spherical bound to the real factor supplied by (8.3).
 
 The owner also explicitly authorized admission of the external theta
 theorems listed below: Adams–Barbasch's induction principle with its

@@ -17,9 +17,11 @@ from urllib.parse import quote
 import yaml
 
 if __package__:
+    from .progress_graph import GRAPH_CSS, render_dependency_graph, result_anchor
     from .paper_status import (LABELS, STATUS_CSS, admission_links, admissions_list,
                                proved_parts, read_admissions, read_paper_results, status_badge)
 else:
+    from progress_graph import GRAPH_CSS, render_dependency_graph, result_anchor
     from paper_status import (LABELS, STATUS_CSS, admission_links, admissions_list,
                               proved_parts, read_admissions, read_paper_results, status_badge)
 
@@ -136,13 +138,13 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str,
         entries, sections, digest, paper = report
     by_number = {item["number"]: item for item in paper}
     admissions = read_admissions(root / "docs" / "knowledge")
+    dependency_record = root / "docs" / "knowledge" / "paper" / "lean-dependencies.json"
+    dependency_audit = (json.loads(dependency_record.read_text(encoding="utf-8"))
+                        if dependency_record.exists() else None)
 
     def source_link(source: str | Path) -> str:
         target = os.path.relpath(root / source, output.parent).replace("\\", "/")
         return quote(target, safe="/._-")
-
-    def anchor(number: str) -> str:
-        return "paper-result-" + number.replace(".", "-")
 
     def dependency_link(dependency) -> str:
         number = dependency if isinstance(dependency, str) else dependency["number"]
@@ -152,8 +154,8 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str,
         state = {"partial": "partial", "not-formalized": "not formalized",
                  "paper-input": "unproved input", "conjecture": "conjecture"}.get(target["status"])
         if state:
-            label += f" — {state}"
-        return (f'<a class="dependency dependency-{target["status"]}" href="#{anchor(number)}" '
+            label += f" — {'full result ' if part else ''}{state}"
+        return (f'<a class="dependency dependency-{target["status"]}" href="#{result_anchor(number)}" '
                 f'title="{escape(LABELS[target["status"]], quote=True)}">{escape(label)}</a>')
 
     paper_sections = []
@@ -170,12 +172,12 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str,
                               f'({escape(node["status"])})</span></li>' for node in item["nodes"])
             extra = (f'<p>{escape(item["dependency_note"])}</p>' if item["dependency_note"] else '')
             rows.append(
-                f'<li id="{anchor(item["number"])}" data-paper-result="{item["number"]}" '
+                f'<li id="{result_anchor(item["number"])}" data-paper-result="{item["number"]}" '
                 f'data-paper-status="{item["status"]}">'
                 f'<div class="result-heading"><a class="result-name" href="{source_link(item["source"])}">'
                 f'{escape(item["name"])}</a>{status_badge(item)}</div>'
                 f'<div class="result-title">{escape(item["title"])}</div>'
-                f'<p class="dependencies"><strong>Uses:</strong> {dependencies}</p>'
+                f'<p class="dependencies"><strong>Paper prerequisites</strong> {dependencies}</p>'
                 f'{admission_links(item, admissions, lambda identity: "#admission-" + identity)}'
                 f'{proved_parts(item, admissions, lambda identity: "#admission-" + identity)}'
                 '<details class="result-notes"><summary>Scope and formal sources</summary>'
@@ -250,6 +252,7 @@ summary {{cursor:pointer; padding:11px 0}}
 [data-complete="true"] > span:first-child {{color:var(--accent)}}
 #verification {{margin-top:22px; border-top:1px solid var(--line)}}
 .verification p {{margin:8px 0}}
+{GRAPH_CSS}
 @media(max-width:600px) {{main {{padding:24px 17px 36px}} h1 {{font-size:2.2rem}} .paper-entries > li {{padding:13px 5px}}}}
 @media print {{body {{background:white}} main {{max-width:none; padding:0}} .paper-entries > li {{break-inside:avoid}}}}
 </style>
@@ -260,15 +263,16 @@ summary {{cursor:pointer; padding:11px 0}}
 <div class="updated">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · Available offline</div>
 </header>
 {milestone_section}
-{admissions_list(admissions, paper, lambda number: "#" + anchor(number))}
+{admissions_list(admissions, paper, lambda number: "#" + result_anchor(number))}
 <section id="paper-results"><h2>Numbered paper results</h2>
 {"".join(paper_sections)}
 </section>
 <details id="verification" class="verification"><summary>Dependency and verification notes</summary>
-<p>“Uses” lists direct mathematical prerequisites. “Scope and formal sources” gives the precise coverage and supporting Lean declarations.</p>
+<p>“Paper prerequisites” records the mathematical dependencies in the paper. “Scope and formal sources” gives the precise coverage and supporting Lean declarations. The graph below follows the Lean declarations.</p>
 <p>“Proved in Lean (with admitted result)” records a completed proof relative to the listed admissions. “Partially formalized” indicates a remaining mathematical proof obligation.</p>
 {verification_link}
 </details>
+{render_dependency_graph(paper, LABELS, dependency_audit, source_link)}
 </main></body></html>
 '''
 
