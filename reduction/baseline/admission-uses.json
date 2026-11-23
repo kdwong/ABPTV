@@ -1,0 +1,355 @@
+[
+  {
+    "id": "13.10",
+    "title": "Theorem 13.10",
+    "statement": "The distinguished irreducible module and its invariant Hermitian form are obtained from the normalized long intertwining operator, including the Hermitian-dual parameter comparison, the original invariant-form construction and the normalized compact-multiplicity form identifications.",
+    "number": "13.10",
+    "direct_paper_uses": [
+      "13.11",
+      "13.21",
+      "13.22",
+      "13.24",
+      "14.12",
+      "14.6",
+      "14.8"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.4",
+      "1.5",
+      "12.1",
+      "12.10",
+      "12.11",
+      "12.4",
+      "12.5",
+      "12.7",
+      "12.8",
+      "12.9",
+      "13.11",
+      "13.21",
+      "13.22",
+      "13.23",
+      "13.24",
+      "14.12",
+      "14.2",
+      "14.6",
+      "14.8"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "13.21",
+      "13.22",
+      "13.24",
+      "14.12",
+      "14.8",
+      "spherical-fpp"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.4",
+      "1.5",
+      "13.21",
+      "13.22",
+      "13.24",
+      "14.12",
+      "14.2",
+      "14.6",
+      "14.8",
+      "spherical-fpp"
+    ]
+  },
+  {
+    "id": "13.12",
+    "title": "Factorization (13.12)",
+    "statement": "The normalized long intertwining operator factors into the operators for the constituent simple reflections.",
+    "direct_paper_uses": [
+      "13.19",
+      "13.21",
+      "14.12",
+      "14.6",
+      "14.8"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.4",
+      "1.5",
+      "13.19",
+      "13.21",
+      "13.22",
+      "13.24",
+      "14.12",
+      "14.2",
+      "14.6",
+      "14.8"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "13.19",
+      "13.21",
+      "14.8",
+      "spherical-fpp"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.4",
+      "1.5",
+      "13.19",
+      "13.21",
+      "13.22",
+      "13.24",
+      "14.12",
+      "14.2",
+      "14.6",
+      "14.8",
+      "spherical-fpp"
+    ]
+  },
+  {
+    "id": "13.23",
+    "title": "Barbasch's spherical unitarity detection (Theorem 13.23)",
+    "statement": "Nonnegativity on the full spherical petite compact family detects spherical unitarity.",
+    "number": "13.23",
+    "direct_paper_uses": [
+      "12.1",
+      "12.4",
+      "12.7",
+      "12.9",
+      "13.24",
+      "14.12"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.4",
+      "1.5",
+      "12.1",
+      "12.10",
+      "12.11",
+      "12.4",
+      "12.5",
+      "12.7",
+      "12.8",
+      "12.9",
+      "13.24",
+      "14.12",
+      "14.2",
+      "14.8"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "12.1",
+      "12.4",
+      "12.7",
+      "12.9",
+      "13.24",
+      "14.12"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.4",
+      "10.9",
+      "12.1",
+      "12.4",
+      "12.7",
+      "12.9",
+      "13.24",
+      "14.12"
+    ]
+  },
+  {
+    "id": "knapp-induction",
+    "title": "Knapp's parabolic-induction results",
+    "statement": "The normalized induction identities and unitarity equivalences (8.2)(a) and (8.3)(a).",
+    "direct_paper_uses": [
+      "8.1"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.4",
+      "8.1"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "8.1"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "8.1"
+    ]
+  },
+  {
+    "id": "real-parameter-reduction",
+    "title": "Reduction to real parameters, (8.3)(a)-(b)",
+    "statement": "Unitarity passes to the Levi centralizing the imaginary parameter and to its real semisimple factors; the imaginary central character is removed by a unitary twist.",
+    "direct_paper_uses": [
+      "14.2",
+      "14.6",
+      "14.8"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2",
+      "14.6",
+      "14.8"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "14.2",
+      "14.6",
+      "14.8",
+      "8.1"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2",
+      "14.6",
+      "14.8",
+      "8.1"
+    ]
+  },
+  {
+    "id": "section8-forward-reduction",
+    "title": "Forward reduction of Section 8 for Theorem 1.4",
+    "statement": "The real-parameter inclusions on the connected classical simple Levi factors imply the inclusion for all complex parameters and every linear pseudospherical inducing character.",
+    "direct_paper_uses": [
+      "1.4"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.4"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "1.4"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.4"
+    ]
+  },
+  {
+    "id": "14.1",
+    "group": "theta-correspondence",
+    "title": "Lemma 14.1",
+    "statement": "The same-rank theta correspondence identifies the distinguished orthogonal and metaplectic representations, including nonvanishing and the inverse identification.",
+    "number": "14.1",
+    "direct_paper_uses": [
+      "1.5",
+      "14.2"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "1.5",
+      "14.2"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ]
+  },
+  {
+    "id": "facts-0-2",
+    "group": "theta-correspondence",
+    "title": "Section 14, Facts 1–2",
+    "statement": "The unitarity equivalence after adjoining the specified coordinates and the low-rank assertion.",
+    "direct_paper_uses": [
+      "14.12",
+      "14.2"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "14.2"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ]
+  },
+  {
+    "id": "ab-induction",
+    "group": "theta-correspondence",
+    "title": "Adams–Barbasch induction",
+    "statement": "The induction principle used in (14.3).",
+    "direct_paper_uses": [
+      "14.12",
+      "14.2"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "14.2"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ]
+  },
+  {
+    "id": "li-results",
+    "group": "theta-correspondence",
+    "title": "Li's stable-range and low-rank theorems",
+    "statement": "Preservation of unitarity in the stable range and the realization of low-rank unitary representations as theta lifts.",
+    "direct_paper_uses": [
+      "14.12",
+      "14.2"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "14.2"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ]
+  },
+  {
+    "id": "joint-harmonics",
+    "group": "theta-correspondence",
+    "title": "Joint harmonics",
+    "statement": "The compact-type comparisons accompanying (14.3) and following (14.4), including removal of the orthogonal character twist.",
+    "direct_paper_uses": [
+      "14.12",
+      "14.2"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "14.2"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ]
+  },
+  {
+    "id": "przebinda",
+    "group": "theta-correspondence",
+    "title": "Przebinda's infinitesimal-character correspondence",
+    "statement": "The relation between infinitesimal characters in (14.5).",
+    "direct_paper_uses": [
+      "14.12",
+      "14.2"
+    ],
+    "paper_uses_via_prerequisites": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ],
+    "direct_archived_proof_or_argument_edges": [
+      "14.2"
+    ],
+    "archived_proof_or_argument_reachability": [
+      "1.5",
+      "14.12",
+      "14.2"
+    ]
+  }
+]

@@ -1,0 +1,1878 @@
+{
+  "1.1": {
+    "coverage": "complete",
+    "nodes": [
+      "complementary_series_of_constituents"
+    ],
+    "note": "The complementary-series set is defined for specified constituent families. Existence and identification of the original constituents are separate assertions in Section 5.",
+    "depends_on": [
+      "5.5"
+    ],
+    "kind": "Definition",
+    "title": "Pseudospherical complementary series",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.complementarySeries",
+      "Langlands.RealCoveringGroups.distinguishedComplementarySeries",
+      "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent"
+    ],
+    "text_citations": []
+  },
+  "1.3": {
+    "coverage": "conjecture",
+    "nodes": [
+      "conjectural_correspondence"
+    ],
+    "note": "The general equality is a conjecture in the paper. The parameter map and complementary-series definitions do not prove the equality.",
+    "depends_on": [
+      "1.1",
+      "1.6",
+      "1.7",
+      "6.3"
+    ],
+    "dependency_note": "These definitions specify the conjecture; no proof of the conjecture is asserted. Conjecture 7.1 is its equivalent formulation, not a proof prerequisite.",
+    "kind": "Conjecture",
+    "title": "The unitary Shimura correspondence",
+    "witnesses": [],
+    "text_citations": []
+  },
+  "1.4": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_cartan_differential",
+      "classical_injection"
+    ],
+    "note": "The pointwise inclusion for every complex parameter and every linear pseudospherical inducing character is verified by applying the admitted forward Section 8 reduction to Theorem 13.24. The transpose of the Cartan isomorphism is injective.",
+    "depends_on": [
+      "1.1",
+      "6.3",
+      {
+        "number": "8.1",
+        "part": "forward reduction, admitted here"
+      },
+      "13.24"
+    ],
+    "admissions": [
+      "section8-forward-reduction"
+    ],
+    "kind": "Theorem",
+    "title": "The classical injection",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.theorem14"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_cartanParameterPullback_equiv",
+      "Langlands.RealCoveringGroups.parameterComparison_injective",
+      "Langlands.RealCoveringGroups.theorem1324_unitarizable",
+      "Langlands.RealCoveringGroups.theorem14"
+    ]
+  },
+  "1.5": {
+    "coverage": "complete",
+    "nodes": [
+      "linear_pseudospherical_types",
+      "theta_unitarity_equivalence"
+    ],
+    "note": "For every irreducible Harish-Chandra module containing the prescribed half-determinant compact type, the verified Section 5 parametrization identifies a normalized constituent. The pointwise proof uses this result, the admitted same-rank identification of Lemma 14.1, Theorem 14.2, and determinant-one restriction. Their conclusions are explicit proof arguments in the supplied-family context.",
+    "depends_on": [
+      "4.20",
+      "5.5",
+      "14.1",
+      "14.2"
+    ],
+    "admissions": [
+      "14.1"
+    ],
+    "kind": "Theorem",
+    "title": "Metaplectic–orthogonal unitarity equivalence",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.theorem15"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+      "Langlands.RealCoveringGroups.theorem15"
+    ]
+  },
+  "1.6": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_linear_group"
+    ],
+    "note": "The associated-group definition specifies the root system, integral lattice, and split realization. The Cartan image assertions are assessed separately in Section 6.",
+    "depends_on": [
+      "6.1"
+    ],
+    "kind": "Definition",
+    "title": "The associated group in simply laced type and type $G_2$",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_retained"
+    ],
+    "text_citations": []
+  },
+  "1.7": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_linear_group"
+    ],
+    "note": "The dual realization of the associated-group definition is formalized. The character comparison is proved for the original geometric cover and chosen split realizations in Lemma 6.4; the full Cartan image assertion is assessed separately in Lemma 6.3.",
+    "depends_on": [
+      "6.1"
+    ],
+    "kind": "Definition",
+    "title": "The associated group in the dual realization",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.isAssociatedSplitLinearGroup_iff_of_dual"
+    ],
+    "text_citations": []
+  },
+  "2.2": {
+    "coverage": "complete",
+    "nodes": [
+      "abelian_covering_central_character",
+      "finite_central_character"
+    ],
+    "note": "For a double cover of an abelian Lie group with finitely many connected components, Lean verifies the smooth central-character bijection, finite-dimensionality of irreducible smooth locally finite representations, the squared-dimension formula, and the decomposition of smooth induction.",
+    "depends_on": [],
+    "dependency_note": "Further prerequisites: Schur's lemma, finite-index induction, and averaging over the quotient by the centre.",
+    "kind": "Proposition",
+    "title": "Genuine representations with prescribed central character",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.smooth_abelian_covering_central_character_spec",
+      "Langlands.RealCoveringGroups.existsUnique_smooth_genuine_central_character"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.character_eq_zero_of_not_mem_center",
+      "Langlands.RealCoveringGroups.existsUnique_smooth_genuine_central_character",
+      "Langlands.RealCoveringGroups.exists_irreducible_has_central_character",
+      "Langlands.RealCoveringGroups.finiteIndex_center_of_abelian_coveringMap",
+      "Langlands.RealCoveringGroups.finrank_intertwiningMap_mul_center_index",
+      "Langlands.RealCoveringGroups.genuine_central_character_spec",
+      "Langlands.RealCoveringGroups.nonempty_equiv_ind_central_character",
+      "Langlands.RealCoveringGroups.smoothCentralCharacterEquiv",
+      "Langlands.RealCoveringGroups.smooth_abelian_covering_central_character_spec"
+    ]
+  },
+  "3.5": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image"
+    ],
+    "note": "The normalized root–coroot identity is proved by normalizedWeightToCoweight_root in AssociatedRootDatum. Its relative root-length factor is the reciprocal of the paper's t(alpha).",
+    "depends_on": [],
+    "dependency_note": "Further prerequisites: root data, the Weyl-invariant form, and the root–coroot pairing.",
+    "kind": "Lemma",
+    "title": "The normalized identification of roots and coroots",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.associatedDualScaling_root",
+      "Langlands.RealCoveringGroups.associatedScaling",
+      "Langlands.RealCoveringGroups.associatedDualScaling"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.associatedDualScaling_root"
+    ]
+  },
+  "3.8": {
+    "coverage": "complete",
+    "nodes": [
+      "original_cartan_lattice_center"
+    ],
+    "note": "Evaluation at minus one identifies the original compact Cartan with the coroot lattice modulo twice that lattice. The projected centre is the reduction of the intersection of the coroot lattice with twice the image of the weight lattice under the normalized weight-to-coweight map.",
+    "depends_on": [
+      "3.5"
+    ],
+    "dependency_note": "The squares and signed conjugation of lifted coroot elements are established in the Section 3 supporting proof.",
+    "kind": "Lemma",
+    "title": "The image of the centre modulo two",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized",
+      "Langlands.RealCoveringGroups.exists_original_compact_cartan_lattice_center"
+    ]
+  },
+  "3.10": {
+    "coverage": "complete",
+    "nodes": [
+      "original_cartan_commutator"
+    ],
+    "note": "The real Hilbert-symbol formula is proved for every root and arbitrary lifts of points of the original split Cartan.",
+    "depends_on": [],
+    "dependency_note": "The Section 3 rank-one calculation supplies the square of each lifted coroot element.",
+    "kind": "Lemma",
+    "title": "A torus commutator formula",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_cartan_commutator_eq_realHilbertSymbol"
+    ]
+  },
+  "3.12": {
+    "coverage": "complete",
+    "nodes": [
+      "original_split_cartan_centers"
+    ],
+    "note": "Both centre equalities are verified for the prescribed Borel and connected double cover in simply laced type and type G2. The continuous section over the identity component is constructed in the proof.",
+    "depends_on": [
+      "3.10"
+    ],
+    "kind": "Lemma",
+    "title": "The centre in simply laced type and type $G_2$",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.original_splitCartan_centers_of_simplyLaced_or_G2"
+    ]
+  },
+  "4.1": {
+    "coverage": "complete",
+    "nodes": [
+      "notation"
+    ],
+    "note": "The split-group, covering, and subgroup definitions are formalized. Existence and structural assertions have their own proofs and records.",
+    "depends_on": [],
+    "dependency_note": "The group, cover, Cartan, and representation-theoretic foundations are listed in the supporting sources.",
+    "kind": "Definition",
+    "title": "The split linear group and its double cover",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.IsConnectedLieGroupDoubleCover",
+      "Langlands.RealCoveringGroups.cartanFixedSubgroup",
+      "Langlands.RealCoveringGroups.borelThetaIntersection",
+      "Langlands.RealCoveringGroups.compactCartanIntersection",
+      "Langlands.RealCoveringGroups.CompactType",
+      "Langlands.RealCoveringGroups.IsBorelPositiveSystem"
+    ],
+    "text_citations": []
+  },
+  "4.4": {
+    "coverage": "complete",
+    "nodes": [
+      "metaplectic_roots"
+    ],
+    "note": "Metaplecticity is defined as failure of the actual lifted rank-one map to factor through the linear group.",
+    "depends_on": [
+      "4.1"
+    ],
+    "kind": "Definition",
+    "title": "Metaplectic roots",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap"
+    ],
+    "text_citations": []
+  },
+  "4.5": {
+    "coverage": "complete",
+    "nodes": [
+      "original_cartan_rank_one_calculations"
+    ],
+    "note": "The root-length criterion is verified for the original split Cartan, including the G2 convention.",
+    "depends_on": [
+      "4.1",
+      "4.4"
+    ],
+    "dependency_note": "The square relation established for the proof of Lemma 3.8 and root-length classification give the criterion.",
+    "kind": "Lemma",
+    "title": "The root-length criterion",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_metaplectic_root_criterion"
+    ]
+  },
+  "4.8": {
+    "coverage": "complete",
+    "nodes": [
+      "original_coroot_commutator"
+    ],
+    "note": "The commutator formula is verified for the prescribed original coroot endpoints.",
+    "depends_on": [
+      {
+        "number": "3.8",
+        "part": "commutator formula in the proof"
+      },
+      "4.4",
+      "4.5"
+    ],
+    "kind": "Lemma",
+    "title": "The commutator of two coroot endpoints",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_prescribedRootElements_commutator_of_normalized",
+      "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.commutatorElement_original_coroots_eq_normalized",
+      "Langlands.RealCoveringGroups.exists_original_prescribedRootElements_commutator_of_normalized"
+    ]
+  },
+  "4.9": {
+    "coverage": "complete",
+    "nodes": [
+      "compact_type_level",
+      "pseudospherical_types"
+    ],
+    "note": "The spectral level and the pseudospherical endpoint condition are formalized.",
+    "depends_on": [
+      "4.1",
+      "4.4"
+    ],
+    "kind": "Definition",
+    "title": "Levels and pseudospherical types",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost",
+      "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost",
+      "Langlands.RealCoveringGroups.IsPseudosphericalMType",
+      "Langlands.RealCoveringGroups.IsPseudosphericalCompactType",
+      "Langlands.RealCoveringGroups.IsFineCompactType",
+      "Langlands.RealCoveringGroups.IsPetiteCompactType",
+      "Langlands.RealCoveringGroups.IsPseudosphericalRepresentation"
+    ],
+    "text_citations": []
+  },
+  "4.11": {
+    "coverage": "complete",
+    "nodes": [
+      "pseudospherical_weyl_invariance"
+    ],
+    "note": "Centrality, the endpoint criterion, Weyl invariance, and the character action are verified under the stated original-group hypotheses.",
+    "depends_on": [
+      {
+        "number": "2.2",
+        "part": "finite-group case"
+      },
+      "4.5",
+      "4.8",
+      "4.9"
+    ],
+    "kind": "Lemma",
+    "title": "Centrality, Weyl invariance, and the character action",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_action"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_centrality_and_weyl",
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_action"
+    ]
+  },
+  "4.18": {
+    "coverage": "complete",
+    "nodes": [
+      "highest_weight_level"
+    ],
+    "note": "The highest-weight criterion, constituent independence, and half-integrality are verified for the original double cover and componentwise tested roots.",
+    "depends_on": [
+      "4.9"
+    ],
+    "dependency_note": "Further prerequisites: highest-weight theory, compact Cartan geometry, Cayley transforms, and the generator–coroot comparison in the supporting sources.",
+    "kind": "Lemma",
+    "title": "The highest-weight test for level",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_compact_type_highestWeight_level"
+    ]
+  },
+  "4.19": {
+    "coverage": "complete",
+    "nodes": [
+      "linear_pseudospherical_types"
+    ],
+    "note": "The compact and Cartan criteria and their component-character identifications are verified for possibly disconnected split linear groups.",
+    "depends_on": [
+      "4.9"
+    ],
+    "kind": "Lemma",
+    "title": "Pseudospherical types of a split linear group",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.original_linear_pseudospherical_types"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.original_linear_pseudospherical_types"
+    ]
+  },
+  "4.20": {
+    "coverage": "complete",
+    "nodes": [
+      "linear_pseudospherical_types"
+    ],
+    "note": "The restriction and full-Cartan comparisons are verified in the algebraic (g,K)-module formulation. Unitarizability means existence of an invariant positive-definite Hermitian form.",
+    "depends_on": [
+      "4.19"
+    ],
+    "dependency_note": "The algebraic linear-group proof uses component characters and comparison of normalized induction. It does not require the nonlinear constituent construction of 5.5.",
+    "kind": "Lemma",
+    "title": "Restriction and comparison of complementary series",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+      "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps",
+      "Langlands.RealCoveringGroups.isUnitarizable_iff_comp_finiteIndex"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_finite_simple_decomposition_of_finiteIndex",
+      "Langlands.RealCoveringGroups.exists_original_geometricBorel_principalSeries_restriction",
+      "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps",
+      "Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps",
+      "Langlands.RealCoveringGroups.exists_original_geometric_spherical_data",
+      "Langlands.RealCoveringGroups.isUnitarizable_iff_of_finiteIndex_invariant_subspace"
+    ]
+  },
+  "5.1": {
+    "coverage": "complete",
+    "nodes": [
+      "finite_central_character",
+      "pseudospherical_weyl_invariance",
+      "pseudospherical_class_count",
+      "exceptional_coroot_parity_quotients",
+      "original_pseudospherical_central_character_bijection",
+      "original_pseudospherical_central_character_bijection_by_type",
+      "original_symplectic_exclusion",
+      "original_spin_exclusion",
+      "symplectic_pseudospherical_central_characters",
+      "spin_pseudospherical_central_characters"
+    ],
+    "note": "Lean verifies the corrected restriction bijection in part (1), including the named exclusions of all split Spin groups of rank at least two and all even-rank split symplectic groups. Both named families in part (2) are verified.",
+    "depends_on": [
+      "2.2",
+      "3.12",
+      "4.5",
+      "4.9",
+      "4.11"
+    ],
+    "kind": "Lemma",
+    "title": "Central characters of the covering compact Cartan",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_genuine_global_character_excluded_by_root_endpoint",
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection",
+      "Langlands.RealCoveringGroups.natCard_typeB_odd_parity_quotient"
+    ]
+  },
+  "5.2": {
+    "coverage": "complete",
+    "nodes": [
+      "pseudospherical_extension"
+    ],
+    "note": "For the given Borel and connected double cover, Lean verifies the unique same-space extension and the restriction bijection for all pseudospherical types.",
+    "depends_on": [
+      "4.9"
+    ],
+    "dependency_note": "Further prerequisites: the compatible split torus, the normalized compact root rotations, Lie algebra integration, and descent, as given in the supporting sources.",
+    "kind": "Proposition",
+    "title": "Extension to the maximal compact group",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_extension"
+    ]
+  },
+  "5.4": {
+    "coverage": "complete",
+    "nodes": [
+      "pseudospherical_normalizer_transitivity"
+    ],
+    "note": "Lean verifies the lifts of complex normalizer conjugations to the original connected double cover and transitivity on both genuine pseudospherical type spaces.",
+    "depends_on": [
+      "5.2"
+    ],
+    "dependency_note": "The mathematical exposition also uses the compact types in Table 2 and lifts of complex normalizer conjugations.",
+    "kind": "Lemma",
+    "title": "Transitivity of the real-form normalizer",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.existsUnique_original_cover_lift_of_complex_normalizer",
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_normalizer_transitivity"
+    ]
+  },
+  "5.5": {
+    "coverage": "complete",
+    "nodes": [
+      "distinguished_type_subquotient",
+      "original_distinguished_constituent"
+    ],
+    "note": "Lean verifies multiplicity one and the unique irreducible constituent of the original normalized principal series containing the compact extension, for every genuine pseudospherical inducing type and complex parameter.",
+    "depends_on": [
+      "5.2"
+    ],
+    "dependency_note": "Further prerequisites: Frobenius reciprocity, compact multiplicity exactness, and the distinguished-subquotient construction. The recorded proof does not use the unfinished general finite-length argument for the entire induced representation.",
+    "kind": "Definition",
+    "title": "The distinguished constituent",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient",
+      "Langlands.RealCoveringGroups.distinguishedJointConstituent",
+      "Langlands.RealCoveringGroups.distinguishedJointRepresentation",
+      "Langlands.RealCoveringGroups.exists_original_distinguished_constituent"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.distinguishedJointConstituent",
+      "Langlands.RealCoveringGroups.exists_original_distinguished_constituent"
+    ]
+  },
+  "5.6": {
+    "coverage": "complete",
+    "nodes": [
+      "original_pseudospherical_class_bijections"
+    ],
+    "note": "Lean verifies the original class bijections in parts (1)–(3), using the distinguished constituents of Definition 5.5 at each normalized infinitesimal character. In corrected part (4), equality of the Cartan types for the two normalized families permits direct application of corrected Lemma 5.1(1) under its group exclusions. The central-character bijections evaluate by the scalar action on every representative.",
+    "depends_on": [
+      "5.1",
+      "5.2",
+      "5.5"
+    ],
+    "dependency_note": "Further prerequisites: the normalized infinitesimal-character comparison and fixed-character uniqueness. The central-character part uses corrected Lemma 5.1.",
+    "kind": "Proposition",
+    "title": "Pseudospherical parameters at fixed infinitesimal character",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+      "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.IsNormalizedRootRotation.project_pi_eq_cocharacter_neg_one",
+      "Langlands.RealCoveringGroups.exists_covering_inducingFamily_character",
+      "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+      "Langlands.RealCoveringGroups.exists_covering_pseudospherical_simple_root_integral_intertwiner",
+      "Langlands.RealCoveringGroups.exists_distinguishedOccurrence_class_equiv",
+      "Langlands.RealCoveringGroups.exists_equiv_distinguished_subquotients_of_joint_intertwiner",
+      "Langlands.RealCoveringGroups.exists_equiv_normalizedPrincipalSeries_compactType_subquotients_of_odd_intertwiners",
+      "Langlands.RealCoveringGroups.exists_equiv_original_genuine_simple_root_subquotients",
+      "Langlands.RealCoveringGroups.exists_jointEquiv_of_covering_pseudospherical_harishChandra",
+      "Langlands.RealCoveringGroups.exists_original_central_character_bijection_for_normalizedRootFamily",
+      "Langlands.RealCoveringGroups.exists_original_genuine_odd_simple_root_intertwiner",
+      "Langlands.RealCoveringGroups.exists_original_geometric_genuine_inducing_data",
+      "Langlands.RealCoveringGroups.exists_original_geometric_principalSeries_infinitesimal_character",
+      "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+      "Langlands.RealCoveringGroups.exists_typeB_character_odd_on_shortCoroots",
+      "Langlands.RealCoveringGroups.isPseudosphericalMType_iff_of_normalizedRootFamilies",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_of_simple_reflections",
+      "Langlands.RealCoveringGroups.nonempty_equiv_inducingType_of_distinguishedJointRepresentation",
+      "Langlands.RealCoveringGroups.nonempty_equiv_inducingType_of_normalizedPrincipalSeries_subquotient",
+      "Langlands.RealCoveringGroups.nonempty_equiv_restriction_of_coind_occurrence",
+      "Langlands.RealCoveringGroups.nonempty_equiv_restriction_of_smoothFiniteCoinduced_subquotient",
+      "Langlands.RealCoveringGroups.normalizedPrincipalSeries_jointAction_globalCenter",
+      "Langlands.RealCoveringGroups.normalized_distinguished_harishChandra_at_infinitesimalCharacter",
+      "Langlands.RealCoveringGroups.original_normalized_infinitesimalCharacters_eq_iff_weylOrbit",
+      "Langlands.RealCoveringGroups.proj_prescribedRootElements_mem_center_and_ne_one_of_pairing",
+      "Langlands.RealCoveringGroups.pseudosphericalCentralCharacter_globalRestriction_fiber",
+      "Langlands.RealCoveringGroups.pseudospherical_central_character_bijections_of_inducing_bijection",
+      "Langlands.RealCoveringGroups.realPointsMap_cocharacter_neg_one_central_ne_one"
+    ]
+  },
+  "6.1": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image",
+      "associated_linear_group"
+    ],
+    "note": "The prescribed lattices, associated root data, and associated split-group definition are formalized. The centre-image comparison is a separate assertion.",
+    "depends_on": [
+      "3.5"
+    ],
+    "kind": "Definition",
+    "title": "The associated root datum",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.associatedRootDatum",
+      "Langlands.RealCoveringGroups.associatedDualRootDatum",
+      "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup",
+      "Langlands.RealCoveringGroups.associatedSplitLinearGroup"
+    ],
+    "text_citations": []
+  },
+  "6.3": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image",
+      "associated_cartan_differential"
+    ],
+    "note": "Lean verifies both centre-image equalities on the original embedded Cartans for the map prescribed by Definition 6.1 in every root-system case. The transitive axiom check reports only propext, Classical.choice, and Quot.sound.",
+    "depends_on": [
+      "3.8",
+      "3.12",
+      "6.1"
+    ],
+    "kind": "Lemma",
+    "title": "The image of the associated Cartan map",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_associated_cartan_images",
+      "Langlands.RealCoveringGroups.exists_cartanParameterPullback_equiv"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_associated_cartan_images"
+    ]
+  },
+  "6.4": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_cartan_characters",
+      "associated_root_datum_and_cartan_image",
+      "pseudospherical_weyl_invariance"
+    ],
+    "note": "The original geometric declaration proves all four assertions for the actual compact Cartan map, including the identity-component equality and the extension-independent tensor action. The targeted kernel and axiom checks passed.",
+    "depends_on": [
+      "3.5",
+      "4.5",
+      "4.11",
+      "4.19",
+      "6.1",
+      {
+        "number": "6.3",
+        "part": "compact Cartan map"
+      }
+    ],
+    "dependency_note": "The proof constructs the compact Cartan map directly; it does not use the centre-image conclusion of Lemma 6.3.",
+    "kind": "Lemma",
+    "title": "The character parametrization from the associated group",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_geometric_associated_cartan_characters"
+    ]
+  },
+  "7.1": {
+    "coverage": "conjecture",
+    "nodes": [
+      "conjectural_correspondence"
+    ],
+    "note": "The complementary-series equality remains conjectural. Formal definitions of its two sides do not constitute a proof.",
+    "depends_on": [
+      "1.1",
+      "4.20",
+      "6.3",
+      "6.4"
+    ],
+    "dependency_note": "These results specify the two complementary series and their parameter comparison. Conjecture 1.3 is an equivalent formulation; Theorems 1.4 and 1.5 are consequences in special cases, not premises of this conjecture.",
+    "kind": "Conjecture",
+    "title": "Equality of the pseudospherical complementary series",
+    "witnesses": [],
+    "text_citations": []
+  },
+  "8.1": {
+    "coverage": "complete",
+    "nodes": [
+      "imaginary_parameter_group_centralizer",
+      "imaginary_levi_components",
+      "imaginary_levi_cartan",
+      "normalized_induction_stages",
+      "compact_coinduction_exactness",
+      "compact_induction_haar_pairing",
+      "distinguished_paired_quotients",
+      "enveloping_hermitian_adjoint",
+      "hermitian_quotient",
+      "parabolic_compact_differential",
+      "normalized_parabolic_inducing_action",
+      "split_central_character_unitarity",
+      "tensor_product_unitarity",
+      "tensor_product_irreducibility",
+      "complex_parameter_reduction"
+    ],
+    "note": "The reduction to complex parameters is proved under the stated real-parameter hypothesis and Knapp induction results, with the prescribed split realizations supplied.",
+    "depends_on": [
+      "1.1",
+      "4.20",
+      "5.5",
+      "6.3"
+    ],
+    "dependency_note": "The Knapp induction assertions (8.2)(a) and (8.3)(a), the stated induction identities, and preservation of unitarizability by normalized parabolic induction are assumed as authorized. The real-parameter assertion for every connected Dynkin subset is the hypothesis of Proposition 8.1.",
+    "admissions": [
+      "knapp-induction"
+    ],
+    "kind": "Proposition",
+    "title": "Reduction through standard Levi subgroups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+      "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.IsSimpleJointTypeSubquotient.of_common_compact_occurrence",
+      "Langlands.RealCoveringGroups.IsSimpleJointTypeSubquotient.of_injective_intertwiner",
+      "Langlands.RealCoveringGroups.associatedDualRootDatum_pairing_scale",
+      "Langlands.RealCoveringGroups.associatedRootDatum_pairing_scale",
+      "Langlands.RealCoveringGroups.associated_pairing_scale_of_real",
+      "Langlands.RealCoveringGroups.bijective_factorIdealAssignment_of_rootVector_membership",
+      "Langlands.RealCoveringGroups.bijective_homLieDifferential_of_subgroup_square",
+      "Langlands.RealCoveringGroups.borelCartanCoordinates_pullback_of_localDiffeomorph",
+      "Langlands.RealCoveringGroups.borelCompactIntersection_comap_eq_exponentialCentralizer",
+      "Langlands.RealCoveringGroups.borel_inf_imaginaryParameterCentralizer_toSubmodule",
+      "Langlands.RealCoveringGroups.borel_le_imaginaryParameterFiltration_of_ranges",
+      "Langlands.RealCoveringGroups.cartanSubalgebra_openSubgroup_and_exponential_image",
+      "Langlands.RealCoveringGroups.center_and_derived_simpleIdeals_direct_sum",
+      "Langlands.RealCoveringGroups.center_sup_iSup_map_factorCartans_eq_of_simpleIdeal_ranges",
+      "Langlands.RealCoveringGroups.centralizer_exponentialSubgroup_eq_comap_original_splitTorus",
+      "Langlands.RealCoveringGroups.centralizer_splitCartan_exponentials_eq_splitTorus",
+      "Langlands.RealCoveringGroups.closure_productCompactRotations_eq_top",
+      "Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_injective",
+      "Langlands.RealCoveringGroups.coinducedProductIntertwiner",
+      "Langlands.RealCoveringGroups.coinducedProductIntertwiner_injective",
+      "Langlands.RealCoveringGroups.coinducedProductIntertwiner_mem_kFiniteVectors",
+      "Langlands.RealCoveringGroups.comap_cartanFixedSubgroup_eq_bot_of_antifixed_exponential",
+      "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_factor_product",
+      "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_identityComponent_factor_product",
+      "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_splitCenter_factor_product",
+      "Langlands.RealCoveringGroups.comp_cartanInvolution_eq_of_simpleRootVectors",
+      "Langlands.RealCoveringGroups.compactCartanRetraction_comp_eq_of_connected_ker",
+      "Langlands.RealCoveringGroups.compactInductionHaar_diagonal_detects_signs",
+      "Langlands.RealCoveringGroups.connectedFactor_positive_factorization_of_original_retraction",
+      "Langlands.RealCoveringGroups.contMDiff_pi_of_factorInclusions",
+      "Langlands.RealCoveringGroups.continuousCharacter_eq_one_on_specializationKernel",
+      "Langlands.RealCoveringGroups.covering_product_subgroup_smooth_factor_maps",
+      "Langlands.RealCoveringGroups.doubleCoverPullbackContinuousMulEquivOfConj",
+      "Langlands.RealCoveringGroups.doubleCoverPullback_coordinate_unitarizable_iff_of_cartan_constituents",
+      "Langlands.RealCoveringGroups.doubleCoverPullback_distinguished_unitarizable_iff_of_cartan_constituents",
+      "Langlands.RealCoveringGroups.doubleCoverPullback_distinguished_unitarizable_iff_of_conj",
+      "Langlands.RealCoveringGroups.doubleCoverPullback_projected_rotation_conjugation_of_product",
+      "Langlands.RealCoveringGroups.doubleCoverPullback_rankOneRotation_returns_iff",
+      "Langlands.RealCoveringGroups.exists_borelPreimage_mul_identityComponent_of_coveringMap",
+      "Langlands.RealCoveringGroups.exists_borel_mul_identityComponent_algebraicExpCentralizer",
+      "Langlands.RealCoveringGroups.exists_cartanFactorEmbedding_of_piTensor_summand",
+      "Langlands.RealCoveringGroups.exists_cartanFixed_invariant_form_and_adjoint_traces",
+      "Langlands.RealCoveringGroups.exists_cartanInvolution_data_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_center_derived_exponentialSubgroup_product_eq_identityComponent_of_cover",
+      "Langlands.RealCoveringGroups.exists_compactEmbedding_and_multiplicity_one_of_cartan_summand",
+      "Langlands.RealCoveringGroups.exists_compactEmbedding_of_piCartan_summand",
+      "Langlands.RealCoveringGroups.exists_compactEmbedding_of_productCartan_summand",
+      "Langlands.RealCoveringGroups.exists_compactExtension_of_cartanEmbedding",
+      "Langlands.RealCoveringGroups.exists_compactExtension_of_factorProductCartan_coordinate",
+      "Langlands.RealCoveringGroups.exists_compactLift_in_inducingSummand_of_evaluation",
+      "Langlands.RealCoveringGroups.exists_compactRealForm_algebraicRealPointCentralizer",
+      "Langlands.RealCoveringGroups.exists_compatible_normalizedPiProduct_lifts_of_cartan_summand",
+      "Langlands.RealCoveringGroups.exists_connectedFactor_normalized_inducing_maps",
+      "Langlands.RealCoveringGroups.exists_connectedLeviCartan_genuine_inducing_of_equiv",
+      "Langlands.RealCoveringGroups.exists_connectedLeviFactor_equiv_over_projection",
+      "Langlands.RealCoveringGroups.exists_connected_leviFactor_lift",
+      "Langlands.RealCoveringGroups.exists_derivedIdealClosure_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_derivedIdealClosure_imaginaryParameterLevi_of_cartanInvolution",
+      "Langlands.RealCoveringGroups.exists_derivedIdealClosure_with_identityComponent_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_derivedLevi_base_of_dominant_imaginaryPart",
+      "Langlands.RealCoveringGroups.exists_derivedLevi_componentLieEquiv",
+      "Langlands.RealCoveringGroups.exists_derivedLevi_simpleIdeals_of_dominant_imaginaryPart",
+      "Langlands.RealCoveringGroups.exists_differentiatedCoinduced_piProduct_intertwiner",
+      "Langlands.RealCoveringGroups.exists_differentiatedCoinduced_product_intertwiner",
+      "Langlands.RealCoveringGroups.exists_differentiatedInduction_inducing_maps_of_split",
+      "Langlands.RealCoveringGroups.exists_differentiatedPrincipalStages_of_compactEquiv",
+      "Langlands.RealCoveringGroups.exists_distinguishedGenuineFactor_of_selectedLeviCartan",
+      "Langlands.RealCoveringGroups.exists_distinguishedPiProduct_constituent_with_unitarity_iff",
+      "Langlands.RealCoveringGroups.exists_distinguishedSphericalFactor_of_selectedLeviCartan",
+      "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_common_realization",
+      "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_compact_haar",
+      "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_mixed_haar_and_compact_equivs",
+      "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_mixed_inner",
+      "Langlands.RealCoveringGroups.exists_doubleCoverPullback_section_of_not_pathConnected",
+      "Langlands.RealCoveringGroups.exists_equiv_ambientPrincipalStagesRestriction",
+      "Langlands.RealCoveringGroups.exists_equiv_coveredCartan_constituents_of_conj",
+      "Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_factorProduct_pullback",
+      "Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_openSubgroup_pullback",
+      "Langlands.RealCoveringGroups.exists_equiv_distinguished_compactInduced_of_jointMaps",
+      "Langlands.RealCoveringGroups.exists_equiv_factorCartan_constituents_of_lifted_conj",
+      "Langlands.RealCoveringGroups.exists_equiv_leviPrincipalStagesRestriction",
+      "Langlands.RealCoveringGroups.exists_equiv_original_genuine_simple_root_subquotients",
+      "Langlands.RealCoveringGroups.exists_equiv_principalSeries_restrict_via_finiteCartan",
+      "Langlands.RealCoveringGroups.exists_equiv_principalStagesCompact_of_smooth_factors",
+      "Langlands.RealCoveringGroups.exists_equiv_retainedDynkinComponents_derivedLevi_simpleIdeals",
+      "Langlands.RealCoveringGroups.exists_equiv_smoothCompactRestriction_piSubgroups",
+      "Langlands.RealCoveringGroups.exists_factorProductCartanMap",
+      "Langlands.RealCoveringGroups.exists_factorProduct_compactRotation_eq_or_reverse",
+      "Langlands.RealCoveringGroups.exists_factorProduct_rotationIndices_and_halfTurns",
+      "Langlands.RealCoveringGroups.exists_factor_product_range_eq_connectedComponentOfOne",
+      "Langlands.RealCoveringGroups.exists_faithful_smooth_realMatrixRepresentation",
+      "Langlands.RealCoveringGroups.exists_finiteCentralCover_connectedComponent_of_factor_product",
+      "Langlands.RealCoveringGroups.exists_fullLeviCartan_coefficient_of_rotationMatch",
+      "Langlands.RealCoveringGroups.exists_fullLevi_pseudospherical_factorTypes_of_rotationMatch",
+      "Langlands.RealCoveringGroups.exists_genuineCompact_extension_on_connectedLeviFactor",
+      "Langlands.RealCoveringGroups.exists_geometricBorel_lieGroup_and_finite_components",
+      "Langlands.RealCoveringGroups.exists_indexed_splitCenter_cover_of_binary",
+      "Langlands.RealCoveringGroups.exists_inducedCompactOrbit_of_restriction_equiv",
+      "Langlands.RealCoveringGroups.exists_injective_compact_lift_of_multiplicity_one",
+      "Langlands.RealCoveringGroups.exists_invariantHaarHermitianForm_originalNormalizedParabolicCompactLieAction",
+      "Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_externalTensorProduct",
+      "Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_of_externalTensorProduct_embedding",
+      "Langlands.RealCoveringGroups.exists_jointEmbedding_of_distinguishedSubquotient_finiteIndex",
+      "Langlands.RealCoveringGroups.exists_jointEmbedding_of_selected_summand_finiteIndex",
+      "Langlands.RealCoveringGroups.exists_jointEmbedding_of_surjective_pullback_finiteIndex",
+      "Langlands.RealCoveringGroups.exists_leviComponentCorootSpan_equiv_and_parameter",
+      "Langlands.RealCoveringGroups.exists_leviFactorCentralIsogeny_of_lieEquiv",
+      "Langlands.RealCoveringGroups.exists_leviStageCompactIntersection",
+      "Langlands.RealCoveringGroups.exists_levi_covering_product_of_base_simpleIdeals",
+      "Langlands.RealCoveringGroups.exists_levi_covering_product_of_borel_factorizations",
+      "Langlands.RealCoveringGroups.exists_levi_covering_product_of_connected_pullbacks",
+      "Langlands.RealCoveringGroups.exists_levi_covering_product_of_factor_squares",
+      "Langlands.RealCoveringGroups.exists_levi_covering_product_with_inducing_and_compact_preimages",
+      "Langlands.RealCoveringGroups.exists_levi_inducingKernel_topology_of_parabolic_retraction",
+      "Langlands.RealCoveringGroups.exists_levi_inducing_data_of_ambient_factorization",
+      "Langlands.RealCoveringGroups.exists_levi_splitCentralExponential_of_positiveCartan",
+      "Langlands.RealCoveringGroups.exists_levi_splitCentralFactor",
+      "Langlands.RealCoveringGroups.exists_levi_splitCentral_covering_coordinate",
+      "Langlands.RealCoveringGroups.exists_lieEquiv_derivedIdeal_of_closedImmersion_differential_range",
+      "Langlands.RealCoveringGroups.exists_lieEquiv_extending_cartan_of_matched_simpleCoroots",
+      "Langlands.RealCoveringGroups.exists_lieEquiv_intertwining_simpleRootHoms",
+      "Langlands.RealCoveringGroups.exists_lieGroup_cocharacterFiltration_compact_intersection",
+      "Langlands.RealCoveringGroups.exists_lieGroup_comap_subtype_of_inf",
+      "Langlands.RealCoveringGroups.exists_lieGroup_coverPreimage_compact_intersection",
+      "Langlands.RealCoveringGroups.exists_lieGroup_originalBorel_centralizer_intersection",
+      "Langlands.RealCoveringGroups.exists_linearLeviFactor_lieEquiv_and_cartan_square",
+      "Langlands.RealCoveringGroups.exists_linearLevi_product_of_borel_factorizations",
+      "Langlands.RealCoveringGroups.exists_map_liftedRotation_eq_or_reverse_of_simple",
+      "Langlands.RealCoveringGroups.exists_matchedImaginaryLeviDynkinComponents",
+      "Langlands.RealCoveringGroups.exists_mulAut_imaginaryParameterGroupCentralizer",
+      "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_piProduct_split_of_factor_maps",
+      "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_product_split_of_cartan_maps",
+      "Langlands.RealCoveringGroups.exists_normalizedPiProduct_orbit_with_evaluation",
+      "Langlands.RealCoveringGroups.exists_normalizedPrincipalSeries_compactOrbit_of_cartan_retraction",
+      "Langlands.RealCoveringGroups.exists_normalizedRankOneLieHom_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_normalizedRootFamily_on_borelCompactIntersection",
+      "Langlands.RealCoveringGroups.exists_normalized_root_family_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_originalCoveringLevi_inducing_data_of_ambient_factorization",
+      "Langlands.RealCoveringGroups.exists_originalLeviFactor_conjugation_of_simpleRoots",
+      "Langlands.RealCoveringGroups.exists_originalLeviFactor_realParameter",
+      "Langlands.RealCoveringGroups.exists_originalLevi_centerCartan_linearMap",
+      "Langlands.RealCoveringGroups.exists_originalLevi_centerCartan_linearMap_in_log_coordinates",
+      "Langlands.RealCoveringGroups.exists_originalLevi_componentIsogeny",
+      "Langlands.RealCoveringGroups.exists_originalLevi_componentIsogeny_with_cover",
+      "Langlands.RealCoveringGroups.exists_originalLevi_inducing_data_of_ambient_factorization",
+      "Langlands.RealCoveringGroups.exists_originalLevi_normalizedPrincipalSeries_mixed_haar",
+      "Langlands.RealCoveringGroups.exists_originalLevi_normalizedPrincipalSeries_mixed_haar_and_compact_actions",
+      "Langlands.RealCoveringGroups.exists_originalLevi_real_connected_product_of_component_isogenies",
+      "Langlands.RealCoveringGroups.exists_originalLinearLevi_product_with_borel_compact_preimages",
+      "Langlands.RealCoveringGroups.exists_originalParabolicCompactLieAction",
+      "Langlands.RealCoveringGroups.exists_originalRealLevi_borel_mul_identityComponent",
+      "Langlands.RealCoveringGroups.exists_originalRealLevi_connectedCover_of_algebraicLevi",
+      "Langlands.RealCoveringGroups.exists_original_simpleFactor_lieEquiv_of_cartanMap",
+      "Langlands.RealCoveringGroups.exists_original_splitMaximalTorus_exp_centralizer",
+      "Langlands.RealCoveringGroups.exists_original_weyl_translate_imaginary_dominant",
+      "Langlands.RealCoveringGroups.exists_parabolicCompactSplittings_of_invariant_form",
+      "Langlands.RealCoveringGroups.exists_preimageCover_subgroupOf_mulEquiv",
+      "Langlands.RealCoveringGroups.exists_prescribedCover_map_to_connectedLeviFactor",
+      "Langlands.RealCoveringGroups.exists_rankOneRotation_monodromy_family_on_splitCartan",
+      "Langlands.RealCoveringGroups.exists_realLinearEquiv_piFactorProjections",
+      "Langlands.RealCoveringGroups.exists_realSubgroupClosure_differential_eq_derivedIdeal_of_cartanRange",
+      "Langlands.RealCoveringGroups.exists_realSubgroupClosure_lieSubalgebra_le_differential",
+      "Langlands.RealCoveringGroups.exists_selectedCartanTensor_of_levi_product",
+      "Langlands.RealCoveringGroups.exists_simpleJointTypeSubquotient_of_surjective_pullback",
+      "Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_piProduct_intertwiner",
+      "Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_product_intertwiner",
+      "Langlands.RealCoveringGroups.exists_smoothPiTensorProducts_with_common_cartan",
+      "Langlands.RealCoveringGroups.exists_smooth_coverLift_of_doubleCoverPullback_equiv",
+      "Langlands.RealCoveringGroups.exists_smooth_coverLift_of_doubleCoverPullback_section",
+      "Langlands.RealCoveringGroups.exists_smooth_externalTensorProduct_rotation_bound",
+      "Langlands.RealCoveringGroups.exists_smooth_leviBorelCompactFactors_of_injective_mfderiv",
+      "Langlands.RealCoveringGroups.exists_smooth_normalizedRotation_into_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_smooth_rankOneHom_into_imaginaryParameterLevi",
+      "Langlands.RealCoveringGroups.exists_sphericalCompact_extension_on_selectedCartan",
+      "Langlands.RealCoveringGroups.exists_sphericalLeviProduct_inducing_scalarEquiv",
+      "Langlands.RealCoveringGroups.exists_splitCenter_factorBorel_maps_of_comap",
+      "Langlands.RealCoveringGroups.exists_splitLeviCartan_trivial_inducing_of_section",
+      "Langlands.RealCoveringGroups.exists_splitPiCartanTensor_with_factor_embeddings",
+      "Langlands.RealCoveringGroups.exists_splitPiCompactCartan_of_factor_equivs",
+      "Langlands.RealCoveringGroups.exists_split_differentiatedInduction_over_equiv",
+      "Langlands.RealCoveringGroups.exists_split_externalPiTensorProduct_of_cartan_pullback",
+      "Langlands.RealCoveringGroups.exists_split_externalPiTensorProduct_of_nonzero_cartan_pullback",
+      "Langlands.RealCoveringGroups.exists_split_externalTensorProduct_of_cartan_pullback",
+      "Langlands.RealCoveringGroups.exists_topologicalMulEquiv_connectedComponent_of_connected_equiv",
+      "Langlands.RealCoveringGroups.exists_topologicalMulEquiv_connectedComponent_of_cover_section",
+      "Langlands.RealCoveringGroups.exists_unitarizable_originalNormalizedParabolicCompactLieAction",
+      "Langlands.RealCoveringGroups.exponentialSubgroup_derived_eq_iSup_simpleIdeals",
+      "Langlands.RealCoveringGroups.externalPiTensorProduct_trivial_scalarEquiv",
+      "Langlands.RealCoveringGroups.factorCartan_range_eq_span_simpleCoroots",
+      "Langlands.RealCoveringGroups.factorComplementarySeries_eq_spherical_of_connected_inducing_maps",
+      "Langlands.RealCoveringGroups.factorProductSubgroupMap_eq_noncommPiCoprod",
+      "Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe_of_coordinate",
+      "Langlands.RealCoveringGroups.factorProduct_smooth_coordinates_of_localHomeomorph",
+      "Langlands.RealCoveringGroups.factorSubgroups_eq_comap_of_product_covering",
+      "Langlands.RealCoveringGroups.finiteRepresentationDifferential_complexifiedGroupAdjoint",
+      "Langlands.RealCoveringGroups.finite_central_ker_noncommPiCoprod",
+      "Langlands.RealCoveringGroups.finrank_originalLevi_compactType_common_realization",
+      "Langlands.RealCoveringGroups.genuineLeviFactor_mem_iff_of_real_comparison_and_cartan_square",
+      "Langlands.RealCoveringGroups.genuineLeviFactor_selectedCompact_and_unitarity_iff",
+      "Langlands.RealCoveringGroups.genuine_and_inducing_irreducible_of_levi_restriction",
+      "Langlands.RealCoveringGroups.geometricBorel_logarithm_smooth_of_factorization",
+      "Langlands.RealCoveringGroups.geometricBorel_sphericalComplementarySeries_eq_of_factorizations",
+      "Langlands.RealCoveringGroups.hasEigenvalue_externalPiTensorProduct_factor_rotation",
+      "Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_comp_of_restricted_rotations",
+      "Langlands.RealCoveringGroups.homLieDifferential_injective_and_range_of_factor_lift",
+      "Langlands.RealCoveringGroups.iSup_map_rankOne_connectedComponent_eq_exponentialSubgroup",
+      "Langlands.RealCoveringGroups.im_eq_zero_on_imaginaryLeviCorootSpan",
+      "Langlands.RealCoveringGroups.imaginaryLeviCenterCartan_map_and_purelyImaginary_iff",
+      "Langlands.RealCoveringGroups.imaginaryLevi_positiveRoots_in_cartanCoordinates",
+      "Langlands.RealCoveringGroups.imaginaryLevi_positiveRoots_partition",
+      "Langlands.RealCoveringGroups.imaginaryLevi_reflectedParameter_in_cartanCoordinates",
+      "Langlands.RealCoveringGroups.imaginaryLevi_rotation_endpoint_and_conjugation",
+      "Langlands.RealCoveringGroups.imaginaryParameterLevi_reflectedParameter_comp",
+      "Langlands.RealCoveringGroups.inducingCartanKernel_inclusion_smooth_and_differential_range",
+      "Langlands.RealCoveringGroups.invariantHermitianForm_definite_of_unitarizable_of_multiplicity_one",
+      "Langlands.RealCoveringGroups.isLocalDiffeomorph_noncommCoprod_of_bijective_differential_sum",
+      "Langlands.RealCoveringGroups.isLocalHomeomorph_factorProductSubgroupMap",
+      "Langlands.RealCoveringGroups.isLocalHomeomorph_factor_product_of_differential",
+      "Langlands.RealCoveringGroups.isNormalizedRootHom_of_normalizedRotation",
+      "Langlands.RealCoveringGroups.isNormalizedRootRotation_of_injective_inclusion_differential",
+      "Langlands.RealCoveringGroups.isNormalizedRootRotation_of_smooth_lift",
+      "Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedPiProduct",
+      "Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedProduct",
+      "Langlands.RealCoveringGroups.isSimpleModule_externalPiTensorProduct",
+      "Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_externalPiTensorProduct",
+      "Langlands.RealCoveringGroups.isSubgroupLieAlgebra_cartan_subgroupOf_levi",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_connected_factors",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_of_fixed_product",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_splitCenter_and_full_factors",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_compatible_compact_orbits",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_equiv",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_finiteIndex_embedding",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_compact_extensions",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_covering_product",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_normalized_levi_product",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_selected_inducing_summand",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_selected_product_factors",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_levi_covering_product",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_levi_product_of_logarithmic_traces",
+      "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_splitCenter_of_productComparison",
+      "Langlands.RealCoveringGroups.isUnitarizable_iff_factors_of_finiteIndex_pullback_embedding",
+      "Langlands.RealCoveringGroups.isUnitarizable_iff_splitCenter_of_finiteIndex_pullback_embedding",
+      "Langlands.RealCoveringGroups.isUnitarizable_of_compactInductionHaarHermitianForm_of_peak",
+      "Langlands.RealCoveringGroups.isUnitarizable_realAction_externalPiTensorProduct_iff",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_negConj",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_simpleReflection",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_negConj",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_simpleReflection",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_negConj_of_imaginaryLevi_reflections",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_original_spherical_simpleReflection",
+      "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_restrict_via_finiteCartan",
+      "Langlands.RealCoveringGroups.le_imaginaryParameterGroupCentralizer_of_cartan",
+      "Langlands.RealCoveringGroups.leviBorel_eq_cartan_sup_positiveRootSpaces",
+      "Langlands.RealCoveringGroups.leviBorel_logarithm_normalization_of_covering",
+      "Langlands.RealCoveringGroups.leviCartan_genuine_and_endpoints_of_embedding",
+      "Langlands.RealCoveringGroups.leviFactor_cartan_comap_le_of_lift",
+      "Langlands.RealCoveringGroups.leviFactor_doubleCover_classification",
+      "Langlands.RealCoveringGroups.leviFactor_rotations_of_prescribedCover",
+      "Langlands.RealCoveringGroups.leviFactor_subgroup_images_of_lift",
+      "Langlands.RealCoveringGroups.leviProduct_logarithms_of_borel_cartan_coordinates",
+      "Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_of_factor_comparisons",
+      "Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_splitCenter_and_full_factors",
+      "Langlands.RealCoveringGroups.levi_cartanSubgroups_eq_comap",
+      "Langlands.RealCoveringGroups.levi_inducingData_compact_compatibility",
+      "Langlands.RealCoveringGroups.levi_restrictedCompactType_data",
+      "Langlands.RealCoveringGroups.lieSpan_range_rootHom_eq_map_ideal",
+      "Langlands.RealCoveringGroups.linearLevi_sphericalRestriction_and_complementarySeries_eq",
+      "Langlands.RealCoveringGroups.map_compact_preimage_le_of_cartanInvolution",
+      "Langlands.RealCoveringGroups.map_connectedComponentOfOne_eq_exponentialSubgroup",
+      "Langlands.RealCoveringGroups.map_connected_positiveInducing_le_of_simpleRootVectors",
+      "Langlands.RealCoveringGroups.map_pi_exponentialSubgroups_eq_of_differential",
+      "Langlands.RealCoveringGroups.map_rankOneRotationLift_eq_of_coverHom",
+      "Langlands.RealCoveringGroups.map_splitCenter_factorExponentialSubgroups_eq_of_differential",
+      "Langlands.RealCoveringGroups.mem_imaginaryParameterGroupCentralizer_of_neg_conj",
+      "Langlands.RealCoveringGroups.mfderiv_restrictedBorelLog_eq_cartan",
+      "Langlands.RealCoveringGroups.nonempty_homeomorph_originalParabolicRetraction_kernel",
+      "Langlands.RealCoveringGroups.nonempty_trivialCartanEquiv_of_splitLeviCartan_embedding",
+      "Langlands.RealCoveringGroups.normalizedInducingPiProduct_comp_cartan",
+      "Langlands.RealCoveringGroups.normalizedInducingRepresentation_comp_of_coveringEquiv",
+      "Langlands.RealCoveringGroups.normalizedInducingRepresentation_eq_leviTwist_of_borel_factors",
+      "Langlands.RealCoveringGroups.normalizedInducingRepresentation_noncommCoprod_intertwines_of_logarithmic_traces",
+      "Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines",
+      "Langlands.RealCoveringGroups.normalizedInducingRepresentation_restrict_via_finiteCartan",
+      "Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_of_automorphism",
+      "Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_of_coveringEquiv",
+      "Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_of_coveringEquiv_of_logarithm",
+      "Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_spherical_of_splitEquiv",
+      "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b",
+      "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff",
+      "Langlands.RealCoveringGroups.originalAlgebraicLinearLevi_equation83b",
+      "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+      "Langlands.RealCoveringGroups.originalBorel_logarithmic_root_sum_eq_trace_ad",
+      "Langlands.RealCoveringGroups.originalBorel_vectorCharacter_comp_eq_of_cartan_differentials",
+      "Langlands.RealCoveringGroups.originalConnectedFactor_center_finite_and_le_compact",
+      "Langlands.RealCoveringGroups.originalConnectedFactor_compactCartan_eq_exponentialCentralizer",
+      "Langlands.RealCoveringGroups.originalLeviBorel_factor_logarithm_of_cartan_coordinates",
+      "Langlands.RealCoveringGroups.originalLeviBorel_normalization_on_comap",
+      "Langlands.RealCoveringGroups.originalLeviBorel_restricted_logarithmic_root_sum_eq_trace_ad",
+      "Langlands.RealCoveringGroups.originalLeviConnectedFactor_subgroup_images_of_rankOne",
+      "Langlands.RealCoveringGroups.originalLeviFactor_exists_compactType_and_unitarizable_iff",
+      "Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_of_rankOne",
+      "Langlands.RealCoveringGroups.originalLeviNonsplitFactor_iff_of_realCorrespondence",
+      "Langlands.RealCoveringGroups.originalLeviProjectionKernel_topology_and_le_borel",
+      "Langlands.RealCoveringGroups.originalLevi_adjoint_trace_and_compact_invariant_form",
+      "Langlands.RealCoveringGroups.originalLevi_cartanCoordinate_eq_second_projection",
+      "Langlands.RealCoveringGroups.originalLevi_center_realPart_eq_zero_and_coroot_imagPart_eq_zero",
+      "Langlands.RealCoveringGroups.originalLevi_compactCoordinate_eq_second_projection",
+      "Langlands.RealCoveringGroups.originalLevi_connectedFactor_of_centralIsogeny",
+      "Langlands.RealCoveringGroups.originalLevi_fullBorel_logarithm_of_connected_pullback",
+      "Langlands.RealCoveringGroups.originalLevis_ambientUnitary_iff_of_algebraicLevi_conclusions",
+      "Langlands.RealCoveringGroups.originalLevis_ambientUnitary_iff_of_matched_factors",
+      "Langlands.RealCoveringGroups.originalLinearLeviBorel_factor_logarithm_and_parameter",
+      "Langlands.RealCoveringGroups.originalLinearLevi_equation83b_of_simpleFactors",
+      "Langlands.RealCoveringGroups.originalLinearLevi_product_factor_logarithms_and_parameters",
+      "Langlands.RealCoveringGroups.originalLinearLevi_product_preimages_of_factor_cartans",
+      "Langlands.RealCoveringGroups.originalParabolic_two_re_halfModularDifferential_eq_trace_ad",
+      "Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv_smooth",
+      "Langlands.RealCoveringGroups.original_borel_logarithm_eq_comp_torus_logarithm",
+      "Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_specified_factorizations",
+      "Langlands.RealCoveringGroups.original_normalizedParameter_mem_weylOrbit_negConj_of_unitarizable",
+      "Langlands.RealCoveringGroups.original_weyl_mem_closure_imaginaryLevi_simple_reflections",
+      "Langlands.RealCoveringGroups.parabolicCompactInduction_coindMap_intertwines",
+      "Langlands.RealCoveringGroups.parabolicCompactInduction_eval_of_tangent_sum",
+      "Langlands.RealCoveringGroups.parabolicCompactInduction_intertwines_of_evaluation",
+      "Langlands.RealCoveringGroups.parameter_coroot_not_real_of_rootSpace_not_le_imaginaryParameterCentralizer",
+      "Langlands.RealCoveringGroups.positiveRootSum_restrict_of_product_covering_logarithmic_traces",
+      "Langlands.RealCoveringGroups.preimageCover_preimage_subgroupOf",
+      "Langlands.RealCoveringGroups.prescribed_cartan_parameter_eq_iff_of_tangent_basis",
+      "Langlands.RealCoveringGroups.purelyImaginary_cartanParameterPullback_on_rootKernels_iff",
+      "Langlands.RealCoveringGroups.range_homLieDifferential_inf_eq",
+      "Langlands.RealCoveringGroups.range_le_subgroup_of_differential_of_connected",
+      "Langlands.RealCoveringGroups.rankOneRotation_monodromy_of_algebraic_cartan",
+      "Langlands.RealCoveringGroups.realGroupHom_comp_rankOne_eq_of_differential",
+      "Langlands.RealCoveringGroups.realGroupHom_ker_le_center_of_centralIsogeny_comp",
+      "Langlands.RealCoveringGroups.realSubgroupClosure_differential_eq_derivedIdeal_of_regularFunctions",
+      "Langlands.RealCoveringGroups.realSubgroupClosure_differential_le_center_sup_derivedIdeal",
+      "Langlands.RealCoveringGroups.representation_eq_one_of_generated_by_involutions",
+      "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor",
+      "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwiseTensor",
+      "Langlands.RealCoveringGroups.rootSpace_le_imaginaryParameterCentralizer_iff",
+      "Langlands.RealCoveringGroups.root_restrict_imaginaryLeviCenterCartan_eq_zero_iff",
+      "Langlands.RealCoveringGroups.sphericalComplementarySeries_eq_of_borel_normalizations",
+      "Langlands.RealCoveringGroups.sphericalLeviFactor_mem_iff_of_cartan_square",
+      "Langlands.RealCoveringGroups.splitCentralPrincipalSeries_distinguished_and_unitarity_iff",
+      "Langlands.RealCoveringGroups.splitCentralPrincipalSeries_selectedCompact_and_unitarity_iff",
+      "Langlands.RealCoveringGroups.splitCentralPrincipalSeries_selectedCompact_and_unitarity_iff_of_borel_logarithm",
+      "Langlands.RealCoveringGroups.splitCentralVectorGroup_normalizedInducingData",
+      "Langlands.RealCoveringGroups.splitCentralVectorGroup_normalizedPrincipalSeries_distinguished_and_unitarity_iff",
+      "Langlands.RealCoveringGroups.splitLeviFactor_coordinate_selectedCompact_and_unitarity_iff",
+      "Langlands.RealCoveringGroups.splitLeviFactor_fullCover_distinguished_unitarity_iff",
+      "Langlands.RealCoveringGroups.splitLeviFactor_selectedCompact_and_unitarity_iff",
+      "Langlands.RealCoveringGroups.sum_factorLieDifferential_eq_self",
+      "Langlands.RealCoveringGroups.sup_iSup_factorCartan_ranges_eq_top",
+      "Langlands.RealCoveringGroups.surjective_complexifiedPiFactorProjections",
+      "Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_trace_ad_coverPreimage",
+      "Langlands.RootData.associatedFactor_cartan_square_of_simpleCoroots",
+      "Langlands.RootData.associatedPairing_of_subdiagram",
+      "Langlands.RootData.exists_base_of_vanishing_coroots",
+      "Langlands.RootData.exists_componentIdeal_base",
+      "Langlands.RootData.exists_dynkinComponent_rootSet_eq_of_isAtom",
+      "Langlands.RootData.exists_equiv_dynkinComponents_simpleIdeals_of_pairing",
+      "Langlands.RootData.exists_unique_atom_rootSet_eq_dynkinComponent"
+    ]
+  },
+  "9.1": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_weyl_definition"
+    ],
+    "note": "Both clauses of Definition 9.1 are formalized and kernel-checked: adjacent simple roots and adjacent long roots in every embedded G2 subsystem. No classification theorem is claimed.",
+    "depends_on": [],
+    "dependency_note": "Further prerequisites: root systems, simple reflections, and restriction of Weyl-group representations.",
+    "kind": "Definition",
+    "title": "Petite Weyl representations",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation"
+    ],
+    "text_citations": []
+  },
+  "9.2": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_classical_classification",
+      "petite_symmetric_group",
+      "petite_signed_permutation_group",
+      "petite_even_signed_permutation_group",
+      "petite_classical_weyl_comparison",
+      "signed_subset_representations"
+    ],
+    "note": "The classical Cartan types give Weyl-group identifications respecting the prescribed simple reflections. Lean verifies the exhaustive list for types A, B, C, and D, including both middle-degree constituents.",
+    "depends_on": [
+      "9.1"
+    ],
+    "dependency_note": "Uses the Cartan matrices, generation by simple reflections, the rank-two sign tests from Definition 9.1, and the irreducibility of the indicated subset representations.",
+    "kind": "Proposition",
+    "title": "The classical list of petite Weyl representations",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeA",
+      "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeC_in_coordinates",
+      "Langlands.RealCoveringGroups.petiteWeylRepresentation_typeD"
+    ],
+    "text_citations": []
+  },
+  "10.2": {
+    "coverage": "complete",
+    "nodes": [
+      "normalizer_type_correspondence"
+    ],
+    "note": "The tensor and covariant multiplicity constructions give inverse bijections of irreducible classes for the original compact normalizer. The formal proof includes the full real Weyl quotient, the conjugation formula, and the evaluation isomorphism.",
+    "depends_on": [
+      "4.1",
+      "4.19",
+      "5.2"
+    ],
+    "kind": "Lemma",
+    "title": "Normalizer representations over a fixed type",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.originalNormalizerTypeEquiv",
+      "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.compactNormalizerEvaluationEquiv_tmul",
+      "Langlands.RealCoveringGroups.compactNormalizerMultiplicityRepresentation_apply",
+      "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv",
+      "Langlands.RealCoveringGroups.originalNormalizerTypeEquiv"
+    ]
+  },
+  "10.5": {
+    "coverage": "complete",
+    "nodes": [
+      "compact_multiplicity_weyl_action"
+    ],
+    "note": "The contravariant Hom space, its action of the compact normalizer quotient, formula (10.6), Frobenius reciprocity for the normalized principal series at every complex parameter, and the irreducibility criterion are verified.",
+    "depends_on": [
+      "5.2",
+      "10.2"
+    ],
+    "kind": "Definition",
+    "title": "The action on compact multiplicity spaces",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.CompactMultiplicity",
+      "Langlands.RealCoveringGroups.compactMultiplicityRepresentation",
+      "Langlands.RealCoveringGroups.exists_compactMultiplicityEquiv_normalizedPrincipalSeries"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.compactMultiplicityRepresentation_irreducible_iff",
+      "Langlands.RealCoveringGroups.exists_compactMultiplicityEquiv_normalizedPrincipalSeries"
+    ]
+  },
+  "10.7": {
+    "coverage": "complete",
+    "nodes": [
+      "compact_multiplicity_weyl_action",
+      "petite_type_sets"
+    ],
+    "note": "Both sets in Definition 10.7 and equation (10.8) are verified, including independence of the compact and Weyl representatives.",
+    "depends_on": [
+      "4.9",
+      "10.5"
+    ],
+    "kind": "Definition",
+    "title": "Petite compact types and their Weyl constituents",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.petiteCompactTypes",
+      "Langlands.RealCoveringGroups.petiteWeylConstituents",
+      "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+      "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents"
+    ],
+    "text_citations": []
+  },
+  "10.9": {
+    "coverage": "complete",
+    "nodes": [
+      "reductive_split_cartan_product"
+    ],
+    "note": "Both assertions are verified for every pseudospherical character of the original classical split linear group. The set of Weyl constituents is the set of irreducible petite classes, and each entire multiplicity of a petite compact type containing the inducing character is irreducible and petite. The Weyl identification sends the prescribed quarter turns to their root reflections and works for every simple base. The focused checks use only standard axioms.",
+    "depends_on": [
+      "4.18",
+      "4.19",
+      "9.1",
+      "9.2",
+      "10.5",
+      "10.7"
+    ],
+    "dependency_note": "Proposition 9.2 gives the exhaustive petite list of classical Weyl representations.",
+    "kind": "Lemma",
+    "title": "Petite constituents for classical linear groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+      "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.containsRootPairSign_iff_exists_eigenvector",
+      "Langlands.RealCoveringGroups.exists_compactSymplectic_mul_exp_of_mem_diagonal",
+      "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+      "Langlands.RealCoveringGroups.exists_originalClassical_petite_iff_and_individual",
+      "Langlands.RealCoveringGroups.exists_orthogonalSphericalPetite_eq_and_individual_of_comparison",
+      "Langlands.RealCoveringGroups.exists_sphericalPetiteCompact_equiv_of_openKernel",
+      "Langlands.RealCoveringGroups.exists_typeACompactNormalizer_quarter",
+      "Langlands.RealCoveringGroups.exists_typeADiagonalCartanIn_based_typeA",
+      "Langlands.RealCoveringGroups.exists_typeALieEquiv_matching_originalCartan",
+      "Langlands.RealCoveringGroups.exists_typeANormalizedRootGenerator_eq_signed_pair",
+      "Langlands.RealCoveringGroups.exists_typeAOriginalCompactComparison_lieStructure",
+      "Langlands.RealCoveringGroups.exists_typeASpecialLinearGraph_on_originalIdentityComponent",
+      "Langlands.RealCoveringGroups.exists_typeA_sphericalPetite_eq_WeylPetite",
+      "Langlands.RealCoveringGroups.exists_typeA_sphericalPetite_eq_WeylPetite_and_individual",
+      "Langlands.RealCoveringGroups.exists_typeBOriginalFullCompactWeylEquiv_on_prescribedQuarterTurns",
+      "Langlands.RealCoveringGroups.exists_typeBOriginalFull_petite_iff_and_individual",
+      "Langlands.RealCoveringGroups.exists_typeBOriginalFull_sphericalPetite_iff_and_individual",
+      "Langlands.RealCoveringGroups.exists_typeBOriginalIdentity_sphericalPetite_iff_and_individual",
+      "Langlands.RealCoveringGroups.exists_typeCLieEquiv_matching_originalCartan",
+      "Langlands.RealCoveringGroups.exists_typeCSymplecticGraph_on_originalIdentityComponent",
+      "Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_and_individual",
+      "Langlands.RealCoveringGroups.externalTensorCompactSphericalMultiplicityEquiv",
+      "Langlands.RealCoveringGroups.original_pseudospherical_petiteClassification_of_spherical",
+      "Langlands.RealCoveringGroups.petiteWeylConstituents_eq_spherical_of_componentCharacter",
+      "Langlands.RealCoveringGroups.sphericalPetiteClassification_iff_of_central_localDiffeomorph",
+      "Langlands.RealCoveringGroups.sphericalPetite_iff_and_individual_of_compact_components",
+      "Langlands.RealCoveringGroups.typeADiagonalCartanIn_weylEquiv_swap",
+      "Langlands.RealCoveringGroups.typeAOriginalSpecialLinearGraph_comap_cartan",
+      "Langlands.RealCoveringGroups.typeAOriginalSpecialLinearGraph_image_fixed_eq_compact",
+      "Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_irreducible_of_isotropic_comparison",
+      "Langlands.RealCoveringGroups.typeA_sphericalPetiteClassification_for_weylEquiv",
+      "Langlands.RealCoveringGroups.typeCOriginalSymplecticGraph_comap_cartan_and_diagonal_le_range",
+      "Langlands.RealCoveringGroups.typeCOriginalSymplecticGraph_image_fixed_eq_compact",
+      "Langlands.RealCoveringGroups.typeC_prescribed_sphericalMultiplicity_irreducible",
+      "Langlands.RealCoveringGroups.typeC_sphericalMultiplicity_irreducible_of_zero_phaseWeight"
+    ]
+  },
+  "11.1": {
+    "coverage": "complete",
+    "nodes": [
+      "genuine_petite_compact_parametrization"
+    ],
+    "note": "Lean verifies the bijection for the prescribed Borel and the original connected nonlinear double cover in simply laced type. It verifies existence and uniqueness up to isomorphism of the petite extensions, the Cartan isotypy, and the contravariant Weyl multiplicity.",
+    "depends_on": [
+      "5.2",
+      "9.1",
+      "10.2",
+      "10.5",
+      "10.7"
+    ],
+    "kind": "Proposition",
+    "title": "Parametrization of genuine petite types",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection"
+    ],
+    "text_citations": []
+  },
+  "12.1": {
+    "coverage": "complete",
+    "nodes": [
+      "exterior_tensor_sign_invariants",
+      "two_row_polytabloids",
+      "exterior_tensor_compact_orbit",
+      "exterior_tensor_orbit_deletion",
+      "exterior_tensor_orbit_middle",
+      "exterior_tensor_orbit_spherical",
+      "type_a_compact_plane_rotation",
+      "type_a_compact_lie_algebra",
+      "orthogonal_exterior_weights",
+      "spherical_hermitian_uniqueness",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.18",
+      "4.20",
+      "10.5",
+      "9.2",
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ],
+    "kind": "Lemma",
+    "title": "Linear special linear groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.lemma12_1_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations"
+    ],
+    "text_citations": []
+  },
+  "12.2": {
+    "coverage": "complete",
+    "nodes": [
+      "type_a_genuine_petite_compact_types"
+    ],
+    "note": "The connected double cover of SL(n,R) has the prescribed spin or half-spin inducing types and precisely the genuine petite compact classes indexed by the second row length. The theorem computes the highest weights with their signs and the entire Weyl multiplicity for the actual compact normalizer quotient.",
+    "depends_on": [
+      "3.10",
+      "5.2",
+      "9.2",
+      "10.5",
+      "11.1"
+    ],
+    "kind": "Lemma",
+    "title": "The special linear double cover",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification"
+    ],
+    "text_citations": []
+  },
+  "12.4": {
+    "coverage": "complete",
+    "nodes": [
+      "type_c_symplectic_petite_table",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.18",
+      "10.5",
+      "9.2",
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ],
+    "kind": "Lemma",
+    "title": "Linear symplectic groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.lemma12_4_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.symplectic_petite_table_and_spherical_detection"
+    ],
+    "text_citations": []
+  },
+  "12.5": {
+    "coverage": "complete",
+    "nodes": [
+      "metaplectic_determinant_twists"
+    ],
+    "note": "Lean verifies exhaustion and realization for the original connected metaplectic cover and prescribed geometric Borel. The theorem identifies the two genuine pseudospherical characters, computes the half-integral highest weights, and determines each full Weyl multiplicity representation.",
+    "depends_on": [
+      "4.18",
+      "5.2",
+      "10.5",
+      {
+        "number": "12.4",
+        "part": "compact-type table and Weyl multiplicities"
+      }
+    ],
+    "kind": "Lemma",
+    "title": "The metaplectic group",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+      "Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table",
+      "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable"
+    ],
+    "text_citations": []
+  },
+  "12.7": {
+    "coverage": "complete",
+    "nodes": [
+      "orthogonal_product_exterior_multiplicity",
+      "type_d_middle_exterior_tensor",
+      "orthogonal_exterior_weights",
+      "orthogonal_type_a_normalizer_projection",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.18",
+      "9.2",
+      "10.5",
+      {
+        "number": "12.1",
+        "part": "compact types and Weyl multiplicities"
+      },
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ],
+    "kind": "Lemma",
+    "title": "Linear split even spin groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.lemma12_7_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_exteriorEmbeddings"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_typeDOriginal_compactProduct_sphericalTransport",
+      "Langlands.RealCoveringGroups.exists_typeD_single_factor_petite",
+      "Langlands.RealCoveringGroups.spherical_unitarizable_iff_nonnegative_on_compactFamily",
+      "Langlands.RealCoveringGroups.typeD_exterior_petite",
+      "Langlands.RealCoveringGroups.typeD_middle_exterior_petite_signs"
+    ]
+  },
+  "12.8": {
+    "coverage": "complete",
+    "nodes": [
+      "type_d_genuine_petite"
+    ],
+    "note": "Lean verifies all Table 5 rows on the original connected double cover in every rank at least three. The proof includes the prescribed Cartan and Weyl identifications, inducing chirality, the middle Hodge sign, the contravariant multiplicity, and exhaustion.",
+    "depends_on": [
+      "10.5",
+      {
+        "number": "12.2",
+        "part": "single-factor compact types and Weyl multiplicities"
+      },
+      {
+        "number": "12.7",
+        "part": "paired normalized rotations"
+      }
+    ],
+    "kind": "Lemma",
+    "title": "Covers of split even spin groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification"
+    ]
+  },
+  "12.9": {
+    "coverage": "complete",
+    "nodes": [
+      "type_b_petite_table",
+      "spherical_petite_compact_exhaustion"
+    ],
+    "note": "The displayed compact types together with the trivial type exhaust the spherical petite family. Detection follows directly from the admitted Theorem 13.23.",
+    "depends_on": [
+      "4.9",
+      "4.18",
+      "9.2",
+      "10.5",
+      {
+        "number": "12.1",
+        "part": "compact types and Weyl multiplicities"
+      },
+      "10.9",
+      {
+        "number": "13.23",
+        "part": "spherical detection only",
+        "order_justification": "The owner explicitly requests that the detection assertion use this admitted external theorem instead of an independent family-specific admission."
+      }
+    ],
+    "dependency_note": "Theorem 13.23 is the only admitted input to the detection deduction; compact exhaustion is proved.",
+    "admissions": [
+      "13.23"
+    ],
+    "kind": "Lemma",
+    "title": "Linear split odd spin groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.lemma12_9_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.lemma12_9_rankOne_proved_with_theorem13_23",
+      "Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection"
+    ],
+    "text_citations": []
+  },
+  "12.10": {
+    "coverage": "complete",
+    "nodes": [
+      "type_b_exterior_degrees",
+      "type_b_exterior_tensor_multiplicity",
+      "type_b_middle_exterior_hodge",
+      "type_b_genuine_petite_table",
+      "type_b_rank_one_genuine_petite_table"
+    ],
+    "note": "The full original-group theorem exists_original_typeB_lemma1210 and the original rank-one companion are verified. The actual Clifford Spin covers, compact Cartan and common full Weyl quotient are constructed; exhaustion, converse, both parity tables, all Hodge signs and all inducing signs are included. All 382 fixed principal statements have accepted proofs and standard-axiom reports.",
+    "depends_on": [
+      "4.18",
+      "5.2",
+      "5.6",
+      "10.5",
+      {
+        "number": "12.8",
+        "part": "single-factor restriction to the even spin subgroup"
+      },
+      {
+        "number": "12.9",
+        "part": "spherical exterior multiplicities"
+      }
+    ],
+    "dependency_note": "The covered calculation uses the decomposition of the right spin tensor product into exterior powers, with a middle Hodge summand in even rank.",
+    "kind": "Lemma",
+    "title": "Covers of split odd spin groups",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+      "Langlands.RealCoveringGroups.exists_typeBRankOneOriginalTable_of_algebraic_group"
+    ],
+    "text_citations": []
+  },
+  "12.11": {
+    "coverage": "complete",
+    "nodes": [
+      "reductive_split_cartan_product",
+      "genuine_petite_compact_parametrization",
+      "metaplectic_determinant_twists",
+      "original_petite_weyl_constituents"
+    ],
+    "note": "The permanent declarations originalCovered_proposition1211 and originalCovered_proposition1211_for_normalized_family prove the full equality on the original connected nonlinear cover, constructing Table 6 and preserving the Weyl identification of the prescribed normalized family. The focused module and dependency check passed on 2026-11-21; both declarations and the three case results use only propext, Classical.choice and Quot.sound. All 100 tracked statements are verified. Full-project compilation is deferred by user instruction.",
+    "depends_on": [
+      "9.2",
+      "10.7",
+      "10.9",
+      "11.1",
+      "12.5",
+      "12.10"
+    ],
+    "kind": "Proposition",
+    "title": "The set of petite Weyl constituents",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.originalCovered_proposition1211",
+      "Langlands.RealCoveringGroups.originalCovered_proposition1211_for_normalized_family"
+    ],
+    "text_citations": []
+  },
+  "13.7": {
+    "coverage": "complete",
+    "nodes": [
+      "associated_root_datum_and_cartan_image",
+      "weyl_operator_comparison"
+    ],
+    "note": "The complete ordered-product identity is verified for both prescribed associated Cartan maps, every Weyl representation, and every fixed reflection word. This includes the complexified Cartan transpose, equality of the ordinary domains, and the rational identity after scalar extension. Only standard Lean axioms occur.",
+    "depends_on": [
+      "4.5",
+      "6.1",
+      "6.3"
+    ],
+    "dependency_note": "The normalized factors, transformed-parameter ordered products, universal rational parameter, and nonvanishing of its denominators are formalized. The associated coroot and reflection identities prove the complete comparison; the actual principal-series intertwiner comparison belongs to 13.19.",
+    "kind": "Lemma",
+    "title": "Equality of the formal Weyl operators",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.associated_rational_weylWordOperator_eq",
+      "Langlands.RealCoveringGroups.associatedDual_rational_weylWordOperator_eq",
+      "Langlands.RealCoveringGroups.associated_complex_weylWordOperator_eq",
+      "Langlands.RealCoveringGroups.associatedDual_complex_weylWordOperator_eq"
+    ],
+    "text_citations": []
+  },
+  "13.10": {
+    "coverage": "paper-input",
+    "nodes": [
+      "invariant_hermitian_forms",
+      "hermitian_quotient",
+      "distinguished_unitarity_criterion"
+    ],
+    "note": "Theorem 13.10 is an accepted paper input, as explicitly requested by the owner. Its invariant-form criterion and the identification with the normalized long intertwiner are retained as explicit hypotheses in subsequent deductions. No proof of Theorem 13.10 is asserted; the separately verified foundations for invariant forms and radical quotients remain available.",
+    "depends_on": [
+      "5.5",
+      "5.6"
+    ],
+    "dependency_note": "The Hermitian-dual parameter comparison, the distinguished-image identification, and the normalized invariant-form comparison belong to the admitted statement of Theorem 13.10. This admission has the same paper-input status as Theorem 13.23 and introduces no global axiom.",
+    "kind": "Theorem",
+    "title": "The invariant Hermitian form on the distinguished quotient",
+    "witnesses": [],
+    "text_citations": []
+  },
+  "13.11": {
+    "coverage": "complete",
+    "nodes": [
+      "unitarity_detection"
+    ],
+    "note": "The definitions of unitarity on a compact family, detection for a fixed inducing type, and spherical detection are formalized on the existing normalized principal series and distinguished quotient, for all complex inducing parameters. Positive rescaling and negative-vector statements are proved. The negative-eigenvalue comparison assumes Theorem 13.10 and the identification of restricted forms with the long-intertwiner matrices.",
+    "depends_on": [
+      "5.5"
+    ],
+    "dependency_note": "Definition 5.5 supplies the distinguished quotient and compact type. The three definitions do not require Theorem 13.10. The real dominant long-intertwiner characterization explicitly assumes its criterion and retains the identification of the restricted forms.",
+    "admissions": [
+      "13.10"
+    ],
+    "kind": "Definition",
+    "title": "Detection of unitarity",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.DetectsUnitarity",
+      "Langlands.RealCoveringGroups.DetectsSphericalUnitarity",
+      "Langlands.RealCoveringGroups.IsNormalizedHermitianForm"
+    ],
+    "text_citations": []
+  },
+  "13.13": {
+    "coverage": "complete",
+    "nodes": [
+      "normalized_rank_one_scalars"
+    ],
+    "note": "The original normalized joint rank-one integral, its Frobenius comparison for every multiplicity map, all three scalar families, the exact floor-indexed product, excluded-space vanishing, and meromorphic existence and uniqueness passed 27 focused source checks and 54 standard-axiom checks.",
+    "depends_on": [
+      "4.4",
+      "4.9",
+      "5.2",
+      "5.5"
+    ],
+    "dependency_note": "The prescribed root rotation and pseudospherical compact extension supply the original period, endpoint action, and minimal weights. The scalar and preservation of the absolute-weight summands are proved, not assumed.",
+    "kind": "Lemma",
+    "title": "The normalized rank-one scalars",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.exists_original_rankOne_intertwiner_and_scalar_continuation",
+      "Langlands.RealCoveringGroups.isNormalizedRankOneMultiplicityFamily_of_original_integrals",
+      "Langlands.RealCoveringGroups.normalizedRankOneFamily_absoluteWeight_ordinary_formula"
+    ],
+    "text_citations": []
+  },
+  "13.18": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_simple_intertwiner"
+    ],
+    "note": "The actual petite compact multiplicity space has the normalized simple Weyl factor as a meromorphic identity, with all three eigenvalue formulas at ordinary parameters. The contributing-weight and quarter-rotation comparisons and the metaplectic kernel alternative are proved. Four focused source checks, the complete proof, and eleven standard-axiom checks passed.",
+    "depends_on": [
+      "4.9",
+      "10.5",
+      "13.13"
+    ],
+    "kind": "Proposition",
+    "title": "Simple intertwiners on petite types",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.original_petite_simple_intertwiner",
+      "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary",
+      "Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary_of_extension"
+    ],
+    "text_citations": []
+  },
+  "13.19": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_intertwining_formula"
+    ],
+    "note": "The linear and genuine-cover formulas are proved assuming factorization (13.12), including transformed parameters, meromorphic equality, and all common ordinary values.",
+    "depends_on": [
+      "10.5",
+      "13.18"
+    ],
+    "dependency_note": "Equation (13.12), normalized standard-intertwiner factorization, is assumed without formalization, as authorized by the owner on 20 November 2026. It is the explicit hypothesis hfactor.",
+    "admissions": [
+      "13.12"
+    ],
+    "kind": "Corollary",
+    "title": "Intertwiners on petite multiplicity spaces",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.original_petite_intertwiner_product",
+      "Langlands.RealCoveringGroups.compact_petite_intertwiner_product",
+      "Langlands.RealCoveringGroups.linear_petite_intertwiner_product"
+    ],
+    "text_citations": []
+  },
+  "13.21": {
+    "coverage": "complete",
+    "nodes": [
+      "petite_positivity_transfer"
+    ],
+    "note": "Positivity transfer on the original compact multiplicity spaces is proved using Theorem 13.10 and factorization (13.12), including differing multiplicities, zero eigenvalues, and common removable ordinary values.",
+    "depends_on": [
+      "10.7",
+      "13.7",
+      "13.10",
+      "13.19"
+    ],
+    "dependency_note": "Theorem 13.10, including the normalized compact-family form identifications, is assumed as explicitly authorized on 20 November 2026. Equation (13.12) retains the accepted status used in 13.19. Both remain explicit theorem hypotheses; neither is proved here.",
+    "admissions": [
+      "13.10",
+      "13.12"
+    ],
+    "kind": "Proposition",
+    "title": "Transfer of positivity on petite types",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.original_petite_positivity_transfer",
+      "Langlands.RealCoveringGroups.petite_positivity_transfer"
+    ],
+    "text_citations": []
+  },
+  "13.22": {
+    "coverage": "complete",
+    "nodes": [
+      "real_classical_injection"
+    ],
+    "note": "Both real-parameter inclusions, equality under both detection hypotheses, and injectivity are proved. The statements of Theorem 13.10 and Proposition 13.21 remain explicit hypotheses.",
+    "depends_on": [
+      "13.10",
+      "13.11",
+      "13.21"
+    ],
+    "dependency_note": "The normalized-Hermitian existence comparison from Theorem 13.10 and the statement of Proposition 13.21 are explicit theorem hypotheses, as requested. Their proofs are not verified by this deduction. No extension beyond the real-parameter scope of Section 13 is asserted.",
+    "admissions": [
+      "13.10"
+    ],
+    "kind": "Corollary",
+    "title": "Both inclusions under detection",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.corollary1322_real",
+      "Langlands.RealCoveringGroups.corollary1322"
+    ],
+    "text_citations": []
+  },
+  "13.23": {
+    "coverage": "paper-input",
+    "nodes": [
+      "spherical_unitarity_detection"
+    ],
+    "note": "Theorem 13.23 is the sole admitted spherical detection result for Lemmas 12.1, 12.4, 12.7, and 12.9, and is also used in Theorem 13.24. It is an explicit theorem hypothesis h13_23; no proof of the external theorem is asserted.",
+    "depends_on": [
+      "10.7",
+      "13.11"
+    ],
+    "dependency_note": "The four family-specific detection assertions are deductions to be proved from this admission and their comparison prerequisites. They are not assumptions used to prove Theorem 13.23. No additional global axiom is introduced.",
+    "kind": "Theorem",
+    "title": "Spherical unitarity detection for classical groups",
+    "witnesses": [],
+    "text_citations": []
+  },
+  "13.24": {
+    "coverage": "complete",
+    "nodes": [
+      "classical_real_inclusion"
+    ],
+    "note": "The real-parameter inclusion and injectivity are proved using the admitted Theorem 13.23 and the prerequisite statements retained in Corollary 13.22. The arbitrary complex-parameter assertion of Theorem 1.4 remains separate.",
+    "depends_on": [
+      "10.9",
+      "12.11",
+      "13.22",
+      "13.23"
+    ],
+    "dependency_note": "Theorem 13.23 is an explicitly authorized admitted hypothesis. The exact hreal13_10 and hreal13_21 prerequisite statements of Corollary 13.22 remain explicit; their proofs are not verified or their hypotheses removed by this deduction.",
+    "admissions": [
+      "13.10",
+      "13.23"
+    ],
+    "kind": "Theorem",
+    "title": "Classical complementary series inclusion",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.theorem1324",
+      "Langlands.RealCoveringGroups.theorem1324_unitarizable",
+      "Langlands.RealCoveringGroups.theorem1324_injOn"
+    ],
+    "text_citations": []
+  },
+  "14.1": {
+    "coverage": "paper-input",
+    "nodes": [
+      "associated_cartan_differential",
+      "theta_correspondence"
+    ],
+    "note": "Lemma 14.1 is explicitly admitted by the owner for Theorem 14.2, including nonvanishing and the inverse identification on the distinguished families. Its proof and the oscillator construction are not formalized.",
+    "depends_on": [
+      "5.6",
+      "6.3"
+    ],
+    "dependency_note": "Additional prerequisites: the oscillator representation, joint harmonics, and the Adams–Barbasch infinitesimal-character correspondence.",
+    "kind": "Lemma",
+    "title": "Identification of the theta partner",
+    "witnesses": [],
+    "text_citations": []
+  },
+  "14.2": {
+    "coverage": "complete",
+    "nodes": [
+      "theta_parameter_comparison",
+      "theta_unitarity_equivalence"
+    ],
+    "note": "Both unitarity implications and the theta bijection are proved for all complex parameters on the supplied original orthogonal family and the chosen distinguished constituents of the normalized metaplectic principal series. Lemma 14.8 supplies h148 on these classes. Signed normalization then proves Fact 0(b), which the Lean proof invokes.",
+    "depends_on": [
+      "5.6",
+      "14.1",
+      {
+        "number": "14.6",
+        "part": "orthogonal bound in Fact 0(a)"
+      },
+      "14.8"
+    ],
+    "dependency_note": "The published proof uses Fact 0(a) from Lemma 14.6 to exclude a lift of rank less than n, and Fact 0(b) from Lemma 14.8 to exclude a rank greater than n. The Lean proof chooses the auxiliary rank for the given parameter and derives Fact 0(b) by applying Lemma 14.8 under its existing Section 8 and Section 13 inputs. The theta admissions remain Lemma 14.1, Facts 1–2, Adams–Barbasch induction, Li stable-range and low-rank theorems, joint harmonics and Przebinda infinitesimal-character correspondence.",
+    "admissions": [
+      "real-parameter-reduction",
+      "14.1",
+      "facts-0-2",
+      "ab-induction",
+      "li-results",
+      "joint-harmonics",
+      "przebinda"
+    ],
+    "kind": "Theorem",
+    "title": "Equality of the complementary series",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.theorem142_original_unitarizable",
+      "Langlands.RealCoveringGroups.theorem142_original",
+      "Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound"
+    ],
+    "text_citations": []
+  },
+  "14.6": {
+    "coverage": "complete",
+    "nodes": [
+      "orthogonal_spherical_bound"
+    ],
+    "note": "For a unitary spherical constituent of the full odd orthogonal group, (8.3) supplies the real factor in its prescribed paired Cartan coordinates. The general spherical FPP theorem bounds the adjacent differences by one and the last real coordinate by one half. This proves Lemma 14.6 and its weak endpoint for arbitrary nonreal remaining coordinates.",
+    "depends_on": [
+      "13.10",
+      "13.13"
+    ],
+    "dependency_note": "Section 8 identifies the unitary real factor with its inherited parameter. The general theorem uses the original normalized Section 13 intertwiners, their long form and ordinary values from Theorem 13.10, and factorization (13.12). The action of each simple intertwiner on the Cartan is proved from its rank-one integral.",
+    "admissions": [
+      "real-parameter-reduction",
+      "13.10",
+      "13.12"
+    ],
+    "kind": "Lemma",
+    "title": "An orthogonal bound on real coordinates",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.lemma146_original_orthogonal",
+      "Langlands.RealCoveringGroups.h146"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.fact0a_of_lemma146"
+    ]
+  },
+  "14.8": {
+    "coverage": "complete",
+    "nodes": [
+      "metaplectic_coordinate_bound"
+    ],
+    "note": "The original genuine metaplectic principal-series deduction and its weak coordinate endpoint are proved from the Section 8 reduction, the full original form construction of Theorem 13.10, and factorization (13.12). The original Haar trace proves the required Hermitian symmetry. Proposition 13.18 and canonical ordinary values prove the associated-root simple factor, including zero. Both genuine signs and the prescribed complex-parameter real factor are retained.",
+    "depends_on": [
+      "12.5",
+      "13.7",
+      "13.10",
+      "13.18",
+      {
+        "number": "14.6",
+        "part": "finite reflection positivity obstruction in its proof"
+      }
+    ],
+    "admissions": [
+      "real-parameter-reduction",
+      "13.10",
+      "13.12"
+    ],
+    "dependency_note": "The proofs of Lemmas 14.6 and 14.8 both use canonical_cartan_fpp_obstruction. Lemma 14.8 applies this result through original_long_form_fpp_obstruction. The compact Frobenius equivalences, the positive Haar pairing and the normalizer action give the required comparisons, including (13.9).",
+    "kind": "Lemma",
+    "title": "A metaplectic bound on real coordinates",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+      "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le"
+    ],
+    "text_citations": [
+      "Langlands.RealCoveringGroups.canonical_cartan_fpp_obstruction",
+      "Langlands.RealCoveringGroups.original_long_form_fpp_obstruction"
+    ]
+  },
+  "14.12": {
+    "coverage": "complete",
+    "nodes": [
+      "metaplectic_unitarity_detection"
+    ],
+    "note": "Original compact-family detection is proved from Proposition 13.21, admitted spherical detection 13.23, and the corrected theta deduction from the proved Lemma 14.8. The deduction retains the original normalized forms, compact isotypic subspaces and common comparison domain. The orthogonal bound of Lemma 14.6 is not required.",
+    "depends_on": [
+      "13.10",
+      "13.21",
+      "13.23",
+      "14.2"
+    ],
+    "dependency_note": "The ordinary-operator identities, normalized-form identifications and equality of irreducible Weyl supports are precisely the prerequisites of the proved Proposition 13.21. The theta invocation is theorem142_unitarizable_of_lemma148; signed normalization and the auxiliary-rank comparison are proved. The agreed theta hypotheses remain explicit. No metaplectic detection assertion is assumed and no extension beyond the supplied form-comparison domain is asserted.",
+    "admissions": [
+      "13.10",
+      "13.12",
+      "13.23",
+      "facts-0-2",
+      "ab-induction",
+      "li-results",
+      "joint-harmonics",
+      "przebinda"
+    ],
+    "kind": "Corollary",
+    "title": "Detection of metaplectic unitarity",
+    "witnesses": [
+      "Langlands.RealCoveringGroups.corollary1412"
+    ],
+    "text_citations": []
+  }
+}

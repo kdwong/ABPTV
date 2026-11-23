@@ -1,0 +1,47 @@
+{
+  "primary": {
+    "files": 2125,
+    "physical": 430082,
+    "code": 356820,
+    "reachable": 2001
+  },
+  "groups": {
+    "ABPTV-audit": {
+      "files": 10,
+      "physical": 52,
+      "code": 52,
+      "reachable": 0
+    },
+    "mixed-import-root": {
+      "files": 1,
+      "physical": 42,
+      "code": 42,
+      "reachable": 1
+    },
+    "shared-foundations": {
+      "files": 135,
+      "physical": 27109,
+      "code": 19922,
+      "reachable": 135
+    },
+    "ABPTV-library": {
+      "files": 2115,
+      "physical": 430030,
+      "code": 356768,
+      "reachable": 2001
+    },
+    "verification-or-configuration": {
+      "files": 2,
+      "physical": 70,
+      "code": 58,
+      "reachable": 0
+    },
+    "vendor": {
+      "files": 334,
+      "physical": 90392,
+      "code": 59614,
+      "reachable": 0
+    }
+  },
+  "unresolved_project_imports": {}
+}
