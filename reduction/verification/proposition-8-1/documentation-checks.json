@@ -1,0 +1,132 @@
+{
+  "published_pages": 20,
+  "section_8_mathematical_entries": 19,
+  "knowledge_errors": 0,
+  "knowledge_warnings": 133,
+  "cross_mismatches": 0,
+  "python_tests": 112,
+  "source_sha256": {
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/complex_parameter_reduction.md": "0549a24aee149610ce5b36296823f0e6910ad4565372753fbe4c1fa4bb600d70",
+    "docs/knowledge/paper/08.md": "0e649e6564a075b7dbd4a051405c7eb7eb52d0402418d1fb98f60c8620fc3863",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/cocharacter_conjugation.md": "5c5faa9808265b0032bb3e64396c5dbb0ffc0a6ed0cc4dbe6eecc6678b1d9bab",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_induction_stages.md": "449c6a279b92f3b3ef8b076704009555e2b38bf2fcb24a4d54892de81e22355d",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_unitarity.md": "3f4f64cc5e8c990e9234758685d91201088e03fcdd01440b2981b49a6ef67a38",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_induction_haar_pairing.md": "8ea87893f961f9ce6c8be1728d8c0ee5f82179d383c73667cbf1c4dd8a73b3bb",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/split_central_character_unitarity.md": "e54b5885e487fc3e64c8ad705a4f35706de2581493ec093acb7d5e04c267bb43",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/distinguished_paired_quotients.md": "7aca591fc2ae4a69f2d6f2a0637780c4165d5edc872a924d717c4f061c1155ea",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_parameter_group_centralizer.md": "3a79247f119f1b59487e0547758807646db000cb386eb9d46f101324ea88e040",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_parabolic_inducing_action.md": "28d6aec636772bb17b5fa7dd30bef6477a4482a99dadc3567839af1ae1b88f38",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/parabolic_compact_differential.md": "98141aee9dc7879b6748b17f604a40fe63b91df8ccda6cfe9125cb885ff6771d",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md": "389bed86e614be6f07ce7617d73d0301cf0ac02f78689e4d981cb04ad6181485",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_levi_cartan.md": "07bb4e54231578cc57268b782ca0ef06222190257039898d0c5e8f3ce12026a7",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/enveloping_hermitian_adjoint.md": "d29588292e236b6248538cd851396978980ae638a3800933381be9e71b4ae057",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_coinduction_exactness.md": "19ad92f520dbfd49c2f1d04316de83613787eb9ddb7aff76411d3c1552bd9a15",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/algebraic_imaginary_centralizer.md": "b746a4bfcade1446d79f736e196cd7b2f023d64f8803c026935b31cb3c5bab6b",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_parameter_centralizer.md": "f6622ae8d34313f1e591d7d4f13e2874b675e1598dc3062a1e7bae80438ea3e9",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_levi_components.md": "789a05d0856a2480f5e64cb7b8281511da45fcf9a33c8e7689a2adf494b9f38e",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/coinduced_transitivity.md": "5209e7f0d7c308e111311bdce8ea58780103d8f6d71c95560eacedea6231f63f",
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_coinduction_image.md": "6a6aa9b82c6fd60ec1c6685400d7d508c8d3cc3b2475337cdb172c412c325cbb"
+  },
+  "html_sha256": {
+    "paper/08": "c380d107a7dd9000c855187bba8ff868dd570c989b277dd9902f194a79b1357f",
+    "unitary_shimura.algebraic_imaginary_centralizer": "83977f3690e5a04770aaad0b0d5ff6d5e61ec49737985903118e758abd3abd25",
+    "unitary_shimura.cocharacter_conjugation": "32cfda38251aa63b64705bee50b4d1843ef7555c83ac428c33b17981225fb845",
+    "unitary_shimura.coinduced_transitivity": "31a8f53a600ce0b79866738088228ff705aa1db72fcdcc8c1f21a9835ccb76c9",
+    "unitary_shimura.compact_coinduction_exactness": "9ff52b47496f1a694c200624e7cb0c09a9941e96382e333823db5f36a166a12f",
+    "unitary_shimura.compact_coinduction_image": "dde42404b2d9d487376154cf2fb53c6f79289469ceb0a2a8ff7d36998b2c94c8",
+    "unitary_shimura.compact_induction_haar_pairing": "b9cc56cefc5ff97535ebdb522d6f8f574e3a00516c295fd525a71d28f9215d54",
+    "unitary_shimura.complex_parameter_reduction": "3ff1b5abd028acae7b8c349c92324e99571edfdb75ed8c81c68607f861bc5f64",
+    "unitary_shimura.distinguished_paired_quotients": "01a886c735749e1030426a301fbd5e9df4cc51b8c72ca8d4f79e2ec7dbc5c696",
+    "unitary_shimura.enveloping_hermitian_adjoint": "8dce0397d1b6a29b7d51e3e3c3892c047ffab03d487ed202ec33b6fd5008bbf2",
+    "unitary_shimura.imaginary_levi_cartan": "fe2b405d6c68202167399f5a3f1ee6bd2d07c891b549f5e16baf23f91ff639b1",
+    "unitary_shimura.imaginary_levi_components": "32c3c9a0504270d2669bf811d684803157760f8a418ea39b514250596dd8dfd1",
+    "unitary_shimura.imaginary_parameter_centralizer": "437840abafd8cc168542701b3e85e10b856ae4c96b5d1c9088604d97095b6b98",
+    "unitary_shimura.imaginary_parameter_group_centralizer": "e9057edec4ad33513ebdcf4eafa89bb0a78b1adbaf47adf3711afbbdcaf4c386",
+    "unitary_shimura.normalized_induction_stages": "e202a6c1f1bd1b1da974cb624c936a3d7906f5c29e049fe7a795028222410108",
+    "unitary_shimura.normalized_parabolic_inducing_action": "a7b324e9b1658673bb71860c654c6a9f1eff892880ef0a9aa6ab1e7e2aade366",
+    "unitary_shimura.parabolic_compact_differential": "77c427cf74dfaf3a07d0e6b76465872b78664970d5ead3ad42003822fe6341d9",
+    "unitary_shimura.split_central_character_unitarity": "c4b47eb57dda0094d21f76b5fe0a54b6fda1d9c7411556debace1e307b762f6e",
+    "unitary_shimura.tensor_product_irreducibility": "f3ac5326064b37cc641499f63cac8f20b9477f3150eacf6129f13acc390d1dc9",
+    "unitary_shimura.tensor_product_unitarity": "aa2f5eef4dfdf50eb596ac902812c75c092fe92f63cbe7e410b2ddf82e02a297"
+  },
+  "receipts": {
+    "prop81-levi-cartan-unified-render": {
+      "command": [
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\.compact-work\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        ".compact-work/prop81_render_section.py"
+      ],
+      "cwd": ".",
+      "started": "2026-11-23T20:32:01.501906+00:00",
+      "ended": "2026-11-23T20:41:05.638680+00:00",
+      "exit_code": 0,
+      "log_sha256": "999638c06cf8325d63fbce7c978c22ee92734a59110be3bf35543ddb52f3de4e"
+    },
+    "prop81-levi-cartan-unified-native": {
+      "command": [
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\.compact-work\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        ".compact-work/prop81_render_bodies.py"
+      ],
+      "cwd": ".",
+      "started": "2026-11-23T20:32:01.770320+00:00",
+      "ended": "2026-11-23T20:32:15.933936+00:00",
+      "exit_code": 0,
+      "log_sha256": "92d862c72ab8e4909a5a6855491b13708ed4893a0d73e77437f5973985047242"
+    },
+    "prop81-levi-cartan-unified-knowledge": {
+      "command": [
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\.compact-work\\venv\\Scripts\\python.exe",
+        "-c",
+        "import runpy,sys; sys.path.insert(0, sys.argv.pop(1));from scripts.mdblueprint_support import install_lean_index_compatibility;install_lean_index_compatibility(); m=sys.argv.pop(1);sys.argv[0]=m;sys.argv.pop(1);runpy.run_module(m, run_name='__main__')",
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment",
+        "tools.knowledge.check",
+        "--",
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\docs\\knowledge"
+      ],
+      "cwd": ".compact-work/mdblueprint",
+      "started": "2026-11-23T20:32:01.763972+00:00",
+      "ended": "2026-11-23T20:39:07.691248+00:00",
+      "exit_code": 0,
+      "log_sha256": "c4182816b306d062c6b73272c3576e2c14a99f15546cff91c450498be992d23d"
+    },
+    "prop81-levi-cartan-unified-reverse": {
+      "command": [
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\.compact-work\\venv\\Scripts\\python.exe",
+        "-c",
+        "import runpy,sys; sys.path.insert(0, sys.argv.pop(1));from scripts.mdblueprint_support import install_lean_index_compatibility;install_lean_index_compatibility(); m=sys.argv.pop(1);sys.argv[0]=m;sys.argv.pop(1);runpy.run_module(m, run_name='__main__')",
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment",
+        "tools.knowledge.lean_reverse_check",
+        "--",
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\docs\\knowledge"
+      ],
+      "cwd": ".compact-work/mdblueprint",
+      "started": "2026-11-23T20:32:01.765993+00:00",
+      "ended": "2026-11-23T20:38:56.094269+00:00",
+      "exit_code": 0,
+      "log_sha256": "a56a2fe64ada0f72b27ea0847def9a1e99cabb7798ed963230e996df45fb4094"
+    },
+    "prop81-levi-cartan-unified-tests": {
+      "command": [
+        "C:\\Users\\kayue\\Desktop\\ABPTV-compact-experiment\\.compact-work\\venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=.compact-work/t8c",
+        "tests"
+      ],
+      "cwd": ".",
+      "started": "2026-11-23T20:32:01.676440+00:00",
+      "ended": "2026-11-23T20:32:58.982357+00:00",
+      "exit_code": 0,
+      "log_sha256": "bc8e28a06c7d9f345ac6232f56d49854a324267433269881d3368ee4a18a8ea5"
+    }
+  },
+  "math_typesetting": {
+    "distribution": "0.16.46",
+    "expressions": 3814,
+    "errors": 0
+  }
+}

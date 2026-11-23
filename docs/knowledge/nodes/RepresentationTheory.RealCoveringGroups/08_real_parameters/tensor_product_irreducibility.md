@@ -48,9 +48,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointSubquotient
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDistinguished
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviChosenProductConstituent
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProductSmooth
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProductDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProductDistinguished
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedFiniteIndexEmbedding
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.JointSubquotientDescent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactOccurrence
@@ -155,11 +152,6 @@ lean:
     - Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedPiProduct
     - Langlands.RealCoveringGroups.exists_distinguishedPiProduct_constituent_with_unitarity_iff
     - Langlands.RealCoveringGroups.coinducedProductIntertwiner_mem_kFiniteVectors
-    - Langlands.RealCoveringGroups.coinducedProductIntertwiner_mem_smoothFinite
-    - Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_product_intertwiner
-    - Langlands.RealCoveringGroups.rightTranslationDerivative_pointwiseTensor
-    - Langlands.RealCoveringGroups.exists_differentiatedCoinduced_product_intertwiner
-    - Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedProduct
     - Langlands.RealCoveringGroups.exists_jointEmbedding_of_distinguishedSubquotient_finiteIndex
     - Langlands.RealCoveringGroups.exists_jointEmbedding_of_selected_summand_finiteIndex
     - Langlands.RealCoveringGroups.exists_simpleJointTypeSubquotient_of_surjective_pullback
@@ -172,6 +164,9 @@ source:
 ---
 
 # Irreducibility of External Tensor Products
+
+**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md).
+
 
 **Lemma.** Let $U,V$ be vector spaces over a field $k$, with $V\ne0$.
 Let $(T_i)_{i\in I}$ be a family of endomorphisms of $U$, and let
@@ -187,87 +182,19 @@ At least one coefficient $u_j$ is nonzero. Conversely, if $u$ is a
 nonzero common eigenvector of the $T_i$, then $u\otimes v_j$ has the
 required eigenvalues for any $j\in J$. $\square$
 
-**Proposition.** Let $G,H$ be groups and let $U,V$ be
-finite-dimensional irreducible complex representations of $G,H$,
-respectively. Then $U\otimes_{\mathbb C}V$ is irreducible under the
-external tensor action of $G\times H$.
+**Proposition (representations of a product).** Let $G$ and $H$ be groups. The external tensor of finite-dimensional irreducible complex representations of $G$ and $H$ is irreducible. Conversely, if $V$ is irreducible and finite dimensional for $G\times H$, then for each irreducible subrepresentation $U\subseteq V|_G$ there is a $G\times H$-isomorphism
+$$
+U\otimes\operatorname{Hom}_G(U,V)\longrightarrow V,\qquad u\otimes a\longmapsto a(u),
+$$
+and the multiplicity space is irreducible for $H$ acting by postcomposition. Such a $U$ exists. If $G,H$ are Lie groups and $V$ is smooth, both factors are smooth.
 
-**Proof.** Every subspace invariant under $G\times H$ is invariant
-under the two group algebras, acting in their respective factors.
-By Schur's lemma the endomorphisms of $U$ over $\mathbb C[G]$ are
-scalar. The irreducibility criterion for the tensor of the two
-algebra actions shows that the subspace is zero or the whole
-tensor product. The tensor product is nonzero because both factors
-are nonzero. $\square$
+**Proof.** Schur's lemma and the density theorem identify the image of $\mathbb C[G]$ on a finite-dimensional simple $U$ with $\operatorname{End}_{\mathbb C}(U)$. The same holds for $H$. Thus the two images generate the full endomorphism algebra of the external tensor, proving irreducibility.
 
-**Proposition.** Let $G$ and $H$ be groups, and let $V$ be a
-finite-dimensional irreducible complex representation of $G\times H$.
-For every irreducible subrepresentation $U$ of $V|_G$, there is
-an irreducible complex representation $W$ of $H$ such that
-$V\simeq U\otimes W$ for the external tensor action. At least
-one such $U$ exists.
+For the converse choose a nonzero $G$-invariant subspace of least dimension, or use any prescribed simple $U$. The sum of the $G$-submodules isomorphic to $U$ is $H$-stable and nonzero, hence is all of $V$. It is semisimple and isotypic. On a decomposition into copies of $U$, Schur's lemma identifies evaluation with the displayed isomorphism. Tensoring a nonzero proper $H$-submodule of the multiplicity space with $U$ would contradict irreducibility of $V$. For smoothness, embed either factor by tensoring with a fixed nonzero vector in the other. A linear left inverse to the embedding expresses its orbit maps through the smooth orbit maps in $V$. $\square$
 
-**Proof.** Choose $U$ as stated. For existence one can take a
-nonzero $G$-invariant subspace of least dimension. The action of
-$H$ on $V$ commutes with $G$ and therefore acts on
-$W=\operatorname{Hom}_G(U,V)$ by postcomposition. Evaluation
-$U\otimes W\to V$ is a nonzero $G\times H$ intertwiner, so
-it is surjective. Every nonzero $G$-homomorphism from $U$ to $V$
-has simple image isomorphic to $U$. Consequently $V|_G$ is
-the sum of those simple images. It is semisimple, and every
-simple summand is isomorphic to $U$. Schur's lemma then identifies
-evaluation with the isomorphism from the tensor of $U$ and its
-multiplicity space onto the full isotypic representation.
-If $W$ had a nonzero proper $H$-invariant subspace, its tensor
-with $U$ would give a nonzero proper $G\times H$-invariant
-subspace of $V$. Thus $W$ is irreducible. $\square$
+**Corollary (a prescribed factor).** Every irreducible complex representation of a finite product of finite groups is a tensor of irreducible factor representations. Let $q:\prod_i M_i\to M$ be a homomorphism from such a product, and let $\delta$ be a finite-dimensional complex representation of $M$. Every irreducible constituent of the restriction of $\delta\circ q$ to a prescribed $M_j$ extends to an irreducible tensor summand of $\delta\circ q$. Each tensor factor embeds in the restriction to its coordinate, and the summand admits an equivariant retraction. If $\delta$ is nonzero, such a summand exists without prescribing a factor.
 
-**Corollary.** If $G,H$ are Lie groups and $V$ is smooth for the
-product Lie group structure, both tensor factors may be taken
-smooth.
-
-**Proof.** Tensoring with a fixed nonzero vector of $W$ gives
-an injective intertwiner $U\to V|_G$. Tensoring with a fixed
-nonzero vector of $U$ gives an injective intertwiner $W\to V|_H$.
-In each case the injective linear map admits a linear left
-inverse, which expresses the factor orbit maps through the
-smooth restricted orbit maps. $\square$
-
-**Proposition.** An irreducible finite-dimensional representation
-of a finite product of finite groups is the external tensor product
-of irreducible representations of the factors.
-
-**Proof.** The empty product has the scalar irreducible
-representation, which is also the empty tensor. For a nonempty
-index set, choose one factor and an irreducible constituent of its
-restriction. Finite-group semisimplicity supplies that constituent.
-The two-factor tensor decomposition identifies the original
-representation with the tensor of this constituent and an
-irreducible representation of the complementary product.
-Induction on the number of factors decomposes the latter.
-The indexed tensor equivalence for separating a factor assembles
-the corresponding equivariant isomorphism. $\square$
-
-**Corollary.** Let $q\colon\prod_i M_i\to M$ be a group homomorphism
-from a finite product of finite groups. Let $\delta$ be a
-finite-dimensional representation of $M$. An irreducible constituent
-of the restriction of $\delta\circ q$ to a prescribed factor extends
-to a split irreducible tensor summand of $\delta\circ q$. Each tensor
-factor embeds in the corresponding restriction of $\delta\circ q$.
-
-**Proof.** Apply the two-factor split inclusion theorem with the
-prescribed factor first and the complementary product second.
-Decompose the complementary constituent by the preceding
-proposition. Transport the inclusion and retraction along the
-indexed tensor equivalence. For any one coordinate, tensor with
-fixed nonzero vectors in the other factors. This gives an injective
-map intertwining the chosen factor. Composing with the summand
-inclusion proves the stated occurrence. $\square$
-
-If no factor is prescribed, choose an irreducible subrepresentation
-of the nonzero Cartan pullback by semisimplicity. Maschke's theorem
-gives a retraction of the inclusion. Decomposing this subrepresentation
-and transporting the two maps gives a split tensor summand.
+**Proof.** Apply the product proposition successively, separating one coordinate at a time. For the empty product the irreducible representation is the scalar line. For the prescribed factor, Maschke's theorem decomposes $\delta\circ q$ into irreducible summands. Project an embedding of the given $M_j$-type to a summand on which the projection is nonzero. The resulting map is injective by simplicity. Apply the product proposition with $M_j$ first to obtain that very type as the $j$th tensor factor. Projection onto the chosen summand gives the retraction. Tensoring with fixed nonzero vectors in all other coordinates embeds each remaining factor in its restriction. A nonzero pullback has an irreducible summand by the same decomposition. $\square$
 
 If the Cartan homomorphism is multiplication of the commuting factor
 homomorphisms, its composition with each coordinate inclusion equals
@@ -330,32 +257,7 @@ orbit lift give the same values, upon inclusion, at the identity
 and on the compact product. If the tensor Cartan restriction is
 irreducible, the lifted tensor type has multiplicity one.
 
-**Proposition.** Let $M_1$ and $M_2$ be finite groups and
-$q:M_1\times M_2\to M$ a group homomorphism. Let $\delta$ be a
-finite-dimensional complex representation of $M$. If $\delta_1$
-is an irreducible constituent of $\delta\circ q$ restricted to the
-first factor, there is an irreducible constituent $\delta_2$ of
-its restriction to the second factor such that
-$\delta_1\otimes_{\mathbb C}\delta_2$ is an irreducible direct summand of
-$\delta\circ q$. The inclusion of the summand has an equivariant
-retraction.
-
-**Proof.** First suppose the product representation is irreducible.
-Let $N$ be the kernel of the projection to $M_2$. The first
-projection identifies $N$ with $M_1$. The first-factor type extends
-to the product by the first projection. The normalizer multiplicity
-theorem makes the original representation the tensor product of
-this extending type and an irreducible representation of
-$(M_1\times M_2)/N\cong M_2$.
-
-For the general case, decompose the product representation by
-Maschke's theorem. Some projection of the first-factor
-intertwiner to an irreducible summand is nonzero and hence
-injective. Use the irreducible case on this summand. Tensoring a
-vector of the second factor with any fixed nonzero first-factor
-vector, then composing with the summand inclusion, embeds the
-second type in its original restriction. The projection to the
-chosen summand gives the asserted retraction. $\square$
+For two finite Cartan factors $M_1,M_2$ and a homomorphism $q:M_1\times M_2\to M$, the prescribed-factor corollary gives the split inclusion $\delta_1\otimes\delta_2\hookrightarrow\delta\circ q$ for any irreducible constituent $\delta_1$ of the first restriction. Its equivariant retraction and the occurrence of $\delta_2$ in the second restriction are the ones constructed above.
 
 **Lemma.** Let \(A\) be a unital complex algebra and \(V\) a simple
 left \(A\)-module. Let \(K\) be a group acting on \(V\) via a
@@ -369,67 +271,38 @@ so \(f\circ i=c i\) for some \(c\in\mathbb C\). The kernel of
 \(f-c\,\mathrm{id}_V\) is an \(A\)-submodule containing the nonzero image
 of \(i\). Simplicity gives \(f=c\,\mathrm{id}_V\). \(\square\)
 
-**Proposition.** Let \(A,B\) be unital complex algebras and let \(V,W\)
-be simple left modules over \(A,B\), respectively. Suppose
-\(\operatorname{End}_A(V)=\mathbb C\,\mathrm{id}_V\). Every complex
-subspace of \(V\otimes_{\mathbb C}W\) invariant under all the operators
-\(a\otimes 1\) and \(1\otimes b\), for \(a\in A\) and \(b\in B\),
-is either zero or the whole tensor product.
+**Proposition (simplicity of a finite tensor).** Let $V_i$ be nonzero simple modules over unital
+complex algebras $A_i$, indexed by a finite set $I$. Suppose that
+$\operatorname{End}_{A_i}(V_i)=\mathbb C\operatorname{id}$ for all but at most one $i$. Every
+complex subspace of $\bigotimes_{i\in I}V_i$ stable under the separate $A_i$ is zero or the
+whole tensor.
 
-**Proof.** Let \(S\) be a nonzero invariant subspace and choose
-\(0\ne x\in S\). With respect to a basis of \(V\) one may write
-\(x=\sum_{i\in I}v_i\otimes w_i\), where \(I\) is finite and the
-\(v_i\) are distinct basis vectors. Choose \(j\in I\) with \(w_j\ne 0\).
-The projection onto \(\mathbb C v_j\) along the other basis vectors
-commutes with \(\operatorname{End}_A(V)\). By the Jacobson density
-theorem, an element \(a\in A\) agrees with this projection on each
-\(v_i\) for \(i\in I\). Thus \(v_j\otimes w_j=(a\otimes 1)x\) belongs to
-\(S\). Since \(v_j\) and \(w_j\) generate \(V\) and \(W\) over their
-respective algebras, \(S\) contains every pure tensor and hence the
-whole tensor product. \(\square\)
+**Proof.** The empty tensor is a line. Otherwise designate one coordinate $j$ so that all other
+endomorphism algebras are scalar. Expand a nonzero vector $x$ of an invariant subspace in tensor
+products of basis vectors in the coordinates $i\ne j$, with coefficients in $V_j$. Choose a
+basis tuple with nonzero coefficient $v$. For each $i\ne j$, the Jacobson density theorem gives
+an element of $A_i$ acting, on the finitely many basis vectors occurring in $x$, as projection
+onto the basis vector of the chosen tuple. Successive application of these elements isolates
+that tuple tensored with $v$. Each of its factors generates its simple module. Acting separately
+in all coordinates therefore spans the whole tensor. $\square$
 
-**Corollary.** For two complex representations with compact and
-complex Lie-algebra actions, assume simplicity for their respective
-[[node:unitary_shimura.joint_action_algebra|joint action algebras]].
-If the first representation contains a compact type with multiplicity
-one, the external tensor product has only the zero and full invariant
-subspaces for the product actions.
+**Corollary (simple subquotients and their compact types).** For each $i$, let $S_i\subseteq
+M_i$ be a submodule with simple quotient $Q_i$ for a group $K_i$ and a complex Lie algebra
+$\mathfrak g_i$ acting jointly. Suppose each $Q_i$ contains a compact type $U_i$, and that all
+but at most one of these types have multiplicity one. Give the tensor product the action of
+$\prod_i K_i$ and the sum of the infinitesimal actions in the separate coordinates. The latter
+can also be pulled back by any surjection $\mathfrak g\to\prod_i\mathfrak g_i$. If $\bigotimes_i
+M_i$ embeds equivariantly in $M$, then $\bigotimes_i Q_i$ is a simple subquotient of $M$
+containing the tensor compact type $\bigotimes_i U_i$.
 
-**Proof.** Restrict the compact and Lie-algebra actions of the product
-to each factor. This gives the generators of the corresponding joint
-action algebra acting on that factor. An invariant complex subspace
-is stable under all sums, products, and complex scalar multiples of
-these generators. It is therefore stable under \(a\otimes1\) and
-\(1\otimes b\) for the two joint action algebras. Apply the lemma on
-scalar endomorphisms and the proposition. \(\square\)
-
-**Proposition.** For each of two groups with specified complex Lie-algebra
-actions, let $V_i$ be a joint module, $S_i\subseteq V_i$ an invariant
-subspace, and $S_i\twoheadrightarrow Q_i$ a simple quotient for the two
-actions, where $i\in\{1,2\}$. Suppose that for each $i$ a compact type
-$U_i$ occurs in $Q_i$, and that $U_1$ occurs in $Q_1$ with multiplicity
-one. Then $Q_1\otimes_{\mathbb C}Q_2$ is isomorphic for both product
-actions to a simple subquotient of $V_1\otimes_{\mathbb C}V_2$ containing
-$U_1\otimes_{\mathbb C}U_2$.
-
-**Proof.** Exactness of tensor product over $\mathbb C$ gives an
-inclusion $S_1\otimes S_2\hookrightarrow V_1\otimes V_2$ and a
-surjection $S_1\otimes S_2\twoheadrightarrow Q_1\otimes Q_2$. Both
-maps intertwine the compact and Lie-algebra actions, as one sees by
-applying each action to pure tensors. The preceding corollary gives
-simplicity of the quotient. If $f_i\colon U_i\to Q_i$ are nonzero
-compact intertwiners, then $f_1\otimes f_2$ is a compact intertwiner
-whose value at $u_1\otimes u_2$ is nonzero whenever both $f_i(u_i)$
-are nonzero. Thus the quotient contains the indicated type. $\square$
-
-The same conclusion holds in any joint module into which the tensor
-product of the two ambient modules embeds, with compact group the
-product of the two compact groups. The complex Lie algebra may act
-through a surjection onto the product of the factor Lie algebras.
-Compose the inclusion of the tensor of the numerators with the given
-embedding. Surjectivity of the Lie algebra homomorphism preserves
-simplicity of the tensor of the quotients, since the same operators
-act on that tensor.
+**Proof.** Invariance under the product compact group and the surjective infinitesimal action
+gives invariance under each [[node:unitary_shimura.joint_action_algebra|joint action algebra]] in its own coordinate. The preceding
+scalar-endomorphism lemma applies to every factor with a multiplicity-one type. The tensor is
+simple by the proposition. Tensoring the inclusions $S_i\hookrightarrow M_i$ and the surjections
+$S_i\to Q_i$ gives an injection and a surjection over $\mathbb C$. Both intertwine the actions,
+as is seen on pure tensors. The image of $\bigotimes_i S_i$ in $M$ is the required numerator.
+The tensor of the compact-type inclusions is injective and gives the asserted occurrence. In
+particular, for two factors a multiplicity-one type in the first factor suffices. $\square$
 
 **Lemma.** Let $j:B_1\times B_2\to B$ be a homomorphism of inducing
 subgroups. For $i=1,2$, let $\delta_i$ be the finite Cartan representation
@@ -579,200 +452,47 @@ The chain rule along the coordinate inclusions, whose differentials
 sum to the identity after projection to the factors, gives the
 logarithm differential identity for this isomorphism.
 
-**Lemma.** For $i=1,2$, let $B_i\to G_i$ be a group homomorphism
-and let $V_i$ be a complex representation of $B_i$. The map on pure
-tensors of equivariant functions defined by
-$(f_1\otimes f_2)(g_1,g_2)=f_1(g_1)\otimes f_2(g_2)$ extends to a
-linear map to the equivariant functions on $G_1\times G_2$ for the
-external product inducing action. This map intertwines the right
-translation action of $G_1\times G_2$.
+**Proposition (the pointwise tensor of induced functions).** Let $i$ range over a finite set.
+For each $i$ let $B_i\to G_i$ be a group homomorphism and $\sigma_i$ a complex representation on
+$V_i$. Denote by $F_i$ the functions satisfying $f_i(bg)=\sigma_i(b)f_i(g)$, where $b$ acts on
+$G_i$ through the specified homomorphism. There is an injective linear map into the
+corresponding space on $\prod_i G_i$, given by
+$$
+J\!\left(\bigotimes_i f_i\right)((x_i)_i)=\bigotimes_i f_i(x_i).
+$$
+It intertwines right translations. For real Lie groups with smooth product projections and
+inclusions and finite-dimensional coefficients, it restricts to the smooth compact-finite spaces
+and intertwines the complexified infinitesimal actions. A linear equivalence of the
+finite-dimensional tensor coefficient space transports these assertions to the new coefficients.
 
-**Proof.** The covariance condition on the product holds componentwise.
-The formula is bilinear and therefore extends to the tensor product.
-Right translation commutes with the formula on pure tensors and hence
-on their linear span. $\square$
+**Proof.** Multilinearity defines $J$ and covariance holds coordinatewise. The evaluations on
+$F_i$ separate vectors. They continue to do so after tensoring by an identity map, by expansion
+in a basis of the other factor. Applying this fact successively proves injectivity. The
+displayed identity gives translation equivariance. In finite-dimensional coefficient spaces the
+multilinear tensor map is smooth. A pure tensor of functions in finite-dimensional
+compact-invariant spaces lies in the image of their tensor product, itself finite-dimensional
+and invariant. These facts give smoothness and compact finiteness on the entire source.
 
-The map is injective. Indeed, tensoring the evaluations on either
-function space by the identity on a complex vector space still gives a
-family with common kernel zero. To see this, expand a tensor in a basis
-of the unchanged factor. Each coefficient belongs to the common kernel
-of the original evaluations, hence every coefficient vanishes. Apply
-this first with the second evaluation fixed and then with the first
-factor unchanged.
+For a real tangent vector $X$ in the product let $X_i$ be its image under the differential of
+the $i$th projection and let $D_X$ denote differentiated right translation. The multilinear
+product rule gives
+$$
+D_XJ(\otimes_i f_i)(x)=
+\sum_j f_1(x_1)\otimes\cdots\otimes D_{X_j}f_j(x_j)\otimes\cdots\otimes f_n(x_n),
+$$
+after ordering the factors. The assertion is independent of the order. Complex linearity gives
+the complexified action. $\square$
 
-If each function lies in a finite-dimensional invariant subspace for
-the corresponding compact subgroup, its tensor lies in the image of
-the tensor product of these two invariant subspaces. That image is
-finite dimensional and invariant for the product compact subgroup.
-If the functions are smooth and their coefficient spaces finite
-dimensional, the pointwise tensor is smooth. The tensor map on
-coefficient vectors is continuous bilinear and hence smooth, and the
-two functions pulled back by the product projections are smooth.
+**Corollary (distinguished product constituents).** Let $Q_i$ be distinguished simple
+subquotients of smooth compact-finite induced modules, containing their specified compact types
+$U_i$ with multiplicity one. Then the induced module of the product contains a simple
+subquotient isomorphic to $\bigotimes_i Q_i$ with compact type $\bigotimes_i U_i$.
 
-**Proposition.** For a finite family of equivariant function spaces
-on groups $G_i$, the pointwise tensor map into the equivariant
-functions on $\prod_i G_i$ is injective and intertwines right
-translation. Its value on a pure tensor of functions at $x=(x_i)_i$
-is $\bigotimes_i f_i(x_i)$.
-
-**Proof.** The tensor of the evaluations is multilinear in the
-functions. Equivariance and right-translation compatibility hold
-on pure tensors coordinate by coordinate. To prove injectivity,
-separate a chosen factor and write the indexed tensor as a binary
-tensor. For any fixed evaluation on the complementary product,
-the evaluations on the chosen factor separate vectors after
-tensoring with the identity. Induction on the number of factors
-gives separation on the complementary product as well.
-$\square$
-
-**Corollary.** Suppose the product is a real Lie group with smooth
-coordinate projections. Assume the factor coefficient spaces are
-finite dimensional and realize their tensor product as a normed
-space by a linear equivalence. The pointwise tensor map, followed
-by this equivalence on coefficients, embeds the tensor of the
-smooth compact-finite induced spaces into the smooth compact-finite
-induced space of the product. It intertwines the product compact
-action, and on pure tensors its values are the transported tensors
-of the factor values.
-
-**Proof.** A basis in each coefficient space writes the tensor
-map into the normed realization as a finite sum of products of
-continuous coordinate functionals multiplied by fixed vectors.
-It is therefore continuous multilinear and smooth. Composing
-with the smooth projections and the factor functions proves
-smoothness of each pointwise pure tensor. For compact finiteness,
-take finite-dimensional invariant spaces containing the factor
-functions and use the image of their tensor product. Both
-properties extend linearly to the tensor product.
-$\square$
-
-**Proposition.** Suppose the inclusions of the factors are also smooth.
-Write $D_X$ for the derivative at the identity of $y\mapsto F(xy)$
-in direction $X$, evaluated as a function of $x$. For
-$F(x)=a(\bigotimes_i f_i(x_i))$, where $a$ is the linear equivalence
-on coefficients, $D_XF(x)$ is the sum of the tensors obtained by
-replacing $f_i(x_i)$ by $D_{dp_i(X)}f_i(x_i)$ in the $i$-th
-argument and applying $a$. Here $p_i$ is the $i$-th coordinate
-projection of the product group.
-
-**Proof.** If $X$ lies in the image of the differential of one factor
-inclusion, the translated function along that factor varies in just
-one tensor argument. The chain rule for the continuous linear map
-in that argument gives the corresponding term. Differentiating the
-product of the separate coordinate inclusions expresses every $X$
-as the sum of the images of its projected tangent vectors.
-Linearity of the derivative yields the assertion. $\square$
-
-For the complexified action, apply each factor action to the
-complexified differential of the corresponding projection. On
-the tensor of the factor function spaces, sum the resulting
-operators acting in their respective arguments. On a pure tensor,
-the pointwise map carries each argument update to the same
-update in the coefficient tensor. The derivative formula proves
-the intertwining equality on pure tensors of functions and pure
-tensors of scalar and real tangent vector. Complex linearity
-extends the equality in both arguments. The same pointwise map
-therefore intertwines the compact and complex infinitesimal actions.
-
-**Proposition.** Let $V_i$ be simple modules for complex algebras
-$A_i$, indexed by a finite set, with scalar endomorphism algebras.
-Every subspace of $\bigotimes_i V_i$ invariant under the separate
-$A_i$-actions is zero or the whole tensor product.
-
-**Proof.** The product of the chosen bases of the $V_i$ indexes
-a basis of pure tensors. A nonzero vector in the invariant subspace
-has finite support in this basis. Fix one tuple in the support.
-For each $i$, the projection onto its chosen basis vector is
-linear over $\operatorname{End}_{A_i}(V_i)$ because this algebra
-acts by scalars. By Jacobson density, some element of $A_i$ agrees
-with this projection on the finitely many basis vectors in that
-coordinate of the support. Acting successively by these elements
-leaves just the chosen pure tensor with its nonzero coefficient.
-Each factor basis vector in this tensor generates its simple
-module, so the invariant subspace contains every pure basis tensor.
-$\square$
-
-For the compact and Lie algebra actions, an invariant subspace
-is invariant under each compact factor acting in its own coordinate.
-Surjectivity of the tuple of infinitesimal projections also permits
-every direction supported in one coordinate. Invariance therefore
-extends to the algebra generated by these operators for each
-factor. A nonzero compact type of multiplicity one gives the
-scalar endomorphism condition in each simple factor, so the
-preceding proposition applies.
-
-**Corollary.** Suppose the finite tensor of the ambient modules
-embeds into another joint module by a map intertwining the compact
-and infinitesimal actions. Assume each factor has a simple
-subquotient with a compact type of multiplicity one, and the
-infinitesimal projections are jointly surjective. Then the tensor
-of the factor subquotients occurs as a simple subquotient of the
-target and contains the tensor of the specified compact types.
-
-**Proof.** Tensor the inclusions of the factor numerators and the
-quotient maps. Over the field, the resulting maps are injective and
-surjective, respectively. They intertwine the separate actions on
-pure tensors and therefore on the whole tensor. Injectivity into
-the target proves preservation of brackets for the sum action on
-the numerator, and surjectivity proves it on the quotient. The
-preceding irreducibility theorem gives simplicity. The tensor of
-the compact-type maps is nonzero because a pure tensor of nonzero
-factor vectors is nonzero. $\square$
-
-Apply the corollary to the finite-product pointwise tensor map of
-smooth compact-finite principal series. The actual complexified
-tangent projections supply the surjectivity hypothesis. The tensor
-of the simple factor constituents thus occurs in the principal
-series on the product, with its tensor compact type and with the
-ordinary differentiated right translation inducing its Lie action.
-
-Consequently the injective map on equivariant functions restricts to
-an injective intertwiner from the tensor product of the smooth
-compact-finite spaces into the smooth compact-finite space on the
-product. Indeed the tensor product of the inclusions is injective over
-$\mathbb C$, and pure tensors span its source.
-
-On a pure tensor the infinitesimal right translation by $(X_1,X_2)$
-is the sum of the tensors obtained by differentiating in the first
-factor and in the second factor. Indeed the total differential on
-the product is the sum of its partial differentials. In either
-partial differential the other coefficient is fixed, so the chain
-rule for tensoring with that fixed vector gives the stated formula.
-By complex linearity this gives equivariance for the complexified
-Lie algebra actions. The product of the complexified factor actions
-is evaluated at the scalar extensions of the two tangent projections.
-
-**Lemma.** An injective map of joint modules carries a simple
-subquotient containing a prescribed compact type to a simple
-subquotient of the target containing the same type.
-
-**Proof.** Compose the numerator inclusion with the injective
-map. Its image is an invariant subspace isomorphic to the
-original numerator. The given quotient of the numerator
-therefore induces the same simple quotient of the image.
-The compact-type map transfers along this isomorphism. $\square$
-
-**Proposition.** Let $J_i$ be the distinguished constituent of the
-smooth compact-finite coinduced module on $G_i$, with distinguished
-compact type $U_i$, for $i=1,2$. The external tensor product
-$J_1\otimes_{\mathbb C} J_2$ is isomorphic to a simple subquotient of
-the corresponding coinduced module on $G_1\times G_2$. The subquotient
-contains the compact type $U_1\otimes_{\mathbb C}U_2$.
-
-**Proof.** Choose numerator submodules and quotient maps representing
-the two constituents. Tensor their inclusions and compose with the
-injective pointwise tensor map into the smooth compact-finite module
-on the product. Tensor the two quotient maps to obtain a surjection
-from the tensor of the numerators. The differential identity above
-ensures that both maps intertwine the compact and infinitesimal
-actions. The complexified product tangent Lie algebra maps
-surjectively onto the product of the two complexified factor Lie
-algebras by the two projections, since scalar extension distributes
-over finite products. Simplicity for the factor product actions
-therefore gives simplicity for the induced product action. The
-tensor product of the two nonzero compact type intertwiners is
-nonzero. The image of the tensor of the numerators, divided by the
-corresponding quotient kernel, is the required subquotient. $\square$
+**Proof.** The complexified product tangent algebra maps onto the product of the complexified
+factor algebras because scalar extension commutes with finite direct sums. Apply the
+simple-subquotient corollary with the injection $J$. More generally, any equivariant injection
+carries a given simple subquotient to the quotient of the image of its numerator by the image of
+its denominator. It preserves the specified compact-type occurrence. $\square$
 
 **Proposition.** Let $H$ have finite index in $K$. Suppose that the
 joint actions of $K$ and a complex Lie algebra on $V$ are compatible.

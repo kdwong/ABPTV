@@ -17,20 +17,14 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactBracket
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteTensorProductDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactMixed
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactEvaluationCovariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjointDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactLieAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactTangentGeometry
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelLieStructure
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicCompactLieAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicFiltrationGeometry
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactInductionNaturality
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicInducedMaps
   declarations:
     - Langlands.RealCoveringGroups.compactCoinducedEvaluation
     - Langlands.RealCoveringGroups.compactCoinducedEvaluation_differential
@@ -40,7 +34,6 @@ lean:
     - Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_apply
     - Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_covariant
     - Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_compact
-    - Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_map_lie_of_mixed
     - Langlands.RealCoveringGroups.contMDiff_lieAdjoint_apply
     - Langlands.RealCoveringGroups.complexifiedGroupAdjoint
     - Langlands.RealCoveringGroups.complexifiedGroupAdjoint_map_lie
@@ -50,10 +43,7 @@ lean:
     - Langlands.RealCoveringGroups.finiteRepresentationDifferential_tprod_tmul
     - Langlands.RealCoveringGroups.smoothLocallyFiniteDifferential_bilinear
     - Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_mixed
-    - Langlands.RealCoveringGroups.parabolicCompactEvaluation_covariant
-    - Langlands.RealCoveringGroups.parabolicCompactEvaluation_liftBaseChange_covariant
     - Langlands.RealCoveringGroups.finiteRepresentationDifferential_complexifiedGroupAdjoint
-    - Langlands.RealCoveringGroups.exists_parabolicCompactLieAction_of_evaluation
     - Langlands.RealCoveringGroups.exists_tangent_inf_of_eq_ambient
     - Langlands.RealCoveringGroups.range_homLieDifferential_inf_eq
     - Langlands.RealCoveringGroups.surjective_parabolicCompactTangentSum_of_le
@@ -61,13 +51,9 @@ lean:
     - Langlands.RealCoveringGroups.exists_compactRealForm_algebraicRealPointCentralizer
     - Langlands.RealCoveringGroups.exists_lieGroup_parabolic_compact_intersection
     - Langlands.RealCoveringGroups.exists_lieGroup_originalBorel_centralizer_intersection
-    - Langlands.RealCoveringGroups.exists_originalParabolicCompactLieAction
     - Langlands.RealCoveringGroups.exists_lieGroup_cocharacterFiltration_compact_intersection
     - Langlands.RealCoveringGroups.borel_le_imaginaryParameterFiltration_of_ranges
     - Langlands.RealCoveringGroups.exists_lieGroup_coverPreimage_compact_intersection
-    - Langlands.RealCoveringGroups.parabolicCompactInduction_intertwines_of_evaluation
-    - Langlands.RealCoveringGroups.parabolicCompactInduction_coindMap_intertwines
-    - Langlands.RealCoveringGroups.parabolicCompactInduction_eval_of_tangent_sum
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -76,6 +62,9 @@ source:
 
 # Differentiation in the Compact Realization of Parabolic Induction
 
+**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/parabolic_compact_differential.md).
+
+
 Let \(i:C\to K\) be a smooth homomorphism of real Lie groups. Let
 \(\rho\) be a smooth locally finite representation of \(C\) on \(V\).
 Write \(W\) for the
@@ -83,29 +72,19 @@ Write \(W\) for the
 on \(K\) with values in \(V\), and write \(\pi\) for the right
 translation action. Put \(\mathrm{ev}(f)=f(1)\) for \(f\in W\).
 
-**Proposition.** Let \(P,K\subset G\) be subgroups of a finite-dimensional
-real Lie group, with finite-dimensional Lie structures on \(P\), \(K\),
-and \(C=P\cap K\), their inherited topologies, and smooth inclusions
-into \(G\). If \(Y\in\operatorname{Lie}(P)\) and
-\(Z\in\operatorname{Lie}(K)\) have the same image in
-\(\operatorname{Lie}(G)\), then they are the images of a vector in
-\(\operatorname{Lie}(C)\). If a Lie subgroup \(B\subset P\) with the
-inherited topology has tangent image spanning \(\operatorname{Lie}(G)\)
-together with the image of \(\operatorname{Lie}(K)\), then the tangent
-images of \(P\) and \(K\) span \(\operatorname{Lie}(G)\).
+**Proposition.** Let $P,K\subseteq G$ be subgroups of a finite-dimensional real Lie group. Suppose
+$P$, $K$, and $C=P\cap K$ have finite-dimensional Lie structures inducing their subgroup topologies,
+with smooth inclusions into $G$. Inside $\mathfrak g=\operatorname{Lie}(G)$ the tangent images
+satisfy $\mathfrak c=\mathfrak p\cap\mathfrak k$. If a Lie subgroup $B\subseteq P$ has its inherited
+topology and smooth inclusion into $G$, then $\mathfrak b+\mathfrak k=\mathfrak g$ implies
+$\mathfrak p+\mathfrak k=\mathfrak g$.
 
-**Proof.** The exponential line of the common image lies in \(C\) by
-naturality of the exponential. Regard this line as a continuous map
-into \(C\). The inclusion of \(C\) into \(G\) has injective differential
-because its kernel is trivial. Smooth cancellation for this inclusion
-shows that the line in \(C\) is smooth at zero. Its derivative maps to
-the common image in \(\operatorname{Lie}(G)\). The injectivity of the
-inclusion differentials for \(P\) and \(K\) identifies its two images
-with \(Y\) and \(Z\). For the spanning assertion, the inclusion of
-\(B\) into \(G\) factors through \(P\). The map \(B\to P\) is a
-continuous homomorphism of finite-dimensional real Lie groups and is
-therefore smooth. The chain rule gives the required inclusion of
-tangent images. \(\square\)
+**Proof.** The inclusions $C\to P,K$ and $B\to P$ are continuous homomorphisms, hence smooth. Their
+differentials give $\mathfrak c\subseteq\mathfrak p\cap\mathfrak k$ and the spanning assertion.
+Conversely, if a tangent vector lies in both images, its one-parameter subgroup lies in both
+subgroups by naturality of the exponential. It is a continuous homomorphism $\mathbb R\to C$ for the
+inherited topology, hence smooth. Its derivative maps to the given vector. The differentials of the
+inclusions are injective, by naturality of the exponential and local injectivity at zero. $\square$
 
 **Proposition.** Let \(G\) be a smooth affine real algebraic group with an
 algebraic involution \(\theta\). Put \(K=G(\mathbb R)^\theta\). Let
@@ -376,74 +355,32 @@ points embed smoothly with injective differential. Their image is
 the stated intersection, since the original Borel inclusion is
 injective and preserves the commutation relation. $\square$
 
-**Proposition.** Let $P$ and $K$ be Lie subgroups of a finite-dimensional
-real Lie group $G$. Give $P$, $K$, and $Pcap K$ their inherited topologies
-and Lie group structures with smooth inclusions into $G$. The image of
-the differential of the inclusion $Pcap K	o G$ is the intersection
-of the differential images of $P	o G$ and $K	o G$.
-
-**Proof.** The inclusions of $Pcap K$ into the factors are smooth
-and the chain rule gives one inclusion. Conversely, a vector in
-both images defines an ambient one-parameter subgroup lying in both
-factors by naturality of the exponential. Its derivative, taken in
-$Pcap K$, maps to the given vector. $square$
-
-**Proposition.** Let $W_1,W_2$ be two smooth locally finite compact
-realizations for the same compact group $K$. Their inducing spaces are
-$V_1,V_2$, and their right translation actions are $\pi_1,\pi_2$.
-Let $T_i$ be a complex linear map from $\mathfrak g_{\mathbb C}$ to
-$\operatorname{End}_{\mathbb C}(W_i)$, covariant under the same action
-of $K$ on $\mathfrak g_{\mathbb C}$. Let $a\colon\mathfrak p\to\mathfrak g$
-and $b\colon\mathfrak k\to\mathfrak g$ have images spanning
-$\mathfrak g$. Assume that $T_i$ agrees with $d\pi_i$ on the image
-of $b$, and that evaluation at the identity sends $T_i(a(Y))$ to
-$d_i(Y)$ on $V_i$ for every $Y\in\mathfrak p$.
-Suppose that $Q\colon W_1\to W_2$ intertwines the $K$-actions and that
-there is a complex linear map $F\colon V_1\to V_2$ with
+**Proposition (pointwise evaluation).** Let $W$ be the smooth locally finite compact realization of
+a subgroup representation on $V$, with right translation $\pi$ by $K$. Let $a:\mathfrak
+p\to\mathfrak g$ and $b:\mathfrak k\to\mathfrak g$ be real-linear maps, $\alpha$ a representation of
+$K$ on $\mathfrak g_{\mathbb C}$, and $T:\mathfrak g_{\mathbb C}\to\operatorname{End}_{\mathbb
+C}(W)$ complex linear. Suppose
 $$
-(Qw)(1)=F(w(1)),\qquad Fd_1(Y)=d_2(Y)F
+\pi(k)T(X)=T(\alpha(k)X)\pi(k),\quad T(bZ)=d\pi(Z),\quad
+(T(aY)v)(1)=d(Y)v(1),
 $$
-for all $w\in W_1$ and $Y\in\mathfrak p$. Then
-$QT_1(X)=T_2(X)Q$ for every $X\in\mathfrak g_{\mathbb C}$.
-
-**Proof.** Evaluation of the asserted identity at $1\in K$ follows
-on $a(\mathfrak p)$ from the hypotheses on $F$. On $b(\mathfrak k)$
-it follows from naturality of the smooth locally finite differential.
-The spanning assumption and complex linearity give the identity
-after evaluation at $1$ for all $X$. For $k\in K$, evaluation at
-$k$ is evaluation at $1$ after right translation by $k$. Covariance
-of the two operator maps and equivariance of $Q$ therefore give the
-identity at $k$. $\square$
-
-In particular, pointwise application of an inducing intertwiner
-commuting with the parabolic differentials gives a map commuting with
-the reconstructed ambient actions. The same criterion applies to
-the compact comparison in stages when evaluation at the inner
-identity intertwines the corresponding inducing evaluations.
-
-**Proposition.** Let $K$ be a real Lie group with Lie algebra
-$\mathfrak k$. Let $W$ be the smooth locally finite part of
-coinduction from a representation of a subgroup of $K$ on a
-complex vector space $V$. Write $\pi$ for right translation and
-$d\pi$ for its differential. Let $\mathfrak g,\mathfrak p$ be
-real vector spaces and let $a\colon\mathfrak p\to\mathfrak g$,
-$b\colon\mathfrak k\to\mathfrak g$ be linear maps. Let $\alpha$
-be a representation of $K$ on $\mathfrak g_{\mathbb C}$ and
-let $T\colon\mathfrak g_{\mathbb C}\to\operatorname{End}_{\mathbb C}(W)$
-be complex linear and satisfy
-$\pi(k)T(X)=T(\alpha(k)X)\pi(k)$ for all $k$ and $X$. Suppose that
-$T(b(Z))=d\pi(Z)$ for all $Z\in\mathfrak k$ and that
-$(T(a(Y))v)(1)=d(Y)v(1)$ for a complex linear map
-$d\colon\mathfrak p_{\mathbb C}\to\operatorname{End}_{\mathbb C}(V)$
-and for all $Y\in\mathfrak p$ and $v\in W$.
-Suppose $k\in K$, $X\in\mathfrak g$,
-$Y\in\mathfrak p$, and $Z\in\mathfrak k$ satisfy
-$\alpha(k)X=a(Y)+b(Z)$. Then for every $v\in W$,
+where $d:\mathfrak p_{\mathbb C}\to\operatorname{End}_{\mathbb C}(V)$ is complex linear. For $k\in
+K$ and real $X,Y,Z$ with $\alpha(k)X=aY+bZ$ one has
 $$
-(T(X)v)(k)=d(Y)v(k)+\big(d\pi(Z)\pi(k)v\big)(1).
+(T(X)v)(k)=d(Y)v(k)+(d\pi(Z)\pi(k)v)(1).
 $$
 
-**Proof.** Evaluate $\pi(k)T(X)v$ at $1$. By covariance this
-equals the evaluation of $T(\alpha(k)X)\pi(k)v$ at $1$.
-The prescribed evaluation on $a(\mathfrak p)$ and the compact
-differential on $b(\mathfrak k)$ give the two terms. $\square$
+**Proof.** Evaluation at $k$ equals evaluation at $1$ after translation by $k$. Covariance and the
+decomposition of $\alpha(k)X$ give the two summands. $\square$
+
+**Corollary.** Let $(W_i,\pi_i,T_i,d_i)$ be two such realizations on the same $K,\mathfrak
+p,\mathfrak g,\alpha,a,b$, with inducing spaces $V_i$. Suppose $\mathfrak g=a(\mathfrak
+p)+b(\mathfrak k)$. If $Q:W_1\to W_2$ is a $K$-intertwiner and $F:V_1\to V_2$ is complex linear with
+$(Qv)(1)=F(v(1))$ and $Fd_1(Y)=d_2(Y)F$ for every $Y\in\mathfrak p$, then $QT_1(X)=T_2(X)Q$ for
+every $X\in\mathfrak g_{\mathbb C}$.
+
+**Proof.** At $1$ the identity holds on $a(\mathfrak p)$ by the two conditions on $F$, and on
+$b(\mathfrak k)$ by naturality of the compact differential under $Q$. Complex linearity extends it
+to $\mathfrak g_{\mathbb C}$. At arbitrary $k\in K$ use covariance, equivariance of $Q$, and the
+same evaluation identity with $\alpha(k)X$. This applies both to pointwise inducing intertwiners and
+to evaluation at the inner identity in induction in stages. $\square$

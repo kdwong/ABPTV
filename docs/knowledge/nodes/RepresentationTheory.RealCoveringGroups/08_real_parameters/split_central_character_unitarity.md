@@ -72,66 +72,10 @@ If \(h\) is positive definite, setting \(v=w=1\) gives
 the standard Hermitian form on the complex line satisfies both
 invariance equations. \(\square\)
 
-For the normalized principal series of the connected split centre,
-the compact action and the Cartan coefficient are both trivial, and
-the positive-root sum is empty. Every induced function satisfies
-$f(z)=\exp(\nu_Z(\log_Z z))f(1)$. Conversely, for every complex scalar
-$v$, the function $z\mapsto\exp(\nu_Z(\log_Z z))v$ is smooth, has the
-required covariance, and is fixed by the compact group. Thus
-evaluation at the identity identifies the entire smooth compact-finite
-induced representation with the scalar line. Differentiating at the
-identity sends its real Lie action to multiplication by
-$\nu_Z(d\log_Z(X))$.
+**Proposition (the split central factor).** Let $Z$ be the connected central factor with full inducing subgroup, trivial compact subgroup, trivial Cartan coefficient and empty positive-root set. Suppose $\log_Z$ is smooth with surjective differential. Evaluation at the identity identifies the normalized induced representation with its distinguished scalar constituent. That constituent is unitarizable if and only if $\operatorname{Re}\nu_Z=0$.
 
-The line is the distinguished simple constituent, since the compact
-type is trivial and has multiplicity one. If $d\log_Z$ is surjective,
-the criterion for the scalar infinitesimal action gives unitarizability
-of this constituent exactly when $\nu_Z$ is purely imaginary.
+**Proof.** Covariance forces $f(z)=\exp(\nu_Z(\log_Z z))f(1)$. Every scalar value at the identity extends by this formula to a smooth compact-finite function. Hence evaluation is an isomorphism and the trivial compact type has multiplicity one. The real infinitesimal action is $\nu_Z\circ d\log_Z$, so the preceding proposition applies. For a vector group with identity logarithm the hypotheses hold directly. If the Cartan coefficient is the irreducible one selected on the product, its compact subgroup is trivial and its coefficient is equivalent to the trivial scalar type. This equivalence respects the induced actions and the compact occurrences in their simple subquotients. The trivial compact extension has level zero. $\square$
 
-For the vector group of a real subspace, the inducing subgroup is
-the whole group, the compact subgroup is trivial, and the logarithm
-is the identity. The finite Cartan is their intersection. The
-retraction onto it is unique, so the preceding criterion applies to
-the normalized principal series used in the Levi product.
+**Proposition (identification of the positive central subgroup).** Suppose a smooth injective Levi inclusion identifies the lifted central tangent coordinates with their ambient Cartan coordinates. Suppose also that the differential of the Levi Borel inclusion is injective, contains the central directions in its image, and that the Levi Borel logarithm has the prescribed differential on those directions. Then the lifted central exponential agrees under inclusion with the ambient positive Cartan exponential. It is an injective homomorphism with injective differential, and its intersection with the fixed compact group is trivial.
 
-Let the Levi inclusion be a smooth injective homomorphism. Suppose
-its differential sends the lifted central coordinates to the
-corresponding ambient Cartan coordinates. By naturality of the
-exponential, the image of the Levi exponential on these coordinates
-equals the restriction of the ambient positive Cartan exponential.
-Injectivity of the Levi inclusion gives the product identity for the
-Levi exponential. Injectivity of the ambient positive Cartan
-exponential gives injectivity of this homomorphism.
-
-Let $\mathfrak z$ be the centre subspace of the split Cartan
-coordinates. Suppose the differential of the Levi Borel inclusion
-is injective, its image contains the central tangent vectors, and the
-Levi Borel logarithm differential gives the prescribed coordinates
-on those vectors. For $X\in\mathfrak z$ let $Y$ denote its unique lift
-to the Levi Borel Lie algebra. By naturality of the exponential,
-$\exp(Y)$ represents the prescribed positive split central
-exponential of $X$. The logarithm at $\exp(Y)$ is its differential
-applied to $Y$, namely $X$ in the full Cartan coordinates. The
-central exponential and its differential are therefore injective.
-The Cartan involution acts by inversion on the positive split
-exponential, so its fixed subgroup intersects this factor trivially.
-The adjoint traces of the central vector group vanish.
-
-For the resulting central factor, take the inducing subgroup to be
-the full vector group, the compact subgroup to be trivial, and the
-logarithm to be the identity in the central coordinates. The same
-evaluation proof applies to the inclusion of the full inducing
-subgroup. With these subgroup maps and the empty positive-root set,
-the constituent is unitarizable exactly when
-$\operatorname{Re}(\nu|_{\mathfrak z})=0$.
-
-The same conclusion holds for the irreducible Cartan coefficient
-selected on the Levi product. Since the central compact subgroup
-is trivial, its Cartan coefficient is equivalent to the scalar
-trivial type. The trivial action on the selected space is a
-smooth compact extension of level zero. The coefficient
-equivalence intertwines the normalized induced actions, and
-the compact type equivalence preserves the nonzero occurrences
-in their simple subquotients. Thus the purely imaginary condition
-holds for the distinguished constituent on the selected space
-with the same central logarithm.
+**Proof.** Naturality identifies the two exponentials, and injectivity of the inclusion transfers the ambient product law. For a central coordinate $X$, let $Y$ be its unique Levi Borel tangent lift. The Borel logarithm on $\exp(Y)$ equals its differential on $Y$, hence equals $X$. This left inverse proves both injectivity assertions. The involution acts by inversion on the positive Cartan subgroup, and its vector coordinates are torsion-free. Hence the identity is its only fixed point. The central adjoint traces vanish since the central factor is abelian. $\square$

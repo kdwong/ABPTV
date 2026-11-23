@@ -39,95 +39,41 @@ source:
 
 # The Imaginary-Parameter Centralizer and Its Roots
 
-Let \(\mathfrak g\) be a finite-dimensional real semisimple Lie algebra
-with splitting Cartan subalgebra \(\mathfrak a\). Let \(B\) be the
-restriction of its Killing form to \(\mathfrak a\), and let
-\(\nu:\mathfrak a\to\mathbb C\) be real-linear.
+Let $\mathfrak g$ be a finite-dimensional real semisimple Lie algebra with splitting Cartan
+subalgebra $\mathfrak a$. Write $B$ for the restriction of the Killing form to $\mathfrak a$. For a
+real-linear $\nu:\mathfrak a\to\mathbb C$, define $H_\nu$ by $B(H_\nu,X)=\operatorname{Im}\nu(X)$
+for every $X\in\mathfrak a$. The Lie centralizer is $\mathfrak l_\nu=\ker(\operatorname{ad}H_\nu)$.
 
-**Definition.** Write \(H_\nu\in\mathfrak a\) for the unique element
-such that \(B(H_\nu,X)=\operatorname{Im}\nu(X)\) for every
-\(X\in\mathfrak a\). Its centralizer in \(\mathfrak g\) consists of
-the elements \(Y\) satisfying \([H_\nu,Y]=0\).
+**Proposition.** For each root $\alpha$, the numbers $\operatorname{Im}\nu(\alpha^\vee)$ and
+$\alpha(H_\nu)$ have the same sign. In particular $\mathfrak g_\alpha\subseteq\mathfrak l_\nu$
+exactly when $\nu(\alpha^\vee)$ is real. On the span of such coroots $\nu$ is real-valued. Pullback
+under a real-linear map sending a coroot to a positive multiple of $\alpha^\vee$ preserves the sign
+criterion.
 
-**Proposition.** For each root \(\alpha\), the centralizer contains the
-root space \(\mathfrak g_\alpha\) if and only if
-\(\operatorname{Im}\nu(\alpha^\vee)=0\). The restriction of \(\nu\)
-to the real span of the corresponding coroots is real-valued. If a
-real-linear comparison sends a corresponding coroot to a positive multiple
-of \(\alpha^\vee\), its transpose preserves this vanishing criterion.
-
-**Proof.** Write \(H_\alpha\) for the \(B\)-dual of \(\alpha\). The
-coroot is \(2H_\alpha/\alpha(H_\alpha)\), with nonzero denominator.
-Symmetry of \(B\) gives
-\[
+**Proof.** For $X\in\mathfrak a$, $B(X,X)$ is the sum of the squares of the real eigenvalues of
+$\operatorname{ad}X$, counted with multiplicity. Equality forces $X$ to be central, hence zero. If
+$H_\alpha$ is the $B$-dual of $\alpha$, then
+$$
 \operatorname{Im}\nu(\alpha^\vee)
-=B(\alpha^\vee,H_\nu)
-=\frac{2}{\alpha(H_\alpha)}\alpha(H_\nu).
-\]
-For every \(Y\in\mathfrak g_\alpha\), the bracket \([H_\nu,Y]\) is
-\(\alpha(H_\nu)Y\). Since a root space is nonzero, the assertion follows.
-The real span is contained in the kernel of \(\operatorname{Im}\nu\).
-Evaluation of the transpose on a corresponding coroot multiplies the
-original value by the real coroot factor, which is nonzero. \(\square\)
+ = B\!\left(H_\nu,\frac{2H_\alpha}{B(H_\alpha,H_\alpha)}\right)
+ = \frac{2\alpha(H_\nu)}{B(H_\alpha,H_\alpha)}.
+$$
+On the nonzero space $\mathfrak g_\alpha$, $\operatorname{ad}H_\nu$ acts by $\alpha(H_\nu)$. The
+assertions on the span and on pullback follow by linearity. $\square$
 
-**Proposition.** For every root \(\alpha\), one has
-\(\alpha(H_\nu)\geq 0\) if and only if
-\(\operatorname{Im}\nu(\alpha^\vee)\geq 0\).
+**Corollary.** Suppose $\operatorname{Im}\nu$ is nonnegative on a base of simple coroots. The
+coroots annihilated by $\operatorname{Im}\nu$ are exactly those in the real span of the simple
+coroots it annihilates.
 
-**Proof.** The trace of the square of \(\operatorname{ad}Y\), for
-\(Y\in\mathfrak a\), is the sum of the squares of its real root
-eigenvalues counted with multiplicity. Hence \(B(Y,Y)\geq 0\). Taking
-\(Y=\alpha^\vee\) gives
-\[
-0\leq B(\alpha^\vee,\alpha^\vee)
-=\frac{2}{\alpha(H_\alpha)}\alpha(\alpha^\vee)
-=\frac{4}{\alpha(H_\alpha)}.
-\]
-Since the denominator is nonzero, the factor
-\(2/\alpha(H_\alpha)\) is positive. The preceding formula for
-\(\operatorname{Im}\nu(\alpha^\vee)\) now gives the equivalence.
-\(\square\)
+**Proof.** Up to sign, a coroot is a nonnegative integral combination of simple coroots. Its image
+vanishes precisely when each summand with positive coefficient has vanishing image. The converse
+inclusion follows by linearity. $\square$
 
-**Proposition.** Fix a base of the root system and assume that
-\(\operatorname{Im}\nu\) is nonnegative on every simple coroot. For every
-coroot \(\beta^\vee\), the imaginary part of \(\nu(\beta^\vee)\) vanishes
-if and only if \(\beta^\vee\) belongs to the real span of the simple coroots
-on which \(\operatorname{Im}\nu\) vanishes.
+**Corollary.** An automorphism of $\mathfrak g$ preserving $\mathfrak a$ and $\operatorname{Im}\nu$
+fixes $H_\nu$. For a complex-valued real-linear functional $\lambda$ on a real central Lie algebra,
+the character $X\mapsto e^{\lambda(X)}$ has modulus one everywhere precisely when
+$\operatorname{Re}\lambda=0$.
 
-**Proof.** A coroot is either a sum of simple coroots with nonnegative
-integer coefficients or the negative of such a sum. If its image under
-\(\operatorname{Im}\nu\) vanishes, every summand with nonzero coefficient
-has zero image, since all images in the sum are nonnegative. Thus the
-coroot belongs to the asserted span. The converse follows by linearity.
-\(\square\)
-
-**Proposition.** If \(\lambda\) is a complex-valued real-linear functional
-on a real central Lie algebra, then \(|e^{\lambda(X)}|=1\) for every \(X\)
-if and only if \(\operatorname{Re}\lambda=0\).
-
-**Proof.** For each \(X\), the modulus is \(e^{\operatorname{Re}\lambda(X)}\),
-which equals one exactly when \(\operatorname{Re}\lambda(X)=0\). \(\square\)
-
-These assertions concern the Lie centralizer and the exponential of the
-central parameter. Identification of the centralizer with the Lie algebra
-of the standard Levi subgroup and the induction comparison are separate.
-
-**Proposition.** Let \(e\) be a real Lie algebra automorphism of
-\(\mathfrak g\) preserving \(\mathfrak a\). If
-\(\operatorname{Im}\nu\circ e|_{\mathfrak a}=\operatorname{Im}\nu\),
-then \(e(H_\nu)=H_\nu\).
-
-**Proof.** For every \(X\in\mathfrak a\), invariance of the Killing form
-under \(e\) gives
-\[
-B(eH_\nu,eX)=B(H_\nu,X)=\operatorname{Im}\nu(X)
-=\operatorname{Im}\nu(eX)=B(H_\nu,eX).
-\]
-The restriction of \(B\) to \(\mathfrak a\) is nondegenerate and
-\(e\mathfrak a=\mathfrak a\). Thus \(eH_\nu=H_\nu\). \(\square\)
-
-**Corollary.** For every root \(\alpha\) whose root space is outside the
-Lie centralizer of \(H_\nu\), the value \(\nu(\alpha^\vee)\) is nonreal.
-
-**Proof.** If \(\nu(\alpha^\vee)\) were real, the root-space criterion
-would place the root space in the Lie centralizer. \(\square\)
+**Proof.** Invariance of $B$ gives $B(eH_\nu,eX)=\operatorname{Im}\nu(X)=B(H_\nu,eX)$ for all
+$X\in\mathfrak a$. Nondegeneracy gives $eH_\nu=H_\nu$. The character assertion follows from
+$|e^{\lambda(X)}|=e^{\operatorname{Re}\lambda(X)}$. $\square$

@@ -52,7 +52,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GlobalCoordinateHaar
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentRealExponential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitExtensionModular
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviModular
   declarations:
     - Langlands.RealCoveringGroups.modularCharacter_eq_mul_of_split
     - Langlands.RealCoveringGroups.continuous_mulEquivHaarChar_of_family
@@ -61,10 +60,6 @@ lean:
     - Langlands.RealCoveringGroups.continuous_modularCharacter
     - Langlands.RealCoveringGroups.modularCharacter_eq_one_of_conjugate_inv
     - Langlands.RealCoveringGroups.modularCharacter_eq_one_of_commutes_near_one
-    - Langlands.RealCoveringGroups.exists_corootExp_inversion_in_imaginaryParameterLevi
-    - Langlands.RealCoveringGroups.imaginaryParameterLevi_modularCharacter_eq_one_of_mem_centerCartan
-    - Langlands.RealCoveringGroups.imaginaryParameterLevi_modularCharacter_eq_one_of_cartanExp
-    - Langlands.RealCoveringGroups.exists_imaginaryParameterLevi_modularCharacter_eq_exp
     - Langlands.RealCoveringGroups.exists_specializationKernel_realPointsHomeomorph
     - Langlands.RealCoveringGroups.exists_conjugation_restriction_of_normal
     - Langlands.RealCoveringGroups.exists_smooth_conjugation_realPoints_of_normal
@@ -202,6 +197,9 @@ source:
 
 # Cocharacter Conjugation on the Weight Filtration
 
+**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/cocharacter_conjugation.md).
+
+
 Let \(B\) be a commutative ring, let \(I\) be a finite set, and fix integers
 \(m_i\) for \(i\in I\). The weight filtration of \(B^I\) consists of the
 submodules spanned by the basis vectors of weight at least \(r\), for
@@ -209,1039 +207,247 @@ submodules spanned by the basis vectors of weight at least \(r\), for
 invertible matrices \(M\) satisfying \(M_{ij}=0\) whenever \(m_i<m_j\).
 Write \(D(u)=\operatorname{diag}(u^{m_i})\) for \(u\in B^\times\).
 
-**Proposition.** For every matrix \(M\) in the stabilizer there is a
-polynomial family \(\mathcal C_M\in\mathrm{GL}_I(B[T])\) such that
-\[
-\mathcal C_M(u)=D(u)MD(u)^{-1}\qquad (u\in B^\times).
-\]
-The assignment \(M\mapsto\mathcal C_M\) is a group homomorphism.
-The \((i,j)\)-entry of \(\mathcal C_M(0)\) is \(M_{ij}\) if \(m_i=m_j\)
-and is zero otherwise.
-
-**Proof.** Define the \((i,j)\)-entry of \(\mathcal C_M\) to be
-\(M_{ij}T^{\max(m_i-m_j,0)}\). If \(M\) and \(N\) preserve the
-filtration, a summand \(M_{ik}N_{kj}\) in their product can be nonzero
-only if \(m_i\ge m_k\ge m_j\). For such an index \(k\), the two
-exponents in the product add to \(m_i-m_j\). The polynomial assignment
-is therefore multiplicative and preserves the identity. An invertible
-block triangular matrix has block triangular inverse. Hence the family
-of the inverse matrix is an inverse over \(B[T]\). The assertions about
-specialization follow from the entry formula.
-\(\square\)
-
-**Proposition.** Let \(G\) be a real algebraic group with a closed
-immersion \(f\colon G\to\mathrm{GL}_{I,\mathbb R}\), and let
-\(c\colon\mathbb G_m\to G\) be a cocharacter for which
-\(f(c(u))=D(u)\) at every real unit. Let \(P_f\) be the subgroup of
-\(G(\mathbb R)\) whose image preserves the weight filtration. For each
-\(g\in P_f\), there is a morphism \(\gamma_g\colon\mathbb A^1_{\mathbb R}\to G\)
-whose value at every real unit \(u\) is \(c(u)gc(u)^{-1}\). Specialization
-at zero gives a group homomorphism \(P_f\to G(\mathbb R)\) whose image
-under \(f\) is obtained by retaining the equal-weight blocks. Its image
-is the subgroup of \(G(\mathbb R)\) whose matrices are block diagonal for
-the weight decomposition.
-
-**Proof.** Apply the preceding construction to \(f(g)\). The resulting
-polynomial curve in the general linear group factors through \(G\) at
-every nonzero real parameter. For any regular function in the defining
-ideal of \(G\), its pullback along the curve is a polynomial that
-vanishes at infinitely many real parameters. The pullback is therefore
-zero, so the entire curve factors through \(G\). Evaluation at zero
-is multiplicative in the faithful matrix realization and hence in
-\(G(\mathbb R)\). The resulting matrices are block diagonal, and every
-block-diagonal point belongs to \(P_f\) and is fixed by specialization.
-\(\square\)
-
-**Proposition.** Retain the hypotheses on \(G\), \(f\), and \(c\), and let
-\(B\) be any commutative real algebra. Denote by \(P_f(B)\) the subgroup
-of \(G(B)\) whose matrices preserve the weight filtration. For each
-\(g\in P_f(B)\), the polynomial conjugation family factors through
-\(G\). At a nonzero real scalar in \(B\) it equals conjugation by the
-corresponding real cocharacter value after base change. Evaluation at
-zero maps \(P_f(B)\) onto the block-diagonal subgroup of \(G(B)\) and
-fixes that subgroup. This specialization commutes with every
-homomorphism of commutative real algebras.
-
-**Proof.** Apply the first proposition over \(B\). At each positive
-real scalar, the resulting point belongs to \(G(B)\) by base change of
-the prescribed real cocharacter. The pullback of a function in the
-defining ideal of \(G\) is consequently a polynomial in \(B[T]\) which
-vanishes at all positive real scalars. For each real-linear functional
-\(\ell\colon B\to\mathbb R\), applying \(\ell\) to its coefficients gives
-a real polynomial with the same vanishing property. This scalar
-polynomial is zero. Real-linear functionals separate points of the
-real vector space \(B\), so each original coefficient is zero. Thus
-the polynomial curve factors through \(G\).
-
-The matrix of the specialization is the equal-weight block
-projection by the first proposition. This gives multiplicativity,
-identifies the image, and shows that block-diagonal points are fixed.
-Applying a homomorphism of real algebras entrywise commutes with
-retaining the equal-weight blocks. Injectivity of the faithful
-representation on points over the target algebra then gives the
-asserted compatibility in the original group.
-\(\square\)
-
-**Proposition.** Let \(G\) be an affine real algebraic group and let
-\(c\colon\mathbb G_{m,\mathbb R}\to G\) be a cocharacter. Suppose that
-the closed immersion \(f\colon G\hookrightarrow\mathrm{GL}_{I,\mathbb R}\)
-sends \(c(u)\) to \(\operatorname{diag}(u^{m_i})\) for every real unit
-\(u\), where the \(m_i\) are integers. Let \(B\) be a commutative real
-algebra. For \(g\in G(B)\), the conjugation morphism
-\[
-\mathbb G_{m,B}\longrightarrow G_B,\qquad
-t\longmapsto c_B(t)\,g\,c_B(t)^{-1}
-\]
-extends to \(\mathbb A^1_B\) if and only if \(g\) preserves the weight
-filtration in \(f\).
-
-**Proof.** The \((i,j)\)-entry of the matrix of the conjugation
-morphism is \(f(g)_{ij}T^{m_i-m_j}\) in \(B[T,T^{-1}]\).
-Indeed, the formula holds after evaluation at every positive real
-scalar. Such evaluations distinguish Laurent polynomials over \(B\).
-To see this, multiply a Laurent polynomial vanishing at all those
-scalars by a sufficiently large power of \(T\). The resulting
-polynomial also vanishes at all positive real scalars and is zero by
-the real-linear-functional argument above. Since \(T\) is a unit in
-\(B[T,T^{-1}]\), the original Laurent polynomial is zero.
-
-If a morphism extending conjugation exists, its matrix entries belong
-to \(B[T]\). For \(m_i<m_j\), comparison of the coefficient of
-\(T^{m_i-m_j}\) shows \(f(g)_{ij}=0\). This is precisely the condition
-that \(g\) preserve the filtration. Conversely, if \(g\) preserves the
-filtration, the polynomial family in the preceding proposition is a
-morphism \(\mathbb A^1_B\to G_B\). Its restriction and the conjugation
-morphism have the same matrices at every positive real scalar, hence
-the same Laurent matrix entries by the argument just given. The
-closed immersion \(f_B\) implies equality of the two restrictions
-as morphisms into \(G_B\).
-\(\square\)
-
-**Proposition.** Let \(G\) be an affine real algebraic group, let
-\(f\colon G\to\mathrm{GL}_{I,\mathbb R}\) be a homomorphism, and fix the
-integer weights \(m_i\). The assignment sending a commutative real
-algebra \(B\) to the subgroup of \(G(B)\) preserving the weight filtration
-in the representation \(f\) is represented by a closed subgroup scheme
-of \(G\).
-
-**Proof.** In the coordinate ring of \(G\), take the ideal generated by
-the entries of the universal matrix with row weight strictly smaller
-than column weight. A morphism from a test scheme factors through the
-corresponding closed subscheme if and only if its pullback kills that
-ideal. In the general linear group on the test scheme, these equations
-are exactly the block triangular conditions on the matrix over its
-global sections. The points satisfying them are a subgroup, and
-pullback preserves that subgroup. The closed subscheme thus represents
-a presheaf of groups and inherits the corresponding group structure.
-The inclusion is a group homomorphism, and on an affine test scheme
-the global-sections description gives exactly the original
-algebra-valued point subgroup.
-\(\square\)
-
-**Corollary.** For a fixed cocharacter \(c\colon\mathbb G_{m,\mathbb R}\to G\),
-the closed weight-filtration subgroup scheme of \(G\) is independent of the
-choice of closed linear realization in which \(c\) acts diagonally.
-
-**Proof.** For every commutative real algebra \(B\), the two closed
-subgroup schemes have the same \(B\)-points by the extension criterion,
-which depends only on \(c\). Both subgroup schemes are affine. Applying
-the criterion to the universal point over the coordinate ring of each
-subgroup gives the two inclusions over \(G\).
-\(\square\)
-
-**Proposition.** Suppose that \(f\) is a closed immersion and that a
-cocharacter \(c\) has the diagonal real-point formula above. Let \(P\)
-be the closed subgroup scheme representing the weight-filtration
-stabilizer. Specialization at zero is induced by an idempotent
-endomorphism of group schemes \(r\colon P\to P\). For every commutative
-real algebra \(B\) its effect on the matrix of a \(B\)-point of \(P\)
-is to retain the equal-weight blocks.
-
-**Proof.** The subgroup \(P\) is affine because it is closed in \(G\).
-Apply the algebra-valued specialization to the universal point over
-the coordinate ring of \(P\). Its block-diagonal matrix satisfies
-the filtration equations, so this point defines a morphism of schemes
-\(r\colon P\to P\). Pulling back the entries of the universal matrix
-shows that, on every test scheme, the effect of \(r\) is the equal-weight
-block projection over its ring of global sections. This projection
-preserves multiplication and the identity. Since the closed immersion
-\(f\) is injective on test-scheme points, the morphism \(r\) is a group
-homomorphism. The projection leaves every equal-weight block unchanged
-and kills the other entries, so applying it twice gives the same
-morphism.
-\(\square\)
-
-**Proposition.** Let \(U=\ker(r)\) be the equalizer of \(r\) and the
-trivial homomorphism of \(P\). Then \(U\) is a closed subgroup scheme
-of \(P\), and its points form a normal subgroup on every real test
-scheme. For every commutative real algebra \(B\), a point \(g\in P(B)\)
-belongs to \(U(B)\) if and only if \(f(g)_{ij}=\delta_{ij}\) whenever
-\(m_i\leq m_j\), where \(\delta_{ij}\) is the corresponding entry of
-the identity matrix.
-
-**Proof.** Since \(P\) is affine, it is separated, so the equalizer
-is closed. On any test scheme the equalizer is the kernel of the
-induced group homomorphism, hence normal. When \(m_i<m_j\), the
-required equality follows from the filtration equations. For
-\(m_i=m_j\), it is exactly the condition that the corresponding entry
-of the specialization be an entry of the identity matrix. The other
-entries of the specialization vanish by its matrix formula. The
-closed immersion \(f\) is injective on \(B\)-points, so these matrix
-equalities are equivalent to \(r(g)=1\).
-\(\square\)
-
-**Corollary.** For every commutative real algebra \(B\) and every
-\(g\in U(B)\), the matrix \(f(g)-1\) is nilpotent.
-
-**Proof.** Order the blocks by the integral weights. By the preceding
-proposition, \(f(g)-1\) is block triangular with zero diagonal blocks.
-Its characteristic polynomial is the product of the characteristic
-polynomials of the diagonal blocks, so it is a power of the
-indeterminate. The Cayley–Hamilton theorem over \(B\) now gives the
-assertion.
-\(\square\)
-
-**Proposition.** For every commutative real algebra \(B\) and every
-\(g\in U(B)\), there exists a unique morphism
-\(p_g\colon\mathbb A^1_B\to U_B\) such that \(p_g(q)=g^q\) for every
-nonnegative integer \(q\). For every commutative \(B\)-algebra \(D\),
-the induced map \(D\to U(D)\) is a homomorphism from the additive group.
-
-**Proof.** Put \(N=f(g)-1\) and choose \(d\geq1\) with \(N^d=0\). For
-\(j\geq1\), define
-\[
-\binom{T}{j}=\frac{T(T-1)\cdots(T-j+1)}{j!},\qquad
-\binom{T}{0}=1.
-\]
-The matrix \(M(T)=\sum_{j=0}^{d-1}\binom{T}{j}N^j\) is invertible over
-\(B[T]\). In fact, \(M(T)-1\) is a sum of commuting nilpotent matrices
-and is therefore nilpotent. For each nonnegative integer \(q\), the
-binomial theorem gives \(M(q)=f(g)^q\), since all powers of \(N\) of degree
-at least \(d\) vanish. In particular, each of these evaluations lies in
-the closed subgroup \(f(U)\).
-
-The pullback of each equation defining \(f(U)\) is a polynomial in
-\(B[T]\) vanishing at all nonnegative integers. Such a polynomial is
-zero. Indeed, any nonzero coefficient is detected by some real linear
-functional on \(B\). Applying this functional coefficientwise would
-give a nonzero real polynomial vanishing at infinitely many points.
-Thus the morphism with matrix \(M(T)\) factors through \(U_B\), and the
-closed immersion into the general linear group identifies each value
-at \(q\) with \(g^q\).
-
-Since \(U\) is affine, two curves into \(U_B\) that agree at every
-nonnegative integer are equal. Indeed, the difference of their pullbacks
-of any regular function is zero by the same polynomial separation argument.
-For a nonnegative integer \(q\), the curves \(T\mapsto p_g(T+q)\) and
-\(T\mapsto p_g(T)g^q\) agree at every nonnegative integer, by the power
-law, and are therefore equal. Fix \(s\in B\). By this identity, the curves
-\(T\mapsto p_g(s+T)\) and \(T\mapsto p_g(s)p_g(T)\) also agree at every
-nonnegative integer. They are equal, so \(p_g(s+t)=p_g(s)p_g(t)\) for every
-\(t\in B\). Evaluation at zero gives the identity. After extension of
-scalars to \(D\), the curve still interpolates all nonnegative integral
-powers of the image of \(g\). Applying the same argument over \(D\) gives
-the stated homomorphism. \(\square\)
-
-**Corollary.** Let \(B\) be a commutative real algebra, let \(g\in U(B)\),
-and put \(N=f(g)-1\). For every integer \(d\geq0\) satisfying \(N^d=0\),
-define the truncated logarithm by
-\[
-\log(1+N)=\sum_{j=0}^{d-1}\frac{(-1)^j}{j+1}N^{j+1}.
-\]
-Write \(B[\epsilon]=B[T]/(T^2)\), where \(\epsilon\) is the class of
-\(T\). The point \(p_g(\epsilon)\in U(B[\epsilon])\) reduces to the
-identity under \(\epsilon\mapsto0\), and its matrix is
-\(1+\epsilon\log(1+N)\). Thus \(\log(1+N)\) represents a tangent vector
-of \(U_B\) at the identity in the faithful matrix representation.
-
-**Proof.** The reduction is \(p_g(0)=1\). For each \(j\geq0\), in
-\(B[\epsilon]\) one has
-\[
-\binom{\epsilon}{j+1}
-=\frac{\epsilon(\epsilon-1)\cdots(\epsilon-j)}{(j+1)!}
-=\epsilon\frac{(-1)^j}{j+1}.
-\]
-Substitution in the polynomial matrix of \(p_g\) gives the stated formula.
-The terms omitted from the sum vanish by \(N^d=0\). \(\square\)
-
-**Proposition.** Let \(L=\log(f(g))\) be the matrix in the preceding
-corollary. Then \(L\) is nilpotent, and the matrix \(M(T)\) of the unique
-power curve is the finite exponential
-\[
-M(T)=\exp(TL)=\sum_{j\geq0}\frac{T^jL^j}{j!}.
-\]
-
-**Proof.** Extend the coefficient algebra to \(B[T,\epsilon]/(\epsilon^2)\)
-and apply the addition law at \(T\) and \(\epsilon\). The logarithm
-formula gives
-\[
-M(T+\epsilon)=M(T)(1+\epsilon L).
-\]
-The coefficient of \(\epsilon\) on the left is \(M'(T)\), with the
-derivative taken entrywise. Thus \(M'(T)=M(T)L\). Write
-\(M(T)=\sum_{j\geq0}M_jT^j\), with coefficients zero beyond its degree.
-Evaluation at zero gives \(M_0=1\), and comparison of coefficients gives
-\((j+1)M_{j+1}=M_jL\). Induction yields \(j!M_j=L^j\). Since \(M(T)\) is
-polynomial, a sufficiently large \(j\) has \(M_j=0\), which gives
-\(L^j=0\) and the asserted finite formula. \(\square\)
-
-**Lemma.** Let \(B\) be a commutative real algebra and \(p\in B[T]\).
-Suppose that for every commutative \(B\)-algebra \(D\) and every finite
-sum \(s\) of elements of \(D\) whose squares are zero, one has
-\(p(s)=0\). Then \(p=0\).
-
-**Proof.** In \(D[\varepsilon]/(\varepsilon^2)\), the parameter
-\(s+\varepsilon\) is again such a sum. The identity
-\(p(s+\varepsilon)=p(s)+\varepsilon p'(s)\) shows that \(p'\) satisfies
-the same vanishing condition. If \(p\) has positive degree, induction on
-degree gives \(p'=0\). Every positive integer is invertible in \(B\), so
-\(p'=0\) implies that \(p\) is constant. Evaluation at the empty sum
-gives \(p(0)=0\). \(\square\)
-
-**Corollary.** Let \(B\) be a commutative real algebra, let \(Y\) be a
-closed subscheme of an affine real scheme \(Z\), and let
-\(v:\operatorname{Spec}B[T]\to Z\) be a morphism over \(\mathbb R\).
-Suppose that for every commutative \(B\)-algebra \(D\) and every finite
-sum \(s\) of elements of \(D\) whose squares are zero, the specialization
-of \(v\) at \(T=s\) factors through \(Y\). Then \(v\) factors through \(Y\).
-
-**Proof.** The pullback of each element of the defining ideal of \(Y\)
-vanishes at every indicated specialization. By the lemma, its pullback
-in \(B[T]\) is zero. Thus the homomorphism on coordinate algebras factors
-through the quotient defining \(Y\). \(\square\)
-
-**Proposition.** Let \(H\subseteq\operatorname{GL}_n\) be a closed real
-subgroup scheme, let \(B\) be a commutative real algebra, and suppose
-\(1+\varepsilon L\in H(B[\varepsilon]/(\varepsilon^2))\) for a nilpotent
-matrix \(L\in\operatorname{Mat}_n(B)\). Then the finite exponential
-\(M(T)=\sum_{j\geq0}T^jL^j/j!\) belongs to \(H(B[T])\).
-
-**Proof.** The difference \(M(T)-1\) is nilpotent, since it is a polynomial
-in \(L\) with zero constant term. Thus \(M(T)\) is invertible. Its
-coefficients give \(M'=ML\) and \(M(0)=1\). Let \(D\) be a commutative
-\(B\)-algebra, and extend the entries of \(L\) to \(D\). For any
-\(t\in D\) with \(t^2=0\), the homomorphism sending \(\varepsilon\) to \(t\)
-gives \(1+tL\in H(D)\). The polynomial Taylor identity gives
-\(M(s+t)=M(s)+tM'(s)=M(s)(1+tL)\) for every \(s\in D\). Induction on the
-number of summands therefore gives \(M(s)\in H(D)\) for every finite sum
-\(s\) of square-zero elements. Apply the preceding corollary to the closed
-immersion \(H\subseteq\operatorname{GL}_n\). \(\square\)
-
-**Corollary.** Let \(U\) be the specialization kernel and let \(B\) be a
-commutative real algebra. For every tangent point of \(U\) at the identity
-over \(B\), write \(1+\varepsilon L\) for its matrix in the chosen faithful
-representation. Then the finite exponential of \(TL\) belongs to \(U(B[T])\).
-
-**Proof.** The kernel equations over the dual numbers force \(L_{ik}=0\)
-whenever the row weight is at most the column weight. The matrix \(L\) is
-therefore nilpotent. The preceding proposition applies to the closed
-immersion of \(U\) into the general linear group. \(\square\)
-
-**Proposition.** Let \(B\) be a commutative real algebra, and let \(U\) be
-the specialization kernel. Evaluation of polynomial power curves at the
-dual-number parameter gives a bijection from \(U(B)\) to
-\[
-\ker\bigl(U(B[\varepsilon]/(\varepsilon^2))\longrightarrow U(B)\bigr).
-\]
-For a tangent point whose matrix is \(1+\varepsilon L\), the inverse
-sends that point to the value at \(T=1\) of the finite exponential curve
-\(\exp(TL)\) in \(U\).
-
-**Proof.** For each point of \(U(B)\), the polynomial power curve exists,
-is unique, and takes the value \(1\) at zero. Its value at the dual-number
-parameter therefore reduces to \(1\).
-
-For a tangent point with matrix \(1+\varepsilon L\), let \(u\) be its finite
-exponential curve in \(U\), with matrix \(M(T)\). For a polynomial matrix
-satisfying \(M'=ML\), comparison of coefficients gives
-\(j!M_j=M(0)L^j\) for every \(j\geq0\). Hence the initial value determines
-the solution. For any \(s\in B\), the matrices \(M(T+s)\) and \(M(s)M(T)\)
-satisfy the same equation with the same value \(M(s)\) at \(T=0\).
-Thus \(M(s+t)=M(s)M(t)\) for every \(s,t\in B\). The faithful
-representation gives \(u(q)=u(1)^q\) for every integer \(q\geq0\).
-The constant and linear coefficients of \(M\) are \(1\) and \(L\), so
-\(u(\varepsilon)\) is the original tangent point.
-
-If a polynomial power curve has that tangent point as its value at
-\(\varepsilon\), its matrix satisfies the same equation \(M'=ML\) and the
-same initial condition. The matrices coincide, and faithfulness implies
-that the curves coincide. Evaluation at one gives uniqueness of the
-corresponding point of \(U(B)\). \(\square\)
-
-**Proposition.** Suppose that the ambient affine real algebraic group is of
-finite type. Then the specialization kernel \(U\) is smooth over
-\(\mathbb R\). It is a smooth geometrically connected closed normal
-unipotent subgroup of the cocharacter filtration group.
-
-**Proof.** Write \(A=\mathcal O(U)\), and let \(e:A\to\mathbb R\) be
-evaluation at the identity. Let \(a:D\to B\) be a surjection of
-commutative real algebras, and choose an \(\mathbb R\)-linear section
-\(s:B\to D\) of \(a\). A tangent point at the identity over \(B\) has
-coordinate evaluation \(b\mapsto e(b)+\varepsilon\delta(b)\), where
-\(\delta:A\to B\) is \(\mathbb R\)-linear and satisfies
-\[\delta(bb')=e(b)\delta(b')+e(b')\delta(b)\qquad(b,b'\in A).\]
-Since \(e(b)\) and \(e(b')\) are real scalars, the same rule holds for
-\(s\circ\delta\). The evaluation \(b\mapsto e(b)+\varepsilon s(\delta(b))\)
-is a tangent point over \(D\) lifting the original one.
-
-Given \(x\in U(B)\), lift its tangent point obtained by evaluating its
-power curve at \(\varepsilon\). The preceding bijection gives a point
-\(w\in U(D)\) with the lifted tangent point. Applying \(a\) to the
-coefficients of the power curve of \(w\) gives a power curve for its image
-in \(U(B)\). Its value at \(\varepsilon\) is the original tangent point.
-The uniqueness in the preceding proposition gives \(a(w)=x\).
-
-This lifting property implies that \(A\) is formally smooth over
-\(\mathbb R\). The closed immersion into the ambient finite-type group
-implies that \(A\) is of finite type, hence of finite presentation over
-\(\mathbb R\). Thus \(U\) is smooth. Closedness, geometric connectedness,
-normality, and unipotence are the properties proved above for the same
-subgroup. \(\square\)
-
-**Proposition.** For every commutative real algebra \(B\) and every
-\(g\in U(B)\), conjugation of \(g\) by the cocharacter extends to an
-algebraic morphism \(\mathbb A^1_B\to U_B\). Its values at \(0\) and
-\(1\) are \(1\) and \(g\), respectively.
-
-**Proof.** The polynomial extension in \(G_B\) has \((i,j)\)-entry
-\(f(g)_{ij}T^{\max(m_i-m_j,0)}\). When \(m_i\leq m_j\), the exponent
-is zero and the entry is \(\delta_{ij}\). The extension therefore
-satisfies the equations of \(U\) over \(B[T]\). At \(0\) its matrix
-is the identity by the formula for specialization, and at \(1\)
-conjugation is by the identity. Injectivity of the faithful
-representation gives the asserted endpoints.
-\(\square\)
-
-**Proposition.** For each commutative real algebra \(B\), write
-\(d_t\colon P(B)\to P(B)\) for evaluation at \(t\in B\) of polynomial
-cocharacter conjugation. Each \(d_t\) is a group endomorphism, and
-\(d_1=1_{P(B)}\) and \(d_t\circ d_s=d_{ts}\) for all \(s,t\in B\).
-Each \(d_t\) restricts to a group endomorphism of \(U(B)\), and
-\(d_0\) sends every point of \(U(B)\) to the identity. For every
-homomorphism \(a\colon B\to D\) of real algebras, base change sends
-\(d_t(g)\) to \(d_{a(t)}(g_D)\), where \(g_D\) denotes the base change
-of \(g\). These identities give an action of the multiplicative
-monoid of \(B\) on \(U(B)\) by group endomorphisms.
-
-**Proof.** The polynomial matrix family is multiplicative, so its
-evaluation at \(t\) preserves products and the identity. Every
-forbidden entry of \(f(g)\) remains zero after multiplication by
-\(t^{\max(m_i-m_j,0)}\). Thus the evaluation preserves \(P(B)\).
-For each pair of indices, successive evaluations at \(s\) and \(t\)
-multiply the entry by \(s^{\max(m_i-m_j,0)}t^{\max(m_i-m_j,0)}\).
-This factor equals \((ts)^{\max(m_i-m_j,0)}\). Evaluation at \(1\)
-fixes every entry, so faithfulness gives the action identities.
-
-For a point of \(U(B)\), the entries at \(m_i\leq m_j\) are fixed by
-every \(d_t\), since the exponent is zero. Thus \(d_t\) preserves
-\(U(B)\). At \(t=0\) the entries at strictly greater row weights
-vanish, so the entire matrix is the identity. Finally a homomorphism
-of coefficient algebras preserves multiplication and powers, giving
-the base-change identity entry by entry. Faithfulness gives the
-equality in the original group.
-\(\square\)
-
-**Proposition.** Let \(A=\mathcal O(U)\) be the coordinate algebra of
-the specialization kernel. There exists an \(\mathbb R\)-algebra
-homomorphism \(\delta\colon A\to A[T]\) with the following property.
-For every commutative real algebra \(B\), let \(a\colon A\to B\)
-correspond to \(g\in U(B)\). For every \(t\in B\), the point
-\(d_t(g)\) corresponds to \(\operatorname{ev}_{a,t}\circ\delta\),
-where \(\operatorname{ev}_{a,t}\colon A[T]\to B\) extends \(a\)
-and sends \(T\) to \(t\).
-For \(j\geq 0\), define \(A_j=\{b\in A:\delta(b)=bT^j\}\).
-Then \(A=\bigoplus_{j\geq 0}A_j\) is a graded real algebra, and
-\(A_0\) is the image of \(\mathbb R\) in \(A\).
-
-**Proof.** Let \(u\in U(A)\) correspond to the identity of \(A\), and
-write \(u_{A[T]}\) for its image under extension of scalars along
-\(A\to A[T]\). Define \(\delta\) to be the homomorphism corresponding
-to \(d_T(u_{A[T]})\in U(A[T])\). By the base-change identity, the image
-of this point under \(\operatorname{ev}_{a,t}\) is \(d_t(g)\), because
-\(\operatorname{ev}_{a,t}\) restricts to \(a\) on \(A\).
-
-For \(b\in A\), write \(\delta(b)=\sum_j b_jT^j\). Over \(A[S,T]\),
-evaluate the action first at \(S\) and then at \(T\) on the universal
-point extended from \(A\). The first evaluation replaces the coefficient
-map by \(\delta\) with variable \(S\). Since the successive evaluations
-equal evaluation at \(ST\), one has
-\[
-\sum_j \delta(b_j)(S)T^j=\sum_j b_j S^jT^j.
-\]
-Comparing coefficients of \(T^j\) gives \(b_j\in A_j\). Evaluation at
-\(T=1\) gives \(b=\sum_j b_j\). If a finite sum of elements of distinct
-degrees is zero, applying \(\delta\) and comparing coefficients shows
-that each summand is zero. Multiplicativity of \(\delta\) gives
-\(A_iA_j\subseteq A_{i+j}\). Finally, evaluation at \(T=0\) gives
-\(b_0=b(1_U)\) as a constant function. Every real constant lies in
-\(A_0\) because \(\delta\) is a real algebra homomorphism. \(\square\)
-
-**Proposition.** For every \(s\in\mathbb R\), evaluation of \(\delta\)
-at \(T=s\) is the pullback of a real group scheme endomorphism of
-\(U\). In every realization of \(U\) as the spectrum of a commutative
-real Hopf algebra, the corresponding pullback preserves the coproduct
-and the counit.
-
-**Proof.** Let \(v_s\colon U\to U\) be the morphism associated with
-evaluation of \(\delta\) at \(s\). By the formula for evaluation after
-change of coefficients, postcomposition with \(v_s\) on \(U(B)\) is
-\(d_{s\cdot 1_B}\) for every commutative real algebra \(B\). Taking
-\(B=\mathbb R\) and the identity point shows that \(v_s\) preserves the
-identity. The product \(U\times_{\mathbb R}U\) is affine. Take \(B\)
-to be its coordinate algebra and take the two projections as points of
-\(U(B)\). Preservation of their product gives the equality
-\(v_s\circ\mu=\mu\circ(v_s\times v_s)\), where \(\mu\) is the group
-multiplication. Thus \(v_s\) is a group scheme endomorphism. Under the
-contravariant correspondence between affine group schemes and
-commutative Hopf algebras, its pullback is a Hopf algebra
-endomorphism. \(\square\)
-
-**Proposition.** In every coordinate Hopf algebra realization \(D\) of
-\(U\), each nonzero finite-dimensional right \(D\)-comodule contains a
-nonzero fixed vector. For a coaction \(\rho\colon V\to V\otimes D\), a
-fixed vector is a vector \(v\) satisfying \(\rho(v)=v\otimes1\).
-
-**Proof.** Transport the grading of \(\mathcal O(U)\) to \(D\) by the
-coordinate algebra isomorphism. Choose a basis \((a_i)_i\) of homogeneous
-elements, write \(w_i\) for the degree of \(a_i\), and let \(\ell_i\) be
-the corresponding coordinate functionals. The scalar endomorphism
-\(\phi\) at \(2\) satisfies \(\phi(a_i)=2^{w_i}a_i\), and hence
-\(\ell_j\circ\phi=2^{w_j}\ell_j\) for every \(j\).
-
-Let \(\Delta\) and \(\epsilon\) denote the coproduct and counit of \(D\).
-If \(w_i\leq w_j\), set
-\(y=(\operatorname{id}_D\otimes\ell_j)\Delta(a_i)\), with
-\(D\otimes_{\mathbb R}\mathbb R\) identified with \(D\). Coproduct compatibility
-gives \(2^{w_j}\phi(y)=2^{w_i}y\). Each nonzero homogeneous component
-of \(y\) therefore has degree \(k\) with \(w_j+k=w_i\), so \(y\) is
-constant. The counit identity gives \(\epsilon(y)=\ell_j(a_i)\), whence
-\(y=\ell_j(a_i)1\).
-
-Choose a basis \((v_b)_b\) of \(V\), and write
-\(\rho(v_b)=\sum_i v_{b,i}\otimes a_i\) with finitely many nonzero terms.
-By the counit identity of the comodule, at least one coefficient is
-nonzero. Choose \(b,j\) with \(v_{b,j}\ne0\) and \(w_j\) maximal among
-all such coefficients. Contract the last factor of the coassociativity
-identity for \(\rho(v_b)\) by \(\ell_j\). The preceding formula gives
-\[
-\rho(v_{b,j})=\sum_i v_{b,i}\otimes \ell_j(a_i)1
-=v_{b,j}\otimes1.
-\]
-Thus \(v_{b,j}\) is a nonzero fixed vector. \(\square\)
-
-**Corollary.** If \(G\) is locally of finite type over \(\mathbb R\), the
-specialization kernel \(U\) is a unipotent algebraic group.
-
-**Proof.** The inclusions \(U\subseteq P\subseteq G\) are closed
-immersions. Their composite makes \(U\) an affine group scheme locally
-of finite type over \(\mathbb R\). By the
-[[node:reductive_groups.unipotent_radical_definition|coordinate Hopf criterion]],
-the preceding proposition applied to the canonical coordinate Hopf
-algebra of \(U\) gives unipotence. \(\square\)
-
-**Corollary.** The real group scheme \(U\) is geometrically connected.
-
-**Proof.** Let \(F/\mathbb R\) be a field extension and let \(x\) be a
-point of the underlying space of \(U_F\). Its residue-field morphism
-\(\operatorname{Spec}\kappa(x)\to U_F\) gives a point over the
-commutative real algebra \(\kappa(x)\). Applying the proposition
-and using the induced \(F\)-algebra structure on \(\kappa(x)\)
-gives a morphism
-\(\mathbb A^1_{\kappa(x)}\to U_F\). The images of its points at
-\(0\) and \(1\) are the identity point of \(U_F\) and \(x\).
-The source is irreducible, so its image is preconnected. It follows
-that every \(x\) belongs to the connected component of the identity,
-and hence \(U_F\) is connected.
-\(\square\)
-
-**Proposition.** Retain the hypotheses of the preceding proposition. For
-each \(u\in\mathbb R^\times\) with \(u>1\), set \(L=Z_G(c(u))\), the
-algebraic centralizer of the real point \(c(u)\). The inclusion of \(L\)
-in \(G\) factors through \(s\colon L\to P\), and specialization factors as
-\(r=s\circ p\) for a homomorphism \(p\colon P\to L\). These morphisms
-satisfy \(p\circ s=1_L\). For every real group scheme \(K\) and every
-homomorphism \(x\colon K\to P\), one has \(r\circ x=x\) if and only if
-there exists a unique homomorphism \(y\colon K\to L\) with \(s\circ y=x\).
-
-**Proof.** Since \(u>1\), the equality \(u^{m_i}=u^{m_j}\) holds if and
-only if \(m_i=m_j\). By the diagonal centralizer criterion in
-[[node:unitary_shimura.algebraic_imaginary_centralizer]], the matrices of
-the \(B\)-points of \(L\), for every commutative real algebra \(B\), vanish
-at every pair of indices of unequal weight. They therefore satisfy the
-equations of \(P\). Conversely the specialization of a \(B\)-point of
-\(P\) satisfies the equations of \(L\), and specialization fixes all
-\(B\)-points of \(L\).
-
-Apply these assertions to the universal points over the coordinate
-rings of the affine schemes \(L\) and \(P\). The first two assertions
-give the morphisms \(s\) and \(p\), which are group homomorphisms by
-cancellation of their respective subgroup inclusions into \(G\).
-The third assertion gives \(p\circ s=1_L\). If \(r\circ x=x\), the required
-factorization is \(y=p\circ x\), and any factorization must have this
-form since \(p\circ s=1_L\). Conversely \(r\circ s=s\), so every such
-factorization gives \(r\circ x=x\).
-\(\square\)
-
-**Proposition.** In the preceding setting, let \(U=\ker(r)\).
-Multiplication by the centralizer section defines an isomorphism of real
-schemes
-\[
-U\times_{\mathbb R} L\xrightarrow{\ \sim\ }P,\qquad
-(u,\ell)\longmapsto u\,s(\ell).
-\]
-Its inverse has second projection \(p\colon P\to L\).
-
-**Proof.** Since \(p\circ s=1_L\) and \(r=s\circ p\), the kernels of
-\(r\) and \(p\) agree. For any real test scheme \(T\) and \(g\in P(T)\),
-the element \(g\,s(p(g))^{-1}\) belongs to \(U(T)\). Multiplication and
-inversion define this expression as a morphism from \(P\) to \(P\).
-Its composite with \(p\) is the trivial morphism, so the equalizer
-property gives a morphism from \(P\) to \(U\). Together with \(p\) it
-defines
-\[
-P\longrightarrow U\times_{\mathbb R} L,\qquad
-g\longmapsto \bigl(g\,s(p(g))^{-1},p(g)\bigr).
-\]
-Multiplying the two coordinates recovers \(g\). Conversely,
-\(p(u\,s(\ell))=\ell\), and \(u\,s(\ell)s(\ell)^{-1}=u\). These
-identities hold on every test scheme, so the two morphisms are
-inverse.
-\(\square\)
-
-**Proposition.** Let \(G\) be a smooth affine real algebraic group
-whose Lie algebra \(\mathfrak g\) is semisimple, and let
-\(\mathfrak a\subseteq\mathfrak g\) be a split Cartan subalgebra.
-Let \(\nu\colon\mathfrak a\to\mathbb C\) be real linear, and write
-\(H_\nu\in\mathfrak a\) for the Killing-form dual of
-\(\operatorname{Im}\nu\). Let \(L\subseteq G\) be a closed subgroup
-whose real points centralize the exponential line of \(H_\nu\), with
-\[
-L(\mathbb R)=Z_{G(\mathbb R)}\bigl(\{\exp(tH_\nu):t\in\mathbb R\}\bigr).
-\]
-Suppose that \(p\colon P\to L\) and \(s\colon L\to P\) are algebraic
-group homomorphisms with \(p\circ s=1_L\). If \(N\) is a smooth affine
-normal unipotent subgroup of \(P\), then the differential of
-\(N\hookrightarrow P\xrightarrow{p}L\hookrightarrow G\) on real
-points is zero.
-
-**Proof.** Denote the composite on real points by \(q\), and let
-\(V=\operatorname{im}(dq_1)\subseteq\mathfrak g\). By the tangent
-description of the exponential-line centralizer, \(V\) is contained
-in \(\mathfrak l=Z_{\mathfrak g}(H_\nu)\).
-
-For \(X\in\mathfrak l\) and \(t\in\mathbb R\), the element
-\(g_t=\exp(tX)\) belongs to \(L(\mathbb R)\) because \([X,H_\nu]=0\).
-Normality of \(N\) implies that conjugation by \(s(g_t)\) restricts
-to an algebraic group homomorphism \(c_t\colon N\to N\). Indeed,
-normality applied to the universal point of \(N\) gives the
-factorization of conjugation through the inclusion of \(N\), and
-cancellation of that inclusion shows that the factorization preserves
-multiplication and identity. On real points,
-\(q\circ c_t=\operatorname{Int}(g_t)\circ q\), where
-\(\operatorname{Int}(g_t)\) is conjugation by \(g_t\). Differentiation
-at the identity gives \(\operatorname{Ad}(g_t)V\subseteq V\).
-For every \(Y\in V\), the curve \(t\mapsto\operatorname{Ad}(g_t)Y\)
-lies in the closed subspace \(V\), so its derivative at zero,
-\([X,Y]\), lies in \(V\). Hence \(V\) is an ideal of \(\mathfrak l\).
-
-Every element of \(V\) has nilpotent adjoint action on \(\mathfrak g\)
-by the differential criterion for a smooth unipotent source in
-[[node:reductive_groups.unipotent_radical_definition]]. The vanishing
-criterion for ideals of the imaginary-parameter Lie centralizer in
-[[node:unitary_shimura.imaginary_levi_cartan]] gives \(V=0\).
-\(\square\)
-
-**Proposition.** Let \(H\) and \(G\) be smooth affine real algebraic
-groups, and suppose that \(H\) is unipotent. If the differential at the
-identity of a homomorphism \(f\colon H\to G\) on real points is zero,
-then \(f\) is trivial.
-
-**Proof.** Let \(B\) be a commutative real algebra. A point of \(H\)
-over \(B[\varepsilon]/(\varepsilon^2)\) whose reduction modulo
-\(\varepsilon\) is the identity is given by a coordinate homomorphism of
-the form \(a\mapsto e(a)+\varepsilon d(a)\), where \(e\) is evaluation
-at the real identity followed by \(\mathbb R\to B\). Thus
-\[
-d(ab)=e(a)d(b)+e(b)d(a).
-\]
-For any real linear functional \(\ell\colon B\to\mathbb R\), the map
-\(a\mapsto e_{\mathbb R}(a)+\varepsilon\ell(d(a))\) defines a real
-tangent point at the identity, since the identity evaluation
-\(e_{\mathbb R}\) takes values in \(\mathbb R\). The differential
-hypothesis implies that \(\ell(d(f^*c))=0\) for every regular
-function \(c\) on \(G\). Linear functionals separate the elements
-of \(B\), so the image under \(f\) of every such tangent point over
-\(B\) is the identity.
-
-Fix \(x\in H(B)\) and choose a closed matrix realization of \(H\).
-By the [[node:reductive_groups.unipotent_radical_definition|nilpotence
-of its matrix deviation from the identity]], the powers
-of \(x\) are interpolated by a polynomial curve \(u\) in \(H\).
-The composite \(f\circ u\) interpolates the powers of \(f(x)\) and
-takes the identity value at the dual-number parameter
-\(\varepsilon\), by the preceding argument. The constant identity
-curve has the same infinitesimal matrix in a closed matrix realization
-of \(G\). By uniqueness for polynomial power curves with a prescribed
-infinitesimal matrix, \(f(x)=1\). This holds for all \(B\). In particular,
-taking the universal point over \(\mathcal O(H)\) gives the triviality
-of \(f\) as an algebraic group homomorphism.
-\(\square\)
-
-**Corollary.** In the setting of the cocharacter filtration attached
-to an imaginary parameter of the split Cartan of a smooth affine real
-algebraic group with semisimple Lie algebra, the kernel of
-block-diagonal specialization is the unipotent radical of the
-filtration subgroup scheme.
-
-**Proof.** Write \(P\) for the filtration subgroup scheme, \(L\) for
-the algebraic centralizer of the time-one point, \(p\colon P\to L\)
-for the projection, and \(s\colon L\to P\) for its section. The
-specialization is \(r=s\circ p\). Let \(N\) be a smooth geometrically
-connected closed normal unipotent subgroup of \(P\). The composite
-\(N\hookrightarrow P\xrightarrow{p}L\hookrightarrow G\) has zero
-real Lie differential by the ideal calculation. The preceding
-proposition implies that the composite is trivial. Since
-\(L\hookrightarrow G\) is a monomorphism, the restriction of \(p\)
-to \(N\) is trivial. Thus the inclusion of \(N\) factors through
-\(\ker(r)\). The specialization kernel is itself a smooth
-geometrically connected closed normal unipotent subgroup by the
-preceding results. It is therefore the greatest such subgroup.
-\(\square\)
-
-**Definition.** Let \(\mathfrak g\) be a finite-dimensional real Lie
-algebra with Cartan subalgebra \(\mathfrak a\). For a map
-\(\chi:\mathfrak a\to\mathbb R\), put
-\[
-\mathfrak g_\chi=\{x\in\mathfrak g:
-\text{ for every }h\in\mathfrak a\text{ there exists }k\in\mathbb N
-\text{ such that }(\operatorname{ad}h-\chi(h)\operatorname{id})^k x=0\}.
-\]
-This is the generalized weight space of \(\chi\). Write
-\(\Phi=\{\chi:\mathfrak a\to\mathbb R:
-\chi\ne0,\ \mathfrak g_\chi\ne\{0\}\}\).
-
-**Lemma (matrix entries of generalized weight vectors).** Let \(n\)
-be a nonnegative integer, let \(H\in\mathfrak a\), let
-\(D:\mathfrak g\to\mathfrak{gl}_n(\mathbb R)\) be a Lie algebra
-homomorphism, and suppose that
-\(D(H)=\operatorname{diag}(w_1,\ldots,w_n)\), where
-\(w_1,\ldots,w_n\in\mathbb R\). If \(x\in\mathfrak g_\chi\)
-and \(D(x)_{ij}\ne0\), then \(w_i-w_j=\chi(H)\).
-
-**Proof.** Put \(A=\operatorname{ad}H-\chi(H)\operatorname{id}\).
-The matrix commutator formula gives
-\[
-D(Ay)_{ij}=(w_i-w_j-\chi(H))D(y)_{ij}
-\qquad(y\in\mathfrak g).
-\]
-Induction gives, for every \(k\in\mathbb N\),
-\[
-D(A^k x)_{ij}=(w_i-w_j-\chi(H))^kD(x)_{ij}.
-\]
-Choose \(k\) with \(A^k x=0\), as permitted by the definition of
-\(\mathfrak g_\chi\). Since \(D(x)_{ij}\ne0\), the displayed
-identity forces \((w_i-w_j-\chi(H))^k=0\), and hence
-\(w_i-w_j=\chi(H)\). \(\square\)
-
-**Proposition (positive generalized weight spaces).** Retain this
-notation. Suppose that \(\operatorname{ad}h\) is triangularizable
-over \(\mathbb R\) for every \(h\in\mathfrak a\), and that
-\(D\) is injective. Define
-\[
-V_w=\{x\in\mathfrak g:D(x)_{ij}=0
-\text{ whenever }w_i\leq w_j\}.
-\]
-Then
-\[
-V_w=\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}\mathfrak g_\chi.
-\]
-
-**Proof.** The zero generalized weight space is \(\mathfrak a\).
-Apply the lemma to each \(h\in\mathfrak a\), with generalized
-weight zero. The matrix \(D(h)\) has entries only where
-\(w_i=w_j\). Consequently left and right multiplication by
-\(D(h)\) preserve the matrix condition defining \(V_w\).
-Indeed, if \(w_i\leq w_j\), a nonzero factor \(D(h)_{ik}\)
-requires \(w_k=w_i\leq w_j\), whereas a nonzero factor
-\(D(h)_{kj}\) requires \(w_i\leq w_j=w_k\). In each case the
-other factor vanishes for a vector of \(V_w\). Thus \(V_w\)
-is stable under the adjoint action of \(\mathfrak a\).
-
-The generalized weight decomposition for a triangularizable
-representation of a nilpotent Lie algebra gives
-\[
-V_w=\sum_\chi(V_w\cap\mathfrak g_\chi).
-\]
-If \(\chi(H)>0\), the lemma gives
-\(\mathfrak g_\chi\subseteq V_w\). If \(\chi(H)\leq0\) and
-\(x\in V_w\cap\mathfrak g_\chi\), every nonzero entry of
-\(D(x)\) would satisfy both \(w_i>w_j\) and
-\(w_i-w_j=\chi(H)\leq0\), a contradiction. Hence \(D(x)=0\)
-and \(x=0\), by injectivity. This proves the asserted sum.
-\(\square\)
-
-**Theorem (the specialization kernel at an arbitrary Cartan element).**
-Let \(G\) be a smooth affine real algebraic group, put
-\(\mathfrak g=\operatorname{Lie}(G(\mathbb R))\), and let
-\(\mathfrak a\) be a Cartan subalgebra such that
-\(\operatorname{ad}h\) is triangularizable over \(\mathbb R\)
-for every \(h\in\mathfrak a\). Fix \(H\in\mathfrak a\).
-Let \(n\) be a nonnegative integer and let
-\(f:G\hookrightarrow\operatorname{GL}_n\) be a closed
-algebraic embedding, and suppose that real numbers \(w_i\)
-satisfy
-\[
-f(\exp(tH))=\operatorname{diag}(e^{tw_1},\ldots,e^{tw_n})
-\qquad(t\in\mathbb R).
-\]
-Let \(m_i\in\mathbb Z\) satisfy
-\(m_i<m_j\Longleftrightarrow w_i<w_j\) for all \(i,j\).
-Let \(P\leq G\) be the closed weight-filtration subgroup defined
-by \(f\) and the weights \(m_i\). Let \(r:P\to P\) be an
-algebraic homomorphism whose matrix on every algebra-valued point
-is obtained by retaining precisely the entries with equal weights.
-Put \(U=\ker r\), and suppose that \(U\) is smooth. Then the
-differential image of the original inclusion \(U\hookrightarrow G\)
-is
-\[
-\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}\mathfrak g_\chi.
-\]
-
-**Proof.** Let \(D=df_1\). Naturality of the exponential and the
-given formula, differentiated at \(t=0\), give
-\(D(H)=\operatorname{diag}(w_1,\ldots,w_n)\). The homomorphism
-\(D\) is injective because \(f\) is a closed embedding. The
-dual-number criterion for the original specialization kernel gives
-\[
-x\in\operatorname{im}\bigl(\operatorname{Lie}(U(\mathbb R))
-\to\mathfrak g\bigr)
-\quad\Longleftrightarrow\quad
-D(x)_{ij}=0\text{ whenever }m_i\leq m_j.
-\]
-The order equivalence identifies these inequalities with
-\(w_i\leq w_j\). Apply the preceding proposition. \(\square\)
-
-**Corollary (the filtration differential image).** Retain the
-hypotheses of the theorem and suppose also that \(P\) is smooth.
-Let \(T\) be a smooth affine real algebraic group. Suppose that
-algebraic homomorphisms \(s:T\to P\) and \(p:P\to T\) satisfy
-\[
-p\circ s=\operatorname{id}_T,\qquad r=s\circ p.
-\]
-Let \(j:T\to G\) be the composite of \(s\) with the original
-inclusion of \(P\), and suppose that
-\(\operatorname{im}(dj_1)=\mathfrak a\). Then the differential
-image of the original inclusion \(P\hookrightarrow G\) is
-\[
-\mathfrak a+
-\sum_{\substack{\chi\in\Phi\\\chi(H)>0}}\mathfrak g_\chi.
-\]
-
-**Proof.** Differentiating \(p\circ s=\operatorname{id}_T\)
-gives \(dp_1\,ds_1=\operatorname{id}\). Every
-\(v\in\operatorname{Lie}(P(\mathbb R))\) has the decomposition
-\[
-v=(v-ds_1dp_1v)+ds_1dp_1v.
-\]
-The first summand belongs to \(\ker(dr_1)\), which is the
-differential image of \(\operatorname{Lie}(U(\mathbb R))\)
-because \(U\) is the smooth algebraic kernel. The second summand
-belongs to the image of \(ds_1\). The chain rule for the original
-inclusions therefore expresses the differential image of \(P\)
-as the sum of the differential images of \(U\) and \(T\).
-Apply the theorem and the prescribed equality
-\(\operatorname{im}(dj_1)=\mathfrak a\). \(\square\)
-
-**Lemma (the diagonal Cartan action).** Let \(\mathfrak g\) be a
-real Lie algebra with Cartan subalgebra \(\mathfrak a\), and let
-\(H\in\mathfrak a\). Suppose that an injective Lie homomorphism
-\(D:\mathfrak g\to\mathfrak{gl}_n(\mathbb R)\) satisfies
-\(D(H)=\operatorname{diag}(w_1,\ldots,w_n)\). For every
-generalized weight \(\chi:\mathfrak a\to\mathbb R\) and every
-\(x\in\mathfrak g_\chi\), one has
-\[
-[H,x]=\chi(H)x.
-\]
-
-**Proof.** The preceding matrix weight calculation gives
-\(w_i-w_j=\chi(H)\) whenever \(D(x)_{ij}\ne0\). At a zero
-entry both sides of
-\[
-[D(H),D(x)]_{ij}=(w_i-w_j)D(x)_{ij}
-=\chi(H)D(x)_{ij}
-\]
-are zero. Hence \(D([H,x])=D(\chi(H)x)\), and injectivity
-of \(D\) gives the assertion. \(\square\)
-
-**Corollary (the regular Lie centralizer).** Retain the notation of
-the lemma. Suppose that \(\mathfrak g\) is finite-dimensional,
-that \(\operatorname{ad}h\) is triangularizable over
-\(\mathbb R\) for every \(h\in\mathfrak a\), and that
-\(\alpha(H)\ne0\) for every nonzero root \(\alpha\).
-Then \(\ker(\operatorname{ad}H)=\mathfrak a\).
-
-**Proof.** The zero generalized weight space is \(\mathfrak a\).
-The lemma therefore gives \([H,\mathfrak a]=0\). The kernel
-\(W=\ker(\operatorname{ad}H)\) is stable under
-\(\mathfrak a\): for \(h\in\mathfrak a\) and \(x\in W\),
-the Jacobi identity gives
-\[
-[H,[h,x]]=[[H,h],x]+[h,[H,x]]=0.
-\]
-The generalized weight decomposition thus gives
-\(W=\sum_\chi(W\cap\mathfrak g_\chi)\). If \(\chi\ne0\),
-the lemma and regularity imply that
-\(0=[H,x]=\chi(H)x\) only when \(x=0\). The zero-weight
-summand is \(\mathfrak a\), which proves the equality.
-\(\square\)
-
-**Lemma (the exponential centralizer differential).** Let \(G\) be
-a smooth affine real algebraic group, let \(j:A\to G\) be an
-algebraic homomorphism from a split real torus, and let
-\(H\in\operatorname{im}(dj_1)\). Put
-\(L=Z_G(\exp H)\). Under the differential of the original
-inclusion \(L\hookrightarrow G\), the image of
-\(\operatorname{Lie}(L(\mathbb R))\) is
-\(\ker(\operatorname{ad}H)\).
-
-**Proof.** The algebraic centralizer \(L\) is smooth by the
-split-torus exponential smoothness theorem. Its real points are the
-centralizer of the entire line \(\exp(\mathbb R H)\), by the
-[[node:unitary_shimura.algebraic_imaginary_centralizer|split-torus centralizer comparison]].
-Differentiation of curves in this group centralizer puts the
-inclusion differential image in \(\ker(\operatorname{ad}H)\).
-For this assertion one may pass through a faithful smooth matrix
-representation: differentiating commutation with every
-\(\exp(tH)\) gives precisely \([H,X]=0\).
-
-Conversely, suppose that \([H,X]=0\). In a faithful smooth
-matrix representation, the commuting tangent matrices have
-commuting exponentials. Hence \(\exp H\) commutes with
-\(\exp(tX)\) for every \(t\in\mathbb R\). Differentiating
-at zero gives \(\operatorname{Ad}(\exp H)X=X\). The smooth
-algebraic centralizer is the equalizer of conjugation by
-\(\exp H\) and the identity. The differential equalizer
-criterion therefore puts \(X\) in its inclusion differential
-image. This proves the reverse inclusion. \(\square\)
-
-**Proposition.** Let \(G\) be a smooth affine real algebraic group with
-semisimple Lie algebra \(\mathfrak g\), and let \(\mathfrak a\) be a
-split Cartan subalgebra of \(\mathfrak g\). Let \(\nu\colon
-\mathfrak a\to\mathbb C\) be real linear. In the ordered diagonal
-realization of the filtration attached to the Killing-form dual
-\(H_\nu\) of \(\operatorname{Im}\nu\), let \(U\) be the kernel of
-block-diagonal specialization. Write \(\mathfrak g_\alpha\) for the root
-space of \(\alpha\) and \(\Phi_\nu^+\) for the set of roots \(\alpha\)
-such that \(\operatorname{Im}\nu(\alpha^\vee)>0\). Under the differential
-of the inclusion \(U\hookrightarrow G\), the image of the Lie algebra of
-\(U(\mathbb R)\) is
-\[
-\bigoplus_{\alpha\in\Phi_\nu^+}\mathfrak g_\alpha.
-\]
-
-**Proof.** Let \(D\) be the differential of the faithful matrix
-representation, and write \(D(H_\nu)=\operatorname{diag}(w_1,\ldots,w_n)\).
-The order of the cocharacter weights agrees with the order of the real
-numbers \(w_i\). A tangent vector \(X\in\mathfrak g\) is represented by a
-point at the identity over the real dual numbers whose matrix is
-\(1+\varepsilon D(X)\). The equations of the filtration and its
-specialization show that this point factors through \(U\) precisely when
-\(D(X)_{ij}=0\) whenever \(w_i\leq w_j\). A factorization over the dual
-numbers reduces to the identity in \(U(\mathbb R)\), since the inclusion
-of \(U\) is a monomorphism. Naturality of the tangent comparison for
-smooth real algebraic groups therefore identifies this condition with
-membership in the differential image.
-
-Denote that image by \(V\). For \(Y\in\mathfrak a\), the commutation
-relation \([H_\nu,Y]=0\) implies \(D(Y)_{ij}=0\) unless \(w_i=w_j\).
-Thus both multiplication by \(D(Y)\) on the left and multiplication by
-\(D(Y)\) on the right preserve the strict weight-raising condition.
-Consequently \(V\) is stable under \(\mathfrak a\) and decomposes into
-its intersections with the Cartan weight spaces. For a vector \(X\)
-of weight \(\alpha\), one has
-\[
-(w_i-w_j)D(X)_{ij}=\alpha(H_\nu)D(X)_{ij}.
-\]
-If \(\alpha(H_\nu)>0\), every such vector satisfies the strict
-weight-raising condition. If \(\alpha(H_\nu)\leq 0\) and \(X\in V\),
-the displayed identity forces every entry of \(D(X)\) to vanish. The
-injectivity of \(D\) gives \(X=0\). Finally, the positivity criterion
-for the Killing-form dual identifies \(\alpha(H_\nu)>0\) with
-\(\operatorname{Im}\nu(\alpha^\vee)>0\).
-\(\square\)
-
-**Lemma.** Let \(f,g\colon K\to G\) be homomorphisms of smooth affine real
-algebraic groups. Suppose the equalizer \(E\) of \(f\) and \(g\) is
-smooth. The differential image of \(E(\mathbb R)\) in the Lie algebra
-of \(K(\mathbb R)\) is the kernel of \(df_1-dg_1\).
-
-**Proof.** A tangent vector at the identity of \(K\) determines a point
-over the real dual numbers that reduces to the identity. This point
-factors through \(E\) if and only if its images under \(f\) and \(g\)
-coincide. Naturality of the tangent-point correspondence identifies
-these images with the tangent points of \(df_1(X)\) and \(dg_1(X)\).
-The correspondence is injective. Moreover, a factorization through \(E\)
-reduces to the identity of \(E\) because the inclusion is a monomorphism.
-The factor is therefore a tangent point of \(E\).
-\(\square\)
-
-**Proposition.** Retain the hypotheses on \(G\), \(\mathfrak a\), and
-\(\nu\) of the root-space formula for \(U\). Let \(P\) be the filtration
-subgroup and \(L\) the algebraic centralizer of \(\exp H_\nu\), with
-projection \(p\colon P\to L\) and section \(s\colon L\to P\).
-Suppose \(P\) and \(L\) are smooth. Write \(\mathfrak l\) and
-\(\mathfrak p\) for the differential images of their real Lie algebras
-in \(\mathfrak g\). Then
-\[
-\begin{aligned}
-\mathfrak l &= \mathfrak a\oplus
-  \bigoplus_{\operatorname{Im}\nu(\alpha^\vee)=0}\mathfrak g_\alpha,\\
-\mathfrak p &= \mathfrak a\oplus
-  \bigoplus_{\operatorname{Im}\nu(\alpha^\vee)\geq0}\mathfrak g_\alpha .
-\end{aligned}
-\]
-
-**Proof.** The real points of \(L\) centralize the exponential line of
-\(H_\nu\). Differentiation therefore gives
-\(\mathfrak l\subseteq\ker(\operatorname{ad}H_\nu)\). Conversely, if
-\([H_\nu,X]=0\), then \(\exp H_\nu\) commutes with \(\exp(tX)\) for every
-\(t\in\mathbb R\). Differentiating in \(t\) at zero gives
-\(\operatorname{Ad}(\exp H_\nu)X=X\). The equalizer lemma applied to
-conjugation by \(\exp H_\nu\) and the identity gives \(X\in\mathfrak l\).
-The root-space decomposition of this Lie centralizer gives the first
-formula.
-
-For \(X\in\operatorname{Lie}(P(\mathbb R))\), put
-\(X_L=ds_1(dp_1(X))\). Since \(p\circ s\) is the identity,
-\(dp_1(X-X_L)=0\). Thus \(X-X_L\) lies in the kernel of the differential
-of specialization. The equalizer lemma for specialization and the trivial
-homomorphism identifies this kernel with the differential image of
-\(\operatorname{Lie}(U(\mathbb R))\) in \(\operatorname{Lie}(P(\mathbb R))\).
-It follows that \(\mathfrak p\) is the sum of \(\mathfrak l\) and the
-previously computed strict positive root spaces. These two summands have
-zero intersection by the root-space decomposition.
-\(\square\)
-
-**Corollary.** Retain the hypotheses of the preceding proposition. Fix a
-base \(\Pi\) of the root system and suppose that
-\(\operatorname{Im}\nu(\beta^\vee)\geq0\) for every \(\beta\in\Pi\).
-Let \(\Pi_0=\{\beta\in\Pi:\operatorname{Im}\nu(\beta^\vee)=0\}\).
-The root spaces of \(\mathfrak l\) are those whose coroots lie in
-\(\operatorname{span}_{\mathbb R}\{\beta^\vee:\beta\in\Pi_0\}\).
-The root spaces of \(\mathfrak p\) are those of the positive roots
-together with those of \(\mathfrak l\).
-
-**Proof.** Dominance gives \(\beta(H_\nu)\geq0\) for every simple root
-\(\beta\). Every positive root is a sum of simple roots with nonnegative
-integer coefficients, so it has nonnegative value on \(H_\nu\). A negative
-root has nonnegative value only when its value is zero. For any root,
-the imaginary part of \(\nu\) vanishes on its coroot if and only if the
-coroot belongs to the span of the vanishing simple coroots. Indeed,
-a coroot or its negative is a nonnegative integral sum of simple
-coroots, and a sum of nonnegative values can vanish only when every
-contributing term vanishes. Apply these observations to the two
-differential images in the proposition.
-\(\square\)
+**Proposition (conjugation and specialization).** For every commutative ring $B$ and every invertible weight-filtration-preserving matrix $M$ over $B$, there is an invertible polynomial matrix $\mathcal C_M(T)$ whose value at each $u\in B^\times$ is $D(u)MD(u)^{-1}$. The assignment is multiplicative, and $\mathcal C_M(0)$ retains exactly the equal-weight blocks.
+
+**Proof.** Set $(\mathcal C_M)_{ij}=M_{ij}T^{m_i-m_j}$ for $m_i\ge m_j$ and zero otherwise. A nonzero summand $M_{ik}N_{kj}$ has $m_i\ge m_k\ge m_j$, so the exponents add and $\mathcal C_{MN}=\mathcal C_M\mathcal C_N$. The inverse of an invertible block triangular matrix is block triangular. Thus $\mathcal C_{M^{-1}}$ is the inverse of $\mathcal C_M$. Evaluation gives both asserted formulas. $\square$
+
+**Proposition (the weight-filtration subgroup).** Let $G$ be an affine real algebraic group, $f:G\to\mathrm{GL}_{I,\mathbb R}$ a representation, and $P_f(B)$ the subgroup of points preserving the weight filtration over a commutative real algebra $B$. This functor is represented by a closed subgroup scheme $P_f$ of $G$.
+
+Suppose further that $f$ is a closed immersion and $c:\mathbb G_m\to G$ a cocharacter with $f(c(u))=D(u)$ at every real unit. Then $g\in G(B)$ belongs to $P_f(B)$ precisely when $t\mapsto c_B(t)g c_B(t)^{-1}$ extends to $\mathbb A^1_B$. Its unique extension has matrix $\mathcal C_{f(g)}(T)$. The value at zero defines an idempotent group endomorphism $r$ of $P_f$, functorial in $B$. Its image consists exactly of the block-diagonal points, which it fixes. In particular these assertions apply over $\mathbb R$, and $P_f$ depends only on $c$.
+
+**Proof.** The entries $f(g)_{ij}$ for $m_i<m_j$ cut out a closed subscheme, and its functor of points is closed under products and inverses by block triangularity. In the faithful diagonal realization the conjugation entries are $f(g)_{ij}T^{m_i-m_j}$ in $B[T,T^{-1}]$. Indeed, the formula on real units identifies the cocharacter matrices as Laurent polynomials over $\mathbb R$, hence after every base change. The entries belong to $B[T]$ exactly under the stated filtration equations. Every defining equation of $f(G)$ vanishes on the resulting invertible polynomial matrix after inverting $T$. Injectivity of $B[T]\to B[T,T^{-1}]$ gives factorization through $G$ and uniqueness. Evaluation at zero gives the equal-weight projection, which is multiplicative, natural, and the identity on the block-diagonal subgroup. Representability gives $r$ and $r^2=r$. The extension criterion identifies the filtration subgroups in any two faithful diagonal realizations. $\square$
+
+**Corollary.** The kernel $U=\ker r$ is closed, and $U(X)$ is normal in $P_f(X)$ on every real test scheme $X$. A point $g\in P_f(B)$ lies in $U(B)$ precisely when $f(g)_{ij}=\delta_{ij}$ for $m_i\le m_j$. In particular $N=f(g)-1$ is nilpotent for every $g\in U(B)$.
+
+**Proof.** The identity section is closed because $P_f$ is affine. The kernel is its inverse image, and normality follows on points. The equal-weight blocks of $f(g)$ must be identity blocks. Then $N$ strictly increases weights, so any power of degree at least the number of distinct weights is zero. $\square$
+
+**Proposition (powers, logarithm, and exponential).** For $g\in U(B)$ there is a unique polynomial curve $p_g:\mathbb A^1_B\to U_B$ with $p_g(q)=g^q$ for every nonnegative integer $q$. It defines an additive one-parameter subgroup after every commutative $B$-algebra extension. For $N=f(g)-1$ with $N^d=0$, its matrix is
+$$
+M(T)=\sum_{j=0}^{d-1}\binom{T}{j}N^j=\exp(TL),
+\qquad L=\log(1+N)=\sum_{j=1}^{d-1}\frac{(-1)^{j-1}}{j}N^j .
+$$
+Both series in nilpotent matrices are finite. With $\varepsilon^2=0$, the tangent point $p_g(\varepsilon)$ has matrix $1+\varepsilon L$ and reduces to the identity.
+
+**Proof.** The binomial sum is invertible since its difference from the identity lies in the nilpotent ideal generated by $N$ in $B[N,T]$. It realizes $g^q$ at every nonnegative integer. A polynomial over a real algebra vanishing at these integers is zero, by invertibility of a real Vandermonde matrix in each bounded degree. Applying this to the equations of the closed subgroup $f(U)$ proves existence and uniqueness. Applying it successively in two variables to $M(S+T)=M(S)M(T)$ proves the addition law, which persists under every base change. The coefficient of $\varepsilon$ in $\binom{\varepsilon}{j}$ is $(-1)^{j-1}/j$ for $j>0$. Hence $M'(0)=L$. Differentiating the addition law at the identity gives $M'=ML$ with $M(0)=1$, whose coefficients are $L^j/j!$. This proves the finite exponential formula. $\square$
+
+**Lemma (polynomial detection by dual numbers).** Let $B$ be a commutative real algebra. If $p\in
+B[T]$ vanishes on every finite sum of square-zero elements in every commutative $B$-algebra, then
+$p=0$. Consequently a morphism $\operatorname{Spec}B[T]\to Z$ into an affine real scheme factors
+through a closed subscheme $Y$ whenever all these specializations factor through $Y$.
+
+**Proof.** For each $n\ge1$ use $B[e_1,\dots,e_n]/(e_1^2,\dots,e_n^2)$. The coefficient of
+$e_1\cdots e_n$ in $p(e_1+\cdots+e_n)$ is $n!$ times the coefficient of $T^n$ in $p$. The squarefree
+monomials are a $B$-basis and $n!$ is invertible. Evaluation at zero gives the constant coefficient.
+Apply the polynomial assertion to the pullbacks of the defining ideal of $Y$. $\square$
+
+**Proposition (exponential coordinates).** Let $H\subseteq\mathrm{GL}_{n,\mathbb R}$ be closed and
+let $L\in\operatorname{Mat}_n(B)$ be nilpotent. If $1+\varepsilon L\in
+H(B[\varepsilon]/(\varepsilon^2))$, then $\exp(TL)\in H(B[T])$. In the specialization kernel $U$,
+the logarithm and exponential give mutually inverse natural bijections between $U(B)$ and its
+tangent points at the identity over $B$.
+
+**Proof.** For every square-zero $t$ in a $B$-algebra, $1+tL$ belongs to $H$ by base change. The
+finite exponential satisfies $\exp((s+t)L)=\exp(sL)\exp(tL)$, with inverse $\exp(-sL)$. Hence it
+takes every finite sum of square-zero elements into $H$. Apply the lemma. For $U$ the tangent
+equations make $L$ strictly weight-increasing, hence nilpotent. Conversely the polynomial power
+curve of $g$ constructed above has tangent matrix $\log f(g)$. The finite identities $\log(\exp
+L)=L$ and $\exp(\log f(g))=f(g)$ hold in the nilpotent matrix algebras involved, and all formulas
+commute with base change. $\square$
+
+**Corollary (smoothness).** If the ambient affine real group is of finite type, then $U$ is smooth.
+
+**Proof.** Let $A=\mathcal O(U)$ and let $e:A\to\mathbb R$ be the counit. Tangent points over $B$
+identify with $\mathbb R$-linear maps $\delta:A\to B$ such that
+$\delta(ab)=e(a)\delta(b)+e(b)\delta(a)$. For a surjection of real algebras $D\to B$, an $\mathbb
+R$-linear section lifts every such $\delta$ to a derivation into $D$, because $e$ has values in
+$\mathbb R$. Exponential coordinates then lift every point of $U(B)$ to $U(D)$. Thus $U$ is formally
+smooth. It is finitely presented because it is closed in an affine group of finite type over
+$\mathbb R$. $\square$
+
+**Proposition (contraction and grading).** Write $P$ for the weight-filtration subgroup and $r:P\to
+P$ for specialization at zero. Polynomial conjugation defines an action of the multiplicative monoid
+$\mathbb A^1$ on $P$ by group endomorphisms. Its restriction to $U=\ker r$ contracts $U$ to the
+identity at zero. The coordinate Hopf algebra $A=\mathcal O(U)$ consequently has a grading
+$A=\bigoplus_{j\ge0}A_j$ with $A_0=\mathbb R$. The coproduct preserves total degree. For each real
+$s$, evaluation at $s$ gives a Hopf endomorphism in every coordinate realization of $U$.
+
+**Proof.** Over a real algebra $B$ let $d_t$ be evaluation of polynomial conjugation at $t\in B$. On
+each allowed matrix entry it multiplies by $t^{m_i-m_j}$. The polynomial conjugation formula gives
+multiplicativity, $d_1=1$, $d_td_s=d_{ts}$ and compatibility with every change of coefficients. It
+gives $d_0=r$, so $U$ is stable and $d_0(U)=1$. Evaluating the universal point over $A[T]$ gives an
+algebra map $\delta:A\to A[T]$. If $\delta(a)=\sum_j a_jT^j$, the action law gives
+$\delta(a_j)=a_jT^j$ by coefficient comparison in two variables. At $1$ this yields $a=\sum a_j$,
+and at $0$ it gives $a_0=e(a)1$. The uniqueness of polynomial coefficients gives directness.
+Multiplicativity gives $A_iA_j\subseteq A_{i+j}$. Since the action preserves group multiplication
+and identity, coproduct and counit commute with the action. Comparing coefficients shows
+$\Delta(A_j)\subseteq\bigoplus_{h+k=j}A_h\otimes A_k$. Evaluation gives the asserted Hopf maps.
+$\square$
+
+**Corollary (unipotence and geometric connectedness).** Every nonzero finite-dimensional right
+comodule over a coordinate Hopf algebra of $U$ has a nonzero fixed vector. If the ambient group is
+locally of finite type, $U$ is unipotent. It is geometrically connected.
+
+**Proof.** For a comodule $\rho:V\to V\otimes A$, let $j$ be the largest degree occurring in the
+coefficients of the coactions of a basis. Choose $v\in V$ and a linear functional $\lambda$
+supported on $A_j$ with $w=(1\otimes\lambda)\rho(v)\ne0$. For a coefficient $a$ of degree at most
+$j$, gradedness, $A_0=\mathbb R$, and the counit give $(1\otimes\lambda)\Delta(a)=\lambda(a)1$.
+Applying $1\otimes1\otimes\lambda$ to coassociativity gives $\rho(w)=w\otimes1$. Unipotence follows
+from the [[node:reductive_groups.unipotent_radical_definition|coordinate Hopf criterion]], since $U$
+is a closed subgroup of the ambient affine group. After any field extension $F/\mathbb R$, a point
+$x\in U_F$ and the identity lie in the image of the orbit map $\mathbb A^1_{\kappa(x)}\to U_F$, at
+$1$ and $0$. The image is connected. Thus every point of $U_F$ lies in the identity component.
+$\square$
+
+**Proposition (the Levi retraction).** For $u\in\mathbb R^\times$ with $u>1$, put $L=Z_G(c(u))$. The
+inclusion factors through $s:L\hookrightarrow P$, and $r=s\circ p$ for a retraction $p:P\to L$. A
+homomorphism $x:K\to P$ satisfies $r\circ x=x$ precisely when it factors uniquely through $s$.
+Multiplication gives an isomorphism of real schemes
+$$
+U\times_{\mathbb R}L\xrightarrow{\ \sim\ } P,\qquad (h,\ell)\longmapsto h\,s(\ell).
+$$
+
+**Proof.** Distinct integral weights give distinct real scalars $u^{m_i}$. Their pairwise
+differences remain units after every real base change. By the
+[[node:unitary_shimura.algebraic_imaginary_centralizer|diagonal centralizer criterion]], the points
+of $L$ are exactly the block-diagonal points. The block-diagonal specialization therefore factors
+through $L$ and fixes it pointwise. Naturality gives $p$ and $p\circ s=1$ as morphisms. The
+factorization of a fixed $x$ is $p\circ x$ and is unique. Finally $\ker p=U$, and the inverse of
+multiplication is the morphism $g\mapsto(g\,s(p(g))^{-1},p(g))$. The two compositions are identities
+on every test scheme. $\square$
+
+**Lemma (unipotent images).** Let $H,G$ be smooth affine real algebraic groups, with $H$
+unipotent. A homomorphism $f:H\to G$ with zero differential on real Lie algebras is trivial as
+a morphism of group schemes.
+
+**Proof.** A tangent point of $H$ at $1$ over a real algebra $B$ is an $\mathbb R$-derivation
+$\mathcal O(H)\to B$ relative to the counit. Composing it with any real linear functional on
+$B$ gives a real tangent vector. Linear functionals separate points of $B$, so $df$ kills the
+original tangent point as well. For $x\in H(B)$ its deviation from the identity in a closed
+matrix realization is nilpotent by [[node:reductive_groups.unipotent_radical_definition|unipotence]]. The polynomial curve $u_x(T)$ in $H$
+interpolating its powers satisfies $u_x(T+S)=u_x(T)u_x(S)$, by polynomial interpolation in
+both variables. In a faithful realization of $G$, the curve $v=f\circ u_x$ therefore satisfies
+$v'(T)=v(T)v'(0)=0$. Over a real algebra a polynomial of derivative zero is constant. Hence
+$f(x)=v(1)=v(0)=1$. Taking the universal point proves the assertion. $\square$
+
+**Proposition (the unipotent radical).** Let $G$ be smooth affine over $\mathbb R$ with
+semisimple Lie algebra $\mathfrak g$, let $\mathfrak a$ be a split Cartan subalgebra, and let
+$H_\nu$ be the Killing-form dual of the imaginary part of a real-linear $\nu:\mathfrak
+a\to\mathbb C$. Let $L\subseteq G$ be closed with $L(\mathbb R)=Z_{G(\mathbb R)}(\exp(\mathbb
+R H_\nu))$. Suppose $p:P\to L$ is an algebraic retraction with section $s$. For a smooth
+affine normal unipotent subgroup $N\subseteq P$, the composite $q:N\to P\to L\to G$ has zero
+differential. In the weight filtration attached to $\nu$, the kernel $U$ of block-diagonal
+specialization is the unipotent radical of $P$.
+
+**Proof.** The image $V$ of $dq$ lies in $\mathfrak l=Z_{\mathfrak g}(H_\nu)$. For
+$X\in\mathfrak l$, the elements $g_t=\exp(tX)$ lie in $L(\mathbb R)$. Conjugation by $s(g_t)$
+preserves $N$ by normality, and $q$ intertwines it with conjugation by $g_t$. Differentiation
+gives $\operatorname{Ad}(g_t)V\subseteq V$ and then $[X,V]\subseteq V$. Every element of $V$
+acts nilpotently on $\mathfrak g$ by the differential criterion for a unipotent source. The
+[[node:unitary_shimura.imaginary_levi_cartan|vanishing criterion for such ideals of the Levi centralizer]] gives $V=0$. By the lemma, $q$ is trivial, so $p|_N=1$ since $L\hookrightarrow
+G$ is a monomorphism. In the specialization splitting $U=\ker p$ is smooth, geometrically
+connected, closed, normal and unipotent by the preceding results. It contains every smooth
+geometrically connected normal unipotent subgroup by the assertion just proved. $\square$
+
+**Lemma (weights of a diagonal Cartan element).** Let $\mathfrak a$ be a Cartan subalgebra of
+a finite-dimensional real Lie algebra $\mathfrak g$. Write $\mathfrak g_\chi$ for the
+generalized weight space of a functional $\chi$ on $\mathfrak a$. Thus $x\in\mathfrak g_\chi$
+if, for every $h\in\mathfrak a$, some power of $\operatorname{ad}h-\chi(h)\operatorname{id}$
+annihilates $x$. Let $\Phi$ consist of the nonzero weights with $\mathfrak g_\chi\ne0$.
+Suppose a Lie homomorphism $D:\mathfrak g\to\mathfrak{gl}_n(\mathbb R)$ sends $H\in\mathfrak
+a$ to $\operatorname{diag}(w_i)$. A nonzero entry $D(x)_{ij}$ for $x\in\mathfrak g_\chi$
+satisfies $w_i-w_j=\chi(H)$. If $D$ is injective, $[H,x]=\chi(H)x$ on every $\mathfrak
+g_\chi$.
+
+**Proof.** Put $T=\operatorname{ad}H-\chi(H)\operatorname{id}$. The commutator formula gives
+$D(T^kx)_{ij}=(w_i-w_j-\chi(H))^kD(x)_{ij}$. Choose $k$ for which $T^kx=0$. This gives the
+assertion about entries and therefore $D([H,x])=\chi(H)D(x)$. $\square$
+
+**Corollary.** Suppose also that $D$ is injective and every $\operatorname{ad}h$,
+$h\in\mathfrak a$, is triangularizable over $\mathbb R$. Then
+$$
+\{x:D(x)_{ij}=0\text{ whenever }w_i\le w_j\}
+=\bigoplus_{\chi(H)>0}\mathfrak g_\chi,\qquad
+\ker(\operatorname{ad}H)=\bigoplus_{\chi(H)=0}\mathfrak g_\chi.
+$$
+The second sum includes the zero generalized weight space $\mathfrak g_0=\mathfrak a$. In
+particular a regular $H$, meaning that every $\chi\in\Phi$ has $\chi(H)\ne0$, has Lie
+centralizer $\mathfrak a$.
+
+**Proof.** Decompose $\mathfrak g$ into its generalized weight spaces and collect summands
+with the same value $\chi(H)$. Their images under $D$ are supported on entries with that
+weight difference. Different differences have disjoint supports. Injectivity gives the first
+formula. On each summand $\operatorname{ad}H$ acts by $\chi(H)$ by the lemma, giving the
+second. $\square$
+
+**Lemma (differential of a smooth equalizer).** For homomorphisms $f,g:K\to G$ of smooth
+affine real algebraic groups whose equalizer $E$ is smooth, the image of
+$\operatorname{Lie}(E(\mathbb R))$ in $\operatorname{Lie}(K(\mathbb R))$ is $\ker(df_1-dg_1)$.
+
+**Proof.** A tangent point over the real dual numbers factors through the equalizer precisely
+when its images under $f,g$ coincide. Its reduction in the equalizer is the identity because
+the inclusion is a monomorphism. The comparison of real Lie tangent vectors with dual-number
+points for smooth groups gives the formula. $\square$
+
+**Theorem (the specialization at an arbitrary Cartan element).** Let $G$ be smooth affine over
+$\mathbb R$, with $\mathfrak g=\operatorname{Lie}(G(\mathbb R))$ and a Cartan $\mathfrak a$
+satisfying the triangularizability hypothesis above. Suppose that for a closed algebraic
+embedding $f:G\hookrightarrow\mathrm{GL}_n$, an element $H\in\mathfrak a$ satisfies
+$f(\exp(tH))=\operatorname{diag}(e^{tw_i})$ for every real $t$. Choose integers $m_i$ with
+$m_i<m_j$ precisely when $w_i<w_j$. Let $P$ be the corresponding filtration subgroup and
+$r:P\to P$ the homomorphism retaining the equal-weight entries on every algebra-valued point.
+If $U=\ker r$ is smooth, the differential image of its inclusion in $G$ is
+$\bigoplus_{\chi(H)>0}\mathfrak g_\chi$.
+
+**Proof.** Put $D=df_1$. This is injective and $D(H)=\operatorname{diag}(w_i)$ by
+differentiation. The tangent point $1+\varepsilon D(x)$ belongs to $U$ precisely when
+$D(x)_{ij}=0$ for $m_i\le m_j$. The weight orders agree, so the preceding weight calculation
+gives the image. $\square$
+
+**Corollary (the split projection).** Suppose $P$ and $T$ are smooth and there are algebraic
+maps $s:T\to P$, $p:P\to T$ with $ps=1_T$, $r=sp$. Then the differential image of $P$ in $G$
+is the sum of the images of $U$ and $s(T)$. In particular, if the differential of $T\to G$ has
+image $\mathfrak a$, the image of $P$ is $\mathfrak a+\bigoplus_{\chi(H)>0}\mathfrak g_\chi$.
+
+**Proof.** Write $x=(x-ds_1dp_1x)+ds_1dp_1x$. The first summand lies in $\ker dr_1$, the
+tangent space of $U$ by the equalizer lemma, and the second is in the image of $ds_1$.
+$\square$
+
+**Lemma (the exponential centralizer).** Let $j:A\to G$ be a homomorphism from a split real
+torus to a smooth affine group, $H\in\operatorname{im}(dj_1)$, and $L=Z_G(\exp H)$. The
+differential image of $L(\mathbb R)$ in $G(\mathbb R)$ is $\ker(\operatorname{ad}H)$.
+
+**Proof.** The algebraic centralizer is smooth, and its real points centralize the entire
+exponential line by the [[node:unitary_shimura.algebraic_imaginary_centralizer|split-torus comparison]]. Differentiating commutation gives one inclusion. If
+$[H,X]=0$, then $\exp(tX)$ centralizes $\exp H$. Thus $\operatorname{Ad}(\exp H)X=X$, and the
+smooth equalizer lemma applied to conjugation and the identity gives the reverse inclusion.
+$\square$
+
+**Corollary (the imaginary-parameter filtration).** For $\mathfrak g$ semisimple and
+$\mathfrak a$ split, take $H=H_\nu$ in the ordered diagonal realization. Put
+$b_\alpha=\operatorname{Im}\nu(\alpha^\vee)$. Write $\mathfrak u,\mathfrak l,\mathfrak p$ for
+the differential images of the specialization kernel, its Levi $Z_G(\exp H_\nu)$ and the
+filtration subgroup, respectively. Then
+$$
+\mathfrak u=\bigoplus_{b_\alpha>0}\mathfrak g_\alpha,\qquad
+\mathfrak l=\mathfrak a\oplus\bigoplus_{b_\alpha=0}\mathfrak g_\alpha,\qquad
+\mathfrak p=\mathfrak a\oplus\bigoplus_{b_\alpha\ge0}\mathfrak g_\alpha .
+$$
+The first formula only needs smoothness of $U$. For the full decomposition suppose the Levi
+and filtration subgroup are smooth.
+
+**Proof.** The sign of $\alpha(H_\nu)$ equals the sign of $b_\alpha$ by Killing-form duality
+and positivity of the squared root length on a split Cartan. Apply the theorem to $U$, the
+exponential centralizer lemma to the Levi, and the split projection to $P$. The sum is direct
+by the root-space decomposition. $\square$
+
+**Corollary (dominant imaginary part).** If $\operatorname{Im}\nu$ is dominant for a base
+$\Pi$, the Levi roots are exactly those with coroot in the real span of the simple coroots
+with $b_\beta=0$. The roots of $\mathfrak p$ are the positive roots and the Levi roots.
+
+**Proof.** A positive coroot is a nonnegative integral combination of simple coroots. Its
+evaluation under a dominant functional vanishes precisely when every simple coroot occurring
+in it has value zero. Apply this to each root or its negative and use the displayed
+decomposition. $\square$
 
 **Proposition.** Let \(G\) be a smooth affine real algebraic group, and
 let \(P\) and \(Q\) be smooth affine subgroups of \(G\).
@@ -1669,262 +875,97 @@ injective, \(\operatorname{Ad}(\exp Y)\) acts on
 formula for the direct sum of root spaces gives the result.
 \(\square\)
 
-**Proposition.** Let \(U\) be a smooth unipotent real algebraic
-group. The Lie exponential gives a diffeomorphism
-\[
-\exp\colon\operatorname{Lie}(U(\mathbb R))\longrightarrow U(\mathbb R).
-\]
-In particular, \(U(\mathbb R)\) is simply connected.
+**Proposition (unipotent exponential).** If $U$ is a smooth unipotent real algebraic group,
+the Lie exponential $\operatorname{Lie}(U(\mathbb R))\to U(\mathbb R)$ is a diffeomorphism. In
+particular $U(\mathbb R)$ is simply connected.
 
-**Proof.** Choose a closed immersion \(U\hookrightarrow\mathrm{GL}_n\)
-and denote its differential by \(D\). For \(u\in U(\mathbb R)\), the
-matrix of \(u\) differs from the identity by a nilpotent matrix \(N\)
-with \(N^n=0\). The polynomial curve interpolating the nonnegative
-integral powers of \(u\) has, at the dual-number parameter, infinitesimal
-matrix
-\[
-\log(1+N)=\sum_{j=1}^{n}\frac{(-1)^{j-1}}{j}N^j.
-\]
-The real tangent comparison gives a unique Lie vector \(X\) with
-this infinitesimal matrix. Evaluating the power curve at one gives
-\(u\), and the matrix of that value is \(e^{D(X)}\) by the polynomial
-exponential formula. The matrix representation takes \(\exp X\)
-to the same matrix, hence \(\exp X=u\).
+**Proof.** Choose a closed matrix embedding with differential $D$. For $u\in U(\mathbb R)$ its
+matrix is $1+N$ with $N$ nilpotent. The polynomial interpolation of its powers gives a tangent
+vector with matrix $\log(1+N)$. For every Lie vector $X$ the matrix $D(X)$ is nilpotent by
+unipotence, and the matrix exponential of $D(X)$ is the image of $\exp_U X$ by naturality. The
+exponential and logarithm polynomials are inverse on nilpotent and unipotent matrices. Thus
+the Lie exponential has inverse $u\mapsto D^{-1}(\log u)$, with $D^{-1}$ taken on its image.
+Both maps are smooth since $D$ is injective and admits a linear left inverse. A real vector
+space is simply connected. $\square$
 
-For injectivity, let \(X\) and \(Y\) be Lie vectors with
-\(\exp X=\exp Y\). Their infinitesimal matrices are nilpotent.
-Each corresponding dual-number point is therefore the infinitesimal
-value of a polynomial power curve. Evaluating at one identifies the
-points interpolated by these curves with \(\exp X\) and \(\exp Y\).
-The curves agree at all nonnegative integers and hence coincide.
-Their values at the dual-number parameter coincide, so \(X=Y\).
-The inverse exponential is smooth because its composite with \(D\)
-is the displayed polynomial logarithm, and the injective linear map
-\(D\) admits a linear left inverse. The Lie algebra is a real vector
-space, and hence the diffeomorphism makes \(U(\mathbb R)\) simply connected.
-\(\square\)
+**Lemma (Haar measure under automorphisms).** Let $a$ be a smooth automorphism of a
+finite-dimensional real Lie group $U$ with smooth inverse. For every regular left Haar measure
+$\mu$ and every measurable $E\subseteq U$,
+$$
+\mu(a(E))=|\det(da_1)|\,\mu(E).
+$$
+In particular this holds for the unipotent real points above.
 
-**Proposition.** Let \(U\) be a smooth unipotent real algebraic
-group, and let \(a\) be a smooth automorphism of \(U(\mathbb R)\)
-with smooth inverse. For every regular left Haar measure \(\mu\)
-and every measurable set \(S\subseteq U(\mathbb R)\),
-\[
-\mu(a(S))=|\det(da_1)|\,\mu(S).
-\]
+**Proof.** Translate a positive density at $1$ to a left-invariant density $\omega$ on $U$.
+Since $a$ is a homomorphism, $a^*\omega$ is left invariant and its value at $1$ is
+$|\det(da_1)|\omega_1$. Integrate over $E$ and apply uniqueness of left Haar measure up to a
+positive scalar. $\square$
 
-**Proof.** Put \(E=\operatorname{Lie}(U(\mathbb R))\), and write
-\(L_x\) for left translation by \(\exp x\) in exponential coordinates.
-Let \(J(x)=D_0L_x\). Each \(L_x\) is a diffeomorphism, so
-\(\det J(x)\ne 0\). Transport the measure with density
-\(w(x)=|\det J(x)|^{-1}\) with respect to an additive Haar
-measure on \(E\) to \(U(\mathbb R)\). The density is positive and
-continuous. The resulting measure is finite on compact sets and positive
-on nonempty open sets. The chain rule for left translations gives
-\[
-J(L_x y)=(D_yL_x)J(y).
-\]
-Thus \(w(L_x y)|\det D_yL_x|=w(y)\), and the change-of-variables
-formula proves left invariance. The constructed measure is therefore
-a left Haar measure.
+**Corollary (Cartan conjugation).** Let $N$ be a smooth affine closed normal subgroup of a
+real group scheme $K$, $f:K\to G$ a homomorphism to a smooth affine real group, $p\in
+K(\mathbb R)$, and $q=f|_N$. Conjugation $c_p$ restricts to a smooth automorphism of
+$N(\mathbb R)$ with
+$$
+dq_1\,d(c_p)_1=\operatorname{Ad}(f(p))\,dq_1.
+$$
+Suppose $N$ is unipotent, $q$ is a closed immersion, and $\operatorname{Lie}(G(\mathbb R))$ is
+semisimple with split Cartan $\mathfrak a$. If $\operatorname{im}(dq_1)=\bigoplus_{\alpha\in
+S}\mathfrak g_\alpha$ for a set $S$ of roots and $f(p)=\exp Y$ with $Y\in\mathfrak a$, the
+Haar scaling factor of $c_p$ is $\exp(\sum_{\alpha\in S}\alpha(Y))$.
 
-In exponential coordinates \(a\) acts by the linear map \(T=da_1\).
-The identity \(T\circ L_x=L_{Tx}\circ T\) yields
-\(T J(x)=J(Tx)T\), hence \(w(Tx)=w(x)\). The change-of-variables formula
-now gives the displayed scale factor for the constructed measure.
-Apply the defining preimage formula for the Haar character to the
-image of a compact identity neighbourhood. The measure of the
-neighbourhood is finite and nonzero, so cancellation identifies the
-Haar character with \(|\det(da_1)|\). The defining formula then gives
-the same scale factor for every regular left Haar measure.
-\(\square\)
+**Proof.** Normality restricts conjugation by $p$ and by $p^{-1}$ to inverse algebraic
+morphisms of $N$. Differentiate $q(c_p(x))=f(p)q(x)f(p)^{-1}$. In the second assertion $dq_1$
+is injective, and $\operatorname{Ad}(\exp Y)$ acts by $e^{\alpha(Y)}$ on the one-dimensional
+root space $\mathfrak g_\alpha$. Take the product of these eigenvalues and apply the lemma.
+$\square$
 
-**Proposition.** Let \(N\) be a smooth affine closed normal subgroup of
-a real group scheme \(K\). Let \(f\colon K\to G\) be a homomorphism into
-a smooth affine real algebraic group, let \(p\in K(\mathbb R)\), and write
-\(q=f|_N\). Conjugation by \(p\) induces a smooth automorphism \(c_p\) of
-\(N(\mathbb R)\) with smooth inverse. Its differential satisfies
-\[
-dq_1\circ d(c_p)_1=\operatorname{Ad}(f(p))\circ dq_1.
-\]
+**Proposition (the modular character of a split extension).** Let $U,L,P$ be locally compact
+Hausdorff groups with $U,L$ second countable. Suppose homomorphisms $i:U\to P$, $s:L\to P$
+give a homeomorphism $(u,\ell)\mapsto i(u)s(\ell)$ and $i(U)$ is normal. Let $a_\ell$ be
+conjugation by $s(\ell)$ on $U$, and define $\delta(\ell)$ by $\mu_U(a_\ell
+E)=\delta(\ell)\mu_U(E)$. Write $\Delta_H(h)$ for the factor by which pushforward under right
+translation by $h$ scales a left Haar measure on $H$. Then
+$\Delta_P(s(\ell))=\delta(\ell)\Delta_L(\ell)$.
 
-**Proof.** Normality gives restrictions of conjugation by \(p\) and
-by \(p^{-1}\) to algebraic endomorphisms of \(N\). Their composites are
-the identity, since the inclusion of \(N\) into \(K\) is a monomorphism.
-Their maps on real points are therefore smooth inverse automorphisms.
-The equality \(q(c_p(x))=f(p)q(x)f(p)^{-1}\) holds for every
-\(x\in N(\mathbb R)\). Differentiate at the identity and apply the
-chain rule.
-\(\square\)
+**Proof.** For $0\le f\in C_c(U)$ of positive integral,
+$$
+\delta(\ell)=\frac{\int_U f(a_\ell^{-1}u)\,d\mu_U(u)}
+                   {\int_U f(u)\,d\mu_U(u)} .
+$$
+The action is continuous in multiplication coordinates. For $\ell$ in a compact neighbourhood
+the supports in the numerator lie in one compact set, so $\delta$ is continuous. Composition
+shows that it is multiplicative. In these coordinates
+$\delta(\ell)^{-1}\,d\mu_U(u)\,d\mu_L(\ell)$ is a left Haar measure. Left translation by
+$i(u_0)$ preserves the first measure, and translation by $s(\ell_0)$ has first-coordinate
+pushforward factor $\delta(\ell_0)^{-1}$, cancelled by the change of density in the second
+coordinate. Right translation by $s(\ell_0)$ fixes $u$ and right-translates $\ell$. Its
+pushforward therefore scales the product density by $\delta(\ell_0)\Delta_L(\ell_0)$.
+$\square$
 
-**Corollary.** Retain the hypotheses and notation of the preceding
-proposition. Suppose that \(N\) is unipotent, that \(q\) is a closed
-immersion, and that \(\operatorname{Lie}(G(\mathbb R))\) is semisimple with
-split Cartan subalgebra \(\mathfrak a\). Let \(S\) be a set of roots for
-\(\mathfrak a\), and suppose that the image of \(dq_1\) is the sum of the
-root spaces for \(S\). If \(Y\in\mathfrak a\) and \(f(p)=\exp Y\), then
-conjugation by \(p\) scales every regular left Haar measure \(\mu\) on
-\(N(\mathbb R)\) by
-\[
-\mu(c_p(E))=\exp\!\left(\sum_{\alpha\in S}\alpha(Y)\right)\mu(E)
-\]
-for every measurable subset \(E\) of \(N(\mathbb R)\).
+**Corollary (normalization on the inducing Cartan).** For the specialization splitting
+$U\rtimes L\simeq P$, multiplication induces a homeomorphism on real points with their
+regular-function topologies. In the imaginary-parameter filtration assume the locally compact
+and second countable hypotheses above and the prescribed positive-root differential image of
+$U$. Put
+$$
+\rho_U=\tfrac12\sum_{\operatorname{Im}\nu(\alpha^\vee)>0}\alpha .
+$$
+For every $Y\in\mathfrak a$ there is a unique $\ell_Y\in L(\mathbb R)$ mapping to $\exp Y$.
+Its conjugation on $U(\mathbb R)$ has Haar factor $e^{2\rho_U(Y)}$, its Levi modular character
+is $1$, and
+$$
+\Delta_{P(\mathbb R)}(s(\ell_Y))=e^{2\rho_U(Y)},\qquad
+\Delta_{P(\mathbb R)}(s(\ell_Y))^{1/2}=e^{\rho_U(Y)}.
+$$
 
-**Proof.** The differential \(dq_1\) is injective because \(q\) is a closed
-immersion between smooth groups. The preceding proposition identifies
-\(d(c_p)_1\), through \(dq_1\), with the restriction of
-\(\operatorname{Ad}(\exp Y)\) to the sum of the root spaces for \(S\).
-The determinant on that sum is \(\exp(\sum_{\alpha\in S}\alpha(Y))\).
-This scalar is positive, so the absolute-determinant formula for Haar
-measure gives the assertion.
-\(\square\)
-
-**Corollary.** Retain the hypotheses on \(G\) and \(\mathfrak a\) of
-the preceding corollary. Let \(\nu\colon\mathfrak a\to\mathbb C\) be a
-real-linear functional, and let \(P\) be the weight-filtration subgroup with
-specialization kernel \(U\) and Levi subgroup \(L=Z_G(\exp H_\nu)\),
-where \(H_\nu\) is the Killing-form dual of the imaginary part of
-\(\nu\). Suppose that the Lie algebra of \(U(\mathbb R)\) maps onto the
-sum of the root spaces for which \(\operatorname{Im}\nu(\alpha^\vee)>0\).
-For every \(Y\in\mathfrak a\), there is a point of \(L(\mathbb R)\) with
-image \(\exp Y\) in \(G(\mathbb R)\). Its conjugation action on
-\(U(\mathbb R)\) has Haar factor
-\[
-\exp\!\left(\sum_{\operatorname{Im}\nu(\alpha^\vee)>0}\alpha(Y)\right).
-\]
-
-**Proof.** The elements \(Y\) and \(H_\nu\) belong to the abelian Cartan
-subalgebra. Thus \(\exp Y\) commutes with \(\exp(tH_\nu)\) for every
-\(t\in\mathbb R\). By the real-point description of \(L\), it has a
-preimage in \(L(\mathbb R)\), and the Levi inclusion gives its image in
-\(P(\mathbb R)\). Apply the preceding corollary with \(N=U\) and the
-specified set of positive roots.
-\(\square\)
-
-**Proposition.** Let \(U,L,P\) be locally compact Hausdorff topological
-groups, with \(U\) and \(L\) second countable. Let
-\(i\colon U\to P\) and \(s\colon L\to P\) be homomorphisms such that
-\((u,\ell)\mapsto i(u)s(\ell)\) is a homeomorphism from \(U\times L\)
-onto \(P\), and suppose that \(i(U)\) is normal in \(P\). For
-\(\ell\in L\), let \(a_\ell\) denote the automorphism of \(U\) induced by
-conjugation by \(s(\ell)\), and define \(\delta(\ell)>0\) by
-\(\mu_U(a_\ell(E))=\delta(\ell)\mu_U(E)\) for every Borel subset \(E\) of
-\(U\), where \(\mu_U\) is a left Haar measure. For any locally compact
-group \(H\), let \(\Delta_H(h)\) denote the factor by which the
-pushforward under right translation by \(h\) scales left Haar measure.
-Then
-\[
-\Delta_P(s(\ell))=\delta(\ell)\Delta_L(\ell)
-\qquad(\ell\in L).
-\]
-
-**Proof.** The multiplication coordinates give joint continuity of
-\((\ell,u)\mapsto a_\ell(u)\), and \(a_\ell^{-1}=a_{\ell^{-1}}\). The
-function \(\delta\) is multiplicative by composition of automorphisms.
-For a nonnegative continuous function \(f\) of compact support on \(U\)
-with positive Haar integral, one has
-\[
-\delta(\ell)=
-\frac{\int_U f(a_\ell^{-1}(u))\,d\mu_U(u)}
-     {\int_U f(u)\,d\mu_U(u)}.
-\]
-On any compact neighbourhood of a point of \(L\), the supports in the
-numerator lie in the compact image of that neighbourhood times the
-support of \(f\) under evaluation of \(a_\ell\). Continuity of the
-parametric integral gives continuity of \(\delta\).
-
-Let \(\mu_L\) be a left Haar measure on \(L\). In the multiplication
-coordinates put \(d\eta(u,\ell)=\delta(\ell)^{-1}\,d\mu_U(u)\,d\mu_L(\ell)\).
-The density is positive and continuous, so \(\eta\) is positive on
-nonempty open sets and finite on compact sets. Left translation by
-\(i(u_0)\) preserves the measure in the \(U\) coordinate. Left translation
-by \(s(\ell_0)\) acts by \(a_{\ell_0}\) in the \(U\) coordinate and by
-left translation by \(\ell_0\) in the \(L\) coordinate. The pushforward
-factors are \(\delta(\ell_0)^{-1}\) in the first coordinate and
-\(\delta(\ell_0)\) in the second. Hence \(\eta\) is a left Haar measure.
-Right translation by \(s(\ell_0)\) fixes the \(U\) coordinate and sends
-\(\ell\) to \(\ell\ell_0\). Its pushforward on \(\mu_L\) contributes
-\(\Delta_L(\ell_0)\), and the transformed density contributes
-\(\delta(\ell_0)\). The displayed formula follows.
-\(\square\)
-
-**Corollary.** For the specialization splitting above, multiplication
-is a homeomorphism \(U(\mathbb R)\times L(\mathbb R)\to P(\mathbb R)\)
-in the regular-function topologies.
-
-**Proof.** The scheme product isomorphism gives the stated bijection on
-real points. Multiplication and the subgroup morphisms are continuous.
-Each component of the inverse is obtained by evaluating a scheme
-morphism on real points. Such evaluation is continuous because pulling
-back a global regular function commutes with its evaluation.
-\(\square\)
-
-**Corollary.** Retain the hypotheses on the imaginary-parameter
-specialization and the radical's Lie algebra in the Cartan conjugation
-formula. Suppose that the real points of the radical and Levi are
-second countable and locally compact, and that the real points of \(P\)
-are locally compact. Let \(\ell_Y\in L(\mathbb R)\) be the Levi point
-over \(\exp Y\), and write \(s\) for the Levi inclusion. Then
-\[
-\Delta_{P(\mathbb R)}(s(\ell_Y))=
-\exp\!\left(\sum_{\operatorname{Im}\nu(\alpha^\vee)>0}\alpha(Y)\right)
-\Delta_{L(\mathbb R)}(\ell_Y).
-\]
-
-**Proof.** Normality gives conjugation automorphisms of the radical for
-every point of the Levi. Use the specialization homeomorphism in the
-split-extension formula. The Cartan conjugation formula supplies the
-Haar factor for \(\ell_Y\).
-\(\square\)
-
-**Proposition.** Retain the hypotheses and notation of the preceding
-corollary. For every \(Y\in\mathfrak a\), the point
-\(\ell_Y\in L(\mathbb R)\) above \(\exp Y\) satisfies
-\(\Delta_{L(\mathbb R)}(\ell_Y)=1\).
-
-**Proof.** If \(Y\) belongs to the central Cartan subspace of the
-imaginary-parameter Lie centralizer, then \(Y\) commutes with the
-differential image of \(\operatorname{Lie}(L(\mathbb R))\). The
-inclusion intertwines the exponentials. Hence \(\ell_Y\) commutes with
-the exponentials of Levi Lie algebra vectors. The Levi exponential
-maps an open neighbourhood of zero homeomorphically onto an open
-identity neighbourhood. Inner conjugation by \(\ell_Y\) fixes a compact
-identity neighbourhood contained in this open set. The Haar measure of
-the compact neighbourhood is positive and finite, so its conjugation
-Haar factor is one. This factor is the modular character of
-\(\ell_Y\), since the inverse of inner conjugation is left translation
-by \(\ell_Y^{-1}\) followed by right translation by \(\ell_Y\).
-
-Now let \(\alpha\) be a root with
-\(\operatorname{Im}\nu(\alpha^\vee)=0\). The positive and negative
-\(\alpha\)-root vectors of a rank-one triple commute with \(H_\nu\).
-The quarter rotation of the integrated rank-one homomorphism therefore
-centralizes \(\exp(\mathbb R H_\nu)\) and lies in \(L(\mathbb R)\).
-Its adjoint action sends \(\alpha^\vee\) to \(-\alpha^\vee\).
-Consequently it conjugates the point above \(\exp(t\alpha^\vee)\)
-to its inverse for every \(t\in\mathbb R\). The modular character is
-a positive conjugation-invariant multiplicative character, so its
-value at each such point is one.
-
-Exponentiation is additive into the group on the abelian Cartan, and
-its lift to the Levi is unique because the Levi inclusion is injective.
-The modular character is thus one on the exponentials of the span of
-the selected coroots. This span and the central Cartan subspace are
-complementary, which proves the assertion for every \(Y\).
-\(\square\)
-
-**Corollary.** With the same notation, put
-\[
-\rho_U=\frac12\sum_{\operatorname{Im}\nu(\alpha^\vee)>0}\alpha.
-\]
-For every \(Y\in\mathfrak a\), the modular character of \(P(\mathbb R)\)
-at \(s(\ell_Y)\) is \(\exp(2\rho_U(Y))\). Its positive square root,
-which gives the normalization on these Cartan exponentials, is
-\(\exp(\rho_U(Y))\).
-
-**Proof.** Substitute the Levi modular value in the split-extension
-formula. The square-root identity follows from the positivity of the
-real exponential.
-\(\square\)
+**Proof.** Multiplication and its inverse are morphisms of schemes and hence continuous on
+real points in the stated topologies. Since $[Y,H_\nu]=0$, $\exp Y$ belongs to the real
+centralizer, and the Levi inclusion is injective. Apply the Cartan conjugation formula to its
+action on $U$. On the Levi Lie algebra the Cartan contributes determinant one and each Levi
+root occurs with its negative. Thus $\operatorname{Ad}(\ell_Y)$ has determinant one. The Haar
+lemma shows that conjugation by $\ell_Y$ preserves Levi Haar measure. Left invariance then
+gives $\Delta_L(\ell_Y)=1$. Substitution in the split-extension formula gives both identities.
+$\square$
 
 **Corollary.** Let \(G\) be a smooth affine real algebraic group, let
 \(A\hookrightarrow G\) be a closed split torus, and let \(H\) belong to

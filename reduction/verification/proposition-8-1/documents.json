@@ -1,0 +1,187 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "count": "Physical Markdown lines. Word counts are whitespace-delimited.",
+  "files": {
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/complex_parameter_reduction.md": {
+      "reference_lines": 591,
+      "compact_lines": 134,
+      "reference_words": 4686,
+      "compact_words": 1159,
+      "source_sha256": "0549a24aee149610ce5b36296823f0e6910ad4565372753fbe4c1fa4bb600d70",
+      "working_lines_before_edit": 593,
+      "working_words_before_edit": 4743
+    },
+    "docs/knowledge/paper/08.md": {
+      "reference_lines": 276,
+      "compact_lines": 25,
+      "reference_words": 10988,
+      "compact_words": 684,
+      "source_sha256": "0e649e6564a075b7dbd4a051405c7eb7eb52d0402418d1fb98f60c8620fc3863",
+      "working_lines_before_edit": 276,
+      "working_words_before_edit": 10988
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/cocharacter_conjugation.md": {
+      "reference_lines": 2012,
+      "compact_lines": 1053,
+      "reference_words": 12511,
+      "compact_words": 7257,
+      "source_sha256": "5c5faa9808265b0032bb3e64396c5dbb0ffc0a6ed0cc4dbe6eecc6678b1d9bab",
+      "working_lines_before_edit": 2012,
+      "working_words_before_edit": 12511
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_induction_stages.md": {
+      "reference_lines": 556,
+      "compact_lines": 478,
+      "reference_words": 3763,
+      "compact_words": 3322,
+      "source_sha256": "449c6a279b92f3b3ef8b076704009555e2b38bf2fcb24a4d54892de81e22355d",
+      "working_lines_before_edit": 556,
+      "working_words_before_edit": 3763
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_unitarity.md": {
+      "reference_lines": 466,
+      "compact_lines": 249,
+      "reference_words": 3288,
+      "compact_words": 1925,
+      "source_sha256": "3f4f64cc5e8c990e9234758685d91201088e03fcdd01440b2981b49a6ef67a38",
+      "working_lines_before_edit": 466,
+      "working_words_before_edit": 3288
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_induction_haar_pairing.md": {
+      "reference_lines": 1040,
+      "compact_lines": 310,
+      "reference_words": 6498,
+      "compact_words": 2206,
+      "source_sha256": "8ea87893f961f9ce6c8be1728d8c0ee5f82179d383c73667cbf1c4dd8a73b3bb",
+      "working_lines_before_edit": 1040,
+      "working_words_before_edit": 6498
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/split_central_character_unitarity.md": {
+      "reference_lines": 137,
+      "compact_lines": 81,
+      "reference_words": 799,
+      "compact_words": 613,
+      "source_sha256": "e54b5885e487fc3e64c8ad705a4f35706de2581493ec093acb7d5e04c267bb43",
+      "working_lines_before_edit": 137,
+      "working_words_before_edit": 799
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/distinguished_paired_quotients.md": {
+      "reference_lines": 187,
+      "reference_words": 1236,
+      "working_lines_before_edit": 187,
+      "working_words_before_edit": 1236,
+      "compact_lines": 86,
+      "compact_words": 578,
+      "source_sha256": "7aca591fc2ae4a69f2d6f2a0637780c4165d5edc872a924d717c4f061c1155ea"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_parameter_group_centralizer.md": {
+      "reference_lines": 1000,
+      "reference_words": 6926,
+      "working_lines_before_edit": 1000,
+      "working_words_before_edit": 6926,
+      "compact_lines": 569,
+      "compact_words": 4088,
+      "source_sha256": "3a79247f119f1b59487e0547758807646db000cb386eb9d46f101324ea88e040"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_parabolic_inducing_action.md": {
+      "reference_lines": 291,
+      "reference_words": 1826,
+      "working_lines_before_edit": 291,
+      "working_words_before_edit": 1826,
+      "compact_lines": 164,
+      "compact_words": 1055,
+      "source_sha256": "28d6aec636772bb17b5fa7dd30bef6477a4482a99dadc3567839af1ae1b88f38"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/parabolic_compact_differential.md": {
+      "reference_lines": 449,
+      "reference_words": 2698,
+      "working_lines_before_edit": 449,
+      "working_words_before_edit": 2698,
+      "compact_lines": 386,
+      "compact_words": 2327,
+      "source_sha256": "98141aee9dc7879b6748b17f604a40fe63b91df8ccda6cfe9125cb885ff6771d"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md": {
+      "reference_lines": 996,
+      "reference_words": 6946,
+      "working_lines_before_edit": 996,
+      "working_words_before_edit": 6946,
+      "compact_lines": 716,
+      "compact_words": 5276,
+      "source_sha256": "389bed86e614be6f07ce7617d73d0301cf0ac02f78689e4d981cb04ad6181485"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_levi_cartan.md": {
+      "reference_lines": 1335,
+      "reference_words": 9337,
+      "working_lines_before_edit": 1335,
+      "working_words_before_edit": 9337,
+      "compact_lines": 641,
+      "compact_words": 5035,
+      "source_sha256": "07bb4e54231578cc57268b782ca0ef06222190257039898d0c5e8f3ce12026a7"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/enveloping_hermitian_adjoint.md": {
+      "reference_lines": 320,
+      "reference_words": 1745,
+      "working_lines_before_edit": 320,
+      "working_words_before_edit": 1745,
+      "compact_lines": 242,
+      "compact_words": 1429,
+      "source_sha256": "d29588292e236b6248538cd851396978980ae638a3800933381be9e71b4ae057"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_coinduction_exactness.md": {
+      "reference_lines": 123,
+      "reference_words": 754,
+      "working_lines_before_edit": 123,
+      "working_words_before_edit": 754,
+      "compact_lines": 80,
+      "compact_words": 518,
+      "source_sha256": "19ad92f520dbfd49c2f1d04316de83613787eb9ddb7aff76411d3c1552bd9a15"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/algebraic_imaginary_centralizer.md": {
+      "reference_lines": 209,
+      "reference_words": 1267,
+      "working_lines_before_edit": 209,
+      "working_words_before_edit": 1267,
+      "compact_lines": 104,
+      "compact_words": 657,
+      "source_sha256": "b746a4bfcade1446d79f736e196cd7b2f023d64f8803c026935b31cb3c5bab6b"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_parameter_centralizer.md": {
+      "reference_lines": 133,
+      "reference_words": 609,
+      "working_lines_before_edit": 133,
+      "working_words_before_edit": 609,
+      "compact_lines": 79,
+      "compact_words": 367,
+      "source_sha256": "f6622ae8d34313f1e591d7d4f13e2874b675e1598dc3062a1e7bae80438ea3e9"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_levi_components.md": {
+      "reference_lines": 95,
+      "reference_words": 531,
+      "working_lines_before_edit": 95,
+      "working_words_before_edit": 531,
+      "compact_lines": 66,
+      "compact_words": 331,
+      "source_sha256": "789a05d0856a2480f5e64cb7b8281511da45fcf9a33c8e7689a2adf494b9f38e"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/coinduced_transitivity.md": {
+      "reference_lines": 58,
+      "reference_words": 273,
+      "working_lines_before_edit": 58,
+      "working_words_before_edit": 273,
+      "compact_lines": 49,
+      "compact_words": 208,
+      "source_sha256": "5209e7f0d7c308e111311bdce8ea58780103d8f6d71c95560eacedea6231f63f"
+    },
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_coinduction_image.md": {
+      "reference_lines": 45,
+      "reference_words": 211,
+      "working_lines_before_edit": 45,
+      "working_words_before_edit": 211,
+      "compact_lines": 34,
+      "compact_words": 141,
+      "source_sha256": "6a6aa9b82c6fd60ec1c6685400d7d508c8d3cc3b2475337cdb172c412c325cbb"
+    }
+  },
+  "section_8_lean_links_preserved_in_paper_or_nodes_or_reference_register": 362
+}

@@ -24,10 +24,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRotationEndpoint
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviNormalizedRootData
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRootFamily
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGenuineReflection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGenuineOrbit
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviLinearReflection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviLinearOrbit
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGroupInvolution
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanLogarithm
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCoverIntersections
@@ -151,10 +147,6 @@ lean:
   - Langlands.RealCoveringGroups.isNormalizedRootRotation_of_smooth_lift
   - Langlands.RealCoveringGroups.exists_normalized_root_datum_imaginaryParameterLevi
   - Langlands.RealCoveringGroups.exists_normalized_root_family_imaginaryParameterLevi
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_simpleReflection
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_negConj
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_simpleReflection
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_negConj
   - Langlands.RealCoveringGroups.exists_mulAut_imaginaryParameterGroupCentralizer
   - Langlands.RealCoveringGroups.le_imaginaryParameterGroupCentralizer_of_cartan
   - Langlands.RealCoveringGroups.levi_cartanSubgroups_eq_comap
@@ -180,559 +172,219 @@ source:
 
 # The Group Centralizer of the Imaginary Parameter
 
-**Proposition.** Let $J$ be a real Lie subgroup whose differential
-image is the imaginary-parameter Lie centralizer for $\nu$. Let
-$\alpha$ be a root whose coroot has real $\nu$-value. Suppose
-$\phi\colon\mathfrak{sl}_2(\mathbb R)\to\mathfrak g$ takes the upper
-and lower generators into the root spaces for $\alpha$ and
-$-\alpha$, respectively. Then the image of $\phi$ lies in the Lie
-centralizer. Every smooth homomorphism $\Phi\colon\mathrm{SL}_2(\mathbb
-R)\to G$ with differential $\phi$ factors smoothly through $J$.
-For a smooth homomorphism $i\colon K\to G$, a normalized root rotation
-in $K$ with projected generator $\phi(E-F)$ takes values in
-$i^{-1}(J)$. If that inverse image has an immersed Lie subgroup
-structure, the restricted rotation is smooth with the same
-projected generator.
+**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_parameter_group_centralizer.md).
 
-**Proof.** The roots $\alpha$ and $-\alpha$ vanish on the
-Killing-form dual of the imaginary part. The images of the upper
-and lower generators therefore commute with that dual, as does their
-bracket. These three matrices span $\mathfrak{sl}_2(\mathbb R)$.
-The differential image of $\Phi$ lies in that of $J$, and the local
-exponential followed by connectedness of $\mathrm{SL}_2(\mathbb R)$
-gives the group image inclusion. The resulting homomorphism to $J$
-is continuous and hence smooth. The projected compact rotation is
-the exponential of a multiple of $\phi(E-F)$. Naturality of the
-exponential puts each projected value in $J$. The rotation into
-the inverse image is continuous and is smooth by the immersion
-hypothesis. Its projection to $G$ is unchanged, so the projected
-generator agrees. $\square$
 
-**Lemma.** For any complex inducing parameter $\nu$ and any base
-$\Delta$ of the roots, there is a Weyl translate of $\nu$ whose
-imaginary part is nonnegative on all simple coroots of $\Delta$.
+**Definition.** For a finite-dimensional real Lie group $G$ with Lie algebra $\mathfrak g$ and
+$Z\in\mathfrak g$, put $C_Z=Z_G(\{\exp(tZ):t\in\mathbb R\})$. For a semisimple $\mathfrak g$
+with split Cartan subalgebra $\mathfrak a$ and a real-linear $\eta:\mathfrak a\to\mathbb C$,
+let $H_\eta$ be the Killing-form dual of $\operatorname{Im}\eta$ on $\mathfrak a$. The
+imaginary-parameter Levi is $L=C_{H_\eta}$. The Lie algebra centralizer is described in
+[[node:unitary_shimura.imaginary_parameter_centralizer|the imaginary-parameter centralizer theorem]].
 
-**Proof.** Write $f=\operatorname{Im}\nu$. Choose $w\in W$ maximizing
-$\sum_{\beta>0} f((w\beta)^\vee)$. For $\alpha\in\Delta$, replacing
-$w$ by $ws_\alpha$ negates the term $f((w\alpha)^\vee)$ and permutes
-the other terms. Maximality gives $f((w\alpha)^\vee)\geq 0$. In the
-original inducing parameter action these are the imaginary simple
-coroot evaluations of $w^{-1}\cdot\nu$. $\square$
+**Proposition (the centralizer).** We have $C_Z=\{g:\operatorname{Ad}(g)Z=Z\}$. If $G$ admits
+a faithful smooth representation into the units of a real Banach algebra, the velocities at
+the identity of curves in $C_Z$ form $\ker(\operatorname{ad}Z)$. This applies in particular to
+the real points of a smooth affine real algebraic group.
 
-**Proposition.** Let $\Phi$ be a finite reduced crystallographic root
-system with base $\Delta$ and Weyl group $W$. Let $f$ be a real linear
-functional on the coroot space with $f(\alpha^\vee)\geq 0$ for every
-$\alpha\in\Delta$. Then the stabilizer of $f$ in $W$ is generated by
-the reflections $s_\alpha$ for which $\alpha\in\Delta$ and
-$f(\alpha^\vee)=0$.
-
-**Proof.** The reflection formula shows that every indicated reflection
-fixes $f$. Conversely, let $w\in W$ fix $f$. If $w\ne 1$, there is a simple
-root $\alpha$ such that $w\alpha$ is negative. Every positive coroot is
-a nonnegative integral combination of simple coroots. Thus
-$f(\alpha^\vee)\geq 0$ and $f((w\alpha)^\vee)\leq 0$. The stabilizer
-condition equates these two values, so both vanish. Right multiplication
-by $s_\alpha$ preserves $f$ and decreases by one the number of positive
-roots sent to negative roots. Induction on that number proves that $w$
-belongs to the indicated subgroup. $\square$
-
-**Corollary.** Suppose the imaginary part of a complex inducing parameter
-$\nu$ is dominant and $\nu=w\cdot(-\overline{\nu})$ for some $w\in W$.
-Then $w$ belongs to the subgroup generated by the simple reflections
-of the imaginary-parameter Levi. For a fixed family of representations
-of this Levi having distinguished quotients at all parameters, an
-isomorphism for the compact and Lie algebra actions at each such simple
-reflection gives an isomorphism of the distinguished quotients at
-$\nu$ and $-\overline{\nu}$.
-
-**Proof.** Taking imaginary parts shows that $w$ fixes
-$\operatorname{Im}\nu$. The proposition gives an expression for $w$
-in the indicated simple reflections. Compose the isomorphisms along
-that expression and use uniqueness of the distinguished quotient at
-each intermediate parameter. $\square$
-
-Let \(G\) be a finite-dimensional real Lie group with Lie algebra
-\(\mathfrak g\). For \(Z\in\mathfrak g\), let \(C_Z\) be the centralizer
-in \(G\) of \(\{\exp(tZ):t\in\mathbb R\}\). By the ambient tangent set
-at the identity of a subgroup we mean the velocities at zero of ambient
-curves through the identity whose images lie in the subgroup.
-
-**Proposition.** An element \(g\) belongs to \(C_Z\) if and only if
-\(\operatorname{Ad}(g)Z=Z\). If \(G\) admits a faithful smooth
-representation into the units of a real Banach algebra, the ambient
-tangent set of \(C_Z\) is \(\{X\in\mathfrak g:[Z,X]=0\}\).
-
-**Proof.** Conjugation transports \(\exp(tZ)\) to
-\(\exp(t\operatorname{Ad}(g)Z)\). Equality of the two curves implies equality
-of their derivatives at zero. Conversely, equality of the generators gives
-equality of the curves. Let \(r\) be the faithful representation. If
-\(\gamma\) is a curve in \(C_Z\) with velocity \(X\) at the identity,
-then \(r(\gamma(t))\) commutes with \(dr(Z)\). Differentiation at zero
-gives \([dr(X),dr(Z)]=0\). The differential is injective because the
-kernel is trivial. Thus \([Z,X]=0\). Conversely, if the bracket vanishes,
-the two generators commute in the faithful representation and hence so do
-their exponentials. The curve \(t\mapsto\exp(tX)\) belongs to \(C_Z\).
-\(\square\)
-
-**Corollary.** For the original real-point group of a smooth affine real
-algebraic group with semisimple Lie algebra, take \(Z=H_\nu\), the
-[[node:unitary_shimura.imaginary_parameter_centralizer|Killing-form dual of the imaginary part]]
-relative to a splitting Cartan. The ambient tangent set of \(C_{H_\nu}\)
-is the Lie centralizer of \(H_\nu\).
-
-**Proof.** The real-point group admits a faithful continuous matrix
-representation. A continuous homomorphism between finite-dimensional real
-Lie groups is smooth. Apply the proposition. \(\square\)
-
-The identification with the algebraic standard Levi subgroup and its
-simple factors is a separate assertion.
-
-**Proposition.** Suppose that the Lie algebra of \(G\) is semisimple and
-that \(\mathfrak a\) is a splitting Cartan subalgebra. Let
-\(\nu\colon\mathfrak a\to\mathbb C\) be real-linear. If \(g\in G\)
-normalizes \(\mathfrak a\) and
-\[
-\nu\circ\operatorname{Ad}(g)|_{\mathfrak a}=-\overline{\nu},
-\]
-then \(g\in C_{H_\nu}\).
-
-**Proof.** Taking imaginary parts shows that the restriction of
-\(\operatorname{Ad}(g)\) to \(\mathfrak a\) preserves
-\(\operatorname{Im}\nu\). The
-[[node:unitary_shimura.imaginary_parameter_centralizer|Killing form calculation]]
-therefore gives \(\operatorname{Ad}(g)H_\nu=H_\nu\). Equivariance of
-the exponential under conjugation shows that \(g\) commutes with
-\(\exp(tH_\nu)\) for every \(t\in\mathbb R\). \(\square\)
-
-**Corollary.** Let $c\colon\mathfrak a\xrightarrow{\sim} A$ be the
-real linear identification with the inducing coordinates, and let
-$\nu\colon A\to\mathbb C$ be a real-linear parameter. For a Weyl
-element $w$, write $w^\vee$ for the coweight action on $\mathfrak a$.
-The inducing parameter action is
-$w\cdot\nu=\nu\circ c\circ w^\vee\circ c^{-1}$.
-If $\nu=w\cdot(-\overline\nu)$, every $g\in G$ inducing $w^\vee$
-on $\mathfrak a$ belongs to $C_{H_{\nu\circ c}}$.
-
-**Proof.** Precompose the parameter identity with $c$ and apply
-negative conjugation. Its involutivity gives
-$(\nu\circ c)\circ w^\vee=-\overline{\nu\circ c}$.
-The preceding proposition applies to $\nu\circ c$. $\square$
-
-**Corollary.** Under the hypotheses of the preceding corollary,
-suppose that each root reflection on $\mathfrak a$ is induced by
-the adjoint action of an element of the chosen compact subgroup
-$K$. Then there exists $k\in K\cap C_{H_{\nu\circ c}}$ inducing
-$w^\vee$ on $\mathfrak a$.
-
-**Proof.** The root reflections generate the Weyl group. A product
-of their compact representatives therefore induces $w^\vee$. Its
-membership in $C_{H_{\nu\circ c}}$ follows from the preceding
-corollary. $\square$
-
-**Proposition.** Let $i\colon K_0\to L$ and $j\colon L\to G$ be
-smooth Lie group homomorphisms, and suppose that $dj$ is injective.
-Let $\psi\colon\mathfrak{sl}_2(\mathbb R)\to\mathfrak l$ be a Lie
-homomorphism and set $\phi=dj\circ\psi$. If a smooth one-parameter
-subgroup $r\colon\mathbb R\to K_0$ has derivative under $j\circ i$
-equal to $\phi(E-F)$, then its derivative under $i$ is $\psi(E-F)$.
-Here $E$ and $F$ are the upper and lower off-diagonal matrix units.
-
-**Proof.** By the chain rule, applying $dj$ to the derivative under
-$i$ gives $\phi(E-F)=dj(\psi(E-F))$. Injectivity gives the equality.
+**Proof.** Conjugation of $\exp(tZ)$ by $g$ gives $\exp(t\operatorname{Ad}(g)Z)$.
+Differentiation at zero proves the first assertion. Differentiating
+$\operatorname{Ad}(g(t))Z=Z$ along a curve in $C_Z$ gives $[g'(0),Z]=0$. Conversely, if
+$[X,Z]=0$, then $\operatorname{Ad}(\exp(tX))Z=\exp(t\operatorname{ad}X)Z=Z$. A faithful
+algebraic matrix representation induces a faithful smooth representation on real points.
 $\square$
 
-**Lemma.** Let $B,J,K$ be subgroups of $G$, and let $r_J$ be the
-restriction to $J\cap K$ of a rotation $r$ in $K$. If $r(\pi)\in B$,
-then $r_J(\pi)\in B\cap J$. If every element of $B\cap K$ conjugates
-$r(t)$ to $r(t)$ or to $r(-t)$ with a sign independent of $t$, the same
-holds for every element of $B\cap J\cap K$ acting on $r_J$.
+**Corollary (representatives).** If $g$ normalizes $\mathfrak a$ and
+$\eta\circ\operatorname{Ad}(g)|_{\mathfrak a}=-\overline{\eta}$, then $g\in L$. In real-linear
+coordinates $c:\mathfrak a\overset\sim\longrightarrow V$, let $w\cdot\nu=\nu\circ c\circ
+w^\vee\circ c^{-1}$, where $w^\vee$ acts on $\mathfrak a$. If $\nu=w\cdot(-\overline\nu)$,
+every representative of $w^\vee$ lies in $C_{H_{\nu\circ c}}$. If the root reflections have
+representatives in $K$, one can choose a representative in $K\cap C_{H_{\nu\circ c}}$.
 
-**Proof.** The restricted rotation has image $r$ in $G$. The endpoint
-therefore belongs to both $B$ and $J$. For $x\in B\cap J\cap K$, apply
-the given conjugation identity to its image in $B\cap K$. Both sides
-belong to $J\cap K$, whose inclusion in $G$ is injective. $\square$
+**Proof.** The imaginary part is invariant and the Killing form is invariant under
+$\operatorname{Ad}(g)$, so $\operatorname{Ad}(g)H_\eta=H_\eta$. The parameter identity gives
+the first assertion with $\eta=\nu\circ c$. A product of compact representatives represents
+the product of their reflections. $\square$
 
-**Corollary.** The derivative of the restricted rotation at zero
-exhibits $\psi(E-F)$ in the image of the compact subgroup differential.
-Together with the Cartan, root-space, and involution identities for
-$\psi$, this gives the normalized root homomorphism on the Levi.
-If the rotation is transported by an injective smooth group homomorphism
-onto the original curve, the one-parameter law follows by injectivity
-and the projected derivative follows from equality of the projected
-curves.
+**Lemma (dominance and stabilizer).** Let $\Delta$ be a base of a finite reduced
+crystallographic root system with Weyl group $W$. Every real functional $f$ on the coroot
+space has a dominant translate. If $f$ is dominant, its stabilizer is generated by the simple
+reflections $s_\alpha$ with $f(\alpha^\vee)=0$.
 
-**Proof.** Apply the chain rule to the compact subgroup homomorphism
-and the restricted curve at zero. The transported derivative is the
-same because the projected curves agree pointwise. $\square$
+**Proof.** Choose $w$ maximizing $\sum_{\beta>0}f((w\beta)^\vee)$. Right multiplication by
+$s_\alpha$ negates the term indexed by $\alpha$ and permutes the others. Thus
+$f((w\alpha)^\vee)\ge0$ for every simple $\alpha$. Now suppose $f$ is dominant. The indicated
+reflections fix $f$ by the reflection formula. If $u\ne1$ fixes $f$, choose a simple $\alpha$
+with $u\alpha<0$. Dominance and invariance give $0\le f(\alpha^\vee)=f((u\alpha)^\vee)\le0$.
+Then $us_\alpha$ fixes $f$ and has smaller length. Induction proves the assertion. $\square$
 
-**Proposition.** Under the indicated Lie subgroup, Cartan, and
-involution hypotheses, the original normalized root family restricts
-to a normalized root family for the imaginary-parameter Levi.
-For each Levi root, the corresponding compact rotation maps
-pointwise to the original compact rotation, its value at $\pi$
-belongs to the finite Cartan of the Levi cover, and its integrated
-rank-one homomorphism maps to the original integrated homomorphism.
+**Proposition (restriction of rank-one data).** Let $j:J\hookrightarrow G$ be a Lie subgroup
+with the subgroup topology, smooth inclusion and differential image
+$\ker(\operatorname{ad}H_\eta)$. Let $\alpha$ have real coroot value under $\eta$, and let
+$\phi:\mathfrak{sl}_2(\mathbb R)\to\mathfrak g$ carry the upper and lower matrix units $E,F$
+into $\mathfrak g_\alpha,\mathfrak g_{-\alpha}$. Every smooth homomorphism
+$\mathrm{SL}_2(\mathbb R)\to G$ with differential $\phi$ factors smoothly through $J$. For any
+smooth homomorphism from a compact Lie group to $G$, a normalized rotation projecting to the
+one-parameter subgroup with generator $\phi(E-F)$ takes values in the inverse image of $J$. If
+that inverse image carries the prescribed immersed Lie subgroup structure, its restricted
+rotation is smooth.
 
-**Proof.** Use the root bijection to associate to each Levi root a
-retained ambient root. The original compact rotation projects to
-the exponential of the ambient compact generator, which is the
-image of the Levi generator. Exponential naturality places that
-projection in the Levi. The resulting continuous one-parameter
-subgroup of the Levi compact cover is smooth. Differentiation under
-the injective Levi differential gives the original generator and
-therefore the prescribed Levi normalization. The endpoint belongs
-to the restricted finite Cartan by the subgroup inverse-image
-identity. The integrated homomorphism factors through the Levi
-because its source is connected and its differential has image in
-the Levi Lie algebra. Its differential is the restricted rank-one
-homomorphism by injectivity of the Levi differential. These
-constructions for all the roots give the asserted family. $\square$
+**Proof.** The coroot condition gives $\alpha(H_\eta)=0$. Hence $\phi(E),\phi(F)$ and their
+bracket centralize $H_\eta$. They span the image of $\phi$. Naturality of the exponential
+gives the factorization on an exponential neighborhood and hence on the connected group
+$\mathrm{SL}_2(\mathbb R)$. In these charts the factorization is smooth, and translations give
+smoothness throughout. The same exponential identity puts the projected rotation in $J$. The
+restriction is continuous for the subgroup topology. Its composite with the smooth injective
+immersion is the given smooth rotation, so the local immersion theorem gives smoothness of the
+restriction. Projection gives the original generator. $\square$
 
-**Proposition.** Suppose the restricted genuine Levi family has the
-smooth Borel–compact factorization, finite inducing data, and
-compact level bound of the genuine simple-reflection theorem.
-For each ambient simple root whose coroot has real parameter,
-the distinguished Levi subquotients at any parameter $\xi$ and
-at its reflection in that root are isomorphic for both actions.
-The Levi principal series use the retained ambient positive-root
-forms in the common Cartan coordinates.
+**Corollary (the normalized Levi family).** Under the Cartan and involution identifications
+for the Levi, every retained rank-one homomorphism and compact rotation projects to the
+original one, with the prescribed infinitesimal generator, half-turn, and Cartan conjugation
+signs.
 
-**Proof.** The root bijection takes the ambient simple root to
-a simple root for the induced Levi positive system. The image
-of the original regular Cartan element under the inverse Cartan
-isomorphism defines this system. Apply the genuine reflection
-theorem to the normalized Levi family. The positive-root forms
-and the reflected parameter agree with their ambient formulas
-in the common inducing coordinates. $\square$
-
-**Proposition.** Suppose that $\vartheta$ is a smooth involutive
-automorphism of $G$ whose differential acts by $-1$ on the split Cartan
-Lie algebra $\mathfrak a$. Let $H_\nu\in\mathfrak a$ be the Killing-form
-dual of $\operatorname{Im}\nu$, and suppose that the centralizer
-$L=C_{H_\nu}$ has a Lie group structure with the subspace topology.
-Then $\vartheta$ restricts to a smooth involution of $L$, and the
-differential of the inclusion intertwines the two Lie algebra involutions.
-
-**Proof.** Naturality of the exponential gives
-$\vartheta(\exp(tH_\nu))=exp(-tH_\nu)$ for every $t\in\mathbb R$.
-Applying $\vartheta$ to the defining commutation relations proves
-that it preserves $L$. The inverse of the restriction is itself.
-Differentiate its commutation with the inclusion at the identity.
+**Proof.** Write $\phi=dj\circ\psi$. The derivative of the projected rotation is
+$dj(\psi(E-F))$. Injectivity of $dj$ identifies its derivative in $J$. Thus $\psi(E-F)$ lies
+in the image of the compact inclusion differential. The same differentiation applies after
+transport by an injective smooth homomorphism, and injectivity gives the one-parameter law.
+Membership of the half-turn in the restricted Borel and the conjugation identities follow by
+inclusion, which is injective. The Cartan, root-space and involution identities for $\psi$
+then give normalization. Apply the proposition at each root under the Levi root bijection.
 $\square$
 
-**Proposition.** In the preceding notation, let $B\subseteq G$ be
-the original Borel subgroup, let $A=B\cap\vartheta(B)$, let
-$K=G^\vartheta$, and let $M=A\cap K$. Suppose that $A$ is abelian,
-that its inclusion identifies its Lie algebra with $\mathfrak a$,
-and that the subgroups carry the corresponding Lie group structures
-with the subspace topologies. Then $A\subseteq L$. The Cartan, fixed
-compact subgroup, and compact Cartan intersection defined using
-$B\cap L$ and $\vartheta|_L$ are the inverse images of $A$, $K$, and
-$M$ in $L$. If $d$ is the injective differential of $L\hookrightarrow G$,
-the Cartan inclusion in $L$ has differential image $d^{-1}(\mathfrak a)$.
+**Proposition (the inducing subgroups).** Suppose the Cartan involution $\vartheta$ acts by
+$-1$ on $\mathfrak a$. Write $A=B\cap\vartheta(B)$, $K=G^\vartheta$, and $M=A\cap K$, where
+$B$ is the original Borel. Assume that $A$ is abelian, its differential image is $\mathfrak
+a$, and the subgroups carry the prescribed Lie structures and subgroup topologies. Then
+$\vartheta$ restricts smoothly to $L$, $A\subseteq L$, and the Cartan, compact subgroup and
+compact Cartan of $B\cap L$ are the inverse images in $L$ of $A,K,M$. For
+$d=d(L\hookrightarrow G)_1$ injective, the Cartan inclusion in $L$ is injective on tangent
+spaces with image $d^{-1}(\mathfrak a)$. If the ambient Borel logarithm restricts
+differentially to $c$ on $\mathfrak a$, its differential on the Levi Cartan is $c\circ e$,
+with $e$ the Cartan identification. The same logarithm formula holds for the projected Borel
+inclusions of the double cover.
 
-**Proof.** Lift $H_\nu$ to the Lie algebra of $A$ and exponentiate.
-Naturality shows that $\exp(tH_\nu)$ belongs to $A$ for every $t$,
-so it commutes with $A$. The three subgroup identities follow by
-restricting the definitions to $L$ and using $\vartheta(L)=L$.
-The inverse image of $A$ in $L$ is smoothly isomorphic to $A$ since
-$A\subseteq L$. The composite of its inclusion with $L\hookrightarrow G$
-therefore has differential image $\mathfrak a$. Injectivity of $d$
-gives the claimed preimage and injectivity of the Cartan inclusion
-differential. $\square$
+**Proof.** The involution takes $\exp(tH_\eta)$ to $\exp(-tH_\eta)$, so preserves its
+centralizer. Its restriction is a continuous Lie group homomorphism, is its own inverse and
+intertwines inclusion also after differentiation. The one-parameter group lies in $A$ and $A$
+is abelian. Intersecting the definitions with $L$ proves the subgroup identities. The inverse
+image of $A$ maps isomorphically to $A$. Composition of its differential with $d$ proves the
+tangent assertion. The chain rule for the inclusions of Borels gives the logarithm formula on
+both groups. $\square$
 
-**Corollary.** Let $q$ denote the inclusion of the Levi Borel in the
-original Borel, and let $e$ be the Cartan isomorphism induced by the
-Levi differential. If the original logarithm has differential $c$ on
-the Cartan directions of the original Borel, the restricted logarithm
-has differential $c\circ e$ on the Cartan directions of the Levi Borel.
-The assertion holds also for the corresponding Borel subgroups of the
-double cover, using the projected inclusions.
+**Corollary (restriction of inducing and compact data).** Let $p:\widetilde G\to G$ be the
+double cover. For any subgroup $H$ the inverse image of $H\cap L$ in $p^{-1}(L)$ is
+$p^{-1}(H)\cap p^{-1}(L)$. If $H\subseteq L$, this identifies it with $p^{-1}(H)$ and
+preserves the nonidentity kernel element. Suppose $B\cap K\subseteq L$ and the given genuine
+compact type $\mu$ is irreducible on $p^{-1}(B\cap K)$. Its restriction to the Levi compact
+group is genuine and irreducible, including on its compact inducing subgroup. The rotation
+level bound $1/2$ and the exclusion of the half-turn eigenvalue $-1$ pass to the restricted
+type. The logarithm and finite inducing action retain their compact restrictions.
 
-**Proof.** The two composites of the Borel inclusions and the Levi
-inclusion agree. Differentiate this identity at the identity to
-identify the corresponding Cartan directions. The chain rule for the
-logarithm composed with $q$ then gives the stated formula. $\square$
+**Proof.** The inverse-image identity follows from membership. The new compact inducing group
+maps isomorphically to the old one. Its irreducibility implies irreducibility for every
+containing subgroup acting on the same space. The compact inclusion is smooth, the central
+kernel element is the same, and the rotations agree pointwise. Differentiation and evaluation
+at $\pi$ identify the operators that determine the two bounds. Composing the original
+logarithm and finite representation with inclusion gives their restrictions. Identifying the
+two finite Cartans therefore gives identical normalized inducing actions, including the root
+half-sum in the common coordinates. The identity on equivariant functions intertwines
+translations and their differentials. Under the smooth Borel–compact factorization, compact
+Frobenius reciprocity gives multiplicity one. This isomorphism of principal series
+consequently identifies the distinguished subquotients and transports comparisons between any
+two parameters. $\square$
 
-**Corollary.** Let $p\colon\widetilde G\to G$ be the original double
-cover. For every subgroup $H$ of $G$, the inverse image of $H\cap L$
-under $p|_{p^{-1}(L)}$ is $p^{-1}(H)\cap p^{-1}(L)$.
-If $H\subseteq L$, projection to the original covering group identifies
-this subgroup with $p^{-1}(H)$ and preserves the distinguished
-nonidentity element of $\ker p$.
+**Corollary (the two parameter comparisons).** Let $\xi$ have dominant imaginary part and
+satisfy $\xi=w(-\overline\xi)$. In either the genuine or the linear spherical Levi family,
+assume the hypotheses of the corresponding simple-reflection comparison. In the genuine case
+these include the normalized Levi root family, finite inducing data, smooth Borel–compact
+factorization and compact level bound. In the linear case use the prescribed Borel
+differential, Cartan logarithm, rank-one maps, rotations and smooth factorization. The
+distinguished Levi subquotients at $\xi$ and $-\overline\xi$ are isomorphic for both the
+compact group and the complex Lie algebra.
 
-**Proof.** For $x\in p^{-1}(L)$, membership in the first subgroup is
-equivalent to $p(x)\in H$. If $H\subseteq L$, every $x\in p^{-1}(H)$
-already lies in $p^{-1}(L)$. The nonidentity element of $\ker p$
-maps to itself under the identification. $\square$
+**Proof.** The retained ambient simple roots with vanishing imaginary coroot value are simple
+in the Levi positive system obtained from the original regular Cartan element. In the common
+Cartan coordinates the positive-root forms and simple reflections agree. Apply the respective
+simple-reflection theorem at each such root and each parameter. In the linear case
+differentiation of the smooth factorization gives the required tangent sum. The stabilizer
+lemma expresses $w$ as a product of these reflections, since
+$\operatorname{Im}(-\overline{\xi})=\operatorname{Im}\xi$. Compact Frobenius reciprocity
+supplies the distinguished subquotient at each intermediate parameter. Composing the
+isomorphisms proves the result. The same argument applies to any fixed family with
+distinguished quotients and the stated simple-reflection isomorphisms. $\square$
 
-**Corollary.** Suppose that $B\cap K\subseteq L$ and that the compact
-representation $\mu$ is genuine and irreducible on the inverse
-image of $B\cap K$. Its restriction to the inverse image of $K\cap L$
-is genuine and is irreducible on the compact inducing subgroup of
-the Levi cover. Restrict the original finite projection and split
-logarithm to the Levi Borel, expressing the finite projection in
-the finite Cartan of the Levi cover via the preceding identification.
-If the original logarithm vanishes on the compact inducing subgroup
-and the original finite inducing representation agrees with $\mu$
-there, these identities hold for the restricted data.
+**Proposition (exponentials of commuting subspaces).** For a subspace
+$V\subseteq\operatorname{Lie}(H)$ write $A_H(V)=\langle\exp_H(V)\rangle$. Suppose the
+finite-dimensional real Lie group $H$ covers a Lie group with a faithful smooth representation
+in the units of a real Banach algebra. If the finitely many subspaces $V_i$ commute pairwise,
+their exponential subgroups commute and
+$$
+\prod_i A_H(V_i)=A_H\!\left(\sum_i V_i\right).
+$$
+For every smooth homomorphism $f:J\to H$ of finite-dimensional real Lie groups,
+$f(J^0)=A_H(\operatorname{im}df_1)$.
 
-**Proof.** The compact inducing subgroup of the Levi cover maps
-isomorphically onto the original one, and the inclusion of covering
-compact groups preserves the distinguished kernel element.
-Pullback along that isomorphism preserves irreducibility.
-The identities for the inducing maps follow by composition with
-the inclusion of the compact inducing subgroup. $\square$
+**Proof.** For commuting $X,Y$ the paths $\exp_H(t(X+Y))$ and $\exp_H(tX)\exp_H(tY)$ have the
+same projection. This follows from naturality and the exponential identity for commuting
+elements of the Banach algebra. Both begin at the identity, so uniqueness of path lifts
+identifies them. Interchanging $X,Y$ proves commutation. Applying the identity to a sum, and
+then using inclusion of each summand, gives the displayed equality. The exponential of a
+neighborhood of zero contains a neighborhood of the identity. Its generated subgroup is open
+and closed and lies in $J^0$ by the exponential paths. Hence $J^0=A_J(\operatorname{Lie}J)$,
+and naturality gives the assertion for $f$. $\square$
 
-With the given smooth compact inclusion and the restricted root
-rotations, the same compact representation is smooth and
-irreducible on the Levi compact subgroup. Its restriction to
-the intersection of the Levi Borel and compact subgroups is
-irreducible. This intersection and its inverse image in the
-compact subgroup are canonically isomorphic. Intertwining of
-each restricted rotation and its ambient rotation identifies
-the corresponding infinitesimal operators and half-turns.
-Consequently the bound $1/2$ and the exclusion of the
-eigenvalue $-1$ pass to the Levi compact representation.
+**Corollary.** If connected groups $H_i$ map smoothly to $H$ with pairwise commuting
+differential images spanning $\operatorname{Lie}H$, multiplication gives a homomorphism
+$\prod_i H_i\to H$ with image $H^0$. For a reductive Lie algebra this applies to the centre
+and derived ideal, and within the derived ideal to its simple ideals.
 
-**Corollary.** Expressing the finite projection and representation
-either in the ambient finite Cartan or in its isomorphic inverse
-image in the Levi gives the same normalized inducing representation
-on the Levi Borel. The resulting normalized principal series are
-isomorphic by the identity on the values of their equivariant
-functions, and this isomorphism intertwines the compact and Lie
-algebra actions.
+**Proof.** Apply the proposition to the differential images. For a reductive Lie algebra the
+centre and derived ideal are complementary. The bracket of two distinct simple ideals lies in
+their zero intersection. $\square$
 
-**Proof.** The finite Cartan isomorphism applied to the restricted
-finite projection gives the original finite projection restricted to
-the Levi Borel. The split logarithm and the positive-root half-sum are
-expressed in the common Cartan coordinates. Thus the two actions on
-the inducing space agree. The identity on function values commutes
-with right translations and their differentials. $\square$
+**Proposition (finite product covering).** Let $f_i:H_i\to G$ be continuous homomorphisms from
+a finite family of connected Hausdorff groups with pairwise commuting images and finite
+kernels. If some $f_c$ is injective and $Z(H_i)$ is finite for $i\ne c$, the kernel of the
+multiplication homomorphism $q$ is finite and central. In the Lie group setting of the
+preceding corollary, suppose the sum of the differentials is an isomorphism. Then $q:\prod_i
+H_i\to G^0$ is a finite covering and a local diffeomorphism. The differential hypothesis holds
+when the individual differentials are injective and their images form a direct sum equal to
+$\operatorname{Lie}G$.
 
-**Corollary.** Assume smooth Borel–compact factorization for the Levi
-and the compact compatibility identities above. If the distinguished
-subquotients at two parameters are isomorphic for the series written
-using the finite Cartan of the Levi, then they are isomorphic for the
-series written using the restricted ambient inducing maps.
+**Proof.** If $x\in\ker q$, then $f_i(x_i)$ commutes with $f_i(H_i)$ since the other factor
+images commute with it and their product is its inverse. The continuous map $h\mapsto[x_i,h]$
+takes the connected $H_i$ into the finite discrete group $\ker f_i$, so is identically $1$.
+Thus $x_i\in Z(H_i)$. Projection of $\ker q$ to $\prod_{i\ne c}Z(H_i)$ is injective by
+injectivity of $f_c$. In product exponential charts the smooth map $q$ has differential
+$(X_i)\mapsto\sum_i df_i X_i$. The inverse function theorem and translation give a local
+diffeomorphism everywhere. Its image is $G^0$ by the corollary. A surjective local
+homeomorphism of topological groups is a covering. The same differential calculation applies
+to two factors with their given smooth structures. $\square$
 
-**Proof.** Compact Frobenius reciprocity and irreducibility on the
-compact inducing subgroup give multiplicity one at both parameters.
-At each parameter the principal-series isomorphism conjugates the
-algebras generated by the compact and Lie algebra actions.
-It therefore carries simple subquotients containing the prescribed
-compact type to simple subquotients containing the same type.
-Uniqueness of the distinguished subquotient gives the equivalence
-at each parameter. Compose these equivalences with the given
-comparison. $\square$
+**Corollary (coordinate differentials).** Equip the source either with its product Lie
+structure or with the Lie structure pulled back by the multiplication covering. The two
+structures agree smoothly. For the projections $p_i$ and inclusions $j_i$, the tangent-space
+isomorphisms in these coordinates are
+$$
+X\longmapsto (dp_i X)_i,\qquad (X_i)_i\longmapsto\sum_i dj_i X_i .
+$$
+These formulas remain inverse after complexification.
 
-**Proposition.** Let $J$ be the imaginary-parameter Levi in the linear
-group, and let $\alpha$ be a retained ambient simple root. Assume the
-smooth Levi product factors, the prescribed Borel differential and
-Cartan logarithm, and the linear rank-one homomorphism and rotation
-conditions for $\alpha$. The distinguished spherical subquotients of
-the normalized principal series of $J$ at $\xi$ and $s_\alpha\xi$ are
-isomorphic for the compact group and complex Lie algebra actions.
+**Proof.** The structures give the same topology. The identity and its inverse are continuous
+Lie group homomorphisms and hence smooth. The composite $p_i j_k$ is the identity for $i=k$
+and the trivial homomorphism otherwise. The opposite composite formula follows by
+differentiating the product of the $j_i p_i$, which is the identity. Scalar extension
+preserves both identities. $\square$
 
-**Proof.** Under the Cartan identification, the retained ambient
-positive roots are the positive roots of $J$, and $\alpha$ restricts to
-a simple root of $J$. Its intrinsic reflection agrees with the ambient
-reflection on the common inducing parameter space. Differentiating the
-smooth product factorization gives the tangent sum of the Borel and
-compact subgroups of $J$. Apply the spherical simple-reflection
-comparison to $J$ and express its two parameters in the common Cartan
-coordinates. $\square$
+**Lemma (finiteness under a covering).** In a commutative square of homomorphisms with finite
+kernel downstairs and finite kernel for the projection from the upper source, the upper
+homomorphism has finite kernel. If $H\to H_0$ is surjective with finite kernel and $Z(H_0)$ is
+finite, $Z(H)$ is finite.
 
-**Proposition.** Suppose that the inducing parameter $\xi$ has dominant
-imaginary part and that $\xi=w(-\overline{\xi})$ for an ambient Weyl
-element $w$. Under the normalized genuine Levi root-family and inducing
-hypotheses, the distinguished subquotients of the genuine Levi principal
-series at $\xi$ and $-\overline{\xi}$ are isomorphic for both actions.
-
-**Proof.** The imaginary parts of $\xi$ and $-\overline{\xi}$ coincide.
-Hence $w$ fixes the dominant imaginary part. Its stabilizer is generated
-by the ambient simple reflections in the coroots on which that part
-vanishes. Each of these reflections gives the genuine Levi comparison
-for every parameter in the fixed Levi principal series family. The
-distinguished subquotient exists at every intermediate parameter by
-compact Frobenius reciprocity and the smooth factorization. Compose the
-comparisons along an expression for $w$ in these reflections. $\square$
-
-**Corollary.** Under the corresponding linear Levi hypotheses, if $\xi$
-has dominant imaginary part and $\xi=w(-\overline{\xi})$, the distinguished
-spherical subquotients of the linear Levi principal series at $\xi$ and
-$-\overline{\xi}$ are isomorphic for both actions.
-
-**Proof.** The same Weyl stabilizer is generated by the simple
-reflections in the vanishing coroots. Smooth Borel–compact factorization
-gives the distinguished spherical subquotient at each intermediate
-parameter. The linear simple-reflection comparison applies to each
-generator and the isomorphisms compose. $\square$
-
-**Proposition.** Let $p\colon H\to H_0$ be a smooth covering
-homomorphism of finite-dimensional real Lie groups, and suppose $H_0$
-admits a faithful smooth representation in the unit group of a real
-Banach algebra. Let $V,W$ be subspaces of $\operatorname{Lie}(H)$ with
-$V+W=\operatorname{Lie}(H)$ and $[V,W]=0$. For a subspace $S$, let $H_S$
-be the subgroup generated by $\exp_H(S)$. Then $H_V$ and $H_W$ commute
-elementwise and multiplication maps $H_V\times H_W$ onto the identity
-component of $H$. In particular, when the solvable radical is central,
-this applies to the center and the derived ideal of $\operatorname{Lie}(H)$.
-
-**Proof.** For $X\in V$ and $Y\in W$, the curves
-$t\mapsto\exp_H(t(X+Y))$ and $t\mapsto\exp_H(tX)\exp_H(tY)$ have the same
-projection to $H_0$. Indeed, the exponential commutes with smooth
-homomorphisms and the exponential of the sum of commuting elements in a
-Banach algebra is the product of the exponentials. Both curves take the
-value $1$ at $0$, so uniqueness of lifts identifies them. Interchanging
-$X$ and $Y$ gives commutation of the generating exponentials, hence of
-the two subgroups. Their product contains the image of the full
-exponential map, by $V+W=\operatorname{Lie}(H)$. It is therefore an open
-subgroup and contains the identity component. Conversely every generator
-of either subgroup is joined to the identity by its exponential path.
-For the last assertion, the center and derived ideal of a
-finite-dimensional real Lie algebra with central solvable radical are
-complementary, and the center commutes with the derived ideal. $\square$
-
-**Proposition.** Let $f\colon J\to H$ be a smooth homomorphism of
-finite-dimensional real Lie groups. Then $f(J^0)$ is the subgroup of
-$H$ generated by the exponentials of the image of $df_1$.
-
-**Proof.** The subgroup generated by $\exp_J(\operatorname{Lie}(J))$
-lies in $J^0$, since every generating exponential is joined to the
-identity by its exponential path. It is open by the local inverse
-theorem for the exponential at zero. Every open subgroup is closed,
-so this subgroup contains $J^0$. Apply $f$ to its generators and use
-$f(\exp_J X)=\exp_H(df_1X)$ for every $X\in\operatorname{Lie}(J)$.
-$\square$
-
-**Proposition.** Let $H$ be a reductive covering group as in the
-preceding product proposition, and put $\mathfrak d=[\operatorname{Lie}(H),
-\operatorname{Lie}(H)]$. For each simple ideal $\mathfrak d_i$ of
-$\mathfrak d$, let $H_i$ be the subgroup generated by
-$\exp_H(\mathfrak d_i)$. Distinct $H_i$ commute elementwise, and the
-subgroups $H_i$ together generate the subgroup generated by
-$\exp_H(\mathfrak d)$.
-
-**Proof.** The semisimple Lie algebra $\mathfrak d$ is the sum of its
-simple ideals. Distinct simple ideals have zero intersection, and their
-bracket lies in that intersection. Thus their generating exponentials
-commute by the lifted exponential identity. Each $X\in\mathfrak d$ is
-a finite sum of elements from distinct simple ideals. Repeated use of
-the same identity expresses $\exp_H(X)$ as a product of the corresponding
-exponentials. The reverse inclusion follows from
-$\mathfrak d_i\subseteq\mathfrak d$ for each $i$. $\square$
-
-**Proposition.** Let $G$ be a finite-dimensional real Lie group admitting
-a smooth covering homomorphism onto a faithfully linear Lie group. Let
-$f_i:H_i\to G$ be a finite family of smooth homomorphisms from connected
-real Lie groups. Suppose their differential images at the identity
-commute in pairs and span the Lie algebra of $G$. Then the images of
-the homomorphisms commute in pairs, and their multiplication defines
-a homomorphism from $\prod_i H_i$ onto $G^0$.
-
-**Proof.** Since $H_i$ is connected, its image under $f_i$ is generated
-by the exponentials of the differential image. These subgroups commute
-in pairs by the identity for exponentials of commuting elements.
-The image of their multiplication is the subgroup that they generate.
-By the same identity this is the exponential subgroup of the sum of
-the differential images. That sum is the full Lie algebra, whose
-exponential subgroup is $G^0$. $\square$
-
-**Proposition.** Let $f_i:H_i\to G$ be a finite family of homomorphisms
-from connected Hausdorff topological groups with pairwise commuting
-images. Suppose that every $f_i$ has finite kernel. Suppose that for a
-specified index $c$, the map $f_c$ is injective and the center of $H_i$
-is finite for every $i\ne c$. Then the multiplication homomorphism
-$\prod_i H_i\to G$ has finite central kernel.
-
-**Proof.** For an element of the kernel, the image of each coordinate
-commutes with that factor's entire image. Indeed conjugation of an
-element supported at that coordinate leaves the image of the product
-unchanged, and the other coordinates commute with that element. The
-commutator with the coordinate is therefore a continuous function on
-the connected factor with values in a finite discrete kernel. It is
-constant, and evaluation at the identity shows that the coordinate
-is central. Projection from the multiplication kernel to the product
-of the centers for $i\ne c$ is injective. Two elements with the same
-projection have quotient supported at $c$, where injectivity of $f_c$
-forces the quotient to be trivial. The target of this projection is
+**Proof.** The upper kernel lies over the finite lower kernel. In the second assertion,
+surjectivity sends central elements into $Z(H_0)$. Each of the indicated inverse images is
 finite. $\square$
-
-**Proposition.** In the preceding situation suppose that the sum of
-the differentials is a linear isomorphism. Then multiplication is
-a local homeomorphism. When the target is connected, it is a covering
-map.
-
-**Proof.** Use the product of exponential charts at the source
-identity. In these coordinates multiplication is the target
-exponential composed with the sum of the differentials, by naturality
-and commutation of exponentials. Since the sum is a linear
-isomorphism, this supplies a local homeomorphism at the identity.
-Translation supplies the same conclusion at every point. The image
-is an open subgroup, so it is the entire connected target. A
-surjective local homeomorphism that is a group homomorphism is a
-covering map. $\square$
-
-The differential sum in this proposition is bijective if each factor
-differential is injective and the differential images form an
-independent family spanning the target Lie algebra. Indeed each
-source tangent space is isomorphic to its image, and summation
-identifies the direct sum of these images with the target Lie algebra.
-
-**Corollary.** Give the product of the factor groups the manifold
-structure pulled back along the local homeomorphism to the Levi
-identity component. The multiplication map is a local diffeomorphism.
-Each coordinate projection and each factor inclusion is smooth.
-
-**Proof.** Pullback along the multiplication homomorphism gives a
-Lie group structure with the original product topology. Each
-coordinate projection and factor inclusion is a continuous
-homomorphism of finite-dimensional real Lie groups, hence smooth.
-$\square$
-
-**Lemma.** Write $p_i$ for the projection of a finite product Lie
-group onto its $i$th factor and $j_i$ for the inclusion of that factor.
-If these homomorphisms are smooth, then every tangent vector $X$ at
-the identity satisfies
-$$
-  X=\sum_i (\mathrm d j_i)(\mathrm d p_i)(X).
-$$
-
-**Proof.** The product of the maps $j_i\circ p_i$ is the identity
-map. Every factor preserves the identity, where the differential
-of multiplication is addition in the two tangent coordinates.
-The chain rule gives the displayed identity. $\square$
-
-The tuple of projection differentials is surjective over $\mathbb R$
-and after complexification. Indeed $p_j\circ j_i$ is trivial for
-$j\ne i$ and $p_i\circ j_i$ is the identity. The differentials
-satisfy the corresponding zero and identity relations, which
-persist under complexification. In each case a preimage of a
-tuple of factor directions is the sum of their images under the
-inclusion differentials.
-
-With connected factors and finite central kernel as above, the map
-with codomain restricted to $G^0$ is a finite covering. Indeed the
-range equals $G^0$ and is open by the local homeomorphism property.
-Restriction of the codomain to this open range preserves that
-property, gives surjectivity, and preserves the kernel.
-
-For two factors with their given smooth Lie structures, multiplication
-is a smooth homomorphism. At the identity of the product, its two
-partial differentials are the differentials of the factor maps. If
-their sum is bijective, the inverse function theorem gives a local
-diffeomorphism at the identity, and translations give a local
-diffeomorphism everywhere.
-
-For a homomorphism between covering groups lying over a homomorphism
-with finite kernel, the lifted homomorphism has finite kernel when the
-source covering projection has finite kernel. The lifted kernel is
-contained in the inverse image of the kernel downstairs. Moreover the
-center of a group admitting a surjective homomorphism with finite
-kernel to a group with finite center is finite. Every central element
-maps to the center by surjectivity, so the center is contained in the
-inverse image of a finite subgroup.
 
 **Lemma.** Let $q:G'\to G$ be a group homomorphism. Suppose
 $G'=B'K'$ for subgroups $B'$ and $K'$. Let $B,K\subseteq G$ be
@@ -825,176 +477,93 @@ identity on a covering group. If $p:E\to G$ has finite kernel and
 $A_E\subseteq E$ is connected, then the inverse image of
 $Z_G(p(A_E))\cap K$ is $Z_E(A_E)\cap p^{-1}(K)$.
 
-For a subspace $V$ of a Lie algebra, write $A(V)$ for the subgroup
-generated by its exponentials. Suppose the factor groups and $G$
-are finite-dimensional real Lie groups and $G$ covers a faithfully
-linear Lie group. If $f_i$ are the smooth factor maps above and
-the subspaces $df_i(V_i)$ pairwise commute, then
-$$
-q\bigl(\prod_i A(V_i)\bigr)=A\bigl(\sum_i df_i(V_i)\bigr).
-$$
-Indeed the image of the product is generated by the individual
-images, as seen by restricting to one coordinate at a time.
-Naturality of the exponential identifies each image with
-$A(df_i(V_i))$. Since their Lie algebra subspaces pairwise commute,
-the exponential of a sum is the product of the exponentials, so
-these subgroups generate the subgroup on the right.
+**Corollary (Cartans and inducing subgroups of the factors).** Suppose a reductive Levi Lie
+algebra is the direct sum of its centre and its simple derived ideals. Let the factor
+differentials be injective with these images, and suppose they send the factor Cartans into
+the abelian Levi Cartan. The latter is the sum of their images. Consequently its exponential
+subgroup is the image of the product of the exponential subgroups of the factor Cartans.
 
-For a reductive Levi, the center and the simple ideals of the derived
-algebra form a direct sum with commuting summands. The differential
-of the covering transports that decomposition to the covering Lie
-algebra. Suppose that the factor differentials are injective, have
-these transported images, and map their respective Cartan subalgebras
-into the abelian Levi Cartan. Write a Levi Cartan vector as a sum of
-factor vectors. Its bracket with the image of any one factor Cartan
-vanishes. All terms from other factors vanish separately, so
-injectivity implies that the corresponding factor vector centralizes
-its Cartan. Since a Cartan subalgebra equals its normalizer, each
-factor vector lies in its Cartan. The factor Cartan images therefore
-sum to the Levi Cartan. Under the subgroup hypotheses of the
-proposition, the product covering obtained from this decomposition
-has the stated Cartan image and both subgroup inverse images.
+**Proof.** Write a Levi Cartan vector as a sum of factor vectors and bracket it with the
+Cartan of a single factor. All other summands commute with that factor. Injectivity shows that
+the chosen summand centralizes its factor Cartan and hence belongs to it, since the Cartan is
+self-normalizing. The claim about exponential subgroups follows from the proposition on
+commuting subspaces and naturality. $\square$
 
-For the positive inducing subgroup of a simple factor, let $Y$ be
-its defining split Cartan vector and choose a base whose simple
-roots are all positive on $Y$. Assume its tangent image is contained
-in the sum of the factor Cartan and the root spaces of roots positive
-on $Y$. A root positive on $Y$ is positive for the base because the
-base-positive roots are sums of simple roots and the negative roots
-evaluate negatively on $Y$. The inverse image of the Levi Borel Lie
-algebra under the factor differential is a Lie subalgebra. If it
-contains the factor Cartan and every positive simple root vector,
-it contains all the positive root spaces by
-[[node:root_data.split_cartan_lie_basis|generation by the simple root vectors]].
-The connected positive inducing subgroup therefore maps into the
-Levi Borel by the differential image criterion.
+**Proposition (maps of simple factors).** Let $f:H\to G$ be a smooth homomorphism from a
+connected split simple real group. Suppose that $f$ carries the chosen rank-one homomorphism
+for each simple root to an ambient rank-one homomorphism positive for the ambient Borel $B$.
+Assume the specified positive root decompositions for the Borel Lie algebras and compatibility
+of the rank-one maps with the Cartan involutions. Then the connected positive inducing
+subgroup with these tangent directions maps into $B$, and the compact fixed subgroup maps into
+the ambient fixed subgroup. These inclusions pull back through a commuting square of
+coverings.
 
-For the compact inclusion, suppose a smooth homomorphism from a
-connected split simple factor intertwines the differentials of
-the source and target Cartan involutions on the positive and
-negative simple root vectors of normalized triples. The equalizer
-of the two composed Lie algebra homomorphisms is a Lie subalgebra
-containing those vectors. They generate the entire factor Lie
-algebra, so the two differentials agree. Since the source is
-connected, the corresponding smooth group homomorphisms agree.
-The factor map thus sends the fixed subgroup into the target
-fixed subgroup. A commuting square with the covering projections
-gives the same containment for the inverse images of the fixed
-subgroups under the projections.
+**Proof.** Differentiating the rank-one squares on diagonal and upper matrix units puts the
+simple coroots in the ambient Cartan and the positive simple root vectors in
+$\operatorname{Lie}B$. A Cartan element strictly positive on the simple roots is positive
+precisely on the positive roots. The inverse image of $\operatorname{Lie}B$ contains all their
+root spaces by [[node:root_data.split_cartan_lie_basis|generation by the simple root vectors]]. Thus it contains the tangent directions of the positive
+subgroup. In particular the kernel of the Borel retraction to a discrete compact Cartan is
+open and has the full Borel Lie algebra. Connectedness and generation by exponentials give the
+group inclusion. On both positive and negative simple generators the involution identity
+follows from compatibility with negative transpose. These generators span the Lie algebra
+under brackets, so the Lie homomorphisms agree. Since $H$ is connected the group homomorphisms
+agree as well. Taking inverse images, and differentiating the square for the Cartan
+directions, gives the lifted assertions. $\square$
 
-For the original factor comparisons, let $p$ be a smooth
-homomorphism from a connected split simple factor to the ambient
-group. Suppose $p\circ q_i=r_{j(i)}$ for each simple root $i$ of
-the factor, where $q_i$ and $r_{j(i)}$ are the prescribed real
-rank-one homomorphisms and $j(i)$ is positive for the ambient
-Borel. Differentiation gives $dp\circ dq_i=dr_{j(i)}$. Applied to the
-diagonal matrices, this puts the simple coroots in the ambient
-Cartan and hence puts the whole factor Cartan there. Applied to the
-upper root matrices, it puts each positive simple root vector in
-the ambient Borel Lie algebra.
+**Proposition (connected pullbacks).** Pull the ambient double cover back to a connected
+simple factor $H_i$ of the Levi and take the identity component $E_i$ of the pullback. The
+projection $p_i:E_i\to H_i$ is surjective with kernel of order at most two. The second
+projection gives a smooth map to the covering Levi, whose differential image is the inverse
+image of the given simple ideal under the covering differential. A split pullback identifies
+$E_i$ with $H_i$ over the base, and a pullback isomorphic to the prescribed connected double
+cover identifies $E_i$ with that cover.
 
-The kernel of the factor Borel retraction to its discrete compact
-Cartan is open, so its inclusion into the original factor has the
-same differential image as the factor Borel. If the source and
-target Borel Lie algebras have the indicated positive root
-decompositions, the positive inducing criterion therefore sends
-this connected kernel into the target Borel. The two normalized
-rank-one families intertwine negative transpose with their Cartan
-involutions. Thus the differential equality on the rank-one
-homomorphisms gives the Cartan involution comparison on all simple
-root vectors of the factor. It follows that $p$ intertwines the
-Cartan involutions. A commuting square for a lift of $p$ transports
-the inducing and compact inclusions to the subgroup inverse images
-and transports the Cartan containment to the Lie subalgebra inverse
-images under the vertical differentials.
+**Proof.** The pullback is locally homeomorphic to $H_i$, hence locally connected. Its
+identity component is open and projects to an open subgroup of the connected $H_i$. The kernel
+lies in the original double kernel. Pullback of the Lie atlas makes $p_i$ a local
+diffeomorphism and makes the second projection smooth by the commuting square. Differentiation
+of that square gives the image assertion. In the split case the image of a continuous section
+through the identity is connected and open, hence also closed, and equals the identity
+component. In the connected case the whole pullback is its identity component. The algebraic
+isogeny has central kernel, preserved by composition with the closed Levi inclusion. The
+finite compact Cartan contains the centre of the base simple factor. The finiteness lemma
+gives finite kernels for the lifted factor maps and finite centres contained in the inverse
+compact subgroups. $\square$
 
-For each simple factor, form the pullback of the original double
-cover along its map into the ambient group. The connected component
-of the identity in this pullback is open, since the pullback is
-locally homeomorphic to the base factor. Its projection has open
-image and that image is a subgroup of the connected base factor,
-so the projection is surjective. Its kernel lies in the two-element
-kernel of the pullback projection. Pulling back the base Lie atlas
-along the restricted projection gives the Lie structure on this
-connected source. The second projection has image in the original
-covering Levi and is smooth by comparison with the projection to
-the base Levi. Differentiating this square identifies its range
-with the inverse image of the original simple ideal when the
-base differential has that range and is injective.
+**Corollary (the lifted Levi product).** Use the second projections from these connected
+pullbacks together with the connected pullback of the simply connected split centre. Suppose
+the factor differentials downstairs identify the centre and simple ideals of the Levi, the
+split central factor is torsion-free and embeds, and the inducing, compact and connected
+Cartan subgroups satisfy the preceding product and centralizer hypotheses. The product covers
+the identity component of the covering Levi, with finite central kernel. Its inverse images of
+the inducing and compact subgroups are the respective products. The exponential subgroup of
+its Levi Cartan is the image of the product of the factor Cartan exponential subgroups.
 
-The algebraic isogeny has central kernel on real points, and
-postcomposition with the closed Levi inclusion preserves that
-kernel. The finite compact Cartan contains the center of the
-base simple factor, so both the base factor map and its lift have
-finite kernels. Surjectivity of the restricted projection sends
-the lifted center into the base center. Hence the lifted center is
-finite and lies in the inverse image of the compact subgroup.
+**Proof.** The split centre lifts by the identity-preserving section over a simply connected
+group. Its connected pullback is isomorphic to the base, so its lift is injective and the
+source is torsion-free. The differential isomorphisms of the covers transport the direct sum
+and the Cartans. Apply the finite product covering, the subgroup inverse-image proposition and
+the Cartan corollary to these same maps. For a connected lifted Cartan subgroup, an element
+centralizing its projection centralizes the subgroup. Its commutator takes values in a finite
+discrete kernel and is $1$ at the identity. This supplies the required compact centralizer
+identity upstairs. $\square$
 
-For a split pullback, a continuous section is an open embedding
-because its composite with the covering projection is the identity.
-Its image is a connected open subgroup and is closed as an open
-subgroup, so it is the identity component. Thus the section
-identifies the connected source with the ordinary simple factor
-over the base. For a pullback equivalent to the prescribed
-connected cover, the whole pullback is connected and the
-equivalence identifies its identity component with that cover.
+**Corollary (lifted Cartan retractions).** Suppose each base Borel has a Cartan retraction
+onto its discrete compact Cartan with simply connected, locally path-connected kernel, and
+smooth Borel–compact factors with positive factor in that kernel. On the inverse image of each
+Borel there is a retraction to its intersection with the inverse compact group which projects
+to the given retraction. Its kernel is simply connected and locally path-connected. The factor
+subgroups have the lifted smooth decompositions, compact inverse compact groups and discrete
+inverse compact Cartans.
 
-For a covering homomorphism of real Lie groups, the simply connected
-positive inducing subgroup has a continuous section preserving the
-identity. Its image is a connected subgroup. Division by the section
-of the projected positive factor gives the factorization with the
-full compact inverse image. If the covering homomorphism has finite
-kernel and is a local diffeomorphism, its Lie algebra isomorphism
-pulls back the base Cartan. Naturality of the exponential maps the
-exponential subgroup of the lifted Cartan onto that of the base
-Cartan. Centralizing the latter is equivalent to centralizing its
-lift, since a commutator with a connected subgroup that lies in a
-finite kernel is trivial.
-
-Apply these statements to a family of commuting squares of factor
-homomorphisms. Suppose the base differentials identify the factor Lie
-algebras with the center and the simple ideals of the derived Levi,
-the split central lift is injective and torsion-free, and the base
-factor inducing and compact subgroups satisfy the stated containment
-and centralizer identities. The lifted differentials have the
-corresponding inverse-image ranges. Thus the lifted factor maps
-commute and multiply to a finite central covering of the covering
-Levi identity component, with exact inverse images of both the
-inducing and compact subgroups. The exponential subgroup of the
-lifted Levi Cartan is the image of the product of the exponential
-subgroups of the lifted factor Cartans.
-
-The chosen squares may be taken simultaneously from the connected
-pullbacks of the original ambient cover. Use the second projection
-of each pullback for the homomorphism to the covering Levi. For the
-simply connected split center, the section of its restricted
-covering has image the entire connected pullback and is inverse
-to the projection. Thus torsion-freeness of this source and
-injectivity of its lift follow from the corresponding properties on
-the base. The product uses these projections and gives the exact
-inducing and compact subgroup inverse images on the same cover.
-
-For a base factor Borel, the inclusion of the kernel of its Cartan
-retraction identifies that kernel homeomorphically with the positive
-subgroup used in the product. Restrict the covering projection to the
-inverse image of the Borel. The inverse image of the base compact
-Cartan in this subgroup identifies with the intersection of the
-lifted inducing and compact subgroups. The covering retraction
-therefore takes values in this specific intersection and commutes
-with projection. Its kernel is the embedded image of the simply
-connected base kernel under the covering section, so it is simply
-connected and locally path-connected. The joint assertion uses the
-Lie structures pulled back by the same subgroup projections. It
-gives the smooth inducing and compact factors, compactness of the
-inverse image of the compact subgroup, and discreteness of the
-inverse image of the compact Cartan.
-
-For the entire family, take the positive subgroup at each index
-to be the image of the corresponding retraction kernel. The
-given smooth factorization on each base supplies its positive
-factor in this image. The resulting product covering then has
-the exact inducing and compact inverse images, and these same
-factor subgroups have the smoothly lifted decompositions and
-the Cartan retractions just described. Each retraction projects
-to the prescribed original retraction and has simply connected
-kernel.
+**Proof.** The identity-preserving section of the covering over the positive kernel is a
+homomorphism by uniqueness of the lift of multiplication. Its image maps isomorphically to
+that kernel. Removing this lifted positive factor from an element over the Borel leaves an
+element above its compact Cartan. The positive image is normal in the lifted Borel.
+Conjugation gives another lift of the corresponding conjugation on the connected kernel,
+agreeing at the identity. Thus the compact factor defines the retraction, with the asserted
+kernel. Pulling back the Lie atlases gives smooth lifts of the given factors. The inverse
+image of a compact group under a finite covering is compact, and the inverse image of a
+discrete subgroup is discrete. The product therefore uses the same retractions and
+factorizations in every coordinate. $\square$

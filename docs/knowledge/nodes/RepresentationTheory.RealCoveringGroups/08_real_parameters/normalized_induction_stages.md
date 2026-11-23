@@ -28,19 +28,9 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviInducingKernelRestriction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelCompactIntersection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelProjectionKernel
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactInductionStages
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactStagesCoefficientEquiv
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesCompactComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedNormalizedStages
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInductionTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalStagesEvaluation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesLeviEvaluation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedPrincipalStagesComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalStagesCompactData
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRestrictionAlong
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalStagesRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesFromSmoothFactors
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesLieTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelStagesNormalization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviPositiveRoots
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicKernelInBorel
@@ -70,27 +60,16 @@ lean:
   - Langlands.RealCoveringGroups.leviBorelProjectionKernelHomeomorph
   - Langlands.RealCoveringGroups.exists_equiv_normalizedCoinduced_via_levi
   - Langlands.RealCoveringGroups.coinduced_normalized_stages_eval_of_compact_agreement
-  - Langlands.RealCoveringGroups.exists_equiv_smoothCompactCoinduced_inStages
-  - Langlands.RealCoveringGroups.exists_equiv_compactInductionStages_of_coefficients
-  - Langlands.RealCoveringGroups.exists_equiv_principalStagesCompact
   - Langlands.RealCoveringGroups.rightTranslationDerivative_normalized_stages_eval
-  - Langlands.RealCoveringGroups.exists_differentiatedInducedAction_transport
   - Langlands.RealCoveringGroups.normalizedInducingRepresentation_eq_leviTwist
   - Langlands.RealCoveringGroups.subgroup_le_ker_of_preconnected_discrete
   - Langlands.RealCoveringGroups.normalizedInducingRepresentation_eq_leviTwist_of_borel_factors
   - Langlands.RealCoveringGroups.imaginaryLevi_positiveRoots_partition
   - Langlands.RealCoveringGroups.originalNormalizedPrincipalStages_parabolic_evaluation_at_compact
   - Langlands.RealCoveringGroups.originalNormalizedPrincipalStages_parabolic_evaluation
-  - Langlands.RealCoveringGroups.originalNormalizedPrincipalStages_parabolic_evaluation_on_levi
-  - Langlands.RealCoveringGroups.differentiatedPrincipalStages_parabolic_of_intertwining_equiv
-  - Langlands.RealCoveringGroups.exists_leviStageCompactIntersection
   - Langlands.RealCoveringGroups.exists_equiv_smoothCompactRestrictionAlong
   - Langlands.RealCoveringGroups.exists_equiv_smoothCompactRestriction_piSubgroups
   - Langlands.RealCoveringGroups.exists_inducedCompactOrbit_of_restriction_equiv
-  - Langlands.RealCoveringGroups.exists_equiv_ambientPrincipalStagesRestriction
-  - Langlands.RealCoveringGroups.exists_equiv_leviPrincipalStagesRestriction
-  - Langlands.RealCoveringGroups.exists_equiv_principalStagesCompact_of_smooth_factors
-  - Langlands.RealCoveringGroups.exists_differentiatedPrincipalStages_of_compactEquiv
   - Langlands.RealCoveringGroups.originalLeviRetraction_ker_le_borelRadical
   - Langlands.RealCoveringGroups.exists_homeomorph_coveringLeviRetraction_kernel
 verification:
@@ -105,32 +84,26 @@ source:
 
 # The Normalizing Character in Induction in Stages
 
+**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_induction_stages.md).
+
+
 Let \(\phi:B\to P\) and \(\psi:P\to G\) be group homomorphisms. Let
 \(\chi:P\to\mathbb C^\times\) be a character, and let \(\sigma\) be a
 representation of \(B\). The twist of a representation by a character
 multiplies each operator by the corresponding character value.
 
-**Proposition.** On equivariant functions, induction from \(B\) to \(P\),
-followed by twisting by \(\chi\) and induction to \(G\), is isomorphic to
-induction from \(B\) to \(G\) of \(\sigma\) twisted by \(\chi\circ\phi\).
-The isomorphism preserves finiteness under the right action of any
-subgroup of \(G\). If \(P,G\) are real Lie groups, the space of
-\(\sigma\) is a complex normed vector space, and \(\psi\) and \(\chi^{-1}\)
-are smooth, then \(f\) is smooth if and only if \((p,g)\mapsto F(g)(p)\)
-is smooth.
+**Proposition.** Iterated induction along $\phi:B\to P$ and $\psi:P\to G$, with the intermediate
+action twisted by $\chi$, is isomorphic to induction along $\psi\phi$ of $\sigma$ twisted by
+$\chi\phi$. The isomorphism preserves finiteness under right translation by any subgroup of $G$. For
+real Lie groups $P,G$, normed complex coefficient space, and smooth $\psi,\chi^{-1}$, joint
+smoothness of $(p,g)\mapsto F(g)(p)$ is equivalent to smoothness of the corresponding function $f$
+on $G$.
 
-**Proof.** For an iterated equivariant function \(F\), put \(f(g)=F(g)(1)\).
-The intermediate equivariance gives
-\[f(\psi(p)g)=\chi(p)F(g)(p).\]
-In particular, for \(p=\phi(b)\), the inner equivariance gives
-\(f(\psi(\phi(b))g)=\chi(\phi(b))\sigma(b)f(g)\). Conversely,
-\(F(g)(p)=\chi(p)^{-1}f(\psi(p)g)\) satisfies the two equivariance laws.
-The assignments are linear inverses and intertwine right translation.
-They identify the spans of the respective subgroup orbits, so the
-dimensions of these spans agree. The formula for \(F(g)(p)\) proves
-joint smoothness from smoothness of \(f\). The formula for \(f(g)\)
-proves the converse by evaluation at \(p=1\).
-\(\square\)
+**Proof.** As in [[node:unitary_shimura.coinduced_transitivity|transitivity of coinduction]],
+evaluation gives $f(g)=F(g)(1)$. Outer equivariance forces $F(g)(p)=\chi(p)^{-1}f(\psi(p)g)$. Inner
+equivariance is then exactly the $\chi\phi$-twisted $B$-equivariance of $f$. These inverse formulas
+commute with right translation, identify orbit spans, and give both smoothness implications by
+composition and evaluation. $\square$
 
 **Corollary.** Suppose the original split logarithm on \(B\) is the
 restriction along \(\phi\) of a homomorphism \(\ell:P\to\mathfrak a\),
@@ -298,33 +271,14 @@ coefficients, smoothness and compact finiteness together are
 equivalent to membership in the smooth locally finite part.
 $\square$
 
-For subgroups $L\subseteq P\subseteq G$ and $K\subseteq G$, suppose
-$P\cap K\subseteq L$ and $p\colon P\to L$ is a retraction. Put
-$B=p^{-1}(D)$ for a subgroup $D\subseteq L$. If $b\in B$ and $k\in K$
-have the same image in $G$, that image lies in $P\cap K$ and is fixed
-by $p$. It therefore lies in $D\cap(L\cap K)$. Conversely each
-element of $D\cap(L\cap K)$ gives such a pair. If $\chi$ is a character
-of $P$ trivial on $L\cap K$, the restriction of
-$b\mapsto\chi(b)\sigma(p(b))$ to this common subgroup is the restriction
-of $\sigma$. These are the equal-pair and coefficient identities for
-the preceding proposition with the ambient subgroup inclusions.
-With smooth ambient factor maps and smooth inducing action, the
-proposition therefore gives the ambient compact restriction with
-coefficient $\sigma|_{D\cap(L\cap K)}$. For the Levi, apply the same
-proposition to $D,L\cap K\subseteq L$. Its equal-pair condition holds
-by definition of the intersection, so smooth Levi factor maps and
-smoothness of $\sigma$ give the Levi compact restriction with that
-same coefficient.
-
-Suppose now that the compact realizations of the ambient and Levi
-principal series are given by restriction of their equivariant
-functions. Apply the preceding corollary with the Levi principal
-series as coefficient and then invert the ambient restriction.
-Writing $u\colon K\to G$ for the compact inclusion, the resulting
-isomorphism $E$ satisfies $(Ev)(u(k))=v(k)(1)$ for every $k\in K$.
-In particular, the ambient and Levi smooth factorizations and the
-smooth inducing actions in the preceding proposition suffice to
-construct $E$ for these subgroup inclusions.
+For $L\subseteq P\subseteq G$, a retraction $p:P\to L$, a subgroup $D\subseteq L$ and $B=p^{-1}(D)$,
+assume $P\cap K\subseteq L$. Then $B\cap K=D\cap(L\cap K)$ since $p$ fixes $P\cap K$. If $\chi$ is
+trivial on $L\cap K$, the coefficients $\chi|_B\otimes(\sigma\circ p|_B)$ and $\sigma$ coincide on
+this intersection. Apply compact restriction to $B,K$ in $G$ and to $D,L\cap K$ in $L$, assuming the
+respective smooth factor maps and smooth inducing actions. Composing these identifications with
+transitivity on the compact groups gives the comparison $E$ with $(Ev)(u(k))=v(k)(1)$ for $k\in K$,
+where $u:K\to G$ is inclusion. This identity follows from evaluation at the inner identity in the
+transitivity isomorphism.
 
 **Proposition.** Let $F$ be a smooth compact-finite induced
 representation with its differentiated ambient Lie action $d_G$.
@@ -350,13 +304,11 @@ maps $b,k\colon G\to G$ satisfy $g=b(g)k(g)$, with $b(g)\in B$ and
 $k(g)\in K$ for every $g\in G$, then their restrictions are smooth
 factor maps $L\to B\cap L$ and $L\to L\cap K$.
 
-**Proof.** For $l\in L$, the identity $k(l)=b(l)^{-1}l$ implies
-$k(l)\in P\cap K\subseteq L$. The identity $b(l)=lk(l)^{-1}$ then
-implies $b(l)\in B\cap L$. Both restrictions are continuous into the
-subgroup topologies. Their compositions with the given immersions
-into $G$ are smooth. An immersion is locally a coordinate inclusion,
-so a continuous map whose composition with an immersion is smooth
-is itself smooth. $\square$
+**Proof.** For $l\in L$, the element $k(l)=b(l)^{-1}l$ lies in $P\cap K\subseteq L$, hence $b(l)\in
+B\cap L$. The restrictions are continuous in the subgroup topologies and smooth after inclusion in
+$G$. Immersion charts give smoothness into each intersection. The same proof applies if these
+inclusions are smooth with everywhere injective differential, by the constant rank theorem.
+$\square$
 
 **Corollary.** Under $B\subseteq P$ and $P\cap K\subseteq L$,
 inclusion identifies $(B\cap L)\cap(L\cap K)$ with $B\cap K$.
@@ -431,21 +383,13 @@ with the compact differential. Thus the compact comparison
 with its pointwise identity supplies all three compatibility
 conditions on the transported action.
 
-**Proposition.** In the ordered cocharacter realization of a dominant
-imaginary parameter, suppose that the tangent image of the original
-Borel radical contains the positive root spaces for the chosen base.
-Then the kernel of the original real Levi retraction lies in the
-real points of that radical.
+**Corollary.** For the ordered cocharacter of a dominant imaginary parameter, assume the tangent
+image of the Borel radical contains every positive root space. Then the real Levi retraction kernel
+lies in the real Borel radical.
 
-**Proof.** The real points in the kernel are the images of the real
-points of the specialization equalizer. Its tangent image is the sum
-of the root spaces whose coroots have strictly positive imaginary
-value. Dominance implies that every such root is positive. The
-tangent image of the kernel therefore lies in the tangent image of
-the Borel radical. Each point of the real specialization kernel is
-an exponential, because it is smooth and unipotent. Naturality of
-the exponential gives the inclusion of the real kernel in the real
-radical. $\square$
+**Proof.** This is the radical inclusion for the
+[[node:unitary_shimura.normalized_parabolic_inducing_action|real Levi retraction]], applied to this
+Borel. $\square$
 
 **Proposition.** Let $q\colon\widetilde G\to G$ be a topological
 central double covering of Hausdorff groups. Suppose that
@@ -464,20 +408,6 @@ $\ker\widetilde r$ and projects to $x$. The restricted covering map
 over $P$ is proper. The lifted kernel is closed in $q^{-1}(P)$,
 and hence its projection into $\ker r$ is a continuous closed
 bijection. $\square$
-
-**Proposition.** Suppose $B,L\subseteq P$ and $P\cap K\subseteq L$
-for Lie subgroups of a finite-dimensional real Lie group $G$.
-If smooth maps $b\colon G\to B$ and $k\colon G\to K$ satisfy
-$b(g)k(g)=g$, they restrict to smooth product factors with values in
-$B\cap L$ and $L\cap K$ on $L$, provided both inherited intersection
-inclusions are smooth with injective differential everywhere.
-
-**Proof.** For $l\in L$, one has $k(l)=b(l)^{-1}l\in P\cap K\subseteq L$.
-Then $b(l)=lk(l)^{-1}\in B\cap L$. The restrictions are continuous
-for the inherited topologies. Composing each restriction with the
-corresponding smooth inclusion recovers the original smooth factor
-on $L$. Cancellation of a smooth map with injective differential
-proves smoothness at each point. $\square$
 
 For a finite product with inducing and compact subgroups
 $\prod_i B_i$ and $\prod_i K_i$, their intersection is
@@ -511,15 +441,7 @@ character $\ell$ of $B$ vanishes on $B\cap K$.
 Then these factors, the retraction, and the vector character
 restrict to $L$, $B_L$, and $K_L$ with the same identities.
 
-**Proof.** For $l\in L$, the factor $k(l)=b(l)^{-1}l$ lies in
-$P\cap K\subseteq L$, so $b(l)$ also lies in $L$. The embedded
-intersection structures give smoothness of the restricted factors.
-Since $B\cap K\subseteq P\cap K\subseteq L$, inclusion gives an
-isomorphism $B_L\cap K_L\simeq B\cap K$. Composing the restriction
-of $m$ with the inverse isomorphism gives the Levi retraction.
-Its evaluation on $b(l)$ is the identity. The logarithmic character
-is the composition of $\ell$ with the inducing inclusion, so it
-is smooth and vanishes on $B_L\cap K_L$. $\square$
+**Proof.** The restriction result gives the two smooth factors. The canonical isomorphism $B_L\cap K_L\simeq B\cap K$ identifies the Levi retraction with $m|_{B_L}$, so its value on $b(l)$ is $1$. The restricted character $\ell|_{B_L}$ is smooth and vanishes on the compact intersection under the same isomorphism. $\square$
 
 **Proposition.** In this situation, suppose the continuous parabolic
 retraction $r:P\to L$ has connected kernel contained in $B$, and

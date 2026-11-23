@@ -30,29 +30,20 @@ source:
 
 # Transitivity on Equivariant Functions
 
-Let \(\phi:B\to P\) and \(\psi:P\to G\) be group homomorphisms, and let
-\(\sigma\) be a representation of \(B\) on a complex vector space \(V\).
-For a homomorphism \(j:H\to Q\), coinduction of a representation \(\tau\)
-of \(H\) consists of functions satisfying \(f(j(h)q)=\tau(h)f(q)\), with
-the action of \(Q\) given by right translation.
+For a group homomorphism $j:H\to Q$ and a complex $H$-representation $V$, let $I_j(V)$ denote the
+functions $f:Q\to V$ satisfying $f(j(h)q)=h\cdot f(q)$, with $Q$ acting by right translation.
 
-**Proposition.** Evaluation at the identity of \(P\) gives an isomorphism
-from iterated coinduction along \(\phi\) and \(\psi\) to coinduction along
-\(\psi\circ\phi\). If \(G\) and \(P\) are smooth manifolds with smooth
-multiplication on \(G\), \(\psi\) is smooth, and \(V\) is normed, the
-image of \(F\) is smooth if and only if \((p,g)\mapsto F(g)(p)\) is smooth.
-The isomorphism preserves finite-dimensionality of the span of each orbit
-under any specified subgroup of \(G\).
+**Proposition.** For group homomorphisms $\phi:B\to P$ and $\psi:P\to G$, and every complex
+$B$-representation $V$, there is a $G$-isomorphism
+$$
+I_\psi(I_\phi(V))\simeq I_{\psi\circ\phi}(V),\qquad F\longmapsto (g\longmapsto F(g)(1)).
+$$
+It preserves finite-dimensional orbit spans under every subgroup of $G$. If $P$ and $G$ are smooth
+manifolds, multiplication on $G$ and $\psi$ are smooth, and $V$ is normed, the image is smooth
+precisely when $(p,g)\mapsto F(g)(p)$ is smooth.
 
-**Proof.** Write \(f(g)=F(g)(1)\). Equivariance under \(P\) gives
-\(f(\psi(p)g)=F(g)(p)\). Equivariance under \(B\) of each function
-\(F(g)\) then gives \(f(\psi(\phi(b))g)=\sigma(b)f(g)\). Conversely, for
-such an \(f\) the formula \(F(g)(p)=f(\psi(p)g)\) satisfies both
-equivariance equations. These assignments are inverse, linear, and commute
-with right translations. The latter formula gives joint smoothness by
-composition with multiplication, and the restriction to \(p=1\) gives the
-converse. An intertwining isomorphism maps each orbit span isomorphically
-to the corresponding orbit span. \(\square\)
-
-This comparison is on equivariant functions. The modular characters and
-the comparison of distinguished irreducible subquotients are separate.
+**Proof.** Outer equivariance forces $F(g)(p)=F(\psi(p)g)(1)$. Conversely, for $f\in
+I_{\psi\circ\phi}(V)$, setting $F(g)(p)=f(\psi(p)g)$ gives inner equivariance by that of $f$ and
+outer equivariance by associativity. The formulas are inverse, linear, and commute with
+translations, hence identify the orbit spans. Joint smoothness follows by composition with
+$(p,g)\mapsto\psi(p)g$, and smoothness of $f$ follows by restriction to $p=1$. $\square$

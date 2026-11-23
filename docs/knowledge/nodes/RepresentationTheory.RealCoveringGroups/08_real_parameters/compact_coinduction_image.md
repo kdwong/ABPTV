@@ -20,26 +20,15 @@ verification:
 
 # The image of an induced map on smooth compact-finite functions
 
-**Proposition.** Let $i:C\to K$ be a smooth homomorphism of real Lie
-groups, with $C$ compact. Let $q:V\to W$ be an intertwiner between
-complex representations of $C$, and suppose that every vector of $V$
-belongs to a finite-dimensional smooth $C$-subrepresentation. For a
-$C$-representation $U$, denote by $F(U)$ the smooth locally finite
-part of the space of functions $f:K\to U$ satisfying
-$f(i(c)k)=c\cdot f(k)$, with the right translation action of $K$.
-Then the inclusion $\operatorname{im}q\subseteq W$ induces a
-$K$-isomorphism
-$$
-F(\operatorname{im}q)\simeq\operatorname{im}(F(q):F(V)\to F(W)).
-$$
-At each $k\in K$, the isomorphism sends the value $f(k)$ to its
-image under $\operatorname{im}q\hookrightarrow W$.
+Let $i:C\to K$ be a smooth homomorphism of real Lie groups with $C$ compact. For a complex
+$C$-representation $U$, let $F(U)$ denote the smooth locally finite part for right translation on
+functions satisfying $f(i(c)k)=c\cdot f(k)$.
 
-**Proof.** Factor $q$ as the surjective map $V\to\operatorname{im}q$
-followed by inclusion. The first map remains surjective on smooth
-locally finite functions by
-[[node:unitary_shimura.compact_coinduction_exactness|compact coinduction exactness]].
-The map induced by inclusion is injective, since its values at each
-point are obtained by applying an injective map. The composite acts
-pointwise by $q$. Therefore the image of the induced inclusion is
-exactly the image of $F(q)$. $\square$
+**Proposition.** If $q:V\to W$ is a $C$-equivariant linear map and every vector of $V$ belongs to a
+finite-dimensional smooth $C$-subrepresentation, pointwise inclusion induces a $K$-isomorphism
+$F(\operatorname{im}q)\simeq\operatorname{im}F(q)$.
+
+**Proof.** The factorization $V\twoheadrightarrow\operatorname{im}q\hookrightarrow W$ induces a
+surjection by [[node:unitary_shimura.compact_coinduction_exactness|compact coinduction exactness]],
+followed by an injection since the inclusion acts pointwise. Their composite is $F(q)$, giving the
+asserted isomorphism. $\square$

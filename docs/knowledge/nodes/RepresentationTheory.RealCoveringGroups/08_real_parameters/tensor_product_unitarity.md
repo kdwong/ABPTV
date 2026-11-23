@@ -87,72 +87,17 @@ source:
 
 # Unitarizability of External Tensor Products
 
-Let \(V_1,V_2\) be nonzero complex vector spaces. For \(i=1,2\), let
-\(\rho_i\) be a representation of a group \(K_i\) on \(V_i\), and let
-\(\sigma_i\) be a representation of a real Lie algebra \(\mathfrak g_i\)
-by complex-linear endomorphisms of \(V_i\). The **external tensor product**
-has space \(V_1\otimes_{\mathbb C}V_2\), with the \(K_1\times K_2\)-action
-\((k_1,k_2)\mapsto \rho_1(k_1)\otimes\rho_2(k_2)\) and the
-\(\mathfrak g_1\oplus\mathfrak g_2\)-action
-\[
-(X_1,X_2)\mapsto \sigma_1(X_1)\otimes 1+1\otimes\sigma_2(X_2).
-\]
-Here unitarizability means existence of a positive definite Hermitian
-form invariant under the group action and skew-invariant under the real
-Lie-algebra action, as defined in
-[[node:unitary_shimura.invariant_hermitian_forms|invariant Hermitian forms]].
+Let $I$ be finite. For each $i\in I$, let $V_i$ be a nonzero complex vector space with a group action $\rho_i$ of $K_i$ and an infinitesimal action $\sigma_i$ of a real Lie algebra $\mathfrak g_i$ by complex-linear endomorphisms. The external tensor product has space $V=\bigotimes_{i\in I}V_i$ and group action $\bigotimes_i\rho_i(k_i)$. Let $\mathfrak g$ act by the sum of the operators $\sigma_i(p_iX)$ in their respective factors, where the real linear map $(p_i)_i:\mathfrak g\to\bigoplus_i\mathfrak g_i$ is surjective. A positive definite Hermitian form is invariant if the group preserves it and every real infinitesimal action is skew-adjoint. [[node:unitary_shimura.invariant_hermitian_forms|Invariant Hermitian forms]].
 
-**Proposition.** The external tensor product is unitarizable if and only
-if both factors are unitarizable.
+**Proposition.** The external tensor product admits an invariant positive definite Hermitian form if and only if each factor does. This includes the binary product with $\mathfrak g=\mathfrak g_1\oplus\mathfrak g_2$ and the coordinate projections.
 
-**Proof.** Given invariant positive definite forms \(h_i\) on \(V_i\),
-the tensor product inner product on \(V_1\otimes_{\mathbb C}V_2\) is given by
-\[
-h(v_1\otimes v_2,w_1\otimes w_2)=h_1(v_1,w_1)h_2(v_2,w_2).
-\]
-The two invariance identities for \(h\) follow on pure tensors by the
-identities for \(h_i\). They extend to all tensors by sesquilinearity.
-Conversely, let \(h\) be an invariant positive definite form on the tensor
-product. Fix \(0\ne w\in V_2\). The map \(v\mapsto v\otimes w\) is injective,
-since a linear functional on \(V_2\) taking the value \(1\) at \(w\) gives
-a left inverse. The map intertwines the actions of \(K_1\) and
-\(\mathfrak g_1\) on \(V_1\) with their restrictions from the product.
-Hence the pullback of \(h\) is an invariant positive definite form on
-\(V_1\). Interchanging the factors gives such a form on \(V_2\). \(\square\)
-
-**Proposition.** Let $V_i$ be nonzero complex vector spaces indexed
-by a finite set $I$. Let $K_i$ act on $V_i$, and let the real Lie
-algebra $\mathfrak g_i$ act on $V_i$ by complex-linear endomorphisms.
-Suppose the real Lie action of $\mathfrak g$ on $\bigotimes_i V_i$
-is the sum of the factor actions in their own coordinates through
-linear maps $p_i\colon\mathfrak g\to\mathfrak g_i$, and assume
-the tuple of the $p_i$ is surjective. With the external action of
-$\prod_i K_i$, the tensor is unitarizable exactly when every
-factor is unitarizable.
-
-**Proof.** For a family of positive definite factor forms $h_i$,
-separating a factor and using the binary tensor form gives a
-positive definite form $h$ by induction on $|I|$. The empty tensor
-is equipped with the scalar form on $\mathbb C$. The formula is
+**Proof.** Given such forms $h_i$, the tensor form is determined by
 $$
-h\left(\bigotimes_i v_i,\bigotimes_i w_i\right)
-  = \prod_i h_i(v_i,w_i).
+h\left(\bigotimes_i v_i,\bigotimes_i w_i\right)=\prod_i h_i(v_i,w_i).
 $$
-Compact invariance follows on pure tensors from compact invariance
-of each $h_i$. For a real infinitesimal direction $X$, the sum of
-the two infinitesimal terms at each coordinate is the factor
-skew-invariance identity in the direction $p_i(X)$ multiplied by
-the product of the other factor form values. Both identities
-extend by sesquilinearity.
+Every tensor belongs to a product of finite-dimensional subspaces. Orthonormal bases there show positivity. The empty tensor carries the scalar form on $\mathbb C$. Group invariance follows on pure tensors, and the infinitesimal identity is the sum of the skew-adjointness identities in the individual coordinates. Sesquilinearity gives both identities on $V$.
 
-Conversely, fix a factor and fix a nonzero vector in each other
-factor. Tensoring with these vectors is injective because a pure
-tensor of nonzero vectors over the field is nonzero. The
-restriction of the positive form along this map is invariant
-under the compact elements supported in the chosen factor.
-Joint surjectivity of the $p_i$ gives every infinitesimal
-direction supported there, proving invariance of the restricted
-form under the factor Lie algebra. $\square$
+Conversely, fix an index $i$ and a nonzero vector $w_j\in V_j$ for each $j\ne i$. Tensoring with these vectors embeds $V_i$ in $V$, since linear functionals taking each $w_j$ to one give a left inverse. Pull an invariant positive definite form back along this embedding. The compact group supported at $i$ preserves the resulting form. For every $Y\in\mathfrak g_i$, surjectivity provides $X\in\mathfrak g$ with $p_iX=Y$ and $p_jX=0$ for $j\ne i$. Skew-adjointness for $X$ therefore gives skew-adjointness for $Y$. $\square$
 
 For the Lie algebra of the Levi covering product, the projection
 differentials give the required surjectivity. Evaluating the
@@ -161,57 +106,25 @@ the real factor actions in these projected directions. Thus the
 criterion applies to the tensor action furnished by the simple
 subquotient comparison.
 
-**Proposition.** Let $V$ be an irreducible joint module for a group $K$
-and the complexification of a real Lie algebra $\mathfrak l$, with
-compatible actions. Let $H$ be a subgroup of finite index in $K$.
-Suppose that there are surjective homomorphisms
-$p:K_1\times K_2\to H$ and
-$r:\mathfrak l_1\oplus\mathfrak l_2\to\mathfrak l$.
-If the external tensor product $V_1\otimes V_2$ admits an injective
-intertwiner into the pullback of $V$ along $p$ and $r$ for both actions,
-then $V$ is unitarizable if and only if both factors are unitarizable.
+**Proposition (finite-index restriction).** Let $Q$ be an irreducible module for a group $K$ and
+$\mathfrak l_{\mathbb C}$, with the covariance relation between the two actions. Let $H\le K$ have
+finite index. Suppose $p:K'\to H$ and $r:\mathfrak l'\to\mathfrak l$ are surjective and a nonzero
+module $W$ embeds in the pullback of $Q$ by an intertwiner for both actions. Then $Q$ is
+unitarizable if and only if $W$ is. If $W$ is an external tensor product with the product actions of
+the preceding proposition, this is equivalent to unitarizability of every factor.
 
-**Proof.** The image of the intertwiner is nonzero and invariant under
-$H$ and $\mathfrak l$ by surjectivity. Equip it with the restricted
-actions. The finite-index unitarizability theorem for a nonzero
-invariant subspace identifies its unitarizability with that of $V$.
-Invariance under either action on the image is equivalent to
-invariance under its pullback, again by surjectivity. The intertwiner
-is an isomorphism onto the image, so the preceding proposition
-applies. $\square$
+**Proof.** Surjectivity makes the image an $(\mathfrak l,H)$-submodule and identifies its invariant
+forms with the invariant forms of $W$. The finite-index unitarizability criterion for a nonzero
+invariant subspace of an irreducible covariant module applies to this image. Apply the tensor
+criterion for the last assertion. $\square$
 
-If the first factor is the split central line, with trivial compact
-action and real Lie algebra action by the scalar parameter, its
-unitarizability is equivalent to vanishing of the real part of the
-central parameter. This is the split central character criterion.
+**Corollary.** The proposition applies to the distinguished simple subquotient of a principal series
+whenever the prescribed compact type determines that subquotient uniquely and $W$ has the indicated
+embedding. In particular, if $W$ is the tensor of a split central line with parameter $\nu_Z$ and a
+derived constituent $J$, the condition is $\operatorname{Re}\nu_Z=0$ and unitarizability of $J$.
 
-Suppose the product of the split central line and the derived
-constituent is a simple subquotient of a principal series isomorphic
-to a surjective pullback of the restricted principal series.
-Assume that the prescribed compact type is pulled back from the
-restricted compact group, occurs in the restriction of the original
-constituent, and specifies a unique simple subquotient of the
-restricted principal series. The descent and finite-index embedding
-propositions supply the embedding required above. On $1\otimes X$,
-the complex joint intertwining identity is the real infinitesimal
-identity. Consequently the original distinguished constituent is
-unitarizable exactly when the central parameter is purely imaginary
-and the derived constituent is unitarizable.
-
-
-**Corollary.** Suppose the type $\mu$ specifies a distinguished
-simple subquotient of a joint module, and choose such a
-subquotient $Q$ with compact group $K$ and real Lie algebra
-$\mathfrak l$. Assume covariance under $K$. Let $H\subseteq K$
-have finite index, and let the compact group and real Lie algebra
-of a nonzero representation $W$ map surjectively to $H$ and
-$\mathfrak l$. If $W$ embeds into the pullback of $Q$ as a joint
-module, the distinguished constituent is unitarizable if and only
-if $W$ is unitarizable.
-
-**Proof.** Uniqueness of the distinguished constituent identifies
-its unitarizability with that of $Q$. Apply the finite-index
-criterion to the given embedding into the pullback of $Q$.
+**Proof.** Uniqueness identifies the chosen simple quotient with the distinguished constituent.
+Apply the proposition and the [[node:unitary_shimura.split_central_character_unitarity|split central character criterion]].
 $\square$
 
 **Proposition.** Let $V$ be the original joint module of a principal series,
@@ -244,141 +157,45 @@ and survives in the quotient. The finite-index embedding of the
 selected simple constituent into the original quotient gives the
 claimed equivalence. $\square$
 
-The required lifts can be chosen from the compact realizations. On the
-original side, a nonzero occurrence of the compact type in the
-distinguished quotient lifts through the numerator by compact
-semisimplicity. Multiplicity one in the original principal series
-allows the lift to be rescaled to the prescribed ambient orbit. On
-the product side, the inducing representation and the selected
-compact representation have the same irreducible Cartan restriction.
-Compact Frobenius reciprocity and Schur's lemma give multiplicity one.
-The identity Cartan intertwiner gives the orbit in the normalized
-product, with identity evaluation. When the compact lift and the
-normalized inducing inclusion agree on coefficient vectors, the two
-evaluations in the finite-index comparison coincide.
+**Corollary (the Levi covering product).** Suppose multiplication gives a surjective local
+diffeomorphism from a finite product of the connected factors to an open subgroup of the Levi.
+Assume the Borel and compact inverse-image identities, finite index of the compact image, and the
+compact multiplicity-one and smooth factorization hypotheses of the preceding proposition. Choose a
+split irreducible tensor summand of the pulled-back finite Cartan coefficient. Suppose the selected
+factor coefficients have smooth compact extensions of level at most $1/2$ with the prescribed Cartan
+restrictions and factor criteria. If the normalized inducing inclusion and compact inclusion agree
+on the selected coefficient space, the original distinguished constituent is unitarizable precisely
+when each corresponding distinguished factor constituent is unitarizable.
 
-When the selected inducing coefficient and compact type are the
-tensors of specified factor coefficients and compact types, take
-the simple tensor subquotient of their distinguished factor
-constituents. Apply the finite-index comparison just proved,
-followed by the tensor unitarity criterion. The original
-distinguished constituent is therefore unitarizable precisely when
-each specified distinguished factor constituent is.
+**Proof.** Compact semisimplicity lifts the original compact type through the numerator of the
+distinguished quotient. Its multiplicity one permits normalization at the identity. In the product,
+compact Frobenius reciprocity and Schur's lemma give multiplicity one from the irreducible common
+Cartan restriction. The identity Cartan intertwiner supplies the product orbit with the same
+evaluation. The preceding proposition applies to this summand. The
+[[node:unitary_shimura.tensor_product_irreducibility|tensor subquotient comparison]] identifies its
+distinguished constituent with the tensor of the selected constituents. Apply the tensor criterion.
+$\square$
 
-For a surjective local diffeomorphism from the product of the factors
-onto an open subgroup of the Levi, the subgroup preimage identities give
-the compact and inducing homomorphisms into the Levi. The principal-series
-comparison is the pullback of functions along this homomorphism. Its
-evaluation at the identity is the original evaluation, since the
-homomorphism preserves the identity. It intertwines the compact and
-differentiated actions. The preceding criterion therefore applies when
-the selected normalized inducing inclusion and compact lift agree on
-coefficient vectors and the compact restriction on the product has the
-stated properties.
+For the original Levi, the Cartan, logarithm and half-sum identities verify the coefficient
+comparison. The connected kernels of the factor retractions map trivially to the finite ambient
+Cartan. On each factor Borel the two vector logarithms have the same Cartan differential. Their
+differentials kill the positive root spaces, since a Lie character kills brackets. Their difference
+therefore factors through the finite group of components and vanishes. Additivity gives the product
+logarithm. The derivative of the restricted covering identifies the adjoint traces, giving the
+half-sum identity on each factor. The logarithms vanish on the compact Cartans because those groups
+are finite.
 
-For factor Cartan subgroups $M_i=B_i\cap K_i$, the compact
-restriction is supplied by smooth factorization in the product and
-smoothness of the inducing representation. Smoothness of its finitely
-many basis orbit maps gives smoothness of the action on the product
-with the coefficient space. The compact restriction then uses the
-product of the actual inclusions $M_i\hookrightarrow K_i$.
-
-A split inclusion of the chosen Cartan tensor into the ambient
-Cartan coefficient extends to the normalized inducing action by
-the Cartan, logarithm, and half-sum identities. For the compact
-action, compose the same inclusion with the tensor of the factor
-Cartan equivalences and apply the rotation endpoint criterion.
-In the common coefficient coordinates, this tensor equivalence is
-the difference between the inducing and compact coordinate maps.
-Consequently the two extensions have the same underlying linear map.
-
-For the original normalized Levi series, take the inducing,
-compact, and Cartan homomorphisms to be the restrictions of the
-same covering map. The product of the connected factor retraction
-kernels maps trivially under the ambient retraction into its
-discrete Cartan. On the product Cartan itself the restrictions
-commute with the retractions. Thus the Cartan normalization holds
-on the full inducing product. Additivity gives the split logarithm
-identity on the product, and the Borel adjoint traces give the
-half-sum identity on each factor. The common Cartan lifts then apply.
-Choose finite complex coordinates on the Cartan tensor to realize the two lift
-maps and apply the covering product criterion to the actual
-normalized principal series.
-
-On the Levi covering product, restriction to one inducing coordinate
-is the original factor lift. By surjectivity of the factor projection,
-its base homomorphism carries the entire original factor Borel into
-the base Levi Borel. Restrict it to these Borels and compare the
-original logarithms in their split Cartan coordinates. Their
-differentials agree on the Cartan through the coordinate map induced
-by the factor differential. The vanishing on positive generalized
-root spaces and finiteness of the component quotient give agreement
-on the full Borel. The coordinate projection square transports
-this identity to the logarithms on the actual inducing product.
-
-The Borel inside the original Levi is smoothly isomorphic to the Borel–Levi
-intersection inside the ambient group. The original split Cartan lies in the
-differential image of the intersection, so the prescribed Cartan derivative
-of the restricted logarithm proves its surjectivity. The same smooth
-isomorphism carries the adjoint trace formula for the retained positive roots
-to the Borel inside the Levi.
-
-For a covering projection, the Borel logarithm is composed with
-the restricted projection on the Borel inverse image. The chain
-rule identifies its differential with the original differential
-composed with the covering Lie algebra isomorphism. Surjectivity
-and the adjoint trace identity follow. The pulled-back logarithm
-vanishes on the lifted compact Cartan because the base compact
-Cartan is finite and its logarithm has values in a real vector
-group.
-
-The restriction of the product map to one compact coordinate is
-also the original factor lift. For each simple root, the factor
-rotation and the prescribed Levi rotation have the same projection
-and start at the identity. Uniqueness of covering lifts identifies
-these paths. The quarter-turn reflection identities extend the
-comparison to every root up to reversal. The comparison holds in
-the compact subgroup used in the principal-series pullback.
-Choose one matching ambient root for each factor root. The
-identity at $\pi$ and the inverse formula for the reversed
-parameter give the half-turn identity with the same matched root.
-Thus the signed rotation identities for the unitarizability
-criterion and the half-turn identities for Cartan selection
-use the same matching.
-
-For each factor suppose that an irreducible Cartan coefficient
-selected by this construction has a smooth compact extension
-of level at most $1/2$, and that the resulting normalized
-distinguished constituent has the stated factor unitarizability
-criterion. The hypotheses for this factor comparison may use
-the embedding into the original coordinate restriction, the
-half-turn spectral exclusion, the inherited scalar action,
-and triviality when the half-turns are involutive generators.
-Choose the extensions for the coefficients of the single
-selected tensor. Apply the product comparison to its inclusion
-and retraction. The full Levi constituent is then unitarizable
-exactly when all the factor criteria hold.
-
-Pull back the ambient compact Cartan representation by the Cartan
-restriction of the Levi product. Finiteness of the factor Cartans
-gives a split irreducible tensor summand. Its individual coefficients
-embed in the coordinate restrictions of the same Cartan pullback.
-The compact and Cartan restrictions agree on each coordinate. Thus
-each matched half-turn has the original spectral exclusion, which
-passes to the selected coefficient. The scalar action at a
-distinguished involution passes through the same embedding. If
-the factor half-turns are involutions and generate its Cartan,
-the coordinate pullback is trivial on that Cartan.
-
-When the chosen factor coefficients have smooth compact extensions
-on their coefficient spaces, the Cartan retractions supply the
-distinguished occurrences in the normalized series. On the ambient
-Levi the compact orbit has identity evaluation and multiplicity one.
-On each factor the triviality of the logarithm on the compact Cartan
-identifies the compact inducing restriction with the specified
-coefficient. The finiteness of that Cartan and the smooth logarithm
-give smoothness of the normalized inducing action. These are the
-occurrences used in the product unitarizability comparison.
+The compact comparison uses the same coefficient inclusion. Matching root rotations have the same
+projection and the same initial point, so uniqueness of lifts identifies them. Conjugation by the
+quarter-turns extends the comparison from simple roots to every root up to reversal. Evaluating at
+$\pi$ gives the corresponding half-turn or its inverse. Thus the same choice of matched roots gives
+both the rotation and endpoint comparisons. In each coordinate the selected coefficient embeds in
+the original restriction, so it inherits the spectral exclusion and the action of the distinguished
+involution. When the half-turns are involutive generators, the spectral exclusion makes that Cartan
+action trivial. With the prescribed compact extensions, the rotation criterion extends the Cartan
+tensor inclusion. In common coefficient coordinates its underlying linear map is the normalized
+inducing inclusion. Smoothness of the compact restrictions follows by taking the finitely many basis
+orbit maps of the factor coefficients.
 
 **Corollary (linear Levi character).** Let $L$ be a linear Levi with
 smooth normalized Borel and compact factors and finite compact Cartan of
@@ -415,52 +232,18 @@ ambient parameter, the spherical distinguished constituent on $L$
 is unitarizable if and only if the spherical distinguished
 constituent on every $L_i$ is unitarizable at the restricted parameter.
 
-**Proof.** Realize the product inducing coefficient on the scalar
-line by pulling back the ambient normalized inducing coefficient
-to $\prod_i B_i$. The scalar tensor equivalence identifies this
-coefficient with the tensor of the factor inducing coefficients.
-On the same scalar line use the trivial compact coefficient of
-$\prod_i K_i$. The inducing and compact restrictions to the product
-Cartan are trivial, since the logarithms vanish there. The compact
-Cartan retractions give the distinguished occurrences, the ambient
-compact orbit with identity evaluation, and its multiplicity one.
-The product inducing coefficient is smooth in the charts pulled
-back along the Borel restriction of the covering.
-Apply the Levi covering product criterion with the identity
-inclusion and retraction of the inducing coefficient and the
-identity inclusion of the compact coefficient. $\square$
+**Proof.** Trivial Cartan coefficients give the scalar line on each factor and on the product. Its
+tensor identification intertwines the normalized inducing actions by the logarithm and half-sum
+identities. Vanishing of the logarithms on the compact Cartans identifies both compact restrictions
+with the trivial representation. The Cartan retractions give the distinguished compact orbits with
+identity evaluation and multiplicity one. The preceding covering-product comparison applies with the
+identity as coefficient inclusion and retraction. $\square$
 
-It suffices to verify the logarithmic equality on the inclusion of
-each factor. Since the logarithm is a homomorphism to a vector group,
-these equalities give its sum formula on the product. If the
-logarithmic differentials of the factors are surjective and the
-positive-root sums give the Borel adjoint traces, the differential of
-the Borel covering identifies these traces with the trace on the
-product Lie algebra. Restriction to each coordinate gives the
-positive-root sum equality required in the corollary.
-
-For the original linear Levi with the restriction of the ambient
-pseudospherical character, apply the equality with the spherical
-complementary series for the same inducing data. The covering
-multiplication is furnished by the connected central and simple
-factor homomorphisms. Its restriction to the Borel agrees on each
-coordinate with the original factor homomorphism. The coordinate
-map of a factor is its Cartan differential conjugated by the
-specified coordinate isomorphisms. If the logarithmic differentials
-give those coordinates on the two Cartans, the chain rule gives the
-comparison on the factor Cartan. The Lie algebra of the factor
-Borel is the sum of its Cartan and the positive root spaces,
-and the Borel has finitely many components. Uniqueness of the
-vector character therefore gives the comparison on the whole
-factor Borel. The conclusion compares the original distinguished Levi
-constituent with the specified spherical constituents on the connected
-factors at the parameters obtained from these Cartan maps.
-
-On an original factor, suppose the scalar compact character is
-trivial on the compact subgroup of the identity component. Under
-the hypotheses of the component restriction of Lemma 4.20, the
-original distinguished constituent and the spherical constituent
-on the identity component have the same unitarizability condition
-at each parameter. The equality uses the prescribed Cartan retraction
-of the connected factor, since its composite with the inclusion into
-the original finite Cartan uniquely determines it.
+For the original linear factor maps, the logarithmic identity on each Cartan follows from the chain
+rule in the specified coordinates. The positive root spaces and the finite component quotient give
+the identity on each factor Borel as above. The Borel covering transports the adjoint traces, hence
+the half-sums. Additivity on the product now verifies the hypotheses of the corollary. For a scalar
+compact character trivial on the compact subgroup of the identity component, the component
+restriction of Lemma 4.20, under its hypotheses, identifies the same unitarity condition with that
+of the connected spherical factor. The prescribed connected Cartan retraction is determined by its
+composite with the inclusion of the finite Cartan.
