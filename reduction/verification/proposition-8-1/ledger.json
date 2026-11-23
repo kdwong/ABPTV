@@ -1,0 +1,853 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "file": "docs/04-design-ledger.md",
+  "reference": {
+    "lines": 4124,
+    "words": 31409
+  },
+  "compact": {
+    "lines": 1751,
+    "words": 12940
+  },
+  "entries": {
+    "### Proposition 8.1: simple full rotations and restricted double covers": {
+      "reference": {
+        "lines": 145,
+        "words": 1287,
+        "sha256": "e69489e7a8726db93a7ba0f3752c9f5b873974d4fb4ced64ffb437441dfc09ea"
+      },
+      "compact": {
+        "lines": 50,
+        "words": 512,
+        "sha256": "b42dd2f22ed02b9bed758d62a30dbc522609f6a1355c450a62d2e25ce7708815"
+      },
+      "inline_references": 4
+    },
+    "### Proposition 8.1 under the parabolic induction assumptions": {
+      "reference": {
+        "lines": 423,
+        "words": 3425,
+        "sha256": "852a8226dd9d9b406e8bdd2bf2f0969443daf14686bd3d7a7807d0343d45c5d3"
+      },
+      "compact": {
+        "lines": 136,
+        "words": 996,
+        "sha256": "e1a0be231b6e3b4acbf7c13794d011b95b65612e57634cb384213ce4f40329d9"
+      },
+      "inline_references": 40
+    },
+    "### Proposition 8.1: the compact copy selected by a Cartan summand": {
+      "reference": {
+        "lines": 25,
+        "words": 183,
+        "sha256": "500357bf2808031f62bf16fddac0cb8a0e1df114dfc2d32ef8630500e32a1c8f"
+      },
+      "compact": {
+        "lines": 13,
+        "words": 91,
+        "sha256": "30c18fdd61349bc7c5fb30ac43cfe9e6cae79b7606dca5a53509be84fbdfbbdc"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: simple subquotient attached to the selected compact copy": {
+      "reference": {
+        "lines": 28,
+        "words": 228,
+        "sha256": "dc287d3f3199e7e8176d52fb2f9c4d52ecc45217c8cda938d6c72a0aa6b98bc4"
+      },
+      "compact": {
+        "lines": 15,
+        "words": 124,
+        "sha256": "84a8ef7a5b41160a1156ce3f00a6953420cda2c095a837e8f99eefcda6dc468d"
+      },
+      "inline_references": 3
+    },
+    "### Proposition 8.1: the simple summand of the original restriction": {
+      "reference": {
+        "lines": 34,
+        "words": 241,
+        "sha256": "c6b81cb5978ff44d9b770720c6c65b20d8ee8ac8cf6c28b7776071cf67e2b41d"
+      },
+      "compact": {
+        "lines": 17,
+        "words": 109,
+        "sha256": "56a1fa120ba83d7b4d1c870362262717f4bc4b54ab465762faea149c4ea72642"
+      },
+      "inline_references": 5
+    },
+    "### Proposition 8.1: spectra of the product compact type": {
+      "reference": {
+        "lines": 28,
+        "words": 209,
+        "sha256": "17d2699b46c5fe1feae489c45d5ef1e114ac03b538f100c5171ae0c59dd315fd"
+      },
+      "compact": {
+        "lines": 15,
+        "words": 94,
+        "sha256": "dccf926c51ca8a2e325d16153b3030fd4b3c40993a6d37e8f75c46353a6c29f8"
+      },
+      "inline_references": 5
+    },
+    "### Proposition 8.1: the selected compact occurrence in the literal coinduction": {
+      "reference": {
+        "lines": 31,
+        "words": 224,
+        "sha256": "ef38c2eb551b635c17c76842f7136c903b0ccd544532b4ed675f9f91eff95447"
+      },
+      "compact": {
+        "lines": 16,
+        "words": 109,
+        "sha256": "52fbc47f2fe27f9b60170e3a48cbea7cfc28c408e92a95df9142fd3b65bdd4d9"
+      },
+      "inline_references": 4
+    },
+    "### Proposition 8.1: comparison of the compact type on two factors": {
+      "reference": {
+        "lines": 17,
+        "words": 121,
+        "sha256": "f10a6beff756dafdb0c84c7d32fb9c6c29ae288aba4ec0d2838d395aed0d151c"
+      },
+      "compact": {
+        "lines": 12,
+        "words": 79,
+        "sha256": "91af9a6ce94b285b39e37218eee0276fca3e7ece1301ff55de6f8f9fcb02dec1"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: the original functions on the Levi product": {
+      "reference": {
+        "lines": 35,
+        "words": 247,
+        "sha256": "ea4073cd26b1f980147a43925f3a531947a0604eaf5044bcf57949c2be2aad76"
+      },
+      "compact": {
+        "lines": 17,
+        "words": 113,
+        "sha256": "70d88deced95c990c7fb0c4cd2e0877ef1822012351756436b505e7c2ac86701"
+      },
+      "inline_references": 5
+    },
+    "### Proposition 8.1: unitarizability from the selected smooth inducing summand": {
+      "reference": {
+        "lines": 38,
+        "words": 307,
+        "sha256": "2c28326138c8f550af7519246266b0fbbd7b73e9efad3e813c48cc6b734727cf"
+      },
+      "compact": {
+        "lines": 19,
+        "words": 134,
+        "sha256": "132d2c60681eb4ba9e2673c71effd61717a67391e74eacbf84e57e4bfcbeae75"
+      },
+      "inline_references": 5
+    },
+    "### Proposition 8.1: normalization on a finite family of factors": {
+      "reference": {
+        "lines": 69,
+        "words": 442,
+        "sha256": "dedc081003777b651bf540ef764c19195072977844c2e1929770ff68b3b07d9a"
+      },
+      "compact": {
+        "lines": 29,
+        "words": 174,
+        "sha256": "412ddc8eb165b568e32cdc9f127eca54dbf1b70c29f3fa421bf5fb6f3cd999ec"
+      },
+      "inline_references": 14
+    },
+    "### Proposition 8.1: tensors of equivariant functions for finitely many factors": {
+      "reference": {
+        "lines": 70,
+        "words": 489,
+        "sha256": "eaac0132cb266d1fd6535f02facf55936313759ef3516878b556ea804343be3c"
+      },
+      "compact": {
+        "lines": 28,
+        "words": 181,
+        "sha256": "1abcda8c0d06fed87d4132e66862197f932dd592f92fc4f6c3ff2db10a9dc9a7"
+      },
+      "inline_references": 15
+    },
+    "### Proposition 8.1: irreducibility of the finite tensor of constituents": {
+      "reference": {
+        "lines": 53,
+        "words": 420,
+        "sha256": "a37896e4562b5cf149452ee6ed93b7d51d463d605a3a0c24e5a6b51e16d00371"
+      },
+      "compact": {
+        "lines": 23,
+        "words": 181,
+        "sha256": "0422c6f6a47ac81aea5d154abb8f491009c02e9950a821bc30a1622d99f1da6b"
+      },
+      "inline_references": 9
+    },
+    "### Proposition 8.1: positive forms on a finite tensor": {
+      "reference": {
+        "lines": 35,
+        "words": 255,
+        "sha256": "fb723735c84a1850b4562759be5615755149a3c14d0b6211564344191436af1b"
+      },
+      "compact": {
+        "lines": 18,
+        "words": 132,
+        "sha256": "e977a623e9e78622ef5223b6f9890858427392432c3d709f0609881f0a72c14b"
+      },
+      "inline_references": 5
+    },
+    "### Proposition 8.1: selection of a finite Cartan tensor summand": {
+      "reference": {
+        "lines": 68,
+        "words": 473,
+        "sha256": "a39999ed04d021e9377b8e61f8a4071302ca3e0bcac15b346f9ffff259cd2824"
+      },
+      "compact": {
+        "lines": 29,
+        "words": 200,
+        "sha256": "ea2fd2f72f01e1f57ad2afdb7bc9e883e1daf73a94dbdbbad07b10c512e2213c"
+      },
+      "inline_references": 10
+    },
+    "### Proposition 8.1: the Cartan type of the selected Levi factor": {
+      "reference": {
+        "lines": 701,
+        "words": 5464,
+        "sha256": "b92dacf7417328dda9af6f85e631c43e6819b1cccc73d2486d82dce406a4a335"
+      },
+      "compact": {
+        "lines": 194,
+        "words": 1548,
+        "sha256": "66836d326127cbe52ea0e278135b56098950de4b20668ffa771f959e8dc1f769"
+      },
+      "inline_references": 56
+    },
+    "### Proposition 8.1 — Rotations on the connected factor sources": {
+      "reference": {
+        "lines": 56,
+        "words": 428,
+        "sha256": "fbc373adb1f35b76afe24382961b5f91849e47ee14d1a72ab70d8331eeae1716"
+      },
+      "compact": {
+        "lines": 23,
+        "words": 170,
+        "sha256": "18e015175b6ba3222fc0d272ddc3cf8d9c71829d8d0677ed355d5b7c386c8b05"
+      },
+      "inline_references": 8
+    },
+    "### Proposition 8.1 — Selection and unitarizability on a single Levi product": {
+      "reference": {
+        "lines": 52,
+        "words": 377,
+        "sha256": "13000e9df76480866c5966598e13f3ae0176e806c74d15395a1fba70f487feb8"
+      },
+      "compact": {
+        "lines": 21,
+        "words": 160,
+        "sha256": "e001d8526da3fe3a2747bbaa1eaadd2dd6bc91086bb526c723245100f0da553c"
+      },
+      "inline_references": 7
+    },
+    "### Proposition 8.1 — The two simple-factor comparisons for the chosen coefficient": {
+      "reference": {
+        "lines": 48,
+        "words": 369,
+        "sha256": "bb4741320b07bc35dfaf2121ecf4cc1107b8527dbccb545c35ed30a7ada999fc"
+      },
+      "compact": {
+        "lines": 22,
+        "words": 173,
+        "sha256": "e012f2aac25413ee939bea7b39efeb21d2fa90ec14ae7bd4145cffa54457d0ff"
+      },
+      "inline_references": 7
+    },
+    "### Proposition 8.1 — The prescribed local map on a simple factor": {
+      "reference": {
+        "lines": 334,
+        "words": 2610,
+        "sha256": "a4ff8ec4db9eb8f3a70e0241f572c11bd4cd3a72341d872efd352a2af051b4f4"
+      },
+      "compact": {
+        "lines": 208,
+        "words": 1660,
+        "sha256": "2a3564e589f911453c33794fd8b1efa5363d35d110b5fdaba14f15a829f41a17"
+      },
+      "inline_references": 38
+    },
+    "### Proposition 8.1: the original parabolic projection on both sides": {
+      "reference": {
+        "lines": 17,
+        "words": 110,
+        "sha256": "e222775b460f27864a7dfc23d0a8579f4e978d4b64d0d8ee61f3efb183f75103"
+      },
+      "compact": {
+        "lines": 13,
+        "words": 76,
+        "sha256": "605f4794059ebf1d48100a522aa6370b832dd7368f2147b280b2bcbb27292356"
+      },
+      "inline_references": 4
+    },
+    "### Proposition 8.1: exact linear Levi inducing representations": {
+      "reference": {
+        "lines": 18,
+        "words": 136,
+        "sha256": "4ea6b2963cbf5cd52bebf480435c1584a67e6f5d1929d76cbf4d1e78c1a52038"
+      },
+      "compact": {
+        "lines": 14,
+        "words": 108,
+        "sha256": "d03a2bba5b10c43ffa2c3e4aa43bb69f64ec22f70db9a741258ccedfb76b2f0b"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: the associated vanishing subdiagram": {
+      "reference": {
+        "lines": 12,
+        "words": 68,
+        "sha256": "5efbb1839fc2f1bce480873bf9276ab6993512d2aa7fa3b6f6994b84162d24c6"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 46,
+        "sha256": "86411ba91e897a475e520ce0c29fd12074c7efd0ff2d688f053b11c05e905d95"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: the spherical test on a split factor": {
+      "reference": {
+        "lines": 16,
+        "words": 96,
+        "sha256": "c544127fc2174d58906dc10292b843a297ab9366d1604669517719f9da3e7a1b"
+      },
+      "compact": {
+        "lines": 12,
+        "words": 77,
+        "sha256": "af52fc0f2c74f80bce8591925cc1cf3dc8e23c75144b3f7c9e9a801e755619c6"
+      },
+      "inline_references": 4
+    },
+    "### Proposition 8.1: transport of the nonsplit compact coefficient": {
+      "reference": {
+        "lines": 12,
+        "words": 72,
+        "sha256": "f09e3add605309818486627ef4f29493294f7d4c11a715de808080f8ed3b763c"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 55,
+        "sha256": "8c2f0924bfc56c698b83d3571a1fca718554a5a26f04c118eb40beecc9252002"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: the comparison at the real factor parameter": {
+      "reference": {
+        "lines": 13,
+        "words": 69,
+        "sha256": "ea56024ed7a09746d90061f49cd31de4dca3c36dc071b1d024f8936f7686c62b"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 51,
+        "sha256": "2e7291ee28cc9dcb39061baa828735ab4d296685ad69b7b17d98383e87ab9dcb"
+      },
+      "inline_references": 3
+    },
+    "### Proposition 8.1: simultaneous Weyl transport": {
+      "reference": {
+        "lines": 13,
+        "words": 66,
+        "sha256": "f1b218d98bbd161915d889dde96adb4cc19f16eeb376ee1e07a716a1567c3b39"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 53,
+        "sha256": "7da39190ed7cbb62d1e27d650d86c08b0f731e3c7d2876265f9259ce44dafe98"
+      },
+      "inline_references": 3
+    },
+    "### Proposition 8.1: the factor Cartan square in inducing coordinates": {
+      "reference": {
+        "lines": 11,
+        "words": 59,
+        "sha256": "6e8a582b1b8ae3d5e28741d1795d46892e8848c26900271b5476c0f480fa743e"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 46,
+        "sha256": "77923d0347ce7e0ffba9b312d8651f078c8b2cf213205054d4ed7557c5939a00"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: spherical comparison on the matched factors": {
+      "reference": {
+        "lines": 12,
+        "words": 68,
+        "sha256": "8114242b845a699419ee0e8208019bce75935561614e288d468db9804cceb8b8"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 61,
+        "sha256": "ee26c98d51396d6b1d63ddfdf66109d6cde1d8ca688dc0cf5809f7532ea557f5"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: comparison with the original factor indices": {
+      "reference": {
+        "lines": 13,
+        "words": 71,
+        "sha256": "cae0ac1a852aeda539da9adc9e2aed275a7b21a62b38012ee4b63bdfc956ca53"
+      },
+      "compact": {
+        "lines": 11,
+        "words": 58,
+        "sha256": "1fce830854ecf88e7663306b118309f5c89f59c173f87515cc3e439ad888899c"
+      },
+      "inline_references": 3
+    },
+    "### Proposition 8.1: simple reflections in the original parameter coordinates": {
+      "reference": {
+        "lines": 20,
+        "words": 135,
+        "sha256": "757a3caf6027332e66528c3320584dff8a41d6f281b91d7f5c9bec6c22aaa739"
+      },
+      "compact": {
+        "lines": 13,
+        "words": 87,
+        "sha256": "2d1e58482bd65ea65f9db913316dce6d8fb2f9ee2aec3cceb68c297990500099"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: original ambient inducing families": {
+      "reference": {
+        "lines": 13,
+        "words": 70,
+        "sha256": "6506c5282ff3217f3d6fd21823246d63fce1f24f9589d53e287a3c381734324c"
+      },
+      "compact": {
+        "lines": 11,
+        "words": 57,
+        "sha256": "01639b8403d144d216d225e3f50e12749175ed2ea6e6d35b35d756348c1a0d68"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: factor comparison with the Levi restriction maps": {
+      "reference": {
+        "lines": 15,
+        "words": 81,
+        "sha256": "1d61c90275a9053aeef40e25262b4a2adbc456b1772b6f231a1373b3461abc35"
+      },
+      "compact": {
+        "lines": 11,
+        "words": 66,
+        "sha256": "3e4ae06cc167a33c7bc324fe06ff70830cef8bc3e1c0e199f6d06817c42d4150"
+      },
+      "inline_references": 4
+    },
+    "### Proposition 8.1: applying both algebraic Levi conclusions": {
+      "reference": {
+        "lines": 37,
+        "words": 239,
+        "sha256": "4ce927a0abb4ba2c36ce08ac73c9f418e28c9e01da2c274f73ae3fe80aa60ba4"
+      },
+      "compact": {
+        "lines": 15,
+        "words": 113,
+        "sha256": "5909065f690a00bea5e3207101dcaf28dd13923d969a132754ae27b9006547e2"
+      },
+      "inline_references": 4
+    },
+    "### Proposition 8.1: application to the algebraic groups at a dominant parameter": {
+      "reference": {
+        "lines": 34,
+        "words": 214,
+        "sha256": "a1c8c8f4d1a7307f009f51184c19f807c9acbe839e4a15f404fd66e77bbd796e"
+      },
+      "compact": {
+        "lines": 17,
+        "words": 120,
+        "sha256": "6e26b73cf1b067705be41f5d31c8e75c3d0c96eebe6cb3ca65ff8551b5584aca"
+      },
+      "inline_references": 6
+    },
+    "### Proposition 8.1: normalization at each dominant parameter": {
+      "reference": {
+        "lines": 36,
+        "words": 223,
+        "sha256": "8a301437649fc2038663b2866a52d83574a50298c2369202f0425c5de4ec11ba"
+      },
+      "compact": {
+        "lines": 15,
+        "words": 109,
+        "sha256": "6c53c2d604b352d0c0db5247911c9f2b459fbfd66c7dd16aabd4df5dadb900be"
+      },
+      "inline_references": 6
+    },
+    "### Proposition 8.1: geometric normalization of the simple factors": {
+      "reference": {
+        "lines": 48,
+        "words": 295,
+        "sha256": "6a1bf02a67d4ef67afdccc0275b8fd269ed8aef95ce7bd4c2c26e39e8bb6324d"
+      },
+      "compact": {
+        "lines": 18,
+        "words": 140,
+        "sha256": "3d8d7ca515ee64ba9b8fc919e470e12dc60c9adb9889c311aa381680fac63698"
+      },
+      "inline_references": 7
+    },
+    "### Proposition 8.1: descent of the specified ambient logarithm": {
+      "reference": {
+        "lines": 28,
+        "words": 188,
+        "sha256": "f795241ff7f1b0138ef893a2ef90ec050beda758f8c1bc7766c7ec8ac3b9eb3c"
+      },
+      "compact": {
+        "lines": 13,
+        "words": 99,
+        "sha256": "9ed58efbd145f8f9d4428551155a3e37811c698a2554ccc4ba6146f3eca236b7"
+      },
+      "inline_references": 3
+    },
+    "### Proposition 8.1: normalization of the prescribed factor covers": {
+      "reference": {
+        "lines": 12,
+        "words": 66,
+        "sha256": "c010b133be05215ef289be8ffb9a5fe94a590e651b278cdbf31eb942aad509dc"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 56,
+        "sha256": "a68c6a6eef5b4a0400ae65e6cfae5482544854b877899253b88bb63555f6c140"
+      },
+      "inline_references": 2
+    },
+    "### Proposition 8.1: fixed split groups of nonempty connected subdiagrams": {
+      "reference": {
+        "lines": 29,
+        "words": 180,
+        "sha256": "5fe0b7b1dfc04a5bb3f6cc7771b2fe3d72fd308666093ab954bd6a8d88055c58"
+      },
+      "compact": {
+        "lines": 14,
+        "words": 113,
+        "sha256": "a080e4a3df6a782c77e9404b93e2114a9ec2955fae58a375846251648d7fdf9e"
+      },
+      "inline_references": 4
+    },
+    "## External tensor products and the Levi unitarity criterion (2026-11-12)": {
+      "reference": {
+        "lines": 164,
+        "words": 1388,
+        "sha256": "7412f8bf105cf699ce1f20dcdb97740d82d97cb54a1c0d7314a2f16032f9bf2c"
+      },
+      "compact": {
+        "lines": 43,
+        "words": 443,
+        "sha256": "c77a24b34d311932c5d5cca6dcf9c324d1a7a63f21780f54ec83381e54ea743b"
+      },
+      "inline_references": 4
+    },
+    "### The split Cartan in the imaginary-parameter Levi": {
+      "reference": {
+        "lines": 19,
+        "words": 143,
+        "sha256": "40a68f0b5045c4de0f70b2c68f2c5ceb84ad576c7146501ed19aeacc7dc2c05b"
+      },
+      "compact": {
+        "lines": 11,
+        "words": 74,
+        "sha256": "eae502362afcce409480f7e1c25b2c67065143e79282921a7887f7d861b83d42"
+      },
+      "inline_references": 3
+    },
+    "### The compact real form of the algebraic Levi": {
+      "reference": {
+        "lines": 40,
+        "words": 283,
+        "sha256": "647bf766faa03bd462dca380920f656d0f3a6c091eb11b78c9c69673070c8c63"
+      },
+      "compact": {
+        "lines": 20,
+        "words": 140,
+        "sha256": "43af71d79784dae1ef00ef2339b99d4ceebd899d4d0384779a064e812a02b0ba"
+      },
+      "inline_references": 6
+    },
+    "### Restriction of the normalized Iwasawa factors to the Levi": {
+      "reference": {
+        "lines": 94,
+        "words": 736,
+        "sha256": "83e20946073101861db9a8909f3d231cc5eafd4d3ff98b1ec5694b510d7cbe07"
+      },
+      "compact": {
+        "lines": 35,
+        "words": 294,
+        "sha256": "9a886b3e0de8fe6fd5a23478cb150e86624687b7b97dd5d5b6fb1dac66d2df2e"
+      },
+      "inline_references": 6
+    },
+    "### Logarithmic normalization on the Borel inside the original Levi": {
+      "reference": {
+        "lines": 37,
+        "words": 270,
+        "sha256": "2c1a70776fa3bfe60a584ba1f19f3a7e462b80aace9198fffe2fa15f0c0388c9"
+      },
+      "compact": {
+        "lines": 30,
+        "words": 214,
+        "sha256": "a9c94a5ff3227c6254016721d5fbecc5fbdd7f7c35f24533873f9d3c331deb50"
+      },
+      "inline_references": 3
+    },
+    "### Spherical restriction for the original linear Levi": {
+      "reference": {
+        "lines": 31,
+        "words": 253,
+        "sha256": "4073907530d08a3b2b7e2be80b5a14e84149d250ebeb7451872ff7f111efc656"
+      },
+      "compact": {
+        "lines": 21,
+        "words": 156,
+        "sha256": "281544fd144bd7a6b141630ab935cdc9129dd2bc9160bf8c98200f6256624d98"
+      },
+      "inline_references": 2
+    },
+    "### Multiplication of the connected factors of the linear Levi": {
+      "reference": {
+        "lines": 52,
+        "words": 370,
+        "sha256": "7e3066c576fa531f0eb8793fbbc59f5611b0f11b690cfe19838065a80b1903a5"
+      },
+      "compact": {
+        "lines": 33,
+        "words": 224,
+        "sha256": "6afc8442bec5f10610f4c5e087d341e691348d72e9019d9b07c181d246f9bd75"
+      },
+      "inline_references": 5
+    },
+    "### Normalized inducing maps on the connected linear factors": {
+      "reference": {
+        "lines": 44,
+        "words": 342,
+        "sha256": "8859107cc37c13d1b1443a2758ff0e7f242822b3e77fcb33f8e8459928cb372c"
+      },
+      "compact": {
+        "lines": 37,
+        "words": 265,
+        "sha256": "4a6b2b47fb95f7ef6952d58e333cb1a525a938616d16cff6f36ef276b3a9a9c5"
+      },
+      "inline_references": 5
+    },
+    "### The centre of a connected real simple factor": {
+      "reference": {
+        "lines": 29,
+        "words": 209,
+        "sha256": "0f23f076c12cd64d54ad1b83ed762d68f17baeadd77cedc77f87b5b7beedfab6"
+      },
+      "compact": {
+        "lines": 24,
+        "words": 167,
+        "sha256": "8dbf91d235ee755bdf6ae04548290357010c695ddd39b62f94916fb4c314d8a2"
+      },
+      "inline_references": 2
+    },
+    "### Split central constituent in the Levi product": {
+      "reference": {
+        "lines": 17,
+        "words": 120,
+        "sha256": "66155c7665de2053193e40602b40d75bb36ea2301830835e1d2501d95885b55f"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 64,
+        "sha256": "917ffe16efb119735290364ab901c7009b04447b04887ab51aebad916bfedd28"
+      },
+      "inline_references": 1
+    },
+    "### Central Cartan coordinates in the original Levi Lie algebra": {
+      "reference": {
+        "lines": 18,
+        "words": 123,
+        "sha256": "b9b8b2f92d6c2a301d12d02624d7fe097b9336f146a16600f90186198e7aef60"
+      },
+      "compact": {
+        "lines": 17,
+        "words": 103,
+        "sha256": "d4e06adb48eb921ee5aa767aede73af2429be35bb9bddf7ef885552e75730c28"
+      },
+      "inline_references": 2
+    },
+    "### Split central exponential in the original Levi": {
+      "reference": {
+        "lines": 20,
+        "words": 126,
+        "sha256": "fe1b9e526f08611f5094e523ce8fe97409ed29de33382472965f1519f985c06d"
+      },
+      "compact": {
+        "lines": 17,
+        "words": 101,
+        "sha256": "b02dde5abb626366eb95720281d756ee5da69ea56aee4a37bdd93fd3786b4846"
+      },
+      "inline_references": 2
+    },
+    "### Logarithm along an original Levi factor homomorphism": {
+      "reference": {
+        "lines": 16,
+        "words": 130,
+        "sha256": "9cf52a3a6950ac903d62298dd5f8303031bc034783c3ca1107fbc5b6e4df56be"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 74,
+        "sha256": "096228f8c43be2b8090934d98d3271b2fe8a86e608750b80d4e4819b79b4179d"
+      },
+      "inline_references": 1
+    },
+    "### Original Cartan data on the Borel in the identity component": {
+      "reference": {
+        "lines": 15,
+        "words": 113,
+        "sha256": "8446a8d6e9add18c12f5655d3ec9a67730114967353e3796edbcfea2e5e79b28"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 67,
+        "sha256": "88baa8f286ab42f55e04ebd150345b4e94d6f5028766da9fbb15960277490d08"
+      },
+      "inline_references": 1
+    },
+    "### Spherical constituents on the original connected factor": {
+      "reference": {
+        "lines": 14,
+        "words": 98,
+        "sha256": "ad2431f4c2f13b624bd8e5451657ed5a7e0b4be7624e40e2ca66143d2d40d163"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 62,
+        "sha256": "796cde685c1589991e67d63f7454fcc7da492c43b32c34bd2b7ad1541aa5d82c"
+      },
+      "inline_references": 1
+    },
+    "### Original component isogenies on the real identity components": {
+      "reference": {
+        "lines": 15,
+        "words": 125,
+        "sha256": "1e7cf2bad65ceb442be3c7fd1358379ec0393ff11309111b36c4038ecfeb18e9"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 65,
+        "sha256": "4654b0cf89ee6b6516184fdc80b5ecdff995226a54f9cd5d9ee2b23ba1c54171"
+      },
+      "inline_references": 1
+    },
+    "### Product of the prescribed algebraic factors and the split centre": {
+      "reference": {
+        "lines": 16,
+        "words": 118,
+        "sha256": "e5af02fd1920771f22c38bf5193c229b58ecbcd57a345dabeb81a0863f5c6205"
+      },
+      "compact": {
+        "lines": 10,
+        "words": 74,
+        "sha256": "514b457cf6d67c3afca61f5f6b249e03e99bf63c496c03a4635a367271f84242"
+      },
+      "inline_references": 1
+    },
+    "### Borel and compact inverse images of the fixed Levi product": {
+      "reference": {
+        "lines": 24,
+        "words": 178,
+        "sha256": "a76ce37f71b4bfd123db293e7dd266140c57fcf3e433228c796e0ca6e3e501ff"
+      },
+      "compact": {
+        "lines": 13,
+        "words": 102,
+        "sha256": "b8c71ac15590528f2b1330f269283ede291e8e8e87c28c78f33642a2016afeaa"
+      },
+      "inline_references": 2
+    },
+    "### Split Cartan image of the fixed Levi product": {
+      "reference": {
+        "lines": 16,
+        "words": 115,
+        "sha256": "ea0801cb85cdbec42c9b6d94d538ab8a904259cffe90db81c3fd45b95733dff1"
+      },
+      "compact": {
+        "lines": 11,
+        "words": 66,
+        "sha256": "d5379c28848363bbbbfc9b182084db06dffc4ea40a05d814fea25c67ad37b097"
+      },
+      "inline_references": 2
+    },
+    "### Inducing kernel under restriction to the connected factor": {
+      "reference": {
+        "lines": 11,
+        "words": 75,
+        "sha256": "71005701d4b5258defaee28826e0a04edc6a9fbd7fbb54d005c088a4f08fd1a9"
+      },
+      "compact": {
+        "lines": 7,
+        "words": 52,
+        "sha256": "ac3ec9cae43f8b6c3a297532f649d2422a52ef03e3b5ccf1e49ef936b52701f2"
+      },
+      "inline_references": 0
+    },
+    "### Rank-one subgroup comparisons on the original connected factors": {
+      "reference": {
+        "lines": 16,
+        "words": 124,
+        "sha256": "ceff31600d68406086fb9ca7cc72ffb904abe5c984f8c0ad75725174e20f183c"
+      },
+      "compact": {
+        "lines": 8,
+        "words": 72,
+        "sha256": "d37e79084a78ca9d9a5f9afb6d3d37526f122aeb737193a59e52be77c68ec0f1"
+      },
+      "inline_references": 0
+    },
+    "### Original split Cartan on the connected factor": {
+      "reference": {
+        "lines": 13,
+        "words": 72,
+        "sha256": "98a0ffa257952264b5c6adc4a8c27c6c60b58f4cec758a6547a67c83db2cafdb"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 54,
+        "sha256": "6b3463418a9af766106fa8110a690551cc204a94dbfe945a04a4f6a94975d3d3"
+      },
+      "inline_references": 1
+    },
+    "### Compact Cartan intersection on a connected original factor": {
+      "reference": {
+        "lines": 12,
+        "words": 65,
+        "sha256": "3232b23c5f6fd5f94654ac997a61482e905187728fc4ab12c06ea43dc7b8a48d"
+      },
+      "compact": {
+        "lines": 9,
+        "words": 55,
+        "sha256": "154861dfa1085879ae9136cc7cd94b05a6c4084e64148398886fd97c2236d768"
+      },
+      "inline_references": 1
+    },
+    "### Linear Levi comparison for the prescribed covering": {
+      "reference": {
+        "lines": 692,
+        "words": 5528,
+        "sha256": "75434eed3f059e0674948779d8688b8d549dadf1ac2aebc3a01ef2e43674cc07"
+      },
+      "compact": {
+        "lines": 199,
+        "words": 1421,
+        "sha256": "03503cbabb45cd3b6a761c6fc1133bd3697533f85d54e16739e06dd05b312c4d"
+      },
+      "inline_references": 70
+    }
+  },
+  "all_original_inline_references": 398,
+  "unrelated_orthogonal_and_section_9_paragraphs_identical": 14,
+  "section_text_line_endings": "LF",
+  "all_original_headings_preserved": true,
+  "numbered_entries": 40,
+  "additional_levi_and_module_entries": 24,
+  "total_entries": 64
+}
