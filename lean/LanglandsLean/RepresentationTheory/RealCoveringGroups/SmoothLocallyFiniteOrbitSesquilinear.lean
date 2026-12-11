@@ -37,6 +37,10 @@ theorem smoothLocallyFiniteOrbit_sesquilinear_exp_derivative
   intro γ D f df
   obtain ⟨S, hvS, hS, hs⟩ := hρ v
   obtain ⟨T, hwT, hT, ht⟩ := hρ w
+  have hs : IsSmoothFiniteRepresentation (I := IK) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
+  have ht : IsSmoothFiniteRepresentation (I := IK) hT T.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hT T.toRepresentation ht
   obtain ⟨hU, hu⟩ := isSmoothFiniteRepresentation_sup S T hS hT hs ht
   let U := S ⊔ T
   let : Module.Finite ℂ U.toSubmodule := hU

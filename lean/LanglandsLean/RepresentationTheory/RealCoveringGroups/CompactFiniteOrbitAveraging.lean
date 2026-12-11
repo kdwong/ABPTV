@@ -95,7 +95,9 @@ theorem exists_compact_fixed_mean_preserving_invariant_functionals
   let := hS
   let e := (Module.finBasis ℂ S.toSubmodule).equivFun
   let xS : S.toSubmodule := ⟨x, hx⟩
-  have hc := (isSmoothFiniteRepresentation_iff_contMDiff hS S.toRepresentation e).mp hSs xS
+  have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hSs
+  have hc := (isSmoothFiniteRepresentation_iff_contMDiff hS S.toRepresentation e).mp hs xS
   obtain ⟨aS, ha⟩ :=
     exists_compact_fixed_mean_of_continuous_orbit S.toRepresentation e xS hc.continuous
   let a : ρ.invariants :=

@@ -102,8 +102,9 @@ theorem weylTypeMk_mem_genuineSimplyLacedPetiteConstituents
     (genuinePseudosphericalCartanRepresentations hR).FullSubcategory)
   obtain ⟨μ, τ₀, ht, hres, hlev, hten⟩ := hclassBackward D ⟨τ, hτi, hσp⟩
   obtain ⟨_, _, ⟨e⟩⟩ := hcmp μ D ⟨τ, hτi, hσp⟩ τ₀ ht hres hlev hten
+  have hres' : τ₀.comp iM = δ.ρ := hres
   have hrestr : Nonempty (Representation.Equiv (μ₀.comp iM) (τ₀.comp iM)) := by
-    rw [hδ, hres]
+    rw [hδ, hres']
     exact ⟨Representation.Equiv.refl _⟩
   obtain ⟨eK⟩ := (nonempty_pseudospherical_compact_equiv_iff hR hp hi ha hper
     inferInstance inferInstance μ₀ τ₀ hs₀ ht hlev₀ hlev).mpr hrestr

@@ -7,3 +7,5 @@
 - [The actual differential of a smooth Lie-group automorphism](lie_group_differential.md) — proved.
 - [Existence and uniqueness of smooth one-parameter subgroups](one_parameter_subgroups.md) — proved.
 - [The Lie-group exponential and its one-parameter characterization](lie_group_exponential.md) — definition formalized.
+
+- [Differentiability orders for Lie differentiation](lie_differentiability_orders.md).

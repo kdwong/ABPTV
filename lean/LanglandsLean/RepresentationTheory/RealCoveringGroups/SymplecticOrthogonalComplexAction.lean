@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCoordinateRotations
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Matrix.Permutation
@@ -340,17 +341,9 @@ symplectic subgroup.
 
 Blueprint: unitary_shimura.symplectic_orthogonal_complex_action
 -/
-def symplecticCompactExteriorPowerRepresentation (k : ℕ) : Representation ℂ KC (⋀[ℂ]^k (ι → ℂ)) where
-  toFun g := exteriorPower.map k (symplecticOrthogonalComplexMatrix g).toLin'
-  map_one' := by
-    change exteriorPower.map k (symplecticOrthogonalComplexMatrix (1 : KC)).toLin' = LinearMap.id
-    rw [map_one, Matrix.toLin'_one, exteriorPower.map_id]
-  map_mul' g h := by
-    change exteriorPower.map k (symplecticOrthogonalComplexMatrix (g * h)).toLin' =
-      exteriorPower.map k (symplecticOrthogonalComplexMatrix g).toLin' *
-        exteriorPower.map k (symplecticOrthogonalComplexMatrix h).toLin'
-    rw [map_mul, Matrix.toLin'_mul, exteriorPower.map_comp]
-    rfl
+def symplecticCompactExteriorPowerRepresentation (k : ℕ) :
+    Representation ℂ KC (⋀[ℂ]^k (ι → ℂ)) :=
+  matrixExteriorPowerRepresentation symplecticOrthogonalComplexMatrix k
 
 /-- The tensor square of the defining exterior-power representation.
 

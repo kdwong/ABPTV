@@ -15,6 +15,18 @@ open scoped BigOperators ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
+/-- The sum of a coordinate indicator over an exterior subset is its membership indicator. -/
+theorem typeC_sum_coordinateIndicator {ι : Type*} [LinearOrder ι] (j : ℕ) (p : ι) (S : powersetCard ι j) :
+    (∑ i, if powersetCard.ofFinEmbEquiv.symm S i = p then (1 : ℤ) else 0) =
+      if p ∈ S.val then 1 else 0 := by
+  classical
+  let e := S.val.orderEmbOfFin (powersetCard.card_eq S)
+  change (∑ i, if e i = p then (1 : ℤ) else 0) = _
+  rw [← Finset.sum_image (f := fun q : ι ↦ if q = p then (1 : ℤ) else 0)
+    (g := e) (s := Finset.univ) e.injective.injOn]
+  simp [e, Finset.image_orderEmbOfFin_univ]
+
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
 
 local notation "SO" => (Matrix.specialOrthogonalGroup ι ℝ : Type _)
@@ -31,20 +43,14 @@ theorem subset_planeWeight_bounds {j : ℕ} (a b : ι) (s : powersetCard ι j) :
     let m (i : ι) : ℤ := (if i = a then 1 else 0) - (if i = b then 1 else 0)
     let e := s.val.orderEmbOfFin s.property
     (-1 : ℤ) ≤ (∑ i, m (e i)) ∧ (∑ i, m (e i)) ≤ 1 := by
+  cases Subsingleton.elim ‹DecidableEq ι› (LinearOrder.toDecidableEq (α := ι))
   intro m e
-  have h (x : ι) : (∑ i, if e i = x then (1 : ℤ) else 0) ≤ 1 := by
-    by_cases hx : x ∈ Set.range e
-    · obtain ⟨i, rfl⟩ := hx
-      simp only [e.injective.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, if_true, le_refl]
-    · have hz (i : Fin j) : e i ≠ x := fun he ↦ hx ⟨i, he⟩
-      simp [hz]
-  have hn (x : ι) : 0 ≤ ∑ i, if e i = x then (1 : ℤ) else 0 :=
-    Finset.sum_nonneg (fun i _ ↦ by split <;> norm_num)
-  change -1 ≤ (∑ i, ((if e i = a then (1 : ℤ) else 0) - (if e i = b then 1 else 0))) ∧
-    (∑ i, ((if e i = a then (1 : ℤ) else 0) - (if e i = b then 1 else 0))) ≤ 1
-  simp only [Finset.sum_sub_distrib]
-  exact ⟨by linarith [h b, hn a], by linarith [h a, hn b]⟩
-
+  change -1 ≤ (∑ i, ((if powersetCard.ofFinEmbEquiv.symm s i = a then (1 : ℤ) else 0) -
+    (if powersetCard.ofFinEmbEquiv.symm s i = b then 1 else 0))) ∧
+    (∑ i, ((if powersetCard.ofFinEmbEquiv.symm s i = a then (1 : ℤ) else 0) -
+      (if powersetCard.ofFinEmbEquiv.symm s i = b then 1 else 0))) ≤ 1
+  simp only [Finset.sum_sub_distrib, typeC_sum_coordinateIndicator]
+  split_ifs <;> decide
 
 omit [Fintype ι] in
 /-- The sum of the weights on any exterior basis vector lies between
@@ -55,16 +61,10 @@ Blueprint: unitary_shimura.exterior_tensor_rotation_level
 theorem subset_singleWeight_bounds {j : ℕ} (p : ι) (S : powersetCard ι j) :
     let w := ∑ i, if powersetCard.ofFinEmbEquiv.symm S i = p then (1 : ℤ) else 0
     (-1 : ℤ) ≤ w ∧ w ≤ 1 := by
-  classical
-  let e := powersetCard.ofFinEmbEquiv.symm S
-  change -1 ≤ (∑ i, if e i = p then (1 : ℤ) else 0) ∧
-    (∑ i, if e i = p then (1 : ℤ) else 0) ≤ 1
-  by_cases hp : p ∈ Set.range e
-  · obtain ⟨i, rfl⟩ := hp
-    simp only [e.injective.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-    norm_num
-  · have hn (i : Fin j) : e i ≠ p := fun he ↦ hp ⟨i, he⟩
-    simp [hn]
+  cases Subsingleton.elim ‹DecidableEq ι› (LinearOrder.toDecidableEq (α := ι))
+  dsimp only
+  rw [typeC_sum_coordinateIndicator]
+  split_ifs <;> decide
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- Exterior products of diagonal rotation vectors have the sum of
@@ -141,12 +141,6 @@ theorem exteriorTensorProduct_eigenbasis_of_diagonal_curves (j : ℕ)
       Complex.exp (((c s.1 + d s.2 : ℤ) : ℂ) * Complex.I * (t : ℂ)) • b s :=
   exteriorTensorOfDegrees_eigenbasis_of_diagonal_curves j j e f B C m n t he hf s
 
-private theorem hasDerivAt_exp_imaginary_weight (m : ℤ) :
-    HasDerivAt (fun t : ℝ ↦ Complex.exp ((m : ℂ) * Complex.I * (t : ℂ)))
-      ((m : ℂ) * Complex.I) 0 := by
-  have hc : HasDerivAt (fun t : ℝ ↦ (t : ℂ)) 1 0 := Complex.ofRealCLM.hasDerivAt
-  simpa using ((hc.const_mul ((m : ℂ) * Complex.I)).cexp)
-
 variable {E H α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
@@ -159,6 +153,29 @@ local instance exteriorTensorLevelScalarTower (j k : ℕ) : IsScalarTower ℝ �
 section Pullback
 
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [ChartedSpace H Γ]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- An exponential scalar orbit determines the differential on its vector. -/
+theorem finiteRepresentationDifferential_apply_of_exponential_curve
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ Γ V)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (γ : ℝ → Γ) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h₀ : γ 0 = 1)
+    (v : V) (a : ℂ) (h : ∀ t : ℝ, ρ (γ t) v = Complex.exp (a * (t : ℂ)) • v) :
+    finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator γ h₀) v = a • v := by
+  let := hV
+  let e := (Module.finBasis ℂ V).equivFun
+  have hd := orbit_hasDerivAt_zero hV ρ hρ e γ hs h₀ v
+  have he : (fun t ↦ e (ρ (γ t) v)) =
+      fun t : ℝ ↦ Complex.exp (a * (t : ℂ)) • e v := by
+    funext t; rw [h, map_smul]
+  rw [he] at hd
+  have hc : HasDerivAt (fun t : ℝ ↦ (t : ℂ)) 1 0 := Complex.ofRealCLM.hasDerivAt
+  have ha : HasDerivAt (fun t : ℝ ↦ Complex.exp (a * (t : ℂ))) a 0 := by
+    simpa using ((hc.const_mul a).cexp)
+  apply e.injective
+  rw [finiteRepresentationDifferential_apply, map_smul]
+  exact hd.unique (ha.smul_const (e v))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Differentiation of the rotation phases diagonalizes the imaginary
@@ -176,24 +193,38 @@ theorem imaginaryDifferential_apply_of_exponential_basis
     (i : η) :
     imaginaryFiniteRepresentationDifferential hV ρ hρ (rootCompactGenerator γ h₀) (b i) =
       -(m i : ℂ) • b i := by
-  let Z := rootCompactGenerator (I := I) γ h₀
-  let f := b.equivFun
-  have hd := orbit_hasDerivAt_zero (I := I) hV ρ hρ f γ hs h₀ (b i)
-  have hfun : (fun t ↦ f (ρ (γ t) (b i))) =
-      fun t : ℝ ↦ Complex.exp ((m i : ℂ) * Complex.I * (t : ℂ)) • f (b i) := by
-    funext t
-    rw [ha, map_smul]
-  rw [hfun] at hd
-  have hd' := (hasDerivAt_exp_imaginary_weight (m i)).smul_const (f (b i))
-  have hd'' : finiteOrbitDerivative hV ρ (b i) Z = ((m i : ℂ) * Complex.I) • b i := by
-    apply f.injective
-    rw [map_smul]
-    exact hd.unique hd'
-  rw [imaginaryFiniteRepresentationDifferential_apply, hd'', smul_smul]
+  have hd := finiteRepresentationDifferential_apply_of_exponential_curve
+    hV ρ hρ γ hs h₀ (b i) ((m i : ℂ) * Complex.I) (fun t ↦ ha t i)
+  rw [finiteRepresentationDifferential_apply] at hd
+  rw [imaginaryFiniteRepresentationDifferential_apply, hd, smul_smul]
   congr 1
   calc
     Complex.I * ((m i : ℂ) * Complex.I) = (m i : ℂ) * (Complex.I * Complex.I) := by ring
     _ = -(m i : ℂ) := by rw [Complex.I_mul_I, mul_neg_one]
+
+/-- A nonzero basis coefficient of an eigenvector determines its eigenvalue. -/
+theorem eigenvalue_eq_of_basis_coefficient
+    {η V : Type*} [AddCommGroup V] [Module ℂ V] (b : Basis η ℂ V)
+    (D : Module.End ℂ V) (w : η → ℂ) (hD : ∀ j, D (b j) = w j • b j)
+    (v : V) (z : ℂ) (hv : D v = z • v) (i : η) (hi : b.repr v i ≠ 0) : w i = z := by
+  have hcoord : (b.coord i).comp D = w i • b.coord i := by
+    apply b.ext; intro j
+    rw [LinearMap.comp_apply, hD, map_smul, LinearMap.smul_apply]
+    by_cases hij : j = i
+    · subst j; rfl
+    · simp [Basis.coord_apply, hij]
+  have h := congrArg (b.coord i) hv
+  change ((b.coord i).comp D) v = (b.coord i) (z • v) at h
+  rw [hcoord, LinearMap.smul_apply, map_smul] at h
+  exact mul_right_cancel₀ hi h
+
+/-- Every eigenvalue of an endomorphism diagonal in a basis is a basis eigenvalue. -/
+theorem exists_eigenvalue_eq_basis_value
+    {η V : Type*} [AddCommGroup V] [Module ℂ V] (b : Basis η ℂ V)
+    (D : Module.End ℂ V) (w : η → ℂ) (hD : ∀ j, D (b j) = w j • b j)
+    (v : V) (z : ℂ) (hv : v ≠ 0) (hz : D v = z • v) : ∃ i, w i = z := by
+  obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp (b.repr.map_ne_zero_iff.mpr hv)
+  exact ⟨i, eigenvalue_eq_of_basis_coefficient b D w hD v z hz i hi⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A bound on the integral phase weights of a basis bounds every
@@ -212,30 +243,12 @@ theorem rotationSpectralNormBound_of_exponential_basis
     ∀ z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
       (rootCompactGenerator γ h₀)).HasEigenvalue z → ‖z‖ ≤ c := by
   classical
-  let T := imaginaryFiniteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h₀)
   intro z hz
   obtain ⟨v, hv⟩ := hz.exists_hasEigenvector
-  obtain ⟨i, hi⟩ : ∃ i, b.repr v i ≠ 0 := by
-    by_contra! he
-    apply hv.2
-    apply b.repr.injective
-    ext i
-    simpa only [map_zero, Finsupp.zero_apply] using he i
-  have hd : (b.coord i).comp T = -(m i : ℂ) • b.coord i := by
-    apply b.ext
-    intro j
-    have hT := imaginaryDifferential_apply_of_exponential_basis hV ρ hρ γ hs h₀ b m ha j
-    change (b.coord i) (T (b j)) = -(m i : ℂ) • (b.coord i) (b j)
-    rw [show T (b j) = _ from hT, map_smul]
-    by_cases hij : j = i
-    · subst j
-      rfl
-    · simp [Basis.coord_apply, hij]
-  have h := congrArg (b.coord i) hv.apply_eq_smul
-  change ((b.coord i).comp T) v = (b.coord i) (z • v) at h
-  rw [hd, LinearMap.smul_apply, map_smul] at h
-  have hz' : -(m i : ℂ) = z := mul_right_cancel₀ hi h
-  rw [← hz', norm_neg]
+  obtain ⟨i, hi⟩ := exists_eigenvalue_eq_basis_value b _ (fun i ↦ -(m i : ℂ))
+    (imaginaryDifferential_apply_of_exponential_basis hV ρ hρ γ hs h₀ b m ha)
+    v z hv.2 hv.apply_eq_smul
+  rw [← hi, norm_neg]
   exact hm i
 
 set_option backward.isDefEq.respectTransparency false in
@@ -298,69 +311,19 @@ theorem hasRepresentationLevelAtMost_matrixExteriorTensorProduct_of_weights
   refine ⟨by norm_num, fun a z hz ↦ ?_⟩
   obtain ⟨e, m, he, hbound⟩ := hr a
   obtain ⟨f, m', hf, hbound'⟩ := hs' a
-  let c (s : powersetCard ι j) : ℤ := ∑ i, m (powersetCard.ofFinEmbEquiv.symm s i)
-  let c' (u : powersetCard ι j) : ℤ := ∑ i, m' (powersetCard.ofFinEmbEquiv.symm u i)
   let b := Basis.tensorProduct (e.exteriorPower j) (f.exteriorPower j)
-  let n (s : powersetCard ι j × powersetCard ι j) := c s.1 + c' s.2
-  let d (s : powersetCard ι j × powersetCard ι j) : ℂ := -(n s : ℂ)
-  let ρ : Representation ℂ Γ V[j] := matrixExteriorTensorProductRepresentation r s j
-  let Z : GroupLieAlgebra I Γ := rootCompactGenerator (I := I) (γ a) (h0 a)
-  let T := imaginaryFiniteRepresentationDifferential (K := Γ) (V := V[j]) (I := I) hV ρ hρ Z
-  have heig (s : powersetCard ι j × powersetCard ι j) : T (b s) = d s • b s := by
-    have ha (t : ℝ) : ρ (γ a t) (b s) =
-        Complex.exp ((n s : ℂ) * Complex.I * (t : ℂ)) • b s :=
-      exteriorTensorProduct_eigenbasis_of_diagonal_curves j e f _ _ m m' t (he t) (hf t) s
-    let f := b.equivFun
-    have hd := orbit_hasDerivAt_zero (K := Γ) (V := V[j]) (I := I) hV ρ hρ f (γ a) (hs a) (h0 a) (b s)
-    have hfun : (fun t ↦ f (ρ (γ a t) (b s))) =
-        fun t : ℝ ↦ Complex.exp ((n s : ℂ) * Complex.I * (t : ℂ)) • f (b s) := by
-      funext t
-      rw [ha, map_smul]
-    rw [hfun] at hd
-    have hd' := (hasDerivAt_exp_imaginary_weight (n s)).smul_const (f (b s))
-    have hd'' : finiteOrbitDerivative (K := Γ) (W := V[j]) (I := I) hV ρ (b s) Z = ((n s : ℂ) * Complex.I) • b s := by
-      apply f.injective
-      rw [map_smul]
-      exact hd.unique hd'
-    change imaginaryFiniteRepresentationDifferential (K := Γ) (V := V[j]) (I := I) hV ρ hρ Z (b s) = _
-    rw [imaginaryFiniteRepresentationDifferential_apply, hd'', smul_smul]
-    congr 1
-    dsimp [d]
-    rw [← mul_assoc, mul_comm Complex.I (n s : ℂ), mul_assoc, Complex.I_mul_I, mul_neg_one]
-  obtain ⟨v, hv⟩ := hz.exists_hasEigenvector
-  have hv' : T v = z • v := hv.apply_eq_smul
-  have hsupp : ∃ s, b.repr v s ≠ 0 := by
-    by_contra! hzero
-    apply hv.2
-    apply b.repr.injective
-    apply Finsupp.ext
-    intro s
-    rw [LinearEquiv.map_zero, Finsupp.zero_apply]
-    exact hzero s
-  obtain ⟨s, hsupp⟩ := hsupp
-  have hcoord : (b.coord s).comp T = d s • b.coord s := by
-    apply b.ext
-    intro u
-    rw [LinearMap.comp_apply, heig, map_smul, LinearMap.smul_apply]
-    by_cases h : u = s
-    · subst u
-      rfl
-    · have hzero : b.coord s (b u) = 0 := by
-        simp [Basis.coord_apply, h]
-      rw [hzero, smul_zero, smul_zero]
-  have hdv := congrArg (b.coord s) hv'
-  change ((b.coord s).comp T) v = _ at hdv
-  rw [hcoord, LinearMap.smul_apply, map_smul] at hdv
-  have hdz : d s = z := mul_right_cancel₀ hsupp hdv
-  subst z
-  have h₁ : -(1 : ℤ) ≤ c s.1 ∧ c s.1 ≤ 1 := hbound s.1
-  have h₂ : -(1 : ℤ) ≤ c' s.2 ∧ c' s.2 ≤ 1 := hbound' s.2
-  rw [show ‖d s‖ = |(n s : ℝ)| by simp [d, Complex.norm_intCast], abs_le]
-  have h₁' : -(1 : ℝ) ≤ (c s.1 : ℝ) ∧ (c s.1 : ℝ) ≤ 1 := by exact_mod_cast h₁
-  have h₂' : -(1 : ℝ) ≤ (c' s.2 : ℝ) ∧ (c' s.2 : ℝ) ≤ 1 := by exact_mod_cast h₂
-  dsimp only [n]
-  push_cast
-  exact ⟨by linarith [h₁'.1, h₂'.1], by linarith [h₁'.2, h₂'.2]⟩
+  let w (s : powersetCard ι j × powersetCard ι j) : ℤ :=
+    (∑ i, m (powersetCard.ofFinEmbEquiv.symm s.1 i)) +
+      ∑ i, m' (powersetCard.ofFinEmbEquiv.symm s.2 i)
+  refine rotationSpectralNormBound_of_exponential_basis hV _ hρ (γ a) (hs a) (h0 a) b w
+    (fun t s ↦ exteriorTensorProduct_eigenbasis_of_diagonal_curves
+      j e f _ _ m m' t (he t) (hf t) s) 2 (fun s ↦ ?_) z hz
+  rw [Complex.norm_intCast, abs_le]
+  obtain ⟨h₁, h₂⟩ := hbound s.1
+  obtain ⟨h₃, h₄⟩ := hbound' s.2
+  change (-2 : ℝ) ≤ (w s : ℝ) ∧ (w s : ℝ) ≤ 2
+  have hw : (-2 : ℤ) ≤ w s ∧ w s ≤ 2 := by dsimp only [w]; omega
+  exact_mod_cast hw
 
 /-- If each exterior weight on a smooth rotation has absolute value at most
 one, the exterior tensor square has level at most two.

@@ -178,6 +178,8 @@ theorem isSmoothLocallyFinite_smoothLocallyFinitePart (ρ : Representation ℂ K
     ⟨S.toSubmodule.subtype.codRestrict _ (fun w ↦ ⟨S, w.property, hS, hs⟩), fun k ↦ by
       ext w
       rfl⟩
-  exact ⟨j.range, ⟨⟨v, hv⟩, rfl⟩, isSmoothFiniteRepresentation_intertwiningMap_range hS hs j⟩
+  obtain ⟨hT, hTs⟩ := isSmoothFiniteRepresentation_intertwiningMap_range hS hs j
+  exact ⟨j.range, ⟨⟨v, hv⟩, rfl⟩, hT,
+    smoothFiniteRepresentation_change_realScalars hT j.range.toRepresentation hTs⟩
 
 end Langlands.RealCoveringGroups

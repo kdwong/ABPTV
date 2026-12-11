@@ -37,30 +37,27 @@ variable {E H K V W ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
 
 omit [Module ℝ V] [IsScalarTower ℝ ℂ V] [Module ℝ W] [IsScalarTower ℝ ℂ W] in
-private theorem hasEigenvalue_iff_of_intertwining_equiv (e : V ≃ₗ[ℂ] W)
+/-- An injective intertwiner carries an eigenvalue to the same eigenvalue. -/
+theorem hasEigenvalue_of_injective_intertwining
+    (f : Module.End ℂ V) (g : Module.End ℂ W) (j : V →ₗ[ℂ] W)
+    (hj : Function.Injective j) (h : ∀ v, j (f v) = g (j v))
+    {z : ℂ} (hz : f.HasEigenvalue z) : g.HasEigenvalue z := by
+  obtain ⟨v, hv⟩ := hz.exists_hasEigenvector
+  exact Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.mpr
+    ((h v).symm.trans ((congrArg j hv.apply_eq_smul).trans (j.map_smul z v))),
+    fun he ↦ hv.2 (hj (he.trans j.map_zero.symm))⟩
+
+omit [Module ℝ V] [IsScalarTower ℝ ℂ V] [Module ℝ W] [IsScalarTower ℝ ℂ W] in
+/-- Intertwining linear equivalences preserve every eigenvalue. -/
+theorem hasEigenvalue_iff_of_intertwining_equiv (e : V ≃ₗ[ℂ] W)
     (f : Module.End ℂ V) (g : Module.End ℂ W)
-    (h : ∀ v, e (f v) = g (e v)) (γ : ℂ) : f.HasEigenvalue γ ↔ g.HasEigenvalue γ := by
-  constructor
-  · intro hf
-    obtain ⟨v, hv⟩ := hf.exists_hasEigenvector
-    apply Module.End.hasEigenvalue_of_hasEigenvector (x := e v)
-    constructor
-    · rw [Module.End.mem_eigenspace_iff, ← h, hv.apply_eq_smul, map_smul]
-    · intro hz
-      apply hv.2
-      apply e.injective
-      simpa using hz
-  · intro hg
-    obtain ⟨w, hw⟩ := hg.exists_hasEigenvector
-    apply Module.End.hasEigenvalue_of_hasEigenvector (x := e.symm w)
-    constructor
-    · rw [Module.End.mem_eigenspace_iff]
-      apply e.injective
-      rw [h, map_smul, LinearEquiv.apply_symm_apply, hw.apply_eq_smul]
-    · intro hz
-      apply hw.2
-      apply e.symm.injective
-      simpa using hz
+    (h : ∀ v, e (f v) = g (e v)) (γ : ℂ) : f.HasEigenvalue γ ↔ g.HasEigenvalue γ :=
+  ⟨hasEigenvalue_of_injective_intertwining f g e.toLinearMap e.injective h,
+    hasEigenvalue_of_injective_intertwining g f e.symm.toLinearMap e.symm.injective
+      (fun w ↦ by
+        change e.symm (g w) = f (e.symm w)
+        apply e.injective
+        simpa only [e.apply_symm_apply] using (h (e.symm w)).symm)⟩
 
 /-- A smooth finite-dimensional representation has level at most the given
 nonnegative real number relative to the specified actual tangent family when
@@ -100,18 +97,13 @@ theorem HasRepresentationLevelAtMost.of_injective_intertwining
     (h : HasRepresentationLevelAtMost hV ρ hρ Z c)
     (j : Representation.IntertwiningMap τ ρ) (hj : Function.Injective j) :
     HasRepresentationLevelAtMost hW τ hτ Z c := by
-  refine ⟨h.1, fun i b hb ↦ ?_⟩
-  obtain ⟨v, hv, hv₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (Module.End.hasEigenvalue_iff.mp hb)
-  have hdiff : j (imaginaryFiniteRepresentationDifferential hW τ hτ (Z i) v) =
-      imaginaryFiniteRepresentationDifferential hV ρ hρ (Z i) (j v) := by
-    simp only [imaginaryFiniteRepresentationDifferential_apply, map_smul]
-    congr 1
-    exact finiteRepresentationDifferential_natural_of_intertwining hV hW ρ τ hρ hτ
-      j.toLinearMap (j.isIntertwining τ ρ) (Z i) v
-  rw [Module.End.mem_eigenspace_iff.mp hv, map_smul] at hdiff
-  have hn : j v ≠ 0 := fun he ↦ hv₀ (hj (he.trans (map_zero j).symm))
-  exact h.2 i b (Module.End.hasEigenvalue_of_hasEigenvector
-    ⟨Module.End.mem_eigenspace_iff.mpr hdiff.symm, hn⟩)
+  refine ⟨h.1, fun i z hz ↦ h.2 i z ?_⟩
+  apply hasEigenvalue_of_injective_intertwining _ _ j.toLinearMap hj _ hz
+  intro v
+  simp only [imaginaryFiniteRepresentationDifferential_apply, map_smul]
+  congr 1
+  exact finiteRepresentationDifferential_natural_of_intertwining hV hW ρ τ hρ hτ
+    j.toLinearMap (j.isIntertwining τ ρ) (Z i) v
 
 /-- Existing equivalent smooth representations have exactly the same spectral
 level relative to the same actual tangent family.

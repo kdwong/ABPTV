@@ -11,6 +11,9 @@ open scoped BigOperators Matrix.Norms.Operator Manifold ContDiff TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2200000
+
 attribute [local instance] LieRing.ofAssociativeRing
 
 section Matrices
@@ -20,7 +23,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 local notation "X[" i "," j "]" => (Matrix.single i j 1 - Matrix.single j i 1)
 
 omit [Fintype ι] in
-private theorem skew_eq_sum {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] [Fintype ι]
+/-- Every skew matrix is a sum of skew matrix units with its entry coefficients. -/
+theorem skewMatrix_eq_sum_single_sub_single {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] [Fintype ι]
     (A : Matrix ι ι 𝕜) (hA : Aᵀ = -A) :
     A = (2 : 𝕜)⁻¹ • ∑ i, ∑ j, A i j • X[i,j] := by
   have hsum : (∑ i, ∑ j, A i j • X[i,j]) = A - Aᵀ := by
@@ -89,7 +93,6 @@ local instance typeACompactLieAlgebraRegularity : LieGroup I (minSmoothness ℝ 
     rw [minSmoothness_of_isRCLikeNormedField]
     exact ENat.LEInfty.out)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The matrix differential of the compact group is skew-symmetric.
 
 Blueprint: unitary_shimura.type_a_compact_lie_algebra
@@ -160,8 +163,6 @@ local instance typeACompactLieChainRegularity : LieGroup I (minSmoothness ℝ 3)
     rw [minSmoothness_of_isRCLikeNormedField]
     exact ENat.LEInfty.out)
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2200000 in
 /-- The actual compact Lie algebra is the orthogonal matrix Lie algebra
 when the consecutive coordinate-plane curves are smooth. The comparison
 sends their tangent vectors to the corresponding skew matrix generators.
@@ -194,7 +195,7 @@ theorem exists_typeA_compactLieEquiv_so
       skewSingle_mem_of_consecutive D.range (fun i ↦ ⟨_, hp i⟩) i j
     have hY : (Y : R) ∈ D.range := by
       have hskew := (LieAlgebra.Orthogonal.mem_so J ℝ (Y : R)).mp Y.property
-      have hsum := skew_eq_sum (Y : R) hskew
+      have hsum := skewMatrix_eq_sum_single_sub_single (Y : R) hskew
       rw [hsum]
       exact D.range.toSubmodule.smul_mem _ (Submodule.sum_mem _ fun i _ ↦
         Submodule.sum_mem _ fun j _ ↦ D.range.toSubmodule.smul_mem _ (hgen i j))
@@ -249,8 +250,6 @@ private theorem complexifySkew_tmul (a : ℂ) (X : SR) :
       (a ⊗ₜ[ℝ] X) = _
   simp
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2000000 in
 /-- Scalar extension identifies the real and complex skew-symmetric matrix
 Lie algebras. On a simple tensor the comparison is entrywise scalar extension.
 

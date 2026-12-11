@@ -16078,3 +16078,2968 @@ results and count the explicitly admitted paper result toward this
 qualified completion. Retain its individual unproved status and every
 existing admission. This assessment uses the recorded focused Lean
 checks and does not assert a complete-project build.
+
+
+## Common assertions in Lemma 12.10 (26 November 2026)
+
+The five conclusions of the original matrix-coordinate statement of
+Lemma 12.10 are one conjunction: the inducing extensions, exhaustion,
+the converse, the odd table, and the even table. Write this same conjunction
+once as `OriginalTypeBLemma1210Table`. Its parameters are the original
+normalized root family, the two compact covers, their product and Cartan
+comparisons, the right spin identification, and the full signed Weyl
+identification. This is a literal abbreviation of the existing assertion;
+no hypothesis, representation, action, or quantifier changes. The geometric
+conclusion shared by the algebraic and actual-spin statements is treated
+in the same manner. The existing principal theorem names remain in place.
+The original expanded statements are retained with the reduction record
+for independent checks of the unchanged assertions.
+
+The odd and even table assertions are likewise written once as
+`OriginalTypeBOddSpinTable` and `OriginalTypeBEvenSpinRows` in the
+corresponding parity modules. These abbreviations retain the literal
+assertions of the existing table theorems. In particular, the even
+assertion retains its fixed inducing label, both parity changes, the
+highest weights, and every opposite-sign vanishing assertion.
+
+## Deduction of Proposition 12.11 from Lemma 12.10 (26 November 2026)
+
+For a fixed genuine pseudospherical inducing representation, retain the
+canonical compact extension furnished by Lemma 12.10. Its exhaustion
+assertion and the existing normalizer multiplicity equivalences show that
+every irreducible Weyl constituent is a signed-subset or two-row
+representation. Its converse and its odd and even multiplicity assertions
+realize every such Weyl representation. The existing signed-family
+criterion then proves the constituent-set equality. The normalized-family
+and arbitrary-base comparisons remain those already proved for the
+original compact and Cartan subgroups. This replaces the separate
+reconstruction of labelled Table 6 rows in the type B proof of
+Proposition 12.11; the numbered assertions retain their original scope.
+
+
+## Common hypotheses for the type B table (26 November 2026)
+
+The odd and even multiplicity assertions have the same original group,
+normalized roots, compact product, Cartan comparison, and right Spin
+identification as the matrix form of Lemma 12.10. Their proofs are placed
+in that module, with those hypotheses declared once. The odd and even
+module paths remain imports of the common treatment. Every declaration
+keeps its name and its full quantified assertion. No mathematical object,
+assumption, or normalizer action is replaced. The parity assertions and
+their proofs precede the assembly of the numbered lemma.
+
+The original-group exhaustion and converse have the same hypotheses as
+the inducing-extension theorem. These two applications now follow that
+theorem in `TypeBOriginalInducingExtensionLabels`; the compact-factor
+classification and the exterior occurrence calculation remain in their
+respective modules. This declares the original normalized geometry once
+for all three applications. Their assertion abbreviations and theorem
+names are unchanged. The matrix treatment imports this common original-
+group treatment explicitly.
+
+
+## The right compact normalizer (26 November 2026)
+
+The actual right normalizer, its Cartan denominator, its full compact-
+product projection, and its inducing multiplicity are treated together in
+`TypeBRightCompactNormalizer`. The irreducibility and tensor arguments
+share their covering hypotheses. The former module paths remain imports
+of this treatment. All definitions use the same subgroups and quotient
+actions; the original theorem names and quantified assertions are retained.
+
+
+The rank-one character classification follows the original rotation and
+Cartan geometry in `TypeBOriginalRankOneGeometry`, with one declaration of
+the original normalized root family. The character and multiplicity
+statements retain all four doubled weights, both inducing signs, the
+original Cartan Hom spaces, and the full Weyl quotient. The former compact-
+classification module remains an import of this common treatment.
+
+
+In the declarations of dependent hypotheses, the original groups,
+Cartan subgroups, Lie algebras, and quadratic forms are written with their
+parameters explicitly present. Zero-argument local notation remains
+confined to declaration headers and proofs, where those parameters are
+already in scope. This corrects the notation reduction without changing
+any quantified mathematical assertion.
+
+
+## Removal of redundant type B modules (26 November 2026)
+
+The owner requested removal of redundant files after consolidation. Remove
+the import-only modules in the original 43-file group and the two related
+import-only pseudospherical modules. Replace every active import by the
+module containing the mathematical declarations. The single remaining
+product-transport equivalence in `TypeBOriginalTableRowMultiplicities`
+precedes its applications in `TypeBOriginalLemma1210Matrix`; its name and
+quantified assertion are unchanged. Retain dated verification inventories
+as historical records. The removal map is recorded with this reduction.
+This request supersedes retaining the former module paths as imports.
+
+A final import examination also finds `TypeBOriginalProductConverse`
+outside the project-root import closure. It contains only an import of
+`TypeBOriginalInducingDescent` and a module comment, with no declarations.
+Remove this additional forwarding file. All retained files in the original
+43-file group have a live import path to the project root.
+
+The retained 29 files also belong to the import closure of the original
+Lemma 12.10 and Proposition 12.11. For the even Clifford multiplicities,
+first compare the original compact representations with an arbitrary
+realization of the complex Clifford algebra as an endomorphism algebra.
+Then specialize this comparison to the chosen exterior-algebra realization.
+The comparison retains both restriction equalities and the full normalizer
+action, including the middle degree and both parity alternatives.
+
+## Verification of the type B reduction (26 November 2026)
+
+The original group of 43 files now contains 29 files and 8,707 physical
+Lean lines, below half of the earlier inventory of 17,418 lines. Fourteen
+files in this group and two related files outside the group were removed.
+The full `lake build` passed all 11,164 jobs. For 23 declarations, comparison
+with the preserved original declarations verified definitional equality of
+the types and selected defining expressions, with unchanged universe
+parameters. Their only axioms are `propext`, `Classical.choice`, and
+`Quot.sound`. The preserved references, comparison results, removed-file
+inventory, and source fingerprints are recorded in
+`tmp/reduce1210-typeB1211-20261126/`.
+## Lemmas 12.2 and 12.5 — Reduction of the type A and type C proofs
+
+The assertions, the specified compact subgroups, the finite Cartan
+representations, and the actions on their full multiplicity spaces are
+retained. Repeated arguments concerning character twists, descent,
+rotation generators, and highest weights may use their existing general
+comparison theorems. Any common assertion introduced for repeated use
+must expand to the original assertion, with the same quantifiers.
+
+The selected scope is the 41-file entry for Lemmas 12.2 and 12.5 in the
+earlier inventory. Its recorded length is 10,512 lines; its present
+length is 10,543 lines. The required upper bound is 3,153 lines, including
+any additional supporting material. The original sources are retained in
+`tmp/reduce122-125-20261127/original41`. By the owner's instruction,
+verification is deferred until that upper bound has been reached.
+
+The first reductions share irreducibility under a scalar character twist,
+the addition and periodicity identities for coordinate phases, and the
+comparison of a diagonal matrix weight with a phase weight. The central
+character argument uses its general phase-value theorem. Transport of a
+highest-weight vector uses naturality of the differentiated intertwiner;
+the genuine Cartan argument uses the existing spectral theorem for an
+element whose square is the covering involution. These deductions remain
+unverified until the stipulated reduction has been attained.
+
+For the orthogonal covering argument, the positive invariant form may
+be obtained from `exists_adjointInvariant_bilinForm_of_cartan_fixed`,
+using the special orthogonal inclusion in the special linear group and
+the inverse-transpose Cartan involution. This replaces the repeated
+trace calculation without changing the assertion about the covering
+kernel or the prescribed consecutive rotations.
+
+The aligned symplectic Cartan comparison now applies
+`centralizer_splitCartan_exponentials_eq_splitTorus`. The diagonal torus
+inclusion uses injectivity of the differential of a finite-kernel
+homomorphism. Irreducibility of the type A chain uses a single induction
+through consecutive vertices. The signed type C arguments share the
+elementary classification of a nonzero tuple with entries in
+$\{-2,0,2\}$ whose coordinate differences have absolute value at most
+two. All these changes preserve the assertions under consideration and
+remain subject to the deferred verification.
+
+Conjugacy of coordinate-plane rotations in the orthogonal covering
+argument uses `exists_typeACompactPlaneRotation_conjugate`, with the
+parameter sign converted to the existing Boolean convention. The matrix
+Lie homomorphism is the composite of the Cayley Lie equivalence and the
+inclusion of skew-symmetric matrices. Injectivity of the differential of
+the matrix-unit representation follows from its trivial kernel.
+
+For type C phase weights, spectral bounds under conjugate curves use
+`rotationSpectralNormBound_of_conjugate_time_sign`. The subgroup fixing
+a vector is the inverse image of its stabilizer under the group action.
+The argument therefore uses the usual stabilizer subgroup rather than
+repeating its closure properties.
+
+The common eigenvector assertion for commuting involutions uses the
+finite-family assertion already proved in `PetiteSignedWeights`.
+The nonvanishing of a pure tensor uses the injectivity assertion already
+proved in `TensorProductUnitarity`. The coordinate-plane matrix identity
+uses the identity already proved in `TypeACompactPlaneSpectrum`. These
+three supporting assertions are made available for those applications;
+their proofs and hypotheses are retained.
+
+Scalar character cancellation and preservation of irreducibility are
+also the general assertions in `ComponentCharacterPetiteTypes`.
+Surjectivity of a homomorphism on a subgroup inverse image uses
+`MonoidHom.subgroupComap_surjective_of_surjective`. The description of
+an upper interval in a finite ordered set follows by complementation
+from the corresponding lower-interval assertion.
+
+The phase decomposition with both long and short bounds applies
+`typeC_integralPhaseWeight_level_bounds` to each occurring weight.
+The half-turn matrix is diagonal because its two diagonal blocks are
+diagonal, and diagonal matrices remain diagonal under simultaneous
+reindexing. Comparisons within a double-cover fibre use
+`AlgebraicDoubleCover.same_fibre_iff`.
+
+The orthogonal covering-kernel assertion is an application of
+`ker_le_lifted_rotationSubgroup_of_cartan_fixed` to the special orthogonal
+inclusion in the special linear group. Its prescribed rotations and its
+self-centralizing tangent span are unchanged. The general theorem
+supplies exponential surjectivity, adjoint-orbit comparison, and lifting
+of commutativity.
+
+For a positive shift of the genuine doubled highest weight, the first
+$k$ coordinates together with the coordinate increased give a subset of
+the coordinates of absolute value three. Its cardinality is $k+1$.
+The contradiction is therefore a direct comparison of finite subsets.
+The normalizer tensor with the trivial quotient factor uses the usual
+left identity equivalence of tensor products. Repeated declarations of
+the same coordinate and rotation hypotheses may be placed in a common
+section, retaining their explicit arguments and their original order.
+
+The inclusion of a two-row subrepresentation in the subset
+representation commutes with the tensor operators by functoriality of
+the tensor product. The tensor weight calculation applies this
+functoriality and the stated eigenvector equations directly. Nonzero
+coordinate assertions use the characterization of inequality between
+functions by inequality at some coordinate.
+
+Isolation of a weight from its doubled scalar action uses
+`eq_inv_smul_iff₀` with the nonzero scalar $2$. The scalar equation
+$z=-z$ over $mathbb C$ uses `CharZero.eq_neg_self_iff`.
+
+For an irreducible representation with a nonzero fixed vector $v$, the
+map $mathbb C\to V$, $z\mapsto zv$, is an injective intertwiner and
+is therefore surjective. The resulting equivalence with the trivial
+representation identifies its full spherical multiplicity with the
+trivial Weyl representation. This replaces the phase-decomposition
+argument for `typeC_sphericalMultiplicity_irreducible_of_compactFixed`.
+
+In the balanced type C lowering argument, the two matrix units on a
+paired positive and negative coordinate form an $\mathfrak{sl}_2$
+triple. The current vector is primitive of weight $2$, so its first
+lowering is nonzero by
+`IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_ne_zero_of_eq_nat`.
+The matrix-unit triple assertion already proved in
+`TypeCMatrixHighestWeights` is made available for this application.
+
+The two-row Weyl comparisons use
+`nonempty_representationEquiv_comp_mulEquiv_iff` for pullback through a
+group isomorphism and `dual_comp_mulEquiv` for contragredients. The
+intertwining relations are the existing relations evaluated on the
+corresponding inverse images in the group. Nontriviality is transported
+from the known nontrivial space along the inverse equivalence.
+
+The compact type C table uses the established comparison
+`typeC_matrixDifferential_diagonal` throughout. Transport of Lie
+submodule extremality is expressed by equality of their underlying
+linear subspaces. Descent of the genuine Cartan characters along a
+group isomorphism uses cancellation of composition with its surjective
+inverse; this retains the actual characters and all their arguments.
+For complementary Lie subalgebras, a generating Borel eigenvector has
+maximal real part of its grading eigenvalue whenever every lowering
+weight has nonnegative real part. The direct proof uses the sum of
+eigenspaces whose real parts are at most the highest value. That sum
+is stable under the lowering subalgebra and contains the generating
+vector, so it is the entire irreducible module. The new theorem
+`realPart_le_of_nonnegative_lowering_weights` states this form.
+The existing `realPart_le_of_negative_generation` retains its exact
+statement as a consequence, and the type C bound for an arbitrary
+antitone diagonal direction invokes the same general result.
+Conjugate phase differentials are related by conjugation of their
+endomorphism algebras. The invariance of the spectrum under an algebra
+isomorphism transports their eigenvalues in finite dimension. This
+replaces the explicit transport of a chosen phase eigenvector in
+`typeC_phase_eigenvalue_between_highestWeight_entries`.
+The two even highest-weight tuples are determined by the cardinality
+of their nonzero coordinates. Antitonicity identifies that support
+with an initial or a terminal interval, according to its sign. The
+existing finite-interval equivalences give both cases directly; the
+coordinate conclusions then follow from their stated two-value bounds.
+The matrix of a type A half rotation follows by evaluating the existing
+identity-plus-plane formula at the angle pi. This gives its equality
+with the pair of diagonal sign changes without repeating the block
+coordinate calculation for an arbitrary plane equivalence.
+The finite products of disjoint plane rotations use distribution over
+a finite sum directly: the product of each pair of distinct residual
+matrices vanishes. Likewise, the coordinate expression of a product
+of phase half turns follows from the finite sum of their individual
+coordinate functions.
+In the orthogonal kernel comparison, membership in a linear subspace
+is equivalent to membership in its image under an injective linear
+map. The existing inverse-image/image equality for submodules supplies
+this comparison directly.
+Conjugation of two identity-based lifted rotation curves is determined
+by conjugation of their projections. The curves may be different, and
+the target parameter may have either orientation. The new theorem
+`conjugate_lifted_plane_rotations_of_covering` states this comparison.
+The existing single-curve comparison is its specialization. The
+orthogonal kernel argument and the comparison of full rotations on
+different planes use this same result; no assertion about the covering
+kernel is changed.
+The existing theorem `hasEigenvalue_iff_of_intertwining_equiv` in
+`CompactTypeLevel` is made available for reuse. Phase conjugation
+intertwines the two imaginary differentials through an invertible
+representation operator, so that theorem gives their equal eigenvalues
+directly. The central character square comparison uses the standard
+identity `sq_eq_sq_iff_eq_or_eq_neg`.
+The prescribed plane-reversal signs are expressed first in the
+consecutive coordinate pairs. The existing even and odd pairing
+isomorphisms then give the two determinant-one realizations by the
+same coordinate comparison. The quarter-turn comparison distinguishes
+its two orientations directly in the defining equality.
+The linear type C exhaustion and multiplicity arguments use the same
+coordinate spaces, notation, and restricted scalar structures. They
+are placed in one section with these declarations made once.
+Compactness and connectedness are introduced only after the exhaustion
+theorem, where the multiplicity comparison requires them. The original
+hypotheses of the exhaustion theorem are therefore retained.
+The two genuine type A highest-weight arguments have the same paired
+coordinates, compact differential, phase curves, and pseudospherical
+factor. These hypotheses are declared once in their common section.
+The hypotheses specific to the nontrivial two-row tensor are omitted
+from the spin assertion and retained for the tensor assertion. Their
+original explicit argument order is preserved by declaring the full
+tensor context in that order; the two given sign eigenvectors remain
+explicit arguments of their respective assertions.
+For the literal preimages of the finite symplectic Cartan, the asserted
+shapes of lifted endpoints are equivalent to their equalities in the
+ambient covering group. Subtype equality therefore transports the
+whole existential assertions directly. In paired type A coordinates,
+the diagonal differential comparison follows by applying the inverse
+Lie algebra isomorphism to the stated imaginary tangent identity.
+The projection of each prescribed normalized root rotation is the
+image of the literal SL(2) rotation under its given integrated
+homomorphism, by `IsNormalizedRootRotation.project_eq_map_sl2Rotation`.
+Its two-pi period follows directly from the period of that matrix
+rotation. This replaces the separate use of the square-one property
+of the finite Cartan intersection in the original type C table.
+A central lift projecting to negative identity differs from every
+central element projecting to identity. The two exclusions required
+for the even central-character parametrization are instances of this
+single projection argument. The unused-coordinate exclusions for
+consecutive planes follow directly from the two endpoint values and
+the bound on the plane index.
+For a finite commuting family of one-parameter subgroups, the
+homomorphism from their product evaluates to the corresponding finite
+unordered product. `Finset.noncommProd_toFinset` identifies it directly
+with the product of the chosen list, so no separate commutativity
+assertion for every auxiliary finite subset is needed.
+In the special linear polar factor, the adjugate of a real Hermitian
+matrix is Hermitian. Since inversion in the determinant-one group is
+the adjugate, this gives the symmetry of the inverse factor directly.
+The aligned symplectic fixed-group comparison specializes its general
+homomorphism theorem to the identity homomorphism without introducing
+separate copies of the identity differential assertions.
+Membership in the initial coordinate set is the range assertion for
+`Fin.castLE`. Membership in the terminal set is the same assertion
+under coordinate reversal. The positive and negative supports of the
+balanced highest weight then follow directly from the two interval
+conditions and their disjointness. The paired orthogonal diagonal
+identity uses the usual compatibility of integer coercions with
+subtraction, so its coordinate calculation needs no separate equality
+cases.
+The comparison of transported complex Lie actions with the real compact
+Lie action is obtained by evaluation at the tensor `1` with a real tangent
+vector. The compatibility of a Lie module equivalence with the action
+therefore gives the real intertwining identity directly; the same
+evaluation turns annihilation by the matrix Lie algebra into annihilation
+by the real compact Lie algebra. Nonzero vectors are transported by the
+standard zero-preservation equivalences of linear isomorphisms.
+For a finite nonempty coordinate set, every sign function whose coordinate
+product is one is a product of changes of two signs. The assertion is
+stated for an arbitrary subgroup of the group of sign functions as
+`mem_of_prod_eq_one_of_pairFlips`. Both the even signed permutation
+argument and the determinant-one diagonal sign argument use this theorem.
+The latter retains its original subgroup and its original pair-sign
+matrices; the comparison is through the actual subgroup inclusion.
+Equalities of linear maps on a tensor product are determined on pure
+tensors. The subset-coordinate shift is compared as an equality of
+linear maps, and the doubled tensor rotation identity is compared in the
+same way. This removes the separate zero and addition cases. In the
+orthogonal sign conjugation calculation, the two values of each integer
+unit determine the opposite-sign case directly.
+The tensor-map comparisons just considered did not shorten the source
+and were not retained. The direct calculation of opposite signs is retained.
+`IsSymplecticPetiteTableEntry` already denotes exactly the existential
+assertion used by each symplectic row theorem: a smooth irreducible compact
+representation, the stated highest weight, membership in the petite
+family, and the equivalence of the entire Weyl multiplicity. Its
+declaration is placed immediately after the highest-weight definition
+within the same module, and the row theorems use that proposition directly.
+Unfolding it recovers each original conclusion definitionally; no
+hypothesis, witness, or normalizer action is changed.
+The phase-weight comparison also uses the standard scalar inversion
+identity with the nonzero scalar `Complex.I`.
+For a nonzero tuple with entries zero and one of the two signed values
+of magnitude two, adding a positive root to a decreasing tuple violates
+the coordinate bound or the difference bound. The two signs are treated
+in `typeC_signedRootShift_violates_phaseLevel`. The existing positive-sign
+theorem is its specialization. Both the negative-support dimension
+argument and the spherical highest-weight argument use the signed
+assertion directly, eliminating their separate negation comparisons.
+For the dimension bound on a simultaneous phase space, an order on the
+coordinate index set is auxiliary. Choose the order induced by the
+inverse of a sorting permutation, so that the original tuple itself is
+decreasing. The matrix highest-weight argument then applies to the
+original simultaneous phase space. This replaces conjugation of that
+space by a compact normalizer element. The original matrix units and
+coordinate equality decisions are retained; only the auxiliary order
+used for positive roots is changed within the proof.
+Equality of compact representations transports the dependent smoothness
+and level assertions directly, so no separate level-congruence lemma is
+needed in the metaplectic table. Parameter reversal transports tangent
+generators up to sign by
+`rootCompactGenerator_eq_or_neg_of_eq_or_reverse`; the standard negation
+identity for eigenvalues then transports the norm bound. Equality of two
+descended representations follows by cancellation of the character twist
+and cancellation of composition with the surjective compact projection.
+The map of finite Cartan intersections is the existing restriction of the
+surjective group projection to the inverse image of their intersection.
+For a pulled-back manifold atlas, a map into the covering space is smooth
+if and only if it is continuous and its composition with the local
+homeomorphism is smooth. The global assertion
+`contMDiff_into_pullback` follows from the existing pointwise assertion.
+It is used both in the construction of the pulled-back Lie group and in
+the smoothness proofs for the lifted type A and type C rotation curves.
+If two endomorphisms satisfy `AB = 1` and `B² = -1`, multiplication of
+the second equality by `A` gives `B = -A`, hence `A = -B`. Both inverse
+endpoint calculations use this direct argument. In the type A
+classification, the equality between the central element and the
+product of half rotations is proved once in the compact subgroup and
+used for both the stated central product and its action on the inducing
+representation.
+Commutativity of the normalized spin endomorphisms follows by mapping
+the commuting endpoints into endomorphisms and multiplying both by the
+same scalar. Equality of the two integer-unit signs is reflected by their
+injective complex inclusion. The parity calculation uses the standard
+formula for a power of minus one, and equality of an absolute value with
+three uses the standard two-sign characterization.
+
+For both the defining and conjugate defining symplectic actions, a diagonal
+compact matrix acts by the same real sign matrix. Consequently, a vector
+in the square of an exterior power is fixed by all diagonal compact
+matrices if and only if it belongs to the exterior tensor diagonal
+subspace. The private assertion `squareDiagonalFixed_iff` records this
+comparison once, for use both in the normalizer invariant-space comparison
+and in the Cartan-fixed highest-vector argument. The quotient normalizer
+action remains the action already specified by `squareFixedEquiv`.
+The covering assertion for the type A compact orthogonal projection is
+obtained directly by composing the preimage covering with the orthogonal
+coordinate homeomorphism.
+
+The pure-tensor calculation for `subsetTensorCoordinates_shift` uses the
+coordinate formula for `unsignedSubsetRepresentation` and the scalar
+identities for a tensor product. The parameter reversal in the translated
+phase norm is the negation of the entire original affine expression.
+Commutativity through the original subgroup equivalence is reflected by
+the standard injectivity theorem for a multiplicative homomorphism.
+
+In `typeCMetaplecticPetiteTable_of_coordinates`, equality of the original
+compact representation and its determinant twist transports the dependent
+highest-weight assertion directly. The accompanying smoothness assertions
+are proofs of the same proposition after transport. No separate congruence
+assertion for the complexified differentials is required.
+
+The proof that the centre of the real trace-zero matrix Lie algebra
+vanishes uses `Matrix.mem_range_scalar_of_commute_single`. Each
+off-diagonal matrix unit has trace zero, so centrality implies that the
+matrix is scalar. Its trace is the cardinality of the index set times
+the scalar, which vanishes only when the scalar is zero. This replaces
+the separate diagonal and diagonal-entry comparisons in
+`isKilling_typeASpecialLinear`; the nonempty-index hypothesis is retained.
+
+In the balanced highest-weight lowering argument, the remaining diagonal
+weight is expressed as the sum of the coordinate differences indexed by
+the remaining pairs. Removing one pair then gives the required weight
+shift by addition and subtraction in the weight lattice. At the full
+set of pairs, the two sums of coordinate functions are the characteristic
+functions of the positive and negative supports. This replaces the
+repeated membership calculations in images of finite sets; the same
+highest vector and the same lowering operators are used.
+
+The based rotation-lifting arguments apply covering uniqueness directly
+to the translated and multiplied curves, and to the two conjugated
+curves. The continuity, projection, and identity-point equalities are
+the same equalities used previously. Temporary names for these curves
+are unnecessary; no uniqueness or regularity hypothesis is omitted.
+
+Constant simultaneous symplectic phases lie in the centre of the compact
+group. The equality of total weights uses the existing central character
+of an irreducible finite-dimensional representation, instead of proving
+the scalar-action assertion afresh for each phase. Differentiation of the
+resulting equality of exponential characters is unchanged.
+
+The centrality of a constant simultaneous phase follows by reflecting
+commutativity through the injective complex matrix homomorphism and
+using `Matrix.scalar_commute`. Its scalar matrix is already identified
+by `symplecticOrthogonalComplexMatrix_coordinateRotations`.
+For the type A endpoint-sign assertion, the endomorphism conjugation
+equality is evaluated on the vector and multiplied by the imaginary
+unit before separating the two orientations. In the reversed case the
+standard symmetry of an equality with a negated term gives the result.
+
+The diagonal differential on the square exterior tensor is obtained
+from `imaginaryDifferential_matrixExteriorTensorOfDegrees_apply_basis`,
+with equal degrees and equal matrix representations. The signed
+coordinate-indicator column weights and their subset sums remain the
+inputs. This replaces the separate exponential-action calculation in
+`squareDiagonal_eigenbasis`; the matrix differential and phase differential
+are compared by the existing `typeC_matrixDifferential_diagonal`.
+
+Commutation of an element with an identity-based continuous curve is
+reflected by a covering homomorphism when the projected element commutes
+with every point of the projected curve. Covering uniqueness is applied
+to left and right translation of that curve. The type A centre,
+monodromy, kernel, and spin-sign arguments use this common assertion;
+the original projected disjoint-plane commutation remains the input.
+
+For an endomorphism diagonal in a specified basis, a nonzero coefficient
+of an eigenvector forces the eigenvalue to equal the corresponding basis
+eigenvalue. A common coefficient assertion and its existence consequence
+replace the separate coefficient calculation for the rotation bound and
+the separate diagonal-matrix comparison for the type C square tensor.
+The mixed exterior tensor uses the same coefficient assertion. All
+increases in supporting source lengths remain included in the total.
+
+The level bound for an exterior tensor product uses the already established
+`rotationSpectralNormBound_of_exponential_basis`. Its basis weights are the
+sums of the two exterior subset weights. The two interval bounds of one
+therefore give the bound of two. The repeated orbit differentiation and
+coefficient argument in that supporting theorem are removed.
+
+The diagonal Cartan is already identified with the units of a real
+coordinate algebra by `typeADiagonalUnitsEquiv`; its commutation assertions
+are reflected through that equivalence. For bounded type C weights of
+total weight zero, the exclusion of the value minus two is the exclusion
+of the value two applied to the negative tuple. The complex total-sign
+criterion uses injectivity of the integer and unit inclusions directly.
+
+In the metaplectic highest-weight multiplicity theorem, each displayed
+linear table entry is compared with the given irreducible compact type
+by the same highest-weight uniqueness argument. That local argument
+composes the resulting compact representation equivalence with the full
+Weyl multiplicity equivalence in the table entry. It applies to both
+signed rows and to the balanced row, including its degree-zero case.
+
+Restriction of an invariant functional to the averaged vector preserves
+its value. This is stated once for an intertwiner to the trivial
+representation and reused in spherical duality and in the construction
+of a nonzero fixed vector. The converse construction is stated with
+value one at the specified nonzero fixed vector; the existing
+nontriviality assertion is its consequence. The irreducible-summand
+argument uses that normalized functional to exclude a nonzero fixed
+vector in the kernel of its projection.
+
+For the two-row Weyl objects in type A, irreducibility and exclusion of
+the three-coordinate sign are established by a single distinction
+between degree zero and positive degree. The two assertions and their
+original degree bounds are retained.
+
+For a matrix representation of the compact symplectic group, the square
+exterior tensor has the signed-subset action on its diagonal fixed
+subspace whenever each compact normalizer matrix has one prescribed
+nonzero entry per column and the square of that entry is the prescribed
+coordinate sign. The assertion is stated as
+`typeCCompactSquareTensorFixedEquiv`, with the diagonal fixed-space
+criterion and the complete matrix-entry formulas as hypotheses. Both
+`typeCCompactExteriorTensorFixedEquiv` and the defining/conjugate square
+comparison in `TypeCSymplecticPetiteTable` apply it. It constructs the
+same equivalence for the entire normalizer quotient, rather than a
+comparison of dimensions or selected vectors.
+
+The passage from signed-subset fixed vectors to spherical multiplicity
+uses their self-duality and the existing spherical duality once, in
+`typeCCompactSphericalEquiv_of_fixedEquiv`. It accepts any compact
+representation with the stated fixed-vector equivalence. The defining
+exterior tensor and both square tensors apply it directly. Self-duality
+under the Weyl isomorphism is the original intertwining identity together
+with preservation of inverses by that isomorphism.
+
+The private and proof-local declarations of completeness of real finite-
+dimensional normed matrix spaces and their subspaces are redundant with
+Mathlib's existing instances. `Analysis/Normed/Module/FiniteDimension`
+registers properness over the reals and complexes, which already implies
+completeness. These declarations are removed without changing any
+theorem hypothesis or choosing a different normed-space structure.
+
+The determinant of a positive matrix square root uses
+`Matrix.PosSemidef.det_sqrt`, with determinant one substituted directly.
+The scalar negative-sign matrix is identified by linearity of the
+diagonal map. Genuineness of the transported type A compact action uses
+the intertwining identity at the original covering involution and the
+existing full-turn equality, without a separate chain of renamed
+endomorphism identities. The extreme diagonal matrices in the type C
+highest-weight bound use `Matrix.diagonal_single` directly.
+
+The covered Cartan equivalence in type A is the inverse of
+`Subgroup.subgroupOfEquivOfLe`, followed by the existing equality of the
+two subgroups of the covered compact group. `Subgroup.inf_subgroupOf_right`
+removes the repeated compact-membership condition. Its underlying map
+still sends every element to the same ambient covering-group element.
+For transport of a compact representation, `Representation.Equiv.conj_apply_self`
+identifies the transported normalizer action directly with the specified
+normalizer representation.
+
+In the aligned symplectic Cartan comparison, a diagonal group element
+commutes with each diagonal Lie algebra element by
+`mem_symplecticDiagonalMatrixSubgroup_iff_commutes_diagonal_lie`.
+`Commute.exp_right` then supplies commutation with its exponential.
+The converse centralizer inclusion therefore uses the existing
+exponential comparison directly and does not separately prove that
+the exponential is diagonal.
+
+For the type A consecutive-plane centralizer, the implication from the
+linear span to commutation uses `Commute.span_left`. The generators
+commute because distinct planes have zero products in both orders.
+The diagonal-sign comparisons use `Matrix.commute_diagonal` after
+identifying a diagonal matrix with the diagonal of its entries.
+These replacements retain the original subgroups and all
+public statements; no new hypotheses or admissions are introduced.
+
+For the signed rows of the symplectic petite table, choose one nonzero
+tensor-basis coefficient of a putative raised vector. Applying
+`eigenvalue_eq_of_basis_coefficient` to that same coefficient in every
+diagonal direction identifies the entire raised weight. The explicit
+indicator formula then excludes the two altered coordinates. This
+replaces separate existence assertions for the two coordinate
+eigenvalues, their interval bounds, and a separate monotonicity lemma.
+The actual tensor representation, highest weight and full spherical
+multiplicity equivalence are retained.
+
+For generation of the covered type A Cartan, use injectivity of inverse
+image on subgroups under a surjective homomorphism. The final equality
+follows from `Subgroup.comap_map_eq_self` once the original covering
+kernel is contained in the generated subgroup. Its two elements are
+still identified by the original double-cover kernel assertion.
+
+Distinctness of the two character restrictions in type A and type C
+uses `Bool.injective_iff`: it is enough to compare the two values on
+the same prescribed central element or coordinate half turn. The
+existing scalar formulas supply the distinction. The real covering
+differential in the original type C comparison is still the actual
+identity differential, formed directly as a Lie algebra equivalence
+using the given local diffeomorphism.
+
+The definition of a paired compact highest weight and its transport
+under an equivalence of smooth representations share their common
+parameters in one section. The original implicit types and structures,
+explicit mathematical parameters and hypotheses retain their order;
+parameters for the second representation occur only in the transport
+theorem. This removes repeated declarations of the same mathematical
+setting without replacing the highest-weight condition.
+
+The ordered product of a finite family of mutually commuting
+one-parameter subgroups defines a homomorphism from the product of
+their parameter groups. Its image is exactly the subgroup generated
+by the curves. `exists_rotationProductHom` in
+`PeriodicRotationSubgroup` supplies this homomorphism, its image and
+its ordered-product formula together. Both the general compactness
+theorem and the type A product-existence theorem use these same
+facts. This replaces two proofs of the same image and product
+identifications; it does not merely transfer a selected proof into a
+supporting file. The original public statements and the order of all
+products are retained, and any positive supporting increase is counted.
+
+In the paired highest-weight arguments, an index equal to the opposite
+of the second index makes the root vector the difference of two equal
+matrix units. Substitution and simplification therefore give the zero
+action directly. Distinctness of the endpoints of a consecutive plane
+is inherited directly from the injectivity of its existing embedding.
+
+For an irreducible finite-dimensional complex matrix Lie algebra module,
+the absence of an allowed positive weight shift makes every vector of
+the specified weight a highest-weight vector. The existing equivalence
+theorem for equal highest weights sends a fixed nonzero vector to any
+other nonzero vector of that weight. Schur's lemma, in
+`TauCeti.exists_forall_apply_eq_smul`, makes this equivalence scalar.
+Consequently the weight space is a line and has dimension at most one.
+`diagonalWeight_le_one_of_no_positive_shift` uses this deduction instead
+of repeating the grading-element and negative-root-space construction.
+Its original hypotheses and conclusion are retained.
+
+Irreducibility of a transported compact differential is established once
+for an arbitrary complex Lie algebra identification in
+`isIrreducible_finiteRepresentationDifferential_of_lieEquiv`.
+An invariant complex subspace is invariant under the original real
+differential by evaluating the transported action at the image of
+`1` tensor each real tangent vector. The existing connected-group
+invariance theorem then makes it a subrepresentation of the original
+irreducible representation. The general submodule criterion in
+`LieModule.isIrreducible_compLieHom_of_eq_bot_or_eq_top` applies.
+The original complexified, symplectic and orthogonal assertions use
+this result, with their original actions and hypotheses retained.
+This removes repeated constructions of Lie submodules under the
+inverse identifications. All supporting increases remain counted.
+
+The signed subset representation in degree zero is trivial for every
+finite coordinate set, including the empty coordinate set. A single
+equivalence, `signedSubsetZeroEquivTrivial_of_fintype`, supplies this fact
+in `SignedWeylFamilies`. The original theorem for `Fin (n + 1)` remains
+as a specialization. The type C degree-zero comparison restricts the
+same equivalence along the actual compact Weyl isomorphism. Thus the
+two proofs using the unique empty subset are replaced by one proof,
+without changing the normalizer quotient action.
+
+In the special orthogonal covering-kernel argument, once the projected
+rotation angles are integral multiples of a full turn, every factor
+belongs to the cyclic subgroup `Subgroup.zpowers z` generated by the
+common lifted full turn. Closure of this subgroup under finite products
+places the original kernel element in the same subgroup. The relation
+`z ^ 2 = 1` then gives the two possible values once, for the resulting
+element. This replaces the separate two-value argument for every factor
+and the subsequent induction on their product. The original assertion
+for an arbitrary connected covering homomorphism is retained.
+
+For the type C coordinate phase at angle pi, membership in the split
+diagonal Cartan follows directly from the defining block matrix: every
+sine entry is zero, and both cosine blocks are diagonal. The proof of
+`phase_halfTurn_mem` uses this description instead of first expressing
+the same matrix as a coroot sign. Commutativity of the phases remains
+the image of commutativity in the additive parameter group.
+
+The elementary fact that the cyclic subgroup generated by an element
+whose square is one has only the values one and that element is stated
+as `eq_one_or_eq_of_mem_zpowers_of_sq_eq_one`. Its proof reduces an
+integer exponent modulo two. The character-extension argument, the
+type A even central-character argument, and the covering-kernel
+argument use this same fact. The assertion does not assume that the
+generator is nontrivial or that the ambient group is finite or abelian.
+
+The matrix-unit sl2 triple in `TypeCMatrixHighestWeights` is exactly the
+full-matrix triple of `TauCeti.isSl2Triple_matrix_single`. The original
+public assertion is retained as a specialization over the complex
+numbers. Its separate entrywise verification is therefore unnecessary.
+
+Injectivity of the consecutive-plane embedding follows by taking the
+underlying natural-number indices, distinguishing the two Boolean
+coordinates, and cancelling the common factor two. The original
+embedding and its four parity cases are retained; equality of the
+finite indices is expressed by `Fin.ext_iff`.
+
+For subgroups A and K of an ambient group, let M be their intersection,
+N the intersection of K with the normalizer of A, and D the subgroup of
+N defined by A. Suppose that the quotient N/D is identified with a group
+W, and specify classes of representations of K, M and W. A petite class
+correspondence is an equivalence between the K-isomorphism classes and
+pairs of inducing and Weyl isomorphism classes characterized by the
+existing normalizer tensor restriction. The same assertion requires
+existence for every selected pair, Cartan isotypy, and the full compact
+multiplicity representation with its prescribed quotient action.
+`PetiteCompactClassCorrespondence` in `PetiteClassStatement` states
+these common conditions once, using the original subgroups, categories,
+smoothness predicate and tangent-family level bound. The existing
+`GenuinePetiteCompactParametrization` and private type A correspondence
+are specializations with exactly their previous representation classes.
+No existence assertion or hypothesis is added to either specialization.
+
+The type A specialization is used directly in the conclusion of
+`typeA_petite_classes_of_matrix_root_family`; its private intermediate
+name is unnecessary. The explicit representation classes are the same
+as in the former private definition. The last step substitutes the
+proved equality of inducing object properties into the common
+correspondence. Expansion of the new definition gives the original
+public assertion, with the same order of quantified witnesses.
+
+In the spherical phase decomposition, a nonzero fixed vector implies
+that at least one joint weight space is nonzero: otherwise
+`iSup_eq_bot` makes their supremum zero. A nonzero vector is then
+chosen directly in that weight space. This uses the existing lattice
+identity instead of separately proving both inclusions of the same
+zero-subspace equality.
+
+The phase-weight assertions share the same finite-dimensional
+representation and its smoothness hypothesis in one section.
+The coordinate and short-rotation bounds shared by the integral-weight
+and fixed-space decomposition theorems are also declared once.
+Hypotheses used only in proofs are explicitly included. Irreducibility
+and the hypotheses following it remain in their original order in the
+two irreducible-representation statements. This changes the repetition
+of the mathematical setting without changing the quantified assertions.
+
+In the type A paired highest-weight comparison, the prescribed image
+of each imaginary rotation tangent under the Lie algebra identification
+directly identifies its differentiated action with the imaginary
+finite-representation differential. Substitution into the doubled
+pseudospherical rotation identity avoids a separately named intermediate
+equality. The transported action and tangent vectors remain the same.
+
+For a transported genuine compact type, the representation equivalence
+conjugates the action of the covering involution. Conjugation is a ring
+isomorphism of endomorphism algebras and preserves minus the identity.
+The type A classification uses `Representation.Equiv.conj_apply_self`
+and this scalar identity to retain the required genuine endpoint action.
+
+In the even-centre character argument, choose the original genuine
+character when its phase is the prescribed phase, and otherwise
+multiply by the character trivial on the covering involution and equal
+to minus one on the additional central generator. Evaluating this
+single piecewise-defined character gives both required values directly.
+The uniqueness proof on the same four central elements is retained.
+
+The four-element description of the covered Cartan centre is transported
+through the existing centre isomorphism by its injectivity. After taking
+underlying group elements, this is the original four-element description;
+separate transport proofs for the four alternatives are unnecessary.
+
+The commutativity assertion for lifted consecutive half rotations is
+needed already in the covered Cartan centre calculation. Its existing
+proof is placed in `TypeAGenuinePetiteInducingCenter`, before the
+centre calculation, and the later spin-sign argument uses the same
+public theorem. Its name and mathematical parameters are retained.
+The centre calculation then passes this commutativity through the
+subgroup inclusion, eliminating a second proof by uniqueness of lifts.
+
+When a local equality or weight bound is supplied by a fully specified
+application of an existing theorem, the application itself determines
+the local proposition. The selected proofs retain that theorem
+application and omit a second written copy of its result. This applies
+to the diagonal-action comparisons, their resulting phase bounds,
+differential naturality, and the prescribed exponential-line formula.
+All local hypotheses and all public statements are retained.
+
+In the type A irreducibility proof, if an invariant subspace contains
+none of the simple roots, every simple coroot vanishes on that
+subspace. The coweight basis and the perfect pairing then show directly
+that the subspace is zero. The proof uses `Submodule.eq_bot_iff` and
+injectivity of the perfect pairing, omitting the separately named
+zero-functional equality and zero-vector consequence. The propagation
+along the original type A chain is retained.
+
+For adjacent type A simple roots, the two possible orders of the
+successive coordinate indices give the same three distinct coordinates
+and the same pair of transpositions, with their order interchanged.
+The proof retains both choices of coordinates and uses their
+natural-number values for distinctness. The given Weyl isomorphism and
+its two prescribed reflection identities are then applied uniformly.
+
+The degree comparison for the two-row representations uses the given
+negative-eigenvector identity at the embedded index directly. The
+embedded index has the original finite-index bound, so its conditional
+sign is minus one. Intertwining and preservation of negation then
+transport this identity to the other representation without a second
+local equality naming the same eigenvector relation.
+
+Generation of the covered finite Cartan is transported through its
+existing group isomorphism by injectivity of the map on subgroups.
+The image of the closure is the closure of the image, and the image of
+the whole subgroup is the whole target. This removes the separate
+application of the inverse isomorphism and its cancellation argument.
+The root-family construction also chooses its existing Weyl data and
+quarter-turn generators directly from their existence theorems.
+
+The exclusion of the three-coordinate sign in the unsigned subset
+representation is the restriction of the existing signed-subset
+vanishing theorem to pure permutations. For coordinates b, a, c, the
+two adjacent transpositions are precisely the two given transpositions.
+The sign factor of a pure permutation is one. This specialization
+replaces the repeated equal-membership argument and its private lemma.
+
+The prescribed symplectic coordinate curves and their level-two phase
+bounds use the same long-root and short-root construction. The theorem
+exists_typeC_metaplectic_coordinate_curves is therefore placed in
+TypeCPrescribedPhaseWeights, before the representation variables, with
+its statement and proof retained. The former module imports this theorem.
+The level-two theorem uses its coordinate curves and transfers the bound
+through equality or reversal of a curve; reversal negates eigenvalues
+and preserves their norm. The second root construction and the private
+smooth_level_of_phase_orientation lemma are removed.
+
+The private pullbackRepresentationEquiv in the metaplectic table repeats
+compactEquiv_comp in ClassicalCompactPetiteFamilies. The four uses now
+refer to that existing equivalence, and the duplicate definition is
+removed. Both constructions retain the same underlying linear
+equivalence and the same intertwining identity after composition.
+
+Odd doubled weights of genuine rotations are already established by
+odd_doubled_weight_of_genuine_rotation. The type A bounded-weight theorem
+uses this result rather than repeating its exponential argument. The
+general half-integral-weight module now depends on PeriodicCompactSpectrum
+directly. Its three-halves bound follows from oddness and its given norm
+bound, removing the former dependence on the type A special case.
+
+Conjugation of a compact plane rotation by diagonal signs is already
+proved in OrthogonalExteriorPrescribedWeights. That lemma is made public
+as typeACompactPlaneRotation_mul_signDiagonal and stated for an arbitrary
+finite complementary index type. Its entrywise proof is retained. The
+covered-Cartan theorem uses this formula; the product of two signs is
+one when they agree and minus one otherwise. Its duplicate entrywise
+proof is removed.
+
+The private isIrreducible_transportedCompactDifferential is an exact
+specialization of isIrreducible_finiteRepresentationDifferential_of_lieEquiv.
+Its four applications now use the general theorem directly, and the
+private duplicate statement is removed.
+
+The converse metaplectic realization retains the Weyl multiplicity
+equivalence supplied by the chosen symplectic table entry. The former
+argument discarded this equivalence and classified the same highest
+weight again. The character-twist equivalence and the existing
+sphericalCompactMultiplicityEquiv_of_surjectiveCartan now identify
+the covering multiplicity directly. The second descent and the
+equality proof identifying its result with the chosen representation
+are removed. Each of the two original rows keeps its original degree,
+weight equality, and full actual normalizer quotient action.
+
+The spectral bound on an oriented type C coordinate curve is an
+application of representationLevel_bound_of_generator_sign. Equality
+or reversal of the curves supplies equality or negation of their
+tangents. The metaplectic table therefore reuses that general result
+instead of repeating its negative-eigenvalue argument.
+
+The type A compact group and the type B right compact group are both
+connected double covers of a real special orthogonal group. Their
+comparison must precede reuse of the compact classification. Define a
+full coordinate-plane loop by the interval from zero to two pi. Its
+lift to every connected double cover ends at the distinguished covering
+involution, by typeACoveredCompactPlaneRotation_two_pi_eq_z. The existing
+DoubleCoverDifference.exists_equiv_of_agrees_on_detecting_loops therefore
+identifies any two such covers, including dimension two: a connected
+difference cover would have nontrivial monodromy on this same loop.
+Specialization to the actual definite Clifford spin cover gives the
+projection-compatible spin identification needed by the shared compact
+classification. New supporting lines are counted in full; drafting this
+comparison alone is not a net reduction or completion of the objective.
+
+The right compact row theorem refers to the type A sign convention
+typeAPetiteLastNegative and to the shared paired highest-weight and spin
+sign results, but not to the type A classification theorem. Its import
+of TypeAGenuinePetiteClassification is replaced by the three earlier
+modules defining those notions. Its declarations and mathematical
+proofs are retained. This removes the circular dependence that would
+otherwise prevent the type A classification from using the general
+compact-cover rows. The pre-existing type B arguments are preserved.
+
+The defining special linear Cartan involution uses the cofactor atlas
+and the diagonal Cartan, but none of the constructed root family. Its
+existing theorem typeA_defining_cartan_involution, with the same finite
+index type, arguments, and proof, is placed in TypeAGenuinePetiteDiagonal.
+TypeAGenuinePetiteRotationKernel consequently imports the diagonal
+theory directly instead of the later matrix root family. This permits
+the general orthogonal compact classification to be used without a
+dependence on that type A root-family construction. The move is wholly
+within the counted scope and is not counted as a shortening.
+
+The covering-kernel argument retains the original Cartan theory as an
+explicit import for isKilling_typeASpecialLinear. Separating it from
+the matrix root-family module does not remove that prerequisite.
+
+For a connected double cover of SO(n+1,R), let P be the irreducible
+genuine compact representations of plane level at most three halves.
+Let A be the irreducible genuine representations of its finite diagonal
+Cartan. Relate a member of P, a member of A, and a permitted degree k
+when the compact representation restricts to the normalizer tensor
+of a half-level extension of that Cartan type with the two-row module
+of degree k. Existing orthogonal existence and exhaustion establish
+totality on both sides. Half-level Cartan intertwiners extend to the
+compact group. The finite normalizer tensor correspondence then gives
+uniqueness of the Cartan type and degree, and the existing compact
+normalizer criterion gives the converse. The theorem
+exists_orthogonalPetiteClassParametrization applies
+exists_quotientEquiv_of_class_relation to this relation. It retains
+the full normalizer and denominator rather than replacing them by a
+finite-Cartan normalizer. All additional supporting lines are counted.
+
+The common orthogonal class relation also permits an isomorphic original
+Cartan M, equipped with its original double-cover involution. If a maps
+M onto the inverse image of diagonal signs and carries the distinguished
+involution to the distinguished involution, restrict through the actual
+inclusion composed with a. Existence and exhaustion are transported by
+a and its inverse on the same representation spaces. The denominator
+identification is the existing orthogonal identification followed by
+a inverse. This retains the original Cartan classes directly and avoids
+a second definition of their isomorphism classes.
+
+The original type A principal classification uses all coordinate planes,
+with identity indexing, and the existing paired-coordinate theorem. On
+genuine representations the level-two condition is equivalent to the
+three-halves bound, by genuine_rotation_spectral_bound_three_halves. The
+common orthogonal class relation is applied to this original predicate
+and the original covered Cartan, using typeACoveredCartanOrthogonalEquiv.
+The genuine Cartan labels and central half-rotation product are retained.
+The original compact normalizer maps into the orthogonal compact
+normalizer through its actual inclusion in the covered compact group.
+Both quotient actions send each element to its coordinate permutation.
+Pulling back the existing two-row tensor equivalence therefore gives
+the original full normalizer tensor assertion. The existing isotypy
+and contravariant multiplicity theorems recover the original assertions
+on the original Cartan and Weyl quotient. At degree zero the compact
+representation is the half-level extension itself. The principal theorem
+statement and its degree witness definition are retained.
+
+Following replacement of the type A proof, the three auxiliary results
+exists_typeACovered_matrix_root_family,
+exists_typeACovered_normalizedRootHom_on_plane, and
+typeA_petite_classes_of_matrix_root_family have no remaining uses in
+the mathematical sources. The root-family construction and the
+specialized repetition of the general petite correspondence are removed
+from their three modules. Their module paths remain as imports of the
+common orthogonal theorem. Root indexing and original Cartan theory
+remain because the type B development still uses them. This removal
+concerns the superseded separate proof, not the principal statement.
+
+The common orthogonal argument also makes the separate diagonal-torus
+atlas and the specialized Weyl-class bijection unnecessary. Source
+references show that the diagonal atlas was used only by the superseded
+root-family argument and the old local assumptions in the principal
+classification. Those local assumptions are removed. Commutativity of
+the finite diagonal Cartan follows directly from multiplication of
+diagonal matrices, so its unit-coordinate parametrization is unnecessary.
+The defining Cartan-involution theorem remains because the covering-kernel
+argument still uses it. The root-system irreducibility theorem and
+two-row degree uniqueness also remain because type B still uses them.
+The separate petite Weyl-class objects and their bijection, the unused
+quarter-turn specialization, and the unused dual tensor comparison are
+removed. None of these removed declarations is cited by an active
+knowledge entry. The principal original theorem statements remain.
+
+The conversion from three-coordinate sign exclusion to petite Weyl
+representations has no remaining use after removal of the separate
+type A Weyl-class bijection. That conversion is removed. The subset
+and two-row sign-exclusion results remain because the orthogonal
+converse still uses them.
+
+For an aligned symplectic isomorphism, its matrix homomorphism is smooth
+by automatic smoothness of a continuous homomorphism. Its prescribed
+exponential identity identifies its matrix differential by uniqueness
+of the derivative in matrixGroupLieDifferential_curve. The theorem
+exists_symplecticEquiv_smoothMatrixHom records this existing comparison
+once. Both the aligned compact-subgroup theorem and the aligned
+original-Cartan theorem use this comparison. The latter applies the
+existing symplecticGraph_comap_diagonal_eq_comap_expCentralizer and the
+original split-torus centralizer theorem, removing its repeated direct
+exponential-centralizer proof. Nonemptiness of the coordinate type is
+not required for the shared matrix comparison or the Cartan theorem.
+
+The zero-phase spherical irreducibility argument reconstructs an
+irreducible mixed-exterior summand already supplied by the symplectic
+petite table. A compact irreducible representation with the same matrix
+highest weight is equivalent to that table representative, and the
+existing compactMultiplicityRepresentationCongr carries its full Weyl
+action along this equivalence. The common theorem
+typeC_sphericalMultiplicity_equiv_of_highestWeight_table expresses this
+comparison once. The zero-phase theorem retains its original hypotheses
+and conclusion and invokes the balanced or degree-zero table row. An
+empty tested family suffices for this use of the table, because only
+the specified highest weight and full spherical multiplicity are needed.
+The original balanced-tuple classification is made public as
+exists_symplecticBalancedHighestWeight_of_antitone. Its proof is retained.
+No assertion on the original prescribed rotations is weakened. The
+second mixed-exterior realization and its private nontriviality proof
+are removed from TypeCZeroPhaseMultiplicity. Additional selected and
+supporting source lines continue to be counted.
+
+The compact common-eigenline theorem in OrthogonalCompactHighestWeight
+is independent of orthogonal root coordinates. Its proof needs only
+the complexified actual orbit differential and its existing naturality,
+not bracket preservation, finite-dimensionality of the manifold, or a
+Lie-group structure on the chosen charts. State
+isSimpleModule_span_of_complexified_weight_line using that differential
+and omit these unnecessary hypotheses. The old differentiated Lie
+homomorphism has the same underlying operator, so its existing
+orthogonal applications remain applications of this stronger theorem.
+Replace the private repeated naturality proof by
+complexifiedFiniteRepresentationDifferential_natural_of_intertwining.
+The type C mixed-exterior phase-line theorem then takes the cyclic
+compact span itself as its simple submodule, by the common theorem.
+Its original hypotheses and conclusion are preserved, while its
+separate semisimple projection and nonzero-scalar argument are removed.
+
+The two central-character arguments for the type A original finite Cartan
+and the orthogonal diagonal-sign preimage are the same argument after
+identification of their centers. The common theorem
+exists_orthogonalCartanSpinClassLabels takes an arbitrary double cover
+C0 of an abelian group and an isomorphism from its total group to the
+orthogonal finite Cartan, preserving the distinguished involution. It
+constructs the original genuine Cartan class labels and the original
+central element whose image is the product of consecutive half turns.
+The existing two-element and four-element center calculations and
+genuine central-character classification give the proof once. The type
+A and type B label theorems retain their original statements and are
+applications of this common result. The spin-sign argument depends on
+the inducing center, not on the inducing-class classification; its
+import is adjusted accordingly so that this reuse has no circular
+dependence. The original type A classification explicitly imports its
+original inducing-class theorem. All added supporting lines are counted.
+
+The negative-transpose Lie automorphism on trace-zero real matrices is
+independent of rank. Generalize the existing construction in
+NormalizedRootHomomorphisms to specialLinearNegativeTranspose for every
+finite coordinate type, and retain sl2NegativeTranspose as its original
+rank-two specialization. TypeAOriginalCartan uses this construction
+instead of repeating it. TypeCOriginalCartan uses the already defined
+symplecticNegativeTranspose from SymplecticMatrixKilling. The original
+Cartan comparison statements and the matrix actions are unchanged.
+The comparison is the same underlying negative-transpose matrix map.
+
+For a surjective homomorphism p and the literal inverse images of the
+split Cartan and compact subgroup, twisting a pulled-back compact
+representation by a character gives the same full normalizer multiplicity
+as the original spherical representation, pulled back along the
+canonical quotient isomorphism. Record this comparison once as
+coveringCharacterTwistMultiplicityEquiv in MetaplecticPetiteWeights.
+The character-twist descent theorem and the metaplectic existence
+theorem both use it. The arbitrary-comparison theorem
+exists_characterTwist_descend_with_weylMultiplicity has only the
+covering specialization as an application and no active mathematical
+entry; remove that intermediate repetition. The covering theorem keeps
+its original statement and uses the existing central-kernel descent
+theorem directly. The normalizer quotient and its action remain literal.
+
+The character-twist irreducibility theorem is already proved in
+ComponentCharacterPetiteTypes. Remove the two metaplectic wrappers and
+apply that theorem together with irreducibility under a surjective
+pullback. These wrappers have no remaining external applications.
+
+The initial-segment cardinality calculation in the symplectic weight
+classification is exactly Fin.lt_card_filter_univ_iff_apply_of_imp.
+Use that existing finite-order theorem directly in the signed and
+balanced tuple arguments and remove the repeated cardinality proof.
+
+The trivial normalizer tensor comparison is already
+Representation.TensorProduct.lid, and equality of two covering
+projections is already characterized by AlgebraicDoubleCover.same_fibre_iff.
+Use these existing comparisons directly and remove the specialized
+wrappers. Also remove the unused negative-identity diagonal-sign
+corollary, which has neither a mathematical-entry reference nor a
+remaining application. The private square spherical equivalence is
+replaced by its existing general fixed-space comparison at its sole
+application. The original principal classifications remain unchanged.
+
+The Killing-form assertion for the trace-zero matrix Lie algebra is
+a consequence of the existing full-matrix central-radical theorem
+and the existing reductive derived-algebra theorem. Identify the
+actual derived ideal of gl with sl by
+TauCeti.derivedSeries_one_toLieSubalgebra_eq_sl, and transport
+isKilling_derivedSeries across that equality. Replace the separate
+center and positive Cartan-form argument in TypeAOriginalCartan.
+The public assertion isKilling_typeASpecialLinear is preserved.
+
+The independent reduction checkout already contains LieRegularity,
+which proves minSmoothness_le_infty and supplies the common finite
+Lie-derivative order and the lesser-order Lie group structure. Reuse
+that source theorem and its consequences in this project. Import the
+shared result in SmoothLocallyFinite, through which every selected
+application already receives its representation-theoretic foundations.
+Remove the repeated selected local proofs of the same order bound and
+LieGroup.of_le construction. The Lie group structures in question are
+propositions, and the original tangent and differential constructions
+are unchanged. Count the complete new Lean module and the supporting
+import. Record the standard differentiability assertion under
+unitary_shimura.lie_differentiability_orders. No verification is run.
+
+In the symplectic highest-weight summand argument, precomposition
+with a retraction is injective on spherical functionals: evaluate an
+equality at the image under its section. The existing
+compactIntertwining_surjective_of_injective then makes this map
+surjective, since the ambient full Weyl multiplicity is irreducible.
+Use that theorem instead of a second nonzero-range argument.
+
+The determinant-one diagonal-sign conjugation of a plane rotation
+belongs to the plane-reversal argument, independently of the finite
+Cartan center. Move typeA_planeRotation_mul_signs to
+TypeAGenuinePetitePlaneReversals. The commutativity of consecutive
+lifted half rotations belongs to the lifted-rotation argument; move
+typeA_covered_consecutive_halfRotations_commute to
+TypeAGenuinePetiteMonodromy. Preserve both public statements.
+RotationKernel then has no need of CartanCenter, and
+SpinCliffordVolumeRotation imports Monodromy directly instead of
+SpinSigns. This separates the established Clifford volume comparison
+from the independent central-character classification, so that the
+former can be reused in a common finite-Cartan class proof.
+
+Apply the same shared differentiability theorem in supporting modules
+already enlarged by this reduction. This removes their repeated local
+order arguments as well; all remaining positive supporting increases
+continue to enter the conservative count.
+
+Replace the independent finite-Cartan center and character
+classification by the existing classification through the even
+Clifford algebra. The representatives are the unique odd-dimensional
+spin restriction and the two normalized-volume half-spin restrictions.
+Exhaustion is TypeBRightInducingClassification; irreducibility is the
+existing spanning-algebra assertion. Their classes are distinguished
+in even dimension by the scalar on the actual consecutive-half-turn
+product. A quotient-class comparison of a complete family of pairwise
+nonisomorphic representatives supplies the class bijection.
+
+Generalize the existing normalized-volume and half-turn calculations
+from TypeBOriginalEvenSpinVolumeComparisons to arbitrary consecutive
+plane coordinates in OrthogonalSpinCartanVolume. Retain the original
+B declarations as applications. The scalar remains (-i)^r times the
+normalized-volume sign. The central half-turn product is central
+because it projects to negative identity, using the existing center
+comparison for a connected cover; no enumeration of its full center
+is needed. Preserve the original finite-Cartan class definition, both
+public specialized label statements, and the common label statement.
+All supporting additions are counted and verification remains deferred.
+
+The degree-zero part of TypeCZeroPhaseMultiplicity now follows from the
+trivial row of the existing compact table and highest-weight uniqueness.
+Retire matrix_lie_eq_zero_of_highestWeight_zero, its separate connected
+compact fixed-vector consequence, and its separate spherical multiplicity
+argument. They have no remaining use in the mathematical declarations;
+the degree-zero table comparison replaces that entire chain. Retire the
+unused standalone zero-phase decomposition corollary as well: its assertion
+already follows from the retained full phase decomposition and equality of
+total phase weights. Preserve that deduction in the mathematical exposition.
+Keep all principal table, existence, and spherical detection statements.
+Source references and lengths alone are inspected; formal verification
+remains deferred until the reduction reaches seventy percent.
+
+In the balanced compact symplectic table, use the finite-dimensional
+primitive-vector theorem for the reversed matrix sl2 triple. A nonzero
+vector of neutral weight 2 cannot be annihilated by the lowering
+operator, since that would give a primitive vector of weight -2 for
+the reversed triple, whereas every primitive weight is a nonnegative
+integer. The actual modules here are finite-dimensional already.
+Thus the successive disjoint lowerings need only retain their diagonal
+weights and submodule membership. Remove the separate raising-operator
+conditions and the disjoint Leibniz lemma used solely to retain them.
+Generalize the private balanced-weight assertion accordingly; no
+hypothesis is added to any principal theorem. Verification remains
+deferred until the seventy-percent threshold.
+
+The normalized complex volume comparison belongs with the existing real
+Clifford volume comparison. Place the two general complex comparison
+proofs in SpinCliffordVolumeRotation and reuse its dimension, group,
+plane, and rank notation. Preserve OrthogonalSpinCartanVolume as an
+import entry and retain both theorem names and statements. Only the
+removed repeated context and imports count toward the reduction; the
+relocated proof bodies remain fully counted. Source import tracing
+shows that the added prerequisites do not depend on the volume module.
+No formal verification is performed.
+
+The spherical summand foundation repeats two general arguments already
+available in Mathlib and in its own preceding theorem. For detection
+of a nonzero complex linear functional on a simple summand, restrict
+scalars in the existing equality saying that the supremum of the simple
+group-algebra submodules is the whole module. Apply
+LinearMap.exists_ne_zero_of_sSup_eq_top to that equality. This replaces
+the independent construction of the invariant intersection of kernels.
+Once a split simple summand has nonzero spherical multiplicity, invoke
+exists_sphericalMultiplicity_equiv_of_split_intertwiner; do not repeat
+its injectivity and surjectivity proof. Preserve both original public
+statements and the private detection assertion. These foundation
+reductions occur outside the 41-file measure and are not credited as
+selected-file deletions. Verification remains deferred.
+
+Replace the remaining matched-pair induction for the balanced zero
+weight by the following stronger assertion. In a finite-dimensional
+complex module for the full matrix Lie algebra, an integral diagonal
+weight of total zero in a Lie submodule implies that this submodule
+contains a nonzero vector of weight zero. Minimize the sum of the
+positive coordinates of an occurring integral weight of total zero,
+using Function.argmin. If the chosen weight is nonzero, the existing
+finite-sum theorem gives a positive coordinate and a negative coordinate.
+The reversed sl2 primitive-weight theorem makes the corresponding
+lowering nonzero. The matrix-unit weight-shift theorem preserves total
+zero and strictly decreases the chosen natural-number sum. This is a
+contradiction. The balanced table supplies total zero from the equal
+cardinalities of its two supports. No matching, ordering of those
+supports, or induction over their partial sums is required. The old
+private assertion is retired; principal statements are unchanged.
+
+Use the existing direct-sum decomposition of a semisimple module to
+choose a split irreducible summand on which a specified nonzero vector
+has nonzero projection. State this for the original group representation,
+using Representation.ofModule and the existing equivalence between
+intertwiners and group-algebra maps. No separate module or representation
+definition is introduced. Reuse this assertion in the orthogonal Cartan
+quotient selection and in the symplectic table. In the latter argument,
+select the summand by its nonzero projected highest vector, prove its
+Cartan fixed-vector occurrence, and use the existing split-intertwiner
+spherical equivalence. This removes the second construction of a
+retraction, the kernel Lie submodule, and the functional-lifting proof
+that the chosen highest vector survives. All supporting additions enter
+the existing conservative count.
+
+The finite-group irreducible embedding assertion is now a specialization
+of the same split-summand theorem. Preserve its original statement and
+finite-dimensional category, and remove its separate group-algebra
+submodule construction. The finite-group semisimplicity instance and
+finite-dimensionality inherited through the injection supply the
+specialization. This outside-scope deletion is not credited as a
+selected-file reduction.
+
+
+### 2026-11-28: spherical irreducibility from the symplectic table
+
+Use the already established highest-weight exhaustion and the full
+normalizer-quotient equivalence of a table representative to prove
+irreducibility of spherical multiplicities for all three symplectic
+families. The signed-subset and two-row irreducibility theorems supply
+the conclusion; degree zero uses the trivial representation. State this
+consequence in TypeCZeroPhaseMultiplicity, after MetaplecticPetiteWeights,
+and apply it to the prescribed family with its existing compactness,
+entry smoothness, and nonzero fixed-space hypotheses. These are already
+hypotheses of that assertion; no principal hypothesis is changed.
+
+Retire the earlier independent dimension-bound route, including the
+private no-positive-shift argument, its positive and negative support
+specializations, the sorted phase dimension bound, and the nonzero-total
+multiplicity assertion. Their only remaining substantive application
+has the full table available. The unused prescribed nonzero-total
+specialization is also retired. This removes repeated mathematics rather
+than moving those proofs. The new common conclusion explicitly uses
+compactness and entry smoothness and does not assert the old, more
+general intermediate statement without those assumptions. Separate the
+consequences from the highest-weight prerequisites in the mathematical
+entries to avoid a circular dependency. Verification remains deferred.
+
+
+The table consequence also makes the independent transitive-phase-line
+criterion in TypeCPhaseWeylAction obsolete. Retain its normalizer-phase
+intertwining and weight transport assertions, which are still used by
+highest-weight exhaustion and phase eigenvalue bounds. Retire the
+unused line criterion, its support-permutation argument, its two
+specialized normalizer identifications, and the coordinate-quarter
+evaluation and bounded-even zero-total corollary used only in that
+argument. These assertions are prerequisites rather than principal
+paper statements. The outside-scope deletions receive no selected-line
+credit. Replace the corresponding mathematical entry by the actual
+normalizer weight transport result and keep table consequences in a
+separate entry.
+
+
+### 2026-11-28: one statement for the metaplectic table
+
+Retain IsTypeCMetaplecticPetiteTable and its original coordinate theorem
+as the full existence-and-exhaustion assertion. The two intermediate
+assertions in TypeCMetaplecticPetiteTable have no independent Lean
+application: their only use is to assemble that coordinate theorem.
+Incorporate their arguments into its two directions, sharing the
+projected rotation family, smoothness, base points, character smoothness,
+and highest-weight transport. Remove the repeated intermediate
+statements and repeated hypotheses. Keep the existing module as an
+import of the same lower prerequisites. The main coordinate theorem and
+the original algebraic-group theorem retain their statements. Count all
+remaining proof lines; mere movement of an argument receives no credit.
+
+
+The metaplectic-only multiplicity selection assertion in
+MetaplecticPetiteWeights likewise has only the coordinate table as a
+Lean application. Incorporate its three table cases into the exhaustion
+direction. Retain the reusable highest-weight-to-spherical-equivalence
+theorem, which is also used by the linear spherical consequence. This
+removes a second copy of the long coordinate hypotheses and an
+intermediate statement, while retaining all three mathematical cases
+and the complete normalizer action.
+
+
+Separate the linear highest-weight exhaustion and its comparison of full
+spherical multiplicities from determinant twists in the mathematical
+entries. The existing declarations remain in MetaplecticPetiteWeights;
+their mathematical prerequisites are the linear phase bounds and compact
+table. The determinant-twist entry and the spherical-irreducibility
+consequence both use this common linear entry. This separates theorem
+dependencies without moving any proof or changing an assertion.
+
+
+### 2026-11-28: total matrix weights by the central-element theorem
+
+For an irreducible module for the full matrix Lie algebra, the identity
+matrix is central and acts on a diagonal weight vector by the sum of
+its coordinates. Apply TauCeti.forall_lie_eq_smul_of_lie_eq_smul to
+propagate this scalar from one nonzero vector to every vector. Two
+occurring diagonal weights therefore have equal totals. Use this
+existing central-element theorem in the symplectic highest-weight
+exhaustion, in place of the separate scalar phase-circle product,
+central-character, and exponential differentiation argument.
+
+Retire typeC_exists_compactHighestWeightVector_of_zero_phaseWeight as
+an intermediate assertion. Its only application is the zero-weight
+case of the common exhaustion theorem. Apply the existing pure matrix
+maximum-weight theorem there, sharing the matrix differential and the
+integral-weight bounds with the nonzero case. Retire the old total-phase
+assertion and its exclusive scalar-circle product prerequisites. The
+revised exhaustion explicitly assumes connectedness; every application
+already has connectedness except the linear detection theorem.
+
+Preserve the exact principal linear detection theorem. Its existing
+compactness and smooth matrix-entry hypotheses identify its topology
+with the matrix topology: the continuous injective matrix inclusion
+from a compact space into the Hausdorff matrix space is an embedding.
+Its image is connected by the existing matrix logarithm theorem.
+Thus connectedness follows without a new principal hypothesis. State
+the general continuous-entry consequence beside that logarithm theorem.
+The two intermediate linear exhaustion assertions use connectedness;
+keep this additional context in a section ending before the principal
+detection theorem. Count every supporting increase. No verification is
+performed before the requested threshold.
+
+
+Place the pure finite-dimensional total-zero matrix-weight assertion
+beside the matrix-unit weight-shift theorem that it uses. Retain its
+full mathematical assertion as exists_matrix_zeroWeight_of_total_zero;
+the compact symplectic table is its application. This shares the matrix
+Lie module context and removes the duplicate preliminary section. The
+movement of its proof is not credited; only the removed repeated context
+enters the reduction.
+
+The old mixed-exterior phase-line constructions have no remaining Lean
+application after the table and semisimple summand comparisons. Retire
+exists_typeC_mixedExterior_highestWeight_line,
+exists_typeC_irreducible_mixedExteriorSubmodule_of_phaseLine, and their
+exclusive phase-space spanning lemma. Keep the actual mixed exterior
+highest-weight basis theorem and all its prerequisites. These are
+outside-scope deletions and receive no selected-line credit.
+
+
+### 2026-11-28: one paired highest-weight argument for genuine rotations
+
+Source tracing shows that the three assertions in
+TypeAGenuinePetiteRotations and the two final highest-weight assertions
+in TypeAGenuinePetiteWeights have only the paired highest-weight proofs
+as applications. Use the lower general results
+odd_doubled_weight_of_genuine_rotation,
+pseudospherical_rotation_differential, and
+petite_normalizerTensor_rotation_differential directly inside those
+paired proofs. Incorporate the two-row coefficient and positive-shift
+arguments in their actual tensor setting. Share the existing rotation,
+normalizer, and paired-coordinate hypotheses rather than repeating them
+in intermediate statements. Retire the five single-use intermediate
+assertions; retain the two paired highest-weight results used by the A,
+B, and D arguments, the same final weights, and all principal statements.
+The reusable subset coefficient, polytabloid, and positive-shift lemmas
+remain in TypeAGenuinePetiteWeights. Keep TypeAGenuinePetiteRotations as
+an import of the same lower prerequisites. Proof movement is not itself
+a reduction; all copied proof lines remain counted.
+
+The alternative block-diagonal reconstruction of the entire consecutive
+rotation product would require a new comparison for the complement of
+the paired coordinate embedding. It does not currently shorten that
+argument sufficiently. Retain the existing product and kernel results;
+do not replace them by a formula for even dimension alone.
+
+
+### 2026-11-28: one aligned symplectic matrix action
+
+The three intermediate assertions in TypeCMetaplecticAlignedCartan and
+TypeCMetaplecticAlignedCompact are used only to establish the split
+Cartan and compact subgroup comparisons inside the original metaplectic
+table theorem. Both comparisons construct the same smooth faithful
+matrix homomorphism from the same aligned symplectic isomorphism and
+identify its differential from the same exponential formula.
+
+Construct that matrix action once in
+exists_original_typeC_metaplecticPetiteTable. Apply the already existing
+symplecticGraph_comap_diagonal_eq_comap_expCentralizer and
+symplecticGraph_image_fixed_eq_compact directly to it, using the same
+original split torus and Cartan involution. Retire the three intermediate
+statements and their repeated algebraic-group and Lie-group contexts.
+Retain the original metaplectic statement, actual subgroup comparisons,
+and chosen isomorphism. Both old modules remain imports of their lower
+prerequisites. All retained proof lines and supporting additions enter
+the conservative count; proof relocation alone receives no credit.
+Verification remains deferred.
+
+### 2026-11-28: share the compact symplectic coordinate assumptions
+
+TypeCCompactPhaseDimension now contains only two elementary diagonal/phase
+identities but repeats the compact-group, manifold and scalar-extension
+assumptions already fixed in TypeCSymplecticPetiteTable. State the shared
+diagonal-differential identity in the latter context. Retain the former
+module as an import of the table so the original entry point remains usable.
+The table has no other import path to that former module.
+
+The weight-conversion equivalence has only one use, in the spherical
+highest-weight argument. There apply the shared diagonal identity and
+`eq_inv_smul_iff₀` directly. Remove the separate equivalence statement and
+its repeated hypotheses. The principal table assertions are unchanged.
+Verification remains deferred until the prescribed reduction is reached.
+
+### 2026-11-28: localize the sole use of the type A Cartan group structure
+
+The commutative group structure on the diagonal compact Cartan is used only
+when applying the common orthogonal spin-label theorem. Give that structure
+at the application, where the same Cartan is already fixed. Retain its
+diagonal-matrix commutativity proof and remove the separate declaration and
+its repeated group notation. The resulting finite-Cartan labels and central
+half-turn identity are unchanged. Verification remains deferred.
+
+### 2026-11-28: apply the double-cover kernel description at descent
+
+The equality of the kernel actions of a genuine compact representation and
+a genuine character is used only in the metaplectic descent. At that
+application use the existing `AlgebraicDoubleCover.kernel_iff`: a kernel
+element is the identity or the distinguished involution, and the two
+actions agree in each case. Remove the auxiliary assertion and its
+repeated parameters. The general character-twist descent and its full
+normalizer multiplicity equivalence remain unchanged. Verification is deferred.
+
+### 2026-11-28: retain only the defining Cartan-involution conclusions in use
+
+The assertion typeA_defining_cartan_involution is used only in the orthogonal
+covering-kernel argument. That argument uses the smooth faithful defining
+representation and the positivity of its Cartan form, and discards the
+additional assertion about the action on the diagonal Cartan. At the
+application the cofactor differential, inverse-transpose automorphism and
+matrix Lie equivalence have already been fixed.
+
+Give the required smoothness and injectivity there. Apply the existing
+typeACofactorInverseTranspose_mfderiv_matrix and
+posDef_derived_cartanForm_of_faithful_matrix there to obtain the Cartan
+involution. Its involutivity follows from mfderiv_one_involutive and the
+inverse-transpose automorphism's existing inverse identity. Remove the
+sole-use assertion and its unused fourth conclusion. Retain its former
+imports at the original entry point. No principal hypotheses or conclusions
+are changed, and verification remains deferred.
+
+### 2026-11-28: remove the unused conditional aggregate of the linear C table
+
+The assertion symplectic_petite_table_and_spherical_detection has no
+applications. It repeats the signed, balanced and degree-zero row
+assertions and the positive-form implication, while taking comparison
+with the full spherical petite family as a premise. The existing
+lemma12_4_proved_with_theorem13_23 in SymplecticPetiteExhaustion retains
+the same table conclusions and proves this comparison from the prescribed
+coordinate and short-root rotations.
+
+Retain the three row assertions, IsNonnegativeOnSymplecticPetiteFamily,
+and the full Lemma 12.4 result. Remove the unused conditional aggregate.
+The mathematical entry for the row constructions will cite the three
+row assertions; the paper's Lemma 12.4 reference will retain the full
+exhaustion-and-detection assertion. The principal 12.2 and 12.5 statements
+and all arguments used by them remain unchanged. Verification is deferred.
+
+### 2026-11-28: reuse the original algebraic-group and tangent structures
+
+IsAlgebraicGroup.lean already constructs an algebraic group from an affine
+group object whose structure morphism is locally of finite type. The original
+group contexts already supply this group object and a smooth structure
+morphism. Remove their repeated explicit algebraic-group constructions.
+For the finite-dimensional original tangent space, enable the existing
+originalRealLieSimplicityFinite together with the other original real-point
+structures instead of defining another copy. These changes retain the given
+group and its real-point structures. Verification remains deferred.
+
+### 2026-11-28: apply kernel-trivial descent in the fixed metaplectic context
+
+The general covering character-twist descent is used only in the proof of
+the metaplectic table. At that application twist by the inverse genuine
+character, use the existing double-cover kernel description to prove that
+the kernel acts trivially, and apply exists_irreducible_descend_of_ker_fixed
+directly. Its pullback equality also supplies the later smoothness equality,
+so the separate repetition of inverse-twist cancellation is unnecessary.
+
+The full normalizer multiplicity comparison has two applications, both
+for this same actual symplectic cover and Cartan. Retain its proof once
+in the fixed table context, using the existing surjective-Cartan
+multiplicity equivalence and character-twist multiplicity equivalence.
+Retain the canonical normalizerQuotientComapEquiv and all normalizer
+actions. Remove the separate general covering context and sole-use
+descent assertion. The principal table statement is unchanged, and
+verification remains deferred.
+
+### 2026-11-28: retain the direction of the numerical window argument in use
+
+The assertion symplecticRelevantWeight_metaplectic_window_iff has one
+application, using only its forward direction. The principal table's
+existence direction already proves its actual shifted spectral bounds
+from the strengthened row witnesses. Give the forward tuple case
+analysis directly in the exhaustion argument, in the fixed dimension
+n+1, and remove the separate equivalence and unused numerical converse.
+Both directions of the principal metaplectic table remain proved by
+their existing arguments. Verification remains deferred.
+
+### 2026-11-28: use the orthogonal centralizer description directly
+
+The sole-use typeA_mem_diagonalCartan_iff_isDiag assertion introduces an
+intermediate diagonal-matrix predicate in the identification of the finite
+Cartan. The existing specialOrthogonal_commute_positive_diagonal_iff gives
+the required diagonal expression itself. Apply it directly in the reverse
+implication and use commutativity of diagonal matrices in the forward
+implication. Remove the separate membership assertion. The equality of the
+actual Cartan inverse image with the determinant-one sign subgroup is
+unchanged. Verification remains deferred.
+
+### 2026-11-28: identify the signed tuple at its sole application
+
+The private eq_evenHighestWeight assertion is used only after the
+spherical argument has obtained a decreasing tuple with entries zero
+and one fixed signed value of magnitude two. At that point take the
+number of nonzero coordinates as the row degree and apply the existing
+finite-index cardinality identities directly. Retain both sign cases
+and the tuple equality, and remove the separate statement and repeated
+hypotheses. Verification remains deferred.
+
+### 2026-11-28: functoriality of the tensor interchange
+
+In the paired highest-weight calculation, the compatibility of the tensor
+interchange with the doubled differential was proved separately on zero,
+pure tensors, and sums. This is an application of TensorProduct.map_comm.
+First express the differential as the tensor product of the endpoint
+operator with the shifted reflection, using LinearMap.lTensor_comp_rTensor
+and the linearity of tensoring. Then apply map_comm to the entire tensor.
+Keep the differential and all normalizer hypotheses unchanged. This
+proposed replacement is not adopted: the scalar and tensor-map
+conversions have not yielded a shorter complete argument. The retained
+tensor induction is still included in the conservative count.
+Verification remains deferred until the required reduction.
+
+### 2026-11-28: the existing dominant-coordinate lemma for orthogonal roots
+
+OrthogonalExteriorHighestWeights already proves the coordinate commutator
+formula and the following root-shift assertion: in the positive root
+orientation with positive sum of endpoint heights, a root shift has a
+coordinate equal to one whose highest-weight coordinate dominates the
+absolute values at every changed coordinate. Expose these existing results
+and their coordinate-sign definition under mathematical orthogonal names.
+
+Apply them to the prescribed genuine doubled weight. Its absolute values
+are three in the first prescribed positions and one afterward. A raised
+coordinate of value three violates the coordinate bound. A raised
+coordinate of value one creates a new coordinate of absolute value three,
+while the dominance assertion leaves all previous such coordinates
+unchanged, contradicting the support bound. The opposite root-matrix
+identity handles the other endpoint-height orientation. This replaces
+the separate first-positive-coordinate analysis and doubled commutator
+proof. The compact highest-weight statements and their hypotheses remain
+unchanged. Verification remains deferred.
+
+### 2026-11-28: consecutive rotation products from the existing paired basis
+
+TypeAHighestWeightPairing and TypeACayleyRotations already supply a basis
+diagonalizing every consecutive plane rotation, with its exact complex
+phase. Use that same basis for commutation, the integral-period assertion,
+and the even-dimensional product of half turns. The existing signed
+height comparison accounts for every paired coordinate; its fixed-point
+assertion accounts for the unpaired coordinate in odd dimension.
+
+Use one elementary representation identity for an ordered product acting
+on a common eigenvector. Apply it both here and to the joint spin-sign
+product. State the three rotation assertions jointly in
+typeA_consecutivePlaneRotations_properties, and use its three conclusions
+directly at every application. Retire the three separate supporting names
+and the residual-matrix product formula with its exclusive helpers.
+No principal type A or type C statement changes. The separate centralizer
+argument for the real skew generators remains. All retained proofs and
+supporting additions enter the conservative count. Verification remains
+deferred until the required reduction.
+
+The joint spin-sign product also applies the general ordered-product
+identity directly, after multiplying each normalized eigenvalue equation
+by minus the imaginary unit. Retire its sole-use half-rotation
+specialization and retain the same central sign conclusion.
+
+### 2026-11-28: the negative endpoint from the two-pi action
+
+For a one-parameter subgroup, the equality
+gamma(2*pi) gamma(-pi) = gamma(pi) gives the negative endpoint action
+immediately when the two-pi action is minus the identity. Use this equality
+in the spin sign calculation, avoiding the separate squared-endpoint and
+inverse calculations. Treat the two allowed signs directly, so that the
+orientation cases are not considered a second time. In the spin highest
+weight proof the given squared-endpoint identity first gives the same
+two-pi action. Verification remains deferred.
+
+### 2026-11-28: the endpoint sign calculation at its sole application
+
+The endpoint sign-conjugation assertion is used only in the proof that
+the spin factor has the prescribed joint signs. Carry out that calculation
+there, using the common identity-based conjugation lift, the given
+two-pi action, and the one-parameter subgroup law. Retire the intermediate
+assertion and its repeated representation and curve hypotheses. The
+existing sign-reversal and highest-weight conclusions remain unchanged.
+Verification remains deferred.
+
+### 2026-11-28: the common lifting identities for conjugation
+
+Use conjugate_lifted_plane_rotations_of_covering directly for the diagonal
+reversals in the spin sign proof. In the orthogonal converse argument,
+use the existing commute_lifted_curve_of_covering directly, since the
+required assertion is commutation. Retire the two intermediate conjugation
+specializations, whose only applications are these two passages. The
+covering projections, curves, and identity initial values remain explicit.
+Verification remains deferred.
+
+### 2026-11-28: local comparisons in the common paired argument
+
+After the paired highest-weight argument is shared, the first-positive
+coordinate assertion, its doubled commutator formula, and the abstract
+support-bound contradiction each have one application. Their proofs
+belong directly in that common argument. Retire those three intermediate
+statements and retain their reasoning there, with the paired coordinates
+and the existing orthogonal diagonal commutator identity. This removes
+their repeated hypotheses and statements without changing the two compact
+highest-weight theorems. Verification remains deferred.
+
+### 2026-11-28: the existing triangular matrix algebra
+
+Use Mathlib's blockTriangularSubalgebra for the upper triangular matrices
+in the matrix highest-weight arguments, and obtain its Lie subalgebra by
+lieSubalgebraOfSubalgebra. This is the same matrix predicate and therefore
+preserves the existing highest-weight statements. It removes the repeated
+proof that upper triangular matrices are closed under addition, scalar
+multiplication, and the Lie bracket. Verification remains deferred.
+
+### 2026-11-28: one paired highest-weight argument in every degree
+
+The spin case and the positive-degree normalizer tensor case use the same
+paired positive roots. The first nonzero coordinate of a positive root
+shift is positive, and the existing doubled-weight bound excludes that
+shift from the prescribed weight. Prove this implication once for an
+arbitrary complex representation of the paired orthogonal Lie algebra.
+Assume the explicit doubled diagonal operators, their specified joint
+eigenvector, and the already established bounds on all their joint
+integral weights. Return the half-integral diagonal weight and annihilation
+by all positive root vectors.
+
+For degree zero, the squared diagonal operators equal the identity, so
+every joint integral coordinate has absolute value one and the number
+of coordinates of absolute value three is zero. For positive degree,
+reuse the existing genuine rotation bound and subset coefficient bound.
+Keep both compact representation theorems, their original hypotheses,
+and their applications in types A, B, and D. The common assertion is a
+proved implication and introduces no hypothesis into a principal result.
+All its lines enter the conservative count. Verification remains deferred.
+
+### 2026-11-28: the aligned matrix action also supplies the compact comparison
+
+The original metaplectic theorem already has a faithful smooth symplectic
+matrix action and an aligned Lie equivalence taking the differential of
+the Cartan involution to negative transpose. Reuse that action in the
+compact determinant-cover comparison. Its differential is injective
+because the action is faithful. The existing matrix positivity theorem,
+applied to the aligned Lie equivalence, gives the Cartan form required
+by that comparison. Thus no second faithful algebraic realization is
+chosen within the theorem. All original groups, hypotheses, and compact
+preimages remain the same. Verification remains deferred.
+
+### 2026-11-28: direct applications of matrix highest-weight results
+
+The compact representation equivalence assertion in
+TypeCCompactPhaseDimension has one application, in
+typeC_sphericalMultiplicity_equiv_of_highestWeight_table. Apply the
+existing exists_matrixLieModuleEquiv_of_same_highestWeight there and
+integrate its intertwining identity by the existing connected-group
+differential comparison. The resulting equivalence is used immediately
+on the full spherical multiplicity representation.
+
+The phase eigenvalue interval assertion likewise has one application,
+in typeC_halfDeterminant_petite_iff. Its proof uses the existing matrix
+highest-weight bound and the existing normalizer permutation action.
+Apply those results directly to the first and last coordinates in that
+proof. Retire both single-use intermediate statements and their repeated
+contexts; retain the shared phase/diagonal differential comparisons.
+Update their mathematical references to the retained assertions. The
+principal statements and hypotheses remain unchanged, and verification
+remains deferred until the required reduction.
+
+### 2026-11-28: a common compact phase lift for the determinant characters
+
+The sole application of exists_typeC_metaplectic_halfDeterminant_characters
+is in exists_original_typeC_metaplecticPetiteTable. Its proof constructs
+the restriction of the coordinate rotation lift to the compact preimage;
+the original theorem constructs the same restriction immediately afterward.
+Use this one restricted lift in the existing compact determinant-cover
+comparison and in the subsequent Lie differential comparison. Define the
+two characters by composing the canonical half-determinant characters
+with that comparison. Retain their continuity, kernel values, determinant
+squares, and values on all coordinate phase lifts. Retire the single-use
+intermediate assertion and preserve its module as an import of the lower
+comparison results. The principal statement and its hypotheses are
+unchanged. Verification remains deferred until the required reduction.
+
+### 2026-11-28: direct full-turn argument on the orthogonal cover
+
+The kernel-containment assertion specialized to the given double cover
+and the assertion obtaining one nontrivial full turn from that containment
+each have a single application, in
+typeACoveredCompactPlaneRotation_two_pi_eq_z. Apply the existing general
+covering-kernel theorem there, and use the existing rotation-product and
+coordinate-period theorems to obtain that full turn directly. Retain the
+general kernel theorem: other orthogonal covering arguments use it.
+Retire only the two single-use assertions, retaining their proofs in the
+full-turn argument and eliminating their repeated statements and contexts.
+The period theorem itself and all its hypotheses remain unchanged.
+Verification remains deferred until the required reduction.
+
+
+### 2026-11-28: one geometric context for the metaplectic level comparison
+
+The half-determinant level comparison has precisely two applications, both within
+ typeCMetaplecticPetiteTable_of_coordinates. State the comparison once within that
+proof, retaining its arbitrary finite-dimensional irreducible compact representation,
+its highest-weight vector, and both implications. The covering, root rotations,
+determinant characters, and diagonal realization are those already fixed in the
+surrounding theorem. This removes their second statement and geometric context;
+the spectral and highest-weight arguments remain explicit. Retire only the former
+intermediate theorem and retain its lower imports. Update its mathematical reference
+to the enclosing theorem. Verification remains deferred until the required reduction.
+
+### 2026-11-28: combine the oriented type A root-plane assertions
+
+The separate plane-index and plane-Weyl assertions are used only by
+exists_typeA_root_plane_weyl_data. Apply the pre-existing diagonal root-coordinate,
+ordered-base, and Weyl-equivalence theorems directly in this combined assertion.
+Retain the coordinate-surjectivity argument and all root-reflection identities;
+remove the repeated existential statements and their sole-use pair uniqueness helper.
+The combined assertion and its application in type B remain unchanged.
+
+
+### 2026-11-28: reuse the skew-matrix spanning identity
+
+TypeACompactLieAlgebra already proves that every skew matrix is one half of the
+sum of its entries multiplied by the skew matrix units. Expose this existing
+identity as skewMatrix_eq_sum_single_sub_single and use it in the centralizer
+argument for the consecutive planes. It suffices to prove that each nonzero
+summand lies in the span of the prescribed plane generators. The commutator
+entry identities give this membership directly. Remove the separate coefficient
+reconstruction and its repeated finite-sum calculations. The centralizer
+statement remains unchanged. Verification remains deferred.
+
+### 2026-11-28: share the integral half-character norm comparison
+
+The arithmetic comparison between the norm of an integral eigenvalue shifted
+by one half and its doubled integral bound is also used in
+norm_intCast_le_two_of_metaplectic_shift. Place that comparison in
+CompactCharacterDifferential, and deduce the latter assertion from it. The
+metaplectic table then uses this same comparison in both directions.
+
+
+### 2026-11-28: one determinant coefficient family in the metaplectic proof
+
+The determinant coefficients of the projected normalized rotations are used by
+both the level comparison and the highest-weight exhaustion. Choose these
+coefficients once, immediately after the projected curves, and retain the
+existing coefficient theorem and its three possible values. Both arguments
+then refer to this same family. No second choice or comparison is required.
+
+
+### 2026-11-28: direct use of the common involution-eigenvector theorem
+
+PetiteSignedWeights already supplies a simultaneous sign eigenvector for any
+finite family of commuting involutions. Apply that result directly in
+exists_typeA_spin_eigenvector_for_petite_weight, and use the prescribed diagonal
+reversals there to obtain the required signs. The intermediate joint-sign
+existence and reversal assertions have no other applications; retire their
+repeated statements. Evaluate the initial-segment sign product directly by
+Fin.prod_univ_add in the retained product formula. All parity conditions and
+the scalar action distinguishing the two half-spin factors remain unchanged.
+Verification remains deferred.
+
+
+### 2026-11-28: apply the common orthogonal Cartan labels directly
+
+exists_orthogonalCartanSpinClassLabels already gives the genuine Cartan labels,
+the central half-turn product, and its scalar action under an arbitrary
+identification with the original finite Cartan. In the type A classification,
+apply this assertion directly to typeACoveredCartanOrthogonalEquiv. The separate
+exists_typeA_genuineCartanClassLabels assertion has no other application; retire
+its repeated statement and covering context. Retain the commutative group
+structure on the original diagonal Cartan intersection. The half-turn product
+identity in the compact group follows immediately from the common assertion.
+The principal classification statement remains unchanged; verification is deferred.
+
+
+### 2026-11-28: one identification of coordinate half turns
+
+TypeAGenuinePetiteEndpointGeneration already identifies a coordinate half turn
+with its pair of diagonal sign changes. Use this identity to prove membership
+in the covered finite Cartan. Retire the separate diagonal-membership assertion
+and its independent matrix-diagonality calculation. The endpoint-generation
+argument does not use the common ordered-product assertion, so remove that
+import there. Retain the ordered-product assertion in TypeAGenuinePetiteCartanCenter
+with only its representation-theoretic assumptions; its two existing applications
+are unchanged. The central half-turn product remains proved in InducingCenter.
+Verification remains deferred.
+
+
+### 2026-11-28: use occurrence already supplied by the linear table
+
+Each linear symplectic table representative already contains the trivial
+finite-Cartan representation, as part of its membership in petiteCompactTypes.
+CartanMultiplicityContainment proves that this occurrence is equivalent to
+nontriviality of the full compact multiplicity. Use that theorem, followed by
+the existing covering-character-twist multiplicity equivalence, in the existence
+part of the metaplectic table. Remove the separate argument through irreducibility
+of the signed-subset or two-row Weyl representation and retire its sole-use
+general assertion. This retains the actual full normalizer quotient action.
+Verification remains deferred.
+
+
+### 2026-11-28: common diagonal commutators and paired-root orientation
+
+The diagonal commutator calculation in TypeCMatrixHighestWeights is the same
+matrix identity already used in OrthogonalIsotropicRootSpaces. State the latter
+identity for a matrix unit with an arbitrary complex coefficient as
+matrixDiagonal_lie_single, and use it in both arguments. The identity is independent
+of the paired form, and its proof is the existing entry calculation.
+
+The passage from root vectors with h(v) < h(u) and -h(v) < h(u) to all positive
+root vectors is repeated in OrthogonalExteriorHighestWeights and
+TypeAGenuinePetitePositiveRoots. State this passage once as
+orthogonalPairing_positiveRoot_annihilation. The root vector is zero when
+u = opp(v); the other omitted roots are the negatives of the corresponding
+opposite paired root vectors. Apply this common result in both highest-weight
+proofs, preserving every positivity and injectivity hypothesis. Verification
+remains deferred until the required reduction.
+
+
+### 2026-11-28: diagonal matrix identities over the real and complex fields
+
+The common diagonal commutator identity is valid over every commutative ring.
+Use this form also in TypeAMatrixDiagonalCartan and TypeAMatrixCentralRadical,
+which currently repeat its matrix-unit calculation over the reals.
+
+TypeADiagonalLieCartan already proves that two diagonal trace-zero matrices
+commute. Expose that proved assertion as typeA_specialLinear_lie_eq_zero_of_isDiag
+and apply it in the original Cartan comparison, removing its repeated proof.
+For negative transpose on diagonal matrices, use the existing Matrix.IsDiag.isSymm
+identity directly, and use the already shared specialLinearNegativeTranspose
+without a second private abbreviation. The original Cartan comparison and
+Cartan-involution statements remain unchanged. Verification remains deferred.
+
+
+### 2026-11-28: retain the phase bounds of the actual table representatives
+
+For the existence direction of the metaplectic table, the actual linear compact
+representatives already occur in the two displayed exterior-tensor spaces.
+For the square tensor, every coordinate weight is between zero and two, or
+between minus two and zero, according to its sign. For the mixed tensor every
+coordinate weight is between minus one and one. These bounds pass to each
+irreducible compact summand by its injective intertwiner.
+
+Define IsSymplecticPhaseBoundedPetiteTableEntry to mean the existing highest-weight,
+petite, and full-multiplicity conclusions for one representative, together with
+these integer bounds on each diagonal eigenvalue. Prove the two row constructions
+in this stronger form. Preserve both original row assertions by forgetting only
+the extra bounds. The predicates and principal assertions already in use retain
+their original definitions and hypotheses.
+
+Use the retained phase bounds for metaplectic existence. The common local level
+comparison then compares the twist with the actual shifted phase spectrum; it no
+longer derives a bound on arbitrary occurring weights from a highest weight.
+Exhaustion still obtains the doubled highest-weight window by applying the shifted
+phase bound to the actual highest-weight vector. Retire the sole-use matrix
+highest-weight eigenvalue-bound assertion when this replacement is complete.
+
+The elementary fact that an injective intertwiner preserves eigenvalues is shared
+with CompactTypeLevel. No new admissions, hypotheses on principal statements, or
+changes to normalizer quotient actions are involved. Verification remains deferred.
+
+
+### 2026-11-28: direct descent through a kernel acting trivially
+
+In the character-twisted metaplectic argument the entire covering kernel acts
+trivially after untwisting. The additional central-kernel argument and a chosen
+nonzero fixed vector are unnecessary. State
+exists_irreducible_descend_of_ker_fixed using the existing
+MonoidHom.liftOfSurjective applied to Representation.asGroupHom, and recover
+irreducibility from irreducible_comp_surjective_iff. The existing central-kernel
+fixed-vector theorem retains its original statement and applies this direct
+factorization after proving triviality of the kernel action.
+
+Apply this shared result to character-twist descent and remove the now-unused
+centrality premise from that auxiliary assertion and its sole application.
+The original metaplectic theorem, including its covering group and all original
+hypotheses, is unchanged. Verification remains deferred.
+
+
+### 2026-11-28: direct application of general highest-weight uniqueness
+
+The matrix-specialized exists_matrixLieModuleEquiv_of_same_highestWeight assertion
+has one application, in typeC_sphericalMultiplicity_equiv_of_highestWeight_table.
+Apply exists_lieModuleEquiv_of_same_highestWeight directly there, with the real
+diagonal direction having entries -i. Retain the matrix triangular subalgebras,
+their spanning identity, their diagonal adjoint weights, and the upper-triangular
+character formula as shared assertions. These are respectively
+matrixStrictLower, matrixUpperTriangular,
+matrixStrictLower_sup_upperTriangular, matrixStrictLower_le_iSup_diagonal,
+matrixDiagonal_lie_of_diagonalWeight, and matrixUpperTriangular_lie_of_diagonalWeight.
+Retire only the single-use intermediate statement and its repeated hypotheses.
+The compact multiplicity comparison and all principal statements remain unchanged.
+Verification remains deferred until the requested reduction.
+
+
+### 2026-11-28: state the spherical highest-weight argument in its sole application
+
+The zero-total matrix highest-weight existence assertion and the signed-even
+coordinate assertion each have one application, in
+exists_symplecticRelevantWeight_of_spherical_phase_bounds. Carry out those two
+arguments there, using the already established joint phase vector, spectral bounds,
+and equality of total diagonal weights. The finite maximum argument still uses
+Set.exists_max_image, matrixSingle_lie_of_diagonalWeight, and the standard sl2
+primitive-vector theorem. The balanced weight is still identified by the existing
+support-count theorem. Retire the repeated contexts and intermediate statements;
+retain the general zero-weight lowering theorem used to prove spherical occurrence
+of the balanced table representative. The exhaustion and principal statements
+retain their original hypotheses and conclusions. Verification remains deferred.
+
+
+### 2026-11-28: share triangular matrix support before restricting the Lie algebra
+
+For a linearly ordered set T and a function h:J→T, define matrixNegativeSupport h
+as the Lie subalgebra of matrices A satisfying A(i,j)=0 whenever h(j)≤h(i).
+The entry calculation proving closure under multiplication is already present in
+OrthogonalIsotropicRootSpaces. State it for an arbitrary linear order and retain
+one proof of the resulting Lie-subalgebra closure.
+
+The orthogonal negative subalgebra is the inverse image of matrixNegativeSupport h
+under the existing paired-orthogonal inclusion. Its Borel is the inverse image of
+the existing blockTriangularSubalgebra for the opposite height order. These have
+exactly the existing entry predicates by reduction, so the statements and later
+spanning arguments are unchanged. The full strictly lower matrix subalgebra is
+matrixNegativeSupport for the opposite order on its indices. Remove its separate
+multiplication and Lie-closure proofs.
+
+Also expose the direct paired-root identity
+orthogonalPairingRootVector_opp_right_eq_zero in the defining matrix topic. The
+common positive-root argument uses this identity without referring to the private
+matrix-unit definition from another module. Verification remains deferred.
+
+### 2026-11-28: use finite-set enumeration and scalar-product identities
+
+The Clifford volume calculation repeats two general arguments. Its increasing
+enumeration of all coordinates is the existing finite-set order embedding;
+`Finset.listMap_orderEmbOfFin_finRange` and `Fin.sort_univ` identify the resulting
+list with `List.ofFn`. Its scalar factor in a product is exactly `List.smul_prod`.
+Apply these identities directly and remove the separate enumeration comparison
+and list induction. The Clifford and covering statements are unchanged.
+Verification remains deferred until the prescribed reduction has been reached.
+
+### 2026-11-28: share the kernel reduction to lifted full turns
+
+The general orthogonal covering-kernel theorem and the double-cover full-turn
+theorem both express a kernel element as a product of consecutive rotations,
+deduce integral full-turn angles from its projection, and take integral powers
+in a subgroup. Retain this argument once: any subgroup containing the lifted
+full turns contains the covering kernel, provided the lifted rotations have
+period four pi. Apply it to the cyclic subgroup in the general theorem and to
+the identity subgroup under the contradiction hypothesis in the double-cover
+theorem. No dimension restriction is needed for this common implication. The
+dimension-three-or-more conjugacy argument and the original unrestricted
+double-cover theorem retain their statements. Verification remains deferred.
+
+### 2026-11-28: use cancellation under group isomorphisms
+
+The finite-Cartan comparisons repeat pointwise proofs that composing with a
+group isomorphism and its inverse cancels. Use `MonoidHom.cancel_right` in the
+metaplectic character comparison, and compose the existing restriction equality
+with the Cartan isomorphism in the two orthogonal family applications. The
+existing composition and inverse identities give the original restriction
+equalities directly. All actual subgroup inclusions are retained.
+Verification remains deferred.
+
+
+### 2026-11-28: diagonal reversals on the prescribed type A planes
+
+The determinant-one sign functions are defined directly on the even or odd coordinate decomposition used by `typeA_exists_diagonal_reversal`. The unpaired coordinate in odd dimension has sign equal to the inverse product of the prescribed signs. The two generic even and odd reversal assertions have no other applications and are removed. The endpoints and determinant conditions of the existing actual-plane assertion are unchanged. Verification remains deferred until the stated seventy percent reduction.
+
+
+### 2026-11-28: common actual-plane differential for the orthogonal cover
+
+The paired coordinates of the actual compact orthogonal cover are obtained by composing `exists_typeBCoveredCompact_realLieEquiv_with_planes`, `exists_complexification_orthogonal_so_equiv_of_lieEquiv`, and the existing isotropic pairing comparison. This retains the given cover, each oriented plane, and its actual tangent. The separate `exists_typeACoveredCompact_paired_differential` has only the row-coordinate construction as an application; that construction now uses the common real differential directly. Its separate local-diffeomorphism and tangent-composition proof is removed. The original row-coordinate assertion and all principal statements are retained. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: consecutive Clifford products as finite lists
+
+The equality between the ordered product of consecutive Clifford pairs and the volume product uses the existing `List.ofFn_mul'` and `List.prod_flatten`. The equality of dimensions is transported with `List.ofFn_congr`. This replaces the auxiliary extension of the finite Clifford generators to all natural numbers, together with its two comparison proofs. The order of the factors and the volume normalization are unchanged. Verification remains deferred until the seventy percent bound.
+
+
+### 2026-11-28: direct naturality for projected plane tangents
+
+Both the covering-kernel argument and the real-plane comparison apply `rootCompactGenerator_comp_monoidHom` directly before the existing elementary-plane formula. Equality of the projected curves then identifies their tangent generators. The separate local tangent-comparison assertions are removed from both proofs. No new comparison theorem or additional hypothesis is introduced. Verification remains deferred until the required seventy percent reduction.
+
+
+### 2026-11-28: the existing endpoint exhaustion in the half-turn product
+
+The even-dimensional half-turn product uses `exists_consecutivePlaneEndpoint`, already required for its matrix centralizer, to exhaust the same prescribed coordinate pairs. The additional argument through positive and negative heights is removed. Injectivity of the defining complex representation is obtained by composing `Matrix.map_injective`, injectivity of real scalars in the complex field, and the matrix-to-endomorphism equivalence. The original conjunction of commutation, angular period, and half-turn product assertions is retained. Verification remains deferred until the seventy percent bound.
+
+
+### 2026-11-28: the covering-kernel argument with its invariant form
+
+The covering-kernel theorem is stated for a compact real Lie group equipped with a positive symmetric adjoint-invariant bilinear form and a smooth representation in the units of a real Banach algebra having injective differential. Its form pulls back along the covering differential, which retains the proof of exponential surjectivity and the adjoint-orbit argument. The Cartan-fixed applications obtain precisely this form from the existing negative Killing form. For a smooth orthogonal matrix representation the negative matrix trace form supplies the same hypotheses directly. The type A and type C matrix applications therefore need no auxiliary semisimple ambient group for this step. The original principal A/C statements, groups, covering maps, and rotation families are retained. The common assertion is named `ker_le_lifted_rotationSubgroup_of_invariant_form`; the original Cartan-fixed version is retired after its four applications have been expressed through the shared form. Verification remains deferred until the seventy percent bound.
+
+
+### 2026-11-28: invariant-form proposal not adopted
+
+The preceding generalization was drafted and its full supporting cost counted. It saved 32 selected lines in the orthogonal argument and 12 selected lines in the original symplectic application, but introduced 68 positive supporting lines, increasing the charged total by 24. It is therefore not adopted. The nine affected sources are restored to their preceding versions, including their original assertions and applications. The unverified drafts are retained only in the task working directory. No reduction credit is claimed, and no formal verification was performed.
+
+
+### 2026-11-28: two-row necessity directly in the permutation group
+
+For three distinct coordinate indices, use the actual lifted rotations on the oriented planes (b,a) and (a,c). Their quarter rotations lie in the full monomial normalizer and project to the two transpositions. Their half turns anticommute in every genuine inducing representation, and their tangents satisfy the existing double-bracket relation. Apply `petite_normalizerTensor_rotation_differential` and `petite_compact_rankTwo_tensor_relation_iff` to exclude a simultaneous negative eigenvector for these transpositions. The pre-existing `ExcludesTripleSign.trivial_or_twoRow` then gives the two-row conclusion directly. This replaces the intervening type A split-Cartan root system, its separate irreducibility proof, and the root-indexed construction used solely by this necessity argument. The full normalizer, denominator, quotient equivalence, compact tensor representation, level bounds, and original theorem hypotheses are retained. The auxiliary root-coordinate assertions with no remaining applications are retired; their sources are preserved in the task backups. No new admitted statement is introduced. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: common transport and denominator comparison in petite restriction
+
+The change of representation space specified by a normalizer equivalence is shared by the general petite restriction theorem and the type A/B applications. Its existing assertion is retained with the same name in `PetiteForward`; the type A module retains its imports and exports the general construction. In the general restriction proof, apply the existing `isotypic_of_normalizerTensor_equiv_comp_denominator` to the same actual denominator equivalence and tensor restriction. Apply `dual_comp_mulEquiv` for the contragredient comparison. This removes the repeated tensor-by-tensor isotypic proof, the repeated duality calculation, and the second conjugation construction. The actual normalizer equivalence, all original hypotheses, and the principal conclusions are retained. Verification remains deferred until the seventy percent bound.
+
+
+### 2026-11-28: the class relation in its actual type A context
+
+The orthogonal class-parametrization assertion has only one application, in the principal type A theorem. Its existing categorical class relation, existence proofs, and isomorphism criterion are now formed in that theorem using the same actual compact cover and finite Cartan equivalence. The spin-cover comparison is shared with the subsequent highest-weight row construction. This removes the duplicated abstract covering, chart, scalar, and categorical context together with the separate class-relation characterization wrapper. The quotient equivalence still uses `exists_quotientEquiv_of_class_relation` and retains the full actual normalizer tensor restriction. The principal theorem statement and its original hypotheses are unchanged. Verification remains deferred until the seventy percent bound.
+
+
+### 2026-11-28: the central half-turn product in its sole Cartan-label application
+
+The sole application of `exists_typeA_central_halfRotationProduct` is the even-dimensional Cartan-label construction. The same product of actual half rotations is now formed there in its existing compact-cover and finite-Cartan context. Membership of each half turn follows from the existing diagonal-sign projection, the projected product is minus the identity, and centrality follows from the existing equality between the covering center and the inverse image of the base center. Its transfer to the original finite Cartan and its normalized-volume character calculation are retained. This removes the separate repeated covering and plane context, without changing any principal statement or central element. Verification remains deferred until the seventy percent bound.
+
+
+### 2026-11-28: joint signs for the actual covered plane rotations
+
+The generic joint-sign existence assertion has only the actual covered-plane sign theorem as an application. Its commuting-involution argument is now carried out in that existing context: choose a common sign vector, compare its total sign with the prescribed central character, and conjugate by the available determinant-one reversals. The parity and central-character conditions are obtained from the original covering and half-turn product hypotheses directly. The finite sign-product identity is retained, in the same module as its sole application. The actual covered-plane assertion and all its hypotheses are unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: the orthogonal full-turn argument shared with the converse
+
+The converse for the type B compact cover repeats the integer-product argument already established by `specialOrthogonal_cover_ker_le_of_fullTurns`. Make that result public and apply it to the composite covering homomorphism. The same actual planes and four-pi periods are retained; the covering kernel lies in the subgroup generated by its two-pi endpoints. No principal statement changes. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: the original type A Cartan comparison in its graph application
+
+The only application of `exists_typeALieEquiv_matching_originalCartan` is the original identity-component graph theorem. Carry out the existing local Cartan comparison there, using its already fixed original algebraic group, involution, Lie algebra and matrix notation. Retain the Killing and triangularizability results in the standard Cartan module. This removes the repeated original-group context and standalone comparison statement; the graph theorem and its prescribed exponential lines are unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: a single spin-cover comparison for the Cartan labels
+
+Both applications of `exists_orthogonalCartanSpinClassLabels` already supply the actual compact-cover equivalence with the spin group, including its kernel and vector-action identities. Use that equivalence in the label theorem instead of constructing another one. The auxiliary exclusion of dimension one was needed only for that second construction and is removed with it. All genuine labels and normalized central-volume characters are retained. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: the three-plane necessity proof needs no auxiliary Lie algebra
+
+The direct argument for exclusion of the alternating three-coordinate representation uses only the actual compact rotations and their differential relations. The auxiliary Killing Lie algebra and its identification with the special linear Lie algebra no longer enter this argument. Remove that unused context from the two-row factor assertion and its Cartan-quotient consequence, and remove the resulting repeated special-linear Killing instance in the type A application. The principal type A and original type B hypotheses remain unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: removal of empty intermediary proof modules
+
+Eighteen intermediary modules now contain only imports because their mathematical assertions have already been replaced by shared results. Remove those modules and replace their callers with direct references to the retained dependencies. Preserve all unrelated direct imports and the original transitive dependencies. This removes obsolete intermediary files; it is additional physical shortening, not an additional mathematical theorem reduction. Back up each retired file and each affected caller. No module containing a mathematical declaration is removed in this step. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: the product homomorphism in the full-turn argument
+
+After the common full-turn argument replaced the type B repetition, `exists_product_of_mem_rotationSubgroup` has only one application. The orthogonal full-turn proof now uses the image and ordered-product conclusions of `exists_rotationProductHom` directly. Remove the standalone restatement. Retain the covered half-turn commutation result, which still has two applications. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: spherical multiplicities and fixed vectors
+
+The finite-Cartan spherical multiplicity is nonzero precisely when a nonzero fixed vector exists. In the general family-exhaustion module, use the existing averaged-functional result directly for the fixed-vector-to-multiplicity implication; this removes the repeated passage through normalizer invariants and their dual. State the reverse implication there by choosing a nonzero functional and applying the existing invariant-functional embedding theorem. The type C highest-weight exhaustion then uses the resulting fixed vector directly. The original highest weights and full normalizer actions are unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: a common coordinate-plane covering context
+
+The based lifts, consecutive skew matrices, determinant-one reversals, covered half-turn commutation, and finite-Cartan endpoint generation use the same coordinate planes and covering hypotheses. Assemble these assertions in `TypeAGenuinePetiteLiftedPlanes`, with separate sections for the two local matrix orders and the endpoint notation. Share the group parameters and coordinate notation instead of restating them in four additional modules. The arbitrary coordinate set in the reversal assertion is renamed to avoid conflict with the fixed consecutive coordinate set. All mathematical assertions and proof arguments are retained. Existing dependency tracing found no path from the external dependencies back to the proposed collection, and callers will refer to the retained module directly. This is removal of repeated hypotheses and notation, not relocation credited as proof shortening. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: the common symplectic phase and normalizer context
+
+The simultaneous phase spaces and their permutation under the compact normalizer concern the same coordinate curves, representation and differential. Place them together in `TypeCPhaseWeylAction`, retaining the algebraic normalizer argument and its differential consequence in a section before the later smooth Lie-group hypotheses. Reuse the existing representation parameters in the joint-weight assertion, so its elaborated hypotheses are unchanged. Retire the separate phase-space source and direct its callers to the common module. Source dependency tracing found no path from the external dependencies back to the two-module collection. All phase bounds, fixed-space equalities and full normalizer identities are retained. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: the complete linear symplectic table in one ambient context
+
+The realization of the three symplectic families and the exhaustion of their highest weights use the same compact matrix subgroup, coordinate phases, differentiated actions and scalar restrictions. Place the existing tuple, exhaustion and uniqueness arguments after the realizations in `TypeCSymplecticPetiteTable`. Keep compactness local to the realization section, and retain the later compactness and connectedness hypotheses on the uniqueness theorem exactly where they were required. This removes a second declaration of the ambient manifold, group, coordinates and scalar structures, together with the intermediary source module. All mathematical statements and proof arguments are retained. Callers are directed to the common table module. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: one inducing family for the type A class relation and rows
+
+Both the class-relation existence argument and the final highest-weight row construction transport a genuine irreducible finite-Cartan representation along the same Cartan equivalence and invoke the same orthogonal two-row family theorem. Form that family once for each genuine Cartan object and use it in both places. The normalizer restrictions, degree-zero equivalence and highest-weight assertions are retained. No principal hypothesis changes. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: general matrix weights with their mixed exterior application
+
+Place the diagonal-weight, triangular, central-character and zero-weight assertions before their mixed exterior application in `TypeCMixedExteriorHighestWeight`. Keep the general assertions in their own section with the original arbitrary-universe coordinate and module parameters; keep the mixed exterior hypotheses exactly as stated. All assertions and proof arguments are retained, and callers of the former general-matrix module refer to the common source. The two sources physically shrink from 499 to 491 lines. The retained source remains below its 505-line size at task start, following the earlier removal of repeated proofs. Source dependency tracing found no external path back to the two-module collection. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: selection in the ambient representation for a spherical row
+
+A surjective intertwiner induces an injective pullback on spherical multiplicities. If the ambient multiplicity is irreducible and the quotient multiplicity is nonzero, this pullback is an equivalence. This generalizes the split-summand assertion and replaces its three applications. For the symplectic row construction, choose an irreducible projection in the original smooth representation whose value on the selected highest-weight vector is nonzero. The composite with the indicated auxiliary representation is then surjective by irreducibility. Apply the multiplicity equivalence to this composite. In the balanced row the auxiliary representation is the contraction kernel, so its intermediate smoothness, level and differential transport are unnecessary. The selected vector, all phase bounds and the full spherical Weyl action are retained. No principal assertion or hypothesis changes. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: removal of the superseded root-indexed rotation assertions
+
+After the direct permutation-group necessity argument, no named assertion from `TypeBRightCompactRootRotationData` has an application outside that source. This includes the odd-pairing criterion, the orientation reversal helpers and the bundled one-common-coordinate bracket and anticommutation assertions. Their former two callers use the already shared actual normalizer, covered-plane bracket, covered half-turn anticommutation and two-row representation results directly. Retire the superseded source and those unused proofs. The converse coordinate assertions themselves are unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: finite Cartan classes in the finite-character argument
+
+The genuine finite-Cartan class type and its parametrization by a complete family of representatives use no compact Lie-group hypotheses. Move them to `CentralCharacterExtensionCount` together with the general conversions between representation equivalences and finite-dimensional categorical isomorphisms. The compact-restriction source then imports these general conversions. Retire the now redundant type A source and redirect the spin-label source to the finite-character source. Remove the unused cardinality-restriction and center-index consequences from the former central-character counting approach; their underlying character-extension and central-character equivalences remain. Preserve all statements used by the current spin-label parametrization and principal A/C results. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-28: conjugate defining actions on diagonal compact elements
+
+The mixed exterior and signed-square arguments separately show that the defining compact complex matrix equals its conjugate on diagonal elements. Use the existing matrix-entry formulas instead: diagonalness annihilates the real off-block entries, so the imaginary part vanishes. State this equality once in the mixed exterior source and use it in both arguments. This avoids two passages through determinant-one sign characters. All fixed-space and normalizer conclusions remain unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: one exterior-power construction for the compact matrix actions
+
+The orthogonal and symplectic exterior-power representations repeat the construction for a general complex matrix representation. Place the existing general definition in `ExteriorTensorCompactOrbit`, before the orthogonal action. Define the two compact actions by that construction. The smooth exterior source already imports the common source; the symplectic action imports it as well. Remove the equality witnesses used solely to pass from the general tensor representation to those separately constructed compact actions: the common construction makes those identifications definitional. All underlying linear actions and principal statements are unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: two-row occurrence from the contraction-kernel equivalence
+
+The two-row occurrence theorem uses a separately constructed dual-subset embedding. The existing contraction-kernel spherical equivalence already identifies the full required multiplicity. Restrict the smooth level-two ambient action to that kernel and apply the existing spherical realization theorem. Remove the separate embedding and its two sole-use auxiliary assertions. Preserve the original occurrence statement and manifold hypotheses. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: integration through invariant graphs
+
+A linear map intertwines the connected group actions precisely when its graph is invariant. For the differential-to-group implication, apply the existing submodule-invariance theorem to the product representation and the graph. This replaces a second exponential-series argument by the existing invariant-subspace result. State once the consequent passage from an equivalence of complexified differentiated actions to an equivalence of group actions. Use this passage in the orthogonal highest-weight line theorem, the paired orthogonal equivalence theorem, and the symplectic highest-weight uniqueness theorem. Preserve connectedness and all original smoothness hypotheses. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: a common covered orthogonal rotation context
+
+The lifted-plane, rotation-kernel and spin-sign arguments use the same special orthogonal quotient, double cover, coordinate planes and based rotation lifts. Keep these arguments in `TypeAGenuinePetiteLiftedPlanes` under a common context. State the ordered-product eigenvector assertion there before its two applications. Retain the connectedness and separation assumptions only in the sections which previously required them. Redirect the imports of the three retired sources. All assertion names and mathematical hypotheses are retained. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: one finite-order regularity assertion
+
+Over a real-like normed field, the minimum differentiability order equals the given order. State the resulting finite-order instance for every admissible order, rather than separately proving a smooth-order inequality and its third-order consequence. The smooth Lie-group consequence then uses the same instance directly. There are no external uses of the retired auxiliary inequality. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the degree bounds with the two-row representations and highest-weight arguments
+
+Place the triple-sign exclusion and the distinct-degree argument beside `typeATwoRowFDRep`, so their later applications use the general two-row source. Combine the tensor-coordinate weight argument, the positive-root bound, and their differentiated compact application in `TypeAGenuinePetiteHighestWeights`. Keep the algebraic tensor argument and the positive-root argument in independent sections, with their original arbitrary module parameters and no additional finiteness assumptions. Remove the repeated source contexts and redirect all importing sources. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: trace-zero Cartan consequences and the covered Weyl quotient at their general sources
+
+Place the trace-zero Killing-form consequence after the full matrix central-radical argument, and the restricted triangularizability assertion after the full diagonal-matrix assertion. Preserve the existing `TypeAOriginalCartan` imports for its clients. Place the covered type A Weyl equivalence immediately after the ordinary compact Weyl equivalence; its defining composite is unchanged. The separate covered-normalizer source is retired. These changes remove the separate contexts for consequences already used by several types. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: common symplectic highest-weight foundations after the spherical realization
+
+The two-row spherical equivalence repeats the general contragredient transport, both for the fixed-space equivalence and for the self-dual representation pulled back to the normalizer quotient. Use the existing general transport for both. State the common diagonal-differential and highest-weight predicates beside the spherical realization, for an arbitrary finite ordered coordinate set. Their applications to `Fin n` retain exactly the previous predicates. Keep the stronger finite-dimensional and boundaryless manifold assumptions in a separate section, so the earlier two-row occurrence theorem retains its original hypotheses. The complete table then uses these common definitions rather than introducing them again. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the scalar dual equivalence in degree zero
+
+The degree-zero two-row representation is the trivial scalar representation. Its self-duality uses the standard `LinearMap.ringLmapEquivSelf` equivalence. Remove the separate construction of that same scalar-to-dual equivalence. The positive-degree self-duality is unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the infinitesimal and quarter-rotation conclusions together
+
+The proof of the pseudospherical quarter-rotation formula already computes the infinitesimal operator from the half-turn operator whose square is minus one. Retain both conclusions in the common theorem `pseudospherical_differential_and_quarter_of_sq_eq_neg_one`. The normalizer tensor application uses its quarter-rotation conclusion; the type A spin highest-weight argument uses its infinitesimal conclusion. Remove the latter argument's separate full-turn and negative-half-turn calculation. The principal highest-weight statement and all its hypotheses are retained. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the existing representation-isomorphism conversion
+
+Mathlib already provides `Representation.equivOfIso`. Apply it after forgetting finite dimensionality, rather than proving the intertwining relation again from the underlying linear equivalence. In the converse direction, apply `Rep.mkIso` and the fully faithful forgetful functor directly. The two shared finite-dimensional conversion assertions retain their original statements. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the canonical real restriction of a complex vector space
+
+The selected A/C sources and their supporting sources repeatedly define the same real scalar action and scalar tower by restriction from complex scalars. Define these two canonical structures once in `SmoothLocallyFinite`. In each affected source, use the common definitions as local instances, with the same ordinary priority as the former local declarations. No global scalar-action instance is introduced. Retain all explicit real-module and scalar-tower hypotheses in theorem statements. Remove only local declarations whose bodies are precisely the canonical restrictions and whose names have no separate applications. Verification remains deferred until seventy percent reduction.
+
+The common scalar restrictions also replace identical proof-local restrictions in the two-row realization and the orthogonal single-factor arguments. The displayed local restrictions in the existing type B theorem statement are retained.
+
+
+### 2026-11-29: the existing Cayley compactness and connectedness structures
+
+The opened `SpecialOrthogonalCayley` scope already supplies compactness and path connectedness of the special orthogonal group. Use these existing structures in the covering-kernel and double-cover comparison arguments, instead of reconstructing compactness through the special linear compact subgroup or repeating the path-connectedness declaration. The common Lie regularity instance also supplies the lower differentiability order used for the special linear Lie algebra. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: a common bounded odd half-integral weight calculation
+
+Use the standard identity `odd_abs` to calculate with the nonnegative absolute value of an odd integer. State once that an odd integer whose half has complex norm at most two has absolute value one or three. The general three-halves spectral bound and the type A highest-weight argument use this same calculation. The one-half spectral bound uses the same odd-absolute-value identity. This removes the repeated positive and negative cases while preserving every spectral hypothesis. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the linear symplectic table and its determinant-twist application
+
+Keep the determinant-twist classification immediately after the linear symplectic table on which it depends. Retain separate sections for the compact linear group and its metaplectic inverse image, with their original parameters and hypotheses. Reuse the common scalar restrictions and associative-matrix Lie structure; remove the repeated outer declarations and imports. Redirect the importing sources of `TypeCMetaplecticTableStatement` to `TypeCSymplecticPetiteTable`. All highest-weight and full normalizer-quotient conclusions remain unchanged. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: the existing manifold derivative of an exponential line
+
+Use `LieGroups.lieExp_smul_hasMFDerivAt_zero` and the manifold chain rule to obtain the matrix differential along an exponential line. This replaces the separate reconstruction from the ordinary derivative and an evaluated chain-rule identity. Use the common regularity instance in the same source. State its derivative-uniqueness consequence once and apply it in the original type C and type D matrix constructions, removing their repeated uniqueness arguments. All matrix differential and principal A/C statements are retained. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: pullback of a normalizer tensor equivalence
+
+State the pullback of a tensor equivalence once in `NormalizerTensorHom`, for a homomorphism of normalizers whose quotient actions agree after passage to a common group. Apply it to the type A and type D restrictions. Remove the unused trivial-tensor equivalence, which is already `Representation.TensorProduct.lid` in Mathlib. No quotient identification or normalizer action is weakened. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: finite-dimensional irreducible summands detected by a vector
+
+Strengthen the finite-dimensional constituent assertion in `PetiteCartanConstituents` to retain the split inclusion, projection and nonzero projected vector from the general semisimple summand theorem. The original finite-group constituent assertion becomes a consequence. Use the common finite-dimensional assertion in both the type A classification and the type C selected-vector realization, removing their repeated finite-dimensionality constructions. The prescribed vector and both intertwining maps are retained. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: the common positive square-root polar argument
+
+Separate the polar argument from the existence of positive square roots inside a particular group. A faithful matrix realization intertwining the involution with inverse transpose, together with positive square roots satisfying a stated predicate, gives a continuous square polar factor satisfying that predicate. Apply the same assertion to algebraic real points and to the real special linear group. The algebraic application retains membership in the identity component; the special linear application retains positivity. The repeated continuity, inverse-transpose and square-root calculations are removed. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: direct applications of the common covering assertions
+
+The special linear square polar factor is used only to establish connectedness of the compact inverse image. Apply the common positive-root polar assertion directly there and retire the intermediate special linear assertion. Likewise, use the general covering restriction and base-equivalence assertions directly at the sole application of the specialized orthogonal covering assertion. Incorporate the sole-use Cartan preimage equality into the Cartan equivalence, and remove its unused definitional evaluation assertion. Retire the import-only `TypeAOriginalCartan` source and import the actual matrix and original-Cartan sources where required. Principal A/C conclusions and their mathematical hypotheses remain unchanged. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: smooth complex entries of the compact symplectic action
+
+The signed exterior realization, the mixed exterior realization and the linear symplectic table repeat the same passage from real matrix entries to the complex defining action. State this smoothness assertion once, without compactness or Lie-group hypotheses, in `TypeCSphericalPetiteRealization`; use it in all three passages. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: one setting for lifted orthogonal rotations and cover comparison
+
+The comparison of connected orthogonal double covers uses the very same lifted rotations, full-turn assertion and Cayley setting as `TypeAGenuinePetiteLiftedPlanes`. Put the comparison and its spin-cover consequence after those arguments, reusing the ambient group, cover and covering-map hypotheses. Declare the cover once for the earlier lifted-rotation assertions as well. Retire the separate comparison source and redirect its importing source to the common one. The spin-cover consequence used by the principal type A classification retains its original mathematical statement. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: a common symplectic highest-weight and petite-table source
+
+Put the linear symplectic table and its metaplectic application immediately after the matrix and mixed exterior highest-weight assertions they use, in `TypeCMixedExteriorHighestWeight`. Retain distinct sections for the general matrix facts, arbitrary finite coordinate sets, the linear compact group and its covering group. Reuse the common scalar restrictions, tensor module structures, matrix Lie structure and outer declarations, and remove repeated imports. Retire `TypeCSymplecticPetiteTable` and redirect its seven importing sources. All named mathematical assertions, their hypotheses, prescribed vectors and full normalizer actions are retained. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: direct half-determinant identities in the original symplectic application
+
+Use the existing half-determinant square identity directly after applying the scalar projection, and compose the existing projection equalities directly as equalities of homomorphisms. Remove the intermediate copies of these equalities in the original symplectic argument. The actual compact comparison and both genuine characters are retained. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: common intertwining along periodic generating rotations
+
+Define the subgroup of elements intertwining a fixed linear map between two representations. Its subgroup property supplies the inverse calculation once. Prove once that intertwining the differentials of smooth periodic generating rotations implies intertwining the entire group action, using the existing eigenspace decomposition and one-parameter eigenvector formula. The pseudospherical half-turn argument and genuine petite quarter-turn argument become applications with their respective differential formulas. Preserve their existing weak hypotheses; in particular, impose no additional Lie-group or real finite-dimensionality assumptions, and impose no genuineness hypothesis on the pseudospherical assertion. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: one differential highest-weight condition and its transport
+
+Define a common condition specifying a nonzero joint eigenvector for a diagonal family and annihilation by an indicated family of positive directions in the complexified group Lie algebra. Prove its invariance under equivalences of smooth finite-dimensional representations using the existing naturality of the complexified differential. Express `HasPairedCompactHighestWeight`, `HasSymplecticCompactHighestWeight` and `HasTypeCMetaplecticHighestWeight` as specializations. Their original quantified conditions are preserved by unfolding: the chosen diagonal matrices or paired root vectors, positive inequalities and all eigenvalues are unchanged. Use the common transport theorem in the paired highest-weight transport assertion. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: the same based rotation lift for arbitrary orthogonal covers
+
+Generalize the existing unique based plane-rotation lift from a double cover to any covering homomorphism onto the special orthogonal group. Retain its addition law in the conclusion, proved once by uniqueness of lifts. The distinguished double-cover rotations use this common assertion, and their addition assertion is its direct consequence. The arbitrary connected-cover kernel argument uses the same lift and its retained addition law instead of constructing them again. No connectedness or twofold-kernel assumption is added to the lifting assertion. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: existing pair sign changes and pullbacks of equivalences
+
+Use the existing `pairDiagonalSigns` in the orthogonal rotation reversal, instead of reconstructing the same determinant-one sign family. Use the existing distinctness assertion for the endpoints of consecutive planes in the two covering-kernel arguments. Use `compactEquiv_comp` from the classical compact families for the restriction and pulled-back self-duality equivalences in the type A classification. These remove repeated elementary constructions without changing any group action. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: common sources for the orthogonal highest weights and special-linear covering
+
+Put the genuine tensor highest-weight assertions after the paired exterior highest-weight assertions they use, in `OrthogonalExteriorHighestWeights`. Retain distinct sections and the original module and coordinate hypotheses, and reuse the common outer declarations and Lie structure. Retire `TypeAGenuinePetiteHighestWeights` and redirect its five importing sources. Put the compact special-linear covering assertions after the Cartan involution in `TypeACofactorCartanInvolution`; retain separate sections with the original operator-norm and L2-norm scopes. Retire `TypeAGenuinePetiteCompactCover` and redirect its three importing sources. No named mathematical assertion, hypothesis or full group action is removed. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: common declarations after consolidation
+
+In the selected and positively charged supporting sources, replace repeated identical elaboration-option declarations by one declaration per source. Where several finite heartbeat allowances occur, retain the largest existing allowance for that source. Preserve every proof and mathematical assertion. This removes repeated declarations left by the consolidated sections. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: forget phase bounds once, rather than restating both existence assertions
+
+Every symplectic table entry with phase bounds is an ordinary table entry. State this implication once as `IsSymplecticPhaseBoundedPetiteTableEntry.toTableEntry`. Use the stronger signed and balanced existence assertions directly and retire their two weaker, repeated existence assertions. The original linear and metaplectic table conclusions remain unchanged. Remove the unused private `finiteNorm_eq_moduleTopology`, which merely restates the existing finite-dimensional topology theorem and has no applications. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: diagonal commutativity once for all matrix Lie algebras
+
+State once in `TypeADiagonalLieCartan` that two diagonal matrices over any commutative ring have zero Lie bracket. Apply it through the inclusions of the trace-zero and symplectic Lie algebras, and directly for the full matrix Lie algebra. Retire the separate trace-zero assertion and the two repeated private matrix and symplectic assertions. Use the same equality to establish closure of the diagonal subalgebras. All Cartan conclusions are retained. Verification remains deferred until seventy percent reduction.
+
+### 2026-11-29: retain the smooth defining representation in the symplectic comparison
+
+The general topological symplectic comparison already constructs a smooth faithful defining matrix representation. Retain that representation, its smoothness, injectivity and pointwise matrix identity in the conclusion. The original metaplectic argument uses these existing conclusions instead of constructing and proving them again. The earlier comparison applications retain their original Lie equivalences and exponential identities. In the original Cartan comparison, use the existing `lieAdjointEquiv_mul` and `lieAdjointEquiv_inv` identities to cancel the conjugating equivalences directly. All prescribed Cartan and original metaplectic conclusions are retained. Verification remains deferred until seventy percent reduction.
+
+
+### 2026-11-29: retain one import of each common mathematical prerequisite
+
+The combined A and C arguments now inherit several earlier prerequisites through stronger imported theorems. Remove a direct import only when another retained direct import already imports that same module transitively. This changes no mathematical declaration or hypothesis; the imported prerequisites remain identical. The source dependency paths, rather than a formal check, determine this removal. The removed-import list is recorded in tmp/reduce122-125-20261127/redundant-import-plan.json. Verification remains deferred until the counted length is at most 3153 lines.
+
+
+### 2026-11-29: one original symplectic group context
+
+The original metaplectic table and the split-Cartan comparison use the same smooth geometrically connected real algebraic group, its real Lie algebra, and the same inherited real-point structures. State both in the OriginalGroup section of TypeCOriginalGraphCartan, reusing its notation and instances. Preserve the complete table assertion, all prescribed rotations, the chosen compact preimage, and the full normalizer multiplicity. Retire OriginalTypeCMetaplecticPetite and redirect its two importing sources. Source import tracing shows that none of the additional prerequisites depends on TypeCOriginalGraphCartan. This removes duplicated setup, not a mathematical hypothesis. No formal verification precedes the 70 percent bound.
+
+
+### 2026-11-29: self-dual fixed representations and full spherical multiplicities
+
+Generalize typeCCompactSphericalEquiv_of_fixedEquiv from signed subsets to an arbitrary self-dual representation pulled back along a homomorphism from the actual compact Weyl quotient. Its proof is unchanged: spherical multiplicity is dual to the fixed representation, and the prescribed self-duality identifies that dual with the target. Use the same result for both signed-subset squares and mixed contraction kernels, removing the repeated finite-Cartan and contragredient argument in TypeCTwoRowPetiteRealization. The target quotient and the full Weyl action remain unchanged. Verification is deferred.
+
+
+### 2026-11-29: one additive covering-lift argument
+
+For a simply connected, locally path connected topological additive group W, a continuous homomorphism from Multiplicative W lifts uniquely through a covering group homomorphism once its value at zero is the identity. Uniqueness of continuous lifts proves the addition law by comparing translates. Generalize the existing proof in SymplecticLiftedSignLattice to existsUnique_covering_additiveMap_lift. Apply this result to orthogonal plane rotations, symplectic coordinate rotations, and compact phase rotations. Retain the original specialized conclusions and arbitrary covering projections in type A. This removes three proofs of the same addition law. Verification remains deferred.
+
+
+### 2026-11-29: apply the existing common differentiability instances
+
+LieRegularity already supplies finiteLieDerivativeOrder and lieGroupForLieDerivative over the real field. Remove five local restatements from the symplectic comparison, symplectic exhaustion, special-linear cofactor involution, right-factor necessity, and original symplectic group comparison. Retain the original smoothness hypotheses. Also consolidate the repeated quotient-precheck and transparency declarations in TypeCExteriorTensorWeyl, as in the earlier combined sources. No mathematical assertion changes, and verification remains deferred.
+
+
+### 2026-11-29: compilation corrections for the reduced A and C proofs
+
+The current instruction requires correcting the reduced proofs until the complete type A and type C theorem chains compile. In existsUnique_covering_additiveMap_lift, express the projected translates explicitly as q (gamma (s + v)) and q (gamma s * gamma v) before applying the homomorphism identities. This only makes the existing pointwise equality explicit; the statement and all hypotheses remain unchanged. Subsequent corrections must retain the principal statements, prescribed vectors, compact preimages, central characters, and full normalizer representations. The common proofs remain shared, and no admission is added.
+
+
+### 2026-11-29: subgroup closure and eigenvalue notation in the shared arguments
+
+For linearIntertwiningSubgroup, prove closure under multiplication by composing the two stated intertwining equalities. Prove closure under inversion by applying sigma(g inverse) to the equality at rho(g inverse)v and cancelling the two representation actions. This avoids an unnecessary comparison with the general linear group. Rename the bound eigenvalue function in representation_listProduct_apply_of_eigenvector from the reserved lambda symbol to z; its quantified statement is otherwise unchanged. These are corrections of the reduced common proofs, with no new hypotheses or admissions.
+
+
+### 2026-11-29: expose the inverse-endpoint intertwining equality
+
+At the two endpoint applications of linearIntertwiningSubgroup, express inverse membership as the corresponding universally quantified intertwining equality before simplifying the differential formulas. The subgroup property is unchanged and the inverse assertion is still obtained from the shared subgroup theorem. This applies the same correction as the multiplication case, where a raw membership proposition was not used as an equality by simplification.
+
+
+### 2026-11-29: preserve highest-weight vectors through the existing equivalence
+
+Express differential naturality with the action of the representation equivalence itself on the chosen vector. The underlying linear equivalence gives the same equality, and this explicit form allows direct substitution in the diagonal and positive-root conditions. In the periodic rotation argument, apply the existing subgroup-closure theorem to the specified subgroup explicitly. All quantified statements and vectors remain unchanged. The further reduction will compare the remaining arguments with existing results throughout the project, rather than only the original forty-one sources.
+
+
+### 2026-11-29: retain the prescribed normed real scalar action
+
+In the two finite-orbit comparison proofs of SmoothLocallyFinite, select the real module action already furnished by the given real normed space on the target F before restricting the complex linear equivalence. This retains the prescribed compatible norm and avoids replacing its real action by the locally preferred canonical action. The statements and smoothness assumptions remain unchanged.
+
+
+### 2026-11-29: remove the repeated joint basis-coefficient argument
+
+OrthogonalExteriorHighestWeights proves a private simultaneous-weight assertion by repeating the coordinate calculation of eigenvalue_eq_of_basis_coefficient in ExteriorTensorRotationLevel. Choose a nonzero coefficient of the given nonzero vector once, and apply that existing theorem to each diagonal endomorphism. Delete the private assertion and its proof. The same coefficient serves all diagonal endomorphisms, so the chosen vector and all its joint eigenvalues are retained.
+
+
+### 2026-11-29: use the common coefficient and bracket identities in the wider library
+
+The two private mixed-exterior weight assertions repeat the nonzero-coefficient argument already proved by eigenvalue_eq_of_basis_coefficient. At their sole application, choose a nonzero coefficient of the raised vector and use the existing identity for every phase. Retire both private assertions. In the right compact converse, use bracket_of_anticommuting_factors from PetiteRankTwoRelations, already imported through PetiteTensorRankTwo, and remove its identical private restatement. These substitutions preserve the original highest-weight vector, its phase conditions, and the full converse Lie action.
+
+
+### 2026-11-29: differentiate mixed exterior phases by the existing exterior-tensor theorem
+
+The differential of the mixed exterior phase is the specialization of imaginaryDifferential_matrixExteriorTensorOfDegrees_apply_basis to the defining action and its conjugate, with equal exterior degrees. Apply that theorem with the two opposite coordinate-indicator weights, then multiply by minus the imaginary unit to recover the ordinary differential. Remove the repeated differentiation of the exponential orbit in finite coordinates. The public phase differential formula is unchanged.
+
+
+### 2026-11-29: reuse the general expansion of skew matrices
+
+TypeACompactLieAlgebra already proves skewMatrix_eq_sum_single_sub_single over every characteristic-zero field. Apply that formula through the inclusion of the real orthogonal Lie algebra in the two covered-plane arguments. Remove their repeated entrywise summations and transpose calculations. The real orthogonal spanning assertion and the prescribed skew-coordinate expansion retain their original statements.
+
+
+### 2026-11-29: use the existing adjugate formula for the diagonal Cartan
+
+The inverse in the special linear group is its adjugate. Mathlib already proves that the adjugate of a diagonal matrix is diagonal, with entries given by products omitting the corresponding coordinate. Apply that formula to the inverse-closure clause of specialLinearDiagonalCartan. Remove the separate nonzero-coordinate argument and the construction and verification of a second matrix inverse. The diagonal Cartan retains exactly its original definition and group operations.
+
+
+### 2026-11-29: sum coordinate indicators through the existing finite-image theorem
+
+The ordered enumeration of an exterior subset has that subset as its finite image. Apply Finset.sum_image and Finset.image_orderEmbOfFin_univ to the coordinate indicator. This gives the stated membership indicator directly and removes the separate existence and nonexistence cases. The exterior-subset enumeration and the public identity are unchanged.
+
+
+### 2026-11-29: use the existing standard sl2 decomposition in the reductive argument
+
+NormalizedRootRelations already proves sl2_eq_generator_sum with precisely the three standard real trace-zero generators. Use that assertion in sl2_derivedSeries_one_eq_top, and remove the repeated trace and four-entry calculation. Import the existing relation directly; it depends only on NormalizedRootHomomorphisms, so this introduces no circular dependence. The derived-ideal assertion and all reductive root-normalization hypotheses remain unchanged.
+
+
+### 2026-11-29: remove a third repeated basis-coefficient calculation
+
+The proof of exists_orthogonalExteriorPairWeight_line repeats the same coordinate identity already available as eigenvalue_eq_of_basis_coefficient. Apply that theorem directly to each diagonal endomorphism and retain the existing uniqueness argument for the exterior-subset pair. The chosen basis vector and the complete highest-weight line assertion are unchanged. Direct import tracing confirms that ExteriorTensorRotationLevel has no dependence on OrthogonalExteriorWeights, so the reuse has no circular dependence.
+
+
+### 2026-11-29: expose the existing anticommuting-factor identity for reuse
+
+The previously proved bracket_of_anticommuting_factors was private to PetiteRankTwoRelations. Give this same theorem public visibility, with its original hypotheses and proof, so that the right compact converse can apply it directly. This corrects the visibility required by the preceding removal of the identical private restatement; no second proof is retained.
+
+
+### 2026-11-29: state the subset cardinality explicitly in the finite-image argument
+
+The focused check of typeC_sum_coordinateIndicator showed that rewriting the ordered enumeration exposed set membership where the finite-order embedding required the cardinality equality. Define that embedding using powersetCard.card_eq explicitly and specify the indicator function in Finset.sum_image. This corrects the application of the same existing finite-image theorem; the subset enumeration and the public indicator identity remain unchanged.
+
+
+### 2026-11-29: one coordinate-indicator sum for all exterior-weight bounds
+
+Move the unchanged public identity typeC_sum_coordinateIndicator to ExteriorTensorRotationLevel, where the general exterior-weight arguments already belong. Use the identity for subset_planeWeight_bounds and subset_singleWeight_bounds, removing their separate counting proofs. The type C mixed-exterior arguments import this same identity through their existing prerequisites. No second copy or weaker restatement is retained. The indicator identity is now stated for an ordered index type in an arbitrary universe, retaining its original type C specialization. The two general bound statements are unchanged. No finiteness assumption on the ambient ordered index set is added.
+
+
+### 2026-11-29: compare the two presentations of equality in the shared exterior bounds
+
+The existing general exterior bounds quantify both an equality decision and a linear order. The coordinate-indicator identity uses the equality decision furnished by the linear order. These two decisions are equal by subsingleton uniqueness. Substitute that equality before applying the shared indicator identity. Both public statements retain every original parameter and hypothesis.
+
+
+### 2026-11-29: remove the repeated complexified intertwining identity
+
+CompactSphericalJointEigenweights proves a private complexified_natural assertion by repeating the tensor-extension argument already available as complexifiedFiniteRepresentationDifferential_natural_of_intertwining in FiniteSubrepresentationDifferential. Apply the existing theorem with the target and source representations in their stated order, and delete the private assertion. The same chosen projected vector and its complete joint eigenvalue family are retained. The existing theorem requires no additional assumptions.
+
+
+### 2026-11-29: use the existing standard triple and decomposition in TauCeti
+
+TauCeti.Algebra.Lie.Sl2.Basic already proves the standard matrix sl2 relations and the three-generator expansion over an arbitrary commutative ring. Apply those results over the real field instead of repeating the four-entry calculations. State the unchanged public sl2_eq_generator_sum assertion beside the normalized generators in NormalizedRootHomomorphisms, use it for normalizedRootGenerator_ne_zero, and remove the downstream copy in NormalizedRootRelations. Thus the upstream private expansion and the downstream public expansion have one common proof. Every existing public statement and generator normalization is retained.
+
+
+### 2026-11-29: inherit the shared sl2 expansion through the normalization prerequisite
+
+SemisimpleRootNormalization already imports NormalizedRootHomomorphisms, which now contains the one public sl2_eq_generator_sum theorem. Remove the additional direct import of NormalizedRootRelations from the reductive proof. The same shared expansion remains available through the existing normalization prerequisite.
+
+
+### 2026-11-29: differentiate the special-linear involution through the existing general theorem
+
+MatrixInverseTransposeDifferential already proves mfderiv_comp_inv_linear for every smooth Lie group and continuous linear operator. Apply this theorem to the special-linear inclusion in its cofactor atlas and the transpose operator. The existing differential formula for the inclusion identifies both sides with the prescribed trace-zero coordinates. Remove the repeated three chain-rule calculations and inversion calculation from typeACofactorInverseTranspose_mfderiv_matrix. The complete public statement is unchanged. Direct import tracing finds no reverse dependence from the general theorem to this cofactor assertion.
+
+
+### 2026-11-29: use the existing determination of an sl2 homomorphism by its root generators
+
+Importing the standard sl2 results makes the final generic extensionality invocation in normalizedRootGenerator_ne_zero select TauCeti.lieHom_ext_slFinTwo. Apply that theorem explicitly instead. The already proved vanishing of the raising and lowering images implies that the homomorphism is zero; their bracket determines the Cartan image. Remove the repeated pointwise extension through the three-generator decomposition. The public nonvanishing assertion retains all its hypotheses and its prescribed compact generator.
+
+
+### 2026-11-29: apply the projected multiplication law pointwise
+
+In localHomeomorphPullback_lieGroup, the projected multiplication and the product of the two projected functions have the same value at every pair. Apply the existing ContMDiff.congr theorem with q.map_mul at that pair, instead of comparing the two unapplied function expressions by simplification. The projected smooth multiplication, the given group operations, and the actual pulled-back charted space are unchanged. The full ordinary check reported only this function-expression mismatch in the module.
+
+
+### 2026-11-29: compare the half-character levels on the prescribed lifted phases
+
+The projection differential identifies a lifted long-root generator with a prescribed lifted coordinate-phase generator up to sign. Use rootCompactGenerator_eq_or_neg_of_eq_or_reverse and injectivity of the given covering Lie equivalence to establish this relation once. The existing representationLevel_bound_of_generator_sign transports the bound on the twisted representation in either direction. Apply hasRepresentationLevelAtMost_halfDeterminant_iff to the phase family and to a single root; short roots retain determinant exponent zero. Remove the separate analytic proof identifying exponential slopes and the private reversed-shift norm calculation. Both determinant half-characters, every prescribed rotation and lift, and the complete highest-weight and normalizer table assertions are retained.
+
+### 2026-11-29: use scalar translation of endomorphism eigenvalues
+
+Mathlib's Module.End.hasEigenvalue_add_iff already identifies the eigenvalues of an endomorphism after addition of a scalar multiple of the identity. The differential formula for a scalar character twist is exactly such an equality of endomorphisms. Apply that formula by linear-map extensionality, and then apply the existing eigenvalue theorem. Remove the two repeated eigenvector constructions in imaginaryFiniteRepresentationDifferential_scalarCharacterTwist_hasEigenvalue_iff. Its full statement, differential convention, and scalar translation are unchanged.
+
+### 2026-11-29: use the existing matrix action on a coordinate vector
+
+In typeC_conjugateCoordinatePhase_weight, Matrix.mulVec_single_one identifies the action on a coordinate basis vector with the corresponding matrix column. Apply complex conjugation to the already established typeCCoordinateRotation_weights identity and use this column formula on both sides. This removes the repeated expansion of matrix multiplication as a sum and the separate conjugation calculation for the coordinate vector. The defining and conjugate actions, the sign of the phase weight, and the complete theorem statement are retained.
+
+### 2026-11-29: compare mixed-exterior weights in the given matrix action
+
+The proof of exists_typeC_mixedExterior_highestWeight_basis already gives the shifted weight for the supplied matrix Lie algebra action. Apply eigenvalue_eq_of_basis_coefficient to that same action. Its diagonal basis formula follows immediately from the prescribed differential identity and the established phase differential. Remove the intermediate conversion of the shifted vector to a real differential eigenvector and the subsequent cancellation of the imaginary scalar. The selected basis vector, contraction-kernel membership, and every prescribed matrix operator remain unchanged.
+
+### 2026-11-29: remove the second highest-weight projection argument
+
+In exists_lieModuleEquiv_of_same_highestWeight, the first projection from the Lie submodule generated by the specified pair has already been proved bijective. The existing LieSubmodule.orderIsoMapComap and OrderIso.isSimpleOrder transport irreducibility to that Lie submodule. The second projection has nonzero value on the specified generating pair, so irreducibility makes its kernel zero. Remove the repeated highest-weight-line argument for the second projection. Both prescribed vectors continue to correspond under the resulting equivalence; no finite-dimensional or semisimplicity hypothesis is added. This shared highest-weight result is outside the original forty-one sources.
+
+### 2026-11-29: disambiguate the shared polar square-root argument
+
+The fresh check of AlgebraicMatrixPolar exposed an ambiguous matrix coercion in the square-root hypothesis: CFC.sqrt must act on the matrix algebra, not on its group of units. State that existing matrix type explicitly. Apply Continuous.congr to the pointwise projected product identity, expose the local definition of the polar product before rewriting its fixed-point equation, and select the existing real-points topology at the closed-embedding application. These changes retain the same positive matrix roots, continuous polar factor, connected-component conclusion, and original algebraic group.
+
+### 2026-11-29: use the finite-dimensional categorical equivalences directly
+
+The fresh check of CentralCharacterExtensionCount reports incompatible elaborated carrier structures when the two finite-dimensional isomorphism conversions pass through the category of all representations. Use FDRep.isoToLinearEquiv and FDRep.Iso.conj_ρ for the forward conversion, and LinearEquiv.toFGModuleCatIso with Action.mkIso for the reverse conversion. These are the existing equivalences for the same finite-dimensional objects. Their intertwining equations give the required action comparisons directly. Both public conversion statements and the original representation categories are unchanged.
+
+### 2026-11-29: elaborate the existing scalar restriction in the split summand
+
+The selected irreducible summand is the existing Representation.ofModule of a group-algebra submodule, whose carrier is RestrictScalars. Use the same local transparency setting already required by Mathlib's irreducibility comparison for ofModule, and qualify Representation.IsIrreducible to distinguish it from irreducibility of a set. After evaluation of the direct-sum coordinate, apply the chosen linear equivalence's inverse identity explicitly. No scalar action, chosen summand, projection, or nonzero-vector condition changes.
+
+### 2026-11-29: share the categorical conversions with the original class and normalizer arguments
+
+CentralCharacterClasses, CompactNormalizerTypes, and PetiteTypeSets contain further private copies of the same finite-dimensional categorical conversion. Place the two existing public conversions in CentralCharacterClasses, immediately before the general discussion of isomorphism classes, retaining their names, full statements, and docstrings. Apply them in that discussion and in the compact normalizer and petite-type arguments. Delete the private copies and the repeated notation expansion. CentralCharacterExtensionCount inherits the two public names from its existing import. The classes remain quotients by categorical isomorphism, and the mathematical categories and all public statements are unchanged. Direct import tracing confirms that CentralCharacterClasses has no dependence on either normalizer or petite-type arguments.
+
+### 2026-11-29: derive spectral equivalence from the existing injective comparison
+
+The fresh check of hasEigenvalue_iff_of_intertwining_equiv fails while unfolding eigenspace membership. The same source already proves hasEigenvalue_of_injective_intertwining. Apply that theorem to the linear equivalence and to its inverse; the inverse intertwining identity follows by injectivity from the original identity. State the existing injective comparison first, then remove the separate eigenspace inverse-image argument. Both public spectral comparison statements and all their original hypotheses are unchanged.
+
+### 2026-11-29: expose the fixed-coordinate sign homomorphism
+
+In mem_of_prod_eq_one_of_pairFlips, the final membership statement contains the locally named fixed-coordinate homomorphism m. Unfold m when applying the given double-sign-change membership. This is precisely the same Pi.mulSingle at the fixed coordinate; the sign group, its subgroup, and its product condition are unchanged.
+
+### 2026-11-29: expose membership in the lowering-invariant subspace
+
+The fresh check of HighestWeightLowering requires the standard membership comparison for the inverse image of a submodule before the Lie bracket identities can be applied. State the bracket-membership goal explicitly in the zero, sum, and scalar cases. Express membership of the grading eigenvalue in its real-part interval by the existing set-membership identity. The lowering subspace, its grading, and the maximality assertion are unchanged.
+
+### 2026-11-29: reuse the prescribed finite-basis norms in differential irreducibility
+
+FiniteRepresentationIrreducibility refers to the finiteNorm, finiteNormedSpace, and finiteRealNormedSpace constructions already defined in SmoothLocallyFinite, but those constructions were private. Give the existing constructions public visibility, with their same definitions and scalar actions, rather than supplying another norm. Also use the current parameter-free LieEquiv.refl and the existing coercion comparison lemmas for the Lie and linear equivalences. These corrections preserve the original vector spaces, smoothness conditions, and irreducibility and intertwining conclusions.
+
+### 2026-11-29: reuse the existing smooth direct-sum theorem in the graph argument
+
+The existing isSmoothFiniteRepresentation_prod_of_smooth in FaithfulCompactCoverRepresentation proves smoothness of the diagonal action on the direct sum in general finite complex coordinates. Apply it to the two given representations. The already established smoothFiniteRepresentation_change_realScalars compares its canonical restricted real scalar actions with the prescribed real actions. This replaces the separate six norm choices and repeated smooth-product proof in isIntertwining_of_finiteRepresentationDifferential. The graph subspace and both original representations remain the same. The three norm constructions can therefore retain their original private visibility; the preceding visibility extension is superseded. Direct import inspection shows that the direct-sum theorem depends only on SmoothLocallyFinite and CentralDoubleCover, so the reuse has no circular dependence.
+
+
+### 2026-11-29: share the matrix graph centralizer argument in types A and C
+
+The proofs of specialLinearGraph_comap_diagonal_eq_comap_expCentralizer and symplecticGraph_comap_diagonal_eq_comap_expCentralizer repeat the same argument after their respective matrix conjugation comparisons. State matrixGraph_commutes_diagonal_iff_mem_expCentralizer in TypeAOriginalGraphCartan for an arbitrary matrix Lie subalgebra. Its hypotheses are the given Lie equivalence, the equality between matrix conjugation and the adjoint action, and the characterization of the chosen Lie Cartan by diagonal matrices. The exponential-line centralizer comparison then proves the common assertion. Apply this assertion in both original theorems using their already established conjugation identities. Preserve both public statements, all their hypotheses, and their docstrings. The type A prerequisite has no dependence on TypeCOriginalGraphCartan, so the shared assertion introduces no circular dependence.
+
+
+### 2026-11-29: state the categorical inverse identity in its chosen linear equivalence
+
+The fresh check of representationEquivOfFDRepIso leaves the equality between applying the given action to a vector and applying it after the inverse of its chosen linear equivalence. Name FDRep.isoToLinearEquiv e as l, expose the pointwise conjugation equation, and apply l.symm_apply_apply explicitly. This proves the same intertwining equation for the same finite-dimensional isomorphism. The two representation categories, the public conversion statement, and the original isomorphism remain unchanged.
+
+
+### 2026-11-29: expose the inverse linear map in the spectral comparison
+
+The fresh check of hasEigenvalue_iff_of_intertwining_equiv reports that the inverse intertwining equation is still expressed through the underlying linear-map coercion. State that equation as e.symm (g w) = f (e.symm w) before applying e.injective. The ordinary inverse identity then reduces it to the given intertwining equation. The existing injective spectral comparison supplies both implications, with no new hypothesis and with the same eigenvalue.
+
+
+### 2026-11-29: use the affine real-points topological-group theorem in the polar factorization
+
+The fresh check of exists_continuous_square_polar_factor requires IsTopologicalGroup on points over the real field after its regular-function topology has been selected. Apply the existing realPoints_isTopologicalGroup theorem for the same affine group scheme. Apply the same theorem in the later connected-component comparison, removing the separate repetition of continuity of multiplication and inversion. The carrier, multiplication, topology, polar factors, and connected components are unchanged.
+
+
+### 2026-11-29: normalize the base point and derivative of the common exponential-line comparison
+
+The completed part of the fresh check also reports two mismatches in matrixGroupLieDifferential_curve. Rewrite the zero exponential base point in the derivative goal itself, rather than simplifying only the supplied derivative proof. After composition, express the derivative as mfderiv m 1 X explicitly; this is the defining value of the composite continuous linear maps at one. The existing matrixGroupLieDifferential_apply and lieGroupExp_eq_lieExp then give the stated derivative. The common exponential-line comparison and all its hypotheses are unchanged.
+
+
+### 2026-11-29: supply the implicit affine scheme argument by name
+
+The focused check confirms that realPoints_isTopologicalGroup takes its affine scheme as the implicit argument G. Supply G := G.X.left in both applications of that existing theorem. This corrects the application syntax while retaining exactly the same affine real-points topological group.
+
+
+### 2026-11-29: apply the scalar identity in the exponential-line derivative
+
+The focused check of matrixGroupLieDifferential_curve confirms that the composite derivative at one is mfderiv m 1 (1 • X). State this defining value before applying one_smul. The scalar identity is a theorem for the given module, rather than a definitional equality. The resulting derivative is the same mfderiv m 1 X required by the public assertion.
+
+
+### 2026-11-29: derive the matrix radical theorem from the existing positivity theorem
+
+For a real Lie algebra V with a given Lie equivalence D to all real square matrices, conjugate the existing typeAMatrixNegativeTranspose by D. The existing posDef_derived_cartanForm_of_faithful_matrix applies to D as a faithful representation and gives positivity of the intrinsic Cartan form on the derived ideal. The existing hasCentralRadical_of_posDef_derived_cartanForm then gives HasCentralRadical on V. Replace the separate matrix-unit proof of typeAMatrix_hasCentralRadical_of_lieEquiv by these two general theorems. Remove its private scaled-ideal, nonsolvable matrix-unit, and diagonal-projection auxiliaries. Preserve both public theorem statements and their docstrings, including the consequence isKilling_typeASpecialLinear. The empty matrix index type remains included. Direct import tracing confirms that neither AlgebraicCartanPositivity nor TypeAMatrixCartanInvolution depends on TypeAMatrixCentralRadical. This is a proof replacement by existing results, with no new assumption or admission.
+
+
+### 2026-11-29: combine the repeated positive-support membership arguments
+
+In mixedExteriorTensor_positive_shift_excluded, the proof that insert i P is contained in the positive tensor support repeats the same coordinate equation for the inserted index and for an index in P. Use a single coordinate equation at p, distinguish p = i and p = j, and apply the two already proved zero-coordinate identities. Membership in P supplies m p = 1 in the remaining case. The integer contradictions in all cases are the same as in the original two arguments. Remove the repeated individual membership and inequality proofs. The two prescribed exterior subsets, their cardinalities, and the full positive-shift exclusion statement are unchanged.
+
+### 2026-11-29: share differentiation of an exponential orbit
+
+The proof of imaginaryDifferential_apply_of_exponential_basis and the simultaneous external tensor rotation proof both identify an orbit differential by differentiating the same scalar exponential in finite-dimensional coordinates. State this argument once in ExteriorTensorRotationLevel, beside the existing basis version, for an arbitrary vector and arbitrary complex scalar: if the orbit along a smooth based curve is exp(a t) times that vector, its actual finite representation differential is a times that vector. The result follows from orbit_hasDerivAt_zero and uniqueness of the derivative. Reuse this result in the basis theorem and the simultaneous tensor theorem; the latter imports the common rotation module, whose dependencies do not include the simultaneous tensor theorem. Apply the same result directly to typeC_mixedExteriorTensor_apply_phase_basis, removing the repeated conversion through the imaginary differential and the separate sums of coordinate indicators. The private special case hasDerivAt_exp_imaginary_weight is then redundant and is removed. All original public assertions, basis choices, curve hypotheses, and differential conventions are retained.
+
+### 2026-11-29: use the existing injectivity theorem for a pure tensor
+
+ExternalTensorSimultaneousRotation proves separately, by choosing a nonzero basis coefficient, that the tensor of two nonzero complex vectors is nonzero. TensorProductUnitarity already proves the stronger complex_tmul_left_injective, with no finite-dimensionality assumption. Apply that existing injectivity theorem at the nonzero right factor and remove the private repeated proof pureTensor_ne_zero. The two actual eigenvectors and their tensor are unchanged.
+
+### 2026-11-29: combine the two balanced-support identifications
+
+For the balanced symplectic highest weight, the positive support and the negative support are identified with the two end coordinate sets by the same pointwise membership argument. Prove these two finite-set equalities together, using mem_endCoordinates for each end and the same integer inequalities. Retain both equalities as separately named conclusions for the prescribed highest-weight basis theorem. The cardinalities and degree restriction are unchanged.
+
+### 2026-11-29: remove the closed-goal step in the rank-one tangent equivalence
+
+The ordinary check reports No goals to be solved at the final linarith in sl2TangentLinearEquiv.right_inv. The preceding finite index cases and simplification already prove all matrix entries. Remove only that final redundant step. The actual inclusion differential, the displayed inverse, and the full linear equivalence statement are unchanged.
+
+### 2026-11-29: use the common span-membership comparison under an injection
+
+The self-centralizing calculation in specialOrthogonal_cover_ker_le_consecutive_rotations separately computes the image of a span and then its inverse image under the faithful matrix map. Mathlib already gives exactly this comparison as Submodule.apply_mem_span_image_iff_mem_span. Apply that theorem to the injective linear map F, and identify the image of the generator family using hz and Set.range_comp. Compare the two centralizer conditions directly using injectivity, preservation of the bracket, and commute_iff_eq, in place of repeating the forward and inverse implications. The centralizer condition, chosen real Lie equivalence, and full covering-kernel statement are unchanged.
+
+### 2026-11-29: retain integer units throughout the simultaneous spin-sign argument
+
+In exists_typeA_spin_signs_on_covered_planes, the reversal argument converts a complex sign tuple to integer units, separately proves that conversion preserves every sign, and then redoes the same sign cases to cancel two equal signs. Keep both the prescribed sign tuple and the initial common eigenvalue tuple in the existing group of integer units. Apply typeA_exists_diagonal_reversal to those units directly, and use complexUnitSign only for their actions on the complex representation. Its injectivity compares the products, while Int.units_mul_self cancels the two copies of each eigenvalue. The prescribed vector, the even-dimensional product constraint, and the public complex eigenvalue statement are unchanged.
+
+### 2026-11-29: use the group inverse criterion for inverse-transpose fixed points
+
+In typeAInverseTranspose_fixed_iff, the already proved compatibility of transpose with inversion identifies the fixed-point equation with (g.transpose) inverse = g inside the original special linear group. Apply the existing inv_eq_iff_mul_eq_one. Equality in the matrix subgroup is equality of the underlying matrices, and determinant one is the original membership property of g. This replaces the separate left and right inverse calculations and their matrix multiplication argument. The given special linear group, inverse-transpose automorphism, and exact fixed-point assertion are retained.
+
+### 2026-11-29: remove repeated finite regularity declarations
+
+LieRegularity already proves finiteLieDerivativeOrder over every real-like field and supplies lieGroupForLieDerivative. Direct import tracing confirms that TypeAOriginalGraphCartan, TypeCOriginalGraphCartan, and TypeBRightCompactWeylNecessity already import these common declarations. Remove their separately repeated proofs of ENat.LEInfty (minSmoothness ℝ 3), including the second local copy inside the original special-linear graph theorem. These are proposition-valued differentiability conditions, so no topology, atlas, Lie group structure, or theorem hypothesis is changed. Searches show that the removed local instance names have no other use.
+
+### 2026-11-29: reuse Mathlib's change of differentiability order for Lie groups
+
+Mathlib.Geometry.Manifold.Algebra.LieGroup already registers the general instance taking LieGroup I infinity G and ENat.LEInfty a to LieGroup I a G. With finiteLieDerivativeOrder in scope, this existing instance applies at a = minSmoothness over the real or complex field. The separately added lieGroupForLieDerivative is therefore a duplicate specialization. Remove that repeated instance and its docstring, retaining the common finite-order result and the Mathlib import. Its name has no use elsewhere, and all existing theorem statements and differentiability conclusions are unchanged.
+
+### 2026-11-29: derive both zero coordinates from the same two inequalities
+
+In mixedExteriorTensor_positive_shift_excluded, the shifted coordinate bounds imply m i <= 0 and 0 <= m j. The given ordering m j <= m i therefore forces both coordinates to be zero. Prove the two zero identities together from abs_le and these inequalities. This removes the two separate arguments and their unnecessary uses of the three possible coordinate values. The original bounded-weight hypothesis remains available for the rest of the theorem, and the assertion is unchanged.
+
+### 2026-11-29: combine the coordinate inequalities in the zero-weight descent
+
+In exists_matrix_zeroWeight_of_total_zero, the changed weight is q plus the unit at the negative coordinate j minus the unit at the positive coordinate i. To compare positive-coordinate sums, distinguish equality of a coordinate with i and with j simultaneously. The equalities reduce each case directly to the same two given sign inequalities; the case i = j contradicts their established distinctness. Retain Finset.sum_lt_sum and the original strict decrease at i, removing the duplicated nested membership arguments. The chosen Lie action and the zero-weight conclusion are unchanged.
+
+### 2026-11-29: use the standard decomposition into coordinate singletons
+
+The lifted symplectic sign-generation proof separately verifies the decomposition of an integer tuple as the sum of its coordinate singletons, by evaluating every coordinate and eliminating the remaining summands. Mathlib already proves this decomposition as Finset.univ_sum_single. Apply that theorem after Multiplicative.toAdd, using toAdd_prod, toAdd_zpow, and Pi.single_smul to express the original product of powers. Retain the original generating lifts and the subsequent subgroup argument. No finiteness, generation, or covering hypothesis is changed.
+
+### 2026-11-29: transfer pairwise commutation through the list map
+
+In spinCliffordVolume_eq_consecutiveHalfRotations, pairwise commutation of the mapped list follows directly from List.pairwise_map and the existing commutation theorem for every pair of consecutive half rotations. Apply these results before taking the product, removing the repeated extraction of the two indices from membership in the mapped list. The ordered product, permutation comparison, and Clifford volume identity are unchanged.
+
+### 2026-11-30: correct the reported prerequisite comparisons
+
+The completed sixth ordinary compilation reports errors in thirteen prerequisites. Preserve their mathematical statements. In the cofactor involution comparison, explicitly evaluate the transpose linear map and distinguish the named matrix index from its local notation. In the paired orthogonal decomposition, retain the theorem for every opposite map satisfying the stated height identity: verify preservation of the pairing directly by matrix multiplication rather than introducing an additional involutivity hypothesis. Express order-dual inequalities and implicit matrix indices explicitly. For finite smooth subrepresentations, compare the inherited real scalar action with the canonical restriction of the complex action by the existing change-of-real-scalars theorem. For products of rotations, expose the underlying finite product and the named generated subgroup before applying the existing equalities. For the subset and tensor representations, expose their defining actions, coordinate permutations, and the specified pure tensor. Use the existing contragredient pullback equivalence for the self-dual representation. In the symplectic integer inequalities, retain the two possible nonzero coordinate values explicitly during the finite cases, and bind the coordinates in the negated-tuple comparison. These changes correct the stated comparisons without additional assumptions or admissions.
+
+The first focused compilation confirms the cofactor differential comparison and reports the subsequent polar-factor comparisons. Qualify Topology.IsEmbedding.subtypeVal, identify the matrix of the faithful special-linear inclusion when computing the determinant of its positive square root, and separate the subgroup-range elimination into its own proof lines. The tensor check also requires TensorProduct.mk_apply and TensorProduct.tmul_zero explicitly when applying the existing injectivity theorem to the chosen pure tensor.
+
+The focused rotation-subgroup check requires the finite product's commutation proof to be supplied explicitly. Use the original pairwise commutation hypothesis at the two specified angles; the image and generated-subgroup comparisons then retain their original statements.
+
+The next cofactor check reaches the general polar-factor theorem but does not infer the standard topological group structure on the special linear matrix group. Supply Mathlib's existing Matrix.SpecialLinearGroup.topologicalGroup explicitly at this application, allowing the same definitional comparisons as in the other cofactor proofs. This adds no mathematical hypothesis or topology.
+
+The next focused diagnostics require expanding skew-adjoint membership to its matrix equation and expanding the negated function at the chosen coordinate. The unsigned subset comparison must also identify transpositions formed with two presentations of decidable equality; these are equal by subsingleton uniqueness of that presentation. Evaluate the subset permutation's inverse action explicitly and retain scalar multiplication when transporting the two-row eigenvector. Place local elaboration options before the original declaration docstrings, preserving those docstrings.
+
+The two-row check now verifies the sign-exclusion argument and leaves only the local name for the transposition in the transported eigenvector identity. Expand that local name in the final comparison.
+
+After that expansion the remaining two-row diagnostic distinguishes the function of the representation equivalence from the function of its underlying intertwining map. Apply Mathlib's Representation.Equiv.coe_toIntertwiningMap to identify these functions explicitly.
+
+### 2026-11-30: identify the hypotheses in the paired highest-weight applications
+
+The seventh ordinary compilation verifies the corrected paired root-space results and reports positional-argument errors in OrthogonalIsotropicHighestWeights. The negative-space and Borel eigenspace comparisons take the opposite map's involutivity proof implicitly, whereas the spanning theorem is valid without that proof. Supply hopp by its existing named argument in the eigenspace comparisons and omit that unnecessary positional argument in the spanning theorem. Retain every highest-weight assertion, the same opposite map, and the same height function.
+
+### 2026-11-30: retain scalar-action comparisons in locally finite images
+
+The seventh ordinary compilation reports the same inherited-versus-canonical real scalar action comparison in FiniteCompactIntertwinerLifting and SmoothLocallyFinitePart. Apply the already verified smoothFiniteRepresentation_change_realScalars before obtaining semisimplicity of each finite subrepresentation, and after obtaining smoothness of the intertwiner's range. The actual subrepresentations, the range, finite-dimensionality, and the stated local-finiteness assertions remain unchanged.
+
+### 2026-11-30: finish the diagonal adjoint eigenvalue comparison
+
+The seventh ordinary compilation reaches the matrix diagonal Cartan's triangularizability proof. After the existing diagonal bracket formula, the remaining equality identifies the diagonal function at i with the matrix entry at (i,i), and expands the named scalar t; close this definitional equality explicitly. In the restriction to trace-zero matrices, distinguish the named module argument M from the local matrix notation by quoting the argument name. The Cartan and triangularizability statements are unchanged.
+
+### 2026-11-30: compare the phase homomorphism in additive coordinates
+
+The third development compilation reports errors in TypeCPhaseWeylAction. Identify the product in the multiplicative presentation of the angle space by applying Multiplicative.toAdd.injective and then the existing Pi.single_add identity. Apply Representation.asGroupHom explicitly to the restricted representation, avoiding field resolution on the underlying composed monoid homomorphism. The existing finite matrix-entry proof that a half turn is diagonal exhausts its initial elaboration allowance; increase that private proof's allowance while retaining its exact case argument. Re-examine the later variable and include diagnostics after these earlier errors are corrected. No phase curve, invariance assertion, or level bound is changed.
+
+### 2026-11-30: make the orthogonal exterior weight comparisons explicit
+
+The third development compilation reaches OrthogonalExteriorHighestWeights. Retain the finite index instance already used by the displayed support cardinalities, removing its invalid omission directive. Use TensorProduct.mk_apply and tmul_zero in the existing nonvanishing argument, and expand the named plane transposition before applying the polytabloid eigenvalue. Reduce the false Boolean last-sign condition explicitly in the dominant-weight comparison. Identify the dominant root-coordinate conclusions with the named function d, and distinguish an interval inequality in Fin r from its inequality between natural-number values before comparing cardinalities. These are the original weights, root shifts, and support sets. Allow the usual definitional comparisons throughout the dependent variable declarations in this file and TypeCPhaseWeylAction, consistently with the proofs that already use that elaboration option. No highest-weight statement or mathematical hypothesis is changed.
+
+### 2026-11-30: use the standard homomorphism from units to the underlying monoid
+
+The third development compilation reports two unavailable Units.valHom references in SphericalCentralQuotient. The existing homomorphism with exactly that action is Units.coeHom. Use it both to compose the descended invertible linear action and to compare its pullback with the original representation. The representation, its vector space, and the quotient factorization statement are unchanged.
+
+### 2026-11-30: specify the linear equivalence in the diagonal Cartan comparison
+
+The third development compilation reports unresolved scalar homomorphisms when applying Submodule.mem_map_equiv in TypeAOriginalMatrixGraph. Specify the linear equivalence underlying eCartan and the element H in that application. The map of the diagonal Cartan and its membership equivalence remain the same.
+
+### 2026-11-30: identify the equivalence in the symplectic conjugation comparison
+
+The third development compilation reaches the adjoint comparison in TypeCOriginalCartan. Applying injectivity of the Lie equivalence presents its action through the underlying Lie homomorphism, whereas the existing comparison he is stated for the equivalence itself. Express both sides explicitly as applications of e before substituting he. The conjugating element, the prescribed split Cartan, and the exponential comparison are unchanged.
+
+### 2026-11-30: state the phase coordinate types explicitly
+
+The twelfth focused check identifies the remaining coordinate-addition ambiguity at the displayed equality itself. Give each singleton function its explicit type from the index set to the reals. The reported elaboration limit occurs in the preceding commutation proof, rather than in the half-turn membership proof: obtain commutation directly from the commutativity of the additive angle space and preservation of multiplication by the phase homomorphism, retaining the original half-turn argument and its original allowance. In the subsequent representation parameters, write the compact symplectic subgroup explicitly and declare the finite-dimensionality proof, representation, and smoothness proof separately. These changes retain the same phase group and representation parameters.
+
+### 2026-11-30: expand the coefficient space in the paired representation parameters
+
+The twelfth focused check verifies the corrected orthogonal exterior weight arguments and reports only unresolved parameter names in the declaration using the local tensor-space notation V. Write that tensor space explicitly in the finite-dimensionality and representation parameters, and declare those two parameters separately before the smoothness and intertwining hypotheses. The tensor factors, their scalar actions, and every paired highest-weight assertion remain unchanged.
+
+### 2026-11-30: expose the linear maps in the phase and doubled-weight comparisons
+
+The thirteenth focused check verifies the phase commutation proof and the first expanded representation parameters. Specify the constant real-valued family in Pi.single_add, write the remaining phase parameters without local type notation, and identify the orbit derivative with the existing linear differential before applying preservation of subtraction. In the orthogonal doubled-weight comparison, identify the inverse Lie equivalence with its underlying Lie homomorphism before evaluating a pure tensor in the complexified differential. In the tensor-factor interchange, perform the induction with the underlying linear map, and use its explicit preservation of zero in the nonvanishing comparison. These are equal presentations of the existing maps; the phase bounds and highest-weight assertions are unchanged.
+
+### 2026-11-30: finish the tensor interchange calculation
+
+The fourteenth focused check verifies TypeCPhaseWeylAction and the earlier orthogonal comparisons. In the two remaining tensor-interchange cases, apply the specific linear maps' preservation of zero explicitly, and identify the function of the interchange equivalence with the function of its underlying linear map before evaluating a pure tensor. This retains the same tensor action and doubled differential.
+
+### 2026-11-30: simplify the integer self-cast in the sign generators
+
+The fourth development compilation reaches the shared singleton-sum decomposition in MetaplecticPseudosphericalCharacters. The conversion from integer scalar multiplication introduces the canonical cast from the integers to themselves. Simplify that cast by Int.cast_id when applying Finset.univ_sum_single. The generators, their integer powers, and the generated subgroup are unchanged.
+
+### 2026-11-30: correct the lifted-plane notation and explicit comparisons
+
+The fourth development compilation reaches TypeAGenuinePetiteLiftedPlanes. Rename the local plane-equivalence notation so that it does not reserve the name of the arbitrary complementary index type. Remove the repeated special-orthogonal notation, and distinguish the diagonal-sign group from the skew-matrix space. Name the paired eigenbasis independently of the local endpoint notation. Express the smooth projected curve and the continuous conjugation curves as the actual functions occurring in the comparisons. Specify the span and generator in the centralizer application, and quote the named matrix index when invoking the Cayley Lie equivalence. Retain the coordinate-equivalence and endpoint parameters explicitly in the spin-sign section. In the sign product, use the strict bound on a finite index and distribute the scalar product before cancelling its nonzero common factor. Replace the undeclared rank symbol by the stated rank, and supply the coordinate in the final intertwining equality. Place the cover-comparison docstrings after their include directives and expose the two let expressions in the detecting-loop hypothesis before introducing connectedness. These changes retain the theorem for arbitrary connected covers and all original double-cover, spin-sign, and highest-weight assertions; no admission or additional mathematical assumption is introduced.
+
+### 2026-11-30: unfold inverse-image membership in the graph Cartan equality
+
+The fourth development compilation reports the final membership comparison in TypeAOriginalGraphCartan. Apply Subgroup.mem_comap when using the already proved equivalence between matrix commutation and membership of p g in the exponential centralizer. The inverse-image subgroups and their equality are unchanged.
+
+### 2026-11-30: separate the phase-lift homomorphism fields
+
+The fourth development compilation reports a declaration-syntax error in the existing phase-lift homomorphism in TypeCCompactDeterminantComparison. Put its function, identity preservation, and multiplication preservation on separate structure-field lines. The same unique continuous lift supplies all three fields, with the same factorization assertion.
+
+### 2026-11-30: select the commutator Lie structure for the type C matrix action
+
+The fourth development compilation reports missing Lie-ring instances for matrices and complex endomorphisms in TypeCTwoRowPetiteRealization. Activate Mathlib's existing LieRing.ofAssociativeRing locally, as in the other differentiated matrix-representation files. This is the standard commutator bracket on the same associative algebras and adds no mathematical hypothesis.
+
+### 2026-11-30: evaluate the individual plane weights before taking their product
+
+The first direct compilation verifies the metaplectic character and graph-Cartan corrections, and identifies further lifted-plane comparisons. Compute a single rotation's weight on each member of its paired eigenbasis explicitly; the product then has only its one nontrivial coordinate factor. Compare the two scalar factors by commutativity after applying the eigenbasis, avoiding an unrestricted permutation simplification inside all weights. Import the existing diagonal-sign conjugation theorem from OrthogonalExteriorPrescribedWeights; its dependencies do not contain this file. Identify the two presentations of decidable equality in the shared pair-flip theorem by subsingleton uniqueness. Expand diagonal-sign membership to its product-one equality, and use the Lie-algebra inclusion rather than its underlying submodule map in the faithful matrix action. In the spin-sign argument, reverse a negative equality by applying negation, expose the named endomorphism A, and carry scalar coercions through the two-valued signs. All connected-cover and spin-sign assertions retain their original scope.
+
+### 2026-11-30: finish the real-matrix comparisons for the lifted planes
+
+The second direct lifted-plane check verifies the individual phase weights and the spin-sign calculations. State the negative half-turn exponential in its simplified scalar form, identify the product of rotations before mapping its entries to the complex numbers, and evaluate the image of the negative identity entrywise. Compare singleton functions for an arbitrary presentation of decidable equality with their classical presentation by subsingleton uniqueness. Identify the faithful Lie homomorphism with its underlying linear map before substituting the generator images in the span equality. Import the existing smooth special-orthogonal inclusion from TypeACofactorRotations. Compile the current source of OrthogonalExteriorPrescribedWeights before using its existing diagonal-sign conjugation theorem; the older compiled module does not expose that declaration. These comparisons preserve all the original assertions.
+
+### 2026-11-30: finish the three lifted-plane matrix equalities
+
+The third direct compilation verifies the shared exterior-weight file and leaves three lifted-plane comparisons. Expand the entries of the negative identity before applying scalar simplification. Express the two subgroup products in the sign-conjugation comparison as their matrix products. In the centralizer comparison, reduce the zero commutator before reversing equality at each coordinate, so that symmetry does not obscure the subtraction equality. The matrices, subgroups, and centralizers remain the same.
+
+### 2026-11-30: use preservation of the negative identity by the matrix ring homomorphism
+
+The fourth direct lifted-plane check verifies the subgroup products and the centralizer equivalence. Its only remaining error is the coordinate simplification of the mapped negative identity. Use preservation of negation and identity by the existing matrix ring homomorphism instead of the coordinate calculation. This is the same scalar-extension map already used in the faithful complex matrix representation.
+
+### 2026-11-30: give the complex matrix ring its explicit type
+
+The fifth direct lifted-plane check isolates a definitional mismatch in the mapped negative identity, despite the ring-homomorphism equality having the same displayed matrix type. Replace the proof-local type abbreviation MC by Matrix J J ℂ in the faithful representation comparison and its identity matrices. This identifies the matrix operations directly without selecting an additional algebraic structure or changing the representation.
+
+### 2026-11-30: use the checked entrywise scalar-extension identity
+
+The explicit scalar-extension diagnostic reproduces the mismatch between the presentations of the matrix operations. Its second check verifies the desired equality by expressing both diagonal entries as the same conditional scalar, then checking the diagonal and off-diagonal cases. Use this checked entrywise argument in the lifted-plane proof. It proves precisely the mapped negative-identity equality already required there and introduces no additional assertion or assumption.
+
+### 2026-11-30: identify the consecutive indices in the Clifford volume
+
+The ninth direct compilation verifies SpinCoordinateRotation and reports the consecutive-index comparison in SpinCliffordVolumeRotation. Expand typeAConsecutivePairIndex in that comparison. Parenthesize the named complex quadratic form before accessing its orthogonality predicate, and permit the local half-turn product notation containing projections. Express its finite-dimensional parity proof through Fintype.card_fin. These changes retain the same Clifford volume, normalized phase, and half-turn character.
+
+### 2026-11-30: correct the type C weight and summand comparisons
+
+The eighth direct compilation reaches TypeCMixedExteriorHighestWeight. Make the order-dual inequality explicit in the triangular decomposition, and obtain a negative coordinate by applying the existing positive-coordinate lemma to the negated tuple. Expand the phase homomorphism and the conjugate scalar in the coordinate calculation. In the support argument, use only the selected coordinate equality and its two membership cases, avoiding simplification of the entire collection of weight hypotheses. Identify the transported summand differential before applying its intertwining equality. Expose both square-tensor actions, the finite coordinate embedding, and the defining square representation. Apply the existing coordinate-indicator sum before simplifying it into a cardinality. Specify the Cartan inclusion and the finite set in their shared lemmas. Import the current connected-group differential irreducibility theorem directly; its stated assumptions require connectedness, with no added compactness hypothesis. Permit arbitrary target-space universes in the two table-entry definitions, consistently with the stated arbitrary-space multiplicity comparison; this extends those definitions without restricting any theorem. The original highest weights, level bounds, representations, and hypotheses are retained.
+
+### 2026-11-30: correct the type C character-twist comparisons
+
+Retain the phase signs when transporting the compact generators: first identify their images under the differential of the covering projection, then use injectivity, instead of substituting into a curve together with its dependent identity proof. Use distinct names for the two normalizer subgroups, and parenthesize the projection notation before taking its kernel. Reverse a negative equality by applying negation. Compare smoothness and level assertions through the supplied representation equalities in their explicit goals. Keep the local level-comparison argument on the Type-valued spaces of the finite-dimensional representation category, so that its proof introduces no extra universe parameter; the public theorem and its category are unchanged. Make the signed-coordinate alternatives and Boolean projection equality explicit in the tuple classification. These corrections retain the complete character-twist, descent, and table-exhaustion assertions.
+
+### 2026-11-30: distinguish the transposition operator from the skew-matrix notation
+
+The tenth direct compilation verifies the spin-volume and covered-plane prerequisites. TypeBRightCompactWeylNecessity then reports a local binding named S that conflicts with its existing notation for the skew-matrix space. Name the transposition operator Sop within the triple-sign argument. The operator, its involution and braid identities, and the tensor relation are unchanged.
+
+### 2026-11-30: identify the remaining type C equalities explicitly
+
+In the phase calculation, distribute conjugation over the conditional scalar. Identify the two equal-degree exterior tensor actions through their definitions. Specify the signed-permutation domain of the projection to ordinary permutations. Express the complementary support cardinality as a natural-number subtraction before taking the negation of the initial-segment criterion. In the signed tuple argument, retain the Boolean case equality and simplify the associated disjunctions. Omit the unused compactness parameter from the common diagonal-differential lemma; its proof is the same evaluation on the stated imaginary tangent. Transport generator signs by applying injectivity separately to the two alternatives. Expand the composed Lie homomorphism when comparing the shifted highest weights, and cancel the two character twists using the explicit involution of inversion. The original exhaustion and existence assertions, their hypotheses, and their normalizer multiplicities are unchanged.
+
+### 2026-11-30: apply the rank-two tensor relation in its stated order
+
+In TypeBRightCompactWeylNecessity, retain both orientations of the three distinct-index hypotheses in the transposition calculation. First prove the tensor double-bracket equality, and then apply the equivalent exclusion of a common negative eigenvector to the two given eigenvector equalities. This retains the same triple-sign exclusion and the same classification.
+
+### 2026-11-30: specify the scalar ring and the covering kernel element
+
+Specify ℂ in the matrix-unit sl₂ triple used to prove dominance. After negating the covering differential, identify its Lie-equivalence presentation before substituting the two generator images. In the descent argument, name the distinguished kernel element directly in the stated inverse-image subgroup and compare both its character and representation values there. Apply the existing inverse-character cancellation theorem after explicitly identifying the double inverse character. These are comparisons of the original objects and do not change the covering group, the highest weights, or the assertions.
+
+### 2026-11-30: specify the subgroup generated by the full-turn endpoints
+
+The fourteenth direct compilation verifies the type A Weyl-necessity and converse-coordinate files. In the converse-integration file, specify Subgroup.closure of the stated two-pi endpoints as the subgroup parameter of specialOrthogonal_cover_ker_le_of_fullTurns. Its generating endpoints then belong to that subgroup by Subgroup.subset_closure. The kernel containment and all covering hypotheses are unchanged.
+
+### 2026-11-30: import the existing trivial-representation irreducibility theorem
+
+The fifteenth direct compilation verifies the converse-integration file and identifies one missing reference in TypeBRightCompactSingleFactorClassification. Import TrivialSphericalPetiteType, which already proves trivialComplexRepresentation_irreducible for every group. The zero-degree two-row case continues to use that existing theorem; no new proof, assumption, or admission is introduced.
+
+### 2026-11-30: declare the coordinate hypotheses explicitly in the three table-existence theorems
+
+The third focused declaration check makes the signed-row existence theorem available under its stated public name when its coordinate hypotheses are declared explicitly, and checks its unchanged proof. Apply that form to the signed, balanced, and degree-zero table-existence theorems. Keep the same coordinate hypotheses in the same parameter order, and locally omit the corresponding outer section variables so that no duplicate hypothesis is introduced. Retain the three statements, their docstrings, their proofs, and their full normalizer multiplicities. This corrects declaration availability without adding an assumption or admission.
+
+### 2026-11-30: distinguish the two table rows before the common twisting argument
+
+The sixteenth direct compilation makes all three table-existence declarations available. Supply the already assumed coordinate-phase smoothness to the balanced basis differential. Parenthesize the compact subgroup notation when proving that its identity belongs to it. Prove equality of the double inverse character by MonoidHom.ext, stopping at equality of units rather than extending once more to complex scalars. In the existence direction of the metaplectic table, choose the signed representative in the signed alternative and the balanced representative in the balanced alternative, then retain the common twisting and occurrence argument. Apply abs_le before the linear inequalities for the shifted weights, and simplify the false Boolean equality explicitly. Import CartanMultiplicityContainment for its existing equivalence between nontrivial multiplicity and containment; the mathematical hypotheses and full multiplicities are unchanged.
+
+### 2026-11-30: identify the inverse Lie equivalence and the complex quadratic form
+
+The seventeenth direct compilation verifies TypeBRightCompactSingleFactorClassification. Its row file reports the inverse Lie-equivalence coercion in the paired coordinate comparison and a lexical error in the complex quadratic-form name. Express the inverse as the Lie equivalence before applying its inverse identity. Give the complex quadratic form and its coordinate basis the names Qcomplex and bcomplex, and parenthesize Qcomplex in its orthogonality predicate. The form, basis, row coordinates, spin labels, and theorem statements are unchanged.
+
+### 2026-11-30: finish the indicator equality and transfer nontriviality in the required direction
+
+The eighteenth direct compilation verifies the common multiplicity-containment theorem and leaves two errors in TypeCMixedExteriorHighestWeight. In the balanced basis equality, distinguish membership in the two exterior subsets before simplifying the scalar action. For occurrence on the cover, apply Equiv.nontrivial to the equivalence from the covering multiplicity to the already nontrivial base multiplicity; its inverse has the wrong direction for that theorem. These changes prove the same phase weights and occurrence assertion with the same hypotheses.
+
+### 2026-11-30: normalize the paired-coordinate scalars and the spin-label parameters
+
+The nineteenth direct compilation reaches the scalar-extension equality in the paired coordinates and the now parsed complex Clifford argument. Split the two conditional scalar entries and check their values. Expand the two named complex quadratic-form and basis expressions when using the existing coordinate orthogonality and norm theorems. Normalize the MulEquiv-to-MonoidHom coercions in the transported intertwining equality. Quote the named J parameter in both Clifford exterior equivalences so that it is not parsed through the local index notation. The two proof-local transport arguments act on Type-valued representation spaces, as do the finite-dimensional representation category and the exterior models; state those local spaces as Type to avoid unused proof-only universe parameters. The public group universes, spin labels, and row assertions are unchanged.
+
+### 2026-11-30: prove the balanced scalar identity before applying it to the tensor
+
+The twentieth direct compilation leaves only the balanced basis equality in TypeCMixedExteriorHighestWeight. Its simplified double negation is expressed through two presentations of the tensor additive structure. Keep the scalar actions instead: combine them by smul_smul, identify their common integer indicator difference, prove I times minus I times that complex scalar equals the scalar, and apply equality of scalar actions. This proves the original eigenvalue equality without changing either additive structure, the basis, or the hypotheses.
+
+### 2026-11-30: supply the actual exterior-space finiteness in the spin-label proof
+
+The twenty-first direct compilation reaches both Clifford branches. Supply Module.Finite for the exterior space indexed by Fintype.card J / 2 by identifying that cardinality with the already finite exterior space indexed by (n + 1) / 2. Its eigenspaces then inherit finiteness. Resolve the two scalar signs by a named Boolean equality. Use Representation.asModule explicitly when obtaining a nonzero vector from irreducibility. Restrict simplification of the sign comparison to the two Boolean values and their scalar equality, instead of simplifying every hypothesis. In the odd case, apply the defining implication of TypeASpinLabel to rule out the true value. Identify the equivalence as the actual intertwining function before transporting the central scalar equality. These changes retain the same representations, labels, and arbitrary group universes.
+
+### 2026-11-30: apply the symplectic table through finite-dimensional coordinates
+
+The twenty-second direct compilation verifies TypeCMixedExteriorHighestWeight and reaches TypeCZeroPhaseMultiplicity. Express each dependent assertion indexed by Empty as a function that eliminates its given empty index. The public multiplicity theorem permits an arbitrary Type-valued finite-dimensional space, whereas FDRep.of takes a small representation space. Preserve the public theorem: use the finite basis to transport the representation to Fin (finrank ℂ V) → ℂ. Reuse the existing representation-equivalence smoothness theorem, the imaginary-differential intertwining theorem, the eigenvalue equivalence, and compactMultiplicityRepresentationCongr to transport both phase bounds and the entire Weyl multiplicity. Apply the checked highest-weight table there and transport irreducibility back. The reported 200000-heartbeat limit is replaced by the existing family scale of 1600000 for this theorem. No hypothesis or original vector-space generality is removed.
+
+### 2026-11-30: normalize the remaining type A notation references
+
+In the still unchecked final type A classification file, quote the named J parameter where J is a local index notation, and replace the three FDRep projection field references to asModule by Representation.asModule explicitly. These are the same notation corrections already required by the checked prerequisites; the mathematical statements and arguments are unchanged.
+
+### 2026-11-30: make the normalized-volume comparison declarations available
+
+The twenty-third row check leaves three errors. Compilation metadata confirms that the two normalized-volume comparisons in SpinCliffordVolumeRotation are absent, although the preceding file had returned success. State their existing covering and coordinate parameters explicitly, locally omitting the corresponding outer variables, as in the checked symplectic table declarations. Give the half-turn product notation explicit covering and plane-family arguments so that it refers to those declared parameters. Preserve both original mathematical statements and proofs. In the row file, prove finiteness directly from the exterior basis indexed by Fintype.card J / 2, and separate the reflexive Boolean cases from the two contradictory scalar-sign cases. No group, representation, or hypothesis is changed.
+
+### 2026-11-30: reuse the existing equivalence criterion for irreducibility
+
+The twenty-fourth direct compilation checks the dependent empty-family and coordinate-space corrections, and identifies the inaccessible equivalence criterion and the FDRep instance boundary. Make the already proved irreducible_equiv_iff in CompactMultiplicityIrreducibility public and import that source directly into TypeCZeroPhaseMultiplicity, rather than duplicating its proof. Identify the coordinate representation with its FDRep representation using FDRep.of_ρ' before installing its irreducibility instance. The generic representation-space statement, spectrum bounds, and full Weyl multiplicity remain unchanged.
+
+### 2026-11-30: bind the existing Clifford topology in the volume comparisons
+
+The twenty-fifth direct compilation elaborates the explicit volume-comparison headers and identifies the topology parameters needed by the spin-group homeomorphism. State the two already declared Clifford topology and module-topology instances explicitly before those parameters, omitting their outer counterparts locally. Retain the same topologies and hypotheses; none is added. The reported 200000-heartbeat limits in the newly checked comparison bodies are raised to the family scale of 1600000.
+
+### 2026-11-30: specify the permutation quotient in the balanced multiplicity
+
+The twenty-sixth direct compilation verifies the common irreducibility criterion and the arbitrary-space transport in the zero-phase theorem. In the balanced row, name the composite from the compact Weyl quotient through the signed permutation group to the ordinary permutation group before applying irreducible_comp_surjective_iff. Specify Fin n and k in the existing two-row irreducibility theorem. These are the original quotient and representation; the full multiplicity and all hypotheses are unchanged.
+
+### 2026-11-30: remove redundant outer volume parameters
+
+The twenty-seventh direct compilation reports that omitting the outer Clifford topology before its dependent module-topology instance prevents elaboration of the omission itself. Both volume theorems now bind all these parameters explicitly. Remove their redundant outer variable declaration and the two omission commands. Preserve each explicit theorem header, including the original topology assumptions, covering homomorphism, spin comparison, and plane coordinates. The mathematical statements and proofs are unchanged.
+
+### 2026-11-30: retain the hypothesis scope of the prescribed phase theorem
+
+The twenty-eighth direct compilation verifies the zero-phase theorem and identifies unused section assumptions in exists_typeC_metaplectic_coordinate_curves. Its proof does not use BoundarylessManifold IG G, T2Space G, or LieGroup IC ∞ KC, as confirmed by its declaration diagnostics. Omit these outer assumptions from that common coordinate-curve theorem. Its proof and explicitly stated hypotheses are unchanged, and the prescribed phase theorem can invoke it with precisely its original assumptions; no new geometric hypothesis is added to the conclusion or its callers.
+
+### 2026-11-30: identify inverse-image membership and the original structure morphism
+
+The thirtieth direct compilation verifies the prescribed phase-weight file. In TypeCOriginalGraphCartan, expand Subgroup.mem_comap in the centralizer comparison. Provide a local instance identifying geometric connectedness of the existing structure morphism G.X.hom with geometric connectedness written using G.X.left ↘ Spec RR. This is the same morphism under the already selected Over structure. The original group, its geometric assumptions, and all Cartan and table assertions are preserved.
+
+### 2026-11-30: install the geometric-connectedness comparison at its use
+
+The thirty-first check verifies the inverse-image comparison and the explicit structure-morphism instance. The original table proof still requests the alternate structure-morphism presentation when applying the compatible-torus theorem. Install that already proved instance locally at the beginning of the table proof, in place of the reverse comparison. Both presentations refer to G.X.hom; the statement and geometric assumptions remain unchanged.
+
+### 2026-11-30: identify the group-equivalence coercions and refresh the ordinary dependencies
+
+The thirty-second check passes the geometric-connectedness comparison and reaches the compact-image identification. Identify the continuous group equivalence in the exponential equality before applying hde at one. Specify its MonoidHom in Subgroup.mem_map_iff_mem. The same check reports an unknown matrixGroupLieDifferentialSmoothness constant from older compiled dependencies, and the final type A import reports an incompatible older exterior dependency. Neither failure calls for changing a mathematical assertion. Proceed to an ordinary five-target compilation on a fresh full source snapshot so that the dependencies are rebuilt from their current sources.
+
+### 2026-11-30: compare the real actions on finite subspaces in the locally finite differential
+
+The eighth ordinary compilation reports that IsSmoothLocallyFinite supplies smoothness with the canonical restricted real action, whereas the differential on a chosen subrepresentation uses its inherited real action. These actions are compatible restrictions of the same complex action. Apply the existing smoothFiniteRepresentation_change_realScalars when choosing the finite differential and when obtaining finite smooth subspaces from local finiteness. Keep the same finite subspaces and the same differential formula; all public statements and assumptions are unchanged. The eighth frozen snapshot remains immutable, and a fresh ordinary snapshot is required after these corrections.
+
+### 2026-11-30: apply the same real-action comparison to subspaces and quotients
+
+The eighth ordinary compilation also reports the canonical-versus-inherited real-action comparison in SmoothLocallyFiniteSubrepresentations. Apply smoothFiniteRepresentation_change_realScalars when passing finite smoothness into the injective-intertwiner theorem, and when placing its conclusion back into IsSmoothLocallyFinite. In the quotient proof, compare the chosen subspace's smoothness and the resulting range's smoothness through that same theorem. Keep the injections, quotient, finite ranges, and all original assertions unchanged.
+
+### 2026-11-30: give the quotient smoothness comparison its source type
+
+The thirty-third direct check verifies SmoothLocallyFiniteDifferential. In the quotient argument of SmoothLocallyFiniteSubrepresentations, the real-action comparison cannot infer its source action from a tactic hole. First state the existing coordinate proof as a typed smoothness assertion for the inherited real action on the same range. Then apply smoothFiniteRepresentation_change_realScalars to that assertion. The quotient, coordinate proof, and conclusion are unchanged.
+
+### 2026-11-30: correct the final type A references and local group instance
+
+The ninth ordinary compilation reaches TypeAGenuinePetiteClassification and reports the missing finite_preimage_of_finite reference, an unparenthesized local cover notation, and invalid local-instance syntax. Import CompactCartanFiniteness directly and reuse its existing finite-preimage theorem; this source is already in the current local dependency closure. Parenthesize the Co, Cc, and Kc notations before accessing their fields. Express the commutative structure on the same diagonal Cartan intersection by extending its existing Group instance with the unchanged diagonal-multiplication proof. No representation, multiplication, theorem statement, hypothesis, or admission is changed. The ninth snapshot remains immutable; after these source corrections, final verification requires a new ordinary snapshot and run.
+
+### 2026-11-30: identify the projected symplectic rotations and character compositions
+
+The ninth ordinary compilation verifies the original symplectic matrix and compact-image comparisons, then reports the remaining identifications in TypeCOriginalGraphCartan. State the projected rotation and half-determinant evaluations with the same underlying group maps before applying their existing equalities. Evaluate the sum of a single coordinate by Fintype.sum_pi_single' and Complex.ofReal_sum, and simplify the Boolean sign before the two exponential identities. Use MulEquiv.toMonoidHom_eq_coe and MulEquiv.coe_toMonoidHom when cancelling the finite-Cartan equivalence. These changes retain the original rotations, characters, covering group, hypotheses, and conclusions; no admission or new assumption is introduced. A new ordinary snapshot is required after these proof corrections.
+
+### 2026-11-30: compare the inducing restriction and use the original level-two bounds
+
+The thirty-fifth direct type A check reports an unreduced FDRep.of representation, an unreduced Cartan equivalence in an intertwining equality, and exhaustion of eight million heartbeats while inferring a weakened spectral bound. Express the first restriction using FDRep.of_ρ' and associativity of composition. Identify the homomorphism underlying the Cartan equivalence before applying its inverse identity in the intertwining argument, and identify the underlying linear map by Representation.Equiv.toLinearEquiv_toLinearMap and IntertwiningMap.toLinearMap_apply. For extension from the normalizer, take the level-two conditions directly from the original petite predicates, which already contain those conditions, rather than reconstructing them by weakening the three-halves bounds. Specify the three-halves target in the degree-zero branch. The theorem, inducing representations, bounds, and hypotheses are unchanged; the heartbeat limit is not raised. The type C check is independent and remains running on unchanged type C source.
+
+For the next type A diagnostic check, lower the local heartbeat limit to one million and enable the existing Lean profiling and reduction diagnostics. This is a temporary means of locating any remaining expensive inference after the preceding corrections. No theorem statement, hypothesis, or proof step is replaced. Remove the profiling options once the reported difficulty is identified; retain the smaller bound if it suffices for the completed proof.
+
+### 2026-12-01: normalize the two scalar exponents and compare characters pointwise
+
+The thirty-fifth direct type C check verifies the projected rotations, determinant squares, and single-coordinate sum. Its four remaining errors concern the two scalar exponentials and cancellation through the Cartan equivalence. In each Boolean case, state the scalar exponential explicitly before comparing its argument with the existing exponential identity. Prove the composition with the inverse Cartan equivalence pointwise, then reuse MonoidHom.cancel_right. Similarly, give the value of each transported root character by congrArg applied to the inverse identity, before comparing the quantified character assertions. These are the same characters and equivalences. The theorem and all its hypotheses remain unchanged; no admission is introduced.
+
+### 2026-12-01: transport the Cartan intertwiner by surjectivity and fix the quotient index
+
+The thirty-sixth type A check verifies the inducing restriction comparison and no longer exhausts its smaller heartbeat bound. For the remaining Cartan comparison, write each orthogonal Cartan element as the image under the given Cartan equivalence, using its surjectivity; then apply the original intertwining identity at that preimage and the two restriction equalities. This avoids reducing inverse homomorphism expressions. Specify Fin (r + 1) as the implicit type of Setoid.quotientBotEquiv, so that the product equivalence has its intended type before continuing the proof. The profiling has identified these points; remove the temporary tracing and diagnostic options and retain the one-million-heartbeat bound. Mathematical statements, representations, hypotheses, and quotient sets are unchanged.
+
+### 2026-12-01: retain unit-valued character equalities in the Cartan comparison
+
+The thirty-sixth direct type C check verifies both exponential identities. For the remaining composition equality, apply MonoidHom.ext directly, rather than recursive extensionality, so that its values remain units in the complex numbers and the existing congrArg equality has precisely the required type. Transfer the universal nonvanishing condition using forall_congr' and Iff.of_eq applied to the proved equality of character values. These are the same character functions and the same quantified condition; only their equality comparison is made explicit. The original statement and hypotheses remain unchanged.
+
+### 2026-12-01: specify the Cartan carrier and its distinguished kernel element
+
+The thirty-seventh type A check passes the intertwining and quotient-index comparisons and reaches the spin-label construction. Write the carrier of the Cartan intersection explicitly as the subtype in its local Group and CommGroup declarations; otherwise the notation for the intersection is inferred as an intersection of types. State explicitly that the existing covered-Cartan equivalence carries the distinguished kernel element to the distinguished kernel element, and prove it by equality of the two underlying subgroup elements. Apply the existing spin-label theorem to that equality. The Cartan subgroup, its multiplication, covering group, labels, and theorem statement are unchanged.
+
+Use the same explicit carrier notation in the two proof-local normalizer binders, whose subgroup notation is also an intersection. The normalizer, its elements, and the comparison homomorphism remain the original ones.
+
+### 2026-12-01: install the existing structure-morphism comparison before the type C consequence
+
+The original based-Weyl consequence assumes geometric connectedness written with G.X.left over the real base. Its first call to the original petite-table theorem uses geometric connectedness written with G.X.hom. The consequence already contains the comparison between these presentations, but installs it later in the proof. Move that same local comparison before its first use. This changes neither geometric hypothesis nor any assertion and introduces no new definition. The consequence remains unverified pending the successful original graph-Cartan check.
+
+### 2026-12-01: identify the covered Cartan inclusion and the degree-zero bound
+
+The thirty-eighth type A check reaches the final construction. Prove the equality between the Cartan inclusion through the orthogonal Cartan equivalence and the original subgroup inclusion once, by their equal underlying elements, and reuse that equality for the inducing restriction. After multiplying two diagonal matrices, apply commutativity to each scalar coordinate explicitly. State the normalizer preimage equality with subgroup comap notation before applying the existing normalizer and intersection comparisons. In degree zero, prove the three-halves bound on the original representation before passing to FDRep.of, using its finite smoothness witness and the existing spectral-bound monotonicity theorem. These are the same subgroup maps, scalar multiplication, representation, and spectral conditions. All original assertions and hypotheses are retained.
+
+### 2026-12-01: import the shared tensor pullback and transport intersection finiteness
+
+The thirty-ninth type A check reaches its final multiplicity comparison. The required normalizerTensorEquiv_pullback already exists in NormalizerTensorHom outside the selected reduction files; import and check that source instead of repeating the tensor argument. The current compiled metadata does not yet contain this declaration, so that shared source must be checked before the caller. Derive finiteness of the intersection of the two inverse-image subgroups from the same finite-preimage theorem and Subgroup.comap_inf. Parenthesize the A and K notations before field access in the normalizer equality. These changes use the original group, original intersection, and original tensor equivalence. No assertion, hypothesis, or admission is changed.
+
+### 2026-12-01: specify the final Weyl multiplicity equivalence
+
+The fortieth direct check verifies NormalizerTensorHom and reaches the final type A comparison with only two unparenthesized w references followed by an inference timeout. Parenthesize both references to the given Weyl equivalence. Give the final multiplicity equivalence its existing target type explicitly before composing it with the self-duality equivalence. This is exactly the Weyl multiplicity conclusion already required by TypeAGenuinePetiteDegreeWitness, with the same action and representation. The spectral and highest-weight assertions, hypotheses, and heartbeat bound are unchanged.
+
+### 2026-12-09: compare restricted real actions in compact orbit arguments
+
+Apply `smoothFiniteRepresentation_change_realScalars` to the finite-dimensional smooth subspace supplied by smooth local finiteness before using its orbit smoothness or differential. The restricted real action and the inherited subspace action are the two presentations already compared by that theorem. Apply the existing finite-orbit differentiation theorem to the inclusion and its composition with the given intertwiner, and compose the resulting equalities directly. The representations, maps, theorem statements, hypotheses, and admissions are unchanged.
+
+### 2026-12-09: retain the source-size bound after consolidation
+
+The consolidated type A lifted-plane source and type C exterior highest-weight source exceed the existing 1000-line bound. Separate the orthogonal double-cover comparison from the lifted-plane arguments. Separate the type C matrix-weight arguments, linear compact table and exhaustion, and metaplectic determinant-twist table at their existing section boundaries. Preserve all public declaration names, statements, proofs, and mathematical hypotheses. The later sections import the earlier sections, and the existing consumers import the section containing the assertions they require. This changes only the distribution of the existing assertions among their mathematical source modules.
+
+### 2026-12-09: include the published classification and group the induction prerequisites
+
+The default root must include the already published `OriginalClassicalPetiteClassification`. Its prerequisites do not import the default root, so the additional import introduces no circular dependence. Group the existing imports concerning Levi subgroups, parabolic subgroups, induced representations, principal series, and Harish–Chandra modules in the import-only `InducedRepresentations` catalogue. The main real-covering-group catalogue imports that catalogue and retains every other import. This keeps each changed source within the existing 1000-line bound. No definition, assertion, proof, or mathematical hypothesis changes.
+
+The same inclusion check identifies five further published prerequisites outside the default root: `ComponentCharacterExtension`, `GeometricBorelDistinguishedRestriction`, `OriginalLinearPrincipalSeriesRestriction`, `SphericalFPP.OriginalCartanRankOne`, and `SphericalFPP.SplitLinearFPP`. Include these modules as well. Their combined prerequisite closure does not import the default root. Every module cited by a published knowledge entry is then included in the single default compilation.
+
+### 2026-12-10: compare original root homomorphisms pointwise
+
+In `original_compact_rootRotation_signed_projected_conjugation`, the adjoint Lie equivalence is injective, so its composition with the given nonzero normalized root homomorphism is nonzero. Use `DFunLike.ext` to compare the two Lie algebra homomorphisms at an arbitrary element before applying this injectivity. This makes the element in the existing comparison explicit. The original torus, Cartan subalgebra, root homomorphism, rotations, hypotheses, and signed conjugation conclusion are unchanged.
+
+Apply the same pointwise comparison in `exists_original_component_root_family`: use `DFunLike.ext` and introduce the argument explicitly when deducing nonvanishing of the restricted homomorphism from nonvanishing of the original homomorphism. The restriction map, root embedding, hypotheses, and conclusions remain unchanged.
+
+Use the identical argument in `exists_reference_normalizedRootRotations` when transporting a nonzero root homomorphism through the specified Lie algebra isomorphism. The isomorphism, original homomorphisms, normalized rotations, and all hypotheses and conclusions are retained.
+
+### 2026-12-10: retain the type D normalizer comparisons after shortening
+
+In `TypeDSpinSingleFactorNormalizer`, import `NormalizerTensorHom` explicitly for the existing pullback equivalence. Replace the retired inverse-image helper by `typeA_diagonalCartan_comap_specialOrthogonal` and `typeACompactOrthogonalCover_project_in_ambient`, which identify the same diagonal signs and the unchanged covering projection. Preserve the groups, maps, representations, hypotheses, and conclusions.
+
+For `exists_typeA_compact_polar_deformation`, specialize `exists_squarePolarFactor_of_positive_roots` to the standard inclusion of the special linear group into invertible matrices and the inverse-transpose involution. Positive square roots have determinant one; the returned positive semidefinite factor is positive definite because it is invertible. This supplies exactly the former square-polar-factor hypotheses without restoring a duplicate construction or changing the deformation assertion.
+
+Retain `typeACompactOrthogonalCover_isCoveringMap`, used by the covering type D tables, in `TypeACompactCoverComparison`. Its original assertion follows directly by restricting the given covering projection to the compact inverse image and composing with the existing orthogonal homeomorphism. Every remaining caller imports this comparison module. No prerequisite of `OriginalCartanLatticeCenter` changes.
+
+### 2026-12-10: compare restrictions along the prescribed Cartan inclusion
+
+In the simply laced constituent argument, give the supplied restriction equality the explicit type `τ₀.comp iM = δ'.obj.ρ` before applying it to the equivalence of restricted representations. The prescribed Cartan inclusion is definitionally the subgroup inclusion in the supplied equality. The inducing representations, maps, hypotheses, and petite Weyl conclusion remain unchanged.
+
+The realization direction uses the identical comparison with the original inducing representation: explicitly type the supplied equality as `τ₀.comp iM = δ.ρ` before rewriting. This preserves both directions of the constituent assertion with their original maps and hypotheses.
+
+### 2026-12-10: reuse the exterior tensor instances across the type C modules
+
+The type C split retains the additive group and complex scalar multiplication of the exterior tensor product in `TypeCMixedExteriorHighestWeight`. The subsequent symplectic and metaplectic table modules use those same two instances locally instead of declaring their names a second time. No carrier, scalar action, representation, statement, or mathematical hypothesis changes.
+
+### 2026-12-10: specialize the type D basis theorem at the existing rank bound
+
+The signed-reflection basis theorem requires rank at least three. Its reference-group application retains the original rank-at-least-four hypothesis and supplies the required weaker bound by transitivity of the natural-number order. The root system, basis, reflection action, hypotheses, and spherical petite conclusion are unchanged.
+
+
+### 2026-12-10: compare real actions in Harish–Chandra compact differentials
+
+Apply `smoothFiniteRepresentation_change_realScalars` to a finite-dimensional invariant subrepresentation chosen from smooth local finiteness before evaluating its compact differential. The canonical restricted real action and the inherited subspace action give the same complex representation. Use the existing comparison in covering transport and the corresponding parabolic compact identities. Preserve the chosen subrepresentation, group maps, Lie algebra actions, hypotheses, and conclusions.
+
+The same comparison applies to the finite compact orbit of `D z f - c • f` in central evaluation propagation. Compare its smoothness certificates before applying the finite differential and connected-orbit propagation theorems. The actual induced functions, evaluation map, central action, and scalar conclusion are unchanged.
+
+### 2026-12-11: retain the classified root-length theorem in the type D application
+
+The original type D genuine petite assertion uses the existing theorem `Langlands.RootData.rootLength_eq_of_hasCartanType_isSimplyLaced`. Import its mathematical source `ClassifiedRootLengths` explicitly. The original root system, base, positive form, type D Cartan identification, hypotheses, and conclusions remain unchanged. No new mathematical definition or assumption is introduced.
+
+### 2026-12-11: reconcile published inline references with the shortened proofs
+
+The type A Cartan comparison is already part of `exists_typeASpecialLinearGraph_on_originalIdentityComponent`, and the type C zero-total-weight conclusion is included in `typeC_sphericalMultiplicity_irreducible_of_spherical_phase_bounds`. Cite these retained assertions in Section 10 and remove the retired type A helper from the staged declaration list without changing its staged status.
+
+The published Section 5 prose and infinitesimal-character entry cite `exists_original_geometric_principalSeries_infinitesimal_character`, but its module was omitted from the default root because that citation was not listed among the entry's principal declarations. Include this existing module in the single default root, add its matching principal reference and marker, and verify its four previously omitted modules. Its original torus, Borel, covering, uniform projection, inducing representations, parameter quantifiers, and hypotheses remain unchanged.
+
+The first check of `CoveringBorelInfinitesimalCharacter` reached Lean's default 200000-heartbeat elaboration limit. Give its existing principal declaration the same local 2500000-heartbeat allowance as the original geometric application. This changes only the verification allowance; the statement, proof, and hypotheses remain unchanged.

@@ -1,5 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPetiteWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteFamilyExhaustion
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
 
 /-!
 # Exhaustion and detection for the linear symplectic petite table
@@ -18,6 +17,8 @@ open Matrix Representation
 open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
+
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
 
 attribute [local instance] LieRing.ofAssociativeRing
 
@@ -38,15 +39,11 @@ local notation "β" => (typeCCompactCoordinatePhase (ι := J))
 local notation "Z" => (fun i : J ↦ rootCompactGenerator (I := I) (β i)
   (typeCCompactCoordinatePhase_zero i))
 
-local instance symplecticExhaustionRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] : Module ℝ X :=
-  Module.restrictScalars ℝ ℂ X
-local instance symplecticExhaustionScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] : IsScalarTower ℝ ℂ X :=
-  IsScalarTower.restrictScalars ℝ ℂ X
-
-local instance symplecticExhaustionRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
-
 local notation "𝔨" => GroupLieAlgebra I K
+
+section Connected
+
+variable [ConnectedSpace ↥(symplecticOrthogonalSubgroup (Fin n))]
 
 set_option maxHeartbeats 500000
 /-- Every spherical petite compact representation has one of the three
@@ -123,6 +120,8 @@ theorem symplectic_petite_nonnegative_of_table_exhaustion
     (symplectic_spherical_petite_highestWeight_exhaustion e he hs α hsα h0α hα
       R hphase hshort τ hτ hi hpet)
 
+end Connected
+
 local notation "Sp" => (Matrix.symplecticGroup J ℝ : Type _)
 local notation "N" => (show Subgroup Sp from K ⊓ Subgroup.normalizer (A : Set Sp))
 local notation "W" => (↥N ⧸ (A).subgroupOf N)
@@ -181,8 +180,13 @@ theorem lemma12_4_proved_with_theorem13_23
     IsSymplecticPetiteTableEntry (I := I) e (fun a ↦ rootCompactGenerator (I := I) (γ a) (h₀ a)) (symplecticBalancedHighestWeight 0)
       (Representation.trivial ℂ W ℂ) ∧
     (IsUnitarizable ρ σ ↔ IsNonnegativeOnSymplecticPetiteFamily (I := I) e ρ B) := by
-  refine ⟨exists_symplecticEven_petite_with_signedSubset e he hEntry hβ γ hγ h₀ p q hpq c hc hExp,
-    exists_symplecticBalanced_petite_with_twoRow e he hEntry hβ γ hγ h₀ p q hpq c hc hExp,
+  letI : ConnectedSpace ↥K :=
+    connectedSpace_symplecticOrthogonalSubgroup_of_continuous_entries
+      (fun i j ↦ (hEntry i j).continuous)
+  refine ⟨fun s k hk ↦
+      (exists_symplecticEven_petite_with_signedSubset_phaseBounds e he hEntry hβ γ hγ h₀ p q hpq c hc hExp s k hk).toTableEntry,
+    fun k hk ↦
+      (exists_symplecticBalanced_petite_with_twoRow_phaseBounds e he hEntry hβ γ hγ h₀ p q hpq c hc hExp k hk).toTableEntry,
     exists_symplecticZero_petite_with_trivialWeyl e he hEntry hβ γ hγ h₀ p q hpq c hc hExp, ?_⟩
   refine ⟨?_, fun h ↦ h13_23 ?_⟩
   · intro hunit τ hτ hi hm x hx

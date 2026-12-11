@@ -42,22 +42,6 @@ theorem mem_rootSpace_sl2F_of_involution
     _ = -θ ((-α X) • φ sl2E) := by rw [neg_lie, he, neg_smul]
     _ = (-α) X • φ sl2F := by rw [map_smul, hF, smul_neg]; rfl
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-/-- Every real trace-zero two-by-two matrix is the indicated linear combination
-of the standard generators. -/
-theorem sl2_eq_generator_sum (X : SpecialLinear.sl (Fin 2) ℝ) :
-    X = X.val 0 0 • sl2H + X.val 0 1 • sl2E + X.val 1 0 • sl2F := by
-  have ht : Matrix.trace X.val = 0 := X.property
-  have hdiag : X.val 1 1 = -X.val 0 0 := by
-    rw [Matrix.trace, Fin.sum_univ_two] at ht
-    change X.val 0 0 + X.val 1 1 = 0 at ht
-    linarith
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2H, sl2E, sl2F, SpecialLinear.val_singleSubSingle,
-      SpecialLinear.val_single, Matrix.single, hdiag]
 
 
 end Langlands.RealCoveringGroups

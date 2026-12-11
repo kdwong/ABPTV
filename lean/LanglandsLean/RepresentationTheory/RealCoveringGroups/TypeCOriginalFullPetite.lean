@@ -40,7 +40,7 @@ type C split linear group of positive rank, for each pseudospherical
 Cartan character. The Weyl isomorphism is specified by all the original
 quarter turns and works for every simple base.
 
-Blueprint: unitary_shimura.type_c_phase_highest_weights
+Blueprint: unitary_shimura.type_c_spherical_multiplicity_from_table
 -/
 theorem exists_typeCOriginalFull_petite_iff_and_individual
     [IsKilling ℝ Lie[G]] (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)

@@ -1,18 +1,14 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCRotationDeterminantFromCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EndpointPeriods
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDiagonalRecovery
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCMetaplecticPetite
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalGraphCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCBasedWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCHalfDeterminantLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedWeylReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticAlignedCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticAlignedCompact
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticCompactCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPrescribedRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticTableStatement
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticPrescribedFullTurns
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPseudosphericalCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
@@ -166,6 +162,7 @@ theorem exists_original_typeC_metaplecticPetiteTable_and_basedWeyl_recovered
                           RootPairing.weylGroup.ofIdx Q α) := by
   classical
   intro hG ϑ hϑ θ hθ hc B₀ hB n eSp J B A₀ K₀ M₀ A K
+  let : GeometricallyConnected G.X.hom := ‹GeometricallyConnected (G.X.left ↘ Spec R)›
   obtain ⟨eG, hA, hK, nA, nK, cA, cK, H⟩ :=
     exists_original_typeC_metaplecticPetiteTable G C hp hG ϑ hϑ θ hθ hc B₀ hB n eSp
   let D := symplecticCoverOfEquiv C eG.toMulEquiv
@@ -191,7 +188,6 @@ theorem exists_original_typeC_metaplecticPetiteTable_and_basedWeyl_recovered
     (preimage_proj_isCoveringMap C K₀ hp).continuous
   let : IsTopologicalGroup (S ⟶ G.X) := topologicalGroup_of_lieGroup (Chart G) ∞
   let : Smooth (G.X.left ↘ Spec R) := ‹Smooth G.X.hom›
-  let : GeometricallyConnected G.X.hom := ‹GeometricallyConnected (G.X.left ↘ Spec R)›
   have hGobj : Grp.mk (G.X.left.asOver (Spec R)) = G := rfl
   have hsimple : IsGeometricallyAlmostSimple ℝ ℂ G := hGobj ▸ hG.isGeometricallyAlmostSimple
   have hsplit : HasSplitMaximalTorus ℝ ℂ G := hGobj ▸ hG.hasSplitMaximalTorus
@@ -214,7 +210,7 @@ theorem exists_original_typeC_metaplecticPetiteTable_and_basedWeyl_recovered
     rw [← hY']
     exact mfderiv_neg_on_borelThetaIntersection G P hP.1 hT ϑ hϑ θ hθ B hA₀ hc
       hCartanLie.1 hs Y
-  obtain ⟨d, hExp⟩ := exists_symplecticLieEquiv_of_continuous_group_iso (Chart G) eG
+  obtain ⟨d, _, _, _, _, hExp⟩ := exists_symplecticLieEquiv_of_continuous_group_iso (Chart G) eG
   have hdiag := typeC_diagonalLieCartan_of_groupComparison A₀ a hCartanLie eG hA d hExp
   let p := D.proj.subgroupComap K
   let b := C.proj.comp (C.preimage K₀).subtype

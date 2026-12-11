@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCExteriorTensorDiagonal
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -44,6 +45,45 @@ local notation "T[" k "]" => (signedSubsetRepresentation (ι := ι) k).comp
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
+/-- Squared normalizer coefficients give the signed-subset action on a square exterior tensor. -/
+-- Deliberately unmarked: this is the common fixed-space equivalence for the
+-- defining and conjugate defining exterior tensor squares.
+def typeCCompactSquareTensorFixedEquiv (B : KC →* Matrix ι ι ℂ) (k : ℕ)
+    (hdiag : ∀ x : V[k], (∀ g : KC, g.val.val.IsDiag →
+      matrixExteriorTensorRepresentation B k g x = x) ↔ x ∈ exteriorTensorDiagonalSubspace k)
+    (hentries : ∀ g : N, let s := typeCCompactNormalizerSignedPermutation g
+      ∃ d : ι → ℂ, (∀ i, d i * d i = ((s.left (s.right i) : ℤ) : ℂ)) ∧
+        ∀ i j, B (inc g) i j = if i = s.right j then d j else 0) :
+    ((compactNormalizerTypeRestriction A KC
+      (matrixExteriorTensorRepresentation B k)).quotientToInvariants D).Equiv T[k] := by
+  let r := matrixExteriorTensorRepresentation B k
+  let U := exteriorTensorDiagonalSubspace (ι := ι) k
+  let J := Representation.invariants ((compactNormalizerTypeRestriction A KC r).comp (D).subtype)
+  have hfixed (x : V[k]) : x ∈ J ↔ x ∈ U := by
+    rw [← hdiag]
+    constructor
+    · intro h g hg; exact h ⟨⟨g.val, g.property, (A).le_normalizer hg⟩, hg⟩
+    · intro h m; exact h (inc m.val) m.property
+  let e := LinearEquiv.ofEq J U (Submodule.ext hfixed)
+  refine Representation.Equiv.mk (e.trans (exteriorTensorDiagonalFixedEquiv k)) ?_
+  intro q; obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
+  apply LinearMap.ext; intro x
+  let s := typeCCompactNormalizerSignedPermutation g
+  obtain ⟨d, hd, hB⟩ := hentries g
+  have hcol (j : ι) : (B (inc g)).toLin' (Pi.basisFun ℂ ι j) =
+      d j • Pi.basisFun ℂ ι (s.right j) := by
+    funext i
+    rw [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one, Matrix.col_apply, hB]
+    by_cases hij : i = s.right j <;> simp [hij, s, Pi.basisFun_apply]
+  change exteriorTensorDiagonal k
+      (TensorProduct.map (exteriorPower.map k (B (inc g)).toLin')
+        (exteriorPower.map k (B (inc g)).toLin') x.val) =
+    signedSubsetRepresentation k (typeCCompactWeylEquiv (QuotientGroup.mk g))
+      (exteriorTensorDiagonal k x.val)
+  rw [typeCCompactWeylEquiv_mk]
+  exact LinearMap.congr_fun (exteriorTensorDiagonal_intertwines_signedSubset
+    k s d (B (inc g)).toLin' hcol hd) x.val
+
 /-- The Weyl action on the Cartan-fixed vectors in the exterior tensor
 square of the defining compact symplectic representation is the signed
 subset representation.
@@ -51,48 +91,10 @@ subset representation.
 Blueprint: unitary_shimura.type_c_exterior_tensor_weyl
 -/
 def typeCCompactExteriorTensorFixedEquiv (k : ℕ) :
-    Representation.Equiv (Representation.quotientToInvariants rN[k] D) T[k] := by
-  let U := exteriorTensorDiagonalSubspace (ι := ι) k
-  let J := Representation.invariants (k := ℂ) (V := V[k]) ((rN[k]).comp (D).subtype)
-  have hfixed (x : V[k]) : x ∈ J ↔ x ∈ U := by
-    rw [← symplecticCompactExteriorTensor_fixed_diagonal_iff]
-    constructor
-    · intro h g hg
-      let n : N := ⟨g.val, g.property, (A).le_normalizer hg⟩
-      let m : D := ⟨n, hg⟩
-      exact h m
-    · intro h m
-      exact h (inc m.val) m.property
-  let e : J ≃ₗ[ℂ] U :=
-    { toFun := fun x ↦ ⟨x.val, (hfixed x.val).mp x.property⟩
-      invFun := fun x ↦ ⟨x.val, (hfixed x.val).mpr x.property⟩
-      left_inv := fun x ↦ Subtype.ext rfl
-      right_inv := fun x ↦ Subtype.ext rfl
-      map_add' := fun _ _ ↦ Subtype.ext rfl
-      map_smul' := fun _ _ ↦ Subtype.ext rfl }
-  refine Representation.Equiv.mk (e.trans (exteriorTensorDiagonalFixedEquiv k)) ?_
-  intro q
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective q
-  apply LinearMap.ext
-  intro x
-  let s := typeCCompactNormalizerSignedPermutation g
-  let B := symplecticOrthogonalComplexMatrix (inc g)
-  change exteriorTensorDiagonal k
-      (TensorProduct.map (exteriorPower.map k B.toLin') (exteriorPower.map k B.toLin') x.val) =
-    signedSubsetRepresentation k (typeCCompactWeylEquiv (QuotientGroup.mk g))
-      (exteriorTensorDiagonal k x.val)
-  rw [typeCCompactWeylEquiv_mk]
-  obtain ⟨d, hd, hB⟩ := typeCCompactNormalizerSignedPermutation_entries g
-  have hcol (j : ι) : B.toLin' (Pi.basisFun ℂ ι j) =
-      d j • Pi.basisFun ℂ ι (s.right j) := by
-    funext i
-    rw [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one, Matrix.col_apply]
-    have hentry : B i j = if i = s.right j then d j else 0 := hB i j
-    rw [hentry]
-    by_cases hij : i = s.right j
-    · simp [hij, Pi.basisFun_apply]
-    · simp [hij, Pi.basisFun_apply]
-  exact LinearMap.congr_fun (exteriorTensorDiagonal_intertwines_signedSubset k s d B.toLin' hcol hd) x.val
+    Representation.Equiv (Representation.quotientToInvariants rN[k] D) T[k] :=
+  typeCCompactSquareTensorFixedEquiv symplecticOrthogonalComplexMatrix k
+    (symplecticCompactExteriorTensor_fixed_diagonal_iff k)
+    typeCCompactNormalizerSignedPermutation_entries
 
 
 omit [Fintype ι] [DecidableEq ι] [LinearOrder ι] in
@@ -150,6 +152,29 @@ def signedSubsetRepresentationSelfDual (k : ℕ) :
   simpa only [hy] using hB x (ρ g⁻¹ y)
 
 set_option backward.isDefEq.respectTransparency false in
+/-- A self-dual fixed representation determines the full spherical multiplicity. -/
+-- Deliberately unmarked: this passes from the specified fixed-space
+-- equivalence to the corresponding contravariant spherical multiplicity.
+def typeCCompactSphericalEquiv_of_fixedEquiv {X Y B : Type*}
+    [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y] [Group B]
+    (ρ : Representation ℂ KC X) (τ : Representation ℂ B Y)
+    (q : (↥N ⧸ D) →* B) (b : τ.Equiv τ.dual)
+    (j : ((compactNormalizerTypeRestriction A KC ρ).quotientToInvariants D).Equiv (τ.comp q)) :
+    (compactMultiplicityRepresentation (μ := ρ) (trivial_comp_cartan_inclusion A KC)).Equiv
+      (τ.comp q) := by
+  letI : Finite ↥(A ⊓ KC) := finite_typeCCompactCartanIntersection
+  let e := (normalizerCartanIntersectionEquiv A KC).trans (MulEquiv.subgroupCongr (inf_comm KC A))
+  letI : Finite ↥D := Finite.of_equiv ↥(A ⊓ KC) e.symm.toEquiv
+  letI : Fintype ↥D := Fintype.ofFinite _
+  letI : Invertible (Fintype.card ↥D : ℂ) :=
+    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
+  let h : Representation.Equiv (τ.comp q) (Representation.dual (τ.comp q)) :=
+    Representation.Equiv.mk b.toLinearEquiv (fun w ↦ by
+      simpa only [MonoidHom.comp_apply, Representation.dual_apply, map_inv]
+        using b.isIntertwining' (q w))
+  exact (sphericalCompactMultiplicityEquivDualInvariants A KC ρ).trans
+    ((representationContragredientEquiv j).trans h.symm)
+
 /-- The spherical multiplicity of the compact symplectic exterior tensor
 square is the signed subset representation of the actual compact Weyl quotient.
 
@@ -158,30 +183,10 @@ Blueprint: unitary_shimura.type_c_exterior_tensor_weyl
 def typeCCompactExteriorTensorSphericalEquiv (k : ℕ) :
     Representation.Equiv
       (compactMultiplicityRepresentation (μ := r[k]) (trivial_comp_cartan_inclusion A KC))
-      T[k] := by
-  letI : Finite ↥(A ⊓ KC) := finite_typeCCompactCartanIntersection
-  let e := (normalizerCartanIntersectionEquiv A KC).trans (MulEquiv.subgroupCongr (inf_comm KC A))
-  letI : Finite ↥D := Finite.of_equiv ↥(A ⊓ KC) e.symm.toEquiv
-  letI : Fintype ↥D := Fintype.ofFinite _
-  letI : Invertible (Fintype.card ↥D : ℂ) :=
-    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
-  let f := sphericalCompactMultiplicityEquivDualInvariants A KC r[k]
-  let j := representationContragredientEquiv (typeCCompactExteriorTensorFixedEquiv (ι := ι) k)
-  let b := signedSubsetRepresentationSelfDual (ι := ι) k
-  let ρ := signedSubsetRepresentation (ι := ι) k
-  let q := (typeCCompactWeylEquiv (ι := ι)).toMonoidHom
-  let h : Representation.Equiv T[k] (Representation.dual T[k]) :=
-    Representation.Equiv.mk b.toLinearEquiv (fun w ↦ by
-      apply LinearMap.ext
-      intro x
-      apply LinearMap.ext
-      intro y
-      have he := LinearMap.congr_fun
-        (b.toIntertwiningMap.isIntertwining ρ ρ.dual (q w) x) y
-      change b (ρ (q w) x) y = b x (ρ (q w)⁻¹ y) at he
-      change b (ρ (q w) x) y = b x (ρ (q w⁻¹) y)
-      rw [map_inv, he])
-  exact f.trans (j.trans h.symm)
+      T[k] :=
+  typeCCompactSphericalEquiv_of_fixedEquiv r[k] (signedSubsetRepresentation k)
+    (typeCCompactWeylEquiv (ι := ι)).toMonoidHom (signedSubsetRepresentationSelfDual k)
+    (typeCCompactExteriorTensorFixedEquiv k)
 
 
 /-- For every degree at most the number of coordinates, the spherical

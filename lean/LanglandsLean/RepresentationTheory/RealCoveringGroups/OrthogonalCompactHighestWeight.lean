@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicHighestWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
@@ -34,26 +35,8 @@ local instance orthogonalCompactHighestWeightRegularity : LieGroup I (minSmoothn
   LieGroup.of_le (n := ∞) ENat.LEInfty.out
 
 set_option backward.isDefEq.respectTransparency false in
-omit [IsTopologicalGroup K] [ConnectedSpace K] [CompactSpace K] in
-private theorem complexified_differential_natural
-    (hV : Module.Finite ℂ V) (hU : Module.Finite ℂ U)
-    (ρ : Representation ℂ K V) (σ : Representation ℂ K U)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hσ : IsSmoothFiniteRepresentation (I := I) hU σ)
-    (f : ρ.IntertwiningMap σ) (X : 𝔨ℂ) (v : V) :
-    f (complexifiedFiniteRepresentationLieHom hV ρ hρ X v) =
-      complexifiedFiniteRepresentationLieHom hU σ hσ X (f v) := by
-  induction X using TensorProduct.induction_on with
-  | zero => simp
-  | tmul c X =>
-    simp only [complexifiedFiniteRepresentationLieHom_apply,
-      complexifiedFiniteRepresentationDifferential_tmul, LinearMap.smul_apply, map_smul]
-    exact congrArg (c • ·) (finiteRepresentationDifferential_natural_of_intertwining (I := I)
-      hU hV σ ρ hσ hρ f.toLinearMap (f.isIntertwining ρ σ) X v)
-  | add X Y hX hY => simp only [map_add, LinearMap.add_apply, hX, hY]
-
-set_option backward.isDefEq.respectTransparency false in
-omit [ConnectedSpace K] [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V] in
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ K]
+  [ConnectedSpace K] [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V] in
 /-- A common eigenline for the complexified differential generates a simple
 submodule under the compact group action.
 
@@ -63,8 +46,8 @@ theorem isSimpleModule_span_of_complexified_weight_line {J : Type*}
     (hU : Module.Finite ℂ U) (σ : Representation ℂ K U)
     (hσ : IsSmoothFiniteRepresentation (I := I) hU σ) (X : J → 𝔨ℂ) (weight : J → ℂ)
     (u : U) (hu : u ≠ 0)
-    (he : ∀ j, complexifiedFiniteRepresentationLieHom hU σ hσ (X j) u = weight j • u)
-    (hline : ∀ w, (∀ j, complexifiedFiniteRepresentationLieHom hU σ hσ (X j) w =
+    (he : ∀ j, complexifiedFiniteRepresentationDifferential hU σ hσ (X j) u = weight j • u)
+    (hline : ∀ w, (∀ j, complexifiedFiniteRepresentationDifferential hU σ hσ (X j) w =
       weight j • w) → w ∈ ℂ ∙ u) :
     IsSimpleModule ℂ[K] (ℂ[K] ∙ σ.asModuleEquiv.symm u) := by
   let x := σ.asModuleEquiv.symm u
@@ -99,7 +82,8 @@ theorem isSimpleModule_span_of_complexified_weight_line {J : Type*}
   have hπ : π u ∈ ℂ ∙ u := by
     apply hline
     intro j
-    have hn := complexified_differential_natural hU hU σ σ hσ hσ π (X j) u
+    have hn := complexifiedFiniteRepresentationDifferential_natural_of_intertwining
+      hU hU σ σ hσ hσ π.toLinearMap (π.isIntertwining σ σ) (X j) u
     rw [he, map_smul] at hn
     exact hn.symm
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hπ
@@ -193,27 +177,7 @@ theorem isIrreducible_orthogonal_differential
     letI : LieRingModule L V := LieRingModule.compLieHom V d
     letI : LieModule ℂ L V := LieModule.compLieHom V d
     LieModule.IsIrreducible ℂ L V := by
-  let A := complexifiedFiniteRepresentationLieHom hV ρ hρ
-  let : LieRingModule 𝔨ℂ V := LieRingModule.compLieHom V A
-  let : LieModule ℂ 𝔨ℂ V := LieModule.compLieHom V A
-  let : LieModule.IsIrreducible ℂ 𝔨ℂ V := isIrreducible_complexifiedFiniteRepresentation hV ρ hρ
-  intro d
-  let : LieRingModule L V := LieRingModule.compLieHom V d
-  let : LieModule ℂ L V := LieModule.compLieHom V d
-  let : Nontrivial V := IsSimpleModule.nontrivial ℂ[K] ρ.asModule
-  apply LieModule.IsIrreducible.mk
-  intro S hS
-  let T : LieSubmodule ℂ 𝔨ℂ V :=
-    { S.toSubmodule with
-      lie_mem := fun {X v} hv ↦ by
-        have h := S.lie_mem (x := e X) hv
-        change A (e.symm (e X)) v ∈ S.toSubmodule at h
-        rwa [e.symm_apply_apply] at h }
-  have hT : T ≠ ⊥ := fun he ↦ hS (LieSubmodule.toSubmodule_injective
-    (congrArg (fun U : LieSubmodule ℂ 𝔨ℂ V ↦ U.toSubmodule) he))
-  exact LieSubmodule.toSubmodule_injective
-    (congrArg (fun U : LieSubmodule ℂ 𝔨ℂ V ↦ U.toSubmodule)
-      ((eq_bot_or_eq_top T).resolve_left hT))
+  exact isIrreducible_finiteRepresentationDifferential_of_lieEquiv hV ρ hρ e
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2000000 in
@@ -279,7 +243,8 @@ theorem exists_orthogonalCompactIntertwiner_of_highestWeight_line
   have hy : y ≠ 0 := fun he ↦ hu (by rw [← hjy, he, map_zero])
   let A := (complexifiedFiniteRepresentationLieHom hSfin τ hτ).comp e.symm.toLieHom
   have hnat (X : L) (z : S) : j (A X z) = F X (j z) :=
-    complexified_differential_natural hSfin hU τ σ hτ hσ j (e.symm X) z
+    complexifiedFiniteRepresentationDifferential_natural_of_intertwining hU hSfin σ τ hσ hτ
+      j.toLinearMap (j.isIntertwining τ σ) (e.symm X) z
   let : LieRingModule L V := LieRingModule.compLieHom V D
   let : LieModule ℂ L V := LieModule.compLieHom V D
   let : LieRingModule L S := LieRingModule.compLieHom S A
@@ -298,20 +263,8 @@ theorem exists_orthogonalCompactIntertwiner_of_highestWeight_line
       refine ⟨h₁, hj ?_⟩
       change j (A X y) = j 0
       rw [hnat, hjy, map_zero, h₂])
-  have hdiff (X : 𝔨) (z : V) :
-      f (finiteRepresentationDifferential hV ρ hρ X z) =
-        finiteRepresentationDifferential hSfin τ hτ X (f z) := by
-    have he := f.map_lie (e ((1 : ℂ) ⊗ₜ[ℝ] X)) z
-    change f (complexifiedFiniteRepresentationLieHom hV ρ hρ
-      (e.symm (e ((1 : ℂ) ⊗ₜ[ℝ] X))) z) =
-      complexifiedFiniteRepresentationLieHom hSfin τ hτ (e.symm (e ((1 : ℂ) ⊗ₜ[ℝ] X))) (f z) at he
-    rw [e.symm_apply_apply, complexifiedFiniteRepresentationLieHom_apply,
-      complexifiedFiniteRepresentationLieHom_apply] at he
-    simpa only [complexifiedFiniteRepresentationDifferential_tmul, one_smul] using he
-  let fK : ρ.Equiv τ :=
-    Representation.Equiv.mk f.toLinearEquiv (fun g ↦ LinearMap.ext fun z ↦
-      isIntertwining_of_finiteRepresentationDifferential hV hSfin ρ τ hρ hτ
-        f.toLinearEquiv.toLinearMap hdiff g z)
+  let fK := representationEquivOfComplexifiedDifferential hV hSfin ρ τ hρ hτ e
+    f.toLinearEquiv (fun X z ↦ f.map_lie X z)
   exact ⟨j.comp fK.toIntertwiningMap, hj.comp f.injective, congrArg j hf |>.trans hjy⟩
 
 end Isotropic

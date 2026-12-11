@@ -49,6 +49,7 @@ local instance coveringBorelCharacterFiniteLie
   change FiniteDimensional ℝ E
   infer_instance
 
+set_option maxHeartbeats 2500000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The original covering Borel factorization constructs the normalized
 parameter character and scalar action, with a single opposite projection

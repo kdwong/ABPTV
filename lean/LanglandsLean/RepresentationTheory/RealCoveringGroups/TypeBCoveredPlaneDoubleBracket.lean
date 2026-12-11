@@ -71,16 +71,12 @@ theorem exists_typeBCoveredCompact_realLieEquiv_with_planes :
   let γ := typeACoveredCompactPlaneRotation C hp e
   have hγ0 : γ 0 = 1 := typeACoveredCompactPlaneRotation_zero C hp e
   have hγ : ContMDiff 𝓘(ℝ, ℝ) Iₒ ∞ γ := contMDiff_typeACoveredCompactPlaneRotation C hp e
-  have heq : (C.proj : L → SO) ∘ γ = typeACompactPlaneRotation e :=
-    funext (typeACoveredCompactPlaneRotation_proj C hp e)
-  have hroot : d (rootCompactGenerator (I := Iₒ) γ hγ0) =
-      rootCompactGenerator (I := Iₒ) (typeACompactPlaneRotation e)
-        (typeACompactPlaneRotation_zero e) := by
-    rw [hd, ← rootCompactGenerator_comp_monoidHom C.proj hloc.contMDiff γ hγ hγ0]
-    simp only [rootCompactGenerator_eq_mfderiv, heq]
   change (D (d (rootCompactGenerator (I := Iₒ) γ hγ0)) : Matrix J J ℝ) = _
-  rw [hroot]
-  exact specialOrthogonalCayleyLieEquiv_so_plane D hD e
+  rw [hd, ← rootCompactGenerator_comp_monoidHom C.proj hloc.contMDiff γ hγ hγ0]
+  simpa only [rootCompactGenerator_eq_mfderiv,
+    show (C.proj : L → SO) ∘ γ = typeACompactPlaneRotation e from
+      funext (typeACoveredCompactPlaneRotation_proj C hp e)] using
+    specialOrthogonalCayleyLieEquiv_so_plane D hD e
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Actual lifted coordinate rotations sharing exactly the middle

@@ -34,10 +34,6 @@ local notation "V[" k "]" => (E[k] ⊗[ℂ] E[0])
 local instance orthogonalPrescribedExteriorAddCommGroup (k : ℕ) : AddCommGroup V[k] := Module.addCommMonoidToAddCommGroup ℂ
 local instance orthogonalPrescribedExteriorRealModule (k : ℕ) : Module ℝ V[k] := Module.restrictScalars ℝ ℂ _
 local instance orthogonalPrescribedExteriorScalarTower (k : ℕ) : IsScalarTower ℝ ℂ V[k] := IsScalarTower.restrictScalars ℝ ℂ _
-local instance orthogonalPrescribedExteriorLieGroup : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 /-- The dominant weight in exterior degree `k`, allowing both signs of
 the last coordinate in even middle degree. -/
@@ -121,8 +117,11 @@ theorem orthogonalHodgeOperator_exteriorPower_signDiagonal_reindex (k : ℕ)
     (subsetSign d Finset.univ * subsetSign d Finset.univ) *
       (subsetSign d S₀.val * orthogonalHodgeSign hk S₀) by ring, hsign, one_mul]
 
-private theorem planeRotation_signDiagonal
-    (e : Fin 2 ⊕ Fin (Fintype.card X - 2) ≃ X) (d : X → ℤˣ) (t : ℝ) :
+/-- Diagonal signs preserve or reverse a compact plane rotation according
+    to the product of their signs on its two coordinates. -/
+theorem typeACompactPlaneRotation_mul_signDiagonal
+    {Y U : Type*} [Fintype Y] [DecidableEq Y] [Fintype U] [DecidableEq U]
+    (e : Fin 2 ⊕ U ≃ Y) (d : Y → ℤˣ) (t : ℝ) :
     let s : ℝ := ((d (e (.inl 0)) : ℤ) : ℝ) * ((d (e (.inl 1)) : ℤ) : ℝ)
     let R := Matrix.diagonal (fun i ↦ ((d i : ℤ) : ℝ))
     R * (typeACompactPlaneRotation e t).val =
@@ -165,7 +164,7 @@ private theorem exteriorPlaneRotation_signDiagonal (k : ℕ)
       change algebraMap ℝ ℂ (Δ₀ i j) = Δ i j
       by_cases h : i = j <;> simp [Δ₀, Δ, h]
     have he := congrArg ((algebraMap ℝ ℂ).mapMatrix)
-      (planeRotation_signDiagonal e d t)
+      (typeACompactPlaneRotation_mul_signDiagonal e d t)
     change (algebraMap ℝ ℂ).mapMatrix (Δ₀ * (typeACompactPlaneRotation e t).val) =
       (algebraMap ℝ ℂ).mapMatrix ((typeACompactPlaneRotation e (s*t)).val * Δ₀) at he
     rw [map_mul, map_mul, hΔ] at he

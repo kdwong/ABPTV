@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteEndpointGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 
 /-! Generation by the actual covered coordinate-plane rotations and uniqueness of small extensions. -/
@@ -36,26 +35,12 @@ private theorem skewSubmodule_eq_top_of_coordinateSkew
   apply top_unique
   intro X _
   have htrans := (LieAlgebra.Orthogonal.mem_so J ℝ _).mp X.property
-  have hentry (u v : J) : X.val v u = -X.val u v := by
-    simpa only [Matrix.transpose_apply, Matrix.neg_apply] using
-      congrArg (fun A : Matrix J J ℝ ↦ A u v) htrans
-  have hmatrix : (∑ i : J, ∑ j : J,
-      X.val i j • (Matrix.single i j (1 : ℝ) - Matrix.single j i 1)) = (2 : ℝ) • X.val := by
-    ext u v
-    have hsum : ((∑ i : J, ∑ j : J,
-        X.val i j • (Matrix.single i j (1 : ℝ) - Matrix.single j i 1)) : Matrix J J ℝ) u v =
-        X.val u v - X.val v u := by
-      simp [Matrix.sum_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.single_apply,
-        mul_sub, Finset.sum_sub_distrib, ite_and]
-    change _ = 2 * X.val u v
-    rw [hsum, hentry]
-    ring
-  have hsum : (∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j) = (2 : ℝ) • X := by
+  have hsum : X = (2 : ℝ)⁻¹ • ∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j := by
     apply Subtype.ext
     let incl := (LieAlgebra.Orthogonal.so J ℝ).toSubmodule.subtype
-    change incl (∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j) = incl ((2 : ℝ) • X)
+    change X.val = incl ((2 : ℝ)⁻¹ • ∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j)
     simp only [map_sum, map_smul]
-    exact hmatrix
+    exact skewMatrix_eq_sum_single_sub_single X.val htrans
   have hmem : (∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j) ∈ T := by
     apply T.sum_mem
     intro i _
@@ -66,9 +51,8 @@ private theorem skewSubmodule_eq_top_of_coordinateSkew
       have hzero : coordinateSkew i i = 0 := Subtype.ext (sub_self _)
       simp only [hzero, smul_zero, Submodule.zero_mem]
     · exact T.smul_mem _ (hT i j hij)
-  rw [hsum] at hmem
-  have hback := T.smul_mem (1 / 2 : ℝ) hmem
-  simpa only [smul_smul, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul] using hback
+  rw [hsum]
+  exact T.smul_mem _ hmem
 
 variable {n : ℕ} {L : Type*} [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
 

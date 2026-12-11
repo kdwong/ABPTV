@@ -88,11 +88,13 @@ excludes additional constituents. The rank-one case has type $A_1$
 and is covered by the simply laced argument. This proves the equality.
 $\square$
 
-**Verification.** The declarations `originalCovered_proposition1211`
-and `originalCovered_proposition1211_for_normalized_family` are verified
-in the permanent module `OriginalCoveredPetiteConstituents`. The type
-$B$ argument constructs Table 6 by `exists_original_typeB_tableSix`.
-The prescribed-family assertion retains the Weyl identification
-determined by the original quarter turns. Both declarations were checked
-on 21 November 2026 and depend only on `propext`, `Classical.choice`,
-and `Quot.sound`.
+**Verification.** The preceding versions of
+`originalCovered_proposition1211` and
+`originalCovered_proposition1211_for_normalized_family` were checked on
+21 November 2026. The revised type $B$ deduction,
+`exists_original_typeB_petiteWeylConstituents`, derives the equality directly
+from Lemma 12.10 and retains the Weyl identification determined by the
+original quarter turns. On 26 November 2026, the full Lean build passed.
+The types and selected defining expressions of 23 declarations agree by
+definitional equality with their preserved originals; these declarations
+depend only on `propext`, `Classical.choice`, and `Quot.sound`.

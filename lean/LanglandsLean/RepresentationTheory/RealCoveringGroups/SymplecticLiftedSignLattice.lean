@@ -17,6 +17,29 @@ open Matrix
 
 namespace Langlands.RealCoveringGroups
 
+/-- A continuous homomorphism from a simply connected additive group has a unique
+identity-based lift through a covering homomorphism; that lift preserves addition. -/
+theorem existsUnique_covering_additiveMap_lift
+    {W G U : Type*} [AddGroup W] [TopologicalSpace W] [IsTopologicalAddGroup W]
+    [SimplyConnectedSpace W] [LocallyPathConnectedSpace W]
+    [Group G] [TopologicalSpace G] [Group U] [TopologicalSpace U] [IsTopologicalGroup U]
+    (q : U →* G) (hq : IsCoveringMap (q : U → G))
+    (F : Multiplicative W →* G) (hF : Continuous (fun t ↦ F (Multiplicative.ofAdd t))) :
+    ∃! γ : ContinuousMap W U, γ 0 = 1 ∧
+      (fun t ↦ q (γ t)) = (fun t ↦ F (Multiplicative.ofAdd t)) ∧
+      ∀ s t, γ (s + t) = γ s * γ t := by
+  obtain ⟨γ, ⟨h0, hproj⟩, hu⟩ := hq.existsUnique_continuousMap_lifts ⟨_, hF⟩ 0 1 (by simp)
+  have hγ (t : W) : q (γ t) = F (Multiplicative.ofAdd t) := congrFun hproj t
+  refine ⟨γ, ⟨h0, hproj, ?_⟩, fun η hη ↦ hu η ⟨hη.1, hη.2.1⟩⟩
+  intro s t
+  refine congrFun (hq.eq_of_comp_eq
+    (γ.continuous.comp (continuous_const.add continuous_id)) (continuous_const.mul γ.continuous)
+    (a := (0 : W)) ?_ (by simp [h0])) t
+  funext v
+  change q (γ (s + v)) = q (γ s * γ v)
+  rw [q.map_mul, hγ, hγ, hγ]
+  exact F.map_mul (Multiplicative.ofAdd s) (Multiplicative.ofAdd v)
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The coordinate rotations have a unique continuous homomorphism lift
@@ -31,35 +54,16 @@ theorem existsUnique_symplecticCoordinateRotationsLift
     ∃! L : Multiplicative (ι → ℝ) →* E,
       Continuous (fun t : ι → ℝ ↦ L (Multiplicative.ofAdd t)) ∧
         C.proj.comp L = symplecticCoordinateRotations := by
-  let b : C(ι → ℝ, symplecticGroup ι ℝ) :=
-    ⟨_, continuous_symplecticCoordinateRotations⟩
-  obtain ⟨l, hl, hu⟩ := hp.existsUnique_continuousMap_lifts b (0 : ι → ℝ) (1 : E) (by
-    change C.proj 1 = symplecticCoordinateRotations 1
-    rw [map_one, map_one])
-  have hlp (t : ι → ℝ) :
-      C.proj (l t) = symplecticCoordinateRotations (Multiplicative.ofAdd t) :=
-    congrFun hl.2 t
-  have hmul (s t : ι → ℝ) : l (s + t) = l s * l t := by
-    have he : (fun u : ι → ℝ ↦ l (s + u)) = fun u : ι → ℝ ↦ l s * l u := by
-      apply hp.eq_of_comp_eq (l.continuous.comp (continuous_const.add continuous_id))
-        (continuous_const.mul l.continuous) (a := (0 : ι → ℝ))
-      · funext u
-        change C.proj (l (s + u)) = C.proj (l s * l u)
-        rw [map_mul, hlp, hlp, hlp]
-        exact symplecticCoordinateRotations.map_mul (Multiplicative.ofAdd s)
-          (Multiplicative.ofAdd u)
-      · simp [hl.1]
-    exact congrFun he t
+  obtain ⟨γ, ⟨h0, hpγ, hadd⟩, hu⟩ := existsUnique_covering_additiveMap_lift
+    C.proj hp symplecticCoordinateRotations continuous_symplecticCoordinateRotations
   let L : Multiplicative (ι → ℝ) →* E :=
-    { toFun := fun x ↦ l x.toAdd
-      map_one' := hl.1
-      map_mul' := fun x y ↦ hmul x.toAdd y.toAdd }
-  refine ⟨L, ⟨l.continuous, MonoidHom.ext fun x ↦ hlp x.toAdd⟩, ?_⟩
+    { toFun := fun t ↦ γ t.toAdd, map_one' := h0, map_mul' := fun s t ↦ hadd s.toAdd t.toAdd }
+  refine ⟨L, ⟨γ.continuous, MonoidHom.ext fun t ↦ congrFun hpγ t.toAdd⟩, ?_⟩
   intro L' hL'
-  let l' : C(ι → ℝ, E) := ⟨fun t ↦ L' (Multiplicative.ofAdd t), hL'.1⟩
-  have he : l' = l := hu l' ⟨map_one L', funext fun t ↦
-    DFunLike.congr_fun hL'.2 (Multiplicative.ofAdd t)⟩
-  exact MonoidHom.ext fun t ↦ congrArg (fun f : C(ι → ℝ, E) ↦ f t.toAdd) he
+  have he : (⟨fun t ↦ L' (Multiplicative.ofAdd t), hL'.1⟩ : ContinuousMap (ι → ℝ) E) = γ :=
+    hu _ ⟨map_one L', funext fun t ↦ DFunLike.congr_fun hL'.2 (Multiplicative.ofAdd t),
+      fun s t ↦ L'.map_mul (Multiplicative.ofAdd s) (Multiplicative.ofAdd t)⟩
+  exact MonoidHom.ext fun t ↦ congrArg (fun f : ContinuousMap (ι → ℝ) E ↦ f t.toAdd) he
 
 /-- If the coordinate half-turns have a common square, a zero-sum tuple
 whose lifted sign projects to the identity has trivial lift.

@@ -200,7 +200,8 @@ theorem exists_typeDReference_sphericalPetite_with_quarter_turns
         φ hφ d hθd x hx u hu q₀ η hηExp
     obtain ⟨basis, hbasis, hRootsD⟩ := exists_rootSetD_of_typeD_pairedRootWeights a x u hu
     obtain ⟨b, idx, hCartan, hSimple⟩ :=
-      exists_typeD_base_with_signed_reflections (P := P) hn basis hRootsD
+      exists_typeD_base_with_signed_reflections (P := P)
+        (le_trans (by decide : 3 ≤ 4) hn) basis hRootsD
     let Zₘ (α : a.root) := rootCompactGenerator («I» := Iₘ) (η α) (hη₀ α)
     have hZ : IsStandardOrthogonalGeneratorFamily («U» := Fin (Fintype.card J - 2))
         (V := Fin (Fintype.card J - 2)) Zₘ := isStandardOrthogonalGeneratorFamily_of_curves η hη₀

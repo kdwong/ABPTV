@@ -22,6 +22,23 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
+/-- An isomorphism of finite-dimensional representations intertwines their actions. -/
+def representationEquivOfFDRepIso {D : Type*} [Group D] {π σ : FDRep ℂ D}
+    (e : π ≅ σ) : Representation.Equiv π.ρ σ.ρ := by
+  let l := FDRep.isoToLinearEquiv e
+  refine Representation.Equiv.mk l (fun g ↦ LinearMap.ext fun v ↦ ?_)
+  rw [FDRep.Iso.conj_ρ e g]
+  change l (π.ρ g v) = l (π.ρ g (l.symm (l v)))
+  rw [l.symm_apply_apply]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- An intertwining linear equivalence gives an isomorphism of finite-dimensional representations. -/
+def fdRepIsoOfRepresentationEquiv {D : Type*} [Group D] {π σ : FDRep ℂ D}
+    (e : Representation.Equiv π.ρ σ.ρ) : π ≅ σ := by
+  refine Action.mkIso e.toLinearEquiv.toFGModuleCatIso (fun g ↦ ?_)
+  ext v
+  exact e.toIntertwiningMap.isIntertwining π.ρ σ.ρ g v
+
 variable {A D : Type*} [CommGroup A] [Group D]
   (C : RealCoveringGroup.AlgebraicDoubleCover A D)
 
@@ -35,11 +52,8 @@ private theorem hasCentralCharacter_of_iso {π σ : FDRep ℂ D} (e : π ≅ σ)
   rw [hχ, l.map_smul, l.apply_symm_apply]
 
 private theorem nonempty_iso_of_equiv {π σ : FDRep ℂ D}
-    (e : Representation.Equiv π.ρ σ.ρ) : Nonempty (π ≅ σ) := by
-  let F := forget₂ (FDRep ℂ D) (Rep ℂ D)
-  have e' : Representation.Equiv (F.obj π).ρ (F.obj σ).ρ := by
-    simpa only [F, FDRep.forget₂_ρ] using e
-  exact ⟨F.preimageIso (Rep.mkIso e')⟩
+    (e : Representation.Equiv π.ρ σ.ρ) : Nonempty (π ≅ σ) :=
+  ⟨fdRepIsoOfRepresentationEquiv e⟩
 
 variable [(Subgroup.center D).FiniteIndex]
   (P : ObjectProperty (FDRep ℂ D)) (S : Set (Subgroup.center D →* ℂˣ))

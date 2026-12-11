@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
 
 /-! # The irreducible correspondence for the compact normalizer
@@ -110,15 +111,6 @@ private theorem irreducible_denominator [IsIrreducible δ] :
   rw [h]
   exact (irreducible_comp_surjective_iff d.toMonoidHom d.surjective δ).mpr inferInstance
 
-private def fdRepIso {H : Type*} [Group H] {σ τ : FDRep ℂ H}
-    (e : Representation.Equiv σ.ρ τ.ρ) :
-    σ ≅ τ :=
-  (forget₂ (FDRep ℂ H) (Rep ℂ H)).preimageIso (Rep.mkIso e)
-
-private def repEquiv {H : Type*} [Group H] {σ τ : FDRep ℂ H} (e : σ ≅ τ) :
-    Representation.Equiv σ.ρ τ.ρ :=
-  Representation.equivOfIso ((forget₂ (FDRep ℂ H) (Rep ℂ H)).mapIso e)
-
 variable [Finite ↥(A ⊓ K)] [FiniteDimensional ℂ F] [IsIrreducible δ]
 
 private theorem finite_denominator : Finite D :=
@@ -188,14 +180,14 @@ def compactNormalizerTypeEquiv : WeylType A K ≃ NormalizerType δ where
   toFun := Quotient.lift (fun σ ↦ Quotient.mk _ (tensorRepresentative hδ σ.obj σ.property))
     (by
       rintro σ σ' ⟨e⟩
-      let e' := repEquiv ((ObjectProperty.ι _).mapIso e)
+      let e' := representationEquivOfFDRepIso ((ObjectProperty.ι _).mapIso e)
       apply Quotient.sound
-      exact ⟨ObjectProperty.isoMk _ (fdRepIso (normalizerTensorEquiv D (μN μ₀) e'))⟩)
+      exact ⟨ObjectProperty.isoMk _ (fdRepIsoOfRepresentationEquiv (normalizerTensorEquiv D (μN μ₀) e'))⟩)
   invFun := Quotient.lift (multiplicityType hδ) (by
     rintro τ τ' ⟨e⟩
     apply Quotient.sound
-    let e' := repEquiv ((normalizerRepresentationsContaining δ).ι.mapIso e)
-    exact ⟨ObjectProperty.isoMk _ (fdRepIso ((multiplicityEquiv hδ τ.obj.ρ).symm.trans
+    let e' := representationEquivOfFDRepIso ((normalizerRepresentationsContaining δ).ι.mapIso e)
+    exact ⟨ObjectProperty.isoMk _ (fdRepIsoOfRepresentationEquiv ((multiplicityEquiv hδ τ.obj.ρ).symm.trans
       ((normalizerMultiplicityEquiv D (μN μ₀) e').trans (multiplicityEquiv hδ τ'.obj.ρ))))⟩)
   left_inv := by
     intro σ
@@ -204,7 +196,7 @@ def compactNormalizerTypeEquiv : WeylType A K ≃ NormalizerType δ where
       let := finite_denominator (A := A) (K := K)
       let := irreducible_denominator hδ
       apply Quotient.sound
-      exact ⟨ObjectProperty.isoMk _ (fdRepIso
+      exact ⟨ObjectProperty.isoMk _ (fdRepIsoOfRepresentationEquiv
         ((normalizerTensorUnitEquiv D (μN μ₀) σ.obj.ρ).trans
           (multiplicityEquiv hδ (normalizerTensorRepresentation D (μN μ₀) σ.obj.ρ))).symm)⟩
   right_inv := by
@@ -214,7 +206,7 @@ def compactNormalizerTypeEquiv : WeylType A K ≃ NormalizerType δ where
       let := τ.property.1
       obtain ⟨f, hf⟩ := τ.property.2
       apply Quotient.sound
-      exact ⟨ObjectProperty.isoMk _ (fdRepIso (compactNormalizerEvaluationEquiv hδ τ.obj.ρ f hf))⟩
+      exact ⟨ObjectProperty.isoMk _ (fdRepIsoOfRepresentationEquiv (compactNormalizerEvaluationEquiv hδ τ.obj.ρ f hf))⟩
 
 section WeylTransport
 

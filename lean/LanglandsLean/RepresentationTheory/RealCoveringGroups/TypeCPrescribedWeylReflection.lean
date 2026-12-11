@@ -529,7 +529,7 @@ set_option maxHeartbeats 2400000 in
 identification gives the equality of spherical petite constituents and the
 irreducibility and petiteness of each spherical petite compact multiplicity.
 
-Blueprint: unitary_shimura.type_c_phase_highest_weights
+Blueprint: unitary_shimura.type_c_spherical_multiplicity_from_table
 -/
 theorem exists_typeC_sphericalPetite_eq_WeylPetite_and_individual_of_matrix_exponential
     [ConnectedSpace ↥KC] [IsTopologicalGroup ↥KC]
@@ -600,7 +600,7 @@ set_option maxHeartbeats 3200000 in
 identification gives the equality of spherical petite constituents and the
 irreducibility and petiteness of each spherical petite compact multiplicity.
 
-Blueprint: unitary_shimura.type_c_phase_highest_weights
+Blueprint: unitary_shimura.type_c_spherical_multiplicity_from_table
 -/
 theorem exists_typeC_sphericalPetite_eq_WeylPetite_and_individual
     [ConnectedSpace ↥KC] [IsTopologicalGroup ↥KC]

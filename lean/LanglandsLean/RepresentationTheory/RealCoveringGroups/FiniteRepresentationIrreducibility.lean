@@ -1,3 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FaithfulCompactCoverRepresentation
+import Mathlib.LinearAlgebra.Prod
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
 import LieGroups.ConnectedGeneration
@@ -5,6 +8,7 @@ import Mathlib.Algebra.Lie.Semisimple.Defs
 import Mathlib.Algebra.Module.Submodule.Pointwise
 import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.RepresentationTheory.Irreducible
+import TauCeti.Algebra.Lie.Basic
 
 /-!
 # Irreducibility of the original differentiated representation
@@ -51,10 +55,6 @@ private theorem exp_preserves_submodule (P : Submodule ℂ F) (D : F →L[ℂ] F
 end Exponential
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-local instance finiteIrreducibilityRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -123,6 +123,36 @@ theorem submodule_invariant_of_finiteRepresentationDifferential
   rw [← he]
   exact ⟨v, hv, rfl⟩
 
+/-- A Lie algebra identification preserves irreducibility of the actual
+complexified differential of an irreducible connected-group representation.
+
+Blueprint: unitary_shimura.finite_representation_irreducibility
+-/
+theorem isIrreducible_finiteRepresentationDifferential_of_lieEquiv
+    {L : Type*} [LieRing L] [LieAlgebra ℂ L]
+    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V) [Representation.IsIrreducible ρ]
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (e : (ℂ ⊗[ℝ] GroupLieAlgebra I K) ≃ₗ⁅ℂ⁆ L) :
+    let d := (complexifiedFiniteRepresentationLieHom hV ρ hρ).comp e.symm.toLieHom
+    letI : LieRingModule L V := LieRingModule.compLieHom V d
+    letI : LieModule ℂ L V := LieModule.compLieHom V d
+    LieModule.IsIrreducible ℂ L V := by
+  let d := (complexifiedFiniteRepresentationLieHom hV ρ hρ).comp e.symm.toLieHom
+  let : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ K) ρ.asModule
+  apply LieModule.isIrreducible_compLieHom_of_eq_bot_or_eq_top d
+  intro N hN
+  have hND (X : GroupLieAlgebra I K) (v : V) (hv : v ∈ N) :
+      finiteRepresentationDifferential hV ρ hρ X v ∈ N := by
+    have h := hN (e ((1 : ℂ) ⊗ₜ[ℝ] X)) ⟨v, hv, rfl⟩
+    simpa only [d, LieHom.comp_apply, LieEquiv.coe_toLieHom, e.symm_apply_apply,
+      complexifiedFiniteRepresentationLieHom_apply,
+      complexifiedFiniteRepresentationDifferential_tmul, one_smul] using h
+  let P : Subrepresentation ρ :=
+    ⟨N, submodule_invariant_of_finiteRepresentationDifferential hV ρ hρ N hND⟩
+  rcases eq_bot_or_eq_top P with h | h
+  · exact Or.inl (congrArg Subrepresentation.toSubmodule h)
+  · exact Or.inr (congrArg Subrepresentation.toSubmodule h)
+
 /-- An irreducible representation of a connected Lie group has irreducible
 actual complexified differentiated action on its original vector space.
 
@@ -135,27 +165,7 @@ theorem isIrreducible_complexifiedFiniteRepresentation
     letI : LieRingModule (ℂ ⊗[ℝ] GroupLieAlgebra I K) V := LieRingModule.compLieHom V d
     letI : LieModule ℂ (ℂ ⊗[ℝ] GroupLieAlgebra I K) V := LieModule.compLieHom V d
     LieModule.IsIrreducible ℂ (ℂ ⊗[ℝ] GroupLieAlgebra I K) V := by
-  intro d
-  let : LieRingModule (ℂ ⊗[ℝ] GroupLieAlgebra I K) V := LieRingModule.compLieHom V d
-  let : LieModule ℂ (ℂ ⊗[ℝ] GroupLieAlgebra I K) V := LieModule.compLieHom V d
-  let : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ K) ρ.asModule
-  apply LieModule.IsIrreducible.mk
-  intro N hN
-  have hND (X : GroupLieAlgebra I K) (v : V) (hv : v ∈ N) :
-      finiteRepresentationDifferential hV ρ hρ X v ∈ N := by
-    have hm := N.lie_mem (x := (1 : ℂ) ⊗ₜ[ℝ] X) hv
-    change complexifiedFiniteRepresentationDifferential hV ρ hρ ((1 : ℂ) ⊗ₜ[ℝ] X) v ∈ N at hm
-    simpa only [complexifiedFiniteRepresentationDifferential_tmul, one_smul] using hm
-  let P : Subrepresentation ρ :=
-    ⟨N.toSubmodule, fun g v hv ↦
-      submodule_invariant_of_finiteRepresentationDifferential hV ρ hρ N.toSubmodule hND g v hv⟩
-  rcases eq_bot_or_eq_top P with hP | hP
-  · have he : N = ⊥ := by
-      apply LieSubmodule.toSubmodule_injective
-      exact congrArg Subrepresentation.toSubmodule hP
-    exact (hN he).elim
-  · apply LieSubmodule.toSubmodule_injective
-    exact congrArg Subrepresentation.toSubmodule hP
+  exact isIrreducible_finiteRepresentationDifferential_of_lieEquiv hV ρ hρ LieEquiv.refl
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A linear map intertwining the differentials of two smooth finite-dimensional
@@ -174,85 +184,52 @@ theorem isIntertwining_of_finiteRepresentationDifferential
       f (finiteRepresentationDifferential hV ρ hρ X v) =
         finiteRepresentationDifferential hW σ hσ X (f v)) :
     ∀ g v, f (ρ g v) = σ g (f v) := by
-  let := hV
-  let := hW
-  obtain ⟨R, hR, hRact, hRdiff⟩ := exists_smooth_units_realizing_finiteRepresentationDifferential hV ρ hρ
-  obtain ⟨S, hS, hSact, hSdiff⟩ := exists_smooth_units_realizing_finiteRepresentationDifferential hW σ hσ
-  let eV := (Module.finBasis ℂ V).equivFun
-  let eW := (Module.finBasis ℂ W).equivFun
-  let F := Fin (Module.finrank ℂ V) → ℂ
-  let G := Fin (Module.finrank ℂ W) → ℂ
-  let A : F →L[ℂ] G := (eW.toLinearMap.comp (f.comp eV.symm.toLinearMap)).toContinuousLinearMap
-  let M : Subgroup K :=
-    { carrier := {g | ∀ v, f (ρ g v) = σ g (f v)}
-      one_mem' := by
-        change ∀ v, f (ρ 1 v) = σ 1 (f v)
-        simp
-      mul_mem' := by
-        intro g h hg hh
-        change ∀ v, f (ρ (g * h) v) = σ (g * h) (f v)
-        change ∀ v, f (ρ g v) = σ g (f v) at hg
-        change ∀ v, f (ρ h v) = σ h (f v) at hh
-        intro v
-        rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, hg, hh]
-      inv_mem' := by
-        intro g hg
-        change ∀ v, f (ρ g⁻¹ v) = σ g⁻¹ (f v)
-        change ∀ v, f (ρ g v) = σ g (f v) at hg
-        intro v
-        have he := congrArg (σ g⁻¹) (hg (ρ g⁻¹ v))
-        simpa [← Module.End.mul_apply, ← map_mul] using he.symm }
-  have hM : M = ⊤ := by
-    apply LieGroups.subgroup_eq_top_of_lieExp_mem (I := I)
-    intro X
-    change ∀ v, f (ρ (LieGroups.lieExp X) v) = σ (LieGroups.lieExp X) (f v)
-    intro v
-    let D : F →L[ℂ] F := LieGroups.unitsLieAlgebraEquiv (LieGroups.homLieDifferential R X)
-    let E' : G →L[ℂ] G := LieGroups.unitsLieAlgebraEquiv (LieGroups.homLieDifferential S X)
-    have hD (u : F) : A (D u) = E' (A u) := by
-      obtain ⟨w, rfl⟩ := eV.surjective u
-      change eW (f (eV.symm (D (eV w)))) = E' (eW (f (eV.symm (eV w))))
-      have hRV : eV (finiteRepresentationDifferential hV ρ hρ X w) = D (eV w) := hRdiff X w
-      have hSW : eW (finiteRepresentationDifferential hW σ hσ X (f w)) =
-          E' (eW (f w)) := hSdiff X (f w)
-      rw [← hRV, eV.symm_apply_apply, eV.symm_apply_apply, hf, hSW]
-    have hDR : (R (LieGroups.lieExp X) : F →L[ℂ] F) = NormedSpace.exp D := by
-      rw [LieGroups.lieExp_map R hR, ← lieGroupExp_eq_lieExp, units_val_lieGroupExp]
-    have hDS : (S (LieGroups.lieExp X) : G →L[ℂ] G) = NormedSpace.exp E' := by
-      rw [LieGroups.lieExp_map S hS, ← lieGroupExp_eq_lieExp, units_val_lieGroupExp]
-    have hpow (n : ℕ) (u : F) : A ((D ^ n) u) = (E' ^ n) (A u) := by
-      induction n generalizing u with
-      | zero => simp
-      | succ n ih =>
-        rw [pow_succ, pow_succ]
-        change A ((D ^ n) (D u)) = (E' ^ n) (E' (A u))
-        rw [ih, hD]
-    apply eW.injective
-    have hL : eV (ρ (LieGroups.lieExp X) v) =
-        (R (LieGroups.lieExp X) : F →L[ℂ] F) (eV v) := hRact _ _
-    have hR' : eW (σ (LieGroups.lieExp X) (f v)) =
-        (S (LieGroups.lieExp X) : G →L[ℂ] G) (eW (f v)) := hSact _ _
-    rw [hDR] at hL
-    rw [hDS] at hR'
-    have hA (w : V) : A (eV w) = eW (f w) := by
-      change eW (f (eV.symm (eV w))) = eW (f w)
-      rw [eV.symm_apply_apply]
-    rw [← hA (ρ (LieGroups.lieExp X) v)]
-    rw [hL, hR']
-    rw [← hA v]
-    let evF : (F →L[ℂ] F) →L[ℂ] F := ContinuousLinearMap.apply ℂ F (eV v)
-    let evG : (G →L[ℂ] G) →L[ℂ] G := ContinuousLinearMap.apply ℂ G (A (eV v))
-    rw [NormedSpace.exp_eq_tsum ℂ, NormedSpace.exp_eq_tsum ℂ]
-    change (A.comp evF) (∑' n : ℕ, (n.factorial : ℂ)⁻¹ • D ^ n) =
-      evG (∑' n : ℕ, (n.factorial : ℂ)⁻¹ • E' ^ n)
-    rw [(A.comp evF).map_tsum (NormedSpace.expSeries_summable' (𝕂 := ℂ) D),
-      evG.map_tsum (NormedSpace.expSeries_summable' (𝕂 := ℂ) E')]
-    congr 1
-    funext n
-    simp only [map_smul, ContinuousLinearMap.comp_apply, evF, evG, ContinuousLinearMap.apply_apply, hpow]
+  let τ := ρ.prod σ
+  obtain ⟨hP, hτ₀⟩ := isSmoothFiniteRepresentation_prod_of_smooth ρ σ hV hW
+    (smoothFiniteRepresentation_change_realScalars hV ρ hρ)
+    (smoothFiniteRepresentation_change_realScalars hW σ hσ)
+  have hτ : IsSmoothFiniteRepresentation (I := I) hP τ :=
+    smoothFiniteRepresentation_change_realScalars hP τ hτ₀
+  have hN (X : GroupLieAlgebra I K) (u : V × W) (hu : u ∈ f.graph) :
+      finiteRepresentationDifferential hP τ hτ X u ∈ f.graph := by
+    have h₁ := finiteRepresentationDifferential_natural_of_intertwining hV hP ρ τ hρ hτ
+      (LinearMap.fst ℂ V W) (fun _ _ ↦ rfl) X u
+    have h₂ := finiteRepresentationDifferential_natural_of_intertwining hW hP σ τ hσ hτ
+      (LinearMap.snd ℂ V W) (fun _ _ ↦ rfl) X u
+    change (finiteRepresentationDifferential hP τ hτ X u).1 =
+      finiteRepresentationDifferential hV ρ hρ X u.1 at h₁
+    change (finiteRepresentationDifferential hP τ hτ X u).2 =
+      finiteRepresentationDifferential hW σ hσ X u.2 at h₂
+    change u.2 = f u.1 at hu
+    change (finiteRepresentationDifferential hP τ hτ X u).2 =
+      f (finiteRepresentationDifferential hP τ hτ X u).1
+    rw [h₂, h₁, hu, hf]
   intro g v
-  have hg : g ∈ M := hM ▸ Subgroup.mem_top g
-  exact (show ∀ w, f (ρ g w) = σ g (f w) from hg) v
+  have h := submodule_invariant_of_finiteRepresentationDifferential hP τ hτ f.graph hN
+    g (v, f v) rfl
+  exact h.symm
+
+/-- An equivalence of the complexified differentiated actions of a connected Lie group
+is an equivalence of its smooth finite-dimensional representations. -/
+-- Deliberately unmarked: this constructs the representation equivalence from
+-- the stated equivalence of differentials under the connectedness hypotheses.
+def representationEquivOfComplexifiedDifferential
+    {W 𝔞 : Type*} [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
+    [LieRing 𝔞] [LieAlgebra ℂ 𝔞]
+    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (ρ : Representation ℂ K V) (σ : Representation ℂ K W)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hσ : IsSmoothFiniteRepresentation (I := I) hW σ)
+    (e : (ℂ ⊗[ℝ] GroupLieAlgebra I K) ≃ₗ⁅ℂ⁆ 𝔞) (f : V ≃ₗ[ℂ] W)
+    (hf : ∀ X v, f (complexifiedFiniteRepresentationLieHom hV ρ hρ (e.symm X) v) =
+      complexifiedFiniteRepresentationLieHom hW σ hσ (e.symm X) (f v)) : ρ.Equiv σ :=
+  Representation.Equiv.mk f fun g ↦ LinearMap.ext
+    (isIntertwining_of_finiteRepresentationDifferential hV hW ρ σ hρ hσ f.toLinearMap
+      (fun X v ↦ by
+        simpa only [LinearEquiv.coe_coe, LinearEquiv.coe_toLinearMap,
+          e.symm_apply_apply, complexifiedFiniteRepresentationLieHom_apply,
+          complexifiedFiniteRepresentationDifferential_tmul, one_smul]
+          using hf (e ((1 : ℂ) ⊗ₜ[ℝ] X)) v) g)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A vector annihilated by the orbit differential of a connected

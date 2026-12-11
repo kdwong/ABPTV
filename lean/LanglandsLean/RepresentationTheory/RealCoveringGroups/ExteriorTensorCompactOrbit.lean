@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignI
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowPolytabloids
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Logic.Equiv.Fintype
-import Mathlib.RepresentationTheory.Invariants
 import Mathlib.RepresentationTheory.Subrepresentation
 
 /-! # The compact orbit of an isotropic exterior tensor square
@@ -75,6 +74,17 @@ theorem mem_diagonalSignsToSpecialOrthogonal_range_iff (g : K) :
       ⟨g.property, h⟩
     exact ⟨⟨d, hd⟩, Subtype.ext he.symm⟩
 
+/-- The exterior power of a complex matrix representation.
+
+Blueprint: unitary_shimura.exterior_tensor_smooth
+-/
+def matrixExteriorPowerRepresentation {Γ : Type*} [Group Γ]
+    (r : Γ →* Matrix ι ι ℂ) (j : ℕ) :
+    Representation ℂ Γ W[j] where
+  toFun g := exteriorPower.map j (r g).toLin'
+  map_one' := by rw [map_one, Matrix.toLin'_one, exteriorPower.map_id]; rfl
+  map_mul' g h := by rw [map_mul, Matrix.toLin'_mul, exteriorPower.map_comp]; rfl
+
 /-- The exterior power of the complex coordinate representation of the
 real special orthogonal group.
 
@@ -82,15 +92,8 @@ Blueprint: unitary_shimura.exterior_tensor_compact_orbit
 -/
 def compactExteriorPowerRepresentation (j : ℕ) : Representation ℂ K W[j] :=
   let C : Matrix ι ι ℝ →+* Matrix ι ι ℂ := (algebraMap ℝ ℂ).mapMatrix
-  { toFun := fun g ↦ exteriorPower.map j (C g.val).toLin'
-    map_one' := by
-      change exteriorPower.map j (C 1).toLin' = LinearMap.id
-      rw [map_one, Matrix.toLin'_one, exteriorPower.map_id]
-    map_mul' := fun g h ↦ by
-      change exteriorPower.map j (C (g.val * h.val)).toLin' =
-        exteriorPower.map j (C g.val).toLin' * exteriorPower.map j (C h.val).toLin'
-      rw [map_mul, Matrix.toLin'_mul, exteriorPower.map_comp]
-      rfl }
+  matrixExteriorPowerRepresentation
+    (C.toMonoidHom.comp (Matrix.specialOrthogonalGroup ι ℝ).subtype) j
 
 /-- The tensor square of the compact exterior-power representation.
 

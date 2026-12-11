@@ -12,6 +12,29 @@ namespace Langlands.RealCoveringGroups
 
 variable {ι : Type*} [DecidableEq ι]
 
+/-- Adding a positive coordinate difference to a decreasing nonzero tuple
+with entries zero and a fixed signed value of magnitude two violates a
+coordinate or coordinate-difference bound of two. -/
+theorem typeC_signedRootShift_violates_phaseLevel
+    (positive : Bool) (m : ι → ℤ)
+    (hm : ∀ k, m k = 0 ∨ m k = if positive then 2 else -2)
+    (hne : ∃ k, m k = if positive then 2 else -2)
+    (i j : ι) (hij : i ≠ j) (horder : m j ≤ m i) :
+    let w := m + Pi.single i (1 : ℤ) - Pi.single j (1 : ℤ)
+    ¬ ((∀ k, |w k| ≤ 2) ∧ ∀ k l, |w k - w l| ≤ 2) := by
+  intro w ⟨hb, hd⟩
+  obtain ⟨k, hk⟩ := hne
+  have hi := hm i
+  have hj := hm j
+  have hbi := abs_le.mp (hb i)
+  have hbj := abs_le.mp (hb j)
+  have hdik := abs_le.mp (hd i k)
+  have hdkj := abs_le.mp (hd k j)
+  cases positive <;> simp only [Bool.false_eq_true, ↓reduceIte] at hi hj hk <;>
+    rcases hi with hi | hi <;> rcases hj with hj | hj <;>
+    by_cases hki : k = i <;> by_cases hkj : k = j <;>
+    simp_all [w, Pi.single_apply] <;> omega
+
 /-- Adding a positive coordinate difference to a nonzero tuple with entries
 zero or two violates one of the type C level-two weight bounds, provided the
 entries are ordered so that the coordinate increased has the larger entry.
@@ -23,21 +46,7 @@ theorem typeC_positiveRootShift_violates_phaseLevel
     (i j : ι) (hij : i ≠ j) (horder : m j ≤ m i) :
     let w := m + Pi.single i (1 : ℤ) - Pi.single j (1 : ℤ)
     ¬ ((∀ k, |w k| ≤ 2) ∧ ∀ k l, |w k - w l| ≤ 2) := by
-  let w := m + Pi.single i (1 : ℤ) - Pi.single j (1 : ℤ)
-  change ¬ ((∀ k, |w k| ≤ 2) ∧ ∀ k l, |w k - w l| ≤ 2)
-  intro ⟨hb, hd⟩
-  rcases hm i with hi | hi
-  · have hj : m j = 0 := by have he := hm j; omega
-    obtain ⟨k, hk⟩ := hpos
-    have hki : k ≠ i := fun h ↦ by rw [h, hi] at hk; omega
-    have hkj : k ≠ j := fun h ↦ by rw [h, hj] at hk; omega
-    have hwj : w j = -1 := by simp [w, hj, Pi.single_eq_of_ne hij.symm]
-    have hwk : w k = 2 := by simp [w, hk, Pi.single_eq_of_ne hki, Pi.single_eq_of_ne hkj]
-    have h := (abs_le.mp (hd k j)).2
-    omega
-  · have hwi : w i = 3 := by simp [w, hi, Pi.single_eq_of_ne hij]
-    have h := (abs_le.mp (hb i)).2
-    omega
+  exact typeC_signedRootShift_violates_phaseLevel true m hm hpos i j hij horder
 
 omit [DecidableEq ι] in
 /-- An integral type C weight with level at most two and zero total weight
@@ -49,22 +58,16 @@ theorem typeC_phaseWeight_entries_of_sum_eq_zero [Fintype ι]
     (m : ι → ℤ) (hb : ∀ i, |m i| ≤ 2) (hd : ∀ i j, |m i - m j| ≤ 2)
     (ht : ∑ i, m i = 0) : ∀ i, m i = -1 ∨ m i = 0 ∨ m i = 1 := by
   intro i
-  have hpos : m i ≠ 2 := by
+  have hnot (w : ι → ℤ) (hw : ∀ j k, |w j - w k| ≤ 2) (htw : ∑ j, w j = 0) : w i ≠ 2 := by
     intro hi
-    have hnonneg (j : ι) : 0 ≤ m j := by
-      have h := (abs_le.mp (hd i j)).2
-      omega
-    have h := Finset.single_le_sum (fun j _ ↦ hnonneg j) (Finset.mem_univ i)
-    rw [ht, hi] at h
-    omega
-  have hneg : m i ≠ -2 := by
-    intro hi
-    have hnonneg (j : ι) : 0 ≤ -m j := by
-      have h := (abs_le.mp (hd j i)).2
-      omega
-    have h := Finset.single_le_sum (fun j _ ↦ hnonneg j) (Finset.mem_univ i)
-    rw [Finset.sum_neg_distrib, ht, hi] at h
-    omega
+    have h := Finset.single_le_sum (fun j _ ↦ show 0 ≤ w j from by
+      have := (abs_le.mp (hw i j)).2; omega) (Finset.mem_univ i)
+    rw [htw, hi] at h; omega
+  have hpos := hnot m hd ht
+  have hneg := hnot (-m) (fun j k ↦ by
+    simpa only [Pi.neg_apply, neg_sub_neg, abs_sub_comm] using hd j k)
+    (by simp only [Pi.neg_apply, Finset.sum_neg_distrib, ht, neg_zero])
+  change -m i ≠ 2 at hneg
   have h := abs_le.mp (hb i)
   omega
 

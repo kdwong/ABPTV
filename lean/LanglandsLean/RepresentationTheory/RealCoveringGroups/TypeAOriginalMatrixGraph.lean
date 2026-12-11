@@ -1,7 +1,8 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearMatrixGraph
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
-import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCentralRadical
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleSplitCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 
 /-! # The special linear graph of the original type A identity component -/
 
@@ -21,6 +22,7 @@ attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplici
   originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
   originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
   openSubgroupChartedSpace openSubgroupLieGroup
+  typeADiagonalLieCartan_isCartan isTriangularizable_typeADiagonalLieCartan
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -94,8 +96,30 @@ theorem exists_typeASpecialLinearGraph_on_originalIdentityComponent
     TauCeti.isLocalDiffeomorph_subtype_val (U := O)
   let i := homLieHom C.subtype hC.contMDiff
   let eᵢ := LieEquiv.ofBijective i (hC.mfderivToContinuousLinearEquiv (by simp) 1).bijective
-  obtain ⟨d, hθd, hdiag⟩ := exists_typeALieEquiv_matching_originalCartan G ϑ hϑ θ hθ hc hs hi
-    e₀ a ha hab
+  let c : LieSubalgebra ℝ L := typeADiagonalLieCartan
+  let ξ : L ≃ₗ⁅ℝ⁆ L := specialLinearNegativeTranspose J
+  let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ (SpecialLinear.sl J ℝ))
+  let : CompactSpace (cartanFixedSubgroup θ) :=
+    cartanFixedSubgroup_compactSpace_of_compact_realForm G.X.left ϑ.hom.hom θ hθ hc
+  have hinv : Function.Involutive θ := by
+    have h : ϑ.hom.hom ≫ ϑ.hom.hom = 𝟙 G.X := congrArg (fun g : G ⟶ G ↦ g.hom.hom) hϑ
+    intro x; rw [hθ (θ x), hθ x, Category.assoc, h, Category.comp_id]
+  have hpos : (cartanForm (derivedLieEquiv ξ)).toQuadraticMap.PosDef :=
+    posDef_derived_cartanForm_of_faithful_matrix ξ L.incl Subtype.val_injective (fun _ ↦ rfl)
+  obtain ⟨_, _, _, ρ, hρ, hρi, hρθ⟩ := exists_original_algebraic_cartan_realization G ϑ hϑ θ hθ hc
+  obtain ⟨_, _, eCartan, _, _, _, hθe, hmap⟩ :=
+    exists_original_localLieEquiv_matching_cartan θ hs hi hinv ρ hρ hρi hρθ
+      ξ ξ.left_inv hpos c a (fun X ↦ Subtype.ext (congrArg Neg.neg X.property.isSymm)) ha
+      (fun X Y ↦ Subtype.ext (matrix_lie_eq_zero_of_isDiag X.property Y.property)) hab e₀
+  let d := eCartan.symm
+  have hθd (X : 𝔤) : (d (mulAutDifferential θ hs hi X) : M) = -(d X : M)ᵀ := by
+    have h := congrArg eCartan.symm (hθe (eCartan.symm X))
+    rw [eCartan.symm_apply_apply, eCartan.apply_symm_apply] at h
+    exact congrArg Subtype.val h.symm
+  have hdiag (H : 𝔤) : H ∈ a ↔ (d H : M).IsDiag := by
+    change H ∈ a ↔ eCartan.symm H ∈ c
+    rw [← hmap]
+    exact Submodule.mem_map_equiv c.toSubmodule (e := eCartan.toLinearEquiv) (x := H)
   let e := eᵢ.trans d
   obtain ⟨D, hD, A, hp, hsₚ, hzp, hfin, hF, hsF, hzF, hd, hExp⟩ :=
     exists_specialLinearMatrixGraph_of_lieEquiv j e

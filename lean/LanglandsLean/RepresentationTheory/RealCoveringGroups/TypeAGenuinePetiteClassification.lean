@@ -1,10 +1,9 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASpinLabels
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteClassBridge
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteMatrixFamily
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteRotationKernel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteSpinSigns
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteTensorTransport
-import LanglandsLean.AlgebraicGroups.RootData.ClassifiedRootLengths
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCoverComparison
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactSingleFactorRows
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorHom
+import Mathlib.Data.Setoid.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
 
 /-! # Genuine petite compact types for the double cover of the real special linear group
 
@@ -13,21 +12,20 @@ This is Lemma 12.2 of Adams, Barbasch, Paul, Trapa and Vogan.
 
 noncomputable section
 
-open CategoryTheory LieAlgebra LieModule Matrix RootPairing
-open scoped ContDiff Manifold Matrix.Norms.Operator MonoidAlgebra
-    TensorProduct
+open CategoryTheory LieAlgebra LieModule Matrix RootPairing Module Representation
+open scoped ContDiff Manifold Matrix.Norms.Operator MonoidAlgebra TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+
 set_option quotPrecheck false
 
-open scoped SpecialLinearCofactor SpecialOrthogonalCayley
+open scoped SpecialOrthogonalCayley
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-local instance typeAPetiteClassificationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {n : ℕ} {E : Type*}
   [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E] [ConnectedSpace E]
@@ -35,15 +33,9 @@ variable {n : ℕ} {E : Type*}
 local notation "J" => Fin (n + 1)
 local notation "r" => ((n + 1) / 2)
 local notation "G" => Matrix.SpecialLinearGroup J ℝ
-local notation "Mat" => Matrix J J ℝ
 local notation "K" => specialLinearOrthogonalSubgroup J
 local notation "A" => specialLinearDiagonalCartan J
 local notation "M" => A ⊓ K
-local notation "B" => specialLinearUpperTriangularSubgroup J
-local notation "θ" => typeAInverseTranspose («J» := J)
-local notation "S" => specialLinearCofactorSpace
-local notation "Iₗ" j => 𝓘(ℝ, ↥(S j))
-local notation "𝔤" j => GroupLieAlgebra (Iₗ j) G
 local notation "Sₒ" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
 local notation "Iₒ" => 𝓘(ℝ, ↥Sₒ)
 local notation "U" => (Fin 2 ⊕ Fin (Fintype.card J - 2)) ≃ J
@@ -52,7 +44,8 @@ variable (C : RealCoveringGroup.AlgebraicDoubleCover (Matrix.SpecialLinearGroup 
   (hp : IsCoveringMap (C.proj : E → (Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ)))
 
 local notation "Co" => typeACompactOrthogonalCover C
-local notation "hpo" => typeACompactOrthogonalCover_isCoveringMap C hp
+local notation "hpo" => (preimage_proj_isCoveringMap C K hp).homeomorph_comp
+  (specialOrthogonalHomeomorphSpecialLinearOrthogonalSubgroup («J» := J)).symm
 local notation "Kc" => C.preimage K
 local notation "Mc" => C.preimage M
 local notation "Cc" => preimageCover C M
@@ -61,29 +54,15 @@ local notation "N" => Kc ⊓ Subgroup.normalizer (Ac : Set E)
 local notation "D" => Subgroup.subgroupOf Ac N
 local notation "iN" => Subgroup.inclusion (inf_le_left : N ≤ Kc)
 local notation "iM" => Subgroup.inclusion (show Mc ≤ Kc from fun _ h ↦ h.2)
-local notation "πK" => C.proj.comp (Subgroup.subtype (C.preimage K))
 local notation "γ" => typeACoveredCompactPlaneRotation Co hpo
 local notation "w" => coveredTypeACompactWeylEquiv C
 
 private local instance : CompactSpace K := compactSpace_typeACompactCayley
-private local instance : ChartedSpace (Fin n → ℝ) A := typeADiagonalChartedSpace
-private local instance : LieGroup 𝓘(ℝ, Fin n → ℝ) ∞ A := typeADiagonalLieGroup
-private local instance (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
-private local instance (j : J) : FiniteDimensional ℝ (𝔤 j) :=
-  inferInstanceAs (FiniteDimensional ℝ ↥(S j))
-set_option backward.isDefEq.respectTransparency false in
-private local instance (j : J) : CompleteSpace ↥(S j) := FiniteDimensional.complete ℝ _
-private local instance : CompleteSpace Mat := FiniteDimensional.complete ℝ _
-set_option backward.isDefEq.respectTransparency false in
-private local instance : CompleteSpace ↥Sₒ := FiniteDimensional.complete ℝ _
 private local instance : Finite (↥M) := finite_typeACompactCartanIntersection
 private local instance : Finite Mc := finite_preimage_of_finite C M
-
-private local instance {H : Type*} [Group H] (Y : FDRep ℂ H) : Module ℝ Y :=
-  Module.restrictScalars ℝ ℂ Y
-private local instance {H : Type*} [Group H] (Y : FDRep ℂ H) : IsScalarTower ℝ ℂ Y :=
-  IsScalarTower.restrictScalars ℝ ℂ Y
+private local instance : Finite ↥(Ac ⊓ Kc) := by
+  simpa only [RealCoveringGroup.AlgebraicDoubleCover.preimage, Subgroup.comap_inf] using
+    (finite_preimage_of_finite C M)
 
 local notation "Z" => fun e ↦ rootCompactGenerator (I := Iₒ) (γ e)
   (typeACoveredCompactPlaneRotation_zero Co hpo e)
@@ -99,11 +78,9 @@ def TypeAGenuinePetiteCompactObjects {ι : Type*} (e : ι → U) :
     ∃ hs : IsSmoothFiniteRepresentation (I := Iₒ) inferInstance μ.ρ,
       HasRepresentationLevelAtMost _ μ.ρ hs (Z ∘ e) 2
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The compact representation of the prescribed spin label and degree,
 with its highest weight, inducing type, and Weyl multiplicity. -/
-def TypeAGenuinePetiteDegreeWitness {ι : Type} (e : ι → U)
-    [ChartedSpace ↥Sₒ Kc] [LieGroup Iₒ ∞ Kc]
+def TypeAGenuinePetiteDegreeWitness {ι : Type} (e : ι → U) [ChartedSpace ↥Sₒ Kc] [LieGroup Iₒ ∞ Kc]
     (p : Fin r ↪ J) (opp : J → J) (ho : Function.Involutive opp) (h : J → ℝ)
     (d : (ℂ ⊗[ℝ] GroupLieAlgebra Iₒ Kc) ≃ₗ⁅ℂ⁆
       skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix opp))
@@ -130,8 +107,7 @@ def TypeAGenuinePetiteDegreeWitness {ι : Type} (e : ι → U)
       (normalizerTensorRepresentation D (μ₀.comp iN) ((typeATwoRowFDRep n k.val).ρ.comp (w).toMonoidHom))
       (μ.obj.ρ.comp iN))
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 60000 in
 /-- Lemma 12.2 of ABPTV for an arbitrary connected double cover of the
 real matrix special linear group of degree at least two. The compact
@@ -179,200 +155,247 @@ theorem exists_typeA_genuine_petite_compact_classification (hn : 1 ≤ n) :
   letI : LieGroup Iₒ ∞ Kc := typeACoveredCompactLieGroup Co hpo
   letI : CompactSpace Kc := preimage_compactSpace C K hp
   letI : ConnectedSpace Kc := connectedSpace_typeA_coveredCompact C hp
-  let j : J := 0
-  obtain ⟨dₗ, hdₗ⟩ := exists_specialLinearCofactorLieEquiv_sl j
-  letI : IsKilling ℝ (SpecialLinear.sl J ℝ) := isKilling_typeASpecialLinear
-  letI : IsKilling ℝ (𝔤 j) := dₗ.symm.isKilling
-  let a := typeADiagonalCartanIn dₗ
-  letI : a.IsCartanSubalgebra := typeADiagonalCartanIn_isCartan dₗ
-  letI : (typeADiagonalLieCartan («J» := J)).IsCartanSubalgebra := typeADiagonalLieCartan_isCartan
-  letI : IsTriangularizable ℝ (typeADiagonalLieCartan («J» := J)) (SpecialLinear.sl J ℝ) :=
-    isTriangularizable_typeADiagonalLieCartan
-  letI : IsTriangularizable ℝ a (𝔤 j) :=
-    isTriangularizable_comap_lieEquiv dₗ typeADiagonalLieCartan
-  let Q := IsKilling.rootSystem a
   have hfull := typeACoveredCompactPlaneRotation_two_pi_eq_z Co hpo
-  obtain ⟨e, φ, m, q, Δ, s, u, hCartan, hu, he, hφ, hγ, hZ, hdf, hm, hq, hmgen, hqgen, hw⟩ :=
-    exists_typeACovered_matrix_root_family C hp hn j dₗ hdₗ hfull
-  let γ' (α : a.root) (t : ℝ) := γ (e α) t
-  let Z' : a.root → GroupLieAlgebra Iₒ Kc := Z ∘ e
-  let w' := (w).trans u
-  have hdifferent (i : Fin r) :
-      typeAConsecutivePlaneEmbedding n (i, false) ≠ typeAConsecutivePlaneEmbedding n (i, true) :=
-    fun H ↦ Bool.noConfusion (congrArg Prod.snd ((typeAConsecutivePlaneEmbedding n).injective H))
-  choose α he₀ he₁ using fun i : Fin r ↦ he _ _ (hdifferent i)
-  let f : Fin r → U := e ∘ α
-  obtain ⟨opp, ho, p, h, d, hfix, hneg, hinj, hpos, hsurj, hanti, hd⟩ :=
-    exists_typeACoveredCompact_paired_differential Co hpo f he₀ he₁
-  obtain ⟨label, c, hcprod, hcχ⟩ := exists_typeA_genuineCartanClassLabels C hp hfull f he₀ he₁
-  letI : Q.IsIrreducible := typeA_rootSystem_isIrreducible Δ s hCartan hn
-  letI : Nonempty a.root := ⟨α ⟨0, by omega⟩⟩
-  have hType : TauCeti.HasCartanType Q Δ (.A n) := ⟨s, hCartan⟩
-  let form := Q.posRootForm ℤ
-  have hlen (i l : a.root) : form.rootLength i = form.rootLength l :=
-    Langlands.RootData.rootLength_eq_of_hasCartanType_isSimplyLaced Q Δ hType (by trivial) form i l
-  letI : Q.IsNotG2 := Langlands.RootData.isNotG2_of_hasCartanType_ne_G2 Q Δ
-    (by simpa [TauCeti.DynkinType.Valid] using hn) hType (by intro heq; cases heq)
-  have hG₂ : IsEmpty Q.EmbeddedG2 := ⟨fun g₂ ↦ by
-    have H := RootPairing.IsNotG2.pairingIn_mem_zero_one_two (P := Q) g₂.long g₂.short
-    rw [g₂.pairingIn_long_short] at H
-    norm_num at H⟩
-  obtain ⟨hρ, hρi, hθ, hθa⟩ := typeA_defining_cartan_involution j dₗ hdₗ
-  have hiK : ContMDiff Iₒ (Iₗ j) ∞ πK := (hφ (α ⟨0, by omega⟩)).1
-  have hAc (x y : A) : Commute (x : G) (y : G) := by
-    apply Subtype.ext
-    change (x.val.val : Mat) * y.val.val = y.val.val * x.val.val
-    have hx : (x.val.val : Mat).IsDiag := (typeA_mem_diagonalCartan_iff_isDiag _).mp x.property
-    have hy : (y.val.val : Mat).IsDiag := (typeA_mem_diagonalCartan_iff_isDiag _).mp y.property
-    rw [← hx.diagonal_diag, ← hy.diagonal_diag, Matrix.diagonal_mul_diagonal,
-      Matrix.diagonal_mul_diagonal]
-    congr 1
-    exact funext fun i ↦ mul_comm _ _
-  obtain ⟨F₀, _, hT, hF⟩ := typeA_petite_classes_of_matrix_root_family C K A j a
-    typeA_cartanFixedSubgroup_eq_orthogonal.symm typeA_borelThetaIntersection_eq_diagonal.symm
-    (isSubgroupLieAlgebra_typeADiagonal j dₗ hdₗ) hAc hp hiK hθ hθa hρ hρi φ γ' hφ hγ hZ
-    (fun i ↦ typeASpecialLinearPlaneInclusion (e i))
-    (fun i ↦ contMDiff_typeASpecialLinearPlaneInclusion_cofactor j (e i)) hdf
-    m hm hmgen q hq hqgen Δ form hlen w' hw
-  let W := typeATwoRowPetiteWeylObject Δ s hCartan u hu hG₂
-  let L := typeATwoRowPetiteWeylClassEquiv Δ s hCartan u hu hG₂ (typeAConsecutivePlaneEmbedding n)
-  let F := F₀.trans (Equiv.prodCongr label L.symm)
-  refine ⟨a.root, e, opp, ho, p, h, d, label, F, α, fun H ↦ (c H).val,
-    he, hneg, hinj, hpos, hsurj, hanti,
-    fun H ↦ ⟨r, by have := hfix H; omega⟩, fun i ↦ ⟨he₀ i, he₁ i, hd i⟩, ?_, hcχ, ?_⟩
-  · intro H
-    apply Subtype.ext
-    change (c H).val.val = (Kc).subtype
-      ((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (f i) Real.pi)).prod
-    rw [map_list_prod, List.map_map]
-    exact hcprod H
-  intro δ hi hg k b
-  let δ' : (show ObjectProperty (FDRep ℂ Mc) from fun d ↦
-      Representation.IsIrreducible d.ρ ∧ (Cc).IsGenuine d.ρ).FullSubcategory := ⟨δ, hi, hg⟩
-  obtain ⟨μ, μ₀, hs₀, hδ, hlev₀, ⟨t⟩⟩ := hT δ' (W k)
-  let hs := μ.property.2.2.choose
-  have hlev : HasRepresentationLevelAtMost _ μ.obj.ρ hs Z' 2 := μ.property.2.2.choose_spec
-  have hg₀ : (Co).IsGenuine μ₀ := by
-    intro v
-    have H := congrArg (fun ρ : Representation ℂ Mc δ ↦ ρ (Cc).z v) hδ
-    exact H.trans (hg v)
-  have hg₀' (i : Fin r) : μ₀ (γ (f i) Real.pi) * μ₀ (γ (f i) Real.pi) = -1 := by
-    rw [← map_mul, ← typeACoveredCompactPlaneRotation_add Co hpo (f i) Real.pi Real.pi, ← two_mul,
-      hfull]
-    exact LinearMap.ext hg₀
-  have hc₀ (H : Even (n + 1)) (v : δ) :
-      μ₀ ((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (f i) Real.pi)).prod v =
-        ((-Complex.I) ^ r * (if b.val then -1 else 1)) • v := by
-    have Hprod := hcprod H
-    have Hprod' : iM (c H).val = ((Finset.univ : Finset (Fin r)).toList.map
-        (fun i ↦ γ (f i) Real.pi)).prod := by
-      apply Subtype.ext
-      change (c H).val.val = (Kc).subtype
-        ((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (f i) Real.pi)).prod
-      rw [map_list_prod, List.map_map]
-      exact Hprod
-    rw [← Hprod']
-    exact (congrArg (fun ρ : Representation ℂ Mc δ ↦ ρ (c H).val v) hδ).trans (hcχ δ hi hg H v)
-  letI : Representation.IsIrreducible δ.ρ := hi
-  letI : Nontrivial (Representation.asModule δ.ρ) := IsSimpleModule.nontrivial ℂ[Mc] _
-  letI : Nontrivial δ := (Representation.asModuleEquiv δ.ρ).symm.toEquiv.nontrivial
-  let neg := typeAPetiteLastNegative b
-  have hlast (l : ℕ) (H : neg l = true) (i : J) : opp i ≠ i := by
-    intro hi
-    have Hodd := hfix ⟨i, hi⟩
-    have Hne : ¬ Even (n + 1) := by
-      rintro ⟨m, hm⟩
-      omega
-    simp [neg, typeAPetiteLastNegative, Hne] at H
-  obtain ⟨x₀, hx₀, hsign₀⟩ :=
-    exists_typeA_spin_signs_on_covered_planes Co hpo f he₀ he₁ hfull hn μ₀ hg₀ b hc₀ 0 (by omega)
-  have hweight₀ := typeAGenuinePetite_spin_highestWeight_of_pseudospherical p opp ho h
-    hneg hinj hpos hsurj hanti (neg 0) (hlast 0) d inferInstance μ₀ hs₀ (fun i t ↦ γ (f i) t)
-    (fun i ↦ contMDiff_typeACoveredCompactPlaneRotation Co hpo (f i))
-    (fun i ↦ typeACoveredCompactPlaneRotation_zero Co hpo (f i))
-    (fun i ↦ typeACoveredCompactPlaneRotation_add Co hpo (f i))
-    (fun i ↦ typeACoveredCompactPlaneRotation_four_pi Co hpo (f i))
-    hd (fun i ↦ hlev₀.2 (α i)) hg₀' x₀ hx₀
-    (fun i ↦ by simpa [neg, typeAPetiteLastNegative, and_assoc] using hsign₀ i)
-  let weight (k : ℕ) (i : Fin r) := (typeAGenuinePetiteDoubledWeight r k (neg k) i : ℂ) / 2
-  have hW₀ : HasPairedCompactHighestWeight p opp ho h d inferInstance μ₀ hs₀ (weight 0) :=
-    ⟨x₀, hx₀, hweight₀.1, hweight₀.2⟩
-  have hmult (μ' : (TypeAGenuinePetiteCompactObjects C hp e).FullSubcategory)
-      (ht : Nonempty (Representation.Equiv
-        (normalizerTensorRepresentation D (μ₀.comp iN) ((Representation.dual (W k).obj.ρ).comp w'.toMonoidHom))
-        (μ'.obj.ρ.comp iN))) := hF μ' δ' (W k) μ₀ hs₀ hδ hlev₀ ht
-  have hpull : (W k).obj.ρ.comp w'.toMonoidHom =
-      (typeATwoRowFDRep n k.val).ρ.comp (w).toMonoidHom := by
+  let P := TypeAGenuinePetiteCompactObjects C hp (id : U → U)
+  have hP (μ : FDRep ℂ Kc) : P μ ↔ IsTypeBRightCompactPetite Co hpo μ.ρ := by
+    constructor
+    · rintro ⟨hg, hi, hs, hl⟩
+      refine ⟨hg, hi, hs, by norm_num, fun e ↦ ?_⟩
+      exact genuine_rotation_spectral_bound_three_halves inferInstance μ.ρ hs (γ e)
+        (contMDiff_typeACoveredCompactPlaneRotation Co hpo e)
+        (typeACoveredCompactPlaneRotation_zero Co hpo e)
+        (typeACoveredCompactPlaneRotation_add Co hpo e)
+        (typeACoveredCompactPlaneRotation_four_pi Co hpo e)
+        (by rw [hfull]; exact LinearMap.ext hg) (hl.2 e)
+    · rintro ⟨hg, hi, hs, hl⟩
+      exact ⟨hg, hi, hs, hl.mono (by norm_num)⟩
+  let a := typeACoveredCartanOrthogonalEquiv C
+  let Γ := (Co).preimage (diagonalSignsToSpecialOrthogonal (ι := J)).range
+  let CΓ := preimageCover Co (diagonalSignsToSpecialOrthogonal (ι := J)).range
+  let Nₒ := typeBRightCompactNormalizer Co
+  let Dₒ := (typeBRightCompactNormalizerPermutation Co).ker
+  let wₒ := typeBRightCompactWeylEquiv Co
+  let jₒ := (Γ).subtype.comp a.toMonoidHom
+  have hjₒ : jₒ = iM := by
     apply MonoidHom.ext
-    intro g
-    change (typeATwoRowFDRep n k.val).ρ (u.symm (u (w g))) =
-      (typeATwoRowFDRep n k.val).ρ (w g)
-    exact congrArg (typeATwoRowFDRep n k.val).ρ (u.symm_apply_apply (w g))
-  have heqF (μ' : (TypeAGenuinePetiteCompactObjects C hp e).FullSubcategory)
-      (H : F₀ (Quotient.mk _ μ') = (Quotient.mk _ δ', Quotient.mk _ (W k))) :
-      F (Quotient.mk _ μ') = (b, k) := by
-    exact (congrArg (Equiv.prodCongr label L.symm) H).trans
-      (show (b, L.symm (L k)) = (b, k) from Prod.ext rfl (L.symm_apply_apply k))
-  let eTensor := normalizerTensorEquiv D (μ₀.comp iN)
-    (typeATwoRowDualPullbackEquiv (n := n) k.val u w)
-  by_cases hk₀ : k.val = 0
-  · obtain ⟨k, hk⟩ := k
-    change k = 0 at hk₀
-    subst k
-    let μ' : (TypeAGenuinePetiteCompactObjects C hp e).FullSubcategory :=
-      ⟨FDRep.of μ₀, hg₀, (by
-        letI : Representation.IsIrreducible (μ₀.comp iM) := hδ.symm ▸ hi
-        exact isIrreducible_of_restriction μ₀ iM),
-        hs₀, hlev₀.mono (by norm_num)⟩
-    let t' := eTensor.symm.trans (normalizerTensorTrivialEquiv D (μ₀.comp iN))
-    obtain ⟨hF', hiso, hm'⟩ := hmult μ' ⟨t'⟩
-    exact ⟨μ', hs₀, μ₀, hs₀, hδ, heqF μ' hF', hlev₀, hW₀, hW₀,
-      fun _ ↦ ⟨Representation.Equiv.refl μ₀⟩, hiso, hpull ▸ hm',
-      ⟨normalizerTensorTrivialEquiv D (μ₀.comp iN)⟩⟩
-  · obtain ⟨k, hk⟩ := k
-    change k ≠ 0 at hk₀
-    obtain ⟨l, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk₀
-    let V := (twoRowDeletionKernel (ι := J) l).toSubmodule ⊗[ℂ] δ
-    letI : Module ℝ V := Module.restrictScalars ℝ ℂ _
-    letI : IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ _
-    obtain ⟨ν, hsν, ev, hν⟩ := exists_smooth_compact_extension_of_normalizerEquiv iN
-      inferInstance (inferInstance : Module.Finite ℂ V) μ.obj.ρ hs _ (eTensor.trans t)
-    have hlevν := (hasRepresentationLevelAtMost_iff_of_equiv _ _ _ _ hsν hs ev Z' 2).mpr hlev
-    have hνg (i : Fin r) : ν (γ (f i) (2 * Real.pi)) = -1 := by
-      apply LinearMap.ext
-      intro v
-      apply ev.injective
-      let g := γ (f i) (2 * Real.pi)
-      change ev (ν g v) = ev (-v)
-      have hgz : g = (preimageCover C K).z := hZ (α i)
-      exact (ev.toIntertwiningMap.isIntertwining ν μ.obj.ρ g v).trans
-        ((congrArg (fun g ↦ μ.obj.ρ g (ev v)) hgz).trans
-          ((μ.property.1 (ev v)).trans (ev.toLinearEquiv.map_neg v).symm))
-    have hqw (i : Fin r) : w (QuotientGroup.mk (q (α i))) =
-        typeAPlaneSwap (typeAConsecutivePlaneEmbedding n) i := by
-      have hquarter := coveredTypeACompactWeylEquiv_quarter C (f i) (q (α i)) true (by
-        simp only [if_true, hq (α i)]
-        exact (typeACompactOrthogonalCover_project_in_ambient C (γ (f i) (Real.pi / 2))).symm.trans
-          (congrArg (specialOrthogonalToSpecialLinear J)
-            (typeACoveredCompactPlaneRotation_proj Co hpo (f i) (Real.pi / 2))))
-      exact hquarter.trans (congrArg₂ Equiv.swap (he₀ i) (he₁ i))
-    obtain ⟨x, hx, hsign⟩ :=
-      exists_typeA_spin_signs_on_covered_planes Co hpo f he₀ he₁ hfull hn μ₀ hg₀ b hc₀ (l + 1) (by omega)
-    have hνW : HasPairedCompactHighestWeight p opp ho h d inferInstance ν hsν (weight (l + 1)) :=
-      typeAGenuinePetite_highestWeight_of_normalizerTensor_extension (by omega)
-        (typeAConsecutivePlaneEmbedding n) p opp ho h hneg hinj hpos hsurj hanti
-        (neg (l + 1)) (hlast (l + 1)) d D iN w inferInstance μ₀ hs₀ inferInstance ν hsν hν
-        (fun i t ↦ γ (f i) t)
-        (fun i ↦ contMDiff_typeACoveredCompactPlaneRotation Co hpo (f i))
-        (fun i ↦ typeACoveredCompactPlaneRotation_zero Co hpo (f i))
-        (fun i ↦ typeACoveredCompactPlaneRotation_add Co hpo (f i))
-        (fun i ↦ typeACoveredCompactPlaneRotation_four_pi Co hpo (f i))
-        hd (fun i ↦ hlev₀.2 (α i)) (fun i ↦ hlevν.2 (α i)) hνg hg₀' (q ∘ α)
-        (fun i ↦ Subtype.ext (hq (α i))) hqw x hx hsign
-    have hμW := HasPairedCompactHighestWeight.of_equiv p opp ho h d inferInstance ν hsν
-      inferInstance μ.obj.ρ hs (weight (l + 1)) ev hνW
-    obtain ⟨hF', hiso, hm'⟩ := hmult μ ⟨t⟩
-    exact ⟨μ, hs, μ₀, hs₀, hδ, heqF μ hF', hlev₀, hW₀, hμW,
-      fun H ↦ (hk₀ H).elim, hiso, hpull ▸ hm', ⟨eTensor.trans t⟩⟩
+    intro m
+    apply Subtype.ext
+    rfl
+  let 𝒞 : ObjectProperty (FDRep ℂ Mc) := fun δ ↦ IsIrreducible δ.ρ ∧ (Cc).IsGenuine δ.ρ
+  let Q := QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ (-1 : ℝ))
+  letI : TopologicalSpace (CliffordAlgebra Q) := moduleTopology ℝ _
+  letI : IsModuleTopology ℝ (CliffordAlgebra Q) := ⟨rfl⟩
+  obtain ⟨Eₛ, hz, hx⟩ := exists_specialOrthogonal_cover_spin_equiv Co hpo hn
+  letI : Finite Γ := finite_typeBRightCompactCartan Co
+  letI : Finite Nₒ := finite_typeBRightCompactNormalizer Co
+  letI : Finite Dₒ := inferInstance
+  let dₒ := (typeBRightCompactNormalizerCartanEquiv Co).trans a.symm
+  let T₀ (μ : P.FullSubcategory) (δ : 𝒞.FullSubcategory) (k : Fin (r + 1)) : Prop :=
+    ∃ μ₀ : Representation ℂ Kc δ.obj, μ₀.comp jₒ = δ.obj.ρ ∧ (Co).IsGenuine μ₀ ∧
+      HasTypeBRightCompactPlaneLevel Co hpo μ₀ (1 / 2) ∧
+      HasTypeBRightCompactTwoRowRestriction Co μ₀ k.val μ.obj.ρ
+  have hA (μ : P.FullSubcategory) : ∃ δ k, T₀ μ δ k := by
+    have hμ := (hP μ.obj).mp μ.property
+    letI : IsIrreducible μ.obj.ρ := hμ.2.1
+    letI : Nontrivial μ.obj := IsSimpleModule.nontrivial ℂ[Kc] (Representation.asModule μ.obj.ρ)
+    let τ := μ.obj.ρ.comp (Γ).subtype
+    obtain ⟨v, hv⟩ := exists_ne (0 : μ.obj)
+    obtain ⟨δ, hi, u, f, hfu, hfv⟩ := exists_irreducible_fdRep_split_intertwiner τ v hv
+    have hu : Function.Injective u := (show Function.LeftInverse f u from hfu).injective
+    letI : IsIrreducible δ.ρ := hi
+    have hg : (CΓ).IsGenuine δ.ρ := by
+      intro v; apply hu; rw [map_neg]
+      exact (u.isIntertwining δ.ρ τ (CΓ).z v).trans (hμ.1 (u v))
+    have hf : f ≠ 0 := fun h ↦ hfv (DFunLike.congr_fun h v)
+    obtain ⟨μ₀, hres, hg₀, _, hhalf, k, hk, ht⟩ :=
+      exists_typeBRightCompactTwoRow_of_cartan_quotient Co hpo Eₛ hz hx hn μ.obj.ρ hμ δ.ρ hg f hf
+    let δ' := FDRep.of (δ.ρ.comp a.toMonoidHom)
+    have hi' : IsIrreducible δ'.ρ :=
+      (irreducible_comp_surjective_iff _ a.surjective _).mpr hi
+    have hg' : (Cc).IsGenuine δ'.ρ := hg
+    have hres' : μ₀.comp jₒ = δ'.ρ := by
+      simpa only [δ', FDRep.of_ρ', jₒ, MonoidHom.comp_assoc] using
+        congrArg (fun ρ ↦ ρ.comp a.toMonoidHom) hres
+    exact ⟨⟨δ', hi', hg'⟩, ⟨k, by omega⟩, μ₀, hres', hg₀, hhalf, ht⟩
+  let inducing (δ : 𝒞.FullSubcategory) := δ.obj.ρ.comp a.symm.toMonoidHom
+  let families := fun δ : 𝒞.FullSubcategory ↦
+    letI : IsIrreducible (inducing δ) :=
+      (irreducible_comp_surjective_iff _ a.symm.surjective _).mpr δ.property.1
+    exists_typeBRightCompactTwoRow_family Co hpo Eₛ hz hx hn (inducing δ) δ.property.2
+  have hBD (δ : 𝒞.FullSubcategory) (k : Fin (r + 1)) : ∃ μ, T₀ μ δ k := by
+    obtain ⟨μ₀, hres, hg₀, _, hhalf, H⟩ := families δ
+    obtain ⟨μ, hμ, ht⟩ := H k.val (by omega)
+    have hres' : μ₀.comp jₒ = δ.obj.ρ := by
+      simpa [inducing, jₒ, MonoidHom.comp_assoc] using
+        congrArg (fun ρ ↦ ρ.comp a.toMonoidHom) hres
+    exact ⟨⟨FDRep.of μ, (hP _).mpr hμ⟩, μ₀, hres', hg₀, hhalf, ht⟩
+  have hresD {δ : 𝒞.FullSubcategory} (μ₀ : Representation ℂ Kc δ.obj)
+      (hres : μ₀.comp jₒ = δ.obj.ρ) :
+      (μ₀.comp (Nₒ).subtype).comp (Dₒ).subtype = δ.obj.ρ.comp dₒ.toMonoidHom := by
+    rw [← hres]
+    ext g v
+    simp only [jₒ, dₒ, MonoidHom.comp_apply, MulEquiv.trans_apply, a.apply_symm_apply]
+    rfl
+  have hIso {μ μ' : P.FullSubcategory} {δ δ' : 𝒞.FullSubcategory}
+      {k k' : Fin (r + 1)} : T₀ μ δ k → T₀ μ' δ' k' →
+      (Nonempty (μ ≅ μ') ↔ Nonempty (δ ≅ δ') ∧ k = k') := by
+    rintro ⟨μ₀, hres, hg₀, hhalf, ⟨t⟩⟩ ⟨μ₀', hres', hg₀', hhalf', ⟨t'⟩⟩
+    have hμ := (hP μ.obj).mp μ.property
+    have hμ' := (hP μ'.obj).mp μ'.property
+    let π := (typeATwoRowFDRep n k.val).ρ.comp (wₒ).toMonoidHom
+    let π' := (typeATwoRowFDRep n k'.val).ρ.comp (wₒ).toMonoidHom
+    letI : IsIrreducible δ.obj.ρ := δ.property.1
+    letI : IsIrreducible δ'.obj.ρ := δ'.property.1
+    letI : IsIrreducible ((μ₀.comp (Nₒ).subtype).comp (Dₒ).subtype) := by
+      rw [hresD μ₀ hres]
+      exact (irreducible_comp_surjective_iff _ dₒ.surjective _).mpr δ.property.1
+    letI : IsIrreducible ((μ₀'.comp (Nₒ).subtype).comp (Dₒ).subtype) := by
+      rw [hresD μ₀' hres']
+      exact (irreducible_comp_surjective_iff _ dₒ.surjective _).mpr δ'.property.1
+    have hLift (u : Representation.Equiv δ.obj.ρ δ'.obj.ρ) :
+        Nonempty (Representation.Equiv (μ₀.comp (Nₒ).subtype) (μ₀'.comp (Nₒ).subtype)) := by
+      obtain ⟨hs₀, hl₀⟩ := hhalf
+      obtain ⟨hs₀', hl₀'⟩ := hhalf'
+      have H := intertwines_typeBCompact_of_half_level_cartan Co hpo inferInstance inferInstance
+        μ₀ μ₀' hs₀ hs₀' hl₀ hl₀' u.toLinearEquiv.toLinearMap (by
+          intro m v
+          obtain ⟨x, rfl⟩ := a.surjective m
+          change u.toIntertwiningMap (μ₀ (jₒ x) v) = μ₀' (jₒ x) (u.toIntertwiningMap v)
+          simpa only [← hres, ← hres', MonoidHom.comp_apply] using
+            u.toIntertwiningMap.isIntertwining δ.obj.ρ δ'.obj.ρ x v)
+      exact ⟨Representation.Equiv.mk u.toLinearEquiv (fun g ↦ LinearMap.ext (H g.val))⟩
+    constructor
+    · rintro ⟨e⟩
+      let a := representationEquivOfFDRepIso (P.ι.mapIso e)
+      let aN := compactEquiv_comp a (Nₒ).subtype
+      let aT := t.trans (aN.trans t'.symm)
+      letI : IsIrreducible (typeATwoRowFDRep n k'.val).ρ :=
+        typeBRightTwoRow_irreducible n k'.val (by omega)
+      letI : Nontrivial (typeATwoRowFDRep n k'.val) :=
+        IsSimpleModule.nontrivial ℂ[Equiv.Perm J] (Representation.asModule (typeATwoRowFDRep n k'.val).ρ)
+      have hδ := nonempty_cartanEquiv_of_normalizerTensor_equiv Dₒ
+        (μ₀.comp (Nₒ).subtype) (μ₀'.comp (Nₒ).subtype) π π' aT
+      rw [hresD μ₀ hres, hresD μ₀' hres'] at hδ
+      obtain ⟨aδ⟩ := (nonempty_representationEquiv_comp_mulEquiv_iff dₒ _ _).mp hδ
+      obtain ⟨m⟩ := hLift aδ
+      obtain ⟨s⟩ := nonempty_normalizerTensor_equiv_of_cartanEquiv Dₒ m π
+      obtain ⟨aπ⟩ := (normalizerTensor_equiv_iff Dₒ (μ₀'.comp (Nₒ).subtype) π π').mp
+        ⟨s.symm.trans aT⟩
+      obtain ⟨ak⟩ := (nonempty_representationEquiv_comp_mulEquiv_iff wₒ _ _).mp ⟨aπ⟩
+      exact ⟨⟨𝒞.isoMk (fdRepIsoOfRepresentationEquiv aδ)⟩,
+        Fin.ext (typeATwoRowFDRep_degree_eq_of_equiv (typeAConsecutivePlaneEmbedding n)
+          (by omega) (by omega) ak)⟩
+    · rintro ⟨⟨eδ⟩, rfl⟩
+      obtain ⟨m⟩ := hLift (representationEquivOfFDRepIso (𝒞.ι.mapIso eδ))
+      obtain ⟨s⟩ := nonempty_normalizerTensor_equiv_of_cartanEquiv Dₒ m π
+      have hN := t.symm.trans (s.trans t')
+      have hμ₂ : HasTypeBRightCompactPlaneLevel Co hpo μ.obj.ρ 2 := μ.property.2.2
+      have hμ₂' : HasTypeBRightCompactPlaneLevel Co hpo μ'.obj.ρ 2 := μ'.property.2.2
+      obtain ⟨a⟩ := (typeBRightCompact_equiv_iff_normalizer Co hpo Eₛ hz hx μ.obj.ρ μ'.obj.ρ
+        hμ.1 hμ'.1 hμ₂ hμ₂').mpr ⟨hN⟩
+      exact ⟨P.isoMk (fdRepIsoOfRepresentationEquiv a)⟩
+  obtain ⟨Fraw, hraw⟩ := exists_quotientEquiv_of_class_relation
+    (isIsomorphicSetoid P.FullSubcategory) (isIsomorphicSetoid 𝒞.FullSubcategory)
+    (⊥ : Setoid (Fin (r + 1))) T₀ hA hBD hIso
+  let eClass := Equiv.prodCongr (Equiv.refl (GenuineFiniteCartanClasses Cc))
+    (Setoid.quotientBotEquiv (α := Fin (r + 1)))
+  let F₀ := Fraw.trans eClass
+  obtain ⟨Ξ⟩ := exists_typeBRightCompactRowCoordinates Co hpo
+  letI : CommGroup ↥M :=
+    { (inferInstance : Group ↥M) with
+      mul_comm := fun x y ↦ by
+        apply Subtype.ext; apply Subtype.ext
+        obtain ⟨a, ha⟩ := x.property.1
+        obtain ⟨b, hb⟩ := y.property.1
+        change x.val.val * y.val.val = y.val.val * x.val.val
+        rw [ha, hb, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+        congr 1; funext i; exact mul_comm (a i) (b i) }
+  have haz : a (Cc).z = (CΓ).z := by
+    apply Subtype.ext; apply Subtype.ext
+    rfl
+  obtain ⟨label, c, hcprod, hcχ⟩ :=
+    exists_orthogonalCartanSpinClassLabels Co hpo Eₛ hz hx Cc a haz hfull Ξ.e Ξ.he₀ Ξ.he₁
+  let F := F₀.trans (Equiv.prodCongr label (Equiv.refl _))
+  let N₀ := K ⊓ Subgroup.normalizer (A : Set G)
+  have hN : N = N₀.comap C.proj := by
+    change (K).comap C.proj ⊓ Subgroup.normalizer (((A).comap C.proj : Subgroup E) : Set E) =
+      (K ⊓ Subgroup.normalizer (A : Set G)).comap C.proj
+    rw [← Subgroup.comap_normalizer_eq_of_surjective A C.surjective, Subgroup.comap_inf]
+  let f : ↥N →* typeBRightCompactNormalizer Co :=
+    { toFun := fun g ↦ ⟨iN g, by
+        change specialOrthogonalToSpecialLinear J ((Co).proj (iN g)) ∈ N₀
+        rw [typeACompactOrthogonalCover_project_in_ambient]
+        exact (show g.val ∈ N₀.comap C.proj from hN ▸ g.property)⟩
+      map_one' := Subtype.ext rfl
+      map_mul' := fun _ _ ↦ Subtype.ext rfl }
+  have hw (g : ↥N) : typeBRightCompactWeylEquiv Co (QuotientGroup.mk (f g)) =
+      w (QuotientGroup.mk g) := by
+    change typeACompactNormalizerPermutation
+      (typeBRightCompactMatrixNormalizerProjection Co (f g)) =
+        typeACompactNormalizerPermutation ⟨C.proj g.val, _⟩
+    congr 1
+    exact Subtype.ext (typeACompactOrthogonalCover_project_in_ambient C (iN g))
+  have hcprodK (H : Even (n + 1)) : iM (c H).val =
+      ((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (Ξ.e i) Real.pi)).prod := by
+    apply Subtype.ext
+    exact congrArg (Kc).subtype (hcprod H)
+  refine ⟨U, id, Ξ.opp, Ξ.ho, Ξ.p, Ξ.h, Ξ.d, label, F, Ξ.e,
+    fun H ↦ (c H).val, ?_, Ξ.hneg, Ξ.hinj, Ξ.hpos, Ξ.hsurj, Ξ.hanti,
+    fun H ↦ ⟨r, by have := Ξ.hfix H; omega⟩,
+    fun i ↦ ⟨Ξ.he₀ i, Ξ.he₁ i, Ξ.hd i⟩, hcprodK, hcχ, ?_⟩
+  · intro i j hij; exact exists_typeA_planeIndexEquiv i j hij
+  · intro δ hi hg k b
+    letI : Representation.IsIrreducible δ.ρ := hi
+    letI : Nontrivial δ := IsSimpleModule.nontrivial ℂ[Mc] (Representation.asModule δ.ρ)
+    obtain ⟨μ₀, hres, hg₀, hi₀, hhalf, H⟩ := families ⟨δ, hi, hg⟩
+    have hδ : μ₀.comp iM = δ.ρ := by
+      rw [← hjₒ]
+      simpa [inducing, jₒ, MonoidHom.comp_assoc] using
+        congrArg (fun ρ ↦ ρ.comp a.toMonoidHom) hres
+    obtain ⟨μ, hμ, ht, hk₀⟩ : ∃ (μ : FDRep ℂ Kc)
+        (hμ : IsTypeBRightCompactPetite Co hpo μ.ρ),
+        HasTypeBRightCompactTwoRowRestriction Co μ₀ k.val μ.ρ ∧
+        (k.val = 0 → Nonempty (Representation.Equiv μ₀ μ.ρ)) := by
+      by_cases hk : k.val = 0
+      · have hpet₀ : IsTypeBRightCompactPetite Co hpo μ₀ := by
+          obtain ⟨hs₀, hl₀⟩ := hhalf
+          exact ⟨hg₀, hi₀, hs₀, hl₀.mono (by norm_num)⟩
+        refine ⟨FDRep.of μ₀, by simpa only [FDRep.of_ρ'] using hpet₀, ?_,
+          fun _ ↦ ⟨Representation.Equiv.refl μ₀⟩⟩
+        rw [hk]
+        exact ⟨Representation.TensorProduct.lid ℂ
+          (μ₀.comp (typeBRightCompactNormalizer Co).subtype)⟩
+      · obtain ⟨μ, hμ, ht⟩ := H k.val (by omega)
+        exact ⟨FDRep.of μ, hμ, ht, fun h ↦ (hk h).elim⟩
+    have hc₀ (H : Even (n + 1)) (v : δ) :
+        μ₀ ((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (Ξ.e i) Real.pi)).prod v =
+          ((-Complex.I) ^ r * (if b.val then -1 else 1)) • v := by
+      rw [← hcprodK H]
+      exact (congrArg (fun ρ : Representation ℂ Mc δ ↦ ρ (c H).val v) hδ).trans
+        (hcχ δ hi hg H v)
+    obtain ⟨⟨hs₀, hwt₀⟩, ⟨hs, hwt⟩⟩ :=
+      typeBRightCompactTwoRow_highestWeights Co hpo Eₛ hz hx hn Ξ μ₀ hg₀ hhalf b hc₀
+        k.val (by omega) μ.ρ hμ ht
+    let μ' : P.FullSubcategory := ⟨μ, (hP μ).mpr hμ⟩
+    have hFk : F (Quotient.mk _ μ') = (b, k) := by
+      change (Equiv.prodCongr label (Equiv.refl _)) (eClass (Fraw (Quotient.mk _ μ'))) = _
+      rw [hraw μ' ⟨δ, hi, hg⟩ k ⟨μ₀, hδ, hg₀, hhalf, ht⟩]; rfl
+    obtain ⟨t⟩ := ht
+    let tA : Representation.Equiv
+        (normalizerTensorRepresentation D (μ₀.comp iN)
+          ((typeATwoRowFDRep n k.val).ρ.comp (w).toMonoidHom)) (μ.ρ.comp iN) :=
+      normalizerTensorEquiv_pullback Dₒ D f wₒ.toMonoidHom (w).toMonoidHom hw
+        (μ₀.comp (Nₒ).subtype) (typeATwoRowFDRep n k.val).ρ (μ.ρ.comp (Nₒ).subtype) t
+    let d := (normalizerCartanIntersectionEquiv Ac Kc).trans
+      (MulEquiv.subgroupCongr (inf_comm Kc Ac))
+    have hiso := isotypic_of_normalizerTensor_equiv_comp_denominator D d iN iM
+      (fun _ ↦ rfl) δ.ρ μ₀ hδ _ μ.ρ tA
+    obtain ⟨m⟩ := nonempty_compactMultiplicity_equiv_dual_of_tensor hδ _ tA
+    have hm : (compactMultiplicityRepresentation («A» := Ac) («K» := Kc)
+        (μ := μ.ρ) hδ).Equiv ((typeATwoRowFDRep n k.val).ρ.comp (w).toMonoidHom) :=
+      m.trans (by
+      rw [dual_comp_mulEquiv]
+      exact compactEquiv_comp (typeATwoRowFDRep_selfDual n k.val).symm (w).toMonoidHom)
+    exact ⟨μ', hs, μ₀, hs₀, hδ, hFk, hhalf.choose_spec, hwt₀, hwt, hk₀, hiso, ⟨hm⟩, ⟨tA⟩⟩
 
 end Langlands.RealCoveringGroups

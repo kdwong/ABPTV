@@ -15,16 +15,9 @@ private theorem sl2Hom_eq_zero_of_upper_vanishes
     {L : Type*} [LieRing L] [LieAlgebra ℝ L]
     (φ : 𝔰 →ₗ⁅ℝ⁆ L) (θ : L ≃ₗ⁅ℝ⁆ L)
     (hθ : ∀ X, φ (sl2NegativeTranspose X) = θ (φ X)) (hE : φ sl2E = 0) : φ = 0 := by
-  have hF : φ sl2F = 0 := by
-    have h := hθ sl2E
-    rw [sl2NegativeTranspose_E, map_neg, hE, map_zero, neg_eq_zero] at h
-    exact h
-  have hH : φ sl2H = 0 := by
-    rw [← sl2_isSl2Triple.lie_e_f, φ.map_lie, hE, zero_lie]
-  ext X
-  change φ X = 0
-  simpa only [map_add, map_smul, hH, hE, hF, smul_zero, add_zero] using
-    congrArg φ (sl2_eq_generator_sum X)
+  have hF := hθ sl2E
+  rw [sl2NegativeTranspose_E, map_neg, hE, map_zero, neg_eq_zero] at hF
+  exact TauCeti.lieHom_ext_slFinTwo hE hF
 
 section Product
 

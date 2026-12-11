@@ -12,9 +12,28 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+
 section Representation
 
 variable {L K V : Type*} [Group L] [Group K] [AddCommGroup V] [Module ℂ V]
+
+/-- An irreducible representation whose entire kernel action is trivial
+factors through the surjective homomorphism on its original vector space. -/
+theorem exists_irreducible_descend_of_ker_fixed
+    (p : L →* K) (hp : Function.Surjective p) (ρ : Representation ℂ L V)
+    [IsIrreducible ρ] (hfix : ∀ z : p.ker, ∀ v, ρ z.val v = v) :
+    ∃ σ : Representation ℂ K V, IsIrreducible σ ∧ σ.comp p = ρ := by
+  let hker : p.ker ≤ ρ.asGroupHom.ker :=
+    fun z hz ↦ Units.ext (LinearMap.ext (hfix ⟨z, hz⟩))
+  let σ : Representation ℂ K V :=
+    (Units.coeHom _).comp (p.liftOfSurjective hp ⟨ρ.asGroupHom, hker⟩)
+  have he : σ.comp p = ρ :=
+    congrArg ((Units.coeHom (Module.End ℂ V)).comp)
+      (p.liftOfRightInverse_comp (Function.surjInv hp)
+        (Function.rightInverse_surjInv hp) ⟨ρ.asGroupHom, hker⟩)
+  exact ⟨σ, (irreducible_comp_surjective_iff p hp σ).mp (he.symm ▸ inferInstance), he⟩
 
 /-- An irreducible representation with a nonzero vector fixed by a central
 kernel descends through the surjective homomorphism on the same space.
@@ -41,16 +60,7 @@ theorem exists_irreducible_descend_of_central_ker_fixed
         h ▸ (show v ∈ S from sub_eq_zero.mpr (hfix z)))
     have hs : S = ⊤ := (eq_bot_or_eq_top S).resolve_left hne
     exact sub_eq_zero.mp (show x ∈ S from hs.symm ▸ (show x ∈ (⊤ : Subrepresentation ρ) from trivial))
-  let : IsTrivial (ρ.comp p.ker.subtype) := ⟨fun z ↦ LinearMap.ext (htriv z)⟩
-  let e := QuotientGroup.quotientKerEquivOfSurjective p hp
-  let σ := (ρ.ofQuotient p.ker).comp e.symm.toMonoidHom
-  have he : σ.comp p = ρ := by
-    apply DFunLike.ext
-    intro g
-    change ρ.ofQuotient p.ker (e.symm (p g)) = ρ g
-    rw [show e.symm (p g) = QuotientGroup.mk g from e.symm_apply_apply (QuotientGroup.mk g)]
-    rfl
-  exact ⟨σ, (irreducible_comp_surjective_iff p hp σ).mp (he.symm ▸ inferInstance), he⟩
+  exact exists_irreducible_descend_of_ker_fixed p hp ρ htriv
 
 end Representation
 
@@ -64,7 +74,6 @@ variable {E H E' H' L K V ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Group K] [TopologicalSpace K] [ChartedSpace H' K] [LieGroup I' ∞ K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- For a surjective local diffeomorphism, a smooth pulled-back compact
 representation descends smoothly. The spectral level is preserved for the
 image family of compact generators.
@@ -109,9 +118,7 @@ local notation "N" => (K ⊓ Subgroup.normalizer (A : Set G))
 local notation "N'" => (K' ⊓ Subgroup.normalizer (A' : Set G'))
 local notation "M" => (A ⊓ K)
 local notation "M'" => (A' ⊓ K')
-set_option quotPrecheck false in
 local notation "W" => ↥N ⧸ A.subgroupOf N
-set_option quotPrecheck false in
 local notation "W'" => ↥N' ⧸ A'.subgroupOf N'
 local notation "iM" => Subgroup.inclusion (inf_le_right : M ≤ K)
 local notation "iM'" => Subgroup.inclusion (inf_le_right : M' ≤ K')
@@ -120,7 +127,6 @@ local notation "iN'" => Subgroup.inclusion (inf_le_left : N' ≤ K')
 local notation "δ" => Representation.trivial ℂ ↥M ℂ
 local notation "δ'" => Representation.trivial ℂ ↥M' ℂ
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A surjective comparison of the Cartan intersections identifies the
 spherical functionals. If the normalizer comparison induces the stated
 Weyl map, this identification intertwines the Weyl actions.
@@ -183,16 +189,13 @@ local notation "M" => (A ⊓ K)
 local notation "M'" => (A' ⊓ K')
 local notation "N" => (K ⊓ Subgroup.normalizer (A : Set G))
 local notation "N'" => (K' ⊓ Subgroup.normalizer (A' : Set G'))
-set_option quotPrecheck false in
 local notation "W" => ↥N ⧸ (A).subgroupOf N
-set_option quotPrecheck false in
 local notation "W'" => ↥N' ⧸ (A').subgroupOf N'
 local notation "iM" => Subgroup.inclusion (inf_le_right : M ≤ K)
 local notation "iM'" => Subgroup.inclusion (inf_le_right : M' ≤ K')
 local notation "iN" => Subgroup.inclusion (inf_le_left : N ≤ K)
 local notation "iN'" => Subgroup.inclusion (inf_le_left : N' ≤ K')
 
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
 /-- An irreducible spherical compact representation descends under a central
 local diffeomorphism whose kernel lies in the compact Cartan intersection.

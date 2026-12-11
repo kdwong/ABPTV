@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassStatement
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinWeylRows
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASpinLabels
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorHighestWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorPrescribedWeights
 
 /-! # Genuine petite compact types in covering even orthogonal signature -/

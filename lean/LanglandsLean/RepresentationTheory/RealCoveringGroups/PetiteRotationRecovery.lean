@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRotationDifferential
 
 /-!
@@ -191,7 +190,7 @@ rotation is the normalized sum of the identity and the endpoint action.
 
 Blueprint: unitary_shimura.petite_rotation_differential
 -/
-theorem pseudospherical_quarter_of_sq_eq_neg_one
+theorem pseudospherical_differential_and_quarter_of_sq_eq_neg_one
     (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
     (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
     (γ : ℝ → K) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
@@ -199,7 +198,9 @@ theorem pseudospherical_quarter_of_sq_eq_neg_one
     (hlevel : ∀ q : ℂ, (imaginaryFiniteRepresentationDifferential hV ρ hρ
       (rootCompactGenerator (I := I) γ h0)).HasEigenvalue q → ‖q‖ ≤ 1 / 2)
     (hA : ρ (γ Real.pi) * ρ (γ Real.pi) = -1) :
-    ρ (γ (Real.pi / 2)) = ((Real.sqrt 2 : ℂ) / 2) • (1 + ρ (γ Real.pi)) := by
+    finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0) =
+        (1 / 2 : ℂ) • ρ (γ Real.pi) ∧
+      ρ (γ (Real.pi / 2)) = ((Real.sqrt 2 : ℂ) / 2) • (1 + ρ (γ Real.pi)) := by
   let A := ρ (γ Real.pi)
   have hA' : A * A = -1 := hA
   have hL : ρ (γ (-Real.pi)) * A = 1 := by
@@ -210,13 +211,14 @@ theorem pseudospherical_quarter_of_sq_eq_neg_one
       _ = ρ (γ (-Real.pi)) * (A * -A) := by rw [mul_neg, hA', neg_neg, mul_one]
       _ = -A := by rw [← mul_assoc, hL, one_mul]
   have hD : finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (I := I) γ h0) =
-      A * (1 - (1 / 2 : ℂ) • 1) := by
+      (1 / 2 : ℂ) • A := by
     rw [pseudospherical_rotation_differential hV ρ hρ γ hγ h0 hmul hperiod hlevel, hInv]
     change (1 / 4 : ℂ) • (A - -A) = _
-    rw [mul_sub, mul_one, Algebra.mul_smul_comm, mul_one]
     module
   have h := (petite_quarter_and_level_of_differential_eq hV ρ hρ γ hγ h0 hmul A 1 hA'
-    (one_mul _) (Commute.one_right A) hD).1
-  simpa only [one_mul] using h
+    (one_mul _) (Commute.one_right A) (by
+      rw [hD, mul_sub, mul_one, Algebra.mul_smul_comm, mul_one]
+      module)).1
+  exact ⟨hD, by simpa only [one_mul] using h⟩
 
 end Langlands.RealCoveringGroups

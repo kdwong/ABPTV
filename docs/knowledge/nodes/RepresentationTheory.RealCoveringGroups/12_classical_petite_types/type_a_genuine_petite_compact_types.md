@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.semisimple_split_summands
 - unitary_shimura.original_cartan_commutator
 - unitary_shimura.pseudospherical_cartan_compact_extension
 - unitary_shimura.petite_symmetric_group

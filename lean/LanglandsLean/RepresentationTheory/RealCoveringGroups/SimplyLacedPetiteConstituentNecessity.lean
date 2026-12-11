@@ -97,8 +97,9 @@ theorem isPetiteWeylRepresentation_of_genuineSimplyLacedOccurrence
   obtain ⟨_, hiso, ⟨e⟩⟩ :=
     hcmp ⟨μ, hg, hμi, hs, hBound⟩ δ' σ' τ₀ ht hres hlev hten
   obtain ⟨eM⟩ := nonempty_representation_equiv_of_isotypic_of_injective hiso j hj
+  have hres' : τ₀.comp iM = δ'.obj.ρ := hres
   have hrestr : Nonempty (Representation.Equiv (μ₀.comp iM) (τ₀.comp iM)) := by
-    rw [hδ, hres]
+    rw [hδ, hres']
     exact ⟨eM⟩
   obtain ⟨eK⟩ := (nonempty_pseudospherical_compact_equiv_iff hR hp hi ha hper
     inferInstance inferInstance μ₀ τ₀ hs₀ ht hlev₀ hlev).mpr hrestr

@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.semisimple_split_summands
 - unitary_shimura.periodic_compact_spectrum
 - unitary_shimura.pseudospherical_rotation_differential
 - unitary_shimura.normalizer_type_correspondence
@@ -32,7 +33,7 @@ lean:
   - Langlands.RealCoveringGroups.isIrreducible_comp_of_genuine_petite_quarter_rotations
   - Langlands.RealCoveringGroups.petite_quarter_expression_of_tensor_factors
   - Langlands.RealCoveringGroups.petite_quarter_and_level_of_differential_eq
-  - Langlands.RealCoveringGroups.pseudospherical_quarter_of_sq_eq_neg_one
+  - Langlands.RealCoveringGroups.pseudospherical_differential_and_quarter_of_sq_eq_neg_one
   - Langlands.RealCoveringGroups.normalizerTensor_quarter_of_sq_eq_neg_one
   - Langlands.RealCoveringGroups.petite_normalizerTensor_rotation_differential
   - Langlands.RealCoveringGroups.intertwines_of_genuine_petite_quarter_rotations

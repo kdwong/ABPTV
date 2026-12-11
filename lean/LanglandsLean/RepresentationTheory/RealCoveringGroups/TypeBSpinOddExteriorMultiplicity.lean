@@ -17,20 +17,6 @@ attribute [local instance] directSumTensorAddCommGroup
 
 set_option quotPrecheck false
 
-private def productRepresentationEquiv {G U V X Y : Type*} [Monoid G]
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
-    {ρ : Representation ℂ G U} {σ : Representation ℂ G V}
-    {α : Representation ℂ G X} {β : Representation ℂ G Y}
-    (e : ρ.Equiv α) (f : σ.Equiv β) :
-    (ρ.prod σ).Equiv (α.prod β) := by
-  refine Representation.Equiv.mk (e.toLinearEquiv.prodCongr f.toLinearEquiv) ?_
-  intro g
-  apply LinearMap.ext
-  intro z
-  exact Prod.ext (e.toIntertwiningMap.isIntertwining ρ α g z.1)
-    (f.toIntertwiningMap.isIntertwining σ β g z.2)
-
 variable {J : Type} [Fintype J] [LinearOrder J] [Nonempty J]
   {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V]
 

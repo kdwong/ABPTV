@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExtensionCount
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactGeneration
 
 /-! # Restriction of pseudospherical compact types -/
@@ -16,6 +17,61 @@ variable {E H K V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Group K] [TopologicalSpace K] [ChartedSpace H K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
   [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
+
+/-- The subgroup of elements intertwining a fixed linear map. -/
+-- Deliberately unmarked: this subgroup collects the elements intertwining
+-- the two actions through the specified linear map.
+def linearIntertwiningSubgroup (ρ : Representation ℂ K V) (σ : Representation ℂ K W)
+    (F : V →ₗ[ℂ] W) : Subgroup K where
+  carrier := {g | ∀ v, F (ρ g v) = σ g (F v)}
+  one_mem' := fun v ↦ by simp only [map_one, Module.End.one_apply]
+  mul_mem' := fun {a b} hx hy v ↦ by
+    simp only [map_mul, Module.End.mul_apply]
+    exact (hx (ρ b v)).trans (congrArg (σ a) (hy v))
+  inv_mem' := fun {g} h v ↦ by
+    simpa only [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, inv_mul_cancel,
+      map_one, Module.End.one_apply] using (congrArg (σ g⁻¹) (h (ρ g⁻¹ v))).symm
+
+/-- Intertwining the differentials of periodic generating rotations
+implies intertwining the whole group action. -/
+theorem intertwines_of_periodic_rotation_differentials
+    {J : Type*} (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (ρ : Representation ℂ K V) (σ : Representation ℂ K W)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hσ : IsSmoothFiniteRepresentation (I := I) hW σ)
+    (rot : J → ℝ → K) (hs : ∀ j, ContMDiff 𝓘(ℝ, ℝ) I ∞ (rot j))
+    (h0 : ∀ j, rot j 0 = 1) (hmul : ∀ j s t, rot j (s + t) = rot j s * rot j t)
+    (hperiod : ∀ j, rot j (4 * Real.pi) = 1)
+    (hgen : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) = ⊤)
+    (F : V →ₗ[ℂ] W)
+    (hD : ∀ j v, F (finiteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (I := I) (rot j) (h0 j)) v) =
+      finiteRepresentationDifferential hW σ hσ
+        (rootCompactGenerator (I := I) (rot j) (h0 j)) (F v)) :
+    ∀ g v, F (ρ g v) = σ g (F v) := by
+  let H := linearIntertwiningSubgroup ρ σ F
+  have hrot (j : J) (t : ℝ) : rot j t ∈ H := by
+    let Z := rootCompactGenerator (I := I) (rot j) (h0 j)
+    let Dρ := finiteRepresentationDifferential hV ρ hρ Z
+    let Dσ := finiteRepresentationDifferential hW σ hσ Z
+    have hspan : ⨆ z : ℂ, Dρ.eigenspace z = ⊤ :=
+      iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period hV ρ hρ (rot j)
+        (hs j) (h0 j) (hmul j) (4 * Real.pi) (by positivity) (hperiod j)
+    let L := F.comp (ρ (rot j t)) - (σ (rot j t)).comp F
+    have hker : (⨆ z : ℂ, Dρ.eigenspace z) ≤ LinearMap.ker L := by
+      refine iSup_le fun z v hv ↦ ?_
+      have hvρ : Dρ v = z • v := Module.End.mem_eigenspace_iff.mp hv
+      have hvσ : Dσ (F v) = z • F v := by rw [← hD j, hvρ, map_smul]
+      change F (ρ (rot j t) v) - σ (rot j t) (F v) = 0
+      rw [oneParameter_apply_of_eigenvector hV ρ hρ _ (hs j) (h0 j) (hmul j) v z hvρ t,
+        oneParameter_apply_of_eigenvector hW σ hσ _ (hs j) (h0 j) (hmul j) (F v) z hvσ t,
+        map_smul, sub_self]
+    intro v
+    exact sub_eq_zero.mp (LinearMap.mem_ker.mp (hker (by rw [hspan]; exact Submodule.mem_top)))
+  have hH : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) ≤ H :=
+    (Subgroup.closure_le H).mpr (by rintro _ ⟨⟨j,t⟩, rfl⟩; exact hrot j t)
+  intro g
+  exact hH (by rw [hgen]; exact Subgroup.mem_top g)
 
 /-- Intertwining the endpoints of generating periodic pseudospherical rotations
 implies intertwining the two actions of the whole compact group.
@@ -38,59 +94,16 @@ theorem intertwines_of_pseudospherical_rotation_endpoints
     (hgen : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) = ⊤)
     (F : V →ₗ[ℂ] W) (hends : ∀ j v, F (ρ (rot j Real.pi) v) = σ (rot j Real.pi) (F v)) :
     ∀ g v, F (ρ g v) = σ g (F v) := by
-  have hinv (g : K) (h : ∀ v, F (ρ g v) = σ g (F v)) (v : V) :
-      F (ρ g⁻¹ v) = σ g⁻¹ (F v) := by
-    have he := h (ρ g⁻¹ v)
-    change F ((ρ g * ρ g⁻¹) v) = σ g (F (ρ g⁻¹ v)) at he
-    rw [← map_mul, mul_inv_cancel, map_one, Module.End.one_apply] at he
-    have he' := congrArg (σ g⁻¹) he
-    change σ g⁻¹ (F v) = (σ g⁻¹ * σ g) (F (ρ g⁻¹ v)) at he'
-    rw [← map_mul, inv_mul_cancel, map_one, Module.End.one_apply] at he'
-    exact he'.symm
-  have hrot (j : J) (t : ℝ) : ∀ v, F (ρ (rot j t) v) = σ (rot j t) (F v) := by
-    have hneg : rot j (-Real.pi) = (rot j Real.pi)⁻¹ := by
-      apply eq_inv_of_mul_eq_one_left
-      rw [← hmul, neg_add_cancel, h0]
-    have hneg' (v : V) : F (ρ (rot j (-Real.pi)) v) = σ (rot j (-Real.pi)) (F v) := by
-      rw [hneg]
-      exact hinv _ (hends j) v
-    let Z := rootCompactGenerator (I := I) (rot j) (h0 j)
-    let Dρ := finiteRepresentationDifferential hV ρ hρ Z
-    let Dσ := finiteRepresentationDifferential hW σ hσ Z
-    have hρD : Dρ = (1 / 4 : ℂ) • (ρ (rot j Real.pi) - ρ (rot j (-Real.pi))) :=
-      pseudospherical_rotation_differential hV ρ hρ _ (hs j) (h0 j) (hmul j) (hperiod j) (hρlevel j)
-    have hσD : Dσ = (1 / 4 : ℂ) • (σ (rot j Real.pi) - σ (rot j (-Real.pi))) :=
-      pseudospherical_rotation_differential hW σ hσ _ (hs j) (h0 j) (hmul j) (hperiod j) (hσlevel j)
-    have hD (v : V) : F (Dρ v) = Dσ (F v) := by
-      simp only [hρD, hσD, LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, hends, hneg']
-    have hspan : ⨆ z : ℂ, Dρ.eigenspace z = ⊤ :=
-      iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period hV ρ hρ (rot j)
-        (hs j) (h0 j) (hmul j) (4 * Real.pi) (by positivity) (hperiod j)
-    let L := F.comp (ρ (rot j t)) - (σ (rot j t)).comp F
-    have hker : (⨆ z : ℂ, Dρ.eigenspace z) ≤ LinearMap.ker L := by
-      refine iSup_le fun z v hv ↦ ?_
-      have hvρ : Dρ v = z • v := Module.End.mem_eigenspace_iff.mp hv
-      have hvσ : Dσ (F v) = z • F v := by rw [← hD, hvρ, map_smul]
-      change F (ρ (rot j t) v) - σ (rot j t) (F v) = 0
-      rw [oneParameter_apply_of_eigenvector hV ρ hρ _ (hs j) (h0 j) (hmul j) v z hvρ t,
-        oneParameter_apply_of_eigenvector hW σ hσ _ (hs j) (h0 j) (hmul j) (F v) z hvσ t,
-        map_smul, sub_self]
-    intro v
-    have hv : v ∈ LinearMap.ker L := hker (by rw [hspan]; exact Submodule.mem_top)
-    exact sub_eq_zero.mp (LinearMap.mem_ker.mp hv)
-  intro g
-  have hg : g ∈ Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) := by
-    rw [hgen]
-    exact Subgroup.mem_top g
-  refine Subgroup.closure_induction (p := fun x _ ↦ ∀ v, F (ρ x v) = σ x (F v)) ?_ ?_ ?_ ?_ hg
-  · rintro _ ⟨⟨j, t⟩, rfl⟩
-    exact hrot j t
-  · intro v
-    simp only [map_one, Module.End.one_apply]
-  · intro x y _ _ hx hy v
-    simp only [map_mul, Module.End.mul_apply, hx, hy]
-  · intro x _ hx
-    exact hinv x hx
+  apply intertwines_of_periodic_rotation_differentials hV hW ρ σ hρ hσ rot hs h0 hmul hperiod hgen F
+  intro j v
+  have hneg : rot j (-Real.pi) = (rot j Real.pi)⁻¹ := by
+    apply eq_inv_of_mul_eq_one_left; rw [← hmul, neg_add_cancel, h0]
+  have hneg' := (linearIntertwiningSubgroup ρ σ F).inv_mem (hends j)
+  rw [← hneg] at hneg'
+  change ∀ w, F (ρ (rot j (-Real.pi)) w) = σ (rot j (-Real.pi)) (F w) at hneg'
+  rw [pseudospherical_rotation_differential hV ρ hρ _ (hs j) (h0 j) (hmul j) (hperiod j) (hρlevel j),
+    pseudospherical_rotation_differential hW σ hσ _ (hs j) (h0 j) (hmul j) (hperiod j) (hσlevel j)]
+  simp only [LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, hends, hneg']
 
 /-- Smooth compact actions of level at most one half on the same
 carrier coincide if they have the same Cartan restriction and the
@@ -259,24 +272,6 @@ private def pseudosphericalCompactClassEquiv :
     refine ⟨Quotient.mk _ υ, Subtype.ext ?_⟩
     exact (compactTypeMk_eq_iff (I := IK) τ.obj τ.obj υ.property.choose υ.property.choose_spec.1
       τ.property.1 τ.property.2).mpr ⟨Iso.refl _⟩
-
-/-- An isomorphism of finite-dimensional representations intertwines their actions. -/
-def representationEquivOfFDRepIso {D : Type*} [Group D] {π σ : FDRep ℂ D}
-    (e : π ≅ σ) : Representation.Equiv π.ρ σ.ρ := by
-  refine Representation.Equiv.mk (FDRep.isoToLinearEquiv e) ?_
-  intro g
-  ext v
-  rw [FDRep.Iso.conj_ρ e g]
-  simp
-
-set_option backward.isDefEq.respectTransparency false in
-/-- An intertwining linear equivalence gives an isomorphism of finite-dimensional representations. -/
-def fdRepIsoOfRepresentationEquiv {D : Type*} [Group D] {π σ : FDRep ℂ D}
-    (e : Representation.Equiv π.ρ σ.ρ) : π ≅ σ := by
-  let F := forget₂ (FDRep ℂ D) (Rep ℂ D)
-  have e' : Representation.Equiv (F.obj π).ρ (F.obj σ).ρ := by
-    simpa only [F, FDRep.forget₂_ρ] using e
-  exact F.preimageIso (Rep.mkIso e')
 
 include hp hi ha hperiod in
 set_option backward.isDefEq.respectTransparency false in

@@ -37,17 +37,8 @@ Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
 theorem sl2Hom_upper_ne_zero_of_ne_zero
     {L : Type*} [LieRing L] [LieAlgebra ℝ L]
-    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0) : φ sl2E ≠ 0 := by
-  intro he
-  have hh : φ sl2H = 0 := by
-    rw [← sl2_isSl2Triple.lie_e_f, φ.map_lie, he, zero_lie]
-  have hf₂ : (2 : ℝ) • φ sl2F = 0 := by
-    have h := congrArg φ sl2_isSl2Triple.lie_h_f_nsmul
-    simp only [φ.map_lie, map_neg, map_nsmul, hh, zero_lie] at h
-    simpa only [neg_eq_zero, two_nsmul, two_smul] using h.symm
-  have hf : φ sl2F = 0 := (smul_eq_zero.mp hf₂).resolve_left (by norm_num)
-  apply normalizedRootGenerator_ne_zero φ hφ
-  rw [normalizedRootGenerator_eq, he, hf, sub_self]
+    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0) : φ sl2E ≠ 0 :=
+  (sl2Hom_imageTriple φ hφ).e_ne_zero
 
 local instance originalPositiveInducingRegularity :
     ENat.LEInfty (minSmoothness ℝ 3) := ⟨by

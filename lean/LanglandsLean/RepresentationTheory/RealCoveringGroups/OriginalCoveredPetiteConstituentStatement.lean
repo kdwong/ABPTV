@@ -10,7 +10,9 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSymplecticE
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalBasedQuarterTurns
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactExtension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootFamilyComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteTensorTransport
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorHighestWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoRowRepresentation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteForward
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassBaseIndependence
 
 /-! The constituent equality on the original cover and its inducing extension. -/
@@ -23,6 +25,8 @@ open Langlands.AlgebraicGeometry Langlands.ClassicalAndExceptionalGroups Langlan
 open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
+
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
 
 set_option quotPrecheck false
 
@@ -51,11 +55,6 @@ private local instance : FiniteDimensional ℝ Lie[G] := inferInstanceAs (Finite
 private local instance : IsAlgebraicGroup G.X.left (Spec R) :=
   { toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
     toLocallyOfFiniteType := inferInstance }
-private local instance {H : Type*} [Group H] (δ : FDRep ℂ H) : Module ℝ δ :=
-  Module.restrictScalars ℝ ℂ δ
-private local instance {H : Type*} [Group H] (δ : FDRep ℂ H) : IsScalarTower ℝ ℂ δ :=
-  IsScalarTower.restrictScalars ℝ ℂ δ
-
 local notation "B" => subgroupSchemePoints G B₀ S
 local notation "A" => borelThetaIntersection θ B
 local notation "M" => compactCartanIntersection θ B

@@ -47,11 +47,7 @@ lean:
   - Langlands.RealCoveringGroups.typeC_mixedExteriorTensor_apply_phase_basis
   - Langlands.RealCoveringGroups.typeC_mixedExteriorTensor_basis_mem_contractionKer
   - Langlands.RealCoveringGroups.typeC_mixedExteriorTensor_differential_phase_basis
-  - Langlands.RealCoveringGroups.typeC_mixedExteriorTensor_phaseWeight_mem_span
   - Langlands.RealCoveringGroups.exists_typeC_mixedExterior_highestWeight_basis
-  - Langlands.RealCoveringGroups.exists_typeC_mixedExterior_highestWeight_line
-  - Langlands.RealCoveringGroups.exists_typeC_irreducible_mixedExteriorSubmodule_of_phaseLine
-  - Langlands.RealCoveringGroups.exists_typeC_twoRow_mixedExteriorTensor_embedding
   - Langlands.RealCoveringGroups.twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents
 verification:
   alignment: pending

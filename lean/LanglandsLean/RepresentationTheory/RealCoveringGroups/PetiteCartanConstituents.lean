@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicitySummands
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
@@ -12,6 +13,21 @@ open scoped MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false in
+/-- A prescribed nonzero vector has nonzero projection to a finite-dimensional
+irreducible summand of a semisimple finite-dimensional representation. -/
+theorem exists_irreducible_fdRep_split_intertwiner
+    {G : Type*} {V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) [IsSemisimpleRepresentation ρ]
+    (v : V) (hv : v ≠ 0) :
+    ∃ (δ : FDRep ℂ G) (hδ : IsIrreducible δ.ρ)
+      (i : IntertwiningMap δ.ρ ρ) (p : IntertwiningMap ρ δ.ρ),
+      (∀ x, p (i x) = x) ∧ p v ≠ 0 := by
+  obtain ⟨S, hS, i, p, hp, hpv⟩ := exists_irreducible_split_intertwiner_of_ne_zero ρ v hv
+  letI : Module.Finite ℂ (RestrictScalars ℂ ℂ[G] S) :=
+    Module.Finite.of_injective i.toLinearMap (show Function.LeftInverse p i from hp).injective
+  exact ⟨FDRep.of (Representation.ofModule (k := ℂ) (G := G) S), hS, i, p, hp, hpv⟩
+
 /-- Every nonzero finite-dimensional representation of a finite group
 contains an irreducible finite-dimensional representation.
 
@@ -22,32 +38,9 @@ theorem exists_irreducible_fdRep_intertwiner_of_finite
     [FiniteDimensional ℂ V] [Nontrivial V] (ρ : Representation ℂ G V) :
     ∃ (δ : FDRep ℂ G) (f : IntertwiningMap δ.ρ ρ),
       Representation.IsIrreducible δ.ρ ∧ Function.Injective f := by
-  let : Nontrivial ρ.asModule := ρ.asModuleEquiv.toEquiv.nontrivial
-  obtain ⟨N, hN⟩ := IsSemisimpleModule.exists_simple_submodule ℂ[G] ρ.asModule
-  let σ := Representation.ofModule' (k := ℂ) (G := G) N
-  let l : N →ₗ[ℂ] V := ρ.asModuleEquiv.toLinearMap.comp (N.subtype.restrictScalars ℂ)
-  have hl : Function.Injective l := ρ.asModuleEquiv.injective.comp N.subtype_injective
-  have : Module.Finite ℂ N := FiniteDimensional.of_injective l hl
-  have hσ : Representation.IsIrreducible σ := by
-    rw [Representation.irreducible_iff_isSimpleModule_asModule]
-    let L : σ.asModule ≃ₗ[ℂ[G]] N :=
-      { toAddEquiv := σ.asModuleEquiv.toAddEquiv
-        map_smul' := fun r x ↦ by
-          change σ.asAlgebraHom r (σ.asModuleEquiv x) = r • σ.asModuleEquiv x
-          rw [show σ.asAlgebraHom = Algebra.lsmul ℂ ℂ N from
-            (MonoidAlgebra.lift ℂ (N →ₗ[ℂ] N) G).apply_symm_apply _]
-          rfl }
-    exact (LinearEquiv.isSimpleModule_iff L).mpr hN
-  let f : IntertwiningMap σ ρ := ⟨l, by
-    intro g
-    ext v
-    change (σ g v).val = ρ g v.val
-    have h : (σ g v).val = (MonoidAlgebra.single g (1 : ℂ) • v.val : ρ.asModule) := by
-      simp only [σ, Representation.ofModule', MonoidAlgebra.lift_symm_apply]
-      rfl
-    rw [h, Representation.single_smul, one_smul]
-    rfl⟩
-  exact ⟨FDRep.of σ, f, hσ, hl⟩
+  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  obtain ⟨δ, hi, i, p, hp, _⟩ := exists_irreducible_fdRep_split_intertwiner ρ v hv
+  exact ⟨δ, i, hi, (show Function.LeftInverse p i from hp).injective⟩
 
 end Langlands.RealCoveringGroups
 

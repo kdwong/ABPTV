@@ -84,7 +84,8 @@ theorem exists_original_component_root_family
   refine ⟨r, φI, fun _ _ ↦ rfl, ?_, ?_, ?_, fun _ ↦ rfl, ?_⟩
   · intro β hz
     apply hφ (r β)
-    ext X
+    apply DFunLike.ext
+    intro X
     exact congrArg (fun f : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ I ↦ (f X : D)) hz
   · intro β
     apply (mem_weightSpace _ _).mpr

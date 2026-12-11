@@ -187,7 +187,6 @@ def sl2TangentLinearEquiv :
     rw [sl2InclusionDifferential_apply]
     ext i j
     fin_cases i <;> fin_cases j <;> simp
-    linarith
   map_add' v w := Subtype.ext (map_add sl2InclusionDifferential v w)
   map_smul' c v := Subtype.ext (map_smul sl2InclusionDifferential c v)
 

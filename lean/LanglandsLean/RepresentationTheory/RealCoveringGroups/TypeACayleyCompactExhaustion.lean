@@ -50,43 +50,6 @@ local instance cayleyExhaustionRegularity : ENat.LEInfty (minSmoothness ℝ 3) :
   rw [minSmoothness_of_isRCLikeNormedField]
   exact ENat.LEInfty.out⟩
 
-set_option backward.isDefEq.respectTransparency false in
-omit [LinearOrder J] in
-private theorem exists_typeAExhaustionCayleyLieEquiv_so :
-    let := typeACompactCayleyChartedSpace (J := J)
-    let := typeACompactCayleyLieGroup (J := J)
-    ∃ D : GroupLieAlgebra Iₛ ↥K ≃ₗ⁅ℝ⁆ LieAlgebra.Orthogonal.so J ℝ,
-      ∀ (η : ℝ → K) (_ : ContMDiff 𝓘(ℝ, ℝ) Iₛ ∞ η) (h₀ : η 0 = 1) a b,
-        HasDerivAt (fun t ↦ (η t).val.val a b)
-          ((D (rootCompactGenerator η h₀) : Matrix J J ℝ) a b) 0 := by
-  let := typeACompactCayleyChartedSpace (J := J)
-  let := typeACompactCayleyLieGroup (J := J)
-  let : CompleteSpace ↥S := FiniteDimensional.complete ℝ _
-  have hto := contMDiff_typeACompactCayley_to_specialOrthogonal (J := J)
-  have hfrom := contMDiff_specialOrthogonal_to_typeACompactCayley (J := J)
-  obtain ⟨D, hD⟩ := exists_specialOrthogonalCayleyLieEquiv_so (J := J)
-  let F := LieGroups.equivLieEquiv (eK).symm hto hfrom
-  refine ⟨F.trans D, fun η hs h₀ a b ↦ ?_⟩
-  let γ := (eK).symm ∘ η
-  have hγ₀ : γ 0 = 1 := by
-    change (eK).symm (η 0) = 1
-    rw [h₀, map_one]
-  have hc := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := Iₛ) (I'' := Iₛ) (0 : ℝ)
-    (hto.mdifferentiableAt (by simp)) (hs.mdifferentiableAt (by simp))
-  rw [h₀] at hc
-  have hZ : F (rootCompactGenerator η h₀) = mfderiv 𝓘(ℝ, ℝ) Iₛ γ 0 (1 : ℝ) := by
-    rw [rootCompactGenerator_eq_mfderiv]
-    exact (DFunLike.congr_fun hc (1 : ℝ)).symm
-  have hd : HasDerivAt (fun t ↦ (γ t).val) ((F.trans D) (rootCompactGenerator η h₀)).val 0 := by
-    change HasDerivAt _ (D (F (rootCompactGenerator η h₀))).val 0
-    rw [hD, hZ]
-    exact hasDerivAt_specialOrthogonalCayley_curve γ (hto.comp hs) hγ₀
-  let L : Matrix J J ℝ →L[ℝ] ℝ := (Matrix.entryLinearMap ℝ ℝ a b).toContinuousLinearMap
-  have heq : (fun t ↦ (γ t).val a b) = fun t ↦ (η t).val.val a b :=
-    funext fun t ↦ congrArg (fun x : K ↦ x.val.val a b) ((eK).apply_symm_apply (η t))
-  rw [← heq]
-  exact L.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hd
-
 variable [Nonempty J]
 
 local instance cayleyExhaustionTensorAddCommGroup (k : ℕ) :
@@ -180,7 +143,7 @@ theorem typeAOrthogonalCompact_exhaustion_of_reference_bound
     exact rotationSpectralNormBound_of_conjugate_time_sign hX ρ hs
       (typeACompactPlaneRotation f) η (contMDiff_typeACompactPlaneRotation_cayley f)
       hη (typeACompactPlaneRotation_zero f) hη₀ g u hu he 2 hl
-  obtain ⟨D, hD⟩ := exists_typeAExhaustionCayleyLieEquiv_so (J := J)
+  obtain ⟨D, hD⟩ := exists_typeACompactCayleyLieEquiv_so (J := J)
   have hclass := typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations
     op ho' p' h' hh' (hinj.comp g.symm.injective) hpos' hsurj' hEntry D hD G hG c hc heig'
     f' hl' hr' γ hγ h₀ (fun _ _ ↦ rfl) hX ρ' hs' hbound

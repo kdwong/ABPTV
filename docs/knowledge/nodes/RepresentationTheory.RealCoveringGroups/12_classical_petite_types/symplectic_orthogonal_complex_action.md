@@ -44,6 +44,7 @@ lean:
   - Langlands.RealCoveringGroups.exists_skewSymplectic_log_of_compact_matrix
   - Langlands.RealCoveringGroups.exists_symplecticOrthogonalSubgroup_lieStructure
   - Langlands.RealCoveringGroups.pathConnectedSpace_symplecticOrthogonalSubgroup
+  - Langlands.RealCoveringGroups.connectedSpace_symplecticOrthogonalSubgroup_of_continuous_entries
   - Langlands.RealCoveringGroups.contMDiff_symplecticOrthogonalSubgroup_entry
 verification:
   alignment: pending
@@ -151,3 +152,8 @@ $$
 $$
 The restriction of this curve to the unit interval joins the identity
 to $g$ in $K$. $\square$
+
+
+**Corollary.** Let $K=\operatorname{Sp}(2n,\mathbb R)\cap\operatorname O(2n)$ carry a compact topology for which all real matrix-entry functions are continuous. Then $K$ is connected.
+
+**Proof.** The matrix inclusion is continuous and injective into the Hausdorff real matrix space. Compactness therefore makes it an embedding. Its image is the same subset as for the usual matrix topology and is connected by the preceding path-connectedness theorem. An embedding reflects connectedness of its image, so $K$ is connected. $\square$

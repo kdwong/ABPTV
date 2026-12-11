@@ -29,16 +29,6 @@ local instance exteriorTensorSmoothRealModule (j : ℕ) : Module ℝ V[j] :=
 local instance exteriorTensorSmoothScalarTower (j : ℕ) : IsScalarTower ℝ ℂ V[j] :=
   IsScalarTower.restrictScalars ℝ ℂ V[j]
 
-/-- The exterior power of a complex matrix representation.
-
-Blueprint: unitary_shimura.exterior_tensor_smooth
--/
-def matrixExteriorPowerRepresentation (r : Γ →* Matrix ι ι ℂ) (j : ℕ) :
-    Representation ℂ Γ W[j] where
-  toFun g := exteriorPower.map j (r g).toLin'
-  map_one' := by rw [map_one, Matrix.toLin'_one, exteriorPower.map_id]; rfl
-  map_mul' g h := by rw [map_mul, Matrix.toLin'_mul, exteriorPower.map_comp]; rfl
-
 /-- The tensor product of exterior powers of two complex matrix representations
 in the same degree.
 
@@ -209,11 +199,6 @@ theorem isSmoothFiniteRepresentation_compactExteriorTensor_comp
     ((Matrix.specialOrthogonalGroup ι ℝ).subtype.comp r)
   have hf (a b : ι) : ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun g : Γ ↦ f g a b) :=
     Complex.ofRealCLM.contDiff.contMDiff.comp (hEntry a b)
-  have he : matrixExteriorTensorRepresentation f j =
-      (compactExteriorTensorRepresentation (ι := ι) j).comp r := by
-    ext g : 1
-    rfl
-  rw [← he]
   exact isSmoothFiniteRepresentation_matrixExteriorTensor (I := I) f j hV hf
 
 

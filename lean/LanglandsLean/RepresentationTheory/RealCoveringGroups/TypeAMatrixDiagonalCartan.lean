@@ -1,6 +1,8 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalLieCartan
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicRootSpaces
 import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.LinearAlgebra.Matrix.IsDiag
 
 /-! # The diagonal Cartan of the full real matrix Lie algebra -/
 
@@ -10,17 +12,13 @@ open Matrix LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {J : Type*} [Fintype J] [DecidableEq J]
 
 local notation "M" => Matrix J J ℝ
-
-private theorem matrix_lie_eq_zero_of_isDiag {X Y : M} (hx : X.IsDiag) (hy : Y.IsDiag) :
-    ⁅X, Y⁆ = 0 := by
-  change X * Y - Y * X = 0
-  rw [← hx.diagonal_diag, ← hy.diagonal_diag]
-  exact sub_eq_zero.mpr (Matrix.commute_diagonal _ _).eq
 
 /-- The diagonal subalgebra of the full real matrix Lie algebra.
 
@@ -32,9 +30,7 @@ def typeAMatrixDiagonalCartan (J : Type*) [Fintype J] [DecidableEq J] :
   add_mem' := fun hX hY ↦ hX.add hY
   zero_mem' := Matrix.isDiag_zero
   smul_mem' := fun t _ hX ↦ hX.smul t
-  lie_mem' := fun hX hY ↦ by
-    rw [matrix_lie_eq_zero_of_isDiag hX hY]
-    exact Matrix.isDiag_zero
+  lie_mem' := fun hX hY ↦ (matrix_lie_eq_zero_of_isDiag hX hY).symm ▸ Matrix.isDiag_zero
 
 /-- The diagonal coordinates identify the diagonal subalgebra with the
 real coordinate space.
@@ -91,7 +87,6 @@ theorem typeAMatrixDiagonalCartan_comap_isCartan {V : Type*} [LieRing V] [LieAlg
   let := typeAMatrixDiagonalCartan_isCartan (J := J)
   exact isCartanSubalgebra_comap_lieEquiv D _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The transported coordinate matrix units diagonalize the adjoint
 action of the diagonal Cartan over the reals.
 
@@ -120,12 +115,22 @@ theorem isTriangularizable_typeAMatrixDiagonalCartan_comap {V : Type*}
   change D ⁅(H : V), D.symm (Matrix.single i j 1)⁆ =
     D (t • D.symm (Matrix.single i j 1))
   rw [D.map_lie, hs, D.apply_symm_apply]
-  ext p q
-  change ⁅(h : M), Matrix.single i j (1 : ℝ)⁆ p q = _
-  rw [typeAMatrixDiagonal_bracket_entry, Matrix.smul_apply, smul_eq_mul]
-  by_cases hpq : i = p ∧ j = q
-  · obtain ⟨rfl, rfl⟩ := hpq
-    rfl
-  · simp [hpq]
+  change ⁅(h : M), Matrix.single i j (1 : ℝ)⁆ = _
+  rw [← h.property.diagonal_diag, matrixDiagonal_lie_single]
+  rfl
+
+/-- The diagonal Cartan acts triangularizably on the trace-zero matrices. -/
+theorem isTriangularizable_typeADiagonalLieCartan : IsTriangularizable ℝ (typeADiagonalLieCartan (J := J)) (SpecialLinear.sl J ℝ) := by
+  refine ⟨fun H ↦ ?_⟩
+  let f := toEnd ℝ M M ((H : (SpecialLinear.sl J ℝ)) : M)
+  have hstable (X : M) (hX : X ∈ ((SpecialLinear.sl J ℝ)).toSubmodule) : f X ∈ ((SpecialLinear.sl J ℝ)).toSubmodule :=
+    ((SpecialLinear.sl J ℝ)).lie_mem (H : (SpecialLinear.sl J ℝ)).property hX
+  let E : M ≃ₗ⁅ℝ⁆ M := LieEquiv.refl
+  let d := (typeAMatrixDiagonalCartan J).comap E.toLieHom
+  let h : d := ⟨((H : (SpecialLinear.sl J ℝ)) : M), H.property⟩
+  let : IsTriangularizable ℝ d M := isTriangularizable_typeAMatrixDiagonalCartan_comap E
+  have hspan := IsTriangularizable.maxGenEigenspace_eq_top (R := ℝ) («M» := M) h
+  exact Module.End.genEigenspace_restrict_eq_top hstable hspan
+
 
 end Langlands.RealCoveringGroups

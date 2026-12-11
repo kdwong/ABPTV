@@ -55,6 +55,8 @@ theorem exists_negative_compactInductionHaar_diagonal_of_negative
     ∃ f : (smoothLocallyFinitePart IK (coind i ρ)).toSubmodule,
       (∫ k, b (f.val.val k) (f.val.val k) ∂ν).re < 0 := by
   obtain ⟨S, hvS, hS, hs⟩ := hρ v
+  have hs : IsSmoothFiniteRepresentation (I := IC) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
   let : Module.Finite ℂ S.toSubmodule := hS
   let j : S.toRepresentation.IntertwiningMap ρ :=
     ⟨S.toSubmodule.subtype, by intro c; ext; rfl⟩

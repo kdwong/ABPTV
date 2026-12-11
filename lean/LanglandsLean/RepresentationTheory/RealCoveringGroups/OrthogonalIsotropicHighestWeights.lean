@@ -101,11 +101,11 @@ theorem exists_orthogonalLieModuleEquiv_of_same_highestWeight
   let α (p : {p : J × J // h p.1 < h p.2}) : ℂ := (h p.val.2 : ℂ) - (h p.val.1 : ℂ)
   have hα (p : {p : J × J // h p.1 < h p.2}) : 0 < (α p).re := by
     simpa only [α, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
-  have hn := orthogonalPairingNegative_le_iSup_eigenspace opp hopp h hh
+  have hn := orthogonalPairingNegative_le_iSup_eigenspace (hopp := hopp) opp h hh
   obtain ⟨z, hzv, hzw⟩ := hd (fun i ↦ (h i : ℂ)) (by intro i; rw [hh, Complex.ofReal_neg])
   refine exists_lieModuleEquiv_of_same_highestWeight
     (orthogonalPairingNegative opp h) (orthogonalPairingBorel opp h)
-    (orthogonalPairingNegative_sup_borel opp hopp h hh) H α hα
+    (orthogonalPairingNegative_sup_borel opp h hh) H α hα
     (by simpa only [α, neg_sub] using hn) z v w hv hw hzv hzw ?_
   intro Y hY
   let a (i : J) := (Y : M) i i
@@ -116,7 +116,7 @@ theorem exists_orthogonalLieModuleEquiv_of_same_highestWeight
   have hb (p : {p : J × J // h p.2 < h p.1}) : 0 < (β p).re := by
     simpa only [β, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
   have hpos : Y - D ∈ ⨆ p, (LieModule.toEnd ℂ L[opp] L[opp] H).eigenspace (β p) :=
-    orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace opp hopp h hh hi hY
+    orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace (hopp := hopp) opp h hh hi hY
   have hv' : ⁅Y - D, v⁆ = 0 :=
     lie_eq_zero_of_mem_positive_iSup H v β (fun p X hX ↦ (hp (β p) (hb p) X hX).1) _ hpos
   have hw' : ⁅Y - D, w⁆ = 0 :=
@@ -242,7 +242,7 @@ theorem orthogonalPairingBorel_eigenvector_of_maximal
   have hb (p : {p : J × J // h p.2 < h p.1}) : 0 < (β p).re := by
     simpa only [β, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
   have hpos : Y - D ∈ ⨆ p, (LieModule.toEnd ℂ L[opp] L[opp] H).eigenspace (β p) :=
-    orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace opp hopp h hh hi hY
+    orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace (hopp := hopp) opp h hh hi hY
   have he : ⁅Y - D, v⁆ = 0 := lie_eq_zero_of_mem_positive_iSup H v β
     (fun p X hX ↦ lie_eq_zero_of_positive_eigenspace_of_maximal H z v hv hmax (hb p) X hX) _ hpos
   obtain ⟨c, hc⟩ := hdiag a ha
@@ -270,7 +270,7 @@ theorem orthogonalPairing_grading_maximality_and_line
   let α (p : {p : J × J // h p.1 < h p.2}) : ℂ := (h p.val.2 : ℂ) - (h p.val.1 : ℂ)
   have hα (p : {p : J × J // h p.1 < h p.2}) : 0 < (α p).re := by
     simpa only [α, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
-  have hn := orthogonalPairingNegative_le_iSup_eigenspace opp hopp h hh
+  have hn := orthogonalPairingNegative_le_iSup_eigenspace (hopp := hopp) opp h hh
   have hb : ∀ Y ∈ orthogonalPairingBorel opp h, ∃ c : ℂ, ⁅Y, v⁆ = c • v := by
     intro Y hY
     let a (i : J) := (Y : M) i i
@@ -281,7 +281,7 @@ theorem orthogonalPairing_grading_maximality_and_line
     have hβ (p : {p : J × J // h p.2 < h p.1}) : 0 < (β p).re := by
       simpa only [β, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
     have hpos : Y - D ∈ ⨆ p, (LieModule.toEnd ℂ L[opp] L[opp] H).eigenspace (β p) :=
-      orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace opp hopp h hh hi hY
+      orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace (hopp := hopp) opp h hh hi hY
     let A : L[opp] →ₗ[ℂ] V :=
       { toFun := fun X ↦ ⁅X, v⁆
         map_add' := fun X Z ↦ add_lie X Z v
@@ -291,7 +291,7 @@ theorem orthogonalPairing_grading_maximality_and_line
         (β p) (hβ p) hX)) _ hpos
     obtain ⟨c, hc⟩ := hd a ha
     exact ⟨c, by rwa [sub_lie, sub_eq_zero, hc] at he⟩
-  have hsum := orthogonalPairingNegative_sup_borel opp hopp h hh
+  have hsum := orthogonalPairingNegative_sup_borel opp h hh
   have hneg : (orthogonalPairingNegative opp h).toSubmodule ≤
       ⨆ p, (LieModule.toEnd ℂ L[opp] L[opp] H).eigenspace (-α p) := by
     simpa only [α, neg_sub] using hn

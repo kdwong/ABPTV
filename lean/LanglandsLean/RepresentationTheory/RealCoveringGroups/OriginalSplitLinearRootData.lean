@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPseudosphericalTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
@@ -31,19 +32,6 @@ local notation "SR" => specOver ℝ ℝ
 local notation "Model" X:arg => (Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Chart" X:arg => 𝓘(ℝ, Model X)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-
-private theorem lie_eq_zero_of_negated_cartan
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
-    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ x : a, θ (x : L) = -(x : L)) (x y : a) :
-    ⁅(x : L), (y : L)⁆ = 0 := by
-  have hfix : θ ⁅(x : L), (y : L)⁆ = ⁅(x : L), (y : L)⁆ := by
-    rw [θ.map_lie, ha, ha, lie_neg, neg_lie, neg_neg]
-  have hneg := ha ⟨⁅(x : L), (y : L)⁆, a.lie_mem x.property y.property⟩
-  have heq : ⁅(x : L), (y : L)⁆ = -⁅(x : L), (y : L)⁆ := hfix.symm.trans hneg
-  have hadd : ⁅(x : L), (y : L)⁆ + ⁅(x : L), (y : L)⁆ = 0 := by
-    simpa only [neg_add_cancel] using congrArg (fun z ↦ z + ⁅(x : L), (y : L)⁆) heq
-  have htwo : (2 : ℝ) • ⁅(x : L), (y : L)⁆ = 0 := by rwa [two_smul]
-  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
 
 variable (G : Grp (Over (Spec RR))) (P : Subobject G)
   [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]
@@ -196,7 +184,7 @@ theorem exists_original_splitLinear_root_data
     rw [hθder]
     exact ⟨hinv, hpos⟩
   have hab (x y : a) : ⁅(x : Tangent G), (y : Tangent G)⁆ = 0 :=
-    lie_eq_zero_of_negated_cartan a (mulAutDifferential θ hs hi) ha x y
+    lie_eq_zero_of_antifixed_subalgebra a (mulAutDifferential θ hs hi) ha x y
   have hχ_exists (i : a.root) :
       ∃ ξ : CharacterGroup RR T,
         (ξ ≠ (0 : T ⟶ 𝔾ₘ RR) ∧ ∃ X : Tangent G, X ≠ 0 ∧

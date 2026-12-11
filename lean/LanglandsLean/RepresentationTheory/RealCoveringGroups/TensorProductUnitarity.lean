@@ -86,7 +86,7 @@ private theorem tmul_right_injective {w : W} (hw : w ≠ 0) :
     simp [p, hf]
   exact h.injective
 
-private theorem tmul_left_injective {v : V} (hv : v ≠ 0) :
+theorem complex_tmul_left_injective {v : V} (hv : v ≠ 0) :
     Function.Injective (TensorProduct.mk ℂ V W v) := by
   obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one ℂ hv
   let p := (TensorProduct.lid ℂ W).toLinearMap.comp (f.rTensor W)
@@ -127,7 +127,7 @@ theorem isUnitarizable_externalTensorProduct_iff [Nontrivial V] [Nontrivial W]
         simpa using
           hcL (X, 0) (x ⊗ₜ[ℂ] w) (y ⊗ₜ[ℂ] w)
     · refine ⟨pullbackInnerProduct c (TensorProduct.mk ℂ V W v)
-        (tmul_left_injective hv), ?_, ?_⟩
+        (complex_tmul_left_injective hv), ?_, ?_⟩
       · intro k x y
         change c.inner (v ⊗ₜ[ℂ] π k x) (v ⊗ₜ[ℂ] π k y) = c.inner (v ⊗ₜ[ℂ] x) (v ⊗ₜ[ℂ] y)
         simpa [MonoidHom.comp_apply] using

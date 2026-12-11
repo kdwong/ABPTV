@@ -9,6 +9,61 @@ open LieAlgebra LieModule CategoryTheory
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4300000
+
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+
+set_option quotPrecheck false
+
+section ClassCorrespondence
+
+variable {U EK HK η W : Type*} [Group U] [Group W]
+  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+  {I : ModelWithCorners ℝ EK HK} (A K : Subgroup U)
+  [TopologicalSpace K] [ChartedSpace HK K]
+
+local notation "N₁" => K ⊓ Subgroup.normalizer A
+local notation "D₁" => A.subgroupOf N₁
+local notation "jM" => Subgroup.inclusion (inf_le_right : A ⊓ K ≤ K)
+local notation "jN" => Subgroup.inclusion (inf_le_left : N₁ ≤ K)
+
+-- Deliberately unmarked: these are the common tensor, isotypy, and multiplicity
+-- conditions of the compact parametrization assertions.
+open scoped MonoidAlgebra in
+/-- The compact class correspondence with the inducing representations
+specified by an object property of the category of finite Cartan representations. -/
+def PetiteCompactClassCorrespondence (Z : η → GroupLieAlgebra I K)
+    (w : (↥N₁ ⧸ D₁) ≃* W) (P : ObjectProperty (FDRep ℂ K))
+    (selected : ObjectProperty (FDRep ℂ ↥(A ⊓ K)))
+    (weyl : ObjectProperty (FDRep ℂ W)) : Prop :=
+  let T (μ : P.FullSubcategory) (δ : selected.FullSubcategory) (σ : weyl.FullSubcategory) :=
+    ∃ (μ₀ : Representation ℂ K δ.obj)
+      (hs₀ : IsSmoothFiniteRepresentation (I := I) inferInstance μ₀),
+      μ₀.comp jM = δ.obj.ρ ∧ HasRepresentationLevelAtMost _ μ₀ hs₀ Z (1 / 2) ∧
+      Nonempty (Representation.Equiv
+        (normalizerTensorRepresentation D₁ (μ₀.comp jN)
+          ((Representation.dual σ.obj.ρ).comp w.toMonoidHom)) (μ.obj.ρ.comp jN))
+  ∃ e : Quotient (isIsomorphicSetoid P.FullSubcategory) ≃
+      Quotient (isIsomorphicSetoid selected.FullSubcategory) ×
+        Quotient (isIsomorphicSetoid weyl.FullSubcategory),
+    (∀ μ, ∃ δ σ, T μ δ σ) ∧ (∀ δ σ, ∃ μ, T μ δ σ) ∧
+    ∀ (μ : P.FullSubcategory) (δ : selected.FullSubcategory) (σ : weyl.FullSubcategory)
+      (μ₀ : Representation ℂ K δ.obj)
+      (hs₀ : IsSmoothFiniteRepresentation (I := I) inferInstance μ₀)
+      (hδ : μ₀.comp jM = δ.obj.ρ),
+      HasRepresentationLevelAtMost _ μ₀ hs₀ Z (1 / 2) →
+      Nonempty (Representation.Equiv
+        (normalizerTensorRepresentation D₁ (μ₀.comp jN)
+          ((Representation.dual σ.obj.ρ).comp w.toMonoidHom)) (μ.obj.ρ.comp jN)) →
+      e (Quotient.mk _ μ) = (Quotient.mk _ δ, Quotient.mk _ σ) ∧
+      IsIsotypicOfType ℂ[↥(A ⊓ K)] (Representation.asModule (μ.obj.ρ.comp jM))
+        (Representation.asModule δ.obj.ρ) ∧
+      Nonempty ((compactMultiplicityRepresentation (A := A) (K := K) (μ := μ.obj.ρ) hδ).Equiv
+        (σ.obj.ρ.comp w.toMonoidHom))
+
+end ClassCorrespondence
+
 variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [CompleteSpace EG] [FiniteDimensional ℝ EG] [TopologicalSpace HG]
   {IG : ModelWithCorners ℝ EG HG}
@@ -29,11 +84,6 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
-
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
   infer_instance
@@ -53,7 +103,6 @@ local notation "Q" => IsKilling.rootSystem a
 local notation "𝔨" => GroupLieAlgebra IK Kₜ
 
 open scoped MonoidAlgebra
-set_option quotPrecheck false
 
 local notation "Ac" => C.preimage (borelThetaIntersection θ B)
 local notation "Mc" => C.preimage (compactCartanIntersection θ B)
@@ -62,50 +111,17 @@ local notation "D" => (Ac).subgroupOf N
 local notation "iM" => coveredCartanInclusion hR
 local notation "iN" => Subgroup.inclusion (inf_le_left : N ≤ Kₜ)
 
-local instance petiteClassStatementRealModule {H : Type*} [Group H] (V : FDRep ℂ H) :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance petiteClassStatementScalarTower {H : Type*} [Group H] (V : FDRep ℂ H) :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 500000 in
 /-- The class bijection characterized by tensor restriction to the covering
 normalizer, together with Cartan isotypy and the contravariant Weyl action. -/
 def GenuinePetiteCompactParametrization (b : (Q).Base) (w : (↥N ⧸ D) ≃* (Q).weylGroup) : Prop :=
-    let P : ObjectProperty (FDRep ℂ Kₜ) := fun μ ↦
-      (preimageCover C (cartanFixedSubgroup θ)).IsGenuine μ.ρ ∧
+  PetiteCompactClassCorrespondence Ac Kₜ (compactRootVectors hR) w
+    (fun μ ↦ (preimageCover C (cartanFixedSubgroup θ)).IsGenuine μ.ρ ∧
       Representation.IsIrreducible μ.ρ ∧
       ∃ hs : IsSmoothFiniteRepresentation (I := IK) inferInstance μ.ρ,
-        HasRepresentationLevelAtMost _ μ.ρ hs (compactRootVectors hR) 2
-    let A := genuinePseudosphericalCartanRepresentations hR
-    let W : ObjectProperty (FDRep ℂ (Q).weylGroup) := fun σ ↦
-      Representation.IsIrreducible σ.ρ ∧ IsPetiteWeylRepresentation Q b σ.ρ
-    let T (μ : P.FullSubcategory) (δ : A.FullSubcategory) (σ : W.FullSubcategory) :=
-      ∃ (μ₀ : Representation ℂ Kₜ δ.obj)
-        (hs₀ : IsSmoothFiniteRepresentation (I := IK) inferInstance μ₀),
-        μ₀.comp iM = δ.obj.ρ ∧
-        HasRepresentationLevelAtMost _ μ₀ hs₀ (compactRootVectors hR) (1 / 2) ∧
-        Nonempty (Representation.Equiv
-          (normalizerTensorRepresentation D (μ₀.comp iN) ((Representation.dual σ.obj.ρ).comp w.toMonoidHom))
-          (μ.obj.ρ.comp iN))
-    ∃ e : Quotient (isIsomorphicSetoid P.FullSubcategory) ≃
-        Quotient (isIsomorphicSetoid A.FullSubcategory) × Quotient (isIsomorphicSetoid W.FullSubcategory),
-      (∀ μ, ∃ δ σ, T μ δ σ) ∧ (∀ δ σ, ∃ μ, T μ δ σ) ∧
-      ∀ (μ : P.FullSubcategory) (δ : A.FullSubcategory) (σ : W.FullSubcategory)
-        (μ₀ : Representation ℂ Kₜ δ.obj) (hs₀ : IsSmoothFiniteRepresentation (I := IK) inferInstance μ₀)
-        (hδ : μ₀.comp iM = δ.obj.ρ),
-        HasRepresentationLevelAtMost _ μ₀ hs₀ (compactRootVectors hR) (1 / 2) →
-        Nonempty (Representation.Equiv
-          (normalizerTensorRepresentation D (μ₀.comp iN) ((Representation.dual σ.obj.ρ).comp w.toMonoidHom))
-          (μ.obj.ρ.comp iN)) →
-        e (Quotient.mk _ μ) = (Quotient.mk _ δ, Quotient.mk _ σ) ∧
-        IsIsotypicOfType ℂ[Mc] (Representation.asModule (μ.obj.ρ.comp iM))
-          (Representation.asModule δ.obj.ρ) ∧
-        Nonempty ((compactMultiplicityRepresentation (A := Ac) (K := Kₜ) (μ := μ.obj.ρ) hδ).Equiv
-          (σ.obj.ρ.comp w.toMonoidHom))
+        HasRepresentationLevelAtMost _ μ.ρ hs (compactRootVectors hR) 2)
+    (genuinePseudosphericalCartanRepresentations hR)
+    (fun σ ↦ Representation.IsIrreducible σ.ρ ∧ IsPetiteWeylRepresentation Q b σ.ρ)
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 4300000 in
 set_option synthInstance.maxHeartbeats 60000 in
 /-- The tensor restriction relation determines the bijection on genuine
 petite compact classes and gives the Cartan and contravariant Weyl actions.

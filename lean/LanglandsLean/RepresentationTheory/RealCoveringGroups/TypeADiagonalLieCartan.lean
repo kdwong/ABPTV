@@ -20,13 +20,12 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 local notation "M" => Matrix J J ℝ
 local notation "L" => LieAlgebra.SpecialLinear.sl J ℝ
 
-private theorem lie_eq_zero_of_isDiag (A B : L) (hA : (A : M).IsDiag) (hB : (B : M).IsDiag) :
-    ⁅A, B⁆ = 0 := by
-  apply Subtype.ext
-  change (A : M) * (B : M) - (B : M) * (A : M) = 0
-  exact sub_eq_zero.mpr (by
-    rw [← hA.diagonal_diag, ← hB.diagonal_diag]
-    exact (Matrix.commute_diagonal _ _).eq)
+/-- Diagonal matrices over a commutative ring have zero Lie bracket. -/
+theorem matrix_lie_eq_zero_of_isDiag {R : Type*} [CommRing R]
+    {X Y : Matrix J J R} (hx : X.IsDiag) (hy : Y.IsDiag) : ⁅X, Y⁆ = 0 := by
+  change X * Y - Y * X = 0
+  rw [← hx.diagonal_diag, ← hy.diagonal_diag]
+  exact sub_eq_zero.mpr (Matrix.commute_diagonal _ _).eq
 
 /-- The diagonal subalgebra of the trace-zero matrix Lie algebra.
 
@@ -37,8 +36,10 @@ def typeADiagonalLieCartan : LieSubalgebra ℝ L where
   add_mem' := fun hA hB ↦ hA.add hB
   zero_mem' := Matrix.isDiag_zero
   smul_mem' := fun t _ hA ↦ hA.smul t
-  lie_mem' := fun hA hB ↦ by
-    rw [lie_eq_zero_of_isDiag _ _ hA hB]
+  lie_mem' := by
+    intro X Y hA hB
+    change (⁅(X : M), (Y : M)⁆).IsDiag
+    rw [matrix_lie_eq_zero_of_isDiag hA hB]
     exact Matrix.isDiag_zero
 
 /-- The diagonal subalgebra is abelian and self-normalizing.
@@ -49,7 +50,7 @@ theorem typeADiagonalLieCartan_isCartan :
     (typeADiagonalLieCartan (J := J)).IsCartanSubalgebra := by
   let H := typeADiagonalLieCartan (J := J)
   let : IsLieAbelian H := ⟨fun A B ↦ Subtype.ext
-    (lie_eq_zero_of_isDiag A.val B.val A.property B.property)⟩
+    (Subtype.ext (matrix_lie_eq_zero_of_isDiag A.property B.property))⟩
   refine ⟨inferInstance, le_antisymm ?_ H.le_normalizer⟩
   intro A hA
   change (A : M).IsDiag

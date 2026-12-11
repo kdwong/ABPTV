@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCoordinateReflections
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPetiteConstituents
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticTableStatement
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootDeterminant
 
 /-! # The Weyl constituents for a fixed metaplectic inducing character -/

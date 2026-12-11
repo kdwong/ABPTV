@@ -23,7 +23,8 @@ open scoped TensorProduct
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private theorem bracket_of_anticommuting_factors {R : Type*} [Ring R]
+/-- The commutator of products of two anticommuting factors and two commuting opposite factors. -/
+theorem bracket_of_anticommuting_factors {R : Type*} [Ring R]
     (a b u v : R) (hab : a * b = -(b * a)) (hav : Commute a v) (hbu : Commute b u) :
     ⁅a * u, b * v⁆ = a * b * (u * v + v * u) := by
   rw [Ring.lie_def, show a * u * (b * v) = a * b * (u * v) by

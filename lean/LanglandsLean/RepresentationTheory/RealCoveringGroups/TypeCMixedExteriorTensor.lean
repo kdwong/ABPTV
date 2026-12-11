@@ -12,6 +12,8 @@ open scoped BigOperators TensorProduct Manifold ContDiff
 
 namespace Langlands.RealCoveringGroups
 
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
 
 local notation "KC" => symplecticOrthogonalSubgroup ι
@@ -26,6 +28,15 @@ local instance typeCMixedExteriorTensorAddCommGroup (j : ℕ) : AddCommGroup V[j
   Module.addCommMonoidToAddCommGroup ℂ
 
 local notation "Q" => (typeCConjugateComplexMatrix (ι := ι))
+
+omit [LinearOrder ι] in
+/-- The defining and conjugate compact actions agree on diagonal elements. -/
+theorem typeCConjugateComplexMatrix_eq_of_isDiag (g : KC) (hg : g.val.val.IsDiag) :
+    Q g = C g := by
+  ext i j
+  have hz : g.val.val (.inr i) (.inl j) = 0 := hg (by simp)
+  simp only [typeCConjugateComplexMatrix_entry, symplecticOrthogonalComplexMatrix_entry,
+    hz, Complex.ofReal_zero, mul_zero, add_zero, sub_zero]
 
 /-- The product of the exterior powers of the defining and conjugate
 defining actions of the compact symplectic group.
@@ -352,11 +363,6 @@ variable {κ E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
   [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)]
 
-local instance typeCMixedExteriorTensorRealModule (j : ℕ) : Module ℝ V[j] :=
-  Module.restrictScalars ℝ ℂ V[j]
-local instance typeCMixedExteriorTensorScalarTower (j : ℕ) : IsScalarTower ℝ ℂ V[j] :=
-  IsScalarTower.restrictScalars ℝ ℂ V[j]
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Smooth real matrix entries give a smooth mixed exterior action.
 
@@ -367,13 +373,7 @@ theorem isSmoothFiniteRepresentation_typeC_mixedExteriorTensor
     (hEntry : ∀ i l, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val i l)) :
     IsSmoothFiniteRepresentation (I := I) hV
       (symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j) := by
-  let : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ := ⟨by
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-    exact contDiff_mul.contMDiff⟩
-  have hr (i l : ι) : ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun g : KC ↦ C g i l) := by
-    simp_rw [symplecticOrthogonalComplexMatrix_entry]
-    exact (Complex.ofRealCLM.contMDiff.comp (hEntry (.inl i) (.inl l))).add
-      (contMDiff_const.mul (Complex.ofRealCLM.contMDiff.comp (hEntry (.inr i) (.inl l))))
+  have hr := contMDiff_symplecticOrthogonalComplexMatrix_entry hEntry
   have hr' (i l : ι) : ContMDiff I 𝓘(ℝ, ℂ) ∞
       (fun g : KC ↦ Q g i l) :=
     Complex.conjCLE.toContinuousLinearMap.contMDiff.comp (hr i l)
@@ -513,15 +513,7 @@ omit [LinearOrder ι] in
 private theorem mixedExteriorTensor_eq_square_on_diagonal (k : ℕ) (g : KC)
     (hg : g.val.val.IsDiag) :
     r[k] g = symplecticCompactExteriorTensorRepresentation k g := by
-  have hd : C g ∈ Set.range (fun d : ι → ℤˣ ↦ diagonal (fun i ↦ ((d i : ℤ) : ℂ))) := by
-    rw [← symplecticOrthogonalComplexMatrix_diagonal_range]
-    exact ⟨g, hg, rfl⟩
-  obtain ⟨d, h⟩ := hd
-  have hC : Q g = C g := by
-    change (C g).map conj = C g
-    rw [← h]
-    ext i j
-    by_cases hij : i = j <;> simp [hij]
+  have hC : Q g = C g := typeCConjugateComplexMatrix_eq_of_isDiag g hg
   change TensorProduct.map (exteriorPower.map k (C g).toLin')
       (exteriorPower.map k (Q g).toLin') = _
   rw [hC]

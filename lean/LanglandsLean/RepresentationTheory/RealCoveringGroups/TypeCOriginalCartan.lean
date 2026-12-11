@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalLieCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixKilling
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticFamilyDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
@@ -23,26 +25,8 @@ variable {J₀ : Type*} [Fintype J₀] [DecidableEq J₀]
 local notation "Mat" => Matrix (J₀ ⊕ J₀) (J₀ ⊕ J₀) ℝ
 local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp J₀ ℝ
 
-private theorem neg_transpose_mem_symplectic (X : 𝔰𝔭) : -(X : Mat)ᵀ ∈ 𝔰𝔭 := by
-  have h := X.property
-  rw [← fromBlocks_toBlocks (X : Mat), fromBlocks_mem_symplecticLie_iff] at h
-  rw [← fromBlocks_toBlocks (X : Mat), fromBlocks_transpose, fromBlocks_neg,
-    fromBlocks_mem_symplecticLie_iff]
-  obtain ⟨hD, hB, hC⟩ := h
-  simp [hD, hB, hC]
-
-private def symplecticCartanInvolution : 𝔰𝔭 ≃ₗ⁅ℝ⁆ 𝔰𝔭 where
-  toFun X := ⟨-(X : Mat)ᵀ, neg_transpose_mem_symplectic X⟩
-  invFun X := ⟨-(X : Mat)ᵀ, neg_transpose_mem_symplectic X⟩
-  left_inv X := Subtype.ext (by simp)
-  right_inv X := Subtype.ext (by simp)
-  map_add' X Y := Subtype.ext (by simp [add_comm])
-  map_smul' c X := Subtype.ext (by simp)
-  map_lie' {X Y} := by
-    apply Subtype.ext
-    change -(((X : Mat) * (Y : Mat) - (Y : Mat) * (X : Mat))ᵀ) =
-      (-(X : Mat)ᵀ) * (-(Y : Mat)ᵀ) - (-(Y : Mat)ᵀ) * (-(X : Mat)ᵀ)
-    simp [transpose_mul, neg_sub]
+private abbrev symplecticCartanInvolution : 𝔰𝔭 ≃ₗ⁅ℝ⁆ 𝔰𝔭 :=
+  symplecticNegativeTranspose
 
 private theorem symplecticCartanInvolution_negates_diagonal
     (X : @symplecticDiagonalCartan J₀ _ _) : symplecticCartanInvolution (X : 𝔰𝔭) = -(X : 𝔰𝔭) := by
@@ -50,15 +34,6 @@ private theorem symplecticCartanInvolution_negates_diagonal
   change -(((X : 𝔰𝔭) : Mat)ᵀ) = -((X : 𝔰𝔭) : Mat)
   have h : ((X : 𝔰𝔭) : Mat).IsDiag := X.property
   rw [← h.diagonal_diag, diagonal_transpose]
-
-private theorem lie_eq_zero_of_symplectic_diagonal (X Y : @symplecticDiagonalCartan J₀ _ _) :
-    ⁅(X : 𝔰𝔭), (Y : 𝔰𝔭)⁆ = 0 := by
-  apply Subtype.ext
-  have hX : ((X : 𝔰𝔭) : Mat).IsDiag := X.property
-  have hY : ((Y : 𝔰𝔭) : Mat).IsDiag := Y.property
-  change ((X : 𝔰𝔭) : Mat) * ((Y : 𝔰𝔭) : Mat) - ((Y : 𝔰𝔭) : Mat) * ((X : 𝔰𝔭) : Mat) = 0
-  rw [← hX.diagonal_diag, ← hY.diagonal_diag]
-  exact sub_eq_zero.mpr (Matrix.commute_diagonal _ _).eq
 
 end Standard
 
@@ -126,7 +101,7 @@ theorem exists_typeCLieEquiv_matching_originalCartan
   obtain ⟨_, _, e, _, _, _, hθe, hmap⟩ :=
     exists_original_localLieEquiv_matching_cartan θ hs hi hinv ρ hρ hρi hρθ
       ξ ξ.left_inv hpos c a symplecticCartanInvolution_negates_diagonal ha
-      lie_eq_zero_of_symplectic_diagonal hab e₀
+      (fun X Y ↦ Subtype.ext (matrix_lie_eq_zero_of_isDiag X.property Y.property)) hab e₀
   refine ⟨e.symm, ?_, ?_⟩
   · intro X
     have h := congrArg e.symm (hθe (e.symm X))
@@ -185,11 +160,11 @@ theorem exists_typeCOriginal_symplectic_equiv_matching_cartan
       Subtype.val_injective (fun _ ↦ rfl)
   obtain ⟨_, _, _, ρ, hρ, hρi, hρθ⟩ := exists_original_algebraic_cartan_realization G ϑ hϑ θ hθ hc
   let : CompleteSpace (E G) := FiniteDimensional.complete ℝ _
-  obtain ⟨d₀, hd₀⟩ := exists_symplecticLieEquiv_of_continuous_group_iso (Iₐ G) eSp
+  obtain ⟨d₀, _, _, _, _, hd₀⟩ := exists_symplecticLieEquiv_of_continuous_group_iso (Iₐ G) eSp
   obtain ⟨Y, u, e, _, _, he, hθe, hmap⟩ :=
     exists_original_localLieEquiv_matching_cartan θ hs hi hinv ρ hρ hρi hρθ
       ξ ξ.left_inv hpos c a symplecticCartanInvolution_negates_diagonal ha
-      lie_eq_zero_of_symplectic_diagonal hab d₀.symm
+      (fun X Y ↦ Subtype.ext (matrix_lie_eq_zero_of_isDiag X.property Y.property)) hab d₀.symm
   let g := lieGroupExp (I := Iₐ G) (Y : 𝔤)
   let j := g * (u : Sℝ ⟶ G.X)⁻¹
   let C : (Sℝ ⟶ G.X) ≃ₜ* (Sℝ ⟶ G.X) :=
@@ -199,20 +174,15 @@ theorem exists_typeCOriginal_symplectic_equiv_matching_cartan
   have hcj : ContMDiff (Iₐ G) (Iₐ G) ∞ (MulAut.conj j : (Sℝ ⟶ G.X) → _) :=
     (contMDiff_const.mul contMDiff_id).mul contMDiff_const
   have hAdj (X : 𝔤) : d₀ (LieGroups.lieAdjoint (I := Iₐ G) j X) = e.symm X := by
-    have h := he (e.symm X)
-    rw [e.apply_symm_apply] at h
-    change X = LieGroups.lieAdjoint (I := Iₐ G) (u : Sℝ ⟶ G.X)
-      ((LieGroups.lieAdjointEquiv (I := Iₐ G) g).symm (d₀.symm (e.symm X))) at h
-    rw [← LieGroups.lieAdjointEquiv_inv] at h
-    have hh := congrArg (fun W : 𝔤 ↦ d₀ (LieGroups.lieAdjoint (I := Iₐ G) j W)) h
-    change d₀ (LieGroups.lieAdjoint (I := Iₐ G) j X) = d₀
-      (LieGroups.lieAdjoint (I := Iₐ G) j (LieGroups.lieAdjoint (I := Iₐ G) (u : Sℝ ⟶ G.X)
-        (LieGroups.lieAdjoint (I := Iₐ G) g⁻¹ (d₀.symm (e.symm X))))) at hh
-    rw [← ContinuousLinearMap.comp_apply, ← LieGroups.lieAdjoint_mul,
-      ← ContinuousLinearMap.comp_apply, ← LieGroups.lieAdjoint_mul] at hh
-    have hj : j * (u : Sℝ ⟶ G.X) * g⁻¹ = 1 := by simp [j, mul_assoc]
-    simpa only [hj, LieGroups.lieAdjoint_one, ContinuousLinearMap.id_apply, d₀.apply_symm_apply]
-      using hh
+    apply e.injective
+    change e (d₀ (LieGroups.lieAdjoint (I := Iₐ G) j X)) = e (e.symm X)
+    rw [he, e.apply_symm_apply]
+    change (LieGroups.lieAdjointEquiv (I := Iₐ G) (u : Sℝ ⟶ G.X))
+      ((LieGroups.lieAdjointEquiv (I := Iₐ G) g).symm
+        (d₀.symm (d₀ ((LieGroups.lieAdjointEquiv (I := Iₐ G) j) X)))) = X
+    simp only [d₀.symm_apply_apply, j, LieGroups.lieAdjointEquiv_mul,
+      LieGroups.lieAdjointEquiv_inv, LieEquiv.trans_apply, LieEquiv.symm_apply_apply,
+      LieEquiv.apply_symm_apply]
   have hExp (X : 𝔤) (t : ℝ) : ((C.trans eSp) (lieGroupExp (I := Iₐ G) (t • X)) : M) =
       NormedSpace.exp (t • (e.symm X : M)) := by
     change (eSp ((MulAut.conj j).toMonoidHom (lieGroupExp (I := Iₐ G) (t • X))) : M) = _

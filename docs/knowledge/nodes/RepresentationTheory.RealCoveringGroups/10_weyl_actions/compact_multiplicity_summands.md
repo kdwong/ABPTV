@@ -19,7 +19,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicitySummands
   declarations:
-  - Langlands.RealCoveringGroups.exists_sphericalMultiplicity_equiv_of_split_intertwiner
   - Langlands.RealCoveringGroups.exists_sphericalMultiplicity_equiv_of_injective_intertwiner
   - Langlands.RealCoveringGroups.compactMultiplicityPrecomp
   - Langlands.RealCoveringGroups.exists_irreducible_compact_summand_of_spherical_embedding

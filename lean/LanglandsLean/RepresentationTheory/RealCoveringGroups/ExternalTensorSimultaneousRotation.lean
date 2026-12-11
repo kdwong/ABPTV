@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # Imaginary weights of simultaneous rotations in an external tensor
@@ -17,24 +18,6 @@ local instance simultaneousTensorRealModule (V : Type*) [AddCommGroup V] [Module
 
 local instance simultaneousTensorScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
     IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-
-private theorem pureTensor_ne_zero {V W : Type*} [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
-    {v : V} {w : W} (hv : v ≠ 0) (hw : w ≠ 0) :
-    v ⊗ₜ[ℂ] w ≠ 0 := by
-  let b := Module.finBasis ℂ W
-  obtain ⟨j, hj⟩ : ∃ j, b.repr w j ≠ 0 := by
-    by_contra! h
-    apply hw
-    apply b.repr.injective
-    ext j
-    simpa using h j
-  let e := TensorProduct.equivFinsuppOfBasisRight (M := V) b
-  intro h
-  have h' := congrArg (fun p ↦ e p j) h
-  have hzero : b.repr w j • v = 0 := by
-    simpa [e, TensorProduct.equivFinsuppOfBasisRight_apply_tmul_apply] using h'
-  exact hv ((smul_eq_zero.mp hzero).resolve_left hj)
 
 section Product
 
@@ -110,24 +93,14 @@ theorem externalTensor_hasEigenvalue_scaled_rotations
     rw [contMDiff_iff_contDiff]
     fun_prop
   have hξ : ContMDiff 𝓘(ℝ, ℝ) (I.prod J) ∞ ξ := (hγ.comp hc).prodMk (hη.comp hd)
-  let e := (Module.finBasis ℂ (V ⊗[ℂ] W)).equivFun
   let Z := rootCompactGenerator (I := I.prod J) ξ hξ₀
-  have hder := orbit_hasDerivAt_zero inferInstance π hπ e ξ hξ hξ₀ u
-  have hfun : (fun t ↦ e (π (ξ t) u)) =
-      fun t : ℝ ↦ Complex.exp ((-Complex.I * q) * (t : ℂ)) • e u := by
-    funext t
-    rw [horbit, map_smul]
-  rw [hfun] at hder
-  have hcoe : HasDerivAt (fun t : ℝ ↦ (t : ℂ)) 1 0 := Complex.ofRealCLM.hasDerivAt
-  have hexp : HasDerivAt (fun t : ℝ ↦ Complex.exp ((-Complex.I * q) * (t : ℂ)))
-      (-Complex.I * q) 0 := by
-    simpa using ((hcoe.const_mul (-Complex.I * q)).cexp)
-  have hD : finiteOrbitDerivative inferInstance π u Z = (-Complex.I * q) • u := by
-    apply e.injective
-    rw [map_smul]
-    exact hder.unique (hexp.smul_const (e u))
+  have hD : finiteOrbitDerivative inferInstance π u Z = (-Complex.I * q) • u :=
+    finiteRepresentationDifferential_apply_of_exponential_curve
+      inferInstance π hπ ξ hξ hξ₀ u (-Complex.I * q) horbit
   apply Module.End.hasEigenvalue_of_hasEigenvector (x := u)
-  refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, pureTensor_ne_zero hv₀ hw₀⟩
+  refine ⟨Module.End.mem_eigenspace_iff.mpr ?_,
+    by simpa only [u, TensorProduct.mk_apply, TensorProduct.tmul_zero] using
+      (complex_tmul_left_injective hv₀).ne hw₀⟩
   rw [imaginaryFiniteRepresentationDifferential_apply, hD, smul_smul]
   congr 1
   calc

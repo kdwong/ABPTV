@@ -92,35 +92,31 @@ theorem imaginaryFiniteRepresentationDifferential_scalarCharacterTwist_hasEigenv
         (rootCompactGenerator γ h₀)).HasEigenvalue (z + Complex.I * b) ↔
       (imaginaryFiniteRepresentationDifferential hV ρ hρ
         (rootCompactGenerator γ h₀)).HasEigenvalue z := by
-  have h (v : V) := imaginaryFiniteRepresentationDifferential_scalarCharacterTwist_apply
-    χ hV ρ hρ hρ' γ hγ h₀ b hb v
-  constructor
-  · intro hz
-    obtain ⟨v, hv⟩ := hz.exists_hasEigenvector
-    apply Module.End.hasEigenvalue_of_hasEigenvector (x := v)
-    refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, hv.2⟩
-    have hv' := hv.apply_eq_smul
-    rw [h, add_smul] at hv'
-    exact add_right_cancel hv'
-  · intro hz
-    obtain ⟨v, hv⟩ := hz.exists_hasEigenvector
-    apply Module.End.hasEigenvalue_of_hasEigenvector (x := v)
-    refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, hv.2⟩
-    rw [h, hv.apply_eq_smul, add_smul]
+  have h : imaginaryFiniteRepresentationDifferential hV (scalarCharacterTwist χ ρ) hρ'
+      (rootCompactGenerator γ h₀) =
+      imaginaryFiniteRepresentationDifferential hV ρ hρ (rootCompactGenerator γ h₀) +
+        (Complex.I * b) • LinearMap.id := LinearMap.ext
+    (imaginaryFiniteRepresentationDifferential_scalarCharacterTwist_apply χ hV ρ hρ hρ' γ hγ h₀ b hb)
+  rw [h, Module.End.hasEigenvalue_add_iff, add_sub_cancel_right]
+
+/-- The level-two norm bound for an integral eigenvalue translated by either half sign. -/
+theorem norm_shifted_intCast_le_two_iff (positive : Bool) (k : ℤ) :
+    ‖(k : ℂ) + (if positive then 1 else -1) / 2‖ ≤ 2 ↔
+      |2 * k + (if positive then 1 else -1)| ≤ (4 : ℤ) := by
+  let s : ℤ := if positive then 1 else -1
+  have hc : (if positive then (1 : ℂ) else -1) = (s : ℂ) := by cases positive <;> simp [s]
+  have hr : ((k : ℂ) + (s : ℂ) / 2) = ((k : ℝ) + (s : ℝ) / 2 : ℝ) := by push_cast; rfl
+  have he : (|2 * k + s| : ℤ) ≤ 4 ↔ |2 * (k : ℝ) + (s : ℝ)| ≤ 4 := by exact_mod_cast Iff.rfl
+  rw [hc, hr, Complex.norm_real, Real.norm_eq_abs, he]; rw [abs_le, abs_le]
+  constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
 
 /-- If an integral phase eigenvalue shifted by either half-integer sign
 satisfies the level-two bound, the original integral eigenvalue satisfies it. -/
 theorem norm_intCast_le_two_of_metaplectic_shift (positive : Bool) (a : ℤ)
     (h : ‖(a : ℂ) + (if positive then 1 else -1) / 2‖ ≤ 2) : ‖(a : ℂ)‖ ≤ 2 := by
-  let s : ℤ := if positive then 1 else -1
-  have hs : s = 1 ∨ s = -1 := by cases positive <;> simp [s]
-  have h' : ‖((a : ℝ) + (s : ℝ) / 2 : ℝ)‖ ≤ 2 := by
-    rw [← Complex.norm_real]
-    push_cast
-    cases positive <;> simpa [s] using h
-  rw [Real.norm_eq_abs, abs_le] at h'
-  have h₁ : (-(4 : ℤ)) ≤ 2 * a + s := by exact_mod_cast (show -(4 : ℝ) ≤ 2 * a + s by linarith)
-  have h₂ : 2 * a + s ≤ (4 : ℤ) := by exact_mod_cast (show (2 * a + s : ℝ) ≤ 4 by linarith)
+  have hb := abs_le.mp ((norm_shifted_intCast_le_two_iff positive a).mp h)
+  have hs : (if positive then (1 : ℤ) else -1) = 1 ∨
+      (if positive then (1 : ℤ) else -1) = -1 := by cases positive <;> simp
   rw [Complex.norm_intCast]
   exact_mod_cast (show |a| ≤ (2 : ℤ) by rw [abs_le]; omega)
 

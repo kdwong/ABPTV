@@ -1,4 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteRotations
+import Mathlib.Algebra.Order.Ring.Abs
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
+import Mathlib.Tactic
 
 /-! Half-integral weights for genuine compact rotations. -/
 
@@ -59,6 +61,15 @@ theorem genuine_four_pi_period_imaginary_eigenvalue
   refine ⟨m, odd_doubled_weight_of_genuine_rotation hV ρ hρ γ hs h0 hmul hg m ?_, hm⟩
   rwa [← hm]
 
+/-- An odd integral weight with half-norm at most two has absolute value one or three. -/
+theorem odd_int_half_norm_cases (m : ℤ) (hm : Odd m) (h : ‖(m : ℂ) / 2‖ ≤ 2) :
+    |m| = 1 ∨ |m| = 3 := by
+  rw [norm_div, Complex.norm_intCast, Complex.norm_ofNat] at h
+  have hb : |m| ≤ 4 := by exact_mod_cast (show |(m : ℝ)| ≤ 4 by linarith)
+  have ho := Int.odd_iff.mp (odd_abs.mpr hm)
+  have hn := abs_nonneg m
+  omega
+
 /-- For a genuine four-pi periodic rotation, a spectral bound of two improves to three halves. -/
 theorem genuine_rotation_spectral_bound_three_halves
     (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
@@ -71,20 +82,13 @@ theorem genuine_rotation_spectral_bound_three_halves
     ∀ z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
       (rootCompactGenerator (I := I) γ h0)).HasEigenvalue z → ‖z‖ ≤ 3 / 2 := by
   intro z hz
-  obtain ⟨m, hm⟩ := four_pi_period_imaginary_eigenvalue hV ρ hρ γ hs h0 hmul hperiod z hz
-  obtain ⟨v, hv⟩ := hz.exists_hasEigenvector
-  have hAv := hv.apply_eq_smul
-  rw [hm] at hAv
-  have hdouble : (2 : ℂ) • imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := I) γ h0) v = (m : ℂ) • v := by
-    rw [hAv, smul_smul]
-    congr 1
-    ring
-  have ha := abs_doubled_weight_of_genuine_petite_rotation hV ρ hρ γ hs h0 hmul
-    hg hlevel m v hv.2 hdouble
-  rw [hm, norm_div, Complex.norm_intCast, Complex.norm_ofNat]
-  rcases ha with ha | ha <;> have hreal : |(m : ℝ)| ≤ 3 := by exact_mod_cast (by omega : |m| ≤ 3)
-  all_goals linarith
+  obtain ⟨m, hm, he⟩ := genuine_four_pi_period_imaginary_eigenvalue hV ρ hρ
+    γ hs h0 hmul hperiod hg z hz
+  have hc := odd_int_half_norm_cases m hm (he ▸ hlevel z hz)
+  have hr : |(m : ℝ)| ≤ 3 := by
+    exact_mod_cast (show |m| ≤ 3 by rcases hc with h | h <;> omega)
+  rw [he, norm_div, Complex.norm_intCast, Complex.norm_ofNat]
+  linarith
 
 /-- For a genuine four-pi periodic rotation, a spectral bound of one improves to one half. -/
 theorem genuine_rotation_spectral_bound_half
@@ -104,13 +108,9 @@ theorem genuine_rotation_spectral_bound_half
   rw [he, norm_div, Complex.norm_intCast, Complex.norm_ofNat] at hbound ⊢
   have hmabs : |m| ≤ 2 := by
     exact_mod_cast (show |(m : ℝ)| ≤ 2 by linarith)
-  have hmod := Int.odd_iff.mp hm
-  have habs : |m| = 1 := by
-    by_cases hp : 0 ≤ m
-    · rw [abs_of_nonneg hp] at hmabs ⊢
-      omega
-    · rw [abs_of_neg (lt_of_not_ge hp)] at hmabs ⊢
-      omega
+  have hmod := Int.odd_iff.mp (odd_abs.mpr hm)
+  have hn := abs_nonneg m
+  have habs : |m| = 1 := by omega
   have hreal : |(m : ℝ)| = 1 := by exact_mod_cast habs
   rw [hreal]
 

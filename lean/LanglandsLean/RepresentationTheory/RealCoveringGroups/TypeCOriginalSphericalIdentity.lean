@@ -46,7 +46,7 @@ set_option maxHeartbeats 4000000 in
 petite assertions for the other compact image. The same isomorphism of
 Weyl quotients transports the prescribed quarter-turn representatives.
 
-Blueprint: unitary_shimura.type_c_phase_highest_weights
+Blueprint: unitary_shimura.type_c_spherical_multiplicity_from_table
 -/
 theorem exists_typeC_sphericalPetite_of_compactComparison
     [ConnectedSpace ↥Kₘ] [IsTopologicalGroup ↥Kₘ]

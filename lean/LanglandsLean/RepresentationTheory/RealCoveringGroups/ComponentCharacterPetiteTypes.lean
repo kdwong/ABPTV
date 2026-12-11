@@ -21,13 +21,13 @@ namespace Langlands.RealCoveringGroups
 variable {K V F : Type*} [Group K] [AddCommGroup V] [Module ℂ V]
   [AddCommGroup F] [Module ℂ F]
 
-private theorem twist_inv (χ : K →* ℂˣ) (ρ : Representation ℂ K V) :
+theorem scalarCharacterTwist_inv_cancel (χ : K →* ℂˣ) (ρ : Representation ℂ K V) :
     scalarCharacterTwist χ⁻¹ (scalarCharacterTwist χ ρ) = ρ := by
   ext k v
   change (↑((χ k)⁻¹) : ℂ) • ((χ k : ℂ) • ρ k v) = ρ k v
   rw [smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul]
 
-private theorem twist_irreducible (χ : K →* ℂˣ) (ρ : Representation ℂ K V)
+theorem scalarCharacterTwist_irreducible (χ : K →* ℂˣ) (ρ : Representation ℂ K V)
     (hρ : IsIrreducible ρ) : IsIrreducible (scalarCharacterTwist χ ρ) := by
   let := hρ
   let e : Subrepresentation (scalarCharacterTwist χ ρ) ≃o Subrepresentation ρ := {
@@ -195,7 +195,7 @@ private theorem petiteWeylConstituents_subset_characterTwist
   let τt := FDRep.of (scalarCharacterTwist χ τ.ρ)
   have hst : IsSmoothFiniteRepresentation (I := I) (inferInstance : Module.Finite ℂ τt) τt.ρ :=
     smooth_twist χ hχ _ τ.ρ hs
-  have hit : IsIrreducible τt.ρ := twist_irreducible χ τ.ρ hi
+  have hit : IsIrreducible τt.ρ := scalarCharacterTwist_irreducible χ τ.ρ hi
   have hlevelt : HasCompactTypeLevelAtMost Z 2 (compactTypeMk τt hst hit) :=
     (level_twist χ hχ _ τ.ρ hs Z 2 hst).mpr hlevel
   have hjt : compactTypeMk τt hst hit ∈
@@ -222,10 +222,10 @@ theorem petiteWeylConstituents_eq_characterTwist
     ext k
     simp
   have he : (χ⁻¹).comp iM[A,K] = (χ.comp iM[A,K])⁻¹ := rfl
-  have he₁ := twist_inv χ μ₀
+  have he₁ := scalarCharacterTwist_inv_cancel χ μ₀
   have he₂ : scalarCharacterTwist ((χ⁻¹).comp iM[A,K])
       (scalarCharacterTwist (χ.comp iM[A,K]) δ) = δ := by
-    rw [he, twist_inv]
+    rw [he, scalarCharacterTwist_inv_cancel]
   have hh : (scalarCharacterTwist χ⁻¹ (scalarCharacterTwist χ μ₀)).comp iM[A,K] =
       scalarCharacterTwist ((χ⁻¹).comp iM[A,K]) (scalarCharacterTwist (χ.comp iM[A,K]) δ) := by
     rw [he₁, he₂, hδ]
@@ -286,14 +286,14 @@ theorem exists_sphericalPetiteCompact_equiv_of_openKernel
   let υ := FDRep.of (scalarCharacterTwist χ⁻¹ τ.ρ)
   have ht : IsSmoothFiniteRepresentation (I := I) (inferInstance : Module.Finite ℂ υ) υ.ρ :=
     smooth_twist χ⁻¹ ho _ τ.ρ hs
-  have hj : IsIrreducible υ.ρ := twist_irreducible χ⁻¹ τ.ρ hi
+  have hj : IsIrreducible υ.ρ := scalarCharacterTwist_irreducible χ⁻¹ τ.ρ hi
   have hlevel : HasCompactTypeLevelAtMost Z 2 (compactTypeMk υ ht hj) :=
     (level_twist χ⁻¹ ho _ τ.ρ hs Z 2 ht).mpr hl
   have he : (χ⁻¹).comp iM[A,K] = (χ.comp iM[A,K])⁻¹ := rfl
-  have hμ₀ : scalarCharacterTwist χ⁻¹ μ₀ = 1 := twist_inv χ _
+  have hμ₀ : scalarCharacterTwist χ⁻¹ μ₀ = 1 := scalarCharacterTwist_inv_cancel χ _
   have hδ : scalarCharacterTwist ((χ⁻¹).comp iM[A,K]) δ = 1 := by
     rw [he]
-    exact twist_inv (χ.comp iM[A,K]) _
+    exact scalarCharacterTwist_inv_cancel (χ.comp iM[A,K]) _
   have hδt : (scalarCharacterTwist χ⁻¹ μ₀).comp iM[A,K] =
       scalarCharacterTwist ((χ⁻¹).comp iM[A,K]) δ := by
     rw [hμ₀, hδ]

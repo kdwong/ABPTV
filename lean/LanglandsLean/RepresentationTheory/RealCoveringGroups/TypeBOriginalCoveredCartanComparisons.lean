@@ -61,6 +61,69 @@ def typeBOriginalCoveredCartanDenominatorEquiv
 
 end CartanIntersection
 
+section GeneralCartanComparison
+
+set_option backward.isDefEq.respectTransparency false
+
+variable {J : Type} {G E L R : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
+  [Group G] [Group E] [Group L] [Group R]
+local notation "T" => Unit ⊕ J
+local notation "Mat" => Matrix (T ⊕ J) (T ⊕ J) ℝ
+local notation "emb" => (Function.Embedding.inr : J ↪ T)
+local notation "Nₘ" => orthogonalProductSplitNormalizer emb
+local notation "Dₘ" => (diagonalSignsToSpecialOrthogonal («ι» := J)).range
+variable (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ) L)
+  (CR : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup J ℝ) R)
+local notation "Nₚ" => (Nₘ).comap (CL.proj.prodMap CR.proj)
+local notation "wₚ" => typeBSpinProductWeylAction CL CR
+local notation "Dₚ" => (wₚ).ker
+local notation "Pᶜ" => ↥(fiberProduct (G := ↥Dₘ)
+  (doubleCoverPullback CL (specialOrthogonalFixExtraLine.comp (Dₘ).subtype))
+  (preimageCover CR Dₘ))
+
+theorem exists_typeBOriginalCoveredCartanNormalizerComparison_general
+    (C : AlgebraicDoubleCover G E) (A K : Subgroup G)
+    (f : G →* Matˣ)
+    (hA : ∀ g : G, g ∈ A ↔ (f g : Mat) ∈ orthogonalSplitCartanMatrices emb)
+    (hdir : ∀ t : J → ℝ, ∃ g : A,
+      (f g.val : Mat).toBlocks₁₂ = orthogonalProductSplitDiagonal emb t)
+    (c : K →* (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ ×
+      Matrix.specialOrthogonalGroup J ℝ))
+    (e : L × R ≃* C.preimage K)
+    (hblock : ∀ k : K, (f k.val : Mat) = orthogonalProductBlockMatrix (c k))
+    (he : ∀ x : L × R, c ((preimageCover C K).proj (e x)) =
+      (CL.proj x.1, CR.proj x.2)) :
+    let N := C.preimage K ⊓ Subgroup.normalizer (C.preimage A)
+    let D := (C.preimage A).subgroupOf N
+    ∃ (d : N ≃* Nₚ) (u : N ⧸ D ≃* SignedPermutation J)
+      (m : C.preimage (A ⊓ K) ≃* Pᶜ),
+      (∀ g : N, (d g).val = e.symm ⟨g.val, g.property.1⟩) ∧
+      (Dₚ).comap d.toMonoidHom = D ∧
+      (∀ g : N, u (QuotientGroup.mk g) = wₚ (d g)) ∧
+      ∀ h : C.preimage (A ⊓ K),
+        ((m h).val.1.val.2, (m h).val.2.val) = e.symm ⟨h.val, h.property.2⟩ := by
+  classical
+  intro N D
+  obtain ⟨d, u, hd, hker, hu⟩ := exists_typeB_originalNormalizerComparison_of_compactProduct_general
+    C A K f hA hdir CL CR c e hblock he
+  change (Dₚ).comap d.toMonoidHom = D at hker
+  have hmap : D.map d.toMonoidHom = Dₚ := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      change d x ∈ Dₚ
+      exact (show x ∈ (Dₚ).comap d.toMonoidHom by rw [hker]; exact hx)
+    · intro hy
+      obtain ⟨x, rfl⟩ := d.surjective y
+      have hx : x ∈ D := by rw [← hker]; exact hy
+      exact Subgroup.mem_map.mpr ⟨x, hx, rfl⟩
+  let dD : D ≃* Dₚ := (d.subgroupMap D).trans (MulEquiv.subgroupCongr hmap)
+  let iD := typeBOriginalCoveredCartanDenominatorEquiv C A K
+  let m := iD.symm.trans (dD.trans (typeBSpinProductCartanEquiv CL CR))
+  exact ⟨d, u, m, hd, hker, hu, fun h ↦ hd (iD.symm h)⟩
+
+end GeneralCartanComparison
+
 section CompactProduct
 
 variable {J G E L R : Type} [Fintype J] [LinearOrder J] [Nonempty J]
@@ -115,26 +178,8 @@ theorem exists_typeBOriginalCoveredCartanNormalizerComparison
       (Dₚ).comap d.toMonoidHom = D ∧
       (∀ g : N, u (QuotientGroup.mk g) = wₚ (d g)) ∧
       ∀ h : C.preimage (A ⊓ K),
-        ((m h).val.1.val.2, (m h).val.2.val) = e.symm ⟨h.val, h.property.2⟩ := by
-  classical
-  intro N D
-  obtain ⟨d, u, hd, hker, hu⟩ := exists_typeB_originalNormalizerComparison_of_compactProduct
-    C A K f hA hdir CL CR c e hblock he
-  change (Dₚ).comap d.toMonoidHom = D at hker
-  have hmap : D.map d.toMonoidHom = Dₚ := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      change d x ∈ Dₚ
-      exact (show x ∈ (Dₚ).comap d.toMonoidHom by rw [hker]; exact hx)
-    · intro hy
-      obtain ⟨x, rfl⟩ := d.surjective y
-      have hx : x ∈ D := by rw [← hker]; exact hy
-      exact Subgroup.mem_map.mpr ⟨x, hx, rfl⟩
-  let dD : D ≃* Dₚ := (d.subgroupMap D).trans (MulEquiv.subgroupCongr hmap)
-  let iD := typeBOriginalCoveredCartanDenominatorEquiv C A K
-  let m := iD.symm.trans (dD.trans (typeBSpinProductCartanEquiv CL CR))
-  exact ⟨d, u, m, hd, hker, hu, fun h ↦ hd (iD.symm h)⟩
+        ((m h).val.1.val.2, (m h).val.2.val) = e.symm ⟨h.val, h.property.2⟩ :=
+  exists_typeBOriginalCoveredCartanNormalizerComparison_general CL CR C A K f hA hdir c e hblock he
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The right projection on the literal original Cartan is surjective.

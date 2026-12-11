@@ -42,7 +42,6 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.isKilling_typeASpecialLinear
   - Langlands.RealCoveringGroups.isTriangularizable_typeADiagonalLieCartan
-  - Langlands.RealCoveringGroups.exists_typeALieEquiv_matching_originalCartan
   - Langlands.RealCoveringGroups.connectedSpace_realSpecialLinearGroup
   - Langlands.RealCoveringGroups.exists_specialLinearMatrixGraph_of_lieEquiv
   - Langlands.RealCoveringGroups.exists_typeASpecialLinearGraph_on_originalIdentityComponent

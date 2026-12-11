@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteRotationKernel
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductRotationLevel
 
 /-! # Normalized plane rotations in the two covering compact factors -/

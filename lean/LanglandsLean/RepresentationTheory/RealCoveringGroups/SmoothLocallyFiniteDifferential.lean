@@ -54,7 +54,8 @@ private def smoothLocallyFiniteDifferentialValue (hρ : IsSmoothLocallyFinite (I
     (X : GroupLieAlgebra I K) (v : V) : V :=
   let S := (hρ v).choose
   let h := (hρ v).choose_spec
-  (finiteRepresentationDifferential h.2.choose S.toRepresentation h.2.choose_spec
+  (finiteRepresentationDifferential h.2.choose S.toRepresentation
+    (smoothFiniteRepresentation_change_realScalars h.2.choose S.toRepresentation h.2.choose_spec)
     X ⟨v, h.1⟩ : V)
 
 private theorem smoothLocallyFiniteDifferentialValue_eq
@@ -64,7 +65,9 @@ private theorem smoothLocallyFiniteDifferentialValue_eq
     (X : GroupLieAlgebra I K) (v : S.toSubmodule) :
     smoothLocallyFiniteDifferentialValue hρ X (v : V) =
       (finiteRepresentationDifferential hS S.toRepresentation hs X v : V) :=
-  finiteDifferential_eq_of_mem _ S _ hS _ hs (hρ v).choose_spec.1 v.property X
+  finiteDifferential_eq_of_mem _ S _ hS
+    (smoothFiniteRepresentation_change_realScalars _ _ (hρ v).choose_spec.2.choose_spec)
+    hs (hρ v).choose_spec.1 v.property X
 
 /-- The differential of a smooth locally finite representation is the
 orbit differential on any finite-dimensional smooth invariant subspace.
@@ -78,6 +81,10 @@ def smoothLocallyFiniteDifferential (hρ : IsSmoothLocallyFinite (I := I) ρ) :
       map_add' v w := by
         obtain ⟨S, hv, hS, hs⟩ := hρ v
         obtain ⟨T, hw, hT, ht⟩ := hρ w
+        have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+          smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
+        have ht : IsSmoothFiniteRepresentation (I := I) hT T.toRepresentation :=
+          smoothFiniteRepresentation_change_realScalars hT T.toRepresentation ht
         obtain ⟨hU, hu⟩ := isSmoothFiniteRepresentation_sup S T hS hT hs ht
         let U := S ⊔ T
         let x : U.toSubmodule := ⟨v, (show S ≤ U from le_sup_left) hv⟩
@@ -91,6 +98,8 @@ def smoothLocallyFiniteDifferential (hρ : IsSmoothLocallyFinite (I := I) ρ) :
         rfl
       map_smul' c v := by
         obtain ⟨S, hv, hS, hs⟩ := hρ v
+        have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+          smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
         let x : S.toSubmodule := ⟨v, hv⟩
         change smoothLocallyFiniteDifferentialValue hρ X ((c • x : S.toSubmodule) : V) =
           c • smoothLocallyFiniteDifferentialValue hρ X (x : V)
@@ -100,6 +109,8 @@ def smoothLocallyFiniteDifferential (hρ : IsSmoothLocallyFinite (I := I) ρ) :
   map_add' X Y := by
     ext v
     obtain ⟨S, hv, hS, hs⟩ := hρ v
+    have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
     let x : S.toSubmodule := ⟨v, hv⟩
     change smoothLocallyFiniteDifferentialValue hρ (X + Y) (x : V) =
       smoothLocallyFiniteDifferentialValue hρ X (x : V) +
@@ -109,6 +120,8 @@ def smoothLocallyFiniteDifferential (hρ : IsSmoothLocallyFinite (I := I) ρ) :
   map_smul' r X := by
     ext v
     obtain ⟨S, hv, hS, hs⟩ := hρ v
+    have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
     let x : S.toSubmodule := ⟨v, hv⟩
     change smoothLocallyFiniteDifferentialValue hρ (r • X) (x : V) =
       r • smoothLocallyFiniteDifferentialValue hρ X (x : V)
@@ -166,6 +179,8 @@ theorem smoothLocallyFiniteDifferential_natural
     f (smoothLocallyFiniteDifferential hρ X v) =
       smoothLocallyFiniteDifferential hτ X (f v) := by
   obtain ⟨S, hv, hS, hs⟩ := hρ v
+  have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
   let fS : S.toRepresentation.IntertwiningMap τ :=
     ⟨f.toLinearMap.comp S.toSubmodule.subtype, fun k ↦ by
       ext w
@@ -197,6 +212,8 @@ def smoothLocallyFiniteLieAction (hρ : IsSmoothLocallyFinite (I := I) ρ) :
   map_lie' {X Y} := by
     ext v
     obtain ⟨S, hv, hS, hs⟩ := hρ v
+    have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
     let x : S.toSubmodule := ⟨v, hv⟩
     let d := finiteRepresentationDifferential hS S.toRepresentation hs
     let D := smoothLocallyFiniteDifferential hρ
@@ -234,6 +251,8 @@ theorem smoothLocallyFiniteDifferential_comp_hom
       smoothLocallyFiniteDifferential hρ (LieGroups.homLieDifferential (I := J) (J := I) p X) := by
   ext v
   obtain ⟨S, hv, hS, hs⟩ := hρ v
+  have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
   let T : Subrepresentation (ρ.comp p) :=
     ⟨S.toSubmodule, fun c w hw ↦ S.apply_mem_toSubmodule (p c) hw⟩
   have ht : IsSmoothFiniteRepresentation (I := J) hS T.toRepresentation := hs.comp p hp

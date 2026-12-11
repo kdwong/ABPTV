@@ -50,6 +50,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraWeyl
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralEvaluationPropagation
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricInfinitesimalCharacter
   declarations:
   - Langlands.RealCoveringGroups.HasInfinitesimalCharacter
   - Langlands.RealCoveringGroups.HasInfinitesimalCharacter.of_surjective
@@ -66,6 +67,7 @@ lean:
   - Langlands.RealCoveringGroups.envelopingCenterMapOfLieEquiv
   - Langlands.RealCoveringGroups.HasInfinitesimalCharacter.comp_lieEquiv
   - Langlands.RealCoveringGroups.exists_covering_inducingFamily_character
+  - Langlands.RealCoveringGroups.exists_original_geometric_principalSeries_infinitesimal_character
   - Langlands.RealCoveringGroups.exists_invariant_symmetricPower_trace_tensor
   - Langlands.RealCoveringGroups.exists_invariant_symmetricPower_trace_tensor_of_weight_basis
   - Langlands.RealCoveringGroups.mem_span_symmetricPower_average_diagonal

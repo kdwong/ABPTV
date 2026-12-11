@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Int.Basic
 import Mathlib.LinearAlgebra.Basis.Basic
@@ -343,21 +344,10 @@ theorem exists_orthogonalExteriorPairWeight_line
     exact congrArg (fun c : ℤ ↦ (c : ℂ) • b ST) (hST i)
   have hzero (UV : powersetCard J r × powersetCard J s) (hne : UV ≠ ST) : b.repr v UV = 0 := by
     by_contra hn
-    have hc (i : ι) : orthogonalExteriorPairWeight p q UV.1.val UV.2.val i = m i := by
-      let c : ℂ := (orthogonalExteriorPairWeight p q UV.1.val UV.2.val i : ℂ)
-      have hcoord : (b.coord UV).comp (D i) = c • b.coord UV := by
-        apply b.ext
-        intro XY
-        rw [LinearMap.comp_apply, hD, map_smul, LinearMap.smul_apply]
-        by_cases he : XY = UV
-        · subst XY
-          rfl
-        · have hz : b.coord UV (b XY) = 0 := by simp [Basis.coord_apply, he]
-          rw [hz, smul_zero, smul_zero]
-      have h := congrArg (b.coord UV) (hv i)
-      change ((b.coord UV).comp (D i)) v = _ at h
-      rw [hcoord, LinearMap.smul_apply, map_smul] at h
-      exact Int.cast_injective (mul_right_cancel₀ hn h)
+    have hc (i : ι) : orthogonalExteriorPairWeight p q UV.1.val UV.2.val i = m i :=
+      Int.cast_injective (eigenvalue_eq_of_basis_coefficient b (D i)
+        (fun ST ↦ (orthogonalExteriorPairWeight p q ST.1.val ST.2.val i : ℂ)) (hD i)
+        v _ (hv i) UV hn)
     have he := huniq (UV.1.val, UV.2.val)
       ⟨(powersetCard.card_eq UV.1).trans hr, (powersetCard.card_eq UV.2).trans hs, hc⟩
     exact hne (Prod.ext (Subtype.ext (congrArg Prod.fst he)) (Subtype.ext (congrArg Prod.snd he)))

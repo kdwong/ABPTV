@@ -66,7 +66,8 @@ theorem IsSmoothLocallyFinite.finite_smooth_of_irreducible
   have hj : Function.Injective j := fun _ _ h ↦ congrArg Subtype.val h
   let := hS
   let hV := Module.Finite.of_injective j.toLinearMap hj
-  exact ⟨hV, isSmoothFiniteRepresentation_of_injective_intertwiner j hj hV hS hs⟩
+  exact ⟨hV, isSmoothFiniteRepresentation_of_injective_intertwiner j hj hV hS
+    (smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs)⟩
 
 /-- Smooth local finiteness is inherited under an equivariant injection.
 
@@ -92,7 +93,9 @@ theorem IsSmoothLocallyFinite.of_injective
   let := hT
   have hS : Module.Finite ℂ S.toSubmodule := Module.Finite.of_injective j.toLinearMap hj
   exact ⟨S, hv, hS,
-    isSmoothFiniteRepresentation_of_injective_intertwiner j hj hS hT hTs⟩
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation
+      (isSmoothFiniteRepresentation_of_injective_intertwiner j hj hS hT
+        (smoothFiniteRepresentation_change_realScalars hT T.toRepresentation hTs))⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Smooth local finiteness passes to an equivariant quotient.
@@ -106,6 +109,8 @@ theorem IsSmoothLocallyFinite.of_surjective
   intro w
   obtain ⟨v, rfl⟩ := hq w
   obtain ⟨S, hv, hS, hSm⟩ := hρ v
+  have hSm : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hSm
   let i : S.toRepresentation.IntertwiningMap ρ :=
     ⟨S.toSubmodule.subtype, fun k ↦ by ext s; rfl⟩
   let qS := q.comp i
@@ -122,16 +127,18 @@ theorem IsSmoothLocallyFinite.of_surjective
   obtain ⟨r, hr⟩ := p.toLinearMap.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hp)
   refine ⟨T, ⟨⟨v, hv⟩, rfl⟩, hT, ?_⟩
   let e := (Module.finBasis ℂ T.toSubmodule).equivFun
-  apply (isSmoothFiniteRepresentation_iff_contMDiff hT T.toRepresentation e).mpr
-  intro t
-  have hs := contMDiff_linearMap_finite_orbit hS S.toRepresentation hSm
-    (e.toLinearMap.comp p.toLinearMap) (r t)
-  have hpt : p (r t) = t := DFunLike.congr_fun hr t
-  have heq (k : K) : p (S.toRepresentation k (r t)) = T.toRepresentation k t := by
-    rw [p.isIntertwining _ _ k (r t), hpt]
-  change ContMDiff I 𝓘(ℝ, Fin (Module.finrank ℂ T.toSubmodule) → ℂ) ∞
-    (fun k ↦ e (p (S.toRepresentation k (r t)))) at hs
-  simpa only [heq] using hs
+  have hTs : IsSmoothFiniteRepresentation (I := I) hT T.toRepresentation := by
+    apply (isSmoothFiniteRepresentation_iff_contMDiff hT T.toRepresentation e).mpr
+    intro t
+    have hs := contMDiff_linearMap_finite_orbit hS S.toRepresentation hSm
+      (e.toLinearMap.comp p.toLinearMap) (r t)
+    have hpt : p (r t) = t := DFunLike.congr_fun hr t
+    have heq (k : K) : p (S.toRepresentation k (r t)) = T.toRepresentation k t := by
+      rw [p.isIntertwining _ _ k (r t), hpt]
+    change ContMDiff I 𝓘(ℝ, Fin (Module.finrank ℂ T.toSubmodule) → ℂ) ∞
+      (fun k ↦ e (p (S.toRepresentation k (r t)))) at hs
+    simpa only [heq] using hs
+  exact smoothFiniteRepresentation_change_realScalars hT T.toRepresentation hTs
 
 omit [Module ℝ V] [IsScalarTower ℝ ℂ V] [Module ℝ W] [IsScalarTower ℝ ℂ W] in
 set_option backward.isDefEq.respectTransparency false in

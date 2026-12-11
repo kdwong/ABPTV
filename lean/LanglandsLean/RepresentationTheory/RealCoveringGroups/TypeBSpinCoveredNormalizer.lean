@@ -16,7 +16,11 @@ namespace Langlands.RealCoveringGroups
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
-variable {J E L R : Type} [Fintype J] [LinearOrder J] [Nonempty J]
+section GeneralNormalizer
+
+set_option autoImplicit false
+
+variable {J : Type} {E L R : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
   [Group E] [Group L] [Group R]
 
 local notation "P" => (Unit ⊕ J)
@@ -32,7 +36,7 @@ set_option maxHeartbeats 2200000 in
 /-- The Weyl quotient is represented by the matrix signed action on the
 inverse image of the matrix normalizer in the product of the two
 covering compact factors. -/
-theorem exists_typeBSpin_coveredNormalizerComparison
+theorem exists_typeBSpin_coveredNormalizerComparison_general
     (A K : Subgroup E) (f : E →* Mˣ)
     (hA : ∀ z : E, z ∈ A ↔ (f z : M) ∈ orthogonalSplitCartanMatrices i)
     (hdir : ∀ t : J → ℝ, ∃ z : A, (f z.val : M).toBlocks₁₂ = orthogonalProductSplitDiagonal i t)
@@ -94,8 +98,8 @@ theorem exists_typeBSpin_coveredNormalizerComparison
 set_option maxHeartbeats 2200000 in
 /-- The compact product comparison for a covering group identifies the
 actual compact normalizer, its Cartan subgroup, and the signed Weyl action. -/
-theorem exists_typeB_originalNormalizerComparison_of_compactProduct
-    {G : Type} [Group G] (C : RealCoveringGroup.AlgebraicDoubleCover G E)
+theorem exists_typeB_originalNormalizerComparison_of_compactProduct_general
+    {G : Type*} [Group G] (C : RealCoveringGroup.AlgebraicDoubleCover G E)
     (A K : Subgroup G) (f : G →* Mˣ)
     (hA : ∀ z : G, z ∈ A ↔ (f z : M) ∈ orthogonalSplitCartanMatrices i)
     (hdir : ∀ t : J → ℝ, ∃ z : A,
@@ -137,8 +141,67 @@ theorem exists_typeB_originalNormalizerComparison_of_compactProduct
     obtain ⟨x, hx⟩ := CL.surjective l
     obtain ⟨y, hy⟩ := CR.surjective r
     exact ⟨(x, y), Prod.ext hx hy⟩
-  exact exists_typeBSpin_coveredNormalizerComparison (C.preimage A) (C.preimage K)
+  exact exists_typeBSpin_coveredNormalizerComparison_general (C.preimage A) (C.preimage K)
     (f.comp C.proj) hcoverA hcoverdir (CL.proj.prodMap CR.proj)
     hs e hcoverblock
+
+end GeneralNormalizer
+
+variable {J E L R : Type} [Fintype J] [LinearOrder J] [Nonempty J]
+  [Group E] [Group L] [Group R]
+
+local notation "P" => (Unit ⊕ J)
+local notation "T" => (P ⊕ J)
+local notation "M" => Matrix T T ℝ
+local notation "S" => ((Matrix.specialOrthogonalGroup P ℝ : Type) ×
+  (Matrix.specialOrthogonalGroup J ℝ : Type))
+local notation "i" => (Function.Embedding.inr : J ↪ (Unit ⊕ J))
+local notation "Nₘ" => orthogonalProductSplitNormalizer i
+local notation "wₘ" => orthogonalProductSplitWeylAction i
+
+set_option maxHeartbeats 2200000 in
+/-- The Weyl quotient is represented by the matrix signed action on the
+inverse image of the matrix normalizer in the product of the two
+covering compact factors. -/
+theorem exists_typeBSpin_coveredNormalizerComparison
+    (A K : Subgroup E) (f : E →* Mˣ)
+    (hA : ∀ z : E, z ∈ A ↔ (f z : M) ∈ orthogonalSplitCartanMatrices i)
+    (hdir : ∀ t : J → ℝ, ∃ z : A, (f z.val : M).toBlocks₁₂ = orthogonalProductSplitDiagonal i t)
+    (c : L × R →* S) (hc : Function.Surjective c) (e : L × R ≃* K)
+    (he : ∀ x : L × R, (f (e x).val : M) = orthogonalProductBlockMatrix (c x)) :
+    let N := K ⊓ Subgroup.normalizer (A : Set E)
+    let Q := (Nₘ).comap c
+    let w := (wₘ).comp (c.subgroupComap Nₘ)
+    ∃ (d : N ≃* Q) (u : (N ⧸ A.subgroupOf N) ≃* SignedPermutation J),
+      (∀ g : N, (d g).val = e.symm ⟨g.val, g.property.1⟩) ∧
+      w.ker.comap d.toMonoidHom = A.subgroupOf N ∧
+      ∀ g : N, u (QuotientGroup.mk g) = w (d g) :=
+  exists_typeBSpin_coveredNormalizerComparison_general A K f hA hdir c hc e he
+
+set_option maxHeartbeats 2200000 in
+/-- The compact product comparison for a covering group identifies the
+actual compact normalizer, its Cartan subgroup, and the signed Weyl action. -/
+theorem exists_typeB_originalNormalizerComparison_of_compactProduct
+    {G : Type} [Group G] (C : RealCoveringGroup.AlgebraicDoubleCover G E)
+    (A K : Subgroup G) (f : G →* Mˣ)
+    (hA : ∀ z : G, z ∈ A ↔ (f z : M) ∈ orthogonalSplitCartanMatrices i)
+    (hdir : ∀ t : J → ℝ, ∃ z : A,
+      (f z.val : M).toBlocks₁₂ = orthogonalProductSplitDiagonal i t)
+    (CL : RealCoveringGroup.AlgebraicDoubleCover
+      (Matrix.specialOrthogonalGroup P ℝ) L)
+    (CR : RealCoveringGroup.AlgebraicDoubleCover
+      (Matrix.specialOrthogonalGroup J ℝ) R)
+    (c : K →* S) (e : L × R ≃* C.preimage K)
+    (hblock : ∀ k : K, (f k.val : M) = orthogonalProductBlockMatrix (c k))
+    (he : ∀ x : L × R, c ((preimageCover C K).proj (e x)) =
+      (CL.proj x.1, CR.proj x.2)) :
+    let N := C.preimage K ⊓ Subgroup.normalizer (C.preimage A : Set E)
+    let Q := (Nₘ).comap (CL.proj.prodMap CR.proj)
+    let w := (wₘ).comp ((CL.proj.prodMap CR.proj).subgroupComap Nₘ)
+    ∃ (d : N ≃* Q) (u : (N ⧸ (C.preimage A).subgroupOf N) ≃* SignedPermutation J),
+      (∀ g : N, (d g).val = e.symm ⟨g.val, g.property.1⟩) ∧
+      w.ker.comap d.toMonoidHom = (C.preimage A).subgroupOf N ∧
+      ∀ g : N, u (QuotientGroup.mk g) = w (d g) :=
+  exists_typeB_originalNormalizerComparison_of_compactProduct_general C A K f hA hdir CL CR c e hblock he
 
 end Langlands.RealCoveringGroups

@@ -47,7 +47,7 @@ set_option synthInstance.maxHeartbeats 240000 in
 of the original positive-rank split type C group, with the prescribed
 Weyl classes for the quarter rotations.
 
-Blueprint: unitary_shimura.type_c_phase_highest_weights
+Blueprint: unitary_shimura.type_c_spherical_multiplicity_from_table
 -/
 theorem exists_typeCOriginalIdentity_sphericalPetite_with_quarter_turns
     [IsKilling ℝ Lie[G]] (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)

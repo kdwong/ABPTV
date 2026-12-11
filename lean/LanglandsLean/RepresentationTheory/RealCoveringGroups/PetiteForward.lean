@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerNecessity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCartanConstituents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteMultiplicityComparison
@@ -10,6 +11,32 @@ open scoped ContDiff Manifold TensorProduct
 open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
+
+section Transport
+
+variable {L H K N V W : Type*} [NormedAddCommGroup L] [NormedSpace ℝ L]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ L H}
+  [Group K] [TopologicalSpace K] [ChartedSpace H K]
+  [Group N] [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+  [AddCommGroup W] [Module ℂ W] [Module ℝ W] [IsScalarTower ℝ ℂ W]
+
+/-- A smooth compact representation may be realized on the specified
+normalizer representation space by conjugating by the given equivalence. -/
+theorem exists_smooth_compact_extension_of_normalizerEquiv
+    (iN : N →* K) (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (μ : Representation ℂ K V) (hs : IsSmoothFiniteRepresentation (I := I) hV μ)
+    (τ : Representation ℂ N W) (e : Representation.Equiv τ (μ.comp iN)) :
+    ∃ (ν : Representation ℂ K W) (hsν : IsSmoothFiniteRepresentation (I := I) hW ν)
+      (e' : Representation.Equiv ν μ), ν.comp iN = τ := by
+  letI := hV; letI := hW
+  let ν : Representation ℂ K W := e.toLinearEquiv.symm.conjRingEquiv.toMonoidHom.comp μ
+  let e' : Representation.Equiv ν μ := Representation.Equiv.mk e.toLinearEquiv (by
+      intro g; apply LinearMap.ext; intro v; change e (e.symm (μ g (e v))) = μ g (e v)
+      rw [e.apply_symm_apply])
+  let hsν := isSmoothFiniteRepresentation_of_representationEquiv (V := W) hs e'.symm
+  exact ⟨ν, hsν, e', MonoidHom.ext fun g ↦ e.symm.conj_apply_self g⟩
+
+end Transport
 
 variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [CompleteSpace EG] [FiniteDimensional ℝ EG] [TopologicalSpace HG]
@@ -189,30 +216,13 @@ theorem exists_petite_normalizerTensor_equiv_of_petite
   let T := V ⊗[ℂ] (δ : Type)
   let : Module ℝ T := Module.restrictScalars ℝ ℂ T
   let : IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
-  let ν : Representation ℂ Kₜ T :=
-    ev.toLinearEquiv.symm.conjRingEquiv.toMonoidHom.comp μ.ρ
-  let e : Representation.Equiv μ.ρ ν :=
-    Representation.Equiv.mk ev.toLinearEquiv.symm (by
-      intro g
-      apply LinearMap.ext
-      intro v
-      change ev.symm (μ.ρ g v) = ev.symm (μ.ρ g (ev (ev.symm v)))
-      rw [ev.apply_symm_apply])
-  have hν : ν.comp iN = normalizerTensorRepresentation D τ₀ (σ.comp w.toMonoidHom) := by
-    apply DFunLike.ext
-    intro g
-    apply LinearMap.ext
-    intro v
-    apply ev.injective
-    change ev (ev.symm (τ g (ev v))) = ev (normalizerTensorRepresentation D τ₀ (σ.comp w.toMonoidHom) g v)
-    rw [ev.apply_symm_apply]
-    exact (ev.toIntertwiningMap.isIntertwining _ _ g v).symm
-  have hsν : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ T) ν :=
-    isSmoothFiniteRepresentation_of_representationEquiv (V := T) hs e
+  obtain ⟨ν, hsν, eν, hν⟩ := exists_smooth_compact_extension_of_normalizerEquiv
+    iN inferInstance inferInstance μ.ρ hs (normalizerTensorRepresentation D τ₀ (σ.comp w.toMonoidHom)) ev
+  let e := eν.symm
   have hgν : (preimageCover C (cartanFixedSubgroup θ)).IsGenuine (V := T) ν := by
-    intro v
-    change ev.symm (μ.ρ (preimageCover C (cartanFixedSubgroup θ)).z (ev v)) = -v
-    rw [hg, map_neg, ev.symm_apply_apply]
+    intro v; apply eν.injective
+    exact (eν.toIntertwiningMap.isIntertwining _ _ _ v).trans
+      ((hg (eν v)).trans (eν.toLinearEquiv.map_neg v).symm)
   have hlevν := (hasRepresentationLevelAtMost_iff_of_equiv _ _ _ _ hs hsν e (compactRootVectors hR) 2).mp hlev
   let : Nontrivial (Representation.asModule δ.ρ) :=
     IsSimpleModule.nontrivial ℂ[Mc] (Representation.asModule δ.ρ)
@@ -221,33 +231,10 @@ theorem exists_petite_normalizerTensor_equiv_of_petite
     isPetiteWeylRepresentation_of_petite_normalizerTensor_extension hR hp hi ha ρ hρ hρi
       form hlen b hZ hperiod D iN q hq w hw σ μ₀ hs₀ hg₀ hlev₀ ν hsν hgν hlevν hν
   refine ⟨ht, δ, FDRep.of σ, hδp, hgδ, hσ, hpσ, ?_, μ₀, hs₀, hδ, hlev₀, ⟨ev⟩, ?_⟩
-  · apply isotypic_of_multiplicityEvaluation_surjective δ.ρ m
-    intro v
-    obtain ⟨x, rfl⟩ := ev₀.toLinearEquiv.surjective v
-    refine TensorProduct.induction_on x ?_ ?_ ?_
-    · exact ⟨0, ((multiplicityEvaluation δ.ρ m).map_zero).trans ev₀.toLinearEquiv.map_zero.symm⟩
-    · intro l y
-      let f := normalizerMultiplicityEquivHom D τ₀ τ l
-      let f' : Representation.IntertwiningMap δ.ρ m := ⟨f.toLinearMap, fun z ↦ by
-        have hz := f.isIntertwining' (d.symm z)
-        have hz' : (τ₀.comp (D).subtype) (d.symm z) = δ.ρ z := by
-          rw [hδ', MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, d.apply_symm_apply]
-        exact (congrArg (f.toLinearMap.comp) hz').symm.trans hz⟩
-      refine ⟨f' ⊗ₜ[ℂ] y, ?_⟩
-      rfl
-    · intro x y hx hy
-      obtain ⟨u, hu⟩ := hx
-      obtain ⟨v, hv⟩ := hy
-      exact ⟨u + v, by rw [map_add, hu, hv, ev₀.toLinearEquiv.map_add]⟩
+  · exact isotypic_of_normalizerTensor_equiv_comp_denominator D d iN iM
+      (fun _ ↦ rfl) δ.ρ μ₀ hδ (σ.comp w.toMonoidHom) μ.ρ ev
   · let : Finite ↥(Ac ⊓ Kₜ) := inferInstanceAs (Finite Mc)
-    have he : Representation.dual (σ.comp w.toMonoidHom) =
-        (Representation.dual σ).comp w.toMonoidHom := by
-      apply DFunLike.ext
-      intro g
-      rw [Representation.dual_apply]
-      change Module.Dual.transpose (σ (w g⁻¹)) = (Representation.dual σ) (w g)
-      rw [Representation.dual_apply, map_inv]
-    simpa only [he, FDRep.of_ρ'] using
+    simpa only [dual_comp_mulEquiv, FDRep.of_ρ'] using
       nonempty_compactMultiplicity_equiv_dual_of_tensor hδ (σ.comp w.toMonoidHom) ev
 
 end Langlands.RealCoveringGroups

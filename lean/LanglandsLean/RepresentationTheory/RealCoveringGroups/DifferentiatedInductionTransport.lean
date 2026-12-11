@@ -80,6 +80,8 @@ theorem exists_differentiatedInducedAction_transport
     change e (A X v) = e (smoothLocallyFiniteDifferential hρ Z v)
     rw [hA]
     obtain ⟨Q, hv, hQ, hsm⟩ := hρ v
+    have hsm : IsSmoothFiniteRepresentation (I := IK) hQ Q.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hQ Q.toRepresentation hsm
     let z : Q.toSubmodule := ⟨v, hv⟩
     let q : Q.toRepresentation.IntertwiningMap (F).toRepresentation :=
       ⟨e.toLinearEquiv.toLinearMap.comp Q.toSubmodule.subtype, fun k ↦ by

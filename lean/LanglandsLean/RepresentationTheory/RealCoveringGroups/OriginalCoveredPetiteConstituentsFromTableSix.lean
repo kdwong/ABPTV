@@ -61,12 +61,12 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4500000 in
 /-- Proposition 11.1, Lemma 12.5, and Table 6 give the genuine constituent
 equality on the prescribed Borel. -/
-theorem originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced_of_tableSix
+theorem originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced
     (hp : IsCoveringMap (C.proj : E → (S ⟶ G.X)))
     (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
     (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀)
-    (hTableSix : ∀ n : ℕ, (typeB (Fin (n + 2)) ℝ ≃ₗ⁅ℝ⁆ Lie[G]) →
-      OriginalTypeBTableSix G θ C B₀ n) :
+    (hTypeB : ∀ n : ℕ, (typeB (Fin (n + 2)) ℝ ≃ₗ⁅ℝ⁆ Lie[G]) →
+      OriginalCoveredPetiteConstituentEquality G θ C B₀) :
     letI : LieAlgebra.IsSimple ℝ Lie[G] :=
       isSimple_realLie_of_geometricallyAlmostSimple_of_compactRealForm G
         (show IsGeometricallyAlmostSimple ℝ ℂ G from hG.isGeometricallyAlmostSimple) ϑ hϑ θ hθ hc
@@ -110,7 +110,7 @@ theorem originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced_of_
     intro b δ hg hd
     exact ⟨(existsUnique_petite_inducing_extension_for_family G ϑ hϑ θ hθ hc C B₀ hp hG hB hR δ hd).exists,
       hEq b δ hg hd⟩
-  · exact OriginalTypeBTableSix.constituentEquality G ϑ hϑ θ hθ hc C B₀ hp hG hB (hTableSix n eB)
+  · exact hTypeB n eB
   · exact exists_original_typeC_petiteWeylConstituents G C hp hG ϑ hϑ θ hθ hc B₀ hB n eSp
 
 include hϑ hθ hc in
@@ -118,12 +118,12 @@ set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5000000 in
 /-- The genuine constituent equality when one splitting Cartan negated
 by the involution has classical or simply laced type. -/
-theorem originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix
+theorem originalCoveredPetiteConstituentEquality_of_cartanType
     (hp : IsCoveringMap (C.proj : E → (S ⟶ G.X)))
     (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
     (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀)
-    (hTableSix : ∀ n : ℕ, (typeB (Fin (n + 2)) ℝ ≃ₗ⁅ℝ⁆ Lie[G]) →
-      OriginalTypeBTableSix G θ C B₀ n)
+    (hTypeB : ∀ n : ℕ, (typeB (Fin (n + 2)) ℝ ≃ₗ⁅ℝ⁆ Lie[G]) →
+      OriginalCoveredPetiteConstituentEquality G θ C B₀)
     (t : TauCeti.DynkinType)
     (hScope : t.IsSimplyLaced ∨ (∃ n : ℕ, t = .B (n + 2)) ∨ (∃ n : ℕ, t = .C (n + 1)))
     (hType :
@@ -139,8 +139,8 @@ theorem originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix
         (∀ x : a₀, mulAutDifferential θ hs₀ hi₀ (x : Lie[G]) = -(x : Lie[G])) ∧
           ∃ b₀ : (IsKilling.rootSystem a₀).Base, TauCeti.HasCartanType (IsKilling.rootSystem a₀) b₀ t) :
     OriginalCoveredPetiteConstituentEquality G θ C B₀ := by
-  exact originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced_of_tableSix
-    G ϑ hϑ θ hθ hc C B₀ hp hG hB hTableSix
+  exact originalCoveredPetiteConstituentEquality_of_classical_or_simplyLaced
+    G ϑ hϑ θ hθ hc C B₀ hp hG hB hTypeB
     (originalCoveredPetiteCartanAlternatives_of_cartanType G ϑ hϑ θ hθ hc C B₀ hp hG hB t hScope hType)
 
 

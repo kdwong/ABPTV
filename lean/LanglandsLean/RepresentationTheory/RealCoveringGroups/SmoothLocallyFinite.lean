@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -28,6 +29,20 @@ noncomputable section
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+
+-- Deliberately unmarked: this is the ordinary restriction of complex scalars.
+/-- The real scalar action obtained by restriction of complex scalars. -/
+abbrev canonicalComplexRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
+  Module.restrictScalars ℝ ℂ V
+
+attribute [local instance] canonicalComplexRealModule
+
+-- Deliberately unmarked: this is the scalar tower for that same restriction.
+/-- Compatibility of the restricted real action with complex scalar multiplication. -/
+abbrev canonicalComplexScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
+    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+
 open scoped Manifold ContDiff
 
 private abbrev finiteNorm (W : Type*) [AddCommGroup W] [Module ℂ W]
@@ -52,14 +67,6 @@ private abbrev finiteRealNormedSpace (W : Type*) [AddCommGroup W] [Module ℂ W]
       have h := norm_smul_le (r : ℂ) v
       rw [show (r : ℂ) = algebraMap ℝ ℂ r from rfl, algebraMap_smul] at h
       simpa only [norm_algebraMap', Real.norm_eq_abs] using h }
-
-private theorem finiteNorm_eq_moduleTopology (W : Type*) [AddCommGroup W]
-    [Module ℂ W] [Module.Finite ℂ W] :
-    (finiteNorm W).toUniformSpace.toTopologicalSpace = moduleTopology ℂ W := by
-  let := finiteNorm W
-  let := finiteNormedSpace W
-  let : IsModuleTopology ℂ W := isModuleTopologyOfFiniteDimensional (𝕜 := ℂ) (E := W)
-  exact eq_moduleTopology ℂ W
 
 section Smooth
 
@@ -136,7 +143,6 @@ def finiteOrbitDerivative (hW : Module.Finite ℂ W)
   letI := finiteRealNormedSpace W
   mfderiv I 𝓘(ℝ, W) (fun k : K ↦ ρ k v) (1 : K) X
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Smooth finite-dimensional orbit maps may be computed after any linear
 identification with any finite-dimensional normed complex vector space.
 In particular the smoothness predicate is independent of its auxiliary norm
@@ -155,6 +161,7 @@ theorem isSmoothFiniteRepresentation_iff_contMDiff
   let := finiteNormedSpace W
   let := finiteRealNormedSpace W
   let : FiniteDimensional ℝ W := FiniteDimensional.trans ℝ ℂ W
+  letI : Module ℝ F := ‹NormedSpace ℝ F›.toModule
   let : FiniteDimensional ℝ F := FiniteDimensional.trans ℝ ℂ F
   let eR : W ≃L[ℝ] F := (e.restrictScalars ℝ).toContinuousLinearEquiv
   change (∀ v : W, ContMDiff I 𝓘(ℝ, W) ∞ (fun k : K ↦ ρ k v)) ↔ _
@@ -168,7 +175,6 @@ theorem isSmoothFiniteRepresentation_iff_contMDiff
     change ContMDiff I 𝓘(ℝ, W) ∞ (fun k : K ↦ e.symm (e (ρ k v))) at hc
     simpa only [LinearEquiv.symm_apply_apply] using hc
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The finite-dimensional orbit derivative agrees, under any complex linear
 identification, with the actual manifold derivative in any compatible norm.
 
@@ -187,6 +193,7 @@ theorem finiteOrbitDerivative_map
   let := finiteNormedSpace W
   let := finiteRealNormedSpace W
   let : FiniteDimensional ℝ W := FiniteDimensional.trans ℝ ℂ W
+  letI : Module ℝ F := ‹NormedSpace ℝ F›.toModule
   let : FiniteDimensional ℝ F := FiniteDimensional.trans ℝ ℂ F
   let eR : W ≃L[ℝ] F := (e.restrictScalars ℝ).toContinuousLinearEquiv
   have hf : MDifferentiableAt I 𝓘(ℝ, W) (fun k : K ↦ ρ k v) 1 :=

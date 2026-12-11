@@ -23,7 +23,7 @@ variable {I V : Type*} [DecidableEq I] [AddCommGroup V] [Module ℂ V]
 
 section CommutingInvolutions
 
-private theorem exists_joint_sign_eigenvector [Nontrivial V] (T : I → Module.End ℂ V)
+theorem exists_common_sign_eigenvector_on_finset [Nontrivial V] (T : I → Module.End ℂ V)
     (hsq : ∀ i, T i * T i = 1) (hcomm : ∀ i j, Commute (T i) (T j)) (s : Finset I) :
     ∃ v : V, v ≠ 0 ∧ ∀ i ∈ s, T i v = v ∨ T i v = -v := by
   induction s using Finset.induction_on with
@@ -89,7 +89,7 @@ theorem exists_signedSubset_weight (ρ : Representation ℂ (SignedPermutation I
       Pi.mulSingle_one, map_one, map_one]
   have hcomm (i j : I) : Commute (T i) (T j) :=
     ((Commute.all (Pi.mulSingle i (-1 : ℤˣ)) (Pi.mulSingle j (-1 : ℤˣ))).map D).map ρ
-  obtain ⟨v, hv, h⟩ := exists_joint_sign_eigenvector T hsq hcomm Finset.univ
+  obtain ⟨v, hv, h⟩ := exists_common_sign_eigenvector_on_finset T hsq hcomm Finset.univ
   let S := Finset.univ.filter (fun i ↦ T i v = -v)
   refine ⟨S, v, hv, ?_⟩
   have hgen (i : I) (u : ℤˣ) : ρ (D (Pi.mulSingle i u)) v = subsetSign (Pi.mulSingle i u) S • v := by

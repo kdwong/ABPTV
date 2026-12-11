@@ -29,6 +29,8 @@ private theorem continuous_scalar_orbit_of_smoothLocallyFinite
     (ρ : Representation ℂ K V) (hρ : IsSmoothLocallyFinite (I := I) ρ)
     (l : V →ₗ[ℂ] ℂ) (x : V) : Continuous (fun k : K ↦ l (ρ k x)) := by
   obtain ⟨S, hx, hS, hSs⟩ := hρ x
+  have hSs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hSs
   let := hS
   let W := Fin (Module.finrank ℂ S.toSubmodule) → ℂ
   let e : S.toSubmodule ≃ₗ[ℂ] W := (Module.finBasis ℂ S.toSubmodule).equivFun

@@ -83,8 +83,8 @@ theorem originalCovered_proposition1211
         (∀ x : a₀, mulAutDifferential θ hs₀ hi₀ (x : Lie[G]) = -(x : Lie[G])) ∧
           ∃ b₀ : (IsKilling.rootSystem a₀).Base, TauCeti.HasCartanType (IsKilling.rootSystem a₀) b₀ t) :
     OriginalCoveredPetiteConstituentEquality G θ C B₀ :=
-  originalCoveredPetiteConstituentEquality_of_cartanType_of_tableSix G ϑ hϑ θ hθ hc C B₀ hp hG hB
-    (fun n eB ↦ exists_original_typeB_tableSix G ϑ hϑ θ hθ hc C B₀ hp hG hB (n := n) eB)
+  originalCoveredPetiteConstituentEquality_of_cartanType G ϑ hϑ θ hθ hc C B₀ hp hG hB
+    (fun n eB ↦ exists_original_typeB_petiteWeylConstituents G ϑ hϑ θ hθ hc C B₀ hp hG hB (n := n) eB)
     t hScope hType
 
 include hϑ hθ hc in

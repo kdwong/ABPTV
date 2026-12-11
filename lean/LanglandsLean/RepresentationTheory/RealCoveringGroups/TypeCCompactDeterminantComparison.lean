@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticLiftedSignLattice
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactDeterminantCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCoverRotationKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
@@ -105,29 +106,12 @@ theorem exists_typeC_compactPhaseLift
     ∃ F : Multiplicative (J → ℝ) →* U,
       Continuous (fun t : J → ℝ ↦ F (Multiplicative.ofAdd t)) ∧
         C.proj.comp F = typeCCompactPhases := by
-  let b : ContinuousMap (J → ℝ) K :=
-    ⟨fun t ↦ typeCCompactPhases (Multiplicative.ofAdd t),
-      continuous_symplecticCoordinateRotations.subtype_mk _⟩
-  obtain ⟨l, hl, _⟩ := hC.existsUnique_continuousMap_lifts b (0 : J → ℝ) (1 : U) (by
-    change C.proj 1 = typeCCompactPhases (1 : Multiplicative (J → ℝ))
-    simp)
-  have hlp (t : J → ℝ) : C.proj (l t) = typeCCompactPhases (Multiplicative.ofAdd t) :=
-    congrFun hl.2 t
-  have hmul (s t : J → ℝ) : l (s + t) = l s * l t := by
-    have he : (fun u : J → ℝ ↦ l (s + u)) = fun u : J → ℝ ↦ l s * l u := by
-      apply hC.eq_of_comp_eq (l.continuous.comp (continuous_const.add continuous_id))
-        (continuous_const.mul l.continuous) (a := (0 : J → ℝ))
-      · funext u
-        change C.proj (l (s + u)) = C.proj (l s * l u)
-        rw [map_mul, hlp, hlp, hlp]
-        exact typeCCompactPhases.map_mul (Multiplicative.ofAdd s) (Multiplicative.ofAdd u)
-      · simp [hl.1]
-    exact congrFun he t
-  let F : Multiplicative (J → ℝ) →* U :=
-    { toFun := fun x ↦ l x.toAdd
-      map_one' := hl.1
-      map_mul' := fun x y ↦ hmul x.toAdd y.toAdd }
-  exact ⟨F, l.continuous, MonoidHom.ext fun x ↦ hlp x.toAdd⟩
+  obtain ⟨γ, ⟨h0, hpγ, hadd⟩, _⟩ := existsUnique_covering_additiveMap_lift C.proj hC
+    typeCCompactPhases (continuous_symplecticCoordinateRotations.subtype_mk _)
+  exact ⟨{ toFun := fun t ↦ γ t.toAdd
+           map_one' := h0
+           map_mul' := fun s t ↦ hadd s.toAdd t.toAdd },
+    γ.continuous, MonoidHom.ext fun t ↦ congrFun hpγ t.toAdd⟩
 
 /-- Two phase lifts through the same cover agree, since both start at the
 identity and the angle space is connected. -/

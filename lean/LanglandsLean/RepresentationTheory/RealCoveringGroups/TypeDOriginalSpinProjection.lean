@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalPairedCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalProjectedRootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitEvenSpinDifferential
@@ -24,18 +25,6 @@ attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplici
   originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
   originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
   isCartanSubalgebra_typeDDiagonalCartan isTriangularizable_typeDDiagonalCartan LieRing.ofAssociativeRing
-
-private theorem lie_eq_zero_of_antiFixed_subalgebra
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
-    (θ : L ≃ₗ⁅ℝ⁆ L) (h : ∀ X : a, θ (X : L) = -(X : L)) (X Y : a) :
-    ⁅(X : L), (Y : L)⁆ = 0 := by
-  have hfix : θ ⁅(X : L), (Y : L)⁆ = ⁅(X : L), (Y : L)⁆ := by
-    rw [θ.map_lie, h X, h Y, neg_lie, lie_neg, neg_neg]
-  have hneg := h ⟨⁅(X : L), (Y : L)⁆, a.lie_mem X.property Y.property⟩
-  have htwo : (2 : ℝ) • ⁅(X : L), (Y : L)⁆ = 0 := by
-    simpa only [two_smul, neg_add_cancel] using
-      congrArg (fun Z : L ↦ Z + ⁅(X : L), (Y : L)⁆) (hfix.symm.trans hneg)
-  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -135,8 +124,8 @@ theorem exists_typeDOriginalSpinPairedCoordinates
   obtain ⟨Y, u, E₁, _, _, hE, hθE, hA⟩ :=
     exists_original_localLieEquiv_matching_cartan θ hs hi hInvθ P hP hPi hPθ
       invD typeDMatrixInvolution_involutive hpos a₀ a typeDMatrixInvolution_apply_diagonal ha
-      (lie_eq_zero_of_antiFixed_subalgebra a₀ invD typeDMatrixInvolution_apply_diagonal)
-      (lie_eq_zero_of_antiFixed_subalgebra a (mulAutDifferential θ hs hi) ha) E₀
+      (lie_eq_zero_of_antifixed_subalgebra a₀ invD typeDMatrixInvolution_apply_diagonal)
+      (lie_eq_zero_of_antifixed_subalgebra a (mulAutDifferential θ hs hi) ha) E₀
   let g := u.val * (lieGroupExp (I := IG G) (Y : 𝔤))⁻¹
   let c : Gℝ ≃ₜ* Gℝ := ⟨MulAut.conj g⁻¹,
     (LieGroups.contMDiff_conjugation (I := IG G) g⁻¹).continuous,
@@ -171,9 +160,7 @@ theorem exists_typeDOriginalSpinPairedCoordinates
       (LieGroups.contMDiff_conjugation (I := IG G) g⁻¹), map_smul, hdd]
     exact hD _ _
   have hdiff (X : 𝔤) : matrixGroupLieDifferential F hF X = (d X : M) := by
-    have h := matrixGroupLieDifferential_curve F hF X
-    rw [funext (hexp X)] at h
-    exact h.unique (by simpa using hasDerivAt_exp_smul_const' (d X : M) (0 : ℝ))
+    exact matrixGroupLieDifferential_eq_of_exp F hF X (d X : M) (hexp X)
   have hθd (X : 𝔤) : (d (mulAutDifferential θ hs hi X) : M) = -(d X : M)ᵀ := by
     obtain ⟨Y, rfl⟩ := E₁.surjective X
     change (d (mulAutDifferential θ hs hi (E₁ Y)) : M) = -(d (E₁ Y) : M)ᵀ

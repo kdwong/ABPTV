@@ -13,6 +13,57 @@ namespace Langlands.RealCoveringGroups
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
+section GeneralNormalizerProjection
+
+set_option autoImplicit false
+
+variable {J : Type} {L R H : Type*} [Fintype J] [LinearOrder J] [Nonempty J]
+  [Group L] [Group R] [Group H]
+local notation "P" => Unit ⊕ J
+local notation "i" => (Function.Embedding.inr : J ↪ P)
+local notation "N" => orthogonalProductSplitNormalizer i
+local notation "w" => orthogonalProductSplitWeylAction i
+
+theorem typeBCoveredNormalizerMatrixProjection_surjective_general
+    (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ) L) (CR : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup J ℝ) R)
+    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) :
+    Function.Surjective ((((CL.proj.prodMap CR.proj).subgroupComap N).comp d.toMonoidHom)) :=
+  ((CL.proj.prodMap CR.proj).subgroupComap_surjective_of_surjective N
+    (CL.surjective.prodMap CR.surjective)).comp d.surjective
+
+/-- The original Cartan maps onto the matrix Cartan, with the Cartan
+subgroup specified by the kernel equality in the original comparison. -/
+theorem typeBCoveredNormalizerMatrixProjection_map_cartan_general
+    (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ) L) (CR : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup J ℝ) R)
+    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj)))
+    (A : Subgroup H)
+    (hA : (((w).comp ((CL.proj.prodMap CR.proj).subgroupComap N)).ker).comap
+      d.toMonoidHom = A) :
+    A.map ((((CL.proj.prodMap CR.proj).subgroupComap N).comp d.toMonoidHom)) = (w).ker := by
+  let t := ((CL.proj.prodMap CR.proj).subgroupComap N).comp d.toMonoidHom
+  change (w).ker.comap t = A at hA
+  rw [← hA]
+  exact Subgroup.map_comap_eq_self_of_surjective
+    (typeBCoveredNormalizerMatrixProjection_surjective_general CL CR d) (w).ker
+
+local notation "a" => fun _ : J ↦ (-1 : ℝ)
+local notation "Qᵣ" => QuadraticMap.weightedSumSquares ℝ a
+
+theorem typeBCoveredNormalizerRightSpin_vector_general
+    (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ) L) (CR : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup J ℝ) R)
+    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) (eR : R ≃* spinGroup Qᵣ)
+    (heR : ∀ r : R, (CR.proj r).val = LinearMap.toMatrixAlgEquiv'
+      (spinVectorAction Qᵣ (eR r) : Module.End ℝ (J → ℝ))) (g : H) :
+    (complexCoordinateSpinIsometry a ((eR.toMonoidHom.comp ((MonoidHom.snd L R).comp
+      (((N).comap (CL.proj.prodMap CR.proj)).subtype.comp d.toMonoidHom))) g)).toLinearMap =
+      ((algebraMap ℝ ℂ).mapMatrix
+        ((((CL.proj.prodMap CR.proj).subgroupComap N).comp d.toMonoidHom) g).val.2.val).toLin' := by
+  change complexCoordinateSpinLinear a (eR (d g).val.2) =
+    ((algebraMap ℝ ℂ).mapMatrix (CR.proj (d g).val.2).val).toLin'
+  exact complexCoordinateSpinLinear_eq_matrix a _ _ (heR _)
+
+end GeneralNormalizerProjection
+
 variable {J L R H : Type} [Fintype J] [LinearOrder J] [Nonempty J]
   [Group L] [Group R] [Group H]
 
@@ -36,20 +87,8 @@ normalizer under the compact product comparison. -/
 theorem typeBCoveredNormalizerMatrixProjection_surjective
     (CL : AlgebraicDoubleCover SO[P] L) (CR : AlgebraicDoubleCover SO[J] R)
     (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) :
-    Function.Surjective (typeBCoveredNormalizerMatrixProjection CL CR d) := by
-  intro y
-  obtain ⟨l, hl⟩ := CL.surjective y.val.1
-  obtain ⟨r, hr⟩ := CR.surjective y.val.2
-  have hpair : (CL.proj.prodMap CR.proj) (l, r) = y.val := Prod.ext hl hr
-  let x : (N).comap (CL.proj.prodMap CR.proj) := ⟨(l, r), by
-    change (CL.proj.prodMap CR.proj) (l, r) ∈ N
-    rw [hpair]
-    exact y.property⟩
-  refine ⟨d.symm x, ?_⟩
-  apply Subtype.ext
-  change (CL.proj.prodMap CR.proj) (d (d.symm x)).val = y.val
-  rw [d.apply_symm_apply]
-  exact hpair
+    Function.Surjective (typeBCoveredNormalizerMatrixProjection CL CR d) :=
+  typeBCoveredNormalizerMatrixProjection_surjective_general CL CR d
 
 /-- The original Cartan maps onto the matrix Cartan, with the Cartan
 subgroup specified by the kernel equality in the original comparison. -/
@@ -59,19 +98,8 @@ theorem typeBCoveredNormalizerMatrixProjection_map_cartan
     (A : Subgroup H)
     (hA : (((w).comp ((CL.proj.prodMap CR.proj).subgroupComap N)).ker).comap
       d.toMonoidHom = A) :
-    A.map (typeBCoveredNormalizerMatrixProjection CL CR d) = (w).ker := by
-  let t := typeBCoveredNormalizerMatrixProjection CL CR d
-  have hiff (x : H) : x ∈ A ↔ w (t x) = 1 := by
-    rw [← hA]
-    rfl
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact (hiff x).mp hx
-  · intro hy
-    obtain ⟨x, hx⟩ := typeBCoveredNormalizerMatrixProjection_surjective CL CR d y
-    refine Subgroup.mem_map.mpr ⟨x, (hiff x).mpr ?_, hx⟩
-    exact (congrArg (fun y : N ↦ (w) y) hx).trans hy
+    A.map (typeBCoveredNormalizerMatrixProjection CL CR d) = (w).ker :=
+  typeBCoveredNormalizerMatrixProjection_map_cartan_general CL CR d A hA
 
 local notation "a" => fun _ : J ↦ (-1 : ℝ)
 local notation "Qᵣ" => QuadraticMap.weightedSumSquares ℝ a
@@ -93,9 +121,7 @@ theorem typeBCoveredNormalizerRightSpin_vector
       (spinVectorAction Qᵣ (eR r) : Module.End ℝ (J → ℝ))) (g : H) :
     (complexCoordinateSpinIsometry a (typeBCoveredNormalizerRightSpin CL CR d eR g)).toLinearMap =
       ((algebraMap ℝ ℂ).mapMatrix
-        (typeBCoveredNormalizerMatrixProjection CL CR d g).val.2.val).toLin' := by
-  change complexCoordinateSpinLinear a (eR (d g).val.2) =
-    ((algebraMap ℝ ℂ).mapMatrix (CR.proj (d g).val.2).val).toLin'
-  exact complexCoordinateSpinLinear_eq_matrix a _ _ (heR _)
+        (typeBCoveredNormalizerMatrixProjection CL CR d g).val.2.val).toLin' :=
+  typeBCoveredNormalizerRightSpin_vector_general CL CR d eR heR g
 
 end Langlands.RealCoveringGroups

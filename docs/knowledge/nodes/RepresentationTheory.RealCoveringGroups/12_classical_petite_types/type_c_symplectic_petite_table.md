@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.semisimple_split_summands
 - unitary_shimura.type_c_phase_highest_weights
 - unitary_shimura.type_c_spherical_phase_weights
 - unitary_shimura.type_c_prescribed_root_rotations
@@ -23,7 +24,9 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSymplecticPetiteTable
   declarations:
-  - Langlands.RealCoveringGroups.symplectic_petite_table_and_spherical_detection
+  - Langlands.RealCoveringGroups.exists_symplecticEven_petite_with_signedSubset_phaseBounds
+  - Langlands.RealCoveringGroups.exists_symplecticBalanced_petite_with_twoRow_phaseBounds
+  - Langlands.RealCoveringGroups.exists_symplecticZero_petite_with_trivialWeyl
 verification:
   alignment: pending
 ---
@@ -91,36 +94,28 @@ on $\bigwedge^k V\otimes\bigwedge^k\overline V$. This kernel has level at
 most two. Its spherical multiplicity is the irreducible inflated
 two-row module, by the mixed exterior calculation. The tensor indexed
 by the disjoint positive and negative supports of the specified weight
-is a highest-weight vector $v$ in the kernel. Pair each positive index
-$i$ with a negative index $j$. If the pair has yet to be lowered, the
-current vector $x$ is annihilated by $E_{ij}$ and has
-$(E_{ii}-E_{jj})x=2x$. Therefore
-$$E_{ij}E_{ji}x=2x,$$
-so $E_{ji}x$ is nonzero. It has zero weight on both coordinates of the
-pair. The lowering operator commutes with the raising operators and
-diagonal elements of all other pairs. Induction gives a nonzero
-zero-weight vector in every compact Lie submodule containing $v$.
-The diagonal coordinate half-turns generate $M$, so a zero-weight
-vector is $M$-fixed. In degree zero all three compact weights are zero
-and the signed subset module on the empty subset is trivial.
+is a nonzero highest-weight vector in the kernel. In degree zero all
+three compact weights are zero and the signed subset module on the
+empty subset is trivial.
 
-In each case the ambient compact representation is semisimple. Since
-its spherical multiplicity is irreducible, projection onto an
-irreducible compact summand induces an isomorphism of spherical
-multiplicities for some summand. The kernel of this projection contains
-no nonzero $M$-fixed vector. Indeed, an $M$-fixed vector in the kernel
-would be separated from zero by an invariant linear functional,
-obtained by averaging a functional over $M$. Every invariant functional
-factors through the projection, by the isomorphism of spherical
-multiplicities. This is a contradiction. In the signed rows, the
-highest-weight vector is itself fixed. In the mixed row, its image
-cannot vanish either, since the kernel is a compact Lie submodule and
-would otherwise contain the nonzero fixed vector just constructed.
-Consequently the projected highest-weight vector identifies the
-summand with the specified compact type by uniqueness of the irreducible
-representation of the connected compact group with that highest weight.
-The level bound is inherited
-from the ambient compact representation, and its nonzero spherical
-multiplicity gives occurrence of the trivial character of $M$.
+In each case the ambient compact representation is semisimple. By
+[[node:unitary_shimura.semisimple_split_summands|the split summand proposition]],
+choose a split irreducible compact summand and a projection $p$ for
+which the projected highest-weight vector is nonzero. Differentiating
+the intertwining identity shows that this vector has the same highest
+weight. In the signed rows the original highest-weight vector is
+$M$-fixed, and so is its image under $p$. In the balanced row the weight
+has total zero. The [[node:unitary_shimura.type_c_phase_highest_weights|total-zero matrix-weight lemma]] gives a nonzero zero-weight vector
+in the chosen summand. Since the coordinate half-turns generate $M$,
+this vector is $M$-fixed.
+
+The chosen summand therefore has nonzero spherical multiplicity.
+The split-intertwiner correspondence identifies this multiplicity with
+the entire irreducible spherical multiplicity of the ambient
+representation. The compact level bound is inherited through the
+inclusion of the summand. Its nonzero fixed vector gives occurrence
+of the trivial character of $M$, so the summand is petite. Finally,
+highest-weight uniqueness identifies the summand with the displayed
+compact type $\tau_m$.
 
 $\square$

@@ -97,12 +97,14 @@ theorem IsSmoothLocallyFinite.exists_finite_subrepresentation_containing_finset
   induction s using Finset.induction_on with
   | empty =>
     obtain ⟨S, _, hS, hs⟩ := hρ 0
-    exact ⟨S, by simp, hS, hs⟩
+    exact ⟨S, by simp, hS, smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs⟩
   | insert v s _ ih =>
     obtain ⟨S, hvs, hS, hs⟩ := ih
     obtain ⟨T, hv, hT, ht⟩ := hρ v
-    obtain ⟨hU, hsu⟩ := isSmoothFiniteRepresentation_sup S T hS hT hs ht
-    refine ⟨S ⊔ T, ?_, hU, hsu⟩
+    obtain ⟨hU, hsu⟩ := isSmoothFiniteRepresentation_sup S T hS hT hs
+      (smoothFiniteRepresentation_change_realScalars hT T.toRepresentation ht)
+    refine ⟨S ⊔ T, ?_, hU,
+      smoothFiniteRepresentation_change_realScalars hU (S ⊔ T).toRepresentation hsu⟩
     intro w hw
     rcases Finset.mem_insert.mp hw with rfl | hw
     · exact (show T.toSubmodule ≤ (S ⊔ T).toSubmodule from le_sup_right) hv

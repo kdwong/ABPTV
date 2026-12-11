@@ -1,8 +1,9 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteNormalizer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteCompactCover
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalTypeANormalizerProjection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityMap
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorUnit
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinCartan
 
 /-! # The single-factor normalizer comparison for the covering type D table -/
@@ -131,9 +132,11 @@ theorem typeDSpinNormalizerToCoveredA_map_cartan
     let y : Kc[C] := ⟨g.val, g.property.1⟩
     let q := pR[C] y
     have hq : q ∈ (diagonalSignsToSpecialOrthogonal (ι := J)).range := by
-      change y ∈ (typeACompactOrthogonalCover C).preimage
+      change (typeACompactOrthogonalCover C).proj y ∈
         (diagonalSignsToSpecialOrthogonal (ι := J)).range
-      rw [typeACompactOrthogonalCover_preimage_signs]
+      rw [← typeA_diagonalCartan_comap_specialOrthogonal (n := n + 1)]
+      change specialOrthogonalToSpecialLinear J ((typeACompactOrthogonalCover C).proj y) ∈ A
+      rw [typeACompactOrthogonalCover_project_in_ambient]
       exact hgA
     obtain ⟨d, hd⟩ := hq
     have hcol (i j : J) : q.val i j = if i = j then ((d.val j : ℤ) : ℝ) else 0 := by
@@ -210,16 +213,11 @@ def typeDSpinSingleFactorTensorEquiv
         (δ₀.comp ((MonoidHom.snd L Kc[C]).comp (N[C,pL]).subtype))
         (σ.comp ((SemidirectProduct.rightHom.comp (W).subtype).comp (QuotientGroup.kerLift w[C,pL]))))
       (μ.comp ((MonoidHom.snd L Kc[C]).comp (N[C,pL]).subtype)) := by
-  refine Representation.Equiv.mk T.toLinearEquiv fun g ↦ ?_
-  have h := T.isIntertwining' (pA[C,pL] g)
-  change T.toLinearMap.comp
-      (TensorProduct.map (σ ((w[C,pL] g).val.right)) (δ₀ g.val.2)) =
-    (μ g.val.2).comp T.toLinearMap
-  change T.toLinearMap.comp
-      (TensorProduct.map
-        (σ (coveredTypeACompactWeylEquiv C (QuotientGroup.mk (pA[C,pL] g))))
-        (δ₀ g.val.2)) = (μ g.val.2).comp T.toLinearMap at h
-  rw [typeDSpinNormalizerToCoveredA_permutation C pL g] at h
-  exact h
+  exact normalizerTensorEquiv_pullback Dc[C] D[C,pL] pA[C,pL]
+    (coveredTypeACompactWeylEquiv C).toMonoidHom
+    ((SemidirectProduct.rightHom.comp (W).subtype).comp (QuotientGroup.kerLift w[C,pL]))
+    (typeDSpinNormalizerToCoveredA_permutation C pL)
+    (δ₀.comp (Subgroup.inclusion inf_le_left)) σ
+    (μ.comp (Subgroup.inclusion inf_le_left)) T
 
 end Langlands.RealCoveringGroups

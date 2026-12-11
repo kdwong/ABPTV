@@ -73,7 +73,8 @@ theorem exists_reference_normalizedRootRotations
     refine ⟨hK, ?_, ?_, ?_, ?_, hIntertwine β⟩
     · intro h
       apply hn α
-      ext X
+      apply DFunLike.ext
+      intro X
       apply u.injective
       have h' := congrArg (fun f : 𝔰 →ₗ⁅ℝ⁆ 𝔤 ↦ f X) h
       change u (φ α X) = 0 at h'

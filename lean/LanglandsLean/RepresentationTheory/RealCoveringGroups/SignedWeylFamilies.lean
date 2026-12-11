@@ -12,24 +12,26 @@ variable {n : ℕ}
 local notation "J" => Fin (n + 1)
 local notation "S" => SignedPermutation J
 
-/-- The signed subset representation of degree zero is trivial. -/
-def signedSubsetZeroEquivTrivial :
-    (signedSubsetRepresentation (ι := J) 0).Equiv (Representation.trivial ℂ S ℂ) := by
+/-- The signed subset representation of degree zero on a finite coordinate set is trivial. -/
+-- Deliberately unmarked: this is the degree-zero signed subset representation
+-- identified with the trivial representation.
+def signedSubsetZeroEquivTrivial_of_fintype {ι : Type*} [Fintype ι] [DecidableEq ι] :
+    (signedSubsetRepresentation (ι := ι) 0).Equiv
+      (Representation.trivial ℂ (SignedPermutation ι) ℂ) := by
   classical
-  let T : Set.powersetCard J 0 := ⟨∅, by simp⟩
-  have hT (U : Set.powersetCard J 0) : U = T :=
-    Subtype.ext (Finset.card_eq_zero.mp U.2)
-  let e : (Set.powersetCard J 0 → ℂ) ≃ₗ[ℂ] ℂ :=
-    { toFun := fun f ↦ f T
-      invFun := fun z _ ↦ z
-      left_inv := fun f ↦ funext fun U ↦ congrArg f (hT U).symm
-      right_inv := fun _ ↦ rfl
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl }
-  refine Representation.Equiv.mk e (fun g ↦ LinearMap.ext fun f ↦ ?_)
+  let T : Set.powersetCard ι 0 := ⟨∅, Finset.card_empty⟩
+  have hT (U : Set.powersetCard ι 0) : U = T := Subtype.ext (Finset.card_eq_zero.mp U.2)
+  letI : Unique (Set.powersetCard ι 0) := { default := T, uniq := hT }
+  refine Representation.Equiv.mk (LinearEquiv.funUnique (Set.powersetCard ι 0) ℂ ℂ)
+    (fun g ↦ LinearMap.ext fun f ↦ ?_)
   change signedSubsetRepresentation 0 g f T = f T
   rw [signedSubsetRepresentation_apply, hT ((subsetPermutation 0 g.right).symm T)]
   simp [T, subsetSign]
+
+/-- The signed subset representation of degree zero is trivial. -/
+def signedSubsetZeroEquivTrivial :
+    (signedSubsetRepresentation (ι := J) 0).Equiv (Representation.trivial ℂ S ℂ) := by
+  exact signedSubsetZeroEquivTrivial_of_fintype
 
 /-- The Weyl representation obtained from the two-row Specht
 representation of the permutation quotient. -/

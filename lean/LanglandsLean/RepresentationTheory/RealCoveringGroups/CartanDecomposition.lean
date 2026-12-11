@@ -159,6 +159,26 @@ theorem lie_mem_antifixed_antifixed (ϑ : L ≃ₗ⁅ℝ⁆ L) {x y : L}
   change ϑ ⁅x, y⁆ = ⁅x, y⁆
   rw [ϑ.map_lie, hx, hy, neg_lie, lie_neg, neg_neg]
 
+/-- A real Lie subalgebra contained in the negative eigenspace of an automorphism
+has zero bracket.
+
+Blueprint: unitary_shimura.cartan_decomposition
+-/
+theorem lie_eq_zero_of_antifixed_subalgebra (a : LieSubalgebra ℝ L)
+    (ϑ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ x : a, ϑ (x : L) = -(x : L)) (x y : a) :
+    ⁅(x : L), (y : L)⁆ = 0 := by
+  have negMem (z : a) : (z : L) ∈ Module.End.eigenspace ϑ.toLinearMap (-1) := by
+    rw [Module.End.mem_eigenspace_iff, neg_one_smul]
+    change ϑ (z : L) = -(z : L)
+    exact ha z
+  have hfix : ϑ ⁅(x : L), (y : L)⁆ = ⁅(x : L), (y : L)⁆ :=
+    (mem_fixedLieSubalgebra ϑ _).mp (lie_mem_antifixed_antifixed ϑ (negMem x) (negMem y))
+  have hneg := ha ⟨⁅(x : L), (y : L)⁆, a.lie_mem x.property y.property⟩
+  have htwo : (2 : ℝ) • ⁅(x : L), (y : L)⁆ = 0 := by
+    simpa only [two_smul, neg_add_cancel] using
+      congrArg (fun z : L ↦ z + ⁅(x : L), (y : L)⁆) (hfix.symm.trans hneg)
+  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
+
 /-- Fixed and anti-fixed vectors are orthogonal for the Killing form.
 
 Blueprint: unitary_shimura.cartan_decomposition

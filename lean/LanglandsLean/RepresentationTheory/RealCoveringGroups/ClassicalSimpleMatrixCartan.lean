@@ -4,7 +4,7 @@ import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeDMatrixRo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixKilling
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalOrderedRootBase
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCentralRadical
 
 /-! # The splitting Cartans of the standard simple Lie algebras of types A and D -/
 

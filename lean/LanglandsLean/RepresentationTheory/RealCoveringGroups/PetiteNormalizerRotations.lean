@@ -43,8 +43,8 @@ theorem normalizerTensor_quarter_of_sq_eq_neg_one
     normalizerTensorRepresentation M (μ₀.comp j) σ n =
       ((Real.sqrt 2 : ℂ) / 2) •
         ((σ (n : N ⧸ M)).rTensor F * (1 + (μ₀ (γ Real.pi)).lTensor E)) := by
-  have hquarter := pseudospherical_quarter_of_sq_eq_neg_one hF μ₀ hμ₀ γ hγ h0 hmul
-    hperiod hlevel hA
+  have hquarter := (pseudospherical_differential_and_quarter_of_sq_eq_neg_one
+    hF μ₀ hμ₀ γ hγ h0 hmul hperiod hlevel hA).2
   apply TensorProduct.ext'
   intro e f
   change (σ (n : N ⧸ M) e) ⊗ₜ[ℂ] (μ₀ (j n) f) = _

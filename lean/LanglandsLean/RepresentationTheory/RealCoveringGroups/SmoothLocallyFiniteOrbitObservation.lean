@@ -41,6 +41,8 @@ theorem smoothLocallyFiniteOrbit_linearMap_exp_derivative
       HasDerivAt (fun s : ℝ ↦ ℓ (ρ (γ s) w))
         (ℓ (smoothLocallyFiniteDifferential hρ Z w)) 0 := by
     obtain ⟨S, hw, hS, hs⟩ := hρ w
+    have hs : IsSmoothFiniteRepresentation (I := IK) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
     let := hS
     let u : S.toSubmodule := ⟨w, hw⟩
     let e := (Module.finBasis ℂ S.toSubmodule).equivFun
@@ -77,6 +79,8 @@ theorem smoothLocallyFiniteOrbit_linearMap_exp_derivative
     exact hL
   constructor
   · obtain ⟨S, hv, hS, hs⟩ := hρ v
+    have hs : IsSmoothFiniteRepresentation (I := IK) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
     let u : S.toSubmodule := ⟨v, hv⟩
     let J : S.toSubmodule →ₗ[ℂ] V :=
       ℓ.comp (S.toSubmodule.subtype.comp (finiteRepresentationDifferential hS S.toRepresentation hs Z))

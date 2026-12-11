@@ -30,23 +30,26 @@ theorem compactMultiplicity_nontrivial_of_trivial_occurrence
     (j : IntertwiningMap (Representation.trivial ℂ ↥(A ⊓ K) ℂ)
       (ρ.comp (Subgroup.inclusion inf_le_right))) (hj : Function.Injective j) :
     Nontrivial (CompactMultiplicity A K (Representation.trivial ℂ ↥(A ⊓ K) ℂ) ρ) := by
-  let S := A.subgroupOf (K ⊓ Subgroup.normalizer A)
-  let e := (normalizerCartanIntersectionEquiv A K).trans
-    (MulEquiv.subgroupCongr (inf_comm K A))
-  let : Finite ↥S := Finite.of_equiv ↥(A ⊓ K) e.symm.toEquiv
-  let : Fintype ↥S := Fintype.ofFinite _
-  let : Invertible (Fintype.card ↥S : ℂ) :=
-    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
-  let P := Representation.invariants ((compactNormalizerTypeRestriction A K ρ).comp S.subtype)
-  have hx : j 1 ≠ 0 := fun h ↦ one_ne_zero (hj (h.trans (map_zero j).symm))
-  have hm : j 1 ∈ P := by
-    intro s
-    let m : ↥(A ⊓ K) := ⟨s.val.val, s.property, s.val.property.1⟩
-    exact (j.isIntertwining _ _ m 1).symm
-  let : Nontrivial P := ⟨⟨⟨j 1, hm⟩, 0, fun h ↦ hx (congrArg Subtype.val h)⟩⟩
-  let f := sphericalCompactMultiplicityEquivDualInvariants A K ρ
-  obtain ⟨a, ha⟩ := exists_ne (0 : Module.Dual ℂ P)
-  exact ⟨⟨f.symm a, f.symm 0, fun h ↦ ha (f.symm.injective h)⟩⟩
+  letI : Fintype ↥(A ⊓ K) := Fintype.ofFinite _
+  exact nontrivial_trivial_intertwiningMap_of_fixed
+    (ρ.comp (Subgroup.inclusion inf_le_right)) (j 1)
+    (fun h ↦ one_ne_zero (hj (h.trans (map_zero j).symm)))
+    (fun g ↦ (j.isIntertwining _ _ g 1).symm)
+
+/-- A nonzero spherical multiplicity for a finite Cartan gives a nonzero fixed vector. -/
+theorem exists_ne_zero_fixed_of_nontrivial_compactMultiplicity
+    {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V]
+    (A K : Subgroup G) [Finite ↥(A ⊓ K)] (ρ : Representation ℂ K V)
+    (h : Nontrivial (CompactMultiplicity A K (Representation.trivial ℂ ↥(A ⊓ K) ℂ) ρ)) :
+    ∃ v : V, v ≠ 0 ∧ v ∈ Representation.invariants
+      (ρ.comp (Subgroup.inclusion (inf_le_right : A ⊓ K ≤ K))) := by
+  letI := h
+  letI : Fintype ↥(A ⊓ K) := Fintype.ofFinite _
+  obtain ⟨f, hf⟩ := exists_ne
+    (0 : CompactMultiplicity A K (Representation.trivial ℂ ↥(A ⊓ K) ℂ) ρ)
+  obtain ⟨j, hj⟩ := exists_trivial_intertwiner_of_invariant_functional ↥(A ⊓ K) _ f hf
+  exact ⟨j 1, fun h ↦ one_ne_zero (hj (h.trans (map_zero j).symm)),
+    fun g ↦ (j.isIntertwining _ _ g 1).symm⟩
 
 /-- A level bound holds on every generator represented, up to sign,
 in the family on which that bound is imposed. -/

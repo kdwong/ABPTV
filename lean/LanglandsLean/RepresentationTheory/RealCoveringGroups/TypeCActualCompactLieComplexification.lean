@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactLieComplexification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSphericalPhaseWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPhaseWeylAction
 
 /-! # The actual compact Lie algebra in type C phase coordinates -/
 

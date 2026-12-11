@@ -107,7 +107,8 @@ theorem original_compact_rootRotation_signed_projected_conjugation
   have hψ : ψ ≠ 0 := by
     intro hz
     apply hφ.2.1
-    ext X
+    apply DFunLike.ext
+    intro X
     apply A.injective
     exact (DFunLike.congr_fun hz X).trans A.map_zero.symm
   have heψ : ψ sl2E ∈ weightSpace (GroupLieAlgebra IG G) (α.1 : a → ℝ) := by

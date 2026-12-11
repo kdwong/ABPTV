@@ -3,6 +3,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Algebra.BigOperators.Pi
 
 /-!
 Home node: unitary_shimura.metaplectic_determinant_twists.
@@ -64,13 +65,8 @@ theorem exists_liftedSymplecticSign_halfTurns_generate
   have hf (t : Multiplicative (J → ℤ)) : f t ∈ H := by
     have he : (∏ i, (Multiplicative.ofAdd (Pi.single i (1 : ℤ))) ^ (t.toAdd i)) = t := by
       apply Multiplicative.toAdd.injective
-      rw [toAdd_prod]
-      funext j
-      rw [Finset.sum_apply, Finset.sum_eq_single j]
-      · simp
-      · intro i _ hi
-        simp [Pi.single_eq_of_ne (Ne.symm hi)]
-      · simp
+      simpa only [toAdd_prod, toAdd_zpow, toAdd_ofAdd, ← Pi.single_smul,
+        zsmul_eq_mul, mul_one, Int.cast_id] using Finset.univ_sum_single t.toAdd
     change t ∈ H.comap f
     rw [← he]
     exact Subgroup.prod_mem (H.comap f) (fun i _ ↦

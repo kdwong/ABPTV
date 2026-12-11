@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
@@ -38,19 +39,8 @@ def specialLinearDiagonalCartan (ι : Type*) [Fintype ι] [DecidableEq ι] :
     rfl
   inv_mem' := by
     rintro g ⟨a, ha⟩
-    have hp : ∏ j, a j = 1 := by rw [← Matrix.det_diagonal, ← ha, g.property]
-    have hn (j : ι) : a j ≠ 0 :=
-      (Finset.prod_ne_zero_iff.mp (hp.trans_ne one_ne_zero)) j (Finset.mem_univ j)
-    let h := specialLinearDiagonal (fun j ↦ (a j)⁻¹)
-      (by rw [Finset.prod_inv_distrib, hp, inv_one])
-    have hgh : g * h = 1 := by
-      apply Subtype.ext
-      change g.val * Matrix.diagonal (fun j ↦ (a j)⁻¹) = 1
-      rw [ha, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-      congr 1
-      funext j
-      exact mul_inv_cancel₀ (hn j)
-    exact ⟨fun j ↦ (a j)⁻¹, congrArg (fun x : Matrix.SpecialLinearGroup ι ℝ ↦ x.val) (inv_eq_of_mul_eq_one_right hgh)⟩
+    refine ⟨fun i ↦ ∏ j ∈ Finset.univ.erase i, a j, ?_⟩
+    rw [Matrix.SpecialLinearGroup.coe_inv, ha, Matrix.adjugate_diagonal]
 
 /-- The real special orthogonal group embeds into the real special linear group.
 
@@ -292,5 +282,11 @@ def typeACompactNormalizerToOrthogonal : ↥N →* SO :=
   let e := specialOrthogonalEquivSpecialLinearOrthogonalSubgroup (ι := ι)
   let k : K := Subgroup.inclusion (show N ≤ K from inf_le_left) g
   exact congrArg (fun x : K ↦ x.val.val) (e.apply_symm_apply k)
+
+/-- The covered compact normalizer has the same permutation quotient. -/
+def coveredTypeACompactWeylEquiv {E : Type*} [Group E] [Nonempty ι]
+    (C : RealCoveringGroup.AlgebraicDoubleCover G E) :=
+  (normalizerQuotientComapEquiv C.proj C.surjective A K).trans
+    (typeACompactWeylEquiv (ι := ι))
 
 end Langlands.RealCoveringGroups

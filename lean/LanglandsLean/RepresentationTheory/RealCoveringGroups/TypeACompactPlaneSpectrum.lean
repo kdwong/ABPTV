@@ -57,7 +57,7 @@ private theorem conjugate_skew_of_signed_columns
   · exact Or.inl (by rw [h])
   · exact Or.inr (by rw [h, ← Matrix.single_neg, ← Matrix.single_neg, neg_sub_neg, neg_sub])
 
-private theorem coordinatePlaneRotation_matrix_add {β : Type*} [Fintype β] [DecidableEq β]
+theorem typeACompactPlaneRotation_matrix_add {β : Type*} [Fintype β] [DecidableEq β]
     (e : (Fin 2 ⊕ β) ≃ ι) (t : ℝ) :
     (typeACompactPlaneRotation e t).val =
       1 + (Real.cos t - 1) •
@@ -117,15 +117,15 @@ theorem exists_typeACompactPlaneRotation_conjugate
   have he (t : ℝ) : (g * typeACompactPlaneRotation e t * g⁻¹).val =
       1 + (Real.cos t - 1) • A i j + Real.sin t • (P * X[a,b] * Pᵀ) := by
     change P * (typeACompactPlaneRotation e t).val * (g⁻¹).val = _
-    rw [hgi, coordinatePlaneRotation_matrix_add]
+    rw [hgi, typeACompactPlaneRotation_matrix_add]
     change P * (1 + (Real.cos t - 1) • A a b + Real.sin t • X[a,b]) * Pᵀ = _
     simp only [mul_add, add_mul, Matrix.mul_smul, Matrix.smul_mul, mul_one, hPP, hA]
   rcases hX with hX | hX
   · refine ⟨g, 1, Or.inl rfl, fun t ↦ Subtype.ext ?_⟩
-    rw [one_mul, he, hX, coordinatePlaneRotation_matrix_add]
+    rw [one_mul, he, hX, typeACompactPlaneRotation_matrix_add]
   · refine ⟨g, -1, Or.inr rfl, fun t ↦ Subtype.ext ?_⟩
     rw [neg_one_mul, he, hX, Real.cos_neg, Real.sin_neg, neg_smul, smul_neg, neg_neg,
-      coordinatePlaneRotation_matrix_add]
+      typeACompactPlaneRotation_matrix_add]
 
 section Compact
 

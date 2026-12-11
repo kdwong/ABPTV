@@ -1,0 +1,526 @@
+{
+  "verified": true,
+  "date": "2026-12-11",
+  "completed_utc": "2026-12-11T03:34:52.028313+00:00",
+  "scope": "Complete default Lean build, selected axiom and premise inspection, auxiliary checks, and the specified independent review of definitions for the streamlined proofs. This is not an assertion that every result of the paper is unconditional.",
+  "base_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "checked_lean_git_tree": "0712d8545168123edb767a64ed2e9b6946da08cc",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "build": {
+    "command": "lake build",
+    "directory": "lean",
+    "threads": 6,
+    "exit_code": 0,
+    "jobs": 11181,
+    "log_sha256": "3e1d77e0edb14e191cd212d8f7f05058846335d55d753a50278a72849ee0d36e"
+  },
+  "axiom_reports": [
+    {
+      "declaration": "Langlands.RealCoveringGroups.existsUnique_normalized_compactInvariant_functional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_smooth_kFinite_compact_weightedConvolution_of_intervalIntegrable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.compact_intertwiner_differentiatedInduction_compact_differential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.HasCentralCharacter.contMDiff_of_isSmoothFiniteRepresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.smoothLocallyFiniteOrbit_linearMap_exp_derivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.smoothLocallyFiniteOrbit_sesquilinear_exp_derivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_negative_compactInductionHaar_diagonal_of_negative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_differentiatedInducedAction_transport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_typeA_genuine_petite_compact_classification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_typeB_lemma1210",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_symplecticRelevantWeight_of_spherical_phase_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.typeC_sphericalMultiplicity_equiv_of_highestWeight_table",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.typeCMetaplecticPetiteTable_of_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_originalClassical_petite_classification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem14",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.theorem15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.original_compact_rootRotation_signed_projected_conjugation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.harishChandra_covering_transported_actions",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.centralElement_smoothFiniteCoinduced_eq_scalar_of_identity_evaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_component_root_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_reference_normalizedRootRotations",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.typeDSpinNormalizerToCoveredA_map_cartan",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.typeDSpinSingleFactorTensorEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_typeA_compact_polar_deformation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.typeACompactOrthogonalCover_isCoveringMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.isPetiteWeylRepresentation_of_genuineSimplyLacedOccurrence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.weylTypeMk_mem_genuineSimplyLacedPetiteConstituents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_typeDReference_sphericalPetite_with_quarter_turns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_typeD_genuine_petite_compact_classification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Langlands.RealCoveringGroups.exists_original_geometric_principalSeries_infinitesimal_character",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "axiom_and_premise_log_sha256": "99bfcda54b0f1eb95dfb0db213c0474e460005e7000e498aeb503f3c6c75a465",
+  "premise_review": {
+    "smoothness": "The original representations and finite-dimensional invariant subspaces are retained. Each repaired argument applies the existing comparison between compatible real scalar actions.",
+    "compact_tables": "The supplied inducing representations, occurrence and exhaustion assertions, coordinate and short-root bounds, and complete Weyl or normalizer quotient actions are retained in the reviewed type A/B/C assertions.",
+    "infinitesimal_transport": "Connectedness, finite dimensionality, smoothness, and the prescribed differentiated actions remain hypotheses where required.",
+    "1.4": "Theorem 13.24 and the admitted forward Section 8 reduction; the latter remains an explicit proof input.",
+    "1.5": "The verified parametrization, admitted Lemma 14.1, Theorem 14.2, and finite-index restriction remain explicit proof inputs in the supplied-family context."
+  },
+  "independent_definition_review": {
+    "scope": "Independent read-only mathematical review of new definitions and the changed smoothness, compact-classification, original-cover, and type A/B/C table assertions; not a mathematical review of every theorem in the paper.",
+    "reviewer": "mathematical_review",
+    "verdict": "approve; the sole remaining annotation correction has been applied",
+    "base": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+    "reviewed_lean_tree_before_final_ordinary_comment": "93c8a1658e8543364527245700cffd44a0e74b1c",
+    "final_lean_tree": "e14c8075b59c73a2afc3035f568c6a4295a21bd6",
+    "new_definitions_reviewed": [
+      "HasDifferentialHighestWeight",
+      "IsSymplecticPhaseBoundedPetiteTableEntry",
+      "OriginalTypeBEvenSpinRows",
+      "OriginalTypeBInducingExtensions",
+      "OriginalTypeBLemma1210Conclusion",
+      "OriginalTypeBLemma1210Table",
+      "OriginalTypeBOddSpinTable",
+      "OriginalTypeBPetiteConverse",
+      "OriginalTypeBPetiteFactors",
+      "PetiteCompactClassCorrespondence",
+      "canonicalComplexRealModule",
+      "canonicalComplexScalarTower",
+      "linearIntertwiningSubgroup",
+      "matrixNegativeSupport",
+      "matrixStrictLower",
+      "matrixUpperTriangular",
+      "normalizerTensorEquiv_pullback",
+      "orthogonalCoordinateSign",
+      "representationEquivOfComplexifiedDifferential",
+      "signedSubsetZeroEquivTrivial_of_fintype",
+      "specialLinearNegativeTranspose",
+      "typeCCompactSphericalEquiv_of_fixedEquiv",
+      "typeCCompactSquareTensorFixedEquiv",
+      "typeCMatrixDifferential"
+    ],
+    "findings_resolved": [
+      "The type C highest-weight exposition now explicitly retains both coordinate-phase and two-coordinate rotation level-two bounds. Coordinate bounds alone do not imply the stated exhaustion.",
+      "Every new public definition has its required adjacent marker or deliberate-unmarking explanation. The final missing explanation on specialLinearNegativeTranspose was added as an ordinary comment without changing line counts or compiled declarations."
+    ],
+    "mathematical_conclusions": [
+      "Restricted real scalar declarations retain the original carrier and complex action; the existing change-of-real-scalars theorem supplies each comparison.",
+      "The compact correspondence retains tensor restriction, Cartan isotypy and the complete contravariant multiplicity action.",
+      "Original-cover assertions retain their prescribed inducing representations and constituent conclusions.",
+      "Type C assertions retain existence, highest weights, phase and short-root bounds, exhaustion and the complete Weyl or normalizer quotient actions. The spherical multiplicity construction retains the contragredient and supplied self-duality.",
+      "All seven type B predicates retain their inducing extensions, compact factors, converses, signed quotient actions, odd/even multiplicities, exterior parities, Hodge middle terms, vanishing conclusions, geometric comparisons, quarter-turn conditions and finiteness.",
+      "The remaining auxiliary definitions reproduce their former formulas, actual differentiated actions and specified intertwining maps; the infinitesimal-to-group construction retains connectedness and smooth finite dimensionality.",
+      "No unsupported identification, additional mathematical assumption or weakened conclusion was found in the reviewed scope."
+    ],
+    "reviewer_ran_builds": false,
+    "final_annotation_olean_sha256_before_and_after": "144D2E5A0E9BD5A28648B9C4A12E7CD79E6BFAF72681125103211C296CACD299"
+  },
+  "subsequent_proof_only_repairs": [
+    "Default root: include the existing original geometric infinitesimal-character theorem and its four previously omitted modules cited by the published prose.",
+    "CoveringBorelInfinitesimalCharacter: increase only the local elaboration allowance; its statement and proof are unchanged.",
+    "OriginalCompactRootConjugation: use DFunLike.ext and an explicit introduction of the argument.",
+    "OriginalComponentRootFamily: use the same explicit pointwise comparison for nonvanishing of the restriction.",
+    "ReferenceRootRotations: use the explicit pointwise comparison for nonvanishing after transport.",
+    "TypeDSpinSingleFactorNormalizer: explicitly import the tensor pullback and use existing diagonal-sign and projection comparisons.",
+    "TypeACompactRetractCover: specialize the existing general positive-root polar factor theorem.",
+    "TypeACompactCoverComparison: retain the compact covering-map lemma by restriction and composition with the existing homeomorphism.",
+    "SimplyLacedPetiteConstituentNecessity: explicitly type the supplied restriction equality on the prescribed Cartan inclusion before rewriting.",
+    "SimplyLacedPetiteConstituentRealization: use the same explicitly typed restriction equality for the realization direction.",
+    "Type C split table modules: locally reuse the two existing exterior tensor instances instead of redeclaring their names.",
+    "TypeDOriginalGenuinePetite: explicitly import the existing classified root-length theorem.",
+    "Type D reference: derive the helper rank-at-least-three premise from the unchanged rank-at-least-four hypothesis.",
+    "HarishChandraCoveringTransport: apply the existing real scalar comparison to the finite invariant subspace.",
+    "CentralEvaluationPropagation: apply the same comparison to the finite orbit of D z f - c • f."
+  ],
+  "auxiliary_tests": {
+    "passed": 112,
+    "duration_seconds": 17.85,
+    "log_sha256": "067b303f1abf5071f2d41e8e2867cf0e030c17337383c92feaf736a179fb847b"
+  },
+  "design_review": {
+    "lint_retained": 43,
+    "lint_new": [],
+    "lint_resolved": [
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\PetiteCartanConstituents.lean: [structure-exists] ∃ (δ : FDRep ℂ G) (_ : IsIrreducible δ.ρ)"
+    ],
+    "changed_lean_files": 186,
+    "size_violations": {},
+    "largest": [
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAGenuinePetiteLiftedPlanes.lean",
+        960
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups.lean",
+        943
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalRankOneGeometry.lean",
+        866
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalLemma1210Matrix.lean",
+        846
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCSymplecticPetiteTable.lean",
+        776
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalGenuinePetite.lean",
+        739
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalExteriorHighestWeights.lean",
+        674
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPrescribedWeylReflection.lean",
+        651
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCMixedExteriorTensor.lean",
+        650
+      ],
+      [
+        "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalInducingExtensionLabels.lean",
+        589
+      ]
+    ],
+    "retained_findings": [
+      "lean\\LanglandsLean\\AlgebraicGeometry\\AlgHomGroup.lean:20: [module-blueprint] module-level '## Blueprint' stamps every declaration; use '## Knowledge base'",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\Comodule.lean:25: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\Examples\\GLn.lean:86: [type-ascription] noncomputable def GLn.coordRing : Type u :=",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\FaithfulRepresentation.lean:135: [structure-exists] ∃ (V : Type u) (_ : AddCommGroup V) (_ : Module k V) (_ : FiniteDimensional k V)",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\Gm.lean:33: [module-blueprint] module-level '## Blueprint' stamps every declaration; use '## Knowledge base'",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\HopfObjectBridge.lean:35: [module-blueprint] module-level '## Blueprint' stamps every declaration; use '## Knowledge base'",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\HopfSpec.lean:44: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\HopfSpecFunctor.lean:23: [module-blueprint] module-level '## Blueprint' stamps every declaration; use '## Knowledge base'",
+      "lean\\LanglandsLean\\AlgebraicGeometry\\Points.lean:53: [type-ascription] (R : Type u) [CommRing R] [Algebra k R] : Type u :=",
+      "lean\\LanglandsLean\\AlgebraicGroups\\Forms\\GaloisDescent.lean:42: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\AlgebraicGroups\\Forms\\GaloisDescentStatements.lean:20: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\AlgebraicGroups\\Forms\\HopfDescent.lean:27: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\AlgebraicGroups\\Tori\\TwistedGroupAlgebra.lean:52: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CartanWeightBasis.lean:18: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CartanWeightBasis.lean:30: [structure-exists] ∃ (I : Type v) (_ : Fintype I) (B : Module.Basis I ℂ V) (j : I → S),",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CompactRetractDoubleCover.lean:13: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CompactRetractDoubleCover.lean:33: [structure-exists] ∃ (_ : IsTopologicalGroup E) (_ : PathConnectedSpace E) (_ : T2Space E)",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\CoveringInducingFamilyCharacter.lean:30: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\DistinguishedCartanRecovery.lean:62: [type-ascription] let V : Type _ := P.toSubmodule",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\DistinguishedCartanRecovery.lean:73: [type-ascription] let T : Type _ := h.constituent",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\DistinguishedConstituent.lean:301: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\DistinguishedGlobalCentralCharacter.lean:56: [type-ascription] let V : Type _ := P.toSubmodule",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\DistinguishedGlobalCentralCharacter.lean:63: [type-ascription] let Q : Type _ := h.constituent",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\FiniteVermaWeightBasis.lean:21: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\FiniteVermaWeightBasis.lean:45: [structure-exists] ∃ (I : Type u) (_ : Fintype I) (B : Module.Basis I ℂ V) (weights : I → Module.Dual ℂ h),",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\HarishChandraCenter.lean:32: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\HomogeneousRestrictionHighestWeights.lean:25: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\LeviFactorCoverComparison.lean:12: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\NormalizedDistinguishedHarishChandra.lean:127: [type-ascription] let V : Type _ := P.toSubmodule",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalIdealLevelCorootComparison.lean:28: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviEquation82b.lean:623: [type-ascription] let H' (i : Option ι) : Type := i.elim (Multiplicative Z) H",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviEquation82b.lean:624: [type-ascription] let F' (i : Option ι) : Type := i.elim Z F",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviEquation82b.lean:625: [type-ascription] let J' (i : Option ι) : Type := i.elim Z J",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviEquation82b.lean:626: [type-ascription] let W' (i : Option ι) : Type := i.elim (Fin 0 → ℝ) W",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviEquation82b.lean:627: [type-ascription] let A' (i : Option ι) : Type := i.elim Z A",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviEquation82b.lean:761: [type-ascription] let I' (i : Option ι) : Type := i.elim PEmpty (fun j ↦ (aH j).root)",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviProductGeometry.lean:443: [type-ascription] let H' (i : Option ι) : Type := i.elim (Multiplicative Z) H",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalLeviProductGeometry.lean:477: [type-ascription] let F' (i : Option ι) : Type := i.elim Z F",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OriginalPrincipalSeriesFiniteness.lean:40: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\OrthogonalSphericalMultiplicityTransport.lean:20: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\SimpleRotationCoverDetection.lean:12: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeACompactRetractCover.lean:117: [universe] universe declaration without a pin (CommRingCat.{u}/Rep.{u}/…) in this file",
+      "lean\\LanglandsLean\\RepresentationTheory\\RealCoveringGroups\\TypeACompactRetractCover.lean:130: [structure-exists] ∃ (_ : IsTopologicalGroup E) (_ : PathConnectedSpace E) (_ : T2Space E)"
+    ]
+  },
+  "default_root_coverage": {
+    "default_root_project_modules": 2137,
+    "published_module_references": 1623,
+    "missing_imported_sources": [],
+    "published_modules_outside_default_root": [],
+    "published_inline_project_declarations": 486,
+    "published_inline_declarations_outside_verified_export": []
+  },
+  "mathematical_status": {
+    "numbered_results": "docs/knowledge/paper/status.json",
+    "admitted_results": [
+      {
+        "id": "13.10",
+        "title": "Theorem 13.10",
+        "statement": "The distinguished irreducible module and its invariant Hermitian form are obtained from the normalized long intertwining operator, including the Hermitian-dual parameter comparison, the original invariant-form construction and the normalized compact-multiplicity form identifications.",
+        "number": "13.10"
+      },
+      {
+        "id": "13.12",
+        "title": "Factorization (13.12)",
+        "statement": "The normalized long intertwining operator factors into the operators for the constituent simple reflections."
+      },
+      {
+        "id": "13.23",
+        "title": "Barbasch's spherical unitarity detection (Theorem 13.23)",
+        "statement": "Nonnegativity on the full spherical petite compact family detects spherical unitarity.",
+        "number": "13.23"
+      },
+      {
+        "id": "knapp-induction",
+        "title": "Knapp's parabolic-induction results",
+        "statement": "The normalized induction identities and unitarity equivalences (8.2)(a) and (8.3)(a)."
+      },
+      {
+        "id": "real-parameter-reduction",
+        "title": "Reduction to real parameters, (8.3)(a)-(b)",
+        "statement": "Unitarity passes to the Levi centralizing the imaginary parameter and to its real semisimple factors; the imaginary central character is removed by a unitary twist."
+      },
+      {
+        "id": "section8-forward-reduction",
+        "title": "Forward reduction of Section 8 for Theorem 1.4",
+        "statement": "The real-parameter inclusions on the connected classical simple Levi factors imply the inclusion for all complex parameters and every linear pseudospherical inducing character."
+      },
+      {
+        "id": "14.1",
+        "group": "theta-correspondence",
+        "title": "Lemma 14.1",
+        "statement": "The same-rank theta correspondence identifies the distinguished orthogonal and metaplectic representations, including nonvanishing and the inverse identification.",
+        "number": "14.1"
+      },
+      {
+        "id": "facts-0-2",
+        "group": "theta-correspondence",
+        "title": "Section 14, Facts 1–2",
+        "statement": "The unitarity equivalence after adjoining the specified coordinates and the low-rank assertion."
+      },
+      {
+        "id": "ab-induction",
+        "group": "theta-correspondence",
+        "title": "Adams–Barbasch induction",
+        "statement": "The induction principle used in (14.3)."
+      },
+      {
+        "id": "li-results",
+        "group": "theta-correspondence",
+        "title": "Li's stable-range and low-rank theorems",
+        "statement": "Preservation of unitarity in the stable range and the realization of low-rank unitary representations as theta lifts."
+      },
+      {
+        "id": "joint-harmonics",
+        "group": "theta-correspondence",
+        "title": "Joint harmonics",
+        "statement": "The compact-type comparisons accompanying (14.3) and following (14.4), including removal of the orthogonal character twist."
+      },
+      {
+        "id": "przebinda",
+        "group": "theta-correspondence",
+        "title": "Przebinda's infinitesimal-character correspondence",
+        "statement": "The relation between infinitesimal characters in (14.5)."
+      }
+    ],
+    "note": "The existing distinctions between complete results, conditional parts, admitted results and unfinished assertions are preserved."
+  },
+  "blueprint_checks": "Recorded separately by the subsequent stable-source blueprint publication; this record does not pre-certify that later check."
+}

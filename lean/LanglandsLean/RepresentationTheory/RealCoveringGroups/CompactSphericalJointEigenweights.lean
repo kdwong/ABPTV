@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteTensorProductDifferential
@@ -52,22 +53,6 @@ private theorem complexified_tprod_apply
       TensorProduct.tmul_add]
     abel
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem complexified_natural
-    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
-    (ρ : Representation ℂ K V) (τ : Representation ℂ K W)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hτ : IsSmoothFiniteRepresentation (I := I) hW τ)
-    (p : V →ₗ[ℂ] W) (hp : ∀ g v, p (ρ g v) = τ g (p v))
-    (X : 𝔨ℂ) (v : V) :
-    p (D hV ρ hρ X v) = D hW τ hτ X (p v) := by
-  induction X using TensorProduct.induction_on with
-  | zero => simp
-  | tmul c X =>
-    simp only [complexifiedFiniteRepresentationDifferential_tmul, LinearMap.smul_apply, map_smul]
-    exact congrArg (c • ·)
-      (finiteRepresentationDifferential_natural_of_intertwining hW hV τ ρ hτ hρ p hp X v)
-  | add X Y hX hY => simp only [map_add, LinearMap.add_apply, hX, hY]
 
 end Differential
 
@@ -248,6 +233,6 @@ theorem exists_smoothIrreducibleCoinduced_of_mem_compactSphericalJointEigenweigh
   refine ⟨T, hT, hir, f, w, hfi, hfw, ?_⟩
   intro b
   change D hW σ hT (X b) (pV j v) = χ b • pV j v
-  rw [← complexified_natural _ hW ρ σ hV hT (pV j) hp, hv b, map_smul]
+  rw [← complexifiedFiniteRepresentationDifferential_natural_of_intertwining hW _ σ ρ hT hV (pV j) hp, hv b, map_smul]
 
 end Langlands.RealCoveringGroups

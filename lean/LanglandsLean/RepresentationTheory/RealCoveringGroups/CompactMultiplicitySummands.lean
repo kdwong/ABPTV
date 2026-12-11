@@ -62,28 +62,22 @@ local notation "sph[" L "," r "]" =>
   compactMultiplicityRepresentation (μ := r) (trivial_comp_cartan_inclusion A L)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A compact summand with nonzero spherical multiplicity inherits the
-whole irreducible spherical multiplicity of the ambient representation.
-
-Blueprint: unitary_shimura.compact_multiplicity_summands
--/
-theorem exists_sphericalMultiplicity_equiv_of_split_intertwiner
+/-- A quotient with nonzero spherical multiplicity inherits the entire irreducible
+spherical multiplicity by pullback along a surjective intertwiner. -/
+theorem exists_sphericalMultiplicity_equiv_of_surjective_intertwiner
     [IsIrreducible sph[K, μ]] [Nontrivial C[K, τ]]
-    (i : IntertwiningMap τ μ) (p : IntertwiningMap μ τ) (hp : ∀ x, p (i x) = x) :
+    (p : IntertwiningMap μ τ) (hp : Function.Surjective p) :
     Nonempty (Representation.Equiv sph[K, μ] sph[K, τ]) := by
-  let r := compactMultiplicityPrecomp A K (trivial_comp_cartan_inclusion A K) i
-  have hs : Function.Surjective r := by
-    intro l
-    refine ⟨compactMultiplicityPrecomp A K (trivial_comp_cartan_inclusion A K) p l, ?_⟩
-    ext u
-    change l (p (i u)) = l u
-    rw [hp]
-  have hne : r ≠ 0 := by
-    obtain ⟨l, hl⟩ := exists_ne (0 : C[K, τ])
-    obtain ⟨f, hf⟩ := hs l
-    intro h
-    exact hl (hf.symm.trans (show r f = 0 by rw [h]; rfl))
-  exact ⟨r.ofBijective ⟨(IsIrreducible.injective_or_eq_zero r).resolve_right hne, hs⟩⟩
+  let r := compactMultiplicityPrecomp A K (trivial_comp_cartan_inclusion A K) p
+  have hi : Function.Injective r := by
+    intro a b h
+    ext v
+    obtain ⟨w, rfl⟩ := hp v
+    exact DFunLike.congr_fun h w
+  have hs : Function.Surjective r :=
+    (IsIrreducible.surjective_or_eq_zero r).resolve_right fun h ↦
+      (LinearMap.ne_zero_of_injective hi) (congrArg IntertwiningMap.toLinearMap h)
+  exact ⟨(r.ofBijective ⟨hi, hs⟩).symm⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- In a semisimple compact representation, an injectively embedded
@@ -100,11 +94,10 @@ theorem exists_sphericalMultiplicity_equiv_of_injective_intertwiner
     (isSemisimpleRepresentation_iff_isSemisimpleModule_asModule μ).mp inferInstance
   let f := IntertwiningMap.equivLinearMapAsModule τ μ i
   have hf : Function.Injective f := hi
-  obtain ⟨T, hT⟩ := exists_isCompl (LinearMap.range f)
-  let p := (IntertwiningMap.equivLinearMapAsModule μ τ).symm
-    (f.linearProjOfIsCompl T hf hT)
-  exact exists_sphericalMultiplicity_equiv_of_split_intertwiner A K i p
-    (fun x ↦ LinearMap.linearProjOfIsCompl_apply_left T f hf hT x)
+  obtain ⟨p₀, hp⟩ := IsSemisimpleModule.extension_property f hf LinearMap.id
+  let p := (IntertwiningMap.equivLinearMapAsModule μ τ).symm p₀
+  exact exists_sphericalMultiplicity_equiv_of_surjective_intertwiner A K p
+    (fun x ↦ ⟨i x, LinearMap.congr_fun hp x⟩)
 
 set_option backward.isDefEq.respectTransparency false in
 private def ofModuleGroupAlgebraEquiv (H : Type*) [Group H] {Y : Type*}
@@ -115,43 +108,56 @@ private def ofModuleGroupAlgebraEquiv (H : Type*) [Group H] {Y : Type*}
     map_smul' := Representation.smul_ofModule_asModule Y }
 
 set_option backward.isDefEq.respectTransparency false in
+/-- Every nonzero vector in a semisimple representation has a nonzero
+projection to a split irreducible summand.
+
+Blueprint: unitary_shimura.semisimple_split_summands
+-/
+theorem exists_irreducible_split_intertwiner_of_ne_zero
+    {H X : Type*} [Group H] [AddCommGroup X] [Module ℂ X]
+    (ρ : Representation ℂ H X) [IsSemisimpleRepresentation ρ] (v : X) (hv : v ≠ 0) :
+    ∃ S : Submodule ℂ[H] ρ.asModule,
+      let τ := Representation.ofModule (k := ℂ) (G := H) S
+      Representation.IsIrreducible τ ∧ ∃ (i : IntertwiningMap τ ρ) (p : IntertwiningMap ρ τ),
+        (∀ x, p (i x) = x) ∧ p v ≠ 0 := by
+  classical
+  letI : IsSemisimpleModule ℂ[H] ρ.asModule :=
+    (isSemisimpleRepresentation_iff_isSemisimpleModule_asModule ρ).mp inferInstance
+  obtain ⟨S, E, _, hS⟩ := IsSemisimpleModule.exists_linearEquiv_dfinsupp ℂ[H] ρ.asModule
+  have hev : E (ρ.asModuleEquiv.symm v) ≠ 0 := by simpa using hv
+  obtain ⟨s, hs⟩ := DFinsupp.ne_iff.mp hev
+  let τ := Representation.ofModule (k := ℂ) (G := H) s.val
+  let d : τ.asModule ≃ₗ[ℂ[H]] s.val := ofModuleGroupAlgebraEquiv H
+  let i := (IntertwiningMap.equivLinearMapAsModule τ ρ).symm
+    (E.symm.toLinearMap.comp ((DFinsupp.lsingle s).comp d.toLinearMap))
+  let p := (IntertwiningMap.equivLinearMapAsModule ρ τ).symm
+    (d.symm.toLinearMap.comp ((DFinsupp.lapply s).comp E.toLinearMap))
+  refine ⟨s.val, (isSimpleModule_iff_irreducible_ofModule s.val).mp (hS s), i, p, ?_, ?_⟩
+  · intro x
+    change d.symm ((E (E.symm (DFinsupp.single s (d x)))) s) = x
+    rw [E.apply_symm_apply, DFinsupp.single_eq_same]
+    exact d.symm_apply_apply x
+  · change d.symm ((E (ρ.asModuleEquiv.symm v)) s) ≠ 0
+    exact d.symm.map_ne_zero_iff.mpr hs
+
+set_option backward.isDefEq.respectTransparency false in
 private theorem exists_simple_submodule_detected_by_linearFunctional
     {H X : Type*} [Group H] [AddCommGroup X] [Module ℂ X]
     (r : Representation ℂ H X) [IsSemisimpleRepresentation r] (f : X →ₗ[ℂ] ℂ) (hf : f ≠ 0) :
     ∃ S : Submodule ℂ[H] r.asModule, IsSimpleModule ℂ[H] S ∧
       ∃ x : S, f (r.asModuleEquiv x) ≠ 0 := by
-  let T : Subrepresentation r :=
-    { toSubmodule := ⨅ k : H, LinearMap.ker (f.comp (r k))
-      apply_mem_toSubmodule := fun k v hv ↦ by
-        simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.comp_apply] at hv ⊢
-        intro g
-        rw [← Module.End.mul_apply, ← map_mul]
-        exact hv (g * k) }
-  have hT : T.asSubmodule ≠ ⊤ := by
-    intro he
-    apply hf
-    ext v
-    change f v = 0
-    have hv : r.asModuleEquiv.symm v ∈ T.asSubmodule := he.symm ▸ Submodule.mem_top
-    change v ∈ T.toSubmodule at hv
-    simp only [T, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.comp_apply] at hv
-    simpa only [map_one, Module.End.one_apply] using hv (1 : H)
-  let : IsSemisimpleModule ℂ[H] r.asModule :=
+  letI : IsSemisimpleModule ℂ[H] r.asModule :=
     (isSemisimpleRepresentation_iff_isSemisimpleModule_asModule r).mp inferInstance
-  by_contra! hn
-  apply hT
-  apply top_unique
-  rw [← IsSemisimpleModule.sSup_simples_eq_top ℂ[H] r.asModule]
-  apply sSup_le
-  intro S hS v hv
-  have hS' : IsSimpleModule ℂ[H] S := hS
-  change v ∈ T.toSubmodule
-  simp only [T, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.comp_apply]
-  intro g
-  have h := hn S hS' ⟨MonoidAlgebra.of ℂ H g • v, S.smul_mem _ hv⟩
-  change f (r.asModuleEquiv (MonoidAlgebra.of ℂ H g • v)) = 0 at h
-  rw [asModuleEquiv_map_smul, asAlgebraHom_of] at h
-  exact h
+  let g := f.comp r.asModuleEquiv.toLinearMap
+  have hg : g ≠ 0 := fun h ↦ hf (LinearMap.ext fun x ↦ by
+    simpa [g] using LinearMap.congr_fun h (r.asModuleEquiv.symm x))
+  have hspan : sSup (Submodule.restrictScalars ℂ ''
+      {S : Submodule ℂ[H] r.asModule | IsSimpleModule ℂ[H] S}) = ⊤ := by
+    rw [← Submodule.restrictScalars_sSup, IsSemisimpleModule.sSup_simples_eq_top]
+    rfl
+  obtain ⟨_, ⟨S, hS, rfl⟩, hne⟩ := LinearMap.exists_ne_zero_of_sSup_eq_top hg _ hspan
+  obtain ⟨x, hx⟩ := DFunLike.ne_iff.mp hne
+  exact ⟨S, hS, x, by simpa [g] using hx⟩
 
 private theorem exists_simple_submodule_detected
     [IsSemisimpleRepresentation μ] (f : C[K, μ]) (hf : f ≠ 0) :
@@ -226,21 +232,16 @@ theorem exists_sphericalMultiplicity_equiv_irreducible_summand
     rw [Submodule.projectionOnto_apply_left, e.symm_apply_apply]
   have hi (u : RestrictScalars ℂ ℂ[K] S) : i u = μ.asModuleEquiv (e u : μ.asModule) := rfl
   let r := compactMultiplicityPrecomp A K (trivial_comp_cartan_inclusion A K) i
-  have hr₀ : r ≠ 0 := by
+  have hrf : r f ≠ 0 := by
     intro h
     apply hx
-    have hz := congrArg (fun a : IntertwiningMap sph[K, μ] sph[K, τ] ↦ a f (e.symm x)) h
+    have hz := congrArg (fun a : C[K, τ] ↦ a (e.symm x)) h
     change f (i (e.symm x)) = 0 at hz
     rwa [hi, e.apply_symm_apply] at hz
-  have hr := (IsIrreducible.injective_or_eq_zero r).resolve_right hr₀
-  have hs : Function.Surjective r := by
-    intro l
-    refine ⟨compactMultiplicityPrecomp A K (trivial_comp_cartan_inclusion A K) p l, ?_⟩
-    ext u
-    change l (p (i u)) = l u
-    rw [hp]
+  letI : Nontrivial C[K, τ] := ⟨r f, 0, hrf⟩
   exact ⟨S, (isSimpleModule_iff_irreducible_ofModule S).mp hS, i, p, hp,
-    ⟨IntertwiningMap.ofBijective r ⟨hr, hs⟩⟩⟩
+    exists_sphericalMultiplicity_equiv_of_surjective_intertwiner A K p
+      (fun x ↦ ⟨i x, hp x⟩)⟩
 
 
 set_option backward.isDefEq.respectTransparency false in

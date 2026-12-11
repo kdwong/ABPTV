@@ -76,10 +76,6 @@ local instance (priority := 2000) typeAGraphCartanMatrixTopology : TopologicalSp
 
 local instance typeAGraphCartanMatrixComplete : CompleteSpace Mat := FiniteDimensional.complete ℝ _
 
-local instance typeAGraphCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The compatible graph differential identifies matrix conjugation
 with the adjoint action of the original projection.
@@ -103,33 +99,20 @@ theorem specialLinearMatrixHom_conjugation_eq_adjoint
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2400000 in
-/-- The two projection inverse images agree for the diagonal Cartan
-in the matrix realization and the corresponding original centralizer
-of the Lie Cartan exponentials.
-
-Blueprint: unitary_shimura.type_a_original_cartan
--/
-theorem specialLinearGraph_comap_diagonal_eq_comap_expCentralizer
-    (p : G →* G') (hp : ContMDiff I J ∞ p)
-    (hsurj : Function.Surjective (homLieDifferential (I := I) (J := J) p))
-    (f : G →* Matˣ) (hf : ContMDiff I Iₘ ∞ f)
-    (F : G →* SL) (hF : ∀ x, (F x : Mat) = (f x : Mat))
-    (d : GroupLieAlgebra J G' ≃ₗ⁅ℝ⁆ 𝔰𝔩)
-    (hD : ∀ X, matrixGroupLieDifferential f hf X = (d (homLieDifferential (I := I) (J := J) p X) : Mat))
-    (a : LieSubalgebra ℝ (GroupLieAlgebra J G')) (ha : ∀ Y, Y ∈ a ↔ (d Y : Mat).IsDiag) :
-    (specialLinearDiagonalCartan Idx).comap F =
-      (Subgroup.centralizer (lieGroupExp (I := J) '' (a : Set (GroupLieAlgebra J G')))).comap p := by
-  ext g
-  change F g ∈ specialLinearDiagonalCartan Idx ↔
-    p g ∈ Subgroup.centralizer (lieGroupExp (I := J) '' (a : Set (GroupLieAlgebra J G')))
-  rw [mem_specialLinearDiagonalCartan_iff_commutes_diagonal_lie]
-  have hconj := specialLinearMatrixHom_conjugation_eq_adjoint p hp hsurj f hf d hD g
+/-- In a compatible matrix realization, commutation with the diagonal Lie
+Cartan is equivalent to centralizing its exponentials in the original group. -/
+theorem matrixGraph_commutes_diagonal_iff_mem_expCentralizer
+    (p : G →* G') (f : G →* Matˣ) {S : LieSubalgebra ℝ Mat}
+    (d : GroupLieAlgebra J G' ≃ₗ⁅ℝ⁆ S)
+    (hconj : ∀ g Y, (f g : Mat) * (d Y : Mat) * (↑((f g)⁻¹) : Mat) =
+      (d (lieAdjoint (I := J) (p g) Y) : Mat))
+    (a : LieSubalgebra ℝ (GroupLieAlgebra J G')) (ha : ∀ Y, Y ∈ a ↔ (d Y : Mat).IsDiag)
+    (g : G) : (∀ Z : Mat, Z ∈ S → Z.IsDiag → Commute (f g : Mat) Z) ↔
+      p g ∈ Subgroup.centralizer (lieGroupExp (I := J) '' (a : Set (GroupLieAlgebra J G'))) := by
   have hd (Y : GroupLieAlgebra J G') :
-      Commute (F g : Mat) (d Y : Mat) ↔ lieAdjoint (I := J) (p g) Y = Y := by
-    rw [hF g]
+      Commute (f g : Mat) (d Y : Mat) ↔ lieAdjoint (I := J) (p g) Y = Y := by
     change ((f g : Mat) * (d Y : Mat) = (d Y : Mat) * (f g : Mat)) ↔ _
-    rw [← (f g).mul_inv_eq_iff_eq_mul, hconj]
+    rw [← (f g).mul_inv_eq_iff_eq_mul, hconj g Y]
     constructor
     · intro h
       exact d.injective (Subtype.ext h)
@@ -152,6 +135,30 @@ theorem specialLinearGraph_comap_diagonal_eq_comap_expCentralizer
     rw [Subgroup.mem_centralizer_iff]
     rintro _ ⟨t, rfl⟩
     exact Subgroup.mem_centralizer_iff.mp h _ ⟨t • Y, a.smul_mem t hYa, rfl⟩
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2400000 in
+/-- The two projection inverse images agree for the diagonal Cartan
+in the matrix realization and the corresponding original centralizer
+of the Lie Cartan exponentials.
+
+Blueprint: unitary_shimura.type_a_original_cartan
+-/
+theorem specialLinearGraph_comap_diagonal_eq_comap_expCentralizer
+    (p : G →* G') (hp : ContMDiff I J ∞ p)
+    (hsurj : Function.Surjective (homLieDifferential (I := I) (J := J) p))
+    (f : G →* Matˣ) (hf : ContMDiff I Iₘ ∞ f)
+    (F : G →* SL) (hF : ∀ x, (F x : Mat) = (f x : Mat))
+    (d : GroupLieAlgebra J G' ≃ₗ⁅ℝ⁆ 𝔰𝔩)
+    (hD : ∀ X, matrixGroupLieDifferential f hf X = (d (homLieDifferential (I := I) (J := J) p X) : Mat))
+    (a : LieSubalgebra ℝ (GroupLieAlgebra J G')) (ha : ∀ Y, Y ∈ a ↔ (d Y : Mat).IsDiag) :
+    (specialLinearDiagonalCartan Idx).comap F =
+      (Subgroup.centralizer (lieGroupExp (I := J) '' (a : Set (GroupLieAlgebra J G')))).comap p := by
+  ext g
+  change F g ∈ specialLinearDiagonalCartan Idx ↔ _
+  rw [mem_specialLinearDiagonalCartan_iff_commutes_diagonal_lie]
+  simpa only [hF, Subgroup.mem_comap] using matrixGraph_commutes_diagonal_iff_mem_expCentralizer p f d
+    (specialLinearMatrixHom_conjugation_eq_adjoint p hp hsurj f hf d hD) a ha g
 
 end General
 
@@ -226,9 +233,6 @@ theorem typeAOriginalSpecialLinearGraph_comap_cartan
   let : CompleteSpace Vₛ := FiniteDimensional.complete ℝ _
   let : CompleteSpace (lieSubalgebraModelSubmodule (lieHomomorphismGraph φ)) :=
     FiniteDimensional.complete ℝ _
-  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out⟩
   let O : TopologicalSpace.Opens (Sℝ ⟶ G.X) := ⟨(C : Set _), isOpen_connectedComponent⟩
   have hC : IsLocalDiffeomorph (Iₐ G) (Iₐ G) ∞ (C.subtype : C → (Sℝ ⟶ G.X)) :=
     TauCeti.isLocalDiffeomorph_subtype_val (U := O)

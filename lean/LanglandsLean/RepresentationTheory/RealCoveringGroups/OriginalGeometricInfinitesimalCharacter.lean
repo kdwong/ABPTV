@@ -214,7 +214,10 @@ set_option maxHeartbeats 2500000 in
 /-- For the given split maximal torus and its Borel intersection, construct
 the actual covering Cartan, retraction and logarithm. One opposite
 Harish-Chandra projection gives the infinitesimal character of the whole
-normalized principal series for every inducing representation and parameter. -/
+normalized principal series for every inducing representation and parameter.
+
+Blueprint: unitary_shimura.infinitesimal_character
+-/
 theorem exists_original_geometric_principalSeries_infinitesimal_character.{uW}
     (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
     [GeometricallyConnected G.X.hom] (hG : IsGeometricallyAlmostSimple ℝ ℂ G)

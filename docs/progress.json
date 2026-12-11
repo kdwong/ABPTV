@@ -1,6 +1,6 @@
 {
   "title": "ABPTV progress",
-  "verification_record": "docs/knowledge/reviews/theorems-1-4-and-1-5-verification-2026-11-22.json",
+  "verification_record": "docs/knowledge/reviews/streamlined-proofs-verification-2026-12-11.json",
   "summary": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
   "milestones": [
     {
@@ -749,6 +749,11 @@
       "date": "2026-11-06",
       "title": "Verified checkpoint published to GitHub",
       "description": "The complete Lean check passed and the saved project checkpoint was pushed. Short proof statuses and the offline record are included."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Streamlined proofs verified",
+      "description": "The complete default Lean build passed with 11181 jobs, including every published inline reference. Thirty-one selected transitive axiom reports and their stated premises were inspected; 112 auxiliary tests passed. Existing admitted inputs remain explicit. The verification record identifies the exact Lean source tree."
     }
   ],
   "checks": [
@@ -821,17 +826,24 @@
       "status": "passed",
       "description": "Both real-parameter complementary-series inclusions are proved on the original normalized principal series and distinguished ordinary quotients, with independent detection hypotheses, equality when both hold, and injectivity. The statements of Theorem 13.10 and Proposition 13.21 remain explicit hypotheses as requested. Three source checks, the complete proof, and nine standard-axiom reports passed. The complete first draft was preserved before verification.",
       "scope": "Both real-parameter inclusions, equality under both detections, and injectivity. Verification of Theorem 13.10 and Proposition 13.21 is outside this deduction; no whole-project build is asserted."
+    },
+    {
+      "id": "streamlined-proofs-20261211",
+      "label": "Streamlined proofs and complete project",
+      "status": "passed",
+      "description": "Complete default Lean build: 11181 jobs; 31 selected standard-axiom reports with premise inspection; 112 auxiliary tests; no new design findings. All 186 changed retained Lean sources satisfy the 1000-line bound.",
+      "scope": "Exact Lean tree 0712d8545168123edb767a64ed2e9b6946da08cc. All 1623 published project modules and 486 inline project declarations are included. Theorem 1.4 retains the admitted forward Section 8 reduction. Theorem 1.5 retains the supplied parametrization, Lemma 14.1, Theorem 14.2 and restriction premises."
     }
   ],
   "source_checkpoint": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
-  "verified_at": "2026-11-11T07:48:12.910857+00:00",
+  "verified_at": "2026-11-11T15:48:12.910857+08:00",
   "published_commit": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
   "reviewed_remote_commit": "4483dadacfc2aac4394f051e1d3410ce4eae3e17",
   "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
   "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
   "progress_snapshot": {
-    "recorded_at": "2026-11-23T16:39+08:00",
-    "source_digest": "29fc750835c7e5de8c745c353f0f7d0dd00deca651a84e1dabb733667c9d3dd1",
+    "recorded_at": "2026-12-11T11:35+08:00",
+    "source_digest": "96a8060e412250f38fec7657a8651a1ddad685a3fd7e13dab2d3d34c362accbb",
     "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
       "formalized": 12,
@@ -842,15 +854,15 @@
     },
     "paper_total": 61,
     "counts": {
-      "proved": 427,
-      "formalized": 32,
+      "proved": 425,
+      "formalized": 38,
       "staged": 60
     },
     "excluded_expository_topics": 1,
     "section_counts": {
       "0": {
         "proved": 29,
-        "formalized": 9,
+        "formalized": 11,
         "staged": 41
       },
       "1": {
@@ -898,8 +910,9 @@
         "proved": 4
       },
       "12": {
-        "proved": 165,
-        "staged": 9
+        "proved": 163,
+        "staged": 9,
+        "formalized": 4
       },
       "13": {
         "proved": 12,

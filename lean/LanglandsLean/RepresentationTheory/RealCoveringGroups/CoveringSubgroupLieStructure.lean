@@ -126,6 +126,14 @@ theorem contMDiffAt_into_pullback {g : N → U} {x : N} :
       rw [pullback_extChartAt hf (g x)]
       exact (contMDiffAt_iff_target.mp hg).2⟩
 
+/-- A map into a pullback atlas is smooth exactly when it is continuous
+and its composition with the local homeomorphism is smooth. -/
+theorem contMDiff_into_pullback {g : N → U} :
+    let := localHomeomorphPullbackChartedSpace (V := V) hf
+    ContMDiff J 𝓘(ℝ, V) ∞ g ↔ Continuous g ∧ ContMDiff J 𝓘(ℝ, V) ∞ (f ∘ g) := by
+  let := localHomeomorphPullbackChartedSpace (V := V) hf
+  simp only [ContMDiff, contMDiffAt_into_pullback hf, forall_and, continuous_iff_continuousAt]
+
 /-- A local homeomorphism is a local diffeomorphism for the pulled-back structure. -/
 theorem localHomeomorphPullback_isLocalDiffeomorph :
     let := localHomeomorphPullbackChartedSpace (V := V) hf
@@ -172,19 +180,11 @@ theorem localHomeomorphPullback_lieGroup (q : U →* B) (hq : IsLocalHomeomorph 
   let := localHomeomorphPullback_isManifold (V := V) hq
   have hs : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ q := contMDiff_pullback_proj hq
   exact {
-    contMDiff_mul := by
-      have h : ContMDiff (𝓘(ℝ, V).prod 𝓘(ℝ, V)) 𝓘(ℝ, V) ∞
-          (fun p : U × U ↦ q (p.1 * p.2)) := by
-        simp only [map_mul]
-        exact (hs.comp contMDiff_fst).mul (hs.comp contMDiff_snd)
-      intro x
-      exact (contMDiffAt_into_pullback (V := V) hq).mpr ⟨continuous_mul.continuousAt, h x⟩
-    contMDiff_inv := by
-      have h : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ (fun x : U ↦ q x⁻¹) := by
-        simp only [map_inv]
-        exact hs.inv
-      intro x
-      exact (contMDiffAt_into_pullback (V := V) hq).mpr ⟨continuous_inv.continuousAt, h x⟩ }
+    contMDiff_mul := (contMDiff_into_pullback (V := V) hq).mpr ⟨continuous_mul, by
+      exact ((hs.comp contMDiff_fst).mul (hs.comp contMDiff_snd)).congr
+        (fun x ↦ q.map_mul x.1 x.2)⟩
+    contMDiff_inv := (contMDiff_into_pullback (V := V) hq).mpr ⟨continuous_inv, by
+      simpa only [Function.comp_def, map_inv] using hs.inv⟩ }
 
 end PullbackLieGroup
 

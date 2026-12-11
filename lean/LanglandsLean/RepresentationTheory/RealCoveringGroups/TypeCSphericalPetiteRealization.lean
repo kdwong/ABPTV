@@ -11,6 +11,8 @@ open scoped BigOperators ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+
 variable {ι : Type} {α E H : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
@@ -29,14 +31,20 @@ variable [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
 local instance typeCTensorModule (k : ℕ) : Module ℂ V[k] := TensorProduct.instModule
 local instance typeCTensorAddCommGroup (k : ℕ) : AddCommGroup V[k] :=
   Module.addCommMonoidToAddCommGroup ℂ
-local instance typeCTensorRealModule (k : ℕ) : Module ℝ V[k] :=
-  Module.restrictScalars ℝ ℂ V[k]
-local instance typeCTensorScalarTower (k : ℕ) : IsScalarTower ℝ ℂ V[k] :=
-  IsScalarTower.restrictScalars ℝ ℂ V[k]
-
 set_option quotPrecheck false in
 local notation "T[" k "]" => (signedSubsetRepresentation (ι := ι) k).comp
   (typeCCompactWeylEquiv (ι := ι)).toMonoidHom
+
+omit [LinearOrder ι] [LieGroup I ∞ ↥KC] [CompactSpace ↥KC] [T2Space ↥KC] in
+/-- Smooth real entries give smooth entries of the complex defining action. -/
+theorem contMDiff_symplecticOrthogonalComplexMatrix_entry
+    (hEntry : ∀ i j, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val i j)) (i j : ι) :
+    ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun g : KC ↦ symplecticOrthogonalComplexMatrix g i j) := by
+  let : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ := ⟨by
+    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]; exact contDiff_mul.contMDiff⟩
+  simp_rw [symplecticOrthogonalComplexMatrix_entry]
+  exact (Complex.ofRealCLM.contMDiff.comp (hEntry (.inl i) (.inl j))).add
+    (contMDiff_const.mul (Complex.ofRealCLM.contMDiff.comp (hEntry (.inr i) (.inl j))))
 
 omit [LinearOrder ι] [TopologicalSpace ↥KC] [CompactSpace ↥KC] [T2Space ↥KC] in
 /-- The defining action of the compact symplectic coordinate rotation has
@@ -100,28 +108,12 @@ theorem signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents
   refine ⟨hT, ?_⟩
   let hV : Module.Finite ℂ V[k] := Module.Finite.of_basis
     (Basis.tensorProduct ((Pi.basisFun ℂ ι).exteriorPower k) ((Pi.basisFun ℂ ι).exteriorPower k))
-  have hC (i j : ι) : ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun g : KC ↦ r g i j) := by
-    let : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ := ⟨by
-      rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-      exact contDiff_mul.contMDiff⟩
-    simp_rw [r, symplecticOrthogonalComplexMatrix_entry]
-    exact (Complex.ofRealCLM.contMDiff.comp (hEntry (Sum.inl i) (Sum.inl j))).add
-      (contMDiff_const.mul (Complex.ofRealCLM.contMDiff.comp (hEntry (Sum.inr i) (Sum.inl j))))
+  have hC := contMDiff_symplecticOrthogonalComplexMatrix_entry hEntry
   have hsm := isSmoothFiniteRepresentation_matrixExteriorTensor (I := I) r k hV hC
   have hlevel := hasRepresentationLevelAtMost_matrixExteriorTensor_of_weights (I := I)
     r k hV hsm γ hs h0 hweight
-  have hEq : matrixExteriorTensorRepresentation r k =
-      symplecticCompactExteriorTensorRepresentation (ι := ι) k := by
-    ext g : 1
-    rfl
-  have hsm' : IsSmoothFiniteRepresentation (I := I) hV
-      (symplecticCompactExteriorTensorRepresentation (ι := ι) k) := hEq ▸ hsm
-  have hlevel' : HasRepresentationLevelAtMost hV _ hsm'
-      (fun a ↦ rootCompactGenerator (I := I) (γ a) (h0 a)) 2 := by
-    cases hEq
-    exact hlevel
   exact weylTypeMk_mem_sphericalPetiteWeylConstituents_of_level A KC
-    (symplecticCompactExteriorTensorRepresentation (ι := ι) k) hV hsm' _ hlevel' _ hT
+    (symplecticCompactExteriorTensorRepresentation (ι := ι) k) hV hsm _ hlevel _ hT
     (typeCCompactExteriorTensorSphericalEquiv (ι := ι) k)
 
 end Langlands.RealCoveringGroups

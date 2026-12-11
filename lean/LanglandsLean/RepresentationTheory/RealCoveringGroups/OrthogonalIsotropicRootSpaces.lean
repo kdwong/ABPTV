@@ -2,6 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLoweri
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.IsDiag
+import Mathlib.LinearAlgebra.Matrix.Block
 
 /-! # Orthogonal root spaces in isotropic coordinates -/
 
@@ -112,18 +113,15 @@ private theorem diagonal_bracket_entry (h : J → ℂ) (A : M) (i j : J) :
   simp only [Ring.lie_def, Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
   ring
 
-private theorem diagonal_bracket_single (h : J → ℂ) (i j : J) :
-    ⁅Matrix.diagonal h, Matrix.single i j (1 : ℂ)⁆ =
-      (h i - h j) • Matrix.single i j (1 : ℂ) := by
-  ext a b
-  rw [diagonal_bracket_entry, Matrix.smul_apply, smul_eq_mul]
-  by_cases ha : a = i
-  · subst a
-    by_cases hb : b = j
-    · subst b
-      rfl
-    · simp [Matrix.single, Ne.symm hb]
-  · simp [Matrix.single, Ne.symm ha]
+/-- The commutator of a diagonal matrix with an arbitrary matrix unit. -/
+theorem matrixDiagonal_lie_single {𝕜 : Type*} [CommRing 𝕜]
+    (a : J → 𝕜) (i j : J) (c : 𝕜) :
+    ⁅Matrix.diagonal a, Matrix.single i j c⁆ =
+      (a i - a j) • Matrix.single i j c := by
+  ext k l
+  simp only [Ring.lie_def, Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal,
+    Matrix.smul_apply, smul_eq_mul, Matrix.single_apply]
+  split_ifs <;> simp_all <;> ring
 
 /-- The adjoint diagonal weight of a paired matrix unit is the difference
 of the two corresponding coordinate weights.
@@ -136,8 +134,14 @@ theorem lie_orthogonalPairingDiagonal_rootVector
       (h i - h j) • orthogonalPairingRootVector opp hopp i j := by
   apply Subtype.ext
   change ⁅Matrix.diagonal h, pairedMatrixUnit opp i j⁆ = (h i - h j) • pairedMatrixUnit opp i j
-  rw [pairedMatrixUnit, lie_sub, diagonal_bracket_single, diagonal_bracket_single, hh, hh,
+  rw [pairedMatrixUnit, lie_sub, matrixDiagonal_lie_single, matrixDiagonal_lie_single, hh, hh,
     neg_sub_neg, smul_sub]
+
+/-- The paired matrix unit vanishes on the two coordinates paired with one another. -/
+@[simp] theorem orthogonalPairingRootVector_opp_right_eq_zero (j : J) :
+    orthogonalPairingRootVector opp hopp (opp j) j = 0 := by
+  apply Subtype.ext
+  simp [orthogonalPairingRootVector, pairedMatrixUnit, hopp j]
 
 theorem orthogonalPairingRootVector_opp_eq_neg (i j : J) :
     orthogonalPairingRootVector opp hopp (opp j) (opp i) =
@@ -251,7 +255,8 @@ section Triangular
 variable (opp : J → J)
 
 omit [DecidableEq J] in
-private theorem mul_apply_eq_zero_of_support (h : J → ℝ) (A B : M)
+private theorem mul_apply_eq_zero_of_support {T : Type*} [LinearOrder T]
+    (h : J → T) (A B : M)
     (hA : ∀ i j, h j ≤ h i → A i j = 0)
     (hB : ∀ i j, h j ≤ h i → B i j = 0) (i j : J) (hji : h j ≤ h i) :
     (A * B) i j = 0 := by
@@ -262,65 +267,36 @@ private theorem mul_apply_eq_zero_of_support (h : J → ℝ) (A B : M)
   · rw [hA _ _ hk, zero_mul]
   · rw [hB _ _ (hji.trans (le_of_lt (lt_of_not_ge hk))), mul_zero]
 
-omit [DecidableEq J] in
-private theorem mul_apply_eq_zero_of_nonnegative_support (h : J → ℝ) (A B : M)
-    (hA : ∀ i j, h i < h j → A i j = 0)
-    (hB : ∀ i j, h i < h j → B i j = 0) (i j : J) (hij : h i < h j) :
-    (A * B) i j = 0 := by
-  rw [Matrix.mul_apply]
-  apply Finset.sum_eq_zero
-  intro k _
-  by_cases hk : h i < h k
-  · rw [hA _ _ hk, zero_mul]
-  · rw [hB _ _ ((le_of_not_gt hk).trans_lt hij), mul_zero]
-
-/-- The sum of the adjoint weight spaces with strictly negative weight
-in the direction of the given real diagonal.
-
-Blueprint: unitary_shimura.orthogonal_isotropic_root_spaces
--/
-def orthogonalPairingNegative (h : J → ℝ) : LieSubalgebra ℂ L[opp] where
-  carrier := {A | ∀ i j, h j ≤ h i → (A : M) i j = 0}
+/-- Matrices supported on pairs (i,j) with h(i)<h(j), for a specified height order. -/
+-- Deliberately unmarked: this is the matrix Lie subalgebra whose support
+-- is negative for the indicated ordering of coordinates.
+def matrixNegativeSupport {T : Type*} [LinearOrder T] (h : J → T) : LieSubalgebra ℂ M where
+  carrier := {A | ∀ i j, h j ≤ h i → A i j = 0}
   zero_mem' := by intro i j _; rfl
-  add_mem' := by
-    intro A B ha hb i j hij
-    change (A : M) i j + (B : M) i j = 0
-    rw [ha i j hij, hb i j hij, add_zero]
-  smul_mem' := by
-    intro c A ha i j hij
-    change c • (A : M) i j = 0
-    rw [ha i j hij, smul_zero]
+  add_mem' := by intro A B ha hb i j hij; simp only [Matrix.add_apply, ha i j hij, hb i j hij,
+    add_zero]
+  smul_mem' := by intro c A ha i j hij; simp only [Matrix.smul_apply, ha i j hij, smul_zero]
   lie_mem' := by
     intro A B ha hb i j hij
-    change (((A : M) * (B : M) - (B : M) * (A : M)) : M) i j = 0
+    change (A * B - B * A) i j = 0
     rw [Matrix.sub_apply, mul_apply_eq_zero_of_support h _ _ ha hb i j hij,
       mul_apply_eq_zero_of_support h _ _ hb ha i j hij, sub_zero]
 
-/-- The sum of the adjoint weight spaces with nonnegative weight in
-the direction of the given real diagonal.
+/-- The negative-height matrices in the paired orthogonal Lie algebra.
 
 Blueprint: unitary_shimura.orthogonal_isotropic_root_spaces
 -/
-def orthogonalPairingBorel (h : J → ℝ) : LieSubalgebra ℂ L[opp] where
-  carrier := {A | ∀ i j, h i < h j → (A : M) i j = 0}
-  zero_mem' := by intro i j _; rfl
-  add_mem' := by
-    intro A B ha hb i j hij
-    change (A : M) i j + (B : M) i j = 0
-    rw [ha i j hij, hb i j hij, add_zero]
-  smul_mem' := by
-    intro c A ha i j hij
-    change c • (A : M) i j = 0
-    rw [ha i j hij, smul_zero]
-  lie_mem' := by
-    intro A B ha hb i j hij
-    change (((A : M) * (B : M) - (B : M) * (A : M)) : M) i j = 0
-    rw [Matrix.sub_apply, mul_apply_eq_zero_of_nonnegative_support h _ _ ha hb i j hij,
-      mul_apply_eq_zero_of_nonnegative_support h _ _ hb ha i j hij, sub_zero]
+def orthogonalPairingNegative (h : J → ℝ) : LieSubalgebra ℂ L[opp] :=
+  (matrixNegativeSupport h).comap (L[opp]).incl
 
-variable (hopp : Function.Involutive opp)
+/-- The nonnegative-height matrices in the paired orthogonal Lie algebra.
 
-include hopp in
+Blueprint: unitary_shimura.orthogonal_isotropic_root_spaces
+-/
+def orthogonalPairingBorel (h : J → ℝ) : LieSubalgebra ℂ L[opp] :=
+  (lieSubalgebraOfSubalgebra ℂ M (Matrix.blockTriangularSubalgebra ℂ ℂ
+    (fun i ↦ OrderDual.toDual (h i)))).comap (L[opp]).incl
+
 /-- The strictly negative and nonnegative parts of the paired orthogonal
 Lie algebra span the entire Lie algebra.
 
@@ -333,19 +309,37 @@ theorem orthogonalPairingNegative_sup_borel (h : J → ℝ) (hh : ∀ i, h (opp 
   intro A _
   let X : M := Matrix.of fun i j ↦ if h i < h j then (A : M) i j else 0
   have hX : X ∈ L[opp] := by
-    apply (mem_orthogonalPairingLieAlgebra_iff opp hopp X).mpr
-    have hA := (mem_orthogonalPairingLieAlgebra_iff opp hopp (A : M)).mp A.property
-    intro i j
-    change (if h (opp j) < h (opp i) then (A : M) (opp j) (opp i) else 0) =
-      -(if h i < h j then (A : M) i j else 0)
-    simp only [hh, neg_lt_neg_iff, hA]
-    split <;> simp
+    rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule]
+    have hA := A.property
+    rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule] at hA
+    ext i j
+    have hterm (k : J) :
+        (if h k < h i then (A : M) k i else 0) * orthogonalPairingMatrix opp k j =
+        if h (opp i) < h j then (A : M) k i * orthogonalPairingMatrix opp k j else 0 := by
+      by_cases hk : opp k = j
+      · have hk' := hh k
+        rw [hk] at hk'
+        have hc : h k < h i ↔ h (opp i) < h j := by
+          rw [hh]
+          constructor <;> intro hlt <;> linarith
+        simp only [orthogonalPairingMatrix, Matrix.of_apply, hk, ↓reduceIte, mul_one, hc]
+      · simp [orthogonalPairingMatrix, hk]
+    have hsum : (Xᵀ * orthogonalPairingMatrix opp) i j =
+        if h (opp i) < h j then ((A : M)ᵀ * orthogonalPairingMatrix opp) i j else 0 := by
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, X, Matrix.of_apply]
+      simp_rw [hterm]
+      split_ifs <;> simp
+    rw [hsum, hA, pairing_mul_apply, pairing_mul_apply]
+    change (if h (opp i) < h j then -(A : M) (opp i) j else 0) =
+      -(if h (opp i) < h j then (A : M) (opp i) j else 0)
+    split_ifs <;> simp
   let N : L[opp] := ⟨X, hX⟩
   refine Submodule.mem_sup.mpr ⟨N, ?_, A - N, ?_, by abel⟩
   · intro i j hij
     change (if h i < h j then (A : M) i j else 0) = 0
     rw [if_neg (not_lt_of_ge hij)]
   · intro i j hij
+    change h i < h j at hij
     change (A : M) i j - (if h i < h j then (A : M) i j else 0) = 0
     rw [if_pos hij, sub_self]
 
@@ -430,7 +424,7 @@ theorem orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace
     · have hx : (X : M) i j = 0 := by
         change (A : M) i j - Matrix.diagonal a i j = 0
         rcases lt_or_eq_of_le (le_of_not_gt hij) with h | h
-        · have hz : (A : M) i j = 0 := hA i j h
+        · have hz : (A : M) i j = 0 := hA h
           rw [hz, Matrix.diagonal_apply_ne _ (fun he ↦ (ne_of_lt h) (congrArg _ he)), sub_zero]
         · have he := hi h
           subst j

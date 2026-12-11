@@ -96,6 +96,8 @@ theorem isSmoothLocallyFinite_smoothFiniteCoinduced (hi : ContMDiff IK IG ∞ i)
     FiniteDimensional.of_injective (K := ℂ) (V := S.toSubmodule) (V₂ := T.toSubmodule) j hj
   refine ⟨S, hf, hS, ?_⟩
   let := hS
+  apply smoothFiniteRepresentation_change_realScalars (m₁ := S.toSubmodule.module')
+    hS S.toRepresentation
   apply (isSmoothFiniteRepresentation_iff_contMDiff hS S.toRepresentation
     (Module.finBasis ℂ S.toSubmodule).equivFun).mpr
   intro w

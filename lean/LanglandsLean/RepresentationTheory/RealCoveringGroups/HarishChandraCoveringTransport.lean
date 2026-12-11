@@ -73,6 +73,8 @@ theorem harishChandra_covering_transported_actions
     exact h.2.2.2.2.1 t Y w
   · intro X w
     obtain ⟨S, hw, hS, hs⟩ := h.2.2.1 w
+    have hs : IsSmoothFiniteRepresentation (I := Iₖ) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs
     let v : S.toSubmodule := ⟨w, hw⟩
     change smoothLocallyFiniteDifferential h.2.2.1 X (v : W) =
       d (c.symm (1 ⊗ₜ[ℝ] LieGroups.homLieDifferential (I := Iₖ) (J := I₁) (q.comp i) X)) (v : W)

@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexMatrixRealif
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticOrthogonalComplexAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitaryMatrixLogarithm
-import Mathlib.Algebra.Lie.Classical
 import Mathlib.Topology.Connected.PathConnected
 
 /-! # Skew-symmetric logarithms of orthogonal symplectic matrices
@@ -92,5 +91,26 @@ theorem pathConnectedSpace_symplecticOrthogonalSubgroup : PathConnectedSpace K :
       rw [heγ, one_smul, heZ]
     simpa only [h0, h1] using (PathConnectedSpace.joined (0 : ℝ) 1).map hq
   exact ⟨⟨1⟩, fun a b ↦ (hjoin a).symm.trans (hjoin b)⟩
+
+/-- A compact topology on the orthogonal symplectic group with continuous
+matrix entries is connected, since its matrix inclusion is an embedding.
+
+Blueprint: unitary_shimura.symplectic_orthogonal_complex_action
+-/
+theorem connectedSpace_symplecticOrthogonalSubgroup_of_continuous_entries
+    [TopologicalSpace K] [CompactSpace K]
+    (hc : ∀ i j, Continuous (fun g : K ↦ (g.val : R) i j)) : ConnectedSpace K := by
+  let f : K → R := fun g ↦ g.val.val
+  have hf : Continuous f := continuous_pi fun i ↦ continuous_pi fun j ↦ hc i j
+  have hr : IsPreconnected (Set.range f) := by
+    letI : TopologicalSpace K := TopologicalSpace.induced (fun g : K ↦ g.val)
+      (inferInstance : TopologicalSpace (Matrix.symplecticGroup ι ℝ))
+    letI : PathConnectedSpace K := pathConnectedSpace_symplecticOrthogonalSubgroup
+    exact (isConnected_range
+      (continuous_subtype_val.comp continuous_subtype_val : Continuous f)).isPreconnected
+  have he := hf.isClosedEmbedding (fun x y h ↦ Subtype.ext (Subtype.ext h))
+  apply connectedSpace_iff_univ.mpr
+  exact ⟨Set.univ_nonempty, he.isEmbedding.isInducing.isPreconnected_image.mp
+    (by simpa using hr)⟩
 
 end Langlands.RealCoveringGroups

@@ -44,6 +44,8 @@ theorem IsSmoothLocallyFinite.comp
   obtain ⟨S, hv, hS, hSm⟩ := hρ v
   let T : Subrepresentation (ρ.comp f) :=
     ⟨S.toSubmodule, fun k w hw ↦ S.apply_mem_toSubmodule (f k) hw⟩
-  exact ⟨T, hv, hS, hSm.comp f hf⟩
+  have hs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hSm
+  exact ⟨T, hv, hS, smoothFiniteRepresentation_change_realScalars hS T.toRepresentation (hs.comp f hf)⟩
 
 end Langlands.RealCoveringGroups

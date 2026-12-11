@@ -147,17 +147,19 @@ def normalizerTensorMultiplicityEquiv_of_descendedHom
   let c := normalizerMultiplicityEquiv_comp_of_map_eq H L p hp α η
   a.trans (b.trans c.symm)
 
-/-- Tensoring with the trivial first factor preserves the right action
-on the covering multiplicity. -/
-def representationTrivialLeftTensorEquiv (β : Representation k G Y) :
-    ((Representation.trivial k G k).tprod β).Equiv β := by
-  refine Representation.Equiv.mk (TensorProduct.lid k Y) ?_
-  intro g
-  apply TensorProduct.ext'
-  intro c y
-  change TensorProduct.lid k Y (c ⊗ₜ[k] β g y) =
-    β g (TensorProduct.lid k Y (c ⊗ₜ[k] y))
-  simp
+/-- Tensor equivalences pull back along homomorphisms with the same quotient action. -/
+-- Deliberately unmarked: this is the given tensor equivalence after pullback
+-- along the specified homomorphism of normalizers.
+def normalizerTensorEquiv_pullback {G' W : Type*} [Group G'] [Group W]
+    (H' : Subgroup G') [H'.Normal] (p : G' →* G)
+    (w : G ⧸ H →* W) (w' : G' ⧸ H' →* W)
+    (hw : ∀ g, w (QuotientGroup.mk (p g)) = w' (QuotientGroup.mk g))
+    (α : Representation k G X) (β : Representation k W Y) (ν : Representation k G Z)
+    (e : (normalizerTensorRepresentation H α (β.comp w)).Equiv ν) :
+    (normalizerTensorRepresentation H' (α.comp p) (β.comp w')).Equiv (ν.comp p) :=
+  Representation.Equiv.mk e.toLinearEquiv fun g ↦ by
+    simpa only [normalizerTensorRepresentation, MonoidHom.comp_apply,
+      Representation.tprod_apply, QuotientGroup.mk'_apply, hw] using e.isIntertwining' (p g)
 
 end Adjunction
 

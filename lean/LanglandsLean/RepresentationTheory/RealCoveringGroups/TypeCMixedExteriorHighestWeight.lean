@@ -1,17 +1,222 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMatrixHighestWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMixedExteriorTensor
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSphericalPhaseWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanMultiplicityContainment
+import Mathlib.Order.WellFounded
+import Mathlib.Algebra.Lie.Matrix
+import Mathlib.Data.Set.Finite.Lemmas
+import Mathlib.Data.Int.Interval
+import TauCeti.Algebra.Lie.Weights.Central
+import TauCeti.Algebra.Lie.Sl2.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilies
+import Mathlib.LinearAlgebra.Eigenspace.Matrix
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCTwoRowPetiteRealization
+import Mathlib.Data.Fin.Tuple.Sort
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalHermitianUniqueness
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteFamilyExhaustion
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterPetiteTypes
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
+import Mathlib.Order.Interval.Finset.Fin
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticHighestWeightShift
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCartanConstituents
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
 
-/-! # Phase weights of the compact symplectic mixed exterior tensor -/
+/-! # Symplectic exterior highest weights and petite compact types
+
+Home node: unitary_shimura.type_c_symplectic_petite_table.
+
+Let $K=\operatorname{Sp}(2n,\mathbb R)\cap\operatorname O(2n)$ and let
+$M$ be its diagonal sign subgroup. The spherical Weyl multiplicity of
+$\tau$ is $\operatorname{Hom}_M(\tau,1)$, with the contragredient normalizer
+action. Positive roots are upper triangular in the complexified compact
+Lie algebra, with imaginary coordinate phase tangents corresponding to
+the diagonal matrix units.
+-/
 
 noncomputable section
 
-open Matrix Module Set
-open scoped BigOperators TensorProduct Manifold ContDiff MonoidAlgebra
+open Matrix Module Set Representation
+open scoped BigOperators TensorProduct Manifold ContDiff MonoidAlgebra Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 5500000
+set_option quotPrecheck false
+
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] LieRing.ofAssociativeRing
+
+
+local instance symplecticExteriorTensorModule {ι : Type} [Fintype ι] (j : ℕ) :
+    Module ℂ ((⋀[ℂ]^j (ι → ℂ)) ⊗[ℂ] (⋀[ℂ]^j (ι → ℂ))) := TensorProduct.instModule
+local instance symplecticExteriorTensorAddCommGroup {ι : Type} [Fintype ι] (j : ℕ) :
+    AddCommGroup ((⋀[ℂ]^j (ι → ℂ)) ⊗[ℂ] (⋀[ℂ]^j (ι → ℂ))) := Module.addCommMonoidToAddCommGroup ℂ
+
+section MatrixWeightFacts
+
+variable {ι V : Type*} [Fintype ι] [LinearOrder ι]
+
+local notation "L" => Matrix ι ι ℂ
+
+/-- The upper triangular matrix Lie subalgebra. -/
+-- Deliberately unmarked: this is the standard upper triangular matrix Lie subalgebra.
+def matrixUpperTriangular : LieSubalgebra ℂ L :=
+  lieSubalgebraOfSubalgebra ℂ L (Matrix.blockTriangularSubalgebra ℂ ℂ (id : ι → ι))
+
+/-- The strictly lower triangular matrix Lie subalgebra. -/
+-- Deliberately unmarked: this is the standard strictly lower triangular matrix Lie subalgebra.
+def matrixStrictLower : LieSubalgebra ℂ L :=
+  matrixNegativeSupport (fun i : ι ↦ OrderDual.toDual i)
+
+/-- The strictly lower and upper triangular matrices span the full matrix algebra. -/
+theorem matrixStrictLower_sup_upperTriangular :
+    (matrixStrictLower (ι := ι)).toSubmodule ⊔ (matrixUpperTriangular (ι := ι)).toSubmodule = ⊤ := by
+  apply top_unique; intro A _
+  let N : L := Matrix.of (fun i j ↦ if j < i then A i j else 0)
+  refine Submodule.mem_sup.mpr ⟨N, ?_, A - N, ?_, by abel⟩
+  · intro i j h; change i ≤ j at h; simp [N, not_lt_of_ge h]
+  · intro i j h; change j < i at h; simp [N, h]
+
+omit [Fintype ι] in
+private theorem single_eq_smul_one (i j : ι) (c : ℂ) :
+    Matrix.single i j c = c • Matrix.single i j (1 : ℂ) := by
+  rw [Matrix.smul_single, smul_eq_mul, mul_one]
+
+variable [AddCommGroup V] [Module ℂ V] [LieRingModule (Matrix ι ι ℂ) V]
+  [LieModule ℂ (Matrix ι ι ℂ) V]
+
+/-- A matrix unit shifts a simultaneous diagonal weight by the corresponding
+coordinate difference.
+
+Blueprint: unitary_shimura.type_c_phase_highest_weights
+-/
+theorem matrixSingle_lie_of_diagonalWeight
+    (m : ι → ℤ) (v : V) (hv : ∀ k, ⁅Matrix.single k k (1 : ℂ), v⁆ = (m k : ℂ) • v)
+    (i j k : ι) :
+    ⁅Matrix.single k k (1 : ℂ), ⁅Matrix.single i j (1 : ℂ), v⁆⁆ =
+      (((m + Pi.single i (1 : ℤ) - Pi.single j (1 : ℤ) : ι → ℤ) k : ℤ) : ℂ) •
+        ⁅Matrix.single i j (1 : ℂ), v⁆ := by
+  have h := matrixDiagonal_lie_single (Pi.single k (1 : ℂ)) i j 1
+  rw [Matrix.diagonal_single] at h; rw [leibniz_lie, h, hv, smul_lie, lie_smul, ← add_smul]; congr 1
+  simp only [Pi.sub_apply, Pi.add_apply, Int.cast_sub, Int.cast_add]
+  by_cases hik : i = k <;> by_cases hjk : j = k <;>
+    simp [hik, hjk, eq_comm] <;> ring
+
+local notation "E[" i "," j "]" => Matrix.single i j (1 : ℂ)
+
+/-- Every occurring integral weight of total zero in a finite-dimensional
+matrix Lie algebra module yields a nonzero zero-weight vector in the same submodule.
+
+Blueprint: unitary_shimura.type_c_phase_highest_weights
+-/
+theorem exists_matrix_zeroWeight_of_total_zero [Module.Finite ℂ V]
+    (m : ι → ℤ) (ht : ∑ i, m i = 0)
+    (U : LieSubmodule ℂ (Matrix ι ι ℂ) V) (v : V) (hv : v ≠ 0) (hvU : v ∈ U)
+    (hD : ∀ i, ⁅E[i,i], v⁆ = (m i : ℂ) • v) :
+    ∃ u : V, u ∈ U ∧ u ≠ 0 ∧ ∀ i : ι, ⁅E[i,i], u⁆ = 0 := by
+  classical
+  let W := {m : ι → ℤ // (∑ i, m i = 0) ∧
+    ∃ x ∈ U, x ≠ 0 ∧ ∀ i, ⁅E[i,i], x⁆ = (m i : ℂ) • x}
+  letI : Nonempty W := ⟨⟨m, ht, v, hvU, hv, hD⟩⟩
+  let energy (w : W) := ∑ i, (w.val i).toNat
+  let q := Function.argmin energy
+  obtain ⟨x, hxU, hx, hdiag⟩ := q.property.2
+  refine ⟨x, hxU, hx, ?_⟩
+  suffices hq : q.val = 0 by intro i; simpa [hq] using hdiag i
+  by_contra hq
+  have hn : ∃ i ∈ (Finset.univ : Finset ι), q.val i ≠ 0 := by
+    simpa only [Finset.mem_univ, true_and, Pi.zero_apply] using Function.ne_iff.mp hq
+  obtain ⟨i, _, hi⟩ := Finset.exists_pos_of_sum_zero_of_exists_nonzero q.val q.property.1 hn
+  obtain ⟨j, _, hj⟩ := Finset.exists_pos_of_sum_zero_of_exists_nonzero
+    (fun i ↦ -q.val i)
+    (by simpa only [Finset.sum_neg_distrib, neg_zero] using congrArg Neg.neg q.property.1)
+    (by simpa only [neg_ne_zero] using hn)
+  have hj : q.val j < 0 := neg_pos.mp hj
+  have hij : i ≠ j := by intro h; subst j; omega
+  let y := ⁅E[j,i], x⁆
+  have hy : y ≠ 0 := by
+    intro hy
+    have hp : (TauCeti.isSl2Triple_matrix_single i j hij).symm.HasPrimitiveVectorWith
+        x ((q.val j - q.val i : ℤ) : ℂ) := ⟨hx, by
+          rw [neg_lie, sub_lie, hdiag, hdiag, Int.cast_sub, sub_smul, neg_sub], hy⟩
+    obtain ⟨k, hk⟩ := hp.exists_nat
+    have hk' : q.val j - q.val i = (k : ℤ) := by exact_mod_cast hk
+    omega
+  let w := q.val + Pi.single j (1 : ℤ) - Pi.single i (1 : ℤ)
+  have hw : ∑ l, w l = 0 := by
+    simp [w, Finset.sum_add_distrib, Finset.sum_sub_distrib, q.property.1, Pi.single_apply]
+  let q' : W := ⟨w, hw, y, U.lie_mem hxU, hy,
+    matrixSingle_lie_of_diagonalWeight q.val x hdiag j i⟩
+  apply Function.not_lt_argmin energy q'
+  change (∑ l, (w l).toNat) < ∑ l, (q.val l).toNat
+  apply Finset.sum_lt_sum
+  · intro l _
+    simp only [w, Pi.add_apply, Pi.sub_apply, Pi.single_apply]
+    split_ifs <;> subst_vars <;> first | contradiction | omega
+  · refine ⟨i, Finset.mem_univ _, ?_⟩
+    simp [w, hij, hij.symm, Pi.single_apply]
+    omega
+
+/-- A diagonal matrix acts on a joint diagonal eigenvector by its diagonal character. -/
+theorem matrixDiagonal_lie_of_diagonalWeight (a : ι → ℝ) (m : ι → ℤ) (x : V)
+    (hv : ∀ i, ⁅Matrix.single i i (1 : ℂ), x⁆ = (m i : ℂ) • x) :
+    ⁅diagonal (fun i ↦ (a i : ℂ)), x⁆ = (∑ i, (a i : ℂ) * (m i : ℂ)) • x := by
+  rw [← Matrix.sum_single_eq_diagonal, sum_lie, Finset.sum_smul]; apply Finset.sum_congr rfl
+  intro i _; rw [single_eq_smul_one, smul_lie, hv, smul_smul]
+
+/-- The central identity matrix gives the same total on every occurring
+diagonal weight of an irreducible matrix Lie algebra module.
+
+Blueprint: unitary_shimura.type_c_phase_highest_weights
+-/
+theorem matrix_diagonalWeight_total_eq [LieModule.IsIrreducible ℂ L V]
+    (m m' : ι → ℤ) (v v' : V) (hv : v ≠ 0) (hv' : v' ≠ 0)
+    (hD : ∀ i, ⁅Matrix.single i i (1 : ℂ), v⁆ = (m i : ℂ) • v)
+    (hD' : ∀ i, ⁅Matrix.single i i (1 : ℂ), v'⁆ = (m' i : ℂ) • v') :
+    ∑ i, m i = ∑ i, m' i := by
+  let z : LieAlgebra.center ℂ L := ⟨1,
+    (LieModule.mem_maxTrivSubmodule ℂ L L (1 : L)).mpr (by
+      intro X; simp [Ring.lie_def])⟩
+  have hsum (w : ι → ℤ) (x : V)
+      (hw : ∀ i, ⁅Matrix.single i i (1 : ℂ), x⁆ = (w i : ℂ) • x) :
+      ⁅(z : L), x⁆ = ((∑ i, w i : ℤ) : ℂ) • x := by
+    simpa [z, Int.cast_sum] using matrixDiagonal_lie_of_diagonalWeight (fun _ ↦ 1) w x hw
+  have H := TauCeti.forall_lie_eq_smul_of_lie_eq_smul ℂ L V z hv (hsum m v hD) v'
+  exact_mod_cast smul_left_injective ℂ hv' (H.symm.trans (hsum m' v' hD'))
+
+/-- The upper triangular character determined by the diagonal weight and vanishing upper units. -/
+theorem matrixUpperTriangular_lie_of_diagonalWeight (m : ι → ℤ) (v : V)
+    (hv : ∀ i, ⁅Matrix.single i i (1 : ℂ), v⁆ = (m i : ℂ) • v)
+    (hkill : ∀ i j : ι, i < j → ⁅Matrix.single i j (1 : ℂ), v⁆ = 0)
+    (B : L) (hB : B ∈ (matrixUpperTriangular (ι := ι))) :
+    ⁅B, v⁆ = (∑ i, B i i * (m i : ℂ)) • v := by
+  conv_lhs => rw [Matrix.matrix_eq_sum_single B]
+  rw [sum_lie, Finset.sum_smul]; apply Finset.sum_congr rfl; intro i _
+  rw [sum_lie, Finset.sum_eq_single i]
+  · rw [single_eq_smul_one, smul_lie, hv, smul_smul]
+  · intro j _ hij
+    rcases lt_or_gt_of_ne hij with h | h
+    · rw [show B i j = 0 from hB h, Matrix.single_zero, zero_lie]
+    · rw [single_eq_smul_one, smul_lie, hkill i j h, smul_zero]
+  · simp
+
+/-- The strictly lower triangular matrices have the indicated negative adjoint weights. -/
+theorem matrixStrictLower_le_iSup_diagonal (a : ι → ℝ) : (matrixStrictLower (ι := ι)).toSubmodule ≤
+      ⨆ ij : {ij : ι × ι // ij.2 < ij.1},
+        (LieModule.toEnd ℂ L L (diagonal (fun i ↦ (a i : ℂ)))).eigenspace
+          (-((a ij.val.2 : ℂ) - (a ij.val.1 : ℂ))) := by
+  intro X hX; rw [Matrix.matrix_eq_sum_single X]; apply Submodule.sum_mem; intro i _
+  apply Submodule.sum_mem; intro j _
+  by_cases h : j < i
+  · apply Submodule.mem_iSup_of_mem (⟨(i, j), h⟩ : {ij : ι × ι // ij.2 < ij.1})
+    apply Module.End.mem_eigenspace_iff.mpr
+    change ⁅diagonal (fun i ↦ (a i : ℂ)), Matrix.single i j (X i j)⁆ = -((a j : ℂ) - (a i : ℂ)) • _
+    rw [matrixDiagonal_lie_single, neg_sub]
+  · have hz : X i j = 0 := hX i j (le_of_not_gt h)
+    rw [hz, Matrix.single_zero]; exact Submodule.zero_mem _
+
+end MatrixWeightFacts
+
+section MixedExteriorWeights
 
 variable {ι : Type} [Fintype ι] [LinearOrder ι]
 
@@ -24,46 +229,19 @@ local notation "β" => (typeCCompactCoordinatePhase (ι := ι))
 local notation "b[" j "]" => Basis.tensorProduct
   (Basis.exteriorPower j (Pi.basisFun ℂ ι)) (Basis.exteriorPower j (Pi.basisFun ℂ ι))
 
-local instance mixedHighestWeightTensorModule (j : ℕ) : Module ℂ V[j] := TensorProduct.instModule
-local instance mixedHighestWeightTensorAddCommGroup (j : ℕ) : AddCommGroup V[j] := Module.addCommMonoidToAddCommGroup ℂ
-
-omit [Fintype ι] in
-/-- The sum of a coordinate indicator over an exterior subset is its membership indicator. -/
-theorem typeC_sum_coordinateIndicator (j : ℕ) (p : ι) (S : powersetCard ι j) :
-    (∑ i, if powersetCard.ofFinEmbEquiv.symm S i = p then (1 : ℤ) else 0) =
-      if p ∈ S.val then 1 else 0 := by
-  classical
-  let e := powersetCard.ofFinEmbEquiv.symm S
-  change (∑ i, if e i = p then (1 : ℤ) else 0) = _
-  by_cases hp : p ∈ S.val
-  · obtain ⟨i, hi⟩ := (powersetCard.mem_range_ofFinEmbEquiv_symm_iff_mem S p).mpr hp
-    change e i = p at hi
-    rw [if_pos hp, ← hi]
-    simp only [e.injective.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  · have hn (i : Fin j) : e i ≠ p := fun h ↦
-      hp ((powersetCard.mem_range_ofFinEmbEquiv_symm_iff_mem S p).mp ⟨i,h⟩)
-    simp [hn, hp]
-
 /-- The conjugate defining action negates the weight of a coordinate phase. -/
 theorem typeC_conjugateCoordinatePhase_weight (p : ι) (t : ℝ) (i : ι) :
     (Q (β p t)).toLin' (Pi.basisFun ℂ ι i) =
       Complex.exp (((-(if i = p then (1 : ℤ) else 0) : ℤ) : ℂ) *
         Complex.I * (t : ℂ)) • Pi.basisFun ℂ ι i := by
-  have h := typeCCoordinateRotation_weights p t i
-  change (C (β p t)).toLin' (Pi.basisFun ℂ ι i) = _ at h
-  have hc := congrArg (fun v : ι → ℂ ↦ fun a ↦ (starRingEnd ℂ) (v a)) h
-  have hreal (a : ι) : (starRingEnd ℂ) (Pi.basisFun ℂ ι i a) = Pi.basisFun ℂ ι i a := by
-    by_cases ha : a = i <;> simp [Pi.basisFun_apply, ha]
   funext a
-  have he := congrFun hc a
-  rw [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, map_sum] at he
-  simp only [Pi.smul_apply, smul_eq_mul, map_mul, hreal, ← Complex.exp_conj,
-    Complex.conj_I, Complex.conj_ofReal, map_intCast] at he
-  change ∑ j, (starRingEnd ℂ) (C (β p t) a j) * (Pi.basisFun ℂ ι i) j = _
-  rw [he]
-  simp [mul_neg, neg_mul, smul_eq_mul]
+  have h := congrArg (starRingEnd ℂ) (congrFun (typeCCoordinateRotation_weights p t i) a)
+  by_cases hai : a = i <;> by_cases hip : i = p <;>
+    simpa [typeCConjugateComplexMatrix, typeCCompactCoordinatePhase, typeCCompactPhases,
+      Matrix.toLin'_apply, Pi.basisFun_apply, Matrix.mulVec_single_one,
+      Matrix.col_apply, Pi.single_apply, hai, hip, apply_ite, map_mul,
+      ← Complex.exp_conj, mul_neg, neg_mul] using h
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A mixed exterior basis tensor has phase weight equal to the indicator
 of the second subset minus the indicator of the first subset.
 
@@ -116,10 +294,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
   [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)]
 
-local instance mixedHighestWeightTensorRealModule (j : ℕ) : Module ℝ V[j] := Module.restrictScalars ℝ ℂ V[j]
-local instance mixedHighestWeightTensorScalarTower (j : ℕ) : IsScalarTower ℝ ℂ V[j] := IsScalarTower.restrictScalars ℝ ℂ V[j]
-
-set_option backward.isDefEq.respectTransparency false in
 /-- The actual differential of a coordinate phase has the weight of the
 mixed exterior basis tensor.
 
@@ -134,134 +308,11 @@ theorem typeC_mixedExteriorTensor_differential_phase_basis (j : ℕ)
     finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
       (typeCCompactCoordinatePhase_zero p)) (b[j] (S,T)) =
         (-Complex.I * (m : ℂ)) • b[j] (S,T) := by
-  let := hV
   intro m
-  let v := b[j] (S,T)
-  let e := (Module.finBasis ℂ V[j]).equivFun
-  let ρ := symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j
-  have hd := orbit_hasDerivAt_zero hV ρ hρ e (β p) hp (typeCCompactCoordinatePhase_zero p) v
-  let c : ℂ := -Complex.I * (m : ℂ)
-  have hf : (fun t ↦ e (ρ (β p t) v)) = fun t : ℝ ↦ Complex.exp (c * (t : ℂ)) • e v := by
-    funext t
-    rw [show ρ (β p t) v = Complex.exp (c * (t : ℂ)) • v from
-      typeC_mixedExteriorTensor_apply_phase_basis j S T p t, map_smul]
-  rw [hf] at hd
-  have ht : HasDerivAt (fun t : ℝ ↦ (t : ℂ)) 1 0 := Complex.ofRealCLM.hasDerivAt
-  have hc : HasDerivAt (fun t : ℝ ↦ Complex.exp (c * (t : ℂ))) c 0 := by
-    simpa using (ht.const_mul c).cexp
-  apply e.injective
-  rw [map_smul]
-  exact hd.unique (hc.smul_const (e v))
+  exact finiteRepresentationDifferential_apply_of_exponential_curve hV _ hρ (β p) hp
+    (typeCCompactCoordinatePhase_zero p) (b[j] (S,T)) (-Complex.I * (m : ℂ))
+    (typeC_mixedExteriorTensor_apply_phase_basis j S T p)
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem mixedExteriorTensor_weight_of_nonzero_coefficient (j : ℕ)
-    (hV : Module.Finite ℂ V[j])
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV
-      (symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j))
-    (hs : ∀ p, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β p))
-    (m : ι → ℤ) (v : V[j])
-    (he : ∀ p, finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
-      (typeCCompactCoordinatePhase_zero p)) v = (-Complex.I * (m p : ℂ)) • v)
-    (S T : powersetCard ι j) (hST : b[j].repr v (S,T) ≠ 0) :
-    ∀ p, m p = (if p ∈ T.val then 1 else 0) - (if p ∈ S.val then 1 else 0) := by
-  let b := b[j]
-  intro p
-  let D := finiteRepresentationDifferential hV _ hρ
-    (rootCompactGenerator (β p) (typeCCompactCoordinatePhase_zero p))
-  let c : ℤ := (if p ∈ T.val then 1 else 0) - (if p ∈ S.val then 1 else 0)
-  have hcoord : (b.coord (S,T)).comp D = (-Complex.I * (c : ℂ)) • b.coord (S,T) := by
-    apply b.ext
-    intro a
-    rcases a with ⟨U,W⟩
-    rw [LinearMap.comp_apply, show D (b (U,W)) = _ from
-      typeC_mixedExteriorTensor_differential_phase_basis j hV hρ p (hs p) U W, map_smul,
-      LinearMap.smul_apply]
-    by_cases h : (U,W) = (S,T)
-    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h
-      rfl
-    · have hz : b.coord (S,T) (b (U,W)) = 0 := by simp [Basis.coord_apply, Ne.symm h]
-      rw [hz, smul_zero, smul_zero]
-  have hv' := congrArg (b.coord (S,T)) (he p)
-  change ((b.coord (S,T)).comp D) v = _ at hv'
-  rw [hcoord, LinearMap.smul_apply, map_smul] at hv'
-  have hc := mul_right_cancel₀ hST hv'
-  have hc' := mul_left_cancel₀ (neg_ne_zero.mpr Complex.I_ne_zero) hc
-  exact Int.cast_injective hc'.symm
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A simultaneous phase eigenvector with a weight outside the mixed
-exterior basis weights vanishes. -/
-private theorem mixedExteriorTensor_exists_basis_weight (j : ℕ)
-    (hV : Module.Finite ℂ V[j])
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV
-      (symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j))
-    (hs : ∀ p, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β p))
-    (m : ι → ℤ) (v : V[j]) (hv : v ≠ 0)
-    (he : ∀ p, finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
-      (typeCCompactCoordinatePhase_zero p)) v = (-Complex.I * (m p : ℂ)) • v) :
-    ∃ S T : powersetCard ι j, ∀ p, m p =
-      (if p ∈ T.val then 1 else 0) - (if p ∈ S.val then 1 else 0) := by
-  let b := b[j]
-  have hne : ∃ a, b.repr v a ≠ 0 := by
-    by_contra! h
-    apply hv
-    apply b.repr.injective
-    apply Finsupp.ext
-    intro a
-    rw [LinearEquiv.map_zero, Finsupp.zero_apply]
-    exact h a
-  obtain ⟨⟨S,T⟩, hST⟩ := hne
-  exact ⟨S, T, mixedExteriorTensor_weight_of_nonzero_coefficient j hV hρ hs m v he S T hST⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- If the positive and negative supports each have the full exterior
-degree, the simultaneous phase weight space is the line spanned by their
-mixed exterior tensor.
-
-Blueprint: unitary_shimura.type_c_mixed_exterior_tensor
--/
-theorem typeC_mixedExteriorTensor_phaseWeight_mem_span (j : ℕ)
-    (hV : Module.Finite ℂ V[j])
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV
-      (symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j))
-    (hs : ∀ p, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β p))
-    (m : ι → ℤ) (S T : powersetCard ι j)
-    (hS : ∀ p, p ∈ S.val ↔ m p = -1) (hT : ∀ p, p ∈ T.val ↔ m p = 1)
-    (v : V[j]) (he : ∀ p, finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
-      (typeCCompactCoordinatePhase_zero p)) v = (-Complex.I * (m p : ℂ)) • v) :
-    v ∈ ℂ ∙ b[j] (S,T) := by
-  let b := b[j]
-  have hzero (U W : powersetCard ι j) (h : (U,W) ≠ (S,T)) : b.repr v (U,W) = 0 := by
-    by_contra hn
-    have hw := mixedExteriorTensor_weight_of_nonzero_coefficient j hV hρ hs m v he U W hn
-    have hsu : S.val ⊆ U.val := by
-      intro p hp
-      have h' := hw p
-      rw [(hS p).mp hp] at h'
-      by_contra hnp
-      rw [if_neg hnp, sub_zero] at h'
-      split at h' <;> omega
-    have htw : T.val ⊆ W.val := by
-      intro p hp
-      have h' := hw p
-      rw [(hT p).mp hp] at h'
-      by_contra hnp
-      rw [if_neg hnp] at h'
-      split at h' <;> omega
-    have hUS : S = U := Subtype.ext (Finset.eq_of_subset_of_card_le hsu
-      (by rw [powersetCard.card_eq S, powersetCard.card_eq U]))
-    have hWT : T = W := Subtype.ext (Finset.eq_of_subset_of_card_le htw
-      (by rw [powersetCard.card_eq T, powersetCard.card_eq W]))
-    exact h (Prod.ext hUS.symm hWT.symm)
-  apply Submodule.mem_span_singleton.mpr
-  refine ⟨b.repr v (S,T), ?_⟩
-  apply b.repr.injective
-  apply Finsupp.ext
-  rintro ⟨U,W⟩
-  rw [map_smul, Basis.repr_self, Finsupp.smul_apply]
-  by_cases h : (U,W) = (S,T)
-  · rw [h, Finsupp.single_eq_same, smul_eq_mul, mul_one]
-  · rw [Finsupp.single_eq_of_ne h, smul_zero, hzero U W h]
 
 omit [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
   [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)] in
@@ -281,40 +332,28 @@ private theorem mixedExteriorTensor_positive_shift_excluded
   rw [← h i] at hi
   rw [← h j] at hj
   simp only [Pi.single_eq_same, Pi.single_eq_of_ne hij, Pi.single_eq_of_ne hij.symm] at hi hj
-  have hzi : m i = 0 := by
-    have hmi := hm i
-    have hmj := hm j
+  obtain ⟨hzi, hzj⟩ : m i = 0 ∧ m j = 0 := by
     rw [abs_le] at hi hj
-    omega
-  have hzj : m j = 0 := by
-    have hmj := hm j
-    rw [abs_le] at hj
     omega
   let P := Finset.univ.filter fun p ↦ m p = 1
   have hsub : insert i P ⊆ T.val := by
     intro p hp
-    rcases Finset.mem_insert.mp hp with rfl | hp
-    · have he := h p
-      simp only [hzi, Pi.single_eq_same, Pi.single_eq_of_ne hij, zero_add, sub_zero] at he
-      by_contra hn
-      rw [if_neg hn] at he
-      split at he <;> omega
-    · have hp' : m p = 1 := (Finset.mem_filter.mp hp).2
-      have hpi : p ≠ i := fun he ↦ by rw [he, hzi] at hp'; omega
-      have hpj : p ≠ j := fun he ↦ by rw [he, hzj] at hp'; omega
-      have he := h p
-      simp only [hp', Pi.single_eq_of_ne hpi, Pi.single_eq_of_ne hpj, add_zero, sub_zero] at he
-      by_contra hn
-      rw [if_neg hn] at he
-      split at he <;> omega
+    have he := h p
+    have hp' : p = i ∨ m p = 1 := by simpa only
+      [Finset.mem_insert, P, Finset.mem_filter, Finset.mem_univ, true_and] using hp
+    by_contra hn
+    by_cases hpi : p = i
+    · subst p
+      simp [Pi.single_apply, hij, Ne.symm hij, hzi, hn] at he <;> split_ifs at he <;> omega
+    · have hmp : m p = 1 := hp'.resolve_left hpi
+      have hpj : p ≠ j := by intro hpj; subst p; omega
+      simp [Pi.single_apply, hpi, Ne.symm hpi, hpj, Ne.symm hpj, hmp, hn] at he <;>
+        split_ifs at he <;> omega
   have hc := Finset.card_le_card hsub
   rw [Finset.card_insert_of_notMem (by simp [P, hzi]), show P.card = k from hcard,
     powersetCard.card_eq T] at hc
   omega
 
-attribute [local instance] LieRing.ofAssociativeRing
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Every decreasing integral weight with exactly $k+1$ entries of each
 sign and remaining entries zero is a highest weight of the mixed exterior
 contraction kernel, with respect to the diagonal phase convention.
@@ -363,143 +402,18 @@ theorem exists_typeC_mixedExterior_highestWeight_basis
   have hw (p : ι) : d (Matrix.single p p 1) (d (Matrix.single i j 1) v) =
       (w p : ℂ) • d (Matrix.single i j 1) v :=
     matrixSingle_lie_of_diagonalWeight m v hvD i j p
-  have hw' (p : ι) : finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
-      (typeCCompactCoordinatePhase_zero p)) (d (Matrix.single i j 1) v) =
-        (-Complex.I * (w p : ℂ)) • d (Matrix.single i j 1) v := by
-    have hh := hw p
-    rw [hd] at hh
-    have he := congrArg (fun u : V[k+1] ↦ -Complex.I • u) hh
-    simpa only [smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul] using he
-  obtain ⟨U,V,hUV⟩ := mixedExteriorTensor_exists_basis_weight (k+1) hV hρ hs w _ hne hw'
+  obtain ⟨⟨U,V⟩, hUV⟩ := Finsupp.ne_iff.mp (b[k+1].repr.map_ne_zero_iff.mpr hne)
+  have hweight (p : ι) : w p = (if p ∈ V.val then 1 else 0) - (if p ∈ U.val then 1 else 0) :=
+    Int.cast_injective (eigenvalue_eq_of_basis_coefficient b[k+1] (d (Matrix.single p p 1))
+      (fun a ↦ (((if p ∈ a.2.val then (1 : ℤ) else 0) -
+        (if p ∈ a.1.val then 1 else 0) : ℤ) : ℂ))
+      (fun a ↦ by
+        rw [hd, typeC_mixedExteriorTensor_differential_phase_basis (k+1) hV hρ p (hs p) a.1 a.2]
+        simp only [smul_smul, ← mul_assoc, mul_neg, Complex.I_mul_I, neg_neg, one_mul])
+      _ _ (hw p) (U,V) hUV).symm
   exact mixedExteriorTensor_positive_shift_excluded (k+1) m hm hp i j hij.ne (hm' hij.le)
-    U V hUV
+    U V hweight
 
-set_option backward.isDefEq.respectTransparency false in
-/-- In positive exterior degree, the mixed contraction kernel contains
-a highest-weight vector of each allowed dominant weight, and the
-ambient phase space of that weight is its line.
-
-Blueprint: unitary_shimura.type_c_mixed_exterior_tensor
--/
-theorem exists_typeC_mixedExterior_highestWeight_line
-    (k : ℕ) (hV : Module.Finite ℂ V[k+1])
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV
-      (symplecticCompactMixedExteriorTensorRepresentation (ι := ι) (k+1)))
-    (hs : ∀ p, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β p))
-    (d : Matrix ι ι ℂ →ₗ⁅ℂ⁆ Module.End ℂ V[k+1])
-    (hd : ∀ i v, d (Matrix.single i i 1) v = Complex.I • finiteRepresentationDifferential
-      hV _ hρ (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) v)
-    (m : ι → ℤ) (hm : ∀ p, m p = -1 ∨ m p = 0 ∨ m p = 1) (hm' : Antitone m)
-    (hp : (Finset.univ.filter fun p ↦ m p = 1).card = k+1)
-    (hn : (Finset.univ.filter fun p ↦ m p = -1).card = k+1) :
-    ∃ v : V[k+1], v ≠ 0 ∧ v ∈ (typeC_mixedExteriorTensorContraction k).ker ∧
-      (∀ p, d (Matrix.single p p 1) v = (m p : ℂ) • v) ∧
-      (∀ i j : ι, i < j → d (Matrix.single i j 1) v = 0) ∧
-      ∀ u : V[k+1], (∀ p, d (Matrix.single p p 1) u = (m p : ℂ) • u) → u ∈ ℂ ∙ v := by
-  obtain ⟨v, hv, hker, hD, hU⟩ :=
-    exists_typeC_mixedExterior_highestWeight_basis k hV hρ hs d hd m hm hm' hp hn
-  let S : powersetCard ι (k+1) := ⟨_, hn⟩
-  let T : powersetCard ι (k+1) := ⟨_, hp⟩
-  have hS (p : ι) : p ∈ S.val ↔ m p = -1 := by simp [S]
-  have hT (p : ι) : p ∈ T.val ↔ m p = 1 := by simp [T]
-  have hphase (x : V[k+1]) (hx : ∀ p, d (Matrix.single p p 1) x = (m p : ℂ) • x)
-      (p : ι) : finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
-        (typeCCompactCoordinatePhase_zero p)) x = (-Complex.I * (m p : ℂ)) • x := by
-    have he := hx p
-    rw [hd] at he
-    have he' := congrArg (fun y : V[k+1] ↦ -Complex.I • y) he
-    simpa only [smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul] using he'
-  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp
-    (typeC_mixedExteriorTensor_phaseWeight_mem_span (k+1) hV hρ hs m S T hS hT v (hphase v hD))
-  have hc0 : c ≠ 0 := fun h ↦ hv (by simpa [h] using hc.symm)
-  refine ⟨v, hv, hker, hD, hU, fun u hu ↦ ?_⟩
-  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp
-    (typeC_mixedExteriorTensor_phaseWeight_mem_span (k+1) hV hρ hs m S T hS hT u (hphase u hu))
-  apply Submodule.mem_span_singleton.mpr
-  refine ⟨a / c, ?_⟩
-  rw [← hc, smul_smul, div_mul_cancel₀ _ hc0, ha]
-
-section CompactSummand
-
-variable [IsTopologicalGroup ↥(symplecticOrthogonalSubgroup ι)]
-  [CompactSpace ↥(symplecticOrthogonalSubgroup ι)] [T2Space ↥(symplecticOrthogonalSubgroup ι)]
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- A nonzero vector in a one-dimensional mixed exterior phase space is
-contained in an irreducible compact subrepresentation of its compact span.
-
-Blueprint: unitary_shimura.type_c_mixed_exterior_tensor
--/
-theorem exists_typeC_irreducible_mixedExteriorSubmodule_of_phaseLine
-    (j : ℕ) (hV : Module.Finite ℂ V[j])
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV
-      (symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j))
-    (m : ι → ℤ)
-    (v : V[j]) (hv : v ≠ 0)
-    (he : ∀ p, finiteRepresentationDifferential hV _ hρ (rootCompactGenerator (β p)
-      (typeCCompactCoordinatePhase_zero p)) v = (-Complex.I * (m p : ℂ)) • v)
-    (hline : ∀ w : V[j], (∀ p, finiteRepresentationDifferential hV _ hρ
-      (rootCompactGenerator (β p) (typeCCompactCoordinatePhase_zero p)) w =
-        (-Complex.I * (m p : ℂ)) • w) → w ∈ ℂ ∙ v) :
-    let ρ := symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j
-    ∃ S : Submodule ℂ[↥KC] ρ.asModule, IsSimpleModule ℂ[↥KC] S ∧
-      ρ.asModuleEquiv.symm v ∈ S ∧ S ≤ ℂ[↥KC] ∙ ρ.asModuleEquiv.symm v := by
-  let ρ := symplecticCompactMixedExteriorTensorRepresentation (ι := ι) j
-  let x := ρ.asModuleEquiv.symm v
-  let R := ℂ[↥KC]
-  let L := R ∙ x
-  let : IsSemisimpleModule R ρ.asModule :=
-    (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule ρ).mp
-      (isSemisimpleRepresentation_of_smoothFinite hV ρ hρ)
-  have hL : L ≠ ⊥ := by
-    intro h
-    have hx : x ∈ L := Submodule.mem_span_singleton_self x
-    rw [h, Submodule.mem_bot] at hx
-    exact hv (ρ.asModuleEquiv.symm.injective (by simpa [x] using hx))
-  obtain ⟨S, hS, hsimple⟩ := (IsSemisimpleModule.eq_bot_or_exists_simple_le L).resolve_left hL
-  let : IsSimpleModule R S := hsimple
-  let : Nontrivial S := IsSimpleModule.nontrivial R S
-  obtain ⟨T,hT⟩ := exists_isCompl S
-  let P : ρ.asModule →ₗ[R] ρ.asModule := S.subtype.comp (S.projectionOnto T hT)
-  have hPx : P x ≠ 0 := by
-    intro h
-    have hk : L ≤ LinearMap.ker P := Submodule.span_le.mpr (Set.singleton_subset_iff.mpr h)
-    obtain ⟨y,hy⟩ := exists_ne (0 : S)
-    have hz := LinearMap.mem_ker.mp (hk (hS y.property))
-    change P y.val = 0 at hz
-    rw [show P y.val = y.val from congrArg Subtype.val (S.projectionOnto_apply_left hT y)] at hz
-    exact hy (Subtype.ext hz)
-  let p := (Representation.IntertwiningMap.equivLinearMapAsModule ρ ρ).symm P
-  let w := p v
-  have hw : w ≠ 0 := by
-    intro h
-    apply hPx
-    change ρ.asModuleEquiv (P x) = 0 at h
-    exact ρ.asModuleEquiv.injective (h.trans (map_zero ρ.asModuleEquiv).symm)
-  have hwphase (i : ι) : finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β i)
-      (typeCCompactCoordinatePhase_zero i)) w = (-Complex.I * (m i : ℂ)) • w := by
-    have hn := finiteRepresentationDifferential_natural_of_intertwining hV hV ρ ρ hρ hρ
-      p.toLinearMap (p.isIntertwining ρ ρ)
-      (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) v
-    change p (finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β i)
-      (typeCCompactCoordinatePhase_zero i)) v) = _ at hn
-    rw [he i, map_smul] at hn
-    exact hn.symm
-  obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp (hline w hwphase)
-  have hc0 : c ≠ 0 := fun h ↦ hw (by simpa [h] using hc.symm)
-  have hmem : ρ.asModuleEquiv.symm w ∈ S := by
-    change ρ.asModuleEquiv.symm (p v) ∈ S
-    have h : ρ.asModuleEquiv.symm (p v) = P x := by
-      change ρ.asModuleEquiv.symm (ρ.asModuleEquiv (P x)) = P x
-      exact ρ.asModuleEquiv.symm_apply_apply _
-    rw [h]
-    exact (S.projectionOnto T hT x).property
-  refine ⟨S, hsimple, ?_, hS⟩
-  have hcw : c⁻¹ • w = v := by rw [← hc, smul_smul, inv_mul_cancel₀ hc0, one_smul]
-  rw [← hcw, ρ.asModuleEquiv_symm_map_smul]
-  exact S.smul_mem (algebraMap ℂ R c⁻¹) hmem
-
-end CompactSummand
+end MixedExteriorWeights
 
 end Langlands.RealCoveringGroups

@@ -86,12 +86,8 @@ theorem lieSpan_eq_top_of_complementary_eigenvector
     (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v) :
     (LieSubmodule.lieSpan ℂ n ({v} : Set V)).toSubmodule = ⊤ := by
   let N := LieSubmodule.lieSpan ℂ L ({v} : Set V)
-  have hN : N ≠ ⊥ := by
-    intro he
-    have hm : v ∈ N := LieSubmodule.subset_lieSpan (Set.mem_singleton v)
-    rw [he] at hm
-    exact hv hm
-  have htop : N = ⊤ := (eq_bot_or_eq_top N).resolve_left hN
+  have htop : N = ⊤ := (eq_bot_or_eq_top N).resolve_left (by
+    simpa [N, LieSubmodule.lieSpan_eq_bot_iff] using hv)
   apply top_unique
   rw [← LieSubmodule.top_toSubmodule (R := ℂ) (L := L), ← htop]
   exact fullLieSpan_le_lowerSpan n b hspan v hbv
@@ -170,18 +166,14 @@ private theorem lowerSpan_le_span_sup
       { carrier := {Y | S ≤ S.comap (LieModule.toEnd ℂ L V Y)}
         zero_mem' := by
           intro w _
-          change (LieModule.toEnd ℂ L V (0 : L)) w ∈ S
-          rw [map_zero, LinearMap.zero_apply]
-          exact S.zero_mem
+          simpa only [Submodule.mem_comap, LieModule.toEnd_apply_apply, zero_lie] using S.zero_mem
         add_mem' := by
           intro Y Z hY hZ w hw
-          change ⁅Y + Z, w⁆ ∈ S
-          rw [add_lie]
+          rw [Submodule.mem_comap, LieModule.toEnd_apply_apply, add_lie]
           exact S.add_mem (hY hw) (hZ hw)
         smul_mem' := by
           intro c Y hY w hw
-          change ⁅c • Y, w⁆ ∈ S
-          rw [smul_lie]
+          rw [Submodule.mem_comap, LieModule.toEnd_apply_apply, smul_lie]
           exact S.smul_mem c (hY hw) }
     have hnA : n.toSubmodule ≤ A := hn.trans (iSup_le fun j Y hY ↦ by
       change S ≤ S.comap (LieModule.toEnd ℂ L V Y)
@@ -241,16 +233,54 @@ theorem eigenspace_eq_span_singleton_of_negative_generation
     (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v) :
     (LieModule.toEnd ℂ L V H).eigenspace z = ℂ ∙ v := by
   let N := LieSubmodule.lieSpan ℂ L ({v} : Set V)
-  have hN : N ≠ ⊥ := by
-    intro he
-    have hm : v ∈ N := LieSubmodule.subset_lieSpan (Set.mem_singleton v)
-    rw [he] at hm
-    exact hv hm
-  have htop : N = ⊤ := (eq_bot_or_eq_top N).resolve_left hN
+  have htop : N = ⊤ := (eq_bot_or_eq_top N).resolve_left (by
+    simpa [N, LieSubmodule.lieSpan_eq_bot_iff] using hv)
   have h := eigenspace_inf_lieSpan_eq_span_singleton_of_negative_generation n b hspan
     H α hpos hn z v hHv hbv
   simpa only [show LieSubmodule.lieSpan ℂ L ({v} : Set V) = ⊤ from htop,
     LieSubmodule.top_toSubmodule, inf_top_eq] using h
+
+/-- A generating Borel eigenvector has maximal real part of its grading eigenvalue
+when every lowering weight has nonnegative real part. -/
+theorem realPart_le_of_nonnegative_lowering_weights
+    [LieModule.IsIrreducible ℂ L V]
+    (n b : LieSubalgebra ℂ L) (hspan : n.toSubmodule ⊔ b.toSubmodule = ⊤)
+    (H : L) {J : Type*} (α : J → ℂ) (hα : ∀ j, 0 ≤ (α j).re)
+    (hn : n.toSubmodule ≤ ⨆ j, (LieModule.toEnd ℂ L L H).eigenspace (-α j))
+    (z : ℂ) (v : V) (hv : v ≠ 0) (hHv : ⁅H, v⁆ = z • v)
+    (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v)
+    (u : ℂ) (w : V) (hw : w ≠ 0) (hHw : ⁅H, w⁆ = u • w) : u.re ≤ z.re := by
+  let T := LieModule.toEnd ℂ L V H
+  let S := ⨆ t ∈ {t : ℂ | t.re ≤ z.re}, T.eigenspace t
+  have hvS : v ∈ S := Submodule.mem_iSup_of_mem z
+    (Submodule.mem_iSup_of_mem (by simp only [Set.mem_setOf_eq, le_refl])
+      (Module.End.mem_eigenspace_iff.mpr hHv))
+  let A : Submodule ℂ L :=
+    { carrier := {Y | ∀ x ∈ S, ⁅Y, x⁆ ∈ S}
+      zero_mem' := by intro x _; simpa only [zero_lie] using S.zero_mem
+      add_mem' := by intro Y Z hY hZ x hx; rw [add_lie]; exact S.add_mem (hY x hx) (hZ x hx)
+      smul_mem' := by intro c Y hY x hx; rw [smul_lie]; exact S.smul_mem c (hY x hx) }
+  have hA : n.toSubmodule ≤ A := hn.trans (iSup_le fun j Y hY ↦ by
+    suffices S ≤ S.comap (LieModule.toEnd ℂ L V Y) from fun x hx ↦ this hx
+    apply iSup_le; intro t; apply iSup_le; intro ht x hx
+    have hY' := Module.End.mem_eigenspace_iff.mp hY
+    have hx' := Module.End.mem_eigenspace_iff.mp hx
+    change ⁅H, Y⁆ = (-α j) • Y at hY'
+    change ⁅H, x⁆ = t • x at hx'
+    have hle : (t - α j).re ≤ z.re := by
+      change t.re ≤ z.re at ht; rw [Complex.sub_re]; linarith [hα j]
+    refine Submodule.mem_iSup_of_mem (t - α j)
+      (Submodule.mem_iSup_of_mem hle (Module.End.mem_eigenspace_iff.mpr ?_))
+    change ⁅H, ⁅Y, x⁆⁆ = (t - α j) • ⁅Y, x⁆
+    rw [leibniz_lie, hY', hx', smul_lie, lie_smul]; module)
+  let S' : LieSubmodule ℂ n V := { S with lie_mem := fun {Y x} hx ↦ hA Y.property x hx }
+  have hle : (LieSubmodule.lieSpan ℂ n ({v} : Set V)).toSubmodule ≤ S :=
+    LieSubmodule.lieSpan_le.mpr (Set.singleton_subset_iff.mpr (show v ∈ S' from hvS))
+  rw [lieSpan_eq_top_of_complementary_eigenvector n b hspan v hv hbv] at hle
+  by_contra hbad
+  have hd : Disjoint (T.eigenspace u) S := T.eigenspaces_iSupIndep.disjoint_biSup hbad
+  exact hw (Submodule.disjoint_def.mp hd w (Module.End.mem_eigenspace_iff.mpr hHw)
+    (hle Submodule.mem_top))
 
 /-- The eigenvalue of a generating Borel line has maximal real part for
 the grading element when all negative directions lower its eigenvalues.
@@ -264,30 +294,9 @@ theorem realPart_le_of_negative_generation
     (hn : n.toSubmodule ≤ ⨆ j, (LieModule.toEnd ℂ L L H).eigenspace (-α j))
     (z : ℂ) (v : V) (hv : v ≠ 0) (hHv : ⁅H, v⁆ = z • v)
     (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v)
-    (u : ℂ) (w : V) (hw : w ≠ 0) (hHw : ⁅H, w⁆ = u • w) : u.re ≤ z.re := by
-  let N := LieSubmodule.lieSpan ℂ L ({v} : Set V)
-  have hN : N ≠ ⊥ := by
-    intro h
-    have hm : v ∈ N := LieSubmodule.subset_lieSpan (Set.mem_singleton v)
-    rw [h] at hm
-    exact hv hm
-  have htop : N = ⊤ := (eq_bot_or_eq_top N).resolve_left hN
-  let T := LieModule.toEnd ℂ L V H
-  let Q := ⨆ t ∈ {t : ℂ | t.re ≤ z.re}, T.eigenspace t
-  have hQ (t : ℂ) (ht : t.re ≤ z.re) : T.eigenspace t ≤ Q :=
-    le_iSup_of_le t (le_iSup (fun _ : t.re ≤ z.re ↦ T.eigenspace t) ht)
-  have hp : ℂ ∙ v ≤ T.eigenspace z := Submodule.span_le.mpr
-    (Set.singleton_subset_iff.mpr (Module.End.mem_eigenspace_iff.mpr hHv))
-  have hS : N.toSubmodule ≤ Q :=
-    ((fullLieSpan_le_lowerSpan n b hspan v hbv).trans
-      (lowerSpan_le_span_sup n H α hpos hn z v hHv)).trans
-      (sup_le (hp.trans (hQ z le_rfl)) (iSup_le fun t ↦ iSup_le fun ht ↦ hQ t ht.le))
-  rw [htop, LieSubmodule.top_toSubmodule] at hS
-  by_contra! hlt
-  have hd : Disjoint (T.eigenspace u) Q := T.eigenspaces_iSupIndep.disjoint_biSup
-    (show u ∉ {t : ℂ | t.re ≤ z.re} from not_le.mpr hlt)
-  exact hw (Submodule.disjoint_def.mp hd w (Module.End.mem_eigenspace_iff.mpr hHw)
-    (hS Submodule.mem_top))
+    (u : ℂ) (w : V) (hw : w ≠ 0) (hHw : ⁅H, w⁆ = u • w) : u.re ≤ z.re :=
+  realPart_le_of_nonnegative_lowering_weights n b hspan H α (fun j ↦ (hpos j).le)
+    hn z v hv hHv hbv u w hw hHw
 
 section HighestWeightComparison
 
@@ -365,24 +374,14 @@ theorem exists_lieModuleEquiv_of_same_highestWeight
     rw [hy'] at hc
     have hc0 := (smul_eq_zero.mp (congrArg Prod.fst hc : c • v = 0)).resolve_right hv
     exact hw (by simpa [hc0] using (congrArg Prod.snd hc : c • w = w).symm)
-  have hqinj : Function.Injective q := by
-    apply (LieModuleHom.ker_eq_bot q).mp
-    by_contra hker
-    obtain ⟨u, hu, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
-      (p := q.ker.toSubmodule) (fun h ↦ hker (LieSubmodule.toSubmodule_injective h))
-    have hp0 : p u ≠ 0 := fun h ↦ hu0 (hpinj (h.trans (map_zero p).symm))
-    obtain ⟨y, hy⟩ := surjective_lieModuleHom_of_nonzero (p.comp q.ker.incl) ⟨u, hu⟩ hp0 v
-    have hy1 : p y.val = v := hy
-    have hy2 : q y.val = 0 := LieModuleHom.mem_ker.mp y.property
-    have hy' : (y.val : V × W) = (v, 0) := Prod.ext hy1 hy2
-    obtain ⟨c, hc⟩ := hpair y.val (by
-      rw [hy']
-      exact Prod.ext hHv (by change ⁅H, (0 : W)⁆ = z • (0 : W); simp))
-    rw [hy'] at hc
-    have hc0 := (smul_eq_zero.mp (congrArg Prod.snd hc : c • w = 0)).resolve_right hw
-    exact hv (by simpa [hc0] using (congrArg Prod.fst hc : c • v = v).symm)
   let ep : N ≃ₗ⁅ℂ,L⁆ V :=
     { p, LinearEquiv.ofBijective p.toLinearMap ⟨hpinj, hp⟩ with }
+  letI : LieModule.IsIrreducible ℂ L N :=
+    (LieSubmodule.orderIsoMapComap ep).isSimpleOrder
+  have hqinj : Function.Injective q := (LieModuleHom.ker_eq_bot q).mp
+    ((eq_bot_or_eq_top q.ker).resolve_right fun h ↦ hw (by
+      have hx : x ∈ q.ker := h.symm ▸ LieSubmodule.mem_top x
+      exact LieModuleHom.mem_ker.mp hx))
   let eq : N ≃ₗ⁅ℂ,L⁆ W :=
     { q, LinearEquiv.ofBijective q.toLinearMap ⟨hqinj, hq⟩ with }
   refine ⟨ep.symm.trans eq, ?_⟩

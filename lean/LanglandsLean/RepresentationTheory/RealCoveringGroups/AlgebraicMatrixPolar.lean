@@ -169,6 +169,69 @@ theorem exists_realPoint_posDef_sqrt {n : ℕ}
   obtain ⟨y, _, hy⟩ := exists_realPoint_posDef_sqrt_mem_connectedComponent G i x hx
   exact ⟨y, hy⟩
 
+set_option backward.isDefEq.respectTransparency false in
+/-- Positive square roots in a faithful matrix realization give a continuous
+square polar factor. Any predicate satisfied by the chosen roots is retained. -/
+theorem exists_squarePolarFactor_of_positive_roots {n : ℕ} {Γ : Type*}
+    [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
+    (r : Γ →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
+    (hr : IsEmbedding (fun x ↦ (r x : Matrix (Fin n) (Fin n) ℝ)))
+    (θ : MulAut Γ) (hθ : ∀ x, (r (θ x)⁻¹ : Matrix (Fin n) (Fin n) ℝ) = star (r x : _))
+    (P : Γ → Prop)
+    (hroot : ∀ x, (r x : Matrix (Fin n) (Fin n) ℝ).PosDef →
+      ∃ y, P y ∧ (r y : Matrix (Fin n) (Fin n) ℝ) =
+        CFC.sqrt (r x : Matrix (Fin n) (Fin n) ℝ)) :
+    ∃ d : Γ → Γ, Continuous d ∧ (∀ x, 0 ≤ (r (d x) : Matrix (Fin n) (Fin n) ℝ)) ∧
+      (∀ x, P (d x)) ∧ (∀ x, x * (d x ^ 2)⁻¹ ∈ cartanFixedSubgroup θ) ∧
+      ∀ x ∈ cartanFixedSubgroup θ, d x = 1 := by
+  let A := Matrix (Fin n) (Fin n) ℝ
+  let a (x : Γ) := (θ x)⁻¹ * x
+  have hr' : Function.Injective r := fun x y h ↦ hr.injective (congrArg Units.val h)
+  have hΘ (x : Γ) : r (θ x)⁻¹ = star (r x) := Units.ext (hθ x)
+  have ha (x : Γ) : r (a x) = star (r x) * r x := by rw [map_mul, hΘ]
+  have haPos (x : Γ) : (r (a x) : A).PosDef := by
+    have h : (r (a x) : A).PosSemidef := by
+      rw [ha]; exact Matrix.posSemidef_conjTranspose_mul_self (r x : A)
+    exact h.posDef_iff_isUnit.mpr (r (a x)).isUnit
+  choose b _ hb using fun x ↦ hroot (a x) (haPos x)
+  have hbPos (x : Γ) : (r (b x) : A).PosDef := by
+    have h : (r (b x) : A).PosSemidef := by rw [hb]; exact (CFC.sqrt_nonneg _).posSemidef
+    exact h.posDef_iff_isUnit.mpr (r (b x)).isUnit
+  choose d hdP hd using fun x ↦ hroot (b x) (hbPos x)
+  have hca : Continuous (fun x ↦ (r (a x) : A)) := by
+    exact (hr.continuous.star.mul hr.continuous).congr
+      (fun x ↦ (congrArg Units.val (ha x)).symm)
+  have hcb : Continuous (fun x ↦ (r (b x) : A)) := by
+    simp_rw [hb]; exact continuous_matrix_sqrt_comp _ hca (fun x ↦ (haPos x).posSemidef.nonneg)
+  have hcd : Continuous d := hr.continuous_iff.mpr (by
+    change Continuous (fun x ↦ (r (d x) : A))
+    simp_rw [hd]; exact continuous_matrix_sqrt_comp _ hcb (fun x ↦ (hbPos x).posSemidef.nonneg))
+  have hdSq (x : Γ) : d x ^ 2 = b x := by
+    apply hr.injective
+    change (r (d x ^ 2) : A) = (r (b x) : A)
+    rw [map_pow, Units.val_pow_eq_pow_val, hd, CFC.sq_sqrt _ (hbPos x).posSemidef.nonneg]
+  refine ⟨d, hcd, fun x ↦ by rw [hd]; exact CFC.sqrt_nonneg _, hdP, ?_, ?_⟩
+  · intro x; rw [hdSq]
+    let k := x * (b x)⁻¹
+    have hstar : star (r (b x)) = r (b x) := Units.ext (hbPos x).isHermitian.eq
+    have hbSq : r (b x) ^ 2 = r (a x) := Units.ext (by
+      rw [Units.val_pow_eq_pow_val, hb, CFC.sq_sqrt _ (haPos x).posSemidef.nonneg])
+    have hunit : star (r k) * r k = 1 := by
+      calc
+        _ = (r (b x))⁻¹ * (star (r x) * r x) * (r (b x))⁻¹ := by
+          simp only [k, map_mul, map_inv, star_mul, star_inv, hstar, mul_assoc]
+        _ = 1 := by rw [← ha, ← hbSq]; group
+    apply (mem_cartanFixedSubgroup θ k).mpr
+    apply inv_injective; apply hr'
+    rw [hΘ, map_inv]
+    exact eq_inv_of_mul_eq_one_left hunit
+  · intro x hx
+    have ha₁ : a x = 1 := by
+      change (θ x)⁻¹ * x = 1
+      rw [(mem_cartanFixedSubgroup θ x).mp hx, inv_mul_cancel]
+    have hb₁ : b x = 1 := hr.injective (by simp only [hb, ha₁, map_one, Units.val_one, CFC.sqrt_one])
+    exact hr.injective (by simp only [hd, hb₁, map_one, Units.val_one, CFC.sqrt_one])
+
 set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_continuous_square_polar_factor {n : ℕ}
@@ -182,79 +245,15 @@ private theorem exists_continuous_square_polar_factor {n : ℕ}
       (∀ x, d x ∈ connectedComponent (1 : SR ⟶ G.X)) ∧
       (∀ x, x * (d x ^ 2)⁻¹ ∈ cartanFixedSubgroup θ) ∧
       ∀ x ∈ cartanFixedSubgroup θ, d x = 1 := by
-  classical
-  let A := Matrix (Fin n) (Fin n) ℝ
-  let : CompleteSpace A := FiniteDimensional.complete ℝ A
-  let r : (SR ⟶ G.X) →* Aˣ := generalLinearRealPointHom G.X.left n i
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-  have hr : IsEmbedding r := (isClosedEmbedding_generalLinearRealPointHom G.X.left n i).isEmbedding
-  have hr₀ : IsEmbedding (fun x ↦ (r x : A)) :=
-    (Units.isOpenEmbedding_val (R := A)).isEmbedding.comp hr
-  let a (x : SR ⟶ G.X) := (θ x)⁻¹ * x
-  have hΘ (x : SR ⟶ G.X) : r (θ x)⁻¹ = star (r x) := Units.ext (hθ x)
-  have ha (x : SR ⟶ G.X) : r (a x) = star (r x) * r x := by
-    change r ((θ x)⁻¹ * x) = _
-    rw [map_mul, hΘ]
-  have haPos (x : SR ⟶ G.X) : (r (a x) : A).PosDef := by
-    have h : (r (a x) : A).PosSemidef := by
-      rw [ha]
-      exact Matrix.posSemidef_conjTranspose_mul_self (r x : A)
-    exact h.posDef_iff_isUnit.mpr (r (a x)).isUnit
-  choose b hb using fun x ↦ exists_realPoint_posDef_sqrt G i (a x) (haPos x)
-  have hbPos (x : SR ⟶ G.X) : (r (b x) : A).PosDef := by
-    have h : (r (b x) : A).PosSemidef := by
-      rw [show (r (b x) : A) = CFC.sqrt (r (a x) : A) from hb x]
-      exact (CFC.sqrt_nonneg _).posSemidef
-    exact h.posDef_iff_isUnit.mpr (r (b x)).isUnit
-  choose d hd₀ hd using fun x ↦ exists_realPoint_posDef_sqrt_mem_connectedComponent G i (b x) (hbPos x)
-  have haCont : Continuous (fun x ↦ (r (a x) : A)) := by
-    have he : (fun x ↦ (r (a x) : A)) = fun x ↦ star (r x : A) * (r x : A) :=
-      funext fun x ↦ congrArg Units.val (ha x)
-    rw [he]
-    exact hr₀.continuous.star.mul hr₀.continuous
-  have hbCont : Continuous (fun x ↦ (r (b x) : A)) := by
-    rw [show (fun x ↦ (r (b x) : A)) = fun x ↦ CFC.sqrt (r (a x) : A) from funext hb]
-    exact continuous_matrix_sqrt_comp _ haCont (fun x ↦ (haPos x).posSemidef.nonneg)
-  have hdCont : Continuous d := hr₀.continuous_iff.mpr (by
-    change Continuous (fun x ↦ (r (d x) : A))
-    rw [show (fun x ↦ (r (d x) : A)) = fun x ↦ CFC.sqrt (r (b x) : A) from funext hd]
-    exact continuous_matrix_sqrt_comp _ hbCont (fun x ↦ (hbPos x).posSemidef.nonneg))
-  have hdSq (x : SR ⟶ G.X) : d x ^ 2 = b x := by
-    apply hr₀.injective
-    change (r (d x ^ 2) : A) = (r (b x) : A)
-    rw [map_pow, Units.val_pow_eq_pow_val, show (r (d x) : A) = CFC.sqrt (r (b x) : A) from hd x,
-      CFC.sq_sqrt _ (hbPos x).posSemidef.nonneg]
-  refine ⟨d, hdCont, hd₀, ?_, ?_⟩
-  · intro x
-    rw [hdSq x]
-    let k := x * (b x)⁻¹
-    have hstar : star (r (b x)) = r (b x) := Units.ext (hbPos x).isHermitian.eq
-    have hbSq : r (b x) ^ 2 = r (a x) := Units.ext (by
-      rw [Units.val_pow_eq_pow_val, show (r (b x) : A) = CFC.sqrt (r (a x) : A) from hb x,
-        CFC.sq_sqrt _ (haPos x).posSemidef.nonneg])
-    have hunit : star (r k) * r k = 1 := by
-      calc
-        star (r k) * r k = (r (b x))⁻¹ * (star (r x) * r x) * (r (b x))⁻¹ := by
-          simp only [k, map_mul, map_inv, star_mul, star_inv, hstar, mul_assoc]
-        _ = 1 := by rw [← ha, ← hbSq]; group
-    apply (mem_cartanFixedSubgroup θ k).mpr
-    apply inv_injective
-    apply hr.injective
-    rw [hΘ, map_inv]
-    exact eq_inv_of_mul_eq_one_left hunit
-  · intro x hx
-    have ha₁ : a x = 1 := by
-      change (θ x)⁻¹ * x = 1
-      rw [(mem_cartanFixedSubgroup θ x).mp hx, inv_mul_cancel]
-    have hb₁ : b x = 1 := by
-      apply hr₀.injective
-      change (r (b x) : A) = (r 1 : A)
-      rw [show (r (b x) : A) = CFC.sqrt (r (a x) : A) from hb x, ha₁, map_one,
-        Units.val_one, CFC.sqrt_one]
-    apply hr₀.injective
-    change (r (d x) : A) = (r 1 : A)
-    rw [show (r (d x) : A) = CFC.sqrt (r (b x) : A) from hd x, hb₁, map_one,
-      Units.val_one, CFC.sqrt_one]
+  letI : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
+  letI : IsTopologicalGroup (points ℝ G.X.left ℝ) := realPoints_isTopologicalGroup (G := G.X.left)
+  let r := generalLinearRealPointHom G.X.left n i
+  have hr := (Units.isOpenEmbedding_val (R := Matrix (Fin n) (Fin n) ℝ)).isEmbedding.comp
+    (isClosedEmbedding_generalLinearRealPointHom G.X.left n i).isEmbedding
+  obtain ⟨d, hd, _, hcomp, hpolar, hfix⟩ := exists_squarePolarFactor_of_positive_roots r hr θ hθ
+    (fun x ↦ x ∈ connectedComponent (1 : SR ⟶ G.X))
+    (fun x hx ↦ exists_realPoint_posDef_sqrt_mem_connectedComponent G i x hx)
+  exact ⟨d, hd, hcomp, hpolar, hfix⟩
 
 /-- In a faithful algebraic matrix realization of the Cartan involution,
 the original compact subgroup has connected inverse image in a connected
@@ -296,9 +295,7 @@ theorem cartanFixedSubgroup_connectedComponent_of_algebraic_matrix {n : ℕ}
       (k : SR ⟶ G.X) ∈ connectedComponent (1 : SR ⟶ G.X) ↔
         k ∈ connectedComponent (1 : cartanFixedSubgroup θ) := by
   let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-  let : IsTopologicalGroup (SR ⟶ G.X) :=
-    { continuous_mul := continuous_realPoints_mul (G := G.X.left)
-      continuous_inv := continuous_realPoints_inv (G := G.X.left) }
+  let : IsTopologicalGroup (SR ⟶ G.X) := realPoints_isTopologicalGroup (G := G.X.left)
   obtain ⟨d, hd, hd₀, hpolar, hK⟩ := exists_continuous_square_polar_factor G i θ hθ
   let r (x : SR ⟶ G.X) : cartanFixedSubgroup θ := ⟨x * (d x ^ 2)⁻¹, hpolar x⟩
   have hr : Continuous r := (continuous_id.mul ((hd.pow 2).inv)).subtype_mk _

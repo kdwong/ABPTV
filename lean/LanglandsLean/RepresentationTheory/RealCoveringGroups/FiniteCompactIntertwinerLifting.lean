@@ -188,7 +188,8 @@ theorem isSemisimpleRepresentation_of_smoothLocallyFinite
   refine isSemisimpleModule_of_isSemisimpleModule_submodule' (p := fun v ↦ LinearMap.range (J v)) ?_ ?_
   · intro v
     let := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mp
-      (isSemisimpleRepresentation_of_smoothFinite (hS v) (S v).toRepresentation (hs v))
+      (isSemisimpleRepresentation_of_smoothFinite (hS v) (S v).toRepresentation
+        (smoothFiniteRepresentation_change_realScalars (hS v) (S v).toRepresentation (hs v)))
     exact IsSemisimpleModule.range (J v)
   · apply top_unique
     intro x _

@@ -81,19 +81,7 @@ theorem sl2_derivedSeries_one_eq_top : derivedSeries ℝ (SpecialLinear.sl (Fin 
   have hh : sl2H ∈ derivedSeries ℝ (SpecialLinear.sl (Fin 2) ℝ) 1 := by
     rw [← sl2_isSl2Triple.lie_e_f]
     exact bracket_mem_derived (K := ℝ) sl2E sl2F
-  have hX : X = X.val 0 0 • sl2H + X.val 0 1 • sl2E + X.val 1 0 • sl2F := by
-    have ht := X.property
-    change Matrix.trace X.val = 0 at ht
-    have hdiag : X.val 1 1 = -X.val 0 0 := by
-      have ht' : X.val 0 0 + X.val 1 1 = 0 := by
-        simpa [Matrix.trace, Fin.sum_univ_two] using ht
-      linarith
-    apply Subtype.ext
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [sl2H, sl2E, sl2F, SpecialLinear.val_singleSubSingle,
-        SpecialLinear.val_single, Matrix.single, hdiag]
-  rw [hX]
+  rw [sl2_eq_generator_sum X]
   exact add_mem (add_mem ((derivedSeries ℝ _ 1).smul_mem _ hh)
     ((derivedSeries ℝ _ 1).smul_mem _ he)) ((derivedSeries ℝ _ 1).smul_mem _ hf)
 

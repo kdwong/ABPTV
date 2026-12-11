@@ -162,6 +162,8 @@ theorem centralElement_smoothFiniteCoinduced_eq_scalar_of_identity_evaluation
     isSmoothLocallyFinite_smoothFiniteCoinduced I IK i φ σ hi
   obtain ⟨S, heS, hS, hsm⟩ := hLF herror
   let : AddCommGroup S.toSubmodule := Submodule.addCommGroup (R := ℂ) S.toSubmodule
+  have hsm : IsSmoothFiniteRepresentation (I := IK) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hsm
   let j : S.toSubmodule →ₗ[ℂ] P.toSubmodule := S.toSubmodule.subtype
   let F : P.toSubmodule →ₗ[ℂ] W := {
     toFun := fun w ↦ w.val.val 1

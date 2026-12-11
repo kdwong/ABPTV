@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
 import LieGroups.ConnectedGeneration
@@ -14,6 +15,9 @@ open Matrix
 open scoped Manifold ContDiff Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1900000
 
 attribute [local instance] LieRing.ofAssociativeRing
 
@@ -32,10 +36,6 @@ local instance (priority := 2000) matrixGroupLieDifferentialTopology : Topologic
 local instance matrixGroupLieDifferentialCompleteSpace : CompleteSpace M :=
   FiniteDimensional.complete ℝ _
 
-local instance matrixGroupLieDifferentialSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-
 /-- The differential of a smooth matrix representation, valued in
 the matrix Lie algebra using the tangent equivalence for the units.
 
@@ -45,7 +45,6 @@ def matrixGroupLieDifferential (f : G →* Mˣ) (hf : ContMDiff I Iₘ ∞ f) :
     GroupLieAlgebra I G →ₗ⁅ℝ⁆ M :=
   LieGroups.unitsLieAlgebraEquiv.toLieHom.comp (LieGroups.homLieHom f hf)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The matrix Lie differential is the derivative of the underlying
 map to matrices at the identity.
 
@@ -65,31 +64,34 @@ theorem matrixGroupLieDifferential_apply (f : G →* Mˣ) (hf : ContMDiff I Iₘ
 
 variable [BoundarylessManifold I G] [T2Space G]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The matrix Lie differential is the derivative along an exponential line. -/
 theorem matrixGroupLieDifferential_curve (f : G →* Mˣ) (hf : ContMDiff I Iₘ ∞ f)
     (X : GroupLieAlgebra I G) :
     HasDerivAt (fun t : ℝ ↦ (f (lieGroupExp (I := I) (t • X)) : M))
       (matrixGroupLieDifferential f hf X) 0 := by
-  let γ : ℝ → G := fun t ↦ lieGroupExp (I := I) (t • X)
   let m : G → M := fun g ↦ (f g : M)
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := contMDiff_lieGroupExp_smul X
-  have hγ₀ : γ 0 = 1 := by simp [γ, lieGroupExp_zero]
   have hm : ContMDiff I Iₘ ∞ m := Units.contMDiff_val.comp hf
-  have hc := hm.comp hγ
-  have hd := (mdifferentiableAt_iff_differentiableAt.mp
-    (hc.mdifferentiableAt (x := (0 : ℝ)) (by simp))).hasFDerivAt.hasDerivAt
-  have h := mfderiv_comp_apply_of_eq (I := 𝓘(ℝ, ℝ)) (I' := I) (I'' := Iₘ)
-    (x := (0 : ℝ)) (f := γ) (g := m) (hm.mdifferentiableAt (by simp))
-    (hγ.mdifferentiableAt (by simp)) hγ₀ (1 : ℝ)
-  change mfderiv 𝓘(ℝ, ℝ) Iₘ (m ∘ γ) 0 (1 : ℝ) =
-    mfderiv I Iₘ m 1 (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) at h
-  rw [show mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) = X from mfderiv_lieGroupExp_smul_zero X,
-    ← matrixGroupLieDifferential_apply f hf] at h
-  erw [← mfderiv_eq_fderiv, h] at hd
-  exact hd
+  have hm₀ : HasMFDerivAt I Iₘ m (LieGroups.lieExp ((0 : ℝ) • X))
+      (mfderiv I Iₘ m 1) := by
+    rw [zero_smul, LieGroups.lieExp_zero]
+    exact (hm.mdifferentiableAt (x := (1 : G)) (by simp)).hasMFDerivAt
+  have h := (hm₀.comp (0 : ℝ)
+    (LieGroups.lieExp_smul_hasMFDerivAt_zero X)).hasFDerivAt.hasDerivAt
+  change HasDerivAt (fun t : ℝ ↦ m (LieGroups.lieExp (t • X)))
+    (mfderiv I Iₘ m 1 ((1 : ℝ) • X)) 0 at h
+  rw [one_smul] at h
+  simpa only [m, matrixGroupLieDifferential_apply, lieGroupExp_eq_lieExp] using h
 
-set_option backward.isDefEq.respectTransparency false in
+/-- An explicit matrix exponential on a tangent line determines the matrix differential. -/
+theorem matrixGroupLieDifferential_eq_of_exp (f : G →* Mˣ) (hf : ContMDiff I Iₘ ∞ f)
+    (X : GroupLieAlgebra I G) (B : M)
+    (he : ∀ t : ℝ, (f (lieGroupExp (I := I) (t • X)) : M) = NormedSpace.exp (t • B)) :
+    matrixGroupLieDifferential f hf X = B := by
+  have h := matrixGroupLieDifferential_curve f hf X
+  rw [funext he] at h
+  exact h.unique (by simpa only [zero_smul, NormedSpace.exp_zero, one_mul] using
+    hasDerivAt_exp_smul_const B (0 : ℝ))
+
 /-- The differential of a representation preserving a bilinear form
 is skew-adjoint for that form.
 
@@ -115,8 +117,6 @@ theorem matrixGroupLieDifferential_mem_skewAdjoint (f : G →* Mˣ) (hf : ContMD
   rw [mul_neg]
   exact eq_neg_of_add_eq_zero_left hz
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1900000 in
 /-- On a connected Lie group, a smooth matrix homomorphism with differential
 skew-adjoint for a nondegenerate form preserves that form and has determinant one.
 
@@ -202,8 +202,6 @@ theorem matrixGroupHom_preserves_form_and_det_of_skewAdjoint
   have h : g ∈ S := by rw [hS]; exact Subgroup.mem_top g
   exact h
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1100000 in
 /-- On a connected Lie group the negative-transpose identity for the
 matrix differential implies the inverse-transpose identity for the
 matrix homomorphism.

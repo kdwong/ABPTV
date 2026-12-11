@@ -15,6 +15,8 @@ open scoped Manifold ContDiff MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
 
+attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+
 variable {G E H ι : Type*} {V F : Type} [Group G]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
@@ -22,14 +24,6 @@ variable {G E H ι : Type*} {V F : Type} [Group G]
   [LieGroup I ∞ ↥K] [CompactSpace ↥K] [T2Space ↥K]
   [Finite ↥(A ⊓ K)]
   [AddCommGroup V] [Module ℂ V] [AddCommGroup F] [Module ℂ F]
-
-local instance (priority := 25) petiteRealizationRealModule
-    (X : Type*) [AddCommGroup X] [Module ℂ X] : Module ℝ X :=
-  Module.restrictScalars ℝ ℂ X
-
-local instance (priority := 25) petiteRealizationScalarTower
-    (X : Type*) [AddCommGroup X] [Module ℂ X] : IsScalarTower ℝ ℂ X :=
-  IsScalarTower.restrictScalars ℝ ℂ X
 
 local notation "M" => (A ⊓ K)
 local notation "N" => (K ⊓ Subgroup.normalizer A)

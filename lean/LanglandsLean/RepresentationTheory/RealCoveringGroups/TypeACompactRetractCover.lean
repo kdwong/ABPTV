@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteCompactCover
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRetractDoubleCover
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
@@ -30,7 +30,24 @@ theorem exists_typeA_compact_polar_deformation (hn : 0 < n) :
       (∀ k : K, r k.val = k) ∧
       (∀ g, H (0, g) = (r g).val) ∧
       (∀ g, H (1, g) = g) ∧ ∀ t, H (t, 1) = 1 := by
-  obtain ⟨d, hd, hpos, hpolar, hK⟩ := exists_typeA_compact_squarePolarFactor (n := n)
+  letI : IsTopologicalGroup G := Matrix.SpecialLinearGroup.topologicalGroup
+  let R : G →* Mˣ := Matrix.SpecialLinearGroup.toGL
+  have hθ (g : G) : (R (typeAInverseTranspose g)⁻¹ : M) = star (R g : M) := by
+    change (((typeAInverseTranspose («J» := J) g)⁻¹).val : M) = g.valᵀ
+    rw [← map_inv]
+    change (((g⁻¹)⁻¹).val : M)ᵀ = g.valᵀ
+    rw [inv_inv]
+  obtain ⟨d, hd, hnonneg, _, hfixed, hfix⟩ := exists_squarePolarFactor_of_positive_roots R
+    Topology.IsEmbedding.subtypeVal typeAInverseTranspose hθ (fun _ ↦ True) (fun x hx ↦
+      ⟨⟨CFC.sqrt x.val, by simpa [R, x.property] using hx.posSemidef.det_sqrt⟩,
+        trivial, rfl⟩)
+  have hpos (g : G) : (d g).val.PosDef :=
+    (hnonneg g).posSemidef.posDef_iff_isUnit.mpr (R (d g)).isUnit
+  have hpolar (g : G) : g * (d g ^ 2)⁻¹ ∈ K :=
+    ⟨⟨(g * (d g ^ 2)⁻¹).val, (typeAInverseTranspose_fixed_iff _).mp (hfixed g)⟩, rfl⟩
+  have hK (g : G) (hg : g ∈ K) : d g = 1 := by
+    obtain ⟨x, rfl⟩ := hg
+    exact hfix _ ((typeAInverseTranspose_fixed_iff _).mpr x.property)
   let r : C(G, K) := ⟨fun g ↦ ⟨g * (d g ^ 2)⁻¹, hpolar g⟩,
     (continuous_id.mul ((hd.pow 2).inv)).subtype_mk _⟩
   have hr (k : K) : r k.val = k := by

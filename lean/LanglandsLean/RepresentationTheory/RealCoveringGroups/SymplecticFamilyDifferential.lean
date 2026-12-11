@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-!
@@ -24,10 +23,6 @@ local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp ι ℝ
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in
 /-- A topological symplectic family isomorphism induces a Lie algebra
@@ -41,7 +36,9 @@ theorem exists_symplecticLieEquiv_of_continuous_group_iso
     [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
     [BoundarylessManifold I G] [T2Space G] (e : G ≃ₜ* symplecticGroup ι ℝ) :
     let : CompleteSpace E := FiniteDimensional.complete ℝ E
-    ∃ d : GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ 𝔰𝔭,
+    ∃ (d : GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ 𝔰𝔭) (ρ : G →* SMatˣ)
+      (hρ : ContMDiff I 𝓘(ℝ, SMat) ∞ ρ),
+      Function.Injective ρ ∧ (∀ g, (e g : SMat) = (ρ g : SMat)) ∧
       ∀ (X : GroupLieAlgebra I G) (t : ℝ),
         (e (lieGroupExp (I := I) (t • X)) : SMat) = NormedSpace.exp (t • (d X : SMat)) := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -111,8 +108,8 @@ theorem exists_symplecticLieEquiv_of_continuous_group_iso
     simp only [zero_smul, NormedSpace.exp_zero, one_mul] at hY' hX'
     rw [heq] at hY'
     exact hY'.unique hX'
-  refine ⟨LieEquiv.ofBijective d' ⟨fun X Y h ↦ hdi (congrArg Subtype.val h), hs⟩, ?_⟩
-  exact hdexp
+  exact ⟨LieEquiv.ofBijective d' ⟨fun X Y h ↦ hdi (congrArg Subtype.val h), hs⟩,
+    ρ, hρ, hρi, fun _ ↦ rfl, hdexp⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The differential of a symplectic family isomorphism that takes a
@@ -139,7 +136,7 @@ theorem exists_symplecticLieEquiv_with_diagonal_cartan
           NormedSpace.exp (t • (d X : SMat))) ∧
       ∀ X : GroupLieAlgebra I G, X ∈ a ↔ (d X : SMat).IsDiag := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨d, hdexp⟩ := exists_symplecticLieEquiv_of_continuous_group_iso I e
+  obtain ⟨d, _, _, _, _, hdexp⟩ := exists_symplecticLieEquiv_of_continuous_group_iso I e
   refine ⟨d, hdexp, mem_cartan_iff_symplecticLieEquiv_isDiag a d ?_⟩
   intro X hX t
   have hrange : (LieGroups.homLieDifferential (I := IA) (J := I)

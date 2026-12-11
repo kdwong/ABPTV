@@ -18,8 +18,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_character_extension_trivial_on_iff
   - Langlands.RealCoveringGroups.natCard_character_extensions_trivial_on
   - Langlands.RealCoveringGroups.exists_character_neg_one_on_involutions
-  - Langlands.RealCoveringGroups.natCard_irreducible_classes_of_central_character_restriction
-  - Langlands.RealCoveringGroups.index_map_center_projection
 verification:
   alignment: pending
 ---

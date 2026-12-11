@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
 
@@ -61,9 +62,6 @@ private def restrictCompactIntertwiner {V U : Type*} [AddCommGroup V] [Module �
   toLinearMap := f.toLinearMap
   isIntertwining' m := f.isIntertwining' (iM m)
 
-local notation "repEquiv" =>
-  fun e ↦ Representation.equivOfIso (Functor.mapIso (forget₂ (FDRep ℂ _) (Rep ℂ _)) e)
-
 /-- Membership in `Σ_K` may be tested on any smooth irreducible representative.
 
 Blueprint: unitary_shimura.petite_type_sets
@@ -77,7 +75,7 @@ theorem compactTypeMk_mem_petiteCompactTypes_iff (μ : FDRep ℂ K)
   constructor
   · rintro ⟨h, υ, hυs, hυi, hυ, f, hf⟩
     obtain ⟨e⟩ := (compactTypeMk_eq_iff υ μ hυs hυi hs hi).mp hυ
-    let E : Representation.Equiv υ.ρ μ.ρ := repEquiv e
+    let E : Representation.Equiv υ.ρ μ.ρ := representationEquivOfFDRepIso e
     exact ⟨h, (restrictCompactIntertwiner A K E.toIntertwiningMap).comp f, E.injective.comp hf⟩
   · rintro ⟨h, f, hf⟩
     exact ⟨h, μ, hs, hi, rfl, f, hf⟩
@@ -137,7 +135,7 @@ theorem weylTypeMk_mem_petiteWeylConstituents_iff
   · rintro ⟨μ, hs, hi, hμ, σ', hσ', heq, f, hf⟩
     obtain ⟨e⟩ := Quotient.exact heq
     let E : Representation.Equiv σ'.ρ σ.ρ :=
-      repEquiv ((irreducibleWeylRepresentations A K).ι.mapIso e)
+      representationEquivOfFDRepIso ((irreducibleWeylRepresentations A K).ι.mapIso e)
     exact ⟨μ, hs, hi, hμ, f.comp E.symm.toIntertwiningMap, hf.comp E.symm.injective⟩
   · rintro ⟨μ, hs, hi, hμ, f, hf⟩
     exact ⟨μ, hs, hi, hμ, σ, hσ, rfl, f, hf⟩
@@ -154,7 +152,7 @@ theorem weylOccurrence_iff_of_compactIso {μ υ : FDRep ℂ K} (e : μ ≅ υ)
       Function.Injective f) ↔
     (∃ f : IntertwiningMap σ.ρ (compactMultiplicityRepresentation (μ := υ.ρ) hδ),
       Function.Injective f) := by
-  let e' : Representation.Equiv μ.ρ υ.ρ := repEquiv e
+  let e' : Representation.Equiv μ.ρ υ.ρ := representationEquivOfFDRepIso e
   let E := compactMultiplicityRepresentationCongr hδ e'
   exact ⟨fun ⟨f, hf⟩ ↦ ⟨E.toIntertwiningMap.comp f, E.injective.comp hf⟩,
     fun ⟨f, hf⟩ ↦ ⟨E.symm.toIntertwiningMap.comp f, E.symm.injective.comp hf⟩⟩

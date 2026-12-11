@@ -27,20 +27,23 @@ private theorem averageMap_apply_right (h : H) (v : V) :
   rw [Representation.averageMap, ← Representation.asAlgebraHom_single_one ρH h,
     ← Module.End.mul_apply, ← map_mul, GroupAlgebra.mul_average_right]
 
-omit [H.Normal] in
-private theorem sphericalFunctional_average (f : C) (v : V) :
-    f.val ((Representation.averageMap ρH) v) = f.val v := by
-  let u := normalizerMultiplicityEquivHom H ρ t f
-  have hf (h : H) : f.val (ρH h v) = f.val v := by
-    have he := u.isIntertwining (ρ.comp H.subtype) ((t).comp H.subtype) h v
-    change f.val (ρH h v) = f.val v at he
-    exact he
-  have hsum : (Representation.averageMap ρH) v = ⅟(Fintype.card H : k) • ∑ h : H, ρH h v := by
+/-- Averaging preserves the value of an invariant linear functional. -/
+theorem intertwiningMap_average {X M : Type*} [AddCommGroup X] [Module k X] [Group M]
+    [Fintype M] [Invertible (Fintype.card M : k)] (τ : Representation k M X)
+    (f : IntertwiningMap τ (Representation.trivial k M k)) (v : X) :
+    f (τ.averageMap v) = f v := by
+  have hf (g : M) : f (τ g v) = f v := f.isIntertwining _ _ g v
+  have hsum : τ.averageMap v = ⅟(Fintype.card M : k) • ∑ g : M, τ g v := by
     simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply,
       LinearMap.smul_apply]
   rw [hsum, map_smul, map_sum]
   simp_rw [hf, Finset.sum_const, Finset.card_univ, ← Nat.cast_smul_eq_nsmul k]
   rw [smul_smul, invOf_mul_self, one_smul]
+
+omit [H.Normal] in
+private theorem sphericalFunctional_average (f : C) (v : V) :
+    f.val ((Representation.averageMap ρH) v) = f.val v :=
+  intertwiningMap_average ρH (normalizerMultiplicityEquivHom H ρ t f) v
 
 /-- Restriction to the fixed subspace identifies the spherical
 multiplicity with the contragredient of the quotient action on fixed vectors.
@@ -199,16 +202,7 @@ theorem exists_trivial_intertwiner_of_invariant_functional
     exact hf (by ext v; exact h v)
   let w := τ.averageMap v
   have hw := τ.averageMap_invariant v
-  have havg : f w = f v := by
-    have h (m : M) : f (τ m v) = f v := f.isIntertwining τ _ m v
-    change f.toLinearMap (τ.averageMap v) = _
-    have hsum : τ.averageMap v = ⅟(Fintype.card M : ℂ) • ∑ m : M, τ m v := by
-      simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply,
-        LinearMap.smul_apply]
-    rw [hsum, map_smul, map_sum]
-    simp_rw [show ∀ m, f.toLinearMap (τ m v) = f v from h, Finset.sum_const,
-      Finset.card_univ, ← Nat.cast_smul_eq_nsmul ℂ]
-    rw [smul_smul, invOf_mul_self, one_smul]
+  have havg : f w = f v := intertwiningMap_average τ f v
   have hw₀ : w ≠ 0 := fun hz ↦ hv (havg.symm.trans (hz ▸ map_zero f))
   let j : IntertwiningMap (Representation.trivial ℂ M ℂ) τ :=
     { toLinearMap := (LinearMap.id : ℂ →ₗ[ℂ] ℂ).smulRight w
@@ -218,13 +212,24 @@ theorem exists_trivial_intertwiner_of_invariant_functional
         intro z
         change z • w = τ m (z • w)
         rw [map_smul, hw m] }
-  refine ⟨j, ?_⟩
-  intro a b hab
-  have hzero : (a - b) • w = 0 := by
-    change a • w = b • w at hab
-    rw [sub_smul, hab, sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hw₀)
+  exact ⟨j, smul_left_injective ℂ hw₀⟩
 
+
+/-- A nonzero fixed vector admits an invariant linear functional taking value one. -/
+theorem exists_trivial_intertwiner_apply_eq_one_of_fixed
+    {X M : Type*} [AddCommGroup X] [Module ℂ X] [Group M] [Fintype M]
+    (τ : Representation ℂ M X) (x : X) (hx : x ≠ 0) (hfix : ∀ g : M, τ g x = x) :
+    ∃ f : IntertwiningMap τ (Representation.trivial ℂ M ℂ), f x = 1 := by
+  let : Invertible (Fintype.card M : ℂ) :=
+    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
+  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hx
+  refine ⟨⟨l.comp τ.averageMap, fun g ↦ LinearMap.ext fun y ↦ ?_⟩, ?_⟩
+  · change l (τ.averageMap (τ g y)) = l (τ.averageMap y)
+    congr 1
+    rw [Representation.averageMap, ← Representation.asAlgebraHom_single_one τ g,
+      ← Module.End.mul_apply, ← map_mul, GroupAlgebra.mul_average_right]
+  · change l (τ.averageMap x) = 1
+    rw [τ.averageMap_id x hfix, hl]
 
 omit ρ H [H.Normal] [Fintype ↥H] [Invertible (Fintype.card ↥H : k)] in
 /-- A nonzero fixed vector for a finite group yields a nonzero invariant
@@ -237,18 +242,7 @@ theorem nontrivial_trivial_intertwiningMap_of_fixed
     {X M : Type*} [AddCommGroup X] [Module ℂ X] [Group M] [Fintype M]
     (τ : Representation ℂ M X) (x : X) (hx : x ≠ 0) (hfix : ∀ g : M, τ g x = x) :
     Nontrivial (IntertwiningMap τ (Representation.trivial ℂ M ℂ)) := by
-  let : Invertible (Fintype.card M : ℂ) :=
-    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
-  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hx
-  let u : IntertwiningMap τ (Representation.trivial ℂ M ℂ) :=
-    ⟨l.comp τ.averageMap, fun g ↦ LinearMap.ext fun y ↦ by
-      change l (τ.averageMap (τ g y)) = l (τ.averageMap y)
-      congr 1
-      rw [Representation.averageMap, ← Representation.asAlgebraHom_single_one τ g,
-        ← Module.End.mul_apply, ← map_mul, GroupAlgebra.mul_average_right]⟩
-  have hu : u x = 1 := by
-    change l (τ.averageMap x) = 1
-    rw [τ.averageMap_id x hfix, hl]
+  obtain ⟨u, hu⟩ := exists_trivial_intertwiner_apply_eq_one_of_fixed τ x hx hfix
   exact ⟨u, 0, fun he ↦ one_ne_zero (hu.symm.trans (congrArg (fun f ↦ f x) he))⟩
 
 /-- A representation equivalence induces an equivalence of contragredients.

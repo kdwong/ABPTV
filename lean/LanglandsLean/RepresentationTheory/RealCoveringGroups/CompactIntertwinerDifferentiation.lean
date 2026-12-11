@@ -61,6 +61,8 @@ theorem compact_intertwiner_differentiatedInduction_compact_differential
   have hρ := isSmoothLocallyFinite_smoothFiniteCoinduced I IK
     K.subtype B.subtype σ hi
   obtain ⟨S, hfS, hS, hSs⟩ := hρ f
+  have hSs : IsSmoothFiniteRepresentation (I := IK) hS S.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hSs
   let := hS
   let fS : S.toSubmodule := ⟨f, hfS⟩
   let j : Representation.IntertwiningMap S.toRepresentation P.toRepresentation := {
@@ -70,12 +72,6 @@ theorem compact_intertwiner_differentiatedInduction_compact_differential
     (I := I) K.subtype B.subtype σ hi S.toRepresentation hS hSs j fS Y
   have htarget := differentiatedInducedAction_intertwiningMap_finiteOrbitDerivative
     (I := I) K.subtype B.subtype τ hi S.toRepresentation hS hSs (T.comp j) fS Y
-  calc
-    T (differentiatedInducedAction (I := I) K.subtype B.subtype σ
-        (1 ⊗ₜ[ℝ] mfderiv IK I K.subtype 1 Y) f) =
-      T (j (finiteOrbitDerivative (I := IK) hS S.toRepresentation fS Y)) := by
-        rw [hsource]
-        rfl
-    _ = _ := htarget
+  exact (congrArg T hsource).symm.trans htarget
 
 end Langlands.RealCoveringGroups

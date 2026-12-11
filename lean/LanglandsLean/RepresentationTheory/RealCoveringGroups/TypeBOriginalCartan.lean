@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixInvolution
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixRootSystem
 import LanglandsLean.AlgebraicGroups.RootData.LieEquivCartanRoots
@@ -28,19 +29,6 @@ attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplici
   originalRealLieSimplicityAlgClosure
 attribute [local instance] isCartanSubalgebra_typeBDiagonalCartan
   isTriangularizable_typeBDiagonalCartan
-
-private theorem lie_eq_zero_of_typeBCartan_antiFixed
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
-    (θ : L ≃ₗ⁅ℝ⁆ L) (h : ∀ X : a, θ (X : L) = -(X : L)) (X Y : a) :
-    ⁅(X : L), (Y : L)⁆ = 0 := by
-  have hfix : θ ⁅(X : L), (Y : L)⁆ = ⁅(X : L), (Y : L)⁆ := by
-    rw [θ.map_lie, h X, h Y, neg_lie, lie_neg, neg_neg]
-  have hneg := h ⟨⁅(X : L), (Y : L)⁆, a.lie_mem X.property Y.property⟩
-  have heq := hfix.symm.trans hneg
-  have htwo : (2 : ℝ) • ⁅(X : L), (Y : L)⁆ = 0 := by
-    simpa only [two_smul, neg_add_cancel] using
-      congrArg (fun Z : L ↦ Z + ⁅(X : L), (Y : L)⁆) heq
-  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -101,8 +89,8 @@ theorem exists_typeBLieEquiv_matching_originalCartan
   obtain ⟨_, _, e, _, _, _, hinvMap, hmap⟩ :=
     exists_original_localLieEquiv_matching_cartan θ hs hi hinv ρ hρ hρi hρθ
       ξ typeBMatrixInvolution_involutive hpos c a typeBMatrixInvolution_apply_diagonal ha
-      (lie_eq_zero_of_typeBCartan_antiFixed c ξ typeBMatrixInvolution_apply_diagonal)
-      (lie_eq_zero_of_typeBCartan_antiFixed a (mulAutDifferential θ hs hi) ha) e₀
+      (lie_eq_zero_of_antifixed_subalgebra c ξ typeBMatrixInvolution_apply_diagonal)
+      (lie_eq_zero_of_antifixed_subalgebra a (mulAutDifferential θ hs hi) ha) e₀
   exact ⟨e, hinvMap, hmap⟩
 
 set_option quotPrecheck false in

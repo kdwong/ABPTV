@@ -1,25 +1,136 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSphericalPhaseWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPhaseHighestWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDoubleEdgeExponential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactNormalizer
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicSimultaneousWeights
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IrreduciblePermutedLines
 
-/-! # The compact Weyl action on symplectic phase weights -/
+/-! # Phase weights and the compact symplectic Weyl action -/
 
 noncomputable section
 
 open Matrix
-open scoped Matrix Manifold ContDiff
+open scoped Matrix ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
+set_option backward.isDefEq.respectTransparency false
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-local notation "Sp" => Matrix.symplecticGroup ι ℝ
 local notation "KC" => symplecticOrthogonalSubgroup ι
 local notation "AC" => symplecticDiagonalMatrixSubgroup ι
-local notation "N" => (KC ⊓ Subgroup.normalizer (AC : Set Sp) : Subgroup Sp)
-local notation "D" => Subgroup.subgroupOf AC N
-local notation "inc" => Subgroup.inclusion (inf_le_left : N ≤ KC)
+
+/-- The standard coordinate phases, with codomain the compact symplectic group.
+
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
+-/
+def typeCCompactPhases : Multiplicative (ι → ℝ) →* KC :=
+  symplecticCoordinateRotations.codRestrict KC (fun t ↦
+    symplecticCoordinateRotations_mem_orthogonal t.toAdd)
+
+/-- The phase rotation in one coordinate plane.
+
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
+-/
+def typeCCompactCoordinatePhase (i : ι) (t : ℝ) : KC :=
+  typeCCompactPhases (Multiplicative.ofAdd (Pi.single i t))
+
 local notation "β" => (typeCCompactCoordinatePhase (ι := ι))
+
+theorem typeCCompactCoordinatePhase_add (i : ι) (s t : ℝ) : β i (s + t) = β i s * β i t := by
+  unfold typeCCompactCoordinatePhase
+  rw [← typeCCompactPhases.map_mul]; apply congrArg typeCCompactPhases
+  apply Multiplicative.toAdd.injective
+  change (Pi.single i (s + t) : ι → ℝ) = (Pi.single i s : ι → ℝ) + (Pi.single i t : ι → ℝ)
+  exact Pi.single_add (f := fun _ : ι ↦ ℝ) i s t
+
+/-- The coordinate phase at angle zero is the identity.
+
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
+-/
+@[simp] theorem typeCCompactCoordinatePhase_zero (i : ι) : β i 0 = 1 := by
+  change typeCCompactPhases (Multiplicative.ofAdd (Pi.single i (0 : ℝ))) = 1; rw [Pi.single_zero]
+  exact map_one typeCCompactPhases
+
+local notation "phase_zero" => typeCCompactCoordinatePhase_zero
+
+theorem typeCCompactCoordinatePhase_period (i : ι) : β i (2 * Real.pi) = 1 :=
+  Subtype.ext (symplecticCoordinateRotation_period i)
+
+private theorem phase_commute (i j : ι) (s t : ℝ) : Commute (β i s) (β j t) := by
+  change β i s * β j t = β j t * β i s
+  unfold typeCCompactCoordinatePhase
+  rw [← typeCCompactPhases.map_mul, ← typeCCompactPhases.map_mul, mul_comm]
+
+private theorem phase_halfTurn_mem (i : ι) : (β i Real.pi).val ∈ AC := by
+  change (symplecticCoordinateRotations (Multiplicative.ofAdd (Pi.single i Real.pi))).val.IsDiag
+  intro j k hjk
+  rcases j with j | j <;> rcases k with k | k <;>
+    by_cases hj : j = i <;> by_cases hk : k = i <;>
+    simp_all [symplecticCoordinateRotations, Matrix.diagonal, Matrix.fromBlocks, Pi.single_apply]
+
+private theorem phase_exists_halfTurn_product (g : KC) (hg : g.val ∈ AC) :
+    ∃ k : ι → ℤ, g = typeCCompactPhases
+      (∏ i, (Multiplicative.ofAdd (Pi.single i Real.pi)) ^ (k i)) := by
+  have horth := (Matrix.mem_orthogonalGroup_iff (ι ⊕ ι) ℝ).mp g.property
+  obtain ⟨k, hk⟩ := (mem_range_symplecticCorootSigns_iff g.val).mpr ⟨hg, horth⟩
+  refine ⟨k.toAdd, ?_⟩
+  have hp : (∏ i, (Multiplicative.ofAdd (Pi.single i Real.pi)) ^ (k.toAdd i)) =
+      Multiplicative.ofAdd (fun i ↦ (k.toAdd i : ℝ) * Real.pi) := by
+    apply Multiplicative.toAdd.injective; funext j
+    simp [toAdd_prod, toAdd_zpow, Finset.sum_apply, Pi.single_apply, zsmul_eq_mul, mul_ite]
+  rw [hp]; apply Subtype.ext
+  change g.val = symplecticCoordinateRotations
+    (Multiplicative.ofAdd (fun i ↦ (k.toAdd i : ℝ) * Real.pi))
+  rw [← hk]
+  exact (DFunLike.congr_fun (symplecticCoordinateRotations_comp_halfTurnAngles (ι := ι)) k).symm
+
+set_option maxHeartbeats 750000 in
+private theorem phaseFixed_eq_iInf
+    {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ KC V) :
+    let M := AC ⊓ KC
+    let inc : M →* KC := Subgroup.inclusion inf_le_right
+    Representation.invariants (ρ.comp inc) = ⨅ i, Module.End.eigenspace (ρ (β i Real.pi)) 1 := by
+  let M := AC ⊓ KC
+  let inc : M →* KC := Subgroup.inclusion inf_le_right
+  apply Submodule.ext; intro v
+  change v ∈ Representation.invariants (ρ.comp inc) ↔
+    v ∈ ⨅ i, Module.End.eigenspace (ρ (β i Real.pi)) 1
+  rw [Representation.mem_invariants, Submodule.mem_iInf]
+  constructor
+  · intro hv i; apply Module.End.mem_eigenspace_iff.mpr; rw [one_smul]
+    exact hv ⟨(β i Real.pi).val, phase_halfTurn_mem i, (β i Real.pi).property⟩
+  · intro hv g
+    let k : KC := ⟨g.val, g.property.2⟩
+    change ρ k v = v
+    obtain ⟨m, hm⟩ := phase_exists_halfTurn_product k g.property.1
+    let r := (LinearMap.GeneralLinearGroup.generalLinearEquiv ℂ V).toMonoidHom.comp
+      (Representation.asGroupHom (ρ.comp typeCCompactPhases))
+    let P := (MulAction.stabilizer (V ≃ₗ[ℂ] V) v).comap r
+    have hp : (∏ i, (Multiplicative.ofAdd (Pi.single i Real.pi)) ^ (m i)) ∈ P :=
+      P.prod_mem fun i _ ↦ P.zpow_mem (by
+        change ρ (β i Real.pi) v = v
+        simpa only [one_smul] using Module.End.mem_eigenspace_iff.mp (hv i)) (m i)
+    rw [hm]; exact hp
+
+variable {E H V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
+  [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)]
+  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+
+variable (hV : Module.Finite ℂ V)
+variable (ρ : Representation ℂ (symplecticOrthogonalSubgroup ι) V)
+variable (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+
+section PhaseNormalizer
+
+local notation "Sp" => Matrix.symplecticGroup ι ℝ
+local notation "N" => (KC ⊓ Subgroup.normalizer (AC : Set Sp) : Subgroup Sp)
+local notation "inc" => Subgroup.inclusion (inf_le_left : N ≤ KC)
 local notation "C" => (symplecticOrthogonalComplexMatrix (ι := ι))
 
 private theorem phase_matrix (i : ι) (t : ℝ) : C (β i t) =
@@ -51,43 +162,6 @@ theorem typeC_normalizer_intertwines_phase (g : N) (i : ι) (t : ℝ) :
     rw [ht, mul_comm]
   · rw [if_neg hjk, mul_zero, zero_mul]
 
-/-- The phase quarter turn has a compact normalizer representative whose Weyl
-class changes the sign of just that coordinate.
-
-Blueprint: unitary_shimura.type_c_phase_weyl_action
--/
-theorem typeC_phaseQuarter_lifts_coordinateSign (i : ι) :
-    ∃ g : N, inc g = β i (Real.pi / 2) ∧
-      typeCCompactWeylEquiv (QuotientGroup.mk g) =
-        SemidirectProduct.inl (Pi.mulSingle i (-1 : ℤˣ)) := by
-  apply typeC_coordinateQuarter_represents_sign
-  exact symplecticOrthogonalComplexMatrix_quarterRotation i
-
-variable {X : Type*} [AddCommGroup X] [Module ℂ X]
-
-/-- The denominator of the compact Weyl quotient and the compact Cartan
-intersection have the same fixed vectors in a compact representation.
-
-Blueprint: unitary_shimura.type_c_phase_weyl_action
--/
-theorem typeC_normalizer_invariants_eq_cartan_invariants (ρ : Representation ℂ KC X) :
-    Representation.invariants ((compactNormalizerTypeRestriction AC KC ρ).comp (D).subtype) =
-      Representation.invariants (ρ.comp (Subgroup.inclusion (inf_le_right : AC ⊓ KC ≤ KC))) := by
-  apply Submodule.ext
-  intro v
-  simp only [Representation.mem_invariants]
-  constructor
-  · intro h m
-    let g : N := ⟨m.val, m.property.2, (AC).le_normalizer m.property.1⟩
-    exact h (⟨g, m.property.1⟩ : D)
-  · intro h g
-    exact h ⟨g.val.val, g.property, g.val.property.1⟩
-
-variable {E H V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
-  [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)] [AddCommGroup V] [Module ℂ V]
-  [Module ℝ V] [IsScalarTower ℝ ℂ V]
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The normalizer permutes joint phase eigenspaces according to its underlying
 coordinate permutation.
@@ -95,8 +169,6 @@ coordinate permutation.
 Blueprint: unitary_shimura.type_c_phase_weyl_action
 -/
 theorem typeC_normalizer_maps_jointPhaseWeight
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ KC V)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
     (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i)) (g : N) (m : ι → ℤ) (v : V) :
     let L (i : ι) := finiteRepresentationDifferential hV ρ hρ
       (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i))
@@ -116,243 +188,169 @@ theorem typeC_normalizer_maps_jointPhaseWeight
   simp only [Module.End.mul_apply] at he
   rw [he, hv, map_smul, Equiv.symm_apply_apply]
 
-omit [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)] in
-private theorem boundedEvenPhaseWeights_support
-    (m m' : ι → ℤ) (hm : ∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2)
-    (hm' : ∀ i, m' i = -2 ∨ m' i = 0 ∨ m' i = 2)
-    (hd : ∀ i j, |m i - m j| ≤ 2) (hd' : ∀ i j, |m' i - m' j| ≤ 2)
-    (ht : ∑ i, m i = ∑ i, m' i) :
-    let s (w : ι → ℤ) := Finset.univ.filter (fun i ↦ w i ≠ 0)
-    (s m).card = (s m').card ∧ ∀ i j, (i ∈ s m ↔ j ∈ s m') → m i = m' j := by
-  classical
-  let s (w : ι → ℤ) := Finset.univ.filter (fun i ↦ w i ≠ 0)
-  have hconst (w : ι → ℤ) (hw : ∀ i, w i = -2 ∨ w i = 0 ∨ w i = 2)
-      (hwd : ∀ i j, |w i - w j| ≤ 2) :
-      ∃ c : ℤ, (c = -2 ∨ c = 2) ∧ ∀ i, w i = if i ∈ s w then c else 0 := by
-    by_cases h : ∃ i, w i = -2
-    · obtain ⟨j, hj⟩ := h
-      refine ⟨-2, Or.inl rfl, fun i ↦ ?_⟩
-      have hi := (abs_le.mp (hwd i j)).2
-      by_cases hz : w i = 0
-      · simp [s, hz]
-      · have he : w i = -2 := by have := hw i; omega
-        simp [s, he]
-    · refine ⟨2, Or.inr rfl, fun i ↦ ?_⟩
-      have hi : w i ≠ -2 := fun he ↦ h ⟨i, he⟩
-      by_cases hz : w i = 0
-      · simp [s, hz]
-      · have he : w i = 2 := by have := hw i; omega
-        simp [s, he]
-  obtain ⟨c, hc, he⟩ := hconst m hm hd
-  obtain ⟨c', hc', he'⟩ := hconst m' hm' hd'
-  have hsum (w : ι → ℤ) (b : ℤ) (h : ∀ i, w i = if i ∈ s w then b else 0) :
-      ∑ i, w i = ((s w).card : ℤ) * b := by
-    calc
-      ∑ i, w i = ∑ i : ι, if w i ≠ 0 then b else 0 := by
-        apply Finset.sum_congr rfl
-        intro i _
-        simpa only [s, Finset.mem_filter, Finset.mem_univ, true_and] using h i
-      _ = _ := by rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-  rw [hsum m c he, hsum m' c' he'] at ht
-  have hcard : (s m).card = (s m').card := by
-    rcases hc with rfl | rfl <;> rcases hc' with rfl | rfl <;> omega
-  refine ⟨hcard, fun i j hi ↦ ?_⟩
-  change (i ∈ s m ↔ j ∈ s m') at hi
-  rw [he i, he' j]
-  by_cases h : i ∈ s m
-  · have hpos : 0 < (s m).card := Finset.card_pos.mpr ⟨i, h⟩
-    have hcc : c = c' := by
-      rcases hc with rfl | rfl <;> rcases hc' with rfl | rfl <;> omega
-    simp [h, hi.mp h, hcc]
-  · have hj : j ∉ s m' := fun hj ↦ h (hi.mpr hj)
-    simp [h, hj]
+end PhaseNormalizer
 
-omit [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)] in
-/-- Two bounded even tuples with pairwise differences of absolute value at
-most two and equal total weight are coordinate permutations of one another.
+/-- A vector annihilated by every coordinate phase tangent is fixed by
+the diagonal sign subgroup. -/
+theorem typeC_cartanFixed_of_zeroPhaseWeight
+    (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i))
+    (v : V) (hv : ∀ i, finiteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) v = 0) :
+    v ∈ Representation.invariants (ρ.comp (Subgroup.inclusion (inf_le_right : AC ⊓ KC ≤ KC))) := by
+  rw [phaseFixed_eq_iInf, Submodule.mem_iInf]; intro i; apply Module.End.mem_eigenspace_iff.mpr
+  simpa using oneParameter_apply_of_eigenvector hV ρ hρ (β i) (hs i)
+    (typeCCompactCoordinatePhase_zero i) (typeCCompactCoordinatePhase_add i) v 0
+    (by simpa [finiteRepresentationDifferential_apply] using hv i) Real.pi
 
-Blueprint: unitary_shimura.type_c_phase_weyl_action
+set_option maxHeartbeats 1700000 in
+/-- In a smooth representation with level at most two on each coordinate
+phase, the diagonal compact Cartan fixed space is the sum of the
+simultaneous phase spaces with weights in $\{-2,0,2\}$.
+
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
 -/
-theorem typeC_exists_perm_of_boundedEvenPhaseWeight_sum_eq
-    (m m' : ι → ℤ) (hm : ∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2)
-    (hm' : ∀ i, m' i = -2 ∨ m' i = 0 ∨ m' i = 2)
-    (hd : ∀ i j, |m i - m j| ≤ 2) (hd' : ∀ i j, |m' i - m' j| ≤ 2)
-    (ht : ∑ i, m i = ∑ i, m' i) : ∃ p : Equiv.Perm ι, ∀ i, m' (p i) = m i := by
-  obtain ⟨hcard, he⟩ := boundedEvenPhaseWeights_support m m' hm hm' hd hd' ht
-  obtain ⟨p, hp⟩ := Equiv.Perm.exists_map_finset_eq _ _ hcard
-  exact ⟨p, fun i ↦ (he i (p i) (by rw [← hp]; simp)).symm⟩
+theorem typeC_spherical_fixed_eq_iSup_boundedEvenPhaseWeights
+    (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i))
+    (hl : ∀ i z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (β i) (phase_zero i))).HasEigenvalue z → ‖z‖ ≤ 2) :
+    let M := AC ⊓ KC
+    let ρM := ρ.comp (Subgroup.inclusion (inf_le_right : M ≤ KC))
+    let D (i : ι) := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β i) (phase_zero i))
+    Representation.invariants ρM = ⨆ m : {m : ι → ℤ // ∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2},
+        ⨅ i, (D i).eigenspace (-Complex.I * (m.val i : ℂ)) := by
+  have h := periodic_halfTurnFixed_eq_iSup_boundedEvenWeights (I := I) (K := ↥KC) (ι := ι)
+    hV ρ hρ β hs phase_zero typeCCompactCoordinatePhase_add typeCCompactCoordinatePhase_period phase_commute hl
+  dsimp only at h ⊢; exact (phaseFixed_eq_iInf ρ).trans h
+
+variable [LieGroup I ∞ ↥(symplecticOrthogonalSubgroup ι)]
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2400000 in
-/-- The compact Weyl action on the nonzero Cartan-fixed space of an irreducible
-type C compact representation is irreducible if its bounded joint phase weight
-spaces all have dimension at most one and span the Cartan-fixed space.
+set_option maxHeartbeats 1700000 in
+/-- The level bound on a short difference rotation bounds the difference
+of the two corresponding coordinates of any simultaneous phase weight.
 
-Blueprint: unitary_shimura.type_c_phase_weyl_action
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
 -/
-theorem typeC_fixedWeyl_irreducible_of_phaseLines
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ KC V) [Representation.IsIrreducible ρ]
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i)) :
-    let F := Representation.invariants ((compactNormalizerTypeRestriction AC KC ρ).comp (D).subtype)
-    let W (m : ι → ℤ) := ⨅ i, (finiteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i))).eigenspace
-        (-Complex.I * (m i : ℂ))
-    let B := {m : ι → ℤ // (∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2) ∧ ∀ i j, |m i - m j| ≤ 2}
-    F ≠ ⊥ → F = (⨆ m : B, W m.val) → (∀ m : B, Module.finrank ℂ (W m.val) ≤ 1) →
-      Representation.IsIrreducible
-        ((compactNormalizerTypeRestriction AC KC ρ).quotientToInvariants D) := by
-  classical
-  let := hV
-  let F := Representation.invariants ((compactNormalizerTypeRestriction AC KC ρ).comp (D).subtype)
-  let L (i : ι) := finiteRepresentationDifferential hV ρ hρ
-    (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i))
-  let W (m : ι → ℤ) := ⨅ i, (L i).eigenspace (-Complex.I * (m i : ℂ))
+theorem typeC_abs_phaseWeight_sub_le_two
+    (i j : ι) (hij : i ≠ j)
+    (hsi : ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i)) (hsj : ContMDiff 𝓘(ℝ, ℝ) I ∞ (β j))
+    (α : ℝ → KC) (hsα : ContMDiff 𝓘(ℝ, ℝ) I ∞ α) (h0α : α 0 = 1)
+    (hα : ∀ t, (α t).val = symplecticBlockInclusion (symplecticPairEquiv i j hij)
+      (symplecticPlaneRotation t))
+    (hlα : ∀ z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator α h0α)).HasEigenvalue z → ‖z‖ ≤ 2)
+    (v : V) (hv : v ≠ 0) (a b : ℤ)
+    (ha : finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β i) (phase_zero i)) v =
+      (-Complex.I * (a : ℂ)) • v)
+    (hb : finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β j) (phase_zero j)) v =
+      (-Complex.I * (b : ℂ)) • v) : |a - b| ≤ 2 := by
+  obtain ⟨_, u, hu⟩ := typeC_compactDoubleEdge_curve_conjugacies (symplecticPairEquiv i j hij)
+    α (β i) (β j) hα (by intro t; simp only [symplecticPairEquiv_zero]; rfl)
+    (by intro t; simp only [symplecticPairEquiv_one]; rfl)
+  let η (t : ℝ) := β i t * β j (-t)
+  have hsη : ContMDiff 𝓘(ℝ, ℝ) I ∞ η := hsi.mul (hsj.comp contDiff_neg.contMDiff)
+  have h0η : η 0 = 1 := by simp [η]
+  have hgen : rootCompactGenerator (I := I) η h0η =
+      rootCompactGenerator (β i) (phase_zero i) - rootCompactGenerator (β j) (phase_zero j) := by
+    have hrev : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t ↦ β j (-t)) := hsj.comp contDiff_neg.contMDiff
+    have hrev₀ : β j (-(0 : ℝ)) = 1 := by simp
+    have hm := mfderiv_mul_at_zero_apply hsi hrev (phase_zero i) hrev₀ (1 : ℝ)
+    change rootCompactGenerator (I := I) η h0η = rootCompactGenerator (β i) (phase_zero i) +
+      rootCompactGenerator (I := I) (fun t ↦ β j (-t)) hrev₀ at hm
+    rw [rootCompactGenerator_reverse (β j) hsj (phase_zero j), ← sub_eq_add_neg] at hm; exact hm
+  have hη : imaginaryFiniteRepresentationDifferential hV ρ hρ (rootCompactGenerator η h0η) v =
+      ((a - b : ℤ) : ℂ) • v := by
+    rw [imaginaryFiniteRepresentationDifferential_apply]
+    change Complex.I • (finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator η h0η)) v = _
+    rw [hgen, map_sub, LinearMap.sub_apply, ha, hb,
+      smul_sub, smul_smul, smul_smul, ← sub_smul, Int.cast_sub]
+    congr 1
+    simp only [← mul_assoc, mul_neg, Complex.I_mul_I, neg_neg, one_mul]
+  have he := Module.End.hasEigenvalue_of_hasEigenvector
+    ⟨Module.End.mem_eigenspace_iff.mpr hη, hv⟩
+  have hbnd := rotationSpectralNormBound_of_conjugate_time_sign hV ρ hρ
+    α η hsα hsη h0α h0η u 1 (Or.inl rfl)
+    (fun t ↦ by simpa only [one_mul] using hu t) 2 hlα _ he
+  rw [Complex.norm_intCast] at hbnd
+  exact_mod_cast hbnd
+
+variable (hs : ∀ i : ι, ContMDiff 𝓘(ℝ, ℝ) I ∞ (typeCCompactCoordinatePhase i))
+variable (hl : ∀ (i : ι) z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
+    (rootCompactGenerator (typeCCompactCoordinatePhase i)
+      (typeCCompactCoordinatePhase_zero i))).HasEigenvalue z → ‖z‖ ≤ 2)
+variable (α : ∀ i j : ι, i ≠ j → ℝ → symplecticOrthogonalSubgroup ι)
+variable
+  (hsα : ∀ i j hij, ContMDiff 𝓘(ℝ, ℝ) I ∞ (α i j hij))
+  (h0α : ∀ i j hij, α i j hij 0 = 1)
+  (hα : ∀ i j hij t, (α i j hij t).val =
+    symplecticBlockInclusion (symplecticPairEquiv i j hij) (symplecticPlaneRotation t))
+  (hlα : ∀ i j hij z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
+    (rootCompactGenerator (α i j hij) (h0α i j hij))).HasEigenvalue z → ‖z‖ ≤ 2)
+
+include hs hl α hsα h0α hα hlα in
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The long and short rotation level bounds constrain all simultaneous
+integral phase weights, including those of vectors outside the Cartan-fixed
+space.
+
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
+-/
+theorem typeC_integralPhaseWeight_level_bounds
+    (m : ι → ℤ) (v : V) (hv : v ≠ 0)
+    (he : ∀ i, finiteRepresentationDifferential hV ρ hρ
+      (rootCompactGenerator (β i) (phase_zero i)) v = (-Complex.I * (m i : ℂ)) • v) :
+    (∀ i, |m i| ≤ 2) ∧ ∀ i j, |m i - m j| ≤ 2 := by
+  constructor
+  · intro i
+    have h := he i
+    change finiteOrbitDerivative hV ρ v (rootCompactGenerator (β i) (phase_zero i)) = _ at h
+    have hm : (imaginaryFiniteRepresentationDifferential hV ρ hρ
+        (rootCompactGenerator (β i) (phase_zero i))).HasEigenvalue (m i : ℂ) := by
+      apply Module.End.hasEigenvalue_of_hasEigenvector (x := v)
+      refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, hv⟩
+      rw [imaginaryFiniteRepresentationDifferential_apply, h, smul_smul, ← mul_assoc,
+        mul_neg, Complex.I_mul_I, neg_neg, one_mul]
+    have hb := hl i _ hm
+    rw [Complex.norm_intCast] at hb
+    exact_mod_cast hb
+  · intro i j
+    by_cases hij : i = j
+    · simp [hij]
+    exact typeC_abs_phaseWeight_sub_le_two hV ρ hρ i j hij (hs i) (hs j) (α i j hij)
+      (hsα i j hij) (h0α i j hij) (hα i j hij) (hlα i j hij) v hv _ _ (he i) (he j)
+
+include hs hl α hsα h0α hα hlα in
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1700000 in
+/-- Under the long and short level bounds, the compact Cartan fixed space
+is spanned by the joint phase spaces with coordinates in $\{-2,0,2\}$
+whose pairwise differences have absolute value at most two.
+
+Blueprint: unitary_shimura.type_c_spherical_phase_weights
+-/
+theorem typeC_spherical_fixed_eq_iSup_phaseWeights_of_level_two :
+    let M := AC ⊓ KC
+    let ρM := ρ.comp (Subgroup.inclusion (inf_le_right : M ≤ KC))
+    let D (i : ι) := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β i) (phase_zero i))
+    Representation.invariants ρM =
+      ⨆ m : {m : ι → ℤ // (∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2) ∧ ∀ i j, |m i - m j| ≤ 2},
+        ⨅ i, (D i).eigenspace (-Complex.I * (m.val i : ℂ)) := by
+  let D (i : ι) := finiteRepresentationDifferential hV ρ hρ (rootCompactGenerator (β i) (phase_zero i))
+  let A := {m : ι → ℤ // ∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2}
   let B := {m : ι → ℤ // (∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2) ∧ ∀ i j, |m i - m j| ≤ 2}
-  let τ := (compactNormalizerTypeRestriction AC KC ρ).quotientToInvariants D
-  change F ≠ ⊥ → F = (⨆ m : B, W m.val) → (∀ m : B, Module.finrank ℂ (W m.val) ≤ 1) →
-    Representation.IsIrreducible τ
-  intro hF hspan hdim
-  let J := {m : B // W m.val ≠ ⊥}
-  let P (m : J) := (W m.val.val).comap F.subtype
-  have hle (m : B) : W m.val ≤ F := hspan.symm ▸ le_iSup (fun k : B ↦ W k.val) m
-  have hP : ⨆ m : J, P m = ⊤ := by
-    apply top_unique
-    intro v _
-    let x : V := v.val
-    have hx : x ∈ F := v.property
-    rw [hspan] at hx
-    obtain ⟨f, hf, hfv⟩ := (Submodule.mem_iSup_iff_exists_finsupp _ _).mp hx
-    have hsum : ∑ m ∈ f.support, (⟨f m, hle m (hf m)⟩ : F) = v := by
-      apply Subtype.ext
-      exact (map_sum F.subtype (fun m ↦ (⟨f m, hle m (hf m)⟩ : F)) f.support).trans hfv
-    rw [← hsum]
-    apply Submodule.sum_mem
-    intro m hm
-    have hm0 : W m.val ≠ ⊥ := by
-      intro he
-      have hmem := hf m
-      rw [he, Submodule.mem_bot] at hmem
-      exact (Finsupp.mem_support_iff.mp hm) hmem
-    exact Submodule.mem_iSup_of_mem (⟨m, hm0⟩ : J) (hf m)
-  have hJ : Nonempty J := by
-    by_contra! h
-    have hbot (m : B) : W m.val = ⊥ := by
-      by_contra hm
-      exact h.false ⟨m, hm⟩
-    apply hF
-    simp [hspan, hbot]
-  let : Nonempty J := hJ
-  have hline (m : J) : Module.finrank ℂ (P m) = 1 := by
-    have he : P m ≃ₗ[ℂ] W m.val.val :=
-      { toFun := fun v ↦ ⟨v.val.val, v.property⟩
-        invFun := fun v ↦ ⟨⟨v.val, hle m.val v.property⟩, v.property⟩
-        left_inv := fun v ↦ rfl
-        right_inv := fun v ↦ rfl
-        map_add' := fun _ _ ↦ rfl
-        map_smul' := fun _ _ ↦ rfl }
-    rw [he.finrank_eq]
-    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot m.property
-    have hn : 0 < Module.finrank ℂ (W m.val.val) := Module.finrank_pos_iff_exists_ne_zero.mpr
-      ⟨⟨v, hv⟩, fun he ↦ hv0 (congrArg Subtype.val he)⟩
-    exact le_antisymm (hdim m.val) hn
-  have eig (m : ι → ℤ) (v : V) (hv : v ∈ W m) (i : ι) :
-      L i v = (-Complex.I * (m i : ℂ)) • v :=
-    Module.End.mem_eigenspace_iff.mp ((Submodule.mem_iInf _).mp hv i)
-  apply Representation.isIrreducible_of_permuted_lines τ P hline hP
-  · intro m m'
-    obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot m.property
-    obtain ⟨v', hv', hv0'⟩ := Submodule.exists_mem_ne_zero_of_ne_bot m'.property
-    have ht := typeC_sum_phaseWeights_eq_of_irreducible hV ρ hρ hs m.val.val m'.val.val
-      v v' hv0 hv0' (eig _ _ hv) (eig _ _ hv')
-    obtain ⟨p, hp⟩ := typeC_exists_perm_of_boundedEvenPhaseWeight_sum_eq m.val.val m'.val.val
-      m.val.property.1 m'.val.property.1 m.val.property.2 m'.val.property.2 ht
-    obtain ⟨g, hg⟩ := typeCCompactNormalizerSignedPermutation_surjective (SemidirectProduct.inr p)
-    have hperm : (typeCCompactNormalizerSignedPermutation g).right = p := by rw [hg]; rfl
-    refine ⟨QuotientGroup.mk g, ?_⟩
-    have hmap : (P m).map (τ (QuotientGroup.mk g)) ≤ P m' := by
-      rintro _ ⟨x, hx, rfl⟩
-      change ρ (inc g) x.val ∈ W m'.val.val
-      apply (Submodule.mem_iInf _).mpr
-      intro i
-      apply Module.End.mem_eigenspace_iff.mpr
-      have h := typeC_normalizer_maps_jointPhaseWeight hV ρ hρ hs g m.val.val x.val (eig _ _ hx) i
-      dsimp only at h
-      rw [hperm, ← hp (p.symm i), Equiv.apply_symm_apply] at h
-      exact h
-    apply Submodule.eq_of_le_of_finrank_le hmap
-    have hτ : Function.Injective (τ (QuotientGroup.mk g)) := by
-      apply (show Function.LeftInverse (τ ((QuotientGroup.mk g)⁻¹)) (τ (QuotientGroup.mk g)) from ?_).injective
-      intro x
-      rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
-    rw [← (Submodule.equivMapOfInjective _ hτ (P m)).finrank_eq, hline, hline]
-  · intro m m' hmm
-    have hne : m.val.val ≠ m'.val.val := fun h ↦ hmm (Subtype.ext (Subtype.ext h))
-    have he : ∃ i, (m.val.val i = 0) ≠ (m'.val.val i = 0) := by
-      by_contra! h
-      obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot m.property
-      obtain ⟨v', hv', hv0'⟩ := Submodule.exists_mem_ne_zero_of_ne_bot m'.property
-      have ht := typeC_sum_phaseWeights_eq_of_irreducible hV ρ hρ hs m.val.val m'.val.val
-        v v' hv0 hv0' (eig _ _ hv) (eig _ _ hv')
-      have hsupport := (boundedEvenPhaseWeights_support _ _ m.val.property.1
-        m'.val.property.1 m.val.property.2 m'.val.property.2 ht).2
-      apply hne
-      funext i
-      apply hsupport i i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      exact not_congr (Iff.of_eq (h i))
-    obtain ⟨i, hi⟩ := he
-    obtain ⟨g, hg, _⟩ := typeC_phaseQuarter_lifts_coordinateSign i
-    let c (k : J) : ℂ := if k.val.val i = 0 then 1 else -1
-    refine ⟨QuotientGroup.mk g, c, ?_, ?_⟩
-    · by_cases h : m.val.val i = 0 <;> by_cases h' : m'.val.val i = 0
-      · exact False.elim (hi (propext (iff_of_true h h')))
-      · norm_num [c, h, h']
-      · norm_num [c, h, h']
-      · exact False.elim (hi (propext (iff_of_false h h')))
-    · intro k x hx
-      apply Subtype.ext
-      change ρ (inc g) x.val = c k • x.val
-      rw [hg]
-      exact typeC_coordinateQuarter_apply_of_boundedEvenWeight hV ρ hρ i (hs i) _
-        (k.val.property.1 i) _ (eig _ _ hx i)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- When the bounded phase spaces span the Cartan-fixed space and have
-dimension at most one, the corresponding spherical multiplicity is irreducible.
-
-Blueprint: unitary_shimura.type_c_phase_weyl_action
--/
-theorem typeC_sphericalMultiplicity_irreducible_of_phaseLines
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ KC V) [Representation.IsIrreducible ρ]
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i)) :
-    let F := Representation.invariants (ρ.comp (Subgroup.inclusion (inf_le_right : AC ⊓ KC ≤ KC)))
-    let W (m : ι → ℤ) := ⨅ i, (finiteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i))).eigenspace
-        (-Complex.I * (m i : ℂ))
-    let B := {m : ι → ℤ // (∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2) ∧ ∀ i j, |m i - m j| ≤ 2}
-    F ≠ ⊥ → F = (⨆ m : B, W m.val) → (∀ m : B, Module.finrank ℂ (W m.val) ≤ 1) →
-      Representation.IsIrreducible
-        (compactMultiplicityRepresentation (μ := ρ) (trivial_comp_cartan_inclusion AC KC)) := by
-  classical
-  let := hV
-  let : Finite ↥(AC ⊓ KC) := finite_typeCCompactCartanIntersection
-  let e := (normalizerCartanIntersectionEquiv AC KC).trans (MulEquiv.subgroupCongr (inf_comm KC AC))
-  let : Finite ↥D := Finite.of_equiv ↥(AC ⊓ KC) e.symm.toEquiv
-  let : Fintype ↥D := Fintype.ofFinite _
-  let : Invertible (Fintype.card ↥D : ℂ) :=
-    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
-  dsimp only
-  intro hF hspan hdim
-  have he := typeC_normalizer_invariants_eq_cartan_invariants ρ
-  let σ := (compactNormalizerTypeRestriction AC KC ρ).quotientToInvariants D
-  let : Representation.IsIrreducible σ :=
-    typeC_fixedWeyl_irreducible_of_phaseLines hV ρ hρ hs (he ▸ hF) (he.trans hspan) hdim
-  let : Representation.IsIrreducible σ.dual := (irreducible_dual_iff σ).mpr inferInstance
-  let f := sphericalCompactMultiplicityEquivDualInvariants AC KC ρ
-  apply (Representation.irreducible_iff_isSimpleModule_asModule _).mpr
-  exact IsSimpleModule.congr (LinearEquiv.ofBijective
-    (Representation.IntertwiningMap.equivLinearMapAsModule _ _ f.toIntertwiningMap) f.bijective)
+  let W (m : ι → ℤ) := ⨅ i, (D i).eigenspace (-Complex.I * (m i : ℂ))
+  have h := typeC_spherical_fixed_eq_iSup_boundedEvenPhaseWeights hV ρ hρ hs hl
+  dsimp only at h ⊢; rw [h]; change (⨆ m : A, W m.val) = ⨆ m : B, W m.val; apply le_antisymm
+  · apply iSup_le; intro m v hv
+    by_cases hv0 : v = 0
+    · simpa only [hv0] using (⨆ m : B, W m.val).zero_mem
+    have hw (i : ι) : D i v = (-Complex.I * (m.val i : ℂ)) • v :=
+      Module.End.mem_eigenspace_iff.mp ((Submodule.mem_iInf _).mp hv i)
+    have hb := (typeC_integralPhaseWeight_level_bounds hV ρ hρ hs hl α hsα h0α hα hlα
+      m.val v hv0 hw).2
+    exact le_iSup (fun m : B ↦ W m.val) ⟨m.val, m.property, hb⟩ hv
+  · exact iSup_le (fun m : B ↦ le_iSup (fun m : A ↦ W m.val) ⟨m.val, m.property.1⟩)
 
 end Langlands.RealCoveringGroups

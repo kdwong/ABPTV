@@ -225,6 +225,8 @@ theorem IsSmoothLocallyFinite.exists_isSmoothFiniteRepresentation_of_irreducible
   have : Nontrivial V := ρ.asModuleEquiv.symm.toEquiv.nontrivial
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
   obtain ⟨U, hvU, hU, hsU⟩ := hs v
+  have hsU : IsSmoothFiniteRepresentation (I := I) hU U.toRepresentation :=
+    smoothFiniteRepresentation_change_realScalars hU U.toRepresentation hsU
   have hne : U ≠ ⊥ := by
     intro h
     have hbot : v ∈ (⊥ : Subrepresentation ρ) := h ▸ hvU

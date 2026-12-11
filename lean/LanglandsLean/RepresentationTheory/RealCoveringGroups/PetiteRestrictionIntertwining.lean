@@ -1,11 +1,13 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRotationDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 
-/-! # Intertwiners of genuine petite representations -/
+/-! # Intertwiners and highest weights of smooth compact representations -/
 
 noncomputable section
 
 open CategoryTheory LieAlgebra
-open scoped ContDiff Manifold
+open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
@@ -38,68 +40,54 @@ theorem intertwines_of_genuine_petite_quarter_rotations
     (hgen : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) = ⊤)
     (F : V →ₗ[ℂ] W) (hends : ∀ j v, F (ρ (rot j (Real.pi / 2)) v) = σ (rot j (Real.pi / 2)) (F v)) :
     ∀ g v, F (ρ g v) = σ g (F v) := by
-  have hinv (g : K) (h : ∀ v, F (ρ g v) = σ g (F v)) (v : V) :
-      F (ρ g⁻¹ v) = σ g⁻¹ (F v) := by
-    have he := h (ρ g⁻¹ v)
-    change F ((ρ g * ρ g⁻¹) v) = σ g (F (ρ g⁻¹ v)) at he
-    rw [← map_mul, mul_inv_cancel, map_one, Module.End.one_apply] at he
-    have he' := congrArg (σ g⁻¹) he
-    change σ g⁻¹ (F v) = (σ g⁻¹ * σ g) (F (ρ g⁻¹ v)) at he'
-    rw [← map_mul, inv_mul_cancel, map_one, Module.End.one_apply] at he'
-    exact he'.symm
-  have hrot (j : J) (t : ℝ) : ∀ v, F (ρ (rot j t) v) = σ (rot j t) (F v) := by
-    have hneg : rot j (-(Real.pi / 2)) = (rot j (Real.pi / 2))⁻¹ := by
-      apply eq_inv_of_mul_eq_one_left
-      rw [← hmul, neg_add_cancel, h0]
-    have hneg' (v : V) : F (ρ (rot j (-(Real.pi / 2))) v) = σ (rot j (-(Real.pi / 2))) (F v) := by
-      rw [hneg]
-      exact hinv _ (hends j) v
-    let Z := rootCompactGenerator (I := I) (rot j) (h0 j)
-    let Dρ := finiteRepresentationDifferential hV ρ hρ Z
-    let Dσ := finiteRepresentationDifferential hW σ hσ Z
-    have hπ : rot j Real.pi = rot j (Real.pi / 2) * rot j (Real.pi / 2) := by
-      rw [← hmul, show Real.pi / 2 + Real.pi / 2 = Real.pi by ring]
-    have hhalf (v : V) : F (ρ (rot j Real.pi) v) = σ (rot j Real.pi) (F v) := by
-      rw [hπ]
-      simp only [map_mul, Module.End.mul_apply, hends]
-    have hρD := genuine_petite_rotation_differential hV ρ hρ _ (hs j) (h0 j) (hmul j)
-      (hperiod j) (hρg j) (hρlevel j)
-    have hσD := genuine_petite_rotation_differential hW σ hσ _ (hs j) (h0 j) (hmul j)
-      (hperiod j) (hσg j) (hσlevel j)
-    have hD (v : V) : F (Dρ v) = Dσ (F v) := by
-      change F (finiteRepresentationDifferential hV ρ hρ Z v) =
-        finiteRepresentationDifferential hW σ hσ Z (F v)
-      change finiteRepresentationDifferential hV ρ hρ Z = _ at hρD
-      change finiteRepresentationDifferential hW σ hσ Z = _ at hσD
-      rw [hρD, hσD]
-      simp only [LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, hends, hneg', hhalf]
-    have hspan : ⨆ z : ℂ, Dρ.eigenspace z = ⊤ :=
-      iSup_eigenspace_finiteRepresentationDifferential_eq_top_of_period hV ρ hρ (rot j)
-        (hs j) (h0 j) (hmul j) (4 * Real.pi) (by positivity) (hperiod j)
-    let L := F.comp (ρ (rot j t)) - (σ (rot j t)).comp F
-    have hker : (⨆ z : ℂ, Dρ.eigenspace z) ≤ LinearMap.ker L := by
-      refine iSup_le fun z v hv ↦ ?_
-      have hvρ : Dρ v = z • v := Module.End.mem_eigenspace_iff.mp hv
-      have hvσ : Dσ (F v) = z • F v := by rw [← hD, hvρ, map_smul]
-      change F (ρ (rot j t) v) - σ (rot j t) (F v) = 0
-      rw [oneParameter_apply_of_eigenvector hV ρ hρ _ (hs j) (h0 j) (hmul j) v z hvρ t,
-        oneParameter_apply_of_eigenvector hW σ hσ _ (hs j) (h0 j) (hmul j) (F v) z hvσ t,
-        map_smul, sub_self]
-    intro v
-    have hv : v ∈ LinearMap.ker L := hker (by rw [hspan]; exact Submodule.mem_top)
-    exact sub_eq_zero.mp (LinearMap.mem_ker.mp hv)
-  intro g
-  have hg : g ∈ Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) := by
-    rw [hgen]
-    exact Subgroup.mem_top g
-  refine Subgroup.closure_induction (p := fun x _ ↦ ∀ v, F (ρ x v) = σ x (F v)) ?_ ?_ ?_ ?_ hg
-  · rintro _ ⟨⟨j, t⟩, rfl⟩
-    exact hrot j t
-  · intro v
-    simp only [map_one, Module.End.one_apply]
-  · intro x y _ _ hx hy v
-    simp only [map_mul, Module.End.mul_apply, hx, hy]
-  · intro x _ hx
-    exact hinv x hx
+  apply intertwines_of_periodic_rotation_differentials hV hW ρ σ hρ hσ rot hs h0 hmul hperiod hgen F
+  intro j v
+  have hneg : rot j (-(Real.pi / 2)) = (rot j (Real.pi / 2))⁻¹ := by
+    apply eq_inv_of_mul_eq_one_left; rw [← hmul, neg_add_cancel, h0]
+  have hneg' := (linearIntertwiningSubgroup ρ σ F).inv_mem (hends j)
+  rw [← hneg] at hneg'
+  change ∀ w, F (ρ (rot j (-(Real.pi / 2))) w) =
+    σ (rot j (-(Real.pi / 2))) (F w) at hneg'
+  have hπ : rot j Real.pi = rot j (Real.pi / 2) * rot j (Real.pi / 2) := by
+    rw [← hmul, show Real.pi / 2 + Real.pi / 2 = Real.pi by ring]
+  have hhalf (v : V) : F (ρ (rot j Real.pi) v) = σ (rot j Real.pi) (F v) := by
+    rw [hπ]; simp only [map_mul, Module.End.mul_apply, hends]
+  rw [genuine_petite_rotation_differential hV ρ hρ _ (hs j) (h0 j) (hmul j)
+      (hperiod j) (hρg j) (hρlevel j),
+    genuine_petite_rotation_differential hW σ hσ _ (hs j) (h0 j) (hmul j)
+      (hperiod j) (hσg j) (hσlevel j)]
+  simp only [LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, hends, hneg', hhalf]
+
+-- Deliberately unmarked: the compact highest-weight predicates specialize
+-- these same joint eigenvector and annihilation conditions.
+/-- Existence of a nonzero joint diagonal eigenvector annihilated by the
+specified positive directions of the complexified group Lie algebra. -/
+def HasDifferentialHighestWeight {A B : Type*} (hV : Module.Finite ℂ V)
+    (ρ : Representation ℂ K V) (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (X : A → ℂ ⊗[ℝ] GroupLieAlgebra I K) (Y : B → B → ℂ ⊗[ℝ] GroupLieAlgebra I K)
+    (P : B → B → Prop) (weight : A → ℂ) : Prop :=
+  ∃ v : V, v ≠ 0 ∧
+    (∀ i, complexifiedFiniteRepresentationDifferential hV ρ hρ (X i) v = weight i • v) ∧
+    ∀ i j, P i j → complexifiedFiniteRepresentationDifferential hV ρ hρ (Y i j) v = 0
+
+/-- Equivalences of smooth representations preserve the specified highest weight. -/
+theorem HasDifferentialHighestWeight.of_equiv
+    {A B : Type*} {hV : Module.Finite ℂ V} {ρ : Representation ℂ K V}
+    {hρ : IsSmoothFiniteRepresentation (I := I) hV ρ}
+    {X : A → ℂ ⊗[ℝ] GroupLieAlgebra I K} {Y : B → B → ℂ ⊗[ℝ] GroupLieAlgebra I K}
+    {P : B → B → Prop} {weight : A → ℂ}
+    (H : HasDifferentialHighestWeight hV ρ hρ X Y P weight)
+    (hW : Module.Finite ℂ W) (σ : Representation ℂ K W)
+    (hσ : IsSmoothFiniteRepresentation (I := I) hW σ) (e : Representation.Equiv ρ σ) :
+    HasDifferentialHighestWeight hW σ hσ X Y P weight := by
+  obtain ⟨v, hv, hd, hp⟩ := H
+  have hn (Z : ℂ ⊗[ℝ] GroupLieAlgebra I K) :
+      e (complexifiedFiniteRepresentationDifferential hV ρ hρ Z v) =
+        complexifiedFiniteRepresentationDifferential hW σ hσ Z (e v) :=
+    complexifiedFiniteRepresentationDifferential_natural_of_intertwining hW hV σ ρ hσ hρ
+      e.toLinearEquiv.toLinearMap (e.toIntertwiningMap.isIntertwining ρ σ) Z v
+  refine ⟨e v, e.toLinearEquiv.map_ne_zero_iff.mpr hv, ?_, ?_⟩
+  · intro i; rw [← hn, hd, map_smul]
+  · intro i j hij; rw [← hn, hp i j hij, map_zero]
 
 end Langlands.RealCoveringGroups

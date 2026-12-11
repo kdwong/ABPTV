@@ -93,6 +93,8 @@ theorem exists_smooth_kFinite_compact_weightedConvolution_of_intervalIntegrable
       rw [map_mul, Module.End.mul_apply] }
   have hs (f : P.toSubmodule) : ContMDiff I 𝓘(ℝ, V) ∞ (J f).val := by
     obtain ⟨S, hfS, hS, hSs⟩ := hρ f
+    have hSs : IsSmoothFiniteRepresentation (I := I) hS S.toRepresentation :=
+      smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hSs
     let := hS
     let e := (Module.finBasis ℂ S.toSubmodule).equivFun
     let N := Fin (Module.finrank ℂ S.toSubmodule) → ℂ

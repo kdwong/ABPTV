@@ -50,7 +50,8 @@ theorem irreducible_dual_iff {G V : Type*} [Group G] [AddCommGroup V]
   isSimpleOrder_iff_isSimpleOrder_orderDual.trans
     (subrepresentationDualOrderIso ρ).isSimpleOrder_iff.symm
 
-private theorem irreducible_equiv_iff {G V F : Type*} [Group G]
+/-- An equivalence of complex representations preserves irreducibility. -/
+theorem irreducible_equiv_iff {G V F : Type*} [Group G]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup F] [Module ℂ F]
     {ρ : Representation ℂ G V} {τ : Representation ℂ G F} (e : ρ.Equiv τ) :
     IsIrreducible ρ ↔ IsIrreducible τ := by

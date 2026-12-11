@@ -117,21 +117,8 @@ theorem exists_orthogonalCompactEquiv_of_same_pairedHighestWeight
         rw [hDB]
         exact LinearMap.mem_ker.mp
           (orthogonalPairing_positive_eigenspace_le_ker opp ho h hh a₂ hwR α hα hY'))
-  have hdiff (Y : 𝔨) (u : V) :
-      f (finiteRepresentationDifferential hV ρ hρ Y u) =
-        finiteRepresentationDifferential hW σ hσ Y (f u) := by
-    have heq := f.map_lie (e ((1 : ℂ) ⊗ₜ[ℝ] Y)) u
-    change f (complexifiedFiniteRepresentationLieHom hV ρ hρ
-      (e.symm (e ((1 : ℂ) ⊗ₜ[ℝ] Y))) u) =
-        complexifiedFiniteRepresentationLieHom hW σ hσ
-          (e.symm (e ((1 : ℂ) ⊗ₜ[ℝ] Y))) (f u) at heq
-    rw [e.symm_apply_apply, complexifiedFiniteRepresentationLieHom_apply,
-      complexifiedFiniteRepresentationLieHom_apply] at heq
-    simpa only [complexifiedFiniteRepresentationDifferential_tmul, one_smul] using heq
-  let fK : ρ.Equiv σ :=
-    Representation.Equiv.mk f.toLinearEquiv (fun k ↦ LinearMap.ext fun u ↦
-      isIntertwining_of_finiteRepresentationDifferential hV hW ρ σ hρ hσ
-        f.toLinearEquiv.toLinearMap hdiff k u)
+  let fK := representationEquivOfComplexifiedDifferential hV hW ρ σ hρ hσ e
+    f.toLinearEquiv (fun X u ↦ f.map_lie X u)
   exact ⟨fK, hf⟩
 
 end Langlands.RealCoveringGroups

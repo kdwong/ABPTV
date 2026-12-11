@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import Mathlib.Algebra.Lie.Classical
-import Mathlib.Algebra.Lie.Sl2
+import TauCeti.Algebra.Lie.Sl2.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupDifferential
 
@@ -54,13 +55,13 @@ def sl2F : SpecialLinear.sl (Fin 2) ℝ := SpecialLinear.single 1 0 (by decide) 
 Blueprint: unitary_shimura.normalized_root_homomorphisms
 -/
 def sl2CompactGenerator : SpecialLinear.sl (Fin 2) ℝ := sl2E - sl2F
-
+-- Deliberately unmarked: specialLinearNegativeTranspose is an auxiliary Lie automorphism.
 /-- Negative transpose is an involutive Lie automorphism of the existing
 trace-zero matrix Lie algebra.
 
-Blueprint: unitary_shimura.normalized_root_homomorphisms
 -/
-def sl2NegativeTranspose : SpecialLinear.sl (Fin 2) ℝ ≃ₗ⁅ℝ⁆ SpecialLinear.sl (Fin 2) ℝ where
+def specialLinearNegativeTranspose (J : Type*) [Fintype J] [DecidableEq J] :
+    SpecialLinear.sl J ℝ ≃ₗ⁅ℝ⁆ SpecialLinear.sl J ℝ where
   toFun X := ⟨-X.val.transpose, by
     change Matrix.trace (-X.val.transpose) = 0
     have hx := X.property
@@ -81,30 +82,21 @@ def sl2NegativeTranspose : SpecialLinear.sl (Fin 2) ℝ ≃ₗ⁅ℝ⁆ SpecialL
       (-X.val.transpose) * (-Y.val.transpose) - (-Y.val.transpose) * (-X.val.transpose)
     simp only [Matrix.transpose_sub, Matrix.transpose_mul, neg_mul_neg, neg_sub]
 
+/-- The rank-two specialization of negative transpose.
+
+Blueprint: unitary_shimura.normalized_root_homomorphisms
+-/
+abbrev sl2NegativeTranspose :
+    SpecialLinear.sl (Fin 2) ℝ ≃ₗ⁅ℝ⁆ SpecialLinear.sl (Fin 2) ℝ :=
+  specialLinearNegativeTranspose (Fin 2)
+
 /-- The standard matrices satisfy the standard nonzero `sl₂` relations.
 
 Blueprint: unitary_shimura.normalized_root_homomorphisms
 -/
 theorem sl2_isSl2Triple : IsSl2Triple sl2H sl2E sl2F := by
-  constructor
-  · intro h
-    have h0 := congrArg (fun X : SpecialLinear.sl (Fin 2) ℝ ↦ X.val 0 0) h
-    norm_num [sl2H, SpecialLinear.val_singleSubSingle, Matrix.single] at h0
-  · apply Subtype.ext
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [sl2H, sl2E, sl2F, SpecialLinear.sl_bracket,
-      SpecialLinear.val_single, SpecialLinear.val_singleSubSingle, Matrix.mul_apply,
-      Fin.sum_univ_two, Matrix.single, LieRing.of_associative_ring_bracket]
-  · apply Subtype.ext
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [sl2H, sl2E, sl2F, SpecialLinear.sl_bracket,
-      SpecialLinear.val_single, SpecialLinear.val_singleSubSingle, Matrix.mul_apply,
-      Fin.sum_univ_two, Matrix.single, LieRing.of_associative_ring_bracket]
-  · apply Subtype.ext
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [sl2H, sl2E, sl2F, SpecialLinear.sl_bracket,
-      SpecialLinear.val_single, SpecialLinear.val_singleSubSingle, Matrix.mul_apply,
-      Fin.sum_univ_two, Matrix.single, LieRing.of_associative_ring_bracket]
+  simpa only [sl2H, sl2E, sl2F] using
+    (TauCeti.isSl2Triple_single (R := ℝ) (i := (0 : Fin 2)) (j := 1) zero_ne_one)
 
 /-- Negative transpose negates the standard diagonal element.
 
@@ -167,20 +159,12 @@ theorem normalizedRootGenerator_eq (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅�
     normalizedRootGenerator φ = φ sl2E - φ sl2F := by
   exact φ.map_sub sl2E sl2F
 
--- Deliberately unmarked private linear-algebra proof: no additional blueprint object.
-private theorem sl2_decomposition (X : SpecialLinear.sl (Fin 2) ℝ) :
+/-- Every real trace-zero two-by-two matrix is the indicated linear combination
+of the standard generators. -/
+theorem sl2_eq_generator_sum (X : SpecialLinear.sl (Fin 2) ℝ) :
     X = X.val 0 0 • sl2H + X.val 0 1 • sl2E + X.val 1 0 • sl2F := by
-  have ht := X.property
-  change Matrix.trace X.val = 0 at ht
-  have hdiag : X.val 1 1 = -X.val 0 0 := by
-    have ht' : X.val 0 0 + X.val 1 1 = 0 := by
-      simpa [Matrix.trace, Fin.sum_univ_two] using ht
-    linarith
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2H, sl2E, sl2F, SpecialLinear.val_singleSubSingle,
-      SpecialLinear.val_single, Matrix.single, hdiag]
+  simpa only [sl2H, sl2E, sl2F, add_assoc, add_comm, add_left_comm] using
+    (TauCeti.eq_smul_single_add_smul_single_add_smul_singleSubSingle X (i := 0) (j := 1) zero_ne_one)
 
 /-- A nonzero rank-one Lie homomorphism has nonzero compact generator.
 
@@ -199,11 +183,7 @@ theorem normalizedRootGenerator_ne_zero (φ : SpecialLinear.sl (Fin 2) ℝ →�
       simpa only [two_smul] using ht.symm
     exact (smul_eq_zero.mp ht').resolve_left (by norm_num)
   have hf : φ sl2F = 0 := hef.symm.trans he
-  apply hφ
-  ext X
-  change φ X = 0
-  have hx := congrArg φ (sl2_decomposition X)
-  simpa only [map_add, map_smul, hh, he, hf, smul_zero, add_zero] using hx
+  exact hφ (TauCeti.lieHom_ext_slFinTwo he hf)
 
 end Generator
 
@@ -217,11 +197,6 @@ variable {EG HG G EC HC C : Type*}
   [NormedAddCommGroup EC] [NormedSpace ℝ EC] [TopologicalSpace HC]
   {IC : ModelWithCorners ℝ EC HC}
   [Group C] [TopologicalSpace C] [ChartedSpace HC C]
-
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG

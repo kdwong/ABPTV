@@ -7,6 +7,7 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
+- unitary_shimura.type_c_spherical_highest_weight_exhaustion
 - unitary_shimura.compact_multiplicity_weyl_action
 - unitary_shimura.spherical_central_quotient
 - unitary_shimura.type_c_phase_highest_weights
@@ -18,18 +19,16 @@ source:
 lean:
   repository: langlands
   modules:
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCharacterDifferential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPetiteWeights
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSymplecticPetiteTable
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticHighestWeightShift
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPseudosphericalCharacters
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactDeterminantCover
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactDeterminantComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactPhaseDimension
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootDeterminant
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticLevel
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticTableStatement
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCMetaplecticPetite
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalGraphCartan
   declarations:
   - Langlands.RealCoveringGroups.symplecticCompactDeterminantCover
   - Langlands.RealCoveringGroups.symplecticCompactHalfDeterminant
@@ -37,22 +36,17 @@ lean:
   - Langlands.RealCoveringGroups.isTopologicalDoubleCover_symplecticCompactDeterminantCover
   - Langlands.RealCoveringGroups.symplecticCompactHalfDeterminant_phases
   - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_scalarCharacterTwist_hasEigenvalue_iff
-  - Langlands.RealCoveringGroups.exists_covering_characterTwist_descend_with_weylMultiplicity
-  - Langlands.RealCoveringGroups.exists_symplecticRelevantWeight_of_spherical_phase_bounds
-  - Langlands.RealCoveringGroups.symplecticRelevantWeight_metaplectic_window_iff
-  - Langlands.RealCoveringGroups.symplectic_multiplicity_of_metaplectic_highestWeight
+  - Langlands.RealCoveringGroups.exists_irreducible_descend_of_ker_fixed
   - Langlands.RealCoveringGroups.exists_typeC_compactDeterminantCover_equiv
   - Langlands.RealCoveringGroups.symplecticCompactDeterminant_of_normalizedRootRotation
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_halfDeterminant_iff
-  - Langlands.RealCoveringGroups.typeC_phase_eigenvalue_between_highestWeight_entries
-  - Langlands.RealCoveringGroups.typeC_halfDeterminant_petite_iff
+  - Langlands.RealCoveringGroups.exists_symplecticEven_petite_with_signedSubset_phaseBounds
+  - Langlands.RealCoveringGroups.exists_symplecticBalanced_petite_with_twoRow_phaseBounds
+  - Langlands.RealCoveringGroups.typeCMetaplecticPetiteTable_of_coordinates
   - Langlands.RealCoveringGroups.metaplectic_highestWeight_of_halfDeterminant
   - Langlands.RealCoveringGroups.genuine_pseudospherical_scalar_action_iff
-  - Langlands.RealCoveringGroups.typeC_genuinePetite_multiplicity_table
-  - Langlands.RealCoveringGroups.exists_typeC_genuinePetite_of_shifted_highestWeight
   - Langlands.RealCoveringGroups.HasTypeCMetaplecticHighestWeight
   - Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable
-  - Langlands.RealCoveringGroups.typeCMetaplecticPetiteTable_of_coordinates
   - Langlands.RealCoveringGroups.exists_original_typeC_metaplecticPetiteTable
 verification:
   alignment: pending
