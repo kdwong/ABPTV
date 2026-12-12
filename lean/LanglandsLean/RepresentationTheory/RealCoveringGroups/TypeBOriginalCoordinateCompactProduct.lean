@@ -33,9 +33,6 @@ local notation "T[" m "]" => Unit ⊕ J[m]
 local notation "M[" m "]" => Matrix (T[m] ⊕ J[m]) (T[m] ⊕ J[m]) ℝ
 local notation "SO[" J "]" => Matrix.specialOrthogonalGroup J ℝ
 
-local instance typeBOriginalProductSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance typeBOriginalProductTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ V)

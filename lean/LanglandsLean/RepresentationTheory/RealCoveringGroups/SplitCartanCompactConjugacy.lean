@@ -19,9 +19,6 @@ open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-local instance splitCartanCompactRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {G E : Type*}
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]

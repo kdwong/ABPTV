@@ -38,10 +38,6 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance cartanEndpointRegularity : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance cartanEndpointAmbientFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG

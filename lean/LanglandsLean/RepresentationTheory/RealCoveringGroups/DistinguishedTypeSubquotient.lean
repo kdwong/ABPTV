@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleDistinguishedType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
@@ -24,49 +25,21 @@ variable {K U A V : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
 
 private theorem finite_span_range [Module.Finite ℂ U] (f : U →ₗ[ℂ] V) :
     Module.Finite A (Submodule.span A (Set.range f)) := by
-  classical
-  let b := Module.finBasis ℂ U
-  let S := Submodule.span A (Set.range fun i ↦ f (b i))
-  have hS : Submodule.span A (Set.range f) = S := by
-    apply le_antisymm
-    · apply Submodule.span_le.mpr
-      rintro _ ⟨u, rfl⟩
-      rw [← b.sum_repr u, map_sum]
-      apply Submodule.sum_mem
-      intro i _
-      rw [map_smul]
-      exact (S.restrictScalars ℂ).smul_mem _ (Submodule.subset_span ⟨i, rfl⟩)
-    · exact Submodule.span_le.mpr (fun _ ⟨i, hi⟩ ↦ hi ▸ Submodule.subset_span ⟨b i, rfl⟩)
-  rw [hS]
-  exact Module.Finite.span_of_finite A (Set.finite_range _)
+  exact finite_compactTypeSpan (A := A) f
 
 private theorem submodule_type_scalar
     {f : τ.IntertwiningMap (algebraActionRepresentation κ V)} (hf : f ≠ 0)
     (hdim : Module.finrank ℂ (τ.IntertwiningMap (algebraActionRepresentation κ V)) = 1)
     (S : Submodule A V) (a : τ.IntertwiningMap (algebraActionRepresentation κ S)) :
     ∃ c : ℂ, ∀ u, (a u : V) = c • f u := by
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' f hf).mp hdim
-    ((algebraActionIntertwiner κ S.subtype).comp a)
-  exact ⟨c, fun u ↦ (DFunLike.congr_fun hc u).symm⟩
+  exact compactTypeMap_scalar_of_multiplicity_one κ hf hdim S a
 
 private theorem span_le_of_nonzero_type
     {f : τ.IntertwiningMap (algebraActionRepresentation κ V)} (hf : f ≠ 0)
     (hdim : Module.finrank ℂ (τ.IntertwiningMap (algebraActionRepresentation κ V)) = 1)
     (S : Submodule A V) {a : τ.IntertwiningMap (algebraActionRepresentation κ S)}
     (ha : a ≠ 0) : Submodule.span A (Set.range f) ≤ S := by
-  obtain ⟨c, hc⟩ := submodule_type_scalar κ hf hdim S a
-  have hc₀ : c ≠ 0 := by
-    intro h
-    apply ha
-    apply DFunLike.ext
-    intro u
-    apply Subtype.ext
-    simpa [h] using hc u
-  apply Submodule.span_le.mpr
-  rintro _ ⟨u, rfl⟩
-  have hu := (S.restrictScalars ℂ).smul_mem c⁻¹ (a u).property
-  change c⁻¹ • (a u : V) ∈ S at hu
-  rwa [hc u, smul_smul, inv_mul_cancel₀ hc₀, one_smul] at hu
+  exact compactTypeSpan_le_of_nonzero_map κ hf hdim S ha
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -83,14 +56,7 @@ private theorem exists_nonzero_type_lift
     {g : τ.IntertwiningMap (algebraActionRepresentation κ W)} (hg : g ≠ 0) :
     ∃ a : τ.IntertwiningMap (algebraActionRepresentation κ V),
       a ≠ 0 ∧ ∀ u, q (a u) = g u := by
-  obtain ⟨a, ha⟩ :=
-    exists_intertwining_lift_of_smoothLocallyFinite hτ hV (algebraActionIntertwiner κ q) hq g
-  refine ⟨a, ?_, ha⟩
-  intro h
-  apply hg
-  apply DFunLike.ext
-  intro u
-  simpa [h] using (ha u).symm
+  exact exists_nonzero_compactType_lift κ (isSemisimpleRepresentation_of_smoothLocallyFinite _ hV) q hq hg
 
 /-- A nonzero intertwiner from a finite-dimensional smooth compact representation
 of multiplicity one generates an algebra submodule with a unique maximal
@@ -113,103 +79,8 @@ theorem exists_distinguished_type_subquotient
         IsSimpleModule A (S ⧸ T) →
         ∀ g : τ.IntertwiningMap (algebraActionRepresentation κ (S ⧸ T)), g ≠ 0 →
           Nonempty ((P ⧸ N) ≃ₗ[A] (S ⧸ T))) := by
-  classical
-  dsimp only
-  let P := Submodule.span A (Set.range f)
-  change ∃ N : Submodule A P, _
-  have hf_mem (u : U) : f u ∈ P := Submodule.subset_span ⟨u, rfl⟩
-  let fP : τ.IntertwiningMap (algebraActionRepresentation κ P) :=
-    ⟨f.toLinearMap.codRestrict (P.restrictScalars ℂ) hf_mem,
-      fun k ↦ by ext u; exact f.isIntertwining _ _ k u⟩
-  have hfP (u : U) : (fP u : V) = f u := rfl
-  have hgen : Submodule.span A (Set.range fP) = ⊤ :=
-    (Submodule.span_range_subtype_eq_top_iff P hf_mem).mpr rfl
-  have hPtop (S : Submodule A P) (hS : ∀ u, fP u ∈ S) : S = ⊤ := by
-    rw [eq_top_iff, ← hgen]
-    exact Submodule.span_le.mpr (Set.range_subset_iff.mpr hS)
-  have hPnonzero : fP ≠ 0 := by
-    intro h
-    apply hf
-    apply DFunLike.ext
-    intro u
-    simpa [h] using (hfP u).symm
-  have hPscalar (a : τ.IntertwiningMap (algebraActionRepresentation κ P)) :
-      ∃ c : ℂ, c • fP = a := by
-    obtain ⟨c, hc⟩ := submodule_type_scalar κ hf hdim P a
-    refine ⟨c, DFunLike.ext _ _ (fun u ↦ Subtype.ext ?_)⟩
-    exact (hc u).symm
-  have hPdim : Module.finrank ℂ (τ.IntertwiningMap (algebraActionRepresentation κ P)) = 1 :=
-    (finrank_eq_one_iff_of_nonzero' fP hPnonzero).mpr hPscalar
-  have smooth_submodule (S : Submodule A V) :
-      IsSmoothLocallyFinite (I := I) (algebraActionRepresentation κ S) :=
-    hV.of_injective (algebraActionIntertwiner κ S.subtype) Subtype.val_injective
-  let : Module.Finite A P := finite_span_range f.toLinearMap
-  have hP : Nontrivial P := by
-    by_contra! h
-    exact hPnonzero (DFunLike.ext _ _ (fun _ ↦ Subsingleton.elim _ _))
-  obtain ⟨N, hN⟩ := IsCoatomic.exists_coatom (α := Submodule A P)
-  let Q := P ⧸ N
-  let L := Representation.IntertwiningMap.llcomp τ
-    (algebraActionRepresentation κ P) (algebraActionRepresentation κ Q)
-    (algebraActionIntertwiner κ N.mkQ)
-  let fQ := L fP
-  have hfQ : fQ ≠ 0 := by
-    intro h
-    apply hN.ne_top
-    apply hPtop
-    intro u
-    have hu : N.mkQ (fP u) = 0 := DFunLike.congr_fun h u
-    rw [← Submodule.ker_mkQ N]
-    exact LinearMap.mem_ker.mpr hu
-  have hQdim : Module.finrank ℂ (τ.IntertwiningMap (algebraActionRepresentation κ Q)) = 1 := by
-    apply (finrank_eq_one_iff_of_nonzero' fQ hfQ).mpr
-    intro g
-    obtain ⟨a, ha⟩ := exists_intertwining_lift_of_smoothLocallyFinite hτ (smooth_submodule P)
-      (algebraActionIntertwiner κ N.mkQ) N.mkQ_surjective g
-    obtain ⟨c, hc⟩ := hPscalar a
-    refine ⟨c, ?_⟩
-    change c • L fP = g
-    rw [← map_smul, hc]
-    exact DFunLike.ext _ _ ha
-  have hmax (S : Submodule A P) (hS : S ≠ ⊤) : S ≤ N := by
-    by_contra hn
-    let q := N.mkQ.comp S.subtype
-    have hq : Function.Surjective q := by
-      apply LinearMap.range_eq_top.mp
-      rw [LinearMap.range_comp, Submodule.range_subtype, Submodule.map_mkQ_eq_top]
-      exact codisjoint_iff.mp (hN.not_le_iff_codisjoint.mp hn)
-    have hSm : IsSmoothLocallyFinite (I := I) (algebraActionRepresentation κ S) :=
-      (smooth_submodule P).of_injective (algebraActionIntertwiner κ S.subtype) Subtype.val_injective
-    obtain ⟨a, ha, _⟩ := exists_nonzero_type_lift κ hτ hSm q hq hfQ
-    have hs := span_le_of_nonzero_type κ hPnonzero hPdim S ha
-    exact hS (eq_top_iff.mpr (hgen ▸ hs))
-  refine ⟨N, isSimpleModule_iff_isCoatom.mpr hN, hQdim, hmax, ?_⟩
-  intro S T hST g hg
-  obtain ⟨a, ha, hqa⟩ :=
-    exists_nonzero_type_lift κ hτ (smooth_submodule S) T.mkQ T.mkQ_surjective hg
-  have hPS := span_le_of_nonzero_type κ hf hdim S ha
-  let r := T.mkQ.comp (Submodule.inclusion hPS)
-  have hr : r ≠ 0 := by
-    intro hr₀
-    apply hg
-    obtain ⟨c, hc⟩ := submodule_type_scalar κ hf hdim S a
-    apply DFunLike.ext
-    intro u
-    change g u = 0
-    have hu : a u = c • Submodule.inclusion hPS (fP u) := Subtype.ext (hc u)
-    have hz : r (fP u) = 0 := DFunLike.congr_fun hr₀ (fP u)
-    calc
-      g u = T.mkQ (a u) := (hqa u).symm
-      _ = c • r (fP u) := by
-        rw [hu]
-        exact (T.mkQ.restrictScalars ℂ).map_smul c (Submodule.inclusion hPS (fP u))
-      _ = 0 := by rw [hz, smul_zero]
-  have hsurj := LinearMap.surjective_of_ne_zero hr
-  have hker := LinearMap.isCoatom_ker_of_surjective hsurj
-  have heq : LinearMap.ker r = N :=
-    ((hker.le_iff_eq hN.ne_top).mp (hmax _ hker.ne_top)).symm
-  rw [← heq]
-  exact ⟨r.quotKerEquivOfSurjective hsurj⟩
+  exact exists_distinguished_type_subquotient_of_semisimple κ
+    (isSemisimpleRepresentation_of_smoothLocallyFinite _ hV) f hf hdim
 
 omit [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
   [Module ℝ U] [IsScalarTower ℝ ℂ U] [Module.Finite ℂ U] [Module ℝ V] [IsScalarTower ℝ ℂ V] in

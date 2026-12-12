@@ -35,9 +35,6 @@ local notation "Kₘ" => (Matrix.specialOrthogonalGroup J ℝ × Matrix.specialO
 local notation "embedding" => (Function.Embedding.refl J)
 
 local instance typeDRotationFinite : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ E)
-local instance typeDRotationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3200000 in

@@ -41,9 +41,6 @@ local instance coveringComplementaryLieGroup (T : Grp (Over S)) [IsAffine T.X.le
   realPoints_lieGroup T.X.left
 local instance coveringComplementaryT2 (T : Grp (Over S)) [IsAffine T.X.left] :
     T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left
-local instance coveringComplementaryRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (T : Grp (Over S)) (hT : IsSplitTorus ℝ T)
   [IsAffine T.X.left] [Smooth (T.X.left ↘ S)]

@@ -37,7 +37,7 @@ local notation "B" => specialLinearUpperTriangularSubgroup J
 local notation "ρ" => (Matrix.SpecialLinearGroup.toGL : G →* Matˣ)
 
 local instance typeAPetiteBridgeRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 local instance typeAPetiteBridgeTangentFinite (j : J) : FiniteDimensional ℝ (𝔤 j) :=
   inferInstanceAs (FiniteDimensional ℝ ↥(S j))
 set_option backward.isDefEq.respectTransparency false in

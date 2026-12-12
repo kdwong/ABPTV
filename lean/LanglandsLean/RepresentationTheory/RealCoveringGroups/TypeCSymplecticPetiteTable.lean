@@ -182,9 +182,6 @@ variable [TopologicalSpace ↥(symplecticOrthogonalSubgroup (Fin n))]
   [CompactSpace ↥(symplecticOrthogonalSubgroup (Fin n))]
   [T2Space ↥(symplecticOrthogonalSubgroup (Fin n))]
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance : LieGroup I (minSmoothness ℝ 3) ↥(symplecticOrthogonalSubgroup (Fin n)) :=
   LieGroup.of_le (n := ∞) ENat.LEInfty.out

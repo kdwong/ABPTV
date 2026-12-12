@@ -47,7 +47,7 @@ local instance corootPointLieGroup (Q : Scheme) [Q.Over (Spec R)]
 local instance corootPointMinSmoothness (Q : Scheme) [Q.Over (Spec R)]
     [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
     LieGroup (Chart Q) (minSmoothness ℝ 3) (points ℝ Q ℝ) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local notation "𝔞₀" => GroupLieAlgebra (Chart A) (points ℝ A ℝ)
 local notation "𝔤" => GroupLieAlgebra (Chart G) (points ℝ G ℝ)

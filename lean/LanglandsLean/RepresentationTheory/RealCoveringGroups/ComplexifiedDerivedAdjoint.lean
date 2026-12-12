@@ -27,9 +27,6 @@ variable {E H G K : Type*}
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
   [Group K]
 
-local instance complexifiedDerivedRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "D" => derivedSeries ℝ (GroupLieAlgebra I G) 1
 

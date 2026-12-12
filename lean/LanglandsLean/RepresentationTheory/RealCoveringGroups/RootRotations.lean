@@ -97,10 +97,8 @@ variable {FK HK K FG HG G : Type*}
   [TopologicalSpace HG] {IG : ModelWithCorners ℝ FG HG}
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+local instance instLieGroupRealMinSmoothnessOfNatWithTopENat_langlandsLean_3 : LieGroup IG (minSmoothness ℝ 3) G :=
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- A normalized root rotation is the actual smooth one-parameter curve
 whose projected derivative is the specified normalized rank-one generator.

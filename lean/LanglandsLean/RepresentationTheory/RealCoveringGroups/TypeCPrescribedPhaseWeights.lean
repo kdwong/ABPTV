@@ -36,10 +36,6 @@ variable {EG HG G EK HK K EC HC : Type*} [NormedAddCommGroup EG] [NormedSpace �
   [ChartedSpace HC ↥(symplecticOrthogonalSubgroup (Fin n))]
   [LieGroup IC ∞ ↥(symplecticOrthogonalSubgroup (Fin n))]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "𝔤" => GroupLieAlgebra IG G
 

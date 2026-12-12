@@ -25,9 +25,6 @@ open scoped SpecialLinearCofactor SpecialOrthogonalCayley
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance typeAPetiteClassificationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {n : ℕ} {E : Type*}
   [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E] [ConnectedSpace E]
@@ -69,7 +66,7 @@ private local instance : CompactSpace K := compactSpace_typeACompactCayley
 private local instance : ChartedSpace (Fin n → ℝ) A := typeADiagonalChartedSpace
 private local instance : LieGroup 𝓘(ℝ, Fin n → ℝ) ∞ A := typeADiagonalLieGroup
 private local instance (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 private local instance (j : J) : FiniteDimensional ℝ (𝔤 j) :=
   inferInstanceAs (FiniteDimensional ℝ ↥(S j))
 set_option backward.isDefEq.respectTransparency false in

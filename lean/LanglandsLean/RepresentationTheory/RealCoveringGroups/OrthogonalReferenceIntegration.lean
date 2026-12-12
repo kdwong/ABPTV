@@ -31,9 +31,7 @@ local instance (priority := 2000) orthogonalReferenceMatrixTopology : Topologica
 local instance orthogonalReferenceMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ _
 local instance orthogonalReferenceCompactCharts : ChartedSpace Eₖ (SO T × SO J) :=
   inferInstanceAs (ChartedSpace (ModelProd (V T) (V J)) (SO T × SO J))
-private instance orthogonalReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance orthogonalReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private theorem negTranspose_mem (X : 𝔬) : -(X : M)ᵀ ∈ 𝔬 := by
   have hB : B * B = 1 := by

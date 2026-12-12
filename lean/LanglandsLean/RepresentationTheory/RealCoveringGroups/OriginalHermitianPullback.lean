@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FullCentreLieEquivalence
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -18,9 +19,7 @@ open scoped ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 
 local instance originalHermitianPullbackRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in

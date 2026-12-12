@@ -521,9 +521,6 @@ local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
 local notation "𝔤" => GroupLieAlgebra IG G
 local notation "M₀" => Matrix (J₀ ⊕ Jᵣ) (J₀ ⊕ Jᵣ) ℝ
 
-local instance originalExhaustionRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance originalExhaustionTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ E)
 local instance (priority := 2000) originalExhaustionMatrixTopology : TopologicalSpace M₀ :=
@@ -691,9 +688,6 @@ local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
 
 local instance originalExhaustionApplicationTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ EG)
-local instance originalExhaustionApplicationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance (priority := 2000) originalExhaustionApplicationMatrixTopology : TopologicalSpace Mat :=
   let N : NormedAddCommGroup Mat := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

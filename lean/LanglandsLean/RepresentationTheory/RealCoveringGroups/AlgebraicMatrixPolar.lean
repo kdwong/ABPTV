@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanRetraction
@@ -22,12 +23,10 @@ set_option quotPrecheck false
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-local instance polarOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=
-  ⟨X.X.hom⟩
-local instance polarGroup (X : Grp (Over (Spec RR))) :
-    GrpObj (X.X.left.asOver (Spec RR)) := X.grp
-local instance polarTopology (X : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left
+abbrev polarOver := fun X ↦ @RealGroupPoints.over X
+abbrev polarGroup := fun X ↦ @RealGroupPoints.groupObject X
+abbrev polarTopology := fun X ↦ @RealGroupPoints.topology X
+attribute [local instance] polarOver polarGroup polarTopology
 
 private theorem matrix_sqrt_eq_cfc_real {n : ℕ} (a : Matrix (Fin n) (Fin n) ℝ)
     (ha : 0 ≤ a) : CFC.sqrt a = cfc Real.sqrt a := by

@@ -1,0 +1,1705 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "mathematical_scope": "Independent analytic realizations of induction in stages, parabolic differentiation, Haar unitarity, and related specializations. The two induction equivalences (8.2)(a) and (8.3)(a) are already hypotheses of both formal principal statements. Further independent proofs concern the real-point specialization and modular character, compact evaluation in induction in stages, and Haar constructions of compactly induced vectors. The original standalone comparison for the Levi pullback is included in the reference register.",
+  "numbered_witnesses_in_baseline_catalogue": 122,
+  "all_witnesses_in_paper_dependency_catalogue": 128,
+  "formal_roots_checked": [
+    "LanglandsLean.AlgebraicGroups.RootData.PositiveBaseSupport",
+    "LanglandsLean.AlgebraicGroups.Tori.CharacterGroup",
+    "LanglandsLean.AlgebraicGroups.Tori.Duality",
+    "LanglandsLean.AlgebraicGroups.Tori.Rank",
+    "LanglandsLean.AlgebraicGroups.Tori.Torus",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualGeometricCartanImages",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalEndpointBundle",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AdjointClosedSemisimplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCartanRootRotations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCompactRootRotations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootEndpoint",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneCover",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicFiniteIndexRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanDifferential",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedOriginalGeometricCartanImages",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedPetiteSimpleFactors",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedRootDatum",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedSplitLinearGroup",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedWeylOperators",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CWCoveringSections",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenDistinguishedConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalComplementaryInclusion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalPetiteDetection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSimplePetiteReference",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedCosetCoordinates",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentSphericalPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionMultiplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIntertwinerFormRank",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityExactness",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityPrincipalSeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerTypes",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootRotationConstruction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypes",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylInfinitesimalCovariance",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplementarySeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterPetiteClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterPetiteTypes",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoverMonodromy",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredCartanWeightComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredShortCorootAtFundamentalCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredShortGeneratorAtFundamentalCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanLogarithm",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDistinguishedPrincipalSeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringInducingFamilyCharacter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLeviRetractionKernel",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringParabolicRetraction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalClassBijections",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalUniqueness",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringWeylReflectionRepresentatives",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedCartanRecovery",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedIntertwinerComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedOccurrenceClasses",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ExceptionalCorootParity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialCentralizerComponent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FaithfulCompactCoverRepresentation",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanRegularEmbedding",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteIndexSemisimplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteIndexUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationHighestWeight",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSimplePetiteReference",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FlagCoveringEndpoints",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuineCharacter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCartanIntersection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.InducedCentralCharacter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.InducingCoinvariantQuotient",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.InducingQuotientEmbedding",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitSeriesTransport",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LiftedMaximalRotationSubgroup",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticNormalizedParameter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPetiteWeights",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPrincipalSeriesBound",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticReflectionBound",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticUnitarityDetection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.MultiplicityFreeQuotient",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCartanEndpointGeneration",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPullback",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeriesInducingMap",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicDominantComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanCharacters",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCenterBound",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCommutator",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanImageFromEndpoints",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLatticeCenter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteIdentity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalReferenceFamily",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanIdentification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactTypeHighestWeight",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteCartanAlternatives",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentStatement",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituents",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentsFromTableSix",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalDistinguishedConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalEndpointCommutatorAssembly",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGenuineOddSimpleRootIntertwiner",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGenuineSimpleRootReflection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCartanImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompactImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricGenuineInducingData",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricInfinitesimalCharacter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSpecifiedSphericalComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalData",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalRootData",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricTorusMapComplementarySeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInducingParameterWeylAction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPseudosphericalTypes",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedParameterOrbit",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizerTypeCorrespondence",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetitePositivityTransfer",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteSimpleIntertwiner",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesFiniteness",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalProposition81",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharactersForFamily",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalClassAction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalClassBijections",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalNormalizerTransitivity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalPetiteClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalPrincipalSeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalRootFamily",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalWeylInvariance",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneFrobenius",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneScalarFamily",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRationalEndpointBundle",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSpinPseudosphericalClasses",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanCenters",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalStandardRankOneFamily",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSymplecticExclusion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSymplecticPseudosphericalClasses",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeBTableSix",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCMetaplecticPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCPetiteConstituents",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactNormalizerImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactPetiteClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactSphericalClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactTableExhaustion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactWeylPetiteness",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalDisjointReflectionExtension",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalFixedReflectionExtension",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalReflectedIrreducibility",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSphericalPetiteTransport",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartanParametrization",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassStatement",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteIntertwinerProducts",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetitePositivityTransfer",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteUnitarityTransfer",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylRepresentations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesPetiteInclusions",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesUnitarityDetection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCompactSphericalMultiplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCentralCharacterRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCentralCharacterTransfer",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalClassAction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLine",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootFamilyComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalSimpleRootLieIntertwining",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverFactorization",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneFundamentalGroup",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealCoordinateNormalization",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveFundamentalCartanConjugacy",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootIntegration",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootRotations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarDistinguishedRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootRotations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCentralCharacter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRealization",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothComplexifiedDerivedAdjoint",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCasimirObstruction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.AmbientLongForm",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CanonicalFPP",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanEigen",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanKillingReflection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanMultiplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanMultiplicityRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanParameterComplexification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Coordinates",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Coroots",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Deformation",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.DerivedAdjointCartanFactors",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.DerivedCartanParameter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Factors",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.FiniteCartanReflectionFactors",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.HarishChandraFPP",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.HarishChandraTypeB",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ImaginaryTypeB",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.LeviLongest",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.LeviWords",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.LongestElement",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.MatrixRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OddOrthogonalGroup",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanCoordinates",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanIntegral",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanRankOne",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalDerivedCartanOrbit",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalFPPFromLongForm",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalFactorizationCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalGeometricParameters",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalMultiplicityFPP",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalMultiplicityIntegral",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalMultiplicityPairing",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalSimpleIntegral",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalSphericalConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalSphericalFPP",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalTypeBCoroots",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OrthonormalCoordinates",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Products",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedFactors",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedWordDomain",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedWords",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReflectionCoordinates",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.RootDirection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Section13SphericalIntertwiners",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.SplitLinearFPP",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.TypeBCoroots",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.TypeBPositiveCoroots",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteCentralQuotient",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSubquotientEquivalence",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRealSpectrum",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitOddSpinDifferential",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRankOneMultiplicityFamily",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRootSubgroups",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticDiagonalExponential",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticPetiteExhaustion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticSignConjugacy",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem14",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem15",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaMetaplecticUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaOriginalMetaplecticUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaOrthogonalRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyCompactExhaustion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalOrderedRootBase",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCompactComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCompactImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalGraphCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalMatrixGraph",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalRootGenerators",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalSphericalMultiplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPairedCompactExhaustion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPrescribedWeylPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBEndpointCenter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBLongPathParity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullNormalizer",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullSphericalPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalGenuinePetiteExhaustion",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLemma1210",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLemma1210Algebraic",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLemma1210Matrix",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizer",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPetiteTable",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPseudosphericalExtensionSpin",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRankOneTableMultiplicities",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalSphericalIdentity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactSingleFactorClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactWeylNecessity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticTableStatement",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCompactComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCompactImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalGraphCartan",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalMatrixGraph",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalSphericalIdentity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedPhaseWeights",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedWeylReflection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCReferenceSphericalPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSymplecticPetiteTable",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCWeylCoordinateClassification",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCZeroPhaseMultiplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalGenuinePetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalTableFour",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDReferenceSphericalPetite",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSphericalExteriorReduction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinActualTableRows",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinProductTableRows",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinRightRows",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinSingleFactorRows",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFour",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFourDetection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFourSingleFactor",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassSets"
+  ],
+  "removed_imports_from_umbrella": 61,
+  "retired_reference_auxiliary_names": [
+    "Langlands.RealCoveringGroups.compactInductionHaar_diagonal_detects_signs",
+    "Langlands.RealCoveringGroups.continuousCharacter_eq_one_on_specializationKernel",
+    "Langlands.RealCoveringGroups.exists_center_derived_exponentialSubgroup_product_eq_identityComponent_of_cover",
+    "Langlands.RealCoveringGroups.exists_differentiatedCoinduced_product_intertwiner",
+    "Langlands.RealCoveringGroups.exists_differentiatedPrincipalStages_of_compactEquiv",
+    "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_mixed_haar_and_compact_equivs",
+    "Langlands.RealCoveringGroups.exists_equiv_ambientPrincipalStagesRestriction",
+    "Langlands.RealCoveringGroups.exists_equiv_leviPrincipalStagesRestriction",
+    "Langlands.RealCoveringGroups.exists_equiv_principalStagesCompact_of_smooth_factors",
+    "Langlands.RealCoveringGroups.exists_invariantHaarHermitianForm_originalNormalizedParabolicCompactLieAction",
+    "Langlands.RealCoveringGroups.exists_leviStageCompactIntersection",
+    "Langlands.RealCoveringGroups.exists_levi_covering_product_of_borel_factorizations",
+    "Langlands.RealCoveringGroups.exists_originalLeviFactor_realParameter",
+    "Langlands.RealCoveringGroups.exists_originalLevi_componentIsogeny_with_cover",
+    "Langlands.RealCoveringGroups.exists_originalLevi_normalizedPrincipalSeries_mixed_haar",
+    "Langlands.RealCoveringGroups.exists_originalLevi_normalizedPrincipalSeries_mixed_haar_and_compact_actions",
+    "Langlands.RealCoveringGroups.exists_originalParabolicCompactLieAction",
+    "Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_product_intertwiner",
+    "Langlands.RealCoveringGroups.exists_unitarizable_originalNormalizedParabolicCompactLieAction",
+    "Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedProduct",
+    "Langlands.RealCoveringGroups.isUnitarizable_of_compactInductionHaarHermitianForm_of_peak",
+    "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_negConj",
+    "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_simpleReflection",
+    "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_negConj",
+    "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_simpleReflection",
+    "Langlands.RealCoveringGroups.normalizedInducingRepresentation_eq_leviTwist_of_borel_factors",
+    "Langlands.RealCoveringGroups.originalParabolic_two_re_halfModularDifferential_eq_trace_ad",
+    "Langlands.RealCoveringGroups.parabolicCompactInduction_coindMap_intertwines",
+    "Langlands.RealCoveringGroups.parabolicCompactInduction_eval_of_tangent_sum",
+    "Langlands.RealCoveringGroups.parabolicCompactInduction_intertwines_of_evaluation",
+    "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwiseTensor",
+    "Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_trace_ad_coverPreimage"
+  ],
+  "files": {
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProductDifferential": {
+      "group": "Binary smooth realization of the tensor induction comparison",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductDifferential.lean",
+      "reference_git_blob": "d85bd7f5e158abf41e17a2a58534311432ca635d",
+      "reference_sha256": "89d24d387f2eabb12c9727c81ce3939303b2228a8830bdb993469e07723a232e",
+      "previous_working_sha256": "89d24d387f2eabb12c9727c81ce3939303b2228a8830bdb993469e07723a232e",
+      "reference_lines": 58,
+      "previous_working_lines": 58,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwiseTensor",
+          "reference_line": 18,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductDifferential.lean#L18"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductDifferential.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProductDistinguished": {
+      "group": "Binary smooth realization of the tensor induction comparison",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductDistinguished.lean",
+      "reference_git_blob": "73efa0a5c70cba3ee4e2219c1288f755e1f9cd8d",
+      "reference_sha256": "be56beaa0e1dcc696402b6a8fa2b7c9b5de260385b42d5840972be97025eda86",
+      "previous_working_sha256": "9377342de9c4c5aaa57932d41a448d79f89a49c6fbc74dcac81e1920ded2c5ef",
+      "reference_lines": 152,
+      "previous_working_lines": 150,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedProduct",
+          "reference_line": 84,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductDistinguished.lean#L84"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductDistinguished.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProductSmooth": {
+      "group": "Binary smooth realization of the tensor induction comparison",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductSmooth.lean",
+      "reference_git_blob": "efbb673179108bd44b4e28de58cb15aa20af5378",
+      "reference_sha256": "b2251e607b2569dfc602e8ad52ba0984c4242ff50898c38d64f0176b66fb562e",
+      "previous_working_sha256": "7a4c873fbaae958a1fde99feb46c6e0fe9458473f4f7c9eab968faeed63e767e",
+      "reference_lines": 205,
+      "previous_working_lines": 203,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.coinducedProductIntertwiner_mem_smoothFinite",
+          "reference_line": 22,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductSmooth.lean#L22"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_product_intertwiner",
+          "reference_line": 58,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductSmooth.lean#L58"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_differentiatedCoinduced_product_intertwiner",
+          "reference_line": 135,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductSmooth.lean#L135"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProductSmooth.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarQuotientScalarTower": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarQuotientScalarTower.lean",
+      "reference_git_blob": "4e9f17e8fd1c52e26191db4c4d67630cff076d6e",
+      "reference_sha256": "b983ea95161eb860f91772d76e2f91614fe7c8cb425aa5ee81df00d0e9cc1a71",
+      "previous_working_sha256": "b983ea95161eb860f91772d76e2f91614fe7c8cb425aa5ee81df00d0e9cc1a71",
+      "reference_lines": 62,
+      "previous_working_lines": 62,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_compact_haar_of_scalarTower",
+          "reference_line": 30,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarQuotientScalarTower.lean#L30"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarQuotientScalarTower.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarTransport": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarTransport.lean",
+      "reference_git_blob": "87f5282ac40867343d5f19568d408aebff8aad5b",
+      "reference_sha256": "d78d3079c8b86c35ccd88f67c181762f0cb3aa5658f17ecbb94191a0615ebb96",
+      "previous_working_sha256": "d78d3079c8b86c35ccd88f67c181762f0cb3aa5658f17ecbb94191a0615ebb96",
+      "reference_lines": 70,
+      "previous_working_lines": 70,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_distinguished_hermitianForm_of_mixed_haar_and_compact_equivs",
+          "reference_line": 23,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarTransport.lean#L23"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarTransport.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionHaarHermitianForm": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarHermitianForm.lean",
+      "reference_git_blob": "3b50d71d1faac7bf01c51618474c937721547372",
+      "reference_sha256": "f272707bc370d7d4471c922a5954cd35de4ac579b99f73180e2f573f036baaf6",
+      "previous_working_sha256": "f272707bc370d7d4471c922a5954cd35de4ac579b99f73180e2f573f036baaf6",
+      "reference_lines": 247,
+      "previous_working_lines": 247,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.compactInducedValue_sesquilinear_exp_derivative",
+          "reference_line": 41,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarHermitianForm.lean#L41"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_compactInductionHaarHermitianForm",
+          "reference_line": 72,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarHermitianForm.lean#L72"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariant_compactInductionHaarHermitianForm_of_mixed_divergence",
+          "reference_line": 132,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarHermitianForm.lean#L132"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariant_compactInductionHaarHermitianForm_of_divergence",
+          "reference_line": 222,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarHermitianForm.lean#L222"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarHermitianForm.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionHaarSign": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarSign.lean",
+      "reference_git_blob": "64f33e5cb1d3694fce213f6e31788f33cff85195",
+      "reference_sha256": "be0445389bac7e07f4183fe1ad5fcb1a2bd7a0a484ae69ee6b6616e8e9132d25",
+      "previous_working_sha256": "be0445389bac7e07f4183fe1ad5fcb1a2bd7a0a484ae69ee6b6616e8e9132d25",
+      "reference_lines": 163,
+      "previous_working_lines": 163,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_negative_compactInductionHaar_diagonal_of_negative",
+          "reference_line": 33,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarSign.lean#L33"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.compactInductionHaar_diagonal_detects_signs",
+          "reference_line": 124,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarSign.lean#L124"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionHaarSign.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionReflectsUnitarity": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionReflectsUnitarity.lean",
+      "reference_git_blob": "63a037ed544e3fb5e4bdc6e1d15d9e539290b77e",
+      "reference_sha256": "5ea19a68ca7402f5d3e2bab41a32896b28a3d7ee14f38b2c96ce73945301185e",
+      "previous_working_sha256": "5ea19a68ca7402f5d3e2bab41a32896b28a3d7ee14f38b2c96ce73945301185e",
+      "reference_lines": 84,
+      "previous_working_lines": 84,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.isUnitarizable_of_compactInductionHaarHermitianForm_of_peak",
+          "reference_line": 31,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionReflectsUnitarity.lean#L31"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInductionReflectsUnitarity.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactStagesCoefficientEquiv": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactStagesCoefficientEquiv.lean",
+      "reference_git_blob": "80debfaef67a122cfce5f6371f7068376d8e2250",
+      "reference_sha256": "172ddace5415ebd800847cfc8cd64e9dc6fc35458291790b45923225ef35cc88",
+      "previous_working_sha256": "172ddace5415ebd800847cfc8cd64e9dc6fc35458291790b45923225ef35cc88",
+      "reference_lines": 70,
+      "previous_working_lines": 70,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_compactInductionStages_of_coefficients",
+          "reference_line": 36,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactStagesCoefficientEquiv.lean#L36"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactStagesCoefficientEquiv.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringParabolicNormalization": {
+      "group": "Transport of the derivative of the half-modular Haar character to a smooth cover of a parabolic",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringParabolicNormalization.lean",
+      "reference_git_blob": "34a831e5315a46872c7d67f809d1a1bcb0057451",
+      "reference_sha256": "07297c220d2b74c8b734ad14377acbfa0d7c2d490d776efe9f83edd3f36b3444",
+      "previous_working_sha256": "6ff187416b0399f73f24921c7dd364d9df7113b1057cbaaa6674b961409e649d",
+      "reference_lines": 101,
+      "previous_working_lines": 97,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_trace_ad_of_doubleCover",
+          "reference_line": 28
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_trace_ad_coverPreimage",
+          "reference_line": 75
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInductionTransport": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedInductionTransport.lean",
+      "reference_git_blob": "77ce2f4bf40aee8c98d61cbb1c36636db071806a",
+      "reference_sha256": "3c8c5dc6cb868e651fef0daa088b75b016f273009ce7e0a036f24b7f956682c9",
+      "previous_working_sha256": "dfb76cb81da678fde769526aeb30c7a90cb5034dc69c53728aa079bf357068d1",
+      "reference_lines": 95,
+      "previous_working_lines": 92,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_differentiatedInducedAction_transport",
+          "reference_line": 45,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedInductionTransport.lean#L45"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedInductionTransport.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedPrincipalStagesComparison": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedPrincipalStagesComparison.lean",
+      "reference_git_blob": "2d06693fa9cd5104c4a7e035d11eb0db0d6a78f6",
+      "reference_sha256": "18ddfc69c41c75bac7f53aa56c43504ada031e8a22a14814cd08905a15cde2b1",
+      "previous_working_sha256": "e007537a1bf40720522f83d29466b3f64fc847c8be17cb8e95dd21641e7c3a36",
+      "reference_lines": 100,
+      "previous_working_lines": 97,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.differentiatedPrincipalStages_parabolic_of_intertwining_equiv",
+          "reference_line": 49,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedPrincipalStagesComparison.lean#L49"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedPrincipalStagesComparison.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviModular": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean",
+      "reference_git_blob": "91b0aa5b64e113a1fd0ba16d0717665858f44a59",
+      "reference_sha256": "fa3b5449e3e82ec196deb993b84c147c08bd244e5a70efc84dbe2c066f88e173",
+      "previous_working_sha256": "8b7022973d5279c4edbb7f25ed24b57514ac911a50629f5084b1ea11910d413d",
+      "reference_lines": 371,
+      "previous_working_lines": 366,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.leviMod_normalRestrictionOver",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.leviMod_normalRestrictionGrpObj",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.leviMod_normalTopology",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.leviMod_normalCharts",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.leviMod_normalLieGroup",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.leviMod_normalT2",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.leviModTopologicalGroup",
+          "reference_line": null,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.imaginaryParameterLevi_modularCharacter_eq_one_of_mem_centerCartan",
+          "reference_line": 64,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean#L64"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_corootExp_inversion_in_imaginaryParameterLevi",
+          "reference_line": 126,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean#L126"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.imaginaryParameterLevi_modularCharacter_eq_one_of_cartanExp",
+          "reference_line": 213,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean#L213"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_imaginaryParameterLevi_modularCharacter_eq_exp",
+          "reference_line": 310,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean#L310"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactLeviRetractionAction": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedCompactLeviRetractionAction.lean",
+      "reference_git_blob": "21ac51b8a1f7a594277e966342c29b60ffe11a41",
+      "reference_sha256": "bfdad3639dfc4b63ec32448bad395e7477b5d094f308541834fbb377061c4c5d",
+      "previous_working_sha256": "7edfcaf4db1a2f51f07256a54103eb739d406548a3cfceec1971a129f4bb71c7",
+      "reference_lines": 110,
+      "previous_working_lines": 107,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_normalizedCompactLieAction_of_leviRetraction",
+          "reference_line": 67,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedCompactLeviRetractionAction.lean#L67"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedCompactLeviRetractionAction.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedParabolicHermitianForm": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicHermitianForm.lean",
+      "reference_git_blob": "ce706ae961063dad0a0be7c0d390622df1fa094f",
+      "reference_sha256": "5b4559a3983d614497903f2062fd5784bbe6381c4b4966623a238d741c4794f5",
+      "previous_working_sha256": "a8e69edc7e95b8738da36289bdf23b5f3a2f0c36591e4a3989a5b2536456cc46",
+      "reference_lines": 86,
+      "previous_working_lines": 82,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_sesquilinear_add",
+          "reference_line": 37,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicHermitianForm.lean#L37"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_inner_add",
+          "reference_line": 73,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicHermitianForm.lean#L73"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicHermitianForm.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGenuineOrbit": {
+      "group": "Auxiliary realization of parabolic Hermitian duality on the actual Levi",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGenuineOrbit.lean",
+      "reference_git_blob": "efed2e90f76897b2413bbfbc3402c4130d86d1ea",
+      "reference_sha256": "f27729a3831621f25d64246f18e0dc17b9c77e06542b5fde2997d66c2f24c126",
+      "previous_working_sha256": "fe068b9ad9b06fb243054282d4b4247db0fe503a8a61661f993a53e0e8532cb7",
+      "reference_lines": 169,
+      "previous_working_lines": 166,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_negConj",
+          "reference_line": 59,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGenuineOrbit.lean#L59"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGenuineOrbit.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGenuineReflection": {
+      "group": "Auxiliary realization of parabolic Hermitian duality on the actual Levi",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGenuineReflection.lean",
+      "reference_git_blob": "b45226cee049fef065687f6f4cd7a90d48b5bd0b",
+      "reference_sha256": "d957e3ca828275b9756d34dfa29778256485d7033b4280990aafbb718cfb8764",
+      "previous_working_sha256": "60e91fce1dbf07ade9d9ac3e60f96cb1bde5b4f69b68bc24ecdf75a54ef8c8ff",
+      "reference_lines": 154,
+      "previous_working_lines": 151,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_genuineLevi_simpleReflection",
+          "reference_line": 60,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGenuineReflection.lean#L60"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGenuineReflection.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviLinearOrbit": {
+      "group": "Auxiliary realization of parabolic Hermitian duality on the actual Levi",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviLinearOrbit.lean",
+      "reference_git_blob": "7bfbdac0258b9a64b836940edb7d65a148185c0a",
+      "reference_sha256": "777b0a2b3a07387d9430f3657ede3c2fbcc7541f8b0bedd265c183e3254821dd",
+      "previous_working_sha256": "69dc642dd8636371e16ea8816181f4851f0d8cfd4edc0234ecaba682032156fa",
+      "reference_lines": 145,
+      "previous_working_lines": 142,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_negConj",
+          "reference_line": 29,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviLinearOrbit.lean#L29"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviLinearOrbit.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviLinearReflection": {
+      "group": "Auxiliary realization of parabolic Hermitian duality on the actual Levi",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviLinearReflection.lean",
+      "reference_git_blob": "beb00618793b08e9d0cfb2146a62a4736eb43504",
+      "reference_sha256": "ccf855fe3199e888374f9867ffbc313b807d3d1dc3a92e59b1d3cd945befbd8c",
+      "previous_working_sha256": "c52e831374fac83b9a701086bb42c1c26466da74cf83445d35aaedaaa7a56cd0",
+      "reference_lines": 134,
+      "previous_working_lines": 131,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_linearLevi_simpleReflection",
+          "reference_line": 29,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviLinearReflection.lean#L29"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviLinearReflection.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviPrincipalSeriesHaar": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviPrincipalSeriesHaar.lean",
+      "reference_git_blob": "73920a7215fd70e35ee67543748736c0a5ad2004",
+      "reference_sha256": "e83e585d20aeb87a857f0371b45a2f6d431349edd1f3bfec36ab562f5e0a43bb",
+      "previous_working_sha256": "8ceb33008c74084e1283d678289d2824d55cc292b6c3c42a28cbdec4b0c9de3e",
+      "reference_lines": 383,
+      "previous_working_lines": 380,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalLevi_normalizedPrincipalSeries_mixed_haar_and_compact_actions",
+          "reference_line": 41,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviPrincipalSeriesHaar.lean#L41"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalLevi_normalizedPrincipalSeries_mixed_haar",
+          "reference_line": 288,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviPrincipalSeriesHaar.lean#L288"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviPrincipalSeriesHaar.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedParabolicCompactLieAction": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizedParabolicCompactLieAction.lean",
+      "reference_git_blob": "66190cf37594707d01b05384fc4c47622dc8a656",
+      "reference_sha256": "4452d61572e3f48edfcfdda4865dd7d69661766a8b1e2d0e2821d5e547a0fc24",
+      "previous_working_sha256": "7f07419b2686329580943c5f7a25cdb315804f46eea0b844c450f46669c46d9a",
+      "reference_lines": 111,
+      "previous_working_lines": 108,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalNormalizedParabolicCompactLieAction",
+          "reference_line": 69,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizedParabolicCompactLieAction.lean#L69"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizedParabolicCompactLieAction.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicCompactLieAction": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicCompactLieAction.lean",
+      "reference_git_blob": "03e6297a73221df787ec3df055380683bd88ed1f",
+      "reference_sha256": "395cee19414112e2b26265e52303166c963d2d6956c5c0afefa00ce178536587",
+      "previous_working_sha256": "d5010b26f5ecad4de9668307c92b886f92a02cf8cedb758c6cc78c7d0d93aeba",
+      "reference_lines": 181,
+      "previous_working_lines": 178,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalParabolicCompactLieAction",
+          "reference_line": 83,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicCompactLieAction.lean#L83"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicCompactLieAction.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicModularDifferential": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicModularDifferential.lean",
+      "reference_git_blob": "2c43d1a3cdf2291e3ca14ae09c56ca254068dfa9",
+      "reference_sha256": "3dbc9e0e1334228832bee653bdabdcfced7e6c92bad41a44a983eb9bdc486e9e",
+      "previous_working_sha256": "a73221bf189759e747734e6e13299daf1e9703b398ca4b7c64a1ded3a4ebc536",
+      "reference_lines": 219,
+      "previous_working_lines": 216,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.originalParabolic_halfModularDifferential_on_cartan",
+          "reference_line": 57,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicModularDifferential.lean#L57"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.originalParabolic_two_re_halfModularDifferential_eq_trace_ad",
+          "reference_line": 128,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicModularDifferential.lean#L128"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicModularDifferential.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicPreservesUnitarity": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicPreservesUnitarity.lean",
+      "reference_git_blob": "f96f9a23c439ced80f8917a3360da3c2aaed0835",
+      "reference_sha256": "2dab3b1910176da6db00db930663dd8122c96879bdc47a56e24ef05515f61af1",
+      "previous_working_sha256": "445124fc7199d302685b41b43e00b3f34db72005591051918292d3288356cdb5",
+      "reference_lines": 216,
+      "previous_working_lines": 213,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_unitarizable_originalNormalizedParabolicCompactLieAction",
+          "reference_line": 79,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicPreservesUnitarity.lean#L79"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariantHaarHermitianForm_originalNormalizedParabolicCompactLieAction",
+          "reference_line": 151,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicPreservesUnitarity.lean#L151"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicPreservesUnitarity.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesHaarDuality": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesHaarDuality.lean",
+      "reference_git_blob": "6a603f6fc79665d7290f4aeb69a01dc28fb89cbb",
+      "reference_sha256": "e5efdb90b32277cda7f2475d49fa32e436d30400859da267e4f36e2d886e04ec",
+      "previous_working_sha256": "69436dfd0c4504afdd00cf054d65dc21700a3ba5854d72a0b4028b8c70aba622",
+      "reference_lines": 262,
+      "previous_working_lines": 259,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_common_compact_normalizedPrincipalSeries_actions",
+          "reference_line": 32,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesHaarDuality.lean#L32"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_original_normalizedPrincipalSeries_mixed_haar",
+          "reference_line": 115,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesHaarDuality.lean#L115"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesHaarDuality.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalStagesRestriction": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalStagesRestriction.lean",
+      "reference_git_blob": "6655185a24d61bdf97cfd1dfeacbd981ce362cdf",
+      "reference_sha256": "cec5b7663e1e7026e04dd9d458fa3d3f718f1b1ec1396cba5521c38d66ccce85",
+      "previous_working_sha256": "cec5b7663e1e7026e04dd9d458fa3d3f718f1b1ec1396cba5521c38d66ccce85",
+      "reference_lines": 112,
+      "previous_working_lines": 112,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_ambientPrincipalStagesRestriction",
+          "reference_line": 28,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalStagesRestriction.lean#L28"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_leviPrincipalStagesRestriction",
+          "reference_line": 79,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalStagesRestriction.lean#L79"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalStagesRestriction.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalStagesCompactData": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalStagesCompactData.lean",
+      "reference_git_blob": "8b0684031074c0354d0c685c22a2106ee9342bf9",
+      "reference_sha256": "3dd4249d55f2e2d811500644d187d6a24ab96f0c40594d3e87a6b97c408d6cb0",
+      "previous_working_sha256": "3dd4249d55f2e2d811500644d187d6a24ab96f0c40594d3e87a6b97c408d6cb0",
+      "reference_lines": 62,
+      "previous_working_lines": 62,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_leviStageCompactIntersection",
+          "reference_line": 20,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalStagesCompactData.lean#L20"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalStagesCompactData.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAdjointDerivative": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactAdjointDerivative.lean",
+      "reference_git_blob": "2419fc24a4c661b01967bb2161114f48a0fb0b79",
+      "reference_sha256": "8763760334bf069d3b7c2ccb54303b5f36ceccfe2aecb150ebd403e44790903a",
+      "previous_working_sha256": "385eca56e2dd0c721ac50fedce9f25c869f70fa94293353f4cae68eed067c1ac",
+      "reference_lines": 83,
+      "previous_working_lines": 79,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.compactAdjoint_linearMap_exp_derivative",
+          "reference_line": 36,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactAdjointDerivative.lean#L36"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactAdjointDerivative.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactBracket": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactBracket.lean",
+      "reference_git_blob": "b32c4cc9f11de225a57ac16160753f14531c960c",
+      "reference_sha256": "9253748b77743952fed0dcf8e98b22bf63251d627f67890a7a38134c457d7bda",
+      "previous_working_sha256": "9253748b77743952fed0dcf8e98b22bf63251d627f67890a7a38134c457d7bda",
+      "reference_lines": 113,
+      "previous_working_lines": 113,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_map_lie_of_mixed",
+          "reference_line": 45,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactBracket.lean#L45"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactBracket.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactEvaluationCovariance": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactEvaluationCovariance.lean",
+      "reference_git_blob": "1489ba1e1c2edcf7b9f282b768405bc6ec6b8748",
+      "reference_sha256": "a070bed8060da8a7c29cfe2d3d03169f45bdf9ed2742c9654e8fad7961bb8691",
+      "previous_working_sha256": "a070bed8060da8a7c29cfe2d3d03169f45bdf9ed2742c9654e8fad7961bb8691",
+      "reference_lines": 113,
+      "previous_working_lines": 113,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactEvaluation_covariant",
+          "reference_line": 42,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactEvaluationCovariance.lean#L42"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactEvaluation_liftBaseChange_covariant",
+          "reference_line": 96,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactEvaluationCovariance.lean#L96"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactEvaluationCovariance.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactHaarInvariance": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactHaarInvariance.lean",
+      "reference_git_blob": "852a66689a94ea52d3a6f431f6dcb6fb686fe59e",
+      "reference_sha256": "8b9c700398d9369bfdd02da46da752e2b7fed495372977499d3877d2271ff717",
+      "previous_working_sha256": "25660e6860e32ebb44939f5c3e019f2cd7c59b951863502340b8dd5823ca2d14",
+      "reference_lines": 314,
+      "previous_working_lines": 310,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariant_compactInductionHaarHermitianForm_of_mixed_adjoint_split",
+          "reference_line": 58,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactHaarInvariance.lean#L58"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariant_compactInductionHaarHermitianForm_of_adjoint_split",
+          "reference_line": 162,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactHaarInvariance.lean#L162"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariant_compactInductionHaarPairing_of_adjoint_split",
+          "reference_line": 212,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactHaarInvariance.lean#L212"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactHaarInvariance.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactInductionNaturality": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactInductionNaturality.lean",
+      "reference_git_blob": "be29cfca6a19c4b84b2a1d45a855bc8c0480bdac",
+      "reference_sha256": "a0bafbb20be00852fc1759fd499ec8823512f59bc043c183acca5dc7c15041e3",
+      "previous_working_sha256": "ee962ef0081986d4c6d7ca02737dfc0236bf0293611a56ecc951c55add05dea2",
+      "reference_lines": 151,
+      "previous_working_lines": 148,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactInduction_intertwines_of_evaluation",
+          "reference_line": 48,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactInductionNaturality.lean#L48"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_intertwines_real",
+          "reference_line": 137,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactInductionNaturality.lean#L137"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactInductionNaturality.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactLieAction": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactLieAction.lean",
+      "reference_git_blob": "b77438e140ad6b78164f55a67205c19ec5175fb0",
+      "reference_sha256": "4c7cb53a106081452701984d3e605ac601493f5af4f6a27ef2cd4bfd40c5d664",
+      "previous_working_sha256": "4c7cb53a106081452701984d3e605ac601493f5af4f6a27ef2cd4bfd40c5d664",
+      "reference_lines": 83,
+      "previous_working_lines": 83,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_parabolicCompactLieAction_of_evaluation",
+          "reference_line": 40,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactLieAction.lean#L40"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactLieAction.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactPreservesUnitarity": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactPreservesUnitarity.lean",
+      "reference_git_blob": "b3aa7fb633eafd73c39f353b230f82546828ca25",
+      "reference_sha256": "6881bb19bc3184394b2de6b0bef835ebb94cbb4fab902e5f4663a95c4563c732",
+      "previous_working_sha256": "4a38b30387fe6cbf090e925bf6de2d2f2b156eacb3e24972095be493366e04ce",
+      "reference_lines": 367,
+      "previous_working_lines": 364,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariantHaarPairing_parabolicCompact_of_mixed",
+          "reference_line": 82,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactPreservesUnitarity.lean#L82"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_invariantHaarHermitianForm_normalizedParabolicCompact_of_cartanInvolution",
+          "reference_line": 200,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactPreservesUnitarity.lean#L200"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.isUnitarizable_normalizedParabolicCompact_of_cartanInvolution",
+          "reference_line": 275,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactPreservesUnitarity.lean#L275"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactPreservesUnitarity.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicInducedMaps": {
+      "group": "Auxiliary parabolic differentiation on compactly realized functions",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicInducedMaps.lean",
+      "reference_git_blob": "1b3f761c6da5cd223d4f6057d370a7496e3bc6b1",
+      "reference_sha256": "6f8c065d74b5ec3f59a5104b95730edc72e4274834913c6117dd8194e85523d2",
+      "previous_working_sha256": "6f8c065d74b5ec3f59a5104b95730edc72e4274834913c6117dd8194e85523d2",
+      "reference_lines": 100,
+      "previous_working_lines": 100,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactInduction_coindMap_intertwines",
+          "reference_line": 37,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicInducedMaps.lean#L37"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactInduction_eval_of_tangent_sum",
+          "reference_line": 69,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicInducedMaps.lean#L69"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicInducedMaps.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicNormalizationDeterminant": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicNormalizationDeterminant.lean",
+      "reference_git_blob": "c3ea05d8ced9ea93a45a10385929a64d04fe86d4",
+      "reference_sha256": "9adc1f0b9d4ab3b8f27fa67adcf9bc58011e437b9e5034e527dc70324d83fdc2",
+      "previous_working_sha256": "1331386027b7298c07198d9773b89fae1de321a3bb3923d84ebfea15e2439552",
+      "reference_lines": 127,
+      "previous_working_lines": 123,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.two_re_scalarCharacterLieDifferential_eq_matrixTrace",
+          "reference_line": 53,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicNormalizationDeterminant.lean#L53"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_matrixTrace",
+          "reference_line": 84,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicNormalizationDeterminant.lean#L84"
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_of_modular_exp",
+          "reference_line": 110,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicNormalizationDeterminant.lean#L110"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicNormalizationDeterminant.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicRootSumTrace": {
+      "group": "Haar integral and modular differential for auxiliary parabolic induction",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicRootSumTrace.lean",
+      "reference_git_blob": "fdbdb3cb7d3c029d314d06a9d8de96953954907f",
+      "reference_sha256": "3b6742a8e17a65e2bf4d5e31d3908ce8f1586821a93913e87f495d9722b3a695",
+      "previous_working_sha256": "3b6742a8e17a65e2bf4d5e31d3908ce8f1586821a93913e87f495d9722b3a695",
+      "reference_lines": 93,
+      "previous_working_lines": 93,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.trace_ad_eq_positive_imaginary_root_sum",
+          "reference_line": 15,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicRootSumTrace.lean#L15"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicRootSumTrace.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicSpecializationKernelContractible": {
+      "group": "Topological contraction of a real specialization kernel and vanishing of continuous characters on that kernel",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicSpecializationKernelContractible.lean",
+      "reference_git_blob": "b0985dccadbe664fe09765dad75331d8b0aad9d9",
+      "reference_sha256": "65423cfe10747c60c2e148ff3b2e1222832a1102b9b8bb7c365a44eb8d5914c3",
+      "previous_working_sha256": "65423cfe10747c60c2e148ff3b2e1222832a1102b9b8bb7c365a44eb8d5914c3",
+      "reference_lines": 210,
+      "previous_working_lines": 210,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_continuous_specializationKernel_realAction",
+          "reference_line": 36
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.contractibleSpace_specializationKernel_realPoints",
+          "reference_line": 112
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.continuousCharacter_eq_one_on_specializationKernel",
+          "reference_line": 149
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesCompactComparison": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesCompactComparison.lean",
+      "reference_git_blob": "1c89ed513efe603f60403820e3b3ab9920f0c725",
+      "reference_sha256": "cb86179e79c0d8bcd800cecfe1d9be038f7fb245bd5942aa0078fac18a8346b3",
+      "previous_working_sha256": "cb86179e79c0d8bcd800cecfe1d9be038f7fb245bd5942aa0078fac18a8346b3",
+      "reference_lines": 86,
+      "previous_working_lines": 86,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_principalStagesCompact",
+          "reference_line": 43,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesCompactComparison.lean#L43"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesCompactComparison.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesFromSmoothFactors": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesFromSmoothFactors.lean",
+      "reference_git_blob": "8bd38ca8bbfe131bced8788aa61af44eba46ba42",
+      "reference_sha256": "d0843d301dc727c3153d90c9aa88adfcfad265a91acf73d1b9e4f14f72e57ca4",
+      "previous_working_sha256": "d0843d301dc727c3153d90c9aa88adfcfad265a91acf73d1b9e4f14f72e57ca4",
+      "reference_lines": 88,
+      "previous_working_lines": 88,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_principalStagesCompact_of_smooth_factors",
+          "reference_line": 39,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesFromSmoothFactors.lean#L39"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesFromSmoothFactors.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesLeviEvaluation": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesLeviEvaluation.lean",
+      "reference_git_blob": "1021250a1a180651151736febe503d942bd8e31d",
+      "reference_sha256": "eb5dbb0c35631c7a156fa32156acc3443a81645e83490c68fdbac6ca30fb2510",
+      "previous_working_sha256": "250c4753d756b187716c1aa7ef1e408e960732c95c2b39684c375bce02fbdac8",
+      "reference_lines": 71,
+      "previous_working_lines": 68,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.originalNormalizedPrincipalStages_parabolic_evaluation_on_levi",
+          "reference_line": 28,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesLeviEvaluation.lean#L28"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesLeviEvaluation.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalStagesLieTransport": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesLieTransport.lean",
+      "reference_git_blob": "ddc96e1abb716dd2900aa180e4f98d927c8fcfff",
+      "reference_sha256": "c824da3e4bd2a1c5ddb11f66f45d81fd382ccd0da86e686ab48776149f58ce4e",
+      "previous_working_sha256": "b2fa1f4c345d3c2966d0a76578013361a1974e7c1f6c6d5e450af3e8771e6099",
+      "reference_lines": 103,
+      "previous_working_lines": 100,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_differentiatedPrincipalStages_of_compactEquiv",
+          "reference_line": 51,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesLieTransport.lean#L51"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalStagesLieTransport.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactInductionStages": {
+      "group": "Auxiliary smooth realization of normalized induction in stages",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothCompactInductionStages.lean",
+      "reference_git_blob": "099f2be3ff487ba91939cc3d6d6ec32b1452a3d7",
+      "reference_sha256": "fd30483fe721a4ed0d51ea83ce535235529430c8cbcf19722c48aa6dac23adbc",
+      "previous_working_sha256": "fd30483fe721a4ed0d51ea83ce535235529430c8cbcf19722c48aa6dac23adbc",
+      "reference_lines": 104,
+      "previous_working_lines": 104,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_smoothCompactCoinduced_inStages",
+          "reference_line": 37,
+          "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothCompactInductionStages.lean#L37"
+        }
+      ],
+      "reference_url": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothCompactInductionStages.lean"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteOrbitObservation": {
+      "group": "Differentiation of arbitrary linear observations along real compact exponential orbits",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothLocallyFiniteOrbitObservation.lean",
+      "reference_git_blob": "7cc010bb79b9005d1d2e2a6b2638ac667a23e343",
+      "reference_sha256": "2805460768ca603f890765e2c80fa5f92b1eddb4da141da771952933c3c8191d",
+      "previous_working_sha256": "2805460768ca603f890765e2c80fa5f92b1eddb4da141da771952933c3c8191d",
+      "reference_lines": 107,
+      "previous_working_lines": 107,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.smoothLocallyFiniteOrbit_linearMap_exp_derivative",
+          "reference_line": 29
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteOrbitSesquilinear": {
+      "group": "Differentiation of sesquilinear observations along real compact exponential orbits",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SmoothLocallyFiniteOrbitSesquilinear.lean",
+      "reference_git_blob": "59a12a5b8810a47b9f155323b5690311a853aac2",
+      "reference_sha256": "b0e91f6c0e16cb30b4bff36c18e9209b75332aabc328b9aa33d263ed860545d7",
+      "previous_working_sha256": "b0e91f6c0e16cb30b4bff36c18e9209b75332aabc328b9aa33d263ed860545d7",
+      "reference_lines": 109,
+      "previous_working_lines": 109,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.smoothLocallyFiniteOrbit_sesquilinear_exp_derivative",
+          "reference_line": 28
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionNonzero": {
+      "group": "Haar realization of compactly induced quotients",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactCoinductionNonzero.lean",
+      "reference_git_blob": "0cad0e116ef2ac29d8bd31be0c2a9a8cf9bed0c3",
+      "reference_sha256": "a3af9f63f5685522204c60582ab6c504c377bf9ab40bb113362fdc98b8be8a3e",
+      "previous_working_sha256": "a3af9f63f5685522204c60582ab6c504c377bf9ab40bb113362fdc98b8be8a3e",
+      "reference_lines": 129,
+      "previous_working_lines": 129,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_smoothCompactCoinduced_eval_ne_zero_of_peak",
+          "reference_line": 32
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFaithfulPeak": {
+      "group": "Haar realization of compactly induced quotients",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactFaithfulPeak.lean",
+      "reference_git_blob": "3be7395ca2e7d79b02b1ba8d5fd7cd95d0a196e6",
+      "reference_sha256": "96ee7353a47887980ae0ba39f61bc46a0523c4977ae873fc8b0b6fbf16d60418",
+      "previous_working_sha256": "96ee7353a47887980ae0ba39f61bc46a0523c4977ae873fc8b0b6fbf16d60418",
+      "reference_lines": 204,
+      "previous_working_lines": 204,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_dual_of_lieGroup",
+          "reference_line": 37
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_smoothCompactScalar_peak_of_faithful_unitary",
+          "reference_line": 65
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_smoothCompactScalar_peak_of_faithful",
+          "reference_line": 182
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarMeasure": {
+      "group": "Haar realization of compactly induced quotients",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactHaarMeasure.lean",
+      "reference_git_blob": "7d9912e334cfadefd3df6321200d72148797cfcf",
+      "reference_sha256": "7f07ccb616642364be79767a2f9f5293ab87c85713cb8123098099e9a5b9580d",
+      "previous_working_sha256": "7f07ccb616642364be79767a2f9f5293ab87c85713cb8123098099e9a5b9580d",
+      "reference_lines": 35,
+      "previous_working_lines": 35,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.isMulRightInvariant_haar_of_compact",
+          "reference_line": 17
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactPeakIntegral": {
+      "group": "Haar realization of compactly induced quotients",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactPeakIntegral.lean",
+      "reference_git_blob": "95f71d2ae63eebe8a3f7db51ba358e6c0cfc30f7",
+      "reference_sha256": "1634aa3448ee42a3306fc55be6298b668400a5b9249168148b096fea09af1a9e",
+      "previous_working_sha256": "1634aa3448ee42a3306fc55be6298b668400a5b9249168148b096fea09af1a9e",
+      "reference_lines": 106,
+      "previous_working_lines": 106,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_integral_pow_mul_pos_of_peak",
+          "reference_line": 24
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactScalarMatrixCoefficients": {
+      "group": "Haar realization of compactly induced quotients",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactScalarMatrixCoefficients.lean",
+      "reference_git_blob": "7c9dc442ff2b5aa2a89fbb142b854f6e76ff5bf7",
+      "reference_sha256": "3c1d673488565efeca6eafa8ee1d1c8054265a93b7d178723ffb705c4ac18c2a",
+      "previous_working_sha256": "3c1d673488565efeca6eafa8ee1d1c8054265a93b7d178723ffb705c4ac18c2a",
+      "reference_lines": 140,
+      "previous_working_lines": 140,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.trivialCoinducedScalar",
+          "reference_line": 35
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.matrixCoefficient_mem_smoothLocallyFinitePart_trivialCoinduced",
+          "reference_line": 45
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.mul_mem_smoothLocallyFinitePart_trivialCoinduced",
+          "reference_line": 69
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.pow_mem_smoothLocallyFinitePart_trivialCoinduced",
+          "reference_line": 120
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedNormalizedStages": {
+      "group": "Compact realization and differentiation of the assumed induction identities",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedNormalizedStages.lean",
+      "reference_git_blob": "6018996e92caf60263dddba1d32df9ea24725a8a",
+      "reference_sha256": "7099c1423fd11dc17a95cc9ec063a39b09f2802fd907f784e5184f8c7222e633",
+      "previous_working_sha256": "e72a5b91677ce01cd0f18a1e6d80d45f117cee3ba7a22fb75830f9a2da4939ee",
+      "reference_lines": 99,
+      "previous_working_lines": 96,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.rightTranslationDerivative_normalized_stages_eval",
+          "reference_line": 72
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterSpecialization": {
+      "group": "Explicit specialization and modular character for the imaginary-parameter parabolic",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterSpecialization.lean",
+      "reference_git_blob": "b2500a2d37ae9e40ce2efb5023dd50bdc6805715",
+      "reference_sha256": "92b62bd5e5cb4b4d656db9564b4d94c5390247e7ef9784a962c3ff332b0fd2de",
+      "previous_working_sha256": "ff1773bec36c64d95bd77e2db84be6eb0997bd9767193cf45596ba8cdf465a8d",
+      "reference_lines": 683,
+      "previous_working_lines": 678,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.normalRestrictionOver",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalRestrictionGrpObj",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_conjugation_restriction_of_normal",
+          "reference_line": 37
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalTopology",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalCharts",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalLieGroup",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalT2",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_smooth_conjugation_realPoints_of_normal",
+          "reference_line": 96
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.adjoint_mem_range_realPointDifferential_of_normal",
+          "reference_line": 164
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.imaginaryParameterSpecialization_differential_eq_zero",
+          "reference_line": 186
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.imaginaryParameterSpecialization_isUnipotentRadical",
+          "reference_line": 279
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_cocharacterFiltration_imaginaryParameterRadical",
+          "reference_line": 326
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_specializationKernel_realPointsHomeomorph",
+          "reference_line": 374
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_mulEquivHaarChar_conjugation_eq_exp_sum_roots",
+          "reference_line": 451
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_cartanExp_lift_of_imaginaryParameterCentralizer",
+          "reference_line": 533
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_imaginaryParameterLevi_conjugation_haarChar",
+          "reference_line": 571
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_imaginaryParameterLevi_modularCharacter",
+          "reference_line": 619
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCoinductionStages": {
+      "group": "Compact realization and differentiation of the assumed induction identities",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCoinductionStages.lean",
+      "reference_git_blob": "9c69f7f5266b5086c017781d88e46a419ec28c3e",
+      "reference_sha256": "6106ad851bd3293b40850c71fec4ef482cf411225dae5b0074347ade25311b78",
+      "previous_working_sha256": "6106ad851bd3293b40850c71fec4ef482cf411225dae5b0074347ade25311b78",
+      "reference_lines": 120,
+      "previous_working_lines": 120,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.subgroup_comap_section_comap_eq_of_ker_le",
+          "reference_line": 20
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_equiv_normalizedCoinduced_via_levi",
+          "reference_line": 44
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.coinduced_normalized_stages_eval_of_compact_agreement",
+          "reference_line": 95
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelStagesNormalization": {
+      "group": "Compact realization and differentiation of the assumed induction identities",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalBorelStagesNormalization.lean",
+      "reference_git_blob": "ceeabe5152b2acaf00c2d78e2e29349b53b94459",
+      "reference_sha256": "a7b07289db0282352c32dc683ba585e52746f7c22a4160efcab688b75b1bddd4",
+      "previous_working_sha256": "a7b07289db0282352c32dc683ba585e52746f7c22a4160efcab688b75b1bddd4",
+      "reference_lines": 88,
+      "previous_working_lines": 88,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.subgroup_le_ker_of_preconnected_discrete",
+          "reference_line": 18
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedInducingRepresentation_eq_leviTwist_of_borel_factors",
+          "reference_line": 47
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalExponentialParabolicRetractions": {
+      "group": "Explicit specialization and modular character for the imaginary-parameter parabolic",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalExponentialParabolicRetractions.lean",
+      "reference_git_blob": "d15fd76eef07d6f9cf5cf33b63c27f64324dcfa6",
+      "reference_sha256": "716573726b4e3178ce9066d155ec3ded0a6eddac3ffc421775e35d984e9fbef4",
+      "previous_working_sha256": "b8b68236ee73bac0a00f583f984a8704b4cf19a5d478d9dced983ac92706bd73",
+      "reference_lines": 128,
+      "previous_working_lines": 126,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.originalLeviSmooth",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.originalLeviCharts",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.originalLeviLieGroup",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.originalExponentialLeviT2",
+          "reference_line": null
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalExponentialParabolicLeviRetractions",
+          "reference_line": 53
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalStagesEvaluation": {
+      "group": "Compact realization and differentiation of the assumed induction identities",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalStagesEvaluation.lean",
+      "reference_git_blob": "9f2b88fbf8c75def52cdf9ec7cce8688e34516e7",
+      "reference_sha256": "160e428e82962f4a1dcdb756c75dffa6ce22cac07d997d4889334d246e89a7f0",
+      "previous_working_sha256": "8f7221987f543f745a8869e13167d3dc13562c9e3f958d5d22e3906cc2354427",
+      "reference_lines": 150,
+      "previous_working_lines": 148,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedInducingRepresentation_eq_leviTwist",
+          "reference_line": 27
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.originalNormalizedPrincipalStages_parabolic_evaluation_at_compact",
+          "reference_line": 52
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.originalNormalizedPrincipalStages_parabolic_evaluation",
+          "reference_line": 113
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactMixed": {
+      "group": "Compact realization and differentiation of the assumed induction identities",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactMixed.lean",
+      "reference_git_blob": "44d5c74829a1ba4c57e89c867cd62e25ba07190a",
+      "reference_sha256": "dc61c590f0c8b11c0747359bc32d1ea81ff367a4b1c796bdba2e78fe6c5d0878",
+      "previous_working_sha256": "dc61c590f0c8b11c0747359bc32d1ea81ff367a4b1c796bdba2e78fe6c5d0878",
+      "reference_lines": 116,
+      "previous_working_lines": 116,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.smoothLocallyFiniteDifferential_bilinear",
+          "reference_line": 39
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_mixed",
+          "reference_line": 88
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCoverComparison": {
+      "group": "standalone Levi pullback comparison",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCoverComparison.lean",
+      "reference_git_blob": "75510cc2e751e27c11cac692809bd0895c61c5a4",
+      "reference_sha256": "6812de594e9760d94b35d9203002bd10fcea7cede7220ea6900d97a87f44fd8e",
+      "previous_working_sha256": "6812de594e9760d94b35d9203002bd10fcea7cede7220ea6900d97a87f44fd8e",
+      "reference_lines": 301,
+      "previous_working_lines": 301,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.originalLeviFactor_doubleCover_classification",
+          "reference_line": 41
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalLevi_componentIsogeny_with_cover",
+          "reference_line": 124
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.exists_originalLeviFactor_realParameter",
+          "reference_line": 242
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelFactors": {
+      "group": "standalone normalized Levi product",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductBorelFactors.lean",
+      "reference_git_blob": "cae93d4efc7efd13d83d51c77c8763421ff1ad05",
+      "reference_sha256": "fb90a0709fa4ab7a54e0cc0edfa46ec0f4b6a2f0cab28c2f2acb6b7c7dfeb803",
+      "previous_working_sha256": "26e538d1f66c78c583ff7a16c1dc4a3f6482131cd8b811ff10448eed726db443",
+      "reference_lines": 188,
+      "previous_working_lines": 186,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_levi_covering_product_of_borel_factorizations",
+          "reference_line": 31
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCoveringExponentialProduct": {
+      "group": "standalone exponential product",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ReductiveCoveringExponentialProduct.lean",
+      "reference_git_blob": "214b0e4cedb0d40c318b7bded88b90c60a640db7",
+      "reference_sha256": "8702ecc78f3bc2b39a71eb0fa2736b1a8ee3898810fe0ff2dd133b49b5eebf69",
+      "previous_working_sha256": "68a6ea3e8bf57bf68d302ffa04af1d487b5b5b8fea02cc3104e2dddfa2182362",
+      "reference_lines": 51,
+      "previous_working_lines": 48,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.exists_center_derived_exponentialSubgroup_product_eq_identityComponent_of_cover",
+          "reference_line": 23
+        }
+      ]
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedParabolicInducingAction": {
+      "group": "Independent normalized parabolic inducing action",
+      "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicInducingAction.lean",
+      "reference_git_blob": "a934b5fca11adbef6f588c76c4d28cdfbe16b72d",
+      "reference_sha256": "fdb088853a7cc5b8e051a2da7a23efc1816bd454051b0a53c9d2db6970efac2d",
+      "previous_working_sha256": "a929a3997fbc8a1e56c8fb6ee9cf1e7a2235b1ead5b6916d4efcc27b28e6f5ff",
+      "reference_lines": 168,
+      "previous_working_lines": 165,
+      "original_declarations": [
+        {
+          "name": "Langlands.RealCoveringGroups.liftBaseChange_scalarCharacterLieDifferential_lie",
+          "reference_line": 94
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedInducingModuleReal",
+          "reference_line": 23
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedInducingScalarTower",
+          "reference_line": 26
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction",
+          "reference_line": 129
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_real_apply",
+          "reference_line": 154
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.scalarCharacterLieDifferential",
+          "reference_line": 40
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.scalarCharacterLieDifferential_adjoint",
+          "reference_line": 50
+        },
+        {
+          "name": "Langlands.RealCoveringGroups.scalarCharacterLieDifferential_eq_zero_of_comp_eq_one",
+          "reference_line": 73
+        }
+      ]
+    }
+  },
+  "additional_independent_realizations": {
+    "modules": [
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionNonzero",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFaithfulPeak",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarMeasure",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactPeakIntegral",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactScalarMatrixCoefficients",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedNormalizedStages",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterSpecialization",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCoinductionStages",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelStagesNormalization",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalExponentialParabolicRetractions",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalStagesEvaluation",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactMixed"
+    ],
+    "source_lines_at_reference": 1998,
+    "source_lines_before_withdrawal": 1986,
+    "import_lines": 12
+  }
+}

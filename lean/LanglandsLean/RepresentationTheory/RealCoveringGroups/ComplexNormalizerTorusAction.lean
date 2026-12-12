@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicNormalizerQuotient
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusMatrix
 import Mathlib.LinearAlgebra.Matrix.Permutation
@@ -19,11 +20,9 @@ local notation "SR" => specOver ℝ ℝ
 local notation "SC" => specOver ℝ ℂ
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-local instance normalizerActionOver (X : Grp (Over (Spec R))) : X.X.left.Over (Spec R) :=
-  ⟨X.X.hom⟩
-
-local instance normalizerActionGrpObj (X : Grp (Over (Spec R))) :
-    GrpObj (X.X.left.asOver (Spec R)) := X.grp
+abbrev normalizerActionOver := fun X ↦ @RealGroupPoints.over X
+abbrev normalizerActionGrpObj := fun X ↦ @RealGroupPoints.groupObject X
+attribute [local instance] normalizerActionOver normalizerActionGrpObj
 
 private theorem permMatrix_mul_diagonal_of_eq {A Idx : Type*} [CommRing A]
     [Fintype Idx] [DecidableEq Idx] (σ : Equiv.Perm Idx) {x y : Idx → A}

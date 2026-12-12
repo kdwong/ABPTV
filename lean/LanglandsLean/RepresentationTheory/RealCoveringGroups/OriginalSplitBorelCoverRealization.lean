@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleFactorBorelNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
 
 /-! # The normalized roots of a prescribed connected split cover -/
 
@@ -22,11 +21,11 @@ local notation "SL" => RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] originalComponentIsogenyOver originalComponentIsogenyGrp
-  originalComponentIsogenyTopology originalComponentIsogenySmooth originalComponentIsogenyConnected
-  originalComponentIsogenyAlgebraicGroup originalComponentIsogenyCharts originalComponentIsogenyLieGroup
-  originalComponentIsogenyT2 originalComponentIsogenyRegularity originalComponentIsogenyTopologicalGroup
-  leviFactorTangentFiniteDimensional splitCartanFamilyAlgClosure
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
+  RealGroupPoints.smooth originalComponentIsogenyConnected originalComponentIsogenyAlgebraicGroup
+  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
+  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup leviFactorTangentFiniteDimensional
+  splitCartanFamilyAlgClosure
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 section Cover
@@ -136,16 +135,12 @@ def originalSplitBorelCoverRealization
   letI := lA
   letI := lK
   letI := ha₀
-  have hRange : (homLieDifferential (I := Chart Tor) (J := Chart G)
-      (realGroupHom T.arrow)).toLinearMap.range = a₀.toSubmodule := by
-    ext x
-    constructor
-    · rintro ⟨v, rfl⟩
-      exact (he v) ▸ (e v).property
-    · intro hx
-      obtain ⟨v, hv⟩ := e.surjective ⟨x, hx⟩
-      exact ⟨v, (he v).symm.trans (congrArg Subtype.val hv)⟩
-  have heq : a₀ = a := LieSubalgebra.toSubmodule_injective (hRange.symm.trans datum.torusImage)
+  have heq : a₀ = a := by
+    let d := homLieDifferential (I := Chart Tor) (J := Chart G) (realGroupHom T.arrow)
+    have hd : a₀.toSubmodule.subtype.comp e.toLinearMap = d := LinearMap.ext he
+    apply LieSubalgebra.toSubmodule_injective
+    rw [← datum.torusImage, ← hd, LinearMap.range_comp_of_range_eq_top _
+      (LinearMap.range_eq_top_of_surjective _ e.surjective), Submodule.range_subtype]
   subst a₀
   exact ⟨{
     torusDimension := nA

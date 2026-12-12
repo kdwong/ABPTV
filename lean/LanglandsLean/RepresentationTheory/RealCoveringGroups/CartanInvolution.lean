@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import Mathlib.Algebra.Lie.Killing
 import Mathlib.Geometry.Manifold.GroupLieAlgebra
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
@@ -75,9 +76,7 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace H G] [LieGroup I ∞ G]
 
 local instance : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The Cartan condition for a smooth automorphism of a supplied real Lie group
 uses its actual derivative on its actual tangent Lie algebra.

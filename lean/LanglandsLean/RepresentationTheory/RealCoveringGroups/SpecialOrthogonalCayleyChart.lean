@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.LinearLieAlgebra
 import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalConnected
@@ -637,10 +638,6 @@ theorem hasDerivAt_specialOrthogonalCayley_curve
 
 attribute [local instance] specialOrthogonalCayleyLieGroup
 
-local instance : LieGroup Iₛ (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in

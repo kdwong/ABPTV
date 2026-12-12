@@ -37,8 +37,6 @@ local notation "Z" => (fun i : J ↦ rootCompactGenerator (I := I) (β i)
   (typeCCompactCoordinatePhase_zero i))
 local notation "root" => (symplecticMatrixRootVector (ι := J))
 
-local instance : LieGroup I (minSmoothness ℝ 3) K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 private theorem phase_add (i : J) (s t : ℝ) : β i (s + t) = β i s * β i t := by
   change typeCCompactPhases (Multiplicative.ofAdd (Pi.single i (s + t))) = _

@@ -23,9 +23,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance positiveFamilyRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {Ehat Hhat E H Ghat G V : Type*}
   [NormedAddCommGroup Ehat] [NormedSpace ℝ Ehat] [CompleteSpace Ehat]

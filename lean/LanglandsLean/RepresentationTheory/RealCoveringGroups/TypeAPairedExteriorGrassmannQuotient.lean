@@ -26,10 +26,6 @@ local notation "W[" q "]" => (⋀[ℂ]^q (J → ℂ))
 local notation "V[" q "]" => (W[q] ⊗[ℂ] W[q])
 local notation "Z[" A "," b "]" => typeAOrthogonalGrassmannCompactFiniteFunctions A b
 
-local instance pairedExteriorQuotientRegularity : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance pairedExteriorQuotientTensorGroup (q : ℕ) : AddCommGroup V[q] :=
   Module.addCommMonoidToAddCommGroup ℂ

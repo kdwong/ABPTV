@@ -18,10 +18,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalIdealCompactRotationsRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -154,45 +150,10 @@ theorem exists_compact_ideal_root_reflection (β : a.root) :
     p hp ρ hρ hρi θ hs hi hpf hrange Q θQ hθincl Y hYfix Real.pi
   have hreflection (h : a) :
       c (h : Q) = (h : Q) - β.1 h • ((IsKilling.coroot β.1 : a) : Q) := by
-    let X := φ β sl2E
-    let V := φ β sl2F
-    let H := φ β sl2H
-    have hZeq : Z = X - V := normalizedRootGenerator_eq (φ β)
-    have ht : IsSl2Triple H X V := sl2Hom_imageTriple (φ β) (hφ β)
-    have hHX : ⁅H, X⁆ = (2 : ℝ) • X := ht.lie_h_e_smul ℝ
-    have hHV : ⁅H, V⁆ = -((2 : ℝ) • V) := ht.lie_lie_smul_f ℝ
-    have hhX : ⁅(h : Q), X⁆ = β.1 h • X :=
-      (mem_weightSpace (M := Q) _ _).mp (he β) h
-    have hhV : ⁅(h : Q), V⁆ = -(β.1 h) • V := by
-      have hv := cartan_root_hom_F_mem_rootSpace a θQ ha β (φ β) (he β) (hτ β)
-      simpa only [V, Pi.neg_apply, LieSubalgebra.coe_bracket_of_module] using
-        IsKilling.lie_eq_smul_of_mem_rootSpace hv h
-    have hZH : ⁅Z, H⁆ = (-2 : ℝ) • (X + V) := by
-      rw [hZeq, sub_lie, ← lie_skew X H, ← lie_skew V H, hHX, hHV]
-      module
-    have hZsum : ⁅Z, X + V⁆ = (2 : ℝ) • H := by
-      rw [hZeq, lie_add, sub_lie, sub_lie, lie_self, lie_self, ht.lie_e_f,
-        ← lie_skew V X, ht.lie_e_f]
-      module
-    have hZh : ⁅Z, (h : Q)⁆ = -(β.1 h) • (X + V) := by
-      rw [hZeq, sub_lie, ← lie_skew X (h : Q), ← lie_skew V (h : Q), hhX, hhV]
-      module
-    have hZZh : ⁅Z, ⁅Z, (h : Q)⁆⁆ = (-(2 : ℝ) * β.1 h) • H := by
-      rw [hZh, lie_smul, hZsum, smul_smul]
-      module
-    have hZZZh : ⁅Z, ⁅Z, ⁅Z, (h : Q)⁆⁆⁆ = (-4 : ℝ) • ⁅Z, (h : Q)⁆ := by
-      rw [hZZh, lie_smul, hZH, hZh, smul_smul, smul_smul]
-      module
-    have hcube : ⁅Y, ⁅Y, ⁅Y, (h : Q)⁆⁆⁆ = -⁅Y, (h : Q)⁆ := by
-      dsimp only [Y]
-      rw [smul_lie, smul_lie, lie_smul, smul_lie, lie_smul, lie_smul, hZZZh]
-      module
-    have hH : H = ((IsKilling.coroot β.1 : a) : Q) :=
-      cartan_root_hom_H_eq_coroot a θQ ha β (φ β) (hφ β) (he β) (hτ β)
-    rw [hrot (h : Q) hcube, Real.sin_pi, Real.cos_pi, zero_smul, add_zero]
-    dsimp only [Y]
-    rw [smul_lie, smul_lie, lie_smul, hZZh, hH]
-    module
+    obtain ⟨hcube, hSquare⟩ :=
+      half_normalizedRootGenerator_cartan a θQ ha β (φ β) (hφ β) (he β) (hτ β) h
+    rw [hrot (h : Q) hcube, Real.sin_pi, zero_smul, add_zero, Real.cos_pi, sub_neg_eq_add,
+      one_add_one_eq_two, hSquare, ← sub_eq_add_neg]
   have hmap : a.map c.toLieHom = a := by
     apply le_antisymm
     · rintro _ ⟨H, hH, rfl⟩

@@ -24,9 +24,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance coveredCartanWeightsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EG HG G E EK HK J : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]

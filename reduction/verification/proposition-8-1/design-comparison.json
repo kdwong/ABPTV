@@ -1,0 +1,8 @@
+{
+  "reference_findings": 43,
+  "revised_findings": 43,
+  "introduced": [],
+  "removed": [],
+  "reference_log_sha256": "5adfe9e3cd88df5e727be694b66322c4180d93e2e730d10fa3cdb5eaf8f92990",
+  "revised_log_sha256": "a159001b945dbc27322f62a0476a224123f8d8c50d0618dd187409cf5f1da5a1"
+}

@@ -35,9 +35,6 @@ local notation "Dₘ" => (typeD_splitWeylAction («J» := J)).ker
 
 local instance typeDQuarterAmbientFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ E)
-local instance typeDQuarterAmbientRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in

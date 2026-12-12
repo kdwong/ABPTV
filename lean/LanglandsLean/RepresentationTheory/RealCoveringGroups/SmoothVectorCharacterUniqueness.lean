@@ -1,3 +1,4 @@
+import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteInducingComponents
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
@@ -19,10 +20,52 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance smoothVectorCharacterRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+
+section VectorLieGroup
+
+local notation "Chart" E:arg => 𝓘(ℝ, E)
+
+/-- The self chart of the real vector space, with its additive group written
+multiplicatively. -/
+abbrev realVectorGroupChartedSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    ChartedSpace V (Multiplicative V) :=
+  inferInstanceAs (ChartedSpace V V)
+
+attribute [local instance] realVectorGroupChartedSpace
+
+/-- Addition and negation in the real vector space give the Lie group
+operations in multiplicative notation. -/
+theorem realVectorGroupLieGroup (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    LieGroup (Chart V) ∞ (Multiplicative V) :=
+  { toContMDiffMul :=
+      { toIsManifold := inferInstanceAs (IsManifold (Chart V) ∞ V)
+        contMDiff_mul := by
+          change ContMDiff ((Chart V).prod (Chart V)) (Chart V) ∞
+            (fun x : V × V ↦ x.1 + x.2)
+          rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+          exact (contDiff_fst.add contDiff_snd).contMDiff }
+    contMDiff_inv := show ContMDiff (Chart V) (Chart V) ∞ (fun x : V ↦ -x) from
+      contDiff_neg.contMDiff }
+
+attribute [local instance] realVectorGroupLieGroup
+
+/-- The Lie algebra of a real vector group has zero bracket. -/
+theorem realVectorGroup_isLieAbelian (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] : IsLieAbelian (GroupLieAlgebra (Chart V) (Multiplicative V)) := by
+  constructor
+  intro x y
+  let inv : Multiplicative V →* Multiplicative V := invMonoidHom
+  let d := LieGroups.homLieHom (I := Chart V) (J := Chart V) inv (contMDiff_inv (Chart V) ∞)
+  have h := d.map_lie x y
+  have hd (z : GroupLieAlgebra (Chart V) (Multiplicative V)) : d z = -z :=
+    GroupLieAlgebra.mfderiv_inv_one_apply z
+  rw [hd ⁅x, y⁆, hd x, hd y, neg_lie, lie_neg, neg_neg] at h
+  have htwo : (2 : ℝ) • ⁅x, y⁆ = 0 := by
+    rw [two_smul]
+    exact (congrArg (⁅x, y⁆ + ·) h.symm).trans (add_neg_cancel _)
+  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
+
+end VectorLieGroup
 
 variable {E H G V : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

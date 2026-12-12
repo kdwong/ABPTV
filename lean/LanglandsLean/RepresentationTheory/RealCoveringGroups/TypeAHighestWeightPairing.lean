@@ -238,9 +238,7 @@ private theorem exists_grassmann_blockFunctional {T V : Type*} [Fintype T] [Deci
 
 local instance grassmannCoordinatesRegularity {T : Type*} [Fintype T] [DecidableEq T] :
     LieGroup Iₛ[T] (minSmoothness ℝ 3) SO[T] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in

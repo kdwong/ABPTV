@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.RationalSubgroupClosure
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
@@ -16,15 +17,10 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "RP" G:arg => (S ⟶ (Grp.X G))
 
-local instance subgroupClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-
-local instance subgroupClosureGrp (G : Grp (Over (Spec R))) :
-    GrpObj (G.X.left.asOver (Spec R)) :=
-  G.grp
-
-local instance subgroupClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=
-  realPointsTopology G.X.left
+abbrev subgroupClosureOver := fun G ↦ @RealGroupPoints.over G
+abbrev subgroupClosureGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev subgroupClosureTopology := fun G ↦ @RealGroupPoints.topology G
+attribute [local instance] subgroupClosureOver subgroupClosureGrp subgroupClosureTopology
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in

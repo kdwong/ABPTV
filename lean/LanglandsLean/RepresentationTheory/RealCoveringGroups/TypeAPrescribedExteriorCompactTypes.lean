@@ -32,10 +32,6 @@ local notation "L[" k "," x "]" => compactExteriorTensorOrbitSpan k x
 local notation "A" => specialLinearDiagonalCartan J
 local notation "Kₗ" => specialLinearOrthogonalSubgroup J
 
-local instance typeALemma121Regularity : LieGroup Iₛ (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance typeALemma121ExteriorRealModule (k : ℕ) : Module ℝ V[k] :=
   Module.restrictScalars ℝ ℂ _
@@ -137,9 +133,7 @@ local notation "Iₗ" j => 𝓘(ℝ, ↥(T j))
 local notation "𝔤" j => GroupLieAlgebra (Iₗ j) SL
 
 local instance typeALemma121LinearRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance typeALemma121LinearFinite (j : J) : FiniteDimensional ℝ (𝔤 j) := by
   change FiniteDimensional ℝ ↥(T j)

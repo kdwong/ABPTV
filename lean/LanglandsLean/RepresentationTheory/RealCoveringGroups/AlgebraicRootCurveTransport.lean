@@ -28,8 +28,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [ChartedSpace F (points ℝ G ℝ)] [LieGroup I ∞ (points ℝ G ℝ)]
 
-local instance rootCurveTransportLieGroupMinSmoothness : LieGroup I (minSmoothness ℝ 3) (points ℝ G ℝ) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 
 set_option maxHeartbeats 600000 in
@@ -96,9 +94,6 @@ local instance rootCurveTangentCharts :
     ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) := realPointsChartedSpace G
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 local instance rootCurveTangentLieGroup : LieGroup IG ∞ (points ℝ G ℝ) := realPoints_lieGroup G
-local instance rootCurveTangentMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem aeval_dualNumber_inr {B : Type} [CommRing B] [Algebra ℝ B]

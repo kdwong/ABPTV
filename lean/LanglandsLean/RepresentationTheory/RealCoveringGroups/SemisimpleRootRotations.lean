@@ -30,10 +30,6 @@ variable {EC HC C EG HG G : Type*}
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
   [BoundarylessManifold IG G] [T2Space G]
 
-local instance semisimpleRootRotationAssemblyLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance semisimpleRootRotationAssemblyFiniteDimensional : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG

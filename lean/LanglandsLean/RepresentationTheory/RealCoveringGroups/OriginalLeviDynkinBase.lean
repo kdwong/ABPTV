@@ -148,28 +148,5 @@ theorem exists_derivedLevi_basedRootComparison
   · rw [IsKilling.rootSystem_pairing_apply, IsKilling.rootSystem_pairing_apply,
       hroot, hc]
 
-include hdi hd he in
-/-- The retained ambient simple roots form a base of the derived Levi,
-with the same Cartan pairings.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem exists_derivedLevi_base_of_dominant_imaginaryPart
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : ∀ x : a, θ (x : L) = -(x : L))
-    (θJ : J ≃ₗ⁅ℝ⁆ J) (hθJ : ∀ x : J, d (θJ x) = θ (d x))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ α, φ α ≠ 0)
-    (hE : ∀ α, φ α sl2E ∈ weightSpace L (α.1 : a → ℝ))
-    (hτ : ∀ α X, φ α (sl2NegativeTranspose X) = θ (φ α X))
-    (Δ : (IsKilling.rootSystem a).Base)
-    (hdom : ∀ i ∈ Δ.support, 0 ≤ (ν (IsKilling.coroot i.1)).im) :
-    ∃ (r : {α : a.root // (ν (IsKilling.coroot α.1)).im = 0} ≃ (c).root)
-      (ΔJ : (IsKilling.rootSystem c).Base),
-      (∀ α, r α ∈ ΔJ.support ↔ α.1 ∈ Δ.support) ∧
-      ∀ α β, (IsKilling.rootSystem c).pairing (r α) (r β) =
-        (IsKilling.rootSystem a).pairing α.1 β.1 := by
-  obtain ⟨r, ΔJ, hb, hp, _⟩ :=
-    exists_derivedLevi_basedRootComparison a ν d hdi hd b e he θ hθ θJ hθJ φ hφ hE hτ Δ hdom
-  exact ⟨r, ΔJ, hb, hp⟩
 
 end Langlands.RealCoveringGroups

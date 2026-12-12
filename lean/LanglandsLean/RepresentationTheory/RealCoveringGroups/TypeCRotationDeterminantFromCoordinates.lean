@@ -19,10 +19,6 @@ variable {EG HG G EK HK K : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   {IK : ModelWithCorners ℝ EK HK}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
 
-local instance typeCDeterminantCoordinatesRegularity : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "𝔤" => GroupLieAlgebra IG G
 

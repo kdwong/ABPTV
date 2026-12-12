@@ -26,9 +26,6 @@ local instance algebraicAdjointDifferentialLieGroup :
     LieGroup 𝓘(ℝ, Fin (realPointsDimension G) → ℝ) ∞ (points ℝ G ℝ) :=
   realPoints_lieGroup G
 local instance algebraicAdjointDifferentialT2 : T2Space (points ℝ G ℝ) := realPoints_t2Space G
-local instance algebraicAdjointDifferentialRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 local notation "LG" => GroupLieAlgebra IG (points ℝ G ℝ)

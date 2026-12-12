@@ -38,7 +38,7 @@ private theorem jointActionAlgebra_zero_eq_adjoin_range (ρ : Representation ℂ
     jointActionAlgebra ρ (0 : ℂ →ₗ⁅ℂ⁆ Module.End ℂ V) =
       Algebra.adjoin ℂ (Set.range ρ) := by
   apply le_antisymm
-  · apply Algebra.adjoin_le.mpr
+  · apply Algebra.adjoin_le_iff.mpr
     rintro x (hx | ⟨X, rfl⟩)
     · exact Algebra.subset_adjoin hx
     · exact (Algebra.adjoin ℂ (Set.range ρ)).zero_mem
@@ -90,7 +90,7 @@ theorem isUnitarizable_zero_iff_invariant_scalarProduct
     let := c
     refine ⟨c, hG, ?_⟩
     intro X v w
-    simp
+    simp [InnerProductSpace.Core.inner_zero_left, InnerProductSpace.Core.inner_zero_right]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in

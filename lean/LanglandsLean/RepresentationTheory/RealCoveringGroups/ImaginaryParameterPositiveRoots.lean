@@ -51,82 +51,10 @@ theorem strictWeightRaising_eq_iSup_positiveRootSpace
     (V : Submodule ℝ L) (hV : ∀ x : L, x ∈ V ↔ ∀ i j, w i ≤ w j → D x i j = 0) :
     V = ⨆ α : {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im},
       (rootSpace a α.1.1).toSubmodule := by
-  classical
-  let H := imaginaryParameterElement a ν
-  have hDH : D (H : L) = Matrix.diagonal w := hH
-  have he (α : Weight ℝ a L) {x : L} (hx : x ∈ rootSpace a α) (i j : Fin n) :
-      (w i - w j) * D x i j = α H * D x i j := by
-    have hb := D.map_lie (H : L) x
-    have hlie := IsKilling.lie_eq_smul_of_mem_rootSpace hx H
-    change ⁅(H : L), x⁆ = α H • x at hlie
-    rw [hlie, map_smul, hDH] at hb
-    have h := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ ↦ M i j) hb
-    rwa [Matrix.smul_apply, smul_eq_mul, diagonal_commutator_apply, eq_comm] at h
-  let W : LieSubmodule ℝ a L := {
-    toSubmodule := V
-    lie_mem := by
-      intro x y hy
-      have hcomm : ⁅(H : L), (x : L)⁆ = 0 := congrArg Subtype.val (trivial_lie_zero a a H x)
-      have hxblock (i j : Fin n) (h : w i ≠ w j) : D (x : L) i j = 0 := by
-        have hb := D.map_lie (H : L) (x : L)
-        rw [hcomm, map_zero, hDH] at hb
-        have hh := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ ↦ M i j) hb
-        rw [diagonal_commutator_apply, Matrix.zero_apply, eq_comm] at hh
-        exact (mul_eq_zero.mp hh).resolve_left (sub_ne_zero.mpr h)
-      apply (hV _).mpr
-      intro i j hij
-      change D (⁅(x : L), y⁆ : L) i j = 0
-      rw [D.map_lie]
-      change (D (x : L) * D y - D y * D (x : L)) i j = 0
-      rw [Matrix.sub_apply, Matrix.mul_apply, Matrix.mul_apply]
-      have h₁ : (∑ k, D (x : L) i k * D y k j) = 0 := by
-        apply Finset.sum_eq_zero
-        intro k _
-        by_cases hw : w i = w k
-        · rw [(hV y).mp hy k j (hw ▸ hij), mul_zero]
-        · rw [hxblock i k hw, zero_mul]
-      have h₂ : (∑ k, D y i k * D (x : L) k j) = 0 := by
-        apply Finset.sum_eq_zero
-        intro k _
-        by_cases hw : w k = w j
-        · rw [(hV y).mp hy i k (hw.symm ▸ hij), zero_mul]
-        · rw [hxblock k j hw, mul_zero]
-      rw [h₁, h₂, sub_zero] }
-  refine le_antisymm ?_ ?_
-  · change W.toSubmodule ≤ _
-    have hd := congrArg LieSubmodule.toSubmodule (eq_iSup_inf_genWeightSpace (N := W))
-    rw [hd, LieSubmodule.iSup_toSubmodule]
-    refine iSup_le fun α x hx ↦ ?_
-    change x ∈ V ∧ x ∈ rootSpace a α at hx
-    by_cases hpos : 0 < α H
-    · have hα : α.IsNonZero := by
-        intro hzero
-        have hz := (Weight.coe_eq_zero_iff α).mpr hzero
-        have hh := congrArg (fun f : a → ℝ ↦ f H) hz
-        exact hpos.ne' hh
-      let β : a.root := ⟨α, by simpa [LieSubalgebra.root] using hα⟩
-      let γ : {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im} :=
-        ⟨β, (root_imaginaryParameterElement_pos_iff a ν α hα).mp hpos⟩
-      exact (le_iSup (fun γ : {α : a.root // 0 < (ν (IsKilling.coroot α.1)).im} ↦
-        (rootSpace a γ.1.1).toSubmodule) γ) hx.2
-    · suffices hzero : x = 0 by simp [hzero]
-      apply hD
-      rw [map_zero]
-      apply Matrix.ext
-      intro i j
-      rw [Matrix.zero_apply]
-      by_cases hij : w i ≤ w j
-      · exact (hV x).mp hx.1 i j hij
-      · by_contra hne
-        have hdiff := mul_right_cancel₀ hne (he α hx.2 i j)
-        exact hpos (by linarith)
-  · refine iSup_le fun α x hx ↦ (hV x).mpr ?_
-    intro i j hij
-    by_contra hne
-    have hdiff := mul_right_cancel₀ hne (he α.1.1 hx i j)
-    have hpos := (root_imaginaryParameterElement_pos_iff a ν α.1.1
-      (a.isNonZero_coe_root α.1)).mpr α.2
-    linarith
+  rw [strictWeightRaising_eq_iSup_positiveRootSpace_of_diagonal a (imaginaryParameterElement a ν)
+    D hD w hH V hV]
+  have hpos (α : a.root) := root_imaginaryParameterElement_pos_iff a ν α.1 (a.isNonZero_coe_root α)
+  simp only [iSup_subtype, hpos]
 
 /-- If an endomorphism of a sum of distinct root spaces acts on each
 summand by a scalar, its determinant is the product of those scalars.

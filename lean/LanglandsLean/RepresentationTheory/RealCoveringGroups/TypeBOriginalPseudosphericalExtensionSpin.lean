@@ -40,9 +40,6 @@ local notation "T" => Unit ⊕ J
 local notation "M₀" => Matrix (T ⊕ J) (T ⊕ J) ℝ
 local notation "𝔤" => GroupLieAlgebra IG G
 
-local instance originalExtensionSpinRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance originalExtensionSpinTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ V)
 local instance (priority := 2000) originalExtensionSpinMatrixTopology : TopologicalSpace M₀ :=

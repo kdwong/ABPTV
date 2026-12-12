@@ -16,7 +16,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterWeylSeparation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryWeylStabilizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryWeylGeneration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryDominance
@@ -25,112 +24,46 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviNormalizedRootData
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRootFamily
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGroupInvolution
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanLogarithm
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCoverIntersections
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviInducingData
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDistinguishedComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylRepresentatives
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialProduct
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCoveringExponentialProduct
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveLeviCoveringProduct
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPositiveFactorImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactFactorImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelKernelDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorSubgroupImages
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorLiftGeometry
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitFactorComponent
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductFactorTransport
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductOfFactorLifts
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviConnectedProductCover
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorInducingData
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelFactors
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearLeviBorelProduct
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalConnectedFactorCenter
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieStructure
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductTangent
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieProjections
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductKernel
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitCenterProductSubgroups
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
   declarations:
-  - Langlands.RealCoveringGroups.lieGroupExp_add_of_lie_eq_zero_of_cover
-  - Langlands.RealCoveringGroups.exists_exponentialSubgroup_product_eq_identityComponent_of_cover
-  - Langlands.RealCoveringGroups.exists_center_derived_exponentialSubgroup_product_eq_identityComponent_of_cover
   - Langlands.RealCoveringGroups.exponentialSubgroup_top_eq_connectedComponentOfOne
   - Langlands.RealCoveringGroups.map_exponentialSubgroup_eq_of_differential
   - Langlands.RealCoveringGroups.map_connectedComponentOfOne_eq_exponentialSubgroup
   - Langlands.RealCoveringGroups.range_le_subgroup_of_differential_of_connected
-  - Langlands.RealCoveringGroups.exponentialSubgroup_iSup_of_pairwise_lie_eq_zero
-  - Langlands.RealCoveringGroups.exponentialSubgroup_derived_eq_iSup_simpleIdeals
-  - Langlands.RealCoveringGroups.exists_factor_product_range_eq_connectedComponentOfOne
-  - Langlands.RealCoveringGroups.isLocalDiffeomorph_noncommCoprod_of_bijective_differential_sum
-  - Langlands.RealCoveringGroups.finite_central_ker_noncommPiCoprod
-  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_factorization
   - Langlands.RealCoveringGroups.ker_le_pi_of_finite_central_ker
-  - Langlands.RealCoveringGroups.comap_inducing_inf_compact_eq_centralizer_inf
   - Langlands.RealCoveringGroups.map_pi_noncommPiCoprod_eq_iSup
-  - Langlands.RealCoveringGroups.map_pi_exponentialSubgroups_eq_of_differential
-  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_connected_factorization
-  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_factor_product
-  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_identityComponent_factor_product
-  - Langlands.RealCoveringGroups.factorBorel_images_of_positive_factor_product
-  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_splitCenter_factor_product
-  - Langlands.RealCoveringGroups.connectedFactor_positive_factorization_of_original_retraction
-  - Langlands.RealCoveringGroups.originalLinearLevi_product_preimages_of_factor_cartans
-  - Langlands.RealCoveringGroups.exists_indexed_splitCenter_cover_of_binary
-  - Langlands.RealCoveringGroups.map_splitCenter_factorProduct_eq_sup
-  - Langlands.RealCoveringGroups.map_splitCenter_factorExponentialSubgroups_eq_of_differential
   - Langlands.RealCoveringGroups.bijective_homLieDifferential_of_subgroup_square
-  - Langlands.RealCoveringGroups.finite_ker_of_factor_lift
-  - Langlands.RealCoveringGroups.finite_center_of_surjective_finite_ker
-  - Langlands.RealCoveringGroups.isLocalHomeomorph_factor_product_of_differential
   - Langlands.RealCoveringGroups.bijective_sum_of_independent_ranges
-  - Langlands.RealCoveringGroups.exists_finiteCentralCover_connectedComponent_of_factor_product
-  - Langlands.RealCoveringGroups.exists_levi_covering_product_with_inducing_and_compact_preimages
-  - Langlands.RealCoveringGroups.exists_levi_covering_product_of_base_simpleIdeals
-  - Langlands.RealCoveringGroups.map_connected_positiveInducing_le_of_simpleRootVectors
-  - Langlands.RealCoveringGroups.range_comp_connected_positiveInducing_le_of_simpleRootVectors
-  - Langlands.RealCoveringGroups.comp_cartanInvolution_eq_of_simpleRootVectors
-  - Langlands.RealCoveringGroups.eqOn_identityComponent_of_homLieHom_eq
-  - Langlands.RealCoveringGroups.comp_cartanInvolution_eqOn_identityComponent_of_simpleRootVectors
-  - Langlands.RealCoveringGroups.map_compact_preimage_le_of_cartanInvolution
-  - Langlands.RealCoveringGroups.inducingCartanKernel_inclusion_smooth_and_differential_range
-  - Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_of_rankOne
-  - Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_of_rankOne_on_identityComponent
-  - Langlands.RealCoveringGroups.originalLeviConnectedFactor_subgroup_images_of_rankOne
-  - Langlands.RealCoveringGroups.cartanSubalgebra_openSubgroup_and_exponential_image
-  - Langlands.RealCoveringGroups.leviFactor_subgroup_images_of_lift
-  - Langlands.RealCoveringGroups.leviFactor_cartan_comap_le_of_lift
-  - Langlands.RealCoveringGroups.exists_leviFactor_lift_in_covering_preimage
-  - Langlands.RealCoveringGroups.connectedComponent_doubleCoverPullback_projection
-  - Langlands.RealCoveringGroups.exists_connected_leviFactor_lift
-  - Langlands.RealCoveringGroups.exists_connected_positive_factor_of_covering
-  - Langlands.RealCoveringGroups.leviFactor_cartan_geometry_of_covering
-  - Langlands.RealCoveringGroups.exists_levi_covering_product_of_factor_squares
-  - Langlands.RealCoveringGroups.exists_levi_covering_product_of_connected_pullbacks
-  - Langlands.RealCoveringGroups.inducing_retraction_kernel_image_topology
-  - Langlands.RealCoveringGroups.exists_leviFactor_inducing_retraction_of_covering
+  - Langlands.RealCoveringGroups.finite_ker_noncommPiCoprod_of_central
+  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_positive_factor_product
+  - Langlands.RealCoveringGroups.exists_levi_product_of_base_simpleIdeals
+  - Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_and_coroots_of_rankOne
+  - Langlands.RealCoveringGroups.inducing_retraction_kernel_image_connected
+  - Langlands.RealCoveringGroups.exists_leviFactor_inducing_retraction_and_section_of_covering
   - Langlands.RealCoveringGroups.exists_leviFactor_inducing_data_of_covering
-  - Langlands.RealCoveringGroups.exists_levi_covering_product_of_borel_factorizations
-  - Langlands.RealCoveringGroups.exists_linearLevi_product_of_borel_factorizations
   - Langlands.RealCoveringGroups.originalConnectedFactor_center_finite_and_le_compact
   - Langlands.RealCoveringGroups.exists_topologicalMulEquiv_connectedComponent_of_cover_section
   - Langlands.RealCoveringGroups.exists_topologicalMulEquiv_connectedComponent_of_connected_equiv
   - Langlands.RealCoveringGroups.factorProduct_smooth_coordinates_of_localHomeomorph
   - Langlands.RealCoveringGroups.contMDiff_pi_of_factorInclusions
   - Langlands.RealCoveringGroups.covering_product_subgroup_smooth_factor_maps
-  - Langlands.RealCoveringGroups.sum_factorLieDifferential_eq_self
   - Langlands.RealCoveringGroups.surjective_realPiFactorProjections
-  - Langlands.RealCoveringGroups.exists_realLinearEquiv_piFactorProjections
   - Langlands.RealCoveringGroups.surjective_complexifiedPiFactorProjections
   - Langlands.RealCoveringGroups.mem_centralizer_exp_line_iff
   - Langlands.RealCoveringGroups.subgroupTangentSet_centralizer_exp_line
   - Langlands.RealCoveringGroups.imaginaryParameterGroupCentralizer
   - Langlands.RealCoveringGroups.subgroupTangentSet_imaginaryParameterGroupCentralizer
   - Langlands.RealCoveringGroups.subgroupTangentSet_imaginaryParameterGroupCentralizer_realPoints
-  - Langlands.RealCoveringGroups.mem_imaginaryParameterGroupCentralizer_of_neg_conj
   - Langlands.RealCoveringGroups.mem_imaginaryParameterGroupCentralizer_of_original_weylOrbit_negConj
   - Langlands.RealCoveringGroups.exists_compact_representative_of_split_weylGroup
   - Langlands.RealCoveringGroups.exists_weyl_representative_in_imaginaryParameterGroupCentralizer
@@ -140,7 +73,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_original_weyl_translate_imaginary_dominant
   - Langlands.RealCoveringGroups.sl2_image_mem_imaginaryParameterCentralizer
   - Langlands.RealCoveringGroups.exists_smooth_rankOneHom_into_imaginaryParameterLevi
-  - Langlands.RealCoveringGroups.exists_smooth_normalizedRotation_into_imaginaryParameterLevi
   - Langlands.RealCoveringGroups.imaginaryLevi_rotation_endpoint_and_conjugation
   - Langlands.RealCoveringGroups.isNormalizedRootRotation_of_injective_inclusion_differential
   - Langlands.RealCoveringGroups.isNormalizedRootHom_of_normalizedRotation
@@ -151,15 +83,6 @@ lean:
   - Langlands.RealCoveringGroups.le_imaginaryParameterGroupCentralizer_of_cartan
   - Langlands.RealCoveringGroups.levi_cartanSubgroups_eq_comap
   - Langlands.RealCoveringGroups.isSubgroupLieAlgebra_cartan_subgroupOf_levi
-  - Langlands.RealCoveringGroups.mfderiv_restrictedBorelLog_eq_cartan
-  - Langlands.RealCoveringGroups.preimageCover_preimage_subgroupOf
-  - Langlands.RealCoveringGroups.exists_preimageCover_subgroupOf_mulEquiv
-  - Langlands.RealCoveringGroups.genuine_and_inducing_irreducible_of_levi_restriction
-  - Langlands.RealCoveringGroups.levi_restrictedCompactType_data
-  - Langlands.RealCoveringGroups.levi_inducingData_compact_compatibility
-  - Langlands.RealCoveringGroups.normalizedInducingRepresentation_restrict_via_finiteCartan
-  - Langlands.RealCoveringGroups.exists_equiv_principalSeries_restrict_via_finiteCartan
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_restrict_via_finiteCartan
 verification:
   statement: accepted
   proof: accepted
@@ -334,33 +257,19 @@ neighborhood of zero contains a neighborhood of the identity. Its generated subg
 and closed and lies in $J^0$ by the exponential paths. Hence $J^0=A_J(\operatorname{Lie}J)$,
 and naturality gives the assertion for $f$. $\square$
 
-**Corollary.** If connected groups $H_i$ map smoothly to $H$ with pairwise commuting
-differential images spanning $\operatorname{Lie}H$, multiplication gives a homomorphism
-$\prod_i H_i\to H$ with image $H^0$. For a reductive Lie algebra this applies to the centre
-and derived ideal, and within the derived ideal to its simple ideals.
+**Proposition (finite product covering).** Let $f_i:H_i\to G$ be smooth homomorphisms from a
+finite family of connected finite-dimensional Lie groups into a finite-dimensional Lie group.
+Suppose the images commute pairwise and the sum of the differentials is an isomorphism. The
+multiplication homomorphism $q:\prod_i H_i\to G$ covers $G^0$ and has central kernel. If some
+$f_c$ is injective and $Z(H_i)$ is finite for $i\ne c$, its kernel is finite.
 
-**Proof.** Apply the proposition to the differential images. For a reductive Lie algebra the
-centre and derived ideal are complementary. The bracket of two distinct simple ideals lies in
-their zero intersection. $\square$
-
-**Proposition (finite product covering).** Let $f_i:H_i\to G$ be continuous homomorphisms from
-a finite family of connected Hausdorff groups with pairwise commuting images and finite
-kernels. If some $f_c$ is injective and $Z(H_i)$ is finite for $i\ne c$, the kernel of the
-multiplication homomorphism $q$ is finite and central. In the Lie group setting of the
-preceding corollary, suppose the sum of the differentials is an isomorphism. Then $q:\prod_i
-H_i\to G^0$ is a finite covering and a local diffeomorphism. The differential hypothesis holds
-when the individual differentials are injective and their images form a direct sum equal to
-$\operatorname{Lie}G$.
-
-**Proof.** If $x\in\ker q$, then $f_i(x_i)$ commutes with $f_i(H_i)$ since the other factor
-images commute with it and their product is its inverse. The continuous map $h\mapsto[x_i,h]$
-takes the connected $H_i$ into the finite discrete group $\ker f_i$, so is identically $1$.
-Thus $x_i\in Z(H_i)$. Projection of $\ker q$ to $\prod_{i\ne c}Z(H_i)$ is injective by
-injectivity of $f_c$. In product exponential charts the smooth map $q$ has differential
+**Proof.** In product exponential charts multiplication has differential
 $(X_i)\mapsto\sum_i df_i X_i$. The inverse function theorem and translation give a local
-diffeomorphism everywhere. Its image is $G^0$ by the corollary. A surjective local
-homeomorphism of topological groups is a covering. The same differential calculation applies
-to two factors with their given smooth structures. $\square$
+homeomorphism. Its image is an open subgroup and is connected, so it equals $G^0$. A surjective
+local homeomorphism homomorphism is a covering. Conjugating one kernel element gives a
+continuous map from the connected source into the discrete kernel, hence is constant. Thus
+the kernel is central. Projection to $\prod_{i\ne c}Z(H_i)$ is injective on the kernel by
+injectivity of $f_c$. $\square$
 
 **Corollary (coordinate differentials).** Equip the source either with its product Lie
 structure or with the Lie structure pulled back by the multiplication covering. The two
@@ -386,20 +295,6 @@ finite, $Z(H)$ is finite.
 surjectivity sends central elements into $Z(H_0)$. Each of the indicated inverse images is
 finite. $\square$
 
-**Lemma.** Let $q:G'\to G$ be a group homomorphism. Suppose
-$G'=B'K'$ for subgroups $B'$ and $K'$. Let $B,K\subseteq G$ be
-subgroups such that $q(B')\subseteq B$, $q(K')\subseteq K$,
-$q(B'\cap K')=B\cap K$, and $\ker q\subseteq B'\cap K'$.
-Then $q^{-1}(B)=B'$ and $q^{-1}(K)=K'$.
-
-**Proof.** For $x=bk\in q^{-1}(B)$ with $b\in B'$ and $k\in K'$,
-we have $q(k)=q(b)^{-1}q(x)\in B\cap K$. Choose $y\in B'\cap K'$
-with $q(y)=q(k)$. Then $ky^{-1}\in\ker q\subseteq B'$ and $y\in B'$,
-so $k\in B'$ and $x\in B'$. For $x=bk\in q^{-1}(K)$ use
-$q(b)=q(x)q(k)^{-1}\in B\cap K$ and the same argument for $b$.
-The reverse inclusions are the assumed inclusions on the images.
-$\square$
-
 For the specified connected centre and simple factors of a linear Levi,
 apply the multiplication theorem with the identity projection on the Levi.
 The positive subgroup in each factor is the image of its normalized
@@ -417,15 +312,16 @@ Lie algebra's adjoint action puts this full centre in the finite
 compact Cartan. This supplies finiteness and compact containment for
 the centre of the connected factor.
 
-**Proposition.** Let $q:\prod_i H_i\to G$ be a surjective continuous
+**Proposition (inducing and compact preimages).** Let $q:\prod_i H_i\to G$ be a continuous
 homomorphism from a finite product of Hausdorff topological groups,
 given by multiplication of commuting factor homomorphisms. Suppose
 $q$ has finite central kernel, one factor is torsion-free, and the
 center of each other factor is contained in its compact subgroup
 $K_i$. Let $B,K\subseteq G$ be subgroups admitting a continuous
 retraction $B\to B\cap K$ onto their discrete intersection. In each
-factor let $B_i,K_i$ map into $B,K$, respectively, and suppose that
-$H_i=S_iK_i$ for a connected subgroup $S_i\subseteq B_i$. Let $A_i$
+factor suppose $H_i=S_iK_i$ for a connected subgroup $S_i\subseteq B_i$, and suppose that
+the inclusions of $S_i$ and $K_i$ into the product carry them under $q$ into $B$ and $K$,
+respectively. Let $A_i$
 be connected subgroups such that
 $$
 B_i\cap K_i=Z_{H_i}(A_i)\cap K_i,
@@ -434,9 +330,7 @@ B\cap K=Z_G(q(\prod_i A_i))\cap K,
 $$
 where $Z_H(A)$ is the centralizer of $A$ in $H$. Then
 $$
-q^{-1}(B)=\prod_i B_i,\qquad
-q^{-1}(K)=\prod_i K_i,\qquad
-q\bigl(\prod_i(B_i\cap K_i)\bigr)=B\cap K.
+q^{-1}(B)=\prod_i B_i,\qquad q^{-1}(K)=\prod_i K_i.
 $$
 
 **Proof.** Each kernel coordinate has finite order. Its coordinate in
@@ -452,11 +346,12 @@ The inverse image of $Z_G(q(\prod_i A_i))$ is the centralizer of
 $\prod_i A_i$. Indeed, for a fixed element of that inverse image,
 its commutator with a variable element of the connected group
 $\prod_i A_i$ takes values in the discrete finite kernel, so it is
-constant and equals the identity. The centralizer is the product of
-the coordinate centralizers. Intersecting with $q^{-1}(K)$ proves
-the inverse-image equality for $B\cap K$, and surjectivity yields
-the stated image equality. The preceding lemma then gives the
-equality for $B$. $\square$
+constant and equals the identity. The centralizer is the product of the coordinate
+centralizers. Intersecting with $q^{-1}(K)$ gives
+$q^{-1}(B\cap K)=\prod_i(B_i\cap K_i)$. For $x=sk$ as above,
+$q(x)\in B$ if and only if $q(k)\in B\cap K$, since $q(s)\in B$ and $q(k)\in K$.
+This is equivalent to $k\in\prod_i B_i$, and hence to $x\in\prod_i B_i$ because
+$s\in\prod_i B_i$. $\square$
 
 **Lemma.** Let $p$ be a smooth homomorphism with bijective
 differential, and let $q$ be its smooth restriction in a
@@ -490,17 +385,17 @@ self-normalizing. The claim about exponential subgroups follows from the proposi
 commuting subspaces and naturality. $\square$
 
 **Proposition (maps of simple factors).** Let $f:H\to G$ be a smooth homomorphism from a
-connected split simple real group. Suppose that $f$ carries the chosen rank-one homomorphism
-for each simple root to an ambient rank-one homomorphism positive for the ambient Borel $B$.
+connected split simple real group. Suppose that $df$ intertwines the chosen rank-one Lie
+homomorphisms for the simple roots with those for roots positive for the ambient Borel $B$.
 Assume the specified positive root decompositions for the Borel Lie algebras and compatibility
 of the rank-one maps with the Cartan involutions. Then the connected positive inducing
 subgroup with these tangent directions maps into $B$, and the compact fixed subgroup maps into
 the ambient fixed subgroup. These inclusions pull back through a commuting square of
 coverings.
 
-**Proof.** Differentiating the rank-one squares on diagonal and upper matrix units puts the
-simple coroots in the ambient Cartan and the positive simple root vectors in
-$\operatorname{Lie}B$. A Cartan element strictly positive on the simple roots is positive
+**Proof.** The rank-one differential identities on diagonal and upper matrix units put
+the images of the simple coroots in the ambient Cartan and those of the positive simple
+root vectors in $\operatorname{Lie}B$. A Cartan element strictly positive on the simple roots is positive
 precisely on the positive roots. The inverse image of $\operatorname{Lie}B$ contains all their
 root spaces by [[node:root_data.split_cartan_lie_basis|generation by the simple root vectors]]. Thus it contains the tangent directions of the positive
 subgroup. In particular the kernel of the Borel retraction to a discrete compact Cartan is
@@ -567,3 +462,15 @@ kernel. Pulling back the Lie atlases gives smooth lifts of the given factors. Th
 image of a compact group under a finite covering is compact, and the inverse image of a
 discrete subgroup is discrete. The product therefore uses the same retractions and
 factorizations in every coordinate. $\square$
+
+The reference edition contains the separate proofs [exists_preimageCover_subgroupOf_mulEquiv](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCoverIntersections.lean#L25), [mfderiv_restrictedBorelLog_eq_cartan](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCartanLogarithm.lean#L19), [preimageCover_preimage_subgroupOf](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCoverIntersections.lean#L14).
+
+The separate comparison is recorded in the reference edition. [genuine_and_inducing_irreducible_of_levi_restriction](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviInducingData.lean#L23).
+
+The separate comparison is recorded in the reference edition. [inducingCartanKernel_inclusion_smooth_and_differential_range](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviBorelKernelDifferential.lean#L25).
+
+The reference edition records the separate assertions. [connectedComponent_doubleCoverPullback_projection](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorLiftGeometry.lean#L93) · [exists_leviFactor_inducing_retraction_of_covering](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorInducingData.lean#L106) · [finite_ker_of_factor_lift](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductKernel.lean#L403).
+
+The original auxiliary statements are recorded in the reference edition. [mem_imaginaryParameterGroupCentralizer_of_neg_conj](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterWeylSeparation.lean#L77).
+
+The reference edition gives the tangent sum and the corresponding real linear equivalence. [sum_factorLieDifferential_eq_self](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductTangent.lean#L48) · [exists_realLinearEquiv_piFactorProjections](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductLieProjections.lean#L100).

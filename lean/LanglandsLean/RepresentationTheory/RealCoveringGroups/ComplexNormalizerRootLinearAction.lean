@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerTorusAction
 import Mathlib.LinearAlgebra.Dual.Defs
 
@@ -18,27 +19,20 @@ local notation "SR" => specOver ℝ ℝ
 local notation "SC" => specOver ℝ ℂ
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-local instance rootLinearOver (A : Grp (Over (Spec R))) : A.X.left.Over (Spec R) := ⟨A.X.hom⟩
-local instance rootLinearGrpObj (A : Grp (Over (Spec R))) :
-    GrpObj (A.X.left.asOver (Spec R)) := A.grp
-local instance rootLinearSmooth (A : Grp (Over (Spec R))) [h : Smooth A.X.hom] :
-    Smooth (A.X.left ↘ Spec R) := h
-local instance rootLinearTopology (A : Grp (Over (Spec R))) :
-    TopologicalSpace (SR ⟶ A.X) := realPointsTopology A.X.left
-local instance rootLinearCharts (A : Grp (Over (Spec R))) [IsAffine A.X.left] [Smooth A.X.hom] :
-    ChartedSpace (Fin (realPointsDimension A.X.left) → ℝ) (SR ⟶ A.X) :=
-  realPointsChartedSpace A.X.left
+abbrev rootLinearOver := fun A ↦ @RealGroupPoints.over A
+abbrev rootLinearGrpObj := fun A ↦ @RealGroupPoints.groupObject A
+abbrev rootLinearSmooth := fun A ↦ @RealGroupPoints.smooth A
+abbrev rootLinearTopology := fun A ↦ @RealGroupPoints.topology A
+abbrev rootLinearCharts := fun A ↦ @RealGroupPoints.charts A
+attribute [local instance] rootLinearOver rootLinearGrpObj rootLinearSmooth rootLinearTopology
+  rootLinearCharts
 
 local notation "Chart" A:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X A))) → ℝ)
 local notation "Tangent" A:arg => GroupLieAlgebra (Chart A) (SR ⟶ Grp.X A)
 
-local instance rootLinearLieGroup (A : Grp (Over (Spec R))) [IsAffine A.X.left] [Smooth A.X.hom] :
-    LieGroup (Chart A) ∞ (SR ⟶ A.X) := realPoints_lieGroup A.X.left
-local instance rootLinearT2 (A : Grp (Over (Spec R))) [IsAffine A.X.left] :
-    T2Space (SR ⟶ A.X) := realPoints_t2Space A.X.left
-local instance rootLinearMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev rootLinearLieGroup := fun A ↦ @RealGroupPoints.lieGroup A
+abbrev rootLinearT2 := fun A ↦ @RealGroupPoints.hausdorff A
+attribute [local instance] rootLinearLieGroup rootLinearT2
 
 section RealTangent
 

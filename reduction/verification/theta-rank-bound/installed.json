@@ -1,0 +1,8 @@
+{
+  "ThetaParameterComparison": {
+    "baseline_sha256": "2cc8e02eb211066409eece1fbf6aaa747ab268bc3571baf21082552cd4ca70df",
+    "before_stage_sha256": "2cc8e02eb211066409eece1fbf6aaa747ab268bc3571baf21082552cd4ca70df",
+    "current_sha256": "a258555e4dd676318071e661c2ddbdafeea516f74d95dceb352ebb8f44b8c778",
+    "net_physical_lines": 56
+  }
+}

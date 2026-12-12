@@ -63,7 +63,7 @@ variable [IU.Boundaryless]
   [LieGroup IU ∞ ↥((symplecticOrthogonalSubgroup (Fin (n + 1))).comap C.proj)]
 
 private local instance : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
   Module.restrictScalars ℝ ℂ V

@@ -37,10 +37,6 @@ local instance grassmannOccurrenceRealModule (V : Type*) [AddCommGroup V] [Modul
 local instance grassmannOccurrenceScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
   IsScalarTower.restrictScalars ℝ ℂ V
 
-local instance grassmannOccurrenceRegularity : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance grassmannOccurrenceTopologicalGroup : IsTopologicalGroup SO :=
   topologicalGroup_of_lieGroup Iₛ ∞

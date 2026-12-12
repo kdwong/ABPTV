@@ -35,9 +35,6 @@ local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
     LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
 local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :
     T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance

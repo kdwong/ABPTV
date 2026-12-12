@@ -18,9 +18,6 @@ open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-local instance symbolCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2800000 in

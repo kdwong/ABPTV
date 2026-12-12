@@ -20,10 +20,6 @@ open scoped Manifold ContDiff
 
 namespace Langlands.RealCoveringGroups
 
-local instance maximalTorusCentralizerRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-
 variable {E H K ET HT R : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -77,10 +73,11 @@ theorem mem_range_torusDifferential_of_lie_eq_zero
     apply Subgroup.mem_centralizer_iff.mpr
     rintro _ ⟨t, rfl⟩
     have hYX : ⁅d Y, X⁆ = 0 := by rw [← lie_skew (d Y) X, hcentral Y, neg_zero]
+    have hz : ⁅d Y, (0 : GroupLieAlgebra I K)⁆ = 0 := lie_zero (d Y)
     have hc : ⁅d Y, ⁅d Y, ⁅d Y, X⁆⁆⁆ = -⁅d Y, X⁆ := by
-      rw [hYX, lie_zero, lie_zero, neg_zero]
+      simp only [hYX, hz, neg_zero]
     have hfix : LieGroups.lieAdjoint (I := I) (lieGroupExp (I := I) (d Y)) X = X := by
-      simpa only [one_smul, hYX, lie_zero, smul_zero, add_zero] using
+      simpa only [one_smul, hYX, hz, smul_zero, add_zero] using
         lieAdjoint_lieGroupExp_smul_eq_of_cubic_of_finite_ker ρ hρ (d Y) X hc 1
     exact (commute_exp_of_adjoint_eq (lieGroupExp (I := I) (d Y)) (t • X)
       (by rw [map_smul, hfix])).symm.eq

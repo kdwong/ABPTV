@@ -51,9 +51,6 @@ theorem map_real_eq_of_complexified_map_eq
   exact Submodule.eq_of_le_of_finrank_le hle
     (LinearEquiv.finrank_map_eq c.toLinearEquiv a.toSubmodule).ge
 
-local instance compactNormalizerAmbientRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EG HG G E EK HK : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]

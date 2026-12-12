@@ -90,9 +90,7 @@ variable [ChartedSpace HA A] [LieGroup IA ∞ A]
   [TopologicalSpace (CliffordAlgebra Qℝ)] [IsModuleTopology ℝ (CliffordAlgebra Qℝ)]
 
 private local instance : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ EG)
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 private local instance (priority := 2000) : TopologicalSpace Mat :=
   let T : NormedAddCommGroup Mat := inferInstance
   T.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

@@ -25,9 +25,6 @@ local notation "L[" e "," x "]" =>
   (Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal e x)
     (orthogonalProductSplitDiagonal e x)ᵀ 0 : M)
 
-local instance orthogonalCartanRealizationSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2100000 in

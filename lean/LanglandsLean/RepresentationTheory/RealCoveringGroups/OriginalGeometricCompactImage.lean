@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRationalEndpointBundle
@@ -21,27 +22,16 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance originalCompactGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalCompactGeometryGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalCompactGeometryTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalCompactGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalCompactGeometryChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalCompactGeometryLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalCompactGeometryT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalCompactGeometrySmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalCompactGeometryOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalCompactGeometryGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalCompactGeometryTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalCompactGeometrySmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalCompactGeometryChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalCompactGeometryLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalCompactGeometryT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalCompactGeometryOver originalCompactGeometryGrp
+  originalCompactGeometryTopology originalCompactGeometrySmooth originalCompactGeometryChartedSpace
+  originalCompactGeometryLieGroup originalCompactGeometryT2Space
 local instance originalCompactGeometryAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

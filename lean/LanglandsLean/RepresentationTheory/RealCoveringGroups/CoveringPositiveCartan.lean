@@ -41,9 +41,6 @@ local instance positiveCoverLieGroup (T : Grp (Over S)) [IsAffine T.X.left]
   realPoints_lieGroup T.X.left
 local instance positiveCoverT2 (T : Grp (Over S)) [IsAffine T.X.left] :
     T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left
-local instance positiveCoverRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (T : Grp (Over S)) (hT : IsSplitTorus ℝ T)
   [IsAffine T.X.left] [Smooth (T.X.left ↘ S)]

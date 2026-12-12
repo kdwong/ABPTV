@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
 import Mathlib.Algebra.Lie.BaseChange
@@ -251,7 +252,7 @@ variable [CompleteSpace E]
 
 local instance differentiatedInductionLieGroup :
     LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The commutator of differentiated right translations is differentiation
 in the Lie bracket direction.
@@ -271,9 +272,7 @@ theorem rightTranslationDerivative_lie
       fun x ↦ mvfderiv I f x (mulInvariantVectorField Z x) :=
     funext (rightTranslationDerivative_eq_invariantField hf Z)
   rw [he X, he Y]
-  exact mvfderiv_mlieBracket hf.contMDiffAt (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  exact mvfderiv_mlieBracket hf.contMDiffAt ENat.LEInfty.minSmoothness_le_infty
     (mdifferentiableAt_mulInvariantVectorField X) (mdifferentiableAt_mulInvariantVectorField Y)
 
 end Bracket
@@ -292,7 +291,7 @@ local instance differentiatedActionAddCommGroup : AddCommGroup Induced :=
   Submodule.addCommGroup (R := ℂ) (M := Representation.coindV φ σ) Induced
 
 local instance differentiatedActionLieGroup : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  lieGroupForLieDerivative
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -353,7 +352,7 @@ def differentiatedInducedAction :
         ⁅z • A, w • B⁆ = (z * w) • ⁅A, B⁆ := by
       simp only [Ring.lie_def, smul_mul_smul_comm, mul_comm w z, smul_sub]
     induction X using TensorProduct.induction_on with
-    | zero => simp only [zero_lie, map_zero]
+    | zero => simp only [zero_lie (L := ℂ ⊗[ℝ] GroupLieAlgebra I G) Y, map_zero, zero_lie]
     | tmul z X =>
       induction Y using TensorProduct.induction_on with
       | zero => simp only [hzero, map_zero, lie_zero]
@@ -361,7 +360,7 @@ def differentiatedInducedAction :
         simp only [LieAlgebra.ExtendScalars.bracket_tmul, inducedComplexDifferential_tmul,
           inducedRealDifferential_lie, hsmul]
       | add Y₁ Y₂ h₁ h₂ => simp only [hadd, map_add, lie_add, h₁, h₂]
-    | add X₁ X₂ h₁ h₂ => simp only [add_lie, map_add, h₁, h₂]
+    | add X₁ X₂ h₁ h₂ => simp only [add_lie X₁ X₂ Y, map_add, add_lie, h₁, h₂]
 
 /-- The complex Lie action on a pure tensor is the corresponding scalar
 multiple of the differential of right translation.
@@ -414,8 +413,6 @@ variable {EK HK K B : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [CompleteSpace E] [FiniteDimensional ℝ E]
   (i : K →* G) (φ : B →* G) (σ : Representation ℂ B V)
 
-local instance : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 local notation "F" => smoothFiniteCoinducedSubrepresentation I i φ σ
 local notation "W" => Subrepresentation.toSubmodule (F)

@@ -15,11 +15,9 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance coinducedPullbackRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
-private theorem rightTranslationDerivative_comp_hom
+/-- Right translation differentiates pullback through the differential of the homomorphism. -/
+theorem rightTranslationDerivative_comp_hom
     {Ehat Hhat E H Ghat G V : Type*}
     [NormedAddCommGroup Ehat] [NormedSpace ℝ Ehat] [TopologicalSpace Hhat]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]

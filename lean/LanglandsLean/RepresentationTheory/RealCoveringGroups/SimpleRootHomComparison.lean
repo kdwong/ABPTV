@@ -7,6 +7,8 @@ open LieAlgebra LieModule IsKilling Langlands.RootData
 
 namespace Langlands.RealCoveringGroups
 
+attribute [local instance 2000] Complex.addCommGroup Complex.instSemiring Module.complexToReal
+
 variable {D D' : Type*} [LieRing D] [LieAlgebra ℝ D] [FiniteDimensional ℝ D]
   [IsKilling ℝ D] [LieAlgebra.IsSimple ℝ D]
   [LieRing D'] [LieAlgebra ℝ D'] [FiniteDimensional ℝ D']

@@ -194,9 +194,7 @@ section ParabolicLieAlgebra
 local instance typeAParabolicModelComplete (m : J → ℤ) : CompleteSpace ↥A[m] :=
   FiniteDimensional.complete ℝ ↥A[m]
 
-local instance typeAParabolicLieAlgebraRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance typeAParabolicLieAlgebraRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- The tangent algebra of the actual matrix parabolic is the
 algebra of block triangular matrices, with its commutator bracket. -/

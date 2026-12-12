@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationKernelGeometry
 
 /-!
@@ -36,20 +37,14 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-local instance filtrationSplitTopology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
+abbrev filtrationSplitTopology := fun Q ↦ @RealGroupPoints.topology Q
+attribute [local instance] filtrationSplitTopology
 local instance filtrationSplitSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
     Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
-local instance filtrationSplitCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance filtrationSplitLieGroup (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-local instance filtrationSplitT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance filtrationSplitMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev filtrationSplitCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev filtrationSplitLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev filtrationSplitT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] filtrationSplitCharts filtrationSplitLieGroup filtrationSplitT2
 local instance filtrationSplitFiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))

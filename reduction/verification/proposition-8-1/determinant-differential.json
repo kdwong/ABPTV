@@ -1,0 +1,37 @@
+{
+  "new_theorem": "Langlands.RealCoveringGroups.hasFDerivAt_det_one_of_rclike",
+  "new_theorem_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "original_public_statements_checked": 37,
+  "precise_export": "determinant-statements/comparison.json",
+  "original_types_and_axioms_identical": true,
+  "files": {
+    "LanglandsLean/RepresentationTheory/RealCoveringGroups/MatrixDeterminantDifferential.lean": {
+      "reference_lines": 91,
+      "previous_lines": 91,
+      "compact_lines": 104,
+      "reference_sha256": "78e2bbb97794db0a6db1f6f4fa85e18e1e38b186f31633102517530a12f1b96b",
+      "compact_sha256": "7157bd04251d7e86e8852cd278cd7afa98d5b48868a745afb255e972bd00041a",
+      "full_check_exit_code": 0
+    },
+    "LanglandsLean/RepresentationTheory/RealCoveringGroups/SpecialLinearCofactorChart.lean": {
+      "reference_lines": 693,
+      "previous_lines": 694,
+      "compact_lines": 662,
+      "reference_sha256": "5eada52e885dc064f84990b9135ddd14b34fcb0810c2e9863e2c474231879b6a",
+      "compact_sha256": "f7e42a8e40e35ee567f6ab8c2a3cdb88d11135069c493f1f5e4ac162ed00deda",
+      "full_check_exit_code": 0
+    },
+    "LanglandsLean/RepresentationTheory/RealCoveringGroups/RealMatrixRestrictionDeterminant.lean": {
+      "reference_lines": 263,
+      "previous_lines": 263,
+      "compact_lines": 249,
+      "reference_sha256": "783add4d6b1e5cd1c506675e7fffdc703fe04ace7480a0ca61d0dcf1d7aa5916",
+      "compact_sha256": "718fc6f452577b78f22b27a86dfc7fbde0a8a02bb52d5db1674dfaffdca535ad",
+      "full_check_exit_code": 0
+    }
+  }
+}

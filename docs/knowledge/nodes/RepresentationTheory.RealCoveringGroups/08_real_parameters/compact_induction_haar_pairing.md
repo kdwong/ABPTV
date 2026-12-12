@@ -24,65 +24,24 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionHaarPairing
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDuality
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelTrace
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCompactMultiplicity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarTranslationDerivative
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteOrbitObservation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteOrbitSesquilinear
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactPeakIntegral
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFiniteInvariantInnerProduct
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHermitianSignSubspaces
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactScalarMatrixCoefficients
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionNonzero
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFaithfulPeak
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.FaithfulCompactCoverRepresentation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianSignReflection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicComplementTrace
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanTraceComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanRootTrace
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringParabolicNormalization
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactOrthogonalSplit
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactHaarMeasure
   declarations:
   - Langlands.RealCoveringGroups.exists_compactInductionHaarPairing
   - Langlands.RealCoveringGroups.exists_invariant_compactInductionHaarPairing_of_divergence
-  - Langlands.RealCoveringGroups.normalizedInducingRepresentation_mfderiv_one_pair_negConj
-  - Langlands.RealCoveringGroups.originalBorel_logarithmic_root_sum_eq_trace_ad
-  - Langlands.RealCoveringGroups.originalLeviBorel_restricted_logarithmic_root_sum_eq_trace_ad
-  - Langlands.RealCoveringGroups.originalBorel_normalizedInducing_pair_eq_trace_ad
+  - Langlands.RealCoveringGroups.borel_logarithmic_root_sum_eq_trace_ad
   - Langlands.RealCoveringGroups.finrank_originalLevi_compactType_common_realization
   - Langlands.RealCoveringGroups.integral_leftTranslation_derivative_eq_zero
   - Langlands.RealCoveringGroups.integral_leftTranslation_product_derivative_eq_zero
-  - Langlands.RealCoveringGroups.smoothLocallyFiniteOrbit_linearMap_exp_derivative
-  - Langlands.RealCoveringGroups.smoothLocallyFiniteOrbit_sesquilinear_exp_derivative
-  - Langlands.RealCoveringGroups.exists_integral_pow_mul_pos_of_peak
   - Langlands.RealCoveringGroups.exists_invariantInnerProduct_of_smoothFinite_compact
   - Langlands.RealCoveringGroups.exists_negativeDefinite_subrepresentation_of_inner_invariant
-  - Langlands.RealCoveringGroups.trivialCoinducedScalar
-  - Langlands.RealCoveringGroups.matrixCoefficient_mem_smoothLocallyFinitePart_trivialCoinduced
-  - Langlands.RealCoveringGroups.mul_mem_smoothLocallyFinitePart_trivialCoinduced
-  - Langlands.RealCoveringGroups.pow_mem_smoothLocallyFinitePart_trivialCoinduced
-  - Langlands.RealCoveringGroups.exists_smoothCompactCoinduced_eval_ne_zero_of_peak
-  - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_dual_of_lieGroup
-  - Langlands.RealCoveringGroups.exists_smoothCompactScalar_peak_of_faithful_unitary
-  - Langlands.RealCoveringGroups.exists_smoothCompactScalar_peak_of_faithful
   - Langlands.RealCoveringGroups.injective_prod_pullback_of_genuine
   - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_prod_of_smooth
-  - Langlands.RealCoveringGroups.imaginaryLevi_adjoint_trace_and_compact_invariant_form
-  - Langlands.RealCoveringGroups.originalLevi_adjoint_trace_and_compact_invariant_form
   - Langlands.RealCoveringGroups.isUnitarizable_of_invariantHermitianForm_of_detected_signs
-  - Langlands.RealCoveringGroups.neg_trace_adjoint_parabolicComplement
-  - Langlands.RealCoveringGroups.sum_parabolicComplement_bracket_coeff_eq_neg_trace
-  - Langlands.RealCoveringGroups.realLieCharacter_eq_trace_ad_of_cartan_root_span
-  - Langlands.RealCoveringGroups.trace_ad_eq_sum_of_lifted_eigenspaces
-  - Langlands.RealCoveringGroups.trace_ad_eq_sum_selected_roots
-  - Langlands.RealCoveringGroups.sum_roots_of_imaginary_parameter_zero
-  - Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_trace_ad_of_doubleCover
-  - Langlands.RealCoveringGroups.two_re_halfModularCharacter_differential_eq_trace_ad_coverPreimage
-  - Langlands.RealCoveringGroups.trace_eq_zero_of_bilinForm_skew
-  - Langlands.RealCoveringGroups.exists_parabolicCompactSplittings_of_invariant_form
-  - Langlands.RealCoveringGroups.exists_cartanFixed_invariant_form_and_adjoint_traces
-  - Langlands.RealCoveringGroups.isMulRightInvariant_haar_of_compact
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -91,7 +50,10 @@ source:
 
 # The Haar Pairing in Compact Induction
 
-**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_induction_haar_pairing.md).
+**Auxiliary analytic results.** The reference edition also formalizes the supplementary analytic statements on this page. Their hypotheses and original proofs are recorded in the [reference exposition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_induction_haar_pairing.md) and the [list of supplementary declarations](../../../../../reduction/verification/proposition-8-1/supplementary-results.json). The metadata above lists the declarations retained in the compact edition.
+
+
+**Supplementary results.** The reference edition includes the linear and sesquilinear orbit derivative formulas, their use in the Haar pairing, and the half-modular differential on a parabolic cover. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_induction_haar_pairing.md).
 
 **Proposition (the compact pairing).** Let $K$ be a compact real Lie group with finite Haar
 measure $\mu$ of full support, let $i:C\to K$ be a homomorphism, and let $\sigma$ be a complex
@@ -308,3 +270,7 @@ results.
 a positive invariant form. The sign condition makes $h$ semidefinite. Its radical is a proper
 joint invariant subspace and is zero by irreducibility. One of $h,-h$ is therefore a positive
 definite invariant form. $\square$
+
+The reference edition records the separate trace assertions. [realLieCharacter_eq_trace_ad_of_cartan_root_span](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanTraceComparison.lean#L22) · [trace_ad_eq_sum_selected_roots](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanRootTrace.lean#L18).
+
+The general comparison for lifted eigenspaces is available in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanTraceComparison.lean#L81).

@@ -1,0 +1,13 @@
+{
+  "comparisons": [
+    "fixed-vectors-of-subquotients"
+  ],
+  "modules": {
+    "SmoothLocallyFiniteSubrepresentations": {
+      "before_stage_sha256": "7cf643ae33f861a655e210e4de375bee1bcb7d6fdf183c894ab08e78f5f675a5",
+      "baseline_sha256": "7cf643ae33f861a655e210e4de375bee1bcb7d6fdf183c894ab08e78f5f675a5",
+      "current_sha256": "b3d91770eb76aa81b7a557ae5e9e2eda3a72dcc9a9f9146925fd3feb6b795686",
+      "net_physical_lines": 32
+    }
+  }
+}

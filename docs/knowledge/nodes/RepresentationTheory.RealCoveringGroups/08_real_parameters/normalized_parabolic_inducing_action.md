@@ -17,39 +17,20 @@ uses:
 lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.HalfModularCharacter
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedParabolicInducingAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedParabolicCompactCompatibility
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicSpecializationKernelContractible
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringParabolicRetraction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringModularCharacter
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicLeviRetractions
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviProjectionKernel
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalExponentialParabolicRetractions
   declarations:
     - Langlands.RealCoveringGroups.halfModularCharacter
     - Langlands.RealCoveringGroups.halfModularCharacter_coe
     - Langlands.RealCoveringGroups.continuous_halfModularCharacter
     - Langlands.RealCoveringGroups.halfModularCharacter_eq_one_of_compact
     - Langlands.RealCoveringGroups.contMDiff_halfModularCharacter
-    - Langlands.RealCoveringGroups.scalarCharacterLieDifferential
-    - Langlands.RealCoveringGroups.scalarCharacterLieDifferential_adjoint
-    - Langlands.RealCoveringGroups.scalarCharacterLieDifferential_eq_zero_of_comp_eq_one
-    - Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction
-    - Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_real_apply
     - Langlands.RealCoveringGroups.IsHarishChandraModule.smoothLocallyFiniteDifferential_eq
-    - Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_compact_compatibility
-    - Langlands.RealCoveringGroups.exists_continuous_specializationKernel_realAction
-    - Langlands.RealCoveringGroups.contractibleSpace_specializationKernel_realPoints
-    - Langlands.RealCoveringGroups.continuousCharacter_eq_one_on_specializationKernel
     - Langlands.RealCoveringGroups.exists_coveringLeviRetraction
     - Langlands.RealCoveringGroups.exists_coveringLeviRetraction_of_cocharacterFiltration
     - Langlands.RealCoveringGroups.modularCharacter_apply_of_proper_surjective
     - Langlands.RealCoveringGroups.halfModularCharacter_comp_doubleCover
-    - Langlands.RealCoveringGroups.exists_originalParabolicLeviRetractions
-    - Langlands.RealCoveringGroups.nonempty_homeomorph_originalParabolicRetraction_kernel
-    - Langlands.RealCoveringGroups.originalLeviProjectionKernel_topology_and_le_borel
-    - Langlands.RealCoveringGroups.cocharacterFiltration_compact_le_levi
-    - Langlands.RealCoveringGroups.exists_originalExponentialParabolicLeviRetractions
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -58,7 +39,10 @@ source:
 
 # The Normalized Inducing Action from a Levi Subgroup
 
-**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_parabolic_inducing_action.md).
+**Auxiliary analytic results.** The reference edition also formalizes the supplementary analytic statements on this page. Their hypotheses and original proofs are recorded in the [reference exposition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_parabolic_inducing_action.md) and the [list of supplementary declarations](../../../../../reduction/verification/proposition-8-1/supplementary-results.json). The metadata above lists the declarations retained in the compact edition.
+
+
+**Supplementary results.** The reference edition also derives the contraction of the real specialization kernel and the triviality of continuous characters on that kernel. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_parabolic_inducing_action.md).
 
 
 For a locally compact Hausdorff group $P$ with left Haar measure $\mu$, define the modular character
@@ -162,3 +146,7 @@ the specialization kernel pair strictly positively with the dominant imaginary p
 are positive roots. Its real points are exponentials of its tangent algebra by the
 [[node:unitary_shimura.cocharacter_conjugation|exponential coordinates]], which gives the last
 inclusion. $\square$
+
+The original construction and its compatibility on the compact intersection are recorded in the reference edition. [Normalized inducing action](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicInducingAction.lean) · [Compact compatibility](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicCompactCompatibility.lean#L76).
+
+The reference edition records the separate assertions. [nonempty_homeomorph_originalParabolicRetraction_kernel](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicLeviRetractions.lean#L35) · [originalLeviProjectionKernel_topology_and_le_borel](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviProjectionKernel.lean#L32).

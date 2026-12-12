@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
@@ -167,9 +168,6 @@ section GroupDifferential
 
 open scoped ContDiff Manifold Matrix.Norms.Operator
 
-local instance cartanPositivityGroupMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {n : ℕ}
 local notation "M" => Matrix (Fin n) (Fin n) ℝ
@@ -281,16 +279,11 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance cartanPositivityOver (G : Grp (Over (Spec R))) :
-    G.X.left.Over (Spec R) := ⟨G.X.hom⟩
-local instance cartanPositivityGroup (G : Grp (Over (Spec R))) :
-    GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance cartanPositivityTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
+abbrev cartanPositivityOver := fun G ↦ @RealGroupPoints.over G
+abbrev cartanPositivityGroup := fun G ↦ @RealGroupPoints.groupObject G
+abbrev cartanPositivityTopology := fun G ↦ @RealGroupPoints.topology G
+attribute [local instance] cartanPositivityOver cartanPositivityGroup cartanPositivityTopology
 
-local instance cartanPositivityAlgebraicMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth (G.X.left ↘ Spec R)]
 

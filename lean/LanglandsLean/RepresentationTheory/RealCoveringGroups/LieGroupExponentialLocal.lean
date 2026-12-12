@@ -21,21 +21,7 @@ Blueprint: unitary_shimura.maximal_compact_rotation_subgroup
 -/
 theorem lieGroupExp_eq_lieExp (X : GroupLieAlgebra I G) :
     lieGroupExp (I := I) X = LieGroups.lieExp X := by
-  let γ (t : ℝ) := LieGroups.lieExp (t • X)
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := LieGroups.lieExp_smul_contMDiff X
-  have hzero : γ 0 = 1 := by simp [γ]
-  have hadd (s t : ℝ) : γ (s + t) = γ s * γ t := LieGroups.lieExp_add_smul X s t
-  have hd : mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) = X := by
-    have h := congrArg (fun D : ℝ →L[ℝ] E ↦ D (1 : ℝ))
-      (LieGroups.lieExp_smul_hasMFDerivAt_zero X).mfderiv
-    change @Eq E (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) ((1 : ℝ) • X) at h
-    exact h.trans (one_smul ℝ X)
-  have h := oneParameter_eq_lieGroupExp hγ hzero hadd 1
-  rw [hd] at h
-  calc
-    lieGroupExp (I := I) X = lieGroupExp ((1 : ℝ) • X) := congrArg _ (one_smul ℝ X).symm
-    _ = γ 1 := h.symm
-    _ = LieGroups.lieExp X := congrArg (LieGroups.lieExp (I := I)) (one_smul ℝ X)
+  exact lieGroupExp_eq_oneParameterCurve_one X
 
 /-- The exponential restricts to a homeomorphism of open neighborhoods of
 zero and the identity.
@@ -62,9 +48,6 @@ theorem exists_lieGroupExp_localHomeomorph [FiniteDimensional ℝ E] :
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance localExponentialMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If an exponential line fixes a vector under the adjoint action, its

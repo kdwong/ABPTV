@@ -13,9 +13,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance splitOddSpinLieGroupRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "q[" n "]" => QuadraticMap.weightedSumSquares ℝ
   (Sum.elim (fun _ : Fin (n+1) ↦ (1 : ℝ)) (fun _ : Fin n ↦ -1))

@@ -12,9 +12,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in

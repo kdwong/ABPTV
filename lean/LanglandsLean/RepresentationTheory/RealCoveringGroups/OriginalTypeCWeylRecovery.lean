@@ -61,7 +61,7 @@ local instance typeCRecoveryAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) 
 local instance typeCRecoveryRegularity {V H U : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [TopologicalSpace H] {I : ModelWithCorners ℝ V H} [Group U] [TopologicalSpace U]
     [ChartedSpace H U] [LieGroup I ∞ U] : LieGroup I (minSmoothness ℝ 3) U :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 variable {E : Type*} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   [T2Space E] [ConnectedSpace E]

@@ -57,9 +57,7 @@ local notation "Γ" => C.preimage Dₛ
 local notation "CΓ" => preimageCover C Dₛ
 local notation "γ" => typeACoveredCompactPlaneRotation C hp
 
-local instance rightRowsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance rightRowsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Consecutive ordered planes and paired differential coordinates on the
 actual right cover, with a fixed positive-root order. -/

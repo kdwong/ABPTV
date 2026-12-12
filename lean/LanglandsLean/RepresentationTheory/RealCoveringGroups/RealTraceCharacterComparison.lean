@@ -21,9 +21,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance traceCharacterRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E H G ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] [FiniteDimensional ℝ E] [TopologicalSpace H]

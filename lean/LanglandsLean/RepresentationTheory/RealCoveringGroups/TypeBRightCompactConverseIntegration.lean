@@ -372,9 +372,6 @@ section ActualLieIntegration
 
 local notation "P" => Fin ((n + 1) / 2)
 
-local instance rightIntegrationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 private theorem rightIntegration_rotation_nat_mul
     {K : Type*} [Group K] (γ : ℝ → K) (h₀ : γ 0 = 1)
@@ -573,9 +570,6 @@ variable {F : Type*} [AddCommGroup F] [Module ℂ F] [Module ℝ F]
   (Φ : CliffordAlgebra.even (QuadraticMap.weightedSumSquares ℝ
     (fun _ : Fin (n + 1) ↦ (-1 : ℝ))) →ₐ[ℝ] Module.End ℂ F)
 
-local instance rightTwoRowIntegrationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 include hz hx in
 set_option backward.isDefEq.respectTransparency false in

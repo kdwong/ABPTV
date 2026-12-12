@@ -1,0 +1,68 @@
+{
+  "roots": {
+    "theorem14": {
+      "declarations": 235,
+      "modules": 20,
+      "module_lines": 3720,
+      "module_names": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenConstituentUnitarity",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenDistinguishedConstituent",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalComplementaryInclusion",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedTypeSubquotient",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianForms",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteUnitarityTransfer",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesPetiteInclusions",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesUnitarityDetection",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem14"
+      ],
+      "used_named_parameters": [
+        "hSection8"
+      ],
+      "direct_sorry_sites": []
+    },
+    "theorem15": {
+      "declarations": 64,
+      "modules": 10,
+      "module_lines": 2035,
+      "module_names": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOccurrenceBijection",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormEquivalence",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianForms",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem15",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaUnitarity"
+      ],
+      "used_named_parameters": [
+        "hParametrization",
+        "h14_1",
+        "h14_2",
+        "hRestriction"
+      ],
+      "direct_sorry_sites": []
+    }
+  },
+  "union": {
+    "declarations": 278,
+    "modules": 25,
+    "module_lines": 4444
+  },
+  "imported": {
+    "declarations": 720,
+    "modules": 49
+  }
+}

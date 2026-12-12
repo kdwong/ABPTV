@@ -22,13 +22,11 @@ lean:
     - Langlands.RealCoveringGroups.exists_splitCentralPrincipalSeries_eval_equiv_of_surjective
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_distinguished_and_unitarity_iff
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_distinguished_and_unitarity_iff_of_surjective
-    - Langlands.RealCoveringGroups.exists_levi_splitCentralFactor
     - Langlands.RealCoveringGroups.exists_levi_splitCentral_covering_coordinate
     - Langlands.RealCoveringGroups.exists_levi_splitCentralExponential_of_positiveCartan
     - Langlands.RealCoveringGroups.comap_cartanFixedSubgroup_eq_bot_of_antifixed_exponential
-    - Langlands.RealCoveringGroups.splitCentralVectorGroup_distinguished_and_unitarity_iff
     - Langlands.RealCoveringGroups.splitCentralVectorGroup_normalizedPrincipalSeries_distinguished_and_unitarity_iff
-    - Langlands.RealCoveringGroups.splitCentralVectorGroup_normalizedInducingData
+    - Langlands.RealCoveringGroups.splitCentralVectorGroup_inducingData
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_selectedCompact_and_unitarity_iff
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_selectedCompact_and_unitarity_iff_of_borel_logarithm
 source:
@@ -79,3 +77,7 @@ invariance equations. \(\square\)
 **Proposition (identification of the positive central subgroup).** Suppose a smooth injective Levi inclusion identifies the lifted central tangent coordinates with their ambient Cartan coordinates. Suppose also that the differential of the Levi Borel inclusion is injective, contains the central directions in its image, and that the Levi Borel logarithm has the prescribed differential on those directions. Then the lifted central exponential agrees under inclusion with the ambient positive Cartan exponential. It is an injective homomorphism with injective differential, and its intersection with the fixed compact group is trivial.
 
 **Proof.** Naturality identifies the two exponentials, and injectivity of the inclusion transfers the ambient product law. For a central coordinate $X$, let $Y$ be its unique Levi Borel tangent lift. The Borel logarithm on $\exp(Y)$ equals its differential on $Y$, hence equals $X$. This left inverse proves both injectivity assertions. The involution acts by inversion on the positive Cartan subgroup, and its vector coordinates are torsion-free. Hence the identity is its only fixed point. The central adjoint traces vanish since the central factor is abelian. $\square$
+
+The reference edition records the separate assertions. [exists_levi_splitCentralFactor](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean#L81) · [splitCentralVectorGroup_distinguished_and_unitarity_iff](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean#L345).
+
+The split central group is a vector group in additive coordinates. The kernel of its trivial retraction is the full Borel subgroup and is therefore simply connected and locally path connected. The original assertion for the full Borel subgroup and trivial compact subgroup is recorded in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean#L438).

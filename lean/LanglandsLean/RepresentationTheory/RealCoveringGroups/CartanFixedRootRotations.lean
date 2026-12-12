@@ -38,9 +38,7 @@ variable {EG HG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [Complet
   [BoundarylessManifold IG G] [T2Space G]
 
 local instance fixedRootMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The full differential of the actual rank-one homomorphism identifies its rotation with the exponential of the normalized compact generator.
 

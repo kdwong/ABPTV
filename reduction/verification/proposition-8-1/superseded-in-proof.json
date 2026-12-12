@@ -1,0 +1,1700 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "files": {
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLinearLeviProductUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_connected_factors",
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_of_fixed_product"
+      ],
+      "original_sha256": "67585f5399b790361ca06e2a71aaca86fe62310d4ba1b289d2e1d11683af43da",
+      "reference_lines": 270,
+      "prior_lines": 268
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSphericalProductTraces.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_levi_product_of_logarithmic_traces"
+      ],
+      "original_sha256": "599c0e251f633960507001c0725303dd42068a3f1f3f8ce58a8469de71494ad1",
+      "reference_lines": 138,
+      "prior_lines": 125
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LinearLeviBorelProduct.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_linearLevi_product_of_borel_factorizations"
+      ],
+      "original_sha256": "8107dfacac3c21380be66a8f03a170d3cdf01a089188d699027b6830cabd90fa",
+      "reference_lines": 107,
+      "prior_lines": 105
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCompactCartan.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.borelCompactIntersection_comap_eq_exponentialCentralizer",
+        "Langlands.RealCoveringGroups.exists_originalLinearLevi_product_with_borel_compact_preimages",
+        "Langlands.RealCoveringGroups.originalConnectedFactor_compactCartan_eq_exponentialCentralizer",
+        "Langlands.RealCoveringGroups.originalLeviFactor_borel_compact_comaps",
+        "Langlands.RealCoveringGroups.originalLeviFactor_borel_compact_comaps_of_rankOne"
+      ],
+      "original_sha256": "e5054b25aee3841ef17fb6d8d1784a7219d7b930e966abc0d506da453487da0f",
+      "reference_lines": 665,
+      "prior_lines": 665
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviGenuineSeriesTransport.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.doubleCoverPullback_coordinate_unitarizable_iff_of_cartan_constituents",
+        "Langlands.RealCoveringGroups.doubleCoverPullback_distinguished_unitarizable_iff_of_conj",
+        "Langlands.RealCoveringGroups.exists_normalizedRootFamily_on_borelCompactIntersection",
+        "Langlands.RealCoveringGroups.genuineLeviFactor_selectedCompact_and_unitarity_iff",
+        "Langlands.RealCoveringGroups.genuineLeviFactor_transportedCompact_and_unitarity_iff"
+      ],
+      "original_sha256": "96a7e12539536d810724098432ce769892c4022f5a1fee7499684caf1eca739d",
+      "reference_lines": 790,
+      "prior_lines": 788
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorRotationData.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_originalLeviFactor_connectedNormalizedRotations",
+        "Langlands.RealCoveringGroups.exists_originalLeviFactor_connectedRotations",
+        "Langlands.RealCoveringGroups.exists_prescribedCover_map_to_connectedLeviFactor",
+        "Langlands.RealCoveringGroups.leviFactorPreimageHom",
+        "Langlands.RealCoveringGroups.leviFactor_rotations_of_prescribedCover"
+      ],
+      "original_sha256": "294d82cf26e3bbf53ab5402bd76908932cb60bd49d99ada8afe2f4f356e85673",
+      "reference_lines": 428,
+      "prior_lines": 425
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductBorelLogarithms.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_factorSubgroup_maps_of_product_covering",
+        "Langlands.RealCoveringGroups.exists_splitCenter_factorBorel_maps_of_comap",
+        "Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe",
+        "Langlands.RealCoveringGroups.factorSubgroups_eq_comap_of_product_covering",
+        "Langlands.RealCoveringGroups.leviBorel_logarithm_normalization_of_covering",
+        "Langlands.RealCoveringGroups.leviProduct_logarithms_of_borel_cartan_coordinates",
+        "Langlands.RealCoveringGroups.originalLeviBorel_factor_logarithm_of_cartan_coordinates",
+        "Langlands.RealCoveringGroups.originalLeviFactor_logarithm_coordinates_of_simple_rankOne",
+        "Langlands.RealCoveringGroups.originalLevi_fullBorel_logarithm_of_connected_pullback",
+        "Langlands.RealCoveringGroups.originalLinearLeviBorel_factor_logarithm_and_parameter",
+        "Langlands.RealCoveringGroups.originalLinearLevi_product_factor_logarithms_and_parameters"
+      ],
+      "original_sha256": "106999aeff9912d69c687cda5d5907c1010d93eecfa24560c1ed07c5836d5809",
+      "reference_lines": 794,
+      "prior_lines": 793
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCartanSelection.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_fullLeviCartan_coefficient_of_rotationMatch",
+        "Langlands.RealCoveringGroups.exists_fullLevi_pseudospherical_factorTypes_of_rotationMatch",
+        "Langlands.RealCoveringGroups.exists_selectedCartanTensor_of_levi_product",
+        "Langlands.RealCoveringGroups.originalLevi_cartanCoordinate_eq_second_projection",
+        "Langlands.RealCoveringGroups.originalLevi_compactCoordinate_eq_second_projection"
+      ],
+      "original_sha256": "93b7a8bf499f47663a91a7f1dea582c67185edbfbd45f130e713bf53ed5faea8",
+      "reference_lines": 328,
+      "prior_lines": 319
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactOrthogonalSplit.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_cartanFixed_invariant_form_and_adjoint_traces",
+        "Langlands.RealCoveringGroups.exists_parabolicCompactSplittings_of_invariant_form",
+        "Langlands.RealCoveringGroups.imaginaryLevi_adjoint_trace_and_compact_invariant_form",
+        "Langlands.RealCoveringGroups.trace_eq_zero_of_bilinForm_skew"
+      ],
+      "original_sha256": "55279e90d1fcf7f9556950ed758cc8448b9932a3d89ec395072104028de0a091",
+      "reference_lines": 220,
+      "prior_lines": 219
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorLiftGeometry.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.connectedComponent_doubleCoverPullback_projection",
+        "Langlands.RealCoveringGroups.exists_connected_leviFactor_lift",
+        "Langlands.RealCoveringGroups.exists_leviFactor_lift_in_covering_preimage"
+      ],
+      "original_sha256": "c2f7f9af73d753224029add0bd45642321f603312700588331639f69e1d1ada9",
+      "reference_lines": 206,
+      "prior_lines": 204
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviBorelTrace.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviBorel_restricted_logarithmic_root_sum_eq_trace_ad",
+        "Langlands.RealCoveringGroups.originalLevi_adjoint_trace_and_compact_invariant_form"
+      ],
+      "original_sha256": "c4a781285c9927c83296fa15c5a579fbd5503c4535db993c7d96ac6c92c8cb90",
+      "reference_lines": 217,
+      "prior_lines": 214
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactRotations.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.doubleCoverPullback_projected_rotation_conjugation_of_product",
+        "Langlands.RealCoveringGroups.exists_compactExtension_of_factorProductCartan_coordinate",
+        "Langlands.RealCoveringGroups.exists_factorProduct_compactRotation_eq_or_reverse",
+        "Langlands.RealCoveringGroups.exists_factorProduct_rotationIndices_and_halfTurns"
+      ],
+      "original_sha256": "70baffcb5e7682608abd0d345785b2c3520ce84fef9fcd5c1a39d46555e441f8",
+      "reference_lines": 261,
+      "prior_lines": 261
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviInducingData.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_equiv_principalSeries_restrict_via_finiteCartan",
+        "Langlands.RealCoveringGroups.genuine_and_inducing_irreducible_of_levi_restriction",
+        "Langlands.RealCoveringGroups.levi_inducingData_compact_compatibility",
+        "Langlands.RealCoveringGroups.levi_restrictedCompactType_data",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_restrict_via_finiteCartan"
+      ],
+      "original_sha256": "2664674be0307903e5c3774812bb93752dbf38c085ad1846809ab9fb283fe2e9",
+      "reference_lines": 252,
+      "prior_lines": 249
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviComponentIsogeny.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_originalLevi_componentIsogeny",
+        "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps",
+        "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_inducing_subgroups",
+        "Langlands.RealCoveringGroups.exists_original_simpleFactor_lieEquiv_of_cartanMap"
+      ],
+      "original_sha256": "a2f0d8ad61bc64f08360c074ce10f7a5625b5f74f106b148e93e8372314109fa",
+      "reference_lines": 741,
+      "prior_lines": 729
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviRankOneRestriction.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_smooth_normalizedRotation_into_imaginaryParameterLevi",
+        "Langlands.RealCoveringGroups.originalLevi_projected_rotation_mem"
+      ],
+      "original_sha256": "e9e3bfb923912a4e84a411b7bcab83a5670f3c53a3f294acfeef617db0257110",
+      "reference_lines": 258,
+      "prior_lines": 255,
+      "reference_links": {
+        "Langlands.RealCoveringGroups.originalLevi_projected_rotation_mem": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviRankOneRestriction.lean#L129"
+      }
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorCentralIsogeny.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_leviFactorCentralIsogeny_of_lieEquiv",
+        "Langlands.RealCoveringGroups.exists_linearLevi_connected_product_of_simpleIdeals",
+        "Langlands.RealCoveringGroups.exists_originalLevi_real_connected_product_of_component_isogenies",
+        "Langlands.RealCoveringGroups.leviIsogenyCharts",
+        "Langlands.RealCoveringGroups.leviIsogenyConnected",
+        "Langlands.RealCoveringGroups.leviIsogenyGrp",
+        "Langlands.RealCoveringGroups.leviIsogenyLieGroup",
+        "Langlands.RealCoveringGroups.leviIsogenyOver",
+        "Langlands.RealCoveringGroups.leviIsogenySmooth",
+        "Langlands.RealCoveringGroups.leviIsogenyT2",
+        "Langlands.RealCoveringGroups.leviIsogenyTopologicalGroup",
+        "Langlands.RealCoveringGroups.leviIsogenyTopology",
+        "Langlands.RealCoveringGroups.originalLevi_connectedFactor_of_centralIsogeny",
+        "Langlands.RealCoveringGroups.realGroupHom_ker_le_center_of_centralIsogeny_comp"
+      ],
+      "original_sha256": "29d51f96964266845945ea24cf703874ea49b2f7393e1f5ae22d99f1eb6e48de",
+      "reference_lines": 455,
+      "prior_lines": 411
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCartanConjugateConstituents.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_equiv_coveredCartan_constituents_of_conj"
+      ],
+      "original_sha256": "abd7a1b4905ac6efd210d0a17c256ed8d1c9a80205b07dd45e48b9f1f8ac4eb3",
+      "reference_lines": 143,
+      "prior_lines": 143
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicLeviRetractions.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.cocharacterFiltration_compact_le_levi",
+        "Langlands.RealCoveringGroups.exists_originalLinearParabolicLeviRetraction",
+        "Langlands.RealCoveringGroups.exists_originalParabolicLeviRetractions",
+        "Langlands.RealCoveringGroups.nonempty_homeomorph_originalParabolicRetraction_kernel"
+      ],
+      "original_sha256": "5a6fbab7994f1cabfa0457040fb70ba3228f18e33f3a2f9b4148594902e8ef32",
+      "reference_lines": 227,
+      "prior_lines": 227
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorIdentityComponent.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_derivedIdealClosure_with_identityComponent_imaginaryParameterLevi",
+        "Langlands.RealCoveringGroups.map_realPoints_connectedComponentOfOne_eq_derivedIdealSubgroup"
+      ],
+      "original_sha256": "9a9acd631d9e78f8ba82e320492da73e4a64244a66ef63202dd51c79e198c3ec",
+      "reference_lines": 129,
+      "prior_lines": 114
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPositiveFactorImage.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.map_connected_positiveInducing_le_of_simpleRootVectors",
+        "Langlands.RealCoveringGroups.range_comp_connected_positiveInducing_le_of_simpleRootVectors"
+      ],
+      "original_sha256": "85e17a30f0dc2b5c302ec01e38f838730b41fd48415647a86457b48bba4d3c26",
+      "reference_lines": 142,
+      "prior_lines": 140
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactOccurrence.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_compactEmbedding_and_multiplicity_one_of_cartan_summand",
+        "Langlands.RealCoveringGroups.exists_compactLift_in_inducingSummand_of_evaluation"
+      ],
+      "original_sha256": "712082a92701208ca067ec4d25fc28f86adf8ca21661b51177bd98886eb7c52c",
+      "reference_lines": 304,
+      "prior_lines": 304
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorSubgroupImages.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.cartanSubalgebra_openSubgroup_and_exponential_image",
+        "Langlands.RealCoveringGroups.leviFactor_cartan_comap_le_of_lift",
+        "Langlands.RealCoveringGroups.leviFactor_subgroup_images_of_lift",
+        "Langlands.RealCoveringGroups.originalLeviConnectedFactor_subgroup_images_of_rankOne",
+        "Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_of_rankOne",
+        "Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_of_rankOne_on_identityComponent"
+      ],
+      "original_sha256": "8a99f6be3a3af1d1c358ecb7461079878e3d6f57faaaf9e1c543625b703661f9",
+      "reference_lines": 327,
+      "prior_lines": 325
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicFiltrationGeometry.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_lieGroup_cocharacterFiltration_compact_intersection",
+        "Langlands.RealCoveringGroups.exists_lieGroup_coverPreimage_compact_intersection"
+      ],
+      "original_sha256": "c8a15b15cc47459c11defe7b732c20c94a729ca65fb891d13220b6b53b9df171",
+      "reference_lines": 265,
+      "prior_lines": 265
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCompactFactorization.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_smooth_leviBorelCompactFactors",
+        "Langlands.RealCoveringGroups.exists_smooth_leviBorelCompactFactors_of_injective_mfderiv"
+      ],
+      "original_sha256": "91dfda4a0d0bae680516022c3a5a9714568bfbb5cc042d8774c9a804e1f54d89",
+      "reference_lines": 112,
+      "prior_lines": 93
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCartanRoots.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isAddIndecomposable_imaginaryLevi_of_isAddIndecomposable"
+      ],
+      "original_sha256": "3d3a030870fc0a05f2bb85f65f2089e6eb1bb941269f1ed19196beda1531b8ae",
+      "reference_lines": 372,
+      "prior_lines": 372
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanRootTrace.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.sum_roots_of_imaginary_parameter_zero",
+        "Langlands.RealCoveringGroups.trace_ad_eq_sum_selected_roots"
+      ],
+      "original_sha256": "fc0a257b9d1f4a966eb116892314bec317496c289ecc6ceb6097f7826e9b02d0",
+      "reference_lines": 97,
+      "prior_lines": 97
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizedInducingDuality.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.normalizedCartanWeight_conj_add_negConj",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_mfderiv_one_pair_negConj",
+        "Langlands.RealCoveringGroups.originalBorel_logarithmic_root_sum_eq_trace_ad",
+        "Langlands.RealCoveringGroups.originalBorel_normalizedInducing_pair_eq_trace_ad"
+      ],
+      "original_sha256": "338d4b3a664173039b9b9e721e4adbd14a1fd6cde64718bf648450e9444308e2",
+      "reference_lines": 209,
+      "prior_lines": 206
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorSimpleRoots.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.leviSimpleRootCharts",
+        "Langlands.RealCoveringGroups.leviSimpleRootConnected",
+        "Langlands.RealCoveringGroups.leviSimpleRootGrp",
+        "Langlands.RealCoveringGroups.leviSimpleRootLieGroup",
+        "Langlands.RealCoveringGroups.leviSimpleRootOver",
+        "Langlands.RealCoveringGroups.leviSimpleRootSmooth",
+        "Langlands.RealCoveringGroups.leviSimpleRootT2",
+        "Langlands.RealCoveringGroups.leviSimpleRootTopology",
+        "Langlands.RealCoveringGroups.realGroupHom_comp_rankOne_eq_of_differential",
+        "Langlands.RealCoveringGroups.realGroupHom_differential_of_rankOne_comp_eq"
+      ],
+      "original_sha256": "b2ee1ec8aa94cefa9fcfa71004ff1a9125d298b9e973cad6a229705ad2d9f705",
+      "reference_lines": 111,
+      "prior_lines": 98
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviDynkinComponent.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_derivedLevi_simpleIdeals_of_dominant_imaginaryPart",
+        "Langlands.RealCoveringGroups.exists_equiv_retainedDynkinComponents_derivedLevi_simpleIdeals",
+        "Langlands.RealCoveringGroups.exists_pairing_equiv_retained_simple_roots",
+        "Langlands.RealCoveringGroups.leviComponentCartanIsCartan",
+        "Langlands.RealCoveringGroups.leviComponentCartanTriangularizable",
+        "Langlands.RealCoveringGroups.leviComponentLieKilling"
+      ],
+      "original_sha256": "d482a446f05aa008d3f168190afd80391db4ded441c4e8f20339fc13c18f7a40",
+      "reference_lines": 153,
+      "prior_lines": 153
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviDynkinBase.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_derivedLevi_base_of_dominant_imaginaryPart"
+      ],
+      "original_sha256": "0243e8940d2fbbeb37c60a8f1dce58da275f5af1777fc3dd206e342e8bddc5ea",
+      "reference_lines": 175,
+      "prior_lines": 175
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCompactFactorImage.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.comp_cartanInvolution_eqOn_identityComponent_of_simpleRootVectors",
+        "Langlands.RealCoveringGroups.comp_cartanInvolution_eq_of_simpleRootVectors",
+        "Langlands.RealCoveringGroups.eqOn_identityComponent_of_homLieHom_eq",
+        "Langlands.RealCoveringGroups.map_compact_preimage_le_of_cartanInvolution"
+      ],
+      "original_sha256": "c1c4ed78fe64bbee382cd120be1129efa0aa3f55ad28812d1c5c3989f9a772f5",
+      "reference_lines": 176,
+      "prior_lines": 174
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviRankOneLieHom.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.imaginaryParameterLevi_reflectedParameter_comp"
+      ],
+      "original_sha256": "11ebdac25ae4451a34fc46ee654aa4556fbfb288c7bb8a59a781c57e6da0ec09",
+      "reference_lines": 118,
+      "prior_lines": 118
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviComponentFactorization.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_originalRealLevi_connectedCover_of_algebraicLevi",
+        "Langlands.RealCoveringGroups.originalLevi_componentMaps_on_real_subgroup"
+      ],
+      "original_sha256": "820b4c67d8961dd8a3051bbb43da758a748a86b97e7ff38037de3431b061c10f",
+      "reference_lines": 389,
+      "prior_lines": 389
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSelectedProductUnitarity.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_selected_product_factors"
+      ],
+      "original_sha256": "ab12da4c8989f6cf72d7354ef91615054f29b208850bd1e368db126e8dde58a4",
+      "reference_lines": 317,
+      "prior_lines": 315
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSphericalProductUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_levi_covering_product"
+      ],
+      "original_sha256": "71a22ae587e98fbe3726143c029fbc720de7b75ef91bee5da5fb742ca283c368",
+      "reference_lines": 170,
+      "prior_lines": 168
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductSelectedUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_of_factor_comparisons",
+        "Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_splitCenter_and_full_factors"
+      ],
+      "original_sha256": "67a1c6b48e46810f84a6cc1dd7d612144c43fde17d825b55a5b022001ca3d2ab",
+      "reference_lines": 410,
+      "prior_lines": 408
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCompactExtensionUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_compact_extensions"
+      ],
+      "original_sha256": "e04de8e8f8ed738cee5be3bb8be95da6bfc2febc79c7f8a719ab5d59ccd02698",
+      "reference_lines": 183,
+      "prior_lines": 181
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLinearLeviFullFactorUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_splitCenter_and_full_factors"
+      ],
+      "original_sha256": "0b5fa12e32d8f7c1e14940b1ea161a47bbdd45f299e8e62d1af62f0d199845fd",
+      "reference_lines": 372,
+      "prior_lines": 333
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLinearLeviEquation83b.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLinearLevi_equation83b_of_simpleFactors"
+      ],
+      "original_sha256": "61cf6997765cce36e86c3f6db21e991ee053bc547123eb34ee7cbe950b3a994a",
+      "reference_lines": 338,
+      "prior_lines": 539
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCenterProductSubgroups.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_splitCenter_factor_product",
+        "Langlands.RealCoveringGroups.exists_indexed_splitCenter_cover_of_binary",
+        "Langlands.RealCoveringGroups.map_splitCenter_factorExponentialSubgroups_eq_of_differential",
+        "Langlands.RealCoveringGroups.map_splitCenter_factorProduct_eq_sup",
+        "Langlands.RealCoveringGroups.originalLinearLevi_product_preimages_of_factor_cartans"
+      ],
+      "original_sha256": "893055ebb36a617734e4fdccc76aadc83ea51825c7a19dc3496d0bff0d6d0d1d",
+      "reference_lines": 460,
+      "prior_lines": 366
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_spherical_of_splitEquiv",
+        "Langlands.RealCoveringGroups.splitLeviFactor_coordinate_selectedCompact_and_unitarity_iff",
+        "Langlands.RealCoveringGroups.splitLeviFactor_fullCover_distinguished_unitarity_iff",
+        "Langlands.RealCoveringGroups.splitLeviFactor_selectedCompact_and_unitarity_iff"
+      ],
+      "original_sha256": "33a4c148410e6dd6960cf0d9c9b174c79f6a37c139aa1fdbbcc42f2ee740bacf",
+      "reference_lines": 750,
+      "prior_lines": 747,
+      "reference_links": {
+        "Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_spherical_of_splitEquiv": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean#L97",
+        "Langlands.RealCoveringGroups.splitLeviFactor_selectedCompact_and_unitarity_iff": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean#L303",
+        "Langlands.RealCoveringGroups.splitLeviFactor_fullCover_distinguished_unitarity_iff": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean#L399"
+      }
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ConnectedFactorInducingMaps.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.borelCartanCoordinates_pullback_of_localDiffeomorph",
+        "Langlands.RealCoveringGroups.exists_connectedFactor_normalized_inducing_maps"
+      ],
+      "original_sha256": "9578cd618d34f9c2bd0798b8fb82816cd970d9305cc52ec067b3efd5fc690c23",
+      "reference_lines": 254,
+      "prior_lines": 252
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiProductCompactType.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_compactEmbedding_of_piCartan_summand",
+        "Langlands.RealCoveringGroups.exists_normalizedPiProduct_orbit_with_evaluation"
+      ],
+      "original_sha256": "85797b50b914f4a4c64a784080b0675b7bc67d911ca3cc42b50f8802adf1bc6c",
+      "reference_lines": 168,
+      "prior_lines": 169
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviIdealClosure.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_derivedIdealClosure_imaginaryParameterLevi",
+        "Langlands.RealCoveringGroups.exists_derivedIdealClosure_imaginaryParameterLevi_of_cartanInvolution",
+        "Langlands.RealCoveringGroups.exists_lieEquiv_derivedIdeal_of_closedImmersion_differential_range",
+        "Langlands.RealCoveringGroups.exists_realDifferential_range_eq_comap_of_subgroup_factor",
+        "Langlands.RealCoveringGroups.exists_splitTorusFactor_cartan_imaginaryParameterLevi"
+      ],
+      "original_sha256": "bf0bab82c06c0c7374ddea1bd57b030c480e0274ee1d9aadd53bd16220e6c522",
+      "reference_lines": 322,
+      "prior_lines": 307
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorInducingData.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.connectedFactor_positive_factorization_of_original_retraction",
+        "Langlands.RealCoveringGroups.exists_leviFactor_inducing_retraction_of_covering",
+        "Langlands.RealCoveringGroups.inducing_retraction_kernel_image_topology"
+      ],
+      "original_sha256": "efd696857d73b4c034d7312a7c226cd1dd7e3f277f04bc7bcfa95289b854309c",
+      "reference_lines": 235,
+      "prior_lines": 235
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviNormalizedProductUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_normalized_levi_product"
+      ],
+      "original_sha256": "ee0c541931163807155b924a10def13f5eb95e72af72679603fbd5a30e1d4873",
+      "reference_lines": 242,
+      "prior_lines": 227
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCartanSummandLifts.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_compatible_normalizedPiProduct_lifts_of_cartan_summand"
+      ],
+      "original_sha256": "f413ba8a899b14026710ae4ea70ba2ab703deda56a9bbe0a8a71c0088b3eec60",
+      "reference_lines": 162,
+      "prior_lines": 162
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFullFactorUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalCoveringLeviBorel_normalization",
+        "Langlands.RealCoveringGroups.originalLevi_unitarizable_iff_splitCenter_and_full_factors"
+      ],
+      "original_sha256": "6012b772bb894bc102d04858499af4a1518ef35230f14bc75364b8e3c0b67999",
+      "reference_lines": 846,
+      "prior_lines": 783
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSelectedInducingUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_compatible_compact_orbits",
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_selected_inducing_summand"
+      ],
+      "original_sha256": "83ffddb3d0e908bfcab10c96e93ea8f6ccce7566bc686c63307b0d0c8f8f6ad9",
+      "reference_lines": 234,
+      "prior_lines": 232
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitCartanDerivedIdealClosure.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_realSubgroupClosure_differential_eq_derivedIdeal_of_cartanRange",
+        "Langlands.RealCoveringGroups.exists_realSubgroupClosure_differential_eq_derivedIdeal_of_splitCartan"
+      ],
+      "original_sha256": "8794d9efb6a2e24875c5e5179996479d88e3e827ef18dd73cb8ac39c351bdd08",
+      "reference_lines": 264,
+      "prior_lines": 249
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealSubgroupClosureCentralizer.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.realSubgroupClosure_differential_eq_derivedIdeal_of_regularFunctions",
+        "Langlands.RealCoveringGroups.realSubgroupClosure_differential_le_center_sup_derivedIdeal"
+      ],
+      "original_sha256": "ed952bc7690eb810852e67bef22bf836a18d66cbd4a8138f67e34b47c10f1cf4",
+      "reference_lines": 297,
+      "prior_lines": 282
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductKernel.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_connected_factorization",
+        "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_factor_product",
+        "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_factorization",
+        "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_identityComponent_factor_product",
+        "Langlands.RealCoveringGroups.comap_inducing_inf_compact_eq_centralizer_inf",
+        "Langlands.RealCoveringGroups.factorBorel_images_of_positive_factor_product",
+        "Langlands.RealCoveringGroups.finite_center_of_surjective_finite_ker",
+        "Langlands.RealCoveringGroups.finite_central_ker_noncommPiCoprod",
+        "Langlands.RealCoveringGroups.finite_ker_of_factor_lift"
+      ],
+      "original_sha256": "b24c1cb9b334e93382dc8226e216240b335b66f45f1eb6350376f2406cec8762",
+      "reference_lines": 530,
+      "prior_lines": 578
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviConnectedProductCover.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_levi_covering_product_of_connected_pullbacks"
+      ],
+      "original_sha256": "6a4a814b016a1c7f7a19a9d0dd9704c3d56fd606705a4875b4fd3ebb8f5a7cd2",
+      "reference_lines": 160,
+      "prior_lines": 158
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductOfFactorLifts.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_levi_covering_product_of_factor_squares"
+      ],
+      "original_sha256": "05d91f8f76164f13dd7b5d3f4bfe8e62b663bf34051bfee768c290d4d4edd120",
+      "reference_lines": 155,
+      "prior_lines": 153
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringExponentialFactors.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_factor_product_range_eq_connectedComponentOfOne",
+        "Langlands.RealCoveringGroups.exists_finiteCentralCover_connectedComponent_of_factor_product",
+        "Langlands.RealCoveringGroups.exponentialSubgroup_derived_eq_iSup_simpleIdeals",
+        "Langlands.RealCoveringGroups.exponentialSubgroup_iSup_of_pairwise_lie_eq_zero",
+        "Langlands.RealCoveringGroups.isLocalDiffeomorph_noncommCoprod_of_bijective_differential_sum",
+        "Langlands.RealCoveringGroups.isLocalHomeomorph_factor_product_of_differential",
+        "Langlands.RealCoveringGroups.map_pi_exponentialSubgroups_eq_of_differential",
+        "Langlands.RealCoveringGroups.exists_levi_covering_product_with_inducing_and_compact_preimages"
+      ],
+      "original_sha256": "1e7722560ba38f762814537dd06d34b7222c6b71a0e6499c70e7f2d415124ce9",
+      "reference_lines": 507,
+      "prior_lines": 500
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringExponentialProduct.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_exponentialSubgroup_product_eq_identityComponent_of_cover",
+        "Langlands.RealCoveringGroups.lieGroupExp_add_of_lie_eq_zero_of_cover"
+      ],
+      "original_sha256": "ffe6a0c74f2f01e0cd9e4ca701a61136da0bd598df4f600475c7b8f6d45ae155",
+      "reference_lines": 131,
+      "prior_lines": 128
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedProduct.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.coinducedProductIntertwiner",
+        "Langlands.RealCoveringGroups.coinducedProductIntertwiner_injective",
+        "Langlands.RealCoveringGroups.coinducedProductIntertwiner_mem_kFiniteVectors",
+        "Langlands.RealCoveringGroups.coinducedProductIntertwiner_tmul",
+        "Langlands.RealCoveringGroups.tensor_map_left_eq_zero_of_evaluations"
+      ],
+      "original_sha256": "519e89bbc6339c4f07525e066a0d759b7710f610961bcc67b07a151a5dbb4a64",
+      "reference_lines": 173,
+      "prior_lines": 173
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedPiProduct.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.coinducedPiProductIntertwiner",
+        "Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_injective",
+        "Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_tprod"
+      ],
+      "original_sha256": "81b8988d7a6896b12ee155a560770344b1d2543dbae728a83c70c70d1fa03f34",
+      "reference_lines": 230,
+      "prior_lines": 230
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedPiProductSmooth.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_mem_kFiniteVectors",
+        "Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_piProduct_intertwiner"
+      ],
+      "original_sha256": "1b4eabc3544de8afe158fbea3db8b020b7fc399d61d62ea7aa7abc9a9aaf6055",
+      "reference_lines": 207,
+      "prior_lines": 207
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedPiProductDifferential.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor",
+        "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor_singleFactor",
+        "Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor_sum"
+      ],
+      "original_sha256": "62dcc9f041127a5e35ce9ed7fcd5a5887709425336e13088de46e1e3240fd672",
+      "reference_lines": 144,
+      "prior_lines": 144
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedPiProductLieAction.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_differentiatedCoinduced_piProduct_intertwiner"
+      ],
+      "original_sha256": "a377427037c3805e05c0e2a4e2b50a2b89af153a7f3d4e1e1b4548caaa159f9f",
+      "reference_lines": 168,
+      "prior_lines": 166
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoinducedPiProductDistinguished.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedPiProduct"
+      ],
+      "original_sha256": "4c376c47d577658dbea3e7c59c5bc7271c5445fb887cb849c0bc73ce69ca07c7",
+      "reference_lines": 89,
+      "prior_lines": 87
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteLeviBorelNormalization.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_piProduct_split_of_factor_maps"
+      ],
+      "original_sha256": "1191a876902240ff825e21ecddd4172df2ec6df4d895486c7d696c2a9abd917c",
+      "reference_lines": 195,
+      "prior_lines": 206
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteCartanPiProductConstituents.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_split_externalPiTensorProduct_of_cartan_pullback"
+      ],
+      "original_sha256": "6b03672b665ba3eb8dd0b4766f9abb261754d44e0801d0353cdd336e6c9b6f67",
+      "reference_lines": 235,
+      "prior_lines": 235
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviComponentCartanBase.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RootData.exists_componentIdeal_base",
+        "Langlands.RootData.exists_dominant_imaginary_corootFunctional_of_ideal"
+      ],
+      "original_sha256": "f530e4be45730c90d51489457c2a3520c3d07487cb973b37c21569315d2ba930",
+      "reference_lines": 247,
+      "prior_lines": 247
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviDistinguishedProductUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_finiteIndex_embedding",
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_splitCenter_of_productComparison"
+      ],
+      "original_sha256": "e69ad9c81a16454bd948a9500d155bc607e04e3d19eae73e91baeadf645560fa",
+      "reference_lines": 136,
+      "prior_lines": 136
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteCartanProductConstituents.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_externalTensorProduct_equiv_of_irreducible",
+        "Langlands.RealCoveringGroups.exists_split_externalTensorProduct_of_cartan_pullback",
+        "Langlands.RealCoveringGroups.exists_split_externalTensorProduct_of_left_constituent"
+      ],
+      "original_sha256": "46142699a830ee98f1383fb9d6f96de194524f710794673ede01f39130450500",
+      "reference_lines": 156,
+      "prior_lines": 156
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteCartanPiFactorOccurrence.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_splitPiCartanTensor_with_factor_embeddings",
+        "Langlands.RealCoveringGroups.exists_splitPiCompactCartan_of_factor_equivs"
+      ],
+      "original_sha256": "945f5fd257311342a57bb198ad274f70adf016e6de2957a1723925e1b9fda638",
+      "reference_lines": 183,
+      "prior_lines": 183
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingPiProduct.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_factorLieLinearEquiv_of_independent_ranges",
+        "Langlands.RealCoveringGroups.normalizedInducingPiProduct_comp_cartan",
+        "Langlands.RealCoveringGroups.positiveRootSum_restrict_of_pi_logarithmic_traces",
+        "Langlands.RealCoveringGroups.trace_ad_lieEquiv_pi"
+      ],
+      "original_sha256": "9e127af8a278c2739f597c0daa59f9fefe3d901767cb9421df473a05a399ca95",
+      "reference_lines": 238,
+      "prior_lines": 225
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviTensorUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizable_iff_factors_of_finiteIndex_pullback_embedding",
+        "Langlands.RealCoveringGroups.isUnitarizable_iff_splitCenter_of_finiteIndex_pullback_embedding"
+      ],
+      "original_sha256": "e233160b106f0746b1e28e26a3f889f9417e5325223a36a83bda83d52e51a0da",
+      "reference_lines": 162,
+      "prior_lines": 162
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSimpleFactorBorelNormalization.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalSimpleFactorBorelDirection"
+      ],
+      "original_sha256": "1bc12d1507ef1f300ce986975cfe0db3c656e0351bfb38e4e2c34f3e892215b0",
+      "reference_lines": 537,
+      "prior_lines": 537
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactType.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_compactEmbedding_of_productCartan_summand"
+      ],
+      "original_sha256": "58cc32875b6d8b8209a0c476ffbaf027c2aab7b454ab27e8916ddf3e59d43fa2",
+      "reference_lines": 116,
+      "prior_lines": 116
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingProduct.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_product_split_of_cartan_maps",
+        "Langlands.RealCoveringGroups.normalizedInducingProductRegularity",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_noncommCoprod_intertwines_of_logarithmic_traces",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines_of_logarithmic_traces",
+        "Langlands.RealCoveringGroups.trace_ad_lieEquiv_prod"
+      ],
+      "original_sha256": "6d2d982166f0c37cabc5250f0cb154886d4dc8d6b7e3f7c5fc4a03504df13061",
+      "reference_lines": 317,
+      "prior_lines": 315
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicComplementTrace.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.neg_trace_adjoint_parabolicComplement",
+        "Langlands.RealCoveringGroups.sum_parabolicComplement_bracket_coeff_eq_neg_trace"
+      ],
+      "original_sha256": "14d499910839b6b72a222a87fb8d1e1a01bb7e6ea849775399a41d09edf79336",
+      "reference_lines": 110,
+      "prior_lines": 110
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorConstituentUnitarity.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviFactor_exists_compactType_and_unitarizable_iff",
+        "Langlands.RealCoveringGroups.originalLeviFullCompactData_transport"
+      ],
+      "original_sha256": "a9dccf3df4e30b29d2a8a16f8c06f66fe78af93060c366fdfcc37cbee86422cd",
+      "reference_lines": 550,
+      "prior_lines": 642
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviEquation84.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviNonsplitFactor_iff_of_realCorrespondence",
+        "Langlands.RealCoveringGroups.originalLevis_ambientUnitary_iff_of_matched_factors"
+      ],
+      "original_sha256": "9125b20b7c43f436642d5afddcee16945e6267e7d5c7b60bc0d15f567161f386",
+      "reference_lines": 395,
+      "prior_lines": 376
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPrincipalSeriesPullback.lean": {
+      "original_sha256": "d3b72f8161feaa1ec5db32e511d5101cf5ed184bb1d40e66adfb2968ce9f9a90",
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_openSubgroup_pullback",
+        "Langlands.RealCoveringGroups.factorProductSubgroupMap_eq_noncommPiCoprod"
+      ],
+      "reference_lines": 355,
+      "prior_lines": 354
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviEquation82b.lean": {
+      "original_sha256": "909038b724bd88b91e1f8d74cc08b1b3c22953837fb45bece2af8149f201648d",
+      "reference_lines": 860,
+      "prior_lines": 1319,
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.imaginaryLevi_cartan_equiv_of_simpleCoroots",
+        "Langlands.RealCoveringGroups.originalLevi_equation82b_of_simpleFactors"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorCoverComparison.lean": {
+      "prior_lines": 84,
+      "reference_lines": 84,
+      "original_sha256": "0560a04d487d86bb607ba4d6b5ef137549def7c0d94ba3b7769fbca029a9b276",
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.leviFactor_doubleCover_classification"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviBorelNormalization.lean": {
+      "prior_lines": 138,
+      "reference_lines": 140,
+      "original_sha256": "68174c8b96ff4f7df895ad3e10f75c5582fb4e0c3fd29582702559d1a070d388",
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviBorel_normalization_on_comap"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviInducingRestriction.lean": {
+      "prior_lines": 166,
+      "reference_lines": 166,
+      "original_sha256": "6f420d678a15904b10408c9d71f287503a1d9b07243df1a1a40aea500a1bab5d",
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_levi_inducing_data_of_ambient_factorization"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviInducingKernelRestriction.lean": {
+      "prior_lines": 108,
+      "reference_lines": 108,
+      "original_sha256": "706da4b4a34bd5873a78c21348d5534135496d47a87c63979dc6796a55c7ddc3",
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_levi_inducingKernel_topology_of_parabolic_retraction"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviProductGeometry.lean": {
+      "prior_lines": 457,
+      "reference_lines": 605,
+      "original_sha256": "4d5b266fb7ad65bc2c0b8f4590767253ab7d4ea19ffd4eafeb1f8edcd70bd8f9",
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviFactor_inducing_on_projection"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductFactorTransport.lean": {
+      "prior_lines": 102,
+      "reference_lines": 104,
+      "original_sha256": "64b67039d532edf83ab9222fc90e676f558afa1f926ae097c437950c1d983b40",
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_connected_positive_factor_of_covering",
+        "Langlands.RealCoveringGroups.leviFactor_cartan_geometry_of_covering"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ReductiveFactorTangent.lean": {
+      "prior_lines": 336,
+      "reference_lines": 336,
+      "original_sha256": "36934b29d8c47afdfbb3d05b09821ab19e5a63ba1bd6f9d203454b3de6781261",
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.homLieDifferential_injective_and_range_of_factor_lift"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorConjugation.lean": {
+      "prior_lines": 276,
+      "reference_lines": 279,
+      "original_sha256": "0ec98496f197f75047d7bc19fc2db4fbf046f2dd5d29314bfe0a9deeddc74a9b",
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_originalLeviFactor_compactCartan_conjugation"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviComponentRootHoms.lean": {
+      "prior_lines": 251,
+      "reference_lines": 295,
+      "original_sha256": "ff3b74b87b7fd25b34b07104700a0563ea3226b7588a331d4f5dbd9a5cc4fbca",
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_derivedLevi_componentLieEquiv"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RegularFunctionOfMatrixRestriction.lean": {
+      "prior_lines": 160,
+      "reference_lines": 175,
+      "original_sha256": "804c681dd97770e01d98bd9c995e65dca2df3cb5b40d8afb9a6cff91887e3d44",
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_regularFunction_of_matrixRestriction"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviDistinguishedComparison.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_restrict_via_finiteCartan"
+      ],
+      "prior_lines": 79,
+      "reference_lines": 80,
+      "original_sha256": "e7a36c298cd3c5829e0877648e8bb158e97768f8e6d809c79d1467d982ff0f51"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCoverInducingRestriction.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_originalCoveringLevi_inducing_data_of_ambient_factorization"
+      ],
+      "prior_lines": 152,
+      "reference_lines": 153,
+      "original_sha256": "a5663bd767f9c840d691868a5f6d5c980b1736f497d20053b4cbc088c8c8ffab"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ReductiveLeviCoveringProduct.lean": {
+      "prior_lines": 104,
+      "reference_lines": 106,
+      "original_sha256": "049bfaa2e0f4bcfc73d17db5ec69c16f14e8f0179b914976be194a52c426bff4",
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_levi_covering_product_of_base_simpleIdeals"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviBorelPositiveRoots.lean": {
+      "reference_lines": 83,
+      "prior_lines": 83,
+      "original_sha256": "3d0147cf0b205f4d293c01342e42aa0388fa888d709ad0adb95582a2febc9e25",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.leviBorel_eq_cartan_sup_positiveRootSpaces"
+      ],
+      "deleted": true
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCartanLogarithm.lean": {
+      "reference_lines": 60,
+      "prior_lines": 60,
+      "original_sha256": "e068e4b17bf156cb6240234f8fac36f5d17c0b9e3838975f9f71f2c93cb9637d",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.mfderiv_restrictedBorelLog_eq_cartan"
+      ],
+      "deleted": true
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactDifferential.lean": {
+      "reference_lines": 166,
+      "prior_lines": 166,
+      "original_sha256": "1ff17b18ec8476f46d585798d609c16610c4954af642a0a56913b030239da64f",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.compactCoinducedEvaluation",
+        "Langlands.RealCoveringGroups.compactCoinducedEvaluation_apply",
+        "Langlands.RealCoveringGroups.compactCoinducedEvaluation_differential",
+        "Langlands.RealCoveringGroups.existsUnique_parabolicCompactDifferentialAtIdentity"
+      ],
+      "deleted": true
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCoverIntersections.lean": {
+      "reference_lines": 37,
+      "prior_lines": 37,
+      "original_sha256": "988d9a4a72b728c81bb2a8d25458f1aee601964547f9eb319b1394a219926d68",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_preimageCover_subgroupOf_mulEquiv",
+        "Langlands.RealCoveringGroups.preimageCover_preimage_subgroupOf"
+      ],
+      "deleted": true
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactAction.lean": {
+      "reference_lines": 266,
+      "prior_lines": 266,
+      "original_sha256": "9208f2bfe95b613f9292c418b698670e1d7d8273c3ac5156793eeb4735f8c704",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation",
+        "Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_apply",
+        "Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_compact",
+        "Langlands.RealCoveringGroups.parabolicCompactActionOfEvaluation_covariant"
+      ],
+      "deleted": false
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviInducingRestriction.lean": {
+      "deleted": false,
+      "prior_lines": 290,
+      "reference_lines": 163,
+      "original_sha256": "0efbf01499e0d4a1df4609f05ee2f1e7b9c71847ecce506a37acc6b219e48db4",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_originalLevi_inducing_data_of_ambient_factorization"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalBorelLogarithmComparison.lean": {
+      "deleted": false,
+      "prior_lines": 240,
+      "reference_lines": 244,
+      "original_sha256": "da84f966efeca4358b782282b23b9d41a9e8e3d2876898909577cce53bece118",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalBorel_vectorCharacter_comp_eq_of_cartan_differentials"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicLeviEquation82b.lean": {
+      "deleted": false,
+      "original_sha256": "a986711c9e1ae4861af8e40336f47170e7dd078893859d574f3b6c615c6230b3",
+      "reference_lines": 480,
+      "prior_lines": 1762,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicLinearLeviEquation83b.lean": {
+      "deleted": false,
+      "original_sha256": "5dc61805eb9d363a01160a2201baca08033e274e3fba355a3f581a3d17db4e13",
+      "reference_lines": 510,
+      "prior_lines": 762,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalAlgebraicLinearLevi_equation83b"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSphericalProductCoefficients.lean": {
+      "deleted": true,
+      "reference_lines": 72,
+      "prior_lines": 72,
+      "original_sha256": "b29b6762857723069f920c38ea5935e1aa3011ec298f6cd405c3a2dec0d04947",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_sphericalLeviProduct_inducing_scalarEquiv",
+        "Langlands.RealCoveringGroups.externalPiTensorProduct_trivial_scalarEquiv"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedParabolicCompactCompatibility.lean": {
+      "deleted": false,
+      "reference_lines": 130,
+      "prior_lines": 127,
+      "original_sha256": "fe81ee72573182a70cd09ce0e2278966dd8e4f2e8449eba26aed935052679e9b",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.normalizedParabolicInducingLieAction_compact_compatibility"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiProductCompactSmooth.lean": {
+      "deleted": false,
+      "reference_lines": 153,
+      "prior_lines": 153,
+      "original_sha256": "f05b2812fec70deddb92fc632b48e412183c32ad6e6d45e3dc4d8d4b40ffb1d8",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_smoothPiTensorProducts_with_common_cartan"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviBorelKernelDifferential.lean": {
+      "deleted": true,
+      "reference_lines": 61,
+      "prior_lines": 59,
+      "original_sha256": "9cc390599ee26377ab22eb9f52d181871c9ed5ef0080ba666e5674b20587cd05",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.inducingCartanKernel_inclusion_smooth_and_differential_range"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiTensorProductUnitarity.lean": {
+      "deleted": true,
+      "reference_lines": 66,
+      "prior_lines": 64,
+      "original_sha256": "4c0993a612ee29e2c0c7e5b8d81b9ff144c00994323c59ecce59ce350168c4e9",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.isUnitarizable_realAction_externalPiTensorProduct_iff"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactSpectrum.lean": {
+      "deleted": false,
+      "reference_lines": 238,
+      "prior_lines": 238,
+      "original_sha256": "0425cd95e5d93eaab98d138b951c00468a1489413fba8a9883c09067b6c4fb26",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.closure_productCompactRotations_eq_top",
+        "Langlands.RealCoveringGroups.exists_smooth_externalTensorProduct_rotation_bound",
+        "Langlands.RealCoveringGroups.hasEigenvalue_externalTensorProduct_right_rotation"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean": {
+      "deleted": false,
+      "reference_lines": 535,
+      "prior_lines": 511,
+      "original_sha256": "590950ed7a56e82df3bb52b9e2edc53d5b7e0cad7eac1272e9027f8a8f305788",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_levi_splitCentralFactor",
+        "Langlands.RealCoveringGroups.splitCentralVectorGroup_distinguished_and_unitarity_iff",
+        "Langlands.RealCoveringGroups.splitCentralVectorGroup_normalizedInducingData",
+        "Langlands.RealCoveringGroups.splitCentralVectorGroup_normalizedInducingData_of_eq"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviProjectionKernel.lean": {
+      "deleted": true,
+      "reference_lines": 79,
+      "prior_lines": 79,
+      "original_sha256": "6a77601601018c29a55c7a1ca041db7d9746a79f8f887f85e11f9a8b09262811",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviProjectionKernel_topology_and_le_borel"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicKernelInBorel.lean": {
+      "deleted": true,
+      "reference_lines": 152,
+      "prior_lines": 152,
+      "original_sha256": "533a079fcf7082ccfab892b9524a2d98bdb4fa5f214ed7f547eb76aae780b9d3",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLeviRetraction_ker_le_borelRadical"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Proposition81Reduction.lean": {
+      "deleted": false,
+      "reference_lines": 539,
+      "prior_lines": 421,
+      "original_sha256": "3a6cc37fc67f676ec05e52e0522fb7a8f26aa124039391c09f2e6d6eebe588e6",
+      "archived_names": [
+        "Langlands.RealCoveringGroups.proposition81_distinguished_of_dominant_calculation",
+        "Langlands.RealCoveringGroups.proposition81_of_dominant_parameters",
+        "Langlands.RealCoveringGroups.proposition81_of_simple_reflection_comparisons"
+      ]
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterWeylSeparation.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.imaginaryParameterElement_fixed_of_im_preserved",
+        "Langlands.RealCoveringGroups.mem_imaginaryParameterGroupCentralizer_of_neg_conj",
+        "Langlands.RealCoveringGroups.parameter_coroot_not_real_of_rootSpace_not_le_imaginaryParameterCentralizer"
+      ],
+      "original_sha256": "bf974001b307b5132bf487c976d4333d72b8dec322447cb1387fcd9a1179d269",
+      "reference_lines": 93,
+      "prior_lines": 89
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviBorelLieStructure.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_lieGroup_originalBorel_centralizer_intersection"
+      ],
+      "original_sha256": "f7c6a37a31bc0b599f8477b8b153638664f42f091585cb9e1a0f970fce8407c0",
+      "reference_lines": 142,
+      "prior_lines": 138
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanTraceComparison.lean": {
+      "deleted": true,
+      "reference_lines": 129,
+      "prior_lines": 129,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.realLieCharacter_eq_trace_ad_of_cartan_root_span",
+        "Langlands.RealCoveringGroups.trace_ad_eq_sum_of_lifted_eigenspaces"
+      ],
+      "original_sha256": "1e00c50f22b51365cfe18207a8b046000a17ab98edfe0d1ef5c7da41a13ef29e"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviMaximalTorus.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_original_splitMaximalTorus_exp_centralizer"
+      ],
+      "original_sha256": "f23d0ed3a06c379727c743c397cb506949139f85230e802017d2788bbd1e02f8",
+      "reference_lines": 67,
+      "prior_lines": 67
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSelectedFactorSeries.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_distinguishedGenuineFactor_of_selectedLeviCartan"
+      ],
+      "original_sha256": "2a7bc967e32b2826e945d28341265d8d7b9aa38dc267b6e2158c7e2062596619",
+      "reference_lines": 141,
+      "prior_lines": 139
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCoveredCompactTransport.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_genuineCompact_extension_on_connectedLeviFactor",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_comp_of_coveringEquiv"
+      ],
+      "original_sha256": "38bc5c6436b31027c57c878f0751cc40ed2792e4418124cbf1eb567537adf77d",
+      "reference_lines": 262,
+      "prior_lines": 260
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSelectedSphericalFactor.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_distinguishedSphericalFactor_of_selectedLeviCartan"
+      ],
+      "original_sha256": "9db2ae6c5a0b7c769ea2b8aec4bdd7253109d17bb4286c2ac401075652c9a5a2",
+      "reference_lines": 123,
+      "prior_lines": 121
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizedInducingWeylComparison.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.original_genuine_simpleReflection_subquotients",
+        "Langlands.RealCoveringGroups.original_scalar_unitarity_iff_of_spherical_subquotients",
+        "Langlands.RealCoveringGroups.original_spherical_simpleReflection_subquotients"
+      ],
+      "original_sha256": "39f3bc188e2e1b37e3222bac9022a170ffdaae700e09fee43a73f3da01ae99f2",
+      "reference_lines": 294,
+      "prior_lines": 294
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiProductCompactSpectrum.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.hasEigenvalue_externalPiTensorProduct_factor_rotation"
+      ],
+      "original_sha256": "295d7c3957d008f3d14038d6167f491fcd00dc615055526de6b224628d2f0c54",
+      "reference_lines": 83,
+      "prior_lines": 83
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ExternalPiTensorDecomposition.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.externalPiTensorProductCongr"
+      ],
+      "original_sha256": "cd1267c4d2934e9c1f67f8804418e185f2bbabe48c7a0a71034cb36ce6f98a23",
+      "reference_lines": 84,
+      "prior_lines": 84
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSubgroupLieStructure.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_lieGroup_comap_subtype_of_inf"
+      ],
+      "reference_lines": 62,
+      "prior_lines": 62,
+      "original_sha256": "81e611eafd5072719350a502c1ecef373ba6027024b83f2dc7e96d9d7942b121"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductTangent.lean": {
+      "archived_names": [
+        "Langlands.RealCoveringGroups.sum_factorLieDifferential_eq_self"
+      ],
+      "deleted": true,
+      "reference_lines": 99,
+      "prior_lines": 89,
+      "original_sha256": "14e6426bd917cac48fef46faf6920759d344a1e341e5e7a8a04ace776df784fe"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductLieProjections.lean": {
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_realLinearEquiv_piFactorProjections"
+      ],
+      "deleted": false,
+      "reference_lines": 192,
+      "prior_lines": 171,
+      "original_sha256": "560776374b5912a00088ed1b852f3b14cac3c2becd37bc8fd714ebbc7cd2e002"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedFiniteIndexEmbedding.lean": {
+      "deleted": false,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.exists_jointEmbedding_of_selected_summand_finiteIndex"
+      ],
+      "reference_lines": 294,
+      "prior_lines": 294,
+      "original_sha256": "db3aeba2809aa21114c43aa88cb243e6483738b292f729f25f14c3a8a60745d7"
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorRotations.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.originalLevi_factorRotations_match_ambient",
+        "Langlands.RealCoveringGroups.originalLevi_vanishingCoroots_reflection_closed"
+      ],
+      "original_sha256": "3c1d24c711d4b1048c87bff0a3ba9bc8695af721e3d519dce904f152a1867e9a",
+      "reference_lines": 112,
+      "prior_lines": 112,
+      "reference_links": {
+        "Langlands.RealCoveringGroups.originalLevi_factorRotations_match_ambient": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorRotations.lean#L36",
+        "Langlands.RealCoveringGroups.originalLevi_vanishingCoroots_reflection_closed": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorRotations.lean#L17"
+      }
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.doubleCoverPullback_classification_of_simpleRotationMonodromy",
+        "Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff_of_simpleRotations",
+        "Langlands.RealCoveringGroups.exists_doubleCoverPullback_equiv_of_simpleRotationMonodromy",
+        "Langlands.RealCoveringGroups.exists_simpleRoot_of_length_invariant",
+        "Langlands.RealCoveringGroups.simpleRotationMonodromy_of_allRootMonodromy"
+      ],
+      "original_sha256": "d0a306cd3bcb0a847c522687a630b74d9e9bc6333573ac6df0d17e1af44bac07",
+      "reference_lines": 191,
+      "prior_lines": 191,
+      "reference_links": {
+        "Langlands.RealCoveringGroups.doubleCoverPullback_classification_of_simpleRotationMonodromy": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean#L153",
+        "Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff_of_simpleRotations": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean#L71",
+        "Langlands.RealCoveringGroups.exists_doubleCoverPullback_equiv_of_simpleRotationMonodromy": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean#L109",
+        "Langlands.RealCoveringGroups.exists_simpleRoot_of_length_invariant": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean#L21",
+        "Langlands.RealCoveringGroups.simpleRotationMonodromy_of_allRootMonodromy": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean#L40"
+      }
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSphericalSimpleRootReflection.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_original_spherical_simpleReflection"
+      ],
+      "original_sha256": "958f7d5e06bbfe00b2e85e0d99b4c000b40d6ed22a13bb41f06b33ddcaeda61d",
+      "reference_lines": 196,
+      "prior_lines": 193,
+      "reference_links": {
+        "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_original_spherical_simpleReflection": "https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSphericalSimpleRootReflection.lean#L29"
+      }
+    },
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypeLevelComplexRestriction.lean": {
+      "deleted": true,
+      "archived_names": [
+        "Langlands.RealCoveringGroups.smooth_level_with_complex_restriction"
+      ],
+      "original_sha256": "6b9bf22c9f7b838c92ed4d8d2dcc9295e51317e189b2b423b1996b93db0a888b",
+      "reference_lines": 38,
+      "prior_lines": 38
+    }
+  },
+  "replacements": [
+    {
+      "name": "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_of_fixed_product",
+      "reason": "The fixed multiplication supplies the coordinate logarithms and their traces directly to the general spherical product criterion."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_of_fixed_product",
+      "reason": "Apply the existing comparison on the actual chosen tensor quotient."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_covering_product",
+      "reason": "Apply the existing comparison on the actual chosen tensor quotient."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_splitCenter_and_full_factors",
+      "reason": "Apply the normalized product comparison at the selected Cartan tensor."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLinearLevi_equation83b_of_simpleFactors",
+      "reason": "Apply the fixed-product criterion to the identity components of the actual factors."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLeviFactor_exists_compactType_and_unitarizable_iff",
+      "reason": "Use the actual identity component in the split and nonsplit factor comparisons."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLeviFullCompactData_transport",
+      "reason": "Compare the inducing action and differentiate the prescribed compact rotations in the same proof."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_splitCenter_and_full_factors",
+      "reason": "Apply the normalized inducing and compact lifts to the actual selected Cartan summand."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_inducing_subgroups",
+      "reason": "Construct the factor maps and their inducing subgroup preimages in the same proof."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLevi_equation82b_of_simpleFactors",
+      "reason": "Construct the full factor comparisons from the specified product within equation (8.2)(b)."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLevi_equation82b_of_simpleFactors",
+      "reason": "Apply logarithmic normalization to the actual Borel projection."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_covering_product",
+      "reason": "Compare the actual compact occurrences by evaluation before applying finite-index descent."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLinearLevi_equation83b",
+      "reason": "Use the common covering product theorem on the identity covering of the actual linear Levi."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_inducing_subgroups",
+      "reason": "Construct the étale isogenies in the indexed proof and use their differential and central kernel."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_derivedIdealClosure_imaginaryParameterLevi",
+      "reason": "Exclude a nonzero central summand by the determinant of the corresponding invariant eigenspace."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_positive_factor_product",
+      "reason": "Determine compact, compact Cartan, and inducing preimages from the same positive factorization."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLeviCoveringProduct",
+      "reason": "Use the second projections of the actual connected pullbacks in the common finite Levi multiplication."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_finiteCentralCover_connectedComponent_of_factor_product",
+      "reason": "Use openness for the product image and the general centrality theorem for the covering kernel."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_differentiatedCoinduced_piProduct_embedding",
+      "reason": "Use pointwise evaluation in the prescribed coefficients and the differential of a multilinear map."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_distinguishedPiProduct_constituent_with_unitarity_iff",
+      "reason": "Apply the algebraic simple-subquotient theorem to the differentiated embedding."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLeviFactor_connectedNormalizedRotations",
+      "reason": "Transport the normalized rotations directly to the connected factor using the actual cover comparison."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLevis_ambientUnitary_iff_of_algebraicLevi_conclusions",
+      "reason": "Use the actual algebraic Levi retractions and Cartan squares in the ambient comparison."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLeviNonsplitFactor_iff_of_realCorrespondence",
+      "reason": "Transport the selected compact type directly in the application of the real-parameter correspondence."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.doubleCoverPullback_distinguished_unitarizable_iff_of_cartan_constituents",
+      "reason": "Apply the retraction, logarithm, and compact-type comparisons to the same ambient conjugation."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLeviFactor_subgroup_images_of_rankOne",
+      "reason": "Apply uniqueness of integration and positive subgroup inclusion on the actual connected groups."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_levi_covering_product_with_inducing_and_compact_preimages",
+      "reason": "Use the same exponential formula for the multiplication near the identity and its Cartan image."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLeviFactor_borel_compact_comaps_of_rankOne",
+      "reason": "Apply the general group inverse-image theorem to the rank-one subgroup images and the same algebraic split-torus factorization."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_factorProduct_pullback",
+      "reason": "Apply the manifold chain rule directly to the composite pullback and use the exact factor subgroups."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLeviFactor_logarithm_coordinates_of_simple_rankOne",
+      "reason": "Use the restricted differential for the simple coroots and the actual vector-character uniqueness theorem."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b",
+      "reason": "Apply the product comparison to the algebraic factor maps and the induced subgroup identifications in the proof of the proposition."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_inducing_subgroups",
+      "reason": "Use the constructed torus map and rank-one identities for the subgroup inverse images of the actual algebraic factor."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b",
+      "reason": "Select the split tensor by the finite Cartan representation and apply the product comparison to the actual retractions and compact extensions."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b",
+      "reason": "Use a single multiplication coordinate identity on the three actual subgroups."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLinearLevi_equation83b",
+      "reason": "Apply the spherical scalar product comparison to the original linear Levi multiplication."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLevis_ambientUnitary_iff_of_algebraicLevi_conclusions",
+      "reason": "Apply the prescribed real-parameter hypothesis to the actual simple factor in the nonsplit case."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b",
+      "reason": "Apply the simple-root monodromy criterion directly to the original rank-one maps."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_equation82b",
+      "reason": "Use the common endpoint calculation and the two restrictions of the actual coordinate logarithm."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_externalTensorProduct_equiv_of_finiteDimensional_irreducible",
+      "reason": "The indexed Cartan decomposition uses the general finite-dimensional irreducible comparison."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalLinearLeviBorel_logarithmic_surjective_and_trace",
+      "reason": "The differential image of the linear Levi Borel gives both normalization assertions."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_inducing_subgroups",
+      "reason": "Apply the Lie equivalence of the actual real-point inclusion to the prescribed algebraic maps."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_inducing_data_of_ambient_factorization",
+      "reason": "Restrict the given factors and use the same finite Cartan map in the parabolic retraction argument."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_leviFactor_inducing_data_of_covering",
+      "reason": "Use the general covering construction at the three projections and take the finite Cartan preimages."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLeviCoveringProduct",
+      "reason": "Lift the retraction kernel itself and use the same differentiated square for ranges and Cartans."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.inducing_retraction_kernel_image_connected",
+      "reason": "Only connectedness of the image is needed. The smooth factorization lifts the base kernel itself."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_cartan_data",
+      "reason": "The simple-factor differential compares the coroots, Cartans, conjugations and inducing subgroups in the same construction."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_retainedDynkinBase_and_simpleIdealIndex",
+      "reason": "Use the derived base and its ideal index directly in the construction of every simple factor."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.piTensor_map_eq_zero_of_evaluations",
+      "reason": "On finite-dimensional subspaces, separating evaluations span the duals. Their external products therefore determine the tensor."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe_of_coordinate",
+      "reason": "Use the same coordinate formula for the covered and linear products, with the subgroup equalities supplied by the actual factor isogenies."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_derivedIdealClosure_of_splitTorus",
+      "reason": "Factor the split torus using the available Levi differential, and identify the Lie algebra of the derived ideal closure at once."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_regularFunction_vanishing_derived_of_central_mem_splitTorus",
+      "reason": "One faithful algebraic matrix representation provides the invariant eigenspace, its determinant, and the two evaluations of that determinant."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_leviFactor_inducing_data_of_covering",
+      "reason": "The covering comparison uses the restricted Borel logarithms and the finite Cartan map directly. The ambient induction equivalences are the hypotheses (8.2)(a) and (8.3)(a)."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLeviCoveringProduct",
+      "reason": "The subgroup inverse images follow by pulling back the two linear inverse-image identities along the product of the projections. This uses the general finite-kernel centralizer comparison."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_levi_product_of_base_simpleIdeals",
+      "reason": "Construct the product on the linear Levi from its simple ideals. The covered product and both subgroup equalities follow by lifting the linear product."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.exists_originalLevi_inducing_data_at_exponential",
+      "reason": "Use the same split-torus lift and involution identity in both equations on the original exponential Levi."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalBorel_vectorCharacter_pullback_eq_of_cartan",
+      "reason": "Use bracket preservation for the differential of a vector character directly."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.borel_logarithmic_root_sum_eq_trace_ad",
+      "reason": "Use bracket preservation for the differential of a vector character directly."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_covering_unitarity",
+      "reason": "Retain the coroot comparison and the unitarity criterion used in Proposition 8.1."
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalAlgebraicLevi_linear_unitarity",
+      "reason": "Retain the coroot comparison and the unitarity criterion used in Proposition 8.1."
+    }
+  ],
+  "unused_specializations": [
+    {
+      "batch": "first",
+      "body_and_statement_lines_removed": 2178,
+      "names": [
+        "Langlands.RealCoveringGroups.cocharacterFiltration_compact_le_levi",
+        "Langlands.RealCoveringGroups.comp_cartanInvolution_eq_of_simpleRootVectors",
+        "Langlands.RealCoveringGroups.doubleCoverPullback_projected_rotation_conjugation_of_product",
+        "Langlands.RealCoveringGroups.exists_compactLift_in_inducingSummand_of_evaluation",
+        "Langlands.RealCoveringGroups.exists_connected_leviFactor_lift",
+        "Langlands.RealCoveringGroups.exists_derivedIdealClosure_with_identityComponent_imaginaryParameterLevi",
+        "Langlands.RealCoveringGroups.exists_derivedLevi_base_of_dominant_imaginaryPart",
+        "Langlands.RealCoveringGroups.exists_derivedLevi_simpleIdeals_of_dominant_imaginaryPart",
+        "Langlands.RealCoveringGroups.exists_equiv_coveredCartan_constituents_of_conj",
+        "Langlands.RealCoveringGroups.exists_factorProduct_compactRotation_eq_or_reverse",
+        "Langlands.RealCoveringGroups.exists_fullLevi_pseudospherical_factorTypes_of_rotationMatch",
+        "Langlands.RealCoveringGroups.exists_lieGroup_cocharacterFiltration_compact_intersection",
+        "Langlands.RealCoveringGroups.exists_lieGroup_coverPreimage_compact_intersection",
+        "Langlands.RealCoveringGroups.exists_normalizedRootFamily_on_borelCompactIntersection",
+        "Langlands.RealCoveringGroups.exists_originalLevi_real_connected_product_of_component_isogenies",
+        "Langlands.RealCoveringGroups.exists_originalLinearLevi_product_with_borel_compact_preimages",
+        "Langlands.RealCoveringGroups.exists_originalParabolicLeviRetractions",
+        "Langlands.RealCoveringGroups.exists_original_simpleFactor_lieEquiv_of_cartanMap",
+        "Langlands.RealCoveringGroups.exists_parabolicCompactSplittings_of_invariant_form",
+        "Langlands.RealCoveringGroups.exists_smooth_leviBorelCompactFactors",
+        "Langlands.RealCoveringGroups.exists_smooth_normalizedRotation_into_imaginaryParameterLevi",
+        "Langlands.RealCoveringGroups.genuineLeviFactor_selectedCompact_and_unitarity_iff",
+        "Langlands.RealCoveringGroups.imaginaryParameterLevi_reflectedParameter_comp",
+        "Langlands.RealCoveringGroups.isAddIndecomposable_imaginaryLevi_of_isAddIndecomposable",
+        "Langlands.RealCoveringGroups.leviBorel_logarithm_normalization_of_covering",
+        "Langlands.RealCoveringGroups.leviFactor_rotations_of_prescribedCover",
+        "Langlands.RealCoveringGroups.leviFactor_subgroup_images_of_lift",
+        "Langlands.RealCoveringGroups.leviProduct_logarithms_of_borel_cartan_coordinates",
+        "Langlands.RealCoveringGroups.levi_inducingData_compact_compatibility",
+        "Langlands.RealCoveringGroups.levi_restrictedCompactType_data",
+        "Langlands.RealCoveringGroups.map_connected_positiveInducing_le_of_simpleRootVectors",
+        "Langlands.RealCoveringGroups.originalBorel_normalizedInducing_pair_eq_trace_ad",
+        "Langlands.RealCoveringGroups.originalLeviConnectedFactor_subgroup_images_of_rankOne",
+        "Langlands.RealCoveringGroups.originalLevi_adjoint_trace_and_compact_invariant_form",
+        "Langlands.RealCoveringGroups.originalLevi_fullBorel_logarithm_of_connected_pullback",
+        "Langlands.RealCoveringGroups.originalLinearLevi_product_factor_logarithms_and_parameters",
+        "Langlands.RealCoveringGroups.realGroupHom_differential_of_rankOne_comp_eq",
+        "Langlands.RealCoveringGroups.sum_roots_of_imaginary_parameter_zero"
+      ]
+    },
+    {
+      "batch": "second",
+      "body_and_statement_lines_removed": 344,
+      "names": [
+        "Langlands.RealCoveringGroups.exists_factorSubgroup_maps_of_product_covering",
+        "Langlands.RealCoveringGroups.exists_fullLeviCartan_coefficient_of_rotationMatch",
+        "Langlands.RealCoveringGroups.exists_originalRealLevi_connectedCover_of_algebraicLevi",
+        "Langlands.RealCoveringGroups.exists_splitCenter_factorBorel_maps_of_comap",
+        "Langlands.RealCoveringGroups.imaginaryLevi_adjoint_trace_and_compact_invariant_form",
+        "Langlands.RealCoveringGroups.map_compact_preimage_le_of_cartanInvolution",
+        "Langlands.RealCoveringGroups.originalLinearLeviBorel_factor_logarithm_and_parameter"
+      ]
+    },
+    {
+      "batch": "component",
+      "body_and_statement_lines_removed": 333,
+      "names": [
+        "Langlands.RealCoveringGroups.cartanSubalgebra_openSubgroup_and_exponential_image",
+        "Langlands.RealCoveringGroups.connectedFactor_positive_factorization_of_original_retraction",
+        "Langlands.RealCoveringGroups.exists_derivedIdealClosure_imaginaryParameterLevi_of_cartanInvolution",
+        "Langlands.RealCoveringGroups.exists_normalizedPiProduct_orbit_with_evaluation",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_mfderiv_one_pair_negConj",
+        "Langlands.RealCoveringGroups.originalLevi_connectedFactor_of_centralIsogeny"
+      ]
+    },
+    {
+      "batch": "indexed-root-and-induction",
+      "body_and_statement_lines_removed": 453,
+      "names": [
+        "Langlands.RealCoveringGroups.exists_compactEmbedding_of_productCartan_summand",
+        "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_piProduct_split_of_factor_maps",
+        "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_product_split_of_cartan_maps",
+        "Langlands.RealCoveringGroups.exists_splitPiCartanTensor_with_factor_embeddings",
+        "Langlands.RealCoveringGroups.exists_split_externalPiTensorProduct_of_cartan_pullback",
+        "Langlands.RealCoveringGroups.exists_split_externalTensorProduct_of_cartan_pullback",
+        "Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_splitCenter_of_productComparison",
+        "Langlands.RealCoveringGroups.isUnitarizable_iff_splitCenter_of_finiteIndex_pullback_embedding",
+        "Langlands.RealCoveringGroups.neg_trace_adjoint_parabolicComplement",
+        "Langlands.RealCoveringGroups.normalizedInducingPiProduct_comp_cartan",
+        "Langlands.RealCoveringGroups.normalizedInducingProductRegularity",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_noncommCoprod_intertwines_of_logarithmic_traces",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines",
+        "Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines_of_logarithmic_traces",
+        "Langlands.RealCoveringGroups.originalSimpleFactorBorelDirection",
+        "Langlands.RealCoveringGroups.sum_parabolicComplement_bracket_coeff_eq_neg_trace",
+        "Langlands.RealCoveringGroups.trace_ad_lieEquiv_prod",
+        "Langlands.RootData.exists_componentIdeal_base"
+      ]
+    },
+    {
+      "batch": "redundant-product-consequences",
+      "body_and_statement_lines_removed": 75,
+      "names": [
+        "Langlands.RealCoveringGroups.comap_inducing_inf_compact_eq_centralizer_inf",
+        "Langlands.RealCoveringGroups.finite_center_of_surjective_finite_ker",
+        "Langlands.RealCoveringGroups.isUnitarizable_iff_factors_of_finiteIndex_pullback_embedding"
+      ]
+    }
+  ]
+}

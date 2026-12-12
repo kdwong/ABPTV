@@ -55,10 +55,8 @@ theorem contMDiff_specialOrthogonalToSpecialLinear_cofactor (j : J) :
   exact contMDiff_specialOrthogonalCayley_entry
 
 local instance typeACofactorRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
-local instance typeACofactorSl2Regularity : LieGroup I₂ (minSmoothness ℝ 3) (RealCoveringGroup.RealSL 2) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The standard compact rotation has the normalized generator of the

@@ -68,9 +68,6 @@ private theorem original_character_realGroupHom_contMDiff {A G : Grp (Over S)}
 
 section UniformProjection
 
-local instance uniformProjectionRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance uniformProjectionFiniteLie
     {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

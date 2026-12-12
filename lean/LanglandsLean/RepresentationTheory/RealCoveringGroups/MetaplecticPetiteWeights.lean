@@ -365,7 +365,7 @@ private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTow
   IsScalarTower.restrictScalars ℝ ℂ V
 
 private local instance : LieGroup I (minSmoothness ℝ 3) ↥(symplecticOrthogonalSubgroup (Fin n)) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local notation "Z" => (fun i : J ↦ rootCompactGenerator (I := I) (β i)
   (typeCCompactCoordinatePhase_zero i))
@@ -565,7 +565,7 @@ private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTow
   IsScalarTower.restrictScalars ℝ ℂ V
 
 private local instance : LieGroup I (minSmoothness ℝ 3) ↥(symplecticOrthogonalSubgroup (Fin n)) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 omit [CompactSpace ↥(symplecticOrthogonalSubgroup (Fin n))] in
 private theorem exists_symplectic_multiplicityEquiv_of_highestWeight

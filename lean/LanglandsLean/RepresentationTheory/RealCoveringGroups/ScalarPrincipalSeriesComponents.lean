@@ -19,9 +19,7 @@ open scoped Manifold ContDiff LieGroup TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- The original normalized principal series has smooth locally finite
 compact action, a one-dimensional fixed space for the compact intersection

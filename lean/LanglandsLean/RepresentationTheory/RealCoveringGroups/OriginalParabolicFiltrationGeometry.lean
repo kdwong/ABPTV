@@ -1,11 +1,9 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicLeviRetractions
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicKernelInBorel
+import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Topology.Algebra.Polynomial
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootBaseRegularDirection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeCocharacterFiltrations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
 
 /-!
 # The original compact intersection and Borel inclusion for a filtration
@@ -31,44 +29,6 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-set_option backward.isDefEq.respectTransparency false in
-/-- For a cocharacter of the original Cartan-stable split torus, the
-intersection of the real filtration subgroup with the compact fixed
-subgroup has an embedded Lie structure in the original group.
-
-Blueprint: unitary_shimura.parabolic_compact_differential
--/
-theorem exists_lieGroup_cocharacterFiltration_compact_intersection
-    (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
-    (T : Subobject G) (hT : IsClosedSubgroupScheme G T)
-    (hsplit : IsSplitTorus ℝ (T : Grp (Over S)))
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (pt ⟶ G.X))
-    (hreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hstable : ∀ x ∈ subgroupSchemePoints G T pt, θ x ∈ subgroupSchemePoints G T pt)
-    [CompactSpace (cartanFixedSubgroup θ)]
-    {n : ℕ} (f : G ⟶ GeneralLinear.groupScheme ℝ n) [IsClosedImmersion f.hom.hom.left]
-    (m : Fin n → ℤ) (c : 𝔾ₘ RR ⟶ (T : Grp (Over S)))
-    (hc : ∀ u : ℝˣ, (generalLinearRealPointHom G.X.left n f (cocharacterRealMap (c ≫ T.arrow) u) :
-      Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun i ↦ ((u ^ m i : ℝˣ) : ℝ))) :
-    let C := cocharacterFiltrationAlgebraPoints f m ℝ ⊓ cartanFixedSubgroup θ
-    ∃ (k : ℕ) (charts : ChartedSpace (Fin k → ℝ) C),
-      let := charts
-      LieGroup 𝓘(ℝ, Fin k → ℝ) ∞ C ∧
-        ContMDiff 𝓘(ℝ, Fin k → ℝ) (Chart G) ∞ C.subtype ∧
-        ∀ x : C, Function.Injective (mfderiv 𝓘(ℝ, Fin k → ℝ) (Chart G) C.subtype x) := by
-  let u : ℝˣ := Units.mk0 2 (by norm_num)
-  have hu : 1 < (u : ℝ) := by norm_num [u]
-  let s := cocharacterRealMap (c ≫ T.arrow) u
-  have hInv := cartanInvolution_inverts_stable_splitTorus G T hT hsplit ϑ hϑ θ hreal hstable
-  have hs : s ≫ ϑ.hom.hom = s⁻¹ := by
-    simp only [s, cocharacterRealMap_apply, Grp.comp_hom_hom, Category.assoc,
-      hInv, ← GrpObj.comp_inv]
-  have hOpp := borelThetaIntersection_cocharacterFiltration_eq_centralizer
-    G T hT hsplit ϑ hϑ θ hreal hstable f m c hc u hu
-  have hL := algebraicRealPointCentralizer_smooth_of_diagonal G f s
-    (fun j ↦ ((u ^ m j : ℝˣ) : ℝ)) (fun j ↦ Units.ne_zero (u ^ m j)) (hc u)
-  exact exists_lieGroup_parabolic_compact_intersection G (cocharacterFiltrationAlgebraPoints f m ℝ)
-    s ϑ hϑ hs θ hreal hOpp hL
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Under dominance of the imaginary parameter, the original Borel lies
@@ -107,18 +67,19 @@ theorem borel_le_imaginaryParameterFiltration_of_ranges
     (rootSpace a β.1.1).toSubmodule) ⟨α.1, hα⟩
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2200000 in
-/-- The standard parabolic for a dominant imaginary parameter contains
-the original Borel. Its opposite intersection is the exponential Levi,
-and its specialization projects to that Levi with connected kernel
-contained in the original Borel.
+set_option maxHeartbeats 3200000 in
+/-- The standard parabolic contains the original Borel, and its opposite
+intersection is the smooth exponential Levi. Specialization restricts to a
+retraction from the Borel to its intersection with the Levi. Along
+each specialization curve every continuous map to a totally
+disconnected space is constant.
 
 Blueprint: unitary_shimura.normalized_induction_stages
 -/
 theorem exists_originalStandardParabolic_levi_retraction
     (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
     [IsKilling ℝ (Tangent G)]
-    (B T : Subobject G) (hT : IsClosedSubgroupScheme G T)
+    (B T : Subobject G) (hB_closed : IsClosedSubgroupScheme G B) (hT : IsClosedSubgroupScheme G T)
     [IsAffine (B : Grp (Over S)).X.left] [Smooth (B : Grp (Over S)).X.hom]
     [GeometricallyConnected (B : Grp (Over S)).X.hom]
     [IsAffine (T : Grp (Over S)).X.left] [Smooth (T : Grp (Over S)).X.hom]
@@ -139,17 +100,18 @@ theorem exists_originalStandardParabolic_levi_retraction
       (realGroupHom B.arrow)).toLinearMap.range =
         a.toSubmodule ⊔ ⨆ α : {α : a.root // 0 < α.val Y}, (rootSpace a α.val.val).toSubmodule) :
     let H := imaginaryParameterElement a ν
-    let L := subgroupSchemePoints G
-      (algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (H : Tangent G))) pt
-    ∃ P : Subobject G, B ≤ P ∧
+    let Lₛ := algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (H : Tangent G))
+    let L := subgroupSchemePoints G Lₛ pt
+    Smooth (Lₛ : Grp (Over S)).X.hom ∧ ∃ P : Subobject G, B ≤ P ∧
       let P₀ := subgroupSchemePoints G P pt
       borelThetaIntersection θ P₀ = L ∧
-      ∃ (hLP : L ≤ P₀) (r : P₀ →* L),
-        ConnectedSpace r.ker ∧ Continuous r ∧
-        (∀ l : L, r (Subgroup.inclusion hLP l) = l) ∧
-        ∀ x : r.ker, ((x : P₀) : pt ⟶ G.X) ∈ subgroupSchemePoints G B pt := by
-  intro H L
-  let Lₛ := algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (H : Tangent G))
+      let B₀ := subgroupSchemePoints G B pt
+      let D := B₀.comap L.subtype
+      ∃ r : B₀ →* D, Continuous r ∧
+        (∀ l : D, r (L.subtype.subgroupComap B₀ l) = l) ∧
+        ∀ {M : Type} [TopologicalSpace M] [TotallyDisconnectedSpace M]
+          (m : B₀ → M), Continuous m → ∀ x, m (L.subtype.subgroupComap B₀ (r x)) = m x := by
+  intro H Lₛ L
   let : IsClosedImmersion T.arrow.hom.hom.left := hT
   have hH : (H : Tangent G) ∈ (LieGroups.homLieDifferential (I := Chart (T : Grp (Over S)))
       (J := Chart G) (realGroupHom T.arrow)).toLinearMap.range := ha.symm ▸ H.property
@@ -174,7 +136,7 @@ theorem exists_originalStandardParabolic_levi_retraction
     (lieGroupExp (I := Chart G) (H : Tangent G))
   let : IsClosedImmersion Lₛ.arrow.hom.hom.left := hclosedL
   let : IsAffine (Lₛ : Grp (Over S)).X.left := isAffine_of_isAffineHom Lₛ.arrow.hom.hom.left
-  let : Smooth (Lₛ : Grp (Over S)).X.hom :=
+  haveI hSmooth : Smooth (Lₛ : Grp (Over S)).X.hom :=
     algebraicRealPointCentralizer_exp_smooth_of_splitTorus T.arrow hSplit (H : Tangent G) hH
   let : Smooth Q.X.hom := cocharacterFiltration_smooth_of_exponentialCentralizerSplitting
     T.arrow hSplit (H : Tangent G) hH f m P hP hpts r hr s p hps hsp
@@ -204,62 +166,93 @@ theorem exists_originalStandardParabolic_levi_retraction
   have hOpp : borelThetaIntersection θ (subgroupSchemePoints G P pt) = L := by
     rw [hpts ℝ, borelThetaIntersection_cocharacterFiltration_eq_centralizer
       G T hT hSplit ϑ hϑ θ hreal hstable f m c hc u hu, hcent']
-  have hr' (D : Type) [CommRing D] [Algebra ℝ D]
-      (x : specOver ℝ D ⟶ Q.X) (i k : Fin n) :
-      (generalLinearPointHom G.X.left n D f (x ≫ ((p ≫ s) ≫ P.arrow).hom.hom)) i k =
-        if m i = m k then (generalLinearPointHom G.X.left n D f (x ≫ P.arrow.hom.hom)) i k else 0 := by
-    rw [hps]
-    exact hr D x i k
-  obtain ⟨hLP, r₀, hrc, hformula, hret, hsc, _⟩ :=
-    exists_originalLinearParabolicLeviRetraction f m P hP hpts (c ≫ T.arrow) hc Lₛ hclosedL
-      s p hs hsp hr'
-  let := hsc
-  have hBR (α : a.root) (hα : Δ.IsPos α) :
-      (rootSpace a α.val).toSubmodule ≤
-        (LieGroups.homLieDifferential (I := Chart (B : Grp (Over S))) (J := Chart G)
-          (realGroupHom B.arrow)).toLinearMap.range := by
-    rw [hB]
-    exact le_sup_of_le_right (le_iSup
-      (fun β : {β : a.root // 0 < β.val Y} ↦ (rootSpace a β.val.val).toSubmodule)
-      ⟨α, (hpos α).mp hα⟩)
-  have hker := originalLeviRetraction_ker_le_borelRadical a ν Δ hdom B hBR f m w hm hline
-    P hP hpts (c ≫ T.arrow) hc Lₛ s p hr' r₀ hformula
-  exact ⟨P, hBP, hOpp, hLP, r₀, inferInstance, hrc, hret, fun x ↦ hker x x.property⟩
+  let B₀ := subgroupSchemePoints G B pt
+  let P₀ := subgroupSchemePoints G P pt
+  let j := Subgroup.inclusion (subgroupSchemePoints_mono G hBP pt)
+  have hiP : IsClosedEmbedding (realGroupHom P.arrow) :=
+    isClosedEmbedding_realPoints_closedImmersion P.arrow.hom.hom
+  let eP : (pt ⟶ Q.X) ≃* P₀ := MonoidHom.ofInjective hiP.injective
+  let ePt : (pt ⟶ Q.X) ≃ₜ P₀ := eP.toEquiv.toHomeomorphOfIsInducing
+    (hiP.toIsEmbedding.codRestrict (P₀ : Set (pt ⟶ G.X)) (fun x ↦ ⟨x, rfl⟩)).isInducing
+  let rB : B₀ →* L := (realGroupHom Lₛ.arrow).rangeRestrict.comp
+    ((realGroupHom p).comp (eP.symm.toMonoidHom.comp j))
+  have hrB : Continuous rB := by
+    have hiL : Continuous (realGroupHom Lₛ.arrow) := continuous_realPoints_postcomp Lₛ.arrow.hom.hom
+    have hp : Continuous (realGroupHom p) := continuous_realPoints_postcomp p.hom.hom
+    exact (hiL.subtype_mk _).comp (hp.comp (ePt.symm.continuous.comp (continuous_subtype_val.subtype_mk _)))
+  have hfix (l : B₀.comap L.subtype) : rB (L.subtype.subgroupComap B₀ l) = (l : L) := by
+    obtain ⟨y, hy⟩ := (l : L).property
+    have hyP : eP (realGroupHom s y) = j (L.subtype.subgroupComap B₀ l) := by
+      apply Subtype.ext
+      change (y ≫ s.hom.hom) ≫ P.arrow.hom.hom = ((l : L) : pt ⟶ G.X)
+      rw [Category.assoc, ← Grp.comp_hom_hom, hs]
+      exact hy
+    have hyL : realGroupHom p (realGroupHom s y) = y := by
+      change (y ≫ s.hom.hom) ≫ p.hom.hom = y
+      rw [Category.assoc, ← Grp.comp_hom_hom, hsp]
+      rfl
+    apply Subtype.ext
+    change realGroupHom Lₛ.arrow (realGroupHom p (eP.symm (j (L.subtype.subgroupComap B₀ l)))) = _
+    rw [← hyP, eP.symm_apply_apply, hyL]
+    exact hy
+  have hTB : subgroupSchemePoints G T pt ≤ B₀ := by
+    rw [← hCartan, borelThetaIntersection]
+    exact inf_le_left
+  have hcB (u : ℝˣ) : cocharacterRealMap (c ≫ T.arrow) u ∈ B₀ := by
+    apply hTB
+    refine ⟨cocharacterRealMap c u, ?_⟩
+    rfl
+  have hcurve (x : B₀) : ∃ path : ℝ → B₀, Continuous path ∧
+      (path 0 : pt ⟶ G.X) = (rB x : pt ⟶ G.X) ∧ path 1 = x := by
+    have hx : (x : pt ⟶ G.X) ∈ cocharacterFiltrationStabilizer f m := by
+      change (x : pt ⟶ G.X) ∈ cocharacterFiltrationAlgebraPoints f m ℝ
+      rw [← hpts ℝ]
+      exact (j x).property
+    obtain ⟨curve, hconj, hz⟩ := exists_cocharacterFiltrationConjugationCurve
+      f m (c ≫ T.arrow) hc ⟨x, hx⟩
+    let g (t : ℝ) := specOverHom ℝ (Polynomial.aeval t) ≫ curve
+    let : IsClosedImmersion B.arrow.hom.hom.left := hB_closed
+    obtain ⟨b, hb⟩ := exists_factor_of_comp_polynomial_infinite_realPoints B.arrow.hom.hom curve
+      ({0}ᶜ : Set ℝ) (Set.finite_singleton 0).infinite_compl (fun t ht ↦ by
+        let u := Units.mk0 t (fun h ↦ ht (Set.mem_singleton_iff.mpr h))
+        change specOverHom ℝ (Polynomial.aeval (u : ℝ)) ≫ curve ∈ B₀
+        rw [hconj u]
+        exact B₀.mul_mem (B₀.mul_mem (hcB u) x.property) (B₀.inv_mem (hcB u)))
+    have hgB (t : ℝ) : g t ∈ B₀ := ⟨specOverHom ℝ (Polynomial.aeval t) ≫ b, by
+      change (specOverHom ℝ (Polynomial.aeval t) ≫ b) ≫ B.arrow.hom.hom = g t
+      rw [Category.assoc, hb]⟩
+    have hg : Continuous g := (continuous_realPoints_iff G.X.left g).mpr fun a ↦ by
+      let p := (ΓSpecIso (CommRingCat.of (Polynomial ℝ))).hom (curve.left.appTop a)
+      exact p.continuous.congr (fun t ↦ (eval_polynomial_appTop curve t a).symm)
+    refine ⟨fun t ↦ ⟨g t, hgB t⟩, hg.subtype_mk _, ?_, Subtype.ext ?_⟩
+    · let y := eP.symm (j x)
+      have hy : y ≫ P.arrow.hom.hom = (x : pt ⟶ G.X) :=
+        congrArg Subtype.val (eP.apply_symm_apply (j x))
+      have he : (rB x : pt ⟶ G.X) = y ≫ ((p ≫ s) ≫ P.arrow).hom.hom := by
+        change (y ≫ p.hom.hom) ≫ Lₛ.arrow.hom.hom = _
+        rw [show (p ≫ s) ≫ P.arrow = p ≫ Lₛ.arrow by rw [Category.assoc, hs],
+          Grp.comp_hom_hom, Category.assoc]
+      apply injective_generalLinearRealPointHom G.X.left n f
+      apply Units.ext
+      apply Matrix.ext
+      intro i j
+      change (generalLinearPointHom G.X.left n ℝ f (g 0)) i j =
+        (generalLinearPointHom G.X.left n ℝ f (rB x : pt ⟶ G.X)) i j
+      rw [he, hps, hr ℝ y, hy]
+      exact hz i j
+    · change specOverHom ℝ (Polynomial.aeval ((1 : ℝˣ) : ℝ)) ≫ curve = _
+      rw [hconj 1, map_one, one_mul, inv_one, mul_one]
+  let R := rB.codRestrict (B₀.comap L.subtype) fun x ↦ by
+    obtain ⟨path, _, hzero, _⟩ := hcurve x
+    change (rB x : pt ⟶ G.X) ∈ B₀
+    exact hzero ▸ (path 0).property
+  refine ⟨hSmooth, P, hBP, hOpp, R, hrB.subtype_mk _, fun l ↦ Subtype.ext (hfix l), ?_⟩
+  intro M _ _ m hM x
+  obtain ⟨path, hpath, hzero, hone⟩ := hcurve x
+  have h := TotallyDisconnectedSpace.eq_of_continuous (m ∘ path) (hM.comp hpath) 0 1
+  change m (path 0) = m (path 1) at h
+  rw [hone, show path 0 = L.subtype.subgroupComap B₀ (R x) from Subtype.ext hzero] at h
+  exact h
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The intersection of the two original covering preimages inherits the
-lifted embedded Lie structure of the compact intersection downstairs.
-
-Blueprint: unitary_shimura.parabolic_compact_differential
--/
-theorem exists_lieGroup_coverPreimage_compact_intersection
-    {G E U W Z : Type*} [Group G] [Group E] [TopologicalSpace G] [TopologicalSpace E]
-    [IsTopologicalGroup E]
-    [NormedAddCommGroup U] [NormedSpace ℝ U]
-    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-    [ChartedSpace W E] [ChartedSpace Z G]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E) (P K : Subgroup G)
-    [ChartedSpace U ↥(P ⊓ K)] [LieGroup 𝓘(ℝ, U) ∞ ↥(P ⊓ K)]
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hpd : IsLocalDiffeomorph 𝓘(ℝ, W) 𝓘(ℝ, Z) ∞ (C.proj : E → G))
-    (hi : ContMDiff 𝓘(ℝ, U) 𝓘(ℝ, Z) ∞ (P ⊓ K).subtype)
-    (hid : ∀ x : ↥(P ⊓ K), Function.Injective (mfderiv 𝓘(ℝ, U) 𝓘(ℝ, Z) (P ⊓ K).subtype x)) :
-    let H := C.preimage P ⊓ C.preimage K
-    ∃ charts : ChartedSpace U H,
-      let := charts
-      LieGroup 𝓘(ℝ, U) ∞ H ∧ ContMDiff 𝓘(ℝ, U) 𝓘(ℝ, W) ∞ H.subtype ∧
-        ∀ x : H, Function.Injective (mfderiv 𝓘(ℝ, U) 𝓘(ℝ, W) H.subtype x) := by
-  let H := P ⊓ K
-  let F (J : Subgroup E) : Prop := ∃ charts : ChartedSpace U J,
-    let := charts
-    LieGroup 𝓘(ℝ, U) ∞ J ∧ ContMDiff 𝓘(ℝ, U) 𝓘(ℝ, W) ∞ J.subtype ∧
-      ∀ x : J, Function.Injective (mfderiv 𝓘(ℝ, U) 𝓘(ℝ, W) J.subtype x)
-  have h : F (C.preimage H) := by
-    let charts := coverPreimageChartedSpace (V := U) C H hp
-    exact ⟨charts, coverPreimage_lieGroup C H hp,
-      (coverPreimage_subtype_smoothEmbedding C H hp hpd hi hid).2⟩
-  have he : C.preimage H = C.preimage P ⊓ C.preimage K := Subgroup.comap_inf P K C.proj
-  exact he ▸ h
 
 end Langlands.RealCoveringGroups

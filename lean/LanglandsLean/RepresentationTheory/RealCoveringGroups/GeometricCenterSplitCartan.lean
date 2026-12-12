@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
 
 /-! # The center on test schemes lies in the original split torus -/
@@ -17,31 +18,16 @@ local notation "RP" G:arg => (specOver ℝ ℝ ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance geometricCenterOver (G : Grp (Over Base)) : G.X.left.Over Base := ⟨G.X.hom⟩
+abbrev geometricCenterOver := fun G ↦ @RealGroupPoints.over G
+abbrev geometricCenterGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev geometricCenterTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev geometricCenterSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev geometricCenterCharts := fun G ↦ @RealGroupPoints.charts G
+abbrev geometricCenterLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+abbrev geometricCenterT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] geometricCenterOver geometricCenterGrp geometricCenterTopology
+  geometricCenterSmooth geometricCenterCharts geometricCenterLieGroup geometricCenterT2
 
-local instance geometricCenterGrp (G : Grp (Over Base)) : GrpObj (G.X.left.asOver Base) :=
-  G.grp
-
-local instance geometricCenterTopology (G : Grp (Over Base)) :
-    TopologicalSpace (RP G) := realPointsTopology G.X.left
-
-local instance geometricCenterSmooth (G : Grp (Over Base)) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Base) := h
-
-local instance geometricCenterCharts (G : Grp (Over Base)) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
-
-local instance geometricCenterLieGroup (G : Grp (Over Base)) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=
-  realPoints_lieGroup G.X.left
-
-local instance geometricCenterT2 (G : Grp (Over Base)) [IsAffine G.X.left] : T2Space (RP G) :=
-  realPoints_t2Space G.X.left
-
-local instance geometricCenterRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance geometricCenterFinite (G : Grp (Over Base)) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) :=

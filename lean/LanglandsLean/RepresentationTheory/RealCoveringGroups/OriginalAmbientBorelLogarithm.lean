@@ -13,8 +13,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
 
 local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : CompleteSpace E :=

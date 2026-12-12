@@ -33,7 +33,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationSolvability
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GradedBialgebraFixedVectors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentPolynomialPowers
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterSpecialization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMorphisms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanWeights
@@ -60,19 +59,8 @@ lean:
     - Langlands.RealCoveringGroups.continuous_modularCharacter
     - Langlands.RealCoveringGroups.modularCharacter_eq_one_of_conjugate_inv
     - Langlands.RealCoveringGroups.modularCharacter_eq_one_of_commutes_near_one
-    - Langlands.RealCoveringGroups.exists_specializationKernel_realPointsHomeomorph
-    - Langlands.RealCoveringGroups.exists_conjugation_restriction_of_normal
-    - Langlands.RealCoveringGroups.exists_smooth_conjugation_realPoints_of_normal
-    - Langlands.RealCoveringGroups.exists_mulEquivHaarChar_conjugation_eq_exp_sum_roots
-    - Langlands.RealCoveringGroups.exists_cartanExp_lift_of_imaginaryParameterCentralizer
-    - Langlands.RealCoveringGroups.exists_imaginaryParameterLevi_conjugation_haarChar
-    - Langlands.RealCoveringGroups.exists_imaginaryParameterLevi_modularCharacter
-    - Langlands.RealCoveringGroups.adjoint_mem_range_realPointDifferential_of_normal
-    - Langlands.RealCoveringGroups.imaginaryParameterSpecialization_differential_eq_zero
     - Langlands.RealCoveringGroups.tangentPoint_eq_one_of_zero_realDifferential
     - Langlands.RealCoveringGroups.unipotent_morphism_eq_zero_of_zero_realDifferential
-    - Langlands.RealCoveringGroups.imaginaryParameterSpecialization_isUnipotentRadical
-    - Langlands.RealCoveringGroups.exists_cocharacterFiltration_imaginaryParameterRadical
     - Langlands.RealCoveringGroups.root_imaginaryParameterElement_pos_iff
     - Langlands.RealCoveringGroups.strictWeightRaising_eq_iSup_positiveRootSpace
     - Langlands.RealCoveringGroups.matrix_weight_sub_eq_of_mem_rootSpace
@@ -196,6 +184,9 @@ source:
 ---
 
 # Cocharacter Conjugation on the Weight Filtration
+
+**Auxiliary analytic results.** The reference edition also formalizes the supplementary analytic statements on this page. Their hypotheses and original proofs are recorded in the [reference exposition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/cocharacter_conjugation.md) and the [list of supplementary declarations](../../../../../reduction/verification/proposition-8-1/supplementary-results.json). The metadata above lists the declarations retained in the compact edition.
+
 
 **Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/cocharacter_conjugation.md).
 
@@ -412,6 +403,33 @@ image $\mathfrak a$, the image of $P$ is $\mathfrak a+\bigoplus_{\chi(H)>0}\math
 tangent space of $U$ by the equalizer lemma, and the second is in the image of $ds_1$.
 $\square$
 
+**Lemma (smoothness of a diagonal centralizer).** Suppose $s\in G(\mathbb R)$ is diagonal with
+nonzero entries $a_i$ in a closed matrix realization of the smooth affine real algebraic group
+$G$. Then $Z_G(s)$ is smooth.
+
+**Proof.** On the coordinate algebra, conjugation induces an automorphism $\sigma$ for which
+the matrix coordinate $x_{ij}$ is an eigenvector of eigenvalue $a_i/a_j$. The centralizer is
+cut out by those $x_{ij}$ with eigenvalue different from one. Over a square-zero extension
+$B\to B/I$, lift a point of the centralizer to a homomorphism $\phi:\mathcal O(G)\to B$ using
+smoothness of $G$. The difference $d=\phi\sigma-\phi$ takes values in $I$ and is a derivation
+relative to $\phi$, since $I^2=0$. For each distinct eigenvalue $q\ne1$, replace $\phi$ by
+$\phi+(1-q)^{-1}d$, computing $d$ for the current lift. This is an algebra homomorphism,
+kills the coordinates of eigenvalue $q$, and preserves each previously attained zero. The
+final lift belongs to the centralizer. Finite presentation and formal smoothness imply
+smoothness. $\square$
+
+**Corollary (the specialization splitting).** Let $j:A\hookrightarrow G$ be a closed split torus
+and $H\in\operatorname{im}(dj_1)$. There are a faithful diagonal realization and a cocharacter
+of $A$ whose specialization $r:P\to P$ has fixed subgroup $L=Z_G(\exp H)$. With $U=\ker r$,
+multiplication gives $U\times_{\mathbb R}L\simeq P$. In particular $L$ and $P$ are smooth.
+For any specialization splitting with smooth geometrically connected factors, $P$ is smooth
+and geometrically connected.
+
+**Proof.** The [[node:unitary_shimura.algebraic_imaginary_centralizer|ordered cocharacter theorem]]
+gives $Z_G(c(u))=L$ for $u>1$. Apply the Levi retraction and the smoothness lemma in the same
+realization. The kernel is smooth by its polynomial exponential coordinates. Smoothness and
+geometric connectedness of the respective factors pass to their product. $\square$
+
 **Lemma (the exponential centralizer).** Let $j:A\to G$ be a homomorphism from a split real
 torus to a smooth affine group, $H\in\operatorname{im}(dj_1)$, and $L=Z_G(\exp H)$. The
 differential image of $L(\mathbb R)$ in $G(\mathbb R)$ is $\ker(\operatorname{ad}H)$.
@@ -449,431 +467,138 @@ evaluation under a dominant functional vanishes precisely when every simple coro
 in it has value zero. Apply this to each root or its negative and use the displayed
 decomposition. $\square$
 
-**Proposition.** Let \(G\) be a smooth affine real algebraic group, and
-let \(P\) and \(Q\) be smooth affine subgroups of \(G\).
-Suppose \(P\) is geometrically connected and \(Q\) is closed. If the differential image of
-\(P(\mathbb R)\) in \(\operatorname{Lie}(G(\mathbb R))\) is contained in
-the corresponding image of \(Q(\mathbb R)\), then \(P\subseteq Q\) as
-algebraic subgroups. If both subgroups are closed and geometrically connected,
-equality of the differential images implies \(P=Q\).
+**Lemma (closed subgroup inclusions and exponential curves).** Let $G$ be a smooth affine
+real algebraic group and $Q\subseteq G$ a closed subgroup. Suppose $K$ is a smooth
+geometrically connected affine subgroup of $G$. If a spanning family $X_1,\ldots,X_d$ of
+$\operatorname{Lie}(K(\mathbb R))$ has exponential lines in $Q(\mathbb R)$ under inclusion,
+then $K\subseteq Q$. In particular, for smooth $Q$, inclusion of the differential images
+implies $K\subseteq Q$. Equality of differential images implies equality for smooth
+geometrically connected closed subgroups.
 
-**Proof.** The exponential of \(P(\mathbb R)\) maps a neighbourhood
-of zero onto an open identity neighbourhood. By naturality of the
-exponential and the inclusion of differential images, each point of
-this neighbourhood has image in \(Q(\mathbb R)\). Let \(f\) be a global
-regular function on \(G\) vanishing on \(Q\). Its pullback to \(P\)
-vanishes on that identity neighbourhood. The coordinate algebra of a
-smooth geometrically connected affine real algebraic group is integral.
-A regular function on such a group that vanishes on a nonempty open
-subset of its real points vanishes identically. The pullback of \(f\)
-to \(P\) is therefore zero. The closed immersion \(Q\hookrightarrow G\)
-gives a factorization of \(P\hookrightarrow G\) through \(Q\). The
-factorization respects multiplication and the identity by cancellation
-of the monomorphism \(Q\hookrightarrow G\). If both groups satisfy the
-geometric connectedness hypothesis, the argument applies in both
-directions.
-\(\square\)
+If $Q$ is smooth and $u:\mathbb A^1_{\mathbb R}\to G$ satisfies $u(t)=\exp(tX)$ on real
+points, then $u$ factors through $Q$ precisely when $X$ lies in its differential image.
 
-**Proposition.** Let \(G\) be a smooth affine real algebraic group, and
-let \(s\in G(\mathbb R)\) have image \(\operatorname{diag}(w_1,\ldots,w_n)\)
-under a closed immersion \(G\hookrightarrow\operatorname{GL}_n\), where
-\(w_i\in\mathbb R^\times\) for every \(i\). The algebraic centralizer
-\(Z_G(s)\) is smooth over \(\mathbb R\).
+**Proof.** Multiplication of the exponentials of $t_i X_i$ has surjective differential at
+zero. Its image therefore contains an identity neighbourhood in $K(\mathbb R)$. Each regular
+equation of $Q$ vanishes there, hence on $K$ by Zariski density of a real open neighbourhood
+in a smooth geometrically connected real algebraic group. This proves the inclusion. Naturality
+of the exponential gives the assertion for differential images in each direction. For $u$,
+differentiate a factorization at zero for necessity. Conversely a lift of $X$ to the Lie
+algebra of $Q$ puts all real values of $u$ in $Q(\mathbb R)$. The equations of $Q$ pull back to
+polynomials vanishing on $\mathbb R$, so $u$ factors through $Q$. $\square$
 
-**Proof.** Put \(A=\mathcal O(G)\), and let \(\sigma\) be the
-endomorphism of \(A\) induced by conjugation by \(s\). For each pair
-\((i,j)\), let \(a_{ij}\in A\) be the corresponding matrix entry.
-Then \(\sigma(a_{ij})=(w_i/w_j)a_{ij}\). Over any commutative real
-algebra, a point lies in the centralizer if and only if its coordinate
-homomorphism vanishes on every \(a_{ij}\) for which \(w_i\ne w_j\).
+**Corollary (root curves in the filtration).** Let $A\hookrightarrow G$ have split Cartan
+differential image $\mathfrak a$ in a semisimple real Lie algebra. For the arbitrary parameter
+$\nu$ and ordered cocharacter of the imaginary-parameter filtration, $P$ contains both $A$
+and $L=Z_G(\exp H_\nu)$. For each root $\alpha$, choose $0\ne X_\alpha\in\mathfrak g_\alpha$
+and the algebraic curve $u_\alpha$ with real values $\exp(tX_\alpha)$. Then
+$$
+\begin{aligned}
+u_\alpha\text{ factors through }U &\iff b_\alpha>0,\\
+u_\alpha\text{ factors through }L &\iff b_\alpha=0,\\
+u_\alpha\text{ factors through }P &\iff b_\alpha\ge0 .
+\end{aligned}
+$$
 
-Let \(B\) be a commutative real algebra, let \(I\subseteq B\) satisfy
-\(I^2=0\), and let \(x_0\in Z_G(s)(B/I)\). By smoothness of \(G\),
-the coordinate homomorphism of \(x_0\) on \(A\) has a lift
-\(\phi\colon A\to B\). The homomorphisms \(\phi\circ\sigma\) and
-\(\phi\) agree modulo \(I\). Write \(d=\phi\circ\sigma-\phi\).
-Since \(d(A)\subseteq I\), one has \(d(x)d(y)=0\) for all
-\(x,y\in A\) and
-\[
-d(xy)=\phi(x)d(y)+d(x)\phi(y).
-\]
-Hence \(\phi+cd\) is an algebra homomorphism lifting the same point
-for every \(c\in\mathbb R\). If \(w_i\ne w_j\), choose
-\(c=(1-w_i/w_j)^{-1}\). The resulting lift vanishes on \(a_{ij}\)
-and preserves vanishing on every matrix entry that was already zero,
-since each matrix entry is an eigenvector of \(\sigma\).
-After finitely many such corrections, the lift vanishes on all the
-required entries and thus belongs to \(Z_G(s)(B)\). Its reduction
-equals \(x_0\) because the centralizer is a closed subgroup of \(G\).
-This proves formal smoothness. The centralizer is of finite presentation
-over \(\mathbb R\) because it is closed in the affine group \(G\) of
-finite type. It is therefore smooth.
-\(\square\)
-
-**Corollary.** In the specialization splitting for an imaginary
-parameter from the original split Cartan, the algebraic centralizer
-\(L=Z_G(\exp H_\nu)\) and the filtration group \(P\) are smooth.
-
-**Proof.** The split torus admits a diagonal realization in a faithful
-representation of \(G\). The exponential \(\exp H_\nu\) is in the
-image of its real points, so the proposition applies. The specialization
-kernel \(U\) is smooth by the preceding result on the radical.
-Since \(P\simeq U\times_{\mathbb R} L\) as a scheme over \(\mathbb R\),
-smoothness follows from stability under products.
-\(\square\)
-
-**Corollary.** For the specialization splitting, suppose the kernel
-\(U\) and the Levi \(L\) are smooth and geometrically connected. Then
-the filtration subgroup \(P\) is smooth and geometrically connected.
-
-**Proof.** The first projection from \(U\times_{\mathbb R} L\) is the
-base change of the structure morphism of \(L\), so it is smooth and
-geometrically connected. Composing it with the structure morphism of
-\(U\) preserves smoothness and geometric connectedness. For geometric
-connectedness, both morphisms are universally open by smoothness.
-Transport these properties through the specialization product
-isomorphism.
-\(\square\)
-
-**Proposition.** Let \(P_+\) and \(P_-\) be the two closed
-filtration subgroups for opposite weights \((m_i)\) and \((-m_i)\)
-in a closed matrix realization of \(G\). Let \(U_-\) be the kernel
-of specialization on \(P_-\). The multiplication morphism
-\[
-U_-\times_{\mathbb R}P_+\longrightarrow G
-\]
-is universally injective.
-
-**Proof.** Let \(B\) be a commutative real algebra. For a point of
-\(U_-(B)\), the \((i,j)\)-entry of its matrix agrees with the
-identity matrix if \(m_j\leq m_i\). For a point of \(P_+(B)\),
-that entry is zero if \(m_i<m_j\). The two conditions cover all
-entries and force any point of the intersection to have identity
-matrix. The closed immersion into the matrix group therefore gives
-\(U_-(B)\cap P_+(B)=\{1\}\).
-
-If \(u_1p_1=u_2p_2\), then \(u_2^{-1}u_1=p_2p_1^{-1}\) lies in
-this intersection. Thus \(u_1=u_2\) and \(p_1=p_2\). In particular,
-multiplication is injective on points over every field extension of
-\(\mathbb R\). The field-valued point criterion for universal
-injectivity gives the assertion.
-\(\square\)
-
-**Proposition.** Let \(k\) be an algebraically closed field, let
-\(G\) be an irreducible algebraic group over \(k\), and let
-\(U,P\subseteq G\) be algebraic subgroups. Suppose that multiplication
-\(f\colon U\times_k P\to G\) is dominant and is injective on the
-underlying scheme points. Then \(U\times_k P\) is irreducible.
-
-**Proof.** Write \(D=U\times_k P\). The closures of the images
-of the finitely many irreducible components of \(D\) cover \(G\),
-since \(f\) is dominant. By irreducibility of \(G\), one of these
-components, say \(C\), has dense image. If \(\xi\) is the generic
-point of \(C\), then \(f(\xi)\) is the generic point of \(G\).
-
-Fix a closed point \(x\) of \(C\), and let \(y\) be an arbitrary
-closed point of \(D\). Both are \(k\)-rational. There exist
-\(u_0\in U(k)\) and \(p_0\in P(k)\) such that
-\(a(u,p)=(u_0u,pp_0)\) carries \(x\) to \(y\).
-The automorphism \(b(g)=u_0gp_0\) of \(G\) satisfies
-\(f\circ a=b\circ f\). Since \(b\) fixes the generic point of
-\(G\), injectivity of \(f\) implies \(a(\xi)=\xi\).
-Consequently \(a\) preserves \(C=\overline{\{\xi\}}\), and
-\(y=a(x)\) belongs to \(C\). The closed points are dense in \(D\),
-so \(C=D\).
-\(\square\)
-
-**Proposition (opposite multiplication for a split Cartan element).**
-Let \(G\) be a smooth geometrically connected affine real algebraic
-group. Let \(j:A\hookrightarrow G\) be a closed split torus whose
-inclusion differential has image a Cartan subalgebra
-\(\mathfrak a\subseteq\mathfrak g=\operatorname{Lie}(G(\mathbb R))\),
-and suppose that \(\operatorname{ad}h\) is triangularizable over
-\(\mathbb R\) for every \(h\in\mathfrak a\). Fix
-\(H\in\mathfrak a\), and choose a faithful diagonal realization
-and an ordered cocharacter of \(A\) as in the
-[[node:unitary_shimura.algebraic_imaginary_centralizer|ordered cocharacter theorem]].
-Let \(P_+\) and \(P_-\) be the filtration subgroups for the
-integral weights and their negatives, respectively. Let \(U_+\)
-and \(U_-\) be their specialization kernels, and put
-\(L=Z_G(\exp H)\). Then multiplication
-\[
-\mu\colon U_-\times_{\mathbb R}P_+\longrightarrow G
-\]
-is dominant after every field extension of \(\mathbb R\).
-
-**Proof.** The opposite weights are obtained by composing the
-cocharacter with inversion on \(\mathbb G_m\); the real
-exponential weights change sign under \(H\mapsto-H\). The
-specialization kernels are smooth, and their differential images are
-\[
-\operatorname{im}(dU_-)=\sum_{\alpha(H)<0}\mathfrak g_\alpha,
-\qquad
-\operatorname{im}(dU_+)=\sum_{\alpha(H)>0}\mathfrak g_\alpha.
-\]
-The algebraic specialization is split by \(L\). Its differential
-therefore gives
-\[
-\operatorname{im}(dP_+)=
-\operatorname{im}(dU_+)+\operatorname{im}(dL)
-=\sum_{\alpha(H)>0}\mathfrak g_\alpha+
-\ker(\operatorname{ad}H).
-\]
-Here every differential is that of the original inclusion into
-\(G\), and the last equality is the exponential centralizer
-differential lemma. The diagonal Cartan action lemma puts every
-generalized weight space of value zero on \(H\) in this kernel.
-Every weight of negative value occurs in \(\operatorname{im}(dU_-)\),
-and every weight of positive value occurs in
-\(\operatorname{im}(dU_+)\). The generalized weight decomposition
-thus gives
-\[
-\operatorname{im}(dU_-)+\operatorname{im}(dP_+)=\mathfrak g.
-\]
-
-The map on the product of the two real Lie algebras obtained by
-exponentiating and multiplying has differential at zero equal to the
-sum of the two inclusion differentials. It is surjective, so the
-submersion theorem gives an open identity neighbourhood in the real
-image of \(\mu\). Since \(G\) is smooth and geometrically connected,
-a regular function vanishing on such a neighbourhood is zero.
-Consequently the homomorphism of affine coordinate algebras induced by
-\(\mu\) is injective. Tensoring with a field extension of \(\mathbb R\)
-preserves this injection and hence preserves dominance.
-\(\square\)
-
-**Corollary (geometric connectedness).** The algebraic centralizer
-\(L=Z_G(\exp H)\) is
-geometrically connected under the hypotheses of the preceding
-proposition.
-
-**Proof.** Let \(k\) be any algebraically closed extension of
-\(\mathbb R\). The group \(G_k\) is irreducible. The preceding
-propositions show that \(\mu_k\) is dominant and injective on scheme
-points. Hence \((U_-)_k\times_k(P_+)_k\) is irreducible. The
-projection to \((P_+)_k\) is surjective, with section obtained from the
-identity of \((U_-)_k\). The specialization projection
-\((P_+)_k\to L_k\) is also surjective by its section. It follows that
-\(L_k\) is irreducible and in particular connected.
-
-For an arbitrary field extension \(B/\mathbb R\), the morphism
-\(L_{\overline B}\to L_B\) is surjective. Connectedness therefore
-descends from \(L_{\overline B}\) to \(L_B\), proving geometric
-connectedness.
-\(\square\)
-
-**Corollary (the original regular torus).** Retain the hypotheses on
-\(G\), \(A\), and \(\mathfrak a\) in the preceding proposition.
-Let \(\Phi\) be the set of nonzero roots of \(\mathfrak a\).
-If \(H\in\mathfrak a\) satisfies \(\alpha(H)\ne0\) for every
-\(\alpha\in\Phi\), then
-\[
-Z_G(\exp H)=A
-\]
-as closed subgroup schemes of the original \(G\). No nondegeneracy
-of the Killing form of \(\mathfrak g\) is assumed.
-
-**Proof.** The ordered diagonal realization differentiates to an
-injective matrix Lie homomorphism carrying \(H\) to a real diagonal
-matrix. The regular Lie centralizer corollary gives
-\(\ker(\operatorname{ad}H)=\mathfrak a\). The exponential
-centralizer differential lemma therefore identifies the differential
-image of \(Z_G(\exp H)\) with \(\mathfrak a\).
-
-The algebraic centralizer is smooth by the split-torus exponential
-smoothness theorem and geometrically connected by the preceding
-corollary. Algebraic subgroup inclusion from differential inclusion
-gives \(Z_G(\exp H)\subseteq A\). The original torus inclusion
-factors through \(Z_G(\exp H)\) by the split-torus exponential
-comparison. Thus \(A\subseteq Z_G(\exp H)\), proving equality.
-\(\square\)
-
-**Corollary.** Retain the split Cartan hypotheses of the preceding
-corollary. The centralizer in the real-point group of the
-exponentials of all elements of the split Cartan is the group of
-real points of the original split torus.
-
-**Proof.** A finite union of proper real root hyperplanes cannot
-contain the Cartan. Choose a Cartan element outside their union.
-The preceding corollary applied to that element bounds the centralizer
-by the real points of the torus. Conversely, each Cartan element comes
-from the tangent space of the split torus, and naturality of
-exponentiation puts its exponential in that torus. The torus
-is abelian, so its real points centralize every such exponential.
+**Proof.** The torus is abelian and $\exp H_\nu$ belongs to its real points, so
+$A\subseteq L\subseteq P$. Apply the lemma to the three smooth subgroups and their
+differential images in the imaginary-parameter filtration. The sign is that of
+$\alpha(H_\nu)$ by the [[node:unitary_shimura.imaginary_parameter_centralizer|coroot criterion]].
 $\square$
 
-**Corollary (filtration over the original torus).** Retain the
-hypotheses on \(G\), \(A\), and \(\mathfrak a\) in the opposite
-multiplication proposition, and suppose that
-\(\alpha(H)\ne0\) for every nonzero root \(\alpha\).
-There exist an ordered cocharacter of the original \(A\), a
-faithful diagonal realization, and its closed filtration subgroup
-\(P\subseteq G\), together with algebraic homomorphisms
-\(s:A\to P\) and \(p:P\to A\), such that
-\[
-j_P\circ s=j_A,\qquad p\circ s=\operatorname{id}_A,
-\]
-and \(s\circ p\) is the original block-diagonal specialization.
-Here \(j_A\) and \(j_P\) denote the original inclusions into
-\(G\). The group \(P\) is smooth and geometrically connected.
-For every commutative real algebra \(R\), the group \(P(R)\)
-is solvable.
+**Lemma (opposite multiplication).** In any closed matrix realization with integral weights
+$(m_i)$, let $P_+,P_-$ be the two opposite filtration subgroups and $U_+,U_-$ their
+specialization kernels. Multiplication $\mu:U_-\times_{\mathbb R}P_+\to G$ is universally
+injective. More generally, over an algebraically closed field $k$, if a multiplication
+$V\times_k Q\to G'$ of algebraic subgroups is dominant and injective on scheme points and
+$G'$ is irreducible, then $V\times_k Q$ is irreducible.
 
-**Proof.** Choose the ordered diagonal cocharacter from the original
-split torus. For every real unit \(u>1\), its centralizer is
-\(Z_G(\exp H)=A\), by the regular centralizer corollary.
-The algebraic specialization splitting therefore gives precisely
-the asserted section and projection onto the original torus.
-The specialization kernel is smooth. The isomorphism of schemes
-\(U\times_{\mathbb R}A\simeq P\) proves smoothness of \(P\).
-Dominance and universal injectivity of opposite multiplication imply
-that \(P\) is geometrically irreducible, by the argument in the
-geometric connectedness corollary. In particular, \(P\) is
-geometrically connected.
+**Proof.** Over every commutative real algebra the conditions defining $U_-$ and $P_+$
+force their intersection to be the identity. Indeed, entries with $m_i\ge m_j$ of a point
+in $U_-$ are those of the identity, and $P_+$ forces the other entries to vanish. Comparing
+$u_1p_1=u_2p_2$ proves injectivity on all algebra-valued points.
 
-On \(R\)-valued points, the kernel consists of matrices equal to
-the identity outside entries with strictly positive weight difference.
-Commutators successively raise the lower bound on those differences.
-Since the finite set of weights is bounded, the derived series of
-the kernel terminates. The quotient embeds in the abelian group
-\(A(R)\), so \(P(R)\) is solvable. \(\square\)
+For the second assertion, dominance and the finite number of components give a component
+whose generic point maps to the generic point of $G'$. This preimage is unique by
+injectivity. Left translation in $V(k)$ and right translation in $Q(k)$ act on the product
+and induce translations on $G'$ fixing its generic point. Hence these translations preserve
+the component. They act transitively on the closed points of $V\times_k Q$, so the component
+contains every closed point and equals the product. $\square$
 
-**Corollary.** Suppose specialization of a cocharacter filtration
-subgroup \(P\) factors as \(P\to A\to P\), where \(A\) is a
-split torus. For every commutative real algebra \(D\), the group
-\(P(D)\) is solvable.
+**Proposition (the centralizer of a split Cartan element).** Let $G$ be a smooth geometrically
+connected affine real algebraic group. Suppose a closed split torus $A$ has differential
+image a Cartan subalgebra $\mathfrak a$ of $\mathfrak g=\operatorname{Lie}(G(\mathbb R))$,
+and $\operatorname{ad}h$ is triangularizable on $\mathfrak g$ for each $h\in\mathfrak a$.
+For $H\in\mathfrak a$, take the ordered
+realization and the two opposite filtrations above. Then $\mu$ is dominant after every
+field extension of $\mathbb R$, and $L=Z_G(\exp H)$ is geometrically connected. If every
+nonzero weight $\alpha$ satisfies $\alpha(H)\ne0$, then $L=A$ as subgroup schemes of $G$.
+The centralizer of $\exp(\mathfrak a)$ in $G(\mathbb R)$ is $A(\mathbb R)$.
 
-**Proof.** Write \(U\) for the kernel of specialization. In the
-faithful matrix representation defining the filtration, every
-\(x\in U(D)\) is the identity plus a matrix supported on the pairs
-with positive weight difference. For each integer \(r\geq1\), let
-\(U_r(D)\) consist of the elements whose difference from the identity
-has all its nonzero entries at weight differences at least \(r\).
-Multiplication of matrices adds their lower bounds on weight
-differences. The identity \(x^{-1}-1=-(x-1)x^{-1}\) and the
-nonnegative weight bound for \(x^{-1}\) show that \(U_r(D)\) is
-closed under inversion. The identity
-\((xy-1)=(x-1)y+(y-1)\) gives closure under multiplication.
+**Proof.** Group the generalized weight spaces according to the sign of their value on $H$.
+The differential formulas for $U$, $L$ and the split projection identify the negative sum
+with the image of $dU_-$ and the zero and positive sums with the image of $dP_+$. Thus
+$d\mu$ at the identity is surjective. The real submersion theorem places a nonempty open
+set in its image. By real Zariski density $\mu^*$ is injective on affine coordinate
+algebras. Tensoring with any extension field preserves injectivity and hence dominance.
 
-For \(x,y\in U_r(D)\), one has
-\[
-xyx^{-1}y^{-1}-1
-=\bigl((x-1)(y-1)-(y-1)(x-1)\bigr)x^{-1}y^{-1}.
-\]
-Thus \([U_r(D),U_r(D)]\subseteq U_{r+1}(D)\), since
-\(2r\geq r+1\). There are finitely many weights, so the derived
-series of \(U(D)\) terminates. The kernel of \(P(D)\to A(D)\) lies
-in \(U(D)\), and \(A(D)\) is abelian. Solvability of \(P(D)\)
-follows. \(\square\)
+Over any algebraically closed extension the smooth connected group $G$ is irreducible.
+The preceding lemma makes the source of $\mu$ irreducible. Projection onto $P_+$ and
+specialization from $P_+$ onto $L$ both admit sections, so $L$ is geometrically irreducible.
+For regular $H$, the zero weight sum is $\mathfrak a$ and the smooth groups $L,A$ are
+geometrically connected. Equality follows from their equal differential images. Choose such
+an $H$ outside the finite union of root hyperplanes. The centralizer of $\exp(\mathfrak a)$
+is then contained in $A(\mathbb R)$, and the opposite inclusion follows from commutativity
+of $A$ and naturality of the exponential. $\square$
 
-**Definition.** Let \(G\) be a split real algebraic group with
-split Cartan torus \(A\). For each root \(\alpha\), choose a nonzero
-root vector \(X_\alpha\) and an algebraic curve
-\(u_\alpha\colon\mathbb A^1_{\mathbb R}\to G\) with real values
-\(u_\alpha(t)=\exp(tX_\alpha)\). For a set of roots \(R\), the
-closed subgroup generated by \(A\) and the curves indexed by \(R\)
-is the least closed subgroup scheme of \(G\) through which the
-inclusion of \(A\) and all \(u_\alpha\) for \(\alpha\in R\) factor.
+**Corollary (solvability of the filtration subgroup).** Whenever specialization factors
+through a split torus, $P(B)$ is solvable for every commutative real algebra $B$.
+In the regular case of the preceding proposition, the section $s:A\to P$ satisfies
+$j_Ps=j_A$ for the original inclusions into $G$. The retraction $p:P\to A$ satisfies
+$ps=1$ and $sp=r$, and $P$ is smooth and geometrically connected.
 
-**Proposition.** Suppose \(K\subseteq G\) is a smooth geometrically
-connected closed subgroup through which \(A\) factors. If the
-differential of the inclusion of \(K\) has image
-\[
-\mathfrak a\oplus\bigoplus_{\alpha\in R}\mathfrak g_\alpha,
-\]
-then \(K\) is the closed subgroup generated by \(A\) and the curves
-indexed by \(R\).
+**Proof.** In the algebra of matrices preserving the weight filtration let $J_t$ consist
+of matrices supported on entries with $m_i-m_j\ge t$. Then $J_tJ_h\subseteq J_{t+h}$
+and $J_t=0$ for all large $t$. Thus $1+J_1$ is a nilpotent group since
+$[1+J_t,1+J_h]\subseteq1+J_{t+h}$ for $t,h\ge1$, by reduction modulo $J_{t+h}$.
+The kernel of $P(B)\to A(B)$ lies in $1+J_1$, and the image is abelian. In the regular
+case the Levi retraction has target $L=A$. Its product description and the smoothness
+and geometric connectedness of $U$ and $A$ give the last assertion. $\square$
 
-**Proof.** For \(\alpha\in R\), choose a tangent vector of \(K\)
-mapping to \(X_\alpha\). Naturality of the exponential shows that
-every real value of \(u_\alpha\) belongs to \(K(\mathbb R)\).
-Each regular equation of \(K\) pulls back along \(u_\alpha\) to a
-polynomial vanishing on \(\mathbb R\). Hence \(u_\alpha\) factors
-through \(K\) as an algebraic morphism.
+**Proposition (generation by root groups).** Let $G$ be split with split Cartan torus $A$,
+and let $R$ be a set of roots. For each $\alpha\in R$ choose a nonzero root vector and its
+algebraic exponential curve $u_\alpha$. A smooth geometrically connected closed
+$K\subseteq G$ containing $A$ and with differential image
+$\mathfrak a\oplus\bigoplus_{\alpha\in R}\mathfrak g_\alpha$ is the least closed subgroup
+through which $A$ and all the $u_\alpha$ factor.
 
-Let \(Q\subseteq G\) be any closed subgroup through which \(A\) and
-the selected root curves factor. Lift the Cartan and the selected root
-spaces to the Lie algebra of \(K(\mathbb R)\) by the inclusion
-differential. This differential is injective, so the lifts span the
-Lie algebra of \(K(\mathbb R)\). Each lift of a Cartan vector has
-exponential line mapping into \(Q(\mathbb R)\), by naturality for the
-torus inclusion. Each lift of a selected root vector has the same
-property because its root space is one-dimensional and the prescribed
-curve factors through \(Q\). Choose a finite spanning family of lifts.
-The product of their exponential lines contains an open identity
-neighbourhood in \(K(\mathbb R)\) by the submersion theorem. Each
-regular equation of \(Q\) therefore vanishes on a nonempty open set of
-\(K(\mathbb R)\) and hence on \(K\). The inclusion of \(K\) factors
-through \(Q\), proving leastness.
-\(\square\)
+**Proof.** Each $u_\alpha$ factors through $K$ by the exponential-curve criterion. In any
+closed subgroup through which the selected curves and $A$ factor, the exponential lines of
+the Cartan and the chosen root vectors have their real values. Their lifts span
+$\operatorname{Lie}(K(\mathbb R))$, since each root space is one-dimensional. The closed
+subgroup inclusion lemma gives the assertion. $\square$
 
-**Corollary.** Suppose the imaginary part of \(\nu\) is dominant.
-Let \(I\) consist of the simple roots \(\beta\) for which
-\(\operatorname{Im}\nu(\beta^\vee)=0\), and put
-\[
-R_I=\{\alpha:\alpha^\vee\in
-\operatorname{span}_{\mathbb R}\{\beta^\vee:\beta\in I\}\}.
-\]
-The algebraic centralizer \(Z_G(\exp H_\nu)\) is generated by the
-original split torus and the root groups indexed by \(R_I\). The
-cocharacter filtration subgroup for the matched diagonal weights is
-generated by the same torus and the root groups indexed by
-\(\Phi^+\cup R_I\). These are the standard Levi and parabolic
-descriptions by generators. Both identifications hold for every
-choice of nonzero root vectors and their algebraic exponential curves.
+**Corollary (the standard Levi and parabolic).** For dominant $\operatorname{Im}\nu$, put
+$I=\{\beta\in\Pi:b_\beta=0\}$ and
+$R_I=\{\alpha:\alpha^\vee\in\operatorname{span}_{\mathbb R}\{\beta^\vee:\beta\in I\}\}$.
+The centralizer $L$ and the filtration subgroup $P$ are generated as closed subgroups by
+$A$ and the root groups for $R_I$ and $\Phi^+\cup R_I$, respectively.
 
-**Proof.** The centralizer and the filtration subgroup are smooth and
-geometrically connected. Their differential images are the Cartan
-together with the root spaces of zero and nonnegative imaginary
-coroot value, respectively. Dominance identifies the two root sets
-with \(R_I\) and \(\Phi^+\cup R_I\). Apply the proposition to each
-subgroup.
-\(\square\)
+**Proof.** Both groups are smooth and geometrically connected by the centralizer proposition
+and the specialization splitting. The dominant imaginary-part corollary identifies their
+differential images with the stated sums. Apply the generation proposition. $\square$
 
-**Corollary.** Let \(S\) be a set of distinct roots of a split
-semisimple Lie algebra over \(\mathbb R\), and let
-\(T\) be an endomorphism of \(V=\bigoplus_{\alpha\in S}\mathfrak g_\alpha\).
-Suppose that for each \(\alpha\in S\), the restriction of \(T\) to
-\(\mathfrak g_\alpha\) is multiplication by \(c_\alpha\in\mathbb R\).
-Then
-\[
-\det(T)=\prod_{\alpha\in S}c_\alpha.
-\]
+**Lemma (determinants on root spaces).** For a set $S$ of distinct roots of a split
+semisimple real Lie algebra, an endomorphism acting by $c_\alpha$ on
+$\mathfrak g_\alpha$ has determinant $\prod_{\alpha\in S}c_\alpha$ on
+$\bigoplus_{\alpha\in S}\mathfrak g_\alpha$. In particular, for $Y\in\mathfrak a$ the
+adjoint action of $\exp Y$ preserves the Lie image of $U$ with determinant
+$\exp(\sum_{b_\alpha>0}\alpha(Y))$, which is positive.
 
-**Proof.** The root spaces are independent, and each is one-dimensional.
-Choose a nonzero vector in each root space. These vectors form a basis
-of \(V\), and the matrix of \(T\) in that basis is diagonal with entries
-\(c_\alpha\). The determinant formula follows.
-\(\square\)
-
-**Corollary.** Retain the hypotheses and notation of the preceding
-proposition. For \(Y\in\mathfrak a\), the adjoint action of
-\(\exp Y\) preserves the image of \(\operatorname{Lie}(U(\mathbb R))\).
-Its determinant on that image is
-\[
-\det\!\left(\left.\operatorname{Ad}(\exp Y)\right|_{
-  \bigoplus_{\alpha\in\Phi_\nu^+}\mathfrak g_\alpha}\right)
-  = \exp\!\left(\sum_{\alpha\in\Phi_\nu^+}\alpha(Y)\right).
-\]
-In particular, its absolute determinant has the same value.
-
-**Proof.** If \(X\in\mathfrak g_\alpha\), then
-\([Y,X]=\alpha(Y)X\). Under the faithful matrix differential \(D\),
-this gives
-\[
-D(Y)D(X)=D(X)\bigl(D(Y)+\alpha(Y)1\bigr).
-\]
-Exponentiating the intertwining identity and using commutation of
-\(D(Y)\) with \(\alpha(Y)1\) gives
-\[
-e^{D(Y)}D(X)e^{-D(Y)}=e^{\alpha(Y)}D(X).
-\]
-The matrix realization takes \(\exp Y\) to \(e^{D(Y)}\) and
-intertwines the adjoint actions. Since \(D\) is
-injective, \(\operatorname{Ad}(\exp Y)\) acts on
-\(\mathfrak g_\alpha\) by \(e^{\alpha(Y)}\). Applying the determinant
-formula for the direct sum of root spaces gives the result.
-\(\square\)
+**Proof.** Nonzero vectors in the distinct one-dimensional root spaces form a basis of
+their sum. On each summand, $\operatorname{Ad}(\exp Y)=\exp(\operatorname{ad}Y)$ acts
+by $e^{\alpha(Y)}$. Take the product and apply the differential image formula for $U$.
+$\square$
 
 **Proposition (unipotent exponential).** If $U$ is a smooth unipotent real algebraic group,
 the Lie exponential $\operatorname{Lie}(U(\mathbb R))\to U(\mathbb R)$ is a diffeomorphism. In
@@ -915,8 +640,8 @@ Haar scaling factor of $c_p$ is $\exp(\sum_{\alpha\in S}\alpha(Y))$.
 
 **Proof.** Normality restricts conjugation by $p$ and by $p^{-1}$ to inverse algebraic
 morphisms of $N$. Differentiate $q(c_p(x))=f(p)q(x)f(p)^{-1}$. In the second assertion $dq_1$
-is injective, and $\operatorname{Ad}(\exp Y)$ acts by $e^{\alpha(Y)}$ on the one-dimensional
-root space $\mathfrak g_\alpha$. Take the product of these eigenvalues and apply the lemma.
+is injective, so the root-space determinant lemma gives the determinant of $d(c_p)_1$.
+Apply the Haar measure lemma.
 $\square$
 
 **Proposition (the modular character of a split extension).** Let $U,L,P$ be locally compact
@@ -966,88 +691,3 @@ root occurs with its negative. Thus $\operatorname{Ad}(\ell_Y)$ has determinant 
 lemma shows that conjugation by $\ell_Y$ preserves Levi Haar measure. Left invariance then
 gives $\Delta_L(\ell_Y)=1$. Substitution in the split-extension formula gives both identities.
 $\square$
-
-**Corollary.** Let \(G\) be a smooth affine real algebraic group, let
-\(A\hookrightarrow G\) be a closed split torus, and let \(H\) belong to
-the image of its differential. There exist a faithful algebraic
-representation of \(G\) and a cocharacter of \(A\) whose
-weight-filtration stabilizer has \(Z_G(\exp H)\) as the equalizer of
-specialization at zero and the identity. This equalizer admits the
-retraction of the preceding propositions. Multiplication induces an
-isomorphism of schemes \(U\times_{\mathbb R} Z_G(\exp H)\simeq P\), where
-\(P\) is the filtration stabilizer and \(U\) is the kernel of its
-specialization.
-
-**Proof.** Choose the diagonal realization and integral cocharacter
-given in [[node:unitary_shimura.algebraic_imaginary_centralizer]]. For
-every \(u>1\), the centralizer of the image of \(c(u)\) in \(G\) equals
-\(Z_G(\exp H)\) as a closed subgroup scheme. The splitting and
-multiplication propositions apply to this representation and cocharacter.
-\(\square\)
-
-**Proposition.** Let \(G\) be a smooth affine real algebraic group and
-let \(A\hookrightarrow G\) be a closed split torus whose differential
-identifies \(\operatorname{Lie}(A(\mathbb R))\) with a split Cartan
-subalgebra \(\mathfrak a\) of the semisimple real Lie algebra of \(G\).
-Let \(\nu\colon\mathfrak a\to\mathbb C\) be real-linear, and let
-\(H_\nu\in\mathfrak a\) be the dual of \(\operatorname{Im}\nu\) under the
-restriction of the Killing form. There exist a cocharacter of \(A\)
-and a faithful diagonal realization as in the preceding corollary
-whose closed filtration stabilizer \(P\) contains \(A\) and
-\(Z_G(\exp H_\nu)\). For every root \(\alpha\) of \(\mathfrak a\) and
-every nonzero root vector \(X_\alpha\), let
-\(u_\alpha\colon\mathbb A^1_{\mathbb R}\to G\) be the algebraic morphism
-whose real values are \(\exp(tX_\alpha)\). Let \(U\) be the kernel of
-specialization on \(P\). Then \(u_\alpha\) factors through \(P\) if and
-only if
-\[
-\operatorname{Im}\nu(\alpha^\vee)\geq 0.
-\]
-The morphism \(u_\alpha\) factors through \(U\hookrightarrow P\hookrightarrow G\)
-if and only if \(\operatorname{Im}\nu(\alpha^\vee)>0\).
-
-**Proof.** Use the diagonal realization in
-[[node:unitary_shimura.algebraic_imaginary_centralizer]]. Let \(w_i\) be
-the real diagonal weights of the exponential line of \(H_\nu\), and
-let \(m_i\) be the integral weights of the cocharacter. These weights
-satisfy \(m_i<m_j\) if and only if \(w_i<w_j\). The preceding
-corollary gives the inclusion of \(Z_G(\exp H_\nu)\) in \(P\), and
-the original split torus factors through this centralizer.
-
-Let \(D\) be the differential of the faithful matrix representation.
-Differentiation along the exponential line gives
-\(D(H_\nu)=\operatorname{diag}(w_i)\). The matrix of the bracket
-\([H_\nu,X_\alpha]=\alpha(H_\nu)X_\alpha\) shows that a nonzero entry
-of \(D(X_\alpha)\) at \((i,j)\) satisfies
-\(w_i-w_j=\alpha(H_\nu)\). Since \(D(X_\alpha)\ne 0\), its entries with
-\(m_i<m_j\) all vanish if and only if \(\alpha(H_\nu)\geq 0\).
-
-If these entries vanish, the matrix exponential
-\(\exp(tD(X_\alpha))\) preserves the weight filtration for every
-real \(t\). The equations for \(P\), pulled back along \(u_\alpha\),
-are polynomials that vanish for every real \(t\). Thus \(u_\alpha\)
-factors through \(P\). Conversely, factorization implies that the
-forbidden entries of \(\exp(tD(X_\alpha))\) vanish identically, and
-differentiation at zero gives their vanishing in \(D(X_\alpha)\).
-The sign comparison in
-[[node:unitary_shimura.imaginary_parameter_centralizer]] identifies the
-condition \(\alpha(H_\nu)\geq 0\) with the stated coroot inequality.
-
-For \(U\) the entries with \(m_i\leq m_j\) must agree with the
-identity matrix. If \(u_\alpha\) factors through \(U\), these entries
-are constant along the matrix exponential, so differentiation at
-zero gives their vanishing in \(D(X_\alpha)\). Since the differential
-is nonzero, the matrix weight formula then gives
-\(\alpha(H_\nu)>0\). Conversely, when \(\alpha(H_\nu)>0\),
-\(D(X_\alpha)\) has entries only at strictly greater row weights.
-Every positive power of \(D(X_\alpha)\) has the same vanishing
-property, since a product of strictly weight-raising matrices is
-strictly weight-raising. Such a matrix is nilpotent because there
-are finitely many weights. Its exponential therefore differs from
-the identity only at strictly greater row weights, so the real
-values of \(u_\alpha\) belong to \(U(\mathbb R)\). Since \(U\) is closed
-in \(G\), polynomial vanishing gives factorization of \(u_\alpha\)
-through \(U\). The sign comparison and the vanishing criterion for
-the coroot identify strict positivity on \(H_\nu\) with strict
-positivity of \(\operatorname{Im}\nu(\alpha^\vee)\).
-\(\square\)

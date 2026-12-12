@@ -77,9 +77,6 @@ variable [TopologicalSpace (CliffordAlgebra
     CliffordAlgebra.even (QuadraticMap.weightedSumSquares ℝ
       (fun _ : Fin (n + 1) ↦ (-1 : ℝ))) →ₐ[ℝ] Module.End ℂ F)
 
-local instance rightConverseCoordinateRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 include hx in
 set_option backward.isDefEq.respectTransparency false in

@@ -1,12 +1,18 @@
 # Preservation of the numbered results of ABPTV
 
-The reference revision is `c3863ce916cae85f3bc6f228628ff3afd87627e1`. The catalogue covers all fourteen paper sections. The original and experimental qualified names are identical in every row. The baseline distinguishes five entries without a principal Lean witness from the entries with witnesses.
+The reference revision is `c3863ce916cae85f3bc6f228628ff3afd87627e1`. The catalogue covers all fourteen paper sections. Every named witness of a numbered result retains its original qualified name. The baseline distinguishes five entries without a principal Lean witness from the entries with witnesses.
 
 The linked archive contains each original source module in full, including its universes, section variables, local instances, proofs and definitions. The declaration catalogue records the original name, the experimental name, the source signature, the source location and the module digest for every witness and every auxiliary declaration cited in the numbered text. [Original modules](reduction/baseline/statement-sources.zip) · [Declaration catalogue](reduction/baseline/declarations.json) · [Numbered entries](reduction/baseline/numbered-entries.json).
 
 The status beneath each heading reproduces the mathematical assessment at the reference revision. A theorem whose proof takes a mathematical input as an argument retains that input even when its Lean axiom report lists only the standard foundational axioms. [Direct and transitive admission records](reduction/baseline/admission-uses.json) · [Lean prerequisite paths](docs/knowledge/paper/lean-dependencies.json) · [Independent verification results](REDUCTION_PROGRESS.md).
 
 A written signature below is read in its original module context. In particular, the Section 8 reduction for Theorem 1.4 and the four explicit comparison hypotheses of Theorem 1.5 are declared before the displayed theorem command. [Context of Theorem 1.4](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem14.lean) · [Context of Theorem 1.5](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem15.lean).
+
+Theorem 1.4 and Theorem 1.5 compiled in both the reference and the reconstructed project. The kernel comparisons agree for all nine original mathematical declarations in their modules, including the universe parameters, binder names and kinds, defining terms of definitions, constants in the statement, and transitive axioms. [Before-and-after kernel expressions](reduction/verification/principal-theorems/comparison.json) · [Dependence on named premises](reduction/verification/principal-support/support.json).
+
+The independently compared written declarations agree in 356 of 570 cases. The original source modules preserve the surrounding section parameters. [Declaration-by-declaration comparison](reduction/current/statement-comparisons.json).
+
+All 122 named witnesses of the numbered results retain their original written statements. The compact edition withdraws 32 separately catalogued analytic results from the supplementary Section 8 developments. Each original proof is identified in the [Section 8 register](reduction/verification/proposition-8-1/supplementary-results.json).
 
 ## Definition 1.1 — Pseudospherical complementary series
 

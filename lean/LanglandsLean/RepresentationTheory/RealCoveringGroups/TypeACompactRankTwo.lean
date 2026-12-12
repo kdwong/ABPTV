@@ -27,10 +27,6 @@ local notation "X[" i "," j "]" => (Matrix.single i j (1 : ℝ) - Matrix.single 
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance typeACompactRankTwoRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 omit [FiniteDimensional ℝ E] in
 set_option backward.isDefEq.respectTransparency false in

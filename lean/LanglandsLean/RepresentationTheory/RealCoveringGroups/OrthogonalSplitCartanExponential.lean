@@ -54,9 +54,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
   [BoundarylessManifold I G] [T2Space G]
 
-local instance orthogonalSplitExpSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If a smooth matrix homomorphism identifies the infinitesimal Cartan

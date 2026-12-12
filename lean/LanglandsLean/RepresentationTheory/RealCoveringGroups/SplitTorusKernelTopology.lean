@@ -42,9 +42,6 @@ local instance torusKernelLieGroup (T : Grp (Over S)) [IsAffine T.X.left]
   realPoints_lieGroup T.X.left
 local instance torusKernelT2 (T : Grp (Over S)) [IsAffine T.X.left] :
     T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left
-local instance torusKernelRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section Kernel
 

@@ -46,9 +46,6 @@ local notation "W[" A "," K "]" =>
   ↥(K ⊓ Subgroup.normalizer (A : Set _)) ⧸ Subgroup.subgroupOf A (K ⊓ Subgroup.normalizer (A : Set _))
 
 local instance typeBPairedRootFinite : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ U)
-local instance typeBPairedRootRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 private local instance (priority := 2000) : TopologicalSpace Mat :=
   let N : NormedAddCommGroup Mat := inferInstance

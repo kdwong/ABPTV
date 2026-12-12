@@ -1,0 +1,266 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "method": "Comment-masked declaration text with whitespace collapsed; top-level command boundaries retained.",
+  "definitions": [
+    {
+      "name": "Langlands.RealCoveringGroups.CompactMultiplicity",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.CompactType",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.DetectsSphericalUnitarity",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.DetectsUnitarity",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.HasDistinguishedJointTypeSubquotient",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.HasRepresentationLevelAtMost",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsAssociatedSplitLinearGroup",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsBorelPositiveSystem",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsConnectedLieGroupDoubleCover",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsFineCompactType",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsMetaplecticRankOneMap",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsNormalizedHermitianForm",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsPetiteCompactType",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsPetiteWeylRepresentation",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsPseudosphericalCompactType",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsPseudosphericalMType",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsPseudosphericalRepresentation",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsTypeCMetaplecticPetiteTable",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.associatedDualRootDatum",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.associatedDualScaling",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.associatedRootDatum",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.associatedScaling",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.associatedSplitLinearGroup",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.borelThetaIntersection",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.cartanFixedSubgroup",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.compactCartanIntersection",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.compactMultiplicityRepresentation",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.complementarySeries",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.distinguishedComplementarySeries",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.distinguishedJointConstituent",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.distinguishedJointRepresentation",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalCompactNormalizerWeylEquiv",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.originalNormalizerTypeEquiv",
+      "source_file_identical": true,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": false
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.petiteCompactTypes",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    },
+    {
+      "name": "Langlands.RealCoveringGroups.petiteWeylConstituents",
+      "source_file_identical": false,
+      "declaration_text_identical": true,
+      "earlier_compiled_comparison": true
+    }
+  ],
+  "current_source_sha256": {
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean": "17f11e96abd929576812cd852fdcd843c8ea1fca3b08b8ea976f203569f9d1bc",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean": "1eabc9b2e71a64d53abfad118af4f3e62138be9d98634795d2a9c25681f9bd3c",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CentralDoubleCover.lean": "e5662cab369a26660d4c38731935b888c792ba2c6b3569de143f467539afd2b2",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ChosenDistinguishedConstituent.lean": "aa08dde254d5d287e8362d30344a2cb3ed5e8a1b0adfc3e7a4ef78bbca737a31",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactMultiplicityWeylAction.lean": "0dff0c7c57c153c6e26b4c31a0ff260d79c2bc59fee183e8add2e123d3229b7f",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypeLevel.lean": "ba22e6ae93c1bd7d2876773f92fe87344c2f2f9941ae45cf4f675c844c9a2d25",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactTypes.lean": "8823ecfe64d79952d205d21e819bf974e751fe1dec755a090ce318982a6d5a2b",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactUnitarityDetection.lean": "0bd77d9fe498cf96d93f142fb79b8afe4e796e49dfda20d9b6e9442bb01dc78c",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplementarySeries.lean": "25c6dd87424895e701b5160ef71f2f37144e565c9be614595777f6b8bb609ba6",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedConstituentActions.lean": "6a66d46beccbba4cc7936ab7bca44b9e51a6dff99a01c658a697a17dcb4bd461",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedInducedConstituent.lean": "7bbcaf0f76c1f17abb46b90d439cde9e5f36e52166c98eb3356def12421e46dd",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedDistinguishedHarishChandra.lean": "ca43b585a83e6d10737e344624a04d374f5a29f905c775959c706627708ed15c",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Notation.lean": "9775ecdafb2a5a623a66b21241c3d5480c7d123b43637daa4088079f2b01e16c",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalNormalizerTypeCorrespondence.lean": "db5a293208e35b11f96159161c2a941d480773375ef83e95f49e29644b54a07c",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteTypeSets.lean": "a58562091b9b335cba3db7c18c6f55e8dc53e35a0d94d9724b6d0eed927d964a",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteWeylRepresentations.lean": "605d5436819f88cc94e3f801ab537d2b3aedfb3600dd35c388e67b434898d209",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PrincipalSeriesUnitarityDetection.lean": "7d6c5b116e8c3583a5e538d533faf2e1f3f50f7ffd9782a833522a3e0c201026",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalTypes.lean": "3839445b89ce385142a020ff9a7c9baa666b7106ba402630afcc7c895ad6de36",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneCoverFactorization.lean": "cde0e97465a3e7b6dbc623957f1abf57d72819465af720690eab747b42c2a703",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RootParameters.lean": "cf41da7aafbdf38799af8a1be67453430499397c4a3e7765bfe6e1e6bbc48d37",
+    "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCMetaplecticTableStatement.lean": "839fb642d537639bb338643194b9f44a128b2438f4f00db3500f86f3e8cbd87b"
+  },
+  "scope": "All 39 numbered definition and abbreviation declarations, including their bodies.",
+  "surrounding_context_command_changes": [],
+  "surrounding_context_command_pattern": "^[+-]\\s*(?:variable\\b|include\\b|omit\\b|namespace\\b|section\\b|end(?:\\s|$)|open\\b|attribute\\b|local\\s+notation\\b|notation\\b|scoped\\b|macro\\b|syntax\\b)"
+}

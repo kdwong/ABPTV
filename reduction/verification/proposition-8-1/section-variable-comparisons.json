@@ -1,0 +1,16 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "declarations": {
+    "Langlands.RealCoveringGroups.surjective_complexifiedPiFactorProjections": {
+      "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductLieProjections.lean",
+      "reference_source_sha256": "560776374b5912a00088ed1b852f3b14cac3c2becd37bc8fd714ebbc7cd2e002",
+      "reconstructed_source_sha256": "a1feb092f37c8274a6ad15fa374ae87099beb5291abe25a3692fef4a0e6f349d",
+      "reference_header_sha256": "e4765a8c0e24caf2e85a39741d6c9cbc3e8a3d5f07372a728baf4b2bb981e9ba",
+      "reconstructed_header_sha256": "d4cc9e33f09d94154632b2cd94305d71014d7ebe6060965ba2d24b05a1368586",
+      "reference_lean_artifact_sha256": "845bc66cbfdd8531471756cd976141eadd1fba6f9d5d8c6e09b3875acd02d7d6",
+      "reconstructed_lean_artifact_sha256": "0cf3a8cfefdd3d7878452820a1b2dc09e4958f4a0c7beb6e3ecf6583e737735f",
+      "same_universe_parameters": true,
+      "compiled_types_equal_up_to_binder_names": true
+    }
+  }
+}

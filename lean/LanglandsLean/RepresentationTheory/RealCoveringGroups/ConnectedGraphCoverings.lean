@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.GraphIntegrationLocalDiffeomorph
 import LieGroups.CoveringGroup
 
@@ -18,9 +19,6 @@ open scoped Topology ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance graphCoverRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in

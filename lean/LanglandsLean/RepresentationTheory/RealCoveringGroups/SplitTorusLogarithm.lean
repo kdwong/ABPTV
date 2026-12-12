@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCartanFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialPower
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
@@ -24,13 +25,11 @@ set_option maxHeartbeats 1500000
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance torusLogOver (T : Grp (Over (Spec R))) : T.X.left.Over (Spec R) := ⟨T.X.hom⟩
-local instance torusLogGrpObj (T : Grp (Over (Spec R))) :
-    GrpObj (T.X.left.asOver (Spec R)) := T.grp
-local instance torusLogTopology (T : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ T.X) := realPointsTopology T.X.left
-local instance torusLogTopologicalGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left] :
-    IsTopologicalGroup (S ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)
+abbrev torusLogOver := fun T ↦ @RealGroupPoints.over T
+abbrev torusLogGrpObj := fun T ↦ @RealGroupPoints.groupObject T
+abbrev torusLogTopology := fun T ↦ @RealGroupPoints.topology T
+abbrev torusLogTopologicalGroup := fun T ↦ @RealGroupPoints.topologicalGroup T
+attribute [local instance] torusLogOver torusLogGrpObj torusLogTopology torusLogTopologicalGroup
 local notation "V" T:arg => (Fin (realPointsDimension (Over.left (Grp.X T))) → ℝ)
 local notation "Chart" T:arg => 𝓘(ℝ, V T)
 local instance torusLogCharts (T : Grp (Over (Spec R))) [IsAffine T.X.left]
@@ -39,11 +38,8 @@ local instance torusLogCharts (T : Grp (Over (Spec R))) [IsAffine T.X.left]
 local instance torusLogLieGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left]
     [Smooth (T.X.left ↘ Spec R)] : LieGroup (Chart T) ∞ (S ⟶ T.X) :=
   realPoints_lieGroup T.X.left
-local instance torusLogT2 (T : Grp (Over (Spec R))) [IsAffine T.X.left] :
-    T2Space (S ⟶ T.X) := realPoints_t2Space T.X.left
-local instance torusLogRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev torusLogT2 := fun T ↦ @RealGroupPoints.hausdorff T
+attribute [local instance] torusLogT2
 
 variable (T : Grp (Over (Spec R))) (hT : IsSplitTorus ℝ T)
   [IsAffine T.X.left] [Smooth (T.X.left ↘ Spec R)]

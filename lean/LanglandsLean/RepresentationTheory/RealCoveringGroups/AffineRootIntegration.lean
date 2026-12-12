@@ -49,11 +49,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [ChartedSpace H (points ℝ 𝔾 ℝ)] [LieGroup I ∞ (points ℝ 𝔾 ℝ)]
 
-local instance affineRootIntegrationLieGroupMinSmoothness :
-    LieGroup I (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance affineRootIntegrationTangentFiniteDimensional :
     FiniteDimensional ℝ (GroupLieAlgebra I (points ℝ 𝔾 ℝ)) := by

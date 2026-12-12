@@ -34,9 +34,6 @@ private theorem elementarySkewMatrix_doubleBracket
 
 variable {n : ℕ} {L : Type*} [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
 
-local instance coveredDoubleBracketRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "J" => Fin (n + 1)
 local notation "U" => (Fin 2 ⊕ Fin (Fintype.card J - 2)) ≃ J

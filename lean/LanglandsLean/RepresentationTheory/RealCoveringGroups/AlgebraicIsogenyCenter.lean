@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGeometry.SmoothReducedOverField
 import LanglandsLean.AlgebraicGeometry.RealPoints
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.EtaleCentralIsogeny
@@ -92,14 +93,10 @@ theorem isIso_of_etale_of_card_complexCenter_le (G H : Grp (Over (Spec RR)))
 
 local notation "RP" G:arg => (specOver ℝ ℝ ⟶ (Grp.X G))
 
-local instance isoComparisonOver (G : Grp (Over (Spec RR))) : G.X.left.Over (Spec RR) :=
-  ⟨G.X.hom⟩
-
-local instance isoComparisonGrp (G : Grp (Over (Spec RR))) :
-    GrpObj (G.X.left.asOver (Spec RR)) := G.grp
-
-local instance isoComparisonTopology (G : Grp (Over (Spec RR))) :
-    TopologicalSpace (RP G) := realPointsTopology G.X.left
+abbrev isoComparisonOver := fun G ↦ @RealGroupPoints.over G
+abbrev isoComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev isoComparisonTopology := fun G ↦ @RealGroupPoints.topology G
+attribute [local instance] isoComparisonOver isoComparisonGrp isoComparisonTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A homomorphism which is an isomorphism on underlying affine real

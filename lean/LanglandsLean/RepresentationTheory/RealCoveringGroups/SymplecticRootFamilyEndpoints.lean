@@ -55,10 +55,6 @@ variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [ChartedSpace HK (C.preimage K)] [LieGroup IK ∞ (C.preimage K)]
   [CompactSpace (C.preimage K)]
 
-local instance symplecticEndpointAmbientRegularity : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "𝔤" => GroupLieAlgebra IG G
 

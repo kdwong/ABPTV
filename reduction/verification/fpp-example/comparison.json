@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "2251aeb475757a8e2353aa84c0f1d371e43bb60bdbf523e95b50010e469db34e",
+  "original_hashes": 166,
+  "published_files_matching_experimental_baseline": 54,
+  "baseline": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "retired_paths_absent_from_baseline": 114,
+  "original_matched_additions": 13711,
+  "published_matched_additions": 2261,
+  "net_lines": 11450,
+  "percent": 83.50959083947195,
+  "retired_source_lines": 11736,
+  "general_proof_lines": 821,
+  "including_orthogonal_proof_lines": 971,
+  "verified_predicate": "Langlands.RealCoveringGroups.SphericalFPP",
+  "historical_and_published_section13_axiom": "Two different formulations; no equivalence certificate in the example.",
+  "historical_lean_build": "Recovered draft not fully verified.",
+  "historical_published_build": "The supplied metadata records a complete default Lake build of 11181 tasks at the experimental baseline revision.",
+  "source_counting_method": "Before: historical line matcher with autojunk disabled; after: Git diff added lines against the preceding publication; same 58 unrelated additions excluded from both."
+}

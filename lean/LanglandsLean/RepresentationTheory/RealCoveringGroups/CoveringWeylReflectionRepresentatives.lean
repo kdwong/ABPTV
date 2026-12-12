@@ -20,9 +20,6 @@ variable {E F Ghat G K : Type*}
 local notation "Lhat" => GroupLieAlgebra 𝓘(ℝ, E) Ghat
 local notation "L" => GroupLieAlgebra 𝓘(ℝ, F) G
 
-local instance coveringWeylReflectionRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance coveringWeylReflectionTangentFinite : FiniteDimensional ℝ Lhat :=
   inferInstanceAs (FiniteDimensional ℝ E)

@@ -17,9 +17,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] realVectorGroupChartedSpace realVectorGroupLieGroup
 
-private instance finiteSimpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance finiteSimpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- The componentwise Lie equivalence on a product of two Lie algebras. -/
 def lieEquivProdCongr {k L M L' M' : Type*} [CommRing k]

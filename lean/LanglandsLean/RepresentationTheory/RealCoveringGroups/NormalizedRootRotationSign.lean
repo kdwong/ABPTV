@@ -39,9 +39,7 @@ variable {EC HC C EG HG G : Type*}
   [BoundarylessManifold IG G] [T2Space G]
 
 local instance rootRotationSignLieGroupSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- Equal projected normalized generators give equality of the actual compact curves.
 

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.LinearAlgebra.StdBasis
@@ -137,14 +138,11 @@ theorem closure_cocharacterRealMap_neg_one_eq_squareOne_of_span
   have h := congrArg (Subgroup.map H.subtype) hm
   rwa [MonoidHom.map_closure, ← Set.range_comp, ← MonoidHom.range_eq_map, Subgroup.range_subtype] at h
 
-local instance projectedCartanSignOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-
-local instance projectedCartanSignGroup (G : Grp (Over (Spec R))) :
-    GrpObj (G.X.left.asOver (Spec R)) := G.grp
-
-local instance projectedCartanSignTopology (G : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ G.X) := realPointsTopology G.X.left
+abbrev projectedCartanSignOver := fun G ↦ @RealGroupPoints.over G
+abbrev projectedCartanSignGroup := fun G ↦ @RealGroupPoints.groupObject G
+abbrev projectedCartanSignTopology := fun G ↦ @RealGroupPoints.topology G
+attribute [local instance] projectedCartanSignOver projectedCartanSignGroup
+  projectedCartanSignTopology
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1300000 in

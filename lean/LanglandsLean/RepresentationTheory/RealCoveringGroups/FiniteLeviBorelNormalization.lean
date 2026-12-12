@@ -1,6 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieProjections
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import Mathlib.Topology.Algebra.Group.Pointwise
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPiProduct
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 
 /-! # Normalization for multiplication of the Levi inducing subgroups -/
 
@@ -10,8 +13,18 @@ open scoped ContDiff Manifold LieGroup
 
 namespace Langlands.RealCoveringGroups
 
-local instance finiteLeviBorelRegularity : ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
+
+/-- A vector character on a finite product is the sum of its coordinate restrictions. -/
+theorem vectorCharacter_pi_toAdd
+    {ι V : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup V]
+    {B : ι → Type*} [∀ i, Group (B i)]
+    (ℓ : (∀ i, B i) →* Multiplicative V) (b : ∀ i, B i) :
+    (ℓ b).toAdd = ∑ i, (ℓ (Pi.mulSingle i (b i))).toAdd := by
+  let c := MonoidHom.noncommPiCoprodEquiv.symm ℓ
+  have h := vectorCharacter_noncommPiCoprod_toAdd c.1 c.2 (MonoidHom.id _) b
+  rw [show MonoidHom.noncommPiCoprod c.1 c.2 = ℓ from
+    MonoidHom.noncommPiCoprodEquiv.apply_symm_apply ℓ] at h
+  exact h
 
 private theorem mfderiv_logarithm_comp_eq
     {E E' B B' A A' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -72,124 +85,73 @@ theorem positiveRootSum_restrict_of_product_covering_logarithmic_traces
     (∀ i (X : L' i), (∑ α ∈ r' i, α) (D' i X) =
       LinearMap.trace ℝ (L' i) (LieAlgebra.ad ℝ (L' i) X)) →
     ∀ i x, (∑ α ∈ r, α) (d i x) = (∑ α ∈ r' i, α) x := by
-  intro L L' D D' hsurj htrace htrace'
+  intro L L' D D' hsurj htrace htrace' i x
+  let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ E)
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let (i : ι) : CompleteSpace (E' i) := FiniteDimensional.complete ℝ (E' i)
-  let (i : ι) : FiniteDimensional ℝ (L' i) := inferInstanceAs (FiniteDimensional ℝ (E' i))
-  obtain ⟨c, hc, hcLie⟩ := exists_realLinearEquiv_piFactorProjections
-    𝓘(ℝ, E) (fun i ↦ 𝓘(ℝ, E' i)) hproj hinc
+  let (j : ι) : CompleteSpace (E' j) := FiniteDimensional.complete ℝ (E' j)
+  let (j : ι) : FiniteDimensional ℝ (L' j) := inferInstanceAs (FiniteDimensional ℝ (E' j))
+  obtain ⟨X, rfl⟩ := hsurj i x
+  let Lₚ := GroupLieAlgebra 𝓘(ℝ, E) (∀ j, B' j)
+  let η (j : ι) := LieGroups.homLieHom (Pi.evalMonoidHom B' j) (hproj j)
+  have hη (U V : Lₚ) (hUV : ∀ j, η j U = η j V) : U = V := by
+    let (j : ι) : T2Space (B' j) := by
+      let : T1Space (B' j) := ChartedSpace.t1Space (E' j) (B' j)
+      let : IsTopologicalGroup (B' j) := topologicalGroup_of_lieGroup 𝓘(ℝ, E' j) ∞
+      exact IsTopologicalGroup.t2Space_iff_one_closed.mpr isClosed_singleton
+    let : T2Space (∀ j, B' j) := inferInstance
+    have h (t : ℝ) : lieGroupExp (I := 𝓘(ℝ, E)) (t • U) =
+        lieGroupExp (I := 𝓘(ℝ, E)) (t • V) := by
+      funext j
+      change (Pi.evalMonoidHom B' j) (lieGroupExp (I := 𝓘(ℝ, E)) (t • U)) =
+        (Pi.evalMonoidHom B' j) (lieGroupExp (I := 𝓘(ℝ, E)) (t • V))
+      rw [lieGroupExp_naturality _ (hproj j), lieGroupExp_naturality _ (hproj j)]
+      change lieGroupExp (I := 𝓘(ℝ, E' j)) (η j (t • U)) =
+        lieGroupExp (I := 𝓘(ℝ, E' j)) (η j (t • V))
+      simp only [map_smul, hUV j]
+    have hderiv := congrArg (fun f : ℝ → (∀ j, B' j) ↦
+      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f 0 (1 : ℝ)) (funext h)
+    exact (mfderiv_lieGroupExp_smul_zero (I := 𝓘(ℝ, E)) U).symm.trans
+      (hderiv.trans (mfderiv_lieGroupExp_smul_zero (I := 𝓘(ℝ, E)) V))
   obtain ⟨g, _, hg, _, _⟩ := exists_real_complex_lieEquiv_of_localDiffeomorph
     𝓘(ℝ, E) 𝓘(ℝ, E) p hp
-  let e : (∀ i, L' i) ≃ₗ[ℝ] L := c.symm.trans g.toLinearEquiv
-  have heLie (X Y : ∀ i, L' i) : ⁅e X, e Y⁆ = e (fun i ↦ ⁅X i, Y i⁆) := by
-    change ⁅g (c.symm X), g (c.symm Y)⁆ = g (c.symm (fun i ↦ ⁅X i, Y i⁆))
-    rw [← g.map_lie]
-    apply congrArg g
-    apply c.injective
-    rw [c.apply_symm_apply]
-    funext i
-    rw [hcLie, c.apply_symm_apply, c.apply_symm_apply]
-  let C (i : ι) : L' i →L[ℝ] GroupLieAlgebra 𝓘(ℝ, E) (∀ j, B' j) :=
-    LieGroups.homLieDifferential (I := 𝓘(ℝ, E' i)) (J := 𝓘(ℝ, E)) (MonoidHom.mulSingle B' i)
-  have hD (i : ι) (X : L' i) : D (g (C i X)) = d i (D' i X) := by
-    have hcomp := LieGroups.homLieDifferential_comp (MonoidHom.mulSingle B' i) p
-      (hinc i) hp.contMDiff
-    have hX : g (C i X) = LieGroups.homLieDifferential (I := 𝓘(ℝ, E' i))
-        (J := 𝓘(ℝ, E)) (p.comp (MonoidHom.mulSingle B' i)) X :=
-      (hg (C i X)).trans (DFunLike.congr_fun hcomp X).symm
-    rw [hX]
+  obtain ⟨hdiag, hoff⟩ := factorProjectionDifferential_compositions
+    𝓘(ℝ, E) (fun j ↦ 𝓘(ℝ, E' j)) hproj hinc
+  let C := LieGroups.homLieHom (MonoidHom.mulSingle B' i) (hinc i)
+  have hbr (Y : Lₚ) : ⁅C X, Y⁆ = C ⁅X, η i Y⁆ := by
+    apply hη
+    intro j
+    rw [(η j).map_lie]
+    by_cases hji : j = i
+    · subst j
+      rw [show η i (C X) = X from hdiag i X]
+      exact (hdiag i _).symm
+    · rw [show η j (C X) = 0 from hoff i j hji X, zero_lie]
+      exact (hoff i j hji _).symm
+  let F := g.toLinearEquiv.toLinearMap.comp C.toLinearMap
+  let P := (η i).toLinearMap.comp g.symm.toLinearEquiv.toLinearMap
+  let ad := LieAlgebra.ad ℝ (L' i) X
+  have hPF : P.comp F = LinearMap.id := by
+    apply LinearMap.ext
+    intro Y
+    change η i (g.symm (g (C Y))) = Y
+    rw [g.symm_apply_apply]
+    exact hdiag i Y
+  have hAd : LieAlgebra.ad ℝ L (g (C X)) = F.comp (ad.comp P) := by
+    apply LinearMap.ext
+    intro Y
+    change ⁅g (C X), Y⁆ = g (C ⁅X, η i (g.symm Y)⁆)
+    rw [← hbr, g.map_lie, g.apply_symm_apply]
+  have hTraceAd : LinearMap.trace ℝ L (LieAlgebra.ad ℝ L (g (C X))) =
+      LinearMap.trace ℝ (L' i) ad := by
+    rw [hAd, LinearMap.trace_comp_comm', LinearMap.comp_assoc, hPF, LinearMap.comp_id]
+  have hcoord : g (C X) = LieGroups.homLieDifferential (I := 𝓘(ℝ, E' i)) (J := 𝓘(ℝ, E))
+      (p.comp (MonoidHom.mulSingle B' i)) X :=
+    (hg (C X)).trans (DFunLike.congr_fun (LieGroups.homLieDifferential_comp
+      (MonoidHom.mulSingle B' i) p (hinc i) hp.contMDiff) X).symm
+  have hD : D (g (C X)) = d i (D' i X) := by
+    rw [hcoord]
     exact mfderiv_logarithm_comp_eq (p.comp (MonoidHom.mulSingle B' i))
       (hp.contMDiff.comp (hinc i)) a (a' i) ha (ha' i) (d i) (hlog i) X
-  have heSum (X : ∀ i, L' i) : e X = ∑ i, g (C i (X i)) := by
-    change g (c.symm X) = _
-    rw [← map_sum]
-    apply congrArg g
-    have h := sum_factorLieDifferential_eq_self 𝓘(ℝ, E) (fun i ↦ 𝓘(ℝ, E' i))
-      hproj hinc (c.symm X)
-    simpa only [← hc, c.apply_symm_apply, C] using h.symm
-  have hlogD (X : ∀ i, L' i) : D (e X) = ∑ i, d i (D' i (X i)) := by
-    rw [heSum, map_sum]
-    exact Finset.sum_congr rfl fun i _ ↦ hD i (X i)
-  exact positiveRootSum_restrict_of_pi_logarithmic_traces e heLie D.toLinearMap
-    (fun i ↦ (D' i).toLinearMap) (fun i ↦ (d i).toLinearMap) r r' hlogD hsurj htrace htrace'
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- For multiplication of the factor inducing subgroups, the factorwise
-Cartan and logarithm comparisons and the Borel adjoint traces give
-the corresponding product identities. They make the same split Cartan
-maps intertwine the normalized inducing representations.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-theorem exists_normalizedInducingRepresentation_piProduct_split_of_factor_maps
-    {ι B M E A V : Type*} [Fintype ι] [Group B] [Group M]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace B] [ChartedSpace E B] [LieGroup 𝓘(ℝ, E) ∞ B]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [AddCommGroup V] [Module ℂ V]
-    {B' M' E' A' V' : ι → Type*} [∀ i, Group (B' i)] [∀ i, Group (M' i)]
-    [∀ i, NormedAddCommGroup (E' i)] [∀ i, NormedSpace ℝ (E' i)]
-    [∀ i, FiniteDimensional ℝ (E' i)] [∀ i, TopologicalSpace (B' i)]
-    [∀ i, ChartedSpace (E' i) (B' i)] [∀ i, LieGroup 𝓘(ℝ, E' i) ∞ (B' i)]
-    [∀ i, NormedAddCommGroup (A' i)] [∀ i, NormedSpace ℝ (A' i)]
-    [∀ i, AddCommGroup (V' i)] [∀ i, Module ℂ (V' i)]
-    (p : ∀ i, B' i →* B) (hp : ∀ i, ContMDiff 𝓘(ℝ, E' i) 𝓘(ℝ, E) ∞ (p i))
-    (hc : Pairwise fun i j ↦ ∀ x y, Commute (p i x) (p j y))
-    (q : ∀ i, M' i →* M) (hq : Pairwise fun i j ↦ ∀ x y, Commute (q i x) (q j y))
-    (m : B →* M) (m' : ∀ i, B' i →* M' i)
-    (hm : ∀ i b, m (p i b) = q i (m' i b))
-    (logA : B →* Multiplicative A) (logA' : ∀ i, B' i →* Multiplicative (A' i))
-    (hlogA : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, A) ∞ (fun b ↦ (logA b).toAdd))
-    (hlogA' : ∀ i, ContMDiff 𝓘(ℝ, E' i) 𝓘(ℝ, A' i) ∞ (fun b ↦ (logA' i b).toAdd))
-    (d : ∀ i, A' i →L[ℝ] A) (hlog : ∀ i b, (logA (p i b)).toAdd = d i (logA' i b).toAdd)
-    (δ : Representation ℂ M V) (δ' : ∀ i, Representation ℂ (M' i) (V' i))
-    (r : Finset (A →ₗ[ℝ] ℝ)) (r' : ∀ i, Finset (A' i →ₗ[ℝ] ℝ))
-    (ν : A →ₗ[ℝ] ℂ) :
-    let j := MonoidHom.noncommPiCoprod p hc
-    let Q := MonoidHom.noncommPiCoprod q hq
-    let f (i : ι) := LieGroups.homLieHom (p i) (hp i)
-    let D := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, A) (fun b ↦ (logA b).toAdd) (1 : B)
-    let D' (i : ι) := mfderiv 𝓘(ℝ, E' i) 𝓘(ℝ, A' i) (fun b ↦ (logA' i b).toAdd) (1 : B' i)
-    let L := GroupLieAlgebra 𝓘(ℝ, E) B
-    let L' (i : ι) := GroupLieAlgebra 𝓘(ℝ, E' i) (B' i)
-    let σ := externalPiTensorProduct (fun i ↦
-      normalizedInducingRepresentation (m' i) (logA' i) (δ' i) (r' i) (ν.comp (d i).toLinearMap))
-    let τ := (normalizedInducingRepresentation m logA δ r ν).comp j
-    (∀ i, Function.Injective (f i)) →
-    (Pairwise fun i k ↦ ∀ X Y, ⁅f i X, f k Y⁆ = 0) →
-    (iSupIndep fun i ↦ (f i).toLinearMap.range) →
-    ((⨆ i, (f i).toLinearMap.range) = ⊤) →
-    (∀ i, Function.Surjective (D' i)) →
-    (∀ X : L, (∑ α ∈ r, α) (D X) = LinearMap.trace ℝ L (LieAlgebra.ad ℝ L X)) →
-    (∀ i (X : L' i), (∑ α ∈ r' i, α) (D' i X) =
-      LinearMap.trace ℝ (L' i) (LieAlgebra.ad ℝ (L' i) X)) →
-    (∀ b, m (j b) = Q (fun i ↦ m' i (b i))) ∧
-    (∀ b, (logA (j b)).toAdd = ∑ i, d i (logA' i (b i)).toAdd) ∧
-    (∀ i x, (∑ α ∈ r, α) (d i x) = (∑ α ∈ r' i, α) x) ∧
-    (∀ (u : (externalPiTensorProduct δ').IntertwiningMap (δ.comp Q))
-        (v : Representation.IntertwiningMap (δ.comp Q) (externalPiTensorProduct δ')),
-        Function.LeftInverse v u →
-        ∃ (U : σ.IntertwiningMap τ) (R : Representation.IntertwiningMap τ σ),
-          U.toLinearMap = u.toLinearMap ∧ R.toLinearMap = v.toLinearMap ∧ Function.LeftInverse R U) := by
-  intro j Q f D D' L L' σ τ hf hcL hind hsup hD' htrace htrace'
-  classical
-  obtain ⟨a, ha, haLie⟩ := exists_factorLieLinearEquiv_of_independent_ranges f hf hcL hind hsup
-  have hlog' (i : ι) (X : L' i) : D (f i X) = d i (D' i X) :=
-    mfderiv_logarithm_comp_eq (p i) (hp i) _ _ hlogA (hlogA' i) (d i) (hlog i) X
-  have hD (X : ∀ i, L' i) : D (a X) = ∑ i, d i (D' i (X i)) := by
-    rw [ha, map_sum]
-    exact Finset.sum_congr rfl fun i _ ↦ hlog' i (X i)
-  let (i : ι) : FiniteDimensional ℝ (L' i) := inferInstanceAs (FiniteDimensional ℝ (E' i))
-  have hroot := positiveRootSum_restrict_of_pi_logarithmic_traces a haLie
-    D.toLinearMap (fun i ↦ (D' i).toLinearMap) (fun i ↦ (d i).toLinearMap)
-    r r' hD hD' htrace htrace'
-  have hmj (b : ∀ i, B' i) : m (j b) = Q (fun i ↦ m' i (b i)) := by
-    simp only [j, Q, MonoidHom.noncommPiCoprod_apply, Finset.map_noncommProd, hm]
-  have hlogj (b : ∀ i, B' i) : (logA (j b)).toAdd = ∑ i, d i (logA' i (b i)).toAdd := by
-    simp only [j, MonoidHom.noncommPiCoprod_apply, Finset.map_noncommProd, Finset.noncommProd_eq_prod,
-      toAdd_prod, hlog]
-  exact ⟨hmj, hlogj, hroot,
-    exists_normalizedInducingRepresentation_piProduct_split_of_cartan_maps
-      m m' logA logA' δ δ' r r' ν j Q (fun i ↦ (d i).toLinearMap) hmj hlogj hroot⟩
+  rw [← hD, htrace, htrace', hTraceAd] <;> rfl
 
 end Langlands.RealCoveringGroups

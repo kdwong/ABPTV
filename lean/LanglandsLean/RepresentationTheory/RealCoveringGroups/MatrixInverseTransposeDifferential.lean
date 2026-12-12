@@ -30,7 +30,7 @@ theorem mfderiv_comp_inv_linear
   let v : G → G := Inv.inv
   let Iₘ := 𝓘(ℝ, F)
   let : LieGroup I (minSmoothness ℝ 3) G :=
-    LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+    LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
   have hT : ContMDiff Iₘ Iₘ ∞ T := T.contDiff.contMDiff
   have hv : ContMDiff I I ∞ v := contMDiff_inv I ∞
   have h₁ := mfderiv_comp_apply_of_eq (I := I) (I' := I) (I'' := Iₘ)

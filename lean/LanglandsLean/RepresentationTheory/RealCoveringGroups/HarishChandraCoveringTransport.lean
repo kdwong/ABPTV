@@ -27,9 +27,6 @@ local notation "Iₖ" => 𝓘(ℝ, P)
 local notation "L₀" => GroupLieAlgebra I₀ G₀
 local notation "L₁" => GroupLieAlgebra I₁ G₁
 
-local instance transportMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 

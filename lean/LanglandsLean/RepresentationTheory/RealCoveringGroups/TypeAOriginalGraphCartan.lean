@@ -76,9 +76,6 @@ local instance (priority := 2000) typeAGraphCartanMatrixTopology : TopologicalSp
 
 local instance typeAGraphCartanMatrixComplete : CompleteSpace Mat := FiniteDimensional.complete ℝ _
 
-local instance typeAGraphCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The compatible graph differential identifies matrix conjugation
@@ -226,9 +223,7 @@ theorem typeAOriginalSpecialLinearGraph_comap_cartan
   let : CompleteSpace Vₛ := FiniteDimensional.complete ℝ _
   let : CompleteSpace (lieSubalgebraModelSubmodule (lieHomomorphismGraph φ)) :=
     FiniteDimensional.complete ℝ _
-  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out⟩
+  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
   let O : TopologicalSpace.Opens (Sℝ ⟶ G.X) := ⟨(C : Set _), isOpen_connectedComponent⟩
   have hC : IsLocalDiffeomorph (Iₐ G) (Iₐ G) ∞ (C.subtype : C → (Sℝ ⟶ G.X)) :=
     TauCeti.isLocalDiffeomorph_subtype_val (U := O)

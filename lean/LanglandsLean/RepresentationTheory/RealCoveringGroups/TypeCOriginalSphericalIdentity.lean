@@ -28,8 +28,6 @@ variable {E H G V S K V₀ V₁ V₂ D C : Type*}
 
 local notation "𝔤" => GroupLieAlgebra I G
 local instance : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ E)
-local instance : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 variable {n : ℕ}
 local notation "Idx" => Fin (n + 1)

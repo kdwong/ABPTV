@@ -257,9 +257,6 @@ variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
 
 end ComplexReflection
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {G E : Type*} [Group G] [TopologicalSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

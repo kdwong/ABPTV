@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRealPointCentralizer
 
 /-!
@@ -427,18 +428,13 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 local instance algebraicCentralizerSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
     Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
-local instance algebraicCentralizerTopology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
-local instance algebraicCentralizerCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance algebraicCentralizerLieGroup (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-local instance algebraicCentralizerT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance algebraicCentralizerMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev algebraicCentralizerTopology := fun Q ↦ @RealGroupPoints.topology Q
+abbrev algebraicCentralizerCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev algebraicCentralizerLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev algebraicCentralizerT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] algebraicCentralizerTopology algebraicCentralizerCharts
+  algebraicCentralizerLieGroup algebraicCentralizerT2
+local instance algebraicCentralizerMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 local instance algebraicCentralizerFiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))
@@ -484,6 +480,22 @@ theorem mem_algebraicCentralizer_exp_splitTorus
   rw [one_smul] at h
   rw [← h]
   exact mem_algebraicRealPointCentralizer_splitTorus j hA (p 1)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A split torus centralizes the exponential of each element of its tangent image. -/
+theorem splitTorus_le_algebraicCentralizer_exp
+    (P : Subobject G)
+    [IsAffine (P : Grp (Over S)).X.left] [Smooth (P : Grp (Over S)).X.hom]
+    (hP : IsSplitTorus ℝ (P : Grp (Over S))) (H : Tangent G)
+    (hH : H ∈ (LieGroups.homLieDifferential (I := Chart (P : Grp (Over S))) (J := Chart G)
+      (show (pt ⟶ (P : Grp (Over S)).X) →* (pt ⟶ G.X) from ((yonedaGrp.map P.arrow).app (op pt)).hom)).toLinearMap.range) :
+    P ≤ algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) H) := by
+  have h := mem_algebraicCentralizer_exp_splitTorus P.arrow hP H hH
+  rw [algebraicRealPointCentralizer, mem_subgroupSchemePoints_equalizer_iff] at h
+  apply Subobject.le_of_factors
+  apply equalizerSubobject_factors
+  apply Grp.hom_ext
+  exact h
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_diagonal_exp_line

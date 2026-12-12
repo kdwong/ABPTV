@@ -31,10 +31,6 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
@@ -100,7 +96,7 @@ theorem lieAdjoint_prescribedRootElement_upper_eq_sign_of_isNotG2 (α β : a.roo
     simpa only [if_pos hk, Real.sin_two_pi, Real.cos_two_pi, zero_smul, add_zero, sub_self,
       one_smul] using h
   · have h2 : ⁅Z, ⁅Z, v⁆⁆ = -v := hweights.2 hk
-    have hc : ⁅Z, ⁅Z, ⁅Z, v⁆⁆⁆ = -⁅Z, v⁆ := by rw [h2, lie_neg]
+    have hc : ⁅Z, ⁅Z, ⁅Z, v⁆⁆⁆ = -⁅Z, v⁆ := by rw [h2]; exact lie_neg Z v
     have h := lieAdjoint_lieGroupExp_smul_eq_of_cubic ρ hρ hρi Z v hc Real.pi
     change LieGroups.lieAdjoint (I := IG) (lieGroupExp (I := IG) (Real.pi • Z)) v = _
     rw [h, h2]
@@ -206,7 +202,7 @@ theorem pseudosphericalLinearAction_map_lie_of_involutive_endpoint_of_isNotG2
       dsimp only [W]
       simp only [smul_lie, lie_smul, smul_smul, h4]
       norm_num
-    have hc : ⁅W, ⁅W, ⁅W, Y⁆⁆⁆ = -⁅W, Y⁆ := by rw [hW2, lie_neg]
+    have hc : ⁅W, ⁅W, ⁅W, Y⁆⁆⁆ = -⁅W, Y⁆ := by rw [hW2]; exact lie_neg W Y
     have hr := lieAdjoint_normalizedRotation_eq_of_scaled_cubic hR hi ρ hρ hρi
       α (1 / 2) Y hc Real.pi
     change LieGroups.lieAdjoint (I := IK) (γ α (Real.pi * (1 / 2))) Y =
@@ -222,7 +218,7 @@ theorem pseudosphericalLinearAction_map_lie_of_involutive_endpoint_of_isNotG2
   · have h2 : ⁅Z, ⁅Z, X⁆⁆ = -X := by
       apply hdi
       simpa only [d.map_lie, map_neg, hZ, hX, LieAlgebra.ad_apply] using hweights.2 hk
-    have hc : ⁅Z, ⁅Z, ⁅Z, X⁆⁆⁆ = -⁅Z, X⁆ := by rw [h2, lie_neg]
+    have hc : ⁅Z, ⁅Z, ⁅Z, X⁆⁆⁆ = -⁅Z, X⁆ := by rw [h2]; exact lie_neg Z X
     have hAd (u : ℝ) :
         LieGroups.lieAdjoint (I := IK) (γ α u) X =
           X + Real.sin u • Y + (1 - Real.cos u) • ⁅Z, ⁅Z, X⁆⁆ := by

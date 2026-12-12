@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualTorusMapUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualGeometricCartanImages
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualAssociatedLatticeImage
@@ -31,27 +32,16 @@ local instance originalAssociatedImageCocharacterCommGroup (U : Grp (Over (Spec 
     [IsCommMonObj U.X] : CommGroup (CocharacterGroup R U) :=
   inferInstanceAs (CommGroup (𝔾ₘ R ⟶ U))
 
-local instance originalAssociatedImageOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalAssociatedImageGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalAssociatedImageTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalAssociatedImageSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalAssociatedImageChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalAssociatedImageLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalAssociatedImageT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalAssociatedImageSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalAssociatedImageOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalAssociatedImageGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalAssociatedImageTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalAssociatedImageSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalAssociatedImageChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalAssociatedImageLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalAssociatedImageT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalAssociatedImageOver originalAssociatedImageGrp
+  originalAssociatedImageTopology originalAssociatedImageSmooth originalAssociatedImageChartedSpace
+  originalAssociatedImageLieGroup originalAssociatedImageT2Space
 local instance originalAssociatedImageAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

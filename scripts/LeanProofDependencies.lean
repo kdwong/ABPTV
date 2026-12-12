@@ -23,7 +23,8 @@ def main (args : List String) : IO Unit := do
     fromJson? (← json.getObjVal? "arguments")
   let additional : Array String ← IO.ofExcept do
     fromJson? (← json.getObjVal? "additional_modules")
-  let imports := #[{ module := `LanglandsLean }] ++ additional.map fun name =>
+  let importRoot := (json.getObjValAs? String "import_root").toOption.getD "LanglandsLean"
+  let imports := #[{ module := importRoot.toName }] ++ additional.map fun name =>
     { module := name.toName }
   initSearchPath (← findSysroot)
   let env ← importModules imports {} (leakEnv := true)

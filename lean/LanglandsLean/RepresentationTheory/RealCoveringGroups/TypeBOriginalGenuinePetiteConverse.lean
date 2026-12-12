@@ -341,9 +341,6 @@ local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
 
 local instance originalConverseApplicationTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ EG)
-local instance originalConverseApplicationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance (priority := 2000) originalConverseApplicationMatrixTopology : TopologicalSpace Mat :=
   let N : NormedAddCommGroup Mat := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

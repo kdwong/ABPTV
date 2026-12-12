@@ -17,9 +17,6 @@ variable {E H G K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [Group G] [TopologicalSpace G]
   [ChartedSpace H G] [LieGroup I ∞ G] [Group K]
 
-local instance compactWeylMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance compactWeylTangentFinite : Module.Finite ℝ (GroupLieAlgebra I G) := by
   change Module.Finite ℝ E

@@ -18,9 +18,6 @@ open scoped SpecialOrthogonalCayley
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {n : ℕ} {L : Type*} [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
 

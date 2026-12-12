@@ -34,10 +34,6 @@ local notation "A" => specialLinearDiagonalCartan ι
 local notation "KC" => specialLinearOrthogonalSubgroup ι
 local notation "J" => (Fin 2 ⊕ β)
 
-local instance typeAPetiteTargetMinSmoothness : LieGroup I (minSmoothness ℝ 3) SLR :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 local notation "W[" j "]" => (⋀[ℂ]^j (ι → ℂ))
 local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
 local notation "L[" j "," x "]" => compactExteriorTensorOrbitSpan j x

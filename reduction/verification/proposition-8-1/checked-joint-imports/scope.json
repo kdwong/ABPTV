@@ -1,0 +1,27 @@
+{
+  "sampler": "The twenty original owning modules imported together. Current ordinary Lake artifacts with the corrected RootRotations module compiled from its complete guarded source.",
+  "root_rotation_sha256": "a0f960efd57b9a2c8f36a643df9e88d958102fc328ae79de7fd72823b5fd6a21",
+  "modules": [
+    "LanglandsLean.AlgebraicGroups.RootData.DynkinComponentIdeal",
+    "LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedRootDatum",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedWeylOperators",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenDistinguishedConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProduct",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionMultiplicity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypes",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplementarySeries",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullbackMonodromy",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductConstituents"
+  ],
+  "identical": 37
+}

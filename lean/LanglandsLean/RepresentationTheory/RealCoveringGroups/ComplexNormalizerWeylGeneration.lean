@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanChamberStabilizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
@@ -22,28 +23,19 @@ local notation "SC" => specOver ℝ ℂ
 local notation "L" => specOver ℝ (Polynomial ℝ)
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-local instance quotientGenerationOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=
-  ⟨X.X.hom⟩
-local instance quotientGenerationGrp (X : Grp (Over (Spec RR))) :
-    GrpObj (X.X.left.asOver (Spec RR)) := X.grp
-local instance quotientGenerationSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec RR) := h
-local instance quotientGenerationTopology (X : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left
-local instance quotientGenerationCharts (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=
-  realPointsChartedSpace X.X.left
+abbrev quotientGenerationOver := fun X ↦ @RealGroupPoints.over X
+abbrev quotientGenerationGrp := fun X ↦ @RealGroupPoints.groupObject X
+abbrev quotientGenerationSmooth := fun X ↦ @RealGroupPoints.smooth X
+abbrev quotientGenerationTopology := fun X ↦ @RealGroupPoints.topology X
+abbrev quotientGenerationCharts := fun X ↦ @RealGroupPoints.charts X
+attribute [local instance] quotientGenerationOver quotientGenerationGrp quotientGenerationSmooth
+  quotientGenerationTopology quotientGenerationCharts
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-local instance quotientGenerationLie (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left
-local instance quotientGenerationMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-local instance quotientGenerationT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :
-    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left
+abbrev quotientGenerationLie := fun X ↦ @RealGroupPoints.lieGroup X
+attribute [local instance] quotientGenerationLie
+abbrev quotientGenerationT2 := fun X ↦ @RealGroupPoints.hausdorff X
+attribute [local instance] quotientGenerationT2
 local instance quotientGenerationFiniteDimensional (X : Grp (Over (Spec RR)))
     [IsAffine X.X.left] [Smooth X.X.hom] : FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)

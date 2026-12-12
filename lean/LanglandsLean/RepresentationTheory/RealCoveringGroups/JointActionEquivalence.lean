@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators
 
 /-! # Conjugation of the joint action algebra by an intertwining equivalence -/
 

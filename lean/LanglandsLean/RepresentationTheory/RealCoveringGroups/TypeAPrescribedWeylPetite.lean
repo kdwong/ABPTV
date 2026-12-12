@@ -93,10 +93,6 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [Topologic
   [T2Space ↥(specialLinearOrthogonalSubgroup (Fin (n + 1)))]
   [CompactSpace ↥(specialLinearOrthogonalSubgroup (Fin (n + 1)))]
 
-local instance typeAPrescribedTargetRegularity : LieGroup I (minSmoothness ℝ 3) SLR :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance typeAPrescribedRepRealModule (μ : FDRep ℂ K) : Module ℝ μ :=
   Module.restrictScalars ℝ ℂ μ

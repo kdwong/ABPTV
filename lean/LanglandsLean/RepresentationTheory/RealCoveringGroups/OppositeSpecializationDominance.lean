@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialPower
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationProduct
@@ -27,10 +28,11 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 local notation "pt" => specOver ℝ ℝ
 
-local instance oppositeDominance_Over (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance oppositeDominance_GrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
-local instance oppositeDominance_Topology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
+abbrev oppositeDominance_Over := fun Q ↦ @RealGroupPoints.over Q
+abbrev oppositeDominance_GrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev oppositeDominance_Topology := fun Q ↦ @RealGroupPoints.topology Q
+attribute [local instance] oppositeDominance_Over oppositeDominance_GrpObj
+  oppositeDominance_Topology
 local instance oppositeDominance_Smooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
     Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
 
@@ -38,17 +40,10 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-local instance oppositeDominance_Charts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance oppositeDominance_LieGroup (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-
-local instance oppositeDominance_T2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance oppositeDominance_MinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev oppositeDominance_Charts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev oppositeDominance_LieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev oppositeDominance_T2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] oppositeDominance_Charts oppositeDominance_LieGroup oppositeDominance_T2
 local instance oppositeDominance_FiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))

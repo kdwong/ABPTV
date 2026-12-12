@@ -46,9 +46,6 @@ set_option quotPrecheck false in
 local notation "deleteType[" k "]" => (twoRowDeletionKernel (ι := J) k).toRepresentation.comp
   (typeACompactWeylEquiv (ι := J)).toMonoidHom
 
-local instance cayleyExhaustionRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 omit [LinearOrder J] in

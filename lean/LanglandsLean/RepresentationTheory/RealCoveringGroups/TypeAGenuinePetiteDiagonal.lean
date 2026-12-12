@@ -219,7 +219,7 @@ theorem contMDiff_typeADiagonal_subtype (j : J) : ContMDiff Iₐ (Iₗ j) ∞ (A
   exact (smooth_diagonalFromUnits (n := n) j).comp h
 
 local instance (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The orbit of the identity in the diagonal torus has Lie algebra

@@ -36,9 +36,6 @@ local notation "SO" => (Matrix.specialOrthogonalGroup Idx ℝ : Type _)
 local instance typeAGraphCompactMatrixComplete : CompleteSpace Mat :=
   FiniteDimensional.complete ℝ _
 
-local instance typeAGraphCompactRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3100000 in
@@ -215,9 +212,7 @@ theorem typeAOriginalSpecialLinearGraph_image_fixed_eq_compact
   let : CompleteSpace Vₛ := FiniteDimensional.complete ℝ _
   let : CompleteSpace (lieSubalgebraModelSubmodule (lieHomomorphismGraph φ)) :=
     FiniteDimensional.complete ℝ _
-  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out⟩
+  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
   let O : TopologicalSpace.Opens (Sℝ ⟶ G.X) := ⟨(C : Set _), isOpen_connectedComponent⟩
   have hC : IsLocalDiffeomorph (Iₐ G) (Iₐ G) ∞ (C.subtype : C → (Sℝ ⟶ G.X)) :=
     TauCeti.isLocalDiffeomorph_subtype_val (U := O)

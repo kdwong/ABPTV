@@ -352,10 +352,6 @@ variable {E H F B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {IC : ModelWithCorners ℝ F B} [TopologicalSpace (Matrix.specialOrthogonalGroup ι ℝ)]
   [ChartedSpace B (Matrix.specialOrthogonalGroup ι ℝ)]
 
-local instance typeAPlaneTargetMinSmoothness : LieGroup I (minSmoothness ℝ 3) SLR :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A normalized compact rotation whose root homomorphism integrates

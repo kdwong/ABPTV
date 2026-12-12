@@ -38,11 +38,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G] [T2Space G]
 
-local instance reductiveRootIntegrationLieGroupMinSmoothness :
-    LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance reductiveRootIntegrationTangentFiniteDimensional :
     FiniteDimensional ℝ (GroupLieAlgebra I G) := by

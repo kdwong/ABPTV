@@ -1,4 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsSmoothMatrixRepresentation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
@@ -23,32 +26,9 @@ local notation "RP" G:arg => (S ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance closureCentralizerOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
+  RealGroupPoints.smooth RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
 
-local instance closureCentralizerGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=
-  G.grp
-
-local instance closureCentralizerTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=
-  realPointsTopology G.X.left
-
-local instance closureCentralizerSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-
-local instance closureCentralizerCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
-
-local instance closureCentralizerLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=
-  realPoints_lieGroup G.X.left
-
-local instance closureCentralizerT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :
-    T2Space (RP G) := realPoints_t2Space G.X.left
-
-local instance closureCentralizerRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance closureCentralizerAlgebraicGroup (G : Grp (Over (Spec R)))
     [IsAffine G.X.left] [Smooth G.X.hom] : IsAlgebraicGroup G.X.left (Spec R) := by
@@ -84,41 +64,15 @@ theorem lie_eq_zero_of_mem_realSubgroupClosure_differential
     let p : RP Q →* RP G := ((yonedaGrp.map i).app (op S)).hom
     ⁅homLieDifferential (I := Chart Q) (J := Chart G) p Z, X⁆ = 0 := by
   intro p
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-  let : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (points ℝ G.X.left ℝ) :=
-    realPointsChartedSpace G.X.left
-  let : LieGroup (Chart G) ∞ (points ℝ G.X.left ℝ) := realPoints_lieGroup G.X.left
-  let : T2Space (points ℝ G.X.left ℝ) := realPoints_t2Space G.X.left
-  obtain ⟨n, ρ, hρi, hρc⟩ := exists_faithful_continuous_matrixRepresentation G.X.left
-  let M := Matrix (Fin n) (Fin n) ℝ
-  let : CompleteSpace M := FiniteDimensional.complete ℝ M
-  have hρ : ContMDiff (Chart G) 𝓘(ℝ, M) ∞ ρ :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom ρ hρc
-  let Fix : Subgroup (RP G) :=
-    { carrier := {x | lieAdjoint (I := Chart G) x X = X}
-      one_mem' := by
-        change lieAdjoint (I := Chart G) 1 X = X
-        rw [lieAdjoint_one, ContinuousLinearMap.id_apply]
-      mul_mem' := by
-        intro x y hx hy
-        change lieAdjoint (I := Chart G) x X = X at hx
-        change lieAdjoint (I := Chart G) y X = X at hy
-        change lieAdjoint (I := Chart G) (x * y) X = X
-        rw [lieAdjoint_mul, ContinuousLinearMap.comp_apply, hy, hx]
-      inv_mem' := by
-        intro x hx
-        change lieAdjoint (I := Chart G) x X = X at hx
-        change lieAdjoint (I := Chart G) x⁻¹ X = X
-        conv_lhs => rw [← hx]
-        rw [← ContinuousLinearMap.comp_apply, ← lieAdjoint_mul, inv_mul_cancel,
-          lieAdjoint_one]
-        rfl }
-  have hfix : lieSubalgebraSubgroup B ≤ Fix := by
-    apply (lieSubalgebraSubgroup_le_iff B Fix).mpr
+  obtain ⟨n, ρ, hρi, hρ⟩ := exists_faithful_smooth_realMatrixRepresentation G
+  let : CompleteSpace (Matrix (Fin n) (Fin n) ℝ) := FiniteDimensional.complete ℝ _
+  let F := Subgroup.centralizer (Set.range (fun t : ℝ ↦ lieGroupExp (I := Chart G) (t • X)))
+  have hfix : lieSubalgebraSubgroup B ≤ F := by
+    apply (lieSubalgebraSubgroup_le_iff B F).mpr
     intro Y hY
-    change lieAdjoint (I := Chart G) (lieExp Y) X = X
     rw [← lieGroupExp_eq_lieExp]
-    exact lieAdjoint_lieGroupExp_eq_self_of_lie_eq_zero_of_faithful ρ hρ hρi X Y (hX Y hY)
+    exact (mem_centralizer_exp_line_iff X _).mpr
+      (lieAdjoint_lieGroupExp_eq_self_of_lie_eq_zero_of_faithful ρ hρ hρi X Y (hX Y hY))
   have hpfix (q : RP Q) : lieAdjoint (I := Chart G) (p q) X = X := by
     apply sub_eq_zero.mp
     apply (Module.forall_dual_apply_eq_zero_iff ℝ _).mp
@@ -127,17 +81,10 @@ theorem lie_eq_zero_of_mem_realSubgroupClosure_differential
     let c : Γ(G.X.left, ⊤) :=
       G.X.hom.appTop ((Scheme.ΓSpecIso R).inv (ℓ X))
     have hc (x : RP G) : realPointsEvaluation G.X.left x c = ℓ X := by
-      have hx : x.left ≫ G.X.hom = 𝟙 (Spec R) := by
-        rw [Over.w x]
-        simp [specOver]
-      change (Scheme.ΓSpecIso R).hom (x.left.appTop (G.X.hom.appTop
-        ((Scheme.ΓSpecIso R).inv (ℓ X)))) = ℓ X
-      change (((Scheme.ΓSpecIso R).inv ≫ G.X.hom.appTop ≫ x.left.appTop) ≫
+      change (((Scheme.ΓSpecIso R).inv ≫ (G.X.hom.appTop ≫ x.left.appTop)) ≫
         (Scheme.ΓSpecIso R).hom) (ℓ X) = ℓ X
-      have hc' : G.X.hom.appTop ≫ x.left.appTop = 𝟙 _ := by
-        rw [← Scheme.Hom.comp_appTop, hx, Scheme.Hom.id_appTop]
-      rw [hc', Category.comp_id, Iso.inv_hom_id]
-      rfl
+      rw [← Scheme.Hom.comp_appTop, Over.w x]
+      simp [specOver]
     let b := a - c
     have hb (x : RP G) : realPointsEvaluation G.X.left x b =
         ℓ (lieAdjoint (I := Chart G) x X - X) := by
@@ -148,74 +95,17 @@ theorem lie_eq_zero_of_mem_realSubgroupClosure_differential
       rw [ha']
       exact congrArg (fun z : ℝ ↦ ℓ (lieAdjoint (I := Chart G) x X) - z) (hc x)
     have hb0 := (hvan b).mpr (fun x hx ↦ by
-      rw [hb, show lieAdjoint (I := Chart G) x X = X from hfix hx, sub_self, map_zero])
+      rw [hb, (mem_centralizer_exp_line_iff X x).mp (hfix hx), sub_self, map_zero])
     rw [← hb]
     exact eval_eq_zero_on_closure_points i b hb0 q
-  let g := i.hom.hom.left
-  let : g.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
-  let : IsMonHom (g.asOver (Spec R)) := by
-    change IsMonHom i.hom.hom
-    infer_instance
-  have hp : ContMDiff (Chart Q) (Chart G) ∞ p := contMDiff_realPointsMap Q.X.left g
-  let Y := homLieDifferential (I := Chart Q) (J := Chart G) p Z
-  have heq (t : ℝ) :
-      lieAdjoint (I := Chart G) (lieGroupExp (I := Chart G) (t • Y)) X = X := by
-    have he := lieGroupExp_naturality p hp (t • Z)
-    change p (lieGroupExp (I := Chart Q) (t • Z)) =
-      lieGroupExp (I := Chart G) (homLieDifferential (I := Chart Q) (J := Chart G) p (t • Z)) at he
-    rw [map_smul] at he
-    rw [← he]
-    exact hpfix _
-  let E := Fin (realPointsDimension G.X.left) → ℝ
-  let v : E := (⁅Y, X⁆ : Tangent G)
-  let x : E := X
-  have hd := hasDerivAt_realPoints_lieAdjoint_exp G.X.left Y X
-  rw [show (fun t : ℝ ↦ (lieAdjoint (I := Chart G) (lieGroupExp (I := Chart G) (t • Y)) X :
-    Fin (realPointsDimension G.X.left) → ℝ)) = fun _ ↦ X from funext heq] at hd
-  have h₁ : HasDerivAt (fun _ : ℝ ↦ x) v (0 : ℝ) := hd
-  have h₂ : HasDerivAt (fun _ : ℝ ↦ x) (0 : E) (0 : ℝ) := hasDerivAt_const 0 x
-  have hz : v = (0 : E) := h₁.unique h₂
-  exact hz
+  have hp : ContMDiff (Chart Q) (Chart G) ∞ p := realGroupHom_smooth i
+  apply lie_eq_zero_of_adjoint_exp_smul_fixed ρ hρ hρi
+  intro t
+  rw [← map_smul]
+  exact (congrArg (fun g : RP G ↦ lieAdjoint (I := Chart G) g X)
+    (lieGroupExp_naturality p hp (t • Z))).symm.trans (hpfix _)
 
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2300000 in
-/-- The Lie algebra of the algebraic closure of the connected subgroup
-of a derived ideal is contained in that ideal plus the ambient center.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem realSubgroupClosure_differential_le_center_sup_derivedIdeal
-    (G Q : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
-    [IsAffine Q.X.left] [Smooth Q.X.hom] (i : Q ⟶ G)
-    [LieAlgebra.HasCentralRadical ℝ (Tangent G)]
-    (I : LieIdeal ℝ (LieAlgebra.derivedSeries ℝ (Tangent G) 1))
-    (hvan : ∀ b : Γ(G.X.left, ⊤), i.hom.hom.left.appTop b = 0 ↔
-      ∀ x ∈ lieSubalgebraSubgroup
-        (I.toLieSubalgebra.map (LieAlgebra.derivedSeries ℝ (Tangent G) 1).incl),
-        realPointsEvaluation G.X.left x b = 0) :
-    let p : RP Q →* RP G := ((yonedaGrp.map i).app (op S)).hom
-    (homLieDifferential (I := Chart Q) (J := Chart G) p).toLinearMap.range ≤
-      (LieAlgebra.center ℝ (Tangent G)).toSubmodule ⊔
-      (I.toLieSubalgebra.map (LieAlgebra.derivedSeries ℝ (Tangent G) 1).incl).toSubmodule := by
-  intro p Y hY
-  let : FiniteDimensional ℝ (Tangent G) :=
-    inferInstanceAs (FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ))
-  let D := LieAlgebra.derivedSeries ℝ (Tangent G) 1
-  let B := I.toLieSubalgebra.map D.incl
-  let : LieAlgebra.IsKilling ℝ D := isKilling_derivedSeries
-  obtain ⟨Z, rfl⟩ := hY
-  apply mem_center_sup_derivedIdeal_of_lie_killingCompl_eq_zero I
-  intro X
-  apply lie_eq_zero_of_mem_realSubgroupClosure_differential G Q i B hvan
-  rintro _ ⟨y, hy, rfl⟩
-  have hdisj : Disjoint I I.killingCompl :=
-    I.isCompl_killingCompl.disjoint
-  have hz : ⁅X.val, y⁆ ∈ I ⊓ I.killingCompl :=
-    ⟨lie_mem_right ℝ D I X.val y hy,
-      lie_mem_left ℝ D I.killingCompl X.val y X.property⟩
-  rw [hdisj.eq_bot] at hz
-  exact congrArg Subtype.val ((LieSubmodule.mem_bot _).mp hz)
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
 /-- The differential of a regular function at the identity annihilates
@@ -238,12 +128,7 @@ theorem mvfderiv_eval_eq_zero_on_realSubgroupClosure_differential
       (homLieDifferential (I := Chart Q) (J := Chart G) p Z) = 0 := by
   intro p
   let f (x : RP G) := realPointsEvaluation G.X.left x b
-  let g := i.hom.hom.left
-  let : g.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
-  let : IsMonHom (g.asOver (Spec R)) := by
-    change IsMonHom i.hom.hom
-    infer_instance
-  have hp : ContMDiff (Chart Q) (Chart G) ∞ p := contMDiff_realPointsMap Q.X.left g
+  have hp : ContMDiff (Chart Q) (Chart G) ∞ p := realGroupHom_smooth i
   have hf : ContMDiff (Chart G) 𝓘(ℝ, ℝ) ∞ f := contMDiff_realPointsEvaluation G.X.left b
   have hfzero : f ∘ p = fun _ ↦ 0 :=
     funext fun q ↦ eval_eq_zero_on_closure_points i b ((hvan b).mpr hb) q
@@ -253,45 +138,5 @@ theorem mvfderiv_eval_eq_zero_on_realSubgroupClosure_differential
   change mvfderiv (Chart Q) (fun _ : RP Q ↦ (0 : ℝ)) (1 : RP Q) Z =
     mvfderiv (Chart G) f (1 : RP G) (homLieDifferential (I := Chart Q) (J := Chart G) p Z) at hc
   exact hc.symm.trans (by simp)
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-/-- The differential of the algebraic closure of a derived ideal equals
-the ideal if regular functions vanishing on its connected subgroup have
-differentials that jointly separate the center.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem realSubgroupClosure_differential_eq_derivedIdeal_of_regularFunctions
-    (G Q : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
-    [IsAffine Q.X.left] [Smooth Q.X.hom] (i : Q ⟶ G)
-    [LieAlgebra.HasCentralRadical ℝ (Tangent G)]
-    (I : LieIdeal ℝ (LieAlgebra.derivedSeries ℝ (Tangent G) 1))
-    {Index : Type*} (b : Index → Γ(G.X.left, ⊤)) :
-    let B := I.toLieSubalgebra.map (LieAlgebra.derivedSeries ℝ (Tangent G) 1).incl
-    let p : RP Q →* RP G := ((yonedaGrp.map i).app (op S)).hom
-    let d := homLieDifferential (I := Chart Q) (J := Chart G) p
-    let δ (j : Index) := mvfderiv (Chart G)
-      (fun x : RP G ↦ realPointsEvaluation G.X.left x (b j)) (1 : RP G)
-    (∀ c : Γ(G.X.left, ⊤), i.hom.hom.left.appTop c = 0 ↔
-      ∀ x ∈ lieSubalgebraSubgroup B, realPointsEvaluation G.X.left x c = 0) →
-    B.toSubmodule ≤ d.toLinearMap.range →
-    (∀ j x, x ∈ lieSubalgebraSubgroup B → realPointsEvaluation G.X.left x (b j) = 0) →
-    (∀ Z ∈ LieAlgebra.center ℝ (Tangent G), (∀ j, δ j Z = 0) → Z = 0) →
-    d.toLinearMap.range = B.toSubmodule := by
-  intro B p d δ hvan hLower hb hZ
-  have hδ (X : Tangent G) (hX : X ∈ d.toLinearMap.range) (j : Index) : δ j X = 0 := by
-    obtain ⟨W, rfl⟩ := hX
-    exact mvfderiv_eval_eq_zero_on_realSubgroupClosure_differential G Q i B hvan
-      (b j) (fun x hx ↦ hb j x hx) W
-  refine le_antisymm ?_ hLower
-  intro X hX
-  have hUpper := realSubgroupClosure_differential_le_center_sup_derivedIdeal G Q i I hvan hX
-  obtain ⟨Z, hZmem, Y, hY, hsum⟩ := Submodule.mem_sup.mp hUpper
-  have hZero : Z = 0 := hZ Z hZmem (fun j ↦ by
-    have h := hδ X hX j
-    rw [← hsum, map_add, hδ Y (hLower hY) j, add_zero] at h
-    exact h)
-  rw [hZero, zero_add] at hsum
-  exact hsum ▸ hY
 
 end Langlands.RealCoveringGroups

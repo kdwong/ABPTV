@@ -30,9 +30,7 @@ local notation "Planes[" r "]" => (Fin (r + 1) → (Fin 2 ⊕ Fin (Fintype.card 
 
 local instance evenGrassmannFirstOccurrenceRegularity {J : Type*} [Fintype J] [DecidableEq J] :
     LieGroup Iₛ[J] (minSmoothness ℝ 3) SO[J] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5400000 in

@@ -16,9 +16,6 @@ local notation "KC" => symplecticOrthogonalSubgroup ι
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 private theorem singleEdge_brackets_of_signs (X Y X' Y' : R)
     (hX : X' = X ∨ X' = -X) (hY : Y' = Y ∨ Y' = -Y)

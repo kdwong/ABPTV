@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
@@ -29,21 +30,17 @@ local notation "pt" => specOver ℝ ℝ
 local notation "V" T:arg => (Fin (realPointsDimension (Over.left (Grp.X T))) → ℝ)
 local notation "Chart" T:arg => 𝓘(ℝ, V T)
 
-local instance parabolicFactorsOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩
-local instance parabolicFactorsGrpObj (T : Grp (Over S)) :
-    GrpObj (T.X.left.asOver S) := T.grp
-local instance parabolicFactorsTopology (T : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left
-local instance parabolicFactorsTopologicalGroup (T : Grp (Over S)) [IsAffine T.X.left] :
-    IsTopologicalGroup (pt ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)
-local instance parabolicFactorsT2 (T : Grp (Over S)) [IsAffine T.X.left] :
-    T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left
-local instance parabolicFactorsSmooth (T : Grp (Over S)) [h : Smooth T.X.hom] :
-    Smooth (T.X.left ↘ S) := h
-local instance parabolicFactorsCharts (T : Grp (Over S)) [IsAffine T.X.left]
-    [Smooth T.X.hom] : ChartedSpace (V T) (pt ⟶ T.X) := realPointsChartedSpace T.X.left
-local instance parabolicFactorsLieGroup (T : Grp (Over S)) [IsAffine T.X.left]
-    [Smooth T.X.hom] : LieGroup (Chart T) ∞ (pt ⟶ T.X) := realPoints_lieGroup T.X.left
+abbrev parabolicFactorsOver := fun T ↦ @RealGroupPoints.over T
+abbrev parabolicFactorsGrpObj := fun T ↦ @RealGroupPoints.groupObject T
+abbrev parabolicFactorsTopology := fun T ↦ @RealGroupPoints.topology T
+abbrev parabolicFactorsTopologicalGroup := fun T ↦ @RealGroupPoints.topologicalGroup T
+abbrev parabolicFactorsT2 := fun T ↦ @RealGroupPoints.hausdorff T
+abbrev parabolicFactorsSmooth := fun T ↦ @RealGroupPoints.smooth T
+abbrev parabolicFactorsCharts := fun T ↦ @RealGroupPoints.charts T
+abbrev parabolicFactorsLieGroup := fun T ↦ @RealGroupPoints.lieGroup T
+attribute [local instance] parabolicFactorsOver parabolicFactorsGrpObj parabolicFactorsTopology
+  parabolicFactorsTopologicalGroup parabolicFactorsT2 parabolicFactorsSmooth parabolicFactorsCharts
+  parabolicFactorsLieGroup
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original inducing subgroup inherits continuous finite Cartan and

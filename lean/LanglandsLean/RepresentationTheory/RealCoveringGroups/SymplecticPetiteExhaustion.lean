@@ -43,8 +43,6 @@ local instance symplecticExhaustionRealModule (X : Type*) [AddCommGroup X] [Modu
 local instance symplecticExhaustionScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] : IsScalarTower ℝ ℂ X :=
   IsScalarTower.restrictScalars ℝ ℂ X
 
-local instance symplecticExhaustionRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 local notation "𝔨" => GroupLieAlgebra I K
 

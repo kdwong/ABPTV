@@ -19,10 +19,6 @@ open scoped ContDiff Manifold Function
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalBorelLogComparisonRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in
@@ -34,7 +30,7 @@ proof from the original character and actual Borel inclusion.
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
 theorem originalBorel_vectorCharacters_eq_of_cartan_differentials
-    {EB HB B L V W A : Type*}
+    {EB HB B L V W : Type*}
     [NormedAddCommGroup EB] [NormedSpace ℝ EB] [CompleteSpace EB]
     [FiniteDimensional ℝ EB] [TopologicalSpace HB]
     (IB : ModelWithCorners ℝ EB HB)
@@ -44,10 +40,6 @@ theorem originalBorel_vectorCharacters_eq_of_cartan_differentials
     [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
-    [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
-    (R : B →* Aˣ) (hR : ContMDiff IB 𝓘(ℝ, A) ∞ R)
-    (hRd : Function.Injective (LieGroups.homLieDifferential
-      (I := IB) (J := 𝓘(ℝ, A)) R))
     (j : GroupLieAlgebra IB B →ₗ⁅ℝ⁆ L) (hj : Function.Injective j)
     (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] (H : a)
     (himage : j.toLinearMap.range = a.toSubmodule ⊔
@@ -67,47 +59,25 @@ theorem originalBorel_vectorCharacters_eq_of_cartan_differentials
     (D₁ - e.toContinuousLinearMap.comp D₂).toLinearMap
   have hD (X Y : GroupLieAlgebra IB B) : D ⁅X, Y⁆ = 0 := by
     change D₁ ⁅X, Y⁆ - e (D₂ ⁅X, Y⁆) = 0
-    have hf0 : D₁ ⁅X, Y⁆ = 0 :=
-      vectorCharacter_mfderiv_lie_eq_zero IB R hR hRd f hf X Y
-    have hg0 : D₂ ⁅X, Y⁆ = 0 :=
-      vectorCharacter_mfderiv_lie_eq_zero IB R hR hRd g hg X Y
-    rw [hf0, hg0, map_zero, sub_zero]
-  have ha : a.toSubmodule ≤ j.toLinearMap.range := by
-    rw [himage]
-    exact le_sup_left
-  have hroot (α : {α : a.root // 0 < α.1 H}) :
-      (rootSpace a (α.1.1 : a → ℝ)).toSubmodule ≤ j.toLinearMap.range := by
-    rw [himage]
-    exact (le_iSup (fun β : {β : a.root // 0 < β.1 H} ↦
-      (rootSpace a (β.1.1 : a → ℝ)).toSubmodule) α).trans le_sup_right
-  obtain ⟨Y, hY⟩ := ha H.property
-  let K := D.ker.map j.toLinearMap
-  have hKa : a.toSubmodule ≤ K := by
-    intro X hX
-    obtain ⟨Z, hZ⟩ := ha hX
-    refine ⟨Z, ?_, hZ⟩
-    change D₁ Z - e (D₂ Z) = 0
-    exact sub_eq_zero.mpr (hcartan Z (hZ ▸ hX))
-  have hKr (α : {α : a.root // 0 < α.1 H}) :
-      (rootSpace a (α.1.1 : a → ℝ)).toSubmodule ≤ K := by
-    intro X hX
-    obtain ⟨Z, hZ⟩ := hroot α hX
-    refine ⟨Z, ?_, hZ⟩
-    apply linearCharacter_eq_zero_of_ambient_rootSpace D hD j hj a H Y hY
-      (α.1.1 : a → ℝ) α.property.ne' Z
-    exact hZ ▸ hX
-  have hK : j.toLinearMap.range ≤ K := by
-    rw [himage]
-    exact sup_le hKa (iSup_le hKr)
-  have hDz (X : GroupLieAlgebra IB B) : D X = 0 := by
-    obtain ⟨Y, hY, heq⟩ := hK (show j X ∈ j.toLinearMap.range from ⟨X, rfl⟩)
-    have hyx : Y = X := hj heq
-    exact hyx ▸ hY
+    rw [show D₁ ⁅X, Y⁆ = 0 from vectorCharacter_mfderiv_bracket_eq_zero IB f hf X Y,
+      show D₂ ⁅X, Y⁆ = 0 from vectorCharacter_mfderiv_bracket_eq_zero IB g hg X Y, map_zero, sub_zero]
+  let N : Submodule ℝ L :=
+    ⨆ α : {α : a.root // 0 < α.1 H}, (rootSpace a (α.1.1 : a → ℝ)).toSubmodule
+  have hrange : j.toLinearMap.range = a.toSubmodule ⊔ N := himage
   apply smooth_vectorCharacter_coordinates_eq_of_mfderiv_eq IB f g hf hg e
   ext X
-  have h := hDz X
-  change D₁ X - e (D₂ X) = 0 at h
-  exact sub_eq_zero.mp h
+  apply sub_eq_zero.mp
+  change D X = 0
+  have hX : j X ∈ a.toSubmodule ⊔ N := hrange ▸ LinearMap.mem_range_self j.toLinearMap X
+  obtain ⟨x, hx, y, hy, hxy⟩ := Submodule.mem_sup.mp hX
+  obtain ⟨U, hU⟩ := (hrange.symm ▸ Submodule.mem_sup_left (T := N) hx)
+  obtain ⟨V, hV⟩ := (hrange.symm ▸ Submodule.mem_sup_right (S := a.toSubmodule) hy)
+  have huv : U + V = X := hj ((j.map_add U V).trans ((congrArg₂ (· + ·) hU hV).trans hxy))
+  rw [← huv, map_add,
+    show D U = 0 from sub_eq_zero.mpr (hcartan U (hU.symm ▸ hx)),
+    linearCharacter_eq_zero_of_ambient_positive_root_sum j hj D hD a H himage V (hV.symm ▸ hy),
+    add_zero]
+
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The logarithm pulls back along a factor homomorphism in the stated
@@ -115,8 +85,8 @@ Cartan coordinates. The coordinate map need not be surjective.
 
 Blueprint: unitary_shimura.tensor_product_irreducibility
 -/
-theorem originalBorel_vectorCharacter_comp_eq_of_cartan_differentials
-    {E H G F J B L V W A : Type*}
+theorem originalBorel_vectorCharacter_pullback_eq_of_cartan
+    {E H G F J B L V W : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H)
@@ -129,9 +99,6 @@ theorem originalBorel_vectorCharacter_comp_eq_of_cartan_differentials
     [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
-    [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
-    (R : G →* Aˣ) (hR : ContMDiff I 𝓘(ℝ, A) ∞ R)
-    (hRd : Function.Injective (LieGroups.homLieDifferential (I := I) (J := 𝓘(ℝ, A)) R))
     (j : GroupLieAlgebra I G →ₗ⁅ℝ⁆ L) (hj : Function.Injective j)
     (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] (X₀ : a)
     (himage : j.toLinearMap.range = a.toSubmodule ⊔
@@ -152,7 +119,7 @@ theorem originalBorel_vectorCharacter_comp_eq_of_cartan_differentials
   have hf : ContMDiff I 𝓘(ℝ, V) ∞ (fun b ↦ (f b).toAdd) := hℓ.comp hp
   have hg : ContMDiff I 𝓘(ℝ, V) ∞ (fun b ↦ (g b).toAdd) :=
     d.contDiff.contMDiff.comp hℓ₀
-  apply originalBorel_vectorCharacters_eq_of_cartan_differentials I R hR hRd
+  apply originalBorel_vectorCharacters_eq_of_cartan_differentials I
     j hj a X₀ himage f g hf hg (ContinuousLinearEquiv.refl ℝ V)
   intro X hX
   change mfderiv I 𝓘(ℝ, V) ((fun b ↦ (ℓ b).toAdd) ∘ p) 1 X =

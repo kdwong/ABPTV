@@ -1,0 +1,65 @@
+{
+  "LeviCompactFactorization": {
+    "before": "91dfda4a0d0bae680516022c3a5a9714568bfbb5cc042d8774c9a804e1f54d89",
+    "after": "2c808526b8cd3c47a5e4c2d058c7fb182979810dd1c2f1c14b67fef9e1888624",
+    "removed": 19,
+    "check": "prop81-levi-restriction",
+    "scope_of_check": "complete module"
+  },
+  "OriginalProposition81": {
+    "before": "0a41295c539cbaa8e8e2e1c92e1523fe7e5361655a4194e30db8b05d07d8c8dc",
+    "after": "f8ff46db83b96214022d47e2092cbb4cd29fa5de12d6418a5817bfe78700f39e",
+    "removed": 13,
+    "check": "prop81-compact-inducing-subgroup",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "Proposition81Reduction": {
+    "before": "3a6cc37fc67f676ec05e52e0522fb7a8f26aa124039391c09f2e6d6eebe588e6",
+    "after": "7c22c61bb2bb05d5562a27a8bec8af5358cb29a2e928c445e0331117abf2aca9",
+    "removed": 17,
+    "check": "prop81-invariance-under-weyl-group-v2",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "LeviFactorCentralIsogeny": {
+    "before": "34e0fe7735de1c5652da0867881f82ef264a142117ddaa3fe64ed8e55fdab8cc",
+    "after": "3a26cba4df26b115eedfcbcbe210ba6daf2d7769146e7ca236b27f06cd9bf3b8",
+    "removed": 6,
+    "check": "prop81-split-centre-families-v3",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "LeviSplitCenterProductSubgroups": {
+    "before": "99c3d1f8780cd744c1508956b893a60c3e3d2be6dc445694f7044c1e373667b9",
+    "after": "fe5cd4a0e4f941512effd8ab60cddac5d0b3c69d66f1911c5a79c8617fe0194c",
+    "removed": 6,
+    "check": "prop81-split-centre-families-v3",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "OriginalLeviEquation82b": {
+    "before": "363e4fb444e28375e83c480f8cc769671de9900ef390a5cc4b000d9050a69c19",
+    "after": "95302b66aaa18a96987c2983442ccf1d56106ff733bdf2abf286b42309badcb4",
+    "removed": 33,
+    "check": "prop81-split-centre-families-v3",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "OriginalLeviFullFactorUnitarity": {
+    "before": "3dc4f45b92c6b4e82a5b1aa1782f962d91a630a6cee08abedcb164d8be1a4ac2",
+    "after": "2b9ab5b316de6d118f28c24a2ed44321fa1ae31175a7fbfd715cc43f8f0c1619",
+    "removed": 19,
+    "check": "prop81-split-centre-families-v3",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "OriginalLeviProductGeometry": {
+    "before": "f142b667c01d29dcdd12340170928a38895447e96a657f51fe7e3ea39b6ad50d",
+    "after": "6bbb8d83b89c7a2adb1dac213008c8ba13c9fbc69b4779cdc9a00cdd817f8369",
+    "removed": 21,
+    "check": "prop81-split-centre-families-v3",
+    "scope_of_check": "independent mathematical construction"
+  },
+  "OriginalLinearLeviFullFactorUnitarity": {
+    "before": "df4e6764ba4f0f63da943fc19e5124d9d7966ebc7784a46f9635335352c5448b",
+    "after": "301f8f4f7f272e68dc58560d1ccd92374d84f0eb85111641e86d7a3235d3c055",
+    "removed": 37,
+    "check": "prop81-split-centre-families-v3",
+    "scope_of_check": "independent mathematical construction"
+  }
+}

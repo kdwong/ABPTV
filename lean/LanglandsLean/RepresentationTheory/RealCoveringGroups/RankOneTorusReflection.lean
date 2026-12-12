@@ -23,8 +23,6 @@ local notation "S" => RealCoveringGroup.RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "IR" => 𝓘(ℝ, ℝ)
 
-local instance : LieGroup IS (minSmoothness ℝ 3) S :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 private theorem sl2_quarter_conj_diagonal (t : ℝ) :
     MulAut.conj (sl2Rotation (Real.pi / 2)) (sl2Diagonal t) = sl2Diagonal (-t) := by
@@ -125,9 +123,6 @@ section Linear
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
 
@@ -203,11 +198,13 @@ theorem rankOne_quarter_lieAdjoint_cartan_of_faithful
         neg_lie, lie_neg, neg_neg] at hh
       exact hh
     have hz : ⁅(y : GroupLieAlgebra I G), φ sl2CompactGenerator⁆ = 0 := by
-      simp only [sl2CompactGenerator, map_sub, lie_sub, he, hf, sub_zero]
+      rw [sl2CompactGenerator, map_sub]
+      exact (lie_sub (y : GroupLieAlgebra I G) (φ sl2E) (φ sl2F)).trans (by rw [he, hf, sub_zero])
     dsimp only [A]
     rw [map_sl2Rotation_eq_lieGroupExp Φ hΦ, hd, sl2TangentLieEquiv.apply_symm_apply]
     apply lieAdjoint_lieGroupExp_eq_self_of_lie_eq_zero_of_faithful ρ hρ hi
-    rw [lie_smul, hz, smul_zero]
+    exact (lie_smul (Real.pi / 2) (y : GroupLieAlgebra I G) (φ sl2CompactGenerator)).trans
+      (by rw [hz, smul_zero])
   let y : a := x - (α x / 2) • (⟨φ sl2H, hH⟩ : a)
   have hy : α y = 0 := by
     simp only [y, map_sub, map_smul, hαH, smul_eq_mul]

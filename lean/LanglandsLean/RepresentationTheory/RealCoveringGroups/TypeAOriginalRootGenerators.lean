@@ -26,10 +26,6 @@ local notation "𝔤" => GroupLieAlgebra I G
 local notation "Mat" => Matrix J J ℝ
 local notation "𝔰𝔩" => SpecialLinear.sl J ℝ
 
-local instance typeAOriginalRootGeneratorRegularity : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance typeAOriginalRootGeneratorFiniteDimensional : FiniteDimensional ℝ 𝔤 := by
   change FiniteDimensional ℝ E

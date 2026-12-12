@@ -133,6 +133,24 @@ theorem exists_originalLevi_centerCartan_linearMap_in_log_coordinates
     rw [hf]
     exact congrArg (fun Y : a ↦ (Y : L)) (cG.submoduleMap_symm_apply _ X)
 
+/-- An injective map intertwining two endomorphisms reflects the
+annihilation of a vector by every power of a shifted endomorphism. -/
+private theorem shiftedPower_eq_zero_iff
+    {M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
+    (f : M →ₗ[ℝ] N) (hf : Function.Injective f)
+    (p : Module.End ℝ M) (q : Module.End ℝ N) (h : q.comp f = f.comp p)
+    (t : ℝ) (n : ℕ) (x : M) :
+    ((q - t • 1) ^ n) (f x) = 0 ↔ ((p - t • 1) ^ n) x = 0 := by
+  have hshift : (q - t • 1).comp f = f.comp (p - t • 1) := by
+    ext y
+    simpa only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.smul_apply,
+      Module.End.one_apply, map_sub, map_smul] using
+      congrArg (fun z : N ↦ z - t • f y) (LinearMap.congr_fun h y)
+  have hpow := LinearMap.congr_fun (Module.End.commute_pow_left_of_commute hshift n) x
+  change ((q - t • 1) ^ n) (f x) = f (((p - t • 1) ^ n) x) at hpow
+  rw [hpow, ← f.map_zero]
+  exact hf.eq_iff
+
 section Roots
 
 variable (b : LieSubalgebra ℝ J) [b.IsCartanSubalgebra]
@@ -150,32 +168,16 @@ Blueprint: unitary_shimura.imaginary_levi_cartan
 theorem mem_rootSpace_iff_of_imaginaryLevi_differential
     (χ : a → ℝ) (x : J) :
     d x ∈ rootSpace a χ ↔ x ∈ rootSpace b (fun y ↦ χ (e y)) := by
-  have hp (y : b) (n : ℕ) (z : J) :
-      d (((toEnd ℝ b J y - χ (e y) • 1) ^ n) z) =
-        ((toEnd ℝ a L (e y) - χ (e y) • 1) ^ n) (d z) := by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply]
-      simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
-        map_sub, map_smul]
-      let u := ((toEnd ℝ b J y - χ (e y) • 1) ^ n) z
-      have hu : d (⁅(y : J), u⁆) = ⁅(e y : L), d u⁆ := by rw [d.map_lie, he]
-      change d ⁅(y : J), u⁆ - χ (e y) • d u =
-        ⁅(e y : L), ((toEnd ℝ a L (e y) - χ (e y) • 1) ^ n) (d z)⁆ -
-          χ (e y) • ((toEnd ℝ a L (e y) - χ (e y) • 1) ^ n) (d z)
-      rw [hu, show d u = _ from ih]
+  have h (y : b) :
+      (toEnd ℝ a L (e y)).comp d.toLinearMap = d.toLinearMap.comp (toEnd ℝ b J y) := by
+    ext z
+    change ⁅(e y : L), d z⁆ = d ⁅(y : J), z⁆
+    rw [d.map_lie, he]
   change d x ∈ genWeightSpace L χ ↔ x ∈ genWeightSpace J (fun y ↦ χ (e y))
   rw [mem_genWeightSpace, mem_genWeightSpace]
-  constructor
-  · intro h y
-    obtain ⟨n, hn⟩ := h (e y)
-    refine ⟨n, hdi ?_⟩
-    rw [hp, hn, map_zero]
-  · intro h y
-    obtain ⟨z, rfl⟩ := e.surjective y
-    obtain ⟨n, hn⟩ := h z
-    exact ⟨n, (hp z n x).symm.trans (by rw [hn, map_zero])⟩
+  refine e.surjective.forall.trans (forall_congr' fun y ↦ ?_)
+  exact exists_congr fun n ↦ shiftedPower_eq_zero_iff d.toLinearMap hdi
+    (toEnd ℝ b J y) (toEnd ℝ a L (e y)) (h y) (χ (e y)) n x
 
 omit [FiniteDimensional ℝ L] [IsKilling ℝ L] [FiniteDimensional ℝ J]
   [IsTriangularizable ℝ a L] [a.IsCartanSubalgebra] [b.IsCartanSubalgebra] in
@@ -213,7 +215,6 @@ Blueprint: unitary_shimura.imaginary_levi_cartan
 theorem isTriangularizable_of_imaginaryLevi_differential :
     IsTriangularizable ℝ b J := by
   refine ⟨fun y ↦ ?_⟩
-  let Q : Submodule ℝ J := ⨆ t : ℝ, (toEnd ℝ b J y).maxGenEigenspace t
   let T : Submodule ℝ L := d.toLinearMap.range
   have hpres : ∀ z ∈ T, (toEnd ℝ a L (e y)) z ∈ T := by
     rintro _ ⟨z, rfl⟩
@@ -224,36 +225,20 @@ theorem isTriangularizable_of_imaginaryLevi_differential :
     (IsTriangularizable.maxGenEigenspace_eq_top (R := ℝ) (L := a) (M := L) (e y))
   let D : J ≃ₗ[ℝ] T := LinearEquiv.ofInjective d.toLinearMap hdi
   let p : Module.End ℝ T := (toEnd ℝ a L (e y)).restrict hpres
-  have hD (z : J) : D (toEnd ℝ b J y z) = p (D z) := by
-    apply Subtype.ext
-    change d ⁅(y : J), z⁆ = ⁅(e y : L), d z⁆
+  have hD : p.comp D.toLinearMap = D.toLinearMap.comp (toEnd ℝ b J y) := by
+    ext z
+    change ⁅(e y : L), d z⁆ = d ⁅(y : J), z⁆
     rw [d.map_lie, he]
-  have heig : ∀ t : ℝ, (p.maxGenEigenspace t).map D.symm.toLinearMap ≤ Q := by
-    intro t
-    rw [Submodule.map_le_iff_le_comap]
-    intro z hz
-    change D.symm z ∈ Q
-    apply (le_iSup (fun t : ℝ ↦ (toEnd ℝ b J y).maxGenEigenspace t) t)
-    rw [Module.End.mem_maxGenEigenspace] at hz ⊢
-    obtain ⟨n, hn⟩ := hz
-    have hpow (n : ℕ) (u : J) : D (((toEnd ℝ b J y - t • 1) ^ n) u) =
-        ((p - t • 1) ^ n) (D u) := by
-      induction n with
-      | zero => simp
-      | succ n ih =>
-        rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply]
-        simp only [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply,
-          map_sub, map_smul, hD, ih]
-    refine ⟨n, D.injective ?_⟩
-    rw [hpow, D.apply_symm_apply, hn, map_zero]
-  have htop : (⊤ : Submodule ℝ T) ≤ Q.comap D.symm.toLinearMap := by
-    rw [← hT]
-    exact iSup_le fun t ↦ (Submodule.map_le_iff_le_comap).mp (heig t)
-  apply top_unique
-  intro z _
-  have hz := htop (show D z ∈ (⊤ : Submodule ℝ T) from trivial)
-  change D.symm (D z) ∈ Q at hz
-  simpa only [D.symm_apply_apply] using hz
+  let E := (Submodule.orderIsoMapComap D).symm
+  have hEig (t : ℝ) : E (p.maxGenEigenspace t) = (toEnd ℝ b J y).maxGenEigenspace t := by
+    ext z
+    change D z ∈ p.maxGenEigenspace t ↔ z ∈ (toEnd ℝ b J y).maxGenEigenspace t
+    rw [Module.End.mem_maxGenEigenspace, Module.End.mem_maxGenEigenspace]
+    exact exists_congr fun n ↦ shiftedPower_eq_zero_iff D.toLinearMap D.injective _ _ hD t n z
+  calc
+    _ = ⨆ t : ℝ, E (p.maxGenEigenspace t) := iSup_congr fun t ↦ (hEig t).symm
+    _ = E (⨆ t : ℝ, p.maxGenEigenspace t) := (E.map_iSup _).symm
+    _ = ⊤ := (congrArg E hT).trans E.map_top
 
 include hdi hd he in
 set_option backward.isDefEq.respectTransparency false in
@@ -331,42 +316,6 @@ theorem exists_rootEquiv_imaginaryParameterLevi :
   simpa only [hfun] using mem_rootSpace_iff_of_imaginaryLevi_differential a d hdi b e he
     (α.1.1 : a → ℝ) x
 
-omit [IsTriangularizable ℝ a L] in
-set_option backward.isDefEq.respectTransparency false in
-/-- An ambient simple root in the Levi remains simple for the restricted
-positive system.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem isAddIndecomposable_imaginaryLevi_of_isAddIndecomposable
-    (r : {α : a.root // (ν (IsKilling.coroot α.1)).im = 0} ≃ b.root)
-    (hr : ∀ i y, (r i).1 y = i.1.1 (e y))
-    (H : a) (i : {α : a.root // (ν (IsKilling.coroot α.1)).im = 0})
-    (hi : IsAddIndecomposable (fun α : a.root ↦ (α.1 : a →ₗ[ℝ] ℝ))
-      {α : a.root | 0 < α.1 H} i.1) :
-    IsAddIndecomposable (fun β : b.root ↦ (β.1 : b →ₗ[ℝ] ℝ))
-      {β : b.root | 0 < β.1 (e.symm H)} (r i) := by
-  have hpos (j : {α : a.root // (ν (IsKilling.coroot α.1)).im = 0}) :
-      (r j).1 (e.symm H) = j.1.1 H := (hr j _).trans (congrArg j.1.1 (e.apply_symm_apply H))
-  refine ⟨?_, ?_⟩
-  · change 0 < (r i).1 (e.symm H)
-    rw [hpos]
-    exact hi.1
-  · intro j hj k hk hsum
-    obtain ⟨j, rfl⟩ := r.surjective j
-    obtain ⟨k, rfl⟩ := r.surjective k
-    have hj' : 0 < j.1.1 H := (hpos j) ▸ hj
-    have hk' : 0 < k.1.1 H := (hpos k) ▸ hk
-    have hsum' : (i.1.1 : a →ₗ[ℝ] ℝ) = (j.1.1 : a →ₗ[ℝ] ℝ) + (k.1.1 : a →ₗ[ℝ] ℝ) := by
-      ext y
-      obtain ⟨z, rfl⟩ := e.surjective y
-      have hz := DFunLike.congr_fun hsum z
-      change (r i).1 z = (r j).1 z + (r k).1 z at hz
-      rw [hr i, hr j, hr k] at hz
-      exact hz
-    rcases hi.2 j.1 hj' k.1 hk' hsum' with hz | hz
-    · exact (lt_irrefl (0 : ℝ) (by simpa only [← Weight.toLinear_apply, hz, LinearMap.zero_apply] using hj')).elim
-    · exact (lt_irrefl (0 : ℝ) (by simpa only [← Weight.toLinear_apply, hz, LinearMap.zero_apply] using hk')).elim
 
 end Roots
 end Langlands.RealCoveringGroups

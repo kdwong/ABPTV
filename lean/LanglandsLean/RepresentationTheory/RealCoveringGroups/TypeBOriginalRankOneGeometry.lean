@@ -128,9 +128,7 @@ local notation "ISL" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 
 local instance rankOneOriginalGeometryFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ EG)
-local instance rankOneOriginalGeometryRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance rankOneOriginalGeometryRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- In original rank one the given nonzero normalized root homomorphism
 is an isomorphism of Lie algebras. -/

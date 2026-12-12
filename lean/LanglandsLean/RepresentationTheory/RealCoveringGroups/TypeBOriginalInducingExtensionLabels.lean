@@ -64,9 +64,6 @@ local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
 
 local instance originalInducingTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ EG)
-local instance originalInducingRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance (priority := 2000) originalInducingMatrixTopology : TopologicalSpace Mat :=
   let N : NormedAddCommGroup Mat := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
@@ -258,8 +255,6 @@ theorem typeBOriginalInducing_pseudospherical_iff_right
     (prescribedRootElements hR) ⟨α₀, hms⟩ hend δ hg
   exact ⟨fun H ↦ h.mp H.2, fun H ↦ ⟨inferInstance, h.mpr H⟩⟩
 
-local instance originalInducingMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 local instance originalInducingCentralRadical : HasCentralRadical ℝ 𝔤 :=
   hasCentralRadical_of_radical_le ℝ _ (by rw [radical_eq_bot]; exact bot_le)
 

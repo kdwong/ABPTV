@@ -101,10 +101,6 @@ section RootGenerator
 
 variable [CompleteSpace EG]
 
-local instance normalizedRotationLieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance normalizedRotationFiniteDimensionalGroupLieAlgebra [FiniteDimensional ℝ EG] :
     FiniteDimensional ℝ (GroupLieAlgebra IG G) := by

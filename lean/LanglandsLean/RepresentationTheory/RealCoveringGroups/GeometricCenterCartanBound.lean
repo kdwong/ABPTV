@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterRootCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexTorusCharacterValues
@@ -20,22 +21,15 @@ local notation "CP" G:arg => (specOver ℝ ℂ ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance centerBoundOver (G : Grp (Over Base)) : G.X.left.Over Base := ⟨G.X.hom⟩
-local instance centerBoundGrp (G : Grp (Over Base)) : GrpObj (G.X.left.asOver Base) := G.grp
-local instance centerBoundTopology (G : Grp (Over Base)) : TopologicalSpace (RP G) :=
-  realPointsTopology G.X.left
-local instance centerBoundSmooth (G : Grp (Over Base)) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Base) := h
-local instance centerBoundCharts (G : Grp (Over Base)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
-local instance centerBoundLieGroup (G : Grp (Over Base)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    LieGroup (Chart G) ∞ (RP G) := realPoints_lieGroup G.X.left
-local instance centerBoundT2 (G : Grp (Over Base)) [IsAffine G.X.left] : T2Space (RP G) :=
-  realPoints_t2Space G.X.left
-local instance centerBoundRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev centerBoundOver := fun G ↦ @RealGroupPoints.over G
+abbrev centerBoundGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev centerBoundTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev centerBoundSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev centerBoundCharts := fun G ↦ @RealGroupPoints.charts G
+abbrev centerBoundLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+abbrev centerBoundT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] centerBoundOver centerBoundGrp centerBoundTopology centerBoundSmooth
+  centerBoundCharts centerBoundLieGroup centerBoundT2
 local instance centerBoundFinite (G : Grp (Over Base)) [IsAffine G.X.left] [Smooth G.X.hom] :
     FiniteDimensional ℝ (Tangent G) :=
   inferInstanceAs (FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ))

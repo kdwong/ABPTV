@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeRootMatrices
@@ -230,11 +231,9 @@ local notation "pC" =>
 local notation "NR" => Subgroup.normalizer (A : Set (SR ⟶ G.X))
 local notation "NC" => Subgroup.normalizer (AC : Set (SC ⟶ G.X))
 
-local instance normalizerSchemeOver (X : Grp (Over (Spec R))) : X.X.left.Over (Spec R) :=
-  ⟨X.X.hom⟩
-
-local instance normalizerSchemeGrpObj (X : Grp (Over (Spec R))) :
-    GrpObj (X.X.left.asOver (Spec R)) := X.grp
+abbrev normalizerSchemeOver := fun X ↦ @RealGroupPoints.over X
+abbrev normalizerSchemeGrpObj := fun X ↦ @RealGroupPoints.groupObject X
+attribute [local instance] normalizerSchemeOver normalizerSchemeGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Conjugation by a real normalizer element restricts to the actual closed

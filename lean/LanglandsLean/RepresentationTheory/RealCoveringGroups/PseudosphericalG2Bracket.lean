@@ -34,10 +34,6 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance g2BracketMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance g2BracketAmbientFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
@@ -300,14 +296,16 @@ theorem pseudosphericalLinearAction_map_lie_of_short_of_isG2
   have h₄ := hLong j₄ (fun l ↦ hlen₄.symm ▸ hmax₀ l)
   have hX₃bracket : D ⁅Z, X₃⁆ = ⁅D Z, D X₃⁆ := by
     change D ⁅Z, c₃ • z j₃⁆ = ⁅D Z, D (c₃ • z j₃)⁆
-    rw [lie_smul, map_smul, map_smul, lie_smul, h₃]
+    rw [LieAlgebra.lie_smul c₃ Z (z j₃), map_smul, map_smul,
+      LieAlgebra.lie_smul c₃ (D Z) (D (z j₃)), h₃]
   obtain ⟨hX₁bracket, hX₂bracket⟩ :=
     pseudosphericalLinearAction_map_lie_middle_of_four_term_string hR hp hi ha ρ hρ hρi b
       f hf hdf hAcomm δ hg hps α X₀ X₁ X₂ X₃ r₀ r₁ r₂ r₃ ⟨h₀, hX₃bracket⟩
   have hscale (l : a.root) (c : ℝ) (hc : c ≠ 0)
       (h : D ⁅Z, c • z l⁆ = ⁅D Z, D (c • z l)⁆) :
       D ⁅Z, z l⁆ = ⁅D Z, D (z l)⁆ := by
-    rw [lie_smul, map_smul, map_smul, lie_smul] at h
+    rw [LieAlgebra.lie_smul c Z (z l), map_smul, map_smul,
+      LieAlgebra.lie_smul c (D Z) (D (z l))] at h
     have heq : c • (D ⁅Z, z l⁆ - ⁅D Z, D (z l)⁆) = 0 := by
       rw [smul_sub, h, sub_self]
     exact sub_eq_zero.mp ((smul_eq_zero.mp heq).resolve_left hc)
@@ -320,7 +318,7 @@ theorem pseudosphericalLinearAction_map_lie_of_short_of_isG2
     · have hz : z (-l) = z l := hdi (by rw [hproj, hproj]; exact he)
       rwa [hz]
     · have hz : z (-l) = -z l := hdi (by rw [hproj, map_neg, hproj]; exact hn)
-      rw [hz, lie_neg, map_neg, map_neg, lie_neg, h]
+      rw [hz, _root_.lie_neg Z (z l), map_neg, map_neg, _root_.lie_neg (D Z) (D (z l)), h]
   have hβ : β ∈ (Set.univ : Set a.root) := Set.mem_univ β
   rw [← setOfPred_index_eq_univ P] at hβ
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hβ

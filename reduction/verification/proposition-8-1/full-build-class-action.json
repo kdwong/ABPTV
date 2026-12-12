@@ -1,0 +1,8 @@
+{
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalClassAction.lean",
+  "source_sha256": "fcfacf33608b09065bdb404c7b4a5cb1e489f68c32b5e4b58d4c63e118da75db",
+  "source_identical_to_reference": true,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "old_full_build_error": "deterministic timeout comparing the transported quotient-character action"
+}

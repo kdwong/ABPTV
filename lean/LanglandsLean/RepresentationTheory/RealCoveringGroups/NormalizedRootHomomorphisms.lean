@@ -218,10 +218,6 @@ variable {EG HG G EC HC C : Type*}
   {IC : ModelWithCorners ℝ EC HC}
   [Group C] [TopologicalSpace C] [ChartedSpace HC C]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG

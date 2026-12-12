@@ -1,0 +1,10 @@
+{"equal": true,
+ "declarations":
+ [{"universe_parameters_equal": true,
+   "type_checked_and_definitionally_equal": true,
+   "name": "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+   "definiens_checked_and_definitionally_equal": true},
+  {"universe_parameters_equal": true,
+   "type_checked_and_definitionally_equal": true,
+   "name": "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents",
+   "definiens_checked_and_definitionally_equal": true}]}

@@ -72,9 +72,6 @@ set_option quotPrecheck false
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EG HG EB HB EK HK G A U ι : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]

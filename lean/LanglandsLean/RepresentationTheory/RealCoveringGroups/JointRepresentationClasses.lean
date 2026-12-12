@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
+import Mathlib.RingTheory.SimpleModule.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators
 import Mathlib.Algebra.Category.ModuleCat.Basic
 
 /-! # Isomorphism classes for a compact group and a Lie algebra action -/

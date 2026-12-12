@@ -1,0 +1,4143 @@
+{
+  "modules": 83,
+  "constructions": 514,
+  "net_lines": 345,
+  "sites_by_module": {
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualAssociatedGeometricCartanImages": [
+      {
+        "name": "actualAssociatedGeometryOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance actualAssociatedGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "actualAssociatedGeometryGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance actualAssociatedGeometryGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "actualAssociatedGeometryTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance actualAssociatedGeometryTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "actualAssociatedGeometrySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 29,
+        "original": "local instance actualAssociatedGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "actualAssociatedGeometryChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 31,
+        "original": "local instance actualAssociatedGeometryChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "actualAssociatedGeometryLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 34,
+        "original": "local instance actualAssociatedGeometryLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "actualAssociatedGeometryT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 37,
+        "original": "local instance actualAssociatedGeometryT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualGeometricCartanImages": [
+      {
+        "name": "actualCartanGeometryOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 27,
+        "original": "local instance actualCartanGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "actualCartanGeometryGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 29,
+        "original": "local instance actualCartanGeometryGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "actualCartanGeometryTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance actualCartanGeometryTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "actualCartanGeometrySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 34,
+        "original": "local instance actualCartanGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "actualCartanGeometryChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 36,
+        "original": "local instance actualCartanGeometryChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "actualCartanGeometryLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance actualCartanGeometryLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "actualCartanGeometryT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 42,
+        "original": "local instance actualCartanGeometryT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalEndpointBundle": [
+      {
+        "name": "actualEndpointBundleOver",
+        "group": "G",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance actualEndpointBundleOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "actualEndpointBundleGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 25,
+        "original": "local instance actualEndpointBundleGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "actualEndpointBundleSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 26,
+        "original": "local instance actualEndpointBundleSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "actualEndpointBundleTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 28,
+        "original": "local instance actualEndpointBundleTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "actualEndpointBundleCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 30,
+        "original": "local instance actualEndpointBundleCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "actualEndpointBundleLie",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 35,
+        "original": "local instance actualEndpointBundleLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "actualEndpointBundleT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 37,
+        "original": "local instance actualEndpointBundleT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointGraph": [
+      {
+        "name": "graphClosureOver",
+        "group": "G",
+        "structure": "over",
+        "line": 28,
+        "original": "local instance graphClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "graphClosureGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 31,
+        "original": "local instance graphClosureGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "graphClosureTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 34,
+        "original": "local instance graphClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "graphClosureSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 37,
+        "original": "local instance graphClosureSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "graphClosureCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 40,
+        "original": "local instance graphClosureCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "graphClosureLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 44,
+        "original": "local instance graphClosureLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity": [
+      {
+        "name": "cartanPositivityOver",
+        "group": "G",
+        "structure": "over",
+        "line": 282,
+        "original": "local instance cartanPositivityOver (G : Grp (Over (Spec R))) :\n    G.X.left.Over (Spec R) := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "cartanPositivityGroup",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 284,
+        "original": "local instance cartanPositivityGroup (G : Grp (Over (Spec R))) :\n    GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "cartanPositivityTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 286,
+        "original": "local instance cartanPositivityTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity": [
+      {
+        "name": "endpointParityOver",
+        "group": "X",
+        "structure": "over",
+        "line": 35,
+        "original": "local instance endpointParityOver (X : Grp (Over (Spec R))) : X.X.left.Over (Spec R) := ⟨X.X.hom⟩"
+      },
+      {
+        "name": "endpointParityGrpObj",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 36,
+        "original": "local instance endpointParityGrpObj (X : Grp (Over (Spec R))) : GrpObj (X.X.left.asOver (Spec R)) := X.grp"
+      },
+      {
+        "name": "endpointParitySmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 37,
+        "original": "local instance endpointParitySmooth (X : Grp (Over (Spec R))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "endpointParityTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 39,
+        "original": "local instance endpointParityTopology (X : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ X.X) :=\n  realPointsTopology X.X.left"
+      },
+      {
+        "name": "endpointParityCharts",
+        "group": "X",
+        "structure": "charts",
+        "line": 41,
+        "original": "local instance endpointParityCharts (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (S ⟶ X.X) :=\n  realPointsChartedSpace X.X.left"
+      },
+      {
+        "name": "endpointParityLieGroup",
+        "group": "X",
+        "structure": "lieGroup",
+        "line": 46,
+        "original": "local instance endpointParityLieGroup (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :\n    LieGroup (Chart X) ∞ (S ⟶ X.X) := realPoints_lieGroup X.X.left"
+      },
+      {
+        "name": "endpointParityHausdorff",
+        "group": "X",
+        "structure": "hausdorff",
+        "line": 49,
+        "original": "local instance endpointParityHausdorff (X : Grp (Over (Spec R))) [IsAffine X.X.left] :\n    T2Space (S ⟶ X.X) := realPoints_t2Space X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer": [
+      {
+        "name": "algebraicCentralizerTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 430,
+        "original": "local instance algebraicCentralizerTopology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "algebraicCentralizerCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 432,
+        "original": "local instance algebraicCentralizerCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "algebraicCentralizerLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 434,
+        "original": "local instance algebraicCentralizerLieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "algebraicCentralizerT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 437,
+        "original": "local instance algebraicCentralizerT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicIsogenyCenter": [
+      {
+        "name": "isoComparisonOver",
+        "group": "G",
+        "structure": "over",
+        "line": 95,
+        "original": "local instance isoComparisonOver (G : Grp (Over (Spec RR))) : G.X.left.Over (Spec RR) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "isoComparisonGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 98,
+        "original": "local instance isoComparisonGrp (G : Grp (Over (Spec RR))) :\n    GrpObj (G.X.left.asOver (Spec RR)) := G.grp"
+      },
+      {
+        "name": "isoComparisonTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 101,
+        "original": "local instance isoComparisonTopology (G : Grp (Over (Spec RR))) :\n    TopologicalSpace (RP G) := realPointsTopology G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicMatrixPolar": [
+      {
+        "name": "polarOver",
+        "group": "X",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance polarOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=\n  ⟨X.X.hom⟩"
+      },
+      {
+        "name": "polarGroup",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 27,
+        "original": "local instance polarGroup (X : Grp (Over (Spec RR))) :\n    GrpObj (X.X.left.asOver (Spec RR)) := X.grp"
+      },
+      {
+        "name": "polarTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance polarTopology (X : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicNormalizerQuotient": [
+      {
+        "name": "normalizerSchemeOver",
+        "group": "X",
+        "structure": "over",
+        "line": 233,
+        "original": "local instance normalizerSchemeOver (X : Grp (Over (Spec R))) : X.X.left.Over (Spec R) :=\n  ⟨X.X.hom⟩"
+      },
+      {
+        "name": "normalizerSchemeGrpObj",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 236,
+        "original": "local instance normalizerSchemeGrpObj (X : Grp (Over (Spec R))) :\n    GrpObj (X.X.left.asOver (Spec R)) := X.grp"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms": [
+      {
+        "name": "rootHomOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 109,
+        "original": "local instance rootHomOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "rootHomGroup",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 110,
+        "original": "local instance rootHomGroup (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "rootHomTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 111,
+        "original": "local instance rootHomTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "rootHomStructureSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 113,
+        "original": "local instance rootHomStructureSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "rootHomCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 115,
+        "original": "local instance rootHomCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (E Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "rootHomLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 117,
+        "original": "local instance rootHomLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "rootHomT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 119,
+        "original": "local instance rootHomT2Space (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :\n    T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootIndexComparison": [
+      {
+        "name": "indexComparisonOver",
+        "group": "G",
+        "structure": "over",
+        "line": 24,
+        "original": "local instance indexComparisonOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "indexComparisonGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 26,
+        "original": "local instance indexComparisonGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "indexComparisonSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 28,
+        "original": "local instance indexComparisonSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "indexComparisonTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 30,
+        "original": "local instance indexComparisonTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "indexComparisonCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 32,
+        "original": "local instance indexComparisonCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "indexComparisonLie",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 37,
+        "original": "local instance indexComparisonLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootPairingComparison": [
+      {
+        "name": "pairingComparisonOver",
+        "group": "T",
+        "structure": "over",
+        "line": 21,
+        "original": "local instance pairingComparisonOver (T : Grp (Over (Spec R))) :\n    T.X.left.Over (Spec R) := ⟨T.X.hom⟩"
+      },
+      {
+        "name": "pairingComparisonGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 23,
+        "original": "local instance pairingComparisonGrpObj (T : Grp (Over (Spec R))) :\n    GrpObj (T.X.left.asOver (Spec R)) := T.grp"
+      },
+      {
+        "name": "pairingComparisonSmooth",
+        "group": "T",
+        "structure": "smooth",
+        "line": 25,
+        "original": "local instance pairingComparisonSmooth (T : Grp (Over (Spec R))) [h : Smooth T.X.hom] :\n    Smooth (T.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "pairingComparisonTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 27,
+        "original": "local instance pairingComparisonTopology (T : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ T.X) := realPointsTopology T.X.left"
+      },
+      {
+        "name": "pairingComparisonCharts",
+        "group": "T",
+        "structure": "charts",
+        "line": 29,
+        "original": "local instance pairingComparisonCharts (T : Grp (Over (Spec R)))\n    [IsAffine T.X.left] [Smooth T.X.hom] :\n    ChartedSpace (Fin (realPointsDimension T.X.left) → ℝ) (S ⟶ T.X) :=\n  realPointsChartedSpace T.X.left"
+      },
+      {
+        "name": "pairingComparisonLieGroup",
+        "group": "T",
+        "structure": "lieGroup",
+        "line": 35,
+        "original": "local instance pairingComparisonLieGroup (T : Grp (Over (Spec R)))\n    [IsAffine T.X.left] [Smooth T.X.hom] :\n    LieGroup (Chart T) ∞ (S ⟶ T.X) := realPoints_lieGroup T.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootProduct": [
+      {
+        "name": "rootProductOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 210,
+        "original": "local instance rootProductOver (Q : Grp (Over (Spec R))) : Q.X.left.Over (Spec R) :=\n  ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "rootProductGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 212,
+        "original": "local instance rootProductGrpObj (Q : Grp (Over (Spec R))) :\n    GrpObj (Q.X.left.asOver (Spec R)) := Q.grp"
+      },
+      {
+        "name": "rootProductTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 214,
+        "original": "local instance rootProductTopology (Q : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Q.X) :=\n  realPointsTopology Q.X.left"
+      },
+      {
+        "name": "rootProductT2Space",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 223,
+        "original": "local instance rootProductT2Space (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] :\n    T2Space (S ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction": [
+      {
+        "name": "torusRestrictionOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 150,
+        "original": "local instance torusRestrictionOver (Q : Grp (Over (Spec R))) : Q.X.left.Over (Spec R) :=\n  ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "torusRestrictionGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 152,
+        "original": "local instance torusRestrictionGrpObj (Q : Grp (Over (Spec R))) :\n    GrpObj (Q.X.left.asOver (Spec R)) := Q.grp"
+      },
+      {
+        "name": "torusRestrictionTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 154,
+        "original": "local instance torusRestrictionTopology (Q : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "torusRestrictionT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 156,
+        "original": "local instance torusRestrictionT2 (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] :\n    T2Space (S ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedOriginalGeometricCartanImages": [
+      {
+        "name": "associatedFullGeometryOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 34,
+        "original": "local instance associatedFullGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "associatedFullGeometryGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 36,
+        "original": "local instance associatedFullGeometryGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "associatedFullGeometryTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 38,
+        "original": "local instance associatedFullGeometryTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "associatedFullGeometrySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 41,
+        "original": "local instance associatedFullGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "associatedFullGeometryChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 43,
+        "original": "local instance associatedFullGeometryChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "associatedFullGeometryLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 46,
+        "original": "local instance associatedFullGeometryLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "associatedFullGeometryT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 49,
+        "original": "local instance associatedFullGeometryT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanChamberStabilizer": [
+      {
+        "name": "chamberOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 38,
+        "original": "local instance chamberOver (Q : Grp (Over (Spec RR))) : Q.X.left.Over (Spec RR) := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "chamberGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 39,
+        "original": "local instance chamberGrpObj (Q : Grp (Over (Spec RR))) :\n    GrpObj (Q.X.left.asOver (Spec RR)) := Q.grp"
+      },
+      {
+        "name": "chamberSmooth",
+        "group": "Q",
+        "structure": "smooth",
+        "line": 41,
+        "original": "local instance chamberSmooth (Q : Grp (Over (Spec RR))) [h : Smooth Q.X.hom] :\n    Smooth (Q.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "chamberTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 43,
+        "original": "local instance chamberTopology (Q : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "chamberCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 45,
+        "original": "local instance chamberCharts (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Fin (realPointsDimension Q.X.left) → ℝ) (SR ⟶ Q.X) :=\n  realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "chamberLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 48,
+        "original": "local instance chamberLieGroup (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (SR ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "chamberT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 50,
+        "original": "local instance chamberT2 (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] :\n    T2Space (SR ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure": [
+      {
+        "name": "fixedComparison_over",
+        "group": "G",
+        "structure": "over",
+        "line": 30,
+        "original": "local instance fixedComparison_over (G : Grp (Over (Spec R))) :\n    G.X.left.Over (Spec R) := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "fixedComparison_group",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 32,
+        "original": "local instance fixedComparison_group (G : Grp (Over (Spec R))) :\n    GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "fixedComparison_topology",
+        "group": "G",
+        "structure": "topology",
+        "line": 34,
+        "original": "local instance fixedComparison_topology (G : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ G.X) := realPointsTopology G.X.left"
+      },
+      {
+        "name": "fixedComparison_smooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 37,
+        "original": "local instance fixedComparison_smooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "fixedComparison_charts",
+        "group": "G",
+        "structure": "charts",
+        "line": 40,
+        "original": "local instance fixedComparison_charts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "fixedComparison_lieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 44,
+        "original": "local instance fixedComparison_lieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup 𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ) ∞ (S ⟶ G.X) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "fixedComparison_topologicalGroup",
+        "group": "Q",
+        "structure": "topologicalGroup",
+        "line": 89,
+        "original": "local instance fixedComparison_topologicalGroup (Q : Grp (Over (Spec R)))\n    [IsAffine Q.X.left] : IsTopologicalGroup (S ⟶ Q.X) :=\n  realPoints_isTopologicalGroup (G := Q.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationExponential": [
+      {
+        "name": "filtrationSplitTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 39,
+        "original": "local instance filtrationSplitTopology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "filtrationSplitCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 43,
+        "original": "local instance filtrationSplitCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "filtrationSplitLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 45,
+        "original": "local instance filtrationSplitLieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "filtrationSplitT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 48,
+        "original": "local instance filtrationSplitT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootRotationConstruction": [
+      {
+        "name": "compactConstructionOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 33,
+        "original": "local instance compactConstructionOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "compactConstructionGrpObj",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 34,
+        "original": "local instance compactConstructionGrpObj (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "compactConstructionTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 35,
+        "original": "local instance compactConstructionTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "compactConstructionSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 37,
+        "original": "local instance compactConstructionSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "compactConstructionCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 39,
+        "original": "local instance compactConstructionCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "compactConstructionLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 41,
+        "original": "local instance compactConstructionLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "compactConstructionT2",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 43,
+        "original": "local instance compactConstructionT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :\n    T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction": [
+      {
+        "name": "rootLinearOver",
+        "group": "A",
+        "structure": "over",
+        "line": 21,
+        "original": "local instance rootLinearOver (A : Grp (Over (Spec R))) : A.X.left.Over (Spec R) := ⟨A.X.hom⟩"
+      },
+      {
+        "name": "rootLinearGrpObj",
+        "group": "A",
+        "structure": "groupObject",
+        "line": 22,
+        "original": "local instance rootLinearGrpObj (A : Grp (Over (Spec R))) :\n    GrpObj (A.X.left.asOver (Spec R)) := A.grp"
+      },
+      {
+        "name": "rootLinearSmooth",
+        "group": "A",
+        "structure": "smooth",
+        "line": 24,
+        "original": "local instance rootLinearSmooth (A : Grp (Over (Spec R))) [h : Smooth A.X.hom] :\n    Smooth (A.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "rootLinearTopology",
+        "group": "A",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance rootLinearTopology (A : Grp (Over (Spec R))) :\n    TopologicalSpace (SR ⟶ A.X) := realPointsTopology A.X.left"
+      },
+      {
+        "name": "rootLinearCharts",
+        "group": "A",
+        "structure": "charts",
+        "line": 28,
+        "original": "local instance rootLinearCharts (A : Grp (Over (Spec R))) [IsAffine A.X.left] [Smooth A.X.hom] :\n    ChartedSpace (Fin (realPointsDimension A.X.left) → ℝ) (SR ⟶ A.X) :=\n  realPointsChartedSpace A.X.left"
+      },
+      {
+        "name": "rootLinearLieGroup",
+        "group": "A",
+        "structure": "lieGroup",
+        "line": 35,
+        "original": "local instance rootLinearLieGroup (A : Grp (Over (Spec R))) [IsAffine A.X.left] [Smooth A.X.hom] :\n    LieGroup (Chart A) ∞ (SR ⟶ A.X) := realPoints_lieGroup A.X.left"
+      },
+      {
+        "name": "rootLinearT2",
+        "group": "A",
+        "structure": "hausdorff",
+        "line": 37,
+        "original": "local instance rootLinearT2 (A : Grp (Over (Spec R))) [IsAffine A.X.left] :\n    T2Space (SR ⟶ A.X) := realPoints_t2Space A.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerTorusAction": [
+      {
+        "name": "normalizerActionOver",
+        "group": "X",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance normalizerActionOver (X : Grp (Over (Spec R))) : X.X.left.Over (Spec R) :=\n  ⟨X.X.hom⟩"
+      },
+      {
+        "name": "normalizerActionGrpObj",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 25,
+        "original": "local instance normalizerActionGrpObj (X : Grp (Over (Spec R))) :\n    GrpObj (X.X.left.asOver (Spec R)) := X.grp"
+      },
+      {
+        "name": "normalizerRootSmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 298,
+        "original": "local instance normalizerRootSmooth (X : Grp (Over (Spec R))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "normalizerRootTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 301,
+        "original": "local instance normalizerRootTopology (X : Grp (Over (Spec R))) :\n    TopologicalSpace (points ℝ X.X.left ℝ) := realPointsTopology X.X.left"
+      },
+      {
+        "name": "normalizerRootCharts",
+        "group": "X",
+        "structure": "charts",
+        "line": 304,
+        "original": "local instance normalizerRootCharts (X : Grp (Over (Spec R)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (points ℝ X.X.left ℝ) :=\n  realPointsChartedSpace X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration": [
+      {
+        "name": "quotientGenerationOver",
+        "group": "X",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance quotientGenerationOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=\n  ⟨X.X.hom⟩"
+      },
+      {
+        "name": "quotientGenerationGrp",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 27,
+        "original": "local instance quotientGenerationGrp (X : Grp (Over (Spec RR))) :\n    GrpObj (X.X.left.asOver (Spec RR)) := X.grp"
+      },
+      {
+        "name": "quotientGenerationSmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 29,
+        "original": "local instance quotientGenerationSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "quotientGenerationTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance quotientGenerationTopology (X : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left"
+      },
+      {
+        "name": "quotientGenerationCharts",
+        "group": "X",
+        "structure": "charts",
+        "line": 33,
+        "original": "local instance quotientGenerationCharts (X : Grp (Over (Spec RR)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=\n  realPointsChartedSpace X.X.left"
+      },
+      {
+        "name": "quotientGenerationLie",
+        "group": "X",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance quotientGenerationLie (X : Grp (Over (Spec RR)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left"
+      },
+      {
+        "name": "quotientGenerationT2",
+        "group": "X",
+        "structure": "hausdorff",
+        "line": 43,
+        "original": "local instance quotientGenerationT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :\n    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexTorusCharacterValues": [
+      {
+        "name": "complexTorusCharacterOver",
+        "group": "A",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance complexTorusCharacterOver (A : Grp (Over (Spec R))) : A.X.left.Over (Spec R) := ⟨A.X.hom⟩"
+      },
+      {
+        "name": "complexTorusCharacterGrpObj",
+        "group": "A",
+        "structure": "groupObject",
+        "line": 23,
+        "original": "local instance complexTorusCharacterGrpObj (A : Grp (Over (Spec R))) :\n    GrpObj (A.X.left.asOver (Spec R)) := A.grp"
+      },
+      {
+        "name": "complexTorusCharacterSmooth",
+        "group": "A",
+        "structure": "smooth",
+        "line": 25,
+        "original": "local instance complexTorusCharacterSmooth (A : Grp (Over (Spec R))) [h : Smooth A.X.hom] :\n    Smooth (A.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "complexTorusCharacterTopology",
+        "group": "A",
+        "structure": "topology",
+        "line": 27,
+        "original": "local instance complexTorusCharacterTopology (A : Grp (Over (Spec R))) : TopologicalSpace (SR ⟶ A.X) :=\n  realPointsTopology A.X.left"
+      },
+      {
+        "name": "complexTorusCharacterCharts",
+        "group": "A",
+        "structure": "charts",
+        "line": 29,
+        "original": "local instance complexTorusCharacterCharts (A : Grp (Over (Spec R))) [IsAffine A.X.left] [Smooth A.X.hom] :\n    ChartedSpace (Fin (realPointsDimension A.X.left) → ℝ) (SR ⟶ A.X) :=\n  realPointsChartedSpace A.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexTorusRootNormalizer": [
+      {
+        "name": "torusNormalizerOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 24,
+        "original": "local instance torusNormalizerOver (Q : Grp (Over (Spec R))) : Q.X.left.Over (Spec R) := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "torusNormalizerGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 25,
+        "original": "local instance torusNormalizerGrpObj (Q : Grp (Over (Spec R))) :\n    GrpObj (Q.X.left.asOver (Spec R)) := Q.grp"
+      },
+      {
+        "name": "torusNormalizerSmooth",
+        "group": "Q",
+        "structure": "smooth",
+        "line": 27,
+        "original": "local instance torusNormalizerSmooth (Q : Grp (Over (Spec R))) [h : Smooth Q.X.hom] :\n    Smooth (Q.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "torusNormalizerTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance torusNormalizerTopology (Q : Grp (Over (Spec R))) : TopologicalSpace (SR ⟶ Q.X) :=\n  realPointsTopology Q.X.left"
+      },
+      {
+        "name": "torusNormalizerCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 31,
+        "original": "local instance torusNormalizerCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]\n    [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (SR ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "torusNormalizerLie",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 34,
+        "original": "local instance torusNormalizerLie (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (SR ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "torusNormalizerT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 36,
+        "original": "local instance torusNormalizerT2 (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] :\n    T2Space (SR ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupClosure": [
+      {
+        "name": "idealClosureOver",
+        "group": "G",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance idealClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "idealClosureGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 25,
+        "original": "local instance idealClosureGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "idealClosureTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 28,
+        "original": "local instance idealClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "idealClosureSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 31,
+        "original": "local instance idealClosureSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "idealClosureCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 34,
+        "original": "local instance idealClosureCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "idealClosureLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 38,
+        "original": "local instance idealClosureLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "idealClosureT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 42,
+        "original": "local instance idealClosureT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiltrationKernelTopology": [
+      {
+        "name": "filtrationKernelTopologyOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 30,
+        "original": "local instance filtrationKernelTopologyOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "filtrationKernelTopologyGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 31,
+        "original": "local instance filtrationKernelTopologyGrpObj (Q : Grp (Over S)) :\n    GrpObj (Q.X.left.asOver S) := Q.grp"
+      },
+      {
+        "name": "filtrationKernelTopologyPoints",
+        "group": "Q",
+        "structure": "topology",
+        "line": 33,
+        "original": "local instance filtrationKernelTopologyPoints (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "filtrationKernelTopologyGroup",
+        "group": "Q",
+        "structure": "topologicalGroup",
+        "line": 35,
+        "original": "local instance filtrationKernelTopologyGroup (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    IsTopologicalGroup (pt ⟶ Q.X) := realPoints_isTopologicalGroup (G := Q.X.left)"
+      },
+      {
+        "name": "filtrationKernelTopologyT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 37,
+        "original": "local instance filtrationKernelTopologyT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      },
+      {
+        "name": "filtrationKernelTopologySmooth",
+        "group": "Q",
+        "structure": "smooth",
+        "line": 39,
+        "original": "local instance filtrationKernelTopologySmooth (Q : Grp (Over S)) [h : Smooth Q.X.hom] :\n    Smooth (Q.X.left ↘ S) := h"
+      },
+      {
+        "name": "filtrationKernelTopologyCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 41,
+        "original": "local instance filtrationKernelTopologyCharts (Q : Grp (Over S)) [IsAffine Q.X.left]\n    [Smooth Q.X.hom] : ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "filtrationKernelTopologyLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 43,
+        "original": "local instance filtrationKernelTopologyLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left]\n    [Smooth Q.X.hom] : LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterCartanBound": [
+      {
+        "name": "centerBoundOver",
+        "group": "G",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance centerBoundOver (G : Grp (Over Base)) : G.X.left.Over Base := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "centerBoundGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance centerBoundGrp (G : Grp (Over Base)) : GrpObj (G.X.left.asOver Base) := G.grp"
+      },
+      {
+        "name": "centerBoundTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 25,
+        "original": "local instance centerBoundTopology (G : Grp (Over Base)) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "centerBoundSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 27,
+        "original": "local instance centerBoundSmooth (G : Grp (Over Base)) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Base) := h"
+      },
+      {
+        "name": "centerBoundCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 29,
+        "original": "local instance centerBoundCharts (G : Grp (Over Base)) [IsAffine G.X.left] [Smooth G.X.hom] :\n    ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "centerBoundLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 32,
+        "original": "local instance centerBoundLieGroup (G : Grp (Over Base)) [IsAffine G.X.left] [Smooth G.X.hom] :\n    LieGroup (Chart G) ∞ (RP G) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "centerBoundT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 34,
+        "original": "local instance centerBoundT2 (G : Grp (Over Base)) [IsAffine G.X.left] : T2Space (RP G) :=\n  realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterSplitCartan": [
+      {
+        "name": "geometricCenterOver",
+        "group": "G",
+        "structure": "over",
+        "line": 20,
+        "original": "local instance geometricCenterOver (G : Grp (Over Base)) : G.X.left.Over Base := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "geometricCenterGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 22,
+        "original": "local instance geometricCenterGrp (G : Grp (Over Base)) : GrpObj (G.X.left.asOver Base) :=\n  G.grp"
+      },
+      {
+        "name": "geometricCenterTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 25,
+        "original": "local instance geometricCenterTopology (G : Grp (Over Base)) :\n    TopologicalSpace (RP G) := realPointsTopology G.X.left"
+      },
+      {
+        "name": "geometricCenterSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 28,
+        "original": "local instance geometricCenterSmooth (G : Grp (Over Base)) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Base) := h"
+      },
+      {
+        "name": "geometricCenterCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 31,
+        "original": "local instance geometricCenterCharts (G : Grp (Over Base)) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "geometricCenterLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 35,
+        "original": "local instance geometricCenterLieGroup (G : Grp (Over Base)) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "geometricCenterT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 39,
+        "original": "local instance geometricCenterT2 (G : Grp (Over Base)) [IsAffine G.X.left] : T2Space (RP G) :=\n  realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricTorusZeroWeight": [
+      {
+        "name": "zeroWeightOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 123,
+        "original": "local instance zeroWeightOver (Y : Grp (Over (Spec RR))) : Y.X.left.Over (Spec RR) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "zeroWeightGroup",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 124,
+        "original": "local instance zeroWeightGroup (Y : Grp (Over (Spec RR))) :\n    GrpObj (Y.X.left.asOver (Spec RR)) := Y.grp"
+      },
+      {
+        "name": "zeroWeightTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 126,
+        "original": "local instance zeroWeightTopology (Y : Grp (Over (Spec RR))) :\n    TopologicalSpace (SS ⟶ Y.X) := realPointsTopology Y.X.left"
+      },
+      {
+        "name": "zeroWeightSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 128,
+        "original": "local instance zeroWeightSmooth (Y : Grp (Over (Spec RR))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "zeroWeightCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 130,
+        "original": "local instance zeroWeightCharts (Y : Grp (Over (Spec RR))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (SS ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "zeroWeightLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 132,
+        "original": "local instance zeroWeightLieGroup (Y : Grp (Over (Spec RR))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (SS ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "zeroWeightT2",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 134,
+        "original": "local instance zeroWeightT2 (Y : Grp (Over (Spec RR))) [IsAffine Y.X.left] :\n    T2Space (SS ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviModular": [
+      {
+        "name": "leviMod_normalRestrictionOver",
+        "group": "G",
+        "structure": "over",
+        "line": 26,
+        "original": "local instance leviMod_normalRestrictionOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "leviMod_normalRestrictionGrpObj",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 27,
+        "original": "local instance leviMod_normalRestrictionGrpObj (G : Grp (Over S)) :\n    GrpObj (G.X.left.asOver S) := G.grp"
+      },
+      {
+        "name": "leviMod_normalTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 35,
+        "original": "local instance leviMod_normalTopology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "leviMod_normalCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 39,
+        "original": "local instance leviMod_normalCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "leviMod_normalLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 41,
+        "original": "local instance leviMod_normalLieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "leviMod_normalT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 44,
+        "original": "local instance leviMod_normalT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      },
+      {
+        "name": "leviModTopologicalGroup",
+        "group": "Q",
+        "structure": "topologicalGroup",
+        "line": 52,
+        "original": "local instance leviModTopologicalGroup (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    IsTopologicalGroup (pt ⟶ Q.X) := realPoints_isTopologicalGroup (G := Q.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterSpecialization": [
+      {
+        "name": "normalRestrictionOver",
+        "group": "G",
+        "structure": "over",
+        "line": 27,
+        "original": "local instance normalRestrictionOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "normalRestrictionGrpObj",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 28,
+        "original": "local instance normalRestrictionGrpObj (G : Grp (Over S)) :\n    GrpObj (G.X.left.asOver S) := G.grp"
+      },
+      {
+        "name": "normalTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 69,
+        "original": "local instance normalTopology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "normalCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 73,
+        "original": "local instance normalCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "normalLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 75,
+        "original": "local instance normalLieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "normalT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 78,
+        "original": "local instance normalT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorCentralIsogeny": [
+      {
+        "name": "leviIsogenyOver",
+        "group": "G",
+        "structure": "over",
+        "line": 26,
+        "original": "local instance leviIsogenyOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "leviIsogenyGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 29,
+        "original": "local instance leviIsogenyGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "leviIsogenyTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance leviIsogenyTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "leviIsogenySmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 35,
+        "original": "local instance leviIsogenySmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "leviIsogenyCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 41,
+        "original": "local instance leviIsogenyCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "leviIsogenyLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 45,
+        "original": "local instance leviIsogenyLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "leviIsogenyT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 49,
+        "original": "local instance leviIsogenyT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      },
+      {
+        "name": "leviIsogenyTopologicalGroup",
+        "group": "Q",
+        "structure": "topologicalGroup",
+        "line": 54,
+        "original": "local instance leviIsogenyTopologicalGroup (Q : Grp (Over (Spec R)))\n    [IsAffine Q.X.left] : IsTopologicalGroup (RP Q) :=\n  realPoints_isTopologicalGroup (G := Q.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorIdentityComponent": [
+      {
+        "name": "leviFactorComponentOver",
+        "group": "G",
+        "structure": "over",
+        "line": 20,
+        "original": "local instance leviFactorComponentOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "leviFactorComponentGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 23,
+        "original": "local instance leviFactorComponentGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "leviFactorComponentTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance leviFactorComponentTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "leviFactorComponentSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 29,
+        "original": "local instance leviFactorComponentSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "leviFactorComponentCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 32,
+        "original": "local instance leviFactorComponentCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "leviFactorComponentLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 36,
+        "original": "local instance leviFactorComponentLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "leviFactorComponentT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 40,
+        "original": "local instance leviFactorComponentT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      },
+      {
+        "name": "leviFactorComponentTopologicalGroup",
+        "group": "Q",
+        "structure": "topologicalGroup",
+        "line": 49,
+        "original": "local instance leviFactorComponentTopologicalGroup (Q : Grp (Over (Spec R)))\n    [IsAffine Q.X.left] : IsTopologicalGroup (RP Q) :=\n  realPoints_isTopologicalGroup (G := Q.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorSimpleRoots": [
+      {
+        "name": "leviSimpleRootOver",
+        "group": "G",
+        "structure": "over",
+        "line": 21,
+        "original": "local instance leviSimpleRootOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "leviSimpleRootGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance leviSimpleRootGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "leviSimpleRootTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 27,
+        "original": "local instance leviSimpleRootTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "leviSimpleRootSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 30,
+        "original": "local instance leviSimpleRootSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "leviSimpleRootCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 36,
+        "original": "local instance leviSimpleRootCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "leviSimpleRootLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 40,
+        "original": "local instance leviSimpleRootLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "leviSimpleRootT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 44,
+        "original": "local instance leviSimpleRootT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan": [
+      {
+        "name": "splitCartanFamilyOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 39,
+        "original": "local instance splitCartanFamilyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "splitCartanFamilyGrpObj",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 40,
+        "original": "local instance splitCartanFamilyGrpObj (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "splitCartanFamilyTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 42,
+        "original": "local instance splitCartanFamilyTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "splitCartanFamilySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 44,
+        "original": "local instance splitCartanFamilySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "splitCartanFamilyCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 46,
+        "original": "local instance splitCartanFamilyCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "splitCartanFamilyLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 48,
+        "original": "local instance splitCartanFamilyLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "splitCartanFamilyT2",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 50,
+        "original": "local instance splitCartanFamilyT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationDominance": [
+      {
+        "name": "oppositeDominance_Over",
+        "group": "Q",
+        "structure": "over",
+        "line": 30,
+        "original": "local instance oppositeDominance_Over (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "oppositeDominance_GrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 31,
+        "original": "local instance oppositeDominance_GrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp"
+      },
+      {
+        "name": "oppositeDominance_Topology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance oppositeDominance_Topology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "oppositeDominance_Charts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 41,
+        "original": "local instance oppositeDominance_Charts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "oppositeDominance_LieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 43,
+        "original": "local instance oppositeDominance_LieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "oppositeDominance_T2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 47,
+        "original": "local instance oppositeDominance_T2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover": [
+      {
+        "name": "originalAlgebraicCoverOver",
+        "group": "G",
+        "structure": "over",
+        "line": 28,
+        "original": "local instance originalAlgebraicCoverOver (G : Grp (Over (Spec RR))) :\n    G.X.left.Over (Spec RR) := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "originalAlgebraicCoverGrpObj",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 30,
+        "original": "local instance originalAlgebraicCoverGrpObj (G : Grp (Over (Spec RR))) :\n    GrpObj (G.X.left.asOver (Spec RR)) := G.grp"
+      },
+      {
+        "name": "originalAlgebraicCoverSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 32,
+        "original": "local instance originalAlgebraicCoverSmooth (G : Grp (Over (Spec RR)))\n    [h : Smooth G.X.hom] : Smooth (G.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "originalAlgebraicCoverTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 37,
+        "original": "local instance originalAlgebraicCoverTopology (G : Grp (Over (Spec RR))) :\n    TopologicalSpace (pt ⟶ G.X) := realPointsTopology G.X.left"
+      },
+      {
+        "name": "originalAlgebraicCoverCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 39,
+        "original": "local instance originalAlgebraicCoverCharts (G : Grp (Over (Spec RR)))\n    [IsAffine G.X.left] [Smooth G.X.hom] :\n    ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (pt ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "originalAlgebraicCoverLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 45,
+        "original": "local instance originalAlgebraicCoverLieGroup (G : Grp (Over (Spec RR)))\n    [IsAffine G.X.left] [Smooth G.X.hom] :\n    LieGroup (Chart G) ∞ (pt ⟶ G.X) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "originalAlgebraicCoverT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 51,
+        "original": "local instance originalAlgebraicCoverT2 (G : Grp (Over (Spec RR))) [IsAffine G.X.left] :\n    T2Space (pt ⟶ G.X) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanCharacters": [
+      {
+        "name": "originalAssociatedCharacterOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 69,
+        "original": "local instance originalAssociatedCharacterOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalAssociatedCharacterGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 71,
+        "original": "local instance originalAssociatedCharacterGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalAssociatedCharacterTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 73,
+        "original": "local instance originalAssociatedCharacterTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalAssociatedCharacterSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 76,
+        "original": "local instance originalAssociatedCharacterSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalAssociatedCharacterChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 78,
+        "original": "local instance originalAssociatedCharacterChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalAssociatedCharacterLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 81,
+        "original": "local instance originalAssociatedCharacterLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalAssociatedCharacterT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 84,
+        "original": "local instance originalAssociatedCharacterT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanImage": [
+      {
+        "name": "originalAssociatedImageOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 34,
+        "original": "local instance originalAssociatedImageOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalAssociatedImageGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 36,
+        "original": "local instance originalAssociatedImageGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalAssociatedImageTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 38,
+        "original": "local instance originalAssociatedImageTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalAssociatedImageSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 41,
+        "original": "local instance originalAssociatedImageSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalAssociatedImageChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 43,
+        "original": "local instance originalAssociatedImageChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalAssociatedImageLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 46,
+        "original": "local instance originalAssociatedImageLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalAssociatedImageT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 49,
+        "original": "local instance originalAssociatedImageT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCommutator": [
+      {
+        "name": "originalCartanCommutatorOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 75,
+        "original": "local instance originalCartanCommutatorOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalCartanCommutatorGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 77,
+        "original": "local instance originalCartanCommutatorGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalCartanCommutatorTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 79,
+        "original": "local instance originalCartanCommutatorTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalCartanCommutatorSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 82,
+        "original": "local instance originalCartanCommutatorSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalCartanCommutatorChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 84,
+        "original": "local instance originalCartanCommutatorChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalCartanCommutatorLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 87,
+        "original": "local instance originalCartanCommutatorLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalCartanCommutatorT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 90,
+        "original": "local instance originalCartanCommutatorT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLatticeCenter": [
+      {
+        "name": "cartanLatticeCenterOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 28,
+        "original": "local instance cartanLatticeCenterOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "cartanLatticeCenterGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 30,
+        "original": "local instance cartanLatticeCenterGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "cartanLatticeCenterTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance cartanLatticeCenterTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "cartanLatticeCenterSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 35,
+        "original": "local instance cartanLatticeCenterSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "cartanLatticeCenterChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 37,
+        "original": "local instance cartanLatticeCenterChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "cartanLatticeCenterLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 40,
+        "original": "local instance cartanLatticeCenterLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "cartanLatticeCenterT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 43,
+        "original": "local instance cartanLatticeCenterT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanComponents": [
+      {
+        "name": "originalCompactComponentsOver",
+        "group": "X",
+        "structure": "over",
+        "line": 20,
+        "original": "local instance originalCompactComponentsOver (X : Grp (Over (Spec RR))) :\n    X.X.left.Over (Spec RR) := ⟨X.X.hom⟩"
+      },
+      {
+        "name": "originalCompactComponentsGrpObj",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 22,
+        "original": "local instance originalCompactComponentsGrpObj (X : Grp (Over (Spec RR))) :\n    GrpObj (X.X.left.asOver (Spec RR)) := X.grp"
+      },
+      {
+        "name": "originalCompactComponentsSmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 24,
+        "original": "local instance originalCompactComponentsSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "originalCompactComponentsTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance originalCompactComponentsTopology (X : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left"
+      },
+      {
+        "name": "originalCompactComponentsCharted",
+        "group": "X",
+        "structure": "charts",
+        "line": 28,
+        "original": "local instance originalCompactComponentsCharted (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=\n  realPointsChartedSpace X.X.left"
+      },
+      {
+        "name": "originalCompactComponentsLieGroup",
+        "group": "X",
+        "structure": "lieGroup",
+        "line": 33,
+        "original": "local instance originalCompactComponentsLieGroup (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :\n    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left"
+      },
+      {
+        "name": "originalCompactComponentsT2",
+        "group": "X",
+        "structure": "hausdorff",
+        "line": 36,
+        "original": "local instance originalCompactComponentsT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :\n    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanFromInvolution": [
+      {
+        "name": "compactInversionOver",
+        "group": "G",
+        "structure": "over",
+        "line": 17,
+        "original": "local instance compactInversionOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "compactInversionGroup",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 19,
+        "original": "local instance compactInversionGroup (G : Grp (Over (Spec R))) :\n    GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "compactInversionTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 21,
+        "original": "local instance compactInversionTopology (G : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ G.X) := realPointsTopology G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactNormalizerInvariance": [
+      {
+        "name": "originalWeylOver",
+        "group": "X",
+        "structure": "over",
+        "line": 21,
+        "original": "local instance originalWeylOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=\n  ⟨X.X.hom⟩"
+      },
+      {
+        "name": "originalWeylGrp",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 23,
+        "original": "local instance originalWeylGrp (X : Grp (Over (Spec RR))) :\n    GrpObj (X.X.left.asOver (Spec RR)) := X.grp"
+      },
+      {
+        "name": "originalWeylSmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 25,
+        "original": "local instance originalWeylSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "originalWeylTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 27,
+        "original": "local instance originalWeylTopology (X : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left"
+      },
+      {
+        "name": "originalWeylCharts",
+        "group": "X",
+        "structure": "charts",
+        "line": 29,
+        "original": "local instance originalWeylCharts (X : Grp (Over (Spec RR)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=\n  realPointsChartedSpace X.X.left"
+      },
+      {
+        "name": "originalWeylLie",
+        "group": "X",
+        "structure": "lieGroup",
+        "line": 35,
+        "original": "local instance originalWeylLie (X : Grp (Over (Spec RR)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left"
+      },
+      {
+        "name": "originalWeylT2",
+        "group": "X",
+        "structure": "hausdorff",
+        "line": 39,
+        "original": "local instance originalWeylT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :\n    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalEndpointCommutatorAssembly": [
+      {
+        "name": "endpointAssemblyOver",
+        "group": "G",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance endpointAssemblyOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "endpointAssemblyGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance endpointAssemblyGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "endpointAssemblySmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 25,
+        "original": "local instance endpointAssemblySmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "endpointAssemblyTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 27,
+        "original": "local instance endpointAssemblyTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "endpointAssemblyCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 29,
+        "original": "local instance endpointAssemblyCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "endpointAssemblyLie",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 34,
+        "original": "local instance endpointAssemblyLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "endpointAssemblyT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 36,
+        "original": "local instance endpointAssemblyT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalExponentialParabolicRetractions": [
+      {
+        "name": "originalLeviSmooth",
+        "group": "Q",
+        "structure": "smooth",
+        "line": 33,
+        "original": "local instance originalLeviSmooth (Q : Grp (Over S)) [h : Smooth Q.X.hom] :\n    Smooth (Q.X.left ↘ S) := h"
+      },
+      {
+        "name": "originalLeviCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 35,
+        "original": "local instance originalLeviCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "originalLeviLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 37,
+        "original": "local instance originalLeviLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "originalExponentialLeviT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 40,
+        "original": "local instance originalExponentialLeviT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCartanImage": [
+      {
+        "name": "originalFullGeometryOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 28,
+        "original": "local instance originalFullGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalFullGeometryGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 30,
+        "original": "local instance originalFullGeometryGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalFullGeometryTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance originalFullGeometryTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalFullGeometryTopologicalGroup",
+        "group": "Y",
+        "structure": "topologicalGroup",
+        "line": 35,
+        "original": "local instance originalFullGeometryTopologicalGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : IsTopologicalGroup (S ⟶ Y.X) :=\n  realPoints_isTopologicalGroup (G := Y.X.left)"
+      },
+      {
+        "name": "originalFullGeometrySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 38,
+        "original": "local instance originalFullGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalFullGeometryChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 40,
+        "original": "local instance originalFullGeometryChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalFullGeometryLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 43,
+        "original": "local instance originalFullGeometryLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalFullGeometryT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 46,
+        "original": "local instance originalFullGeometryT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompactImage": [
+      {
+        "name": "originalCompactGeometryOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 24,
+        "original": "local instance originalCompactGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalCompactGeometryGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 26,
+        "original": "local instance originalCompactGeometryGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalCompactGeometryTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 28,
+        "original": "local instance originalCompactGeometryTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalCompactGeometrySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 31,
+        "original": "local instance originalCompactGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalCompactGeometryChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 33,
+        "original": "local instance originalCompactGeometryChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalCompactGeometryLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 36,
+        "original": "local instance originalCompactGeometryLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalCompactGeometryT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 39,
+        "original": "local instance originalCompactGeometryT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelLieStructure": [
+      {
+        "name": "originalLeviBorelSmooth",
+        "group": "Q",
+        "structure": "smooth",
+        "line": 22,
+        "original": "local instance originalLeviBorelSmooth (Q : Grp (Over S)) [h : Smooth Q.X.hom] :\n    Smooth (Q.X.left ↘ S) := h"
+      },
+      {
+        "name": "originalLeviBorelTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 24,
+        "original": "local instance originalLeviBorelTopology (Q : Grp (Over S)) : TopologicalSpace (pt ⟶ Q.X) :=\n  realPointsTopology Q.X.left"
+      },
+      {
+        "name": "originalLeviBorelCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 26,
+        "original": "local instance originalLeviBorelCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "originalLeviBorelLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 28,
+        "original": "local instance originalLeviBorelLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "originalLeviBorelTopologicalGroup",
+        "group": "Q",
+        "structure": "topologicalGroup",
+        "line": 30,
+        "original": "local instance originalLeviBorelTopologicalGroup (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    IsTopologicalGroup (pt ⟶ Q.X) := realPoints_isTopologicalGroup (G := Q.X.left)"
+      },
+      {
+        "name": "originalLeviBorelT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 33,
+        "original": "local instance originalLeviBorelT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentIsogeny": [
+      {
+        "name": "originalComponentIsogenyOver",
+        "group": "G",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance originalComponentIsogenyOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "originalComponentIsogenyGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 28,
+        "original": "local instance originalComponentIsogenyGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "originalComponentIsogenyTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance originalComponentIsogenyTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "originalComponentIsogenySmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 34,
+        "original": "local instance originalComponentIsogenySmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalComponentIsogenyCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 45,
+        "original": "local instance originalComponentIsogenyCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "originalComponentIsogenyLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 49,
+        "original": "local instance originalComponentIsogenyLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "originalComponentIsogenyT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 53,
+        "original": "local instance originalComponentIsogenyT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      },
+      {
+        "name": "originalComponentIsogenyTopologicalGroup",
+        "group": "G",
+        "structure": "topologicalGroup",
+        "line": 58,
+        "original": "local instance originalComponentIsogenyTopologicalGroup (G : Grp (Over (Spec R)))\n    [IsAffine G.X.left] : IsTopologicalGroup (RP G) :=\n  realPoints_isTopologicalGroup (G := G.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConjugation": [
+      {
+        "name": "factorConjOver",
+        "group": "G",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance factorConjOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "factorConjGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 26,
+        "original": "local instance factorConjGrp (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp"
+      },
+      {
+        "name": "factorConjTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 27,
+        "original": "local instance factorConjTopology (G : Grp (Over S)) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "factorConjCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 37,
+        "original": "local instance factorConjCharts (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :\n    ChartedSpace (F G) (RP G) := realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "factorConjLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance factorConjLieGroup (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :\n    LieGroup (Chart G) ∞ (RP G) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "factorConjT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 41,
+        "original": "local instance factorConjT2 (G : Grp (Over S)) [IsAffine G.X.left] : T2Space (RP G) :=\n  realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviIdealClosure": [
+      {
+        "name": "leviIdealClosureOver",
+        "group": "G",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance leviIdealClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "leviIdealClosureGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 26,
+        "original": "local instance leviIdealClosureGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "leviIdealClosureTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance leviIdealClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "leviIdealClosureSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 32,
+        "original": "local instance leviIdealClosureSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "leviIdealClosureCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 35,
+        "original": "local instance leviIdealClosureCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "leviIdealClosureLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance leviIdealClosureLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "leviIdealClosureT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 43,
+        "original": "local instance leviIdealClosureT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearCartanEndpoints": [
+      {
+        "name": "originalLinearEndpointsOver",
+        "group": "X",
+        "structure": "over",
+        "line": 17,
+        "original": "local instance originalLinearEndpointsOver (X : Grp (Over (Spec RR))) :\n    X.X.left.Over (Spec RR) := ⟨X.X.hom⟩"
+      },
+      {
+        "name": "originalLinearEndpointsGrpObj",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 19,
+        "original": "local instance originalLinearEndpointsGrpObj (X : Grp (Over (Spec RR))) :\n    GrpObj (X.X.left.asOver (Spec RR)) := X.grp"
+      },
+      {
+        "name": "originalLinearEndpointsSmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 21,
+        "original": "local instance originalLinearEndpointsSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "originalLinearEndpointsTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 23,
+        "original": "local instance originalLinearEndpointsTopology (X : Grp (Over (Spec RR))) : TopologicalSpace (SR ⟶ X.X) :=\n  realPointsTopology X.X.left"
+      },
+      {
+        "name": "originalLinearEndpointsCharted",
+        "group": "X",
+        "structure": "charts",
+        "line": 25,
+        "original": "local instance originalLinearEndpointsCharted (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=\n  realPointsChartedSpace X.X.left"
+      },
+      {
+        "name": "originalLinearEndpointsLieGroup",
+        "group": "X",
+        "structure": "lieGroup",
+        "line": 30,
+        "original": "local instance originalLinearEndpointsLieGroup (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :\n    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left"
+      },
+      {
+        "name": "originalLinearEndpointsT2",
+        "group": "X",
+        "structure": "hausdorff",
+        "line": 33,
+        "original": "local instance originalLinearEndpointsT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :\n    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion": [
+      {
+        "name": "originalCommutatorAssemblyOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance originalCommutatorAssemblyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalCommutatorAssemblyGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance originalCommutatorAssemblyGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalCommutatorAssemblyTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance originalCommutatorAssemblyTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalCommutatorAssemblySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 29,
+        "original": "local instance originalCommutatorAssemblySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalCommutatorAssemblyChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 31,
+        "original": "local instance originalCommutatorAssemblyChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalCommutatorAssemblyLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 34,
+        "original": "local instance originalCommutatorAssemblyLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalCommutatorAssemblyT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 37,
+        "original": "local instance originalCommutatorAssemblyT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization": [
+      {
+        "name": "petiteBorelOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance petiteBorelOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "petiteBorelGrpObj",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance petiteBorelGrpObj (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "petiteBorelTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance petiteBorelTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "petiteBorelSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 28,
+        "original": "local instance petiteBorelSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "petiteBorelCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 30,
+        "original": "local instance petiteBorelCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "petiteBorelLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 32,
+        "original": "local instance petiteBorelLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "petiteBorelT2",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 34,
+        "original": "local instance petiteBorelT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteWeyl": [
+      {
+        "name": "petiteWeylOver",
+        "group": "X",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance petiteWeylOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=\n  ⟨X.X.hom⟩"
+      },
+      {
+        "name": "petiteWeylGrp",
+        "group": "X",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance petiteWeylGrp (X : Grp (Over (Spec RR))) :\n    GrpObj (X.X.left.asOver (Spec RR)) := X.grp"
+      },
+      {
+        "name": "petiteWeylSmooth",
+        "group": "X",
+        "structure": "smooth",
+        "line": 26,
+        "original": "local instance petiteWeylSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :\n    Smooth (X.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "petiteWeylTopology",
+        "group": "X",
+        "structure": "topology",
+        "line": 28,
+        "original": "local instance petiteWeylTopology (X : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left"
+      },
+      {
+        "name": "petiteWeylCharts",
+        "group": "X",
+        "structure": "charts",
+        "line": 30,
+        "original": "local instance petiteWeylCharts (X : Grp (Over (Spec RR)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=\n  realPointsChartedSpace X.X.left"
+      },
+      {
+        "name": "petiteWeylLie",
+        "group": "X",
+        "structure": "lieGroup",
+        "line": 36,
+        "original": "local instance petiteWeylLie (X : Grp (Over (Spec RR)))\n    [IsAffine X.X.left] [Smooth X.X.hom] :\n    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left"
+      },
+      {
+        "name": "petiteWeylT2",
+        "group": "X",
+        "structure": "hausdorff",
+        "line": 40,
+        "original": "local instance petiteWeylT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :\n    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalClassAction": [
+      {
+        "name": "originalActionAssemblyOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 19,
+        "original": "local instance originalActionAssemblyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalActionAssemblyGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 21,
+        "original": "local instance originalActionAssemblyGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalActionAssemblyTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 23,
+        "original": "local instance originalActionAssemblyTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalActionAssemblySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 26,
+        "original": "local instance originalActionAssemblySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalActionAssemblyChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 28,
+        "original": "local instance originalActionAssemblyChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalActionAssemblyLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 31,
+        "original": "local instance originalActionAssemblyLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalActionAssemblyT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 34,
+        "original": "local instance originalActionAssemblyT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalRootFamily": [
+      {
+        "name": "originalPseudosphericalOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 29,
+        "original": "local instance originalPseudosphericalOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalPseudosphericalGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 31,
+        "original": "local instance originalPseudosphericalGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalPseudosphericalTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 33,
+        "original": "local instance originalPseudosphericalTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalPseudosphericalSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 36,
+        "original": "local instance originalPseudosphericalSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalPseudosphericalChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 38,
+        "original": "local instance originalPseudosphericalChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalPseudosphericalLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 41,
+        "original": "local instance originalPseudosphericalLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalPseudosphericalT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 44,
+        "original": "local instance originalPseudosphericalT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalWeylInvariance": [
+      {
+        "name": "originalWeylAssemblyOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 31,
+        "original": "local instance originalWeylAssemblyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=\n  ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalWeylAssemblyGrp",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 33,
+        "original": "local instance originalWeylAssemblyGrp (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalWeylAssemblyTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 35,
+        "original": "local instance originalWeylAssemblyTopology (Y : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalWeylAssemblySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 38,
+        "original": "local instance originalWeylAssemblySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalWeylAssemblyChartedSpace",
+        "group": "Y",
+        "structure": "charts",
+        "line": 40,
+        "original": "local instance originalWeylAssemblyChartedSpace (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalWeylAssemblyLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 43,
+        "original": "local instance originalWeylAssemblyLieGroup (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalWeylAssemblyT2Space",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 46,
+        "original": "local instance originalWeylAssemblyT2Space (Y : Grp (Over (Spec R)))\n    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRationalEndpointBundle": [
+      {
+        "name": "endpointBundleOver",
+        "group": "G",
+        "structure": "over",
+        "line": 24,
+        "original": "local instance endpointBundleOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "endpointBundleGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 26,
+        "original": "local instance endpointBundleGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "endpointBundleSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 27,
+        "original": "local instance endpointBundleSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "endpointBundleTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance endpointBundleTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "endpointBundleCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 31,
+        "original": "local instance endpointBundleCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "endpointBundleLie",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 36,
+        "original": "local instance endpointBundleLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "endpointBundleT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 38,
+        "original": "local instance endpointBundleT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity": [
+      {
+        "name": "originalRealLieSimplicityOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 27,
+        "original": "local instance originalRealLieSimplicityOver\n    (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalRealLieSimplicityGrpObj",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 29,
+        "original": "local instance originalRealLieSimplicityGrpObj\n    (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalRealLieSimplicityTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance originalRealLieSimplicityTopology\n    (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalRealLieSimplicitySmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 34,
+        "original": "local instance originalRealLieSimplicitySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalRealLieSimplicityCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 36,
+        "original": "local instance originalRealLieSimplicityCharts\n    (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalRealLieSimplicityLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance originalRealLieSimplicityLieGroup\n    (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalRealLieSimplicityT2",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 42,
+        "original": "local instance originalRealLieSimplicityT2\n    (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootDatumComparison": [
+      {
+        "name": "rootDatumComparisonOver",
+        "group": "G",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance rootDatumComparisonOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "rootDatumComparisonGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 25,
+        "original": "local instance rootDatumComparisonGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "rootDatumComparisonSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 27,
+        "original": "local instance rootDatumComparisonSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "rootDatumComparisonTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance rootDatumComparisonTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "rootDatumComparisonCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 31,
+        "original": "local instance rootDatumComparisonCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "rootDatumComparisonLie",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 36,
+        "original": "local instance rootDatumComparisonLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootEndpointComparison": [
+      {
+        "name": "endpointComparisonOver",
+        "group": "G",
+        "structure": "over",
+        "line": 19,
+        "original": "local instance endpointComparisonOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "endpointComparisonGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 21,
+        "original": "local instance endpointComparisonGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "endpointComparisonSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 22,
+        "original": "local instance endpointComparisonSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "endpointComparisonTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 24,
+        "original": "local instance endpointComparisonTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "endpointComparisonCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 26,
+        "original": "local instance endpointComparisonCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "endpointComparisonLie",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 31,
+        "original": "local instance endpointComparisonLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "endpointComparisonT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 33,
+        "original": "local instance endpointComparisonT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSpinExclusion": [
+      {
+        "name": "spinComparisonOver",
+        "group": "G",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance spinComparisonOver (G : Grp (Over (Spec RR))) : G.X.left.Over (Spec RR) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "spinComparisonGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 28,
+        "original": "local instance spinComparisonGrp (G : Grp (Over (Spec RR))) :\n    GrpObj (G.X.left.asOver (Spec RR)) := G.grp"
+      },
+      {
+        "name": "spinComparisonTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance spinComparisonTopology (G : Grp (Over (Spec RR))) :\n    TopologicalSpace (RP G) := realPointsTopology G.X.left"
+      },
+      {
+        "name": "spinComparisonSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 34,
+        "original": "local instance spinComparisonSmooth (G : Grp (Over (Spec RR))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "spinComparisonCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 46,
+        "original": "local instance spinComparisonCharts (G : Grp (Over (Spec RR))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "spinComparisonLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 50,
+        "original": "local instance spinComparisonLieGroup (G : Grp (Over (Spec RR))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanFactors": [
+      {
+        "name": "parabolicFactorsOver",
+        "group": "T",
+        "structure": "over",
+        "line": 32,
+        "original": "local instance parabolicFactorsOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩"
+      },
+      {
+        "name": "parabolicFactorsGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 33,
+        "original": "local instance parabolicFactorsGrpObj (T : Grp (Over S)) :\n    GrpObj (T.X.left.asOver S) := T.grp"
+      },
+      {
+        "name": "parabolicFactorsTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 35,
+        "original": "local instance parabolicFactorsTopology (T : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left"
+      },
+      {
+        "name": "parabolicFactorsTopologicalGroup",
+        "group": "T",
+        "structure": "topologicalGroup",
+        "line": 37,
+        "original": "local instance parabolicFactorsTopologicalGroup (T : Grp (Over S)) [IsAffine T.X.left] :\n    IsTopologicalGroup (pt ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)"
+      },
+      {
+        "name": "parabolicFactorsT2",
+        "group": "T",
+        "structure": "hausdorff",
+        "line": 39,
+        "original": "local instance parabolicFactorsT2 (T : Grp (Over S)) [IsAffine T.X.left] :\n    T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left"
+      },
+      {
+        "name": "parabolicFactorsSmooth",
+        "group": "T",
+        "structure": "smooth",
+        "line": 41,
+        "original": "local instance parabolicFactorsSmooth (T : Grp (Over S)) [h : Smooth T.X.hom] :\n    Smooth (T.X.left ↘ S) := h"
+      },
+      {
+        "name": "parabolicFactorsCharts",
+        "group": "T",
+        "structure": "charts",
+        "line": 43,
+        "original": "local instance parabolicFactorsCharts (T : Grp (Over S)) [IsAffine T.X.left]\n    [Smooth T.X.hom] : ChartedSpace (V T) (pt ⟶ T.X) := realPointsChartedSpace T.X.left"
+      },
+      {
+        "name": "parabolicFactorsLieGroup",
+        "group": "T",
+        "structure": "lieGroup",
+        "line": 45,
+        "original": "local instance parabolicFactorsLieGroup (T : Grp (Over S)) [IsAffine T.X.left]\n    [Smooth T.X.hom] : LieGroup (Chart T) ∞ (pt ⟶ T.X) := realPoints_lieGroup T.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanKernelTopology": [
+      {
+        "name": "parabolicKernelOver",
+        "group": "T",
+        "structure": "over",
+        "line": 35,
+        "original": "local instance parabolicKernelOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩"
+      },
+      {
+        "name": "parabolicKernelGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 36,
+        "original": "local instance parabolicKernelGrpObj (T : Grp (Over S)) :\n    GrpObj (T.X.left.asOver S) := T.grp"
+      },
+      {
+        "name": "parabolicKernelTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 38,
+        "original": "local instance parabolicKernelTopology (T : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left"
+      },
+      {
+        "name": "parabolicKernelTopologicalGroup",
+        "group": "T",
+        "structure": "topologicalGroup",
+        "line": 40,
+        "original": "local instance parabolicKernelTopologicalGroup (T : Grp (Over S)) [IsAffine T.X.left] :\n    IsTopologicalGroup (pt ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)"
+      },
+      {
+        "name": "parabolicKernelT2",
+        "group": "T",
+        "structure": "hausdorff",
+        "line": 42,
+        "original": "local instance parabolicKernelT2 (T : Grp (Over S)) [IsAffine T.X.left] :\n    T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left"
+      },
+      {
+        "name": "parabolicKernelSmooth",
+        "group": "T",
+        "structure": "smooth",
+        "line": 44,
+        "original": "local instance parabolicKernelSmooth (T : Grp (Over S)) [h : Smooth T.X.hom] :\n    Smooth (T.X.left ↘ S) := h"
+      },
+      {
+        "name": "parabolicKernelCharts",
+        "group": "T",
+        "structure": "charts",
+        "line": 46,
+        "original": "local instance parabolicKernelCharts (T : Grp (Over S)) [IsAffine T.X.left]\n    [Smooth T.X.hom] : ChartedSpace (V T) (pt ⟶ T.X) := realPointsChartedSpace T.X.left"
+      },
+      {
+        "name": "parabolicKernelLieGroup",
+        "group": "T",
+        "structure": "lieGroup",
+        "line": 48,
+        "original": "local instance parabolicKernelLieGroup (T : Grp (Over S)) [IsAffine T.X.left]\n    [Smooth T.X.hom] : LieGroup (Chart T) ∞ (pt ⟶ T.X) := realPoints_lieGroup T.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection": [
+      {
+        "name": "intersectionOver",
+        "group": "G",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance intersectionOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩"
+      },
+      {
+        "name": "intersectionGrpObj",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 24,
+        "original": "local instance intersectionGrpObj (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp"
+      },
+      {
+        "name": "intersectionTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 25,
+        "original": "local instance intersectionTopology (G : Grp (Over S)) : TopologicalSpace (pt ⟶ G.X) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "intersectionSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 27,
+        "original": "local instance intersectionSmooth (G : Grp (Over S)) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ S) := h"
+      },
+      {
+        "name": "intersectionCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 29,
+        "original": "local instance intersectionCharts (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :\n    ChartedSpace (Model G) (pt ⟶ G.X) := realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "intersectionLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 31,
+        "original": "local instance intersectionLieGroup (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :\n    LieGroup 𝓘(ℝ, Model G) ∞ (pt ⟶ G.X) := realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "intersectionTopologicalGroup",
+        "group": "G",
+        "structure": "topologicalGroup",
+        "line": 33,
+        "original": "local instance intersectionTopologicalGroup (G : Grp (Over S)) [IsAffine G.X.left] :\n    IsTopologicalGroup (pt ⟶ G.X) := realPoints_isTopologicalGroup (G := G.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartanParametrization": [
+      {
+        "name": "originalPetiteOver",
+        "group": "Y",
+        "structure": "over",
+        "line": 29,
+        "original": "local instance originalPetiteOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩"
+      },
+      {
+        "name": "originalPetiteGrpObj",
+        "group": "Y",
+        "structure": "groupObject",
+        "line": 30,
+        "original": "local instance originalPetiteGrpObj (Y : Grp (Over (Spec R))) :\n    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp"
+      },
+      {
+        "name": "originalPetiteTopology",
+        "group": "Y",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance originalPetiteTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=\n  realPointsTopology Y.X.left"
+      },
+      {
+        "name": "originalPetiteSmooth",
+        "group": "Y",
+        "structure": "smooth",
+        "line": 34,
+        "original": "local instance originalPetiteSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :\n    Smooth (Y.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "originalPetiteCharts",
+        "group": "Y",
+        "structure": "charts",
+        "line": 36,
+        "original": "local instance originalPetiteCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left"
+      },
+      {
+        "name": "originalPetiteLieGroup",
+        "group": "Y",
+        "structure": "lieGroup",
+        "line": 38,
+        "original": "local instance originalPetiteLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :\n    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left"
+      },
+      {
+        "name": "originalPetiteT2",
+        "group": "Y",
+        "structure": "hausdorff",
+        "line": 40,
+        "original": "local instance originalPetiteT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=\n  realPoints_t2Space Y.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ProjectedCartanSignGeneration": [
+      {
+        "name": "projectedCartanSignOver",
+        "group": "G",
+        "structure": "over",
+        "line": 140,
+        "original": "local instance projectedCartanSignOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "projectedCartanSignGroup",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 143,
+        "original": "local instance projectedCartanSignGroup (G : Grp (Over (Spec R))) :\n    GrpObj (G.X.left.asOver (Spec R)) := G.grp"
+      },
+      {
+        "name": "projectedCartanSignTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 146,
+        "original": "local instance projectedCartanSignTopology (G : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ G.X) := realPointsTopology G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealLieSimplicity": [
+      {
+        "name": "realClosureOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 37,
+        "original": "local instance realClosureOver (Q : Grp (Over (Spec RR))) : Q.X.left.Over (Spec RR) :=\n  ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "realClosureGrp",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 39,
+        "original": "local instance realClosureGrp (Q : Grp (Over (Spec RR))) :\n    GrpObj (Q.X.left.asOver (Spec RR)) := Q.grp"
+      },
+      {
+        "name": "realClosureSmooth",
+        "group": "Q",
+        "structure": "smooth",
+        "line": 41,
+        "original": "local instance realClosureSmooth (Q : Grp (Over (Spec RR))) [h : Smooth Q.X.hom] :\n    Smooth (Q.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "realClosureTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 43,
+        "original": "local instance realClosureTopology (Q : Grp (Over (Spec RR))) :\n    TopologicalSpace (SR ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "realClosureCharted",
+        "group": "Q",
+        "structure": "charts",
+        "line": 45,
+        "original": "local instance realClosureCharted (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left]\n    [Smooth Q.X.hom] : ChartedSpace (Model Q) (SR ⟶ Q.X) :=\n  realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "realClosureLie",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 48,
+        "original": "local instance realClosureLie (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left]\n    [Smooth Q.X.hom] : LieGroup (Chart Q) ∞ (SR ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "realClosureT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 50,
+        "original": "local instance realClosureT2 (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] :\n    T2Space (SR ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosure": [
+      {
+        "name": "subgroupClosureOver",
+        "group": "G",
+        "structure": "over",
+        "line": 19,
+        "original": "local instance subgroupClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "subgroupClosureGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 22,
+        "original": "local instance subgroupClosureGrp (G : Grp (Over (Spec R))) :\n    GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "subgroupClosureTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 26,
+        "original": "local instance subgroupClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosureCentralizer": [
+      {
+        "name": "closureCentralizerOver",
+        "group": "G",
+        "structure": "over",
+        "line": 26,
+        "original": "local instance closureCentralizerOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "closureCentralizerGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 29,
+        "original": "local instance closureCentralizerGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "closureCentralizerTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance closureCentralizerTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "closureCentralizerSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 35,
+        "original": "local instance closureCentralizerSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "closureCentralizerCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 38,
+        "original": "local instance closureCentralizerCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "closureCentralizerLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 42,
+        "original": "local instance closureCentralizerLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "closureCentralizerT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 46,
+        "original": "local instance closureCentralizerT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RegularFunctionOfMatrixRestriction": [
+      {
+        "name": "centralDetOver",
+        "group": "G",
+        "structure": "over",
+        "line": 22,
+        "original": "local instance centralDetOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "centralDetGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 25,
+        "original": "local instance centralDetGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "centralDetTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 28,
+        "original": "local instance centralDetTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "centralDetSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 31,
+        "original": "local instance centralDetSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "centralDetCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 34,
+        "original": "local instance centralDetCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "centralDetLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 38,
+        "original": "local instance centralDetLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "centralDetT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 42,
+        "original": "local instance centralDetT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison": [
+      {
+        "name": "lieInclusion_kernelOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 29,
+        "original": "local instance lieInclusion_kernelOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "lieInclusion_kernelGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 30,
+        "original": "local instance lieInclusion_kernelGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp"
+      },
+      {
+        "name": "lieInclusion_kernelTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance lieInclusion_kernelTopology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "lieInclusion_kernelCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 40,
+        "original": "local instance lieInclusion_kernelCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "lieInclusion_kernelLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 42,
+        "original": "local instance lieInclusion_kernelLieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "lieInclusion_kernelT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 46,
+        "original": "local instance lieInclusion_kernelT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra": [
+      {
+        "name": "kernelOver",
+        "group": "Q",
+        "structure": "over",
+        "line": 30,
+        "original": "local instance kernelOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "kernelGrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 31,
+        "original": "local instance kernelGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp"
+      },
+      {
+        "name": "kernelTopology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance kernelTopology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "kernelCharts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 41,
+        "original": "local instance kernelCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "kernelLieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 43,
+        "original": "local instance kernelLieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "kernelT2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 47,
+        "original": "local instance kernelT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanDerivedIdealClosure": [
+      {
+        "name": "splitIdealClosureOver",
+        "group": "G",
+        "structure": "over",
+        "line": 23,
+        "original": "local instance splitIdealClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "splitIdealClosureGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 26,
+        "original": "local instance splitIdealClosureGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=\n  G.grp"
+      },
+      {
+        "name": "splitIdealClosureTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance splitIdealClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=\n  realPointsTopology G.X.left"
+      },
+      {
+        "name": "splitIdealClosureSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 32,
+        "original": "local instance splitIdealClosureSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec R) := h"
+      },
+      {
+        "name": "splitIdealClosureCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 35,
+        "original": "local instance splitIdealClosureCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "splitIdealClosureLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance splitIdealClosureLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      },
+      {
+        "name": "splitIdealClosureT2",
+        "group": "G",
+        "structure": "hausdorff",
+        "line": 43,
+        "original": "local instance splitIdealClosureT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :\n    T2Space (RP G) := realPoints_t2Space G.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCartanFactors": [
+      {
+        "name": "cartanFactorsOver",
+        "group": "T",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance cartanFactorsOver (T : Grp (Over (Spec R))) : T.X.left.Over (Spec R) :=\n  ⟨T.X.hom⟩"
+      },
+      {
+        "name": "cartanFactorsGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 27,
+        "original": "local instance cartanFactorsGrpObj (T : Grp (Over (Spec R))) :\n    GrpObj (T.X.left.asOver (Spec R)) := T.grp"
+      },
+      {
+        "name": "cartanFactorsTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance cartanFactorsTopology (T : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ T.X) := realPointsTopology T.X.left"
+      },
+      {
+        "name": "cartanFactorsTopologicalGroup",
+        "group": "T",
+        "structure": "topologicalGroup",
+        "line": 31,
+        "original": "local instance cartanFactorsTopologicalGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left] :\n    IsTopologicalGroup (S ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusFactorRetraction": [
+      {
+        "name": "factorRetractionOver",
+        "group": "T",
+        "structure": "over",
+        "line": 25,
+        "original": "local instance factorRetractionOver (T : Grp (Over (Spec R))) :\n    T.X.left.Over (Spec R) := ⟨T.X.hom⟩"
+      },
+      {
+        "name": "factorRetractionGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 27,
+        "original": "local instance factorRetractionGrpObj (T : Grp (Over (Spec R))) :\n    GrpObj (T.X.left.asOver (Spec R)) := T.grp"
+      },
+      {
+        "name": "factorRetractionTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 29,
+        "original": "local instance factorRetractionTopology (T : Grp (Over (Spec R))) :\n    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm": [
+      {
+        "name": "torusLogOver",
+        "group": "T",
+        "structure": "over",
+        "line": 27,
+        "original": "local instance torusLogOver (T : Grp (Over (Spec R))) : T.X.left.Over (Spec R) := ⟨T.X.hom⟩"
+      },
+      {
+        "name": "torusLogGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 28,
+        "original": "local instance torusLogGrpObj (T : Grp (Over (Spec R))) :\n    GrpObj (T.X.left.asOver (Spec R)) := T.grp"
+      },
+      {
+        "name": "torusLogTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 30,
+        "original": "local instance torusLogTopology (T : Grp (Over (Spec R))) :\n    TopologicalSpace (S ⟶ T.X) := realPointsTopology T.X.left"
+      },
+      {
+        "name": "torusLogTopologicalGroup",
+        "group": "T",
+        "structure": "topologicalGroup",
+        "line": 32,
+        "original": "local instance torusLogTopologicalGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left] :\n    IsTopologicalGroup (S ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)"
+      },
+      {
+        "name": "torusLogT2",
+        "group": "T",
+        "structure": "hausdorff",
+        "line": 42,
+        "original": "local instance torusLogT2 (T : Grp (Over (Spec R))) [IsAffine T.X.left] :\n    T2Space (S ⟶ T.X) := realPoints_t2Space T.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusProductFactors": [
+      {
+        "name": "torusProductOver",
+        "group": "T",
+        "structure": "over",
+        "line": 27,
+        "original": "local instance torusProductOver (T : Grp (Over (Spec R))) :\n    T.X.left.Over (Spec R) := ⟨T.X.hom⟩"
+      },
+      {
+        "name": "torusProductGrpObj",
+        "group": "T",
+        "structure": "groupObject",
+        "line": 29,
+        "original": "local instance torusProductGrpObj (T : Grp (Over (Spec R))) :\n    GrpObj (T.X.left.asOver (Spec R)) := T.grp"
+      },
+      {
+        "name": "torusProductTopology",
+        "group": "T",
+        "structure": "topology",
+        "line": 31,
+        "original": "local instance torusProductTopology (T : Grp (Over (Spec R))) :\n    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRootSubgroups": [
+      {
+        "name": "standardRoot_Over",
+        "group": "Q",
+        "structure": "over",
+        "line": 26,
+        "original": "local instance standardRoot_Over (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩"
+      },
+      {
+        "name": "standardRoot_GrpObj",
+        "group": "Q",
+        "structure": "groupObject",
+        "line": 27,
+        "original": "local instance standardRoot_GrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp"
+      },
+      {
+        "name": "standardRoot_Topology",
+        "group": "Q",
+        "structure": "topology",
+        "line": 28,
+        "original": "local instance standardRoot_Topology (Q : Grp (Over S)) :\n    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left"
+      },
+      {
+        "name": "standardRoot_Charts",
+        "group": "Q",
+        "structure": "charts",
+        "line": 37,
+        "original": "local instance standardRoot_Charts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left"
+      },
+      {
+        "name": "standardRoot_LieGroup",
+        "group": "Q",
+        "structure": "lieGroup",
+        "line": 39,
+        "original": "local instance standardRoot_LieGroup (Q : Grp (Over S))\n    [IsAffine Q.X.left] [Smooth Q.X.hom] :\n    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left"
+      },
+      {
+        "name": "standardRoot_T2",
+        "group": "Q",
+        "structure": "hausdorff",
+        "line": 43,
+        "original": "local instance standardRoot_T2 (Q : Grp (Over S)) [IsAffine Q.X.left] :\n    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left"
+      }
+    ],
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticAlgebraicIsogeny": [
+      {
+        "name": "symplecticComparisonOver",
+        "group": "G",
+        "structure": "over",
+        "line": 26,
+        "original": "local instance symplecticComparisonOver (G : Grp (Over (Spec RR))) : G.X.left.Over (Spec RR) :=\n  ⟨G.X.hom⟩"
+      },
+      {
+        "name": "symplecticComparisonGrp",
+        "group": "G",
+        "structure": "groupObject",
+        "line": 29,
+        "original": "local instance symplecticComparisonGrp (G : Grp (Over (Spec RR))) :\n    GrpObj (G.X.left.asOver (Spec RR)) := G.grp"
+      },
+      {
+        "name": "symplecticComparisonTopology",
+        "group": "G",
+        "structure": "topology",
+        "line": 32,
+        "original": "local instance symplecticComparisonTopology (G : Grp (Over (Spec RR))) :\n    TopologicalSpace (RP G) := realPointsTopology G.X.left"
+      },
+      {
+        "name": "symplecticComparisonSmooth",
+        "group": "G",
+        "structure": "smooth",
+        "line": 35,
+        "original": "local instance symplecticComparisonSmooth (G : Grp (Over (Spec RR))) [h : Smooth G.X.hom] :\n    Smooth (G.X.left ↘ Spec RR) := h"
+      },
+      {
+        "name": "symplecticComparisonCharts",
+        "group": "G",
+        "structure": "charts",
+        "line": 47,
+        "original": "local instance symplecticComparisonCharts (G : Grp (Over (Spec RR))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=\n  realPointsChartedSpace G.X.left"
+      },
+      {
+        "name": "symplecticComparisonLieGroup",
+        "group": "G",
+        "structure": "lieGroup",
+        "line": 51,
+        "original": "local instance symplecticComparisonLieGroup (G : Grp (Over (Spec RR))) [IsAffine G.X.left]\n    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=\n  realPoints_lieGroup G.X.left"
+      }
+    ]
+  },
+  "verification": {
+    "application_modules_compiled_separately": [
+      "RealSubgroupClosure",
+      "SplitTorusFactorRetraction"
+    ],
+    "canonical_constructions_checked_by_reflexivity": [
+      "over",
+      "groupObject",
+      "topology",
+      "hausdorff",
+      "topologicalGroup",
+      "smooth",
+      "charts",
+      "lieGroup"
+    ],
+    "compiled_application_receipt": {
+      "command": [
+        "lake",
+        "env",
+        "python",
+        "../.compact-work/overlay_checks.py",
+        "RealSubgroupClosure",
+        "SplitTorusFactorRetraction"
+      ],
+      "cwd": "lean",
+      "started": "2026-11-23T12:46:23.954697+00:00",
+      "ended": "2026-11-23T12:50:04.848664+00:00",
+      "exit_code": 0
+    },
+    "source_sha256": {
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ActualAssociatedGeometricCartanImages.lean": {
+        "before": "33259a0a2209757fcdbc6b1e06081cc229cc8603454e0c241f10389a2c7c6d27",
+        "after": "83029f2da540b72ae77f5280f47703034f21f0335e84f036f3e788674aa8af82"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ActualGeometricCartanImages.lean": {
+        "before": "b040a223534ff92b5ca17897f495132c08e863f347466422b48ce6dbb5cf36d0",
+        "after": "0e122142bc0e29eb5004e6f28d91130efa0e78afd6af42298ee6c45875511fe9"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ActualRationalEndpointBundle.lean": {
+        "before": "f043e0043dfb3f40020020de5d3562e1f343960a7cb77398e2c547368305dadc",
+        "after": "7f82467f16ffe7d510e8e9ad297cc6a1f4158ed93e1017e8b8769da52fbf22fb"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicAdjointGraph.lean": {
+        "before": "9a19952ac688649b5ca10e6f8e15bffded8d80e781126adad693156c0d1c5248",
+        "after": "57acfea9391ee81bb0662e33a1738782090172f6ed7a3741a6aa2172137f0e3c"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicCartanPositivity.lean": {
+        "before": "863cba0ab9dcea89896fe6c3830ef9b38c93844b25cab3a9cf416174dc60a512",
+        "after": "da31d673202a30985ab8256cefdf9e5fb124edaf2d2f6a2393436e01aa234591"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicEndpointParity.lean": {
+        "before": "fa74b82407312050cac920d68925c410104b25395226b20f9a41d6a5b6fcdf19",
+        "after": "cd64b8d63a63e3fdd630f735025774571ee1ae22146909ef686ce4305f09cb2c"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicImaginaryCentralizer.lean": {
+        "before": "606054a5629aaa9c9daebae5bfac0a7c2f3fdc69936befa30c07041128710095",
+        "after": "2db16a88cb6b72bbf1df8429089eb24673cf3d39ad12f332908bd7421c1a09f7"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicIsogenyCenter.lean": {
+        "before": "a6cabb88c2fbe2f7874db6628ac060a9c7d44c116207d3747790e2b9d8ef2a2f",
+        "after": "b41d9a653f1411d18f6842f3ca9cf37b742ce81202f2bc9f7effe494cf4c0305"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicMatrixPolar.lean": {
+        "before": "c033b5233bf1e67fc7b05ad5a82cd26e8fa0a3bcf753fbaf14cd3db24b129502",
+        "after": "b31ab8326b3ee9a10a8d4c852c08b7937e74db364e926bb5e65f1f76bf1272f0"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicNormalizerQuotient.lean": {
+        "before": "6b430b9e2ac79143d5b5865983e031fb4dd52fd3bf0e49795409d0b8987eabd4",
+        "after": "e7426415b25b20233ec7dce793c506d8e181b149df6a59c6e4ec849d4bd924ed"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicRootHomomorphisms.lean": {
+        "before": "533b3482d565daccb9d2406d6c889126c681ad778afa02046973472b8a072ed6",
+        "after": "4d55a0c6184c443eba0b746cf47814bcb3121cdd48749ae6952cb63e1e9bd8a4"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicRootIndexComparison.lean": {
+        "before": "c2939b4169f176046f458afaeeed9bed3dbf70f75af8080691616195ddf349ae",
+        "after": "6a23ee6a72b1e729a50f3684a418337feb3ced597a4789e6ed4076814f5e72cf"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicRootPairingComparison.lean": {
+        "before": "e88d01ce03ba40c9148fdb76c33c7436c4e8e9baf6596d3945c9bdddb4c018c2",
+        "after": "0010abb5c609d5f88f98c33c029d4a2422033de0c342b70b10c33b8d9122f056"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicRootProduct.lean": {
+        "before": "970baa6f96199a69551fa501708b4e068b9c327bab3a464f194740281b8222ba",
+        "after": "2bc048b58892d165b40f12925a62bfbe321ff9202f4d2b1e507359196e1256c0"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicTorusRestriction.lean": {
+        "before": "64de5760c66d6d6e26eac338f18ffd5fea8b3b55d38e4fdf769089f03c863d1c",
+        "after": "1ceb6051fb516f661083cd80ab13c4d583d122d5d52c0ec64be6bd4cbdd30d7d"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedOriginalGeometricCartanImages.lean": {
+        "before": "5e4a5f4a57a6e957860088a898fd3bc590ab35236f5605eb490c4efd2a629ae2",
+        "after": "7aad58dcf30adda50d2d90341959f0aa4942250f1f895bd300bdd343ad9662bf"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanChamberStabilizer.lean": {
+        "before": "96468dd3a05e7e97ffa34710826e8ff31fd16efe74ace2214974eabf3c8b2eb8",
+        "after": "8a8f22458caebeecbb9af44c7c81ca921141436cbff59091c2e58297615f8969"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanFixedLieStructure.lean": {
+        "before": "2fbec5de626ae4998286b2da64e129edf162522d0411d29a523bda5ea4a6bc89",
+        "after": "8f4d0f4d56a53f360a7096df2072dcabde6338fe736decdbd3e51f84d1c71036"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CocharacterFiltrationExponential.lean": {
+        "before": "358675ca57729e1c3b4c95074726bd2b6fe9520b51e6c3e3b10b32364e8c7137",
+        "after": "082a06224e28da36215c5b211e989870a81de048151b2138fb35b94c25bd17dd"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactRootRotationConstruction.lean": {
+        "before": "1674fb781454f5114dbb27b54415077b4a75feb333c13cb0b9d2c24ee870d629",
+        "after": "70cab395bd56d3199dd63762e7a6e36c687830d3ecf36c43382904eb195aabed"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexNormalizerRootLinearAction.lean": {
+        "before": "22254739ba8e289fc17cb8efa7e7fd64c7792b84bb6ecda74938e819d9f8dd7c",
+        "after": "c4d64cc3415fd8cfbb487a0a05ff3ea8f57f1595c8d52be63fd2bd673772a291"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexNormalizerTorusAction.lean": {
+        "before": "6f4031b674f2c261b2f8a17c01fa799f29873c26abb5a8e604ccb022b156f096",
+        "after": "2414daa2ad9cadd97b8def84a079c134166e684e3dd46a3114cded59ce38d519"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexNormalizerWeylGeneration.lean": {
+        "before": "921caa2c2097fb4d91abaefe7965d98bce70bdc4cb91d5244fe4b115cbd2adad",
+        "after": "f049bf69b3ce54f337e3194c6f19dab68561b463818a62eecd4982ded56196a4"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexTorusCharacterValues.lean": {
+        "before": "63cdad587553fe271aca03ca1f3e3e2ba05d6db61079d161459120f2913ab9ee",
+        "after": "4e3b9ac87e47496f81da791936fa1d2d67dd5fce4ad651a1cdcccd4ea095f8f6"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexTorusRootNormalizer.lean": {
+        "before": "446f6f19944c977ffb91b56a8c14d065ed8614a85b8431dd7739d145de53703f",
+        "after": "9058276ef4058686aa4a8bca8ffdf3264573032fca0ae059c65357243bab5b61"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ExponentialSubgroupClosure.lean": {
+        "before": "f675e0de2a5f6440531883dac2b1ef0de15761735de1a6dd9b96e881b7374e7d",
+        "after": "467e5e43bd313f40613e9a5f0412663e5f57851382d28128689f3c77e4531cd4"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiltrationKernelTopology.lean": {
+        "before": "a7884285880269bdc11382af37a2d2d009b3e1088de2121156a51a58b563026e",
+        "after": "21fdbb11b5236ff579c791ca984646506ca1d42002e413d98bef56ad99f924d6"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricCenterCartanBound.lean": {
+        "before": "b3dec1556e482c5863dc35af3123c35595ed56ef3973b394cd97d24cc8a7ea3c",
+        "after": "c4a6f34da60f4561f20299cc162751e0629b8a00cc0b704bc6bed9083d0918c6"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricCenterSplitCartan.lean": {
+        "before": "95e931933bc963bfbadc33588caace9a629f01898a328cb4309cbc5119bab8d1",
+        "after": "e2fba010ce0514d9c0bd5359ec54d6d73c110664fb61c43503585907b5d6c273"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricTorusZeroWeight.lean": {
+        "before": "eb2075f73a0c45420b0926ab7907a1b1b6af4248f9c0f80c7202d266c7ab4957",
+        "after": "22febc185434c794b5562d0d281f0ce5d95aec65fe76d881ecc70dd48022ac1a"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviModular.lean": {
+        "before": "4fe2bb51934f31c46271caaad916f0226ebe2b831866342947b1db9a26aab35c",
+        "after": "2ee8500f86922503623eee8b22b99e03e269bb50ca3b767491fc785a79c57811"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterSpecialization.lean": {
+        "before": "75c85cdfc7db6c7a7a9191f9cd850777f07afc61b7254dd755c0c95eeb5d4927",
+        "after": "2007e4e391f0247311ca3f5a0b25fafe8b9519ffec5ce4e5d6d89ccb380830fe"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorCentralIsogeny.lean": {
+        "before": "47827dae9c4e0af5f9c52a612127d19c9d8df5a22cf3ecd683a7375ba16a0d03",
+        "after": "a053d660d3027000ee512d2ba83126c29338bfee8c5f636eaa65eecdc2524c2e"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorIdentityComponent.lean": {
+        "before": "c56dc79e937c995764981403450ab7d155eb456dcaff52ca9d0470b8e9db40dc",
+        "after": "e03efa055a69e9832f74017fd71e1d36e76cb34c10cf4426d676d407336f7e96"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviFactorSimpleRoots.lean": {
+        "before": "83151cc897118f5e48a6f2d3bc4a5f2a55e8cafe7772c50983b9200bd1fa2cc9",
+        "after": "78056fc8a89c2623dafc94639f4f741ff3cf013f7d59a5dd36918c91607e4a5e"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedFamilyOnSplitCartan.lean": {
+        "before": "172c354109580a9df87670f5d6ccd529b69fd0eeeb3c60a9ede72bc336f39f3d",
+        "after": "6818bb1c56ef423675b5b348af9c1233009504a01778b16a812d3e2d9d3b4af2"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OppositeSpecializationDominance.lean": {
+        "before": "56f2eef552ddafb5b81ee2592996703ea00e88451a55127ec596e7d1696606aa",
+        "after": "48c40cb32025050d6f93b8db01daa7f3ef650f0eee8a42b574fd02f82685f22b"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicFiniteCommonCover.lean": {
+        "before": "b1ce78cd7fba532ae5eb4447d35069e6f33f3e84f9b4dfc9a999c23c9b3bf23f",
+        "after": "19d0bfb99cd3085943642b5ac9f6c73d359a86d2b526d6b34c9cedeca7fa8ce0"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAssociatedCartanCharacters.lean": {
+        "before": "f86779b4e2539a222d21372b5b8a364579288c49e94a8615c4b825e101a79ae4",
+        "after": "01360ba967ab3e40dfe9fbbf7793b217980dcaf9c197f0e5230418bf104f95be"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAssociatedCartanImage.lean": {
+        "before": "25bbf06c2f26fe797447d40b756f33eebdb9afca45c24276b308459016d7d05a",
+        "after": "636546a43f73ea35c790f147fb857f8856dae7fdc50ad5565dd163a5ab98cd68"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanCommutator.lean": {
+        "before": "22097dadf6058cbdf4e9d51b7956bfa44ea2e220accb72b985d2c7b8fb4c425f",
+        "after": "fb815d07c5c741e87543b0dda941d7884465d3ccd5bafe790943b9f9b1ea86ec"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanLatticeCenter.lean": {
+        "before": "d9a1afa19e4bea70a644b5cf876ce11f09cc03d853badd64ed35bb20da4dfa21",
+        "after": "1bbf9f5b9e08ee344c8ebe204f812096808cba619a760bbf4325afbaf0d3668c"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCompactCartanComponents.lean": {
+        "before": "3d5eeca4af4f413436f375594d8ad97bc61f2948d922c5d563c7dd5bc8c312c2",
+        "after": "6a390149e58b5a4a7b1821e03998f3bf083ac4688769e0fa6928da74c214937b"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCompactCartanFromInvolution.lean": {
+        "before": "f0fc4efa87596f8aefa65624c002bfa1a0c52be7400fc1fbc711a145bc856f5c",
+        "after": "c9d5863861b538b3a6cc8f5063935ca2aa3a006455f2224a183c3d5b0c14255d"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCompactNormalizerInvariance.lean": {
+        "before": "6e19c6e4d824841a8c867bc6b43cc621ac8f4e760efba824283c34239ca7a15c",
+        "after": "76dd4ac28b272bd375ecbc42835dd873a830cc0b2b7b09d4ede470a1a477882c"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalEndpointCommutatorAssembly.lean": {
+        "before": "e5081b9393f16068369d6b36b4141829abe36bd273f3e9414556d9c557be180f",
+        "after": "9240f040a15e793ee1695e79db84d96301fa54455ec89fe09fff657215601c54"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalExponentialParabolicRetractions.lean": {
+        "before": "716573726b4e3178ce9066d155ec3ded0a6eddac3ffc421775e35d984e9fbef4",
+        "after": "b8b68236ee73bac0a00f583f984a8704b4cf19a5d478d9dced983ac92706bd73"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricCartanImage.lean": {
+        "before": "5c5ee0cf130bbd485fe1982554267715d0036cc1ae79016a3ad039a2e269b470",
+        "after": "7a6dc4adf2be08d016ccb52280a41973f8c079a4b8f71ebd67236ac822a94bae"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricCompactImage.lean": {
+        "before": "481021f05975d535e37e95be899a195adb6451120cac2abd47fbecac332eae91",
+        "after": "ae08893f46e3f643b3b43b7278baa1dc780ad7e42192903dc83bcc7a0f449e7e"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviBorelLieStructure.lean": {
+        "before": "f7c6a37a31bc0b599f8477b8b153638664f42f091585cb9e1a0f970fce8407c0",
+        "after": "f0c48e07d8d0f2afe990e71c6eed09c23c17ca9ab50e950d31981577687d0f01"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviComponentIsogeny.lean": {
+        "before": "f99a4ad38c363b35d6191a1fb52325dc241ff1d3e9207ea40b4153e2d07dcafe",
+        "after": "4642fccc3ea596afcd1fad720c9b5f2f6661c370f977b88d7a93b76317fc2a0e"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviFactorConjugation.lean": {
+        "before": "70e45f1463eb8b1ba6aad8f5ec2048e6bf227d48420ef9b9ccff2db62c0e54cd",
+        "after": "ba237228373f766a8182f9ec6ecb0196f360f04a4767d369d72f38b0d1945f41"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviIdealClosure.lean": {
+        "before": "4c2d95e4d1942e8094c4ab5d441ec60cd98920a8b5067d6f30d23bbc2bac05f7",
+        "after": "286da28b94b0dd35a21438d5f398e99886ede9fbde4c98f831ff56c6682c763a"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLinearCartanEndpoints.lean": {
+        "before": "f771ccdc48b7903d8bf85e34c4bd5285690863d78a4dd9f0611e222fa4f93e44",
+        "after": "f3cf32835634e2240eae8da8e5659812c8f11de8b4a0a9938ec2053c7eb94100"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalMetaplecticRootCriterion.lean": {
+        "before": "9b1bcddadc426cdc4c395e5001e4a08ff27daccc58eb843d751c898e522ead29",
+        "after": "6aebccbcb28ef8c8f663270a8f4b03fc4ae247f61860ee0302937efeb24ef5fe"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPetiteParametrization.lean": {
+        "before": "5f7ae23862f7849853ceed93839fa57322f7091c9582594ef4cd18158208688b",
+        "after": "e45883fb3b84ede3fc32d158ddd0e4143c633d9c3d3ae60bb19d8f713b7f95bf"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPetiteWeyl.lean": {
+        "before": "4c5ea821562fba6db5169b0a46c80cff5df7a279902f0eb06efadad11fa01efa",
+        "after": "868ac0c4c1c2842d34e3b9257e3d5402f51ab4cd0586beb1728b6e16b4ec038e"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalClassAction.lean": {
+        "before": "80d3303bd899fe56416b6766e8fc8c0f334d6b17198fc491ebbece70441cd530",
+        "after": "4ec387660e35e1d8719007e03d4bf405efef670ab5fbb796e55d2af4331ca8fa"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalRootFamily.lean": {
+        "before": "50a153e3e8f348fb1c40eb2fe6a410d80974c05c6cc84f3cd7e56b7fbb5cf9f3",
+        "after": "4682ac71f7775208e193bef21aa985fc1f5ea13a4dd48df3b3e79bdab5385263"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalWeylInvariance.lean": {
+        "before": "3aea61d0a84bbef75fc761d878fa27ccbbef0e7d76ebbcbe5aa6016c071dba7e",
+        "after": "ccaadb444299eb28d844a295b420d5ce920fc741868586aae6115c0669ec4c18"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalRationalEndpointBundle.lean": {
+        "before": "0c1d108e07e5a83fecec5c960ab3b8889317053b949fd54acb21043d609b7e8f",
+        "after": "65937d0707255b3f6fada70141eb9c8a0a4e97b97c3ff4a49db1deb7eefe7604"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalRealLieSimplicity.lean": {
+        "before": "de2f529beb6464067637335decc8fed9d54073a4fc103007f8a412e5d8f2d8f8",
+        "after": "f8e81f98d79b6e2e62bc122cf6c42dde5eb2090bf877ab78321c30138d2b643f"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalRootDatumComparison.lean": {
+        "before": "ed438cd82a51df5397fbf73bc82ea559459945c618b7c07983ad658efcd370ea",
+        "after": "08c8393e0638014444e0067a3ff46e587512b405a5ed822ecc803cd2e6242021"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalRootEndpointComparison.lean": {
+        "before": "c657344f07373e64ba5389323ef67ec86413bb57b51e0e380c1b398e452a2a4b",
+        "after": "d11731340c4d5c556beb2aaebb670a9bff5da93c77d944ea42a08458e1a1d9f4"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSpinExclusion.lean": {
+        "before": "c13e736fe1a11baa3c215b15fbfd3e3f5b1d062c304877019c71f43d8bd0a69b",
+        "after": "64572ce93e186ac263e1ada230b31bb80b75032ece2de24bf5428d8649b9c54c"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanFactors.lean": {
+        "before": "344c95a0b4aadf3f4fbb11cc3b455aa51236f084788897f89038588b9eed6f54",
+        "after": "9320d3ac3dcb01146196dedf6db0d6012743e5d84f94ac8e81413049eecb70ad"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanKernelTopology.lean": {
+        "before": "e58dbbf87fde67db55da0396c209f0a987cd44fb06cf7e7541d13096fe1133ec",
+        "after": "2439322bcc7278ee5426342adfe0d0fb51833c21c34d3e179bf9ba79584c87e8"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCompactIntersection.lean": {
+        "before": "bea067f61702fd86e521124a326ba614545276ef2e0741387099985de86bbdcb",
+        "after": "66331b87dcb1282811b7a19e1f05a32205a439b800d2483651e785eb335fee33"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PetiteAlgebraicSplitCartanParametrization.lean": {
+        "before": "5dd0c0eff4cd5ae35ff3000b7feb209fab0b7776f51c41e1174599feb3c88611",
+        "after": "fa08a577e31fe2bb9ca88a430cbf60ff42589455f3564cff9c45b74ac4da0ec4"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ProjectedCartanSignGeneration.lean": {
+        "before": "18e231cb90a8e98c352b6f4f52b4c3b914a058fecd75d91a4ca6137442a656d1",
+        "after": "a8c0f509f4ae82c89ab0320d59dab03330fa544f9ac84969d824c8dfabd10099"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealLieSimplicity.lean": {
+        "before": "89902ccab1524d65e4ae5b34a14d1e2b8444075f6390f04393af5c785417d622",
+        "after": "571d4c96addfb5c261a05ae1b4f7aa6f7b70a7724ff8348ffeebe71599b29e46"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealSubgroupClosure.lean": {
+        "before": "0a8da4e1ceda34201a4685e56263923f747571448ca851643da34bb33f7bc1c8",
+        "after": "57ddd43307d48ff3fb875f75ba1c3d19bad356b4e1210c032daac0dd9650d722"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealSubgroupClosureCentralizer.lean": {
+        "before": "be9643b031e516bc861497f47d7ad4f6a776024c7e91f80220d62b740033f421",
+        "after": "517ccdc87088d8934286077ee0a799646210dafee9d88ff20b7ff6f300104a10"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RegularFunctionOfMatrixRestriction.lean": {
+        "before": "406624e00b1ca80383b8ffcfb49cc1b09f50b9143cb73563dc8e2e3c19b48e5c",
+        "after": "a2528fd6909745cfe021c2ef579182d2024712e4eb60de661a401c8d4667f0ac"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SpecializationGroupComparison.lean": {
+        "before": "dd0ea063682aced22b2c8f69d97509d4670e85dedd1cc9a3717fc3c23e35f52b",
+        "after": "cfb2afc8c6ec36f7eb745d61bb2440c940527aa12f7f71da2ecee95efcccd7f9"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SpecializationKernelLieAlgebra.lean": {
+        "before": "30696763bcfcf3b778ac840918d3db745be2ff3216c83eebadbff31648fb5be6",
+        "after": "0bb55a437eb5d05cfea9b1b288222b731544554460f38949da658bbc9ab415c5"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitCartanDerivedIdealClosure.lean": {
+        "before": "a107f7ddc0933fcf3466f3a099c4d20dec7af302779722685f8cb25e84476aa3",
+        "after": "58768d70afca1f387bf40efb503f7c16da95343176317b5ede12fb1a603fe8b1"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitTorusCartanFactors.lean": {
+        "before": "d197124bfc06a63711e73a74edfff22cb1712aabe2ff560225cb79e21f1b0e3c",
+        "after": "6e86c6e58c5129b9db8cce25f9a79d91e7394aca1292acd31e477ca822760ada"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitTorusFactorRetraction.lean": {
+        "before": "b3764bf7dae25c23440500c7589dcbd632ef53a95bb43c754a16948cdc966950",
+        "after": "a3a2b0f03ed8b1da896f868ac6d8ffa0de6498a5acdf6c2bfb29328c7f5d27d1"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitTorusLogarithm.lean": {
+        "before": "5900e9c819769e37597a730ee90ade024e960ee515bfa01f3145dfe4ddaa0e92",
+        "after": "66fb3fa7bc2f6bafdef74464cf4a7b9d09f9b17583f7a8b907eb7409c3a65a35"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SplitTorusProductFactors.lean": {
+        "before": "281893404c678ab4a413175e972767cfe7e89450caa5bd6f062d4bc92254b002",
+        "after": "a78e1d0b2fa0efd91855721f6b9131999e44f82bdfebe02b4287a0ae34070c88"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/StandardRootSubgroups.lean": {
+        "before": "6b05ed70af71ca49e24efc6d5f79f21bb8f78859e9a75a27b9fc7ead3286f13b",
+        "after": "0ca357ebb96019efa347f4c3f6fccf93bc2674982104dc4063ae0fdae8b30323"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SymplecticAlgebraicIsogeny.lean": {
+        "before": "45d3c68d56009106a2401d2293e7e8f3e4549f0e6286af6238652942544fe055",
+        "after": "3becd42680a6d4be141c81ab2df4cc9696231b5ed5794987cb3f86e8a6ec68af"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealGroupPointTopology.lean": {
+        "before": null,
+        "after": "57e4a595ea7370f16bee4ffbbb16c9d9ca71a9dd18bc775a69217667c5d6609f"
+      },
+      "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealGroupPointStructures.lean": {
+        "before": null,
+        "after": "b7cdce078d04e250e981795ff12a00b3b3f2416335c61153717b3dd77ac120f9"
+      }
+    }
+  }
+}

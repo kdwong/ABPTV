@@ -23,9 +23,6 @@ variable {E F HG HK G Ghat V : Type*}
   [TopologicalSpace HK] {IK : ModelWithCorners ℝ F HK} [IK.Boundaryless]
   [Group Ghat] [TopologicalSpace Ghat] [T2Space Ghat]
 
-local instance compactInducingMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 

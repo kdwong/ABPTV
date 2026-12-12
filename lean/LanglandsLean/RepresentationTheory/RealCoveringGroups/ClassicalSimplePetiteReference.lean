@@ -28,9 +28,7 @@ attribute [local instance] LieRing.ofAssociativeRing typeADiagonalLieCartan_isCa
   isTriangularizable_typeDDiagonalCartan isCartanSubalgebra_symplecticDiagonalCartan
   isTriangularizable_symplecticDiagonalCartan
 
-private instance simpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance simpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private theorem map_cartan_trans_symm
     {L M N : Type*} [LieRing L] [LieAlgebra ℝ L] [LieRing M] [LieAlgebra ℝ M]

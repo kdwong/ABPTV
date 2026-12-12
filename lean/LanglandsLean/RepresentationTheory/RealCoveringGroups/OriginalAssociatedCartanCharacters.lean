@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedPseudosphericalAction
@@ -66,27 +67,17 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance originalAssociatedCharacterOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalAssociatedCharacterGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalAssociatedCharacterTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalAssociatedCharacterSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalAssociatedCharacterChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalAssociatedCharacterLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalAssociatedCharacterT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalAssociatedCharacterSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalAssociatedCharacterOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalAssociatedCharacterGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalAssociatedCharacterTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalAssociatedCharacterSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalAssociatedCharacterChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalAssociatedCharacterLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalAssociatedCharacterT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalAssociatedCharacterOver originalAssociatedCharacterGrp
+  originalAssociatedCharacterTopology originalAssociatedCharacterSmooth
+  originalAssociatedCharacterChartedSpace originalAssociatedCharacterLieGroup
+  originalAssociatedCharacterT2Space
 local instance originalAssociatedCharacterAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
@@ -36,22 +37,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance splitCartanFamilyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance splitCartanFamilyGrpObj (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance splitCartanFamilyTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance splitCartanFamilySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance splitCartanFamilyCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance splitCartanFamilyLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance splitCartanFamilyT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance splitCartanFamilyRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev splitCartanFamilyOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev splitCartanFamilyGrpObj := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev splitCartanFamilyTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev splitCartanFamilySmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev splitCartanFamilyCharts := fun Y ↦ @RealGroupPoints.charts Y
+abbrev splitCartanFamilyLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev splitCartanFamilyT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] splitCartanFamilyOver splitCartanFamilyGrpObj splitCartanFamilyTopology
+  splitCartanFamilySmooth splitCartanFamilyCharts splitCartanFamilyLieGroup splitCartanFamilyT2
 local instance splitCartanFamilyAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

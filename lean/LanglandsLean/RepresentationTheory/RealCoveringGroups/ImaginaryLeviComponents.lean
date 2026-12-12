@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviMaximalTorus
+import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorusRestriction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearRootData
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanComponents
@@ -111,9 +112,12 @@ theorem exists_borel_mul_identityComponent_algebraicExpCentralizer
     algebraicRealPointCentralizer_exp_smooth_of_splitTorus T.arrow hSplit (H : Tangent G) hH
   let : GeometricallyConnected C.X.hom :=
     algebraicCentralizer_exp_geometricallyConnected_of_splitCartan T.arrow hSplit a ha H
-  obtain ⟨hTL, hSplitL, hMaxL⟩ :=
-    exists_original_splitMaximalTorus_exp_centralizer G T hT hSplit (H : Tangent G) hH
+  have hTL : T ≤ L := splitTorus_le_algebraicCentralizer_exp T hSplit (H : Tangent G) hH
   let T_L := Subobject.mk (Subobject.ofLE T L hTL)
+  have hSplitL : IsSplitTorus ℝ (T_L : Grp (Over S)) :=
+    IsSplitTorus.of_iso ℝ (Subobject.underlyingIso (Subobject.ofLE T L hTL)) hSplit
+  have hMaxL : IsGeometricMaximalTorus ℝ ℂ C T_L :=
+    hT.restrict (isClosedSubgroupScheme_algebraicRealPointCentralizer G s) hTL
   obtain ⟨ϑL, hι, hϑL, θL, hrealL, hcL, _⟩ :=
     exists_compactRealForm_algebraicRealPointCentralizer G s ϑ hϑ hs hc
   let J := realGroupHom L.arrow

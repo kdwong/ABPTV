@@ -62,8 +62,6 @@ local notation "M" => (A ⊓ K)
 local notation "𝔨" => GroupLieAlgebra I ↥K
 local notation "P" => Fin ((n+1)/2)
 
-local instance typeAConsecutiveSphericalRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 section Reindex
 

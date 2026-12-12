@@ -18,9 +18,6 @@ variable {E H K A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteS
   [BoundarylessManifold I K] [T2Space K]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
-local instance compactAdjointConjugacyRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "IA" => 𝓘(ℝ, A)

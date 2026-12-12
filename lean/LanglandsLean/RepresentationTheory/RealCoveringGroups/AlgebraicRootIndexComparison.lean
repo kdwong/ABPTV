@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedSplitLinearGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
 
@@ -21,29 +22,22 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Torus" T:arg => Subobject.underlying.obj T
 
-local instance indexComparisonOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance indexComparisonGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=
-  G.grp
-local instance indexComparisonSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-local instance indexComparisonTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance indexComparisonCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev indexComparisonOver := fun G ↦ @RealGroupPoints.over G
+abbrev indexComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev indexComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev indexComparisonTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev indexComparisonCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] indexComparisonOver indexComparisonGrp indexComparisonSmooth
+  indexComparisonTopology indexComparisonCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-local instance indexComparisonLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left
+abbrev indexComparisonLie := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] indexComparisonLie
 local instance indexComparisonFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
   infer_instance
 
-local instance indexComparisonMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {I X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   {D : RootDatum I X Y} {G : Grp (Over (Spec R))} {T : Subobject G}

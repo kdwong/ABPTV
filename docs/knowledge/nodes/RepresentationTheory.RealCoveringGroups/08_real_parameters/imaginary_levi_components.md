@@ -23,10 +23,6 @@ lean:
     - Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv
     - Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv_apply
     - Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv_smooth
-    - Langlands.RealCoveringGroups.exists_originalRealLevi_connectedCover_of_algebraicLevi
-    - Langlands.RealCoveringGroups.borelCompactIntersection_comap_eq_exponentialCentralizer
-    - Langlands.RealCoveringGroups.originalConnectedFactor_compactCartan_eq_exponentialCentralizer
-    - Langlands.RealCoveringGroups.exists_originalLinearLevi_product_with_borel_compact_preimages
 ---
 
 # The Borel Factorization of the Real Imaginary-Parameter Levi
@@ -64,3 +60,5 @@ This applies in particular to the identity component of $G(\mathbb R)$ with $W=d
 $p^{-1}(A(\mathbb R))$ with $Z_{H'}(\langle\exp W\rangle)$. Taking inverse images gives the
 equality. The inclusion of the open identity component has bijective differential and trivial
 kernel. $\square$
+
+The reference edition records the separate assertions. [borelCompactIntersection_comap_eq_exponentialCentralizer](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCompactCartan.lean#L39).

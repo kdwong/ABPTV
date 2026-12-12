@@ -22,10 +22,6 @@ variable {E X G EC XC K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {IC : ModelWithCorners ℝ EC XC}
   [Group K] [TopologicalSpace K] [ChartedSpace XC K] [LieGroup IC ∞ K] [CompactSpace K]
 
-local instance comparedRootRotationMinSmoothness : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "𝔤" => GroupLieAlgebra I G
 local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ

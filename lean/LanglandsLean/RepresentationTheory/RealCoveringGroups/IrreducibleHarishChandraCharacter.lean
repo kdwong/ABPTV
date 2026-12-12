@@ -36,7 +36,7 @@ variable {EG HG EK HK G K V : Type*}
 
 private local instance irreducibleHarishChandraRegularity :
     ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
+  ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Every irreducible Harish-Chandra module for the given connected

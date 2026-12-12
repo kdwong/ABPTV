@@ -66,10 +66,6 @@ theorem bijective_homLieDifferential_of_subgroup_square
     obtain ⟨Z, hZ⟩ := hmem
     exact ⟨Z, hdj ((hcompApply Z).symm.trans (hZ ▸ hX))⟩
 
-local instance originalCoveringSubgroupRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in

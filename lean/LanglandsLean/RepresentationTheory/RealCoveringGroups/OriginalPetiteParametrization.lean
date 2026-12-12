@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
 import Mathlib.Algebra.Lie.Weights.IsSimple
@@ -20,22 +21,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance petiteBorelOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance petiteBorelGrpObj (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance petiteBorelTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance petiteBorelSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance petiteBorelCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance petiteBorelLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance petiteBorelT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance petiteBorelRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev petiteBorelOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev petiteBorelGrpObj := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev petiteBorelTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev petiteBorelSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev petiteBorelCharts := fun Y ↦ @RealGroupPoints.charts Y
+abbrev petiteBorelLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev petiteBorelT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] petiteBorelOver petiteBorelGrpObj petiteBorelTopology petiteBorelSmooth
+  petiteBorelCharts petiteBorelLieGroup petiteBorelT2
 local instance petiteBorelAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

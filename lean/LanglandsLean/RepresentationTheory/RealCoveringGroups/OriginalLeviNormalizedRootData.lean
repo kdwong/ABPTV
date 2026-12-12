@@ -11,9 +11,6 @@ namespace Langlands.RealCoveringGroups
 
 local notation "Chart" E:arg => 𝓘(ℝ, E)
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Group G] [TopologicalSpace G] [ChartedSpace E G] :

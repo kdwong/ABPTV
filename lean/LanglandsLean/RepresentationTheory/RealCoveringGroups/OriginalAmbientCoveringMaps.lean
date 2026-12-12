@@ -22,9 +22,7 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 
 local instance originalAmbientCoveringRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- An original covering of a clopen subset remains an ambient
 covering, with empty fibers on its open complement.

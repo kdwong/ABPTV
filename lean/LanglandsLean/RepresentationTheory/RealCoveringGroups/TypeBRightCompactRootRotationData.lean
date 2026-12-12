@@ -98,9 +98,7 @@ local notation "Q₋" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ (-1 
 local notation "Cl" => CliffordAlgebra Q₋
 local notation "v" => fun i : J ↦ CliffordAlgebra.ι Q₋ (Pi.basisFun ℝ J i)
 
-local instance rightRootRotationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance rightRootRotationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Reversing an oriented coordinate plane exchanges its first two entries
 and retains all remaining entries. -/

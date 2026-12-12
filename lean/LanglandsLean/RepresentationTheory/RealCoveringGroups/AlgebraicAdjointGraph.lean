@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.AlgebraicGeometry.RealPointsProduct
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.EtaleCentralIsogeny
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosure
@@ -25,29 +26,15 @@ local notation "RP" G:arg => (S ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance graphClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
+abbrev graphClosureOver := fun G ↦ @RealGroupPoints.over G
+abbrev graphClosureGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev graphClosureTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev graphClosureSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev graphClosureCharts := fun G ↦ @RealGroupPoints.charts G
+abbrev graphClosureLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] graphClosureOver graphClosureGrp graphClosureTopology graphClosureSmooth
+  graphClosureCharts graphClosureLieGroup
 
-local instance graphClosureGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=
-  G.grp
-
-local instance graphClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=
-  realPointsTopology G.X.left
-
-local instance graphClosureSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-
-local instance graphClosureCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
-
-local instance graphClosureLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=
-  realPoints_lieGroup G.X.left
-
-local instance graphClosureRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3200000 in

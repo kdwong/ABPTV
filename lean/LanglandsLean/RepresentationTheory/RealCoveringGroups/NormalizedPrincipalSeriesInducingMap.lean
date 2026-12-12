@@ -31,8 +31,6 @@ variable {E H G A W W' : Type*}
   [NormedAddCommGroup W'] [NormedSpace ℝ W'] [NormedSpace ℂ W']
   [IsScalarTower ℝ ℂ W'] [Module.Finite ℂ W']
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in

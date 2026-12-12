@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactImageFromSignNaturality
 
@@ -14,12 +15,10 @@ open scoped CategoryTheory.MonObj
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-local instance compactInversionOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance compactInversionGroup (G : Grp (Over (Spec R))) :
-    GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance compactInversionTopology (G : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ G.X) := realPointsTopology G.X.left
+abbrev compactInversionOver := fun G ↦ @RealGroupPoints.over G
+abbrev compactInversionGroup := fun G ↦ @RealGroupPoints.groupObject G
+abbrev compactInversionTopology := fun G ↦ @RealGroupPoints.topology G
+attribute [local instance] compactInversionOver compactInversionGroup compactInversionTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual compact Cartan equals the image of the square-one subgroup of

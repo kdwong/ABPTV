@@ -64,10 +64,6 @@ local instance blockMatrixComplete : CompleteSpace M := FiniteDimensional.comple
 local instance blockSkewComplete : CompleteSpace ↥S :=
   completeSpace_coe_iff_isComplete.mpr (S).complete_of_finiteDimensional
 
-local instance blockSpecialOrthogonalRegularity : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem typeASpecialOrthogonal_lieGroupExp_matrix (X : 𝔨) (t : ℝ) :

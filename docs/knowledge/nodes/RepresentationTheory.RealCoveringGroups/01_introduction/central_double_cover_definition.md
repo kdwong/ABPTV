@@ -33,7 +33,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverDifference
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullbackMonodromy
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRotationCoverDetection
   declarations:
   - Langlands.RealCoveringGroups.preimageCover
   - Langlands.RealCoveringGroups.preimageCover_proj
@@ -56,11 +55,6 @@ lean:
   - Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff
   - Langlands.RealCoveringGroups.doubleCoverPullback_rankOneRotation_returns_iff
   - Langlands.RealCoveringGroups.exists_doubleCoverPullback_section_of_not_pathConnected
-  - Langlands.RealCoveringGroups.exists_simpleRoot_of_length_invariant
-  - Langlands.RealCoveringGroups.simpleRotationMonodromy_of_allRootMonodromy
-  - Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff_of_simpleRotations
-  - Langlands.RealCoveringGroups.exists_doubleCoverPullback_equiv_of_simpleRotationMonodromy
-  - Langlands.RealCoveringGroups.doubleCoverPullback_classification_of_simpleRotationMonodromy
 ---
 
 # Topological and smooth central double covers
@@ -199,3 +193,5 @@ by the same construction with the two covers interchanged. In local
 trivializations, the section specifies a locally constant choice between
 the two lifts, so the homomorphism and its inverse are continuous.
 $\square$
+
+The separate simple-root specializations are recorded in the reference edition. [Original simple-rotation comparisons](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean).

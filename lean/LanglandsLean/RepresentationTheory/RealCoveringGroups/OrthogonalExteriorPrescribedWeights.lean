@@ -35,9 +35,7 @@ local instance orthogonalPrescribedExteriorAddCommGroup (k : ℕ) : AddCommGroup
 local instance orthogonalPrescribedExteriorRealModule (k : ℕ) : Module ℝ V[k] := Module.restrictScalars ℝ ℂ _
 local instance orthogonalPrescribedExteriorScalarTower (k : ℕ) : IsScalarTower ℝ ℂ V[k] := IsScalarTower.restrictScalars ℝ ℂ _
 local instance orthogonalPrescribedExteriorLieGroup : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The dominant weight in exterior degree `k`, allowing both signs of
 the last coordinate in even middle degree. -/

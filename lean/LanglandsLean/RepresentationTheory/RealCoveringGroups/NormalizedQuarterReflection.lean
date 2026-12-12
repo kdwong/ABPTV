@@ -26,10 +26,6 @@ variable {EG HG G EK HK K : Type*}
   [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K]
 
-local instance quarterReflectionLieGroupRegularity : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance quarterReflectionLieAlgebraFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG

@@ -45,7 +45,7 @@ local notation "grot" => typeACoveredCompactPlaneRotation Co hpo
 
 local instance typeAPetiteNormalizedBaseCompact : CompactSpace K := compactSpace_typeACompactCayley
 local instance typeAPetiteNormalizedBaseRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 local instance typeAPetiteNormalizedTangentFinite (j : J) : FiniteDimensional ℝ (𝔤 j) :=
   inferInstanceAs (FiniteDimensional ℝ ↥(S j))
 set_option backward.isDefEq.respectTransparency false in

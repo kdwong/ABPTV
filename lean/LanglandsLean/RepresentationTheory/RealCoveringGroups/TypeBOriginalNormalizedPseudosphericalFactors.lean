@@ -50,9 +50,6 @@ local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
 local notation "𝔤" => GroupLieAlgebra IG G
 local notation "M₀" => Matrix (J₀ ⊕ Jᵣ) (J₀ ⊕ Jᵣ) ℝ
 
-local instance normalizedPseudosphericalRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance normalizedPseudosphericalTangentFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ E)
 local instance (priority := 2000) normalizedPseudosphericalMatrixTopology : TopologicalSpace M₀ :=

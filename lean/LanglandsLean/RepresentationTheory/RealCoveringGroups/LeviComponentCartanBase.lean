@@ -45,55 +45,6 @@ theorem coroot_mem_span_simpleCoroots_of_mem_rootSet
       exact V.zero_mem
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The roots supported by a Lie ideal are exactly the roots whose
-coroots vanish under a functional dominant for the prescribed base.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem exists_dominant_imaginary_corootFunctional_of_ideal
-    {D : Type*} [LieRing D] [LieAlgebra ℝ D] [FiniteDimensional ℝ D] [IsKilling ℝ D]
-    (a : LieSubalgebra ℝ D) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a D]
-    (b : (IsKilling.rootSystem a).Base) (I : LieIdeal ℝ D) :
-    ∃ ν : a →ₗ[ℝ] ℂ,
-      (∀ i ∈ b.support, 0 ≤ (ν ((IsKilling.rootSystem a).coroot i)).im) ∧
-      ∀ i, (ν ((IsKilling.rootSystem a).coroot i)).im = 0 ↔ i ∈ I.rootSet := by
-  classical
-  let P := IsKilling.rootSystem a
-  let ν : a →ₗ[ℝ] ℂ := b.toCoweightBasis.constr ℝ
-    (fun i ↦ if (i : a.root) ∈ I.rootSet then 0 else Complex.I)
-  have hv (i : a.root) (hi : i ∈ b.support) :
-      (ν (P.coroot i)).im = if i ∈ I.rootSet then 0 else 1 := by
-    rw [show P.coroot i = b.toCoweightBasis ⟨i, hi⟩ from
-      (b.toCoweightBasis_apply ⟨i, hi⟩).symm]
-    unfold ν
-    rw [Module.Basis.constr_basis]
-    by_cases h : i ∈ I.rootSet <;> simp [h]
-  have hdom (i : a.root) (hi : i ∈ b.support) : 0 ≤ (ν (P.coroot i)).im := by
-    rw [hv i hi]
-    split <;> norm_num
-  refine ⟨ν, hdom, fun i ↦ ?_⟩
-  rw [← Langlands.RealCoveringGroups.coroot_mem_span_vanishing_simple_iff b ν hdom]
-  have he : {j : a.root | j ∈ b.support ∧ (ν (P.coroot j)).im = 0} =
-      {j : a.root | j ∈ b.support ∧ j ∈ I.rootSet} := by
-    ext j
-    simp only [Set.mem_ofPred_eq]
-    by_cases hj : j ∈ b.support
-    · simp [hj, hv j hj]
-    · simp [hj]
-  change P.coroot i ∈ Submodule.span ℝ
-    (P.coroot '' {j : a.root | j ∈ b.support ∧ (ν (P.coroot j)).im = 0}) ↔ i ∈ I.rootSet
-  rw [he]
-  refine ⟨fun hi ↦ ?_, coroot_mem_span_simpleCoroots_of_mem_rootSet a b I i⟩
-  have hle : Submodule.span ℝ (P.coroot '' {j ∈ b.support | j ∈ I.rootSet}) ≤
-      I.toSubmodule.comap a.incl.toLinearMap := by
-    apply Submodule.span_le.mpr
-    rintro _ ⟨j, hj, rfl⟩
-    exact I.corootSubmodule_le hj.2 (IsKilling.coe_coroot_mem_corootSubmodule j.1)
-  by_contra hnot
-  have h := I.root_apply_eq_zero_of_notMem_rootSet (hle hi) hnot
-  exact two_ne_zero ((IsKilling.root_apply_coroot (a.isNonZero_coe_root i)).symm.trans h)
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
 /-- The intrinsic roots of a complementary ideal admit a base given by
 the ambient simple roots whose root spaces lie in the ideal. Under this
@@ -176,11 +127,10 @@ theorem exists_complementaryIdeal_base
   have hc' (α : aI.root) : k ((IsKilling.rootSystem aI).coroot α) =
       (IsKilling.rootSystem a).coroot (r α) :=
     Subtype.ext (hcor α).symm
-  obtain ⟨ν, hdom, hν⟩ := exists_dominant_imaginary_corootFunctional_of_ideal a b I
-  have him : Set.range r = {i | (ν ((IsKilling.rootSystem a).coroot i)).im = 0} :=
-    hrange.trans (Set.ext fun i ↦ (hν i).symm)
-  obtain ⟨bI, hbI⟩ := exists_base_of_vanishing_coroots b ν hdom r him
-    π.dualMap k hli hki hr' hc'
+  obtain ⟨bI, hbI⟩ := exists_base_of_coroots_in_span b r π.dualMap k hli hki hr' hc' (by
+    intro α
+    rw [hrange]
+    exact coroot_mem_span_simpleCoroots_of_mem_rootSet a b I _ (hrange ▸ Set.mem_range_self α))
   refine ⟨r, bI, hrange, hbI, hspace, hcor, ?_, fun α x ↦ (hr α (k x)).trans
     (congrArg (fun y ↦ α.1 y) (hπk x))⟩
   intro α β
@@ -188,60 +138,5 @@ theorem exists_complementaryIdeal_base
   change α.1 ((IsKilling.rootSystem aI).coroot β) =
     α.1 (π ((IsKilling.rootSystem a).coroot (r β)))
   rw [← hc' β, hπk]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The simple Lie ideal indexed by a Dynkin component has a base
-whose Cartan matrix is the submatrix on that component.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem exists_componentIdeal_base
-    {D : Type*} [LieRing D] [LieAlgebra ℝ D] [FiniteDimensional ℝ D] [IsKilling ℝ D]
-    (a : LieSubalgebra ℝ D) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a D]
-    (b : (IsKilling.rootSystem a).Base) (i : b.support) :
-    let P := IsKilling.rootSystem a
-    let C : Set b.support := {j | Relation.EqvGen
-      (fun (x y : b.support) ↦ x ≠ y ∧ P.pairing x y ≠ 0) i j}
-    ∃ (I : LieIdeal ℝ D), IsAtom I ∧
-      (∀ j : b.support, (j : a.root) ∈ I.rootSet ↔ j ∈ C) ∧
-      let : IsKilling ℝ I := Langlands.RealCoveringGroups.isKilling_ideal I
-      let aI := a.comap I.incl
-      let : aI.IsCartanSubalgebra :=
-        Langlands.RealCoveringGroups.isCartanSubalgebra_comap_of_complementary_ideal a I Iᶜ
-          (LieSubmodule.isCompl_toSubmodule.mpr (isCompl_compl (x := I)))
-      let : IsTriangularizable ℝ aI I := isTriangularizable_comap_ideal a I
-      ∃ (r : aI.root ↪ a.root) (bI : (IsKilling.rootSystem aI).Base) (s : C ≃ bI.support),
-        (∀ j : C, r (s j : aI.root) = (j.1 : a.root)) ∧
-        ∀ j k : C, bI.cartanMatrix (s j) (s k) = b.cartanMatrix j.1 k.1 := by
-  classical
-  intro P C
-  obtain ⟨I, hI, hC⟩ := exists_atom_rootSet_eq_dynkinComponent a b i
-  let : IsKilling ℝ I := Langlands.RealCoveringGroups.isKilling_ideal I
-  let aI := a.comap I.incl
-  let hIJ : IsCompl I.toSubmodule Iᶜ.toSubmodule :=
-    LieSubmodule.isCompl_toSubmodule.mpr (isCompl_compl (x := I))
-  let : aI.IsCartanSubalgebra :=
-    Langlands.RealCoveringGroups.isCartanSubalgebra_comap_of_complementary_ideal a I Iᶜ hIJ
-  let : IsTriangularizable ℝ aI I := isTriangularizable_comap_ideal a I
-  obtain ⟨r, bI, hr, hbI, _, _, hp, _⟩ := exists_complementaryIdeal_base a b I Iᶜ hIJ
-  let t : bI.support → C := fun x ↦
-    ⟨⟨r x.1, (hbI x.1).mp x.2⟩, (hC ⟨r x.1, (hbI x.1).mp x.2⟩).mp
-      (hr ▸ Set.mem_range_self x.1)⟩
-  have hti : Function.Injective t := fun x y h ↦ Subtype.ext (r.injective
-    (congrArg (fun z : C ↦ (z.1 : a.root)) h))
-  have hts : Function.Surjective t := by
-    intro j
-    obtain ⟨x, hx⟩ : (j.1 : a.root) ∈ Set.range r := hr.symm ▸ (hC j.1).mpr j.2
-    exact ⟨⟨x, (hbI x).mpr (hx.symm ▸ j.1.2)⟩, Subtype.ext (Subtype.ext hx)⟩
-  let s := (Equiv.ofBijective t ⟨hti, hts⟩).symm
-  have hs (j : C) : r (s j : aI.root) = (j.1 : a.root) :=
-    congrArg (fun z : C ↦ (z.1 : a.root)) (s.symm_apply_apply j)
-  refine ⟨I, hI, hC, r, bI, s, hs, fun j k ↦ ?_⟩
-  apply Int.cast_injective (α := ℝ)
-  rw [show ((bI.cartanMatrix (s j) (s k) : ℤ) : ℝ) = (IsKilling.rootSystem aI).pairing (s j) (s k)
-      from RootPairing.Base.algebraMap_cartanMatrixIn_apply ℤ bI (s j) (s k),
-    show ((b.cartanMatrix j.1 k.1 : ℤ) : ℝ) = P.pairing j.1 k.1
-      from RootPairing.Base.algebraMap_cartanMatrixIn_apply ℤ b j.1 k.1,
-    hp, hs, hs]
 
 end Langlands.RootData

@@ -1,0 +1,41 @@
+{
+  "GeometricBorelProductFactors": {
+    "initial": 361,
+    "candidate": 205,
+    "candidate_sha256": "f35a208f734d48c851c6388db2398bd259d2d7b8f73fce494995375448700dee",
+    "stronger_sha256": "bac47220e5b8f980c94a7479a5ec45bd429e73048b93453e8dccdf93d79b14ca",
+    "stronger_module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelProductFactors",
+    "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricBorelProductFactors.lean",
+    "original_lines": 361,
+    "current_lines": 205,
+    "names": [
+      "exists_geometricBorel_smooth_product_factors_with_cartan_retraction",
+      "exists_geometricBorel_smooth_product_factors"
+    ],
+    "checked_implication": {
+      "exit_code": 0,
+      "source_sha256": "6ad2abf0dfc5b4e0918497e9662fa28f9a68ff16b906caaf18b523056d013f97",
+      "log_sha256": "c0e02b098352e46df8bf53ba22e324d7e985b3c56c3445256c2d9495e0fff43b"
+    },
+    "original_public_statements_match": true
+  },
+  "GeometricBorelInducingFactors": {
+    "initial": 169,
+    "candidate": 136,
+    "candidate_sha256": "74ebb0caf3ace0de37bc62bbc43a94109a854ed00bb7cdb420ce0fbdb2c02e0c",
+    "stronger_sha256": "7ce368368476f6d6865142a630fabf92e49a461d661cacb89881d3253d7567a6",
+    "stronger_module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology",
+    "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricBorelInducingFactors.lean",
+    "original_lines": 169,
+    "current_lines": 136,
+    "names": [
+      "exists_geometricBorel_inducing_factors"
+    ],
+    "checked_implication": {
+      "exit_code": 0,
+      "source_sha256": "9a6f77fce748e2497b635e259164ece03db5140eeb0363fed9e5604f6cee9489",
+      "log_sha256": "508363382cb5d037e5ddb2bda13ef29759fb3fd1294e187e147fdcce3e2e5266"
+    },
+    "original_public_statements_match": true
+  }
+}

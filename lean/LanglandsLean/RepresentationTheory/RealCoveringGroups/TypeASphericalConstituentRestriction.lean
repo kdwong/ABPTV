@@ -49,9 +49,7 @@ local notation "Dᵤ" j => LieGroups.homLieDifferential (I := Iₗ j) (J := Iₘ
 
 local instance typeAConstituentSLRegularity (j : J) :
     LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance typeAConstituentRealModule
     (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=

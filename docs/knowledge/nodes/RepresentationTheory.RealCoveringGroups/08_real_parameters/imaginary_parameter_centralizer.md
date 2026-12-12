@@ -13,7 +13,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterWeylSeparation
   declarations:
   - Langlands.RealCoveringGroups.imaginaryParameterElement
   - Langlands.RealCoveringGroups.imaginaryParameterCentralizer
@@ -25,8 +24,6 @@ lean:
   - Langlands.RealCoveringGroups.coroot_mem_span_vanishing_simple_iff
   - Langlands.RealCoveringGroups.im_transpose_coroot_eq_zero_iff
   - Langlands.RealCoveringGroups.norm_exp_parameter_eq_one_iff
-  - Langlands.RealCoveringGroups.imaginaryParameterElement_fixed_of_im_preserved
-  - Langlands.RealCoveringGroups.parameter_coroot_not_real_of_rootSpace_not_le_imaginaryParameterCentralizer
 verification:
   statement: accepted
   proof: accepted
@@ -77,3 +74,5 @@ $\operatorname{Re}\lambda=0$.
 **Proof.** Invariance of $B$ gives $B(eH_\nu,eX)=\operatorname{Im}\nu(X)=B(H_\nu,eX)$ for all
 $X\in\mathfrak a$. Nondegeneracy gives $eH_\nu=H_\nu$. The character assertion follows from
 $|e^{\lambda(X)}|=e^{\operatorname{Re}\lambda(X)}$. $\square$
+
+The original auxiliary statements are recorded in the reference edition. [imaginaryParameterElement_fixed_of_im_preserved](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterWeylSeparation.lean#L18) · [parameter_coroot_not_real_of_rootSpace_not_le_imaginaryParameterCentralizer](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterWeylSeparation.lean#L47).

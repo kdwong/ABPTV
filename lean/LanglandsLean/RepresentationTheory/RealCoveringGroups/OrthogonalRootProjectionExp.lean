@@ -34,9 +34,6 @@ local instance (priority := 2000) projectedRootMatrixTopology : TopologicalSpace
 
 local instance projectedRootMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance projectedRootRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in

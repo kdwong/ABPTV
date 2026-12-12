@@ -49,10 +49,6 @@ theorem sl2Hom_upper_ne_zero_of_ne_zero
   apply normalizedRootGenerator_ne_zero φ hφ
   rw [normalizedRootGenerator_eq, he, hf, sub_self]
 
-local instance originalPositiveInducingRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section OriginalPositive
 

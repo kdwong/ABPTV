@@ -1,0 +1,33 @@
+{
+  "modules": {
+    "LeviProductKernel": {
+      "before": "b24c1cb9b334e93382dc8226e216240b335b66f45f1eb6350376f2406cec8762",
+      "after": "bd154de98fb9f3ea6475eeec6bd03abb7eb7c67d3703ff5ec9fab31d07936652",
+      "cut": -43
+    },
+    "LeviSplitCenterProductSubgroups": {
+      "before": "fe5cd4a0e4f941512effd8ab60cddac5d0b3c69d66f1911c5a79c8617fe0194c",
+      "after": "140edcd51c163c2feaa7bf862fcaaf7db4ec328da7df051ea29e31de991530a5",
+      "cut": 64
+    },
+    "LeviFactorCentralIsogeny": {
+      "before": "3a26cba4df26b115eedfcbcbe210ba6daf2d7769146e7ca236b27f06cd9bf3b8",
+      "after": "9a70cadd9722a296c53492c1ef6db15b1939e3d8a3065b537fdd6b102d9ad013",
+      "cut": 23
+    },
+    "LeviProductBorelLogarithms": {
+      "before": "cf1bfe07f54683167ca1bbe293164bfc0c83b447155b2dc1e2c66fa735212b7e",
+      "after": "2e337af4bbe7adc4a0618becc00fe5e3238ad2dbc3ead22d3c415078fb38c0c0",
+      "cut": 25
+    },
+    "LeviProductCartanSelection": {
+      "before": "93b7a8bf499f47663a91a7f1dea582c67185edbfbd45f130e713bf53ed5faea8",
+      "after": "f55277232ee2c3a16e7e8c3286b42a636ed07a337a8a09595ceecea12ffaab61",
+      "cut": 9
+    }
+  },
+  "checks": [
+    "prop81-product-coordinates-v2",
+    "prop81-complete-product-kernel"
+  ]
+}

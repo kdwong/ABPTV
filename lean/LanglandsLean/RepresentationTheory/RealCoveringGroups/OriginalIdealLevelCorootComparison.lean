@@ -20,10 +20,6 @@ open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalIdealLevelComparisonRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 universe u
 

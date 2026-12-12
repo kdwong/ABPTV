@@ -70,9 +70,6 @@ theorem isNilpotent_complexified_comap_of_injective
   unfold complexifiedLieSubalgebra
   exact LieHom.isNilpotent_range _
 
-local instance compactCartanPullbackRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EK HK EG HG K G J : Type*}
   [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]

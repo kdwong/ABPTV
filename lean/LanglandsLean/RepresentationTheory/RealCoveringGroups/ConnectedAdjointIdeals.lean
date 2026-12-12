@@ -74,10 +74,6 @@ theorem exp_conj_mem_of_lie_invariant_submodule [FiniteDimensional ℝ A]
 
 end ExponentialConjugation
 
-local instance connectedAdjointIdealsRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E HG G A : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

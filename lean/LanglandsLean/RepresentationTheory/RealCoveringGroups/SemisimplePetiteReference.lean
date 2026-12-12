@@ -19,9 +19,7 @@ set_option quotPrecheck false in
 local notation "W[" A "," K "]" => ↥(N[A, K]) ⧸ (A).subgroupOf (N[A, K])
 local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ
 
-private instance semisimpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance semisimpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 local instance semisimpleReferenceFiniteModel
     {E X G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]

@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 import TauCeti.Geometry.Lie.AutomaticSmoothness
@@ -19,32 +21,11 @@ local notation "RP" G:arg => (S ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance idealClosureOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
+  RealGroupPoints.smooth RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
 
-local instance idealClosureGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=
-  G.grp
-
-local instance idealClosureTopology (G : Grp (Over (Spec R))) : TopologicalSpace (RP G) :=
-  realPointsTopology G.X.left
-
-local instance idealClosureSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-
-local instance idealClosureCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
-
-local instance idealClosureLieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=
-  realPoints_lieGroup G.X.left
-
-local instance idealClosureT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :
-    T2Space (RP G) := realPoints_t2Space G.X.left
-
-local instance idealClosureRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance idealClosureRegularity : ENat.LEInfty (minSmoothness ℝ 3) :=
+  finiteLieDerivativeOrder
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in
@@ -83,12 +64,7 @@ theorem exists_realSubgroupClosure_lieSubalgebra_le_differential
     let _ := hQs
     let : CompleteSpace (lieSubalgebraModelSubmodule B) := FiniteDimensional.complete ℝ _
     let p : RP Q →* RP G := ((yonedaGrp.map i).app (op S)).hom
-    let g := i.hom.hom.left
-    let : g.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
-    let : IsMonHom (g.asOver (Spec R)) := by
-      change IsMonHom i.hom.hom
-      infer_instance
-    have hp : ContMDiff (Chart Q) (Chart G) ∞ p := contMDiff_realPointsMap Q.X.left g
+    have hp : ContMDiff (Chart Q) (Chart G) ∞ p := realGroupHom_smooth i
     have hvs : ContMDiff J (Chart Q) ∞ v :=
       TauCeti.Lie.contMDiff_of_continuous_monoidHom v hv
     have hpv : p.comp v = u := MonoidHom.ext hv'

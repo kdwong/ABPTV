@@ -397,10 +397,6 @@ variable {EG HG G EC HC C : Type*}
   [Group C] [TopologicalSpace C] [ChartedSpace HC C]
   [LieGroup IC ∞ C] [CompactSpace C]
 
-local instance semisimpleRootLieGroupSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance semisimpleRootTangentFiniteDimensional :
     FiniteDimensional ℝ (GroupLieAlgebra IG G) := by

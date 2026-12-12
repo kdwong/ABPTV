@@ -29,9 +29,7 @@ local notation "T₁[" r "]" => (Unit ⊕ (Fin r ⊕ Fin r))
 
 local instance grassmannMultiplicityRegularity {J : Type*} [Fintype J] [DecidableEq J] :
     LieGroup Iₛ[J] (minSmoothness ℝ 3) SO[J] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_grassmannIntertwiner_scalar_of_connectedEvaluation

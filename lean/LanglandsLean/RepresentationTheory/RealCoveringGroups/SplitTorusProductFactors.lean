@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusFactorRetraction
 
@@ -24,12 +25,10 @@ set_option maxHeartbeats 1800000
 local notation "R" => CommRingCat.of ℝ
 local notation "pt" => specOver ℝ ℝ
 
-local instance torusProductOver (T : Grp (Over (Spec R))) :
-    T.X.left.Over (Spec R) := ⟨T.X.hom⟩
-local instance torusProductGrpObj (T : Grp (Over (Spec R))) :
-    GrpObj (T.X.left.asOver (Spec R)) := T.grp
-local instance torusProductTopology (T : Grp (Over (Spec R))) :
-    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left
+abbrev torusProductOver := fun T ↦ @RealGroupPoints.over T
+abbrev torusProductGrpObj := fun T ↦ @RealGroupPoints.groupObject T
+abbrev torusProductTopology := fun T ↦ @RealGroupPoints.topology T
+attribute [local instance] torusProductOver torusProductGrpObj torusProductTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original split torus projection, its compact-times-positive

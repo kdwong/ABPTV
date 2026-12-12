@@ -16,10 +16,6 @@ variable {E F H J₀ L G : Type*}
   [Group L] [TopologicalSpace L] [ChartedSpace H L] [LieGroup I ∞ L]
   [Group G] [TopologicalSpace G] [ChartedSpace J₀ G] [LieGroup J ∞ G]
 
-local instance compactImageLieGroupRegularity : LieGroup J (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "𝔩" => GroupLieAlgebra I L
 local notation "𝔤" => GroupLieAlgebra J G

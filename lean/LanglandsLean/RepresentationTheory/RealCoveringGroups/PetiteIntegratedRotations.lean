@@ -37,9 +37,6 @@ variable {E H K V F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-local instance petiteGraphMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance petiteGraphRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
   Algebra.compHom _ Complex.ofRealHom

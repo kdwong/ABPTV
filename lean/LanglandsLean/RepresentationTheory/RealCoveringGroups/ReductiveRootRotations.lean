@@ -47,10 +47,6 @@ variable {EG HG G E EK HK : Type*}
   [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
   [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
 
-local instance reductiveRootRotationTargetLieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 local instance reductiveRootRotationTangentFiniteDimensional : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
   infer_instance

@@ -34,9 +34,6 @@ local instance (priority := 2000) symplecticRootGraphMatrixTopology : Topologica
 
 local instance symplecticRootGraphMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance symplecticRootGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in

@@ -83,9 +83,6 @@ variable [TopologicalSpace (CliffordAlgebra
     (spinVectorAction (QuadraticMap.weightedSumSquares ℝ
       (fun _ : Fin (n + 1) ↦ (-1 : ℝ))) (E r) : Module.End ℝ (Fin (n + 1) → ℝ)))
 
-local instance rightTensorRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 include hz hx in
 set_option backward.isDefEq.respectTransparency false in

@@ -18,10 +18,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalSimpleRotationSubspaceRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance originalSimpleRotationFiniteDimensional
     {EG HG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]

@@ -39,9 +39,6 @@ local instance (priority := 2000) graphCartanMatrixTopology : TopologicalSpace M
 
 local instance graphCartanMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance graphCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in

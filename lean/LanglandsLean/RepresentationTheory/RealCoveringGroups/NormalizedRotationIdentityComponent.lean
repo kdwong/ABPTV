@@ -18,10 +18,6 @@ variable {E H G V K : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   [Group K] [TopologicalSpace K] [ChartedSpace V K] [LieGroup 𝓘(ℝ, V) ∞ K]
 
-local instance normalizedRotationIdentityAmbientRegularity : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A prescribed normalized rotation restricts to the compact identity

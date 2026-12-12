@@ -43,9 +43,6 @@ local instance typeBQuarterAmbientFinite : FiniteDimensional ℝ 𝔤 := by
   change FiniteDimensional ℝ E
   infer_instance
 
-local instance typeBQuarterAmbientRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance (priority := 2000) typeBQuarterMatrixTopology : TopologicalSpace Mᵦ :=
   let N : NormedAddCommGroup Mᵦ := inferInstance

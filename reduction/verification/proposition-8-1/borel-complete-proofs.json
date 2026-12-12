@@ -1,0 +1,55 @@
+{
+  "results": {
+    "GeometricBorelProductFactors": {
+      "exit_code": 0,
+      "source_sha256": "f35a208f734d48c851c6388db2398bd259d2d7b8f73fce494995375448700dee",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GeometricBorelKernelProductFactors": {
+      "exit_code": 0,
+      "source_sha256": "bac47220e5b8f980c94a7479a5ec45bd429e73048b93453e8dccdf93d79b14ca",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GeometricBorelInducingFactors": {
+      "exit_code": 0,
+      "source_sha256": "74ebb0caf3ace0de37bc62bbc43a94109a854ed00bb7cdb420ce0fbdb2c02e0c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GeometricBorelKernelTopology": {
+      "exit_code": 0,
+      "source_sha256": "7ce368368476f6d6865142a630fabf92e49a461d661cacb89881d3253d7567a6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LeviPiProductCompactType": {
+      "exit_code": 0,
+      "source_sha256": "5346bffd53a3249b95c74d8066026fdd417fb1d518d32699e0d6f2ac1a35c159",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_original_source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactType.lean",
+      "earlier_imports": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSpectrum",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactType",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRestrictionAlong"
+      ],
+      "new_imports": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSpectrum",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactOccurrence",
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRestrictionAlong"
+      ],
+      "reference_prerequisite_lines_avoided_on_current_sources": 116
+    }
+  },
+  "command": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      ".compact-work/prop81_verify_complete_borel_sources.py"
+    ],
+    "cwd": ".",
+    "started": "2026-11-23T20:09:04.986421+00:00",
+    "ended": "2026-11-23T22:20:25.729777+00:00",
+    "exit_code": 0
+  },
+  "full_log_sha256": "3a845160afe06643de1c6f0492b3e7c283167ab27f3422a631ad28e7da8973f0"
+}

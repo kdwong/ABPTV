@@ -27,9 +27,6 @@ local notation "gC" => (ℂ ⊗[ℝ] L)
 local notation "U" => UniversalEnvelopingAlgebra ℂ gC
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
 
-local instance coveringUniquenessMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance coveringUniquenessFiniteDimensional : FiniteDimensional ℝ L :=
   inferInstanceAs (FiniteDimensional ℝ E)

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
@@ -26,10 +27,11 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 local notation "pt" => specOver ℝ ℝ
 
-local instance lieInclusion_kernelOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance lieInclusion_kernelGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
-local instance lieInclusion_kernelTopology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
+abbrev lieInclusion_kernelOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev lieInclusion_kernelGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev lieInclusion_kernelTopology := fun Q ↦ @RealGroupPoints.topology Q
+attribute [local instance] lieInclusion_kernelOver lieInclusion_kernelGrpObj
+  lieInclusion_kernelTopology
 local instance lieInclusion_kernelSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
     Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
 
@@ -37,17 +39,11 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-local instance lieInclusion_kernelCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance lieInclusion_kernelLieGroup (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-
-local instance lieInclusion_kernelT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance lieInclusion_kernelMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev lieInclusion_kernelCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev lieInclusion_kernelLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev lieInclusion_kernelT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] lieInclusion_kernelCharts lieInclusion_kernelLieGroup
+  lieInclusion_kernelT2
 local instance lieInclusion_kernelFiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))

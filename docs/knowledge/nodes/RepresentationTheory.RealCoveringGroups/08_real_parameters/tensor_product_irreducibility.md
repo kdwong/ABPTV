@@ -21,12 +21,9 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductIrreducibility
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductIrreducibility
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductDistinguishedSubquotient
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingProduct
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPiProduct
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductCoefficients
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteLeviBorelNormalization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalPiTensorDecomposition
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductConstituents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanConjugateConstituents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicEvaluation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupDecomposition
@@ -39,47 +36,27 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanPiFactorOccurrence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProduct
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProduct
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductSmooth
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductLieAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointSubquotient
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDistinguished
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviChosenProductConstituent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedFiniteIndexEmbedding
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.JointSubquotientDescent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactOccurrence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactSpectrum
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSmooth
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSpectrum
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactType
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactType
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductConstituentEmbedding
   declarations:
-    - Langlands.RealCoveringGroups.exists_equiv_coveredCartan_constituents_of_conj
     - Langlands.RealCoveringGroups.exists_equiv_factorCartan_constituents_of_lifted_conj
-    - Langlands.RealCoveringGroups.factorSubgroups_eq_comap_of_product_covering
-    - Langlands.RealCoveringGroups.exists_factorSubgroup_maps_of_product_covering
     - Langlands.RealCoveringGroups.exists_injective_compact_lift_of_multiplicity_one
     - Langlands.RealCoveringGroups.exists_distinguishedJointNumerator_lift_of_occurrence
-    - Langlands.RealCoveringGroups.exists_compactEmbedding_and_multiplicity_one_of_cartan_summand
     - Langlands.RealCoveringGroups.exists_compactExtension_of_cartanEmbedding
     - Langlands.RealCoveringGroups.hasEigenvalue_externalTensorProduct_left_rotation
-    - Langlands.RealCoveringGroups.hasEigenvalue_externalTensorProduct_right_rotation
     - Langlands.RealCoveringGroups.exists_commonEigenvector_tensor_id_iff
     - Langlands.RealCoveringGroups.irreducible_externalTensorProduct
     - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_externalPiTensorProduct
-    - Langlands.RealCoveringGroups.exists_smoothPiTensorProducts_with_common_cartan
-    - Langlands.RealCoveringGroups.hasEigenvalue_externalPiTensorProduct_factor_rotation
-    - Langlands.RealCoveringGroups.exists_smooth_externalTensorProduct_rotation_bound
-    - Langlands.RealCoveringGroups.closure_productCompactRotations_eq_top
     - Langlands.RealCoveringGroups.closure_piCompactRotations_eq_top
-    - Langlands.RealCoveringGroups.exists_compactEmbedding_of_productCartan_summand
-    - Langlands.RealCoveringGroups.exists_compactEmbedding_of_piCartan_summand
-    - Langlands.RealCoveringGroups.exists_normalizedPiProduct_orbit_with_evaluation
-    - Langlands.RealCoveringGroups.exists_compactLift_in_inducingSummand_of_evaluation
     - Langlands.RealCoveringGroups.IsSimpleJointTypeSubquotient.of_common_compact_occurrence
     - Langlands.RealCoveringGroups.endomorphism_isScalar_of_multiplicity_one
     - Langlands.RealCoveringGroups.eq_bot_or_eq_top_of_tensor_invariant
@@ -90,9 +67,6 @@ lean:
     - Langlands.RealCoveringGroups.IsSimpleJointTypeSubquotient.of_injective_intertwiner
     - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_externalTensorProduct
     - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_of_externalTensorProduct_embedding
-    - Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines
-    - Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_product_split_of_cartan_maps
-    - Langlands.RealCoveringGroups.exists_externalTensorProduct_equiv_of_irreducible
     - Langlands.RealCoveringGroups.isotypicComponent_eq_top_of_multiplicityEvaluation_surjective
     - Langlands.RealCoveringGroups.isSemisimpleModule_of_multiplicityEvaluation_surjective
     - Langlands.RealCoveringGroups.exists_externalTensorProduct_equiv_of_finiteDimensional_irreducible
@@ -101,59 +75,32 @@ lean:
     - Langlands.RealCoveringGroups.tensorIntertwiningMapComp
     - Langlands.RealCoveringGroups.tensorIntertwiningMapComp_injective
     - Langlands.RealCoveringGroups.exists_tensorEquiv_comp_of_trivial_left
-    - Langlands.RealCoveringGroups.exists_split_externalTensorProduct_of_left_constituent
-    - Langlands.RealCoveringGroups.exists_split_externalTensorProduct_of_cartan_pullback
     - Langlands.RealCoveringGroups.exists_externalPiTensorProduct_equiv_of_irreducible
-    - Langlands.RealCoveringGroups.exists_split_externalPiTensorProduct_of_cartan_pullback
     - Langlands.RealCoveringGroups.exists_cartanFactorEmbedding_of_piTensor_summand
     - Langlands.RealCoveringGroups.exists_split_externalPiTensorProduct_of_nonzero_cartan_pullback
-    - Langlands.RealCoveringGroups.exists_splitPiCartanTensor_with_factor_embeddings
-    - Langlands.RealCoveringGroups.exists_splitPiCompactCartan_of_factor_equivs
-    - Langlands.RealCoveringGroups.normalizedInducingPiProduct_comp_cartan
-    - Langlands.RealCoveringGroups.originalBorel_vectorCharacter_comp_eq_of_cartan_differentials
+    - Langlands.RealCoveringGroups.originalBorel_vectorCharacter_pullback_eq_of_cartan
     - Langlands.RealCoveringGroups.surjective_mfderiv_of_cartan_coordinates
     - Langlands.RealCoveringGroups.vectorCharacter_noncommPiCoprod_toAdd
     - Langlands.RealCoveringGroups.compactCartanRetraction_comp_eq_of_connected_ker
-    - Langlands.RealCoveringGroups.trace_ad_lieEquiv_prod
     - Langlands.RealCoveringGroups.externalPiTensorProduct
-    - Langlands.RealCoveringGroups.externalPiTensorProduct_trivial_scalarEquiv
-    - Langlands.RealCoveringGroups.exists_sphericalLeviProduct_inducing_scalarEquiv
-    - Langlands.RealCoveringGroups.exists_factorLieLinearEquiv_of_independent_ranges
-    - Langlands.RealCoveringGroups.trace_ad_lieEquiv_pi
-    - Langlands.RealCoveringGroups.positiveRootSum_restrict_of_pi_logarithmic_traces
     - Langlands.RealCoveringGroups.positiveRootSum_restrict_of_product_covering_logarithmic_traces
     - Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_piProduct_split_of_cartan_maps
-    - Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_piProduct_split_of_factor_maps
     - Langlands.RealCoveringGroups.splitFactorProductGroupEquiv
     - Langlands.RealCoveringGroups.externalPiTensorProduct_splitFactorEquiv
-    - Langlands.RealCoveringGroups.externalPiTensorProductCongr
-    - Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines_of_logarithmic_traces
-    - Langlands.RealCoveringGroups.normalizedInducingRepresentation_noncommCoprod_intertwines_of_logarithmic_traces
-    - Langlands.RealCoveringGroups.coinducedProductIntertwiner
-    - Langlands.RealCoveringGroups.coinducedProductIntertwiner_injective
-    - Langlands.RealCoveringGroups.tensor_map_left_eq_zero_of_evaluations
     - Langlands.RealCoveringGroups.piTensor_map_eq_zero_of_evaluations
-    - Langlands.RealCoveringGroups.coinducedPiProductIntertwiner
-    - Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_tprod
-    - Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_injective
     - Langlands.RealCoveringGroups.externalPiTensorProductMap
+    - Langlands.RealCoveringGroups.pointwisePiCoinducedMap
+    - Langlands.RealCoveringGroups.pointwisePiCoinducedMap_tprod
     - Langlands.RealCoveringGroups.exists_continuousPiTensorProduct_tprod
-    - Langlands.RealCoveringGroups.coinducedPiProductIntertwiner_mem_kFiniteVectors
-    - Langlands.RealCoveringGroups.exists_smoothFiniteCoinduced_piProduct_intertwiner
-    - Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor_singleFactor
-    - Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor_sum
-    - Langlands.RealCoveringGroups.rightTranslationDerivative_pointwisePiTensor
+    - Langlands.RealCoveringGroups.exists_differentiatedCoinduced_piProduct_embedding
     - Langlands.RealCoveringGroups.piTensorProductDifferential
     - Langlands.RealCoveringGroups.piTensorProductDifferential_tprod
-    - Langlands.RealCoveringGroups.exists_differentiatedCoinduced_piProduct_intertwiner
     - Langlands.RealCoveringGroups.isSimpleModule_externalPiTensorProduct
     - Langlands.RealCoveringGroups.piTensorProductDifferential_intertwines
     - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_of_externalPiTensorProduct_embedding
-    - Langlands.RealCoveringGroups.isSimpleJointTypeSubquotient_coinducedPiProduct
     - Langlands.RealCoveringGroups.exists_distinguishedPiProduct_constituent_with_unitarity_iff
-    - Langlands.RealCoveringGroups.coinducedProductIntertwiner_mem_kFiniteVectors
     - Langlands.RealCoveringGroups.exists_jointEmbedding_of_distinguishedSubquotient_finiteIndex
-    - Langlands.RealCoveringGroups.exists_jointEmbedding_of_selected_summand_finiteIndex
+    - Langlands.RealCoveringGroups.exists_selected_constituent_equiv_finiteIndex_summand
     - Langlands.RealCoveringGroups.exists_simpleJointTypeSubquotient_of_surjective_pullback
     - Langlands.RealCoveringGroups.exists_jointEmbedding_of_surjective_pullback_finiteIndex
     - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_equiv
@@ -164,6 +111,8 @@ source:
 ---
 
 # Irreducibility of External Tensor Products
+
+For the prescribed product inducing representation, pointwise evaluation maps a pure tensor of smooth induced functions to the tensor of their values followed by the equivalence of inducing coefficients. The image is compact-finite because each factor lies in a finite-dimensional invariant subspace and the map commutes with compact translation. Separation by coordinate evaluations proves injectivity. The derivative is the sum of the factor derivatives composed with the corresponding tangent projections, by the manifold chain rule for the coordinate functions and the differential of a continuous multilinear map. The resulting joint intertwiner realizes the tensor of the distinguished subquotients in the product representation.
 
 **Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md).
 
@@ -196,68 +145,31 @@ For the converse choose a nonzero $G$-invariant subspace of least dimension, or 
 
 **Proof.** Apply the product proposition successively, separating one coordinate at a time. For the empty product the irreducible representation is the scalar line. For the prescribed factor, Maschke's theorem decomposes $\delta\circ q$ into irreducible summands. Project an embedding of the given $M_j$-type to a summand on which the projection is nonzero. The resulting map is injective by simplicity. Apply the product proposition with $M_j$ first to obtain that very type as the $j$th tensor factor. Projection onto the chosen summand gives the retraction. Tensoring with fixed nonzero vectors in all other coordinates embeds each remaining factor in its restriction. A nonzero pullback has an irreducible summand by the same decomposition. $\square$
 
-If the Cartan homomorphism is multiplication of the commuting factor
-homomorphisms, its composition with each coordinate inclusion equals
-the original factor homomorphism. Thus each chosen tensor factor occurs
-in the restriction along that homomorphism.
+**Lemma (change of tensor factors).** Let $G_i$ be monoids acting on vector spaces $V_i,W_i$
+over a field $k$, for $i$ in a finite set $I$. If $f_i:V_i\to W_i$ is equivariant for each
+$i$, then $\bigotimes_i f_i$ intertwines the external tensor actions, also after pullback by any
+homomorphism $G\to\prod_i G_i$. Injections, retractions and isomorphisms are preserved.
 
-The tensor of the Cartan equivalences for the chosen compact
-representations transports the inclusion and its retraction to the
-restriction of the compact tensor. The new inclusion is the old
-inclusion composed with the tensor equivalence. On the product
-Cartan the normalized inducing representation acts by this compact
-restriction, since each factor logarithm vanishes there and the
-Cartan retraction on each factor is the identity.
+**Proof.** The action of $(g_i)_i$ sends $\bigotimes_i v_i$ to $\bigotimes_i g_iv_i$.
+Equivariance and composition follow on these spanning tensors. Injections of vector spaces
+admit linear left inverses. Tensoring the left inverses proves injectivity. Separating a chosen
+factor from its complement gives an equivariant tensor decomposition by the same formula.
+A nonzero irreducible trivial factor is a scalar line and can be removed by scalar
+multiplication. $\square$
 
-Choose linear coordinates for the inducing tensor. Composing those
-coordinates with the Cartan tensor equivalence gives coordinates for
-the compact tensor. The transported representations have equal
-restrictions to the Cartan, and both remain smooth for smooth
-coordinate projections. The identity on the common Cartan representation
-gives a compact orbit
-map in the smooth normalized product induction, with value $v$ at
-the identity on a vector $v$. An inducing inclusion whose linear
-map equals that of the compact lift therefore takes this value to
-the image of $v$ under the compact lift.
+**Corollary (Cartan coordinates).** Suppose $M_i$ is the finite Cartan group of a compact
+factor $K_i$ and of an inducing group $B_i$. Let $\mu_i|_{M_i}\simeq\delta_i$ be given. If the
+inducing logarithm vanishes on $M_i$ and the Cartan projection restricts to its identity, the
+two product representations agree there under the tensor of these isomorphisms. Any split
+inclusion of the inducing Cartan tensor therefore gives a split inclusion of the compact
+Cartan tensor. When the ambient Cartan map is the product of commuting factor maps, each
+factor occurrence is an occurrence for the given coordinate homomorphism.
 
-Equivariant equivalences in each coordinate give the corresponding
-equivariant equivalence of the external tensors. On pure tensors
-the equivariance equality holds in every coordinate and therefore
-extends linearly. In particular, equivalences between factor
-compact Cartan restrictions and the chosen factor types identify
-the two tensor Cartan actions.
-
-For a finite family of smooth finite-dimensional compact types,
-the external tensor is smooth on the product with smooth coordinate
-projections. Choose a basis of each coefficient space. In the
-indexed tensor basis, each orbit coordinate of a pure tensor is
-a product of smooth factor orbit coordinates composed with the
-projections. Every vector is a linear combination of pure tensors,
-so every orbit map is smooth.
-
-For a rotation supported in a single factor, separate that factor
-from its complement in the indexed tensor. Every coefficient map
-relative to a basis of the complementary tensor intertwines the
-rotation with the factor rotation. Differentiation preserves
-this equality for the imaginary infinitesimal actions. A nonzero
-eigenvector has a nonzero coefficient, which is an eigenvector
-in the chosen factor with the same eigenvalue.
-
-Suppose each factor rotation has period $4\pi$, its half-turn lies
-in the factor Cartan, and all the rotations in a factor generate
-its compact group. The coordinate rotations then generate the
-compact product, and their half-turns lie in the product Cartan.
-The tensor compact type inherits the factor spectral bound.
-If the compact product map carries these rotations into ambient
-rotations up to orientation, the restricted original compact
-type has the same bound. The compact occurrence theorem therefore
-extends the Cartan embedding to the compact product with the same
-underlying linear map. Its compact orbit lift and the original
-orbit lift give the same values, upon inclusion, at the identity
-and on the compact product. If the tensor Cartan restriction is
-irreducible, the lifted tensor type has multiplicity one.
-
-For two finite Cartan factors $M_1,M_2$ and a homomorphism $q:M_1\times M_2\to M$, the prescribed-factor corollary gives the split inclusion $\delta_1\otimes\delta_2\hookrightarrow\delta\circ q$ for any irreducible constituent $\delta_1$ of the first restriction. Its equivariant retraction and the occurrence of $\delta_2$ in the second restriction are the ones constructed above.
+**Proof.** Restriction eliminates the exponential in the normalized action. Apply the tensor
+lemma to the prescribed-factor corollary, choosing common linear coordinates by the tensor
+isomorphism. The product Cartan map composed with a coordinate inclusion is the given factor
+map. In the corresponding compact orbit realization an equivariant map with value $a$ at the
+identity has value $a(\mu(k)v)$ at $k$ on $v$, by right translation. $\square$
 
 **Lemma.** Let \(A\) be a unital complex algebra and \(V\) a simple
 left \(A\)-module. Let \(K\) be a group acting on \(V\) via a
@@ -304,153 +216,58 @@ as is seen on pure tensors. The image of $\bigotimes_i S_i$ in $M$ is the requir
 The tensor of the compact-type inclusions is injective and gives the asserted occurrence. In
 particular, for two factors a multiplicity-one type in the first factor suffices. $\square$
 
-**Lemma.** Let $j:B_1\times B_2\to B$ be a homomorphism of inducing
-subgroups. For $i=1,2$, let $\delta_i$ be the finite Cartan representation
-of $B_i$, regarded as a representation of $B_i$ by the finite Cartan
-projection. Suppose $T$ intertwines the external tensor product of these
-representations with the pullback of the finite Cartan action of $B$.
-Suppose that the logarithm of $j(b_1,b_2)$ is the sum of the two factor
-logarithms in the ambient split Cartan and that the ambient parameter
-plus the positive-root half sum restricts to the corresponding sum on
-each factor. Then $T$ also intertwines the normalized inducing
-representations.
-
-**Proof.** Evaluate the intertwining identity at $(b_1,b_2)$ on a pure
-tensor. The scalar on the product side is the product of the two
-exponentials. The logarithm and parameter identities make that product
-the exponential on the ambient side. The remaining operators commute
-with $T$ by the finite Cartan intertwining identity. Pure tensors span
-the tensor product, which proves the assertion. $\square$
-
-If the finite Cartan maps commute with the inducing projections
-and the finite Cartan intertwiner has an equivariant retraction,
-the same argument applies to the retraction. Both maps retain
-their underlying linear maps under normalization, so their
-composite is still the identity on the product representation.
-
-**Lemma.** Let $p:B_i\to B$ be a smooth homomorphism of inducing
-groups, with split logarithms $\ell_i$ and $\ell$. Suppose $B_i$
-has finitely many connected components and its Lie algebra embeds
-as a split Cartan and its positive root spaces. Assume the
-infinitesimal linear realization of $B_i$ is faithful. If the
-differentials of $\ell\circ p$ and $d\circ\ell_i$ agree on the
-split Cartan, where $d$ is the linear map on Cartan coordinates,
-then $\ell\circ p=d\circ\ell_i$.
-
-**Proof.** Both differentials vanish on brackets and hence on
-the positive root spaces. They agree on the entire Lie algebra.
-Smooth vector characters on a Lie group with finitely many
-components are determined by their differentials. $\square$
-
-If the differential of an inducing logarithm gives the full
-split Cartan coordinates on the inverse image of that Cartan,
-then it is surjective. Under multiplication of any finite family
-of commuting factor maps, the original logarithm equals the
-sum of its restrictions, since it is additive on products.
-
-**Lemma.** Let $m:B\to M$ and $m_i:B_i\to M_i$ be the finite
-Cartan projections. Suppose that $m$ is continuous and $M$ is
-discrete, that $m_i$ retracts the inclusion of $M_i$, and that
-$m_i$ has connected kernel. If $p:B_i\to B$ is continuous and
-the restriction of $m\circ p$ to the included $M_i$ is $p_M$,
-then $m\circ p=p_M\circ m_i$.
-
-**Proof.** The composite is constant on the connected kernel of
-$m_i$ and takes the identity value there. Every $b\in B_i$ is a
-product of an element of this kernel and the included $m_i(b)$.
-Evaluation on this product gives the desired identity. $\square$
-
-**Corollary.** In the comparison of normalized inducing actions
-on $B_1\times B_2$, suppose that the smooth multiplication
-homomorphism to $B$ has bijective differential. Suppose that
-the logarithm is the sum of the factor logarithms in the ambient
-coordinates and that the two factor logarithm differentials are
-surjective. If on all three Lie algebras the positive-root sum
-composed with the logarithm differential is the adjoint trace,
-then the positive-root half sum restricts to the two factor half
-sums. For the parameters obtained by restriction of the ambient
-parameter, the finite Cartan intertwiner therefore intertwines
-the normalized inducing actions.
-
-**Proof.** The differential of multiplication carries the product
-Lie bracket to the bracket on $\operatorname{Lie}(B)$. Thus its
-adjoint operators are conjugate to the direct products of the
-factor adjoint operators, and their traces add. For a tangent
-vector supported in a single factor, differentiating the
-logarithm identity gives precisely the image of that factor's
-logarithm differential. Applying the trace identities to this
-vector and using surjectivity proves equality of the root sums
-on that factor's Cartan. The preceding normalization lemma
-applies to the resulting parameter and half-sum identities.
-$\square$
-
-**Corollary.** Suppose that the finite Cartan retractions, inducing
-logarithms and positive-root half-sums satisfy the product
-normalization identities for a finite family of factors. For trivial
-scalar Cartan coefficients, the tensor of the normalized inducing
-representations at the restricted parameters is equivalent to the
-pullback of the ambient normalized inducing representation. The
-linear equivalence is multiplication on the tensor product of the
-scalar lines. The same linear equivalence identifies the tensor of
-the trivial compact representations with the trivial scalar
-representation.
-
-**Proof.** Multiplication sends a pure tensor of scalars to their
-product and identifies the tensor product with $\mathbb C$. With
-trivial Cartan coefficients, this map and its inverse intertwine
-the Cartan actions. The product normalization lemma lifts both maps
-to the normalized inducing actions and preserves their underlying
-linear maps. For the compact actions, every factor acts trivially,
-so multiplication intertwines these actions as well. $\square$
-
-For a family of representations $V_i$ of groups $G_i$, the external
-tensor action of $\prod_i G_i$ is given on pure tensors by
+**Proposition (normalization on a product).** Let $P:\prod_{i\in I} B_i\to B$ be a homomorphism
+for finite $I$. For $B$ fix a finite Cartan projection $m:B\to M$, a complex representation
+$\delta$ of $M$, an additive logarithm $\ell:B\to\mathfrak a$, a complex parameter $\nu$ and
+a positive-root half-sum $\rho$ on $\mathfrak a$. Use subscripts $i$ for the corresponding
+factor data. Suppose there are linear maps $d_i:\mathfrak a_i\to\mathfrak a$ such that
 $$
- (g_i)_i\cdot \bigotimes_i v_i = \bigotimes_i (g_i\cdot v_i).
+ \ell(P(b))=\sum_i d_i\ell_i(b_i),\qquad
+ (\nu+\rho)\circ d_i=\nu_i+\rho_i .
 $$
-For a chosen index $j$, the natural identification of the indexed
-tensor with $(\bigotimes_{i\ne j}V_i)\otimes_{\mathbb C}V_j$
-intertwines the product actions. This follows from the same formula
-on pure tensors, which span the source.
+Every intertwiner between the external tensor action $\bigotimes_i(\delta_i\circ m_i)$ and
+$\delta\circ m\circ P$, in either direction, intertwines the corresponding normalized
+actions. Equivariant retractions and their underlying linear maps are therefore preserved.
 
-**Proposition.** Let the finite family of Borel Lie algebras
-$\mathfrak b_i$ have injective maps into $\mathfrak b$ with independent
-ranges spanning $\mathfrak b$. Assume that the images of distinct
-factors commute. Let $D_i$ and $D$ denote the differentials of the
-factor and original split logarithms, with $D_i$ surjective onto its
-Cartan. If the identity for the sum of the factor logarithm
-differentials and the adjoint trace identities hold, the original
-positive-root sum restricts to the respective sum on every factor.
-In the normalized inducing representations, a split finite Cartan
-inclusion and its retraction therefore remain intertwiners under the
-Cartan projection and logarithm identities.
+**Proof.** The normalized action on $B$ is
+$b\mapsto\exp((\nu+\rho)(\ell(b)))\,\delta(m(b))$. On a pure tensor the product of the
+factor exponentials is the ambient exponential by the two displayed identities. Removing this
+common scalar leaves the given Cartan intertwining identity. Pure tensors span. For trivial
+scalar coefficients, multiplication $\bigotimes_i\mathbb C\simeq\mathbb C$ gives both the
+normalized equivalence and the equivalence of trivial compact actions. $\square$
 
-**Proof.** The sum of the factor maps is an isomorphism and preserves
-the coordinatewise bracket by commutation. On the product Lie
-algebra, each adjoint operator is the sum of its separate coordinate
-operators. Cyclicity of trace for the inclusion and projection of
-each coordinate gives the sum of the factor traces. Evaluate the
-formula on a vector supported in one factor and use surjectivity
-of $D_i$ to identify the root-sum restriction. On an inducing
-tuple, the original exponential is the product of the factor
-exponentials. Multilinearity combines these exponentials into
-one scalar on the indexed tensor. Both intertwiners thus retain
-their underlying linear maps, including the retraction identity.
-$\square$
+**Lemma (verification on the factors).** Write $p_i$ for the restriction of $P$ to $B_i$.
+Suppose $M$ is discrete, $m,p_i$ are continuous and $m_i$ retracts the inclusion of $M_i$
+with connected kernel. Then $m\circ p_i$ factors through $m_i$ by its restriction to $M_i$.
+Suppose further that $B_i$ has finitely many components and its Lie algebra, under the given
+faithful infinitesimal realization, is spanned by a split Cartan and its positive root spaces.
+For smooth vector characters $\ell\circ p_i$ and $d_i\circ\ell_i$, equality of differentials
+on the Cartan implies equality of the characters.
 
-For multiplication of commuting smooth factor homomorphisms, it
-suffices to compare the Cartan projections and the split logarithms
-on each factor. Multiplicativity of the projections and additivity
-of the logarithms give the identities on every inducing tuple.
-Differentiating the factor identities and summing over the factors
-gives the required identity for the logarithm differentials.
+**Proof.** The continuous map to $M$ kills the connected kernel, and each element is the product
+of a kernel element and its Cartan projection. The differentials of vector characters annihilate
+brackets. Every positive root space belongs to the derived algebra since for a root vector $X$
+one has $[H,X]=\alpha(H)X$ with suitable $\alpha(H)\ne0$. The difference of the two characters
+has zero differential, so vanishes on the identity component. Its image factors through a finite
+group in a real vector space and is zero. Multiplicativity of the projections and additivity of
+the logarithms extend these coordinate formulas to the entire product. $\square$
 
-When the multiplication homomorphism is a local diffeomorphism,
-its differential composed with the inverse of the coordinate
-projection differentials is the required Lie algebra isomorphism.
-The chain rule along the coordinate inclusions, whose differentials
-sum to the identity after projection to the factors, gives the
-logarithm differential identity for this isomorphism.
+**Corollary (restriction of the half-sums).** Write $\mathfrak b_i=\operatorname{Lie}(B_i)$
+and $\mathfrak b=\operatorname{Lie}(B)$. Suppose the coordinate Lie maps have independent,
+commuting images spanning $\mathfrak b$ and are injective. Suppose the logarithm identity of
+the proposition holds, each $D_i=d_e\ell_i$ is surjective, and
+$2\rho\circ d_e\ell=\operatorname{tr}(\operatorname{ad}_{\mathfrak b})$, with the
+corresponding identity for every factor. Then $\rho\circ d_i=\rho_i$ for every $i$.
+The proposition applies at the restricted parameters $\nu_i=\nu\circ d_i$.
+
+**Proof.** The sum of the coordinate maps is a Lie algebra isomorphism
+$\bigoplus_i\mathfrak b_i\simeq\mathfrak b$. For a vector $X$ in the $i$th factor, its adjoint
+operator vanishes on every other factor. Trace and the differentiated logarithm identity give
+$2\rho(d_iD_i X)=2\rho_i(D_i X)$. Surjectivity of $D_i$ gives the result. It suffices that
+$D_i$ supply all coordinates on the preimage of the split Cartan. In particular, when $P$ is a
+local diffeomorphism, its differential identifies the product Lie algebra with $\mathfrak b$,
+and the coordinate differential identities follow by the chain rule. This includes binary
+products. $\square$
 
 **Proposition (the pointwise tensor of induced functions).** Let $i$ range over a finite set.
 For each $i$ let $B_i\to G_i$ be a group homomorphism and $\sigma_i$ a complex representation on
@@ -465,13 +282,19 @@ inclusions and finite-dimensional coefficients, it restricts to the smooth compa
 and intertwines the complexified infinitesimal actions. A linear equivalence of the
 finite-dimensional tensor coefficient space transports these assertions to the new coefficients.
 
-**Proof.** Multilinearity defines $J$ and covariance holds coordinatewise. The evaluations on
-$F_i$ separate vectors. They continue to do so after tensoring by an identity map, by expansion
-in a basis of the other factor. Applying this fact successively proves injectivity. The
-displayed identity gives translation equivariance. In finite-dimensional coefficient spaces the
-multilinear tensor map is smooth. A pure tensor of functions in finite-dimensional
-compact-invariant spaces lies in the image of their tensor product, itself finite-dimensional
-and invariant. These facts give smoothness and compact finiteness on the entire source.
+**Proof.** Multilinearity defines $J$ and covariance holds coordinatewise. Every tensor lies
+in the image of a tensor product of finite-dimensional subspaces of the factors $F_i$. On
+each such subspace, the linear functionals obtained by composing the evaluations with
+linear functionals on their targets separate vectors. Their span is the whole dual by
+finite-dimensional duality. A basis of each dual can therefore be chosen from these
+functionals. The external products of the basis elements span the dual of the tensor
+product. If every product evaluation of the given tensor vanishes, the tensor in the
+finite-dimensional product pairs to zero with this full dual and is zero. This proves
+injectivity. Translation equivariance is the covariance identity. The multilinear tensor map
+on the finite-dimensional coefficient spaces is smooth. A pure tensor of functions in
+finite-dimensional compact-invariant spaces lies in the image of their tensor product,
+which is finite-dimensional and invariant. Linearity gives smoothness and compact finiteness
+on the whole source. $\square$
 
 For a real tangent vector $X$ in the product let $X_i$ be its image under the differential of
 the $i$th projection and let $D_X$ denote differentiated right translation. The multilinear
@@ -494,223 +317,107 @@ simple-subquotient corollary with the injection $J$. More generally, any equivar
 carries a given simple subquotient to the quotient of the image of its numerator by the image of
 its denominator. It preserves the specified compact-type occurrence. $\square$
 
-**Proposition.** Let $H$ have finite index in $K$. Suppose that the
-joint actions of $K$ and a complex Lie algebra on $V$ are compatible.
-Let $Q$ be a simple subquotient of $V$ for these actions. Let $U$ be
-an $H$-type occurring in the restriction of $Q$ to $H$, and suppose
-that $V$ restricted to $H$ has a distinguished simple subquotient
-for $U$. Then every simple subquotient of the restricted $V$
-containing $U$ admits an injective joint intertwiner into $Q$
-restricted to $H$.
+**Lemma (surjective pullback).** Let $p:K'\to H$ and $t:\mathfrak g'\to\mathfrak g$ be
+surjective group and complex Lie algebra homomorphisms. Pullback identifies the jointly
+invariant subspaces of any $(\mathfrak g,H)$-module $V$ with those of its pullback. It
+identifies their subquotients and preserves simplicity. For an $H$-representation $U$, it
+also identifies the intertwiners from $U$ with the intertwiners from $p^*U$.
 
-**Proof.** The restriction of $Q$ is a finite direct sum of simple
-joint modules. A nonzero compact intertwiner from $U$ to $Q$
-has nonzero projection to some simple summand. That summand is a
-subquotient of the restricted $V$, since its quotient map is the
-quotient map onto $Q$ followed by the projection to the summand.
-Uniqueness of the distinguished subquotient supplies a joint
-isomorphism from the given simple subquotient to this summand.
-Compose with the inclusion of the summand into $Q$. $\square$
+**Proof.** The images of both actions as operators on $V$ are unchanged. The same holds on any
+invariant subspace and quotient. Equivariance for $K'$ is equivalent to equivariance for $H$
+by surjectivity. An isomorphism of ambient modules transports the numerator and denominator
+and induces the stated identification on subquotients. $\square$
 
-**Proposition.** Let $p:K'\to H$ and $t:\mathfrak h'\to\mathfrak h$ be
-surjective homomorphisms of groups and complex Lie algebras,
-respectively. Suppose a joint module $V'$ for $K'$ and $\mathfrak h'$
-is isomorphic to the pullback of a joint module $V$ for $H$ and
-$\mathfrak h$. Let $U$ be a representation of $H$. Every simple
-subquotient of $V'$ containing the pullback of $U$ is the pullback of
-a simple subquotient of $V$ containing $U$, up to joint isomorphism.
+**Proposition (finite-index restriction and a selected summand).** Let $Q=S/N$ be a simple
+subquotient of a $(\mathfrak g,K)$-module $V$, and let $H\le K$ have finite index. Assume
+the compact action conjugates the infinitesimal action according to the given action of $K$
+on $\mathfrak g$. Pull back the restricted actions by the surjections of the lemma. Write
+$W$ for a joint direct summand in this pullback of $V$, and let $U$ be a $K'$-type. Suppose a
+compact intertwiner $a:U\to S$ has image in $W$ and nonzero composite with $S\to Q$.
+If $U$ determines a unique simple subquotient of $W$ up to joint isomorphism, that
+subquotient embeds in the pullback of $Q|_H$.
 
-**Proof.** The ambient isomorphism conjugates the algebras generated
-by the respective actions. Surjectivity of $p$ and $t$ shows that
-the algebra downstairs is unchanged by pullback. Transport the
-numerator of the given subquotient by the inverse ambient
-isomorphism, and transport its denominator by the resulting
-isomorphism of numerators. The induced quotient isomorphism is
-semilinear for the isomorphism of generated algebras, and complex
-linear because this algebra isomorphism fixes scalars. It
-intertwines the stated actions on the quotient. Simplicity is
-preserved by the algebra isomorphism. A nonzero intertwiner from
-the pullback of $U$ then intertwines the actions of $H$ by
-surjectivity of $p$. $\square$
+**Proof.** By finite-index semisimplicity for compatible actions, $Q|_H$ is a finite direct
+sum of simple joint modules. Project $U\to Q$ onto a summand $Q_1$ on which the composite is
+nonzero. The pullback of $Q_1$ remains simple by the lemma. The restriction of the projection
+$S\to Q_1$ to $S\cap W$ therefore surjects, as its image contains the nonzero image of $U$.
+Thus $Q_1$ occurs as a subquotient of $W$ with the prescribed type. Uniqueness identifies it
+with the distinguished subquotient, and its inclusion in $Q|_H$ gives the embedding. The same
+intersection argument applies directly to any simple target of a map out of $S$. $\square$
 
-Suppose furthermore that $V$ is the finite-index restriction of an
-ambient joint module and $Q$ is an original simple constituent in
-which $U$ occurs upon restriction. If $U$ specifies a unique simple
-subquotient of $V$, then the simple subquotient of $V'$ embeds into
-the pullback of the restriction of $Q$. Indeed, compose the inverse
-of the descended quotient isomorphism with the pullback of the
-finite-index embedding just proved.
+**Corollary.** If $U$ is an $H$-type occurring in $Q|_H$ and determines a unique simple
+subquotient of $V|_H$, every simple subquotient of $V|_H$ containing $U$ embeds in $Q|_H$.
+The same assertion holds after surjective pullback. For isomorphisms of the compact groups and
+of the real Lie algebras, a compatible complex-linear isomorphism of the ambient modules
+preserves unitarizability of corresponding distinguished constituents.
 
+**Proof.** Project the given occurrence in $Q|_H$ onto a simple summand where it is nonzero.
+The summand is a subquotient of $V|_H$ since the projection composes with $S\to Q$. Uniqueness
+gives the asserted embedding, and the lemma gives its pullback. Under isomorphisms the positive
+definite Hermitian form transports through the quotient isomorphism in either direction. Its
+compact invariance and skew-adjointness for the real Lie algebra transport as well. $\square$
 
-**Lemma.** Let $p:K'\to K$ and $q:M'\to M$ commute with the
-finite Cartan inclusions $i:M\to K$ and $i':M'\to K'$. Let
-$\kappa$ be a smooth compact representation of $K$ and let $\mu$
-be a smooth compact representation of $K'$ with irreducible
-restriction to $M'$. Suppose $K'$ is generated by smooth periodic
-rotations of period $4\pi$ with half-turns in $i'(M')$, and
-both $\kappa\circ p$ and $\mu$ have level at most $1/2$ on these
-rotations. A Cartan embedding
-$a:\mu\circ i'\hookrightarrow\kappa\circ i\circ q$ then
-intertwines the actions of $K'$. The two compact coinduction orbit
-maps $F(v)(k)=\kappa(k)v$ and $F'(u)(k')=\mu(k')u$ satisfy
-$F(a u)(p k')=a(F'(u)(k'))$. The type $\mu$ has multiplicity
-one in the smooth compact coinduction from $\mu\circ i'$.
+**Proposition (compact rotations on a finite product).** Suppose each compact Lie group $K_i$
+is generated by specified smooth one-parameter rotations. For a finite-dimensional smooth
+complex representation $\mu_i$, level at most $c\ge0$ means that every eigenvalue of
+$\mathrm i\,d\mu_i(r'(0))$ for these rotations has absolute value at most $c$. The coordinate
+rotations generate $\prod_iK_i$. If all $\mu_i$ have level at most $c$, their external tensor
+is smooth on the product and has level at most $c$ on the coordinate rotations.
 
-**Proof.** The Cartan intertwining equation applies to every
-half-turn, so the endpoint criterion extends $a$ to $K'$.
-The identity of orbit functions is the resulting intertwining
-equation. Evaluation at the identity sends the compact orbit map
-back to the identity on its Cartan restriction. Frobenius
-reciprocity and Schur's lemma give multiplicity one. $\square$
+**Proof.** The generated subgroup contains each coordinate group and hence the product.
+In tensor bases the matrix coefficients are products of smooth functions of the coordinates.
+For a rotation in factor $i$, its imaginary differential acts as the differential on that
+factor tensored with the identity. The common-eigenvector lemma, applied to one operator,
+gives the bound when the complementary tensor is nonzero. A zero tensor has no eigenvalues.
+Reversal of a rotation changes the sign of the differential and preserves the bound. $\square$
 
-If the original compact type is irreducible and occurs with
-multiplicity one, its prescribed inclusion lifts to the numerator
-of every subquotient containing the type. In fact, lift the
-occurrence in the quotient by compact exactness. Its composition
-with the inclusion of the numerator is a nonzero scalar multiple
-of the prescribed inclusion. Rescaling gives the prescribed
-lift. The resulting map to the quotient is nonzero and hence
-injective by irreducibility.
-**Lemma.** Let $P'$ be a joint direct summand of $P$ with
-inclusion $i$ and retraction $r$. Here a joint action consists
-of an action of the compact group and an action of the complex
-Lie algebra. Let $S\subseteq P$ be invariant under both actions
-and let $s:S\to Q$ intertwine both actions, where $Q$ is jointly
-simple. If a compact intertwiner $a:U\to S$ has image in
-$i(P')$ and $s\circ a\ne 0$, then $Q$ is a simple subquotient
-of $P'$ containing $U$.
+**Corollary (extension from the finite Cartan).** Let $p:K'\to K$ be smooth. Suppose
+$i':M'\to K'$, $i:M\to K$ and $q:M'\to M$ satisfy $pi'=iq$. Suppose $K'$ is generated by
+rotations $r$ with $r(4\pi)=1$ and $r(\pi)\in i'(M')$. Let $\mu$ and $\kappa$ be smooth
+finite-dimensional compact representations such that $\mu$ and $p^*\kappa$ have level at most
+$1/2$ on these rotations. An embedding $a:\mu|_{M'}\hookrightarrow q^*(\kappa|_M)$
+intertwines $K'$. If $\mu|_{M'}$ is irreducible, then $\mu$ occurs with multiplicity one in
+the smooth compact coinduction from $\mu|_{M'}$. These assertions apply to the product of
+factor types when $p$ carries its generating rotations to ambient rotations up to orientation.
 
-**Proof.** The intersection $S\cap i(P')$ is invariant under both
-actions, and $r$ embeds it in $P'$. Its image under $s$ is
-nonzero since it contains the image of $s\circ a$. Simplicity
-makes that image all of $Q$. The resulting quotient retains
-the compact occurrence given by $s\circ a$. $\square$
+**Proof.** On a $4\pi$-periodic rotation the level bound permits only the weights
+$-1/2,0,1/2$. Their characters take distinct values at $\pi$. Intertwining $r(\pi)$ thus
+intertwines all $r(t)$, and generation proves the assertion. The product bound follows from
+the proposition. Frobenius reciprocity identifies the indicated multiplicity space with
+$\operatorname{End}_{M'}(\mu|_{M'})=\mathbb C$. In the compact orbit realizations the
+intertwining identity is $\kappa(p(k'))a(u)=a(\mu(k')u)$ for every $k',u$. $\square$
 
+**Corollary (occurrence in the selected summand).** In the injective compact realization of
+a pullback by equivariant functions, suppose the original compact occurrence evaluates to
+the identity and the included product occurrence evaluates to its Cartan inclusion. For an
+irreducible original type of multiplicity one, the prescribed compact embedding lifts to the
+numerator of any subquotient containing it. After composition with the compact product
+inclusion its image belongs to the selected summand. If both the occurrence in the original
+quotient and the product inclusion are injective, the resulting occurrence there is injective.
 
-**Proposition.** Let $Q=S/N$ be a jointly simple subquotient
-of a module $V$ with compact group $K$ and complex Lie algebra
-$\mathfrak g$. Let $H\subseteq K$ have finite index and
-assume the usual covariance of the Lie action under $K$.
-Pull the restricted actions back along surjective homomorphisms
-$K'\to H$ and $\mathfrak g'\to\mathfrak g$. Let $V'$ be a
-joint direct summand of the resulting pullback of $V$. Suppose that
-a compact intertwiner $a:U\to S$ for $K'$ has image in $V'$
-after inclusion in $V$, and that the composite $U\to Q$ is
-nonzero. If $U$ specifies a unique simple subquotient of $V'$
-up to joint isomorphism, that subquotient embeds in the pullback of
-the restriction of $Q$.
+**Proof.** In the locally finite semisimple compact representation, lift the occurrence through
+the numerator onto the quotient. Its inclusion in the ambient module is a nonzero scalar
+multiple of the prescribed embedding, by multiplicity one. Rescale the lift. The resulting
+product map and the included product occurrence agree at the identity, hence everywhere by
+compact Frobenius reciprocity and injectivity of the realization. The composite into the
+quotient is injective under the stated hypotheses. $\square$
 
-**Proof.** Finite-index restriction expresses $Q$ as a finite
-direct sum of simple joint modules. The compact occurrence has
-nonzero projection on some summand $Q_1$. The pullback of $Q_1$
-remains simple because both acting homomorphisms are surjective.
-The preceding intersection lemma applied to $S\cap V'$ and the
-composite $S\to Q\to Q_1$ identifies $Q_1$ as a simple
-subquotient of $V'$ containing $U$. Uniqueness in $V'$ then
-gives the claimed embedding through the inclusion of $Q_1$ in
-$Q$. $\square$
+For distinguished factor constituents, apply the pointwise tensor injection and the simple
+subquotient corollary to their numerators and quotient maps. The selected tensor type occurs
+in the resulting simple quotient. By the tensor criterion for invariant Hermitian forms, this
+quotient is unitarizable exactly when all its factor constituents are unitarizable. Transport
+through a compact-type equivalence preserves the occurrence. [Tensor product unitarity](tensor_product_unitarity.md).
 
-**Proposition.** Suppose that two modules with actions of compact
-groups and complexified real Lie algebras are intertwined by a
-complex-linear isomorphism. Suppose the compact groups are compared
-by an isomorphism and the complex Lie algebras by the complexification
-of a real Lie algebra isomorphism. For a compact type and its pullback
-by the compact group isomorphism, the corresponding distinguished
-constituent unitarizability conditions are equivalent.
+The reference edition records the separate orbit maps and the multiplicity-one calculation for the compact tensor embedding. [exists_compactEmbedding_and_multiplicity_one_of_cartan_summand](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactOccurrence.lean#L198) · [exists_compactEmbedding_of_piCartan_summand](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiProductCompactType.lean#L24) · [exists_splitPiCompactCartan_of_factor_equivs](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteCartanPiFactorOccurrence.lean#L155).
 
-**Proof.** Apply descent of simple subquotients along the two
-isomorphisms to a subquotient that contains the prescribed compact
-type. The resulting quotient contains the corresponding type,
-and the quotient intertwiner transfers the positive definite
-Hermitian form. The intertwining identities and surjectivity of the
-compact and real Lie isomorphisms give invariance under both target
-actions. The inverse isomorphisms give the converse. $\square$
+The separate specialization to this case is recorded in the reference edition. [exists_sphericalLeviProduct_inducing_scalarEquiv](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSphericalProductCoefficients.lean#L40) · [externalPiTensorProduct_trivial_scalarEquiv](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSphericalProductCoefficients.lean#L17).
 
+The separate comparison is recorded in the reference edition. [exists_smoothPiTensorProducts_with_common_cartan](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiProductCompactSmooth.lean#L88).
 
-**Proposition.** Let $K_1$ and $K_2$ have smooth families of
-rotations generating each factor, and let each factor carry a smooth
-finite-dimensional representation with rotation level at most $c$.
-On $K_1\times K_2$, take the rotations in either factor with identity
-in the other. These rotations generate the product. The external
-tensor representation is smooth and has level at most $c$ on them.
+The reference edition records the separate assertions. [closure_productCompactRotations_eq_top](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactSpectrum.lean#L187) · [exists_smooth_externalTensorProduct_rotation_bound](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactSpectrum.lean#L144) · [hasEigenvalue_externalTensorProduct_right_rotation](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactSpectrum.lean#L107).
 
-**Proof.** The subgroup generated by the product rotations contains
-the images of the generating families in both factors. It contains
-both factors and hence their product. Smoothness follows from
-pullback along the projections and smoothness of the tensor action.
-For a rotation in the first factor, use a basis of the second
-representation space. Each coordinate map into the first
-representation intertwines the motion of the curve and therefore
-the imaginary differential. An eigenvector of the product action
-has a nonzero coordinate, which is an eigenvector on the first
-space with the same eigenvalue. The same argument with the factors
-exchanged proves the other bound. $\square$
+The comparison for a rotation in a single factor applies the coordinate eigenvalue criterion directly in (8.2)(b). The independent tensor equivalence and rotation comparison are recorded in the reference edition. [hasEigenvalue_externalPiTensorProduct_factor_rotation](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiProductCompactSpectrum.lean#L26) · [externalPiTensorProductCongr](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ExternalPiTensorDecomposition.lean#L66).
 
-**Lemma.** For a finite family of compact groups $K_i$, suppose a
-family of rotations generates each $K_i$. The rotations acting in
-one factor and trivially in the other factors generate $\prod_i K_i$.
+The differentials of the coordinate projections are jointly injective. Equality of the projected tangent vectors gives equality of the projected one-parameter subgroups, and differentiation at zero gives equality of their generators. The bracket with a vector from one factor therefore factors through that coordinate. Cycling its inclusion and projection gives the adjoint trace on that factor. The reference edition contains the corresponding sum formulas. [positiveRootSum_restrict_of_pi_logarithmic_traces](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingPiProduct.lean#L131) · [trace_ad_lieEquiv_pi](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingPiProduct.lean#L97).
 
-**Proof.** The generated subgroup contains the image of every $K_i$,
-since it contains the image of each generating rotation. Every tuple
-is the product of its single-factor entries. $\square$
-
-**Corollary.** Assume that the factor types and the ambient type
-have level at most $1/2$, the factor rotations have period $4\pi$,
-and the product compact map takes each such rotation to the
-corresponding ambient rotation up to orientation. Suppose that the
-half-turns lie in the factor Cartan groups. For an irreducible
-product Cartan type, an inclusion into the ambient Cartan action
-which commutes with the prescribed maps extends to the product
-compact group. It identifies the orbit inclusions and yields
-multiplicity one in the selected summand.
-
-**Proof.** The product spectrum and the restriction comparison
-with signs give the level bounds for both compact representations
-on the generating family. The Cartan comparison intertwines the
-half-turns. Apply the compact occurrence proposition. $\square$
-
-**Lemma.** In the injective compact realization of the full
-pullback as equivariant functions, suppose the original compact
-occurrence evaluates to the identity, and the product occurrence
-after inclusion into the full pullback evaluates to the Cartan
-inclusion. A lift of the original occurrence to its numerator,
-composed with the product compact type inclusion, maps into the
-selected summand. If its original image in the quotient and the
-product compact type inclusion are injective, the resulting map
-into the original quotient is injective.
-
-**Proof.** The image of the composed lift and the included product
-occurrence have the same evaluation at the identity. Frobenius
-reciprocity identifies the two compact intertwiners. Injectivity
-into the quotient follows by composition. $\square$
-
-For each prescribed factor series take a numerator and denominator of
-its distinguished simple constituent. The inclusion and quotient maps
-intertwine both actions, and the selected compact type has
-multiplicity one in the quotient. The product theorem applied to these
-quotients gives their external tensor as a simple subquotient of the
-product series. An equivalence of the product compact type transports
-its occurrence. The tensor unitarity criterion and uniqueness of the
-distinguished factor subquotients give unitarizability precisely when
-all the distinguished factor constituents are unitarizable.
-
-**Proposition.** Let $G,G_1,G_2$ be monoids, let $p_i:G\to G_i$
-be homomorphisms, and let $f_i:V_i\to W_i$ be intertwiners of
-representations of $G_i$ over a field $k$, for $i=1,2$. Then
-$f_1\otimes f_2$ intertwines the tensor product actions of $G$
-obtained by restriction along $p_1,p_2$. If both $f_i$ are
-injective, so is their tensor product.
-
-**Proof.** Equivariance follows by evaluation on pure tensors.
-Every vector space over $k$ is flat, so tensoring either injective
-map with the identity preserves injectivity. The tensor product
-of the two maps is the composite of those two injections. $\square$
-
-**Corollary.** If $V_1$ is irreducible and $G_1$ acts trivially
-on it, the tensor product action of $G$ on $V_1\otimes_k V_2$
-is equivalent to the action on $V_2$ via $p_2$.
-
-**Proof.** A nonzero vector in $V_1$ spans an invariant line.
-Irreducibility implies that this line is all of $V_1$. The
-result follows by identifying $V_1$ with $k$ and applying
-the canonical scalar tensor equivalence. $\square$
+The original [embedding of the selected constituent](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedFiniteIndexEmbedding.lean#L219) follows by composing the equivalence with the inclusion of the summand.

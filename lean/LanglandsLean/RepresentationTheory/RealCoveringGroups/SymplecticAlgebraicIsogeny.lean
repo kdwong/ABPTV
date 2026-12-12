@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeConnected
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemePoints
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeRealPoints
@@ -23,17 +24,12 @@ local notation "RP" G:arg => (specOver ℝ ℝ ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance symplecticComparisonOver (G : Grp (Over (Spec RR))) : G.X.left.Over (Spec RR) :=
-  ⟨G.X.hom⟩
-
-local instance symplecticComparisonGrp (G : Grp (Over (Spec RR))) :
-    GrpObj (G.X.left.asOver (Spec RR)) := G.grp
-
-local instance symplecticComparisonTopology (G : Grp (Over (Spec RR))) :
-    TopologicalSpace (RP G) := realPointsTopology G.X.left
-
-local instance symplecticComparisonSmooth (G : Grp (Over (Spec RR))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec RR) := h
+abbrev symplecticComparisonOver := fun G ↦ @RealGroupPoints.over G
+abbrev symplecticComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev symplecticComparisonTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev symplecticComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
+attribute [local instance] symplecticComparisonOver symplecticComparisonGrp
+  symplecticComparisonTopology symplecticComparisonSmooth
 
 local instance symplecticComparisonConnected (G : Grp (Over (Spec RR)))
     [h : GeometricallyConnected G.X.hom] :
@@ -44,17 +40,10 @@ local instance symplecticComparisonAlgebraic (G : Grp (Over (Spec RR)))
   let : IsAffineHom (G.X.left ↘ Spec RR) := isAffineHom_of_isAffine _
   infer_instance
 
-local instance symplecticComparisonCharts (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
+abbrev symplecticComparisonCharts := fun G ↦ @RealGroupPoints.charts G
+abbrev symplecticComparisonLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] symplecticComparisonCharts symplecticComparisonLieGroup
 
-local instance symplecticComparisonLieGroup (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=
-  realPoints_lieGroup G.X.left
-
-local instance symplecticComparisonRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance symplecticComparisonFinite (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) :=

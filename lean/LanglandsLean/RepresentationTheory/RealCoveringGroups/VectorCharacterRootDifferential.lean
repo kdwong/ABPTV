@@ -6,7 +6,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSpaceTr
 # Actual vector-character differentials on original root spaces
 
 Conjugation invariance follows from the original exponential formula.
-The original adjoint derivative then gives bracket vanishing. The
+Naturality of the Lie bracket gives bracket vanishing. The
 generalized root conclusion follows from actual shifted adjoint powers.
 
 Home node: `unitary_shimura.linear_pseudospherical_criteria`.
@@ -19,10 +19,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance vectorCharacterRootDifferentialRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section Differential
 
@@ -55,8 +51,30 @@ theorem vectorCharacter_mfderiv_adjoint_invariant
   abel
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The original actual vector-character differential annihilates
-brackets, using the original faithful infinitesimal linear realization.
+/-- The identity differential of a smooth vector character kills Lie brackets. -/
+theorem vectorCharacter_mfderiv_bracket_eq_zero
+    (f : G →* Multiplicative V)
+    (hf : ContMDiff I 𝓘(ℝ, V) ∞ (fun g ↦ (f g).toAdd))
+    (Y X : GroupLieAlgebra I G) :
+    mfderiv I 𝓘(ℝ, V) (fun g ↦ (f g).toAdd) 1 ⁅Y, X⁆ = 0 := by
+  apply (SeparatingDual.eq_iff_forall_dual_eq (R := ℝ) (V := V)).mpr
+  intro ℓ
+  let J := 𝓘(ℝ, ℝ)
+  let : ChartedSpace ℝ (Multiplicative ℝ) := realVectorGroupChartedSpace ℝ
+  let : LieGroup J ∞ (Multiplicative ℝ) := realVectorGroupLieGroup ℝ
+  let g := ℓ.toLinearMap.toAddMonoidHom.toMultiplicative.comp f
+  have hg : ContMDiff I J ∞ g := ℓ.contDiff.contMDiff.comp hf
+  let d := LieGroups.homLieHom g hg
+  let : IsLieAbelian (GroupLieAlgebra J (Multiplicative ℝ)) := realVectorGroup_isLieAbelian ℝ
+  have hz : d ⁅Y, X⁆ = 0 := (d.map_lie Y X).trans (trivial_lie_zero _ _ (d Y) (d X))
+  have h := (ℓ.hasFDerivAt.hasMFDerivAt.comp (1 : G)
+    (hf.mdifferentiableAt (by simp)).hasMFDerivAt).mfderiv
+  have he := congrArg (fun D : GroupLieAlgebra I G →L[ℝ] ℝ ↦ D ⁅Y, X⁆) h
+  change d ⁅Y, X⁆ = ℓ (mfderiv I 𝓘(ℝ, V) (fun g ↦ (f g).toAdd) 1 ⁅Y, X⁆) at he
+  exact he.symm.trans (hz.trans ℓ.map_zero.symm)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The bracket identity also applies with a given faithful linear realization.
 
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
@@ -68,24 +86,8 @@ theorem vectorCharacter_mfderiv_lie_eq_zero
     (f : G →* Multiplicative V)
     (hf : ContMDiff I 𝓘(ℝ, V) ∞ (fun g ↦ (f g).toAdd))
     (Y X : GroupLieAlgebra I G) :
-    mfderiv I 𝓘(ℝ, V) (fun g ↦ (f g).toAdd) 1 ⁅Y, X⁆ = 0 := by
-  let D : E →L[ℝ] V := mvfderiv I (fun g ↦ (f g).toAdd) 1
-  have hAd := (continuous_lieAdjoint_and_hasDerivAt_of_injective_differential
-    R hR hRd).2 Y X
-  have hd : HasDerivAt
-      (fun t : ℝ ↦ D (LieGroups.lieAdjoint (I := I)
-        (lieGroupExp (I := I) (t • Y)) X)) (D (⁅Y, X⁆ : GroupLieAlgebra I G)) 0 :=
-    D.hasFDerivAt.comp_hasDerivAt 0 hAd
-  have heq : (fun t : ℝ ↦ D (LieGroups.lieAdjoint (I := I)
-        (lieGroupExp (I := I) (t • Y)) X)) = fun _ : ℝ ↦ D X := by
-    funext t
-    have h := vectorCharacter_mfderiv_adjoint_invariant I f hf
-      (lieGroupExp (I := I) (t • Y)) X
-    change D (LieGroups.lieAdjoint (I := I) (lieGroupExp (I := I) (t • Y)) X) = D X at h
-    exact h
-  rw [heq] at hd
-  change D (⁅Y, X⁆ : GroupLieAlgebra I G) = 0
-  exact hd.unique (hasDerivAt_const 0 (D X))
+    mfderiv I 𝓘(ℝ, V) (fun g ↦ (f g).toAdd) 1 ⁅Y, X⁆ = 0 :=
+  vectorCharacter_mfderiv_bracket_eq_zero I f hf Y X
 
 end Differential
 

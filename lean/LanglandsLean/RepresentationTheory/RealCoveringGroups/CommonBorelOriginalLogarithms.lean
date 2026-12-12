@@ -21,10 +21,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance commonBorelOriginalLogRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance commonBorelOriginalLogFiniteDimensional
     {EE E : Type*} [NormedAddCommGroup EE] [NormedSpace ℝ EE]
@@ -141,19 +137,13 @@ theorem commonBorel_original_logarithms_eq_in_cartan_coordinates
     rw [B.subtype.ker_eq_bot_iff.mpr Subtype.coe_injective]
     infer_instance
   have hji : Function.Injective j := injective_mfderiv_of_finite_ker B.subtype hBi
-  let RB := R.comp B.subtype
-  have hRB : ContMDiff IB 𝓘(ℝ, A) ∞ RB := hR.comp hBi
-  have hRBd : Function.Injective (LieGroups.homLieDifferential
-      (I := IB) (J := 𝓘(ℝ, A)) RB) := by
-    rw [LieGroups.homLieDifferential_comp B.subtype R hBi hR]
-    exact hRd.comp hji
   let f := log₁.comp q₁
   let g := log₂.comp q₂
   have hf : ContMDiff IB 𝓘(ℝ, V₁) ∞ (fun b ↦ (f b).toAdd) := hlog₁.comp hq₁
   have hg : ContMDiff IB 𝓘(ℝ, V₂) ∞ (fun b ↦ (g b).toAdd) := hlog₂.comp hq₂
   let e := (A₂.symm.trans A₁).toContinuousLinearEquiv
   apply originalBorel_vectorCharacters_eq_of_cartan_differentials IB
-    RB hRB hRBd j hji a H himage f g hf hg e
+    j hji a H himage f g hf hg e
   intro Y hY
   let X : a := ⟨j Y, hY⟩
   have hv₁ : di₁ (dq₁ Y) =

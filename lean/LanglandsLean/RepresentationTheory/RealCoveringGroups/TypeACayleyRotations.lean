@@ -45,10 +45,6 @@ theorem contMDiff_typeACompactPlaneRotation_cayley (e : (Fin 2 ⊕ β) ≃ J) :
   · simpa [typeACompactPlaneRotation_matrix] using hconst 0
   · simpa [typeACompactPlaneRotation_matrix] using hconst ((1 : Matrix β β ℝ) i j)
 
-local instance cayleyRotationRegularity : LieGroup Iₛ (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The matrix differential of the coordinate-plane rotation is the

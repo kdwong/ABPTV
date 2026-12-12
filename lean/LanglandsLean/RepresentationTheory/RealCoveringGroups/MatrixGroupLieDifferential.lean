@@ -32,9 +32,7 @@ local instance (priority := 2000) matrixGroupLieDifferentialTopology : Topologic
 local instance matrixGroupLieDifferentialCompleteSpace : CompleteSpace M :=
   FiniteDimensional.complete ℝ _
 
-local instance matrixGroupLieDifferentialSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance matrixGroupLieDifferentialSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- The differential of a smooth matrix representation, valued in
 the matrix Lie algebra using the tangent equivalence for the units.

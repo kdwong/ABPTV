@@ -1,7 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelFiltration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedSubgroupDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology
 
 /-!
 # Inducing factors on the original geometric Borel
@@ -130,40 +127,10 @@ theorem exists_geometricBorel_inducing_factors
   let : IsAffine C.X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
   let : Smooth A.X.hom := hSplit.smooth
   intro a _ _ ha f φ hf hfn hφ hE hF ϑ hϑ θ hreal _ hA E HB _ _ _ _ IB _ _
-  obtain ⟨H, hreg, n, ρ, w, weights, c, s, p, hρ, _, _, hc, hpoints,
-      hs, hsp, hr, hrange⟩ :=
-    exists_geometricBorel_filtration_splitTorus_projection B T hB hBclosed hT hSplit hTB
-      a ha f φ hf hfn hφ hE hF
-  let : IsClosedImmersion ρ.hom.hom.left := hρ
-  obtain ⟨m, logA, hmc, hlogs, hfactor, hmcomp⟩ :=
-    exists_original_filtration_inducing_factors G T B hT hSplit hBclosed ϑ hϑ θ hreal hA
-      ρ weights hpoints (c ≫ T.arrow) hc s p hsp hs hr IB
-  let i : (pt ⟶ C.X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
-  let j : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map T.arrow).app (op pt)).hom
-  let pR : (pt ⟶ C.X) →* (pt ⟶ A.X) := ((yonedaGrp.map p).app (op pt)).hom
-  have hrr : (p ≫ s) ≫ (p ≫ s) = p ≫ s := by
-    rw [Category.assoc, ← Category.assoc s p s, hsp, Category.id_comp]
-  have hcomp (x : pt ⟶ C.X) :
-      i x ∈ Subgroup.connectedComponentOfOne (pt ⟶ G.X) ↔
-        j (pR x) ∈ Subgroup.connectedComponentOfOne (pt ⟶ G.X) := by
-    have h := cocharacterFiltration_specialization_mem_identityComponent_iff
-      ρ weights B hBclosed hpoints (c ≫ T.arrow) hc (p ≫ s) hrr hr x
-    have hproj : j (pR x) = x ≫ ((p ≫ s) ≫ B.arrow).hom.hom := by
-      rw [Category.assoc p s B.arrow, hs]
-      change (x ≫ p.hom.hom) ≫ T.arrow.hom.hom = x ≫ (p ≫ T.arrow).hom.hom
-      rw [Grp.comp_hom_hom, Category.assoc]
-    rwa [← hproj] at h
-  have htransfer : ContMDiff IB (Chart G) ∞ (subgroupSchemePoints G B pt).subtype ∧
-      (mfderiv IB (Chart G) (subgroupSchemePoints G B pt).subtype 1).toLinearMap.range =
-        (LieGroups.homLieDifferential (I := Chart (B : Grp (Over S))) (J := Chart G)
-          (show (pt ⟶ (B : Grp (Over S)).X) →* (pt ⟶ G.X) from
-            ((yonedaGrp.map B.arrow).app (op pt)).hom)).toLinearMap.range := by
-    exact smooth_subgroup_subtype_and_mfderiv_range IB
-      (show (pt ⟶ (B : Grp (Over S)).X) →* (pt ⟶ G.X) from
-        ((yonedaGrp.map B.arrow).app (op pt)).hom)
-      (isClosedEmbedding_realPoints_closedImmersion B.arrow.hom.hom)
-      (realGroupHom_smooth B.arrow) (subgroupSchemePoints G B pt) rfl
-  exact ⟨H, hreg, s, p, hs, hsp, m, logA, hmc, hlogs, hfactor, hmcomp, hcomp,
-    htransfer.1, htransfer.2.trans hrange⟩
+  obtain ⟨H, hreg, s, p, hs, hsp, m, logA, hmc, hlogs, hfactor, hmcomp,
+      hcomp, hBi, hrange, _⟩ :=
+    exists_geometricBorel_covering_inducing_factors.{_, _, 0} B T hB hBclosed hT hSplit hTB
+      a ha f φ hf hfn hφ hE hF ϑ hϑ θ hreal hA IB
+  exact ⟨H, hreg, s, p, hs, hsp, m, logA, hmc, hlogs, hfactor, hmcomp, hcomp, hBi, hrange⟩
 
 end Langlands.RealCoveringGroups

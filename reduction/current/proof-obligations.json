@@ -1,0 +1,116 @@
+[
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+    "line": 192,
+    "token": "sorry",
+    "owner": "hopfSpec_map_bijective"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+    "line": 203,
+    "token": "sorry",
+    "owner": "characterGroup_diag_equiv"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+    "line": 403,
+    "token": "sorry",
+    "owner": "comul_comp_antipode"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+    "line": 422,
+    "token": "sorry",
+    "owner": "nonempty_characterGroup_equiv_groupLike"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+    "line": 57,
+    "token": "sorry",
+    "owner": "IsTorusAlgebra.isCocomm"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+    "line": 89,
+    "token": "sorry",
+    "owner": "charPairing_add_left"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+    "line": 101,
+    "token": "sorry",
+    "owner": "charPairing_mul_right"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+    "line": 116,
+    "token": "sorry",
+    "owner": "charPairing_perfect"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+    "line": 123,
+    "token": "sorry",
+    "owner": "charPairing_left_injective"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Rank.lean",
+    "line": 61,
+    "token": "sorry",
+    "owner": "torusSplitRank_eq_torusRank_iff"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Rank.lean",
+    "line": 72,
+    "token": "sorry",
+    "owner": "torusSplitRank_eq_zero_iff"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+    "line": 104,
+    "token": "sorry",
+    "owner": "isSplitTorusAlgebra_addMonoidAlgebra"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+    "line": 114,
+    "token": "sorry",
+    "owner": "isTorusAlgebra_addMonoidAlgebra"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+    "line": 124,
+    "token": "sorry",
+    "owner": "IsSplitTorusAlgebra.isTorusAlgebra"
+  },
+  {
+    "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+    "line": 136,
+    "token": "sorry",
+    "owner": "isTorusAlgebra_iff_gm_pow"
+  },
+  {
+    "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesFiniteness.lean",
+    "line": 121,
+    "token": "sorry",
+    "owner": "isFinitelyGeneratedLieAction_original_normalizedPrincipalSeries"
+  },
+  {
+    "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesFiniteness.lean",
+    "line": 182,
+    "token": "sorry",
+    "owner": "isFiniteLength_original_harishChandraModule"
+  },
+  {
+    "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalPrincipalSeries.lean",
+    "line": 372,
+    "token": "sorry",
+    "owner": "exists_original_distinguished_pseudospherical_constituent"
+  },
+  {
+    "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Section13SphericalIntertwiners.lean",
+    "line": 52,
+    "token": "axiom",
+    "owner": "section13_spherical_standard_intertwiners"
+  }
+]

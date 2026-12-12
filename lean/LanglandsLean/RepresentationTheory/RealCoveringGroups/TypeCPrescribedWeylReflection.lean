@@ -24,10 +24,6 @@ variable {EG HG G EK HK K : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   {IK : ModelWithCorners ℝ EK HK}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "𝔤" => GroupLieAlgebra IG G
 
@@ -346,6 +342,7 @@ theorem exists_typeC_sphericalPetite_subset_WeylPetite_of_matrix_exponential
     exact hx μ (inferInstance : Module.Finite ℂ μ) μ.ρ hμ hl ⟨i, hi⟩ ⟨j, hj⟩ hij v hvi hvj
 
 set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
 /-- In the positive-rank diagonal symplectic setting, every irreducible
 spherical petite constituent is Weyl-petite under the compact Weyl
 identification furnished by the projected prescribed rotations.

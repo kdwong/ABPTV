@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaParameterComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormEquivalence
 
 /-!

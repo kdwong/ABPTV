@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanRootTrace
+import Mathlib.Algebra.DirectSum.LinearMap
+import Mathlib.Algebra.Lie.Weights.Killing
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuineNormalizedInducingDifferential
 import Mathlib.Tactic.Ring
@@ -11,66 +12,15 @@ open scoped ContDiff Manifold ComplexConjugate
 
 namespace Langlands.RealCoveringGroups
 
-private theorem normalizedCartanWeight_conj_add_negConj
-    {A : Type*} [AddCommGroup A] [Module ℝ A]
-    (roots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ) (X : A) :
-    let ν' := -(Complex.conjAe.toLinearEquiv.toLinearMap.comp ν)
-    let ρ := (1 / 2 : ℝ) • (Algebra.linearMap ℝ ℂ).comp (∑ α ∈ roots, α)
-    conj ((ν + ρ) X) + (ν' + ρ) X = ((∑ α ∈ roots, α) X : ℂ) := by
-  intro ν' ρ
-  let a := (∑ α ∈ roots, α) X
-  have hρ : ρ X = (((1 / 2 : ℝ) * a : ℝ) : ℂ) := by
-    change (1 / 2 : ℝ) • (a : ℂ) = _
-    rw [Complex.real_smul, Complex.ofReal_mul]
-  change conj (ν X + ρ X) + (-conj (ν X) + ρ X) = (a : ℂ)
-  rw [hρ, map_add, Complex.conj_ofReal, Complex.ofReal_mul]
-  norm_num
-  ring
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Pairing the original normalized inducing differentials at
-negative conjugate parameters leaves precisely the sum of the roots
-evaluated on the Cartan logarithm differential.
-
-Blueprint: unitary_shimura.compact_induction_haar_pairing
--/
-theorem normalizedInducingRepresentation_mfderiv_one_pair_negConj
-    {EB HB B A M W : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
-    [TopologicalSpace HB] [Group B] [TopologicalSpace B] [ChartedSpace HB B]
-    (IB : ModelWithCorners ℝ EB HB)
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    [Group M] [TopologicalSpace M] [DiscreteTopology M]
-    [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedSpace ℝ W]
-    [IsScalarTower ℝ ℂ W]
-    (m : B →* M) (logA : B →* Multiplicative A) (δ : Representation ℂ M W)
-    (roots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
-    (hm : Continuous m)
-    (hlog : ContMDiff IB 𝓘(ℝ, A) ∞ (fun b : B ↦ (logA b).toAdd))
-    (b : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ) (v w : W) (Y : TangentSpace IB (1 : B)) :
-    let ν' := -(Complex.conjAe.toLinearEquiv.toLinearMap.comp ν)
-    let X := mfderiv IB 𝓘(ℝ, A) (fun x : B ↦ (logA x).toAdd) 1 Y
-    let D (η : A →ₗ[ℝ] ℂ) (u : W) :=
-      mfderiv IB 𝓘(ℝ, W) (fun p : B ↦ normalizedInducingRepresentation m logA δ roots η p u) 1 Y
-    b (D ν v) w + b v (D ν' w) = ((∑ α ∈ roots, α) X : ℂ) * b v w := by
-  intro ν' X D
-  let ρ := (1 / 2 : ℝ) • (Algebra.linearMap ℝ ℂ).comp (∑ α ∈ roots, α)
-  have hD (η : A →ₗ[ℝ] ℂ) (u : W) : D η u = (η + ρ) X • u :=
-    normalizedInducingRepresentation_mfderiv_one IB m logA δ roots η hm hlog u Y
-  rw [hD ν v, hD ν' w, map_smulₛₗ, LinearMap.smul_apply, map_smul]
-  change conj ((ν + ρ) X) * b v w + (ν' + ρ) X * b v w = _
-  rw [← add_mul, normalizedCartanWeight_conj_add_negConj roots ν X]
-
-
 section BorelTrace
+
+attribute [local instance] LieRing.ofAssociativeRing
 
 open LieAlgebra LieModule
 open scoped Classical
 
-local instance originalBorelTraceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
-variable {EB HB B EG HG G A R : Type*}
+variable {EB HB B EG HG G A : Type*}
   [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB] [CompleteSpace EB]
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG] [CompleteSpace EG]
   [TopologicalSpace HB] [TopologicalSpace HG]
@@ -79,7 +29,6 @@ variable {EB HB B EG HG G A R : Type*}
   [BoundarylessManifold IB B] [T2Space B]
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
   [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-  [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
 local instance originalBorelTraceTangentFiniteDimensional {E H Q : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -91,8 +40,6 @@ local instance originalBorelTraceTangentFiniteDimensional {E H Q : Type*}
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   (j : B →* G) (hj : ContMDiff IB IG ∞ j)
   (hji : Function.Injective (LieGroups.homLieDifferential (I := IB) (J := IG) j))
-  (r : G →* Rˣ) (hr : ContMDiff IG 𝓘(ℝ, R) ∞ r)
-  (hri : Function.Injective (LieGroups.homLieDifferential (I := IG) (J := 𝓘(ℝ, R)) r))
   (a : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [a.IsCartanSubalgebra]
   [IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
   (positive : Finset a.root) (c : a ≃ₗ[ℝ] A)
@@ -106,7 +53,7 @@ variable
     mfderiv IB 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 Y =
       c ⟨(LieGroups.homLieHom j hj) Y, hY⟩)
 
-include hji hr hri hlog hImage hCartan
+include hji hlog hImage hCartan
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
@@ -118,7 +65,7 @@ covering projection.
 
 Blueprint: unitary_shimura.compact_induction_haar_pairing
 -/
-theorem originalBorel_logarithmic_root_sum_eq_trace_ad (Y : GroupLieAlgebra IB B) :
+theorem borel_logarithmic_root_sum_eq_trace_ad (Y : GroupLieAlgebra IB B) :
     (∑ α ∈ (positive.image fun α ↦
       (Weight.toLinear ℝ a (GroupLieAlgebra IG G) α.1).comp c.symm.toLinearMap), α)
       (mfderiv IB 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 Y) =
@@ -152,57 +99,106 @@ theorem originalBorel_logarithmic_root_sum_eq_trace_ad (Y : GroupLieAlgebra IB B
       simp
     rw [Finset.subtype_univ, hs] at he
     exact he.symm
-  let rb := r.comp j
-  have hrb : ContMDiff IB 𝓘(ℝ, R) ∞ rb := hr.comp hj
-  have hrbi : Function.Injective (LieGroups.homLieDifferential (I := IB) (J := 𝓘(ℝ, R)) rb) := by
-    rw [LieGroups.homLieDifferential_comp j r hj hr]
-    exact hri.comp hji
-  have hS (Y Z : GroupLieAlgebra IB B) : S ⁅Y, Z⁆ = 0 := by
-    change (∑ α ∈ (positive.image fun α ↦
-      (Weight.toLinear ℝ a (GroupLieAlgebra IG G) α.1).comp c.symm.toLinearMap), α)
-      (mfderiv IB 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 ⁅Y, Z⁆) = 0
-    rw [vectorCharacter_mfderiv_lie_eq_zero IB rb hrb hrbi logA hlog, map_zero]
-  have hSCartan (Y : GroupLieAlgebra IB B) (hY : (LieGroups.homLieHom j hj) Y ∈ a) :
-      S Y =
-        LinearMap.trace ℝ (GroupLieAlgebra IB B) (LieAlgebra.ad ℝ (GroupLieAlgebra IB B) Y) := by
-    change (∑ α ∈ (positive.image fun α ↦
-      (Weight.toLinear ℝ a (GroupLieAlgebra IG G) α.1).comp c.symm.toLinearMap), α)
-      (mfderiv IB 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 Y) = _
-    rw [hCartan Y hY, hsum,
-      trace_ad_eq_sum_selected_roots a P (LieGroups.homLieHom j hj) hji hImage Y hY]
-  exact realLieCharacter_eq_trace_ad_of_cartan_root_span (LieGroups.homLieHom j hj) hji a
-    (fun α : P ↦ (rootSpace a α.1.1).toSubmodule)
-    (fun α ↦ Weight.toLinear ℝ a (GroupLieAlgebra IG G) α.1.1)
-    (fun α h ↦ a.isNonZero_coe_root α.1 (funext fun X ↦ LinearMap.congr_fun h X))
-    (fun α X y hy ↦ IsKilling.lie_eq_smul_of_mem_rootSpace hy X)
-    hImage S hS hSCartan Y
+  let f := LieGroups.homLieHom j hj
+  let L := GroupLieAlgebra IB B
+  let w : Option P → a → ℝ := fun i ↦ i.elim 0 (fun α ↦ α.1.1)
+  have hw : Function.Injective w := by
+    intro i j h
+    cases i <;> cases j
+    · rfl
+    · exact (a.isNonZero_coe_root _ h.symm).elim
+    · exact (a.isNonZero_coe_root _ h).elim
+    · congr 1
+      apply Subtype.ext
+      apply Subtype.ext
+      exact DFunLike.coe_injective h
+  let R (i : Option P) := (rootSpace a (w i)).toSubmodule
+  have hInd : iSupIndep R :=
+    (LieSubmodule.iSupIndep_toSubmodule.mpr
+      (iSupIndep_genWeightSpace ℝ a (GroupLieAlgebra IG G))).comp hw
+  have hR : f.toLinearMap.range = ⨆ i, R i := by
+    rw [iSup_option, hImage]
+    change _ = (rootSpace a 0).toSubmodule ⊔ _
+    rw [rootSpace_zero_eq]
+    rfl
+  let E := S - (LinearMap.trace ℝ L).comp (LieAlgebra.ad ℝ L).toLinearMap
+  have hECartan (X : L) (hX : f X ∈ a) : E X = 0 := by
+    let H : a := ⟨f X, hX⟩
+    let F := LieAlgebra.ad ℝ (GroupLieAlgebra IG G) (f X)
+    have heig (i : Option P) (y : GroupLieAlgebra IG G) (hy : y ∈ R i) :
+        F y = w i H • y := IsKilling.lie_eq_smul_of_mem_rootSpace hy H
+    have hF (i : Option P) : Set.MapsTo F (R i) (R i) := by
+      intro y hy
+      rw [heig i y hy]
+      exact (R i).smul_mem _ hy
+    have hrange : f.toLinearMap.range = ⨆ i ∈ (Finset.univ : Finset (Option P)), R i := by
+      simpa only [Finset.mem_univ, iSup_pos] using hR
+    have hind : iSupIndep (fun i : (Finset.univ : Finset (Option P)) ↦ R i.val) :=
+      hInd.comp Subtype.val_injective
+    have hstable : Set.MapsTo F f.toLinearMap.range f.toLinearMap.range := by
+      intro y hy
+      obtain ⟨Z, rfl⟩ := hy
+      exact ⟨⁅X, Z⁆, f.map_lie X Z⟩
+    let e := LinearEquiv.ofInjective f.toLinearMap hji
+    have hconj : e.conj (LieAlgebra.ad ℝ L X) = F.restrict hstable := by
+      apply LinearMap.ext
+      intro y
+      obtain ⟨Z, rfl⟩ := e.surjective y
+      rw [LinearEquiv.conj_apply_apply, e.symm_apply_apply]
+      exact Subtype.ext (f.map_lie X Z)
+    have htrace : LinearMap.trace ℝ L (LieAlgebra.ad ℝ L X) =
+        ∑ i, w i H * (Module.finrank ℝ (R i) : ℝ) := by
+      rw [← LinearMap.trace_conj' (LieAlgebra.ad ℝ L X) e, hconj,
+        LinearMap.trace_eq_sum_trace_restrict_of_eq_biSup _ hind hF _ hrange hstable]
+      apply Finset.sum_congr rfl
+      intro i _
+      have hblock : F.restrict (hF i) = w i H • LinearMap.id := by
+        apply LinearMap.ext
+        exact fun y ↦ Subtype.ext (heig i y y.property)
+      rw [hblock, map_smul, LinearMap.trace_id, smul_eq_mul]
+    apply sub_eq_zero.mpr
+    change (∑ α ∈ positive.image αA, α)
+      (mfderiv IB 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 X) = LinearMap.trace ℝ L (LieAlgebra.ad ℝ L X)
+    rw [hCartan X hX, hsum, htrace, Fintype.sum_option]
+    change _ = 0 * _ + _
+    rw [zero_mul, zero_add]
+    apply Finset.sum_congr rfl
+    intro α _
+    change α.1.1 H = α.1.1 H * (Module.finrank ℝ (rootSpace a α.1.1) : ℝ)
+    rw [IsKilling.finrank_rootSpace_eq_one α.1.1 (a.isNonZero_coe_root α.1), Nat.cast_one, mul_one]
+  have hEBr (X Z : L) : E ⁅X, Z⁆ = 0 := by
+    change (∑ α ∈ positive.image αA, α)
+      (mfderiv IB 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 ⁅X, Z⁆) -
+      LinearMap.trace ℝ L (LieAlgebra.ad ℝ L ⁅X, Z⁆) = 0
+    rw [vectorCharacter_mfderiv_bracket_eq_zero IB logA hlog, map_zero,
+      (LieAlgebra.ad ℝ L).map_lie, LinearMap.trace_lie, sub_zero]
+  have hA : a.toSubmodule ≤ f.toLinearMap.range := hImage.symm ▸ le_sup_left
+  have hSpan : f.toLinearMap.range ≤ E.ker.map f.toLinearMap := by
+    rw [hImage]
+    refine sup_le ?_ (iSup_le fun α : P ↦ ?_)
+    · intro x hx
+      obtain ⟨X, hX⟩ := hA hx
+      exact ⟨X, LinearMap.mem_ker.mpr (hECartan X (hX ▸ hx)), hX⟩
+    · intro x hx
+      have hroot : (rootSpace a α.1.1).toSubmodule ≤ f.toLinearMap.range :=
+        hImage.symm ▸ (le_iSup (fun β : P ↦ (rootSpace a β.1.1).toSubmodule) α).trans le_sup_right
+      obtain ⟨X, hX⟩ := hroot hx
+      obtain ⟨H, hH⟩ : ∃ H : a, α.1.1 H ≠ 0 := by
+        by_contra! h
+        exact a.isNonZero_coe_root α.1 (funext h)
+      obtain ⟨Z, hZ⟩ := hA H.property
+      have hbr : ⁅Z, X⁆ = α.1.1 H • X := by
+        apply hji
+        change f ⁅Z, X⁆ = f (α.1.1 H • X)
+        rw [f.map_lie, map_smul, show f Z = (H : GroupLieAlgebra IG G) from hZ, show f X = x from hX]
+        exact IsKilling.lie_eq_smul_of_mem_rootSpace hx H
+      have hz := hEBr Z X
+      rw [hbr, map_smul, smul_eq_mul] at hz
+      exact ⟨X, LinearMap.mem_ker.mpr ((mul_eq_zero.mp hz).resolve_left hH), hX⟩
+  obtain ⟨X, hX, hXY⟩ := hSpan (LinearMap.mem_range_self f.toLinearMap Y)
+  have hXY' : X = Y := hji hXY
+  exact sub_eq_zero.mp (hXY' ▸ LinearMap.mem_ker.mp hX)
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual normalized inducing actions at negative conjugate parameters
-satisfy the mixed adjoint trace identity on the Borel Lie algebra.
-
-Blueprint: unitary_shimura.compact_induction_haar_pairing
--/
-theorem originalBorel_normalizedInducing_pair_eq_trace_ad
-    {M W : Type*} [Group M] [TopologicalSpace M] [DiscreteTopology M]
-    [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedSpace ℝ W] [IsScalarTower ℝ ℂ W]
-    (m : B →* M) (hm : Continuous m) (δ : Representation ℂ M W)
-    (ν : A →ₗ[ℝ] ℂ) (b : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ) (v w : W) (Y : GroupLieAlgebra IB B) :
-    let ν' := -(Complex.conjAe.toLinearEquiv.toLinearMap.comp ν)
-    let D (η : A →ₗ[ℝ] ℂ) (u : W) :=
-      mfderiv IB 𝓘(ℝ, W) (fun p : B ↦
-        normalizedInducingRepresentation m logA δ (positive.image fun α ↦
-          (Weight.toLinear ℝ a (GroupLieAlgebra IG G) α.1).comp c.symm.toLinearMap) η p u) 1 Y
-    b (D ν v) w + b v (D ν' w) =
-      (LinearMap.trace ℝ (GroupLieAlgebra IB B) (LieAlgebra.ad ℝ (GroupLieAlgebra IB B) Y) : ℂ) * b v w := by
-  intro ν' D
-  have he := normalizedInducingRepresentation_mfderiv_one_pair_negConj
-    IB m logA δ (positive.image fun α ↦
-      (Weight.toLinear ℝ a (GroupLieAlgebra IG G) α.1).comp c.symm.toLinearMap) ν hm hlog b v w Y
-  dsimp only at he
-  rw [originalBorel_logarithmic_root_sum_eq_trace_ad IB IG j hj hji r hr hri a positive c logA
-    hlog hImage hCartan Y] at he
-  exact he
 
 end BorelTrace
 

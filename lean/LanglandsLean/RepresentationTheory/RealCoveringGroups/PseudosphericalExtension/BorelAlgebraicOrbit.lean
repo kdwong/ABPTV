@@ -568,9 +568,7 @@ variable (G : Scheme) [G.Over S] [IsAlgebraicGroup G S] [IsAffine G] [Smooth (G 
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 private local instance : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
 private local instance : T2Space (points ℝ G ℝ) := realPoints_t2Space G
 private local instance : ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) :=

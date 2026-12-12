@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProduct
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalPiTensorDecomposition
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductIrreducibility
+import Mathlib.LinearAlgebra.PiTensorProduct.Dual
+import Mathlib.RepresentationTheory.Coinduced
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 
 /-! # Equivariant functions on a finite product of groups -/
@@ -10,26 +11,6 @@ open Representation
 open scoped TensorProduct PiTensorProduct
 
 namespace Langlands.RealCoveringGroups
-
-private theorem splitTensor_map {ι : Type*} [DecidableEq ι]
-    {U V : ι → Type*} [∀ i, AddCommGroup (U i)] [∀ i, Module ℂ (U i)]
-    [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
-    (i : ι) (ev : ∀ j, U j →ₗ[ℂ] V j) (x : ⨂[ℂ] j, U j) :
-    PiTensorProduct.equivPiTensorComplSingletonTensor ℂ V i (PiTensorProduct.map ev x) =
-      TensorProduct.map (PiTensorProduct.map (fun j : ({i}ᶜ : Set ι) ↦ ev j)) (ev i)
-        (PiTensorProduct.equivPiTensorComplSingletonTensor ℂ U i x) := by
-  let eU := PiTensorProduct.equivPiTensorComplSingletonTensor ℂ U i
-  let eV := PiTensorProduct.equivPiTensorComplSingletonTensor ℂ V i
-  let T := TensorProduct.map (PiTensorProduct.map (fun j : ({i}ᶜ : Set ι) ↦ ev j)) (ev i)
-  suffices h : eV.toLinearMap.comp (PiTensorProduct.map ev) = T.comp eU.toLinearMap from
-    DFunLike.congr_fun h x
-  apply PiTensorProduct.ext
-  apply MultilinearMap.ext
-  intro y
-  simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    eV, eU, T, PiTensorProduct.map_tprod, PiTensorProduct.equivPiTensorComplSingletonTensor_tprod,
-    TensorProduct.map_tmul]
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 750000 in
@@ -47,184 +28,131 @@ theorem piTensor_map_eq_zero_of_evaluations
     (x : ⨂[ℂ] i, U i)
     (hz : ∀ a : (∀ i, A i), PiTensorProduct.map (fun i ↦ ev i (a i)) x = 0) :
     x = 0 := by
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, Nat.card ι = n := ⟨_, rfl⟩
-  induction n generalizing ι with
-  | zero =>
-    have : IsEmpty ι := (Nat.card_eq_zero.1 hn).resolve_right <| Finite.not_infinite ‹_›
-    let a (i : ι) : A i := isEmptyElim i
-    let e := PiTensorProduct.isEmptyEquiv (R := ℂ) (s := U) ι
-    let e' := PiTensorProduct.isEmptyEquiv (R := ℂ) (s := V) ι
-    have he : e'.toLinearMap.comp (PiTensorProduct.map (fun i ↦ ev i (a i))) = e.toLinearMap := by
-      apply PiTensorProduct.ext
-      apply MultilinearMap.ext
-      intro f
-      simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-        e, e', PiTensorProduct.map_tprod, PiTensorProduct.isEmptyEquiv_apply_tprod]
-    apply e.injective
-    have h := DFunLike.congr_fun he x
-    change e' (PiTensorProduct.map (fun i ↦ ev i (a i)) x) = e x at h
-    rw [hz, map_zero] at h
-    exact h.symm.trans (map_zero e).symm
-  | succ n ih =>
-    classical
-    have : Nonempty ι := ((Nat.card_pos_iff (α := ι)).1 (by omega)).1
-    let i : ι := Classical.arbitrary ι
-    let C := (↑(({i}ᶜ : Set ι)))
-    let e := PiTensorProduct.equivPiTensorComplSingletonTensor ℂ U i
-    let e' := PiTensorProduct.equivPiTensorComplSingletonTensor ℂ V i
-    have hC : Nat.card C = n := Set.ncard_compl_of_ncard_eq_add _ (by simpa [C])
-    let U₀ := ⨂[ℂ] j : C, U j
-    let V₀ := ⨂[ℂ] j : C, V j
-    let F (a : ∀ j : C, A j) : U₀ →ₗ[ℂ] V₀ :=
-      PiTensorProduct.map (fun j : C ↦ ev j (a j))
-    have hF (y : U₀) (hy : ∀ a, F a y = 0) : y = 0 :=
-      ih (fun j : C ↦ ev j) (fun j ↦ hsep j) y hy hC
-    have hsep₂ (a : ∀ j : C, A j) (b : A i) :
-        TensorProduct.map (F a) (ev i b) (e x) = 0 := by
-      let c := Function.subtypeNeLift i a b
-      have hc (j : C) : c j = a j := Function.subtypeNeLift_of_neq i a b j j.property
-      have hci : c i = b := Function.subtypeNeLift_self i a b
-      calc
-        _ = TensorProduct.map (PiTensorProduct.map (fun j : C ↦ ev j (c j))) (ev i (c i))
-            (e x) := by
-          simp only [F, hc, hci]
-          rfl
-        _ = e' (PiTensorProduct.map (fun j ↦ ev j (c j)) x) :=
-          (splitTensor_map (U := U) (V := V) i (fun j ↦ ev j (c j)) x).symm
-        _ = 0 := by rw [hz, map_zero]
-    have hleft (a : ∀ j : C, A j) :
-        TensorProduct.map (F a) (LinearMap.id : U i →ₗ[ℂ] U i) (e x) = 0 := by
-      let N : U₀ ⊗[ℂ] U i →ₗ[ℂ] V₀ ⊗[ℂ] U i := TensorProduct.map (F a) LinearMap.id
-      let w := N (e x)
-      let swap := TensorProduct.comm ℂ V₀ (U i)
-      have hswap : swap w = 0 := by
-        refine tensor_map_left_eq_zero_of_evaluations (E := V₀) (ev i) (hsep i) (swap w) ?_
-        intro b
-        let M : V₀ ⊗[ℂ] U i →ₗ[ℂ] V₀ ⊗[ℂ] V i := TensorProduct.map LinearMap.id (ev i b)
-        have hMN : M.comp N = TensorProduct.map (F a) (ev i b) := by
-          apply TensorProduct.ext'
-          intro u v
-          simp only [M, N, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.id_apply]
-        have hM : M w = 0 :=
-          (LinearMap.congr_fun hMN (e x)).trans (hsep₂ a b)
-        calc
-          _ = TensorProduct.comm ℂ V₀ (V i) (M w) := TensorProduct.map_comm _ _ _
-          _ = 0 := by rw [hM, map_zero]
-      exact swap.map_eq_zero_iff.mp hswap
-    exact e.map_eq_zero_iff.mp
-      (tensor_map_left_eq_zero_of_evaluations (E := U i) F hF (e x) hleft)
+  classical
+  obtain ⟨S, y, hS, rfl⟩ : ∃ (S : ∀ i, Submodule ℂ (U i)) (y : ⨂[ℂ] i, S i),
+      (∀ i, FiniteDimensional ℂ (S i)) ∧ PiTensorProduct.mapIncl S y = x := by
+    clear hz
+    induction x using PiTensorProduct.induction_on with
+    | smul_tprod z v =>
+      refine ⟨fun i ↦ ℂ ∙ v i, z • PiTensorProduct.tprod ℂ (fun i ↦
+        ⟨v i, Submodule.mem_span_singleton_self (v i)⟩), fun i ↦ inferInstance, ?_⟩
+      rw [map_smul, PiTensorProduct.mapIncl, PiTensorProduct.map_tprod] <;> rfl
+    | add u v hu hv =>
+      obtain ⟨P, u, hP, rfl⟩ := hu
+      obtain ⟨Q, v, hQ, rfl⟩ := hv
+      let (i : ι) : FiniteDimensional ℂ (P i) := hP i
+      let (i : ι) : FiniteDimensional ℂ (Q i) := hQ i
+      let R (i : ι) := P i ⊔ Q i
+      let jP (i : ι) := Submodule.inclusion (show P i ≤ R i from le_sup_left)
+      let jQ (i : ι) := Submodule.inclusion (show Q i ≤ R i from le_sup_right)
+      refine ⟨R, PiTensorProduct.map jP u + PiTensorProduct.map jQ v, fun i ↦ inferInstance, ?_⟩
+      simp only [PiTensorProduct.mapIncl, map_add, ← LinearMap.comp_apply, ← PiTensorProduct.map_comp,
+        jP, jQ, Submodule.subtype_comp_inclusion]
+  let (i : ι) : FiniteDimensional ℂ (S i) := hS i
+  let f (i : ι) (w : A i × Module.Dual ℂ (V i)) : Module.Dual ℂ (S i) :=
+    w.2.comp ((ev i w.1).comp (S i).subtype)
+  have hspan (i : ι) : Submodule.span ℂ (Set.range (f i)) = ⊤ := by
+    let P := Submodule.span ℂ (Set.range (f i))
+    have hP : P.dualCoannihilator = ⊥ := by
+      apply eq_bot_iff.mpr
+      intro u hu
+      rw [Submodule.mem_bot]
+      apply Subtype.ext
+      apply hsep i
+      intro a
+      apply (Module.forall_dual_apply_eq_zero_iff ℂ _).mp
+      intro ℓ
+      exact (Submodule.mem_dualCoannihilator u).mp hu (f i (a, ℓ))
+        (Submodule.subset_span (Set.mem_range_self _))
+    change P = ⊤
+    rw [← Subspace.dualCoannihilator_dualAnnihilator_eq (W := P), hP, Submodule.dualAnnihilator_bot]
+  let b (i : ι) := Module.Basis.ofSpan (hspan i).ge
+  let e : (⨂[ℂ] i, Module.Dual ℂ (S i)) →ₗ[ℂ] ℂ :=
+    (Module.Dual.eval ℂ _ y).comp PiTensorProduct.dualDistrib
+  have he : e = 0 := by
+    apply (Basis.piTensorProduct b).ext
+    intro j
+    choose w hw using fun i ↦ Module.Basis.ofSpan_subset (hspan i).ge
+      (Set.mem_range_self (j i))
+    rw [Basis.piTensorProduct_apply, LinearMap.zero_apply]
+    change PiTensorProduct.dualDistrib (PiTensorProduct.tprod ℂ (fun i ↦ b i (j i))) y = 0
+    rw [show (fun i ↦ b i (j i)) = (fun i ↦ f i (w i)) from funext fun i ↦ (hw i).symm]
+    simp only [PiTensorProduct.dualDistrib, LinearMap.comp_apply, LinearMap.compRight_apply,
+      PiTensorProduct.piTensorHomMap_tprod_eq_map]
+    have hz' : PiTensorProduct.map (fun i ↦ (ev i (w i).1).comp (S i).subtype) y = 0 := by
+      rw [PiTensorProduct.map_comp, LinearMap.comp_apply]
+      exact hz (fun i ↦ (w i).1)
+    letI := Fintype.ofFinite ι
+    change (PiTensorProduct.constantBaseRingEquiv ι ℂ)
+      (PiTensorProduct.map (fun i ↦ f i (w i)) y) = 0
+    rw [PiTensorProduct.map_comp, LinearMap.comp_apply, hz', map_zero, map_zero]
+  have hy : y = 0 := (Module.forall_dual_apply_eq_zero_iff ℂ y).mp fun ℓ ↦ by
+    obtain ⟨z, rfl⟩ := (PiTensorProduct.dualDistribEquiv (R := ℂ) (M := fun i ↦ S i)).surjective ℓ
+    exact DFunLike.congr_fun he z
+  rw [hy, map_zero]
 
 section Pointwise
 
-variable {ι : Type*} {G B V : ι → Type*}
-  [∀ i, Group (G i)] [∀ i, Group (B i)]
+variable {ι W : Type*} {G B K V : ι → Type*}
+  [∀ i, Group (G i)] [∀ i, Group (B i)] [∀ i, Group (K i)]
   [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
-  (φ : ∀ i, B i →* G i) (σ : ∀ i, Representation ℂ (B i) (V i))
+  [AddCommGroup W] [Module ℂ W]
+  (φ : ∀ i, B i →* G i) (k : ∀ i, K i →* G i)
+  (σ : ∀ i, Representation ℂ (B i) (V i))
+  (τ : Representation ℂ (∀ i, B i) W)
+  (a : Representation.Equiv (externalPiTensorProduct σ) τ)
 
-local notation "P" => externalPiTensorProduct (fun i ↦ coind (φ i) (σ i))
-local notation "Q" => coind (MonoidHom.piMap φ) (externalPiTensorProduct σ)
-local notation "W" i => coindV (φ i) (σ i)
-local notation "Q₀" => coindV (MonoidHom.piMap φ) (externalPiTensorProduct σ)
+local notation "P" => externalPiTensorProduct (fun i ↦ MonoidHom.comp (coind (φ i) (σ i)) (k i))
+local notation "Q" => MonoidHom.comp (coind (MonoidHom.piMap φ) τ) (MonoidHom.piMap k)
+local notation "F" i => coindV (φ i) (σ i)
 
-private def evalPiCoinduced (g : ∀ i, G i) :
-    MultilinearMap ℂ (fun i ↦ W i) (⨂[ℂ] i, V i) :=
-  (PiTensorProduct.tprod ℂ).compLinearMap (fun i ↦
-    (LinearMap.proj (g i)).comp (W i).subtype)
+private def evalPiCoinduced (x : ∀ i, G i) : MultilinearMap ℂ (fun i ↦ F i) W :=
+  a.toLinearEquiv.toLinearMap.compMultilinearMap <|
+    (PiTensorProduct.tprod ℂ).compLinearMap (fun i ↦ (LinearMap.proj (x i)).comp (F i).subtype)
 
-private def coinducedPiProductMultilinear : MultilinearMap ℂ (fun i ↦ W i) Q₀ where
-  toFun f := ⟨fun g ↦ evalPiCoinduced φ σ g f, fun b g ↦ by
-    change PiTensorProduct.tprod ℂ (fun i ↦ (f i).val (φ i (b i) * g i)) =
-      PiTensorProduct.map (fun i ↦ σ i (b i)) (PiTensorProduct.tprod ℂ (fun i ↦ (f i).val (g i)))
-    rw [PiTensorProduct.map_tprod]
-    exact congrArg (PiTensorProduct.tprod ℂ) (funext fun i ↦ (f i).property (b i) (g i))⟩
-  map_update_add' := by
-    intro _ x i f h
-    exact Subtype.ext (funext fun g ↦ (evalPiCoinduced φ σ g).map_update_add x i f h)
-  map_update_smul' := by
-    intro _ x i c f
-    exact Subtype.ext (funext fun g ↦ (evalPiCoinduced φ σ g).map_update_smul x i c f)
+private def piCoinducedMultilinear :
+    MultilinearMap ℂ (fun i ↦ F i) (coindV (MonoidHom.piMap φ) τ) where
+  toFun f := ⟨fun x ↦ evalPiCoinduced φ σ τ a x f, fun b x ↦ by
+    change a (PiTensorProduct.tprod ℂ (fun i ↦ (f i).val (φ i (b i) * x i))) =
+      τ b (a (PiTensorProduct.tprod ℂ (fun i ↦ (f i).val (x i))))
+    calc
+      _ = a (PiTensorProduct.tprod ℂ (fun i ↦ σ i (b i) ((f i).val (x i)))) :=
+        congrArg (fun v ↦ a (PiTensorProduct.tprod ℂ v))
+          (funext fun i ↦ (f i).property (b i) (x i))
+      _ = _ := by
+        rw [← PiTensorProduct.map_tprod (fun i ↦ σ i (b i)) (fun i ↦ (f i).val (x i))]
+        exact a.toIntertwiningMap.isIntertwining _ _ b _⟩
+  map_update_add' x i f h :=
+    Subtype.ext (funext fun g ↦ (evalPiCoinduced φ σ τ a g).map_update_add x i f h)
+  map_update_smul' x i c f :=
+    Subtype.ext (funext fun g ↦ (evalPiCoinduced φ σ τ a g).map_update_smul x i c f)
 
-/-- The tensor of the values of equivariant functions defines an
-intertwiner to the induced functions of the product group.
+/-- Pointwise tensor evaluation in the prescribed inducing coefficients
+intertwines the compact actions.
 
 Blueprint: unitary_shimura.tensor_product_irreducibility
 -/
-def coinducedPiProductIntertwiner : Representation.IntertwiningMap P Q :=
-  ⟨PiTensorProduct.lift (coinducedPiProductMultilinear φ σ), fun g ↦ by
+def pointwisePiCoinducedMap : Representation.IntertwiningMap P Q :=
+  ⟨PiTensorProduct.lift (piCoinducedMultilinear φ σ τ a), fun u ↦ by
     apply PiTensorProduct.ext
     apply MultilinearMap.ext
     intro f
-    change PiTensorProduct.lift _ (PiTensorProduct.map (fun i ↦ coind (φ i) (σ i) (g i))
-        (PiTensorProduct.tprod ℂ f)) = Q g (PiTensorProduct.lift _ (PiTensorProduct.tprod ℂ f))
+    change PiTensorProduct.lift _ (PiTensorProduct.map (fun i ↦ coind (φ i) (σ i) (k i (u i)))
+        (PiTensorProduct.tprod ℂ f)) = Q u (PiTensorProduct.lift _ (PiTensorProduct.tprod ℂ f))
     rw [PiTensorProduct.map_tprod, PiTensorProduct.lift.tprod, PiTensorProduct.lift.tprod]
     rfl⟩
 
-/-- The induced tensor intertwiner evaluates on pure tensors by the
-tensor of the individual function values.
+/-- On pure tensors, the intertwiner is pointwise evaluation followed by
+the equivalence of the inducing coefficients.
 
 Blueprint: unitary_shimura.tensor_product_irreducibility
 -/
-theorem coinducedPiProductIntertwiner_tprod (f : ∀ i, W i) (x : ∀ i, G i) :
-    (coinducedPiProductIntertwiner φ σ (PiTensorProduct.tprod ℂ f)).val x =
-      PiTensorProduct.tprod ℂ (fun i ↦ (f i).val (x i)) := by
-  change (PiTensorProduct.lift (coinducedPiProductMultilinear φ σ) (PiTensorProduct.tprod ℂ f)).val x =
-    _
-  rw [PiTensorProduct.lift.tprod]
-  rfl
-
-/-- For finitely many factors, pointwise tensor evaluation is injective
-on the tensor product of the equivariant-function spaces.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-theorem coinducedPiProductIntertwiner_injective [Finite ι] :
-    Function.Injective (coinducedPiProductIntertwiner φ σ) := by
-  let T := (coinducedPiProductIntertwiner φ σ).toLinearMap
-  change Function.Injective T
-  intro u v huv
-  apply sub_eq_zero.mp
-  let f := u - v
-  change f = 0
-  have hf : T f = 0 := by
-    change T (u - v) = 0
-    rw [map_sub, huv, sub_self]
-  let ev (i : ι) (x : G i) : (W i) →ₗ[ℂ] V i := (LinearMap.proj x).comp (W i).subtype
-  have hsep (i : ι) (u : W i) (hu : ∀ x, ev i x u = 0) : u = 0 :=
-    Subtype.ext (funext hu)
-  refine piTensor_map_eq_zero_of_evaluations ev hsep f ?_
-  intro x
-  let ex : Q₀ →ₗ[ℂ] (⨂[ℂ] i, V i) := (LinearMap.proj x).comp (Q₀).subtype
-  have he : PiTensorProduct.map (fun i ↦ ev i (x i)) = ex.comp T := by
-    apply PiTensorProduct.ext
-    apply MultilinearMap.ext
-    intro u
-    simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, PiTensorProduct.map_tprod]
-    exact (coinducedPiProductIntertwiner_tprod φ σ u x).symm
-  rw [he, LinearMap.comp_apply, hf, map_zero]
+theorem pointwisePiCoinducedMap_tprod (f : ∀ i, F i) (x : ∀ i, G i) :
+    (pointwisePiCoinducedMap φ k σ τ a (PiTensorProduct.tprod ℂ f)).val x =
+      a (PiTensorProduct.tprod ℂ (fun i ↦ (f i).val (x i))) := by
+  exact congrArg (fun g : coindV (MonoidHom.piMap φ) τ ↦ g.val x)
+    (PiTensorProduct.lift.tprod (φ := piCoinducedMultilinear φ σ τ a) f)
 
 end Pointwise
-
-/-- A family of intertwiners gives the tensor of the intertwiners between
-the external actions.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-def externalPiTensorProductMap {ι : Type*} {K U V : ι → Type*}
-    [∀ i, Group (K i)] [∀ i, AddCommGroup (U i)] [∀ i, Module ℂ (U i)]
-    [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
-    {ρ : ∀ i, Representation ℂ (K i) (U i)} {τ : ∀ i, Representation ℂ (K i) (V i)}
-    (f : ∀ i, (ρ i).IntertwiningMap (τ i)) :
-    (externalPiTensorProduct ρ).IntertwiningMap (externalPiTensorProduct τ) :=
-  ⟨PiTensorProduct.map (fun i ↦ (f i).toLinearMap), fun k ↦ by
-    apply PiTensorProduct.ext
-    apply MultilinearMap.ext
-    intro x
-    change PiTensorProduct.map (fun i ↦ (f i).toLinearMap)
-        (PiTensorProduct.map (fun i ↦ ρ i (k i)) (PiTensorProduct.tprod ℂ x)) =
-      PiTensorProduct.map (fun i ↦ τ i (k i))
-        (PiTensorProduct.map (fun i ↦ (f i).toLinearMap) (PiTensorProduct.tprod ℂ x))
-    simp only [PiTensorProduct.map_tprod]
-    exact congrArg (PiTensorProduct.tprod ℂ)
-      (funext fun i ↦ (f i).isIntertwining _ _ (k i) (x i))⟩
 
 end Langlands.RealCoveringGroups

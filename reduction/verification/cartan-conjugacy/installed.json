@@ -1,0 +1,20 @@
+{
+  "OriginalCartanInvolutionConjugacy": {
+    "baseline_sha256": "531e1431d4e26eecf24b906c72a8b2ce319d9790dc616def4740baf0bd94db72",
+    "before_stage_sha256": "9a1e8459c9d95bd10735325f8686239e50f1ce15ff23eeb667c371ad754a69b9",
+    "current_sha256": "51680f3accaa10e51dae8e758544d4def9a7e5037d99b9c9faa1dbe9826d9c68",
+    "net_physical_lines": -38
+  },
+  "OriginalFixedCartanConjugacy": {
+    "baseline_sha256": "55364ce0e3f15083f7703e47cf454dc6998bb42ea4e4cb1271538b016cbedaa0",
+    "before_stage_sha256": "3daa41f406edb09b516399ac31938551186b3fbcac03a1f3aacb666538abcfb9",
+    "current_sha256": "3e1d8862625390eb866ff8935bbf8782bee742f5d4807d50b6cbc7ac48e114f8",
+    "net_physical_lines": 116
+  },
+  "OriginalReductiveCartanConjugacy": {
+    "baseline_sha256": "8bcca1914c6627460b13f37e7c0a0fbe89fb9868d9c6a2cef692c6114906a325",
+    "before_stage_sha256": "b18845ad72501344726c5dec87dbb200d89ceb329991c6cebae70976b68600a3",
+    "current_sha256": "e609e794b6e7b2922e1322cca95f512eb3828353b4f8c353227cfcce362d34a7",
+    "net_physical_lines": 37
+  }
+}

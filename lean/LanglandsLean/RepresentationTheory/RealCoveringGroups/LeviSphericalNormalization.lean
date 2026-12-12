@@ -14,9 +14,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Group G] [TopologicalSpace G] [ChartedSpace E G] :
@@ -117,7 +114,7 @@ theorem sphericalComplementarySeries_eq_of_borel_normalizations
       rw [c₂.symm_apply_apply]
     intro b
     exact (originalBorel_vectorCharacters_eq_of_cartan_differentials
-      𝓘(ℝ, EB) ρ hρ hρd i hi a H₁ himage log₁ log₂ hs₁ hs₂ eA hdiff b).symm
+      𝓘(ℝ, EB) i hi a H₁ himage log₁ log₂ hs₁ hs₂ eA hdiff b).symm
   rw [hroots]
   intro P Q addP addQ
   let := addP

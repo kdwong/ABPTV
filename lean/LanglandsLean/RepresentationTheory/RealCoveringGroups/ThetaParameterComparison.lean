@@ -139,6 +139,42 @@ private theorem not_mem_rho_squares {s : ℕ} {r : ℝ}
     have hi0 : (0 : ℝ) ≤ i.val := Nat.cast_nonneg _
     linarith
 
+private theorem rho_length_le_of_coordinateSquares_eq {n a b : ℕ}
+    (ν : Fin n → ℂ) (U : Multiset ℂ)
+    (hν : ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (b : ℝ) - 1 / 2)
+    (h : U + coordinateSquares (rhoCoordinates a) =
+      coordinateSquares ν + coordinateSquares (rhoCoordinates b)) : a ≤ b := by
+  by_contra! hba
+  have ha : 0 < a := by omega
+  have hlt : (b : ℝ) < a := by exact_mod_cast hba
+  have ha₀ : 0 ≤ (a : ℝ) - 1 / 2 := by
+    have : (1 : ℝ) ≤ a := by exact_mod_cast ha
+    linarith
+  have hmem : (((a : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
+      U + coordinateSquares (rhoCoordinates a) :=
+    Multiset.mem_add.mpr (Or.inr (rho_square_mem a ha))
+  rw [h] at hmem
+  have hnot := not_mem_rho_squares (s := b)
+    (by linarith : (b : ℝ) - 1 / 2 < (a : ℝ) - 1 / 2) ha₀
+  have hbound := real_bound_of_square_mem ν ((b : ℝ) - 1 / 2) ((a : ℝ) - 1 / 2)
+    ha₀ hν ((Multiset.mem_add.mp hmem).resolve_right hnot)
+  linarith
+
+/-- A bound below the chosen auxiliary rank and the metaplectic bound
+force equality of ranks. The original parameter need not satisfy an
+orthogonal unitarity bound. -/
+theorem theta_auxiliary_rank_eq_of_real_bound {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤ n + m)
+    (ν : Fin n → ℂ) (lam : Fin l → ℂ)
+    (hν : ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (m : ℝ) - 1 / 2)
+    (hlam : ∀ i, (lam i).im = 0 → |(lam i).re| ≤ (l : ℝ) - 1 / 2)
+    (hchar : coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) =
+      coordinateSquares ν + coordinateSquares (rhoCoordinates m)) : l = n := by
+  have h₁ := rho_length_le_of_coordinateSquares_eq ν (coordinateSquares lam) hν hchar
+  have hl' : (l : ℝ) ≤ (n + m - l : ℕ) := by exact_mod_cast (by omega : l ≤ n + m - l)
+  have h₂ := rho_length_le_of_coordinateSquares_eq lam (coordinateSquares ν)
+    (fun i hi ↦ (hlam i hi).trans (by linarith)) hchar.symm
+  omega
+
 /-- Facts 0(a) and 0(b), together with the infinitesimal-character equality,
 force the auxiliary rank in Li's theorem to be the original rank.
 Only real coordinates are bounded; nonreal coordinates remain unrestricted.
@@ -151,101 +187,9 @@ theorem theta_auxiliary_rank_eq {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤
     (hlam : ∀ i, (lam i).im = 0 → |(lam i).re| ≤ (l : ℝ) - 1 / 2)
     (hchar : coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) =
       coordinateSquares ν + coordinateSquares (rhoCoordinates m)) : l = n := by
-  have hnl : n ≤ l := by
-    by_contra h
-    have hln : l < n := by omega
-    have hsm : m < n + m - l := by omega
-    have hs : 0 < n + m - l := by omega
-    have hmem : ((((n + m - l : ℕ) : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
-        coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) :=
-      Multiset.mem_add.mpr (Or.inr (rho_square_mem (n + m - l) hs))
-    rw [hchar] at hmem
-    have hcast : (m : ℝ) < (n + m - l : ℕ) := by exact_mod_cast hsm
-    have h0 : 0 ≤ (n + m - l : ℕ) - (1 / 2 : ℝ) := by
-      have : (1 : ℝ) ≤ (n + m - l : ℕ) := by exact_mod_cast hs
-      linarith
-    have hnot := not_mem_rho_squares (s := m) (by linarith :
-      (m : ℝ) - 1 / 2 < (n + m - l : ℕ) - (1 / 2 : ℝ)) h0
-    have hbound := real_bound_of_square_mem ν ((n : ℝ) - 1 / 2)
-      ((n + m - l : ℕ) - (1 / 2 : ℝ)) h0 hν
-      ((Multiset.mem_add.mp hmem).resolve_right hnot)
-    have hnm : (n : ℝ) ≤ m := by exact_mod_cast (by omega : n ≤ m)
-    linarith
-  have hln : l ≤ n := by
-    by_contra h
-    have hnl' : n < l := by omega
-    have hlm : l < m := by omega
-    have hsm : n + m - l < m := by omega
-    have hm0 : 0 < m := by omega
-    have hmem : ((((m : ℕ) : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
-        coordinateSquares ν + coordinateSquares (rhoCoordinates m) :=
-      Multiset.mem_add.mpr (Or.inr (rho_square_mem m hm0))
-    rw [← hchar] at hmem
-    have hcast : (n + m - l : ℕ) < (m : ℝ) := by exact_mod_cast hsm
-    have h0 : 0 ≤ (m : ℝ) - 1 / 2 := by
-      have : (1 : ℝ) ≤ m := by exact_mod_cast hm0
-      linarith
-    have hnot := not_mem_rho_squares (s := n + m - l) (by linarith :
-      (n + m - l : ℕ) - (1 / 2 : ℝ) < (m : ℝ) - 1 / 2) h0
-    have hbound := real_bound_of_square_mem lam ((l : ℝ) - 1 / 2)
-      ((m : ℝ) - 1 / 2) h0 hlam
-      ((Multiset.mem_add.mp hmem).resolve_right hnot)
-    have hlm' : (l : ℝ) < m := by exact_mod_cast hlm
-    linarith
-  omega
-
-/-- A bound below the chosen auxiliary rank and the metaplectic bound
-force equality of ranks. The original parameter need not satisfy an
-orthogonal unitarity bound. -/
-theorem theta_auxiliary_rank_eq_of_real_bound {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤ n + m)
-    (ν : Fin n → ℂ) (lam : Fin l → ℂ)
-    (hν : ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (m : ℝ) - 1 / 2)
-    (hlam : ∀ i, (lam i).im = 0 → |(lam i).re| ≤ (l : ℝ) - 1 / 2)
-    (hchar : coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) =
-      coordinateSquares ν + coordinateSquares (rhoCoordinates m)) : l = n := by
-  have hnl : n ≤ l := by
-    by_contra h
-    have hln : l < n := by omega
-    have hsm : m < n + m - l := by omega
-    have hs : 0 < n + m - l := by omega
-    have hmem : ((((n + m - l : ℕ) : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
-        coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) :=
-      Multiset.mem_add.mpr (Or.inr (rho_square_mem (n + m - l) hs))
-    rw [hchar] at hmem
-    have hcast : (m : ℝ) < (n + m - l : ℕ) := by exact_mod_cast hsm
-    have h0 : 0 ≤ (n + m - l : ℕ) - (1 / 2 : ℝ) := by
-      have : (1 : ℝ) ≤ (n + m - l : ℕ) := by exact_mod_cast hs
-      linarith
-    have hnot := not_mem_rho_squares (s := m) (by linarith :
-      (m : ℝ) - 1 / 2 < (n + m - l : ℕ) - (1 / 2 : ℝ)) h0
-    have hbound := real_bound_of_square_mem ν ((m : ℝ) - 1 / 2)
-      ((n + m - l : ℕ) - (1 / 2 : ℝ)) h0 hν
-      ((Multiset.mem_add.mp hmem).resolve_right hnot)
-    have hnm : (n : ℝ) ≤ m := by exact_mod_cast (by omega : n ≤ m)
-    linarith
-  have hln : l ≤ n := by
-    by_contra h
-    have hnl' : n < l := by omega
-    have hlm : l < m := by omega
-    have hsm : n + m - l < m := by omega
-    have hm0 : 0 < m := by omega
-    have hmem : ((((m : ℕ) : ℝ) - 1 / 2 : ℝ) : ℂ) ^ 2 ∈
-        coordinateSquares ν + coordinateSquares (rhoCoordinates m) :=
-      Multiset.mem_add.mpr (Or.inr (rho_square_mem m hm0))
-    rw [← hchar] at hmem
-    have hcast : (n + m - l : ℕ) < (m : ℝ) := by exact_mod_cast hsm
-    have h0 : 0 ≤ (m : ℝ) - 1 / 2 := by
-      have : (1 : ℝ) ≤ m := by exact_mod_cast hm0
-      linarith
-    have hnot := not_mem_rho_squares (s := n + m - l) (by linarith :
-      (n + m - l : ℕ) - (1 / 2 : ℝ) < (m : ℝ) - 1 / 2) h0
-    have hbound := real_bound_of_square_mem lam ((l : ℝ) - 1 / 2)
-      ((m : ℝ) - 1 / 2) h0 hlam
-      ((Multiset.mem_add.mp hmem).resolve_right hnot)
-    have hlm' : (l : ℝ) < m := by exact_mod_cast hlm
-    linarith
-  omega
-
+  have hnm : (n : ℝ) ≤ m := by exact_mod_cast (by omega : n ≤ m)
+  exact theta_auxiliary_rank_eq_of_real_bound hm hl ν lam
+    (fun i hi ↦ (hν i hi).trans (by linarith)) hlam hchar
 
 open scoped BigOperators
 

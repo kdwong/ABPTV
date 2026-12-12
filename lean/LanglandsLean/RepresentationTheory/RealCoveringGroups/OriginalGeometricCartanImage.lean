@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompactImage
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanIdentification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanImageAssembly
@@ -25,30 +26,17 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance originalFullGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalFullGeometryGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalFullGeometryTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalFullGeometryTopologicalGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : IsTopologicalGroup (S ⟶ Y.X) :=
-  realPoints_isTopologicalGroup (G := Y.X.left)
-local instance originalFullGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalFullGeometryChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalFullGeometryLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalFullGeometryT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalFullGeometrySmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalFullGeometryOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalFullGeometryGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalFullGeometryTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalFullGeometryTopologicalGroup := fun Y ↦ @RealGroupPoints.topologicalGroup Y
+abbrev originalFullGeometrySmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalFullGeometryChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalFullGeometryLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalFullGeometryT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalFullGeometryOver originalFullGeometryGrp
+  originalFullGeometryTopology originalFullGeometryTopologicalGroup originalFullGeometrySmooth
+  originalFullGeometryChartedSpace originalFullGeometryLieGroup originalFullGeometryT2Space
 local instance originalFullGeometryAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

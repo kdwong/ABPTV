@@ -22,9 +22,6 @@ variable {E H G F J K V : Type*}
   [ChartedSpace J K] [LieGroup IK ∞ K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-local instance compactWeylCovarianceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "𝔩" => GroupLieAlgebra I G
 local notation "𝔤" => ℂ ⊗[ℝ] GroupLieAlgebra I G

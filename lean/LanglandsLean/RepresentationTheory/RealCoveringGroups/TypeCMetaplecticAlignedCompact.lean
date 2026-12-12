@@ -26,8 +26,6 @@ local notation "M" => Matrix (J ⊕ J) (J ⊕ J) ℝ
 local notation "𝔤" => GroupLieAlgebra I G
 local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp J ℝ
 
-local instance metaplecticAlignedCompactRegularity : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1900000 in

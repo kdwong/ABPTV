@@ -21,9 +21,6 @@ local instance (priority := 2000) referenceMatrixTopology : TopologicalSpace M :
   let n : NormedAddCommGroup M := inferInstance
   n.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 local instance referenceMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ _
-local instance referenceMatrixRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 private def inverseTransposeUnit (x : Mˣ) : Mˣ where
   val := (↑x⁻¹ : M)ᵀ

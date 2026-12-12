@@ -185,50 +185,18 @@ theorem finrank_invariants_eq_one_of_subquotient [IsTopologicalGroup K] [T2Space
     {τ : Representation ℂ K Q} (p : σ.IntertwiningMap τ) (hp : Function.Surjective p)
     (hdim : Module.finrank ℂ ρ.invariants = 1) (w₀ : τ.invariants) (hw₀ : w₀ ≠ 0) :
     Module.finrank ℂ τ.invariants = 1 := by
-  let μ := Representation.trivial ℂ K ℂ
-  have hμ : IsSmoothFiniteRepresentation (I := I) (inferInstance : Module.Finite ℂ ℂ) μ :=
-    (isSmoothFiniteRepresentation_iff_contMDiff _ μ (LinearEquiv.refl ℂ ℂ)).mpr
-      (fun v ↦ by simpa only [μ, Representation.trivial_apply, Module.End.one_apply,
-        LinearEquiv.refl_apply] using (contMDiff_const (c := v)))
-  have hσ := hρ.of_injective j hj
-  have hsurj (w : τ.invariants) : ∃ v : σ.invariants, p (v : W) = (w : Q) := by
-    let f : μ.IntertwiningMap τ :=
-      ⟨(LinearMap.id : ℂ →ₗ[ℂ] ℂ).smulRight (w : Q), fun k ↦ by
-        apply LinearMap.ext
-        intro c
-        change c • (w : Q) = τ k (c • (w : Q))
-        rw [map_smul, w.property k]⟩
-    obtain ⟨a, ha⟩ := exists_intertwining_lift_of_smoothLocallyFinite hμ hσ p hp f
-    have ha₁ (k : K) : σ k (a 1) = a 1 := by
-      simpa only [μ, Representation.trivial_apply, Module.End.one_apply] using
-        (a.isIntertwining μ σ k (1 : ℂ)).symm
-    refine ⟨⟨a 1, ha₁⟩, (ha 1).trans ?_⟩
-    change (1 : ℂ) • (w : Q) = w
-    exact one_smul _ _
-  let lift (v : σ.invariants) : ρ.invariants := ⟨j (v : W), fun k ↦ by
-    rw [← j.isIntertwining σ ρ, v.property k]⟩
-  obtain ⟨v₀, hv₀⟩ := hsurj w₀
-  have hv : lift v₀ ≠ 0 := by
-    intro h
-    have hzero := congrArg (fun x : ρ.invariants ↦ (x : V)) h
-    change j (v₀ : W) = 0 at hzero
-    have h' : j (v₀ : W) = j 0 := by
-      rw [map_zero]
-      exact hzero
-    apply hw₀
-    apply Subtype.ext
-    change (w₀ : Q) = 0
-    rw [← hv₀, hj h', map_zero]
-  apply (finrank_eq_one_iff_of_nonzero' w₀ hw₀).mpr
-  intro w
-  obtain ⟨v, h⟩ := hsurj w
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (lift v₀) hv).mp hdim (lift v)
-  refine ⟨c, Subtype.ext ?_⟩
-  have he : c • (v₀ : W) = (v : W) := by
-    apply hj
-    rw [map_smul]
-    exact congrArg (fun x : ρ.invariants ↦ (x : V)) hc
-  change c • (w₀ : Q) = (w : Q)
-  rw [← hv₀, ← map_smul, he, h]
+  have hσ := semisimpleCompactAction_of_injective
+    (isSemisimpleRepresentation_of_smoothLocallyFinite ρ hρ) j hj
+  obtain ⟨s, hs⟩ := exists_intertwining_lift_of_semisimple hσ p hp (Representation.IntertwiningMap.id τ)
+  let f := j.comp s
+  have hf : Function.Injective f := hj.comp (show Function.LeftInverse p s from hs).injective
+  let F : τ.invariants →ₗ[ℂ] ρ.invariants :=
+    (f.toLinearMap.comp τ.invariants.subtype).codRestrict _ fun x k ↦
+      (f.isIntertwining τ ρ k x).symm.trans (congrArg f (x.property k))
+  have hF : Function.Injective F := fun x y h ↦ Subtype.ext (hf (congrArg Subtype.val h))
+  letI : Module.Finite ℂ ρ.invariants := Module.finite_of_finrank_pos (hdim.symm ▸ Nat.zero_lt_one)
+  letI : Module.Finite ℂ τ.invariants := Module.Finite.of_injective F hF
+  exact Nat.le_antisymm ((LinearMap.finrank_le_finrank_of_injective hF).trans hdim.le)
+    (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨w₀, hw₀⟩)
 
 end Langlands.RealCoveringGroups

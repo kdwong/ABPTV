@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalEndpointCommutatorAssembly
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalCorootLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootPairingComparison
@@ -20,29 +21,22 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-local instance actualEndpointBundleOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance actualEndpointBundleGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance actualEndpointBundleSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-local instance actualEndpointBundleTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance actualEndpointBundleCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev actualEndpointBundleOver := fun G ↦ @RealGroupPoints.over G
+abbrev actualEndpointBundleGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev actualEndpointBundleSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev actualEndpointBundleTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev actualEndpointBundleCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] actualEndpointBundleOver actualEndpointBundleGrp
+  actualEndpointBundleSmooth actualEndpointBundleTopology actualEndpointBundleCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-local instance actualEndpointBundleLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left
-local instance actualEndpointBundleT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :
-    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left
+abbrev actualEndpointBundleLie := fun G ↦ @RealGroupPoints.lieGroup G
+abbrev actualEndpointBundleT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] actualEndpointBundleLie actualEndpointBundleT2
 local instance actualEndpointBundleFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
   infer_instance
-local instance actualEndpointBundleMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (G T : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [IsAffine T.X.left] [Smooth T.X.hom]
@@ -133,15 +127,21 @@ theorem exists_actual_rational_endpoint_bundle
   let : Smooth (T.X.left ↘ Spec R) := ‹Smooth T.X.hom›
   let : Nonempty a.root := ⟨long⟩
   let : (((IsKilling.rootSystem a).restrictScalarsRat)).IsIrreducible := rationalRootPairing_isIrreducible (IsKilling.rootSystem a)
-  let δ := (eA.toLinearMap.restrictScalars ℤ).comp (cocharacterIntegralDifferential T)
+  let Q : RootPairing a.root ℝ (Module.Dual ℝ a) a := IsKilling.rootSystem a
+  let δ : Additive (CocharacterGroup R T) →ₗ[ℤ] a :=
+    (eA.toLinearMap.restrictScalars ℤ).comp (cocharacterIntegralDifferential T)
+  let c₀ (i : a.root) : Additive (CocharacterGroup R T) := Additive.ofMul (c i)
   have hδ : Function.Injective δ :=
     eA.injective.comp (cocharacterIntegralDifferential_injective T)
-  have hδc (i : a.root) : δ (Additive.ofMul (c i)) = (IsKilling.rootSystem a).coroot i :=
-    hcd i
-  obtain ⟨κ, hκ, hκδ, hκc⟩ := exists_actual_rational_coroot_lift
-    (IsKilling.rootSystem a) δ hδ (fun i ↦ Additive.ofMul (c i)) hδc
-  have hκc' (i : a.root) : (κ ((((IsKilling.rootSystem a).restrictScalarsRat)).corootSpanMem ℤ i)).toMul = c i :=
-    congrArg Additive.toMul (hκc i)
+  have hδc (i : a.root) : δ (c₀ i) = Q.coroot i := hcd i
+  have hQ : Q.IsRootSystem := inferInstanceAs ((IsKilling.rootSystem a).IsRootSystem)
+  have hCr : Q.IsCrystallographic := inferInstanceAs ((IsKilling.rootSystem a).IsCrystallographic)
+  have hLift := @exists_actual_rational_coroot_lift a.root (Module.Dual ℝ a) a
+    (Additive (CocharacterGroup R T)) inferInstance inferInstance inferInstance inferInstance
+    inferInstance Q hQ hCr δ hδ c₀ hδc
+  obtain ⟨κ, hκ, hκδ, hκc⟩ := hLift
+  have hκc' (i : a.root) : (κ (Q.restrictScalarsRat.corootSpanMem ℤ i)).toMul = c i :=
+    congrArg (fun x : Additive (CocharacterGroup R T) ↦ x.toMul) (hκc i)
   refine ⟨κ, hκ, hκδ, hκc', ?_, ?_, ?_⟩
   · intro i
     have he := congrArg (fun k : CocharacterGroup R T ↦
@@ -155,7 +155,8 @@ theorem exists_actual_rational_endpoint_bundle
     by_cases h : (IsKilling.rootSystem a).IsG2
     · exact ⟨fun _ ↦ Or.inl h, fun _ ↦ hG2 h i⟩
     · have hn := (IsKilling.rootSystem a).not_isG2_iff_isNotG2.mp h
-      simpa only [h, false_or] using hnotG2 hn i
+      exact ⟨fun hm ↦ Or.inr ((hnotG2 hn i).mp hm),
+        fun hm ↦ (hnotG2 hn i).mpr (hm.resolve_left h)⟩
   · intro i k
     simpa only [rationalRootPairing_pairingIn] using
       commutatorElement_original_endpoints_of_tangent_comparisons G T j hT

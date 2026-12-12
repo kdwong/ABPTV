@@ -31,11 +31,9 @@ local notation "Iₘ" => 𝓘(ℝ, M)
 local notation "Iₖ" => 𝓘(ℝ, ↥(LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)))
 local notation "Iₛ[" j "]" => 𝓘(ℝ, ↥(specialLinearCofactorSpace j))
 
-local instance planeSl2Regularity : LieGroup I₂ (minSmoothness ℝ 3) G₂ :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 local instance planeGeneralLinearRegularity : LieGroup Iₘ (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The original rank-one plane inclusion, with the identity on the
 complement of the plane.

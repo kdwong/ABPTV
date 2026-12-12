@@ -37,10 +37,6 @@ variable {EG HG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [IG.Boundaryless] [Group G] [TopologicalSpace G] [ChartedSpace HG G]
   [LieGroup IG ∞ G] [T2Space G]
 
-local instance rankOneHalfRotationMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 private theorem universalRankOneRotation_eq_map_sl2Rotation
     (φ : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)

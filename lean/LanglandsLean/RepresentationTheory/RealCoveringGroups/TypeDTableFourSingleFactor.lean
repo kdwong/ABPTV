@@ -160,10 +160,6 @@ local instance typeDSingleFactorTensorAddGroup (k : ℕ) : AddCommGroup V[k] :=
 local instance typeDSingleFactorOrbitAddGroup (k : ℕ) (x : V[k]) :
     AddCommGroup ↥(L[k,x]).toSubmodule := Submodule.addCommGroup (R := ℂ) («M» := V[k]) _
 
-local instance typeDSingleFactorLieGroup : LieGroup Iₛ (minSmoothness ℝ 3) O :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option maxHeartbeats 1700000 in
 set_option synthInstance.maxHeartbeats 110000 in

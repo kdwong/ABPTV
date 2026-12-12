@@ -34,9 +34,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
 local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
@@ -72,7 +70,7 @@ local instance petiteParametrizationScalarTower {H : Type*} [Group H] (V : FDRep
     IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 4300000 in
+set_option maxHeartbeats 6000000 in
 set_option synthInstance.maxHeartbeats 60000 in
 /-- The tensor restriction relation determines the bijection on genuine
 petite compact classes and gives the Cartan and contravariant Weyl actions.

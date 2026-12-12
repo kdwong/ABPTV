@@ -15,9 +15,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] realVectorGroupChartedSpace realVectorGroupLieGroup
 
-private instance originalClassicalReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance originalClassicalReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private instance originalClassicalReferenceFinite {E G : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

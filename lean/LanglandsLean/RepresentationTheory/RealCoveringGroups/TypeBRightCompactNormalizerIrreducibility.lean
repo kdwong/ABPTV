@@ -19,10 +19,6 @@ set_option autoImplicit false
 open scoped SpecialOrthogonalCayley
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance rightNormalizerIrreducibilityRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {n : ℕ} {R V : Type*}
   [Group R] [TopologicalSpace R] [IsTopologicalGroup R] [T2Space R] [ConnectedSpace R]

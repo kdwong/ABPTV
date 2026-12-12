@@ -29,9 +29,6 @@ local notation "L" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix 
 local notation "W[" r "]" => (⋀[ℂ]^r (J → ℂ))
 local notation "U[" r "," s "]" => (W[r] ⊗[ℂ] W[s])
 
-local instance orthogonalExteriorCompactLEInfty : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance orthogonalExteriorCompactRegularity : LieGroup I (minSmoothness ℝ 3) K :=
   LieGroup.of_le (n := ∞) ENat.LEInfty.out

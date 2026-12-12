@@ -15,70 +15,21 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiTensorProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviTensorUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviDistinguishedProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedInducingUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductTraces
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviFullFactorUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviSphericalRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanSummandLifts
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviNormalizedProductUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelNormalization
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactRotations
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCartanSelection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactExtensionUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductSelectedUnitarity
   declarations:
     - Langlands.RealCoveringGroups.tensorProductLieAction
     - Langlands.RealCoveringGroups.isUnitarizable_externalTensorProduct_iff
     - Langlands.RealCoveringGroups.exists_piTensorProductInnerProductCore
     - Langlands.RealCoveringGroups.isUnitarizable_externalPiTensorProduct_iff
-    - Langlands.RealCoveringGroups.isUnitarizable_realAction_externalPiTensorProduct_iff
-    - Langlands.RealCoveringGroups.isUnitarizable_iff_of_finiteIndex_pullback_embedding
-    - Langlands.RealCoveringGroups.isUnitarizable_iff_factors_of_finiteIndex_pullback_embedding
-    - Langlands.RealCoveringGroups.isUnitarizable_iff_splitCenter_of_finiteIndex_pullback_embedding
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_finiteIndex_embedding
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_splitCenter_of_productComparison
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_selected_inducing_summand
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_compatible_compact_orbits
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_selected_product_factors
     - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_covering_product
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_levi_covering_product
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_levi_product_of_logarithmic_traces
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_of_fixed_product
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_splitCenter_and_full_factors
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_connected_factors
     - Langlands.RealCoveringGroups.linearLevi_sphericalRestriction_and_complementarySeries_eq
     - Langlands.RealCoveringGroups.factorComplementarySeries_eq_spherical_of_connected_inducing_maps
-    - Langlands.RealCoveringGroups.exists_compatible_normalizedPiProduct_lifts_of_cartan_summand
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_normalized_levi_product
-    - Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe
     - Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe_of_coordinate
-    - Langlands.RealCoveringGroups.leviBorel_logarithm_normalization_of_covering
-    - Langlands.RealCoveringGroups.originalLeviBorel_normalization_on_comap
-    - Langlands.RealCoveringGroups.originalLeviBorel_factor_logarithm_of_cartan_coordinates
-    - Langlands.RealCoveringGroups.originalLinearLeviBorel_factor_logarithm_and_parameter
-    - Langlands.RealCoveringGroups.exists_splitCenter_factorBorel_maps_of_comap
-    - Langlands.RealCoveringGroups.originalLinearLevi_product_factor_logarithms_and_parameters
-    - Langlands.RealCoveringGroups.leviProduct_logarithms_of_borel_cartan_coordinates
-    - Langlands.RealCoveringGroups.originalLevi_fullBorel_logarithm_of_connected_pullback
-    - Langlands.RealCoveringGroups.exists_factorProduct_compactRotation_eq_or_reverse
-    - Langlands.RealCoveringGroups.exists_compactExtension_of_factorProductCartan_coordinate
-    - Langlands.RealCoveringGroups.doubleCoverPullback_projected_rotation_conjugation_of_product
-    - Langlands.RealCoveringGroups.exists_factorProduct_rotationIndices_and_halfTurns
-    - Langlands.RealCoveringGroups.exists_selectedCartanTensor_of_levi_product
-    - Langlands.RealCoveringGroups.originalLevi_cartanCoordinate_eq_second_projection
-    - Langlands.RealCoveringGroups.originalLevi_compactCoordinate_eq_second_projection
-    - Langlands.RealCoveringGroups.exists_fullLeviCartan_coefficient_of_rotationMatch
-    - Langlands.RealCoveringGroups.exists_fullLevi_pseudospherical_factorTypes_of_rotationMatch
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_compact_extensions
-    - Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_of_factor_comparisons
-    - Langlands.RealCoveringGroups.leviProduct_unitarizable_iff_splitCenter_and_full_factors
+    - Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe_of_coordinate
+    - Langlands.RealCoveringGroups.originalLinearLeviBorel_logarithmic_surjective_and_trace
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -247,3 +198,11 @@ compact character trivial on the compact subgroup of the identity component, the
 restriction of Lemma 4.20, under its hypotheses, identifies the same unitarity condition with that
 of the connected spherical factor. The prescribed connected Cartan retraction is determined by its
 composite with the inclusion of the finite Cartan.
+
+The separate specialization to this case is recorded in the reference edition. [exists_compactExtension_of_factorProductCartan_coordinate](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactRotations.lean#L180).
+
+The separate comparison is recorded in the reference edition. [isUnitarizable_realAction_externalPiTensorProduct_iff](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviPiTensorProductUnitarity.lean#L25).
+
+The reference edition records the separate assertions. [isUnitarizableDistinguishedConstituent_iff_of_finiteIndex_embedding](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviDistinguishedProductUnitarity.lean#L44).
+
+For the selected constituent, the projection and inclusion of the finite-index summand preserve both actions. The fixed-product proof therefore compares the invariant forms directly on that summand.

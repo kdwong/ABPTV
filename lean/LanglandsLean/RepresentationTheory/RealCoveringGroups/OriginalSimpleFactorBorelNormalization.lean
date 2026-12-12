@@ -1,14 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelProductFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSpecifiedSphericalComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentFactorization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentIsogeny
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDuality
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearRootData
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsSmoothMatrixRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitTorusPositiveCartan
 
 /-! # The Borel normalization of an original simple Levi factor -/
 
@@ -30,12 +23,11 @@ local notation "SL" => RealCoveringGroup.RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] originalComponentIsogenyOver originalComponentIsogenyGrp
-  originalComponentIsogenyTopology originalComponentIsogenySmooth originalComponentIsogenyAlgebraicGroup
-  originalComponentIsogenyConnected originalComponentIsogenyCharts
-  originalComponentIsogenyLieGroup originalComponentIsogenyT2
-  originalComponentIsogenyRegularity originalComponentIsogenyTopologicalGroup
-  cartanMatrixCompleteSpace cartanMatrixUnitsChartedSpace
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
+  RealGroupPoints.smooth originalComponentIsogenyAlgebraicGroup originalComponentIsogenyConnected
+  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
+  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup cartanMatrixCompleteSpace
+  cartanMatrixUnitsChartedSpace
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 local instance simpleFactorBorel_isAlgClosure : IsAlgClosure ℝ ℂ where
@@ -205,8 +197,8 @@ theorem exists_originalLeviBorelNormalization
     exact congrArg (fun M : Submodule ℝ (Tangent G) ↦ a.toSubmodule ⊔ M)
       (e.iSup_congr (fun _ ↦ rfl))
   have htrace (X : GroupLieAlgebra 𝓘(ℝ, Fin nB → ℝ) Q) :=
-    originalBorel_logarithmic_root_sum_eq_trace_ad 𝓘(ℝ, Fin nB → ℝ) (Chart G)
-      (Q).subtype hBi (hBd 1) ρ hρ hρi a positive c logA hlog hImage' hLogCartan X
+    borel_logarithmic_root_sum_eq_trace_ad 𝓘(ℝ, Fin nB → ℝ) (Chart G)
+      (Q).subtype hBi (hBd 1) a positive c logA hlog hImage' hLogCartan X
   let e := MulEquiv.subgroupCongr (compactCartanIntersection_eq θ Q)
   let m := e.toMonoidHom.comp m₀
   have he : Continuous e := continuous_subtype_val.subtype_mk _
@@ -382,16 +374,12 @@ def originalSimpleFactorBorelRealization
   letI := lK₀
   letI := ha₀
   letI := htri₀
-  have hTor₀ : (homLieDifferential (I := Chart A) (J := Chart G) j).toLinearMap.range =
-      a₀.toSubmodule := by
-    ext X
-    constructor
-    · rintro ⟨Z, rfl⟩
-      exact (heT Z) ▸ (eT Z).property
-    · intro hX
-      obtain ⟨Z, hZ⟩ := eT.surjective ⟨X, hX⟩
-      exact ⟨Z, (heT Z).symm.trans (congrArg Subtype.val hZ)⟩
-  have hCartan : a₀ = a := LieSubalgebra.toSubmodule_injective (hTor₀.symm.trans h.torusImage)
+  have hCartan : a₀ = a := by
+    let d := homLieDifferential (I := Chart A) (J := Chart G) (j)
+    have hd : a₀.toSubmodule.subtype.comp eT.toLinearMap = d := LinearMap.ext heT
+    apply LieSubalgebra.toSubmodule_injective
+    rw [← h.torusImage, ← hd, LinearMap.range_comp_of_range_eq_top _
+      (LinearMap.range_eq_top_of_surjective _ eT.surjective), Submodule.range_subtype]
   subst a₀
   have hfn (α : a.root) : f α ≠ 1 := by
     intro htrivial
@@ -478,60 +466,5 @@ def originalSimpleFactorBorelRealization
 
 end SpecifiedBorel
 
-set_option backward.isDefEq.respectTransparency false in
-set_option cleanup.letToHave false in
-set_option maxHeartbeats 3600000 in
-/-- The positive direction of the geometric Borel may be chosen in
-the prescribed Cartan, since that Cartan is the tangent image of
-the prescribed split torus.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-def originalSimpleFactorBorelDirection
-    (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]
-    (T B : Subobject G) (θ : MulAut (RP G))
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    (hT : IsGeometricMaximalTorus ℝ ℂ G T)
-    (hSplit : IsSplitTorus ℝ (T : Grp (Over S))) (hB : IsGeometricBorelSubgroup ℝ ℂ G B)
-    (hTB : T ≤ B)
-    (hθ : ∃ τ : G ⟶ G, τ ≫ τ = 𝟙 G ∧ (∀ x : RP G, θ x = x ≫ τ.hom.hom) ∧
-      @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
-        {z | z ≫ τ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z})
-    (hA : borelThetaIntersection θ (subgroupSchemePoints G B pt) = subgroupSchemePoints G T pt)
-    (ha : let A := (T : Grp (Over S))
-      let : IsClosedImmersion T.arrow.hom.hom.left := hT.1
-      let : IsAffine A.X.left := isAffine_of_isAffineHom T.arrow.hom.hom.left
-      let : Smooth A.X.hom := hSplit.smooth
-      (homLieDifferential (I := Chart A) (J := Chart G)
-        (realGroupHom T.arrow)).toLinearMap.range = a.toSubmodule) :
-    {Y : a // OriginalSimpleFactorBorelDatum G T B θ a Y} := by
-  classical
-  apply Classical.choice
-  obtain ⟨τ, hτ, hreal, hc⟩ := hθ
-  obtain ⟨a₀, ha₀, Y, c, m, logA, hreg, hGeom⟩ :=
-    exists_original_geometricBorelFactorization G T B hT hSplit hB hTB τ hτ θ hreal hc hA
-  letI := ha₀
-  let A := (T : Grp (Over S))
-  let : IsClosedImmersion T.arrow.hom.hom.left := hT.1
-  let : IsAffine A.X.left := isAffine_of_isAffineHom T.arrow.hom.hom.left
-  let : Smooth A.X.hom := hSplit.smooth
-  obtain ⟨_, _, hBimage, hcY, _, _, _⟩ := hGeom.torusProjection
-  let j := realGroupHom T.arrow
-  let e := (lieAlgebraModelEquiv (I := Chart A) (G := RP A)).toLinearEquiv.trans c.symm
-  have he (X : Tangent A) :
-      (e X : Tangent G) = homLieDifferential (I := Chart A) (J := Chart G) j X :=
-    hcY X
-  have hTor : (homLieDifferential (I := Chart A) (J := Chart G) j).toLinearMap.range =
-      a₀.toSubmodule := by
-    ext X
-    constructor
-    · rintro ⟨Z, rfl⟩
-      exact (he Z) ▸ (e Z).property
-    · intro hX
-      obtain ⟨Z, hZ⟩ := e.surjective ⟨X, hX⟩
-      exact ⟨Z, (he Z).symm.trans (congrArg Subtype.val hZ)⟩
-  have hCartan : a₀ = a := LieSubalgebra.toSubmodule_injective (hTor.symm.trans ha)
-  subst a₀
-  exact ⟨⟨Y, hT, hSplit, hB, hTB, hA, ⟨τ, hτ, hreal, hc⟩, hreg, ha, hBimage⟩⟩
 
 end Langlands.RealCoveringGroups

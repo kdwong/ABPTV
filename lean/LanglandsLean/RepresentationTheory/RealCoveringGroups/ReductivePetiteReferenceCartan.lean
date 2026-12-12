@@ -17,9 +17,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] realVectorGroupChartedSpace realVectorGroupLieGroup
 
-private instance reductiveReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance reductiveReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 local instance (priority := 2000) reductiveReferenceMatrixTopology
     {i : Type*} [Fintype i] [DecidableEq i] : TopologicalSpace (Matrix i i ℝ) :=

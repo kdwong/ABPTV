@@ -25,9 +25,7 @@ local notation "J" => 𝓘(ℝ, T.V)
 local notation "𝔱" => GroupLieAlgebra I T.G
 local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ
 
-private instance semisimpleReferenceRootRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance semisimpleReferenceRootRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 8000000 in

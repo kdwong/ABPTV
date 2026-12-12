@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
@@ -18,28 +19,19 @@ set_option quotPrecheck false
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-local instance originalWeylOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=
-  ⟨X.X.hom⟩
-local instance originalWeylGrp (X : Grp (Over (Spec RR))) :
-    GrpObj (X.X.left.asOver (Spec RR)) := X.grp
-local instance originalWeylSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec RR) := h
-local instance originalWeylTopology (X : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left
-local instance originalWeylCharts (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=
-  realPointsChartedSpace X.X.left
+abbrev originalWeylOver := fun X ↦ @RealGroupPoints.over X
+abbrev originalWeylGrp := fun X ↦ @RealGroupPoints.groupObject X
+abbrev originalWeylSmooth := fun X ↦ @RealGroupPoints.smooth X
+abbrev originalWeylTopology := fun X ↦ @RealGroupPoints.topology X
+abbrev originalWeylCharts := fun X ↦ @RealGroupPoints.charts X
+attribute [local instance] originalWeylOver originalWeylGrp originalWeylSmooth originalWeylTopology
+  originalWeylCharts
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-local instance originalWeylLie (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left
-local instance originalWeylMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-local instance originalWeylT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :
-    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left
+abbrev originalWeylLie := fun X ↦ @RealGroupPoints.lieGroup X
+attribute [local instance] originalWeylLie
+abbrev originalWeylT2 := fun X ↦ @RealGroupPoints.hausdorff X
+attribute [local instance] originalWeylT2
 local instance originalWeylFiniteDimensional (X : Grp (Over (Spec RR)))
     [IsAffine X.X.left] [Smooth X.X.hom] : FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)

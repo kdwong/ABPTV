@@ -22,9 +22,6 @@ local notation "J" => 𝓘(ℝ, V)
 local notation "𝔤" => GroupLieAlgebra I G
 local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ
 
-local instance referenceRootRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance referenceRootFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ E)

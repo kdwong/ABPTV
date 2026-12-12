@@ -41,9 +41,6 @@ local instance (priority := 2000) graphCompactImageMatrixTopology : TopologicalS
 
 local instance graphCompactImageMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance graphCompactImageRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in

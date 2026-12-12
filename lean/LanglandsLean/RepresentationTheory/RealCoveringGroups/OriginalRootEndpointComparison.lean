@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 
 /-!
@@ -16,29 +17,22 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-local instance endpointComparisonOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance endpointComparisonGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance endpointComparisonSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-local instance endpointComparisonTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance endpointComparisonCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev endpointComparisonOver := fun G ↦ @RealGroupPoints.over G
+abbrev endpointComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev endpointComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev endpointComparisonTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev endpointComparisonCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] endpointComparisonOver endpointComparisonGrp endpointComparisonSmooth
+  endpointComparisonTopology endpointComparisonCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-local instance endpointComparisonLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left
-local instance endpointComparisonT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :
-    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left
+abbrev endpointComparisonLie := fun G ↦ @RealGroupPoints.lieGroup G
+abbrev endpointComparisonT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] endpointComparisonLie endpointComparisonT2
 local instance endpointComparisonFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
   infer_instance
-local instance endpointComparisonMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (G T : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [IsAffine T.X.left] [Smooth T.X.hom]

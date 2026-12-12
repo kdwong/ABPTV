@@ -31,9 +31,6 @@ local notation "𝔰𝔩" => SpecialLinear.sl J ℝ
 
 local instance typeAGraphMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance typeAGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2600000 in

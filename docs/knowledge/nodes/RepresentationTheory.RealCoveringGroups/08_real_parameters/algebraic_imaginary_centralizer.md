@@ -16,7 +16,6 @@ uses:
 lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviMaximalTorus
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRealPointCentralizer
   declarations:
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer
@@ -26,7 +25,6 @@ lean:
     - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_splitTorus
     - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_iff_diagonal_blocks
     - Langlands.RealCoveringGroups.mem_algebraicCentralizer_exp_splitTorus
-    - Langlands.RealCoveringGroups.exists_original_splitMaximalTorus_exp_centralizer
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_le_of_splitTorus
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_eq_of_splitTorus
     - Langlands.RealCoveringGroups.exists_splitSubtorus_algebraicCentralizer_exp
@@ -102,3 +100,5 @@ $t\mapsto\exp(te^{\alpha(H)}X)$. Equality of the two curves implies equality of 
 zero, hence $\alpha(H)=0$. The converse follows from the same formula. The
 [[node:unitary_shimura.imaginary_parameter_centralizer|coroot criterion]] identifies this vanishing
 with $\operatorname{Im}\nu(\alpha^\vee)=0$. $\square$
+
+The reference edition states the restriction of the split maximal torus separately. [exists_original_splitMaximalTorus_exp_centralizer](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviMaximalTorus.lean#L40).

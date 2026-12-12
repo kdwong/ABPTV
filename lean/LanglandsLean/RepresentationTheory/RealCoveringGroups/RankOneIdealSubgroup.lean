@@ -19,9 +19,6 @@ variable {E G : Type*}
 local notation "IG" => 𝓘(ℝ, E)
 local notation "𝔤" => GroupLieAlgebra IG G
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If a set spans a Lie subalgebra as a real vector space, the corresponding

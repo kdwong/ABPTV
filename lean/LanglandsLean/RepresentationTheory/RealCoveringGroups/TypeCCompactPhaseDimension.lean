@@ -32,9 +32,6 @@ local notation "β" => (typeCCompactCoordinatePhase (ι := Fin n))
 local notation "Z" => (fun i : Fin n ↦ rootCompactGenerator (I := I) (β i)
   (typeCCompactCoordinatePhase_zero i))
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance : LieGroup I (minSmoothness ℝ 3) ↥(symplecticOrthogonalSubgroup (Fin n)) :=
   LieGroup.of_le (n := ∞) ENat.LEInfty.out

@@ -43,8 +43,6 @@ local notation "F[" χ "," ρ "]" => compactMultiplicityRepresentation (μ := ρ
   (show (scalarCharacterTwist χ triv).comp jM =
     scalarCharacterTwist ((χ).comp jM) (Representation.trivial ℂ ↥M̃ ℂ) from rfl)
 
-local instance metaplecticTableCoverRegularity : LieGroup I (minSmoothness ℝ 3) ↥K̃ :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 local instance metaplecticTableRestrictScalars (W : Type*) [AddCommGroup W] [Module ℂ W] : Module ℝ W :=
   Module.restrictScalars ℝ ℂ W
@@ -126,8 +124,6 @@ local notation "Z" => (fun i : Idx ↦ rootCompactGenerator (I := I₀) (β i)
   (typeCCompactCoordinatePhase_zero i))
 local notation "root" => (symplecticMatrixRootVector (ι := Idx))
 
-local instance metaplecticTableBaseRegularity : LieGroup I₀ (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5500000 in

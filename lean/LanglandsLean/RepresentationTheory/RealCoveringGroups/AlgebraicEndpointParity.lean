@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProjectedCartanSignGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoverRotationMonodromy
@@ -32,24 +33,19 @@ set_option quotPrecheck false
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance endpointParityOver (X : Grp (Over (Spec R))) : X.X.left.Over (Spec R) := ⟨X.X.hom⟩
-local instance endpointParityGrpObj (X : Grp (Over (Spec R))) : GrpObj (X.X.left.asOver (Spec R)) := X.grp
-local instance endpointParitySmooth (X : Grp (Over (Spec R))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec R) := h
-local instance endpointParityTopology (X : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ X.X) :=
-  realPointsTopology X.X.left
-local instance endpointParityCharts (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (S ⟶ X.X) :=
-  realPointsChartedSpace X.X.left
+abbrev endpointParityOver := fun X ↦ @RealGroupPoints.over X
+abbrev endpointParityGrpObj := fun X ↦ @RealGroupPoints.groupObject X
+abbrev endpointParitySmooth := fun X ↦ @RealGroupPoints.smooth X
+abbrev endpointParityTopology := fun X ↦ @RealGroupPoints.topology X
+abbrev endpointParityCharts := fun X ↦ @RealGroupPoints.charts X
+attribute [local instance] endpointParityOver endpointParityGrpObj endpointParitySmooth
+  endpointParityTopology endpointParityCharts
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (S ⟶ Grp.X X)
-local instance endpointParityLieGroup (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    LieGroup (Chart X) ∞ (S ⟶ X.X) := realPoints_lieGroup X.X.left
-local instance endpointParitySmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-local instance endpointParityHausdorff (X : Grp (Over (Spec R))) [IsAffine X.X.left] :
-    T2Space (S ⟶ X.X) := realPoints_t2Space X.X.left
+abbrev endpointParityLieGroup := fun X ↦ @RealGroupPoints.lieGroup X
+attribute [local instance] endpointParityLieGroup
+abbrev endpointParityHausdorff := fun X ↦ @RealGroupPoints.hausdorff X
+attribute [local instance] endpointParityHausdorff
 local instance endpointParityFiniteDimensional (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :
     FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)
