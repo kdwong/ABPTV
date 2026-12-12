@@ -1,0 +1,40 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "started": "2026-11-28T07:06:29.999536+00:00",
+  "ended": "2026-11-28T07:13:37.685550+00:00",
+  "exit_code": 0,
+  "compiled": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalFPPFromLongForm",
+      "source_sha256": "2e4e751a0cec6702119e02d786a4f6cba64ad5fbe225301a9a189106c700281f",
+      "olean_sha256": "a58cc261682e778d99f64adc8e5181c297b15bc46b16470c5c2861ba84bd5aec",
+      "elapsed_seconds": 115.52
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanEigen",
+      "source_sha256": "2620b176c86038f6b8a089196a55d8898e41f52e35136bc59e321530f61d2b7c",
+      "olean_sha256": "c18e2cbb9c6e3d6bef8c20b09b89092b129cb5bd756d907d3d2310d5b1005429",
+      "elapsed_seconds": 56.83
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanMultiplicityRestriction",
+      "source_sha256": "51ad706a0d14f89ba3aba884499b44196a18026aa96a65b4dac877d38794cea3",
+      "olean_sha256": "35e9cd7d82f27fc2c78c895292200a0d7b16be981817906f6b4003e1a1eb76d9",
+      "elapsed_seconds": 60.58
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanRankOne",
+      "source_sha256": "03fb11971d34d0387132f7422c17ece8ff3e42046509f13233efe2ba07b3b65a",
+      "olean_sha256": "1cc55e5ea080b35547c283393e95baac47532a51f7bc7049011dbb039e054c2d",
+      "elapsed_seconds": 63.34
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.SplitLinearFPP",
+      "source_sha256": "8e0145dbc7ea53888d9be6f294fd96c6ae8cb41d5f727e86ffb3ef3d983fd2f2",
+      "olean_sha256": "8cfb3d65d38c8fe64732b408978fc9fbaae75ff7bbc2623f58608f64f5dae853",
+      "elapsed_seconds": 123.28
+    }
+  ],
+  "native_dependencies": 325,
+  "native_dependency_hashes_stable": true
+}

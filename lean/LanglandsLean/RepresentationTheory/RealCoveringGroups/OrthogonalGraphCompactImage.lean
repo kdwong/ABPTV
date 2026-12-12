@@ -33,9 +33,7 @@ local notation "I₀" => ModelWithCorners.prod 𝓘(ℝ, V₀ T) 𝓘(ℝ, V₀ 
 local instance (priority := 2000) orthogonalGraphMatrixTopology : TopologicalSpace M :=
   let n : NormedAddCommGroup M := inferInstance
   n.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-private instance orthogonalGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance orthogonalGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Embed the compact orthogonal product into the matrix units by its two blocks. -/
 def orthogonalProductBlockUnits : Kₘ →* Mˣ :=

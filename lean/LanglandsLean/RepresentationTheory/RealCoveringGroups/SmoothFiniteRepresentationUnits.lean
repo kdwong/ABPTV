@@ -23,9 +23,6 @@ variable {E H G V F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space G] [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-local instance finiteUnitsMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance finiteUnitsComplete : CompleteSpace F := FiniteDimensional.complete ℂ F
 

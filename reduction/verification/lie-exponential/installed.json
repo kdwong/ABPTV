@@ -1,0 +1,14 @@
+{
+  "LieGroupExponential": {
+    "baseline_sha256": "dbda36c4166ae0848c3f53d52a4af275f3ce3b3147a3cec3d57f859fbdc97024",
+    "before_stage_sha256": "dbda36c4166ae0848c3f53d52a4af275f3ce3b3147a3cec3d57f859fbdc97024",
+    "current_sha256": "82e447f2cf0dcf6d72b275921dac1be41b4c55566c99fd58b3cb712d2831ce88",
+    "net_physical_lines": 26
+  },
+  "LieGroupExponentialLocal": {
+    "baseline_sha256": "a7d1be1b6a4e53386149bf5941096764b5161284a8598271d1bf2d5dbb25bb03",
+    "before_stage_sha256": "a14e40f594c2d5eac7e5433add4509487c6122fe6251f80a6bd3dfe99079b3d1",
+    "current_sha256": "487da0416466cb23e3c4e870e297a394bec4414d3076777b14f69b167c108642",
+    "net_physical_lines": 14
+  }
+}

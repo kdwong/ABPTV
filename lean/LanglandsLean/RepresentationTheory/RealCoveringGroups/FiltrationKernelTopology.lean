@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationComponents
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import Mathlib.Topology.Connected.LocallyPathConnected
@@ -27,21 +28,17 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 
-local instance filtrationKernelTopologyOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance filtrationKernelTopologyGrpObj (Q : Grp (Over S)) :
-    GrpObj (Q.X.left.asOver S) := Q.grp
-local instance filtrationKernelTopologyPoints (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
-local instance filtrationKernelTopologyGroup (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    IsTopologicalGroup (pt ⟶ Q.X) := realPoints_isTopologicalGroup (G := Q.X.left)
-local instance filtrationKernelTopologyT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance filtrationKernelTopologySmooth (Q : Grp (Over S)) [h : Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ S) := h
-local instance filtrationKernelTopologyCharts (Q : Grp (Over S)) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] : ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance filtrationKernelTopologyLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] : LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
+abbrev filtrationKernelTopologyOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev filtrationKernelTopologyGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev filtrationKernelTopologyPoints := fun Q ↦ @RealGroupPoints.topology Q
+abbrev filtrationKernelTopologyGroup := fun Q ↦ @RealGroupPoints.topologicalGroup Q
+abbrev filtrationKernelTopologyT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+abbrev filtrationKernelTopologySmooth := fun Q ↦ @RealGroupPoints.smooth Q
+abbrev filtrationKernelTopologyCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev filtrationKernelTopologyLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+attribute [local instance] filtrationKernelTopologyOver filtrationKernelTopologyGrpObj
+  filtrationKernelTopologyPoints filtrationKernelTopologyGroup filtrationKernelTopologyT2
+  filtrationKernelTopologySmooth filtrationKernelTopologyCharts filtrationKernelTopologyLieGroup
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem unipotent_realPoints_topology

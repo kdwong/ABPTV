@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
@@ -22,14 +23,12 @@ set_option maxHeartbeats 1200000
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance cartanFactorsOver (T : Grp (Over (Spec R))) : T.X.left.Over (Spec R) :=
-  ⟨T.X.hom⟩
-local instance cartanFactorsGrpObj (T : Grp (Over (Spec R))) :
-    GrpObj (T.X.left.asOver (Spec R)) := T.grp
-local instance cartanFactorsTopology (T : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ T.X) := realPointsTopology T.X.left
-local instance cartanFactorsTopologicalGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left] :
-    IsTopologicalGroup (S ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)
+abbrev cartanFactorsOver := fun T ↦ @RealGroupPoints.over T
+abbrev cartanFactorsGrpObj := fun T ↦ @RealGroupPoints.groupObject T
+abbrev cartanFactorsTopology := fun T ↦ @RealGroupPoints.topology T
+abbrev cartanFactorsTopologicalGroup := fun T ↦ @RealGroupPoints.topologicalGroup T
+attribute [local instance] cartanFactorsOver cartanFactorsGrpObj cartanFactorsTopology
+  cartanFactorsTopologicalGroup
 local instance cartanFactorsCharts (T : Grp (Over (Spec R))) [IsAffine T.X.left]
     [Smooth (T.X.left ↘ Spec R)] :
     ChartedSpace (Fin (realPointsDimension T.X.left) → ℝ) (S ⟶ T.X) :=

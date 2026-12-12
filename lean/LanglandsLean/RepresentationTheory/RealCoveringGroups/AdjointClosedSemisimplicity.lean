@@ -28,7 +28,7 @@ theorem isSemisimpleModule_of_adjoint_closed
     [FiniteDimensional ℂ V] (A : Subalgebra ℂ (Module.End ℂ V))
     (hadj : ∀ a : A, a.val.adjoint ∈ A) : IsSemisimpleModule A V := by
   let : CompleteSpace V := FiniteDimensional.complete ℂ V
-  constructor
+  refine (isSemisimpleModule_iff A V).2 ⟨?_⟩
   intro P
   let U := P.restrictScalars ℂ
   let Q : Submodule A V := {

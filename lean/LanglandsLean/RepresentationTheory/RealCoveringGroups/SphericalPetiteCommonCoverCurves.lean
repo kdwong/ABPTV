@@ -10,9 +10,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance sphericalPetiteCommonCoverCurvesRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {G H S EL EK EK' ι R X Y : Type*} [Group G] [Group H] [Group S]
   [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL]

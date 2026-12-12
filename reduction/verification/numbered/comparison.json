@@ -1,0 +1,181 @@
+{
+  "equal": true,
+  "declarations": {
+    "Langlands.RealCoveringGroups.IsBorelPositiveSystem": {
+      "equal": true,
+      "changed_fields": [],
+      "kind": "definition",
+      "kernel_type_sha256_before": "e62dc0498723ba9da8a17e0502c591a87013c8d3c01b80607d664d694d9c97fd",
+      "kernel_type_sha256_after": "e62dc0498723ba9da8a17e0502c591a87013c8d3c01b80607d664d694d9c97fd",
+      "universe_parameters": [
+        "u_1"
+      ],
+      "axioms_before": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_after": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_constants": [
+        "AddCommGroup.toAddCommMonoid",
+        "AddCommMonoid.toAddMonoid",
+        "Algebra.id",
+        "Algebra.to_smulCommClass",
+        "CommRing.toCommSemiring",
+        "CommSemiring.toSemiring",
+        "Distrib.toMul",
+        "DistribMulAction.toMulAction",
+        "DivisionRing.toRing",
+        "DivisionSemiring.toSemiring",
+        "Field.toCommRing",
+        "Field.toDivisionRing",
+        "Field.toSemifield",
+        "FiniteDimensional",
+        "Finset",
+        "Finset.instSetLike",
+        "FloorRing.toFloorSemiring",
+        "FloorSemiring.instCharZero",
+        "IsScalarTower.left",
+        "LieAlgebra",
+        "LieAlgebra.IsKilling",
+        "LieAlgebra.IsKilling.rootSystem",
+        "LieAlgebra.toModule",
+        "LieModule.IsTriangularizable",
+        "LieModule.Weight",
+        "LieRing",
+        "LieRing.toAddCommGroup",
+        "LieSubalgebra",
+        "LieSubalgebra.IsCartanSubalgebra",
+        "LieSubalgebra.instIsNilpotentSubtypeMemOfIsCartanSubalgebra",
+        "LieSubalgebra.instModuleSubtypeMemOfIsScalarTower",
+        "LieSubalgebra.instSetLike",
+        "LieSubalgebra.lieAlgebra",
+        "LieSubalgebra.lieModule",
+        "LieSubalgebra.lieRing",
+        "LieSubalgebra.lieRingModule",
+        "LieSubalgebra.root",
+        "LinearMap.addCommGroup",
+        "LinearMap.module",
+        "Membership.mem",
+        "Module.Dual",
+        "Module.toDistribMulAction",
+        "Real",
+        "Real.commRing",
+        "Real.instDivisionRing",
+        "Real.instField",
+        "Real.instFloorRing",
+        "Real.instRing",
+        "Real.linearOrder",
+        "Real.partialOrder",
+        "Ring.toAddCommGroup",
+        "Ring.toSemiring",
+        "RingHom.id",
+        "RootPairing.Base",
+        "Semifield.toCommSemiring",
+        "Semifield.toDivisionSemiring",
+        "Semiring.toAddCommMonoid",
+        "Semiring.toModule",
+        "Semiring.toMonoid",
+        "Semiring.toNonAssocSemiring",
+        "SetLike.instMembership",
+        "Subtype",
+        "instDistribOfSemiring",
+        "instSMulOfMul",
+        "lieAlgebraSelfModule",
+        "lieRingSelfModule"
+      ],
+      "definiens_sha256": "e6ff56991401eedc3a1e881661503da2053941ff6b2dd5a3ef30fed837f3afa0"
+    },
+    "Langlands.RealCoveringGroups.borelThetaIntersection": {
+      "equal": true,
+      "changed_fields": [],
+      "kind": "definition",
+      "kernel_type_sha256_before": "8e2aeffa9ef702e529738e3662f35972981b81d02fa350e2f5daffa8d8003256",
+      "kernel_type_sha256_after": "8e2aeffa9ef702e529738e3662f35972981b81d02fa350e2f5daffa8d8003256",
+      "universe_parameters": [
+        "u_1"
+      ],
+      "axioms_before": [
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_after": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type_constants": [
+        "DivInvMonoid.toMonoid",
+        "Group",
+        "Group.toDivInvMonoid",
+        "Monoid.toMulOneClass",
+        "MulAut",
+        "MulOne.toMul",
+        "MulOneClass.toMulOne",
+        "Subgroup"
+      ],
+      "definiens_sha256": "3b63681c8474f40777f83fba6b4ce2aebf3baddf6117e488c7f4655e23a54448"
+    },
+    "Langlands.RealCoveringGroups.cartanFixedSubgroup": {
+      "equal": true,
+      "changed_fields": [],
+      "kind": "definition",
+      "kernel_type_sha256_before": "85075a1ca434992edf6f226d7c7af97821d7b506461783f9973a484c0f82754c",
+      "kernel_type_sha256_after": "85075a1ca434992edf6f226d7c7af97821d7b506461783f9973a484c0f82754c",
+      "universe_parameters": [
+        "u_1"
+      ],
+      "axioms_before": [
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_after": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type_constants": [
+        "DivInvMonoid.toMonoid",
+        "Group",
+        "Group.toDivInvMonoid",
+        "Monoid.toMulOneClass",
+        "MulAut",
+        "MulOne.toMul",
+        "MulOneClass.toMulOne",
+        "Subgroup"
+      ],
+      "definiens_sha256": "fe687a78e71a31b06bfad47d9799bff848c6b5c8b2d86c593b40e97b4c267a25"
+    },
+    "Langlands.RealCoveringGroups.compactCartanIntersection": {
+      "equal": true,
+      "changed_fields": [],
+      "kind": "definition",
+      "kernel_type_sha256_before": "5bc996297f3ff634c5b2b621eb45b19e0c3c927c1fbec93e635927a90b955eb5",
+      "kernel_type_sha256_after": "5bc996297f3ff634c5b2b621eb45b19e0c3c927c1fbec93e635927a90b955eb5",
+      "universe_parameters": [
+        "u_1"
+      ],
+      "axioms_before": [
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_after": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type_constants": [
+        "DivInvMonoid.toMonoid",
+        "Group",
+        "Group.toDivInvMonoid",
+        "Monoid.toMulOneClass",
+        "MulAut",
+        "MulOne.toMul",
+        "MulOneClass.toMulOne",
+        "Subgroup"
+      ],
+      "definiens_sha256": "2c9b56d3a2c1378a1e10e9ac11bfb70792416012acf4d384a32bc55bff66b99e"
+    }
+  }
+}

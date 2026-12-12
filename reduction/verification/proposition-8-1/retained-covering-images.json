@@ -1,0 +1,52 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "started": "2026-11-28T06:29:44.075440+00:00",
+  "ended": "2026-11-28T06:59:44.528219+00:00",
+  "exit_code": 0,
+  "compiled": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootDatumComparison",
+      "source_sha256": "7671a2b3b9decf7b9583fd400b0f40ffc9e285ee2302d28424f8a5084e0879ee",
+      "olean_sha256": "8a037c5d558b2ab0ff28978b13015b973adc77f04831bc7bdcab4ca901b915d4",
+      "elapsed_seconds": 168.94
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoweightRootDatumPairing",
+      "source_sha256": "5d8f23638a1ab2716cc95182a407dc39177f3ecec21297caebcb00e9d0d2cb1f",
+      "olean_sha256": "0ae540645af83359ada1313697912478cdfa8e9c08edf9f865a0609ab01fb459",
+      "elapsed_seconds": 45.31
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRationalEndpointBundle",
+      "source_sha256": "99c2178ed712c6c282ef34f10c237a6403729c249e0853fce2382d8d27555816",
+      "olean_sha256": "0541b659ee02b4b5850d41034f09481f3db1fd496c614462bef7f81a7e471fcf",
+      "elapsed_seconds": 332.2
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompactImage",
+      "source_sha256": "22e1b4e16b58693ff53febfeb2350509b4d0e9a18e960485a19f68f1af0541ba",
+      "olean_sha256": "58a8468c7e9c6ce864a0b87f0893a0ae83311095263775e326219e6ce0e6e669",
+      "elapsed_seconds": 637.89
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanIdentification",
+      "source_sha256": "ae5e95821f3233e70c94a8244a1436a0efc4d8ade8018fb028815e41ff4a951f",
+      "olean_sha256": "f9771d38552b62be742c375be2242bfbfb102aacfbe91514ff920efdfd821a4b",
+      "elapsed_seconds": 107.22
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCartanImage",
+      "source_sha256": "2a82c43cf4949039313354cd5ef8d9bdc30d49c00eee7c5d875f50b5965bf1b1",
+      "olean_sha256": "a1d2c2d3b1d78fd3c476e16776b134ff85bec767aa5f9a43397a092d47941377",
+      "elapsed_seconds": 261.34
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedOriginalGeometricCartanImages",
+      "source_sha256": "c503c8204e5e10463bbec87c7506f35f815a637a0f7cef41485c409cf545e851",
+      "olean_sha256": "73f6ec0c37ccc72bb8b8876172ceb173e5aca982b5094cdb349399b6aa08ed80",
+      "elapsed_seconds": 238.42
+    }
+  ],
+  "native_dependencies": 276,
+  "native_dependency_hashes_stable": true
+}

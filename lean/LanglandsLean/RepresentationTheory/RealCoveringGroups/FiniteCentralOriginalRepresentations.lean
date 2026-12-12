@@ -18,9 +18,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance centralOriginalRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance (priority := 100) centralOriginalRealModule (W : Type*) [AddCommGroup W] [Module ℂ W] :
     Module ℝ W := Module.restrictScalars ℝ ℂ W

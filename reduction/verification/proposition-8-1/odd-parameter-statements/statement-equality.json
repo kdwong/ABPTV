@@ -1,0 +1,60 @@
+{
+  "equal": true,
+  "declarations": [
+    {
+      "universe_parameters_equal": true,
+      "type_checked_and_definitionally_equal": true,
+      "name": "Langlands.RealCoveringGroups.evenSineKernel_intertwines_lieAction_of_borel_decomposition",
+      "definiens_checked_and_definitionally_equal": true
+    },
+    {
+      "universe_parameters_equal": true,
+      "type_checked_and_definitionally_equal": true,
+      "name": "Langlands.RealCoveringGroups.covering_rankOne_integral_intertwines_lieAction",
+      "definiens_checked_and_definitionally_equal": true
+    },
+    {
+      "universe_parameters_equal": true,
+      "type_checked_and_definitionally_equal": true,
+      "name": "Langlands.RealCoveringGroups.exists_covering_pseudospherical_simple_root_integral_intertwiner",
+      "definiens_checked_and_definitionally_equal": true
+    }
+  ],
+  "original_witnesses_by_name": {
+    "Langlands.RealCoveringGroups.evenSineKernel_intertwines_lieAction_of_borel_decomposition": [
+      "Langlands.RealCoveringGroups.instLEInftyMinSmoothnessRealOfNatWithTopENat_langlandsLean_4"
+    ],
+    "Langlands.RealCoveringGroups.covering_rankOne_integral_intertwines_lieAction": [
+      "Langlands.RealCoveringGroups.instLEInftyMinSmoothnessRealOfNatWithTopENat_langlandsLean_4",
+      "Langlands.RealCoveringGroups.instLieGroupRealProdModelWithCornersSelfMinSmoothnessOfNatWithTopENatRealSLNat_langlandsLean"
+    ],
+    "Langlands.RealCoveringGroups.exists_covering_pseudospherical_simple_root_integral_intertwiner": [
+      "Langlands.RealCoveringGroups.instLEInftyMinSmoothnessRealOfNatWithTopENat_langlandsLean_4",
+      "Langlands.RealCoveringGroups.instLieGroupRealProdModelWithCornersSelfMinSmoothnessOfNatWithTopENatRealSLNat_langlandsLean"
+    ]
+  },
+  "unfolded_reference": [
+    "Langlands.RealCoveringGroups.instLEInftyMinSmoothnessRealOfNatWithTopENat_langlandsLean_4",
+    "Langlands.RealCoveringGroups.instLieGroupRealProdModelWithCornersSelfMinSmoothnessOfNatWithTopENatRealSLNat_langlandsLean"
+  ],
+  "number_verified": 3,
+  "transitive_axioms": {
+    "Langlands.RealCoveringGroups.evenSineKernel_intertwines_lieAction_of_borel_decomposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.covering_rankOne_integral_intertwines_lieAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Langlands.RealCoveringGroups.exists_covering_pseudospherical_simple_root_integral_intertwiner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "verifier_sha256": "caf433b8c96ed543c46bf8d4c2619b7d8250f83de208936e7e999e5910ac39be",
+  "reference_encoding_sha256": "9d48a31f635493a31d26212b52e85c7d3cec36c0f0bc4f06f142d5f30dce6c3b"
+}

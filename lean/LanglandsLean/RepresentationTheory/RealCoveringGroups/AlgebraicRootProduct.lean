@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurves
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
@@ -207,12 +208,10 @@ open CategoryTheory.Limits
 local notation "S" => specOver ℝ ℝ
 local notation "Chart" Q:arg => 𝓘(ℝ, Fin (realPointsDimension (Grp.X Q).left) → ℝ)
 
-local instance rootProductOver (Q : Grp (Over (Spec R))) : Q.X.left.Over (Spec R) :=
-  ⟨Q.X.hom⟩
-local instance rootProductGrpObj (Q : Grp (Over (Spec R))) :
-    GrpObj (Q.X.left.asOver (Spec R)) := Q.grp
-local instance rootProductTopology (Q : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Q.X) :=
-  realPointsTopology Q.X.left
+abbrev rootProductOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev rootProductGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev rootProductTopology := fun Q ↦ @RealGroupPoints.topology Q
+attribute [local instance] rootProductOver rootProductGrpObj rootProductTopology
 local instance rootProductCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth (Q.X.left ↘ Spec R)] :
     ChartedSpace (Fin (realPointsDimension Q.X.left) → ℝ) (S ⟶ Q.X) :=
@@ -220,11 +219,11 @@ local instance rootProductCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
 local instance rootProductLieGroup (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) ∞ (S ⟶ Q.X) :=
   realPoints_lieGroup Q.X.left
-local instance rootProductT2Space (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] :
-    T2Space (S ⟶ Q.X) := realPoints_t2Space Q.X.left
+abbrev rootProductT2Space := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] rootProductT2Space
 local instance rootProductLieGroupMinSmoothness (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) (minSmoothness ℝ 3) (S ⟶ Q.X) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 local instance rootProductFiniteDimensional (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth (Q.X.left ↘ Spec R)] :
     FiniteDimensional ℝ (GroupLieAlgebra (Chart Q) (S ⟶ Q.X)) := by

@@ -33,10 +33,6 @@ local instance typeDHighestExteriorModuleReal (k : ℕ) : Module ℝ V[k] :=
   Module.restrictScalars ℝ ℂ _
 local instance typeDHighestExteriorScalarTower (k : ℕ) : IsScalarTower ℝ ℂ V[k] :=
   IsScalarTower.restrictScalars ℝ ℂ _
-local instance typeDHighestExteriorLieGroup : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 def typeDExteriorCoordinateAction (n : ℕ) :
     Matrix.specialOrthogonalGroup (Fin (n+1)) ℝ →* Matrix (Fin (n+1)) (Fin (n+1)) ℂ :=

@@ -73,131 +73,53 @@ lean:
   - Langlands.RealCoveringGroups.original_normalizedParameter_mem_weylOrbit_negConj_of_unitarizable
 ---
 
-**Proposition.** Let $\mathfrak l$ be a real Lie algebra and let
-$\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak l$. Write
-$\overline X$ for the conjugation on $\mathfrak g$ determined by
-$\overline{c\otimes Y}=\overline c\otimes Y$. Let
-$\iota\colon\mathfrak g\to U(\mathfrak g)$ be the canonical Lie
-homomorphism. There is a conjugate-linear algebra anti-involution
-$u\mapsto u^\dagger$ of $U(\mathfrak g)$ determined by
+**Proposition (the adjoint on the enveloping algebra).** Let $\mathfrak l$ be a real Lie algebra,
+put $\mathfrak g=\mathfrak l_{\mathbb C}$, $A=U(\mathfrak g)$, and $Z=Z(A)$. Write $X\mapsto\bar X$
+for conjugation relative to $\mathfrak l$ and $\iota:\mathfrak g\to A$ for the canonical map. There
+is a unique conjugate-linear algebra anti-involution $\dagger$ satisfying
+$\iota(X)^\dagger=-\iota(\bar X)$. It preserves $Z$. For a complex algebra character $\chi$ of $Z$,
+its adjoint is the character $\chi^\dagger(z)=\overline{\chi(z^\dagger)}$.
+
+**Proof.** The indicated map on generators is a complex Lie homomorphism to the opposite algebra
+with conjugated complex scalars. The universal property gives the anti-homomorphism. Its square
+fixes the scalars and Lie generators, hence is the identity. It carries central elements to central
+elements. On the commutative center the two conjugations in $\chi^\dagger$ give a complex algebra
+homomorphism. $\square$
+
+**Proposition.** Suppose $\mathfrak g$-modules $V,W$ have infinitesimal characters $\chi,\psi$ and a
+nonzero pairing $b:V\times W\to\mathbb C$, conjugate-linear in the first variable and linear in the
+second. If $b(Xv,w)+b(v,Xw)=0$ for all $X\in\mathfrak l$, then $\psi=\chi^\dagger$. In particular,
+$\chi=\chi^\dagger$ for a nonzero unitarizable module. Moreover, if $T$ is an invertible linear
+operator on a nonzero module with character $\chi$ and $T(Xv)=f(X)T(v)$ for a complex Lie
+automorphism $f$, then $\chi\circ U(f)|_Z=\chi$.
+
+**Proof.** Sesquilinearity gives $b(uv,w)=b(v,u^\dagger w)$ on scalars and Lie generators. Reversal
+of products extends the formula to $A$. At $u=z^\dagger$ it gives
+$\chi^\dagger(z)b(v,w)=\psi(z)b(v,w)$, and a nonzero value of $b$ permits cancellation. Apply this
+to the invariant inner product for the unitary assertion. The intertwining identity likewise extends
+multiplicatively to $A$. On a central element $z$ it yields $\chi(z)T(v)=\chi(U(f)z)T(v)$, which
+proves the last assertion. $\square$
+
+**Proposition (the adjoint of a central projection).** Let $F:U(\mathfrak a)\to A$ be induced by the
+complexification of a real Lie homomorphism $\mathfrak a_0\to\mathfrak l$, where $\mathfrak
+a=(\mathfrak a_0)_{\mathbb C}$. For a conjugation-stable complex Lie subalgebra $\mathfrak
+n\subseteq\mathfrak g$, put $S_\ell=\operatorname{span}_{\mathbb C}\{\iota(X)u:X\in\mathfrak n,\
+u\in A\}$ and $S_r=\operatorname{span}_{\mathbb C}\{u\iota(X):X\in\mathfrak n,\ u\in A\}$. Let
+$p:Z\to U(\mathfrak a)$ be a complex algebra homomorphism with $z-F(p(z))\in S_\ell$ for every $z$.
+Then $p^\dagger(z)=p(z^\dagger)^\dagger$ defines a complex algebra homomorphism with
+$z-F(p^\dagger(z))\in S_r$. For a Lie character $\lambda:\mathfrak a\to\mathbb C$, let
+$\operatorname{ev}_\lambda$ be its enveloping extension and put
+$\lambda^\dagger(X)=-\overline{\lambda(\bar X)}$. Then
 $$
-\iota(X)^\dagger=-\iota(\overline X)
-\qquad(X\in\mathfrak g).
+(\operatorname{ev}_\lambda\circ p)^\dagger=\operatorname{ev}_{\lambda^\dagger}\circ p^\dagger .
 $$
 
-**Proof.** Give the opposite algebra $U(\mathfrak g)^{\mathrm{op}}$
-the complex scalar action obtained by composing its usual scalar action
-with complex conjugation. The map sending $X$ to the element represented
-by $-\iota(\overline X)$ in the opposite algebra is complex linear.
-Conjugation preserves the Lie bracket on $\mathfrak g$, and the
-commutator in the opposite algebra is the negative of the usual
-commutator. Thus the map is a Lie homomorphism. By the universal property
-of the enveloping algebra it extends to a complex algebra homomorphism
-into the opposite algebra with the specified scalar action. Viewed in
-$U(\mathfrak g)$, this homomorphism is conjugate linear and reverses
-multiplication. Its square fixes all scalars and every $\iota(X)$.
-Since these elements generate $U(\mathfrak g)$, the square is the
-identity. $\square$
-
-**Definition.** Write $Z=Z(U(\mathfrak g))$. The adjoint of an
-infinitesimal character $\chi\colon Z\to\mathbb C$ is the character
-$\chi^\dagger$ defined by
-$$
-\chi^\dagger(z)=\overline{\chi(z^\dagger)}
-\qquad(z\in Z).
-$$
-If $z\in Z$ and $u\in U(\mathfrak g)$, applying the involution to
-$u^\dagger z=zu^\dagger$ shows that $z^\dagger$ commutes with $u$.
-Since $Z$ is commutative, the involution restricts to a conjugate-linear
-ring automorphism of $Z$. Consequently $\chi^\dagger$ is a complex
-algebra homomorphism.
-
-**Proposition.** Let $V$ and $W$ be $\mathfrak g$-modules with
-infinitesimal characters $\chi$ and $\psi$, respectively. Suppose there
-exists a nonzero pairing $b\colon V\times W\to\mathbb C$, conjugate
-linear in its first argument and linear in its second, such that
-$$
-b(Xv,w)+b(v,Xw)=0
-\qquad(X\in\mathfrak l,\ v\in V,\ w\in W).
-$$
-Then $\psi=\chi^\dagger$. In particular, the infinitesimal character
-of a nonzero unitarizable module satisfies $\chi=\chi^\dagger$.
-
-**Proof.** By sesquilinearity and the first proposition, the displayed
-condition gives $b(uv,w)=b(v,u^\dagger w)$ when $u$ is a scalar
-or lies in $\iota(\mathfrak g)$. The identity is closed under addition.
-If it holds for $u$ and $t$, then
-$$
-b(utv,w)=b(tv,u^\dagger w)=b(v,t^\dagger u^\dagger w)
-       =b(v,(ut)^\dagger w).
-$$
-Thus it holds for every $u\in U(\mathfrak g)$. Choose $v,w$ such that
-$b(v,w)\ne 0$. For $z\in Z$, apply the identity with $u=z^\dagger$.
-The result is
-$$
-\overline{\chi(z^\dagger)}\,b(v,w)=\psi(z)\,b(v,w).
-$$
-Cancellation gives the asserted equality. For a nonzero unitarizable
-module, take $V=W$ and take $b$ to be a positive definite invariant
-Hermitian form. $\square$
-
-**Proposition.** Let $f\colon\mathfrak a_0\to\mathfrak l$ be a real
-Lie homomorphism and write $F\colon U(\mathfrak a)\to U(\mathfrak g)$
-for the enveloping homomorphism of its complexification, where
-$\mathfrak a=\mathbb C\otimes_{\mathbb R}\mathfrak a_0$. Let
-$\mathfrak n\subseteq\mathfrak g$ be a complex Lie subalgebra stable
-under conjugation. Define the complex subspaces
-$$
-S_\ell=\operatorname{span}_{\mathbb C}
-   \{\iota(X)u\mid X\in\mathfrak n,\ u\in U(\mathfrak g)\},
-\qquad
-S_r=\operatorname{span}_{\mathbb C}
-   \{u\iota(X)\mid X\in\mathfrak n,\ u\in U(\mathfrak g)\}.
-$$
-Suppose $p\colon Z\to U(\mathfrak a)$ is a complex algebra
-homomorphism and $z-F(p(z))\in S_\ell$ for all $z\in Z$. Then
-$$
-p^\dagger(z)=p(z^\dagger)^\dagger
-$$
-defines a complex algebra homomorphism with
-$z-F(p^\dagger(z))\in S_r$ for every $z\in Z$. For any Lie
-homomorphism $\lambda\colon\mathfrak a\to\mathbb C$, let
-$\operatorname{ev}_{\lambda}\colon U(\mathfrak a)\to\mathbb C$
-be its enveloping extension and set
-$\lambda^\dagger(X)=-\overline{\lambda(\overline X)}$. Then
-$$
-(\operatorname{ev}_{\lambda}\circ p)^\dagger
-  =\operatorname{ev}_{\lambda^\dagger}\circ p^\dagger .
-$$
-
-**Proof.** The two adjoints in the definition of $p^\dagger$ each
-conjugate scalars, and the commutativity of $Z$ gives multiplicativity.
-The map $F$ commutes with the adjoints because $f$ is real and both
-compositions agree on scalars and Lie generators. The adjoint sends
-$\iota(X)u$ to $-u^\dagger\iota(\overline X)$, hence sends
-$S_\ell$ into $S_r$. Apply it to $z^\dagger-F(p(z^\dagger))$ to
-obtain the congruence. On scalars and Lie generators,
-$\operatorname{ev}_{\lambda^\dagger}(u)
-=\overline{\operatorname{ev}_\lambda(u^\dagger)}$.
-Both sides are complex algebra homomorphisms because $\mathbb C$ is
-commutative, so the equality extends to all $u$. Evaluating it on
-$p^\dagger(z)$ and using involutivity gives the character identity.
-$\square$
-
-**Proposition.** Let $V$ be a nonzero $\mathfrak g$-module with
-infinitesimal character $\chi$. Suppose $f$ is a complex Lie algebra
-automorphism of $\mathfrak g$ and $T\colon V\to V$ is a complex linear
-automorphism satisfying $T(Xv)=f(X)T(v)$ for all $X\in\mathfrak g$
-and $v\in V$. Write $U(f)$ for the induced enveloping algebra
-automorphism. Then $\chi(U(f)z)=\chi(z)$ for every $z\in Z$.
-
-**Proof.** The relation $T(uv)=U(f)(u)T(v)$ holds for scalars
-and Lie generators, and it is preserved under addition and
-multiplication. It therefore holds for every $u\in U(\mathfrak g)$.
-The automorphism $U(f)$ preserves the center. For $z\in Z$ and
-$v\ne 0$, the relation gives
-$\chi(z)T(v)=\chi(U(f)z)T(v)$. Since $T(v)\ne 0$, the asserted
-equality follows. $\square$
+**Proof.** The maps $F$ and $\dagger$ commute on real Lie generators, hence everywhere. Reversal of
+products sends $S_\ell$ to $S_r$. Apply $\dagger$ to the congruence for $z^\dagger$. The two
+adjoints in $p^\dagger$ reverse multiplication twice and conjugate scalars twice. The equality
+$\operatorname{ev}_{\lambda^\dagger}(u)=\overline{\operatorname{ev}_\lambda(u^\dagger)}$ holds on
+scalars and generators and extends by multiplicativity. Evaluation on $p^\dagger(z)$ gives the
+claim. $\square$
 
 **Corollary.** Let $\mathfrak l$ be finite-dimensional and semisimple,
 and let $\mathfrak a_0$ be a split Cartan subalgebra. Choose

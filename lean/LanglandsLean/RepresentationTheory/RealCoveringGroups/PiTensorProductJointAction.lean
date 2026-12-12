@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductLieAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductIrreducibility
 
 /-! # Irreducibility for the compact and infinitesimal actions on a finite product -/
@@ -8,6 +7,41 @@ noncomputable section
 open scoped TensorProduct PiTensorProduct
 
 namespace Langlands.RealCoveringGroups
+
+section TensorDifferential
+
+variable {ι L : Type*} [Fintype ι] [DecidableEq ι] [AddCommMonoid L] [Module ℂ L]
+  {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module ℂ (M i)]
+
+/-- The sum of the infinitesimal operators acting separately on the tensor factors.
+
+Blueprint: unitary_shimura.tensor_product_irreducibility
+-/
+def piTensorProductDifferential (d : ∀ i, L →ₗ[ℂ] Module.End ℂ (M i)) :
+    L →ₗ[ℂ] Module.End ℂ (⨂[ℂ] i, M i) :=
+  ∑ i, ((PiTensorProduct.mapMultilinear ℂ M M).toLinearMap (fun _ ↦ LinearMap.id) i).comp
+    (d i)
+
+/-- Each summand of the differential changes one argument of a pure tensor.
+
+Blueprint: unitary_shimura.tensor_product_irreducibility
+-/
+theorem piTensorProductDifferential_tprod (d : ∀ i, L →ₗ[ℂ] Module.End ℂ (M i))
+    (Z : L) (m : ∀ i, M i) :
+    piTensorProductDifferential d Z (PiTensorProduct.tprod ℂ m) =
+      ∑ i, PiTensorProduct.tprod ℂ (Function.update m i (d i Z (m i))) := by
+  unfold piTensorProductDifferential
+  simp only [LinearMap.sum_apply, LinearMap.comp_apply, MultilinearMap.toLinearMap_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  change PiTensorProduct.map (Function.update (fun _ ↦ LinearMap.id) i (d i Z))
+      (PiTensorProduct.tprod ℂ m) = _
+  rw [PiTensorProduct.map_tprod]
+  apply congrArg (PiTensorProduct.tprod ℂ)
+  funext j
+  exact Function.apply_update (fun j A ↦ A (m j)) (fun _ ↦ LinearMap.id) i (d i Z) j
+
+end TensorDifferential
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 

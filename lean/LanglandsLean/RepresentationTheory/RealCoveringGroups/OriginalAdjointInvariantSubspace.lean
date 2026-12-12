@@ -55,10 +55,6 @@ theorem continuousLinearMap_exp_apply_mem_of_invariant
   rw [← hsum.tsum_eq]
   exact tsum_mem hclosed fun n ↦ S.smul_mem _ (hp n)
 
-local instance originalAdjointInvariantRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section OriginalGroup
 

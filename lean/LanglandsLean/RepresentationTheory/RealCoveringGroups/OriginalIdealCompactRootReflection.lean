@@ -18,10 +18,6 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalIdealCompactRootReflectionRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section ComplexReflection
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]

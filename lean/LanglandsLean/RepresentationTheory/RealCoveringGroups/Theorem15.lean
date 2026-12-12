@@ -38,9 +38,7 @@ variable {EM HM EKM HKM GM : ℕ → Type*}
 
 local instance theorem15MetaplecticLieGroup (n : ℕ) :
     LieGroup (IM n) (minSmoothness ℝ 3) (GM n) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local notation "U" => JointRepresentation.IsUnitarizableClass
 

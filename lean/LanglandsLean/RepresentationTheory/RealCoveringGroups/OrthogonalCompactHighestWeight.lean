@@ -27,9 +27,6 @@ variable {E H K V U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "𝔨ℂ" => (ℂ ⊗[ℝ] 𝔨)
 
-local instance orthogonalCompactHighestWeightLEInfty : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance orthogonalCompactHighestWeightRegularity : LieGroup I (minSmoothness ℝ 3) K :=
   LieGroup.of_le (n := ∞) ENat.LEInfty.out

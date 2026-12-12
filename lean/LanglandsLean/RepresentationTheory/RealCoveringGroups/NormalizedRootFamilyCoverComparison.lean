@@ -36,10 +36,6 @@ variable {EA HA : Type*} [NormedAddCommGroup EA] [NormedSpace ℝ EA] [CompleteS
   [ChartedSpace HK₂ K[C₂, θ]] [LieGroup IK₂ ∞ K[C₂, θ]] [CompactSpace K[C₂, θ]]
   [BoundarylessManifold IK₂ K[C₂, θ]]
 
-local instance coverComparisonMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance coverComparisonFiniteDimensional : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
   inferInstanceAs (FiniteDimensional ℝ EG)

@@ -1,0 +1,385 @@
+[
+  {
+    "result": "Let-bound scalar multipliers and composition of coroot identities",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "../.compact-work/Prop81Checks.lean"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T15:52:57.170773+00:00",
+    "log_sha256": "5b932c58d42cde28925961d708ed6c5b0a8f7d539dae7d90feab79d57680d188",
+    "declarations": []
+  },
+  {
+    "result": "The original split and covered root-data formulas, reindexing by an equivalence, and transport of the inducing datum",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81",
+      ".compact-work/prop81-test-src",
+      "prop81-factor-geometry",
+      "FactorEquationsCheck"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:16:49.067994+00:00",
+    "log_sha256": "48cde95a2fa0f743065b15239f13e4bacdc85e25e6c24bfb97966fba69e1e51e",
+    "declarations": [
+      "'original_split_factor_equations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'original_covered_factor_equations' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "Checked FactorEquationsCheck 43214fdea374f90e9ab854d6701f121448d2648d60c9a98535362cf17a63a0e9"
+    ]
+  },
+  {
+    "result": "Dependent families on the disjoint union of the centre and the simple factors",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "../.compact-work/Prop81FactorFamilies.lean"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:25:49.363793+00:00",
+    "log_sha256": "5e051fa8cc24b5c0f6f8571ac521553b30fdb57cffd373373025e62a9657f6d3",
+    "declarations": []
+  },
+  {
+    "result": "The canonical compact Cartan subgroup equivalence and the bijection on an inverse image",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "../.compact-work/Prop81Intersections.lean"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:23:40.433011+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "declarations": []
+  },
+  {
+    "result": "Membership in a parameter set preserved by its generating reflections",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "../.compact-work/Prop81WeylStabilizer.lean"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:28:58.252706+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "declarations": []
+  },
+  {
+    "result": "Complete module with both original smooth factorizations",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81",
+      ".compact-work/prop81-subgroup-src",
+      "prop81-compact-factors",
+      "LeviCompactFactorization"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:24:30.423740+00:00",
+    "log_sha256": "de039f73ef7d1e350a7ec0d488f380cd987d221b9895136fe112fc270055d138",
+    "declarations": [
+      "Checked LeviCompactFactorization 2c808526b8cd3c47a5e4c2d058c7fb182979810dd1c2f1c14b67fef9e1888624"
+    ]
+  },
+  {
+    "result": "Complete prerequisite on the rank-one torus reflection",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81-near",
+      ".compact-work/prop81-root-bracket-src",
+      "prop81-root-bracket",
+      "RankOneTorusReflection"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:38:03.815378+00:00",
+    "log_sha256": "b18affe874dad2d4fa64495282da35e5327af594d3fafdbec4110870eaabaf59",
+    "declarations": [
+      "Checked RankOneTorusReflection cc42f27b9a8525b0d64bef0522281e1f87b9a1e38efef9aa306db815deb7880a"
+    ]
+  },
+  {
+    "result": "Indexed and binary products of groups, subgroup membership and both coordinate embeddings",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "../.compact-work/Prop81ProductCoordinates.lean"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:39:29.797452+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "declarations": []
+  },
+  {
+    "result": "Complete Levi Borel logarithm and factor subgroup comparison",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81-near",
+      ".compact-work/prop81-borel-comap-src",
+      "prop81-borel-comap-fixed",
+      "LeviProductBorelLogarithms"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:45:00.434000+00:00",
+    "log_sha256": "088e4f6be9cc0b36642919c67c27b3f55549eda69b073636e0d7ce5d61987213",
+    "declarations": [
+      "Checked LeviProductBorelLogarithms 8fb9e19009d4656dd366e1306a2f1738bc4578b58609d95daa7be62b2cb5a5ef"
+    ]
+  },
+  {
+    "result": "Complete proof that the original compact root rotation fixes the Cartan root kernel",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81",
+      ".compact-work/prop81-cartan-rotation-src",
+      "prop81-cartan-rotation-fixed",
+      "OriginalCartanRootKernelRotation"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:51:10.541828+00:00",
+    "log_sha256": "4058055abc4fb2e71cbd357319500a4c1d43a62fdf82673826726d88da4f36cf",
+    "declarations": [
+      "Checked OriginalCartanRootKernelRotation 1e3c3c933aef974cc512db2d7ade09beaa4e4b8d0ce4cf51c962c57211a5bf35"
+    ]
+  },
+  {
+    "result": "Complete comparison of split simple Lie algebras with the original real scalar structure on complex parameters",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/prop81_actual_default.py",
+      "prop81-original-scalars-fixed",
+      ".compact-work/prop81-original-scalars-src",
+      "SimpleRootHomComparison"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:53:09.885938+00:00",
+    "log_sha256": "607fbca08d9c9b7dec8f6adb3a58dd19a646a26903c8cc6c0c62ce020aa2d0cf",
+    "declarations": [
+      "Checked SimpleRootHomComparison da503723e005752dda468e54beb5baccd7d0e7b15da98e26b45f276b51595b05"
+    ]
+  },
+  {
+    "result": "Complete root rotations with their original differentiability declaration",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/prop81_actual_default.py",
+      "prop81-root-named-fixed",
+      ".compact-work/prop81-root-named-src",
+      "RootRotations"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:44:29.161656+00:00",
+    "log_sha256": "97b9e1ad1ed7e0360a7926dee209c9657bc98027bf657f8e6204b5544b5f1395",
+    "declarations": [
+      "Checked RootRotations a0f960efd57b9a2c8f36a643df9e88d958102fc328ae79de7fd72823b5fd6a21"
+    ]
+  },
+  {
+    "result": "Complete differentiated-induction module, including preservation of the complex Lie bracket",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/prop81_actual_default.py",
+      "prop81-induction-fixed",
+      ".compact-work/prop81-induction-src",
+      "DifferentiatedInduction"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:22:37.384492+00:00",
+    "log_sha256": "62077cff1d6c392afd800750c58eb3b76764a931d86523298eaa9f9991208118",
+    "declarations": [
+      "Checked DifferentiatedInduction c85d54df7e8d0e98af8cd64aec7da667f5b79b93d39c07ee65143e9fe6ec5b7d"
+    ]
+  },
+  {
+    "result": "Complete extension by the Weyl group, Proposition81Reduction",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81-near",
+      "lean",
+      "prop81-weyl-complete",
+      "Proposition81Reduction"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:18:11.275166+00:00",
+    "log_sha256": "3d3cb0f3cbf9124a141b75392f04eb31bb8da499ea4e6f77363fa2b25ad87a4c",
+    "declarations": [
+      "Checked Proposition81Reduction 7c22c61bb2bb05d5562a27a8bec8af5358cb29a2e928c445e0331117abf2aca9"
+    ]
+  },
+  {
+    "result": "Complete prerequisite on the adjoint and pseudospherical Weyl actions",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81",
+      ".compact-work/prop81-spherical-weyl-src",
+      "prop81-shared-weyl-fixed",
+      "PseudosphericalWeylInvariance"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:29:20.935423+00:00",
+    "log_sha256": "e31e8659f76d185b11540f111101d6ad5fd8a4ad5277b6c8bd4b01e69ff279b6",
+    "declarations": [
+      "Checked PseudosphericalWeylInvariance 65cc53cb175cb40b574b268b4b0ae4009c30eee0555f93b39da9c3a8cbb3ac4d"
+    ]
+  },
+  {
+    "result": "Complete module on the product, its subgroups, and the central and simple coordinate inclusions",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81-near",
+      ".compact-work/prop81-products-src",
+      "prop81-products-kernel",
+      "LeviProductKernel"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:42:52.593892+00:00",
+    "log_sha256": "7e4eb1a34af33cccdf736323a0e071f5480a0bc589b006aefe3f9c7b69170081",
+    "declarations": [
+      "Checked LeviProductKernel bd154de98fb9f3ea6475eeec6bd03abb7eb7c67d3703ff5ec9fab31d07936652"
+    ]
+  },
+  {
+    "result": "Borel normalization fields, inverse equivalences, and dependent inducing data",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "../.compact-work/Prop81WitnessPackage.lean"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T16:50:49.084058+00:00",
+    "log_sha256": "5b5a0bcc11fb12affd1488f2404733f107572f1fe00a40116900414fe63bb273",
+    "declarations": [
+      "'SectionEightWitnessCheck.parameters' depends on axioms: [Quot.sound]",
+      "'SectionEightWitnessCheck.dependentData' depends on axioms: [Quot.sound]"
+    ]
+  },
+  {
+    "result": "Complete module on commuting exponential factors and finite coverings",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81-near",
+      ".compact-work/prop81-exp-src",
+      "prop81-exponential-factors",
+      "CoveringExponentialFactors"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:02:38.617579+00:00",
+    "log_sha256": "27d4d7a4a6222dc4920ee6579839a5111e0cf50f85b07568b7ae7ac2c03ce77f",
+    "declarations": [
+      "Checked CoveringExponentialFactors eb96c9093d8c9340bba8800520dd18709c36ced13d038a75cb4feb46c4dec47b"
+    ]
+  },
+  {
+    "result": "Complete module on split-centre product subgroups",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/check_exact_source.py",
+      "prop81-near",
+      "lean",
+      "prop81-split-centre-current",
+      "LeviSplitCenterProductSubgroups"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T17:09:03.426723+00:00",
+    "log_sha256": "2111dd4ee17cb03f177a70df47f13e1e779b146dd4c08b0e3ac87b254b59a7cc",
+    "declarations": [
+      "Checked LeviSplitCenterProductSubgroups 140edcd51c163c2feaa7bf862fcaaf7db4ec328da7df051ea29e31de991530a5"
+    ]
+  },
+  {
+    "result": "Complete proof of the selection of compact Cartan constituents in a product Levi",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/prop81_schedule_cartan_selection.py"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T19:28:33.028842+00:00",
+    "log_sha256": "d86e1d522f378673896814134558ea5284339e982704f95b2c05f71bbe9721fa",
+    "declarations": [
+      "Checked LeviProductCartanSelection"
+    ]
+  },
+  {
+    "result": "The compact types, exponential factors and original Levi distinguished comparison",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/prop81_check_neighbouring_sources.py"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T19:16:03.986092+00:00",
+    "log_sha256": "bba5750e544643f9a7814e0b9244c2ca35a5c20809f74e075b9dfa77610c91ce",
+    "declarations": [
+      "Checked PetiteTypeSets",
+      "Checked ExponentialSubgroupClosure",
+      "Checked OriginalLeviDistinguishedComparison"
+    ]
+  },
+  {
+    "result": "Split-central principal series and pullback to the Levi",
+    "command": [
+      "lake",
+      "env",
+      "python",
+      "../.compact-work/prop81_check_remaining_reference_witnesses.py"
+    ],
+    "exit_code": 0,
+    "ended": "2026-11-23T19:23:58.775222+00:00",
+    "log_sha256": "a6b60367636de92927a99a5e90a1e6ce825ae006575e0427561071c6f677241b",
+    "declarations": [
+      "Checked LeviPrincipalSeriesPullback",
+      "Checked SplitCentralPrincipalSeries"
+    ]
+  }
+]

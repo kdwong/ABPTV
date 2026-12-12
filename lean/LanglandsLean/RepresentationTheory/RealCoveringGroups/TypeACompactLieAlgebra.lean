@@ -88,10 +88,6 @@ local notation "K" => specialLinearOrthogonalSubgroup ι
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "R" => Matrix ι ι ℝ
 
-local instance typeACompactLieAlgebraRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 /-- The matrix differential of the compact group is skew-symmetric.
 
@@ -158,10 +154,6 @@ local notation "𝔨" => GroupLieAlgebra I K
 local notation "R" => Matrix J J ℝ
 local notation "X[" i "," j "]" => (Matrix.single i j 1 - Matrix.single j i 1)
 
-local instance typeACompactLieChainRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 /-- The actual compact Lie algebra is the orthogonal matrix Lie algebra
 when the consecutive coordinate-plane curves are smooth. The comparison
@@ -361,9 +353,7 @@ local notation "K" => specialLinearOrthogonalSubgroup ι
 local notation "𝔨" => GroupLieAlgebra I K
 
 local instance typeAComplexificationRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- A real compact orthogonal Lie comparison extends to the complex Lie
 algebra and retains its entrywise formula on each simple tensor.

@@ -25,8 +25,6 @@ local notation "B" => Matrix ι ι ℂ
 local notation "Q" => (typeCConjugateComplexMatrix (ι := ι))
 local notation "β" => (typeCCompactCoordinatePhase (ι := ι))
 
-local instance : LieGroup I (minSmoothness ℝ 3) ↥(symplecticOrthogonalSubgroup ι) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 omit [I.Boundaryless] [T2Space ↥(symplecticOrthogonalSubgroup ι)] in
 private theorem conjugateComplexLieDifferential_of_exp

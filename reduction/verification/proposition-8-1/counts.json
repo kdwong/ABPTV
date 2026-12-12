@@ -1,0 +1,930 @@
+{
+  "baseline_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "principal_declarations": [
+    "Langlands.RealCoveringGroups.originalAlgebraic_proposition81",
+    "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff"
+  ],
+  "protected_spherical_sources": 54,
+  "baseline": {
+    "principal_files": {
+      "modules": 2,
+      "physical_lines": 2048
+    },
+    "imports_including_shared_files": {
+      "modules": 737,
+      "physical_lines": 168425
+    },
+    "files_specific_to_8_1": {
+      "modules": 131,
+      "physical_lines": 33721
+    },
+    "principal_sources": {
+      "Langlands.RealCoveringGroups.originalAlgebraic_proposition81": {
+        "file": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalProposition81.lean",
+        "file_lines": 392,
+        "theorem_proof_lines": 139
+      },
+      "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff": {
+        "file": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicDominantComparison.lean",
+        "file_lines": 1656,
+        "theorem_proof_lines": 1084
+      }
+    }
+  },
+  "current": {
+    "principal_files": {
+      "modules": 2,
+      "physical_lines": 1637
+    },
+    "imports_including_shared_files": {
+      "modules": 676,
+      "physical_lines": 148160
+    },
+    "files_specific_to_8_1": {
+      "modules": 64,
+      "physical_lines": 16113
+    },
+    "principal_sources": {
+      "Langlands.RealCoveringGroups.originalAlgebraic_proposition81": {
+        "file": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalProposition81.lean",
+        "file_lines": 485,
+        "theorem_proof_lines": 236
+      },
+      "Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff": {
+        "file": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicDominantComparison.lean",
+        "file_lines": 1152,
+        "theorem_proof_lines": 678
+      }
+    }
+  },
+  "net_lines_in_import_scopes": {
+    "principal_files": 411,
+    "imports_including_shared_files": 20265,
+    "files_specific_to_8_1": 17608
+  },
+  "net_physical_lines_removed": {
+    "principal_files": 411,
+    "imports_including_shared_files": 20396,
+    "files_specific_to_8_1": 17608
+  },
+  "specific_changes_by_file": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProduct",
+      "before": 230,
+      "after": 158,
+      "net_removed": 72
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDifferential",
+      "before": 144,
+      "after": 0,
+      "net_removed": 144
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDistinguished",
+      "before": 89,
+      "after": 0,
+      "net_removed": 89
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductLieAction",
+      "before": 168,
+      "after": 292,
+      "net_removed": -124
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductSmooth",
+      "before": 207,
+      "after": 0,
+      "net_removed": 207
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProduct",
+      "before": 173,
+      "after": 0,
+      "net_removed": 173
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevelComplexRestriction",
+      "before": 38,
+      "after": 0,
+      "net_removed": 38
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedFactorInducingMaps",
+      "before": 254,
+      "after": 0,
+      "net_removed": 254
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors",
+      "before": 507,
+      "after": 286,
+      "net_removed": 221
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialProduct",
+      "before": 131,
+      "after": 0,
+      "net_removed": 131
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupClosure",
+      "before": 106,
+      "after": 82,
+      "net_removed": 24
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalPiTensorDecomposition",
+      "before": 84,
+      "after": 61,
+      "net_removed": 23
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanPiFactorOccurrence",
+      "before": 183,
+      "after": 116,
+      "net_removed": 67
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanPiProductConstituents",
+      "before": 235,
+      "after": 161,
+      "net_removed": 74
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductConstituents",
+      "before": 156,
+      "after": 0,
+      "net_removed": 156
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteLeviBorelNormalization",
+      "before": 195,
+      "after": 157,
+      "net_removed": 38
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviComponents",
+      "before": 187,
+      "after": 191,
+      "net_removed": -4
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviMaximalTorus",
+      "before": 67,
+      "after": 0,
+      "net_removed": 67
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelKernelDifferential",
+      "before": 61,
+      "after": 0,
+      "net_removed": 61
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanConjugateConstituents",
+      "before": 143,
+      "after": 89,
+      "net_removed": 54
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanSummandLifts",
+      "before": 162,
+      "after": 0,
+      "net_removed": 162
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviChosenProductConstituent",
+      "before": 206,
+      "after": 173,
+      "net_removed": 33
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactExtensionUnitarity",
+      "before": 183,
+      "after": 0,
+      "net_removed": 183
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactFactorImage",
+      "before": 176,
+      "after": 0,
+      "net_removed": 176
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactFactorization",
+      "before": 112,
+      "after": 0,
+      "net_removed": 112
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviComponentCartanBase",
+      "before": 247,
+      "after": 142,
+      "net_removed": 105
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviConnectedProductCover",
+      "before": 160,
+      "after": 0,
+      "net_removed": 160
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviDistinguishedProductUnitarity",
+      "before": 136,
+      "after": 0,
+      "net_removed": 136
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorCentralIsogeny",
+      "before": 455,
+      "after": 0,
+      "net_removed": 455
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorCoverComparison",
+      "before": 84,
+      "after": 0,
+      "net_removed": 84
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorIdentityComponent",
+      "before": 129,
+      "after": 0,
+      "net_removed": 129
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorInducingData",
+      "before": 235,
+      "after": 165,
+      "net_removed": 70
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorLiftGeometry",
+      "before": 206,
+      "after": 0,
+      "net_removed": 206
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorRotationData",
+      "before": 428,
+      "after": 0,
+      "net_removed": 428
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorSimpleRoots",
+      "before": 111,
+      "after": 0,
+      "net_removed": 111
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviGenuineSeriesTransport",
+      "before": 790,
+      "after": 252,
+      "net_removed": 538
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviInducingKernelRestriction",
+      "before": 108,
+      "after": 0,
+      "net_removed": 108
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviInducingRestriction",
+      "before": 166,
+      "after": 0,
+      "net_removed": 166
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviNormalizedProductUnitarity",
+      "before": 242,
+      "after": 0,
+      "net_removed": 242
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSmooth",
+      "before": 153,
+      "after": 80,
+      "net_removed": 73
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSpectrum",
+      "before": 83,
+      "after": 0,
+      "net_removed": 83
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactType",
+      "before": 168,
+      "after": 0,
+      "net_removed": 168
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiTensorProductUnitarity",
+      "before": 66,
+      "after": 0,
+      "net_removed": 66
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPositiveFactorImage",
+      "before": 142,
+      "after": 0,
+      "net_removed": 142
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPrincipalSeriesPullback",
+      "before": 355,
+      "after": 246,
+      "net_removed": 109
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms",
+      "before": 794,
+      "after": 183,
+      "net_removed": 611
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCartanSelection",
+      "before": 328,
+      "after": 0,
+      "net_removed": 328
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactOccurrence",
+      "before": 304,
+      "after": 191,
+      "net_removed": 113
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactRotations",
+      "before": 261,
+      "after": 0,
+      "net_removed": 261
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactType",
+      "before": 116,
+      "after": 0,
+      "net_removed": 116
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductFactorTransport",
+      "before": 104,
+      "after": 0,
+      "net_removed": 104
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductKernel",
+      "before": 530,
+      "after": 278,
+      "net_removed": 252
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieProjections",
+      "before": 192,
+      "after": 122,
+      "net_removed": 70
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductOfFactorLifts",
+      "before": 155,
+      "after": 0,
+      "net_removed": 155
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductSelectedUnitarity",
+      "before": 410,
+      "after": 0,
+      "net_removed": 410
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductTangent",
+      "before": 99,
+      "after": 0,
+      "net_removed": 99
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedInducingUnitarity",
+      "before": 234,
+      "after": 0,
+      "net_removed": 234
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedProductUnitarity",
+      "before": 317,
+      "after": 397,
+      "net_removed": -80
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductCoefficients",
+      "before": 72,
+      "after": 0,
+      "net_removed": 72
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductTraces",
+      "before": 138,
+      "after": 0,
+      "net_removed": 138
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductUnitarity",
+      "before": 170,
+      "after": 0,
+      "net_removed": 170
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitCenterProductSubgroups",
+      "before": 460,
+      "after": 0,
+      "net_removed": 460
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSubgroupLieStructure",
+      "before": 62,
+      "after": 0,
+      "net_removed": 62
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviTensorUnitarity",
+      "before": 162,
+      "after": 0,
+      "net_removed": 162
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearLeviBorelProduct",
+      "before": 107,
+      "after": 0,
+      "net_removed": 107
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPiProduct",
+      "before": 238,
+      "after": 88,
+      "net_removed": 150
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingProduct",
+      "before": 317,
+      "after": 0,
+      "net_removed": 317
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicDominantComparison",
+      "before": 1656,
+      "after": 1152,
+      "net_removed": 504
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviAmbientComparison",
+      "before": 240,
+      "after": 356,
+      "net_removed": -116
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviEquation82b",
+      "before": 480,
+      "after": 1823,
+      "net_removed": -1343
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviNormalization",
+      "before": 528,
+      "after": 526,
+      "net_removed": 2
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLinearLeviEquation83b",
+      "before": 510,
+      "after": 652,
+      "net_removed": -142
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelLieStructure",
+      "before": 142,
+      "after": 0,
+      "net_removed": 142
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelNormalization",
+      "before": 140,
+      "after": 130,
+      "net_removed": 10
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelTrace",
+      "before": 217,
+      "after": 0,
+      "net_removed": 217
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanRoots",
+      "before": 372,
+      "after": 321,
+      "net_removed": 51
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCompactCartan",
+      "before": 665,
+      "after": 113,
+      "net_removed": 552
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentFactorization",
+      "before": 389,
+      "after": 169,
+      "net_removed": 220
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentIsogeny",
+      "before": 741,
+      "after": 592,
+      "net_removed": 149
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentRootHoms",
+      "before": 295,
+      "after": 205,
+      "net_removed": 90
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCoverIntersections",
+      "before": 37,
+      "after": 0,
+      "net_removed": 37
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDynkinBase",
+      "before": 175,
+      "after": 152,
+      "net_removed": 23
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDynkinComponent",
+      "before": 153,
+      "after": 0,
+      "net_removed": 153
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation82b",
+      "before": 860,
+      "after": 192,
+      "net_removed": 668
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation84",
+      "before": 395,
+      "after": 72,
+      "net_removed": 323
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConjugation",
+      "before": 279,
+      "after": 184,
+      "net_removed": 95
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConstituentUnitarity",
+      "before": 550,
+      "after": 0,
+      "net_removed": 550
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorRotations",
+      "before": 112,
+      "after": 0,
+      "net_removed": 112
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorSubgroupImages",
+      "before": 327,
+      "after": 178,
+      "net_removed": 149
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFullFactorUnitarity",
+      "before": 846,
+      "after": 0,
+      "net_removed": 846
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviIdealClosure",
+      "before": 322,
+      "after": 118,
+      "net_removed": 204
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviInducingData",
+      "before": 252,
+      "after": 0,
+      "net_removed": 252
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviInducingRestriction",
+      "before": 163,
+      "after": 328,
+      "net_removed": -165
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviProductGeometry",
+      "before": 605,
+      "after": 382,
+      "net_removed": 223
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneLieHom",
+      "before": 118,
+      "after": 110,
+      "net_removed": 8
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneRestriction",
+      "before": 258,
+      "after": 154,
+      "net_removed": 104
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviEquation83b",
+      "before": 338,
+      "after": 0,
+      "net_removed": 338
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviFullFactorUnitarity",
+      "before": 372,
+      "after": 0,
+      "net_removed": 372
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviProductUnitarity",
+      "before": 270,
+      "after": 0,
+      "net_removed": 270
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDuality",
+      "before": 209,
+      "after": 205,
+      "net_removed": 4
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingWeylComparison",
+      "before": 294,
+      "after": 0,
+      "net_removed": 294
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicFiltrationGeometry",
+      "before": 265,
+      "after": 258,
+      "net_removed": 7
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicKernelInBorel",
+      "before": 152,
+      "after": 0,
+      "net_removed": 152
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicLeviRetractions",
+      "before": 227,
+      "after": 0,
+      "net_removed": 227
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalProposition81",
+      "before": 392,
+      "after": 485,
+      "net_removed": -93
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleFactorBorelNormalization",
+      "before": 537,
+      "after": 470,
+      "net_removed": 67
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalSimpleRootReflection",
+      "before": 196,
+      "after": 0,
+      "net_removed": 196
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitBorelCoverRealization",
+      "before": 237,
+      "after": 232,
+      "net_removed": 5
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSubdiagramRealization",
+      "before": 171,
+      "after": 170,
+      "net_removed": 1
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanRootTrace",
+      "before": 97,
+      "after": 0,
+      "net_removed": 97
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanTraceComparison",
+      "before": 129,
+      "after": 0,
+      "net_removed": 129
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection",
+      "before": 212,
+      "after": 199,
+      "net_removed": 13
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactOrthogonalSplit",
+      "before": 220,
+      "after": 0,
+      "net_removed": 220
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicComplementTrace",
+      "before": 110,
+      "after": 0,
+      "net_removed": 110
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductIrreducibility",
+      "before": 172,
+      "after": 209,
+      "net_removed": -37
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointAction",
+      "before": 115,
+      "after": 149,
+      "net_removed": -34
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointSubquotient",
+      "before": 176,
+      "after": 172,
+      "net_removed": 4
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.Proposition81Reduction",
+      "before": 539,
+      "after": 276,
+      "net_removed": 263
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealMatrixRestrictionDeterminant",
+      "before": 263,
+      "after": 137,
+      "net_removed": 126
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosureCentralizer",
+      "before": 297,
+      "after": 142,
+      "net_removed": 155
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveLeviCoveringProduct",
+      "before": 106,
+      "after": 0,
+      "net_removed": 106
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.RegularFunctionOfMatrixRestriction",
+      "before": 175,
+      "after": 0,
+      "net_removed": 175
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRotationCoverDetection",
+      "before": 191,
+      "after": 0,
+      "net_removed": 191
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanDerivedIdealClosure",
+      "before": 264,
+      "after": 234,
+      "net_removed": 30
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.VanishingCorootBase",
+      "before": 169,
+      "after": 188,
+      "net_removed": -19
+    }
+  ],
+  "scope_added": [],
+  "scope_removed": [
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDifferential",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductDistinguished",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductSmooth",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedProduct",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevelComplexRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedFactorInducingMaps",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialProduct",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductConstituents",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviMaximalTorus",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelKernelDifferential",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanSummandLifts",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactExtensionUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactFactorImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCompactFactorization",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviConnectedProductCover",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviDistinguishedProductUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorCentralIsogeny",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorCoverComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorIdentityComponent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorLiftGeometry",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorRotationData",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorSimpleRoots",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviInducingKernelRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviInducingRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviNormalizedProductUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSpectrum",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactType",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiTensorProductUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPositiveFactorImage",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCartanSelection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactRotations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactType",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductFactorTransport",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductOfFactorLifts",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductSelectedUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductTangent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedInducingUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductCoefficients",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductTraces",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalProductUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitCenterProductSubgroups",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSubgroupLieStructure",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviTensorUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearLeviBorelProduct",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingProduct",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelLieStructure",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelTrace",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCoverIntersections",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDynkinComponent",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConstituentUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorRotations",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFullFactorUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviInducingData",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviEquation83b",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviFullFactorUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviProductUnitarity",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingWeylComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicKernelInBorel",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicLeviRetractions",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalSimpleRootReflection",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanRootTrace",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanTraceComparison",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactOrthogonalSplit",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicComplementTrace",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveLeviCoveringProduct",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RegularFunctionOfMatrixRestriction",
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRotationCoverDetection"
+  ],
+  "documented_section_8_material": {
+    "formally_required_section_files_net_reduction": 17608,
+    "supplementary_files_withdrawn": 61,
+    "reference_supplementary_lean_lines": 9250,
+    "working_supplementary_lean_lines_before_withdrawal": 9150,
+    "umbrella_imports_removed": 61,
+    "total_section_8_lean_reduction": 26919,
+    "formal_statement_inventory": 570,
+    "reference_paper_lean_citations": 362,
+    "reference_paper_citations_archived": 213,
+    "protected_import_roots": 317,
+    "retained_identical_statements": 356,
+    "retained_statements_with_shared_section_variables": 1,
+    "withdrawn_catalogued_auxiliary_statements": 32,
+    "superseded_catalogued_auxiliary_statements": 181,
+    "numbered_witnesses_identical": 122,
+    "numbered_entries": 61,
+    "documents": {
+      "files": 20,
+      "reference_lines": 10319,
+      "compact_lines": 4229,
+      "reference_words": 76892,
+      "compact_words": 33052,
+      "lines_removed": 6090,
+      "words_removed": 43840
+    },
+    "written_material_including_ledger": {
+      "page_files": 20,
+      "catalogue_files": 2,
+      "ledger_entries": 64,
+      "reference_lines": 14472,
+      "reference_words": 108706,
+      "compact_lines": 6003,
+      "compact_words": 46164,
+      "lines_removed": 8469,
+      "words_removed": 62542
+    }
+  }
+}

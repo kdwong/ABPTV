@@ -28,9 +28,7 @@ local instance (priority := 2000) orthogonalMatrixGraphTopology : TopologicalSpa
 
 local instance orthogonalGraphMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance orthogonalGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance orthogonalGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in

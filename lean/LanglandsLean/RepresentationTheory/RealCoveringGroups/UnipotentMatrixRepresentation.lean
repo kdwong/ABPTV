@@ -338,9 +338,6 @@ section LieDifferential
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 attribute [local instance] LieRing.ofAssociativeRing
-local instance matrixRepresentationMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 local instance matrixRepresentationPointTopology (Y : Scheme) [Y.Over S]
     [GrpObj (Y.asOver S)] : TopologicalSpace (points ℝ Y ℝ) := realPointsTopology Y
 local instance matrixRepresentationPointT2 (Y : Scheme) [Y.Over S]

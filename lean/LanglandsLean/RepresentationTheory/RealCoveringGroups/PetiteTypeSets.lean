@@ -184,9 +184,7 @@ variable [NormedAddCommGroup EK₀] [NormedSpace ℝ EK₀] [TopologicalSpace HK
 open LieAlgebra LieModule
 
 local instance petiteTypeLieGroupRegularity : LieGroup IG (minSmoothness ℝ 3) G₀ :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  lieGroupForLieDerivative
 
 local instance petiteTypeFiniteDimensional : FiniteDimensional ℝ (GroupLieAlgebra IG G₀) := by
   change FiniteDimensional ℝ EG

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinCliffordClosure
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinPathConnected
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixKilling
@@ -22,17 +23,12 @@ local notation "RP" G:arg => (specOver ℝ ℝ ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance spinComparisonOver (G : Grp (Over (Spec RR))) : G.X.left.Over (Spec RR) :=
-  ⟨G.X.hom⟩
-
-local instance spinComparisonGrp (G : Grp (Over (Spec RR))) :
-    GrpObj (G.X.left.asOver (Spec RR)) := G.grp
-
-local instance spinComparisonTopology (G : Grp (Over (Spec RR))) :
-    TopologicalSpace (RP G) := realPointsTopology G.X.left
-
-local instance spinComparisonSmooth (G : Grp (Over (Spec RR))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec RR) := h
+abbrev spinComparisonOver := fun G ↦ @RealGroupPoints.over G
+abbrev spinComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev spinComparisonTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev spinComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
+attribute [local instance] spinComparisonOver spinComparisonGrp spinComparisonTopology
+  spinComparisonSmooth
 
 local instance spinComparisonConnected (G : Grp (Over (Spec RR)))
     [h : GeometricallyConnected G.X.hom] :
@@ -43,17 +39,10 @@ local instance spinComparisonAlgebraic (G : Grp (Over (Spec RR)))
   let : IsAffineHom (G.X.left ↘ Spec RR) := isAffineHom_of_isAffine _
   infer_instance
 
-local instance spinComparisonCharts (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (RP G) :=
-  realPointsChartedSpace G.X.left
+abbrev spinComparisonCharts := fun G ↦ @RealGroupPoints.charts G
+abbrev spinComparisonLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] spinComparisonCharts spinComparisonLieGroup
 
-local instance spinComparisonLieGroup (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (RP G) :=
-  realPoints_lieGroup G.X.left
-
-local instance spinComparisonRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance spinComparisonFinite (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) :=

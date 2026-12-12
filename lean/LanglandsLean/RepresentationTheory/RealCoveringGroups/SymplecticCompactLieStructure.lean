@@ -147,9 +147,7 @@ theorem contMDiff_symplecticOrthogonalSubgroup_entry
   let K := symplecticOrthogonalSubgroup Idx
   let R := Matrix (Idx ⊕ Idx) (Idx ⊕ Idx) ℝ
   let : CompleteSpace R := FiniteDimensional.complete ℝ R
-  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out⟩
+  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
   let j : K →* Rˣ :=
     { toFun := fun g ↦ ⟨g.val.val, g.val.val.transpose,
         (Matrix.mem_orthogonalGroup_iff (A := g.val.val)).mp g.property,

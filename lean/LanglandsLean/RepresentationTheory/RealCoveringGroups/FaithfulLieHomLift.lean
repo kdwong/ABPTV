@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.GraphIntegrationLocalDiffeomorph
 import LieGroups.HomomorphismUniqueness
 
@@ -10,9 +11,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-private instance faithfulLiftRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance faithfulLiftRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 variable {E F V G H K : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

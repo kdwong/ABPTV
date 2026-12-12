@@ -19,10 +19,6 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalIdentityIntertwinerRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4200000 in

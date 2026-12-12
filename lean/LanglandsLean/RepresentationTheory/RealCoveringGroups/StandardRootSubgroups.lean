@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationDominance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
 
@@ -23,10 +24,10 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 local notation "pt" => specOver ℝ ℝ
 
-local instance standardRoot_Over (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance standardRoot_GrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
-local instance standardRoot_Topology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
+abbrev standardRoot_Over := fun Q ↦ @RealGroupPoints.over Q
+abbrev standardRoot_GrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev standardRoot_Topology := fun Q ↦ @RealGroupPoints.topology Q
+attribute [local instance] standardRoot_Over standardRoot_GrpObj standardRoot_Topology
 local instance standardRoot_Smooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
     Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
 
@@ -34,17 +35,10 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-local instance standardRoot_Charts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance standardRoot_LieGroup (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-
-local instance standardRoot_T2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance standardRoot_MinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev standardRoot_Charts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev standardRoot_LieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev standardRoot_T2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] standardRoot_Charts standardRoot_LieGroup standardRoot_T2
 local instance standardRoot_FiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))

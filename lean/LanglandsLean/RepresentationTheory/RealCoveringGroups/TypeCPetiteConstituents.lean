@@ -45,7 +45,7 @@ private local instance (X : Type*) [AddCommGroup X] [Module ℂ X] : Module ℝ 
 private local instance (X : Type*) [AddCommGroup X] [Module ℂ X] : IsScalarTower ℝ ℂ X :=
   IsScalarTower.restrictScalars ℝ ℂ X
 private local instance : LieGroup I (minSmoothness ℝ 3) Kc :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 private theorem evenWeight_injective (ε : Bool) {k l : ℕ} (hk : k ≤ n + 1) (hl : l ≤ n + 1)
     (h : symplecticEvenHighestWeight (n := n + 1) ε k = symplecticEvenHighestWeight ε l) : k = l := by

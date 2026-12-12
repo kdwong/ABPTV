@@ -26,9 +26,6 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in
@@ -127,15 +124,9 @@ theorem geometricBorel_sphericalComplementarySeries_eq_of_factorizations
   have hQimage (k : Fin 2) : d.toLinearMap.range = a.toSubmodule ⊔
       (⨆ α : {α : a.root // 0 < α.1 (H k)}, (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) :=
     hBiRange.trans (hCimage k)
-  let ρQ := ρ.comp Q.subtype
-  have hρQs : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, R) ∞ ρQ := hρ.comp hBi
-  let : Finite ρQ.ker := by
-    rw [ρQ.ker_eq_bot_iff.mpr (hρi.comp Subtype.val_injective)]
-    infer_instance
   let : Finite Q.subtype.ker := by
     rw [Q.subtype.ker_eq_bot_iff.mpr Subtype.val_injective]
     infer_instance
-  have hrd := injective_mfderiv_of_finite_ker ρQ hρQs
   have hqd : Function.Injective d := injective_mfderiv_of_finite_ker Q.subtype hBi
   have he : c 1 = c 0 := hUnique _ _ (fun X ↦ (hc 1 X).trans (hc 0 X).symm)
   have hsign := positive_root_signs_of_positiveRootSpaceSum_eq a (H 0) (H 1)
@@ -149,7 +140,7 @@ theorem geometricBorel_sphericalComplementarySeries_eq_of_factorizations
   have hlog : ∀ b : Q, (logA 0 b).toAdd = (logA 1 b).toAdd := by
     let jB := LieGroups.homLieHom Q.subtype hBi
     refine originalBorel_vectorCharacters_eq_of_cartan_differentials
-      𝓘(ℝ, EB) ρQ hρQs hrd jB hqd a (H 0) (hQimage 0)
+      𝓘(ℝ, EB) jB hqd a (H 0) (hQimage 0)
       (logA 0) (logA 1) (hlogs 0) (hlogs 1) (ContinuousLinearEquiv.refl ℝ (Model A)) ?_
     intro X hX
     rw [hlogCartan 0 X hX, hlogCartan 1 X hX, he] <;> rfl

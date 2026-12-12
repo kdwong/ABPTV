@@ -18,9 +18,7 @@ open scoped ContDiff Manifold NNReal
 namespace Langlands.RealCoveringGroups
 
 local instance properCommonContractionRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- The original finite covering followed by the actual identity-
 component inclusion is a proper map into the original ambient group.

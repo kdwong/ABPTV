@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
@@ -147,14 +148,12 @@ theorem exists_groupHom_factor_of_comp_squareRealPoints (T : Grp (Over (Spec R))
         MonoidalCategory.tensorHom_comp_tensorHom_assoc, hg] }
   exact ⟨Grp.homMk g, Grp.hom_ext _ _ hg⟩
 
-local instance torusRestrictionOver (Q : Grp (Over (Spec R))) : Q.X.left.Over (Spec R) :=
-  ⟨Q.X.hom⟩
-local instance torusRestrictionGrpObj (Q : Grp (Over (Spec R))) :
-    GrpObj (Q.X.left.asOver (Spec R)) := Q.grp
-local instance torusRestrictionTopology (Q : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Q.X) := realPointsTopology Q.X.left
-local instance torusRestrictionT2 (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] :
-    T2Space (S ⟶ Q.X) := realPoints_t2Space Q.X.left
+abbrev torusRestrictionOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev torusRestrictionGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev torusRestrictionTopology := fun Q ↦ @RealGroupPoints.topology Q
+abbrev torusRestrictionT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] torusRestrictionOver torusRestrictionGrpObj torusRestrictionTopology
+  torusRestrictionT2
 
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
@@ -192,7 +191,7 @@ theorem square_eq_torus_lieGroupExp (hA : IsSplitTorus ℝ A) (p : S ⟶ A.X) :
       continuous_toFun := hcont }
   obtain ⟨v, hv⟩ := exists_eq_mulInvariantOneParameterSubgroup (I := Chart A) c'
   let : LieGroup (Chart A) (minSmoothness ℝ 3) (S ⟶ A.X) :=
-    LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+    LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
   have hc : ContMDiff 𝓘(ℝ, ℝ) (Chart A) ∞ c := by
     have he : c = fun t : ℝ ↦ mulInvariantOneParameterSubgroup v (Multiplicative.ofAdd t) :=
       funext fun t ↦ DFunLike.congr_fun hv (Multiplicative.ofAdd t)
@@ -448,7 +447,7 @@ local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
 local instance torusRestrictionLieGroupMinSmoothness (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) (minSmoothness ℝ 3) (S ⟶ Q.X) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance : FiniteDimensional ℝ 𝔞₀ := by
   change FiniteDimensional ℝ (Model A)

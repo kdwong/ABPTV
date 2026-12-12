@@ -37,10 +37,6 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
@@ -133,9 +129,9 @@ theorem compactRootBracket_and_doubleBracket_of_equal_rootLengths
     have hcubic : ⁅Z, ⁅Z, ⁅Z, Y⁆⁆⁆ = -⁅Z, Y⁆ := by
       apply hd
       simpa only [d.map_lie, map_neg, hZ] using hc
-    rw [hDouble, lie_zero] at hcubic
-    have hb : ⁅Z, Y⁆ = 0 := by simpa only [neg_eq_zero] using hcubic.symm
-    exact ⟨hb, by rw [hquarter, hb, lie_zero, add_zero, add_zero]⟩
+    have hz : ⁅Z, (0 : k)⁆ = 0 := lie_zero Z
+    have hb : ⁅Z, Y⁆ = 0 := by simpa only [hDouble, hz, neg_eq_zero] using hcubic.symm
+    exact ⟨hb, by simp only [hquarter, hb, hz, add_zero]⟩
   · intro ho
     have hDouble : ⁅Z, ⁅Z, Y⁆⁆ = -Y := by
       apply smul_right_injective k (by norm_num : (2 : ℝ) ≠ 0)

@@ -57,10 +57,6 @@ theorem im_root_on_imaginary_cartan_eq_zero
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance prescribedCompactBoundsRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E H K V L R : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

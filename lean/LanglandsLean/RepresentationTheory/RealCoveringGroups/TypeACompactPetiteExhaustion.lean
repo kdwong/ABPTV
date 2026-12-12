@@ -182,9 +182,6 @@ local notation "𝔨" => GroupLieAlgebra I ↥K
 local notation "𝔨ℂ" => (ℂ ⊗[ℝ] 𝔨)
 local notation "L" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix opp)
 
-local instance typeAExhaustionIsotropicLEInfty : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance typeAExhaustionIsotropicRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
   LieGroup.of_le (n := ∞) ENat.LEInfty.out

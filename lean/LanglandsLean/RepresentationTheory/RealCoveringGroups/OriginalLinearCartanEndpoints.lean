@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearCartanEndpointGeneration
 
@@ -14,26 +15,19 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-local instance originalLinearEndpointsOver (X : Grp (Over (Spec RR))) :
-    X.X.left.Over (Spec RR) := ⟨X.X.hom⟩
-local instance originalLinearEndpointsGrpObj (X : Grp (Over (Spec RR))) :
-    GrpObj (X.X.left.asOver (Spec RR)) := X.grp
-local instance originalLinearEndpointsSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec RR) := h
-local instance originalLinearEndpointsTopology (X : Grp (Over (Spec RR))) : TopologicalSpace (SR ⟶ X.X) :=
-  realPointsTopology X.X.left
-local instance originalLinearEndpointsCharted (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=
-  realPointsChartedSpace X.X.left
+abbrev originalLinearEndpointsOver := fun X ↦ @RealGroupPoints.over X
+abbrev originalLinearEndpointsGrpObj := fun X ↦ @RealGroupPoints.groupObject X
+abbrev originalLinearEndpointsSmooth := fun X ↦ @RealGroupPoints.smooth X
+abbrev originalLinearEndpointsTopology := fun X ↦ @RealGroupPoints.topology X
+abbrev originalLinearEndpointsCharted := fun X ↦ @RealGroupPoints.charts X
+attribute [local instance] originalLinearEndpointsOver originalLinearEndpointsGrpObj
+  originalLinearEndpointsSmooth originalLinearEndpointsTopology originalLinearEndpointsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-local instance originalLinearEndpointsLieGroup (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left
-local instance originalLinearEndpointsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-local instance originalLinearEndpointsT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :
-    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left
+abbrev originalLinearEndpointsLieGroup := fun X ↦ @RealGroupPoints.lieGroup X
+attribute [local instance] originalLinearEndpointsLieGroup
+abbrev originalLinearEndpointsT2 := fun X ↦ @RealGroupPoints.hausdorff X
+attribute [local instance] originalLinearEndpointsT2
 local instance originalLinearEndpointsFinite (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
     FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)

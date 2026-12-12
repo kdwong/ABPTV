@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
@@ -22,12 +23,10 @@ set_option maxHeartbeats 1400000
 local notation "R" => CommRingCat.of ℝ
 local notation "pt" => specOver ℝ ℝ
 
-local instance factorRetractionOver (T : Grp (Over (Spec R))) :
-    T.X.left.Over (Spec R) := ⟨T.X.hom⟩
-local instance factorRetractionGrpObj (T : Grp (Over (Spec R))) :
-    GrpObj (T.X.left.asOver (Spec R)) := T.grp
-local instance factorRetractionTopology (T : Grp (Over (Spec R))) :
-    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left
+abbrev factorRetractionOver := fun T ↦ @RealGroupPoints.over T
+abbrev factorRetractionGrpObj := fun T ↦ @RealGroupPoints.groupObject T
+abbrev factorRetractionTopology := fun T ↦ @RealGroupPoints.topology T
+attribute [local instance] factorRetractionOver factorRetractionGrpObj factorRetractionTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A compact square-one factor in a prescribed split torus factorization

@@ -35,9 +35,7 @@ local notation "y" => fun i : P ↦ u i + Complex.I • v i
 private local instance : AddCommGroup V := Module.addCommMonoidToAddCommGroup ℂ
 private local instance : Module ℝ V := Module.restrictScalars ℝ ℂ V
 private local instance : IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private theorem hodgePairing_consecutive :
     exteriorDot r (exteriorPower.ιMulti ℂ r y) (exteriorPower.ιMulti ℂ r x) = (2 : ℂ) ^ r := by

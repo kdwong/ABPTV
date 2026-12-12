@@ -214,14 +214,8 @@ variable {E F H H' G D : Type*}
   [Group D] [TopologicalSpace D] [ChartedSpace H' D] [LieGroup J ∞ D]
   [BoundarylessManifold I G] [BoundarylessManifold J D] [T2Space G] [T2Space D]
 
-local instance coverDifferentialSourceLieGroupMinSmoothness : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 local instance coverDifferentialTargetLieGroupMinSmoothness : LieGroup J (minSmoothness ℝ 3) D :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The actual differential of the original smooth double-cover projection
 is bijective at every point, for the specified smooth structures.
@@ -276,9 +270,7 @@ theorem IsLieGroupDoubleCover.mfderiv_map_lie
   have h := mpullback_mlieBracket
     (mdifferentiableAt_mulInvariantVectorField (d v))
     (mdifferentiableAt_mulInvariantVectorField (d w))
-    (hC.2.contMDiffAt (x := (1 : G))) (by
-      rw [minSmoothness_of_isRCLikeNormedField]
-      exact ENat.LEInfty.out)
+    (hC.2.contMDiffAt (x := (1 : G))) ENat.LEInfty.minSmoothness_le_infty
   rw [hpb, hpb] at h
   simp only [mpullback_apply] at h
   rw [C.proj.map_one] at h

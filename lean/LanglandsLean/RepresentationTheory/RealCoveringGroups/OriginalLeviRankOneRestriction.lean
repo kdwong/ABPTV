@@ -18,9 +18,6 @@ local notation "Chart" E:arg => 𝓘(ℝ, E)
 local notation "S" => RealCoveringGroup.RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance rankOneRestrictionTangentFinite {E G : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -118,107 +115,6 @@ theorem exists_smooth_rankOneHom_into_imaginaryParameterLevi
   have hc := LieGroups.homLieDifferential_comp ΦJ J.subtype hΦJ hJ
   have hx := DFunLike.congr_fun hc X
   exact hx.symm.trans (hdΦ X)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The normalized ambient rotation for a retained root projects into
-the actual imaginary-parameter Levi. Its projection lies in the image
-of the original integrated rank-one homomorphism.
-
-Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
--/
-theorem originalLevi_projected_rotation_mem
-    {EG EL G X : Type*} [Group G] [TopologicalSpace G] [T2Space G] [Group X]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG] [CompleteSpace EG]
-    [ChartedSpace EG G] [LieGroup (Chart EG) ∞ G]
-    [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [CompleteSpace EL]
-    [IsKilling ℝ (GroupLieAlgebra (Chart EG) G)]
-    (a : LieSubalgebra ℝ (GroupLieAlgebra (Chart EG) G))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra (Chart EG) G)]
-    (ν : a →ₗ[ℝ] ℂ) (L K : Subgroup G)
-    [ChartedSpace EL L] [LieGroup (Chart EL) ∞ L]
-    (hL : ContMDiff (Chart EL) (Chart EG) ∞ L.subtype)
-    (hLimage : (LieGroups.homLieDifferential (I := Chart EL) (J := Chart EG) L.subtype).toLinearMap.range =
-      (imaginaryParameterCentralizer a ν).toSubmodule)
-    (C : RealCoveringGroup.AlgebraicDoubleCover G X)
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra (Chart EG) G)
-    (he : ∀ α, φ α sl2E ∈ rootSpace a (α.1 : a → ℝ))
-    (hf : ∀ α, φ α sl2F ∈ rootSpace a (-(α.1 : a → ℝ)))
-    (p : a.root → S →* G) (hp : ∀ α, ContMDiff IS (Chart EG) ∞ (p α))
-    (hdp : ∀ α (Y : GroupLieAlgebra IS S),
-      LieGroups.homLieDifferential (I := IS) (J := Chart EG) (p α) Y = φ α (sl2TangentLieEquiv Y))
-    (ξ : a.root → ℝ → C.preimage K)
-    (hproj : ∀ α t, C.proj (ξ α t) = p α (sl2Rotation t)) :
-    ∀ (α : {α : a.root // (ν (IsKilling.coroot α.1)).im = 0}) t, C.proj (ξ α.val t) ∈ L := by
-  intro α t
-  obtain ⟨pL, hcomp, _, _⟩ := exists_smooth_rankOneHom_into_imaginaryParameterLevi
-    a ν L hL hLimage α.val α.property (φ α.val) (he α.val) (hf α.val) (p α.val) (hp α.val) (hdp α.val)
-  rw [hproj, ← hcomp]
-  exact (pL (sl2Rotation t)).property
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-/-- A prescribed normalized compact rotation for a root of the Levi lies
-in the compact subgroup over the Levi. Its restriction has the same
-projection and the same one-parameter subgroup law.
-
-Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
--/
-theorem exists_smooth_normalizedRotation_into_imaginaryParameterLevi
-    {EG EJ EK EC G K : Type*} [Group G] [TopologicalSpace G] [T2Space G]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG] [CompleteSpace EG]
-    [ChartedSpace EG G] [LieGroup (Chart EG) ∞ G]
-    [NormedAddCommGroup EJ] [NormedSpace ℝ EJ] [CompleteSpace EJ]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK] [CompleteSpace EK]
-    [NormedAddCommGroup EC] [NormedSpace ℝ EC] [CompleteSpace EC]
-    [Group K] [TopologicalSpace K] [ChartedSpace EK K] [LieGroup (Chart EK) ∞ K]
-    [IsKilling ℝ (GroupLieAlgebra (Chart EG) G)]
-    (a : LieSubalgebra ℝ (GroupLieAlgebra (Chart EG) G))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra (Chart EG) G)]
-    (ν : a →ₗ[ℝ] ℂ) (J : Subgroup G)
-    [ChartedSpace EJ J] [LieGroup (Chart EJ) ∞ J]
-    (hJ : ContMDiff (Chart EJ) (Chart EG) ∞ J.subtype)
-    (hJimage : (LieGroups.homLieDifferential (I := Chart EJ) (J := Chart EG) J.subtype).toLinearMap.range =
-      (imaginaryParameterCentralizer a ν).toSubmodule)
-    (i : K →* G) (hi : ContMDiff (Chart EK) (Chart EG) ∞ i)
-    [ChartedSpace EC ↥(J.comap i)] [LieGroup (Chart EC) ∞ ↥(J.comap i)]
-    (hC : ContMDiff (Chart EC) (Chart EK) ∞ (J.comap i).subtype)
-    (hCi : ∀ x : ↥(J.comap i),
-      Function.Injective (mfderiv (Chart EC) (Chart EK) (J.comap i).subtype x))
-    (α : a.root) (hα : (ν (IsKilling.coroot α.1)).im = 0)
-    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra (Chart EG) G)
-    (he : φ sl2E ∈ rootSpace a (α.1 : a → ℝ))
-    (hf : φ sl2F ∈ rootSpace a (-(α.1 : a → ℝ)))
-    (γ : ℝ → K) (hγ : IsNormalizedRootRotation (IG := Chart EG) (IK := Chart EK) i φ γ) :
-    ∃ γJ : ℝ → ↥(J.comap i), (∀ t, (γJ t : K) = γ t) ∧
-      IsNormalizedRootRotation (IG := Chart EG) (IK := Chart EC)
-        (i.comp (J.comap i).subtype) φ γJ := by
-  have hg (t : ℝ) : i (γ t) = lieGroupExp (I := Chart EG) (t • normalizedRootGenerator φ) := by
-    have h₀ : i (γ 0) = 1 := by rw [hγ.2.1, map_one]
-    have hadd (s t : ℝ) : i (γ (s + t)) = i (γ s) * i (γ t) := by
-      rw [hγ.2.2.1, map_mul]
-    have h := oneParameter_eq_lieGroupExp (γ := fun s ↦ i (γ s))
-      (hi.comp hγ.1) h₀ hadd t
-    rw [hγ.2.2.2] at h
-    exact h
-  have hZ : normalizedRootGenerator φ ∈
-      (LieGroups.homLieDifferential (I := Chart EJ) (J := Chart EG) J.subtype).toLinearMap.range := by
-    rw [hJimage]
-    exact sl2_image_mem_imaginaryParameterCentralizer a ν α hα φ he hf sl2CompactGenerator
-  obtain ⟨Y, hY⟩ := hZ
-  let γJ (t : ℝ) : J.comap i := ⟨γ t, by
-    change i (γ t) ∈ J
-    let dJ := LieGroups.homLieDifferential (I := Chart EJ) (J := Chart EG) J.subtype
-    have hd : dJ (t • Y) = t • normalizedRootGenerator φ := (dJ.map_smul t Y).trans
-      (congrArg (t • ·) (show dJ Y = normalizedRootGenerator φ from hY))
-    have h : ((lieGroupExp (I := Chart EJ) (G := J) (t • Y) : J) : G) = i (γ t) :=
-      (lieGroupExp_naturality (I := Chart EJ) (J := Chart EG) J.subtype hJ (t • Y)).trans
-        ((congrArg (lieGroupExp (I := Chart EG) (G := G)) hd).trans (hg t).symm)
-    exact h ▸ (lieGroupExp (I := Chart EJ) (G := J) (t • Y)).property⟩
-  refine ⟨γJ, fun _ ↦ rfl, ?_, Subtype.ext hγ.2.1,
-    fun s t ↦ Subtype.ext (hγ.2.2.1 s t), hγ.2.2.2⟩
-  intro t
-  exact contMDiffAt_of_comp_of_injective_mfderiv hC.contMDiffAt (hCi (γJ t))
-    (hγ.1.continuous.subtype_mk _).continuousAt hγ.1.contMDiffAt
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A rotation normalized after a smooth injective differential is

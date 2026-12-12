@@ -14,9 +14,6 @@ open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {G E : Type*} [Group G] [TopologicalSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -262,7 +259,8 @@ theorem exists_compactIdentity_adjoint_eq_half_bracket_of_square
     dsimp only [D]
     rw [smul_lie, smul_lie, lie_smul, hXX]
     module
-  have hCube : ⁅D, ⁅D, ⁅D, X⁆⁆⁆ = -⁅D, X⁆ := by rw [hDX, lie_neg]
+  have hCube : ⁅D, ⁅D, ⁅D, X⁆⁆⁆ = -⁅D, X⁆ :=
+    (congrArg (fun W : L ↦ ⁅D, W⁆) hDX).trans (lie_neg D X)
   let K := cartanFixedSubgroup θ
   let p (t : ℝ) := lieGroupExp (I := I) (t • D)
   have hp (t : ℝ) : p t ∈ K := by

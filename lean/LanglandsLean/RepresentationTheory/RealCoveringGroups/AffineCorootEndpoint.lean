@@ -35,11 +35,6 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-local instance affineCorootEndpointSl2MinSmoothness :
-    LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) (minSmoothness ℝ 3) (RealCoveringGroup.RealSL 2) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 variable (𝔾 : Scheme) [𝔾.Over (Spec (.of ℝ))]
   [IsAlgebraicGroup 𝔾 (Spec (.of ℝ))]
@@ -55,11 +50,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [ChartedSpace H (points ℝ 𝔾 ℝ)] [LieGroup I ∞ (points ℝ 𝔾 ℝ)]
 
-local instance affineCorootEndpointMinSmoothness :
-    LieGroup I (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance affineCorootEndpointCompleteSpace : CompleteSpace E :=
   FiniteDimensional.complete ℝ E

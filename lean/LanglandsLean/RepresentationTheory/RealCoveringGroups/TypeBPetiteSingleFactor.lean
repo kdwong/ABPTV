@@ -48,10 +48,6 @@ local instance (priority := 25) typeBPetiteSingleScalarTower {X : Type*} [AddCom
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 
-local instance typeBPetiteSingleLieGroup : LieGroup Iₛ (minSmoothness ℝ 3) O[Jᵦ] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option maxHeartbeats 1600000 in
 private theorem typeB_single_factor_spherical {X : Type*} [AddCommGroup X] [Module ℂ X]

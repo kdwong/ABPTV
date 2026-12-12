@@ -47,9 +47,6 @@ private theorem negative_rootSubalgebra_le_positive_weight_spaces
       simp only [j, LinearMap.neg_apply, neg_neg]
     rw [he, ← hroot a]
 
-local instance compactRootHighestWeightRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E H K V L : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

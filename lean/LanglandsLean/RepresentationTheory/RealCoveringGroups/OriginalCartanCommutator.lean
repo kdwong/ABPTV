@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootEndpointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanFromInvolution
@@ -72,27 +73,17 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance originalCartanCommutatorOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalCartanCommutatorGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalCartanCommutatorTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalCartanCommutatorSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalCartanCommutatorChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalCartanCommutatorLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalCartanCommutatorT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalCartanCommutatorSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalCartanCommutatorOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalCartanCommutatorGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalCartanCommutatorTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalCartanCommutatorSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalCartanCommutatorChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalCartanCommutatorLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalCartanCommutatorT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalCartanCommutatorOver originalCartanCommutatorGrp
+  originalCartanCommutatorTopology originalCartanCommutatorSmooth
+  originalCartanCommutatorChartedSpace originalCartanCommutatorLieGroup
+  originalCartanCommutatorT2Space
 local instance originalCartanCommutatorAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

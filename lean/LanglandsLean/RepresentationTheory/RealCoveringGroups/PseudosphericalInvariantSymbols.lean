@@ -21,9 +21,6 @@ open scoped ContDiff Manifold TensorProduct Matrix Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-local instance invariantSymbolRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance invariantSymbolFiniteDimensional {G E : Type*} [Group G] [TopologicalSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E G]

@@ -37,9 +37,7 @@ local instance oddExteriorLowestOrder (r : ℕ) : LinearOrder T[r] := by
 
 local instance oddExteriorLowestRegularity {J : Type*} [Fintype J] [DecidableEq J] :
     LieGroup Iₛ[J] (minSmoothness ℝ 3) SO[J] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance oddExteriorLowestTensorGroup {J : Type*} (q : ℕ) : AddCommGroup V[J,q] :=
   Module.addCommMonoidToAddCommGroup ℂ

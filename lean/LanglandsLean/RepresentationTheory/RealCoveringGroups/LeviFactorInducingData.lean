@@ -13,97 +13,23 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-/-- The image in the factor group of the kernel of the Borel Cartan
-retraction is homeomorphic to the original kernel and lies in the Borel.
-
-Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
--/
-theorem inducing_retraction_kernel_image_topology
+theorem inducing_retraction_kernel_image_connected
     {G M : Type*} [Group G] [TopologicalSpace G] [Group M]
-    (B : Subgroup G) (m : B →* M)
-    [SimplyConnectedSpace m.ker] [LocallyPathConnectedSpace m.ker] :
-    let U := m.ker.map B.subtype
-    SimplyConnectedSpace U ∧ LocallyPathConnectedSpace U ∧ U ≤ B := by
-  intro U
-  let i := B.subtype.comp m.ker.subtype
-  have hi : IsEmbedding i := IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal
-  have hU : Set.range i = (U : Set G) := by
-    ext x
-    constructor
-    · rintro ⟨u, rfl⟩
-      exact ⟨(u : B), u.property, rfl⟩
-    · rintro ⟨u, hu, rfl⟩
-      exact ⟨⟨u, hu⟩, rfl⟩
-  let e : m.ker ≃ₜ U := hi.toHomeomorph.trans (Homeomorph.setCongr hU)
-  exact ⟨e.symm.toHomotopyEquiv.simplyConnectedSpace,
-    e.symm.isOpenEmbedding.locallyPathConnectedSpace, Subgroup.map_subtype_le m.ker⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Restriction of the original positive–compact factorization to the
-identity component uses precisely the original positive kernel image.
-
-Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
--/
-theorem connectedFactor_positive_factorization_of_original_retraction
-    {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
-    (B K : Subgroup H) (m : B →* ↥(B ⊓ K))
-    [SimplyConnectedSpace m.ker] [LocallyPathConnectedSpace m.ker]
-    (b : H → B) (k : H → K)
-    (h : ∀ x, (b x : H) * (k x : H) = x ∧ m (b x) = 1) :
-    let T := Subgroup.connectedComponentOfOne H
-    let U := m.ker.map B.subtype
-    let U₀ := U.comap T.subtype
-    let D := B.comap T.subtype
-    let C := K.comap T.subtype
-    SimplyConnectedSpace U₀ ∧ LocallyPathConnectedSpace U₀ ∧ U₀.map T.subtype = U ∧ U₀ ≤ D ∧
-      ∀ x : T, ∃ u : U₀, ∃ v : C, (u : T) * (v : T) = x := by
-  intro T U U₀ D C
-  obtain ⟨hU, hpath, hUB⟩ := inducing_retraction_kernel_image_topology B m
-  let : SimplyConnectedSpace U := hU
-  let : LocallyPathConnectedSpace U := hpath
-  have hUT : U ≤ T := by
-    intro x hx
-    have hmem : (⟨x, hx⟩ : U) ∈ connectedComponent (1 : U) := by
-      rw [PreconnectedSpace.connectedComponent_eq_univ]
-      exact Set.mem_univ _
-    have hcont : Continuous (U.subtype : U → H) := continuous_subtype_val
-    have hval : U.subtype ⟨x, hx⟩ = x := rfl
-    have hpoint := hcont.mapsTo_connectedComponent (1 : U) hmem
-    rw [map_one, hval] at hpoint
-    change x ∈ connectedComponent (1 : H)
-    exact hpoint
-  let e : U₀ ≃ₜ* U := Subgroup.subgroupOfContinuousMulEquivOfLe hUT
-  have hmap : U₀.map T.subtype = U := by
-    apply Subgroup.map_comap_eq_self
-    intro x hx
-    exact ⟨⟨x, hUT hx⟩, rfl⟩
-  refine ⟨e.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace,
-    e.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace, hmap,
-    Subgroup.comap_mono hUB, ?_⟩
-  intro x
-  obtain ⟨hprod, hb⟩ := h (x : H)
-  have hbU : (b (x : H) : H) ∈ U := ⟨b (x : H), hb, rfl⟩
-  have hkT : (k (x : H) : H) ∈ T := by
-    have heq : (k (x : H) : H) = (b (x : H) : H)⁻¹ * (x : H) := by
-      calc
-        _ = (b (x : H) : H)⁻¹ * ((b (x : H) : H) * (k (x : H) : H)) :=
-          (inv_mul_cancel_left _ _).symm
-        _ = _ := congrArg (fun y : H ↦ (b (x : H) : H)⁻¹ * y) hprod
-    rw [heq]
-    exact T.mul_mem (T.inv_mem (hUT hbU)) x.property
-  exact ⟨⟨⟨b (x : H), hUT hbU⟩, hbU⟩, ⟨⟨k (x : H), hkT⟩, (k (x : H)).property⟩,
-    Subtype.ext hprod⟩
+    (B : Subgroup G) (m : B →* M) [ConnectedSpace m.ker] :
+    ConnectedSpace (m.ker.map B.subtype) := by
+  apply isConnected_iff_connectedSpace.mp
+  rw [Subgroup.coe_map, Set.image_eq_range]
+  exact isConnected_range (continuous_subtype_val.comp continuous_subtype_val)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1700000 in
-/-- On the actual inverse-image Borel, the Cartan retraction has target
-the actual intersection with the inverse-image compact subgroup. Its
-kernel is homeomorphic to the base retraction kernel, and the two
-retractions commute with projection to the base compact Cartan.
+/-- The Cartan retraction on the inverse-image Borel commutes with the
+original retraction. Its kernel is identified with the original positive
+kernel by the continuous section of the restricted covering.
 
 Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
 -/
-theorem exists_leviFactor_inducing_retraction_of_covering
+theorem exists_leviFactor_inducing_retraction_and_section_of_covering
     {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
     (p : E →* G) (hp : IsCoveringMap (p : E → G)) (B K : Subgroup G)
@@ -117,7 +43,8 @@ theorem exists_leviFactor_inducing_retraction_of_covering
     ∃ m' : B' →* ↥(B' ⊓ K'),
       Continuous m' ∧
       (∀ z : ↥(B' ⊓ K'), m' (Subgroup.inclusion inf_le_left z) = z) ∧
-      pM.comp m' = m.comp pB ∧ SimplyConnectedSpace m'.ker ∧ LocallyPathConnectedSpace m'.ker := by
+      pM.comp m' = m.comp pB ∧ SimplyConnectedSpace m'.ker ∧ LocallyPathConnectedSpace m'.ker ∧
+      ∃ s : m.ker →* B', Continuous s ∧ ∀ u, pB (s u) = (u : B) := by
   intro B' K' pB pM
   let M := B ⊓ K
   let e : M.subgroupOf B ≃ₜ* M := Subgroup.subgroupOfContinuousMulEquivOfLe inf_le_left
@@ -157,8 +84,10 @@ theorem exists_leviFactor_inducing_retraction_of_covering
   let es : r.ker ≃ₜ s.range := hse.toHomeomorph
   let ek : r.ker ≃ₜ m'.ker := es.trans (Homeomorph.setCongr
     (congrArg (fun W : Subgroup B' ↦ (W : Set B')) hm'ker.symm))
+  let i := Subgroup.inclusion hker.ge
   exact ⟨m', hm', hm'ret, hcomm, ek.symm.toHomotopyEquiv.simplyConnectedSpace,
-    ek.symm.isOpenEmbedding.locallyPathConnectedSpace⟩
+    ek.symm.isOpenEmbedding.locallyPathConnectedSpace, s.comp i,
+    hs.comp (continuous_subtype_val.subtype_mk _), fun u ↦ hsproj (i u)⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in
@@ -217,15 +146,16 @@ theorem exists_leviFactor_inducing_data_of_covering
     localHomeomorphPullback_isLocalDiffeomorph (V := T) hK
   have hM : IsCoveringMap (pM : ↥(B' ⊓ K') → ↥(B ⊓ K)) :=
     hp.restrictPreimage ((B ⊓ K : Subgroup G) : Set G)
-  let U := m.ker.map B.subtype
-  obtain ⟨hU, hUl, _⟩ := inducing_retraction_kernel_image_topology B m
-  let : SimplyConnectedSpace U := hU
-  let : LocallyPathConnectedSpace U := hUl
-  have hbU (x : G) : (b x : G) ∈ U := ⟨b x, (hBK x).2, rfl⟩
-  obtain ⟨b', k', hb', hk', hf'⟩ := exists_smooth_product_factors_of_simplyConnected_positive
-    p hp hpD.contMDiff B K U hBD hKD b k (fun x ↦ (hBK x).1) hb hk hbU
-  obtain ⟨m', hm', hr', hc', hs', hl'⟩ :=
-    exists_leviFactor_inducing_retraction_of_covering p hp B K m hm hret
+  obtain ⟨m', hm', hr', hc', hs', hl', s, hs, hproj⟩ :=
+    exists_leviFactor_inducing_retraction_and_section_of_covering p hp B K m hm hret
+  let u (x : E) : m.ker := ⟨b (p x), (hBK (p x)).2⟩
+  let ℓ (x : E) : E := s (u x)
+  have hℓ : Continuous ℓ := continuous_subtype_val.comp
+    (hs.comp ((hb.continuous.comp hp.continuous).subtype_mk _))
+  have hℓp (x : E) : p (ℓ x) = (b (p x) : G) :=
+    congrArg (fun y : B ↦ (y : G)) (hproj (u x))
+  obtain ⟨b', k', hb', hk', hf'⟩ := exists_smooth_product_factors_of_lift
+    p B K hpD.contMDiff hBD hKD b k (fun x ↦ (hBK x).1) hb hk ℓ hℓ hℓp
   exact ⟨localHomeomorphPullback_lieGroup (V := F) p hp.isLocalHomeomorph,
     localHomeomorphPullback_lieGroup (V := J) (p.subgroupComap B) hB,
     localHomeomorphPullback_lieGroup (V := T) (p.subgroupComap K) hK,

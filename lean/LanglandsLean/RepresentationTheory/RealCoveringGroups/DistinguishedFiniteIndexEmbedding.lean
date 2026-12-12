@@ -208,15 +208,15 @@ theorem exists_jointEmbedding_of_distinguishedSubquotient_finiteIndex
 
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2700000 in
-/-- The simple constituent of a chosen joint summand embeds into the
-finite-index restriction after surjective pullback if the specified compact
-copy comes from the numerator and survives in the original quotient.
-The uniqueness assertion is taken in the chosen summand.
+set_option maxHeartbeats 10500000 in
+/-- The simple constituent of a chosen joint summand identifies with a
+summand of the finite-index restriction after surjective pullback if the
+specified compact copy comes from the numerator and survives in the
+original quotient. The inclusion and retraction are joint intertwiners.
 
 Blueprint: unitary_shimura.tensor_product_irreducibility
 -/
-theorem exists_jointEmbedding_of_selected_summand_finiteIndex
+theorem exists_selected_constituent_equiv_finiteIndex_summand
     {K' g' V' : Type*} [Group K'] [LieRing g'] [LieAlgebra ℂ g']
     [AddCommGroup V'] [Module ℂ V']
     (H : Subgroup K) [H.FiniteIndex]
@@ -237,21 +237,25 @@ theorem exists_jointEmbedding_of_selected_summand_finiteIndex
     (hD : HasDistinguishedJointTypeSubquotient μ ρ' d')
     (π : Representation ℂ K' W) (s : g' →ₗ⁅ℂ⁆ Module.End ℂ W)
     (hW : IsSimpleJointTypeSubquotient ρ' d' μ π s) :
-    ∃ j : π.IntertwiningMap ((algebraActionRepresentation κ (S ⧸ N)).comp (H.subtype.comp p)),
-      Function.Injective j ∧
-      ∀ X w, j (s X w) = jointActionModuleLieHom ρ d (S ⧸ N) (t X) (j w) := by
-  let Q := S ⧸ N
-  let ρQ := algebraActionRepresentation κ Q
-  let dQ := jointActionModuleLieHom ρ d Q
-  let B := jointActionAlgebra (ρQ.comp H.subtype) dQ
+    let Q := S ⧸ N
+    let ρQ := algebraActionRepresentation κ Q
+    let dQ := jointActionModuleLieHom ρ d Q
+    let B := jointActionAlgebra (ρQ.comp H.subtype) dQ
+    ∃ (P : Submodule B Q) (proj : Q →ₗ[B] P) (incl : P →ₗ[B] Q)
+      (e : Representation.Equiv π
+        ((algebraActionRepresentation (jointActionCompactHom (ρQ.comp H.subtype) dQ) P).comp p)),
+      Function.LeftInverse proj incl ∧
+        ∀ X w, e (s X w) = jointActionModuleLieHom (ρQ.comp H.subtype) dQ P (t X) (e w) := by
+  intro Q ρQ dQ B
   let κB := jointActionCompactHom (ρQ.comp H.subtype) dQ
   let dB := jointActionLieHom (ρQ.comp H.subtype) dQ
   let : Nontrivial Q := IsSimpleModule.nontrivial 𝒜 Q
   obtain ⟨u, hu⟩ := ha
   have hQ : IsSimpleModule (jointActionAlgebra ρQ dQ) Q :=
     isSimpleModule_of_simple_action_module (F := Q) ρ d hs
-  obtain ⟨P, proj, incl, hP, hpi, hproj⟩ := exists_simple_restricted_summand ρQ dQ H adj
-    (jointActionModuleLieHom_covariant ρ d adj hcov) hQ (N.mkQ (a u)) hu
+  have hSummand := exists_simple_restricted_summand (Q := Q) ρQ dQ H adj
+    (jointActionModuleLieHom_covariant (W := Q) ρ d adj hcov) hQ (N.mkQ (a u)) hu
+  obtain ⟨P, proj, incl, hP, hpi, hproj⟩ := hSummand
   let : AddCommGroup P := Submodule.addCommGroup (R := B) (M := Q) P
   let τ : Representation ℂ H P := algebraActionRepresentation (A := ↥B) κB P
   let l : g →ₗ⁅ℂ⁆ Module.End ℂ P :=
@@ -284,11 +288,7 @@ theorem exists_jointEmbedding_of_selected_summand_finiteIndex
     IsSimpleJointTypeSubquotient.of_common_compact_occurrence
       (t := d.comp t) (l := dS.comp t) hP' i r hri hiL hrL
       jS Subtype.val_injective (fun _ _ ↦ rfl) (qP.comp qS) hqL a ha' hmem
-  obtain ⟨e, he⟩ := exists_equiv_of_simpleJointTypeSubquotients hD hW hsub
-  refine ⟨jP.comp e.toIntertwiningMap, hpi.injective.comp e.injective, ?_⟩
-  intro X w
-  change incl (e (s X w)) = dQ (t X) (incl (e w))
-  rw [he]
-  exact incl.map_smul (dB (t X)) (e w)
+  have heq := exists_equiv_of_simpleJointTypeSubquotients (π' := τ.comp p) (s' := l.comp t) hD hW hsub
+  exact ⟨P, proj, incl, heq.choose, hpi, heq.choose_spec⟩
 
 end Langlands.RealCoveringGroups

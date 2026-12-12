@@ -40,9 +40,6 @@ set_option quotPrecheck false in
 local notation "deleteType[" k "]" => (twoRowDeletionKernel (ι := J) k).toRepresentation.comp
   (typeACompactWeylEquiv (ι := J)).toMonoidHom
 
-local instance cayleySphericalRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 /-- An equivalence to a representation with trivial action gives trivial action.
 

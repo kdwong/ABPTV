@@ -39,11 +39,6 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-local instance rootIntegrationSl2LieGroupMinSmoothness : LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) (minSmoothness ℝ 3)
-    (RealCoveringGroup.RealSL 2) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -123,10 +118,6 @@ theorem lieGroupExp_two_pi_sl2_generator (f : RealCoveringGroup.RealSL 2 →* G)
         (sl2TangentLieEquiv.symm sl2CompactGenerator)) = 1 := by
   rw [← map_sl2Rotation_eq_lieGroupExp f hf, sl2Rotation_two_pi, map_one]
 
-local instance rootIntegrationTargetLieGroupMinSmoothness : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 section Normalized
 

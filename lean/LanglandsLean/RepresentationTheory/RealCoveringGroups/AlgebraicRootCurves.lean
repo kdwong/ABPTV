@@ -63,7 +63,8 @@ local notation "L" => specOver ℝ (Polynomial ℝ)
 local notation "S" => specOver ℝ ℝ
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem eval_polynomial_appTop {Z : Over (Spec R)} (f : L ⟶ Z)
+/-- Evaluating a regular function on a polynomial curve evaluates the pulled-back polynomial. -/
+theorem eval_polynomial_appTop {Z : Over (Spec R)} (f : L ⟶ Z)
     (t : ℝ) (a : Γ(Z.left, ⊤)) :
     (ΓSpecIso R).hom ((specOverHom ℝ (Polynomial.aeval t) ≫ f).left.appTop a) =
       ((ΓSpecIso (CommRingCat.of (Polynomial ℝ))).hom (f.left.appTop a)).eval t := by
@@ -117,8 +118,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [ChartedSpace F (points ℝ G ℝ)] [LieGroup I ∞ (points ℝ G ℝ)]
 
-local instance rootCurveLieGroupMinSmoothness : LieGroup I (minSmoothness ℝ 3) (points ℝ G ℝ) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A tangent vector with nonzero adjoint weight gives an algebraic curve

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationScheme
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
@@ -27,10 +28,10 @@ local notation "S" => Spec RR
 local notation "pt" => specOver ℝ ℝ
 local notation "Dpt" => specOver ℝ (DualNumber ℝ)
 
-local instance kernelOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance kernelGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
-local instance kernelTopology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
+abbrev kernelOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev kernelGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev kernelTopology := fun Q ↦ @RealGroupPoints.topology Q
+attribute [local instance] kernelOver kernelGrpObj kernelTopology
 local instance kernelSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
     Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
 
@@ -38,17 +39,11 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-local instance kernelCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance kernelLieGroup (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-
-local instance kernelT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance kernelMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev kernelCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev kernelLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev kernelT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] kernelCharts kernelLieGroup kernelT2
+local instance kernelMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 local instance kernelFiniteDimensional (Q : Grp (Over S))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))

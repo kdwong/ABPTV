@@ -1,0 +1,21 @@
+{
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricTorusZeroWeight.lean",
+  "reference_sha256": "4c161351f5604f36cd604984aa4a93bc974859e9b6fe3a52c5a069254257aff5",
+  "previous_sha256": "9d8336b53b6d918e65e382713c24461e4731c578c94d4a7bbfc2aa7cb8d3672b",
+  "compact_sha256": "7da171fdea53f51a58c00328e4f83e7f0640f254b0e4535111f111e8261ee4c4",
+  "reference_lines": 485,
+  "previous_lines": 478,
+  "compact_lines": 479,
+  "unchanged_theorem_names": [
+    "exists_basis_toMatrix_diagonal_of_mem_span",
+    "exists_conj_eq_diagonal_of_mem_span_hermitian",
+    "isHermitian_complex_of_transpose_eq",
+    "exp_line_mem_of_cartan_component",
+    "mem_range_torusDifferential_of_exp_line",
+    "isHermitian_I_smul_complex_of_transpose_eq_neg",
+    "mem_range_torusDifferential_iff_lieBracket_zero_of_geometricMaximality"
+  ],
+  "full_module_exit_code": 0,
+  "full_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "argument": "For each toral direction v, both X and the Cartan involution of X lie in the kernel of ad(dj(v)). Its linearity puts both half-sums and half-differences in the same kernel."
+}

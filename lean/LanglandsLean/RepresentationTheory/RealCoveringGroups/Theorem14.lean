@@ -40,14 +40,6 @@ variable {E H G A M U E' H' G' A' M' : Type*}
   (δ' : Representation ℂ M' ℂ) (roots' : Finset (A' →ₗ[ℝ] ℝ))
   (μ' : Representation ℂ K' ℂ) (D : A' ≃ₗ[ℝ] A)
 
-local instance ambientLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
-local instance ambientLieGroup' : LieGroup IG' (minSmoothness ℝ 3) G' :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance ambientPrincipalAdd (ν : A →ₗ[ℝ] ℂ) :
     AddCommGroup (normalizedPrincipalSeries IG B K m logA δ roots ν).toSubmodule :=

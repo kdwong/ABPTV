@@ -1,5 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelTrace
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSubgroupLieStructure
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDuality
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactTangentGeometry
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
 
 /-! # The logarithmic normalization on the original Levi inducing subgroup -/
 
@@ -12,33 +14,30 @@ namespace Langlands.RealCoveringGroups
 
 local notation "Chart" E:arg => 𝓘(ℝ, E)
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
-
-attribute [local instance] tangentFiniteDimensional
+local instance tangentFiniteDimensional {E Q : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [Group Q] [TopologicalSpace Q] [ChartedSpace E Q] :
+    FiniteDimensional ℝ (GroupLieAlgebra (Chart E) Q) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 220000 in
-/-- On the Borel subgroup inside the original Levi, the restricted
-logarithmic differential is surjective onto the common Cartan coordinates.
-The sum of the retained positive roots evaluated on this differential
-is the trace of the adjoint action on the Levi Borel Lie algebra.
+set_option maxHeartbeats 2500000 in
+/-- The differential of the restricted logarithm on the linear Levi Borel
+is surjective. The sum of the retained positive roots evaluated on it is
+the trace of the Borel adjoint action.
 
 Blueprint: unitary_shimura.tensor_product_unitarity
 -/
-theorem originalLeviBorel_normalization_on_comap
-    {EG EF EB EL EI ED G F A R : Type*}
+theorem originalLinearLeviBorel_logarithmic_surjective_and_trace
+    {EG EB EL EI ED G A : Type*}
     [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG] [CompleteSpace EG]
-    [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF] [CompleteSpace EF]
     [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB] [CompleteSpace EB]
-    [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL]
+    [NormedAddCommGroup EL] [NormedSpace ℝ EL] [FiniteDimensional ℝ EL] [CompleteSpace EL]
     [NormedAddCommGroup EI] [NormedSpace ℝ EI] [FiniteDimensional ℝ EI] [CompleteSpace EI]
     [NormedAddCommGroup ED] [NormedSpace ℝ ED] [FiniteDimensional ℝ ED] [CompleteSpace ED]
     [Group G] [TopologicalSpace G] [T2Space G] [ChartedSpace EG G] [LieGroup (Chart EG) ∞ G]
-    [Group F] [TopologicalSpace F] [ChartedSpace EF F] [LieGroup (Chart EF) ∞ F]
     [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
-    [IsKilling ℝ (GroupLieAlgebra (Chart EF) F)]
+    [IsKilling ℝ (GroupLieAlgebra (Chart EG) G)]
     (B L : Subgroup G) [IsTopologicalGroup L]
     [ChartedSpace EB B] [LieGroup (Chart EB) ∞ B]
     [ChartedSpace EL L] [LieGroup (Chart EL) ∞ L]
@@ -47,23 +46,18 @@ theorem originalLeviBorel_normalization_on_comap
     (hB : ContMDiff (Chart EB) (Chart EG) ∞ B.subtype)
     (hL : ContMDiff (Chart EL) (Chart EG) ∞ L.subtype)
     (hI : ContMDiff (Chart EI) (Chart EG) ∞ (B ⊓ L).subtype)
-    (π : G →* F) (hπ : ContMDiff (Chart EG) (Chart EF) ∞ π)
-    (hπi : Function.Injective (homLieDifferential (I := Chart EG) (J := Chart EF) π))
-    (r : F →* Rˣ) (hr : ContMDiff (Chart EF) (Chart R) ∞ r)
-    (hri : Function.Injective (homLieDifferential (I := Chart EF) (J := Chart R) r))
-    (a : LieSubalgebra ℝ (GroupLieAlgebra (Chart EF) F))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra (Chart EF) F)]
+    (a : LieSubalgebra ℝ (GroupLieAlgebra (Chart EG) G))
+    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra (Chart EG) G)]
     (H : a) (hH : ∀ α : a.root, α.1 H ≠ 0) (ν : a →ₗ[ℝ] ℂ)
     (c : a ≃ₗ[ℝ] A) (logA : B →* Multiplicative A)
-    (hlog : ContMDiff (Chart EB) (Chart A) ∞ (fun x : B ↦ (logA x).toAdd))
-    (hBimage : (homLieHom (π.comp B.subtype) (hπ.comp hB)).toLinearMap.range =
+    (hlog : ContMDiff (Chart EB) (Chart A) ∞ (fun b : B ↦ (logA b).toAdd))
+    (hBimage : (homLieHom B.subtype hB).toLinearMap.range =
       a.toSubmodule ⊔ ⨆ α : {α : a.root // 0 < α.1 H}, (rootSpace a α.1.1).toSubmodule)
-    (hLimage : (homLieHom (π.comp L.subtype) (hπ.comp hL)).toLinearMap.range =
+    (hLimage : (homLieHom L.subtype hL).toLinearMap.range =
       (imaginaryParameterCentralizer a ν).toSubmodule)
-    (hCartan : ∀ (Y : GroupLieAlgebra (Chart EB) B)
-      (hY : homLieHom (π.comp B.subtype) (hπ.comp hB) Y ∈ a),
+    (hCartan : ∀ (Y : GroupLieAlgebra (Chart EB) B) (hY : homLieHom B.subtype hB Y ∈ a),
       mfderiv (Chart EB) (Chart A) (fun b : B ↦ (logA b).toAdd) 1 Y =
-        c ⟨homLieHom (π.comp B.subtype) (hπ.comp hB) Y, hY⟩) :
+        c ⟨homLieHom B.subtype hB Y, hY⟩) :
     let D := B.comap L.subtype
     let q := L.subtype.subgroupComap B
     let 𝔡 := GroupLieAlgebra (Chart ED) D
@@ -74,67 +68,63 @@ theorem originalLeviBorel_normalization_on_comap
     Function.Surjective d ∧
       ∀ X : 𝔡, (∑ α ∈ roots, α) (d X) = LinearMap.trace ℝ 𝔡 (LieAlgebra.ad ℝ 𝔡 X) := by
   intro D q 𝔡 d roots
-  obtain ⟨_, _, e, he, hes, heis, _⟩ :=
-    exists_lieGroup_comap_subtype_of_inf (ED := EI) (EL := EL) B L
+  have hq : ContMDiff (Chart ED) (Chart EB) ∞ q :=
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom q
+      ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
+  let j := L.subtype.comp D.subtype
+  have hj : ContMDiff (Chart ED) (Chart EG) ∞ j := hB.comp hq
+  let dj := homLieHom j hj
+  have hji : Function.Injective dj := by
+    let : Finite j.ker := by
+      rw [MonoidHom.ker_eq_bot j (L.subtype_injective.comp D.subtype_injective)]
+      infer_instance
+    exact injective_mfderiv_of_finite_ker j hj
+  let e := subgroupComapSubtypeInfEquiv B L
   have hEs : ContMDiff (Chart ED) (Chart EI) ∞ e :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom e.toMonoidHom hes.continuous
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom e.toMulEquiv.toMonoidHom e.continuous
   have hEi : ContMDiff (Chart EI) (Chart ED) ∞ e.symm :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom e.symm.toMonoidHom heis.continuous
-  let E := equivLieEquiv e hEs hEi
-  let i := Subgroup.inclusion (show B ⊓ L ≤ B from inf_le_left)
-  have hi : ContMDiff (Chart EI) (Chart EB) ∞ i :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom i (continuous_subtype_val.subtype_mk _)
-  let ℓ := fun x : ↥(B ⊓ L) ↦ (logA (i x)).toAdd
-  have hℓ : ContMDiff (Chart EI) (Chart A) ∞ ℓ := hlog.comp hi
-  let dI := mfderiv (Chart EI) (Chart A) ℓ 1
-  have hcomp (X : 𝔡) : d X = dI (E X) := by
-    have hfun : (fun x : D ↦ (logA (q x)).toAdd) = ℓ ∘ e := by
-      funext x
-      have hx : i (e x) = q x := Subtype.ext (he x)
-      exact congrArg (fun y : B ↦ (logA y).toAdd) hx.symm
-    change mfderiv (Chart ED) (Chart A) (fun x : D ↦ (logA (q x)).toAdd) 1 X = _
-    rw [hfun]
-    exact mfderiv_comp_apply_of_eq (x := (1 : D)) (hℓ.mdifferentiableAt (by simp))
-      (hEs.mdifferentiableAt (by simp)) e.map_one X
-  have hBcartan : a.toSubmodule ≤
-      (homLieHom (π.comp B.subtype) (hπ.comp hB)).toLinearMap.range := by
-    rw [hBimage]
-    exact le_sup_left
-  have hLcartan : a.toSubmodule ≤
-      (homLieHom (π.comp L.subtype) (hπ.comp hL)).toLinearMap.range := by
-    rw [hLimage, imaginaryParameterCentralizer_toSubmodule]
-    exact le_sup_left
-  have hsurj : Function.Surjective dI := by
-    intro x
-    let T := c.symm x
-    obtain ⟨Y, hY⟩ := hBcartan T.property
-    obtain ⟨Z, hZ⟩ := hLcartan T.property
-    have hYZ : homLieDifferential (I := Chart EB) (J := Chart EG) B.subtype Y =
-        homLieDifferential (I := Chart EL) (J := Chart EG) L.subtype Z := by
-      apply hπi
-      have heB := DFunLike.congr_fun (homLieDifferential_comp B.subtype π hB hπ) Y
-      have heL := DFunLike.congr_fun (homLieDifferential_comp L.subtype π hL hπ) Z
-      exact heB.symm.trans ((hY.trans hZ.symm).trans heL)
-    obtain ⟨X, hX, _⟩ := exists_tangent_inf_of_eq_ambient B L hB hL hI Y Z hYZ
-    change homLieDifferential (I := Chart EI) (J := Chart EB) i X = Y at hX
-    refine ⟨X, ?_⟩
-    have hYa : homLieHom (π.comp B.subtype) (hπ.comp hB) Y ∈ a := hY.symm ▸ T.property
-    have hD := mfderiv_comp_apply_of_eq (x := (1 : ↥(B ⊓ L)))
-      (hlog.mdifferentiableAt (by simp)) (hi.mdifferentiableAt (by simp)) i.map_one X
-    change dI X = _ at hD
-    rw [hD]
-    change mfderiv (Chart EB) (Chart A) (fun b : B ↦ (logA b).toAdd) 1
-      (homLieDifferential (I := Chart EI) (J := Chart EB) i X) = x
-    rw [hX, hCartan Y hYa]
-    exact (congrArg c (Subtype.ext hY)).trans (c.apply_symm_apply x)
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom e.symm.toMulEquiv.toMonoidHom e.symm.continuous
+  let E := equivLieEquiv e.toMulEquiv hEs hEi
+  have heJ : (B ⊓ L).subtype.comp e.toMulEquiv.toMonoidHom = j := MonoidHom.ext fun _ ↦ rfl
+  have hde := homLieDifferential_comp e.toMulEquiv.toMonoidHom (B ⊓ L).subtype hEs hI
+  rw [heJ] at hde
+  let S := Finset.univ.filter (fun α : a.root ↦
+    0 < α.1 H ∧ (ν (IsKilling.coroot α.1)).im = 0)
+  have hrange : dj.toLinearMap.range =
+      (homLieHom B.subtype hB).toLinearMap.range ⊓ (homLieHom L.subtype hL).toLinearMap.range := by
+    change (homLieDifferential (I := Chart ED) (J := Chart EG) j).toLinearMap.range = _
+    rw [hde, ContinuousLinearMap.toLinearMap_comp, LinearMap.range_comp]
+    change Submodule.map _ E.toLinearEquiv.toLinearMap.range = _
+    rw [E.toLinearEquiv.range, Submodule.map_top]
+    exact range_homLieDifferential_inf_eq B L hB hL hI
+  have hImage : dj.toLinearMap.range = a.toSubmodule ⊔
+      ⨆ α : {α : a.root // α ∈ S}, (rootSpace a α.1.1).toSubmodule := by
+    let b := (homLieHom B.subtype hB).range
+    rw [hrange, hLimage]
+    change (b ⊓ imaginaryParameterCentralizer a ν).toSubmodule = _
+    rw [borel_inf_imaginaryParameterCentralizer_toSubmodule a ν H hH b hBimage]
+    congr 1
+    apply le_antisymm
+    · exact iSup_le fun α ↦ le_iSup (fun β : {α : a.root // α ∈ S} ↦
+        (rootSpace a β.1.1).toSubmodule)
+          ⟨α.1, by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and] using α.2⟩
+    · exact iSup_le fun α ↦ le_iSup (fun β : {α : a.root //
+          0 < α.1 H ∧ (ν (IsKilling.coroot α.1)).im = 0} ↦ (rootSpace a β.1.1).toSubmodule)
+          ⟨α.1, by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and] using α.2⟩
+  have hCartanD (X : 𝔡) (hX : dj X ∈ a) : d X = c ⟨dj X, hX⟩ := by
+    let Y := homLieDifferential (I := Chart ED) (J := Chart EB) q X
+    have heq : dj X = homLieHom B.subtype hB Y :=
+      DFunLike.congr_fun (homLieDifferential_comp q B.subtype hq hB) X
+    have hY : homLieHom B.subtype hB Y ∈ a := heq ▸ hX
+    exact (mfderiv_comp_apply_of_eq (1 : D) (hlog.mdifferentiableAt (by simp))
+      (hq.mdifferentiableAt (by simp)) q.map_one X).trans
+        ((hCartan Y hY).trans (congrArg c (Subtype.ext heq.symm)))
+  have hCartanRange : a.toSubmodule ≤ dj.toLinearMap.range := hImage.symm ▸ le_sup_left
   refine ⟨fun x ↦ ?_, fun X ↦ ?_⟩
-  · obtain ⟨Y, hY⟩ := hsurj x
-    exact ⟨E.symm Y, (hcomp _).trans ((congrArg dI (E.apply_symm_apply Y)).trans hY)⟩
-  · rw [hcomp, ← LinearMap.trace_conj' (LieAlgebra.ad ℝ 𝔡 X) E.toLinearEquiv,
-      LieAlgebra.conj_ad_apply]
-    have htrace := originalLeviBorel_restricted_logarithmic_root_sum_eq_trace_ad
-      B L hB hL hI π hπ hπi r hr hri a H hH ν c logA hlog hBimage hLimage hCartan (E X)
-    exact htrace
+  · obtain ⟨Y, hY⟩ := hCartanRange (c.symm x).property
+    exact ⟨Y, (hCartanD Y (hY.symm ▸ (c.symm x).property)).trans
+      ((congrArg c (Subtype.ext hY)).trans (c.apply_symm_apply x))⟩
+  · exact borel_logarithmic_root_sum_eq_trace_ad (Chart ED) (Chart EG)
+      j hj hji a S c (logA.comp q) (hlog.comp hq) hImage hCartanD X
 
 end Langlands.RealCoveringGroups
-

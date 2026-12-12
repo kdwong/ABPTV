@@ -40,10 +40,6 @@ theorem sl2Hom_upper_ne_zero_of_ne_zero
     (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0) : φ sl2E ≠ 0 :=
   (sl2Hom_imageTriple φ hφ).e_ne_zero
 
-local instance originalPositiveInducingRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section OriginalPositive
 

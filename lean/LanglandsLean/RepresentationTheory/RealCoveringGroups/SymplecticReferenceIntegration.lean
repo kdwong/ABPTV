@@ -26,9 +26,7 @@ local instance (priority := 2000) symplecticReferenceMatrixTopology : Topologica
   n.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 local instance symplecticReferenceMatrixComplete : CompleteSpace Mat :=
   FiniteDimensional.complete ℝ _
-private instance symplecticReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance symplecticReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private def symplecticCompactUnits : Kₘ →* Matˣ where
   toFun g := ⟨g.val.val, g.val.val.transpose,

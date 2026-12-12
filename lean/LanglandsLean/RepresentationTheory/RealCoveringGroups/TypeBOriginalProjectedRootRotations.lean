@@ -80,9 +80,6 @@ local notation "M" => Matrix (T ⊕ Jᵦ) (T ⊕ Jᵦ) ℝ
 local notation "B₀" => (typeBDiagonalCartan : LieSubalgebra ℝ (typeB Jᵦ ℝ))
 local notation "K₀" => Matrix.specialOrthogonalGroup T ℝ × Matrix.specialOrthogonalGroup Jᵦ ℝ
 
-local instance typeBProjectedAmbientRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance typeBProjectedAmbientFinite : FiniteDimensional ℝ 𝔤 := by
   change FiniteDimensional ℝ E

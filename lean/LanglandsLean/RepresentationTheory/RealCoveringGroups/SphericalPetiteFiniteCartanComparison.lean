@@ -10,9 +10,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-private instance finiteCartanComparisonRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private instance finiteCartanComparisonRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 variable {S G H ES E F V W ι R X Y : Type*}
   [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]

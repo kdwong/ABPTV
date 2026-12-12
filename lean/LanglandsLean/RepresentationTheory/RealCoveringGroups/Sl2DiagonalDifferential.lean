@@ -29,11 +29,6 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-local instance sl2DiagonalLieGroupMinSmoothness : LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) (minSmoothness ℝ 3)
-    (RealCoveringGroup.RealSL 2) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 private theorem sl2Diagonal_matrix (t : ℝ) :
     (sl2Diagonal t : Matrix (Fin 2) (Fin 2) ℝ) =

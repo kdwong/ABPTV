@@ -24,7 +24,7 @@ namespace Langlands.RealCoveringGroups
 local instance {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Group G] [TopologicalSpace G] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G] :
     LieGroup 𝓘(ℝ, E) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A smooth embedded homomorphism with image equal to the given subgroup

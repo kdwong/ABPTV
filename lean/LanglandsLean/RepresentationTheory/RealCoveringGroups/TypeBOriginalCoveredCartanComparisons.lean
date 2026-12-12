@@ -236,9 +236,6 @@ local notation "wₘ" => orthogonalProductSplitWeylAction emb
 
 local instance originalCoveredQuarterFinite : FiniteDimensional ℝ 𝔤 :=
   inferInstanceAs (FiniteDimensional ℝ EG)
-local instance originalCoveredQuarterRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (C : AlgebraicDoubleCover G E) (A K : Subgroup G)
   [ChartedSpace HK (C.preimage K)] [LieGroup IK ∞ (C.preimage K)]

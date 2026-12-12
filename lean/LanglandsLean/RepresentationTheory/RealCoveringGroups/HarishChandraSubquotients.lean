@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
@@ -28,8 +29,6 @@ variable {EG HG G EK HK K A : Type*} {V S : Type*}
   [AddCommGroup S] [Module ℂ S] [Module A S] [IsScalarTower ℂ A S]
   [Module ℝ S] [IsScalarTower ℝ ℂ S]
 
-local instance subquotientHarishChandraLieGroupThree : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (κ : K →* A)

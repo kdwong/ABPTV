@@ -23,10 +23,6 @@ local notation "L" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix 
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "𝔨ℂ" => (ℂ ⊗[ℝ] 𝔨)
 
-local instance pairedCompactRegularity : LieGroup I (minSmoothness ℝ 3) K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in

@@ -95,35 +95,30 @@ private theorem linearIndepOn_preimage_of_map
   simpa only [Function.comp_def, hlv] using h
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Suppose a root system is identified, by injective root and coroot
-maps, with the roots whose coroots are killed by a dominant functional.
-The retained ambient simple roots then form a base of that system.
+/-- For a root and coroot embedding, assume the image coroots lie in the real
+span of the ambient simple coroots in the image. The corresponding simple
+roots form a base of the embedded root system.
 
 Blueprint: unitary_shimura.imaginary_levi_cartan
 -/
-theorem exists_base_of_vanishing_coroots
+theorem exists_base_of_coroots_in_span
     [Fintype ι] {P : RootPairing ι ℝ M N} [P.IsRootSystem] [P.IsAnisotropic]
-    {Q : RootPairing κ ℝ M' N'} (b : P.Base) (ν : N →ₗ[ℝ] ℂ)
-    (hdom : ∀ i ∈ b.support, 0 ≤ (ν (P.coroot i)).im)
-    (e : κ ↪ ι) (himage : Set.range e = {i | (ν (P.coroot i)).im = 0})
+    {Q : RootPairing κ ℝ M' N'} (b : P.Base) (e : κ ↪ ι)
     (j : M' →ₗ[ℝ] M) (k : N' →ₗ[ℝ] N)
     (hj : Function.Injective j) (hk : Function.Injective k)
     (hroot : ∀ a, j (Q.root a) = P.root (e a))
     (hcoroot : ∀ a, k (Q.coroot a) = P.coroot (e a)) :
+    let T : Set ι := {i ∈ b.support | i ∈ Set.range e}
+    (∀ a, P.coroot (e a) ∈ Submodule.span ℝ (P.coroot '' T)) →
     ∃ c : Q.Base, ∀ a, a ∈ c.support ↔ e a ∈ b.support := by
   classical
-  let T : Set ι := {i ∈ b.support | (ν (P.coroot i)).im = 0}
+  intro T hC
   have hT : T ⊆ b.support := fun _ hi ↦ hi.1
-  have hTe : T ⊆ Set.range e := fun i hi ↦ himage.symm ▸ hi.2
-  have he (a : κ) : (ν (P.coroot (e a))).im = 0 := by
-    have ha : e a ∈ Set.range e := ⟨a, rfl⟩
-    rwa [himage] at ha
+  have hTe : T ⊆ Set.range e := fun _ hi ↦ hi.2
   have hpre : e ⁻¹' T = e ⁻¹' (b.support : Set ι) := by
     ext a
-    change (e a ∈ b.support ∧ (ν (P.coroot (e a))).im = 0) ↔ _
-    exact and_iff_left (he a)
-  have hC (a : κ) : P.coroot (e a) ∈ Submodule.span ℝ (P.coroot '' T) :=
-    (Langlands.RealCoveringGroups.coroot_mem_span_vanishing_simple_iff b ν hdom _).mpr (he a)
+    change (e a ∈ b.support ∧ e a ∈ Set.range e) ↔ _
+    exact and_iff_left (Set.mem_range_self a)
   have hR (a : κ) : P.root (e a) ∈ Submodule.span ℝ (P.root '' T) := by
     let E := P.PolarizationEquiv.symm
     have hle : (Submodule.span ℝ (P.coroot '' T)).map E.toLinearMap ≤
@@ -165,5 +160,29 @@ theorem exists_base_of_vanishing_coroots
         exact mem_closure_or_neg_of_mem_span_of_base b.support P.coroot T hT e Q.coroot k hk hcoroot
           hTe b.toCoweightBasis b.toCoweightBasis_apply a f hf (hC a) }
   exact ⟨c, hS⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Suppose a root system is identified, by injective root and coroot
+maps, with the roots whose coroots are killed by a dominant functional.
+The retained ambient simple roots then form a base of that system.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_base_of_vanishing_coroots
+    [Fintype ι] {P : RootPairing ι ℝ M N} [P.IsRootSystem] [P.IsAnisotropic]
+    {Q : RootPairing κ ℝ M' N'} (b : P.Base) (ν : N →ₗ[ℝ] ℂ)
+    (hdom : ∀ i ∈ b.support, 0 ≤ (ν (P.coroot i)).im)
+    (e : κ ↪ ι) (himage : Set.range e = {i | (ν (P.coroot i)).im = 0})
+    (j : M' →ₗ[ℝ] M) (k : N' →ₗ[ℝ] N)
+    (hj : Function.Injective j) (hk : Function.Injective k)
+    (hroot : ∀ a, j (Q.root a) = P.root (e a))
+    (hcoroot : ∀ a, k (Q.coroot a) = P.coroot (e a)) :
+    ∃ c : Q.Base, ∀ a, a ∈ c.support ↔ e a ∈ b.support := by
+  apply exists_base_of_coroots_in_span b e j k hj hk hroot hcoroot
+  intro a
+  have ha : e a ∈ Set.range e := Set.mem_range_self a
+  rw [himage] at ha
+  simpa only [himage, Set.mem_setOf_eq] using
+    (Langlands.RealCoveringGroups.coroot_mem_span_vanishing_simple_iff b ν hdom (e a)).mpr ha
 
 end Langlands.RootData

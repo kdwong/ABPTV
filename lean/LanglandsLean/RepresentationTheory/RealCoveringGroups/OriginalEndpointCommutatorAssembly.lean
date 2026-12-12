@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootEndpointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootPairingComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootCommutatorNormalizedForm
@@ -19,29 +20,22 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-local instance endpointAssemblyOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance endpointAssemblyGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance endpointAssemblySmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-local instance endpointAssemblyTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance endpointAssemblyCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev endpointAssemblyOver := fun G ↦ @RealGroupPoints.over G
+abbrev endpointAssemblyGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev endpointAssemblySmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev endpointAssemblyTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev endpointAssemblyCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] endpointAssemblyOver endpointAssemblyGrp endpointAssemblySmooth
+  endpointAssemblyTopology endpointAssemblyCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-local instance endpointAssemblyLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left
-local instance endpointAssemblyT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :
-    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left
+abbrev endpointAssemblyLie := fun G ↦ @RealGroupPoints.lieGroup G
+abbrev endpointAssemblyT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] endpointAssemblyLie endpointAssemblyT2
 local instance endpointAssemblyFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
   infer_instance
-local instance endpointAssemblyMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (G T : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [IsAffine T.X.left] [Smooth T.X.hom]

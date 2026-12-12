@@ -141,9 +141,7 @@ section DifferentiateWeight
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance adjointWeightMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance adjointWeightMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem mvfderiv_mul_algebra_apply

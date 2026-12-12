@@ -14,15 +14,68 @@ open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {G E : Type*} [Group G] [TopologicalSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G] :
     FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) :=
   inferInstanceAs (FiniteDimensional ℝ E)
+
+set_option maxHeartbeats 1000000 in
+/-- The half compact root generator has cubic adjoint action on the split Cartan.
+Twice its second adjoint action is the difference between the root reflection
+and the identity. -/
+theorem half_normalizedRootGenerator_cartan
+    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (ϑ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ h : a, ϑ (h : L) = -(h : L))
+    (β : a.root) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0)
+    (he : φ sl2E ∈ weightSpace L (β.1 : a → ℝ))
+    (hτ : ∀ X, φ (sl2NegativeTranspose X) = ϑ (φ X)) (h : a) :
+    let Y : L := (2⁻¹ : ℝ) • normalizedRootGenerator φ
+    ⁅Y, ⁅Y, ⁅Y, (h : L)⁆⁆⁆ = -⁅Y, (h : L)⁆ ∧
+    (2 : ℝ) • ⁅Y, ⁅Y, (h : L)⁆⁆ =
+      -(β.1 h • ((IsKilling.coroot β.1 : a) : L)) := by
+  let Z := normalizedRootGenerator φ
+  let X := φ sl2E
+  let V := φ sl2F
+  let H := φ sl2H
+  have hZeq : Z = X - V := normalizedRootGenerator_eq φ
+  have ht : IsSl2Triple H X V := sl2Hom_imageTriple φ hφ
+  have hHX : ⁅H, X⁆ = (2 : ℝ) • X := ht.lie_h_e_smul ℝ
+  have hHV : ⁅H, V⁆ = -((2 : ℝ) • V) := ht.lie_lie_smul_f ℝ
+  have hhX : ⁅(h : L), X⁆ = β.1 h • X := (mem_weightSpace (M := L) _ _).mp he h
+  have hhV : ⁅(h : L), V⁆ = -(β.1 h) • V := by
+    have hv := cartan_root_hom_F_mem_rootSpace a ϑ ha β φ he hτ
+    simpa only [V, Pi.neg_apply, LieSubalgebra.coe_bracket_of_module] using
+      IsKilling.lie_eq_smul_of_mem_rootSpace hv h
+  have hZH : ⁅Z, H⁆ = (-2 : ℝ) • (X + V) := by
+    rw [hZeq, sub_lie, ← lie_skew X H, ← lie_skew V H, hHX, hHV]
+    module
+  have hZsum : ⁅Z, X + V⁆ = (2 : ℝ) • H := by
+    rw [hZeq, lie_add (X - V) X V, sub_lie, sub_lie, lie_self, lie_self, ht.lie_e_f,
+      ← lie_skew V X, ht.lie_e_f]
+    module
+  have hZh : ⁅Z, (h : L)⁆ = -(β.1 h) • (X + V) := by
+    rw [hZeq, sub_lie, ← lie_skew X (h : L), ← lie_skew V (h : L), hhX, hhV]
+    module
+  have hZZh : ⁅Z, ⁅Z, (h : L)⁆⁆ = (-(2 : ℝ) * β.1 h) • H := by
+    rw [hZh, lie_smul (-(β.1 h)) Z (X + V), hZsum, smul_smul]
+    module
+  have hZZZh : ⁅Z, ⁅Z, ⁅Z, (h : L)⁆⁆⁆ = (-4 : ℝ) • ⁅Z, (h : L)⁆ := by
+    rw [hZZh, lie_smul (-(2 : ℝ) * β.1 h) Z H, hZH, hZh, smul_smul, smul_smul]
+    module
+  change
+    ⁅(2⁻¹ : ℝ) • Z, ⁅(2⁻¹ : ℝ) • Z, ⁅(2⁻¹ : ℝ) • Z, (h : L)⁆⁆⁆ =
+      -⁅(2⁻¹ : ℝ) • Z, (h : L)⁆ ∧
+    (2 : ℝ) • ⁅(2⁻¹ : ℝ) • Z, ⁅(2⁻¹ : ℝ) • Z, (h : L)⁆⁆ = _
+  constructor
+  · rw [smul_lie, smul_lie, lie_smul, smul_lie, lie_smul, lie_smul, hZZZh]
+    module
+  · rw [smul_lie, smul_lie, lie_smul, hZZh,
+      show H = ((IsKilling.coroot β.1 : a) : L) from
+        cartan_root_hom_H_eq_coroot a ϑ ha β φ hφ he hτ]
+    module
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2000000 in
@@ -115,47 +168,12 @@ theorem exists_preimageIdentity_adjoint_eq_root_reflection
   refine ⟨q Real.pi, ?_, ?_⟩
   · simpa only [hq₀] using hq.mapsTo_connectedComponent 0 hpi
   · intro h
-    let X := φ β sl2E
-    let V := φ β sl2F
-    let H := φ β sl2H
-    have hZeq : Z = X - V := normalizedRootGenerator_eq (φ β)
-    have ht : IsSl2Triple H X V := sl2Hom_imageTriple (φ β) (hφ β)
-    have hHX : ⁅H, X⁆ = (2 : ℝ) • X := ht.lie_h_e_smul ℝ
-    have hHV : ⁅H, V⁆ = -((2 : ℝ) • V) := ht.lie_lie_smul_f ℝ
-    have hhX : ⁅(h : L), X⁆ = β.1 h • X :=
-      (mem_weightSpace (M := L) _ _).mp (he β) h
-    have hhV : ⁅(h : L), V⁆ = -(β.1 h) • V := by
-      have hv := cartan_root_hom_F_mem_rootSpace a ϑ ha β (φ β) (he β) (hτ β)
-      simpa only [V, Pi.neg_apply, LieSubalgebra.coe_bracket_of_module] using
-        IsKilling.lie_eq_smul_of_mem_rootSpace hv h
-    have hZH : ⁅Z, H⁆ = (-2 : ℝ) • (X + V) := by
-      rw [hZeq, sub_lie, ← lie_skew X H, ← lie_skew V H, hHX, hHV]
-      module
-    have hZsum : ⁅Z, X + V⁆ = (2 : ℝ) • H := by
-      rw [hZeq, lie_add, sub_lie, sub_lie, lie_self, lie_self, ht.lie_e_f,
-        ← lie_skew V X, ht.lie_e_f]
-      module
-    have hZh : ⁅Z, (h : L)⁆ = -(β.1 h) • (X + V) := by
-      rw [hZeq, sub_lie, ← lie_skew X (h : L), ← lie_skew V (h : L), hhX, hhV]
-      module
-    have hZZh : ⁅Z, ⁅Z, (h : L)⁆⁆ = (-(2 : ℝ) * β.1 h) • H := by
-      rw [hZh, lie_smul, hZsum, smul_smul]
-      module
-    have hZZZh : ⁅Z, ⁅Z, ⁅Z, (h : L)⁆⁆⁆ = (-4 : ℝ) • ⁅Z, (h : L)⁆ := by
-      rw [hZZh, lie_smul, hZH, hZh, smul_smul, smul_smul]
-      module
-    have hCube : ⁅Y, ⁅Y, ⁅Y, (h : L)⁆⁆⁆ = -⁅Y, (h : L)⁆ := by
-      dsimp only [Y]
-      rw [smul_lie, smul_lie, lie_smul, smul_lie, lie_smul, lie_smul, hZZZh]
-      module
-    have hH : H = ((IsKilling.coroot β.1 : a) : L) :=
-      cartan_root_hom_H_eq_coroot a ϑ ha β (φ β) (hφ β) (he β) (hτ β)
+    obtain ⟨hCube, hSquare⟩ :=
+      half_normalizedRootGenerator_cartan a ϑ ha β (φ β) (hφ β) (he β) (hτ β) h
     change LieGroups.lieAdjoint (I := I) (lieGroupExp (I := I) (Real.pi • Y)) (h : L) = _
     rw [lieAdjoint_lieGroupExp_smul_eq_of_cubic_of_finite_ker r hr Y (h : L) hCube,
-      Real.sin_pi, Real.cos_pi, zero_smul, add_zero]
-    dsimp only [Y]
-    rw [smul_lie, smul_lie, lie_smul, hZZh, hH]
-    module
+      Real.sin_pi, zero_smul, add_zero, Real.cos_pi, sub_neg_eq_add,
+      one_add_one_eq_two, hSquare, ← sub_eq_add_neg]
 
 
 set_option backward.isDefEq.respectTransparency false in

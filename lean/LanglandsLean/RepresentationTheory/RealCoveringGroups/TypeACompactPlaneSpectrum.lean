@@ -140,10 +140,6 @@ local notation "𝔨" => GroupLieAlgebra I K
 
 local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem matrixDerivative_lieAdjoint

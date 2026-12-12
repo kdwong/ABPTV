@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.LinearLieAlgebra
 import LieGroups.HomomorphismLieAlgebra
 import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
@@ -17,9 +18,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance unitsAlgebraRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in

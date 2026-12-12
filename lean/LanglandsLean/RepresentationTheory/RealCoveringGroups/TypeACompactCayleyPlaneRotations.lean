@@ -27,7 +27,7 @@ local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "compactEquiv" => (specialOrthogonalEquivSpecialLinearOrthogonalSubgroup (ι := J))
 
 local instance typeACayleyPlaneRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The canonical plane rotation in the compact subgroup of the

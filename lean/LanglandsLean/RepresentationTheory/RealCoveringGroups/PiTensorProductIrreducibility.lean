@@ -10,6 +10,43 @@ open scoped TensorProduct PiTensorProduct
 
 namespace Langlands.RealCoveringGroups
 
+/-- The action of a product of groups on the indexed tensor product is
+the tensor of the coordinate actions on pure tensors.
+
+Blueprint: unitary_shimura.tensor_product_irreducibility
+-/
+def externalPiTensorProduct {ι : Type*} {G V : ι → Type*}
+    [∀ i, Group (G i)] [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
+    (δ : ∀ i, Representation ℂ (G i) (V i)) :
+    Representation ℂ (∀ i, G i) (⨂[ℂ] i, V i) :=
+  PiTensorProduct.mapMonoidHom.comp
+    { toFun := fun g i ↦ δ i (g i)
+      map_one' := funext fun i ↦ (δ i).map_one
+      map_mul' := fun g h ↦ funext fun i ↦ (δ i).map_mul (g i) (h i) }
+
+/-- A family of intertwiners gives the tensor of the intertwiners between
+the external actions.
+
+Blueprint: unitary_shimura.tensor_product_irreducibility
+-/
+def externalPiTensorProductMap {ι : Type*} {K U V : ι → Type*}
+    [∀ i, Group (K i)] [∀ i, AddCommGroup (U i)] [∀ i, Module ℂ (U i)]
+    [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
+    {ρ : ∀ i, Representation ℂ (K i) (U i)} {τ : ∀ i, Representation ℂ (K i) (V i)}
+    (f : ∀ i, (ρ i).IntertwiningMap (τ i)) :
+    (externalPiTensorProduct ρ).IntertwiningMap (externalPiTensorProduct τ) :=
+  ⟨PiTensorProduct.map (fun i ↦ (f i).toLinearMap), fun k ↦ by
+    apply PiTensorProduct.ext
+    apply MultilinearMap.ext
+    intro x
+    change PiTensorProduct.map (fun i ↦ (f i).toLinearMap)
+        (PiTensorProduct.map (fun i ↦ ρ i (k i)) (PiTensorProduct.tprod ℂ x)) =
+      PiTensorProduct.map (fun i ↦ τ i (k i))
+        (PiTensorProduct.map (fun i ↦ (f i).toLinearMap) (PiTensorProduct.tprod ℂ x))
+    simp only [PiTensorProduct.map_tprod]
+    exact congrArg (PiTensorProduct.tprod ℂ)
+      (funext fun i ↦ (f i).isIntertwining _ _ (k i) (x i))⟩
+
 section FactorAlgebra
 
 variable {ι : Type*} [DecidableEq ι] {V : ι → Type*}

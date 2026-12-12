@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
@@ -26,27 +27,17 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance originalPseudosphericalOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalPseudosphericalGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalPseudosphericalTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalPseudosphericalSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalPseudosphericalChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalPseudosphericalLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalPseudosphericalT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalPseudosphericalSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalPseudosphericalOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalPseudosphericalGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalPseudosphericalTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalPseudosphericalSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalPseudosphericalChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalPseudosphericalLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalPseudosphericalT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalPseudosphericalOver originalPseudosphericalGrp
+  originalPseudosphericalTopology originalPseudosphericalSmooth originalPseudosphericalChartedSpace
+  originalPseudosphericalLieGroup originalPseudosphericalT2Space
+local instance originalPseudosphericalSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 local instance originalPseudosphericalAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

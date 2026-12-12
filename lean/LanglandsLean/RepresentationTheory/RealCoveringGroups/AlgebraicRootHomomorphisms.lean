@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRootIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootComparison
@@ -106,21 +107,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "E" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, E Y)
 
-local instance rootHomOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance rootHomGroup (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance rootHomTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance rootHomStructureSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance rootHomCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (E Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance rootHomLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance rootHomT2Space (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :
-    T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left
-local instance rootHomMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev rootHomOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev rootHomGroup := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev rootHomTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev rootHomStructureSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev rootHomCharts := fun Y ↦ @RealGroupPoints.charts Y
+abbrev rootHomLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev rootHomT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] rootHomOver rootHomGroup rootHomTopology rootHomStructureSmooth
+  rootHomCharts rootHomLieGroup rootHomT2Space
 
 local instance rootHomComplexClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance

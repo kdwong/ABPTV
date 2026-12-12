@@ -33,9 +33,7 @@ local notation "Dᵤ" j => LieGroups.homLieDifferential (I := Iₗ j) (J := Iₘ
 
 local instance typeAScalarSpecialLinearRegularity (j : J) :
     LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in

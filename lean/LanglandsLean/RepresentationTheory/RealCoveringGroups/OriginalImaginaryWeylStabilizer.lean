@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterWeylSeparation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInducingParameterWeylAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylRepresentatives
 
@@ -18,9 +18,6 @@ variable {E H G A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteS
 
 local notation "L" => GroupLieAlgebra I G
 
-local instance originalImaginaryWeylRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance originalImaginaryWeylTangentFinite : FiniteDimensional ℝ L :=
   inferInstanceAs (FiniteDimensional ℝ E)
@@ -46,13 +43,31 @@ theorem mem_imaginaryParameterGroupCentralizer_of_original_weylOrbit_negConj
   intro _ hν
   let P := IsKilling.rootSystem a
   let e := RootPairing.Equiv.coweightEquiv P P w.1
-  apply mem_imaginaryParameterGroupCentralizer_of_neg_conj a (ν.comp c₀.toLinearMap) g e hg
-  intro X
-  have h := DFunLike.congr_fun hν (c₀ X)
-  change ν (c₀ X) = -conj (ν (c₀ (e (c₀.symm (c₀ X))))) at h
-  rw [c₀.symm_apply_apply] at h
-  change ν (c₀ (e X)) = -conj (ν (c₀ X))
-  rw [h, map_neg, Complex.conj_conj, neg_neg]
+  let Hν := imaginaryParameterElement a (ν.comp c₀.toLinearMap)
+  let d := IsKilling.cartanEquivDual a
+  have hd (X : a) : d Hν X = (ν (c₀ X)).im := by
+    change d (d.symm (Complex.imLm.comp (ν.comp c₀.toLinearMap))) X = _
+    rw [d.apply_symm_apply]
+    rfl
+  have him (X : a) : (ν (c₀ (e X))).im = (ν (c₀ X)).im := by
+    have h := DFunLike.congr_fun hν (c₀ X)
+    change ν (c₀ X) = -conj (ν (c₀ (e (c₀.symm (c₀ X))))) at h
+    rw [c₀.symm_apply_apply] at h
+    simpa using (congrArg Complex.im h).symm
+  have he : e Hν = Hν := by
+    apply d.injective
+    apply LinearMap.ext
+    intro X
+    obtain ⟨Y, rfl⟩ := e.surjective X
+    have hB := LieAlgebra.killingForm_of_equiv_apply
+      (LieGroups.lieAdjointEquiv (I := I) g) (Hν : L) (Y : L)
+    change killingForm ℝ L (LieGroups.lieAdjoint (I := I) g (Hν : L))
+      (LieGroups.lieAdjoint (I := I) g (Y : L)) = _ at hB
+    rw [hg Hν, hg Y] at hB
+    change d (e Hν) (e Y) = d Hν Y at hB
+    exact hB.trans ((hd Y).trans ((him Y).symm.trans (hd (e Y)).symm))
+  apply (mem_centralizer_exp_line_iff (I := I) Hν g).mpr
+  exact (hg Hν).trans (congrArg Subtype.val he)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Representatives of the real root reflections in the given group

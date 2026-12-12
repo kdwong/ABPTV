@@ -27,10 +27,6 @@ local notation "ιₛ" => ((GeneralLinearGroup.det.comp (K).subtype).ker.subtype
   (typeASpecialOrthogonalToDeterminantKernel (J := J)))
 local notation "L[" opp "]" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix opp)
 
-local instance blockHighestWeightRegularity : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in

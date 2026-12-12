@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalRootFamily
@@ -19,27 +20,17 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance originalCommutatorAssemblyOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance originalCommutatorAssemblyGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance originalCommutatorAssemblyTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance originalCommutatorAssemblySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance originalCommutatorAssemblyChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance originalCommutatorAssemblyLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance originalCommutatorAssemblyT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance originalCommutatorAssemblySmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev originalCommutatorAssemblyOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev originalCommutatorAssemblyGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev originalCommutatorAssemblyTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev originalCommutatorAssemblySmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev originalCommutatorAssemblyChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev originalCommutatorAssemblyLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev originalCommutatorAssemblyT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] originalCommutatorAssemblyOver originalCommutatorAssemblyGrp
+  originalCommutatorAssemblyTopology originalCommutatorAssemblySmooth
+  originalCommutatorAssemblyChartedSpace originalCommutatorAssemblyLieGroup
+  originalCommutatorAssemblyT2Space
 local instance originalCommutatorAssemblyAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

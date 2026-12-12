@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ComplexNormalizerTorusAction.lean",
+  "previous_sha256": "2414daa2ad9cadd97b8def84a079c134166e684e3dd46a3114cded59ce38d519",
+  "source_sha256": "5e444d998dfc297128e3b2f762a967ae1bc21d7f9861522c938e0c4ed23dd0bf",
+  "reference_sha256": "6f4031b674f2c261b2f8a17c01fa799f29873c26abb5a8e604ccb022b156f096",
+  "original_lines": 339,
+  "compact_lines": 338,
+  "declarations": [
+    "permMatrix_mul_diagonal_of_eq",
+    "exists_torus_hom_of_mem_complexNormalizer",
+    "torus_hom_ext_of_complexPoints",
+    "existsUnique_torus_conjugationIso_of_mem_complexNormalizer",
+    "complexNormalizerTorusAction",
+    "complexNormalizerTorusAction_apply",
+    "complexNormalizerQuotientTorusAction",
+    "complexNormalizerTorusAction_eq_of_real_conjugationIso",
+    "complexNormalizerTorusAction_bijOn_algebraicAdjointRoots"
+  ],
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

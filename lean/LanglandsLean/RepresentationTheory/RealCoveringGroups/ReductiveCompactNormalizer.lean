@@ -17,9 +17,7 @@ open scoped ContDiff Manifold TensorProduct
 namespace Langlands.RealCoveringGroups
 
 local instance reductiveCompactNormalizerRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Preserving the fixed part preserves the full original reductive Cartan.
 

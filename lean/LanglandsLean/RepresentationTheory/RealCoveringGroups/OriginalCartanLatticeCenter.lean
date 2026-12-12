@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalCorootLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCocharacterSignMap
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
@@ -25,27 +26,16 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance cartanLatticeCenterOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance cartanLatticeCenterGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance cartanLatticeCenterTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance cartanLatticeCenterSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance cartanLatticeCenterChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance cartanLatticeCenterLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance cartanLatticeCenterT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance cartanLatticeCenterSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev cartanLatticeCenterOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev cartanLatticeCenterGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev cartanLatticeCenterTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev cartanLatticeCenterSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev cartanLatticeCenterChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev cartanLatticeCenterLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev cartanLatticeCenterT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] cartanLatticeCenterOver cartanLatticeCenterGrp
+  cartanLatticeCenterTopology cartanLatticeCenterSmooth cartanLatticeCenterChartedSpace
+  cartanLatticeCenterLieGroup cartanLatticeCenterT2Space
 local instance cartanLatticeCenterAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

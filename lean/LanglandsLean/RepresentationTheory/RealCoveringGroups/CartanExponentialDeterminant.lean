@@ -21,9 +21,6 @@ variable {E H G A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteS
   [BoundarylessManifold I G] [T2Space G]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "𝔤" => GroupLieAlgebra I G
 local notation "IA" => 𝓘(ℝ, A)

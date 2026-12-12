@@ -39,10 +39,6 @@ set_option quotPrecheck false in
 local notation "Iₘ" => 𝓘(ℝ, ↥𝔰)
 local notation "compactEquiv" => (specialOrthogonalEquivSpecialLinearOrthogonalSubgroup (ι := J))
 
-local instance typeAProjectedPetiteRegularity : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance typeAProjectedPetiteFiniteDimensional : FiniteDimensional ℝ 𝔤 := by
   change FiniteDimensional ℝ E

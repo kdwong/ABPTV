@@ -29,10 +29,6 @@ local instance originalNormalizedPositiveFiniteDimension
     FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G) :=
   inferInstanceAs (FiniteDimensional ℝ EG)
 
-local instance originalNormalizedPositiveRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5000000 in

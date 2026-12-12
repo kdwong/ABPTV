@@ -131,9 +131,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local instance affineRankOneLieGroupMinSmoothness :
     LieGroup I (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- Every prescribed real matrix sl2 Lie homomorphism into the actual Lie algebra of the original real algebraic group has a unique smooth integration on the original real SL2. The faithful representation and its smoothness are constructed, rather than supplied.
 

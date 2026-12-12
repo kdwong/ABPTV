@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieComparison
@@ -120,23 +121,15 @@ local notation "SS" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance zeroWeightOver (Y : Grp (Over (Spec RR))) : Y.X.left.Over (Spec RR) := ⟨Y.X.hom⟩
-local instance zeroWeightGroup (Y : Grp (Over (Spec RR))) :
-    GrpObj (Y.X.left.asOver (Spec RR)) := Y.grp
-local instance zeroWeightTopology (Y : Grp (Over (Spec RR))) :
-    TopologicalSpace (SS ⟶ Y.X) := realPointsTopology Y.X.left
-local instance zeroWeightSmooth (Y : Grp (Over (Spec RR))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec RR) := h
-local instance zeroWeightCharts (Y : Grp (Over (Spec RR))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (SS ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance zeroWeightLieGroup (Y : Grp (Over (Spec RR))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (SS ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance zeroWeightT2 (Y : Grp (Over (Spec RR))) [IsAffine Y.X.left] :
-    T2Space (SS ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance zeroWeightMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev zeroWeightOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev zeroWeightGroup := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev zeroWeightTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev zeroWeightSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev zeroWeightCharts := fun Y ↦ @RealGroupPoints.charts Y
+abbrev zeroWeightLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev zeroWeightT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] zeroWeightOver zeroWeightGroup zeroWeightTopology zeroWeightSmooth
+  zeroWeightCharts zeroWeightLieGroup zeroWeightT2
 local instance : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
@@ -427,10 +420,11 @@ theorem mem_range_torusDifferential_iff_lieBracket_zero_of_geometricMaximality
   have hXm : dθ Xm = -Xm := by
     change dθ ((1 / 2 : ℝ) • (X - dθ X)) = -((1 / 2 : ℝ) • (X - dθ X))
     rw [map_smul, map_sub, hdθ, ← smul_neg, neg_sub]
-  have hXpcomm (v : Tangent ATorus) : ⁅dj v, Xp⁆ = 0 := by
-    simp only [Xp, lie_smul, lie_add, hX v, hDX, add_zero, smul_zero]
-  have hXmcomm (v : Tangent ATorus) : ⁅dj v, Xm⁆ = 0 := by
-    simp only [Xm, lie_smul, lie_sub, hX v, hDX, sub_self, smul_zero]
+  let C (v : Tangent ATorus) := LinearMap.ker (LieAlgebra.ad ℝ (Tangent G) (dj v))
+  have hXpcomm (v : Tangent ATorus) : ⁅dj v, Xp⁆ = 0 :=
+    (C v).smul_mem (1 / 2 : ℝ) ((C v).add_mem (hX v) (hDX v))
+  have hXmcomm (v : Tangent ATorus) : ⁅dj v, Xm⁆ = 0 :=
+    (C v).smul_mem (1 / 2 : ℝ) ((C v).sub_mem (hX v) (hDX v))
   have hsep := compactRealForm_separates_of_complexification_isDomain G.X.left ϑ hϑ
     (isDomain_complexification_of_geometricallyConnected G.X.left)
   obtain ⟨n, f, S₀, hf, hcont, _, hInv⟩ :=

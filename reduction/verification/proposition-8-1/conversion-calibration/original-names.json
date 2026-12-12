@@ -1,0 +1,13 @@
+{
+  "modules": [
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets"
+  ],
+  "names": [
+    "Langlands.RealCoveringGroups.coveredPetiteCompactTypes",
+    "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents"
+  ],
+  "unfold_reference": [
+    "Langlands.RealCoveringGroups.petiteTypeLieGroupRegularity",
+    "Langlands.RealCoveringGroups.instLieGroupRealMinSmoothnessOfNatWithTopENat_langlandsLean_4"
+  ]
+}

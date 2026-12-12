@@ -1,0 +1,63 @@
+{
+  "equal": true,
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "fields": [
+    "kind",
+    "universes",
+    "type",
+    "type_constants",
+    "definiens"
+  ],
+  "sources": {
+    "PseudosphericalTypes": "3839445b89ce385142a020ff9a7c9baa666b7106ba402630afcc7c895ad6de36",
+    "NormalizedPrincipalSeries": "5786b4ae0ab8a5b282dd832a0f0339c67610ae0d3ae375e5490a78c6f70d252e",
+    "NormalizedPrincipalSeriesInducingEquiv": "b495c4c6731078075b16cfa0f230ef0ead442eb1404cfcc879d19825a6e5640e",
+    "NormalizedInducingProduct": "5710dffd315ffbef2e4703800cb208cade101c9e6009860783f86eebc7b7e3ef"
+  },
+  "verified_declarations": {
+    "Langlands.RealCoveringGroups.IsFineCompactType": {
+      "equal": true,
+      "module": "PseudosphericalTypes"
+    },
+    "Langlands.RealCoveringGroups.IsPetiteCompactType": {
+      "equal": true,
+      "module": "PseudosphericalTypes"
+    },
+    "Langlands.RealCoveringGroups.IsPseudosphericalCompactType": {
+      "equal": true,
+      "module": "PseudosphericalTypes"
+    },
+    "Langlands.RealCoveringGroups.IsPseudosphericalMType": {
+      "equal": true,
+      "module": "PseudosphericalTypes"
+    },
+    "Langlands.RealCoveringGroups.IsPseudosphericalRepresentation": {
+      "equal": true,
+      "module": "PseudosphericalTypes"
+    },
+    "Langlands.RealCoveringGroups.normalizedPrincipalSeries_jointAction_globalCenter": {
+      "equal": true,
+      "module": "NormalizedPrincipalSeries"
+    },
+    "Langlands.RealCoveringGroups.exists_differentiatedInduction_inducing_maps_of_split": {
+      "equal": true,
+      "module": "NormalizedPrincipalSeriesInducingEquiv"
+    },
+    "Langlands.RealCoveringGroups.exists_split_differentiatedInduction_over_equiv": {
+      "equal": true,
+      "module": "NormalizedPrincipalSeriesInducingEquiv"
+    },
+    "Langlands.RealCoveringGroups.exists_normalizedInducingRepresentation_product_split_of_cartan_maps": {
+      "equal": true,
+      "module": "NormalizedInducingProduct"
+    },
+    "Langlands.RealCoveringGroups.normalizedInducingRepresentation_noncommCoprod_intertwines_of_logarithmic_traces": {
+      "equal": true,
+      "module": "NormalizedInducingProduct"
+    },
+    "Langlands.RealCoveringGroups.normalizedInducingRepresentation_product_intertwines": {
+      "equal": true,
+      "module": "NormalizedInducingProduct"
+    }
+  }
+}

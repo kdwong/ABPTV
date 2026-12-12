@@ -1,0 +1,32 @@
+{
+  "ParabolicCompactOrthogonalSplit": {
+    "original_sha256": "55279e90d1fcf7f9556950ed758cc8448b9932a3d89ec395072104028de0a091",
+    "revised_sha256": "856ce40470eb92c73343e9ee1d4092694cf04fd9bef63eab2de7cd2f5fde15ae",
+    "removed_import": "ParabolicComplementTrace",
+    "original_lines": 220,
+    "revised_lines": 219,
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained_source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicComplementTrace.lean"
+  },
+  "NormalizedInducingPiProduct": {
+    "original_sha256": "9e127af8a278c2739f597c0daa59f9fefe3d901767cb9421df473a05a399ca95",
+    "revised_sha256": "e824926b0aca45a86dfb266646f6111ddd51b9b53744401d4156b4f1d0e4a07c",
+    "removed_import": "NormalizedInducingProduct",
+    "original_lines": 238,
+    "revised_lines": 238,
+    "exit_code": 0,
+    "log_sha256": "6367703794b241e5f2b291c45e3895e6672c481490e9448d312c34e2ac34f971",
+    "retained_source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingProduct.lean"
+  },
+  "LeviPiProductCompactType": {
+    "original_sha256": "85797b50b914f4a4c64a784080b0675b7bc67d911ca3cc42b50f8802adf1bc6c",
+    "revised_sha256": "5346bffd53a3249b95c74d8066026fdd417fb1d518d32699e0d6f2ac1a35c159",
+    "removed_import": "LeviProductCompactType",
+    "original_lines": 168,
+    "revised_lines": 169,
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained_source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductCompactType.lean"
+  }
+}

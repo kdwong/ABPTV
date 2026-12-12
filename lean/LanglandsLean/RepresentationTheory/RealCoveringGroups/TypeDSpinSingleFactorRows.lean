@@ -17,9 +17,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 set_option quotPrecheck false
 set_option Elab.async false
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 variable {n : ℕ}
 

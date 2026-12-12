@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootIndexComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCorootUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootPairingComparison
@@ -20,29 +21,22 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Torus" T:arg => Subobject.underlying.obj T
 
-local instance rootDatumComparisonOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance rootDatumComparisonGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) :=
-  G.grp
-local instance rootDatumComparisonSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-local instance rootDatumComparisonTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance rootDatumComparisonCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev rootDatumComparisonOver := fun G ↦ @RealGroupPoints.over G
+abbrev rootDatumComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev rootDatumComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev rootDatumComparisonTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev rootDatumComparisonCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] rootDatumComparisonOver rootDatumComparisonGrp rootDatumComparisonSmooth
+  rootDatumComparisonTopology rootDatumComparisonCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-local instance rootDatumComparisonLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left
+abbrev rootDatumComparisonLie := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] rootDatumComparisonLie
 local instance rootDatumComparisonFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
   infer_instance
 
-local instance rootDatumComparisonMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {I X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   {D : RootDatum I X Y} {G : Grp (Over (Spec R))} {T : Subobject G}

@@ -59,14 +59,6 @@ variable {E H G A M U E' H' G' A' M' : Type*}
   (B' K' : Subgroup G') (m' : B' →* M') (logA' : B' →* Multiplicative A')
   (roots' : Finset (A' →ₗ[ℝ] ℝ)) (D : A' ≃ₗ[ℝ] A)
 
-local instance classicalInclusionLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
-local instance classicalInclusionLieGroup' : LieGroup IG' (minSmoothness ℝ 3) G' :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 
 local instance classicalInclusionPrincipalAdd (ν : A →ₗ[ℝ] ℂ) :

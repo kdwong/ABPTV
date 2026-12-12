@@ -19,10 +19,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 
-local instance originalCoverIdentityRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EG HG G E EK HK : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG] [FiniteDimensional ℝ EG]

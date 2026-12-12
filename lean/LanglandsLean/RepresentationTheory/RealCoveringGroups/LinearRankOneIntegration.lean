@@ -106,9 +106,6 @@ section UnitsExponential
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
 
@@ -198,9 +195,7 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local instance universalRotationMinSmoothness :
     LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The actual differential of the constructed universal rank-one rotation is the prescribed image of the original compact generator.
 
@@ -225,10 +220,6 @@ end UniversalRotation
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance linearIntegrationMinSmoothnessLEInfty :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [FiniteDimensional ℂ V]

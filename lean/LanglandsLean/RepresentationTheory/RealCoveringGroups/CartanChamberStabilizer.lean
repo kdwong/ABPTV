@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexRootSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurveTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusMatrix
@@ -35,23 +36,15 @@ local notation "SR" => specOver ℝ ℝ
 local notation "Chart" Q:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (SR ⟶ Grp.X Q)
 
-local instance chamberOver (Q : Grp (Over (Spec RR))) : Q.X.left.Over (Spec RR) := ⟨Q.X.hom⟩
-local instance chamberGrpObj (Q : Grp (Over (Spec RR))) :
-    GrpObj (Q.X.left.asOver (Spec RR)) := Q.grp
-local instance chamberSmooth (Q : Grp (Over (Spec RR))) [h : Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ Spec RR) := h
-local instance chamberTopology (Q : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ Q.X) := realPointsTopology Q.X.left
-local instance chamberCharts (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Fin (realPointsDimension Q.X.left) → ℝ) (SR ⟶ Q.X) :=
-  realPointsChartedSpace Q.X.left
-local instance chamberLieGroup (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (SR ⟶ Q.X) := realPoints_lieGroup Q.X.left
-local instance chamberT2 (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] :
-    T2Space (SR ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance chamberMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev chamberOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev chamberGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev chamberSmooth := fun Q ↦ @RealGroupPoints.smooth Q
+abbrev chamberTopology := fun Q ↦ @RealGroupPoints.topology Q
+abbrev chamberCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev chamberLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev chamberT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] chamberOver chamberGrpObj chamberSmooth chamberTopology chamberCharts
+  chamberLieGroup chamberT2
 local instance chamberFiniteDimensional (Q : Grp (Over (Spec RR)))
     [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension Q.X.left) → ℝ)

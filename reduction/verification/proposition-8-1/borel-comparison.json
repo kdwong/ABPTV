@@ -1,0 +1,12 @@
+{
+  "modules": {
+    "OriginalAlgebraicDominantComparison": {
+      "before": "69f7910d43afac69b21415f0579b60f12c64c9212433ec69e22655a68ef1bc3e",
+      "after": "bae994395f371de7d5212fcd54fc94880f398dbf49a76c2da605876a74d95603",
+      "cut": 69
+    }
+  },
+  "checks": [
+    "prop81-borel-normalizations"
+  ]
+}

@@ -12,9 +12,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance referenceCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+local instance referenceCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- The literal compact subgroup product carries the transported
 product Lie structure under its canonical coordinate isomorphism.
@@ -228,21 +226,7 @@ Blueprint: unitary_shimura.reductive_split_cartan_product
 -/
 theorem isLieAbelian_splitCenter (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [CompleteSpace V] :
-    IsLieAbelian (GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V)) := by
-  let M := 𝓘(ℝ, V)
-  constructor
-  intro x y
-  have h := homLieDifferential_map_lie («I» := M) («J» := M)
-    (splitCenterInvolution V).toMonoidHom (contMDiff_splitCenterInvolution V) x y
-  let d (z : GroupLieAlgebra M (Multiplicative V)) : GroupLieAlgebra M (Multiplicative V) :=
-    mfderiv M M (fun a : Multiplicative V ↦ a⁻¹) 1 z
-  change d ⁅x, y⁆ = ⁅d x, d y⁆ at h
-  have hd (z : GroupLieAlgebra M (Multiplicative V)) : d z = -z :=
-    GroupLieAlgebra.mfderiv_inv_one_apply z
-  rw [hd, hd, hd, neg_lie, lie_neg, neg_neg] at h
-  have htwo : (2 : ℝ) • ⁅x, y⁆ = 0 := by
-    rw [two_smul]
-    exact (congrArg (⁅x, y⁆ + ·) h.symm).trans (add_neg_cancel _)
-  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
+    IsLieAbelian (GroupLieAlgebra 𝓘(ℝ, V) (Multiplicative V)) :=
+  realVectorGroup_isLieAbelian V
 
 end Langlands.RealCoveringGroups

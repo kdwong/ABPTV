@@ -19,10 +19,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalRootKernelRotationRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in
@@ -64,7 +60,7 @@ theorem projected_rootRotation_fixes_cartan_root_kernel
     change ⁅(X : GroupLieAlgebra IG G), φ sl2F⁆ = (-α X) • φ sl2F at h
     simpa only [hX, neg_zero, zero_smul] using h
   have hXZ : ⁅(X : GroupLieAlgebra IG G), normalizedRootGenerator φ⁆ = 0 := by
-    rw [normalizedRootGenerator_eq, lie_sub, hEX, hFX, sub_self]
+    rw [normalizedRootGenerator_eq, lie_sub (X : GroupLieAlgebra IG G) (φ sl2E) (φ sl2F), hEX, hFX, sub_self]
   have hbase : (i (r t)) = lieGroupExp (I := IG) (t • normalizedRootGenerator φ) := by
     exact (oneParameter_eq_lieGroupExp (hi.comp hr.1)
       (by simp only [Function.comp_apply, hr.2.1, map_one])
@@ -72,7 +68,7 @@ theorem projected_rootRotation_fixes_cartan_root_kernel
         (congrArg (fun Z ↦ lieGroupExp (I := IG) (t • Z)) hr.2.2.2)
   rw [hbase]
   apply lieAdjoint_lieGroupExp_eq_self_of_lie_eq_zero_of_faithful R hR hRi
-  rw [lie_smul, hXZ, smul_zero]
+  rw [lie_smul (t := t) (x := (X : GroupLieAlgebra IG G)) (m := normalizedRootGenerator φ), hXZ, smul_zero]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
 import Mathlib.Geometry.Manifold.GroupLieAlgebra
 import Mathlib.LinearAlgebra.BilinearMap
@@ -56,9 +57,7 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {IS : ModelWithCorners ℝ F J} [ChartedSpace J S]
 
 local instance [LieGroup I ∞ G] : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 private def subgroupInclusionDerivative :
     GroupLieAlgebra IS S →ₗ[ℝ] GroupLieAlgebra I G :=
@@ -205,10 +204,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace F] [TopologicalSpace J]
   {IS : ModelWithCorners ℝ F J} [ChartedSpace J S] [LieGroup IS ∞ S]
 
-local instance : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 variable [FiniteDimensional ℝ (GroupLieAlgebra I G)] [IsKilling ℝ (GroupLieAlgebra I G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra I G)}

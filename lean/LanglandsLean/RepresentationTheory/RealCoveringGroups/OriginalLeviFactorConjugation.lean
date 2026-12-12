@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointGraph
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
 import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
@@ -22,10 +23,7 @@ local notation "F" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) →
 local notation "Chart" G:arg => 𝓘(ℝ, F G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-local instance factorConjOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance factorConjGrp (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
-local instance factorConjTopology (G : Grp (Over S)) : TopologicalSpace (RP G) :=
-  realPointsTopology G.X.left
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
 local instance factorConjSmooth (G : Grp (Over S)) [Smooth G.X.hom] :
     Smooth (G.X.left ↘ S) := inferInstanceAs (Smooth G.X.hom)
 local instance factorConjConnected (G : Grp (Over S)) [GeometricallyConnected G.X.hom] :
@@ -34,16 +32,9 @@ local instance factorConjAlgebraicGroup (G : Grp (Over S)) [IsAffine G.X.left] [
     IsAlgebraicGroup G.X.left S := by
   let : IsAffineHom (G.X.left ↘ S) := isAffineHom_of_isAffine _
   infer_instance
-local instance factorConjCharts (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    ChartedSpace (F G) (RP G) := realPointsChartedSpace G.X.left
-local instance factorConjLieGroup (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    LieGroup (Chart G) ∞ (RP G) := realPoints_lieGroup G.X.left
-local instance factorConjT2 (G : Grp (Over S)) [IsAffine G.X.left] : T2Space (RP G) :=
-  realPoints_t2Space G.X.left
+attribute [local instance] RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
 local instance factorConjFiniteDimensional (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
     FiniteDimensional ℝ (Tangent G) := inferInstanceAs (FiniteDimensional ℝ (F G))
-local instance factorConjRegularity : ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2600000 in
@@ -84,24 +75,11 @@ theorem exists_originalLeviFactor_conjugation_of_adjoint_range
   let : IsIso φ.hom.hom.left := hH H.X.left φ.hom.hom.left hφ
   let : IsIso ((Over.forget S).map φ.hom.hom) := ‹IsIso φ.hom.hom.left›
   let : IsIso φ.hom.hom := isIso_of_reflects_iso φ.hom.hom (Over.forget S)
-  let : IsIso φ := by
-    let F₁ := Grp.forget₂Mon (Over S)
-    let F₂ := Mon.forget (Over S)
-    let : IsIso (F₂.map (F₁.map φ)) := ‹IsIso φ.hom.hom›
-    let : IsIso (F₁.map φ) := isIso_of_reflects_iso _ F₂
-    exact isIso_of_reflects_iso _ F₁
+  let e : H ≅ H := Grp.mkIso' (asIso φ.hom.hom)
   let a : RP H ≃ₜ* RP H :=
-    { toFun := realGroupHom φ
-      invFun := realGroupHom (inv φ)
-      left_inv := fun x ↦ by
-        change (x ≫ φ.hom.hom) ≫ (inv φ).hom.hom = x
-        rw [Category.assoc, ← Grp.comp_hom_hom, IsIso.hom_inv_id, Grp.id_hom_hom, Category.comp_id]
-      right_inv := fun x ↦ by
-        change (x ≫ (inv φ).hom.hom) ≫ φ.hom.hom = x
-        rw [Category.assoc, ← Grp.comp_hom_hom, IsIso.inv_hom_id, Grp.id_hom_hom, Category.comp_id]
-      map_mul' := (realGroupHom φ).map_mul
+    { toMulEquiv := ((yonedaGrp.mapIso e).app (Opposite.op (specOver ℝ ℝ))).groupIsoToMulEquiv
       continuous_toFun := (realGroupHom_smooth φ).continuous
-      continuous_invFun := (realGroupHom_smooth (inv φ)).continuous }
+      continuous_invFun := (realGroupHom_smooth e.inv).continuous }
   let c := (MulAut.conj g).toMonoidHom
   have hc : ContMDiff (Chart G) (Chart G) ∞ c := contMDiff_conjugation g
   have hf := realGroupHom_smooth f
@@ -202,78 +180,5 @@ theorem exists_originalLeviFactor_conjugation_of_simpleRoots
   rw [lieSpan_simpleRootVectors_eq_top Δ positiveRoot negativeRoot ht hE hF] at hQ
   exact exists_originalLeviFactor_conjugation_of_adjoint_range H G hH
     (center_eq_bot ℝ _) f g hdi (fun x ↦ hQ (show x ∈ (⊤ : LieSubalgebra ℝ _) from trivial))
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Every ambient compact Cartan element acts by a lifted conjugation
-on the prescribed original algebraic simple factor. The simple root
-line comparisons follow by differentiating the original rank-one maps.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem exists_originalLeviFactor_compactCartan_conjugation
-    (H G : Grp (Over S)) [IsAffine H.X.left] [Smooth H.X.hom]
-    [GeometricallyConnected H.X.hom] [ConnectedSpace (RP H)]
-    [IsAffine G.X.left] [Smooth G.X.hom]
-    [IsKilling ℝ (Tangent H)] [IsKilling ℝ (Tangent G)]
-    (hH : IsAlgebraicallySimplyConnected ℝ H.X.left)
-    (A : Subobject G) (hA : IsClosedSubgroupScheme G A)
-    (hSplit : Langlands.Tori.IsSplitTorus ℝ (A : Grp (Over S)))
-    (B : Subgroup (RP G)) (θ : MulAut (RP G))
-    (hCartan : borelThetaIntersection θ B = subgroupSchemePoints G A pt)
-    (f : H ⟶ G)
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a (Tangent G)]
-    (b : LieSubalgebra ℝ (Tangent H)) [b.IsCartanSubalgebra]
-    [IsTriangularizable ℝ b (Tangent H)] (Δ : (IsKilling.rootSystem b).Base)
-    (s : Δ.support → a.root)
-    (ψ : Δ.support → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ Tangent H) (hψ : ∀ i, ψ i ≠ 0)
-    (hE : ∀ i, ψ i sl2E ∈ rootSpace b (i.val.val : b → ℝ))
-    (hF : ∀ i, ψ i sl2F ∈ rootSpace b (-i.val.val : Weight ℝ b (Tangent H)))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ Tangent G)
-    (hφE : ∀ α, φ α sl2E ∈ rootSpace a (α.val : a → ℝ))
-    (hφF : ∀ α, φ α sl2F ∈ rootSpace a (-α.val : Weight ℝ a (Tangent G)))
-    (p : a.root → RealSL 2 →* RP G) (q : Δ.support → RealSL 2 →* RP H)
-    (hp : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ (p α))
-    (hq : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart H) ∞ (q i))
-    (hdp : ∀ α (v : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealSL 2)),
-      homLieDifferential (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (J := Chart G) (p α) v = φ α (sl2TangentLieEquiv v))
-    (hdq : ∀ i (v : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealSL 2)),
-      homLieDifferential (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (J := Chart H) (q i) v = ψ i (sl2TangentLieEquiv v))
-    (hcomp : ∀ i, (realGroupHom f).comp (q i) = p (s i))
-    (hdi : Function.Injective (homLieHom (realGroupHom f) (realGroupHom_smooth f))) :
-    let T := (A : Grp (Over S))
-    let : IsClosedImmersion A.arrow.hom.hom.left := hA
-    let : IsAffine T.X.left := isAffine_of_isAffineHom A.arrow.hom.hom.left
-    let : Smooth T.X.hom := Langlands.Tori.IsSplitTorus.smooth hSplit
-    (homLieDifferential (I := Chart T) (J := Chart G) (realGroupHom A.arrow)).toLinearMap.range =
-      a.toSubmodule →
-    ∀ x : ↥(B ⊓ cartanFixedSubgroup θ), ∃ α : RP H ≃ₜ* RP H, ∀ y,
-      realGroupHom f (α y) = (x : RP G) * realGroupHom f y * (x : RP G)⁻¹ := by
-  intro T iT aT sT ha x
-  let := iT
-  let := aT
-  let := sT
-  let d := homLieHom (realGroupHom f) (realGroupHom_smooth f)
-  have hd (i : Δ.support) (X : SpecialLinear.sl (Fin 2) ℝ) : d (ψ i X) = φ (s i) X := by
-    let v := sl2TangentLieEquiv.symm X
-    have h := DFunLike.congr_fun
-      (homLieDifferential_comp (q i) (realGroupHom f) (hq i) (realGroupHom_smooth f)) v
-    change homLieDifferential (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (J := Chart G)
-      ((realGroupHom f).comp (q i)) v = d (homLieDifferential (q i) v) at h
-    rw [hcomp i, hdp, hdq] at h
-    simpa only [v, LieEquiv.apply_symm_apply] using h.symm
-  have hx : (x : RP G) ∈ subgroupSchemePoints G A pt := by
-    rw [← hCartan]
-    exact (show (x : RP G) ∈ compactCartanIntersection θ B from
-      (compactCartanIntersection_eq θ B).symm ▸ x.property).1
-  have hxcomm (t : RP T) : Commute (x : RP G) (realGroupHom A.arrow t) := by
-    obtain ⟨z, hz⟩ := hx
-    rw [← hz]
-    exact (show Commute z t from Langlands.Tori.realPoints_mul_comm T hSplit z t).map
-      (realGroupHom A.arrow)
-  exact exists_originalLeviFactor_conjugation_of_simpleRoots H G T hH f (x : RP G)
-    A.arrow hxcomm a ha b Δ ψ hψ hE hF s hdi
-    (fun i ↦ by rw [hd]; exact hφE (s i))
-    (fun i ↦ by rw [hd]; exact hφF (s i))
 
 end Langlands.RealCoveringGroups

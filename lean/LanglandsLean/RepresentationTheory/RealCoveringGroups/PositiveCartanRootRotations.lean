@@ -53,11 +53,6 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [TopologicalSpace HE] {IE : ModelWithCorners ℝ EE HE} [IE.Boundaryless]
   [ChartedSpace HE E] [LieGroup IE ∞ E]
 
-local instance positiveCartanRotationMinSmoothness :
-    LieGroup IG (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance positiveCartanRotationTangentFiniteDimensional :
     FiniteDimensional ℝ (GroupLieAlgebra IG (points ℝ 𝔾 ℝ)) := by

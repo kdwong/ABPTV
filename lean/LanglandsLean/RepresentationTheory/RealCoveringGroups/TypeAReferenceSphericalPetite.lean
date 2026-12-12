@@ -46,9 +46,6 @@ local instance typeAReferenceComplete : CompleteSpace E := FiniteDimensional.com
 local instance typeAReferenceMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ _
 local instance typeAReferenceCompact : CompactSpace K := compactSpace_typeACompactCayley
 local instance typeAReferenceKilling : IsKilling ℝ 𝔰𝔩 := isKilling_typeASpecialLinear
-local instance typeAReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in

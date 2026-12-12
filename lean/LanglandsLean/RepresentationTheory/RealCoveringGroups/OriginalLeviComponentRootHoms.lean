@@ -2,6 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDynkinB
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviComponentCartanBase
 import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRootHomComparison
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 
 /-! # The original simple root homomorphisms on each derived Levi ideal -/
 
@@ -51,54 +52,9 @@ theorem exists_derivedLeviRootHom
       (∀ X, d (ψ X : J) = φ X) ∧ ψ ≠ 0 ∧
       ψ sl2E ∈ rootSpace c (β.1 : c → ℝ) ∧
       ψ sl2F ∈ rootSpace c (-β.1 : Weight ℝ c D) := by
-  let u := d.equivRangeOfInjective hdi
-  have hm (X : SpecialLinear.sl (Fin 2) ℝ) : φ X ∈ d.range := by
-    change φ X ∈ d.toLinearMap.range
-    rw [hd]
-    exact sl2_image_mem_imaginaryParameterCentralizer a ν α hα φ hE hF X
-  let p : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ d.range :=
-    { toFun := fun X ↦ ⟨φ X, hm X⟩
-      map_add' := fun X Y ↦ Subtype.ext (φ.map_add X Y)
-      map_smul' := fun s X ↦ Subtype.ext (φ.map_smul s X)
-      map_lie' := fun {X Y} ↦ Subtype.ext (φ.map_lie X Y) }
-  let f := u.symm.toLieHom.comp p
-  have hf (X : SpecialLinear.sl (Fin 2) ℝ) : d (f X) = φ X :=
-    congrArg Subtype.val (u.apply_symm_apply (p X))
-  have hfn : f ≠ 0 := by
-    intro hz
-    apply hn
-    apply LieHom.ext
-    intro X
-    rw [← hf X, hz, LieHom.zero_apply, map_zero]
-    rfl
-  have hbr (x y : J) : ⁅x, y⁆ ∈ D := by
-    simpa only [derivedSeriesOfIdeal_succ, derivedSeriesOfIdeal_zero] using
-      (LieSubmodule.lie_mem_lie (I := (⊤ : LieIdeal ℝ J)) (N := (⊤ : LieIdeal ℝ J))
-        (LieSubmodule.mem_top x) (LieSubmodule.mem_top y))
-  have ht := sl2Hom_imageTriple f hfn
-  have hH : f sl2H ∈ D := ht.lie_e_f ▸ hbr _ _
-  have hE' : f sl2E ∈ D := by
-    have h := hbr (f sl2H) (f sl2E)
-    rw [ht.lie_h_e_smul ℝ] at h
-    exact ((D).toSubmodule.smul_mem_iff (by norm_num : (2 : ℝ) ≠ 0)).mp h
-  have hF' : f sl2F ∈ D := by
-    have h := hbr (f sl2H) (f sl2F)
-    rw [ht.lie_lie_smul_f ℝ] at h
-    exact ((D).toSubmodule.smul_mem_iff (by norm_num : (2 : ℝ) ≠ 0)).mp ((D).neg_mem_iff.mp h)
-  let ψ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ D :=
-    { toFun := fun X ↦ ⟨f X, by
-        rw [sl2_eq_generator_sum X, map_add, map_add, map_smul, map_smul, map_smul]
-        exact (D).add_mem ((D).add_mem ((D).smul_mem _ hH) ((D).smul_mem _ hE')) ((D).smul_mem _ hF')⟩
-      map_add' := fun X Y ↦ Subtype.ext (f.map_add X Y)
-      map_smul' := fun s X ↦ Subtype.ext (f.map_smul s X)
-      map_lie' := fun {X Y} ↦ Subtype.ext (f.map_lie X Y) }
-  have hnψ : ψ ≠ 0 := by
-    intro hz
-    apply hfn
-    apply LieHom.ext
-    intro X
-    exact congrArg (fun g : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ D ↦ (g X : J)) hz
-  refine ⟨ψ, hf, hnψ, ?_, ?_⟩
+  obtain ⟨f, hf, hn⟩ :=
+    exists_rankOneLieHom_of_imaginaryParameterCentralizer a ν d hdi hd α hα φ hn hE hF
+  refine ⟨sl2HomDerived f, hf, (sl2HomDerived_ne_zero_iff f).mpr hn, ?_, ?_⟩
   · apply (mem_lieRootSpace_iff c _ _).mpr
     intro x
     apply Subtype.ext
@@ -117,15 +73,14 @@ theorem exists_derivedLeviRootHom
 include hdi hd he in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
-/-- A simple split Lie algebra with a base indexed by a retained Dynkin
-component and with the corresponding Cartan pairings identifies with
-the simple ideal of the derived Levi. The identification intertwines
-the prescribed normalized root homomorphisms through the original
-inclusion of the Levi into the ambient Lie algebra.
+/-- The Cartan pairings identify a split simple Lie algebra with
+the prescribed simple ideal of the derived Levi. The identification
+intertwines the normalized root homomorphisms under inclusion in the
+ambient Lie algebra.
 
 Blueprint: unitary_shimura.imaginary_levi_cartan
 -/
-theorem exists_derivedLevi_componentLieEquiv
+theorem exists_derivedLevi_simpleIdeal_lieEquiv
     {U : Type*} [LieRing U] [LieAlgebra ℝ U] [FiniteDimensional ℝ U]
     [IsKilling ℝ U] [LieAlgebra.IsSimple ℝ U]
     (aU : LieSubalgebra ℝ U) [aU.IsCartanSubalgebra] [IsTriangularizable ℝ aU U]
@@ -134,42 +89,23 @@ theorem exists_derivedLevi_componentLieEquiv
     (hψ : ∀ j, ψ j ≠ 0)
     (hψE : ∀ j, ψ j sl2E ∈ rootSpace aU (j.val.val : aU → ℝ))
     (hψF : ∀ j, ψ j sl2F ∈ rootSpace aU (-j.val.val : Weight ℝ aU U))
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : ∀ x : a, θ (x : L) = -(x : L))
-    (θJ : J ≃ₗ⁅ℝ⁆ J) (hθJ : ∀ x : J, d (θJ x) = θ (d x))
     (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
     (hφ : ∀ α, φ α ≠ 0)
-    (hφE : ∀ α, φ α sl2E ∈ weightSpace L (α.1 : a → ℝ))
-    (hτ : ∀ α X, φ α (sl2NegativeTranspose X) = θ (φ α X))
-    (Δ : (IsKilling.rootSystem a).Base)
-    (hdom : ∀ i ∈ Δ.support, 0 ≤ (ν (IsKilling.coroot i.1)).im) :
-    let T : Set a.root := {i ∈ Δ.support | (ν (IsKilling.coroot i.1)).im = 0}
-    ∀ i : T,
-      let E : Set T := {j | Relation.EqvGen
-        (fun x y : T ↦ x ≠ y ∧ (IsKilling.rootSystem a).pairing x y ≠ 0) i j}
-      ∀ sU : E ≃ ΔU.support,
-      (∀ j k : E, (IsKilling.rootSystem aU).pairing (sU j) (sU k) =
-        (IsKilling.rootSystem a).pairing j.val.val k.val.val) →
-      ∃ (I : LieIdeal ℝ D) (u : U ≃ₗ⁅ℝ⁆ I), IsAtom I ∧
-        (∀ j : T, φ j.val sl2E ∈
-          (I.toSubmodule.map (D).incl.toLinearMap).map d.toLinearMap ↔ j ∈ E) ∧
-        ∀ (j : E) (X : SpecialLinear.sl (Fin 2) ℝ),
-          d (((u (ψ (sU j) X) : I) : D) : J) = φ j.val.val X := by
+    (hφE : ∀ α, φ α sl2E ∈ weightSpace L (α.val : a → ℝ))
+    (hφF : ∀ α, φ α sl2F ∈ rootSpace a (-α.val : Weight ℝ a L))
+    (T : Set a.root) (hT : ∀ j : T, (ν (IsKilling.coroot j.val.val)).im = 0)
+    (ΔJ : (IsKilling.rootSystem c).Base) (s : T ≃ ΔJ.support)
+    (hpair : ∀ x y : T, (IsKilling.rootSystem c).pairing (s x) (s y) =
+      (IsKilling.rootSystem a).pairing x y)
+    (hev : ∀ j : T, ∀ x : c, ((s j : ΔJ.support) : (c).root).val x = j.val.val (e ⟨x.1.1, x.2⟩))
+    (I : LieIdeal ℝ D) (hI : IsAtom I) (E : Set T)
+    (hE : ∀ j : T, ((s j : ΔJ.support) : (c).root) ∈ I.rootSet ↔ j ∈ E)
+    (sU : E ≃ ΔU.support)
+    (hU : ∀ j k : E, (IsKilling.rootSystem aU).pairing (sU j) (sU k) =
+      (IsKilling.rootSystem a).pairing j.val.val k.val.val) :
+    ∃ u : U ≃ₗ⁅ℝ⁆ I, ∀ (j : E) (X : SpecialLinear.sl (Fin 2) ℝ),
+      d (((u (ψ (sU j) X) : I) : D) : J) = φ j.val.val X := by
   classical
-  intro T i E sU hU
-  obtain ⟨r, ΔJ, hr, hp, hev⟩ :=
-    exists_derivedLevi_basedRootComparison a ν d hdi hd b e he θ hθ θJ hθJ φ hφ hφE hτ Δ hdom
-  let V : Set a.root := {α | (ν (IsKilling.coroot α.1)).im = 0}
-  let t : T ≃ {i : V // i.1 ∈ Δ.support} :=
-    { toFun := fun j ↦ ⟨⟨j.1, j.2.2⟩, j.2.1⟩
-      invFun := fun j ↦ ⟨j.1.1, j.2, j.1.2⟩
-      left_inv := fun _ ↦ rfl
-      right_inv := fun _ ↦ rfl }
-  let s := t.trans (r.subtypeEquiv fun j ↦ (hr j).symm)
-  have hpair (j k : T) :
-      (IsKilling.rootSystem c).pairing (s j) (s k) = (IsKilling.rootSystem a).pairing j k :=
-    hp (t j).1 (t k).1
-  obtain ⟨I, ⟨hI, hE⟩, _⟩ :=
-    exists_unique_atom_of_dynkinComponent_of_pairing c ΔJ (IsKilling.rootSystem a) T s hpair i
   let : IsKilling ℝ I := isKilling_ideal I
   let : LieAlgebra.IsSimple ℝ I := LieAlgebra.IsSemisimple.isSimple_of_isAtom I hI
   let hIJ : IsCompl I.toSubmodule Iᶜ.toSubmodule :=
@@ -213,13 +149,13 @@ theorem exists_derivedLevi_componentLieEquiv
         f sl2F ∈ rootSpace aI (-j.val.val : Weight ℝ aI I) ∧
         ∀ X, d (((f X : I) : D) : J) = φ (v j).val.val X := by
     let α := (v j).val.val
-    have hα : (ν (IsKilling.coroot α.1)).im = 0 := (v j).1.2.2
+    have hα : (ν (IsKilling.coroot α.1)).im = 0 := hT (v j).val
     have hroot (x : c) : (rI j.1).1 x = α.1 (e ⟨x.1.1, x.2⟩) := by
       rw [hlabel]
-      exact hev ⟨α, hα⟩ x
+      exact hev (v j).val x
     obtain ⟨g, hg, hgn, hgE, hgF⟩ := exists_derivedLeviRootHom a ν d hdi hd b e he
       α hα (rI j.1) hroot (φ α) (hφ α) (weightSpace_le_genWeightSpace L _ (hφE α))
-      (cartan_root_hom_F_mem_rootSpace a θ hθ α (φ α) (hφE α) (hτ α))
+      (hφF α)
     have hgI : (rI j.1) ∈ I.rootSet := hrI ▸ Set.mem_range_self j.1
     have hgEI : g sl2E ∈ I := hgI hgE
     have hneg : (-(rI j.1).1 : Weight ℝ c D) =
@@ -262,34 +198,8 @@ theorem exists_derivedLevi_componentLieEquiv
   choose f hfn hFE hFF hfd using hfam
   obtain ⟨u, _, hu, _⟩ :=
     exists_lieEquiv_intertwining_simpleRootHoms ΔU ΔI u₀ hA ψ hψ hψE hψF f hfn hFE hFF
-  refine ⟨I, u, hI, ?_, ?_⟩
-  · intro j
-    let α := j.val
-    let β : (c).root := s j
-    have hβ (x : c) : β.1 x = α.1 (e ⟨x.1.1, x.2⟩) := hev (t j).1 x
-    obtain ⟨g, hg, hgn, hgE, _⟩ := exists_derivedLeviRootHom a ν d hdi hd b e he
-      α j.property.2 β hβ (φ α) (hφ α) (weightSpace_le_genWeightSpace L _ (hφE α))
-      (cartan_root_hom_F_mem_rootSpace a θ hθ α (φ α) (hφE α) (hτ α))
-    have hmem : φ α sl2E ∈ (I.toSubmodule.map (D).incl.toLinearMap).map d.toLinearMap ↔
-        g sl2E ∈ I := by
-      rw [← hg sl2E]
-      constructor
-      · rintro ⟨_, ⟨Y, hY, rfl⟩, hYeq⟩
-        have hYeq' : Y = g sl2E := Subtype.ext (hdi hYeq)
-        exact hYeq' ▸ hY
-      · intro h
-        exact ⟨(g sl2E : J), ⟨g sl2E, h, rfl⟩, rfl⟩
-    have hspan : (rootSpace c β.1).toSubmodule = ℝ ∙ g sl2E :=
-      eq_span_singleton_of_mem_of_finrank_eq_one
-        (IsKilling.finrank_rootSpace_eq_one β.1 ((c).isNonZero_coe_root β)) hgE
-        (sl2Hom_imageTriple g hgn).e_ne_zero
-    have hroot : β ∈ I.rootSet ↔ g sl2E ∈ I := by
-      change (rootSpace c β.1) ≤ I.restr c ↔ _
-      rw [← LieSubmodule.toSubmodule_le_toSubmodule, hspan, Submodule.span_singleton_le_iff_mem]
-      rfl
-    exact hmem.trans (hroot.symm.trans (hE j))
-  · intro j X
-    rw [hu]
-    simpa only [u₀, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.apply_symm_apply] using hfd (v.symm j) X
+  refine ⟨u, fun j X ↦ ?_⟩
+  rw [hu]
+  simpa only [u₀, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.apply_symm_apply] using hfd (v.symm j) X
 
 end Langlands.RealCoveringGroups

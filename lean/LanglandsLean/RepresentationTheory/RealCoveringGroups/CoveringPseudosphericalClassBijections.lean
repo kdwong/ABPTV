@@ -16,9 +16,6 @@ universe u
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance coveringPseudosphericalClassesRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance coveringPseudosphericalClassesFiniteLie {F D : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [Group D] [TopologicalSpace D] [ChartedSpace F D] :

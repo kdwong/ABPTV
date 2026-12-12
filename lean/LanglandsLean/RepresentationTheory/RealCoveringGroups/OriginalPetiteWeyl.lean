@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerWeylReflectionComparison
 
@@ -19,28 +20,19 @@ local notation "SC" => specOver ℝ ℂ
 local notation "L" => specOver ℝ (Polynomial ℝ)
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-local instance petiteWeylOver (X : Grp (Over (Spec RR))) : X.X.left.Over (Spec RR) :=
-  ⟨X.X.hom⟩
-local instance petiteWeylGrp (X : Grp (Over (Spec RR))) :
-    GrpObj (X.X.left.asOver (Spec RR)) := X.grp
-local instance petiteWeylSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec RR) := h
-local instance petiteWeylTopology (X : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left
-local instance petiteWeylCharts (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=
-  realPointsChartedSpace X.X.left
+abbrev petiteWeylOver := fun X ↦ @RealGroupPoints.over X
+abbrev petiteWeylGrp := fun X ↦ @RealGroupPoints.groupObject X
+abbrev petiteWeylSmooth := fun X ↦ @RealGroupPoints.smooth X
+abbrev petiteWeylTopology := fun X ↦ @RealGroupPoints.topology X
+abbrev petiteWeylCharts := fun X ↦ @RealGroupPoints.charts X
+attribute [local instance] petiteWeylOver petiteWeylGrp petiteWeylSmooth petiteWeylTopology
+  petiteWeylCharts
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-local instance petiteWeylLie (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left
-local instance petiteWeylMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-local instance petiteWeylT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :
-    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left
+abbrev petiteWeylLie := fun X ↦ @RealGroupPoints.lieGroup X
+attribute [local instance] petiteWeylLie
+abbrev petiteWeylT2 := fun X ↦ @RealGroupPoints.hausdorff X
+attribute [local instance] petiteWeylT2
 local instance petiteWeylFiniteDimensional (X : Grp (Over (Spec RR)))
     [IsAffine X.X.left] [Smooth X.X.hom] : FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)

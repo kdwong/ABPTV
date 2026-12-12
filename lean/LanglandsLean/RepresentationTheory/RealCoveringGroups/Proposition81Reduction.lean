@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Pointwise.Stabilizer
 import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviLinearFactorComparison
@@ -8,7 +9,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryDo
 noncomputable section
 
 open LieAlgebra LieModule RootPairing
-open scoped TensorProduct
+open scoped TensorProduct Pointwise
 
 namespace Langlands.RealCoveringGroups
 
@@ -123,38 +124,6 @@ theorem retainedDynkinComponent_factorBases
 
 end RetainedSubdiagrams
 
-/-- The two central tests agree under the Cartan identification of the
-centres of the matched Levis. -/
-private theorem purelyImaginary_restriction_iff_of_cartan_map
-    {A A' : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup A'] [Module ℝ A']
-    (D : A' →ₗ[ℝ] A) (ν : A →ₗ[ℝ] ℂ)
-    (Z : Submodule ℝ A) (Z' : Submodule ℝ A')
-    (hZ : Z'.map D = Z) :
-    (∀ x : Z, (ν (x : A)).re = 0) ↔
-      ∀ y : Z', ((ν.comp D) (y : A')).re = 0 := by
-  constructor
-  · intro h y
-    have hy : D y ∈ Z'.map D := Submodule.mem_map.mpr ⟨y, y.property, rfl⟩
-    rw [hZ] at hy
-    exact h ⟨D y, hy⟩
-  · intro h x
-    have hx : (x : A) ∈ Z'.map D := hZ.symm ▸ x.property
-    obtain ⟨y, hy, he⟩ := Submodule.mem_map.mp hx
-    simpa only [LinearMap.comp_apply, he] using h ⟨y, hy⟩
-
-/-- Restriction to a simple-factor Cartan is real when the imaginary
-part vanishes on the images of its simple coroot basis. -/
-private theorem factorParameter_real_of_coroot_basis
-    {A B I : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
-    (b : Module.Basis I ℝ B) (d : B →ₗ[ℝ] A) (ν : A →ₗ[ℝ] ℂ)
-    (h : ∀ j, (ν (d (b j))).im = 0) :
-    ∀ x, ((ν.comp d) x).im = 0 := by
-  have hz : Complex.imLm.comp (ν.comp d) = 0 := by
-    apply b.ext
-    exact h
-  intro x
-  exact DFunLike.congr_fun hz x
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The associated Cartan map takes the vanishing simple-root subdiagram
 bijectively to the original one. It induces the same correspondence of
@@ -256,98 +225,6 @@ theorem associatedImaginaryLevi_components_and_center
   exact ⟨fun h ↦ (congrArg F h).trans (F.apply_symm_apply i),
     fun h ↦ F.injective (h.trans (F.apply_symm_apply i).symm)⟩
 
-/-- The pointwise deduction of Proposition 8.1 from the matched
-Levi factorizations. The sets C_G and C_G' are the ambient
-complementary series. C_L and C_L' refer to the Levis of the
-given parameter. The simple-factor sets C_i and C_i' use the
-full factors and the prescribed Cartan constituents. S_i is
-the spherical complementary series on the reference linear factor.
-On a split component the reference is the original linear
-factor. Otherwise it is the intrinsic associated linear factor.
-The real correspondence hypothesis is used only in the latter
-case, at the real restricted parameter.
-
-Blueprint: unitary_shimura.complex_parameter_reduction
--/
-theorem proposition81_of_matched_levi_factors
-    {A A' ι : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup A'] [Module ℝ A']
-    {B B' B_ref I : ι → Type*}
-    [∀ i, AddCommGroup (B i)] [∀ i, Module ℝ (B i)]
-    [∀ i, AddCommGroup (B' i)] [∀ i, Module ℝ (B' i)]
-    [∀ i, AddCommGroup (B_ref i)] [∀ i, Module ℝ (B_ref i)]
-    (D : A' ≃ₗ[ℝ] A) (ν : A →ₗ[ℝ] ℂ)
-    (Z : Submodule ℝ A) (Z' : Submodule ℝ A') (hZ : Z'.map D.toLinearMap = Z)
-    (d : ∀ i, B i →ₗ[ℝ] A) (d' : ∀ i, B' i →ₗ[ℝ] A')
-    (D_i : ∀ i, B_ref i →ₗ[ℝ] B i) (e : ∀ i, B_ref i ≃ₗ[ℝ] B' i)
-    (b : ∀ i, Module.Basis (I i) ℝ (B i))
-    (hcoroot : ∀ i j, (ν (d i (b i j))).im = 0)
-    (hsquare : ∀ i, D.toLinearMap.comp (d' i) =
-      (d i).comp ((D_i i).comp (e i).symm.toLinearMap))
-    (C_G C_L : Set (A →ₗ[ℝ] ℂ)) (C_G' C_L' : Set (A' →ₗ[ℝ] ℂ))
-    (C_i : ∀ i, Set (B i →ₗ[ℝ] ℂ)) (C_i' : ∀ i, Set (B' i →ₗ[ℝ] ℂ))
-    (S_i : ∀ i, Set (B_ref i →ₗ[ℝ] ℂ))
-    (covered : ι → Prop)
-    (hspherical : ∀ i, S_i i =
-      (fun η : B_ref i →ₗ[ℝ] ℂ ↦ η.comp (e i).symm.toLinearMap) ⁻¹' C_i' i)
-    (hsplit : ∀ i, ¬ covered i → ∀ η : B i →ₗ[ℝ] ℂ,
-      (η ∈ C_i i ↔ η.comp (D_i i) ∈ S_i i))
-    (hreal : ∀ i, covered i → ∀ η : B i →ₗ[ℝ] ℂ, (∀ x, (η x).im = 0) →
-      (η ∈ C_i i ↔ η.comp (D_i i) ∈ S_i i))
-    (h82a : ν ∈ C_G ↔ ν ∈ C_L)
-    (h82b : ν ∈ C_L ↔ (∀ x : Z, (ν (x : A)).re = 0) ∧ ∀ i, ν.comp (d i) ∈ C_i i)
-    (h83a : ν.comp D.toLinearMap ∈ C_G' ↔ ν.comp D.toLinearMap ∈ C_L')
-    (h83b : ν.comp D.toLinearMap ∈ C_L' ↔
-      (∀ y : Z', ((ν.comp D.toLinearMap) (y : A')).re = 0) ∧
-        ∀ i, (ν.comp D.toLinearMap).comp (d' i) ∈ C_i' i) :
-    ν ∈ C_G ↔ ν.comp D.toLinearMap ∈ C_G' := by
-  classical
-  have h84a := purelyImaginary_restriction_iff_of_cartan_map D.toLinearMap ν Z Z' hZ
-  have hfactor (i : ι) :
-      ν.comp (d i) ∈ C_i i ↔ (ν.comp D.toLinearMap).comp (d' i) ∈ C_i' i := by
-    let ν_i := ν.comp (d i)
-    let ν_i' := (ν.comp D.toLinearMap).comp (d' i)
-    have hν : (ν_i.comp (D_i i)).comp (e i).symm.toLinearMap = ν_i' := by
-      apply LinearMap.ext
-      intro x
-      change ν (d i (D_i i ((e i).symm x))) = ν (D (d' i x))
-      exact congrArg ν (DFunLike.congr_fun (hsquare i) x).symm
-    have hlin : ν_i.comp (D_i i) ∈ S_i i ↔ ν_i' ∈ C_i' i := by
-      rw [hspherical i, Set.mem_preimage, hν]
-    by_cases hc : covered i
-    · exact (hreal i hc ν_i
-        (factorParameter_real_of_coroot_basis (b i) (d i) ν (hcoroot i))).trans hlin
-    · exact (hsplit i hc ν_i).trans hlin
-  have h84 :
-      ((∀ x : Z, (ν (x : A)).re = 0) ∧ ∀ i, ν.comp (d i) ∈ C_i i) ↔
-      ((∀ y : Z', ((ν.comp D.toLinearMap) (y : A')).re = 0) ∧
-        ∀ i, (ν.comp D.toLinearMap).comp (d' i) ∈ C_i' i) :=
-    ⟨fun h ↦ ⟨h84a.mp h.1, fun i ↦ (hfactor i).mp (h.2 i)⟩,
-     fun h ↦ ⟨h84a.mpr h.1, fun i ↦ (hfactor i).mpr (h.2 i)⟩⟩
-  exact h82a.trans (h82b.trans (h84.trans (h83b.symm.trans h83a.symm)))
-
-/-- Simultaneous Weyl transport reduces the full parameter assertion
-to those parameters whose imaginary parts are dominant. On the linear
-side the Weyl action is written on the pullback along the given
-Cartan identification. -/
-theorem proposition81_of_dominant_parameters
-    {L A A' : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [IsKilling ℝ L] [AddCommGroup A] [Module ℝ A] [AddCommGroup A'] [Module ℝ A']
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (c : a ≃ₗ[ℝ] A) (b : (IsKilling.rootSystem a).Base)
-    (D : A' ≃ₗ[ℝ] A) (C_G : Set (A →ₗ[ℝ] ℂ)) (C_G' : Set (A' →ₗ[ℝ] ℂ)) :
-    let : MulAction (IsKilling.rootSystem a).weylGroup (A →ₗ[ℝ] ℂ) :=
-      originalComplexInducingParameterAction a c
-    (∀ w : (IsKilling.rootSystem a).weylGroup, ∀ ν : A →ₗ[ℝ] ℂ,
-      (w • ν ∈ C_G ↔ ν ∈ C_G)) →
-    (∀ w : (IsKilling.rootSystem a).weylGroup, ∀ ν : A →ₗ[ℝ] ℂ,
-      ((w • ν).comp D.toLinearMap ∈ C_G' ↔ ν.comp D.toLinearMap ∈ C_G')) →
-    (∀ ν : A →ₗ[ℝ] ℂ, (∀ i ∈ b.support, 0 ≤ (ν (c (IsKilling.coroot i.1))).im) →
-      (ν ∈ C_G ↔ ν.comp D.toLinearMap ∈ C_G')) →
-    ∀ ν : A →ₗ[ℝ] ℂ, ν ∈ C_G ↔ ν.comp D.toLinearMap ∈ C_G' := by
-  intro _ hW hW' hdom ν
-  obtain ⟨w, hw⟩ := exists_original_weyl_translate_imaginary_dominant a c ν b
-  exact (hW w ν).symm.trans ((hdom (w • ν) hw).trans (hW' w ν))
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The transpose of the associated Cartan map commutes with the
 two corresponding simple reflections on inducing parameters.
@@ -395,145 +272,5 @@ theorem associatedParameterPullback_simple_reflection
   change D (c'.symm x) - α.val (D (c'.symm x)) • IsKilling.coroot α.val =
     D (c'.symm x - α'.val (c'.symm x) • IsKilling.coroot α'.val)
   rw [hroot, hl, map_sub, map_smul, hcoroot, smul_smul, mul_comm k]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The ambient correspondence at dominant imaginary parameter
-extends to every parameter by the original simple-reflection
-comparisons on the two inducing families.
-
-Blueprint: unitary_shimura.complex_parameter_reduction
--/
-theorem proposition81_of_simple_reflection_comparisons
-    {L L' V V' : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    [LieRing L'] [LieAlgebra ℝ L'] [FiniteDimensional ℝ L'] [IsKilling ℝ L']
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Module ℝ V']
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (a' : LieSubalgebra ℝ L') [a'.IsCartanSubalgebra] [IsTriangularizable ℝ a' L']
-    (Δ : (IsKilling.rootSystem a).Base) (Δ' : (IsKilling.rootSystem a').Base)
-    (e : a'.root ≃ a.root) (hΔ : ∀ α, α ∈ Δ'.support ↔ e α ∈ Δ.support)
-    (D : a' ≃ₗ[ℝ] a) (c : a ≃ₗ[ℝ] V) (c' : a' ≃ₗ[ℝ] V')
-    (k l : a'.root → ℝ)
-    (hcoroot : ∀ α, D (IsKilling.coroot α.val) = k α • IsKilling.coroot (e α).val)
-    (hroot : ∀ α x, (e α).val (D x) = l α * α.val x)
-    (C_G : Set (V →ₗ[ℝ] ℂ)) (C_G' : Set (V' →ₗ[ℝ] ℂ)) :
-    let : MulAction (IsKilling.rootSystem a).weylGroup (V →ₗ[ℝ] ℂ) :=
-      originalComplexInducingParameterAction a c
-    let : MulAction (IsKilling.rootSystem a').weylGroup (V' →ₗ[ℝ] ℂ) :=
-      originalComplexInducingParameterAction a' c'
-    let D₀ := c'.symm.trans (D.trans c)
-    (∀ α ∈ Δ.support, ∀ ν : V →ₗ[ℝ] ℂ,
-      (weylGroup.ofIdx (IsKilling.rootSystem a) α • ν ∈ C_G ↔ ν ∈ C_G)) →
-    (∀ α ∈ Δ'.support, ∀ ν : V' →ₗ[ℝ] ℂ,
-      (weylGroup.ofIdx (IsKilling.rootSystem a') α • ν ∈ C_G' ↔ ν ∈ C_G')) →
-    (∀ ν : V →ₗ[ℝ] ℂ, (∀ α ∈ Δ.support, 0 ≤ (ν (c (IsKilling.coroot α.val))).im) →
-      (ν ∈ C_G ↔ ν.comp D₀.toLinearMap ∈ C_G')) →
-    ∀ ν : V →ₗ[ℝ] ℂ, ν ∈ C_G ↔ ν.comp D₀.toLinearMap ∈ C_G' := by
-  classical
-  intro action action' D₀ hsimple hsimple' hdominant
-  let := action
-  let := action'
-  let P := IsKilling.rootSystem a
-  let S := Set.range fun α : Δ.support ↦ weylGroup.ofIdx P α.val
-  have hgen : Subgroup.closure S = ⊤ := (TauCeti.weylGroup_eq_closure_simple P Δ).symm
-  have hinv (U : Set (V →ₗ[ℝ] ℂ))
-      (h : ∀ α ∈ Δ.support, ∀ ν, weylGroup.ofIdx P α • ν ∈ U ↔ ν ∈ U)
-      (w : P.weylGroup) : ∀ ν : V →ₗ[ℝ] ℂ, w • ν ∈ U ↔ ν ∈ U := by
-    have hw : w ∈ Subgroup.closure S := hgen.symm ▸ Subgroup.mem_top w
-    induction hw using Subgroup.closure_induction with
-    | mem x hx =>
-      obtain ⟨α, rfl⟩ := hx
-      exact h α.val α.property
-    | one => intro ν; rw [one_smul]
-    | mul x y _ _ hx hy =>
-      intro ν
-      rw [mul_smul]
-      exact (hx (y • ν)).trans (hy ν)
-    | inv x _ hx =>
-      intro ν
-      have hh := hx (x⁻¹ • ν)
-      rw [← mul_smul, mul_inv_cancel, one_smul] at hh
-      exact hh.symm
-  let U' := (fun ν : V →ₗ[ℝ] ℂ ↦ ν.comp D₀.toLinearMap) ⁻¹' C_G'
-  have hpull (α : a.root) (hα : α ∈ Δ.support) (ν : V →ₗ[ℝ] ℂ) :
-      weylGroup.ofIdx P α • ν ∈ U' ↔ ν ∈ U' := by
-    obtain ⟨α', rfl⟩ := e.surjective α
-    have he := associatedParameterPullback_simple_reflection a a' D c c' (e α') α'
-      (k α') (l α') (hcoroot α') (hroot α') ν
-    change (weylGroup.ofIdx P (e α') • ν).comp D₀.toLinearMap ∈ C_G' ↔
-      ν.comp D₀.toLinearMap ∈ C_G'
-    rw [he]
-    exact hsimple' α' ((hΔ α').mpr hα) (ν.comp D₀.toLinearMap)
-  exact proposition81_of_dominant_parameters a c Δ D₀ C_G C_G'
-    (hinv C_G hsimple) (hinv U' hpull) hdominant
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The comparison of distinguished constituents at dominant imaginary
-parameters gives the unitary Shimura correspondence. On the covering
-side the subquotient comparison implies the simple-reflection invariance.
-On the associated side only invariance of unitarizability is needed,
-so the spherical comparison applies also to a pseudospherical character.
-
-Blueprint: unitary_shimura.complex_parameter_reduction
--/
-theorem proposition81_distinguished_of_dominant_calculation
-    {L L' V V' G₀ G₀' K K' U U' : Type}
-    [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    [LieRing L'] [LieAlgebra ℝ L'] [FiniteDimensional ℝ L'] [IsKilling ℝ L']
-    [LieRing G₀] [LieAlgebra ℝ G₀] [LieRing G₀'] [LieAlgebra ℝ G₀']
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Module ℝ V']
-    [Group K] [Group K'] [AddCommGroup U] [Module ℂ U] [AddCommGroup U'] [Module ℂ U']
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (a' : LieSubalgebra ℝ L') [a'.IsCartanSubalgebra] [IsTriangularizable ℝ a' L']
-    (Δ : (IsKilling.rootSystem a).Base) (Δ' : (IsKilling.rootSystem a').Base)
-    (e : a'.root ≃ a.root) (hΔ : ∀ α, α ∈ Δ'.support ↔ e α ∈ Δ.support)
-    (D : a' ≃ₗ[ℝ] a) (c : a ≃ₗ[ℝ] V) (c' : a' ≃ₗ[ℝ] V')
-    (k l : a'.root → ℝ)
-    (hcoroot : ∀ α, D (IsKilling.coroot α.val) = k α • IsKilling.coroot (e α).val)
-    (hroot : ∀ α x, (e α).val (D x) = l α * α.val x)
-    {W : (V →ₗ[ℝ] ℂ) → Type} {W' : (V' →ₗ[ℝ] ℂ) → Type}
-    [∀ ν, AddCommGroup (W ν)] [∀ ν, Module ℂ (W ν)]
-    [∀ ν, AddCommGroup (W' ν)] [∀ ν, Module ℂ (W' ν)]
-    (κ : Representation ℂ K U) (ρ : ∀ ν, Representation ℂ K (W ν))
-    (d : ∀ ν, (ℂ ⊗[ℝ] G₀) →ₗ⁅ℂ⁆ Module.End ℂ (W ν))
-    (κ' : Representation ℂ K' U') (ρ' : ∀ ν, Representation ℂ K' (W' ν))
-    (d' : ∀ ν, (ℂ ⊗[ℝ] G₀') →ₗ⁅ℂ⁆ Module.End ℂ (W' ν))
-    (hJ : ∀ ν, HasDistinguishedJointTypeSubquotient κ (ρ ν) (d ν)) :
-    let : MulAction (IsKilling.rootSystem a).weylGroup (V →ₗ[ℝ] ℂ) :=
-      originalComplexInducingParameterAction a c
-    let : MulAction (IsKilling.rootSystem a').weylGroup (V' →ₗ[ℝ] ℂ) :=
-      originalComplexInducingParameterAction a' c'
-    let D₀ := c'.symm.trans (D.trans c)
-    (∀ α ∈ Δ.support, ∀ ν : V →ₗ[ℝ] ℂ,
-      let η := weylGroup.ofIdx (IsKilling.rootSystem a) α • ν
-      JointCompactTypeSubquotientsEquivalent κ (ρ ν) (d ν) (ρ η) (d η)) →
-    (∀ α ∈ Δ'.support, ∀ ν : V' →ₗ[ℝ] ℂ,
-      let η := weylGroup.ofIdx (IsKilling.rootSystem a') α • ν
-      (IsUnitarizableDistinguishedConstituent (ρ' η) (d' η) κ' ↔
-        IsUnitarizableDistinguishedConstituent (ρ' ν) (d' ν) κ')) →
-    (∀ ν : V →ₗ[ℝ] ℂ, (∀ α ∈ Δ.support, 0 ≤ (ν (c (IsKilling.coroot α.val))).im) →
-      let ν' := ν.comp D₀.toLinearMap
-      (IsUnitarizableDistinguishedConstituent (ρ ν) (d ν) κ ↔
-        IsUnitarizableDistinguishedConstituent (ρ' ν') (d' ν') κ')) →
-    DistinguishedUnitaryShimuraCorrespondence D₀ κ ρ d κ' ρ' d' := by
-  intro act act' D₀ hsimple hsimple' hdominant
-  let := act
-  let := act'
-  let S := distinguishedComplementarySeries κ ρ d
-  let S' := distinguishedComplementarySeries κ' ρ' d'
-  have horiginal (α : a.root) (hα : α ∈ Δ.support) (ν : V →ₗ[ℝ] ℂ) :
-      weylGroup.ofIdx (IsKilling.rootSystem a) α • ν ∈ S ↔ ν ∈ S :=
-    ((hsimple α hα ν).unitarizable_iff (hJ ν) (hJ _)).symm
-  have hassociated (α : a'.root) (hα : α ∈ Δ'.support) (ν : V' →ₗ[ℝ] ℂ) :
-      weylGroup.ofIdx (IsKilling.rootSystem a') α • ν ∈ S' ↔ ν ∈ S' :=
-    hsimple' α hα ν
-  have hpoint := proposition81_of_simple_reflection_comparisons a a' Δ Δ' e hΔ D c c' k l
-    hcoroot hroot S S' horiginal hassociated hdominant
-  let F := LinearEquiv.congrLeft ℂ ℂ D₀.symm
-  change Set.BijOn F S S'
-  refine ⟨fun ν hν ↦ (hpoint ν).mp hν, fun _ _ _ _ h ↦ F.injective h, ?_⟩
-  intro ν' hν'
-  refine ⟨F.symm ν', (hpoint (F.symm ν')).mpr ?_, F.apply_symm_apply ν'⟩
-  change F (F.symm ν') ∈ S'
-  simpa only [F.apply_symm_apply] using hν'
 
 end Langlands.RealCoveringGroups

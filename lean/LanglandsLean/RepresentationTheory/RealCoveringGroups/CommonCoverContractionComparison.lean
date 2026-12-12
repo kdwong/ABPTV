@@ -21,9 +21,7 @@ open scoped ContDiff Manifold NNReal
 namespace Langlands.RealCoveringGroups
 
 local instance commonContractionComparisonRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- A proper original projection preserves and reflects compactness of
 the closure of the range of an arbitrary original parametrized family.

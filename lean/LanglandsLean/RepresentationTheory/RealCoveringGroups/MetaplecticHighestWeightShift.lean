@@ -26,8 +26,6 @@ variable {EU HU U V : Type*} [NormedAddCommGroup EU] [NormedSpace ℝ EU]
   [ChartedSpace HU U] [LieGroup IU ∞ U] [T2Space U]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-local instance metaplecticHighestWeightCoverRegularity : LieGroup IU (minSmoothness ℝ 3) U :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem complexified_differential_twist_eq_add_scalar
@@ -101,8 +99,6 @@ local notation "β" => (typeCCompactCoordinatePhase (ι := J))
 local notation "Z" => (fun i : J ↦ rootCompactGenerator (I := I) (β i)
   (typeCCompactCoordinatePhase_zero i))
 
-local instance metaplecticHighestWeightBaseRegularity : LieGroup I (minSmoothness ℝ 3) K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in

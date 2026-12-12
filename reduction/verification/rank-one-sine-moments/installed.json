@@ -1,0 +1,8 @@
+{
+  "RankOneEvenSineKernels": {
+    "baseline_sha256": "5a234a9d954282ab227998d33ec82294b88158c885eff385e0f76beb7ea012ae",
+    "before_stage_sha256": "5a234a9d954282ab227998d33ec82294b88158c885eff385e0f76beb7ea012ae",
+    "current_sha256": "ea2781f92d335919418382442b166745d94017ced3875a3defe53604b6b51601",
+    "net_physical_lines": 51
+  }
+}

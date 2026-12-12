@@ -1,0 +1,939 @@
+{
+  "scope": "Import closure of the principal witnesses assigned to each numbered entry.",
+  "all_geometric": {
+    "modules": 403,
+    "physical": 90478
+  },
+  "with_witness": {
+    "modules": 348,
+    "physical": 80644
+  },
+  "without_witness": {
+    "modules": 55,
+    "physical": 9834
+  },
+  "entries": {
+    "1.1": {
+      "all": {
+        "modules": 22,
+        "physical": 3290
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "1.3": {
+      "all": {
+        "modules": 0,
+        "physical": 0
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "1.4": {
+      "all": {
+        "modules": 38,
+        "physical": 6114
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "1.5": {
+      "all": {
+        "modules": 23,
+        "physical": 3971
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "1.6": {
+      "all": {
+        "modules": 61,
+        "physical": 18254
+      },
+      "geometric": {
+        "modules": 16,
+        "physical": 4986
+      }
+    },
+    "1.7": {
+      "all": {
+        "modules": 61,
+        "physical": 18254
+      },
+      "geometric": {
+        "modules": 16,
+        "physical": 4986
+      }
+    },
+    "2.2": {
+      "all": {
+        "modules": 14,
+        "physical": 2150
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "3.5": {
+      "all": {
+        "modules": 1,
+        "physical": 468
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "3.8": {
+      "all": {
+        "modules": 215,
+        "physical": 55632
+      },
+      "geometric": {
+        "modules": 54,
+        "physical": 15662
+      }
+    },
+    "3.10": {
+      "all": {
+        "modules": 202,
+        "physical": 53635
+      },
+      "geometric": {
+        "modules": 52,
+        "physical": 14883
+      }
+    },
+    "3.12": {
+      "all": {
+        "modules": 296,
+        "physical": 81650
+      },
+      "geometric": {
+        "modules": 94,
+        "physical": 29907
+      }
+    },
+    "4.1": {
+      "all": {
+        "modules": 6,
+        "physical": 1052
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "4.4": {
+      "all": {
+        "modules": 3,
+        "physical": 558
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "4.5": {
+      "all": {
+        "modules": 186,
+        "physical": 50590
+      },
+      "geometric": {
+        "modules": 46,
+        "physical": 13547
+      }
+    },
+    "4.8": {
+      "all": {
+        "modules": 215,
+        "physical": 55632
+      },
+      "geometric": {
+        "modules": 54,
+        "physical": 15662
+      }
+    },
+    "4.9": {
+      "all": {
+        "modules": 14,
+        "physical": 2691
+      },
+      "geometric": {
+        "modules": 2,
+        "physical": 393
+      }
+    },
+    "4.11": {
+      "all": {
+        "modules": 192,
+        "physical": 52991
+      },
+      "geometric": {
+        "modules": 47,
+        "physical": 14011
+      }
+    },
+    "4.18": {
+      "all": {
+        "modules": 308,
+        "physical": 77583
+      },
+      "geometric": {
+        "modules": 84,
+        "physical": 23767
+      }
+    },
+    "4.19": {
+      "all": {
+        "modules": 181,
+        "physical": 49748
+      },
+      "geometric": {
+        "modules": 43,
+        "physical": 13037
+      }
+    },
+    "4.20": {
+      "all": {
+        "modules": 468,
+        "physical": 97342
+      },
+      "geometric": {
+        "modules": 126,
+        "physical": 28512
+      }
+    },
+    "5.1": {
+      "all": {
+        "modules": 359,
+        "physical": 91322
+      },
+      "geometric": {
+        "modules": 97,
+        "physical": 29672
+      }
+    },
+    "5.2": {
+      "all": {
+        "modules": 268,
+        "physical": 75673
+      },
+      "geometric": {
+        "modules": 84,
+        "physical": 27606
+      }
+    },
+    "5.4": {
+      "all": {
+        "modules": 273,
+        "physical": 77376
+      },
+      "geometric": {
+        "modules": 86,
+        "physical": 28272
+      }
+    },
+    "5.5": {
+      "all": {
+        "modules": 330,
+        "physical": 86800
+      },
+      "geometric": {
+        "modules": 99,
+        "physical": 30483
+      }
+    },
+    "5.6": {
+      "all": {
+        "modules": 583,
+        "physical": 130428
+      },
+      "geometric": {
+        "modules": 147,
+        "physical": 38343
+      }
+    },
+    "6.1": {
+      "all": {
+        "modules": 61,
+        "physical": 18254
+      },
+      "geometric": {
+        "modules": 16,
+        "physical": 4986
+      }
+    },
+    "6.3": {
+      "all": {
+        "modules": 234,
+        "physical": 57726
+      },
+      "geometric": {
+        "modules": 68,
+        "physical": 17414
+      }
+    },
+    "6.4": {
+      "all": {
+        "modules": 260,
+        "physical": 64976
+      },
+      "geometric": {
+        "modules": 65,
+        "physical": 18428
+      }
+    },
+    "7.1": {
+      "all": {
+        "modules": 0,
+        "physical": 0
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "8.1": {
+      "all": {
+        "modules": 737,
+        "physical": 168425
+      },
+      "geometric": {
+        "modules": 190,
+        "physical": 49428
+      }
+    },
+    "9.1": {
+      "all": {
+        "modules": 1,
+        "physical": 124
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "9.2": {
+      "all": {
+        "modules": 20,
+        "physical": 7099
+      },
+      "geometric": {
+        "modules": 1,
+        "physical": 1749
+      }
+    },
+    "10.2": {
+      "all": {
+        "modules": 208,
+        "physical": 54953
+      },
+      "geometric": {
+        "modules": 49,
+        "physical": 14648
+      }
+    },
+    "10.5": {
+      "all": {
+        "modules": 40,
+        "physical": 6393
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "10.7": {
+      "all": {
+        "modules": 28,
+        "physical": 4422
+      },
+      "geometric": {
+        "modules": 2,
+        "physical": 393
+      }
+    },
+    "10.9": {
+      "all": {
+        "modules": 656,
+        "physical": 147305
+      },
+      "geometric": {
+        "modules": 108,
+        "physical": 27975
+      }
+    },
+    "11.1": {
+      "all": {
+        "modules": 375,
+        "physical": 91629
+      },
+      "geometric": {
+        "modules": 92,
+        "physical": 28868
+      }
+    },
+    "12.1": {
+      "all": {
+        "modules": 227,
+        "physical": 52907
+      },
+      "geometric": {
+        "modules": 16,
+        "physical": 5078
+      }
+    },
+    "12.2": {
+      "all": {
+        "modules": 426,
+        "physical": 99677
+      },
+      "geometric": {
+        "modules": 60,
+        "physical": 17375
+      }
+    },
+    "12.4": {
+      "all": {
+        "modules": 150,
+        "physical": 36122
+      },
+      "geometric": {
+        "modules": 9,
+        "physical": 2239
+      }
+    },
+    "12.5": {
+      "all": {
+        "modules": 450,
+        "physical": 112355
+      },
+      "geometric": {
+        "modules": 101,
+        "physical": 29689
+      }
+    },
+    "12.7": {
+      "all": {
+        "modules": 227,
+        "physical": 52907
+      },
+      "geometric": {
+        "modules": 16,
+        "physical": 5078
+      }
+    },
+    "12.8": {
+      "all": {
+        "modules": 627,
+        "physical": 149866
+      },
+      "geometric": {
+        "modules": 124,
+        "physical": 36006
+      }
+    },
+    "12.9": {
+      "all": {
+        "modules": 392,
+        "physical": 90749
+      },
+      "geometric": {
+        "modules": 58,
+        "physical": 16098
+      }
+    },
+    "12.10": {
+      "all": {
+        "modules": 681,
+        "physical": 155102
+      },
+      "geometric": {
+        "modules": 89,
+        "physical": 23964
+      }
+    },
+    "12.11": {
+      "all": {
+        "modules": 875,
+        "physical": 198017
+      },
+      "geometric": {
+        "modules": 142,
+        "physical": 39595
+      }
+    },
+    "13.7": {
+      "all": {
+        "modules": 5,
+        "physical": 1300
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "13.10": {
+      "all": {
+        "modules": 0,
+        "physical": 0
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "13.11": {
+      "all": {
+        "modules": 33,
+        "physical": 5302
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "13.13": {
+      "all": {
+        "modules": 137,
+        "physical": 28943
+      },
+      "geometric": {
+        "modules": 24,
+        "physical": 6263
+      }
+    },
+    "13.18": {
+      "all": {
+        "modules": 67,
+        "physical": 12641
+      },
+      "geometric": {
+        "modules": 6,
+        "physical": 1519
+      }
+    },
+    "13.19": {
+      "all": {
+        "modules": 68,
+        "physical": 12832
+      },
+      "geometric": {
+        "modules": 6,
+        "physical": 1519
+      }
+    },
+    "13.21": {
+      "all": {
+        "modules": 82,
+        "physical": 15384
+      },
+      "geometric": {
+        "modules": 6,
+        "physical": 1519
+      }
+    },
+    "13.22": {
+      "all": {
+        "modules": 36,
+        "physical": 5824
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "13.23": {
+      "all": {
+        "modules": 0,
+        "physical": 0
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "13.24": {
+      "all": {
+        "modules": 37,
+        "physical": 6023
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "14.1": {
+      "all": {
+        "modules": 0,
+        "physical": 0
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "14.2": {
+      "all": {
+        "modules": 115,
+        "physical": 17796
+      },
+      "geometric": {
+        "modules": 4,
+        "physical": 584
+      }
+    },
+    "14.6": {
+      "all": {
+        "modules": 446,
+        "physical": 96165
+      },
+      "geometric": {
+        "modules": 99,
+        "physical": 23846
+      }
+    },
+    "14.8": {
+      "all": {
+        "modules": 102,
+        "physical": 15865
+      },
+      "geometric": {
+        "modules": 4,
+        "physical": 584
+      }
+    },
+    "14.12": {
+      "all": {
+        "modules": 97,
+        "physical": 17693
+      },
+      "geometric": {
+        "modules": 6,
+        "physical": 1519
+      }
+    }
+  },
+  "sections": {
+    "1": {
+      "all": {
+        "modules": 108,
+        "physical": 25962
+      },
+      "geometric": {
+        "modules": 16,
+        "physical": 4986
+      },
+      "section_only": {
+        "modules": 4,
+        "physical": 354
+      },
+      "section_only_geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "2": {
+      "all": {
+        "modules": 14,
+        "physical": 2150
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      },
+      "section_only": {
+        "modules": 1,
+        "physical": 306
+      },
+      "section_only_geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "3": {
+      "all": {
+        "modules": 317,
+        "physical": 85429
+      },
+      "geometric": {
+        "modules": 100,
+        "physical": 31837
+      },
+      "section_only": {
+        "modules": 3,
+        "physical": 770
+      },
+      "section_only_geometric": {
+        "modules": 3,
+        "physical": 770
+      }
+    },
+    "4": {
+      "all": {
+        "modules": 600,
+        "physical": 125811
+      },
+      "geometric": {
+        "modules": 171,
+        "physical": 40046
+      },
+      "section_only": {
+        "modules": 85,
+        "physical": 17751
+      },
+      "section_only_geometric": {
+        "modules": 29,
+        "physical": 6701
+      }
+    },
+    "5": {
+      "all": {
+        "modules": 590,
+        "physical": 132516
+      },
+      "geometric": {
+        "modules": 149,
+        "physical": 38976
+      },
+      "section_only": {
+        "modules": 110,
+        "physical": 21209
+      },
+      "section_only_geometric": {
+        "modules": 18,
+        "physical": 2792
+      }
+    },
+    "6": {
+      "all": {
+        "modules": 276,
+        "physical": 67264
+      },
+      "geometric": {
+        "modules": 80,
+        "physical": 20669
+      },
+      "section_only": {
+        "modules": 24,
+        "physical": 3786
+      },
+      "section_only_geometric": {
+        "modules": 18,
+        "physical": 3127
+      }
+    },
+    "7": {
+      "all": {
+        "modules": 0,
+        "physical": 0
+      },
+      "geometric": {
+        "modules": 0,
+        "physical": 0
+      },
+      "section_only": {
+        "modules": 0,
+        "physical": 0
+      },
+      "section_only_geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "8": {
+      "all": {
+        "modules": 737,
+        "physical": 168425
+      },
+      "geometric": {
+        "modules": 190,
+        "physical": 49428
+      },
+      "section_only": {
+        "modules": 144,
+        "physical": 37152
+      },
+      "section_only_geometric": {
+        "modules": 35,
+        "physical": 8596
+      }
+    },
+    "9": {
+      "all": {
+        "modules": 20,
+        "physical": 7099
+      },
+      "geometric": {
+        "modules": 1,
+        "physical": 1749
+      },
+      "section_only": {
+        "modules": 0,
+        "physical": 0
+      },
+      "section_only_geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "10": {
+      "all": {
+        "modules": 661,
+        "physical": 148139
+      },
+      "geometric": {
+        "modules": 108,
+        "physical": 27975
+      },
+      "section_only": {
+        "modules": 88,
+        "physical": 14647
+      },
+      "section_only_geometric": {
+        "modules": 16,
+        "physical": 2723
+      }
+    },
+    "11": {
+      "all": {
+        "modules": 375,
+        "physical": 91629
+      },
+      "geometric": {
+        "modules": 92,
+        "physical": 28868
+      },
+      "section_only": {
+        "modules": 2,
+        "physical": 273
+      },
+      "section_only_geometric": {
+        "modules": 1,
+        "physical": 125
+      }
+    },
+    "12": {
+      "all": {
+        "modules": 953,
+        "physical": 219610
+      },
+      "geometric": {
+        "modules": 146,
+        "physical": 40247
+      },
+      "section_only": {
+        "modules": 293,
+        "physical": 61384
+      },
+      "section_only_geometric": {
+        "modules": 17,
+        "physical": 3162
+      }
+    },
+    "13": {
+      "all": {
+        "modules": 194,
+        "physical": 38147
+      },
+      "geometric": {
+        "modules": 24,
+        "physical": 6263
+      },
+      "section_only": {
+        "modules": 11,
+        "physical": 1794
+      },
+      "section_only_geometric": {
+        "modules": 0,
+        "physical": 0
+      }
+    },
+    "14": {
+      "all": {
+        "modules": 482,
+        "physical": 102226
+      },
+      "geometric": {
+        "modules": 99,
+        "physical": 23846
+      },
+      "section_only": {
+        "modules": 50,
+        "physical": 6703
+      },
+      "section_only_geometric": {
+        "modules": 15,
+        "physical": 1856
+      }
+    }
+  },
+  "exclusive_numbered_geometric": {
+    "3.10": {
+      "modules": 1,
+      "physical": 301
+    },
+    "3.12": {
+      "modules": 2,
+      "physical": 469
+    },
+    "4.18": {
+      "modules": 29,
+      "physical": 6701
+    },
+    "5.4": {
+      "modules": 1,
+      "physical": 278
+    },
+    "5.5": {
+      "modules": 1,
+      "physical": 355
+    },
+    "5.6": {
+      "modules": 15,
+      "physical": 2063
+    },
+    "6.3": {
+      "modules": 12,
+      "physical": 1394
+    },
+    "6.4": {
+      "modules": 5,
+      "physical": 1660
+    },
+    "8.1": {
+      "modules": 35,
+      "physical": 8596
+    },
+    "10.9": {
+      "modules": 16,
+      "physical": 2723
+    },
+    "11.1": {
+      "modules": 1,
+      "physical": 125
+    },
+    "12.8": {
+      "modules": 2,
+      "physical": 394
+    },
+    "12.11": {
+      "modules": 2,
+      "physical": 175
+    },
+    "14.6": {
+      "modules": 13,
+      "physical": 1665
+    }
+  }
+}

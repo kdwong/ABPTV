@@ -36,8 +36,6 @@ local instance : NormedAddCommGroup (Matrix (Fin 2) (Fin 2) ℝ) :=
 local instance : NormedSpace ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
   inferInstanceAs (NormedSpace ℝ (Fin 2 → Fin 2 → ℝ))
 
-local instance : LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) (minSmoothness ℝ 3) (RealCoveringGroup.RealSL 2) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 private def matrixCoordinates (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ × ℝ × ℝ :=
   (M 0 0, M 1 0, (M 0 0 * M 0 1 + M 1 0 * M 1 1) / ((M 0 0)^2 + (M 1 0)^2))
@@ -257,7 +255,7 @@ private lemma bracket_coordinates
   have h := VectorField.mpullback_mlieBracket (I := 𝓘(ℝ, ℝ × ℝ × ℝ))
     (I' := 𝓘(ℝ, ℝ × ℝ × ℝ)) (f := sl2Coordinates) (x₀ := (1 : RealCoveringGroup.RealSL 2))
     (hm v) (hm w) contMDiff_sl2Coordinates.contMDiffAt
-    (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+    ENat.LEInfty.minSmoothness_le_infty
   rw [hp, hp] at h
   change _ = ⁅v,w⁆ at h
   rw [← h]

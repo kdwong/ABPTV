@@ -20,10 +20,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 
-local instance identityComponentContractionRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original contraction criterion restricts along a proper smooth

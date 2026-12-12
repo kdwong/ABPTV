@@ -20,10 +20,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] originalNormalizedPositiveFiniteDimension
 
-local instance originalPositiveRegularDirectionRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original Lie equivalence transports the exact original Cartan

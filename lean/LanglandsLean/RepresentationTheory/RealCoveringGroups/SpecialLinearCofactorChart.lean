@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantDifferential
 import LieGroups.LinearLieAlgebra
 import LieGroups.HomomorphismLieAlgebra
 import Mathlib.Algebra.Lie.Classical
@@ -5,8 +6,6 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
@@ -19,7 +18,7 @@ import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 noncomputable section
 
 open Matrix Set Topology
-open scoped ContDiff Manifold Matrix.Norms.Operator Polynomial
+open scoped ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
@@ -478,36 +477,6 @@ theorem specialLinearCofactorLieGroup (j : J) : LieGroup (Iₛ j) ∞ SL where
     exact (contDiffAt_slMatrixInverse g.val (g.property.symm ▸ one_ne_zero)).contMDiffAt.comp g
       (contMDiff_specialLinearCofactor_val j).contMDiffAt
 
-private theorem hasDerivAt_det_one_add_smul (X : M) :
-    HasDerivAt (fun t : ℝ ↦ ((1 : M) + t • X).det) X.trace 0 := by
-  let p := ((1 : Matrix J J ℝ[X]) + (Polynomial.X : ℝ[X]) • X.map Polynomial.C).det
-  have he (t : ℝ) : p.eval t = ((1 : M) + t • X).det := by
-    change (Polynomial.evalRingHom t) ((1 + (Polynomial.X : ℝ[X]) • X.map Polynomial.C).det) = _
-    rw [RingHom.map_det]
-    congr 1
-    ext i k
-    simp [Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply]
-    split_ifs <;> simp [mul_comm]
-  have h := p.hasDerivAt 0
-  rw [funext he, show p.derivative.eval 0 = X.trace from Matrix.derivative_det_one_add_X_smul X] at h
-  exact h
-
-private theorem hasFDerivAt_det_one_from_smooth
-    (h : ContDiff ℝ ∞ (Matrix.det : M → ℝ)) :
-    HasFDerivAt (Matrix.det : M → ℝ)
-      (Matrix.traceLinearMap J ℝ ℝ).toContinuousLinearMap (1 : M) := by
-  have hd := (h.differentiable (by simp) (1 : M)).hasFDerivAt
-  refine hd.congr_fderiv ?_
-  apply ContinuousLinearMap.ext
-  intro X
-  have hl : HasDerivAt (fun t : ℝ ↦ (1 : M) + t • X) X 0 := by
-    let m : ℝ →L[ℝ] M := (ContinuousLinearMap.id ℝ ℝ).smulRight X
-    have hm : HasDerivAt m (m 1) 0 := m.hasFDerivAt.hasDerivAt
-    simpa only [m, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply, one_smul]
-      using hm.const_add (1 : M)
-  have hc := hd.comp_hasDerivAt_of_eq 0 hl (by simp)
-  exact hc.unique (hasDerivAt_det_one_add_smul X)
-
 private def traceCLM : M →L[ℝ] ℝ :=
   (Matrix.traceLinearMap J ℝ ℝ).toContinuousLinearMap
 
@@ -564,7 +533,7 @@ private theorem hasFDerivAt_restoreDiagonal (j : J) (B₀ : S j)
 private theorem mfderiv_specialLinearCofactor_val_one (j : J) :
     mfderiv (Iₛ j) Iₘ (fun g : SL ↦ g.val) (1 : SL) = traceZeroLift j := by
   have hdet : HasFDerivAt (Matrix.det : M → ℝ) traceCLM (1 : M) :=
-    hasFDerivAt_det_one_from_smooth (contDiff_matrixDet_of_entries contDiff_slEntry)
+    hasFDerivAt_det_one_of_rclike
   let f := fun g : SL ↦ g.val
   let e := translatedCofactorChart j (1 : SL)
   let B₀ := e (1 : SL)

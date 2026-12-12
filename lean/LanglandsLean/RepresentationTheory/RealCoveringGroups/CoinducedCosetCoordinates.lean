@@ -53,13 +53,15 @@ theorem exists_coinduced_inverse_coset_coordinates
     toFun := fun f q ↦ f.val q.out⁻¹
     invFun := fun w ↦ ⟨fun g ↦ τ (γ g) (w (ci g)), by
       intro h g
+      change τ (γ ((h : G) * g)) (w (ci ((h : G) * g))) = τ h (τ (γ g) (w (ci g)))
       rw [hci, hγ, map_mul, Module.End.mul_apply]⟩
     left_inv := fun f ↦ by
       apply Subtype.ext
       funext g
       change τ (γ g) (f.val (ci g).out⁻¹) = f.val g
       have h := f.property (γ g) (ci g).out⁻¹
-      simpa only [γ, mul_assoc, mul_inv_cancel, mul_one] using h.symm
+      change f.val ((g * (ci g).out) * (ci g).out⁻¹) = _ at h
+      simpa only [mul_assoc, mul_inv_cancel, mul_one] using h.symm
     right_inv := fun w ↦ by
       funext q
       have hq : ci q.out⁻¹ = q := by

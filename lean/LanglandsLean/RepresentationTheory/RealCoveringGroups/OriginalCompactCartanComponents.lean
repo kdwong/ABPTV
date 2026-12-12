@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoverConnectedness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
@@ -17,26 +18,20 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-local instance originalCompactComponentsOver (X : Grp (Over (Spec RR))) :
-    X.X.left.Over (Spec RR) := ⟨X.X.hom⟩
-local instance originalCompactComponentsGrpObj (X : Grp (Over (Spec RR))) :
-    GrpObj (X.X.left.asOver (Spec RR)) := X.grp
-local instance originalCompactComponentsSmooth (X : Grp (Over (Spec RR))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec RR) := h
-local instance originalCompactComponentsTopology (X : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ X.X) := realPointsTopology X.X.left
-local instance originalCompactComponentsCharted (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (SR ⟶ X.X) :=
-  realPointsChartedSpace X.X.left
+abbrev originalCompactComponentsOver := fun X ↦ @RealGroupPoints.over X
+abbrev originalCompactComponentsGrpObj := fun X ↦ @RealGroupPoints.groupObject X
+abbrev originalCompactComponentsSmooth := fun X ↦ @RealGroupPoints.smooth X
+abbrev originalCompactComponentsTopology := fun X ↦ @RealGroupPoints.topology X
+abbrev originalCompactComponentsCharted := fun X ↦ @RealGroupPoints.charts X
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
+  originalCompactComponentsSmooth originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-local instance originalCompactComponentsLieGroup (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    LieGroup (Chart X) ∞ (SR ⟶ X.X) := realPoints_lieGroup X.X.left
-local instance originalCompactComponentsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-local instance originalCompactComponentsT2 (X : Grp (Over (Spec RR))) [IsAffine X.X.left] :
-    T2Space (SR ⟶ X.X) := realPoints_t2Space X.X.left
+abbrev originalCompactComponentsLieGroup := fun X ↦ @RealGroupPoints.lieGroup X
+attribute [local instance] originalCompactComponentsLieGroup
+local instance originalCompactComponentsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
+abbrev originalCompactComponentsT2 := fun X ↦ @RealGroupPoints.hausdorff X
+attribute [local instance] originalCompactComponentsT2
 local instance originalCompactComponentsFinite (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
     FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)

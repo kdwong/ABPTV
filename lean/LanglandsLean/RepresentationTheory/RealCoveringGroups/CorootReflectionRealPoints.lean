@@ -286,9 +286,6 @@ local instance corootReflectionFiniteDimensional (Q : Grp (Over (Spec R))) [IsAf
   change FiniteDimensional ℝ (Fin (realPointsDimension Q.X.left) → ℝ)
   infer_instance
 
-local instance corootReflectionMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (A G : Grp (Over (Spec R))) [IsAffine A.X.left] [IsAffine G.X.left]
   [Smooth (A.X.left ↘ Spec R)] [Smooth (G.X.left ↘ Spec R)]

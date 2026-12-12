@@ -28,9 +28,6 @@ variable {EL HL L EK HK K EG HG G A : Type*}
   [BoundarylessManifold IG G]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
-local instance cartanFixedKernelRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local notation "𝔩" => GroupLieAlgebra IL L
 local notation "𝔨" => GroupLieAlgebra IK K

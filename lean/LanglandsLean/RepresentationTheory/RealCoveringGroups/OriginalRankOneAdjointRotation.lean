@@ -31,10 +31,6 @@ local instance : NormedAddCommGroup M₂ :=
 local instance : NormedSpace ℝ M₂ :=
   inferInstanceAs (NormedSpace ℝ (Fin 2 → Fin 2 → ℝ))
 
-local instance originalRankOneAdjointRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in

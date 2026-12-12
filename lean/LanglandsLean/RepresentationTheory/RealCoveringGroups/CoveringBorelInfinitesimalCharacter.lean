@@ -38,9 +38,6 @@ attribute [local instance] isCartanSubalgebra_comap_lieEquiv
 attribute [local instance] isTriangularizable_comap_lieEquiv
 attribute [local instance] isCartanSubalgebra_complexifiedLieSubalgebra
 
-local instance coveringBorelCharacterRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance coveringBorelCharacterFiniteLie
     {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

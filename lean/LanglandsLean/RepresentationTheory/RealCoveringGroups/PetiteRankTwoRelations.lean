@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Data.Complex.Basic
@@ -261,39 +262,23 @@ theorem petite_compact_rankTwo_tensor_relation_iff {E F : Type*}
     let y := b.lTensor E * (t.rTensor F - (1 / 2 : ℂ) • 1)
     ⁅x, ⁅x, y⁆⁆ + y = 0 ↔ ∀ v : E, s v = -v → t v = -v → v = 0 := by
   intro x y
-  let A := a.lTensor E
-  let B := b.lTensor E
-  let S := s.rTensor F
-  let T := t.rTensor F
-  have hL1 : (1 : Module.End ℂ F).lTensor E = 1 := LinearMap.lTensor_id E F
-  have hR1 : (1 : Module.End ℂ E).rTensor F = 1 := LinearMap.rTensor_id F E
-  have hLiftSq (u : Module.End ℂ F) (hu : u * u = -1) : u.lTensor E * u.lTensor E = -1 := by
-    rw [← LinearMap.lTensor_mul, hu, ← neg_one_smul ℂ (1 : Module.End ℂ F),
-      LinearMap.lTensor_smul, hL1]
-    exact neg_one_smul ℂ (1 : Module.End ℂ (E ⊗[ℂ] F))
-  have hAB : A * B = -(B * A) := by
-    change a.lTensor E * b.lTensor E = -(b.lTensor E * a.lTensor E)
-    rw [← LinearMap.lTensor_mul, hab, ← neg_one_smul ℂ (b * a), LinearMap.lTensor_smul,
-      LinearMap.lTensor_mul]
-    exact neg_one_smul ℂ (b.lTensor E * a.lTensor E)
-  have hS : S * S = 1 := by
-    change s.rTensor F * s.rTensor F = 1
-    rw [← LinearMap.rTensor_mul, hss, hR1]
-  have hT : T * T = 1 := by
-    change t.rTensor F * t.rTensor F = 1
-    rw [← LinearMap.rTensor_mul, htt, hR1]
-  have hST : S * T * S = T * S * T := by
-    simpa only [LinearMap.rTensor_mul, S, T] using congrArg (LinearMap.rTensor F) hbraid
-  have h := petite_compact_rankTwo_relation_iff A B S T (hLiftSq a haa) (hLiftSq b hbb) hAB hS hT hST
+  let L := Module.End.lTensorAlgHom ℂ F E
+  let R := Module.End.rTensorAlgHom ℂ E F
+  have hS : R s * R s = 1 := by simpa only [map_mul, map_one] using congrArg R hss
+  have hT : R t * R t = 1 := by simpa only [map_mul, map_one] using congrArg R htt
+  have hST : R s * R t * R s = R t * R s * R t := by
+    simpa only [map_mul] using congrArg R hbraid
+  have h := petite_compact_rankTwo_relation_iff (L a) (L b) (R s) (R t)
+    (by simpa only [map_mul, map_neg, map_one] using congrArg L haa)
+    (by simpa only [map_mul, map_neg, map_one] using congrArg L hbb)
+    (by simpa only [map_mul, map_neg] using congrArg L hab) hS hT hST
     (commute_lTensor_rTensor a s) (commute_lTensor_rTensor a t) (commute_lTensor_rTensor b s)
   change (⁅x, ⁅x, y⁆⁆ + y = 0 ↔ _) at h
-  rw [h, ← rankTwo_alternating_sum_eq_zero_iff S T hS hT hST,
+  rw [h, ← rankTwo_alternating_sum_eq_zero_iff (R s) (R t) hS hT hST,
     ← rankTwo_alternating_sum_eq_zero_iff s t hss htt hbraid]
   let p : Module.End ℂ E := 1 - s - t + s * t + t * s - s * t * s
-  have hsub (u v : Module.End ℂ E) : (u - v).rTensor F = u.rTensor F - v.rTensor F :=
-    (LinearMap.rTensorHom F).map_sub u v
-  have hp : p.rTensor F = 1 - S - T + S * T + T * S - S * T * S := by
-    simp only [p, S, T, hsub, LinearMap.rTensor_add, hR1, LinearMap.rTensor_mul]
+  have hp : R p = 1 - R s - R t + R s * R t + R t * R s - R s * R t * R s := by
+    simp only [p, map_sub, map_add, map_mul, map_one]
   rw [← hp]
   change p.rTensor F = 0 ↔ p = 0
   constructor

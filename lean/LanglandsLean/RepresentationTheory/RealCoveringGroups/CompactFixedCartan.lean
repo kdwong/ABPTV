@@ -73,9 +73,6 @@ theorem isCartanSubalgebra_comap_of_fixed_range
   by_contra hw
   exact (ne_of_lt (hθ.killingForm_neg hwf hw)) hB
 
-local instance compactFixedCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {EG HG G E EK HK : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]

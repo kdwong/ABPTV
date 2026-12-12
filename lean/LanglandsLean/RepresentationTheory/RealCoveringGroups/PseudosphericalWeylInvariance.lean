@@ -152,9 +152,6 @@ variable {EG HG G ET HT T EK HK : Type*}
   [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
   {IK : ModelWithCorners ℝ EK HK}
 
-local instance linearCartanConjugationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance linearCartanConjugationFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
   inferInstanceAs (FiniteDimensional ℝ EG)
@@ -314,10 +311,6 @@ variable {EG HG G E : Type*}
   [ChartedSpace HA (borelThetaIntersection θ B)]
   [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance normalizedRotationLieGroupRegularity : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance normalizedRotationLieAlgebraFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG
@@ -933,8 +926,8 @@ theorem mem_global_center_iff_fixes_normalized_generators
         change ⁅φ α sl2H, normalizedRootGenerator (φ α)⁆ = _
         have hF : ⁅sl2H, sl2F⁆ = -((2 : ℝ) • sl2F) := by
           simpa only [two_smul] using sl2_isSl2Triple.lie_h_f_nsmul
-        rw [normalizedRootGenerator_eq, lie_sub, ← (φ α).map_lie, ← (φ α).map_lie,
-          sl2_isSl2Triple.lie_h_e_smul (R := ℝ), hF,
+        rw [normalizedRootGenerator_eq, lie_sub (φ α sl2H) (φ α sl2E) (φ α sl2F),
+          ← (φ α).map_lie, ← (φ α).map_lie, sl2_isSl2Triple.lie_h_e_smul (R := ℝ), hF,
           map_smul, map_neg, map_smul, sub_neg_eq_add, smul_add]
       have heq : e α = (1 / 2 : ℝ) • Z + (1 / 4 : ℝ) • ⁅H, Z⁆ := by
         rw [hbr]

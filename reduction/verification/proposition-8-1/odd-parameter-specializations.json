@@ -1,0 +1,65 @@
+{
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalSimpleRootLieIntertwining.lean",
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "reference_lines": 515,
+  "initial_compact_lines": 512,
+  "final_compact_lines": 306,
+  "reference_sha256": "623921c4955900a340f8234f71a6734c3ce2bed9717324f869274374f2ca5c03",
+  "initial_compact_sha256": "84f2916c65d0c9b9fa1f7d654e2ef1cf9d1f621efc5e04ebb9d277edfe73f4a7",
+  "final_compact_sha256": "e563810d39db60927b533094a34d9431ae331385dfd07b6d88e28516e19a5187",
+  "source_headers_identical": {
+    "evenSineKernel_intertwines_lieAction_of_borel_decomposition": "8ec900797343a3ac05e78f41d994a3da86f0b4f276f28452487efa917f8fa054",
+    "covering_rankOne_integral_intertwines_lieAction": "7c27e05edf80f1f827e3b5fc439711d7020df0883d859681935bd108bc9634fd",
+    "exists_covering_pseudospherical_simple_root_integral_intertwiner": "32f9deddb626512b9a73880bc01e437ee1b4277b54cb4a4633c69f97a9bf68f1"
+  },
+  "final_joint_intertwiner_proof_unchanged": true,
+  "real_parameter_proofs": {
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealRankOneLieIntertwining": {
+      "exit_code": 0,
+      "source_sha256": "6574c96557eef48be286eb6f636707e5c1f0b12713e72a7b933b8c3d66693618",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LanglandsLean.RepresentationTheory.RealCoveringGroups.RealCoveringRankOneLieIntertwining": {
+      "exit_code": 0,
+      "source_sha256": "13a072329cf2416f1936c0faab6b4c268a74dfd18540f0724474d67f5876544c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "specialization_theorems": {
+    "evenSineKernel_intertwines_lieAction_of_borel_decomposition": {
+      "general_theorem": "realSineKernel_intertwines_lieAction_of_borel_decomposition",
+      "general_module": "RealRankOneLieIntertwining",
+      "general_source_sha256": "6574c96557eef48be286eb6f636707e5c1f0b12713e72a7b933b8c3d66693618",
+      "identical_statement_sha256": "8ec900797343a3ac05e78f41d994a3da86f0b4f276f28452487efa917f8fa054",
+      "old_body_lines": 83,
+      "new_body_lines": 5
+    },
+    "covering_rankOne_integral_intertwines_lieAction": {
+      "general_theorem": "covering_real_rankOne_integral_intertwines_lieAction",
+      "general_module": "RealCoveringRankOneLieIntertwining",
+      "general_source_sha256": "13a072329cf2416f1936c0faab6b4c268a74dfd18540f0724474d67f5876544c",
+      "identical_statement_sha256": "7c27e05edf80f1f827e3b5fc439711d7020df0883d859681935bd108bc9634fd",
+      "old_body_lines": 124,
+      "new_body_lines": 5
+    }
+  },
+  "specialization_implications": 0,
+  "complete_specialized_module": {
+    "exit_code": 0,
+    "source_sha256": "e563810d39db60927b533094a34d9431ae331385dfd07b6d88e28516e19a5187",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "full_check": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      ".compact-work/prop81_check_real_odd_intertwiners.py"
+    ],
+    "cwd": ".",
+    "started": "2026-11-23T21:25:54.676899+00:00",
+    "ended": "2026-11-23T22:18:43.910455+00:00",
+    "exit_code": 0
+  },
+  "full_log_sha256": "c097c82af94a76a54dfda0a8bbd3a766bf50fd568f8217ac497eec72ebe23855"
+}

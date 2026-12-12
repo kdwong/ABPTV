@@ -24,9 +24,6 @@ variable {E F G Ghat : Type*}
 local notation "IG₀" => 𝓘(ℝ, E)
 local notation "L" => GroupLieAlgebra IG₀ G
 
-local instance coveringSymbolMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance coveringSymbolFiniteDimensional : FiniteDimensional ℝ L :=
   inferInstanceAs (FiniteDimensional ℝ E)

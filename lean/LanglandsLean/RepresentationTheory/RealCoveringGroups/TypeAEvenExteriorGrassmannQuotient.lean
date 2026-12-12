@@ -36,9 +36,7 @@ local instance evenExteriorGrassmannOrder (l : ℕ) : LinearOrder Tₗ[l] :=
 
 local instance evenExteriorGrassmannRegularity {J : Type*} [Fintype J] [DecidableEq J] :
     LieGroup Iₛ[J] (minSmoothness ℝ 3) SO[J] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance evenExteriorGrassmannTensorGroup {J : Type*} (q : ℕ) : AddCommGroup V[J,q] :=
   Module.addCommMonoidToAddCommGroup ℂ

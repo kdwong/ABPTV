@@ -248,52 +248,6 @@ theorem center_sup_iSup_map_factorCartans_eq_of_simpleIdeal_ranges
   exact h
 
 set_option backward.isDefEq.respectTransparency false in
-/-- In a commuting square of smooth homomorphisms, a lift of an
-injective factor differential is injective and has the inverse
-image of the prescribed tangent range, provided the source vertical
-differential is bijective and the target one is injective.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem homLieDifferential_injective_and_range_of_factor_lift
-    {E E' T T' G G' H H' : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [NormedAddCommGroup T] [NormedSpace ℝ T]
-    [NormedAddCommGroup T'] [NormedSpace ℝ T']
-    [Group G] [TopologicalSpace G] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group G'] [TopologicalSpace G'] [ChartedSpace E' G'] [LieGroup 𝓘(ℝ, E') ∞ G']
-    [Group H] [TopologicalSpace H] [ChartedSpace T H] [LieGroup 𝓘(ℝ, T) ∞ H]
-    [Group H'] [TopologicalSpace H'] [ChartedSpace T' H'] [LieGroup 𝓘(ℝ, T') ∞ H']
-    (p : G' →* G) (q : H' →* H) (f : G →* H) (g : G' →* H')
-    (hp : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ, E) ∞ p)
-    (hq : ContMDiff 𝓘(ℝ, T') 𝓘(ℝ, T) ∞ q)
-    (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, T) ∞ f)
-    (hg : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ, T') ∞ g)
-    (hcomm : q.comp g = f.comp p) :
-    let dp := LieGroups.homLieDifferential (I := 𝓘(ℝ, E')) (J := 𝓘(ℝ, E)) p
-    let dq := LieGroups.homLieDifferential (I := 𝓘(ℝ, T')) (J := 𝓘(ℝ, T)) q
-    let df := LieGroups.homLieDifferential (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, T)) f
-    let dg := LieGroups.homLieDifferential (I := 𝓘(ℝ, E')) (J := 𝓘(ℝ, T')) g
-    Function.Bijective dp → Function.Injective dq → Function.Injective df →
-    Function.Injective dg ∧ dg.toLinearMap.range = df.toLinearMap.range.comap dq.toLinearMap := by
-  intro dp dq df dg hdp hdq hdf
-  have he := LieGroups.homLieDifferential_comp g q hg hq
-  rw [hcomm, LieGroups.homLieDifferential_comp p f hp hf] at he
-  have h (X : GroupLieAlgebra 𝓘(ℝ, E') G') : dq (dg X) = df (dp X) :=
-    (DFunLike.congr_fun he X).symm
-  constructor
-  · intro X Y hXY
-    exact hdp.1 (hdf ((h X).symm.trans ((congrArg dq hXY).trans (h Y))))
-  · ext Y
-    constructor
-    · rintro ⟨X, rfl⟩
-      exact ⟨dp X, (h X).symm⟩
-    · rintro ⟨X, hX⟩
-      obtain ⟨U, rfl⟩ := hdp.2 X
-      exact ⟨U, hdq ((h U).trans hX)⟩
-
-set_option backward.isDefEq.respectTransparency false in
 /-- The ideals selected by the original component maps exhaust the
 simple ideals when the ambient positive root vectors in each image
 are exactly those of the component. The images may be taken under

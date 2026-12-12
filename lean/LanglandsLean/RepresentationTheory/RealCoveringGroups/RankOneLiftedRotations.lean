@@ -132,9 +132,7 @@ variable [LieGroup IG ∞ G] [BoundarylessManifold IG G] [T2Space G] [CompleteSp
   {IK : ModelWithCorners ℝ FK HK}
 
 local instance liftedRotationTargetLieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- A normalized compact rotation has the four-pi period as soon as its
 Lie homomorphism is integrated by a given smooth base map. The source cover
@@ -172,9 +170,7 @@ variable [LieGroup IG ∞ G] [BoundarylessManifold IG G] [T2Space G] [CompleteSp
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
 local instance liftedRotationSpectrumLieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The constructed lift and source period give half-integral eigenvalues of
 the actual imaginary compact representation differential, without a supplied

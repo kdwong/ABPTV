@@ -98,9 +98,6 @@ local instance (priority := 2000) symplecticCompactImageMatrixTopology : Topolog
 
 local instance symplecticCompactImageMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance symplecticCompactImageRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Under the compatible Lie isomorphism, conjugation by the matrix

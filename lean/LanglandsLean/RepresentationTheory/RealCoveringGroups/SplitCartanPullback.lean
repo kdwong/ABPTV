@@ -296,9 +296,6 @@ end Pullback
 
 open scoped ContDiff Manifold
 
-local instance splitCartanPullbackRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance splitCartanPullbackFiniteLie
     {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

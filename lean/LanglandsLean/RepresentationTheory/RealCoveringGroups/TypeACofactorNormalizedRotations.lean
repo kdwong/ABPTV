@@ -31,7 +31,7 @@ local notation "Iₖ" => 𝓘(ℝ, ↥Aₖ)
 local notation "𝔤" j => GroupLieAlgebra (Iₗ j) SL
 
 local instance typeANormalizedRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance typeANormalizedFinite (j : J) : FiniteDimensional ℝ (𝔤 j) := by
   change FiniteDimensional ℝ ↥(S j)
@@ -349,8 +349,6 @@ local notation "W[" k "]" => (⋀[ℂ]^k (J → ℂ))
 local notation "V[" k "]" => (W[k] ⊗[ℂ] W[k])
 local notation "O[" k "," x "]" => compactExteriorTensorOrbitSpan k x
 
-local instance typeANormalizedCompactRegularity : LieGroup Iₖ (minSmoothness ℝ 3) ↥SO :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 local instance typeANormalizedExteriorRealModule (k : ℕ) : Module ℝ V[k] :=
   Module.restrictScalars ℝ ℂ _

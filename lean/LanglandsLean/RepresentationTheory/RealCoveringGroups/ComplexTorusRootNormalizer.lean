@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurveTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
@@ -21,24 +22,19 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (SR ⟶ Grp.X Q)
 
-local instance torusNormalizerOver (Q : Grp (Over (Spec R))) : Q.X.left.Over (Spec R) := ⟨Q.X.hom⟩
-local instance torusNormalizerGrpObj (Q : Grp (Over (Spec R))) :
-    GrpObj (Q.X.left.asOver (Spec R)) := Q.grp
-local instance torusNormalizerSmooth (Q : Grp (Over (Spec R))) [h : Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ Spec R) := h
-local instance torusNormalizerTopology (Q : Grp (Over (Spec R))) : TopologicalSpace (SR ⟶ Q.X) :=
-  realPointsTopology Q.X.left
-local instance torusNormalizerCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (SR ⟶ Q.X) := realPointsChartedSpace Q.X.left
-local instance torusNormalizerLie (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (SR ⟶ Q.X) := realPoints_lieGroup Q.X.left
-local instance torusNormalizerT2 (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] :
-    T2Space (SR ⟶ Q.X) := realPoints_t2Space Q.X.left
+abbrev torusNormalizerOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev torusNormalizerGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev torusNormalizerSmooth := fun Q ↦ @RealGroupPoints.smooth Q
+abbrev torusNormalizerTopology := fun Q ↦ @RealGroupPoints.topology Q
+abbrev torusNormalizerCharts := fun Q ↦ @RealGroupPoints.charts Q
+abbrev torusNormalizerLie := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev torusNormalizerT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] torusNormalizerOver torusNormalizerGrpObj torusNormalizerSmooth
+  torusNormalizerTopology torusNormalizerCharts torusNormalizerLie torusNormalizerT2
 local instance torusNormalizerRegularity (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth Q.X.hom] :
     LieGroup (Chart Q) (minSmoothness ℝ 3) (SR ⟶ Q.X) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 local instance torusNormalizerFinite (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth Q.X.hom] :
     FiniteDimensional ℝ (Tangent Q) := inferInstanceAs (FiniteDimensional ℝ (Model Q))

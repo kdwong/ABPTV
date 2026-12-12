@@ -1,0 +1,564 @@
+{
+  "all": {
+    "modules": 2114,
+    "code": 355599,
+    "participating": 48109,
+    "external_match": 38088,
+    "later_occurrences_union": 30367
+  },
+  "geometric_name_family": {
+    "modules": 403,
+    "code": 76475,
+    "participating": 14855,
+    "external_match": 12520,
+    "later_occurrences_union": 9304
+  },
+  "geometric_name_pattern": "Cartan|Geometric|Borel|Torus|LieAlgebra|Tangent|Coroot|RootHom|RootSubgroup|AlgebraicLevi|FundamentalGroup|Iwasawa",
+  "minimum_passage": 8,
+  "named_instances": {
+    "named_instance_declarations": 2517,
+    "named_instance_physical_span": 6432
+  },
+  "most_frequent_instance_rhs": [
+    {
+      "rhs": "⟨by rw [minSmoothness_of_isRCLikeNormedField] exact ENat.LEInfty.out⟩",
+      "sites": 361,
+      "lines": 1189,
+      "examples": [
+        [
+          "ActualAssociatedGeometricCartanImages",
+          "actualAssociatedGeometrySmoothness",
+          3
+        ],
+        [
+          "ActualCompactCartanNormalizer",
+          "actualCompactCartanNormalizerRegularity",
+          4
+        ],
+        [
+          "ActualGeometricCartanImages",
+          "actualCartanGeometrySmoothness",
+          3
+        ],
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleMinSmoothness",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField] exact ENat.LEInfty.out)",
+      "sites": 89,
+      "lines": 383,
+      "examples": [
+        [
+          "AffineCartanRootRotations",
+          "affineCartanRotationMinSmoothness",
+          5
+        ],
+        [
+          "AffineCompactRootRotations",
+          "affineCompactRotationMinSmoothness",
+          5
+        ],
+        [
+          "AffineCorootComparison",
+          "affineCorootSl2LieGroupMinSmoothness",
+          5
+        ],
+        [
+          "AffineCorootComparison",
+          "affineCorootLieGroupMinSmoothness",
+          5
+        ]
+      ]
+    },
+    {
+      "rhs": "inferInstanceAs (FiniteDimensional ℝ E)",
+      "sites": 46,
+      "lines": 162,
+      "examples": [
+        [
+          "CartanExponentialDeterminant",
+          "adjointExpFiniteDimensional",
+          2
+        ],
+        [
+          "CompactWeylInfinitesimalCovariance",
+          "compactWeylCovarianceTangentFinite",
+          2
+        ],
+        [
+          "CoveringCompactSymbolLifting",
+          "coveringSymbolFiniteDimensional",
+          2
+        ],
+        [
+          "CoveringInducingFamilyCharacter",
+          "inducingFamilyCharacterFiniteLie",
+          5
+        ]
+      ]
+    },
+    {
+      "rhs": "isAlgClosed := inferInstance isAlgebraic := inferInstance",
+      "sites": 53,
+      "lines": 159,
+      "examples": [
+        [
+          "ActualAssociatedGeometricCartanImages",
+          "actualAssociatedGeometryAlgClosure",
+          3
+        ],
+        [
+          "ActualGeometricCartanImages",
+          "actualCartanGeometryAlgClosure",
+          3
+        ],
+        [
+          "AlgebraicCartanCoroot",
+          "cartanCorootComplexClosure",
+          3
+        ],
+        [
+          "AlgebraicCorootUniqueness",
+          "compareCorootComplexClosure",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "h",
+      "sites": 74,
+      "lines": 151,
+      "examples": [
+        [
+          "ActualAssociatedGeometricCartanImages",
+          "actualAssociatedGeometrySmooth",
+          2
+        ],
+        [
+          "ActualGeometricCartanImages",
+          "actualCartanGeometrySmooth",
+          2
+        ],
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleSmooth",
+          2
+        ],
+        [
+          "AlgebraicAdjointGraph",
+          "graphClosureSmooth",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "by change FiniteDimensional ℝ EG infer_instance",
+      "sites": 46,
+      "lines": 146,
+      "examples": [
+        [
+          "AffineCartanRootRotations",
+          "affineCartanRotationTangentFiniteDimensional",
+          4
+        ],
+        [
+          "AffineCompactRootRotations",
+          "affineCompactRotationTangentFiniteDimensional",
+          4
+        ],
+        [
+          "CompactFixedCartan",
+          "compactFixedCartanTargetFinite",
+          3
+        ],
+        [
+          "CompactIdealCartanConjugacy",
+          "compactIdealCartanConjugacyTargetFinite",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "by change FiniteDimensional ℝ E infer_instance",
+      "sites": 26,
+      "lines": 123,
+      "examples": [
+        [
+          "AffineRootIntegration",
+          "affineRootIntegrationTangentFiniteDimensional",
+          4
+        ],
+        [
+          "CentralEvaluationPropagation",
+          "centralPropagationFiniteDimensional",
+          7
+        ],
+        [
+          "CompactRootHighestWeight",
+          "compactRootHighestWeightTangentFinite",
+          4
+        ],
+        [
+          "CompactRootReflection",
+          "compactRootReflectionTangentFinite",
+          4
+        ]
+      ]
+    },
+    {
+      "rhs": "Module.addCommMonoidToAddCommGroup ℂ",
+      "sites": 52,
+      "lines": 114,
+      "examples": [
+        [
+          "ClassicalCompactPetiteFamilies",
+          "classicalPetiteTensorAddGroup",
+          3
+        ],
+        [
+          "ExteriorTensorOrbitWeyl",
+          "orbitSpanAddCommGroup",
+          2
+        ],
+        [
+          "ExteriorTensorOrbitWeyl",
+          "orbitWeylSpanAddCommGroup",
+          3
+        ],
+        [
+          "ExteriorTensorSmooth",
+          "exteriorTensorOrbitAddCommGroup",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "IsScalarTower.restrictScalars ℝ ℂ V",
+      "sites": 54,
+      "lines": 111,
+      "examples": [
+        [
+          "ChosenConstituentUnitarity",
+          "chosenUnitarityScalarTower",
+          2
+        ],
+        [
+          "CompactInducedSimpleSubquotient",
+          "compactSubquotientScalarTower",
+          2
+        ],
+        [
+          "CompactLieInducedSmooth",
+          "inducedModuleScalarTower",
+          2
+        ],
+        [
+          "CompactLieInducedSymbols",
+          "symbolLiftRealTower",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "Module.restrictScalars ℝ ℂ V",
+      "sites": 54,
+      "lines": 110,
+      "examples": [
+        [
+          "ChosenConstituentUnitarity",
+          "chosenUnitarityRealModule",
+          2
+        ],
+        [
+          "CompactInducedSimpleSubquotient",
+          "compactSubquotientModuleReal",
+          2
+        ],
+        [
+          "CompactLieInducedSmooth",
+          "inducedModuleReal",
+          2
+        ],
+        [
+          "CompactLieInducedSymbols",
+          "symbolLiftReal",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)",
+      "sites": 39,
+      "lines": 91,
+      "examples": [
+        [
+          "AlgebraicCorootComparison",
+          "corootPointMinSmoothness",
+          4
+        ],
+        [
+          "AlgebraicRootCurveTransport",
+          "rootCurveTransportLieGroupMinSmoothness",
+          2
+        ],
+        [
+          "AlgebraicRootCurves",
+          "rootCurveLieGroupMinSmoothness",
+          2
+        ],
+        [
+          "AlgebraicRootProduct",
+          "rootProductLieGroupMinSmoothness",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "IsScalarTower.restrictScalars ℝ ℂ _",
+      "sites": 35,
+      "lines": 77,
+      "examples": [
+        [
+          "CompactRotationPetiteNecessity",
+          "compactNecessityTensorScalarTower",
+          2
+        ],
+        [
+          "ExteriorTensorRotationLevel",
+          "exteriorTensorLevelScalarTower",
+          2
+        ],
+        [
+          "ExteriorTensorSmooth",
+          "exteriorTensorOrbitScalarTower",
+          3
+        ],
+        [
+          "LeviSelectedProductUnitarity",
+          "selectedProductCoindModuleScalarTower",
+          4
+        ]
+      ]
+    },
+    {
+      "rhs": "G.grp",
+      "sites": 48,
+      "lines": 75,
+      "examples": [
+        [
+          "ActualCartanImagesFromEndpoints",
+          "actualEndpointImageGrp",
+          1
+        ],
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleGrp",
+          1
+        ],
+        [
+          "AlgebraicAdjointGraph",
+          "graphClosureGrp",
+          2
+        ],
+        [
+          "AlgebraicCartanPositivity",
+          "cartanPositivityGroup",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "Module.restrictScalars ℝ ℂ _",
+      "sites": 35,
+      "lines": 74,
+      "examples": [
+        [
+          "CompactRotationPetiteNecessity",
+          "compactNecessityTensorRealModule",
+          2
+        ],
+        [
+          "ExteriorTensorRotationLevel",
+          "exteriorTensorLevelRealModule",
+          2
+        ],
+        [
+          "ExteriorTensorSmooth",
+          "exteriorTensorOrbitRealModule",
+          3
+        ],
+        [
+          "LeviSelectedProductUnitarity",
+          "selectedProductCoindModuleReal",
+          4
+        ]
+      ]
+    },
+    {
+      "rhs": "⟨G.X.hom⟩",
+      "sites": 48,
+      "lines": 73,
+      "examples": [
+        [
+          "ActualCartanImagesFromEndpoints",
+          "actualEndpointImageOver",
+          1
+        ],
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleOver",
+          2
+        ],
+        [
+          "AlgebraicAdjointGraph",
+          "graphClosureOver",
+          2
+        ],
+        [
+          "AlgebraicCartanPositivity",
+          "cartanPositivityOver",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "realPointsTopology G.X.left",
+      "sites": 37,
+      "lines": 73,
+      "examples": [
+        [
+          "ActualCartanImagesFromEndpoints",
+          "actualEndpointImageTopology",
+          2
+        ],
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleTopology",
+          2
+        ],
+        [
+          "AlgebraicAdjointGraph",
+          "graphClosureTopology",
+          2
+        ],
+        [
+          "AlgebraicCartanPositivity",
+          "cartanPositivityTopology",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "realPointsChartedSpace G.X.left",
+      "sites": 25,
+      "lines": 73,
+      "examples": [
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleCharts",
+          3
+        ],
+        [
+          "AlgebraicAdjointGraph",
+          "graphClosureCharts",
+          3
+        ],
+        [
+          "AlgebraicCartanPositivity",
+          "cartanPositivityCharts",
+          2
+        ],
+        [
+          "AlgebraicRootIndexComparison",
+          "indexComparisonCharts",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "FiniteDimensional.complete ℝ _",
+      "sites": 43,
+      "lines": 73,
+      "examples": [
+        [
+          "MatrixGroupLieDifferential",
+          "matrixGroupLieDifferentialCompleteSpace",
+          2
+        ],
+        [
+          "MatrixReferenceCompact",
+          "referenceCompactMatrixComplete",
+          1
+        ],
+        [
+          "MatrixReferenceIntegration",
+          "referenceMatrixComplete",
+          1
+        ],
+        [
+          "OriginalClassicalPetiteIdentity",
+          "prescribedReferenceMatrixComplete",
+          3
+        ]
+      ]
+    },
+    {
+      "rhs": "realPoints_lieGroup G.X.left",
+      "sites": 25,
+      "lines": 66,
+      "examples": [
+        [
+          "ActualRationalEndpointBundle",
+          "actualEndpointBundleLie",
+          2
+        ],
+        [
+          "AlgebraicAdjointGraph",
+          "graphClosureLieGroup",
+          3
+        ],
+        [
+          "AlgebraicCartanPositivity",
+          "cartanPositivityLieGroup",
+          3
+        ],
+        [
+          "AlgebraicRootIndexComparison",
+          "indexComparisonLie",
+          2
+        ]
+      ]
+    },
+    {
+      "rhs": "topologicalGroup_of_lieGroup (Iₐ G) ∞",
+      "sites": 31,
+      "lines": 61,
+      "examples": [
+        [
+          "OriginalClassicalPetiteClassification",
+          "originalClassicalPetiteTopologicalGroup",
+          2
+        ],
+        [
+          "OriginalClassicalPetiteIdentity",
+          "classicalIdentityTopologicalGroup",
+          2
+        ],
+        [
+          "OriginalFullSphericalPetite",
+          "originalFullSphericalTopologicalGroup",
+          2
+        ],
+        [
+          "OriginalPseudosphericalPetiteClassification",
+          "originalPseudosphericalPetiteTopologicalGroup",
+          2
+        ]
+      ]
+    }
+  ]
+}

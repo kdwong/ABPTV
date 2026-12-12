@@ -81,10 +81,6 @@ theorem normalizedInducingRepresentation_mfderiv_one
   rw [hfun.mfderiv_eq]
   exact hval
 
-local instance genuineInducingDifferentialRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 section OriginalInducing
 

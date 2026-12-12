@@ -18,9 +18,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance compactLineRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance compactLineCoinducedAddCommGroup
     {B G K V : Type*} [Monoid B] [Monoid G] [Monoid K]

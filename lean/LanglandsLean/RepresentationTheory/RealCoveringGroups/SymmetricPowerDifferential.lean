@@ -23,9 +23,6 @@ variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Group K] [TopologicalSpace K] [ChartedSpace H K] [LieGroup I ∞ K] [T2Space K]
   [BoundarylessManifold I K] [AddCommGroup V] [Module ℂ V]
 
-local instance symmetricDifferentialRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance symmetricDifferentialComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 local instance symmetricDifferentialReal : Module ℝ V := Module.restrictScalars ℝ ℂ V

@@ -28,9 +28,7 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 
 local instance finiteVectorCharacterRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Agreement on a finite-index subgroup determines a real vector
 character on the original entire group.

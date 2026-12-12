@@ -90,9 +90,6 @@ local instance expCoordLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q
     LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
 local instance expCoordT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
     T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance expCoordMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance expCoordAlgebraicGroup (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
     IsAlgebraicGroup Q.X.left S := {

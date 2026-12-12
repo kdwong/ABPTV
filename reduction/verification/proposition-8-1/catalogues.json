@@ -1,0 +1,90 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "mathematical_entries_in_active_catalogue": 19,
+  "catalogues": {
+    "docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md": {
+      "reference": {
+        "physical_lines": 24,
+        "words": 381,
+        "sha256": "34273088964ba8f8aefd0c7508c57a92ebbb9adf6bc07cc2d07dbd1b4b2bfc10",
+        "links": [
+          "../topics.md",
+          "imaginary_parameter_centralizer.md",
+          "imaginary_levi_cartan.md",
+          "imaginary_parameter_group_centralizer.md",
+          "algebraic_imaginary_centralizer.md",
+          "cocharacter_conjugation.md",
+          "imaginary_levi_components.md",
+          "../07_conjectural_correspondence/associated_cartan_differential.md",
+          "coinduced_transitivity.md",
+          "normalized_induction_stages.md",
+          "compact_coinduction_exactness.md",
+          "compact_coinduction_image.md",
+          "compact_induction_haar_pairing.md",
+          "parabolic_compact_differential.md",
+          "normalized_parabolic_inducing_action.md",
+          "split_central_character_unitarity.md",
+          "tensor_product_unitarity.md",
+          "tensor_product_irreducibility.md",
+          "complex_parameter_reduction.md"
+        ],
+        "unresolved_links": []
+      },
+      "revised": {
+        "physical_lines": 20,
+        "words": 133,
+        "sha256": "ab2f6c84e2946d5e194fabb439b70ed6afcd4ac0fa2d2d2e9f789e46a059779a",
+        "links": [
+          "../../../paper/08.md",
+          "complex_parameter_reduction.md",
+          "../topics.md",
+          "imaginary_parameter_centralizer.md",
+          "imaginary_parameter_group_centralizer.md",
+          "algebraic_imaginary_centralizer.md",
+          "cocharacter_conjugation.md",
+          "imaginary_levi_components.md",
+          "imaginary_levi_cartan.md",
+          "../07_conjectural_correspondence/associated_cartan_differential.md",
+          "split_central_character_unitarity.md",
+          "tensor_product_irreducibility.md",
+          "tensor_product_unitarity.md",
+          "distinguished_paired_quotients.md",
+          "enveloping_hermitian_adjoint.md",
+          "coinduced_transitivity.md",
+          "normalized_induction_stages.md",
+          "compact_coinduction_exactness.md",
+          "compact_coinduction_image.md",
+          "normalized_parabolic_inducing_action.md",
+          "parabolic_compact_differential.md",
+          "compact_induction_haar_pairing.md"
+        ],
+        "unresolved_links": []
+      }
+    },
+    "docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md": {
+      "reference": {
+        "physical_lines": 5,
+        "words": 24,
+        "sha256": "3ec8d887039c2fb3aa2fbe544dff2cd72f2829cb3380d128128177a91a9df72e",
+        "links": [
+          "../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md",
+          "complex_parameter_reduction.md"
+        ],
+        "unresolved_links": [
+          "complex_parameter_reduction.md"
+        ]
+      },
+      "revised": {
+        "physical_lines": 3,
+        "words": 39,
+        "sha256": "95573ff840c58b1b4ba15ce9ce19c18097e581d9499d11bb244004245bd60959",
+        "links": [
+          "../../../paper/08.md",
+          "../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/complex_parameter_reduction.md",
+          "../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md"
+        ],
+        "unresolved_links": []
+      }
+    }
+  }
+}

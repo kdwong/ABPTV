@@ -58,27 +58,4 @@ def externalPiTensorProduct_splitFactorEquiv
       (PiTensorProduct.tprod ℂ (fun j : ({i}ᶜ : Set ι) ↦ x j))) ⊗ₜ[ℂ] δ i (g i) (x i)
   rw [PiTensorProduct.map_tprod]
 
-/-- Equivariant equivalences in all coordinates induce the corresponding
-equivariant equivalence of the indexed external tensor products.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-def externalPiTensorProductCongr
-    {ι : Type*} {G V W : ι → Type*} [∀ i, Group (G i)]
-    [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
-    [∀ i, AddCommGroup (W i)] [∀ i, Module ℂ (W i)]
-    {ρ : ∀ i, Representation ℂ (G i) (V i)} {τ : ∀ i, Representation ℂ (G i) (W i)}
-    (e : ∀ i, Representation.Equiv (ρ i) (τ i)) :
-    Representation.Equiv (externalPiTensorProduct ρ) (externalPiTensorProduct τ) := by
-  let E := PiTensorProduct.congr (fun i ↦ (e i).toLinearEquiv)
-  refine Representation.Equiv.mk E (fun g ↦ ?_)
-  apply PiTensorProduct.ext
-  apply MultilinearMap.ext
-  intro v
-  change E (PiTensorProduct.map (fun i ↦ ρ i (g i)) (PiTensorProduct.tprod ℂ v)) =
-    PiTensorProduct.map (fun i ↦ τ i (g i)) (E (PiTensorProduct.tprod ℂ v))
-  simp only [E, PiTensorProduct.map_tprod, PiTensorProduct.congr_tprod]
-  exact congrArg (PiTensorProduct.tprod ℂ) (funext fun i ↦
-    (e i).toIntertwiningMap.isIntertwining _ _ (g i) (v i))
-
 end Langlands.RealCoveringGroups

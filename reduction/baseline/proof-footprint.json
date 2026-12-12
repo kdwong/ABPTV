@@ -1,0 +1,10 @@
+{
+  "files": 2114,
+  "theorems_with_recognized_boundary": 8210,
+  "nonblank_noncomment": 355599,
+  "theorem_header_lines": 92047,
+  "lines_strictly_after_header_in_proofs": 188511,
+  "other_nonblank_noncomment_lines": 75041,
+  "modules_without_ABPTV_prerequisites": 189,
+  "long_parallel_module_pairs": 154
+}

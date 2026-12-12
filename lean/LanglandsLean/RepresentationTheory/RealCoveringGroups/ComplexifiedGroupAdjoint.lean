@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
 import LieGroups.HomomorphismLieAlgebra
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -90,9 +91,6 @@ theorem complexifiedGroupAdjoint_tmul (i : K →* G) (k : K)
 
 section Bracket
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Each operator of the complexified adjoint representation preserves the
@@ -105,8 +103,12 @@ theorem complexifiedGroupAdjoint_map_lie [CompleteSpace E] (i : K →* G) (k : K
     complexifiedGroupAdjoint (I := I) i k ⁅z, w⁆ =
       ⁅complexifiedGroupAdjoint (I := I) i k z, complexifiedGroupAdjoint (I := I) i k w⁆ := by
   induction z using TensorProduct.induction_on with
-  | zero => simp
-  | add z z' hz hz' => simp only [add_lie, map_add, hz, hz']
+  | zero => simp only [zero_lie (L := ℂ ⊗[ℝ] GroupLieAlgebra I G) w, map_zero,
+      zero_lie (L := ℂ ⊗[ℝ] GroupLieAlgebra I G) ((complexifiedGroupAdjoint (I := I) i k) w)]
+  | add z z' hz hz' =>
+      rw [add_lie z z' w, map_add, map_add, hz, hz']
+      exact (add_lie ((complexifiedGroupAdjoint (I := I) i k) z) ((complexifiedGroupAdjoint (I := I) i k) z')
+        ((complexifiedGroupAdjoint (I := I) i k) w)).symm
   | tmul a X =>
     induction w using TensorProduct.induction_on with
     | zero =>

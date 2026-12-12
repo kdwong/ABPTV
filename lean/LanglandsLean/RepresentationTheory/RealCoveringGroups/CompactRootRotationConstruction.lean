@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanLieComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
@@ -30,21 +31,16 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance compactConstructionOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance compactConstructionGrpObj (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance compactConstructionTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance compactConstructionSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance compactConstructionCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance compactConstructionLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance compactConstructionT2 (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :
-    T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left
-local instance compactConstructionMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev compactConstructionOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev compactConstructionGrpObj := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev compactConstructionTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev compactConstructionSmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev compactConstructionCharts := fun Y ↦ @RealGroupPoints.charts Y
+abbrev compactConstructionLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev compactConstructionT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] compactConstructionOver compactConstructionGrpObj
+  compactConstructionTopology compactConstructionSmooth compactConstructionCharts
+  compactConstructionLieGroup compactConstructionT2
 local instance compactConstructionAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

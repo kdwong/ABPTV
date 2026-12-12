@@ -53,9 +53,7 @@ theorem typeAOrthogonalReflection_mul_self
 
 local instance {J : Type*} [Fintype J] [DecidableEq J] :
     LieGroup Iₛ[J] (minSmoothness ℝ 3) SO[J] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2300000 in

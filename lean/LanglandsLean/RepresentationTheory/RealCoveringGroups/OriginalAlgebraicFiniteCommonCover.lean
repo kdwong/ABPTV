@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanFiniteCommonCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
@@ -25,37 +26,29 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "pt" => specOver ℝ ℝ
 
-local instance originalAlgebraicCoverOver (G : Grp (Over (Spec RR))) :
-    G.X.left.Over (Spec RR) := ⟨G.X.hom⟩
-local instance originalAlgebraicCoverGrpObj (G : Grp (Over (Spec RR))) :
-    GrpObj (G.X.left.asOver (Spec RR)) := G.grp
-local instance originalAlgebraicCoverSmooth (G : Grp (Over (Spec RR)))
-    [h : Smooth G.X.hom] : Smooth (G.X.left ↘ Spec RR) := h
+abbrev originalAlgebraicCoverOver := fun G ↦ @RealGroupPoints.over G
+abbrev originalAlgebraicCoverGrpObj := fun G ↦ @RealGroupPoints.groupObject G
+abbrev originalAlgebraicCoverSmooth := fun G ↦ @RealGroupPoints.smooth G
+attribute [local instance] originalAlgebraicCoverOver originalAlgebraicCoverGrpObj
+  originalAlgebraicCoverSmooth
 local instance originalAlgebraicCoverConnected (G : Grp (Over (Spec RR)))
     [h : GeometricallyConnected G.X.hom] :
     GeometricallyConnected (G.X.left ↘ Spec RR) := h
-local instance originalAlgebraicCoverTopology (G : Grp (Over (Spec RR))) :
-    TopologicalSpace (pt ⟶ G.X) := realPointsTopology G.X.left
-local instance originalAlgebraicCoverCharts (G : Grp (Over (Spec RR)))
-    [IsAffine G.X.left] [Smooth G.X.hom] :
-    ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (pt ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev originalAlgebraicCoverTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev originalAlgebraicCoverCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] originalAlgebraicCoverTopology originalAlgebraicCoverCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
-local instance originalAlgebraicCoverLieGroup (G : Grp (Over (Spec RR)))
-    [IsAffine G.X.left] [Smooth G.X.hom] :
-    LieGroup (Chart G) ∞ (pt ⟶ G.X) := realPoints_lieGroup G.X.left
+abbrev originalAlgebraicCoverLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] originalAlgebraicCoverLieGroup
 local instance originalAlgebraicCoverTopologicalGroup (G : Grp (Over (Spec RR)))
     [IsAffine G.X.left] [Smooth G.X.hom] : IsTopologicalGroup (pt ⟶ G.X) :=
   topologicalGroup_of_lieGroup (Chart G) ∞
-local instance originalAlgebraicCoverT2 (G : Grp (Over (Spec RR))) [IsAffine G.X.left] :
-    T2Space (pt ⟶ G.X) := realPoints_t2Space G.X.left
+abbrev originalAlgebraicCoverT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] originalAlgebraicCoverT2
 local instance originalAlgebraicCoverAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
-local instance originalAlgebraicCoverRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 

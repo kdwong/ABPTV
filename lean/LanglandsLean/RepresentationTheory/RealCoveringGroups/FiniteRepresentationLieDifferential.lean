@@ -21,9 +21,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -115,16 +112,7 @@ theorem finiteRepresentationDifferential_map_lie
   let := hV
   let F := Fin (Module.finrank ℂ V) → ℂ
   let e := (Module.finBasis ℂ V).equivFun
-  obtain ⟨R, hR, hact⟩ := exists_smooth_units_of_finite_representation hV ρ hρ
-  obtain ⟨μ, hμ, hμact, hdiff⟩ := exists_smoothFiniteRepresentation_of_units (I := I) hV e R hR
-  have hμρ : μ = ρ := by
-    ext g v
-    apply e.injective
-    rw [hμact, hact]
-  subst μ
-  have hd (U : GroupLieAlgebra I K) (v : V) :
-      e (finiteRepresentationDifferential hV ρ hρ U v) =
-        smoothRepresentationLieHom R hR U (e v) := hdiff U v
+  obtain ⟨R, hR, _, hd⟩ := exists_smooth_units_realizing_finiteRepresentationDifferential hV ρ hρ
   ext v
   apply e.injective
   rw [hd, (smoothRepresentationLieHom R hR).map_lie]
@@ -136,6 +124,10 @@ theorem finiteRepresentationDifferential_map_lie
             finiteRepresentationDifferential hV ρ hρ Y
               (finiteRepresentationDifferential hV ρ hρ X v))
   rw [map_sub, hd, hd, hd, hd]
+
+local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
+  rw [minSmoothness_of_isRCLikeNormedField]
+  exact ENat.LEInfty.out⟩
 
 /-- The existing complex-linear extension of the actual orbit differential
 also preserves the Lie bracket.
@@ -150,7 +142,7 @@ theorem complexifiedFiniteRepresentationDifferential_map_lie
       ⁅complexifiedFiniteRepresentationDifferential hV ρ hρ z,
         complexifiedFiniteRepresentationDifferential hV ρ hρ w⁆ := by
   induction z using TensorProduct.induction_on with
-  | zero => simp
+  | zero => simp only [zero_lie (L := ℂ ⊗[ℝ] GroupLieAlgebra I K) w, map_zero, zero_lie]
   | tmul c X =>
     induction w using TensorProduct.induction_on with
     | zero => rw [lie_zero (c ⊗ₜ[ℝ] X), map_zero, lie_zero]
@@ -159,6 +151,6 @@ theorem complexifiedFiniteRepresentationDifferential_map_lie
         finiteRepresentationDifferential_map_lie, lie_smul, smul_lie, smul_smul, mul_comm c d]
     | add z w hz hw =>
       rw [lie_add (c ⊗ₜ[ℝ] X) z w, map_add, map_add, lie_add, hz, hw]
-  | add z w hz hw => simp only [add_lie, map_add, hz, hw]
+  | add u v hu hv => simp only [add_lie u v w, map_add, add_lie, hu, hv]
 
 end Langlands.RealCoveringGroups

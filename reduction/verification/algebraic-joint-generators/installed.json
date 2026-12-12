@@ -1,0 +1,44 @@
+{
+  "comparisons": [
+    "algebraic-joint-generators",
+    "algebraic-theta-unitarity"
+  ],
+  "modules": {
+    "JointActionGenerators": {
+      "before_stage_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_sha256": null,
+      "current_sha256": "008f3b7ea7593246906f8ffb165b4680b30c2ae5f627b6ce83d2eedae61c0565",
+      "net_physical_lines": -102
+    },
+    "JointRepresentationClasses": {
+      "before_stage_sha256": "13985c297bdde5bbbe7278994fa48bc450ca9918eb9c084802062e0314acaeca",
+      "baseline_sha256": "13985c297bdde5bbbe7278994fa48bc450ca9918eb9c084802062e0314acaeca",
+      "current_sha256": "711571407eb3dbeffd8f7d980e557078679309849614a96267f30b703bfc3cb6",
+      "net_physical_lines": -1
+    },
+    "JointActionEquivalence": {
+      "before_stage_sha256": "3c1065c7937e4f59bc548b25603169a37fdf7cadf10a4f0f9028e9be9da2bc56",
+      "baseline_sha256": "3c1065c7937e4f59bc548b25603169a37fdf7cadf10a4f0f9028e9be9da2bc56",
+      "current_sha256": "48a491353f1b6d90afd21eebdab7ebc439ac21cd27c99d27c9c99d5660ca4db9",
+      "net_physical_lines": 0
+    },
+    "JointActionAlgebra": {
+      "before_stage_sha256": "f050456feb74305ac8f3333f5c0f1ec0f0c36781fadbc597f8eff5fec00b5590",
+      "baseline_sha256": "38863655cd6db9b1935a118fb980d03d5aff8528a51264e089a9598055584948",
+      "current_sha256": "9bb83f7222f383bc11a5e7c09b3ef49bb1e4cf38cfa87ec68633c7ec8136f9f3",
+      "net_physical_lines": 41
+    },
+    "HarishChandraModules": {
+      "before_stage_sha256": "604722b42eb00b91840182452b5f32f494665f841e5329af91160f4b32d0d1d2",
+      "baseline_sha256": "604722b42eb00b91840182452b5f32f494665f841e5329af91160f4b32d0d1d2",
+      "current_sha256": "a33eca2525ec63dfc4a33b073b8eaee01487f56ca05d92df53befaf7486a8b35",
+      "net_physical_lines": 58
+    },
+    "ThetaUnitarity": {
+      "before_stage_sha256": "49cd36f9f0766b1944a7c330676beec115eacf1b4d9fd86be7527925aad166d9",
+      "baseline_sha256": "49cd36f9f0766b1944a7c330676beec115eacf1b4d9fd86be7527925aad166d9",
+      "current_sha256": "54caa36d3cef5fc835105168087ca425b67da49f4ceb8e9841263281175918e4",
+      "net_physical_lines": 0
+    }
+  }
+}

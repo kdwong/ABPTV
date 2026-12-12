@@ -45,9 +45,6 @@ local instance orthogonalRootAmbientFinite : FiniteDimensional ℝ 𝔤 := by
   change FiniteDimensional ℝ E
   infer_instance
 
-local instance orthogonalRootAmbientRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3100000 in

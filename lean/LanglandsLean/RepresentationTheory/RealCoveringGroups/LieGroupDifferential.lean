@@ -1,3 +1,4 @@
+import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 
 /-!
@@ -37,10 +38,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [Group G] [TopologicalSpace G]
   [ChartedSpace H G] [LieGroup I ∞ G]
 
-local instance : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance [FiniteDimensional ℝ E] : FiniteDimensional ℝ (GroupLieAlgebra I G) := by
   change FiniteDimensional ℝ E
@@ -83,17 +80,7 @@ private theorem invariant_naturality (θ : MulAut G)
     (hθ : ContMDiff I I ∞ θ) (g : G) (v : GroupLieAlgebra I G) :
     mfderiv I I θ g (mulInvariantVectorField v g) =
       mulInvariantVectorField (derivativeOne θ v) (θ g) := by
-  have heq : (θ : G → G) ∘ (g * ·) = ((θ g) * ·) ∘ θ :=
-    funext (fun x ↦ θ.map_mul g x)
-  have h := mfderiv_comp (I' := I) (I'' := I) (1 : G)
-    (hθ.mdifferentiableAt (by simp))
-    ((contMDiff_mul_left (n := ∞) (a := g)).mdifferentiableAt (by simp))
-  rw [heq,
-    mfderiv_comp (I' := I) (I'' := I) (1 : G)
-    ((contMDiff_mul_left (n := ∞) (a := θ g)).mdifferentiableAt (by simp))
-    (hθ.mdifferentiableAt (by simp))] at h
-  rw [mul_one, θ.map_one] at h
-  exact congrArg (fun f ↦ f v) h.symm
+  exact LieGroups.homLieDifferential_mulInvariantVectorField θ.toMonoidHom hθ v g
 
 omit [CompleteSpace E] in
 private theorem pullback_invariant (θ : MulAut G)
@@ -116,24 +103,7 @@ theorem mfderiv_mulAut_map_lie (θ : MulAut G)
     mfderiv I I θ (1 : G) ⁅v, w⁆ =
       @Bracket.bracket (GroupLieAlgebra I G) (GroupLieAlgebra I G) inferInstance
         (mfderiv I I θ (1 : G) v) (mfderiv I I θ (1 : G) w) := by
-  have h := mpullback_mlieBracket
-    (mdifferentiableAt_mulInvariantVectorField (derivativeOne θ v))
-    (mdifferentiableAt_mulInvariantVectorField (derivativeOne θ w))
-    (hθ.contMDiffAt (x := (1 : G))) (by
-      rw [minSmoothness_of_isRCLikeNormedField]
-      exact ENat.LEInfty.out)
-  rw [pullback_invariant θ hθ hi, pullback_invariant θ hθ hi] at h
-  simp only [mpullback_apply] at h
-  rw [θ.map_one] at h
-  let D := derivativeOne (I := I) θ
-  change D.inverse ⁅D v, D w⁆ = ⁅v, w⁆ at h
-  change (mfderiv I I θ (1 : G)).inverse (⁅D v, D w⁆ : GroupLieAlgebra I G) = ⁅v, w⁆ at h
-  rw [inverse_deriv θ hθ hi, map_one] at h
-  have h' := congrArg D h
-  have hc := symm_deriv_comp θ.symm hi hθ (1 : G)
-  rw [MulEquiv.symm_symm, θ.symm.map_one] at hc
-  have hh := congrArg (fun f ↦ f ⁅D v, D w⁆) hc
-  exact h'.symm.trans hh
+  exact LieGroups.homLieDifferential_map_lie θ.toMonoidHom hθ v w
 
 /-- The actual derivative of a smooth group automorphism with smooth inverse,
 as an equivalence of the existing tangent Lie algebra.

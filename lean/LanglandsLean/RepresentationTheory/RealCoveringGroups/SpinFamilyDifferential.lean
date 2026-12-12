@@ -26,9 +26,7 @@ local notation "𝔰𝔬" s:arg => skewAdjointMatricesLieSubalgebra (Matrix.diag
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Preservation of a diagonal quadratic form is the corresponding
 matrix congruence identity. -/

@@ -24,9 +24,6 @@ open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {G E : Type*} [Group G] [TopologicalSpace G]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -87,7 +84,8 @@ theorem exists_preimageIdentity_adjoint_eq_half_bracket_of_square
     dsimp only [Y]
     rw [smul_lie, smul_lie, lie_smul, hXX]
     module
-  have hCube : ⁅Y, ⁅Y, ⁅Y, X⁆⁆⁆ = -⁅Y, X⁆ := by rw [hYX, lie_neg]
+  have hCube : ⁅Y, ⁅Y, ⁅Y, X⁆⁆⁆ = -⁅Y, X⁆ :=
+    (congrArg (fun W : L ↦ ⁅Y, W⁆) hYX).trans (lie_neg Y X)
   let K := C.preimage (cartanFixedSubgroup θ)
   let p (t : ℝ) := lieGroupExp (I := I) (t • Y)
   have hproj (t : ℝ) : C.proj (p t) = lieGroupExp (I := J) (t • e Y) := by

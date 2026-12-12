@@ -31,9 +31,6 @@ local notation "B" => LieAlgebra.Orthogonal.indefiniteDiagonal T J ℝ
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "𝔨₀" => GroupLieAlgebra I₀ K₀
 
-local instance orthogonalProductCoverSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 omit [CompleteSpace E] [LieGroup I ∞ K] in
 private theorem mfderiv_matrix_entry {U : Type*} [Fintype U] [DecidableEq U]

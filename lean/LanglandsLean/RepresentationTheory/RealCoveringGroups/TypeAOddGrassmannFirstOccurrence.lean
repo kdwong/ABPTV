@@ -28,9 +28,7 @@ local notation "ιₛ[" T "]" => ((GeneralLinearGroup.det.comp (K[T]).subtype).k
 
 local instance oddGrassmannFirstOccurrenceRegularity {T : Type*} [Fintype T] [DecidableEq T] :
     LieGroup Iₛ[T] (minSmoothness ℝ 3) SO[T] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1900000 in

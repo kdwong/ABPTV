@@ -262,7 +262,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootInducingDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootIntegralIntertwiner
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesSimpleReflection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalSimpleRootReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSimpleReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricTorusMapComplementarySeries
@@ -585,7 +584,6 @@ lean:
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_positiveRootSum_differential_zero
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_positiveRootSum_identity_zero
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_simple_reflection_unitarity
-    - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_original_spherical_simpleReflection
     - Langlands.RealCoveringGroups.original_normalizedRootHom_lower_weight
     - Langlands.RealCoveringGroups.original_normalized_root_cartan_pairing_two
     - Langlands.RealCoveringGroups.original_principalSeries_evenSineKernel_cartan_and_upper
@@ -7836,3 +7834,5 @@ back the original unitary inner product on $U$ through $F$.
 The preceding norm-bound proposition gives the displayed positive
 lower and finite upper bounds in the prescribed original norm.
 This completes the proof. $\square$
+
+The scalar rank-one comparison is applied in Proposition 8.1. [The original separate formulation](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSphericalSimpleRootReflection.lean#L29).

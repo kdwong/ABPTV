@@ -25,10 +25,6 @@ local notation "𝔨" => GroupLieAlgebra Iₛ SO
 local notation "ιₛ" => ((GeneralLinearGroup.det.comp (K).subtype).ker.subtype.comp
   (typeASpecialOrthogonalToDeterminantKernel (J := J)))
 
-local instance : LieGroup Iₛ (minSmoothness ℝ 3) SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in

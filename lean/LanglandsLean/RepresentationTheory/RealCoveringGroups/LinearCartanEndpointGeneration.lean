@@ -25,9 +25,6 @@ variable {EG HG G EK HK : Type*}
   [ChartedSpace HK (cartanFixedSubgroup θ)] [LieGroup IK ∞ (cartanFixedSubgroup θ)]
   [BoundarylessManifold IK (cartanFixedSubgroup θ)] [CompactSpace (cartanFixedSubgroup θ)]
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
   change FiniteDimensional ℝ EG

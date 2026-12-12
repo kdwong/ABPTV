@@ -58,9 +58,7 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
 
 local instance affineRankOneCoverLieGroupMinSmoothness :
     LieGroup IG (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- Construct the smooth map on the original linear group, its smooth map into the original central double cover, and the actual lifted rotation with its periods and metaplectic square alternatives, from the prescribed Lie homomorphism alone.
 

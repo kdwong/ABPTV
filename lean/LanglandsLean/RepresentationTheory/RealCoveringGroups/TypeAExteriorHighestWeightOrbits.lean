@@ -95,8 +95,6 @@ local instance typeAExteriorHighestWeightOrbitsSpanAddCommGroup (k : ℕ) (x : U
     AddCommGroup ↥(compactExteriorTensorOrbitSpan k x).toSubmodule :=
   Submodule.addCommGroup (R := ℂ) (M := U[k]) _
 
-local instance typeAExteriorHighestWeightOrbitsRotationLieGroup : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- For each dominant weight supported on coordinates of absolute value two,

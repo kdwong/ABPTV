@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductDistinguishedSubquotient
+import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 
 /-! # Distinguished subquotients of a finite product -/
 
@@ -46,14 +47,13 @@ variable {ι : Type*} [Fintype ι] {M N : ι → Type*} [∀ i, AddCommGroup (M 
 
 private theorem piTensor_map_injective (f : ∀ i, M i →ₗ[ℂ] N i)
     (hf : ∀ i, Function.Injective (f i)) : Function.Injective (PiTensorProduct.map f) := by
-  intro u v huv
-  apply sub_eq_zero.mp
-  refine piTensor_map_eq_zero_of_evaluations (A := fun _ ↦ Unit) (fun i _ ↦ f i) ?_ (u - v) ?_
-  · intro i x hx
-    exact hf i ((hx ()).trans (map_zero (f i)).symm)
-  · intro a
-    change PiTensorProduct.map f (u - v) = 0
-    rw [map_sub, huv, sub_self]
+  let g (i : ι) := (f i).leftInverse
+  have h (i : ι) : (g i).comp (f i) = LinearMap.id :=
+    LinearMap.leftInverse_comp_of_inj (LinearMap.ker_eq_bot.mpr (hf i))
+  refine Function.LeftInverse.injective (show Function.LeftInverse (PiTensorProduct.map g)
+    (PiTensorProduct.map f) from fun x ↦ ?_)
+  change (PiTensorProduct.map g ∘ₗ PiTensorProduct.map f) x = x
+  simp only [← PiTensorProduct.map_comp, h, PiTensorProduct.map_id, LinearMap.id_apply]
 
 omit [Fintype ι] in
 private theorem piTensor_map_surjective (f : ∀ i, M i →ₗ[ℂ] N i)
@@ -72,15 +72,11 @@ private theorem piTensor_map_surjective (f : ∀ i, M i →ₗ[ℂ] N i)
 /-- A pure tensor with all factors nonzero is nonzero. -/
 theorem piTensor_tprod_ne_zero (v : ∀ i, N i) (hv : ∀ i, v i ≠ 0) :
     PiTensorProduct.tprod ℂ v ≠ 0 := by
-  let b (i : ι) := Module.Free.chooseBasis ℂ (N i)
-  have hr (i : ι) : ∃ j, (b i).repr (v i) j ≠ 0 := by
-    by_contra! h
-    exact hv i ((b i).repr.injective ((Finsupp.ext h).trans (map_zero (b i).repr).symm))
-  choose j hj using hr
-  intro hz
-  have h := congrArg (fun w ↦ (Basis.piTensorProduct b).repr w j) hz
-  simp only [Basis.piTensorProduct_repr_tprod_apply, map_zero, Finsupp.zero_apply] at h
-  exact (Finset.prod_ne_zero_iff.mpr (fun i _ ↦ hj i)) h
+  choose f hf using fun i ↦ Module.Projective.exists_dual_eq_one ℂ (hv i)
+  intro h
+  have ht := congrArg (fun x ↦ PiTensorProduct.dualDistrib
+    (PiTensorProduct.tprod ℂ f) x) h
+  simpa only [PiTensorProduct.dualDistrib_apply, hf, Finset.prod_const_one, map_zero, one_ne_zero] using ht
 
 end LinearMaps
 

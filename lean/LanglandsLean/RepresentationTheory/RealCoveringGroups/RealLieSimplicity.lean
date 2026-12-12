@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
@@ -34,24 +35,15 @@ local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (SR ⟶ Grp.X Q)
 local instance realClosureAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance
-local instance realClosureOver (Q : Grp (Over (Spec RR))) : Q.X.left.Over (Spec RR) :=
-  ⟨Q.X.hom⟩
-local instance realClosureGrp (Q : Grp (Over (Spec RR))) :
-    GrpObj (Q.X.left.asOver (Spec RR)) := Q.grp
-local instance realClosureSmooth (Q : Grp (Over (Spec RR))) [h : Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ Spec RR) := h
-local instance realClosureTopology (Q : Grp (Over (Spec RR))) :
-    TopologicalSpace (SR ⟶ Q.X) := realPointsTopology Q.X.left
-local instance realClosureCharted (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] : ChartedSpace (Model Q) (SR ⟶ Q.X) :=
-  realPointsChartedSpace Q.X.left
-local instance realClosureLie (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] : LieGroup (Chart Q) ∞ (SR ⟶ Q.X) := realPoints_lieGroup Q.X.left
-local instance realClosureT2 (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left] :
-    T2Space (SR ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance realClosureMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev realClosureOver := fun Q ↦ @RealGroupPoints.over Q
+abbrev realClosureGrp := fun Q ↦ @RealGroupPoints.groupObject Q
+abbrev realClosureSmooth := fun Q ↦ @RealGroupPoints.smooth Q
+abbrev realClosureTopology := fun Q ↦ @RealGroupPoints.topology Q
+abbrev realClosureCharted := fun Q ↦ @RealGroupPoints.charts Q
+abbrev realClosureLie := fun Q ↦ @RealGroupPoints.lieGroup Q
+abbrev realClosureT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
+attribute [local instance] realClosureOver realClosureGrp realClosureSmooth realClosureTopology
+  realClosureCharted realClosureLie realClosureT2
 local instance realClosureFinite (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left]
     [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
   inferInstanceAs (FiniteDimensional ℝ (Model Q))

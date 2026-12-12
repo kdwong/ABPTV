@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiltrationKernelTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusKernelTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InducingKernelTopology
@@ -32,21 +33,17 @@ local notation "pt" => specOver ℝ ℝ
 local notation "V" T:arg => (Fin (realPointsDimension (Over.left (Grp.X T))) → ℝ)
 local notation "Chart" T:arg => 𝓘(ℝ, V T)
 
-local instance parabolicKernelOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩
-local instance parabolicKernelGrpObj (T : Grp (Over S)) :
-    GrpObj (T.X.left.asOver S) := T.grp
-local instance parabolicKernelTopology (T : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left
-local instance parabolicKernelTopologicalGroup (T : Grp (Over S)) [IsAffine T.X.left] :
-    IsTopologicalGroup (pt ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)
-local instance parabolicKernelT2 (T : Grp (Over S)) [IsAffine T.X.left] :
-    T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left
-local instance parabolicKernelSmooth (T : Grp (Over S)) [h : Smooth T.X.hom] :
-    Smooth (T.X.left ↘ S) := h
-local instance parabolicKernelCharts (T : Grp (Over S)) [IsAffine T.X.left]
-    [Smooth T.X.hom] : ChartedSpace (V T) (pt ⟶ T.X) := realPointsChartedSpace T.X.left
-local instance parabolicKernelLieGroup (T : Grp (Over S)) [IsAffine T.X.left]
-    [Smooth T.X.hom] : LieGroup (Chart T) ∞ (pt ⟶ T.X) := realPoints_lieGroup T.X.left
+abbrev parabolicKernelOver := fun T ↦ @RealGroupPoints.over T
+abbrev parabolicKernelGrpObj := fun T ↦ @RealGroupPoints.groupObject T
+abbrev parabolicKernelTopology := fun T ↦ @RealGroupPoints.topology T
+abbrev parabolicKernelTopologicalGroup := fun T ↦ @RealGroupPoints.topologicalGroup T
+abbrev parabolicKernelT2 := fun T ↦ @RealGroupPoints.hausdorff T
+abbrev parabolicKernelSmooth := fun T ↦ @RealGroupPoints.smooth T
+abbrev parabolicKernelCharts := fun T ↦ @RealGroupPoints.charts T
+abbrev parabolicKernelLieGroup := fun T ↦ @RealGroupPoints.lieGroup T
+attribute [local instance] parabolicKernelOver parabolicKernelGrpObj parabolicKernelTopology
+  parabolicKernelTopologicalGroup parabolicKernelT2 parabolicKernelSmooth parabolicKernelCharts
+  parabolicKernelLieGroup
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original inducing factors retain their actual factor and component

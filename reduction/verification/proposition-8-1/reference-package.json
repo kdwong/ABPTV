@@ -1,0 +1,12 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "tracked_lean_and_pinned_configuration_files": 2600,
+  "verified_original_package_files": {
+    "project": 2264,
+    "pinned_library": 336
+  },
+  "line_endings_normalized_files": 0,
+  "git_blobs_in_path_order_sha256": "2dc11a8e432cc67d6b61a0fe7a33d9cf2217881a542dbb70662a660bdfac30c4",
+  "mathematical_git_blobs_in_path_order_sha256": "902047680e6e5a31820edf15b6f913318daa2ee67d852b323870ac5871bdce14",
+  "source_and_configuration_differences": []
+}

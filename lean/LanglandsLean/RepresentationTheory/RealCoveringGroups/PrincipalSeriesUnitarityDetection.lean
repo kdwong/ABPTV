@@ -48,10 +48,6 @@ variable {E H G A M W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (δ : Representation ℂ M W) (roots : Finset (A →ₗ[ℝ] ℝ))
   (μ : Representation ℂ K W)
 
-local instance detectionLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local notation "P(" ν ")" => normalizedPrincipalSeries IG B K m logA δ roots ν
 local notation "d(" ν ")" => normalizedPrincipalSeriesLieAction IG B K m logA δ roots ν

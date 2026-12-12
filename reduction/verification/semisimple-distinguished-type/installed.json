@@ -1,0 +1,31 @@
+{
+  "comparisons": [
+    "semisimple-distinguished-type"
+  ],
+  "modules": {
+    "SemisimpleMultiplicity": {
+      "before_stage_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_sha256": null,
+      "current_sha256": "09da78d48c6bcce5997dfa6eb36223fbf5bc33542d2a973838a3426ac63de7ec",
+      "net_physical_lines": -34
+    },
+    "SemisimpleDistinguishedType": {
+      "before_stage_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_sha256": null,
+      "current_sha256": "855f6604215e230bac8ff6ba5c90b2d868115b71877c0952b9c7c65d5bbed14c",
+      "net_physical_lines": -190
+    },
+    "SmoothLocallyFiniteIntertwinerLifting": {
+      "before_stage_sha256": "6759e75c0d5d976538c8daf3cd87527526a21b6bd5869022780004f1a87c0938",
+      "baseline_sha256": "6759e75c0d5d976538c8daf3cd87527526a21b6bd5869022780004f1a87c0938",
+      "current_sha256": "45fec0b996a5f558d98ce67c1c9960eb3e79ba6de980660931b736b955e9b1a9",
+      "net_physical_lines": 30
+    },
+    "DistinguishedTypeSubquotient": {
+      "before_stage_sha256": "1e8eace8ac371cb70b0daaae0e1bd13d2058efa0d3b567d6595e1e0bfce213c8",
+      "baseline_sha256": "1e8eace8ac371cb70b0daaae0e1bd13d2058efa0d3b567d6595e1e0bfce213c8",
+      "current_sha256": "2c176940bd1426503977f5f3b1befffc4b82610c479522ccdf0a0a51ded8f54c",
+      "net_physical_lines": 129
+    }
+  }
+}

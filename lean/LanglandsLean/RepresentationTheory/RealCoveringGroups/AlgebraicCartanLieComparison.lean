@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
 import LieGroups.HomomorphismLieAlgebra
@@ -100,9 +101,7 @@ theorem isLieAbelian_borelThetaIntersection
     IsLieAbelian (GroupLieAlgebra 𝓘(ℝ, E) (borelThetaIntersection θ B)) := by
   let A := borelThetaIntersection θ B
   let I := 𝓘(ℝ, E)
-  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out⟩
+  let : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
   let j : (S ⟶ (P : Grp _).X) →* (S ⟶ G.X) := ((yonedaGrp.map P.arrow).app (Opposite.op S)).hom
   have hrange : A = j.range := hA
   have hcomm (x y : A) : x * y = y * x := by

@@ -80,10 +80,6 @@ variable {EG HG G E EK HK : Type*}
   [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
   [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
 
-local instance cartanFixedDifferentialTargetLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 private theorem range_mfderiv_fixed_preimage
     (θ : MulAut G) (p : E →* G) (K : Subgroup E)

@@ -110,9 +110,6 @@ theorem central_evaluation_zero_on_finite_connected_orbit
   central_evaluation_zero_on_finite_connected_orbit_of_ringHom IK hS τ hτ
     D.toRingHom j F κ hcompat z (Subalgebra.mem_center_iff.mp z.property) c hF e v he k
 
-local instance centralPropagationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance centralPropagationFiniteDimensional
     {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

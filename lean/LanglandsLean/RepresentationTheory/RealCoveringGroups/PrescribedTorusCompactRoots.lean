@@ -18,10 +18,6 @@ open scoped Manifold ContDiff TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance prescribedTorusCompactRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable {E H K ET HT R L : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

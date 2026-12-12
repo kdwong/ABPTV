@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.AlgebraicGroups.RootData.CartanDeterminantIndex
@@ -19,16 +20,13 @@ local notation "R" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 local notation "SC" => specOver ℝ ℂ
 
-local instance complexTorusCharacterOver (A : Grp (Over (Spec R))) : A.X.left.Over (Spec R) := ⟨A.X.hom⟩
-local instance complexTorusCharacterGrpObj (A : Grp (Over (Spec R))) :
-    GrpObj (A.X.left.asOver (Spec R)) := A.grp
-local instance complexTorusCharacterSmooth (A : Grp (Over (Spec R))) [h : Smooth A.X.hom] :
-    Smooth (A.X.left ↘ Spec R) := h
-local instance complexTorusCharacterTopology (A : Grp (Over (Spec R))) : TopologicalSpace (SR ⟶ A.X) :=
-  realPointsTopology A.X.left
-local instance complexTorusCharacterCharts (A : Grp (Over (Spec R))) [IsAffine A.X.left] [Smooth A.X.hom] :
-    ChartedSpace (Fin (realPointsDimension A.X.left) → ℝ) (SR ⟶ A.X) :=
-  realPointsChartedSpace A.X.left
+abbrev complexTorusCharacterOver := fun A ↦ @RealGroupPoints.over A
+abbrev complexTorusCharacterGrpObj := fun A ↦ @RealGroupPoints.groupObject A
+abbrev complexTorusCharacterSmooth := fun A ↦ @RealGroupPoints.smooth A
+abbrev complexTorusCharacterTopology := fun A ↦ @RealGroupPoints.topology A
+abbrev complexTorusCharacterCharts := fun A ↦ @RealGroupPoints.charts A
+attribute [local instance] complexTorusCharacterOver complexTorusCharacterGrpObj
+  complexTorusCharacterSmooth complexTorusCharacterTopology complexTorusCharacterCharts
 
 local notation "Chart" A:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X A))) → ℝ)
 local notation "Tangent" A:arg => GroupLieAlgebra (Chart A) (SR ⟶ Grp.X A)

@@ -19,10 +19,6 @@ variable {G E EG HG EK HK : Type*} [Group G] [TopologicalSpace G] [Group E] [Top
   {IG : ModelWithCorners ℝ EG HG} {IK : ModelWithCorners ℝ EK HK}
   [ChartedSpace HG G] [LieGroup IG ∞ G] [BoundarylessManifold IG G] [T2Space G]
 
-local instance normalizerRotationMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The action of a base automorphism on the upper-root exponential

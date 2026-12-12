@@ -28,9 +28,6 @@ local instance (priority := 2000) symplecticGraphMatrixTopology : TopologicalSpa
 
 local instance symplecticGraphMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
 
-local instance symplecticGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in

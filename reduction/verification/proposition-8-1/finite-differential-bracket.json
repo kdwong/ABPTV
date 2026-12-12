@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "previous_sha256": "c65564e832aa16bf833c2fbca016d13f51399e305b83d8a6a16252d7f82ef1ad",
+  "source_sha256": "f7cb770883a2e236425df24d7b38fcc53ad9a840bafd44e5557559bc6e582d5d",
+  "source": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteRepresentationLieDifferential.lean",
+  "declarations": [
+    "exists_smooth_units_of_finite_representation",
+    "exists_smooth_units_realizing_finiteRepresentationDifferential",
+    "finiteRepresentationDifferential_map_lie",
+    "complexifiedFiniteRepresentationDifferential_map_lie"
+  ],
+  "original_lines": 164,
+  "compact_lines": 156,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "compiled_declarations": "finite-differential-statements/comparison.json"
+}

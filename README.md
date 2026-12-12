@@ -8,6 +8,8 @@ are principal milestones within that goal.
 
 [Paper blueprint](ABPTV.md) · [Progress](progress.html) · [Admitted results](docs/knowledge/paper/admissions.md) · [Local reading instructions](docs/publishing.md)
 
+The local edition of 12 December 2026 incorporates the compact proofs in the main project. Lean verification of this edition is pending. The reduction figures refer to the experimental revision recorded in the [compact source checkpoint](PROPOSITION81_CHECKPOINT.md).
+
 ## Milestones
 
 <!-- BEGIN ABPTV MILESTONES -->

@@ -39,7 +39,7 @@ variable [ChartedSpace HK (C.preimage (cartanFixedSubgroup θ))] [LieGroup IK �
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
 private local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 private local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
   inferInstanceAs (FiniteDimensional ℝ EG)

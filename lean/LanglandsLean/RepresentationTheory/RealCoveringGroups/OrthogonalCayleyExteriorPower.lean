@@ -27,8 +27,6 @@ local notation "U[" r "," s "]" => (W[r] ⊗[ℂ] W[s])
 local instance cayleyExteriorPowerTopologicalGroup : IsTopologicalGroup ↥K :=
   topologicalGroup_of_lieGroup Iₛ ∞
 
-local instance cayleyExteriorPowerRegularity : LieGroup Iₛ (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 local instance cayleyExteriorTensorAddCommGroup (r s : ℕ) : AddCommGroup U[r,s] :=
   Module.addCommMonoidToAddCommGroup ℂ

@@ -109,8 +109,6 @@ variable {EA HA : Type*} [NormedAddCommGroup EA] [NormedSpace ℝ EA]
   [FiniteDimensional ℝ EA] [TopologicalSpace HA] {I : ModelWithCorners ℝ EA HA}
   [I.Boundaryless] [ChartedSpace HA (points ℝ A ℝ)] [LieGroup I ∞ (points ℝ A ℝ)]
 
-local instance : LieGroup I (minSmoothness ℝ 3) (points ℝ A ℝ) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If a tangent vector of a closed algebraic matrix subgroup is the diagonal
@@ -206,9 +204,6 @@ variable (G : Scheme) [G.Over (Spec R)] [GrpObj (G.asOver (Spec R))] [IsAffine G
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The diagonal direction of a rank-one Lie homomorphism in an algebraic
@@ -272,8 +267,6 @@ variable {EQ HQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ]
   [FiniteDimensional ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ}
   [IQ.Boundaryless] [ChartedSpace HQ (points ℝ Q ℝ)] [LieGroup IQ ∞ (points ℝ Q ℝ)]
 
-local instance : LieGroup IQ (minSmoothness ℝ 3) (points ℝ Q ℝ) :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The diagonal generator of an arbitrary rank-one Lie homomorphism into

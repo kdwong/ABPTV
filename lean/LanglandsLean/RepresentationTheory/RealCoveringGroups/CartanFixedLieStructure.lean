@@ -1,3 +1,5 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
@@ -27,23 +29,46 @@ namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance fixedComparison_over (G : Grp (Over (Spec R))) :
-    G.X.left.Over (Spec R) := ⟨G.X.hom⟩
-local instance fixedComparison_group (G : Grp (Over (Spec R))) :
-    GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance fixedComparison_topology (G : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ G.X) := realPointsTopology G.X.left
+abbrev fixedComparison_over := fun G ↦ @RealGroupPoints.over G
+abbrev fixedComparison_group := fun G ↦ @RealGroupPoints.groupObject G
+abbrev fixedComparison_topology := fun G ↦ @RealGroupPoints.topology G
+abbrev fixedComparison_smooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev fixedComparison_charts := fun G ↦ @RealGroupPoints.charts G
+abbrev fixedComparison_lieGroup := fun G ↦ @RealGroupPoints.lieGroup G
+attribute [local instance] fixedComparison_over fixedComparison_group fixedComparison_topology
+  fixedComparison_smooth fixedComparison_charts fixedComparison_lieGroup
 
-local instance fixedComparison_smooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-
-local instance fixedComparison_charts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
-
-local instance fixedComparison_lieGroup (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup 𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ) ∞ (S ⟶ G.X) :=
-  realPoints_lieGroup G.X.left
+set_option backward.isDefEq.respectTransparency false in
+/-- A smooth affine real algebraic group embedded by a closed immersion
+gives an embedded Lie structure on the image of its real points. -/
+theorem exists_lieGroup_realGroupHom_range
+    {G Q : Grp (Over (Spec R))} [IsAffine G.X.left] [Smooth G.X.hom]
+    [IsAffine Q.X.left] [Smooth Q.X.hom]
+    (f : Q ⟶ G) (hf : IsClosedImmersion f.hom.hom.left) :
+    let U := (realGroupHom f).range
+    ∃ (n : ℕ) (c : ChartedSpace (Fin n → ℝ) U), let := c
+      LieGroup 𝓘(ℝ, Fin n → ℝ) ∞ U ∧
+        ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ) ∞ U.subtype ∧
+        ∀ x : U, Function.Injective
+          (mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ) U.subtype x) := by
+  let i := f.hom.hom.left
+  let : IsClosedImmersion i := hf
+  let : i.IsOver (Spec R) := ⟨Over.w f.hom.hom⟩
+  let : IsMonHom (i.asOver (Spec R)) := by
+    change IsMonHom f.hom.hom
+    infer_instance
+  let : IsTopologicalGroup (S ⟶ G.X) := RealGroupPoints.topologicalGroup G
+  let F := realGroupHom f
+  obtain ⟨he, hs, hd⟩ : IsClosedEmbedding F ∧
+      ContMDiff 𝓘(ℝ, Fin (realPointsDimension Q.X.left) → ℝ)
+        𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ) ∞ F ∧
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ, Fin (realPointsDimension Q.X.left) → ℝ)
+        𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ) F x)) :=
+    realPointsMap_smoothClosedEmbedding Q.X.left i
+  let c := embeddedImageChartedSpace (V := Fin (realPointsDimension Q.X.left) → ℝ)
+    F he.toIsEmbedding
+  exact ⟨realPointsDimension Q.X.left, c, embeddedImage_lieGroup F he.toIsEmbedding,
+    (embeddedImage_subtype_smoothEmbedding F he.toIsEmbedding hs hd).2⟩
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
@@ -60,35 +85,15 @@ theorem exists_lieGroup_subgroupSchemeRealPoints (P : Subobject G)
         ∀ x : subgroupSchemePoints G P S, Function.Injective
           (mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin (realPointsDimension G.X.left) → ℝ)
             (subgroupSchemePoints G P S).subtype x) := by
-  let Q : Grp (Over (Spec R)) := P
-  let i : Q.X.left ⟶ G.X.left := P.arrow.hom.hom.left
-  let : IsClosedImmersion i := hP
-  let : IsAffine Q.X.left := isAffine_of_isAffineHom i
-  let : Smooth Q.X.hom := hS
-  let : i.IsOver (Spec R) := ⟨Over.w P.arrow.hom.hom⟩
-  let : IsMonHom (i.asOver (Spec R)) := by
-    change IsMonHom P.arrow.hom.hom
-    infer_instance
-  let : TopologicalSpace (points ℝ Q.X.left ℝ) := realPointsTopology Q.X.left
-  let := realPointsChartedSpace Q.X.left
-  let := realPoints_lieGroup Q.X.left
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-  let := realPointsChartedSpace G.X.left
-  let : IsTopologicalGroup (points ℝ G.X.left ℝ) :=
-    realPoints_isTopologicalGroup (G := G.X.left)
-  let f := realPointsMap i
-  obtain ⟨he, hs, hd⟩ := realPointsMap_smoothClosedEmbedding Q.X.left i
-  let c := embeddedImageChartedSpace (V := Fin (realPointsDimension Q.X.left) → ℝ)
-    f he.toIsEmbedding
-  refine ⟨realPointsDimension Q.X.left, c, ?_⟩
-  exact ⟨embeddedImage_lieGroup (V := Fin (realPointsDimension Q.X.left) → ℝ) f he.toIsEmbedding,
-    (embeddedImage_subtype_smoothEmbedding f he.toIsEmbedding hs hd).2⟩
+  let : IsClosedImmersion P.arrow.hom.hom.left := hP
+  let : IsAffine (P : Grp (Over (Spec R))).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+  let : Smooth (P : Grp (Over (Spec R))).X.hom := hS
+  exact exists_lieGroup_realGroupHom_range P.arrow hP
 
 section IdentityComponent
 
-local instance fixedComparison_topologicalGroup (Q : Grp (Over (Spec R)))
-    [IsAffine Q.X.left] : IsTopologicalGroup (S ⟶ Q.X) :=
-  realPoints_isTopologicalGroup (G := Q.X.left)
+abbrev fixedComparison_topologicalGroup := fun Q ↦ @RealGroupPoints.topologicalGroup Q
+attribute [local instance] fixedComparison_topologicalGroup
 
 /-- The subgroup of ambient real points obtained from the identity component
 of the real points of a subgroup scheme.

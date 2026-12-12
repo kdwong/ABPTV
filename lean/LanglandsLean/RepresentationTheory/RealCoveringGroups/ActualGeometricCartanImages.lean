@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalCorootLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCartanImagesFromEndpoints
@@ -24,27 +25,16 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-local instance actualCartanGeometryOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) :=
-  ⟨Y.X.hom⟩
-local instance actualCartanGeometryGrp (Y : Grp (Over (Spec R))) :
-    GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance actualCartanGeometryTopology (Y : Grp (Over (Spec R))) :
-    TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance actualCartanGeometrySmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance actualCartanGeometryChartedSpace (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (Model Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance actualCartanGeometryLieGroup (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance actualCartanGeometryT2Space (Y : Grp (Over (Spec R)))
-    [IsAffine Y.X.left] : T2Space (S ⟶ Y.X) :=
-  realPoints_t2Space Y.X.left
-local instance actualCartanGeometrySmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+abbrev actualCartanGeometryOver := fun Y ↦ @RealGroupPoints.over Y
+abbrev actualCartanGeometryGrp := fun Y ↦ @RealGroupPoints.groupObject Y
+abbrev actualCartanGeometryTopology := fun Y ↦ @RealGroupPoints.topology Y
+abbrev actualCartanGeometrySmooth := fun Y ↦ @RealGroupPoints.smooth Y
+abbrev actualCartanGeometryChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
+abbrev actualCartanGeometryLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
+abbrev actualCartanGeometryT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
+attribute [local instance] actualCartanGeometryOver actualCartanGeometryGrp
+  actualCartanGeometryTopology actualCartanGeometrySmooth actualCartanGeometryChartedSpace
+  actualCartanGeometryLieGroup actualCartanGeometryT2Space
 local instance actualCartanGeometryAlgClosure : IsAlgClosure ℝ ℂ where
   isAlgClosed := inferInstance
   isAlgebraic := inferInstance

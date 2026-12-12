@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSubdiagramRealization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitBorelCoverRealization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentIsogeny
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation84
 
 /-! # The two original algebraic Levi applications at a dominant parameter -/
@@ -25,11 +24,10 @@ local notation "SL" => RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] originalComponentIsogenyOver originalComponentIsogenyGrp
-  originalComponentIsogenyTopology originalComponentIsogenySmooth originalComponentIsogenyConnected
-  originalComponentIsogenyAlgebraicGroup originalComponentIsogenyCharts originalComponentIsogenyLieGroup
-  originalComponentIsogenyT2 originalComponentIsogenyRegularity originalComponentIsogenyTopologicalGroup
-  tangentFiniteDimensional
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
+  RealGroupPoints.smooth originalComponentIsogenyConnected originalComponentIsogenyAlgebraicGroup
+  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
+  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup tangentFiniteDimensional
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 section

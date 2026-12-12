@@ -185,7 +185,7 @@ theorem isAdmissible_normalizedPrincipalSeries {EK HK : Type*}
 variable [CompleteSpace E] [FiniteDimensional ℝ E]
 
 local instance principalSeriesLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The complex Lie action on the normalized principal series is the
 complexification of differentiation of its right translations.

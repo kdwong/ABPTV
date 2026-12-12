@@ -21,10 +21,6 @@ local notation "S" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
 
 local notation "Iₛ" => 𝓘(ℝ, ↥S)
 
-local instance cayleyHighestWeightRegularity : LieGroup Iₛ (minSmoothness ℝ 3) ↥SO :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 
 local instance cayleyHighestWeightTopologicalGroup : IsTopologicalGroup ↥SO :=
   topologicalGroup_of_lieGroup Iₛ ∞

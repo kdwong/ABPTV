@@ -26,9 +26,7 @@ local notation "Iₒ" => 𝓘(ℝ, ↥S)
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
+private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 

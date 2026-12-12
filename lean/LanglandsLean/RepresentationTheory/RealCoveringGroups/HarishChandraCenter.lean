@@ -41,9 +41,6 @@ variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LieGroup I ∞ K] [T2Space K] [ConnectedSpace K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ K] [T2Space K]
   [ConnectedSpace K] in

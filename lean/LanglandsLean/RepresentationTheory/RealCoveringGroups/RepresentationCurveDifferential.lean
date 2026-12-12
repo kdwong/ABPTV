@@ -42,9 +42,7 @@ local instance representationCurveCompleteSpace : CompleteSpace V :=
   FiniteDimensional.complete ℂ V
 
 local instance representationCurveLieGroupMinSmoothness : LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- The actual derivative of a smooth represented curve through the identity is the actual
 representation differential applied to its tangent vector.

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsAtlas
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups.InvariantDerivations
@@ -552,9 +553,6 @@ local instance (priority := high) realPointLieCoordinateAlgebra : Algebra ℝ A 
 local instance realPointLieCounitAlgebra : Algebra A ℝ := counitAlgebra ℝ A
 local instance realPointLieComparisonGroup : LieGroup I ∞ (points ℝ G ℝ) := realPoints_lieGroup G
 local instance realPointLieComparisonT2 : T2Space (points ℝ G ℝ) := realPoints_t2Space G
-local instance realPointLieComparisonMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 omit [Smooth (G ↘ Spec (.of ℝ))] in
 private theorem realPointCounitAlgebra_eq_evaluation :
@@ -655,7 +653,7 @@ private theorem realPointTangentCounitDerivationEquiv_map_lie
   rw [identityDerivation_lie_apply]
   simp only [realPointTangentCounitDerivationEquiv_apply G, GroupLieAlgebra.bracket_def]
   rw [mvfderiv_mlieBracket (contMDiff_realPointsEvaluation G a).contMDiffAt
-    (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
+    ENat.LEInfty.minSmoothness_le_infty
     (mdifferentiableAt_mulInvariantVectorField v)
     (mdifferentiableAt_mulInvariantVectorField w)]
   rw [funext (fun g ↦ mvfderiv_regular_invariant G w g a),

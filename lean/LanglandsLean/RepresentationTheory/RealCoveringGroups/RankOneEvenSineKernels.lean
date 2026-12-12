@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealRankOneVectorKernels
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -20,6 +21,24 @@ noncomputable section
 open MeasureTheory
 
 namespace Langlands.RealCoveringGroups
+
+/-- The real rank-one parameter whose kernel has the even exponent $2n$. -/
+def oddSineParameter (n : ℕ) : ℝ := ((2 * n + 1 : ℕ) : ℝ)
+
+theorem oddSineParameter_pos (n : ℕ) : 0 < oddSineParameter n := by
+  unfold oddSineParameter
+  positivity
+
+theorem oddSineParameter_sub_one (n : ℕ) : oddSineParameter n - 1 = ((2 * n : ℕ) : ℝ) := by
+  norm_num [oddSineParameter]
+
+theorem oddSineParameter_add_one (n : ℕ) : oddSineParameter n + 1 = ((2 * n + 2 : ℕ) : ℝ) := by
+  norm_num [oddSineParameter]
+  ring
+
+theorem evenSineParameter_half_succ (n : ℕ) : ((2 * n + 2 : ℕ) : ℝ) / 2 = ((n + 1 : ℕ) : ℝ) := by
+  push_cast
+  ring
 
 set_option maxHeartbeats 1200000 in
 /-- The original Cartan covariance integrand is the derivative of the
@@ -122,37 +141,9 @@ theorem evenSineKernel_cartan_integral
       ((((2 * n + 2 : ℕ) : ℂ) * (Real.cos (2 * t) : ℂ)) * F t +
         (Real.sin (2 * t) : ℂ) * F' t)) =
       -((2 * n : ℕ) : ℂ) * ∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) * F t := by
-  have hFc : Continuous F := continuous_iff_continuousAt.mpr fun t ↦ (hF t).continuousAt
-  let A := fun t : ℝ ↦ (Real.sin t : ℂ) ^ (2 * n) *
-    ((((2 * n + 2 : ℕ) : ℂ) * (Real.cos (2 * t) : ℂ)) * F t +
-      (Real.sin (2 * t) : ℂ) * F' t)
-  let B := fun t : ℝ ↦ (Real.sin t : ℂ) ^ (2 * n) * F t
-  let D := fun t : ℝ ↦ (Real.sin t : ℂ) ^ (2 * n) *
-    (((((2 * n + 2 : ℕ) : ℂ) * (Real.cos (2 * t) : ℂ)) + ((2 * n : ℕ) : ℂ)) * F t +
-      (Real.sin (2 * t) : ℂ) * F' t)
-  have hAc : Continuous A := by fun_prop
-  have hBc : Continuous B := by fun_prop
-  have hDc : Continuous D := by fun_prop
-  have hderiv (t : ℝ) : HasDerivAt
-      (fun u : ℝ ↦ 2 * (Real.sin u : ℂ) ^ (2 * n + 1) * (Real.cos u : ℂ) * F u)
-        (D t) t := hasDerivAt_evenSineKernel_cartan_primitive n F F' t (hF t)
-  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun t _ ↦ hderiv t) (hDc.intervalIntegrable (0 : ℝ) Real.pi)
-  have hend : (2 * (Real.sin Real.pi : ℂ) ^ (2 * n + 1) *
-      (Real.cos Real.pi : ℂ) * F Real.pi) -
-      (2 * (Real.sin 0 : ℂ) ^ (2 * n + 1) * (Real.cos 0 : ℂ) * F 0) = 0 := by simp
-  rw [hend] at h
-  have hD : D = fun t ↦ A t + ((2 * n : ℕ) : ℂ) * B t := by
-    funext t
-    dsimp only [D, A, B]
-    ring
-  rw [hD, intervalIntegral.integral_add
-    (hAc.intervalIntegrable (0 : ℝ) Real.pi)
-    ((hBc.intervalIntegrable (0 : ℝ) Real.pi).const_mul _),
-    intervalIntegral.integral_const_mul] at h
-  change (∫ t in (0 : ℝ)..Real.pi, A t) =
-    -((2 * n : ℕ) : ℂ) * ∫ t in (0 : ℝ)..Real.pi, B t
-  linear_combination h
+  simpa only [oddSineParameter_sub_one, oddSineParameter_add_one, evenSineParameter_half_succ,
+    Real.rpow_natCast, Complex.ofReal_pow, Complex.ofReal_natCast] using
+    realSineKernel_cartan_integral (oddSineParameter_pos n) F F' hF hF'
 
 /-- The exact positive-root covariance integral has zero endpoint term
 for every natural n, including n=0.
@@ -164,15 +155,9 @@ theorem evenSineKernel_root_integral
     (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) *
       ((((n + 1 : ℕ) : ℂ) * (Real.sin (2 * t) : ℂ)) * F t +
         (Real.sin t : ℂ) ^ 2 * F' t)) = 0 := by
-  have hFc : Continuous F := continuous_iff_continuousAt.mpr fun t ↦ (hF t).continuousAt
-  have hcont : Continuous (fun t : ℝ ↦ (Real.sin t : ℂ) ^ (2 * n) *
-      ((((n + 1 : ℕ) : ℂ) * (Real.sin (2 * t) : ℂ)) * F t +
-        (Real.sin t : ℂ) ^ 2 * F' t)) := by fun_prop
-  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun t _ ↦ hasDerivAt_evenSineKernel_root_primitive n F F' t (hF t))
-      (hcont.intervalIntegrable (0 : ℝ) Real.pi)
-  simpa only [Real.sin_pi, Real.sin_zero, Complex.ofReal_zero,
-    pow_succ, zero_mul, mul_zero, zero_sub, neg_zero] using h
+  simpa only [oddSineParameter_sub_one, oddSineParameter_add_one, evenSineParameter_half_succ,
+    Real.rpow_natCast, Complex.ofReal_pow, Complex.ofReal_natCast] using
+    realSineKernel_root_integral (oddSineParameter_pos n) F F' hF hF'
 
 /-- The compact rank-one kernel has strictly positive mass for every n.
 
@@ -180,13 +165,8 @@ Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
 theorem evenSineKernel_mass_pos (n : ℕ) :
     0 < ∫ t in (0 : ℝ)..Real.pi, Real.sin t ^ (2 * n) := by
-  apply intervalIntegral.integral_pos Real.pi_pos (by fun_prop)
-  · intro t _
-    rw [pow_mul]
-    exact pow_nonneg (sq_nonneg _) n
-  · refine ⟨Real.pi / 2, ⟨by positivity, by linarith [Real.pi_pos]⟩, ?_⟩
-    rw [Real.sin_pi_div_two, one_pow]
-    exact zero_lt_one
+  have h : (-1 : ℝ) < ((2 * n : ℕ) : ℝ) := lt_of_lt_of_le (by norm_num) (Nat.cast_nonneg _)
+  simpa only [Real.rpow_natCast] using typeASineMoment_pos h
 
 /-- The centered positive-odd-parameter rank-one integral has a strictly
 positive real value on every compact weight of absolute value less than one.
@@ -266,39 +246,8 @@ theorem evenSineKernel_cartan_and_root_integrals_vector
     ((∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) •
       ((((n + 1 : ℕ) : ℂ) * (Real.sin (2 * t) : ℂ)) • F t +
         (Real.sin t : ℂ) ^ 2 • F' t)) = 0) := by
-  have hFc : Continuous F := continuous_iff_continuousAt.mpr fun t ↦ (hF t).continuousAt
-  let A (t : ℝ) := (Real.sin t : ℂ) ^ (2 * n) •
-    ((((2 * n + 2 : ℕ) : ℂ) * (Real.cos (2 * t) : ℂ)) • F t +
-      (Real.sin (2 * t) : ℂ) • F' t)
-  let B (t : ℝ) := (Real.sin t : ℂ) ^ (2 * n) • F t
-  let E (t : ℝ) := (Real.sin t : ℂ) ^ (2 * n) •
-    ((((n + 1 : ℕ) : ℂ) * (Real.sin (2 * t) : ℂ)) • F t +
-      (Real.sin t : ℂ) ^ 2 • F' t)
-  have hA : Continuous A := by dsimp only [A]; fun_prop
-  have hB : Continuous B := by dsimp only [B]; fun_prop
-  have hE : Continuous E := by dsimp only [E]; fun_prop
-  let b := Module.finBasis ℂ V
-  have hL (l : V →L[ℂ] ℂ) (t : ℝ) :
-      HasDerivAt (fun s : ℝ ↦ l (F s)) (l (F' t)) t :=
-    (l.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (hF t)
-  have hℓ (l : V →L[ℂ] ℂ) : Continuous (fun t : ℝ ↦ l (F' t)) :=
-    l.continuous.comp hF'
-  constructor
-  · apply b.repr.injective
-    ext j
-    let l : V →L[ℂ] ℂ := (b.coord j).toContinuousLinearMap
-    change l (∫ t in (0 : ℝ)..Real.pi, A t) =
-      l (-((2 * n : ℕ) : ℂ) • ∫ t in (0 : ℝ)..Real.pi, B t)
-    rw [map_smul, ← l.intervalIntegral_comp_comm (hA.intervalIntegrable 0 Real.pi),
-      ← l.intervalIntegral_comp_comm (hB.intervalIntegrable 0 Real.pi)]
-    simp only [A, B, map_smul, map_add, smul_eq_mul]
-    exact evenSineKernel_cartan_integral n _ _ (hL l) (hℓ l)
-  · apply b.repr.injective
-    ext j
-    let l : V →L[ℂ] ℂ := (b.coord j).toContinuousLinearMap
-    change l (∫ t in (0 : ℝ)..Real.pi, E t) = l 0
-    rw [map_zero, ← l.intervalIntegral_comp_comm (hE.intervalIntegrable 0 Real.pi)]
-    simp only [E, map_smul, map_add, smul_eq_mul]
-    exact evenSineKernel_root_integral n _ _ (hL l) (hℓ l)
+  simpa only [oddSineParameter_sub_one, oddSineParameter_add_one, evenSineParameter_half_succ,
+    Real.rpow_natCast, Complex.ofReal_pow, Complex.ofReal_natCast] using
+    realSineKernel_cartan_and_root_integrals_vector (oddSineParameter_pos n) F F' hF hF'
 
 end Langlands.RealCoveringGroups

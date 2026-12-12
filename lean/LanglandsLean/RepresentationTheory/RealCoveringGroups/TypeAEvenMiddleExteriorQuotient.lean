@@ -32,9 +32,7 @@ local instance middleExteriorQuotientOrder (r : ℕ) : LinearOrder T[r] :=
 
 local instance middleExteriorQuotientRegularity {J : Type*} [Fintype J] [DecidableEq J] :
     LieGroup Iₛ[J] (minSmoothness ℝ 3) SO[J] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
+  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance middleExteriorQuotientTensorGroup {J : Type*} (k : ℕ) : AddCommGroup V[J,k] :=
   Module.addCommMonoidToAddCommGroup ℂ

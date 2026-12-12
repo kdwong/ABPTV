@@ -32,10 +32,6 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDim
   [ChartedSpace HG RealPt[𝔾]] [LieGroup IG ∞ RealPt[𝔾]]
 
 local instance : CompleteSpace EG := FiniteDimensional.complete ℝ EG
-local instance : LieGroup IG (minSmoothness ℝ 3) RealPt[𝔾] :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
 local instance : FiniteDimensional ℝ (GroupLieAlgebra IG RealPt[𝔾]) :=
   inferInstanceAs (FiniteDimensional ℝ EG)
 

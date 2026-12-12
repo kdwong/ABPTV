@@ -1,0 +1,68 @@
+{
+  "reference_revision": "c3863ce916cae85f3bc6f228628ff3afd87627e1",
+  "equal": true,
+  "fields": [
+    "kind",
+    "universes",
+    "type",
+    "type_constants",
+    "definiens"
+  ],
+  "sources": {
+    "PetiteTypeSets": "a58562091b9b335cba3db7c18c6f55e8dc53e35a0d94d9724b6d0eed927d964a",
+    "ExponentialSubgroupClosure": "96feea3bdc92f8c28d62e2213cf747b42d7f2864441b6b9aa051b4e31e2365c4",
+    "OriginalLeviDistinguishedComparison": "69f61e19343418da06eb3f4ddf9754d84a032fa25b44bb0229f9eb0d3addd98d",
+    "LeviPrincipalSeriesPullback": "3aeafcea44ec0b374b3749e95fdab33f1603f6cc227c556317df9c051907d745",
+    "SplitCentralPrincipalSeries": "05b62599b20e077f4b61e90f2f44fa7e1c402199cfd5da8751cb01e829127a74"
+  },
+  "verified_declarations": {
+    "Langlands.RealCoveringGroups.petiteWeylConstituents": {
+      "equal": true,
+      "module": "PetiteTypeSets"
+    },
+    "Langlands.RealCoveringGroups.coveredPetiteWeylConstituents": {
+      "equal": true,
+      "module": "PetiteTypeSets"
+    },
+    "Langlands.RealCoveringGroups.petiteCompactTypes": {
+      "equal": true,
+      "module": "PetiteTypeSets"
+    },
+    "Langlands.RealCoveringGroups.coveredPetiteCompactTypes": {
+      "equal": true,
+      "module": "PetiteTypeSets"
+    },
+    "Langlands.RealCoveringGroups.exists_realSubgroupClosure_lieSubalgebra_le_differential": {
+      "equal": true,
+      "module": "ExponentialSubgroupClosure"
+    },
+    "Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_restrict_via_finiteCartan": {
+      "equal": true,
+      "module": "OriginalLeviDistinguishedComparison"
+    },
+    "Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_openSubgroup_pullback": {
+      "equal": true,
+      "module": "LeviPrincipalSeriesPullback"
+    },
+    "Langlands.RealCoveringGroups.factorProductSubgroupMap_eq_noncommPiCoprod": {
+      "equal": true,
+      "module": "LeviPrincipalSeriesPullback"
+    },
+    "Langlands.RealCoveringGroups.isLocalHomeomorph_factorProductSubgroupMap": {
+      "equal": true,
+      "module": "LeviPrincipalSeriesPullback"
+    },
+    "Langlands.RealCoveringGroups.exists_factorProductCartanMap": {
+      "equal": true,
+      "module": "LeviPrincipalSeriesPullback"
+    },
+    "Langlands.RealCoveringGroups.exists_equiv_differentiatedInduction_factorProduct_pullback": {
+      "equal": true,
+      "module": "LeviPrincipalSeriesPullback"
+    },
+    "Langlands.RealCoveringGroups.splitCentralPrincipalSeries_distinguished_and_unitarity_iff": {
+      "equal": true,
+      "module": "SplitCentralPrincipalSeries"
+    }
+  }
+}

@@ -192,9 +192,6 @@ local instance oppositeFiltrationsLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left
     LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
 local instance oppositeFiltrationsT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
     T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance oppositeFiltrationsMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- For a tangent vector in an involution-stable split torus, a real

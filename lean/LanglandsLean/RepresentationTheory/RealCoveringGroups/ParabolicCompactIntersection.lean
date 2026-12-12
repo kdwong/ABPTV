@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRealPointCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
 
@@ -20,18 +21,9 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 
-local instance intersectionOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance intersectionGrpObj (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
-local instance intersectionTopology (G : Grp (Over S)) : TopologicalSpace (pt ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance intersectionSmooth (G : Grp (Over S)) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ S) := h
-local instance intersectionCharts (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    ChartedSpace (Model G) (pt ⟶ G.X) := realPointsChartedSpace G.X.left
-local instance intersectionLieGroup (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    LieGroup 𝓘(ℝ, Model G) ∞ (pt ⟶ G.X) := realPoints_lieGroup G.X.left
-local instance intersectionTopologicalGroup (G : Grp (Over S)) [IsAffine G.X.left] :
-    IsTopologicalGroup (pt ⟶ G.X) := realPoints_isTopologicalGroup (G := G.X.left)
+attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
+  RealGroupPoints.smooth RealGroupPoints.charts RealGroupPoints.lieGroup
+  RealGroupPoints.topologicalGroup
 
 set_option backward.isDefEq.respectTransparency false in
 /-- An algebraic involution that inverts a real point restricts to an
@@ -146,19 +138,8 @@ theorem exists_lieGroup_parabolic_compact_intersection
   let : IsClosedImmersion F.arrow.hom.hom.left := isClosedSubgroupScheme_equalizer A ϑL (𝟙 A)
   let : IsAffine D.X.left := isAffine_of_isAffineHom F.arrow.hom.hom.left
   let q : D ⟶ G := F.arrow ≫ L.arrow
-  let i : D.X.left ⟶ G.X.left := q.hom.hom.left
-  let : IsClosedImmersion i := by
-    change IsClosedImmersion (F.arrow.hom.hom.left ≫ L.arrow.hom.hom.left)
-    infer_instance
-  let : i.IsOver S := ⟨Over.w q.hom.hom⟩
-  let : IsMonHom (i.asOver S) := by
-    change IsMonHom q.hom.hom
-    infer_instance
-  let J : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map L.arrow).app (op pt)).hom
-  let Q : (pt ⟶ D.X) →* (pt ⟶ G.X) := ((yonedaGrp.map q).app (op pt)).hom
-  obtain ⟨he, hQs, hQd⟩ : IsClosedEmbedding Q ∧ ContMDiff 𝓘(ℝ, Model D) 𝓘(ℝ, Model G) ∞ Q ∧
-      (∀ x : pt ⟶ D.X, Function.Injective (mfderiv 𝓘(ℝ, Model D) 𝓘(ℝ, Model G) Q x)) :=
-    realPointsMap_smoothClosedEmbedding D.X.left i
+  let Q := realGroupHom q
+  let J := realGroupHom L.arrow
   let : Mono L.arrow.hom.hom := (Grp.forget (Over S)).map_mono L.arrow
   have hJinj : Function.Injective J := fun x y h ↦ (cancel_mono L.arrow.hom.hom).mp h
   have hJθ (y : pt ⟶ A.X) : J (y ≫ ϑL.hom.hom) = θ (J y) := by
@@ -198,15 +179,21 @@ theorem exists_lieGroup_parabolic_compact_intersection
       refine ⟨y, ?_⟩
       change y ≫ (F.arrow ≫ L.arrow).hom.hom = z ≫ L.arrow.hom.hom
       rw [Grp.comp_hom_hom, ← Category.assoc, hy]
-  let F₀ (U : Subgroup (pt ⟶ G.X)) : Prop := ∃ (n : ℕ) (c : ChartedSpace (Fin n → ℝ) U),
-      let := c
-      LieGroup 𝓘(ℝ, Fin n → ℝ) ∞ U ∧
-        ContMDiff 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Model G) ∞ U.subtype ∧
-        ∀ x : U, Function.Injective (mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Model G) U.subtype x)
-  have h : F₀ Q.range := by
-    let c := embeddedImageChartedSpace (V := Model D) Q he.toIsEmbedding
-    exact ⟨realPointsDimension D.X.left, c, embeddedImage_lieGroup Q he.toIsEmbedding,
-      (embeddedImage_subtype_smoothEmbedding Q he.toIsEmbedding hQs hQd).2⟩
-  exact hRange ▸ h
+  have hq : IsClosedImmersion q.hom.hom.left := by
+    change IsClosedImmersion (F.arrow.hom.hom.left ≫ L.arrow.hom.hom.left)
+    infer_instance
+  exact hRange ▸ exists_lieGroup_realGroupHom_range q hq
+
+/-- The inverse image of a subgroup under a subgroup inclusion is
+topologically isomorphic to the intersection in the ambient group.
+
+Blueprint: unitary_shimura.normalized_induction_stages
+-/
+def subgroupComapSubtypeInfEquiv {G : Type*} [Group G] [TopologicalSpace G]
+    (B L : Subgroup G) : B.comap L.subtype ≃ₜ* ↥(B ⊓ L) :=
+  { (MulEquiv.subgroupCongr (Subgroup.inf_subgroupOf_right B L).symm).trans
+      (Subgroup.subgroupOfEquivOfLe inf_le_right) with
+    continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+    continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
 
 end Langlands.RealCoveringGroups

@@ -1,5 +1,3 @@
-# Section 8. Reduction to real infinitesimal character: outstanding assertions
+# Section 8. Induction hypotheses
 
-[Section catalogue](../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md)
-
-- [Reduction of the Unitary Shimura Correspondence to Real Parameters](complex_parameter_reduction.md) — outstanding.
+The reduction to real parameters uses (8.2)(a) and (8.3)(a) as hypotheses. The formal proposition also assumes the correspondence at real parameters for the prescribed nonsplit factors. [Proposition 8.1](../../../paper/08.md) · [Conditional reduction](../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/complex_parameter_reduction.md) · [Supporting results](../../../nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/topics.md).

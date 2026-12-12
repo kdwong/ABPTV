@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalEndpointCommutatorAssembly
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootDatumComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoweightRootDatumPairing
@@ -21,29 +22,22 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-local instance endpointBundleOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) :=
-  ⟨G.X.hom⟩
-local instance endpointBundleGrp (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance endpointBundleSmooth (G : Grp (Over (Spec R))) [h : Smooth G.X.hom] :
-    Smooth (G.X.left ↘ Spec R) := h
-local instance endpointBundleTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
-local instance endpointBundleCharts (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (S ⟶ G.X) :=
-  realPointsChartedSpace G.X.left
+abbrev endpointBundleOver := fun G ↦ @RealGroupPoints.over G
+abbrev endpointBundleGrp := fun G ↦ @RealGroupPoints.groupObject G
+abbrev endpointBundleSmooth := fun G ↦ @RealGroupPoints.smooth G
+abbrev endpointBundleTopology := fun G ↦ @RealGroupPoints.topology G
+abbrev endpointBundleCharts := fun G ↦ @RealGroupPoints.charts G
+attribute [local instance] endpointBundleOver endpointBundleGrp endpointBundleSmooth
+  endpointBundleTopology endpointBundleCharts
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-local instance endpointBundleLie (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : LieGroup (Chart G) ∞ (S ⟶ G.X) := realPoints_lieGroup G.X.left
-local instance endpointBundleT2 (G : Grp (Over (Spec R))) [IsAffine G.X.left] :
-    T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left
+abbrev endpointBundleLie := fun G ↦ @RealGroupPoints.lieGroup G
+abbrev endpointBundleT2 := fun G ↦ @RealGroupPoints.hausdorff G
+attribute [local instance] endpointBundleLie endpointBundleT2
 local instance endpointBundleFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
     [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
   infer_instance
-local instance endpointBundleMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 variable (G : Grp (Over (Spec R))) (A : Subobject G)
 variable [IsAffine G.X.left] [Smooth G.X.hom]

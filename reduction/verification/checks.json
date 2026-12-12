@@ -1,0 +1,200 @@
+{
+  "baseline_default_build": {
+    "status": "running",
+    "log": "prop81-immutable-full-recovered.log"
+  },
+  "baseline_python": {
+    "status": "completed",
+    "log": "baseline-tests-final.log",
+    "exit_code": 0,
+    "started": "2026-11-23T11:29:43.468252+00:00",
+    "ended": "2026-11-23T11:32:10.643781+00:00",
+    "log_sha256": "262807cae00e84a9b390d155a637aa33256441b487b2adc67c82dcd80d979710",
+    "summary": "112 passed in 144.34s (0:02:24)"
+  },
+  "experimental_python": {
+    "status": "completed",
+    "log": "prop81-common-filtration-tests.log",
+    "exit_code": 0,
+    "started": "2026-11-23T22:55:22.462027+00:00",
+    "ended": "2026-11-23T22:56:10.915295+00:00",
+    "log_sha256": "c790fa3d790643f92ed32e5fbbe8ee21bd0c33d1a40f18b053536a450a03805f",
+    "summary": "112 passed in 47.08s"
+  },
+  "baseline_lint": {
+    "status": "completed",
+    "log": "baseline-lint.log",
+    "exit_code": 1,
+    "started": "2026-11-23T11:21:19.900400+00:00",
+    "ended": "2026-11-23T11:21:41.283094+00:00",
+    "log_sha256": "b072d92596f27bff09006a44d5926d12e57502d09a38a23d3955e7233d3bcd57"
+  },
+  "experimental_lint": {
+    "status": "completed",
+    "log": "prop81-complete-section-design.log",
+    "exit_code": 1,
+    "started": "2026-11-23T22:38:46.499970+00:00",
+    "ended": "2026-11-23T22:38:50.320316+00:00",
+    "log_sha256": "a7e4a912eea0537254ca39278c7c712b82a47acdfef4d99f31026cbcbb245aa0"
+  },
+  "baseline_knowledge": {
+    "status": "completed",
+    "log": "baseline-knowledge.log",
+    "exit_code": 0,
+    "started": "2026-11-23T11:21:50.469697+00:00",
+    "ended": "2026-11-23T11:27:42.415954+00:00",
+    "log_sha256": "a98b58df3e4932a31e47a5678901eefcb1d28cf65da1c639e73626ea1422a47b",
+    "summary": "0 error(s), 134 warning(s)"
+  },
+  "experimental_knowledge": {
+    "status": "completed",
+    "log": "prop81-common-filtration-knowledge.log",
+    "exit_code": 0,
+    "started": "2026-11-23T22:55:22.351771+00:00",
+    "ended": "2026-11-23T23:00:03.804830+00:00",
+    "log_sha256": "1777cbf18dd6d3b61080715abfb8ac623615cd24db0cb0006337b4a59a647401",
+    "summary": "0 error(s), 133 warning(s)"
+  },
+  "baseline_reverse_references": {
+    "status": "completed",
+    "log": "baseline-reverse.log",
+    "exit_code": 0,
+    "started": "2026-11-23T11:21:50.453969+00:00",
+    "ended": "2026-11-23T11:27:35.045463+00:00",
+    "log_sha256": "e1ecc4ed6e741913f200a5234ab5be4f296f665b1648f423179b6589015f5d1c",
+    "summary": "5176 ok, 115 md-only, 406 lean-only, 0 cross-mismatch."
+  },
+  "experimental_reverse_references": {
+    "status": "completed",
+    "log": "prop81-common-filtration-reverse.log",
+    "exit_code": 0,
+    "started": "2026-11-23T22:55:22.615126+00:00",
+    "ended": "2026-11-23T22:59:58.398033+00:00",
+    "log_sha256": "5d6cadc4fcaab839084684ba1cdb172b4a856f59b7b89c8a5360b53f0a0af2c2",
+    "summary": "5104 ok, 115 md-only, 406 lean-only, 0 cross-mismatch."
+  },
+  "baseline_principal_sources": {
+    "status": "completed",
+    "log": "principal-immutable-retry.log",
+    "exit_code": 0,
+    "started": "2026-11-23T12:16:29.497563+00:00",
+    "ended": "2026-11-23T12:23:03.120536+00:00",
+    "log_sha256": "e75c0918756c6475e8eb0acd7279b6b20edb756ceb30f578edabc6b3ad6767ce"
+  },
+  "experimental_principal_sources": {
+    "status": "completed",
+    "log": "principal-reconstructed.log",
+    "exit_code": 0,
+    "started": "2026-11-23T12:16:29.504473+00:00",
+    "ended": "2026-11-23T12:37:28.879733+00:00",
+    "log_sha256": "14c3c9e6753c800a0416ebbe653cee6165357f8495931775c4d0c0a75a7ce358"
+  },
+  "differentiability_structures": {
+    "status": "completed",
+    "log": "regularity-certificates.log",
+    "exit_code": 0,
+    "started": "2026-11-23T12:04:16.882290+00:00",
+    "ended": "2026-11-23T12:04:57.679847+00:00",
+    "log_sha256": "be64ef5435bea86dc30c3d490ce91a45497021cf1333f52219bc7bcb91fe7be2"
+  },
+  "real_point_structures": {
+    "status": "completed",
+    "log": "real-group-agreement-scope.log",
+    "exit_code": 0,
+    "started": "2026-11-23T12:41:19.545206+00:00",
+    "ended": "2026-11-23T12:42:07.513450+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "real_point_application_modules": {
+    "status": "completed",
+    "log": "real-group-module-sample.log",
+    "exit_code": 0,
+    "started": "2026-11-23T12:46:23.954697+00:00",
+    "ended": "2026-11-23T12:50:04.848664+00:00",
+    "log_sha256": "aa1073f531899b94750108f294b5ebf77d13e15cf1bf29985b9d7b50a7f16490"
+  },
+  "differentiation_and_integral_curves": {
+    "status": "completed",
+    "log": "foundations-integral-differential.log",
+    "exit_code": 0,
+    "started": "2026-11-23T13:04:21.444379+00:00",
+    "ended": "2026-11-23T13:06:15.349208+00:00",
+    "log_sha256": "b291307a25666c1106603641ebecbfd49dd6053edf5a637992cc33c93fdeb3ef"
+  },
+  "published_section_8_tactic_without_file_operations": {
+    "status": "completed",
+    "log": "section8-source-step.log",
+    "exit_code": 0,
+    "started": "2026-11-23T12:39:48.074788+00:00",
+    "ended": "2026-11-23T12:40:05.276976+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "archived_section_8_identity_environment": {
+    "status": "completed",
+    "log": "reference-section8-identity.log",
+    "exit_code": 0,
+    "started": "2026-11-23T14:26:58.086549+00:00",
+    "ended": "2026-11-23T14:27:26.216452+00:00",
+    "log_sha256": "567d61e33cb860ec0fcec1a8af1ae353a890479fa6f92fdb3860c915fb3507ee"
+  },
+  "verified_compact_semisimplicity": {
+    "status": "completed",
+    "log": "semisimple-compact-lifting-and-constituent.log",
+    "exit_code": 0,
+    "started": "2026-11-23T14:37:01.061430+00:00",
+    "ended": "2026-11-23T14:43:20.732688+00:00",
+    "log_sha256": "f5e10f8ed3637d0f3ad2f4a04443162ecacf410bb8763556faa73ce2c3d38ca6"
+  },
+  "verified_original_compact_constituent_source": {
+    "status": "completed",
+    "log": "semisimple-distinguished-exact-source.log",
+    "exit_code": 0,
+    "started": "2026-11-23T14:57:04.437294+00:00",
+    "ended": "2026-11-23T14:58:41.965513+00:00",
+    "log_sha256": "8ee0fce17e6f84f5d35d41b35d39ce122e7167f23e68f5babf4ac2b7dc9ca795"
+  },
+  "verified_rank_one_moments_with_documentation": {
+    "status": "completed",
+    "log": "rank-one-restored-comments-final.log",
+    "exit_code": 0,
+    "started": "2026-11-23T14:57:04.431418+00:00",
+    "ended": "2026-11-23T14:58:49.729124+00:00",
+    "log_sha256": "9e73964095165849e9b00492a5912602d14790e9381f3e8d93f25649a7b4bb39"
+  },
+  "algebraic_theta_theorem_14_2": {
+    "status": "completed",
+    "log": "algebraic-theta-paper.log",
+    "exit_code": 0,
+    "started": "2026-11-23T14:18:20.015201+00:00",
+    "ended": "2026-11-23T14:19:28.317168+00:00",
+    "log_sha256": "a07556480ed3554caa8ba6c505998867835f5766814f34555c4a681076bb831c"
+  },
+  "algebraic_action_generators": {
+    "status": "completed",
+    "log": "algebraic-joint-generators-conversion-hc.log",
+    "exit_code": 0,
+    "started": "2026-11-23T14:41:01.129024+00:00",
+    "ended": "2026-11-23T14:42:01.756819+00:00",
+    "log_sha256": "0b3391c12031417b73b038cd777af8885fb9415431af731f70e9000473f999cb"
+  },
+  "experimental_default_build": {
+    "status": "running",
+    "log": "reconstructed-current-full-5.log"
+  },
+  "full_build_of_final_sources": {
+    "status": "pending",
+    "latest_attempt": "reconstructed-current-full-5",
+    "mathematical_source_sha256": "ac3420cf0145907b20b3b4b4dc29eee9d99d54ee18b159dea4410f5ed8606ae0"
+  },
+  "design_findings": {
+    "original": 43,
+    "experimental": 43,
+    "added": {},
+    "removed": {}
+  },
+  "superseded_default_builds": {
+    "baseline-build": "The evolving source tree changed during the initial warm-up. The immutable baseline build supersedes it.",
+    "reconstructed-build": "The experimental build was restarted when the two real-point modules were introduced into its import graph.",
+    "reconstructed-current-full-4": "This run reported a timeout in the earlier class-action proof. The revised proof passed its complete module check. The obsolete run was stopped for verification of the revised edition."
+  }
+}

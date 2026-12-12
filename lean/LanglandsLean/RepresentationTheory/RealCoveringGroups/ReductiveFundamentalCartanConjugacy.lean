@@ -17,10 +17,6 @@ open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-local instance reductiveFundamentalConjugacyRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance reductiveFundamentalConjugacyTangentFinite
     {G E : Type*} [Group G] [TopologicalSpace G]

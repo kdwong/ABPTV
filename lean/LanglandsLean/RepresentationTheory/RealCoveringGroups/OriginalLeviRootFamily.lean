@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviNormalizedRootData
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneLieHom
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCoverIntersections
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
 
 /-! # Restriction of the original normalized root family to the Levi -/
@@ -17,9 +17,6 @@ local notation "S" => RealCoveringGroup.RealSL 2
 local notation "ISL" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "s" => SpecialLinear.sl (Fin 2) ℝ
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [Group G] [TopologicalSpace G] [ChartedSpace E G] :

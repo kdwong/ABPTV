@@ -31,9 +31,6 @@ local instance compactNecessityTensorRealModule : Module ℝ (V ⊗[ℂ] F) :=
   Module.restrictScalars ℝ ℂ _
 local instance compactNecessityTensorScalarTower : IsScalarTower ℝ ℂ (V ⊗[ℂ] F) :=
   IsScalarTower.restrictScalars ℝ ℂ _
-local instance compactNecessityRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in

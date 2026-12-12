@@ -20,10 +20,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance commonBorelBaseCartanRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 local instance commonBorelBaseCartanFiniteDimensional
     {EE E : Type*} [NormedAddCommGroup EE] [NormedSpace ℝ EE]
@@ -136,15 +132,6 @@ theorem commonBorel_logarithms_eq_through_original_base_cartan
   let : Finite R.ker := by rw [R.ker_eq_bot_iff.mpr hRi]; infer_instance
   have hdi : Function.Injective di := injective_mfderiv_of_finite_ker B.subtype hBi
   have hji : Function.Injective j := hdP₁.comp hdi
-  have hRd : Function.Injective (LieGroups.homLieDifferential
-      (I := I₁) (J := 𝓘(ℝ, A)) R) := injective_mfderiv_of_finite_ker R hR
-  let RB := R.comp (P₁.comp B.subtype)
-  have hRB : ContMDiff IB 𝓘(ℝ, A) ∞ RB := hR.comp (hP₁.comp hBi)
-  have hRBd : Function.Injective (LieGroups.homLieDifferential
-      (I := IB) (J := 𝓘(ℝ, A)) RB) := by
-    rw [LieGroups.homLieDifferential_comp (P₁.comp B.subtype) R (hP₁.comp hBi) hR,
-      LieGroups.homLieDifferential_comp B.subtype P₁ hBi hP₁]
-    exact hRd.comp (hdP₁.comp hdi)
   have hc₁ : di₁.comp dq₁ =
       (LieGroups.homLieDifferential (I := I) (J := I₁) P₁).comp
         (LieGroups.homLieDifferential (I := IB) (J := I) B.subtype) := by
@@ -160,7 +147,7 @@ theorem commonBorel_logarithms_eq_through_original_base_cartan
   have hl₁ : ContMDiff IB 𝓘(ℝ, V₁) ∞ (fun b ↦ (l₁ b).toAdd) := hlog₁.comp hq₁
   have hl₂ : ContMDiff IB 𝓘(ℝ, V₂) ∞ (fun b ↦ (l₂ b).toAdd) := hlog₂.comp hq₂
   apply originalBorel_vectorCharacters_eq_of_cartan_differentials IB
-    RB hRB hRBd j hji a₁ H₁ himage l₁ l₂ hl₁ hl₂ F
+    j hji a₁ H₁ himage l₁ l₂ hl₁ hl₂ F
   intro Y hY
   let X : a₁ := ⟨j Y, hY⟩
   have hv₁ : di₁ (dq₁ Y) = (X : GroupLieAlgebra I₁ G₁) :=

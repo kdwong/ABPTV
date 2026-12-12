@@ -85,59 +85,5 @@ theorem exists_equiv_factorCartan_constituents_of_lifted_conj
     (irreducible_comp_surjective_iff (e x).toMonoidHom (e x).surjective τ).mpr inferInstance
   exact ⟨x, ⟨(T x).ofBijective ((IsIrreducible.bijective_or_eq_zero _).resolve_right hx)⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- On a finite covered compact Cartan, a subgroup containing the
-distinguished kernel element is normal if the base is abelian.
-Any two irreducible constituents of the restricted irreducible
-ambient coefficient are related by ambient Cartan conjugation.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-theorem exists_equiv_coveredCartan_constituents_of_conj
-    {G E U V W : Type*} [Group G] [Group E] [Finite E]
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup W] [Module ℂ W]
-    (D : RealCoveringGroup.AlgebraicDoubleCover G E) (hc : ∀ x y : G, Commute x y)
-    (N : Subgroup E) (hz : D.z ∈ N)
-    (ρ : Representation ℂ E V) [IsIrreducible ρ]
-    (τ : Representation ℂ N U) [IsIrreducible τ]
-    (σ : Representation ℂ N W) [IsIrreducible σ]
-    (f : IntertwiningMap τ (ρ.comp N.subtype)) (hf : Function.Injective f)
-    (g : IntertwiningMap σ (ρ.comp N.subtype)) (hg : Function.Injective g) :
-    ∃ (x : E) (e : N ≃* N), (∀ n : N, (e n : E) = x⁻¹ * (n : E) * x) ∧
-      Nonempty (Representation.Equiv (τ.comp e.toMonoidHom) σ) := by
-  classical
-  have hn (x n : E) (hn : n ∈ N) : x * n * x⁻¹ ∈ N := by
-    let k := x * n * x⁻¹ * n⁻¹
-    have hk : D.proj k = 1 := by
-      simp only [k, map_mul, map_inv, (hc (D.proj x) (D.proj n)).eq]
-      rw [mul_assoc (D.proj n), mul_inv_cancel, mul_one, mul_inv_cancel]
-    have hkn : k ∈ N := by
-      rcases (D.kernel_iff k).mp hk with h | h
-      · rw [h]; exact N.one_mem
-      · exact h.symm ▸ hz
-    have hknn : k * n = x * n * x⁻¹ := by simp [k, mul_assoc]
-    exact hknn ▸ N.mul_mem hkn hn
-  let c (x : E) : N →* N :=
-    ((MulAut.conj x⁻¹).toMonoidHom.comp N.subtype).codRestrict N (fun n ↦ hn _ n n.property)
-  have hc' (x : E) (n : N) : (c x n : E) = x⁻¹ * (n : E) * x := by
-    change x⁻¹ * (n : E) * (x⁻¹)⁻¹ = _
-    rw [inv_inv]
-  let e (x : E) : N ≃* N :=
-    { c x with
-      invFun := c x⁻¹
-      left_inv := fun n ↦ Subtype.ext (by
-        change (c x⁻¹ (c x n) : E) = n
-        rw [hc', hc']
-        simp [mul_assoc])
-      right_inv := fun n ↦ Subtype.ext (by
-        change (c x (c x⁻¹ n) : E) = n
-        rw [hc', hc']
-        simp [mul_assoc]) }
-  have he (x : E) (n : N) : (e x n : E) = x⁻¹ * (n : E) * x := hc' x n
-  obtain ⟨x, h⟩ :=
-    exists_equiv_factorCartan_constituents_of_lifted_conj N.subtype e he ρ τ σ f hf g hg
-  exact ⟨x, e x, he x, h⟩
 
 end Langlands.RealCoveringGroups

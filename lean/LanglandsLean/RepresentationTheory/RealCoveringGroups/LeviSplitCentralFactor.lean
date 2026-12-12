@@ -4,6 +4,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupInductionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCentralPrincipalSeries
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-! # The positive split central factor of the Levi -/
 
@@ -16,32 +18,8 @@ namespace Langlands.RealCoveringGroups
 
 local notation "Chart" E:arg => 𝓘(ℝ, E)
 
-/-- The self chart of the real vector space, with its additive group written
-multiplicatively. -/
-abbrev realVectorGroupChartedSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    ChartedSpace V (Multiplicative V) :=
-  inferInstanceAs (ChartedSpace V V)
+attribute [local instance] realVectorGroupChartedSpace realVectorGroupLieGroup
 
-attribute [local instance] realVectorGroupChartedSpace
-
-/-- Addition and negation in the real vector space give the Lie group
-operations in multiplicative notation. -/
-theorem realVectorGroupLieGroup (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    LieGroup (Chart V) ∞ (Multiplicative V) :=
-  { toContMDiffMul :=
-      { toIsManifold := inferInstanceAs (IsManifold (Chart V) ∞ V)
-        contMDiff_mul := by
-          change ContMDiff ((Chart V).prod (Chart V)) (Chart V) ∞
-            (fun x : V × V ↦ x.1 + x.2)
-          rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-          exact (contDiff_fst.add contDiff_snd).contMDiff }
-    contMDiff_inv := show ContMDiff (Chart V) (Chart V) ∞ (fun x : V ↦ -x) from
-      contDiff_neg.contMDiff }
-
-attribute [local instance] realVectorGroupLieGroup
-
-local instance : ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem mfderiv_lieGroupExp_comp_linear_at_zero
@@ -69,101 +47,6 @@ private theorem mfderiv_lieGroupExp_comp_linear_at_zero
     exact congrArg (lieGroupExp (I := Chart E) (G := G)) (map_smul s t X)
   rw [he, mfderiv_lieGroupExp_smul_zero, hγD] at h
   exact h.symm
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- The restriction of the positive Cartan exponential to the split
-centre lifts through the Levi Borel inclusion. Its logarithm is the
-inclusion of the central coordinates, and its adjoint traces vanish.
-
-Blueprint: unitary_shimura.split_central_character_unitarity
--/
-theorem exists_levi_splitCentralFactor
-    {EG EB G V : Type*}
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG] [CompleteSpace EG]
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB] [CompleteSpace EB]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    [Group G] [TopologicalSpace G] [T2Space G] [ChartedSpace EG G] [LieGroup (Chart EG) ∞ G]
-    (B : Subgroup G) [ChartedSpace EB B] [LieGroup (Chart EB) ∞ B]
-    (hB : ContMDiff (Chart EB) (Chart EG) ∞ B.subtype)
-    (Z : Submodule ℝ V) (c : Z →ₗ[ℝ] GroupLieAlgebra (Chart EG) G)
-    (p : Multiplicative Z →* G)
-    (hp : ∀ X : Z, p (Multiplicative.ofAdd X) = lieGroupExp (I := Chart EG) (c X))
-    (logA : B →* Multiplicative V)
-    (hlog : ContMDiff (Chart EB) (Chart V) ∞ (fun b ↦ (logA b).toAdd)) :
-    let dj := LieGroups.homLieHom B.subtype hB
-    Function.Injective dj →
-    c.range ≤ dj.toLinearMap.range →
-    (∀ X Y : Z, ⁅c X, c Y⁆ = 0) →
-    (∀ (Y : GroupLieAlgebra (Chart EB) B) (X : Z), dj Y = c X →
-      mfderiv (Chart EB) (Chart V) (fun b ↦ (logA b).toAdd) 1 Y = (X : V)) →
-    ∃ f : Multiplicative Z →* B,
-      B.subtype.comp f = p ∧ ContMDiff (Chart Z) (Chart EB) ∞ f ∧
-      ContMDiff (Chart Z) (Chart EG) ∞ p ∧
-      Function.Injective p ∧
-      (∀ X : GroupLieAlgebra (Chart Z) (Multiplicative Z),
-        LieGroups.homLieDifferential (I := Chart Z) (J := Chart EG) p X = c X) ∧
-      (∀ x : Multiplicative Z, (logA (f x)).toAdd = (x.toAdd : V)) ∧
-      ∀ X : GroupLieAlgebra (Chart Z) (Multiplicative Z),
-        LinearMap.trace ℝ _ (LieAlgebra.ad ℝ _ X) = 0 := by
-  intro dj hji hle hc hcartan
-  let s := (LinearEquiv.ofInjective dj.toLinearMap hji).symm.toLinearMap.comp
-    (c.codRestrict dj.toLinearMap.range fun X ↦ hle ⟨X, rfl⟩)
-  have hs (X : Z) : dj (s X) = c X := by
-    exact congrArg Subtype.val ((LinearEquiv.ofInjective dj.toLinearMap hji).apply_symm_apply
-      (c.codRestrict dj.toLinearMap.range (fun Y ↦ hle ⟨Y, rfl⟩) X))
-  have hmem (x : Multiplicative Z) : p x ∈ B := by
-    have he := lieGroupExp_naturality B.subtype hB (s x.toAdd)
-    change ((lieGroupExp (I := Chart EB) (s x.toAdd) : B) : G) =
-      lieGroupExp (I := Chart EG) (dj (s x.toAdd)) at he
-    rw [hs, ← hp x.toAdd] at he
-    exact he ▸ (lieGroupExp (I := Chart EB) (s x.toAdd) : B).property
-  let f := p.codRestrict B hmem
-  have hf (x : Multiplicative Z) : f x = lieGroupExp (I := Chart EB) (s x.toAdd) := by
-    apply Subtype.ext
-    exact (hp x.toAdd).trans ((congrArg (lieGroupExp (I := Chart EG) (G := G)) (hs x.toAdd)).symm.trans
-      (lieGroupExp_naturality B.subtype hB (s x.toAdd)).symm)
-  have hfs : ContMDiff (Chart Z) (Chart EB) ∞ f := by
-    have he : (f : Multiplicative Z → B) = fun x ↦ lieGroupExp (I := Chart EB) (s x.toAdd) :=
-      funext hf
-    rw [he]
-    let S : Z →ₗ[ℝ] EB := s
-    exact (contMDiff_lieGroupExp (I := Chart EB) (G := B)).comp
-      S.toContinuousLinearMap.contMDiff
-  have hlogs (x : Multiplicative Z) : (logA (f x)).toAdd = (x.toAdd : V) := by
-    rw [hf, vectorCharacter_lieGroupExp_eq_mfderiv (Chart EB) logA hlog]
-    exact hcartan _ _ (hs x.toAdd)
-  have hpi : Function.Injective p := by
-    intro x y h
-    have hxy : f x = f y := Subtype.ext h
-    exact Subtype.ext ((hlogs x).symm.trans ((congrArg (fun b ↦ (logA b).toAdd) hxy).trans (hlogs y)))
-  have hps : ContMDiff (Chart Z) (Chart EG) ∞ p := hB.comp hfs
-  let dp := LieGroups.homLieHom p hps
-  have hd (X : GroupLieAlgebra (Chart Z) (Multiplicative Z)) : dp X = c X := by
-    have he : (p : Multiplicative Z → G) = fun x ↦ lieGroupExp (I := Chart EG) (c x.toAdd) :=
-      funext fun x ↦ hp x.toAdd
-    change mfderiv (Chart Z) (Chart EG) p 1 X = c X
-    rw [he]
-    exact mfderiv_lieGroupExp_comp_linear_at_zero c X
-  refine ⟨f, rfl, hfs, hps, hpi, hd, hlogs, ?_⟩
-  have hdi : Function.Injective dp := by
-    intro x y hxy
-    rw [hd, hd] at hxy
-    have hh := hji ((hs x).trans (hxy.trans (hs y).symm))
-    exact Subtype.ext ((hcartan _ x (hs x)).symm.trans
-      ((congrArg (mfderiv (Chart EB) (Chart V) (fun b ↦ (logA b).toAdd) 1) hh).trans
-        (hcartan _ y (hs y))))
-  intro X
-  have hzero : LieAlgebra.ad ℝ (GroupLieAlgebra (Chart Z) (Multiplicative Z)) X = 0 := by
-    ext Y
-    change ⁅X, Y⁆ = 0
-    apply hdi
-    calc
-      dp ⁅X, Y⁆ = ⁅dp X, dp Y⁆ := dp.map_lie X Y
-      _ = ⁅c X, c Y⁆ := by rw [hd X, hd Y]
-      _ = 0 := hc X Y
-      _ = dp 0 := (map_zero dp).symm
-  rw [hzero, map_zero]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The positive Cartan exponential on central coordinates factors
@@ -275,26 +158,27 @@ theorem exists_levi_splitCentral_covering_coordinate
   have hdi : Function.Injective (LieGroups.homLieHom p hp) := by
     change Function.Injective (LieGroups.homLieHom p hp).toLinearMap
     rwa [hd]
-  have hExp (X : Z) : (i.comp p) (Multiplicative.ofAdd X) =
-      lieGroupExp (I := Chart EG) (cG X) :=
-    (hpG X).trans (hpos (X : V))
-  have habelian (X Y : Z) : ⁅cG X, cG Y⁆ = 0 := by
-    let di := LieGroups.homLieHom i hi
-    have hX : di (c X) = cG X := hc X
-    have hY : di (c Y) = cG Y := hc Y
-    have hcz : c Y ∈ LieAlgebra.center ℝ (GroupLieAlgebra (Chart EL) L) := by
-      change c Y ∈ (LieAlgebra.center ℝ (GroupLieAlgebra (Chart EL) L)).toSubmodule
-      rw [← hcR]
-      exact ⟨Y, rfl⟩
-    have hzero : ⁅c X, c Y⁆ = 0 :=
-      (LieModule.mem_maxTrivSubmodule ℝ _ _ _).mp hcz (c X)
-    rw [← hX, ← hY, ← di.map_lie, hzero, map_zero]
-  obtain ⟨f, hf, _, _, _, _, hlogs, htrace⟩ :=
-    exists_levi_splitCentralFactor B hB Z cG (i.comp p) hExp logA hlog hji hle habelian hcartan
-  refine ⟨p, hp, hpi, hdi, hd.symm ▸ hcR, hpG, f, hf, ?_, htrace⟩
-  intro z y hy
-  have hyf : y = f z := Subtype.ext (hy.trans (DFunLike.congr_fun hf z).symm)
-  exact hyf.symm ▸ hlogs z
+  let s := (LinearEquiv.ofInjective dj.toLinearMap hji).symm.toLinearMap.comp
+    (cG.codRestrict dj.toLinearMap.range fun X ↦ hle ⟨X, rfl⟩)
+  have hs (X : Z) : dj (s X) = cG X :=
+    congrArg Subtype.val ((LinearEquiv.ofInjective dj.toLinearMap hji).apply_symm_apply
+      (cG.codRestrict dj.toLinearMap.range (fun Y ↦ hle ⟨Y, rfl⟩) X))
+  obtain ⟨f, _, hfExp, hfG⟩ := exists_levi_splitCentralExponential_of_positiveCartan
+    B.subtype hB B.subtype_injective Z s v positive hposi hpos hs
+  have hf : B.subtype.comp f = i.comp p :=
+    MonoidHom.ext fun x ↦ (hfG x.toAdd).trans (hpG x.toAdd).symm
+  refine ⟨p, hp, hpi, hdi, hd.symm ▸ hcR, hpG, f, hf, ?_, ?_⟩
+  · intro z y hy
+    have hyf : y = f z := Subtype.ext (hy.trans (DFunLike.congr_fun hf z).symm)
+    rw [hyf, show f z = _ from hfExp z.toAdd, vectorCharacter_lieGroupExp_eq_mfderiv (Chart EB) logA hlog]
+    exact hcartan _ _ (hs z.toAdd)
+  · let : CompleteSpace Z := FiniteDimensional.complete ℝ Z
+    let : IsLieAbelian (GroupLieAlgebra (Chart Z) (Multiplicative Z)) := realVectorGroup_isLieAbelian Z
+    intro X
+    have hzero : LieAlgebra.ad ℝ (GroupLieAlgebra (Chart Z) (Multiplicative Z)) X = 0 := by
+      ext Y
+      exact trivial_lie_zero _ _ X Y
+    rw [hzero, map_zero]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The positive split central group has trivial inverse image of the
@@ -325,55 +209,11 @@ theorem comap_cartanFixedSubgroup_eq_bot_of_antifixed_exponential
     change lieGroupExp (I := Chart E)
       (LieGroups.homLieDifferential (I := Chart E) (J := Chart E) θ.toMonoidHom (c x.toAdd)) = _
     rw [hanti x.toAdd, hp, map_neg]
-  have h := congrArg Multiplicative.toAdd (hpi (hfix.symm.trans hneg))
-  change x.toAdd = -x.toAdd at h
-  have ha : (2 : ℝ) • x.toAdd = 0 := by
-    calc
-      _ = x.toAdd + x.toAdd := two_smul ℝ _
-      _ = x.toAdd + -x.toAdd := congrArg (fun y ↦ x.toAdd + y) h
-      _ = 0 := add_neg_cancel _
-  exact (smul_eq_zero.mp ha).resolve_left (by norm_num)
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- For the central vector group with the identity logarithm, the
-distinguished constituent is unitary precisely when the restriction
-of the full parameter to the centre is purely imaginary.
-
-Blueprint: unitary_shimura.split_central_character_unitarity
--/
-theorem splitCentralVectorGroup_distinguished_and_unitarity_iff
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    (Z : Submodule ℝ V) (ν : V →ₗ[ℝ] ℂ) :
-    let C := Multiplicative Z
-    let B : Subgroup C := ⊤
-    let K : Subgroup C := ⊥
-    let m : C →* K := 1
-    let logA := MonoidHom.id C
-    let σ := normalizedInducingRepresentation (m.comp B.subtype) (logA.comp B.subtype)
-      (Representation.trivial ℂ K ℂ) ∅
-      (ν.comp Z.subtype)
-    let P := smoothFiniteCoinducedSubrepresentation (Chart Z) K.subtype B.subtype σ
-    let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
-    let d := differentiatedInducedAction (I := Chart Z) K.subtype B.subtype σ
-    let μ := Representation.trivial ℂ K ℂ
-    HasDistinguishedJointTypeSubquotient μ P.toRepresentation d ∧
-      (IsUnitarizableDistinguishedConstituent P.toRepresentation d μ ↔
-        ∀ X : Z, (ν (X : V)).re = 0) := by
-  intro C B K m logA σ P instP d μ
-  let : CompleteSpace Z := FiniteDimensional.complete ℝ Z
-  let : IsTopologicalGroup C := topologicalGroup_of_lieGroup (Chart Z) ∞
-  let : ChartedSpace (Fin 0 → ℝ) K := ChartedSpace.ofDiscreteTopology
-  have hs : ContMDiff (Chart Z) (Chart Z) ∞ (fun x : C ↦ (logA x).toAdd) :=
-    contMDiff_id (I := Chart Z) (M := Z)
-  have hd : Function.Surjective (mvfderiv (Chart Z) (fun x : C ↦ (logA x).toAdd) (1 : C)) := by
-    change Function.Surjective (mfderiv (Chart Z) (Chart Z) (id : Z → Z) 0)
-    rw [mfderiv_id]
-    exact fun X ↦ ⟨X, rfl⟩
-  have hK (k : K) : K.subtype k = 1 := k.property
-  have hB : Function.Surjective B.subtype := fun x ↦ ⟨⟨x, Subgroup.mem_top x⟩, rfl⟩
-  exact splitCentralPrincipalSeries_distinguished_and_unitarity_iff_of_surjective
-    (Chart Z) (Chart (Fin 0 → ℝ)) B.subtype hB K.subtype hK m logA hs hd (ν.comp Z.subtype)
+  let : IsAddTorsionFree Z := IsAddTorsionFree.of_isTorsionFree ℝ Z
+  let : IsMulTorsionFree (Multiplicative Z) := inferInstance
+  have hxinv : x = x⁻¹ := hpi (hfix.symm.trans hneg)
+  apply (pow_eq_one_iff_left (a := x) (by decide : (2 : ℕ) ≠ 0)).mp
+  rw [pow_two, ← mul_inv_cancel x, ← hxinv]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in
@@ -429,78 +269,14 @@ theorem splitCentralVectorGroup_normalizedPrincipalSeries_distinguished_and_unit
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in
-/-- The central vector factor has full Borel subgroup, trivial compact
-subgroup and retraction, and the ordinary vector logarithm. Its Borel
-normalization has empty root system.
+/-- On a split central vector group the Borel is the full group and the
+compact subgroup is trivial. The normalized logarithm is the identity
+in additive coordinates. The kernel of the trivial retraction is
+homeomorphic to the vector group.
 
 Blueprint: unitary_shimura.split_central_character_unitarity
 -/
-theorem splitCentralVectorGroup_normalizedInducingData
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    (Z : Submodule ℝ V) :
-    let C := Multiplicative Z
-    let B : Subgroup C := ⊤
-    let K : Subgroup C := ⊥
-    let : Fact (IsOpen (B : Set C)) := ⟨isOpen_univ⟩
-    let : ChartedSpace Z B := openSubgroupChartedSpace B
-    let : LieGroup (Chart Z) ∞ B := openSubgroupLieGroup (Chart Z) B
-    let : ChartedSpace (Fin 0 → ℝ) K := ChartedSpace.ofDiscreteTopology
-    let m : B →* ↥(B ⊓ K) := 1
-    let ℓ : B →* C := B.subtype
-    let b (x : C) : B := ⟨x, Subgroup.mem_top x⟩
-    let k (_ : C) : K := 1
-    (∀ X : GroupLieAlgebra (Chart Z) C,
-      LinearMap.trace ℝ _ (LieAlgebra.ad ℝ _ X) = 0) →
-    LieGroup (Chart (Fin 0 → ℝ)) ∞ K ∧
-    CompactSpace K ∧ Finite ↥(B ⊓ K) ∧
-    Continuous m ∧ (∀ z, m (Subgroup.inclusion inf_le_left z) = z) ∧
-    ContMDiff (Chart Z) (Chart Z) ∞ b ∧ ContMDiff (Chart Z) (Chart (Fin 0 → ℝ)) ∞ k ∧
-    (∀ x, (b x : C) * (k x : C) = x) ∧
-    ContMDiff (Chart Z) (Chart Z) ∞ (fun x ↦ (ℓ x).toAdd) ∧
-    ℓ.comp (Subgroup.inclusion (show B ⊓ K ≤ B from inf_le_left)) = 1 ∧
-    Function.Surjective (mfderiv (Chart Z) (Chart Z) (fun x ↦ (ℓ x).toAdd) 1) ∧
-    ∀ X : GroupLieAlgebra (Chart Z) B, LinearMap.trace ℝ _ (LieAlgebra.ad ℝ _ X) = 0 := by
-  intro C B K hB cB lB cK m ℓ b k htrace
-  let := hB
-  let := cB
-  let := lB
-  let := cK
-  let : DiscreteTopology K := Finite.instDiscreteTopology
-  let : LieGroup (Chart (Fin 0 → ℝ)) ∞ K :=
-    { toContMDiffMul :=
-        { toIsManifold := IsManifold.of_discreteTopology ∞
-          contMDiff_mul := contMDiff_of_discreteTopology }
-      contMDiff_inv := contMDiff_of_discreteTopology }
-  let : Subsingleton ↥(B ⊓ K) :=
-    ⟨fun x y ↦ Subtype.ext (x.property.2.trans y.property.2.symm)⟩
-  let O : TopologicalSpace.Opens C := ⟨(B : Set C), hB.out⟩
-  have hi : ContMDiff (Chart Z) (Chart Z) ∞ B.subtype :=
-    contMDiff_subtype_val (U := O)
-  have hb : ContMDiff (Chart Z) (Chart Z) ∞ b :=
-    (ContMDiff.subtypeVal_comp_iff O b).mp contMDiff_id
-  have hd : Function.Bijective (LieGroups.homLieDifferential
-      (I := Chart Z) (J := Chart Z) B.subtype) :=
-    bijective_homLieDifferential_openSubgroup (Chart Z) B
-  let e := LieEquiv.ofBijective (LieGroups.homLieHom B.subtype hi) hd
-  refine ⟨inferInstance, inferInstance, inferInstance, continuous_const,
-    fun _ ↦ Subsingleton.elim _ _, hb, contMDiff_const, ?_, hi, ?_, hd.surjective, ?_⟩
-  · intro x
-    change x * 1 = x
-    exact mul_one x
-  · apply MonoidHom.ext
-    intro z
-    exact z.property.2
-  · intro X
-    have h := htrace (e X)
-    rw [← LieAlgebra.conj_ad_apply, LinearMap.trace_conj'] at h
-    exact h
-
-/-- Normalized inducing data on the actual Borel and compact inverse
-images in a split central vector group.
-
-Blueprint: unitary_shimura.split_central_character_unitarity
--/
-theorem splitCentralVectorGroup_normalizedInducingData_of_eq
+theorem splitCentralVectorGroup_inducingData
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     (Z : Submodule ℝ V) (B K : Subgroup (Multiplicative Z))
     (hB : B = ⊤) (hK : K = ⊥) :
@@ -514,8 +290,6 @@ theorem splitCentralVectorGroup_normalizedInducingData_of_eq
     let ℓ : B →* C := B.subtype
     let b (x : C) : B := ⟨x, hB.symm ▸ Subgroup.mem_top x⟩
     let k (_ : C) : K := 1
-    (∀ X : GroupLieAlgebra (Chart Z) C,
-      LinearMap.trace ℝ _ (LieAlgebra.ad ℝ _ X) = 0) →
     LieGroup (Chart (Fin 0 → ℝ)) ∞ K ∧
     CompactSpace K ∧ Finite ↥(B ⊓ K) ∧
     Continuous m ∧ (∀ z, m (Subgroup.inclusion inf_le_left z) = z) ∧
@@ -523,13 +297,47 @@ theorem splitCentralVectorGroup_normalizedInducingData_of_eq
     ContMDiff (Chart Z) (Chart (Fin 0 → ℝ)) ∞ k ∧
     (∀ x, (b x : C) * (k x : C) = x ∧ m (b x) = 1) ∧
     ContMDiff (Chart Z) (Chart Z) ∞ (fun x ↦ (ℓ x).toAdd) ∧
+    ℓ.comp (Subgroup.inclusion (show B ⊓ K ≤ B from inf_le_left)) = 1 ∧
     Function.Surjective (mfderiv (Chart Z) (Chart Z) (fun x ↦ (ℓ x).toAdd) 1) ∧
-    ∀ X : GroupLieAlgebra (Chart Z) B, LinearMap.trace ℝ _ (LieAlgebra.ad ℝ _ X) = 0 := by
+    (∀ X : GroupLieAlgebra (Chart Z) B, LinearMap.trace ℝ _ (LieAlgebra.ad ℝ _ X) = 0) ∧
+    SimplyConnectedSpace m.ker ∧ LocallyPathConnectedSpace m.ker := by
   subst B
   subst K
-  intro C hO cB lB dK cK m ℓ b k htrace
-  obtain ⟨hLie, hCompact, hFinite, hm, hret, hb, hk, hBK, hℓ, _, hsurj, htr⟩ :=
-    splitCentralVectorGroup_normalizedInducingData Z htrace
-  exact ⟨hLie, hCompact, hFinite, hm, hret, hb, hk, fun x ↦ ⟨hBK x, rfl⟩, hℓ, hsurj, htr⟩
+  intro C hO cB lB dK cK m ℓ b k
+  let := hO
+  let := cB
+  let := lB
+  let := dK
+  let := cK
+  let : LieGroup (Chart (Fin 0 → ℝ)) ∞ (⊥ : Subgroup C) :=
+    { toContMDiffMul :=
+        { toIsManifold := IsManifold.of_discreteTopology ∞
+          contMDiff_mul := contMDiff_of_discreteTopology }
+      contMDiff_inv := contMDiff_of_discreteTopology }
+  have hsub (x : ↥((⊤ : Subgroup C) ⊓ ⊥)) : x.val = 1 := x.property.2
+  let : Subsingleton ↥((⊤ : Subgroup C) ⊓ ⊥) :=
+    ⟨fun x y ↦ Subtype.ext ((hsub x).trans (hsub y).symm)⟩
+  let B : Subgroup C := ⊤
+  let O : TopologicalSpace.Opens C := ⟨(B : Set C), hO.out⟩
+  have hi : ContMDiff (Chart Z) (Chart Z) ∞ B.subtype :=
+    contMDiff_subtype_val (U := O)
+  have hb : ContMDiff (Chart Z) (Chart Z) ∞ b :=
+    (ContMDiff.subtypeVal_comp_iff O b).mp contMDiff_id
+  have hd := bijective_homLieDifferential_openSubgroup (Chart Z) B
+  let e := LieEquiv.ofBijective (LieGroups.homLieHom B.subtype hi) hd
+  let : IsLieAbelian (GroupLieAlgebra (Chart Z) B) :=
+    (show Function.Injective e.toLieHom from e.injective).isLieAbelian (realVectorGroup_isLieAbelian Z)
+  let eB : B ≃ₜ C := Homeomorph.Set.univ C
+  let eKer : m.ker ≃ₜ C :=
+    ((Homeomorph.setCongr (show (m.ker : Set B) = Set.univ from
+      congrArg (fun S : Subgroup B ↦ (S : Set B)) MonoidHom.ker_one)).trans
+      (Homeomorph.Set.univ B)).trans eB
+  let : SimplyConnectedSpace C := inferInstanceAs (SimplyConnectedSpace Z)
+  let : LocallyPathConnectedSpace C := inferInstanceAs (LocallyPathConnectedSpace Z)
+  refine ⟨inferInstance, inferInstance, inferInstance, continuous_const, fun _ ↦ Subsingleton.elim _ _,
+    hb, contMDiff_const, fun x ↦ ⟨mul_one x, rfl⟩, hi, MonoidHom.ext hsub, hd.surjective, ?_,
+    eKer.toHomotopyEquiv.simplyConnectedSpace, eKer.isOpenEmbedding.locallyPathConnectedSpace⟩
+  intro X
+  rw [show LieAlgebra.ad ℝ _ X = 0 from LinearMap.ext fun Y ↦ trivial_lie_zero _ _ X Y, map_zero]
 
 end Langlands.RealCoveringGroups

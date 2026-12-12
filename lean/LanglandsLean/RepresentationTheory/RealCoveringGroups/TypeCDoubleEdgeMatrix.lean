@@ -21,9 +21,6 @@ private def secondLongGenerator : M₄ :=
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 private theorem rankTwo_brackets :
     ⁅firstLongGenerator, secondLongGenerator⁆ = 0 ∧
