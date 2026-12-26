@@ -11,7 +11,7 @@ statements agree with the current permanent sources.
 The permanent declarations `originalCovered_proposition1211` and
 `originalCovered_proposition1211_for_normalized_family` establish the original
 connected-cover assertion in classical or simply laced Cartan type.
-The type $B$ proof constructs Table 6; the final theorem does not retain
+The type $`B`$ proof constructs Table 6; the final theorem does not retain
 Table 6 as an additional hypothesis. All 100 tracked theorem and lemma
 statements were verified. The seven final axiom reports, including the three
 cases and the Clifford action correction, contain only `propext`,

@@ -23,8 +23,8 @@ conditions on the prescribed Lie homomorphism, the prescribed inverse-image
 Cartan, and the semisimple ambient Lie algebra.
 
 The test set uses the original Cartan roots, their root spaces and canonical
-coroots. The exceptional cases are type \(B_n\) with \(n\geq2\) odd and
-type \(G_2\). All other components use noncompact long imaginary roots and
+coroots. The exceptional cases are type $`B_n`$ with $`n\geq2`$ odd and
+type $`G_2`$. All other components use noncompact long imaginary roots and
 compact strictly short imaginary roots. Both signs are retained, lengths
 are compared only within one component, and the auxiliary ambient base
 is independent of the compact positive base specifying a highest weight.

@@ -32,40 +32,40 @@ tags:
 - linear-algebraic-groups
 ---
 
-# Hom Into Spec via Global Sections (\(\operatorname{Spec} \dashv \Gamma\) Adjunction)
+# Hom Into Spec via Global Sections ($`\mathrm{Spec}\thinspace \dashv \Gamma`$ Adjunction)
 
-Let \(R\) be a commutative ring and \(A\) a commutative \(R\)-algebra.
-For any scheme \(T\) over \(\operatorname{Spec} R\) (not necessarily
+Let $`R`$ be a commutative ring and $`A`$ a commutative $`R`$-algebra.
+For any scheme $`T`$ over $`\mathrm{Spec}\thinspace R`$ (not necessarily
 affine), there is a natural bijection of sets
 
-\[
-\operatorname{Hom}_{\mathsf{Sch}/\operatorname{Spec} R}(T,\, \operatorname{Spec} A)
-\;\;\simeq\;\;
-\operatorname{Hom}_{R\text{-Alg}}\bigl(A,\, \Gamma(T, \mathcal{O}_T)\bigr),
-\]
+$$
+\mathrm{Hom}_{\mathsf{Sch}/\mathrm{Spec}\thinspace R}(T,\thinspace \mathrm{Spec}\thinspace A)
+\thickspace\thickspace\simeq\thickspace\thickspace
+\mathrm{Hom}_{R\text{-Alg}}\bigl(A,\thinspace \Gamma(T, \mathcal{O}_T)\bigr),
+$$
 
-where the right-hand side gives \(\Gamma(T, \mathcal{O}_T)\) its
-canonical \(R\)-algebra structure via the structure morphism
-\(T \to \operatorname{Spec} R\). The bijection is natural in \(T\).
+where the right-hand side gives $`\Gamma(T, \mathcal{O}_T)`$ its
+canonical $`R`$-algebra structure via the structure morphism
+$`T \to \mathrm{Spec}\thinspace R`$. The bijection is natural in $`T`$.
 
 *Proof.*  
 This is the global-sections-versus-Spec adjunction, restricted to
-morphisms living over \(\operatorname{Spec} R\). Concretely, given
-\(f : T \to \operatorname{Spec} A\) over \(\operatorname{Spec} R\), the
+morphisms living over $`\mathrm{Spec}\thinspace R`$. Concretely, given
+$`f : T \to \mathrm{Spec}\thinspace A`$ over $`\mathrm{Spec}\thinspace R`$, the
 pullback on global sections gives
-\(f^\sharp : A = \Gamma(\operatorname{Spec} A, \mathcal{O}) \to \Gamma(T, \mathcal{O}_T)\)
-as an \(R\)-algebra hom. Conversely, given an \(R\)-algebra hom
-\(\varphi : A \to \Gamma(T, \mathcal{O}_T)\), the universal property of
-\(\operatorname{Spec}\) on the affine target gives a unique scheme
-morphism \(T \to \operatorname{Spec} A\) whose induced map on global
-sections is \(\varphi\); compatibility over \(\operatorname{Spec} R\)
-follows automatically because \(\varphi\) is \(R\)-linear.
+$`f^\sharp : A = \Gamma(\mathrm{Spec}\thinspace A, \mathcal{O}) \to \Gamma(T, \mathcal{O}_T)`$
+as an $`R`$-algebra hom. Conversely, given an $`R`$-algebra hom
+$`\varphi : A \to \Gamma(T, \mathcal{O}_T)`$, the universal property of
+$`\mathrm{Spec}`$ on the affine target gives a unique scheme
+morphism $`T \to \mathrm{Spec}\thinspace A`$ whose induced map on global
+sections is $`\varphi`$; compatibility over $`\mathrm{Spec}\thinspace R`$
+follows automatically because $`\varphi`$ is $`R`$-linear.
 
-Naturality in \(T\) is immediate: a morphism \(g : T' \to T\) sends an
-\(R\)-algebra hom \(A \to \Gamma(T, \mathcal{O}_T)\) to its composition
-with \(g^\sharp : \Gamma(T, \mathcal{O}_T) \to \Gamma(T', \mathcal{O}_{T'})\),
+Naturality in $`T`$ is immediate: a morphism $`g : T' \to T`$ sends an
+$`R`$-algebra hom $`A \to \Gamma(T, \mathcal{O}_T)`$ to its composition
+with $`g^\sharp : \Gamma(T, \mathcal{O}_T) \to \Gamma(T', \mathcal{O}_{T'})`$,
 matching the precomposition on the scheme-morphism side.  
-\(\square\)
+$`\square`$
 
 **Mathlib state.** This is `Spec ⊣ Γ` (`AlgebraicGeometry.ΓSpec.adjunction`
 or `Spec.adjunction` depending on the formulation). The "over

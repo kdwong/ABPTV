@@ -36,20 +36,21 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Equation (4.6) and the equality with the image of the source rotation following (4.7), p. 711. This auxiliary covering-lift theorem identifies the prescribed endpoints from actual curve or differential comparisons. It retains the endpoint membership needed to form the prescribed element and does not establish the algebraic-coroot comparison.
 
-Let $p:E\to G$ be the original central double cover, suppose that $p$ is a covering map, and denote its distinguished nonidentity kernel element by $\epsilon$. Let $q:U\to S$ be the given central double cover with distinguished kernel element $z_q$. Let $F:U\to E$ and $f:S\to G$ be group homomorphisms satisfying $p\circ F=f\circ q$, with $F$ continuous. Fix a subgroup $K\subseteq G$. Let $\eta:\mathbb R\to U$ and $\gamma:\mathbb R\to p^{-1}(K)$ be actual continuous curves based at the identity. Suppose the actual base-curve identity is
+Let $`p:E\to G`$ be the original central double cover, suppose that $`p`$ is a covering map, and denote its distinguished nonidentity kernel element by $`\epsilon`$. Let $`q:U\to S`$ be the given central double cover with distinguished kernel element $`z_q`$. Let $`F:U\to E`$ and $`f:S\to G`$ be group homomorphisms satisfying $`p\circ F=f\circ q`$, with $`F`$ continuous. Fix a subgroup $`K\subseteq G`$. Let $`\eta:\mathbb R\to U`$ and $`\gamma:\mathbb R\to p^{-1}(K)`$ be actual continuous curves based at the identity. Suppose the actual base-curve identity is
+
 $$
 p(\gamma(t))=f(q(\eta(t)))\quad(t\in\mathbb R).
 $$
 
-For the assertion about the prescribed root element, fix a subgroup $M\subseteq G$ and assume the actual membership $\gamma(\pi)\in p^{-1}(M)$.
+For the assertion about the prescribed root element, fix a subgroup $`M\subseteq G`$ and assume the actual membership $`\gamma(\pi)\in p^{-1}(M)`$.
 
-**Theorem.** One has $\gamma(t)=F(\eta(t))$ in the original total group for every $t$. Thus the existing prescribed root element has underlying value $F(\eta(\pi))$. If $(\eta(\pi))^2=z_q$, its square is $F(z_q)$, which is either $1$ or $\epsilon$. Under the explicit smooth-descent hypotheses of [[node:unitary_shimura.rank_one_cover_factorization|the factorization theorem]], the square equals $\epsilon$ in the smoothly nonfactoring case and $1$ in the smoothly factoring case.
+**Theorem.** One has $`\gamma(t)=F(\eta(t))`$ in the original total group for every $`t`$. Thus the existing prescribed root element has underlying value $`F(\eta(\pi))`$. If $`(\eta(\pi))^2=z_q`$, its square is $`F(z_q)`$, which is either $`1`$ or $`\epsilon`$. Under the explicit smooth-descent hypotheses of [[node:unitary_shimura.rank_one_cover_factorization|the factorization theorem]], the square equals $`\epsilon`$ in the smoothly nonfactoring case and $`1`$ in the smoothly factoring case.
 
-**Proof.** The two curves have the same projection and the same initial point. Covering-lift uniqueness on connected $\mathbb R$ proves equality. Evaluation at $\pi$ and the homomorphism identity prove the square formula. $\square$
+**Proof.** The two curves have the same projection and the same initial point. Covering-lift uniqueness on connected $`\mathbb R`$ proves equality. Evaluation at $`\pi`$ and the homomorphism identity prove the square formula. $`\square`$
 
-**Theorem.** Suppose, alternatively, that $G$ is a Hausdorff real Lie group without boundary, that the projected curves $p\circ\gamma$ and $f\circ q\circ\eta$ are smooth one-parameter subgroups, and that their actual derivatives at zero agree. Then the same conclusions hold without assuming the base-curve identity.
+**Theorem.** Suppose, alternatively, that $`G`$ is a Hausdorff real Lie group without boundary, that the projected curves $`p\circ\gamma`$ and $`f\circ q\circ\eta`$ are smooth one-parameter subgroups, and that their actual derivatives at zero agree. Then the same conclusions hold without assuming the base-curve identity.
 
-**Proof.** Uniqueness of smooth one-parameter subgroups gives equality of the projected curves from equality of their actual tangent generators. Apply the preceding theorem. $\square$
+**Proof.** Uniqueness of smooth one-parameter subgroups gives equality of the projected curves from equality of their actual tangent generators. Apply the preceding theorem. $`\square`$
 
 The endpoint equality is a conclusion, not an assumption. The base-curve identity, the source period, and the existence of the rank-one maps must still be established in the full root-rotation theorem.
 

@@ -1,6 +1,6 @@
 # ABPTV: results arranged by paper section
 
-[Numbered paper results and proof status](../../../../progress.html)
+[Numbered paper results and proof status](https://kdwong.github.io/ABPTV/progress.html)
 · [General prerequisites](00_prerequisites/topics.md)
 
 1. [Groups, coverings, and principal statements](01_introduction/topics.md)

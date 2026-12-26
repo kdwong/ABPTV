@@ -21,15 +21,15 @@ tags:
 
 # Linear Algebraic Groups
 
-A **linear algebraic group over a base scheme \(S\)** is, in the modern
+A **linear algebraic group over a base scheme $`S`$** is, in the modern
 sense (Milne, SGA 3), an
 [[node:affine_group_schemes.affine_group_scheme_definition|affine group scheme]]
-that is locally of finite type over \(S\). Equivalently, a closed
-subgroup scheme of some \(\operatorname{GL}_{n,S}\) (see
+that is locally of finite type over $`S`$. Equivalently, a closed
+subgroup scheme of some $`\mathrm{GL}_{n,S}`$ (see
 [[node:linear_algebraic_groups.embedding_theorem|the embedding theorem]]).
 
-When \(S = \operatorname{Spec} k\) for a field \(k\), this recovers the
-classical theory of linear algebraic groups over \(k\); when \(S\) is
+When $`S = \mathrm{Spec}\thinspace k`$ for a field $`k`$, this recovers the
+classical theory of linear algebraic groups over $`k`$; when $`S`$ is
 arbitrary, base change and descent considerations enter.
 
 ## Scope of this topic
@@ -46,15 +46,15 @@ infrastructure used throughout the Langlands roadmap:
 
 2. **Coordinate-ring duality.**
    [[node:affine_group_schemes.coordinate_rings_and_hopf_algebras|Coordinate rings and Hopf algebras]]
-   establishes that affine group schemes over \(S\) correspond to
-   commutative Hopf algebras over \(\Gamma(S, \mathcal{O}_S)\); the
+   establishes that affine group schemes over $`S`$ correspond to
+   commutative Hopf algebras over $`\Gamma(S, \mathcal{O}_S)`$; the
    functor implementing this is
    [[node:affine_group_schemes.hopf_spec_functor|`hopfSpec`]].
 
 3. **Canonical examples.**
    [Basic examples](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.LinearAlgebraicGroups/basic_examples.md) —
-   \(\mathbb{G}_a\), \(\mathbb{G}_m\), \(\mu_n\), \(\operatorname{GL}_n\),
-   \(\operatorname{SL}_n\), tori, finite étale group schemes — provide
+   $`\mathbb{G}_a`$, $`\mathbb{G}_m`$, $`\mu_n`$, $`\mathrm{GL}_n`$,
+   $`\mathrm{SL}_n`$, tori, finite étale group schemes — provide
    the building blocks for everything that follows.
 
 4. **Categorical structure.**
@@ -70,7 +70,7 @@ infrastructure used throughout the Langlands roadmap:
 6. **Representation theory.**
    [[node:affine_group_schemes.representation_equals_comodule|representations as comodules]],
    [[node:affine_group_schemes.faithful_linear_representation_definition|faithful linear representations]],
-   the embedding into \(\operatorname{GL}_n\).
+   the embedding into $`\mathrm{GL}_n`$.
 
 ## Position in the Langlands roadmap
 

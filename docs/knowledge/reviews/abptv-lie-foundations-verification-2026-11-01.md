@@ -52,10 +52,10 @@ eigenspace submodule, without a false Lie-subalgebra assertion.
 The Lie-root theorems use Mathlib's canonical root system of the given
 Cartan subalgebra, with finite dimension, characteristic zero,
 nondegenerate Killing form, and triangularizability retained. The
-contravariant Cartan map is denoted by $c_w$ and satisfies
-$c_{uv}=c_v\circ c_u$. The checked evaluation formula is
-$(w\lambda)(H)=\lambda(c_w(H))$. Its conventional left Cartan action is
-$wH=c_w^{-1}(H)$, so the formula has the usual inverse-pullback meaning.
+contravariant Cartan map is denoted by $`c_w`$ and satisfies
+$`c_{uv}=c_v\circ c_u`$. The checked evaluation formula is
+$`(w\lambda)(H)=\lambda(c_w(H))`$. Its conventional left Cartan action is
+$`wH=c_w^{-1}(H)`$, so the formula has the usual inverse-pullback meaning.
 
 ## Independent review and admission
 
@@ -141,7 +141,7 @@ The following remain separate obligations:
 4. Existence of Cartan involutions, maximal compactness, and global Cartan
    or Iwasawa decompositions.
 5. Comparison of the actual Lie roots with algebraic-torus characters,
-   passage from the stated $K$-valued Cartan dual to complex-valued real
+   passage from the stated $`K`$-valued Cartan dual to complex-valued real
    parameters, and construction of the particular ABPTV representations.
 6. Borel existence and conjugacy, independence of the chosen algebraic
    closure, and the required descent and base-change properties.

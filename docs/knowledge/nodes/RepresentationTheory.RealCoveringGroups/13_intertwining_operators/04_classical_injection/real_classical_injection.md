@@ -47,16 +47,16 @@ tags:
 **Source.** ABPTV, [Corollary 13.22](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The paragraph preceding
 [[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]] restricts this comparison to real infinitesimal characters.
 
-Let \(D:\mathfrak a^{\ell}\to\mathfrak a\) be the specified real Cartan
-isomorphism and put \(\Phi(\nu)=\nu\circ D\). Let
-\(\operatorname{CS}\) and \(\operatorname{CS}^{\ell}\) be the
+Let $`D:\mathfrak a^{\ell}\to\mathfrak a`$ be the specified real Cartan
+isomorphism and put $`\Phi(\nu)=\nu\circ D`$. Let
+$`\mathrm{CS}`$ and $`\mathrm{CS}^{\ell}`$ be the
 complementary series of the original covering distinguished constituent
-and the original linear spherical constituent. Write \(S\) and
-\(S^{\ell}\) for their real parameter spaces, considered as subsets of
+and the original linear spherical constituent. Write $`S`$ and
+$`S^{\ell}`$ for their real parameter spaces, considered as subsets of
 the corresponding complex-valued real-linear duals. Thus
-\(\nu\in S\) means \(\operatorname{Im}\nu(x)=0\) for every
-\(x\in\mathfrak a\). Since \(D\) is an isomorphism,
-\(\Phi(S)=S^{\ell}\).
+$`\nu\in S`$ means $`\mathrm{Im}\nu(x)=0`$ for every
+$`x\in\mathfrak a`$. Since $`D`$ is an isomorphism,
+$`\Phi(S)=S^{\ell}`$.
 
 **Prerequisite statements.** Assume the normalized-Hermitian existence
 comparison supplied by [[result:13.10]] and the parameter comparison:
@@ -70,18 +70,22 @@ relative to them.
 
 **Corollary (13.22).** If the linear petite compact family detects
 spherical unitarity, then
-\[
-\Phi(\operatorname{CS}\cap S)\subseteq
-\operatorname{CS}^{\ell}\cap S^{\ell}.
-\]
+
+$$
+\Phi(\mathrm{CS}\cap S)\subseteq
+\mathrm{CS}^{\ell}\cap S^{\ell}.
+$$
+
 If the covering petite compact family detects unitarity for the fixed
 genuine pseudospherical inducing type, then
-\[
-\operatorname{CS}^{\ell}\cap S^{\ell}\subseteq
-\Phi(\operatorname{CS}\cap S).
-\]
+
+$$
+\mathrm{CS}^{\ell}\cap S^{\ell}\subseteq
+\Phi(\mathrm{CS}\cap S).
+$$
+
 If both detection hypotheses hold, these sets are equal. The map
-\(\Phi\) is injective.
+$`\Phi`$ is injective.
 
 **Proof.** A positive definite invariant form on a unitarizable
 constituent is nondegenerate, normalized, and nonnegative on every
@@ -91,10 +95,10 @@ supplies a normalized invariant form on the corresponding constituent.
 on that side proves unitarizability. Apply this argument first from the
 covering group to the linear group and then in the opposite direction,
 using the reverse implication of [[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]]. The two inclusions
-give equality when both families detect unitarity. Surjectivity of \(D\)
-implies injectivity of \(\Phi\). Finally, the inverse comparison is
-\(\eta\mapsto\eta\circ D^{-1}\), which preserves real-valued
-functionals. \(\square\)
+give equality when both families detect unitarity. Surjectivity of $`D`$
+implies injectivity of $`\Phi`$. Finally, the inverse comparison is
+$`\eta\mapsto\eta\circ D^{-1}`$, which preserves real-valued
+functionals. $`\square`$
 
 ### Formal scope
 

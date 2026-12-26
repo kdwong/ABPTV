@@ -50,7 +50,7 @@ Conversely, inserting a factor root vector into the product realizes
 the extension of the factor root. The images of the two sets of
 roots are disjoint because each factor root is nonzero. Evaluation
 on the corresponding Cartan summand distinguishes roots within
-a factor. $\square$
+a factor. $`\square`$
 
 **Corollary.** Suppose the two Lie algebras and their product have
 nondegenerate Killing forms. Under the Cartan and dual Cartan
@@ -60,11 +60,11 @@ summands. The evaluation of an element of the dual Cartan on
 an element of the Cartan is the sum of the factor evaluations.
 
 **Proof.** Each factor root is extended by zero on the other Cartan.
-Insert a factor $\mathfrak{sl}_2$ triple in the same factor of the
+Insert a factor $`\mathfrak{sl}_2`$ triple in the same factor of the
 product. Its two root vectors remain in the opposite root spaces
 of the extended root. The bracket of the two vectors is therefore
 the coroot of that root. The statement about evaluation follows
-by the duality of the Cartan decomposition. $\square$
+by the duality of the Cartan decomposition. $`\square`$
 
 **Corollary.** Suppose a Lie isomorphism carries the product
 Cartan onto a specified splitting Cartan. The root and coroot
@@ -77,33 +77,33 @@ transported root takes its value on a Cartan element by evaluating
 the original root on its inverse image. Indeed, the two weight
 equations agree on a transported nonzero root vector. The same
 isomorphism preserves the coroots and the dual pairing, so it
-transports the preceding corollary. $\square$
+transports the preceding corollary. $`\square`$
 
-**Proposition.** Let $\alpha$ be a root of the first factor, and
-extend $\alpha$ to the product by zero on the second Cartan. A
+**Proposition.** Let $`\alpha`$ be a root of the first factor, and
+extend $`\alpha`$ to the product by zero on the second Cartan. A
 nonzero rank-one Lie homomorphism for the extended root, whose
 upper generator lies in the extended root eigenspace and which
 intertwines negative transpose with the product involution, has
 image in the first factor. Its first projection is nonzero. If
 its diagonal generator lies in the product Cartan, the projected
 diagonal generator lies in the first Cartan. Its upper generator
-has weight $\alpha$, and it intertwines negative transpose with the
+has weight $`\alpha`$, and it intertwines negative transpose with the
 first involution. The corresponding statements hold for the second
 factor.
 
 **Proof.** Evaluate the weight equation for the upper generator on
-an element of the first Cartan on which $\alpha$ is nonzero. Its
+an element of the first Cartan on which $`\alpha`$ is nonzero. Its
 second projection has zero bracket with this element. The nonzero
 weight equation forces that projection to vanish. The involution
 exchanges the two root generators up to sign, so the second
 projection of the lower generator also vanishes. Their bracket is
-the diagonal generator. These three elements span $\mathfrak{sl}_2$,
+the diagonal generator. These three elements span $`\mathfrak{sl}_2`$,
 so the entire second projection is zero. The first projection
 cannot vanish because the original homomorphism is nonzero.
 Projecting the diagonal membership, the weight equation, and the
 involution identity gives the remaining assertions. The same
 argument with the factors exchanged treats a root of the second
-factor. $\square$
+factor. $`\square`$
 
 **Proposition.** Suppose a reduced crystallographic root system
 is identified with two summands by a bijection on the roots and by
@@ -115,7 +115,7 @@ union of the two simple bases is a simple base of the product.
 lie in distinct summands. Their union is linearly independent.
 A root from either summand, or its negative, is a sum with
 nonnegative integer coefficients of its own simple roots. The
-same argument applies to the coroots. $\square$
+same argument applies to the coroots. $`\square`$
 
 **Corollary.** If evaluation on the product is the sum of the
 factor evaluations, the product Weyl group identifies with the
@@ -127,17 +127,17 @@ identity in the other factor.
 formula exhibits each factor reflection as a block automorphism.
 Every product reflection belongs to one of the two block families.
 These families generate the product of the factor Weyl groups,
-which acts faithfully on the product root space. $\square$
+which acts faithfully on the product root space. $`\square`$
 
 **Corollary.** The pairing and adjacency relations restrict to
 the factor relations. Roots in distinct factors are orthogonal.
-If neither factor has an embedded $G_2$, neither does the product.
+If neither factor has an embedded $`G_2`$, neither does the product.
 
 **Proof.** Evaluation gives the block formulas for the pairings.
 The two root-space inclusions preserve linear independence, so
 the formulas give the adjacency relations. A pair with Cartan
-integer $-3$ must lie in one factor and determines an embedded
-$G_2$ there. $\square$
+integer $`-3`$ must lie in one factor and determines an embedded
+$`G_2`$ there. $`\square`$
 
 **Proposition.** The product of two abelian splitting Cartans
 is a splitting Cartan in the product Lie algebra. If the two
@@ -151,4 +151,4 @@ The generalized eigenspaces of the two adjoint endomorphisms
 embed in the generalized eigenspaces of the product action and span
 the product. Finally, the trace of a block diagonal endomorphism is
 the sum of its block traces. Hence the Killing form is the direct
-sum of the two nondegenerate forms. $\square$
+sum of the two nondegenerate forms. $`\square`$

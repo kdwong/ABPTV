@@ -30,14 +30,14 @@ tags:
 
 # Convolution of Algebra Homomorphisms Is an Algebra Homomorphism
 
-Let $R$ be a commutative ring, $A$ an $R$-bialgebra with coproduct
-$\Delta$, and $B$ a commutative $R$-algebra.
+Let $`R`$ be a commutative ring, $`A`$ an $`R`$-bialgebra with coproduct
+$`\Delta`$, and $`B`$ a commutative $`R`$-algebra.
 
-**Theorem.** For any two $R$-algebra homomorphisms $f,g:A\to B$, their
+**Theorem.** For any two $`R`$-algebra homomorphisms $`f,g:A\to B`$, their
 [[node:affine_group_schemes.algebra_hom_convolution|convolution]]
-is an $R$-algebra homomorphism.
+is an $`R`$-algebra homomorphism.
 
-**Proof.** The coproduct $\Delta$ and $f\otimes g$ are algebra
-homomorphisms. Since $B$ is commutative, its multiplication
-$m_B:B\otimes_R B\to B$ is also an algebra homomorphism. Hence
-$m_B\circ(f\otimes g)\circ\Delta$ is an algebra homomorphism. $\square$
+**Proof.** The coproduct $`\Delta`$ and $`f\otimes g`$ are algebra
+homomorphisms. Since $`B`$ is commutative, its multiplication
+$`m_B:B\otimes_R B\to B`$ is also an algebra homomorphism. Hence
+$`m_B\circ(f\otimes g)\circ\Delta`$ is an algebra homomorphism. $`\square`$

@@ -39,14 +39,14 @@ dimension. This restriction gives the ordinary trace definition of the Killing
 form, without invoking Mathlib's extension of trace by zero when a finite basis
 does not exist.
 
-The existing eigenspaces at \(1\) and \(-1\) are exactly the two kernels in the
+The existing eigenspaces at $`1`$ and $`-1`$ are exactly the two kernels in the
 written definition. The declaration `fixedLieSubalgebra` equips the first
 eigenspace with the inherited Lie bracket; the second remains a vector
 subspace. No closure assertion about the second eigenspace has been added.
 
 The two half-sum formulas lie in their respective eigenspaces by involutivity.
 Their sum is the original vector. A vector in their intersection satisfies
-\(X=-X\), and multiplication by \(2\) is injective over \(\mathbb R\).
+$`X=-X`$, and multiplication by $`2`$ is injective over $`\mathbb R`$.
 Consequently the eigenspaces are complementary. The existing theorem
 `Submodule.existsUnique_add_of_isCompl_prod` then gives exactly the asserted
 unique decomposition. These arguments are represented by
@@ -55,7 +55,7 @@ unique decomposition. These arguments are represented by
 `existsUnique_eigenspace_add`.
 
 Preservation of the bracket by the given Lie automorphism proves the three
-bracket relations with eigenvalue products \(1\), \(-1\), and \(1\).
+bracket relations with eigenvalue products $`1`$, $`-1`$, and $`1`$.
 The three declarations `lie_mem_fixed_fixed`, `lie_mem_fixed_antifixed`, and
 `lie_mem_antifixed_antifixed` retain precisely those membership assumptions.
 Preservation of the Killing form under this same automorphism proves
@@ -64,9 +64,9 @@ Preservation of the Killing form under this same automorphism proves
 
 The predicate `IsCartanInvolution` is the previously defined involutivity and
 positive definiteness of the literal form
-\(-\kappa(X,\vartheta Y)\). Its restriction to a nonzero fixed vector is
-\(-\kappa(X,X)>0\), while its restriction to a nonzero anti-fixed vector is
-\(\kappa(X,X)>0\). The two sign declarations contain the required
+$`-\kappa(X,\vartheta Y)`$. Its restriction to a nonzero fixed vector is
+$`-\kappa(X,X)>0`$, while its restriction to a nonzero anti-fixed vector is
+$`\kappa(X,X)>0`$. The two sign declarations contain the required
 finite-dimensional semisimple hypotheses and the nonzero-vector assumptions.
 The written proof and the formal arguments have the same signs and argument
 order.

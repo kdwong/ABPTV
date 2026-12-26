@@ -81,23 +81,23 @@ comparison applies the chain rule.
 `complexifiedFiniteRepresentationDifferential` is the complex-linear
 extension supplied by the tensor-product universal property on the
 existing space
-$\mathbb C\otimes_{\mathbb R}\operatorname{Lie}(K)$.
+$`\mathbb C\otimes_{\mathbb R}\mathrm{Lie}(K)`$.
 Its pure-tensor theorem gives exactly
-$z\otimes X\mapsto z\,d\rho(X)$.
+$`z\otimes X\mapsto z\thinspace d\rho(X)`$.
 `imaginaryFiniteRepresentationDifferential` is its value at
-$i\otimes X$, and its evaluation theorem proves
-$(d\rho(iX))v=i\,(d\rho(X))v$. These are linear maps. The entry and the
+$`i\otimes X`$, and its evaluation theorem proves
+$`(d\rho(iX))v=i\thinspace(d\rho(X))v`$. These are linear maps. The entry and the
 module expressly do not assert that they preserve Lie brackets.
 
 **Naturality and signs.** For an existing
 `Representation.Equiv ρ σ`, the intertwining identity of the actual group
 actions gives equality of their actual orbit maps after the same linear
 equivalence. Differentiating gives
-$T(d\rho(X)v)=d\sigma(X)(Tv)$.
+$`T(d\rho(X)v)=d\sigma(X)(Tv)`$.
 The proof uses the existing equivalence; it does not substitute an
 unrelated invertible map. Complex linearity of that equivalence then gives
 the imaginary version. Negation of the imaginary differential follows
-from real linearity in the tangent vector and multiplication by $i$.
+from real linearity in the tangent vector and multiplication by $`i`$.
 
 **Sources and dependency grounding.** The smoothness and actual
 orbit-derivative comparison are supplied by the declared
@@ -139,9 +139,9 @@ generality:
   verdict: "Yes. The representative condition applies to every smooth finite-dimensional complex representation, with an explicit nonnegative bound and the eigenvalues of its actual imaginary differential. Isomorphism and independent sign invariance are proved before descent to the existing quotient of smooth irreducible finite-dimensional representations. The tangent family is general deliberately; the ABPTV parent supplies the normalized root family."
 ```
 
-**Definition.** `HasRepresentationLevelAtMost` requires both $0\leq c$
+**Definition.** `HasRepresentationLevelAtMost` requires both $`0\leq c`$
 and, for every index and every complex eigenvalue of the actual operator
-$d\rho(iZ_\alpha)$, the bound $|\gamma|\leq c$. It uses the existing
+$`d\rho(iZ_\alpha)`$, the bound $`|\gamma|\leq c`$. It uses the existing
 `Module.End.HasEigenvalue` predicate and the ordinary complex norm.
 There is no replacement by a bound on chosen vectors, weights, traces,
 or arbitrary endomorphisms. The nonnegative-bound condition is retained
@@ -157,10 +157,10 @@ the precise intertwining hypothesis. The resulting equivalence of level
 conditions therefore concerns the same group, the same tangent family,
 and exactly the same eigenvalues.
 
-**Independent sign invariance.** Replacing $Z_\alpha$ by its negative
+**Independent sign invariance.** Replacing $`Z_\alpha`$ by its negative
 negates the actual imaginary differential. The existing eigenvalue
-identity for a negative endomorphism sends $\gamma$ to $-\gamma$;
-$|-\gamma|=|\gamma|$ preserves the bound. The proof permits a different
+identity for a negative endomorphism sends $`\gamma`$ to $`-\gamma`$;
+$`|-\gamma|=|\gamma|`$ preserves the bound. The proof permits a different
 sign choice at every index and proves both implications. It does not
 assert existence or uniqueness up to sign of ABPTV's normalized root
 homomorphisms.
@@ -179,14 +179,14 @@ compact-type definition are retained.
 **Monotonicity and thresholds.** The representative and quotient
 monotonicity proofs use transitivity of the real order, including
 nonnegativity of the larger bound. The two final implications are
-$1/2\leq1$ and $1\leq2$ for the same actual tangent family. They do not
+$`1/2\leq1`$ and $`1\leq2`$ for the same actual tangent family. They do not
 establish any converse or any compact extension theorem.
 
 **Sources, dependencies, and Lean correspondence.** The declared
 notation dependency supplies the existing compact types, and the
 differential dependency supplies their actual operators. The ABPTV
 locators include Definition 4.9(2), which gives exactly the absolute-value
-bounds $1/2$, $1$, and $2$. The child deliberately states a relative
+bounds $`1/2`$, $`1`$, and $`2`$. The child deliberately states a relative
 level for any specified tangent family. Its final sentence restricts the
 ABPTV application to the separately normalized root-rotation family;
 this child does not identify an arbitrary family with those roots.

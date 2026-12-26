@@ -27,17 +27,17 @@ verification: {}
 Retain the original connected compact group and smooth homomorphism to the
 original real group, with full fixed differential range, faithful smooth
 linear realization, reductive ambient algebra, split center, and derived
-Cartan involution of the original ideal comparison theorems. Let \(I\)
-be an original simple ideal, \(\mathfrak a_I\) its prescribed split
+Cartan involution of the original ideal comparison theorems. Let $`I`$
+be an original simple ideal, $`\mathfrak a_I`$ its prescribed split
 Cartan with the original normalized root homomorphisms, and
-\(\mathfrak b_I\) its prescribed fundamental Cartan. Let
-\(D_I\) be its literal tested coroot set.
+$`\mathfrak b_I`$ its prescribed fundamental Cartan. Let
+$`D_I`$ be its literal tested coroot set.
 
-**Theorem.** For every original split root \(\alpha\), there exist
-\(T\in D_I\) and an element \(k\) of the original connected compact
-group such that \(T=\pm\operatorname{Ad}(p(k))(iZ_\alpha)\).
-Conversely, every \(T\in D_I\) has such an expression for some original
-split root \(\alpha\) and some original \(k\).
+**Theorem.** For every original split root $`\alpha`$, there exist
+$`T\in D_I`$ and an element $`k`$ of the original connected compact
+group such that $`T=\pm\mathrm{Ad}(p(k))(iZ_\alpha)`$.
+Conversely, every $`T\in D_I`$ has such an expression for some original
+split root $`\alpha`$ and some original $`k`$.
 
 **Proof.** Classify the original irreducible root system. The actual
 Cartan conjugacy identifies its type and root lengths with those at the
@@ -48,20 +48,20 @@ all-long family. Apply the long comparison to the noncompact long roots
 and the two strictly short comparisons to the compact strictly short
 roots. At a complex Cartan of type G2, the two simple roots have nonzero
 mutual Cartan pairings. We claim that their reflection representation is
-irreducible. Let \(U\) be a nonzero reflection-invariant subspace of the
-root span. If neither simple root belonged to \(U\), invariance under the
+irreducible. Let $`U`$ be a nonzero reflection-invariant subspace of the
+root span. If neither simple root belonged to $`U`$, invariance under the
 two simple reflections would force both simple coroots to annihilate
-\(U\). Since those coroots span the dual space, this would give \(U=0\),
-a contradiction. Thus one simple root belongs to \(U\). Reflection in the
+$`U`$. Since those coroots span the dual space, this would give $`U=0`$,
+a contradiction. Thus one simple root belongs to $`U`$. Reflection in the
 other simple root and the nonzero mutual Cartan pairing imply that the
-other simple root also belongs to \(U\). The simple roots span the whole
-root space, so \(U\) is the whole root space. The same argument applies
+other simple root also belongs to $`U`$. The simple roots span the whole
+root space, so $`U`$ is the whole root space. The same argument applies
 to the dual reflection representation. This proves the claim and supplies
 the irreducibility required by the G2 comparison. In odd B and G2, the
 tested set consists of all noncompact imaginary roots, so the exceptional
 comparisons give both assertions. Inverting a
 conjugating element reverses the direction of a comparison and preserves
-the possible sign. These are all irreducible types. \(\square\)
+the possible sign. These are all irreducible types. $`\square`$
 
 **Formal proof status.** The original long, short and exceptional comparison
 assertions have passed their checks. Lean accepted the complete case assembly,

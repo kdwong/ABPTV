@@ -47,8 +47,8 @@ Remark 4.10, printed p. 712.
 The source and target are the original central double covers. The source
 rotation is the explicit matrix rotation in the existing real special
 linear group; its identity-based lift is the previously constructed unique
-continuous covering lift. The curves $t\mapsto p(\gamma(t))$ and
-$t\mapsto f(R(t))$ are actual smooth one-parameter subgroups of the given
+continuous covering lift. The curves $`t\mapsto p(\gamma(t))`$ and
+$`t\mapsto f(R(t))`$ are actual smooth one-parameter subgroups of the given
 Hausdorff boundaryless real Lie group. The commuting square, the actual
 subgroup laws, and equality of their actual derivatives at zero give
 identity of the projected curves by one-parameter uniqueness. The existing
@@ -58,12 +58,12 @@ No smooth structure on the source matrix group is needed for these first
 comparison and period assertions: smoothness is imposed directly on the
 two actual projected curves.
 
-The four-pi identity is obtained by applying $F$ to the constructed source
-lift at $4\pi$. It does not require connectedness of the source double
-cover. For a supplied group factorization $F=\Psi\circ q$, the two-pi
-identity uses $q(\eta(2\pi))=R(2\pi)=1$. The factor need not be smooth or
+The four-pi identity is obtained by applying $`F`$ to the constructed source
+lift at $`4\pi`$. It does not require connectedness of the source double
+cover. For a supplied group factorization $`F=\Psi\circ q`$, the two-pi
+identity uses $`q(\eta(2\pi))=R(2\pi)=1`$. The factor need not be smooth or
 continuous for this group identity. The two endpoint-power statements
-retain the explicit membership at $\pi$ in the original inverse-image
+retain the explicit membership at $`\pi`$ in the original inverse-image
 subgroup and use the actual one-parameter subgroup law. They prove powers
 equal to the identity, rather than an unproved assertion of exact order.
 
@@ -79,19 +79,21 @@ is assumed.
 
 The five further declarations require connectedness of the source when
 transporting its nontrivial square. The proved connected rank-one period
-theorem gives $\eta(\pi)^2=z_q$. The actual curve comparison and the group
+theorem gives $`\eta(\pi)^2=z_q`$. The actual curve comparison and the group
 homomorphism law give
+
 $$
 \gamma(\pi)^2=F(z_q).
 $$
+
 The corresponding prescribed-element statement uses that same underlying
 value and the original membership proof. It assumes neither this source
 square nor the desired target square.
 
 Under the displayed compatible smooth structures, actual local
-diffeomorphism hypothesis on $q$, and actual smoothness of $F$, the
-existing smooth-factorization theorem identifies $F(z_q)=\epsilon$ with
-literal metaplecticity and $F(z_q)=1$ with its negation. The two square
+diffeomorphism hypothesis on $`q`$, and actual smoothness of $`F`$, the
+existing smooth-factorization theorem identifies $`F(z_q)=\epsilon`$ with
+literal metaplecticity and $`F(z_q)=1`$ with its negation. The two square
 biconditionals follow by substituting the proved target square. The final
 nonmetaplectic-period assertion obtains a genuine smooth factor from the
 negation of the existing nonfactorization predicate and applies the

@@ -37,24 +37,26 @@ tags:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3) and its proof, p. 706. This is the finite-group induction and multiplicity assertion in that proposition. The broader Lie-group case is not claimed by the present finite theorem.
 
-Let \(p:E\twoheadrightarrow G\) be a central double cover of finite groups,
-with \(\ker p=\{1,\epsilon\}\), and suppose that \(G\) is abelian.
-Let \(\rho:E\to\operatorname{GL}(V)\) be a genuine irreducible
+Let $`p:E\twoheadrightarrow G`$ be a central double cover of finite groups,
+with $`\ker p=\lbrace1,\epsilon\rbrace`$, and suppose that $`G`$ is abelian.
+Let $`\rho:E\to\mathrm{GL}(V)`$ be a genuine irreducible
 representation on a finite-dimensional complex vector space, with central
-character \(\chi:Z(E)\to\mathbb C^\times\). Put
-\(d=\dim_{\mathbb C}V\). Then
-\[
-\operatorname{Ind}_{Z(E)}^E\chi\simeq\rho^{\oplus d}.
-\]
-Here \(\chi\) denotes its associated one-dimensional representation,
+character $`\chi:Z(E)\to\mathbb C^\times`$. Put
+$`d=\dim_{\mathbb C}V`$. Then
+
+$$
+\mathrm{Ind}_{Z(E)}^E\chi\simeq\rho^{\oplus d}.
+$$
+
+Here $`\chi`$ denotes its associated one-dimensional representation,
 and induction means algebraic induction for finite groups.
 
 **Proof.** The induced representation is isomorphic to the coinduced
-representation. Its dimension is \([E:Z(E)]\), by evaluation of coinduced
-functions on representatives of the cosets of \(Z(E)\). Every central
-element \(z\) acts by \(\chi(z)\). Maschke's theorem and
+representation. Its dimension is $`[E:Z(E)]`$, by evaluation of coinduced
+functions on representatives of the cosets of $`Z(E)`$. Every central
+element $`z`$ acts by $`\chi(z)`$. Maschke's theorem and
 [[node:unitary_shimura.genuine_central_character_uniqueness|uniqueness for the prescribed central character]]
-therefore imply that the induced representation is a direct sum of \(n\)
-copies of \(\rho\), for some nonnegative integer \(n\). Comparing dimensions
-gives \(nd=[E:Z(E)]=d^2\). Since \(\rho\) is irreducible, \(d>0\),
-so \(n=d\). \(\square\)
+therefore imply that the induced representation is a direct sum of $`n`$
+copies of $`\rho`$, for some nonnegative integer $`n`$. Comparing dimensions
+gives $`nd=[E:Z(E)]=d^2`$. Since $`\rho`$ is irreducible, $`d>0`$,
+so $`n=d`$. $`\square`$

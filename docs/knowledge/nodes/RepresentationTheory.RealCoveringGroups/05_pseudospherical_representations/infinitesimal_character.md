@@ -136,52 +136,54 @@ verification:
 
 # Infinitesimal character of a complex Lie-algebra module
 
-**Definition.** Let $\mathfrak g$ be a complex Lie algebra and $V$ a
-$\mathfrak g$-module. Write $U(\mathfrak g)$ for the universal enveloping
-algebra and $Z(U(\mathfrak g))$ for its centre. An infinitesimal character
-of $V$ is a $\mathbb C$-algebra homomorphism
-$\chi:Z(U(\mathfrak g))\to\mathbb C$ such that $zv=\chi(z)v$ for every
-$z\in Z(U(\mathfrak g))$ and every $v\in V$.
+**Definition.** Let $`\mathfrak g`$ be a complex Lie algebra and $`V`$ a
+$`\mathfrak g`$-module. Write $`U(\mathfrak g)`$ for the universal enveloping
+algebra and $`Z(U(\mathfrak g))`$ for its centre. An infinitesimal character
+of $`V`$ is a $`\mathbb C`$-algebra homomorphism
+$`\chi:Z(U(\mathfrak g))\to\mathbb C`$ such that $`zv=\chi(z)v`$ for every
+$`z\in Z(U(\mathfrak g))`$ and every $`v\in V`$.
 
 **Lemma.** Every submodule and every quotient of a module with
-infinitesimal character $\chi$ has infinitesimal character $\chi$.
+infinitesimal character $`\chi`$ has infinitesimal character $`\chi`$.
 
 **Proof.** The inclusion of a submodule and the projection to a quotient
-intertwine the $U(\mathfrak g)$-actions. Injectivity of the inclusion and
+intertwine the $`U(\mathfrak g)`$-actions. Injectivity of the inclusion and
 surjectivity of the projection give the scalar identity on the respective
 modules. The same argument applies to a subquotient for the joint compact
-and Lie algebra actions. $\square$
+and Lie algebra actions. $`\square`$
 
 ## The normalized principal series
 
-**Lemma.** Let $P$ be the smooth compact-finite induced space for a
-connected compact group $K$, and suppose the inducing subgroup and $K$
-multiply onto the ambient group. Let $A$ be a ring acting on $P$ by
-complex-linear operators, and suppose the differentiated action of $K$
-is induced by elements of $A$. Let $z$ be central in $A$. If evaluating
-$zf$ at the identity gives $c f(1)$ for every $f\in P$, then $zf=cf$
-on $P$.
+**Lemma.** Let $`P`$ be the smooth compact-finite induced space for a
+connected compact group $`K`$, and suppose the inducing subgroup and $`K`$
+multiply onto the ambient group. Let $`A`$ be a ring acting on $`P`$ by
+complex-linear operators, and suppose the differentiated action of $`K`$
+is induced by elements of $`A`$. Let $`z`$ be central in $`A`$. If evaluating
+$`zf`$ at the identity gives $`c f(1)`$ for every $`f\in P`$, then $`zf=cf`$
+on $`P`$.
 
-**Proof.** Fix $f\in P$ and put $v=zf-cf$. On a finite-dimensional
-$K$-invariant subspace containing $v$, intersect the kernels of the
-linear maps $w\mapsto(aw)(1)$ for $a\in A$. Centrality of $z$ and the
-identity evaluation hypothesis imply that $v$ lies in this intersection.
-The differentiated action of $K$ preserves the intersection by the
-multiplication law in $A$. Connectedness implies that the intersection
-is invariant under $K$. In particular $v$ vanishes on $K$. The inducing
-covariance and the product decomposition now give $v=0$. $\square$
+**Proof.** Fix $`f\in P`$ and put $`v=zf-cf`$. On a finite-dimensional
+$`K`$-invariant subspace containing $`v`$, intersect the kernels of the
+linear maps $`w\mapsto(aw)(1)`$ for $`a\in A`$. Centrality of $`z`$ and the
+identity evaluation hypothesis imply that $`v`$ lies in this intersection.
+The differentiated action of $`K`$ preserves the intersection by the
+multiplication law in $`A`$. Connectedness implies that the intersection
+is invariant under $`K`$. In particular $`v`$ vanishes on $`K`$. The inducing
+covariance and the product decomposition now give $`v=0`$. $`\square`$
 
 Use the split Cartan and positive roots of the original normalized
-principal series of [[result:5.5]]. Write $\rho$ for the half-sum of those
-positive roots. Write $p_{\mathrm{opp}}$ for the restriction of the
-opposite Harish–Chandra projection to $Z(U(\mathfrak g))$. Then
-the series at parameter $\nu$ and its distinguished constituent have
+principal series of [[result:5.5]]. Write $`\rho`$ for the half-sum of those
+positive roots. Write $`p_{\mathrm{opp}}`$ for the restriction of the
+opposite Harish–Chandra projection to $`Z(U(\mathfrak g))`$. Then
+the series at parameter $`\nu`$ and its distinguished constituent have
 infinitesimal character
+
 $$
-\chi_\nu=\operatorname{ev}_{\nu+\rho}\circ p_{\mathrm{opp}}.
+\chi_\nu=\mathrm{ev}_{\nu+\rho}\circ p_{\mathrm{opp}}.
 $$
-Here $\operatorname{ev}_{\nu+\rho}$ is the algebra homomorphism induced by
-the linear functional $\nu+\rho$ on the abelian Cartan Lie algebra.
+
+Here $`\mathrm{ev}_{\nu+\rho}`$ is the algebra homomorphism induced by
+the linear functional $`\nu+\rho`$ on the abelian Cartan Lie algebra.
 
 The [scalar-action theorem](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricInfinitesimalCharacter.lean#L221)
 proves the formula with the prescribed compatible split torus and Borel.
@@ -191,7 +193,7 @@ gives the invariant lifts used to prove
 [[lean:Langlands.RealCoveringGroups.opposite_harishChandra_surjective|surjectivity of the shifted opposite projection onto the Weyl invariants]].
 Consequently the
 [[lean:Langlands.RealCoveringGroups.original_normalized_infinitesimalCharacters_eq_iff_weylOrbit|normalized parameter comparison]]
-gives $\chi_\nu=\chi_{\nu'}$ precisely when $\nu$ and $\nu'$ belong to the
+gives $`\chi_\nu=\chi_{\nu'}`$ precisely when $`\nu`$ and $`\nu'`$ belong to the
 same Weyl orbit.
 
 The earlier Lean edition contains supporting arguments in [`OriginalGeometricInfinitesimalCharacter.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricInfinitesimalCharacter.lean#L221).

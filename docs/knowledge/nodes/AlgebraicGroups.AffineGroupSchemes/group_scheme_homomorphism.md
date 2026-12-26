@@ -34,25 +34,26 @@ tags:
 
 # Homomorphism of Affine Group Schemes
 
-Let \(G, H\) be affine group schemes over a commutative ring \(R\). A
-**homomorphism** \(f : G \to H\) is a morphism of \(R\)-schemes
+Let $`G, H`$ be affine group schemes over a commutative ring $`R`$. A
+**homomorphism** $`f : G \to H`$ is a morphism of $`R`$-schemes
 compatible with the multiplication morphisms:
-\[
-f \circ m_G \;=\; m_H \circ (f \times f),
-\]
-i.e. a morphism of group objects in the category of \(R\)-schemes.
+
+$$
+f \circ m_G \thickspace=\thickspace m_H \circ (f \times f),
+$$
+
+i.e. a morphism of group objects in the category of $`R`$-schemes.
 
 **Unit and inversion come for free.** Compatibility with the unit and
-inversion morphisms need not be imposed: for every \(R\)-algebra
-\(S\), the map \(f(S) : G(S) \to H(S)\) is a map of groups
+inversion morphisms need not be imposed: for every $`R`$-algebra
+$`S`$, the map $`f(S) : G(S) \to H(S)`$ is a map of groups
 commuting with multiplication, and a multiplication-preserving map of
 groups automatically preserves the identity and inverses; by the
 functor-of-points characterization this holds at the scheme level.
 
-**Coordinate-ring translation (the bridge).** For \(G =
-\operatorname{Spec} A\) and \(H = \operatorname{Spec} B\) with their
-coordinate Hopf algebras, homomorphisms \(G \to H\) correspond
-contravariantly to \(R\)-**bialgebra** homomorphisms \(B \to A\):
+**Coordinate-ring translation (the bridge).** For $`G = \mathrm{Spec}\thinspace A`$ and $`H = \mathrm{Spec}\thinspace B`$ with their
+coordinate Hopf algebras, homomorphisms $`G \to H`$ correspond
+contravariantly to $`R`$-**bialgebra** homomorphisms $`B \to A`$:
 compatibility with multiplication translates to compatibility with
 comultiplication, the counit condition is automatic (it is the unit
 compatibility), and compatibility with the antipode is automatic for

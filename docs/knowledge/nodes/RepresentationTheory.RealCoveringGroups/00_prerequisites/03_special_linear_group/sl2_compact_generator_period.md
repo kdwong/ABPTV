@@ -40,15 +40,18 @@ uses integration of a rank-one Lie homomorphism into the original linear
 group. The lemma below is a standard representation-theoretic ingredient
 of that assertion, rather than a separately numbered result of ABPTV.
 
-Let $V$ be a finite-dimensional complex normed space. Write
-$\operatorname{End}_{\mathbb C}(V)$ for its complex linear endomorphisms,
+Let $`V`$ be a finite-dimensional complex normed space. Write
+$`\mathrm{End}_{\mathbb C}(V)`$ for its complex linear endomorphisms,
 with their operator norm, and equip this algebra with the commutator Lie
 bracket. Let
+
 $$
 \rho:\mathfrak{sl}_2(\mathbb R)\longrightarrow
-\operatorname{End}_{\mathbb C}(V)
+\mathrm{End}_{\mathbb C}(V)
 $$
+
 be a real Lie algebra homomorphism. Put
+
 $$
 H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
 E=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
@@ -56,24 +59,27 @@ F=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad J=E-F.
 $$
 
 **Lemma.** The actual endomorphism exponential satisfies
+
 $$
-\exp(2\pi\rho(J))=\operatorname{id}_V.
+\exp(2\pi\rho(J))=\mathrm{id}_V.
 $$
 
-**Proof.** If $\rho(J)=0$, the assertion follows from $\exp(0)=1$.
+**Proof.** If $`\rho(J)=0`$, the assertion follows from $`\exp(0)=1`$.
 Otherwise, set
+
 $$
 h=-i\rho(J),\qquad
 e=\tfrac12\bigl(\rho(H)+i(\rho(E)+\rho(F))\bigr),\qquad
 f=\tfrac12\bigl(\rho(H)-i(\rho(E)+\rho(F))\bigr).
 $$
+
 The original rank-one bracket relations give
-$[e,f]=h$, $[h,e]=2e$, and $[h,f]=-2f$, with $h\ne0$.
-Finite-dimensional rank-one representation theory decomposes $V$ as
-the sum of the eigenspaces of $h$ at integer eigenvalues. On the
-$n$-eigenspace, $\rho(J)=ih$ acts by $in$, so its exponential at $2\pi$
-acts by $e^{2\pi in}=1$. The eigenspaces span $V$, proving the identity.
-$\square$
+$`[e,f]=h`$, $`[h,e]=2e`$, and $`[h,f]=-2f`$, with $`h\ne0`$.
+Finite-dimensional rank-one representation theory decomposes $`V`$ as
+the sum of the eigenspaces of $`h`$ at integer eigenvalues. On the
+$`n`$-eigenspace, $`\rho(J)=ih`$ acts by $`in`$, so its exponential at $`2\pi`$
+acts by $`e^{2\pi in}=1`$. The eigenspaces span $`V`$, proving the identity.
+$`\square`$
 
 The general integer eigenspace theorem is available in
 [TauCeti's rank-one spectrum formalization](https://github.com/TauCetiProject/TauCeti/blob/634a8ec47d4dcde270b20916368f5ab2497ab353/TauCeti/Algebra/Lie/Sl2/Spectrum.lean).

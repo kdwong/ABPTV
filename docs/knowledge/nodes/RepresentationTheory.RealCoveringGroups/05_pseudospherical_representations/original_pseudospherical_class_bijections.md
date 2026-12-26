@@ -43,19 +43,19 @@ global central character gives bijections from all three sets of classes
 to the genuine characters of the covering group's centre.
 
 Fix a [[node:unitary_shimura.harish_chandra_modules|complexification]]
-$r:\widetilde K\to K_{\mathbb C}$ of the compact subgroup of the given cover.
+$`r:\widetilde K\to K_{\mathbb C}`$ of the compact subgroup of the given cover.
 The classes on the Harish-Chandra side are taken for the algebraic pair.
 The compact types and the action of the central kernel are read on
-restriction along $r$. The nonidentity element of the kernel acts by $-1$.
+restriction along $`r`$. The nonidentity element of the kernel acts by $`-1`$.
 
 **Proof.** The distinguished quotient of [[result:5.5]] has a unique
-rational extension to the complexified compact group. Since $r$ has
+rational extension to the complexified compact group. Since $`r`$ has
 Zariski dense image, a linear map between two such extensions intertwines
 their rational actions if it intertwines the restrictions. Indeed, for
 each vector and each linear functional the difference of the two matrix
-coefficients is regular and vanishes on the image of $r$. Thus the
+coefficients is regular and vanishes on the image of $`r`$. Thus the
 fixed-character uniqueness and compact-type recovery in [[result:5.6]]
 give inverse maps on the indicated classes. Central elements act on the
 quotient by the same scalars as on the inducing type. Applying the
 corrected restriction theorem of [[result:5.1]] proves the assertion
-about central characters. $\square$
+about central characters. $`\square`$

@@ -13,25 +13,25 @@ uses:
 
 # The diagonal symplectic torus on infinitesimal matrices
 
-**Proposition.** Let $K$ be a field, let $A$ be a commutative
-$K$-algebra, and write $T$ for the standard diagonal torus of
-$\operatorname{Sp}_{2r,K}$. Let $w_p\in\mathbb Z^r$ denote the
-weight of its defining representation at position $p$, with
-weights $e_i$ and $-e_i$ in the two blocks. For $t\in T(A)$,
-conjugation by the image of $t$ multiplies the $(p,q)$ entry of
-a matrix by the evaluation of $w_p-w_q$ at $t$. The same formula
-holds for the infinitesimal coefficient at $(p,q)$ when conjugating
-a point over $A[\varepsilon]/(\varepsilon^2)$ by the constant lift
-of the image of $t$.
+**Proposition.** Let $`K`$ be a field, let $`A`$ be a commutative
+$`K`$-algebra, and write $`T`$ for the standard diagonal torus of
+$`\mathrm{Sp}_{2r,K}`$. Let $`w_p\in\mathbb Z^r`$ denote the
+weight of its defining representation at position $`p`$, with
+weights $`e_i`$ and $`-e_i`$ in the two blocks. For $`t\in T(A)`$,
+conjugation by the image of $`t`$ multiplies the $`(p,q)`$ entry of
+a matrix by the evaluation of $`w_p-w_q`$ at $`t`$. The same formula
+holds for the infinitesimal coefficient at $`(p,q)`$ when conjugating
+a point over $`A[\varepsilon]/(\varepsilon^2)`$ by the constant lift
+of the image of $`t`$.
 
-**Proof.** Write $e:K[\mathbb Z^r]\to A$ for the algebra homomorphism
-corresponding to $t$, and write $[w]$ for the monomial of exponent $w$.
-The matrix of $t$ is diagonal with entries $e([w_p])$. Its inverse
-has entries $e([-w_p])$ since $[w_p][-w_p]=1$. Thus conjugation
-sends an entry $X_{pq}$ to
-$e([w_p])X_{pq}e([-w_q])=e([w_p-w_q])X_{pq}$.
+**Proof.** Write $`e:K[\mathbb Z^r]\to A`$ for the algebra homomorphism
+corresponding to $`t`$, and write $`[w]`$ for the monomial of exponent $`w`$.
+The matrix of $`t`$ is diagonal with entries $`e([w_p])`$. Its inverse
+has entries $`e([-w_p])`$ since $`[w_p][-w_p]=1`$. Thus conjugation
+sends an entry $`X_{pq}`$ to
+$`e([w_p])X_{pq}e([-w_q])=e([w_p-w_q])X_{pq}`$.
 The comparison on points over dual numbers identifies conjugation
 by the constant lift with matrix conjugation on the infinitesimal
-coefficient. $\square$
+coefficient. $`\square`$
 
 The earlier Lean edition contains the formalization in [`SymplecticDiagonalTorusAdjoint.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ClassicalAndExceptionalGroups/SymplecticDiagonalTorusAdjoint.lean#L32).

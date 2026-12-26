@@ -32,37 +32,38 @@ tags:
 
 # Anisotropic Torus
 
-A torus \(T\) over \(k\) is **anisotropic** if
-\[
-X_*(T)^{\Theta} \;=\; 0,
-\]
-that is, \(T\) admits no non-trivial \(k\)-homomorphism
-\(\mathbb{G}_m \to T\). This is the working definition throughout the
+A torus $`T`$ over $`k`$ is **anisotropic** if
+
+$$
+X_*(T)^{\Theta} \thickspace=\thickspace 0,
+$$
+
+that is, $`T`$ admits no non-trivial $`k`$-homomorphism
+$`\mathbb{G}_m \to T`$. This is the working definition throughout the
 knowledge base.
 
 **Equivalent formulations.** The following are equivalent:
 
-1. \(X_*(T)^{\Theta} = 0\);
-2. \(X^*(T)^{\Theta} = 0\), i.e. \(T\) has no non-trivial
-   \(k\)-rational character \(T \to \mathbb{G}_m\);
-3. the maximal split subtorus of \(T\) (see
+1. $`X_*(T)^{\Theta} = 0`$;
+2. $`X^*(T)^{\Theta} = 0`$, i.e. $`T`$ has no non-trivial
+   $`k`$-rational character $`T \to \mathbb{G}_m`$;
+3. the maximal split subtorus of $`T`$ (see
    [[node:tori.split_anisotropic_decomposition]]) is trivial.
 
 *Equivalence of (1) and (2).* The pairing
-\(\langle\,,\,\rangle : X^*(T) \times X_*(T) \to \mathbb{Z}\) is
-perfect and \(\Theta\)-invariant, and \(\Theta\) acts through a finite
-quotient \(Q\) (see [[node:tori.splitting_field]]). Suppose
-\(\lambda \in X_*(T)^{\Theta}\) is non-zero. Choose
-\(\chi \in X^*(T)\) with \(\langle \chi, \lambda\rangle \neq 0\) and
-set \(\chi' = \sum_{q \in Q} q\chi\). Then \(\chi'\) is
-\(\Theta\)-fixed and
-\(\langle \chi', \lambda \rangle = \sum_{q}\langle \chi, q^{-1}\lambda\rangle
-= \lvert Q\rvert \,\langle \chi, \lambda \rangle \neq 0\), so
-\(\chi' \neq 0\) and \(X^*(T)^{\Theta} \neq 0\). The same argument
+$`\langle\thinspace,\thinspace\rangle : X^*(T) \times X_*(T) \to \mathbb{Z}`$ is
+perfect and $`\Theta`$-invariant, and $`\Theta`$ acts through a finite
+quotient $`Q`$ (see [[node:tori.splitting_field]]). Suppose
+$`\lambda \in X_*(T)^{\Theta}`$ is non-zero. Choose
+$`\chi \in X^*(T)`$ with $`\langle \chi, \lambda\rangle \neq 0`$ and
+set $`\chi' = \sum_{q \in Q} q\chi`$. Then $`\chi'`$ is
+$`\Theta`$-fixed and
+$`\langle \chi', \lambda \rangle = \sum_{q}\langle \chi, q^{-1}\lambda\rangle = \lvert Q\rvert \thinspace\langle \chi, \lambda \rangle \neq 0`$, so
+$`\chi' \neq 0`$ and $`X^*(T)^{\Theta} \neq 0`$. The same argument
 with the roles of the lattices exchanged gives the converse.
 
-Over a discretely valued Henselian field, anisotropy of \(T\) is
-further equivalent to boundedness of the group \(T(k)\); that
+Over a discretely valued Henselian field, anisotropy of $`T`$ is
+further equivalent to boundedness of the group $`T(k)`$; that
 equivalence belongs to the arithmetic stage of this topic and is
 recorded with the source span above.
 

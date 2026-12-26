@@ -31,40 +31,46 @@ verification:
 
 # The algebraic diagonal cocharacter of a rank-one Lie homomorphism
 
-Let \(\mathbf G\) be a real affine algebraic group. Give its original
-real-point group \(G=\mathbf G(\mathbb R)\) the regular-function topology
+Let $`\mathbf G`$ be a real affine algebraic group. Give its original
+real-point group $`G=\mathbf G(\mathbb R)`$ the regular-function topology
 and a compatible finite-dimensional real Lie structure without boundary.
 Put
-\[
+
+$$
 H=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
-\]
+$$
 
 **Theorem.** For every real Lie algebra homomorphism
-\(\varphi:\mathfrak{sl}_2(\mathbb R)\to\operatorname{Lie}(G)\),
+$`\varphi:\mathfrak{sl}_2(\mathbb R)\to\mathrm{Lie}(G)`$,
 there exists a unique algebraic cocharacter
-\(\lambda:\mathbb G_{m,\mathbb R}\to\mathbf G\) satisfying
-\[
+$`\lambda:\mathbb G_{m,\mathbb R}\to\mathbf G`$ satisfying
+
+$$
 d(\lambda_{\mathbb R})_1(1)=\varphi(H).
-\]
+$$
+
 For the unique smooth integration
-\(\Phi:\mathrm{SL}_2(\mathbb R)\to G\) of \(\varphi\), one has
-\[
+$`\Phi:\mathrm{SL}_2(\mathbb R)\to G`$ of $`\varphi`$, one has
+
+$$
 \Phi\begin{pmatrix}x&0\\0&x^{-1}\end{pmatrix}
 =\lambda_{\mathbb R}(x)
 \qquad(x\in\mathbb R^\times).
-\]
+$$
 
-**Proof.** Choose a faithful algebraic representation \(\rho:\mathbf G\hookrightarrow\operatorname{GL}(V)\) that is a closed immersion. In the resulting finite-dimensional real representation of \(\mathfrak{sl}_2(\mathbb R)\), the diagonal generator \(H\) has a basis of eigenvectors \(v_i\) with integral eigenvalues \(m_i\). Let \(c\) be the cocharacter of \(\operatorname{GL}(V)\) given by \(c(x)v_i=x^{m_i}v_i\). For every \(t\in\mathbb R\), naturality of the Lie group exponential gives
-\[
+**Proof.** Choose a faithful algebraic representation $`\rho:\mathbf G\hookrightarrow\mathrm{GL}(V)`$ that is a closed immersion. In the resulting finite-dimensional real representation of $`\mathfrak{sl}_2(\mathbb R)`$, the diagonal generator $`H`$ has a basis of eigenvectors $`v_i`$ with integral eigenvalues $`m_i`$. Let $`c`$ be the cocharacter of $`\mathrm{GL}(V)`$ given by $`c(x)v_i=x^{m_i}v_i`$. For every $`t\in\mathbb R`$, naturality of the Lie group exponential gives
+
+$$
 c_{\mathbb R}(e^t)
-=\exp\bigl(t\,d\rho_1(\varphi(H))\bigr)
+=\exp\bigl(t\thinspace d\rho_1(\varphi(H))\bigr)
 =\rho_{\mathbb R}\bigl(\exp_G(t\varphi(H))\bigr).
-\]
-Each function in the ideal of the closed image of \(\rho\) therefore pulls back along \(c\) to a Laurent polynomial vanishing on all positive real numbers. Such a Laurent polynomial is zero. Consequently \(c\) factors through the closed immersion as a morphism \(\lambda:\mathbb G_{m,\mathbb R}\to\mathbf G\). Since the closed immersion is a monomorphism and \(c\) respects multiplication and the identity, \(\lambda\) is a cocharacter.
+$$
 
-Injectivity on real points gives \(\lambda_{\mathbb R}(e^t)=\exp_G(t\varphi(H))\). Differentiating at \(t=0\) gives \(d(\lambda_{\mathbb R})_1(1)=\varphi(H)\). Any other cocharacter with the same differential gives the same one-parameter subgroup after composition with \(t\mapsto e^t\), by uniqueness of one-parameter subgroups with given derivative. Since the positive real points are Zariski dense in \(\mathbb G_{m,\mathbb R}\), the cocharacters coincide.
+Each function in the ideal of the closed image of $`\rho`$ therefore pulls back along $`c`$ to a Laurent polynomial vanishing on all positive real numbers. Such a Laurent polynomial is zero. Consequently $`c`$ factors through the closed immersion as a morphism $`\lambda:\mathbb G_{m,\mathbb R}\to\mathbf G`$. Since the closed immersion is a monomorphism and $`c`$ respects multiplication and the identity, $`\lambda`$ is a cocharacter.
 
-The [[node:unitary_shimura.affine_rank_one_integration|rank-one integration theorem]] gives the unique smooth integration \(\Phi\). The [[node:unitary_shimura.rank_one_coroot_comparison|diagonal comparison]] applies to \(\lambda\) and \(\Phi\) because their derivatives agree on the diagonal generator. It gives the asserted equality on every nonzero real diagonal parameter. \(\square\)
+Injectivity on real points gives $`\lambda_{\mathbb R}(e^t)=\exp_G(t\varphi(H))`$. Differentiating at $`t=0`$ gives $`d(\lambda_{\mathbb R})_1(1)=\varphi(H)`$. Any other cocharacter with the same differential gives the same one-parameter subgroup after composition with $`t\mapsto e^t`$, by uniqueness of one-parameter subgroups with given derivative. Since the positive real points are Zariski dense in $`\mathbb G_{m,\mathbb R}`$, the cocharacters coincide.
+
+The [[node:unitary_shimura.affine_rank_one_integration|rank-one integration theorem]] gives the unique smooth integration $`\Phi`$. The [[node:unitary_shimura.rank_one_coroot_comparison|diagonal comparison]] applies to $`\lambda`$ and $`\Phi`$ because their derivatives agree on the diagonal generator. It gives the asserted equality on every nonzero real diagonal parameter. $`\square`$
 
 **Relation to ABPTV.** This supplies the algebraic diagonal needed in the
 integration and coroot discussion following (4.3), p. 710, and before

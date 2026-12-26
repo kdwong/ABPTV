@@ -31,7 +31,7 @@ on any representative. No exponential, curve, or infinitesimal action is
 supplied as an additional hypothesis.
 
 For every given smooth one-parameter subgroup, the actual chain rule gives
-the generator of its reparametrization $s\mapsto\gamma(ts)$. Uniqueness
+the generator of its reparametrization $`s\mapsto\gamma(ts)`$. Uniqueness
 identifies that curve with the canonical curve for the scaled generator.
 Evaluation at one proves the stated characterization. The zero, inverse,
 line smoothness, and line subgroup-law assertions follow on the original

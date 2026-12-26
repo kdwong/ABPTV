@@ -40,39 +40,50 @@ tags:
 
 This is Theorem I of the root-rotation development. It replaces assertions 1 and 2 of the former combined theorem.
 
-Let $\mathbf G$ be a connected split reductive algebraic group over $\mathbb R$, and give $G=\mathbf G(\mathbb R)$ its usual compatible finite-dimensional real Lie group structure. Let $\theta$ be a Cartan involution. Let $\mathbf B$ be a real Borel subgroup and $\mathbf A$ a split maximal torus with
+Let $`\mathbf G`$ be a connected split reductive algebraic group over $`\mathbb R`$, and give $`G=\mathbf G(\mathbb R)`$ its usual compatible finite-dimensional real Lie group structure. Let $`\theta`$ be a Cartan involution. Let $`\mathbf B`$ be a real Borel subgroup and $`\mathbf A`$ a split maximal torus with
+
 $$
 A=B\cap\theta(B),\qquad A=\mathbf A(\mathbb R),\quad B=\mathbf B(\mathbb R).
 $$
-Write $\iota:A\hookrightarrow G$ for the inclusion, $\mathfrak g=\operatorname{Lie}(G)$, and $\mathfrak a=\operatorname{Lie}(A)$, identified with its image under $d\iota_1$.
+
+Write $`\iota:A\hookrightarrow G`$ for the inclusion, $`\mathfrak g=\mathrm{Lie}(G)`$, and $`\mathfrak a=\mathrm{Lie}(A)`$, identified with its image under $`d\iota_1`$.
 
 Put
+
 $$
 S=\mathrm{SL}_2(\mathbb R),\qquad
 H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
 E=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
 \tau(X)=-X^{\mathsf T}.
 $$
-For an algebraic root $\alpha$ of $(\mathbf G,\mathbf A)$, let $\alpha_{\mathbb R}:A\to\mathbb R^\times$ be its real-point character. Set
+
+For an algebraic root $`\alpha`$ of $`(\mathbf G,\mathbf A)`$, let $`\alpha_{\mathbb R}:A\to\mathbb R^\times`$ be its real-point character. Set
+
 $$
 \mathfrak g_\alpha
-=\{X\in\mathfrak g:[h,X]=d(\alpha_{\mathbb R})_1(h)X
-       \text{ for every }h\in\mathfrak a\}.
+=\lbrace X\in\mathfrak g:[h,X]=d(\alpha_{\mathbb R})_1(h)X
+       \text{ for every }h\in\mathfrak a\rbrace.
 $$
-Let $\alpha^\vee:\mathbb G_{m,\mathbb R}\to\mathbf A$ be its original algebraic coroot, with real-point map $\alpha^\vee_{\mathbb R}:\mathbb R^\times\to A$. Identify $T_1\mathbb R^\times$ with $\mathbb R$.
 
-**Theorem I.** For every algebraic root $\alpha$ there exists a nonzero real Lie algebra homomorphism $\varphi_\alpha:\mathfrak{sl}_2(\mathbb R)\to\mathfrak g$ satisfying
+Let $`\alpha^\vee:\mathbb G_{m,\mathbb R}\to\mathbf A`$ be its original algebraic coroot, with real-point map $`\alpha^\vee_{\mathbb R}:\mathbb R^\times\to A`$. Identify $`T_1\mathbb R^\times`$ with $`\mathbb R`$.
+
+**Theorem I.** For every algebraic root $`\alpha`$ there exists a nonzero real Lie algebra homomorphism $`\varphi_\alpha:\mathfrak{sl}_2(\mathbb R)\to\mathfrak g`$ satisfying
+
 $$
 \varphi_\alpha(H)=d(\iota\circ\alpha^\vee_{\mathbb R})_1(1),\qquad
 \varphi_\alpha(E)\in\mathfrak g_\alpha,\qquad
 \varphi_\alpha\circ\tau=d\theta_1\circ\varphi_\alpha.
 $$
-For every such $\varphi_\alpha$, there is a unique smooth homomorphism $\Phi_\alpha:S\to G$ with differential $\varphi_\alpha$, under the usual matrix identification of $\operatorname{Lie}(S)$. For every $t\in\mathbb R^\times$,
+
+For every such $`\varphi_\alpha`$, there is a unique smooth homomorphism $`\Phi_\alpha:S\to G`$ with differential $`\varphi_\alpha`$, under the usual matrix identification of $`\mathrm{Lie}(S)`$. For every $`t\in\mathbb R^\times`$,
+
 $$
 \Phi_\alpha\begin{pmatrix}t&0\\0&t^{-1}\end{pmatrix}
 =\iota(\alpha^\vee_{\mathbb R}(t)).
 $$
-If $p:\widetilde G\to G$ is any smooth central double cover and $q:\widetilde S\to S$ is the connected smooth double cover, there is a unique smooth homomorphism
+
+If $`p:\widetilde G\to G`$ is any smooth central double cover and $`q:\widetilde S\to S`$ is the connected smooth double cover, there is a unique smooth homomorphism
+
 $$
 \widetilde\Phi_\alpha:\widetilde S\to\widetilde G,
 \qquad p\circ\widetilde\Phi_\alpha=\Phi_\alpha\circ q.
@@ -80,9 +91,9 @@ $$
 
 ## Proof
 
-**Proof.** Comparison A1.1 identifies the original algebraic root with its differentiated root in the actual splitting Cartan and supplies the required reductive and Cartan-form properties. The proved ambient-Cartan normalization theorem therefore constructs a nonzero Lie homomorphism with the stated root-space and involution conditions, carrying $H$ to the canonical Lie coroot. Comparison A1.2 identifies that Lie coroot with $d(\iota\circ\alpha^\vee_{\mathbb R})_1(1)$.
+**Proof.** Comparison A1.1 identifies the original algebraic root with its differentiated root in the actual splitting Cartan and supplies the required reductive and Cartan-form properties. The proved ambient-Cartan normalization theorem therefore constructs a nonzero Lie homomorphism with the stated root-space and involution conditions, carrying $`H`$ to the canonical Lie coroot. Comparison A1.2 identifies that Lie coroot with $`d(\iota\circ\alpha^\vee_{\mathbb R})_1(1)`$.
 
-For each normalized homomorphism satisfying the displayed conditions, apply the affine real-point integration theorem. It gives the unique smooth map $\Phi_\alpha$ with the prescribed differential. The all-parameter diagonal-comparison theorem, applied to the original algebraic coroot followed by its inclusion into $\mathbf G$, gives the diagonal identity for every nonzero real $t$. Finally, the smooth covering-lift theorem gives the unique homomorphism $\widetilde\Phi_\alpha$. This completes the proof. $\square$
+For each normalized homomorphism satisfying the displayed conditions, apply the affine real-point integration theorem. It gives the unique smooth map $`\Phi_\alpha`$ with the prescribed differential. The all-parameter diagonal-comparison theorem, applied to the original algebraic coroot followed by its inclusion into $`\mathbf G`$, gives the diagonal identity for every nonzero real $`t`$. Finally, the smooth covering-lift theorem gives the unique homomorphism $`\widetilde\Phi_\alpha`$. This completes the proof. $`\square`$
 
 ## Formal proof status
 

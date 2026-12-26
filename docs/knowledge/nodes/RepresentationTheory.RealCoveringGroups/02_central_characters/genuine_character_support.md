@@ -35,24 +35,26 @@ tags:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), First paragraph of the proof of [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 706. This is the character-vanishing step of that proof, stated for the finite-dimensional representation and central double cover specified below.
 
-Let \(p:E\twoheadrightarrow G\) be a central double cover with
-\(\ker p=\{1,\epsilon\}\), and suppose that \(G\) is abelian.
-Let \(V\) be a finite-dimensional complex vector space and let
-\(\rho:E\to\operatorname{GL}(V)\) be genuine, meaning that
-\(\rho(\epsilon)=-\operatorname{id}_V\). Define its character by
-\(\theta_\rho(g)=\operatorname{tr}(\rho(g))\).
-Then \(\theta_\rho(g)=0\) for every \(g\notin Z(E)\).
-Neither finiteness of \(E\) nor irreducibility of \(\rho\) is required.
+Let $`p:E\twoheadrightarrow G`$ be a central double cover with
+$`\ker p=\lbrace1,\epsilon\rbrace`$, and suppose that $`G`$ is abelian.
+Let $`V`$ be a finite-dimensional complex vector space and let
+$`\rho:E\to\mathrm{GL}(V)`$ be genuine, meaning that
+$`\rho(\epsilon)=-\mathrm{id}_V`$. Define its character by
+$`\theta_\rho(g)=\mathrm{tr}(\rho(g))`$.
+Then $`\theta_\rho(g)=0`$ for every $`g\notin Z(E)`$.
+Neither finiteness of $`E`$ nor irreducibility of $`\rho`$ is required.
 
-**Proof.** If \(g\notin Z(E)\), choose \(h\in E\) such that
-\(hg\ne gh\). Since \(G\) is abelian, \(hgh^{-1}\) and \(g\)
-have the same image under \(p\). The two-element kernel therefore gives
-\(hgh^{-1}=g\) or \(hgh^{-1}=\epsilon g\). The first equality would
-imply \(hg=gh\), so the second holds. Invariance of trace under conjugacy
+**Proof.** If $`g\notin Z(E)`$, choose $`h\in E`$ such that
+$`hg\ne gh`$. Since $`G`$ is abelian, $`hgh^{-1}`$ and $`g`$
+have the same image under $`p`$. The two-element kernel therefore gives
+$`hgh^{-1}=g`$ or $`hgh^{-1}=\epsilon g`$. The first equality would
+imply $`hg=gh`$, so the second holds. Invariance of trace under conjugacy
 and genuineness give
-\[
+
+$$
 \theta_\rho(g)=\theta_\rho(hgh^{-1})
 =\theta_\rho(\epsilon g)=-\theta_\rho(g).
-\]
-It follows that \(2\theta_\rho(g)=0\), and hence
-\(\theta_\rho(g)=0\). \(\square\)
+$$
+
+It follows that $`2\theta_\rho(g)=0`$, and hence
+$`\theta_\rho(g)=0`$. $`\square`$

@@ -66,11 +66,11 @@ curve equality from matching actual derivatives at zero. Endpoint
 membership and the source period remain explicit hypotheses of these
 comparison theorems.
 
-For an actual positive period $T$, the spectral theorem proves that every
+For an actual positive period $`T`$, the spectral theorem proves that every
 eigenvalue of the actual imaginary representation differential is
-$2\pi n/T$ for some $n\in\mathbb Z$. The proof differentiates actual
+$`2\pi n/T`$ for some $`n\in\mathbb Z`$. The proof differentiates actual
 orbit maps and proves the required exponential identity. The periods
-$2\pi$ and $4\pi$ give integral and half-integral eigenvalues respectively.
+$`2\pi`$ and $`4\pi`$ give integral and half-integral eigenvalues respectively.
 The theorem does not construct those root-rotation periods or assert an
 odd numerator for a genuine representation.
 
@@ -115,7 +115,7 @@ The entry `unitary_shimura.root_rotation_structure` remains staged.
 The remaining assertions include integration to the actual rank-one
 groups, construction and periods of the nontrivial rank-one cover, the
 algebraic-coroot comparison and membership of the prescribed endpoint in
-$\widetilde M$, and the structural comparisons needed in the general
+$`\widetilde M`$, and the structural comparisons needed in the general
 reductive setting. The proved constituent hypotheses do not replace those
 assertions in the full theorem.
 

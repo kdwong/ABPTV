@@ -36,8 +36,8 @@ groups*, Inventiones Mathematicae **97** (1989), no. 2, 237-255.
 [DOI and publisher record](https://doi.org/10.1007/BF01389041).
 ABPTV invokes this source on p. 744 for preservation of unitarity in
 the stable range. The specific instance needed is the lift from
-\(\operatorname{Mp}(2n,\mathbb R)\) to \(O(n+m+1,n+m)\), with
-\(m\geq n\). The blueprint does not assign a theorem number within
+$`\mathrm{Mp}(2n,\mathbb R)`$ to $`O(n+m+1,n+m)`$, with
+$`m\geq n`$. The blueprint does not assign a theorem number within
 [Li1]: ABPTV does not supply one at that location, and that numbering
 has not been independently verified. Its stable-range assertion remains
 an explicit external prerequisite.
@@ -59,7 +59,7 @@ characters*, Colloquium Mathematicum **70** (1996), no. 1, 93-102.
 [Publisher record](https://www.impan.pl/en/publishing-house/journals-and-series/colloquium-mathematicum/all/70/1/109290/the-duality-correspondence-of-infinitesimal-characters).
 ABPTV invokes this source on p. 744, immediately before equation
 (14.5), for the appended infinitesimal-character list
-\((\lambda\mid\rho_{N-l})\). ABPTV does not specify a theorem number
+$`(\lambda\mid\rho_{N-l})`$. ABPTV does not specify a theorem number
 within [Pr] at that location. No unverified internal number is assigned
 in the blueprint.
 
@@ -134,7 +134,7 @@ the appropriate orthogonal comparison, or a direct proof that avoids it.
 **Classical inclusion.** The real-parameter proof uses four separate
 assertions: the normalized petite intertwining formula; equality of
 the two Weyl-constituent sets; equality of their Weyl operators under
-\((d\Psi)^t\); and Barbasch's linear detection theorem. A positive
+$`(d\Psi)^t`$; and Barbasch's linear detection theorem. A positive
 semidefinite principal-series form yields a positive definite form
 only after quotienting by its actual radical. The complex-parameter
 statement additionally requires the one-direction form of Proposition
@@ -143,14 +143,14 @@ Every connected simple subsystem of a classical root system is
 classical, so the deduction preserves the range of the established
 real-parameter theorem.
 
-**Low-rank bound.** Put \(N=n+m\). The Richardson partition used in
-ABPTV's proof of Fact 2 is \((2n+1,1^{2m})\), in dimension \(2N+1\).
+**Low-rank bound.** Put $`N=n+m`$. The Richardson partition used in
+ABPTV's proof of Fact 2 is $`(2n+1,1^{2m})`$, in dimension $`2N+1`$.
 Its matrix rank is
-\((2N+1)-(2m+1)=2n\). Every matrix in its orbit closure has rank at
-most \(2n\), because vanishing of all minors of size \(2n+1\) is a
-closed condition. If \(m\geq n+2\), then
-\(2n<N-1\leq r(N+1,N)\). Thus the required strict inequality holds
-for both parities of \(N\). The comparison with Li's notion of rank
+$`(2N+1)-(2m+1)=2n`$. Every matrix in its orbit closure has rank at
+most $`2n`$, because vanishing of all minors of size $`2n+1`$ is a
+closed condition. If $`m\geq n+2`$, then
+$`2n<N-1\leq r(N+1,N)`$. Thus the required strict inequality holds
+for both parities of $`N`$. The comparison with Li's notion of rank
 remains the external theorem specified above.
 
 **Coordinate bounds.** Facts 0(a) and 0(b) bound coordinates which
@@ -161,22 +161,22 @@ a negative direction on the reflection-representation multiplicity
 space; failure of positive definiteness alone would allow a radical.
 The Casimir argument supplies the negative direction. The initial
 inequality on p. 744 must be strict for the intended contrapositive:
-\(\nu_1>n-1/2\), since unitary endpoint representations may have
+$`\nu_1>n-1/2`$, since unitary endpoint representations may have
 equality.
 
 **Equality of ranks in the theta argument.** The equality
-\((\lambda\mid\rho_{n+m-l})=(\nu\mid\rho_m)\) is an equality
-of signed-permutation orbits. If \(l<n\), a positive real coordinate
-of \(\rho_{n+m-l}\) exceeds every coordinate of \(\rho_m\), and
+$`(\lambda\mid\rho_{n+m-l})=(\nu\mid\rho_m)`$ is an equality
+of signed-permutation orbits. If $`l<n`$, a positive real coordinate
+of $`\rho_{n+m-l}`$ exceeds every coordinate of $`\rho_m`$, and
 must therefore occur, up to sign, among the real coordinates of
-\(\nu\), contradicting Fact 0(a). If \(l>n\), the inequality
-\(2l\leq n+m\) gives \(l<m\), and the coordinate \(m-1/2\) must
-occur, up to sign, among the real coordinates of \(\lambda\),
-contradicting Fact 0(b). Hence \(l=n\). A signed-permutation orbit
+$`\nu`$, contradicting Fact 0(a). If $`l>n`$, the inequality
+$`2l\leq n+m`$ gives $`l<m`$, and the coordinate $`m-1/2`$ must
+occur, up to sign, among the real coordinates of $`\lambda`$,
+contradicting Fact 0(b). Hence $`l=n`$. A signed-permutation orbit
 is represented by a finite multiset in the quotient set
-\(\mathbb C/\{z\sim-z\}\). Cancellation of the common multiset
-of \(\rho_m\) proves equality of the Weyl orbits of \(\lambda\)
-and \(\nu\), including repeated or nonreal coordinates.
+$`\mathbb C/\lbrace z\sim-z\rbrace`$. Cancellation of the common multiset
+of $`\rho_m`$ proves equality of the Weyl orbits of $`\lambda`$
+and $`\nu`$, including repeated or nonreal coordinates.
 
 **Scope.** These arguments establish the classical inclusion and the
 symplectic pseudospherical equivalence, subject to the stated external

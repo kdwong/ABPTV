@@ -102,6 +102,14 @@ def test_page_embeds_the_dependency_graph_and_has_no_network_dependencies(tmp_pa
     assert 'Lemma 4.1 (case A &amp; B) — full result not formalized' in page
     assert 'href="#paper-result-4-1"' in graph and 'href="#paper-result-4-2"' in graph
 
+    source_base_url = "https://github.com/kdwong/ABPTV/blob/main/"
+    published = progress.render_page(tmp_path, tmp_path / "progress.html",
+                                     {"source_base_url": source_base_url},
+                                     updated="2026-11-05T22:00+08:00")
+    assert f'href="{source_base_url}docs/knowledge/paper/04.md"' in published
+    assert f'href="{source_base_url}docs/knowledge/staged/' in published
+    assert 'href="#paper-result-4-1"' in published
+
     class Resources(HTMLParser):
         def handle_starttag(self, tag, attrs):
             attributes = dict(attrs)

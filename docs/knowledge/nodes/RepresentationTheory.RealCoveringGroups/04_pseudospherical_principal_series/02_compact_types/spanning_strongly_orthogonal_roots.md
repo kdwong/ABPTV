@@ -23,37 +23,43 @@ verification:
 
 # Compact Cartans from spanning strongly orthogonal roots
 
-Let \(\mathfrak g\) be a finite-dimensional semisimple real Lie algebra,
-let \(\mathfrak a\) be a split Cartan subalgebra, and let
-\(\vartheta\) be a Lie algebra involution negating \(\mathfrak a\).
-Let \(S\) be a finite strongly orthogonal family of roots. For each
-\(\alpha\in S\), choose a nonzero normalized root homomorphism
-\(\varphi_\alpha:\mathfrak{sl}_2(\mathbb R)\to\mathfrak g\), carrying
-the upper standard generator into the \(\alpha\)-root space and
-intertwining negative transpose with \(\vartheta\). Put
-\(Z_\alpha=\varphi_\alpha(E-F)\).
+Let $`\mathfrak g`$ be a finite-dimensional semisimple real Lie algebra,
+let $`\mathfrak a`$ be a split Cartan subalgebra, and let
+$`\vartheta`$ be a Lie algebra involution negating $`\mathfrak a`$.
+Let $`S`$ be a finite strongly orthogonal family of roots. For each
+$`\alpha\in S`$, choose a nonzero normalized root homomorphism
+$`\varphi_\alpha:\mathfrak{sl}_2(\mathbb R)\to\mathfrak g`$, carrying
+the upper standard generator into the $`\alpha`$-root space and
+intertwining negative transpose with $`\vartheta`$. Put
+$`Z_\alpha=\varphi_\alpha(E-F)`$.
 
 **Proposition.** If
-\[
+
+$$
 \bigcap_{\alpha\in S}\ker\alpha=0,
-\]
+$$
+
 then
-\[
-\{X\in\mathfrak g:[Z_\alpha,X]=0\text{ for every }\alpha\in S\}
-=\operatorname{span}_{\mathbb R}\{Z_\alpha:\alpha\in S\}.
-\]
+
+$$
+\lbrace X\in\mathfrak g:[Z_\alpha,X]=0\text{ for every }\alpha\in S\rbrace
+=\mathrm{span}_{\mathbb R}\lbrace Z_\alpha:\alpha\in S\rbrace.
+$$
+
 In particular, this span is self-centralizing in the fixed Lie algebra.
 
 **Proof.** The simultaneous Cayley theorem constructs a real Cartan
-subalgebra \(\mathfrak b\) whose underlying vector space is the sum of
-the transported common root kernel and the span of the \(Z_\alpha\).
+subalgebra $`\mathfrak b`$ whose underlying vector space is the sum of
+the transported common root kernel and the span of the $`Z_\alpha`$.
 The common root kernel is zero, so
-\[
-\mathfrak b=\operatorname{span}_{\mathbb R}\{Z_\alpha:\alpha\in S\}.
-\]
-If \(X\) centralizes every \(Z_\alpha\), it centralizes
-\(\mathfrak b\), and hence belongs to its normalizer. A Cartan
-subalgebra is self-normalizing, so \(X\in\mathfrak b\). Conversely,
+
+$$
+\mathfrak b=\mathrm{span}_{\mathbb R}\lbrace Z_\alpha:\alpha\in S\rbrace.
+$$
+
+If $`X`$ centralizes every $`Z_\alpha`$, it centralizes
+$`\mathfrak b`$, and hence belongs to its normalizer. A Cartan
+subalgebra is self-normalizing, so $`X\in\mathfrak b`$. Conversely,
 strong orthogonality gives pairwise commutation of the normalized
 compact generators, so their span centralizes every generator.
-This proves the asserted equality. \(\square\)
+This proves the asserted equality. $`\square`$

@@ -189,21 +189,23 @@ lemma.
 
 `RankOneIntegralComparison.lean` proves the scalar action of the original
 spherical rank-one integral on both dual rotation weights of absolute value
-$2n$. `CartanIntegralRestriction.lean` evaluates its zero and opposite
+$`2n`$. `CartanIntegralRestriction.lean` evaluates its zero and opposite
 weight-two terms. `OriginalCartanIntegral.lean` combines the actual rotation
 orbit with invariance of the Killing form to give the original factor
+
 $$
 Q(s)f=\frac{f+s g}{1+s}\qquad(s>0),
 $$
-where $f$ and $g$ are the original Cartan functional and its reflected
+
+where $`f`$ and $`g`$ are the original Cartan functional and its reflected
 functional. The individual opposite-weight functionals need not be
-$M$-equivariant; only their original sum is used. No petite hypothesis on
+$`M`$-equivariant; only their original sum is used. No petite hypothesis on
 the whole adjoint representation is assumed, and no action on an unrelated
 dual space is admitted.
 
 `OriginalDerivedCartanOrbit.lean` now derives the required orbit in the
 actual derived tangent Lie algebra from the original normalized root
-homomorphism, its integrated $SL_2$ homomorphism, and the original compact
+homomorphism, its integrated $`SL_2`$ homomorphism, and the original compact
 rotation. `ComplexifiedCartanOrbit.lean` gives its complexification for the
 actual compact adjoint representation. `OriginalDerivedReflection.lean`
 identifies the reflected Cartan vector with the canonical derived
@@ -211,19 +213,21 @@ coreflection. Thus these orbit and reflection identities are conclusions,
 rather than independent geometric assumptions.
 
 `OriginalMultiplicityIntegral.lean` identifies the original flat-intersection
-multiplicity space with its subgroup-of-$K$ description, preserving every
+multiplicity space with its subgroup-of-$`K`$ description, preserving every
 functional. Conjugation by that equivalence transfers both meromorphy and
 the defining normalized integral to the original `CompactMultiplicity`.
 `OriginalMultiplicityPairing.lean` proves that an injective realization in
 linear maps from a finite-dimensional space admits the positive finite-trace
 pairing. `OriginalMultiplicityHaarPairing.lean` applies the existing compact
 Frobenius reciprocity and compact induction Haar pairing to the original
-space itself. For a basis $(u_j)$ of the prescribed compact representation,
+space itself. For a basis $`(u_j)`$ of the prescribed compact representation,
 the resulting positive definite pairing is
+
 $$
 c(f,g)=\sum_j\int_K
- \overline{f(\rho(k)u_j)}\,g(\rho(k)u_j)\,dk.
+ \overline{f(\rho(k)u_j)}\thinspace g(\rho(k)u_j)\thinspace dk.
 $$
+
 Its construction does not assume a separately chosen positive form on the
 multiplicity space. The actual long operator must still be identified with
 postcomposition under this same Frobenius reciprocity.
@@ -262,12 +266,14 @@ identifies the real and complex canonical reflections and proves that a
 complex linear factor identity on the real Cartan extends to its full
 complexification. The subsequent theorem
 `original_derived_cartan_rankOne_on_complex_cartan` has also passed
-verification. For every vector $Z$ of the actual complexified derived
-Cartan, its original Killing-form embedding $J$ satisfies
+verification. For every vector $`Z`$ of the actual complexified derived
+Cartan, its original Killing-form embedding $`J`$ satisfies
+
 $$
 Q_\alpha(s)J(Z)=
- J\left(\frac{Z+s\,s_\alpha Z}{1+s}\right)\qquad(s>0).
+ J\left(\frac{Z+s\thinspace s_\alpha Z}{1+s}\right)\qquad(s>0).
 $$
+
 Here the root, rotation, integrated root homomorphism and reflected Cartan
 are the actual ones, and the original functionals are retained under the
 canonical subgroup identification. No auxiliary dual-space operator or
@@ -319,7 +325,7 @@ equality. These are proved passages from the actual integral formula to
 the original length-additive meromorphic factorization.
 
 `OddOrthogonalProjection.lean` constructs the homomorphism
-$p(g)=\det(g)g$ from the existing full odd-dimensional isometry group to
+$`p(g)=\det(g)g`$ from the existing full odd-dimensional isometry group to
 the existing special isometry group. It proves surjectivity, fixation of
 the special isometry subgroup, and centrality of the kernel, and specializes
 these conclusions to `splitOddOrthogonalGroup n`. This is the algebraic
@@ -490,7 +496,7 @@ common compact realization in `OriginalMultiplicityLongForm.lean`.
 
 `OriginalCartanOrdinaryValue.lean` has also passed verification. It proves
 that the canonical ordinary meromorphic value on the original Cartan is
-$(f+zg)/(1+z)$ for every $z\ne-1$, and is $f$ at zero. The proof uses
+$`(f+zg)/(1+z)`$ for every $`z\ne-1`$, and is $`f`$ at zero. The proof uses
 Mathlib's canonical meromorphic normal form and uniqueness of continuation
 from the positive-real integral. It does not infer an arbitrary isolated
 value from punctured agreement and introduces no continuity premise on

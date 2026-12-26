@@ -23,17 +23,17 @@ verification:
 
 # Recognition of type B from the coordinate root set
 
-**Proposition.** Let $P$ be a finite real crystallographic root system
-whose root set in a basis $(e_i)_{i=1}^r$ is
-$\{\pm e_i\}\cup\{\pm e_i\pm e_j\mid i\ne j\}$. If $r\geq1$, then
-$P$ admits an ordered base with the standard Cartan matrix of type $B_r$.
-Its simple roots are $e_i-e_{i+1}$ for $1\le i<r$ and $e_r$ at the
+**Proposition.** Let $`P`$ be a finite real crystallographic root system
+whose root set in a basis $`(e_i)_{i=1}^r`$ is
+$`\lbrace\pm e_i\rbrace\cup\lbrace\pm e_i\pm e_j\mid i\ne j\rbrace`$. If $`r\geq1`$, then
+$`P`$ admits an ordered base with the standard Cartan matrix of type $`B_r`$.
+Its simple roots are $`e_i-e_{i+1}`$ for $`1\le i<r`$ and $`e_r`$ at the
 last index.
 
 **Proof.** The linear map carrying the given basis to the classical
-coordinate basis of the standard type $B_r$ root datum carries the root
+coordinate basis of the standard type $`B_r`$ root datum carries the root
 set onto the standard one. A linear equivalence preserving the root set
 of a finite real root system also preserves the corresponding coroots.
 Transporting the standard base and its ordering preserves the Cartan
 matrix and gives the stated coordinate formulas.
-$\square$
+$`\square`$

@@ -2,8 +2,8 @@
 
 The displayed compact families, including all middle-degree choices,
 together with the trivial representation exhaust the spherical petite
-compact types. The assertions concern irreducible petite $K$-types
-with nonzero $M$-fixed vectors, as in Definition 10.7.
+compact types. The assertions concern irreducible petite $`K`$-types
+with nonzero $`M`$-fixed vectors, as in Definition 10.7.
 
 The new proofs identify the compact representations themselves.
 The argument for the odd orthogonal product includes rank one.

@@ -2,6 +2,11 @@ site:
   title: ABPTV — Unitary Shimura Correspondences
   short_title: ABPTV Blueprint
 math:
+  delimiters:
+    inline:
+      - ['$`', '`$']
+      - ['$', '$']
+      - ['\(', '\)']
   macros:
     "\\xrightarrow": "\\overset{#1}{\\longrightarrow}"
     "\\xleftarrow": "\\overset{#1}{\\longleftarrow}"

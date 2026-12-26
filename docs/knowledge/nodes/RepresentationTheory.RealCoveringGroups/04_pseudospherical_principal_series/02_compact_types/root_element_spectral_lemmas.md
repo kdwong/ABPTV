@@ -39,14 +39,14 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Remark 4.10](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 712. These are the algebraic spectral consequences of the prescribed element's square and of genuineness, as used in that remark. They do not by themselves establish the root-rotation existence or period theorem.
 
-Let $\rho$ be a complex representation of a group $D$, and let $m\in D$.
+Let $`\rho`$ be a complex representation of a group $`D`$, and let $`m\in D`$.
 
-**Theorem.** The exclusion of the eigenvalue $-1$ is unchanged by replacing $m$ by $m^{-1}$. If $m^2=1$, then $-1$ is not an eigenvalue of $\rho(m)$ if and only if $\rho(m)=1$.
+**Theorem.** The exclusion of the eigenvalue $`-1`$ is unchanged by replacing $`m`$ by $`m^{-1}`$. If $`m^2=1`$, then $`-1`$ is not an eigenvalue of $`\rho(m)`$ if and only if $`\rho(m)=1`$.
 
-Suppose additionally that $D$ is the total group of Ma's existing central double cover, with distinguished element $\epsilon$, that $\rho$ is genuine, and that $m^2=\epsilon$. Then every complex eigenvalue of $\rho(m)$ is $i$ or $-i$; in particular, $-1$ is not an eigenvalue.
+Suppose additionally that $`D`$ is the total group of Ma's existing central double cover, with distinguished element $`\epsilon`$, that $`\rho`$ is genuine, and that $`m^2=\epsilon`$. Then every complex eigenvalue of $`\rho(m)`$ is $`i`$ or $`-i`$; in particular, $`-1`$ is not an eigenvalue.
 
-No finiteness, irreducibility, or centrality of $m$ is required. These are operator consequences to be applied to the prescribed rank-one root elements; they do not define metaplecticity or prove geometric root-element period relations.
+No finiteness, irreducibility, or centrality of $`m`$ is required. These are operator consequences to be applied to the prescribed rank-one root elements; they do not define metaplecticity or prove geometric root-element period relations.
 
-**Proof.** The inverse relation transports the $-1$ eigenvector equation. If $T^2=1$, then $Tv-v$ is a $-1$ eigenvector unless it vanishes, so exclusion forces $T=1$. If $T^2=-1$, an eigenvalue $\gamma$ satisfies $\gamma^2=-1$, hence $\gamma=\pm i$. The cover and genuineness give precisely this operator-square identity. $\square$
+**Proof.** The inverse relation transports the $`-1`$ eigenvector equation. If $`T^2=1`$, then $`Tv-v`$ is a $`-1`$ eigenvector unless it vanishes, so exclusion forces $`T=1`$. If $`T^2=-1`$, an eigenvalue $`\gamma`$ satisfies $`\gamma^2=-1`$, hence $`\gamma=\pm i`$. The cover and genuineness give precisely this operator-square identity. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RootElementSpectral.lean#L175) includes supplementary proofs for this entry.

@@ -43,19 +43,21 @@ source:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701, and [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 709-710. This is standard algebraic background for the passage from algebraic subgroups to closed subgroups of real points used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
-Let $X$ and $Y$ be group schemes over $\mathbb R$ with $Y$ affine, and let
-$i:X\to Y$ be a closed immersion over $\mathbb R$. Equip their actual
+Let $`X`$ and $`Y`$ be group schemes over $`\mathbb R`$ with $`Y`$ affine, and let
+$`i:X\to Y`$ be a closed immersion over $`\mathbb R`$. Equip their actual
 real-point sets with the
 [[node:affine_group_schemes.real_points_topology|regular-function topology]].
-The morphism $i$ need not preserve the group operations.
-Its source $X$ is affine because $i$ is a closed immersion into $Y$.
+The morphism $`i`$ need not preserve the group operations.
+Its source $`X`$ is affine because $`i`$ is a closed immersion into $`Y`$.
 
-**Theorem.** The map $i(\mathbb R):X(\mathbb R)\to Y(\mathbb R)$ is a
+**Theorem.** The map $`i(\mathbb R):X(\mathbb R)\to Y(\mathbb R)`$ is a
 closed embedding. Its image consists exactly of the points on which every
-element of $\ker(i^*)$ vanishes, where
+element of $`\ker(i^*)`$ vanishes, where
+
 $$
 i^*:\Gamma(Y,\mathcal O_Y)\longrightarrow\Gamma(X,\mathcal O_X)
 $$
+
 is pullback on global regular functions.
 In particular, the actual point subgroup of every
 [[node:affine_group_schemes.closed_normal_subgroups|closed subgroup scheme]]
@@ -63,13 +65,13 @@ of an affine real group scheme is closed in its real-point group.
 
 **Proof.** A closed immersion into an affine scheme has affine source and
 induces a surjective map on global sections. An algebra homomorphism from
-$\Gamma(Y,\mathcal O_Y)$ to $\mathbb R$ factors through that surjection
+$`\Gamma(Y,\mathcal O_Y)`$ to $`\mathbb R`$ factors through that surjection
 if and only if it vanishes on its kernel. The affine spectrum equivalence
-identifies precisely these factorizations with real points of $X$.
+identifies precisely these factorizations with real points of $`X`$.
 Consequently the image is the common zero locus of the stated kernel and
 is closed, since evaluation of each regular function is continuous.
-Surjectivity of $i^*$ also shows that every regular-function evaluation
-on $X(\mathbb R)$ is pulled back from one on $Y(\mathbb R)$, so the
-topology on $X(\mathbb R)$ is the induced topology. The affine
+Surjectivity of $`i^*`$ also shows that every regular-function evaluation
+on $`X(\mathbb R)`$ is pulled back from one on $`Y(\mathbb R)`$, so the
+topology on $`X(\mathbb R)`$ is the induced topology. The affine
 equivalence gives injectivity, proving the closed-embedding assertion.
-$\square$
+$`\square`$

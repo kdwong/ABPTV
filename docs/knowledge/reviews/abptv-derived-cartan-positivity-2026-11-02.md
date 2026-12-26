@@ -8,24 +8,26 @@ the original algebraic real-point group and covering subgroup.
 
 ## Mathematical statements
 
-Let \(L\) be a finite-dimensional Lie algebra over a field \(k\), and
-put \(D=[L,L]\). If the solvable radical of \(D\) is zero, then the
-solvable radical of \(L\) equals its center.
+Let $`L`$ be a finite-dimensional Lie algebra over a field $`k`$, and
+put $`D=[L,L]`$. If the solvable radical of $`D`$ is zero, then the
+solvable radical of $`L`$ equals its center.
 
-Indeed, \(\operatorname{rad}(L)\cap D\) is a solvable ideal of \(D\)
-and therefore vanishes. Every bracket of an element of \(L\) with an
-element of \(\operatorname{rad}(L)\) belongs to this intersection.
+Indeed, $`\mathrm{rad}(L)\cap D`$ is a solvable ideal of $`D`$
+and therefore vanishes. Every bracket of an element of $`L`$ with an
+element of $`\mathrm{rad}(L)`$ belongs to this intersection.
 The ambient radical is thus central. The reverse inclusion follows
 because the center is an abelian ideal.
 
-Let now \(L\) be real and let \(\vartheta\) be a Lie automorphism.
+Let now $`L`$ be real and let $`\vartheta`$ be a Lie automorphism.
 Positive definiteness of
-\[
+
+$$
 X\longmapsto-B_D(X,\vartheta|_D X)
-\]
-implies nondegeneracy of the intrinsic Killing form \(B_D\). Its radical
+$$
+
+implies nondegeneracy of the intrinsic Killing form $`B_D`$. Its radical
 is consequently zero, and the preceding implication gives
-\(\operatorname{rad}(L)=Z(L)\). Involutivity is not needed for this
+$`\mathrm{rad}(L)=Z(L)`$. Involutivity is not needed for this
 implication.
 
 The application takes the actual tangent Lie algebra of the original

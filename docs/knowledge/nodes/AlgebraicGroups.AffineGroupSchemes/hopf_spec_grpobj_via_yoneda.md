@@ -38,23 +38,23 @@ tags:
 - linear-algebraic-groups
 ---
 
-# Group Object Structure on \(\operatorname{Spec} A\) via Yoneda
+# Group Object Structure on $`\mathrm{Spec}\thinspace A`$ via Yoneda
 
-Let $R$ be a commutative ring and $A$ a commutative Hopf algebra over $R$.
+Let $`R`$ be a commutative ring and $`A`$ a commutative Hopf algebra over $`R`$.
 
 **Theorem.** There is a canonical [[node:affine_group_schemes.affine_group_scheme_definition|affine group scheme]]
-over $\operatorname{Spec}R$ with underlying scheme $\operatorname{Spec}A$.
+over $`\mathrm{Spec}R`$ with underlying scheme $`\mathrm{Spec}A`$.
 
-**Proof.** For every $R$-scheme $T$, the
+**Proof.** For every $`R`$-scheme $`T`$, the
 [[node:affine_group_schemes.spec_representability_via_global_sections|universal property of the affine spectrum]]
-identifies $\operatorname{Hom}_R(T,\operatorname{Spec}A)$ with
-$\operatorname{Hom}_{R\text{-alg}}(A,\Gamma(T,\mathcal O_T))$.
+identifies $`\mathrm{Hom}_R(T,\mathrm{Spec}A)`$ with
+$`\mathrm{Hom}_{R\text{-alg}}(A,\Gamma(T,\mathcal O_T))`$.
 The latter set is a [[node:affine_group_schemes.algebra_homs_form_group_under_convolution|group under convolution]].
-For a morphism $T'\to T$, pullback of global sections is an algebra
+For a morphism $`T'\to T`$, pullback of global sections is an algebra
 homomorphism. Postcomposition by this map preserves the product and
 identity by the formulas for convolution and the counit. The group law
-is therefore natural in $T$. By the Yoneda lemma and representability
-of products by fibre products over $\operatorname{Spec} R$, the
+is therefore natural in $`T`$. By the Yoneda lemma and representability
+of products by fibre products over $`\mathrm{Spec}\thinspace R`$, the
 product, identity and inverse determine unique scheme morphisms.
-The group axioms hold on all $T$-points, hence as morphism identities.
-$\square$
+The group axioms hold on all $`T`$-points, hence as morphism identities.
+$`\square`$

@@ -54,118 +54,120 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701; Definitions 1.6-1.7, pp. 704-705. This is standard algebraic background for the split algebraic tori and their character lattices used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
-Let $k$ be a field. A **lattice** means a finitely generated free abelian
-group. For a lattice $M$, let $D_k(M)$ be the existing
+Let $`k`$ be a field. A **lattice** means a finitely generated free abelian
+group. For a lattice $`M`$, let $`D_k(M)`$ be the existing
 [[node:affine_group_schemes.group_algebra_scheme|diagonalizable group scheme]]
-$\operatorname{Spec}k[M]$, with its specified group law.
+$`\mathrm{Spec}k[M]`$, with its specified group law.
 
-**Definition.** A group scheme $T$ over $k$ is a **split torus** if there
-exist a lattice $M$ and an isomorphism of group schemes
+**Definition.** A group scheme $`T`$ over $`k`$ is a **split torus** if there
+exist a lattice $`M`$ and an isomorphism of group schemes
+
 $$
 T\simeq D_k(M).
 $$
-If $E/k$ is a field extension, then $T$ is a **torus split by $E$** if
-its actual base change $T_E$ is a split torus over $E$.
 
-**Proposition.** For every lattice $M$, the existing $D_k(M)$ is a split
+If $`E/k`$ is a field extension, then $`T`$ is a **torus split by $`E`$** if
+its actual base change $`T_E`$ is a split torus over $`E`$.
+
+**Proposition.** For every lattice $`M`$, the existing $`D_k(M)`$ is a split
 torus. Isomorphisms of group schemes preserve splitness and the property
-of being split by a specified extension $E/k$.
+of being split by a specified extension $`E/k`$.
 
 **Proof.** The identity isomorphism supplies the first assertion.
 Composition of the specified group-scheme isomorphisms gives the second.
 Apply the actual pullback functor to an isomorphism to obtain the same
-assertion after extension to $E$. $\square$
+assertion after extension to $`E`$. $`\square`$
 
-**Proposition (compact subgroups on real points).** Let $T$ be a split
-torus over $\mathbb R$, and let $H$ be a compact subgroup of $T(\mathbb R)$
+**Proposition (compact subgroups on real points).** Let $`T`$ be a split
+torus over $`\mathbb R`$, and let $`H`$ be a compact subgroup of $`T(\mathbb R)`$
 for the [[node:affine_group_schemes.real_points_topology|regular-function
-topology]]. Then $H$ is finite and $h^2=1$ for every $h\in H$.
+topology]]. Then $`H`$ is finite and $`h^2=1`$ for every $`h\in H`$.
 
-**Proof.** A splitting identifies $T$ with $D_{\mathbb R}(L)$ for a
-lattice $L$. This identification is a homeomorphism on real points,
-since each direction is induced by an algebraic morphism. For $m\in L$,
-the group-algebra element $e^m$ defines the continuous multiplicative
-evaluation $\chi_m$ on the original real points. If $h\in H$ and
-$|\chi_m(h)|>1$, the sequence
-$|\chi_m(h^j)|=|\chi_m(h)|^j$ is unbounded, contrary to compactness.
-Applying the same argument to $h^{-1}$ gives $|\chi_m(h)|=1$.
-Thus $\chi_m(h^2)=1$ for all $m\in L$, so $h^2=1$ by the point
-description of $D_{\mathbb R}(L)$. Evaluation on a finite basis of $L$
+**Proof.** A splitting identifies $`T`$ with $`D_{\mathbb R}(L)`$ for a
+lattice $`L`$. This identification is a homeomorphism on real points,
+since each direction is induced by an algebraic morphism. For $`m\in L`$,
+the group-algebra element $`e^m`$ defines the continuous multiplicative
+evaluation $`\chi_m`$ on the original real points. If $`h\in H`$ and
+$`|\chi_m(h)|>1`$, the sequence
+$`|\chi_m(h^j)|=|\chi_m(h)|^j`$ is unbounded, contrary to compactness.
+Applying the same argument to $`h^{-1}`$ gives $`|\chi_m(h)|=1`$.
+Thus $`\chi_m(h^2)=1`$ for all $`m\in L`$, so $`h^2=1`$ by the point
+description of $`D_{\mathbb R}(L)`$. Evaluation on a finite basis of $`L`$
 separates these points and takes values in a finite product of copies of
-$\{1,-1\}$. Therefore $H$ is finite. This completes the proof. $\square$
+$`\lbrace1,-1\rbrace`$. Therefore $`H`$ is finite. This completes the proof. $`\square`$
 
-**Proposition.** Let $T$ be a split torus over $\mathbb R$. The identity
-component of $T(\mathbb R)$ equals $\{t^2:t\in T(\mathbb R)\}$. If an
+**Proposition.** Let $`T`$ be a split torus over $`\mathbb R`$. The identity
+component of $`T(\mathbb R)`$ equals $`\lbrace t^2:t\in T(\mathbb R)\rbrace`$. If an
 element of this component has square one, it is the identity.
 
 **Proof.** Identify the real points with the homomorphisms from the
-character lattice to $\mathbb R^\times$. Evaluation at each character
+character lattice to $`\mathbb R^\times`$. Evaluation at each character
 is continuous and hence has positive values on the identity component.
 For a point in that component, choose the positive square roots of its
 values on a lattice basis. These values extend to a homomorphism from
-the character lattice to $\mathbb R^\times$, whose square is the given
+the character lattice to $`\mathbb R^\times`$, whose square is the given
 point. Conversely the square of any point has positive values on a
-lattice basis. For each such value $r$, the function $s\mapsto\exp(s\log r)$
-joins $1$ to $r$. Extending these values from the basis gives a continuous
+lattice basis. For each such value $`r`$, the function $`s\mapsto\exp(s\log r)`$
+joins $`1`$ to $`r`$. Extending these values from the basis gives a continuous
 path from the identity to the square. Finally, a positive real number
 with square one equals one, so all character values of an involution in
-the identity component equal one. $\square$
+the identity component equal one. $`\square`$
 
 **Proposition.** The identity component of the real points of a split
-torus over $\mathbb R$ is simply connected.
+torus over $`\mathbb R`$ is simply connected.
 
-**Proof.** Let $p$ belong to the identity component and let $0\leq t\leq1$.
-For a character $\chi$, assign to $\chi$ the value
-$\exp((1-t)\log\chi(p))$. Since all the values $\chi(p)$ are positive,
+**Proof.** Let $`p`$ belong to the identity component and let $`0\leq t\leq1`$.
+For a character $`\chi`$, assign to $`\chi`$ the value
+$`\exp((1-t)\log\chi(p))`$. Since all the values $`\chi(p)`$ are positive,
 this assignment is a homomorphism from the character lattice to
-$\mathbb R^\times$, so it gives a real point of the torus. The assignment
-is continuous in $(t,p)$ because each regular function is a finite
-linear combination of characters. For fixed $p$ the resulting path
-joins $p$ to the identity and stays in the identity component. This
-defines a contraction of that component. $\square$
+$`\mathbb R^\times`$, so it gives a real point of the torus. The assignment
+is continuous in $`(t,p)`$ because each regular function is a finite
+linear combination of characters. For fixed $`p`$ the resulting path
+joins $`p`$ to the identity and stays in the identity component. This
+defines a contraction of that component. $`\square`$
 
-**Proposition (sign coordinates).** Let $T$ be a split real torus with
-a presentation $T\simeq D_{\mathbb R}(L)$, and let $(b_i)_{i\in I}$ be a
-basis of $L$. The subgroup of $T(\mathbb R)$ consisting of the points of
-square one is isomorphic to $\{1,-1\}^{I}$ under the map
-$t\mapsto(\chi_{b_i}(t))_{i\in I}$.
+**Proposition (sign coordinates).** Let $`T`$ be a split real torus with
+a presentation $`T\simeq D_{\mathbb R}(L)`$, and let $`(b_i)_{i\in I}`$ be a
+basis of $`L`$. The subgroup of $`T(\mathbb R)`$ consisting of the points of
+square one is isomorphic to $`\lbrace1,-1\rbrace^{I}`$ under the map
+$`t\mapsto(\chi_{b_i}(t))_{i\in I}`$.
 
-**Proof.** A real point of $D_{\mathbb R}(L)$ is a character
-$L\to\mathbb R^\times$, and multiplication of points is pointwise
+**Proof.** A real point of $`D_{\mathbb R}(L)`$ is a character
+$`L\to\mathbb R^\times`$, and multiplication of points is pointwise
 multiplication of characters. The character of a point of square one takes
-values in $\{1,-1\}$. Every assignment of signs to the basis extends
-uniquely to a character $L\to\{1,-1\}$. This character defines a real
+values in $`\lbrace1,-1\rbrace`$. Every assignment of signs to the basis extends
+uniquely to a character $`L\to\lbrace1,-1\rbrace`$. This character defines a real
 point of square one and gives the inverse to the stated homomorphism.
-$\square$
+$`\square`$
 
-**Proposition (separation by square real points).** Let $T$ be a split
-torus over $\mathbb R$. Its real-point group is abelian. If $X$ is an
-affine scheme over $\mathbb R$ and two real morphisms $T\to X$ agree at
-every point of the form $p^2$ with $p\in T(\mathbb R)$, they are equal.
+**Proposition (separation by square real points).** Let $`T`$ be a split
+torus over $`\mathbb R`$. Its real-point group is abelian. If $`X`$ is an
+affine scheme over $`\mathbb R`$ and two real morphisms $`T\to X`$ agree at
+every point of the form $`p^2`$ with $`p\in T(\mathbb R)`$, they are equal.
 
-**Proof.** Use a splitting $T\simeq D_{\mathbb R}(L)$. The real points
-are lattice homomorphisms to $\mathbb R^\times$, with pointwise
-multiplication, so they form an abelian group. Write $\chi_m$ for
-evaluation on $e^m\in\mathbb R[L]$. The functions
-$p\mapsto\chi_m(p)^2$ are multiplicative characters of $T(\mathbb R)$
-with values in $\mathbb R^\times$. They are pairwise distinct. Indeed,
-for $m\ne n$ choose an integral basis coordinate $\ell$ with
-$\ell(m)\ne\ell(n)$. The point corresponding to the character
-$x\mapsto 2^{\ell(x)}$ separates $\chi_m^2$ and $\chi_n^2$.
+**Proof.** Use a splitting $`T\simeq D_{\mathbb R}(L)`$. The real points
+are lattice homomorphisms to $`\mathbb R^\times`$, with pointwise
+multiplication, so they form an abelian group. Write $`\chi_m`$ for
+evaluation on $`e^m\in\mathbb R[L]`$. The functions
+$`p\mapsto\chi_m(p)^2`$ are multiplicative characters of $`T(\mathbb R)`$
+with values in $`\mathbb R^\times`$. They are pairwise distinct. Indeed,
+for $`m\ne n`$ choose an integral basis coordinate $`\ell`$ with
+$`\ell(m)\ne\ell(n)`$. The point corresponding to the character
+$`x\mapsto 2^{\ell(x)}`$ separates $`\chi_m^2`$ and $`\chi_n^2`$.
 Dedekind's independence of characters implies that the functions
-$p\mapsto\chi_m(p)^2$ are linearly independent over $\mathbb R$.
-Therefore a regular function $\sum_m c_m e^m$ that vanishes on all
+$`p\mapsto\chi_m(p)^2`$ are linearly independent over $`\mathbb R`$.
+Therefore a regular function $`\sum_m c_m e^m`$ that vanishes on all
 square points has all coefficients zero. Applying this to the
-difference of the two pullbacks of each regular function on $X$
-proves equality of the morphisms because $X$ is affine.
-This completes the proof. $\square$
+difference of the two pullbacks of each regular function on $`X`$
+proves equality of the morphisms because $`X`$ is affine.
+This completes the proof. $`\square`$
 
-**Lemma.** Let $E/k$ be a field extension and let $T$ be a split
-torus over $k$. Then $T_E$ is split over $E$.
+**Lemma.** Let $`E/k`$ be a field extension and let $`T`$ be a split
+torus over $`k`$. Then $`T_E`$ is split over $`E`$.
 
-**Proof.** Choose an isomorphism $T\simeq D_k(M)$ for a lattice $M$.
-The natural isomorphism $E\otimes_k k[M]\simeq E[M]$ preserves the
-comultiplication, counit and antipode on the basis indexed by $M$.
-It therefore induces $T_E\simeq D_E(M)$. $\square$
+**Proof.** Choose an isomorphism $`T\simeq D_k(M)`$ for a lattice $`M`$.
+The natural isomorphism $`E\otimes_k k[M]\simeq E[M]`$ preserves the
+comultiplication, counit and antipode on the basis indexed by $`M`$.
+It therefore induces $`T_E\simeq D_E(M)`$. $`\square`$
 
 The earlier edition records the additional comparisons in [SplitTorusScheme.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/SplitTorusScheme.lean).

@@ -30,28 +30,35 @@ lean:
 
 # The algebraic cocharacter determined by integral weights
 
-Let \(n\geq0\), let \(b=(b_i)_{i\in\{1,\ldots,n\}}\) be a real
-basis of \(\mathbb R^n\), and let \(m_i\in\mathbb Z\) for every
-basis index \(i\).
+Let $`n\geq0`$, let $`b=(b_i)_{i\in\lbrace1,\ldots,n\rbrace}`$ be a real
+basis of $`\mathbb R^n`$, and let $`m_i\in\mathbb Z`$ for every
+basis index $`i`$.
 
 **Construction goal.** There exists an algebraic group homomorphism
-\[
+
+$$
 \lambda:\mathbb G_{m,\mathbb R}\longrightarrow\mathbf{GL}_{n,\mathbb R}
-\]
+$$
+
 whose actual real-point action satisfies
-\[
+
+$$
 \lambda_{\mathbb R}(x)b_i=x^{m_i}b_i
 \qquad(x\in\mathbb R^\times).
-\]
-If \(P\) is the matrix with columns \(b_i\), its matrix over every
+$$
+
+If $`P`$ is the matrix with columns $`b_i`$, its matrix over every
 commutative real algebra is
-\[
-P\operatorname{diag}(x^{m_i})P^{-1}.
-\]
+
+$$
+P\mathrm{diag}(x^{m_i})P^{-1}.
+$$
+
 The original real positive exponential curve has derivative
-\[
+
+$$
 \left.\frac{d}{dt}\right|_{t=0}\lambda_{\mathbb R}(e^t)b_i=m_i b_i.
-\]
+$$
 
 The source and target are the project's existing multiplicative and
 general-linear group schemes. The construction is an element of the

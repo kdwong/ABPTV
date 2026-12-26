@@ -64,10 +64,10 @@ one-parameter subgroup identity shows that any supplied smooth subgroup
 curve solves the same left-invariant equation determined by its actual
 derivative at zero. Integral-curve uniqueness proves equality of curves
 with the same derivative. For a smooth homomorphism whose differential
-kills $X$, the constructed curve projects to the constant subgroup by
+kills $`X`$, the constructed curve projects to the constant subgroup by
 this uniqueness theorem. It consequently takes values in the original
 kernel with its inherited topology. A continuous map from the connected
-real line to a discrete space is constant; differentiating gives $X=0$.
+real line to a discrete space is constant; differentiating gives $`X=0`$.
 A finite kernel is discrete because the source is Hausdorff. This proves
 injectivity of the actual differential, without replacing it by a given
 linear map or assuming a Lie-algebra identification.
@@ -106,26 +106,26 @@ generality:
 ```
 
 Membership in the actual differential range supplies a preimage tangent
-vector $X$. The preceding theorem constructs its smooth one-parameter
+vector $`X`$. The preceding theorem constructs its smooth one-parameter
 subgroup in the actual source group. The actual chain rule, with the
 identity initial value, proves the required projected derivative. If
 another curve has that projected generator, injectivity of the actual
-finite-kernel differential identifies its tangent generator with $X$;
+finite-kernel differential identifies its tangent generator with $`X`$;
 one-parameter subgroup uniqueness then identifies the entire curve.
 
 The private equalities explicitly typed in the real model spaces record
 the existing tangent-coordinate identifications and the equality
-$\gamma(0)=1$. They do not assume another derivative or another curve.
+$`\gamma(0)=1`$. They do not assume another derivative or another curve.
 Source completeness, boundarylessness, and Hausdorffness are retained.
 The general projected-generator statement requires no completeness of
 the target model space; the corollaries impose it when using the actual
 tangent Lie bracket and Lie homomorphism.
 
 The second public theorem applies this result to the actual vector
-$\varphi(J)$ and the existing `IsNormalizedRootRotation` predicate.
+$`\varphi(J)`$ and the existing `IsNormalizedRootRotation` predicate.
 The third applies it to an existing `IsNormalizedRootHom`; that predicate
 supplies smoothness of the actual compact map and membership of
-$\varphi(J)$ in its actual differential range. It does not contain a
+$`\varphi(J)`$ in its actual differential range. It does not contain a
 curve, so this is a genuine existence theorem for the curve. The finite
 kernel is a separate explicit assumption; it is not inferred from the
 normalized Lie homomorphism. Compactness and finite-dimensional ambient
@@ -144,6 +144,6 @@ root rotations. They do not construct the rank-one Lie homomorphism,
 prove that the actual compact differential range is the full Cartan fixed
 Lie subalgebra, or identify the general reductive derived Lie algebra.
 They also do not construct integrated rank-one group homomorphisms,
-prove endpoint membership $\gamma(\pi)\in\widetilde M$, or establish
+prove endpoint membership $`\gamma(\pi)\in\widetilde M`$, or establish
 any period or metaplectic classification. In particular, neither entry
 is a proof of the full root-rotation structure theorem.

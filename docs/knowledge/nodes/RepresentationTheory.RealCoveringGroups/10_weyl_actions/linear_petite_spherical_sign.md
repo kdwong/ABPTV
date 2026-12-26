@@ -37,7 +37,7 @@ in the original representation.
 **Proof.** Maschke's theorem supplies an equivariant retraction of the
 sign inclusion. Its transpose is injective. The sign character is
 self-dual, and evaluation identifies the double dual with the original
-representation. $\square$
+representation. $`\square`$
 
 **Proposition.** Suppose the compact Cartan intersection is finite.
 Identify the compact normalizer quotient with the finite root Weyl
@@ -50,9 +50,9 @@ sign character does not occur in the spherical Weyl multiplicity.
 Cartan-fixed representation. A sign vector in the contragredient
 would give one in the fixed representation by the preceding
 proposition. On fixed vectors the lifts act as the two reflections.
-The asserted exclusion therefore follows. $\square$
+The asserted exclusion therefore follows. $`\square`$
 
-**Corollary.** Suppose the root system has no embedded $G_2$, and every
+**Corollary.** Suppose the root system has no embedded $`G_2`$, and every
 adjacent simple pair satisfies the preceding negative-eigenvector
 exclusion on all smooth compact representations of level at most two.
 Then every irreducible constituent in the spherical petite set is
@@ -61,4 +61,4 @@ petite as a Weyl representation.
 **Proof.** A simultaneous negative vector in a constituent maps
 injectively into the corresponding spherical multiplicity, contrary
 to the proposition. The second clause of Weyl petiteness is vacuous
-because the system has no embedded $G_2$. $\square$
+because the system has no embedded $`G_2`$. $`\square`$

@@ -23,13 +23,13 @@ verification:
 
 # Matrix points of the symplectic scheme and its block open
 
-**Proposition.** Let $R$ be a commutative ring and $r\geq0$. For each
-commutative $R$-algebra $A$, evaluation of the universal matrix
-identifies the group $\operatorname{Sp}_{2r,R}(A)$ with the group of
-symplectic matrices of size $2r$ over $A$. For every homomorphism
-$f:A\to B$ of $R$-algebras, the induced map on points applies $f$ to
-each matrix entry. For a field $A$, the image
-of an $A$-valued point belongs to the block open if and only if the
+**Proposition.** Let $`R`$ be a commutative ring and $`r\geq0`$. For each
+commutative $`R`$-algebra $`A`$, evaluation of the universal matrix
+identifies the group $`\mathrm{Sp}_{2r,R}(A)`$ with the group of
+symplectic matrices of size $`2r`$ over $`A`$. For every homomorphism
+$`f:A\to B`$ of $`R`$-algebras, the induced map on points applies $`f`$ to
+each matrix entry. For a field $`A`$, the image
+of an $`A`$-valued point belongs to the block open if and only if the
 upper-left block of its matrix is invertible.
 
 **Proof.** The point map of the
@@ -42,8 +42,8 @@ determined by the entries. Evaluation at any symplectic matrix
 defines a point because the matrix satisfies the stabilizer equation
 and its determinant is a unit. The map is therefore bijective.
 
-For a field $A$, the image of the unique point of
-$\operatorname{Spec} A$ belongs to the distinguished open if and
+For a field $`A`$, the image of the unique point of
+$`\mathrm{Spec}\thinspace A`$ belongs to the distinguished open if and
 only if the defining function evaluates to a nonzero element of
-$A$. This value is the determinant of the upper-left block.
-$\square$
+$`A`$. This value is the determinant of the upper-left block.
+$`\square`$

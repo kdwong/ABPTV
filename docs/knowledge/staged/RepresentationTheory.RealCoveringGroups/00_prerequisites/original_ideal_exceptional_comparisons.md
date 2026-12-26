@@ -33,7 +33,7 @@ verification: {}
 Retain the original groups, fixed differential range, splitting Cartan,
 normalized root homomorphisms, and prescribed fundamental ideal Cartan of
 the original ideal comparison theorems. Suppose the ideal is simple and
-its root system has type \(B_{2m+1}\), \(m\geq1\), or G2.
+its root system has type $`B_{2m+1}`$, $`m\geq1`$, or G2.
 
 **Theorem.** Every original split generator is conjugate, up to sign, to
 a noncompact imaginary coroot at the prescribed ideal Cartan by the original
@@ -58,4 +58,4 @@ selected short root is already known to be noncompact. Every other short
 root is equal, opposite, or has root difference from the selected short
 root with Cartan integers two and one. The original compact difference-root
 reflection sends the selected coroot to the prescribed short coroot.
-Compose with the original Cartan conjugacy. \(\square\)
+Compose with the original Cartan conjugacy. $`\square`$

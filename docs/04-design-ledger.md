@@ -4,9 +4,9 @@ The dated entries record the development of the proofs. References in earlier en
 
 ## The algebraic category of a Harish-Chandra pair (25 December 2026)
 
-Fix an algebraic Harish-Chandra pair $P=(\mathfrak g,K)$ in the sense
-of the entry of 24 December. Write $\mathcal M(P)$ for the category of
-all modules for this pair. Its morphisms $V\to W$ are the complex linear
+Fix an algebraic Harish-Chandra pair $`P=(\mathfrak g,K)`$ in the sense
+of the entry of 24 December. Write $`\mathcal M(P)`$ for the category of
+all modules for this pair. Its morphisms $`V\to W`$ are the complex linear
 maps commuting with both actions. Identities and composition are the
 usual ones for linear maps. A submodule is a complex subspace stable
 under both actions. Restriction and passage to the quotient give the
@@ -14,58 +14,58 @@ actions on a submodule and its quotient. Kernels, cokernels and arbitrary
 direct sums carry these induced actions. Every vector in a direct sum
 has finite support.
 
-A family of endomorphisms indexed by the disjoint union of $K$ and
-$\mathfrak g$ defines an action of the free monoid on this union.
+A family of endomorphisms indexed by the disjoint union of $`K`$ and
+$`\mathfrak g`$ defines an action of the free monoid on this union.
 Equivariance for this action amounts to the two intertwining identities
 by induction on words. In the category of such actions take the full
 subcategory defined by the original predicate `IsGKModule` for the two
-families of generators. This realizes $\mathcal M(P)$ as an abelian
+families of generators. This realizes $`\mathcal M(P)`$ as an abelian
 category. The equivalence on morphisms and the explicit constructions
 of the two actions are part of the description.
 
-On $V\otimes W$, the two actions are
-$\rho_V(k)\otimes\rho_W(k)$ and
-$\sigma_V(X)\otimes 1+1\otimes\sigma_W(X)$.
-The contragredient is the $K$-finite part of the algebraic dual, with
-$(kf)(v)=f(k^{-1}v)$ and $(Xf)(v)=-f(Xv)$. The $\tau$-isotypic component
-is the sum of all simple $K$-submodules isomorphic to $\tau$. The
-isotypic decomposition is a direct sum for the full group $K$.
+On $`V\otimes W`$, the two actions are
+$`\rho_V(k)\otimes\rho_W(k)`$ and
+$`\sigma_V(X)\otimes 1+1\otimes\sigma_W(X)`$.
+The contragredient is the $`K`$-finite part of the algebraic dual, with
+$`(kf)(v)=f(k^{-1}v)`$ and $`(Xf)(v)=-f(Xv)`$. The $`\tau`$-isotypic component
+is the sum of all simple $`K`$-submodules isomorphic to $`\tau`$. The
+isotypic decomposition is a direct sum for the full group $`K`$.
 The enveloping action is the unique extension of the Lie algebra
-action to $U(\mathfrak g)$. It intertwines the action on $V$ with the
-automorphism induced by each $\operatorname{Ad}(k)$.
+action to $`U(\mathfrak g)`$. It intertwines the action on $`V`$ with the
+automorphism induced by each $`\mathrm{Ad}(k)`$.
 
 The Harish-Chandra subcategory is the full subcategory defined by
 `IsHarishChandraModule`. For its Serre property, finite multiplicities
-are checked using complete reducibility over $K$. For finite generation
-one uses that $U(\mathfrak g)$ is left Noetherian, by the filtration by
-degree and the commutative polynomial algebra on a basis of $\mathfrak g$.
+are checked using complete reducibility over $`K`$. For finite generation
+one uses that $`U(\mathfrak g)`$ is left Noetherian, by the filtration by
+degree and the commutative polynomial algebra on a basis of $`\mathfrak g`$.
 These assertions refer to the general algebraic pair. They require no
 choice of a real form, a covering group or a principal series.
 
-For a semisimple group action on \(V\), let \(i:U\to V\) be a group
-intertwiner and let \(p:V\to S\) and \(q:V\to T\) be joint epimorphisms
-onto simple modules. Suppose \(pi\) and \(qi\) are nonzero. If for each
-group intertwiner \(f:U\to V\) there is a scalar \(a_f\) such that
-\(pf=a_f pi\) and \(qf=a_f qi\), then \(\ker p=\ker q\). Indeed, otherwise
-one of \(q(\ker p)\) and \(p(\ker q)\) is nonzero, so \((p,q)\) is
-surjective by simplicity. A lift of \((pi,0)\) contradicts the scalar
+For a semisimple group action on $`V`$, let $`i:U\to V`$ be a group
+intertwiner and let $`p:V\to S`$ and $`q:V\to T`$ be joint epimorphisms
+onto simple modules. Suppose $`pi`$ and $`qi`$ are nonzero. If for each
+group intertwiner $`f:U\to V`$ there is a scalar $`a_f`$ such that
+$`pf=a_f pi`$ and $`qf=a_f qi`$, then $`\ker p=\ker q`$. Indeed, otherwise
+one of $`q(\ker p)`$ and $`p(\ker q)`$ is nonzero, so $`(p,q)`$ is
+surjective by simplicity. A lift of $`(pi,0)`$ contradicts the scalar
 condition. In the induced module the condition follows by applying
 the common infinitesimal character to the central element generating
-\(f\) from \(i\). This formulation uses only joint morphisms and
+$`f`$ from $`i`$. This formulation uses only joint morphisms and
 exactness of the multiplicity spaces.
 
 ## Finite-dimensional actions of compact groups (25 December 2026)
 
 In the algebraic category complete reducibility of the finite-dimensional
-rational representations of $K$ is the reductivity condition. Two other
+rational representations of $`K`$ is the reductivity condition. Two other
 arguments concern compact groups supplied by the original real form,
 before a complexification has been chosen. Only finite-dimensional
 spaces occur in these arguments.
 
-Let a compact group $C$ act continuously and linearly on a finite-dimensional
-real vector space $V$. The closed convex hull of each orbit contains a
+Let a compact group $`C`$ act continuously and linearly on a finite-dimensional
+real vector space $`V`$. The closed convex hull of each orbit contains a
 fixed vector. For `exists_fixed_in_closedConvexHull` minimize
-$x\mapsto \max_{k\in C}\|kx\|$ on this hull for a Euclidean norm.
+$`x\mapsto \max_{k\in C}\Vert kx\Vert`$ on this hull for a Euclidean norm.
 If a translate of a minimizing point were distinct from it, the midpoint
 would have strictly smaller maximum norm by strict convexity and
 attainment of the maximum.
@@ -81,24 +81,26 @@ neither integration nor an assertion about general Banach representations.
 ## Lemma 14.8 and the finite Weyl group (25 December 2026)
 
 In the Harish-Chandra category the multiplicity of the prescribed compact
-type is a finite-dimensional representation $M$ of the Weyl group $W$.
+type is a finite-dimensional representation $`M`$ of the Weyl group $`W`$.
 The deduction uses the genuine inducing character, the actual
 simple operators of Proposition 13.18 and their factorization (13.12).
 The unitarity implication of Theorem 13.10 supplies opposition and
-nonnegativity in the original positive Hermitian pairing $c$ on $M$.
+nonnegativity in the original positive Hermitian pairing $`c`$ on $`M`$.
 The assertion of Lemma 14.8 and the bound used in Theorem 14.2 are unchanged.
 
 For the auxiliary calculation take
+
 $$
  d(x,y)=\sum_{w\in W}c(\sigma(w)x,\sigma(w)y).
 $$
-The simple factors at real arguments are self-adjoint for $d$.
+
+The simple factors at real arguments are self-adjoint for $`d`$.
 On a dominant parameter satisfying opposition, reversing a reduced word
 of the longest element reverses the list of factors. Thus (13.12) implies
-self-adjointness for $d$. A negative eigenvalue for the long operator
-would give a negative value for $c$ on an eigenvector. The finite-dimensional
-spectral theorem therefore gives nonnegativity for $d$ whenever it holds
-for $c$. The reflection obstruction then applies with $d$.
+self-adjointness for $`d`$. A negative eigenvalue for the long operator
+would give a negative value for $`c`$ on an eigenvector. The finite-dimensional
+spectral theorem therefore gives nonnegativity for $`d`$ whenever it holds
+for $`c`$. The reflection obstruction then applies with $`d`$.
 
 This deduction removes the second form-construction hypothesis, the
 choice of Haar measure, and the choices of Frobenius isomorphisms from
@@ -109,22 +111,22 @@ instruction to use the algebraic proof wherever it suffices.
 
 ## Diagonal Cartan subalgebras and Laurent evaluation (25 December 2026)
 
-Let $L\subseteq\mathfrak{gl}_J(\mathbb R)$ be a matrix Lie algebra for a finite set $J$. Its diagonal subalgebra is a Cartan subalgebra if for any distinct indices some diagonal element of $L$ has distinct entries there. The criterion `isCartanSubalgebra_diagonalPart` applies in types $B$, $C$ and $D$. In the last two cases the entries are $(h,-h)$. In type $B$ there is one additional zero entry.
+Let $`L\subseteq\mathfrak{gl}_J(\mathbb R)`$ be a matrix Lie algebra for a finite set $`J`$. Its diagonal subalgebra is a Cartan subalgebra if for any distinct indices some diagonal element of $`L`$ has distinct entries there. The criterion `isCartanSubalgebra_diagonalPart` applies in types $`B`$, $`C`$ and $`D`$. In the last two cases the entries are $`(h,-h)`$. In type $`B`$ there is one additional zero entry.
 
 For the split multiplicative group, `gmPoint` is Laurent evaluation on the units of an arbitrary commutative real algebra. The action on regular functions and the group law specialize to both real and complex points. The proof of uniqueness of a cocharacter from its real differential still uses the exponential on the positive real units.
 
 ## Compact types and the rank-one integral (25 December 2026)
 
-The proof in type $A$ uses the compact subgroup of the covering group,
+The proof in type $`A`$ uses the compact subgroup of the covering group,
 the special orthogonal group and its Cayley coordinates. Transport of
 charts to a second realization of the orthogonal group through the
 determinant kernel is unnecessary. The infinitesimal Cartan involution
-on the matrix algebra is $X\mapsto-X^{\mathsf T}$. Its trace form
+on the matrix algebra is $`X\mapsto-X^{\mathsf T}`$. Its trace form
 gives the central radical argument directly.
 
-For $s>0$ the normalized simple-root kernel contains the factor
-$(\sin t)^{s-1}$ on $0<t<\pi$. At $s=2n+1$ with $n\in\mathbb N$ this
-is $(\sin t)^{2n}$. The differential identities, including the root
+For $`s>0`$ the normalized simple-root kernel contains the factor
+$`(\sin t)^{s-1}`$ on $`0<t<\pi`$. At $`s=2n+1`$ with $`n\in\mathbb N`$ this
+is $`(\sin t)^{2n}`$. The differential identities, including the root
 term and the Cartan term, follow by substitution in the real-parameter
 identities. The covariance of the inducing character, the Lie action
 and the central character of the cover are unchanged.
@@ -147,37 +149,37 @@ Cartan subgroup and the same genuine constituents.
 
 ## Algebraic Harish-Chandra modules (24 December 2026)
 
-Let $K$ be a complex reductive affine algebraic group, possibly disconnected.
+Let $`K`$ be a complex reductive affine algebraic group, possibly disconnected.
 We use the characteristic-zero criterion of complete reducibility of
-finite-dimensional rational representations. The coordinate ring $A=\mathbb C[K]$
+finite-dimensional rational representations. The coordinate ring $`A=\mathbb C[K]`$
 is a reduced commutative Hopf algebra of finite type. Its complex points are
-identified with $K(\mathbb C)$, with multiplication induced by comultiplication.
-The Lie algebra $\mathfrak k$ consists of the left-invariant derivations of $A$.
-For such a derivation $Y$, write $Y_e=\epsilon\circ Y$, where $\epsilon$ is the
+identified with $`K(\mathbb C)`$, with multiplication induced by comultiplication.
+The Lie algebra $`\mathfrak k`$ consists of the left-invariant derivations of $`A`$.
+For such a derivation $`Y`$, write $`Y_e=\epsilon\circ Y`$, where $`\epsilon`$ is the
 counit. Evaluation at the identity identifies these derivations with the
 derivations at the counit by `identityDerivationEquivLeftInvariant`.
 
 A `HarishChandraPair` consists of this group, a finite-dimensional complex
-Lie algebra $\mathfrak g$, a rational action $a$ of $K$ by Lie automorphisms,
-and a $K$-equivariant Lie embedding $\iota:\mathfrak k\to\mathfrak g$ with
-$da(Y)X=[\iota(Y),X]$. A rational action $\rho$ is locally finite with regular
+Lie algebra $`\mathfrak g`$, a rational action $`a`$ of $`K`$ by Lie automorphisms,
+and a $`K`$-equivariant Lie embedding $`\iota:\mathfrak k\to\mathfrak g`$ with
+$`da(Y)X=[\iota(Y),X]`$. A rational action $`\rho`$ is locally finite with regular
 matrix coefficients. The differential is specified by
-$\ell(d\rho(Y)v)=Y_e(k\mapsto\ell(\rho(k)v))$ for every linear functional
-$\ell$. For a coaction $\delta$ this equals
-$\ell((1\otimes Y_e)\delta v)$.
+$`\ell(d\rho(Y)v)=Y_e(k\mapsto\ell(\rho(k)v))`$ for every linear functional
+$`\ell`$. For a coaction $`\delta`$ this equals
+$`\ell((1\otimes Y_e)\delta v)`$.
 
 For a rational representation these two descriptions are equivalent
 without a separate choice of a coaction. The coordinates of the orbit
 of each vector in a finite-dimensional invariant subspace give its tensor
-in $V\otimes A$. Evaluation on a Zariski dense subgroup determines this
-tensor. Successive evaluation in the two copies of $A$ proves
+in $`V\otimes A`$. Evaluation on a Zariski dense subgroup determines this
+tensor. Successive evaluation in the two copies of $`A`$ proves
 coassociativity. Use this construction both for the rationality criterion
 `isRational_iff_existsUnique_coaction` and for `Dense.existsUnique_extension`.
 The differential `IsRational.existsUnique_differential` then follows
 by contraction at the counit.
 
-For each complex vector space $V$, `comoduleEquivRational` identifies the
-right $\mathbb C[K]$-coactions on $V$ with the rational $K$-actions on $V$.
+For each complex vector space $`V`$, `comoduleEquivRational` identifies the
+right $`\mathbb C[K]`$-coactions on $`V`$ with the rational $`K`$-actions on $`V`$.
 The inverse uses the unique tensor associated to each orbit.
 By `coaction_commute_iff` the equations for a linear map between two such
 spaces agree after evaluation on complex points. This gives
@@ -186,14 +188,14 @@ correspondence preserves composition and identities. The common evaluation
 map `rationalAction` also gives the extension from a Zariski dense subgroup.
 
 The predicate `IsGKModule` requires rationality, equivariance of the complex
-Lie action $\sigma$ and $d\rho(Y)=\sigma(\iota Y)$. The predicate
+Lie action $`\sigma`$ and $`d\rho(Y)=\sigma(\iota Y)`$. The predicate
 `IsHarishChandraModule` adds finiteness of every irreducible rational
 multiplicity and `IsFinitelyGeneratedLieAction`. In particular neither
 the definition of the pair nor that of a module uses a manifold structure.
 
 Restriction to a Zariski dense subgroup preserves and reflects invariant
 subspaces, equivariant maps and joint simplicity. For a simple subquotient
-of an admissible $(\mathfrak g,K)$-module, `IsGKModule.simple_subquotient`
+of an admissible $`(\mathfrak g,K)`$-module, `IsGKModule.simple_subquotient`
 uses complete reducibility of the rational action and differentiation of
 regular coefficients. A group-equivariant section suffices to bound
 multiplicities. The differential descends by the two quotient maps.
@@ -211,44 +213,46 @@ of the stated intertwining operators.
 
 ### Differentiation on a compact type (25 December 2026)
 
-Let $C$ be the given compact form of $K$, with inclusion $r$, and let
-$(\pi,\sigma)$ be a $(\mathfrak g,K)$-module. For a smooth finite-dimensional
-$C$-representation $\mu$ on $U$ and $f\in\operatorname{Hom}_C(U,V)$,
+Let $`C`$ be the given compact form of $`K`$, with inclusion $`r`$, and let
+$`(\pi,\sigma)`$ be a $`(\mathfrak g,K)`$-module. For a smooth finite-dimensional
+$`C`$-representation $`\mu`$ on $`U`$ and $`f\in\mathrm{Hom}_C(U,V)`$,
 `ComplexifiedPair.finite_derivative` gives
+
 $$
 f(d\mu(Y)u)=\sigma(\iota(dr(Y)))f(u)
 $$
-for every $Y\in\operatorname{Lie}(C)$ and $u\in U$. Indeed, for every linear
-functional $\ell$ on $V$, the regular coefficient $k\mapsto\ell(\pi(k)f(u))$
-restricts to $c\mapsto(\ell\circ f)(\mu(c)u)$. Differentiating this equality
+
+for every $`Y\in\mathrm{Lie}(C)`$ and $`u\in U`$. Indeed, for every linear
+functional $`\ell`$ on $`V`$, the regular coefficient $`k\mapsto\ell(\pi(k)f(u))`$
+restricts to $`c\mapsto(\ell\circ f)(\mu(c)u)`$. Differentiating this equality
 proves the assertion by separation. This argument also applies to the
 inclusion of a finite-dimensional subspace and the two projections from
 a direct sum. In the uniqueness proof, transport the displayed identity
 by the differential of the covering. All ambient actions are differentiated
-in the coordinate ring of $K$.
+in the coordinate ring of $`K`$.
 
 ### The infinitesimal character of a simple module
 
-Let $V$ be a simple Harish-Chandra module. Write $A$ for the associative
-algebra generated on $V$ by $K$ and $\mathfrak g$. Choose an irreducible
-rational $K$-type $T$ and an embedding $j:T\to V$. The linear map
-$\operatorname{End}_A(V)\to\operatorname{Hom}_K(T,V)$ sending $f$ to
-$f\circ j$ is injective by simplicity. Hence $\operatorname{End}_A(V)$
-is a finite-dimensional division algebra over $\mathbb C$ and consists
-of scalars. If the action of the enveloping centre commutes with $K$,
+Let $`V`$ be a simple Harish-Chandra module. Write $`A`$ for the associative
+algebra generated on $`V`$ by $`K`$ and $`\mathfrak g`$. Choose an irreducible
+rational $`K`$-type $`T`$ and an embedding $`j:T\to V`$. The linear map
+$`\mathrm{End}_A(V)\to\mathrm{Hom}_K(T,V)`$ sending $`f`$ to
+$`f\circ j`$ is injective by simplicity. Hence $`\mathrm{End}_A(V)`$
+is a finite-dimensional division algebra over $`\mathbb C`$ and consists
+of scalars. If the action of the enveloping centre commutes with $`K`$,
 this proves existence of the infinitesimal character. For a connected
 compact real form, commutation follows first on the real form by
-differentiation and then on $K$ by Zariski density. Connectedness is
+differentiation and then on $`K`$ by Zariski density. Connectedness is
 used only in that implication. No connectedness condition enters the
 definition of a Harish-Chandra module.
 
-For the joint action algebra $A\subseteq\operatorname{End}_{\mathbb C}(V)$
+For the joint action algebra $`A\subseteq\mathrm{End}_{\mathbb C}(V)`$
 of a group representation and a Lie action, `jointActionEnvelopingHom`
-is the canonical map $U(\mathfrak g)\to A$. By
+is the canonical map $`U(\mathfrak g)\to A`$. By
 `jointActionEnvelopingHom_comp`, composing this map with the action on
-any left $A$-module gives its enveloping action. A central element acting
-by a scalar on $V$ equals that scalar in $A$, hence acts by that scalar on
-every left $A$-module. This is `HasInfinitesimalCharacter.of_jointActionModule`.
+any left $`A`$-module gives its enveloping action. A central element acting
+by a scalar on $`V`$ equals that scalar in $`A`$, hence acts by that scalar on
+every left $`A`$-module. This is `HasInfinitesimalCharacter.of_jointActionModule`.
 The distinguished subquotient inherits its infinitesimal character this way.
 
 ### The spherical line and the radical
@@ -257,7 +261,7 @@ For a semisimple group action, every nonzero invariant functional splits
 onto the trivial representation. If the invariant vectors form a line,
 the functional is determined by its value on a generator of that line.
 Applying this argument to the difference of two normalized forms proves
-$h(v_0,-)=0$. Joint irreducibility then makes the radical equal to the
+$`h(v_0,-)=0`$. Joint irreducibility then makes the radical equal to the
 whole module. The proof of
 `invariantHermitianForm_eq_of_spherical_normalization` uses this argument.
 The two compact specializations obtain semisimplicity from complete
@@ -269,25 +273,25 @@ gives the equivariant retraction used in the reflection argument.
 We use the positive twisted Killing form on a real semisimple Lie algebra
 to define a Cartan involution. In the applications to a real group, an
 involution of the group and its differential at the identity are given
-explicitly. The identity $d\theta_e^2=1$ follows from the chain rule.
-The subgroup $M$ is $K\cap A$, where $A=B\cap\theta(B)$. These subgroup
+explicitly. The identity $`d\theta_e^2=1`$ follows from the chain rule.
+The subgroup $`M`$ is $`K\cap A`$, where $`A=B\cap\theta(B)`$. These subgroup
 operations are algebraic. The differential of a subgroup inclusion is
 needed precisely when comparing its image with the chosen Cartan algebra.
 
 For Theorem 14.2 the metaplectic coordinate bound suffices. For a fixed
-parameter $\nu$ of rank $n$ take an integer $m\geq n+2$ so large that
-$|\operatorname{Re}\nu_i|\leq m-\tfrac12$ for all real coordinates.
+parameter $`\nu`$ of rank $`n`$ take an integer $`m\geq n+2`$ so large that
+$`|\mathrm{Re}\nu_i|\leq m-\tfrac12`$ for all real coordinates.
 The multiset comparison of squared coordinates then gives the required
 rank equality by `theta_auxiliary_rank_eq_of_real_bound`. The lemma
-requiring a bound by $n-\tfrac12$ is an immediate special case. This
+requiring a bound by $`n-\tfrac12`$ is an immediate special case. This
 choice leaves the independent assertion of Lemma 14.6 unchanged.
 
 ## Products and restriction in Sections 4 and 8
 
-Let $I$ be a finite set. On $\bigotimes_{i\in I} V_i$ the factors act
+Let $`I`$ be a finite set. On $`\bigotimes_{i\in I} V_i`$ the factors act
 on their respective coordinates and the infinitesimal action is the
 sum of the actions on those coordinates. The assertions for a product
-of two groups are the case $|I|=2$. Use `isSimpleModule_externalPiTensorProduct`,
+of two groups are the case $`|I|=2`$. Use `isSimpleModule_externalPiTensorProduct`,
 `exists_jointAction_simpleSubquotient_of_externalPiTensorProduct_embedding`
 and `isUnitarizable_externalPiTensorProduct_iff`. Apply the last equivalence
 to the split centre and the simple factors in (8.2)(b) and (8.3)(b).
@@ -301,8 +305,8 @@ surjective homomorphisms also gives the scalar restriction theorem
 
 ## Split tori and their characters (24 December 2026)
 
-The character and cocharacter groups of $T$ are the homomorphisms
-$T\to\mathbb G_m$ and $\mathbb G_m\to T$, respectively. A split torus
+The character and cocharacter groups of $`T`$ are the homomorphisms
+$`T\to\mathbb G_m`$ and $`\mathbb G_m\to T`$, respectively. A split torus
 is a group scheme isomorphic to the diagonalizable group of a finite
 free lattice. Splitting over an extension is the split-torus condition
 on the base change. The definitions in `CharacterGroup` and
@@ -326,32 +330,31 @@ preserves the independent proofs about real groups cited below.
 
 ## Lemma 13.13 — Normalized rank-one integrals (20 November 2026)
 
-For a real parameter $s>0$, use the existing Fourier moment
+For a real parameter $`s>0`$, use the existing Fourier moment
 `realSineKernelFourierMoment s k`, namely
-$\int_0^\pi\sin(t)^{s-1}\exp(ikt)\,dt$.
+$`\int_0^\pi\sin(t)^{s-1}\exp(ikt)\thinspace dt`$.
 The centered moment is the integral
-$\int_0^\pi\sin(t)^{s-1}\exp(ik(t-\pi/2))\,dt$.
+$`\int_0^\pi\sin(t)^{s-1}\exp(ik(t-\pi/2))\thinspace dt`$.
 The comparison with the existing moment, including its phase, is a theorem.
-The normalized rank-one integral on a compact multiplicity map $\phi$ is
-the integral $\mu_0(r(-\pi/2))\int_0^\pi\sin(t)^{s-1}
-\phi\mu(r(t))\,dt$, divided by its centered moment on the inducing weights.
+The normalized rank-one integral on a compact multiplicity map $`\phi`$ is
+the integral $`\mu_0(r(-\pi/2))\int_0^\pi\sin(t)^{s-1} \phi\mu(r(t))\thinspace dt`$, divided by its centered moment on the inducing weights.
 It uses the existing representations and linear maps. Equivariance under
-the endpoint $r(\pi)$ determines the possible inducing weights of $\phi(v)$.
+the endpoint $`r(\pi)`$ determines the possible inducing weights of $`\phi(v)`$.
 
-The finite product $\prod_{j<n}(a+2j-z)/(a+2j+z)$ is a scalar formula,
+The finite product $`\prod_{j<n}(a+2j-z)/(a+2j+z)`$ is a scalar formula,
 not a definition of the principal-series intertwiner. Its field-valued
 form supplies the rational function, and its comparison with the integral
 must be proved before attributing the formula to Lemma 13.13. The original
 principal series, compact multiplicity space, and rotation differentials
-are not redefined. The three starting values are $a=1,1/2,3/2$.
+are not redefined. The three starting values are $`a=1,1/2,3/2`$.
 Ordinary evaluation requires every displayed denominator to be nonzero.
 Analytic continuation and comparison with the original principal-series
 intertwiner are separate obligations; a real-parameter integral calculation
 alone does not discharge those obligations.
 
 For the absolute-weight summands use the ordinary rotation character space
-$\{v:\mu(r(t))v=e^{ikt}v\text{ for every }t\in\mathbb R\}$ and the sum
-of the spaces for $k$ and $-k$. Signed conjugation proves invariance under
+$`\lbrace v:\mu(r(t))v=e^{ikt}v\text{ for every }t\in\mathbb R\rbrace`$ and the sum
+of the spaces for $`k`$ and $`-k`$. Signed conjugation proves invariance under
 the actual compact Cartan subgroup. The comparison of this character space
 with the eigenspace of the existing imaginary differential is a theorem;
 it must be supplied before identifying the sum with the notation in (13.13).
@@ -362,7 +365,7 @@ complex inducing coordinates unrestricted. Use the original Borel
 decomposition, original normalized inducing differential, and literal
 principal-series functions. The four analytic and Lie comparison lemmas
 extend the existing positive odd-parameter proofs to the kernel
-$\sin(t)^{s-1}$ for every real $s>0$. The normalized joint intertwiner
+$`\sin(t)^{s-1}`$ for every real $`s>0`$. The normalized joint intertwiner
 is then constructed, rather than assumed.
 
 For the standard meromorphic family already used before (13.8), its
@@ -376,24 +379,24 @@ multiplicity space and uniqueness after evaluation are separate theorems.
 
 ## Lemma 13.7 — Rational Weyl operators
 
-For a representation $\sigma$ on a vector space over a field $F$ and an
-endomorphism $S$, define the normalized factor by
-$R(S,z)=(1+z)^{-1}(I+zS)$. Its ordinary domain is $1+z\ne0$.
-For a root pairing $P$ over $\mathbb Q$, parameters are the linear maps
-$Y\to F$, where $Y$ is its coroot space. For $F=\mathbb C$ these are
-canonically the complex-linear functionals on $\mathbb C\otimes_{\mathbb Q}Y$.
+For a representation $`\sigma`$ on a vector space over a field $`F`$ and an
+endomorphism $`S`$, define the normalized factor by
+$`R(S,z)=(1+z)^{-1}(I+zS)`$. Its ordinary domain is $`1+z\ne0`$.
+For a root pairing $`P`$ over $`\mathbb Q`$, parameters are the linear maps
+$`Y\to F`$, where $`Y`$ is its coroot space. For $`F=\mathbb C`$ these are
+canonically the complex-linear functionals on $`\mathbb C\otimes_{\mathbb Q}Y`$.
 The reflection on parameters is precomposition with `P.coreflection`.
-For a word $(\alpha_1,\ldots,\alpha_r)$ the product is
-$R_r\cdots R_1$, with the parameter in $R_i$ transformed by the first
-$i-1$ reflections, exactly as in (13.3). The ordinary domain requires
+For a word $`(\alpha_1,\ldots,\alpha_r)`$ the product is
+$`R_r\cdots R_1`$, with the parameter in $`R_i`$ transformed by the first
+$`i-1`$ reflections, exactly as in (13.3). The ordinary domain requires
 every displayed denominator to be nonzero; values of field inversion
 at zero have no interpretation as ordinary operators.
 
 Use `normalizedWeylFactor`, `weylWordOperator`, and `WeylWordRegular`
 in `WeylOperators.lean`, with home entry
-`unitary_shimura.rank_one_weyl_operator`. A basis $b$ of the coroot space
-defines the universal parameter by $b_i\mapsto X_i$ in
-$\operatorname{Frac}(\mathbb C[X_i])$; its name is `genericCartanParameter`.
+`unitary_shimura.rank_one_weyl_operator`. A basis $`b`$ of the coroot space
+defines the universal parameter by $`b_i\mapsto X_i`$ in
+$`\mathrm{Frac}(\mathbb C[X_i])`$; its name is `genericCartanParameter`.
 This is the rational-function interpretation of the same formulas.
 
 The comparison `weylWordOperator_comp` uses the coroot scaling identity
@@ -410,23 +413,27 @@ The user has requested the full draft before verification.
 
 ## Petite compact types and Weyl constituents (Definition 10.7)
 
-For the split Cartan $A$ and compact subgroup $K$, put
-$M=A\cap K$, $N=K\cap N_G(A)$, and $W=N/M$. These formulas apply
+For the split Cartan $`A`$ and compact subgroup $`K`$, put
+$`M=A\cap K`$, $`N=K\cap N_G(A)`$, and $`W=N/M`$. These formulas apply
 in the linear group and to the corresponding inverse images in the
 cover. Use the existing compact types and the level bound two.
 The set `petiteCompactTypes` consists of their classes whose restriction
-contains the specified $M$-representation $\delta$.
+contains the specified $`M`$-representation $`\delta`$.
 The set `petiteWeylConstituents` consists of the irreducible classes
-in the finite-dimensional representation category of $W$ that embed
+in the finite-dimensional representation category of $`W`$ that embed
 in a multiplicity space of a representative of one of these compact types.
 
 Define `CompactMultiplicity` as the space of existing intertwining maps
-from the compact representation restricted to $M$ to $\delta$.
+from the compact representation restricted to $`M`$ to $`\delta`$.
 The existing normalizer action on invariant linear maps transfers to
 `compactMultiplicityRepresentation` by the identification with this
-Hom space. Its value on the class of $n\in N$ is
-\[ f\longmapsto\mu_0(n)f\mu(n^{-1}), \]
-where $\mu_0$ is the given pseudospherical extension. Restriction to
+Hom space. Its value on the class of $`n\in N`$ is
+
+$$
+f\longmapsto\mu_0(n)f\mu(n^{-1}),
+$$
+
+where $`\mu_0`$ is the given pseudospherical extension. Restriction to
 the actual Cartan intersection is transported through the existing
 normalizer denominator isomorphism. An intertwining isomorphism of compact
 representatives induces an intertwining isomorphism of multiplicity spaces
@@ -435,35 +442,35 @@ are independent of representatives.
 
 ## Differentiation of smooth locally finite representations
 
-For a smooth locally finite complex representation \(V\) of a real Lie
-group \(K\), differentiate the orbit of \(v\in V\) in any smooth
-finite-dimensional invariant subspace containing \(v\). The finite
+For a smooth locally finite complex representation $`V`$ of a real Lie
+group $`K`$, differentiate the orbit of $`v\in V`$ in any smooth
+finite-dimensional invariant subspace containing $`v`$. The finite
 orbit differential commutes with inclusions into the sum of any two such
 subspaces, so the resulting vector is independent of the subspace.
 Use the existing finite orbit differential on these subspaces and the
-existing tangent Lie algebra of \(K\). Linearity, the Lie bracket, and
+existing tangent Lie algebra of $`K`$. Linearity, the Lie bracket, and
 naturality follow from the finite-dimensional assertions. For equivariant
 functions in the compact realization, evaluation at the identity
 intertwines the restricted compact action and its differential.
 
-For the compact realization \(W\) of parabolic induction, the value of
-the induced infinitesimal action at \(1\) must restrict to the inducing
+For the compact realization $`W`$ of parabolic induction, the value of
+the induced infinitesimal action at $`1`$ must restrict to the inducing
 Lie action on the parabolic tangent image and to the differentiated
 right compact action on the compact tangent image. The two values agree
 on the intersection by naturality of evaluation. If the tangent images
 span, use the quotient by the kernel of their sum to obtain the unique
-linear map \(D\) at the identity. Given covariance of \(D\) under the
-compact intersection, the value at \(k\) is
-\(D(\operatorname{Ad}(k)X)(k\cdot f)\). Use compact Frobenius reciprocity
+linear map $`D`$ at the identity. Given covariance of $`D`$ under the
+compact intersection, the value at $`k`$ is
+$`D(\mathrm{Ad}(k)X)(k\cdot f)`$. Use compact Frobenius reciprocity
 on the tensor product of the finite-dimensional adjoint representation
-and a smooth finite-dimensional subrepresentation containing \(f\) to
+and a smooth finite-dimensional subrepresentation containing $`f`$ to
 prove that this formula gives a smooth compact-finite equivariant
 function. The covariance and bracket assertions for the original
 ambient Lie action are separate proof obligations.
 
 For the bracket, take the difference between the operator attached to
-\([X,Y]\) and the commutator of the operators attached to \(X\) and
-\(Y\). When both directions are parabolic, evaluation at the identity
+$`[X,Y]`$ and the commutator of the operators attached to $`X`$ and
+$`Y`$. When both directions are parabolic, evaluation at the identity
 annihilates this difference by the bracket identity on the inducing
 space. Given the operator bracket identity whenever one direction is
 compact, the tangent sum gives vanishing at the identity in all
@@ -496,20 +503,20 @@ Surjectivity of the tangent sum proves the identity on the ambient
 tangent space. The complex-linear extension is the existing scalar
 extension of a real-linear map into a complex module.
 
-For the actual subgroup inclusions \(P,K\hookrightarrow G\), use the
-ordinary intersection \(C=P\cap K\) with its inherited topology and
+For the actual subgroup inclusions $`P,K\hookrightarrow G`$, use the
+ordinary intersection $`C=P\cap K`$ with its inherited topology and
 embedded Lie structure. A common tangent image has an exponential line
 lying in both subgroups by naturality of the exponential. Lift that line
-to \(C\) by its defining membership and use smooth cancellation for the
-inclusion of \(C\). Its tangent gives the common preimage in the two
+to $`C`$ by its defining membership and use smooth cancellation for the
+inclusion of $`C`$. Its tangent gives the common preimage in the two
 subgroup Lie algebras. For the tangent sum, use the existing smooth
-Iwasawa factors for a minimal inducing subgroup contained in \(P\).
+Iwasawa factors for a minimal inducing subgroup contained in $`P`$.
 Composition of the inclusion differentials carries the verified Iwasawa
 tangent sum to the parabolic tangent sum. The same construction uses
 the original subgroups in a covering group.
 
 Construct the action on the smooth compact-finite part of the original
-equivariant functions for \(P\cap K\hookrightarrow K\). Take the
+equivariant functions for $`P\cap K\hookrightarrow K`$. Take the
 complex-linear extension of the unique real identity evaluation and
 use scalar extension of the two inclusion differentials. The verified
 Lie action for this evaluation has the prescribed compact differential
@@ -522,21 +529,21 @@ The Cartan involution inverts the defining cocharacter value, so the
 universal property of the centralizer restricts it to an involution of
 the smooth Levi subgroup scheme. The fixed subgroup scheme there is
 smooth by the involutive equalizer theorem. Its real points have image
-exactly \(P\cap K\), since a point of \(P\) fixed by the Cartan involution
+exactly $`P\cap K`$, since a point of $`P`$ fixed by the Cartan involution
 lies in both opposite filtrations. Use the original real-point inclusion
-to transport the embedded Lie structure to \(P\cap K\).
+to transport the embedded Lie structure to $`P\cap K`$.
 
-For a parabolic group \(P\), take the normalizing character to be the
+For a parabolic group $`P`$, take the normalizing character to be the
 positive square root of its existing Haar modular character, regarded
-as a homomorphism to \(\mathbb C^\times\). Use the continuity of the
+as a homomorphism to $`\mathbb C^\times`$. Use the continuity of the
 modular character and automatic smoothness for finite-dimensional Lie
 groups. Its restriction to any compact group mapping continuously to
-\(P\) is trivial, since a compact subgroup of the positive real
+$`P`$ is trivial, since a compact subgroup of the positive real
 multiplicative group has bounded powers in both directions. For a Levi
-retraction \(p:P\to L\), the normalized inducing Lie action is the
-pullback of the given Levi Lie action along \(dp\), plus the scalar
+retraction $`p:P\to L`$, the normalized inducing Lie action is the
+pullback of the given Levi Lie action along $`dp`$, plus the scalar
 differential of the half-modular character. Use the actual differential
-into \(\mathbb C^\times\) and the existing tangent identification for
+into $`\mathbb C^\times`$ and the existing tangent identification for
 units. Compatibility with the compact intersection follows from the
 Levi module's compact compatibility and triviality of the normalizing
 character there. The declarations are `halfModularCharacter`,
@@ -545,7 +552,7 @@ character there. The declarations are `halfModularCharacter`,
 `exists_originalNormalizedParabolicCompactLieAction`.
 
 The real specialization kernel contracts to its identity by the
-existing cocharacter action at parameters in \([0,1]\). Verify joint
+existing cocharacter action at parameters in $`[0,1]`$. Verify joint
 continuity through the original closed matrix embedding and the entrywise
 polynomial formula. For the Levi projection on real points, use the
 existing topology theorem for the kernel of the cocharacter filtration
@@ -687,9 +694,9 @@ sum indexed by the positive imaginary coroot values in the modular
 character formula, since the root map is injective.
 
 To restrict the original Borel and compact factor maps to the Levi,
-use \(B\subseteq P\), \(L\subseteq P\), and \(P\cap K\subseteq L\).
-For \(l=b(l)k(l)\in L\), the element \(k(l)=b(l)^{-1}l\) belongs to
-\(P\cap K\), and then \(b(l)=l k(l)^{-1}\) belongs to \(B\cap L\).
+use $`B\subseteq P`$, $`L\subseteq P`$, and $`P\cap K\subseteq L`$.
+For $`l=b(l)k(l)\in L`$, the element $`k(l)=b(l)^{-1}l`$ belongs to
+$`P\cap K`$, and then $`b(l)=l k(l)^{-1}`$ belongs to $`B\cap L`$.
 The restrictions are continuous into the subgroup topologies.
 Smoothness follows by composition with the given immersions of the
 two intersections into the ambient group.
@@ -704,10 +711,10 @@ The identity on those functions therefore identifies the compact
 actions and their smooth locally finite parts.
 
 For compact restriction with the actual parabolic and Levi maps,
-use the factorization \(g=j(b(g))u(k(g))\) and the compact
-intersection described by pairs \((b,k)\) with \(j(b)=u(k)\).
-The inverse to restriction sends a compact function \(w\) to
-\(\sigma(b(g))w(k(g))\). If a second pair gives the same point of
+use the factorization $`g=j(b(g))u(k(g))`$ and the compact
+intersection described by pairs $`(b,k)`$ with $`j(b)=u(k)`$.
+The inverse to restriction sends a compact function $`w`$ to
+$`\sigma(b(g))w(k(g))`$. If a second pair gives the same point of
 the ambient group, the difference of the two pairs belongs to the
 compact intersection, so equivariance gives the same value. Smoothness
 follows from the specified smooth factor maps and the smooth inducing
@@ -898,20 +905,20 @@ projection is proper and the lifted kernel is closed. Use
 
 ## Compact realization with smooth locally finite coefficients
 
-Let \(C\) be the compact intersection of a parabolic subgroup with a
-maximal compact subgroup \(K\). For a representation \(V\) of \(C\),
-use the existing space of left \(C\)-equivariant functions on \(K\)
+Let $`C`$ be the compact intersection of a parabolic subgroup with a
+maximal compact subgroup $`K`$. For a representation $`V`$ of $`C`$,
+use the existing space of left $`C`$-equivariant functions on $`K`$
 with right translation. Its smooth locally finite part consists of
-the vectors lying in finite-dimensional smooth \(K\)-subrepresentations.
+the vectors lying in finite-dimensional smooth $`K`$-subrepresentations.
 The same definition applies to the smooth locally finite part of any
 complex representation. When the inducing space is finite dimensional
 and normed, the compact realization is identified with the existing
 smooth compact-finite equivariant functions.
 
 For a surjection of inducing representations with smooth locally finite
-source, evaluation at \(1\) and the inverse \(v\mapsto (k\mapsto f(kv))\)
+source, evaluation at $`1`$ and the inverse $`v\mapsto (k\mapsto f(kv))`$
 reduce lifting to an intertwiner on a finite-dimensional smooth
-\(K\)-subrepresentation restricted to \(C\). Apply the existing compact
+$`K`$-subrepresentation restricted to $`C`$. Apply the existing compact
 averaging theorem. The kernel consists of functions taking values in
 the kernel of the inducing map. These are compact-group assertions
 about the space underlying normalized parabolic induction.
@@ -924,7 +931,7 @@ invariant positive forms proves sufficiency for unitarizability. Restriction by 
 with a fixed nonzero vector proves necessity for each factor. For simple modules a compact
 intertwining space of dimension one forces the endomorphism algebra to be scalar. Jacobson
 density then isolates a pure tensor in any nonzero invariant subspace, proving simplicity.
-Tensoring numerator inclusions and quotient maps is exact over $\mathbb C$ and carries the
+Tensoring numerator inclusions and quotient maps is exact over $`\mathbb C`$ and carries the
 nonzero compact occurrences into the product quotient.
 
 See `(X,Y) \mapsto \sigma_1(X)\otimes 1 + 1\otimes \sigma_2(Y)`, `Representation.tprod`,
@@ -932,7 +939,7 @@ See `(X,Y) \mapsto \sigma_1(X)\otimes 1 + 1\otimes \sigma_2(Y)`, `Representation
 
 The commuting complementary ideals in a Levi integrate to commuting exponential subgroups
 whose product contains an identity neighbourhood. On the cover this follows by uniqueness
-of lifts from $1$. The minimal nonzero derived ideals are the connected components of the
+of lifts from $`1`$. The minimal nonzero derived ideals are the connected components of the
 simple-root diagram. The span of a component is reflection invariant. Any nonzero ideal in
 it contains a simple root and then every adjacent simple root. Dominance and the signed
 expansions of roots and coroots give precisely the subsystem on the vanishing simple
@@ -947,12 +954,12 @@ also exclude central tangent directions.
 
 Regular coefficients of the adjoint action show that the closure centralizes the
 Killing-orthogonal complement of the ideal in the derived Lie algebra. Its tangent
-therefore lies in the ideal plus the centre. To exclude a nonzero central vector $z$, use
-a faithful algebraic representation. The split Cartan gives a real eigenspace $E$ on which
-$z$ acts by a nonzero scalar $\lambda$. Every infinitesimal action preserves $E$, and its
-trace on the derived algebra vanishes. Choose any projection onto $E$ and take the
-determinant of the projected action on $E$ minus one. This is regular on the whole group,
-vanishes on the derived exponentials, and has derivative $\lambda\dim E$ at $z$. Hence the
+therefore lies in the ideal plus the centre. To exclude a nonzero central vector $`z`$, use
+a faithful algebraic representation. The split Cartan gives a real eigenspace $`E`$ on which
+$`z`$ acts by a nonzero scalar $`\lambda`$. Every infinitesimal action preserves $`E`$, and its
+trace on the derived algebra vanishes. Choose any projection onto $`E`$ and take the
+determinant of the projected action on $`E`$ minus one. This is regular on the whole group,
+vanishes on the derived exponentials, and has derivative $`\lambda\dim E`$ at $`z`$. Hence the
 closure has precisely the prescribed ideal as differential image. The original split torus
 factors through the imaginary Levi, and injectivity identifies its tangent image with the
 Levi Cartan. The differential of the closed subgroup is therefore an isomorphism onto the
@@ -981,87 +988,87 @@ exponentials.
 
 | Surface | Mathematical statement | Lean form and existing objects |
 |---|---|---|
-| Original compact-type highest-weight theorem | For the original central double cover of a connected split reductive real algebraic group, the level for every normalized family of the original split Cartan is characterized by the prescribed compact highest weight of every irreducible identity-component constituent and the literal componentwise coroot set; all tested pairings are half-integral and the criterion is constituent independent. | Construct the original normalized family using the existing original algebraic-group theorem. Derive the component representatives, periods, actual identity-component projection, maximal-torus centralizer and prescribed positive-base element from existing constructions. Apply the original reductive connected highest-weight theorem and the original normalized constituent transfer. Transfer the level to every other original normalized family by ambient reductive generator sign uniqueness and injectivity of the unchanged covering differential. Keep all geometric and spectral comparisons inside the proof. Home: \(\texttt{unitary_shimura.highest_weight_level}\). |
-| Original covered compact identity component | The original covered compact identity component has the inherited open Lie structure; its original projection is smooth, has finite kernel and has differential range the full original fixed algebra. Original normalized rotations retain their period and projected generator when restricted to it. | Use the existing open-subgroup differential equivalence, the original fixed-subgroup differential range and the unchanged original covering projection. Restrict the actual rotation curves, retaining their pointwise original values and normalized derivative. Home: \(\texttt{unitary_shimura.original_cover_identity_root_data}\). |
-| Original reductive highest-weight application | On the original connected compact source, the literal original reductive test set gives the prescribed highest-weight criterion and half-integrality for the original normalized rotations. | Pull the literal ambient set back through the actual compact differential. Derive its finiteness, negation symmetry, imaginary directions, normalizer invariance and both adjoint comparisons from the drafted original-group results. Apply the reductive prescribed highest-weight theorem with the original four-pi periods. Only the final original double-cover constituent construction remains outside this theorem. Home: \(\texttt{unitary_shimura.original_reductive_highest_weight}\). |
-| Prescribed highest-weight comparison in the reductive ambient algebra | The prescribed highest-weight norm criterion and half-integrality application apply unchanged when the original ambient algebra is reductive with split center. | Factor only the codomain of the original compact differential through the actual derived ideal. The Cartan inverse image and actual group remain unchanged. Apply the existing semisimple comparison with the proved original fixed range and centralizer identities, then rewrite the identical inverse-image Cartan. Home: \(\texttt{unitary_shimura.reductive_prescribed_highest_weight_level}\). |
-| Original reductive Cartan normalizer | Normalizing the compact inverse image of the prescribed original fundamental Cartan forces the original compact adjoint action to normalize the whole original reductive Cartan. | Use the original differential and its full fixed range to identify the compact Cartan image. Its normalizer preserves that image. The already drafted reductive centralizer characterization, with the original split center retained, recovers the whole fundamental Cartan. Home: \(\texttt{unitary_shimura.reductive_compact_normalizer}\). |
-| Geometry of the literal reductive test set | The original reductive tested coroot set lies in the prescribed complex Cartan, consists of imaginary multiples of its original fixed real part, and is preserved by the original connected compact Cartan normalizer. | Use the actual component inclusions for Cartan membership. Use the complete original reductive comparison for imaginary fixed representatives. Restrict each original connected compact adjoint action to the original component via its actual ambient image ideal and apply literal component coroot-set invariance. Home: \(\texttt{unitary_shimura.original_reductive_test_set_geometry}\). |
-| Complete original reductive comparison | The literal global component coroot union compares in both directions with every original normalized split generator under the original connected compact group. | Restrict the original normalized homomorphisms to the actual derived ideal and then to their unique original simple ideals. Apply the original component inclusion comparison and take the original union through the unchanged inclusions. Retain the actual original root bijection for the return direction. The final transport is an elementary assertion about sets and maps: equal inclusions, compatible generators, root coverage and the two established comparisons give both conclusions by transitivity of equality. Prove this assertion for arbitrary index sets, then apply it to the original maps; no new group or geometric assumption is introduced. No root-component support, coordinates or comparisons are added as hypotheses. Home: \(\texttt{unitary_shimura.original_reductive_level_comparison}\). |
-| Original component comparisons through the derived inclusion | The literal coroot set in an original simple ideal of the derived algebra compares with that ideal's unchanged normalized generators under actual original compact adjoint actions. | Use its actual ambient image ideal and original inclusion equivalence. Transport the split Cartan, fundamental Cartan, restricted involution and original homomorphisms through that equivalence. Apply the complete original-ideal comparison, then return through the same actual complexified inclusion. Home: \(\texttt{unitary_shimura.original_component_inclusion_comparison}\). |
-| Existing complexification on Lie isomorphisms | Complex scalar extension carries an original real Lie isomorphism to its complex Lie isomorphism, and commutes with the image of an original real Cartan. | Generalize the existing `complexificationLieEquiv` and its tensor formula from an automorphism to a source-target Lie isomorphism. Generalize the existing Cartan image theorem in the same manner; retain the same names, scalar extension map and definitions. No duplicate scalar-extension object is introduced. These generalized declarations remain unverified until the final batch. Home: \(\texttt{unitary_shimura.highest_weight_spectral_comparison}\). |
-| Root transport through an original ideal inclusion equivalence | A Lie isomorphism between original Cartan pairs carries their original root pairing, canonical coroots, lengths and involution signs to one another. | Extend the existing Cartan root transport from an automorphism to an isomorphism with possibly different source and target Lie algebras. Build the actual index bijection from transported nonzero root vectors, and use the actual restricted Cartan map and its inverse dual for the root-pairing equivalence. For two intertwined automorphisms, transport each scalar action using this same root-space equivalence, linearity and injectivity of the actual isomorphism; retain the same root-index bijection and every scalar. This identifies original derived-ideal and ambient-ideal inclusions within proofs. Home: \(\texttt{root_data.lie_equiv_cartan_roots}\). |
-| Restriction of the original normalized root family | The original normalized split root homomorphisms restrict to the unique original simple ideals supporting their roots; every component root occurs. | Use the actual ideal root embedding and its original root-space equality. The original E vector is in that ideal, the original F vector is minus its involution image, and H is their bracket. Restrict the unchanged homomorphism to that ideal. Prove coverage by restricting a nonzero original root vector and using the complementary Cartan projections. Home: \(\texttt{unitary_shimura.original_component_root_family}\). |
-| Complete original component comparison | For each original split simple ideal, the literal component tested coroot set and the original normalized split generators have the same original compact conjugacy classes up to sign in both directions. | Apply the actual finite irreducible classification and the original prescribed Cartan type and length bridge. Derive the even-B/C/F4 long families, the odd-B coordinates, and the G2 predicates. At the complex G2 Cartan, derive irreducibility directly: a nonzero reflection-invariant subspace contains a simple root because the simple coroots span the dual; the nonzero Cartan pairings then force both simple roots into it. Apply the original-group comparisons in each case. No comparison, irreducibility, coordinate, or family hypothesis is added to this theorem. Home: \(\texttt{unitary_shimura.original_ideal_level_coroot_comparison}\). |
-| Original root support in a simple ideal | Every nonzero root space of a split Cartan in a semisimple algebra belongs to one and only one original simple ideal. | Project an actual nonzero root vector onto complementary original ideals. Each nonzero projection is in the same one-dimensional original root space, and therefore contains that root space. Some atomic projection is nonzero because the atomic ideals span the whole algebra; distinct atoms are disjoint. Home: \(\texttt{root_data.root_simple_ideal}\). |
-| Original derived ideal inclusions | Each original ideal of the derived algebra of a reductive algebra is an ideal of the ambient algebra through the same inclusion. | Its actual image submodule is bracket stable: decompose the ambient vector into its central and derived parts. The image Lie ideal and its canonical inclusion equivalence are bridge constructions, not alternative definitions of a component. Home: \(\texttt{unitary_shimura.original_derived_ideal_inclusions}\). |
-| Exceptional original ideal comparisons | In odd B and G2, every original normalized split generator is conjugate up to sign to a noncompact imaginary coroot at the prescribed Cartan, and every such coroot is conjugate back. | A spanning strongly orthogonal family supplies each root length. Realize its Cayley coroots by the original compact ideal Cartan conjugacy and original Weyl transport. For the converse use the intrinsic G2 triple or, in odd B, the original compact difference-root reflection. No group or cover of an individual ideal is substituted. Home: \(\texttt{unitary_shimura.original_ideal_exceptional_comparisons}\). |
-| Original compact reflection inside an ideal | The reflection in a compact imaginary root of an original ideal is induced on its prescribed complex Cartan by an element of the original connected compact group. | Normalize the actual compact root triple inside the ideal. Lift its fixed real vector through the original compact differential, apply the original cubic adjoint formula to real and imaginary parts, and identify the canonical coroot reflection. Home: \(\texttt{unitary_shimura.original_ideal_compact_root_reflection}\). |
-| Pure exceptional root calculations | A split G2 Cartan admits a spanning strongly orthogonal family meeting both root lengths, and every G2 noncompact imaginary coroot supplies a real normalized triple with a one-dimensional upper eigenspace. | Reuse the existing embedded G2 roots, coroot pairings and original root-space normalization arguments. These are intrinsic Lie algebra assertions, preceding the original group realization. Home: \(\texttt{unitary_shimura.exceptional_ideal_root_geometry}\). |
-| Literal reductive tested coroot set | The original reductive tested coroot set is the union, over the original simple ideals of the original derived ideal, of the canonical coroots selected by the original component rule, included in the original ambient complexified algebra. | Use the actual atomic ideals, the prescribed Cartan intersections, the actual restricted Cartan involutions, and arbitrary auxiliary bases of those same component root systems. Include through the original ideal and derived inclusions, complexified by the existing linear base change. Finiteness of the atomic-ideal index follows from independent nonzero vectors in the finite-dimensional derived algebra. No replacement root datum, component product group, or global length convention is introduced. Home: \(\texttt{unitary_shimura.reductive_level_coroot_set}\). |
-| All-long families from the original classified type | A splitting Cartan of type even B, C or F4 has a strongly orthogonal all-long family whose original normalized compact generators have self-centralizing span. | Obtain the standard root coordinates and the original canonical-form identities from the original Cartan type. Apply the existing standard long-family construction with those proved conclusions. The family and coordinate identities are not assumptions. Home: \(\texttt{unitary_shimura.classified_long_root_families}\). |
-| Cartan type and lengths at the original prescribed ideal Cartan | The splitting real Cartan and the prescribed fundamental complex Cartan in an original ideal have the same Cartan type and canonically matched root lengths. | Form the pure fundamental Cayley Cartan of one maximal original root. Use the original compact ideal Cartan conjugacy to reach the prescribed Cartan, compose the actual complex automorphisms, and apply the proved real-to-complex Cartan-type and root-length comparisons. Home: \(\texttt{unitary_shimura.original_ideal_cartan_type}\). |
-| Compact-short-coroot converse in an original ideal | In a non-G2 component with the constructed self-centralizing all-long family, every compact strictly short imaginary coroot at the prescribed fundamental Cartan is conjugate up to sign to an original normalized split generator by the original compact group. | Pull the root back to the original simultaneous Cayley Cartan using its actual root-pairing equivalence. Apply the existing pure signed-half-bracket description there and the original ideal quarter rotation. Compose with the original ideal Cartan conjugacy and retain the same root length. Home: \(\texttt{unitary_shimura.original_ideal_short_coroot}\). |
-| Short-generator comparison in an original ideal | In a non-G2 component admitting the constructed self-centralizing all-long family, every prescribed strictly short split generator is conjugate up to sign to a compact strictly short imaginary coroot at the prescribed fundamental Cartan, by the original compact group. | Apply the existing pure Lie-algebra Cayley short-string construction inside the original ideal. Use the original compact ideal quarter rotation and equal-length Weyl transport, then the original ideal Cartan conjugacy. Compose the same original compact elements and their actual ideal adjoint restrictions. Home: \(\texttt{unitary_shimura.original_ideal_short_generator}\). |
-| Long generator-coroot comparisons in an original ideal | The original compact group conjugates every normalized long split generator to a noncompact long imaginary coroot at the prescribed fundamental Cartan of the same original ideal. It conjugates every such coroot back to an original split generator up to sign. | Form the existing pure Lie-algebra Cayley Cartan and normalized long-root triples intrinsically in the original ideal. Use the original-group ideal Cartan conjugacy and noncompact split conjugacy, then the original root and coroot transport and normalized-triple uniqueness. Every ideal automorphism in the conclusions is the actual restriction of an original compact adjoint action. Home: \(\texttt{unitary_shimura.original_ideal_long_coroot_comparison}\). |
-| Noncompact ideal vectors and the original split Cartan | The original connected compact group conjugates every anti-fixed vector of an original ideal into its prescribed split Cartan. | Optimize the original ambient Killing pairing against a regular element of the original ideal Cartan over the compact image of the original group. The actual differential range supplies all fixed exponentials. Ambient fixed Killing negativity follows through the original derived ideal. Connected adjoint invariance retains the original ideal, so the intrinsic regular-centralizer identity gives membership in the original ideal Cartan. Home: \(\texttt{unitary_shimura.original_ideal_split_conjugacy}\). |
-| Original real and complex Cartan types | The original splitting real Cartan and every original complex Cayley transport of its complexification have the same Cartan type, for arbitrary auxiliary bases. | Apply the integral-pairing transport theorem to the existing real-to-complex Cayley root bijection, retaining its original pairings. Apply it to the inverse bijection for the converse and use base independence. No comparison of Cartan types is added as a hypothesis. Home: \(\texttt{unitary_shimura.split_complex_cartan_type}\). |
-| Cartan type across characteristic-zero coefficient fields | Let a prescribed base of a finite reduced crystallographic root system have Cartan type \(t\). A bijection to another such root system preserving every integral Cartan pairing transports this base to a base of the same type \(t\), even when the characteristic-zero coefficient fields differ. | Use the stated Cartan type to obtain the nonzero determinant of the original integral Cartan matrix and hence independence of the transported simple roots and coroots. Transfer positive integral root and coroot expressions through their common integral pairing coordinates; perfect pairing and spanning make the target coordinate map injective. Apply this to the existing original real-to-complex Cayley root bijection after the original simple component has been classified. This clarification records the actual auxiliary hypothesis; it adds no hypothesis to the highest-weight theorem. Home: \(\texttt{root_data.cartan_type_integral_pairing_transport}\). |
-| Literal component test sets under original Cartan conjugacy | An original Cartan conjugacy commuting with the involution carries the literal component tested coroot set onto the corresponding original tested coroot set, independently of both auxiliary ambient bases. | Use the actual root-pairing equivalence to preserve the odd-B and G2 exceptional cases. Use the original root-space signs and canonical lengths for the nonexceptional alternatives, and the original coroot transport for the image equality. Home: \(\texttt{unitary_shimura.highest_weight_tested_root_transport}\). |
-| Original Cartan transport as a root-pairing equivalence | An actual Lie automorphism carrying one prescribed complex Cartan to another induces an equivalence of their original root pairings, with its actual root-space, coroot, length and involution-sign identities. | Use the actual restricted Cartan linear equivalence, its inverse dual map on weights, and its inverse on coweights. The existing root-space transport identifies the index equivalence; a nonzero root vector proves the required weight-evaluation identity. No independent Cartan-type identification is assumed. Home: \(\texttt{root_data.cartan_root_pairing_transport}\). |
-| Weyl transport of original normalized ideal generators | The original connected compact group realizes a split root reflection on every prescribed normalized generator in an original ideal, up to sign. The same holds for every split Weyl element and for any pair of roots of equal length in an irreducible component. | Use the already constructed original compact ideal reflection, its commutation with the involution, and uniqueness of the normalized homomorphism for the transported original root. Compose original group elements along the existing Weyl-group generation theorem. Apply the existing equal-length Weyl-orbit theorem. Home: \(\texttt{unitary_shimura.original_ideal_weyl_transport}\). |
-| Original compact rotations and reflections in an ideal | A fixed vector in an original ideal exponentiates through the actual differential of the original connected compact group. Its original adjoint action satisfies the cubic trigonometric formula on that ideal and realizes the split root reflection. | Lift the same fixed vector through the original differential range, use exponential naturality in the unchanged ambient group, and apply the existing ambient adjoint cubic formula. Restrict its original adjoint automorphism to the ideal using connected ideal invariance. Obtain the root-reflection formula from the original normalized sl2 triple. Home: \(\texttt{unitary_shimura.original_ideal_compact_rotations}\). |
-| Fundamental Cartans inside an original ideal under the original compact group | The original connected compact group conjugates two fundamental Cartans in an original invariant ideal whenever its actual differential covers the full fixed algebra. | Apply the existing ambient compact adjoint variational theorem to the intersection of that ideal with the actual fixed algebra. Connected adjoint invariance and the original exponential naturality supply the two action hypotheses. Intrinsic ideal Killing negativity supplies positivity. Restrict the resulting original adjoint automorphism to the same ideal and take centralizers there. No Lie group or covering for the ideal is introduced. Home: \(\texttt{unitary_shimura.compact_ideal_cartan_conjugacy}\). |
-| Original ideals under connected adjoint actions | The image of a connected Lie group under a smooth homomorphism acts by the original adjoint action preserving every ideal of the original target Lie algebra. | In a faithful finite-dimensional smooth realization, exponentiating a commutator-stable subspace preserves it: the endomorphism exponential series stays in the closed subspace, and the existing differential equation identifies it with conjugation. Transfer through the injective original differential. Connected generation by exponentials then proves ideal preservation for the original homomorphism. No simple-ideal Lie group is assumed or constructed. Home: \(\texttt{unitary_shimura.connected_adjoint_ideals}\). |
-| Fundamental Cartan conjugacy in the original reductive group | The identity component of the original fixed subgroup conjugates two prescribed fundamental Cartans even in the presence of a split center. | Apply the existing compact adjoint conjugacy theorem on the same original group. The original Killing form is negative on its fixed Lie algebra because that algebra lies in the actual derived ideal. Transfer the centralizer characterization through the center-plus-derived decomposition, retaining every original central direction. No Lie group for an individual simple ideal is introduced. Home: \(\texttt{unitary_shimura.reductive_fundamental_cartan_conjugacy}\). |
-| Negation of the literal original tested coroots | Opposite imaginary roots have the same compact or noncompact sign. Negation preserves the literal component test roots and sends every tested coroot to another tested coroot. | Use the nondegenerate Killing pairing of opposite one-dimensional root spaces. An automorphism with eigenvalue epsilon on one root space has eigenvalue epsilon inverse on the opposite root space; epsilon is 1 or minus 1 here. The canonical lengths of opposite roots agree, and their canonical Lie coroots are negatives. Home: \(\texttt{unitary_shimura.highest_weight_tested_root_negation}\). |
-| Prescribed highest-weight application of the actual adjoint comparisons | For the original connected compact representation, two-sided adjoint comparison with normalized rotations of period four pi turns the actual spectral level into the prescribed highest-weight inequalities and proves half-integrality. | Combine the existing actual-weight spectral comparison and period theorem with the prescribed compact highest-weight bound. Derive real weight evaluations from the proved half-integral formula. The two adjoint comparisons remain explicit hypotheses of this auxiliary application; they must still be proved for the literal componentwise coroot set before this can witness the original theorem. Home: \(\texttt{unitary_shimura.prescribed_highest_weight_level_comparison}\). |
-| Roots and coroots of the original complementary ideals | A root of the prescribed Cartan intersected with an original ideal extends by zero on the complementary Cartan. Its ambient root space is the image of its original root space, and its canonical ambient coroot is the same ideal coroot under inclusion. | Construct the Cartan projection from the original complementary-ideal addition equivalence. Define no new root system. Construct the corresponding existing ambient root from its nonzero root space; identify root spaces by the bracket equations and one-dimensionality. Transport an actual root sl2 triple through the original ideal inclusion to identify canonical coroots. Home: \(\texttt{root_data.ideal_cartan_roots}\). |
-| Root lengths and the G2 distinction from the classified type | In a finite irreducible root system of simply laced Cartan type every root has the same length. Cartan type G2 is equivalent to the existing G2 predicate, and every other valid type satisfies the existing not-G2 predicate. | Use the connected graph of the original base Cartan matrix. Symmetry makes adjacent simple-root lengths equal; a path gives equality for all simple roots, and the existing Weyl-orbit theorem gives equality for all roots. Reuse Tau Ceti's rank-two equivalence for G2 and uniqueness of the valid classified type. Home: \(\texttt{root_data.classified_root_lengths}\). |
-| Canonical coordinate recognition from the original Cartan type | An original real root system with a base of type B, C, or F4 admits the corresponding standard coordinate basis, orthogonal for its own canonical form and of common positive squared length. Even and odd B ranks admit the pair-indexed bases used in the conjugacy theorems. | Obtain the root-pairing equivalence to the existing real integral datum from equality of Cartan types. Transport the proved coordinate basis through its inverse weight equivalence. Derive the canonical-form identities from the root-set equality. Reindex the B bases by the actual finite-set equivalences; retain the same vectors and form. Neither an independent coordinate isomorphism nor a form identity is an assumption. Home: \(\texttt{root_data.standard_type_coordinates}\). |
-| Classical coordinates of the existing F4 root datum | The real extension of the existing integral F4 root datum has precisely the signed coordinate roots and half-sums in a basis of four vectors. | Use the explicit linear equivalence from standard coordinates to the existing fundamental-weight coordinates. Its inverse and the forty-eight root identities are proved by exact rational algebra. The finite root list is the original upstream root embedding, not an experimental approximation. Home: \(\texttt{root_data.f4_root_datum_coordinates}\). |
-| Classical coordinates of the existing B and C root data | The real extensions of the existing integral B and C root data have precisely the standard signed-coordinate root sets. | The integral classical weights, cast entrywise to the real field, are the basis vectors. Their existing coweights prove linear independence by the dot product; the existing integral root enumerations prove equality with `rootSetB` and `rootSetC`. No additional root datum, coordinate-recognition hypothesis, or invariant-form hypothesis is introduced. Home: \(\texttt{root_data.classical_root_datum_coordinates}\). |
-| Real realizations of the existing integral coordinate root data | Entrywise extension of an integral root datum on two standard lattices to a characteristic-zero field is a root system when the transported base has as many simple roots as the coordinate dimension. Its Cartan type is unchanged; bounded Cartan integers supply reducedness for B, C, and F4. | Use `TauCeti.rootPairingBaseChange` and `TauCeti.rootPairingBaseChangeBase` without defining another root datum or scalar extension. Prove spanning from independence of the transported simple roots and coroots and their exact cardinality. Apply the existing same-Cartan-type equivalence theorem to obtain an equivalence from the original root system to this actual field extension. No spanning of the full integral weight lattice is assumed. Home: \(\texttt{root_data.coordinate_root_datum_base_change}\). |
-| The original componentwise imaginary-root test set | In one irreducible component, the level test set consists of all noncompact imaginary roots in odd B and G2, and of noncompact long imaginary roots together with compact strictly short imaginary roots otherwise. Both signs are included by taking all roots satisfying these predicates. | Define imaginary roots by vanishing on the anti-fixed part of the original Cartan, and compactness/noncompactness by the actual involution on the original root space. Recognize the component type with the existing `TauCeti.HasCartanType`, allowing a base only to read its usual Cartan matrix. Use the canonical root length within that component; strict shortness means existence of a longer root. Prove independence of the auxiliary ambient root base. The reductive set is the union over the original simple components, never a length comparison across components. Home: \(\texttt{unitary_shimura.highest_weight_tested_roots}\). |
-| Reuse of the finite irreducible root-system classification | Every finite irreducible reduced crystallographic root system over a characteristic-zero domain has a unique valid Dynkin type, read from the Cartan matrix of any base. The type is independent of the base and invariant under root-pairing equivalence. | Reuse `TauCeti.DynkinType`, `TauCeti.HasCartanType`, `TauCeti.existsUnique_dynkinType`, and their existing base-change and isomorphism results. Preserve the selected upstream source namespace and Apache license, pinned at `2b5dd6bd4220e96206255421178d4f5b51d963a0`. Add only absent dependency sources to the existing external package; preserve existing vendored files. The new dependency sources and local application remain unverified until the whole proof draft is ready. Do not introduce a replacement classification predicate or assume an independent coordinate isomorphism in the final theorem. Home: \(\texttt{root_data.irreducible_root_system_classification}\). |
-| Canonical forms in the original standard root coordinates | If the original root set has the standard coordinate form of type B, C, or F4, every invariant root-positive form makes those coordinates orthogonal with one common positive squared length. | Use the existing coordinate root sets and the existing finite-spanning-set uniqueness theorem for root reflections. Signed coordinate changes and coordinate swaps preserve each literal root set. Consequently they are the corresponding actual root reflections, whose invariance forces the stated bilinear identities. Apply this to the original canonical `posRootForm`; orthogonality and the common positive constant are conclusions, not additional recognition hypotheses. Home: \(\texttt{root_data.canonical_coordinate_root_form}\). |
-| The prescribed Cartan in the original simple ideals | A Cartan of a semisimple Lie algebra splits under its actual complementary-ideal projections. Each intersection is a Cartan of that original ideal. A Cartan involution preserves the ideals, and its fixed part and self-centralizing condition split under the same projections. | Bundle the existing `Submodule.prodEquivOfIsCompl` as a Lie equivalence using commutation of disjoint ideals. Obtain the projections from the existing product Lie homomorphisms. Prove their Cartan preservation from the original Cartan's abelianness and self-normalization. Derive the actual fixed decomposition and componentwise centralizer condition. Keep the original ambient and covering groups; no independent maximal torus or fundamental Cartan is chosen on a component. Home: \(\texttt{unitary_shimura.cartan_ideal_decomposition}\). |
-| Cartan involutions on the original simple ideals | A Cartan involution of a finite-dimensional real semisimple Lie algebra preserves every simple ideal, hence every ideal. Its restriction to each ideal is again a Cartan involution for the intrinsic Killing form. | Use the existing `LieIdeal`, its atom predicate, the ideal order isomorphism induced by the original Lie equivalence, and the existing semisimple atomic decomposition. Disjoint ideals are Killing-orthogonal because the two adjoint endomorphisms have zero composite. Positivity excludes a permutation of distinct simple ideals. Use the actual inclusion and `LieIdeal.killingForm_eq` for restriction; no independent simple factors or product decomposition of the original group are assumed. Home: \(\texttt{unitary_shimura.cartan_involution_ideals}\). |
-| The prescribed maximal torus in the reductive compact Cartan | The Lie algebra of the prescribed maximal torus is the actual inverse image of the fundamental Cartan. Maximality among closed connected abelian subgroups implies the required self-centralizing fixed-part property, including a reductive ambient algebra with split center. | Use the same original torus inclusion differential and literal equality of its range with the inverse-image Cartan. The centralizer proof uses the already proved one-parameter maximality theorem and injectivity of the original compact differential; ambient Killing nondegeneracy is unnecessary. Apply the actual derived-ideal reduction only afterwards to obtain the compact Cartan and its original root system. Home: \(\texttt{unitary_shimura.prescribed_torus_compact_roots}\). |
-| Compact root geometry for the original reductive ambient algebra | The inverse-image compact Cartan, its original root system, prescribed-base element, and actual compact reflection representatives remain valid for a reductive ambient algebra with split center. | Apply the codomain restriction of the actual compact differential to the actual derived ideal. Use its proved equality of Cartan inverse images and its transferred self-centralizing condition. Apply the semisimple fixed-Cartan, root-system, and reflection theorems there, then return their conclusions for the unchanged original compact Cartan and group. No semisimplicity of the full original reductive algebra is assumed. Home: \(\texttt{unitary_shimura.reductive_compact_root_geometry}\). |
-| The actual compact differential in the derived ideal | If a reductive real Lie algebra has an involution acting by minus one on its center, its fixed algebra lies in its actual derived ideal. An injective compact differential onto the fixed algebra consequently factors through that derived inclusion, with the same Cartan inverse image and the corresponding self-centralizing fixed part. | Use the existing central-radical decomposition, `derivedSeries`, `derivedLieEquiv`, the original `LieHom`, and the actual ideal inclusion. Construct only its uniquely determined codomain restriction. Preserve its underlying map, all original normalized generators, and its complexification. Derive the center hypothesis from a prescribed split Cartan negated by the involution. No product decomposition of the original covering group is introduced. Home: \(\texttt{unitary_shimura.compact_differential_derived_ideal}\). |
-| Prescribed-base highest-weight bounds in the actual compact group | For a connected smooth irreducible compact representation, an imaginary finite negation-stable set invariant under the actual Cartan normalizer satisfies the weight-norm criterion for the prescribed highest weight. | Construct the reflection representatives and their common positive functional from the original compact root triples and the prescribed base element. Prove real root evaluations on imaginary Cartan directions from the negative ambient Killing pullback. Derive subtraction for the given highest vector. Only finiteness, the literal set invariance, and real representation-weight evaluations remain properties of the tested set; no separate reflection or dominance assumptions occur. Home: \(\texttt{unitary_shimura.prescribed_compact_highest_weight_bounds}\). |
-| The prescribed compact positive base | A base of the root system indexed by the original Cartan roots determines exactly the positive adjoint root spaces. Every usual highest-weight vector for their sum has weight subtraction by those prescribed positive roots. | Retain `LieSubalgebra.root`, its original root functionals, `RootPairing.Base.IsPos`, the existing positive root subalgebra, and `IsHighestWeightVector`. Prove equality of the positive root sets and sums from the compatible height element, derive regularity, and apply the established triangular sums and highest-weight subtraction theorem to the prescribed highest weight. No subtraction condition is added to the definition of highest weight. Home: \(\texttt{unitary_shimura.prescribed_compact_positive_base}\). |
-| The actual compact Cartan normalizer | The normalizer of a specified complexified compact Cartan consists of the original group elements whose actual complex adjoint maps carry that Cartan onto itself. | Define the existing `Subgroup` with carrier equal to this literal map equality. Prove its group laws from the actual adjoint identity, product, and inverse laws. Its inclusion supplies the preservation hypothesis of the existing normalizer adjoint homomorphism. Home: \(\texttt{unitary_shimura.actual_compact_cartan_normalizer}\). |
-| The original compact root system and its prescribed base | The actual compact inverse-image Cartan has its reduced crystallographic root system on the span of its original root functionals, paired with its actual derived Cartan. Every prescribed base of that system admits a compatible regular element of the original Cartan. | Derive central radical of the actual compact complexification, apply the characteristic-zero original-root restriction theorem, and retain both original root labels and actual derived coroot vectors. Apply the embedded-base height theorem through the actual root-span inclusion. No supplied root-system recognition, independent regular element, or intrinsic compact Killing hypothesis is used. Home: \(\texttt{unitary_shimura.compact_root_system_and_base}\). |
-| Complexification of the original reductive Lie algebra | A finite-dimensional real Lie algebra with central radical has complexification with central radical. Its complex derived ideal is the actual scalar extension of its real derived ideal, whose intrinsic Killing form remains nondegenerate. Apply this to the actual compact fixed-image algebra. | Use `derivedSeries_baseChange`, the existing scalar-extension Lie homomorphism of the original derived inclusion, injectivity of its scalar extension, the actual range Lie equivalence, and `isKilling_complexification`. No new reductivity predicate or replacement derived algebra is introduced. Home: \(\texttt{unitary_shimura.complexified_reductive_lie_algebra}\). |
-| The root system of the original reductive Cartan over characteristic zero | Restriction identifies the nonzero roots of the original Cartan with the roots of its actual derived Cartan. The original root span is paired with that derived Cartan, giving its reduced crystallographic root system with the original root labels. | Generalize the existing real derived-Cartan restriction and root-span proofs to a field of characteristic zero without changing the real declarations or the original inclusions. Reuse `IsKilling.rootSystem` on the actual derived ideal and transport by the original root and root-span equivalences. Home: \(\texttt{unitary_shimura.reductive_cartan_root_system}\). |
-| Positive evaluation for a base in an embedded root space | A prescribed base in a root space linearly embedded in the dual of a finite-dimensional Cartan admits an element at which every embedded root evaluates to its integer height. | Compose the existing base's independent simple roots with the original injective linear embedding, extend the value one, and use finite-dimensional biduality. The root space may be a proper subspace of the original Cartan dual. Home: \(\texttt{root_data.embedded_base_cartan_element}\). |
-| Central radical of the actual compact Lie algebra | A negative definite invariant real bilinear form makes every solvable ideal central. The actual compact algebra represented injectively in a semisimple fixed algebra has such a form by ambient Killing pullback, hence has central radical without an intrinsic Killing nondegeneracy assumption. | Use the original `derivedSeriesOfIdeal`, `IsSolvable`, `radical`, and `HasCentralRadical`. If an ideal's derived ideal is central, invariant-form negativity first makes the ideal abelian and then central. Descend its terminating derived series. Apply this to the actual Killing pullback through the original map. Home: \(\texttt{unitary_shimura.compact_lie_central_radical}\). |
-| A Cartan element for a prescribed simple-root base | For a root pairing whose roots are complex linear functionals on a finite-dimensional space, a prescribed usual base admits an element at which each simple root is one and every root evaluates to its integer height. Hence all root evaluations are real and nonzero, and their positive signs agree with the prescribed positive roots. | Use the existing `RootPairing.Base`, its integer root expansion and height, the existing extension of a functional from a linearly independent family, and finite-dimensional bidual evaluation. The roots need not span the full dual, so central directions are allowed. No new positive-system definition or independent regular-element hypothesis is introduced. Home: \(\texttt{root_data.positive_cartan_element_of_base}\). |
-| One-parameter subgroups centralizing a maximal connected abelian subgroup | A continuous one-parameter subgroup which centralizes a connected abelian subgroup lies in that subgroup if it is maximal among connected abelian subgroups. The same conclusion holds for maximality among closed connected abelian subgroups. | Use the image of the product of the original subgroup with the real one-parameter group, its connectedness, and its commutativity. For closed maximality, take the existing topological closure and its commutative group structure. Do not introduce a replacement definition of a maximal torus. Home: \(\texttt{unitary_shimura.maximal_connected_abelian_one_parameter}\). |
-| Self-centralization from the original torus inclusion | The actual inclusion differential of a connected abelian Lie subgroup maximal among closed connected abelian subgroups has self-centralizing image. A smooth finite-kernel linear realization of the ambient group suffices. | Use connected generation by exponentials, the finite-kernel adjoint exponential formula, maximal connected abelian subgroup membership, and smooth cancellation for the actual inclusion. Differentiate the resulting original subgroup-valued exponential curve to prove membership in the actual differential image. No independent self-centralizing assertion or replacement Lie algebra is assumed. Home: \(\texttt{unitary_shimura.maximal_torus_lie_centralizer}\). |
-| Ambient Cartan preservation by the original compact normalizer | If the original compact adjoint action normalizes the complex inverse-image Cartan, its projection normalizes the original ambient fundamental Cartan and its complexification. The ambient adjoint action commutes with the Cartan involution. | Use the original compact projection, its actual differential, the proved fixed tangent range, and the adjoint differential naturality theorem. Descend complex normalization to the real Cartan by real parts and equality of dimensions. Apply the fundamental-Cartan centralizer theorem to its fixed part. Derive commutation by differentiating the original involution at the actual projected group element. Home: \(\texttt{unitary_shimura.compact_normalizer_ambient_cartan}\). |
-| Fundamental Cartan normalizers and imaginary root signs | A Lie automorphism preserving the fixed part of a fundamental real Cartan preserves the full Cartan. A complex Cartan transport commuting with the involution preserves the scalar by which that involution acts on each root space, as well as coroots and canonical root lengths. A normalizing automorphism therefore preserves both the noncompact-coroot set and the union of noncompact maximal-length coroots with compact strictly shorter coroots. | Apply the established characterization of the fundamental Cartan as the centralizer of its fixed part. Reuse the actual Lie equivalence and the existing root equivalence for complex Cartan transport. Prove both directions of root-space sign preservation using the original equivalence and its inverse. Express the two tested sets using the existing root spaces, coroots, and canonical root lengths; no new normalizer, root system, or imaginary-root predicate is defined. Home: \(\texttt{unitary_shimura.fundamental_cartan_normalizer}\). |
-| Compact-root reflections in the original group | For an ordinary compact root with the normalized conjugate triple, exponentiating pi times the real part of the positive root vector gives its reflection on the whole complex Cartan. The element belongs to the original identity component and normalizes the same Cartan. A Cartan element positive on a specified family of roots gives one real linear functional positive on all the constructed coroots. | Use the actual `lieGroupExp`, the existing finite-kernel cubic adjoint formula, the ordinary root-space identities, and `complexificationLieEquiv`. Derive the cubic identity from the normalized rank-one brackets. The actual semisimple fixed-algebra application obtains the triples and positive coroot pairing from the previous construction, so no root-reflection representative is supplied independently. Take the real part of the actual ambient Killing pullback paired with the positive Cartan element for the common functional. Home: \(\texttt{unitary_shimura.compact_root_reflection}\). |
-| Reality and conjugation of compact Cartan roots | A negative definite symmetric invariant real form makes the eigenvalues of every real adjoint operator purely imaginary. Ordinary root vectors for the complexification of a real Cartan are carried to opposite ordinary root vectors by real conjugation. Apply this to the restricted ambient Killing form through the original injective fixed-algebra map. | Use the existing `LinearMap.BilinForm`, `lieInvariant`, ordinary `LieModule.weightSpace`, and real and imaginary part maps on the existing complexification. Prove the real-part vanishing by the two real component equations and skew-adjointness. Extend the opposite-weight identity from real Cartan vectors by the existing scalar-extension linear-map theorem. No intrinsic compact Killing hypothesis or replacement conjugation is introduced. Home: \(\texttt{unitary_shimura.compact_cartan_root_reality}\). |
-| Normalized triples for compact Lie algebra roots | For every nonzero root of the actual compact Cartan, choose a nonzero root vector E and its negative real conjugate F. Their bracket belongs to the zero root space. The restricted negative real form makes the bracket nonzero and its root value positive. A common positive real rescaling gives a normalized rank-one triple and the positive coroot-pairing identity. | Use the original root spaces and the actual complexification of the inverse-image Cartan, ordinary root-space equality, `IsSl2Triple`, and the complexification of the actual ambient Killing pullback. The compact algebra may have a center. Derive the form and ordinary root-space hypotheses in the original semisimple fixed-algebra application. Home: \(\texttt{unitary_shimura.compact_root_triple}\). |
-| Highest-weight inequalities on actual normalizer orbits | For the actual differentiated representation, ordinary weight subtraction by the prescribed positive roots and real evaluations on a finite negation-stable normalizer-invariant set imply the highest-weight norm criterion once the actual reflection and positive-functional hypotheses hold. | Construct dominant representatives by the actual normalizer action and transport actual ordinary weights. Evaluate the existing positive additive monoid using real parts. Real-valuedness identifies complex norms with absolute values. The result supplies the dominant-direction and weight-evaluation step, without assuming an independent signed spectrum or dominance witness. The prescribed root geometry and compatible positive functional remain explicit. Home: \(\texttt{unitary_shimura.normalizer_highest_weight_bounds}\). |
-| Adjoint action of the actual Cartan normalizer | For a subgroup of the original group whose adjoint action preserves the given complex Cartan, its representation on that Cartan is the restriction of the actual complexified adjoint action. The multiplication law is induced by conjugation. | Construct the homomorphism into the existing complex linear automorphism group using `LieEquiv.ofSubalgebras` and `toLinearEquiv`. Use its existing induced group action to apply finite-orbit dominance. Combine this with actual weight-space transport to obtain a dominant direction preserving every actual weight evaluation. No independent action, replacement normalizer group, or dominance witness is supplied. The reflection formula is required only on the tested real directions inside the complex Cartan; the root-reflection representatives and positive functional remain explicit hypotheses until their compact-root construction is applied. Definition and theorem home: \(\texttt{unitary_shimura.cartan_normalizer_action}\). |
-| Actual Cartan weight transport under the normalizer | If the complexified adjoint action of a group element preserves the represented Cartan, the original representation maps its ordinary weight space of weight xi onto the space of xi composed with the inverse restricted adjoint map. | Restrict the existing complexified adjoint Lie equivalence by `LieEquiv.ofSubalgebras`, use the original `Representation` and actual complexified differential, and derive the full image equality and preservation of nonzero weight spaces from the proved adjoint differential identity. No independent Weyl action or assumed weight invariance is introduced. Home: \(\texttt{unitary_shimura.cartan_weight_conjugacy}\). |
-| Dominant representatives in finite orbits | A finite invariant set acted on by reflections has a dominant representative in each orbit whenever a real linear functional is positive on the reflection directions. | Maximize that functional on the actual orbit, a subset of the original finite set. The reflection formula, required on the original finite invariant set, gives a strict increase for every negative root evaluation. Use the existing group action and linear functionals, with no replacement Weyl group or chamber definition. Home: \(\texttt{unitary_shimura.finite_orbit_dominance}\). |
-| Actual highest weights from the compact root decomposition | For the original connected smooth irreducible representation, the inverse-image fixed Cartan and an element regular for real root evaluation give a usual highest vector. Every ordinary weight differs from that highest weight by a nonnegative integral sum of genuine positive compact roots. | Use the constructed positive and nonnegative root subalgebras, the proved ordinary root-space equality, actual opposite-root theorem, and the actual differentiated irreducibility. Index the lowering family by complex-linear functionals with nonzero original root space and positive real evaluation. Derive both triangular sums; do not supply them or enlarge the positive-root set to all functionals. The original chosen positive system still requires its compatible Cartan element. Home: \(\texttt{unitary_shimura.compact_root_highest_weight}\). |
-| Opposite roots of the represented compact Cartan | For a nilpotent subalgebra with ordinary adjoint root spaces, a nondegenerate invariant bilinear form pairs every nonzero root space with its opposite. Apply the restriction of the ambient Killing form through the actual complexified differential on the compact algebra. | Use the existing `LinearMap.BilinForm.lieInvariant`, `Nondegenerate`, root spaces, and generalized-weight decomposition. Root spaces with weights whose sum is nonzero are orthogonal. The actual fixed algebra has negative definite restricted real Killing form; its complexification is nondegenerate. No intrinsic Killing hypothesis on the compact algebra is introduced. Home: \(\texttt{unitary_shimura.cartan_root_negation}\). |
-| Ordinary root spaces of the represented compact Cartan | An injective Lie homomorphism into a complex semisimple Lie algebra makes the adjoint action of every vector mapping into an ambient Cartan semisimple. Hence generalized root spaces of a nilpotent subalgebra mapping into that Cartan are ordinary weight spaces. Apply this to the actual complexified differential and the complexification of the inverse-image real Cartan. | Restrict the ambient adjoint endomorphism to the actual range, transfer semisimplicity through the injective map, and use the existing maximal generalized eigenspace theorem. Retain `LieAlgebra.rootSpace`, `LieModule.weightSpace`, `LieSubalgebra.comap`, and the existing complexified subalgebra. No invariant form, root space, or Lie action is redefined. The ambient Killing hypothesis is not imposed on the compact algebra. Home: \(\texttt{unitary_shimura.compact_cartan_root_spaces}\). |
-| Cartan property in the original compact subgroup | The inverse image of a fundamental ambient Cartan under the actual compact-subgroup differential is a Cartan of the compact Lie algebra. Its complexification is a Cartan of the compact complex Lie algebra. | Use `LieSubalgebra.comap`, the original finite-kernel differential, its proved fixed tangent range, and `IsCartanSubalgebra`. Prove self-normalization by Killing-form negativity on the fixed algebra and the original self-centralizing fixed-part hypothesis. Reuse the established complexification theorem. No independent compact Cartan or assumed tangent-range equality is introduced. Home: \(\texttt{unitary_shimura.compact_fixed_cartan}\). |
-| Positive root subalgebras | For a nilpotent complex Lie subalgebra h and H in h, the positive root subalgebra is the sum of the root spaces with Re alpha(H) greater than zero; the nonnegative root subalgebra uses greater than or equal to zero. Root spaces mean the existing simultaneous generalized adjoint weight spaces. | Index the sums by the actual complex-linear functionals on h, using `LieAlgebra.rootSpace` and `LieSubmodule` sums. Prove bracket closure from addition of root weights. Negative roots are obtained by replacing H by -H. For a Cartan and an element whose real evaluation is nonzero on every nonzero root, prove the two triangular sums from the existing generalized-weight decomposition and zero-root-space theorem. The sums are constructed, not assumed. Definition home: \(\texttt{unitary_shimura.positive_root_subalgebras}\); theorem home: \(\texttt{unitary_shimura.root_triangular_decomposition}\). |
-| Irreducibility of the actual differential | A complex subspace of a smooth finite-dimensional representation of a connected real Lie group is invariant under the group if it is invariant under the actual differentiated action. Therefore an irreducible group representation has irreducible complexified differentiated action. | Reuse the smooth homomorphism into the existing endomorphism unit group constructed in `FiniteRepresentationLieDifferential`, together with its original differential comparison. Work in a finite basis only to use the normed endomorphism exponential. The original subspace is carried by the original linear equivalence; the representation and differential remain unchanged. Exponential invariance and connected generation prove the implication. Home: \(\texttt{unitary_shimura.finite_representation_irreducibility}\). |
-| Highest-weight vector | Relative to a Cartan and the positive root subalgebra, a highest-weight vector of weight \(\lambda\) is a nonzero Cartan-weight vector annihilated by every element of the positive root subalgebra. | Transcribe this as the nonzero condition, membership in the existing \(\texttt{LieModule.weightSpace}\), and vanishing of the existing Lie action on the specified positive subalgebra. The weight and positive subalgebra are parameters on the original Lie module; neither cyclicity nor the desired weight subtraction property is in the definition. Prove existence by a maximal ordinary weight, using the finite generalized weight set and Engel's theorem. Home: \(\texttt{unitary_shimura.highest_weight_vector}\); existence: \(\texttt{unitary_shimura.highest_weight_vector_existence}\). |
-| Differentiated representation | For a smooth finite-dimensional complex representation \(\rho\) of a real Lie group, \(d\rho:\operatorname{Lie}(K)\to\mathfrak{gl}_{\mathbb C}(V)\) is the actual orbit differential, regarded as a real Lie algebra homomorphism. Its complex-linear extension is the differentiated action of the complexified Lie algebra. | Use the existing maps \(\texttt{finiteRepresentationDifferential}\) and \(\texttt{complexifiedFiniteRepresentationDifferential}\), with their proved bracket identities as the additional fields. The names are \(\texttt{finiteRepresentationLieHom}\) and \(\texttt{complexifiedFiniteRepresentationLieHom}\). Their values are exactly the existing maps; \(\texttt{algebraMap_smul}\) identifies the compatible real scalar actions on the complex endomorphisms. Retain the original \(V\), group tangent, and endomorphism algebra. Home: \(\texttt{unitary_shimura.differentiated_finite_representation}\). |
-| Weights of the actual Cartan restriction | For a nilpotent complex Lie subalgebra \(\mathfrak h\), the \(\lambda\)-weight space consists of the vectors \(v\) satisfying \(d\rho(H)v=\lambda(H)v\) for every \(H\in\mathfrak h\). The eigenvalues of each \(d\rho(H)\) are exactly the weight evaluations at \(H\). | Pull the existing evaluation action of \(\texttt{Module.End}\) back along the actual differentiated Lie homomorphism composed with the original inclusion of \(\mathfrak h\). Use \(\texttt{LieModule.weightSpace}\) and the existing generalized weight decomposition. No independent Lie action or spectral identity is assumed. Home: \(\texttt{unitary_shimura.finite_representation_cartan_weights}\). |
-| Pullback of the ambient Cartan comparisons | For the original smooth compact subgroup map \(f\), put \(\mathfrak a=(df)^{-1}\mathfrak b\) and \(D_K=(df_{\mathbb C})^{-1}D\) inside \(\mathfrak a_{\mathbb C}\). The converse ambient comparison supplies every lift, and injectivity of \(df_{\mathbb C}\) makes each lift unique. Both conjugacy comparisons then hold in the represented group. | Use the original \(\texttt{homLieHom}\), \(\texttt{LieSubalgebra.comap}\), \(\texttt{complexifiedLieSubalgebra}\), and \(\texttt{LinearMap.baseChange}\). Derive differential injectivity from the finite actual kernel. Use \(\texttt{complexificationPart_baseChange}\) to identify the preimage and prove complex injectivity. No independent coroot lifts or independent Lie action are assumed. Home: \(\texttt{unitary_shimura.compact_cartan_pullback}\). |
-| Fixed part of the original Cartan | For the original covering preimage of the fixed subgroup, its projection differential maps the inverse image of an ambient real Cartan isomorphically onto that Cartan's intersection with the fixed Lie algebra. | Reuse \(\texttt{range_mfderiv_preimage_cartanFixedSubgroup}\), finite-kernel differential injectivity, and the existing Lie subalgebra comap and intersection. The resulting Lie isomorphism has the actual differential as its underlying map. No equality of tangent images or substitute compact Cartan is assumed. Home: \(\texttt{unitary_shimura.covered_fixed_cartan}\). |
-| Negative-root generation from a highest-weight vector | If a Lie algebra is the sum of a negative subalgebra and a subalgebra preserving a nonzero vector's line, then in an irreducible module the negative subalgebra generates the whole module from that vector. For a highest-weight vector, the preserving subalgebra is the Cartan plus the positive root spaces. | Use the existing \(\texttt{LieSubmodule.lieSpan}\) and \(\texttt{LieModule.IsIrreducible}\). Prove invariance under the complementary subalgebra by induction on negative actions and the Lie module identity. The conclusion is generation, not a definition of highest weight by the desired weight inequalities. Home: \(\texttt{unitary_shimura.highest_weight_lowering}\). |
+| Original compact-type highest-weight theorem | For the original central double cover of a connected split reductive real algebraic group, the level for every normalized family of the original split Cartan is characterized by the prescribed compact highest weight of every irreducible identity-component constituent and the literal componentwise coroot set; all tested pairings are half-integral and the criterion is constituent independent. | Construct the original normalized family using the existing original algebraic-group theorem. Derive the component representatives, periods, actual identity-component projection, maximal-torus centralizer and prescribed positive-base element from existing constructions. Apply the original reductive connected highest-weight theorem and the original normalized constituent transfer. Transfer the level to every other original normalized family by ambient reductive generator sign uniqueness and injectivity of the unchanged covering differential. Keep all geometric and spectral comparisons inside the proof. Home: $`\texttt{unitary_shimura.highest_weight_level}`$. |
+| Original covered compact identity component | The original covered compact identity component has the inherited open Lie structure; its original projection is smooth, has finite kernel and has differential range the full original fixed algebra. Original normalized rotations retain their period and projected generator when restricted to it. | Use the existing open-subgroup differential equivalence, the original fixed-subgroup differential range and the unchanged original covering projection. Restrict the actual rotation curves, retaining their pointwise original values and normalized derivative. Home: $`\texttt{unitary_shimura.original_cover_identity_root_data}`$. |
+| Original reductive highest-weight application | On the original connected compact source, the literal original reductive test set gives the prescribed highest-weight criterion and half-integrality for the original normalized rotations. | Pull the literal ambient set back through the actual compact differential. Derive its finiteness, negation symmetry, imaginary directions, normalizer invariance and both adjoint comparisons from the drafted original-group results. Apply the reductive prescribed highest-weight theorem with the original four-pi periods. Only the final original double-cover constituent construction remains outside this theorem. Home: $`\texttt{unitary_shimura.original_reductive_highest_weight}`$. |
+| Prescribed highest-weight comparison in the reductive ambient algebra | The prescribed highest-weight norm criterion and half-integrality application apply unchanged when the original ambient algebra is reductive with split center. | Factor only the codomain of the original compact differential through the actual derived ideal. The Cartan inverse image and actual group remain unchanged. Apply the existing semisimple comparison with the proved original fixed range and centralizer identities, then rewrite the identical inverse-image Cartan. Home: $`\texttt{unitary_shimura.reductive_prescribed_highest_weight_level}`$. |
+| Original reductive Cartan normalizer | Normalizing the compact inverse image of the prescribed original fundamental Cartan forces the original compact adjoint action to normalize the whole original reductive Cartan. | Use the original differential and its full fixed range to identify the compact Cartan image. Its normalizer preserves that image. The already drafted reductive centralizer characterization, with the original split center retained, recovers the whole fundamental Cartan. Home: $`\texttt{unitary_shimura.reductive_compact_normalizer}`$. |
+| Geometry of the literal reductive test set | The original reductive tested coroot set lies in the prescribed complex Cartan, consists of imaginary multiples of its original fixed real part, and is preserved by the original connected compact Cartan normalizer. | Use the actual component inclusions for Cartan membership. Use the complete original reductive comparison for imaginary fixed representatives. Restrict each original connected compact adjoint action to the original component via its actual ambient image ideal and apply literal component coroot-set invariance. Home: $`\texttt{unitary_shimura.original_reductive_test_set_geometry}`$. |
+| Complete original reductive comparison | The literal global component coroot union compares in both directions with every original normalized split generator under the original connected compact group. | Restrict the original normalized homomorphisms to the actual derived ideal and then to their unique original simple ideals. Apply the original component inclusion comparison and take the original union through the unchanged inclusions. Retain the actual original root bijection for the return direction. The final transport is an elementary assertion about sets and maps: equal inclusions, compatible generators, root coverage and the two established comparisons give both conclusions by transitivity of equality. Prove this assertion for arbitrary index sets, then apply it to the original maps; no new group or geometric assumption is introduced. No root-component support, coordinates or comparisons are added as hypotheses. Home: $`\texttt{unitary_shimura.original_reductive_level_comparison}`$. |
+| Original component comparisons through the derived inclusion | The literal coroot set in an original simple ideal of the derived algebra compares with that ideal's unchanged normalized generators under actual original compact adjoint actions. | Use its actual ambient image ideal and original inclusion equivalence. Transport the split Cartan, fundamental Cartan, restricted involution and original homomorphisms through that equivalence. Apply the complete original-ideal comparison, then return through the same actual complexified inclusion. Home: $`\texttt{unitary_shimura.original_component_inclusion_comparison}`$. |
+| Existing complexification on Lie isomorphisms | Complex scalar extension carries an original real Lie isomorphism to its complex Lie isomorphism, and commutes with the image of an original real Cartan. | Generalize the existing `complexificationLieEquiv` and its tensor formula from an automorphism to a source-target Lie isomorphism. Generalize the existing Cartan image theorem in the same manner; retain the same names, scalar extension map and definitions. No duplicate scalar-extension object is introduced. These generalized declarations remain unverified until the final batch. Home: $`\texttt{unitary_shimura.highest_weight_spectral_comparison}`$. |
+| Root transport through an original ideal inclusion equivalence | A Lie isomorphism between original Cartan pairs carries their original root pairing, canonical coroots, lengths and involution signs to one another. | Extend the existing Cartan root transport from an automorphism to an isomorphism with possibly different source and target Lie algebras. Build the actual index bijection from transported nonzero root vectors, and use the actual restricted Cartan map and its inverse dual for the root-pairing equivalence. For two intertwined automorphisms, transport each scalar action using this same root-space equivalence, linearity and injectivity of the actual isomorphism; retain the same root-index bijection and every scalar. This identifies original derived-ideal and ambient-ideal inclusions within proofs. Home: $`\texttt{root_data.lie_equiv_cartan_roots}`$. |
+| Restriction of the original normalized root family | The original normalized split root homomorphisms restrict to the unique original simple ideals supporting their roots; every component root occurs. | Use the actual ideal root embedding and its original root-space equality. The original E vector is in that ideal, the original F vector is minus its involution image, and H is their bracket. Restrict the unchanged homomorphism to that ideal. Prove coverage by restricting a nonzero original root vector and using the complementary Cartan projections. Home: $`\texttt{unitary_shimura.original_component_root_family}`$. |
+| Complete original component comparison | For each original split simple ideal, the literal component tested coroot set and the original normalized split generators have the same original compact conjugacy classes up to sign in both directions. | Apply the actual finite irreducible classification and the original prescribed Cartan type and length bridge. Derive the even-B/C/F4 long families, the odd-B coordinates, and the G2 predicates. At the complex G2 Cartan, derive irreducibility directly: a nonzero reflection-invariant subspace contains a simple root because the simple coroots span the dual; the nonzero Cartan pairings then force both simple roots into it. Apply the original-group comparisons in each case. No comparison, irreducibility, coordinate, or family hypothesis is added to this theorem. Home: $`\texttt{unitary_shimura.original_ideal_level_coroot_comparison}`$. |
+| Original root support in a simple ideal | Every nonzero root space of a split Cartan in a semisimple algebra belongs to one and only one original simple ideal. | Project an actual nonzero root vector onto complementary original ideals. Each nonzero projection is in the same one-dimensional original root space, and therefore contains that root space. Some atomic projection is nonzero because the atomic ideals span the whole algebra; distinct atoms are disjoint. Home: $`\texttt{root_data.root_simple_ideal}`$. |
+| Original derived ideal inclusions | Each original ideal of the derived algebra of a reductive algebra is an ideal of the ambient algebra through the same inclusion. | Its actual image submodule is bracket stable: decompose the ambient vector into its central and derived parts. The image Lie ideal and its canonical inclusion equivalence are bridge constructions, not alternative definitions of a component. Home: $`\texttt{unitary_shimura.original_derived_ideal_inclusions}`$. |
+| Exceptional original ideal comparisons | In odd B and G2, every original normalized split generator is conjugate up to sign to a noncompact imaginary coroot at the prescribed Cartan, and every such coroot is conjugate back. | A spanning strongly orthogonal family supplies each root length. Realize its Cayley coroots by the original compact ideal Cartan conjugacy and original Weyl transport. For the converse use the intrinsic G2 triple or, in odd B, the original compact difference-root reflection. No group or cover of an individual ideal is substituted. Home: $`\texttt{unitary_shimura.original_ideal_exceptional_comparisons}`$. |
+| Original compact reflection inside an ideal | The reflection in a compact imaginary root of an original ideal is induced on its prescribed complex Cartan by an element of the original connected compact group. | Normalize the actual compact root triple inside the ideal. Lift its fixed real vector through the original compact differential, apply the original cubic adjoint formula to real and imaginary parts, and identify the canonical coroot reflection. Home: $`\texttt{unitary_shimura.original_ideal_compact_root_reflection}`$. |
+| Pure exceptional root calculations | A split G2 Cartan admits a spanning strongly orthogonal family meeting both root lengths, and every G2 noncompact imaginary coroot supplies a real normalized triple with a one-dimensional upper eigenspace. | Reuse the existing embedded G2 roots, coroot pairings and original root-space normalization arguments. These are intrinsic Lie algebra assertions, preceding the original group realization. Home: $`\texttt{unitary_shimura.exceptional_ideal_root_geometry}`$. |
+| Literal reductive tested coroot set | The original reductive tested coroot set is the union, over the original simple ideals of the original derived ideal, of the canonical coroots selected by the original component rule, included in the original ambient complexified algebra. | Use the actual atomic ideals, the prescribed Cartan intersections, the actual restricted Cartan involutions, and arbitrary auxiliary bases of those same component root systems. Include through the original ideal and derived inclusions, complexified by the existing linear base change. Finiteness of the atomic-ideal index follows from independent nonzero vectors in the finite-dimensional derived algebra. No replacement root datum, component product group, or global length convention is introduced. Home: $`\texttt{unitary_shimura.reductive_level_coroot_set}`$. |
+| All-long families from the original classified type | A splitting Cartan of type even B, C or F4 has a strongly orthogonal all-long family whose original normalized compact generators have self-centralizing span. | Obtain the standard root coordinates and the original canonical-form identities from the original Cartan type. Apply the existing standard long-family construction with those proved conclusions. The family and coordinate identities are not assumptions. Home: $`\texttt{unitary_shimura.classified_long_root_families}`$. |
+| Cartan type and lengths at the original prescribed ideal Cartan | The splitting real Cartan and the prescribed fundamental complex Cartan in an original ideal have the same Cartan type and canonically matched root lengths. | Form the pure fundamental Cayley Cartan of one maximal original root. Use the original compact ideal Cartan conjugacy to reach the prescribed Cartan, compose the actual complex automorphisms, and apply the proved real-to-complex Cartan-type and root-length comparisons. Home: $`\texttt{unitary_shimura.original_ideal_cartan_type}`$. |
+| Compact-short-coroot converse in an original ideal | In a non-G2 component with the constructed self-centralizing all-long family, every compact strictly short imaginary coroot at the prescribed fundamental Cartan is conjugate up to sign to an original normalized split generator by the original compact group. | Pull the root back to the original simultaneous Cayley Cartan using its actual root-pairing equivalence. Apply the existing pure signed-half-bracket description there and the original ideal quarter rotation. Compose with the original ideal Cartan conjugacy and retain the same root length. Home: $`\texttt{unitary_shimura.original_ideal_short_coroot}`$. |
+| Short-generator comparison in an original ideal | In a non-G2 component admitting the constructed self-centralizing all-long family, every prescribed strictly short split generator is conjugate up to sign to a compact strictly short imaginary coroot at the prescribed fundamental Cartan, by the original compact group. | Apply the existing pure Lie-algebra Cayley short-string construction inside the original ideal. Use the original compact ideal quarter rotation and equal-length Weyl transport, then the original ideal Cartan conjugacy. Compose the same original compact elements and their actual ideal adjoint restrictions. Home: $`\texttt{unitary_shimura.original_ideal_short_generator}`$. |
+| Long generator-coroot comparisons in an original ideal | The original compact group conjugates every normalized long split generator to a noncompact long imaginary coroot at the prescribed fundamental Cartan of the same original ideal. It conjugates every such coroot back to an original split generator up to sign. | Form the existing pure Lie-algebra Cayley Cartan and normalized long-root triples intrinsically in the original ideal. Use the original-group ideal Cartan conjugacy and noncompact split conjugacy, then the original root and coroot transport and normalized-triple uniqueness. Every ideal automorphism in the conclusions is the actual restriction of an original compact adjoint action. Home: $`\texttt{unitary_shimura.original_ideal_long_coroot_comparison}`$. |
+| Noncompact ideal vectors and the original split Cartan | The original connected compact group conjugates every anti-fixed vector of an original ideal into its prescribed split Cartan. | Optimize the original ambient Killing pairing against a regular element of the original ideal Cartan over the compact image of the original group. The actual differential range supplies all fixed exponentials. Ambient fixed Killing negativity follows through the original derived ideal. Connected adjoint invariance retains the original ideal, so the intrinsic regular-centralizer identity gives membership in the original ideal Cartan. Home: $`\texttt{unitary_shimura.original_ideal_split_conjugacy}`$. |
+| Original real and complex Cartan types | The original splitting real Cartan and every original complex Cayley transport of its complexification have the same Cartan type, for arbitrary auxiliary bases. | Apply the integral-pairing transport theorem to the existing real-to-complex Cayley root bijection, retaining its original pairings. Apply it to the inverse bijection for the converse and use base independence. No comparison of Cartan types is added as a hypothesis. Home: $`\texttt{unitary_shimura.split_complex_cartan_type}`$. |
+| Cartan type across characteristic-zero coefficient fields | Let a prescribed base of a finite reduced crystallographic root system have Cartan type $`t`$. A bijection to another such root system preserving every integral Cartan pairing transports this base to a base of the same type $`t`$, even when the characteristic-zero coefficient fields differ. | Use the stated Cartan type to obtain the nonzero determinant of the original integral Cartan matrix and hence independence of the transported simple roots and coroots. Transfer positive integral root and coroot expressions through their common integral pairing coordinates; perfect pairing and spanning make the target coordinate map injective. Apply this to the existing original real-to-complex Cayley root bijection after the original simple component has been classified. This clarification records the actual auxiliary hypothesis; it adds no hypothesis to the highest-weight theorem. Home: $`\texttt{root_data.cartan_type_integral_pairing_transport}`$. |
+| Literal component test sets under original Cartan conjugacy | An original Cartan conjugacy commuting with the involution carries the literal component tested coroot set onto the corresponding original tested coroot set, independently of both auxiliary ambient bases. | Use the actual root-pairing equivalence to preserve the odd-B and G2 exceptional cases. Use the original root-space signs and canonical lengths for the nonexceptional alternatives, and the original coroot transport for the image equality. Home: $`\texttt{unitary_shimura.highest_weight_tested_root_transport}`$. |
+| Original Cartan transport as a root-pairing equivalence | An actual Lie automorphism carrying one prescribed complex Cartan to another induces an equivalence of their original root pairings, with its actual root-space, coroot, length and involution-sign identities. | Use the actual restricted Cartan linear equivalence, its inverse dual map on weights, and its inverse on coweights. The existing root-space transport identifies the index equivalence; a nonzero root vector proves the required weight-evaluation identity. No independent Cartan-type identification is assumed. Home: $`\texttt{root_data.cartan_root_pairing_transport}`$. |
+| Weyl transport of original normalized ideal generators | The original connected compact group realizes a split root reflection on every prescribed normalized generator in an original ideal, up to sign. The same holds for every split Weyl element and for any pair of roots of equal length in an irreducible component. | Use the already constructed original compact ideal reflection, its commutation with the involution, and uniqueness of the normalized homomorphism for the transported original root. Compose original group elements along the existing Weyl-group generation theorem. Apply the existing equal-length Weyl-orbit theorem. Home: $`\texttt{unitary_shimura.original_ideal_weyl_transport}`$. |
+| Original compact rotations and reflections in an ideal | A fixed vector in an original ideal exponentiates through the actual differential of the original connected compact group. Its original adjoint action satisfies the cubic trigonometric formula on that ideal and realizes the split root reflection. | Lift the same fixed vector through the original differential range, use exponential naturality in the unchanged ambient group, and apply the existing ambient adjoint cubic formula. Restrict its original adjoint automorphism to the ideal using connected ideal invariance. Obtain the root-reflection formula from the original normalized sl2 triple. Home: $`\texttt{unitary_shimura.original_ideal_compact_rotations}`$. |
+| Fundamental Cartans inside an original ideal under the original compact group | The original connected compact group conjugates two fundamental Cartans in an original invariant ideal whenever its actual differential covers the full fixed algebra. | Apply the existing ambient compact adjoint variational theorem to the intersection of that ideal with the actual fixed algebra. Connected adjoint invariance and the original exponential naturality supply the two action hypotheses. Intrinsic ideal Killing negativity supplies positivity. Restrict the resulting original adjoint automorphism to the same ideal and take centralizers there. No Lie group or covering for the ideal is introduced. Home: $`\texttt{unitary_shimura.compact_ideal_cartan_conjugacy}`$. |
+| Original ideals under connected adjoint actions | The image of a connected Lie group under a smooth homomorphism acts by the original adjoint action preserving every ideal of the original target Lie algebra. | In a faithful finite-dimensional smooth realization, exponentiating a commutator-stable subspace preserves it: the endomorphism exponential series stays in the closed subspace, and the existing differential equation identifies it with conjugation. Transfer through the injective original differential. Connected generation by exponentials then proves ideal preservation for the original homomorphism. No simple-ideal Lie group is assumed or constructed. Home: $`\texttt{unitary_shimura.connected_adjoint_ideals}`$. |
+| Fundamental Cartan conjugacy in the original reductive group | The identity component of the original fixed subgroup conjugates two prescribed fundamental Cartans even in the presence of a split center. | Apply the existing compact adjoint conjugacy theorem on the same original group. The original Killing form is negative on its fixed Lie algebra because that algebra lies in the actual derived ideal. Transfer the centralizer characterization through the center-plus-derived decomposition, retaining every original central direction. No Lie group for an individual simple ideal is introduced. Home: $`\texttt{unitary_shimura.reductive_fundamental_cartan_conjugacy}`$. |
+| Negation of the literal original tested coroots | Opposite imaginary roots have the same compact or noncompact sign. Negation preserves the literal component test roots and sends every tested coroot to another tested coroot. | Use the nondegenerate Killing pairing of opposite one-dimensional root spaces. An automorphism with eigenvalue epsilon on one root space has eigenvalue epsilon inverse on the opposite root space; epsilon is 1 or minus 1 here. The canonical lengths of opposite roots agree, and their canonical Lie coroots are negatives. Home: $`\texttt{unitary_shimura.highest_weight_tested_root_negation}`$. |
+| Prescribed highest-weight application of the actual adjoint comparisons | For the original connected compact representation, two-sided adjoint comparison with normalized rotations of period four pi turns the actual spectral level into the prescribed highest-weight inequalities and proves half-integrality. | Combine the existing actual-weight spectral comparison and period theorem with the prescribed compact highest-weight bound. Derive real weight evaluations from the proved half-integral formula. The two adjoint comparisons remain explicit hypotheses of this auxiliary application; they must still be proved for the literal componentwise coroot set before this can witness the original theorem. Home: $`\texttt{unitary_shimura.prescribed_highest_weight_level_comparison}`$. |
+| Roots and coroots of the original complementary ideals | A root of the prescribed Cartan intersected with an original ideal extends by zero on the complementary Cartan. Its ambient root space is the image of its original root space, and its canonical ambient coroot is the same ideal coroot under inclusion. | Construct the Cartan projection from the original complementary-ideal addition equivalence. Define no new root system. Construct the corresponding existing ambient root from its nonzero root space; identify root spaces by the bracket equations and one-dimensionality. Transport an actual root sl2 triple through the original ideal inclusion to identify canonical coroots. Home: $`\texttt{root_data.ideal_cartan_roots}`$. |
+| Root lengths and the G2 distinction from the classified type | In a finite irreducible root system of simply laced Cartan type every root has the same length. Cartan type G2 is equivalent to the existing G2 predicate, and every other valid type satisfies the existing not-G2 predicate. | Use the connected graph of the original base Cartan matrix. Symmetry makes adjacent simple-root lengths equal; a path gives equality for all simple roots, and the existing Weyl-orbit theorem gives equality for all roots. Reuse Tau Ceti's rank-two equivalence for G2 and uniqueness of the valid classified type. Home: $`\texttt{root_data.classified_root_lengths}`$. |
+| Canonical coordinate recognition from the original Cartan type | An original real root system with a base of type B, C, or F4 admits the corresponding standard coordinate basis, orthogonal for its own canonical form and of common positive squared length. Even and odd B ranks admit the pair-indexed bases used in the conjugacy theorems. | Obtain the root-pairing equivalence to the existing real integral datum from equality of Cartan types. Transport the proved coordinate basis through its inverse weight equivalence. Derive the canonical-form identities from the root-set equality. Reindex the B bases by the actual finite-set equivalences; retain the same vectors and form. Neither an independent coordinate isomorphism nor a form identity is an assumption. Home: $`\texttt{root_data.standard_type_coordinates}`$. |
+| Classical coordinates of the existing F4 root datum | The real extension of the existing integral F4 root datum has precisely the signed coordinate roots and half-sums in a basis of four vectors. | Use the explicit linear equivalence from standard coordinates to the existing fundamental-weight coordinates. Its inverse and the forty-eight root identities are proved by exact rational algebra. The finite root list is the original upstream root embedding, not an experimental approximation. Home: $`\texttt{root_data.f4_root_datum_coordinates}`$. |
+| Classical coordinates of the existing B and C root data | The real extensions of the existing integral B and C root data have precisely the standard signed-coordinate root sets. | The integral classical weights, cast entrywise to the real field, are the basis vectors. Their existing coweights prove linear independence by the dot product; the existing integral root enumerations prove equality with `rootSetB` and `rootSetC`. No additional root datum, coordinate-recognition hypothesis, or invariant-form hypothesis is introduced. Home: $`\texttt{root_data.classical_root_datum_coordinates}`$. |
+| Real realizations of the existing integral coordinate root data | Entrywise extension of an integral root datum on two standard lattices to a characteristic-zero field is a root system when the transported base has as many simple roots as the coordinate dimension. Its Cartan type is unchanged; bounded Cartan integers supply reducedness for B, C, and F4. | Use `TauCeti.rootPairingBaseChange` and `TauCeti.rootPairingBaseChangeBase` without defining another root datum or scalar extension. Prove spanning from independence of the transported simple roots and coroots and their exact cardinality. Apply the existing same-Cartan-type equivalence theorem to obtain an equivalence from the original root system to this actual field extension. No spanning of the full integral weight lattice is assumed. Home: $`\texttt{root_data.coordinate_root_datum_base_change}`$. |
+| The original componentwise imaginary-root test set | In one irreducible component, the level test set consists of all noncompact imaginary roots in odd B and G2, and of noncompact long imaginary roots together with compact strictly short imaginary roots otherwise. Both signs are included by taking all roots satisfying these predicates. | Define imaginary roots by vanishing on the anti-fixed part of the original Cartan, and compactness/noncompactness by the actual involution on the original root space. Recognize the component type with the existing `TauCeti.HasCartanType`, allowing a base only to read its usual Cartan matrix. Use the canonical root length within that component; strict shortness means existence of a longer root. Prove independence of the auxiliary ambient root base. The reductive set is the union over the original simple components, never a length comparison across components. Home: $`\texttt{unitary_shimura.highest_weight_tested_roots}`$. |
+| Reuse of the finite irreducible root-system classification | Every finite irreducible reduced crystallographic root system over a characteristic-zero domain has a unique valid Dynkin type, read from the Cartan matrix of any base. The type is independent of the base and invariant under root-pairing equivalence. | Reuse `TauCeti.DynkinType`, `TauCeti.HasCartanType`, `TauCeti.existsUnique_dynkinType`, and their existing base-change and isomorphism results. Preserve the selected upstream source namespace and Apache license, pinned at `2b5dd6bd4220e96206255421178d4f5b51d963a0`. Add only absent dependency sources to the existing external package; preserve existing vendored files. The new dependency sources and local application remain unverified until the whole proof draft is ready. Do not introduce a replacement classification predicate or assume an independent coordinate isomorphism in the final theorem. Home: $`\texttt{root_data.irreducible_root_system_classification}`$. |
+| Canonical forms in the original standard root coordinates | If the original root set has the standard coordinate form of type B, C, or F4, every invariant root-positive form makes those coordinates orthogonal with one common positive squared length. | Use the existing coordinate root sets and the existing finite-spanning-set uniqueness theorem for root reflections. Signed coordinate changes and coordinate swaps preserve each literal root set. Consequently they are the corresponding actual root reflections, whose invariance forces the stated bilinear identities. Apply this to the original canonical `posRootForm`; orthogonality and the common positive constant are conclusions, not additional recognition hypotheses. Home: $`\texttt{root_data.canonical_coordinate_root_form}`$. |
+| The prescribed Cartan in the original simple ideals | A Cartan of a semisimple Lie algebra splits under its actual complementary-ideal projections. Each intersection is a Cartan of that original ideal. A Cartan involution preserves the ideals, and its fixed part and self-centralizing condition split under the same projections. | Bundle the existing `Submodule.prodEquivOfIsCompl` as a Lie equivalence using commutation of disjoint ideals. Obtain the projections from the existing product Lie homomorphisms. Prove their Cartan preservation from the original Cartan's abelianness and self-normalization. Derive the actual fixed decomposition and componentwise centralizer condition. Keep the original ambient and covering groups; no independent maximal torus or fundamental Cartan is chosen on a component. Home: $`\texttt{unitary_shimura.cartan_ideal_decomposition}`$. |
+| Cartan involutions on the original simple ideals | A Cartan involution of a finite-dimensional real semisimple Lie algebra preserves every simple ideal, hence every ideal. Its restriction to each ideal is again a Cartan involution for the intrinsic Killing form. | Use the existing `LieIdeal`, its atom predicate, the ideal order isomorphism induced by the original Lie equivalence, and the existing semisimple atomic decomposition. Disjoint ideals are Killing-orthogonal because the two adjoint endomorphisms have zero composite. Positivity excludes a permutation of distinct simple ideals. Use the actual inclusion and `LieIdeal.killingForm_eq` for restriction; no independent simple factors or product decomposition of the original group are assumed. Home: $`\texttt{unitary_shimura.cartan_involution_ideals}`$. |
+| The prescribed maximal torus in the reductive compact Cartan | The Lie algebra of the prescribed maximal torus is the actual inverse image of the fundamental Cartan. Maximality among closed connected abelian subgroups implies the required self-centralizing fixed-part property, including a reductive ambient algebra with split center. | Use the same original torus inclusion differential and literal equality of its range with the inverse-image Cartan. The centralizer proof uses the already proved one-parameter maximality theorem and injectivity of the original compact differential; ambient Killing nondegeneracy is unnecessary. Apply the actual derived-ideal reduction only afterwards to obtain the compact Cartan and its original root system. Home: $`\texttt{unitary_shimura.prescribed_torus_compact_roots}`$. |
+| Compact root geometry for the original reductive ambient algebra | The inverse-image compact Cartan, its original root system, prescribed-base element, and actual compact reflection representatives remain valid for a reductive ambient algebra with split center. | Apply the codomain restriction of the actual compact differential to the actual derived ideal. Use its proved equality of Cartan inverse images and its transferred self-centralizing condition. Apply the semisimple fixed-Cartan, root-system, and reflection theorems there, then return their conclusions for the unchanged original compact Cartan and group. No semisimplicity of the full original reductive algebra is assumed. Home: $`\texttt{unitary_shimura.reductive_compact_root_geometry}`$. |
+| The actual compact differential in the derived ideal | If a reductive real Lie algebra has an involution acting by minus one on its center, its fixed algebra lies in its actual derived ideal. An injective compact differential onto the fixed algebra consequently factors through that derived inclusion, with the same Cartan inverse image and the corresponding self-centralizing fixed part. | Use the existing central-radical decomposition, `derivedSeries`, `derivedLieEquiv`, the original `LieHom`, and the actual ideal inclusion. Construct only its uniquely determined codomain restriction. Preserve its underlying map, all original normalized generators, and its complexification. Derive the center hypothesis from a prescribed split Cartan negated by the involution. No product decomposition of the original covering group is introduced. Home: $`\texttt{unitary_shimura.compact_differential_derived_ideal}`$. |
+| Prescribed-base highest-weight bounds in the actual compact group | For a connected smooth irreducible compact representation, an imaginary finite negation-stable set invariant under the actual Cartan normalizer satisfies the weight-norm criterion for the prescribed highest weight. | Construct the reflection representatives and their common positive functional from the original compact root triples and the prescribed base element. Prove real root evaluations on imaginary Cartan directions from the negative ambient Killing pullback. Derive subtraction for the given highest vector. Only finiteness, the literal set invariance, and real representation-weight evaluations remain properties of the tested set; no separate reflection or dominance assumptions occur. Home: $`\texttt{unitary_shimura.prescribed_compact_highest_weight_bounds}`$. |
+| The prescribed compact positive base | A base of the root system indexed by the original Cartan roots determines exactly the positive adjoint root spaces. Every usual highest-weight vector for their sum has weight subtraction by those prescribed positive roots. | Retain `LieSubalgebra.root`, its original root functionals, `RootPairing.Base.IsPos`, the existing positive root subalgebra, and `IsHighestWeightVector`. Prove equality of the positive root sets and sums from the compatible height element, derive regularity, and apply the established triangular sums and highest-weight subtraction theorem to the prescribed highest weight. No subtraction condition is added to the definition of highest weight. Home: $`\texttt{unitary_shimura.prescribed_compact_positive_base}`$. |
+| The actual compact Cartan normalizer | The normalizer of a specified complexified compact Cartan consists of the original group elements whose actual complex adjoint maps carry that Cartan onto itself. | Define the existing `Subgroup` with carrier equal to this literal map equality. Prove its group laws from the actual adjoint identity, product, and inverse laws. Its inclusion supplies the preservation hypothesis of the existing normalizer adjoint homomorphism. Home: $`\texttt{unitary_shimura.actual_compact_cartan_normalizer}`$. |
+| The original compact root system and its prescribed base | The actual compact inverse-image Cartan has its reduced crystallographic root system on the span of its original root functionals, paired with its actual derived Cartan. Every prescribed base of that system admits a compatible regular element of the original Cartan. | Derive central radical of the actual compact complexification, apply the characteristic-zero original-root restriction theorem, and retain both original root labels and actual derived coroot vectors. Apply the embedded-base height theorem through the actual root-span inclusion. No supplied root-system recognition, independent regular element, or intrinsic compact Killing hypothesis is used. Home: $`\texttt{unitary_shimura.compact_root_system_and_base}`$. |
+| Complexification of the original reductive Lie algebra | A finite-dimensional real Lie algebra with central radical has complexification with central radical. Its complex derived ideal is the actual scalar extension of its real derived ideal, whose intrinsic Killing form remains nondegenerate. Apply this to the actual compact fixed-image algebra. | Use `derivedSeries_baseChange`, the existing scalar-extension Lie homomorphism of the original derived inclusion, injectivity of its scalar extension, the actual range Lie equivalence, and `isKilling_complexification`. No new reductivity predicate or replacement derived algebra is introduced. Home: $`\texttt{unitary_shimura.complexified_reductive_lie_algebra}`$. |
+| The root system of the original reductive Cartan over characteristic zero | Restriction identifies the nonzero roots of the original Cartan with the roots of its actual derived Cartan. The original root span is paired with that derived Cartan, giving its reduced crystallographic root system with the original root labels. | Generalize the existing real derived-Cartan restriction and root-span proofs to a field of characteristic zero without changing the real declarations or the original inclusions. Reuse `IsKilling.rootSystem` on the actual derived ideal and transport by the original root and root-span equivalences. Home: $`\texttt{unitary_shimura.reductive_cartan_root_system}`$. |
+| Positive evaluation for a base in an embedded root space | A prescribed base in a root space linearly embedded in the dual of a finite-dimensional Cartan admits an element at which every embedded root evaluates to its integer height. | Compose the existing base's independent simple roots with the original injective linear embedding, extend the value one, and use finite-dimensional biduality. The root space may be a proper subspace of the original Cartan dual. Home: $`\texttt{root_data.embedded_base_cartan_element}`$. |
+| Central radical of the actual compact Lie algebra | A negative definite invariant real bilinear form makes every solvable ideal central. The actual compact algebra represented injectively in a semisimple fixed algebra has such a form by ambient Killing pullback, hence has central radical without an intrinsic Killing nondegeneracy assumption. | Use the original `derivedSeriesOfIdeal`, `IsSolvable`, `radical`, and `HasCentralRadical`. If an ideal's derived ideal is central, invariant-form negativity first makes the ideal abelian and then central. Descend its terminating derived series. Apply this to the actual Killing pullback through the original map. Home: $`\texttt{unitary_shimura.compact_lie_central_radical}`$. |
+| A Cartan element for a prescribed simple-root base | For a root pairing whose roots are complex linear functionals on a finite-dimensional space, a prescribed usual base admits an element at which each simple root is one and every root evaluates to its integer height. Hence all root evaluations are real and nonzero, and their positive signs agree with the prescribed positive roots. | Use the existing `RootPairing.Base`, its integer root expansion and height, the existing extension of a functional from a linearly independent family, and finite-dimensional bidual evaluation. The roots need not span the full dual, so central directions are allowed. No new positive-system definition or independent regular-element hypothesis is introduced. Home: $`\texttt{root_data.positive_cartan_element_of_base}`$. |
+| One-parameter subgroups centralizing a maximal connected abelian subgroup | A continuous one-parameter subgroup which centralizes a connected abelian subgroup lies in that subgroup if it is maximal among connected abelian subgroups. The same conclusion holds for maximality among closed connected abelian subgroups. | Use the image of the product of the original subgroup with the real one-parameter group, its connectedness, and its commutativity. For closed maximality, take the existing topological closure and its commutative group structure. Do not introduce a replacement definition of a maximal torus. Home: $`\texttt{unitary_shimura.maximal_connected_abelian_one_parameter}`$. |
+| Self-centralization from the original torus inclusion | The actual inclusion differential of a connected abelian Lie subgroup maximal among closed connected abelian subgroups has self-centralizing image. A smooth finite-kernel linear realization of the ambient group suffices. | Use connected generation by exponentials, the finite-kernel adjoint exponential formula, maximal connected abelian subgroup membership, and smooth cancellation for the actual inclusion. Differentiate the resulting original subgroup-valued exponential curve to prove membership in the actual differential image. No independent self-centralizing assertion or replacement Lie algebra is assumed. Home: $`\texttt{unitary_shimura.maximal_torus_lie_centralizer}`$. |
+| Ambient Cartan preservation by the original compact normalizer | If the original compact adjoint action normalizes the complex inverse-image Cartan, its projection normalizes the original ambient fundamental Cartan and its complexification. The ambient adjoint action commutes with the Cartan involution. | Use the original compact projection, its actual differential, the proved fixed tangent range, and the adjoint differential naturality theorem. Descend complex normalization to the real Cartan by real parts and equality of dimensions. Apply the fundamental-Cartan centralizer theorem to its fixed part. Derive commutation by differentiating the original involution at the actual projected group element. Home: $`\texttt{unitary_shimura.compact_normalizer_ambient_cartan}`$. |
+| Fundamental Cartan normalizers and imaginary root signs | A Lie automorphism preserving the fixed part of a fundamental real Cartan preserves the full Cartan. A complex Cartan transport commuting with the involution preserves the scalar by which that involution acts on each root space, as well as coroots and canonical root lengths. A normalizing automorphism therefore preserves both the noncompact-coroot set and the union of noncompact maximal-length coroots with compact strictly shorter coroots. | Apply the established characterization of the fundamental Cartan as the centralizer of its fixed part. Reuse the actual Lie equivalence and the existing root equivalence for complex Cartan transport. Prove both directions of root-space sign preservation using the original equivalence and its inverse. Express the two tested sets using the existing root spaces, coroots, and canonical root lengths; no new normalizer, root system, or imaginary-root predicate is defined. Home: $`\texttt{unitary_shimura.fundamental_cartan_normalizer}`$. |
+| Compact-root reflections in the original group | For an ordinary compact root with the normalized conjugate triple, exponentiating pi times the real part of the positive root vector gives its reflection on the whole complex Cartan. The element belongs to the original identity component and normalizes the same Cartan. A Cartan element positive on a specified family of roots gives one real linear functional positive on all the constructed coroots. | Use the actual `lieGroupExp`, the existing finite-kernel cubic adjoint formula, the ordinary root-space identities, and `complexificationLieEquiv`. Derive the cubic identity from the normalized rank-one brackets. The actual semisimple fixed-algebra application obtains the triples and positive coroot pairing from the previous construction, so no root-reflection representative is supplied independently. Take the real part of the actual ambient Killing pullback paired with the positive Cartan element for the common functional. Home: $`\texttt{unitary_shimura.compact_root_reflection}`$. |
+| Reality and conjugation of compact Cartan roots | A negative definite symmetric invariant real form makes the eigenvalues of every real adjoint operator purely imaginary. Ordinary root vectors for the complexification of a real Cartan are carried to opposite ordinary root vectors by real conjugation. Apply this to the restricted ambient Killing form through the original injective fixed-algebra map. | Use the existing `LinearMap.BilinForm`, `lieInvariant`, ordinary `LieModule.weightSpace`, and real and imaginary part maps on the existing complexification. Prove the real-part vanishing by the two real component equations and skew-adjointness. Extend the opposite-weight identity from real Cartan vectors by the existing scalar-extension linear-map theorem. No intrinsic compact Killing hypothesis or replacement conjugation is introduced. Home: $`\texttt{unitary_shimura.compact_cartan_root_reality}`$. |
+| Normalized triples for compact Lie algebra roots | For every nonzero root of the actual compact Cartan, choose a nonzero root vector E and its negative real conjugate F. Their bracket belongs to the zero root space. The restricted negative real form makes the bracket nonzero and its root value positive. A common positive real rescaling gives a normalized rank-one triple and the positive coroot-pairing identity. | Use the original root spaces and the actual complexification of the inverse-image Cartan, ordinary root-space equality, `IsSl2Triple`, and the complexification of the actual ambient Killing pullback. The compact algebra may have a center. Derive the form and ordinary root-space hypotheses in the original semisimple fixed-algebra application. Home: $`\texttt{unitary_shimura.compact_root_triple}`$. |
+| Highest-weight inequalities on actual normalizer orbits | For the actual differentiated representation, ordinary weight subtraction by the prescribed positive roots and real evaluations on a finite negation-stable normalizer-invariant set imply the highest-weight norm criterion once the actual reflection and positive-functional hypotheses hold. | Construct dominant representatives by the actual normalizer action and transport actual ordinary weights. Evaluate the existing positive additive monoid using real parts. Real-valuedness identifies complex norms with absolute values. The result supplies the dominant-direction and weight-evaluation step, without assuming an independent signed spectrum or dominance witness. The prescribed root geometry and compatible positive functional remain explicit. Home: $`\texttt{unitary_shimura.normalizer_highest_weight_bounds}`$. |
+| Adjoint action of the actual Cartan normalizer | For a subgroup of the original group whose adjoint action preserves the given complex Cartan, its representation on that Cartan is the restriction of the actual complexified adjoint action. The multiplication law is induced by conjugation. | Construct the homomorphism into the existing complex linear automorphism group using `LieEquiv.ofSubalgebras` and `toLinearEquiv`. Use its existing induced group action to apply finite-orbit dominance. Combine this with actual weight-space transport to obtain a dominant direction preserving every actual weight evaluation. No independent action, replacement normalizer group, or dominance witness is supplied. The reflection formula is required only on the tested real directions inside the complex Cartan; the root-reflection representatives and positive functional remain explicit hypotheses until their compact-root construction is applied. Definition and theorem home: $`\texttt{unitary_shimura.cartan_normalizer_action}`$. |
+| Actual Cartan weight transport under the normalizer | If the complexified adjoint action of a group element preserves the represented Cartan, the original representation maps its ordinary weight space of weight xi onto the space of xi composed with the inverse restricted adjoint map. | Restrict the existing complexified adjoint Lie equivalence by `LieEquiv.ofSubalgebras`, use the original `Representation` and actual complexified differential, and derive the full image equality and preservation of nonzero weight spaces from the proved adjoint differential identity. No independent Weyl action or assumed weight invariance is introduced. Home: $`\texttt{unitary_shimura.cartan_weight_conjugacy}`$. |
+| Dominant representatives in finite orbits | A finite invariant set acted on by reflections has a dominant representative in each orbit whenever a real linear functional is positive on the reflection directions. | Maximize that functional on the actual orbit, a subset of the original finite set. The reflection formula, required on the original finite invariant set, gives a strict increase for every negative root evaluation. Use the existing group action and linear functionals, with no replacement Weyl group or chamber definition. Home: $`\texttt{unitary_shimura.finite_orbit_dominance}`$. |
+| Actual highest weights from the compact root decomposition | For the original connected smooth irreducible representation, the inverse-image fixed Cartan and an element regular for real root evaluation give a usual highest vector. Every ordinary weight differs from that highest weight by a nonnegative integral sum of genuine positive compact roots. | Use the constructed positive and nonnegative root subalgebras, the proved ordinary root-space equality, actual opposite-root theorem, and the actual differentiated irreducibility. Index the lowering family by complex-linear functionals with nonzero original root space and positive real evaluation. Derive both triangular sums; do not supply them or enlarge the positive-root set to all functionals. The original chosen positive system still requires its compatible Cartan element. Home: $`\texttt{unitary_shimura.compact_root_highest_weight}`$. |
+| Opposite roots of the represented compact Cartan | For a nilpotent subalgebra with ordinary adjoint root spaces, a nondegenerate invariant bilinear form pairs every nonzero root space with its opposite. Apply the restriction of the ambient Killing form through the actual complexified differential on the compact algebra. | Use the existing `LinearMap.BilinForm.lieInvariant`, `Nondegenerate`, root spaces, and generalized-weight decomposition. Root spaces with weights whose sum is nonzero are orthogonal. The actual fixed algebra has negative definite restricted real Killing form; its complexification is nondegenerate. No intrinsic Killing hypothesis on the compact algebra is introduced. Home: $`\texttt{unitary_shimura.cartan_root_negation}`$. |
+| Ordinary root spaces of the represented compact Cartan | An injective Lie homomorphism into a complex semisimple Lie algebra makes the adjoint action of every vector mapping into an ambient Cartan semisimple. Hence generalized root spaces of a nilpotent subalgebra mapping into that Cartan are ordinary weight spaces. Apply this to the actual complexified differential and the complexification of the inverse-image real Cartan. | Restrict the ambient adjoint endomorphism to the actual range, transfer semisimplicity through the injective map, and use the existing maximal generalized eigenspace theorem. Retain `LieAlgebra.rootSpace`, `LieModule.weightSpace`, `LieSubalgebra.comap`, and the existing complexified subalgebra. No invariant form, root space, or Lie action is redefined. The ambient Killing hypothesis is not imposed on the compact algebra. Home: $`\texttt{unitary_shimura.compact_cartan_root_spaces}`$. |
+| Cartan property in the original compact subgroup | The inverse image of a fundamental ambient Cartan under the actual compact-subgroup differential is a Cartan of the compact Lie algebra. Its complexification is a Cartan of the compact complex Lie algebra. | Use `LieSubalgebra.comap`, the original finite-kernel differential, its proved fixed tangent range, and `IsCartanSubalgebra`. Prove self-normalization by Killing-form negativity on the fixed algebra and the original self-centralizing fixed-part hypothesis. Reuse the established complexification theorem. No independent compact Cartan or assumed tangent-range equality is introduced. Home: $`\texttt{unitary_shimura.compact_fixed_cartan}`$. |
+| Positive root subalgebras | For a nilpotent complex Lie subalgebra h and H in h, the positive root subalgebra is the sum of the root spaces with Re alpha(H) greater than zero; the nonnegative root subalgebra uses greater than or equal to zero. Root spaces mean the existing simultaneous generalized adjoint weight spaces. | Index the sums by the actual complex-linear functionals on h, using `LieAlgebra.rootSpace` and `LieSubmodule` sums. Prove bracket closure from addition of root weights. Negative roots are obtained by replacing H by -H. For a Cartan and an element whose real evaluation is nonzero on every nonzero root, prove the two triangular sums from the existing generalized-weight decomposition and zero-root-space theorem. The sums are constructed, not assumed. Definition home: $`\texttt{unitary_shimura.positive_root_subalgebras}`$; theorem home: $`\texttt{unitary_shimura.root_triangular_decomposition}`$. |
+| Irreducibility of the actual differential | A complex subspace of a smooth finite-dimensional representation of a connected real Lie group is invariant under the group if it is invariant under the actual differentiated action. Therefore an irreducible group representation has irreducible complexified differentiated action. | Reuse the smooth homomorphism into the existing endomorphism unit group constructed in `FiniteRepresentationLieDifferential`, together with its original differential comparison. Work in a finite basis only to use the normed endomorphism exponential. The original subspace is carried by the original linear equivalence; the representation and differential remain unchanged. Exponential invariance and connected generation prove the implication. Home: $`\texttt{unitary_shimura.finite_representation_irreducibility}`$. |
+| Highest-weight vector | Relative to a Cartan and the positive root subalgebra, a highest-weight vector of weight $`\lambda`$ is a nonzero Cartan-weight vector annihilated by every element of the positive root subalgebra. | Transcribe this as the nonzero condition, membership in the existing $`\texttt{LieModule.weightSpace}`$, and vanishing of the existing Lie action on the specified positive subalgebra. The weight and positive subalgebra are parameters on the original Lie module; neither cyclicity nor the desired weight subtraction property is in the definition. Prove existence by a maximal ordinary weight, using the finite generalized weight set and Engel's theorem. Home: $`\texttt{unitary_shimura.highest_weight_vector}`$; existence: $`\texttt{unitary_shimura.highest_weight_vector_existence}`$. |
+| Differentiated representation | For a smooth finite-dimensional complex representation $`\rho`$ of a real Lie group, $`d\rho:\mathrm{Lie}(K)\to\mathfrak{gl}_{\mathbb C}(V)`$ is the actual orbit differential, regarded as a real Lie algebra homomorphism. Its complex-linear extension is the differentiated action of the complexified Lie algebra. | Use the existing maps $`\texttt{finiteRepresentationDifferential}`$ and $`\texttt{complexifiedFiniteRepresentationDifferential}`$, with their proved bracket identities as the additional fields. The names are $`\texttt{finiteRepresentationLieHom}`$ and $`\texttt{complexifiedFiniteRepresentationLieHom}`$. Their values are exactly the existing maps; $`\texttt{algebraMap_smul}`$ identifies the compatible real scalar actions on the complex endomorphisms. Retain the original $`V`$, group tangent, and endomorphism algebra. Home: $`\texttt{unitary_shimura.differentiated_finite_representation}`$. |
+| Weights of the actual Cartan restriction | For a nilpotent complex Lie subalgebra $`\mathfrak h`$, the $`\lambda`$-weight space consists of the vectors $`v`$ satisfying $`d\rho(H)v=\lambda(H)v`$ for every $`H\in\mathfrak h`$. The eigenvalues of each $`d\rho(H)`$ are exactly the weight evaluations at $`H`$. | Pull the existing evaluation action of $`\texttt{Module.End}`$ back along the actual differentiated Lie homomorphism composed with the original inclusion of $`\mathfrak h`$. Use $`\texttt{LieModule.weightSpace}`$ and the existing generalized weight decomposition. No independent Lie action or spectral identity is assumed. Home: $`\texttt{unitary_shimura.finite_representation_cartan_weights}`$. |
+| Pullback of the ambient Cartan comparisons | For the original smooth compact subgroup map $`f`$, put $`\mathfrak a=(df)^{-1}\mathfrak b`$ and $`D_K=(df_{\mathbb C})^{-1}D`$ inside $`\mathfrak a_{\mathbb C}`$. The converse ambient comparison supplies every lift, and injectivity of $`df_{\mathbb C}`$ makes each lift unique. Both conjugacy comparisons then hold in the represented group. | Use the original $`\texttt{homLieHom}`$, $`\texttt{LieSubalgebra.comap}`$, $`\texttt{complexifiedLieSubalgebra}`$, and $`\texttt{LinearMap.baseChange}`$. Derive differential injectivity from the finite actual kernel. Use $`\texttt{complexificationPart_baseChange}`$ to identify the preimage and prove complex injectivity. No independent coroot lifts or independent Lie action are assumed. Home: $`\texttt{unitary_shimura.compact_cartan_pullback}`$. |
+| Fixed part of the original Cartan | For the original covering preimage of the fixed subgroup, its projection differential maps the inverse image of an ambient real Cartan isomorphically onto that Cartan's intersection with the fixed Lie algebra. | Reuse $`\texttt{range_mfderiv_preimage_cartanFixedSubgroup}`$, finite-kernel differential injectivity, and the existing Lie subalgebra comap and intersection. The resulting Lie isomorphism has the actual differential as its underlying map. No equality of tangent images or substitute compact Cartan is assumed. Home: $`\texttt{unitary_shimura.covered_fixed_cartan}`$. |
+| Negative-root generation from a highest-weight vector | If a Lie algebra is the sum of a negative subalgebra and a subalgebra preserving a nonzero vector's line, then in an irreducible module the negative subalgebra generates the whole module from that vector. For a highest-weight vector, the preserving subalgebra is the Cartan plus the positive root spaces. | Use the existing $`\texttt{LieSubmodule.lieSpan}`$ and $`\texttt{LieModule.IsIrreducible}`$. Prove invariance under the complementary subalgebra by induction on negative actions and the Lie module identity. The conclusion is generation, not a definition of highest weight by the desired weight inequalities. Home: $`\texttt{unitary_shimura.highest_weight_lowering}`$. |
 
 ## Section 6 of ABPTV (2026-11-04)
 
@@ -1086,53 +1093,53 @@ exponentials.
 | Reflection and the derived ideal in A1.2 | Differentiate the torus identity for conjugation by a representative of the algebraic reflection and the character-coroot pairing. The differentiated reflection preserves the actual derived ideal. Applying it to a vector of the derived Cartan on which the root is nonzero shows that the coroot differential lies in that ideal. | Use the original algebraic character and cocharacter on real points, the ordinary manifold derivatives, and the existing restriction of a Lie automorphism to the derived ideal. Apply the established normalized reflection criterion there. | The comparison can be proved from the original torus reflection identity and pairing without a separate algebraic rank-one homomorphism. Constructing the representative and proving its torus identity for the original root datum are separate algebraic assertions. |
 | Algebraic character separation in A1.2 | Algebraic characters distinguish morphisms into the original split torus from every test scheme over the base. The character form of the Weyl reflection and root–coroot pairing consequently give the torus morphism identity used in A1.2. | Use the existing algebraic monomial characters and the formula for the pullback of the Laurent generator. Equality on the monomials implies equality of the original maps, and the split presentation transports this assertion back to the original torus. | Use the existing character and cocharacter types. Establish the reflection identity for a supplied normalizer representative acting on characters. The construction of the representative for the original root remains a separate assertion. |
 | Normalization of the original torus in A1.2 | If conjugation by a real point preserves the tangent image of the split torus, it carries every square real point of the torus into the original subgroup. The algebraic conjugation therefore factors through the original closed torus. Homomorphisms from the original split torus into a smooth affine group are determined by their tangent maps. | Use naturality of one-parameter subgroups under the actual inclusions and conjugation. Squares of real points detect vanishing of regular functions on the split torus. Apply the affine factorization through a closed immersion to the pulled-back ideal. Cancel the immersion to obtain the group laws. | This supplies the subgroup-scheme action from its infinitesimal counterpart. Equality of two tangent actions then proves equality of the original algebraic morphisms. |
-| Diagonal direction of the representative in A1.2 | The original rotation by $\pi/2$ conjugates the positive diagonal in $\mathrm{SL}_2(\mathbb R)$ to its inverse. Its image under any smooth rank-one homomorphism therefore negates the image of the diagonal tangent generator. | Compute conjugation on the existing matrices, differentiate their identity along the existing positive diagonal, and use naturality of the adjoint action under the given homomorphism. | The action on the diagonal line is the first part of the reflection on the original Cartan. The action on the kernel of the root is a separate step. |
+| Diagonal direction of the representative in A1.2 | The original rotation by $`\pi/2`$ conjugates the positive diagonal in $`\mathrm{SL}_2(\mathbb R)`$ to its inverse. Its image under any smooth rank-one homomorphism therefore negates the image of the diagonal tangent generator. | Compute conjugation on the existing matrices, differentiate their identity along the existing positive diagonal, and use naturality of the adjoint action under the given homomorphism. | The action on the diagonal line is the first part of the reflection on the original Cartan. The action on the kernel of the root is a separate step. |
 | Action on the root kernel in A1.2 | In a faithfully linear real Lie group, one-parameter subgroups whose tangent generators have zero Lie bracket commute. A vector in the kernel of the root commutes with the infinitesimal compact generator, so the quarter rotation fixes the vector. | Under the original faithful matrix representation, the two one-parameter subgroups are exponentials of commuting matrices. Differentiate their commutation at the identity. The bracket with the lower root generator follows by applying the Cartan involution to the bracket with the upper root generator. | Use the original normalized rank-one map and its integration. Together with negation of the diagonal generator, this gives the reflection on the whole Cartan. Identifying its action with the reflection of the original algebraic root datum remains a separate assertion. |
-| Integral diagonal direction in A1.2 | The image of the diagonal generator in any finite-dimensional real representation of $\mathfrak{sl}_2$ has an eigenbasis with integral eigenvalues. Its positive exponential is the positive part of the corresponding algebraic cocharacter of the general linear group. | Reuse the integer eigenspace decomposition and the original matrix cocharacter defined by integral weights. Compare the action on an actual eigenbasis. For a faithful closed realization, test factorization of the resulting cocharacter through the original torus on the squares of real units. | An algebraic cocharacter with the normalized tangent generator still has to be identified by the original root-datum reflection. |
+| Integral diagonal direction in A1.2 | The image of the diagonal generator in any finite-dimensional real representation of $`\mathfrak{sl}_2`$ has an eigenbasis with integral eigenvalues. Its positive exponential is the positive part of the corresponding algebraic cocharacter of the general linear group. | Reuse the integer eigenspace decomposition and the original matrix cocharacter defined by integral weights. Compare the action on an actual eigenbasis. For a faithful closed realization, test factorization of the resulting cocharacter through the original torus on the squares of real units. | An algebraic cocharacter with the normalized tangent generator still has to be identified by the original root-datum reflection. |
 | Algebraic reflection identity in A1.2 | The product of the identity morphism of the split torus with the inverse of the composite of its root and its cocharacter is a homomorphism of the original torus. Its differential is the identity minus the composite differential. | Prove commutativity on every test scheme from the group-like monomial formula. Form the product in the category of group schemes and use determination of split-torus homomorphisms by their tangent maps. | This gives an identity of algebraic morphisms for the constructed cocharacter. The original root datum is identified by the algebraic centralizer of the connected root kernel. |
-| Character–cocharacter pairing in A1.2 | Every algebraic endomorphism of $\mathbb G_{m,\mathbb R}$ is a power morphism. In particular, the composite of a character and a cocharacter has an integral exponent. | Apply the split-torus weight decomposition to the one-dimensional regular representation obtained by evaluation at the Laurent generator. An endomorphism has the resulting power formula on real points, and the squares of real points distinguish the original morphisms. | This obtains the integer in the action on each algebraic character without assuming an integral pairing. |
+| Character–cocharacter pairing in A1.2 | Every algebraic endomorphism of $`\mathbb G_{m,\mathbb R}`$ is a power morphism. In particular, the composite of a character and a cocharacter has an integral exponent. | Apply the split-torus weight decomposition to the one-dimensional regular representation obtained by evaluation at the Laurent generator. An endomorphism has the resulting power formula on real points, and the squares of real points distinguish the original morphisms. | This obtains the integer in the action on each algebraic character without assuming an integral pairing. |
 | Cocharacter for a fixed reflection in A1.2 | The algebraic formula for a fixed reflection determines its cocharacter once its pairing with the root is two. | Cancel the identity factor and invert to compare the two character–cocharacter composites. Precompose with the first cocharacter to obtain equality after the square morphism on the original multiplicative group. Its square real points distinguish the two cocharacters. | This proves uniqueness for the identified algebraic Weyl reflection directly on the original group schemes. |
-| Uniqueness of the reflection in A1.2 | A Lie automorphism preserving the ambient Cartan and fixing the kernel of a nonzero root restricts to either the identity or the reflection in that root. | Restrict the automorphism to the derived ideal. The intrinsic Killing form identifies the orthogonal complement of the derived root kernel with the canonical coroot line. The action on that line is multiplication by $1$ or $-1$. The ambient root and coroot decompose the full Cartan into the kernel and that same line. | This determines the nontrivial normalizer action once the algebraic centralizer of the connected root kernel is identified. |
-| The original algebraic coroot in A1.2 | Let $K$ be the scheme-theoretic kernel of the root character, and let $K^\circ$ be its identity component. The algebraic root reflection on the torus is the nonidentity conjugation action of the torus normalizer in the centralizer of $K^\circ$. The coroot is the cocharacter $c$ for this reflection with $s(t)=t\,c(\alpha(t))^{-1}$ and $\alpha\circ c(u)=u^2$. | Use the original equalizer subgroup, the open subscheme of its identity component, and equality of the original conjugation morphisms. The underlying component is open because the kernel is Noetherian. The exponential of a vector in the differential kernel lifts to a continuous curve in the real points of the algebraic kernel. Its scheme points belong to the identity component. Thus the existing Lie reflection criterion and determination of split-torus homomorphisms by differentials give uniqueness of the algebraic reflection. | Prove existence from the constructed real representative, uniqueness among all representatives centralizing the actual identity component, and the differential identity for every coroot specified by this algebraic characterization. Retain the existing A1.2 node. |
+| Uniqueness of the reflection in A1.2 | A Lie automorphism preserving the ambient Cartan and fixing the kernel of a nonzero root restricts to either the identity or the reflection in that root. | Restrict the automorphism to the derived ideal. The intrinsic Killing form identifies the orthogonal complement of the derived root kernel with the canonical coroot line. The action on that line is multiplication by $`1`$ or $`-1`$. The ambient root and coroot decompose the full Cartan into the kernel and that same line. | This determines the nontrivial normalizer action once the algebraic centralizer of the connected root kernel is identified. |
+| The original algebraic coroot in A1.2 | Let $`K`$ be the scheme-theoretic kernel of the root character, and let $`K^\circ`$ be its identity component. The algebraic root reflection on the torus is the nonidentity conjugation action of the torus normalizer in the centralizer of $`K^\circ`$. The coroot is the cocharacter $`c`$ for this reflection with $`s(t)=t\thinspace c(\alpha(t))^{-1}`$ and $`\alpha\circ c(u)=u^2`$. | Use the original equalizer subgroup, the open subscheme of its identity component, and equality of the original conjugation morphisms. The underlying component is open because the kernel is Noetherian. The exponential of a vector in the differential kernel lifts to a continuous curve in the real points of the algebraic kernel. Its scheme points belong to the identity component. Thus the existing Lie reflection criterion and determination of split-torus homomorphisms by differentials give uniqueness of the algebraic reflection. | Prove existence from the constructed real representative, uniqueness among all representatives centralizing the actual identity component, and the differential identity for every coroot specified by this algebraic characterization. Retain the existing A1.2 node. |
 | Original fixed subgroup in A1.3; owner correction, 2026-11-03 | Form the original algebraic equalizer of the algebraic Cartan involution and the identity. It is a closed algebraic subgroup and is smooth in characteristic zero. Apply the general real-point Lie comparison; the covering preimage then has the induced covering Lie structure. | Reuse the real-point topology and closed-immersion results. The general comparison with smooth real points remains a shared prerequisite and must not be treated as already formally verified. Retain the inherited point groups and topologies. A separate construction of exponential charts is unnecessary in Section 4. | Keep the original A1.3 entry and the shared `real_points_lie_structure` entry. Preserve the local analytic argument only as supplementary work; it is not a prerequisite of the algebraic proof and does not certify A1.3. |
 | Smooth real points and the identity tangent space | Give the original real points of a smooth affine real group their regular-function smooth charts. Identify the manifold tangent at the identity with the lifts of the identity to the dual numbers. The identification sends a tangent vector to differentiation of regular functions and commutes with differentials and Lie brackets. | Use a standard étale presentation of a localization of the coordinate algebra at the identity and the real implicit function theorem. Keep `points`, `realPointsTopology`, and the original group operations. Use Mathlib's dual numbers and manifold differential. For the brackets use the common matrix commutator under a faithful closed algebraic representation. | The existing `unitary_shimura.real_points_lie_structure` entry is the home of the comparison. A standard étale presentation is used only in the proof. Closed immersions use the proved topological embedding and the injective algebraic tangent map. Connectedness and nondegeneracy of the Killing form are separate assertions. |
 | Equalizer subgroup schemes | For two homomorphisms of group schemes, their equalizer is a subgroup scheme; its points over every test scheme are the equalizer of the induced group homomorphisms. The subgroup is closed when the target is separated over the base. | Use Mathlib's existing `equalizerSubobject`, `Grp.forget`, and the existing `subgroupSchemePoints`. Prove the point equality by the preserved equalizer universal property, and prove closedness by the underlying scheme equalizer. No new fixed-subgroup definition is required. | Extend the existing closed-subgroup entry and `AlgebraicSubgroup.lean`. This is the algebraic constituent used by A1.3; smoothness and the real Lie comparison remain separate. |
 | Finiteness of the original compact Cartan in A1.1 | Every compact subgroup of the real points of a split torus consists of points of square one and is finite. Apply this to the inverse image of the original fixed subgroup under the closed immersion of the original split torus. | Use the existing `IsSplitTorus`, `diagGroupPointsEquiv`, and regular-function topology. A character takes sign values on the compact subgroup by boundedness of powers of a point and its inverse. Evaluation on a finite lattice basis separates the points of square one. Use the original `compactCartanIntersection` and the original covering projection. | Place the general torus result in the existing split-torus-scheme entry and the application in A1.1. The inclusion in the two-torsion subgroup gives finiteness independently of the converse and of the Lie comparison. |
-| Inversion on the original split Cartan in A1.1 | Square real points of a split torus determine morphisms from it into an affine scheme. If the original Cartan fixed subgroup is compact, the algebraic map $a\mapsto i(a)\boldsymbol\theta(i(a))$ is the identity point on all square real points. It is therefore the constant identity morphism. | Use the existing diagonal torus evaluations, the independence of distinct multiplicative characters, and the original point map of the torus inclusion. On the Borel intersection the involution preserves the subgroup, which is abelian by splitness. The product $a\theta(a)$ is fixed and lies in $M$, so its square is one. | Extend the existing split-torus-scheme entry by the algebraic separation result and finish the inversion and two-torsion assertions in A1.1. The comparison of Lie roots remains separate. |
+| Inversion on the original split Cartan in A1.1 | Square real points of a split torus determine morphisms from it into an affine scheme. If the original Cartan fixed subgroup is compact, the algebraic map $`a\mapsto i(a)\boldsymbol\theta(i(a))`$ is the identity point on all square real points. It is therefore the constant identity morphism. | Use the existing diagonal torus evaluations, the independence of distinct multiplicative characters, and the original point map of the torus inclusion. On the Borel intersection the involution preserves the subgroup, which is abelian by splitness. The product $`a\theta(a)`$ is fixed and lies in $`M`$, so its square is one. | Extend the existing split-torus-scheme entry by the algebraic separation result and finish the inversion and two-torsion assertions in A1.1. The comparison of Lie roots remains separate. |
 | Smoothness of the fixed subgroup in A1.3 | The fixed subgroup of an involution of a smooth affine real algebraic group is smooth. Its coordinate algebra is the quotient by the ideal generated by the differences between each function and its pullback by the involution. | Use the existing equalizer subobject and the algebraic lifting criterion. Average a lift with its involutive translate over each square-zero extension. The product of the two differences is zero, so the average is multiplicative. The original equalizer property identifies its coordinate algebra with the quotient. | This proves the smoothness step needed for A1.3 from smoothness of the ambient reductive group. The comparison with a real Lie group remains a separate assertion. |
 | Compactness in A1.3 | The real points of a closed immersion into the general linear group are closed in the ordinary matrix group topology. The original fixed subgroup in a faithful inverse-transpose realization is the intersection of that closed image with the orthogonal group. A central double covering projection is proper, so the original inverse image of a compact subgroup is compact. | Prove continuity in both directions for the existing matrix equivalence using evaluation in the determinant localization. Use the existing real-point closed-immersion theorem and the compact orthogonal matrices. For the original projection, each fiber is a translate of its two-element kernel, and the inverse image of the image of a closed set is a union of two closed translates. Use Mathlib's proper-map criterion. | Extend the existing matrix-realization and covering-subgroup entries. Apply these results within A1.3 under its faithful Cartan realization, with the real-point Lie comparison and characteristic-zero smoothness recorded separately. |
 | Compactness from the compact real form in A1.3 | The original inclusion of real points into complex points is a closed embedding. Its image is the conjugation-fixed locus. For an algebraic Cartan involution, the original real fixed subgroup is the inverse image of the compact set of complex points at which the involution agrees with conjugation. | Use the existing point map for the scalar inclusion and the regular-function topology. A complex point fixed by conjugation descends because all its evaluations are real. The real part of complex evaluation recovers the topology of the original real points. | Prove compactness in the existing A1.3 entry from its stated compact-real-form definition. Reuse properness for the original covering preimage. |
 | Induced Lie structure on the covering preimage in A1.3 | If a subgroup already has its embedded Lie structure and the ambient covering is a local diffeomorphism, then its full inverse image has the Lie structure lifted through the restricted covering. The restricted projection is a local diffeomorphism and the original inclusion of the inverse image is a smooth embedding. | Use the existing inverse-image subgroup, restricted homomorphism, subspace topology, and local inverse branches. Smoothness into the lifted structure is equivalent to continuity and smoothness after projection. Use the original commutative square for smoothness and injectivity of the differential of the inclusion. | This proves the covering step of A1.3. The real Lie structure of the original algebraic fixed subgroup is supplied separately by the general real-point comparison. |
 | Real points on the original subgroup carrier | A smooth closed subgroup scheme has a Lie structure on its real points. The real-point inclusion is a homeomorphism onto its image. Transport the structure through this group homeomorphism to the original subgroup with its inherited topology. | Use the existing real-point homomorphism, closed topological embedding, and the image subgroup. Reuse the construction of the smooth structure along a local homeomorphism used for the covering preimage. The resulting original inclusion is smooth with injective differential. | Apply this to the algebraic equalizer in A1.3 and to the original closed split Cartan in A1.1. The subgroup carriers and group operations are the original ones. |
-| Sign group of the original compact Cartan in A1.1 | A basis of the character lattice of a split torus identifies its real points of square one with the product of the sign groups indexed by the basis. This identification restricts to the original compact Cartan intersection through the original torus immersion. | Evaluate the existing real-point lattice character on the basis and use `rootsOfUnity 2 ℝ` for the sign group. Every choice of signs extends uniquely to a character of the lattice. Use the original subgroup and the already verified equality $M=A[2]$. | Place the split-torus calculation in the existing split-torus-scheme entry and the application in A1.1. |
+| Sign group of the original compact Cartan in A1.1 | A basis of the character lattice of a split torus identifies its real points of square one with the product of the sign groups indexed by the basis. This identification restricts to the original compact Cartan intersection through the original torus immersion. | Evaluate the existing real-point lattice character on the basis and use `rootsOfUnity 2 ℝ` for the sign group. Every choice of signs extends uniquely to a character of the lattice. Use the original subgroup and the already verified equality $`M=A[2]`$. | Place the split-torus calculation in the existing split-torus-scheme entry and the application in A1.1. |
 | The split torus and its tangent in A1.1 | A split torus is smooth. Give the original Borel intersection its embedded Lie structure using its identification with the real points of the specified closed torus. Its tangent is abelian, and differentiating the established inversion identity shows that the ambient involution negates the actual differential image. | Prove smoothness of the given split torus by lifting the units attached to a lattice basis over a square-zero ideal. Use the existing smooth closed embedding and the actual tangent Lie homomorphism of the subgroup inclusion. | Keep the smoothness lemma with the split-torus results and the application in A1.1. Maximality and the algebraic weight decomposition enter separately. |
 | Surjectivity of the real-point tangent comparison | In a standard étale neighbourhood of a real point, the infinitesimal values of the polynomial coordinates determine a point over the dual numbers with the given reduction. On the existing real-point manifold these values are the components of its ordinary tangent vector. | Retain the algebraic coordinate witnesses in the existing real-point chart theorem. Extend the two evaluations to the localization and apply formal unramifiedness over the polynomial base. Use the product rule on the same coordinate fractions in the existing chart. | Use the original tangent map and the original real-point group. Identify the resulting vector space with derivations from the coordinate algebra to the real field, where the coordinate algebra acts by evaluation at the identity. The comparison is the prerequisite of the algebraic Lie and root comparisons in A1.1. |
-| Bracket on the algebraic tangent space | For the coordinate Hopf algebra, the derivation at the identity $d$ extends to the left-invariant derivation $(\operatorname{id}\otimes d)\Delta$, with $A\otimes_k k$ identified with $A$. Evaluation by the counit recovers $d$. The commutator on these invariant derivations gives the algebraic tangent bracket. | Use the original comultiplication, counit, tensor products, and Mathlib's commutator of derivations. The Leibniz identity follows from the multiplicativity of the corresponding algebra map to dual numbers. Coassociativity expresses left invariance. | Place the algebraic construction with the existing definition of the Lie algebra of an algebraic group. The real-point comparison uses the existing identity tangent equivalence. |
-| Action of the invariant extensions on regular functions | For a real point $g$, contraction of the first factor of $\Delta a$ by evaluation at $g$ is the algebraic pullback of $a$ by left translation. Its differential at the identity equals evaluation of $L_d a$ at $g$. The chain rule gives the same value for the smooth left-invariant vector field. Taking commutators gives bracket compatibility. | Use the established affine group isomorphism and point evaluation to identify the counit and the scalar actions. Retain the original linear tangent comparison and the existing smooth vector-field bracket. | This argument supplies the compatibility in the existing real-point comparison used by A1.1. |
+| Bracket on the algebraic tangent space | For the coordinate Hopf algebra, the derivation at the identity $`d`$ extends to the left-invariant derivation $`(\mathrm{id}\otimes d)\Delta`$, with $`A\otimes_k k`$ identified with $`A`$. Evaluation by the counit recovers $`d`$. The commutator on these invariant derivations gives the algebraic tangent bracket. | Use the original comultiplication, counit, tensor products, and Mathlib's commutator of derivations. The Leibniz identity follows from the multiplicativity of the corresponding algebra map to dual numbers. Coassociativity expresses left invariance. | Place the algebraic construction with the existing definition of the Lie algebra of an algebraic group. The real-point comparison uses the existing identity tangent equivalence. |
+| Action of the invariant extensions on regular functions | For a real point $`g`$, contraction of the first factor of $`\Delta a`$ by evaluation at $`g`$ is the algebraic pullback of $`a`$ by left translation. Its differential at the identity equals evaluation of $`L_d a`$ at $`g`$. The chain rule gives the same value for the smooth left-invariant vector field. Taking commutators gives bracket compatibility. | Use the established affine group isomorphism and point evaluation to identify the counit and the scalar actions. Retain the original linear tangent comparison and the existing smooth vector-field bracket. | This argument supplies the compatibility in the existing real-point comparison used by A1.1. |
 | Adjoint action on the original tangent algebra in A1.1 | Conjugation by a real point is the original conjugation morphism with its first argument fixed at that point. Its algebraic differential acts on a derivation by precomposition with the pullback on the original coordinate algebra. On the real-point tangent algebra it acts by the smooth adjoint map. | Reuse `GrpObj.conj`, the functor of points, `LieGroups.lieAdjoint`, and the naturality of the existing real-point Lie equivalence. The tangent to a torus weight is obtained by differentiating the original scalar adjoint identity. | Place the comparison with A1.1 and retain the original algebraic root-space and Cartan assertions. |
-| Distinct character differentials in A1.1 | Each square real point of a split torus is the value at one of a continuous one-parameter subgroup. In the split presentation its lattice evaluation at parameter $s$ is $\exp(2s\log|p(m)|)$. If two algebraic characters have equal differentials, their composites with each such subgroup agree by smooth one-parameter uniqueness. Agreement on squares determines the algebraic morphisms. | Use the original point groups, `diagGroupPointsEquiv`, smoothness of continuous one-parameter subgroups, and `eq_of_comp_squareRealPoints`. Compare the ordinary differentials of `characterRealUnit` at one. | Use the existing split-torus module for the construction and the existing algebraic character differential for the comparison. Record the result within A1.1. |
+| Distinct character differentials in A1.1 | Each square real point of a split torus is the value at one of a continuous one-parameter subgroup. In the split presentation its lattice evaluation at parameter $`s`$ is $`\exp(2s\log\vert p(m)\vert)`$. If two algebraic characters have equal differentials, their composites with each such subgroup agree by smooth one-parameter uniqueness. Agreement on squares determines the algebraic morphisms. | Use the original point groups, `diagGroupPointsEquiv`, smoothness of continuous one-parameter subgroups, and `eq_of_comp_squareRealPoints`. Compare the ordinary differentials of `characterRealUnit` at one. | Use the existing split-torus module for the construction and the existing algebraic character differential for the comparison. Record the result within A1.1. |
 | Regular coefficients of the original adjoint action in A1.1 | Under a faithful algebraic matrix representation, the adjoint action on the original tangent algebra becomes matrix conjugation. Its matrix coefficients are finite linear combinations of products of regular entries of the original algebraic representation and its composite with inversion. A linear left inverse of the injective differential recovers each coefficient on the original tangent algebra. | Use the existing closed immersion into the general linear group scheme, `generalLinearRealPointHom`, the ordinary smooth adjoint action and its algebraic comparison, and the real-point evaluation of regular functions. Expand the resulting functions in the group algebra of the given split torus. | The regular coefficient theorem belongs to A1.1. The matrix representation is used in the proof, and the adjoint weight spaces are those of the original tangent Lie algebra. |
 | Spanning by original adjoint weight vectors in A1.1 | If the coefficients of a representation of the original split torus are evaluations of regular functions, expand each coefficient in its finite Laurent sum. The representation law and independence of the lattice characters show that each Laurent coefficient vector is an eigenvector of the original action. Evaluation at the identity recovers the original vector as their sum. | Use the given split presentation, the existing real-point monomial evaluations, the finite sum expressing each vector, and `linearIndependent_monoidHom`. Transport the regular monomials and the same original vectors back along the given isomorphism. | Prove the spanning assertion in A1.1 with the original adjoint action. Identification of the zero weight and the root multiplicities uses the original reductive structure separately. |
-| Algebraic characters of the Laurent weights in A1.1 | The integer-multiple map $n\mapsto nm$ induces a map of coordinate bialgebras sending the invertible generator to the monomial indexed by $m$. Precomposition induces a natural homomorphism on the represented convolution groups. It therefore comes from a homomorphism to the original multiplicative group scheme, with the prescribed pullback of the generator. | Reuse the represented convolution groups, `AddMonoidAlgebra.mapDomainBialgHom`, `yonedaGrpFullyFaithful`, and the existing `CharacterGroup`. Pull the characters back along the given split presentation and use their scalar real-point evaluations and differentials in the adjoint weight sum. | Keep the original algebraic characters and the original tangent Lie algebra in A1.1. Keep the verified regular-function statement available to its callers. |
+| Algebraic characters of the Laurent weights in A1.1 | The integer-multiple map $`n\mapsto nm`$ induces a map of coordinate bialgebras sending the invertible generator to the monomial indexed by $`m`$. Precomposition induces a natural homomorphism on the represented convolution groups. It therefore comes from a homomorphism to the original multiplicative group scheme, with the prescribed pullback of the generator. | Reuse the represented convolution groups, `AddMonoidAlgebra.mapDomainBialgHom`, `yonedaGrpFullyFaithful`, and the existing `CharacterGroup`. Pull the characters back along the given split presentation and use their scalar real-point evaluations and differentials in the adjoint weight sum. | Keep the original algebraic characters and the original tangent Lie algebra in A1.1. Keep the verified regular-function statement available to its callers. |
 | Zero adjoint weight and the algebraic centralizer in A1.1 | If a tangent vector is fixed by the original split torus, its smooth one-parameter subgroup centralizes each real torus point. Equality of the conjugated and original inclusions on square real points gives equality as morphisms of schemes. If the original torus is its own algebraic centralizer, the curve therefore factors through its original real points and its tangent lies in the image of the inclusion differential. Conversely that image is fixed, by commutativity of the torus. | Reuse `smooth_oneParameter_fixed_of_mfderiv_fixed`, `eq_of_comp_squareRealPoints`, the closed embedding on the original real points, and the differential chain rule. State the structural centralizer assertion on the actual conjugation morphism and the image of the actual real-point inclusion. | The differential comparison belongs to A1.1. The algebraic theorem that a maximal torus in a connected reductive group is its own centralizer is the geometric input. |
 | Equality of adjoint weight spaces in A1.1 | The real-point adjoint eigenspace for each algebraic character is contained in the Lie weight space for its differential. The former spaces span and the latter spaces are independent, so the inclusions are equalities. The trivial character gives the zero Lie weight. | Use `exists_character_adjoint_weight_sum`, `characterRealValue_mvfderiv_injective`, and independence of intersections of ordinary eigenspaces. | This identifies every differentiated weight space on the original groups and applies to the fixed-space comparison. |
-| Positivity of the intrinsic derived Killing form in A1.1 | A faithful real matrix representation in which the Cartan involution is inverse transpose gives a positive trace inner product after differentiation. On the actual derived ideal the adjoint of $\operatorname{ad}X$ is $-\operatorname{ad}(\vartheta X)$. The derived ideal has zero center, so the trace of this product is strictly positive for $X\ne0$. | Use the existing derived ideal, restriction of the original differential, and twisted intrinsic Killing form. The matrix trace inner product is used only in the proof. Orthogonality to all brackets and positivity show that the center of the derived ideal is zero. Apply the verified implication from positivity to central radical. | A constituent of A1.1. Use the given Cartan-compatible faithful representation. Its existence from the compact-real-form hypothesis remains a separate assertion. |
+| Positivity of the intrinsic derived Killing form in A1.1 | A faithful real matrix representation in which the Cartan involution is inverse transpose gives a positive trace inner product after differentiation. On the actual derived ideal the adjoint of $`\mathrm{ad}X`$ is $`-\mathrm{ad}(\vartheta X)`$. The derived ideal has zero center, so the trace of this product is strictly positive for $`X\ne0`$. | Use the existing derived ideal, restriction of the original differential, and twisted intrinsic Killing form. The matrix trace inner product is used only in the proof. Orthogonality to all brackets and positivity show that the center of the derived ideal is zero. Apply the verified implication from positivity to central radical. | A constituent of A1.1. Use the given Cartan-compatible faithful representation. Its existence from the compact-real-form hypothesis remains a separate assertion. |
 | Invariant Hermitian form in A1.1 | Average the pullbacks of the standard positive Hermitian form by the inverses of the compact group's matrices. Left invariance of Haar measure gives invariance of the integral. If the image is stable under complex conjugation, adding the conjugate form gives a positive invariant Hermitian form with real coefficients. | Use the existing Haar measure, finite-dimensional matrix spaces, and `Matrix.PosDef`. The form is the Bochner integral of the positive matrices, and the conjugate form is its transpose. The original representation has the same regular entries over every value algebra. On complex points the regular entries of the representation and its composition with inversion give continuity into the units, so the compact real form has compact image. | Constituent of the faithful realization in A1.1. Keep the original algebraic group and involution. |
 | Extension and normalization of the Cartan matrix identity in A1.1 | The invariant Hermitian matrix is the complexification of a positive definite real matrix. Each entry of the Cartan matrix identity is a regular function vanishing on the original compact real form. If these points separate regular functions, the equality holds over every real algebra. A real Gram factor gives a real change of basis, after which the involution is inverse transpose. | Use the original regular entries of the algebraic representation, their pullback under the original involution, `pointAlgHom`, and positive matrix factorization. Conjugate the same real matrix representation by the change-of-basis matrix and apply the existing derived Killing form argument. | The original group, involution, and faithful algebraic morphism are retained. Separation of regular functions by the compact real form is the geometric input. |
-| Descent of the coordinate algebra of the compact real form in A1.1 | Let $B=\mathbb C\otimes_{\mathbb R}\mathbb R[\mathbf G]$ and let $\sigma$ be the conjugate-linear involution induced by the Cartan involution. The coordinate algebra of the real form is $B^\sigma$. Each $b\in B$ is uniquely $u+iv$ with $u,v\in B^\sigma$, obtained from $b+\sigma(b)$ and $b-\sigma(b)$. | Use `AlgHom.equalizer` for the fixed subalgebra and the canonical multiplication homomorphism $\mathbb C\otimes_{\mathbb R}B^\sigma\to B$. Prove bijectivity by the real and imaginary decompositions. The universal property of scalar extension identifies real evaluations of the fixed algebra with complex evaluations commuting with conjugation. | The fixed algebra is taken in the complexification of the original coordinate algebra. This identifies the actual compact real form before applying real-point density. |
+| Descent of the coordinate algebra of the compact real form in A1.1 | Let $`B=\mathbb C\otimes_{\mathbb R}\mathbb R[\mathbf G]`$ and let $`\sigma`$ be the conjugate-linear involution induced by the Cartan involution. The coordinate algebra of the real form is $`B^\sigma`$. Each $`b\in B`$ is uniquely $`u+iv`$ with $`u,v\in B^\sigma`$, obtained from $`b+\sigma(b)`$ and $`b-\sigma(b)`$. | Use `AlgHom.equalizer` for the fixed subalgebra and the canonical multiplication homomorphism $`\mathbb C\otimes_{\mathbb R}B^\sigma\to B`$. Prove bijectivity by the real and imaginary decompositions. The universal property of scalar extension identifies real evaluations of the fixed algebra with complex evaluations commuting with conjugation. | The fixed algebra is taken in the complexification of the original coordinate algebra. This identifies the actual compact real form before applying real-point density. |
 | Separation by real points in A1.1 | The real points of a smooth integral real affine algebra with a real point separate its functions. A standard étale presentation near the given point projects the real points onto a nonempty open set. Polynomial coefficients are determined by their evaluations there. Clearing the denominator in the standard étale algebra gives an element integral over the polynomial ring. A nonzero algebraic element in an integral domain has an annihilating polynomial with nonzero constant coefficient, so such an element cannot vanish at all the real points. | Reuse `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial` and the existing implicit-function argument, and apply `MvPolynomial.funext_set` on a product of real intervals. Restrict each evaluation to the original algebra and use injectivity of localization at a nonzero element. | Place the general real-evaluation result alongside the existing standard étale real-point comparison. In A1.1, apply it to the descended coordinate algebra, whose smoothness descends along the real-to-complex extension. |
 | Integrality of the original complexification in A1.1 | A smooth geometrically connected affine real algebraic group has integral complexification. Over the complex field, translates of a nonempty irreducible open subset give irreducible neighborhoods of all closed points. Distinct irreducible components are therefore disjoint, and connectedness gives a single component. A smooth algebra over a field is reduced, since its standard étale localizations embed in their reduced generic fibers. | Use the actual pullback over the real-to-complex field morphism, `pointEquivClosedPoint`, right translation, and the standard étale local description. Identify its affine coordinate algebra by `pullbackSpecIso`. | This discharges the integrality premise in the real-point separation argument for the original group. |
-| Algebraic torus containing a diagonal exponential family in A1.1 | Let $V$ be a real vector space and $\lambda_i:V\to\mathbb C$ the real-linear diagonal entries of a commuting family. The lattice $M$ they generate is free of finite rank. The complex point of $D(M)$ with character values $m\mapsto\exp(m(v))$ maps to the prescribed diagonal exponential matrix. These points are Zariski dense, because distinct real-linear maps give distinct exponential characters and distinct multiplicative characters are linearly independent. The monomial weights generate $M$, so the diagonal morphism is a closed immersion. If the exponential matrices lie in the given closed algebraic subgroup, the morphism factors through that subgroup. | Use the existing `diagGroupOver` and `diagGroupPointsEquiv` and take the integer span of the diagonal entries. Distinctness is checked by the derivatives at zero on real lines. Reuse `linearIndependent_monoidHom`, the functor of points of the general linear group, and the affine closed-immersion factorization criterion for the separating evaluations. | Apply to the jointly diagonalized image of the torus Lie algebra and each of the two Cartan components of a commuting tangent vector. Containment of the original torus follows from its dense square real points, and geometric maximality gives the tangent equality. |
-| Applying maximality to diagonal exponentials in A1.1 | If a family of diagonal exponential points contains a Zariski-dense family of points of a maximal torus, then every point of the exponential family belongs to that maximal torus. | Use `Maximal (IsSplitTorusSubgroup ℂ G) P` for the original complex maximal torus and `subgroupSchemePoints` for point membership. The constructed torus is the subobject of its proved closed immersion. The equations of this torus vanish on the separating points of $P$, so the original inclusion factors through it. | The resulting equality of subobjects retains the original torus inclusion. Apply it to the base change of the original real maximal torus. |
-| Density and point membership after complexification in A1.1 | A family of real points separating the regular functions of a real affine scheme still separates regular functions after complexification. A function on the complexification has the form $a+ib$ with $a$ and $b$ pulled back from the real coordinate algebra, so vanishing on the family forces both functions to vanish. For a closed subgroup, a real point whose complexification lies in the complexified subgroup already belongs to the real subgroup. | Use `Over.pullback` along the spectrum of the scalar inclusion, `pullbackSpecIso` for its affine coordinate algebra, and `baseChangeSubgroupIso` for the original subgroup. Use `regular_eq_zero_of_eval_squareRealPoints` and `realPoints_mem_range_iff_vanish` on the original affine schemes. | Supply the density and descent hypotheses for the application of geometric maximality to the original torus in A1.1. |
+| Algebraic torus containing a diagonal exponential family in A1.1 | Let $`V`$ be a real vector space and $`\lambda_i:V\to\mathbb C`$ the real-linear diagonal entries of a commuting family. The lattice $`M`$ they generate is free of finite rank. The complex point of $`D(M)`$ with character values $`m\mapsto\exp(m(v))`$ maps to the prescribed diagonal exponential matrix. These points are Zariski dense, because distinct real-linear maps give distinct exponential characters and distinct multiplicative characters are linearly independent. The monomial weights generate $`M`$, so the diagonal morphism is a closed immersion. If the exponential matrices lie in the given closed algebraic subgroup, the morphism factors through that subgroup. | Use the existing `diagGroupOver` and `diagGroupPointsEquiv` and take the integer span of the diagonal entries. Distinctness is checked by the derivatives at zero on real lines. Reuse `linearIndependent_monoidHom`, the functor of points of the general linear group, and the affine closed-immersion factorization criterion for the separating evaluations. | Apply to the jointly diagonalized image of the torus Lie algebra and each of the two Cartan components of a commuting tangent vector. Containment of the original torus follows from its dense square real points, and geometric maximality gives the tangent equality. |
+| Applying maximality to diagonal exponentials in A1.1 | If a family of diagonal exponential points contains a Zariski-dense family of points of a maximal torus, then every point of the exponential family belongs to that maximal torus. | Use `Maximal (IsSplitTorusSubgroup ℂ G) P` for the original complex maximal torus and `subgroupSchemePoints` for point membership. The constructed torus is the subobject of its proved closed immersion. The equations of this torus vanish on the separating points of $`P`$, so the original inclusion factors through it. | The resulting equality of subobjects retains the original torus inclusion. Apply it to the base change of the original real maximal torus. |
+| Density and point membership after complexification in A1.1 | A family of real points separating the regular functions of a real affine scheme still separates regular functions after complexification. A function on the complexification has the form $`a+ib`$ with $`a`$ and $`b`$ pulled back from the real coordinate algebra, so vanishing on the family forces both functions to vanish. For a closed subgroup, a real point whose complexification lies in the complexified subgroup already belongs to the real subgroup. | Use `Over.pullback` along the spectrum of the scalar inclusion, `pullbackSpecIso` for its affine coordinate algebra, and `baseChangeSubgroupIso` for the original subgroup. Use `regular_eq_zero_of_eval_squareRealPoints` and `realPoints_mem_range_iff_vanish` on the original affine schemes. | Supply the density and descent hypotheses for the application of geometric maximality to the original torus in A1.1. |
 | Complexification of the faithful matrix realization in A1.1 | The complexification of the real general linear group is the complex general linear group. On a complex test scheme, both functors of points assign the group of invertible matrices over its global functions. A real matrix point changes scalars entry by entry, and a faithful closed matrix realization remains a closed immersion. | Use the multiplicative form of `Over.mapPullbackAdj`, the existing general linear group scheme and `schemePointsAlgΓMulEquiv`, and identify the two functors by Yoneda. Compare evaluations on an affine test scheme through `ΓSpecIso` and the existing `schemePointsMulEquiv_mapValue`. | Apply the closed immersion to the actual complexification in the diagonal exponential argument, with the matrix entries of the original real representation. |
 | Change of basis in the complexified realization in A1.1 | Conjugation by a fixed complex invertible matrix is an algebraic automorphism of the complex general linear group. Composing it with the original complexified faithful realization remains a closed immersion and evaluates at the conjugates of the original scalar-extended matrices. | Use the natural automorphism of the general linear functor of points defined by conjugation by the base change of the fixed matrix. Use the Yoneda group functor and the matrix point equivalence. | Supply the actual closed immersion into the general linear group in the joint eigenbasis. |
-| The zero adjoint weight space from geometric maximality in A1.1 | If a tangent vector commutes with the original split torus Lie algebra, so do both of its components under the Cartan involution. In the Cartan matrix realization the torus matrices are symmetric, and each component is symmetric or skew-symmetric. Each of the two families, consisting of the torus Lie algebra and one component, is simultaneously diagonalizable over $\mathbb C$. The associated family of real exponentials contains the squares of the original torus points. The proved maximality and descent assertion puts all its points in the original real torus. Differentiation puts each component in the range of the original torus inclusion differential. | Use the existing tangent representations and their actual manifold derivatives, the common eigenspaces of commuting symmetric operators, `square_eq_torus_lieGroupExp`, the complexified immersion in the chosen basis, and `mem_realTorus_of_diagonalExponential`. Lift the resulting real exponential line along the original smooth closed embedding. Place `units_val_lieGroupExp` beside the general Banach algebra exponential comparison on which it depends. | Supply the zero-weight equality on the original group from geometric maximality and the given compact real form, for use in the splitting Cartan and root comparisons. |
+| The zero adjoint weight space from geometric maximality in A1.1 | If a tangent vector commutes with the original split torus Lie algebra, so do both of its components under the Cartan involution. In the Cartan matrix realization the torus matrices are symmetric, and each component is symmetric or skew-symmetric. Each of the two families, consisting of the torus Lie algebra and one component, is simultaneously diagonalizable over $`\mathbb C`$. The associated family of real exponentials contains the squares of the original torus points. The proved maximality and descent assertion puts all its points in the original real torus. Differentiation puts each component in the range of the original torus inclusion differential. | Use the existing tangent representations and their actual manifold derivatives, the common eigenspaces of commuting symmetric operators, `square_eq_torus_lieGroupExp`, the complexified immersion in the chosen basis, and `mem_realTorus_of_diagonalExponential`. Lift the resulting real exponential line along the original smooth closed embedding. Place `units_val_lieGroupExp` beside the general Banach algebra exponential comparison on which it depends. | Supply the zero-weight equality on the original group from geometric maximality and the given compact real form, for use in the splitting Cartan and root comparisons. |
 | The embedded split torus for a prescribed Lie structure in A1.1 | The identity between the canonical and prescribed Lie structures is smooth in both directions because both structures induce the original topology. Its differential is invertible at each point. Composing with this identity carries the smooth torus embedding into the prescribed ambient group. At the identity the induced Lie algebra isomorphism intertwines the original inclusion and involution differentials. | Use automatic smoothness of continuous homomorphisms and the manifold chain rule. | The original Borel intersection and inherited topology are retained. The embedding is in AlgebraicCartanEmbedded.lean. |
 | A1.1 in the prescribed real Lie structure | Identify the original torus point group with the original Borel intersection via the inclusion. The differential of this identification and that of the identity on the ambient point group carry the zero-weight equality and all adjoint weight equations to the prescribed Lie structure. Character differentials are transported by the differential of the original inclusion. | Use `equivLieEquiv`, `homLieHom_comp`, the algebraic adjoint weight equation, and the original derived Killing form. Apply the splitting Cartan and root multiplicity theorems in the prescribed tangent Lie algebra. | Assemble the conclusions in the existing A1.1 entry, using the original schemes, real subgroups, and actual differentials. |
 | A1.1 from the differentiated weight decomposition | A spanning family of ordinary adjoint weight spaces exhausts the generalized root spaces. When the zero space is the given abelian subalgebra, it is a splitting Cartan. A nonzero root vanishes on the center, remains nonzero on the derived Cartan, and its root space injects into the one-dimensional root space of the derived ideal. | Use the existing `weightSpace`, `rootSpace`, independence of generalized weight spaces, `rootSpace_le_derivedSeries`, and the actual intersection of the Cartan with the derived ideal. Apply the splitting Cartan criterion to the Lie homomorphism range of the original torus differential when the algebraic centralizer equals the torus. Use the nondegenerate Killing form on the derived ideal of a Lie algebra with central radical to obtain dimension one. | Use this as a constituent of A1.1. The identification of the original algebraic roots with the nonzero characters occurring in the differentiated weights is a separate assertion. |
 | Occurring characters and Lie roots in A1.1 | A nontrivial algebraic character is a root if its algebraic adjoint eigenspace is nonzero. The Lie roots are precisely the differentials of the occurring nontrivial characters. | Restrict the existing weight bijection to indices whose ordinary weight space is nonzero. Use separation of regular functions to identify the algebraic weight equations with their evaluations on the original real torus. The comparison uses the actual differential of the torus inclusion and the same ambient Lie algebra. | Keep the root bijection in A1.1. The algebraic coroots and their pairing remain part of A1.2. |
-| Algebraic adjoint weight equation in A1.1 | An adjoint weight equation over a real algebra is conjugation of the base-changed tangent point by the torus point, with the character scaling the infinitesimal coefficient. Over the torus coordinate ring this is an equality at the universal point. Evaluation on square real torus points detects both coefficients, so the equality at the universal point follows from the original real adjoint weight equation. | Use the original points over dual numbers, the algebra map induced by $\varepsilon\mapsto c\varepsilon$, `pointAlgHomEquiv`, and `regular_eq_zero_of_eval_squareRealPoints`. Specialize the universal equality along each original point's evaluation homomorphism. | The equations are on the original algebraic groups over all real algebras, with no choice of a replacement representation. Apply the equivalence to the original root bijection. |
+| Algebraic adjoint weight equation in A1.1 | An adjoint weight equation over a real algebra is conjugation of the base-changed tangent point by the torus point, with the character scaling the infinitesimal coefficient. Over the torus coordinate ring this is an equality at the universal point. Evaluation on square real torus points detects both coefficients, so the equality at the universal point follows from the original real adjoint weight equation. | Use the original points over dual numbers, the algebra map induced by $`\varepsilon\mapsto c\varepsilon`$, `pointAlgHomEquiv`, and `regular_eq_zero_of_eval_squareRealPoints`. Specialize the universal equality along each original point's evaluation homomorphism. | The equations are on the original algebraic groups over all real algebras, with no choice of a replacement representation. Apply the equivalence to the original root bijection. |
 | ABPTV Lemmas 4.5 and 4.11 | Retain the simple simply connected hypotheses for the root-length classification in Lemma 4.5. State Lemma 4.11 separately for all groups in Definition 4.1, and include its character action. Distinguish free and pairwise transitive action from existence of a pseudospherical type. | Use the original normalized endpoints and their proved square identities. The finite representation argument uses the existing central-character theorem. No order-based replacement definition of metaplecticity is allowed. Partial formal consequences remain constituents of the same staged entry until the original group actions have been identified. | Keep `pseudospherical_weyl_invariance` as the existing source location. The split Cartan two-torsion observation belongs in A1.1. Necessary finite-group arguments belong in its Lean theorem cluster, without additional blueprint theorem goals. |
 | Quarter-rotation action and central characters in Lemma 4.11 | The inverse quarter rotation acts on the original covering Cartan by its normalizer conjugation action. An irreducible finite-dimensional complex representation has a central character by Schur's lemma. | Reuse `Subgroup.normalizerMonoidHom`, `Representation.IntertwiningMap.centralMul`, and Schur's scalar algebra isomorphism. Reuse the existing finite-dimensionality proof for finite-group irreducible representations by making that theorem available to the later argument. Derive the reflection formula on the original center; do not introduce another group action or assume the formula in the final quarter-rotation result. | Extend the existing central-character and pseudospherical theorem clusters. These are necessary assertions in the proof of Lemma 4.11, not additional blueprint goals. |
 | Quotient characters in Lemma 4.11(4) | If two central characters agree on the distinguished kernel element and are trivial on the prescribed nonmetaplectic endpoints, their quotient descends uniquely to the quotient of the center's image by the projected endpoints. Conversely every character of that quotient gives such a central-character twist. | Use the original cover projection, `Subgroup.map`, `MonoidHom.subgroupMap`, `Subgroup.closure`, and `QuotientGroup`. The statements concern actual central characters; no replacement predicate for pseudospherical representations or new representation carrier is introduced. Combine with the existing existence and uniqueness theorems for genuine irreducible representations. | The finite character argument belongs in `PseudosphericalCharacterAction.lean`, within the existing Lemma 4.11 cluster, with no additional blueprint theorem goal. |
@@ -1222,9 +1229,9 @@ exponentials.
 
 | Unitarity comparison for the distinguished constituents without a chosen quotient | For a finite-index restriction and a surjection of compact groups, use the induced equivalence of simple subquotients. Apply `isUnitarizableDistinguishedConstituent_iff_of_surjective_real_restriction_comparison` to transfer the positive Hermitian form along the compact and real Lie maps. See `unitary_shimura.linear_pseudospherical_criteria`. |
 
-| Actual normalized constituent comparison on the identity component | Put $L=K\cap G^\circ$. Restriction of the normalized inducing functions intertwines the $L$-actions and the complex Lie actions via the inclusion differential. In `hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction` the same intertwiner identifies the distinguished constituents and yields the unitarity comparison. See `unitary_shimura.linear_pseudospherical_criteria`. |
+| Actual normalized constituent comparison on the identity component | Put $`L=K\cap G^\circ`$. Restriction of the normalized inducing functions intertwines the $`L`$-actions and the complex Lie actions via the inclusion differential. In `hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction` the same intertwiner identifies the distinguished constituents and yields the unitarity comparison. See `unitary_shimura.linear_pseudospherical_criteria`. |
 
-| Exact statement of the scalar principal-series compact conclusions | `HasScalarPrincipalSeriesComponentProperties` asserts local finiteness and smoothness on compact types, a one-dimensional $K\cap G^\circ$-fixed space, and the distinguished simple subquotient property. The theorem `hasScalarPrincipalSeriesComponentProperties_of_cartan_retraction` proves this conjunction directly. See `unitary_shimura.linear_pseudospherical_criteria`. |
+| Exact statement of the scalar principal-series compact conclusions | `HasScalarPrincipalSeriesComponentProperties` asserts local finiteness and smoothness on compact types, a one-dimensional $`K\cap G^\circ`$-fixed space, and the distinguished simple subquotient property. The theorem `hasScalarPrincipalSeriesComponentProperties_of_cartan_retraction` proves this conjunction directly. See `unitary_shimura.linear_pseudospherical_criteria`. |
 
 | Full distinguished spherical restriction on the fixed original spaces | `HasSphericalDistinguishedPrincipalSeriesRestriction` records the actual original-function restriction, the actual complexified inclusion differential, the derived compact properties and spherical distinguished existence, the distinguished unitarity equivalence, and an explicit isomorphism after restriction for every pair of simple subquotient representatives containing the prescribed compact type and spherical type. Every function space and joint action algebra is the original one. The full property is proved from the verified normalized comparison and the existing representative-level spherical-subquotient equivalence, with all smoothness, dimension, normality, finite-index and compactness conditions discharged for the actual compact intersection. It does not replace the J-isomorphism assertion by a unitarity equivalence. Home: `unitary_shimura.linear_pseudospherical_criteria`. |
 
@@ -1385,7 +1392,7 @@ blueprint nodes; all ABPTV Lean witnesses and alignment reviews remain pending.
 | Unitarizability | Existence of a positive definite invariant Hermitian form on the Harish-Chandra module, together with the standard globalization comparison when a Hilbert-space assertion is made |
 | Multiplicity space | The literal ABPTV convention `Hom_M(V_mu, V_mu0)`; any opposite Hom convention requires an explicit duality theorem |
 | Petite compact type | ABPTV Definition 4.9: every eigenvalue of `d mu(i Z_alpha)` has absolute value at most two; the bounds for fine and pseudospherical types are one and one half |
-| Weyl operator | **Textbook sentence:** For \(1+z\ne0\), \(R(S,z)=(I+zS)/(1+z)\). For a specified word \([\alpha_1,\ldots,\alpha_r]\), set \(w_i=s_{\alpha_i}\cdots s_{\alpha_1}\) and multiply \(R_r\cdots R_1\), with factor \(i\) evaluated at \(\tau_{\alpha_i}(w_{i-1}\nu)(\alpha_i^\vee)\); every denominator is nonzero and the empty product is the identity. **Lean form:** `rankOneWeylOperator (S : Module.End ℂ E) (z : ℂ) (hz : 1 + z ≠ 0) : Module.End ℂ E := (1 + z)⁻¹ • (1 + z • S)`. `WeylOperatorDomain (ρ : Representation ℂ W (A →ₗ[ℝ] ℂ)) (s : I → W) (c : I → A) (τ : I → ℝ) (word : List I) (ν : A →ₗ[ℝ] ℂ) : Prop` has empty case True and cons case `(1 + (τ i : ℂ) * ν (c i) ≠ 0) ∧ WeylOperatorDomain ρ s c τ rest (ρ (s i) ν)`. `weylOperator (σ : Representation ℂ W E) (ρ : Representation ℂ W (A →ₗ[ℝ] ℂ)) (s : I → W) (c : I → A) (τ : I → ℝ) (word : List I) (ν : A →ₗ[ℝ] ℂ) (h : WeylOperatorDomain ρ s c τ word ν) : Module.End ℂ E` has empty case `1` and cons case `weylOperator σ ρ s c τ rest (ρ (s i) ν) h.2 * rankOneWeylOperator (σ (s i)) ((τ i : ℂ) * ν (c i)) h.1`. **Working carrier and instances:** Existing `Module.End`, `Representation`, `LinearMap`, `List`, and `Prop`; `{I W A E : Type*} [Group W] [AddCommGroup A] [Module ℝ A] [AddCommGroup E] [Module ℂ E]`, with the existing complex module structure on real-linear parameters. No replacement Weyl group, Cartan carrier, action type, root datum, or coroot family. **Bridges and reuse:** Instantiate the original operator with the proved natural same-carrier action, using `complexParameterRepresentation` or `subgroupComplexParameterRepresentation` through the actual parameter-space equivalence. Reuse `cartanParameterPullback`, `cartanMapDifferential`, `cocharacterTangent`, and the retained/dual associated-torus and differential theorems. Prove actual root-reflection formulas, the common-Weyl generators used by `σ`, correct-carrier action conjugacy, and the original metaplectic scale before factor-parameter equality, denominator-domain equivalence, and ordered-product equality. **Names and home:** `rankOneWeylOperator`, `WeylOperatorDomain`, `weylOperator` at `unitary_shimura.rank_one_weyl_operator`; the original comparison remains `unitary_shimura.weyl_operator_comparison`. **Status and faithfulness:** Proposed blueprint transcription independently definition-reviewed and presented on 2026-11-10 before implementation; no compiler or original-lemma verification asserted. Keep all complex parameters on the common domain, finite-dimensional unitary `σ` and actual simple roots/coroots in the original specialization, source `τ=2` at metaplectic roots and `1` otherwise, and order \(R_r\cdots R_1\). An unrestricted step-family recurrence is auxiliary only; no parallel public Weyl-operator definition. Denominator proofs do not change the value. Reduced-expression independence is separate. Auxiliary conditional comparisons do not certify Lemma 13.7. |
+| Weyl operator | **Textbook sentence:** For $`1+z\ne0`$, $`R(S,z)=(I+zS)/(1+z)`$. For a specified word $`[\alpha_1,\ldots,\alpha_r]`$, set $`w_i=s_{\alpha_i}\cdots s_{\alpha_1}`$ and multiply $`R_r\cdots R_1`$, with factor $`i`$ evaluated at $`\tau_{\alpha_i}(w_{i-1}\nu)(\alpha_i^\vee)`$; every denominator is nonzero and the empty product is the identity. **Lean form:** `rankOneWeylOperator (S : Module.End ℂ E) (z : ℂ) (hz : 1 + z ≠ 0) : Module.End ℂ E := (1 + z)⁻¹ • (1 + z • S)`. `WeylOperatorDomain (ρ : Representation ℂ W (A →ₗ[ℝ] ℂ)) (s : I → W) (c : I → A) (τ : I → ℝ) (word : List I) (ν : A →ₗ[ℝ] ℂ) : Prop` has empty case True and cons case `(1 + (τ i : ℂ) * ν (c i) ≠ 0) ∧ WeylOperatorDomain ρ s c τ rest (ρ (s i) ν)`. `weylOperator (σ : Representation ℂ W E) (ρ : Representation ℂ W (A →ₗ[ℝ] ℂ)) (s : I → W) (c : I → A) (τ : I → ℝ) (word : List I) (ν : A →ₗ[ℝ] ℂ) (h : WeylOperatorDomain ρ s c τ word ν) : Module.End ℂ E` has empty case `1` and cons case `weylOperator σ ρ s c τ rest (ρ (s i) ν) h.2 * rankOneWeylOperator (σ (s i)) ((τ i : ℂ) * ν (c i)) h.1`. **Working carrier and instances:** Existing `Module.End`, `Representation`, `LinearMap`, `List`, and `Prop`; `{I W A E : Type*} [Group W] [AddCommGroup A] [Module ℝ A] [AddCommGroup E] [Module ℂ E]`, with the existing complex module structure on real-linear parameters. No replacement Weyl group, Cartan carrier, action type, root datum, or coroot family. **Bridges and reuse:** Instantiate the original operator with the proved natural same-carrier action, using `complexParameterRepresentation` or `subgroupComplexParameterRepresentation` through the actual parameter-space equivalence. Reuse `cartanParameterPullback`, `cartanMapDifferential`, `cocharacterTangent`, and the retained/dual associated-torus and differential theorems. Prove actual root-reflection formulas, the common-Weyl generators used by `σ`, correct-carrier action conjugacy, and the original metaplectic scale before factor-parameter equality, denominator-domain equivalence, and ordered-product equality. **Names and home:** `rankOneWeylOperator`, `WeylOperatorDomain`, `weylOperator` at `unitary_shimura.rank_one_weyl_operator`; the original comparison remains `unitary_shimura.weyl_operator_comparison`. **Status and faithfulness:** Proposed blueprint transcription independently definition-reviewed and presented on 2026-11-10 before implementation; no compiler or original-lemma verification asserted. Keep all complex parameters on the common domain, finite-dimensional unitary `σ` and actual simple roots/coroots in the original specialization, source `τ=2` at metaplectic roots and `1` otherwise, and order $`R_r\cdots R_1`$. An unrestricted step-family recurrence is auxiliary only; no parallel public Weyl-operator definition. Denominator proofs do not change the value. Reduced-expression independence is separate. Auxiliary conditional comparisons do not certify Lemma 13.7. |
 | Form comparison | Positive semidefiniteness on a principal-series multiplicity space; positive definiteness only on the quotient by the radical |
 | Parameter comparison | Pullback by `d Psi`, with doubled coroots at metaplectic roots; explicitly retain Weyl equivariance and the map's direction |
 | Theta correspondence | The oscillator-representation construction, its character twist and nonvanishing assertions; do not replace the definition by equality of infinitesimal characters |
@@ -1500,7 +1507,7 @@ decomposition and existence of a Cartan involution remain separate theorems.
 
 | Surface | Textbook definition and existing formal carrier |
 |---|---|
-| Split torus as a group scheme | A group scheme is a split torus if it is isomorphic to `diagGroupOver k M` as a group object over $k$ for some finite free integer lattice $M$. Use `FGModuleCat` and `Module.Free` for $M$ and `diagGroupOver.instGrpObj` for the group law. The coordinate algebra description follows by the canonical evaluation map. |
+| Split torus as a group scheme | A group scheme is a split torus if it is isomorphic to `diagGroupOver k M` as a group object over $`k`$ for some finite free integer lattice $`M`$. Use `FGModuleCat` and `Module.Free` for $`M`$ and `diagGroupOver.instGrpObj` for the group law. The coordinate algebra description follows by the canonical evaluation map. |
 | Geometrically maximal torus and splitness | Extend the actual subgroup inclusion to a specified algebraic closure. Maximality is among all closed torus subobjects of that actual extended group. A split maximal torus is a split torus over the ground field whose extension is maximal in this geometric sense. `HasSplitMaximalTorus` is a property of the existing ambient group; reductivity, almost-simplicity, and algebraic simple connectedness remain explicit independent hypotheses. |
 | Base-changed subgroup carrier | Expose the canonical existing subobject-representative isomorphism `baseChangeSubgroupIso`: the underlying group object of `baseChangeSubgroup f A P` is isomorphic to the actual pullback of the original subgroup object. Reuse `Subobject.underlyingIso` and the already proved preservation of monomorphisms; do not duplicate the private preservation argument in the torus file. |
 | Closed real-point inclusions | Keep the existing real-point carrier and its regular-function topology. For a closed immersion between affine real group schemes, prove that its real-point map is a closed embedding. Use surjectivity of pullback on global functions and the common zero locus of its kernel. No alternate Euclidean realization of the point set is defined. |
@@ -1519,12 +1526,12 @@ the Lie-group definitions above apply to supplied actual Lie-group structures.
 
 | Surface | Textbook definition and existing formal carrier |
 |---|---|
-| Fixed and intersected subgroups | On the given real-points group, use `MonoidHom.eqLocus` for $K=G^\theta$, `Subgroup.inf` and `Subgroup.map` for $A=B\cap\theta(B)$ and $M=A\cap K$. The identity component is the existing `Subgroup.connectedComponentOfOne` of the actual subgroup $A$, mapped by its inclusion. Prove the membership formulae, stability under an involution, and $A\cap K=B\cap K$. These definitions make sense before the separate maximal-compactness and split-Cartan theorems. |
+| Fixed and intersected subgroups | On the given real-points group, use `MonoidHom.eqLocus` for $`K=G^\theta`$, `Subgroup.inf` and `Subgroup.map` for $`A=B\cap\theta(B)`$ and $`M=A\cap K`$. The identity component is the existing `Subgroup.connectedComponentOfOne` of the actual subgroup $`A`$, mapped by its inclusion. Prove the membership formulae, stability under an involution, and $`A\cap K=B\cap K`$. These definitions make sense before the separate maximal-compactness and split-Cartan theorems. |
 | Conditional notation and existence | A definition involving a Lie algebra or a smooth covering is stated on the same existing groups with the indicated compatible smooth structures supplied. This does not assert existence of those structures. Every identification with an actual subgroup must be an explicit condition on its actual inclusion and differential; an independently supplied Cartan subalgebra or positive system cannot replace that identification. The full notation entry remains unlinked until every written definition has a matching declaration or an admitted defining dependency. |
 | Unipotence and the unipotent radical | Use Milne, §§6.45–6.46 and §14(b): every nonzero finite-dimensional rational representation has a nonzero fixed vector. Rational representations use the existing `Comodule` on the actual coordinate Hopf algebra, and the fixed-vector equation is the literal `coaction v = v ⊗ 1`. Finite-dimensional vector spaces use the existing `FGModuleCat`, not quantification over carriers and algebraic structures. The unipotent radical is characterized by `IsGreatest` among smooth geometrically connected closed normal unipotent subgroup schemes. Existence is a separate theorem. Any coordinate Hopf algebra used here must come from the original group law, with the comparison proved. |
 | Compact types | An irreducible smooth finite-dimensional complex representation of the specified compact Lie group is an object of the existing `FDRep` satisfying the existing smoothness and irreducibility predicates. Its isomorphism class uses `CategoryTheory.isIsomorphicSetoid` on the corresponding existing full subcategory. No new representation or equivalence relation is defined. |
 | Subgroup Lie algebras | On an actual subgroup with its inherited topology and a supplied finite-dimensional Lie-group structure, its inclusion must be smooth and its actual differential at the identity injective. An existing ambient `LieSubalgebra` represents this subgroup Lie algebra precisely when its underlying submodule equals the range of that differential. The resulting linear equivalence is constructed from this differential. No unrelated Lie algebra is substituted for the subgroup. |
-| Roots determined by the Borel subgroup | Use the existing canonical Lie root system for a splitting Cartan subalgebra identified with the actual Lie algebra of $A$. The roots occurring in the actual Lie algebra of $B$ are the roots whose existing root spaces are contained in that Lie subalgebra. Their positive-system property is a separate theorem. Complex parameters are the actual real-linear maps to $\mathbb C$, acted on by pullback along the existing contravariant coweight maps. Prove the action and reflection formulae. |
+| Roots determined by the Borel subgroup | Use the existing canonical Lie root system for a splitting Cartan subalgebra identified with the actual Lie algebra of $`A`$. The roots occurring in the actual Lie algebra of $`B`$ are the roots whose existing root spaces are contained in that Lie subalgebra. Their positive-system property is a separate theorem. Complex parameters are the actual real-linear maps to $`\mathbb C`$, acted on by pullback along the existing contravariant coweight maps. Prove the action and reflection formulae. |
 | Connected smooth double cover | On the same specified finite-dimensional real Lie groups, a connected smooth central double cover satisfies the existing `IsLieGroupDoubleCover` condition and `ConnectedSpace` for its total group. The central kernel and its nonidentity element remain Ma's original fields. Existence and uniqueness of this cover are separate theorems. |
 | Definitions versus structure theorems | Preserve the entire mathematical content of the notation entry, but distinguish its definition of compatible choices from the assertions that these choices exist for every algebraic group under consideration. State the real-point Lie structure, the Borel–Cartan comparisons, and the connected-cover existence and uniqueness as separate theorem goals. Formalization of the conditional definitions does not certify these theorems or an unconditional construction from the algebraic assumptions alone. The tangent Killing condition, Cartan property, triangularizability, and differential comparisons must be explicit; none is silently inferred. |
 | Real points of the unipotent radical | For an actual Borel subobject and an actual subgroup of it satisfying `IsUnipotentRadical`, take the image on real points of the composite of the two original inclusions. The image is the existing `MonoidHom.range`. Prove factorization and containment in the actual Borel point subgroup. |
@@ -1657,12 +1664,12 @@ responses are not retained by the browser cache. This changes presentation only.
 |---|---|
 | Root-element commutator | Evaluate the original root character on the original coroot at minus one and apply signed conjugation of the rotation. Use the existing group commutator, the actual rotation endpoints, and the square alternatives. |
 | Highest weights and the spectral bound | Use the original spectral bound. For the highest-weight step, the highest weight occurs in the spectrum, all weights differ from it by a nonnegative integral combination of positive roots, and the tested directions are stable under negation and under the compact Weyl group. The Cayley-transform comparison supplies the tested imaginary coroots separately. |
-| Linear pseudospherical types and finite-index unitarity | Use the original rotation period and group-component maps. Apply the integral spectral theorem and the decomposition into eigenspaces to characterize triviality on each rotation. For the finite-index assertion, pull the form on a summand back through the maps \(v\mapsto P(k^{-1}v)\), sum over left cosets \(kH\), and use irreducibility to obtain positive definiteness. |
+| Linear pseudospherical types and finite-index unitarity | Use the original rotation period and group-component maps. Apply the integral spectral theorem and the decomposition into eigenspaces to characterize triviality on each rotation. For the finite-index assertion, pull the form on a summand back through the maps $`v\mapsto P(k^{-1}v)`$, sum over left cosets $`kH`$, and use irreducibility to obtain positive definiteness. |
 | Semisimplicity under finite-index restriction | Work with the existing complex subalgebra of endomorphisms generated by the restricted group and Lie algebra actions. For a normal subgroup, take a maximal proper submodule, intersect its translates, and embed the original space in the product of the simple quotients by the translated submodules. For an arbitrary subgroup, apply the normal case to its normal core and average projections over the quotient by the core. Use Mathlib's submodule quotient and semisimplicity theorems. |
 | Finite vectors under restriction to finite index | Translate the finite-dimensional invariant space for the subgroup by one representative of each left coset. Their sum is finite-dimensional and invariant under the whole group. Use the existing finite-vector subrepresentation and the original quotient by a subgroup. |
 | Smooth induction on an open subgroup | For an open subgroup meeting every left coset of the inducing subgroup, restrict the original equivariant functions. Use the existing extension by left equivariance. On a translate of the open subgroup, the extension is the original function composed with the inverse translation and followed by the action of the translating inducing element. Finite index in the acting compact group preserves the finite-vector condition. The chain rule compares the two differentiated right translations along the inclusion. |
 | Irreducibility in the presence of a fixed line | For a normal subgroup of finite index, a one-dimensional fixed space is stable under the full compact action. The restricted joint algebra applied to a vector spanning that line generates the entire module by irreducibility. Semisimplicity of restriction gives projections onto each summand. The projection of the fixed line is fixed, so the line lies in one summand, which must be the entire module. Use the existing joint algebra and the subspace of invariants. |
-| Cayley conjugation and the compact short-root calculation | Use the normalized matrices in the actual special linear Lie algebra. Over \(\mathbb C\), conjugate \(H=\operatorname{diag}(1,-1)\) to \(i(E-F)\) by a determinant-one matrix. For the compact short-root calculation in type \(C_2\), the two eigenspaces of \(i(E-F)\) admit orthonormal eigenvectors, giving a conjugating matrix in \(\operatorname{U}(2)\). |
+| Cayley conjugation and the compact short-root calculation | Use the normalized matrices in the actual special linear Lie algebra. Over $`\mathbb C`$, conjugate $`H=\mathrm{diag}(1,-1)`$ to $`i(E-F)`$ by a determinant-one matrix. For the compact short-root calculation in type $`C_2`$, the two eigenspaces of $`i(E-F)`$ admit orthonormal eigenvectors, giving a conjugating matrix in $`\mathrm{U}(2)`$. |
 | The compact normalizer quotient | Use the normalizer and quotient of the original point subgroups. A real normalizer element normalizes the torus scheme because its conjugation and inverse factor through the torus by density of the real squares. Membership of a real point in the torus descends from complex points by injectivity of the scalar extension. The resulting map of normalizer quotients is injective. Generation of its target uses the algebraic Weyl group theorem. |
 | Opposite root products in the normalizer | Two dominant morphisms of irreducible schemes locally of finite type over an algebraically closed field have a common rational value. Their generic points map to the same point, so their fiber product is nonempty and has a rational point. Apply this to a product of negative root groups, the torus, and positive root groups, and to its right translate. The dominance of the product and the separation of the opposite unipotent factors must be established on the original group. |
 | Weyl action on positive systems | Use the existing base and Weyl action of a reduced crystallographic root system. For a real linear functional nonzero on every root, maximize its value on the sum of the positive roots over the subgroup generated by the simple reflections. A simple reflection permutes the other positive roots and negates its own simple root, so every simple root is positive at a maximum. Apply the result to a regular functional composed with the action of a normalizer element. |
@@ -1719,24 +1726,24 @@ responses are not retained by the browser cache. This changes presentation only.
 | The compact Lie algebra in the derived ideal | Decompose the ambient reductive Lie algebra as the direct sum of its center and its derived ideal. The Cartan involution preserves the derived ideal and negates the center because the center lies in the split Cartan. A fixed vector therefore has zero central component. |
 | Compact root centralizers for a reductive Lie algebra | The normalized rank-one homomorphisms factor through the derived ideal. Restriction of roots identifies their span with the dual of the derived Cartan and carries the prescribed signs to an additive subgroup there. Apply the strongly orthogonal root selection in the derived ideal and include the resulting centralizer back into the ambient algebra. |
 | Adjoint signs on the original compact Cartan | The square of each torus point in the compact Cartan is the identity. The upper root vector has the eigenvalue given by its algebraic root character. The adjoint action commutes with the Cartan differential, so the compact generator has the same eigenvalue. The differentials of the characters trivial at the given point determine the roots with positive sign. |
-| Linear coroot endpoints in the identity component | Pull back the negative Killing form of the derived ideal to the fixed compact Lie algebra. In the compact identity component, take a logarithm of a Cartan element and conjugate it into the self-centralizing span of fixed compact root generators. In the resulting product of commuting rotations, centralization of the positive diagonals forces each angle to belong to \(\pi\mathbb Z\). |
+| Linear coroot endpoints in the identity component | Pull back the negative Killing form of the derived ideal to the fixed compact Lie algebra. In the compact identity component, take a logarithm of a Cartan element and conjugate it into the self-centralizing span of fixed compact root generators. In the resulting product of commuting rotations, centralization of the positive diagonals forces each angle to belong to $`\pi\mathbb Z`$. |
 | Kernel on the original linear compact Cartan | The preimage of the compact subgroup in the split torus is compact, so its points have square one. The algebraic coroot differential identifies the integrated positive diagonals and endpoints with real points of the original split torus. Use its commutativity and the algebraic root signs in the endpoint generation theorem. |
 | Fixed lines in the distinguished subquotient | A vector fixed by a compact subgroup is the image of one under an intertwiner from the one-dimensional trivial representation. Such an intertwiner lifts through a surjective map from a smooth locally finite representation. Thus a nonzero fixed space of a subquotient of a representation with a single fixed line also has dimension one. |
 | Components of the covered compact group | Lift a path from the identity to any point of the base identity component. If the compact Cartan meets every component of the base, remove a Cartan representative from the projection of a given covered element and lift the resulting identity-component element along a path. |
 | Spectral bounds on a connected compact constituent | If the full compact group is the product of the covered compact Cartan and the identity component, the Cartan translates of a nonzero constituent span the full irreducible space. A Cartan translate sends an eigenvector of a prescribed imaginary differential to an eigenvector with the same or opposite eigenvalue. The span of eigenspaces within the bound therefore contains the whole representation whenever it contains one constituent. |
 | Actual imaginary differentials on the connected constituent | Each normalized rotation lies in the compact identity component because its parameter space is connected and the rotation starts at the identity. Give that open subgroup its induced charts. Differentiate the equivariance identity of the inclusion along the lifted rotation. Differentiate signed conjugation by a covered Cartan element along the rotation or its parameter reversal. |
-| Cayley conjugation in the ambient complex Lie algebra | For a normalized triple \((E,F,H)\), compose the exponentials of the nilpotent derivations \(-i\operatorname{ad}(E)/2\) and \(-i\operatorname{ad}(F)\). Their action on the triple is determined by the first three terms of each exponential. The composite sends \(H\) to \(i(E-F)\) and fixes the common centralizer of \(E\) and \(F\). |
+| Cayley conjugation in the ambient complex Lie algebra | For a normalized triple $`(E,F,H)`$, compose the exponentials of the nilpotent derivations $`-i\mathrm{ad}(E)/2`$ and $`-i\mathrm{ad}(F)`$. Their action on the triple is determined by the first three terms of each exponential. The composite sends $`H`$ to $`i(E-F)`$ and fixes the common centralizer of $`E`$ and $`F`$. |
 | The imaginary coroot after one Cayley transform | Transport the split complex Cartan and the two opposite root spaces by the ambient automorphism. Its image is a Cartan, and the transported triple identifies the canonical coroot there. The involution fixes the image of the diagonal and negates the original root kernel and the transported upper root line. |
 | The Killing form on the complexified derived ideal | In a real basis of the derived ideal, the matrix of the complex Killing form in the extended basis is obtained by applying the scalar inclusion to the real matrix. Its determinant is the image of the nonzero real determinant. |
 | Scalar extension of the original split Cartan | The scalar extension is the image of the scalar extension of the original inclusion. A tensor lies in this image precisely when its real and imaginary parts lie in the real Cartan. If a tensor normalizes this image, each of its parts normalizes the real Cartan, so both parts belong to it. |
-| Complexification of a normalized split-root triple | Extend the root functional complex-linearly. For a Cartan vector with real and imaginary parts \(u,v\), the extended root has value \(\alpha(u)+i\alpha(v)\). Bilinearity of the bracket gives the two opposite root spaces of the complexified triple. Its diagonal member is the canonical coroot of the extended root. Extend the Cartan involution complex-linearly and apply the rank-one Cayley comparison. |
+| Complexification of a normalized split-root triple | Extend the root functional complex-linearly. For a Cartan vector with real and imaginary parts $`u,v`$, the extended root has value $`\alpha(u)+i\alpha(v)`$. Bilinearity of the bracket gives the two opposite root spaces of the complexified triple. Its diagonal member is the canonical coroot of the extended root. Extend the Cartan involution complex-linearly and apply the rank-one Cayley comparison. |
 | Simultaneous Cayley conjugation | Strong orthogonality makes every bracket between the two pairs of opposite root spaces vanish, since none of the four sums is a root or zero. For a finite family of commuting rank-one subalgebras, compose their Cayley automorphisms. The automorphism for one subalgebra fixes each other subalgebra pointwise. Thus the composite has the same action on each triple as its own Cayley automorphism and fixes the common centralizer of all the triples. |
 | Descent of a complex Cartan to a real subspace | If a complex Cartan is the complexification of a real vector subspace, the bracket preserves the real subspace by taking real parts. Its lower central series embeds in that of the complex Cartan. A real element normalizing the real subalgebra normalizes the complex Cartan after scalar extension, so self-normalization descends. |
 | Exhaustion of the roots after complexification | The complex extensions of the real weight spaces of a split Cartan span the complexified Lie algebra. Independence of distinct weight spaces then forces each complex root to be the extension of a nonzero real weight. Pullback by a Lie automorphism transports the root equation and gives the same conclusion for an arbitrary root of the image Cartan. |
-| Imaginary roots and the common root kernel | Under simultaneous Cayley conjugation the common root kernel is fixed pointwise and is negated by the Cartan involution. The images of the selected coroots are fixed by the involution. A transported root is therefore imaginary precisely when its real pullback vanishes on the common kernel. Equivalently the pullback is the sum of the selected roots with coefficients \(r(H_j)/2\), obtained by applying \(r\) to the Cartan decomposition along the selected coroots. |
-| Support of a short root in the span of long strongly orthogonal roots | If every selected root has twice the squared length of a root \(\alpha\) in their span, each integral pairing \(p_j=\alpha(H_j)\) belongs to \(\{-1,0,1\}\). The length identity gives \(\alpha_j(H_\alpha)=2p_j\). Evaluate the coordinate expansion of \(\alpha\) at \(H_\alpha\) to obtain \(\sum_j p_j^2=2\), so exactly two coordinates are nonzero. |
-| Real Cartan after simultaneous Cayley conjugation | For pairwise strongly orthogonal roots, subtract \(\sum_j \alpha_j(v)H_j/2\) from a vector \(v\) of the split Cartan to obtain a vector annihilated by every selected root. The simultaneous Cayley automorphism fixes the common kernel and sends \(H_j\) to \(i Z_j\). Its image is the complexification of the sum of the real common kernel and the real span of the \(Z_j\). The involution negates the first summand and fixes the second. If the span of the \(Z_j\) equals its centralizer in the fixed Lie algebra, it is maximal abelian there. The automorphism transports each selected root and its canonical coroot into this same Cartan. Applying the involution to the root equation of the transported upper root vector proves that the root is fixed, and the involution negates its one-dimensional root space. |
-| Original compact-type classification of Lemma 4.19 | The kernel on \(M_H\) is the inverse image of \(K_H^\circ\) under inclusion in \(K_H\). Identify it with the subgroup generated by the original involutive endpoints and apply character descent. The projected rank-one rotations in the linear compact group have period \(2\pi\). Thus the level bound is equivalent to triviality on \(K_H^\circ\), and irreducibility gives the unique component character. |
+| Imaginary roots and the common root kernel | Under simultaneous Cayley conjugation the common root kernel is fixed pointwise and is negated by the Cartan involution. The images of the selected coroots are fixed by the involution. A transported root is therefore imaginary precisely when its real pullback vanishes on the common kernel. Equivalently the pullback is the sum of the selected roots with coefficients $`r(H_j)/2`$, obtained by applying $`r`$ to the Cartan decomposition along the selected coroots. |
+| Support of a short root in the span of long strongly orthogonal roots | If every selected root has twice the squared length of a root $`\alpha`$ in their span, each integral pairing $`p_j=\alpha(H_j)`$ belongs to $`\lbrace-1,0,1\rbrace`$. The length identity gives $`\alpha_j(H_\alpha)=2p_j`$. Evaluate the coordinate expansion of $`\alpha`$ at $`H_\alpha`$ to obtain $`\sum_j p_j^2=2`$, so exactly two coordinates are nonzero. |
+| Real Cartan after simultaneous Cayley conjugation | For pairwise strongly orthogonal roots, subtract $`\sum_j \alpha_j(v)H_j/2`$ from a vector $`v`$ of the split Cartan to obtain a vector annihilated by every selected root. The simultaneous Cayley automorphism fixes the common kernel and sends $`H_j`$ to $`i Z_j`$. Its image is the complexification of the sum of the real common kernel and the real span of the $`Z_j`$. The involution negates the first summand and fixes the second. If the span of the $`Z_j`$ equals its centralizer in the fixed Lie algebra, it is maximal abelian there. The automorphism transports each selected root and its canonical coroot into this same Cartan. Applying the involution to the root equation of the transported upper root vector proves that the root is fixed, and the involution negates its one-dimensional root space. |
+| Original compact-type classification of Lemma 4.19 | The kernel on $`M_H`$ is the inverse image of $`K_H^\circ`$ under inclusion in $`K_H`$. Identify it with the subgroup generated by the original involutive endpoints and apply character descent. The projected rank-one rotations in the linear compact group have period $`2\pi`$. Thus the level bound is equivalent to triviality on $`K_H^\circ`$, and irreducibility gives the unique component character. |
 
 ### Section 4 checkpoint (2026-11-05)
 
@@ -1746,7 +1753,7 @@ The metaplectic root-length classification of Lemma 4.5 and the full normalizer 
 |---|---|
 | Original groups in Lemmas 4.5, 4.8, and 4.11 | Apply the split Cartan comparison once. Use its bijection to choose the algebraic character of each Lie root, use the original algebraic coroot and Theorem I to construct the normalized homomorphism, and lift the rotation in the compact preimage supplied by A1.3. The same rotations give the prescribed endpoints for the commutator, centrality, Weyl action, and quotient-character action. Derive commutativity and finiteness from the split torus. Use connectedness and simplicity only for the root-length classification. |
 
-All three assertions of Lemma 4.19 are assembled in `OriginalLinearPseudosphericalTypes.lean`. The compact Cartan surjects onto the finite abelian quotient \(H/H^\circ\), and the kernel on \(K_H\) is \(K_H^\circ\). The endpoint comparison constructs a faithful realization from the original affine group and identifies \(M_H\cap H^\circ\) with the subgroup generated by the original coroot values at \(-1\). The proof that a nonzero fixed space in a subquotient inherits dimension one is verified. Lemma 4.20 still requires the Type I assertion, the application to the original distinguished principal-series subquotient, and the local comparison of principal series.
+All three assertions of Lemma 4.19 are assembled in `OriginalLinearPseudosphericalTypes.lean`. The compact Cartan surjects onto the finite abelian quotient $`H/H^\circ`$, and the kernel on $`K_H`$ is $`K_H^\circ`$. The endpoint comparison constructs a faithful realization from the original affine group and identifies $`M_H\cap H^\circ`$ with the subgroup generated by the original coroot values at $`-1`$. The proof that a nonzero fixed space in a subquotient inherits dimension one is verified. Lemma 4.20 still requires the Type I assertion, the application to the original distinguished principal-series subquotient, and the local comparison of principal series.
 
 For Lemma 4.18, the original normalized compact operators give the same level on each constituent of the restriction to the compact identity component. In the split semisimple Lie algebra, simultaneous Cayley conjugation carries the complexified split Cartan to the complexification of a real Cartan subalgebra. A choice of strongly orthogonal roots makes the fixed part of this real Cartan maximal abelian in the fixed Lie algebra. For each root in this family, the imaginary multiple of the normalized compact generator is the canonical coroot of its transported noncompact imaginary root. The comparison with the full set of imaginary coroots prescribed in the lemma remains open.
 
@@ -1754,47 +1761,47 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 
 | Surface | Statement and existing constructions |
 |---|---|
-| Restriction of central characters | For a finite abelian group \(Z\), a subgroup \(H\), and a character of \(H\), the set of extensions has cardinality \([Z:H]\). Use the existing restriction homomorphism, its surjectivity and the cardinality of its kernel. For pseudospherical classes, the subgroup is generated by the covered global center and the nonmetaplectic endpoints. |
-| Genuine character trivial on prescribed endpoints | For an involution \(z\) of a finite abelian group and a subgroup \(L\), a character trivial on \(L\) with value \(-1\) at \(z\) exists exactly when \(z\notin L\). Use the existing quotient group \(Z/L\) and separation by its complex characters. For the exceptional families, \(L\) is the subgroup generated by the nonmetaplectic endpoints. |
-| Restriction in odd split type \(B\) | The proof of Lemma 5.1 and Table 1 give one pseudospherical class in odd split type \(B_r\) for \(r\geq 3\). The global covering center still has two genuine characters. Record the discrepancy with part (1) and preserve its staged statement. For a finite abelian group \(Z\) and subgroups \(H,L\), a character of \(H\) extends to a character of \(Z\) trivial on \(L\) exactly when it is trivial on \(H\cap L\). Prove this in `CentralCharacterExtensionCount.lean` by restriction from \(Z/L\). In `PseudosphericalCentralCharacterRestriction.lean`, exhibit an omitted genuine global character whenever a prescribed involutive endpoint has nonidentity central projection, using the actual global center inclusion and the existing spectral condition. In `ExceptionalCorootParity.lean`, prove that the radical in odd rank is generated by the short coroots. Application to the original group requires the geometric endpoint and lattice comparisons. |
+| Restriction of central characters | For a finite abelian group $`Z`$, a subgroup $`H`$, and a character of $`H`$, the set of extensions has cardinality $`[Z:H]`$. Use the existing restriction homomorphism, its surjectivity and the cardinality of its kernel. For pseudospherical classes, the subgroup is generated by the covered global center and the nonmetaplectic endpoints. |
+| Genuine character trivial on prescribed endpoints | For an involution $`z`$ of a finite abelian group and a subgroup $`L`$, a character trivial on $`L`$ with value $`-1`$ at $`z`$ exists exactly when $`z\notin L`$. Use the existing quotient group $`Z/L`$ and separation by its complex characters. For the exceptional families, $`L`$ is the subgroup generated by the nonmetaplectic endpoints. |
+| Restriction in odd split type $`B`$ | The proof of Lemma 5.1 and Table 1 give one pseudospherical class in odd split type $`B_r`$ for $`r\geq 3`$. The global covering center still has two genuine characters. Record the discrepancy with part (1) and preserve its staged statement. For a finite abelian group $`Z`$ and subgroups $`H,L`$, a character of $`H`$ extends to a character of $`Z`$ trivial on $`L`$ exactly when it is trivial on $`H\cap L`$. Prove this in `CentralCharacterExtensionCount.lean` by restriction from $`Z/L`$. In `PseudosphericalCentralCharacterRestriction.lean`, exhibit an omitted genuine global character whenever a prescribed involutive endpoint has nonidentity central projection, using the actual global center inclusion and the existing spectral condition. In `ExceptionalCorootParity.lean`, prove that the radical in odd rank is generated by the short coroots. Application to the original group requires the geometric endpoint and lattice comparisons. |
 | Count and common central restriction of pseudospherical classes | Use the existing genuine central characters trivial on the lifted nonmetaplectic endpoints. When the kernel element lies outside the subgroup generated by these endpoints, a character exists and twisting by characters of the projected quotient is simply transitive. A pair of such characters agrees on the inverse image of the subgroup generated by the projected endpoints. Apply this to the center of the full cover using its inclusion and the original projection. |
 | Conjugation of normalized rotations for different roots | If a Lie adjoint action preserves the split Cartan, commutes with its Cartan involution, and transports one root to another, compose the normalized rank-one Lie homomorphism with that action. Uniqueness for the second root gives equality of the generators up to sign. Naturality of the exponential and uniqueness of lifts give the corresponding conjugacy of the actual rotations. |
-| Cartan reflection of a normalized quarter rotation | The projection of the prescribed normalized rotation and the rank-one image of the matrix rotation have the same derivative at zero and hence coincide. The upper generator is nonzero, so the bracket with the diagonal generator gives the root value \(2\). Apply the existing adjoint reflection formula in a faithful smooth realization. |
+| Cartan reflection of a normalized quarter rotation | The projection of the prescribed normalized rotation and the rank-one image of the matrix rotation have the same derivative at zero and hence coincide. The upper generator is nonzero, so the bracket with the diagonal generator gives the root value $`2`$. Apply the existing adjoint reflection formula in a faithful smooth realization. |
 | Kernel exclusion when the short coroot endpoints are global and conjugate | A lift of a base central element is central in a connected double cover. If the lifted short-root rotations are conjugate up to parameter reversal and have order-two endpoints, their central endpoints coincide. The subgroup generated by these endpoints then projects injectively as soon as their common projection is nontrivial. |
-| Center of the real symplectic group | Use Mathlib's actual symplectic matrix group for the alternating form \(J\). A central matrix commutes with the upper and lower unipotent matrices with symmetric off-diagonal block. The identity block forces the central matrix to be block diagonal with equal diagonal blocks. The diagonal and symmetric off-diagonal matrix units force the common block to be scalar. The defining equation with \(J\) forces that scalar to be \(1\) or \(-1\). |
-| Symplectic coroot values at minus one | In the standard symplectic diagonal torus, evaluation of an integral tuple \(x\) at \(-1\) has diagonal blocks both equal to \(\operatorname{diag}((-1)^{x_i})\). Use the actual matrix group and the lattice of integral tuples. The kernel consists of the even-coordinate tuples. The even-sum subgroup therefore maps to a subgroup of index two in the image. The all-ones tuple evaluates to \(-I\), so in even rank that subgroup contains the full center. |
-| Differential of a pseudospherical rotation | For the actual compact rotation \(\gamma\), write \(T=\mu(\gamma(\pi))\). The differential is \((T-T^{-1})/4\) on its eigenspaces. Use the actual orbit differential, the half-integral spectrum from the \(4\pi\) period, and the scalar orbit equation. The eigenspaces span by periodicity, since a nontrivial generalized eigenvector of length two would produce a nonconstant linear term in its orbit. |
-| Relations for the prescribed endpoint operators | For a representation \(\delta\) of the covered finite Cartan and a prescribed endpoint \(m\), use the actual endomorphism \(D(m)=(\delta(m)-\delta(m^{-1}))/4\). Signed conjugation by \(m\) acts on \(D(n)\) by the corresponding sign. If \(m^2=1\), exclusion of the eigenvalue \(-1\) makes \(\delta(m)=1\). If \(m^2\) is the covering involution, genuineness gives \(D(m)=\delta(m)/2\) and \(\delta(m)^2=-1\). These identities give the four finite-type Berman relations. Use Mathlib's free Lie algebra and the Lie ideal generated by those four explicit bracket expressions for the presentation. Transfer the resulting homomorphism to the actual compact Lie algebra along a supplied presentation isomorphism. |
-| Recovery of the endpoint from the prescribed infinitesimal action | If a smooth action along a one-parameter subgroup has differential \(D(m)\), use the scalar orbit equation. In the involutive case the differential is zero and the endpoint acts as the identity. Otherwise, for \(T=\delta(m)\) one has \(T^2=-1\), and the vectors \(Tv\pm iv\) belong to the two eigenspaces. At parameter \(\pi\) their exponentials are \(\pm i\). The imaginary differential has eigenvalues of absolute value \(1/2\) in this case. This comparison applies to lifted curves without a period hypothesis. |
-| Transport by the quarter rotations | Signed conjugation by a Cartan element intertwines the prescribed differential with itself or its negative. The eigenspaces of the prescribed differential span, so the scalar orbit equation intertwines the whole lifted rotation with its signed parameter. At \(\pi/2\), combine this identity with the endpoint action at \(\pi\) to compare the represented quarter rotation with geometric conjugation on the original Cartan. Differentiate the semiconjugacy of two represented curves by using the existing orbit differential in finite-dimensional coordinates. Covering-lift uniqueness and induction by simple reflections transport the prescribed differential to all roots when the projected rotation conjugacies are supplied. |
-| Conjugation identities for the normalized rotations | The normalized diagonal generator is the coroot of the actual split semisimple root system. Thus the adjoint formula for a quarter rotation and the invariance of the root–coroot pairing identify the conjugated curve up to reversal. Applying this to a root and its own reflection gives the opposite-root identity. The square of each endpoint lies in the double-cover kernel, since the projected curve is the image of the matrix rotation with period \(2\pi\). Use these identities on the original compact subgroup as the projected identities for any further covering of that subgroup. |
+| Center of the real symplectic group | Use Mathlib's actual symplectic matrix group for the alternating form $`J`$. A central matrix commutes with the upper and lower unipotent matrices with symmetric off-diagonal block. The identity block forces the central matrix to be block diagonal with equal diagonal blocks. The diagonal and symmetric off-diagonal matrix units force the common block to be scalar. The defining equation with $`J`$ forces that scalar to be $`1`$ or $`-1`$. |
+| Symplectic coroot values at minus one | In the standard symplectic diagonal torus, evaluation of an integral tuple $`x`$ at $`-1`$ has diagonal blocks both equal to $`\mathrm{diag}((-1)^{x_i})`$. Use the actual matrix group and the lattice of integral tuples. The kernel consists of the even-coordinate tuples. The even-sum subgroup therefore maps to a subgroup of index two in the image. The all-ones tuple evaluates to $`-I`$, so in even rank that subgroup contains the full center. |
+| Differential of a pseudospherical rotation | For the actual compact rotation $`\gamma`$, write $`T=\mu(\gamma(\pi))`$. The differential is $`(T-T^{-1})/4`$ on its eigenspaces. Use the actual orbit differential, the half-integral spectrum from the $`4\pi`$ period, and the scalar orbit equation. The eigenspaces span by periodicity, since a nontrivial generalized eigenvector of length two would produce a nonconstant linear term in its orbit. |
+| Relations for the prescribed endpoint operators | For a representation $`\delta`$ of the covered finite Cartan and a prescribed endpoint $`m`$, use the actual endomorphism $`D(m)=(\delta(m)-\delta(m^{-1}))/4`$. Signed conjugation by $`m`$ acts on $`D(n)`$ by the corresponding sign. If $`m^2=1`$, exclusion of the eigenvalue $`-1`$ makes $`\delta(m)=1`$. If $`m^2`$ is the covering involution, genuineness gives $`D(m)=\delta(m)/2`$ and $`\delta(m)^2=-1`$. These identities give the four finite-type Berman relations. Use Mathlib's free Lie algebra and the Lie ideal generated by those four explicit bracket expressions for the presentation. Transfer the resulting homomorphism to the actual compact Lie algebra along a supplied presentation isomorphism. |
+| Recovery of the endpoint from the prescribed infinitesimal action | If a smooth action along a one-parameter subgroup has differential $`D(m)`$, use the scalar orbit equation. In the involutive case the differential is zero and the endpoint acts as the identity. Otherwise, for $`T=\delta(m)`$ one has $`T^2=-1`$, and the vectors $`Tv\pm iv`$ belong to the two eigenspaces. At parameter $`\pi`$ their exponentials are $`\pm i`$. The imaginary differential has eigenvalues of absolute value $`1/2`$ in this case. This comparison applies to lifted curves without a period hypothesis. |
+| Transport by the quarter rotations | Signed conjugation by a Cartan element intertwines the prescribed differential with itself or its negative. The eigenspaces of the prescribed differential span, so the scalar orbit equation intertwines the whole lifted rotation with its signed parameter. At $`\pi/2`$, combine this identity with the endpoint action at $`\pi`$ to compare the represented quarter rotation with geometric conjugation on the original Cartan. Differentiate the semiconjugacy of two represented curves by using the existing orbit differential in finite-dimensional coordinates. Covering-lift uniqueness and induction by simple reflections transport the prescribed differential to all roots when the projected rotation conjugacies are supplied. |
+| Conjugation identities for the normalized rotations | The normalized diagonal generator is the coroot of the actual split semisimple root system. Thus the adjoint formula for a quarter rotation and the invariance of the root–coroot pairing identify the conjugated curve up to reversal. Applying this to a root and its own reflection gives the opposite-root identity. The square of each endpoint lies in the double-cover kernel, since the projected curve is the image of the matrix rotation with period $`2\pi`$. Use these identities on the original compact subgroup as the projected identities for any further covering of that subgroup. |
 | Orbit differential of a representation in a general linear group | A smooth homomorphism into the units of the algebra of continuous complex endomorphisms acts smoothly on each vector. The differential of an orbit is evaluation of the differential of the homomorphism on that vector. Use the existing units tangent equivalence and the orbit differential under a finite-dimensional linear isomorphism. This comparison applies to the second projection of an integrated Lie algebra graph. |
 | Integration of the prescribed infinitesimal action | Integrate the graph of the Lie algebra action in the product of the original connected Lie group and the general linear group. The first projection is a surjective local diffeomorphism and hence a covering homomorphism. The second projection gives the representation with the pulled-back differential. Retain the existing graph integration and the original representation space. |
-| Normalized rotations in the integrated graph | Exponentiate the inverse image of each original compact tangent under the first projection differential. Naturality gives the original rotation under projection. The simple-root differential then implies agreement at all endpoints by the quarter-rotation comparison. The fourth power of a lifted endpoint projects to the identity in each factor of the integrated graph, so the lifted rotation has period \(4\pi\). |
+| Normalized rotations in the integrated graph | Exponentiate the inverse image of each original compact tangent under the first projection differential. Naturality gives the original rotation under projection. The simple-root differential then implies agreement at all endpoints by the quarter-rotation comparison. The fourth power of a lifted endpoint projects to the identity in each factor of the integrated graph, so the lifted rotation has period $`4\pi`$. |
 | Descent from a lift of a subgroup carrying the fundamental group | For a connected quotient covering, the kernel is the image of the fundamental group under monodromy. If the inclusion of a subgroup surjects on the fundamental group and admits a continuous lift, all these loops lift to loops. Apply the existing monodromy homomorphism and its kernel and surjectivity theorems. An injective restriction to a compact subgroup has continuous inverse on its image in the Hausdorff base, so it supplies such a lift. |
 | Endpoint agreement on a compact subgroup of the graph | On the subgroup generated by the lifted endpoints, both projections agree with the prescribed Cartan data. An element of the projection kernel in that subgroup has trivial representation projection by injectivity of the Cartan inclusion. The two projections distinguish elements of the graph. It therefore suffices to identify the kernel elements inside the compact subgroup and show that its image carries the fundamental group of the base. |
 | Descent using commuting periodic rotations | The subgroup generated by the commuting lifted rotations is the image of the product of their individual subgroups. Each individual subgroup is compact by restricting its periodic parametrization to one closed period interval. The rank-one diagonal tests put every kernel element of the product in the subgroup generated by the lifted endpoints. If the projected rotation subgroup carries the fundamental group, the compact-subgroup criterion gives descent. |
 | Compact extension under the rotation and Cartan generation hypotheses | Use the integrated graph and the commuting rotation criterion to identify its first projection as a smooth isomorphism. Transport the representation along the inverse. The chain rule identifies the original orbit differential with the prescribed Lie algebra action. Endpoint agreement extends to the original covering Cartan when its endpoints generate it, and irreducibility follows from the irreducible restriction. |
 | Generation by the compact root rotations | For a finite family of curves through the identity, multiply the curves with independent real parameters. The differential is the sum of their tangent generators with the parameters as coefficients. If the generators span, a local section in an identity chart places a neighborhood of the identity in the algebraically generated subgroup. This subgroup equals the identity component, since every curve lies in that component. |
-| Span of the compact root directions | Apply \(1+\vartheta\) to the split generalized root decomposition of the original real Lie algebra. The zero root space is the Cartan, on which \(\vartheta=-1\). Each nonzero root space is spanned by the image of the upper rank-one generator, whose image under \(1+\vartheta\) is the normalized compact generator. The fixed Lie subalgebra lies in the image of \(1+\vartheta\). Transfer the span along the injective actual differential of the compact covering subgroup. |
+| Span of the compact root directions | Apply $`1+\vartheta`$ to the split generalized root decomposition of the original real Lie algebra. The zero root space is the Cartan, on which $`\vartheta=-1`$. Each nonzero root space is spanned by the image of the upper rank-one generator, whose image under $`1+\vartheta`$ is the normalized compact generator. The fixed Lie subalgebra lies in the image of $`1+\vartheta`$. Transfer the span along the injective actual differential of the compact covering subgroup. |
 | Basis and linear action in the compact Lie algebra | A positive root has positive height with respect to the chosen base. The upper and lower generators for the positive roots lie in the sums of the positive and negative root spaces, respectively. Those sums are disjoint, and the upper generators are independent. This gives independence of the compact generators indexed by the positive roots. Precomposition by negative transpose changes the normalized homomorphism to one for the opposite root and fixes the compact generator. Hence the normalized generators for opposite roots differ by at most sign. The span theorem and the actual covering differential then give a basis of the compact Lie algebra. The same sign relates the corresponding lifted curves and their endpoint operators. Extend the prescribed operators linearly in this basis. The resulting map preserves brackets if it preserves the brackets of every pair of positive-root basis elements. |
-| Quarter-rotation intertwining before integration | For the prescribed endpoint operator \(T_\alpha\), the operator \(1+2T_\alpha\) intertwines the Cartan action with its conjugate by the quarter rotation. It equals the identity in the involutive case and \(1+\delta(m_\alpha)\) in the metaplectic case. The latter assertion follows from the signed conjugation law and \(\delta(m_\alpha)^2=-1\). The normalized quarter rotation transports the compact generators and the endpoint operators with the same sign. Extend the intertwining identity linearly over the positive-root basis. |
-| Brackets and the two opposite quarter rotations | When \(m_\alpha^2\) is the nonidentity covering element, set \(S=\delta(m_\alpha)\). Multiplying the intertwining relations by \(1-S\) and using \(S^2=-1\) expresses the commutator with \(S/2\) as half the difference of the images under the quarter adjoint action and its inverse. When \(m_\alpha^2=1\), the prescribed operator vanishes and the linear action is invariant under the quarter adjoint action. |
-| Adjoint action of a compact generator for a root of maximal length | Except at \(\pm\alpha\), the values of the roots on \(\alpha^\vee\) belong to \(\{-1,0,1\}\). On a root vector of value zero, both raising and lowering brackets vanish. On a root vector of value \(1\), the raising bracket and the square of the lowering operator vanish, and the \(\mathfrak{sl}_2\) relations make the square of the compact adjoint operator equal to minus the identity. Use the reversed argument at value \(-1\). The adjoint operator commutes with the Cartan involution, and the compact line of the chosen root commutes with its generator. The compact span theorem therefore gives \((\operatorname{ad} Z_\alpha)^3=-\operatorname{ad} Z_\alpha\) on the fixed Lie subalgebra. |
-| Shorter roots outside type \(G_2\) | All coroot values lie in \(\{-2,-1,0,1,2\}\). On an odd root weight the square of the compact adjoint operator is minus the identity. On an even root weight its cube is minus four times the operator, by the raising and lowering relations. The Cartan involution transfers these equations to the compact generators. At a half rotation the adjoint action on the upper root vector is the parity sign of the Cartan integer. This gives the signed conjugation of the lifted endpoints, so the shorter endpoints are involutive. Quarter-rotation invariance annihilates the brackets for odd weights after two quarter rotations and for even weights after one quarter rotation on the bracket image. |
-| The four-term string in type \(G_2\) | For the short root \(\alpha\) and a lowest root vector \(v\) of weight \(-3\), use the four compact vectors \(x_i=(1+\vartheta)((\operatorname{ad}e_\alpha)^iv/i!)\). Their compact adjoint operator \(T\) satisfies \(Tx_0=x_1\), \(Tx_1=2x_2-3x_0\), \(Tx_2=3x_3-2x_1\), and \(Tx_3=-x_2\). On their span, \((T^2+1)(T^2+9)=0\). For each vector \(X\) there, split \(X=(T^2+9)X/8-(T^2+1)X/8\) and apply the scaled sine and cosine formulas separately. The quarter rotation is \((T^3+7T)/6\), hence sends \(x_i\) to \((-1)^i x_{3-i}\) and squares to minus the identity. If the endpoint is involutive, quarter-rotation invariance makes the prescribed action zero on the span. Otherwise the bracket comparison at the two long ends gives \(D(x_1)=D(x_3)\) and \(D(x_2)=D(x_0)\), which give the comparison at the two middle roots. |
-| A self-centralizing span of strongly orthogonal compact root generators | In a subspace \(U\) of the dual of the split Cartan, choose a root \(\alpha\) of maximal length among the roots in \(U\). For another root \(\beta\) in \(U\), the \(\alpha\)-string through \(\beta\) stays in \(U\). If \(\beta\) is orthogonal to \(\alpha\), the relative length bound excludes \(\beta\pm\alpha\), so the two roots are strongly orthogonal. For nonorthogonal \(\beta\ne\pm\alpha\), the same bound gives \((\operatorname{ad} Z_\alpha)^2 Z_\beta=-Z_\beta\). On the span of the compact generators in \(U\), the operator \(1+(\operatorname{ad}Z_\alpha)^2\) therefore sends every vector into the sum of the line of \(Z_\alpha\) and the span of the compact generators in \(U\cap\ker(\alpha^\vee)\). It fixes every vector centralizing \(Z_\alpha\). Induct on the number of roots in \(U\) and apply the result to this smaller subspace. Transfer the resulting common centralizer equality to the actual compact covering Lie algebra by its injective differential. |
+| Quarter-rotation intertwining before integration | For the prescribed endpoint operator $`T_\alpha`$, the operator $`1+2T_\alpha`$ intertwines the Cartan action with its conjugate by the quarter rotation. It equals the identity in the involutive case and $`1+\delta(m_\alpha)`$ in the metaplectic case. The latter assertion follows from the signed conjugation law and $`\delta(m_\alpha)^2=-1`$. The normalized quarter rotation transports the compact generators and the endpoint operators with the same sign. Extend the intertwining identity linearly over the positive-root basis. |
+| Brackets and the two opposite quarter rotations | When $`m_\alpha^2`$ is the nonidentity covering element, set $`S=\delta(m_\alpha)`$. Multiplying the intertwining relations by $`1-S`$ and using $`S^2=-1`$ expresses the commutator with $`S/2`$ as half the difference of the images under the quarter adjoint action and its inverse. When $`m_\alpha^2=1`$, the prescribed operator vanishes and the linear action is invariant under the quarter adjoint action. |
+| Adjoint action of a compact generator for a root of maximal length | Except at $`\pm\alpha`$, the values of the roots on $`\alpha^\vee`$ belong to $`\lbrace-1,0,1\rbrace`$. On a root vector of value zero, both raising and lowering brackets vanish. On a root vector of value $`1`$, the raising bracket and the square of the lowering operator vanish, and the $`\mathfrak{sl}_2`$ relations make the square of the compact adjoint operator equal to minus the identity. Use the reversed argument at value $`-1`$. The adjoint operator commutes with the Cartan involution, and the compact line of the chosen root commutes with its generator. The compact span theorem therefore gives $`(\mathrm{ad}\thinspace Z_\alpha)^3=-\mathrm{ad}\thinspace Z_\alpha`$ on the fixed Lie subalgebra. |
+| Shorter roots outside type $`G_2`$ | All coroot values lie in $`\lbrace-2,-1,0,1,2\rbrace`$. On an odd root weight the square of the compact adjoint operator is minus the identity. On an even root weight its cube is minus four times the operator, by the raising and lowering relations. The Cartan involution transfers these equations to the compact generators. At a half rotation the adjoint action on the upper root vector is the parity sign of the Cartan integer. This gives the signed conjugation of the lifted endpoints, so the shorter endpoints are involutive. Quarter-rotation invariance annihilates the brackets for odd weights after two quarter rotations and for even weights after one quarter rotation on the bracket image. |
+| The four-term string in type $`G_2`$ | For the short root $`\alpha`$ and a lowest root vector $`v`$ of weight $`-3`$, use the four compact vectors $`x_i=(1+\vartheta)((\mathrm{ad}e_\alpha)^iv/i!)`$. Their compact adjoint operator $`T`$ satisfies $`Tx_0=x_1`$, $`Tx_1=2x_2-3x_0`$, $`Tx_2=3x_3-2x_1`$, and $`Tx_3=-x_2`$. On their span, $`(T^2+1)(T^2+9)=0`$. For each vector $`X`$ there, split $`X=(T^2+9)X/8-(T^2+1)X/8`$ and apply the scaled sine and cosine formulas separately. The quarter rotation is $`(T^3+7T)/6`$, hence sends $`x_i`$ to $`(-1)^i x_{3-i}`$ and squares to minus the identity. If the endpoint is involutive, quarter-rotation invariance makes the prescribed action zero on the span. Otherwise the bracket comparison at the two long ends gives $`D(x_1)=D(x_3)`$ and $`D(x_2)=D(x_0)`$, which give the comparison at the two middle roots. |
+| A self-centralizing span of strongly orthogonal compact root generators | In a subspace $`U`$ of the dual of the split Cartan, choose a root $`\alpha`$ of maximal length among the roots in $`U`$. For another root $`\beta`$ in $`U`$, the $`\alpha`$-string through $`\beta`$ stays in $`U`$. If $`\beta`$ is orthogonal to $`\alpha`$, the relative length bound excludes $`\beta\pm\alpha`$, so the two roots are strongly orthogonal. For nonorthogonal $`\beta\ne\pm\alpha`$, the same bound gives $`(\mathrm{ad}\thinspace Z_\alpha)^2 Z_\beta=-Z_\beta`$. On the span of the compact generators in $`U`$, the operator $`1+(\mathrm{ad}Z_\alpha)^2`$ therefore sends every vector into the sum of the line of $`Z_\alpha`$ and the span of the compact generators in $`U\cap\ker(\alpha^\vee)`$. It fixes every vector centralizing $`Z_\alpha`$. Induct on the number of roots in $`U`$ and apply the result to this smaller subspace. Transfer the resulting common centralizer equality to the actual compact covering Lie algebra by its injective differential. |
 | The maximal compact rotation subgroup | The product of the commuting periodic rotations is a homomorphism from a finite product of real lines. Its image is the generated subgroup and is also the image of the product of the closed period intervals. Thus the subgroup is abelian, compact, and path-connected. Exponentials of the tangent span belong to this subgroup by taking products of the rotations with parameters on the same real line and differentiating at zero. The common fixed space for the adjoint actions of the rotations is determined by finitely many of them, by the descending chain condition for subspaces. Shrink the local exponential chart to keep the images under these finitely many adjoint maps inside its injectivity neighborhood. The logarithm of a sufficiently small element of the group centralizer is then fixed by those adjoint maps, hence by all the rotations. Differentiation gives the Lie centralizer condition. The self-centralizing tangent span puts the element in the rotation subgroup. This subgroup is open in its centralizer and therefore equals the identity component there. |
-| The radial differential of the Lie exponential | Pair the left-translated derivative of \(\exp(X+tY)\) at zero with \(X\) under an adjoint-invariant bilinear form. For a positive integer \(n\), express this curve as the \(n\)-th power of \(\exp(X/n+tY/n)\). After left translation to the identity, the derivative of a power is a sum of adjoint translates of the original derivative. The exponential of \(X/n\) fixes \(X\), so pairing with \(X\) gives \(n\) times the original pairing. Linearity in \(Y/n\) cancels the factor \(n\). Let \(n\) tend to infinity and use continuity of the differential at zero, where it is the identity. |
+| The radial differential of the Lie exponential | Pair the left-translated derivative of $`\exp(X+tY)`$ at zero with $`X`$ under an adjoint-invariant bilinear form. For a positive integer $`n`$, express this curve as the $`n`$-th power of $`\exp(X/n+tY/n)`$. After left translation to the identity, the derivative of a power is a sum of adjoint translates of the original derivative. The exponential of $`X/n`$ fixes $`X`$, so pairing with $`X`$ gives $`n`$ times the original pairing. Linearity in $`Y/n`$ cancels the factor $`n`$. Let $`n`$ tend to infinity and use continuity of the differential at zero, where it is the identity. |
 | The adjoint-invariant form for compact descent | For a smooth homomorphism into a semisimple real Lie group, assume that its differential is injective and has image in the fixed subalgebra of a Cartan involution. Pull back the negative Killing form by the differential. Positivity follows from the Cartan condition on fixed vectors. Naturality of the adjoint action and invariance of the Killing form give invariance on the domain group. This applies to the compact covering group and to the projection of its integrated graph after verifying the hypotheses for the respective maps. |
 | First variation of the logarithmic energy | For a differentiable Lie algebra curve, the derivative of its quadratic energy is twice the pairing of its initial value and its tangent. The left-translated exponential differential has the same radial pairing by comparison with the affine curve with the same initial value and tangent. In a smooth local inverse of the exponential, this gives the first variation in terms of the tangent of the group curve. |
-| Products of exponentials with arbitrarily small energy | Subdivide \(\exp X\) into \(n\) copies of \(\exp(X/n)\). Each logarithm tends to zero and their total quadratic energy is \(B(X,X)/n\). The elements admitting such products for every positive energy bound form a submonoid by concatenation. The exponential image is stable under inversion and generates every connected Lie group, so the submonoid is the whole group. |
+| Products of exponentials with arbitrarily small energy | Subdivide $`\exp X`$ into $`n`$ copies of $`\exp(X/n)`$. Each logarithm tends to zero and their total quadratic energy is $`B(X,X)/n`$. The elements admitting such products for every positive energy bound form a submonoid by concatenation. The exponential image is stable under inversion and generates every connected Lie group, so the submonoid is the whole group. |
 | A minimizing product of exponentials | Fix a closed ball about zero in the Lie algebra. The quadratic energy is bounded below by a positive constant on its boundary sphere. Choose a product of exponentials with total energy below this bound and fix its length. The tuples of logarithms in the closed ball with the prescribed product form a nonempty compact set. A minimizer of total energy belongs to the interior in every coordinate because each summand is nonnegative. |
-| Surjectivity of the exponential for a positive invariant form | Choose the ball for the minimizing product inside a smooth exponential neighborhood. Vary adjacent factors by inserting \(\exp(tY)\exp(-tY)\). The first variation of their total energy is \(2B(X-Z,Y)\) for adjacent logarithms \(X,Z\), since the adjoint action of \(\exp Z\) fixes \(Z\). The minimum forces this expression to vanish for every \(Y\), so positivity gives \(X=Z\). All logarithms are equal and their product is a single exponential. |
+| Surjectivity of the exponential for a positive invariant form | Choose the ball for the minimizing product inside a smooth exponential neighborhood. Vary adjacent factors by inserting $`\exp(tY)\exp(-tY)`$. The first variation of their total energy is $`2B(X-Z,Y)`$ for adjacent logarithms $`X,Z`$, since the adjoint action of $`\exp Z`$ fixes $`Z`$. The minimum forces this expression to vanish for every $`Y`$, so positivity gives $`X=Z`$. All logarithms are equal and their product is a single exponential. |
 | A central kernel in the rotation subgroup | For a surjective smooth homomorphism with central kernel and injective differential, suppose the exponential of the source is surjective. If every tangent vector of the target is conjugate into the image of a prescribed subspace, lift a conjugating element to the source. The differential intertwines the adjoint actions and is injective, so the conjugated logarithm lies in the prescribed subspace. Conjugation leaves the original kernel element fixed. Thus any subgroup containing the exponentials of the subspace contains the kernel. |
-| A vector with the prescribed compact Lie centralizer | For commuting skew endomorphisms \(A\) and \(C\) of a positive definite space, both preserve the decomposition into \(\ker A\) and its orthogonal complement. On the complement the restriction of \(A\) is invertible, so the restriction of \(A+tC\) remains invertible for sufficiently small \(t\). For \(t\ne0\), its kernel on \(\ker A\) is \(\ker A\cap\ker C\). Induct on a finite set of commuting Lie algebra elements to find a linear combination whose centralizer is their common centralizer. |
+| A vector with the prescribed compact Lie centralizer | For commuting skew endomorphisms $`A`$ and $`C`$ of a positive definite space, both preserve the decomposition into $`\ker A`$ and its orthogonal complement. On the complement the restriction of $`A`$ is invertible, so the restriction of $`A+tC`$ remains invertible for sufficiently small $`t`$. For $`t\ne0`$, its kernel on $`\ker A`$ is $`\ker A\cap\ker C`$. Induct on a finite set of commuting Lie algebra elements to find a linear combination whose centralizer is their common centralizer. |
 | The derivative of the adjoint action along an exponential | For a smooth homomorphism into the units of a real Banach algebra with injective differential, the tangent map identifies the adjoint action with conjugation in the algebra. Its finite-dimensional range has a continuous linear complement, so the tangent map has a continuous linear left inverse. Continuity and the derivative at zero transfer from algebra conjugation, where differentiation of the two exponentials gives the commutator. |
-| Compact adjoint orbits meet the rotation span | Differentiate adjoint invariance of the positive form along an exponential to get skewness of the infinitesimal adjoint maps. Choose a vector \(H\) whose centralizer is the given span. Maximize \(B(H,\operatorname{Ad}(k)X)\) on the compact group. Differentiation along left exponential translates forces \([H,\operatorname{Ad}(k)X]=0\), so the maximizing orbit element lies in the span. |
+| Compact adjoint orbits meet the rotation span | Differentiate adjoint invariance of the positive form along an exponential to get skewness of the infinitesimal adjoint maps. Choose a vector $`H`$ whose centralizer is the given span. Maximize $`B(H,\mathrm{Ad}(k)X)`$ on the compact group. Differentiation along left exponential translates forces $`[H,\mathrm{Ad}(k)X]=0`$, so the maximizing orbit element lies in the span. |
 | Rotation subgroup contains the kernel of the integrated cover | Pull back the negative Killing form through the compact projection and its composite with the graph projection. The former pullback gives compact conjugacy into the projected rotation span, and the latter gives exponential surjectivity on the connected graph group. Commutativity of the projected rotations lifts by uniqueness of covering lifts. Exponentials of the lifted span therefore lie in the generated rotation subgroup. The central kernel criterion puts the graph projection kernel in that subgroup. |
 | Descent from kernel containment | Separate the rank-one endpoint calculation from the fundamental-group criterion. The rank-one calculation puts the intersection of the rotation subgroup with the kernel in the subgroup generated by the endpoints. If the whole kernel lies in the rotation subgroup, endpoint agreement annihilates the whole kernel and the injectivity of the integrated pair gives descent. |
 | The covering involution in the subgroup generated by the root endpoints | The compact cover is connected and has a positive adjoint-invariant form. Express its central involution as an exponential. Conjugate the logarithm into the span of the strongly orthogonal rotation tangents. Centrality leaves the involution unchanged, so it belongs to the rotation subgroup. Apply the rank-one diagonal tests to the original restricted projection. The involution then belongs to the subgroup generated by the lifted endpoints. Generation of the projected endpoints therefore suffices for generation of the covering Cartan. |
@@ -1806,42 +1813,42 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | Intersection of the opposite cocharacter filtrations | A stable split torus is inverted by the algebraic involution when its real fixed subgroup is compact. Apply the torus inversion theorem with the real torus itself as the stable subgroup. The characterization by extension of the conjugation morphism to zero shows that an algebraic automorphism carries the original filtration to that of the transformed cocharacter. Opposite weights impose vanishing outside the equal-weight blocks, which is precisely centralization of the cocharacter at a real unit greater than one. For a tangent vector from the torus, take the diagonal cocharacter whose algebraic centralizer equals that of the exponential. The real filtration subgroup then meets its Cartan conjugate in the real points of the centralizer of that exponential. Home `unitary_shimura.opposite_cocharacter_filtrations`. |
 | Compact extension on the original split Cartan | Apply the normalized family on the given algebraic Cartan and the spanning family of algebraic coroots to obtain generation of the covered Cartan. The split torus gives commutativity of its real points, and simplicity of the real Lie algebra gives irreducibility of the root system. Use a base of that root system and a faithful smooth matrix realization in the compact extension theorem. Home `unitary_shimura.pseudospherical_extension_on_split_cartan`. |
 | Endpoint generation for the compact extension | Use the bijection of algebraic and Lie roots to choose the algebraic character of each normalized positive root vector. The differential of the corresponding cocharacter is the Lie coroot by the chain rule for the Cartan inclusion. Apply endpoint generation on the original algebraic Cartan using the connectedness of the compact cover. This removes the separate integral spanning hypothesis from the extension theorem. Home `unitary_shimura.normalized_family_on_split_cartan`. |
-| Tangent complement in the split Iwasawa decomposition | For an element of the split Cartan on which every root is nonzero, the Cartan involution interchanges the positive and negative root spaces and negates the Cartan. The sum of the Cartan and positive root spaces intersects the fixed subalgebra trivially by independence of the root spaces. For a vector $x$ in a negative root space, write $x=-\theta x+(x+\theta x)$, with the first summand in a positive root space and the second fixed. The split root decomposition proves that these subspaces are complementary. Home `unitary_shimura.smooth_cover_product_factors`. |
+| Tangent complement in the split Iwasawa decomposition | For an element of the split Cartan on which every root is nonzero, the Cartan involution interchanges the positive and negative root spaces and negates the Cartan. The sum of the Cartan and positive root spaces intersects the fixed subalgebra trivially by independence of the root spaces. For a vector $`x`$ in a negative root space, write $`x=-\theta x+(x+\theta x)`$, with the first summand in a positive root space and the second fixed. The split root decomposition proves that these subspaces are complementary. Home `unitary_shimura.smooth_cover_product_factors`. |
 | Identity component of a split real torus | In a diagonal realization, every lattice character is continuous and never zero. Its value on the identity component is positive by connectedness. Choose positive square roots of the values on a lattice basis and extend multiplicatively to obtain a square root of the original point. Conversely each square lies on a continuous one-parameter subgroup. An involution in the identity component has every character value equal to one. Home `tori.split_torus_scheme`. |
 | Simple connectedness of the split torus identity component | For every real point and real parameter, exponentiate the parameter times the logarithms of the absolute character values. This gives a point and depends continuously on both inputs because the coordinate algebra is spanned by the characters. On the identity component the character values are positive, so the family restricts to a contraction. Transport the contraction along the original split-torus isomorphism. Home `tori.split_torus_scheme`. |
 | Restriction on pseudospherical isomorphism classes | A linear map intertwining the Cartan actions intertwines each endpoint and its inverse. The endpoint differential identity implies that the map intertwines the differentials of the rotations. The scalar orbit formula on the spanning eigenspaces then gives intertwining along every rotation and hence on the generated compact group. Use the restriction functor on finite-dimensional representations and the isomorphism relation on the full subcategories defined by the pseudospherical conditions. Identify the compact quotient with the existing subtype of pseudospherical compact types by passing to representatives. Existence of an extension on the original representation space gives surjectivity. Home `unitary_shimura.pseudospherical_restriction_classes`. |
 | Restriction on representatives | Evaluate the equivalence on the compact type represented by a smooth irreducible pseudospherical representation. In the quotient of Cartan representations the value is represented by the image of the original representative under restriction. This identifies the equivalence in the compact extension theorem with the specified restriction map. Home `unitary_shimura.pseudospherical_restriction_classes`. |
 | Connectedness of the compact covering subgroup | For the original real algebraic Cartan involution, separate regular functions by its compact real form. The faithful representation with an invariant positive form gives a real matrix realization after conjugation by a real point of the general linear group. Perform the conjugation as an isomorphism of the algebraic target, so that the new realization is still a closed immersion. The matrix polar retraction then gives connectedness of the inverse image of the fixed subgroup in the connected cover. Home `unitary_shimura.compact_cover_connectedness`. |
-| Conjugation by an exponential under the cubic identity | For a curve \(F\) in a real Banach algebra with derivative \([Y,F(t)]\), differentiating \(e^{-tY}F(t)e^{tY}\) gives zero. Apply this uniqueness argument to \(F(t)=X+\sin(t)[Y,X]+(1-\cos(t))[Y,[Y,X]]\) when \((\operatorname{ad}Y)^3 X=-[Y,X]\). Transfer the formula through the injective differential of a faithful smooth representation and through the differential of the compact covering projection. |
-| Periods of products of compact root rotations | Suppose distinct rotation factors commute with one another's rank-one diagonal curves after projection. If a product of rotations projects to the identity, its factor in a given root must also commute with that diagonal curve. Injectivity of the differential of the rank-one homomorphism and uniqueness of one-parameter subgroups transfer this commutation to the original real special linear group. An off-diagonal matrix entry then shows that the corresponding parameter is an integral multiple of \(\pi\). The lifted product therefore belongs to the subgroup generated by the endpoints at \(\pi\). |
-| Commutation for strongly orthogonal roots | Two roots are strongly orthogonal if they are distinct, are not opposite, and neither their sum nor their difference is a root. The root-string theorem gives vanishing of the root–coroot pairing. Each bracket of the associated positive and negative root vectors lies in a nonzero weight space whose weight is absent. Thus the compact generators commute with one another and with the other root's coroot. Exponentiation gives commutation in the base group, and uniqueness of lifts from the identity gives commutation in the cover. The rank-one differential is injective because the image of the standard basis of \(\mathfrak{sl}_2(\mathbb R)\) is an \(\mathfrak{sl}_2\)-triple. |
+| Conjugation by an exponential under the cubic identity | For a curve $`F`$ in a real Banach algebra with derivative $`[Y,F(t)]`$, differentiating $`e^{-tY}F(t)e^{tY}`$ gives zero. Apply this uniqueness argument to $`F(t)=X+\sin(t)[Y,X]+(1-\cos(t))[Y,[Y,X]]`$ when $`(\mathrm{ad}Y)^3 X=-[Y,X]`$. Transfer the formula through the injective differential of a faithful smooth representation and through the differential of the compact covering projection. |
+| Periods of products of compact root rotations | Suppose distinct rotation factors commute with one another's rank-one diagonal curves after projection. If a product of rotations projects to the identity, its factor in a given root must also commute with that diagonal curve. Injectivity of the differential of the rank-one homomorphism and uniqueness of one-parameter subgroups transfer this commutation to the original real special linear group. An off-diagonal matrix entry then shows that the corresponding parameter is an integral multiple of $`\pi`$. The lifted product therefore belongs to the subgroup generated by the endpoints at $`\pi`$. |
+| Commutation for strongly orthogonal roots | Two roots are strongly orthogonal if they are distinct, are not opposite, and neither their sum nor their difference is a root. The root-string theorem gives vanishing of the root–coroot pairing. Each bracket of the associated positive and negative root vectors lies in a nonzero weight space whose weight is absent. Thus the compact generators commute with one another and with the other root's coroot. Exponentiation gives commutation in the base group, and uniqueness of lifts from the identity gives commutation in the cover. The rank-one differential is injective because the image of the standard basis of $`\mathfrak{sl}_2(\mathbb R)`$ is an $`\mathfrak{sl}_2`$-triple. |
 | Descent from agreement on the lifted endpoints | The elements for which the two actions agree through some element of the covered finite Cartan form a subgroup. It contains the prescribed endpoints. If their subgroup contains the covering kernel, injectivity of the Cartan inclusion forces the action to be trivial on the kernel. Use the existing descent of a group homomorphism through a surjection. Local inverses to the covering projection prove smoothness of the descended homomorphism. |
 | Uniqueness and restriction of a pseudospherical compact extension | The covered finite Cartan embeds in the covered compact subgroup by the original subgroup inclusion. Its image contains every rotation endpoint. The endpoint operators determine the compact action when the rotations generate. The same operators show that any subspace invariant under the finite Cartan is invariant under every rotation and thus under the connected compact group. |
 | Nongenuine pseudospherical types when the Cartan is generated by the endpoints | The operator of the central involution plus the identity is a nonzero self-intertwiner of an irreducible nongenuine representation, hence is surjective. Its image is fixed by the involution. Each endpoint therefore acts as an involution, and exclusion of the eigenvalue minus one makes its action the identity. Generation gives the trivial representation of the covering Cartan, which extends trivially to the covering compact group. |
 | Generation of the covering Cartan from the projected endpoints | If the projected endpoints generate the finite Cartan and some lifted endpoint squares to the covering involution, the subgroup generated by the lifted endpoints surjects to the finite Cartan and contains the kernel. Each lift of a Cartan element then lies in this subgroup. |
-| Multiplicity in the compact realization | For \(M\leq K\), evaluation at the identity gives Frobenius reciprocity on the subrepresentation of the coinduced space containing all matrix coefficients of the specified compact type. If the type restricts isomorphically to the inducing representation, the intertwining space has dimension one by Schur's lemma. The identification of the compact realization with the normalized principal series is a separate assertion. |
-| Parity quotients in the exceptional families | In the usual integer coordinates, the type \(B_{2n}\) radical consists of the tuples with a common parity, and quotienting by the even tuples leaves the common parity. For type \(C_{2n}\), the coroots \(e_i\pm e_j\) of the short roots generate the even-sum lattice, which contains the all-ones tuple. Use the existing additive quotients and reduction to \(\mathbb Z/2\mathbb Z\). The identifications with the actual covering-group subgroups are separate. |
-| Quotients by projected coroots of short roots | Under a surjective evaluation map with kernel contained in the subgroup generated by the coroots of the short roots, the projected quotient has the same order as the lattice quotient. In type \(B\), the coroots \(2e_i\) of the short roots generate the subgroup of even-coordinate tuples. In type \(C\), use the even-sum computation and the all-ones tuple. |
+| Multiplicity in the compact realization | For $`M\leq K`$, evaluation at the identity gives Frobenius reciprocity on the subrepresentation of the coinduced space containing all matrix coefficients of the specified compact type. If the type restricts isomorphically to the inducing representation, the intertwining space has dimension one by Schur's lemma. The identification of the compact realization with the normalized principal series is a separate assertion. |
+| Parity quotients in the exceptional families | In the usual integer coordinates, the type $`B_{2n}`$ radical consists of the tuples with a common parity, and quotienting by the even tuples leaves the common parity. For type $`C_{2n}`$, the coroots $`e_i\pm e_j`$ of the short roots generate the even-sum lattice, which contains the all-ones tuple. Use the existing additive quotients and reduction to $`\mathbb Z/2\mathbb Z`$. The identifications with the actual covering-group subgroups are separate. |
+| Quotients by projected coroots of short roots | Under a surjective evaluation map with kernel contained in the subgroup generated by the coroots of the short roots, the projected quotient has the same order as the lattice quotient. In type $`B`$, the coroots $`2e_i`$ of the short roots generate the subgroup of even-coordinate tuples. In type $`C`$, use the even-sum computation and the all-ones tuple. |
 | Center of a connected double cover | A lift of a central element is central because each commutator lies in the finite discrete kernel and varies continuously with the second argument. Use the original projection, center and subgroup inverse image. |
 | Composition factor of multiplicity one | Along a composition series, let the multiplicity in each submodule be the sum of the multiplicity in the preceding submodule and that in the successive factor. If the first multiplicity is zero and the last is one, exactly one factor has multiplicity one. Use Mathlib's composition series with the given multiplicities. |
 | Exactness for finite-dimensional compact representations | Given a linear lift of an intertwiner across an equivariant map, average its conjugates against probability Haar measure. The average is an equivariant lift. Use Mathlib's continuous representations and continuous intertwining maps on the original finite-dimensional spaces. Passage to smooth locally finite representations uses finite-dimensional invariant subspaces. |
 | Canonical lift of a simply connected subgroup | The identity map of a simply connected, locally path-connected group lifts through the given covering with the identity as initial value. Uniqueness on the connected product proves the multiplication law. Uniqueness on the identity component shows that the section has exactly that component as its image. |
-| Connectedness of the compact covering subgroup | Given continuous \(A^0NK\) factors whose first two coordinates are the identity on \(K\), lift the \(A^0\) and \(N\) coordinates through their canonical homomorphic sections. Dividing by their product gives a continuous retraction onto the full inverse image of \(K\). Apply preservation of connectedness under continuous surjections. |
-| Smooth compact realization of induction | For a homomorphism \(\phi:B\to G\) and a representation \(\sigma\) of \(B\), take the smooth functions in \(\operatorname{Coind}_B^G\sigma\) whose right translates under \(K\) span a finite-dimensional space. Use Mathlib's equivariant-function representation and invariant subspaces. For subgroups \(G=BK\), restriction to \(K\) identifies the equivariant-function spaces with inducing group \(B\cap K\). Smooth factor maps and a smooth inducing action ensure that extension preserves smoothness. The orbit functions of a smooth extension of the inducing type are smooth and \(K\)-finite by the equivariant orbit map. The smooth Iwasawa theorem for the original group and its cover is a separate prerequisite. |
-| Smooth factors on a cover | For \(g=b(g)k(g)\), let \(\ell\) continuously lift the \(B\)-factor along the covering projection. The two factors of \(x\) are \(\ell(x)\) and \(\ell(x)^{-1}x\), which lie in the actual inverse images of \(B\) and \(K\). Smoothness is tested after the local diffeomorphisms from these inverse images to the base subgroups. For the Iwasawa factors \(b=an\), the product of the canonical sections over \(A^0\) and \(N\) provides \(\ell\). |
-| Simple subquotient containing a compact type of multiplicity one | For a complex algebra \(A\) acting on \(V\) and a homomorphism from \(K\) to the multiplicative monoid of \(A\), take the \(A\)-span \(P\) of the image of a nonzero intertwiner from the chosen compact type. The images of a basis generate \(P\), so a maximal proper submodule \(N\) exists. The quotient \(P/N\) retains the type because its image generates \(P\). Exactness and multiplicity one show that every proper submodule of \(P\) is contained in \(N\) and that every simple subquotient containing the type receives a surjection from \(P\) with kernel \(N\). Use ordinary \(A\)-submodules and quotients, with the action of \(K\) obtained by scalar restriction. |
+| Connectedness of the compact covering subgroup | Given continuous $`A^0NK`$ factors whose first two coordinates are the identity on $`K`$, lift the $`A^0`$ and $`N`$ coordinates through their canonical homomorphic sections. Dividing by their product gives a continuous retraction onto the full inverse image of $`K`$. Apply preservation of connectedness under continuous surjections. |
+| Smooth compact realization of induction | For a homomorphism $`\phi:B\to G`$ and a representation $`\sigma`$ of $`B`$, take the smooth functions in $`\mathrm{Coind}_B^G\sigma`$ whose right translates under $`K`$ span a finite-dimensional space. Use Mathlib's equivariant-function representation and invariant subspaces. For subgroups $`G=BK`$, restriction to $`K`$ identifies the equivariant-function spaces with inducing group $`B\cap K`$. Smooth factor maps and a smooth inducing action ensure that extension preserves smoothness. The orbit functions of a smooth extension of the inducing type are smooth and $`K`$-finite by the equivariant orbit map. The smooth Iwasawa theorem for the original group and its cover is a separate prerequisite. |
+| Smooth factors on a cover | For $`g=b(g)k(g)`$, let $`\ell`$ continuously lift the $`B`$-factor along the covering projection. The two factors of $`x`$ are $`\ell(x)`$ and $`\ell(x)^{-1}x`$, which lie in the actual inverse images of $`B`$ and $`K`$. Smoothness is tested after the local diffeomorphisms from these inverse images to the base subgroups. For the Iwasawa factors $`b=an`$, the product of the canonical sections over $`A^0`$ and $`N`$ provides $`\ell`$. |
+| Simple subquotient containing a compact type of multiplicity one | For a complex algebra $`A`$ acting on $`V`$ and a homomorphism from $`K`$ to the multiplicative monoid of $`A`$, take the $`A`$-span $`P`$ of the image of a nonzero intertwiner from the chosen compact type. The images of a basis generate $`P`$, so a maximal proper submodule $`N`$ exists. The quotient $`P/N`$ retains the type because its image generates $`P`$. Exactness and multiplicity one show that every proper submodule of $`P`$ is contained in $`N`$ and that every simple subquotient containing the type receives a surjection from $`P`$ with kernel $`N`$. Use ordinary $`A`$-submodules and quotients, with the action of $`K`$ obtained by scalar restriction. |
 | Smooth local finiteness under equivariant injections | An injective equivariant linear map into a smooth locally finite representation gives smooth local finiteness of its domain. For a vector in the domain, take the preimage of a finite-dimensional smooth invariant subspace containing its image and use a linear left inverse to check smoothness. |
 | Smooth local finiteness and admissibility of subquotients | In a quotient, map a finite-dimensional smooth invariant subspace containing a chosen lift of the vector. A linear section of the map onto its image expresses each image orbit as the linear image of a smooth orbit. Admissibility descends under injections by injectivity on intertwining spaces and under quotients by the compact intertwiner lifting theorem. Home `unitary_shimura.smooth_locally_finite_subrepresentations`. |
 | Algebra generated by a compact action and a Lie action | Use the subalgebra of the existing complex endomorphism algebra generated by the images of the two actions. Restrict the endomorphism action to this subalgebra. The endomorphisms preserving a fixed complex subspace form a subalgebra, which contains the generated subalgebra precisely when the subspace is invariant under both actions. |
-| Smooth compact action on induced functions | On any finite-dimensional subspace of smooth equivariant functions, evaluation followed by a scalar coordinate gives a separating family of linear forms. The family spans the dual. Every coordinate of a compact orbit is therefore a linear combination of the smooth functions \(k\mapsto f(xi(k))\) evaluated in scalar coordinates. Use the finite-dimensional smoothness predicate on invariant subspaces and the existing compact-finite induced functions. |
+| Smooth compact action on induced functions | On any finite-dimensional subspace of smooth equivariant functions, evaluation followed by a scalar coordinate gives a separating family of linear forms. The family spans the dual. Every coordinate of a compact orbit is therefore a linear combination of the smooth functions $`k\mapsto f(xi(k))`$ evaluated in scalar coordinates. Use the finite-dimensional smoothness predicate on invariant subspaces and the existing compact-finite induced functions. |
 | Distinguished subquotient of the smooth induced space | Take the algebra generated by right compact translation and the supplied complex Lie action on the compact-finite smooth induced functions. The existence property for an algebra module states that it has a simple subquotient in which the specified compact representation has multiplicity one and to which every simple subquotient containing that representation is isomorphic. For a pair of actions use this property for the generated algebra. Apply the existence theorem to the smooth compact action and its multiplicity-one space. |
 
 | Theorem I on the original algebraic group | Combine the existing algebraic Cartan and root comparison with the original algebraic coroot comparison to construct the normalized Lie homomorphism. Apply integration to every homomorphism with the stated normalization; prove the diagonal identity on both components of the real multiplicative group. Use the unique smooth covering lift, with a proved identification of connected source covers when required. Keep the original algebraic group, torus, root, coroot, atlases, and theorem hypotheses. Home: `unitary_shimura.algebraic_root_homomorphisms`; no new mathematical definitions. |
-| The associated split linear group | A split real form of a complex almost-simple algebraic group with root system \(\Delta^\sharp\) and cocharacter lattice \(L\). Use the actual real group scheme and a geometrically maximal split torus. Identify the integral datum with the algebraic characters and cocharacters by the composition pairing, the nontrivial adjoint weights, and their algebraic coroots. Select the retained or dual datum by the simply laced and \(G_2\) cases of Definition 6.1. Real points and complexification are taken on the given scheme. Existence of the realizing group is a separate application of the split Chevalley existence theorem. Home: `unitary_shimura.associated_linear_group`. |
+| The associated split linear group | A split real form of a complex almost-simple algebraic group with root system $`\Delta^\sharp`$ and cocharacter lattice $`L`$. Use the actual real group scheme and a geometrically maximal split torus. Identify the integral datum with the algebraic characters and cocharacters by the composition pairing, the nontrivial adjoint weights, and their algebraic coroots. Select the retained or dual datum by the simply laced and $`G_2`$ cases of Definition 6.1. Real points and complexification are taken on the given scheme. Existence of the realizing group is a separate application of the split Chevalley existence theorem. Home: `unitary_shimura.associated_linear_group`. |
 | Complementary series of a parameterized family | For specified distinguished constituents, take the set of complex Cartan parameters for which the compact action and the real Lie algebra action admit an invariant positive definite Hermitian form. Use `IsUnitarizable` on the supplied actions. Compare the two sets by the transpose of the given real Cartan isomorphism. The identification of the supplied families with the distinguished constituents of normalized principal series is separate. |
 | Imaginary-parameter centralizer | Take the Killing-form dual in the actual splitting Cartan of the imaginary part of the parameter. The Lie centralizer consists of the elements whose bracket with this dual vanishes. The vanishing coroot criterion is a theorem from the Killing-form normalization of coroots. Real restriction to the span of these coroots and the purely imaginary central character criterion are separate assertions. |
 | Group centralizer of an imaginary parameter | Take the subgroup centralizing the one-parameter subgroup generated by the Killing-form dual. Use `Subgroup.centralizer`, the original exponential and the existing ambient curve tangent set. In a faithful smooth linear realization, differentiation of the adjoint stabilizer equation gives the bracket criterion. The converse follows by exponentiation of commuting generators. |
-| Transitivity on equivariant functions | For successive homomorphisms \(B\to P\to G\), evaluation at the identity in \(P\) identifies the iterated equivariant-function representation with the single one. The inverse sends \(f\) to \(g\mapsto(p\mapsto f(pg))\). Use the existing `Representation.coindV` and right-translation action. Smoothness, normalization by modular characters, and the distinguished subquotient comparison are subsequent assertions. |
+| Transitivity on equivariant functions | For successive homomorphisms $`B\to P\to G`$, evaluation at the identity in $`P`$ identifies the iterated equivariant-function representation with the single one. The inverse sends $`f`$ to $`g\mapsto(p\mapsto f(pg))`$. Use the existing `Representation.coindV` and right-translation action. Smoothness, normalization by modular characters, and the distinguished subquotient comparison are subsequent assertions. |
 | Actions on the distinguished subquotient | Restrict the original compact and complex Lie actions to the algebra they generate. Let that algebra act on the actual simple subquotient. Unitarizability of the distinguished constituent means existence of an invariant positive definite form on a simple subquotient containing the prescribed compact type. The algebra-linear uniqueness theorem identifies this condition for all such subquotients. |
 | Normalization in induction in stages | A character of the intermediate group acts by scalar multiplication on the inner coinduced representation. Evaluation at the intermediate identity then yields the single equivariant-function representation twisted on the original inducing subgroup by the restricted character. For disjoint sets of positive roots, the half-sum over the union is the sum of the two half-sums, giving the required exponential twist for the supplied split logarithms. |
 | Character on a specialization kernel | Retain the continuous extension of cocharacter conjugation used for the contraction of the real specialization kernel. For a continuous character of the filtration group, the character of the conjugate is constant for every nonzero parameter. At zero the conjugate is the identity. This supplies triviality on the real Borel radical when that radical is the specialization kernel for the regular Cartan direction. The compact and split Cartan values then determine the restriction of the parabolic half-modular character to the Borel. |
@@ -1849,25 +1856,25 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | Smoothness of the normalized inducing action | The logarithm of the split component is a smooth map to the finite-dimensional real Cartan Lie algebra. Composing with the continuous linear functional given by the parameter plus the half-sum and then taking the complex exponential gives a smooth scalar factor. A continuous projection to the discrete compact Cartan is locally constant. Its action on each fixed inducing vector is consequently smooth, and multiplication by the scalar factor gives the normalized action. Home `unitary_shimura.normalized_principal_series`. |
 | Admissibility of the normalized principal series | Evaluate a compact intertwiner at the identity. If the ambient group is the product of the inducing subgroup and the compact subgroup, left equivariance and right translation recover the value at every group element from this evaluation. The space of intertwiners therefore injects into the linear maps from the compact type to the finite-dimensional inducing space. Apply the existing admissibility predicate. Home `unitary_shimura.normalized_principal_series`. |
 | Finite generation of a simple subquotient for the joint action | The Lie action on a module over the joint action algebra is the action of the original Lie generators by scalar multiplication. If compact conjugation preserves the image of the Lie algebra, compact multiplication can be moved past every element of the enveloping algebra by multiplicativity and additivity. The enveloping-algebra span of a finite-dimensional invariant compact subspace is therefore invariant under the joint action. In a simple module with locally finite compact action, the span of any such subspace containing a nonzero vector is the whole module. Home `unitary_shimura.joint_action_algebra`. |
-| Global multiplication of complementary subgroups | For a closed subgroup \(S\) and a compact subgroup \(K\) of a connected real Lie group, \(SK\) is closed. If multiplication is a local diffeomorphism at the identities, \(SK\) contains a neighborhood of the identity. Left translation by \(S\) and right translation by \(K\) show that it is open, hence it equals \(G\). Trivial intersection gives uniqueness of the factors. Translate the local inverse at the identity to each point to obtain smooth factor maps. This applies to the Iwasawa product once closedness, the trivial intersection, and the tangent direct sum are established for the original subgroups. Home `unitary_shimura.smooth_cover_product_factors`. |
-| Harish-Chandra conditions for normalized induction | Under smooth compact inclusion and \(G=BK\), the normalized principal series is smooth locally finite and admissible. Its differentiated action is covariant for the adjoint action, and its restriction gives the compact orbit differential. The inclusion has trivial kernel. Thus the existing Harish-Chandra condition is equivalent to finite generation for the actual enveloping algebra action. On a simple subquotient, smooth local finiteness and admissibility descend from the ambient module, and finite generation follows from the joint action and adjoint covariance. Home `unitary_shimura.normalized_principal_series`. |
-| Compact differential of the induced action | On any smooth finite-dimensional invariant subspace, evaluation at each group element is continuous linear in the natural finite-dimensional topology. It carries differentiation of the compact orbit to differentiation of the evaluated orbit. Apply the chain rule to \(k\mapsto f(g\,i(k))\) to identify that derivative with the ambient Lie action in direction \(d i(X)\). Home `unitary_shimura.differentiated_induction`. |
+| Global multiplication of complementary subgroups | For a closed subgroup $`S`$ and a compact subgroup $`K`$ of a connected real Lie group, $`SK`$ is closed. If multiplication is a local diffeomorphism at the identities, $`SK`$ contains a neighborhood of the identity. Left translation by $`S`$ and right translation by $`K`$ show that it is open, hence it equals $`G`$. Trivial intersection gives uniqueness of the factors. Translate the local inverse at the identity to each point to obtain smooth factor maps. This applies to the Iwasawa product once closedness, the trivial intersection, and the tangent direct sum are established for the original subgroups. Home `unitary_shimura.smooth_cover_product_factors`. |
+| Harish-Chandra conditions for normalized induction | Under smooth compact inclusion and $`G=BK`$, the normalized principal series is smooth locally finite and admissible. Its differentiated action is covariant for the adjoint action, and its restriction gives the compact orbit differential. The inclusion has trivial kernel. Thus the existing Harish-Chandra condition is equivalent to finite generation for the actual enveloping algebra action. On a simple subquotient, smooth local finiteness and admissibility descend from the ambient module, and finite generation follows from the joint action and adjoint covariance. Home `unitary_shimura.normalized_principal_series`. |
+| Compact differential of the induced action | On any smooth finite-dimensional invariant subspace, evaluation at each group element is continuous linear in the natural finite-dimensional topology. It carries differentiation of the compact orbit to differentiation of the evaluated orbit. Apply the chain rule to $`k\mapsto f(g\thinspace i(k))`$ to identify that derivative with the ambient Lie action in direction $`d i(X)`$. Home `unitary_shimura.differentiated_induction`. |
 | Compact differential on an equivariant image in induction | For any finite-dimensional smooth compact representation, compose its intertwiner into the induced representation with evaluation at a group element. The resulting linear map commutes with differentiation of the orbit. This proves the compact differential identity for arbitrary intertwiners from finite-dimensional smooth compact representations. An equivariant lift of such an intertwiner from a quotient then permits the identity to descend to that quotient. Home `unitary_shimura.differentiated_induction`. |
 | Harish-Chandra conditions on an algebra-module subquotient | Let an associative complex algebra act on the ambient module, with the compact and Lie actions specified by homomorphisms into the algebra. Use an injective algebra-linear map and a surjective algebra-linear map to express a subquotient. Adjoint covariance follows from the corresponding equality in the algebra. Lift a finite-dimensional smooth compact orbit map across the surjection and compare its differential in the ambient module. Injectivity gives the identity on the lift, and equivariance gives it on the quotient. Smooth local finiteness and admissibility descend by compact exactness. With finite generation for the quotient Lie action, these are the full Harish-Chandra conditions. Home `unitary_shimura.harish_chandra_modules`. |
 | Harish-Chandra property of a simple subquotient of the joint action | Use the algebra generated by the compact and Lie actions as the associative algebra acting on the ambient space. For a simple subquotient, the compact action is locally finite by descent, so adjoint covariance gives finite generation by the existing theorem for the joint action. The general subquotient theorem then gives the Harish-Chandra conditions. Home `unitary_shimura.joint_action_algebra`. |
 | Differential of the associated Cartan map | Take the manifold differential at the identity of the real points of the algebraic torus homomorphism. The chain rule carries the tangent of a cocharacter to the tangent of its composite. On the retained datum the coroot multiplier is two. On the dual datum it is twice the relative squared root length, hence one or two. Precomposition gives the map on complex-valued parameters. Home: `unitary_shimura.associated_cartan_differential`. |
 | Invertibility of the associated Cartan differential | The associated cocharacter map is injective and its image contains twice the original coroot lattice. Send an original cocharacter to the unique associated cocharacter whose image is its double. The corresponding reverse algebraic torus homomorphism has squaring maps as both composites with the associated homomorphism. Differentiate on the original real points and divide the reverse differential by two. Use the transpose of the resulting equivalence on complex-valued parameters. |
-| Differentiation of induced right translations | For \(X\) tangent at the identity, differentiate \(t\mapsto f(gt)\) at the identity in the direction \(X\). The chain rule identifies the result with the derivative of \(f\) along the left-invariant field of \(X\). It preserves the left equivariance of the inducing condition, is smooth, and satisfies the Lie bracket relation. Right translation conjugates this derivative through the adjoint action. Extend the covariance identity from pure tensors by complex linearity. Home: `unitary_shimura.differentiated_induction`. |
+| Differentiation of induced right translations | For $`X`$ tangent at the identity, differentiate $`t\mapsto f(gt)`$ at the identity in the direction $`X`$. The chain rule identifies the result with the derivative of $`f`$ along the left-invariant field of $`X`$. It preserves the left equivariance of the inducing condition, is smooth, and satisfies the Lie bracket relation. Right translation conjugates this derivative through the adjoint action. Extend the covariance identity from pure tensors by complex linearity. Home: `unitary_shimura.differentiated_induction`. |
 | Cartan of the imaginary-parameter Levi | The Lie centralizer is the sum of the split Cartan and the root spaces for the roots whose coroots are annihilated by the imaginary part. Its center in the split Cartan is the common kernel of these roots. The span of their coroots is its direct complement by positivity of the Killing form on the split Cartan. Restriction to the coroot span is real. Home: `unitary_shimura.imaginary_levi_cartan`. |
 | Pullback of the associated root characters | Compose the original algebraic root character with the associated torus homomorphism. The perfect character–cocharacter pairing determines this composite from the lattice map. It is the corresponding associated root character raised to the power two in the retained case and twice the relative squared length in the dual case. Differentiate this character identity on the actual real tori. Home: `unitary_shimura.associated_cartan_differential`. |
-| Algebraic realization of the imaginary-parameter centralizer | Use the equalizer of conjugation by the original real point \(\exp H_\nu\) and the identity as a subgroup scheme of the original algebraic group. A faithful representation diagonal on the split torus gives diagonal matrices \(\operatorname{diag}(e^{tw_i})\) on the exponential line. The equality of the eigenvalues at \(t=1\) is equivalent to equality of the real weights, so the single point and the line have the same real centralizer. Home: `unitary_shimura.algebraic_imaginary_centralizer`. |
-| Torus and root curves in the algebraic imaginary-parameter centralizer | The split torus factors through the algebraic centralizer because it is commutative on every test scheme and contains the time-one exponential. For a nonzero root vector \(X_\alpha\), take the algebraic morphism from the real affine line whose values at real parameters are \(\exp(tX_\alpha)\). The morphism factors through the algebraic centralizer exactly when the imaginary part vanishes on the coroot. Use the subgroup's points with the affine line as test scheme. Equality of morphisms out of the real affine line follows from equality at all real parameters. The tangent criterion gives necessity, and exponentiation of commuting Lie algebra elements gives sufficiency. Home: `unitary_shimura.algebraic_imaginary_centralizer`. |
-| Algebraic centralizers at nonzero times | Compare the original subgroup schemes \(Z_G(\exp(sH))\) and \(Z_G(\exp(tH))\) for nonzero real \(s,t\). In a faithful diagonal realization, two real exponential weights at nonzero time are either equal or differ by a nonzero scalar. The difference remains a unit in every commutative real algebra. Thus the same matrix entries must vanish on points over every such algebra. Test the inclusion on the affine scheme underlying the source centralizer and use the equalizer property. Home: `unitary_shimura.algebraic_imaginary_centralizer`. |
+| Algebraic realization of the imaginary-parameter centralizer | Use the equalizer of conjugation by the original real point $`\exp H_\nu`$ and the identity as a subgroup scheme of the original algebraic group. A faithful representation diagonal on the split torus gives diagonal matrices $`\mathrm{diag}(e^{tw_i})`$ on the exponential line. The equality of the eigenvalues at $`t=1`$ is equivalent to equality of the real weights, so the single point and the line have the same real centralizer. Home: `unitary_shimura.algebraic_imaginary_centralizer`. |
+| Torus and root curves in the algebraic imaginary-parameter centralizer | The split torus factors through the algebraic centralizer because it is commutative on every test scheme and contains the time-one exponential. For a nonzero root vector $`X_\alpha`$, take the algebraic morphism from the real affine line whose values at real parameters are $`\exp(tX_\alpha)`$. The morphism factors through the algebraic centralizer exactly when the imaginary part vanishes on the coroot. Use the subgroup's points with the affine line as test scheme. Equality of morphisms out of the real affine line follows from equality at all real parameters. The tangent criterion gives necessity, and exponentiation of commuting Lie algebra elements gives sufficiency. Home: `unitary_shimura.algebraic_imaginary_centralizer`. |
+| Algebraic centralizers at nonzero times | Compare the original subgroup schemes $`Z_G(\exp(sH))`$ and $`Z_G(\exp(tH))`$ for nonzero real $`s,t`$. In a faithful diagonal realization, two real exponential weights at nonzero time are either equal or differ by a nonzero scalar. The difference remains a unit in every commutative real algebra. Thus the same matrix entries must vanish on points over every such algebra. Test the inclusion on the affine scheme underlying the source centralizer and use the equalizer property. Home: `unitary_shimura.algebraic_imaginary_centralizer`. |
 | Split subtorus attached to the exponential line | In a faithful diagonal realization, let the character lattice be the integral span of the real diagonal weights of the line. The characters on the line are distinct real exponential characters and separate its group algebra. The resulting split torus therefore factors through the original group. On every test algebra its matrix entries agree whenever the corresponding real weights agree. The time-one centralizer is the centralizer of this torus. Homes: `unitary_shimura.algebraic_cartan_lie_comparison` for the diagonal construction and `unitary_shimura.algebraic_imaginary_centralizer` for the centralizer comparison. |
 | An integral cocharacter with the order of the imaginary weights | On the finite free lattice spanned by the real diagonal weights, choose a rational linear functional in the open set cut out by all strict comparisons of the weights. Multiplication by a common positive denominator gives an integral functional with the same strict comparisons and equalities. By split-torus duality, this functional gives a cocharacter with the same matrix blocks and block order as the imaginary-parameter exponential. Home: `unitary_shimura.algebraic_cartan_lie_comparison` for the diagonal construction and `unitary_shimura.algebraic_imaginary_centralizer` for the resulting centralizer comparison. |
-| Cocharacter conjugation on the weight filtration | For an integral diagonal cocharacter, the weight filtration consists of the subspaces spanned by basis vectors of weight at least a given integer. Its stabilizer consists of the invertible matrices with zero entries at negative row-minus-column weight. On this subgroup the conjugation morphism has entries \(M_{ij}T^{m_i-m_j}\), with negative-weight entries zero. Specialization at zero retains the equal-weight blocks and gives a homomorphism fixing the block-diagonal subgroup. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Cocharacter conjugation on the weight filtration | For an integral diagonal cocharacter, the weight filtration consists of the subspaces spanned by basis vectors of weight at least a given integer. Its stabilizer consists of the invertible matrices with zero entries at negative row-minus-column weight. On this subgroup the conjugation morphism has entries $`M_{ij}T^{m_i-m_j}`$, with negative-weight entries zero. Specialization at zero retains the equal-weight blocks and gives a homomorphism fixing the block-diagonal subgroup. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Cocharacter extension inside the original group | Take the inverse image of the weight-filtration stabilizer under the faithful real-point matrix representation. The polynomial conjugation family of a point in that subgroup factors through the original closed algebraic group, because it does so at every nonzero real parameter. Specialization at zero gives the original group point with the equal-weight blocks. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Specialization of cocharacter conjugation on points over real algebras | For a commutative real algebra \(B\), use the existing block triangular subgroup of the original \(B\)-point matrix representation. Evaluate the polynomial conjugation family at real scalars in \(B\). A polynomial over \(B\) vanishing at infinitely many real scalars is zero, since each real-linear functional on \(B\) gives a scalar polynomial and these functionals separate coefficients. Therefore the polynomial curve factors through the original group over \(B\). Specialization at zero is a group homomorphism, and its block formula is natural under homomorphisms of real algebras. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Specialization of cocharacter conjugation on points over real algebras | For a commutative real algebra $`B`$, use the existing block triangular subgroup of the original $`B`$-point matrix representation. Evaluate the polynomial conjugation family at real scalars in $`B`$. A polynomial over $`B`$ vanishing at infinitely many real scalars is zero, since each real-linear functional on $`B`$ gives a scalar polynomial and these functionals separate coefficients. Therefore the polynomial curve factors through the original group over $`B`$. Specialization at zero is a group homomorphism, and its block formula is natural under homomorphisms of real algebras. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Closed group scheme of the cocharacter weight filtration | In the affine original group, take the closed locus of the matrix entries with strictly smaller row weight than column weight. Use the global sections of each test scheme to identify its points with the existing block triangular subgroup of the matrix point group. Transport that group structure by representability. On affine tests the comparison with the original algebra-valued matrix points gives the filtration stabilizer already used for specialization. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Specialization as an endomorphism of the filtration subgroup scheme | Apply the algebra-valued specialization at zero to the universal point over the coordinate ring of the closed filtration subgroup. Its block-diagonal matrix again satisfies the filtration equations, so it gives a morphism into the same subgroup. Pullback of the matrix entries identifies its effect on every test scheme. The block projection is multiplicative and idempotent, yielding an idempotent group-scheme endomorphism. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Fixed subgroup of cocharacter specialization | The fixed subgroup is the equalizer of specialization and the identity. In the faithful diagonal realization it consists of the equal-weight blocks, hence equals the centralizer of a real cocharacter value at any unit greater than one. Factor inclusion and specialization using the universal points of the affine subgroup schemes. The two maps split the specialization idempotent. Homes: `unitary_shimura.cocharacter_conjugation` and `unitary_shimura.algebraic_imaginary_centralizer`. |
@@ -1880,21 +1887,21 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | Geometric connectedness of the specialization kernel | In each field-valued base change of the kernel, take the residue-field point of an arbitrary scheme point. Contract it along the affine line over that residue field. The image of that irreducible affine line is preconnected and contains both the given scheme point and the identity point of the base change. All points therefore belong to the connected component of the identity. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Multiplicative action by cocharacter specialization | Evaluation of the polynomial conjugation curve at any element of a real coefficient algebra preserves the weight filtration. Each evaluation is a group endomorphism, composition multiplies the parameters, and the entry formula commutes with change of coefficient algebra. On the actual scheme-theoretic kernel the endomorphisms preserve the identity blocks, and the parameter zero gives the trivial endomorphism. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Coordinate homomorphism of the scalar action | Over the polynomial ring on the coordinate algebra of the specialization kernel, evaluate the natural scalar action at the indeterminate on the constant extension of the universal point. By affine representability this gives a homomorphism from the actual coordinate algebra to its polynomial ring. Base change along polynomial evaluation with an arbitrary coefficient map recovers every point of the scalar action. Evaluation at one is the identity and evaluation at zero is the identity-point homomorphism followed by scalars. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Nonnegative grading of the specialization kernel | For a regular function $a$ on the kernel, the coefficient of $T^j$ in its pullback is homogeneous of degree $j$. Compare successive scalar evaluations in $\mathcal O(U)[S][T]$ with evaluation at $ST$, and compare coefficients of $T^j$. Evaluation at $1$ recovers $a$ as the sum of its coefficients. Evaluation at $0$ is the identity-point homomorphism followed by scalars, so degree zero consists of constants. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Preservation of the group law by scalar evaluation | For a real scalar, specialize the coordinate action to an endomorphism of the affine scheme $U$. The terminal scheme and $U\times U$ are affine, so the group identity and the two projections can be tested on their universal algebra-valued points. The scalar action preserves the identity and products on those points. The resulting endomorphism of the original group scheme therefore gives a Hopf algebra endomorphism in every Hopf algebra realization of $U$ under the affine group scheme equivalence. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Fixed vectors from nonnegative weights | A basis adapted to the grading diagonalizes the coordinate Hopf endomorphism at the scalar $2$. For a coordinate functional of weight $d$, contraction in the second factor of the coproduct sends basis elements of weight at most $d$ to constants. Indeed the resulting weights $k$ must satisfy $k+d=n$, where $n$ is the input weight. In a finite-dimensional comodule choose a nonzero coefficient vector with a maximal coordinate weight among the finitely many terms in the coactions of a basis. Coassociativity and the contraction identity make this vector fixed. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Nonnegative grading of the specialization kernel | For a regular function $`a`$ on the kernel, the coefficient of $`T^j`$ in its pullback is homogeneous of degree $`j`$. Compare successive scalar evaluations in $`\mathcal O(U)[S][T]`$ with evaluation at $`ST`$, and compare coefficients of $`T^j`$. Evaluation at $`1`$ recovers $`a`$ as the sum of its coefficients. Evaluation at $`0`$ is the identity-point homomorphism followed by scalars, so degree zero consists of constants. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Preservation of the group law by scalar evaluation | For a real scalar, specialize the coordinate action to an endomorphism of the affine scheme $`U`$. The terminal scheme and $`U\times U`$ are affine, so the group identity and the two projections can be tested on their universal algebra-valued points. The scalar action preserves the identity and products on those points. The resulting endomorphism of the original group scheme therefore gives a Hopf algebra endomorphism in every Hopf algebra realization of $`U`$ under the affine group scheme equivalence. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Fixed vectors from nonnegative weights | A basis adapted to the grading diagonalizes the coordinate Hopf endomorphism at the scalar $`2`$. For a coordinate functional of weight $`d`$, contraction in the second factor of the coproduct sends basis elements of weight at most $`d`$ to constants. Indeed the resulting weights $`k`$ must satisfy $`k+d=n`$, where $`n`$ is the input weight. In a finite-dimensional comodule choose a nonzero coefficient vector with a maximal coordinate weight among the finitely many terms in the coactions of a basis. Coassociativity and the contraction identity make this vector fixed. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Unipotence of the specialization kernel | The spectrum of the actual global sections with their canonical Hopf structure is isomorphic as a group scheme to the original affine group scheme. Use the same transport along the affine scheme isomorphism and pullback through the fully faithful spectrum functor that define the Hopf structure. Apply the fixed-vector result to this realization. Closed immersion into a finite-type ambient group gives an algebraic group with the original kernel group law. Homes: `reductive_groups.unipotent_radical_definition` and `unitary_shimura.cocharacter_conjugation`. |
-| Polynomial powers of points of the specialization kernel | For a nilpotent matrix deviation $N$, use the finite polynomial $\sum_j\binom{T}{j}N^j$. Its deviation from the identity is a sum of commuting nilpotent matrices, hence the polynomial matrix is invertible. The binomial theorem identifies evaluation at each nonnegative integer with the corresponding group power. Polynomial separation over arbitrary commutative real algebras then factors the curve through the closed subgroup. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Polynomial powers of points of the specialization kernel | For a nilpotent matrix deviation $`N`$, use the finite polynomial $`\sum_j\binom{T}{j}N^j`$. Its deviation from the identity is a sum of commuting nilpotent matrices, hence the polynomial matrix is invertible. The binomial theorem identifies evaluation at each nonnegative integer with the corresponding group power. Polynomial separation over arbitrary commutative real algebras then factors the curve through the closed subgroup. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Uniqueness and addition for polynomial powers | A polynomial curve into an affine scheme is determined by its values at nonnegative integers, by applying separation to every pulled-back regular function. For an interpolating curve, compare translation by an integer with multiplication by the corresponding constant power. Apply uniqueness again to compare translation by an arbitrary scalar with multiplication by the corresponding value. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Logarithm of a point of the specialization kernel | Evaluate its polynomial power curve at the square-zero parameter in the dual numbers. The falling factorial of order $j+1$ becomes $(-1)^j j!$ times that parameter, so division by $(j+1)!$ yields the truncated matrix logarithm. Evaluation at zero gives the identity, hence the logarithm occurs as the matrix of a tangent vector of the actual kernel. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Exponential formula for polynomial powers | Evaluate the addition identity at the universal polynomial parameter and an independent square-zero increment. Comparing infinitesimal terms gives $M'(T)=M(T)L$, with $L$ the matrix logarithm and $M(0)=1$. Comparing coefficients gives $j!M_j=L^j$. A common degree bound gives both nilpotence of $L$ and the finite exponential formula for the entire curve. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Polynomial separation by sums of square-zero elements | Let $p$ be a polynomial over a commutative real algebra $B$. If $p$ vanishes at every finite sum of square-zero elements in every commutative $B$-algebra $D$, then $p=0$. In the dual numbers over $D$, the sum of the image of such a parameter and the new infinitesimal is again of the prescribed form. Its infinitesimal coefficient is the value of $p'$. Induction on degree gives $p'=0$, and evaluation at zero gives the constant coefficient. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Logarithm of a point of the specialization kernel | Evaluate its polynomial power curve at the square-zero parameter in the dual numbers. The falling factorial of order $`j+1`$ becomes $`(-1)^j j!`$ times that parameter, so division by $`(j+1)!`$ yields the truncated matrix logarithm. Evaluation at zero gives the identity, hence the logarithm occurs as the matrix of a tangent vector of the actual kernel. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Exponential formula for polynomial powers | Evaluate the addition identity at the universal polynomial parameter and an independent square-zero increment. Comparing infinitesimal terms gives $`M'(T)=M(T)L`$, with $`L`$ the matrix logarithm and $`M(0)=1`$. Comparing coefficients gives $`j!M_j=L^j`$. A common degree bound gives both nilpotence of $`L`$ and the finite exponential formula for the entire curve. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Polynomial separation by sums of square-zero elements | Let $`p`$ be a polynomial over a commutative real algebra $`B`$. If $`p`$ vanishes at every finite sum of square-zero elements in every commutative $`B`$-algebra $`D`$, then $`p=0`$. In the dual numbers over $`D`$, the sum of the image of such a parameter and the new infinitesimal is again of the prescribed form. Its infinitesimal coefficient is the value of $`p'`$. Induction on degree gives $`p'=0`$, and evaluation at zero gives the constant coefficient. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Factorization through a closed subscheme by square-zero parameters | For a polynomial curve in an affine real scheme, suppose every specialization at a finite sum of square-zero elements in every coefficient algebra factors through a given closed subscheme. The pulled-back defining ideal vanishes at those parameters, hence is zero by polynomial separation. Apply the affine factorization criterion to the original curve. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Polynomial exponential of a nilpotent tangent vector | For a square-zero tangent point of a closed matrix group with matrix $1+\varepsilon L$ and $L$ nilpotent, form the finite exponential $M(T)$ with coefficients $L^j/j!$. Its difference from the identity is nilpotent and $M'=ML$. For $t^2=0$, the universal property of the dual numbers gives a point with matrix $1+tL$. Taylor's formula gives $M(s+t)=M(s)(1+tL)$. Starting at the identity and applying this identity to each summand, every square-zero sum gives a point of the closed group. The affine factorization criterion then gives the original polynomial curve in the group. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Polynomial exponential of a tangent vector of the specialization kernel | The matrix of a tangent point is $1+\varepsilon L$. The equations of the specialization kernel over the dual numbers force $L$ to have zero entries whenever the row weight is at most the column weight. Thus $L$ is nilpotent by the matrix nilpotence criterion, and its polynomial exponential belongs to the actual kernel. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Addition for a normalized polynomial matrix solution | If $M'=ML$, multiplication of the $j$-th coefficient of $M$ by $j!$ gives $M(0)L^j$. Thus solutions of the same equation with the same value at zero coincide. For $M(0)=1$, apply uniqueness to $M(T+s)$ and $M(s)M(T)$ to deduce $M(s+t)=M(s)M(t)$. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Exponential and logarithm on points of the specialization kernel | The finite exponential of a tangent point is an additive polynomial curve by the polynomial matrix equation. Its value at $1$ is therefore a point whose nonnegative powers it interpolates. At the dual-number parameter it recovers the given tangent point. In the other direction, a power curve is determined by its infinitesimal matrix, since its matrix coefficients are the corresponding exponential coefficients. Evaluation at $1$ recovers the given kernel point. Home: `unitary_shimura.cocharacter_conjugation`. |
-| Smoothness of the specialization kernel | A surjection of real algebras admits an $\mathbb R$-linear section. A tangent point at the identity is a homomorphism to the dual numbers whose constant term is the identity evaluation. Apply the section to its infinitesimal coefficient. The Leibniz rule is preserved because the constant term comes from $\mathbb R$. Change of coefficients preserves polynomial power curves and evaluation at the dual-number parameter. The unique group point corresponding to a lifted tangent point therefore lifts the original group point. This implies formal smoothness of the coordinate algebra, and finite presentation gives smoothness of the actual kernel. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Polynomial exponential of a nilpotent tangent vector | For a square-zero tangent point of a closed matrix group with matrix $`1+\varepsilon L`$ and $`L`$ nilpotent, form the finite exponential $`M(T)`$ with coefficients $`L^j/j!`$. Its difference from the identity is nilpotent and $`M'=ML`$. For $`t^2=0`$, the universal property of the dual numbers gives a point with matrix $`1+tL`$. Taylor's formula gives $`M(s+t)=M(s)(1+tL)`$. Starting at the identity and applying this identity to each summand, every square-zero sum gives a point of the closed group. The affine factorization criterion then gives the original polynomial curve in the group. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Polynomial exponential of a tangent vector of the specialization kernel | The matrix of a tangent point is $`1+\varepsilon L`$. The equations of the specialization kernel over the dual numbers force $`L`$ to have zero entries whenever the row weight is at most the column weight. Thus $`L`$ is nilpotent by the matrix nilpotence criterion, and its polynomial exponential belongs to the actual kernel. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Addition for a normalized polynomial matrix solution | If $`M'=ML`$, multiplication of the $`j`$-th coefficient of $`M`$ by $`j!`$ gives $`M(0)L^j`$. Thus solutions of the same equation with the same value at zero coincide. For $`M(0)=1`$, apply uniqueness to $`M(T+s)`$ and $`M(s)M(T)`$ to deduce $`M(s+t)=M(s)M(t)`$. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Exponential and logarithm on points of the specialization kernel | The finite exponential of a tangent point is an additive polynomial curve by the polynomial matrix equation. Its value at $`1`$ is therefore a point whose nonnegative powers it interpolates. At the dual-number parameter it recovers the given tangent point. In the other direction, a power curve is determined by its infinitesimal matrix, since its matrix coefficients are the corresponding exponential coefficients. Evaluation at $`1`$ recovers the given kernel point. Home: `unitary_shimura.cocharacter_conjugation`. |
+| Smoothness of the specialization kernel | A surjection of real algebras admits an $`\mathbb R`$-linear section. A tangent point at the identity is a homomorphism to the dual numbers whose constant term is the identity evaluation. Apply the section to its infinitesimal coefficient. The Leibniz rule is preserved because the constant term comes from $`\mathbb R`$. Change of coefficients preserves polynomial power curves and evaluation at the dual-number parameter. The unique group point corresponding to a lifted tangent point therefore lifts the original group point. This implies formal smoothness of the coordinate algebra, and finite presentation gives smoothness of the actual kernel. Home: `unitary_shimura.cocharacter_conjugation`. |
 | The specialization kernel as a normal unipotent subgroup | Combine smoothness with closedness, geometric connectedness, normality, and the fixed-vector property of the actual coordinate Hopf algebra. The kernel then satisfies all membership conditions in the defining greatestness assertion for the unipotent radical. Home: `unitary_shimura.cocharacter_conjugation`. |
 | Vanishing of an ideal of the imaginary-parameter Lie centralizer with nilpotent ambient adjoints | Regard the ideal as a real subspace of the ambient Lie algebra. It is stable under the split Cartan and decomposes into weight spaces. Its intersection with the Cartan is zero by positivity of the restricted Killing form and vanishing of the trace of the square of a nilpotent operator. If a nonzero root component belongs to the ideal, the opposite root space lies in the centralizer and pairs nontrivially with that component under the Killing form. The bracket is a nonzero Cartan element of the ideal, a contradiction. Home: `unitary_shimura.imaginary_levi_cartan`. |
 | Quotient coaction by a fixed line | For a right comodule and a fixed vector, compose the coaction with the quotient map on the first tensor factor. This map kills the span of the fixed vector and descends to the quotient. Coassociativity and counitality descend along the surjective quotient map. Home: `affine_group_schemes.comodule_definition`. |
@@ -2296,15 +2303,15 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | Symplectic conjugation of commuting involutions | Any subgroup of the real symplectic matrix group whose elements square to one is conjugate into the standard sign Cartan. If its order is that of the sign Cartan, containment gives equality. Its covering preimage is abelian under any central double covering. | In `SymplecticSignConjugacy.lean`, use the joint real eigenspaces and the existing homogeneous symplectic-basis theorem. Each involution is self-adjoint for the alternating form, so distinct joint eigenspaces are orthogonal. The resulting symplectic basis gives the conjugating matrix. Apply the existing covering-preimage commutativity result after inner conjugation. This applies to the actual finite Cartan once its elements are known to square to one. Identification of its order with the rank of the symplectic group and identification of short-root lifts are separate geometric assertions. |
 | The sign Cartan from a real-diagonalizable symplectic element | A real-diagonalizable symplectic matrix is diagonal in a symplectic basis. If the finite Cartan is the subgroup of square-one elements in the centralizer of such an element, it is conjugate onto the full standard sign Cartan. | Reuse the homogeneous symplectic-basis theorem with the involution on weights given by inversion. Preservation of the form pairs eigenvalues only when their product is one. The sign matrices in the resulting basis commute with the diagonal matrix and have square one. Compare the two subgroup orders using the verified conjugation of exponent-two subgroups into the standard signs. In the original application the regular exponential and its real eigenspace decomposition must be obtained from the original Cartan and family isomorphism. |
 | Real spectrum on a split Cartan | In every finite-dimensional real representation of a Lie algebra with nondegenerate Killing form, each element of a split Cartan acts diagonalizably over the real numbers. Matrix exponentiation preserves the spanning property of the real eigenspaces. | In `SplitCartanRealSpectrum.lean`, use the integral eigenspaces of each rank-one coroot, then the common eigenspaces of these commuting operators. Each joint eigenvector is an eigenvector for every linear combination of coroots. Apply the differential of the defining symplectic representation and naturality of the Lie exponential in the finite-Cartan comparison. |
-| Full split Cartan in symplectic coordinates | A real-diagonalizable symplectic element with abelian centralizer has its centralizer conjugate to the full diagonal symplectic group. The same conjugation identifies the subgroup of elements whose square is one with the diagonal sign group. | In `SymplecticSignConjugacy.lean`, diagonalize the given element and use an auxiliary diagonal symplectic matrix with entries $i+2$ and $(i+2)^{-1}$ on the paired coordinates. This matrix lies in the centralizer and has distinct entries. Commutativity forces every element of the centralizer to commute with it and hence to be diagonal. Apply this to the regular exponential of the prescribed original split Cartan in `OriginalSymplecticPseudosphericalClasses.lean`. |
+| Full split Cartan in symplectic coordinates | A real-diagonalizable symplectic element with abelian centralizer has its centralizer conjugate to the full diagonal symplectic group. The same conjugation identifies the subgroup of elements whose square is one with the diagonal sign group. | In `SymplecticSignConjugacy.lean`, diagonalize the given element and use an auxiliary diagonal symplectic matrix with entries $`i+2`$ and $`(i+2)^{-1}`$ on the paired coordinates. This matrix lies in the centralizer and has distinct entries. Commutativity forces every element of the centralizer to commute with it and hence to be diagonal. Apply this to the regular exponential of the prescribed original split Cartan in `OriginalSymplecticPseudosphericalClasses.lean`. |
 | Rescaling a symplectic root triple | Relative to the full diagonal split Cartan, the two root vectors in a normalized short-root triple are reciprocal scalar multiples of the standard matrix root vectors. | Compare the original differential with the two opposite one-dimensional matrix root spaces. Conjugate by a positive diagonal matrix to remove the absolute value of the scalar, and reverse the rotation parameter if its sign is negative. A path through positive diagonal matrices centralizes the projected endpoint, so its lift fixes the lifted endpoint by continuity of the commutator in the finite kernel. Reversal does not change an involutive endpoint. |
 | Spectral condition on the symplectic covering Cartan | The genuine pseudospherical characters of the abelian covering Cartan are the genuine characters trivial on the subgroup generated by normalized endpoints of square one. | Each projected endpoint has square one, so its square in the cover is either the identity or the covering involution. For a genuine character, the latter square excludes the eigenvalue minus one, while the former requires the value one. Use the finite central-character correspondence and the character count with the subgroup generated by the actual square-one endpoints. The remaining comparison is equality of this subgroup with the subgroup generated by lifted coordinate differences. |
-| Lifted short-root endpoints in the symplectic family | After comparison with standard compact root rotations, the lifted endpoint for the short root $e_i-e_j$ is the product of the long-root half-turn lift in coordinate $i$ and the inverse of that in coordinate $j$. | In the standard compact group, diagonalize the real rotation on the two coordinates by a unitary transformation. The transformation is connected to the identity within the subgroup supported on those two coordinates, which centralizes the endpoint. Conjugation by its lifted path therefore fixes the lifted endpoint. The opposite coordinate rotations lift to the stated product. The lifted coordinate rotations commute. Coordinate permutations conjugate the half-turn lifts and fix their squares, which lie in the central kernel. Products of these differences are then parametrized by integer tuples of sum zero, and the lift is trivial when all coordinates are even. This gives kernel exclusion after the original normalized root rotations are compared. |
-| Standard symplectic short-root rotation | For the root $e_i-e_j$, the standard real plane rotation acts by the same two-by-two rotation in the two symplectic coordinate blocks. | In `SymplecticShortRootRotations.lean`, extend a symplectic matrix on two coordinate pairs by the identity on the complement. The conjugating matrix on the two pairs is a real plane rotation of angle $\pi/4$ followed by the coordinate phase of angle $\pi/2$ on the first pair. Both factors admit paths from the identity in the subgroup supported on these pairs. Each path commutes with the projected half-turn endpoint, so uniqueness of lifts shows that conjugation by a lift of either factor fixes the lifted endpoint. |
+| Lifted short-root endpoints in the symplectic family | After comparison with standard compact root rotations, the lifted endpoint for the short root $`e_i-e_j`$ is the product of the long-root half-turn lift in coordinate $`i`$ and the inverse of that in coordinate $`j`$. | In the standard compact group, diagonalize the real rotation on the two coordinates by a unitary transformation. The transformation is connected to the identity within the subgroup supported on those two coordinates, which centralizes the endpoint. Conjugation by its lifted path therefore fixes the lifted endpoint. The opposite coordinate rotations lift to the stated product. The lifted coordinate rotations commute. Coordinate permutations conjugate the half-turn lifts and fix their squares, which lie in the central kernel. Products of these differences are then parametrized by integer tuples of sum zero, and the lift is trivial when all coordinates are even. This gives kernel exclusion after the original normalized root rotations are compared. |
+| Standard symplectic short-root rotation | For the root $`e_i-e_j`$, the standard real plane rotation acts by the same two-by-two rotation in the two symplectic coordinate blocks. | In `SymplecticShortRootRotations.lean`, extend a symplectic matrix on two coordinate pairs by the identity on the complement. The conjugating matrix on the two pairs is a real plane rotation of angle $`\pi/4`$ followed by the coordinate phase of angle $`\pi/2`$ on the first pair. Both factors admit paths from the identity in the subgroup supported on these pairs. Each path commutes with the projected half-turn endpoint, so uniqueness of lifts shows that conjugation by a lift of either factor fixes the lifted endpoint. |
 | Symplectic infinitesimal coordinates | A real matrix belongs to Mathlib's symplectic Lie algebra precisely when its real exponential line lies in the matrix symplectic group. | In `SymplecticMatrixDifferential.lean`, differentiate the symplectic form relation at zero for one implication and exponentiate the corresponding semiconjugacy for the other. Use the actual normed matrix exponential and the existing skew-adjoint Lie algebra. Record the block equations for that Lie algebra and the continuous one-parameter subgroup attached to each of its elements. These one-parameter subgroups transport through the original topological family isomorphism. |
 | Differential of the symplectic family isomorphism | The actual defining matrix representation obtained from a topological symplectic family isomorphism identifies the original Lie algebra with the symplectic matrix Lie algebra and intertwines the exponential lines. | Differentiate the composite into the matrix units in `SymplecticFamilyDifferential.lean`. Faithfulness gives injectivity of the differential. For surjectivity, transport the exponential line of a skew-adjoint matrix through the inverse family isomorphism. The classification of continuous one-parameter subgroups supplies smoothness on the original group, so differentiation at zero identifies its image generator with the given matrix. |
 | Identifying the original symplectic root vectors | After the split Cartan comparison, the actual root vectors lie on the corresponding standard matrix root lines. | First identify the differential of the split Cartan with the diagonal Lie matrices. Differentiation of its diagonal exponential lines gives containment, and the self-normalizing property of a Cartan subalgebra gives equality. A nonzero entry of a transported root vector determines its weight by the diagonal commutator. The usual block equations supply a nonzero standard matrix root vector of that weight. Pull it back along the Lie isomorphism and use the one-dimensionality of the original root space to identify the line. |
-| Normalization of the symplectic matrix root vectors | If the two original opposite vectors satisfy $[[X,Y],X]=2X$, their coordinates in the corresponding standard matrix generators are $c$ and $c^{-1}$. | In `SymplecticMatrixRootVectors.lean`, use the original root-space dimensions and the transposition relation for the standard matrices. For these matrices $E,F$, multiplication gives $E^2=0$ and $EFE=E$, hence $[[E,F],E]=2E$. For the comparison of rotations, write $H=[X,Y]$ and conjugate by $\exp(-\tfrac12\log|c|\,H)$. The adjoint eigenvalues on $X,Y$ remove the absolute values of the two coefficients. The conjugating path lies in the prescribed split Cartan, so its lift fixes the half-turn endpoint. |
+| Normalization of the symplectic matrix root vectors | If the two original opposite vectors satisfy $`[[X,Y],X]=2X`$, their coordinates in the corresponding standard matrix generators are $`c`$ and $`c^{-1}`$. | In `SymplecticMatrixRootVectors.lean`, use the original root-space dimensions and the transposition relation for the standard matrices. For these matrices $`E,F`$, multiplication gives $`E^2=0`$ and $`EFE=E`$, hence $`[[E,F],E]=2E`$. For the comparison of rotations, write $`H=[X,Y]`$ and conjugate by $`\exp(-\tfrac12\log\vert c\vert\thinspace H)`$. The adjoint eigenvalues on $`X,Y`$ remove the absolute values of the two coefficients. The conjugating path lies in the prescribed split Cartan, so its lift fixes the half-turn endpoint. |
 | Symplectic matrix exponentials and their lifts | The standard one-coordinate rotation and the two kinds of two-coordinate rotations have the corresponding compact generators as their matrix derivatives at zero. The lifted diagonal conjugation preserves the prescribed half-turn. | In `SymplecticStandardRootExponentials.lean`, differentiate the trigonometric matrices entry by entry and apply uniqueness of the matrix exponential of a one-parameter subgroup. The sum-root formula uses the actual first-coordinate quarter turn. In `SymplecticRootRotationRescaling.lean`, compare the two full exponential lines through a diagonal coroot exponential. The two projected diagonal elements commute, and covering-space uniqueness transfers that commutation to the lifted path. |
 | Half-turns for arbitrary symplectic matrix root positions | A normalized rotation supported on one coordinate pair has endpoint the coordinate half-turn or its inverse. A rotation supported on distinct pairs has endpoint the quotient of the corresponding coordinate half-turns. | Lift the exponential line for the unscaled opposite generators and use uniqueness to identify its reversed parameter with its inverse. Apply the standard long, difference and sum rotation formulas according to the two matrix positions. The squares of the coordinate half-turns agree, so the quotient is involutive and independent of the sign left by rescaling. |
 | Comparison for the prescribed normalized rotations | The symplectic comparison applies to the original compact root rotation in the covering group whenever the signed diagonal difference at the specified positions is its original root functional. | Transport the covering projection through the symplectic group isomorphism on the same covering group. The Cartan involution identifies the opposite weight, and the rank-one relations determine reciprocal coefficients at the chosen positions. The original projected rotation is the Lie exponential of its prescribed generator, so the differential comparison gives precisely the matrix exponential required for the lifted half-turn formula. |
@@ -2333,8 +2340,8 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | The algebraic closure of the connected Lie graph | The connected integration of a real Lie algebra isomorphism determines a smooth geometrically connected closed subgroup of the original product. The two adjoint actions of every real point of the closure are intertwined by the given isomorphism. | In `AlgebraicAdjointGraph.lean`, use the actual connected integration, the real subgroup closure, and the vanishing of the differences of regular adjoint coefficients. |
 | Differentiation of the real algebraic adjoint action | For a smooth affine real algebraic group, the derivative of the adjoint action along the exponential of a tangent vector is its Lie bracket. | In `AlgebraicAdjointDifferential.lean`, obtain an injective matrix realization from a closed immersion and apply the existing differentiation theorem for a representation with injective differential. |
 | Projection differentials of the algebraic Lie graph | If the target Lie algebra is centerless, both projections of the algebraic closure of the connected Lie graph have bijective identity differentials. | Differentiate the adjoint relation on the closure. The difference of the resulting tangent vectors is central. Use the lifted connected graph for surjectivity, and the injective product homomorphism for injectivity. |
-| Étaleness from absolute differentials | For a tower of commutative algebras $k\to A\to B$, with $B$ formally smooth over $k$, an isomorphism $B\otimes_A\Omega_{A/k}\to\Omega_{B/k}$ implies that $B$ is formally étale over $A$. | In `AffineEtaleDifferentials.lean`, use the Jacobi–Zariski sequence to show that both relative cotangent groups vanish. |
-| Cotangent trivialization of an affine group | For a commutative Hopf algebra $A$ over a field $k$, with augmentation ideal $I$, the module $\Omega_{A/k}$ identifies with $A\otimes_k I/I^2$. | In `HopfCotangent.lean`, use the existing tensor automorphism induced by $(g,h)\mapsto(g,gh)$. It carries the diagonal conormal ideal to the ideal extended from $I$ in the right factor. Apply cotangent base change. |
+| Étaleness from absolute differentials | For a tower of commutative algebras $`k\to A\to B`$, with $`B`$ formally smooth over $`k`$, an isomorphism $`B\otimes_A\Omega_{A/k}\to\Omega_{B/k}`$ implies that $`B`$ is formally étale over $`A`$. | In `AffineEtaleDifferentials.lean`, use the Jacobi–Zariski sequence to show that both relative cotangent groups vanish. |
+| Cotangent trivialization of an affine group | For a commutative Hopf algebra $`A`$ over a field $`k`$, with augmentation ideal $`I`$, the module $`\Omega_{A/k}`$ identifies with $`A\otimes_k I/I^2`$. | In `HopfCotangent.lean`, use the existing tensor automorphism induced by $`(g,h)\mapsto(g,gh)`$. It carries the diagonal conormal ideal to the ideal extended from $`I`$ in the right factor. Apply cotangent base change. |
 | Étaleness from the tangent map at the identity | For a homomorphism of commutative Hopf algebras over a field, bijectivity on derivations into the counit implies formal étaleness if the target algebra is formally smooth over the field. | Use the natural cotangent trivialization, the universal properties of Kähler differentials and scalar extension, and duality over a field. Apply the absolute differential criterion. |
 | Étaleness of the original homomorphism | A homomorphism of smooth affine real algebraic groups with bijective differential at the identity of the real points is étale. | Apply the canonical Hopf spectrum equivalences to the given homomorphism, identify the induced Hopf map with pullback of regular functions, and use the natural identification of real tangent vectors with identity derivations. |
 | Surjectivity of an open group homomorphism | A universally open homomorphism of locally finite type group schemes over a field with geometrically connected target is surjective. | Over an algebraic closure, the image on closed points is a subgroup. Right translates of the open image give its open complement by the Jacobson property. Descend surjectivity. |
@@ -2342,21 +2349,21 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | Comparison of centers for an étale isogeny | A surjective étale homomorphism of affine algebraic groups over an algebraically closed field, with geometrically connected reduced source, induces a surjection on centers of field point groups. If the source center is finite and its order is at most the target center's order, the homomorphism is an isomorphism. | Lift closed points using the Jacobson property. Multiplication on either side by a lift of a central point agrees after applying the homomorphism by equality on closed points. The equalizer argument gives centrality of the lift. Compare the orders and use the open diagonal to deduce a scheme isomorphism from injectivity on field points. |
 | Reducedness of a smooth affine scheme over a field | A smooth affine scheme over a field is reduced. | Cover its coordinate algebra by standard smooth localizations. Each such localization is étale over a polynomial ring, and flatness embeds it in its generic fiber over the fraction field. That fiber is reduced by the unramified field criterion. |
 | Comparison of complex centers for a real étale isogeny | A surjective étale homomorphism of smooth affine real algebraic groups with geometrically connected source is an isomorphism if the source complex point center is finite and has order at most the target complex point center. The isomorphism induces a topological group isomorphism on real points. | Use the existing multiplicative correspondence between complex points and points of the actual complexification. Apply the center comparison over the algebraically closed field, then descend the isomorphism along the faithfully flat scalar extension. The original point morphism and its inverse are continuous by pullback of regular functions. |
-| Index bound from the integral Cartan pairing | If the evaluation map $X\to\mathbb Z^r$ against the chosen coroots is injective and its composite with the map sending the standard basis to the chosen roots has matrix $M$ with nonzero determinant, then the quotient of $X$ by the chosen roots has order at most $|\det M|$. | The evaluation map induces an injection into the cokernel of $M$. Its order is the determinant index of the image lattice. |
-| Bound on characters trivial on the chosen roots | If the index is at most two, any family of distinct characters $X\to k^\times$ trivial on the chosen roots has at most that index as its cardinality. | In `CartanDeterminantIndex.lean`, factor the original homomorphisms through the additive quotient and use evaluation at a generator of the cyclic quotient. The possible values are roots of unity. Name: `finite_and_card_le_of_trivial_on_range`. |
+| Index bound from the integral Cartan pairing | If the evaluation map $`X\to\mathbb Z^r`$ against the chosen coroots is injective and its composite with the map sending the standard basis to the chosen roots has matrix $`M`$ with nonzero determinant, then the quotient of $`X`$ by the chosen roots has order at most $`\vert\det M\vert`$. | The evaluation map induces an injection into the cokernel of $`M`$. Its order is the determinant index of the image lattice. |
+| Bound on characters trivial on the chosen roots | If the index is at most two, any family of distinct characters $`X\to k^\times`$ trivial on the chosen roots has at most that index as its cardinality. | In `CartanDeterminantIndex.lean`, factor the original homomorphisms through the additive quotient and use evaluation at a generator of the cyclic quotient. The possible values are roots of unity. Name: `finite_and_card_le_of_trivial_on_range`. |
 | Integrality of the differential on cocharacters | The differential of the scalar values of any algebraic character, evaluated on the derivative of any algebraic cocharacter, equals the integer exponent of their composition. | In `CorootReflectionRealPoints.lean`, use the existing derivative calculation for the real power map and the chain rule. Name: `character_cocharacter_differential_eq_of_zpow`. Reuse the same calculation in the converse comparison. |
 | The common kernel of characters on a split complex torus | Given actual simple characters and cocharacters with spanning tangent generators and integral pairing matrix of absolute determinant one or two, their character equations cut out a finite subset of the complex torus of cardinality at most the absolute determinant. | In `ComplexTorusCharacterValues.lean`, diagonalize the given split real torus. The additive monomial lattice maps to the integer pairings by differentiation. Point evaluation gives distinct characters of the lattice, and the equations make them trivial on the range of the simple-root map. Apply the determinant index and cyclic quotient bounds. Name: `finite_and_card_complexPoints_trivial_on_characters`. |
 | Center order from the simple-root equations | If the chosen Cartan matrix has determinant of absolute value one or two, then the center on complex points has order at most that determinant. | In `OriginalCartanCenterBound.lean`, use the actual torus inclusion differential and the regular split Cartan centralizer to lift each central complex point uniquely to the torus. Its simple-root characters equal one. The real coroot basis transports to spanning tangent generators on the torus and the tangent pairings give the transposed Cartan matrix. Name: `finite_and_card_complexCenter_le_of_cartanDet`. |
 | Cartan determinant and Dynkin type | The determinant of a Cartan matrix equals the determinant of the standard Cartan matrix for the chosen Dynkin type. | In `CartanDeterminantIndex.lean`, use the simultaneous relabelling in `HasCartanType` and determinant invariance under simultaneous relabelling. Name: `det_cartanMatrix_eq_of_hasCartanType`. |
-| Named symplectic comparison for the original Section 5 group | Under the original hypotheses, if the splitting Cartans have type $C_r$ with $r>0$, the original group of real points is isomorphic as a topological group to $\operatorname{Sp}(2r,\mathbb R)$. | In `OriginalSymplecticExclusion.lean`, use the root and coroot characters of the original compatible torus and the Cartan determinant two. Apply the center bound and the symplectic isogeny comparison. Name: `nonempty_original_symplecticMulHomeomorph_of_cartan_type`. |
-| The symplectic exclusion in the corrected named statement | A valid even-rank type $C_r$ contradicts the hypothesis excluding $\operatorname{Sp}(4n,\mathbb R)$, with $r=2n$. | In `OriginalPseudosphericalCentralCharacters.lean`, derive the even-rank exclusion using the named comparison theorem. The common Cartan type and the type B exclusion are the remaining assertions. |
+| Named symplectic comparison for the original Section 5 group | Under the original hypotheses, if the splitting Cartans have type $`C_r`$ with $`r>0`$, the original group of real points is isomorphic as a topological group to $`\mathrm{Sp}(2r,\mathbb R)`$. | In `OriginalSymplecticExclusion.lean`, use the root and coroot characters of the original compatible torus and the Cartan determinant two. Apply the center bound and the symplectic isogeny comparison. Name: `nonempty_original_symplecticMulHomeomorph_of_cartan_type`. |
+| The symplectic exclusion in the corrected named statement | A valid even-rank type $`C_r`$ contradicts the hypothesis excluding $`\mathrm{Sp}(4n,\mathbb R)`$, with $`r=2n`$. | In `OriginalPseudosphericalCentralCharacters.lean`, derive the even-rank exclusion using the named comparison theorem. The common Cartan type and the type B exclusion are the remaining assertions. |
 | Cartan type for split Cartans negated by the original involution | Any two splitting Cartan subalgebras negated by the given involution on the original real Lie algebra have equivalent root pairings. | In `OriginalSplitCartanType.lean`, apply the existing compact conjugacy theorem using the actual faithful Cartan realization. Transport the base and its Cartan type through the Lie adjoint equivalence. Name: `exists_hasCartanType_of_original_antiFixedCartan`. |
 | Classification for the Cartans used in Lemma 5.1(1) | The original compatible torus yields a splitting Cartan negated by the original involution. Its irreducible root system has a valid Dynkin type, and compact conjugacy transports this type to every Cartan used in the case analysis. | In `OriginalSplitCartanClassification.lean`, select the base by the existing root classification and transport its type using `OriginalSplitCartanType.lean`. Name: `exists_original_common_antiFixed_cartan_type`. In the representation and symplectic comparison proofs, use the available smoothness and negation identities as premises of the type hypotheses. Retain the previous auxiliary statements as consequences, and keep the original named statement. |
 | Clifford scalar kernel after scalar extension | Over a field of characteristic zero, the twisted centralizer of the vector space in a finite-dimensional nondegenerate Clifford algebra consists of scalars. | Generalize the contraction proof in `CliffordTwistedCenter.lean` to the field of coefficients, and recover the previous real theorem by specialization. Name: `exists_scalar_of_clifford_twisted_commutes_over_field`. This applies to the complex points of the algebraic Spin comparison. |
 | Products of Clifford vectors in the Lipschitz group | A Clifford unit lies in the Lipschitz group precisely when it is an ordered product of vectors of nonzero quadratic value. Reversion followed by multiplication of a vector product gives the product of the quadratic values. | In `CliffordVectorProducts.lean`, use the subgroup generated by the invertible vectors and the inverse formula for one vector. Calculate the reversion norm by induction on the actual vector product. This prepares the unit-quadric description of the real and complex Spin points. |
-| Normalized products in the real Spin group | Every element of the real Clifford Spin group is a product of an even number of vectors of quadratic value $1$ or $-1$, with product of the quadratic values equal to $1$. | In `SpinNormalizedProducts.lean`, divide each nonisotropic vector factor by the square root of the absolute value of its quadratic value. The reversion norm forces the accumulated positive scalar to be $1$, and the involution forces even length. Name: `exists_normalized_vector_product_of_spinGroup`. |
+| Normalized products in the real Spin group | Every element of the real Clifford Spin group is a product of an even number of vectors of quadratic value $`1`$ or $`-1`$, with product of the quadratic values equal to $`1`$. | In `SpinNormalizedProducts.lean`, divide each nonisotropic vector factor by the square root of the absolute value of its quadratic value. The reversion norm forces the accumulated positive scalar to be $`1`$, and the involution forces even length. Name: `exists_normalized_vector_product_of_spinGroup`. |
 | Reflection factorization after scalar extension | Every isometry of a finite-dimensional nondegenerate quadratic form over a field of characteristic zero is a product of orthogonal reflections. | In `QuadraticReflectionFactorization.lean`, the proof with an orthogonal basis and one or two reflections matching a nonisotropic vector uses only field identities. Generalize it while retaining the real specialization. This permits the Clifford action comparison on complex points. |
-| Path connectedness of real split Spin | When the two unit quadrics are path connected, and there is an orthogonal pair of vectors of values $1$ and $-1$, the Spin group is path connected. | In `SpinPathConnected.lean`, hold the sequence of quadratic values fixed while deforming each factor to the reference vector of its value. Each set of such products is path connected. The reference products of even length and norm one are $1$ or $-1$, and the positive quadric joins these two elements through products of two vectors. Name: `pathConnectedSpace_spinGroup_of_unit_quadrics`. |
+| Path connectedness of real split Spin | When the two unit quadrics are path connected, and there is an orthogonal pair of vectors of values $`1`$ and $`-1`$, the Spin group is path connected. | In `SpinPathConnected.lean`, hold the sequence of quadratic values fixed while deforming each factor to the reference vector of its value. Each set of such products is path connected. The reference products of even length and norm one are $`1`$ or $`-1`$, and the positive quadric joins these two elements through products of two vectors. Name: `pathConnectedSpace_spinGroup_of_unit_quadrics`. |
 | Clifford normalizer equations over the complex field | The even norm-one Clifford units normalizing the vector subspace are precisely the Spin points over a field of characteristic zero. | Use the field versions of the vector projection, reflection action and twisted scalar kernel in `SpinNormalizerComparison.lean`. Retain the real specializations. These equations will identify the field points of the algebraic group scheme. |
 | The path connected split Spin model | For positive and negative dimensions at least two, the signed diagonal Spin group is path connected in the Clifford module topology. | Specialize `pathConnectedSpace_spinGroup_of_unit_quadrics` to the proved signed unit quadrics and an orthogonal positive and negative coordinate vector. Use the same signed diagonal form as in the named exclusion. |
 | The algebraic closure of the left multiplication representation of Spin | The real Clifford Spin group acts faithfully by left multiplication. The closure of its image in the general linear group is smooth and geometrically connected when the original Spin group is path connected. | In `SpinCliffordClosure.lean`, use the original Clifford multiplication, the matrix of an endomorphism in a basis, and the existing rational-subgroup closure. Use continuous evaluation of general linear coordinates and the proved split Spin connectedness. Recover the actual real and complex points by imposing the polynomial normalizer equations in the next comparison. |
@@ -2365,39 +2372,39 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 | Topological identification of real Clifford closure points | The group of real points of the Clifford closure is isomorphic as a topological group to the original Clifford Spin group. | Use the equality of the two images in the general linear group. The scheme inclusion induces a closed embedding on real points. Evaluation at the Clifford identity is a continuous left inverse to the left multiplication representation, which gives continuity in the other direction. |
 | Differential of the Spin vector action on the Clifford closure | Any real Lie group isomorphic as a topological group to the signed diagonal Clifford Spin group has the corresponding orthogonal Lie algebra. | In `SpinFamilyDifferential.lean`, retain the coordinate plane proof of surjectivity. If a tangent vector lies in the kernel, its exponential line lies in the two-element scalar kernel of the Spin vector action. Connectedness makes the line constant, and differentiation at zero gives injectivity. This removes the simplicity hypothesis from the comparison. |
 | Finiteness of the target center in the étale comparison | An étale surjective comparison with finite source center induces a surjection on centers, so the target center is finite before comparing orders. | In `EtaleCentralIsogeny.lean` and `AlgebraicIsogenyCenter.lean`, permit the cardinality comparison to use the proved finiteness of the target center. Retain the existing statements as direct consequences. |
-| Two complex central points of the Clifford closure | A real vector of quadratic value one gives the scalar Clifford element $-1$ as an even product. Its complex point in the Clifford closure and the identity are distinct and central. | Factor the left multiplication matrix of $-1$ through the closure and extend its coefficients to the complex field. Its matrix is the scalar $-I$. Use injectivity of the matrix realization on complex points. |
+| Two complex central points of the Clifford closure | A real vector of quadratic value one gives the scalar Clifford element $`-1`$ as an even product. Its complex point in the Clifford closure and the identity are distinct and central. | Factor the left multiplication matrix of $`-1`$ through the closure and extend its coefficients to the complex field. Its matrix is the scalar $`-I`$. Use injectivity of the matrix realization on complex points. |
 | The original center bound for Cartan determinant two | In the original Section 5 setting, a common type of Cartan determinant two gives a splitting Cartan of that type and a complex center of order at most two. | Extract the compatible torus, roots, and coroots from the original symplectic comparison into `OriginalCartanCenterBound.lean`. Apply the geometric center bound there and reuse it for types B and C. |
-| The named split Spin comparison | In the original Section 5 setting, common Cartan type $B_r$ for $r\geq 2$ identifies the original real points with $\operatorname{Spin}(r+1,r)$. | In `OriginalSpinExclusion.lean`, compare the type B Lie algebra of the original group with that of the Clifford closure. The resulting étale central isogeny is an isomorphism by the bound on the original center and the two scalar points in the target center. Compose the real points isomorphism with the Clifford comparison. |
+| The named split Spin comparison | In the original Section 5 setting, common Cartan type $`B_r`$ for $`r\geq 2`$ identifies the original real points with $`\mathrm{Spin}(r+1,r)`$. | In `OriginalSpinExclusion.lean`, compare the type B Lie algebra of the original group with that of the Clifford closure. The resulting étale central isogeny is an isomorphism by the bound on the original center and the two scalar points in the target center. Compose the real points isomorphism with the Clifford comparison. |
 | Equations on the Clifford closure | A general linear coordinate function that vanishes at the left multiplication matrices of all real Spin elements vanishes on the Clifford closure over every commutative real algebra. | Apply the vanishing-ideal characterization and the quotient of the general linear coordinate algebra. Identify the restriction on points through the existing multiplicative spectrum equivalences. Name: `spinCliffordClosure_coordinate_eq_zero`. |
-| Kernel of the real Clifford vector action | If a Spin element of a nondegenerate quadratic form acts trivially on the vector space, it is one of the scalars $1,-1$. | Apply the twisted scalar-kernel theorem since the element is even, and use its reversion norm. This gives the finite kernel needed to differentiate the vector action on the real points of the algebraic Spin group. |
+| Kernel of the real Clifford vector action | If a Spin element of a nondegenerate quadratic form acts trivially on the vector space, it is one of the scalars $`1,-1`$. | Apply the twisted scalar-kernel theorem since the element is even, and use its reversion norm. This gives the finite kernel needed to differentiate the vector action on the real points of the algebraic Spin group. |
 | Central complex points on test algebras | A central complex point of a smooth affine real algebraic group remains central after extension to any complex algebra. | Over the complexification, left and right multiplication by the central point agree on all closed points. Reducedness gives equality of the morphisms. Transport the resulting commutation on the test scheme through the multiplicative pullback adjunction. |
 | Root character values at central complex points | Every algebraic adjoint weight with a nonzero weight vector takes the value one at a torus point whose image is central on complex points. | Extend the point to the complex dual numbers. Centrality forces it to fix the original scalar-extended tangent point, and the adjoint weight equation scales its infinitesimal coefficient. Cancel a nonzero coefficient of a regular function. |
 | Algebraic comparison from a Lie algebra isomorphism | A Lie algebra isomorphism from an algebraically simply connected smooth affine real group to a smooth geometrically connected affine real group with centerless Lie algebra gives an étale central isogeny between those groups. | Apply the central-isogeny criterion to both algebraic graph projections. Invert the first projection by algebraic simple connectedness and compose with the second. |
-| Connected unit quadrics of a real diagonal quadratic form | The level $1$ quadric is path connected when the positive index is at least two, and the level $-1$ quadric is path connected when the negative index is at least two. | Express the first quadric as the image of the product of a Euclidean unit sphere and the negative coordinate space, scaling the positive coordinate by the square root of one plus the squared norm of the negative coordinate. Exchange the two coordinate spaces for the second quadric. |
-| Algebraic comparison in type C | A smooth geometrically connected algebraically simply connected affine real group with a splitting Cartan of type $C_r$ admits an étale central isogeny onto the standard affine symplectic group. | Compare both real tangent Lie algebras with the symplectic matrix Lie algebra. Apply the algebraic graph comparison with the actual symplectic group scheme as target. |
-| Symplectic real group from the complex center bound | Under the type $C_r$ comparison hypotheses and the bound of two on the finite source center on complex points, the original real point group is isomorphic as a topological group to the standard symplectic matrix group. | The target center on complex points has order two. Apply the étale isogeny criterion to the actual algebraic comparison, then pass to real points and compose with the matrix point comparison. |
+| Connected unit quadrics of a real diagonal quadratic form | The level $`1`$ quadric is path connected when the positive index is at least two, and the level $`-1`$ quadric is path connected when the negative index is at least two. | Express the first quadric as the image of the product of a Euclidean unit sphere and the negative coordinate space, scaling the positive coordinate by the square root of one plus the squared norm of the negative coordinate. Exchange the two coordinate spaces for the second quadric. |
+| Algebraic comparison in type C | A smooth geometrically connected algebraically simply connected affine real group with a splitting Cartan of type $`C_r`$ admits an étale central isogeny onto the standard affine symplectic group. | Compare both real tangent Lie algebras with the symplectic matrix Lie algebra. Apply the algebraic graph comparison with the actual symplectic group scheme as target. |
+| Symplectic real group from the complex center bound | Under the type $`C_r`$ comparison hypotheses and the bound of two on the finite source center on complex points, the original real point group is isomorphic as a topological group to the standard symplectic matrix group. | The target center on complex points has order two. Apply the étale isogeny criterion to the actual algebraic comparison, then pass to real points and compose with the matrix point comparison. |
 | Center over every test scheme in the original split torus | For the original split torus with a regular Cartan element, every central point over any real test scheme factors through the torus. | The test point commutes with the base change of the regular real exponential. Use the equalizer on that test scheme and the algebraic centralizer equality for the regular exponential. |
-| Center of the symplectic group over a field | The center of the positive-rank symplectic matrix group over a field consists of $I$ and $-I$. In characteristic zero it has order two. | The existing argument with upper and lower symmetric unipotent blocks works over any field. Retain the real statement as a specialization and apply the field statement to geometric points of the symplectic scheme. |
+| Center of the symplectic group over a field | The center of the positive-rank symplectic matrix group over a field consists of $`I`$ and $`-I`$. In characteristic zero it has order two. | The existing argument with upper and lower symmetric unipotent blocks works over any field. Retain the real statement as a specialization and apply the field statement to geometric points of the symplectic scheme. |
 | Roots of the diagonal symplectic Lie algebra | Under a Lie algebra isomorphism taking a split Cartan subalgebra onto the diagonal symplectic Lie algebra, the entries in the first diagonal block give coordinates on the Cartan subalgebra. The roots in the dual basis are exactly the standard roots of type C. | In `SymplecticMatrixRootSystem.lean`, identify the existing root set with differences between distinct signed coordinate positions. Use the verified root vectors and diagonal bracket to obtain both inclusions, and apply the coordinate recognition theorem. |
 | The roots of the diagonal Cartan in the split odd orthogonal algebra | The nonzero roots for the diagonal Cartan in the standard split odd orthogonal algebra are the signed coordinate functionals and their sums on two distinct hyperbolic pairs. | In `TypeBMatrixRootSystem.lean` evaluate the adjoint action on a nonzero matrix entry. The skew-adjoint relation excludes positions equal to their opposite transposes. Conversely the paired matrix unit realizes every remaining nonzero difference. Apply coordinate root-set recognition to identify the Cartan type. |
 | The involution on the split odd orthogonal algebra | Exchanging the two coordinates of each hyperbolic pair gives an involutive Lie automorphism that negates the diagonal Cartan. In the basis rescaled by the inverse square roots of the form entries, the automorphism is negative transpose. | Use the opposite-index involution and the entrywise skew-adjoint equation for the same `typeB` Lie algebra in `TypeBMatrixInvolution.lean`. Apply the existing positive Killing form criterion for a faithful real matrix representation. |
 | Transport to the split Cartan of the given Borel | A Lie isomorphism from the split odd orthogonal algebra to the real Lie algebra of the given group implies that a splitting Cartan negated by the given Cartan involution has the corresponding type B. | In `TypeBOriginalCartan.lean` use the original faithful inverse-transpose realization and compatible split Cartan conjugacy to correct the Lie isomorphism. Transport the actual root pairing and its base. The original normalized root family supplies the negation hypothesis when applying the result to the given Borel in `OriginalSpinPseudosphericalClasses.lean`. |
 | Reflection factorization for the Clifford comparison | Every isometry of a nondegenerate finite-dimensional real quadratic space is a product of reflections in nonisotropic vectors. | In `QuadraticReflectionFactorization.lean`, use the existing linear reflection and an orthogonal basis. Successively fix the basis vectors by reflections in the difference or sum of two vectors of the same nonzero norm. Previously fixed basis vectors are orthogonal to each reflecting vector. Apply the factorization to twisted Clifford conjugation in the reverse Spin comparison. |
 | Scalars in the twisted Clifford centralizer | If multiplication by every vector on the left agrees with multiplication by that vector on the right after the parity involution, the Clifford element is scalar. | In `CliffordTwistedCenter.lean`, identify the twisted commutator with twice contraction by the associated bilinear form. Transport the vanishing contractions to the exterior algebra. For each basis coordinate, the operator that subtracts left multiplication by its basis vector after contraction by its dual removes that exterior coordinate. Composing over the basis gives scalar image and fixes elements killed by all contractions. |
-| The affine symplectic group for the named exclusions | The closed subgroup of the general linear group preserving the standard alternating matrix represents the symplectic matrix group. | Use the pinned general linear coordinate Hopf algebra and its quotient by the entries of $XJX^{\mathsf T}-J$ in `BilinearStabilizerScheme.lean`. The comultiplication, counit and antipode identities follow from the corresponding matrix identities for products, the identity and inverses. For the symplectic form use Mathlib's `Matrix.J`, reindexed by `finSumFinEquiv`. The real-point comparison must identify Mathlib's existing symplectic matrices with their existing topology. |
-| The open chart of the symplectic group at the identity | Over every commutative ring, a symplectic matrix with invertible upper-left block $A$ has a unique factorization into a lower symmetric shear, the block diagonal matrix with blocks $A,A^{-\mathsf T}$, and an upper symmetric shear. | In `SymplecticBlockChart.lean` use Mathlib's block symplectic equations. The shear parameters are $CA^{-1}$ and $A^{-1}B$. For the affine chart, localize the verified symplectic coordinate ring at the determinant of its upper-left block and compare its universal matrix with the universal matrix of this factorization. The parameter ring is a polynomial ring in the two upper triangles over the general linear coordinate ring. |
-| Smoothness of the symplectic group over a field | A group scheme locally of finite type over a field with a nonempty smooth open subscheme is smooth. After extending to an algebraic closure, the inverse image of the open subscheme is nonempty and smooth. A closed point in the smooth locus translates to every closed point. The nonsmooth locus is closed and, if nonempty, would contain a closed point. Faithfully flat descent then gives smoothness over the original field. | In `SymplecticSchemeSmooth.lean` use the actual group scheme, pullback of its distinguished open, and the smooth locus of the structure morphism. The open is nonempty because the Hopf counit sends its defining determinant to $1$. Use the finite-type quotient of the general linear coordinate algebra and the existing smoothness descent theorem. |
-| Reaching the symplectic open chart by a symmetric shear | For a symplectic matrix over a field, there exists a symmetric lower shear such that right multiplication makes the upper-left block invertible. Diagonalize the upper-right block by changes of basis. In diagonal coordinates, write $D^+$ for the diagonal of reciprocal entries, taking $0^{-1}=0$, and $P=DD^+$. The choice $Q=D^+-D^+AP$ is symmetric and $A+DQ$ is invertible. | In `SymplecticChartGeneration.lean` use Mathlib's diagonalization by transvections and prove the two matrix identities needed for the shear from the standard symplectic equations. This factorization will show that the smooth chart generates the geometric points and hence that the symplectic group is geometrically connected. |
-| Scalar extension of the symplectic coordinate algebra | For an algebra $T$ over $R$, the coordinate ring of the standard symplectic group over $T$ is $T\otimes_R R[\operatorname{Sp}_{2r}]$. Both directions send the universal matrix to the same matrix with coefficients extended to $T$. | In `SymplecticSchemeBaseChange.lean` apply the existing evaluation and extensionality of the symplectic coordinate ring and the tensor-product universal property. Compare the distinguished chart functions by taking the upper-left determinant. |
+| The affine symplectic group for the named exclusions | The closed subgroup of the general linear group preserving the standard alternating matrix represents the symplectic matrix group. | Use the pinned general linear coordinate Hopf algebra and its quotient by the entries of $`XJX^{\mathsf T}-J`$ in `BilinearStabilizerScheme.lean`. The comultiplication, counit and antipode identities follow from the corresponding matrix identities for products, the identity and inverses. For the symplectic form use Mathlib's `Matrix.J`, reindexed by `finSumFinEquiv`. The real-point comparison must identify Mathlib's existing symplectic matrices with their existing topology. |
+| The open chart of the symplectic group at the identity | Over every commutative ring, a symplectic matrix with invertible upper-left block $`A`$ has a unique factorization into a lower symmetric shear, the block diagonal matrix with blocks $`A,A^{-\mathsf T}`$, and an upper symmetric shear. | In `SymplecticBlockChart.lean` use Mathlib's block symplectic equations. The shear parameters are $`CA^{-1}`$ and $`A^{-1}B`$. For the affine chart, localize the verified symplectic coordinate ring at the determinant of its upper-left block and compare its universal matrix with the universal matrix of this factorization. The parameter ring is a polynomial ring in the two upper triangles over the general linear coordinate ring. |
+| Smoothness of the symplectic group over a field | A group scheme locally of finite type over a field with a nonempty smooth open subscheme is smooth. After extending to an algebraic closure, the inverse image of the open subscheme is nonempty and smooth. A closed point in the smooth locus translates to every closed point. The nonsmooth locus is closed and, if nonempty, would contain a closed point. Faithfully flat descent then gives smoothness over the original field. | In `SymplecticSchemeSmooth.lean` use the actual group scheme, pullback of its distinguished open, and the smooth locus of the structure morphism. The open is nonempty because the Hopf counit sends its defining determinant to $`1`$. Use the finite-type quotient of the general linear coordinate algebra and the existing smoothness descent theorem. |
+| Reaching the symplectic open chart by a symmetric shear | For a symplectic matrix over a field, there exists a symmetric lower shear such that right multiplication makes the upper-left block invertible. Diagonalize the upper-right block by changes of basis. In diagonal coordinates, write $`D^+`$ for the diagonal of reciprocal entries, taking $`0^{-1}=0`$, and $`P=DD^+`$. The choice $`Q=D^+-D^+AP`$ is symmetric and $`A+DQ`$ is invertible. | In `SymplecticChartGeneration.lean` use Mathlib's diagonalization by transvections and prove the two matrix identities needed for the shear from the standard symplectic equations. This factorization will show that the smooth chart generates the geometric points and hence that the symplectic group is geometrically connected. |
+| Scalar extension of the symplectic coordinate algebra | For an algebra $`T`$ over $`R`$, the coordinate ring of the standard symplectic group over $`T`$ is $`T\otimes_R R[\mathrm{Sp}_{2r}]`$. Both directions send the universal matrix to the same matrix with coefficients extended to $`T`$. | In `SymplecticSchemeBaseChange.lean` apply the existing evaluation and extensionality of the symplectic coordinate ring and the tensor-product universal property. Compare the distinguished chart functions by taking the upper-left determinant. |
 | Symplectic scheme points and the block open | For any commutative algebra over the base ring, evaluate the universal block matrix to identify the scheme points with the symplectic matrices. Over a field, the image of a point lies in the block open exactly when the upper-left matrix block is invertible. | In `SymplecticSchemePoints.lean` use the actual point and coordinate algebra equivalences of the bilinear stabilizer. Prove that the universal matrix evaluates to the existing matrix point map, then use the spectrum map to compare the distinguished open with the determinant. |
 | Geometric connectedness of the symplectic group | Over an algebraically closed field the chart is irreducible and contains the identity. Right translation by any chart point places the image of the chart in the same connected component. The two-factor decomposition puts every closed point in this component, hence the component is the whole scheme. | In `SymplecticSchemeConnected.lean` use the scheme point comparison and `GrpObj.mulRight`. Pass from an algebraic closure to the field by the surjective projection and apply the verified scheme scalar extension for every field-valued base point. |
-| The diagonal split torus in the symplectic group | The split torus of the character lattice $\mathbb Z^r$ acts with weights $e_i$ and $-e_i$ on the two blocks of the standard representation. These weights generate the lattice, and the diagonal action preserves the alternating form. | Reuse the diagonal weight representation and the Hopf spectrum comparison in `DiagonalWeightEmbedding.lean`. Factor its surjective coordinate morphism through the bilinear stabilizer quotient. In `SymplecticDiagonalTorus.lean` obtain the closed immersion of the actual split torus and the diagonal formula for its universal matrix. |
+| The diagonal split torus in the symplectic group | The split torus of the character lattice $`\mathbb Z^r`$ acts with weights $`e_i`$ and $`-e_i`$ on the two blocks of the standard representation. These weights generate the lattice, and the diagonal action preserves the alternating form. | Reuse the diagonal weight representation and the Hopf spectrum comparison in `DiagonalWeightEmbedding.lean`. Factor its surjective coordinate morphism through the bilinear stabilizer quotient. In `SymplecticDiagonalTorus.lean` obtain the closed immersion of the actual split torus and the diagonal formula for its universal matrix. |
 | The symplectic centralizer of the diagonal torus | Over a commutative ring, a symplectic matrix centralizing the diagonal torus after all scalar extensions is diagonal. Commuting with the universal diagonal matrix over the group algebra suffices, since its weights are distinct and the monomials form a basis. The alternating form makes the entries in the two blocks pairwise inverse. | In `SymplecticDiagonalCentralizer.lean` compare the coefficient of one of the two weights in each off-diagonal commutation equation. Identify the resulting diagonal symplectic matrices with the image of the same torus on points. |
-| Geometric maximality of the real symplectic diagonal torus | In the diagonal split torus of the real symplectic group, choose the element with diagonal entries $i+2$ and $(i+2)^{-1}$, indexed from $i=0$. The entries are pairwise distinct, so the full algebraic centralizer of this element is the diagonal torus. Indeed the differences between distinct entries stay invertible in every real algebra, and the centralizing matrix equation forces every off-diagonal entry to vanish. | In `SymplecticGeometricMaximalTorus.lean`, identify the existing algebraic centralizer as a subobject by evaluating its inclusion at the universal point of its affine coordinate algebra. Factor through the verified diagonal torus and use the existing geometric maximality theorem for the centralizer of a real point. Compare symplectic matrices under extension of the value algebra by naturality of the existing spectrum-points equivalence. |
-| Tangent matrices of the symplectic scheme | For a commutative base algebra $A$, points of the symplectic scheme over $A[\varepsilon]/(\varepsilon^2)$ specializing to the identity have matrices $I+\varepsilon X$ with $X^{\mathsf T}J+JX=0$. | In `SymplecticSchemeTangentMatrices.lean`, use the existing equivalence between scheme points and symplectic matrices. The augmentation acts entrywise. Equating the infinitesimal coefficient in the symplectic equation gives the existing symplectic Lie subalgebra condition. |
-| Adjoint action on symplectic tangent matrices | If $g$ is a symplectic point over $A$, conjugation by its constant lift to $A[\varepsilon]/(\varepsilon^2)$ acts on the infinitesimal coefficient by $X\mapsto gXg^{-1}$. | Use the multiplicativity and naturality of the matrix point equivalence in `SymplecticSchemeTangentMatrices.lean`. The constant lift has infinitesimal coefficient zero. |
-| Characters of the diagonal adjoint action | For the standard diagonal symplectic torus with defining weights $w_p$ at the signed positions $p$, conjugation multiplies the $(p,q)$ entry of the infinitesimal matrix by the character $w_p-w_q$. | In `SymplecticDiagonalTorusAdjoint.lean`, evaluate the existing universal diagonal matrix at the actual torus point. Its inverse has the opposite weights. The matrix entry formula, together with the verified conjugation comparison over dual numbers, gives the algebraic character on every value algebra. |
-| Nonzero monomial weights on the symplectic tangent matrices | The nonzero weights for the adjoint action of the standard diagonal symplectic torus on its ambient Lie algebra are the differences $w_p-w_q$ at distinct signed positions. | In `SymplecticAlgebraicRootWeights.lean`, evaluate a weight equation at the universal torus point to show that the weights agree at every nonzero entry. Conversely, the existing root matrix has a nonzero entry at the specified position, and all its nonzero entries have the same difference. |
+| Geometric maximality of the real symplectic diagonal torus | In the diagonal split torus of the real symplectic group, choose the element with diagonal entries $`i+2`$ and $`(i+2)^{-1}`$, indexed from $`i=0`$. The entries are pairwise distinct, so the full algebraic centralizer of this element is the diagonal torus. Indeed the differences between distinct entries stay invertible in every real algebra, and the centralizing matrix equation forces every off-diagonal entry to vanish. | In `SymplecticGeometricMaximalTorus.lean`, identify the existing algebraic centralizer as a subobject by evaluating its inclusion at the universal point of its affine coordinate algebra. Factor through the verified diagonal torus and use the existing geometric maximality theorem for the centralizer of a real point. Compare symplectic matrices under extension of the value algebra by naturality of the existing spectrum-points equivalence. |
+| Tangent matrices of the symplectic scheme | For a commutative base algebra $`A`$, points of the symplectic scheme over $`A[\varepsilon]/(\varepsilon^2)`$ specializing to the identity have matrices $`I+\varepsilon X`$ with $`X^{\mathsf T}J+JX=0`$. | In `SymplecticSchemeTangentMatrices.lean`, use the existing equivalence between scheme points and symplectic matrices. The augmentation acts entrywise. Equating the infinitesimal coefficient in the symplectic equation gives the existing symplectic Lie subalgebra condition. |
+| Adjoint action on symplectic tangent matrices | If $`g`$ is a symplectic point over $`A`$, conjugation by its constant lift to $`A[\varepsilon]/(\varepsilon^2)`$ acts on the infinitesimal coefficient by $`X\mapsto gXg^{-1}`$. | Use the multiplicativity and naturality of the matrix point equivalence in `SymplecticSchemeTangentMatrices.lean`. The constant lift has infinitesimal coefficient zero. |
+| Characters of the diagonal adjoint action | For the standard diagonal symplectic torus with defining weights $`w_p`$ at the signed positions $`p`$, conjugation multiplies the $`(p,q)`$ entry of the infinitesimal matrix by the character $`w_p-w_q`$. | In `SymplecticDiagonalTorusAdjoint.lean`, evaluate the existing universal diagonal matrix at the actual torus point. Its inverse has the opposite weights. The matrix entry formula, together with the verified conjugation comparison over dual numbers, gives the algebraic character on every value algebra. |
+| Nonzero monomial weights on the symplectic tangent matrices | The nonzero weights for the adjoint action of the standard diagonal symplectic torus on its ambient Lie algebra are the differences $`w_p-w_q`$ at distinct signed positions. | In `SymplecticAlgebraicRootWeights.lean`, evaluate a weight equation at the universal torus point to show that the weights agree at every nonzero entry. Conversely, the existing root matrix has a nonzero entry at the specified position, and all its nonzero entries have the same difference. |
 | Real tangent vectors of the symplectic scheme | At the identity of the actual real-point group, the tangent vector corresponds to the infinitesimal coefficient of its point over the dual numbers. This gives a bijection with the symplectic Lie matrices. | In `SymplecticRealTangentMatrices.lean`, compose the established bijection from real tangent vectors to points over the dual numbers with the matrix identification. Use the existing point comparison to compute the coefficient after scalar extension and rescaling of the infinitesimal parameter. |
 | Central double covers of a connected abelian base | Every topological central double cover of a preconnected abelian base is abelian, even when its total group is disconnected. The inverse image of a preconnected abelian subgroup is therefore abelian. | Descend the finite-kernel-valued commutator along the existing covering quotient map; independence of lifts follows from centrality, and continuity plus preconnectedness makes it constant. An arbitrary section is used only inside the proof. Reuse `preimageCover` for the subgroup corollary. Proposed name `commute_of_preconnected_base`; file `ConnectedAbelianCover.lean`; home `unitary_shimura.connected_abelian_cover`. No replacement group or new cover definition is introduced. |
 | Standard symplectic coordinate rotations | The standard coordinate-rotation homomorphism sends real angle coordinates to the matrix with diagonal blocks cos(t), cos(t), and off-diagonal blocks -sin(t), sin(t). Its actual connected abelian image contains the standard sign Cartan. | Define `symplecticCoordinateRotations : Multiplicative (ι → ℝ) →* symplecticGroup ι ℝ` by the literal block matrix `[[diag(cos t), -diag(sin t)], [diag(sin t), diag(cos t)]]`. `Multiplicative` only presents the additive angle group as the source of a group homomorphism. Prove continuity, connectedness and commutativity of the existing range, and containment of `symplecticCorootSigns.range` using angles πx. Apply the connected-abelian-cover theorem to that range to identify the projected center of the sign-Cartan preimage. File `SymplecticCoordinateRotations.lean` with a matching node. This is a named standard homomorphism, never a replacement definition of a torus. The construction plan was shown to Daniel and approved on 2026-11-10. |
@@ -2437,11 +2444,11 @@ For Lemma 4.18, the original normalized compact operators give the same level on
 
 ### Completion of ABPTV Lemmas 4.19 and 4.20, 2026-11-11
 
-The owner-selected algebraic $(\mathfrak g,K)$-module interpretation is retained. All three assertions of Lemma 4.19 and all three assertions of Lemma 4.20 are now proved. The last two comparisons retain the prescribed full Cartan map and the differential images of the original torus inclusions, all complex parameters and the full split centre. Their complete original exported statements have passed ordinary kernel and transitive axiom checks. All 160 supplementary supporting files are verified; these supplement 61 pre-existing collective references. The mathematical entry `unitary_shimura.linear_pseudospherical_types` is admitted, proved and aligned. Earlier dated descriptions of unfinished work above are historical. The separate analytic alternatives and the pending aggregate alignment of the large helper entry are not included in this completion assertion. Evidence is retained in `tmp/final-linear-types-admission-20261111/coverage-certificate-160.json` and the final six-clause alignment review. This records completion under the settled design; no mathematical definition or theorem statement is changed.
+The owner-selected algebraic $`(\mathfrak g,K)`$-module interpretation is retained. All three assertions of Lemma 4.19 and all three assertions of Lemma 4.20 are now proved. The last two comparisons retain the prescribed full Cartan map and the differential images of the original torus inclusions, all complex parameters and the full split centre. Their complete original exported statements have passed ordinary kernel and transitive axiom checks. All 160 supplementary supporting files are verified; these supplement 61 pre-existing collective references. The mathematical entry `unitary_shimura.linear_pseudospherical_types` is admitted, proved and aligned. Earlier dated descriptions of unfinished work above are historical. The separate analytic alternatives and the pending aggregate alignment of the large helper entry are not included in this completion assertion. Evidence is retained in `tmp/final-linear-types-admission-20261111/coverage-certificate-160.json` and the final six-clause alignment review. This records completion under the settled design; no mathematical definition or theorem statement is changed.
 
 ### Definition 5.5: chosen constituent, 2026-11-11
 
-The numbered definition on printed p.718 names the unique irreducible constituent of the normalized principal series containing the prescribed compact extension. The subsequent Langlands and fixed-infinitesimal-character assertions are separate, and complementary series belongs to Section 7. Reuse `HasDistinguishedTypeSubquotient` by selecting its ordinary quotient $P/N$ with inherited actions, unique up to isomorphism for the algebra generated by the compact and Lie algebra actions.
+The numbered definition on printed p.718 names the unique irreducible constituent of the normalized principal series containing the prescribed compact extension. The subsequent Langlands and fixed-infinitesimal-character assertions are separate, and complementary series belongs to Section 7. Reuse `HasDistinguishedTypeSubquotient` by selecting its ordinary quotient $`P/N`$ with inherited actions, unique up to isomorphism for the algebra generated by the compact and Lie algebra actions.
 
 For the original existence assertion, retain the differential of the torus inclusion and the positive-root decomposition of the prescribed Borel from the geometric inducing-data theorem. The resulting positive roots are transported to the same tangent coordinates as the split logarithm. Apply Proposition 5.2 on that compatible split torus, compare the smooth compact realizations by the identity homomorphism, and apply the existing compact multiplicity and joint subquotient theorem to the resulting normalized induction. The existing geometric theorem is recovered by forgetting the additional differential and positive-root conclusions. The chosen constituent remains the existing ordinary quotient of the joint action submodules.
 
@@ -2544,9 +2551,9 @@ twist on representation classes.
 
 For the original geometric group, lift the rational coroot lattice through
 the injective cocharacter differential. Surjectivity of its sign evaluation
-follows from endpoint generation. The split torus has at least $2^r$
-square-one points, where $r$ is the dimension of the split Cartan. The
-coroot lattice modulo twice itself has exactly $2^r$ elements. Thus
+follows from endpoint generation. The split torus has at least $`2^r`$
+square-one points, where $`r`$ is the dimension of the split Cartan. The
+coroot lattice modulo twice itself has exactly $`2^r`$ elements. Thus
 surjectivity determines the kernel of evaluation on this lattice. Use
 `ModN` for the lattice quotient and retain the actual square-one subgroup
 of the real torus as the target of evaluation.
@@ -2567,7 +2574,7 @@ Cartan, and the square-one points of the split torus determine the kernel to be
 twice the coroot lattice. The rank-one commutator formula and metaplectic parity
 give the normalized integral form on the coroot lattice. The range of
 `associatedLatticeMap` for twice the normalized weight-to-coweight map on the
-dual root pairing is precisely $2\Gamma(P)\cap R^\vee$. Reducing this range
+dual root pairing is precisely $`2\Gamma(P)\cap R^\vee`$. Reducing this range
 modulo twice the coroot lattice gives the subgroup in (3.9).
 The original-cover theorem passed the Lean 4.33.0 kernel check. Its transitive
 axioms are `propext`, `Classical.choice`, and `Quot.sound`.
@@ -2631,30 +2638,30 @@ induction that supplies the distinguished constituent.
 
 ### Proposition 5.6: compact-type multiplicity and the infinitesimal character
 
-For a complex Lie algebra $\mathfrak g$ and its compact Lie subalgebra
-$\mathfrak k$, use the standard induced module
-$U(\mathfrak g)\otimes_{U(\mathfrak k)}\mu$. Its presentation over
-$\mathbb C$ is the quotient of $U(\mathfrak g)\otimes_{\mathbb C}\mu$
-by the left $U(\mathfrak g)$-submodule generated by
-$X\otimes v-1\otimes Xv$ for $X\in\mathfrak k$. Its comparison with
-induction is the universal property for $\mathfrak k$-intertwiners.
+For a complex Lie algebra $`\mathfrak g`$ and its compact Lie subalgebra
+$`\mathfrak k`$, use the standard induced module
+$`U(\mathfrak g)\otimes_{U(\mathfrak k)}\mu`$. Its presentation over
+$`\mathbb C`$ is the quotient of $`U(\mathfrak g)\otimes_{\mathbb C}\mu`$
+by the left $`U(\mathfrak g)`$-submodule generated by
+$`X\otimes v-1\otimes Xv`$ for $`X\in\mathfrak k`$. Its comparison with
+induction is the universal property for $`\mathfrak k`$-intertwiners.
 Use the same compact type on the source and the images in the two
 irreducible modules. On the associated graded module, the relevant
-symbols are equivariant polynomials with values in $\operatorname{End}\mu$.
+symbols are equivariant polynomials with values in $`\mathrm{End}\mu`$.
 Irreducibility on the finite Cartan and compact conjugacy force these
 symbols to be scalar. Surjectivity of homogeneous Chevalley restriction
 and the graded comparison with the center remain to be established.
 
-Filter the induced module by the images of $F_nU(\mathfrak g)$ acting on
+Filter the induced module by the images of $`F_nU(\mathfrak g)`$ acting on
 the canonical inducing space, using the complex span of these images.
-In the relative PBW basis, put the complement before $\mathfrak k$.
-The balanced quotient evaluates the right $U(\mathfrak k)$ factor on the
+In the relative PBW basis, put the complement before $`\mathfrak k`$.
+The balanced quotient evaluates the right $`U(\mathfrak k)`$ factor on the
 inducing space. Thus the filtration of the induced module corresponds to
 the support condition that every complement monomial has degree at most
-$n$. This comparison uses a linear complement, without requiring it to
+$`n`$. This comparison uses a linear complement, without requiring it to
 be a Lie subalgebra.
 
-For the leading term, pair $S^n(P^*)$ with $S^n(P)$ by the tensor-power
+For the leading term, pair $`S^n(P^*)`$ with $`S^n(P)`$ by the tensor-power
 pairing after averaging the permutations on the second tensor power.
 The average descends through the symmetric quotient and splits the
 quotient map. The tensor-power pairing therefore separates the second
@@ -2663,8 +2670,8 @@ individual evaluations. The diagonal-span theorem then permits testing
 the pairing on the real dual subspace of a complexified complement.
 
 The leading action of symmetrization on the induced module is compatible
-with projection to the complement along $\mathfrak k$. A word containing
-a factor in $\mathfrak k$ may be permuted to place that factor last.
+with projection to the complement along $`\mathfrak k`$. A word containing
+a factor in $`\mathfrak k`$ may be permuted to place that factor last.
 The difference has lower PBW degree, and the last factor acts on the
 inducing space through its given differential. Replacing each factor by
 its projection therefore preserves the homogeneous action.
@@ -2672,7 +2679,7 @@ its projection therefore preserves the homogeneous action.
 ### Proposition 5.6: trace tensors for homogeneous restriction
 
 The Killing form identifies a complex semisimple Lie algebra and its
-dual. In degree $n$, compose the induced symmetric-power isomorphism
+dual. In degree $`n`$, compose the induced symmetric-power isomorphism
 with the existing averaged tensor pairing. Separation and equality of
 dimensions make this a perfect pairing. A linear map skew-adjoint for
 the original pairing is skew-adjoint on the symmetric power under its
@@ -2688,10 +2695,10 @@ of such trace tensors.
 ### Proposition 5.6: weights of the Verma module
 
 For a one-dimensional representation of the nonnegative root subalgebra
-with weight $\lambda$ and trivial positive-root action, use the existing
+with weight $`\lambda`$ and trivial positive-root action, use the existing
 balanced Lie-induced module. The PBW basis consists of the ordered
 monomials in negative root vectors applied to the canonical inducing
-vector. Its Cartan weight is the sum of $\lambda$ and the root weights
+vector. Its Cartan weight is the sum of $`\lambda`$ and the root weights
 of its individual factors, with multiplicities. Use this decomposition
 to study the quotient by the submodules generated by the simple-root
 singular vectors. Existence and finite dimensionality of the quotient
@@ -2719,8 +2726,8 @@ on the image of the canonical highest-weight vector.
 
 For a simple root operator, use nilpotence of its adjoint action on the
 Lie algebra. The commutator identity in the enveloping algebra implies
-that if a power of the operator annihilates $v$, then some power
-annihilates $Xv$ for every Lie algebra element $X$. The vectors
+that if a power of the operator annihilates $`v`$, then some power
+annihilates $`Xv`$ for every Lie algebra element $`X`$. The vectors
 annihilated by some power form an enveloping submodule. This supplies
 local nilpotence on the cyclic quotient once the powers on its
 highest vector are known.
@@ -2747,9 +2754,9 @@ For equality of weight multiplicities, use the finite exponential
 of a nilpotent endomorphism. Left and right multiplication commute,
 so the exponential of their difference acts by conjugation. For a
 simple-root triple, the product of the three finite exponentials
-with arguments $E_\alpha,-F_\alpha,E_\alpha$ negates the coroot
+with arguments $`E_\alpha,-F_\alpha,E_\alpha`$ negates the coroot
 operator and fixes the operators of the Cartan hyperplane
-$\ker\alpha$. It therefore gives a linear isomorphism between the
+$`\ker\alpha`$. It therefore gives a linear isomorphism between the
 two reflected weight spaces.
 
 For the trace construction, select a basis from the spanning family
@@ -2919,12 +2926,12 @@ restriction induces the canonical bijection between the genuine
 isomorphism classes.
 ### Hermitian pairing of normalized induction
 
-Let \(C\) be the compact intersection of a parabolic subgroup with the
-maximal compact group \(K\). For a Hermitian form \(h\) on a
-\(C\)-representation \(V\), the induced pairing on smooth \(K\)-finite
-coinduced functions is \(\int_K h(f(k),g(k))\,dk\). Each orbit lies in a
+Let $`C`$ be the compact intersection of a parabolic subgroup with the
+maximal compact group $`K`$. For a Hermitian form $`h`$ on a
+$`C`$-representation $`V`$, the induced pairing on smooth $`K`$-finite
+coinduced functions is $`\int_K h(f(k),g(k))\thinspace dk`$. Each orbit lies in a
 finite-dimensional smooth invariant subspace. Evaluation at the identity
-on the sum of two such subspaces pulls \(h\) back to a continuous
+on the sum of two such subspaces pulls $`h`$ back to a continuous
 sesquilinear form on that finite-dimensional space. Differentiation in
 these finite coordinates gives the product rule for the scalar pairing
 along compact translations. The Haar integration by parts calculation
@@ -2937,22 +2944,24 @@ form. Its infinitesimal invariance uses the existing adjoint splitting
 and half-modular character. Reflection of definiteness additionally
 requires that compact induction detect the signs of the inducing form.
 
-For detection of nonzero finite compact types, let \(q\) be a real
+For detection of nonzero finite compact types, let $`q`$ be a real
 matrix coefficient of a finite-dimensional smooth representation of
-\(K\), with \(0\le q\le 1\) and \(q^{-1}(1)\cap C=\{1\}\). For a
-finite-dimensional smooth \(C\)-representation \(\rho\) and \(v\ne 0\),
+$`K`$, with $`0\le q\le 1`$ and $`q^{-1}(1)\cap C=\lbrace1\rbrace`$. For a
+finite-dimensional smooth $`C`$-representation $`\rho`$ and $`v\ne 0`$,
 the function
-\[
-F_n(k)=\int_C q(c^{-1}k)^n\rho(c)v\,dc
-\]
-is left \(C\)-equivariant. It is a coefficient of a finite-dimensional
+
+$$
+F_n(k)=\int_C q(c^{-1}k)^n\rho(c)v\thinspace dc
+$$
+
+is left $`C`$-equivariant. It is a coefficient of a finite-dimensional
 smooth representation, since powers of matrix coefficients are
-coefficients of tensor powers. Choose a real linear functional \(\ell\)
-with \(\ell(v)>0\). Compactness and the strict maximum of \(q\) at \(1\)
-on \(C\) give \(\ell(F_n(1))>0\) for some \(n\). The scalar estimate is
+coefficients of tensor powers. Choose a real linear functional $`\ell`$
+with $`\ell(v)>0`$. Compactness and the strict maximum of $`q`$ at $`1`$
+on $`C`$ give $`\ell(F_n(1))>0`$ for some $`n`$. The scalar estimate is
 `exists_integral_pow_mul_pos_of_peak`. A faithful finite-dimensional
-unitary realization gives such a coefficient by adding \(1\) to the
-normalized real trace and dividing by \(2\). For the double cover of
+unitary realization gives such a coefficient by adding $`1`$ to the
+normalized real trace and dividing by $`2`$. For the double cover of
 the compact group, the direct sum of a faithful realization downstairs
 pulled back to the cover and the genuine distinguished compact type
 is faithful.
@@ -2961,41 +2970,41 @@ as a sum over an orthonormal basis. Each conjugate diagonal coefficient
 is a coefficient of the usual dual representation, which is smooth by
 the inverse group map and evaluation in the dual basis. The norm of
 the difference of a basis vector and its image is strictly positive
-for at least one vector whenever the group element differs from \(1\).
+for at least one vector whenever the group element differs from $`1`$.
 This proves the strict maximum of the normalized real trace.
 
 The smooth locally finite part of the right regular representation on
-\(\mathbb C^K\) is closed under pointwise multiplication. For two
+$`\mathbb C^K`$ is closed under pointwise multiplication. For two
 functions in this subspace, take finite-dimensional smooth invariant
 subspaces containing them. Pointwise multiplication defines an
 intertwiner from their external tensor product with the diagonal
 action. Its image is finite dimensional and smooth. The constant
-functions carry the trivial action. Thus \(q^n\) lies in the same
-smooth locally finite part whenever \(q\) does.
+functions carry the trivial action. Thus $`q^n`$ lies in the same
+smooth locally finite part whenever $`q`$ does.
 Use the existing coinduction from the trivial group to realize the
-right translation action for arbitrary \(K\). The map
+right translation action for arbitrary $`K`$. The map
 `trivialCoinducedScalar` sends a scalar function to that coinduction.
-For a finite-dimensional smooth \(C\)-representation, average the
+For a finite-dimensional smooth $`C`$-representation, average the
 rank-one map from a finite-dimensional right translation subspace
-containing \(q^n\) that sends \(s\) to \(s(1)v\). The average intertwines
+containing $`q^n`$ that sends $`s`$ to $`s(1)v`$. The average intertwines
 the restricted compact action. Frobenius reciprocity sends it to a
-smooth \(K\)-finite coinduced function. The weighted integral estimate
+smooth $`K`$-finite coinduced function. The weighted integral estimate
 gives a nonzero value at the identity.
 
-If an invariant Hermitian form \(h\) on a smooth locally finite
-\(C\)-representation has a negative diagonal value, take a
+If an invariant Hermitian form $`h`$ on a smooth locally finite
+$`C`$-representation has a negative diagonal value, take a
 finite-dimensional smooth invariant subspace containing the vector
 in question. An invariant positive definite form on this subspace
 comes from its orbit map into the smooth locally finite part of
-coinduction from the trivial subgroup of \(C\). Evaluation at the
+coinduction from the trivial subgroup of $`C`$. Evaluation at the
 identity makes the orbit map injective. The Riesz operator of the
-restriction of \(h\), relative to this positive form, is self-adjoint
-and commutes with \(C\). The spectral theorem yields a nonzero
-negative eigenspace, on which \(h\) is negative definite. A nonzero
+restriction of $`h`$, relative to this positive form, is self-adjoint
+and commutes with $`C`$. The spectral theorem yields a nonzero
+negative eigenspace, on which $`h`$ is negative definite. A nonzero
 compactly induced function with values in that eigenspace has
 strictly negative Haar diagonal, since the integrand is nonpositive
 and strictly negative on a nonempty open set. Applying the same
-argument to \(-h\) gives detection of a positive diagonal value.
+argument to $`-h`$ gives detection of a positive diagonal value.
 
 If the induced module is unitarizable and jointly irreducible and has
 a compact type of multiplicity one, any nonzero invariant Hermitian
@@ -3008,80 +3017,80 @@ gives definiteness by the radical criterion.
 
 ### Adjoint involution and the infinitesimal character
 
-Let \(\mathfrak g_0\) be a real Lie algebra and
-\(\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0\).
-The conjugation of \(\mathfrak g\) is the scalar extension map induced
-by complex conjugation and the identity of \(\mathfrak g_0\).
-On \(U(\mathfrak g)\), take the conjugate-linear anti-involution
-\(u\mapsto u^\dagger\) determined by
-\(\iota(X)^\dagger=-\iota(\overline X)\). The universal property
+Let $`\mathfrak g_0`$ be a real Lie algebra and
+$`\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0`$.
+The conjugation of $`\mathfrak g`$ is the scalar extension map induced
+by complex conjugation and the identity of $`\mathfrak g_0`$.
+On $`U(\mathfrak g)`$, take the conjugate-linear anti-involution
+$`u\mapsto u^\dagger`$ determined by
+$`\iota(X)^\dagger=-\iota(\overline X)`$. The universal property
 constructs the ring homomorphism to the opposite algebra, with
 complex scalar multiplication on the target twisted by conjugation.
 The adjoint is involutive by induction on the enveloping algebra
 from the real Lie generators and complex scalars, and preserves
-the center. For a central character \(\chi\), put
-\(\chi^\dagger(z)=\overline{\chi(z^\dagger)}\).
+the center. For a central character $`\chi`$, put
+$`\chi^\dagger(z)=\overline{\chi(z^\dagger)}`$.
 
 A conjugate-first sesquilinear pairing between two representations
-that satisfies infinitesimal invariance on \(\mathfrak g_0\) satisfies
-\(b(uv,w)=b(v,u^\dagger w)\) for every \(u\in U(\mathfrak g)\).
+that satisfies infinitesimal invariance on $`\mathfrak g_0`$ satisfies
+$`b(uv,w)=b(v,u^\dagger w)`$ for every $`u\in U(\mathfrak g)`$.
 If the pairing is nonzero and both central characters exist, the
-second character is \(\chi^\dagger\) for the first. In particular,
+second character is $`\chi^\dagger`$ for the first. In particular,
 the infinitesimal character of a nonzero unitarizable module is
 fixed by this operation. The remaining comparison with
-\(-\overline\nu\) uses the normalized inducing parameter and the
+$`-\overline\nu`$ uses the normalized inducing parameter and the
 actual opposite Harish–Chandra projection.
 
 The enveloping adjoint commutes with scalar extensions of real Lie
 homomorphisms. It interchanges the left and right spans generated
-by any conjugation-stable root sum. If \(p_+\) is the opposite
+by any conjugation-stable root sum. If $`p_+`$ is the opposite
 Harish–Chandra projection for a positive system, applying the adjoint
 on both its source and its target gives the projection for the
 opposite positive system. The original positive-left congruence
 becomes the positive-right congruence in the opposite triangular
 decomposition. Uniqueness of the triangular projection identifies
 the two maps. Cartan evaluation conjugated by the adjoint replaces
-\(\nu+\rho\) by \(-\overline{\nu}-\rho\) on the real Cartan.
+$`\nu+\rho`$ by $`-\overline{\nu}-\rho`$ on the real Cartan.
 
-For a Harish–Chandra module with infinitesimal character \(\chi\),
-conjugation by an element \(k\) of the compact group intertwines the
-enveloping action with its transform by \(\operatorname{Ad}(k)\).
-Consequently \(\chi\) is invariant under the induced automorphism of
+For a Harish–Chandra module with infinitesimal character $`\chi`$,
+conjugation by an element $`k`$ of the compact group intertwines the
+enveloping action with its transform by $`\mathrm{Ad}(k)`$.
+Consequently $`\chi`$ is invariant under the induced automorphism of
 the center. A compact representative of a Weyl element carrying the
 chosen chamber to its opposite therefore suffices to compare the
 two evaluations for the given module. The equivariance of the
 triangular projection follows from uniqueness, and the half-sum of
 the positive roots is carried to the half-sum for the opposite
 chamber. The normalized parameter orbit theorem then supplies the
-Weyl element carrying \(\nu\) to \(-\overline{\nu}\).
+Weyl element carrying $`\nu`$ to $`-\overline{\nu}`$.
 The chamber-reversing element is supplied by
 `exists_complexCartan_weyl_opposite`. Its action on the complex Cartan
 must be compared with the real Weyl action and the compact representative
 for the prescribed group.
 
-Let \(f\) be the complexified adjoint action of a compact representative
-of this element, and write \(e\) for its restriction to the complex
-Cartan. Write \(p\) and \(q\) for the projections for \(H\) and \(-H\),
-respectively. The map \(U(f)\) takes the span generated by the
-positive root spaces for \(H\) on the left to the corresponding
-span for \(-H\). The congruence for \(p\), the commutative square
-of enveloping inclusions, and uniqueness for \(q\) give
-\(q\circ U(f)|_Z=U(e)\circ p\). The declaration
+Let $`f`$ be the complexified adjoint action of a compact representative
+of this element, and write $`e`$ for its restriction to the complex
+Cartan. Write $`p`$ and $`q`$ for the projections for $`H`$ and $`-H`$,
+respectively. The map $`U(f)`$ takes the span generated by the
+positive root spaces for $`H`$ on the left to the corresponding
+span for $`-H`$. The congruence for $`p`$, the commutative square
+of enveloping inclusions, and uniqueness for $`q`$ give
+$`q\circ U(f)|_Z=U(e)\circ p`$. The declaration
 `harishChandraProjection_comp_envelopingCenterMap` expresses this
 identity. The composition of the adjoint evaluating weight with
-\(e\) gives an evaluating weight in the original chamber. Since
-\(\rho_H\circ e=-\rho_H\), its normalized parameter is the Weyl
-transform of \(-\overline\nu\). The center invariance of the given
+$`e`$ gives an evaluating weight in the original chamber. Since
+$`\rho_H\circ e=-\rho_H`$, its normalized parameter is the Weyl
+transform of $`-\overline\nu`$. The center invariance of the given
 module and the classification of normalized infinitesimal characters
 then give the required Weyl orbit relation.
-The restriction of \(U(f)\) to the center uses the existing
+The restriction of $`U(f)`$ to the center uses the existing
 `envelopingCenterMapOfLieEquiv`.
 
-If \(\nu=w\cdot(-\overline\nu)\), the definition of the original
-parameter action gives \(\nu\circ w^\vee=-\overline\nu\), since
+If $`\nu=w\cdot(-\overline\nu)`$, the definition of the original
+parameter action gives $`\nu\circ w^\vee=-\overline\nu`$, since
 negative conjugation is involutive and commutes with precomposition.
-Here \(w^\vee\) denotes the coweight action on the real split Cartan.
-A group representative realizing \(w^\vee\) therefore belongs to the
+Here $`w^\vee`$ denotes the coweight action on the real split Cartan.
+A group representative realizing $`w^\vee`$ therefore belongs to the
 imaginary-parameter Levi by
 `mem_imaginaryParameterGroupCentralizer_of_neg_conj`. The declaration
 `mem_imaginaryParameterGroupCentralizer_of_original_weylOrbit_negConj`
@@ -3091,26 +3100,27 @@ of the Weyl group uses only the split root system and multiplication in the
 compact group. The common theorem `exists_compact_representative_of_split_weylGroup`
 therefore applies over the real and complex fields. Its complex specialization
 retains the existing declaration.
-For a covering differential \(r\), let \(\widehat{\mathfrak a}=r^{-1}
-\mathfrak a\). The root correspondence identifies the root values on
-these two Cartans and carries the coroots by \(r\). Naturality of the
+For a covering differential $`r`$, let $`\widehat{\mathfrak a}=r^{-1} \mathfrak a`$. The root correspondence identifies the root values on
+these two Cartans and carries the coroots by $`r`$. Naturality of the
 group adjoint action under the covering projection therefore transports
 the reflection formula for a projected compact element to the formula
-on \(\widehat{\mathfrak a}\) for that compact element itself.
+on $`\widehat{\mathfrak a}`$ for that compact element itself.
 
 ### Pairing of the two inducing parameters
 
-Use the common compact realization of the principal series at \(\nu\)
-and \(-\overline\nu\). The coefficient representation on the
+Use the common compact realization of the principal series at $`\nu`$
+and $`-\overline\nu`$. The coefficient representation on the
 compact intersection is the same for both parameters. For a Hermitian
-form \(b\) on the coefficient space, pair the two realizations by the
-Haar integral of \(b(f(k),g(k))\). The compact orbit derivative is
-common to the two actions. If \(D_1,D_2\) are the two inducing
+form $`b`$ on the coefficient space, pair the two realizations by the
+Haar integral of $`b(f(k),g(k))`$. The compact orbit derivative is
+common to the two actions. If $`D_1,D_2`$ are the two inducing
 differentials, the condition on the coefficient term is
-\[
+
+$$
 b(D_1(X)v,w)+b(v,D_2(X)w)
-   =\operatorname{tr}(\operatorname{ad}_{\mathfrak p}X)b(v,w).
-\]
+   =\mathrm{tr}(\mathrm{ad}_{\mathfrak p}X)b(v,w).
+$$
+
 The integration by parts for the compact derivative is unchanged.
 The proof of
 `exists_invariant_compactInductionHaarHermitianForm_of_mixed_divergence`
@@ -3130,26 +3140,26 @@ associated Cartan form is positive definite. The negative restriction
 of the ambient Killing form is positive on the compact Lie algebra.
 These forms give the two trace identities by invariance.
 On the Borel, the two differentials have Cartan weights
-\(\nu+\rho\) and \(-\overline\nu+\rho\). Their conjugate-first
-sum is \(2\rho\), which is the trace on the Borel.
+$`\nu+\rho`$ and $`-\overline\nu+\rho`$. Their conjugate-first
+sum is $`2\rho`$, which is the trace on the Borel.
 
 
 For the trace comparison, use the original inclusion differential
-$j\colon\mathfrak b\to\mathfrak g$. For a covering Borel use the
+$`j\colon\mathfrak b\to\mathfrak g`$. For a covering Borel use the
 differential of the composition of its inclusion with the covering
 projection to the linear group. The same comparison uses the image
-$\mathfrak a\oplus\bigoplus_{\alpha>0}\mathfrak g_\alpha$ in either
-case. For the Borel of the imaginary-parameter Levi, retain precisely the positive roots whose coroots annihilate the imaginary part. The trace computation thus uses the root spaces of the original semisimple ambient Lie algebra even when the Levi has a centre. In the Cartan coordinates $c\colon\mathfrak a\to A$, the roots
-in the inducing character are the transports $\alpha\circ c^{-1}$.
+$`\mathfrak a\oplus\bigoplus_{\alpha>0}\mathfrak g_\alpha`$ in either
+case. For the Borel of the imaginary-parameter Levi, retain precisely the positive roots whose coroots annihilate the imaginary part. The trace computation thus uses the root spaces of the original semisimple ambient Lie algebra even when the Levi has a centre. In the Cartan coordinates $`c\colon\mathfrak a\to A`$, the roots
+in the inducing character are the transports $`\alpha\circ c^{-1}`$.
 The existing full-Cartan logarithm identity gives
-$d\log_A(Y)=c(jY)$ for $jY\in\mathfrak a$. On these directions the
+$`d\log_A(Y)=c(jY)`$ for $`jY\in\mathfrak a`$. On these directions the
 root sum equals the adjoint trace, since the Cartan summand has
 eigenvalue zero and each positive root space has dimension one.
-Both the root sum composed with $d\log_A$ and the adjoint trace
+Both the root sum composed with $`d\log_A`$ and the adjoint trace
 annihilate brackets. Each positive root space is contained in the
-image of the derived algebra of $\mathfrak b$, by bracketing with
+image of the derived algebra of $`\mathfrak b`$, by bracketing with
 a Cartan element on which its root is nonzero. This extends the
-equality to all of $\mathfrak b$. The declaration
+equality to all of $`\mathfrak b`$. The declaration
 `originalBorel_logarithmic_root_sum_eq_trace_ad` uses the actual
 smooth logarithm and inclusion differential.
 `originalBorel_normalizedInducing_pair_eq_trace_ad` applies this
@@ -3241,11 +3251,11 @@ uses the same factor maps as the existing immersion formulation.
 
 
 To use the principal series of the Levi itself, transport the inherited
-Lie structure on the ambient intersection $B\cap L$ to the inverse
-image of $B$ under $L\hookrightarrow G$. The group isomorphism is a
+Lie structure on the ambient intersection $`B\cap L`$ to the inverse
+image of $`B`$ under $`L\hookrightarrow G`$. The group isomorphism is a
 homeomorphism for the inherited topologies, since it and its inverse
-act as the identity on the images in $G$. The transported charts make
-the isomorphism smooth in both directions. The inclusion into $L$ is
+act as the identity on the images in $`G`$. The transported charts make
+the isomorphism smooth in both directions. The inclusion into $`L`$ is
 smooth by automatic smoothness and continuity of the subgroup inclusion.
 The declaration `exists_lieGroup_comap_subtype_of_inf` applies to the
 Borel and to the compact subgroup of the Levi.
@@ -3277,7 +3287,7 @@ radicals are therefore the two maximal proper submodules. The
 descended pairing, composed with a Weyl-parameter equivalence of
 the distinguished quotients, gives a nonzero invariant
 sesquilinear form. Its Hermitian part or the Hermitian part of its
-product with \(i\) is nonzero.
+product with $`i`$ is nonzero.
 The Hermitian form is constructed in
 `exists_nonzero_invariantHermitianForm_of_invariant_pairing_equiv`.
 Retain the compact restriction equivalences and the transported Lie
@@ -3306,9 +3316,9 @@ the Levi. Pull back the irreducible ambient inducing representation
 along this map. Smooth compact Frobenius reciprocity identifies the
 multiplicity space with its endomorphism space, which has dimension
 one by Schur's lemma.
-For a nonzero invariant sesquilinear form \(B\) on one module, put
-\(B^*(v,w)=\overline{B(w,v)}\). The form \(B+B^*\) is
-invariant and Hermitian. If it vanishes, \(iB\) is invariant,
+For a nonzero invariant sesquilinear form $`B`$ on one module, put
+$`B^*(v,w)=\overline{B(w,v)}`$. The form $`B+B^*`$ is
+invariant and Hermitian. If it vanishes, $`iB`$ is invariant,
 Hermitian, and nonzero.
 
 For a dominant imaginary part, the Weyl element carrying the negative
@@ -3388,7 +3398,7 @@ rank-one map with that homomorphism on the Levi itself.
 At the level of the normalized root family, transport the rotations
 through the smooth isomorphism from the compact subgroup in the Levi
 cover to the intersection inside the original compact subgroup. The
-image at $\pi$ belongs to the restricted finite Cartan subgroup by
+image at $`\pi`$ belongs to the restricted finite Cartan subgroup by
 the subgroup identities. Smoothness, the one-parameter law, and the
 spectral level bound then follow from the corresponding original data.
 For the family construction, each original rotation lies over the
@@ -3452,8 +3462,8 @@ involution preserves the centralizer because it negates the element
 being centralized. Transport its restriction through the injective
 Levi differential. The pullback of the ambient positive Cartan form
 is an inner product on the Levi, and Killing invariance makes the
-adjoint of $\operatorname{ad}(X)$ equal to
-$-\operatorname{ad}(\vartheta X)$. Apply the existing positivity
+adjoint of $`\mathrm{ad}(X)`$ equal to
+$`-\mathrm{ad}(\vartheta X)`$. Apply the existing positivity
 argument for the intrinsic derived Killing form to this inner product
 and deduce centrality of the solvable radical. The comparison uses
 the actual differential, its image, and the ambient Cartan involution.
@@ -3510,20 +3520,20 @@ principal-series actions.
 
 ### Compact multiplicity and the Weyl action in Definition 10.5
 
-For the prescribed split Cartan \(A\), put \(M=K\cap A\) and
-\(M'=K\cap N_G(A)\), using the corresponding inverse images for a cover.
-For a compact representation \(\mu\) and the compact extension \(\mu_0\)
-of \(\delta\), define `CompactMultiplicity` as the space of \(M\)-intertwining
-maps from \(V_\mu\) to \(F_\delta\). Define `compactMultiplicityRepresentation`
+For the prescribed split Cartan $`A`$, put $`M=K\cap A`$ and
+$`M'=K\cap N_G(A)`$, using the corresponding inverse images for a cover.
+For a compact representation $`\mu`$ and the compact extension $`\mu_0`$
+of $`\delta`$, define `CompactMultiplicity` as the space of $`M`$-intertwining
+maps from $`V_\mu`$ to $`F_\delta`$. Define `compactMultiplicityRepresentation`
 on this space by transport of the conjugation action through the identification
 with invariant linear maps on the actual normalizer denominator. The formula
-on a normalizer representative is \(f\mapsto\mu_0(n)f\mu(n^{-1})\).
+on a normalizer representative is $`f\mapsto\mu_0(n)f\mu(n^{-1})`$.
 Evaluation at the identity gives the comparison with normalized induction
 through restriction to the compact realization. This uses the existing smooth
 compact restriction theorem and Frobenius reciprocity.
 The irreducibility comparison uses the scalar pairing obtained by composing
 intertwining maps in opposite directions, and tensor evaluation onto the
-\(\delta\)-isotypic subspace of \(V_\mu\).
+$`\delta`$-isotypic subspace of $`V_\mu`$.
 
 ### Proposition 5.6(4): independence of the normalized root family
 
@@ -3548,12 +3558,11 @@ comparison of Proposition 5.6(4) to the original inducing family.
 
 ### Lemma 12.1: diagonal sign invariants in exterior powers
 
-Let $E=\mathbb C^n$ with its coordinate basis. In $\bigwedge^k E\otimes
-\bigwedge^k E$, use the tensor basis $e_S\otimes e_T$ indexed by pairs of
-$k$-element subsets. The diagonal sign matrices of determinant one act on
-this tensor by the product of the signs on $S$ and $T$. The character is
-trivial precisely when $T=S$ or $T=S^c$. The second possibility therefore
-requires $n=2k$.
+Let $`E=\mathbb C^n`$ with its coordinate basis. In $`\bigwedge^k E\otimes \bigwedge^k E`$, use the tensor basis $`e_S\otimes e_T`$ indexed by pairs of
+$`k`$-element subsets. The diagonal sign matrices of determinant one act on
+this tensor by the product of the signs on $`S`$ and $`T`$. The character is
+trivial precisely when $`T=S`$ or $`T=S^c`$. The second possibility therefore
+requires $`n=2k`$.
 
 Use the exterior-power and tensor-product bases in Mathlib. The theorem
 `exteriorTensor_fixed_diagonal_signs_iff` states the comparison between
@@ -3564,10 +3573,10 @@ distinguish the two eigenvalues of the Hodge star.
 
 ### Lemma 12.1: two-row polytabloids and deletion
 
-Identify the permutation module on $j$-element subsets with the complex
+Identify the permutation module on $`j`$-element subsets with the complex
 coordinate functions on those subsets. The homomorphism to the permutation
-module on $(j-1)$-element subsets sends a basis subset to the sum of its
-subsets of cardinality $j-1$. In the two-row tabloid representation, the
+module on $`(j-1)`$-element subsets sends a basis subset to the sum of its
+subsets of cardinality $`j-1`$. In the two-row tabloid representation, the
 second row determines the tabloid. A polytabloid is the alternating sum of
 the second rows obtained by exchanging entries within the two-element
 columns. Thus its coordinates are the signed transversals of the disjoint
@@ -3577,27 +3586,27 @@ The declarations are named subsetDeletion and twoRowPolytabloid. The
 theorem subsetDeletion_twoRowPolytabloid gives containment in the deletion
 kernel. For the reverse inclusion, consider a kernel vector orthogonal
 to all polytabloids. The difference of the coefficients obtained by
-adjoining $a$ and $b$
-is a kernel vector on the complement of $\{a,b\}$. Pairing with a
+adjoining $`a`$ and $`b`$
+is a kernel vector on the complement of $`\lbrace a,b\rbrace`$. Pairing with a
 polytabloid on this complement is equivalent to adjoining the column
-$(a,b)$ before pairing with the original vector. Induction proves
+$`(a,b)`$ before pairing with the original vector. Induction proves
 that each such difference is zero. The theorem
 span_twoRowPolytabloids_eq_ker_subsetDeletion gives the resulting equality.
 
 ### Lemma 12.1: exterior tensor squares and polytabloids
 
 The diagonal coordinate map sends an exterior tensor to its coefficients
-at $e_S\otimes e_S$, where the $e_S$ are the increasing coordinate wedges.
-For disjoint pairs $(a_j,b_j)$ and complex numbers $c_j$ with $c_j^2=-1$,
-the wedge of the vectors $e_{a_j}+c_j e_{b_j}$ has one term for each
+at $`e_S\otimes e_S`$, where the $`e_S`$ are the increasing coordinate wedges.
+For disjoint pairs $`(a_j,b_j)`$ and complex numbers $`c_j`$ with $`c_j^2=-1`$,
+the wedge of the vectors $`e_{a_j}+c_j e_{b_j}`$ has one term for each
 transversal of the pairs. Squaring its coefficient removes the sign of
 ordering the exterior factors and gives the polytabloid sign. The Lean
 declarations are exteriorTensorDiagonal and
 exteriorTensorDiagonal_isotropicWedgeSquare.
 
 The compact action on exterior powers is the exterior power of the
-ordinary matrix representation of $\operatorname{SO}(n)$, with scalars
-extended to $\mathbb C$. The tensor action is the tensor square of that
+ordinary matrix representation of $`\mathrm{SO}(n)`$, with scalars
+extended to $`\mathbb C`$. The tensor action is the tensor square of that
 representation. The determinant-one sign group is the kernel of the
 product of its coordinate signs, and its diagonal matrix image is the
 compact centralizer of the positive split torus. Averaging over this
@@ -3609,14 +3618,16 @@ diagonal projection.
 
 ### Lemma 10.9: signed subset representations
 
-For a finite coordinate set $I$, use the semidirect product
-$(\{\pm1\}^{I})\rtimes\mathfrak S_I$ with the permutation action on sign
+For a finite coordinate set $`I`$, use the semidirect product
+$`(\lbrace\pm1\rbrace^{I})\rtimes\mathfrak S_I`$ with the permutation action on sign
 functions. The even subgroup is the kernel of the product of the signs.
-On $\mathbb C$-valued coefficient functions on the $k$-element subsets,
-$(\varepsilon,p)$ acts by
+On $`\mathbb C`$-valued coefficient functions on the $`k`$-element subsets,
+$`(\varepsilon,p)`$ acts by
+
 $$
 ((\varepsilon,p)f)(S)=\left(\prod_{i\in S}\varepsilon_i\right)f(p^{-1}S).
 $$
+
 In Lean the signs are integer units, subsets use `Set.powersetCard`,
 and the group uses `SemidirectProduct`. The declarations
 `signedSubsetRepresentation` and `evenSignedSubsetEigenspace` retain
@@ -3648,19 +3659,19 @@ the subset deletion and polytabloids in `TwoRowPolytabloids.lean`.
 
 ### Lemma 10.9: spherical multiplicity and the compact subgroup
 
-Let $K_0\leq K$, let $M=A\cap K$, and suppose $K=MK_0$.
+Let $`K_0\leq K`$, let $`M=A\cap K`$, and suppose $`K=MK_0`$.
 Inclusion identifies the two compact normalizer quotients for the
-same split Cartan $A$. Injectivity follows from the intersection of the
-denominators. For surjectivity, factor a representative as $mk_0$.
-Since $m\in A$, the factor $k_0$ normalizes $A$ and represents the same class.
+same split Cartan $`A`$. Injectivity follows from the intersection of the
+denominators. For surjectivity, factor a representative as $`mk_0`$.
+Since $`m\in A`$, the factor $`k_0`$ normalizes $`A`$ and represents the same class.
 
-For an irreducible representation $V$ of $K$ and a nonzero
-$K_0$-intertwiner $i:E\to V$, precomposition with $i$ gives an
-intertwiner from $\operatorname{Hom}_M(V,\mathbb C)$ to
-$\operatorname{Hom}_{M\cap K_0}(E,\mathbb C)$ for the identified
-normalizer quotients. If a functional vanishes on the image of $i$,
-then $M$-invariance and the factorization imply that it vanishes on
-all $K$-translates of that image. These translates span $V$ by
+For an irreducible representation $`V`$ of $`K`$ and a nonzero
+$`K_0`$-intertwiner $`i:E\to V`$, precomposition with $`i`$ gives an
+intertwiner from $`\mathrm{Hom}_M(V,\mathbb C)`$ to
+$`\mathrm{Hom}_{M\cap K_0}(E,\mathbb C)`$ for the identified
+normalizer quotients. If a functional vanishes on the image of $`i`$,
+then $`M`$-invariance and the factorization imply that it vanishes on
+all $`K`$-translates of that image. These translates span $`V`$ by
 irreducibility. The restriction is therefore injective and is an
 isomorphism if its source is nonzero and its target is irreducible.
 
@@ -3672,21 +3683,21 @@ The new declarations are `compactComponentNormalizerQuotientEquiv`,
 
 ### Lemma 10.9: spherical multiplicity under coinduction
 
-Let $M=A\cap K$ be finite and $K=MH$ for $H\leq K$. For an
-$H$-module $E$, use the existing coinduced space of functions $F$ with
-$F(hk)=hF(k)$, with $K$ acting by right translation. The $H$-intertwiner
-$j$ sends $v\in E$ to the function $h\mapsto hv$ supported on $H$.
-Restriction of spherical functionals along $j$ is a Weyl intertwiner
+Let $`M=A\cap K`$ be finite and $`K=MH`$ for $`H\leq K`$. For an
+$`H`$-module $`E`$, use the existing coinduced space of functions $`F`$ with
+$`F(hk)=hF(k)`$, with $`K`$ acting by right translation. The $`H`$-intertwiner
+$`j`$ sends $`v\in E`$ to the function $`h\mapsto hv`$ supported on $`H`$.
+Restriction of spherical functionals along $`j`$ is a Weyl intertwiner
 by the preceding component comparison.
 
-Write $P$ for the sum of the actions of $M$ on the coinduced space and
-$c=|M\cap H|$. A functional $\lambda$ fixed by $M\cap H$ extends by
-$F\mapsto c^{-1}\lambda((PF)(1))$. Evaluation at the identity determines
-an $M$-fixed coinduced function because $K=HM$. For any $F$, its average
-$PF$ has value $v$ at the identity fixed by $M\cap H$, and $Pj(v)$ has
-value $cv$. Thus $Pj(v)=cPF$. This proves injectivity of restriction,
-since an $M$-invariant functional takes $PF$ to $|M|$ times its value on
-$F$. The declaration `sphericalCompactMultiplicityCoindEquiv` will use
+Write $`P`$ for the sum of the actions of $`M`$ on the coinduced space and
+$`c=|M\cap H|`$. A functional $`\lambda`$ fixed by $`M\cap H`$ extends by
+$`F\mapsto c^{-1}\lambda((PF)(1))`$. Evaluation at the identity determines
+an $`M`$-fixed coinduced function because $`K=HM`$. For any $`F`$, its average
+$`PF`$ has value $`v`$ at the identity fixed by $`M\cap H`$, and $`Pj(v)`$ has
+value $`cv`$. Thus $`Pj(v)=cPF`$. This proves injectivity of restriction,
+since an $`M`$-invariant functional takes $`PF`$ to $`|M|`$ times its value on
+$`F`$. The declaration `sphericalCompactMultiplicityCoindEquiv` will use
 the original multiplicity action and the canonical quotient comparison.
 
 ### Lemma 10.9: irreducible summands of the coinduced representation
@@ -3708,22 +3719,22 @@ of its spherical multiplicity. Use the original group-algebra
 submodule, its inclusion and projection, and the existing
 `Representation.ofModule` correspondence.
 
-When $H$ is normal in $K$ and its finite-dimensional module is
-unitary, evaluation on $M$ identifies the coinduced space with a
+When $`H`$ is normal in $`K`$ and its finite-dimensional module is
+unitary, evaluation on $`M`$ identifies the coinduced space with a
 subspace of the finite Hilbert direct sum of copies of that module.
-The pulled-back inner product is $K$-invariant. To see this, write
-$g=hm$ and move $h$ to the left of each evaluation point by normality.
-Its action on the value is unitary, and right multiplication by $m$
+The pulled-back inner product is $`K`$-invariant. To see this, write
+$`g=hm`$ and move $`h`$ to the left of each evaluation point by normality.
+Its action on the value is unitary, and right multiplication by $`m`$
 permutes the evaluation points. Orthogonal complements then give
 semisimplicity of the original coinduced representation.
 
 ### Lemma 10.9: smoothness and level of compact coinduction
 
-Use the restricted atlas on the open normal subgroup $H$ of $K$.
+Use the restricted atlas on the open normal subgroup $`H`$ of $`K`$.
 Identify it with the original ambient subgroup using
 `Subgroup.subgroupOfEquivOfLe`. Evaluation of a coinduced function
 at the finite Cartan intersection is an injective linear map.
-On $H$ the evaluated orbit maps are the inducing orbit maps composed
+On $`H`$ the evaluated orbit maps are the inducing orbit maps composed
 with conjugation by the evaluation points. A linear left inverse
 gives smoothness in finite coordinates. Right translation extends
 smoothness from the open subgroup to every coset.
@@ -3739,20 +3750,20 @@ coinduced representation and on each actual smooth summand.
 
 ### Lemma 10.9: coordinate identifications of the Weyl groups
 
-On a real basis $(e_i)$, the signed permutation $(\varepsilon,p)$
-sends $e_i$ to $\varepsilon_{p(i)}e_{p(i)}$. This gives a faithful
-linear action. For the standard root sets of types $B$, $C$, and $D$,
+On a real basis $`(e_i)`$, the signed permutation $`(\varepsilon,p)`$
+sends $`e_i`$ to $`\varepsilon_{p(i)}e_{p(i)}`$. This gives a faithful
+linear action. For the standard root sets of types $`B`$, $`C`$, and $`D`$,
 the action preserves the roots and therefore gives automorphisms
 of the given root pairing. A single-coordinate sign change is the
-reflection in the corresponding axial root of type $B$ or $C$.
-The pure swap of $i,j$ is the reflection in $e_i-e_j$. In type $D$,
-the reflections in $e_i-e_j$ and $e_i+e_j$ generate the double sign
+reflection in the corresponding axial root of type $`B`$ or $`C`$.
+The pure swap of $`i,j`$ is the reflection in $`e_i-e_j`$. In type $`D`$,
+the reflections in $`e_i-e_j`$ and $`e_i+e_j`$ generate the double sign
 change on those two coordinates.
 
 The comparisons use `signedBasisLinearEquiv` and the existing Weyl
 group of a `RootPairing`. The coordinate root sets determine the range
-of the action. For types $B$ and $C$ the range is the Weyl group.
-For type $D$ the restriction to the even sign subgroup has that range.
+of the action. For types $`B`$ and $`C`$ the range is the Weyl group.
+For type $`D`$ the restriction to the even sign subgroup has that range.
 
 ### Progress report: numbered statements and supporting entries (12 November 2026)
 
@@ -4020,8 +4031,8 @@ shall import this one definition. Their mathematical statements are preserved.
 
 ### One relative spectrum functor (13 November 2026)
 
-For a commutative ring $R$, the relative spectrum sends an $R$-algebra
-$A$ to $\operatorname{Spec} A$ over $\operatorname{Spec} R$. Use
+For a commutative ring $`R`$, the relative spectrum sends an $`R`$-algebra
+$`A`$ to $`\mathrm{Spec}\thinspace A`$ over $`\mathrm{Spec}\thinspace R`$. Use
 `AlgebraicGeometry.algSpec` and its restriction `AlgebraicGeometry.hopfSpec`
 to commutative Hopf algebras. In the coordinate description of a
 diagonalizable group the points are algebra homomorphisms with the
@@ -4278,8 +4289,8 @@ than maintaining a second set of numerical progress totals.
 
 A root pairing requires compatibility of both root and coroot reflections.
 Its root-system condition requires both families to span. The canonical
-root form is $B(x,y)=\langle y,\Phi(x)\rangle$, where the polarization
-$\Phi$ maps the root space to the coroot space. The arguments of the
+root form is $`B(x,y)=\langle y,\Phi(x)\rangle`$, where the polarization
+$`\Phi`$ maps the root space to the coroot space. The arguments of the
 perfect pairing must remain in that order. Positivity requires an ordered
 coefficient ring; the corresponding Killing-form comparison on a split
 Cartan uses the sum over roots on the Cartan, hence the coroot-side form.
@@ -4357,10 +4368,10 @@ parameter sign determined by the order of the opposite root vectors.
 Use the matrix exponential identities for the literal root vectors to
 compare arbitrary curves with these trigonometric curves.
 
-For a normalized opposite pair with coefficients $c$ and $c^{-1}$,
+For a normalized opposite pair with coefficients $`c`$ and $`c^{-1}`$,
 differentiate the orthogonality identity at zero. Transposition
-exchanges the two standard root matrices, and the $(p,q)$ entry of
-the resulting skew-symmetry equation gives $c=c^{-1}$. Thus the
+exchanges the two standard root matrices, and the $`(p,q)`$ entry of
+the resulting skew-symmetry equation gives $`c=c^{-1}`$. Thus the
 parameter agrees with that of the standard rotation up to sign,
 which preserves the exterior weight bound.
 
@@ -4374,14 +4385,14 @@ then gives the required exponential identity for the whole curve.
 
 ### Lemma 10.9: inflated two-row classes in type C
 
-Use the tensor product of the degree-$k$ exterior power of the
+Use the tensor product of the degree-$`k`$ exterior power of the
 defining complex symplectic compact action and that of its
 entrywise conjugate. This is the exterior power tensored with its
 contragredient, since the defining action is unitary. The two
 actions coincide on real diagonal signs. On the resulting diagonal
 fixed tensors, the monomial permutation signs square to one and the
 coordinate phases multiply by their conjugates, so the Weyl action
-is the ordinary subset permutation action inflated from $S_n$.
+is the ordinary subset permutation action inflated from $`S_n`$.
 
 For realization, embed the two-row deletion kernel in the subset
 module, which is self-dual for its coordinate bilinear form. In a
@@ -4401,24 +4412,24 @@ the first, and the corresponding rotation weights are negated.
 
 ### Lemma 10.9: the rank-two sign condition for a double edge
 
-Let $A$ be the imaginary differential of the short rotation and
-let $B,C$ be those of the two commuting long rotations related by
-the short reflection. Choose the sign of $C$ so that $B+C$ commutes
-with $A$. The compact rank-two Lie algebra has a central direction,
-and $[A,[A,B]]=4B$ does not hold for the individual long generator.
+Let $`A`$ be the imaginary differential of the short rotation and
+let $`B,C`$ be those of the two commuting long rotations related by
+the short reflection. Choose the sign of $`C`$ so that $`B+C`$ commutes
+with $`A`$. The compact rank-two Lie algebra has a central direction,
+and $`[A,[A,B]]=4B`$ does not hold for the individual long generator.
 The short generator is conjugate up to sign to the difference of
 the two signed long generators. Consequently the level bound on
-$A$ gives the same bound on $B-C$.
+$`A`$ gives the same bound on $`B-C`$.
 
-On the common negative quarter-rotation eigenspace, $B^2=C^2=4$.
-Since $B$ and $C$ commute, decompose the vector into their joint
-eigenvalues $\pm2$ using their linear spectral projections. The
-opposite signs are excluded by the level bound on $B-C$. At either
-remaining joint eigenvalue $(2,2)$ or $(-2,-2)$, the maps
-$A\pm[B,A]$ shift the eigenvalues of $B$ and $C$ by opposite unit
+On the common negative quarter-rotation eigenspace, $`B^2=C^2=4`$.
+Since $`B`$ and $`C`$ commute, decompose the vector into their joint
+eigenvalues $`\pm2`$ using their linear spectral projections. The
+opposite signs are excluded by the level bound on $`B-C`$. At either
+remaining joint eigenvalue $`(2,2)`$ or $`(-2,-2)`$, the maps
+$`A\pm[B,A]`$ shift the eigenvalues of $`B`$ and $`C`$ by opposite unit
 increments. Each shifted pair violates the level bound in at least
-one coordinate, so $A$ kills the vector. The common negative
-quarter-rotation condition also gives $A^2v=4v$, hence $v=0$.
+one coordinate, so $`A`$ kills the vector. The common negative
+quarter-rotation condition also gives $`A^2v=4v`$, hence $`v=0`$.
 
 First prove the implication for endomorphisms. At the group level,
 conjugacy of the second long rotation by the short quarter rotation
@@ -4456,7 +4467,7 @@ existing intertwining identity for the opposite-angle curve gives
 the conjugacy between the short rotation and the difference of the
 long rotations. Extend these identities by the symplectic block
 inclusion. On matrices, the three derivatives are the embedded
-$2$-coordinate matrices with zero complementary block. Compute
+$`2`$-coordinate matrices with zero complementary block. Compute
 their commutators on the two coordinates and extend by zero.
 
 For prescribed normalized curves on these positions, the compact
@@ -4480,35 +4491,35 @@ matrix-differential hypothesis from the coordinate sign exclusion.
 
 ### Lemma 10.9: the compact single-edge matrix brackets
 
-For distinct coordinates $i,j,k$, let $E_{ab}$ be the elementary matrix
-at $(a,b)$ and put $X=E_{ij}-E_{ji}$ and $Y=E_{jk}-E_{kj}$. The identity
-$[X,Y]=E_{ik}-E_{ki}$ gives both double brackets by permuting the ordered
-triple. The map $U\mapsto\operatorname{diag}(U,U)$ identifies these
-matrices with the symplectic compact generators for $e_i-e_j$ and
-$e_j-e_k$. Independent reversal of the two parameters preserves both
+For distinct coordinates $`i,j,k`$, let $`E_{ab}`$ be the elementary matrix
+at $`(a,b)`$ and put $`X=E_{ij}-E_{ji}`$ and $`Y=E_{jk}-E_{kj}`$. The identity
+$`[X,Y]=E_{ik}-E_{ki}`$ gives both double brackets by permuting the ordered
+triple. The map $`U\mapsto\mathrm{diag}(U,U)`$ identifies these
+matrices with the symplectic compact generators for $`e_i-e_j`$ and
+$`e_j-e_k`$. Independent reversal of the two parameters preserves both
 double-bracket identities. The faithful compact matrix differential
 therefore transfers these identities to the two tangent generators,
 where the compact single-edge exclusion applies.
 
-Transport the pinned type $C_r$ base along the linear equivalence
+Transport the pinned type $`C_r`$ base along the linear equivalence
 specified by the first diagonal block of the symplectic Cartan.
 This transport preserves all Cartan pairings. The bound two on their
-absolute values excludes an embedded subsystem of type $G_2$. In
+absolute values excludes an embedded subsystem of type $`G_2`$. In
 the ordered base, each adjacent pair consists of successive short
 differences or of the last short difference and the long root
-$2e_r$. At the final edge, reverse the order of the two coordinates
+$`2e_r`$. At the final edge, reverse the order of the two coordinates
 of the short difference to use the long phase on the first
 coordinate. The two matrix exponentials differ only by reversal
 of the short parameter.
 
 ### Lemma 10.9: the Weyl identification for the diagonal symplectic Cartan
 
-For a normalized rank-one triple $(H,E,F)$, set $Z=E-F$ and
-$S=E+F$. On a Cartan vector $X$ with root value $a$, the brackets
-with $Z$ send $X,H,S$ to $-aS,-2S,2H$, respectively. The
+For a normalized rank-one triple $`(H,E,F)`$, set $`Z=E-F`$ and
+$`S=E+F`$. On a Cartan vector $`X`$ with root value $`a`$, the brackets
+with $`Z`$ send $`X,H,S`$ to $`-aS,-2S,2H`$, respectively. The
 exponential conjugation equation thus gives the coroot reflection
-$X\mapsto X-aH$ at parameter $\pi/2$. The normalized Cartan
-comparison identifies $H$ with the canonical coroot.
+$`X\mapsto X-aH`$ at parameter $`\pi/2`$. The normalized Cartan
+comparison identifies $`H`$ with the canonical coroot.
 
 On the compact normalizer, the squared phase of a complex monomial
 column determines whether the two real coordinate lines occur in
@@ -4535,17 +4546,17 @@ split diagonal Cartan is generated by the coordinate half turns. The
 commuting phase differentials are semisimple by periodicity. Their joint
 eigenspaces in the Cartan-fixed space have even integral phase weights,
 and the bound on the long coordinate rotations restricts every entry
-to $-2$, $0$, or $2$.
+to $`-2`$, $`0`$, or $`2`$.
 
 The product of two coordinate phases with opposite parameters is
 conjugate to the standard short difference rotation. The bound on the
-short rotation therefore gives $|m_i-m_j|\leq 2$ for every nonzero
-joint eigenspace of weight $m$. In particular all nonzero entries of
+short rotation therefore gives $`|m_i-m_j|\leq 2`$ for every nonzero
+joint eigenspace of weight $`m`$. In particular all nonzero entries of
 such a weight have the same sign. This argument assumes smoothness
 and the level bounds for the specified coordinate rotations.
 
 The comparison with the prescribed root family uses the actual roots
-with coordinate functionals $2e_i$ and $e_i-e_j$. Each prescribed
+with coordinate functionals $`2e_i`$ and $`e_i-e_j`$. Each prescribed
 rotation is the corresponding standard coordinate curve, up to parameter
 reversal. Reversal preserves the spectral level bound since it negates
 the imaginary differential. Thus the smoothness and level conditions in
@@ -4553,8 +4564,8 @@ the phase decomposition follow from those on the prescribed family under
 the diagonal Cartan and exponential comparison hypotheses.
 
 For an irreducible compact representation, the scalar circle acts by
-scalars by Schur's lemma. On a joint phase space of weight $m$, its
-character is $t\mapsto\exp(-it\sum_j m_j)$. Thus all the nonzero
+scalars by Schur's lemma. On a joint phase space of weight $`m`$, its
+character is $`t\mapsto\exp(-it\sum_j m_j)`$. Thus all the nonzero
 joint phase spaces in the same irreducible representation have a common
 total weight. For the even weights satisfying the difference bound,
 total weight zero leaves only the zero tuple. A nonzero total weight
@@ -4580,32 +4591,32 @@ phase spaces when they have dimension one.
 
 For a nonzero bounded even phase weight of positive total weight,
 order the coordinates with the support first. Such a tuple consists
-of entries $2$ on its support and $0$ elsewhere. Adding a positive
-compact root $e_i-e_j$ either produces an entry $3$ or introduces an
-entry $-1$ while retaining an entry $2$. Thus the corresponding root
+of entries $`2`$ on its support and $`0`$ elsewhere. Adding a positive
+compact root $`e_i-e_j`$ either produces an entry $`3`$ or introduces an
+entry $`-1`$ while retaining an entry $`2`$. Thus the corresponding root
 operator must kill that phase space, once its weight shift has been
 identified with the standard complex matrix root. The highest-weight
 line theorem will then give the required dimension bound for nonzero
 total weight. The negative total weight case follows by reversing the
 signs and using the opposite positive roots.
 
-For the highest-weight line argument, choose one Cartan element $H_0$
+For the highest-weight line argument, choose one Cartan element $`H_0`$
 on which all positive roots have positive real part. The corresponding
 endomorphism has an eigenspace containing the highest-weight vector
-$v$. The sum of $\mathbb C v$ and the eigenspaces with strictly smaller
+$`v`$. The sum of $`\mathbb C v`$ and the eigenspaces with strictly smaller
 real eigenvalue is invariant under the negative subalgebra. The negative
 generation theorem makes this sum the whole module. Independence of
-eigenspaces then identifies the $H_0$-eigenspace of $v$ with its line.
+eigenspaces then identifies the $`H_0`$-eigenspace of $`v`$ with its line.
 
-For the compact symplectic subgroup in complex coordinates $x+iy$,
+For the compact symplectic subgroup in complex coordinates $`x+iy`$,
 the real Lie differential has values in the skew-Hermitian matrices.
 Its complex extension is injective because a matrix that is both
 skew-Hermitian and Hermitian vanishes. Surjectivity follows from the
 tangents of the coordinate phases and the two types of short rotation,
 whose complex span contains every matrix unit. The coordinate phase
-tangent acts in the defining complex representation by $iE_{jj}$, so
-its imaginary multiple corresponds to $-E_{jj}$. The conjugate
-coordinates $x-iy$ give $E_{jj}$ for the same imaginary tangent and
+tangent acts in the defining complex representation by $`iE_{jj}`$, so
+its imaginary multiple corresponds to $`-E_{jj}`$. The conjugate
+coordinates $`x-iy`$ give $`E_{jj}`$ for the same imaginary tangent and
 therefore match the phase weights used in the comparison theorem.
 
 The smooth faithful matrix homomorphism in conjugate coordinates
@@ -4615,7 +4626,7 @@ gives skew-Hermitian values. The imaginary symmetric generators are
 obtained by conjugating a short difference curve by a coordinate
 quarter turn, so they require no additional smoothness hypothesis.
 
-For the prescribed type $C$ roots, the comparison with the standard
+For the prescribed type $`C`$ roots, the comparison with the standard
 exponential curves gives the smoothness and spectral bounds of the
 coordinate phases and short difference rotations. These data enter
 both the spherical phase decomposition and the identification of the
@@ -4624,19 +4635,19 @@ irreducibility assertion at nonzero total weight requires smooth real
 matrix entries and the prescribed root hypotheses.
 
 For the zero-total case, the numerical level bounds already force an
-integral phase weight to have entries in $\{-1,0,1\}$. Indeed, a
-coordinate equal to $2$ forces all coordinates to be nonnegative, in
-contradiction to total weight zero. The same reasoning excludes $-2$.
+integral phase weight to have entries in $`\lbrace-1,0,1\rbrace`$. Indeed, a
+coordinate equal to $`2`$ forces all coordinates to be nonnegative, in
+contradiction to total weight zero. The same reasoning excludes $`-2`$.
 The zero-sum identity then gives equal cardinalities of the positive
 and negative supports.
 
 Among the occurring integral diagonal weights of total weight zero,
-maximize $\sum_i a_i m_i$ with $a_1>\cdots>a_n$. The weight bounds make
-the set finite. Each $E_{ij}$ with $i<j$ kills a vector at the maximum,
-since otherwise its weight increases by $e_i-e_j$. For each such pair
-the matrices $E_{ii}-E_{jj},E_{ij},E_{ji}$ form an $\mathfrak{sl}_2$
-triple. The primitive-vector theorem gives $m_i-m_j\geq0$. Thus the
-highest weight is of the form $(1^k,0^{n-2k},(-1)^k)$, where $2k\leq n$.
+maximize $`\sum_i a_i m_i`$ with $`a_1>\cdots>a_n`$. The weight bounds make
+the set finite. Each $`E_{ij}`$ with $`i<j`$ kills a vector at the maximum,
+since otherwise its weight increases by $`e_i-e_j`$. For each such pair
+the matrices $`E_{ii}-E_{jj},E_{ij},E_{ji}`$ form an $`\mathfrak{sl}_2`$
+triple. The primitive-vector theorem gives $`m_i-m_j\geq0`$. Thus the
+highest weight is of the form $`(1^k,0^{n-2k},(-1)^k)`$, where $`2k\leq n`$.
 This argument needs only the existence of one nonzero integral weight
 vector and the bounds and vanishing of the total on the occurring
 integral weights. In the intended compact application, a vector of
@@ -4668,7 +4679,7 @@ For the diagonal symplectic group, the same normalizer identification
 and root base used to compare the two sets of Weyl types also test the
 individual multiplicity. If a smooth irreducible compact representative
 has level at most two and admits an embedding of the trivial Cartan
-character, the image of $1$ gives a nonzero fixed vector. Its spherical
+character, the image of $`1`$ gives a nonzero fixed vector. Its spherical
 multiplicity is irreducible by the phase calculation. The multiplicity
 is finite dimensional, since the forgetful map embeds the space of
 Cartan intertwiners into the dual of the compact representation. The
@@ -4677,23 +4688,23 @@ set. Applying the equality to this class proves that the individual
 multiplicity is petite for the same identification and root base.
 
 The determinant-one sign criterion for two exterior columns applies to
-columns of arbitrary lengths $r$ and $s$. A basis tensor indexed by
-$S,T$ has sign character given by the product of the signs on their
-symmetric difference. This character is trivial exactly for $S=T$ or
-$T=S^c$. If both lengths are at most half the dimension, the first case
+columns of arbitrary lengths $`r`$ and $`s`$. A basis tensor indexed by
+$`S,T`$ has sign character given by the product of the signs on their
+symmetric difference. This character is trivial exactly for $`S=T`$ or
+$`T=S^c`$. If both lengths are at most half the dimension, the first case
 forces equality of the lengths and the second forces both lengths to be
 half the dimension. The equal-degree theorem is the specialization
 used by the existing compact orbit construction.
 
-In type $A$, a coordinate-plane quarter rotation has exactly one
+In type $`A`$, a coordinate-plane quarter rotation has exactly one
 nonzero entry in each column. It exchanges the two plane coordinates
-with column signs $-1$ and $1$, and fixes the remaining coordinates.
+with column signs $`-1`$ and $`1`$, and fixes the remaining coordinates.
 Thus it belongs to the compact normalizer of the diagonal Cartan,
 and its compact Weyl image is the transposition of the two plane
 coordinates. This is the rank-one comparison for the standard plane.
 
 The component-character reduction applies to an individual multiplicity
-as well as to the constituent set. If the character of $K$ is trivial
+as well as to the constituent set. If the character of $`K`$ is trivial
 on an open subgroup, twisting by its inverse preserves smoothness,
 irreducibility, and the level bound. The Cartan embedding twists to an
 embedding of the trivial character, and the Weyl-equivariant
@@ -4702,10 +4713,10 @@ functionals. This gives a spherical petite compact representative for
 every individual petite representative with the given character.
 
 The contraction on the mixed exterior tensor will be constructed from
-the degree $(1,k)$ exterior coproduct. This is the linear map sending
-a decomposable $(k+1)$-vector to the sum of its first factors
-$x_i$ tensored with the wedge omitting $x_i$, with coefficients
-$(-1)^i$. Applying this map to both factors and pairing the two
+the degree $`(1,k)`$ exterior coproduct. This is the linear map sending
+a decomposable $`(k+1)`$-vector to the sum of its first factors
+$`x_i`$ tensored with the wedge omitting $`x_i`$, with coefficients
+$`(-1)^i`$. Applying this map to both factors and pairing the two
 first factors with the coordinate bilinear pairing gives the mixed
 contraction. On a diagonal basis tensor the two omission signs
 coincide, so the induced map on diagonal coefficients is subset
@@ -4720,14 +4731,14 @@ contraction vanishes by the diagonal contraction criterion. Duality
 and self-duality of the two-row deletion representation then identify
 the spherical multiplicity of the contraction kernel.
 
-In the mixed exterior tensor, let $S,T$ be the subsets indexing the
+In the mixed exterior tensor, let $`S,T`$ be the subsets indexing the
 first and second basis wedges. In the phase convention for the
 complexified action, the weight of their tensor is
-$\mathbf 1_T-\mathbf 1_S$. The sign follows because the first
-factor is the defining action in $x+iy$ and the second is the
-defining action in $x-iy$. When $S$ and $T$ are disjoint the tensor
+$`\mathbf 1_T-\mathbf 1_S`$. The sign follows because the first
+factor is the defining action in $`x+iy`$ and the second is the
+defining action in $`x-iy`$. When $`S`$ and $`T`$ are disjoint the tensor
 is in the contraction kernel. For a dominant weight of the form
-$(1^k,0^{n-2k},(-1)^k)$, take $T$ to be its positive support and $S$
+$`(1^k,0^{n-2k},(-1)^k)`$, take $`T`$ to be its positive support and $`S`$
 its negative support. Its weight space is then a line, since any
 other pair with the same weight would have to contain the same
 two supports and have the same cardinalities.
@@ -4743,15 +4754,15 @@ line, every nonzero projection belongs to that line, so the tensor
 lies in the selected simple summand. The argument may be applied
 to the compact span of the tensor inside the contraction kernel.
 
-For a compact summand $U$ of $V$, restriction of spherical functionals
-from $V$ to $U$ is surjective because precomposition with the compact
+For a compact summand $`U`$ of $`V`$, restriction of spherical functionals
+from $`V`$ to $`U`$ is surjective because precomposition with the compact
 projection extends each functional. If the spherical multiplicity
-of $V$ is irreducible and that of $U$ is nonzero, this restriction is
+of $`V`$ is irreducible and that of $`U`$ is nonzero, this restriction is
 an isomorphism. This argument applies to the particular summand
 identified by its highest weight.
 
 For two smooth irreducible representations of the connected compact
-type $C$ subgroup, transport their actual complexified differentials
+type $`C`$ subgroup, transport their actual complexified differentials
 through the same matrix Lie algebra isomorphism. A common highest
 weight for the diagonal and upper matrix units gives a Lie module
 isomorphism by highest-weight uniqueness. Its restriction to the real
@@ -4761,7 +4772,7 @@ gives an isomorphism of the original compact representations.
 In exterior degree zero, the comparison can instead be made directly
 on the highest-weight line of weight zero. For each positive matrix
 unit, the corresponding negative matrix unit kills the highest-weight
-vector by the $mathfrak{sl}_2$ primitive-vector theorem of weight zero.
+vector by the $`mathfrak{sl}_2`$ primitive-vector theorem of weight zero.
 All matrix units then annihilate the vector. Connectedness makes the
 vector compact-fixed, and irreducibility makes its line the entire
 compact representation.
@@ -4770,11 +4781,11 @@ compact representation.
 
 For successive simple roots in the diagonal special linear group, the
 compact generators on the three corresponding coordinates are
-$E_{ij}-E_{ji}$ and $E_{jk}-E_{kj}$. Differentiating the rank-one
+$`E_{ij}-E_{ji}`$ and $`E_{jk}-E_{kj}`$. Differentiating the rank-one
 trigonometric block at zero gives these matrices. The smooth faithful
 matrix inclusion induces an injective Lie homomorphism, so the
 matrix double-bracket identities give the identities on the compact
-Lie algebra. Both rotations have period $2\pi$, and the compact $A_2$
+Lie algebra. Both rotations have period $`2\pi`$, and the compact $`A_2`$
 sign exclusion applies.
 
 The symmetric-group identification for a based type A root system is
@@ -4788,7 +4799,7 @@ realizations give all the classes.
 ### Proposition 8.1: simple full rotations and restricted double covers
 
 For a connected double cover of the given split group, a full normalized root rotation has
-a nonclosed lift precisely for a long root, with every root included in type $G_2$. Each
+a nonclosed lift precisely for a long root, with every root included in type $`G_2`$. Each
 root has the length of a simple root. Two covers agreeing on all simple rotations
 therefore have trivial difference cover and are isomorphic over the base, with the
 distinguished kernel element preserved. Apply this test to the fibre product along the
@@ -4797,8 +4808,8 @@ all lifts close, the identity component gives a homomorphic section.
 
 Along each edge of a retained component, the two equal Cartan entries fix the ratio of
 ambient to intrinsic squared lengths. If the component contains an ambient long root, its
-intrinsic long simple roots are exactly its ambient long simple roots. For $G_2$ the entry
-$-3$ distinguishes the full diagram from a singleton. The factor isogeny identifies the
+intrinsic long simple roots are exactly its ambient long simple roots. For $`G_2`$ the entry
+$`-3`$ distinguishes the full diagram from a singleton. The factor isogeny identifies the
 integral pairings on the matched vertices. Its source is connected by surjectivity of its
 connected cover and locally path connected in its Lie charts. Use the same split torus,
 algebraic characters and cocharacters, torus differential, and prescribed positive and
@@ -4806,32 +4817,32 @@ negative root spaces to integrate the rank-one maps and compute their monodromy.
 
 See `existsUnique_cover_lift_of_algebraic_cartan`.
 
-A homomorphism over the factor map sends the lift starting at $1$ to the ambient lift
-starting at $1$, by uniqueness of path lifting. It comes from the section in the split
+A homomorphism over the factor map sends the lift starting at $`1`$ to the ambient lift
+starting at $`1`$, by uniqueness of path lifting. It comes from the section in the split
 case and the cover equivalence in the connected case. Local inverses of the covering
 projection give smoothness. Conjugating by normalized quarter-turns in a faithful
 algebraic representation transports the simple rotations to all roots, allowing reversal
 of the parameter. The same rotations therefore give both the finite compact Cartan and its
-half-turn generators. The exclusion of the eigenvalue $-1$ passes to each irreducible
+half-turn generators. The exclusion of the eigenvalue $`-1`$ passes to each irreducible
 summand. In the split case, each half-turn is an involution and acts trivially. In the
 connected case the distinguished involution preserves its scalar action, so each summand
 is genuine.
 
-Let $d_i$ be the coroot multiplier, equal to two for metaplectic roots and one otherwise.
-The associated and original pairings satisfy $d_i c^\sharp_{ij}=d_j c_{ij}$. In the dual
+Let $`d_i`$ be the coroot multiplier, equal to two for metaplectic roots and one otherwise.
+The associated and original pairings satisfy $`d_i c^\sharp_{ij}=d_j c_{ij}`$. In the dual
 datum this follows from root-form symmetry and the multiplier twice the relative squared
 length. In the retained datum all roots are metaplectic. The integral Cartan matrix
-identifies the rational and real length criteria, including type $G_2$. On a covered
+identifies the rational and real length criteria, including type $`G_2`$. On a covered
 component the intrinsic and ambient multipliers agree, and on a split component the
 ambient multipliers are one. The same isogeny used on compact types identifies the simple
 coroots by differentiating the diagonal rank-one identities. The coroot basis determines
 the restriction of the parameter, which is real on a component annihilated by its
 imaginary part.
 
-The Killing dual $H$ of the imaginary parameter lies in the central Cartan of its Levi. A
+The Killing dual $`H`$ of the imaginary parameter lies in the central Cartan of its Levi. A
 root vanishes on this Cartan if and only if the imaginary parameter annihilates its
 coroot. One implication uses the defining common kernel and the other evaluates the root
-at $H$.
+at $`H`$.
 
 See `imaginaryParameterElement`, `imaginaryLeviCenterCartan`, `ImaginaryLeviCartan.lean`.
 
@@ -4845,7 +4856,7 @@ For two factors, additivity of the split logarithms and restriction of the norma
 parameters identify the exponential scalar with the product of the factor scalars. A
 finite Cartan intertwiner therefore intertwines the normalized actions. On a pure tensor
 the corresponding map on functions is
-$f_1\otimes f_2\mapsto [(g_1,g_2)\mapsto f_1(g_1)\otimes f_2(g_2)]$. Covariance and right
+$`f_1\otimes f_2\mapsto [(g_1,g_2)\mapsto f_1(g_1)\otimes f_2(g_2)]`$. Covariance and right
 translation are coordinatewise. The image of a tensor of finite-dimensional invariant
 subspaces is compact-finite. The finite-dimensional coefficient tensor map is continuous
 bilinear, hence sends smooth factor functions to a smooth product function. Injectivity
@@ -4862,18 +4873,18 @@ algebras. Simplicity survives this pullback, and the tensor compact-type map is 
 For a surjection of compact groups and Lie algebras, transport the numerator through the
 ambient equivalence and divide by the kernel of the transported quotient. The resulting
 quotient pulls back to the given product constituent. Its finite-index embedding in the
-original quotient intertwines the real Lie action by evaluation on $1\otimes X$.
+original quotient intertwines the real Lie action by evaluation on $`1\otimes X`$.
 Compact-type occurrence and uniqueness upon restriction remain hypotheses of this descent.
 
 See `IsSimpleJointTypeSubquotient`,
 `exists_jointActionAlgebra_equiv_of_surjective_intertwining_equiv`,
 `IsUnitarizableDistinguishedConstituent`.
 
-Let $q:G'\to G$ be surjective with $G'=B'K'$, $q(B')\subset B$, $q(K')\subset K$, and
-$\ker q\subset B'\cap K'$. If $q(B'\cap K')=B\cap K$, factoring $g'=bk$ and dividing by a
-lift in the intersection gives $q^{-1}(B)=B'$ and $q^{-1}(K)=K'$. Equivalently, the
+Let $`q:G'\to G`$ be surjective with $`G'=B'K'`$, $`q(B')\subset B`$, $`q(K')\subset K`$, and
+$`\ker q\subset B'\cap K'`$. If $`q(B'\cap K')=B\cap K`$, factoring $`g'=bk`$ and dividing by a
+lift in the intersection gives $`q^{-1}(B)=B'`$ and $`q^{-1}(K)=K'`$. Equivalently, the
 connected kernel of the source Cartan retraction maps trivially to the discrete target
-Cartan. Its image meets $K$ only at $1$, and the compact Cartan condition follows by
+Cartan. Its image meets $`K`$ only at $`1`$, and the compact Cartan condition follows by
 centralizing the positive split Cartan. A regular Cartan exponential has centralizer the
 split torus. Naturality of the exponential gives the reverse containment for the whole
 Cartan. For a connected subgroup upstairs the finite-kernel centralizer theorem gives the
@@ -4919,9 +4930,9 @@ See `imaginaryLeviCenterCartan_map_and_purelyImaginary_iff`,
 `compactCartanRetraction_comp_eq_of_connected_ker`,
 `bijective_homLieDifferential_of_subgroup_square`.
 
-For an irreducible representation of $M_1\times M_2$ with $M_1$ finite, an irreducible
-$M_1$-type extends by the first projection. Evaluation against its multiplicity
-representation for $M_2$ gives an external tensor product. For finite Cartans a prescribed
+For an irreducible representation of $`M_1\times M_2`$ with $`M_1`$ finite, an irreducible
+$`M_1`$-type extends by the first projection. Evaluation against its multiplicity
+representation for $`M_2`$ gives an external tensor product. For finite Cartans a prescribed
 left intertwiner has nonzero projection onto some simple product summand. Maschke's
 theorem splits the inclusion. Tensoring with a nonzero vector in the other factor embeds
 each type in its coordinate restriction.
@@ -4973,12 +4984,12 @@ See `imaginaryLeviCenterCartan`.
 
 ### Lemma 10.9: spherical multiplicity under a central quotient
 
-Let $p$ be a surjective homomorphism of compact groups whose kernel is
+Let $`p`$ be a surjective homomorphism of compact groups whose kernel is
 central and belongs to the compact Cartan intersection. An irreducible
 spherical representation upstairs is trivial on the kernel. Each kernel
 element commutes with the representation, so its fixed space is invariant
 and contains the nonzero spherical vector. The representation therefore
-factors through $p$ on the same vector space. When the compact Cartan
+factors through $`p`$ on the same vector space. When the compact Cartan
 intersections map surjectively, the intertwining functionals agree. If
 the normalizer quotient isomorphism sends the class of each upstairs
 normalizer element to the class of its image, the functional
@@ -4992,12 +5003,12 @@ The faithful real matrix differential of the compact special linear
 subgroup takes values in the skew-symmetric matrices. To see this,
 differentiate the equality between inversion and transpose on the
 exponential curve through the identity. The tangent of a standard
-coordinate-plane rotation is $E_{ij}-E_{ji}$. If the tangent image
+coordinate-plane rotation is $`E_{ij}-E_{ji}`$. If the tangent image
 contains these matrices for every pair of distinct indices, it is all
-of the orthogonal Lie algebra, since a skew-symmetric matrix $X$ is
-$\tfrac12\sum_{i,j}X_{ij}(E_{ij}-E_{ji})$. In consecutive coordinates,
+of the orthogonal Lie algebra, since a skew-symmetric matrix $`X`$ is
+$`\tfrac12\sum_{i,j}X_{ij}(E_{ij}-E_{ji})`$. In consecutive coordinates,
 the same image assertion follows from the elementary bracket relation
-$[E_{ij}-E_{ji},E_{jk}-E_{kj}]=E_{ik}-E_{ki}$.
+$`[E_{ij}-E_{ji},E_{jk}-E_{kj}]=E_{ik}-E_{ki}`$.
 The complexification of the real orthogonal Lie algebra is the complex
 orthogonal Lie algebra because the real and imaginary parts of a
 complex skew-symmetric matrix are both skew-symmetric.
@@ -5012,27 +5023,27 @@ decomposition.
 
 ### Lemma 10.9: orthogonal root spaces in isotropic coordinates
 
-Let $j\mapsto j^*$ be the involution of the coordinate set that exchanges
+Let $`j\mapsto j^*`$ be the involution of the coordinate set that exchanges
 the two coordinates of each isotropic pair and fixes the remaining
-coordinate in odd dimension. Write $J$ for its permutation matrix.
-The defining equation of the complex Lie algebra of the form $J$ is
-$X_{j^*,i^*}=-X_{ij}$. Thus $E_{ij}-E_{j^*,i^*}$ belongs to the Lie
-algebra and its bracket with $H=\operatorname{diag}(h_j)$, where
-$h_{j^*}=-h_j$, is $(h_i-h_j)(E_{ij}-E_{j^*,i^*})$. Retaining entries
-with $h_i<h_j$ or with $h_i\ge h_j$ preserves the defining equation.
+coordinate in odd dimension. Write $`J`$ for its permutation matrix.
+The defining equation of the complex Lie algebra of the form $`J`$ is
+$`X_{j^*,i^*}=-X_{ij}`$. Thus $`E_{ij}-E_{j^*,i^*}`$ belongs to the Lie
+algebra and its bracket with $`H=\mathrm{diag}(h_j)`$, where
+$`h_{j^*}=-h_j`$, is $`(h_i-h_j)(E_{ij}-E_{j^*,i^*})`$. Retaining entries
+with $`h_i<h_j`$ or with $`h_i\ge h_j`$ preserves the defining equation.
 The former matrices form a Lie subalgebra spanned by the indicated
 negative eigenvectors. The latter matrices form a complementary Lie
-subalgebra and, for distinct real $h_j$, its diagonal and strictly
+subalgebra and, for distinct real $`h_j`$, its diagonal and strictly
 positive parts are complementary. These comparisons take place in the
 existing Lie algebra of skew-adjoint matrices. On each rotation plane
-the basis vectors $e_a+i e_b$ and $(e_a-i e_b)/2$ have Gram matrix
-with off-diagonal entries $1$ and diagonal entries $0$. They turn
-$i(E_{ab}-E_{ba})$ into the diagonal matrix with entries $-1,1$ on
+the basis vectors $`e_a+i e_b`$ and $`(e_a-i e_b)/2`$ have Gram matrix
+with off-diagonal entries $`1`$ and diagonal entries $`0`$. They turn
+$`i(E_{ab}-E_{ba})`$ into the diagonal matrix with entries $`-1,1`$ on
 that pair. This identifies the rotation weights with the diagonal weights
 used in the orthogonal highest-weight argument.
 
-For the chosen real diagonal $H$, a vector with maximal real part of its
-$H$-eigenvalue is killed by every positive adjoint eigenspace. Indeed the
+For the chosen real diagonal $`H`$, a vector with maximal real part of its
+$`H`$-eigenvalue is killed by every positive adjoint eigenspace. Indeed the
 bracket action of a root vector adds its adjoint eigenvalue to the
 vector's eigenvalue. If two irreducible modules have such vectors with
 the same diagonal character, the nonnegative subalgebra acts by the
@@ -5040,33 +5051,33 @@ same scalar on both highest-weight lines. The existing uniqueness
 theorem using generation by the negative subalgebra then identifies the
 two irreducible Lie modules.
 
-For distinct nonopposite coordinates $i,j$ in different isotropic pairs,
-the root vectors $R_{ij}$ and $R_{ji}$ form an $\mathfrak{sl}_2$ triple
-with $R_{ii}-R_{jj}$. If $j=j^*$ is the additional coordinate in odd
-dimension, the triple is $(2R_{ii},R_{ij},2R_{ji})$. The highest vector
-condition and the finite-dimensional $\mathfrak{sl}_2$ theorem make the
+For distinct nonopposite coordinates $`i,j`$ in different isotropic pairs,
+the root vectors $`R_{ij}`$ and $`R_{ji}`$ form an $`\mathfrak{sl}_2`$ triple
+with $`R_{ii}-R_{jj}`$. If $`j=j^*`$ is the additional coordinate in odd
+dimension, the triple is $`(2R_{ii},R_{ij},2R_{ji})`$. The highest vector
+condition and the finite-dimensional $`\mathfrak{sl}_2`$ theorem make the
 corresponding diagonal eigenvalue a nonnegative integer. Taking the two
 coordinates from equal or opposite halves gives the usual difference
 and sum inequalities on orthogonal highest weights.
 
-The diagonal $\operatorname{diag}(a)$, with
-$a_{j^*}=-a_j$, is $\sum_i a_i R_{ii}$ over one representative from
+The diagonal $`\mathrm{diag}(a)`$, with
+$`a_{j^*}=-a_j`$, is $`\sum_i a_i R_{ii}`$ over one representative from
 each two-element orbit. Fixed coordinates contribute zero. This
 identifies a simultaneous weight on the individual rotation directions
 with a character on the entire diagonal subalgebra.
 
 ### Lemma 10.9: exterior tensor weights for the orthogonal rotations
 
-For a family of disjoint ordered pairs $(p_i,q_i)$ of coordinates,
-the weight of a basis tensor indexed by subsets $S,T$ on the $i$th
+For a family of disjoint ordered pairs $`(p_i,q_i)`$ of coordinates,
+the weight of a basis tensor indexed by subsets $`S,T`$ on the $`i`$th
 rotation direction is
-$1_S(p_i)-1_S(q_i)+1_T(p_i)-1_T(q_i)$.
+$`1_S(p_i)-1_S(q_i)+1_T(p_i)-1_T(q_i)`$.
 Orient each pair according to the sign of the desired coordinate.
-If the desired weight has values $0,1,2$, use exterior degrees
-$r=\#\{i:m_i\ne0\}$ and $s=\#\{i:m_i=2\}$. A coordinate with
-weight $2$ forces both subsets to contain $p_i$ and omit $q_i$.
-Since the second subset has exactly $s$ elements, this determines
-it. The weight $1$ then forces the remaining required elements
+If the desired weight has values $`0,1,2`$, use exterior degrees
+$`r=\lvert\lbrace i:m_i\ne0\rbrace\rvert`$ and $`s=\lvert\lbrace i:m_i=2\rbrace\rvert`$. A coordinate with
+weight $`2`$ forces both subsets to contain $`p_i`$ and omit $`q_i`$.
+Since the second subset has exactly $`s`$ elements, this determines
+it. The weight $`1`$ then forces the remaining required elements
 into the first subset, whose cardinality determines it as well.
 The two resulting subsets realize the weight. This proof also
 allows coordinates outside the paired planes. In an exterior
@@ -5075,21 +5086,21 @@ space is therefore the line of the specified basis tensor.
 
 ### Lemma 10.9: comparison with a compact representation containing a highest-weight line
 
-Let $K$ be a connected compact Lie group. Identify the complexification
+Let $`K`$ be a connected compact Lie group. Identify the complexification
 of its Lie algebra with the orthogonal Lie algebra in isotropic
-coordinates. Let $V$ and $U$ be smooth finite-dimensional complex
-representations of $K$, with $V$ irreducible. Suppose that $v\in V$ and
-$u\in U$ are nonzero vectors with the same diagonal character, both
+coordinates. Let $`V`$ and $`U`$ be smooth finite-dimensional complex
+representations of $`K`$, with $`V`$ irreducible. Suppose that $`v\in V`$ and
+$`u\in U`$ are nonzero vectors with the same diagonal character, both
 annihilated by the positive root spaces. Suppose that the diagonal
-weight space of $u$ in $U$ is one-dimensional. Then $V$ is isomorphic
-to the $K$-subrepresentation of $U$ generated by $u$, with $v$ mapping
-to $u$.
+weight space of $`u`$ in $`U`$ is one-dimensional. Then $`V`$ is isomorphic
+to the $`K`$-subrepresentation of $`U`$ generated by $`u`$, with $`v`$ mapping
+to $`u`$.
 
-Indeed, the span of the compact orbit of $u$ contains a simple summand.
-An equivariant projection onto that summand is nonzero on $u$, since
-$u$ generates the orbit span. The projection preserves diagonal weights
-and therefore sends $u$ to a nonzero multiple of itself. The summand
-contains $u$ and hence is the entire orbit span. Orthogonal highest-weight
+Indeed, the span of the compact orbit of $`u`$ contains a simple summand.
+An equivariant projection onto that summand is nonzero on $`u`$, since
+$`u`$ generates the orbit span. The projection preserves diagonal weights
+and therefore sends $`u`$ to a nonzero multiple of itself. The summand
+contains $`u`$ and hence is the entire orbit span. Orthogonal highest-weight
 uniqueness now gives an isomorphism for the complexified differentials.
 Connectedness implies that this isomorphism intertwines the compact
 group actions. Use `exists_orthogonalCompactIntertwiner_of_highestWeight_line`
@@ -5097,28 +5108,28 @@ for the inclusion of this compact orbit span.
 
 ### Lemma 10.9: comparison of the prescribed type A rotations with isotropic coordinates
 
-Let $D$ be the real matrix differential of the compact subgroup of
-$\operatorname{SL}(n,\mathbb R)$. For a smooth one-parameter subgroup
-$\gamma$ with tangent $Z$, the derivative at zero of $\gamma(t)b$ in
-the defining complex representation is $(D(Z)\otimes\mathbb C)b$.
+Let $`D`$ be the real matrix differential of the compact subgroup of
+$`\mathrm{SL}(n,\mathbb R)`$. For a smooth one-parameter subgroup
+$`\gamma`$ with tangent $`Z`$, the derivative at zero of $`\gamma(t)b`$ in
+the defining complex representation is $`(D(Z)\otimes\mathbb C)b`$.
 This follows by taking the derivatives of the matrix entries and
-summing against the coordinates of $b$. Thus an eigenvector of
-$i(D(Z)\otimes\mathbb C)$ with eigenvalue $m$ has scalar action
-$\exp(-imt)$ under $\gamma(t)$. Use
+summing against the coordinates of $`b`$. Thus an eigenvector of
+$`i(D(Z)\otimes\mathbb C)`$ with eigenvalue $`m`$ has scalar action
+$`\exp(-imt)`$ under $`\gamma(t)`$. Use
 `typeA_definingRotation_apply_of_imaginaryMatrixEigenvector` to
 compare the actual rotations with their isotropic eigenvectors.
 
 ### Lemma 12.1: Cayley coordinates on the standard compact matrix group
 
-Use the inherited matrix topology on $\operatorname{SO}(J,\mathbb R)$
+Use the inherited matrix topology on $`\mathrm{SO}(J,\mathbb R)`$
 and the real vector space of skew-symmetric matrices on the same finite
-coordinate set $J$. The Cayley coordinate at the identity is
-$(g-1)(g+1)^{-1}$ on the open set where $g+1$ is invertible.
-Its inverse on the skew-symmetric space is $(1+X)(1-X)^{-1}$.
+coordinate set $`J`$. The Cayley coordinate at the identity is
+$`(g-1)(g+1)^{-1}`$ on the open set where $`g+1`$ is invertible.
+Its inverse on the skew-symmetric space is $`(1+X)(1-X)^{-1}`$.
 Use the existing special orthogonal matrix group and its skew matrix
 Lie algebra, with `specialOrthogonalCayleyChart` as the open partial
-homeomorphism. The identity $v^{\mathsf T}Xv=0$ proves invertibility
-of $1-X$. The two expressions for the Cayley transform are inverse
+homeomorphism. The identity $`v^{\mathsf T}Xv=0`$ proves invertibility
+of $`1-X`$. The two expressions for the Cayley transform are inverse
 by their defining matrix equations. Left translates give charts
 about every group element. In these charts the matrix coefficient
 functions and coordinate-plane rotations are smooth by rational
@@ -5126,21 +5137,21 @@ expressions with nonvanishing denominators.
 
 ### Lemma 12.1: smooth restriction from general to special linear matrices
 
-For a distinguished coordinate $j$ let $r_j$ be the coordinate reflection.
-For $g\in\operatorname{GL}(n,\mathbb R)$ set $c(g)=|\det g|^{1/n}$ and
-let $e_j(g)$ be the identity if $\det g>0$ and $r_j$ if $\det g<0$.
+For a distinguished coordinate $`j`$ let $`r_j`$ be the coordinate reflection.
+For $`g\in\mathrm{GL}(n,\mathbb R)`$ set $`c(g)=|\det g|^{1/n}`$ and
+let $`e_j(g)`$ be the identity if $`\det g>0`$ and $`r_j`$ if $`\det g<0`$.
 Use the ordinary manifold of invertible matrices and the existing cofactor
-atlas on $\operatorname{SL}(n,\mathbb R)$. The map
-$g\mapsto c(g)^{-1}e_j(g)g$ is a smooth retraction onto the special
+atlas on $`\mathrm{SL}(n,\mathbb R)`$. The map
+$`g\mapsto c(g)^{-1}e_j(g)g`$ is a smooth retraction onto the special
 linear group. Its two left factors are diagonal, and on orthogonal
-matrices the positive scalar factor is $1$. Use this matrix formula
+matrices the positive scalar factor is $`1`$. Use this matrix formula
 in the comparison of normalized induced functions.
 
 ### Lemma 12.1: triangular and orthogonal factors
 
 Use reverse Gram–Schmidt orthonormalization on the rows of an invertible
-matrix $g$. Write $q(g)$ for the orthogonal matrix with the resulting
-rows, and put $b(g)=gq(g)^{\mathsf T}$. Then $b(g)$ is upper triangular
+matrix $`g`$. Write $`q(g)`$ for the orthogonal matrix with the resulting
+rows, and put $`b(g)=gq(g)^{\mathsf T}`$. Then $`b(g)`$ is upper triangular
 with positive diagonal. The factors use the ordinary manifold of
 invertible matrices. Smoothness follows by induction in the
 Gram–Schmidt formula on the rows, since all residual vectors are
@@ -5164,7 +5175,7 @@ projection and check the equality on pure tensors for its complexification.
 
 ### Lemma 12.1: components of the orthogonal compact subgroup
 
-The determinant on the orthogonal subgroup has values in $\{1,-1\}$.
+The determinant on the orthogonal subgroup has values in $`\lbrace1,-1\rbrace`$.
 Its kernel is the image of the special orthogonal group. The kernel
 has index at most two by `finiteIndex_typeAOrthogonalDeterminantKernel`.
 The special orthogonal group itself carries the Cayley charts. No
@@ -5200,9 +5211,9 @@ pair changes the sign of its imaginary coefficient. Use
 `typeAOrthogonalExteriorOrbitSpan_eq_sup`, and the coordinate reflection
 formulas in `unitary_shimura.type_a_orthogonal_exterior_restriction`.
 
-In degree $k$, to show absence from the smaller real Grassmannians,
+In degree $`k`$, to show absence from the smaller real Grassmannians,
 use the permutation subgroup of the corresponding block orthogonal
-group. If the smaller block has cardinality less than $k$, every
+group. If the smaller block has cardinality less than $`k`$, every
 two-row polytabloid has a column wholly outside it. The transposition
 of that column negates the polytabloid and belongs to the subgroup.
 Averaging over the subgroup kills every generator of the deletion
@@ -5222,13 +5233,13 @@ exterior degree. Use `eq_zero_of_typeAOrthogonalExteriorOrbit_blockFixed`
 in `unitary_shimura.type_a_orthogonal_exterior_block_invariants`.
 Realize the compact block subgroup for a coordinate subset as the
 centralizer in the orthogonal group of the diagonal involution having
-eigenvalue $-1$ on that subset and $1$ on its complement. Its block
+eigenvalue $`-1`$ on that subset and $`1`$ on its complement. Its block
 entry equations are equivalent to this centralizer condition. The
 subgroup contains all diagonal signs and the permutation matrices
 preserving the subset. Use `typeAOrthogonalBlockSubgroup` in
 `unitary_shimura.type_a_orthogonal_block_subgroup`.
 
-For a block of cardinality $k$, the exterior coefficient at that block
+For a block of cardinality $`k`$, the exterior coefficient at that block
 transforms by its determinant. Compute the coefficient on decomposable
 vectors by restricting their coordinate matrix to the block. Acting
 right multiplies the restricted coordinates by the transpose of the
@@ -5236,7 +5247,7 @@ orthogonal block. In the tensor square the determinant factor is one.
 The coefficient of the generator at the block of first entries is one.
 Use the resulting invariant functional for the coinduced map in
 `unitary_shimura.type_a_orthogonal_exterior_block_occurrence`.
-Retain the equations $c_i^2=-1$ on the coordinate-pair coefficients
+Retain the equations $`c_i^2=-1`$ on the coordinate-pair coefficients
 in the prescribed compact-type existence theorems, so those theorems
 identify generators to which the occurrence calculation applies.
 The coinduced matrix coefficients are smooth on the orthogonal Cayley
@@ -5253,38 +5264,38 @@ Use `exists_compact_fixed_mean_of_continuous_orbit` in
 the actual compact block subgroup, where the fixed space is zero.
 
 For the Grassmannian calculation in Vogan's Lemma 7.4, take the
-coordinate block $A$ to be the span of the first members $x_i$ of
-the first $q$ paired planes $(x_i,y_i)$. In the complexified
+coordinate block $`A`$ to be the span of the first members $`x_i`$ of
+the first $`q`$ paired planes $`(x_i,y_i)`$. In the complexified
 orthogonal Lie algebra use the Borel subalgebra given by the
-isotropic vectors $x_i+iy_i$, in their order. To prove that the
+isotropic vectors $`x_i+iy_i`$, in their order. To prove that the
 Borel subalgebra and the complexified block Lie algebra span the
-whole Lie algebra, project to $A\wedge A^\perp$. The paired torus
-gives $x_i\wedge y_i$. For $i<j\le q$, the two positive root
-vectors of weights $\epsilon_i\pm\epsilon_j$ project to independent
-combinations of $x_i\wedge y_j$ and $x_j\wedge y_i$. For
-$i\le q<j$, their projections span $x_i\wedge x_j$ and
-$x_i\wedge y_j$. In odd dimension the positive short root gives
-the direction from $x_i$ to the unpaired coordinate.
+whole Lie algebra, project to $`A\wedge A^\perp`$. The paired torus
+gives $`x_i\wedge y_i`$. For $`i<j\le q`$, the two positive root
+vectors of weights $`\epsilon_i\pm\epsilon_j`$ project to independent
+combinations of $`x_i\wedge y_j`$ and $`x_j\wedge y_i`$. For
+$`i\le q<j`$, their projections span $`x_i\wedge x_j`$ and
+$`x_i\wedge y_j`$. In odd dimension the positive short root gives
+the direction from $`x_i`$ to the unpaired coordinate.
 
 Equivalently, in paired coordinates the block involution is monomial.
 It exchanges the isotropic coordinates of the split planes, with
-reciprocal coefficients, and acts by $-1$ on all other coordinates.
+reciprocal coefficients, and acts by $`-1`$ on all other coordinates.
 The split planes form an initial segment in decreasing positive
 height. On entries involving an exchanged coordinate, the exchange
 reverses each strict negative height difference. For a skew-adjoint
-matrix $X$, take its entries between the unchanged coordinates, then
+matrix $`X`$, take its entries between the unchanged coordinates, then
 add its negative entries involving an exchanged coordinate and their
 conjugates by the block involution. The resulting matrix commutes
-with the involution and has the same negative entries as $X$.
+with the involution and has the same negative entries as $`X`$.
 Use `orthogonalPairingMatrixCentralizer_sup_borel` for this spanning
 statement, with the split coordinates selected by a strict cut on
 the absolute height. The centralizer conditions will be identified
 with the original block equations by the isotropic change of basis.
 In the standard even and odd paired coordinates the real diagonal
-involution $S$ is $+1$ on the first real coordinate of each selected
-plane and $-1$ elsewhere. If $P$ is the existing isotropic change of
-basis, then $SP=PD$. The exchanged columns of $P$ are scaled by
-$2$ and $1/2$, respectively. Transport the centralizer across the
+involution $`S`$ is $`+1`$ on the first real coordinate of each selected
+plane and $`-1`$ elsewhere. If $`P`$ is the existing isotropic change of
+basis, then $`SP=PD`$. The exchanged columns of $`P`$ are scaled by
+$`2`$ and $`1/2`$, respectively. Transport the centralizer across the
 same Lie equivalence that diagonalizes the imaginary plane generators.
 The original block subgroup contains the special orthogonal exponential
 lines of all skew matrices with zero entries between the blocks.
@@ -5331,13 +5342,13 @@ Use `exists_typeABlockInvariant_pairedHighestWeight` in
 construct the chosen highest-weight vector for an irreducible
 smooth compact type. Its invariant functional value is nonzero
 by highest-weight evaluation. Apply the rotation weight calculation
-and the paired root $mathfrak{sl}_2$ dominance inequalities at the
-same vector. In even and odd dimensions the first $q$ planes are
-the selected planes by taking the heights $r_i=m-i$ and the
-threshold $m-q$.
-Realize the coordinate block of dimension $q$ as the image of
-$\operatorname{Fin}(q)$ under the inclusion into the first coordinates
-of the $m$ planes. Evaluation at the identity of a nonzero
+and the paired root $`mathfrak{sl}_2`$ dominance inequalities at the
+same vector. In even and odd dimensions the first $`q`$ planes are
+the selected planes by taking the heights $`r_i=m-i`$ and the
+threshold $`m-q`$.
+Realize the coordinate block of dimension $`q`$ as the image of
+$`\mathrm{Fin}(q)`$ under the inclusion into the first coordinates
+of the $`m`$ planes. Evaluation at the identity of a nonzero
 intertwiner into the corresponding coinduced trivial representation
 supplies the requisite nonzero invariant functional. The even and
 odd normal coordinate statements above therefore apply to actual
@@ -5349,14 +5360,14 @@ element. Restriction of the original coinduced functions to the
 special orthogonal group is consequently injective. Use
 `unitary_shimura.type_a_orthogonal_grassmann_restriction` to retain
 the actual special orthogonal action on the restricted functions.
-The inverse restriction map sends a function $f$ to the value $f(s)$
-at a decomposition $g=bs$, with $b$ in the block subgroup and $s$ in
+The inverse restriction map sends a function $`f`$ to the value $`f(s)`$
+at a decomposition $`g=bs`$, with $`b`$ in the block subgroup and $`s`$ in
 the special orthogonal group. Two such decompositions differ by left
-multiplication of $s$ by an element of the special orthogonal block
+multiplication of $`s`$ by an element of the special orthogonal block
 subgroup. This gives `typeARestrictOrthogonalGrassmannFunctions_surjective`.
-For smooth functions choose the factor $s$ by translating the two
+For smooth functions choose the factor $`s`$ by translating the two
 determinant cosets to the determinant kernel. The resulting map to
-$\operatorname{SO}(n)$ is smooth by the definition of the orthogonal
+$`\mathrm{SO}(n)`$ is smooth by the definition of the orthogonal
 Cayley atlas. Use `exists_typeAOrthogonalSmooth_specialOrthogonalFactor`
 for that map and `exists_typeAOrthogonalGrassmannExtension` for
 extension preserving smoothness.
@@ -5377,12 +5388,12 @@ each paired plane then force even highest weights, and full
 rotations in pairs lying in the complement force zero weights on
 those pairs. For the converse, use
 `unitary_shimura.type_a_orthogonal_block_exterior_pairing` to extend the
-degree-$d$ coefficient calculation to a block of dimension $q\ge d$.
-The coordinate projection $P_A$ defines the bilinear form
-$(u,v)\mapsto (P_Au)^{\mathsf T}v$, invariant under the block subgroup.
-Its determinant pairing on the $d$th exterior power equals the sum
-of diagonal tensor coefficients over the $d$-subsets of the block.
-On a generator with all $d$ pairs split between the blocks, the
+degree-$`d`$ coefficient calculation to a block of dimension $`q\ge d`$.
+The coordinate projection $`P_A`$ defines the bilinear form
+$`(u,v)\mapsto (P_Au)^{\mathsf T}v`$, invariant under the block subgroup.
+Its determinant pairing on the $`d`$th exterior power equals the sum
+of diagonal tensor coefficients over the $`d`$-subsets of the block.
+On a generator with all $`d`$ pairs split between the blocks, the
 matrix of pairings is the identity, so its determinant is one.
 Use `compactSphericalJointEigenweights` for the set of families of
 joint eigenvalues of the actual complexified differential that admit
@@ -5407,9 +5418,9 @@ expresses a dominant weight as a sum of the column weights. In even
 full support, use the column with the prescribed sign of the last
 coordinate for the absolute value of that coordinate.
 Use `exists_typeAGrassmannColumnSum` for an equivalent description
-by levels. At level $t$ the coordinates with $|m_i|>2t$ form an
+by levels. At level $`t`$ the coordinates with $`|m_i|>2t`$ form an
 initial interval. Its indicator contributes one column, with the
-final sign chosen from $m$ in every column containing the final
+final sign chosen from $`m`$ in every column containing the final
 coordinate.
 For each column retain the plane indices of the paired exterior
 generator in `exists_coordinatePairWedge_of_equal_exterior_degrees_with_support`.
@@ -5417,7 +5428,7 @@ The coordinate pairs belong to the support of the column, so the
 Grassmannian block splits them. Use the same paired Lie comparison for
 all column degrees. For the block consisting of the first real
 coordinates, the determinant pairing on a generator whose second
-entries are in the block has value $(-1)^d$. Thus either choice of
+entries are in the block has value $`(-1)^d`$. Thus either choice of
 orientation of the paired coordinates gives nonzero evaluation.
 To compare two paired realizations, express the height diagonal as
 the sum of the paired diagonal generators weighted by their heights.
@@ -5440,36 +5451,36 @@ highest-weight uniqueness in the first realization.
 In the canonical even and odd coordinates, use
 `exists_typeAEvenGrassmannWeight_with_smallerOccurrence` and
 `exists_typeAOddGrassmannWeight_with_smallerOccurrence`.
-For a type occurring in the $q$-plane functions, retain the weight
+For a type occurring in the $`q`$-plane functions, retain the weight
 provided by the necessity theorem. Whenever its entries vanish
-after the $q'$th plane, the converse constructs a type at $q'$
+after the $`q'`$th plane, the converse constructs a type at $`q'`$
 with that weight. The actual plane directions are the same in the
 two comparisons because their real tangent matrix entries depend
 only on the ordered plane endpoints. Highest-weight equivalence
-then realizes the original type in the $q'$-plane functions.
+then realizes the original type in the $`q'`$-plane functions.
 In odd dimension use reflection in the unpaired coordinate.
 In even dimension below full support use reflection in the last
 paired plane. The reflection preserves the highest line, and its
 value under an invariant functional determines the orthogonal
 extension. At even full support,
 reflection in the final pair exchanges the two special orthogonal
-highest weights. For dimension $2r+\epsilon$ with $\epsilon=0$ or $1$,
-the $i$th coordinate of the sum of the positive compact roots is
-$2(r-i)+\epsilon$ for $1\le i\le r$. Vogan's norm in Definition 4.8 is
+highest weights. For dimension $`2r+\epsilon`$ with $`\epsilon=0`$ or $`1`$,
+the $`i`$th coordinate of the sum of the positive compact roots is
+$`2(r-i)+\epsilon`$ for $`1\le i\le r`$. Vogan's norm in Definition 4.8 is
 the square of the norm after this shift. The last shift vanishes
 in even dimension, so the two last-coordinate signs give the
 same norm. On nonnegative coordinates the shifted squares are
 strictly increasing. Once the weights of smaller support are
 accounted for in the preceding Grassmannian, the smallest norm
-among weights of support $q$ is attained at the weight with $q$
+among weights of support $`q`$ is attained at the weight with $`q`$
 entries equal to two.
 Use `typeACompactPositiveRootSum` for the explicit sum of the roots
-$e_i+e_j$ and $e_i-e_j$ for $i<j$, together with the $e_i$ in
+$`e_i+e_j`$ and $`e_i-e_j`$ for $`i<j`$, together with the $`e_i`$ in
 odd dimension. In `typeACompactWeightNorm` use the standard
 coordinate quadratic form shifted by this sum. The norm depends
 only on the absolute coordinates on dominant weights. The equality
 case in `typeACompactWeightNorm_exterior_le` determines the
-absolute coordinates of a lowest weight of full support $q$.
+absolute coordinates of a lowest weight of full support $`q`$.
 These are the coordinates of Vogan's Definition 4.8 with the usual
 Euclidean normalization on the rotation weights.
 
@@ -5482,7 +5493,7 @@ irreducibility. Thus the original equivalence intertwines the
 reflection and both determinant cosets.
 If the reflection exchanges two inequivalent special orthogonal
 summands, use `exists_representationEquiv_of_disjoint_reflected_pair`.
-For each orthogonal type, the map $(u,w)\mapsto f(u)+\rho(r)f(w)$
+For each orthogonal type, the map $`(u,w)\mapsto f(u)+\rho(r)f(w)`$
 is injective by disjointness and is surjective because its nonzero
 image is invariant under both determinant cosets. Its restriction
 action is diagonal with the conjugate special orthogonal action
@@ -5490,12 +5501,12 @@ on the second factor, and the reflection exchanges the factors.
 Two such maps for the same special orthogonal type therefore
 produce an orthogonal equivalence.
 
-In odd dimension the determinant of the central matrix $-I$ is
-$-1$. The special orthogonal group and this matrix generate the
-orthogonal group. Every coordinate-block subgroup contains $-I$.
-Centrality identifies every right translate by $-I$ on the quotient
+In odd dimension the determinant of the central matrix $`-I`$ is
+$`-1`$. The special orthogonal group and this matrix generate the
+orthogonal group. Every coordinate-block subgroup contains $`-I`$.
+Centrality identifies every right translate by $`-I`$ on the quotient
 with a left translate by a block element. Thus the functions and each
-embedded type have trivial action of $-I$. Their intertwining maps
+embedded type have trivial action of $`-I`$. Their intertwining maps
 are determined by restriction to the special orthogonal group, and
 the inverse to restriction extends a special orthogonal intertwiner
 uniquely. Use the actual block and determinant subgroups in
@@ -5503,12 +5514,12 @@ uniquely. Use the actual block and determinant subgroups in
 `isIrreducible_typeAOddGrassmannRestriction` and
 `existsUnique_typeAOddGrassmannIntertwiner_of_specialOrthogonal`.
 
-In odd dimension, consider a type in the $q$th Grassmannian
+In odd dimension, consider a type in the $`q`$th Grassmannian
 whose intertwiners into the smooth compact-finite functions vanish
 in the preceding canonical Grassmannian. If its dominant weight has
-a zero among the first $q$ coordinates, the smaller connected
+a zero among the first $`q`$ coordinates, the smaller connected
 occurrence theorem and the odd orthogonal extension give a nonzero
-intertwiner in dimension $q-1$.
+intertwiner in dimension $`q-1`$.
 Evaluation at the identity expresses each special orthogonal function
 as a matrix coefficient. The smooth compact-finite extension theorem
 therefore places each extended coefficient in the required space.
@@ -5516,9 +5527,9 @@ Use `exists_typeAOddGrassmannHighestWeight_of_firstOccurrence` for
 the resulting exact support and shifted norm comparison.
 
 For a reflection in the second real coordinate of one pair, use
-the existing isotropic change $C$. Its two columns in that plane
-are $e_a+\mathrm i e_b$ and $(e_a-\mathrm i e_b)/2$. Thus
-$RC=CD$, where $D$ is the monomial involution switching the pair
+the existing isotropic change $`C`$. Its two columns in that plane
+are $`e_a+\mathrm i e_b`$ and $`(e_a-\mathrm i e_b)/2`$. Thus
+$`RC=CD`$, where $`D`$ is the monomial involution switching the pair
 with coefficients two and one half, and fixing all other coordinates.
 Use `typeAOrthogonalIsotropicChange_reflection` for this equality.
 On paired matrix units the monomial conjugation permutes the indices
@@ -5527,10 +5538,10 @@ and rescales each unit by a nonzero scalar. Use
 matrix identity. This computation retains the two scalars from the
 actual basis normalization.
 
-For the positive root spaces in even dimension $2(r+1)$, use the
+For the positive root spaces in even dimension $`2(r+1)`$, use the
 same paired order as in the canonical Grassmannian. The two
-isotropic labels of the final plane have heights $-1$ and $1$.
-All other heights have absolute value at least $2$. Transposing
+isotropic labels of the final plane have heights $`-1`$ and $`1`$.
+All other heights have absolute value at least $`2`$. Transposing
 these two labels preserves the positive height difference of
 every paired matrix unit except the unit between those labels,
 which vanishes. Record this disjunction in
@@ -5538,12 +5549,12 @@ which vanishes. Record this disjunction in
 This supplies the positive-root comparison for the matrix formula above.
 
 For the differentiated representation, compare exponential lines at
-two real skew tangents represented by matrices $X$ and $Y=gXg^{-1}$
-for an element $g$ of the full orthogonal subgroup. The existing
+two real skew tangents represented by matrices $`X`$ and $`Y=gXg^{-1}`$
+for an element $`g`$ of the full orthogonal subgroup. The existing
 Cayley exponential formula identifies the lines with matrix
 exponentials. Conjugation carries one line to the other. Differentiate
 the corresponding equality of matrix coefficients to obtain
-$d\rho(Y)\rho(g)=\rho(g)d\rho(X)$, assuming smoothness only on the
+$`d\rho(Y)\rho(g)=\rho(g)d\rho(X)`$, assuming smoothness only on the
 special orthogonal group. In `TypeAOrthogonalBlockExponential` call
 the result `typeAOrthogonal_differential_intertwines_conjugation`.
 Reuse the same real tangent coordinates and representation differential
@@ -5551,11 +5562,11 @@ as for the block-invariant functional.
 
 The application to highest weights requires the same isotropic
 equivalence for the block centralizer and for conjugation by the
-reflection. Retain the defining matrix equation $AC=CF(A)$ for
+reflection. Retain the defining matrix equation $`AC=CF(A)`$ for
 that equivalence in `exists_orthogonalIsotropicEvenBlockMatrixLieEquiv`.
 The existing block equivalence follows by forgetting this equation.
 The equation is the one furnished by the conjugation proof for the
-original change of basis $C$.
+original change of basis $`C`$.
 
 For a coordinate reflection, extend the real conjugation identity
 to the complexified representation differential. For the literal
@@ -5578,10 +5589,10 @@ for the intermediate complexification identity and
 witness. The existing conclusions follow from these witnesses by
 forgetting the additional identities.
 
-Let $R$ denote the coordinate reflection, $C$ the paired change
-of basis, and $D$ the corresponding monomial involution. The
-identities $RC=CD$ and $AC=CF(A)$ give
-$(RAR)C=CD F(A)D$. Cancel the invertible matrix $C$ using
+Let $`R`$ denote the coordinate reflection, $`C`$ the paired change
+of basis, and $`D`$ the corresponding monomial involution. The
+identities $`RC=CD`$ and $`AC=CF(A)`$ give
+$`(RAR)C=CD F(A)D`$. Cancel the invertible matrix $`C`$ using
 `orthogonalIsotropicChange_mul_right_cancel`. This transports
 the paired root formula to the literal matrix tangent algebra
 as `typeAIsotropicReflection_conjugate_rootVector`. Apply
@@ -5595,7 +5606,7 @@ For multiplicity one, retain in the even highest-weight construction
 that a block-invariant functional vanishing on the constructed vector
 is zero. Frobenius reciprocity transfers this to evaluation of an
 intertwining map at that vector and the identity of the group.
-The resulting map from the space of intertwiners to $\mathbb C$
+The resulting map from the space of intertwiners to $`\mathbb C`$
 is injective. Use `finrank_typeAEvenGrassmannIntertwiningMap_le_one`
 for both finiteness and the dimension bound, including the case with no
 nonzero intertwiner. This also permits comparison of a connected
@@ -5610,13 +5621,13 @@ identity invariant under that reflection. Record this as
 the scalar on the connected highest-weight line.
 
 For an irreducible orthogonal type in the even Grassmannian
-functions, select an irreducible special orthogonal summand $U$.
-Its reflection $gU$ is special orthogonal irreducible. The sum
-$U+gU$ is invariant under the full group and thus is the original
+functions, select an irreducible special orthogonal summand $`U`$.
+Its reflection $`gU`$ is special orthogonal irreducible. The sum
+$`U+gU`$ is invariant under the full group and thus is the original
 type. The verified reflection of the paired weight distinguishes
 the two summands when the last coordinate is nonzero. When it is
 zero, the connected multiplicity bound applied after restriction
-of Grassmannian functions gives $U=gU$. The nonzero evaluation at
+of Grassmannian functions gives $`U=gU`$. The nonzero evaluation at
 a highest-weight vector then determines the action on that line.
 Use the fixed-vector and disjoint-summand comparisons to identify
 any two orthogonal types with the same absolute weight profile.
@@ -5639,12 +5650,12 @@ and use the positive decomposition. In
 maximality and eigenline statements to this line and to the
 opposite nilpotent subalgebra.
 
-For a connected summand with injective inclusion $j$, transport
+For a connected summand with injective inclusion $`j`$, transport
 conjugation by the coordinate reflection from the determinant
-kernel to the standard special orthogonal group. If $\theta$ is
-this automorphism and $\tau$ is the summand action, then
-$j'(w)=\rho(g)j(w)$ embeds $\tau\circ\theta$ equivariantly.
-Surjectivity of $\theta$ preserves irreducibility. The injective
+kernel to the standard special orthogonal group. If $`\theta`$ is
+this automorphism and $`\tau`$ is the summand action, then
+$`j'(w)=\rho(g)j(w)`$ embeds $`\tau\circ\theta`$ equivariantly.
+Surjectivity of $`\theta`$ preserves irreducibility. The injective
 map gives smoothness of the reflected representation. Apply
 complexified naturality to both embeddings and obtain the reflected
 highest-weight identities for the original vector in the conjugated
@@ -5714,7 +5725,7 @@ The occurrence argument applies to every target degree containing the
 support of the connected highest weight. In even dimension require also
 that the final coordinate vanish, so that the connected inclusion is
 bijective and the reflection fixes the highest-weight vector. In odd
-dimension the central element $-I$ acts trivially and the connected
+dimension the central element $`-I`$ acts trivially and the connected
 occurrence extends without this condition. Keep the canonical
 highest-weight witnesses and the transfer of the original orthogonal
 type together in `exists_typeAEvenGrassmannWeight_with_orthogonalOccurrence`
@@ -5861,25 +5872,25 @@ pairing remains nonzero in this orientation by the existing
 `typeAExteriorBlockPairing_coordinatePairWedge_ne_zero_of_second`.
 Use the same coinduction proof from the nonzero block pairing and the
 same quotient projection for either orientation of the pairs.
-For $2q<n$, combine the supported Cayley highest-weight construction
+For $`2q<n`$, combine the supported Cayley highest-weight construction
 with irreducibility of the full orbit when its connected span is
-irreducible. The block of degree $q$ consists of the first $q$
-negative coordinates in the paired order, and that of degree $q-1$
-consists of the first $q-1$. Thus the negative endpoint of each
+irreducible. The block of degree $`q`$ consists of the first $`q`$
+negative coordinates in the paired order, and that of degree $`q-1`$
+consists of the first $`q-1`$. Thus the negative endpoint of each
 supporting plane lies in the upper block and the positive endpoint lies
 outside. Retain the original highest-weight and positive-root
 identities in `exists_typeAExteriorGrassmannQuotient_of_pairedPlanes_of_lt`
 in the module `TypeAPairedExteriorGrassmannQuotient`.
 For the middle-degree exterior orbit, its two connected summands are
-constructed with the full matrix comparison. Write $D$ for the
-complexification of the Cayley differential and $F$ for conjugation
+constructed with the full matrix comparison. Write $`D`$ for the
+complexification of the Cayley differential and $`F`$ for conjugation
 by the paired change of basis. Retain the entry formula
-$D(z\otimes X)_{ij}=z(2X)_{ij}$ through the paired rotation theorem
+$`D(z\otimes X)_{ij}=z(2X)_{ij}`$ through the paired rotation theorem
 and the supported exterior highest-weight theorem. The former
 statements follow by forgetting the entry formula. Use the existing
-matrix identity for $F$ and the final-plane reflection theorem.
+matrix identity for $`F`$ and the final-plane reflection theorem.
 In canonical even coordinates the two highest weights are
-$(2,\ldots,2,2)$ and $(2,\ldots,2,-2)$. Naturality of the differential
+$`(2,\ldots,2,2)`$ and $`(2,\ldots,2,-2)`$. Naturality of the differential
 and uniqueness of the paired highest weight imply inequivalence.
 Use `typeAEvenExteriorOrbit_reflected_of_nonzero_last` in
 `TypeAEvenExteriorOrbitReflection` for the comparison of connected
@@ -5897,9 +5908,9 @@ subspace therefore contains one summand and hence both. Use
 `OrthogonalReflectedIrreducibility` for this implication.
 For uniqueness of the smallest quotient type in odd dimension,
 compare the two restricted highest-weight representations.
-The central element $-I$ acts trivially on every constituent of the
-Grassmannian functions. Since $\operatorname{O}(2r+1)$ is generated
-by $-I$ and $\operatorname{SO}(2r+1)$, a connected equivalence of such
+The central element $`-I`$ acts trivially on every constituent of the
+Grassmannian functions. Since $`\mathrm{O}(2r+1)`$ is generated
+by $`-I`$ and $`\mathrm{SO}(2r+1)`$, a connected equivalence of such
 types is also a full orthogonal equivalence. Use
 `typeAOddGrassmannEquiv_of_specialOrthogonalEquiv`.
 Use `exists_typeAOddGrassmannOrthogonalEquiv_of_matching_weights`
@@ -5911,7 +5922,7 @@ paired exterior occurrence below half the dimension to the odd
 coordinate set with its single fixed coordinate. On the full exterior
 orbit restrict the ambient differentiated action along the orbit
 inclusion. The exterior generator gives the highest weight
-$(2^q,0,\ldots,0)$ for the connected restriction. Use the actual
+$`(2^q,0,\ldots,0)`$ for the connected restriction. Use the actual
 successive quotient norm bound for a competing type. Equality
 identifies its paired weight with that of the exterior generator.
 Lift both quotient occurrences to the upper Grassmannian and apply
@@ -5929,23 +5940,23 @@ Restrict the ambient exterior action to the connected orbit of its
 generator, and retain the matrix comparison on this exterior summand
 using its upper Grassmannian occurrence. Uniqueness of the paired
 highest weight identifies the matrix comparison's weight with
-$(2^q,0,\ldots,0)$. The shifted norm bound on the competing summand
+$`(2^q,0,\ldots,0)`$. The shifted norm bound on the competing summand
 gives equality of the absolute coordinates. Dominance gives equality
 before the final coordinate. The even orthogonal profile comparison
 identifies the full types. Use `exists_typeAEvenExteriorLowestGrassmannType`.
-For the type A real rank-one parameter $\nu>0$, use the real powers
-of $\sin t$ on $[0,\pi]$ in the compact integral. For $s>-1$ the
-integrand $\sin(t)^s$ is integrable. For $-1<s<0$, on the first
-half compare $\sin t$ with $2t/\pi$ and reflect the second half.
+For the type A real rank-one parameter $`\nu>0`$, use the real powers
+of $`\sin t`$ on $`[0,\pi]`$ in the compact integral. For $`s>-1`$ the
+integrand $`\sin(t)^s`$ is integrable. For $`-1<s<0`$, on the first
+half compare $`\sin t`$ with $`2t/\pi`$ and reflect the second half.
 Apply the fundamental theorem of calculus to
-$\sin(t)^\nu\cos t$ on the closed interval, using the derivative
+$`\sin(t)^\nu\cos t`$ on the closed interval, using the derivative
 on its interior. This gives the recurrence of the real sine
-moments, and $\cos(2t)=1-2\sin^2t$ gives the coefficient in
+moments, and $`\cos(2t)=1-2\sin^2t`$ gives the coefficient in
 rotation weight two. Record these assertions in
 `TypeARealRankOneSineMoments`.
-For a continuously differentiable complex-valued function $F$,
-apply the same calculation to $2\sin(t)^\nu\cos(t)F(t)$
-and $\sin(t)^{\nu+1}F(t)$. Use the product rule on the open
+For a continuously differentiable complex-valued function $`F`$,
+apply the same calculation to $`2\sin(t)^\nu\cos(t)F(t)`$
+and $`\sin(t)^{\nu+1}F(t)`$. Use the product rule on the open
 interval and the integrability of the real sine moment times each
 continuous factor. The two zero endpoint terms give
 `realSineKernel_cartan_integral` and `realSineKernel_root_integral`.
@@ -5959,7 +5970,7 @@ continuous kernels, and use
 for the integrable kernels. For the real sine kernel, signed
 conjugation by an element of the inducing intersection gives either
 the original integral or its reflected integral. Periodicity by
-$\pi$ and symmetry of the kernel under $t\mapsto\pi-t$
+$`\pi`$ and symmetry of the kernel under $`t\mapsto\pi-t`$
 identify these integrals. This gives
 `exists_compact_realSineKernel_intertwiner` on the original
 smooth compact-finite inducing space.
@@ -5968,7 +5979,7 @@ adjoint and inducing differential formulas from the two scalar
 covariance identities. Retain the original even-sine theorem
 by specializing to its integral exponent. For the real sine
 kernel use the verified real covariance identities and the
-normalized Cartan exponent $\nu+1$. This yields
+normalized Cartan exponent $`\nu+1`$. This yields
 `original_principalSeries_realSineKernel_cartan_and_upper`.
 Transport the compact real sine convolution to the original normalized
 scalar principal-series spaces by the same restriction equivalences
@@ -5989,20 +6000,20 @@ each strictly positive real coroot value the resulting operator
 intertwines the full complexified Lie actions on the original
 normalized scalar principal-series spaces. Use
 `exists_original_simple_root_real_integral_lie_intertwiner`.
-On a representation decomposed into rotation weights $0,2,-2$,
+On a representation decomposed into rotation weights $`0,2,-2`$,
 use the same compact spectral comparison for any integrable kernel
 whose zero-weight coefficient and common weight-two coefficient
-are nonzero. Apply this to the real sine kernel for $\nu>0$ with
-$\nu\ne1$ to obtain
+are nonzero. Apply this to the real sine kernel for $`\nu>0`$ with
+$`\nu\ne1`$ to obtain
 `bijective_realSineKernel_convolution_of_level_two`.
-For the spherical compact multiplicity space, let $K$ be the
-compact group, $C$ the inducing intersection, and $V$ the compact
+For the spherical compact multiplicity space, let $`K`$ be the
+compact group, $`C`$ the inducing intersection, and $`V`$ the compact
 representation. Evaluation at the identity embeds
-$\operatorname{Hom}_K(V,P)$ into $V^*$, where $P$ is the smooth
-compact-finite scalar representation on $C\backslash K$. The half-turn
-in $C$ annihilates evaluation on the odd rotation weights. Hence a
+$`\mathrm{Hom}_K(V,P)`$ into $`V^*`$, where $`P`$ is the smooth
+compact-finite scalar representation on $`C\backslash K`$. The half-turn
+in $`C`$ annihilates evaluation on the odd rotation weights. Hence a
 compact intertwiner given by a scalar kernel induces a bijection
-whenever its coefficients at $0,2,-2$ are nonzero. Specialize to
+whenever its coefficients at $`0,2,-2`$ are nonzero. Specialize to
 the positive real sine kernel and transport through the existing
 common compact realization of the two normalized principal series.
 Use `compact_kernel_bijective_on_level_two`,
@@ -6010,25 +6021,25 @@ Use `compact_kernel_bijective_on_level_two`,
 `original_principalSeries_level_two_bijective_of_real_compact_integral`.
 The positive odd integral statements are retained as specializations.
 For the type A Casimir use the real matrix Lie algebra and its actual
-matrix units $E_{ij}$. The trace form pairs $E_{ij}$ with $E_{ji}$, so
-the quadratic element is $\sum_{i,j}E_{ij}E_{ji}$ in the universal
-enveloping algebra. For an evaluation functional $\ell$ that annihilates
-the upper triangular nilradical and has diagonal character $a_i$, its
+matrix units $`E_{ij}`$. The trace form pairs $`E_{ij}`$ with $`E_{ji}`$, so
+the quadratic element is $`\sum_{i,j}E_{ij}E_{ji}`$ in the universal
+enveloping algebra. For an evaluation functional $`\ell`$ that annihilates
+the upper triangular nilradical and has diagonal character $`a_i`$, its
 value on the quadratic element is
-$\bigl(\sum_i a_i^2-\sum_{i<j}(a_i-a_j)\bigr)\ell$. Use
+$`\bigl(\sum_i a_i^2-\sum_{i<j}(a_i-a_j)\bigr)\ell`$. Use
 `typeAMatrixCasimir` and `typeAMatrixCasimir_evaluation` in
 `TypeAMatrixCasimir.lean`. The shift is the half-sum of the positive
-roots $e_i-e_j$. Its identification with the inducing differential
+roots $`e_i-e_j`$. Its identification with the inducing differential
 and propagation from evaluation to the spherical constituent are
 separate assertions about the original principal series.
 Define `typeAPositiveRootHalfSum` by the half-sum of the diagonal
-coordinates of the roots $e_i-e_j$ for $i<j$. Reindex the sum of the
-negative terms by interchanging $i,j$. Substitution of
-$a_i=\lambda_i+\rho_i$ in the evaluation formula then gives
-$\sum_i(\lambda_i^2-\rho_i^2)$. Use
+coordinates of the roots $`e_i-e_j`$ for $`i<j`$. Reindex the sum of the
+negative terms by interchanging $`i,j`$. Substitution of
+$`a_i=\lambda_i+\rho_i`$ in the evaluation formula then gives
+$`\sum_i(\lambda_i^2-\rho_i^2)`$. Use
 `typeAMatrixCasimir_evaluation_of_normalized_diagonal`.
-For centrality compute $[X,E_{ij}]=\sum_k X_{ki}E_{kj}-\sum_k X_{jk}E_{ik}$.
-The commutator with $E_{ij}E_{ji}$ expands into two such terms by the
+For centrality compute $`[X,E_{ij}]=\sum_k X_{ki}E_{kj}-\sum_k X_{jk}E_{ik}`$.
+The commutator with $`E_{ij}E_{ji}`$ expands into two such terms by the
 Leibniz identity. Summing and exchanging the dummy indices cancels the
 four resulting sums in pairs. Apply Tau Ceti's characterization of the
 center by commutation with the canonical Lie generators. The declaration
@@ -6044,23 +6055,23 @@ when the inducing subgroup and the connected acting subgroup multiply
 onto the group. The earlier complex infinitesimal-character theorem
 follows by applying this statement to each central element.
 For the type A Borel evaluation, take the curve with underlying matrix
-$I+a(t)E_{ij}$ for $i\leq j$, where $a(t)=e^t-1$ if $i=j$ and
-$a(t)=t$ otherwise. Its determinant is $e^t$ or $1$, so the curve
+$`I+a(t)E_{ij}`$ for $`i\leq j`$, where $`a(t)=e^t-1`$ if $`i=j`$ and
+$`a(t)=t`$ otherwise. Its determinant is $`e^t`$ or $`1`$, so the curve
 lies in the actual upper triangular units. Its derivative at zero in
-matrix coordinates is $E_{ij}$. The diagonal logarithm of the curve
-is $t e_i$ in the first case and zero in the second. Differentiate
+matrix coordinates is $`E_{ij}`$. The diagonal logarithm of the curve
+is $`t e_i`$ in the first case and zero in the second. Differentiate
 left covariance at the identity with the same inducing representation.
 Use `typeASphericalDifferentiatedAction_matrixUnit_identity`.
 In the type A spherical principal series take the actual finite set of
-positive roots $e_i-e_j$ for $i<j$. Evaluation on the coordinate vectors
+positive roots $`e_i-e_j`$ for $`i<j`$. Evaluation on the coordinate vectors
 identifies the ordered pair defining each root and proves that the
 finite sum counts each root once. Take the real inducing parameter
-with coordinates $\lambda_i$, so that the character on a diagonal
-matrix unit is $\lambda_i+\rho_i$. Use `typeAMatrixPositiveRoots` and
+with coordinates $`\lambda_i`$, so that the character on a diagonal
+matrix unit is $`\lambda_i+\rho_i`$. Use `typeAMatrixPositiveRoots` and
 `typeAMatrixPositiveRoots_halfSum_coordinate`.
 Define the real matrix action on the actual smooth compact-finite
 principal series by applying the existing complexified differential to
-$1\otimes E^{-1}(X)$, where $E$ is the Lie equivalence for the units of
+$`1\otimes E^{-1}(X)`$, where $`E`$ is the Lie equivalence for the units of
 the matrix algebra. Its enveloping action extends the matrix action.
 If a connected subgroup and the upper triangular subgroup multiply onto
 the general linear group, the matrix-unit evaluation and the fixed
@@ -6069,7 +6080,7 @@ space. Use `typeASphericalMatrixLieAction` and
 `typeASphericalCasimir_scalar_of_connected`.
 For the actual orthogonal compact group, move the coordinate reflection
 into the upper triangular factor when the orthogonal factor has determinant
-$-1$. This gives the required factorization through the special orthogonal
+$`-1`$. This gives the required factorization through the special orthogonal
 group. Restriction of compact finiteness puts each original orthogonal-finite
 inducing vector in the smooth special-orthogonal-finite space with the same
 underlying function. Its real matrix differentials agree pointwise, so the
@@ -6078,7 +6089,7 @@ quadratic Casimir scalar transfers. Use
 `typeASphericalCasimir_scalar_orthogonal`.
 The joint action algebra of the original orthogonal-finite principal
 series is a subalgebra of its complex-linear endomorphisms. Its element
-$\sum_{i,j}d(E_{ij})d(E_{ji})$ equals the scalar algebra-map element by
+$`\sum_{i,j}d(E_{ij})d(E_{ji})`$ equals the scalar algebra-map element by
 the Casimir formula on the original induced space. It therefore acts
 by that scalar on every compatible module for the joint action algebra,
 including the distinguished spherical subquotient. Use
@@ -6086,10 +6097,10 @@ including the distinguished spherical subquotient. Use
 In Vogan's two-block comparison, record the real inducing coordinates
 with their original labels and retain the order within each subsequence.
 For a weakly decreasing sequence with interblock differences different
-from $\pm1$, only interchange adjacent coordinates in the order second
+from $`\pm1`$, only interchange adjacent coordinates in the order second
 block followed by first block. Each interchange crosses a pair that
 had the same order in the original sequence, so its coroot value is
-nonnegative and different from $1$. Use
+nonnegative and different from $`1`$. Use
 `typeAParabolicAdjacentInterchange` and
 `typeAParabolicAdjacentInterchange_separate`. These assertions concern
 the ordered coordinates in the composition of simple-root intertwiners.
@@ -6103,18 +6114,18 @@ preserves the normalized spherical vector, and induces a bijection on
 every specified level-two multiplicity space on which each factor
 induces a bijection. Use `typeAParabolicIntertwiner_of_adjacent`.
 For the middle image in the two-block comparison, smooth compact
-lifting identifies $\operatorname{Hom}_K(V,\operatorname{im}T)$ with
-the range of postcomposition by $T$. If $B$ is the middle map, the
-surjectivity of postcomposition by $A$ and injectivity of postcomposition
-by $C$ identify these ranges for $B$ and $CBA$. Use
+lifting identifies $`\mathrm{Hom}_K(V,\mathrm{im}T)`$ with
+the range of postcomposition by $`T`$. If $`B`$ is the middle map, the
+surjectivity of postcomposition by $`A`$ and injectivity of postcomposition
+by $`C`$ identify these ranges for $`B`$ and $`CBA`$. Use
 `intertwiningMap_equiv_postcompRange_of_smoothLocallyFinite` and
 `typeACompactMultiplicity_range_composition`.
 
 The independent realization of the triangular and orthogonal factors
 in the general linear group is in the reference edition. It uses the
 units of the upper triangular matrix algebra. The differential of
-the split logarithm at the identity sends $X$ to $(X_{ii})_i$, since
-the derivative of $\log |x|$ at $1$ is $1$.
+the split logarithm at the identity sends $`X`$ to $`(X_{ii})_i`$, since
+the derivative of $`\log |x|`$ at $`1`$ is $`1`$.
 
 For the general linear diagonal Cartan, use the subalgebra of diagonal
 matrices in the full matrix Lie algebra. The diagonal coordinate map
@@ -6130,10 +6141,10 @@ Lie algebra. Use `typeAMatrixDiagonalCartan`,
 `isTriangularizable_typeAMatrixDiagonalCartan_comap`.
 For the transported diagonal Cartan of the full matrix Lie algebra,
 characterize the existing generalized weight space entry by entry.
-At a nonzero $(i,j)$ entry, a power of the shifted adjoint action
-can vanish only when the weight is the difference of the $i$th and
-$j$th diagonal coordinates. Conversely, matrices with that support
-are ordinary weight vectors. For $i\ne j$ the matrix unit establishes
+At a nonzero $`(i,j)`$ entry, a power of the shifted adjoint action
+can vanish only when the weight is the difference of the $`i`$th and
+$`j`$th diagonal coordinates. Conversely, matrices with that support
+are ordinary weight vectors. For $`i\ne j`$ the matrix unit establishes
 existence of the corresponding root, and evaluation on diagonal
 matrix units distinguishes the ordered pairs. Use
 `mem_typeAMatrixDiagonal_genWeightSpace_iff`,
@@ -6163,7 +6174,7 @@ differential of the triangular logarithm. Use
 `mfderiv_typeAUpperTriangularLog_cartan`.
 For the rank-one reflection on a real inducing parameter, use
 the existing linear character determined by its coordinate values.
-Its value at the diagonal coroot $e_i-e_j$ is the difference of
+Its value at the diagonal coroot $`e_i-e_j`$ is the difference of
 the two inducing coordinates. Subtracting this value times the
 coordinate root form interchanges those two coordinates. Use
 `typeAMatrixParameter_coroot` and
@@ -6182,48 +6193,48 @@ Use `typeAGeneralLinearPlaneInclusion` and
 For a root of the original general linear Cartan, choose the ordered
 coordinates supplied by the verified root classification, and take the
 original rank-one block on those coordinates. Its differential sends
-the upper generator to $E_{ij}$ and the diagonal generator to
-$E_{ii}-E_{jj}$. The former lies in the ordinary root weight space,
+the upper generator to $`E_{ij}`$ and the diagonal generator to
+$`E_{ii}-E_{jj}`$. The former lies in the ordinary root weight space,
 the latter in the original Cartan, and the block commutes with
 negative transpose. The same block supplies the original normalized
 compact rotation. Use `exists_typeAGeneralLinearRootData`.
 For centrality of the solvable radical of the full matrix Lie algebra,
-use the existing Lie ideals and derived series. For $i\ne j$, write
-$P_i=E_{ii}$ and $Y=[P_i,[P_j,X]]$. The sum $Y+[P_i,Y]$ is
-$-2X_{ij}E_{ij}$. A solvable ideal containing $E_{ij}$ would also
-contain $E_{ji}$ and $E_{ii}-E_{jj}$, and all three would lie in
+use the existing Lie ideals and derived series. For $`i\ne j`$, write
+$`P_i=E_{ii}`$ and $`Y=[P_i,[P_j,X]]`$. The sum $`Y+[P_i,Y]`$ is
+$`-2X_{ij}E_{ij}`$. A solvable ideal containing $`E_{ij}`$ would also
+contain $`E_{ji}`$ and $`E_{ii}-E_{jj}`$, and all three would lie in
 every term of its derived series. Hence each element of the radical
 is diagonal. Its bracket with each matrix unit forces equal
 diagonal entries. Carry the argument through the given Lie
 equivalence to obtain `typeAMatrix_hasCentralRadical_of_lieEquiv`.
-Under the diagonal coordinate equivalence, the root form for $(i,j)$
+Under the diagonal coordinate equivalence, the root form for $`(i,j)`$
 becomes the difference of coordinate projections and the diagonal
 coroot becomes the difference of the coordinate vectors. Identify
 the image of the actual positive-root set with the finite set of
 coordinate root forms used in normalized scalar induction. Use
 `typeAMatrixRoot_comp_coordinates`, `typeAMatrixCoordinates_coroot`,
 and `typeAMatrixPositiveRoots_eq_image`.
-For consecutive coordinates $i<j$, specialize the original positive real
+For consecutive coordinates $`i<j`$, specialize the original positive real
 simple-root integral to the actual upper triangular and orthogonal
 subgroups of the real general linear group. Use the normalized block
-on $(i,j)$, the diagonal logarithm, and the trivial inducing action of
+on $`(i,j)`$, the diagonal logarithm, and the trivial inducing action of
 the finite sign intersection. Identify the positive-root set by the
 diagonal coordinate equivalence, and identify the target parameter by
 the coordinate transposition. The level-two comparison applies to this
-same map for $\lambda_i-\lambda_j\ne 1$. Use
+same map for $`\lambda_i-\lambda_j\ne 1`$. Use
 `exists_typeASphericalAdjacentIntertwiner` in
 `TypeASphericalAdjacentIntertwiner.lean`. The ordered root coordinates
 are unique by `typeAMatrixDiagonal_difference_pair_eq`.
-For a list of $n$ coordinate labels, read its real parameters in order
-as a function on $\operatorname{Fin}(n)$. The parameters outside the
+For a list of $`n`$ coordinate labels, read its real parameters in order
+as a function on $`\mathrm{Fin}(n)`$. The parameters outside the
 list are defined to be zero, and the interblock comparison uses lists
-of length $n$. An admissible interchange gives a transposition of
+of length $`n`$. An admissible interchange gives a transposition of
 consecutive positions, with nonnegative coroot value different from
 one. Its value is the difference of the two exchanged label
 parameters. Use `typeAListInducingCoordinates` and
 `typeAParabolicAdjacentInterchange_inducingCoordinates` in
 `TypeAParabolicCoordinateInterchanges.lean`.
-For a sequence of admissible interchanges on lists of length $n$, use
+For a sequence of admissible interchanges on lists of length $`n`$, use
 the actual normalized scalar principal series at the initial and final
 coordinate parameters. Each step with positive coroot value is the
 original adjacent simple-root integral divided by its spherical
@@ -6248,7 +6259,7 @@ kernel. Use `isClopen_posSemidef_of_continuous_of_rank_eq` and
 `HermitianPositivityConstantRank.lean`.
 For continuity of the rank-one factors on the spherical level-two
 multiplicities, use the exact normalized sine integral on the three
-rotation weights $0,2,-2$. Evaluation at angles $0$ and $\pi/2$
+rotation weights $`0,2,-2`$. Evaluation at angles $`0`$ and $`\pi/2`$
 determines this integral through the two Fourier coefficients already
 proved. The resulting rational expression extends continuously to
 coroot value zero and equals evaluation at zero there. Use
@@ -6257,7 +6268,7 @@ coroot value zero and equals evaluation at zero there. Use
 For a smooth finite-dimensional compact type of level at most two
 under a periodic rotation, a linear functional invariant under the
 half-turn annihilates the odd rotation weights. Each of its rotation
-coefficients is a linear combination of weights $0,2,-2$. Apply the
+coefficients is a linear combination of weights $`0,2,-2`$. Apply the
 normalized scalar formula to that coefficient. Use
 `realSineKernel_normalized_integral_of_periodicLevelTwo` in
 `TypeALevelTwoCompactIntertwiner.lean`. An evaluation functional on a
@@ -6267,9 +6278,9 @@ Apply this equality to the compact integral itself through evaluation
 at the identity on the spherical compact multiplicity space. Use
 `compact_realSineKernel_normalized_comp_eval_of_levelTwo`.
 On the parameter-independent compact multiplicity space, take the
-normalized integral at coroot value one, denoted by $L_1$.
-The continuous normalized family at $s\geq 0$ is
-$((1-s)I+2sL_1)/(1+s)$. The evaluation identity for positive $s$
+normalized integral at coroot value one, denoted by $`L_1`$.
+The continuous normalized family at $`s\geq 0`$ is
+$`((1-s)I+2sL_1)/(1+s)`$. The evaluation identity for positive $`s`$
 identifies this family with each normalized kernel operator,
 since evaluation on every argument at the identity determines a
 compact intertwining map. Its value at zero is the identity.
@@ -6311,9 +6322,9 @@ equality subspace is stable under each of the source actions.
 Use `eq_jointIntertwiners_of_eq_on_cyclic_type` to compare a
 two-block composition with the normalized long operator.
 For the signed-square expression take the skew matrices
-$(E_{ij}-E_{ji})/\sqrt{2}$ for $i<j$, and the symmetric matrices
-$E_{ii}$ and $(E_{ij}+E_{ji})/\sqrt{2}$. The difference of the two
-squares for each unordered pair is $E_{ij}E_{ji}+E_{ji}E_{ij}$ in
+$`(E_{ij}-E_{ji})/\sqrt{2}`$ for $`i<j`$, and the symmetric matrices
+$`E_{ii}`$ and $`(E_{ij}+E_{ji})/\sqrt{2}`$. The difference of the two
+squares for each unordered pair is $`E_{ij}E_{ji}+E_{ji}E_{ij}`$ in
 the enveloping algebra. Use `typeAMatrixCasimir_eq_cartanSignedQuadraticElement`
 to identify this element with the input of the spherical sign argument.
 In the even least-norm comparison, retain the Cayley matrix
@@ -6340,9 +6351,9 @@ exchanged by reflection. Use
 `isIrreducible_typeAOrthogonalExteriorOrbit_of_lt` and
 `isIrreducible_typeAOrthogonalExteriorOrbit_of_reflectedConnected`
 in `TypeAOrthogonalExteriorIrreducible`.
-An irreducible orthogonal exterior orbit of degree $q$ embeds in the
+An irreducible orthogonal exterior orbit of degree $`q`$ embeds in the
 actual quotient if its pairs are split by the higher block and the
-lower block has fewer than $q$ coordinates. The higher occurrence is
+lower block has fewer than $`q`$ coordinates. The higher occurrence is
 given by the exterior block pairing, and the lower vanishing is given
 by the exterior block vanishing theorem. The quotient projection of
 the higher occurrence is injective by irreducibility and lower
@@ -6351,15 +6362,15 @@ absence. Use `injective_quotient_range_comp_of_absent` and
 
 For the exceptional positive odd parameters in the proof of Vogan's
 Lemma 13.3, compute the three relevant Fourier coefficients of the
-actual compact kernel $\sin(t)^{2m}$ before the invertible quarter
+actual compact kernel $`\sin(t)^{2m}`$ before the invertible quarter
 rotation. The coefficient at weight zero is its mass. At weights
-$2$ and $-2$ the coefficient is $-m/(m+1)$ times that mass. Use
+$`2`$ and $`-2`$ the coefficient is $`-m/(m+1)`$ times that mass. Use
 `evenSineKernel_weight_two_integrals` for the scalar calculation and
 `bijective_evenSineKernel_convolution_of_level_two` on a compact
-type whose circle restriction has weights in $\{0,2,-2\}$.
+type whose circle restriction has weights in $`\lbrace0,2,-2\rbrace`$.
 The coefficient calculation uses the existing Cartan integral at
-the constant function and the reflection $t\mapsto\pi-t$.
-This treats the exceptional integral parameters $2m+1>1$ before
+the constant function and the reflection $`t\mapsto\pi-t`$.
+This treats the exceptional integral parameters $`2m+1>1`$ before
 induction from the corresponding rank-one subgroup.
 For the compact action of this integral on multiplicities, use
 the existing compact kernel on the smooth compact-finite coinduction
@@ -6398,13 +6409,13 @@ Hermitian invariance.
 
 ### Lemma 12.1: cofactor coordinates on the real special linear group
 
-Fix a coordinate $j$ in a nonempty finite set $J$. Use the inherited
+Fix a coordinate $`j`$ in a nonempty finite set $`J`$. Use the inherited
 topology of the determinant-one matrix group and the real vector space
-of matrices with $(j,j)$-entry zero. Let $c_j(A)$ be the determinant
-obtained by replacing row $j$ of $A$ by the $j$th standard row. On
-the open set where $c_j(A)\ne0$, project by setting $A_{jj}$ to zero.
-If $B_{jj}=0$, recover the determinant-one matrix by adding
-$(1-\det B)c_j(B)^{-1}E_{jj}$. Expansion in row $j$ proves the two
+of matrices with $`(j,j)`$-entry zero. Let $`c_j(A)`$ be the determinant
+obtained by replacing row $`j`$ of $`A`$ by the $`j`$th standard row. On
+the open set where $`c_j(A)\ne0`$, project by setting $`A_{jj}`$ to zero.
+If $`B_{jj}=0`$, recover the determinant-one matrix by adding
+$`(1-\det B)c_j(B)^{-1}E_{jj}`$. Expansion in row $`j`$ proves the two
 formulas are inverse on their open domains. Use
 `specialLinearCofactorChart` for this open partial homeomorphism and
 its left translates to cover the group.
@@ -6419,34 +6430,34 @@ homomorphisms through their actual differentials.
 
 ### Lemma 10.9: exterior degrees in the split odd orthogonal group
 
-Index the first compact orthogonal factor by a finite set $J$ together
-with one additional coordinate. Index the second factor by $J$. On a
+Index the first compact orthogonal factor by a finite set $`J`$ together
+with one additional coordinate. Index the second factor by $`J`$. On a
 pair of coordinate wedges the compact diagonal sign subgroup acts by
 the product of the two subset characters, with the additional coordinate
 contributing the trivial character. Removing that coordinate from the
 first subset reduces the condition for a trivial character to equality
-or complementation of the two subsets in $J$. In the complementary
+or complementation of the two subsets in $`J`$. In the complementary
 case, including the additional coordinate would give a sum of the
-exterior degrees equal to $|J|+1$. The two bounds
-$2r\le |J|+1$ and $2s\le |J|$ imply $r+s\le |J|$, so complementation
+exterior degrees equal to $`|J|+1`$. The two bounds
+$`2r\le |J|+1`$ and $`2s\le |J|`$ imply $`r+s\le |J|`$, so complementation
 is possible only when the additional coordinate is omitted. Use
 `typeB_exteriorDegrees_of_trivial_sign_character` for the degree
 calculation.
 
 ### Lemma 10.9: normalizing the split directions in the compact orthogonal product
 
-Let $e\colon J\hookrightarrow T$ include the coordinates of the second
+Let $`e\colon J\hookrightarrow T`$ include the coordinates of the second
 orthogonal factor into those of the first. The split diagonal
-directions are the rectangular matrices $D_t$ with entries
-$(D_t)_{e(j),j}=t_j$ and all other entries zero. For real orthogonal
-matrices $P$ and $Q$ in the two factors, the action is
-$D_t\mapsto P D_t Q^{\mathsf T}$. Preservation of these directions
-forces the shared columns of $P$ and $Q$ to be signed coordinate
-vectors for the same permutation. Indeed for each $j$ the image of
-$D_{1_{\{j\}}}$ has entries $P_{a,e(j)}Q_{b,j}$. Choose a nonzero entry
-$Q_{b,j}$. The image can have nonzero entries only at $(e(k),k)$,
-so the $e(j)$th column of $P$ is supported at $e(b)$. Orthogonality
-then forces the $j$th column of $Q$ to be supported at $b$. The
+directions are the rectangular matrices $`D_t`$ with entries
+$`(D_t)_{e(j),j}=t_j`$ and all other entries zero. For real orthogonal
+matrices $`P`$ and $`Q`$ in the two factors, the action is
+$`D_t\mapsto P D_t Q^{\mathsf T}`$. Preservation of these directions
+forces the shared columns of $`P`$ and $`Q`$ to be signed coordinate
+vectors for the same permutation. Indeed for each $`j`$ the image of
+$`D_{1_{\lbrace j\rbrace}}`$ has entries $`P_{a,e(j)}Q_{b,j}`$. Choose a nonzero entry
+$`Q_{b,j}`$. The image can have nonzero entries only at $`(e(k),k)`$,
+so the $`e(j)`$th column of $`P`$ is supported at $`e(b)`$. Orthogonality
+then forces the $`j`$th column of $`Q`$ to be supported at $`b`$. The
 orthogonality of distinct columns gives a permutation, and the
 column norms give the signs. Conversely such columns preserve
 the split directions. Use `orthogonalProduct_preserves_splitDiagonal_iff`.
@@ -6457,7 +6468,7 @@ Their product is one, so the coefficient on the permuted diagonal
 tensor is the product, over the original subset, of the two column
 signs. Use `exteriorTensor_signedPair_diagonal` for this action.
 
-For the equal orthogonal product in degrees $k,k$ with $2k\ne n$,
+For the equal orthogonal product in degrees $`k,k`$ with $`2k\ne n`$,
 the kernel of the signed action consists of pairs of the same
 determinant-one diagonal signs. The exterior tensor sign criterion
 excludes complementary indices away from the middle degree, so the
@@ -6493,9 +6504,9 @@ eigenvalues.
 For the spherical multiplicity, take the contragredient of the
 fixed-vector equivalence. The even signed subset representation preserves
 the coordinate bilinear form. Complementation is self-adjoint for this
-form. On its eigenspace of eigenvalue $t$ with $t^2=1$, the restriction
+form. On its eigenspace of eigenvalue $`t`$ with $`t^2=1`$, the restriction
 of the form is nondegenerate, as is seen by projecting arbitrary vectors
-with $(1+tT)/2$, where $T$ denotes complementation. Use
+with $`(1+tT)/2`$, where $`T`$ denotes complementation. Use
 `evenSignedSubsetEigenspaceSelfDual` for the resulting contragredient
 equivalence and `typeDMiddleHodgeSphericalEquiv` for its application to
 the spherical multiplicity.
@@ -6508,8 +6519,8 @@ compact split Weyl action consists of simultaneous determinant-one
 diagonal signs on the shared coordinates, with sign one on the
 additional coordinate. Use the induced diagonal characters on
 each exterior factor to test fixed tensors. For a pair of exterior
-basis indices $(S,T)$, the resulting character depends only on the
-inverse image of $S$ under the shared-coordinate inclusion and on $T$.
+basis indices $`(S,T)`$, the resulting character depends only on the
+inverse image of $`S`$ under the shared-coordinate inclusion and on $`T`$.
 Its restriction is trivial precisely when these two subsets are equal
 or complementary. Apply `typeB_exteriorDegrees_of_trivial_sign_character`
 to the nonzero fixed coordinates in the allowed range of degrees.
@@ -6538,14 +6549,14 @@ At the joint maximal degrees, use the Hodge operator on the
 even-dimensional factor. In `typeBExteriorHodge`, this is the
 right factor when the shared coordinate set has even cardinality,
 and the left factor when it has odd cardinality. The square of
-this operator is $(-1)^r$ in both cases, where $r$ is the left
+this operator is $`(-1)^r`$ in both cases, where $`r`$ is the left
 exterior degree at the joint maximum. It commutes with the compact
 normalizer and therefore defines `typeBMiddleHodgeSubrepresentation`
 for each eigenvalue. The Hodge basis formula interchanges diagonal
 and complementary support. Projection to diagonal coordinates
 on the fixed vectors of an eigenspace is inverted by
-$f\mapsto Lf+\lambda^{-1}H Lf$, where $L$ is the diagonal lift,
-$H$ is the indicated Hodge operator, and $\lambda$ is its eigenvalue.
+$`f\mapsto Lf+\lambda^{-1}H Lf`$, where $`L`$ is the diagonal lift,
+$`H`$ is the indicated Hodge operator, and $`\lambda`$ is its eigenvalue.
 
 ### Lemma 10.9: connectedness of the special orthogonal compact factors
 
@@ -6573,20 +6584,20 @@ For a long difference root on two paired planes, use the actual
 rank-one group in its action on a two-dimensional space and its dual.
 Change coordinates from the isotropic vectors to their sums and
 differences. The resulting determinant-one matrix preserves the
-signature $(2,2)$ form. It sends a rank-one rotation to the same
+signature $`(2,2)`$ form. It sends a rank-one rotation to the same
 plane rotation in each definite factor and the split diagonal to
 the corresponding two paired hyperbolic blocks with opposite
 parameters. Conjugation interchanging the two isotropic lines in
 one pair gives the sum root. Use `orthogonalLongRootSL2`.
 
-For the short root in type $B$, use the action by conjugation on
-trace-zero two-by-two matrices. With coordinates $(x,y,z)$ given by
-the matrix having first row $(x,y+z)$ and second row $(y-z,-x)$,
-the invariant quadratic form is $x^2+y^2-z^2$. The coordinate
+For the short root in type $`B`$, use the action by conjugation on
+trace-zero two-by-two matrices. With coordinates $`(x,y,z)`$ given by
+the matrix having first row $`(x,y+z)`$ and second row $`(y-z,-x)`$,
+the invariant quadratic form is $`x^2+y^2-z^2`$. The coordinate
 matrix of the conjugation has determinant one. A rank-one rotation
-acts in $(x,y)$ through twice its parameter and fixes $z$.
-The split diagonal acts on $(y,z)$ by a hyperbolic block with twice
-the parameter and fixes $x$. Use `orthogonalShortRootSL2`.
+acts in $`(x,y)`$ through twice its parameter and fixes $`z`$.
+The split diagonal acts on $`(y,z)`$ by a hyperbolic block with twice
+the parameter and fixes $`x`$. Use `orthogonalShortRootSL2`.
 
 Extend each rank-one action by the identity on the orthogonal
 complement of its active coordinate subspace. In the existing
@@ -6594,7 +6605,7 @@ special linear matrix group this is block extension followed by
 the index equivalence that groups the positive coordinates and
 the negative coordinates. Use `specialLinearExtendByIdentity`
 and the ambient orthogonal long and short inclusions. The
-restricted forms are the verified signature $(2,2)$ and $(2,1)$
+restricted forms are the verified signature $`(2,2)`$ and $`(2,1)`$
 forms. Taking the complementary form as a second block verifies
 ambient preservation. Transposition commutes with both extension
 and reindexing. On compact rotations the same reindexing gives the
@@ -6631,29 +6642,29 @@ zero on the complementary negative coordinates. This also permits
 an unpaired active positive coordinate for the short root. Use
 `orthogonalRootBlockCoordinates_extend_splitCartan`.
 
-For the simultaneous rotation in two compact factors, let $a,b$
+For the simultaneous rotation in two compact factors, let $`a,b`$
 be imaginary differential eigenvalues with nonzero eigenvectors
-$v,w$. The tensor of the two eigenvectors is nonzero. If the two
-rotation parameters are scaled by $c,d$, the orbit of the tensor
-is multiplication by $\exp(-i(ca+db)t)$. Differentiation shows
-that $ca+db$ occurs for the imaginary differential of the
+$`v,w`$. The tensor of the two eigenvectors is nonzero. If the two
+rotation parameters are scaled by $`c,d`$, the orbit of the tensor
+is multiplication by $`\exp(-i(ca+db)t)`$. Differentiation shows
+that $`ca+db`$ occurs for the imaginary differential of the
 external tensor. Use `externalTensor_hasEigenvalue_scaled_rotations`.
 This gives the sum restriction for a long root and the doubled
-weight restriction for the short root in type $B$.
+weight restriction for the short root in type $`B`$.
 
 To compare the rank-one homomorphisms with the prescribed roots,
 first identify their upper one-parameter subgroups under conjugation
 by the paired split Cartan. For the long difference root, use
-coordinates in which the Cartan acts by a diagonal matrix $D$ on
-the isotropic summand and by $D^{-1}$ on its dual. Conjugation of
+coordinates in which the Cartan acts by a diagonal matrix $`D`$ on
+the isotropic summand and by $`D^{-1}`$ on its dual. Conjugation of
 the upper elementary entry multiplies it by the ratio of the two
 diagonal entries, and equivariance of inverse transposition gives
 the same relation on the dual summand. Conjugating by the reflection
 in the second negative coordinate replaces the second parameter
 by its negative and gives the long sum root. On the short-root
-active space the Cartan matrix of parameter $x$ is the image of
-the rank-one diagonal of parameter $x/2$, so its conjugation
-multiplies the upper parameter by $e^x$.
+active space the Cartan matrix of parameter $`x`$ is the image of
+the rank-one diagonal of parameter $`x/2`$, so its conjugation
+multiplies the upper parameter by $`e^x`$.
 
 For ambient split coordinates, the pairing preserves the chosen
 decomposition into active and complementary coordinates. The
@@ -6664,12 +6675,12 @@ ambient equality for arbitrary split Cartan parameters.
 
 Differentiate the resulting matrix identity first in the upper
 unipotent parameter at zero and then in the Cartan parameter at
-zero. If $H$ and $E$ are the two tangents and $c$ is the root
-evaluated on $H$, the differentiated identity is
-$HE=EH+cE$. The Cartan tangent itself has just the two rectangular
+zero. If $`H`$ and $`E`$ are the two tangents and $`c`$ is the root
+evaluated on $`H`$, the differentiated identity is
+$`HE=EH+cE`$. The Cartan tangent itself has just the two rectangular
 off-diagonal blocks, with entries given by the paired parameters.
 On the rank-one source, the upper transvection has entries
-$(1,u;0,1)$ in the original matrix coordinates. Its entries are
+$`(1,u;0,1)`$ in the original matrix coordinates. Its entries are
 smooth and their derivatives give the upper matrix unit. The
 matrix-inclusion tangent equivalence identifies this tangent
 with the existing generator `sl2E`.
@@ -6680,8 +6691,8 @@ matrix Lie homomorphism is given by the tangent Lie homomorphism
 followed by the units tangent equivalence. If the group homomorphism
 preserves the signature form, differentiate the form identity on an
 exponential line to obtain a map into the skew-adjoint Lie algebra.
-For a smooth map $m$ and an identity-preserving smooth map $\theta$,
-differentiating $m(\theta(g))=m(g^{-1})^{\mathsf T}$ gives negative
+For a smooth map $`m`$ and an identity-preserving smooth map $`\theta`$,
+differentiating $`m(\theta(g))=m(g^{-1})^{\mathsf T}`$ gives negative
 transpose after the matrix differential. Apply this both to the
 matrix inclusion of the rank-one source and to the matrix maps of
 the original and standard groups. The split orthogonal Lie algebra
@@ -6698,22 +6709,22 @@ homomorphism smoothness theorem to their maps into the matrix units.
 For the compact-type exhaustion, use the two-pi period to make
 the individual imaginary spectra integral. On any two specified
 planes the two simultaneous orientations give
-$|a|+|b|\le 2$ for each pair of weights. Each nonzero complex factor
+$`|a|+|b|\le 2`$ for each pair of weights. Each nonzero complex factor
 has an eigenvalue on every plane. Thus, for nonempty plane families,
 each factor has weights of absolute value at most two. If each
 factor has a nonzero weight on some plane, every weight of both
 factors has absolute value at most one. Otherwise all plane weights
 of at least one factor vanish. For a doubled rotation in the
 positive factor, take the constant curve in the negative factor
-and use the scaled tensor weight formula at $(2,0)$ to deduce the
+and use the scaled tensor weight formula at $`(2,0)`$ to deduce the
 bound of one, including when the negative factor has no plane.
 
-For the orthogonal exterior realization retain the bound $q\le 2$
+For the orthogonal exterior realization retain the bound $`q\le 2`$
 on the simultaneous weights used to select the highest-weight
 vector. Allow the bound to be zero or one in the joint spectral
 decomposition and in the exterior realization. This gives second
-exterior degree zero when $q\le1$, and both exterior degrees zero
-when $q=0$. The natural equivalence of the zeroth exterior power
+exterior degree zero when $`q\le1`$, and both exterior degrees zero
+when $`q=0`$. The natural equivalence of the zeroth exterior power
 with the scalar field and the tensor unitor give the embedding into
 a single exterior power. In degree zero the action is trivial.
 
@@ -6787,7 +6798,7 @@ determinant-one sign test. The existing cardinality argument gives
 equality of the two exterior degrees.
 In odd positive dimension the same nonzero-coefficient argument uses
 the existing support calculation in the presence of the additional
-coordinate. The degrees satisfy either \(r=s\) or \(r=s+1\).
+coordinate. The degrees satisfy either $`r=s`$ or $`r=s+1`$.
 For complementary shared subsets the degrees are the two maximal
 ones, which differ by zero or one.
 For the equal orthogonal product, restrict each exterior embedding
@@ -6807,20 +6818,20 @@ homomorphisms from the split normalizer to its compact factors,
 `tensorIntertwiningMapComp` restricts each factor map and takes their
 tensor product. The underlying linear map is the tensor of the two
 original linear maps. The odd orthogonal multiplicity is compared
-with the tensor in degrees \(k+b,k\), where \(b\in\{0,1\}\).
+with the tensor in degrees $`k+b,k`$, where $`b\in\lbrace0,1\rbrace`$.
 At the two maximal degrees the Hodge projection is made in the
-second factor for \(b=0\) and in the first factor for \(b=1\).
+second factor for $`b=0`$ and in the first factor for $`b=1`$.
 In both cases the restriction of the exterior embedding then factors
 through the ambient Hodge eigenspace. The finite kernel comparison
-gives the signed subset representation of degree \(k\) for \(b=0\)
-and degree \(n-k\) for \(b=1\).
+gives the signed subset representation of degree $`k`$ for $`b=0`$
+and degree $`n-k`$ for $`b=1`$.
 
-For the one-factor case, if \(p:N\to N'\) sends the split Cartan
-kernel \(M\) onto \(M'\), an \(M'\)-invariant linear functional
-is \(M\)-invariant for the action through \(p\). Every
-\(M\)-invariant functional for that action is obtained in this way,
-by lifting each element of \(M'\). The action on the functional
-uses the same operator \(\rho(p(n)^{-1})\) on the original vector
+For the one-factor case, if $`p:N\to N'`$ sends the split Cartan
+kernel $`M`$ onto $`M'`$, an $`M'`$-invariant linear functional
+is $`M`$-invariant for the action through $`p`$. Every
+$`M`$-invariant functional for that action is obtained in this way,
+by lifting each element of $`M'`$. The action on the functional
+uses the same operator $`\rho(p(n)^{-1})`$ on the original vector
 space. Thus `normalizerSphericalMultiplicityEquiv_comp_of_map_eq`
 identifies the multiplicities along the induced map of normalizer
 quotients without a surjectivity assumption on the whole
@@ -6855,16 +6866,16 @@ orthogonal case uses the empty complement and the odd orthogonal
 case the one-point complement.
 
 Use `exists_orthogonalHodgeEigenIntertwiningMap` for the middle factor.
-If \(T^2=(-1)^r\mathrm{id}\) and \(a=i^r\), the two maps
-\(a f+T f\) and \(-a f+T f\) have images in the indicated eigenspaces.
-Their difference is \(2a f\), so one is nonzero and hence injective.
+If $`T^2=(-1)^r\mathrm{id}`$ and $`a=i^r`$, the two maps
+$`a f+T f`$ and $`-a f+T f`$ have images in the indicated eigenspaces.
+Their difference is $`2a f`$, so one is nonzero and hence injective.
 
 ### Lemma 10.9: sign exclusion in the orthogonal Weyl classes
 
-For the type D fork, on distinct coordinates \(a,b,c\) take
-the unsigned transpositions \((a\ b)\) and \((b\ c)\), and
-multiply the latter by the two sign changes on \(b,c\).
-Conjugation by the single sign change on \(c\) fixes the
+For the type D fork, on distinct coordinates $`a,b,c`$ take
+the unsigned transpositions $`(a\space b)`$ and $`(b\space c)`$, and
+multiply the latter by the two sign changes on $`b,c`$.
+Conjugation by the single sign change on $`c`$ fixes the
 first transposition and turns the signed transposition back into
 the second unsigned transposition. Work in the full signed
 permutation group when applying the conjugation. The theorem
@@ -6898,10 +6909,10 @@ has a pair of root lengths in ratio three, which is impossible.
 
 For a smooth compact representation, suppose a given rotation
 acts on the vectors of a basis by the phases
-\(\exp(i m_j t)\), with integral \(m_j\). Differentiation in the
+$`\exp(i m_j t)`$, with integral $`m_j`$. Differentiation in the
 finite-dimensional basis coordinates shows that the imaginary
 differential sends the basis vector to itself multiplied by
-\(-m_j\). Every eigenvalue equals one of these scalars, by comparing
+$`-m_j`$. Every eigenvalue equals one of these scalars, by comparing
 a nonzero coordinate of an eigenvector. Theorems
 `imaginaryDifferential_apply_of_exponential_basis` and
 `rotationSpectralNormBound_of_exponential_basis` express these facts.
@@ -6918,9 +6929,9 @@ existing common-coordinate theorem is its specialization. In
 `OrthogonalExteriorTensorLevel`, use the two compact projections
 for `orthogonalProductExteriorRepresentation`.
 For a paired rotation the phase weight is the sum of two plane
-weights with relative sign \(1\) or \(-1\). For the short rotation
+weights with relative sign $`1`$ or $`-1`$. For the short rotation
 it is twice one plane weight. Use the subset interval
-\([-1,1]\) in both cases.
+$`[-1,1]`$ in both cases.
 
 For the remaining-factor case in type D, exchange the two equal
 compact factors. The two sets of signed columns have the same
@@ -6948,8 +6959,8 @@ injective. Contragredient self-duality for the signed subset action and
 the existing identification of the spherical multiplicity with the
 dual of the fixed space yield
 `exists_typeBExteriorTensorSphericalEmbedding`. Choose the degree
-\(k=l\) with no additional coordinate if \(2l\leq n\), and
-\(k=n-l\) with the additional coordinate if \(2l>n\).
+$`k=l`$ with no additional coordinate if $`2l\leq n`$, and
+$`k=n-l`$ with the additional coordinate if $`2l>n`$.
 
 In type D, projection onto diagonal coordinates is equivariant in
 every degree. The diagonal lifts belong to the split-kernel invariants,
@@ -6969,8 +6980,8 @@ the spectral norm bound. Use this in
 `hasRepresentationLevelAtMost_orthogonalProductExterior`.
 
 The summand argument applies to the restriction of a compact
-representation to any subgroup $N$ and a normal subgroup $M$
-of $N$. An irreducible $N/M$-representation embedded in the
+representation to any subgroup $`N`$ and a normal subgroup $`M`$
+of $`N`$. An irreducible $`N/M`$-representation embedded in the
 spherical multiplicity gives a nonzero functional on the original
 compact representation. Some irreducible compact summand is
 detected by this functional. Restrict the functional to that
@@ -7000,27 +7011,27 @@ signs to obtain the Weyl sign, with indices transported by the
 shared permutation. Equal orientations give the unsigned swap.
 Opposite orientations give the swap with negative signs at both
 plane coordinates. For a short root, the positive compact factor
-rotates through angle $\pi$ at the quarter parameter. Of the two
+rotates through angle $`\pi`$ at the quarter parameter. Of the two
 negative columns of that diagonal block, one is outside the shared
 coordinate set. Hence the Weyl action flips precisely the shared
 coordinate. Record the two comparisons in
 `OrthogonalQuarterTurnWeyl`.
 
-For a matrix realization $f$ of the ambient group, suppose its
-kernel lies in the split Cartan $A$ and the matrix image of $A$
-is the paired Cartan set. Then membership in $A$ is detected
+For a matrix realization $`f`$ of the ambient group, suppose its
+kernel lies in the split Cartan $`A`$ and the matrix image of $`A`$
+is the paired Cartan set. Then membership in $`A`$ is detected
 by matrix membership. If an element has compact block matrix
-$\operatorname{diag}(P,Q)$, its conjugation action on the Cartan
+$`\mathrm{diag}(P,Q)`$, its conjugation action on the Cartan
 matrices is conjugation by that block matrix, with inverse given
 by its transpose. Preservation of the Cartan in both directions
-is equivalent to membership of $(P,Q)$ in the split normalizer.
+is equivalent to membership of $`(P,Q)`$ in the split normalizer.
 Use `mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer`
 to transport the normalizer from the matrix realization.
 If in addition the compact product is the image of the compact
 subgroup, the map of compact normalizers is surjective. When the
 signed kernel consists of the compact elements of the paired
 Cartan, the kernel of the composite signed action is exactly
-the original compact intersection with $A$. The first
+the original compact intersection with $`A`$. The first
 isomorphism theorem gives the compact Weyl quotient with its
 value on each normalizer representative. This is
 `exists_orthogonalProductCompactWeylEquiv_of_matrix`.
@@ -7069,12 +7080,12 @@ curves in the compact product.
 For a single factor the result
 `exists_specialOrthogonalCayleyIntertwiner_to_exteriorPower_of_reference_bound`
 uses a given reference plane. Identify the coordinate set with
-\(\operatorname{Fin}(n+1)\), take the existing consecutive paired
+$`\mathrm{Fin}(n+1)`$, take the existing consecutive paired
 coordinates, and transport the pairings, heights, and isotropic basis
 to the original coordinate set. The members of the resulting commuting
 family are conjugate up to reversal to the reference rotation. This
 gives the hypothesis of the one-column theorem and the degree bound
-\(\lfloor\dim/2\rfloor\) without additional coordinate hypotheses.
+$`\lfloor\dim/2\rfloor`$ without additional coordinate hypotheses.
 The orthogonal product theorem takes singleton families in the preceding
 weight comparison. It either embeds the compact type in a tensor of
 two exterior powers or identifies one factor as trivial and retains
@@ -7103,12 +7114,12 @@ Use `exists_smooth_irreducible_externalTensorProduct_factors`.
 
 ### Proposition 8.1: the compact copy selected by a Cartan summand
 
-Let $q:M'\to M$ and $p:K'\to K$ commute with the Cartan inclusions. Let $\mu$ be a smooth
-$K'$-type irreducible on $M'$, and $\kappa$ the original compact type. If both actions
+Let $`q:M'\to M`$ and $`p:K'\to K`$ commute with the Cartan inclusions. Let $`\mu`$ be a smooth
+$`K'`$-type irreducible on $`M'`$, and $`\kappa`$ the original compact type. If both actions
 have level at most one half on periodic generating rotations, an inclusion
-$a:\mu|_{M'}\hookrightarrow(\kappa\circ p)|_{M'}$ intertwines the half-turns and hence
-$K'$. Compact Frobenius reciprocity gives the orbits $F(v)(k)=\kappa(k)v$ and
-$F'(u)(k')=\mu(k')u$. Thus $F(au)(pk')=a(F'(u)(k'))$. Schur's lemma gives multiplicity one
+$`a:\mu|_{M'}\hookrightarrow(\kappa\circ p)|_{M'}`$ intertwines the half-turns and hence
+$`K'`$. Compact Frobenius reciprocity gives the orbits $`F(v)(k)=\kappa(k)v`$ and
+$`F'(u)(k')=\mu(k')u`$. Thus $`F(au)(pk')=a(F'(u)(k'))`$. Schur's lemma gives multiplicity one
 in the selected summand even when the ambient restriction has repeated constituents.
 
 See `exists_compactEmbedding_and_multiplicity_one_of_cartan_summand`,
@@ -7116,13 +7127,13 @@ See `exists_compactEmbedding_and_multiplicity_one_of_cartan_summand`,
 
 ### Proposition 8.1: simple subquotient attached to the selected compact copy
 
-Let $i:P'\hookrightarrow P$ be a split joint inclusion with retraction $r$, and $s:S\to Q$
-a quotient of a joint submodule of $P$ with $Q$ jointly simple. If the compact intertwiner
-$a:U\to S$ has image in $i(P')$ and $sa\ne0$, then $S\cap i(P')$ surjects onto $Q$ and
-embeds in $P'$ by $r$. This intersection is the kernel of $1-ir$ on $S$. Hence $Q$ occurs
-as a subquotient of $P'$ containing $U$. For an irreducible compact type of ambient
+Let $`i:P'\hookrightarrow P`$ be a split joint inclusion with retraction $`r`$, and $`s:S\to Q`$
+a quotient of a joint submodule of $`P`$ with $`Q`$ jointly simple. If the compact intertwiner
+$`a:U\to S`$ has image in $`i(P')`$ and $`sa\ne0`$, then $`S\cap i(P')`$ surjects onto $`Q`$ and
+embeds in $`P'`$ by $`r`$. This intersection is the kernel of $`1-ir`$ on $`S`$. Hence $`Q`$ occurs
+as a subquotient of $`P'`$ containing $`U`$. For an irreducible compact type of ambient
 multiplicity one, compact exactness lifts its occurrence to the numerator. Its image in
-$P$ is a nonzero scalar multiple of the prescribed copy. Rescaling realizes that copy with
+$`P`$ is a nonzero scalar multiple of the prescribed copy. Rescaling realizes that copy with
 injective projection to the quotient.
 
 See `IsSimpleJointTypeSubquotient.of_common_compact_occurrence`,
@@ -7131,13 +7142,13 @@ See `IsSimpleJointTypeSubquotient.of_common_compact_occurrence`,
 
 ### Proposition 8.1: the simple summand of the original restriction
 
-Upon restriction to a finite-index compact subgroup, a jointly simple $Q=S/N$ is a finite
+Upon restriction to a finite-index compact subgroup, a jointly simple $`Q=S/N`$ is a finite
 direct sum of jointly simple modules. Some projection of the chosen compact occurrence to
-a summand $Q_1$ is nonzero. Surjections onto the restricted compact group and complex Lie
-algebra preserve simplicity. If the lifted occurrence in $S$ lands in the selected
-principal-series summand, the intersection construction realizes $Q_1$ there.
-Distinguished uniqueness identifies $Q_1$ with the selected subquotient. Its inclusion in
-$Q$ is the joint embedding to which the finite-index unitarizability criterion applies,
+a summand $`Q_1`$ is nonzero. Surjections onto the restricted compact group and complex Lie
+algebra preserve simplicity. If the lifted occurrence in $`S`$ lands in the selected
+principal-series summand, the intersection construction realizes $`Q_1`$ there.
+Distinguished uniqueness identifies $`Q_1`$ with the selected subquotient. Its inclusion in
+$`Q`$ is the joint embedding to which the finite-index unitarizability criterion applies,
 including for a split central tensor factor.
 
 See `exists_jointEmbedding_of_selected_summand_finiteIndex`,
@@ -7148,7 +7159,7 @@ See `exists_jointEmbedding_of_selected_summand_finiteIndex`,
 
 ### Proposition 8.1: spectra of the product compact type
 
-For a rotation in one factor of $K_1\times K_2$, coordinate maps on the other tensor
+For a rotation in one factor of $`K_1\times K_2`$, coordinate maps on the other tensor
 factor intertwine both the rotation and its imaginary differential. A nonzero coordinate
 of an eigenvector gives the same eigenvalue in the selected factor. Applying this in both
 coordinates gives the level bound for the disjoint union of the two rotation families. The
@@ -7164,9 +7175,9 @@ See `hasEigenvalue_externalTensorProduct_left_rotation`,
 ### Proposition 8.1: the selected compact occurrence in the literal coinduction
 
 Realize the pulled-back ambient coinduction injectively by functions on the product
-compact group. Let $b$ be the inclusion of compact types and $i$ the pointwise inclusion
-of the selected coinduction. The ambient orbit lift composed with $b$ and the selected
-orbit followed by $i$ are compact intertwiners with identical evaluation $b$ at $1$.
+compact group. Let $`b`$ be the inclusion of compact types and $`i`$ the pointwise inclusion
+of the selected coinduction. The ambient orbit lift composed with $`b`$ and the selected
+orbit followed by $`i`$ are compact intertwiners with identical evaluation $`b`$ at $`1`$.
 Equivariance gives equality everywhere. The lifted image thus lies in the selected summand
 and remains injective in the original quotient. A factor rotation may agree with its
 ambient image after reversal. Reversal negates the differential, preserving its absolute
@@ -7179,7 +7190,7 @@ See `exists_compactLift_in_inducingSummand_of_evaluation`,
 
 ### Proposition 8.1: comparison of the compact type on two factors
 
-Suppose the coordinate rotations generating $K_1\times K_2$ map under compact
+Suppose the coordinate rotations generating $`K_1\times K_2`$ map under compact
 multiplication to ambient rotations up to reversal. The tensor type and the pulled-back
 ambient type then satisfy the common level bound. For a specified irreducible product
 Cartan summand, its inclusion intertwines the half-turns by the Cartan square, hence all
@@ -7191,13 +7202,13 @@ See `exists_compactEmbedding_of_productCartan_summand`,
 
 ### Proposition 8.1: the original functions on the Levi product
 
-Let $S$ be open in $L=BS$ and $p:\widehat L\to S$ a surjective local diffeomorphism.
-Restriction followed by pullback sends $f$ to $f\circ(\mathrm{incl}_S)\circ p$. Use the
-original coefficient on $S\cap B$, including its genuine finite Cartan action, and the
-inverse image of $S\cap K$. Surjective changes of inducing domain preserve covariance
+Let $`S`$ be open in $`L=BS`$ and $`p:\widehat L\to S`$ a surjective local diffeomorphism.
+Restriction followed by pullback sends $`f`$ to $`f\circ(\mathrm{incl}_S)\circ p`$. Use the
+original coefficient on $`S\cap B`$, including its genuine finite Cartan action, and the
+inverse image of $`S\cap K`$. Surjective changes of inducing domain preserve covariance
 pointwise. The identity on functions preserves compact finiteness, smoothness, right
-differentiation and evaluation at $1$. Under the pullback equivalence $e$, a split pair of
-coefficient maps induces $e^{-1}i$ and $re$. These intertwine the compact and complexified
+differentiation and evaluation at $`1`$. Under the pullback equivalence $`e`$, a split pair of
+coefficient maps induces $`e^{-1}i`$ and $`re`$. These intertwine the compact and complexified
 differential actions and act on evaluations by the given coefficient maps.
 
 See `exists_equiv_differentiatedInduction_inducing_comp_surjective`,
@@ -7208,15 +7219,15 @@ See `exists_equiv_differentiatedInduction_inducing_comp_surjective`,
 
 ### Proposition 8.1: unitarizability from the selected smooth inducing summand
 
-Let $K'\twoheadrightarrow H\le K$ with $[K:H]$ finite and $G'=B'K'$. Pull back the
-original joint action to the full smooth induced representation on $G'$. A split
+Let $`K'\twoheadrightarrow H\le K`$ with $`[K:H]`$ finite and $`G'=B'K'`$. Pull back the
+original joint action to the full smooth induced representation on $`G'`$. A split
 coefficient inclusion selects a summand. Normalize its compact orbit and the original
-numerator lift so that, after composition with the compact-type inclusion $b$, both
-evaluate to $bv$ at $1$. Equivariance gives equality on $K'$, then covariance gives
-equality on $G'$. The lift lies in the summand and survives in the quotient, so the
+numerator lift so that, after composition with the compact-type inclusion $`b`$, both
+evaluate to $`bv`$ at $`1`$. Equivariance gives equality on $`K'`$, then covariance gives
+equality on $`G'`$. The lift lies in the summand and survives in the quotient, so the
 finite-index unitarizability criterion applies.
 
-For product multiplication $p$, the identity $p^{-1}(D)=\prod_iD_i$ gives the precise
+For product multiplication $`p`$, the identity $`p^{-1}(D)=\prod_iD_i`$ gives the precise
 domain isomorphism for both inducing and compact subgroups. Rotations generating each
 compact factor generate the product, since each tuple is the product of its
 single-coordinate entries.
@@ -7227,7 +7238,7 @@ See `isUnitarizableDistinguishedConstituent_iff_of_selected_inducing_summand`,
 
 ### Proposition 8.1: normalization on a finite family of factors
 
-On $\bigotimes_i V_i$, a tuple of compact elements acts by the tensor of its operators.
+On $`\bigotimes_i V_i`$, a tuple of compact elements acts by the tensor of its operators.
 For commuting factor Lie algebras whose injective maps have independent ranges spanning
 the Borel algebra, addition is a Lie isomorphism. The trace of its adjoint is the sum of
 the factor traces. Evaluate on a single coordinate and use the surjective logarithm
@@ -7314,8 +7325,8 @@ fixed nonzero vectors in all other coordinates. Single-coordinate compact elemen
 real infinitesimal directions give invariance there. Conversely the product of factor
 forms is invariant by the same evaluations. For infinitesimal invariance, sum the
 skew-adjoint identities in each coordinate and extend by sesquilinearity. The real
-projection tuple is split surjective. On $1\otimes X$ its complexification gives
-$1\otimes dp_i(X)$, so the criterion applies to the original real actions of the
+projection tuple is split surjective. On $`1\otimes X`$ its complexification gives
+$`1\otimes dp_i(X)`$, so the criterion applies to the original real actions of the
 constituents.
 
 See `exists_piTensorProductInnerProductCore`,
@@ -7339,7 +7350,7 @@ Coefficient maps on the complementary tensor identify the eigenvalues of a
 single-coordinate rotation with eigenvalues in that factor. The generating rotations
 therefore satisfy the required level bound on the tensor and on the ambient pullback,
 allowing reversal. The selected Cartan intertwiner extends to the compact product, and its
-compact orbit evaluates to that map at $1$. Tensoring the given Cartan equivalences
+compact orbit evaluates to that map at $`1`$. Tensoring the given Cartan equivalences
 identifies the restricted compact types on the whole product.
 
 See `exists_externalTensorProduct_equiv_of_irreducible`,
@@ -7355,7 +7366,7 @@ See `exists_externalTensorProduct_equiv_of_irreducible`,
 ### Proposition 8.1: the Cartan type of the selected Levi factor
 
 Fix the factor lift when restricting to compact Cartans. Its normalized rotations match
-ambient rotations up to reversal, so each selected summand inherits the exclusion of $-1$
+ambient rotations up to reversal, so each selected summand inherits the exclusion of $`-1`$
 at the half-turns. If the lift preserves the kernel involution, the summand is genuine. If
 the factor splits, its half-turn generators are involutions and act trivially. A nonzero
 vector then identifies the irreducible Cartan type with the scalar line. Restriction of
@@ -7372,7 +7383,7 @@ See `exists_map_liftedRotation_eq_or_reverse_of_simple`,
 The Borel logarithm vanishes on the finite Cartan and its retraction is the identity
 there. Thus the normalized inducing action restricts to the chosen compact tensor. Compact
 Frobenius reciprocity gives the orbit for the identity Cartan intertwiner with evaluation
-the identity at $1$. Pull it back by smooth compact restriction. Schur's lemma gives
+the identity at $`1`$. Pull it back by smooth compact restriction. Schur's lemma gives
 multiplicity one. Compact exactness and rescaling lift the prescribed ambient orbit into
 the distinguished numerator with injective projection to its quotient. The same tensor
 inclusion acts on both evaluations, so the finite-index comparison applies. For the
@@ -7391,7 +7402,7 @@ See `exists_inducedCompactOrbit_of_restriction_equiv`,
 `exists_distinguishedPiProduct_constituent_with_unitarity_iff`.
 
 On the connected positive split centre the entire group induces, the compact group is
-trivial, and the positive-root sum is empty. Evaluation at $1$ identifies the normalized
+trivial, and the positive-root sum is empty. Evaluation at $`1`$ identifies the normalized
 series with the exponential character on the scalar line. Its derivative is the parameter
 composed with the surjective logarithm differential. The constituent is unitary precisely
 for purely imaginary central parameter. On matched components nonzero coroot and root
@@ -7403,13 +7414,13 @@ tests.
 See `exists_splitCentralPrincipalSeries_eval_equiv_of_surjective` and
 `originalLevi_unitarizable_iff_splitCenter_and_full_factors`.
 
-Let $p:\prod_i G_i\to S\le L$ be the covering multiplication onto the open subgroup.
-Whenever $p^{-1}(D)=\prod_iD_i$, restrict this same $p$ to the product of the $D_i$.
+Let $`p:\prod_i G_i\to S\le L`$ be the covering multiplication onto the open subgroup.
+Whenever $`p^{-1}(D)=\prod_iD_i`$, restrict this same $`p`$ to the product of the $`D_i`$.
 Equality with multiplication of the restricted factor maps follows on the coordinate
-subgroups. Apply this to $B$, $K$, and $M=B\cap K$. On the product, $M_i=B_i\cap K_i$
+subgroups. Apply this to $`B`$, $`K`$, and $`M=B\cap K`$. On the product, $`M_i=B_i\cap K_i`$
 coordinatewise. The restricted maps therefore give a single Cartan homomorphism for both
 compact restriction and the normalized inducing coefficient. The pullback identifies both
-actions and preserves evaluation at $1$. Smoothness of the factorization follows from the
+actions and preserves evaluation at $`1`$. Smoothness of the factorization follows from the
 coordinate inclusions and multiplication. Tensor the factor Cartan equivalences onto one
 finite-dimensional coordinate space, so both transported actions have the same Cartan
 restriction. The inclusion and retraction of its chosen irreducible summand extend using
@@ -7426,7 +7437,7 @@ See `factorProductSubgroupMap`, `factorProductSubgroupMap_eq_noncommPiCoprod`,
 
 Restrict the covering to each subgroup inverse image. The product of its coordinate
 inclusions identifies that inverse image homeomorphically with the prescribed subgroup
-product. Its image is $D\cap S$, open in $D$. Pull back the three Lie structures along the
+product. Its image is $`D\cap S`$, open in $`D`$. Pull back the three Lie structures along the
 full, inducing, and compact coverings. Their coordinate projections, inclusions, and the
 inclusion into the full product are smooth homomorphisms. Hence the given smooth factor
 maps assemble into the subgroup factorizations. The same finite complex coordinates also
@@ -7459,7 +7470,7 @@ Take the vector group of the central Cartan coordinates as the positive split ce
 its tangent through the Levi inducing inclusion and exponentiate. Its logarithm is the
 coordinate inclusion, the Cartan involution acts by inversion, the compact intersection is
 trivial, and the adjoint trace is zero. For a surjective inducing homomorphism, covariance
-still determines the central function by evaluation at $1$. The same connected centre and
+still determines the central function by evaluation at $`1`$. The same connected centre and
 factor multiplication maps the product of split Cartans onto the Levi split Cartan by the
 sum of exponential tangent images. Its centralizer, pulled back through the finite kernel,
 gives the two subgroup inverse images once the positive inducing and compact factor images
@@ -7546,13 +7557,13 @@ the base, preserving the distinguished involution. In the split case compose the
 projection with the inverse of the connected source projection, killing the involution.
 Restrict this same map to the actual compact and Cartan inverse images. It transports
 normalized rotations, their period, half-turns, quarter-turn conjugations, and generation.
-If the source projection is injective the half-turns square to $1$.
+If the source projection is injective the half-turns square to $`1`$.
 
 In the split case the selected irreducible Cartan coefficient is scalar trivial. Transport
 of the normalized functions and compact-type occurrence along these equivalences
 identifies its constituent with the ordinary spherical constituent at the same parameter.
 For both cases choose the ambient root index from the full rotation identity. Evaluation
-at $\pi$ gives the simultaneous half-turn match, with inversion for a reversed
+at $`\pi`$ gives the simultaneous half-turn match, with inversion for a reversed
 orientation.
 
 See `exists_prescribedCover_map_to_connectedLeviFactor`, `leviFactorPreimageHom`,
@@ -7564,7 +7575,7 @@ See `exists_prescribedCover_map_to_connectedLeviFactor`, `leviFactorPreimageHom`
 ### Proposition 8.1 — Selection and unitarizability on a single Levi product
 
 Restrict the given multiplication to its finite Cartan and select one irreducible tensor
-summand. Its coordinate embeddings inherit the exclusion of $-1$ at the matched
+summand. Its coordinate embeddings inherit the exclusion of $`-1`$ at the matched
 half-turns, the scalar at each kernel involution, and triviality when involutive
 generators span a factor Cartan. Give the coefficient spaces finite complex coordinates,
 transport their norms, and use the same coefficient when extending to each compact group.
@@ -7794,9 +7805,9 @@ See `exists_faithful_smooth_realMatrixRepresentation`,
 `RealPointsSmoothMatrixRepresentation`,
 `exists_geometricBorel_lieGroup_and_finite_components`, `GeometricBorelFiniteComponents`.
 
-If $u_1,u_2$ include the two factor Cartans, $D$ is the ambient Cartan map, $D_1$ its
-intrinsic counterpart, and $e$ the linear Cartan isomorphism, the square reads
-$D u_2=u_1 D_1 e^{-1}$. Precomposition with the ambient parameter gives precisely the
+If $`u_1,u_2`$ include the two factor Cartans, $`D`$ is the ambient Cartan map, $`D_1`$ its
+intrinsic counterpart, and $`e`$ the linear Cartan isomorphism, the square reads
+$`D u_2=u_1 D_1 e^{-1}`$. Precomposition with the ambient parameter gives precisely the
 spherical comparison at the restricted parameters. On a genuine factor first use the
 real-parameter correspondence. For (8.3)(b), multiplication identifies the finite tensor
 of scalar lines with the scalar line, including the compact actions. The Cartan
@@ -7809,10 +7820,10 @@ See `exists_linearLeviFactor_lieEquiv_and_normalized_square` and
 
 ### The split Cartan in the imaginary-parameter Levi
 
-Let $T\subset L\subset G$ be closed subgroup schemes, with $T$ a geometrically maximal
-torus of $G$. Its inclusion in $L$ is closed by factorization of the closed immersions.
-Over an algebraic closure, every torus of $L$ containing $T$ embeds in $G$ and thus equals
-$T$. Apply this to the factorization of the original split torus through the exponential
+Let $`T\subset L\subset G`$ be closed subgroup schemes, with $`T`$ a geometrically maximal
+torus of $`G`$. Its inclusion in $`L`$ is closed by factorization of the closed immersions.
+Over an algebraic closure, every torus of $`L`$ containing $`T`$ embeds in $`G`$ and thus equals
+$`T`$. Apply this to the factorization of the original split torus through the exponential
 centralizer.
 
 See `Subobject.ofLE T L h`, `IsGeometricMaximalTorus.restrict`,
@@ -7820,14 +7831,14 @@ See `Subobject.ofLE T L h`, `IsGeometricMaximalTorus.restrict`,
 
 ### The compact real form of the algebraic Levi
 
-A closed immersion $L\hookrightarrow G$ of affine real algebraic groups embeds complex
+A closed immersion $`L\hookrightarrow G`$ of affine real algebraic groups embeds complex
 points as the common zero set of its defining ideal in the regular-function topology. If
-an involution $\vartheta$ preserves $L$, reality and injectivity identify the form
-$\vartheta_L(z)=\bar z$ with the inverse image of the ambient form. Its compactness
+an involution $`\vartheta`$ preserves $`L`$, reality and injectivity identify the form
+$`\vartheta_L(z)=\bar z`$ with the inverse image of the ambient form. Its compactness
 follows by closedness. For the exponential centralizer, the involution preserves it
 whenever it carries the defining element to its inverse.
 
-The opposite Borel intersection in $L$ is the original split torus under its factored
+The opposite Borel intersection in $`L`$ is the original split torus under its factored
 inclusion. The compact Cartan component theorem supplies a torus point in every real
 component, so the restricted Borel times the identity component is the whole real Levi.
 Path lifting gives the same factorization for the inverse-image Borel in its cover.
@@ -7870,15 +7881,15 @@ the fixed Lie algebra of negative transpose in these coordinates.
 
 ### Restriction of the normalized Iwasawa factors to the Levi
 
-For $B,L\le P$ with $P\cap K\subseteq L$, the ambient decomposition $l=bk$ of $l\in L$
-gives $k=b^{-1}l\in L$ and then $b\in L$. Under the stated subgroup embeddings the smooth
+For $`B,L\le P`$ with $`P\cap K\subseteq L`$, the ambient decomposition $`l=bk`$ of $`l\in L`$
+gives $`k=b^{-1}l\in L`$ and then $`b\in L`$. Under the stated subgroup embeddings the smooth
 factors restrict, as do the logarithm and the finite Cartan retraction through the
 canonical intersection isomorphism. The continuous parabolic retraction maps the ambient
 inducing kernel onto the restricted one as a retract when its connected kernel lies in the
 Borel. A contraction descends to a retract. The restricted kernel is open in the Levi
 Borel, hence locally path connected.
 
-For the algebraic exponential centralizer the opposite parabolic gives $P\cap K=L\cap K$,
+For the algebraic exponential centralizer the opposite parabolic gives $`P\cap K=L\cap K`$,
 and closed immersions supply the subgroup embeddings. The closed parabolic inclusion
 identifies the specialization kernel homeomorphically with the real retraction kernel. At
 a dominant parameter it is contractible and lies in the Borel radical by its differential.
@@ -7895,7 +7906,7 @@ See `exists_levi_inducing_data_of_ambient_factorization`, `LeviInducingRestricti
 For the subsequent group comparison, a smooth matrix homomorphism on
 a connected Lie group preserves the defining bilinear form if its
 differential is skew adjoint for the form. On exponentials this follows
-by exponentiating the relation $BX=-X^{mathsf T}B$. These exponentials
+by exponentiating the relation $`BX=-X^{mathsf T}B`$. These exponentials
 generate the group. For a nondegenerate form the determinant of every
 exponential is one, since it is the square of the determinant of the
 half exponential. The declaration
@@ -7905,13 +7916,13 @@ homomorphism.
 
 ### Kernel of the connected orthogonal graph for Lemma 10.9
 
-Let $B$ be a nondegenerate diagonal real form in dimension at least
+Let $`B`$ be a nondegenerate diagonal real form in dimension at least
 three. Commutation with its skew-adjoint Lie algebra forces a matrix to be
-scalar. For distinct indices $i,k$, use a skew-adjoint matrix supported
-on the $(i,k)$ and $(k,i)$ entries, with respective coefficients $B_{kk}$
-and $-B_{ii}$. Given $i\ne j$, choose $k$ distinct from both. The
-$(j,k)$ entry of the commutation identity gives diagonality. Its
-$(i,k)$ entry gives equality of the diagonal coefficients. This will be
+scalar. For distinct indices $`i,k`$, use a skew-adjoint matrix supported
+on the $`(i,k)`$ and $`(k,i)`$ entries, with respective coefficients $`B_{kk}`$
+and $`-B_{ii}`$. Given $`i\ne j`$, choose $`k`$ distinct from both. The
+$`(j,k)`$ entry of the commutation identity gives diagonality. Its
+$`(i,k)`$ entry gives equality of the diagonal coefficients. This will be
 `eq_smul_one_of_commutes_skewAdjoint_diagonal`.
 
 In the connected orthogonal graph, the adjoint compatibility of the
@@ -7920,9 +7931,9 @@ element of its kernel acts trivially on the Lie algebra of the graph.
 The target matrix of the element therefore commutes with every
 skew-adjoint matrix, since the target differential is surjective onto
 that Lie algebra. Form preservation then forces the scalar to be
-$1$ or $-1$. The graph presentation is injective, so these two scalars
+$`1`$ or $`-1`$. The graph presentation is injective, so these two scalars
 give at most two elements of the kernel. In odd dimension the
-determinant-one condition forces the scalar to be $1$, and the
+determinant-one condition forces the scalar to be $`1`$, and the
 matrix homomorphism descends smoothly to the original connected group.
 
 For a smooth homomorphism of connected Lie groups into real matrix
@@ -7936,12 +7947,12 @@ normalized rank-one rotations.
 
 ### Original split torus in the orthogonal realization for Lemma 10.9
 
-For a smooth homomorphism $p$ with finite kernel and bijective Lie
+For a smooth homomorphism $`p`$ with finite kernel and bijective Lie
 differential onto the original Lie algebra, pull the original split Lie
-Cartan back along $dp$. The centralizer of the exponentials of this
+Cartan back along $`dp`$. The centralizer of the exponentials of this
 subalgebra is the inverse image of the original split torus of real
 points. If the orthogonal matrix differential is the prescribed Lie
-isomorphism composed with $dp$, the paired split coordinates give
+isomorphism composed with $`dp`$, the paired split coordinates give
 the inverse image of the original torus inside these matrices and
 exhaust all paired upper-right directions. The declaration
 `originalSplitTorus_orthogonal_preimage_and_directions` uses the
@@ -7965,7 +7976,7 @@ surjective local diffeomorphism with central kernel, by
 
 ### Logarithmic normalization on the Borel inside the original Levi
 
-The inverse image of $B$ in $L$ is canonically isomorphic to $B\cap L$. The continuous
+The inverse image of $`B`$ in $`L`$ is canonically isomorphic to $`B\cap L`$. The continuous
 homomorphisms in both directions are smooth, transferring the adjoint trace formula with
 the restricted logarithm. The common split Cartan is in the tangent image of the
 intersection. The specified Cartan differential thus gives surjectivity of the restricted
@@ -7975,7 +7986,7 @@ See `originalLeviBorel_normalization_on_comap`.
 
 The compact identity component has its intrinsic restricted atlas.
 For the normalizer comparison, take its actual image under the
-injective inclusion $j$ in the group carrying the orthogonal matrix
+injective inclusion $`j`$ in the group carrying the orthogonal matrix
 homomorphism. The isomorphism from the compact group to this image
 transports its compact projection. Then the quotient comparison
 takes the coset of a normalizer element to the coset of its
@@ -8021,7 +8032,7 @@ with the generator of the prescribed rank-one matrix action. The
 comparison only needs the orthogonal Lie isomorphism, its identity
 for the Cartan differential, and the unipotent weight of the standard
 rank-one action. For an opposite weight, precompose the standard Lie
-homomorphism with negative transpose in $mathfrak{sl}_2$. This
+homomorphism with negative transpose in $`mathfrak{sl}_2`$. This
 changes its upper root to the opposite root and fixes its compact
 generator. The root normalization theorem then identifies the two
 compact generators up to sign. Exponentiating their matrix
@@ -8083,7 +8094,7 @@ The linear restriction and product comparisons occur in the same proof.
 The local real scalar restriction instances in
 `JointSubquotientDescent` receive explicit names for this joint
 import. Their definitions remain scalar restriction along
-$\mathbb R\hookrightarrow\mathbb C$.
+$`\mathbb R\hookrightarrow\mathbb C`$.
 
 ### Weyl action of the original type B quarter rotations
 
@@ -8130,7 +8141,7 @@ and coordinates throughout. The resulting statement is
 
 For the level bound choose a fixed ordered pair of distinct shared
 coordinates and keep the paired planes fixed. The root evaluations
-with coefficients $(1,-1)$ and $(1,1)$ provide the two relative
+with coefficients $`(1,-1)`$ and $`(1,1)`$ provide the two relative
 orientations on these very planes. A fixed unpaired coordinate
 followed by one shared coordinate gives the short-root plane.
 The completeness of the root set gives a member of the prescribed
@@ -8187,13 +8198,13 @@ umbrella imports.
 ### Restriction of the split-torus normalizer to the real identity component
 
 A closed split Cartan is the centralizer of its identity component.
-If $C$ is a subgroup containing that component, the identity
-component of $A\cap C$ equals that of $A$. Conjugation by an
-element of $C$ preserving $A\cap C$ therefore preserves this
-component, and then preserves its centralizer $A$. The converse
-follows because conjugation by an element of $C$ preserves $C$.
+If $`C`$ is a subgroup containing that component, the identity
+component of $`A\cap C`$ equals that of $`A`$. Conjugation by an
+element of $`C`$ preserving $`A\cap C`$ therefore preserves this
+component, and then preserves its centralizer $`A`$. The converse
+follows because conjugation by an element of $`C`$ preserves $`C`$.
 The declaration `normalizer_comap_subtype_eq_of_component_centralizer`
-will express this equality inside $C$.
+will express this equality inside $`C`$.
 
 For the original real points, every exponential of the split Lie
 Cartan belongs to the identity component of the split torus. Lift its
@@ -8235,11 +8246,11 @@ literal image of the original compact identity component.
 
 ### Split central constituent in the Levi product
 
-For the split central coordinate space $Z$, induce from the whole additive vector group
+For the split central coordinate space $`Z`$, induce from the whole additive vector group
 with identity logarithm, trivial compact group, and empty positive-root set. The actual
 compact Cartan intersection is trivial. Evaluation identifies the distinguished
 representation with its scalar character, which is unitary exactly when the real part of
-the parameter vanishes on $Z$.
+the parameter vanishes on $`Z`$.
 
 See `splitCentralVectorGroup_normalizedPrincipalSeries_distinguished_and_unitarity_iff`.
 
@@ -8410,7 +8421,7 @@ See `exists_originalLevi_real_connected_product_of_component_isogenies`.
 ### The two spherical assertions under component comparison
 
 Suppose that inclusion identifies the compact normalizer quotients of
-$H$ and $K$. Suppose also that each spherical petite type of either
+$`H`$ and $`K`$. Suppose also that each spherical petite type of either
 group has the same whole spherical multiplicity as some spherical
 petite type of the other under this identification. A Weyl constituent
 of one group is then a constituent of the other, since the equivalence
@@ -8425,16 +8436,16 @@ must occur in both directions.
 
 ### Spherical multiplicity of a compact image
 
-Let $f:E\to G$ be a group homomorphism, let $A\leq G$, and let
-$L\leq E$. Put $B=f^{-1}(A)$ and $H=f(L)$. Suppose that the
-normalizer of $B$ is the inverse image of the normalizer of $A$.
+Let $`f:E\to G`$ be a group homomorphism, let $`A\leq G`$, and let
+$`L\leq E`$. Put $`B=f^{-1}(A)`$ and $`H=f(L)`$. Suppose that the
+normalizer of $`B`$ is the inverse image of the normalizer of $`A`$.
 The corresponding map on compact normalizers is surjective.
-It carries the intersection with $B$ onto the intersection with
-$A$, so the comparison on normalizer multiplicities identifies
-the spherical multiplicity of every $H$-representation with
-that of its pullback to $L$. The quotient map is the one already
+It carries the intersection with $`B`$ onto the intersection with
+$`A`$, so the comparison on normalizer multiplicities identifies
+the spherical multiplicity of every $`H`$-representation with
+that of its pullback to $`L`$. The quotient map is the one already
 specified on each normalizer representative. This applies when
-$E$ is the real identity component and $f$ is its inclusion.
+$`E`$ is the real identity component and $`f`$ is its inclusion.
 
 
 ### Borel and compact inverse images of the fixed Levi product
@@ -8452,13 +8463,13 @@ See `factorBorel_images_of_positive_factor_product`,
 
 ### Compact identity component in the ambient real group
 
-Let $K$ be the given compact Lie subgroup of a Hausdorff group
-$G$. The image $H$ of $K^\circ$ under $K\hookrightarrow G$ satisfies
-$H\leq K$. Viewed as a subgroup of $K$, the inverse image of $H$ is
-exactly $K^\circ$, hence is open and normal. Transport the restricted
-atlas of this open subgroup to $H$ by the canonical isomorphism.
-The resulting inclusion $H\hookrightarrow K$ and the canonical
-isomorphism from the open subgroup to $H$ are smooth. This is the
+Let $`K`$ be the given compact Lie subgroup of a Hausdorff group
+$`G`$. The image $`H`$ of $`K^\circ`$ under $`K\hookrightarrow G`$ satisfies
+$`H\leq K`$. Viewed as a subgroup of $`K`$, the inverse image of $`H`$ is
+exactly $`K^\circ`$, hence is open and normal. Transport the restricted
+atlas of this open subgroup to $`H`$ by the canonical isomorphism.
+The resulting inclusion $`H\hookrightarrow K`$ and the canonical
+isomorphism from the open subgroup to $`H`$ are smooth. This is the
 chart used for applying both component transfer statements to the
 same compact identity component.
 
@@ -8483,16 +8494,16 @@ product.
 
 ### Spherical petite classification on a diffeomorphic compact image
 
-For an injective homomorphism $f:E\to G$, use the canonical
-isomorphism $p:L\to f(L)$ for a compact subgroup $L$. If $p$ and
+For an injective homomorphism $`f:E\to G`$, use the canonical
+isomorphism $`p:L\to f(L)`$ for a compact subgroup $`L`$. If $`p`$ and
 its inverse are smooth and the prescribed curves correspond
-under $p$, pullback in either direction preserves the level
-bound. Both pullbacks preserve spherical vectors because $p$
-maps the intersection with $f^{-1}(A)$ onto the intersection
-with $A$. The spherical functional comparison on the corresponding
+under $`p`$, pullback in either direction preserves the level
+bound. Both pullbacks preserve spherical vectors because $`p`$
+maps the intersection with $`f^{-1}(A)`$ onto the intersection
+with $`A`$. The spherical functional comparison on the corresponding
 compact normalizer quotients identifies the whole multiplicities.
 Apply the two-sided multiplicity theorem to carry both assertions
-from $L$ to $f(L)$, using the quotient map on the given representatives.
+from $`L`$ to $`f(L)`$, using the quotient map on the given representatives.
 
 
 ### Rank-one subgroup comparisons on the original connected factors
@@ -8505,11 +8516,11 @@ compact inclusion holds on the compact subgroup intersected with the identity co
 
 ### Spherical petite classification on the original compact components
 
-Let $j:K^\circ\to C$ have the same ambient values as the compact
-inclusion, where $C$ is a subgroup of the original real group $G$.
-The image of $j(K^\circ)$ in $G$ is exactly the image of $K^\circ$
-in $G$. Use the atlas on that image transported from the open
-subgroup of $K$. The canonical comparison from $j(K^\circ)$ is a
+Let $`j:K^\circ\to C`$ have the same ambient values as the compact
+inclusion, where $`C`$ is a subgroup of the original real group $`G`$.
+The image of $`j(K^\circ)`$ in $`G`$ is exactly the image of $`K^\circ`$
+in $`G`$. Use the atlas on that image transported from the open
+subgroup of $`K`$. The canonical comparison from $`j(K^\circ)`$ is a
 continuous group isomorphism between compact Hausdorff groups
 and hence is smooth in both directions by automatic smoothness.
 It identifies the given curves with the lifts of the prescribed
@@ -8522,7 +8533,7 @@ one with the same ambient value.
 
 ### Prescribed reflections for the spherical type B identification
 
-Use the coordinate basis chosen in the type $B$ classification
+Use the coordinate basis chosen in the type $`B`$ classification
 also in the prescribed quarter-turn theorem. In the signed model
 the action of a projected quarter rotation on the paired split
 coordinates is its root coreflection. The linear action on the
@@ -8544,11 +8555,11 @@ See `cartanSubalgebra_openSubgroup_and_exponential_image`.
 
 ### Both petite assertions after a component character twist
 
-For a compact character $\chi$ with open kernel, restrict it to
+For a compact character $`\chi`$ with open kernel, restrict it to
 the compact Cartan and use this restriction as the inducing
 character. The known equality of constituent sets gives the
 first assertion from the spherical case. For an individual
-petite type, twist by $\chi^{-1}$. The complete multiplicity
+petite type, twist by $`\chi^{-1}`$. The complete multiplicity
 representation is isomorphic to that of the resulting spherical
 petite type, under the same Weyl group identification. Transport
 irreducibility and petiteness through this isomorphism. A
@@ -8620,9 +8631,9 @@ See `exists_originalRealLevi_connectedCover_of_algebraicLevi`,
 `exists_levi_splitCentral_covering_coordinate`,
 `exists_originalLinearLevi_product_with_borel_compact_preimages`.
 
-For a split full pullback with section $s$ and projection $p$, the map
-$x\mapsto x\,s(p(x))^{-1}$ is a character into the central kernel. Its sign extends the
-genuine Cartan coefficient, which is trivial on the section and acts by $-1$ on the kernel
+For a split full pullback with section $`s`$ and projection $`p`$, the map
+$`x\mapsto x\thinspace s(p(x))^{-1}`$ is a character into the central kernel. Its sign extends the
+genuine Cartan coefficient, which is trivial on the section and acts by $`-1`$ on the kernel
 involution. Restriction to the identity component with the same logarithm, retraction, and
 parameter gives its scalar spherical criterion.
 
@@ -8642,7 +8653,7 @@ fixing the distinguished involution.
 Conjugation preserves the Borel and compact inverse images, commutes with the finite
 retraction by its connected kernel, and fixes the logarithm because its target is abelian
 and the factor coordinates inject. The lifted rotations agree up to the prescribed sign by
-uniqueness of lifts taking the value $1$ at parameter zero. Thus the Cartan intertwiner
+uniqueness of lifts taking the value $`1`$ at parameter zero. Thus the Cartan intertwiner
 extends to the level-one-half compact types by their half-turns. Pullback of the
 normalized series gives equal unitarity predicates at the same parameter.
 
@@ -8772,7 +8783,7 @@ base to the second. Its root permutation preserves adjacency
 because it preserves the linear dependence relations and the
 Cartan integers. Simultaneous conjugation of a pair of root
 reflections preserves containment of the sign representation.
-The condition on long roots of an embedded $G_2$ subsystem is
+The condition on long roots of an embedded $`G_2`$ subsystem is
 independent of the selected base in the definition itself.
 Consequently each spherical or pseudospherical petite assertion
 may use the base attached to the prescribed positive roots.
@@ -8797,10 +8808,10 @@ classical family.
 
 ### Fixed vectors for a product of compact Cartan intersections
 
-For complex representations $V_1,V_2$ of two finite Cartan
-intersections $M_1,M_2$, the tensor of the two inclusions into
-$V_1,V_2$ identifies $V_1^{M_1}\otimes V_2^{M_2}$ with
-$(V_1\otimes V_2)^{M_1\times M_2}$. An inverse is the tensor of
+For complex representations $`V_1,V_2`$ of two finite Cartan
+intersections $`M_1,M_2`$, the tensor of the two inclusions into
+$`V_1,V_2`$ identifies $`V_1^{M_1}\otimes V_2^{M_2}`$ with
+$`(V_1\otimes V_2)^{M_1\times M_2}`$. An inverse is the tensor of
 the two averaging maps, restricted to the joint fixed space.
 A vector fixed by the product is fixed by each factor, hence
 each separate averaging map acts as the identity on it.
@@ -8811,10 +8822,9 @@ tensor of spherical multiplicities in the product reduction.
 
 ### Quotient actions on the fixed spaces of a product
 
-Let $M_i$ be a finite normal subgroup of $N_i$, for $i=1,2$.
+Let $`M_i`$ be a finite normal subgroup of $`N_i`$, for $`i=1,2`$.
 On the fixed vectors of the external tensor product, the natural
-quotient isomorphism $(N_1\times N_2)/(M_1\times M_2)
-\simeq (N_1/M_1)\times(N_2/M_2)$ sends the class of a pair
+quotient isomorphism $`(N_1\times N_2)/(M_1\times M_2) \simeq (N_1/M_1)\times(N_2/M_2)`$ sends the class of a pair
 to the pair of its classes. The fixed-space tensor isomorphism
 intertwines these actions by its formula on pure tensors.
 Taking contragredients and using the finite-dimensional
@@ -8840,12 +8850,12 @@ coroots at minus one.
 
 ### Compact normalizers and Cartan quotients of products
 
-For subgroups $A_i$ and $K_i$ of $G_i$, put
-$N_i=K_i\cap N_{G_i}(A_i)$. An element normalizes $A_1\times A_2$
+For subgroups $`A_i`$ and $`K_i`$ of $`G_i`$, put
+$`N_i=K_i\cap N_{G_i}(A_i)`$. An element normalizes $`A_1\times A_2`$
 if and only if each coordinate normalizes its factor. The two
-necessity statements follow by testing the elements $(a,1)$ and
-$(1,b)$. Hence the compact normalizer is $N_1\times N_2$ and its
-compact Cartan subgroup is $(A_1\cap N_1)\times(A_2\cap N_2)$.
+necessity statements follow by testing the elements $`(a,1)`$ and
+$`(1,b)`$. Hence the compact normalizer is $`N_1\times N_2`$ and its
+compact Cartan subgroup is $`(A_1\cap N_1)\times(A_2\cap N_2)`$.
 Pass to the quotient coordinate by coordinate. The resulting
 isomorphism preserves the classes of the actual representatives.
 
@@ -8865,12 +8875,12 @@ and the two-reflection sign condition.
 
 ### The spherical multiplicity of the actual compact product
 
-For subgroups $A_i,K_i$ of $G_i$, use the actual quotients of the
-compact normalizers by their Cartan subgroups. Write $M_i$ for the
-spherical multiplicity of a finite-dimensional representation $V_i$
-of $K_i$. The external tensor product of $M_1$ and $M_2$, pulled back
+For subgroups $`A_i,K_i`$ of $`G_i`$, use the actual quotients of the
+compact normalizers by their Cartan subgroups. Write $`M_i`$ for the
+spherical multiplicity of a finite-dimensional representation $`V_i`$
+of $`K_i`$. The external tensor product of $`M_1`$ and $`M_2`$, pulled back
 along the product quotient isomorphism, is equivalent to the
-spherical multiplicity of $V_1\otimes V_2$ for $K_1\times K_2$.
+spherical multiplicity of $`V_1\otimes V_2`$ for $`K_1\times K_2`$.
 Indeed the product normalizer maps its Cartan subgroup onto the
 product of the two Cartan subgroups. Apply pullback of spherical
 multiplicities along this map, then use the tensor formula on the
@@ -8888,7 +8898,7 @@ whose images lie in the first factor, the sign condition for an
 external tensor product with nonzero second factor is precisely the
 sign condition for the two indicated root reflections in the first
 factor. Use the existing equivalence of sign containment with the
-existence of a common eigenvector of eigenvalue $-1$. Each image acts
+existence of a common eigenvector of eigenvalue $`-1`$. Each image acts
 by its first-factor operator tensored with the identity, so the
 common-eigenvector criterion applies with a two-element index set.
 Declaration `containsRootPairSign_externalTensor_left_iff`, in
@@ -8896,15 +8906,15 @@ Declaration `containsRootPairSign_externalTensor_left_iff`, in
 
 ### Spherical petite classification under a central quotient
 
-Let $p:K\to K'$ be a surjective local diffeomorphism of compact Lie
+Let $`p:K\to K'`$ be a surjective local diffeomorphism of compact Lie
 groups with central kernel contained in the compact Cartan subgroup.
 Suppose that the Cartan map is surjective and that the map of compact
 normalizers induces the specified isomorphism of Weyl quotients. Give
-$K'$ the images under $dp$ of the chosen generators for $K$. Both
+$`K'`$ the images under $`dp`$ of the chosen generators for $`K`$. Both
 spherical assertions hold on one side if and only if they hold on the
 other, with the Weyl identifications related by the quotient map.
 Pullback preserves irreducibility, the level bound, and the spherical
-condition. Every irreducible spherical representation of $K$
+condition. Every irreducible spherical representation of $`K`$
 descends by the central-kernel lemma. The descended representation
 preserves the same level bound and spherical condition. In both
 directions use the existing equivalence of the entire spherical
@@ -8915,12 +8925,12 @@ quotient entry.
 
 ### Irreducible external tensor products of group representations
 
-For finite-dimensional irreducible complex representations $U,V$ of
-groups $G,H$, the external tensor representation of $G\times H$ on
-$U\otimes_{\mathbb C} V$ is irreducible. An invariant subspace is
+For finite-dimensional irreducible complex representations $`U,V`$ of
+groups $`G,H`$, the external tensor representation of $`G\times H`$ on
+$`U\otimes_{\mathbb C} V`$ is irreducible. An invariant subspace is
 invariant under the two group algebras because it is invariant under
-$(g,1)$ and $(1,h)$ for every $g,h$. Schur's lemma gives the scalar
-endomorphism condition for $U$ over $\mathbb C[G]$. Apply the existing
+$`(g,1)`$ and $`(1,h)`$ for every $`g,h`$. Schur's lemma gives the scalar
+endomorphism condition for $`U`$ over $`\mathbb C[G]`$. Apply the existing
 irreducibility criterion for the two algebra actions on a tensor
 product. Declaration `irreducible_externalTensorProduct` in
 `ExternalTensorGroupIrreducibility.lean`, in the tensor product
@@ -8943,9 +8953,9 @@ original Cartan involution. Declaration
 
 ### The compact image of a central homomorphism
 
-For an ambient central homomorphism $f:G\to G'$ and a target Cartan
-subgroup $A'$ contained in its image, take the source Cartan to be
-$f^{-1}(A')$ and the target compact subgroup to be the image of the
+For an ambient central homomorphism $`f:G\to G'`$ and a target Cartan
+subgroup $`A'`$ contained in its image, take the source Cartan to be
+$`f^{-1}(A')`$ and the target compact subgroup to be the image of the
 source compact subgroup. The normalizer of the inverse image is the
 inverse image of the normalizer. The induced quotient isomorphism
 sends the class of a representative to the class of its image.
@@ -8960,7 +8970,7 @@ quotient entry.
 
 At positive rank, a symplectic matrix commuting with every upper
 unipotent having a symmetric off-diagonal block and with the lower
-unipotent having the identity block is scalar and equals $1$ or $-1$.
+unipotent having the identity block is scalar and equals $`1`$ or $`-1`$.
 Use the same block computation for the center and for the source
 kernel of the matrix graph. The corresponding block nilpotents
 belong to the symplectic Lie algebra. A kernel element acts trivially
@@ -8991,11 +9001,11 @@ exponential of the prescribed symplectic matrix. Declaration
 
 ### The compact factor of the symplectic matrix graph
 
-If conjugation by a symplectic matrix $U$ commutes with negative
-transpose on the symplectic Lie algebra, then $U^{\mathsf T}U$
+If conjugation by a symplectic matrix $`U`$ commutes with negative
+transpose on the symplectic Lie algebra, then $`U^{\mathsf T}U`$
 centralizes that algebra. The centralizer calculation with the
-symmetric block nilpotents gives $U^{\mathsf T}U=\pm1$, and a diagonal
-entry of $U^{\mathsf T}U$ is a sum of squares, so the sign is positive.
+symmetric block nilpotents gives $`U^{\mathsf T}U=\pm1`$, and a diagonal
+entry of $`U^{\mathsf T}U`$ is a sum of squares, so the sign is positive.
 For a point of the graph above a fixed point of the original Cartan
 involution, covariance of the two adjoint actions and the matched
 Lie differentials give the conjugation identity. Thus its matrix
@@ -9042,15 +9052,15 @@ in `TypeCPrescribedRootRotations.lean`.
 
 ### Logarithms of compact symplectic matrices
 
-On the finite spectrum of a complex unitary matrix $U$, the function
-$z\mapsto i\arg z$ is continuous and has purely imaginary values.
+On the finite spectrum of a complex unitary matrix $`U`$, the function
+$`z\mapsto i\arg z`$ is continuous and has purely imaginary values.
 Its exponential is the identity function on the spectrum. The
 continuous functional calculus gives a skew-Hermitian logarithm of
-$U$. Use `exists_skewHermitian_log_of_mem_unitary` in
+$`U`$. Use `exists_skewHermitian_log_of_mem_unitary` in
 `UnitaryMatrixLogarithm.lean`.
 
-Realification sends $A+iB$ to the real block matrix with rows
-$(A,-B)$ and $(B,A)$. It is an injective real algebra homomorphism,
+Realification sends $`A+iB`$ to the real block matrix with rows
+$`(A,-B)`$ and $`(B,A)`$. It is an injective real algebra homomorphism,
 carries conjugate transpose to transpose, and commutes with the
 standard symplectic matrix. It inverts the complex-coordinate map
 on the orthogonal symplectic subgroup. Thus realification carries a
@@ -9069,11 +9079,11 @@ Record the resulting image equality in `TypeCOriginalCompactImage.lean`.
 ### Exponential and sign factors of the symplectic diagonal Cartan
 
 In the given diagonal subgroup the entries in paired positions are
-$a_i,a_i^{-1}$. Write $a_i=\epsilon_i\lvert a_i\rvert$ with
-$\epsilon_i\in\{1,-1\}$. The diagonal matrix with $\epsilon_i$ in
+$`a_i,a_i^{-1}`$. Write $`a_i=\epsilon_i\lvert a_i\rvert`$ with
+$`\epsilon_i\in\lbrace1,-1\rbrace`$. The diagonal matrix with $`\epsilon_i`$ in
 both positions is orthogonal and symplectic. The remaining factor
 is the exponential of the diagonal symplectic Lie element with
-paired entries $\log\lvert a_i\rvert,-\log\lvert a_i\rvert$.
+paired entries $`\log\lvert a_i\rvert,-\log\lvert a_i\rvert`$.
 Use `exists_compactSymplectic_mul_exp_of_mem_diagonal` in
 `SymplecticDiagonalExponential.lean`. This factorization and the
 compact image theorem give preimages of the entire standard
@@ -9100,9 +9110,9 @@ image by the compact image and diagonal exponential results.
 
 ### The compact symplectic subgroup as a centralizer
 
-The standard symplectic matrix $J$ is a symplectic group element.
-A symplectic matrix centralizes $J$ exactly when it is orthogonal,
-by the form-preservation equation and invertibility of $J$. Use
+The standard symplectic matrix $`J`$ is a symplectic group element.
+A symplectic matrix centralizes $`J`$ exactly when it is orthogonal,
+by the form-preservation equation and invertibility of $`J`$. Use
 `symplecticOrthogonalSubgroup_eq_centralizer_symJ` in
 `SymplecticOrthogonalComplexAction.lean`. This identifies the target
 compact subgroup with the fixed real points of conjugation by the
@@ -9111,8 +9121,8 @@ corresponding point of the standard symplectic group scheme.
 ### Lie charts on the standard compact symplectic group
 
 In the existing real-point comparison for the symplectic group
-scheme, let $s$ correspond to $J$. Conjugation by $s$ is an
-algebraic involution. Indeed $J^2=-1$, so its square agrees with
+scheme, let $`s`$ correspond to $`J`$. Conjugation by $`s`$ is an
+algebraic involution. Indeed $`J^2=-1`$, so its square agrees with
 the identity on real points, and the real points of the smooth
 geometrically connected affine group determine the pullbacks of
 regular functions. The real points of the fixed subgroup of this
@@ -9124,8 +9134,8 @@ Use `exists_symplecticOrthogonalSubgroup_lieStructure` in
 
 ### The compact projections associated to matching Cartans
 
-Let $p$ be the finite covering projection on the original side and
-$F$ the continuous homomorphism on the matrix side. Suppose the
+Let $`p`$ be the finite covering projection on the original side and
+$`F`$ the continuous homomorphism on the matrix side. Suppose the
 inverse images of the two Cartans coincide and the original compact
 Cartan intersection is finite. The inverse image of the original
 compact subgroup is compact and carries its pulled-back Lie charts.
@@ -9139,10 +9149,10 @@ finite coverings give the comparison for the supplied image charts.
 Use `exists_compactComparison_lieStructure` in
 `CompactComparisonCover.lean`.
 
-For a compact Lie subgroup $K$ and a clopen ambient subgroup $C$,
-the intersection is clopen in $K$ and inherits its restricted
-charts. Its natural inclusion into $C$ transports those charts
-to the subgroup $K\cap C$ with the subspace topology from $C$.
+For a compact Lie subgroup $`K`$ and a clopen ambient subgroup $`C`$,
+the intersection is clopen in $`K`$ and inherits its restricted
+charts. Its natural inclusion into $`C`$ transports those charts
+to the subgroup $`K\cap C`$ with the subspace topology from $`C`$.
 Use `exists_compactLieStructure_comap_subtype_of_clopen` in the same
 file for the restriction of the original fixed subgroup to the
 real identity component.
@@ -9164,7 +9174,7 @@ comparisons. Use `exists_typeCOriginalCompactComparison_lieStructure`
 in `TypeCOriginalCompactComparison.lean`.
 
 The skew-symmetric symplectic logarithm of a compact matrix joins
-the identity to that matrix by $t\mapsto\exp(tZ)$ in the compact
+the identity to that matrix by $`t\mapsto\exp(tZ)`$ in the compact
 subgroup. Use `pathConnectedSpace_symplecticOrthogonalSubgroup`
 in `CompactSymplecticLogarithm.lean`. Smoothness of individual
 matrix entries follows from automatic smoothness of the inclusion
@@ -9172,9 +9182,9 @@ into matrix units and from linearity of the entry maps.
 
 ### Type C classification for projected matrix exponentials
 
-The projected normalized rotation at parameter $t$ has matrix
-$\exp(t\,dZ_\alpha)$, where $Z_\alpha$ is the normalized original
-Lie generator and $d$ is the prescribed Lie isomorphism. This
+The projected normalized rotation at parameter $`t`$ has matrix
+$`\exp(t\thinspace dZ_\alpha)`$, where $`Z_\alpha`$ is the normalized original
+Lie generator and $`d`$ is the prescribed Lie isomorphism. This
 identity supplies the value at zero, the addition law, and the
 inverse of the quarter rotation. The conjugation calculation for
 that quarter rotation gives the original coreflection on the
@@ -9200,16 +9210,16 @@ continuous for the matrix subgroup topology. Use
 
 ### Spherical petite types on the two images of a common compact cover
 
-Let $f_i:D\to G_i$ be homomorphisms with central kernels and let
-$A_i\leq f_i(D)$ be subgroups with the same inverse image $B$ in $D$.
-Suppose the image homomorphisms $p_i:L\to K_i$ from a compact Lie
-subgroup $L$ to its images $K_i$ are local diffeomorphisms. The
-compact normalizer quotients of $A_i$ are identified by composing
+Let $`f_i:D\to G_i`$ be homomorphisms with central kernels and let
+$`A_i\leq f_i(D)`$ be subgroups with the same inverse image $`B`$ in $`D`$.
+Suppose the image homomorphisms $`p_i:L\to K_i`$ from a compact Lie
+subgroup $`L`$ to its images $`K_i`$ are local diffeomorphisms. The
+compact normalizer quotients of $`A_i`$ are identified by composing
 the quotient isomorphisms from the compact normalizer quotient of
-$B$. The resulting isomorphism carries the classes of two images
+$`B`$. The resulting isomorphism carries the classes of two images
 of the same source representative to one another. Apply spherical
 central image invariance to each map, using the same generators
-in the Lie algebra of $L$. For the image generators the two
+in the Lie algebra of $`L`$. For the image generators the two
 spherical petite assertions are then equivalent under the induced
 quotient isomorphism. Use
 `exists_sphericalPetiteClassification_iff_of_common_central_cover`
@@ -9218,14 +9228,14 @@ subgroups and their given restricted projections.
 
 ### Spherical type C classification through the compact cover
 
-Let $K_0$ denote the original compact subgroup in the ambient
-identity component. Use a common compact cover of $K_0$ and of the
+Let $`K_0`$ denote the original compact subgroup in the ambient
+identity component. Use a common compact cover of $`K_0`$ and of the
 orthogonal symplectic subgroup. For each root, use one based smooth
 curve in the common compact subgroup and take its two images as the
 rotation curves. Differentiating the two compositions gives the
 generators required by the central image comparison. The prescribed
 matrix exponential formula therefore transfers both spherical
-assertions to $K_0$. At the quarter parameter the matrix representative
+assertions to $`K_0`$. At the quarter parameter the matrix representative
 normalizes the matrix Cartan. Equality of the Cartan inverse images
 implies that the common representative normalizes their inverse image,
 and its projection normalizes the original Cartan. Hence the two
@@ -9271,12 +9281,12 @@ the prescribed Weyl identification. Use the type C counterparts of
 
 ### The prescribed original Cartan in trace-zero matrix coordinates
 
-For type $A$, use the existing diagonal Lie subalgebra of the
+For type $`A`$, use the existing diagonal Lie subalgebra of the
 trace-zero matrices. Its adjoint action is the restriction of
 the adjoint action on all matrices. The latter is diagonal in
 the basis of matrix units, and the trace-zero subspace is
 invariant. The restriction is therefore triangularizable over
-$\mathbb R$. Negative transpose preserves trace zero and
+$`\mathbb R`$. Negative transpose preserves trace zero and
 negates the diagonal subalgebra. The faithful matrix inclusion
 gives positivity of its Cartan form on the derived Lie algebra.
 Apply the original simultaneous Cartan comparison to this standard
@@ -9289,9 +9299,9 @@ direction from the original Lie algebra to the matrices.
 For the standard special linear group in matrix size at least two,
 use the transvection decomposition into elementary transvections
 and diagonal matrices supported on two coordinates. On those two
-coordinates write $T_{ij}(u)=1+uE_{ij}$. The diagonal matrix with
-entries $c$ and $c^{-1}$ is
-$T_{ij}(c-1)T_{ji}(1)T_{ij}(c^{-1}-1)T_{ji}(-c)$.
+coordinates write $`T_{ij}(u)=1+uE_{ij}`$. The diagonal matrix with
+entries $`c`$ and $`c^{-1}`$ is
+$`T_{ij}(c-1)T_{ji}(1)T_{ij}(c^{-1}-1)T_{ji}(-c)`$.
 Each transvection is joined to the identity by the real parameter
 of its elementary matrix. The identity component is a subgroup,
 so the special linear group is connected. Use
@@ -9310,7 +9320,7 @@ give the prescribed matrix exponential on the graph. Use
 `exists_specialLinearMatrixGraph_of_lieEquiv` in
 `TypeAOriginalMatrixGraph.lean`.
 
-For the original type $A$ group, restrict the prescribed Lie
+For the original type $`A`$ group, restrict the prescribed Lie
 equivalence to the Lie algebra of the real identity component
 using the differential of its open inclusion. Apply the standard
 special linear graph theorem to that equivalence. The composite
@@ -9323,8 +9333,8 @@ in `TypeAOriginalMatrixGraph.lean`.
 
 The centralizer of the trace-zero diagonal Lie algebra in the
 real special linear group is the full determinant-one diagonal
-subgroup. For distinct indices $i,j$, commutation with
-$E_{ii}-E_{jj}$ gives $2g_{ij}=0$. Conversely, diagonal matrices
+subgroup. For distinct indices $`i,j`$, commutation with
+$`E_{ii}-E_{jj}`$ gives $`2g_{ij}=0`$. Conversely, diagonal matrices
 commute. On the graph the two adjoint actions correspond by
 covariance of the projection differentials. Hence their inverse
 images of the pointwise Lie Cartan centralizers coincide. The
@@ -9342,11 +9352,11 @@ with that torus. Hence the original and standard split Cartans
 have equal inverse images on the graph. Use
 `typeAOriginalSpecialLinearGraph_comap_cartan` in the same file.
 
-For a determinant-one matrix $U$, suppose conjugation by $U$
+For a determinant-one matrix $`U`$, suppose conjugation by $`U`$
 commutes with transpose on the trace-zero Lie algebra. Then
-$U^{\mathsf T}U$ commutes with every off-diagonal matrix unit,
+$`U^{\mathsf T}U`$ commutes with every off-diagonal matrix unit,
 and hence is a scalar matrix. Each diagonal entry of
-$U^{\mathsf T}U$ is nonnegative and its determinant is one.
+$`U^{\mathsf T}U`$ is nonnegative and its determinant is one.
 Consequently the scalar is one. Use
 `specialLinearMatrix_transpose_mul_eq_one_of_conjugation_transpose`
 in `SpecialLinearMatrixOrthogonality.lean`.
@@ -9378,12 +9388,12 @@ Use `exists_typeAOriginalCompactComparison_lieStructure`
 in `TypeAOriginalCompactComparison.lean`.
 
 For a prescribed type A normalized root homomorphism, write its
-root as a difference of diagonal entries in positions $p,q$. On
-the diagonal direction $E_{pp}-E_{qq}$ the upper generator has
-eigenvalue two and therefore lies on the line $\mathbb R E_{pq}$.
+root as a difference of diagonal entries in positions $`p,q`$. On
+the diagonal direction $`E_{pp}-E_{qq}`$ the upper generator has
+eigenvalue two and therefore lies on the line $`\mathbb R E_{pq}`$.
 Compatibility with negative transpose determines the lower
 generator, and the standard rank-one relations force the upper
-coefficient to be $1$ or $-1$. Thus the prescribed compact
+coefficient to be $`1`$ or $`-1`$. Thus the prescribed compact
 generator is the coordinate-plane generator with one of the two
 orientations. Use `typeANormalizedRootGenerator_eq_signed_pair`
 and `exists_typeANormalizedRootGenerator_eq_signed_pair` in
@@ -9407,7 +9417,7 @@ the support by the adjacent pairs. Use
 `exists_typeABase_of_ordered_root_differences` in
 `TypeAOrderedRootBase.lean`.
 
-For the diagonal realization in dimension $n+1$, evaluate the
+For the diagonal realization in dimension $`n+1`$, evaluate the
 adjacent roots on the trace-zero diagonals obtained from the
 characteristic functions of the initial intervals by subtracting
 their mean. The resulting values are Kronecker deltas. They prove
@@ -9416,7 +9426,7 @@ base theorem applies to the original Lie algebra. Use
 `exists_typeADiagonalCartanIn_ordered_root_base` in
 `TypeADiagonalOrderedRootBase.lean`.
 
-Retain the particular Weyl identification in the type $A$
+Retain the particular Weyl identification in the type $`A`$
 spherical theorem. The identification is the permutation action
 of the compact normalizer quotient followed by a Weyl group
 isomorphism sending successive transpositions to the specified
@@ -9425,7 +9435,7 @@ for this composite. Use
 `typeA_sphericalPetiteClassification_for_weylEquiv` in
 `TypeAPrescribedWeylPetite.lean`.
 
-Transport the standard type $A$ rotations from the special
+Transport the standard type $`A`$ rotations from the special
 orthogonal group to the compact subgroup of the special linear
 group by the existing Cayley equivalence. The rank-one
 differential and the exponential formula are preserved under
@@ -9438,7 +9448,7 @@ Both parameter orientations give the same transposition in the
 compact normalizer quotient, since the corresponding quarter
 turns are inverse and a transposition is self-inverse.
 
-For the projected type $A$ family, choose the ordered coordinate
+For the projected type $`A`$ family, choose the ordered coordinate
 planes of the simple roots and a corresponding ordered plane for
 each other root. The normalized generator formula identifies the
 projected exponential with the canonical plane curve up to
@@ -9458,20 +9468,20 @@ exponential. Its smoothness and the local inverse of the compact
 matrix projection imply smoothness of the lifted curve. Transfer
 both spherical assertions and the quarter-turn classes along the
 compact projections. The same component comparison and character
-twist as in type $C$ give the assertions for the full original
-type $A$ group. Use `TypeAOriginalSphericalGraph.lean`,
+twist as in type $`C`$ give the assertions for the full original
+type $`A`$ group. Use `TypeAOriginalSphericalGraph.lean`,
 `TypeAOriginalFullSphericalPetite.lean`, and
 `TypeAOriginalFullPetite.lean`.
 
-For type $D$, start in the even hyperbolic matrix realization with
-matrix $J_D$. Each coordinate $i$ has an opposite $\bar i$ and the
-skew-adjoint condition is $X_{\bar j,\bar i}=-X_{ij}$. Use the
-diagonal subalgebra with entries $(h,-h)$ and the paired matrix
-units $E_{ij}-E_{\bar j,\bar i}$. The diagonal coordinates separate
+For type $`D`$, start in the even hyperbolic matrix realization with
+matrix $`J_D`$. Each coordinate $`i`$ has an opposite $`\bar i`$ and the
+skew-adjoint condition is $`X_{\bar j,\bar i}=-X_{ij}`$. Use the
+diagonal subalgebra with entries $`(h,-h)`$ and the paired matrix
+units $`E_{ij}-E_{\bar j,\bar i}`$. The diagonal coordinates separate
 the positions, giving the Cartan normalizer calculation.
 The paired units span and are simultaneous eigenvectors, giving
 the splitting property. The off-diagonal nonzero paired units
-give the roots $\pm\varepsilon_i\pm\varepsilon_j$ for $i\ne j$.
+give the roots $`\pm\varepsilon_i\pm\varepsilon_j`$ for $`i\ne j`$.
 Opposite-coordinate conjugation equals negative transpose
 on this Lie algebra. Use `TypeDMatrixCartan.lean`,
 `TypeDMatrixRootSystem.lean`, and `TypeDOriginalCartan.lean`.
@@ -9496,7 +9506,7 @@ formulas for every lifted line. Use
 For the compact image use the full inverse image of the original
 compact subgroup in the real identity component. A matrix in
 the connected graph has positive determinant on its upper-left
-block. The block equation $P^{\mathsf T}P=1+R^{\mathsf T}R$
+block. The block equation $`P^{\mathsf T}P=1+R^{\mathsf T}R`$
 makes this determinant nonzero, and continuity fixes its sign
 at the identity. On the fixed inverse image, use the adjoint
 comparison with the involution to show that the matrix preserves
@@ -9519,7 +9529,7 @@ The compact quotient map is therefore a covering, and both
 compact projections are local diffeomorphisms in the pullback
 charts. Use `OrthogonalGraphCompactComparison.lean`.
 
-In the paired signature coordinates of type $D$, every root
+In the paired signature coordinates of type $`D`$, every root
 is a signed sum of two distinct coordinate functionals. Apply the
 long-root matrix exponential comparison with the same indexing
 of planes in the two blocks. For the two reference directions,
@@ -9539,9 +9549,9 @@ in `TypeDOriginalQuarterReflection.lean`.
 
 Choose the ordered difference roots on the chain and append the
 sum of the last two coordinates. Differences telescope along the
-chain. For positions $i<j$, write the positive sum as the sum of
-the difference from $i$ to the penultimate position, the difference
-from $j$ to the last position, and the last simple root. Every root
+chain. For positions $`i<j`$, write the positive sum as the sum of
+the difference from $`i`$ to the penultimate position, the difference
+from $`j`$ to the last position, and the last simple root. Every root
 or its negative is therefore in the monoid generated by the chosen
 roots. These roots span and their number is the rank, so they form
 a base. In the coordinate basis, the pre-reflection of each chosen
@@ -9552,7 +9562,7 @@ simple reflections under the same coordinate Weyl isomorphism.
 Use `exists_typeD_base_with_signed_reflections` in
 `ClassicalWeylCartan.lean`.
 
-For the original type $D$ classification, lift the prescribed
+For the original type $`D`$ classification, lift the prescribed
 exponential lines to the common graph. The compact projection
 gives the normalized paired curves and hence their compact
 generators up to sign. Transport the standard matrix
@@ -9644,7 +9654,7 @@ other Cartan summand. Conversely, a factor root vector inserted
 in the product realizes the root extended by zero. Use
 `exists_productCartan_rootEquiv` in `ProductCartanRoots.lean`.
 
-Lifting a factor $\mathfrak{sl}_2$ triple by zero in the other
+Lifting a factor $`\mathfrak{sl}_2`$ triple by zero in the other
 factor identifies its coroot with the coroot of the extended root.
 Use the two Cartan projections and the induced dual equivalence
 to compare roots, coroots, and evaluations in
@@ -9684,17 +9694,17 @@ algebra. For a complementary pair of semisimple ideals, use
 the same addition equivalence and the actual Cartan and
 involution restrictions. Use `ReductivePetiteReferenceCartan.lean`.
 
-For types $A$ and $D$, use the Cartan matrices of the standard
+For types $`A`$ and $`D`$, use the Cartan matrices of the standard
 ordered simple roots in the actual diagonal Cartans. Deduce
 nondegeneracy of the matrix Killing forms from centrality of the
-radical and vanishing of the centre. In type $A$, test commutation
-with the off-diagonal matrix units and use trace zero. In type $D$,
-test the roots of weights $h_i-h_j$ and $h_i+h_j$. Use
+radical and vanishing of the centre. In type $`A`$, test commutation
+with the off-diagonal matrix units and use trace zero. In type $`D`$,
+test the roots of weights $`h_i-h_j`$ and $`h_i+h_j`$. Use
 `ClassicalSimpleMatrixCartan.lean` and the trace-zero computation
 in `TypeAOriginalCartan.lean`.
 
 An isomorphism of root pairings transports the chosen simple
-base, adjacent pairs, and the long roots of each embedded $G_2$.
+base, adjacent pairs, and the long roots of each embedded $`G_2`$.
 Use the common negative eigenspace criterion to compare each sign
 exclusion for the induced Weyl isomorphism. Apply the resulting
 equivalence to the two assertions of spherical classification
@@ -9781,7 +9791,7 @@ these evaluation identities in `exists_productCartan_root_corootEquivalences`
 alongside the root and coroot identities. In `ProductRootHomomorphisms.lean`,
 project a prescribed homomorphism to the factor of its root. The opposite
 projection is zero by the root equation, the involution, and the spanning
-generators of $\mathfrak{sl}_2$. Thus the factor compact rotations and
+generators of $`\mathfrak{sl}_2`$. Thus the factor compact rotations and
 their extensions to the product can be matched to the prescribed family
 without changing the normalized generators.
 
@@ -9807,7 +9817,7 @@ over the simple ideals.
 In `ClassicalSimplePetiteReference.lean`, choose the standard reference
 group from the canonical classical type of the given simple Cartan.
 Use the Lie equivalence respecting its diagonal Cartan to transport the
-absence of embedded $G_2$. The factor data needed by the binary product
+absence of embedded $`G_2`$. The factor data needed by the binary product
 are taken from the same reference calculations that give the spherical
 classification.
 
@@ -9882,25 +9892,25 @@ families. The Cartan centralizer and quarter-turn comparisons
 then transfer the two spherical assertions and the exact reflection
 classes. Use `SphericalPetiteFiniteCartanComparison.lean`.
 
-The coroot for the difference of coordinates $p,q$ is the
-diagonal direction $E_{pp}-E_{qq}$. The bracket of $E_{pq}$
-and $E_{qp}$ places the direction in the corresponding coroot
+The coroot for the difference of coordinates $`p,q`$ is the
+diagonal direction $`E_{pp}-E_{qq}`$. The bracket of $`E_{pq}`$
+and $`E_{qp}`$ places the direction in the corresponding coroot
 space, and the root evaluates to two there. Use
 `typeADiagonalCartanIn_coroot_matrix` in
 `TypeADiagonalRootCoordinates.lean` and reuse the matrix root
 vectors in the existence proof for roots. Evaluating adjacent
 differences on these directions gives the Cartan matrix of
-type $A$ in the ordered base.
+type $`A`$ in the ordered base.
 
 For the comparison with the lifted original root curves, express
-the canonical type $A$ plane rotation as a matrix exponential.
+the canonical type $`A`$ plane rotation as a matrix exponential.
 Its normalized derivative in the cofactor group is the rank-one
 block derivative. Naturality under the matrix units homomorphism
-gives its exponential with generator $E_{pq}-E_{qp}$.
+gives its exponential with generator $`E_{pq}-E_{qp}`$.
 Use `typeACofactor_planeRotation_matrixExp` in
 `TypeACompactCayleyPlaneRotations.lean`.
 
-The permutation isomorphism of the ordered type $A$ base
+The permutation isomorphism of the ordered type $`A`$ base
 sends every transposition to the reflection for the
 corresponding difference of diagonal coordinates. A simple
 reflection exchanges the two adjacent coordinate functionals
@@ -9914,7 +9924,7 @@ faithfulness of the Weyl group action on the root span. Use
 
 ## 2026-11-16 — The matrix Levi retraction for type A
 
-For a finite ordered coordinate set $J$, let `m : J → ℤ` be the
+For a finite ordered coordinate set $`J`$, let `m : J → ℤ` be the
 weights of the diagonal cocharacter. The parabolic is the existing
 `cocharacterMatrixStabilizer m`. Its Levi subgroup is the intersection
 of that stabilizer with `cocharacterMatrixStabilizer (fun i ↦ -m i)`. The two
@@ -9944,29 +9954,29 @@ Use `TypeAParabolicLieGroup.lean`.
 
 Use the multiplication homeomorphism from the kernel of the Levi
 projection times the Levi subgroup to the parabolic. Its inverse
-sends $g$ to $(g r(g)^{-1},r(g))$, with $r(g)$ included in the
+sends $`g`$ to $`(g r(g)^{-1},r(g))`$, with $`r(g)`$ included in the
 parabolic. Use `typeAParabolicSplitHomeomorph` in
 `TypeAParabolicSplitTopology.lean`.
 
 ## 2026-11-16 — Fourier coefficients of the real rank-one kernel
 
-For a positive rank-one parameter $s$ and a real rotation weight $k$,
-`realSineKernelFourierMoment s k` is the integral on $[0,\pi]$ of
-$\sin(t)^{s-1}e^{\mathrm{i}kt}$. Use the actual rank-one kernel and the
+For a positive rank-one parameter $`s`$ and a real rotation weight $`k`$,
+`realSineKernelFourierMoment s k` is the integral on $`[0,\pi]`$ of
+$`\sin(t)^{s-1}e^{\mathrm{i}kt}`$. Use the actual rank-one kernel and the
 same complex exponent as in `realSineKernel_weight_two_integrals`.
-Integrating the derivative of $2\sin(t)^s e^{\mathrm{i}kt}$ gives
+Integrating the derivative of $`2\sin(t)^s e^{\mathrm{i}kt}`$ gives
 the recurrence for all weights. The product formula for the even
 weights follows from the recurrence and the positive spherical
 coefficient at zero. Use `TypeARankOneFourierMoments.lean`.
 
 ## 2026-11-16 — The two matrix blocks of the Levi subgroup
 
-For a coordinate equivalence $e:J\simeq J_1\sqcup J_2$, use the
-cocharacter weights one on $J_1$ and zero on $J_2$.
+For a coordinate equivalence $`e:J\simeq J_1\sqcup J_2`$, use the
+cocharacter weights one on $`J_1`$ and zero on $`J_2`$.
 The existing Levi subgroup for these weights consists of the invertible
 matrices preserving both summands. The comparison with the product of
 general linear groups is the original block diagonal matrix map after
-reindexing by $e$. The inverse takes the two diagonal submatrices.
+reindexing by $`e`$. The inverse takes the two diagonal submatrices.
 Use `typeATwoBlockWeights` and `typeATwoBlockLeviMulEquiv` in
 `TypeATwoBlockLevi.lean`.
 
@@ -9987,19 +9997,19 @@ atlases. Use `exists_typeATwoBlockLeviSmoothFactors` in
 
 For two ordered blocks, identify the actual kernel of the Levi
 projection with the additive group of rectangular real matrices.
-The homomorphism sends $X$ to the matrix with identity diagonal
-blocks, upper-right block $X$, and lower-left block zero. Its inverse
+The homomorphism sends $`X`$ to the matrix with identity diagonal
+blocks, upper-right block $`X`$, and lower-left block zero. Its inverse
 takes the upper-right submatrix. Use `TypeATwoBlockParabolicRadical.lean`.
 
-Conjugation by a Levi element with diagonal blocks $(a,d)$ acts in
-the rectangular coordinates by $X\mapsto aXd^{-1}$. Use
+Conjugation by a Levi element with diagonal blocks $`(a,d)`$ acts in
+the rectangular coordinates by $`X\mapsto aXd^{-1}`$. Use
 `typeATwoBlockRadicalLinearEquiv` in
 `TypeATwoBlockRadicalConjugation.lean` for this linear automorphism.
 Its comparison with conjugation is the equality in the original
 parabolic between left multiplication of a radical element by the
 Levi element and right multiplication of the transformed radical
 element by the same Levi element. The matrix of the action in the
-standard rectangular basis is $a\otimes(d^{-1})^{\mathsf T}$.
+standard rectangular basis is $`a\otimes(d^{-1})^{\mathsf T}`$.
 
 For the modular character of the real general linear group, use
 its invariance under continuous group isomorphisms. The inverse
@@ -10021,8 +10031,8 @@ The root normalization of the ambient scalar principal series
 restricts to the two root normalizations on the Levi, with one
 additional summand for each pair of coordinates in distinct
 blocks. With the first block preceding the second, this sum is
-$|J_2|\sum_{i\in J_1}H_i-|J_1|\sum_{j\in J_2}H_j$ at a diagonal
-coordinate vector $H$. Use the existing finite set of positive
+$`|J_2|\sum_{i\in J_1}H_i-|J_1|\sum_{j\in J_2}H_j`$ at a diagonal
+coordinate vector $`H`$. Use the existing finite set of positive
 roots in `TypeATwoBlockRootNormalization.lean`.
 
 Compare the actual normalized scalar inducing actions on the
@@ -10033,7 +10043,7 @@ the actual logarithm of the ambient triangular matrix. The
 additional exponential factor is the actual half-modular character
 of the parabolic. Use `TypeATwoBlockInducingNormalization.lean`.
 
-The Levi scalar representation on $\mathbb C$ is the product
+The Levi scalar representation on $`\mathbb C`$ is the product
 of the scalar actions of the two factor Borels, transported by
 the inverse of the original Levi Borel isomorphism. Use
 `typeATwoBlockLeviScalarRepresentation` in
@@ -10081,21 +10091,21 @@ vector to the normalized spherical vector. Use
 `exists_typeASphericalLongestIntertwiner` in the draft.
 
 For the mixed Haar pairing of the original spherical series at
-$\lambda$ and $-\lambda$, use the matrix-entry basis on the tangent
+$`\lambda`$ and $`-\lambda`$, use the matrix-entry basis on the tangent
 of the full group and the restricted entry basis on the upper
-triangular tangent. The coefficient of $E_{ij}$ in its bracket
-with $X$ is $X_{ii}-X_{jj}$. The full sum is zero and the upper
+triangular tangent. The coefficient of $`E_{ij}`$ in its bracket
+with $`X`$ is $`X_{ii}-X_{jj}`$. The full sum is zero and the upper
 triangular sum is the sum of the positive roots evaluated on the
 differential of the diagonal logarithm. The compact tangent has
-the positive invariant form $-\operatorname{tr}(XY)$ on its
+the positive invariant form $`-\mathrm{tr}(XY)`$ on its
 skew-symmetric matrix image. Apply the original normalized Haar
 pairing theorem with these data. Use
 `exists_typeASphericalMixedHaarPairing` in the draft of Lemma 12.1.
 
-To prove generation by the spherical vector $v_0$, use the compact
+To prove generation by the spherical vector $`v_0`$, use the compact
 multiplicity spaces of the actual principal series. If every map from an
 irreducible smooth finite-dimensional compact representation to the
-principal series has image in the joint span of $v_0$, compact
+principal series has image in the joint span of $`v_0`$, compact
 semisimplicity identifies that span with the entire series. In Lean
 apply semisimplicity over the complex monoid algebra, and view each
 simple submodule as a smooth finite-dimensional compact type. This
@@ -10107,8 +10117,8 @@ decomposition with the upper triangular Lie algebra on the left and
 the skew-symmetric Lie algebra on the right. On an ordered product of
 their enveloping algebras, send the left factor to its normalized
 polynomial character and the right factor to its augmentation. The
-polynomial character sends $X$ to
-$\sum_i X_{ii}(\lambda_i+\rho_i)$. The relative PBW basis shows that
+polynomial character sends $`X`$ to
+$`\sum_i X_{ii}(\lambda_i+\rho_i)`$. The relative PBW basis shows that
 this evaluation has degree at most the PBW degree. Applying it to
 the actual normalized spherical vector gives evaluation at the group
 identity. This follows from the original differentiated covariance
@@ -10119,10 +10129,10 @@ the product of the diagonal linear forms of the generators.
 
 For the compact multiplicity determinant, a polynomial with complex
 coefficients that vanishes at every real point of
-$\lambda_i-\lambda_j+c=0$ is divisible by $X_i-X_j+c$. Substitute
-$X_j-c$ for $X_i$. The resulting polynomial vanishes on the product of
+$`\lambda_i-\lambda_j+c=0`$ is divisible by $`X_i-X_j+c`$. Substitute
+$`X_j-c`$ for $`X_i`$. The resulting polynomial vanishes on the product of
 real lines and is zero. The substitution agrees with the identity
-modulo the ideal generated by $X_i-X_j+c$. In a fixed matrix row,
+modulo the ideal generated by $`X_i-X_j+c`$. In a fixed matrix row,
 the factors for distinct real constants are relatively prime, since
 their difference is a nonzero constant. Factoring their product from
 the row gives the corresponding multiplicity in the determinant.
@@ -10133,11 +10143,11 @@ For the original simple-root operator, evaluate a compact
 intertwining map applied to a rotation weight vector. Evaluating its
 translate at the identity gives the rotation character multiplied by
 its original value. The sine integral therefore gives the Fourier
-moment of that weight. The moments at $2a$ and $-2a$ coincide, so the
+moment of that weight. The moments at $`2a`$ and $`-2a`$ coincide, so the
 formula applies to sums of vectors in these two weight spaces. The
 mass of the sine kernel cancels when the operator is normalized to
 preserve the spherical vector. In particular the resulting row
-multiplier vanishes if the coroot parameter is $2r+1$ with $r<a$.
+multiplier vanishes if the coroot parameter is $`2r+1`$ with $`r<a`$.
 
 Extend the real enveloping action on the spherical vector
 complex linearly. Its compact covariance follows by induction on
@@ -10161,17 +10171,17 @@ ranges over an infinite set, so multivariate polynomial uniqueness
 applies.
 
 For the passage from adjacent pairs to all positive roots, write
-$F_{ij}$ for the product of the shifted factors at the ordered pair
-$i,j$, with the same shift multiplicities for each pair. Induct on
-the second coordinate $j$ with the first coordinate $i$ fixed.
-When $i<j-1$, interchange $j-1$ and $j$. The product $F_{i,j-1}$
-is carried to $F_{ij}$. The polynomial reflection identity implies
-that $F_{ij}$ divides the product of the determinant and the
-reflected $F_{j-1,j}$. The latter root product is relatively prime
-to $F_{ij}$. Indeed, every shifted root polynomial has degree one
+$`F_{ij}`$ for the product of the shifted factors at the ordered pair
+$`i,j`$, with the same shift multiplicities for each pair. Induct on
+the second coordinate $`j`$ with the first coordinate $`i`$ fixed.
+When $`i<j-1`$, interchange $`j-1`$ and $`j`$. The product $`F_{i,j-1}`$
+is carried to $`F_{ij}`$. The polynomial reflection identity implies
+that $`F_{ij}`$ divides the product of the determinant and the
+reflected $`F_{j-1,j}`$. The latter root product is relatively prime
+to $`F_{ij}`$. Indeed, every shifted root polynomial has degree one
 and is irreducible, and factors from different unordered coordinate
 pairs have different sets of nonzero linear coefficients. Divisibility
-by $F_{ij}$ follows. Products belonging to distinct positive roots are
+by $`F_{ij}`$ follows. Products belonging to distinct positive roots are
 relatively prime by the same argument, so their full product divides
 the determinant with the individual shift multiplicities intact.
 Additivity of total degree under nonzero products gives the degree
@@ -10183,7 +10193,7 @@ diagonal sign subgroup maps each weight vector to a sum of vectors
 in the two opposite weight spaces, since the sign matrices conjugate
 the rotation to itself or its inverse. The projection annihilates
 odd weights, since the half-turn belongs to the sign subgroup and
-acts by $-1$ on those spaces. The image is the entire subspace fixed
+acts by $`-1`$ on those spaces. The image is the entire subspace fixed
 by the sign subgroup. Consequently a basis may be selected from
 these projected even-weight spaces. A permutation matrix carrying
 one coordinate plane to another transports this basis with the same
@@ -10217,15 +10227,15 @@ Injectivity of evaluation gives the same combination of the
 original intertwining maps.
 
 To compare the compact covariants with the enveloping columns, use
-the degree-$d$ real symmetric tensor power of the matrix space and
-then extend scalars to $\mathbb C$. The restriction to symmetric
+the degree-$`d`$ real symmetric tensor power of the matrix space and
+then extend scalars to $`\mathbb C`$. The restriction to symmetric
 matrices can be composed with their inclusion in the matrix space.
 Average the products of the Lie generators over the permutations of
-the tensor factors. The average has filtration degree at most $d$
-and intertwines the compact adjoint action. The degree-$d$ part of
+the tensor factors. The average has filtration degree at most $`d`$
+and intertwines the compact adjoint action. The degree-$`d`$ part of
 its polynomial evaluation sends a pure symmetric tensor to the
 product of the corresponding diagonal linear forms. In degree zero
-use the exact equality $Q(1)=1$. Extend the component identity
+use the exact equality $`Q(1)=1`$. Extend the component identity
 complex linearly. In the permutation expansion of the determinant,
 the component of degree equal to the sum of the column degrees
 depends only on these column components. Thus a nonsingular
@@ -10238,11 +10248,11 @@ For separation of variables in type A, use one variable for each
 diagonal entry of the universal symmetric matrix and one for each
 unordered off-diagonal pair. Give the diagonal variables weight one
 and the off-diagonal variables weight zero. In a principal minor on
-$k$ indices, a determinant term has diagonal degree equal to the
-number of fixed points of its permutation. Its degree-$k$ component
+$`k`$ indices, a determinant term has diagonal degree equal to the
+number of fixed points of its permutation. Its degree-$`k`$ component
 therefore comes from the identity term. Sum over the principal
-minors to obtain the $k$-th elementary symmetric polynomial on
-the diagonal. All terms have ordinary degree $k$. The homomorphism
+minors to obtain the $`k`$-th elementary symmetric polynomial on
+the diagonal. All terms have ordinary degree $`k`$. The homomorphism
 that sends the off-diagonal variables to zero carries the signed
 characteristic coefficients to the elementary symmetric
 polynomials, so algebraic independence follows from that of the
@@ -10270,18 +10280,18 @@ bijective. Induction on the filtration degree proves injectivity and
 corrects any prescribed image to prove surjectivity.
 
 For the diagonal monomial basis, enumerate the coordinates
-$x_1,\ldots,x_n$. Adjoin them in that order to the symmetric
-polynomial ring. After adjoining the first $j$, the resulting ring
+$`x_1,\ldots,x_n`$. Adjoin them in that order to the symmetric
+polynomial ring. After adjoining the first $`j`$, the resulting ring
 is generated by these coordinates and the elementary symmetric
-polynomials of $x_{j+1},\ldots,x_n$. This follows from the recurrence
+polynomials of $`x_{j+1},\ldots,x_n`$. This follows from the recurrence
 for elementary symmetric polynomials after removal of a variable.
-The polynomial $\prod_{i>j}(T-x_i)$ is monic over this ring. Any
-relation of smaller degree for $x_{j+1}$ would also vanish at all
+The polynomial $`\prod_{i>j}(T-x_i)`$ is monic over this ring. Any
+relation of smaller degree for $`x_{j+1}`$ would also vanish at all
 other trailing coordinates by permutation symmetry. Those roots are
 distinct in the diagonal polynomial ring, and a nonzero polynomial
-of degree less than $n-j$ cannot have $n-j$ distinct roots. Division
+of degree less than $`n-j`$ cannot have $`n-j`$ distinct roots. Division
 by the monic polynomial gives a free basis for this adjoining step
-with exponents from $0$ to $n-j-1$. The products of these bases give
+with exponents from $`0`$ to $`n-j-1`$. The products of these bases give
 the diagonal monomial basis. Off-diagonal monomials extend it to
 the whole symmetric coordinate ring before applying the filtered
 change of basis.
@@ -10322,19 +10332,19 @@ coordinate polynomial.
 
 Use ordinary homogeneity of the mixed complex basis to compare
 degrees of coordinates in the free basis. If a polynomial has
-degree $d$ and the coefficient at a free basis element of degree
-$d_j$ has a nonzero monomial of invariant degree $r$, then
-$d=d_j+r$. This follows by taking the coefficient of the mixed
-basis vector in the homogeneous component of degree $d_j+r$.
+degree $`d`$ and the coefficient at a free basis element of degree
+$`d_j`$ has a nonzero monomial of invariant degree $`r`$, then
+$`d=d_j+r`$. This follows by taking the coefficient of the mixed
+basis vector in the homogeneous component of degree $`d_j+r`$.
 For homogeneous lifts of the quotient by the positive-degree
 invariants, the changes from the free basis have invariant
-degree $r>0$ in every nonzero coefficient. The change therefore
-lowers the filtration indexed by the degrees $d_j$ of the basis
+degree $`r>0`$ in every nonzero coefficient. The change therefore
+lowers the filtration indexed by the degrees $`d_j`$ of the basis
 vectors. The new family is again a basis by the filtered
 bijectivity argument.
 
 The orthogonal action on the coordinate ring is substitution by
-$Y\mapsto u^{\mathsf T}Yu$. Its values after evaluation at a real
+$`Y\mapsto u^{\mathsf T}Yu`$. Its values after evaluation at a real
 symmetric matrix give the group law and the fixedness of the
 characteristic invariants. Each substituted matrix entry is
 linear in the coordinates, so the action preserves the homogeneous
@@ -10347,64 +10357,64 @@ ideal belongs to the ideal.
 
 Write the substitution as `typeASymmetricConjugationSubstitution`
 on the complex coordinate ring. Evaluation at a symmetric complex
-matrix $M$ gives evaluation at $U^{\mathsf T}MU$ for an arbitrary
-complex matrix $U$. Restricting $U$ to the original orthogonal
+matrix $`M`$ gives evaluation at $`U^{\mathsf T}MU`$ for an arbitrary
+complex matrix $`U`$. Restricting $`U`$ to the original orthogonal
 subgroup gives `typeASymmetricCompactPolynomialRepresentation`.
-Let $A_d$ denote the degree-$d$ homogeneous subspace. Its monomials
-are indexed by the finite set of exponent vectors of degree $d$.
-Real symmetric point evaluations separate $A_d$, and therefore span
+Let $`A_d`$ denote the degree-$`d`$ homogeneous subspace. Its monomials
+are indexed by the finite set of exponent vectors of degree $`d`$.
+Real symmetric point evaluations separate $`A_d`$, and therefore span
 its dual. Each evaluation of a compact orbit is smooth because it
-is a polynomial in the entries of $u^{\mathsf T}Mu$. Smoothness of
+is a polynomial in the entries of $`u^{\mathsf T}Mu`$. Smoothness of
 the orbit in dual coordinates follows by linearity. Apply compact
-complete reducibility to the degree-$d$ part of the invariant ideal
-inside $A_d$ and take the images of the complementary subspaces in
+complete reducibility to the degree-$`d`$ part of the invariant ideal
+inside $`A_d`$ and take the images of the complementary subspaces in
 the coordinate ring. The construction is stated as
 `exists_typeASymmetricCompactHomogeneousComplements`.
 
-The sum $H$ of the compact homogeneous complements has a complex
+The sum $`H`$ of the compact homogeneous complements has a complex
 basis given by the same lifts that freely generate the coordinate
 ring over the invariant algebra. Consequently every specialization
-of the invariant coefficients restricts on $H$ to the same coordinate
-isomorphism. For a character $g$ of the coefficient algebra, the
-extended ideal of $\ker g$ is invariant because the orthogonal action
+of the invariant coefficients restricts on $`H`$ to the same coordinate
+isomorphism. For a character $`g`$ of the coefficient algebra, the
+extended ideal of $`\ker g`$ is invariant because the orthogonal action
 fixes the coefficient algebra pointwise. The quotient by the extended
 ideal inherits the orthogonal action. Restriction of the quotient map
-to $H$ is a bijective intertwiner for every $g$, giving
+to $`H`$ is a bijective intertwiner for every $`g`$, giving
 `exists_typeASymmetricCompactHarmonicFiberEquiv`.
 
 For the upper bound on the number of harmonic covariants, restrict
 to diagonal matrices by `typeASymmetricDiagonalCovariantRestriction`.
 Restriction is injective by real orthogonal diagonalization and
-polynomial uniqueness. For a compact type $V$,
+polynomial uniqueness. For a compact type $`V`$,
 the restricted vectors belong to the module over the diagonal
-polynomials with coefficients in $(V^*)^M$, where $M$ is the group
+polynomials with coefficients in $`(V^*)^M`$, where $`M`$ is the group
 of diagonal orthogonal matrices. The vectors are fixed by the
 semilinear action of the coordinate permutation group. Suppose a
-linear relation over the diagonal polynomial ring has $j$th
-coefficient $a_j\ne 0$. Multiply the relation by the product of
-the nonidentity translates of $a_j$, and sum all translates of the
+linear relation over the diagonal polynomial ring has $`j`$th
+coefficient $`a_j\ne 0`$. Multiply the relation by the product of
+the nonidentity translates of $`a_j`$, and sum all translates of the
 resulting relation. The new coefficients are symmetric polynomials,
-and its $j$th coefficient is the group order times the product of
-all translates of $a_j$. This coefficient is nonzero. The formal
+and its $`j`$th coefficient is the group order times the product of
+all translates of $`a_j`$. This coefficient is nonzero. The formal
 statement of this argument is
 `exists_invariant_relation_of_finite_semilinear_action`. Hence
 independence over the characteristic invariants implies independence
 over the entire diagonal polynomial ring and then over its fraction
-field. The dimension of $(V^*)^M$ bounds the number of independent
+field. The dimension of $`(V^*)^M`$ bounds the number of independent
 harmonic covariants.
 
-For surjectivity of evaluation at any regular complex diagonal $D$,
-use the real compact orbit of $D$. The stabilizer is $M$. Polynomial
+For surjectivity of evaluation at any regular complex diagonal $`D`$,
+use the real compact orbit of $`D`$. The stabilizer is $`M`$. Polynomial
 functions on the orbit separate points and are closed under complex
-conjugation. Indeed, interpolation at the distinct entries of $D$
-expresses $\overline D$ as a polynomial in $D$. The same polynomial
+conjugation. Indeed, interpolation at the distinct entries of $`D`$
+expresses $`\overline D`$ as a polynomial in $`D`$. The same polynomial
 expresses entrywise conjugation throughout the orbit since its
 conjugating matrices are real. The Stone–Weierstrass theorem gives
-density. Average polynomial maps to $V^*$ over the compact group to
-obtain equivariant polynomial maps. Their evaluations at $D$ form
-a dense linear subspace of $(V^*)^M$, hence equal $(V^*)^M$.
+density. Average polynomial maps to $`V^*`$ over the compact group to
+obtain equivariant polynomial maps. Their evaluations at $`D`$ form
+a dense linear subspace of $`(V^*)^M`$, hence equal $`(V^*)^M`$.
 
-Use the range of $u\mapsto u^{\mathsf T}Du$ as the compact orbit
+Use the range of $`u\mapsto u^{\mathsf T}Du`$ as the compact orbit
 `TypeASymmetricCompactDiagonalOrbit`. Restriction to this range is
 the algebra homomorphism `typeASymmetricCompactOrbitRestriction`.
 The matrix entries of the universal matrix separate points on the
@@ -10417,75 +10427,75 @@ density argument also applies when diagonal entries repeat.
 The density statement is
 `denseRange_typeASymmetricCompactOrbitRestriction`.
 
-For injective $x$, the stabilizer of its diagonal consists of the
+For injective $`x`$, the stabilizer of its diagonal consists of the
 original diagonal orthogonal matrices. Multiplying the stabilizer
 equation by the orthogonal matrix converts it to the commutation
-equation, whose $(i,j)$ coefficient is $(x_i-x_j)u_{ij}=0$.
-Orthogonality then gives the diagonal entries $\pm1$. The orbit
+equation, whose $`(i,j)`$ coefficient is $`(x_i-x_j)u_{ij}=0`$.
+Orthogonality then gives the diagonal entries $`\pm1`$. The orbit
 projection is a quotient map by compactness and the Hausdorff
-property. For a functional $\varphi$ fixed by the diagonal signs,
-the coefficient $u\mapsto\varphi(\mu(u)v)$ descends continuously to
+property. For a functional $`\varphi`$ fixed by the diagonal signs,
+the coefficient $`u\mapsto\varphi(\mu(u)v)`$ descends continuously to
 the orbit, since equal orbit values give the same left stabilizer
 coset.
 
-For compact groups, average a linear map $a$ with finite-dimensional
-target by integrating $u\mapsto\sigma(u)a(\mu(u^{-1})v)$ in finite
+For compact groups, average a linear map $`a`$ with finite-dimensional
+target by integrating $`u\mapsto\sigma(u)a(\mu(u^{-1})v)`$ in finite
 linear coordinates. Left invariance gives the intertwining identity.
 Every linear functional on the target commutes with this integral.
-For the polynomial action, apply this to $a(v)=\ell(v)p$ within a
-homogeneous component and add over the homogeneous components of $p$.
+For the polynomial action, apply this to $`a(v)=\ell(v)p`$ within a
+homogeneous component and add over the homogeneous components of $`p`$.
 On the compact orbit, the map
-$f\mapsto[v\mapsto\int f(u^{\mathsf T}Du)\ell(\mu(u^{-1})v)\,du]$
+$`f\mapsto[v\mapsto\int f(u^{\mathsf T}Du)\ell(\mu(u^{-1})v)\thinspace du]`$
 is continuous when the dual has its finite-dimensional topology.
 Its image on polynomials is in the evaluation image of the
 covariants, which is a closed linear subspace of the dual. Therefore
-its entire image is in that subspace by density. If $(v_i)$ is a
-basis with dual $(\ell_i)$ and $\varphi$ is sign-invariant, choose
-$f_i$ to be the descended coefficient $\varphi(\mu(u)v_i)$. The sum
-of the integrals corresponding to $(f_i,\ell_i)$ is $\varphi$, by
+its entire image is in that subspace by density. If $`(v_i)`$ is a
+basis with dual $`(\ell_i)`$ and $`\varphi`$ is sign-invariant, choose
+$`f_i`$ to be the descended coefficient $`\varphi(\mu(u)v_i)`$. The sum
+of the integrals corresponding to $`(f_i,\ell_i)`$ is $`\varphi`$, by
 basis expansion and the normalization of Haar measure.
 
 For the harmonic complement, use the characteristic specialization
-obtained by evaluating at $D$. The kernel of this evaluation contains
+obtained by evaluating at $`D`$. The kernel of this evaluation contains
 the ideal extended from the kernel of the character on the invariant
 algebra. It therefore descends to the fiber quotient. Lift any
 polynomial covariant from this quotient to the harmonic complement
 using the equivariant specialization isomorphism. Evaluation of the
 lift agrees with evaluation of the original covariant.
 
-For the degree along the hyperplane $x_i=x_j$, choose a real diagonal
-$D_0$ with exactly that repeated pair and let $L$ be its orthogonal
-stabilizer. Let $N$ be the trace-zero symmetric matrices supported in
+For the degree along the hyperplane $`x_i=x_j`$, choose a real diagonal
+$`D_0`$ with exactly that repeated pair and let $`L`$ be its orthogonal
+stabilizer. Let $`N`$ be the trace-zero symmetric matrices supported in
 the two-dimensional eigenspace. For a prescribed finite jet order
-$r$, use interpolation modulo $(X-a)^{r+1}$ at the repeated eigenvalue
-$a$ and ordinary interpolation at the other eigenvalues. This yields
-a polynomial matrix function $B(Y)$ satisfying
-$B(k(D_0+tZ)k^{\mathsf T})\equiv kD_0k^{\mathsf T}\pmod {t^{r+1}}$
-for $Z\in N$. Write $B(X)=a+(X-a)^{r+1}Q(X)$ and choose $Q$ at
-each remaining eigenvalue $b$ to be $(b-a)/(b-a)^{r+1}$. This uses
+$`r`$, use interpolation modulo $`(X-a)^{r+1}`$ at the repeated eigenvalue
+$`a`$ and ordinary interpolation at the other eigenvalues. This yields
+a polynomial matrix function $`B(Y)`$ satisfying
+$`B(k(D_0+tZ)k^{\mathsf T})\equiv kD_0k^{\mathsf T}\pmod {t^{r+1}}`$
+for $`Z\in N`$. Write $`B(X)=a+(X-a)^{r+1}Q(X)`$ and choose $`Q`$ at
+each remaining eigenvalue $`b`$ to be $`(b-a)/(b-a)^{r+1}`$. This uses
 ordinary polynomial interpolation on the other eigenvalues. On
-each simple eigenspace projection, evaluation of $B$ gives its
+each simple eigenspace projection, evaluation of $`B`$ gives its
 eigenvalue. On the two-dimensional projection, the term containing
-$(X-a)^{r+1}$ vanishes in the quotient by $t^{r+1}$. The sum of the
+$`(X-a)^{r+1}`$ vanishes in the quotient by $`t^{r+1}`$. The sum of the
 projections is one, which proves the matrix congruence. The matrix
-$Y-B(Y)$ recovers the conjugate of $tZ$ to
-the same order. A homogeneous $L$-equivariant polynomial $P$ on $N$
+$`Y-B(Y)`$ recovers the conjugate of $`tZ`$ to
+the same order. A homogeneous $`L`$-equivariant polynomial $`P`$ on $`N`$
 extends to a polynomial in the normal variable over the orbit of
-$D_0$, with continuous coefficients on the orbit. To see this,
+$`D_0`$, with continuous coefficients on the orbit. To see this,
 project an ambient symmetric matrix to the trace-zero symmetric
 endomorphisms of the moving two-dimensional eigenspace, and evaluate
-the translate of $P$ there. Equivariance under $L$ makes the expression
+the translate of $`P`$ there. Equivariance under $`L`$ makes the expression
 independent of the choice of conjugating matrix. Approximate the
 continuous coefficients by polynomials on the real orbit and
-substitute $B(Y)$ and $Y-B(Y)$. The polynomial jets then approximate
+substitute $`B(Y)`$ and $`Y-B(Y)`$. The polynomial jets then approximate
 the prescribed equivariant jet. Compact averaging preserves the jet
 comparison, and the target of the equivariant jet evaluation is
 finite dimensional. Thus every such jet is attained. In the weight
-pair $\pm2s$ the normal polynomials $z^s$ and $w^s$, where $z,w$ are
-the two weight coordinates of $N$, give all fixed vectors of that
-plane at order $s$. This proves that after the row factors
-$(x_i-x_j)^s$ have been divided out, evaluation is surjective at
-$D_0$.
+pair $`\pm2s`$ the normal polynomials $`z^s`$ and $`w^s`$, where $`z,w`$ are
+the two weight coordinates of $`N`$, give all fixed vectors of that
+plane at order $`s`$. This proves that after the row factors
+$`(x_i-x_j)^s`$ have been divided out, evaluation is surjective at
+$`D_0`$.
 
 Use the sum of the diagonal matrix units on the repeated index set
 as `typeASymmetricSpectralProjection`. Its left and right identities
@@ -10493,20 +10503,20 @@ on a normal matrix express support on the repeated eigenspace. The
 complementary diagonal units satisfy the simple projection identities
 for the diagonal. Apply
 `exists_sphericalPolynomial_recovers_nilpotent_normal_perturbation`
-after reduction modulo $t^{r+1}$. Define the polynomial along the
+after reduction modulo $`t^{r+1}`$. Define the polynomial along the
 normal line by evaluating the universal symmetric coordinates at
-$D+tZ$ over $\mathbb C[t]$. Compose with the two substitutions on the
-coordinate ring given by $B(Y)$ and $Y-B(Y)$. For a homogeneous normal
-polynomial $q$ of degree $d$, the restriction of the product of these
-substitutions of $p$ and $q$ is congruent to
-$p(D)q(Z)t^d$ modulo $t^{r+1}$. Thus in the prescribed range of
-degrees only the coefficient of degree $d$ can be nonzero.
+$`D+tZ`$ over $`\mathbb C[t]`$. Compose with the two substitutions on the
+coordinate ring given by $`B(Y)`$ and $`Y-B(Y)`$. For a homogeneous normal
+polynomial $`q`$ of degree $`d`$, the restriction of the product of these
+substitutions of $`p`$ and $`q`$ is congruent to
+$`p(D)q(Z)t^d`$ modulo $`t^{r+1}`$. Thus in the prescribed range of
+degrees only the coefficient of degree $`d`$ can be nonzero.
 
-The action on matrix coefficients extends to $\mathbb C[t]$ and its
+The action on matrix coefficients extends to $`\mathbb C[t]`$ and its
 quotients. Therefore evaluation of an orthogonal translate of a
 polynomial on the normal line agrees, coefficient by coefficient,
 with evaluation of the original polynomial on the translated line.
-For fixed homogeneous $q$, the vector of averaged normal coefficients
+For fixed homogeneous $`q`$, the vector of averaged normal coefficients
 of the recovered product depends continuously on the base-point
 factor in the supremum norm. Apply the same integration and closed
 image argument as in regular evaluation, now with coordinates indexed
@@ -10516,71 +10526,77 @@ polynomial covariants. The common continuity argument is
 `spherical_integral_mem_of_denseRange`.
 
 To extend a stabilizer covariant to this averaged jet construction,
-let $F:V\to A_d$ be homogeneous and equivariant for the stabilizer
-of $D$. The map $v\mapsto\rho(u^{-1})F(\mu(u)v)$ is unchanged when
-$u$ is multiplied on the left by a stabilizer element. Choose bases
-of $V$ and $A_d$. Its coefficients in these bases are continuous
+let $`F:V\to A_d`$ be homogeneous and equivariant for the stabilizer
+of $`D`$. The map $`v\mapsto\rho(u^{-1})F(\mu(u)v)`$ is unchanged when
+$`u`$ is multiplied on the left by a stabilizer element. Choose bases
+of $`V`$ and $`A_d`$. Its coefficients in these bases are continuous
 and descend to the compact orbit by the quotient property. Their
 finite expansion is the required sum of base functions multiplied
-by homogeneous normal polynomials. Evaluation on $u^{\mathsf T}Zu$
+by homogeneous normal polynomials. Evaluation on $`u^{\mathsf T}Zu`$
 cancels the polynomial action, while the inverse compact action on
-$v$ cancels $\mu(u)$. Consequently the sum of the averaged normal
-terms has coefficient $v\mapsto F(v)(Z)$ in degree $d$ and zero
+$`v`$ cancels $`\mu(u)`$. Consequently the sum of the averaged normal
+terms has coefficient $`v\mapsto F(v)(Z)`$ in degree $`d`$ and zero
 coefficients in the other degrees through the prescribed order.
 
-For a two-element repeated index set let $P$ be its diagonal
+For a two-element repeated index set let $`P`$ be its diagonal
 coordinate projection. The stabilizer of the diagonal has zero
-entries between different eigenspaces, hence fixes $P$ by
+entries between different eigenspaces, hence fixes $`P`$ by
 conjugation. The map
-$Y\mapsto PYP-\frac12\operatorname{tr}(PYP)P$ is linear, preserves
+$`Y\mapsto PYP-\frac12\mathrm{tr}(PYP)P`$ is linear, preserves
 symmetry, and projects to the trace-zero symmetric matrices
 supported on the repeated eigenspace. It is equivariant under the
-stabilizer because conjugation fixes $P$ and preserves trace.
+stabilizer because conjugation fixes $`P`$ and preserves trace.
 
-In the coordinates $\mathrm{Fin}\,2\sqcup L$ of the prescribed plane,
+In the coordinates $`\mathrm{Fin}\thinspace2\sqcup L`$ of the prescribed plane,
 each element of the stabilizer of a diagonal with exactly one repeated
 pair is the product of a diagonal sign matrix and the prescribed plane
 rotation. The commutation equation with the diagonal gives the block
 decomposition and diagonality on the complementary coordinates. For
-an orthogonal two-by-two block with first row $(a,b)$, choose $t$ with
-$(\cos t,\sin t)=(a,b)$. Orthogonality implies that the second row is
-$\det(A)(-b,a)$. This yields the factorization on the plane, and the
+an orthogonal two-by-two block with first row $`(a,b)`$, choose $`t`$ with
+$`(\cos t,\sin t)=(a,b)`$. Orthogonality implies that the second row is
+$`\det(A)(-b,a)`$. This yields the factorization on the plane, and the
 complementary diagonal entries are signs.
 
 Write the trace-zero symmetric plane in coordinates
-$\left(\begin{smallmatrix}x&y\\y&-x\end{smallmatrix}\right)$.
-The two linear forms $z_+=x+\mathrm i y$ and $z_-=x-\mathrm i y$
+
+
+$$
+\left(\begin{smallmatrix}x&y\\y&-x\end{smallmatrix}\right).
+$$
+
+
+The two linear forms $`z_+=x+\mathrm i y`$ and $`z_-=x-\mathrm i y`$
 transform under the pullback by the prescribed rotation with
-characters $e^{2\mathrm i t}$ and $e^{-2\mathrm i t}$, respectively.
+characters $`e^{2\mathrm i t}`$ and $`e^{-2\mathrm i t}`$, respectively.
 A diagonal sign matrix fixes both when its plane signs agree and
 interchanges them when they differ. Extend these forms by composing
 with the trace-zero projection. For opposite characters
-$\phi_\pm\circ\mu(r(t))=e^{\pm2\mathrm i d t}\phi_\pm$, with the same
+$`\phi_\pm\circ\mu(r(t))=e^{\pm2\mathrm i d t}\phi_\pm`$, with the same
 fixed or interchanged behavior under the sign matrices, the formula
-$F(v)=\phi_+(v)z_+^d+\phi_-(v)z_-^d$ gives a homogeneous stabilizer
-covariant of degree $d$. At the split direction
-$\operatorname{diag}(1,-1)$ it evaluates to $\phi_++\phi_-$. This
+$`F(v)=\phi_+(v)z_+^d+\phi_-(v)z_-^d`$ gives a homogeneous stabilizer
+covariant of degree $`d`$. At the split direction
+$`\mathrm{diag}(1,-1)`$ it evaluates to $`\phi_++\phi_-`$. This
 is the input to the existence theorem for normal jets.
 
 For the choice of dual forms use the projections onto the integer
 rotation weight spaces along the sums of the other weight spaces.
 These sums are direct because evaluation at the single angle
-$2\pi\sqrt2$ has distinct eigenvalues for distinct integer weights.
+$`2\pi\sqrt2`$ has distinct eigenvalues for distinct integer weights.
 The rotation weight spaces span a smooth finite-dimensional compact
 type by the periodic weight decomposition. A sign matrix conjugates
 the projections by either the identity or negation of their labels.
-For a sign-invariant functional $\phi$, compose with the projections
-to $2d$ and $-2d$. When $d=0$, use half of the same projection in both
-terms. The resulting sum agrees with $\phi$ on the sign-fixed rows
-of absolute weight $2d$ and vanishes on all rows of other weights.
+For a sign-invariant functional $`\phi`$, compose with the projections
+to $`2d`$ and $`-2d`$. When $`d=0`$, use half of the same projection in both
+terms. The resulting sum agrees with $`\phi`$ on the sign-fixed rows
+of absolute weight $`2d`$ and vanishes on all rows of other weights.
 
 For the degree bound it suffices to compare with polynomial covariants
 whose jets have been prescribed. Express those covariants over the
 invariant ring in the homogeneous harmonic basis. The harmonic
 diagonal determinant divides the determinant of the prescribed-jet
 columns. On a line normal to the reflection hyperplane, choose the
-jet columns so that the leading terms are $t^{d_j}$ times the $j$th
-coordinate vector. Their determinant has order $\sum_j d_j$ by the
+jet columns so that the leading terms are $`t^{d_j}`$ times the $`j`$th
+coordinate vector. Their determinant has order $`\sum_j d_j`$ by the
 Leibniz formula. Hence the exponent of the reflection hyperplane in
 the harmonic determinant is at most this sum. Regular evaluation
 excludes factors away from the reflection hyperplanes and gives the
@@ -10621,14 +10637,14 @@ sign-fixed rows.
 
 The trace pairing defines a real linear map from the full matrix
 space to the complex coordinate ring of symmetric matrices. In
-degree $n$, its product on pure tensors gives a map from the
-complexification of the real symmetric power to the degree-$n$
+degree $`n`$, its product on pure tensors gives a map from the
+complexification of the real symmetric power to the degree-$`n`$
 homogeneous polynomials. Cyclic invariance of the trace gives
 equivariance, and diagonal restriction gives the product of the
 diagonal linear forms. For surjectivity apply the linear trace map
 to the diagonal matrix units and to the transposed upper triangular
 matrix units. They give all coordinate functions. Every monomial of
-degree $n$ is therefore the image of a pure tensor with $n$ factors.
+degree $`n`$ is therefore the image of a pure tensor with $`n`$ factors.
 The compact adjoint action on the symmetric power is smooth. In
 finite linear coordinates, its matrix coefficients on pure tensors
 are sums of products of the entries of the original adjoint action.
@@ -10661,11 +10677,11 @@ multiset with distinct entries and the difference in the multiset
 order. These are the alternatives used in the detection induction.
 
 The mixed Haar pairing is compatible with normalized induction in
-stages. If $i:C\to K$ is the compact Levi inclusion and $F$ is the scalar
+stages. If $`i:C\to K`$ is the compact Levi inclusion and $`F`$ is the scalar
 pairing of two ambient vectors, the evaluation comparison identifies the
-iterated integrand with $F(i(c)k)$. Integrate first over $K$ and use left
+iterated integrand with $`F(i(c)k)`$. Integrate first over $`K`$ and use left
 invariance. Dividing each Haar integral by its mass gives the single
-normalized integral of $F$ over $K$. This comparison is expressed using
+normalized integral of $`F`$ over $`K`$. This comparison is expressed using
 `MeasureTheory.average`. Composing the mixed pairing with the induced
 Levi operator and pulling back along the interblock operator gives the
 normalized invariant form on the dominant series by cyclic uniqueness.
@@ -10676,13 +10692,13 @@ whose nonzero image lies in a negative definite subspace.
 
 For the two scalar Levi factors the tensor map onto the smooth
 compact-finite product induction is surjective. For a product
-inducing function $F$, its left slices on the first factor lie in
+inducing function $`F`$, its left slices on the first factor lie in
 the image of one finite compact orbit space under evaluation in the
 second factor at the identity. Indeed, triangular–compact
 factorization in the second factor reduces each slice to a scalar
 multiple of one obtained by compact translation. Evaluations span
 the dual of the finite slice space. Thus expansion against a basis
-of that space expresses $F$ as a finite sum of products of
+of that space expresses $`F`$ as a finite sum of products of
 first-factor functions with linear combinations of right slices.
 Both sorts of slices are smooth and compact-finite. The product
 map is the differentiable tensor intertwiner already constructed
@@ -10750,9 +10766,8 @@ compact Haar integration is fixed and positive definite. This also
 applies to the full paired orbit in the middle degree.
 
 For the Casimir obstruction use the degree-one exterior equivalence
-and send a pure tensor $x\otimes y$ to the matrix $xy^{\mathsf T}$.
-On the prescribed orbit the images of the tensors for $e_i\pm
-\mathrm i e_j$ give the diagonal difference and the off-diagonal
+and send a pure tensor $`x\otimes y`$ to the matrix $`xy^{\mathsf T}`$.
+On the prescribed orbit the images of the tensors for $`e_i\pm \mathrm i e_j`$ give the diagonal difference and the off-diagonal
 symmetric sum by taking their half-sum and their scaled difference.
 At a parameter of sum zero the scalar direction acts by zero.
 Thus the action on the spherical vector of each symmetric Casimir
@@ -10790,13 +10805,13 @@ the squared coordinate variables, and the Laplacian is the sum
 of the iterated partial derivations on the same polynomial ring.
 Euler's homogeneous identity computes the Laplacian of a radial
 power times a harmonic polynomial.
-Represent the differentiated function of degree $m$ on the sphere
-by a homogeneous polynomial of degree $m+2$. Multiply the gradient
-contraction by the radius square and add $(s-m)$ times the product
+Represent the differentiated function of degree $`m`$ on the sphere
+by a homogeneous polynomial of degree $`m+2`$. Multiply the gradient
+contraction by the radius square and add $`(s-m)`$ times the product
 with the harmonic quadratic polynomial. Its double Laplacian
-determines the degree $m-2$ term. Subtract the corresponding second
-radial power, then use one Laplacian to determine the degree $m$ term.
-The remainder is harmonic of degree $m+2$. The powers of the two
+determines the degree $`m-2`$ term. Subtract the corresponding second
+radial power, then use one Laplacian to determine the degree $`m`$ term.
+The remainder is harmonic of degree $`m+2`$. The powers of the two
 isotropic linear forms in one coordinate plane give the nonzero
 examples in the upward and downward directions.
 Use the pullback by the transpose of the original orthogonal
@@ -10804,10 +10819,10 @@ matrix for the action on vector polynomials. The chain rule for
 each coordinate derivation follows on constants, sums, and
 products by a coordinate variable. Summing the second derivatives
 and using orthogonality proves preservation of the Laplacian.
-The degree-$m$ harmonic representation is the intersection of
+The degree-$`m`$ harmonic representation is the intersection of
 the existing homogeneous submodule with the Laplacian kernel,
 with the action obtained by restriction.
-Use the algebraic unit sphere given by $x^{\mathsf T}x=1$.
+Use the algebraic unit sphere given by $`x^{\mathsf T}x=1`$.
 For real vectors of equal squared length, the reflection in the
 hyperplane orthogonal to their difference carries one to the
 other. This gives transitivity without a choice of orthonormal
@@ -10835,7 +10850,7 @@ For the compact projective realization use the existing compact
 Grassmannian coinduction for the singleton block. The diagonal
 with one unit entry and all other entries zero has this same
 orthogonal stabilizer. Its compact orbit parametrizes the matrices
-$xx^{\mathsf T}$ for real unit vectors $x$. This identifies
+$`xx^{\mathsf T}`$ for real unit vectors $`x`$. This identifies
 polynomial approximation on the orbit with approximation by
 even vector polynomials. Embed even harmonics into the original
 coinduction by compact reciprocity at the chosen axis.
@@ -10849,19 +10864,19 @@ of the polynomial embedding. Use the adjoint for the compact Haar
 pairing to show that a compact complement to the harmonic span
 is orthogonal to the harmonic span. Uniform polynomial density
 then forces the complement to vanish.
-Write the radial extension of a degree-$m$ polynomial as the
+Write the radial extension of a degree-$`m`$ polynomial as the
 product of its value and the squared radius to the power
-$(s-m)/2$. Differentiate along a curve in the real coordinate
+$`(s-m)/2`$. Differentiate along a curve in the real coordinate
 space through a unit vector. The polynomial chain rule and the
 real power derivative give the exact polynomial formula on
 the sphere when the velocity is the symmetric matrix applied
 to that unit vector.
-The homogeneous extension transforms by $|c|^s$ under a nonzero
-real rescaling $c$ when the polynomial degree is even. For the
-two orientations use the row $g^{\mathsf T}e$ and the inverse
-column $g^{-1}e$. Their left equivariance factors on the
-corresponding axis parabolics are respectively $|c|^s$ and
-$|c|^{-s}$, multiplied by the determinant power. On the compact
+The homogeneous extension transforms by $`|c|^s`$ under a nonzero
+real rescaling $`c`$ when the polynomial degree is even. For the
+two orientations use the row $`g^{\mathsf T}e`$ and the inverse
+column $`g^{-1}e`$. Their left equivariance factors on the
+corresponding axis parabolics are respectively $`|c|^s`$ and
+$`|c|^{-s}`$, multiplied by the determinant power. On the compact
 group both evaluations reduce to the same compact harmonic
 embedding.
 Embed each scalar degenerate projective series in the actual
@@ -10932,13 +10947,13 @@ hyperplane. Its determinant therefore has exactly the prescribed
 hyperplane orders and has no other irreducible factors. This gives
 the required sum of homogeneous degrees.
 
-For a principal series generated by its spherical vector $v_0$, use
-the compact fixed mean to compare the functions $w\mapsto B(v_0,w)$
-for invariant sesquilinear forms $B$. Agreement on $(v_0,v_0)$ implies
+For a principal series generated by its spherical vector $`v_0`$, use
+the compact fixed mean to compare the functions $`w\mapsto B(v_0,w)`$
+for invariant sesquilinear forms $`B`$. Agreement on $`(v_0,v_0)`$ implies
 agreement of the two functions. The left kernel of the difference is
-stable under both actions, hence contains the span of $v_0$. Apply this
-uniqueness to the form $H_\lambda(v,Tw)$ and its conjugate transpose
-after normalizing the Haar mass. Its radical is the kernel of $T$ by
+stable under both actions, hence contains the span of $`v_0`$. Apply this
+uniqueness to the form $`H_\lambda(v,Tw)`$ and its conjugate transpose
+after normalizing the Haar mass. Its radical is the kernel of $`T`$ by
 nondegeneracy of the mixed pairing. The same uniqueness identifies
 this form with the pullback of the normalized form on any chosen
 spherical quotient. These arguments use cyclicity as a separate
@@ -10970,11 +10985,11 @@ central evaluation propagation in the enveloping algebra of the
 derived ideal and transfer the equality along the injective map
 that sends each original orthogonal-finite function to itself.
 
-In the trace-zero diagonal realization, the root indexed by $i,j$
+In the trace-zero diagonal realization, the root indexed by $`i,j`$
 acts by the difference of the two diagonal coordinates. Match the
-positive roots with the ordered pairs $i<j$ to identify the
+positive roots with the ordered pairs $`i<j`$ to identify the
 Harish–Chandra shift with the restriction of the original half-sum.
-The coroot is $E_{ii}-E_{jj}$, so its reflection interchanges the
+The coroot is $`E_{ii}-E_{jj}`$, so its reflection interchanges the
 two inducing coordinates. Induction on Weyl group generators then
 realizes every shifted-orbit equality as equality of two permuted
 parameters on the trace-zero diagonal. If the sums of the parameters
@@ -10999,8 +11014,8 @@ On the linear Levi identity component multiply the positive centre and the ident
 components of its simple factors. Pull back the actual Borel and compact groups. The
 central logarithm is the coordinate inclusion. On each simple factor the logarithm is its
 Borel logarithm followed by the matched-coroot map. The full coefficient is the pullback
-of the ambient character $\kappa$. By hypothesis $\kappa$ is trivial on $K\cap G^\circ$.
-Continuity carries each factor identity component into $G^\circ$, so its compact
+of the ambient character $`\kappa`$. By hypothesis $`\kappa`$ is trivial on $`K\cap G^\circ`$.
+Continuity carries each factor identity component into $`G^\circ`$, so its compact
 intersection has trivial coefficient. Apply the linear Levi criterion to these actions and
 the roots with vanishing imaginary value.
 
@@ -11217,7 +11232,7 @@ connected. Their vertices and pairings are those of the subdiagram. The referenc
 the intrinsically associated pairing. A retained component inherits these choices by its
 vertex equivalence. The original covering rank-one maps and canonical algebraic characters
 agree on the one-dimensional root lines up to a scalar, preserving the adjoint weights.
-The $4\pi$ period and pseudospherical level bound give the endpoint condition. Only the
+The $`4\pi`$ period and pseudospherical level bound give the endpoint condition. Only the
 two induction equivalences and the real factor correspondence depend on the parameter.
 
 See `OriginalBasedSplitGroup`, `OriginalBasedSplitGroupFamily`,
@@ -11225,15 +11240,15 @@ See `OriginalBasedSplitGroup`, `OriginalBasedSplitGroupFamily`,
 
 ### Lemma 12.1: one-dimensional constituents of consecutive strings
 
-For a real number $c$, the character $g\mapsto |\det g|^c$ is the
-normalized spherical quotient at parameter $c+\rho$ and the spherical
-submodule at parameter $c-\rho$. Use the actual normalized
+For a real number $`c`$, the character $`g\mapsto |\det g|^c`$ is the
+normalized spherical quotient at parameter $`c+\rho`$ and the spherical
+submodule at parameter $`c-\rho`$. Use the actual normalized
 principal series and the mixed compact Haar pairing. The
-normalized spherical vector at $c-\rho$ agrees on the whole group
+normalized spherical vector at $`c-\rho`$ agrees on the whole group
 with the determinant character, by triangular–orthogonal
 factorization. Its joint span is a line. Pairing with the analogous
-line at $-c-\rho$ gives the quotient at $c+\rho$.
-The real differential of the character is $c\operatorname{tr}$.
+line at $`-c-\rho`$ gives the quotient at $`c+\rho`$.
+The real differential of the character is $`c\mathrm{tr}`$.
 The corresponding declarations belong in
 `TypeASphericalConsecutiveStringDraft.lean`.
 
@@ -11259,15 +11274,15 @@ is the spherical constituent. This last implication is drafted in
 
 ### Lemma 12.1: finite products from the Grassmannian recurrence
 
-For a partition of length at most $p$, the spectral recurrence
-relates the entry indexed by $m$ to the entry indexed by a
-partition obtained by increasing one coordinate of $m$ by one.
-To recover the multipliers uniformly in $m$, remove one box
+For a partition of length at most $`p`$, the spectral recurrence
+relates the entry indexed by $`m`$ to the entry indexed by a
+partition obtained by increasing one coordinate of $`m`$ by one.
+To recover the multipliers uniformly in $`m`$, remove one box
 from the last nonzero row and induct on the sum of the row
 lengths. The removed row remains weakly decreasing relative
 to both neighboring rows. A one-box increment multiplies the
 finite product by its new factor. The column partition with
-$k$ boxes then gives the exterior multiplier already used in
+$`k`$ boxes then gives the exterior multiplier already used in
 the sign argument. This arithmetic argument belongs with
 `typeARealSteinMultiplier` in `TypeASteinSpectrumSignsDraft.lean`.
 
@@ -11284,26 +11299,26 @@ that entire series, and nondegeneracy forces the submodule to
 vanish.
 
 For the complement involution on the equal-block Grassmannian
-write a plane as its symmetric projection $Q$. Fix a complex
-isotropic coordinate frame $U$ and let the minor of order $k$
-be the determinant of $U_k^{\mathsf T} Q U_k$, where $U_k$ is
-the first $k$ columns. Complementation multiplies this minor
-by $(-1)^k$. Use one minor for each column of a partition,
+write a plane as its symmetric projection $`Q`$. Fix a complex
+isotropic coordinate frame $`U`$ and let the minor of order $`k`$
+be the determinant of $`U_k^{\mathsf T} Q U_k`$, where $`U_k`$ is
+the first $`k`$ columns. Complementation multiplies this minor
+by $`(-1)^k`$. Use one minor for each column of a partition,
 with order equal to the column height. Counting boxes by
-columns gives the required sign $(-1)^{\sum_j m_j}$ on the
+columns gives the required sign $`(-1)^{\sum_j m_j}`$ on the
 product. Use the actual matrix complement in
 `TypeAGrassmannComplementSignDraft.lean`.
 
 For the row-space realization of the equal-block Grassmannian,
-write $\omega_X(Q)=\operatorname{tr}(QX)$ and let $M_X$ be
-multiplication by $\omega_X$. Use the positive compact Casimir
-$\Omega=-\sum_{i<j}L_{ij}^2$, where $L_{ij}$ differentiates the
-rotation of the coordinate plane $(i,j)$. The normalized real
+write $`\omega_X(Q)=\mathrm{tr}(QX)`$ and let $`M_X`$ be
+multiplication by $`\omega_X`$. Use the positive compact Casimir
+$`\Omega=-\sum_{i<j}L_{ij}^2`$, where $`L_{ij}`$ differentiates the
+rotation of the coordinate plane $`(i,j)`$. The normalized real
 symmetric trace-zero action is
-$-\frac14[\Omega,M_X]-2tM_X$. On a spherical type of highest
-weight $2m$ the Casimir eigenvalue is
-$4\sum_j m_j(m_j+p-j)$ for one-based $j$. Its increment divided
-by four is $2m_j+p-j+1$. Consequently the projected
+$`-\frac14[\Omega,M_X]-2tM_X`$. On a spherical type of highest
+weight $`2m`$ the Casimir eigenvalue is
+$`4\sum_j m_j(m_j+p-j)`$ for one-based $`j`$. Its increment divided
+by four is $`2m_j+p-j+1`$. Consequently the projected
 intertwining relation on a nonzero Grassmannian multiplication
 map gives the required normalized recurrence. The arithmetic
 and projected relation are placed in
@@ -11311,53 +11326,51 @@ and projected relation are placed in
 
 ### Lemma 12.1: differentiation of the row Grassmannian realization
 
-For a real rectangular matrix $W$ whose columns form a basis
-of a plane, use the projection $Q=W(W^{\mathsf T}W)^{-1}W^{\mathsf T}$.
-Under a change of columns $W\mapsto WA$ with $A$ invertible,
-$Q$ is unchanged and the Gram determinant is multiplied by
-$(\det A)^2$. For $W^{\mathsf T}W=1$ and a symmetric $X$,
-the curve $W(u)=\exp(uX)W$ has derivative $XW$. Its Gram
-matrix has derivative $2W^{\mathsf T}XW$, and its projection
-has derivative $XQ+QX-2QXQ$. With $s\in\mathbb R$, the
-Gram factor $|\det(W(u)^{\mathsf T}W(u))|^{s/2}$ has derivative
-$s\operatorname{tr}(QX)$. These are matrix identities for
+For a real rectangular matrix $`W`$ whose columns form a basis
+of a plane, use the projection $`Q=W(W^{\mathsf T}W)^{-1}W^{\mathsf T}`$.
+Under a change of columns $`W\mapsto WA`$ with $`A`$ invertible,
+$`Q`$ is unchanged and the Gram determinant is multiplied by
+$`(\det A)^2`$. For $`W^{\mathsf T}W=1`$ and a symmetric $`X`$,
+the curve $`W(u)=\exp(uX)W`$ has derivative $`XW`$. Its Gram
+matrix has derivative $`2W^{\mathsf T}XW`$, and its projection
+has derivative $`XQ+QX-2QXQ`$. With $`s\in\mathbb R`$, the
+Gram factor $`|\det(W(u)^{\mathsf T}W(u))|^{s/2}`$ has derivative
+$`s\mathrm{tr}(QX)`$. These are matrix identities for
 the actual row projection and the determinant factor used
 in the normalized parabolic series. Place them in
 `TypeAGrassmannFrameCalculusDraft.lean` and use them for
 the compact restriction of the original differentiated action.
 
 Use the coordinate frame of the final block of the literal
-two-block parabolic. For $g$ in the ambient group its row frame
-is $g^{\mathsf T}E$. The actual Levi retraction supplies the
-invertible lower block $D(p)$ of $p$ in the parabolic, and the
-zero lower-left block gives $(pg)^{\mathsf T}E=g^{\mathsf T}E
-D(p)^{\mathsf T}$. The frame projection is unchanged and the
-Gram factor is multiplied by $|\det D(p)|^s$. Consequently the
-row function has left character $|\det p|^d|\det D(p)|^s$.
-For equal block size $p$ and parameter $t$, take $d=p/2+t$
-and $s=-p-2t$. The existing half-modular computation proves
+two-block parabolic. For $`g`$ in the ambient group its row frame
+is $`g^{\mathsf T}E`$. The actual Levi retraction supplies the
+invertible lower block $`D(p)`$ of $`p`$ in the parabolic, and the
+zero lower-left block gives $`(pg)^{\mathsf T}E=g^{\mathsf T}E D(p)^{\mathsf T}`$. The frame projection is unchanged and the
+Gram factor is multiplied by $`|\det D(p)|^s`$. Consequently the
+row function has left character $`|\det p|^d|\det D(p)|^s`$.
+For equal block size $`p`$ and parameter $`t`$, take $`d=p/2+t`$
+and $`s=-p-2t`$. The existing half-modular computation proves
 that this is the actual normalized coefficient. The respective
 drafts are `TypeAGrassmannRowNormalizationDraft.lean` and
 `TypeAGrassmannRowLieActionDraft.lean`.
 
 For the compact Casimir calculation, sum over all ordered
-pairs $(i,j)$ and divide by two. Put $A_{ij}=E_{ij}-E_{ji}$
-and $D_A(Q)=QA-AQ$, the direction from right translation of
+pairs $`(i,j)`$ and divide by two. Put $`A_{ij}=E_{ij}-E_{ji}`$
+and $`D_A(Q)=QA-AQ`$, the direction from right translation of
 the row projection. The two finite identities are
-$\sum_{ij} A_{ij} Q A_{ij}=2Q^{\mathsf T}-2\operatorname{tr}(Q)1$
-and $\sum_{ij}\operatorname{tr}(D_{A_{ij}}(Q)X)A_{ij}
-=-4(XQ-QX)$ for symmetric $Q,X$. The first gives the
+$`\sum_{ij} A_{ij} Q A_{ij}=2Q^{\mathsf T}-2\mathrm{tr}(Q)1`$
+and $`\sum_{ij}\mathrm{tr}(D_{A_{ij}}(Q)X)A_{ij} =-4(XQ-QX)`$ for symmetric $`Q,X`$. The first gives the
 Casimir on the linear functions. Commuting the second sum
-with $Q$ gives four times the noncompact projection tangent.
+with $`Q`$ gives four times the noncompact projection tangent.
 Neither identity requires choosing an orthogonal conjugating
 matrix. Record them in `TypeAGrassmannCompactCasimirDraft.lean`.
 
 Apply the two finite matrix identities to smooth functions
 of the projection. The compact differential is composition of
-the Fréchet derivative with $D_A(Q)$; the product rule twice
+the Fréchet derivative with $`D_A(Q)`$; the product rule twice
 gives the Casimir commutator with multiplication by
-$\omega_X(Q)=\operatorname{tr}(QX)$. Apply the matrix identities
-to the linear functional $\omega_X$ and to the Fréchet
+$`\omega_X(Q)=\mathrm{tr}(QX)`$. Apply the matrix identities
+to the linear functional $`\omega_X`$ and to the Fréchet
 derivative of the smooth function. This gives a pointwise
 commutator on the actual differentiated coinduction whenever
 the two vectors have the prescribed compact projection
@@ -11377,13 +11390,13 @@ compact-finite Grassmannian function and gives uniform density
 by polynomial approximation on the compact diagonal orbit.
 Place the statements in `TypeAGrassmannPolynomialFunctionsDraft.lean`.
 
-For a fixed finite-dimensional compact subrepresentation $S$,
-the space of compact intertwiners from $S$ to the compact
+For a fixed finite-dimensional compact subrepresentation $`S`$,
+the space of compact intertwiners from $`S`$ to the compact
 Grassmannian functions is finite-dimensional by evaluation at
 the identity. The subspaces of intertwiners having range in
-polynomials of degree at most $d$ form an increasing chain.
+polynomials of degree at most $`d`$ form an increasing chain.
 Choose a degree at which the chain stabilizes. Haar-orthogonal
-projection to any larger degree, restricted to $S$, has image
+projection to any larger degree, restricted to $`S`$, has image
 in the stabilized polynomial subspace. Its value is therefore
 the projection to that subspace. The residual is orthogonal to
 every polynomial and vanishes by uniform density. This proves
@@ -11404,7 +11417,7 @@ The inclusion into the minimal principal series is the identity
 on functions whenever the parabolic coefficient restricts to
 the normalized Borel coefficient. Use the same inclusion for
 the projective and equal-block series. In the latter, the
-Borel exponent is $d$ on the first block and $d+s$ on the
+Borel exponent is $`d`$ on the first block and $`d+s`$ on the
 final block, with the ambient root half-sum subtracted from
 each inducing coordinate. The lower-block logarithm is the
 sum of the logarithms of its diagonal entries by triangularity.
@@ -11424,35 +11437,35 @@ only in the scalar multiple of height multiplication.
 
 Use the trace pairing on the complex orthogonal matrix Lie
 algebra. For an involution of the coordinate labels write
-$R_{ij}=E_{ij}-E_{\bar j,\bar i}$. For a skew-adjoint $X$,
-$\operatorname{tr}(X R_{ji})=2X_{ij}$, so
-$\tfrac14\sum_{ij}\operatorname{tr}(X R_{ji})R_{ij}=X$.
+$`R_{ij}=E_{ij}-E_{\bar j,\bar i}`$. For a skew-adjoint $`X`$,
+$`\mathrm{tr}(X R_{ji})=2X_{ij}`$, so
+$`\tfrac14\sum_{ij}\mathrm{tr}(X R_{ji})R_{ij}=X`$.
 The same formula for the identity involution gives the standard
 skew matrix units. Two such reconstructions of the same trace
 pairing give the same quadratic operator by substituting one
 reconstruction and summing in the opposite order. Conjugation
 by the paired isotropic basis preserves trace. The positive
-compact Casimir is therefore $\tfrac12\sum_{ij} R_{ij}R_{ji}$
+compact Casimir is therefore $`\tfrac12\sum_{ij} R_{ij}R_{ji}`$
 in the paired basis, with the same convention as minus the
 coordinate-plane Laplacian. The draft records this transfer in
 `TypeAGrassmannTraceCasimirDraft.lean`.
 
 On a highest vector, the two opposite off-diagonal terms
 reduce to their bracket with the positive root first. That
-bracket is $R_{ii}-R_{jj}$ unless $j=\bar i$, in which
+bracket is $`R_{ii}-R_{jj}`$ unless $`j=\bar i`$, in which
 case both root vectors vanish. In even dimension the diagonal
-first contributes $\sum_i m_i^2$. For a pair of positive
-positions $i<j$, the roots in the same halves and in opposite
-halves contribute respectively twice $m_i-m_j$ and twice
-$m_i+m_j$, before the factor $1/2$. Thus the eigenvalue is
-$\sum_i m_i(m_i+2(p-1-i))$ with zero-based positions.
+first contributes $`\sum_i m_i^2`$. For a pair of positive
+positions $`i<j`$, the roots in the same halves and in opposite
+halves contribute respectively twice $`m_i-m_j`$ and twice
+$`m_i+m_j`$, before the factor $`1/2`$. Thus the eigenvalue is
+$`\sum_i m_i(m_i+2(p-1-i))`$ with zero-based positions.
 Place the calculation in `TypeAGrassmannPairedCasimirDraft.lean`.
 
 For the differentiated Casimir on a compact type, restrict the
 orthogonal-finite induced functions to the special orthogonal
 action without changing the functions. The differential of
-the special orthogonal inclusion sends a Cayley tangent $X$
-to the matrix $2X$. Use the existing finite-orbit differential
+the special orthogonal inclusion sends a Cayley tangent $`X`$
+to the matrix $`2X`$. Use the existing finite-orbit differential
 comparison on the restricted space, and use the identity on
 functions to return to the original orthogonal-finite space.
 The plane matrix units correspond under the matrix-valued
@@ -11541,14 +11554,14 @@ for the tensor product with the matrix conjugation representation.
 
 For the complement sign, let the block swap be the product of the
 quarter rotations in the paired coordinate planes. Left translation
-by this element on the compact quotient replaces $Q$ by $1-Q$.
+by this element on the compact quotient replaces $`Q`$ by $`1-Q`$.
 The left translation commutes with the right action. By multiplicity
 one its restriction to an irreducible type is scalar. Evaluate on
 the highest vector with nonzero value at the identity. The value
 after left translation is its value on the product of the quarter
 rotations, which is the product of the corresponding torus
 eigenvalues. For an even integral highest weight this product is
-$(-1)^{\sum_i |m_i|/2}$. Thus the complement involution
+$`(-1)^{\sum_i |m_i|/2}`$. Thus the complement involution
 anticommutes with each trace-free height, and the contribution
 between two copies of the same partition vanishes.
 
@@ -11613,7 +11626,7 @@ Grassmannian realization.
 
 For irreducibility use generation by the real heights. Each
 off-diagonal coordinate is a trace-free symmetric height, and a
-diagonal coordinate is a trace-free symmetric height plus $1/2$.
+diagonal coordinate is a trace-free symmetric height plus $`1/2`$.
 Induction on a polynomial then shows that any subspace containing
 the constant function and stable under the real heights is the
 whole compact-finite space, by polynomial exhaustion. To apply
@@ -11621,7 +11634,7 @@ this to the induced action, compare the projected infinitesimal
 matrix coefficients with the height coefficients. On every
 nonzero coefficient the Casimir difference is an integer after
 division by four, so the scalar of the infinitesimal action is
-nonzero when $2t$ is nonintegral.
+nonzero when $`2t`$ is nonintegral.
 The latter nonvanishing in fact follows for every pair of
 summands from the integral Casimir formula. A compact subspace
 stable under the symmetric differentiated directions is
@@ -11634,8 +11647,8 @@ Transfer the compact irreducibility alternative back by the
 restriction equivalence for the actual induced functions.
 The Borel embedding then makes the equal-block induction a
 simple spherical subquotient of the principal series. The
-two block parameters are the increasing strings $t-\rho_p$
-and $-t-\rho_p$, by the original normalization comparison.
+two block parameters are the increasing strings $`t-\rho_p`$
+and $`-t-\rho_p`$, by the original normalization comparison.
 
 Extend infinitesimal invariance to all real matrices. The
 matrices whose action is skew-adjoint for the constructed form
@@ -11789,14 +11802,14 @@ principal series by triangular-orthogonal factorization. The
 resulting equality of the two images identifies the ambient
 differentiated actions as well.
 
-For contraction, let the right block have size $r$ and use
-the singleton character of exponent $c+r/2$ and the right
-determinant character of exponent $c-1/2$. Their decreasing
-strings concatenate to $c+\rho_{r+1}$. The scalar projective
+For contraction, let the right block have size $`r`$ and use
+the singleton character of exponent $`c+r/2`$ and the right
+determinant character of exponent $`c-1/2`$. Their decreasing
+strings concatenate to $`c+\rho_{r+1}`$. The scalar projective
 induction is the quotient furnished by the two-block comparison.
 The determinant quotient of the full string factors through it.
-In the opposite direction, put the block of size $r$ first.
-The increasing parameters concatenate to $c-\rho_{r+1}$, and
+In the opposite direction, put the block of size $`r`$ first.
+The increasing parameters concatenate to $`c-\rho_{r+1}`$, and
 the determinant line factors through the scalar projective
 induction which embeds in that series.
 
@@ -11960,7 +11973,7 @@ full decreasing principal series. Its determinant quotient
 therefore follows from the unique maximal proper joint submodule.
 For the increasing string the product embeds in the full series.
 The product contains a nonzero compact fixed vector, given by
-the constant function with value $1\otimes 1$. The determinant
+the constant function with value $`1\otimes 1`$. The determinant
 line of the full increasing series consequently factors through
 this product. Both factorizations refer to the normalized
 actions on the ordered products themselves.
@@ -11979,11 +11992,11 @@ normalizing character contributes its scalar differential. This is the
 evaluation of the ordered normalized product. Hence uniqueness
 identifies the differentiated actions as well.
 
-Let the string occupy a block of cardinality $p>0$ and have highest
-coordinate $a$. Its determinant exponent is $a-(p-1)/2$. With the
+Let the string occupy a block of cardinality $`p>0`$ and have highest
+coordinate $`a`$. Its determinant exponent is $`a-(p-1)/2`$. With the
 singleton first, the matrix character has ambient determinant exponent
-$a-p/2$ and axis exponent $p$. With the singleton last, it has
-ambient determinant exponent $a+1-p/2$ and axis exponent $-1$.
+$`a-p/2`$ and axis exponent $`p`$. With the singleton last, it has
+ambient determinant exponent $`a+1-p/2`$ and axis exponent $`-1`$.
 These are the two scalar series in the projective isomorphism.
 Apply the isomorphism with the initial and final ordered cuts of
 the same ambient coordinate set. Passing to the isomorphism
@@ -11999,8 +12012,8 @@ string. The half-sum of positive roots gives the full increasing
 string, so its determinant line factors through the normalized
 product. The interchange for the lowest singleton uses the same
 two scalar projective realizations as before. Their homogeneous
-degrees are now $-1$ for the inverse column and $-p$ for the
-row, where $p$ is the string length. The same harmonic simplicity
+degrees are now $`-1`$ for the inverse column and $`-p`$ for the
+row, where $`p`$ is the string length. The same harmonic simplicity
 argument applies. The two series have permuted inducing
 parameters and hence are isomorphic.
 
@@ -12048,8 +12061,8 @@ The given parabolic atlas is transported from the units of the
 block triangular matrix algebra. The corresponding Lie algebra
 isomorphism sends the differential of the subgroup inclusion to
 the inclusion of that matrix algebra. In the matrix-unit basis
-of admissible entries, the coefficient of $E_{ij}$ in
-$[X,E_{ij}]$ is $X_{ii}-X_{jj}$. The two diagonal blocks each
+of admissible entries, the coefficient of $`E_{ij}`$ in
+$`[X,E_{ij}]`$ is $`X_{ii}-X_{jj}`$. The two diagonal blocks each
 contribute zero to the trace, while the rectangular upper block
 contributes the size of the second block times the first trace
 minus the size of the first block times the second trace.
@@ -12101,12 +12114,12 @@ vector of the other block leaves the value of the form unchanged.
 
 ### Lemma 12.1. The form on a selected spherical quotient
 
-Let $Q$ be a surjective joint intertwiner from the dominant
+Let $`Q`$ be a surjective joint intertwiner from the dominant
 spherical series to a simple spherical module. The kernel of
-$Q$ is proper and therefore lies in the radical of the normalized
+$`Q`$ is proper and therefore lies in the radical of the normalized
 form. The image of that radical is a proper joint submodule of
 the simple target and is zero. The form consequently descends
-through $Q$. A linear section defines the descended form, and
+through $`Q`$. A linear section defines the descended form, and
 the radical identity shows that its value is independent of the
 section. The normalization fixes its value on the spherical line.
 Compact lifting and uniqueness of the normalized form give the
@@ -12116,7 +12129,7 @@ the dominant series. In Lean the comparison is expressed by
 `typeASphericalExteriorNonnegative_iff_quotient`.
 
 For a centered covering string the determinant factor is the
-trivial joint character, with form $(x,y)\mapsto\overline{x}y$.
+trivial joint character, with form $`(x,y)\mapsto\overline{x}y`$.
 The spherical remainder is used with its descended normalized
 form. The two comparison maps identify their induced product
 with the selected constituent. Exterior nonnegativity passes
@@ -12165,9 +12178,9 @@ image with the selected constituent.
 
 ### Lemma 12.1. Exterior tests on the special linear constituent
 
-For a compact representation $C$ and a smooth locally finite
-representation $V$, its isotypic subspace is the sum of the
-images of all compact intertwiners $C\to V$. For each positive
+For a compact representation $`C`$ and a smooth locally finite
+representation $`V`$, its isotypic subspace is the sum of the
+images of all compact intertwiners $`C\to V`$. For each positive
 paired exterior degree, restrict the full orthogonal orbit to
 the special orthogonal group. Its vectors are sums of vectors
 from the paired orbit and the orbit obtained by reflecting one
@@ -12211,9 +12224,9 @@ representatives.
 
 ### Lemma 12.1. Induction over the imaginary blocks
 
-For each nonempty block of imaginary part $t$, take the spherical
+For each nonempty block of imaginary part $`t`$, take the spherical
 constituent of the multiset of real parts and twist it by
-$|\det|^{it}$. The constituent is a quotient of the normalized
+$`|\det|^{it}`$. The constituent is a quotient of the normalized
 series with decreasing real parts and embeds in the series with
 increasing real parts. Its invariant Hermitian form has value one
 on a fixed vector. Exterior nonnegativity of that form implies
@@ -12345,19 +12358,19 @@ of scalar sign on those products. A genuine action of the finite Cartan
 therefore extends uniquely to the even Clifford algebra acting by
 complex-linear maps. To compare spin factors in odd exterior degree,
 conjugate the target action by the last coordinate generator. For a
-coordinate subset $I$ of size $k$, the coefficient map is the action
-of $u^{-1}u_I$, where $u=1$ in even degree and $u$ is the last coordinate
+coordinate subset $`I`$ of size $`k`$, the coefficient map is the action
+of $`u^{-1}u_I`$, where $`u=1`$ in even degree and $`u`$ is the last coordinate
 generator in odd degree. The two factors have the same Clifford parity,
-so $u^{-1}u_I$ is an even unit.
+so $`u^{-1}u_I`$ is an even unit.
 
-The rank-one matrix convention has upper-right entry $\sin t$.
-If the generators have square $s=\pm1$, the lift is
-$\cos(t/2)+s\sin(t/2)u_i u_j$. In dimension $2k$ the volume character
-with inducing chirality $\eta$ is $s^k(-\mathrm i)^k\eta$. Thus the
+The rank-one matrix convention has upper-right entry $`\sin t`$.
+If the generators have square $`s=\pm1`$, the lift is
+$`\cos(t/2)+s\sin(t/2)u_i u_j`$. In dimension $`2k`$ the volume character
+with inducing chirality $`\eta`$ is $`s^k(-\mathrm i)^k\eta`$. Thus the
 positive Hodge phase in these oriented coordinates is
-$(-1)^{\binom{k}{2}}\mathrm i^k$. The unnormalized complement eigenvalue
-is $\sigma\eta$, and the normalized complement eigenvalue is
-$\sigma\epsilon$ for target chirality $\epsilon=(-1)^k\eta$.
+$`(-1)^{\binom{k}{2}}\mathrm i^k`$. The unnormalized complement eigenvalue
+is $`\sigma\eta`$, and the normalized complement eigenvalue is
+$`\sigma\epsilon`$ for target chirality $`\epsilon=(-1)^k\eta`$.
 
 The Weyl calculation allows rank three. The simultaneous change of all
 three coordinate signs commutes with the unsigned permutations and
@@ -12379,7 +12392,7 @@ exponential of a connected covering group of the definite orthogonal
 factor. Conjugacy into the consecutive-plane torus places the
 covering kernel in that torus. Every element of the kernel is a
 product of full turns, since each projected angle is a multiple of
-$2\pi$. Any two full plane turns agree up to inversion, because
+$`2\pi`$. Any two full plane turns agree up to inversion, because
 oriented planes are conjugate and the kernel is central. A sign
 reversal on the plane and on an outside line gives an inverse
 conjugacy, so the full turns have order at most two. Consequently a
@@ -12389,7 +12402,7 @@ to one definite spin factor cannot be connected, since the composite
 over the orthogonal factor would have four points above the
 identity. Its identity component gives a homomorphic section.
 
-The two-row representation $S^{(m-k,k)}$, including $k=0$, and its
+The two-row representation $`S^{(m-k,k)}`$, including $`k=0`$, and its
 self-contragredience are shared by the special linear and the even signed
 Weyl calculations. Their Lean declarations retain the names
 `typeATwoRowFDRep` and `typeATwoRowFDRep_selfDual` and reside in
@@ -12409,7 +12422,7 @@ normalizer quotient and the contravariant multiplicity convention.
 Lemma 12.8 also uses the two equalities identifying the Cartan subalgebra.
 
 The final compact-factor assertion of Lemma 12.8 uses the definite spin
-groups for the quadratic forms $\sum x_i^2$ and $-\sum x_i^2$ themselves,
+groups for the quadratic forms $`\sum x_i^2`$ and $`-\sum x_i^2`$ themselves,
 with their existing group operations and real module topologies. The
 covering projections retain the stated Clifford vector actions. A
 continuous isomorphism of covers over the same orthogonal group carries
@@ -12428,12 +12441,12 @@ groups with their existing structures.
 
 ## Lemma 12.9 — Spherical petite types in odd orthogonal signature
 
-Use the exterior tensor of degrees $(k,k)$ or $(k+1,k)$ on
-$\operatorname{SO}(n+1)\times\operatorname{SO}(n)$. In middle degree take
+Use the exterior tensor of degrees $`(k,k)`$ or $`(k+1,k)`$ on
+$`\mathrm{SO}(n+1)\times\mathrm{SO}(n)`$. In middle degree take
 one Hodge eigenspace in the even-dimensional factor. The third row is the
 irreducible orbit of the square of a highest exterior vector in the negative
-factor. The rank-one case uses $\operatorname{SO}(2)\times\operatorname{SO}(1)$
-and the two middle exterior characters of $\operatorname{SO}(2)$.
+factor. The rank-one case uses $`\mathrm{SO}(2)\times\mathrm{SO}(1)`$
+and the two middle exterior characters of $`\mathrm{SO}(2)`$.
 
 The Lean declarations retain the existing representation level and normalizer
 multiplicity. The exterior rows use the previously computed
@@ -12446,11 +12459,11 @@ Barbasch's unitarity detection assertion is taken as given.
 
 ## Definition 13.11 — Detection of unitarity
 
-For a fixed pseudospherical inducing representation $\delta$ and its
-distinguished compact extension $\mu_0$, use the existing normalized
+For a fixed pseudospherical inducing representation $`\delta`$ and its
+distinguished compact extension $`\mu_0`$, use the existing normalized
 principal series and its existing distinguished ordinary subquotient.
 An invariant Hermitian form is normalized when it is nondegenerate and
-positive definite on the $\mu_0$-isotypic subspace. Unitarity on a compact
+positive definite on the $`\mu_0`$-isotypic subspace. Unitarity on a compact
 family is the existing `IsNonnegativeOnCompactFamily` condition.
 `DetectsUnitarity` quantifies over every complex inducing parameter,
 every witness specifying the existing distinguished quotient, and every
@@ -12489,7 +12502,7 @@ on the actual Cartan-equivariant maps. Use periodic spectral decomposition
 and the petite level bound to exclude all other contributing weights.
 Apply the proved scalar calculation of Lemma 13.13 before using the
 meromorphic identity principle. The resulting operator is the existing
-`normalizedWeylFactor`, with parameter $z$ or $2z$, respectively.
+`normalizedWeylFactor`, with parameter $`z`$ or $`2z`$, respectively.
 
 No new mathematical definition is required. The general rotation theorem
 will be specialized to the actual compact-normalizer quotient by the proved
@@ -12626,7 +12639,7 @@ pseudospherical metaplectic isomorphism classes, for every rank including zero.
 The same-rank theta map has domain and codomain the ranges of these families;
 no total theta lift on representations with zero lift is introduced.
 
-Define `rhoCoordinates m` by its usual coordinates $i+1/2$ for $0\leq i<m$.
+Define `rhoCoordinates m` by its usual coordinates $`i+1/2`$ for $`0\leq i<m`$.
 Define `SignedCoordinateEquivalent` by a bijection of coordinate positions
 and independent changes of sign. Define `coordinateSquares` to be the multiset
 of the squares of the coordinates, and prove that equality of these multisets
@@ -12635,7 +12648,7 @@ not a replacement definition of a Weyl orbit. Prove cancellation of a common
 coordinate list, retaining multiplicities and arbitrary complex coordinates.
 
 Prove the auxiliary-rank equality from the two real-coordinate bounds and
-$2\ell\leq n+m$, then deduce unitarity in both directions. Unitarizability of
+$`2\ell\leq n+m`$, then deduce unitarity in both directions. Unitarizability of
 isomorphism classes is the descent of the existing invariant-positive-form
 condition; prove invariance under joint isomorphism before taking the quotient.
 The external low-rank conclusion is used after the admitted joint-harmonics
@@ -13223,7 +13236,7 @@ verified spherical comparisons are retained without alteration.
 
 For an odd-dimensional nondegenerate real bilinear space, use the existing
 full isometry group and existing special isometry group. The map
-$p(g)=\det(g)g$ is a surjective homomorphism with central kernel and fixes
+$`p(g)=\det(g)g`$ is a surjective homomorphism with central kernel and fixes
 the special isometry subgroup. `OddOrthogonalProjection.lean` proves these
 assertions and their specialization to the original split orthogonal form.
 No replacement orthogonal group is defined. Smoothness and the equivalence
@@ -13269,8 +13282,8 @@ and meromorphic uniqueness; it is not an extra rank-one comparison premise.
 `AssociatedPetiteSimpleFactors` applies the verified Proposition 13.18
 to the original multiplicity, the original quarter rotation, and its
 ordinary meromorphic rank-one family. The substitution
-$s=(1-\kappa)z$, for $\kappa=0$ or $1/2$, gives the normalized
-associated-root factor for every real $z\geq0$. The value at zero uses
+$`s=(1-\kappa)z`$, for $`\kappa=0`$ or $`1/2`$, gives the normalized
+associated-root factor for every real $`z\geq0`$. The value at zero uses
 the same ordinary representative. No normalized scalar or auxiliary-dual
 operator comparison is supplied as a further hypothesis.
 
@@ -13320,7 +13333,7 @@ different logarithms or a replacement principal series is needed.
 For the full odd orthogonal comparison, the determinant is injective on
 the kernel of the existing special-orthogonal projection: a kernel
 element acts by its determinant scalar. These determinants lie in
-$\{1,-1\}$, so the kernel is finite. Retain the identity section from the
+$`\lbrace1,-1\rbrace`$, so the kernel is finite. Retain the identity section from the
 existing special isometry subgroup. This supplies the finite-kernel and
 section properties needed by the subsequent original-group comparison,
 without replacing the full orthogonal group by its identity component.
@@ -13777,7 +13790,7 @@ the original Cartan isomorphism.
 
 Theorem 1.5 quantifies over every irreducible admissible genuine
 metaplectic representation containing the prescribed compact character
-$\det^{1/2}$ and compares it with its original Howe correspondent. The
+$`\det^{1/2}`$ and compares it with its original Howe correspondent. The
 proof must use the existing distinguished-constituent parametrization,
 Theorem 14.2, the accepted identification in Lemma 14.1, and the established
 orthogonal component comparison. A hypothesis merely asserting that the
@@ -13834,7 +13847,7 @@ odd isometry group; the smooth quotient comparison remains separate.
 
 The finite-central-action comparison is stated first as equality to the
 identity in the existing joint action algebra. This implies trivial action
-on every module over that algebra by the module axiom $1u=u$; hence it
+on every module over that algebra by the module axiom $`1u=u`$; hence it
 retains every original constituent. This equivalent algebraic statement
 avoids repeating the entire family of module structures in the original
 principal-series declaration. The full odd orthogonal specialization uses
@@ -13911,7 +13924,7 @@ remain available as steps in this deduction.
 
 ### Lemma 14.6 as a corollary of spherical FPP
 
-For a real parameter of a type $B$ factor, test a property of all simple
+For a real parameter of a type $`B`$ factor, test a property of all simple
 coroot pairings on the adjacent differences and twice the last coordinate.
 Apply this comparison to dominance and to the upper bound supplied by
 spherical FPP. Section 8 supplies the unitary factor and its coordinates.
@@ -13953,13 +13966,13 @@ checks and does not assert a complete-project build.
 
 ## Common geometric constructions in the independent reduction experiment
 
-Let $F$ be a field of characteristic zero and let $\mathfrak a$ be a splitting Cartan subalgebra of a finite-dimensional reductive Lie algebra over $F$ with central radical. Restriction to the derived Cartan identifies the nonzero roots and identifies their linear spans. Transport of the canonical root system of the derived ideal then supplies the root system on the ambient root span. The real statements follow by taking $F=\mathbb R$. Both families retain their original hypotheses, evaluation maps and normalized coroots.
+Let $`F`$ be a field of characteristic zero and let $`\mathfrak a`$ be a splitting Cartan subalgebra of a finite-dimensional reductive Lie algebra over $`F`$ with central radical. Restriction to the derived Cartan identifies the nonzero roots and identifies their linear spans. Transport of the canonical root system of the derived ideal then supplies the root system on the ambient root span. The real statements follow by taking $`F=\mathbb R`$. Both families retain their original hypotheses, evaluation maps and normalized coroots.
 
-For a normed field of real or complex type, the order of differentiability required by the Lie derivative at order $n$ is $n$. Hence any order $n$ at most smooth order also satisfies this bound after applying `minSmoothness`. The common lemma is `ENat.LEInfty.minSmoothness_le_infty`. It specializes the equality already proved in Mathlib, and applies to the Lie groups of real points, their Lie subgroups and their coverings.
+For a normed field of real or complex type, the order of differentiability required by the Lie derivative at order $`n`$ is $`n`$. Hence any order $`n`$ at most smooth order also satisfies this bound after applying `minSmoothness`. The common lemma is `ENat.LEInfty.minSmoothness_le_infty`. It specializes the equality already proved in Mathlib, and applies to the Lie groups of real points, their Lie subgroups and their coverings.
 
 ## Algebraic actions and compact types in the independent reconstruction
 
-Let $K$ be the given compact group, let $V$ be a complex vector space, and let $\rho$ and $\sigma$ be the specified actions of $K$ and of the complexified real Lie algebra on $V$. Write $A$ for the complex subalgebra of $\operatorname{End}_{\mathbb C}(V)$ generated by $\rho(K)$ and $\sigma(\mathfrak g_{\mathbb C})$. For a finite-dimensional $K$-representation $\mu$, its multiplicity space in an $A$-module $Q$ is $\operatorname{Hom}_K(\mu,Q)$, using the original homomorphism $K\to A$. For genuine representations $K$ denotes the specified covering compact group.
+Let $`K`$ be the given compact group, let $`V`$ be a complex vector space, and let $`\rho`$ and $`\sigma`$ be the specified actions of $`K`$ and of the complexified real Lie algebra on $`V`$. Write $`A`$ for the complex subalgebra of $`\mathrm{End}_{\mathbb C}(V)`$ generated by $`\rho(K)`$ and $`\sigma(\mathfrak g_{\mathbb C})`$. For a finite-dimensional $`K`$-representation $`\mu`$, its multiplicity space in an $`A`$-module $`Q`$ is $`\mathrm{Hom}_K(\mu,Q)`$, using the original homomorphism $`K\to A`$. For genuine representations $`K`$ denotes the specified covering compact group.
 
 The definitions of the algebra, its compact action, restriction of the complexified action to the real Lie algebra, and finite generation over the universal enveloping algebra belong with the algebraic actions. The geometric definition of a Harish–Chandra module supplies compact smoothness, admissibility, covariance, and agreement with the compact differential. A positive definite invariant Hermitian form is tested on the given compact action and on the real infinitesimal action. The proof of the theta unitarity deduction uses these algebraic actions together with the original Section 14 hypotheses.
 
@@ -13969,19 +13982,19 @@ A semilinear isomorphism over an isomorphism of acting complex algebras transpor
 
 For a simple factor of the Levi determined by the imaginary part of the parameter, the coroot multiplier has the value two or one according to the specified root-length criterion. Its value is independent of the choice of decision witness for that criterion. The split and nonsplit comparisons use this same equality. The Cartan pairing and the image of each simple coroot are then identified by composition of the original equalities. Both the Weyl reduction and the hypotheses on real parameters and parabolic induction retain their original statements. All published sources of the spherical FPP are retained verbatim.
 
-The Borel and compact factors of an element of a Levi subgroup satisfy the same group-theoretic restriction for either choice of smooth charts. Indeed, if $B,L\leq P$, $P\cap K\leq L$, and $bk=l$ with $b\in B$, $k\in K$, and $l\in L$, then $k=b^{-1}l\in P\cap K\leq L$ and $b=lk^{-1}\in L$. The lemma unifies the membership assertions for immersions and for injective differentials. The subgroup $B\cap K$ in the ambient group is canonically isomorphic to the inverse image of $B$ in $K$. This same isomorphism identifies the logarithm, the inducing representation and its irreducibility assumption.
+The Borel and compact factors of an element of a Levi subgroup satisfy the same group-theoretic restriction for either choice of smooth charts. Indeed, if $`B,L\leq P`$, $`P\cap K\leq L`$, and $`bk=l`$ with $`b\in B`$, $`k\in K`$, and $`l\in L`$, then $`k=b^{-1}l\in P\cap K\leq L`$ and $`b=lk^{-1}\in L`$. The lemma unifies the membership assertions for immersions and for injective differentials. The subgroup $`B\cap K`$ in the ambient group is canonically isomorphic to the inverse image of $`B`$ in $`K`$. This same isomorphism identifies the logarithm, the inducing representation and its irreducibility assumption.
 
-Let $S$ be a set of complex parameters for a Weyl group $W$. If every simple reflection preserves membership in $S$, its stabilizer contains the generators of $W$, and hence equals $W$. A linear equivalence carrying $S$ onto a second parameter set restricts to a bijection because $S$ is the inverse image of that set. The two original formulations of Proposition 8.1 apply these facts to the complementary series in the specified Cartan coordinates.
+Let $`S`$ be a set of complex parameters for a Weyl group $`W`$. If every simple reflection preserves membership in $`S`$, its stabilizer contains the generators of $`W`$, and hence equals $`W`$. A linear equivalence carrying $`S`$ onto a second parameter set restricts to a bijection because $`S`$ is the inverse image of that set. The two original formulations of Proposition 8.1 apply these facts to the complementary series in the specified Cartan coordinates.
 
-For a Levi with split centre $Z$ and simple factors indexed by $J$, the family of normalized inducing data is indexed by $\{*\}\sqcup J$. Specifying the datum on $Z$ and on each simple factor determines it on this disjoint union. The same observation applies to the conditions on the logarithm, its differential, the compact factor, and the root rotations.
+For a Levi with split centre $`Z`$ and simple factors indexed by $`J`$, the family of normalized inducing data is indexed by $`\lbrace*\rbrace\sqcup J`$. Specifying the datum on $`Z`$ and on each simple factor determines it on this disjoint union. The same observation applies to the conditions on the logarithm, its differential, the compact factor, and the root rotations.
 
-The continuous multiplicative isomorphism from an indexed product over $\{*\}\sqcup J$ to $Z\times\prod_{j\in J}H_j$ is evaluation on the two parts of the index set. It identifies products of subgroups, the central coordinate, and the individual simple factors. These three identities apply to both the covering and the linear Levi, to their Borel logarithms, and to their compact Cartan subgroups. In the two induction comparisons, the restrictions on each Borel are the corresponding fields of its given normalization.
+The continuous multiplicative isomorphism from an indexed product over $`\lbrace*\rbrace\sqcup J`$ to $`Z\times\prod_{j\in J}H_j`$ is evaluation on the two parts of the index set. It identifies products of subgroups, the central coordinate, and the individual simple factors. These three identities apply to both the covering and the linear Levi, to their Borel logarithms, and to their compact Cartan subgroups. In the two induction comparisons, the restrictions on each Borel are the corresponding fields of its given normalization.
 
-For a homomorphism $p$ from a finite product, its restriction to the $i$th factor is its composite with the inclusion of that factor. The universal property of the product for commuting images recovers $p$ from these restrictions. The image under $p$ of a product of subgroups is therefore the join of the images of the individual subgroups. The lemma `map_pi_eq_iSup_map_mulSingle` expresses this consequence of `MonoidHom.noncommPiCoprodEquiv` and `map_pi_noncommPiCoprod_eq_iSup`. The binary product with the split centre uses the same image formula on its simple factors and `Subgroup.prod_le_iff` for the binary product. Each Borel restriction in `exists_factorSubgroup_maps_of_product_covering` is the restriction of the original homomorphism, with the containment obtained from `factorSubgroups_eq_comap_of_product_covering`.
+For a homomorphism $`p`$ from a finite product, its restriction to the $`i`$th factor is its composite with the inclusion of that factor. The universal property of the product for commuting images recovers $`p`$ from these restrictions. The image under $`p`$ of a product of subgroups is therefore the join of the images of the individual subgroups. The lemma `map_pi_eq_iSup_map_mulSingle` expresses this consequence of `MonoidHom.noncommPiCoprodEquiv` and `map_pi_noncommPiCoprod_eq_iSup`. The binary product with the split centre uses the same image formula on its simple factors and `Subgroup.prod_le_iff` for the binary product. Each Borel restriction in `exists_factorSubgroup_maps_of_product_covering` is the restriction of the original homomorphism, with the containment obtained from `factorSubgroups_eq_comap_of_product_covering`.
 
 For a vector character on the finite product, its value is the sum of its restrictions to the individual factors. The lemma `vectorCharacter_pi_toAdd` is the specialization of `vectorCharacter_noncommPiCoprod_toAdd` given by the same universal property. The spherical and genuine normalized inducing actions both use this identity. The inverse-image comparison `comap_inducing_and_compact_eq_of_pi_factorization` applies to the composite of the Levi product with the inclusion of the identity component. Since that inclusion is injective, the composite has the same finite central kernel. The ambient Cartan retraction then gives the factor comparison directly.
 
-For every simple factor let $S$ and $N$ denote the numerator and denominator supplied by `HasDistinguishedTypeSubquotient`. The factor in the external tensor product is the same ordinary quotient $S/N$ with the compact and Lie actions induced by the joint action algebra. Its inclusion and projection are the submodule inclusion and quotient map. The theorem `exists_distinguishedPiProduct_constituent_with_unitarity_iff` uses these directly through `isSimpleJointTypeSubquotient_coinducedPiProduct`. The multiplicity-one result supplies a nonzero compact intertwiner, and `isUnitarizableDistinguishedConstituent_iff` compares the invariant form on this quotient with the distinguished constituent criterion.
+For every simple factor let $`S`$ and $`N`$ denote the numerator and denominator supplied by `HasDistinguishedTypeSubquotient`. The factor in the external tensor product is the same ordinary quotient $`S/N`$ with the compact and Lie actions induced by the joint action algebra. Its inclusion and projection are the submodule inclusion and quotient map. The theorem `exists_distinguishedPiProduct_constituent_with_unitarity_iff` uses these directly through `isSimpleJointTypeSubquotient_coinducedPiProduct`. The multiplicity-one result supplies a nonzero compact intertwiner, and `isUnitarizableDistinguishedConstituent_iff` compares the invariant form on this quotient with the distinguished constituent criterion.
 
 ## Supplementary analytic results in Section 8
 
@@ -14040,11 +14053,11 @@ In `exists_originalLeviCoveringProduct`, use the second projection of each conne
 The product multiplication is locally a homeomorphism because the sum of its differentials is bijective. Its image is an open subgroup and is connected, so it is the identity component. The general covering theorem gives a central kernel. Projection of the kernel onto the simple factor centres is injective because the distinguished central coordinate maps injectively. This proves finiteness without a second proof of centrality by conjugation in each coordinate. The separate two-factor exponential product comparison is recorded in the reference edition.
 
 
-For the finite tensor comparison, let $P_i$ be the compact-finite smooth coinduced representation in coordinate $i$, and let $F$ be the corresponding representation for the product with its prescribed inducing coefficient. On pure tensors, the comparison into $F$ sends $(f_i)_i$ to the function $g\mapsto a(\bigotimes_i f_i(g_i))$, where $a$ is the given intertwining equivalence of inducing coefficients. Compact finiteness follows by taking the tensor of finite-dimensional invariant subspaces containing the individual $f_i$. Separation by evaluations gives injectivity. The manifold chain rule applied to the coordinate functions, followed by the differential of a continuous multilinear map, computes the actual infinitesimal action. This argument uses smoothness of the projections. The smooth coordinate inclusions enter separately in the surjectivity of the joint Lie projections.
+For the finite tensor comparison, let $`P_i`$ be the compact-finite smooth coinduced representation in coordinate $`i`$, and let $`F`$ be the corresponding representation for the product with its prescribed inducing coefficient. On pure tensors, the comparison into $`F`$ sends $`(f_i)_i`$ to the function $`g\mapsto a(\bigotimes_i f_i(g_i))`$, where $`a`$ is the given intertwining equivalence of inducing coefficients. Compact finiteness follows by taking the tensor of finite-dimensional invariant subspaces containing the individual $`f_i`$. Separation by evaluations gives injectivity. The manifold chain rule applied to the coordinate functions, followed by the differential of a continuous multilinear map, computes the actual infinitesimal action. This argument uses smoothness of the projections. The smooth coordinate inclusions enter separately in the surjectivity of the joint Lie projections.
 
 The algebraic declarations for tensoring operators and intertwiners belong with the algebraic tensor action. The differentiated intertwiner uses the prescribed coefficient from its construction. Apply the algebraic simple-subquotient theorem directly in the proof of the Levi constituent comparison. The previous comparison which restates this application, the intermediate smooth embedding, and the separate binary coinduction formulas have their original statements and proofs in the source register.
 
-For a retained ambient root, the prescribed homomorphism from $\mathfrak{sl}_2(\mathbb R)$ has image in the imaginary-parameter centralizer. The injective differential of the Levi inclusion identifies its domain with its image. Therefore the inverse of that identification gives the lift of the root homomorphism. Since $\mathfrak{sl}_2(\mathbb R)$ is perfect, the lift takes values in the derived Levi. The normalized coroot comparison and the derived root-space comparison use the same lift and its defining equation.
+For a retained ambient root, the prescribed homomorphism from $`\mathfrak{sl}_2(\mathbb R)`$ has image in the imaginary-parameter centralizer. The injective differential of the Levi inclusion identifies its domain with its image. Therefore the inverse of that identification gives the lift of the root homomorphism. Since $`\mathfrak{sl}_2(\mathbb R)`$ is perfect, the lift takes values in the derived Levi. The normalized coroot comparison and the derived root-space comparison use the same lift and its defining equation.
 
 The normalized product comparison uses the finite family of factor inducing coefficients and the restrictions of the adjoint trace to its coordinates. The separate binary normalization, the comparison for an independent parabolic complement, and the separate compact occurrence for a prescribed product Cartan summand have no use in the numbered proof. The reference edition gives those proofs and the unused specializations of the indexed tensor and coroot comparisons. The given Borel direction and the general construction of the Borel data remain available.
 
@@ -14060,9 +14073,9 @@ For the connected Levi factors, their images are generated by exponentials of th
 
 The rank-one comparisons identify the image of the positive inducing factor and intertwine the two Cartan involutions. The tangent inclusion of the split Cartans implies factorization of the algebraic torus morphism. Its real points carry the entire compact Cartan into the ambient Borel. Apply the group-theoretic inverse-image theorem directly in `originalLeviFactor_borel_compact_comaps_of_rankOne`. The statement with separately specified subgroup images is recorded in the reference edition.
 
-For the inverse image under the Levi product, let $w$ be the composite of the covering homomorphism with the inclusion of the open subgroup. Restriction and the two surjective changes of subgroup parameters give a smooth function equivalence whose formula is $f\mapsto f\circ w$. The differential of $w$ is invertible, and the manifold chain rule applied to right translation identifies the infinitesimal actions through that differential. This proves `exists_equiv_differentiatedInduction_factorProduct_pullback` with the prescribed coordinate subgroups. The comparison with independently specified surjective subgroup homomorphisms is recorded in the reference edition.
+For the inverse image under the Levi product, let $`w`$ be the composite of the covering homomorphism with the inclusion of the open subgroup. Restriction and the two surjective changes of subgroup parameters give a smooth function equivalence whose formula is $`f\mapsto f\circ w`$. The differential of $`w`$ is invertible, and the manifold chain rule applied to right translation identifies the infinitesimal actions through that differential. This proves `exists_equiv_differentiatedInduction_factorProduct_pullback` with the prescribed coordinate subgroups. The comparison with independently specified surjective subgroup homomorphisms is recorded in the reference edition.
 
-The rank-one homomorphisms identify the images of the simple coroots under the factor differential. Since the simple coroots span the factor Cartan, the differential restricts to a linear map between the Cartans. Let $d$ be this map in the given logarithm coordinates. Its value on each simple coroot and its compatibility with the logarithms on the entire Borel are both consequences of that definition. Apply the general uniqueness theorem for Borel vector characters directly in `originalLeviFactor_logarithm_coordinates_of_simple_rankOne`. The intermediate comparison with independently prescribed Cartan data is recorded in the reference edition.
+The rank-one homomorphisms identify the images of the simple coroots under the factor differential. Since the simple coroots span the factor Cartan, the differential restricts to a linear map between the Cartans. Let $`d`$ be this map in the given logarithm coordinates. Its value on each simple coroot and its compatibility with the logarithms on the entire Borel are both consequences of that definition. Apply the general uniqueness theorem for Borel vector characters directly in `originalLeviFactor_logarithm_coordinates_of_simple_rankOne`. The intermediate comparison with independently prescribed Cartan data is recorded in the reference edition.
 
 In the proof of `originalAlgebraicLevi_equation82b`, use the simple factors, their Borel and compact subgroups, and their normalized logarithms from the algebraic construction. The two subgroup equalities identify those subgroups with the inverse images under the constructed factor maps. Substitution in those equalities gives the inducing data used in the finite product. Use the given rank-one homomorphisms for the rotations and their projections. The identity for these projections recovers precisely the rotation family in the published statement. The intermediate assertion for independently prescribed simple factors is recorded in the reference edition.
 
@@ -14078,15 +14091,15 @@ In the nonsplit case of (8.4), the two algebraic conclusions specify the source 
 
 For each simple factor in (8.2)(b), the corresponding rank-one homomorphisms identify the full rotations of its simple roots with the ambient full rotations. Apply `doubleCoverPullback_classification_of_simpleRotationMonodromy` to these homomorphisms. A nonclosed lift yields the equivalence with the prescribed connected cover. When all these lifts are closed, the criterion gives a continuous homomorphic section. These two conclusions give `OriginalLeviFactorCoverCases` for the original factor map. The additional comparison of the metaplectic simple roots is recorded in the reference edition.
 
-For each factor in `originalAlgebraicLevi_equation82b`, restrict the prescribed Borel logarithm along the full pullback projection and its restriction to the identity component. Both restrictions therefore agree under the inclusion. The embedding in the ambient compact type excludes the eigenvalue $-1$ at each normalized endpoint in both covering cases. In the split case the full genuine constituent and the connected constituent have the same spherical test on the base group. Apply `normalizedPrincipalSeries_distinguished_unitarizable_iff_spherical_of_splitEquiv` to the connected constituent using the inverse of the section equivalence. In the nonsplit case the inclusion of the component gives the equivalence with the full pullback. The comparison with independently prescribed logarithms and smooth structures is recorded in the reference edition.
+For each factor in `originalAlgebraicLevi_equation82b`, restrict the prescribed Borel logarithm along the full pullback projection and its restriction to the identity component. Both restrictions therefore agree under the inclusion. The embedding in the ambient compact type excludes the eigenvalue $`-1`$ at each normalized endpoint in both covering cases. In the split case the full genuine constituent and the connected constituent have the same spherical test on the base group. Apply `normalizedPrincipalSeries_distinguished_unitarizable_iff_spherical_of_splitEquiv` to the connected constituent using the inverse of the section equivalence. In the nonsplit case the inclusion of the component gives the equivalence with the full pullback. The comparison with independently prescribed logarithms and smooth structures is recorded in the reference edition.
 
 In the finite Cartan tensor decomposition, apply `exists_externalTensorProduct_equiv_of_finiteDimensional_irreducible` to the chosen first-factor embedding. The finite family argument already selects the irreducible summand and its equivariant retraction. The separate binary selection and the independent construction from commuting Lie subalgebra ranges are recorded in the reference edition. The earlier compact draft gives the splitting of an indexed group at its distinguished coordinate. The Lie algebra decomposition induced by the covering multiplication remains in the proof.
 
-Let $D$ be the inverse image of the ambient Borel in the linear Levi. The canonical equivalence $D\simeq B\cap L$ identifies the image of the differential of $D\to G$ with the intersection of the images of the two inclusion differentials. The root decomposition exhibits the Cartan and the retained positive root spaces in this intersection. The Cartan gives surjectivity of the restricted logarithmic differential. The same image and the same Cartan restriction give the adjoint trace by `originalBorel_logarithmic_root_sum_eq_trace_ad`. The two original formulations with an additional ambient homomorphism are recorded in the reference edition. The covering calculation applies the trace identity for a local diffeomorphism to this linear normalization.
+Let $`D`$ be the inverse image of the ambient Borel in the linear Levi. The canonical equivalence $`D\simeq B\cap L`$ identifies the image of the differential of $`D\to G`$ with the intersection of the images of the two inclusion differentials. The root decomposition exhibits the Cartan and the retained positive root spaces in this intersection. The Cartan gives surjectivity of the restricted logarithmic differential. The same image and the same Cartan restriction give the adjoint trace by `originalBorel_logarithmic_root_sum_eq_trace_ad`. The two original formulations with an additional ambient homomorphism are recorded in the reference edition. The covering calculation applies the trace identity for a local diffeomorphism to this linear normalization.
 
 In `exists_originalLevi_componentMaps_with_inducing_subgroups`, compose the prescribed algebraic isogenies on real points with `originalRealSubgroup_realPointsEquiv`. Its differential is the Lie algebra equivalence supplied by `equivLieEquiv`. This identifies the images of the simple ideals, and injectivity of the real-point equivalence preserves each kernel. The same composite gives the ambient rank-one identities. The intermediate comparison for independently prescribed factor maps is recorded in the reference edition.
 
-In `exists_originalLevi_inducing_data_of_ambient_factorization`, the inclusion $B\leq P$ and the identity $L\cap K=P\cap K$ show that the given ambient factors of every element of $L$ lie in $L$. Restrict those factors to the embedded subgroups $B\cap L$ and $K\cap L$ and use their inherited smooth structures. The finite Cartan isomorphism gives the Levi retraction by transport. Its injectivity also identifies the kernel of the restriction of the parabolic retraction. The latter exhibits the Levi inducing kernel as a retract of the contractible ambient inducing kernel. The separate assertions with independently prescribed subgroups, smooth factors, and retractions are recorded in the reference edition.
+In `exists_originalLevi_inducing_data_of_ambient_factorization`, the inclusion $`B\leq P`$ and the identity $`L\cap K=P\cap K`$ show that the given ambient factors of every element of $`L`$ lie in $`L`$. Restrict those factors to the embedded subgroups $`B\cap L`$ and $`K\cap L`$ and use their inherited smooth structures. The finite Cartan isomorphism gives the Levi retraction by transport. Its injectivity also identifies the kernel of the restriction of the parabolic retraction. The latter exhibits the Levi inducing kernel as a retract of the contractible ambient inducing kernel. The separate assertions with independently prescribed subgroups, smooth factors, and retractions are recorded in the reference edition.
 
 Apply `exists_leviFactor_inducing_data_of_covering` to the ambient Levi covering, the full factor pullbacks, and their connected factors. Finiteness of each Cartan preimage follows from finiteness of the Cartan and of the covering kernel. Its Borel projection is a local diffeomorphism in the pulled-back charts. The pointwise retraction identities give the homomorphism identities used in the product argument. The intermediate formulation collecting these consequences is recorded in the reference edition.
 
@@ -14388,7 +14401,7 @@ inclusion uses injectivity of the differential of a finite-kernel
 homomorphism. Irreducibility of the type A chain uses a single induction
 through consecutive vertices. The signed type C arguments share the
 elementary classification of a nonzero tuple with entries in
-$\{-2,0,2\}$ whose coordinate differences have absolute value at most
+$`\lbrace-2,0,2\rbrace`$ whose coordinate differences have absolute value at most
 two. All these changes preserve the assertions under consideration and
 remain subject to the deferred verification.
 
@@ -14435,8 +14448,8 @@ supplies exponential surjectivity, adjoint-orbit comparison, and lifting
 of commutativity.
 
 For a positive shift of the genuine doubled highest weight, the first
-$k$ coordinates together with the coordinate increased give a subset of
-the coordinates of absolute value three. Its cardinality is $k+1$.
+$`k`$ coordinates together with the coordinate increased give a subset of
+the coordinates of absolute value three. Its cardinality is $`k+1`$.
 The contradiction is therefore a direct comparison of finite subsets.
 The normalizer tensor with the trivial quotient factor uses the usual
 left identity equivalence of tensor products. Repeated declarations of
@@ -14451,19 +14464,19 @@ coordinate assertions use the characterization of inequality between
 functions by inequality at some coordinate.
 
 Isolation of a weight from its doubled scalar action uses
-`eq_inv_smul_iff₀` with the nonzero scalar $2$. The scalar equation
-$z=-z$ over $mathbb C$ uses `CharZero.eq_neg_self_iff`.
+`eq_inv_smul_iff₀` with the nonzero scalar $`2`$. The scalar equation
+$`z=-z`$ over $`mathbb C`$ uses `CharZero.eq_neg_self_iff`.
 
-For an irreducible representation with a nonzero fixed vector $v$, the
-map $mathbb C\to V$, $z\mapsto zv$, is an injective intertwiner and
+For an irreducible representation with a nonzero fixed vector $`v`$, the
+map $`mathbb C\to V`$, $`z\mapsto zv`$, is an injective intertwiner and
 is therefore surjective. The resulting equivalence with the trivial
 representation identifies its full spherical multiplicity with the
 trivial Weyl representation. This replaces the phase-decomposition
 argument for `typeC_sphericalMultiplicity_irreducible_of_compactFixed`.
 
 In the balanced type C lowering argument, the two matrix units on a
-paired positive and negative coordinate form an $\mathfrak{sl}_2$
-triple. The current vector is primitive of weight $2$, so its first
+paired positive and negative coordinate form an $`\mathfrak{sl}_2`$
+triple. The current vector is primitive of weight $`2`$, so its first
 lowering is nonzero by
 `IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_ne_zero_of_eq_nat`.
 The matrix-unit triple assertion already proved in
@@ -16807,7 +16820,7 @@ The proof of imaginaryDifferential_apply_of_exponential_basis and the simultaneo
 
 ### 2026-11-29: use the existing injectivity theorem for a pure tensor
 
-For a nonzero vector $v$, `complex_tmul_left_injective` gives injectivity of $w\mapsto v\otimes w$. In particular the tensor of the two given nonzero eigenvectors is nonzero.
+For a nonzero vector $`v`$, `complex_tmul_left_injective` gives injectivity of $`w\mapsto v\otimes w`$. In particular the tensor of the two given nonzero eigenvectors is nonzero.
 
 ### 2026-11-29: combine the two balanced-support identifications
 

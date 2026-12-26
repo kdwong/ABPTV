@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a self-contained offline progress page from the mathematical entries."""
+"""Write a self-contained progress page from the mathematical entries."""
 
 from __future__ import annotations
 
@@ -142,7 +142,12 @@ def render_page(root: Path, output: Path, record: dict, *, updated: str,
     dependency_audit = (json.loads(dependency_record.read_text(encoding="utf-8"))
                         if dependency_record.exists() else None)
 
+    source_base_url = record.get("source_base_url")
+
     def source_link(source: str | Path) -> str:
+        if source_base_url:
+            path = (root / source).relative_to(root).as_posix()
+            return escape(f"{source_base_url.rstrip('/')}/{quote(path, safe='/._-')}", quote=True)
         target = os.path.relpath(root / source, output.parent).replace("\\", "/")
         return quote(target, safe="/._-")
 
@@ -260,7 +265,7 @@ summary {{cursor:pointer; padding:11px 0}}
 <body><main>
 <header><h1>{title}</h1>
 <p class="goal">{escape(record.get("project_goal", "Formalize the whole ABPTV paper, including its required foundations."))}</p>
-<div class="updated">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time> · Available offline</div>
+<div class="updated">Updated <time datetime="{escape(updated, quote=True)}">{escape(updated)}</time></div>
 </header>
 {milestone_section}
 {admissions_list(admissions, paper, lambda number: "#" + result_anchor(number))}
@@ -298,7 +303,7 @@ def main() -> None:
     record["progress_snapshot"] = {
         "recorded_at": updated,
         "source_digest": digest,
-        "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
+        "scope": "Recorded formalization; admissions and precise scopes are listed with the numbered results",
         "paper_counts": dict(Counter(item["status"] for item in paper)),
         "paper_total": len(paper),
         "counts": dict(Counter(item["status"] for item in supporting)),
@@ -315,7 +320,7 @@ def main() -> None:
     temporary.replace(output)
     update_readme(root, record, paper)
     record_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Offline progress page: {output}")
+    print(f"Progress page: {output}")
 
 
 if __name__ == "__main__":

@@ -40,54 +40,62 @@ and continuity proofs are supplied here.
 is the existing determinant-one real matrix group with Mathlib's matrix
 subspace topology. The circle is the existing complex unit circle.
 The circle rotation is the literal matrix
-\[
-R(z)=\begin{pmatrix}\operatorname{Re}z&\operatorname{Im}z\\
--\operatorname{Im}z&\operatorname{Re}z\end{pmatrix}.
-\]
+
+$$
+R(z)=\begin{pmatrix}\mathrm{Re}z&\mathrm{Im}z\\
+-\mathrm{Im}z&\mathrm{Re}z\end{pmatrix}.
+$$
+
 Its determinant is one by the unit-circle norm equation. The diagonal
-map specializes the existing `SpecialLinearGroup.diag2` at \(e^t\),
-whose inverse entry is \(e^{-t}\). The unipotent map is the existing
-\((0,1)\) transvection. Their private matrix comparisons prove the
+map specializes the existing `SpecialLinearGroup.diag2` at $`e^t`$,
+whose inverse entry is $`e^{-t}`$. The unipotent map is the existing
+$`(0,1)`$ transvection. Their private matrix comparisons prove the
 displayed formulas; no second group or multiplication is defined.
 
 The logarithmic, circle, and unipotent coordinates transcribe the
 written formulas literally. In particular, the circle coordinate is
-\(a/r-i c/r\), and the radius uses the first column \((a,c)\), not
+$`a/r-i c/r`$, and the radius uses the first column $`(a,c)`$, not
 the first row. The sign convention agrees with the previously
 constructed clockwise rotation: `sl2CircleRotation_exp` proves
-\(R(e^{it})=R(t)\). Since `Circle.exp` has the normalization \(e^{it}\),
-there is no additional factor of \(2\pi\).
+$`R(e^{it})=R(t)`$. Since `Circle.exp` has the normalization $`e^{it}`$,
+there is no additional factor of $`2\pi`$.
 
-**Proof.** Put \(D=a^2+c^2\). If \(D=0\), nonnegativity of the two
-squares gives \(a=c=0\), contradicting \(ad-bc=1\). Thus
-\(D>0\), \(r=\sqrt D>0\), and \(r^2=D\). Consequently
-\[
+**Proof.** Put $`D=a^2+c^2`$. If $`D=0`$, nonnegativity of the two
+squares gives $`a=c=0`$, contradicting $`ad-bc=1`$. Thus
+$`D>0`$, $`r=\sqrt D>0`$, and $`r^2=D`$. Consequently
+
+$$
 \left|\frac a r-i\frac c r\right|^2=1.
-\]
+$$
+
 This proves that the written normalized coordinate is an actual element
 of the existing circle; its membership is not an additional hypothesis.
 
-For \(x=(ab+cd)/D\), the determinant equation gives
-\[
+For $`x=(ab+cd)/D`$, the determinant equation gives
+
+$$
 ax-\frac cD=b,\qquad cx+\frac aD=d.
-\]
-Indeed, after multiplication by \(D\), the differences are respectively
-\(c(ad-bc-1)\) and \(-a(ad-bc-1)\). Since \(e^{\log r}=r\), direct
+$$
+
+Indeed, after multiplication by $`D`$, the differences are respectively
+$`c(ad-bc-1)`$ and $`-a(ad-bc-1)`$. Since $`e^{\log r}=r`$, direct
 multiplication therefore gives
-\[
+
+$$
 R(z)A(\log r)N(x)
 =\begin{pmatrix}a&ax-c/D\\c&cx+a/D\end{pmatrix}
 =g.
-\]
+$$
+
 This is the actual equality of the original special-linear matrices.
 
 Matrix entries, the real exponential, the square root, and the scalar
-operations used in the formulas are continuous. Division by \(r\) and
-\(D\) is legitimate everywhere by the established strict positivity.
+operations used in the formulas are continuous. Division by $`r`$ and
+$`D`$ is legitimate everywhere by the established strict positivity.
 The real logarithm is continuous on the positive radius range. The
 subspace topologies on the circle and special linear group give the
 stated continuity assertions. Substitution of the identity matrix gives
-\(r=1\), \(z=1\), \(\log r=0\), and \(x=0\). \(\square\)
+$`r=1`$, $`z=1`$, $`\log r=0`$, and $`x=0`$. $`\square`$
 
 The twenty-four declarations were reviewed in the following groups:
 
@@ -124,15 +132,15 @@ The limitations are substantive. The stated coordinate theorem does not
 itself assert a homeomorphism with the coordinate product, construct a
 covering group or its smooth structure, or integrate a root Lie
 homomorphism. In particular, positive diagonal matrices
-\(A(t)=\operatorname{diag}(e^t,e^{-t})\) cover only the positive component
-of the real split diagonal torus. The source element \(-I=R(\pi)\)
+$`A(t)=\mathrm{diag}(e^t,e^{-t})`$ cover only the positive component
+of the real split diagonal torus. The source element $`-I=R(\pi)`$
 lies in its other component. A Lie-level identity
-\(\varphi(H)=h_\alpha\), or membership of a positive one-parameter
+$`\varphi(H)=h_\alpha`$, or membership of a positive one-parameter
 subgroup in the actual target torus, alone does not establish the target
-coroot comparison at \(-1\). That step requires the actual integrated
+coroot comparison at $`-1`$. That step requires the actual integrated
 algebraic coroot map, or a suitable actual group-centralizer comparison.
 Thus membership of the target pi endpoint in the prescribed actual
-\(A\), and consequently \(M\), is not supplied by this Iwasawa theorem.
+$`A`$, and consequently $`M`$, is not supplied by this Iwasawa theorem.
 
 Reviewed source SHA256:
 `4B802417244CC5C3F56303A7E420F2E97CB5EF660B3FB11249B39336273E69C2`.

@@ -26,10 +26,10 @@ tags:
 The category of **affine schemes** is the opposite of the category of
 commutative rings:
 
-\[
-\mathsf{AffSch} \;\simeq\; \mathsf{CommRing}^{\mathrm{op}}, \qquad
-R \;\longleftrightarrow\; \operatorname{Spec} R.
-\]
+$$
+\mathsf{AffSch} \thickspace\simeq\thickspace \mathsf{CommRing}^{\mathrm{op}}, \qquad
+R \thickspace\longleftrightarrow\thickspace \mathrm{Spec}\thinspace R.
+$$
 
 This duality is the bridge between commutative algebra and algebraic
 geometry, and the foundation on which the entire Langlands roadmap is
@@ -37,22 +37,22 @@ built.
 
 ## Definition
 
-An **affine scheme** is a locally ringed space \(X = \operatorname{Spec} R\)
-where \(R\) is a commutative ring, the underlying topological space is
+An **affine scheme** is a locally ringed space $`X = \mathrm{Spec}\thinspace R`$
+where $`R`$ is a commutative ring, the underlying topological space is
 the prime spectrum (set of prime ideals with the Zariski topology), and
-the structure sheaf \(\mathcal{O}_X\) localises to \(R_\mathfrak{p}\) at
-each prime \(\mathfrak{p}\).
+the structure sheaf $`\mathcal{O}_X`$ localises to $`R_\mathfrak{p}`$ at
+each prime $`\mathfrak{p}`$.
 
 ## The Spec functor
 
-\(\operatorname{Spec} : \mathsf{CommRing}^{\mathrm{op}} \to \mathsf{Scheme}\)
+$`\mathrm{Spec} : \mathsf{CommRing}^{\mathrm{op}} \to \mathsf{Scheme}`$
 is fully faithful. Its essential image is the full subcategory of
 affine schemes. The left adjoint is the **global sections** functor
-\(\Gamma : \mathsf{Scheme}^{\mathrm{op}} \to \mathsf{CommRing}\),
-\(X \mapsto \Gamma(X, \mathcal{O}_X)\).
+$`\Gamma : \mathsf{Scheme}^{\mathrm{op}} \to \mathsf{CommRing}`$,
+$`X \mapsto \Gamma(X, \mathcal{O}_X)`$.
 
-The unit of the adjunction \(X \to \operatorname{Spec} \Gamma(X, \mathcal{O}_X)\)
-is an isomorphism iff \(X\) is affine.
+The unit of the adjunction $`X \to \mathrm{Spec}\thinspace \Gamma(X, \mathcal{O}_X)`$
+is an isomorphism iff $`X`$ is affine.
 
 ## Why affine schemes are central
 
@@ -69,11 +69,11 @@ is an isomorphism iff \(X\) is affine.
 
 | Affine scheme | Ring |
 |---|---|
-| \(\operatorname{Spec} \mathbb{Z}\) | \(\mathbb{Z}\) |
-| \(\operatorname{Spec} \mathbb{Z}[T] = \mathbb{A}^1_{\mathbb{Z}}\) | polynomial ring |
-| \(\operatorname{Spec} \mathbb{Z}[T_1, \dots, T_n] = \mathbb{A}^n_{\mathbb{Z}}\) | multi-variable polynomial |
-| \(\operatorname{Spec} \mathbb{Z}[T, T^{-1}] = \mathbb{A}^1 \setminus \{0\}\) | Laurent polynomials |
-| \(\operatorname{Spec} R/I\) | quotient ring → closed subscheme of \(\operatorname{Spec} R\) |
+| $`\mathrm{Spec}\thinspace \mathbb{Z}`$ | $`\mathbb{Z}`$ |
+| $`\mathrm{Spec}\thinspace \mathbb{Z}[T] = \mathbb{A}^1_{\mathbb{Z}}`$ | polynomial ring |
+| $`\mathrm{Spec}\thinspace \mathbb{Z}[T_1, \dots, T_n] = \mathbb{A}^n_{\mathbb{Z}}`$ | multi-variable polynomial |
+| $`\mathrm{Spec}\thinspace \mathbb{Z}[T, T^{-1}] = \mathbb{A}^1 \setminus \lbrace0\rbrace`$ | Laurent polynomials |
+| $`\mathrm{Spec}\thinspace R/I`$ | quotient ring → closed subscheme of $`\mathrm{Spec}\thinspace R`$ |
 
 ## Properties preserved by Spec
 
@@ -85,17 +85,17 @@ is an isomorphism iff \(X\) is affine.
 
 ## Over a base
 
-For a fixed base ring \(R\), an **\(R\)-affine scheme** is an affine
-scheme \(X = \operatorname{Spec} A\) with a chosen ring homomorphism
-\(R \to A\) (equivalently, a chosen morphism
-\(\operatorname{Spec} A \to \operatorname{Spec} R\)). The category of
+For a fixed base ring $`R`$, an **$`R`$-affine scheme** is an affine
+scheme $`X = \mathrm{Spec}\thinspace A`$ with a chosen ring homomorphism
+$`R \to A`$ (equivalently, a chosen morphism
+$`\mathrm{Spec}\thinspace A \to \mathrm{Spec}\thinspace R`$). The category of
 such is
 
-\[
-\mathsf{AffSch}_R \;\simeq\; (\mathsf{CommAlg}_R)^{\mathrm{op}}.
-\]
+$$
+\mathsf{AffSch}_R \thickspace\simeq\thickspace (\mathsf{CommAlg}_R)^{\mathrm{op}}.
+$$
 
-This is the setting in which group schemes over \(\operatorname{Spec} R\)
+This is the setting in which group schemes over $`\mathrm{Spec}\thinspace R`$
 are formalised in this project.
 
 ## Mathlib formalisation

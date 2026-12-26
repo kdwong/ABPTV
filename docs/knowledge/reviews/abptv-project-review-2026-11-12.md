@@ -28,10 +28,10 @@ Theorems 1.4 and 1.5 remain incomplete.
 The principal statements examined in Sections 4–5 retain the prescribed Borel,
 the relevant connected-cover hypotheses, and the componentwise conditions on
 compact representations. Lemmas 4.19–4.20 concern algebraic
-$(\mathfrak g,K)$-modules, including the stated disconnected-group case.
+$`(\mathfrak g,K)`$-modules, including the stated disconnected-group case.
 The central-character assertions in 5.1 and 5.6 use the corrected exclusions:
-$\operatorname{Sp}(4n,\mathbb R)$ for $n\geq1$ and
-$\operatorname{Spin}(r+1,r)$ for $r\geq2$. Their completion refers to those
+$`\mathrm{Sp}(4n,\mathbb R)`$ for $`n\geq1`$ and
+$`\mathrm{Spin}(r+1,r)`$ for $`r\geq2`$. Their completion refers to those
 corrected assertions, not to an unqualified literal transcription of the
 printed paper.
 
@@ -43,8 +43,8 @@ Dependence must be assessed for the particular declaration under consideration.
 
 ## Corrections
 
-1. In [Section 1](../paper/01.md), $\operatorname{SO}(n+1,n)$ is now correctly
-   described as the determinant-one subgroup of $\operatorname{O}(n+1,n)$.
+1. In [Section 1](../paper/01.md), $`\mathrm{SO}(n+1,n)`$ is now correctly
+   described as the determinant-one subgroup of $`\mathrm{O}(n+1,n)`$.
    The previous description as a connected component was incorrect.
 2. The description of Definition 1.7 and its
    [coverage record](../paper/status.json) now acknowledge the proved character
@@ -54,7 +54,7 @@ Dependence must be assessed for the particular declaration under consideration.
    of the formulas in 13.7, 13.18, and 13.19. Evaluation at a parameter requires
    that the corresponding expression be defined; extension across a removable
    singularity is distinguished from evaluation at a genuine pole.
-4. [Section 5](../paper/05.md) now distinguishes the completed type-$B$ class
+4. [Section 5](../paper/05.md) now distinguishes the completed type-$`B`$ class
    calculation from an alternative explicit cocharacter-coordinate argument
    whose coordinate comparison is still required. The latter does not remain
    an obligation of the existing proof using projected simple-root endpoints.

@@ -33,7 +33,7 @@ for split real groups*, J. Amer. Math. Soc. **20** (2007), 701--751,
 [DOI](https://doi.org/10.1090/S0894-0347-06-00530-3).
 
 The [record of admitted results](docs/knowledge/paper/admissions.md) and
-the [offline report](progress.html) list the admitted results and their
+the [progress page](https://kdwong.github.io/ABPTV/progress.html) list the admitted results and their
 direct applications. Complete proofs using an admission are labelled
 “Proved in Lean (with admitted result)”. The report also distinguishes
 formalized definitions, unfinished proofs, assertions not yet formalized,
@@ -48,46 +48,50 @@ records the mathematical scope and outstanding verification obligations at that 
 
 ### Algebraic arguments for the unitary correspondence
 
-Fix a [Harish-Chandra pair](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/harish_chandra_modules.md) $(\mathfrak g,K)$.
-Here $K$ is a possibly disconnected complex reductive algebraic group
-and $\mathfrak g$ is a finite-dimensional complex Lie algebra. Write
-$\iota\colon\operatorname{Lie}(K)\hookrightarrow\mathfrak g$ for the
+Fix a [Harish-Chandra pair](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/harish_chandra_modules.md) $`(\mathfrak g,K)`$.
+Here $`K`$ is a possibly disconnected complex reductive algebraic group
+and $`\mathfrak g`$ is a finite-dimensional complex Lie algebra. Write
+$`\iota\colon\mathrm{Lie}(K)\hookrightarrow\mathfrak g`$ for the
 equivariant embedding. The differential of the algebraic action
-$\operatorname{Ad}$ of $K$ on $\mathfrak g$ is $\operatorname{ad}\circ\iota$.
+$`\mathrm{Ad}`$ of $`K`$ on $`\mathfrak g`$ is $`\mathrm{ad}\circ\iota`$.
 
-A Harish-Chandra module has a rational $K$-action $\rho$ and a complex Lie
-algebra action $\sigma$ such that
+A Harish-Chandra module has a rational $`K`$-action $`\rho`$ and a complex Lie
+algebra action $`\sigma`$ such that
+
 $$
-\rho(k)\sigma(X)\rho(k)^{-1}=\sigma(\operatorname{Ad}(k)X),\qquad
+\rho(k)\sigma(X)\rho(k)^{-1}=\sigma(\mathrm{Ad}(k)X),\qquad
 d\rho(Y)=\sigma(\iota(Y))
 $$
-for all $k\in K$, $X\in\mathfrak g$ and $Y\in\operatorname{Lie}(K)$.
-The module is finitely generated over $U(\mathfrak g)$, and
-$\operatorname{Hom}_K(\tau,V)$ is finite dimensional for each irreducible
-finite-dimensional rational representation $\tau$ of $K$.
+
+for all $`k\in K`$, $`X\in\mathfrak g`$ and $`Y\in\mathrm{Lie}(K)`$.
+The module is finitely generated over $`U(\mathfrak g)`$, and
+$`\mathrm{Hom}_K(\tau,V)`$ is finite dimensional for each irreducible
+finite-dimensional rational representation $`\tau`$ of $`K`$.
 
 The [equivalence with right comodules](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RationalRestriction.lean)
-over $\mathbb C[K]$ holds without a dimension restriction on $V$.
-Indeed, given $v\in V$, choose a basis $v_1,\ldots,v_m$ of the
+over $`\mathbb C[K]`$ holds without a dimension restriction on $`V`$.
+Indeed, given $`v\in V`$, choose a basis $`v_1,\ldots,v_m`$ of the
 finite-dimensional span of its orbit. Write
-$\rho(k)v=\sum_i f_i(k)v_i$ with $f_i\in\mathbb C[K]$. Then
+$`\rho(k)v=\sum_i f_i(k)v_i`$ with $`f_i\in\mathbb C[K]`$. Then
+
 $$
 \delta(v)=\sum_i v_i\otimes f_i,\qquad d\rho(Y)v=(1\otimes Y_e)\delta(v),
 $$
-where $Y_e$ is the derivation at the counit obtained by evaluating $Y$
-at the identity. Evaluation at every $k\in K$ determines the tensor
+
+where $`Y_e`$ is the derivation at the counit obtained by evaluating $`Y`$
+at the identity. Evaluation at every $`k\in K`$ determines the tensor
 uniquely. Thus the construction is independent of the basis and linear
-in $v$. The group law and the identity give coassociativity and the
+in $`v`$. The group law and the identity give coassociativity and the
 counit identity. Conversely, evaluation of a coaction gives the
 rational action. The intertwining maps are precisely the linear maps
 that commute with the coactions.
 
-In Sections 5 and 14 we restrict to the specified compact real form $C$.
-It is Zariski dense, so a subspace is $K$-stable precisely when it is
-$C$-stable. For a double cover, the compact group includes the kernel
-element $z$ of order two, and genuineness means $\rho(z)=-1$.
+In Sections 5 and 14 we restrict to the specified compact real form $`C`$.
+It is Zariski dense, so a subspace is $`K`$-stable precisely when it is
+$`C`$-stable. For a double cover, the compact group includes the kernel
+element $`z`$ of order two, and genuineness means $`\rho(z)=-1`$.
 Unitarizability requires a positive definite Hermitian form invariant
-under $C$ for which the original real Lie algebra acts by skew-symmetric
+under $`C`$ for which the original real Lie algebra acts by skew-symmetric
 operators. The [proof of Theorem 1.5](docs/knowledge/paper/01.md)
 records the hypotheses on the theta correspondence.
 

@@ -36,4 +36,4 @@ root characters and coroot cocharacters, with their differentials and
 nonzero adjoint weight vectors. Choose a root base of the specified
 type. Its Cartan determinant equals two. The geometric Cartan
 determinant bound proves the asserted finiteness and order bound.
-$\square$
+$`\square`$

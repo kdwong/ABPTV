@@ -60,15 +60,17 @@ highest weights remain outstanding. The maximal-length comparison currently
 established for semisimple Lie algebras must also be applied component by
 component in the original reductive setting.
 
-For the next coroot identification, write \(H_j=j^\vee\). The required
+For the next coroot identification, write $`H_j=j^\vee`$. The required
 rank-two identities are
-\[
+
+$$
 H_\alpha=H_u+H_v,\qquad H_\gamma=H_u-H_v.
-\]
-For the signs \(r,s\) supplied by the normalized brackets, choose
-\(\delta\in\{\alpha,-\alpha,\gamma,-\gamma\}\) satisfying
-\(H_\delta=rH_u-sH_v\). The correspondence
+$$
+
+For the signs $`r,s`$ supplied by the normalized brackets, choose
+$`\delta\in\lbrace\alpha,-\alpha,\gamma,-\gamma\rbrace`$ satisfying
+$`H_\delta=rH_u-sH_v`$. The correspondence
 `exists_cayleyCartan_rootEquiv_preserves_length` then carries this coroot
-to \(i\otimes(rZ_u-sZ_v)\). Before applying the compactness criterion,
+to $`i\otimes(rZ_u-sZ_v)`$. Before applying the compactness criterion,
 imaginarity of the resulting short root and the involution signs on the
 two long end root spaces must be proved for this construction.

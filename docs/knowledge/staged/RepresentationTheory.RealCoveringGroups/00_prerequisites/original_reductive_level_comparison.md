@@ -25,20 +25,20 @@ verification: {}
 
 # The complete original reductive generator-coroot comparison
 
-Let \(G\) be the original real Lie group, \(K\) the original connected
-compact source and \(p:K\to G\) its original smooth homomorphism, with
+Let $`G`$ be the original real Lie group, $`K`$ the original connected
+compact source and $`p:K\to G`$ its original smooth homomorphism, with
 image fixed by the original group involution and differential image the
 full fixed algebra. Assume the original faithful smooth linear realization,
 reductive Lie algebra, split center and derived Cartan involution. Let
-\(\mathfrak a\) be the prescribed negated split Cartan with its unchanged
-normalized homomorphisms \(\phi_\alpha\), and let \(\mathfrak b\) be
-the prescribed fundamental Cartan. Let \(D\) be the literal global tested
+$`\mathfrak a`$ be the prescribed negated split Cartan with its unchanged
+normalized homomorphisms $`\phi_\alpha`$, and let $`\mathfrak b`$ be
+the prescribed fundamental Cartan. Let $`D`$ be the literal global tested
 coroot set, defined through the original derived and simple ideals.
 
-**Theorem.** For every original split root \(\alpha\), there are
-\(T\in D\) and original \(k\in K\) with
-\(T=\pm\operatorname{Ad}(p(k))(iZ_\alpha)\). Conversely, every
-\(T\in D\) has such an expression for some original split root and
+**Theorem.** For every original split root $`\alpha`$, there are
+$`T\in D`$ and original $`k\in K`$ with
+$`T=\pm\mathrm{Ad}(p(k))(iZ_\alpha)`$. Conversely, every
+$`T\in D`$ has such an expression for some original split root and
 original compact element.
 
 **Proof.** The original roots restrict bijectively to the derived Cartan,
@@ -52,4 +52,4 @@ choose the original simple-ideal contribution containing the given coroot.
 The component comparison supplies a component root; its original root
 embedding and the inverse derived root bijection give the required original
 split root. The composite original inclusion sends its unchanged normalized
-generator to the original ambient generator. \(\square\)
+generator to the original ambient generator. $`\square`$

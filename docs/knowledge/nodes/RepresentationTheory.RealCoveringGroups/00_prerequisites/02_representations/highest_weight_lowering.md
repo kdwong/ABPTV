@@ -26,114 +26,124 @@ verification:
 
 # Generation by negative root operators from a highest-weight vector
 
-Let \(\mathfrak l\) be a complex Lie algebra, and let \(V\) be an
-irreducible \(\mathfrak l\)-module. Let \(\mathfrak n\) and
-\(\mathfrak b\) be Lie subalgebras with
-\(\mathfrak l=\mathfrak n+\mathfrak b\) as vector spaces. For a subset
-\(S\subseteq V\), its Lie span under \(\mathfrak n\) is the smallest
-\(\mathfrak n\)-invariant complex vector subspace containing \(S\).
+Let $`\mathfrak l`$ be a complex Lie algebra, and let $`V`$ be an
+irreducible $`\mathfrak l`$-module. Let $`\mathfrak n`$ and
+$`\mathfrak b`$ be Lie subalgebras with
+$`\mathfrak l=\mathfrak n+\mathfrak b`$ as vector spaces. For a subset
+$`S\subseteq V`$, its Lie span under $`\mathfrak n`$ is the smallest
+$`\mathfrak n`$-invariant complex vector subspace containing $`S`$.
 
-**Proposition.** Suppose that \(v\in V\) is nonzero and that every
-\(Y\in\mathfrak b\) satisfies \(Yv\in\mathbb Cv\). Then the Lie span
-of \(v\) under \(\mathfrak n\) is \(V\).
+**Proposition.** Suppose that $`v\in V`$ is nonzero and that every
+$`Y\in\mathfrak b`$ satisfies $`Yv\in\mathbb Cv`$. Then the Lie span
+of $`v`$ under $`\mathfrak n`$ is $`V`$.
 
-**Proof.** Let \(W\) be that Lie span. We claim that
-\(\mathfrak bW\subseteq W\). It suffices to prove this on successive
-\(\mathfrak n\)-actions on \(v\), since their linear span is \(W\).
-The assertion holds on \(v\) by hypothesis. Suppose that it holds
-on a vector \(w\), and let \(X\in\mathfrak n\),
-\(Y\in\mathfrak b\). The Lie module identity gives
-\[
+**Proof.** Let $`W`$ be that Lie span. We claim that
+$`\mathfrak bW\subseteq W`$. It suffices to prove this on successive
+$`\mathfrak n`$-actions on $`v`$, since their linear span is $`W`$.
+The assertion holds on $`v`$ by hypothesis. Suppose that it holds
+on a vector $`w`$, and let $`X\in\mathfrak n`$,
+$`Y\in\mathfrak b`$. The Lie module identity gives
+
+$$
 Y(Xw)=X(Yw)+[Y,X]w.
-\]
-Write \([Y,X]=X_1+Y_1\), with \(X_1\in\mathfrak n\) and
-\(Y_1\in\mathfrak b\). The term \(X(Yw)\) belongs to \(W\) by
-the induction hypothesis and \(\mathfrak n\)-invariance. The term
-\(X_1w\) belongs to \(W\) by the same invariance, and \(Y_1w\)
-belongs to \(W\) by the induction hypothesis. Addition and scalar
-multiplication preserve the assertion. Thus \(W\) is invariant under
-\(\mathfrak b\), hence under \(\mathfrak l=\mathfrak n+\mathfrak b\).
-Since \(v\in W\) is nonzero and \(V\) is irreducible, \(W=V\).
-\(\square\)
+$$
+
+Write $`[Y,X]=X_1+Y_1`$, with $`X_1\in\mathfrak n`$ and
+$`Y_1\in\mathfrak b`$. The term $`X(Yw)`$ belongs to $`W`$ by
+the induction hypothesis and $`\mathfrak n`$-invariance. The term
+$`X_1w`$ belongs to $`W`$ by the same invariance, and $`Y_1w`$
+belongs to $`W`$ by the induction hypothesis. Addition and scalar
+multiplication preserve the assertion. Thus $`W`$ is invariant under
+$`\mathfrak b`$, hence under $`\mathfrak l=\mathfrak n+\mathfrak b`$.
+Since $`v\in W`$ is nonzero and $`V`$ is irreducible, $`W=V`$.
+$`\square`$
 
 **Corollary.** Retain the hypotheses of the proposition. If two complex linear
-functionals on $V$ both vanish on $Xw$ for every $X\in\mathfrak n$ and
-$w\in V$ and agree at $v$, then they coincide.
+functionals on $`V`$ both vanish on $`Xw`$ for every $`X\in\mathfrak n`$ and
+$`w\in V`$ and agree at $`v`$, then they coincide.
 
-**Proof.** The kernel of their difference is an $\mathfrak n$-invariant
-subspace containing $v$. By the proposition the Lie span of $v$ under
-$\mathfrak n$ is $V$, so the difference is zero. $\square$
+**Proof.** The kernel of their difference is an $`\mathfrak n`$-invariant
+subspace containing $`v`$. By the proposition the Lie span of $`v`$ under
+$`\mathfrak n`$ is $`V`$, so the difference is zero. $`\square`$
 
 For a triangular decomposition
-\(\mathfrak l=\mathfrak n_-\oplus\mathfrak h\oplus\mathfrak n_+\),
-a highest-weight vector means a nonzero \(\mathfrak h\)-weight
-vector annihilated by \(\mathfrak n_+\). The proposition applies with
-\(\mathfrak n=\mathfrak n_-\) and
-\(\mathfrak b=\mathfrak h\oplus\mathfrak n_+\): the latter
+$`\mathfrak l=\mathfrak n_-\oplus\mathfrak h\oplus\mathfrak n_+`$,
+a highest-weight vector means a nonzero $`\mathfrak h`$-weight
+vector annihilated by $`\mathfrak n_+`$. The proposition applies with
+$`\mathfrak n=\mathfrak n_-`$ and
+$`\mathfrak b=\mathfrak h\oplus\mathfrak n_+`$: the latter
 subalgebra preserves the vector's line by the weight and annihilation
 conditions. The negative-root generation is therefore a consequence of
 the usual highest-weight conditions.
 
-**Corollary.** Retain the hypotheses of the proposition. Let $H\in\mathfrak l$ and $z\in\mathbb C$ satisfy $Hv=zv$. Suppose $\mathfrak n$ is contained in the sum of the eigenspaces of $\operatorname{ad}(H)$ whose eigenvalues have strictly negative real part. Then the $z$-eigenspace of $H$ on $V$ is $\mathbb C v$.
+**Corollary.** Retain the hypotheses of the proposition. Let $`H\in\mathfrak l`$ and $`z\in\mathbb C`$ satisfy $`Hv=zv`$. Suppose $`\mathfrak n`$ is contained in the sum of the eigenspaces of $`\mathrm{ad}(H)`$ whose eigenvalues have strictly negative real part. Then the $`z`$-eigenspace of $`H`$ on $`V`$ is $`\mathbb C v`$.
 
-**Proof.** Let $S$ be the sum of $\mathbb C v$ and all eigenspaces of $H$ on $V$ whose eigenvalues have real part strictly smaller than $\operatorname{Re}z$. If $[H,X]=\alpha X$ and $Hw=tw$, then $H(Xw)=(\alpha+t)Xw$. Hence $S$ is $\mathfrak n$-invariant. The proposition gives $S=V$. The eigenspaces of $H$ are independent, so any vector of eigenvalue $z$ in this sum lies in $\mathbb C v$. $\square$
+**Proof.** Let $`S`$ be the sum of $`\mathbb C v`$ and all eigenspaces of $`H`$ on $`V`$ whose eigenvalues have real part strictly smaller than $`\mathrm{Re}z`$. If $`[H,X]=\alpha X`$ and $`Hw=tw`$, then $`H(Xw)=(\alpha+t)Xw`$. Hence $`S`$ is $`\mathfrak n`$-invariant. The proposition gives $`S=V`$. The eigenspaces of $`H`$ are independent, so any vector of eigenvalue $`z`$ in this sum lies in $`\mathbb C v`$. $`\square`$
 
-Let \(\mathfrak h\subseteq\mathfrak l\) be a nilpotent Lie subalgebra.
-For a linear functional \(\xi\in\mathfrak h^*\), write
-\[
-V_\xi=\{w\in V:Hw=\xi(H)w\text{ for every }H\in\mathfrak h\}.
-\]
-For the adjoint action on \(\mathfrak l\), write \(\mathfrak l_\xi\)
+Let $`\mathfrak h\subseteq\mathfrak l`$ be a nilpotent Lie subalgebra.
+For a linear functional $`\xi\in\mathfrak h^*`$, write
+
+$$
+V_\xi=\lbrace w\in V:Hw=\xi(H)w\text{ for every }H\in\mathfrak h\rbrace.
+$$
+
+For the adjoint action on $`\mathfrak l`$, write $`\mathfrak l_\xi`$
 for the corresponding ordinary weight space. Let
-\((\alpha_j)_{j\in J}\) be a family in \(\mathfrak h^*\), and let
-\(C\) be the additive submonoid generated by this family; its elements
-are finite sums of the \(\alpha_j\), with repetitions allowed.
+$`(\alpha_j)_{j\in J}`$ be a family in $`\mathfrak h^*`$, and let
+$`C`$ be the additive submonoid generated by this family; its elements
+are finite sums of the $`\alpha_j`$, with repetitions allowed.
 
 **Proposition.** Retain the preceding hypotheses. Suppose in addition
-that \(v\in V_\lambda\), where \(\lambda\in\mathfrak h^*\), and
-\[
+that $`v\in V_\lambda`$, where $`\lambda\in\mathfrak h^*`$, and
+
+$$
 \mathfrak n\subseteq\sum_{j\in J}\mathfrak l_{-\alpha_j}.
-\]
-Then every ordinary weight \(\xi\) of \(V\) satisfies
-\(\lambda-\xi\in C\).
+$$
+
+Then every ordinary weight $`\xi`$ of $`V`$ satisfies
+$`\lambda-\xi\in C`$.
 
 **Proof.** Put
-\[
+
+$$
 S=\sum_{c\in C}V_{\lambda-c}.
-\]
-For \(X\in\mathfrak l_{-\alpha_j}\) and
-\(w\in V_{\lambda-c}\), the Lie module identity gives
-\[
+$$
+
+For $`X\in\mathfrak l_{-\alpha_j}`$ and
+$`w\in V_{\lambda-c}`$, the Lie module identity gives
+
+$$
 H(Xw)=[H,X]w+X(Hw)
 =\bigl(\lambda(H)-c(H)-\alpha_j(H)\bigr)Xw.
-\]
-Thus \(Xw\in V_{\lambda-(c+\alpha_j)}\). By linearity and the
-hypothesis on \(\mathfrak n\), the subspace \(S\) is
-\(\mathfrak n\)-invariant. It contains \(v\), since \(0\in C\).
-The preceding proposition therefore implies \(S=V\).
+$$
+
+Thus $`Xw\in V_{\lambda-(c+\alpha_j)}`$. By linearity and the
+hypothesis on $`\mathfrak n`$, the subspace $`S`$ is
+$`\mathfrak n`$-invariant. It contains $`v`$, since $`0\in C`$.
+The preceding proposition therefore implies $`S=V`$.
 
 Distinct simultaneous generalized weight spaces for a nilpotent Lie
 algebra are linearly independent. Each ordinary weight space is
 contained in its corresponding generalized weight space. If
-\(\lambda-\xi\notin C\), the space \(V_\xi\) consequently has
-zero intersection with \(S\), and hence is zero since \(S=V\).
+$`\lambda-\xi\notin C`$, the space $`V_\xi`$ consequently has
+zero intersection with $`S`$, and hence is zero since $`S=V`$.
 This contradicts the definition of an ordinary weight. Therefore
-\(\lambda-\xi\in C\), as required. \(\square\)
+$`\lambda-\xi\in C`$, as required. $`\square`$
 
 **Corollary.** Suppose that
-\(\mathfrak b=\mathfrak h+\mathfrak n_+\) for a Lie subalgebra
-\(\mathfrak n_+\), and that \(v\in V_\lambda\) is nonzero and
-annihilated by \(\mathfrak n_+\). Under the negative-weight and
-sum hypotheses of the proposition, every ordinary weight \(\xi\)
-satisfies \(\lambda-\xi\in C\).
+$`\mathfrak b=\mathfrak h+\mathfrak n_+`$ for a Lie subalgebra
+$`\mathfrak n_+`$, and that $`v\in V_\lambda`$ is nonzero and
+annihilated by $`\mathfrak n_+`$. Under the negative-weight and
+sum hypotheses of the proposition, every ordinary weight $`\xi`$
+satisfies $`\lambda-\xi\in C`$.
 
-**Proof.** If \(Y=H+X\), with \(H\in\mathfrak h\) and
-\(X\in\mathfrak n_+\), then
-\(Yv=Hv+Xv=\lambda(H)v\). Thus \(\mathfrak b\) preserves the line
-of \(v\), and the proposition applies. \(\square\)
+**Proof.** If $`Y=H+X`$, with $`H\in\mathfrak h`$ and
+$`X\in\mathfrak n_+`$, then
+$`Yv=Hv+Xv=\lambda(H)v`$. Thus $`\mathfrak b`$ preserves the line
+of $`v`$, and the proposition applies. $`\square`$
 
-**Proposition.** In a triangular decomposition with a grading element $H$ whose adjoint eigenvalues on the negative root spaces have strictly negative real parts, let $V$ and $W$ be irreducible modules. If $v\in V$ and $w\in W$ are highest-weight vectors of the same weight, there is a module isomorphism carrying $v$ to $w$.
+**Proposition.** In a triangular decomposition with a grading element $`H`$ whose adjoint eigenvalues on the negative root spaces have strictly negative real parts, let $`V`$ and $`W`$ be irreducible modules. If $`v\in V`$ and $`w\in W`$ are highest-weight vectors of the same weight, there is a module isomorphism carrying $`v`$ to $`w`$.
 
-**Proof.** Let $N$ be the Lie span of $(v,w)$ in $V\times W$, and write $z$ for the common eigenvalue of $H$. The negative subalgebra generates $N$, since the Borel preserves the line through $(v,w)$. The action of each negative root space strictly decreases the real part of the $H$-eigenvalue. Therefore the $z$-eigenspace of $H$ in $N$ is precisely $\mathbb C(v,w)$. The two projections of $N$ are surjective by irreducibility. If the first projection has nonzero kernel, the second projection maps that kernel onto $W$. This would give $(0,w)\in N$, an eigenvector of eigenvalue $z$ outside $\mathbb C(v,w)$. The same argument for the other projection proves that both are isomorphisms. Their composite, using the inverse of the first, carries $v$ to $w$. $\square$
+**Proof.** Let $`N`$ be the Lie span of $`(v,w)`$ in $`V\times W`$, and write $`z`$ for the common eigenvalue of $`H`$. The negative subalgebra generates $`N`$, since the Borel preserves the line through $`(v,w)`$. The action of each negative root space strictly decreases the real part of the $`H`$-eigenvalue. Therefore the $`z`$-eigenspace of $`H`$ in $`N`$ is precisely $`\mathbb C(v,w)`$. The two projections of $`N`$ are surjective by irreducibility. If the first projection has nonzero kernel, the second projection maps that kernel onto $`W`$. This would give $`(0,w)\in N`$, an eigenvector of eigenvalue $`z`$ outside $`\mathbb C(v,w)`$. The same argument for the other projection proves that both are isomorphisms. Their composite, using the inverse of the first, carries $`v`$ to $`w`$. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HighestWeightLowering.lean#L227) includes supplementary proofs for this entry.

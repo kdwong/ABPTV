@@ -35,24 +35,26 @@ tags:
 
 # Cocharacters are determined by their positive real values
 
-**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 4, p. 711, identifies the restriction of a rank-one homomorphism to the diagonal torus with the coroot cocharacter before evaluating that identity at $-1$ in equation (4.7). The assertion below is an auxiliary algebraic separation lemma for that passage; it is not a separately stated theorem of ABPTV. It does not construct the rank-one homomorphism or the coroot cocharacter.
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 4, p. 711, identifies the restriction of a rank-one homomorphism to the diagonal torus with the coroot cocharacter before evaluating that identity at $`-1`$ in equation (4.7). The assertion below is an auxiliary algebraic separation lemma for that passage; it is not a separately stated theorem of ABPTV. It does not construct the rank-one homomorphism or the coroot cocharacter.
 
-**Definition.** Put $\mathbb G_{m,\mathbb R}=\operatorname{Spec}\mathbb R[T,T^{-1}]$. For a commutative $\mathbb R$-algebra $A$ and a unit $x\in A^\times$, let $[x]\colon\operatorname{Spec} A\to\mathbb G_{m,\mathbb R}$ be the point induced by the homomorphism
+**Definition.** Put $`\mathbb G_{m,\mathbb R}=\mathrm{Spec}\mathbb R[T,T^{-1}]`$. For a commutative $`\mathbb R`$-algebra $`A`$ and a unit $`x\in A^\times`$, let $`[x]\colon\mathrm{Spec}\thinspace A\to\mathbb G_{m,\mathbb R}`$ be the point induced by the homomorphism
+
 $$
 \mathbb R[T,T^{-1}]\longrightarrow A,\qquad P\longmapsto P(x).
 $$
-Thus, under the canonical identifications of the regular functions on these affine schemes with their coordinate rings, $[x]^*P=P(x)$.
 
-**Lemma.** If two Laurent polynomials $P,Q\in\mathbb R[T,T^{-1}]$ satisfy $P(x)=Q(x)$ for every positive real number $x$, then $P=Q$.
+Thus, under the canonical identifications of the regular functions on these affine schemes with their coordinate rings, $`[x]^*P=P(x)`$.
 
-**Proof.** Choose an integer $n\geq0$ such that $T^n(P-Q)$ is a polynomial. It vanishes at every positive real number and is therefore zero by the finiteness of the roots of a nonzero polynomial. Since $T^n$ is invertible in the Laurent polynomial ring, $P-Q=0$. $\square$
+**Lemma.** If two Laurent polynomials $`P,Q\in\mathbb R[T,T^{-1}]`$ satisfy $`P(x)=Q(x)`$ for every positive real number $`x`$, then $`P=Q`$.
 
-**Theorem.** Let $H$ be an affine real scheme, and let $f,g\colon\mathbb G_{m,\mathbb R}\to H$ be scheme morphisms. Suppose that $f\circ[x]=g\circ[x]$ for every $x\in\mathbb R^\times$ with $x>0$. Then $f=g$.
+**Proof.** Choose an integer $`n\geq0`$ such that $`T^n(P-Q)`$ is a polynomial. It vanishes at every positive real number and is therefore zero by the finiteness of the roots of a nonzero polynomial. Since $`T^n`$ is invertible in the Laurent polynomial ring, $`P-Q=0`$. $`\square`$
 
-**Proof.** For every global regular function $a$ on $H$, the Laurent polynomials $f^*a$ and $g^*a$ have the same values at every positive real number. The preceding lemma gives $f^*a=g^*a$. Therefore the homomorphisms on global sections induced by $f$ and $g$ coincide. Since $H$ is affine, the morphisms themselves coincide. $\square$
+**Theorem.** Let $`H`$ be an affine real scheme, and let $`f,g\colon\mathbb G_{m,\mathbb R}\to H`$ be scheme morphisms. Suppose that $`f\circ[x]=g\circ[x]`$ for every $`x\in\mathbb R^\times`$ with $`x>0`$. Then $`f=g`$.
 
-**Corollary.** Let $H$ be an affine group scheme over $\mathbb R$, and let $\lambda,\mu\colon\mathbb G_{m,\mathbb R}\to H$ be cocharacters, namely homomorphisms of group schemes. If $\lambda(x)=\mu(x)$ for every positive real number $x$, then $\lambda=\mu$. In particular, $\lambda(-1)=\mu(-1)$.
+**Proof.** For every global regular function $`a`$ on $`H`$, the Laurent polynomials $`f^*a`$ and $`g^*a`$ have the same values at every positive real number. The preceding lemma gives $`f^*a=g^*a`$. Therefore the homomorphisms on global sections induced by $`f`$ and $`g`$ coincide. Since $`H`$ is affine, the morphisms themselves coincide. $`\square`$
 
-**Proof.** Apply the theorem to the underlying morphisms of schemes. Evaluation of the resulting equality at the real point $[-1]$ gives the last assertion. $\square$
+**Corollary.** Let $`H`$ be an affine group scheme over $`\mathbb R`$, and let $`\lambda,\mu\colon\mathbb G_{m,\mathbb R}\to H`$ be cocharacters, namely homomorphisms of group schemes. If $`\lambda(x)=\mu(x)`$ for every positive real number $`x`$, then $`\lambda=\mu`$. In particular, $`\lambda(-1)=\mu(-1)`$.
 
-**Remark.** Equality on positive real points alone does not determine an arbitrary smooth group homomorphism on all real points of $\mathbb G_m$. The theorem uses algebraicity through regular functions. Its application to the normalized root homomorphism requires the separate construction of that algebraic homomorphism and identification of its positive diagonal restriction.
+**Proof.** Apply the theorem to the underlying morphisms of schemes. Evaluation of the resulting equality at the real point $`[-1]`$ gives the last assertion. $`\square`$
+
+**Remark.** Equality on positive real points alone does not determine an arbitrary smooth group homomorphism on all real points of $`\mathbb G_m`$. The theorem uses algebraicity through regular functions. Its application to the normalized root homomorphism requires the separate construction of that algebraic homomorphism and identification of its positive diagonal restriction.

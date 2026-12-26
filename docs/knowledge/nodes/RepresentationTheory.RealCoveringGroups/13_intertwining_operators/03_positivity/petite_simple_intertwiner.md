@@ -52,78 +52,86 @@ tags:
 
 Use the pseudospherical and petite level conditions of [[result:4.9]]
 and the compact multiplicity Weyl action of [[result:10.5]].
-Let \(M\) be the compact Cartan subgroup of \(K\), let \(\mu_0\) be the
-pseudospherical compact extension of the inducing representation \(\delta\),
-and let \(\mu\) be petite. Write
-\(\mathcal H=\operatorname{Hom}_M(V_\mu,V_{\mu_0})\).
-For a simple root \(\alpha\), let \(r(t)=\exp(tZ_\alpha)\) be its
-normalized compact rotation and put \(q=r(\pi/2)\).
-The existing compact Weyl representation acts at \(s_\alpha\) by
-\[
+Let $`M`$ be the compact Cartan subgroup of $`K`$, let $`\mu_0`$ be the
+pseudospherical compact extension of the inducing representation $`\delta`$,
+and let $`\mu`$ be petite. Write
+$`\mathcal H=\mathrm{Hom}_M(V_\mu,V_{\mu_0})`$.
+For a simple root $`\alpha`$, let $`r(t)=\exp(tZ_\alpha)`$ be its
+normalized compact rotation and put $`q=r(\pi/2)`$.
+The existing compact Weyl representation acts at $`s_\alpha`$ by
+
+$$
 (Q\phi)(v)=\mu_0(q)\phi(\mu(q^{-1})v).
-\]
+$$
+
 The standard simple intertwiner is the meromorphic continuation of its
 normalized compact integral, as in [[node:unitary_shimura.normalized_rank_one_scalars]].
 An ordinary value means the value of a holomorphic representative of this
 meromorphic family at the parameter in question.
 
 **Proposition (ABPTV 13.18).** Put
-\(z=\langle\nu,\alpha^\vee\rangle\), and set \(\tau=1\) for a
-nonmetaplectic root and \(\tau=2\) for a metaplectic root with genuine
+$`z=\langle\nu,\alpha^\vee\rangle`$, and set $`\tau=1`$ for a
+nonmetaplectic root and $`\tau=2`$ for a metaplectic root with genuine
 inducing representation. As a meromorphic identity,
-\[
+
+$$
 T(s_\alpha,\mu,\delta,\nu)=\frac{1+\tau zQ}{1+\tau z}.
-\]
-At every ordinary parameter with \(1+\tau z\ne0\), the operator acts
-as the identity on the positive eigenspace of \(Q\), and on the negative
+$$
+
+At every ordinary parameter with $`1+\tau z\ne0`$, the operator acts
+as the identity on the positive eigenspace of $`Q`$, and on the negative
 eigenspace it acts by
-\[
+
+$$
 \frac{1-z}{1+z}\quad\text{or}\quad
 \frac{1/2-z}{1/2+z},
-\]
+$$
+
 respectively.
 
-**Proof.** For \(k\in\mathbb R\), let \(V(k)\) consist of the vectors
-on which \(r(t)\) acts by \(e^{ikt}\) for every \(t\in\mathbb R\).
+**Proof.** For $`k\in\mathbb R`$, let $`V(k)`$ consist of the vectors
+on which $`r(t)`$ acts by $`e^{ikt}`$ for every $`t\in\mathbb R`$.
 The proved periodic spectral theorem and the character-differential
-comparison show that these spaces span \(V_\mu\). The petite bound
-implies \(|k|\le2\) whenever \(V(k)\ne0\).
+comparison show that these spaces span $`V_\mu`$. The petite bound
+implies $`|k|\le2`$ whenever $`V(k)\ne0`$.
 
 The pseudospherical level bound and the actual two-pi action give minimal
-target weights \(\pm\kappa\), where \(\kappa=0\) in the nonmetaplectic
-case and \(\kappa=1/2\) in the genuine metaplectic case. These
+target weights $`\pm\kappa`$, where $`\kappa=0`$ in the nonmetaplectic
+case and $`\kappa=1/2`$ in the genuine metaplectic case. These
 alternatives follow from the original smooth rank-one lift: its two-pi
 value is the image of the distinguished source kernel element. The proved
 smooth factorization criterion makes this image the identity in the first
 case and the distinguished target kernel element in the second. Genuineness
 gives the asserted negative action in the latter case.
 
-Equivariance under \(r(\pi)\in M\) forces a contributing source weight
-to satisfy \(k\equiv\kappa\) or \(-\kappa\pmod{2\mathbb Z}\).
-Together with \(|k|\le2\), this leaves \(0,\pm2\) or
-\(\pm1/2,\pm3/2\), respectively. If neither congruence holds, every
-Cartan-equivariant map vanishes on \(V(k)\).
+Equivariance under $`r(\pi)\in M`$ forces a contributing source weight
+to satisfy $`k\equiv\kappa`$ or $`-\kappa\pmod{2\mathbb Z}`$.
+Together with $`|k|\le2`$, this leaves $`0,\pm2`$ or
+$`\pm1/2,\pm3/2`$, respectively. If neither congruence holds, every
+Cartan-equivariant map vanishes on $`V(k)`$.
 
-Suppose \(k=\eta+2n\), with \(\eta\in\{0,1/2,-1/2\}\) the
-compatible minimal target weight and \(n\in\mathbb Z\). Endpoint
-equivariance selects the target weight \(\eta\), and hence
-\[
+Suppose $`k=\eta+2n`$, with $`\eta\in\lbrace0,1/2,-1/2\rbrace`$ the
+compatible minimal target weight and $`n\in\mathbb Z`$. Endpoint
+equivariance selects the target weight $`\eta`$, and hence
+
+$$
 (Q\phi)(v)=e^{-ik\pi/2}e^{i\eta\pi/2}\phi(v)
 =(-1)^n\phi(v)\qquad(v\in V(k)).
-\]
-Opposite weights give the same sign. Thus \(Q\) acts positively on
-absolute weights \(0,1/2\) and negatively on absolute weights \(2,3/2\).
+$$
 
-For positive real \(z\), [[result:13.13]] gives precisely the four scalar
+Opposite weights give the same sign. Thus $`Q`$ acts positively on
+absolute weights $`0,1/2`$ and negatively on absolute weights $`2,3/2`$.
+
+For positive real $`z`$, [[result:13.13]] gives precisely the four scalar
 values of the asserted factor. The evenness of the centered normalizer
-permits the negative minimal weight used for absolute weight \(3/2\).
+permits the negative minimal weight used for absolute weight $`3/2`$.
 On forbidden weights both operators vanish, since their values are
 Cartan-equivariant maps. The spanning assertion therefore proves equality
 on the entire multiplicity space. Meromorphic uniqueness extends equality
 to all complex parameters after every evaluation. The rational expression
 is holomorphic away from its displayed denominator and supplies the
-ordinary values there. Substitution of \(Q\phi=\pm\phi\) gives the
-stated eigenvalues. \(\square\)
+ordinary values there. Substitution of $`Q\phi=\pm\phi`$ gives the
+stated eigenvalues. $`\square`$
 
 **Remark.** Meromorphic equality means equality on a punctured neighborhood
 of each parameter after evaluation at every multiplicity map and source

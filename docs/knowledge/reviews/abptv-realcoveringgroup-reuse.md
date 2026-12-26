@@ -60,7 +60,7 @@ explicit in its definition register.
 | [Groups/Matrix.lean](https://github.com/jiajunma/realcoveringgroup/blob/be76493e5a4a835dd723eece3037feb048febff8/RealCoveringGroup/Groups/Matrix.lean) | Existing mathlib general and special linear matrix groups, the determinant homomorphism, and the defining real general-linear representation. | Concrete matrix groups in the classical examples, especially the special linear family. The symplectic, spin, and odd-orthogonal constructions needed in ABPTV are not supplied by this file. |
 
 The ordinary central-cover notation corresponds to
-\(p=\texttt{proj}\) and \(\epsilon=\texttt{z}\). The hypotheses used in
+$`p=\texttt{proj}`$ and $`\epsilon=\texttt{z}`$. The hypotheses used in
 the draft commutator-pairing theorem are precisely the algebraic hypotheses
 recorded in `AlgebraicDoubleCover`. Thus a first formal theorem can take
 that already defined structure as its input.
@@ -83,7 +83,7 @@ specifications can inform a joint definition review; they are not existing
 formal theorems or declarations available for import.
 
 There is no existing formal construction there of the pseudospherical
-compact types, the ABPTV comparison map \(\Psi\), petite compact or Weyl
+compact types, the ABPTV comparison map $`\Psi`$, petite compact or Weyl
 representations, the normalized analytic intertwining operators, or the
 unitary Shimura theorems. The source's principal aim is the Renard--Trapa
 character theory, so its later proposed results concern different theorems
@@ -91,16 +91,16 @@ from the main ABPTV targets.
 
 ## Required comparisons of conventions
 
-1. In the source's Cartan specifications, \(H\) denotes a full Cartan
-   subgroup and \(A=\exp(\mathfrak a_0)\) its connected split part. In
-   ABPTV's split setting, \(A\) is the entire split Cartan subgroup and
-   \(A^0\) its connected part. The relevant comparison is therefore
-   \(H_{\rm source}=A_{\rm ABPTV}\) and
-   \(A_{\rm source}=A^0_{\rm ABPTV}\), not equality of the two symbols
-   \(A\) without qualification.
+1. In the source's Cartan specifications, $`H`$ denotes a full Cartan
+   subgroup and $`A=\exp(\mathfrak a_0)`$ its connected split part. In
+   ABPTV's split setting, $`A`$ is the entire split Cartan subgroup and
+   $`A^0`$ its connected part. The relevant comparison is therefore
+   $`H_{\rm source}=A_{\rm ABPTV}`$ and
+   $`A_{\rm source}=A^0_{\rm ABPTV}`$, not equality of the two symbols
+   $`A`$ without qualification.
 2. The proposed Renard--Trapa notion of a genuine cover uses its own
-   root-length convention in type \(G_2\). ABPTV uses ordinary root
-   lengths and declares every \(G_2\) root metaplectic. This requires
+   root-length convention in type $`G_2`$. ABPTV uses ordinary root
+   lengths and declares every $`G_2`$ root metaplectic. This requires
    a comparison of conventions. Genuineness of a representation is a
    different condition and already has the direct definition above.
 3. The source's proposed algebraic Harish-Chandra pair uses a complex
@@ -114,8 +114,8 @@ from the main ABPTV targets.
    and the positive half-modulus in the transformation law. The modulus,
    the selected positive roots, and the parameter sign must still be
    compared in the actual constructions.
-5. The source uses \(\Gamma\) for a Cartan representation in a
-   pseudocharacter. ABPTV Section 3 uses \(\Gamma\) for the isomorphism
+5. The source uses $`\Gamma`$ for a Cartan representation in a
+   pseudocharacter. ABPTV Section 3 uses $`\Gamma`$ for the isomorphism
    from the weight space to the coroot space. These objects must have
    distinct names when both theories are present.
 6. The proposed Renard--Trapa standard-module convention selects a unique

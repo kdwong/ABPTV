@@ -39,7 +39,7 @@ verification:
 **Lemma.** Suppose the simple roots of a based root system are the
 disjoint union of the simple roots of two based root systems, with
 adjacency preserved within each factor and with no adjacency across
-factors. Assume that all three systems have no embedded $G_2$.
+factors. Assume that all three systems have no embedded $`G_2`$.
 Suppose that the Weyl group homomorphism to the product sends each
 simple reflection to its factor reflection. An external tensor
 product of two nonzero Weyl representations, pulled back along this
@@ -52,7 +52,7 @@ eigenspace in the product. To see the equality, expand a vector in
 coordinates along a basis of the other representation space. Since
 that space is nonzero, the simultaneous negative eigenspace in the
 product is zero precisely when the factor eigenspace is zero. The
-sign criterion of [[node:unitary_shimura.petite_weyl_definition|Definition 9.1]] gives the assertion. $\square$
+sign criterion of [[node:unitary_shimura.petite_weyl_definition|Definition 9.1]] gives the assertion. $`\square`$
 
 **Proposition.** Let two compact groups with finite compact Cartan
 intersections and prescribed rotation families satisfy the spherical
@@ -82,7 +82,7 @@ spherical petite multiplicity, and the individual irreducibility
 assertion implies that it exhausts that multiplicity. The external
 tensor product of the two resulting compact representations realizes
 the original Weyl representation as its entire spherical
-multiplicity. This proves the constituent equality. $\square$
+multiplicity. This proves the constituent equality. $`\square`$
 
 **Corollary.** For a product whose roots and coroots decompose
 into the two factors, the quotient isomorphism is determined by
@@ -96,7 +96,7 @@ product normalizer isomorphism each quarter turn has one factor
 as given and the other equal to the identity. The union base and
 the factor pairing formulas give the hypotheses of the product
 classification. Use the independence of the petite condition
-from the simple base. $\square$
+from the simple base. $`\square`$
 
 In the corollary, index the combined family by the roots of the
 product. This is legitimate because surjective reindexing of a
@@ -111,4 +111,4 @@ coordinate isomorphism with the product of the two subtype groups.
 **Proof.** The coordinate map from the product of the two subtype
 groups to the literal subgroup product is continuous and bijective.
 Its domain is compact and its codomain is Hausdorff. Transport the
-Lie structure along this homeomorphism. $\square$
+Lie structure along this homeomorphism. $`\square`$

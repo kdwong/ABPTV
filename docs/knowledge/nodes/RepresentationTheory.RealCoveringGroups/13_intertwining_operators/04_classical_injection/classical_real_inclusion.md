@@ -40,17 +40,17 @@ tags:
 **Source.** ABPTV, [Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The paragraph preceding
 [Proposition 13.21](https://doi.org/10.1090/S0894-0347-06-00530-3) restricts consideration to real infinitesimal characters.
 
-Let \(G\) be a classical split group in the setting of
-[[result:7.1]], let \(\widetilde G\to G\) be its prescribed connected
+Let $`G`$ be a classical split group in the setting of
+[[result:7.1]], let $`\widetilde G\to G`$ be its prescribed connected
 double cover, and fix the genuine pseudospherical inducing representation
-\(\widetilde\delta\). Let \(G^{\ell}\) be the associated linear group
-and \(D=d\Psi:\mathfrak a^{\ell}\to\mathfrak a\) its real Cartan
-comparison. Put \(\Phi(\nu)=\nu\circ D\). The complementary series
+$`\widetilde\delta`$. Let $`G^{\ell}`$ be the associated linear group
+and $`D=d\Psi:\mathfrak a^{\ell}\to\mathfrak a`$ its real Cartan
+comparison. Put $`\Phi(\nu)=\nu\circ D`$. The complementary series
 is the set of parameters for which the original distinguished
-principal-series constituent is unitarizable. Let \(S\) and
-\(S^{\ell}\) denote the real parameter domains, considered inside the
-complex-valued real-linear duals. Thus \(\nu\in S\) means
-\(\operatorname{Im}\nu(x)=0\) for every \(x\in\mathfrak a\).
+principal-series constituent is unitarizable. Let $`S`$ and
+$`S^{\ell}`$ denote the real parameter domains, considered inside the
+complex-valued real-linear duals. Thus $`\nu\in S`$ means
+$`\mathrm{Im}\nu(x)=0`$ for every $`x\in\mathfrak a`$.
 
 **Admitted prerequisite.** Theorem [[result:13.23]] is assumed, as
 explicitly requested on 20 November 2026. Its proof is not asserted.
@@ -60,10 +60,12 @@ existence comparison and [Proposition 13.21](https://doi.org/10.1090/S0894-0347-
 hypotheses used in the verified [[result:13.22]].
 
 **Theorem (13.24, relative to these prerequisite statements).** One has
-\[
-\Phi\bigl(\operatorname{CS}(\widetilde\delta,\widetilde G)\cap S\bigr)
-\subseteq \operatorname{CS}(G^{\ell})\cap S^{\ell}.
-\]
+
+$$
+\Phi\bigl(\mathrm{CS}(\widetilde\delta,\widetilde G)\cap S\bigr)
+\subseteq \mathrm{CS}(G^{\ell})\cap S^{\ell}.
+$$
+
 The parameter comparison is injective on this complementary series.
 
 **Proof.** Lemma [[result:10.9]] and Proposition [[result:12.11]] identify
@@ -75,10 +77,10 @@ of [[node:unitary_shimura.real_classical_injection|Corollary 13.22]]. It gives t
 reducibility parameters. No detection assertion for the covering group
 is needed.
 
-For injectivity, suppose \(\nu\circ D=\eta\circ D\). Given
-\(x\in\mathfrak a\), choose \(y\in\mathfrak a^{\ell}\) with
-\(Dy=x\). Evaluation at \(y\) gives \(\nu(x)=\eta(x)\).
-Thus \(\nu=\eta\). \(\square\)
+For injectivity, suppose $`\nu\circ D=\eta\circ D`$. Given
+$`x\in\mathfrak a`$, choose $`y\in\mathfrak a^{\ell}`$ with
+$`Dy=x`$. Evaluation at $`y`$ gives $`\nu(x)=\eta(x)`$.
+Thus $`\nu=\eta`$. $`\square`$
 
 ### Formal scope
 

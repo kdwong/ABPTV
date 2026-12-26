@@ -40,9 +40,9 @@ petite representations of the maximal compact group, with the full
 spherical multiplicities stated there. The proof uses the same
 compact normalizer quotient in every family.
 
-**Proof.** Put $P=\mathbb C^{n+1}$ and $Q=\mathbb C^n$, with the
+**Proof.** Put $`P=\mathbb C^{n+1}`$ and $`Q=\mathbb C^n`$, with the
 standard orthogonal forms. The exterior types are the compact
-exterior tensors of degrees $(k,k)$ and $(k+1,k)$, respectively.
+exterior tensors of degrees $`(k,k)`$ and $`(k+1,k)`$, respectively.
 In maximal joint degree use the Hodge eigenspace on the
 even-dimensional factor. The prescribed orthogonal highest-weight
 lines determine the sign on this eigenspace. The standard paired
@@ -51,7 +51,7 @@ tensors. The Hodge eigenspaces inherit this bound.
 
 The normalizer computations identify the full fixed-vector
 representations with the signed subset representations of degrees
-$k$ and $n-k$, respectively. An equal-support exterior basis vector
+$`k`$ and $`n-k`$, respectively. An equal-support exterior basis vector
 generates the full exterior tensor under the compact product.
 Its image under Hodge projection generates the respective eigenspace.
 An equivariant projection to a nonzero compact summand therefore
@@ -75,6 +75,6 @@ irreducibility, the differential level bound, and the full
 multiplicity on the corresponding Weyl quotient. In rank one the
 only rotation is a doubled positive plane rotation. Both middle
 weights of the two-dimensional positive factor occur and each
-has the sign Weyl multiplicity. This completes the proof. $\square$
+has the sign Weyl multiplicity. This completes the proof. $`\square`$
 
 The earlier Lean edition contains supporting arguments in [`TypeBPetiteSingleFactor.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBPetiteSingleFactor.lean#L107) and [`TypeBPetiteTableTransport.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBPetiteTableTransport.lean#L49).

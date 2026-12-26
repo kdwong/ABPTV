@@ -2,34 +2,36 @@
 
 ## Established assertions
 
-Let \(\mathfrak b\) be an invariant Cartan subalgebra of a complex
-semisimple Lie algebra, and let \(\theta\) be the involution. Suppose
-that \(u,v\) are orthogonal roots, that \(u+v=2\beta\), and that
-both roots have twice the squared length of \(\beta\). If \(\beta\)
-is compact imaginary and \(u\) is noncompact imaginary, every compact
+Let $`\mathfrak b`$ be an invariant Cartan subalgebra of a complex
+semisimple Lie algebra, and let $`\theta`$ be the involution. Suppose
+that $`u,v`$ are orthogonal roots, that $`u+v=2\beta`$, and that
+both roots have twice the squared length of $`\beta`$. If $`\beta`$
+is compact imaginary and $`u`$ is noncompact imaginary, every compact
 root of the short length in the plane has coroot
-\(\beta^\vee\) or \(-\beta^\vee\).
+$`\beta^\vee`$ or $`-\beta^\vee`$.
 
-The proof uses the root \(\gamma=s_v\beta=(u-v)/2\). A normalized
-root triple for \(\beta\), applied to a nonzero vector in the
-\(u\)-root space, gives a nonzero vector in the \(\gamma\)-root
-space that is negated by \(\theta\). Thus \(\gamma\) and
-\(-\gamma\) are noncompact. The squared-length calculation restricts
+The proof uses the root $`\gamma=s_v\beta=(u-v)/2`$. A normalized
+root triple for $`\beta`$, applied to a nonzero vector in the
+$`u`$-root space, gives a nonzero vector in the $`\gamma`$-root
+space that is negated by $`\theta`$. Thus $`\gamma`$ and
+$`-\gamma`$ are noncompact. The squared-length calculation restricts
 all roots of the short length in the plane to
-\(\{\beta,-\beta,\gamma,-\gamma\}\).
+$`\lbrace\beta,-\beta,\gamma,-\gamma\rbrace`$.
 
 The real split-Cartan coordinate assertion is also established. If
-\(\ell(j)=2\ell(\alpha)\) for every member of a finite family
-\(S\), and
-\[
+$`\ell(j)=2\ell(\alpha)`$ for every member of a finite family
+$`S`$, and
+
+$$
 \alpha=\sum_{j\in S}\frac{\langle\alpha,j^\vee\rangle}{2}j,
-\]
-then two distinct members \(u,v\in S\) and signs
-\(r,s\in\{1,-1\}\) satisfy \(\alpha=(ru+sv)/2\).
+$$
+
+then two distinct members $`u,v\in S`$ and signs
+$`r,s\in\lbrace1,-1\rbrace`$ satisfy $`\alpha=(ru+sv)/2`$.
 The assumed expansion is retained; it is not asserted for an arbitrary
 family.
 
-Neither assertion requires irreducibility or exclusion of type \(G_2\).
+Neither assertion requires irreducibility or exclusion of type $`G_2`$.
 This does not remove the `IsNotG2` hypothesis from the previously established
 normalized short-string and Cayley-coroot construction results.
 
@@ -108,8 +110,8 @@ family hypotheses have been established.
 
 The required families must still be obtained in all nonexceptional
 irreducible components, with conjugacy to arbitrary prescribed fundamental
-Cartans. The noncompact short-root cases in odd-rank type \(B\) and type
-\(G_2\) remain. The componentwise reductive reduction, the original central
+Cartans. The noncompact short-root cases in odd-rank type $`B`$ and type
+$`G_2`$ remain. The componentwise reductive reduction, the original central
 double cover, and the actual highest-weight application also remain.
 The existing group rotation assumes a faithful smooth real matrix
 representation and therefore does not directly supply the assertion for a

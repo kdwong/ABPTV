@@ -41,46 +41,52 @@ tags:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 703; [Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 724-726; [Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The main injection is [ABPTV, Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3). [ABPTV, Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3) proves the real-parameter assertion, and [ABPTV, Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3) supplies the reduction used to obtain the full parameter statement.
 
-Let \(G\) be the split real form of a simple simply connected complex
-algebraic group of classical type. Let \(\widetilde G\to G\) be its
+Let $`G`$ be the split real form of a simple simply connected complex
+algebraic group of classical type. Let $`\widetilde G\to G`$ be its
 connected nontrivial double cover. Fix an irreducible genuine
 [[node:unitary_shimura.pseudospherical_types|pseudospherical]]
-representation \(\widetilde\delta\) of \(\widetilde M\). Let
-\(G^\sharp\) be the [[node:unitary_shimura.associated_linear_group|associated linear group]]
-and let \(D^t=(d\Psi)^t:\mathfrak a_{\mathbb C}^*
-\longrightarrow(\mathfrak a^\sharp)_{\mathbb C}^*\) be the complexified
+representation $`\widetilde\delta`$ of $`\widetilde M`$. Let
+$`G^\sharp`$ be the [[node:unitary_shimura.associated_linear_group|associated linear group]]
+and let $`D^t=(d\Psi)^t:\mathfrak a_{\mathbb C}^* \longrightarrow(\mathfrak a^\sharp)_{\mathbb C}^*`$ be the complexified
 transpose of the Cartan comparison.
 
 Define the complementary-series sets by
-\[
-\operatorname{CS}(\widetilde\delta,\widetilde G)
-=\{\nu\in\mathfrak a_{\mathbb C}^*:
-J_{\widetilde G}(\widetilde\delta,\nu)\text{ is unitarizable}\},
-\]
+
+$$
+\mathrm{CS}(\widetilde\delta,\widetilde G)
+=\lbrace\nu\in\mathfrak a_{\mathbb C}^*:
+J_{\widetilde G}(\widetilde\delta,\nu)\text{ is unitarizable}\rbrace,
+$$
+
 and, for a
 [[node:unitary_shimura.pseudospherical_types|linear pseudospherical character]]
-\(\delta^\sharp\) of \(M^\sharp\),
-\[
-\operatorname{CS}(\delta^\sharp,G^\sharp)
-=\{\lambda\in(\mathfrak a^\sharp)_{\mathbb C}^*:
-J_{G^\sharp}(\delta^\sharp,\lambda)\text{ is unitarizable}\}.
-\]
+$`\delta^\sharp`$ of $`M^\sharp`$,
+
+$$
+\mathrm{CS}(\delta^\sharp,G^\sharp)
+=\lbrace\lambda\in(\mathfrak a^\sharp)_{\mathbb C}^*:
+J_{G^\sharp}(\delta^\sharp,\lambda)\text{ is unitarizable}\rbrace.
+$$
+
 The distinguished factors are those of the
 [[node:unitary_shimura.distinguished_factor|distinguished-factor theorem]].
 
 **Theorem (Adams--Barbasch--Paul--Trapa--Vogan, [ABPTV, Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3)).**
-For every pseudospherical \(\delta^\sharp\), the restriction of \(D^t\)
+For every pseudospherical $`\delta^\sharp`$, the restriction of $`D^t`$
 is an injection
-\[
-\operatorname{CS}(\widetilde\delta,\widetilde G)
-\longrightarrow\operatorname{CS}(\delta^\sharp,G^\sharp).
-\]
-Equivalently, for every complex parameter \(\nu\),
-\[
+
+$$
+\mathrm{CS}(\widetilde\delta,\widetilde G)
+\longrightarrow\mathrm{CS}(\delta^\sharp,G^\sharp).
+$$
+
+Equivalently, for every complex parameter $`\nu`$,
+
+$$
 J_{\widetilde G}(\widetilde\delta,\nu)\text{ unitarizable}
 \quad\Longrightarrow\quad
 J_{G^\sharp}(\delta^\sharp,D^t\nu)\text{ unitarizable}.
-\]
+$$
 
 **Proof.** The
 [[node:unitary_shimura.classical_real_inclusion|real-parameter inclusion]]
@@ -90,11 +96,11 @@ Thus every nontrivial restricted cover appearing in the
 [[node:unitary_shimura.complex_parameter_reduction|complex-parameter reduction]]
 satisfies its real-parameter hypothesis. The reduction proves the
 displayed implication for every complex parameter and every
-pseudospherical linear inducing character. Finally, \(D\) is a real
-linear isomorphism, so its complexified transpose \(D^t\) is injective.
+pseudospherical linear inducing character. Finally, $`D`$ is a real
+linear isomorphism, so its complexified transpose $`D^t`$ is injective.
 Its restriction to the nonlinear complementary-series set is therefore
 an injection into the stated linear complementary-series set.
-\(\square\)
+$`\square`$
 
 The Lean statement proves the displayed pointwise implication using [[node:unitary_shimura.classical_real_inclusion|Theorem 13.24]] and the admitted forward reduction of Section 8. The injectivity of the
 Cartan transpose is `parameterComparison_injective`.

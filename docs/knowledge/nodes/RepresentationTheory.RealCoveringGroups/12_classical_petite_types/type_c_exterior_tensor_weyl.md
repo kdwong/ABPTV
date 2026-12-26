@@ -28,15 +28,15 @@ verification:
 
 # Spherical Weyl multiplicity of the type C exterior tensor square
 
-**Proposition.** Let $K$ be the orthogonal compact subgroup of the
-standard real symplectic group, and let $A$ be its split diagonal
-Cartan. For each integer $k\geq 0$, the action of $N_K(A)/(A\cap K)$
-on the spherical multiplicity of the tensor square of the $k$th
-exterior power of the defining complex $K$-module is the signed
-subset representation of degree $k$. It is irreducible for $kleq n$.
+**Proposition.** Let $`K`$ be the orthogonal compact subgroup of the
+standard real symplectic group, and let $`A`$ be its split diagonal
+Cartan. For each integer $`k\geq 0`$, the action of $`N_K(A)/(A\cap K)`$
+on the spherical multiplicity of the tensor square of the $`k`$th
+exterior power of the defining complex $`K`$-module is the signed
+subset representation of degree $`k`$. It is irreducible for $`kleq n`$.
 
 **Proof.** Taking diagonal coordinates identifies the compact Cartan
-invariants with functions on the $k$-element subsets. On the
+invariants with functions on the $`k`$-element subsets. On the
 normalizer, the diagonal coordinate map intertwines the exterior
 tensor action with the signed subset action for the squared column
 phases. These phases give the signed permutation attached to the
@@ -46,6 +46,6 @@ subset space is nondegenerate and invariant under the signed subset
 action, since the sign on each coordinate occurs twice and the
 coordinates are permuted. This identifies the contragredient with
 the same signed subset representation. Its irreducibility in the stated
-range is the signed subset irreducibility theorem. $\square$
+range is the signed subset irreducibility theorem. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCExteriorTensorWeyl.lean#L197) includes supplementary proofs for this entry.

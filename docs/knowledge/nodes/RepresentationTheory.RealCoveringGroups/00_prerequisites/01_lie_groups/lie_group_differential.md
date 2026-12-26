@@ -42,21 +42,22 @@ source:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701; Cartan-intertwining discussion following (4.3), p. 710. The paper uses the differential of the actual Cartan automorphism. The following result gives the required bracket preservation.
 
-Let $G$ be a real Lie group with a complete normed model space. Let
-$\theta:G\to G$ be a group automorphism such that $\theta$ and
-$\theta^{-1}$ are smooth. Write $\mathfrak g_0=T_1G$ with its usual
+Let $`G`$ be a real Lie group with a complete normed model space. Let
+$`\theta:G\to G`$ be a group automorphism such that $`\theta`$ and
+$`\theta^{-1}`$ are smooth. Write $`\mathfrak g_0=T_1G`$ with its usual
 bracket defined by left-invariant vector fields.
 
-**Theorem.** The actual derivative $d\theta_1$ is a Lie algebra
-automorphism. In particular, for every $X,Y\in\mathfrak g_0$,
+**Theorem.** The actual derivative $`d\theta_1`$ is a Lie algebra
+automorphism. In particular, for every $`X,Y\in\mathfrak g_0`$,
+
 $$
 d\theta_1[X,Y]=[d\theta_1X,d\theta_1Y].
 $$
 
 **Proof.** The chain rule applied to the two inverse compositions shows
-that $d\theta_1$ is a linear isomorphism. Differentiating
-$\theta\circ L_g=L_{\theta(g)}\circ\theta$ shows that the invariant field
-associated to $X$ is carried to the invariant field associated to
-$d\theta_1X$. Pullback by a smooth diffeomorphism preserves brackets of
-vector fields. Evaluating that identity at the identity of $G$ proves
-bracket preservation. $\square$
+that $`d\theta_1`$ is a linear isomorphism. Differentiating
+$`\theta\circ L_g=L_{\theta(g)}\circ\theta`$ shows that the invariant field
+associated to $`X`$ is carried to the invariant field associated to
+$`d\theta_1X`$. Pullback by a smooth diffeomorphism preserves brackets of
+vector fields. Evaluating that identity at the identity of $`G`$ proves
+bracket preservation. $`\square`$

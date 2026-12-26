@@ -47,51 +47,51 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701, and [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 709-710. This is standard algebraic background for the split maximal torus and split Cartan subgroup used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
-Let $k$ be a field, let $K$ be a specified algebraic closure of $k$, and
-let $G$ be a group scheme over $k$. Use the actual categorical base change
+Let $`k`$ be a field, let $`K`$ be a specified algebraic closure of $`k`$, and
+let $`G`$ be a group scheme over $`k`$. Use the actual categorical base change
 of group schemes and their subgroup inclusions.
 
-**Definition.** A **torus subgroup** of a group scheme over $K$ is a
+**Definition.** A **torus subgroup** of a group scheme over $`K`$ is a
 closed subgroup which is a
-[[node:tori.split_torus_scheme|split torus]] over $K$.
-A **maximal torus** over $K$ is a maximal element among these subgroups,
+[[node:tori.split_torus_scheme|split torus]] over $`K`$.
+A **maximal torus** over $`K`$ is a maximal element among these subgroups,
 with respect to inclusion.
 
-**Definition.** A closed subgroup $T\subseteq G$ is a
-**geometrically maximal torus** if $T_K$ is a maximal torus of $G_K$.
-It is a **split maximal torus** if, in addition, $T$ is split over $k$.
+**Definition.** A closed subgroup $`T\subseteq G`$ is a
+**geometrically maximal torus** if $`T_K`$ is a maximal torus of $`G_K`$.
+It is a **split maximal torus** if, in addition, $`T`$ is split over $`k`$.
 The property **having a split maximal torus** means that such a subgroup
-$T$ exists.
+$`T`$ exists.
 
 Maximality in this definition is tested against all torus subgroups over
-$K$. It is not maximality merely among split torus subgroups over $k$.
+$`K`$. It is not maximality merely among split torus subgroups over $`k`$.
 For the connected reductive groups occurring in ABPTV, existence of a
 split maximal torus is the splitness condition over the ground field.
 The reductive, almost-simple, and simply connected hypotheses remain
 separate from the definition of a split maximal torus.
 
 **Proposition.** A geometrically maximal torus is a torus split by the
-specified algebraic closure. If $T_K\subseteq Q\subseteq G_K$ and $Q$ is
-any closed torus subgroup over $K$, then $T_K=Q$.
+specified algebraic closure. If $`T_K\subseteq Q\subseteq G_K`$ and $`Q`$ is
+any closed torus subgroup over $`K`$, then $`T_K=Q`$.
 
 **Proof.** Membership in the class of maximal torus subobjects includes
 the split-torus condition on the actual base-changed subobject. Its
-canonical representative is isomorphic to the pullback of $T$, giving
+canonical representative is isomorphic to the pullback of $`T`$, giving
 the first assertion by invariance under group-scheme isomorphisms.
 The second assertion is maximality in the actual subobject order. The
-subgroup $Q$ is not required to descend to $k$. $\square$
+subgroup $`Q`$ is not required to descend to $`k`$. $`\square`$
 
-**Proposition.** Let $T$ be a geometrically maximal torus of $G$.
-If $L$ is a closed subgroup scheme of $G$ containing $T$, the
-inclusion $T\hookrightarrow L$ defines a geometrically maximal
-torus of $L$.
+**Proposition.** Let $`T`$ be a geometrically maximal torus of $`G`$.
+If $`L`$ is a closed subgroup scheme of $`G`$ containing $`T`$, the
+inclusion $`T\hookrightarrow L`$ defines a geometrically maximal
+torus of $`L`$.
 
-**Proof.** The inclusion $T\hookrightarrow L$ is a closed immersion
-because $T\hookrightarrow G$ and $L\hookrightarrow G$ are closed
-immersions. Let $Q$ be a closed torus of $L_K$ containing $T_K$.
-The composite $Q\hookrightarrow L_K\hookrightarrow G_K$ is a
-closed immersion, so it represents a closed torus of $G_K$ containing
-$T_K$. Maximality in $G_K$ identifies these two subobjects. Since
-$L_K\hookrightarrow G_K$ is a monomorphism, equality of the composites
-gives equality of the two subobjects of $L_K$. Thus $Q=T_K$ in $L_K$.
-$\square$
+**Proof.** The inclusion $`T\hookrightarrow L`$ is a closed immersion
+because $`T\hookrightarrow G`$ and $`L\hookrightarrow G`$ are closed
+immersions. Let $`Q`$ be a closed torus of $`L_K`$ containing $`T_K`$.
+The composite $`Q\hookrightarrow L_K\hookrightarrow G_K`$ is a
+closed immersion, so it represents a closed torus of $`G_K`$ containing
+$`T_K`$. Maximality in $`G_K`$ identifies these two subobjects. Since
+$`L_K\hookrightarrow G_K`$ is a monomorphism, equality of the composites
+gives equality of the two subobjects of $`L_K`$. Thus $`Q=T_K`$ in $`L_K`$.
+$`\square`$

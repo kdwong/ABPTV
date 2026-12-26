@@ -56,25 +56,27 @@ prescribed lift is important. Neither constituent replaces that lift by an
 arbitrary preimage.
 
 The first constituent uses the existing trace-zero matrix Lie algebra
-$\mathfrak{sl}_2(\mathbb R)$. Its matrices $H,E,F$ have exactly the displayed
-entries, and its compact generator is $J=E-F$. Negative transpose preserves
+$`\mathfrak{sl}_2(\mathbb R)`$. Its matrices $`H,E,F`$ have exactly the displayed
+entries, and its compact generator is $`J=E-F`$. Negative transpose preserves
 trace zero and satisfies
+
 $$
 [-X^{\mathsf T},-Y^{\mathsf T}]=-[X,Y]^{\mathsf T}.
 $$
+
 Thus the constructed map is a Lie automorphism. Its inverse is the same map.
-The checked matrix relations are $[H,E]=2E$, $[H,F]=-2F$, and $[E,F]=H$;
-negative transpose sends $H,E,F$ respectively to $-H,-F,-E$, and fixes $J$.
+The checked matrix relations are $`[H,E]=2E`$, $`[H,F]=-2F`$, and $`[E,F]=H`$;
+negative transpose sends $`H,E,F`$ respectively to $`-H,-F,-E`$, and fixes $`J`$.
 These identities establish precisely the accompanying matrix statements.
 
 The defining predicate `IsNormalizedRootHom` is the conjunction of smoothness
-of the given homomorphism $i:C\to G$, nonvanishing of $\varphi$, the condition
-$\varphi(H)\in\mathfrak a$, the condition that $\varphi(E)$ belongs to the
-ordinary simultaneous $\alpha$-eigenspace, membership of $\varphi(J)$ in the
-range of the actual derivative $di_1$, and the identity
-$\varphi\circ\tau=d\theta\circ\varphi$. The eigenspace is the existing
+of the given homomorphism $`i:C\to G`$, nonvanishing of $`\varphi`$, the condition
+$`\varphi(H)\in\mathfrak a`$, the condition that $`\varphi(E)`$ belongs to the
+ordinary simultaneous $`\alpha`$-eigenspace, membership of $`\varphi(J)`$ in the
+range of the actual derivative $`di_1`$, and the identity
+$`\varphi\circ\tau=d\theta\circ\varphi`$. The eigenspace is the existing
 `LieModule.weightSpace`, whose defining condition is
-$[A,v]=\alpha(A)v$ for every $A\in\mathfrak a$; it is not a generalized
+$`[A,v]=\alpha(A)v`$ for every $`A\in\mathfrak a`$; it is not a generalized
 eigenspace. The root index is the existing `a.root`. No new root carrier,
 independently chosen differential, or independently chosen compact inclusion
 appears.
@@ -87,50 +89,52 @@ cover, including a map with finite kernel. It does not impose an injective
 compact map. It also imposes no whole-ambient nondegeneracy condition on the
 Killing form.
 
-The final node explicitly states the generic scope: $\mathfrak a$ is a Cartan
-subalgebra, and $\theta$ and $\theta^{-1}$ are smooth. In the ABPTV application
+The final node explicitly states the generic scope: $`\mathfrak a`$ is a Cartan
+subalgebra, and $`\theta`$ and $`\theta^{-1}`$ are smooth. In the ABPTV application
 these specialize to the specified split Cartan and Cartan involution. This
 clarification agrees with the hypotheses of the defining predicate; no group
 involutivity or splitting conclusion is silently inferred from that predicate.
-Since $\tau(J)=J$, the compatibility identity immediately proves
-$d\theta(Z_\alpha)=Z_\alpha$. Membership in the actual compact differential
+Since $`\tau(J)=J`$, the compatibility identity immediately proves
+$`d\theta(Z_\alpha)=Z_\alpha`$. Membership in the actual compact differential
 range is the defining range condition itself.
 
 The additional nonvanishing assertion is also proved. If
-$\varphi(E-F)=0$, then $\varphi(E)=\varphi(F)$ and hence
-$\varphi(H)=\varphi([E,F])=0$. Applying $\varphi$ to $[H,E]=2E$ gives
-$2\varphi(E)=0$, so $\varphi(E)=\varphi(F)=0$. Every trace-zero real
-$2\times2$ matrix is a real linear combination of $H,E,F$, whence
-$\varphi=0$, a contradiction. This argument applies to an arbitrary real
+$`\varphi(E-F)=0`$, then $`\varphi(E)=\varphi(F)`$ and hence
+$`\varphi(H)=\varphi([E,F])=0`$. Applying $`\varphi`$ to $`[H,E]=2E`$ gives
+$`2\varphi(E)=0`$, so $`\varphi(E)=\varphi(F)=0`$. Every trace-zero real
+$`2\times2`$ matrix is a real linear combination of $`H,E,F`$, whence
+$`\varphi=0`$, a contradiction. This argument applies to an arbitrary real
 target Lie algebra and requires neither finite dimensionality nor a Killing
 form on that target.
 
 The second constituent uses the existing algebraic eigenvalue predicate for
 complex endomorphisms. Its first six results do not require a covering group.
-If $T^2=1$, then
+If $`T^2=1`$, then
+
 $$
 T(Tv-v)=-(Tv-v).
 $$
-Exclusion of the eigenvalue $-1$ therefore forces $Tv=v$ for every $v$. The
-converse follows because a nonzero vector cannot satisfy $v=-v$ over
-$\mathbb C$. This establishes the identity-operator criterion without a
-dimension hypothesis. If $T^2=-1$ and $Tv=\gamma v$ for $v\ne0$, then
-$\gamma^2=-1$, hence $\gamma=i$ or $\gamma=-i$. In particular $-1$ is
+
+Exclusion of the eigenvalue $`-1`$ therefore forces $`Tv=v`$ for every $`v`$. The
+converse follows because a nonzero vector cannot satisfy $`v=-v`$ over
+$`\mathbb C`$. This establishes the identity-operator criterion without a
+dimension hypothesis. If $`T^2=-1`$ and $`Tv=\gamma v`$ for $`v\ne0`$, then
+$`\gamma^2=-1`$, hence $`\gamma=i`$ or $`\gamma=-i`$. In particular $`-1`$ is
 excluded. These are statements about eigenvalues; no claim that an arbitrary
 operator has an eigenvalue is made.
 
-For a group representation, applying $\rho(m^{-1})$ to
-$\rho(m)v=-v$ shows that $\rho(m^{-1})v=-v$. Applying the same argument to
-$m^{-1}$ proves equality of the two $-1$ eigenspaces. The inverse-invariance
+For a group representation, applying $`\rho(m^{-1})`$ to
+$`\rho(m)v=-v`$ shows that $`\rho(m^{-1})v=-v`$. Applying the same argument to
+$`m^{-1}`$ proves equality of the two $`-1`$ eigenspaces. The inverse-invariance
 statement is thus valid on an arbitrary complex vector space.
 
 The final two results use Ma's existing `AlgebraicDoubleCover`, its original
 distinguished element, and its existing `IsGenuine` predicate. If
-$m^2=\epsilon$, then genuineness gives
-$\rho(m)^2=\rho(\epsilon)=-1$ on the same vector space. The preceding
+$`m^2=\epsilon`$, then genuineness gives
+$`\rho(m)^2=\rho(\epsilon)=-1`$ on the same vector space. The preceding
 operator results yield exactly the claimed conclusions. No duplicate cover,
 representation, or genuine predicate is introduced. No irreducibility,
-centrality of $m$, nonzero-space hypothesis, or finite-dimensionality
+centrality of $`m`$, nonzero-space hypothesis, or finite-dimensionality
 hypothesis is needed. In particular, the statements remain valid on the zero
 space, where the eigenvalue assertions are vacuous.
 

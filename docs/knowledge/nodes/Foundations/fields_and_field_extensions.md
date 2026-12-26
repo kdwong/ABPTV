@@ -30,51 +30,51 @@ reductive groups, Bruhat decomposition) require a field hypothesis.
 
 ### Fields
 
-- Field axioms; characteristic \(0\) vs.\ characteristic \(p\).
-- Prime fields: \(\mathbb{Q}\) (char 0), \(\mathbb{F}_p\) (char p).
-- Finite fields \(\mathbb{F}_q\) for \(q = p^n\); the Frobenius
-  \(x \mapsto x^p\).
-- Algebraic closure \(\bar{k}\); existence and uniqueness up to
+- Field axioms; characteristic $`0`$ vs.\ characteristic $`p`$.
+- Prime fields: $`\mathbb{Q}`$ (char 0), $`\mathbb{F}_p`$ (char p).
+- Finite fields $`\mathbb{F}_q`$ for $`q = p^n`$; the Frobenius
+  $`x \mapsto x^p`$.
+- Algebraic closure $`\bar{k}`$; existence and uniqueness up to
   non-canonical isomorphism.
 
 ### Field extensions
 
-- \(K/k\) extension: \(K\) is a field containing \(k\) as a subfield.
+- $`K/k`$ extension: $`K`$ is a field containing $`k`$ as a subfield.
 - Algebraic vs.\ transcendental extensions.
-- Finite extensions: degree \([K : k] < \infty\).
-- Tower of extensions: \([L : k] = [L : K] \cdot [K : k]\).
+- Finite extensions: degree $`[K : k] < \infty`$.
+- Tower of extensions: $`[L : k] = [L : K] \cdot [K : k]`$.
 
 ### Separability
 
-- Separable polynomial: distinct roots in \(\bar{k}\).
+- Separable polynomial: distinct roots in $`\bar{k}`$.
 - Separable extension: every element has separable minimal polynomial.
-- Always satisfied in characteristic zero; in characteristic \(p\),
+- Always satisfied in characteristic zero; in characteristic $`p`$,
   the failure manifests in inseparable extensions
-  (\(x^p - a\) for \(a \notin k^p\)).
+  ($`x^p - a`$ for $`a \notin k^p`$).
 - Perfect field: every algebraic extension is separable (includes
   characteristic zero and finite fields).
 
 ### Galois theory
 
 - Galois extension: normal + separable.
-- Galois group \(\operatorname{Gal}(K/k)\) and the
+- Galois group $`\mathrm{Gal}(K/k)`$ and the
   fundamental theorem.
 - Profinite groups via inverse limits: absolute Galois group
-  \(\operatorname{Gal}(\bar{k}/k)\).
-- Galois cohomology \(H^1(\operatorname{Gal}(\bar{k}/k), G(\bar{k}))\)
-  for an algebraic group \(G\) — see
+  $`\mathrm{Gal}(\bar{k}/k)`$.
+- Galois cohomology $`H^1(\mathrm{Gal}(\bar{k}/k), G(\bar{k}))`$
+  for an algebraic group $`G`$ — see
   [[node:forms.forms_of_algebraic_groups|forms]].
 
 ### Number fields and local fields
 
-- **Number field**: finite extension of \(\mathbb{Q}\). Has rings of
+- **Number field**: finite extension of $`\mathbb{Q}`$. Has rings of
   integers, primes, valuations.
-- **Local field**: \(\mathbb{R}\), \(\mathbb{C}\), \(\mathbb{Q}_p\) or
-  \(\mathbb{F}_q((t))\). Complete with respect to a discrete or
+- **Local field**: $`\mathbb{R}`$, $`\mathbb{C}`$, $`\mathbb{Q}_p`$ or
+  $`\mathbb{F}_q((t))`$. Complete with respect to a discrete or
   archimedean valuation. See
   [local fields](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/Foundations/local_fields.md).
 - **Global field**: number field or function field of a curve over
-  \(\mathbb{F}_q\).
+  $`\mathbb{F}_q`$.
 
 ## Why fields are central in this DAG
 

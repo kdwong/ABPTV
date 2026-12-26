@@ -37,7 +37,11 @@ New or contested definitions follow the design ledger procedure in `AGENTS.md`.
 For a new entry, follow the neighbouring entries and the mdblueprint node
 format. Include the required frontmatter, exact statement, direct `uses:`
 references, and a mathematical proof or an explicitly identified outstanding
-argument. Retain `\(...\)` and `\[...\]` delimiters. Keep proposed assertions
+argument. Use `` $`...`$ `` for inline mathematics. Place displayed equations
+between standalone `$$` lines, with a blank line before and after each display.
+Inside a list item, use `` $`\displaystyle ...`$ `` on a separate line. Use
+upright operator names such as `\mathrm{Hom}` so GitHub can render them.
+Keep proposed assertions
 under `staged/` until the admission requirements are met. Do not give an
 unproved assertion a Lean witness merely because a related special case exists.
 

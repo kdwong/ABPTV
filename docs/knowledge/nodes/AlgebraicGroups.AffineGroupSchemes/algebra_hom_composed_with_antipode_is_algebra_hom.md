@@ -31,12 +31,12 @@ tags:
 
 # Composition with the Antipode Is an Algebra Hom for Commutative Hopf Algebras
 
-Let $R$ be a commutative ring, $A$ a commutative Hopf algebra over $R$
-with antipode $S$, and $B$ a commutative $R$-algebra.
+Let $`R`$ be a commutative ring, $`A`$ a commutative Hopf algebra over $`R`$
+with antipode $`S`$, and $`B`$ a commutative $`R`$-algebra.
 
-**Lemma.** If $f:A\to B$ is an $R$-algebra homomorphism, then so is $f\circ S$.
+**Lemma.** If $`f:A\to B`$ is an $`R`$-algebra homomorphism, then so is $`f\circ S`$.
 
 **Proof.** By [[node:affine_group_schemes.antipode_multiplicativity_commutative_hopf|multiplicativity of the antipode]],
-$S$ is an $R$-algebra homomorphism. The assertion follows by composition. $\square$
+$`S`$ is an $`R`$-algebra homomorphism. The assertion follows by composition. $`\square`$
 
 For a separate treatment see [the earlier HopfObjectBridge construction](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/HopfObjectBridge.lean).

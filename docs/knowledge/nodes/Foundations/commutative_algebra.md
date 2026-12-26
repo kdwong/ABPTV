@@ -34,38 +34,38 @@ inputs:
 ### Rings and ideals
 
 - Commutative rings, ideals (prime, maximal, primary), quotient rings.
-- The prime spectrum \(\operatorname{Spec} R\) and the Zariski topology.
-- Localisation: \(R[S^{-1}]\), \(R_{\mathfrak{p}}\), \(R[f^{-1}]\).
+- The prime spectrum $`\mathrm{Spec}\thinspace R`$ and the Zariski topology.
+- Localisation: $`R[S^{-1}]`$, $`R_{\mathfrak{p}}`$, $`R[f^{-1}]`$.
 - Noetherian hypotheses: Hilbert basis theorem, ACC on ideals.
 
 ### Modules
 
-- \(R\)-modules: free, projective, flat, finitely generated, finitely
+- $`R`$-modules: free, projective, flat, finitely generated, finitely
   presented.
-- Tensor products \(M \otimes_R N\).
+- Tensor products $`M \otimes_R N`$.
 - Module-finite vs. algebra-finite (finite vs. finite type).
 
 ### Algebras
 
-- \(R\)-algebras as ring maps \(R \to A\).
-- Finitely generated \(R\)-algebras (= \(R[X_1, \dots, X_n]/I\)).
+- $`R`$-algebras as ring maps $`R \to A`$.
+- Finitely generated $`R`$-algebras (= $`R[X_1, \dots, X_n]/I`$).
 - Polynomial rings, Laurent polynomial rings, multivariate polynomials.
 
 ### Hilbert's Nullstellensatz
 
-For an algebraically closed field \(k\) and a finitely generated
-\(k\)-algebra \(A\):
+For an algebraically closed field $`k`$ and a finitely generated
+$`k`$-algebra $`A`$:
 
-- the maximal ideals of \(A\) are in bijection with the
-  \(k\)-rational points of \(\operatorname{Spec} A\);
-- if \(A\) is a domain, \(\dim A\) (Krull) equals the transcendence
-  degree of \(\operatorname{Frac}(A)\) over \(k\).
+- the maximal ideals of $`A`$ are in bijection with the
+  $`k`$-rational points of $`\mathrm{Spec}\thinspace A`$;
+- if $`A`$ is a domain, $`\dim A`$ (Krull) equals the transcendence
+  degree of $`\mathrm{Frac}(A)`$ over $`k`$.
 
 ### Dimension theory
 
 - Krull dimension, transcendence degree, height of primes.
 - For Noetherian rings: dimension formulas, dimension equals
-  transcendence degree for finitely generated \(k\)-algebras.
+  transcendence degree for finitely generated $`k`$-algebras.
 
 ### Going up / going down
 
@@ -86,9 +86,9 @@ under Spec.
 
 ## Tensor products and base change
 
-For \(R \to R'\) a ring map and \(A\) an \(R\)-algebra,
-\(A \otimes_R R'\) is the **base change** of \(A\) along \(R'\). On
-Spec: \(\operatorname{Spec}(A \otimes_R R') = \operatorname{Spec} A \times_{\operatorname{Spec} R} \operatorname{Spec} R'\).
+For $`R \to R'`$ a ring map and $`A`$ an $`R`$-algebra,
+$`A \otimes_R R'`$ is the **base change** of $`A`$ along $`R'`$. On
+Spec: $`\mathrm{Spec}(A \otimes_R R') = \mathrm{Spec}\thinspace A \times_{\mathrm{Spec}\thinspace R} \mathrm{Spec}\thinspace R'`$.
 
 This is the algebraic shadow of the
 [[node:affine_group_schemes.base_change|base change]] of schemes.
