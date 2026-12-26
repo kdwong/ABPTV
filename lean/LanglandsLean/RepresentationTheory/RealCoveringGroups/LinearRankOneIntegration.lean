@@ -1,7 +1,5 @@
 import LieGroups.LinearLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.MeanValue
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UniversalRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2RepresentationPeriod
 
@@ -106,7 +104,6 @@ section UnitsExponential
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -193,10 +190,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G] [T2Space G]
 
-local instance universalRotationMinSmoothness :
-    LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 /-- The actual differential of the constructed universal rank-one rotation is the prescribed image of the original compact generator.
 
 Blueprint: unitary_shimura.linear_rank_one_integration
@@ -219,7 +212,6 @@ theorem mfderiv_universalRankOneRotation
 end UniversalRotation
 
 attribute [local instance] LieRing.ofAssociativeRing
-
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [FiniteDimensional ℂ V]

@@ -2,7 +2,7 @@
 id: unitary_shimura.type_a_orthogonal_grassmann_restriction
 title: Restriction of real Grassmannian functions to the special orthogonal group
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,20 +10,6 @@ uses:
 - unitary_shimura.type_a_orthogonal_block_subgroup
 - unitary_shimura.type_a_positive_determinant
 - unitary_shimura.linear_pseudospherical_criteria
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalGrassmannRestriction
-  declarations:
-  - Langlands.RealCoveringGroups.typeAOrthogonalBlock_factor_specialOrthogonal
-  - Langlands.RealCoveringGroups.typeARestrictOrthogonalGrassmannFunctions
-  - Langlands.RealCoveringGroups.typeARestrictOrthogonalGrassmannFunctions_injective
-  - Langlands.RealCoveringGroups.exists_typeAOrthogonalGrassmannExtension
-  - Langlands.RealCoveringGroups.typeARestrictOrthogonalGrassmannFunctions_surjective
-  - Langlands.RealCoveringGroups.exists_typeAOrthogonalGrassmannCompactFiniteExtension
-  - Langlands.RealCoveringGroups.exists_typeASpecialOrthogonalGrassmannIntertwiner_of_restriction
-verification:
-  alignment: pending
 ---
 
 # Restriction of real Grassmannian functions to the special orthogonal group
@@ -83,3 +69,5 @@ subrepresentations occurs in the restricted function representation.
 irreducibility. Compose the inclusion of the special orthogonal
 subrepresentation with this intertwiner and with restriction of
 the functions. The composite is injective. $\square$
+
+The earlier Lean edition contains the proof in [`TypeAOrthogonalGrassmannRestriction.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOrthogonalGrassmannRestriction.lean).

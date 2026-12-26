@@ -1,11 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LieGroups.ConnectedGeneration
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Algebra.Lie.Classical
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 
 /-! # The differential of a matrix representation preserving a bilinear form -/
 
@@ -80,7 +74,7 @@ theorem matrixGroupLieDifferential_curve (f : G →* Mˣ) (hf : ContMDiff I Iₘ
   change HasDerivAt (fun t : ℝ ↦ m (LieGroups.lieExp (t • X)))
     (mfderiv I Iₘ m 1 ((1 : ℝ) • X)) 0 at h
   rw [one_smul] at h
-  simpa only [m, matrixGroupLieDifferential_apply, lieGroupExp_eq_lieExp] using h
+  simpa only [m, matrixGroupLieDifferential_apply, lieGroupExp] using h
 
 /-- An explicit matrix exponential on a tangent line determines the matrix differential. -/
 theorem matrixGroupLieDifferential_eq_of_exp (f : G →* Mˣ) (hf : ContMDiff I Iₘ ∞ f)
@@ -181,7 +175,7 @@ theorem matrixGroupHom_preserves_form_and_det_of_skewAdjoint
   have hS : S = ⊤ := by
     apply LieGroups.subgroup_eq_top_of_lieExp_mem (I := I)
     intro X
-    rw [← lieGroupExp_eq_lieExp]
+    rw [← lieGroupExp]
     change (f (lieGroupExp (I := I) X) : M)ᵀ * B * (f (lieGroupExp (I := I) X) : M) = B ∧
       (f (lieGroupExp (I := I) X) : M).det = 1
     rw [hexp]
@@ -240,7 +234,7 @@ theorem matrixGroupHom_inverseTranspose_of_differential
     apply MonoidHom.eq_of_eqOn_dense (LieGroups.closure_range_lieExp_eq_top (I := I))
     rintro _ ⟨X, rfl⟩
     apply Units.ext
-    rw [← lieGroupExp_eq_lieExp]
+    rw [← lieGroupExp]
     change (f (θ (lieGroupExp (I := I) X)) : M) =
       (↑((f (lieGroupExp (I := I) X))⁻¹) : M)ᵀ
     rw [lieGroupExp_naturality θ hθ, hexp]

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.IntegratedRootRotationPeriods
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRotationRecovery
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteRepresentationUnits
@@ -23,13 +24,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-private theorem rotation_nat_mul {K : Type*} [Group K] (γ : ℝ → K) (h₀ : γ 0 = 1)
-    (hadd : ∀ s t, γ (s + t) = γ s * γ t) (n : ℕ) (t : ℝ) :
-    γ ((n : ℝ) * t) = γ t ^ n := by
-  induction n with
-  | zero => simpa using h₀
-  | succ n ih => rw [Nat.cast_succ, add_mul, one_mul, hadd, ih, pow_succ]
-
 variable {E H K V F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [Group K] [TopologicalSpace K] [ChartedSpace H K] [LieGroup I ∞ K]
@@ -38,8 +32,7 @@ variable {E H K V F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
 
-local instance petiteGraphRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 local instance petiteGraphModelComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
@@ -125,9 +118,9 @@ theorem exists_integrated_petite_quarter_rotations
   have ht : (4 : ℝ) * Real.pi = (8 : ℕ) * (Real.pi / 2) := by push_cast; ring
   have hn8 : n i ^ 8 = 1 := by
     apply hj
-    rw [map_pow, hn, ← rotation_nat_mul (γ i) (h0 i) (hadd i), ← ht, hperiod, map_one]
+    rw [map_pow, hn, ← oneParameterGroup_nat_mul (γ i) (h0 i) (hadd i), ← ht, hperiod, map_one]
   have hμ₁ : μ (η i (4 * Real.pi)) = μ 1 := by
-    rw [ht, rotation_nat_mul (η i) (hη₀ i) (hηadd i), map_pow, hquarter, ← map_pow, hn8,
+    rw [ht, oneParameterGroup_nat_mul (η i) (hη₀ i) (hηadd i), map_pow, hquarter, ← map_pow, hn8,
       map_one, map_one]
   have htarget : C.targetHom (η i (4 * Real.pi)) = C.targetHom 1 := by
     apply Units.ext
@@ -138,29 +131,34 @@ theorem exists_integrated_petite_quarter_rotations
   have hsource : q (η i (4 * Real.pi)) = q 1 := by rw [hproj, hperiod, map_one]
   exact C.presentation.injective (Prod.ext hsource htarget)
 
+section
+
+variable {ι N G EG HG L : Type*} [Group N] [Group G] [TopologicalSpace G] [Fintype L]
+  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [TopologicalSpace HG]
+  {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G]
+  (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
+  (D : GroupLieAlgebra I K →ₗ⁅ℝ⁆ Module.End ℂ V)
+  (γ : ι → ℝ → K) (hγ : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ i))
+  (h0 : ∀ i, γ i 0 = 1) (hadd : ∀ i s t, γ i (s + t) = γ i s * γ i t)
+  (hperiod : ∀ i, γ i (4 * Real.pi) = 1)
+  (j : N →* K) (hj : Function.Injective j) (τ : Representation ℂ N V) (n : ι → N)
+  (hn : ∀ i, j (n i) = γ i (Real.pi / 2)) (hnGen : Subgroup.closure (Set.range n) = ⊤)
+  (A S : ι → Module.End ℂ V) (hA : ∀ i, A i * A i = -1) (hS : ∀ i, S i * S i = 1)
+  (hAS : ∀ i, Commute (A i) (S i))
+  (hD : ∀ i, D (rootCompactGenerator (I := I) (γ i) (h0 i)) =
+    A i * (S i - (1 / 2 : ℂ) • 1))
+  (hτ : ∀ i, τ (n i) = ((Real.sqrt 2 : ℂ) / 2) • (S i * (1 + A i)))
+  (β : L → ι) (p : K →* G) (Φ : L → RealCoveringGroup.RealSL 2 →* G)
+  (hΦ : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (Φ i))
+  (hΦinj : ∀ i, Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (Φ i) 1))
+  (hproj : ∀ i t, p (γ (β i) t) = Φ i (sl2Rotation t))
+  (hcomm : Pairwise fun i j ↦ ∀ s t : ℝ, Commute (γ (β i) s) (γ (β j) t))
+  (hdiag : ∀ i j, j ≠ i → ∀ s t : ℝ, Commute (Φ j (sl2Rotation t)) (Φ i (sl2Diagonal s)))
+
+include hV e hγ hadd hperiod hj hn hnGen hA hS hAS hD hτ hΦ hΦinj hproj hcomm hdiag
+
 set_option maxHeartbeats 2700000 in
 private theorem exists_petite_extension_of_rotation_control
-    {ι N G EG HG L : Type*} [Group N] [Group G] [TopologicalSpace G] [Fintype L]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [TopologicalSpace HG]
-    {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G]
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    (D : GroupLieAlgebra I K →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (γ : ι → ℝ → K) (hγ : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ i))
-    (h0 : ∀ i, γ i 0 = 1) (hadd : ∀ i s t, γ i (s + t) = γ i s * γ i t)
-    (hperiod : ∀ i, γ i (4 * Real.pi) = 1)
-    (j : N →* K) (hj : Function.Injective j) (τ : Representation ℂ N V) (n : ι → N)
-    (hn : ∀ i, j (n i) = γ i (Real.pi / 2)) (hnGen : Subgroup.closure (Set.range n) = ⊤)
-    (A S : ι → Module.End ℂ V) (hA : ∀ i, A i * A i = -1) (hS : ∀ i, S i * S i = 1)
-    (hAS : ∀ i, Commute (A i) (S i))
-    (hD : ∀ i, D (rootCompactGenerator (I := I) (γ i) (h0 i)) =
-      A i * (S i - (1 / 2 : ℂ) • 1))
-    (hτ : ∀ i, τ (n i) = ((Real.sqrt 2 : ℂ) / 2) • (S i * (1 + A i)))
-    (β : L → ι) (p : K →* G) (Φ : L → RealCoveringGroup.RealSL 2 →* G)
-    (hΦ : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (Φ i))
-    (hΦinj : ∀ i, Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (Φ i) 1))
-    (hproj : ∀ i t, p (γ (β i) t) = Φ i (sl2Rotation t))
-    (hcomm : Pairwise fun i j ↦ ∀ s t : ℝ, Commute (γ (β i) s) (γ (β j) t))
-    (hdiag : ∀ i j, j ≠ i → ∀ s t : ℝ, Commute (Φ j (sl2Rotation t)) (Φ i (sl2Diagonal s)))
     (hControl : (Function.Surjective (FundamentalGroup.map
       (⟨Subtype.val, continuous_subtype_val⟩ :
         C(↥(Subgroup.closure (Set.range fun u : L × ℝ ↦ γ (β u.1) u.2)), K)) 1)) ∨
@@ -331,27 +329,6 @@ group and extends the prescribed normalizer action.
 Blueprint: unitary_shimura.petite_integrated_rotations
 -/
 theorem exists_petite_extension_of_lieHom_and_rotation_descent
-    {ι N G EG HG L : Type*} [Group N] [Group G] [TopologicalSpace G] [Fintype L]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [TopologicalSpace HG]
-    {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G]
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    (D : GroupLieAlgebra I K →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (γ : ι → ℝ → K) (hγ : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ i))
-    (h0 : ∀ i, γ i 0 = 1) (hadd : ∀ i s t, γ i (s + t) = γ i s * γ i t)
-    (hperiod : ∀ i, γ i (4 * Real.pi) = 1)
-    (j : N →* K) (hj : Function.Injective j) (τ : Representation ℂ N V) (n : ι → N)
-    (hn : ∀ i, j (n i) = γ i (Real.pi / 2)) (hnGen : Subgroup.closure (Set.range n) = ⊤)
-    (A S : ι → Module.End ℂ V) (hA : ∀ i, A i * A i = -1) (hS : ∀ i, S i * S i = 1)
-    (hAS : ∀ i, Commute (A i) (S i))
-    (hD : ∀ i, D (rootCompactGenerator (I := I) (γ i) (h0 i)) =
-      A i * (S i - (1 / 2 : ℂ) • 1))
-    (hτ : ∀ i, τ (n i) = ((Real.sqrt 2 : ℂ) / 2) • (S i * (1 + A i)))
-    (β : L → ι) (p : K →* G) (Φ : L → RealCoveringGroup.RealSL 2 →* G)
-    (hΦ : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (Φ i))
-    (hΦinj : ∀ i, Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (Φ i) 1))
-    (hproj : ∀ i t, p (γ (β i) t) = Φ i (sl2Rotation t))
-    (hcomm : Pairwise fun i j ↦ ∀ s t : ℝ, Commute (γ (β i) s) (γ (β j) t))
-    (hdiag : ∀ i j, j ≠ i → ∀ s t : ℝ, Commute (Φ j (sl2Rotation t)) (Φ i (sl2Diagonal s)))
     (hπ : Function.Surjective (FundamentalGroup.map
       (⟨Subtype.val, continuous_subtype_val⟩ :
         C(↥(Subgroup.closure (Set.range fun u : L × ℝ ↦ γ (β u.1) u.2)), K)) 1)) :
@@ -361,6 +338,8 @@ theorem exists_petite_extension_of_lieHom_and_rotation_descent
         (rootCompactGenerator (I := I) (γ i) (h0 i))).HasEigenvalue z → ‖z‖ ≤ 2 :=
   exists_petite_extension_of_rotation_control hV e D γ hγ h0 hadd hperiod j hj τ n hn hnGen A S hA hS hAS hD hτ
     β p Φ hΦ hΦinj hproj hcomm hdiag (Or.inl hπ)
+
+end
 
 set_option maxHeartbeats 2500000 in
 /-- The petite extension descends for a compact Cartan-fixed group when

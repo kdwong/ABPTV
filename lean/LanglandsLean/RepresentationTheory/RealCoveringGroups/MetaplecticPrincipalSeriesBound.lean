@@ -1,39 +1,23 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CharacterPrincipalSeriesMultiplicityForms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedPetiteSimpleFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticCoordinateBounds
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedPetiteSimpleFactors
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticReflectionBound
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.TypeBCoroots
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-import Mathlib.LinearAlgebra.SymplecticGroup
 
 /-! # Lemma 14.8 for the original normalized metaplectic principal series
 
-Both groups are prescribed connected double covers of the real symplectic
-matrix groups. Their inducing types are genuine representations of their
-original finite Cartans. The conclusion uses the existing distinguished
-subquotient predicate for the actual differentiated normalized principal
-series. The real factor and the original Section 13 operators on its actual
-compact multiplicity space are retained.
-
-`Multiplicative` regards the additive split Cartan as the codomain of the
-logarithm homomorphism. Tensor products are real-to-complex extensions of
-scalars. `CM` is notation for the existing compact multiplicity space,
-not a newly defined representation or unitarity condition.
-The full form-construction clause of Theorem 13.10 is used in addition
-to its necessary positivity clause. Its original Hermitian form and compact
-Frobenius identification and its literal Haar integral imply the required
-long-form symmetry by a proved finite-trace comparison. The original
-rank-one family is specified by its normalized integral, meromorphy and
-canonical ordinary values. Proposition 13.18 proves its associated-root
-factor. The relation `hσ` is the original action formula (10.6), proved by
-`compactMultiplicityRepresentation_apply`. Identity (13.9) is not a separate
-premise of either original principal-series theorem.
+The genuine inducing types of the two connected symplectic double covers
+define their normalized principal series. Theorem 13.10 gives opposition
+and positivity on the real factor. Proposition 13.18 gives the simple
+operators on its reflection multiplicity, including the ordinary value
+at zero. Reversal of a reduced word and the finite Weyl group pairing
+give the symmetry required in the reflection obstruction.
 -/
 
 noncomputable section
 
-open RootPairing TauCeti Matrix Module RealCoveringGroup Representation MeasureTheory
+open RootPairing TauCeti Matrix Module RealCoveringGroup Representation
 open scoped ContDiff Manifold TensorProduct ComplexOrder Topology
 
 namespace Langlands.RealCoveringGroups
@@ -42,7 +26,6 @@ set_option quotPrecheck false
 set_option maxHeartbeats 1200000
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance 100] LieRing.ofAssociativeRing
-attribute [local instance] principalSeriesLieGroup
 
 local notation "bB[" P "," E "," h "]" =>
   (exists_typeB_simple_coroot_pairings P E h).choose
@@ -81,20 +64,9 @@ variable {ι E₀ E₁ F₀ F₁ V₁ : Type*} {r s₀ : ℕ} [Fintype ι]
   (eRoot : Basis (Fin (r + 1)) ℝ (Dual ℝ (Fin (r + 1) → ℝ)))
   (heB : Set.range P.root = Langlands.RootData.rootSetB eRoot)
 
+attribute [local instance] normalizedPrincipalSeriesAddCommGroup
 
-local instance originalMetaplecticPrincipalAdd₀
-    (ν : (Fin (r + 1 + s₀) → ℝ) →ₗ[ℝ] ℂ) :
-    AddCommGroup (normalizedPrincipalSeries 𝓘(ℝ, F₀) (C₀.preimage B₀) (C₀.preimage K₀)
-      m₀ log₀ δ₀ roots₀ ν).toSubmodule := Submodule.addCommGroup (R := ℂ) _
-local instance originalMetaplecticPrincipalAdd₁
-    (ν : (Fin (r + 1) → ℝ) →ₗ[ℝ] ℂ) :
-    AddCommGroup (normalizedPrincipalSeries 𝓘(ℝ, F₁) (C₁.preimage B₁) (C₁.preimage K₁)
-      m₁ log₁ δ₁ roots₁ ν).toSubmodule := Submodule.addCommGroup (R := ℂ) _
-
-local instance metaplecticCompactTypeRealModule : Module ℝ V₁ :=
-  Module.restrictScalars ℝ ℂ V₁
-local instance metaplecticCompactTypeScalarTower : IsScalarTower ℝ ℂ V₁ :=
-  IsScalarTower.restrictScalars ℝ ℂ V₁
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
     [TopologicalSpace HK] (IK : ModelWithCorners ℝ EK HK)
@@ -105,17 +77,7 @@ variable
     (e : (ℂ ⊗[ℝ] (Dual ℝ (Fin (r + 1) → ℝ))) ≃ₗ[ℂ] CM[C₁,S₁,K₁,δ₁,μ₁])
     (h12_5 : ∀ w v,
       e ((P.weylGroupRootRep w).baseChange ℂ v) = σ w (e v))
-    [MeasurableSpace (C₁.preimage K₁)]
-    (u : Basis (Fin (Module.finrank ℂ V₁)) ℂ V₁)
-    (dk : MeasureTheory.Measure (C₁.preimage K₁))
-    (E : ∀ ν : (Fin (r + 1) → ℝ) →ₗ[ℝ] ℂ,
-      μ₁.IntertwiningMap (normalizedPrincipalSeries 𝓘(ℝ, F₁)
-        (C₁.preimage B₁) (C₁.preimage K₁) m₁ log₁ δ₁ roots₁ ν).toRepresentation
-        ≃ₗ[ℂ] CM[C₁,S₁,K₁,δ₁,μ₁])
-    (hE : ∀ ν F v, E ν F v = (F v).val.val (1 : E₁))
     (c : InnerProductSpace.Core ℂ CM[C₁,S₁,K₁,δ₁,μ₁])
-    (hc : ∀ f g, c.inner f g =
-      ∑ j, ∫ t, inner ℂ (f (μ₁ t (u j))) (g (μ₁ t (u j))) ∂dk)
     (w₀ : P.weylGroup)
     (hw₀ : ∀ i, (bB[P,eRoot,heB]).IsPos i →
       ¬ (bB[P,eRoot,heB]).IsPos (P.weylGroupToPerm w₀ i))
@@ -176,22 +138,11 @@ variable
         (C₁.preimage B₁) (C₁.preimage K₁) m₁ log₁ δ₁ roots₁ ν
       let dI₁ := normalizedPrincipalSeriesLieAction 𝓘(ℝ, F₁)
         (C₁.preimage B₁) (C₁.preimage K₁) m₁ log₁ δ₁ roots₁ ν
-      (IsUnitarizableDistinguishedConstituent I₁.toRepresentation dI₁ μ₀₁ →
+      IsUnitarizableDistinguishedConstituent I₁.toRepresentation dI₁ μ₀₁ →
         w₀ • (Complex.reLm.comp ν) = -(Complex.reLm.comp ν) ∧
-          ∀ v, 0 ≤ c.inner v (T (Complex.reLm.comp ν) v)) ∧
-      (w₀ • (Complex.reLm.comp ν) = -(Complex.reLm.comp ν) →
-        let I₂ := normalizedPrincipalSeries 𝓘(ℝ, F₁)
-          (C₁.preimage B₁) (C₁.preimage K₁) m₁ log₁ δ₁ roots₁ (-ν)
-        ∃ (B : I₁.toSubmodule →ₗ⋆[ℂ] I₁.toSubmodule →ₗ[ℂ] ℂ)
-          (L : I₁.toRepresentation.IntertwiningMap I₂.toRepresentation),
-          IsInvariantHermitianForm I₁.toRepresentation (realLieAction dI₁) B ∧
-          (∀ v w, B v w = ∫ t, inner ℂ (v.val.val (t : E₁))
-            ((L w).val.val (t : E₁)) ∂dk) ∧
-          T (Complex.reLm.comp ν) = (E (-ν)).toLinearMap.comp
-            ((IntertwiningMap.llcomp μ₁ I₁.toRepresentation I₂.toRepresentation L).comp
-              (E ν).symm.toLinearMap)))
+          ∀ v, 0 ≤ c.inner v (T (Complex.reLm.comp ν) v))
 
-include hC₀ hC₁ hδ₀ hδ₁ hE hc h12_5 hw₀ hδres hμ₁ hμ₀₁
+include hC₀ hC₁ hδ₀ hδ₁ h12_5 hw₀ hδres hμ₁ hμ₀₁
   hrot hrot₀ hadd h4 hπ hlevel hlevel₀ hTwo hn hσ hmer hreal hordinary h13_12 h13_10 in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
@@ -278,34 +229,11 @@ theorem lemma148_original_metaplectic
       positivity
     · rw [hpair.2.2.1, hcoords, hcoords]
       exact sub_nonneg.mpr (horder i)
-  obtain ⟨hopp, hpos⟩ := (h13_10 ν hreal hdom).1 hu
-  have hlong (p : Dual ℝ (Fin (r + 1) → ℝ))
-      (hdp : ∀ β : b.support, 0 ≤ P.toLinearMap p (P.coroot β))
-      (hop : w₀ • p = -p) : ∀ x y, c.inner x (T p y) = star (c.inner y (T p x)) := by
-    let η : (Fin (r + 1) → ℝ) →ₗ[ℝ] ℂ := (Algebra.linearMap ℝ ℂ).comp p
-    have hre : ∀ H, (η H).im = 0 := by intro H; simp [η]
-    have hp : Complex.reLm.comp η = p := by ext H; simp [η]
-    have hηdom : ∀ β : (bB[P,eRoot,heB]).support,
-        0 ≤ P.toLinearMap (Complex.reLm.comp η) (P.coroot β) := by
-      simpa only [hp] using hdp
-    obtain ⟨B, L, hB, hform, hT⟩ :=
-      (h13_10 η hre hηdom).2 (by simpa only [hp] using hop)
-    have hh := character_principalSeries_multiplicity_forms
-      (IG := 𝓘(ℝ, F₁)) (S := C₁.preimage S₁) (B := C₁.preimage B₁)
-      (K := C₁.preimage K₁) (m := m₁) (logA := log₁) (δ := δ₁) (roots := roots₁)
-      μ₁ u dk E c hE hc η (-η) L B hB hform
-    have ht : T p = (E (-η)).toLinearMap.comp
-        ((IntertwiningMap.llcomp μ₁
-          (normalizedPrincipalSeries 𝓘(ℝ, F₁) (C₁.preimage B₁) (C₁.preimage K₁)
-            m₁ log₁ δ₁ roots₁ η).toRepresentation
-          (normalizedPrincipalSeries 𝓘(ℝ, F₁) (C₁.preimage B₁) (C₁.preimage K₁)
-            m₁ log₁ δ₁ roots₁ (-η)).toRepresentation L).comp
-          (E η).symm.toLinearMap) := by simpa only [hp] using hT
-    simpa only [← ht] using hh.2.1
+  obtain ⟨hopp, hpos⟩ := h13_10 ν hreal hdom hu
   have hb (β : b.support) : P.toLinearMap q (P.coroot β) ≤ 1 := by
     by_contra hh
     exact reflection_multiplicity_fpp_obstruction P b σ e h12_5 c w₀ hw₀ Q h13_7_19
-      T hlong h13_12 q hdom hopp ⟨β, lt_of_not_ge hh⟩ hpos
+      T h13_12 q hdom hopp ⟨β, lt_of_not_ge hh⟩ hpos
   rcases hbad with hlast | ⟨i, hgap⟩
   · have hh := hb (s.symm (Fin.last r))
     rw [hpair.2.2.2, hcoords] at hh
@@ -314,7 +242,7 @@ theorem lemma148_original_metaplectic
     rw [hpair.2.2.1, hcoords, hcoords] at hh
     exact (not_le_of_gt hgap) hh
 
-include hC₀ hC₁ hδ₀ hδ₁ hE hc h12_5 hw₀ hδres hμ₁ hμ₀₁
+include hC₀ hC₁ hδ₀ hδ₁ h12_5 hw₀ hδres hμ₁ hμ₀₁
   hrot hrot₀ hadd h4 hπ hlevel hlevel₀ hTwo hn hσ hmer hreal hordinary h13_12 h13_10 in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
@@ -351,93 +279,14 @@ theorem lemma148_original_first_real_coordinate_le
       (normalizedPrincipalSeriesLieAction 𝓘(ℝ, F₀) (C₀.preimage B₀) (C₀.preimage K₀)
         m₀ log₀ δ₀ roots₀ ν₀) μ₀) :
     x 0 ≤ (r + 1 : ℕ) - (1 / 2 : ℝ) := by
-  classical
-  have h13_7_19 (i : (bB[P,eRoot,heB]).support) (z : ℝ) (hz : 0 ≤ z) :
-      Q i (z : ℂ) = normalizedWeylFactor (σ (RootPairing.weylGroup.ofIdx P i)) (z : ℂ) := by
-    have hreflect : compactMultiplicityRepresentation (μ := μ₁) (μ₀ := μ₀₁) hδres.symm
-        (QuotientGroup.mk (n i)) = σ (RootPairing.weylGroup.ofIdx P i) := by
-      ext φ v
-      change compactMultiplicityRepresentation (μ := μ₁) (μ₀ := μ₀₁) hδres.symm
-        (QuotientGroup.mk (n i)) φ v = (σ (RootPairing.weylGroup.ofIdx P i) φ) v
-      rw [compactMultiplicityRepresentation_apply]
-      have hneg : Subgroup.inclusion
-          (inf_le_left : C₁.preimage K₁ ⊓ Subgroup.normalizer (C₁.preimage S₁) ≤
-            C₁.preimage K₁) ((n i)⁻¹) = rot i (-(Real.pi / 2)) := by
-        rw [map_inv, hn]
-        symm
-        apply eq_inv_of_mul_eq_one_left
-        rw [← hadd, neg_add_cancel, hrot₀]
-      rw [hn, hneg]
-      exact (hσ i φ v).symm
-    ext φ v
-    change (S i (((1 - κ i : ℝ) : ℂ) * (z : ℂ)) φ) v = _
-    rw [← Complex.ofReal_mul]
-    have hκne : ((1 - κ i : ℝ) : ℂ) ≠ 0 := by
-      rcases (hTwo i).imp And.left And.left with h | h <;> rw [h] <;> norm_num
-    have hscale : ((((1 - κ i) * z : ℝ) : ℂ) / ((1 - κ i : ℝ) : ℂ)) = (z : ℂ) := by
-      rw [Complex.ofReal_mul]
-      exact mul_div_cancel_left₀ _ hκne
-    have hden : 1 + ((((1 - κ i) * z : ℝ) : ℂ) / ((1 - κ i : ℝ) : ℂ)) ≠ 0 := by
-      rw [hscale]
-      exact_mod_cast (show (1 : ℝ) + z ≠ 0 by linarith)
-    rw [hordinary i _ hden]
-    have hh := associated_compact_petite_simple_intertwiner_ordinary_of_extension
-      (C₁.preimage S₁) (C₁.preimage K₁) μ₁ μ₀₁ inferInstance hμ₁ inferInstance hμ₀₁
-      (rot i) (hrot i) (hrot₀ i) (hadd i) (h4 i) (hπ i) (hlevel i) (hlevel₀ i)
-      (κ i) (hTwo i) (n i) (hn i) δ₁ hδres.symm (S i) (hmer i) (hreal i) z hz φ v
-    simpa only [hreflect, IntertwiningMap.toLinearMap_apply] using hh
-  obtain ⟨ν, hreal, hcoords, hu⟩ := h8 hcoordinates hz hu₀
-  let hB := exists_typeB_simple_coroot_pairings P eRoot heB
-  let b := hB.choose
-  let s := hB.choose_spec.choose
-  have hpair := hB.choose_spec.choose_spec
-  let q := Complex.reLm.comp ν
-  have hdom (β : b.support) : 0 ≤ P.toLinearMap q (P.coroot β) := by
-    rw [← s.symm_apply_apply β]
-    refine Fin.lastCases ?_ (fun i ↦ ?_) (s β)
-    · rw [hpair.2.2.2, hcoords]
-      positivity
-    · rw [hpair.2.2.1, hcoords, hcoords]
-      exact sub_nonneg.mpr (horder i)
-  obtain ⟨hopp, hpos⟩ := (h13_10 ν hreal hdom).1 hu
-  have hlong (p : Dual ℝ (Fin (r + 1) → ℝ))
-      (hdp : ∀ β : b.support, 0 ≤ P.toLinearMap p (P.coroot β))
-      (hop : w₀ • p = -p) : ∀ x y, c.inner x (T p y) = star (c.inner y (T p x)) := by
-    let η : (Fin (r + 1) → ℝ) →ₗ[ℝ] ℂ := (Algebra.linearMap ℝ ℂ).comp p
-    have hre : ∀ H, (η H).im = 0 := by intro H; simp [η]
-    have hp : Complex.reLm.comp η = p := by ext H; simp [η]
-    have hηdom : ∀ β : (bB[P,eRoot,heB]).support,
-        0 ≤ P.toLinearMap (Complex.reLm.comp η) (P.coroot β) := by
-      simpa only [hp] using hdp
-    obtain ⟨B, L, hB, hform, hT⟩ :=
-      (h13_10 η hre hηdom).2 (by simpa only [hp] using hop)
-    have hh := character_principalSeries_multiplicity_forms
-      (IG := 𝓘(ℝ, F₁)) (S := C₁.preimage S₁) (B := C₁.preimage B₁)
-      (K := C₁.preimage K₁) (m := m₁) (logA := log₁) (δ := δ₁) (roots := roots₁)
-      μ₁ u dk E c hE hc η (-η) L B hB hform
-    have ht : T p = (E (-η)).toLinearMap.comp
-        ((IntertwiningMap.llcomp μ₁
-          (normalizedPrincipalSeries 𝓘(ℝ, F₁) (C₁.preimage B₁) (C₁.preimage K₁)
-            m₁ log₁ δ₁ roots₁ η).toRepresentation
-          (normalizedPrincipalSeries 𝓘(ℝ, F₁) (C₁.preimage B₁) (C₁.preimage K₁)
-            m₁ log₁ δ₁ roots₁ (-η)).toRepresentation L).comp
-          (E η).symm.toLinearMap) := by simpa only [hp] using hT
-    simpa only [← ht] using hh.2.1
-  have hb (β : b.support) : P.toLinearMap q (P.coroot β) ≤ 1 := by
-    by_contra hh
-    exact reflection_multiplicity_fpp_obstruction P b σ e h12_5 c w₀ hw₀ Q h13_7_19
-      T hlong h13_12 q hdom hopp ⟨β, lt_of_not_ge hh⟩ hpos
-  have hgap (i : Fin r) : x i.castSucc - x i.succ ≤ 1 := by
-    have hh := hb (s.symm i.castSucc)
-    rw [hpair.2.2.1, hcoords, hcoords] at hh
-    exact hh
-  have hlast : x (Fin.last r) ≤ 1 / 2 := by
-    have hh := hb (s.symm (Fin.last r))
-    rw [hpair.2.2.2, hcoords] at hh
-    linarith
-  exact typeB_first_coordinate_le x hgap hlast
+  have hexclude := lemma148_original_metaplectic (ι := ι) (F₀ := F₀) (F₁ := F₁)
+    C₀ C₁ hC₀ hC₁ B₀ K₀ S₀ B₁ K₁ S₁ m₀ m₁ log₀ log₁ roots₀ roots₁ δ₀ δ₁ hδ₀ hδ₁
+    μ₀ μ₀₁ μ₁ P eRoot heB IK σ e h12_5 c w₀ hw₀ hδres hμ₁ hμ₀₁
+    rot hrot hrot₀ hadd h4 hπ hlevel hlevel₀ κ hTwo n hn hσ S hmer hreal hordinary
+    T h13_12 h13_10 ν₀ x z hcoordinates hz horder hnonneg h8
+  apply typeB_first_coordinate_le x
+  · intro i
+    exact not_lt.mp (fun hi ↦ hexclude (Or.inr ⟨i, hi⟩) hu₀)
+  · exact not_lt.mp (fun hlast ↦ hexclude (Or.inl hlast) hu₀)
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.lemma148_original_metaplectic
-#print axioms Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le

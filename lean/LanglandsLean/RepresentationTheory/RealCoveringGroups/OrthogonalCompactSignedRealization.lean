@@ -19,19 +19,12 @@ variable {J : Type} [Fintype J] [LinearOrder J] [Nonempty J] {ι : Type*}
 local notation "SO[" X "]" => (Matrix.specialOrthogonalGroup X ℝ : Type _)
 local notation "𝔬[" X "]" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so X ℝ)
 
-local instance orthogonalSignedRealizationRealModule (A : Type*) [AddCommGroup A] [Module ℂ A] : Module ℝ A :=
-  Module.restrictScalars ℝ ℂ A
-
-local instance orthogonalSignedRealizationScalarTower (A : Type*) [AddCommGroup A] [Module ℂ A] :
-    IsScalarTower ℝ ℂ A :=
-  IsScalarTower.restrictScalars ℝ ℂ A
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section TypeB
 
 local notation "J₀" => (Unit ⊕ J)
-local instance orthogonalSignedRealizationPositiveOrder : LinearOrder J₀ :=
-  inferInstanceAs (LinearOrder (Unit ⊕ₗ J))
-
+local instance signedRowOrder : LinearOrder J₀ := inferInstanceAs (LinearOrder (Unit ⊕ₗ J))
 set_option quotPrecheck false in
 local notation "eB" => (⟨Sum.inr, Sum.inr_injective⟩ : J ↪ J₀)
 local notation "Kᵦ" => (SO[J₀] × SO[J])
@@ -49,13 +42,6 @@ local notation "Ext[" r "," s "]" => orthogonalProductExteriorRepresentation (P 
 local notation "V[" r "," s "]" => ((⋀[ℂ]^r (J₀ → ℂ)) ⊗[ℂ] (⋀[ℂ]^s (J → ℂ)))
 local notation "hExt[" r "," s "]" =>
   isSmoothFiniteRepresentation_orthogonalProductExterior (P := J₀) (Q := J) r s
-
-omit [Nonempty J] in
-private theorem typeBExteriorTensorRestriction (r s : ℕ) :
-    (Ext[r,s]).comp (Nᵦ).subtype = typeBExteriorTensorRepresentation (J := J) r s := by
-  apply MonoidHom.ext
-  intro g
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in
@@ -84,7 +70,8 @@ theorem exists_typeBCompactSignedRealization (Z : ι → GroupLieAlgebra Iᵦ K�
       (signedSubsetRepresentation (ι := J) l)).mpr (signedSubsetRepresentation_irreducible l hl)
   have hJ : ∃ j₀ : IntertwiningMap T[l] (normalizerMultiplicityRepresentation (F := V[r,k]) Mᵦ
       ((Ext[r,k]).comp (Nᵦ).subtype) (Representation.trivial ℂ Nᵦ ℂ)), Function.Injective j₀ := by
-    rw [typeBExteriorTensorRestriction]
+    rw [show (Ext[r,k]).comp (Nᵦ).subtype = typeBExteriorTensorRepresentation (J := J) r k
+      from MonoidHom.ext fun _ ↦ rfl]
     exact ⟨j, hj⟩
   obtain ⟨j₀, hj₀⟩ := hJ
   exact exists_smooth_bounded_summand_of_normalizerSphericalEmbedding (I' := Iᵦ) (X := V[r,k])
@@ -125,13 +112,6 @@ local notation "Ext[" k "]" => orthogonalProductExteriorRepresentation (P := J) 
 local notation "V[" k "]" => ((⋀[ℂ]^k (J → ℂ)) ⊗[ℂ] (⋀[ℂ]^k (J → ℂ)))
 local notation "hExt[" k "]" => isSmoothFiniteRepresentation_orthogonalProductExterior (P := J) (Q := J) k k
 
-omit [Nonempty J] in
-private theorem typeDExteriorTensorRestriction (k : ℕ) :
-    (Ext[k]).comp (Nᵈ).subtype = typeDExteriorTensorRepresentation (J := J) k := by
-  apply MonoidHom.ext
-  intro g
-  rfl
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
 /-- A generator family of level two on the exterior tensor realizes each
@@ -156,7 +136,6 @@ theorem exists_typeDCompactSignedRealization (k : ℕ) (Z : ι → GroupLieAlgeb
   let : AddCommGroup V[k] := Module.addCommMonoidToAddCommGroup ℂ
   have hJ : ∃ j₀ : IntertwiningMap T[k] (normalizerMultiplicityRepresentation (F := V[k]) Mᵈ
       ((Ext[k]).comp (Nᵈ).subtype) (Representation.trivial ℂ Nᵈ ℂ)), Function.Injective j₀ := by
-    rw [typeDExteriorTensorRestriction]
     exact ⟨j, hj⟩
   obtain ⟨j₀, hj₀⟩ := hJ
   exact exists_smooth_bounded_summand_of_normalizerSphericalEmbedding (I' := Iᵈ) (X := V[k])

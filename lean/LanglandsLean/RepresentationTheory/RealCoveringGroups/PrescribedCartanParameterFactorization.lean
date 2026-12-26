@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleReflectionWordInvariance
-import Mathlib.Tactic
 
 /-!
 # The exact originally prescribed Cartan parameter map

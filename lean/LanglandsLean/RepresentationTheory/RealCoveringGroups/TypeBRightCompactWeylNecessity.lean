@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactNo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCoveredPlaneDoubleBracket
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCoveredHalfTurnAnticommutation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoRowRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationPetiteNecessity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteForward
 /-! # Two-row necessity for the actual right compact normalizer
 

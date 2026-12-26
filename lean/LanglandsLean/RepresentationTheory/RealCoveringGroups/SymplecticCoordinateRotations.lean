@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedAbelianCover
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.Instances.Matrix
 
 /-!
 # Compact coordinate rotations in the real symplectic matrix group
@@ -158,30 +157,6 @@ theorem commute_preimage_symplecticCorootSigns
   apply Subtype.ext
   exact congrArg (fun t : C.preimage H ↦ (t : E)) h.eq
 
-/-- The center of the inverse image of the standard compact diagonal Cartan
-projects onto that whole Cartan for every central double covering.
-
-Blueprint: unitary_shimura.symplectic_coordinate_rotations
--/
-theorem map_center_preimage_symplecticCorootSigns
-    {E : Type*} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
-    (C : RealCoveringGroup.AlgebraicDoubleCover (symplecticGroup ι ℝ) E)
-    (hp : IsCoveringMap (C.proj : E → symplecticGroup ι ℝ)) :
-    (Subgroup.center (C.preimage (symplecticCorootSigns (ι := ι)).range)).map
-      (C.proj.comp (C.preimage (symplecticCorootSigns (ι := ι)).range).subtype) =
-      (symplecticCorootSigns (ι := ι)).range := by
-  apply le_antisymm
-  · rintro g ⟨x, _, rfl⟩
-    exact x.property
-  · intro g hg
-    obtain ⟨x, hx⟩ := C.surjective g
-    let u : C.preimage (symplecticCorootSigns (ι := ι)).range := ⟨x, by
-      change C.proj x ∈ (symplecticCorootSigns (ι := ι)).range
-      rw [hx]
-      exact hg⟩
-    refine ⟨u, ?_, hx⟩
-    exact Subgroup.mem_center_iff.mpr fun v ↦ (commute_preimage_symplecticCorootSigns C hp v u).eq
-
 /-- The angle tuple attached to an integral cocharacter is its coordinatewise
 product by pi.
 
@@ -220,6 +195,3 @@ theorem symplecticCoordinateRotations_comp_halfTurnAngles :
   simp [Real.cos_int_mul_pi, Real.sin_int_mul_pi, Units.val_zpow_eq_zpow_val]
 
 end Langlands.RealCoveringGroups
-
-
-

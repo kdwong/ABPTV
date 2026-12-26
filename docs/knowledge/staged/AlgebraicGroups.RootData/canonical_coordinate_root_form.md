@@ -8,6 +8,17 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.standard_coordinate_root_sets
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.CanonicalCoordinateRootForm
+  declarations:
+    - Langlands.RootData.exists_equal_orthogonal_coordinates_of_rootSetB
+    - Langlands.RootData.exists_equal_orthogonal_coordinates_of_rootSetC
+    - Langlands.RootData.exists_equal_orthogonal_coordinates_of_rootSetF4
+    - Langlands.RootData.exists_canonical_equal_orthogonal_coordinates_of_rootSetB
+    - Langlands.RootData.exists_canonical_equal_orthogonal_coordinates_of_rootSetC
+    - Langlands.RootData.exists_canonical_equal_orthogonal_coordinates_of_rootSetF4
 verification: {}
 ---
 
@@ -35,5 +46,3 @@ in type \(C\). Invariance under these reflections gives
 \(e_i-e_j\) is a root in all three types, and its reflection interchanges
 \(e_i,e_j\). Hence \(B(e_i,e_i)=B(e_j,e_j)\). Positivity on an axis
 root makes the common value positive. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

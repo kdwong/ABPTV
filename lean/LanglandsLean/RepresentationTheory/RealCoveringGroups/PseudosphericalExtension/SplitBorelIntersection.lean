@@ -1,16 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Lie.Weights.Cartan
-import Mathlib.Algebra.Lie.Weights.Linear
-import Mathlib.Analysis.Complex.Polynomial.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 import Mathlib.Algebra.Lie.Weights.Killing
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.BorelMatrixOrbit
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 
 /-!
 # The Cartan intersection of the prescribed Borel
@@ -135,7 +128,6 @@ theorem charpoly_ad_add_of_mem_positive_root_sum
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -330,7 +322,6 @@ end Langlands.RealCoveringGroups
 
 end
 
-
 section
 
 open LieAlgebra LieModule
@@ -441,29 +432,9 @@ theorem exists_ad_ker_eq_of_abelian_complement_positive_of_finrank
     refine (Submodule.finrank_mono hk).trans ?_
     rw [LinearMap.finrank_maxGenEigenspace_zero_eq, hpoly, ← htrail, hu]
 
-/-- The nondegenerate Killing form ensures that the multiplicity of zero
-for the chosen regular adjoint operator is the Cartan dimension. -/
-theorem exists_ad_ker_eq_of_abelian_complement_positive
-    {L : Type*} [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L] [IsKilling ℂ L]
-    (a : LieSubalgebra ℂ L) [a.IsCartanSubalgebra] (H : a)
-    (hreg : ∀ f : Module.Dual ℂ a, rootSpace a (f : a → ℂ) ≠ ⊥ → (f H).re = 0 → f = 0)
-    (e : L ≃ₗ⁅ℂ⁆ L) (U : LieSubalgebra ℂ L) [IsLieAbelian U]
-    (hcompl :
-      let P := (positiveRootSubalgebra a H).toSubmodule
-      U.toSubmodule ⊔ P.map e.toLinearMap = (a.toSubmodule ⊔ P).map e.toLinearMap)
-    (hdisj : Disjoint U.toSubmodule ((positiveRootSubalgebra a H).toSubmodule.map e.toLinearMap)) :
-    ∃ x : U, LinearMap.ker (ad ℂ L (x : L)) = U.toSubmodule := by
-  have hker := ker_ad_eq_cartan_of_regular_re a H hreg
-  have hss := IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra (H := a) H.property
-  have htrail := LinearMap.finrank_maxGenEigenspace_zero_eq (ad ℂ L (H : L))
-  rw [hss.isFinitelySemisimple.maxGenEigenspace_eq_eigenspace,
-    Module.End.eigenspace_zero, hker] at htrail
-  exact exists_ad_ker_eq_of_abelian_complement_positive_of_finrank a H htrail e U hcompl hdisj
-
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -619,7 +590,6 @@ theorem negation_and_selfCentralization_of_complexBorelComparison
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -803,7 +773,6 @@ theorem complexified_borel_eq_cartan_sup_positive_of_rootSpace_eq_weightSpace
         exact Submodule.mem_iSup_of_mem ⟨α, hpos⟩ (complexificationPart_mem_real_rootSpace a hweight α p z hz)
       exact ⟨hmem Complex.reLm, hmem Complex.imLm⟩
 
-
 private theorem rootSpace_eq_weightSpace_of_isKilling
     {K V : Type*} [Field K] [PerfectField K] [LieRing V] [LieAlgebra K V]
     [FiniteDimensional K V] [IsKilling K V]
@@ -844,7 +813,6 @@ end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -944,7 +912,6 @@ theorem finrank_fixed_add_finrank_cartan_sup_positive_le
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 

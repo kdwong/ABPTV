@@ -13,9 +13,6 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance] tangentFiniteDimensional
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) :=
-  ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 /-- Unitarizability of the distinguished constituent of the given
 normalized principal series at the specified parameter.
 

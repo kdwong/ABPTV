@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieGroupImage
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRotationIdentityComponent
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
 
 /-! # The compact identity component as a subgroup of the original group -/

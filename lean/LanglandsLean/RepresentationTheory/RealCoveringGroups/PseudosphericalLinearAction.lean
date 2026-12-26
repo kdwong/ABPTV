@@ -32,10 +32,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -96,8 +93,7 @@ Blueprint: unitary_shimura.compact_positive_root_basis
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-local instance compactLinearActionRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 /-- The prescribed linear action is the real linear extension of the
 endpoint operators on the positive-root basis.

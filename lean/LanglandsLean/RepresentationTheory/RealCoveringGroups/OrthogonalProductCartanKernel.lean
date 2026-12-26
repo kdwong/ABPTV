@@ -43,19 +43,6 @@ private theorem shared_sign_columns_of_mem_splitCartan (e : J ↪ T)
     rw [hQ, Matrix.diagonal_apply]
     by_cases hij : i = j <;> simp [hij, hd]
 
-/-- A compact pair in the paired Cartan lies in the compact split
-normalizer.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem orthogonalProduct_mem_splitNormalizer_of_matrix_mem_splitCartan (e : J ↪ T)
-    (g : (Matrix.specialOrthogonalGroup T ℝ : Type _) ×
-      (Matrix.specialOrthogonalGroup J ℝ : Type _))
-    (h : orthogonalProductBlockMatrix g ∈ orthogonalSplitCartanMatrices e) :
-    g ∈ orthogonalProductSplitNormalizer e := by
-  obtain ⟨d, hP, hQ⟩ := shared_sign_columns_of_mem_splitCartan e g h
-  exact (orthogonalProduct_mem_splitNormalizer_iff e g).mpr ⟨1, d, d, hP, hQ⟩
-
 /-- An element of the compact normalizer lying in the paired Cartan
 acts trivially on the split directions.
 
@@ -174,31 +161,6 @@ private theorem exists_orthogonalProductNormalizerProjection_of_mem_iff
   refine ⟨p, hp, fun _ ↦ rfl, he, ?_⟩
   rw [← he, Subgroup.map_comap_eq_self_of_surjective hp]
 
-/-- The projection of the compact normalizer in a matrix realization maps
-the compact Cartan intersection onto the kernel of the signed action.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem exists_orthogonalProductNormalizerProjection_of_matrix
-    {G W : Type*} [Group G] [Group W] (A K : Subgroup G) (e : J ↪ T)
-    (f : G →* (Matrix (T ⊕ J) (T ⊕ J) ℝ)ˣ)
-    (hker : f.ker ≤ A)
-    (hA : Set.range (fun a : A ↦ (f a.val : Matrix (T ⊕ J) (T ⊕ J) ℝ)) =
-      orthogonalSplitCartanMatrices e)
-    (c : K →* ((Matrix.specialOrthogonalGroup T ℝ : Type _) ×
-      (Matrix.specialOrthogonalGroup J ℝ : Type _))) (hc : Function.Surjective c)
-    (hblock : ∀ k : K, (f k.val : Matrix (T ⊕ J) (T ⊕ J) ℝ) = orthogonalProductBlockMatrix (c k))
-    (w : orthogonalProductSplitNormalizer e →* W)
-    (hwker : ∀ n, w n = 1 ↔ orthogonalProductBlockMatrix n.val ∈ orthogonalSplitCartanMatrices e) :
-    let L := K ⊓ Subgroup.normalizer (A : Set G)
-    ∃ p : L →* orthogonalProductSplitNormalizer e, Function.Surjective p ∧
-      (∀ g, (p g).val = c (Subgroup.inclusion inf_le_left g)) ∧
-      w.ker.comap p = A.subgroupOf L ∧ (A.subgroupOf L).map p = w.ker :=
-  exists_orthogonalProductNormalizerProjection_of_mem_iff A K e f c hc hblock
-    (mem_orthogonalSplitCartan_iff_matrix e A f hker hA)
-    (fun k ↦ mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer
-      e A f hker hA k.val (c k) (hblock k)) w hwker
-
 /-- The same projection is surjective when the split Cartan is the inverse
 image of the paired Cartan matrices and realizes all upper-right directions.
 
@@ -223,39 +185,5 @@ theorem exists_orthogonalProductNormalizerProjection_of_preimage
   exists_orthogonalProductNormalizerProjection_of_mem_iff A K e f c hc hblock hmem
     (fun k ↦ mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer_of_preimage
       e A f hmem hdir k.val (c k) (hblock k)) w hwker
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual compact Weyl quotient is identified with the indicated
-signed quotient of the split-direction stabilizer in a matrix realization.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem exists_orthogonalProductCompactWeylEquiv_of_matrix
-    {G W : Type*} [Group G] [Group W] (A K : Subgroup G) (e : J ↪ T)
-    (f : G →* (Matrix (T ⊕ J) (T ⊕ J) ℝ)ˣ)
-    (hker : f.ker ≤ A)
-    (hA : Set.range (fun a : A ↦ (f a.val : Matrix (T ⊕ J) (T ⊕ J) ℝ)) =
-      orthogonalSplitCartanMatrices e)
-    (c : K →* ((Matrix.specialOrthogonalGroup T ℝ : Type _) ×
-      (Matrix.specialOrthogonalGroup J ℝ : Type _))) (hc : Function.Surjective c)
-    (hblock : ∀ k : K, (f k.val : Matrix (T ⊕ J) (T ⊕ J) ℝ) = orthogonalProductBlockMatrix (c k))
-    (w : orthogonalProductSplitNormalizer e →* W) (hw : Function.Surjective w)
-    (hwker : ∀ n, w n = 1 ↔ orthogonalProductBlockMatrix n.val ∈ orthogonalSplitCartanMatrices e) :
-    let L := K ⊓ Subgroup.normalizer (A : Set G)
-    ∃ q : L ⧸ A.subgroupOf L ≃* W,
-      ∀ (g : L) (n : orthogonalProductSplitNormalizer e),
-        c (Subgroup.inclusion inf_le_left g) = n.val →
-        q (QuotientGroup.mk g) = w n := by
-  intro L
-  obtain ⟨p, hp, hpc, he, _⟩ :=
-    exists_orthogonalProductNormalizerProjection_of_matrix A K e f hker hA c hc hblock w hwker
-  let F := w.comp p
-  have hk : F.ker = A.subgroupOf L := he
-  let q := (QuotientGroup.quotientMulEquivOfEq hk.symm).trans
-    (QuotientGroup.quotientKerEquivOfSurjective F (hw.comp hp))
-  refine ⟨q, fun g n hn ↦ ?_⟩
-  simp only [q, MulEquiv.trans_apply, QuotientGroup.quotientMulEquivOfEq_mk]
-  change w (p g) = w n
-  exact congrArg w (Subtype.ext ((hpc g).trans hn))
 
 end Langlands.RealCoveringGroups

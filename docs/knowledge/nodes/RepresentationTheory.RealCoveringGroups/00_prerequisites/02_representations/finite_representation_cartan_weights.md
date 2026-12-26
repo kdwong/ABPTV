@@ -17,7 +17,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationCartanWeights
   declarations:
     - Langlands.RealCoveringGroups.hasEigenvalue_complexifiedFiniteRepresentationDifferential_iff_exists_weight
-    - Langlands.RealCoveringGroups.finite_weightSpace_complexifiedFiniteRepresentation
     - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_weight_bounds_of_adjoint_comparisons
     - Langlands.RealCoveringGroups.weight_eq_int_div_two_of_adjoint_comparison
 verification:
@@ -107,3 +106,5 @@ eigenvalue, up to sign, with an eigenvalue of \(d\rho(iZ_j)\).
 The [[node:unitary_shimura.periodic_compact_spectrum|periodic spectral theorem]]
 places the latter eigenvalue in \(\tfrac12\mathbb Z\). This set is
 stable under negation, which proves the assertion. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteRepresentationCartanWeights.lean#L126) includes supplementary proofs for this entry.

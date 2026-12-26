@@ -57,35 +57,23 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentPrincipalSeriesRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSubquotientEquivalence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCartanFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationComponents
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanFactors
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiltrationKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusFactorRetraction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusProductFactors
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelInducingFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelProductFactors
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentSphericalMultiplicity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesComponents
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalConstituent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterExtension
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionEquivalence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarDistinguishedRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelDistinguishedRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPrincipalSeriesRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalComponentPrincipalSeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalPrincipalSeriesRestriction
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalDistinguishedRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSubquotientReparametrization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalDistinguishedRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearRootData
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPullback
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeriesPullback
@@ -100,22 +88,18 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.InducingKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringInducingProjection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusKernelTopology
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiltrationKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalTypeModuleEquivalence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalTypeSemilinearEquivalence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalJointSurjectiveComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSurjectiveRealUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPrincipalSeriesGlobalFactors
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelProductFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedGraphCoverings
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPositiveCartanCoordinates
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanCoveringPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanCoveringSphericalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanCoveringComplementarySeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCartanKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanOpenSubgroup
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralTraceSeparation
@@ -132,18 +116,13 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCommonKernel
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitsAlgebraDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFiniteMatrixRepresentation
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCentralSubrepresentationScalar
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSpanningOriginalSummands
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSummandFaithfulness
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanComplexRepresentation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIrreducibleMatrixFamily
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralOriginalRepresentations
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSpanningOriginalSummands
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanComplexRepresentation
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FullCentreLieEquivalence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalHermitianPullback
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteConnectedGraphCoverings
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdentityComponentHermitian
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteComponentVectorCharacters
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
@@ -151,85 +130,51 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanProductPositiveSpectrum
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveLieAutomorphismLogarithm
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanInvolutionConjugacy
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalReductiveCartanConjugacy
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleSplitCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalNormalizationComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionTransport
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleCartanLieEquivalence
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleSplitCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCompactRetraction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoveringSubgroupComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverOriginalCompactSubgroup
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrescribedFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactReflectionPositiveTranslate
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringProperness
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverContractionComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixContractionCompactness
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMatrixContractionCriterion
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelContractionCriterion
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedBorelContraction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCorootTracePositivity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealLieSubalgebraNormalizer
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactPositiveTranslate
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedPositiveChamber
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSpaceTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSigns
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedPositiveSystems
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedBorelContraction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.IdentityComponentContraction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProperCommonContraction
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRegularDirection
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAmbientCoveringMaps
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteInducingComponents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothVectorCharacterUniqueness
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRegularDirection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatiblePositiveCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLogarithmSection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootCoordinates
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAmbientCoveringMaps
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelOriginalLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteOriginalBorelPreimageComponents
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCartanNormalization
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCommonBorelLogarithms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelLogarithmDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelFiniteComponents
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCartanNormalization
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitTorusPositiveCartan
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalRootData
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalData
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarSphericalComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelBaseCartanLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.EqualSubgroupSphericalNormalization
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelOriginalProjections
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCommonBorelLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFixedCartanConjugacy
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverFullSphericalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFixedReductiveCartanConjugacy
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrescribedCartanCorrection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrescribedFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelRootSigns
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleCyclicCoefficientUniqueness
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalJointActionFreeAlgebra
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSubquotientCoefficientComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedCoefficientUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFiniteOrbitAveraging
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactInvariantFunctional
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalQuotientFunctional
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFunctionalNaturality
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalAmbientCoefficients
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientSphericalCoefficientUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesHaarCoefficients
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OddIntegralPolynomialIdentity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEvenSineKernels
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineActionPolynomialCoefficients
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCoefficientIntertwiner
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PolynomialSphericalReflection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactParameterDerivative
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCompactPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingManifoldDerivative
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactPrincipalSeriesAffine
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLine
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSineKernelReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRootConjugation
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompactRootIntegrals
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdentityIntertwinerCriterion
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIntertwinerDifferentiation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelIntertwinerCriterion
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootRotationDifferentiation
@@ -241,30 +186,22 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootGeometry
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootNilradical
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanRootKernelRotation
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAdjointInvariantSubspace
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootRotationSubspace
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalOtherPositiveKernelDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesCompactKernel
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAffineFamilyReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSimpleReflectionChambers
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleReflectionPermutations
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleQuarterRotationWord
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleReflectionWordInvariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedCartanParameterFactorization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FullSphericalCoveringComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.IdentityComponentSphericalCovering
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.IdentityComponentSphericalCoveringData
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompatibleCommonCover
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalRootData
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FullSphericalCoveringCoordinates
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverFullSphericalSeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootInducingDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootIntegralIntertwiner
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesSimpleReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSimpleReflection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricTorusMapComplementarySeries
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPositiveCartan
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SurjectiveSphericalType
   declarations:
     - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_half_iff_trivial_on_identityComponent
     - Langlands.RealCoveringGroups.exists_compactIdentity_lieAdjoint_mem_of_splitCartan
@@ -298,54 +235,33 @@ lean:
     - Langlands.RealCoveringGroups.exists_equiv_normalizedPrincipalSeries_openSubgroup
     - Langlands.RealCoveringGroups.exists_lieEquiv_complexified_openSubgroup
     - Langlands.RealCoveringGroups.exists_equiv_normalizedPrincipalSeries_commonLieAlgebra
-    - Langlands.RealCoveringGroups.exists_equiv_normalizedPrincipalSeries_identityComponent_of_cartan_components
     - Langlands.RealCoveringGroups.HasNormalizedPrincipalSeriesIdentityComponentRestriction
     - Langlands.RealCoveringGroups.hasNormalizedPrincipalSeriesIdentityComponentRestriction_of_cartan_components
     - Langlands.RealCoveringGroups.normalizedInducingRepresentation_comp_of_sq_eq_one
     - Langlands.RealCoveringGroups.isSimpleModule_restriction_of_simpleSubquotient
     - Langlands.RealCoveringGroups.isUnitarizableJointAction_iff_comp_finiteIndex
-    - Langlands.RealCoveringGroups.distinguished_subquotient_restriction
     - Langlands.RealCoveringGroups.hasDistinguishedJointTypeSubquotient_trivial_of_finrank_invariants_eq_one
     - Langlands.RealCoveringGroups.exists_equiv_spherical_subquotient_restriction
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_spherical_subquotient
-    - Langlands.RealCoveringGroups.exists_equiv_spherical_subquotients_of_intertwining_equiv
-    - Langlands.RealCoveringGroups.exists_equiv_spherical_subquotient_of_restriction_equiv
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_restriction_equiv
     - Langlands.RealCoveringGroups.exists_continuous_splitTorus_cartan_factors
     - Langlands.RealCoveringGroups.injective_splitTorus_lieGroupExp
     - Langlands.RealCoveringGroups.range_splitTorus_lieGroupExp
     - Langlands.RealCoveringGroups.exists_smooth_splitTorus_cartan_logarithm
     - Langlands.RealCoveringGroups.exists_original_splitCartan_logarithm
     - Langlands.RealCoveringGroups.cocharacterFiltration_specialization_mem_identityComponent_iff
-    - Langlands.RealCoveringGroups.exists_cocharacterFiltration_retraction_identityComponent
-    - Langlands.RealCoveringGroups.exists_original_filtration_inducing_factors
     - Langlands.RealCoveringGroups.retraction_of_splitTorus_factorization
     - Langlands.RealCoveringGroups.kernel_le_identityComponent_of_splitTorus_factorization
     - Langlands.RealCoveringGroups.exists_smooth_factors_of_discrete_cartan_retraction
     - Langlands.RealCoveringGroups.exists_smooth_factors_of_splitTorus_projection
-    - Langlands.RealCoveringGroups.exists_geometricBorel_inducing_factors
-    - Langlands.RealCoveringGroups.exists_geometricBorel_smooth_product_factors
     - Langlands.RealCoveringGroups.exists_geometricBorel_smooth_product_factors_with_cartan_retraction
-    - Langlands.RealCoveringGroups.exists_geometricBorel_principalSeries_identityComponent_equiv
     - Langlands.RealCoveringGroups.exists_compactIntersection_mul_identityComponent_of_meets_components
     - Langlands.RealCoveringGroups.HasScalarPrincipalSeriesComponentProperties
-    - Langlands.RealCoveringGroups.normalizedPrincipalSeries_component_character_properties
     - Langlands.RealCoveringGroups.hasScalarPrincipalSeriesComponentProperties_of_cartan_retraction
-    - Langlands.RealCoveringGroups.exists_geometricBorel_component_principalSeries_properties
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_trivial_of_restriction_equiv
     - Langlands.RealCoveringGroups.exists_compactRepresentation_of_trivial_on_ambientIdentityComponent
-    - Langlands.RealCoveringGroups.exists_normalizedPrincipalSeries_component_constituent_comparison
-    - Langlands.RealCoveringGroups.HasDistinguishedSubquotientRestrictionEquivalences
-    - Langlands.RealCoveringGroups.hasDistinguishedSubquotientRestrictionEquivalences_of_restriction_equiv
     - Langlands.RealCoveringGroups.HasSphericalDistinguishedPrincipalSeriesRestriction
     - Langlands.RealCoveringGroups.hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction
-    - Langlands.RealCoveringGroups.exists_geometricBorel_distinguished_principalSeries_restriction
-    - Langlands.RealCoveringGroups.exists_original_linear_principalSeries_restriction
     - Langlands.RealCoveringGroups.exists_real_complex_lieEquiv_openSubgroup
     - Langlands.RealCoveringGroups.exists_equiv_canonicalComponentPrincipalSeries
     - Langlands.RealCoveringGroups.exists_canonicalPrincipalSeriesRestriction_of_distinguished
-    - Langlands.RealCoveringGroups.exists_equiv_spherical_subquotients_of_surjective_intertwining_equiv
-    - Langlands.RealCoveringGroups.exists_equiv_spherical_subquotient_of_surjective_restriction_equiv
     - Langlands.RealCoveringGroups.HasDistinguishedSubquotientRestrictionComparison
     - Langlands.RealCoveringGroups.hasDistinguishedSubquotientRestrictionComparison_of_surjective_restriction_equiv
     - Langlands.RealCoveringGroups.invariants_comp_eq_of_surjective
@@ -355,7 +271,6 @@ lean:
     - Langlands.RealCoveringGroups.exists_canonicalDistinguishedRestriction_of_distinguished
     - Langlands.RealCoveringGroups.exists_canonicalComplementarySeries_eq_of_distinguished
     - Langlands.RealCoveringGroups.exists_original_splitLinear_root_data
-    - Langlands.RealCoveringGroups.exists_original_splitLinear_principalSeries_restriction
     - Langlands.RealCoveringGroups.exists_original_geometricBorel_principalSeries_restriction
     - Langlands.RealCoveringGroups.normalizedInducingRepresentation_comp_eq_of_cartan_maps
     - Langlands.RealCoveringGroups.exists_equiv_normalizedPrincipalSeries_pullback_of_cartan_maps
@@ -371,8 +286,6 @@ lean:
     - Langlands.RealCoveringGroups.compactSpace_comap_of_covering_finite_ker
     - Langlands.RealCoveringGroups.finite_comap_of_finite_ker
     - Langlands.RealCoveringGroups.exists_homeomorph_ker_comp_of_section
-    - Langlands.RealCoveringGroups.simplyConnectedSpace_ker_comp_of_section
-    - Langlands.RealCoveringGroups.locallyPathConnectedSpace_ker_comp_of_section
     - Langlands.RealCoveringGroups.exists_preimage_inducing_cartan_projection
     - Langlands.RealCoveringGroups.exists_homeomorph_splitTorus_projection_ker
     - Langlands.RealCoveringGroups.splitTorus_projection_ker_topology
@@ -380,25 +293,17 @@ lean:
     - Langlands.RealCoveringGroups.cocharacterFiltration_projection_ker_topology
     - Langlands.RealCoveringGroups.exists_original_filtration_inducing_factors_with_kernel_topology
     - Langlands.RealCoveringGroups.exists_geometricBorel_covering_inducing_factors
-    - Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_cartan_maps
-    - Langlands.RealCoveringGroups.exists_original_geometric_complementarySeries_prescribed_torus_maps
     - Langlands.RealCoveringGroups.cartanFixedPreimages_eq_of_original_factors_and_intertwining
     - Langlands.RealCoveringGroups.cartanForm_posDef_of_lieEquiv_intertwining
     - Langlands.RealCoveringGroups.center_sup_derived_toSubmodule_eq_top_of_lieEquiv
     - Langlands.RealCoveringGroups.centralizer_identity_transport_of_cartan_map
     - Langlands.RealCoveringGroups.commonBorel_logarithms_eq_through_original_base_cartan
-    - Langlands.RealCoveringGroups.commonBorel_original_logarithms_eq_in_cartan_coordinates
     - Langlands.RealCoveringGroups.commonBorel_original_projections_and_differential_image
-    - Langlands.RealCoveringGroups.commonCartan_coordinate_transition_eq
     - Langlands.RealCoveringGroups.commonCartan_inverseImages_eq
-    - Langlands.RealCoveringGroups.commonCartan_lifted_logarithms_eq
-    - Langlands.RealCoveringGroups.commonCartan_positiveRoot_images_eq
     - Langlands.RealCoveringGroups.compact_intertwiner_differentiatedInduction_compact_differential
     - Langlands.RealCoveringGroups.connectedSpace_covering_compact_of_original_factors
-    - Langlands.RealCoveringGroups.contDiff_matrix_det
     - Langlands.RealCoveringGroups.contMDiff_units_map_and_differential
     - Langlands.RealCoveringGroups.continuousLinearMap_exp_apply_mem_of_invariant
-    - Langlands.RealCoveringGroups.continuous_deriv_rootRotation_scalar
     - Langlands.RealCoveringGroups.coveringPreimage_subtype_smooth_and_differential_range
     - Langlands.RealCoveringGroups.coveringPreimages_eq_of_connected_and_differential_preimages_eq
     - Langlands.RealCoveringGroups.derivedCartanProperties_transport
@@ -412,15 +317,10 @@ lean:
     - Langlands.RealCoveringGroups.evenSineKernel_mass_pos
     - Langlands.RealCoveringGroups.evenSineKernel_root_integral
     - Langlands.RealCoveringGroups.existsUnique_linearEquiv_of_equal_normalized_cyclic_coefficients
-    - Langlands.RealCoveringGroups.existsUnique_normalized_compactInvariant_functional
-    - Langlands.RealCoveringGroups.existsUnique_normalized_functional_original_spherical_subquotient
     - Langlands.RealCoveringGroups.exists_compactIdentity_lieAdjoint_maps_splitCartan
     - Langlands.RealCoveringGroups.exists_compactIdentity_lieAdjoint_maps_splitCartan_of_regular
-    - Langlands.RealCoveringGroups.exists_compactInvariant_functional_with_haar_formula
     - Langlands.RealCoveringGroups.exists_compactNormalizer_positive_translate_of_trace_root_data
     - Langlands.RealCoveringGroups.exists_compact_evenSineKernel_intertwiner
-    - Langlands.RealCoveringGroups.exists_compact_fixed_mean_preserving_invariant_functionals
-    - Langlands.RealCoveringGroups.exists_compact_fixed_mean_of_continuous_orbit
     - Langlands.RealCoveringGroups.exists_compact_realNormalizer_action
     - Langlands.RealCoveringGroups.exists_componentCartan_projection_with_kernel_topology
     - Langlands.RealCoveringGroups.cartanRetraction_mem_identityComponent_of_connected_kernel
@@ -432,6 +332,7 @@ lean:
     - Langlands.RealCoveringGroups.exists_equiv_original_subquotients_of_equal_cyclic_coefficients
     - Langlands.RealCoveringGroups.exists_equiv_sphericalPrincipalSeries_of_equal_logarithms
     - Langlands.RealCoveringGroups.exists_equiv_spherical_subquotients_of_surjective_comparison
+    - Langlands.RealCoveringGroups.exists_type_and_fixed_vector_of_trivial_multiplicity_one
     - Langlands.RealCoveringGroups.exists_finite_connected_graph_central_coverings
     - Langlands.RealCoveringGroups.exists_finite_spanning_smooth_irreducible_summands
     - Langlands.RealCoveringGroups.exists_full_sphericalComplementarySeries_identityComponent_covering
@@ -448,22 +349,16 @@ lean:
     - Langlands.RealCoveringGroups.exists_normalizedPrincipalSeries_covering_of_positiveCartan
     - Langlands.RealCoveringGroups.exists_opposite_root_of_cartan_negation
     - Langlands.RealCoveringGroups.exists_original_algebraic_cartan_realization
-    - Langlands.RealCoveringGroups.exists_original_algebraic_identityComponents_finite_common_cover
     - Langlands.RealCoveringGroups.exists_original_cartan_coordinates_of_torus_differential
     - Langlands.RealCoveringGroups.exists_original_cartan_identityComponents_finite_common_cover
-    - Langlands.RealCoveringGroups.exists_original_common_compact_principalSeries_realization
     - Langlands.RealCoveringGroups.exists_original_compactIdentity_normalizer_matching_positive_system
     - Langlands.RealCoveringGroups.exists_original_compactIdentity_normalizer_positive_translate
-    - Langlands.RealCoveringGroups.exists_original_compact_corrected_positive_cartan_equivalence
-    - Langlands.RealCoveringGroups.exists_original_compatible_finite_common_cover
     - Langlands.RealCoveringGroups.exists_original_faithful_cartan_complex_representation
     - Langlands.RealCoveringGroups.exists_original_finite_common_cover_preserving_cartan
-    - Langlands.RealCoveringGroups.exists_original_geometric_compatible_common_cover
     - Langlands.RealCoveringGroups.exists_original_geometric_simple_reflection_unitarity
     - Langlands.RealCoveringGroups.exists_original_geometric_spherical_data
     - Langlands.RealCoveringGroups.exists_original_geometric_spherical_root_data
-    - Langlands.RealCoveringGroups.exists_original_inner_conjugates_cartanInvolutions_fixing_product
-    - Langlands.RealCoveringGroups.exists_original_inner_conjugates_cartanInvolutions_on_ideal
+    - Langlands.RealCoveringGroups.exists_cartan_conjugator_fixing_product
     - Langlands.RealCoveringGroups.exists_original_inner_conjugates_reductive_cartanInvolutions
     - Langlands.RealCoveringGroups.exists_original_inner_conjugates_reductive_cartanInvolutions_fixing_common_negative
     - Langlands.RealCoveringGroups.exists_original_irreducible_matrix_family
@@ -471,36 +366,29 @@ lean:
     - Langlands.RealCoveringGroups.exists_original_localLieEquiv_intertwining_fixing_common_negative
     - Langlands.RealCoveringGroups.exists_original_localLieEquiv_matching_cartan
     - Langlands.RealCoveringGroups.exists_original_positive_regular_direction
-    - Langlands.RealCoveringGroups.exists_original_principalSeries_compact_kernel
     - Langlands.RealCoveringGroups.exists_original_rootEquiv_of_cartan_map
     - Langlands.RealCoveringGroups.exists_original_simple_quarter_rotation_positive_word
     - Langlands.RealCoveringGroups.exists_original_simple_reflection_permutation_data
     - Langlands.RealCoveringGroups.exists_original_simple_root_integral_lie_intertwiner
     - Langlands.RealCoveringGroups.exists_original_simple_roots_halfSum_and_strings
-    - Langlands.RealCoveringGroups.exists_original_sphericalPrincipalSeries_vector_and_haar_functional
-    - Langlands.RealCoveringGroups.exists_original_splitLinear_compact_root_integrals
     - Langlands.RealCoveringGroups.exists_original_splitTorus_positiveCartan
     - Langlands.RealCoveringGroups.exists_polynomial_cyclic_coefficient_of_affine_generators
     - Langlands.RealCoveringGroups.exists_positiveCartan_openSubgroup_coordinates
     - Langlands.RealCoveringGroups.exists_positive_coroot_trace_functional
     - Langlands.RealCoveringGroups.exists_positive_eigenbasis_cartanProduct
     - Langlands.RealCoveringGroups.exists_positive_translate_of_compact_reflections
-    - Langlands.RealCoveringGroups.exists_positive_translate_of_compact_root_permutations
     - Langlands.RealCoveringGroups.exists_real_matrix_trace_factorization_of_central_scalars
-    - Langlands.RealCoveringGroups.exists_real_scalar_central_action_of_irreducible_and_symmetric
     - Langlands.RealCoveringGroups.exists_real_scalar_original_central_subrepresentation
     - Langlands.RealCoveringGroups.exists_real_trace_factorization_of_central_scalars
     - Langlands.RealCoveringGroups.exists_rootBase_of_regular_real_functional
     - Langlands.RealCoveringGroups.exists_scalar_central_action_of_irreducible_complexification
     - Langlands.RealCoveringGroups.exists_simple_reflection_word_positive
-    - Langlands.RealCoveringGroups.exists_smooth_irreducible_decomposition_of_adjoint_range
     - Langlands.RealCoveringGroups.exists_smooth_kFinite_compact_convolution
     - Langlands.RealCoveringGroups.exists_smooth_matrix_realizing_original_finite_representation
     - Langlands.RealCoveringGroups.exists_sphericalComplementarySeries_covering_preimage_eq_of_positiveCartan
     - Langlands.RealCoveringGroups.exists_sphericalPrincipalSeries_covering_comparison_of_positiveCartan
     - Langlands.RealCoveringGroups.exponent_two_character_torus_exp_eq_one
     - Langlands.RealCoveringGroups.finiteCovering_identityComponent_isProperMap
-    - Langlands.RealCoveringGroups.finiteKernelCovering_isProperMap
     - Langlands.RealCoveringGroups.finiteRepresentationDifferential_comp_hom
     - Langlands.RealCoveringGroups.finiteRepresentationDifferential_jointly_faithful_of_spanning_summands
     - Langlands.RealCoveringGroups.finiteRepresentationDifferential_natural_of_intertwining
@@ -510,7 +398,6 @@ lean:
     - Langlands.RealCoveringGroups.finite_components_of_finite_character_connected_kernel
     - Langlands.RealCoveringGroups.exists_geometricBorel_lieGroup_and_finite_components
     - Langlands.RealCoveringGroups.finite_components_original_borel_preimage
-    - Langlands.RealCoveringGroups.finite_subgroup_comap_of_finite_kernel
     - Langlands.RealCoveringGroups.finite_subgroup_of_scalar_actions_and_det_eq_one
     - Langlands.RealCoveringGroups.freeAlgebra_intertwining_of_original_generators
     - Langlands.RealCoveringGroups.freeAlgebra_original_jointAction_apply
@@ -518,17 +405,11 @@ lean:
     - Langlands.RealCoveringGroups.full_sphericalComplementarySeries_eq_of_common_cover_logarithms
     - Langlands.RealCoveringGroups.geometricBorel_contraction_criterion_of_original_filtration
     - Langlands.RealCoveringGroups.geometricBorel_contraction_criterion_of_positiveRootImage
-    - Langlands.RealCoveringGroups.hasDerivAt_evenSineKernel_cartan_primitive
-    - Langlands.RealCoveringGroups.hasDerivAt_evenSineKernel_root_primitive
     - Langlands.RealCoveringGroups.hasDerivAt_matrix_det_of_one
-    - Langlands.RealCoveringGroups.hasDerivAt_normalized_exponential_affine_parameter
     - Langlands.RealCoveringGroups.hasDistinguishedJointTypeSubquotient_trivial_iff_of_surjective_intertwining_equiv
-    - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_trivial_iff_of_linearEquiv
     - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_trivial_iff_of_semilinearEquiv
-    - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_trivial_of_linearEquiv
     - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_trivial_of_semilinearEquiv
     - Langlands.RealCoveringGroups.hasFDerivAt_matrix_det_one
-    - Langlands.RealCoveringGroups.identityComponent_contraction_criterion
     - Langlands.RealCoveringGroups.identityComponent_covering_ambient_properties
     - Langlands.RealCoveringGroups.isClosed_realLieSubalgebraNormalizer
     - Langlands.RealCoveringGroups.isCompact_closure_image_iff_of_isProperMap
@@ -538,8 +419,6 @@ lean:
     - Langlands.RealCoveringGroups.isSemisimpleRepresentation_of_adjoint_range
     - Langlands.RealCoveringGroups.isSimpleModule_comp_surjective_algHom
     - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_of_injective_intertwining
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_equal_ambient_coefficients
-    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_equal_cyclic_coefficients
     - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_surjective_real_intertwining_equiv
     - Langlands.RealCoveringGroups.ker_eq_of_vanishes_on_complement_and_separates
     - Langlands.RealCoveringGroups.lieEquiv_shiftedAdjoint_pow
@@ -561,23 +440,18 @@ lean:
     - Langlands.RealCoveringGroups.mem_realLieSubalgebraNormalizer_iff
     - Langlands.RealCoveringGroups.normalizedInducingRepresentation_trivial_eq_of_logarithms
     - Langlands.RealCoveringGroups.normalizedPrincipalSeries_spherical_properties_of_global_factors
-    - Langlands.RealCoveringGroups.normalized_compactInvariant_functional_comp_equivariant
     - Langlands.RealCoveringGroups.normalized_exponential_mfderiv_affine
     - Langlands.RealCoveringGroups.normalized_exponential_mfderiv_three_parameters
-    - Langlands.RealCoveringGroups.normalized_exponential_parameter_deriv_affine
     - Langlands.RealCoveringGroups.oneParameter_complex_eq_exp_of_hasDerivAt_zero
     - Langlands.RealCoveringGroups.originalBorel_vectorCharacters_eq_of_cartan_differentials
     - Langlands.RealCoveringGroups.original_Borel_logarithm_normalized_upper_eq_zero
     - Langlands.RealCoveringGroups.original_action_eq_of_spanning_summand_actions
     - Langlands.RealCoveringGroups.original_commonBorel_logarithms_eq_of_finite_cover
-    - Langlands.RealCoveringGroups.original_compactPrincipalSeries_lieAction_affine
     - Langlands.RealCoveringGroups.original_compact_rootRotation_signed_conjugation
-    - Langlands.RealCoveringGroups.original_family_reflection_unitarity_of_affine_compact_realization
     - Langlands.RealCoveringGroups.original_finite_pullback_differential_properties
     - Langlands.RealCoveringGroups.original_hermitian_identityComponent_properties
     - Langlands.RealCoveringGroups.original_lieAdjoint_exp_eq_operatorExp
     - Langlands.RealCoveringGroups.original_lieAdjoint_exp_mem_of_bracket_invariant
-    - Langlands.RealCoveringGroups.original_logarithm_global_factor_zero_on_compact
     - Langlands.RealCoveringGroups.original_logarithm_mfderiv_on_full_cartan
     - Langlands.RealCoveringGroups.original_normalizedInducing_left_differential
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_borel_identity_value
@@ -586,26 +460,20 @@ lean:
     - Langlands.RealCoveringGroups.original_normalizedPrincipalSeries_simple_reflection_unitarity
     - Langlands.RealCoveringGroups.original_normalizedRootHom_lower_weight
     - Langlands.RealCoveringGroups.original_normalized_root_cartan_pairing_two
-    - Langlands.RealCoveringGroups.original_principalSeries_evenSineKernel_cartan_and_upper
-    - Langlands.RealCoveringGroups.original_principalSeries_evenSineKernel_other_positive_eq_zero
     - Langlands.RealCoveringGroups.original_principalSeries_weightedKernel_other_positive_eq_zero
     - Langlands.RealCoveringGroups.original_rootRotation_fixes_cartan_root_kernel
     - Langlands.RealCoveringGroups.original_rootRotation_lieAdjoint_cartan_and_upper
     - Langlands.RealCoveringGroups.original_simple_rootRotation_preserves_other_positive_root_sum
     - Langlands.RealCoveringGroups.original_simple_root_generator_preserves_other_positive_root_sum
     - Langlands.RealCoveringGroups.original_simple_root_normalized_parameter_coordinates
-    - Langlands.RealCoveringGroups.original_sphericalSubquotient_coefficients_eq_ambient
     - Langlands.RealCoveringGroups.original_torus_section_logarithm
     - Langlands.RealCoveringGroups.parameter_predicate_invariant_linear_word
     - Langlands.RealCoveringGroups.parameter_predicate_invariant_original_coroot_word
     - Langlands.RealCoveringGroups.polynomial_eq_of_eval_positive_odd_eq
     - Langlands.RealCoveringGroups.positiveCartan_range_le_connectedComponent
-    - Langlands.RealCoveringGroups.positiveRootSpaceSum_comap_of_lieEquiv
     - Langlands.RealCoveringGroups.positiveRootSpaceSum_eq_of_root_signs
-    - Langlands.RealCoveringGroups.positiveRootSpaceSum_map_of_lieEquiv
     - Langlands.RealCoveringGroups.positive_root_add_simple_other
     - Langlands.RealCoveringGroups.positive_root_finset_eq_image_of_original_cartan_equivalence
-    - Langlands.RealCoveringGroups.positive_root_signs_of_mapped_borelLieImage
     - Langlands.RealCoveringGroups.positive_root_signs_of_positiveRootSpaceSum_eq
     - Langlands.RealCoveringGroups.positive_root_sub_simple_other
     - Langlands.RealCoveringGroups.prescribed_cartan_parameter_preimage_eq_of_target_invariance
@@ -630,12 +498,8 @@ lean:
     - Langlands.RealCoveringGroups.smooth_vectorCharacter_eq_of_mfderiv_eq
     - Langlands.RealCoveringGroups.sphericalComplementarySeries_eq_of_equal_subgroups_and_logarithms
     - Langlands.RealCoveringGroups.sphericalComplementarySeries_preimage_eq_of_equal_logarithms
-    - Langlands.RealCoveringGroups.spherical_coefficients_eq_of_nonzero_spherical_intertwiner
-    - Langlands.RealCoveringGroups.spherical_coefficients_reflection_eq_of_affine_generators_and_integral_intertwiners
     - Langlands.RealCoveringGroups.splitTorus_lieGroupExp_add
-    - Langlands.RealCoveringGroups.subgroupPreimages_eq_of_original_contraction_criteria
     - Langlands.RealCoveringGroups.subgroupPreimages_eq_of_proper_contraction_criteria
-    - Langlands.RealCoveringGroups.subgroup_contraction_criterion_comap_of_isProperMap
     - Langlands.RealCoveringGroups.subgroup_contraction_criterion_of_original_matrix_filtration
     - Langlands.RealCoveringGroups.trace_coroot_eq_positive_multiple_root
     - Langlands.RealCoveringGroups.trace_eq_zero_of_mem_derivedSeries_one
@@ -643,8 +507,12 @@ lean:
     - Langlands.RealCoveringGroups.vectorCharacter_eq_of_equal_on_exponentials_of_finite_components
     - Langlands.RealCoveringGroups.vectorCharacter_eq_of_finiteIndex_eqOn
     - Langlands.RealCoveringGroups.vectorCharacter_lieGroupExp_eq_mfderiv
-    - Langlands.RealCoveringGroups.vectorCharacter_mfderiv_adjoint_invariant
     - Langlands.RealCoveringGroups.vectorCharacter_mfderiv_lie_eq_zero
+    - Langlands.RealCoveringGroups.logarithm_compact_restriction_eq_one
+    - Langlands.RealCoveringGroups.exists_lifted_splitTorus_exponential
+    - Langlands.RealCoveringGroups.original_compact_rootRotation_signed_projected_conjugation
+    - Langlands.RealCoveringGroups.exists_linearEquiv_trivial_intertwiningMap_comp_of_surjective
+    - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_trivial_comp_iff_of_surjective
 verification:
   statement: accepted
   proof: accepted
@@ -2495,6 +2363,12 @@ extension proposition above constructs \(\mu\) from each original
 inducing parameter.
 \(\square\)
 
+The [restriction of the principal series](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricBorelPrincipalSeries.lean) and
+[restriction of the distinguished constituent](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricBorelDistinguishedRestriction.lean)
+were proved separately in the earlier edition. The general restriction
+theorem for a Cartan retraction applies to both with the same inducing
+maps.
+
 **Corollary (the original coroot-character family).** Let \(\mathbf G\)
 be a smooth geometrically connected affine real algebraic group. Let
 \(\mathbf B\) be a smooth geometrically connected closed subgroup whose
@@ -2583,12 +2457,19 @@ nilpotent generator. Cartan compatibility gives
 \]
 Thus \(y_\alpha\) belongs to the opposite root eigenspace, and hence to
 the opposite generalized root space. Each normalized differential is
-nonzero, so its integrated homomorphism cannot be trivial. All hypotheses
-of the geometric Borel corollary therefore hold for the original data.
-Apply that corollary to each original \(\delta\). The equality between
+nonzero, so its integrated homomorphism cannot be trivial. The geometric Borel factorization thus gives the retraction
+and the split logarithm. For each $\delta$ under consideration, the endpoint
+criterion gives triviality on $M\cap G^0$. Extend $\delta$ to a character
+$\mu$ of $K$ trivial on $K\cap G^0$ by the component quotient. The restriction
+theorem for the Cartan retraction applies to $\mu$ at every parameter, with
+the same retraction and logarithm. The equality between
 the compact component kernel and \(K^0\), proved by the original compact
 component theorem, also makes \(\mu\) trivial on \(K^0\).
 \(\square\)
+
+The [earlier proof with prescribed charts](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLinearPrincipalSeriesRestriction.lean) treats the original
+linear family separately. The proof here uses the charts and root data
+supplied by the geometric Borel hypotheses.
 
 **Proposition.** Let \(K\) be a group, let \(H\) be a normal subgroup
 of finite index, and give \(H\) the structure of a compact Hausdorff
@@ -2815,31 +2696,23 @@ using its actual compact and finite Cartan subgroups and its own real
 inclusion differential. Both distinguished constituents exist. Their
 unitarizability predicates agree for the original compact and real Lie
 actions, and one fixed restricted projection gives equality of the literal
-complementary-series parameter sets. The remaining obligation is the
-local-isomorphism comparison through the common finite central cover,
-with the originally prescribed full-Cartan parameter map.
+complementary-series parameter sets.
 
-The original split-linear root construction, Borel regularity and Borel
-closedness are checked. The original root characters, coroots, integrations
-and rotations are constructed on one actual compact Lie structure, including
-the case of an empty root system and retaining the full split centre.
-Surjective pullback identifies the original equivariant-function spaces,
-preserves and reflects smoothness and compact finiteness, and intertwines
-the actual complexified infinitesimal actions. The actual real covering
-differential and its complexification are Lie equivalences. The finite-kernel
-centralizer comparison is also checked. The combined original-group application is now checked in
-`exists_original_splitLinear_principalSeries_restriction`. The corollary
-`exists_original_geometricBorel_principalSeries_restriction` supplies the
-derived Borel closedness proof, so the entire conclusion follows from the
-original geometric Borel hypotheses. The compact extension and restricted
-finite projection are fixed uniformly in all parameters. Both principal-series
-and distinguished restriction and literal complementary-series equality
-use the original functions, subgroups and real infinitesimal actions.
+The proof of `exists_original_geometricBorel_principalSeries_restriction`
+derives closedness, smoothness and geometric connectedness of the Borel
+subgroup from the geometric Borel hypothesis. It constructs the coroots,
+their rotations and their characters for one compact subgroup. This
+construction includes the case of an empty root system and retains the
+full split centre. For a fixed Cartan type the compact extension and
+the restricted projection are independent of the induction parameter.
+Surjective pullback preserves and reflects compact finiteness and
+intertwines the complexified infinitesimal actions. The restriction of
+the principal series and its distinguished constituent therefore gives
+equality of the complementary-series parameter sets.
+
 The normalized inducing-character pullback, including the parameter and
 positive-root half-sum, is also checked for the commuting actual Cartan maps.
 The representation category is fixed as algebraic $(\mathfrak g,K)$-modules.
-The full original finite central-cover construction, constituent and
-unitarity comparisons remain under verification.
 
 **Proposition (normalization under the Cartan maps).** Let
 \(B,\widehat B,M,\widehat M\) be groups and let
@@ -3135,10 +3008,7 @@ application are checked. The latter retains the original positive-root
 inclusion differential and gives a lifted Cartan retraction on the actual
 inverse-image subgroups under every ambient covering. No connectedness or
 simple-connectedness hypothesis on the inducing kernel is added. The
-full split centre and empty root system are retained. The split logarithm
-under the actual covering differential, the distinguished spherical
-constituents and their real invariant forms, and the common-cover
-local-isomorphism application remain to be completed.
+full split centre and empty root system are retained.
 
 **Proposition (the lifted positive split Cartan).** Let \(T\) be the real
 point group of a split real algebraic torus, let \(G\) and \(\widehat G\)
@@ -3976,10 +3846,6 @@ then $f=g$.
 **Proof.** The identity component is generated by its one-parameter
 subgroups. The two characters therefore agree on $B^\circ$. Since
 $[B:B^\circ]$ is finite, the preceding lemma applies. $\square$
-
-The Lean proofs corresponding to these last statements are drafts.
-All remaining assertions in the selected algebraic category now have
-complete proof drafts, and coordinated verification is underway.
 
 **Proposition (compact conjugacy of split Cartans for a fixed involution).**
 Let $G$ be a finite-dimensional real Lie group with a smooth Cartan
@@ -6087,208 +5953,6 @@ intertwining identities. Its remaining properties are those of the
 cyclic-coefficient theorem. $\square$
 
 
-**Corollary (distinguished unitarity from the original coefficients).**
-Suppose the two original joint actions have distinguished spherical
-constituents, represented by the original simple quotients $P/N$ and
-$S/T$. Let $f:\mathbb C\to P/N$ and $f':\mathbb C\to S/T$ be their
-nonzero original trivial-type intertwiners. Normalize complex linear
-functionals $\ell_1,\ell_2$ by
-$\ell_1(f(1))=\ell_2(f'(1))=1$. If their original cyclic coefficients
-over $R$ agree, the two distinguished constituents are unitarizable
-simultaneously.
-
-**Proof.** The preceding proposition gives an isomorphism of the
-original quotient spaces intertwining the compact and complex Lie
-actions. Its identity on each element $1\otimes X$, with $X$ in the
-original real Lie algebra, gives the real infinitesimal intertwining
-identity. Pullback by this complex linear isomorphism preserves the
-positivity, Hermitian symmetry, compact invariance and real infinitesimal
-invariance of the original form. Apply the original independence of the
-distinguished quotient representative on both sides. $\square$
-
-
-**Lemma (the compact mean in the original representation).**
-Let $K$ be a compact real Lie group, and let $\rho$ be a smooth locally
-finite complex representation on $V$. For every $x\in V$, there exists
-$a\in V^K$ such that $\ell(a)=\ell(x)$ for every $K$-invariant complex
-linear functional $\ell:V\to\mathbb C$.
-
-**Proof.** Choose a finite-dimensional smooth invariant subspace
-$S\subseteq V$ containing $x$. Let $dk$ be Haar measure of total mass
-one, and form
-$$
-a_S=\int_K\rho|_S(k)x\,dk\in S.
-$$
-The integrand is continuous, so the integral exists in the
-finite-dimensional space $S$. For every $g\in K$, continuity of the
-linear map $\rho|_S(g)$ and left invariance of Haar measure give
-$$
-\rho|_S(g)a_S=\int_K\rho|_S(gk)x\,dk=a_S.
-$$
-Thus the image $a$ of $a_S$ in the original $V$ belongs to $V^K$.
-The restriction of any complex linear $\ell$ to $S$ is continuous.
-If $\ell$ is $K$-invariant, then
-$$
-\ell(a)=\int_K\ell(\rho(k)x)\,dk=\int_K\ell(x)\,dk=\ell(x).
-$$
-This proves the assertion on the original vector space. $\square$
-
-
-**Definition.** A complex linear functional $\ell:V\to\mathbb C$ is
-$K$-invariant if $\ell(\rho(k)x)=\ell(x)$ for every $k\in K$ and
-$x\in V$.
-
-**Proposition (the normalized compact-invariant functional).**
-Let $\rho$ be a smooth locally finite complex representation of a
-compact real Lie group $K$. Suppose that $\dim_{\mathbb C}V^K=1$,
-and fix $0\ne v\in V^K$. There is a unique $K$-invariant complex
-linear functional $\ell:V\to\mathbb C$ satisfying $\ell(v)=1$.
-
-**Proof.** Choose a complex linear functional $\ell_0$ with
-$\ell_0(v)=1$, and let $dk$ be normalized Haar measure. Define
-$$
-\ell(x)=\int_K\ell_0(\rho(k^{-1})x)\,dk.
-$$
-For every $x$, the scalar integrand is continuous: restrict to an
-original finite-dimensional smooth invariant subspace containing $x$,
-where every linear functional is continuous. The scalar integral
-therefore exists, and linearity of integration proves complex
-linearity of $\ell$. For $g\in K$, the substitution $k\mapsto g^{-1}k$
-and left invariance of Haar measure give
-$\ell(\rho(g)x)=\ell(x)$. Since $v$ is fixed, $\ell(v)=1$.
-
-For uniqueness, let $\ell_1,\ell_2$ be two such functionals and fix
-$x\in V$. By the preceding lemma, there is $a\in V^K$ with
-$\ell_i(a)=\ell_i(x)$ for both $i$. Write $a=cv$ using the prescribed
-one-dimensional fixed line. Then
-$\ell_1(x)=c=\ell_2(x)$. Since $x$ was arbitrary, the two original
-functionals agree. $\square$
-
-
-**Corollary (the normalized functional on the original spherical quotient).**
-Let the original compact action on $V$ be smooth locally finite, with
-$\dim V^K=1$. Let $P/N$ be any original subquotient of the joint action
-algebra containing a nonzero trivial-type intertwiner
-$f:\mathbb C\to P/N$. On this actual quotient there is a unique
-$K$-invariant complex linear functional $\ell$ with $\ell(f(1))=1$.
-
-**Proof.** The original inclusion and quotient maps are compact
-intertwiners, so smooth local finiteness passes to $P$ and then to
-$P/N$. The vector $f(1)$ is fixed and nonzero: if $f(1)=0$, complex
-linearity gives $f(c)=cf(1)=0$ for every $c$, contradicting $f\ne0$.
-Exactness of compact invariants, applied to these same maps, gives
-$\dim(P/N)^K=1$ from the original ambient dimension and this nonzero
-fixed vector. Apply the preceding proposition on this actual original
-quotient. $\square$
-
-
-**Proposition (naturality with the original normalization factor).**
-Let $F:V\to W$ be a $K$-equivariant complex linear map. Suppose the
-original representation on $V$ is smooth locally finite, with
-$\dim V^K=1$, and fix $0\ne v\in V^K$. Let $\ell_V,\ell_W$ be
-original $K$-invariant complex linear functionals such that
-$\ell_V(v)=c\ne0$ and $\ell_W(Fv)=1$. Then
-$$
-\ell_W\circ F=c^{-1}\ell_V.
-$$
-
-**Proof.** Both sides are $K$-invariant complex linear functionals on
-the original source representation, and both have value one at $v$.
-The uniqueness theorem gives their equality. $\square$
-
-
-**Theorem (the original quotient coefficient computed in the ambient representation).**
-Let the original compact action on $V$ be smooth locally finite, with
-$\dim V^K=1$, and let $A$ be its original joint action algebra. Fix
-$0\ne v\in V^K$. Let $P/N$ be an original subquotient carrying a
-nonzero original trivial-type intertwiner $f:\mathbb C\to P/N$.
-Let $\ell_V$ and $\ell_Q$ be original compact-invariant functionals
-normalized by $\ell_V(v)=\ell_Q(f(1))=1$. Then
-$$
-\ell_Q(a f(1))=\ell_V(av)\qquad\text{for every }a\in A.
-$$
-
-**Proof.** Compact exactness lifts $f$ through the original quotient
-map $q:P\to P/N$ to a compact intertwiner $\widetilde f:\mathbb C\to P$.
-Put $p=\widetilde f(1)$. Then $q(p)=f(1)\ne0$, so both $p$ and its
-image in $V$ are nonzero fixed vectors. Since $V^K=\mathbb Cv$, that
-image is $cv$ for some $c\ne0$. The inclusion into $V$ and the
-nonzero fixed vector also give $\dim P^K=1$.
-
-The restriction of $\ell_V$ to $P$ has value $c$ at $p$, whereas
-$\ell_Q\circ q$ has value one there. Naturality therefore gives
-$\ell_Q\circ q=c^{-1}\ell_V|_P$. Since both original maps are
-$A$-linear, for every $a\in A$,
-$$
-\ell_Q(af(1))=\ell_Q(q(ap))
- =c^{-1}\ell_V(ap)
- =c^{-1}\ell_V(a(cv))=\ell_V(av).
-$$
-All coefficients are thus computed on the original ambient carrier.
-$\square$
-
-
-**Theorem (distinguished unitarity from the ambient spherical coefficients).**
-Let $(\rho,\sigma)$ and $(\pi,\tau)$ be two original joint actions of
-the same compact real Lie group and complexified real Lie algebra.
-Suppose their compact actions are smooth locally finite and their fixed
-spaces are one-dimensional. Choose nonzero fixed vectors $v,w$ and
-compact-invariant functionals $\ell_V,\ell_W$ normalized at those
-vectors. If their original ambient coefficients satisfy
-$$
-\ell_V(q_{\rho,\sigma}(r)v)
- =\ell_W(q_{\pi,\tau}(r)w)\qquad(r\in R),
-$$
-their original distinguished spherical constituents are unitarizable
-simultaneously.
-
-**Proof.** The original fixed-space and smooth local finiteness theorems
-give both distinguished spherical constituents. Choose their actual
-original simple quotient representatives and nonzero trivial-type
-intertwiners. The normalized quotient functionals exist uniquely by
-the preceding results. The ambient coefficient formula identifies their
-coefficients with the two displayed original ambient coefficients.
-Consequently the actual quotient coefficients agree. Apply the original
-quotient coefficient comparison and transport the invariant positive
-Hermitian form along its original compact and real Lie equivalence.
-$\square$
-
-
-**Theorem (the original spherical vector and its Haar coefficient).**
-For the original normalized spherical principal series $I(\nu)$,
-retain its original inducing retraction and logarithm and its original
-smooth factors $G=BK$. There is a unique compact-fixed inducing
-function $v_\nu$ with $v_\nu(1)=1$. There is a compact-invariant
-complex linear functional $\ell_\nu$ normalized by
-$\ell_\nu(v_\nu)=1$ and given, on the original inducing functions, by
-$$
-\ell_\nu(f)=\int_K f(k^{-1})\,dk,
-$$
-where $dk$ is normalized Haar measure. For every operator $a$ in the
-original joint action algebra, its ambient spherical coefficient is
-therefore
-$$
-\ell_\nu(av_\nu)=\int_K(av_\nu)(k^{-1})\,dk.
-$$
-The construction applies to every complex inducing parameter.
-
-**Proof.** The original global-factor theorem gives smooth local
-finiteness, a one-dimensional fixed space and the original distinguished
-spherical constituent. If a compact-fixed inducing function vanishes
-at the identity, compact invariance makes it vanish on $K$.
-Its original covariance and $G=BK$ make it vanish on $G$.
-Thus evaluation at the identity is injective on the original fixed line.
-A nonzero vector on that line has nonzero value there, so scaling gives
-the unique $v_\nu$ with the stated normalization.
-
-Apply the explicit Haar-average theorem to the original evaluation
-functional $f\mapsto f(1)$. Right translation by $k^{-1}$ evaluates at
-$k^{-1}$, giving exactly the displayed integral on the original
-inducing functions. It is normalized because $v_\nu$ is compact fixed
-and has value one at the identity. Substitute $av_\nu$ for $f$ to
-obtain the coefficient formula. $\square$
-
-
 **Lemma (extension from all positive odd integral parameters).**
 Let $p,q\in\mathbb C[z]$. If $p(2n+1)=q(2n+1)$ for every
 $n\in\mathbb N$, then $p=q$. Consequently, if two complex-valued
@@ -6365,51 +6029,23 @@ $$
 which is the required complex polynomial. $\square$
 
 
-**Proposition (coefficient equality from a nonzero spherical intertwiner).**
-Let $(\rho,\sigma)$ and $(\pi,\tau)$ be two original joint actions.
-Assume the source compact representation is smooth locally finite with
-one-dimensional fixed space. Let $v,w$ be original nonzero fixed
-vectors with normalized invariant functionals $\ell_V,\ell_W$.
-Suppose $T:V\to W$ intertwines the original compact and complex Lie
-actions and $Tv=cw$ for some $c\ne0$. Then for every element $r$ of
-the original common free algebra,
-$$
-\ell_V(q_{\rho,\sigma}(r)v)
- =\ell_W(q_{\pi,\tau}(r)w).
-$$
+**Lemma (intertwining of words).** Let $T\colon V_1\to V_2$ be a linear map
+intertwining two actions of $K$ and two actions of $\mathfrak g$.
+Let $q_j$ be the algebra homomorphism from the free algebra on
+$K\sqcup\mathfrak g$ to the joint action algebra on $V_j$ determined by
+the two actions. Then $Tq_1(a)=q_2(a)T$ for every $a$ in the free algebra.
 
-**Proof.** Intertwining of the generators implies
-$Tq_{\rho,\sigma}(r)=q_{\pi,\tau}(r)T$ by free-algebra induction.
-The functional $c^{-1}\ell_W\circ T$ is compact invariant and has
-value one at $v$, so uniqueness gives
-$c^{-1}\ell_W\circ T=\ell_V$. Therefore
-$$
-\ell_V(q_{\rho,\sigma}(r)v)
- =c^{-1}\ell_W(q_{\pi,\tau}(r)Tv)
- =\ell_W(q_{\pi,\tau}(r)w).
-$$
-No invertibility of $T$ is used. $\square$
+**Proof.** The set of $a$ satisfying the identity contains each generator
+by hypothesis and the scalars by linearity of $T$. It is closed under
+addition and multiplication, hence is the whole algebra. $\square$
 
+## Application
 
-**Theorem (reflection identity from the integral-parameter intertwiners).**
-Let the compact action $\rho$, its smooth locally finite carrier $V$,
-its nonzero fixed vector $v$ and its normalized invariant functional
-$\ell$ be fixed, with $\dim V^K=1$. Suppose that the original complex
-Lie action at parameter $z$ is affine on every generator. For every
-$n\in\mathbb N$, suppose there is an original compact and Lie
-intertwiner from the action at $2n+1$ to the action at $-(2n+1)$
-carrying $v$ to $c_nv$, where $c_n\ne0$. Then every original ambient
-coefficient is unchanged by $z\mapsto-z$, for every $z\in\mathbb C$.
-
-**Proof.** Fix an element $r$ of the original common free algebra.
-The affine-generator theorem makes its two original coefficients at
-$z$ and $-z$ complex polynomials in $z$. At $z=2n+1$, the stipulated
-original intertwiner is nonzero on the original spherical line, so
-the two coefficients agree by the preceding proposition. The infinite
-odd-parameter polynomial identity proves equality at every complex
-$z$. Since $r$ was arbitrary, the assertion holds for every original
-coefficient. $\square$
-
+For the trivial compact type the
+[[node:unitary_shimura.pseudospherical_compact_type_coefficients|compact-type coefficient identity]]
+is the spherical coefficient identity. The projection onto the fixed line
+is the unique equivariant retraction of its inclusion. The same argument
+applies to the genuine compact type on the cover.
 
 **Proposition (spherical constituent comparison in a simple root).** Let
 $J(\nu)$ be the distinguished spherical subquotient of the original
@@ -7434,405 +7070,4 @@ corresponding tangent vectors. By linearity, equality of a
 transported parameter with a specified target parameter is
 equivalent to equality of their values on these basis vectors.
 
-## Historical analytic alternatives
-
-The following assertions are retained as separate, unverified analytic
-alternatives. They are outside the selected algebraic assertion and
-are not outstanding obligations for that assertion.
-
-### Finite-index averaging in the prescribed norm topology
-
-**Proposition.** Let $G$ be a group, let $H\subseteq G$ be a subgroup
-of finite index, and let $V$ be a complex normed vector space. Let
-$\pi:G\to\operatorname{GL}(V)$ be a representation by bounded
-linear operators. Suppose that $b$ is an $H$-invariant Hermitian
-form on $V$ and that there exist real constants $a,B>0$ such that
-$$
-a\|v\|^2\le b(v,v)\le B\|v\|^2\qquad(v\in V).
-$$
-Then $V$ admits a $G$-invariant Hermitian form $b_G$ and a real
-constant $B_G>0$ satisfying
-$$
-a\|v\|^2\le b_G(v,v)\le B_G\|v\|^2\qquad(v\in V).
-$$
-In particular the norm defined by $b_G$ has the prescribed topology;
-if $V$ is complete, the new norm is complete as well.
-
-**Proof.** For a left coset $q=gH$, set
-$$
-b_q(v,w)=b(\pi(g^{-1})v,\pi(g^{-1})w).
-$$
-Replacing $g$ by $gh$, $h\in H$, does not change $b_q$, by
-$H$-invariance. Thus
-$b_G=\sum_{q\in G/H}b_q$ is well defined and Hermitian.
-For $x\in G$, the relation
-$b_q(\pi(x)v,\pi(x)w)=b_{x^{-1}q}(v,w)$ shows that
-$b_G$ is $G$-invariant.
-
-Every term is nonnegative on the diagonal. The identity coset
-contributes exactly $b(v,v)$, giving the stated lower bound.
-Choose one representative $g_q$ of each coset. Boundedness gives
-$$
-b_G(v,v)\le
-B\sum_{q\in G/H}\|\pi(g_q^{-1})\|^2\|v\|^2.
-$$
-One may take
-$B_G=1+B\sum_q\|\pi(g_q^{-1})\|^2$.
-Both constants in the two-sided norm comparison are strictly
-positive, so the new norm and the prescribed norm are equivalent.
-Equivalent norms have the same Cauchy sequences and completeness.
-This completes the proof. $\square$
-
-
-### Closed ranges of the original continuous intertwiners
-
-**Definition.** A representation by bounded operators on a complex
-normed vector space is topologically irreducible if its only closed
-invariant complex linear subspaces are zero and the whole space.
-
-**Lemma.** Let $V$ and $U$ be complex Banach spaces carrying
-representations $\pi$ and $\sigma$ by bounded operators. Suppose
-that $\pi$ is topologically irreducible. Let $F:V\to U$ and
-$L:U\to V$ be bounded equivariant linear maps. If $FL$ has a
-nonzero eigenvalue $\lambda$, then $F$ is injective, its range is
-closed, and $F$ is a continuous linear isomorphism from $V$ onto
-its range with the induced topology.
-
-**Proof.** Let $E=\ker(FL-\lambda\operatorname{id}_U)$. This is
-a nonzero closed $\sigma$-invariant subspace. For every $y\in E$,
-$$
-y=F(\lambda^{-1}Ly),
-$$
-so $E\subseteq F(V)$. Therefore $F^{-1}(E)$ is a nonzero closed
-$\pi$-invariant subspace, and topological irreducibility gives
-$F^{-1}(E)=V$. It follows that $F(V)=E$, which is closed.
-The kernel of $F$ is also closed and invariant. Since $F(V)$ is
-nonzero, this kernel is proper and hence zero. The Banach open
-mapping theorem now gives continuity of the inverse on the original
-closed range. This completes the proof. $\square$
-
-**Proposition.** In the preceding lemma, suppose that $U$ is a Hilbert
-space and that $\sigma$ is unitary. Then $V$ admits a
-$G$-invariant Hermitian form $b$ and positive constants $a,B$ such
-that
-$$
-a\|v\|^2\le b(v,v)\le B\|v\|^2\qquad(v\in V).
-$$
-
-**Proof.** Put $b(v,w)=\langle Fv,Fw\rangle_U$. Equivariance of
-$F$ and unitarity of $\sigma$ give invariance. Let $e:V\to F(V)$
-be the continuous linear isomorphism given by the preceding lemma,
-and put $D=1+\|e^{-1}\|$. For every $v\in V$,
-$$
-\|v\|\le D\|Fv\|,
-\qquad \|Fv\|\le\|F\|\|v\|.
-$$
-Thus one may take $a=D^{-2}$ and $B=1+\|F\|^2$.
-These bounds retain the prescribed norm topology. This completes
-the proof. $\square$
-
-**Lemma.** Let $U$ be a complex vector space, let
-$\mathcal A\subseteq\operatorname{End}_{\mathbb C}(U)$ be a
-finite-dimensional unital subalgebra, and let $A\in\mathcal A$.
-Let $\ell_A:\mathcal A\to\mathcal A$ denote left multiplication
-by $A$. If $\operatorname{tr}(\ell_A)\ne0$, then $A$, acting on
-the original space $U$, has a nonzero eigenvalue.
-
-**Proof.** The characteristic polynomial of $\ell_A$ splits over
-$\mathbb C$, and its roots counted with multiplicity sum to
-$\operatorname{tr}(\ell_A)$. Hence one root $\lambda$ is
-nonzero. Choose a nonzero eigenvector $T\in\mathcal A$ with
-$AT=\lambda T$. Since $T$ is a nonzero endomorphism of the
-original space $U$, there exists $u\in U$ such that $Tu\ne0$.
-Then $A(Tu)=\lambda Tu$, so $Tu$ is the required original
-eigenvector. This completes the proof. $\square$
-
-
-### The original finite-index coinduced Hilbert representation
-
-**Definition.** For a subgroup $H\subseteq G$ and a complex
-representation $\tau$ of $H$ on $W$, its coinduced representation
-has underlying vector space
-$$
-\operatorname{Coind}_H^G(W)
-=\{f:G\to W:f(hg)=\tau(h)f(g)\text{ for all }h\in H,\ g\in G\},
-$$
-with $G$-action $(\sigma(x)f)(g)=f(gx)$.
-
-**Lemma.** Choose a representative $r_q\in G$ of each left coset
-$q\in G/H$. The map
-$$
-f\longmapsto (f(r_q^{-1}))_{q\in G/H}
-$$
-is a complex linear isomorphism from this coinduced representation
-space to $\prod_{q\in G/H}W$.
-
-**Proof.** For $g\in G$, put $q_g=g^{-1}H$. Then
-$h_g=gr_{q_g}$ belongs to $H$, and the inverse map sends
-$(w_q)_q$ to $f(g)=\tau(h_g)w_{q_g}$.
-For $h\in H$, one has $q_{hg}=q_g$ and $h_{hg}=hh_g$.
-Thus the resulting function satisfies the required original
-covariance. Conversely, that covariance gives
-$f(g)=\tau(h_g)f(r_{q_g}^{-1})$ for every original coinduced
-function. At $g=r_q^{-1}$, one has $q_g=q$ and $h_g=1$.
-The two displayed maps are therefore mutually inverse and linear.
-This completes the proof. $\square$
-
-**Proposition.** Suppose that $H$ has finite index and that $W$ is
-a Hilbert space on which $\tau$ is unitary. The original coinduced
-representation is equivalent to a unitary representation on the
-finite Hilbert direct sum $\bigoplus_{q\in G/H}W$. Under this
-equivalence its original functions have inner product
-$$
-\langle f_1,f_2\rangle
-=\sum_{q\in G/H}\langle f_1(r_q^{-1}),f_2(r_q^{-1})\rangle_W.
-$$
-
-**Proof.** The preceding isomorphism identifies the original
-coinduced carrier with this finite Hilbert sum. If $r_q$ is
-replaced by $r_qh$, $h\in H$, both function values in the
-corresponding summand are multiplied by $\tau(h^{-1})$.
-Unitarity makes the summand independent of the representative.
-For $x\in G$, right translation of the original functions changes
-the left coset $q$ to $x^{-1}q$. This permutes the finite summands,
-so the inner product is invariant. The resulting linear operators
-are isometries and are therefore bounded. This completes the proof.
-$\square$
-
-
-### The continuous maps supplied by the original summand
-
-**Proposition.** Let $\pi$ be a representation by bounded operators
-on a complex Banach space $V$, let $H\subseteq G$ have finite
-index, and let $\tau$ be a unitary representation of $H$ on a
-Hilbert space $W$. Suppose there are bounded $H$-equivariant maps
-$P:V\to W$ and $J:W\to V$ with $PJ=\operatorname{id}_W$.
-Let $U=\bigoplus_{q\in G/H}W$ carry the preceding original
-unitary coinduced realization. There are bounded $G$-equivariant
-maps $F:V\to U$ and $L:U\to V$ with
-$$
-(Fv)_q=P\pi(r_q^{-1})v,
-\qquad Lu=\sum_{q\in G/H}\pi(r_q)J(u_q).
-$$
-For every $q$ and $w\in W$, let $\iota_qw\in U$ be the vector
-whose $q$-coordinate is $w$ and whose other coordinates vanish.
-Then
-$$
-(FL\iota_qw)_q=w.
-$$
-
-**Proof.** The forward formula is the original coinduced function
-$g\mapsto P\pi(g)v$ in its literal coset coordinates.
-$H$-equivariance of $P$ gives the original inducing covariance;
-right translation gives $G$-equivariance. Each coordinate operator
-is bounded, so $F$ is bounded on the finite Hilbert sum. The
-reverse map is a finite sum of bounded maps and is therefore bounded.
-
-For $g\in G$ and $q\in G/H$, put $q'=g^{-1}q$ and
-$h=r_q^{-1}gr_{q'}\in H$. The original coinduced covariance gives
-$(\sigma(g)u)_q=\tau(h)u_{q'}$. Since $J$ intertwines the
-original $H$-actions,
-$$
-\pi(r_q)J((\sigma(g)u)_q)
-=\pi(r_qh)J(u_{q'})
-=\pi(g)\pi(r_{q'})J(u_{q'}).
-$$
-Summing and using the permutation $q\mapsto g^{-1}q$ gives
-$L\sigma(g)=\pi(g)L$. Finally,
-$L\iota_qw=\pi(r_q)Jw$, and hence
-$$
-(FL\iota_qw)_q
-=P\pi(r_q^{-1})\pi(r_q)Jw=PJw=w.
-$$
-This completes the proof. $\square$
-
-
-### The normal subgroup restriction and continuous Schur lemma
-
-**Lemma.** Suppose $H$ is normal in $G$. In the preceding original
-coinduced Hilbert realization, for every $h\in H$, $u\in U$ and
-$q\in G/H$ one has
-$$
-(\sigma(h)u)_q=\tau(r_q^{-1}hr_q)u_q.
-$$
-Thus the restriction is the finite Hilbert sum of the original
-inducing representation composed with these conjugations of $H$.
-
-**Proof.** For an original coinduced function $f$, covariance gives
-$$
-f(r_q^{-1}h)
-=f((r_q^{-1}hr_q)r_q^{-1})
-=\tau(r_q^{-1}hr_q)f(r_q^{-1}).
-$$
-Normality places $r_q^{-1}hr_q$ in the same original subgroup.
-The literal evaluation formula for the original equivalence and its
-equivariance give the asserted coordinate action. This completes
-the proof. $\square$
-
-**Lemma.** Let $\rho$ be a topologically irreducible representation
-by bounded operators on a nonzero complex Hilbert space $E$. Every
-bounded selfadjoint operator $A$ commuting with $\rho$ is a real
-scalar multiple of the identity.
-
-**Proof.** Every nonzero bounded operator $D$ commuting with
-$\rho$ is injective: its kernel is a closed invariant proper
-subspace. For a selfadjoint commuting operator $B$, its positive
-and negative parts $B_+$ and $B_-$ also commute with $\rho$,
-and $B_+B_-=0$. If $B_+\ne0$, injectivity of $B_+$ gives
-$B_-=0$. Consequently either $B\ge0$ or $B\le0$.
-
-Choose $v\ne0$ and set
-$c=\operatorname{Re}\langle Av,v\rangle/\|v\|^2$.
-Then $B=A-c\operatorname{id}$ is selfadjoint, commutes with
-$\rho$, and satisfies
-$\operatorname{Re}\langle Bv,v\rangle=0$.
-If $B\ge0$, its positive square root gives
-$$
-\|B^{1/2}v\|^2
-=\operatorname{Re}\langle Bv,v\rangle=0,
-$$
-so $Bv=0$. If $B\le0$, apply the same argument to $-B$.
-Since $v\ne0$, injectivity forces $B=0$ in either case.
-Therefore $A=c\operatorname{id}$. This completes the proof.
-$\square$
-
-**Theorem.** Let $\rho$ be a topologically irreducible unitary
-representation on a nonzero complex Hilbert space. Every bounded
-operator commuting with $\rho$ is a complex scalar multiple of
-the identity.
-
-**Proof.** For every $g$, unitarity gives
-$\rho(g)^*=\rho(g^{-1})$. Taking adjoints of the commutation
-equation at $g^{-1}$ shows that $T^*$ commutes with $\rho$
-whenever $T$ does. The bounded selfadjoint operators
-$(T+T^*)/2$ and $(T-T^*)/(2i)$ therefore commute with $\rho$.
-By the preceding lemma they are real scalar operators. Recombining
-these two operators makes $T$ a complex scalar operator. This
-completes the proof. $\square$
-
-**Corollary.** Let $\rho_1$ and $\rho_2$ be topologically
-irreducible unitary representations on nonzero complex Hilbert
-spaces. Every nonzero bounded intertwiner $S$ between them has a
-bounded inverse, and every bounded intertwiner $T$ between them
-is a complex scalar multiple of $S$.
-
-**Proof.** The adjoint $S^*$ intertwines in the reverse direction.
-The preceding theorem gives $S^*S=a\operatorname{id}$ and
-$SS^*=b\operatorname{id}$. Positivity and $S\ne0$ imply
-$a,b>0$. The identity $S(S^*S)=(SS^*)S$ gives $a=b$.
-Thus $a^{-1}S^*$ is a bounded inverse of $S$.
-The bounded operator $S^{-1}T$ commutes with $\rho_1$ and hence
-is scalar. Multiplication by $S$ gives the asserted expression for
-$T$. This completes the proof. $\square$
-
-
-### The finite commutant and its original multiplication trace
-
-**Proposition.** Let $I$ be a finite nonempty set, and let
-$\kappa_i$ be topologically irreducible unitary representations of
-a group $H$ on nonzero Hilbert spaces $W_i$. Put
-$U=\bigoplus_{i\in I}W_i$ and let $H$ act diagonally. Let
-$\mathcal B$ be the unital subalgebra of bounded operators on
-$U$ commuting with that actual diagonal action. Then the matrix
-block map is a complex linear isomorphism
-$$
-\mathcal B\longrightarrow
-\prod_{(i,j)\in I\times I}
-\operatorname{Hom}^{\mathrm{bd}}_H(W_j,W_i).
-$$
-Here $\operatorname{Hom}^{\mathrm{bd}}_H$ denotes the vector space
-of bounded complex linear equivariant maps. In particular,
-$\mathcal B$ is finite dimensional.
-
-**Proof.** Let $p_i:U\to W_i$ and $\iota_j:W_j\to U$
-be the original coordinate projection and inclusion. The block of
-$T\in\mathcal B$ is $T_{ij}=p_iT\iota_j$, and it intertwines
-the actual coordinate actions. Conversely, a family of such blocks
-defines the bounded equivariant operator
-$u\mapsto\sum_{i,j}\iota_iT_{ij}p_j u$. The sums are finite.
-The identities $p_i\iota_j=0$ for $i\ne j$,
-$p_i\iota_i=\operatorname{id}$ and
-$\sum_i\iota_ip_i=\operatorname{id}_U$ prove that these maps
-are mutually inverse. The continuous Schur corollary makes each
-factor zero or one dimensional. Their finite product, and hence
-$\mathcal B$, is finite dimensional. This completes the proof.
-$\square$
-
-**Lemma.** Let $M=\prod_{i\in I}M_i$ be a finite product of
-finite-dimensional complex vector spaces, and let $T\in
-\operatorname{End}_{\mathbb C}(M)$. With the original coordinate
-maps $p_i$ and $\iota_i$, one has
-$$
-\operatorname{tr}(T)=\sum_{i\in I}
-\operatorname{tr}(p_iT\iota_i).
-$$
-
-**Proof.** Substitute
-$\operatorname{id}_M=\sum_i\iota_ip_i$ into $T$, apply linearity
-of trace, and use
-$\operatorname{tr}((T\iota_i)p_i)
-=\operatorname{tr}(p_iT\iota_i)$ on each summand. This completes
-the proof. $\square$
-
-**Proposition.** In the preceding commutant, let $A\in\mathcal B$
-satisfy $p_iA\iota_i=\operatorname{id}_{W_i}$ for every $i$.
-For left multiplication $\ell_A$ on the actual algebra
-$\mathcal B$, one has
-$$
-\operatorname{tr}(\ell_A)=\dim_{\mathbb C}\mathcal B\ne0.
-$$
-
-**Proof.** In the block equivalence, place an intertwiner $S$ in
-the single coordinate $(i,j)$ and put zero in all other coordinates.
-The $(i,j)$-block of its left product by $A$ is
-$A_{ii}S=S$. Thus the diagonal endomorphism of every original
-intertwiner factor is its identity. The preceding trace formula
-therefore gives the sum of the dimensions of those factors, which
-is $\dim\mathcal B$. The original identity operator belongs to
-$\mathcal B$ and is nonzero because $U\ne0$, so this dimension
-is positive. This completes the proof. $\square$
-
-
-### The original normal finite-index summand implication
-
-**Theorem.** Let $\pi$ be a topologically irreducible representation
-by bounded operators on a complex Banach space $V$. Let
-$H\triangleleft G$ have finite index. Let $\tau$ be a
-topologically irreducible unitary representation of $H$ on a
-nonzero Hilbert space $W$. Suppose that the original restriction
-has $\tau$ as a bounded direct summand: there are bounded
-$H$-equivariant maps $P:V\to W$ and $J:W\to V$ satisfying
-$PJ=\operatorname{id}_W$. Then there is a $G$-invariant
-Hermitian form $b$ on the original space $V$ and constants
-$a,B>0$ such that
-$$
-a\|v\|^2\le b(v,v)\le B\|v\|^2\qquad(v\in V).
-$$
-
-**Proof.** Construct the original unitary coinduced realization
-$U$ and the preceding bounded equivariant maps $F:V\to U$ and
-$L:U\to V$. Normality identifies the original restriction of
-$U$ with the finite Hilbert sum of the conjugates of $\tau$.
-Conjugation is an automorphism of the same subgroup, so every
-coordinate action is topologically irreducible and unitary.
-The operator $A=FL$ commutes with this actual subgroup action.
-
-The preceding block equivalence constructs its finite-dimensional
-bounded commutant $\mathcal B$. The actual diagonal identities
-$(FL\iota_qw)_q=w$ give
-$\operatorname{tr}(\ell_A)=\dim\mathcal B\ne0$.
-Forgetting continuity identifies $\mathcal B$ algebra-isomorphically
-with its actual image in the endomorphisms of the original space
-$U$, and preserves this multiplication trace. The original
-operator-algebra eigenvalue lemma therefore supplies a nonzero
-eigenvalue of the actual operator $FL$ on $U$.
-
-The original closed-range lemma now applies to $F,L$ and the
-given topologically irreducible source. Thus $F$ is injective with
-closed range and has a continuous inverse onto that range. Pull
-back the original unitary inner product on $U$ through $F$.
-The preceding norm-bound proposition gives the displayed positive
-lower and finite upper bounds in the prescribed original norm.
-This completes the proof. $\square$
-
-The scalar rank-one comparison is applied in Proposition 8.1. [The original separate formulation](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSphericalSimpleRootReflection.lean#L29).
+The earlier Lean edition contains supporting arguments in [`GeometricBorelSphericalConstituent.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/GeometricBorelSphericalConstituent.lean#L51) and [`ParabolicCartanFactors.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ParabolicCartanFactors.lean#L56).

@@ -33,7 +33,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalPetiteDetection
   declarations:
   - Langlands.RealCoveringGroups.normalized_form_nonnegative_on_trivial_isotypic
-  - Langlands.RealCoveringGroups.nonnegative_family_iff_away_from_trivial
   - Langlands.RealCoveringGroups.spherical_unitarizable_iff_of_petite_exhaustion
   - Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_isotropic_comparison
   - Langlands.RealCoveringGroups.typeA_sphericalCompact_exhaustion_of_pairedPlaneRotations
@@ -141,3 +140,5 @@ $\square$
 deductions. Theorems 13.10 and (13.12) are not required for this direct
 argument. The statements use the parameter domain of [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]];
 no real-parameter restriction is introduced by the compact exhaustion.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/spherical_petite_compact_exhaustion.md) includes supplementary proofs for this entry.

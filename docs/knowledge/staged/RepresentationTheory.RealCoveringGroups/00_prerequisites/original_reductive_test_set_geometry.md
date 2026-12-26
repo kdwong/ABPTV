@@ -12,6 +12,14 @@ uses:
   - unitary_shimura.original_derived_ideal_inclusions
   - unitary_shimura.connected_adjoint_ideals
   - unitary_shimura.highest_weight_tested_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalConnectedTestSetInvariance
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalReductiveTestSetGeometry
+  declarations:
+    - Langlands.RealCoveringGroups.lieAdjoint_mem_reductiveLevelCorootSet_of_normalizes
+    - Langlands.RealCoveringGroups.exists_fixed_real_cartan_of_mem_reductiveLevelCorootSet
 verification: {}
 ---
 
@@ -43,5 +51,3 @@ an actual automorphism of that component. If the original element normalizes
 Cartan and commutes with the restricted involution. Literal component
 coroot-set invariance applies. The same original inclusions then show that
 the whole union is preserved. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

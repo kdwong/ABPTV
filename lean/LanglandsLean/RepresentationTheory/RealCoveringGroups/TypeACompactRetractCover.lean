@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRetractDoubleCover
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-! # The compact cover and the special linear polar retraction -/
 

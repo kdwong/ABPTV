@@ -1,10 +1,12 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricCompactRootIntegrals
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelLogarithmDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanOpenSubgroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRegularDirection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitTorusPositiveCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRootConjugation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootEndpoint
 
 /-!
 # One original geometric spherical family with its root rotation data
@@ -20,12 +22,99 @@ Home node: `unitary_shimura.linear_pseudospherical_criteria`.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory Scheme Opposite TauCeti Topology
+namespace Langlands.RealCoveringGroups
+
+/-!
+## The original positive Cartan homomorphism in its own coordinates
+
+The actual original split-torus exponential and tangent coordinate map
+give the original injective positive Cartan homomorphism. Its ambient
+formula uses the same original full Cartan coordinate equivalence.
+
+`Multiplicative V` denotes the additive original Cartan coordinate group.
+-/
+
+section
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme Topology
+open Langlands.AlgebraicGeometry Langlands.Tori
+open scoped CategoryTheory.MonObj ContDiff Manifold
+
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
+
+local notation "RR" => CommRingCat.of ℝ
+local notation "S" => Spec RR
+local notation "pt" => specOver ℝ ℝ
+local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
+local notation "Chart" G:arg => 𝓘(ℝ, Model G)
+local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1800000 in
+/-- Construct the actual original positive Cartan homomorphism from
+the original split torus, retaining its own tangent coordinates, original
+ambient exponential identity and actual identity-component membership.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_original_splitTorus_positiveCartan
+    (T : Grp (Over S)) (hT : IsSplitTorus ℝ T)
+    [IsAffine T.X.left] [Smooth T.X.hom]
+    {EG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
+    [CompleteSpace EG] [FiniteDimensional ℝ EG]
+    [Group G] [TopologicalSpace G] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
+    [T2Space G]
+    (j : (pt ⟶ T.X) →* G) (hj : Function.Injective j)
+    (hjs : ContMDiff (Chart T) 𝓘(ℝ, EG) ∞ j)
+    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G)) (c₀ : a ≃ₗ[ℝ] Model T)
+    (hc₀ : ∀ X : Tangent T,
+      (c₀.symm (LieGroups.lieAlgebraModelEquiv (I := Chart T) (G := pt ⟶ T.X) X) :
+        GroupLieAlgebra 𝓘(ℝ, EG) G) =
+          LieGroups.homLieDifferential (I := Chart T) (J := 𝓘(ℝ, EG)) j X) :
+    let : IsTopologicalGroup G := topologicalGroup_of_lieGroup 𝓘(ℝ, EG) ∞
+    ∃ positive : Multiplicative (Model T) →* G,
+      Function.Injective positive ∧
+      (∀ X : Model T, positive (Multiplicative.ofAdd X) = j (lieGroupExp (I := Chart T)
+        ((LieGroups.lieAlgebraModelEquiv (I := Chart T) (G := pt ⟶ T.X)).symm X))) ∧
+      (∀ X : Model T, positive (Multiplicative.ofAdd X) =
+        lieGroupExp (I := 𝓘(ℝ, EG)) (c₀.symm X : GroupLieAlgebra 𝓘(ℝ, EG) G)) ∧
+      positive.range ≤ Subgroup.connectedComponentOfOne G := by
+  let : IsTopologicalGroup G := topologicalGroup_of_lieGroup 𝓘(ℝ, EG) ∞
+  dsimp only
+  let : Smooth (T.X.left ↘ S) := inferInstanceAs (Smooth T.X.hom)
+  let : CompleteSpace (Model T) := FiniteDimensional.complete ℝ (Model T)
+  let c := LieGroups.lieAlgebraModelEquiv (I := Chart T) (G := pt ⟶ T.X)
+  let ex : Multiplicative (Tangent T) →* (pt ⟶ T.X) :=
+    { toFun := fun X ↦ lieGroupExp (I := Chart T) X.toAdd
+      map_one' := lieGroupExp_zero
+      map_mul' := fun X Y ↦ splitTorus_lieGroupExp_add T hT X.toAdd Y.toAdd }
+  let v := c.symm.toLinearEquiv.toAddEquiv.toAddMonoidHom.toMultiplicative
+  let positive := j.comp (ex.comp v)
+  have hinj : Function.Injective positive :=
+    hj.comp ((injective_splitTorus_lieGroupExp T hT).comp c.symm.injective)
+  have hpoint (X : Model T) : positive (Multiplicative.ofAdd X) =
+      j (lieGroupExp (I := Chart T) (c.symm X)) := rfl
+  have hexp (X : Model T) : positive (Multiplicative.ofAdd X) =
+      lieGroupExp (I := 𝓘(ℝ, EG)) (c₀.symm X : GroupLieAlgebra 𝓘(ℝ, EG) G) := by
+    rw [hpoint]
+    have hn := lieGroupExp_naturality (I := Chart T) (J := 𝓘(ℝ, EG)) j hjs (c.symm X)
+    change j (lieGroupExp (I := Chart T) (c.symm X)) =
+      lieGroupExp (I := 𝓘(ℝ, EG))
+        (LieGroups.homLieDifferential (I := Chart T) (J := 𝓘(ℝ, EG)) j (c.symm X)) at hn
+    have hc := hc₀ (c.symm X)
+    change (c₀.symm (c (c.symm X)) : GroupLieAlgebra 𝓘(ℝ, EG) G) = _ at hc
+    rw [c.apply_symm_apply] at hc
+    exact hn.trans (congrArg (lieGroupExp (I := 𝓘(ℝ, EG)) (G := G)) hc.symm)
+  exact ⟨positive, hinj, hpoint, hexp,
+    positiveCartan_range_le_connectedComponent 𝓘(ℝ, EG) a c₀ positive hexp⟩
+
+end
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme Opposite TauCeti Topology
 open LieAlgebra LieModule
 open Langlands.AlgebraicGeometry Langlands.ReductiveGroups Langlands.Tori
 open scoped CategoryTheory.MonObj ContDiff Manifold Matrix Matrix.Norms.Operator
-
-namespace Langlands.RealCoveringGroups
 
 attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
   originalCompactComponentsSmooth originalCompactComponentsTopology originalCompactComponentsCharted
@@ -43,32 +132,6 @@ local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 local notation "SL₂" => RealCoveringGroup.RealSL 2
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
-
-private theorem originalSphericalRootData_lower_root
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L]
-    (a : LieSubalgebra ℝ L) [LieRing.IsNilpotent a]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ X : a, θ (X : L) = -(X : L))
-    (α : a → ℝ) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hE : φ sl2E ∈ weightSpace L α)
-    (hθ : ∀ X, φ (sl2NegativeTranspose X) = θ (φ X)) :
-    φ sl2F ∈ rootSpace a (-α) := by
-  have hF : φ sl2F = -θ (φ sl2E) := by
-    have h := hθ sl2E
-    rw [sl2NegativeTranspose_E, map_neg] at h
-    exact neg_eq_iff_eq_neg.mp h
-  apply weightSpace_le_genWeightSpace L (-α)
-  apply (mem_weightSpace (M := L) _ _).mpr
-  intro X
-  have he := (mem_weightSpace (M := L) _ _).mp hE X
-  change ⁅(X : L), φ sl2E⁆ = α X • φ sl2E at he
-  change ⁅(X : L), φ sl2F⁆ = (-α) X • φ sl2F
-  calc
-    ⁅(X : L), φ sl2F⁆ = -θ ⁅-(X : L), φ sl2E⁆ := by
-      rw [hF, lie_neg, θ.map_lie, map_neg, ha, neg_neg]
-    _ = -θ ((-α X) • φ sl2E) := by rw [neg_lie, he, neg_smul]
-    _ = (-α) X • φ sl2F := by
-      rw [map_smul, hF, smul_neg]
-      rfl
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in
@@ -270,28 +333,13 @@ theorem exists_original_geometric_spherical_root_data :
   let i : (pt ⟶ C.X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
   have hrange : (LieGroups.homLieDifferential
       (I := Chart A) (J := Chart G) j).toLinearMap.range = a.toSubmodule := by
-    ext X
-    constructor
-    · rintro ⟨Y, rfl⟩
-      exact (heT Y) ▸ (eT Y).property
-    · intro hX
-      obtain ⟨Y, hY⟩ := eT.surjective ⟨X, hX⟩
-      exact ⟨Y, (heT Y).symm.trans (congrArg Subtype.val hY)⟩
-  have hfn (α : a.root) : f α ≠ 1 := by
-    intro hz
-    apply (hφ α).2.1
-    apply LieHom.ext
-    intro Y
-    obtain ⟨X, rfl⟩ := sl2TangentLieEquiv.surjective Y
-    have hd := hdf α X
-    rw [hz] at hd
-    change mfderiv I₂ (Chart G) (fun _ : SL₂ ↦ (1 : pt ⟶ G.X)) 1 X = _ at hd
-    rw [mfderiv_const] at hd
-    exact hd.symm
+    exact range_eq_cartan_of_linearEquiv _ eT heT
+  have hfn (α : a.root) : f α ≠ 1 :=
+    sl2Hom_ne_one_of_nonzero_differential (f α) (φ α) (hφ α).2.1 (hdf α)
   have hE (α : a.root) : φ α sl2E ∈ rootSpace a (α.1 : a → ℝ) :=
     weightSpace_le_genWeightSpace (Tangent G) _ (hφ α).2.2.2.1
   have hF (α : a.root) : φ α sl2F ∈ rootSpace a (-(α.1 : a → ℝ)) :=
-    originalSphericalRootData_lower_root a (mulAutDifferential θ hs hi) ha (α.1 : a → ℝ)
+    mem_rootSpace_sl2F_of_involution a (mulAutDifferential θ hs hi) ha (α.1 : a → ℝ)
       (φ α) (hφ α).2.2.2.1 (hφ α).2.2.2.2.2
   obtain ⟨hrad, _, nR, R, hR, hRi, hRθ⟩ :=
     exists_original_algebraic_cartan_realization G ϑ hϑ θ hreal hc

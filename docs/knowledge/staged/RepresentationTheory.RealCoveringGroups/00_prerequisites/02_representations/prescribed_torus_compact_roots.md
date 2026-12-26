@@ -9,6 +9,14 @@ topics:
 uses:
   - unitary_shimura.maximal_torus_lie_centralizer
   - unitary_shimura.reductive_compact_root_geometry
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedTorusCompactRoots
+  declarations:
+    - Langlands.RealCoveringGroups.fixedPart_centralizes_iff_mem_of_prescribed_maximal_torus
+    - Langlands.RealCoveringGroups.isCartanSubalgebra_comap_of_prescribed_maximal_torus
+    - Langlands.RealCoveringGroups.exists_compact_rootSystem_of_prescribed_maximal_torus
 verification: {}
 ---
 
@@ -45,5 +53,3 @@ reductive Lie algebra. This proves the self-centralizing condition without
 assuming semisimplicity of \(\mathfrak g\). Apply the reductive compact
 root geometry theorem to the same original differential and inverse image.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

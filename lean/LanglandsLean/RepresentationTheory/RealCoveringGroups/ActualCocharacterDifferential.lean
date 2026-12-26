@@ -15,13 +15,8 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
-local instance actualCocharDiffOver (A : Grp (Over S)) : A.X.left.Over S := ⟨A.X.hom⟩
-local instance actualCocharDiffGrp (A : Grp (Over S)) : GrpObj (A.X.left.asOver S) := A.grp
-local instance actualCocharDiffTopology (A : Grp (Over S)) : TopologicalSpace (pt ⟶ A.X) := realPointsTopology A.X.left
-local instance actualCocharDiffCharts (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)] :
-    ChartedSpace (Model A) (pt ⟶ A.X) := realPointsChartedSpace A.X.left
-local instance actualCocharDiffLie (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)] :
-    LieGroup (Chart A) ∞ (pt ⟶ A.X) := realPoints_lieGroup A.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
 local instance actualCocharDiffComm (A : Grp (Over S)) [IsCommMonObj A.X] : CommGroup (CocharacterGroup R A) :=
   inferInstanceAs (CommGroup (𝔾ₘ R ⟶ A))
 variable (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)]
@@ -99,6 +94,4 @@ theorem exists_lift_span_through_injective
     apply hδ
     rw [hk, hc]
 end Langlands.RealCoveringGroups
-
-
 

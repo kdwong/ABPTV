@@ -32,9 +32,6 @@ lean:
   - Langlands.RealCoveringGroups.nondegenerate_of_re_pos
   - Langlands.RealCoveringGroups.IsHermitianHarishChandraModule
   - Langlands.RealCoveringGroups.IsUnitarizableHarishChandraModule
-  - Langlands.RealCoveringGroups.IsHermitianHarishChandraModule.isHarishChandraModule
-  - Langlands.RealCoveringGroups.IsHermitianHarishChandraModule.isInvariantHermitianForm
-  - Langlands.RealCoveringGroups.IsHermitianHarishChandraModule.nondegenerate
   - Langlands.RealCoveringGroups.isUnitarizableHarishChandraModule_iff
 source:
   spans:
@@ -44,43 +41,31 @@ source:
 
 # Hermitian and unitarizable Harish-Chandra modules
 
-**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Definition 13.11](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 738. These passages concern invariant Hermitian forms and unitarity. The module-level definitions and positive-definiteness equivalence below are standard foundations for those passages, not separately numbered ABPTV assertions. A unitary globalization theorem is not included.
+Fix a real form $\mathfrak g_0$ of the complex Lie algebra $\mathfrak g$
+and a compact real form $r:C\to K$ of the algebraic group. Let $(V,\rho,\sigma)$
+be an [[node:unitary_shimura.harish_chandra_modules|algebraic Harish-Chandra module]].
+Write $\sigma_0(X)=\sigma(1\otimes X)$ for $X\in\mathfrak g_0$.
 
-Let $G$ be a finite-dimensional real Lie group, let $K$ be a compact real
-Lie group, and let $i:K\to G$ be a smooth homomorphism with finite kernel.
-Write $\mathfrak g_0=\operatorname{Lie}(G)$ and
-$\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0$.
-Let $V$ be a complex vector space with the specified actions
-$\rho:K\to\operatorname{GL}(V)$ and $\sigma:\mathfrak g\to\operatorname{End}_{\mathbb C}(V)$.
-The underlying real Lie action is $X\mapsto\sigma(1\otimes X)$.
-
-**Definition.** A specified conjugate-first sesquilinear form $h$ makes
-these actions a **Hermitian Harish-Chandra module** if they satisfy the
-full [[node:unitary_shimura.harish_chandra_modules|Harish-Chandra condition]],
-$h$ is an [[node:unitary_shimura.invariant_hermitian_forms|invariant Hermitian form]],
-and $h$ is nondegenerate. Nondegeneracy means that
+**Definition.** A Hermitian structure on $V$ is a nondegenerate Hermitian
+form $h$, conjugate-linear in its first argument, satisfying
 $$
-\bigl(\forall w\in V,\ h(v,w)=0\bigr)\Longrightarrow v=0,
-\qquad
-\bigl(\forall v\in V,\ h(v,w)=0\bigr)\Longrightarrow w=0.
+ \begin{aligned}
+ h(\rho(r(c))v,\rho(r(c))w)&=h(v,w),\\
+ h(\sigma_0(X)v,w)+h(v,\sigma_0(X)w)&=0
+ \end{aligned}
 $$
+for all $c\in C$, $X\in\mathfrak g_0$ and $v,w\in V$. Nondegeneracy means
+that both radicals vanish. The module is **unitarizable** if it admits a
+positive definite [[node:unitary_shimura.invariant_hermitian_forms|invariant Hermitian form]].
 
-**Definition.** The actions form a **unitarizable Harish-Chandra module**
-if they satisfy the full Harish-Chandra condition and the existing
-unitarizability condition for the compact and real Lie actions.
+**Proposition.** The module is unitarizable if and only if it admits a
+Hermitian structure $h$ satisfying $\operatorname{Re}h(v,v)>0$ for every $v\ne0$.
 
-**Proposition.** The actions form a unitarizable Harish-Chandra module if
-and only if there exists a form $h$ making them a Hermitian Harish-Chandra
-module and satisfying
-$$
-\operatorname{Re}h(v,v)>0\qquad\text{for every nonzero }v\in V.
-$$
+**Proof.** A vector in either radical has zero diagonal value. Strict
+positivity on nonzero vectors therefore implies nondegeneracy. Conversely,
+an invariant Hermitian structure satisfying the stated inequality is
+positive definite since its diagonal values are real. $\square$
 
-**Proof.** Use the positive-definite-form characterization of the existing
-unitarizability condition. Such a form is nondegenerate: a vector in either
-radical has zero value on its diagonal, so positive definiteness forces
-that vector to vanish. Conversely, the displayed positive definite form
-and its invariance give the existing unitarizability condition. The
-Harish-Chandra hypotheses are retained in both directions. $\square$
-
-No unitary globalization theorem is part of these definitions.
+**Source.** [ABPTV, Theorem 13.10 and Definition 13.11](https://doi.org/10.1090/S0894-0347-06-00530-3),
+p. 738. This assertion concerns the module itself and makes no claim about
+globalization.

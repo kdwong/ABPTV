@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.SplitTorusExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.MatrixJordanExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.SplitTorusTrace
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelStableSplitTorus
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexMatrixExponentialMembership
 
 /-!
@@ -29,20 +27,12 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-private local instance initialSplitMaximalTorusAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
-
-private abbrev initialTorusMatrixHom {G : Grp (Over S)} {n : ℕ}
-    (f : G ⟶ GeneralLinear.groupScheme ℝ n) :
-    (pt ⟶ G.X) →* (Matrix (Fin n) (Fin n) ℝ)ˣ := generalLinearRealPointHom G.X.left n f
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4800000 in
@@ -91,7 +81,7 @@ theorem splitMaximalTorus_realDifferential_isSplitCartan
   let : IsClosedImmersion f.hom.hom.left := hf
   let M := Matrix (Fin n) (Fin n) ℝ
   let V := Matrix (Fin n) (Fin n) ℂ
-  let r := initialTorusMatrixHom f
+  let r := subgroupRealMatrixHom f
   have hr : ContMDiff (Chart G) 𝓘(ℝ, M) ∞ r :=
     TauCeti.Lie.contMDiff_of_continuous_monoidHom r
       (continuous_generalLinearRealPointHom G.X.left n f)
@@ -119,7 +109,7 @@ theorem splitMaximalTorus_realDifferential_isSplitCartan
   have hρτ (X : Tangent G) : ρ (τ X) = -(ρ X)ᵀ :=
     matrixLieDifferential_neg_transpose θ hθs r hr hfθ X
   have hpair := matrixTracePairing_nondegenerate_of_negativeTranspose ρ hρi τ hρτ
-  let rA := initialTorusMatrixHom (T.arrow ≫ f)
+  let rA := subgroupRealMatrixHom (T.arrow ≫ f)
   have hcomp : rA = r.comp J := MonoidHom.ext fun _ ↦ rfl
   have hrA : ContMDiff (Chart A) 𝓘(ℝ, M) ∞ rA := by
     rw [hcomp]

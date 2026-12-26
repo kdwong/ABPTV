@@ -20,7 +20,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalBlockExponential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalBlockHighestWeight
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalGrassmannHighestWeights
   declarations:
   - Langlands.RealCoveringGroups.commute_typeABlockDiagonal_iff
   - Langlands.RealCoveringGroups.typeASpecialOrthogonal_lieGroupExp_mem_block

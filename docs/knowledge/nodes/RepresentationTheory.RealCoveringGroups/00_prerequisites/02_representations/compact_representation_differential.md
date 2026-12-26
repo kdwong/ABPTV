@@ -32,7 +32,6 @@ lean:
   - Langlands.RealCoveringGroups.complexifiedFiniteRepresentationDifferential_tmul
   - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential
   - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_apply
-  - Langlands.RealCoveringGroups.finiteRepresentationDifferential_intertwines
   - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_intertwines
   - Langlands.RealCoveringGroups.imaginaryFiniteRepresentationDifferential_neg
 ---
@@ -57,3 +56,5 @@ $$
 No Lie-bracket preservation or global exponentiation theorem is asserted here.
 
 **Proof.** Differentiate the addition, complex scalar, and intertwining identities for the actual orbit maps. The derivative is real linear in the tangent variable. The universal property of the tensor product gives the complex-linear extension. These computations may be performed after a finite-dimensional linear identification by the established orbit-derivative comparison. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteRepresentationDifferential.lean#L201) includes supplementary proofs for this entry.

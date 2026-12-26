@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanRootSpaces
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import Mathlib.Tactic.Linarith
 
 /-!
 # Reality and conjugation of compact Cartan weights
@@ -158,31 +156,5 @@ theorem conjugate_parts_mem_opposite_weightSpace
   change ⁅(H : ℂ ⊗[ℝ] U), F⁆ = -(α H) • F
   rw [neg_smul]
   exact eq_neg_of_add_eq_zero_left hH
-
-/-- The actual ambient Killing pullback supplies the negative form for
-every real adjoint eigenvector in the original fixed algebra.
-
-Blueprint: unitary_shimura.compact_cartan_root_reality
--/
-theorem re_eq_zero_of_fixed_image_ad_eigenvector
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [LieAlgebra.IsSemisimple ℝ L]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (d : U →ₗ⁅ℝ⁆ L) (hd : Function.Injective d) (hfix : ∀ x, θ (d x) = d x)
-    (X : U) (E : ℂ ⊗[ℝ] U) (z : ℂ) (hE : E ≠ 0)
-    (he : ⁅(1 : ℂ) ⊗ₜ[ℝ] X, E⁆ = z • E) : z.re = 0 := by
-  let B : LinearMap.BilinForm ℝ U :=
-    (killingForm ℝ L).compl₁₂ d.toLinearMap d.toLinearMap
-  have hs : B.IsSymm := ⟨fun x y ↦ LieModule.traceForm_comm ℝ L L (d x) (d y)⟩
-  have hn (x : U) (hx : x ≠ 0) : B x x < 0 := by
-    exact hθ.killingForm_neg ((mem_fixedLieSubalgebra θ (d x)).mpr (hfix x))
-      (fun he ↦ hx (hd (he.trans d.map_zero.symm)))
-  have hi : B.lieInvariant U := by
-    intro x y z
-    change killingForm ℝ L (d ⁅x, y⁆) (d z) = -killingForm ℝ L (d y) (d ⁅x, z⁆)
-    rw [d.map_lie, d.map_lie]
-    exact LieModule.traceForm_apply_lie_apply' ℝ L L _ _ _
-  rw [complexification_eq_parts E] at he hE
-  exact re_eq_zero_of_negative_invariant_ad_eigenvector B hs hn hi X _ _ z hE he
 
 end Langlands.RealCoveringGroups

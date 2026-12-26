@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCompactLinear
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteIntegratedRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTensorRankTwo
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactExtension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalBoundedRootBracket
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorIrreducibility
 
 /-! # Petite extension of the normalizer tensor representation -/
@@ -35,10 +33,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)] [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]

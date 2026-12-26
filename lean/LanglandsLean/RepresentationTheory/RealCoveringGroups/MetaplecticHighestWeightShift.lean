@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootDeterminant
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 
 /-!

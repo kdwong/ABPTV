@@ -14,10 +14,7 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
+open scoped RealGroupPoints
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -25,8 +22,7 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "L" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
 
-local instance cartanTypeFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom] :
-    FiniteDimensional ℝ (L G) := inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in

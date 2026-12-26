@@ -15,10 +15,6 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.realSineKernelFourierMoment
   - Langlands.RealCoveringGroups.realSineKernelFourierMoment_recurrence
-  - Langlands.RealCoveringGroups.realSineKernelFourierMoment_even
-  - Langlands.RealCoveringGroups.realSineKernelFourierMoment_zero
-  - Langlands.RealCoveringGroups.realSineKernelFourierMoment_even_ne_zero_iff
-  - Langlands.RealCoveringGroups.exists_pos_realSineKernelFourierMoment_even_normalized
 verification:
   alignment: pending
 ---
@@ -57,3 +53,5 @@ recurrence. Substitute $k=2a+1$ and $k=-2a-1$ and induct on $a$.
 All denominators and $I_0(s)$ are positive. Thus a coefficient
 vanishes exactly when one numerator is zero, and every factor is
 positive if $0<s<1$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_rank_one_fourier_moments.md) includes supplementary proofs for this entry.

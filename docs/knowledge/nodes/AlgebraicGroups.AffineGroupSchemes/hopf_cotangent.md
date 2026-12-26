@@ -20,6 +20,9 @@ lean:
   - Langlands.AlgebraicGeometry.hopfDerivationEquivDualCotangent
   - Langlands.AlgebraicGeometry.hopfDerivationEquivDualCotangent_comp
   - Langlands.AlgebraicGeometry.formallyEtale_of_bijective_hopfDerivation_comap
+  - Langlands.AlgebraicGeometry.hopfAugmentationIdeal
+  - Langlands.AlgebraicGeometry.hopfAugmentationClass
+  - Langlands.AlgebraicGeometry.hopfAugmentationCotangentMap
 verification:
   alignment: pending
 ---

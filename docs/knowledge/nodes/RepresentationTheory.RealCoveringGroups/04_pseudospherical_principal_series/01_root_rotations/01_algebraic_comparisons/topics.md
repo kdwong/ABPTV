@@ -2,7 +2,7 @@
 
 [Section 4 overview](../../topics.md)
 
-Results supported here: [Root homomorphisms and the algebraic coroot identity](../02_normalization/algebraic_root_homomorphisms.md), [Compact root rotations and sign uniqueness](../05_compact_rotations/compact_root_rotation_construction.md).
+Results supported here: [Root homomorphisms and the algebraic coroot identity](../02_normalization/algebraic_root_homomorphisms.md), [Compact root rotations and sign uniqueness](../05_compact_rotations/compact_root_rotation_construction.md) (proof in the earlier edition).
 
 These three comparisons pass from the original geometric hypotheses to the hypotheses of the constituent theorems. They are stated separately to specify the prerequisites of Theorems I and II. The reductive scope includes a central torus and a trivial target double cover.
 

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalLieCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixKilling
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticFamilyDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleSplitCartan
@@ -25,11 +24,8 @@ variable {J₀ : Type*} [Fintype J₀] [DecidableEq J₀]
 local notation "Mat" => Matrix (J₀ ⊕ J₀) (J₀ ⊕ J₀) ℝ
 local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp J₀ ℝ
 
-private abbrev symplecticCartanInvolution : 𝔰𝔭 ≃ₗ⁅ℝ⁆ 𝔰𝔭 :=
-  symplecticNegativeTranspose
-
 private theorem symplecticCartanInvolution_negates_diagonal
-    (X : @symplecticDiagonalCartan J₀ _ _) : symplecticCartanInvolution (X : 𝔰𝔭) = -(X : 𝔰𝔭) := by
+    (X : @symplecticDiagonalCartan J₀ _ _) : symplecticNegativeTranspose (X : 𝔰𝔭) = -(X : 𝔰𝔭) := by
   apply Subtype.ext
   change -(((X : 𝔰𝔭) : Mat)ᵀ) = -((X : 𝔰𝔭) : Mat)
   have h : ((X : 𝔰𝔭) : Mat).IsDiag := X.property
@@ -37,12 +33,8 @@ private theorem symplecticCartanInvolution_negates_diagonal
 
 end Standard
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure isCartanSubalgebra_symplecticDiagonalCartan
-  isTriangularizable_symplecticDiagonalCartan
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isCartanSubalgebra_symplecticDiagonalCartan isTriangularizable_symplecticDiagonalCartan
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -54,8 +46,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
 local notation "𝔤" => GroupLieAlgebra (Iₐ G) (Sℝ ⟶ G.X)
 
-local instance typeCOriginalCartanTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Iₐ G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3800000 in
@@ -83,7 +74,7 @@ theorem exists_typeCLieEquiv_matching_originalCartan
   intro J M
   let L := LieAlgebra.Symplectic.sp (Fin r) ℝ
   let c : LieSubalgebra ℝ L := symplecticDiagonalCartan
-  let ξ : L ≃ₗ⁅ℝ⁆ L := symplecticCartanInvolution
+  let ξ : L ≃ₗ⁅ℝ⁆ L := symplecticNegativeTranspose
   let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ))
   let : IsAlgebraicGroup G.X.left (Spec R) :=
     { toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
@@ -117,7 +108,6 @@ theorem exists_typeCLieEquiv_matching_originalCartan
     · intro h
       exact ⟨e.symm H, h, e.apply_symm_apply H⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4100000 in
 /-- The symplectic real group isomorphism can be chosen to have
@@ -144,7 +134,7 @@ theorem exists_typeCOriginal_symplectic_equiv_matching_cartan
   intro J M
   let L := LieAlgebra.Symplectic.sp (Fin r) ℝ
   let c : LieSubalgebra ℝ L := symplecticDiagonalCartan
-  let ξ : L ≃ₗ⁅ℝ⁆ L := symplecticCartanInvolution
+  let ξ : L ≃ₗ⁅ℝ⁆ L := symplecticNegativeTranspose
   let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ (LieAlgebra.Symplectic.sp (Fin r) ℝ))
   let : IsAlgebraicGroup G.X.left (Spec R) :=
     { toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }

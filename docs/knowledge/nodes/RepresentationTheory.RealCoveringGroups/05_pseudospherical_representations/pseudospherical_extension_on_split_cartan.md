@@ -17,7 +17,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
   declarations:
   - Langlands.RealCoveringGroups.exists_pseudospherical_extension_on_splitCartan
-  - Langlands.RealCoveringGroups.exists_pseudospherical_extension_of_geometricallyAlmostSimple
 verification:
   alignment: pending
 ---
@@ -63,7 +62,6 @@ The compact-real-form hypothesis and the equality
 **Proof.** The
 [[node:unitary_shimura.real_lie_simplicity|original real-Lie-simplicity theorem]]
 gives simplicity, hence semisimplicity, of the actual real-point Lie algebra.
-The proposition now applies with the original torus, involution, covering
+Apply `exists_pseudospherical_extension_on_splitCartan` with the original torus, involution, covering
 projection and subgroup inclusions. Its representative formula identifies
-the bijection with restriction, rather than an unspecified equivalence of
-sets. \(\square\)
+the bijection with restriction. \(\square\)

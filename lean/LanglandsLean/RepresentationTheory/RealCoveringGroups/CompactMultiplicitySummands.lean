@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentCoinduction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
-import Mathlib.RepresentationTheory.Semisimple
 
 /-!
 # Spherical Weyl multiplicities of irreducible compact summands
@@ -243,7 +242,6 @@ theorem exists_sphericalMultiplicity_equiv_irreducible_summand
     exists_sphericalMultiplicity_equiv_of_surjective_intertwiner A K p
       (fun x ↦ ⟨i x, hp x⟩)⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- An irreducible multiplicity identified after a surjective pullback is
 realized by a single irreducible summand of the semisimple compact module.
@@ -274,42 +272,6 @@ theorem exists_sphericalMultiplicity_equiv_irreducible_summand_of_pullback
   let E' : Representation.Equiv r ((sph[K, Representation.ofModule S]).comp q) :=
     Representation.Equiv.mk E.toLinearEquiv (fun w ↦ E.isIntertwining' (q w))
   exact E'.symm.trans e
-
-
-set_option backward.isDefEq.respectTransparency false in
-/-- An irreducible Weyl representation embedded in the spherical multiplicity
-of a semisimple compact representation embeds in the multiplicity of one
-irreducible compact summand.
-
-Blueprint: unitary_shimura.compact_multiplicity_summands
--/
-theorem exists_irreducible_compact_summand_of_spherical_embedding
-    [IsSemisimpleRepresentation μ] (t : Representation ℂ W[K] F) [IsIrreducible t]
-    (j : IntertwiningMap t sph[K, μ]) (hj : Function.Injective j) :
-    ∃ S : Submodule ℂ[K] μ.asModule,
-      let τ := Representation.ofModule (k := ℂ) (G := K) S
-      IsIrreducible τ ∧
-      ∃ (i : IntertwiningMap τ μ), Function.Injective i ∧
-        ∃ k : IntertwiningMap t sph[K, τ], Function.Injective k := by
-  let : Nontrivial F := IsSimpleModule.nontrivial ℂ[W[K]] t.asModule
-  obtain ⟨v, hv⟩ := exists_ne (0 : F)
-  have hnv : j v ≠ 0 := fun h ↦ hv (hj (h.trans j.map_zero.symm))
-  obtain ⟨S, hS, x, hx⟩ := exists_simple_submodule_detected A K (j v) hnv
-  let τ := Representation.ofModule (k := ℂ) (G := K) S
-  let e : τ.asModule ≃ₗ[ℂ[K]] S := ofModuleGroupAlgebraEquiv K
-  let i : IntertwiningMap τ μ :=
-    (IntertwiningMap.equivLinearMapAsModule τ μ).symm (S.subtype.comp e.toLinearMap)
-  have hi (u : RestrictScalars ℂ ℂ[K] S) : i u = μ.asModuleEquiv (e u : μ.asModule) := rfl
-  have hii : Function.Injective i := μ.asModuleEquiv.injective.comp (Subtype.val_injective.comp e.injective)
-  let r := (compactMultiplicityPrecomp A K (trivial_comp_cartan_inclusion A K) i).comp j
-  have hr₀ : r ≠ 0 := by
-    intro h
-    apply hx
-    have hz := congrArg (fun a : IntertwiningMap t sph[K, τ] ↦ a v (e.symm x)) h
-    change j v (i (e.symm x)) = 0 at hz
-    rwa [hi, e.apply_symm_apply] at hz
-  exact ⟨S, (isSimpleModule_iff_irreducible_ofModule S).mp hS, i, hii, r,
-    (IsIrreducible.injective_or_eq_zero r).resolve_right hr₀⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in

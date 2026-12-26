@@ -20,7 +20,10 @@ section Representation
 variable {L K V : Type*} [Group L] [Group K] [AddCommGroup V] [Module ℂ V]
 
 /-- An irreducible representation whose entire kernel action is trivial
-factors through the surjective homomorphism on its original vector space. -/
+factors through the surjective homomorphism on its original vector space.
+
+Blueprint: unitary_shimura.metaplectic_determinant_twists
+-/
 theorem exists_irreducible_descend_of_ker_fixed
     (p : L →* K) (hp : Function.Surjective p) (ρ : Representation ℂ L V)
     [IsIrreducible ρ] (hfix : ∀ z : p.ker, ∀ v, ρ z.val v = v) :

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanPullback
-import Mathlib.Algebra.Lie.Weights.Killing
 
 /-!
 # Ordinary root spaces of the represented compact Cartan

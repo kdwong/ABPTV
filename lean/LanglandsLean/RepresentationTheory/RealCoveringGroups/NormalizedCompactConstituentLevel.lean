@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
 
 /-! # Level on the identity component of the covered compact group -/
 
@@ -27,10 +26,7 @@ variable {EG HG G E : Type*}
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance constituentLevelAmbientFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "K̃" => RealCoveringGroup.AlgebraicDoubleCover.preimage C K
 

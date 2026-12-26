@@ -28,32 +28,21 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRootRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticGraphRootRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRankTwo
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedMatrixQuarterReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedWeylReflection
   declarations:
-  - Langlands.RealCoveringGroups.typeCPrescribedRootRotation_eq_normalizedExponential
   - Langlands.RealCoveringGroups.typeCPrescribedRootRotation_matrix_exponential
   - Langlands.RealCoveringGroups.symplecticCompactMatrixExponential_zero
   - Langlands.RealCoveringGroups.symplecticCompactMatrixExponential_add
-  - Langlands.RealCoveringGroups.contMDiff_symplecticCompactMatrixExponential
   - Langlands.RealCoveringGroups.typeCNormalizedRootGenerator_eq_root_pair
-  - Langlands.RealCoveringGroups.typeCPrescribedRootRotation_eq_exp_at_positions
   - Langlands.RealCoveringGroups.typeCPrescribedRootRotation_eq_exp_at_positions_of_matrix_exponential
-  - Langlands.RealCoveringGroups.exists_compactSymplectic_projections_of_normalizedRootRotations
-  - Langlands.RealCoveringGroups.exists_typeC_base_sphericalPetite_subset_WeylPetite
   - Langlands.RealCoveringGroups.exp_quarter_conj_eq_of_sl2
-  - Langlands.RealCoveringGroups.exists_typeC_prescribedQuarter_weylEquiv
   - Langlands.RealCoveringGroups.exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential
   - Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_subset_WeylPetite_of_matrix_exponential
   - Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_of_matrix_exponential
   - Langlands.RealCoveringGroups.signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matrix_exponential
   - Langlands.RealCoveringGroups.twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matrix_exponential
-  - Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_subset_WeylPetite
-  - Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite
-  - Langlands.RealCoveringGroups.signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_prescribedRotations
-  - Langlands.RealCoveringGroups.twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents_of_prescribedRotations
 verification:
   alignment: pending
 ---
@@ -206,3 +195,7 @@ compact normalizer class of the quarter rotation corresponds to
 the indexed root reflection. The constituent equality and the
 individual irreducibility and petiteness assertions use this
 Weyl group isomorphism.
+
+The earlier Lean edition contains supporting arguments in [`SymplecticGraphRootRotations.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SymplecticGraphRootRotations.lean#L50).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_c_prescribed_root_rotations.md) includes supplementary proofs for this entry.

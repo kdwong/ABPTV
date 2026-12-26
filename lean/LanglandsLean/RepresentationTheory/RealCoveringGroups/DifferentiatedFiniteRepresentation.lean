@@ -22,14 +22,13 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [Group K] [TopologicalSpace K] [ChartedSpace H K]
   [LieGroup I ∞ K] [T2Space K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-attribute [local instance] finiteRepresentationEndRealAlgebra
+attribute [local instance] complexEndRealAlgebra
 
 /-- The differentiated representation has the actual orbit differential
 as its underlying real-linear map.
@@ -60,16 +59,6 @@ def complexifiedFiniteRepresentationLieHom
     (ℂ ⊗[ℝ] GroupLieAlgebra I K) →ₗ⁅ℂ⁆ Module.End ℂ V where
   toLinearMap := complexifiedFiniteRepresentationDifferential hV ρ hρ
   map_lie' {x y} := complexifiedFiniteRepresentationDifferential_map_lie hV ρ hρ x y
-
-/-- Evaluation of the differentiated representation is the original
-real orbit differential.
-
-Blueprint: unitary_shimura.differentiated_finite_representation
--/
-@[simp] theorem finiteRepresentationLieHom_apply
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ) (X : GroupLieAlgebra I K) :
-    finiteRepresentationLieHom hV ρ hρ X = finiteRepresentationDifferential hV ρ hρ X := rfl
 
 /-- Evaluation of the complexified differentiated representation is the
 original complexified orbit differential.

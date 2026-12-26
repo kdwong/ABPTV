@@ -1,9 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.List.Induction
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Instances.Matrix
 
 /-! # Path connectedness of the real special orthogonal group
 

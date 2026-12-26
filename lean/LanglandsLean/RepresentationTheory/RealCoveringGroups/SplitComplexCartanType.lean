@@ -8,7 +8,6 @@ import TauCeti.LinearAlgebra.RootSystem.Weyl.CartanType
 Home node: unitary_shimura.split_complex_cartan_type.
 Type agreement follows from the original Cayley root bijection and its
 integral pairing identity, without a separate type-comparison hypothesis.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

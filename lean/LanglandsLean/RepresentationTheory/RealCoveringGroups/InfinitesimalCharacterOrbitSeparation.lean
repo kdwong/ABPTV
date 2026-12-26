@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Algebra.Equiv
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Group.Units.Equiv
 
 /-!
 # Separation of finite orbits of algebra characters

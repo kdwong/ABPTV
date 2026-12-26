@@ -136,7 +136,7 @@ private def laurentConvolutionMulEquiv {A : Type*} [CommRing A] [Algebra ℝ A] 
     intro a
     rfl
 
-private local instance weightGammaAlgebra (T : Over (Spec (CommRingCat.of ℝ))) :
+local instance realSectionAlgebra (T : Over (Spec (CommRingCat.of ℝ))) :
     Algebra ℝ Γ(T.left, ⊤) :=
   Langlands.AlgebraicGeometry.AlgHomPointsPresheaf.gammaAlgebra (CommRingCat.of ℝ) T
 
@@ -330,7 +330,7 @@ private theorem generalLinearWeightCocharacter_real (n : ℕ) (m : Fin n → ℤ
       ((gmRealPoint x).left.appTop
         ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).inv
           (LaurentPolynomial.T 1))) = (x : ℝ)
-    rw [gmRealPoint_appTop_eq_eval]
+    rw [gmRealPoint, gmPoint_appTop_eq_eval]
     simp
   have hΓ : generalLinearGammaPoints n T
       (cocharacterRealMap (generalLinearWeightCocharacter n m P) x) =

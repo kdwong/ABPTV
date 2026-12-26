@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLogarithmSection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelInducingFactors
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology
 
 /-!
 # The actual logarithm differential for the original geometric Borel
@@ -21,8 +21,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -30,7 +30,6 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual original torus differential constructs the original

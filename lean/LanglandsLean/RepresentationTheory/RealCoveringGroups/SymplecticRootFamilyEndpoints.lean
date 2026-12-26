@@ -55,12 +55,9 @@ variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [ChartedSpace HK (C.preimage K)] [LieGroup IK ∞ (C.preimage K)]
   [CompactSpace (C.preimage K)]
 
-
 local notation "𝔤" => GroupLieAlgebra IG G
 
-local instance symplecticEndpointTangentFinite : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 attribute [local instance] LieRing.ofAssociativeRing
 local instance symplecticEndpointMatrixComplete : CompleteSpace SMat := FiniteDimensional.complete ℝ _
@@ -95,8 +92,8 @@ theorem symplectic_prescribed_root_endpoint_at_positions
     (hπ : (e (C.proj (γ Real.pi : E)) : SMat).IsDiag)
     (p q : «ι» ⊕ «ι») (hpq : p ≠ q)
     (hα : ∀ H : a, α.1 H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
     let u (i : «ι») := L (Multiplicative.ofAdd (Pi.single i Real.pi))
     let i := p.elim id id
     let j := q.elim id id
@@ -151,41 +148,48 @@ theorem symplectic_prescribed_root_endpoint_at_positions
     hXm hYm c hc (fun t ↦ (γ t : E)) (continuous_subtype_val.comp hr.1.continuous)
     (by simp [hr.2.1]) hγp hπ
 
+variable (hp : IsCoveringMap (C.proj : E → G))
+  (e : G ≃ₜ* symplecticGroup «ι» ℝ)
+  (d : (GroupLieAlgebra IG G) ≃ₗ⁅ℝ⁆ (LieAlgebra.Symplectic.sp «ι» ℝ))
+  (hde : ∀ (X : GroupLieAlgebra IG G) (t : ℝ),
+    (e (lieGroupExp (I := IG) (t • X)) : Matrix («ι» ⊕ «ι») («ι» ⊕ «ι») ℝ) =
+    NormedSpace.exp (t • (d X : Matrix («ι» ⊕ «ι») («ι» ⊕ «ι») ℝ)))
+  (L : Multiplicative («ι» → ℝ) →* E)
+  (hL : Continuous (fun t : «ι» → ℝ ↦ L (Multiplicative.ofAdd t)))
+  (hLp : (symplecticCoverOfEquiv C e.toMulEquiv).proj.comp L = symplecticCoordinateRotations)
+  (a : LieSubalgebra ℝ (GroupLieAlgebra IG G))
+  [a.IsCartanSubalgebra] [IsKilling ℝ (GroupLieAlgebra IG G)]
+  [IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
+  (hd : ∀ H : (GroupLieAlgebra IG G), H ∈ a ↔ (d H : Matrix («ι» ⊕ «ι») («ι» ⊕ «ι») ℝ).IsDiag)
+  (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
+  (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : GroupLieAlgebra IG G) = -(H : GroupLieAlgebra IG G))
+  (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ (GroupLieAlgebra IG G))
+  (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK)
+    a (C.proj.comp (C.preimage K).subtype) θ hθ hθi α (φ α))
+  (γ : a.root → ℝ → C.preimage K)
+  (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK)
+    (C.proj.comp (C.preimage K).subtype) (φ α) (γ α))
+  (hπ : ∀ α, (e (C.proj (γ α Real.pi : E)) : Matrix («ι» ⊕ «ι») («ι» ⊕ «ι») ℝ).IsDiag)
+  (hne : ∃ α, (γ α Real.pi : E) ^ 2 ≠ 1)
+
+include hp hde hL hLp hd hneg hφ hr hπ hne
+
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3800000 in
-/-- The involutive endpoints of the prescribed symplectic root family
-generate precisely the subgroup of lifted coordinate differences. The
-presence of one endpoint with nontrivial square excludes all one-pair
-endpoints from these generators.
+set_option maxHeartbeats 3600000 in
+/-- In the presence of a noninvolutive endpoint, the coordinate half turns
+are noninvolutive. Their pairwise quotients are involutions, and every
+quotient of distinct coordinate half turns occurs as a root endpoint.
 
 Blueprint: unitary_shimura.symplectic_coordinate_rotations
 -/
-theorem symplectic_prescribed_involutive_endpoint_subgroup
-    (hp : IsCoveringMap (C.proj : E → G))
-    (e : G ≃ₜ* symplecticGroup «ι» ℝ) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : SMat) =
-      NormedSpace.exp (t • (d X : SMat)))
-    (L : Multiplicative («ι» → ℝ) →* E)
-    (hL : Continuous (fun t : «ι» → ℝ ↦ L (Multiplicative.ofAdd t)))
-    (hLp : (symplecticCoverOfEquiv C e.toMulEquiv).proj.comp L = symplecticCoordinateRotations)
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H : 𝔤, H ∈ a ↔ (d H : SMat).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK)
-      a (C.proj.comp (C.preimage K).subtype) θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → C.preimage K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK)
-      (C.proj.comp (C.preimage K).subtype) (φ α) (γ α))
-    (hπ : ∀ α, (e (C.proj (γ α Real.pi : E)) : SMat).IsDiag)
-    (hne : ∃ α, (γ α Real.pi : E) ^ 2 ≠ 1) :
+theorem symplectic_prescribed_endpoint_shapes :
     let q := L.comp symplecticHalfTurnAngles
-    Subgroup.closure (Set.range fun α : {α : a.root // (γ α Real.pi : E) ^ 2 = 1} ↦
-      (γ α.val Real.pi : E)) =
-    Subgroup.closure (Set.range fun ij : «ι» × «ι» ↦
-      q (Multiplicative.ofAdd (Pi.single ij.1 1 - Pi.single ij.2 1))) := by
+    let u (i : «ι») := q (Multiplicative.ofAdd (Pi.single i 1))
+    let m (α : a.root) : E := γ α Real.pi
+    (∀ i, u i = L (Multiplicative.ofAdd (Pi.single i Real.pi))) ∧
+    (∀ i j, (u i * (u j)⁻¹) ^ 2 = 1) ∧
+    (∀ α, (∃ i, m α = u i ∨ m α = (u i)⁻¹) ∨ ∃ i j, m α = u i * (u j)⁻¹) ∧
+    (∀ i j, i ≠ j → ∃ α, m α = u i * (u j)⁻¹) ∧ ∀ i, (u i) ^ 2 ≠ 1 := by
   let q := L.comp symplecticHalfTurnAngles
   let u (i : «ι») := q (Multiplicative.ofAdd (Pi.single i 1))
   let m (α : a.root) : E := γ α Real.pi
@@ -201,10 +205,6 @@ theorem symplectic_prescribed_involutive_endpoint_subgroup
     by_cases h : j = i <;> simp [h]
   have hsq (i j : «ι») : (u i) ^ 2 = (u j) ^ 2 :=
     symplecticLiftedHalfTurn_sq_eq D hpD L hL hLp i j
-  have hquot (i j : «ι») :
-      q (Multiplicative.ofAdd (Pi.single i 1 - Pi.single j 1)) = u i * (u j)⁻¹ := by
-    exact (map_div q (Multiplicative.ofAdd (Pi.single i 1))
-      (Multiplicative.ofAdd (Pi.single j 1))).trans (div_eq_mul_inv _ _)
   have hshort (i j : «ι») : (u i * (u j)⁻¹) ^ 2 = 1 := by
     have hc : Commute (u i) (u j) :=
       (Commute.all (Multiplicative.ofAdd (Pi.single i 1))
@@ -212,8 +212,8 @@ theorem symplectic_prescribed_involutive_endpoint_subgroup
     rw [hc.inv_right.mul_pow, inv_pow, hsq i j, mul_inv_cancel]
   have hpos (α : a.root) (p q : «ι» ⊕ «ι») (hpq : p ≠ q)
       (hα : ∀ H : a, α.1 H =
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
+        signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+        signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
       let i := p.elim id id
       let j := q.elim id id
       if i = j then m α = u i ∨ m α = (u i)⁻¹
@@ -242,6 +242,37 @@ theorem symplectic_prescribed_involutive_endpoint_subgroup
     · rw [hj, hsq j i, hi]
     · rw [hj, inv_pow, hsq j i, hi, inv_one]
     · rw [hjk, hshort]
+  refine ⟨hu, hshort, hshape, ?_, hlong⟩
+  intro i j hij
+  obtain ⟨α, hα⟩ := exists_symplectic_root_of_difference a d hd i j hij
+  refine ⟨α, ?_⟩
+  have h := hpos α (.inl i) (.inl j) (fun h ↦ hij (Sum.inl.inj h)) hα
+  simpa only [Sum.elim_inl, id_eq, if_neg hij] using h
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3800000 in
+/-- The involutive endpoints of the prescribed symplectic root family
+generate precisely the subgroup of lifted coordinate differences. The
+presence of one endpoint with nontrivial square excludes all one-pair
+endpoints from these generators.
+
+Blueprint: unitary_shimura.symplectic_coordinate_rotations
+-/
+theorem symplectic_prescribed_involutive_endpoint_subgroup :
+    let q := L.comp symplecticHalfTurnAngles
+    Subgroup.closure (Set.range fun α : {α : a.root // (γ α Real.pi : E) ^ 2 = 1} ↦
+      (γ α.val Real.pi : E)) =
+    Subgroup.closure (Set.range fun ij : «ι» × «ι» ↦
+      q (Multiplicative.ofAdd (Pi.single ij.1 1 - Pi.single ij.2 1))) := by
+  let q := L.comp symplecticHalfTurnAngles
+  let u (i : «ι») := q (Multiplicative.ofAdd (Pi.single i 1))
+  let m (α : a.root) : E := γ α Real.pi
+  obtain ⟨_, hshort, hshape, hdiff, hlong⟩ :=
+    symplectic_prescribed_endpoint_shapes C K hp e d hde L hL hLp a hd θ hθ hθi hneg φ hφ γ hr hπ hne
+  have hquot (i j : «ι») :
+      q (Multiplicative.ofAdd (Pi.single i 1 - Pi.single j 1)) = u i * (u j)⁻¹ := by
+    exact (map_div q (Multiplicative.ofAdd (Pi.single i 1))
+      (Multiplicative.ofAdd (Pi.single j 1))).trans (div_eq_mul_inv _ _)
   change Subgroup.closure (Set.range fun α : {α : a.root // (m α) ^ 2 = 1} ↦ m α.val) =
     Subgroup.closure (Set.range fun ij : «ι» × «ι» ↦
       q (Multiplicative.ofAdd (Pi.single ij.1 1 - Pi.single ij.2 1)))
@@ -249,8 +280,9 @@ theorem symplectic_prescribed_involutive_endpoint_subgroup
   · apply (Subgroup.closure_le _).mpr
     rintro _ ⟨α, rfl⟩
     rcases hshape α.val with ⟨i, hi | hi⟩ | ⟨i, j, hij⟩
-    · exact False.elim (hlong i (by simpa only [hi] using α.property))
-    · have hh : (u i)⁻¹ ^ 2 = 1 := by simpa only [hi] using α.property
+    · exact False.elim (hlong i ((congrArg (fun x : E ↦ x ^ 2) hi).symm.trans α.property))
+    · have hh : (u i)⁻¹ ^ 2 = 1 :=
+        (congrArg (fun x : E ↦ x ^ 2) hi).symm.trans α.property
       rw [inv_pow, inv_eq_one] at hh
       exact False.elim (hlong i hh)
     · exact Subgroup.subset_closure ⟨(i, j), (hquot i j).trans hij.symm⟩
@@ -262,10 +294,9 @@ theorem symplectic_prescribed_involutive_endpoint_subgroup
         Subgroup.closure (Set.range fun α : {α : a.root // (m α) ^ 2 = 1} ↦ m α.val)
       rw [sub_self, show Multiplicative.ofAdd (0 : «ι» → ℤ) = 1 from rfl, map_one]
       exact Subgroup.one_mem _
-    · obtain ⟨α, hα⟩ := exists_symplectic_root_of_difference a d hd i j hij
-      have hh := hpos α (.inl i) (.inl j) (fun h ↦ hij (Sum.inl.inj h)) hα
-      have hh' : m α = u i * (u j)⁻¹ := by simpa only [Sum.elim_inl, id_eq, if_neg hij] using hh
-      have hαsq : (m α) ^ 2 = 1 := by rw [hh', hshort]
+    · obtain ⟨α, hh'⟩ := hdiff i j hij
+      have hαsq : (m α) ^ 2 = 1 :=
+        (congrArg (fun x : E ↦ x ^ 2) hh').trans (hshort i j)
       exact Subgroup.subset_closure ⟨⟨α, hαsq⟩, hh'.trans (hquot i j).symm⟩
 
 end Normalized

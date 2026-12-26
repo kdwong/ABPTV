@@ -45,9 +45,6 @@ def normalizerTensorUnit : E →ₗ[ℂ]
   map_add' e e' := by ext f; simp
   map_smul' c e := by ext f; simp
 
-@[simp] theorem normalizerTensorUnit_apply (e : E) (f : F) :
-    (normalizerTensorUnit H μ σ e).val f = e ⊗ₜ[ℂ] f := rfl
-
 /-- The unit intertwines the given quotient action with the multiplicity quotient action.
 Blueprint: unitary_shimura.multiplicity_weyl_action
 -/
@@ -110,4 +107,3 @@ def normalizerTensorUnitEquiv [Finite H]
     (normalizerTensorUnit_bijective H μ σ)
 
 end Langlands.RealCoveringGroups
-

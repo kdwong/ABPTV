@@ -18,6 +18,12 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairingMetaplecticParity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanImage
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedPositiveCartanImage
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanCenterFactors
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NestedCartanCoverCenter
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanImageTransport
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanImageAssembly
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairingLengthComparison
   declarations:
   - Langlands.RealCoveringGroups.integralCoweightLattice
   - Langlands.RealCoveringGroups.associatedCocharacterLattice
@@ -30,7 +36,7 @@ lean:
   - Langlands.RealCoveringGroups.associatedDualScaling_reflection
   - Langlands.RealCoveringGroups.relativeRootLength_eq_one_or_half
   - Langlands.RealCoveringGroups.exists_relativeRootLength_eq_one_or_third
-  - Langlands.RealCoveringGroups.integralCoweightLattice_eq_corootSpan_of_isG2
+  - Langlands.RealCoveringGroups.metaplectic_iff_odd_of_root_cases
   - Langlands.RealCoveringGroups.associatedRootDatum
   - Langlands.RealCoveringGroups.associatedDualRootDatum
   - Langlands.RealCoveringGroups.associatedRootDatum_pairing_scale
@@ -40,13 +46,34 @@ lean:
   - Langlands.RealCoveringGroups.associated_pairing_scale_of_real
   - Langlands.RealCoveringGroups.associatedDualScaling_multiplier_of_maximal
   - Langlands.RealCoveringGroups.associatedParameterMap_apply_coroot
-  - Langlands.RealCoveringGroups.associatedCompactCartanMap
-  - Langlands.RealCoveringGroups.associatedRealCartanMap
-  - Langlands.RealCoveringGroups.range_associatedCompactCartanMap_eq_map_center
-  - Langlands.RealCoveringGroups.range_prod_associatedCompactCartanMap_eq_map_center
   - Langlands.RealCoveringGroups.mem_range_associatedLatticeMap_iff
-  - Langlands.RealCoveringGroups.associatedCompactCartanMap_eq_zero_of_isG2
   - Langlands.RealCoveringGroups.exists_original_associated_cartan_images
+  - Langlands.RealCoveringGroups.ForAssociatedRootDatum
+  - Langlands.RealCoveringGroups.map_splitTorus_identityComponent_of_surjective_differential
+  - Langlands.RealCoveringGroups.associatedCartanMap_identityComponent_retained
+  - Langlands.RealCoveringGroups.associatedCartanMap_identityComponent_dual
+  - Langlands.RealCoveringGroups.square_mem_doubleCover_center_image
+  - Langlands.RealCoveringGroups.mem_doubleCover_center_image_iff_factors
+  - Langlands.RealCoveringGroups.splitTorus_identityComponent_le_doubleCover_center_image
+  - Langlands.RealCoveringGroups.mem_splitTorus_doubleCover_center_image_iff_factors
+  - Langlands.RealCoveringGroups.exists_nested_preimage_equiv
+  - Langlands.RealCoveringGroups.map_center_nested_preimage_eq
+  - Langlands.RealCoveringGroups.compact_center_image_of_ambient_equality
+  - Langlands.RealCoveringGroups.range_comp_eq_original_center_image
+  - Langlands.RealCoveringGroups.range_splitTorusMap_eq_doubleCover_center_image
+  - Langlands.RealCoveringGroups.original_splitCartan_image_eq_center_image
+  - Langlands.RealCoveringGroups.rootForm_root_self_eq_cast_of_pairingIn
+  - Langlands.RealCoveringGroups.relativeRootLength_eq_real_ratio_of_pairingIn
+  - Langlands.RealCoveringGroups.maximal_root_length_iff_of_pairingIn
+  - Langlands.RealCoveringGroups.all_relativeRootLength_eq_one_iff_of_pairingIn
+  - Langlands.RealCoveringGroups.isG2_iff_of_pairingIn
+  - Langlands.RealCoveringGroups.cast_posRootForm_rootLength
+  - Langlands.RealCoveringGroups.posRootForm_rootLength_le_iff
+  - Langlands.RealCoveringGroups.relativeRootLength_eq_one_iff_maximal
+  - Langlands.RealCoveringGroups.relativeRootLength_eq_one_or_third_of_maximal
+  - Langlands.RealCoveringGroups.isG2_or_maximal_iff_odd_reciprocal
+  - Langlands.RealCoveringGroups.exists_integral_relativeRootLength_reciprocal
+  - Langlands.RealCoveringGroups.metaplectic_iff_odd_reciprocal_of_root_criterion
 verification:
   statement: accepted
   proof: accepted
@@ -68,8 +95,8 @@ tags:
 # The Associated Root Datum and Cartan Image
 
 **Source in ABPTV.** The root datum and lattice map are those of
-Definition 6.1 and equation (6.2), pp. 719–720. The two Cartan image
-equalities are Lemma 6.3, pp. 719–720. The comparison in split Cartan
+[Definition 6.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and equation (6.2), pp. 719–720. The two Cartan image
+equalities are [Lemma 6.3](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 719–720. The comparison in split Cartan
 coordinates uses the commutator formula (3.3), p. 707.
 [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3)
 
@@ -201,8 +228,29 @@ precisely the allowed second coordinates. \(\square\)
 ## Scope
 
 Given a split realization of the associated root datum,
+For a property $F(D,\psi)$ of a root datum and its cocharacter map,
+`ForAssociatedRootDatum` asserts $F(D,\psi)$ for the pair prescribed
+by [Definition 6.1](https://doi.org/10.1090/S0894-0347-06-00530-3), pp. 719–720. It uses the original datum in the simply laced and
+$G_2$ cases and the dual datum in all other cases. In either case the
+range of $\psi$ consists of precisely the cocharacters whose integral
+pairings with the entire coroot lattice are even.
+
 `exists_original_associated_cartan_images` proves both Cartan image
 equalities for the original connected double cover. The proof identifies
 the prescribed cocharacter homomorphism using the differential of the
 original Cartan inclusion. It derives the covering commutator formula
 from the metaplectic-root criterion for the original cover.
+
+**Lemma.** For either associated root datum, let $\Psi$ be a morphism
+of the prescribed real split tori $H^\sharp\to H$ inducing the specified map
+on cocharacters. Then
+$\Psi(H^\sharp(\mathbb R)^\circ)=H(\mathbb R)^\circ$.
+
+**Proof.** The cocharacter map becomes an isomorphism after tensoring
+with $\mathbb R$, so its differential is surjective. In split coordinates,
+the exponential map from the real Lie algebra onto the positive torus
+is surjective. Lifting a logarithm through the differential and applying
+the exponential proves surjectivity onto the identity component. The
+reverse inclusion follows from connectedness. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/06_associated_linear_group/associated_root_datum_and_cartan_image.md) includes supplementary proofs for this entry.

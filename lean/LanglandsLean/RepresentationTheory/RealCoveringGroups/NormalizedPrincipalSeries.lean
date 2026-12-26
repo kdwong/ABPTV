@@ -1,8 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
 # Smooth normalized principal series
@@ -122,7 +120,7 @@ def normalizedPrincipalSeries (B K : Subgroup G) (m : B →* M)
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance (B K : Subgroup G) (m : B →* M) (logA : B →* Multiplicative A)
+local instance normalizedPrincipalSeriesAddCommGroup (B K : Subgroup G) (m : B →* M) (logA : B →* Multiplicative A)
     (δ : Representation ℂ M W) (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ) :
     AddCommGroup (normalizedPrincipalSeries IG B K m logA δ positiveRoots ν).toSubmodule :=
   Submodule.addCommGroup (R := ℂ)
@@ -184,9 +182,6 @@ theorem isAdmissible_normalizedPrincipalSeries {EK HK : Type*}
 
 variable [CompleteSpace E] [FiniteDimensional ℝ E]
 
-local instance principalSeriesLieGroup : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 /-- The complex Lie action on the normalized principal series is the
 complexification of differentiation of its right translations.
 
@@ -247,95 +242,6 @@ theorem normalizedPrincipalSeries_jointAction_globalCenter
     exact (w.val.property zB x).trans (hscalar (w.val.val x))
   change jointActionCompactHom P.toRepresentation d zK • u = (χ z : ℂ) • u
   rw [hzR, IsScalarTower.algebraMap_smul]
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1200000 in
-/-- For a smooth compact inclusion and a product decomposition, the
-normalized principal series satisfies the Harish-Chandra conditions
-if and only if its differentiated Lie action is finitely generated.
-
-Blueprint: unitary_shimura.normalized_principal_series
--/
-theorem isHarishChandraModule_normalizedPrincipalSeries_iff {EK HK : Type*}
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
-    [CompleteSpace EK] [FiniteDimensional ℝ EK] [T2Space G]
-    (B K : Subgroup G) (IK : ModelWithCorners ℝ EK HK) [ChartedSpace HK K]
-    [LieGroup IK ∞ K] [T2Space K] [CompactSpace K]
-    (m : B →* M) (logA : B →* Multiplicative A) (δ : Representation ℂ M W)
-    (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
-    (hi : ContMDiff IK IG ∞ (K.subtype : K → G))
-    (hBK : ∀ g : G, ∃ (b : B) (k : K), (b : G) * (k : G) = g) :
-    let P := normalizedPrincipalSeries IG B K m logA δ positiveRoots ν
-    let d := normalizedPrincipalSeriesLieAction IG B K m logA δ positiveRoots ν
-    IsHarishChandraModule (IG := IG) (IK := IK) K.subtype P.toRepresentation d ↔
-      IsFinitelyGeneratedLieAction d := by
-  intro P d
-  constructor
-  · exact fun h ↦ h.2.2.2.2.2.2
-  · intro h
-    let σ := normalizedInducingRepresentation m logA δ positiveRoots ν
-    have hker : Finite K.subtype.ker := by
-      rw [Subgroup.ker_subtype]
-      infer_instance
-    refine ⟨hi, hker, isSmoothLocallyFinite_smoothFiniteCoinduced IG IK K.subtype B.subtype σ hi,
-      isAdmissible_normalizedPrincipalSeries IG B K IK m logA δ positiveRoots ν hBK, ?_, ?_, h⟩
-    · intro k X v
-      exact differentiatedInducedAction_covariant K.subtype B.subtype σ k X v
-    · intro S hS hsm v X
-      exact differentiatedInducedAction_eq_finiteOrbitDerivative K.subtype B.subtype σ hi S hS hsm v X
-
-section SimpleSubquotient
-
-set_option quotPrecheck false
-
-variable {EK HK S Q : Type*}
-  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
-  [CompleteSpace EK] [FiniteDimensional ℝ EK] [T2Space G]
-  (B K : Subgroup G) (IK : ModelWithCorners ℝ EK HK) [ChartedSpace HK K]
-  [LieGroup IK ∞ K] [T2Space K] [CompactSpace K]
-  (m : B →* M) (logA : B →* Multiplicative A) (δ : Representation ℂ M W)
-  (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
-
-local notation "P₀" => normalizedPrincipalSeries IG B K m logA δ positiveRoots ν
-local notation "d₀" => normalizedPrincipalSeriesLieAction IG B K m logA δ positiveRoots ν
-local notation "J₀" => jointActionAlgebra (P₀).toRepresentation d₀
-local notation "κ₀" => jointActionCompactHom (P₀).toRepresentation d₀
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- Every simple subquotient of the normalized principal series satisfies the
-Harish-Chandra conditions under smooth compact inclusion and $G=BK$.
-
-Blueprint: unitary_shimura.normalized_principal_series
--/
-theorem normalizedPrincipalSeries_simpleSubquotient_isHarishChandraModule
-    (hi : ContMDiff IK IG ∞ (K.subtype : K → G))
-    (hBK : ∀ g : G, ∃ (b : B) (k : K), (b : G) * (k : G) = g)
-    [AddCommGroup S] [Module ℂ S] [Module ℝ S] [IsScalarTower ℝ ℂ S]
-    [AddCommGroup Q] [Module ℂ Q] [Module ℝ Q] [IsScalarTower ℝ ℂ Q]
-    [Module J₀ S] [IsScalarTower ℂ J₀ S] [Module J₀ Q] [IsScalarTower ℂ J₀ Q]
-    [IsSimpleModule J₀ Q]
-    (j : S →ₗ[J₀] (P₀).toSubmodule) (hj : Function.Injective j)
-    (q : S →ₗ[J₀] Q) (hq : Function.Surjective q) :
-    IsHarishChandraModule (IG := IG) (IK := IK) K.subtype
-      (algebraActionRepresentation (A := J₀) κ₀ Q)
-      (jointActionModuleLieHom (P₀).toRepresentation d₀ Q) := by
-  let σ := normalizedInducingRepresentation m logA δ positiveRoots ν
-  have hker : Finite K.subtype.ker := by
-    rw [Subgroup.ker_subtype]
-    infer_instance
-  refine isHarishChandraModule_jointActionModuleLieHom_of_simpleSubquotient
-    (P₀).toRepresentation d₀ K.subtype hi hker
-    (isSmoothLocallyFinite_smoothFiniteCoinduced IG IK K.subtype B.subtype σ hi)
-    (isAdmissible_normalizedPrincipalSeries IG B K IK m logA δ positiveRoots ν hBK) ?_ ?_ j hj q hq
-  · intro k X
-    exact LinearMap.ext fun v ↦ differentiatedInducedAction_covariant K.subtype B.subtype σ k X v
-  · intro U _ _ _ _ τ hU hSm f v X
-    exact differentiatedInducedAction_intertwiningMap_finiteOrbitDerivative
-      K.subtype B.subtype σ hi τ hU hSm f v X
-
-end SimpleSubquotient
-
 /-- The normalized principal series with its differentiated complex Lie action
 has a distinguished simple subquotient under the smooth Iwasawa factorization.
 

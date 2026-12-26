@@ -17,21 +17,15 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedPhaseWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPhaseHighestWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMixedExteriorHighestWeight
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSymplecticPetiteTable
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactLieComplexification
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactMatrixDifferential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCActualCompactLieComplexification
   declarations:
   - Langlands.RealCoveringGroups.matrix_diagonalWeight_total_eq
   - Langlands.RealCoveringGroups.exists_matrix_zeroWeight_of_total_zero
-  - Langlands.RealCoveringGroups.typeC_positiveRootShift_violates_phaseLevel
   - Langlands.RealCoveringGroups.typeC_phaseWeight_entries_of_sum_eq_zero
   - Langlands.RealCoveringGroups.typeC_phaseWeight_card_supports_of_sum_eq_zero
-  - Langlands.RealCoveringGroups.exists_symplecticRelevantWeight_of_spherical_phase_bounds
-  - Langlands.RealCoveringGroups.exists_lieModuleEquiv_of_same_highestWeight
   - Langlands.RealCoveringGroups.matrixStrictLower_sup_upperTriangular
   - Langlands.RealCoveringGroups.matrixUpperTriangular_lie_of_diagonalWeight
-  - Langlands.RealCoveringGroups.typeC_sphericalMultiplicity_equiv_of_highestWeight_table
   - Langlands.RealCoveringGroups.matrixSingle_lie_of_diagonalWeight
   - Langlands.RealCoveringGroups.exists_complexificationEquiv_of_skewHermitian_matrix_generators
   - Langlands.RealCoveringGroups.typeCConjugateComplexMatrix
@@ -80,3 +74,5 @@ For an $\mathfrak{sl}_2$-triple $(h,e,f)$, a **primitive vector of weight $\lamb
 For irreducible $\mathfrak{gl}_n(\mathbb C)$-modules, two highest-weight vectors with the same diagonal weight determine isomorphic modules. Indeed, their upper triangular actions agree on the two lines, and a strictly decreasing real diagonal gives a grading element to which the [[node:unitary_shimura.highest_weight_lowering|highest-weight uniqueness proposition]] applies.
 
 For smooth irreducible representations of the connected compact subgroup, a highest-weight isomorphism for the transported complexified actions also intertwines the real orbit differentials. The group intertwining theorem therefore gives an equivalence of the original compact representations.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPhaseHighestWeights.lean#L44) includes supplementary proofs for this entry.

@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothInducedCompactAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexPositiveRootSpaces
 
@@ -84,40 +81,7 @@ theorem central_evaluation_zero_on_finite_connected_orbit_of_ringHom
   have h := (memN _).mp hk (1 : A)
   simpa only [map_one, Module.End.one_apply] using h
 
-set_option backward.isDefEq.respectTransparency false in
-/-- A central scalar identity under linear evaluation forces zero
-evaluation on the complete connected-group orbit of the central error,
-using the actual finite-dimensional orbit differential. -/
-theorem central_evaluation_zero_on_finite_connected_orbit
-    {EK HK K S A V W : Type*}
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
-    [TopologicalSpace HK] (IK : ModelWithCorners ℝ EK HK) [IK.Boundaryless]
-    [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K]
-    [T2Space K] [ConnectedSpace K]
-    [AddCommGroup S] [Module ℂ S] [Module ℝ S] [IsScalarTower ℝ ℂ S]
-    [Ring A] [Algebra ℂ A]
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    (hS : Module.Finite ℂ S) (τ : Representation ℂ K S)
-    (hτ : IsSmoothFiniteRepresentation (I := IK) hS τ)
-    (D : A →ₐ[ℂ] Module.End ℂ V) (j : S →ₗ[ℂ] V) (F : V →ₗ[ℂ] W)
-    (κ : GroupLieAlgebra IK K → A)
-    (hcompat : ∀ (X : GroupLieAlgebra IK K) (w : S),
-      j (finiteRepresentationDifferential hS τ hτ X w) = D (κ X) (j w))
-    (z : Subalgebra.center ℂ A) (c : ℂ)
-    (hF : ∀ v : V, F (D (z : A) v) = c • F v)
-    (e : S) (v : V) (he : j e = D (z : A) v - c • v) (k : K) :
-    F (j (τ k e)) = 0 :=
-  central_evaluation_zero_on_finite_connected_orbit_of_ringHom IK hS τ hτ
-    D.toRingHom j F κ hcompat z (Subalgebra.mem_center_iff.mp z.property) c hF e v he k
-
-
-local instance centralPropagationFiniteDimensional
-    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A fixed central element acts by its scalar at the identity on the

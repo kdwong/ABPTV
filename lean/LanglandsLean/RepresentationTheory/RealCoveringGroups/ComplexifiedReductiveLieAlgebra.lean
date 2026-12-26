@@ -8,7 +8,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRadica
 Home node: unitary_shimura.complexified_reductive_lie_algebra.
 The derived ideal is identified through scalar extension of its actual
 inclusion. Its Killing form is transported by that same Lie equivalence.
-Draft: verification is deferred until the remaining proof sources are ready.
 -/
 
 noncomputable section

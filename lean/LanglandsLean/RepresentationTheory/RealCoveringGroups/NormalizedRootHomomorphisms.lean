@@ -98,17 +98,6 @@ theorem sl2_isSl2Triple : IsSl2Triple sl2H sl2E sl2F := by
   simpa only [sl2H, sl2E, sl2F] using
     (TauCeti.isSl2Triple_single (R := ℝ) (i := (0 : Fin 2)) (j := 1) zero_ne_one)
 
-/-- Negative transpose negates the standard diagonal element.
-
-Blueprint: unitary_shimura.normalized_root_homomorphisms
--/
-@[simp] theorem sl2NegativeTranspose_H : sl2NegativeTranspose sl2H = -sl2H := by
-  apply Subtype.ext
-  change -sl2H.val.transpose = -sl2H.val
-  ext i j
-  fin_cases i <;> fin_cases j <;> norm_num [sl2NegativeTranspose, sl2H,
-    SpecialLinear.val_singleSubSingle, Matrix.single]
-
 /-- Negative transpose sends the upper generator to the negative lower generator.
 
 Blueprint: unitary_shimura.normalized_root_homomorphisms
@@ -198,9 +187,7 @@ variable {EG HG G EC HC C : Type*}
   {IC : ModelWithCorners ℝ EC HC}
   [Group C] [TopologicalSpace C] [ChartedSpace HC C]
 
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- A normalized rank-one homomorphism is nonzero, carries the diagonal
 line into the specified Cartan subalgebra, the upper root line into its true

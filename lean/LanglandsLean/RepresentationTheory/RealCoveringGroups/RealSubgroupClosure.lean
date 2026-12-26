@@ -17,10 +17,7 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "RP" G:arg => (S ⟶ (Grp.X G))
 
-abbrev subgroupClosureOver := fun G ↦ @RealGroupPoints.over G
-abbrev subgroupClosureGrp := fun G ↦ @RealGroupPoints.groupObject G
-abbrev subgroupClosureTopology := fun G ↦ @RealGroupPoints.topology G
-attribute [local instance] subgroupClosureOver subgroupClosureGrp subgroupClosureTopology
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in

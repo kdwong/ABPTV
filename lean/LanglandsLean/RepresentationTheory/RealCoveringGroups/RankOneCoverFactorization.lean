@@ -56,27 +56,6 @@ theorem doubleCover_factors_iff (q : RealCoveringGroup.AlgebraicDoubleCover S U)
     exact congrArg Subtype.val
       ((q.proj.liftOfSurjective q.surjective).symm_apply_apply ⟨Φ, hk⟩)
 
-/-- For an actual covering projection and continuous homomorphism,
-the algebraic factor is continuous by the quotient-map property.
-
-Blueprint: unitary_shimura.rank_one_cover_factorization
--/
-theorem doubleCover_continuous_factors_iff
-    [TopologicalSpace S] [TopologicalSpace U] [TopologicalSpace E]
-    (q : RealCoveringGroup.AlgebraicDoubleCover S U)
-    (hq : IsCoveringMap (q.proj : U → S))
-    (Φ : U →* E) (hΦ : Continuous Φ) :
-    (∃ Ψ : S →* E, Continuous Ψ ∧ Ψ.comp q.proj = Φ) ↔ Φ q.z = 1 := by
-  constructor
-  · rintro ⟨Ψ, _, hΨ⟩
-    exact (doubleCover_factors_iff q Φ).mp ⟨Ψ, hΨ⟩
-  · intro hz
-    obtain ⟨Ψ, hΨ⟩ := (doubleCover_factors_iff q Φ).mpr hz
-    refine ⟨Ψ, (hq.isQuotientMap q.surjective).continuous_iff.mpr ?_, hΨ⟩
-    change Continuous (Ψ.comp q.proj)
-    rw [hΨ]
-    exact hΦ
-
 section Smooth
 
 variable {FS HS FU HU FE HE : Type*}
@@ -110,7 +89,6 @@ theorem contMDiff_iff_comp_of_surjective_isLocalDiffeomorph (q : U → S) (hs : 
     change f y = f (q ((hq u).localInverse y))
     exact congrArg f hy.symm
 
-
 /-- For a smooth homomorphism and an actual local-diffeomorphism projection,
 smooth factorization is equivalent to killing the distinguished kernel element.
 
@@ -130,7 +108,6 @@ theorem doubleCover_smooth_factors_iff (q : RealCoveringGroup.AlgebraicDoubleCov
     change ContMDiff IU IE ∞ (Ψ.comp q.proj)
     rw [hΨ]
     exact hΦ
-
 
 end Smooth
 
@@ -252,20 +229,6 @@ theorem isMetaplecticRankOneMap_iff_image_sq_eq_kernel
     IsMetaplecticRankOneMap (IS := IS) (IE := IE) q Φ ↔ (Φ r) ^ 2 = C.z := by
   rw [doubleCover_image_sq q Φ r hr]
   exact isMetaplecticRankOneMap_iff_eq_kernel q hq C Φ hΦ φ hd
-
-/-- For an actual source element with the stated source-cover square,
-smooth factorization is equivalent to the square of its image being one.
-
-Blueprint: unitary_shimura.rank_one_cover_factorization
--/
-theorem not_isMetaplecticRankOneMap_iff_image_sq_eq_one
-    (q : RealCoveringGroup.AlgebraicDoubleCover
-      (Matrix.SpecialLinearGroup (Fin 2) ℝ) U)
-    (hq : IsLocalDiffeomorph IU IS ∞ (q.proj : U → Matrix.SpecialLinearGroup (Fin 2) ℝ))
-    (Φ : U →* E) (hΦ : ContMDiff IU IE ∞ Φ) (r : U) (hr : r ^ 2 = q.z) :
-    ¬ IsMetaplecticRankOneMap (IS := IS) (IE := IE) q Φ ↔ (Φ r) ^ 2 = 1 := by
-  rw [isMetaplecticRankOneMap_iff_ne_one q hq Φ hΦ,
-    not_not, doubleCover_image_sq q Φ r hr]
 
 end ActualRankOne
 

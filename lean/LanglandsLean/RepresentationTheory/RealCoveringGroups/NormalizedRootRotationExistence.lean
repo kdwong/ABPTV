@@ -101,11 +101,7 @@ section RootGenerator
 
 variable [CompleteSpace EG]
 
-
-local instance normalizedRotationFiniteDimensionalGroupLieAlgebra [FiniteDimensional ℝ EG] :
-    FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- The actual compact differential-image condition constructs the unique
 curve satisfying the existing normalized-root-rotation predicate.

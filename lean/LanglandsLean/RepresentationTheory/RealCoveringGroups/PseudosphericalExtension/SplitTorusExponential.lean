@@ -1,12 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedTorus
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicNormalizerQuotient
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Tactic.Linarith
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
 
 /-!
@@ -76,7 +70,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -139,7 +132,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -157,10 +149,8 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -244,7 +234,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -321,7 +310,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -342,16 +330,12 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-private local instance semisimpleExponentialAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3400000 in

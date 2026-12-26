@@ -1,7 +1,5 @@
-import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
 import LanglandsLean.AlgebraicGroups.RootData.OddTypeBRootFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # A strongly orthogonal spanning family in odd type B

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCorootComparison
-import Mathlib.AlgebraicGeometry.Noetherian
 
 /-!
 # The algebraic root reflection and the original coroot
@@ -49,7 +48,7 @@ section Kernel
 
 variable {T : Grp (Over (Spec R))} (α : CharacterGroup R T)
 
-local instance kernelTorusOver : T.X.left.Over (Spec R) := ⟨T.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance kernelTorusGroup : GrpObj (T.X.left.asOver (Spec R)) := T.grp
 local notation "P" => equalizerSubobject α (0 : T ⟶ 𝔾ₘ R)
 local notation "K" => Subobject.underlying.obj (P)
@@ -189,7 +188,7 @@ section AlgebraicReflection
 
 variable {T G : Grp (Over (Spec R))} [IsAffine T.X.left] [LocallyOfFiniteType T.X.hom]
 
-local instance reflectionAmbientOver : G.X.left.Over (Spec R) := ⟨G.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance reflectionAmbientGroup : GrpObj (G.X.left.asOver (Spec R)) := G.grp
 
 /-- The algebraic reflection in a root is the nonidentity action on the torus
@@ -259,21 +258,11 @@ local notation "B" => Grp.mk (G.asOver (Spec R))
 
 local instance originalCorootAmbientAffine : IsAffine G := isAffine_of_isAffineHom (G ↘ Spec R)
 
-local instance originalCorootPointTopology (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] : TopologicalSpace (points ℝ Q ℝ) := realPointsTopology Q
+attribute [local instance] realPointsTopology
 
-local instance originalCorootPointCharts (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
-    ChartedSpace (Model Q) (points ℝ Q ℝ) := realPointsChartedSpace Q
+attribute [local instance] realPointsChartedSpace
 
-local instance originalCorootPointLieGroup (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
-    LieGroup (Chart Q) ∞ (points ℝ Q ℝ) := realPoints_lieGroup Q
-
-local instance originalCorootPointMinSmoothness (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
-    LieGroup (Chart Q) (minSmoothness ℝ 3) (points ℝ Q ℝ) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
+attribute [local instance] realPoints_lieGroup
 
 local notation "𝔞₀" => GroupLieAlgebra (Chart A) (points ℝ A ℝ)
 local notation "𝔤" => GroupLieAlgebra (Chart G) (points ℝ G ℝ)
@@ -281,9 +270,7 @@ local notation "D" => derivedSeries ℝ 𝔤 1
 
 variable [HasCentralRadical ℝ (GroupLieAlgebra (Chart G) (points ℝ G ℝ))]
 
-local instance originalCorootAmbientFiniteDimensional : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ (Model G)
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local instance originalCorootDerivedKilling : IsKilling ℝ D := isKilling_derivedSeries
 
@@ -378,7 +365,7 @@ private theorem algebraicRootReflection_mfderiv
         rw [hv, smul_zero, lieGroupExp_zero]
       change characterRealUnit α (curve t) = 1 at hval
       exact (gmRealPoint_characterRealUnit α (curve t)).symm.trans
-        ((congrArg gmRealPoint hval).trans gmRealPoint_one)
+        ((congrArg gmRealPoint hval).trans gmPoint_one)
     have hcurver : (r : points ℝ A ℝ → points ℝ A ℝ) ∘ curve = curve :=
       funext (comp_eq_of_curve_through_characterKernel α s.hom hfix curve hcurve.continuous hcurve0 hker)
     have hc := mfderiv_comp_apply_of_eq (0 : ℝ)

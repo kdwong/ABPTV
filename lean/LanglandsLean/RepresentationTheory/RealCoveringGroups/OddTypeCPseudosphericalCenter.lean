@@ -1,7 +1,6 @@
 import LanglandsLean.AlgebraicGroups.RootData.TypeCShortRootTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProjectedCartanSignGeneration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExtensionCount
 
 /-!
 # The short-root endpoint complement in odd symplectic rank
@@ -115,7 +114,6 @@ theorem isCompl_ker_of_even_offDiagonal_signs
 
 end Langlands.RealCoveringGroups
 
-
 open Langlands.RootData TauCeti.DynkinType
 
 namespace Langlands.RealCoveringGroups
@@ -144,10 +142,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}

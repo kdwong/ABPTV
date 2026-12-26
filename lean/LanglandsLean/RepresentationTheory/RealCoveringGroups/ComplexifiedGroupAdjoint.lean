@@ -1,10 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
 import LieGroups.HomomorphismLieAlgebra
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Algebra.Lie.BaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # The smooth complexified adjoint representation
@@ -91,7 +87,6 @@ theorem complexifiedGroupAdjoint_tmul (i : K →* G) (k : K)
 
 section Bracket
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Each operator of the complexified adjoint representation preserves the
 complex Lie bracket.
@@ -140,12 +135,6 @@ def complexifiedGroupAdjointLieEquiv [CompleteSpace E] (j : K →* G) (t : K) :
       rfl
     map_lie' := fun {x y} ↦ complexifiedGroupAdjoint_map_lie j t x y }
 
-@[simp]
-theorem complexifiedGroupAdjointLieEquiv_apply [CompleteSpace E] (j : K →* G) (t : K)
-    (X : ℂ ⊗[ℝ] GroupLieAlgebra I G) :
-    complexifiedGroupAdjointLieEquiv (I := I) j t X = complexifiedGroupAdjoint (I := I) j t X :=
-  rfl
-
 end Bracket
 
 variable [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
@@ -191,18 +180,5 @@ theorem isSmoothFiniteRepresentation_complexifiedGroupAdjoint [FiniteDimensional
     change ContMDiff IK 𝓘(ℝ, _) ∞ (fun k ↦ e
       (c ⊗ₜ[ℝ] LieGroups.lieAdjoint (I := I) (i k) X))
     exact hc
-
-/-- The actual compact tangent inclusion intertwines the adjoint
-representations before and after complexification.
-
-Blueprint: unitary_shimura.parabolic_compact_differential
--/
-theorem complexifiedGroupAdjoint_compact_tangent [LieGroup IK ∞ K]
-    (i : K →* G) (hi : ContMDiff IK I ∞ i) (k : K) (X : GroupLieAlgebra IK K) :
-    complexifiedGroupAdjoint (I := I) i k
-        (1 ⊗ₜ[ℝ] LieGroups.homLieDifferential (I := IK) (J := I) i X) =
-      1 ⊗ₜ[ℝ] LieGroups.homLieDifferential (I := IK) (J := I) i
-        (LieGroups.lieAdjoint (I := IK) k X) := by
-  rw [complexifiedGroupAdjoint_tmul, LieGroups.homLieDifferential_adjoint i hi]
 
 end Langlands.RealCoveringGroups

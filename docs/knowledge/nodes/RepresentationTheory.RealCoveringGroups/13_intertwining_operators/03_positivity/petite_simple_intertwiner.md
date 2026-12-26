@@ -29,9 +29,7 @@ lean:
   - Langlands.RealCoveringGroups.quarter_conjugation_absolute_weight
   - Langlands.RealCoveringGroups.petite_rankOne_positive_formula
   - Langlands.RealCoveringGroups.petite_rankOne_meromorphic_formula
-  - Langlands.RealCoveringGroups.petite_rankOne_ordinary_formula
   - Langlands.RealCoveringGroups.compact_petite_simple_intertwiner
-  - Langlands.RealCoveringGroups.petite_simple_factor_eigenvalues
   - Langlands.RealCoveringGroups.original_petite_simple_intertwiner
 verification:
   statement: accepted
@@ -139,3 +137,5 @@ a reduced expression, required for [[result:13.19]], is a separate assertion.
 ### Lean verification
 
 The four supporting sources and the complete single-file proof passed Lean 4.33.0. All eleven principal transitive-axiom checks contain only `propext`, `Classical.choice`, and `Quot.sound`. The complete proof is `lean/tmp/prop1318/Complete.lean`; the source hashes and successful checks are recorded in `lean/tmp/prop1318/verification.json`. No whole-project build is asserted.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/petite_simple_intertwiner.md) includes supplementary proofs for this entry.

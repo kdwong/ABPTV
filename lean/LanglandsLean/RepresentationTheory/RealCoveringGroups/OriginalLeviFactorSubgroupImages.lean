@@ -1,10 +1,8 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootBaseRegularDirection
 import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
-import LieGroups.HomomorphismUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupInductionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
 
 /-! # Subgroup images for the original Levi factor homomorphisms -/
 
@@ -18,11 +16,7 @@ namespace Langlands.RealCoveringGroups
 local notation "Chart" E:arg => 𝓘(ℝ, E)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-
-local instance originalLeviSubgroupImageFinite {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace G] [ChartedSpace E G] [Group G] :
-    FiniteDimensional ℝ (GroupLieAlgebra (Chart E) G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 section RankOne
 

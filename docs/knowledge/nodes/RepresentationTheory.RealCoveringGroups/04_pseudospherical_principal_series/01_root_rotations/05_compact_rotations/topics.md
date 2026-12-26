@@ -2,7 +2,7 @@
 
 [Section 4 overview](../../topics.md)
 
-Result supported here: [Compact root rotations and sign uniqueness](compact_root_rotation_construction.md).
+Result supported here: [Compact root rotations and sign uniqueness](compact_root_rotation_construction.md) (proof in the earlier edition).
 
 Use the embedded compact subgroup structures in A1.3. The fixed-subgroup differential theorem puts the Cartan-fixed generator from A2 in the required differential range. One-parameter existence constructs the curve in that original subgroup, and covering-lift uniqueness identifies it with the curve of A4.
 

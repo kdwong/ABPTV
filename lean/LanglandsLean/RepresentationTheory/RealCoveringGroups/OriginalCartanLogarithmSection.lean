@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorGroupHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothVectorCharacterUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm
 
@@ -110,12 +111,8 @@ theorem original_borel_logarithm_eq_comp_torus_logarithm
       exact mul_inv_cancel_right _ _
     have hpow : t ^ 2 = 1 := hj (by
       rw [map_pow, ht, ← Subgroup.coe_pow, hM, Subgroup.coe_one, map_one])
-    have hzero : (logT t).toAdd = 0 := by
-      have h := congrArg (fun y ↦ (logT y).toAdd) hpow
-      have h₂ : (2 : ℝ) • (logT t).toAdd = 0 := by
-        simpa only [map_pow, map_one, toAdd_pow, toAdd_one, ← Nat.cast_smul_eq_nsmul ℝ,
-          Nat.cast_ofNat] using h
-      exact (smul_eq_zero.mp h₂).resolve_left (by norm_num)
+    have hzero : (logT t).toAdd = 0 :=
+      congrArg Multiplicative.toAdd (vectorGroupHom_eq_one_of_sq_eq_one logT hpow)
     have htx : t * x = p b := inv_mul_cancel_right _ _
     have hlog : (logT (p b)).toAdd = (logA b).toAdd := by
       rw [← htx, map_mul, toAdd_mul, hzero, zero_add]

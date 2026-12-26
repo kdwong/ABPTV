@@ -17,7 +17,6 @@ variable {E H G K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [Group G] [TopologicalSpace G]
   [ChartedSpace H G] [LieGroup I ∞ G] [Group K]
 
-
 local instance compactWeylTangentFinite : Module.Finite ℝ (GroupLieAlgebra I G) := by
   change Module.Finite ℝ E
   infer_instance
@@ -83,46 +82,5 @@ theorem exists_compact_representative_of_complexified_weylGroup
     abel
   intro w
   exact exists_compact_representative_of_weylGroup h A h1 hm hreflection w
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-/-- The prescribed normalized quarter rotations give the compact representatives
-of the full Weyl group on the complexified Cartan.
-
-Blueprint: unitary_shimura.distinguished_factor
--/
-theorem exists_compact_representative_of_complexified_weylGroup_of_normalized_rotations
-    {F J B : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [TopologicalSpace J] {IK : ModelWithCorners ℝ F J}
-    [TopologicalSpace K] [ChartedSpace J K] [LieGroup IK ∞ K] [CompactSpace K]
-    [T2Space G] [BoundarylessManifold I G]
-    [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
-    [IsKilling ℝ (GroupLieAlgebra I G)]
-    (R : G →* Bˣ) (hR : ContMDiff I 𝓘(ℝ, B) ∞ R) (hRi : Function.Injective R)
-    (j : K →* G) (a : LieSubalgebra ℝ (GroupLieAlgebra I G))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra I G)]
-    (θ : MulAut G) (hs : ContMDiff I I ∞ θ) (hi : ContMDiff I I ∞ θ.symm)
-    (ha : ∀ X : a, mulAutDifferential θ hs hi (X : GroupLieAlgebra I G) = -(X : GroupLieAlgebra I G))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I G)
-    (rot : a.root → ℝ → K)
-    (hφ : ∀ i, IsNormalizedRootHom (IG := I) (IC := IK) a j θ hs hi i (φ i))
-    (hrot : ∀ i, IsNormalizedRootRotation (IG := I) (IK := IK) j (φ i) (rot i))
-    (f : a.root → RealCoveringGroup.RealSL 2 →* G)
-    (hf : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (f i))
-    (hdf : ∀ i (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I (f i) 1 X = φ i (sl2TangentLieEquiv X)) :
-    let h := complexifiedLieSubalgebra a
-    let : h.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-    let : IsKilling ℂ (ℂ ⊗[ℝ] GroupLieAlgebra I G) := isKilling_complexification
-    ∀ w : (IsKilling.rootSystem h).weylGroup, ∃ t : K, ∀ Y : h,
-      (RootPairing.Equiv.coweightEquiv (IsKilling.rootSystem h) (IsKilling.rootSystem h) w.1 Y :
-        ℂ ⊗[ℝ] GroupLieAlgebra I G) = complexifiedGroupAdjoint (I := I) j t (Y : ℂ ⊗[ℝ] GroupLieAlgebra I G) := by
-  apply exists_compact_representative_of_complexified_weylGroup j a
-  intro i
-  refine ⟨rot i (Real.pi / 2), fun X ↦ ?_⟩
-  rw [normalizedQuarterRotation_lieAdjoint_cartan_of_faithful R hR hRi ha
-    (hφ i) (hrot i) (f i) (hf i) (hdf i) X]
-  rw [cartan_root_hom_H_eq_coroot a (mulAutDifferential θ hs hi) ha i
-    (φ i) (hφ i).2.1 (hφ i).2.2.2.1 (hφ i).2.2.2.2.2]
 
 end Langlands.RealCoveringGroups

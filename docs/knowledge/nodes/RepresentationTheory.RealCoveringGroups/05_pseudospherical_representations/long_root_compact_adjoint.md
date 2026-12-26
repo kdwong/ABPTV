@@ -21,10 +21,9 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LongRootCompactAdjoint
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalLongRootBracket
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialAdjointCubic
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalLongRootBracket
   declarations:
   - Langlands.RealCoveringGroups.long_root_compact_adjoint_cubic
   - Langlands.RealCoveringGroups.exp_conj_eq_of_adjoint_cubic
@@ -37,8 +36,6 @@ lean:
   - Langlands.RealCoveringGroups.lieAdjoint_normalizedRotation_eq_of_scaled_cubic
   - Langlands.RealCoveringGroups.lieAdjoint_normalizedRotation_eq_of_rootLength_max
   - Langlands.RealCoveringGroups.pseudosphericalLinearAction_map_lie_of_rootLength_max
-  - Langlands.RealCoveringGroups.exists_lieHom_agreeing_with_endpoints_of_rootLength_constant
-  - Langlands.RealCoveringGroups.existsUnique_pseudospherical_compact_extension_of_rootLength_constant
 verification:
   alignment: pending
 ---
@@ -162,3 +159,5 @@ conjugation, proving the equivalence. The cubic relation is preserved by
 \(d\rho\), so the earlier Banach-algebra identity gives the asserted
 sine and cosine formula. Injectivity of \(d\rho\) completes the proof.
 \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/long_root_compact_adjoint.md) includes supplementary proofs for this entry.

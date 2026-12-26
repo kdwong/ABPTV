@@ -77,116 +77,13 @@ theorem rootRotation_eq_sl2RotationLift :
 
 variable [IsTopologicalGroup U]
 
-/-- The four-pi period of the actual compact rotation is derived from the
-constructed source lift, without assuming a period for either curve.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem rootRotation_four_pi : γ (4 * Real.pi) = 1 := by
-  apply Subtype.ext
-  have heq := rootRotation_eq_sl2RotationLift q hq C hp K γ hγc hγ0 hγm F hF f hd hγs hfs hder
-  simpa only [sl2RotationLift_four_pi, map_one, Subgroup.coe_one] using
-    congrFun heq (4 * Real.pi)
-
-omit [IsTopologicalGroup U] in
-/-- Factoring through the actual linear group gives the actual two-pi
-period, using the proved period of the explicit matrix rotation.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem rootRotation_two_pi_of_factors
-    (hfactor : ∃ Ψ : RealCoveringGroup.RealSL 2 →* E, Ψ.comp q.proj = F) :
-    γ (2 * Real.pi) = 1 := by
-  obtain ⟨Ψ, hΨ⟩ := hfactor
-  apply Subtype.ext
-  have heq := congrFun
-    (rootRotation_eq_sl2RotationLift q hq C hp K γ hγc hγ0 hγm F hF f hd hγs hfs hder)
-    (2 * Real.pi)
-  have hf : F (sl2RotationLift q hq (2 * Real.pi)) = 1 := by
-    rw [← hΨ]
-    simp only [MonoidHom.comp_apply, sl2RotationLift_proj, sl2Rotation_two_pi, map_one]
-  exact heq.trans hf
-
 omit hq hp hγc hγ0 hγm hF hd hγs hfs hder [IsTopologicalGroup U] in
-private theorem curve_nat_mul {D : Type*} [Group D] (η : ℝ → D) (h0 : η 0 = 1)
+theorem oneParameterGroup_nat_mul {D : Type*} [Group D] (η : ℝ → D) (h0 : η 0 = 1)
     (hm : ∀ s t : ℝ, η (s + t) = η s * η t) (n : ℕ) (t : ℝ) :
     η ((n : ℝ) * t) = (η t) ^ n := by
   induction n with
   | zero => simp only [Nat.cast_zero, zero_mul, pow_zero, h0]
   | succ n ih => rw [Nat.cast_succ, add_mul, one_mul, hm, ih, pow_succ]
 
-/-- The fourth power of the original prescribed endpoint is the identity,
-as a consequence of the constructed four-pi period.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem rootCoverElement_pow_four (M : Subgroup G)
-    (hm : ((γ Real.pi) : E) ∈ C.preimage M) :
-    rootCoverElement C K M γ hm ^ 4 = 1 := by
-  have hpow : (γ Real.pi) ^ 4 = 1 := by
-    rw [← curve_nat_mul γ hγ0 hγm 4 Real.pi]
-    exact rootRotation_four_pi q hq C hp K γ hγc hγ0 hγm F hF f hd hγs hfs hder
-  apply Subtype.ext
-  exact congrArg (fun c : C.preimage K ↦ (c : E)) hpow
-
-omit [IsTopologicalGroup U] in
-/-- In the factoring case the square of the original prescribed endpoint
-is the identity, without an assumed source or target period.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem rootCoverElement_sq_of_factors (M : Subgroup G)
-    (hm : ((γ Real.pi) : E) ∈ C.preimage M)
-    (hfactor : ∃ Ψ : RealCoveringGroup.RealSL 2 →* E, Ψ.comp q.proj = F) :
-    rootCoverElement C K M γ hm ^ 2 = 1 := by
-  have hpow : (γ Real.pi) ^ 2 = 1 := by
-    rw [← curve_nat_mul γ hγ0 hγm 2 Real.pi]
-    exact rootRotation_two_pi_of_factors q hq C hp K γ hγc hγ0 hγm F hF f hd
-      hγs hfs hder hfactor
-  apply Subtype.ext
-  exact congrArg (fun c : C.preimage K ↦ (c : E)) hpow
-
-section Spectrum
-
-variable {FK HK V : Type*} [NormedAddCommGroup FK] [NormedSpace ℝ FK]
-  [TopologicalSpace HK] {IK : ModelWithCorners ℝ FK HK}
-  [ChartedSpace HK (C.preimage K)]
-  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-
-/-- The actual constructed period gives half-integral eigenvalues for the
-existing actual imaginary representation differential.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem rootRotation_half_integral_eigenvalue
-    (hs : ContMDiff 𝓘(ℝ, ℝ) IK ∞ γ) (hV : Module.Finite ℂ V)
-    (ρ : Representation ℂ (C.preimage K) V)
-    (hρ : IsSmoothFiniteRepresentation (I := IK) hV ρ) (z : ℂ)
-    (hz : (imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := IK) γ hγ0)).HasEigenvalue z) :
-    ∃ n : ℤ, z = (n : ℂ) / 2 :=
-  four_pi_period_imaginary_eigenvalue hV ρ hρ γ hs hγ0 hγm
-    (rootRotation_four_pi q hq C hp K γ hγc hγ0 hγm F hF f hd hγs hfs hder) z hz
-
-omit [IsTopologicalGroup U] in
-/-- An actual factorization gives integral eigenvalues for the existing
-actual imaginary differential through its derived two-pi period.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem rootRotation_integral_eigenvalue_of_factors
-    (hfactor : ∃ Ψ : RealCoveringGroup.RealSL 2 →* E, Ψ.comp q.proj = F)
-    (hs : ContMDiff 𝓘(ℝ, ℝ) IK ∞ γ) (hV : Module.Finite ℂ V)
-    (ρ : Representation ℂ (C.preimage K) V)
-    (hρ : IsSmoothFiniteRepresentation (I := IK) hV ρ) (z : ℂ)
-    (hz : (imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := IK) γ hγ0)).HasEigenvalue z) :
-    ∃ n : ℤ, z = (n : ℂ) :=
-  two_pi_period_imaginary_eigenvalue hV ρ hρ γ hs hγ0 hγm
-    (rootRotation_two_pi_of_factors q hq C hp K γ hγc hγ0 hγm F hF f hd
-      hγs hfs hder hfactor) z hz
-
-end Spectrum
 end Periods
-
 end Langlands.RealCoveringGroups

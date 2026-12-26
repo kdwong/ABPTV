@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanRoots
-import Mathlib.LinearAlgebra.Trace
 
 /-! # Splitting Cartans and Killing forms of products -/
 

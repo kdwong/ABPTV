@@ -1,6 +1,4 @@
 import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Algebra.Group.TypeTags.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Connected.PathConnected
 

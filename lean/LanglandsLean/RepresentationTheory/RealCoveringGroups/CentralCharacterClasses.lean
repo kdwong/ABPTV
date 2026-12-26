@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
-import Mathlib.CategoryTheory.IsomorphismClasses
-import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
 # Central characters and isomorphism classes
@@ -19,6 +17,11 @@ open CategoryTheory
 open scoped MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
+
+local instance fdRepModuleReal {D : Type*} [Group D] (V : FDRep ℂ D) : Module ℝ V :=
+  Module.restrictScalars ℝ ℂ V
+local instance fdRepScalarTower {D : Type*} [Group D] (V : FDRep ℂ D) : IsScalarTower ℝ ℂ V :=
+  IsScalarTower.restrictScalars ℝ ℂ V
 
 set_option backward.isDefEq.respectTransparency false
 

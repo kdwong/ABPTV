@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-!
 # Original left differentials along the actual normalized root rotation
@@ -19,7 +17,6 @@ noncomputable section
 open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original right-translation derivative is the original left
@@ -93,26 +90,5 @@ theorem rootRotation_left_differential_eq_scalar_deriv
       (1 : ℝ) • deriv F t at h
     simpa only [one_smul] using h
   exact hchain.symm.trans hshiftMF
-
-/-- The derivative of the original root-orbit function is
-continuous, as required by the exact compact kernel integral identities.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem continuous_deriv_rootRotation_scalar
-    {EG HG EK HK G K V : Type*}
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
-    [TopologicalSpace HG] (IG : ModelWithCorners ℝ EG HG)
-    [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
-    (IK : ModelWithCorners ℝ EK HK)
-    [Group K] [TopologicalSpace K] [ChartedSpace HK K]
-    (i : K →* G) (hi : ContMDiff IK IG ∞ i)
-    (φ : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)
-    (r : ℝ → K) (hr : IsNormalizedRootRotation (IG := IG) (IK := IK) i φ r)
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (f : G → V) (hf : ContMDiff IG 𝓘(ℝ, V) ∞ f) :
-    Continuous (deriv (fun s : ℝ ↦ f (i (r s)))) :=
-  ((hf.comp (hi.comp hr.1)).contDiff).continuous_deriv (by simp)
 
 end Langlands.RealCoveringGroups

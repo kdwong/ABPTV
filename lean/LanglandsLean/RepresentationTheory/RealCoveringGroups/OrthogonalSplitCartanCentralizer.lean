@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitCartan
 import Mathlib.Algebra.Lie.Classical
-import Mathlib.Data.Matrix.Basis
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! # Centralizer of the paired split orthogonal directions -/
 
@@ -75,18 +73,6 @@ private def pairedCoordinateEquiv (e : J ↪ T) : (Fin 2 × J) ⊕ Rest[e] ≃ S
     (Equiv.sumCongr (Equiv.refl J) (Equiv.sumComm J Rest[e])).trans <|
     (Equiv.sumAssoc J Rest[e] J).symm.trans (Equiv.sumCongr p (Equiv.refl J))
 
-omit [Fintype T] [DecidableEq J] in
-@[simp] private theorem pairedCoordinateEquiv_inl_zero (e : J ↪ T) (j : J) :
-    pairedCoordinateEquiv e (.inl (0, j)) = pos e j := rfl
-
-omit [Fintype T] [DecidableEq J] in
-@[simp] private theorem pairedCoordinateEquiv_inl_one (e : J ↪ T) (j : J) :
-    pairedCoordinateEquiv e (.inl (1, j)) = neg j := rfl
-
-omit [Fintype T] [DecidableEq J] in
-@[simp] private theorem pairedCoordinateEquiv_inr (e : J ↪ T) (i : Rest[e]) :
-    pairedCoordinateEquiv e (.inr i) = .inl i.val := rfl
-
 private theorem pairedEntry_norm (e : J ↪ T) (g : M) (hform : gᵀ * B * g = B) (j : J)
     (hcol : ∀ i, i ≠ pos e j → i ≠ neg j → g i (pos e j) = 0) :
     g (pos e j) (pos e j) ^ 2 - g (neg j) (pos e j) ^ 2 = 1 := by
@@ -142,6 +128,9 @@ theorem mem_orthogonalSplitCartanMatrices_iff_commute (e : J ↪ T)
     have hn := pairedEntry_norm e g hform j (fun i hp hq ↦ ((hpair j).2.2 i hp hq).1)
     simpa only [a, b, (hpair j).2.1] using hn
   let Q := pairedCoordinateEquiv e
+  have Q₀ (j : J) : Q (.inl (0, j)) = pos e j := rfl
+  have Q₁ (j : J) : Q (.inl (1, j)) = neg j := rfl
+  have Qr (i : Rest[e]) : Q (.inr i) = .inl i.val := rfl
   let P (j : J) : Matrix (Fin 2) (Fin 2) ℝ := !![a j, b j; b j, a j]
   let R : Matrix Rest[e] Rest[e] ℝ := Matrix.of (fun i j ↦ g (.inl i.val) (.inl j.val))
   have hdiag : g.submatrix Q Q = Matrix.fromBlocks (Matrix.blockDiagonal P) 0 0 R := by
@@ -149,20 +138,20 @@ theorem mem_orthogonalSplitCartanMatrices_iff_commute (e : J ↪ T)
     · by_cases hjl : j = l
       · subst l
         fin_cases i <;> fin_cases k <;>
-          simp [Q, P, a, b, Matrix.blockDiagonal_apply, ← (hpair j).1, ← (hpair j).2.1]
+          simp [Q₀, Q₁, Qr, P, a, b, Matrix.blockDiagonal_apply, ← (hpair j).1, ← (hpair j).2.1]
       · have hh := (hpair l).2.2
         fin_cases i <;> fin_cases k <;>
-          simp [Q, Matrix.blockDiagonal_apply, hjl,
+          simp [Q₀, Q₁, Qr, Matrix.blockDiagonal_apply, hjl,
             (hh (pos e j) (by simpa using hjl) (by simp)).1,
             (hh (pos e j) (by simpa using hjl) (by simp)).2.1,
             (hh (neg j) (by simp) (by simpa using hjl)).1,
             (hh (neg j) (by simp) (by simpa using hjl)).2.1]
     · have hp : (Sum.inl k.val : S) ≠ pos e j := fun he ↦ k.property ⟨j, (Sum.inl.inj he).symm⟩
       have hh := (hpair j).2.2 (.inl k.val) hp (by simp)
-      fin_cases i <;> simp [Q, hh.2.2.1, hh.2.2.2]
+      fin_cases i <;> simp [Q₀, Q₁, Qr, hh.2.2.1, hh.2.2.2]
     · have hp : (Sum.inl i.val : S) ≠ pos e l := fun he ↦ i.property ⟨l, (Sum.inl.inj he).symm⟩
       have hh := (hpair l).2.2 (.inl i.val) hp (by simp)
-      fin_cases k <;> simp [Q, hh.1, hh.2.1]
+      fin_cases k <;> simp [Q₀, Q₁, Qr, hh.1, hh.2.1]
     · rfl
   have hP (j : J) : (P j).det = 1 := by
     change Matrix.det !![a j, b j; b j, a j] = 1
@@ -186,21 +175,21 @@ theorem mem_orthogonalSplitCartanMatrices_iff_commute (e : J ↪ T)
     · by_cases hjl : j = l
       · subst l
         fin_cases i <;> fin_cases k <;>
-          simp [Q, P, Matrix.blockDiagonal_apply, orthogonalProductSplitDiagonal,
+          simp [Q₀, Q₁, Qr, P, Matrix.blockDiagonal_apply, orthogonalProductSplitDiagonal,
             e.injective.extend_apply]
       · fin_cases i <;> fin_cases k <;>
-          simp [Q, Matrix.blockDiagonal_apply, orthogonalProductSplitDiagonal,
+          simp [Q₀, Q₁, Qr, Matrix.blockDiagonal_apply, orthogonalProductSplitDiagonal,
             hjl, Ne.symm hjl, e.injective.eq_iff]
     · have hp : k.val ≠ e j := fun he ↦ k.property ⟨j, he.symm⟩
-      fin_cases i <;> simp [Q, orthogonalProductSplitDiagonal, hp, Ne.symm hp]
+      fin_cases i <;> simp [Q₀, Q₁, Qr, orthogonalProductSplitDiagonal, hp, Ne.symm hp]
     · have hp : i.val ≠ e l := fun he ↦ i.property ⟨l, he.symm⟩
-      fin_cases k <;> simp [Q, orthogonalProductSplitDiagonal, hp]
+      fin_cases k <;> simp [Q₀, Q₁, Qr, orthogonalProductSplitDiagonal, hp]
     · have hi : ¬ ∃ j, e j = i.val := i.property
       by_cases h : i = k
       · subst k
-        simp [Q, Function.extend_apply' _ _ _ hi]
+        simp [Q₀, Q₁, Qr, Function.extend_apply' _ _ _ hi]
       · have hik : i.val ≠ k.val := fun he ↦ h (Subtype.ext he)
-        simp [Q, h, hik]
+        simp [Q₀, Q₁, Qr, h, hik]
   rw [hR'] at hdiag
   have he := hdiag.trans hmat.symm
   ext i j

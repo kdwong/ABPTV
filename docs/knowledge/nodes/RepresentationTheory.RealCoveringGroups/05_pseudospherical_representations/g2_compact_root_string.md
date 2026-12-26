@@ -28,7 +28,6 @@ lean:
   - Langlands.RealCoveringGroups.normalized_compact_four_term_string
   - Langlands.RealCoveringGroups.pseudosphericalLinearAction_map_lie_of_short_of_isG2
   - Langlands.RealCoveringGroups.exists_lieHom_agreeing_with_endpoints_of_irreducible
-  - Langlands.RealCoveringGroups.existsUnique_pseudospherical_compact_extension_of_irreducible
 verification:
   alignment: pending
 ---
@@ -132,3 +131,5 @@ give the prescribed Lie algebra action for every genuine type. The
 [[node:unitary_shimura.pseudospherical_conditional_compact_extension|compact extension theorem]]
 then gives existence and uniqueness for both genuine and nongenuine
 types. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalG2Bracket.lean#L384) includes supplementary proofs for this entry.

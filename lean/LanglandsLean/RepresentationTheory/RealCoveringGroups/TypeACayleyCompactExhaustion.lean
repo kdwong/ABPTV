@@ -1,12 +1,8 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPairedCompactExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyAtlas
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactConnected
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPairedPlaneMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
 
 /-!
 # Exhaustion of spherical petite orthogonal compact representations
@@ -49,9 +45,7 @@ local notation "deleteType[" k "]" => (twoRowDeletionKernel (ι := J) k).toRepre
 
 variable [Nonempty J]
 
-local instance cayleyExhaustionTensorAddCommGroup (k : ℕ) :
-    AddCommGroup ((⋀[ℂ]^k (J → ℂ)) ⊗[ℂ] (⋀[ℂ]^k (J → ℂ))) :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] TensorProduct.addCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in

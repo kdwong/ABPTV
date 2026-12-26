@@ -15,17 +15,10 @@ uses:
 lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInducedSimpleSubquotient
   declarations:
     - Langlands.RealCoveringGroups.coinducedIntertwiningEquiv
     - Langlands.RealCoveringGroups.smoothCompactCoinducedIntertwiningEquiv
-    - Langlands.RealCoveringGroups.coindMap_surjective_on_smoothLocallyFinitePart
-    - Langlands.RealCoveringGroups.smoothLocallyFinitePartMap_coind_surjective
-    - Langlands.RealCoveringGroups.smoothLocallyFinitePartMap_coind_range_ker
     - Langlands.RealCoveringGroups.smoothLocallyFinitePart_coind_eq_smoothFiniteCoinduced
-    - Langlands.RealCoveringGroups.restrictSmoothLocallyFiniteCoinducedEquiv
-    - Langlands.RealCoveringGroups.smoothLocallyFinitePartMap_coind_parabolic_surjective
-    - Langlands.RealCoveringGroups.exists_equiv_distinguished_compactInduced_of_jointMaps
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -78,3 +71,7 @@ $\operatorname{Hom}_C(U|_C,Q)\ne0$, then $I(Q)$ is that subquotient up to isomor
 **Proof.** The pointwise inclusion embeds $I(S)$ in $W$, and exactness identifies $I(Q)$ as its
 quotient. Reciprocity gives $\operatorname{Hom}_K(U,I(Q))\ne0$. The asserted uniqueness identifies
 this simple subquotient. $\square$
+
+The earlier Lean edition contains supporting arguments in [`CompactInducedSimpleSubquotient.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactInducedSimpleSubquotient.lean#L72).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_coinduction_exactness.md) includes supplementary proofs for this entry.

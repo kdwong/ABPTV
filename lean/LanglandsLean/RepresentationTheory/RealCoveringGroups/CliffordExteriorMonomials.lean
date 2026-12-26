@@ -1,10 +1,8 @@
+import Mathlib.Algebra.CharP.Invertible
 import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 import Mathlib.LinearAlgebra.CliffordAlgebra.Even
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.CliffordVectorProducts
 
 /-! # Exterior coordinates for products of mutually orthogonal vectors -/
@@ -15,6 +13,65 @@ open CliffordAlgebra LinearMap Module Set
 open scoped BigOperators
 
 namespace Langlands.RealCoveringGroups
+
+/-- An isometry carries the even Clifford subalgebra into the even subalgebra. -/
+theorem cliffordMap_mem_even {k V W : Type*} [Field k]
+    [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
+    {Q : QuadraticForm k V} {Q' : QuadraticForm k W}
+    (f : Q →qᵢ Q') {x : CliffordAlgebra Q}
+    (hx : x ∈ CliffordAlgebra.even Q) : CliffordAlgebra.map f x ∈ CliffordAlgebra.even Q' := by
+  change x ∈ CliffordAlgebra.evenOdd Q 0 at hx
+  refine CliffordAlgebra.even_induction Q
+    (motive := fun y _ ↦ CliffordAlgebra.map f y ∈ CliffordAlgebra.even Q')
+    ?_ ?_ ?_ x hx
+  · intro c
+    rw [AlgHom.commutes]
+    exact (CliffordAlgebra.even Q').algebraMap_mem c
+  · intro x y _ _ hx hy
+    rw [map_add]
+    exact (CliffordAlgebra.even Q').add_mem hx hy
+  · intro u v x _ hx
+    rw [map_mul, map_mul, CliffordAlgebra.map_apply_ι, CliffordAlgebra.map_apply_ι]
+    exact (CliffordAlgebra.even Q').mul_mem
+      (CliffordAlgebra.ι_mul_ι_mem_evenOdd_zero Q' _ _) hx
+
+section
+variable {I : Type*} [LinearOrder I]
+
+/-- Increasing enumeration of the indices of an exterior basis vector. -/
+def exteriorIndexList (s : Finset I) : List I :=
+  List.ofFn fun j : Fin s.card ↦ (s.orderIsoOfFin rfl j : I)
+
+theorem mem_exteriorIndexList (s : Finset I) (i : I) :
+    i ∈ exteriorIndexList s ↔ i ∈ s := by
+  simp only [exteriorIndexList, List.mem_ofFn]
+  constructor
+  · rintro ⟨j, rfl⟩
+    exact (s.orderIsoOfFin rfl j).property
+  · intro hi
+    obtain ⟨j, hj⟩ := (s.orderIsoOfFin rfl).surjective ⟨i, hi⟩
+    exact ⟨j, congrArg Subtype.val hj⟩
+
+theorem nodup_exteriorIndexList (s : Finset I) :
+    (exteriorIndexList s).Nodup :=
+  List.nodup_ofFn_ofInjective
+    (fun _ _ h ↦ (s.orderIsoOfFin rfl).injective (Subtype.ext h))
+
+variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] (b : Basis I R V)
+
+/-- The exterior product of the indicated basis vectors, in list order. -/
+def exteriorWedgeWord (l : List I) : ExteriorAlgebra R V :=
+  (l.map fun i ↦ ExteriorAlgebra.ι R (b i)).prod
+
+theorem exteriorBasis_eq_wedgeWord (s : Finset I) :
+    b.ExteriorAlgebra s = exteriorWedgeWord b (exteriorIndexList s) := by
+  rw [ExteriorAlgebra.basis_apply_ofCard b (s := s) (n := s.card) rfl]
+  change ExteriorAlgebra.ιMulti R s.card (fun j ↦ b (s.orderIsoOfFin rfl j : I)) = _
+  rw [ExteriorAlgebra.ιMulti_apply]
+  simp only [exteriorWedgeWord, exteriorIndexList, List.map_ofFn]
+  rfl
+
+end
 
 variable {R M : Type*} [CommRing R] [Invertible (2 : R)] [AddCommGroup M] [Module R M]
 
@@ -102,8 +159,6 @@ theorem exteriorPowerToClifford_intertwines {I : Type*} [LinearOrder I]
 section Basis
 
 variable {J E : Type*} [Fintype J] [LinearOrder J] [AddCommGroup E] [Module ℝ E]
-
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable (Q : QuadraticForm ℝ E) (b : Basis J ℝ E)
   (hb : ∀ i j, i ≠ j → Q.IsOrtho (b i) (b j))

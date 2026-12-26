@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleReflectionPermutations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedPositiveChamber
-import Mathlib.Tactic
 
 /-!
 # The original chamber correction is a product of simple quarter rotations
@@ -20,12 +19,7 @@ open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-
-local instance originalQuarterWordFiniteDimensional
-    {EE E : Type*} [NormedAddCommGroup EE] [NormedSpace ℝ EE]
-    [FiniteDimensional ℝ EE] [Group E] [TopologicalSpace E] [ChartedSpace EE E] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, EE) E) :=
-  inferInstanceAs (FiniteDimensional ℝ EE)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 10000000 in

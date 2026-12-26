@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticOrthogonalComplexAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedCoordinateAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixRootVectors
 
@@ -178,18 +177,12 @@ theorem mem_typeCCompactNormalizer_iff {g : Sp} (hg : g ∈ KC) :
         rw [hd, if_neg (fun he ↦ hl (he.trans hkj)), mul_zero]
       · simp
 
-
 set_option quotPrecheck false in
 local notation "N" => (show Subgroup Sp from KC ⊓ Subgroup.normalizer (A : Set Sp))
 set_option quotPrecheck false in
 local notation "inc" => Subgroup.inclusion (show N ≤ KC from inf_le_left)
 set_option quotPrecheck false in
 local notation "C" => (symplecticOrthogonalComplexMatrix (ι := ι)).comp inc
-
-private def realSign (d : ℤˣ) : ℝ := ((d : ℤ) : ℝ)
-
-private theorem realSign_ne_zero (d : ℤˣ) : realSign d ≠ 0 :=
-  Int.cast_ne_zero.mpr (Units.ne_zero d)
 
 private theorem normalizer_exists_complexColumns (g : N) :
     ∃ (σ : Equiv.Perm ι) (d : ι → ℂ),
@@ -207,7 +200,7 @@ private theorem normalizer_exists_complexColumns (g : N) :
       by_contra hn
       rw [Sum.swap_inl] at hn
       rw [if_neg (Ne.symm hn)] at he
-      exact realSign_ne_zero _ he.symm
+      exact (Int.cast_ne_zero.mpr (Units.ne_zero (ε (Sum.inl j)))) he.symm
     | inr i =>
       have he := (symplecticOrthogonal_column_pair (inc g) i j).2
       change g.val.val (Sum.inl i) (Sum.inr j) = -g.val.val (Sum.inr i) (Sum.inl j) at he
@@ -215,7 +208,7 @@ private theorem normalizer_exists_complexColumns (g : N) :
       by_contra hn
       rw [Sum.swap_inr] at hn
       rw [if_neg (Ne.symm hn), eq_comm, neg_eq_zero] at he
-      exact realSign_ne_zero _ he
+      exact (Int.cast_ne_zero.mpr (Units.ne_zero (ε (Sum.inl j)))) he
   have hπ : Function.Injective π := by
     intro i j he
     cases hi : p (Sum.inl i) with
@@ -262,7 +255,6 @@ private theorem normalizer_exists_complexColumns (g : N) :
       by_cases hi : i = a <;> simp [σ, π, d, h, hi]
     | inr a =>
       by_cases hi : i = a <;> simp [σ, π, d, h, hi]
-
 
 private def HasComplexColumns (X : Matrix ι ι ℂ) (g : SignedPermutation ι) : Prop :=
   ∃ d : ι → ℂ, (∀ j, d j * d j = ((g.left (g.right j) : ℤ) : ℂ)) ∧
@@ -361,7 +353,6 @@ theorem typeCCompactNormalizerSignedPermutation_entries (g : N) :
       ∀ i j, C g i j = if i = s.right j then d j else 0 :=
   Classical.choose_spec (normalizer_exists_signedPermutation g)
 
-
 /-- The diagonal compact Cartan is the kernel of the signed permutation
 of the coordinate pairs.
 
@@ -423,7 +414,6 @@ theorem typeCCompactNormalizerSignedPermutation_ker :
         simp
       · rw [hg (fun he ↦ hij (Sum.inl_injective he))]
         simp [hij]
-
 
 private theorem mem_typeCCompactNormalizer_of_complexColumns (g : KC)
     (p : Equiv.Perm ι) (d : ι → ℂ)
@@ -529,35 +519,13 @@ def typeCCompactWeylEquiv : ↥N ⧸ (A).subgroupOf N ≃* SignedPermutation ι 
   (QuotientGroup.quotientMulEquivOfEq typeCCompactNormalizerSignedPermutation_ker.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ typeCCompactNormalizerSignedPermutation_surjective)
 
-
-@[simp] theorem typeCCompactWeylEquiv_mk (g : N) :
-    typeCCompactWeylEquiv (QuotientGroup.mk g) =
-      typeCCompactNormalizerSignedPermutation g := rfl
-
-/-- A coordinate quarter turn represents the sign change of that coordinate
-in the compact Weyl quotient.
+/-- On representatives the compact Weyl isomorphism is the signed permutation map.
 
 Blueprint: unitary_shimura.type_c_compact_normalizer
 -/
-theorem typeC_coordinateQuarter_represents_sign (i : ι) (g : KC)
-    (hg : symplecticOrthogonalComplexMatrix g = diagonal (fun j ↦ if j = i then Complex.I else 1)) :
-    ∃ x : N, inc x = g ∧ typeCCompactWeylEquiv (QuotientGroup.mk x) =
-      SemidirectProduct.inl (Pi.mulSingle i (-1 : ℤˣ)) := by
-  let d (j : ι) : ℂ := if j = i then Complex.I else 1
-  have hC (j k : ι) : symplecticOrthogonalComplexMatrix g j k =
-      if j = (1 : Equiv.Perm ι) k then d k else 0 := by
-    rw [hg]
-    by_cases hjk : j = k <;> simp [hjk, d]
-  have hN := mem_typeCCompactNormalizer_of_complexColumns g 1 d
-    (fun j ↦ by by_cases hj : j = i <;> simp [d, hj]) hC
-  let x : N := ⟨g.val, g.property, hN⟩
-  refine ⟨x, Subtype.ext rfl, ?_⟩
-  rw [typeCCompactWeylEquiv_mk]
-  apply hasComplexColumns_unique (typeCCompactNormalizerSignedPermutation_entries x)
-  refine ⟨d, ?_, hC⟩
-  intro j
-  change d j * d j = (((Pi.mulSingle i (-1 : ℤˣ) : ι → ℤˣ) j : ℤ) : ℂ)
-  by_cases hj : j = i <;> simp [d, hj, Complex.I_mul_I, Pi.mulSingle_eq_of_ne]
+@[simp] theorem typeCCompactWeylEquiv_mk (g : N) :
+    typeCCompactWeylEquiv (QuotientGroup.mk g) =
+      typeCCompactNormalizerSignedPermutation g := rfl
 
 /-- Conjugation by a compact normalizer element acts on the first
 diagonal block of the split Cartan by its signed permutation.
@@ -566,8 +534,8 @@ Blueprint: unitary_shimura.type_c_compact_normalizer
 -/
 theorem typeCCompactNormalizer_diagonal_intertwines (g : N) (x : ι → ℝ) :
     let s := typeCCompactNormalizerSignedPermutation g
-    g.val.val * diagonal (symplecticDiagonalCoordinate x) =
-      diagonal (symplecticDiagonalCoordinate (signedCoordinateRepresentation s x)) * g.val.val := by
+    g.val.val * diagonal (signedDiagonalCoordinate x) =
+      diagonal (signedDiagonalCoordinate (signedCoordinateRepresentation s x)) * g.val.val := by
   let s := typeCCompactNormalizerSignedPermutation g
   obtain ⟨d, hd, hC⟩ := typeCCompactNormalizerSignedPermutation_entries g
   have hRe (i j : ι) : g.val.val (Sum.inl i) (Sum.inl j) =
@@ -618,10 +586,10 @@ theorem typeCCompactNormalizer_diagonal_intertwines (g : N) (x : ι → ℝ) :
       · simp [h]
       · rw [h, neg_one_mul, neg_neg, mul_comm]
     · simp [hij]
-  change g.val.val * diagonal (symplecticDiagonalCoordinate x) =
-    diagonal (symplecticDiagonalCoordinate y) * g.val.val
+  change g.val.val * diagonal (signedDiagonalCoordinate x) =
+    diagonal (signedDiagonalCoordinate y) * g.val.val
   ext (i | i) (j | j)
-  all_goals simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, symplecticDiagonalCoordinate]
+  all_goals simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, signedDiagonalCoordinate]
   · exact hRe' i j
   · have h : g.val.val (.inl i) (.inr j) = -g.val.val (.inr i) (.inl j) :=
       (symplecticOrthogonal_column_pair (inc g) i j).2
@@ -653,7 +621,7 @@ diagonal entries.
 Blueprint: unitary_shimura.type_c_compact_normalizer
 -/
 theorem exists_injective_symplecticDiagonalCoordinate :
-    ∃ x : ι → ℝ, Function.Injective (symplecticDiagonalCoordinate x) := by
+    ∃ x : ι → ℝ, Function.Injective (signedDiagonalCoordinate x) := by
   let x (i : ι) : ℝ := ((Fintype.equivFin ι i).val : ℝ) + 1
   have hx (i : ι) : 0 < x i := by
     dsimp [x]
@@ -665,7 +633,7 @@ theorem exists_injective_symplecticDiagonalCoordinate :
     exact_mod_cast add_right_cancel h
   refine ⟨x, ?_⟩
   rintro (i | i) (j | j) h
-  all_goals simp only [symplecticDiagonalCoordinate] at h
+  all_goals simp only [signedDiagonalCoordinate] at h
   · exact congrArg Sum.inl (hi h)
   · linarith [hx i, hx j]
   · linarith [hx i, hx j]

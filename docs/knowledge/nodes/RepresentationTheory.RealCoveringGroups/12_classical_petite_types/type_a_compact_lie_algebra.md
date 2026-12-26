@@ -33,17 +33,13 @@ lean:
   - Langlands.RealCoveringGroups.exists_complexification_orthogonal_so_equiv
   - Langlands.RealCoveringGroups.exists_complexification_orthogonal_so_equiv_of_lieEquiv
   - Langlands.RealCoveringGroups.exists_typeA_complexificationEquiv_so
-  - Langlands.RealCoveringGroups.exists_typeA_lieAdjoint_skew_plane
   - Langlands.RealCoveringGroups.exists_typeACompactPlaneRotation_conjugate
-  - Langlands.RealCoveringGroups.typeA_planeGenerator_level_iff
-  - Langlands.RealCoveringGroups.typeA_iSup_jointBoundedPlaneWeights_eq_top
   - Langlands.RealCoveringGroups.typeA_definingRotation_apply_of_imaginaryMatrixEigenvector
   - Langlands.RealCoveringGroups.definingRotation_apply_of_imaginaryMatrixEigenvector
   - Langlands.RealCoveringGroups.typeAConsecutivePairIndex
   - Langlands.RealCoveringGroups.exists_typeAEvenPairingEquiv
   - Langlands.RealCoveringGroups.exists_typeAOddPairingEquiv
   - Langlands.RealCoveringGroups.exists_typeA_planeIndexEquiv
-  - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyComplexLieEquiv_so
   - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyComplexLieEquiv_so_with_matrix
   - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyPairedRotations
   - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyPairedRotations_with_matrix
@@ -170,3 +166,5 @@ axes. In the rotation matrix the former has coefficient $\cos t-1$
 and the latter coefficient $\sin t$. Hence the representative
 conjugates the rotations with the same or the reversed parameter,
 according to the product of the signs. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_compact_lie_algebra.md) includes supplementary proofs for this entry.

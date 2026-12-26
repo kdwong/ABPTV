@@ -21,7 +21,7 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Line" => specOver ℝ (Polynomial ℝ)
 
-local instance filtrationOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance filtrationGrpObj (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
 
 variable {G : Grp (Over S)} {n : ℕ} (f : G ⟶ GeneralLinear.groupScheme ℝ n)

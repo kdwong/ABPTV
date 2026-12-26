@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSphericalMultiplicityTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactWeylPetiteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
 
 /-! # Transport of the spherical petite classification along the orthogonal compact projection -/
 

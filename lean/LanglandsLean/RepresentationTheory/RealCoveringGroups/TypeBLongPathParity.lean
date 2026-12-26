@@ -1,6 +1,5 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.Matrix.Cartan
-import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # The long simple coordinates of the type B commutator pairing

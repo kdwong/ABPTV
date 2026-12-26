@@ -1,11 +1,6 @@
 import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProductPeriods
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
-import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
-import TauCeti.Algebra.Lie.Sl2.Basic
 
 /-! # Commutation of normalized rotations for strongly orthogonal roots -/
 
@@ -160,10 +155,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance stronglyOrthogonalAmbientFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- A rank-one homomorphism maps the positive diagonal curve to the
 exponential of the normalized diagonal generator.

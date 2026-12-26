@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothInducedCompactAction
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Smooth compact-finite convolution through the original finite orbit spaces

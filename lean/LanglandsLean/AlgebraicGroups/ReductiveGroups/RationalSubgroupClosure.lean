@@ -20,11 +20,13 @@ section Tensor
 
 variable {k A B : Type*} [Field k] [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
 
-private def evalLeft (f : A →ₐ[k] k) : A ⊗[k] B →ₐ[k] B :=
+/-- Evaluation of the left tensor factor at a rational point. -/
+def evalLeft (f : A →ₐ[k] k) : A ⊗[k] B →ₐ[k] B :=
   (Algebra.TensorProduct.lid k B).toAlgHom.comp
     (Algebra.TensorProduct.map f (AlgHom.id k B))
 
-private theorem tensor_eq_zero_of_separating_evaluations
+/-- A separating family of rational points remains separating after extension of scalars. -/
+theorem tensor_eq_zero_of_separating_evaluations
     {ι : Type*} (f : ι → A →ₐ[k] k)
     (hf : ∀ a, (∀ i, f i a = 0) → a = 0) (x : A ⊗[k] B)
     (hx : ∀ i, evalLeft (f i) x = 0) : x = 0 := by
@@ -47,28 +49,34 @@ end Tensor
 
 variable {k A : Type*} [Field k] [CommRing A] [HopfAlgebra k A]
 
-private def vanishingIdeal (S : Subgroup (WithConv (A →ₐ[k] k))) : Ideal A :=
+/-- The ideal of functions vanishing on the given subgroup of rational points. -/
+def rationalSubgroupVanishingIdeal (S : Subgroup (WithConv (A →ₐ[k] k))) : Ideal A :=
   ⨅ p : S, RingHom.ker p.1.ofConv.toRingHom
 
-private theorem mem_vanishingIdeal (S : Subgroup (WithConv (A →ₐ[k] k))) (a : A) :
-    a ∈ vanishingIdeal S ↔ ∀ p : S, p.1.ofConv a = 0 := by
-  simp [vanishingIdeal, RingHom.mem_ker]
+@[simp] theorem mem_rationalSubgroupVanishingIdeal (S : Subgroup (WithConv (A →ₐ[k] k))) (a : A) :
+    a ∈ rationalSubgroupVanishingIdeal S ↔ ∀ p : S, p.1.ofConv a = 0 := by
+  simp [rationalSubgroupVanishingIdeal, RingHom.mem_ker]
 
-private def quotientEvaluation (S : Subgroup (WithConv (A →ₐ[k] k))) (p : S) :
-    A ⧸ vanishingIdeal S →ₐ[k] k :=
-  Ideal.Quotient.liftₐ _ p.1.ofConv (fun a ha ↦ (mem_vanishingIdeal S a).mp ha p)
+/-- Rational points of the given subgroup induce evaluations on the quotient
+by its vanishing Hopf ideal.
 
-private theorem quotientEvaluation_comp (S : Subgroup (WithConv (A →ₐ[k] k))) (p : S) :
-    (quotientEvaluation S p).comp (Ideal.Quotient.mkₐ k (vanishingIdeal S)) = p.1.ofConv :=
+Blueprint: reductive_groups.rational_subgroup_closure
+-/
+def rationalSubgroupClosureEvaluation (S : Subgroup (WithConv (A →ₐ[k] k))) (p : S) :
+    A ⧸ rationalSubgroupVanishingIdeal S →ₐ[k] k :=
+  Ideal.Quotient.liftₐ _ p.1.ofConv (fun a ha ↦ (mem_rationalSubgroupVanishingIdeal S a).mp ha p)
+
+@[simp] theorem rationalSubgroupClosureEvaluation_comp (S : Subgroup (WithConv (A →ₐ[k] k))) (p : S) :
+    (rationalSubgroupClosureEvaluation S p).comp (Ideal.Quotient.mkₐ k (rationalSubgroupVanishingIdeal S)) = p.1.ofConv :=
   Ideal.Quotient.liftₐ_comp ..
 
-private theorem quotientEvaluation_separates (S : Subgroup (WithConv (A →ₐ[k] k)))
-    (x : A ⧸ vanishingIdeal S) (hx : ∀ p : S, quotientEvaluation S p x = 0) : x = 0 := by
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mkₐ_surjective k (vanishingIdeal S) x
+private theorem rationalSubgroupClosureEvaluation_separates (S : Subgroup (WithConv (A →ₐ[k] k)))
+    (x : A ⧸ rationalSubgroupVanishingIdeal S) (hx : ∀ p : S, rationalSubgroupClosureEvaluation S p x = 0) : x = 0 := by
+  obtain ⟨a, rfl⟩ := Ideal.Quotient.mkₐ_surjective k (rationalSubgroupVanishingIdeal S) x
   rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
-  apply (mem_vanishingIdeal S a).mpr
+  apply (mem_rationalSubgroupVanishingIdeal S a).mpr
   intro p
-  exact (congrArg (fun f : A →ₐ[k] k ↦ f a) (quotientEvaluation_comp S p)).symm.trans (hx p)
+  exact (congrArg (fun f : A →ₐ[k] k ↦ f a) (rationalSubgroupClosureEvaluation_comp S p)).symm.trans (hx p)
 
 /-- The functions vanishing on a subgroup of rational points form a Hopf ideal.
 
@@ -76,7 +84,7 @@ Blueprint: reductive_groups.rational_subgroup_closure
 -/
 def rationalSubgroupVanishingHopfIdeal (S : Subgroup (WithConv (A →ₐ[k] k))) :
     TauCeti.HopfIdeal k A := by
-  let I := vanishingIdeal S
+  let I := rationalSubgroupVanishingIdeal S
   let q := Ideal.Quotient.mkₐ k I
   refine TauCeti.HopfIdeal.ofIdeal I (fun {a} ha ↦ ?_) (fun {a} ha ↦ ?_)
     (fun {a} ha ↦ ?_)
@@ -89,52 +97,31 @@ def rationalSubgroupVanishingHopfIdeal (S : Subgroup (WithConv (A →ₐ[k] k)))
     rw [hq] at hker
     rw [← hker]
     change Algebra.TensorProduct.map q q (Coalgebra.comul (R := k) a) = 0
-    apply tensor_eq_zero_of_separating_evaluations (quotientEvaluation S)
-      (quotientEvaluation_separates S)
+    apply tensor_eq_zero_of_separating_evaluations (rationalSubgroupClosureEvaluation S)
+      (rationalSubgroupClosureEvaluation_separates S)
     intro p
-    apply quotientEvaluation_separates S
+    apply rationalSubgroupClosureEvaluation_separates S
     intro s
-    have hev (t : S) (x : A) : quotientEvaluation S t (q x) = t.1.ofConv x :=
-      congrArg (fun f : A →ₐ[k] k ↦ f x) (quotientEvaluation_comp S t)
+    have hev (t : S) (x : A) : rationalSubgroupClosureEvaluation S t (q x) = t.1.ofConv x :=
+      congrArg (fun f : A →ₐ[k] k ↦ f x) (rationalSubgroupClosureEvaluation_comp S t)
     have hmap :
-        (quotientEvaluation S s).comp ((evalLeft (quotientEvaluation S p)).comp
+        (rationalSubgroupClosureEvaluation S s).comp ((evalLeft (rationalSubgroupClosureEvaluation S p)).comp
           (Algebra.TensorProduct.map q q)) =
         Algebra.TensorProduct.lift p.1.ofConv s.1.ofConv (fun _ _ ↦ Commute.all ..) := by
       apply Algebra.TensorProduct.ext'
       intro x y
       simp [evalLeft, hev]
-    change ((quotientEvaluation S s).comp ((evalLeft (quotientEvaluation S p)).comp
+    change ((rationalSubgroupClosureEvaluation S s).comp ((evalLeft (rationalSubgroupClosureEvaluation S p)).comp
       (Algebra.TensorProduct.map q q))) (Coalgebra.comul (R := k) a) = 0
     rw [hmap, ← AlgHom.convMul_apply]
-    exact (mem_vanishingIdeal S a).mp ha (p * s)
-  · have hc := (mem_vanishingIdeal S a).mp ha (1 : S)
+    exact (mem_rationalSubgroupVanishingIdeal S a).mp ha (p * s)
+  · have hc := (mem_rationalSubgroupVanishingIdeal S a).mp ha (1 : S)
     change (1 : WithConv (A →ₐ[k] k)) a = 0 at hc
     simpa only [AlgHom.convOne_apply, Algebra.algebraMap_self_apply] using hc
-  · apply (mem_vanishingIdeal S _).mpr
+  · apply (mem_rationalSubgroupVanishingIdeal S _).mpr
     intro p
     rw [← WithConv.algHom_inv_apply]
-    exact (mem_vanishingIdeal S a).mp ha p⁻¹
-
-@[simp]
-theorem mem_rationalSubgroupVanishingHopfIdeal (S : Subgroup (WithConv (A →ₐ[k] k))) (a : A) :
-    a ∈ (rationalSubgroupVanishingHopfIdeal S).toIdeal ↔ ∀ p : S, p.1.ofConv a = 0 :=
-  mem_vanishingIdeal S a
-
-/-- Rational points of the given subgroup induce evaluations on the quotient
-by its vanishing Hopf ideal.
-
-Blueprint: reductive_groups.rational_subgroup_closure
--/
-def rationalSubgroupClosureEvaluation (S : Subgroup (WithConv (A →ₐ[k] k))) (p : S) :
-    A ⧸ (rationalSubgroupVanishingHopfIdeal S).toIdeal →ₐ[k] k :=
-  quotientEvaluation S p
-
-@[simp]
-theorem rationalSubgroupClosureEvaluation_comp
-    (S : Subgroup (WithConv (A →ₐ[k] k))) (p : S) :
-    (rationalSubgroupClosureEvaluation S p).comp
-      (Ideal.Quotient.mkₐ k (rationalSubgroupVanishingHopfIdeal S).toIdeal) = p.1.ofConv :=
-  quotientEvaluation_comp S p
+    exact (mem_rationalSubgroupVanishingIdeal S a).mp ha p⁻¹
 
 /-- After extension of scalars, the original rational points still separate
 elements of the coordinate algebra of the closure.
@@ -149,8 +136,8 @@ theorem rationalSubgroupClosure_tensor_eq_zero
       (Algebra.TensorProduct.lid k B).toAlgHom
         (Algebra.TensorProduct.map (rationalSubgroupClosureEvaluation S p) (AlgHom.id k B) x) =
         0) : x = 0 :=
-  tensor_eq_zero_of_separating_evaluations (quotientEvaluation S)
-    (quotientEvaluation_separates S) x hx
+  tensor_eq_zero_of_separating_evaluations (rationalSubgroupClosureEvaluation S)
+    (rationalSubgroupClosureEvaluation_separates S) x hx
 
 /-- The coordinate algebra of the closure is reduced after every field
 extension.
@@ -178,9 +165,10 @@ theorem connectedSpace_spectrum_tensor_rationalSubgroupClosure
     (hcont : ∀ a : A, Continuous fun p : S ↦ p.1.ofConv a) :
     ConnectedSpace (PrimeSpectrum
       ((A ⧸ (rationalSubgroupVanishingHopfIdeal S).toIdeal) ⊗[k] K)) := by
-  let Q := A ⧸ (rationalSubgroupVanishingHopfIdeal S).toIdeal
+  let Q := A ⧸ rationalSubgroupVanishingIdeal S
   let ev (p : S) : Q ⊗[k] K →ₐ[k] K := evalLeft (rationalSubgroupClosureEvaluation S p)
   let : Nontrivial (Q ⊗[k] K) := (ev 1).domain_nontrivial
+  change ConnectedSpace (PrimeSpectrum (Q ⊗[k] K))
   suffices h : PreconnectedSpace (PrimeSpectrum (Q ⊗[k] K)) by
     let _ := h
     exact ⟨inferInstance⟩
@@ -287,7 +275,8 @@ theorem rationalSubgroupClosure_factors_point
     have hfq : f.toAlgHom = Ideal.Quotient.mkₐ F I.toIdeal := by
       ext x
       exact CommHopfAlgCat.mkQuotient_apply H I x
-    rw [hfq, rationalSubgroupClosureEvaluation_comp]
+    rw [hfq]
+    exact rationalSubgroupClosureEvaluation_comp S p
   refine ⟨Spec.mapMulEquiv a, ?_⟩
   rw [← hf, TauCeti.CommHopfAlgCat.mapMulEquiv_mapDomain (CommAlgCat.of F F) f a]
   rfl
@@ -328,7 +317,7 @@ theorem rationalSubgroupClosure_pullback_eq_zero_iff
     rw [TauCeti.CommHopfAlgCat.mapMulEquiv_left, ← AlgHom.toRingHom_eq_coe]
     exact hn p.1.ofConv.toRingHom
   simp only [hp]
-  rw [← mem_rationalSubgroupVanishingHopfIdeal S a]
+  rw [← mem_rationalSubgroupVanishingIdeal S a]
   constructor
   · intro hb
     have hzero := congrArg (fun x : Γ(Spec (CommRingCat.of Q), ⊤) ↦

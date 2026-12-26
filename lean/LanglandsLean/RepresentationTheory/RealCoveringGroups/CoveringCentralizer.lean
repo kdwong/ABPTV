@@ -1,6 +1,5 @@
 import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Connected.TotallyDisconnected
 
 /-!
 # Centralizers under a homomorphism with finite kernel

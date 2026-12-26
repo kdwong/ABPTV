@@ -7,20 +7,17 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
-- unitary_shimura.compact_intertwiner_lifting
+- unitary_shimura.compact_orbit_fixed_point
 - unitary_shimura.finite_smooth_subrepresentation
 lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteIntertwinerLifting
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityExactness
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
   declarations:
   - Langlands.RealCoveringGroups.exists_intertwining_lift_of_smoothFinite
   - Langlands.RealCoveringGroups.isSemisimpleRepresentation_of_smoothFinite
-  - Langlands.RealCoveringGroups.exists_intertwining_lift_of_smoothLocallyFinite
-  - Langlands.RealCoveringGroups.finrank_intertwiningMap_eq_add_of_smoothLocallyFinite
-  - Langlands.RealCoveringGroups.intertwiningMap_equiv_postcompRange_of_smoothLocallyFinite
+  - Langlands.RealCoveringGroups.exists_intertwining_lift_of_semisimple
 verification:
   alignment: pending
 ---
@@ -33,12 +30,20 @@ be finite-dimensional complex representations, with the actions on
 are equivariant and that \(f\) has a linear lift through \(q\).
 Then \(f\) has an equivariant lift through \(q\).
 
-**Proof.** Equip the three spaces with finite-dimensional norms.
-The orbit maps for \(U\) and \(S\) are continuous. In finite dimension
-this implies continuity in the operator norm, since convergence on a
-basis is equivalent to convergence in that norm. Apply
-[[node:unitary_shimura.compact_intertwiner_lifting|Haar averaging of the linear lift]].
-\(\square\)
+**Proof.** Denote the representations on $U,S,T$ by $\tau,\rho,\sigma$.
+For a linear lift $\ell:U\to S$ satisfying $q\ell=f$, consider its
+orbit for the action $k\cdot\ell=\rho(k)\ell\tau(k^{-1})$ on the real
+vector space underlying $\operatorname{Hom}_{\mathbb C}(U,S)$.
+The matrix entries are continuous, so the orbit maps are continuous.
+For each $k\in K$,
+$$
+q(k\cdot\ell)=\sigma(k)f\tau(k^{-1})=f.
+$$
+The equation $qa=f$ defines a closed affine subspace. It contains
+the orbit and hence its closed convex hull. By the
+[[node:unitary_shimura.compact_orbit_fixed_point|fixed point lemma]]
+there is a lift $a$ in this hull satisfying $\rho(k)a=a\tau(k)$
+for every $k\in K$. $\square$
 
 **Corollary.** Every smooth finite-dimensional complex representation
 of a compact Hausdorff Lie group is semisimple.
@@ -50,18 +55,15 @@ section of $V\to V/S$ and the identity on $V/S$. The image of the
 resulting equivariant section is an invariant complement of $S$.
 $\square$
 
-**Theorem.** Let \(K\) be a compact Hausdorff Lie group, let \(U\) be a
-finite-dimensional smooth complex \(K\)-representation, and let
-\(q:V\to W\) be a surjective equivariant linear map. Suppose that \(V\)
-is smooth locally finite. Then postcomposition by \(q\) maps
+**Theorem.** Let \(K\) be a monoid and \(U,V,W\) linear representations
+over a field. If \(V\) is semisimple and \(q:V\to W\) is a surjective
+intertwiner, then postcomposition by \(q\) maps
 \(\operatorname{Hom}_K(U,V)\) onto \(\operatorname{Hom}_K(U,W)\).
 
-**Proof.** Given \(f:U\to W\) equivariant, choose a linear lift
-\(\ell:U\to V\). The images under \(\ell\) of the vectors of a basis of
-\(U\) lie in one finite-dimensional smooth invariant subspace
-\(S\leq V\). Thus \(\ell(U)\subseteq S\) and \(f(U)\subseteq q(S)\).
-Apply the lemma to the maps with target \(q(S)\), and compose the
-resulting lift with \(S\hookrightarrow V\). \(\square\)
+**Proof.** Choose a \(K\)-stable complement \(S\) to \(\ker q\) in \(V\).
+The restriction \(q|_S:S\to W\) is an equivariant isomorphism. For each
+\(f\in\operatorname{Hom}_K(U,W)\) the composite of \((q|_S)^{-1}f\)
+with the inclusion \(S\hookrightarrow V\) is the required lift. \(\square\)
 
 **Corollary.** Under the hypotheses of the theorem, if
 \(\operatorname{Hom}_K(U,V)\) is finite dimensional, then
@@ -77,7 +79,7 @@ intertwining maps with image contained in \(\ker q\). Apply
 rank–nullity to postcomposition, using its surjectivity. \(\square\)
 
 **Corollary.** Let $q:V\to W$ be an equivariant linear map, with $V$
-smooth locally finite and $U$ smooth finite dimensional. Then
+semisimple and $U$ any representation of $K$ over the same field. Then
 $\operatorname{Hom}_K(U,\operatorname{im}q)$ is canonically isomorphic
 to the range of postcomposition by $q$ in $\operatorname{Hom}_K(U,W)$.
 
@@ -85,3 +87,5 @@ to the range of postcomposition by $q$ in $\operatorname{Hom}_K(U,W)$.
 is injective. Its image is the range of postcomposition by $q$, by
 the theorem applied to the surjection $V\to\operatorname{im}q$.
 $\square$
+
+The earlier Lean edition contains supporting arguments in [`CompactMultiplicityExactness.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactMultiplicityExactness.lean).

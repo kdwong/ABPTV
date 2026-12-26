@@ -2,7 +2,6 @@ import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.RepresentationTheory.Basic
-import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 
 /-!
 # Invariant Hermitian forms for specified actions
@@ -56,58 +55,6 @@ def IsUnitarizable (ρ : Representation ℂ K V)
   ∃ c : InnerProductSpace.Core ℂ V,
     (∀ (k : K) (v w : V), c.inner (ρ k v) (ρ k w) = c.inner v w) ∧
     (∀ (X : L) (v w : V), c.inner (σ X v) w + c.inner v (σ X w) = 0)
-
-omit [Module ℝ V] [IsScalarTower ℝ ℂ V] in
-/-- Group invariance is equivalent to the existing adjoint-pair condition,
-after reversing the arguments of a conjugate-first form.
-
-Blueprint: unitary_shimura.invariant_hermitian_forms
--/
-theorem group_invariant_iff_isAdjointPair (ρ : Representation ℂ K V)
-    (h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) :
-    (∀ (k : K) (v w : V), h (ρ k v) (ρ k w) = h v w) ↔
-      ∀ k : K, LinearMap.IsAdjointPair h.flip h.flip (ρ k) (ρ k⁻¹) := by
-  constructor
-  · intro hh k v w
-    have hi := hh k (ρ k⁻¹ w) v
-    simpa using hi
-  · intro hh k v w
-    have hi := hh k w (ρ k v)
-    simpa using hi
-
-/-- Infinitesimal invariance is equivalent to the existing adjoint-pair
-condition with the negative endomorphism.
-
-Blueprint: unitary_shimura.invariant_hermitian_forms
--/
-theorem infinitesimal_invariant_iff_isAdjointPair
-    (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V) (h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) :
-    (∀ (X : L) (v w : V), h (σ X v) w + h v (σ X w) = 0) ↔
-      ∀ X : L, LinearMap.IsAdjointPair h.flip h.flip (σ X) (-(σ X)) := by
-  constructor
-  · intro hh X v w
-    have hi := hh X w v
-    change h w (σ X v) = h (-(σ X w)) v
-    simp only [map_neg, LinearMap.neg_apply]
-    exact eq_neg_iff_add_eq_zero.mpr ((add_comm _ _).trans hi)
-  · intro hh X v w
-    have hi := hh X w v
-    change h v (σ X w) = h (-(σ X v)) w at hi
-    simp only [map_neg, LinearMap.neg_apply] at hi
-    rw [hi, add_neg_cancel]
-
-/-- The literal invariant-Hermitian definition agrees with the two existing
-adjoint-pair conditions.
-
-Blueprint: unitary_shimura.invariant_hermitian_forms
--/
-theorem isInvariantHermitianForm_iff (ρ : Representation ℂ K V)
-    (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V) (h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) :
-    IsInvariantHermitianForm ρ σ h ↔ h.IsSymm ∧
-      (∀ k : K, LinearMap.IsAdjointPair h.flip h.flip (ρ k) (ρ k⁻¹)) ∧
-      (∀ X : L, LinearMap.IsAdjointPair h.flip h.flip (σ X) (-(σ X))) := by
-  rw [IsInvariantHermitianForm, group_invariant_iff_isAdjointPair,
-    infinitesimal_invariant_iff_isAdjointPair]
 
 /-- Existence of an invariant scalar-product core is exactly existence of a
 positive definite invariant conjugate-first sesquilinear form. This comparison

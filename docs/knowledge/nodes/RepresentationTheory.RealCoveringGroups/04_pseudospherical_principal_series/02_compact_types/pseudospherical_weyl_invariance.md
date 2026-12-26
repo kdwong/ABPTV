@@ -100,4 +100,4 @@ $$
 $$
 Its root is nonmetaplectic, but $\widetilde m_\alpha=-I=\epsilon$. Genuineness and assertion 2 therefore impose incompatible endpoint actions.
 
-This is Lemma 4.11 of [ABPTV, pp. 712–713](https://doi.org/10.1090/S0894-0347-06-00530-3).
+This is [Lemma 4.11](https://doi.org/10.1090/S0894-0347-06-00530-3) of [ABPTV, pp. 712–713](https://doi.org/10.1090/S0894-0347-06-00530-3).

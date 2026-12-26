@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.Invertible
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -17,9 +18,6 @@ namespace Langlands.ClassicalAndExceptionalGroups
 section Field
 
 variable {k : Type*} [Field k] [CharZero k] {M : Type*} [AddCommGroup M] [Module k M]
-
-local instance cliffordTwistedCenterTwoInvertible : Invertible (2 : k) :=
-  invertibleOfNonzero (by norm_num)
 
 private theorem clifford_twisted_commutator_eq_contract
     (Q : QuadraticForm k M) (v : M) (x : CliffordAlgebra Q) :

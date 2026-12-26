@@ -21,10 +21,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
   declarations:
   - Langlands.RealCoveringGroups.exists_typeABlockInvariant_pairedHighestWeight
-  - Langlands.RealCoveringGroups.typeAGrassmannCoordinateBlock
-  - Langlands.RealCoveringGroups.card_typeAGrassmannCoordinateBlock
-  - Langlands.RealCoveringGroups.exists_typeAEvenGrassmannHighestWeight
-  - Langlands.RealCoveringGroups.exists_typeAOddGrassmannHighestWeight
 verification:
   alignment: pending
 ---
@@ -78,3 +74,5 @@ Grassmannian intertwiner at the identity gives a nonzero invariant
 functional by Frobenius reciprocity. Apply the proposition. Each
 plane after the first $q$ lies wholly in the complement of $A$.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_orthogonal_grassmann_highest_weights.md) includes supplementary proofs for this entry.

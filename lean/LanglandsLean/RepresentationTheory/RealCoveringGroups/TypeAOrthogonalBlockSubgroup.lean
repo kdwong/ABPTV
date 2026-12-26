@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGeneralLinearOrthogonal
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.GroupTheory.Subgroup.Centralizer
 
 /-! # Orthogonal subgroups of two coordinate blocks -/
 
@@ -31,32 +29,6 @@ def typeAOrthogonalSigns (d : J → ℤˣ) : K :=
       rw [Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_eq_one]
       funext i
       rcases Int.units_eq_one_or (d i) with h | h <;> norm_num [h]⟩
-
-/-- The orthogonal matrix taking the (j)th coordinate vector to the
-(\sigma(j))th coordinate vector.
-
-Blueprint: unitary_shimura.type_a_orthogonal_block_subgroup
--/
-def typeAOrthogonalPermutation (σ : Equiv.Perm J) : K :=
-  orthogonalMatrixToSubgroup
-    ⟨(σ⁻¹).permMatrix ℝ, by
-      apply (Matrix.mem_orthogonalGroup_iff J ℝ).mpr
-      rw [Matrix.transpose_permMatrix, ← Matrix.permMatrix_mul, inv_inv, mul_inv_cancel,
-        Matrix.permMatrix_one]⟩
-
-/-- The entries of the orthogonal permutation matrix.
-
-Blueprint: unitary_shimura.type_a_orthogonal_block_subgroup
--/
-theorem typeAOrthogonalPermutation_entry (σ : Equiv.Perm J) (i j : J) :
-    ((typeAOrthogonalPermutation σ).val.val : M) i j = if i = σ j then 1 else 0 := by
-  change (if j ∈ (σ⁻¹).toPEquiv i then (1 : ℝ) else 0) = _
-  have he : j ∈ (σ⁻¹).toPEquiv i ↔ i = σ j := by
-    simp only [Equiv.toPEquiv_apply, Option.mem_some, Equiv.Perm.inv_def]
-    refine ⟨fun h ↦ (σ.apply_symm_apply i).symm.trans (congrArg σ h), ?_⟩
-    intro h
-    rw [h, σ.symm_apply_apply]
-  exact if_congr he rfl rfl
 
 private def typeABlockSigns (A : Finset J) (i : J) : ℤˣ :=
   if i ∈ A then -1 else 1
@@ -103,29 +75,5 @@ theorem mem_typeAOrthogonalBlockSubgroup_iff (A : Finset J) (g : K) :
     · rw [h i j (fun hp ↦ hj (hp.mp hi)), zero_mul, mul_zero]
     · rw [h i j (fun hp ↦ hi (hp.mpr hj)), zero_mul, mul_zero]
     · simp [s, typeABlockSigns, hi, hj]
-
-/-- All diagonal sign matrices preserve the coordinate blocks.
-
-Blueprint: unitary_shimura.type_a_orthogonal_block_subgroup
--/
-theorem typeAOrthogonalSigns_mem_block (A : Finset J) (d : J → ℤˣ) :
-    typeAOrthogonalSigns d ∈ typeAOrthogonalBlockSubgroup A := by
-  apply (mem_typeAOrthogonalBlockSubgroup_iff _ _).mpr
-  intro i j hij
-  have hne : i ≠ j := fun h ↦ hij (by rw [h])
-  exact Matrix.diagonal_apply_ne _ hne
-
-/-- Permutations preserving the coordinate subset give matrices in the
-coordinate-block subgroup.
-
-Blueprint: unitary_shimura.type_a_orthogonal_block_subgroup
--/
-theorem typeAOrthogonalPermutation_mem_block (A : Finset J) (σ : Equiv.Perm J)
-    (hσ : ∀ i, σ i ∈ A ↔ i ∈ A) :
-    typeAOrthogonalPermutation σ ∈ typeAOrthogonalBlockSubgroup A := by
-  apply (mem_typeAOrthogonalBlockSubgroup_iff _ _).mpr
-  intro i j hij
-  have hne : i ≠ σ j := fun h ↦ hij (by rw [h]; exact hσ j)
-  rw [typeAOrthogonalPermutation_entry, if_neg hne]
 
 end Langlands.RealCoveringGroups

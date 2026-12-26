@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootEndpointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootPairingComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootCommutatorNormalizedForm
@@ -20,22 +19,12 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-abbrev endpointAssemblyOver := fun G ↦ @RealGroupPoints.over G
-abbrev endpointAssemblyGrp := fun G ↦ @RealGroupPoints.groupObject G
-abbrev endpointAssemblySmooth := fun G ↦ @RealGroupPoints.smooth G
-abbrev endpointAssemblyTopology := fun G ↦ @RealGroupPoints.topology G
-abbrev endpointAssemblyCharts := fun G ↦ @RealGroupPoints.charts G
-attribute [local instance] endpointAssemblyOver endpointAssemblyGrp endpointAssemblySmooth
-  endpointAssemblyTopology endpointAssemblyCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-abbrev endpointAssemblyLie := fun G ↦ @RealGroupPoints.lieGroup G
-abbrev endpointAssemblyT2 := fun G ↦ @RealGroupPoints.hausdorff G
-attribute [local instance] endpointAssemblyLie endpointAssemblyT2
-local instance endpointAssemblyFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
-  infer_instance
+attribute [local instance] originalCompactComponentsLieGroup originalCompactComponentsT2
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (G T : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [IsAffine T.X.left] [Smooth T.X.hom]
@@ -53,7 +42,6 @@ variable (G T : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [IsTriangularizable ℝ a (Tangent G)]
   {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ Tangent G}
   {rot : a.root → ℝ → C.preimage K}
-
 
 variable [IsTopologicalGroup E] [IsKilling ℝ (Tangent G)] [HasCentralRadical ℝ (Tangent G)]
   {EE HE : Type*} [NormedAddCommGroup EE] [NormedSpace ℝ EE]
@@ -179,5 +167,4 @@ theorem commutatorElement_original_coroots_eq_normalized
     hSquare hConj α β
 
 end Langlands.RealCoveringGroups
-
 

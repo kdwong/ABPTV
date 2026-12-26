@@ -16,8 +16,8 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSpinPseudosphericalClasses
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSymplecticPseudosphericalClasses
   declarations:
-  - Langlands.RealCoveringGroups.exists_original_spin_pseudospherical_classes
-  - Langlands.RealCoveringGroups.exists_original_symplectic_pseudospherical_classes
+  - Langlands.RealCoveringGroups.exists_original_pseudospherical_classes_of_typeB
+  - Langlands.RealCoveringGroups.map_center_original_symplectic_coveringCartan
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -37,7 +37,11 @@ under these Section 5 hypotheses; it does not concern a trivial cover.
 
 **Claim.** In the two families \(G\simeq\operatorname{Spin}(2n+1,2n)\) and \(G\simeq\operatorname{Sp}(4n,\mathbb R)\), there are exactly two isomorphism classes of irreducible genuine pseudospherical representations of \(\widetilde M\). Their central characters have equal restrictions to \(Z(\widetilde G)\). The bijective comparison in part (4) of [[result:5.6]] uses the exclusions in the [[node:unitary_shimura.original_pseudospherical_central_character_bijection|corrected Lemma 5.1(1)]], which also exclude the odd-rank split spin groups of rank at least three.
 
-**Proof.** The [[node:unitary_shimura.spin_pseudospherical_central_characters|Spin comparison]]
-proves both the class count and the equality of central restrictions in
-the first family. The [[node:unitary_shimura.symplectic_pseudospherical_central_characters|symplectic comparison]]
-proves the corresponding assertions in the second family. $\square$
+**Proof.** In the spin case the calculation for a root system of type
+$B_{2n}$ gives the class count and the common global character.
+The [[node:unitary_shimura.spin_pseudospherical_central_characters|Spin comparison]]
+identifies this calculation with the one for the given real group.
+In the symplectic case the center of the covering Cartan projects onto
+the full finite Cartan subgroup. The
+[[node:unitary_shimura.symplectic_pseudospherical_central_characters|symplectic comparison]]
+then gives the count and the equality on the global center. $\square$

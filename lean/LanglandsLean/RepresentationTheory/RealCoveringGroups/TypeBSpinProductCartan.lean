@@ -1,9 +1,9 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverDifference
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductCartanKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
-import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-! The split compact Cartan and its genuine pseudospherical representations
 in the product of the two definite groups of type B. -/
@@ -207,35 +207,6 @@ section Representation
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-private theorem eq_zero_of_eq_neg {v : V} (H : v = -v) : v = 0 := by
-  have htwo : (2 : ℂ) • v = 0 := by
-    rw [two_smul]
-    exact (congrArg (fun u : V ↦ u + v) H).trans (neg_add_cancel v)
-  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
-
-private theorem end_eq_one_of_square_one_no_neg_one {U : Module.End ℂ V}
-    (hU : U * U = 1) (h : ¬ U.HasEigenvalue (-1)) : U = 1 := by
-  apply LinearMap.ext
-  intro v
-  apply sub_eq_zero.mp
-  by_contra hn
-  apply h
-  apply Module.End.hasEigenvalue_of_hasEigenvector (x := U v - v)
-  refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, hn⟩
-  rw [map_sub, ← Module.End.mul_apply, hU, Module.End.one_apply, neg_one_smul, neg_sub]
-
-private theorem not_hasEigenvalue_neg_one_of_square_neg_one {U : Module.End ℂ V}
-    (hU : U * U = -1) : ¬ U.HasEigenvalue (-1) := by
-  intro h
-  obtain ⟨v, hv, hv₀⟩ := h.exists_hasEigenvector
-  have hneg : U v = -v := by simpa using Module.End.mem_eigenspace_iff.mp hv
-  have H : v = -v := by
-    calc
-      v = -(U v) := by rw [hneg, neg_neg]
-      _ = U (U v) := by conv_rhs => rw [hneg, map_neg]
-      _ = -v := by rw [← Module.End.mul_apply, hU]; rfl
-  exact hv₀ (eq_zero_of_eq_neg H)
-
 set_option maxHeartbeats 2600000 in
 /-- If the prescribed short endpoint occurs and each remaining endpoint
 has square equal to the diagonal scalar, the genuine pseudospherical
@@ -253,7 +224,8 @@ theorem typeBSpinCartan_pseudospherical_iff {I : Type*} (x : I → P)
     obtain ⟨i, hi'⟩ := hshort
     have hsq : s * s = 1 := Subtype.ext (Prod.ext (Aₗ).z_mul_z (one_mul _))
     have hδsq : δ s * δ s = 1 := by rw [← map_mul, hsq, map_one]
-    have hδs := end_eq_one_of_square_one_no_neg_one hδsq (hi' ▸ hp i)
+    have hδs := (not_hasEigenvalue_neg_one_iff_eq_one (δ s)
+      (by rw [pow_two, hδsq])).mp (hi' ▸ hp i)
     letI := hi
     letI : Nontrivial (Representation.asModule δ) := IsSimpleModule.nontrivial ℂ[P] _
     letI : Nontrivial V := (Representation.asModuleEquiv δ).symm.toEquiv.nontrivial
@@ -279,13 +251,8 @@ theorem typeBSpinCartan_pseudospherical_iff {I : Type*} (x : I → P)
     · have hδ : δ (x i) = 1 := by
         rw [h, ← he]
         exact map_one σ
-      intro hneg
-      obtain ⟨v, hv, hv₀⟩ := hneg.exists_hasEigenvector
-      rw [hδ] at hv
-      have H : v = -v := by simpa using Module.End.mem_eigenspace_iff.mp hv
-      exact hv₀ (eq_zero_of_eq_neg H)
-    · apply not_hasEigenvalue_neg_one_of_square_neg_one
-      rw [← map_mul, h, hg]
+      exact (not_hasEigenvalue_neg_one_iff_eq_one _ (by rw [hδ, one_pow])).mpr hδ
+    · exact not_hasEigenvalue_neg_one_of_sq_eq_neg_one _ (by rw [pow_two, ← map_mul, h, hg])
 
 end Representation
 

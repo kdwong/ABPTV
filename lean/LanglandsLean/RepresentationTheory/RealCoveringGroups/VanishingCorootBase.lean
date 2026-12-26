@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
-import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
-import Mathlib.LinearAlgebra.Basis.Basic
 
 /-! # The base of the root system selected by a dominant coroot functional -/
 

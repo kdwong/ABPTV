@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviRootLengthRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRootHomComparison
-import Mathlib.Analysis.Complex.Basic
 
 /-! # The prescribed local comparison of the two linear simple factors -/
 
@@ -67,54 +66,6 @@ theorem associatedLevi_scaled_pairing_and_restriction
     simpa only [hpair, hs] using hp (s' i) (s' j)
   · intro i
     rw [hd', c'.symm_apply_apply, hcoroot, hs]
-
-/-- The simple coroot values characterize the restriction of the
-ambient Cartan parameter in the original factor logarithm coordinates.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem leviCartanRestriction_eq_of_simpleCoroots
-    {I X A V : Type*} [AddCommGroup X] [Module ℝ X]
-    [AddCommGroup A] [Module ℝ A] [AddCommGroup V] [Module ℝ V]
-    (b : Module.Basis I ℝ X) (c : X ≃ₗ[ℝ] A)
-    (d : A →ₗ[ℝ] V) (f : X →ₗ[ℝ] V)
-    (h : ∀ i, d (c (b i)) = f (b i)) :
-    d = f.comp c.symm.toLinearMap := by
-  apply (b.map c).ext
-  intro i
-  simpa only [Module.Basis.map_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.symm_apply_apply] using h i
-
-set_option backward.isDefEq.respectTransparency false in
-/-- If the component contains no metaplectic simple root of the ambient
-group, the reference group is the original simple group. The intrinsic
-Cartan map in the normalized square is then the identity.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem splitLevi_referenceCartan_eq_id
-    {I J V W V' W' A : Type*} [Finite I] [Finite J]
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
-    [AddCommGroup V'] [Module ℝ V'] [AddCommGroup W'] [Module ℝ W']
-    [AddCommGroup A] [Module ℝ A]
-    (P : RootPairing I ℝ V W) (Q : RootPairing J ℝ V' W')
-    [P.IsCrystallographic] [Q.IsCrystallographic] [Q.IsRootSystem]
-    (Δ : P.Base) (Δ' : Q.Base) (s : Δ'.support ↪ Δ.support)
-    (B : P.RootPositiveForm ℤ) (B' : Q.RootPositiveForm ℤ)
-    (c : W' ≃ₗ[ℝ] A) (D : W' →ₗ[ℝ] W')
-    (h : ¬ ∃ i : Δ'.support, P.IsG2 ∨ ∀ k, B.rootLength k ≤ B.rootLength (s i))
-    (hD : ∀ i : Δ'.support, D (Q.coroot i) =
-      (if (∃ j : Δ'.support, P.IsG2 ∨ ∀ k, B.rootLength k ≤ B.rootLength (s j)) ∧
-          (Q.IsG2 ∨ ∀ k, B'.rootLength k ≤ B'.rootLength i)
-        then (2 : ℝ) else 1) • Q.coroot i) :
-    c.toLinearMap.comp (D.comp c.symm.toLinearMap) = LinearMap.id := by
-  have hId : D = LinearMap.id := by
-    apply Δ'.toCoweightBasis.ext
-    intro i
-    rw [Δ'.toCoweightBasis_apply, hD, if_neg (fun hi ↦ h hi.1), one_smul, LinearMap.id_apply]
-  ext x
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, hId, LinearMap.id_apply] using
-    c.apply_symm_apply x
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
@@ -273,64 +224,5 @@ theorem exists_linearLeviFactor_lieEquiv_and_normalized_square
       ((e.ofSubalgebras a₁ a₂ hmap).symm (c_H'.symm x))))))))
   rw [c'.symm_apply_apply, c_H.symm_apply_apply, c_ref.symm_apply_apply]
   exact congrArg c (DFunLike.congr_fun hcartan (c_H'.symm x))
-
-section ParameterComparison
-
-variable {W W' Y A₁ A₂ C₁ C₂ : Type*}
-  [AddCommGroup W] [Module ℝ W] [AddCommGroup W'] [Module ℝ W']
-  [AddCommGroup Y] [Module ℝ Y]
-  [AddCommGroup A₁] [Module ℝ A₁] [AddCommGroup A₂] [Module ℝ A₂]
-  [AddCommGroup C₁] [Module ℝ C₁] [AddCommGroup C₂] [Module ℝ C₂]
-
-/-- The factor Cartan square identifies the parameters in the
-comparison of the two specified spherical complementary series.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem sphericalLeviFactor_mem_iff_of_cartan_square
-    (u₁ : W' →ₗ[ℝ] W) (u₂ : A₂ →ₗ[ℝ] Y) (D : Y →ₗ[ℝ] W) (D₁ : A₁ →ₗ[ℝ] W')
-    (e : A₁ ≃ₗ[ℝ] A₂) (c₁ : A₁ ≃ₗ[ℝ] C₁) (c₂ : A₂ ≃ₗ[ℝ] C₂)
-    (hsquare : D.comp u₂ = u₁.comp (D₁.comp e.symm.toLinearMap))
-    (U₁ : Set (C₁ →ₗ[ℝ] ℂ)) (U₂ : Set (C₂ →ₗ[ℝ] ℂ)) :
-    let F := c₂.symm.trans (e.symm.trans c₁)
-    U₁ = (fun η : C₁ →ₗ[ℝ] ℂ ↦ η.comp F.toLinearMap) ⁻¹' U₂ →
-    ∀ ν : W →ₗ[ℝ] ℂ,
-      (((ν.comp u₁).comp D₁).comp c₁.symm.toLinearMap ∈ U₁ ↔
-        ((ν.comp D).comp u₂).comp c₂.symm.toLinearMap ∈ U₂) := by
-  intro F hU ν
-  let η₁ := ((ν.comp u₁).comp D₁).comp c₁.symm.toLinearMap
-  let η₂ := ((ν.comp D).comp u₂).comp c₂.symm.toLinearMap
-  have hη : η₁.comp F.toLinearMap = η₂ := by
-    apply LinearMap.ext
-    intro x
-    change ν (u₁ (D₁ (c₁.symm (c₁ (e.symm (c₂.symm x)))))) =
-      ν (D (u₂ (c₂.symm x)))
-    rw [c₁.symm_apply_apply]
-    exact congrArg ν (DFunLike.congr_fun hsquare (c₂.symm x)).symm
-  change η₁ ∈ U₁ ↔ η₂ ∈ U₂
-  rw [hU, Set.mem_preimage, hη]
-
-/-- On a nontrivially covered factor, apply the real-parameter
-correspondence at the restricted parameter, then the linear spherical
-comparison in the specified Cartan square.
-
-Blueprint: unitary_shimura.imaginary_levi_cartan
--/
-theorem genuineLeviFactor_mem_iff_of_real_comparison_and_cartan_square
-    (u₁ : W' →ₗ[ℝ] W) (u₂ : A₂ →ₗ[ℝ] Y) (D : Y →ₗ[ℝ] W) (D₁ : A₁ →ₗ[ℝ] W')
-    (e : A₁ ≃ₗ[ℝ] A₂) (c₁ : A₁ ≃ₗ[ℝ] C₁) (c₂ : A₂ ≃ₗ[ℝ] C₂)
-    (hsquare : D.comp u₂ = u₁.comp (D₁.comp e.symm.toLinearMap))
-    (U₀ : Set (W' →ₗ[ℝ] ℂ)) (U₁ : Set (C₁ →ₗ[ℝ] ℂ)) (U₂ : Set (C₂ →ₗ[ℝ] ℂ))
-    (hreal : ∀ η : W' →ₗ[ℝ] ℂ, (∀ x, (η x).im = 0) →
-      (η ∈ U₀ ↔ (η.comp D₁).comp c₁.symm.toLinearMap ∈ U₁)) :
-    let F := c₂.symm.trans (e.symm.trans c₁)
-    U₁ = (fun η : C₁ →ₗ[ℝ] ℂ ↦ η.comp F.toLinearMap) ⁻¹' U₂ →
-    ∀ ν : W →ₗ[ℝ] ℂ, (∀ x, (ν (u₁ x)).im = 0) →
-      (ν.comp u₁ ∈ U₀ ↔ ((ν.comp D).comp u₂).comp c₂.symm.toLinearMap ∈ U₂) := by
-  intro F hU ν hν
-  exact (hreal (ν.comp u₁) hν).trans
-    (sphericalLeviFactor_mem_iff_of_cartan_square u₁ u₂ D D₁ e c₁ c₂ hsquare U₁ U₂ hU ν)
-
-end ParameterComparison
 
 end Langlands.RealCoveringGroups

@@ -1,13 +1,8 @@
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeConnected
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeRealPoints
-import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticOrthogonalComplexAction
-import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-! # Lie charts on the compact symplectic matrix subgroup
 
@@ -25,8 +20,8 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem groupScheme_hom_eq_of_eq_on_realPoints

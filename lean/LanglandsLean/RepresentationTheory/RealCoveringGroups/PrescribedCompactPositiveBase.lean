@@ -1,5 +1,8 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSystemAndBase
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootHighestWeight
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanRootNegation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightVector
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 
 /-!
 # The prescribed positive base and the given highest weight
@@ -7,7 +10,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootHighestW
 Home node: unitary_shimura.prescribed_compact_positive_base.
 All roots below are the original adjoint Cartan roots. The usual highest
 vector is supplied with its weight; subtraction is proved for that weight.
-Draft: verification is deferred until all remaining sources are written.
 -/
 
 noncomputable section
@@ -70,40 +72,6 @@ theorem positive_root_set_eq_of_base_height
       simpa only [← hi, Weight.toLinear_apply] using hp
     · rintro ⟨i, rfl⟩
       exact ⟨i.1.1.genWeightSpace_ne_bot, (hpos i.1).mp i.2⟩
-
-/-- The positive root subalgebra is exactly the sum of the root spaces
-of the prescribed positive roots, retaining their original functionals.
-
-Blueprint: unitary_shimura.prescribed_compact_positive_base
--/
-theorem positiveRootSubalgebra_eq_sum_of_base_height
-    {M N : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
-    (P : RootPairing A.root ℂ M N) (Δ : P.Base) (H₀ : A)
-    (hheight : ∀ i : A.root, i.1 H₀ = (Δ.height i : ℂ)) :
-    (positiveRootSubalgebra A H₀).toSubmodule =
-      ⨆ i : {i : A.root // Δ.IsPos i},
-        (rootSpace A (i.1.1 : A → ℂ)).toSubmodule := by
-  classical
-  obtain ⟨_, hset⟩ := positive_root_set_eq_of_base_height A P Δ H₀ hheight
-  change (⨆ χ : Dual ℂ A, ⨆ (_ : 0 < (χ H₀).re),
-    rootSpace A (χ : A → ℂ)).toSubmodule = _
-  simp only [LieSubmodule.iSup_toSubmodule]
-  apply le_antisymm
-  · refine iSup_le fun χ ↦ iSup_le fun hp ↦ ?_
-    by_cases hz : rootSpace A (χ : A → ℂ) = ⊥
-    · simp only [hz, LieSubmodule.bot_toSubmodule, bot_le]
-    · have hm : χ ∈ Set.range
-          (fun i : {i : A.root // Δ.IsPos i} ↦ (i.1.1 : Dual ℂ A)) :=
-        hset ▸ (show χ ∈ {χ : Dual ℂ A |
-          rootSpace A (χ : A → ℂ) ≠ ⊥ ∧ 0 < (χ H₀).re} from ⟨hz, hp⟩)
-      obtain ⟨i, rfl⟩ := hm
-      exact le_iSup_of_le i le_rfl
-  · refine iSup_le fun i ↦ ?_
-    have hi : (i.1.1 : Dual ℂ A) ∈ {χ : Dual ℂ A |
-        rootSpace A (χ : A → ℂ) ≠ ⊥ ∧ 0 < (χ H₀).re} :=
-      hset.symm ▸ (show (i.1.1 : Dual ℂ A) ∈ Set.range
-        (fun i : {i : A.root // Δ.IsPos i} ↦ (i.1.1 : Dual ℂ A)) from ⟨i, rfl⟩)
-    exact le_iSup_of_le (i.1.1 : Dual ℂ A) (le_iSup_of_le hi.2 le_rfl)
 
 /-- The given usual highest-weight vector has subtraction by the
 prescribed positive roots; no subtraction property is assumed.

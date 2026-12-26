@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.BorelMatrixOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.BorelAlgebraicOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 
 /-!
@@ -33,17 +32,12 @@ variable (G : Scheme) [G.Over S] [IsAlgebraicGroup G S] [IsAffine G] [Smooth (G 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 local notation "Tangent" => GroupLieAlgebra IG (points ℝ G ℝ)
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-private local instance : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
-private local instance : T2Space (points ℝ G ℝ) := realPoints_t2Space G
-private local instance : ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) :=
-  realPointsChartedSpace G
-private local instance : LieGroup IG ∞ (points ℝ G ℝ) := realPoints_lieGroup G
+attribute [local instance] realPointsTopology realPoints_t2Space realPointsChartedSpace
+  realPoints_lieGroup
 private local instance (n : ℕ) : CompleteSpace (Mat n) := FiniteDimensional.complete ℝ _
 private local instance (n : ℕ) : ChartedSpace (Mat n) (Matrix.GeneralLinearGroup (Fin n) ℝ) :=
   Units.instChartedSpace
-private local instance : FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Fin (realPointsDimension G) → ℝ))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The differential of the original real matrix representation. -/
@@ -207,44 +201,6 @@ theorem exists_original_compactPoint_borelLie_inclusion_of_gram
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2800000 in
-/-- A compact point conjugates the prescribed solvable subalgebra into the
-complexification of the self-normalizing standard Borel when that Borel and
-its transform under the involution span the real Lie algebra. -/
-theorem exists_original_compactPoint_borelLie_inclusion_of_sup_map_eq_top
-    [GeometricallyConnected (G ↘ S)]
-    (ϑ : Grp.mk (G.asOver S) ⟶ Grp.mk (G.asOver S)) (hϑ : ϑ ≫ ϑ = 𝟙 _)
-    (θ : MulAut (points ℝ G ℝ)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hs : ContMDiff IG IG ∞ θ)
-    (hc : @IsCompact (points ℝ G ℂ) (complexPointsTopology G)
-      {z | z ≫ ϑ.hom.hom = points.map ℝ G Complex.conjAe.toAlgHom z})
-    (τ : Tangent ≃ₗ⁅ℝ⁆ Tangent) (hτ : Function.Involutive τ)
-    (hτd : ∀ x, τ x = mfderiv IG IG θ (1 : points ℝ G ℝ) x)
-    (b b₀ : LieSubalgebra ℝ Tangent) [IsSolvable b]
-    (hspan : b₀.toSubmodule ⊔ b₀.toSubmodule.map τ.toLinearMap = ⊤)
-    (hn : (complexifiedLieSubalgebra b₀).normalizer = complexifiedLieSubalgebra b₀) :
-    ∃ (n : ℕ) (f : Grp.mk (G.asOver S) ⟶ GeneralLinear.groupScheme ℝ n)
-      (hf : IsClosedImmersion f.hom.hom.left)
-      (hr : ContMDiff IG 𝓘(ℝ, Mat n) ∞ (generalLinearRealPointHom G n f))
-      (z : points ℝ G ℂ) (e : (ℂ ⊗[ℝ] Tangent) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] Tangent)),
-      z ≫ ϑ.hom.hom = points.map ℝ G Complex.conjAe.toAlgHom z ∧
-      (complexifiedLieSubalgebra b).map e.toLieHom ≤ complexifiedLieSubalgebra b₀ ∧
-      ∀ X, complexifiedLieMatrix (realPointMatrixDifferential G f hr) (e X) =
-        (generalLinearPointHom G n ℂ f z⁻¹ : CMat n) *
-          complexifiedLieMatrix (realPointMatrixDifferential G f hr) X *
-          (generalLinearPointHom G n ℂ f z : CMat n) := by
-  obtain ⟨n, f, hf, P, hP, hform⟩ := exists_faithful_cartanGram_of_compact_realForm_of_separates
-    G ϑ hc (compactRealForm_separates_of_complexification_isDomain G ϑ hϑ
-      (isDomain_complexification_of_geometricallyConnected G))
-  let : IsClosedImmersion f.hom.hom.left := hf
-  have hr : ContMDiff IG 𝓘(ℝ, Mat n) ∞ (generalLinearRealPointHom G n f) :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom _
-      (continuous_generalLinearRealPointHom G n f)
-  obtain ⟨z, e, hz, he, hmat⟩ :=
-    exists_original_compactPoint_borelLie_inclusion_of_gram G ϑ hϑ θ hθ hs hc τ hτ hτd f P hP.isUnit hform hr b b₀ hspan hn
-  exact ⟨n, f, hf, hr, z, e, hz, he, hmat⟩
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2800000 in
 /-- The prescribed solvable real Lie subalgebra is carried into the
 complexified standard Borel by the adjoint action of a point in the
 actual compact real form. The adjoint action is expressed in a faithful
@@ -274,15 +230,22 @@ theorem exists_original_compactPoint_borelLie_inclusion
           complexifiedLieMatrix (realPointMatrixDifferential G f hr) X *
           (generalLinearPointHom G n ℂ f z : CMat n) := by
   obtain ⟨hspan, _, _⟩ := complexified_borel_sup_and_inf_sup_orthogonal τ hτ b₀ hb₀
-  exact exists_original_compactPoint_borelLie_inclusion_of_sup_map_eq_top G ϑ hϑ θ hθ hs hc τ hτ.1 hτd b b₀
-    (sup_map_eq_top_of_complexified_sup_map_eq_top b₀ τ hspan) hn
-
+  obtain ⟨n, f, hf, P, hP, hform⟩ := exists_faithful_cartanGram_of_compact_realForm_of_separates
+    G ϑ hc (compactRealForm_separates_of_complexification_isDomain G ϑ hϑ
+      (isDomain_complexification_of_geometricallyConnected G))
+  let : IsClosedImmersion f.hom.hom.left := hf
+  have hr : ContMDiff IG 𝓘(ℝ, Mat n) ∞ (generalLinearRealPointHom G n f) :=
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom _
+      (continuous_generalLinearRealPointHom G n f)
+  obtain ⟨z, e, hz, he, hmat⟩ :=
+    exists_original_compactPoint_borelLie_inclusion_of_gram G ϑ hϑ θ hθ hs hc τ hτ.1 hτd
+      f P hP.isUnit hform hr b b₀ (sup_map_eq_top_of_complexified_sup_map_eq_top b₀ τ hspan) hn
+  exact ⟨n, f, hf, hr, z, e, hz, he, hmat⟩
 
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -305,20 +268,10 @@ local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 local notation "Mat" n:arg => Matrix (Fin n) (Fin n) ℝ
 local notation "CMat" n:arg => Matrix (Fin n) (Fin n) ℂ
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 private local instance (n : ℕ) : CompleteSpace (Mat n) := FiniteDimensional.complete ℝ _
-
-private abbrev realHom {G H : Grp (Over S)} (f : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
-
-/-- The matrix realization of real points of the bundled group. -/
-abbrev subgroupRealMatrixHom {G : Grp (Over S)} {n : ℕ}
-    (f : G ⟶ GeneralLinear.groupScheme ℝ n) : (pt ⟶ G.X) →* (Mat n)ˣ :=
-  generalLinearRealPointHom G.X.left n f
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in
@@ -328,8 +281,8 @@ theorem complex_point_conjugate_exponential_mem_of_borelLie_le
     {G H P : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom]
     [IsAffine H.X.left] [Smooth H.X.hom] [IsAffine P.X.left] [Smooth P.X.hom]
     (i : H ⟶ G) (j : P ⟶ G) [IsClosedImmersion j.hom.hom.left]
-    (hi : ContMDiff (Chart H) (Chart G) ∞ (realHom i))
-    (hj : ContMDiff (Chart P) (Chart G) ∞ (realHom j))
+    (hi : ContMDiff (Chart H) (Chart G) ∞ (realGroupHom i))
+    (hj : ContMDiff (Chart P) (Chart G) ∞ (realGroupHom j))
     {n : ℕ} (f : G ⟶ GeneralLinear.groupScheme ℝ n)
     [IsClosedImmersion f.hom.hom.left]
     (hf : ContMDiff (Chart G) 𝓘(ℝ, Mat n) ∞ (subgroupRealMatrixHom f))
@@ -339,15 +292,15 @@ theorem complex_point_conjugate_exponential_mem_of_borelLie_le
     let E := complexifiedLieMatrix d
     let R := generalLinearPointHom G.X.left n ℂ f
     (∀ X, E (e X) = (R z⁻¹ : CMat n) * E X * (R z : CMat n)) →
-    (complexifiedLieSubalgebra (LieGroups.homLieHom (realHom i) hi).range).map e.toLieHom ≤
-      complexifiedLieSubalgebra (LieGroups.homLieHom (realHom j) hj).range →
+    (complexifiedLieSubalgebra (LieGroups.homLieHom (realGroupHom i) hi).range).map e.toLieHom ≤
+      complexifiedLieSubalgebra (LieGroups.homLieHom (realGroupHom j) hj).range →
     ∀ X : Tangent H, ∃ p : ct ⟶ P.X,
       p ≫ j.hom.hom =
         z⁻¹ * (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫
-          realHom i (lieGroupExp (I := Chart H) X)) * z := by
+          realGroupHom i (lieGroupExp (I := Chart H) X)) * z := by
   intro d E R hmat hinc X
-  let di := LieGroups.homLieHom (realHom i) hi
-  let dj := LieGroups.homLieHom (realHom j) hj
+  let di := LieGroups.homLieHom (realGroupHom i) hi
+  let dj := LieGroups.homLieHom (realGroupHom j) hj
   let r := subgroupRealMatrixHom f
   let Z := e ((1 : ℂ) ⊗ₜ[ℝ] di X)
   have hZ : Z ∈ complexifiedLieSubalgebra dj.range :=
@@ -370,8 +323,8 @@ theorem complex_point_conjugate_exponential_mem_of_borelLie_le
       (GeneralLinear.schemePointsMulEquiv n ℝ
         (lieGroupExp (I := Chart P) (G := pt ⟶ P.X) (t • V) ≫ g.hom.hom) : Mat n) =
       NormedSpace.exp (t • d (dj V)) := by
-    change (r (realHom j (lieGroupExp (I := Chart P) (t • V))) : Mat n) = _
-    rw [lieGroupExp_naturality (realHom j) hj, hGline]
+    change (r (realGroupHom j (lieGroupExp (I := Chart P) (t • V))) : Mat n) = _
+    rw [lieGroupExp_naturality (realGroupHom j) hj, hGline]
     change NormedSpace.exp (d (dj (t • V))) = _
     rw [map_smul, map_smul]
   obtain ⟨p, hp⟩ := exists_complexPoint_of_matrixExponential_linearCombination P g
@@ -381,33 +334,32 @@ theorem complex_point_conjugate_exponential_mem_of_borelLie_le
   apply Units.ext
   change (R (p ≫ j.hom.hom) : CMat n) =
     (R (z⁻¹ * (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫
-      realHom i (lieGroupExp (I := Chart H) X)) * z) : CMat n)
+      realGroupHom i (lieGroupExp (I := Chart H) X)) * z) : CMat n)
   have hp' : (R (p ≫ j.hom.hom) : CMat n) = NormedSpace.exp (E Z) := by
     change (GeneralLinear.schemePointsMulEquiv n ℂ (p ≫ g.hom.hom) : CMat n) = _
     rw [hp, hZparts]
     simp only [E, map_add, complexifiedLieMatrix_tmul, one_smul]
   rw [hp', hmat, map_mul, map_mul, Units.val_mul, Units.val_mul]
   have hRexp : (R (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫
-      realHom i (lieGroupExp (I := Chart H) X)) : CMat n) =
+      realGroupHom i (lieGroupExp (I := Chart H) X)) : CMat n) =
       NormedSpace.exp ((algebraMap ℝ ℂ).mapMatrix (d (di X))) := by
     let φ := (Algebra.ofId ℝ ℂ).mapMatrix (m := Fin n)
     let : NormedAlgebra ℚ (Mat n) := NormedAlgebra.restrictScalars ℚ ℝ _
     let : NormedAlgebra ℚ (CMat n) := NormedAlgebra.restrictScalars ℚ ℝ _
-    let p₀ := realHom i (lieGroupExp (I := Chart H) X)
+    let p₀ := realGroupHom i (lieGroupExp (I := Chart H) X)
     have he := congrArg Units.val
       (GeneralLinear.schemePointsMulEquiv_mapValue n ℝ (Algebra.ofId ℝ ℂ) (p₀ ≫ f.hom.hom))
     change (R (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫ p₀) : CMat n) = φ (r p₀) at he
     change (R (specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫ p₀) : CMat n) = _
     rw [he, show (r p₀ : Mat n) = NormedSpace.exp (d (di X)) by
       unfold p₀
-      rw [lieGroupExp_naturality (realHom i) hi, hGline]
+      rw [lieGroupExp_naturality (realGroupHom i) hi, hGline]
       rfl, NormedSpace.map_exp φ (φ.toLinearMap.toContinuousLinearMap.continuous)]
     rfl
   rw [hRexp, map_inv R]
   simp only [E, complexifiedLieMatrix_tmul, one_smul]
   let : NormedAlgebra ℚ (CMat n) := NormedAlgebra.restrictScalars ℚ ℝ _
   exact NormedSpace.exp_units_conj' (R z) _
-
 
 end Langlands.RealCoveringGroups
 

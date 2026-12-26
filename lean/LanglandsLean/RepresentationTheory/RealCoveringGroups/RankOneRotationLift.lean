@@ -53,6 +53,18 @@ def sl2Rotation (t : ℝ) : RealCoveringGroup.RealSL 2 :=
     change Real.cos t * Real.cos t - Real.sin t * (-Real.sin t) = 1
     nlinarith [Real.sin_sq_add_cos_sq t]⟩
 
+theorem sl2Rotation_inverse_transpose (t : ℝ) :
+    ((sl2Rotation t)⁻¹).valᵀ = (sl2Rotation t).val := by
+  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [sl2Rotation]
+
+theorem sl2Rotation_transpose_mul (t : ℝ) :
+    (sl2Rotation t : Matrix (Fin 2) (Fin 2) ℝ)ᵀ * (sl2Rotation t : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
+  have h := congrArg Matrix.transpose (sl2Rotation_inverse_transpose t)
+  rw [Matrix.transpose_transpose] at h
+  rw [← h, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one]
+
 /-- The actual matrix rotation starts at the identity.
 
 Blueprint: unitary_shimura.rank_one_rotation_lift
@@ -169,18 +181,6 @@ Blueprint: unitary_shimura.rank_one_rotation_lift
     (hq : IsCoveringMap (q.proj : U → RealCoveringGroup.RealSL 2)) (t : ℝ) :
     q.proj (sl2RotationLift q hq t) = sl2Rotation t :=
   congrFun (exists_unique_sl2Rotation_lift q hq).choose_spec.1.2 t
-
-/-- Every continuous identity-based lift is the constructed actual lift.
-
-Blueprint: unitary_shimura.rank_one_rotation_lift
--/
-theorem sl2RotationLift_unique
-    (q : RealCoveringGroup.AlgebraicDoubleCover (RealCoveringGroup.RealSL 2) U)
-    (hq : IsCoveringMap (q.proj : U → RealCoveringGroup.RealSL 2))
-    (η : C(ℝ, U)) (h0 : η 0 = 1)
-    (hproj : (q.proj : U → RealCoveringGroup.RealSL 2) ∘ η = sl2Rotation) :
-    η = sl2RotationLift q hq :=
-  (exists_unique_sl2Rotation_lift q hq).choose_spec.2 η ⟨h0, hproj⟩
 
 variable [IsTopologicalGroup U]
 

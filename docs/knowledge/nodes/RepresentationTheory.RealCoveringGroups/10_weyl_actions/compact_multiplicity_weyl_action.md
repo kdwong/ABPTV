@@ -26,7 +26,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerIsotypicMultiplicity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityDuality
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteMultiplicityComparison
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
   declarations:
   - Langlands.RealCoveringGroups.CompactMultiplicity
   - Langlands.RealCoveringGroups.compactMultiplicityRepresentation
@@ -36,7 +36,6 @@ lean:
   - Langlands.RealCoveringGroups.compactMultiplicityRepresentationCongr
   - Langlands.RealCoveringGroups.exists_compactMultiplicityEquiv_normalizedPrincipalSeries
   - Langlands.RealCoveringGroups.normalizerIsotypicSubrepresentation
-  - Langlands.RealCoveringGroups.normalizerIsotypicSubrepresentation_eq_iSup_range
   - Langlands.RealCoveringGroups.normalizerIsotypicEvaluationEquiv
   - Langlands.RealCoveringGroups.normalizerMultiplicityDualEquiv
   - Langlands.RealCoveringGroups.compactMultiplicityRepresentation_irreducible_iff
@@ -121,3 +120,5 @@ by $\mu_0(n)$, which preserves its scalar. Hence $V_\mu[\delta]\simeq E^*$
 as $W$-representations. Annihilators give the equivalence of irreducibility
 for $E^*$ and $E$, and the normalizer tensor correspondence gives the
 equivalence for $E$ and $S$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizerIsotypicMultiplicity.lean#L38) includes supplementary proofs for this entry.

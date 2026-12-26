@@ -1,10 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalPrincipalSeries
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRegularDirection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitTorusPositiveCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalRootData
 
 /-!
 # Simultaneous original geometric spherical data
@@ -42,7 +36,6 @@ local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 local notation "SL₂" => RealCoveringGroup.RealSL 2
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
-
 
 set_option Elab.async false in
 set_option backward.isDefEq.respectTransparency false in
@@ -199,147 +192,10 @@ theorem exists_original_geometric_spherical_data :
                               HasSphericalDistinguishedPrincipalSeriesRestriction
                                 (EG := Model G) (EK := Fin nK → ℝ) Q K M m logA δ mu roots ν := by
   intro G _ _ _ T B hT hSplit hB hTB ϑ hϑ θ hreal hc hA
-  classical
-  let A := (T : Grp (Over S))
-  let C := (B : Grp (Over S))
-  let Q := subgroupSchemePoints G B pt
-  let K := cartanFixedSubgroup θ
-  let M := compactCartanIntersection θ Q
-  let : Group M := inferInstanceAs (Group (compactCartanIntersection θ Q))
-  let restrictToM : Representation ℂ K ℂ → Representation ℂ M ℂ := fun mu ↦
-    mu.comp (Subgroup.inclusion
-      ((compactCartanIntersection_eq θ Q).le.trans inf_le_right) : M →* K)
-  have hBclosed := isClosedSubgroupScheme_of_geometricBorel G B hB
-  let : IsClosedImmersion T.arrow.hom.hom.left := hT.1
-  let : IsClosedImmersion B.arrow.hom.hom.left := hBclosed
-  let : IsAffine A.X.left := isAffine_of_isAffineHom T.arrow.hom.hom.left
-  let : IsAffine C.X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
-  let : Smooth A.X.hom := hSplit.smooth
-  let : Smooth C.X.hom := (smooth_geometricallyConnected_of_geometricBorel G B hB).1
-  let : GeometricallyConnected C.X.hom :=
-    (smooth_geometricallyConnected_of_geometricBorel G B hB).2
-  let : CompleteSpace (Model G) := FiniteDimensional.complete ℝ (Model G)
-  let : CompleteSpace (Model A) := FiniteDimensional.complete ℝ (Model A)
-  dsimp only
-  obtain ⟨nK, cK, hLK, hcompact, hs, hi, hK, a, hCartan, htri, eT,
-      heT, ha, hab, φ, rot, f, χ, coroot, hφ, hrot, hf, hdf, hχ, hχall, hdχ, hcoroot, hdc⟩ :=
-    exists_original_splitLinear_root_data G T θ hT hSplit ϑ hϑ hreal hc Q hA
-  let := cK
-  let := hLK
-  let := hcompact
-  let := hCartan
-  let := htri
-  let : IsTopologicalGroup (pt ⟶ G.X) := topologicalGroup_of_lieGroup (Chart G) ∞
-  let : IsTopologicalGroup K := topologicalGroup_of_lieGroup 𝓘(ℝ, Fin nK → ℝ) ∞
-  let : CompleteSpace (Fin nK → ℝ) := FiniteDimensional.complete ℝ (Fin nK → ℝ)
-  obtain ⟨nB, cB, hLB, hBs, hBi⟩ :=
-    exists_lieGroup_subgroupSchemeRealPoints G B hBclosed inferInstance
-  let := cB
-  let := hLB
-  let : CompleteSpace (Fin nB → ℝ) := FiniteDimensional.complete ℝ (Fin nB → ℝ)
-  have hθinv : Function.Involutive θ := by
-    intro x
-    rw [hreal, hreal, Category.assoc, ← Grp.comp_hom_hom, hϑ,
-      Grp.id_hom_hom, Category.comp_id]
-  let j : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map T.arrow).app (op pt)).hom
-  let i : (pt ⟶ C.X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
-  have hrange : (LieGroups.homLieDifferential
-      (I := Chart A) (J := Chart G) j).toLinearMap.range = a.toSubmodule := by
-    ext X
-    constructor
-    · rintro ⟨Y, rfl⟩
-      exact (heT Y) ▸ (eT Y).property
-    · intro hX
-      obtain ⟨Y, hY⟩ := eT.surjective ⟨X, hX⟩
-      exact ⟨Y, (heT Y).symm.trans (congrArg Subtype.val hY)⟩
-  have hfn (α : a.root) : f α ≠ 1 := by
-    intro hz
-    apply (hφ α).2.1
-    apply LieHom.ext
-    intro Y
-    obtain ⟨X, rfl⟩ := sl2TangentLieEquiv.surjective Y
-    have hd := hdf α X
-    rw [hz] at hd
-    change mfderiv I₂ (Chart G) (fun _ : SL₂ ↦ (1 : pt ⟶ G.X)) 1 X = _ at hd
-    rw [mfderiv_const] at hd
-    exact hd.symm
-  have hE (α : a.root) : φ α sl2E ∈ rootSpace a (α.1 : a → ℝ) :=
-    weightSpace_le_genWeightSpace (Tangent G) _ (hφ α).2.2.2.1
-  have hF (α : a.root) : φ α sl2F ∈ rootSpace a (-(α.1 : a → ℝ)) :=
-    mem_rootSpace_sl2F_of_involution a (mulAutDifferential θ hs hi) ha (α.1 : a → ℝ)
-      (φ α) (hφ α).2.2.2.1 (hφ α).2.2.2.2.2
-  obtain ⟨hrad, _, nR, R, hR, hRi, hRθ⟩ :=
-    exists_original_algebraic_cartan_realization G ϑ hϑ θ hreal hc
-  let : HasCentralRadical ℝ (Tangent G) := hrad
-  obtain ⟨H₀, hreg₀, s, p, hsB, hsp, m, logA, hmc, hlogs, hfactor, hmcomp,
-      hcomp, hBi', hQimage₀, hret, hcontract, hsim, hlocal, b, k,
-      hbs, hks, hbk, honK, hfamily⟩ :=
-    exists_geometricBorel_spherical_principalSeries
-      (EB := Fin nB → ℝ) (EK := Fin nK → ℝ) B T hB hBclosed hT.1 hSplit hTB
-      a hrange f φ hf hfn (fun α X ↦ hdf α X) hE hF ϑ hϑ θ hreal hc hA
-  obtain ⟨H, hH, hreg, hsign⟩ := exists_original_positive_regular_direction
-    θ hs hi R hR hRi hRθ a ha hab φ rot hφ hrot f hf hdf H₀ hreg₀
-  have hQimage : (LieGroups.homLieDifferential
-      (I := 𝓘(ℝ, Fin nB → ℝ)) (J := Chart G) Q.subtype).toLinearMap.range =
-      a.toSubmodule ⊔ (⨆ α : {α : a.root // 0 < α.1 H},
-        (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) := by
-    rw [positiveRootSpaceSum_eq_of_root_signs a H H₀ hsign]
-    exact hQimage₀
-  have hic : IsClosedEmbedding i :=
-    isClosedEmbedding_realPoints_closedImmersion B.arrow.hom.hom
-  have his : ContMDiff (Chart C) (Chart G) ∞ i :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom _
-      (continuous_realPoints_postcomp B.arrow.hom.hom)
-  let : ChartedSpace (Fin nB → ℝ) i.range := cB
-  let : LieGroup 𝓘(ℝ, Fin nB → ℝ) ∞ i.range := hLB
-  have hCi := (smooth_range_subtype_and_mfderiv_range
-    𝓘(ℝ, Fin nB → ℝ) i hic his).2
-  have hCimage : (LieGroups.homLieDifferential (I := Chart C) (J := Chart G) i).toLinearMap.range = a.toSubmodule ⊔
-        (⨆ α : {α : a.root // 0 < α.1 H},
-          (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) := hCi.symm.trans hQimage
-  obtain ⟨c₀, hc₀, hlogCartan⟩ :=
-    exists_geometricBorel_full_cartan_logarithm_differential B T hBclosed hT.1 hSplit
-      a hrange θ hA s p hsB hsp m logA hBi' hlogs hfactor
-  have hjc : IsClosedEmbedding j :=
-    isClosedEmbedding_realPoints_closedImmersion T.arrow.hom.hom
-  have hjs : ContMDiff (Chart A) (Chart G) ∞ j :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom _
-      (continuous_realPoints_postcomp T.arrow.hom.hom)
-  obtain ⟨positive, hpositive, hpoint, hexp, hpositive₀⟩ :=
-    exists_original_splitTorus_positiveCartan A hSplit j hjc.injective hjs a c₀ hc₀
-  obtain ⟨hfinite, hsquare⟩ :=
-    compactCartanIntersection_finite_and_sq_eq_one G T hT.1 hSplit θ Q hA
-  let : Finite M := hfinite
-  obtain ⟨hmeetOld, _⟩ := exists_original_compactCartan_mem_connectedComponent
-    G T θ hT hSplit ϑ hϑ hreal hc hs hi a eT heT ha hab
-      φ rot hφ hrot f hf hdf χ hχ hχall hdχ
-  have hMold : M = K ⊓ subgroupSchemePoints G T pt := by
-    change borelThetaIntersection θ Q ⊓ K = _
-    rw [hA, inf_comm]
-  let eM := MulEquiv.subgroupCongr hMold
-  have hmeet (g : pt ⟶ G.X) : ∃ x : M, (x : pt ⟶ G.X) ∈ connectedComponent g := by
-    obtain ⟨x, hx⟩ := hmeetOld g
-    exact ⟨eM.symm x, hx⟩
-  have hrestriction (mu : Representation ℂ K ℂ)
-      (hmu : ∀ x : (Subgroup.connectedComponentOfOne (pt ⟶ G.X)).comap K.subtype,
-        mu (x : K) = 1) (roots : Finset (Model A →ₗ[ℝ] ℝ)) (ν : Model A →ₗ[ℝ] ℂ) :=
-    hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction
-      Q K M (compactCartanIntersection_eq θ Q) hsquare hmeet m logA hmc hlogs hret hmcomp
-        b k (fun g ↦ (hbk g).1) hbs hks mu hmu roots ν
-  refine ⟨nK, cK, hLK, hcompact, nB, cB, hLB, hs, hi, hK, a, hCartan, htri,
-    eT, φ, rot, f, heT, hθinv, ha, hab, hφ, hrot, hf, hdf,
-    nR, R, hR, hRi, hRθ, H, s, p, hH, hreg, hsB, hsp,
-    m, logA, c₀, positive, hmc, hlogs, hmcomp, hret, hcontract, hsim, hlocal,
-    hfinite, hsquare, hmeet, hfactor, hBi', hQimage, hCimage, hc₀,
-    hpositive, hexp, hpositive₀, hlogCartan, b, k, hbs, hks,
-    (fun g ↦ ⟨(hbk g).1, (hbk g).2.1, (hbk g).2.2.1⟩), honK, hrestriction, ?_⟩
-  intro δ hδ
-  obtain ⟨mu, hmuδ, hmu₀⟩ := exists_compactRepresentation_of_trivial_on_ambientIdentityComponent
-    K M ((compactCartanIntersection_eq θ Q).le.trans inf_le_right) hmeet δ hδ
-  refine ⟨mu, hmuδ, hmu₀, ?_⟩
-  intro roots ν
-  have h := hrestriction mu hmu₀ roots ν
-  rw [hmuδ] at h
-  exact h
+  obtain ⟨nK, cK, hLK, hcompact, nB, cB, hLB, hs, hi, hK, a, hCartan, htri,
+      eT, φ, rot, f, heT, hθinv, ha, hab, hφ, hrot, hf, hdf, _, _, h⟩ :=
+    exists_original_geometric_spherical_root_data G T B hT hSplit hB hTB ϑ hϑ θ hreal hc hA
+  exact ⟨nK, cK, hLK, hcompact, nB, cB, hLB, hs, hi, hK, a, hCartan, htri,
+    eT, φ, rot, f, heT, hθinv, ha, hab, hφ, hrot, hf, hdf, h⟩
 
 end Langlands.RealCoveringGroups

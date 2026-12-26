@@ -23,6 +23,9 @@ lean:
     - Langlands.Tori.generalLinearGammaPoints_precomp
     - Langlands.Tori.gammaSpecAlgHom
     - Langlands.Tori.generalLinearGammaPoints_spec
+    - Langlands.Tori.generalLinearWeightCocharacter
+    - Langlands.Tori.generalLinearWeightCocharacter_real_matrix
+    - Langlands.Tori.exists_generalLinear_weight_cocharacter
 ---
 
 # The algebraic cocharacter determined by integral weights

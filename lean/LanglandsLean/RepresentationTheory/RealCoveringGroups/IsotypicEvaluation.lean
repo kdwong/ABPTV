@@ -26,45 +26,6 @@ def multiplicityEvaluation (δ : Representation ℂ H F) (ρ : Representation �
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
 
-@[simp] theorem multiplicityEvaluation_tmul
-    (δ : Representation ℂ H F) (ρ : Representation ℂ H V)
-    (f : δ.IntertwiningMap ρ) (v : F) :
-    multiplicityEvaluation δ ρ (f ⊗ₜ[ℂ] v) = f v := rfl
-
-/-- Evaluation on one copy of an irreducible complex representation is bijective.
-Blueprint: unitary_shimura.multiplicity_weyl_action
--/
-theorem multiplicityEvaluation_self_bijective
-    (δ : Representation ℂ H F) [FiniteDimensional ℂ F]
-    [Representation.IsIrreducible δ] :
-    Function.Bijective (multiplicityEvaluation δ δ) := by
-  let e : ℂ ≃ₗ[ℂ] δ.IntertwiningMap δ :=
-    LinearEquiv.ofBijective (Algebra.linearMap ℂ (δ.IntertwiningMap δ))
-      (Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed
-        (ρ := δ))
-  let t := TensorProduct.congr e (LinearEquiv.refl ℂ F)
-  have heq : (multiplicityEvaluation δ δ).comp t.toLinearMap =
-      (TensorProduct.lid ℂ F).toLinearMap := by
-    apply TensorProduct.ext
-    apply LinearMap.ext
-    intro c
-    apply LinearMap.ext
-    intro v
-    change (algebraMap ℂ (δ.IntertwiningMap δ) c) v = c • v
-    rw [Algebra.algebraMap_eq_smul_one]
-    rfl
-  have hb : Function.Bijective ((multiplicityEvaluation δ δ).comp t.toLinearMap) := by
-    rw [heq]
-    exact (TensorProduct.lid ℂ F).bijective
-  constructor
-  · intro x y h
-    obtain ⟨a, rfl⟩ := t.surjective x
-    obtain ⟨b, rfl⟩ := t.surjective y
-    exact congrArg t (hb.injective h)
-  · intro v
-    obtain ⟨x, hx⟩ := hb.surjective v
-    exact ⟨t x, hx⟩
-
 open scoped MonoidAlgebra
 
 /-- The dimension of the tensor multiplicity space of an isotypic representation.
@@ -183,9 +144,6 @@ def multiplicityTensorUnit (δ : Representation ℂ H F) :
   map_add' e e' := by ext f; simp
   map_smul' c e := by ext f; simp
 
-@[simp] theorem multiplicityTensorUnit_apply (δ : Representation ℂ H F) (e : E) (f : F) :
-    multiplicityTensorUnit δ e f = e ⊗ₜ[ℂ] f := rfl
-
 /-- The tensor unit is injective when the fixed representation is nonzero.
 Blueprint: unitary_shimura.multiplicity_weyl_action
 -/
@@ -194,7 +152,7 @@ theorem multiplicityTensorUnit_injective (δ : Representation ℂ H F) [Nontrivi
   obtain ⟨f, hf⟩ := exists_ne (0 : F)
   obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hf
   intro e e' h
-  have ht := DFunLike.congr_fun h f
+  have ht : e ⊗ₜ[ℂ] f = e' ⊗ₜ[ℂ] f := DFunLike.congr_fun h f
   have he := congrArg (fun x : E ⊗[ℂ] F =>
     TensorProduct.rid ℂ E (TensorProduct.map (LinearMap.id : E →ₗ[ℂ] E) l x)) ht
   simpa [hl] using he
@@ -235,4 +193,3 @@ theorem multiplicityTensorUnit_bijective [Finite H]
 
 end Unit
 end Langlands.RealCoveringGroups
-

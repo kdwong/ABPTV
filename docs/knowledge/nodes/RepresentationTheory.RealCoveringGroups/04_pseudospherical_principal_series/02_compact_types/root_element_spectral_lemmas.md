@@ -33,7 +33,6 @@ lean:
   - Langlands.RealCoveringGroups.representation_not_hasEigenvalue_neg_one_iff_eq_one
   - Langlands.RealCoveringGroups.representation_eq_one_of_generated_by_involutions
   - Langlands.RealCoveringGroups.genuine_not_hasEigenvalue_neg_one
-  - Langlands.RealCoveringGroups.genuine_eigenvalue_eq_I_or_neg_I
 ---
 
 # Eigenvalues of root elements in a central double cover
@@ -49,3 +48,5 @@ Suppose additionally that $D$ is the total group of Ma's existing central double
 No finiteness, irreducibility, or centrality of $m$ is required. These are operator consequences to be applied to the prescribed rank-one root elements; they do not define metaplecticity or prove geometric root-element period relations.
 
 **Proof.** The inverse relation transports the $-1$ eigenvector equation. If $T^2=1$, then $Tv-v$ is a $-1$ eigenvector unless it vanishes, so exclusion forces $T=1$. If $T^2=-1$, an eigenvalue $\gamma$ satisfies $\gamma^2=-1$, hence $\gamma=\pm i$. The cover and genuineness give precisely this operator-square identity. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RootElementSpectral.lean#L175) includes supplementary proofs for this entry.

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Smoothness of the compact action on induced functions

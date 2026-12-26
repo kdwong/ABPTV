@@ -9,6 +9,12 @@ topics:
 uses:
   - root_data.cartan_type_integral_pairing_transport
   - unitary_shimura.highest_weight_spectral_comparison
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitComplexCartanType
+  declarations:
+    - Langlands.RealCoveringGroups.hasCartanType_cayleyCartan_iff
 verification: {}
 ---
 
@@ -30,5 +36,3 @@ transport a real base to a complex base. Cartan type is independent of
 the auxiliary base, so the conclusion holds for every complex base.
 Apply the same proposition to the inverse root bijection for the converse.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

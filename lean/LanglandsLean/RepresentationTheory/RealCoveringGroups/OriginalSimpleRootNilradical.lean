@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootGeometry
-import Mathlib.Algebra.Lie.Weights.Basic
-import Mathlib.Tactic
 
 /-!
 # The original simple-root generator preserves the other positive roots

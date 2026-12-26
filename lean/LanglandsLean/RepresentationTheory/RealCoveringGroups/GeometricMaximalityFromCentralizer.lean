@@ -49,7 +49,7 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 
-local instance centralizerBaseChangeOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance centralizerBaseChangeGrp (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
 
 set_option backward.isDefEq.respectTransparency false in
@@ -128,7 +128,7 @@ end Langlands.RealCoveringGroups
 
 namespace Langlands.RealCoveringGroups
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Scheme
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Scheme
 open Langlands.AlgebraicGeometry Langlands.ReductiveGroups Langlands.Tori
 
 universe v

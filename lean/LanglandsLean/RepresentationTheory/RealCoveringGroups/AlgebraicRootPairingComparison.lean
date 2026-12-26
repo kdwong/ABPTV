@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 
 /-! # Algebraic Cartan integers from tangent root and coroot comparisons
@@ -19,17 +18,11 @@ set_option quotPrecheck false
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-abbrev pairingComparisonOver := fun T ↦ @RealGroupPoints.over T
-abbrev pairingComparisonGrpObj := fun T ↦ @RealGroupPoints.groupObject T
-abbrev pairingComparisonSmooth := fun T ↦ @RealGroupPoints.smooth T
-abbrev pairingComparisonTopology := fun T ↦ @RealGroupPoints.topology T
-abbrev pairingComparisonCharts := fun T ↦ @RealGroupPoints.charts T
-attribute [local instance] pairingComparisonOver pairingComparisonGrpObj pairingComparisonSmooth
-  pairingComparisonTopology pairingComparisonCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" T:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X T))) → ℝ)
 local notation "Tangent" T:arg => GroupLieAlgebra (Chart T) (S ⟶ Grp.X T)
-abbrev pairingComparisonLieGroup := fun T ↦ @RealGroupPoints.lieGroup T
-attribute [local instance] pairingComparisonLieGroup
+attribute [local instance] originalCompactComponentsLieGroup
 
 variable (T : Grp (Over (Spec R))) [IsAffine T.X.left] [Smooth T.X.hom]
     {I X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]

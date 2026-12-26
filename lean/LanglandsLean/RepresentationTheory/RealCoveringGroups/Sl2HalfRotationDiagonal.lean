@@ -1,8 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2RepresentationPeriod
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic.NoncommRing
 
 /-!
 # Half-rotation and diagonal exponentials in rank-one representations

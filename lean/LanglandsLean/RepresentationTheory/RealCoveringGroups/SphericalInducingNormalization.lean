@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPullback
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
 
 /-!
 # Equality of the original spherical inducing normalizations

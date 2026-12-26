@@ -1,7 +1,4 @@
 import Mathlib.LinearAlgebra.RootSystem.WeylGroup
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Data.Complex.Basic
 
 /-!
@@ -65,21 +62,6 @@ def WeylWordRegular (P : RootPairing ι ℚ X Y) (τ : ι → ℚ) :
     1 + algebraMap ℚ F (τ i) * ν (P.coroot i) ≠ 0 ∧
       WeylWordRegular P τ word (ν.comp (P.coreflection i).toLinearMap)
 
-omit [Algebra ℚ F] in
-@[simp] theorem normalizedWeylFactor_zero (S : Module.End F E) :
-    normalizedWeylFactor S 0 = 1 := by
-  simp [normalizedWeylFactor]
-
-omit [Algebra ℚ F] in
-theorem normalizedWeylFactor_apply_eigenvector (S : Module.End F E) (z ε : F)
-    (v : E) (hv : S v = ε • v) :
-    normalizedWeylFactor S z v = ((1 + z * ε) / (1 + z)) • v := by
-  change (1 + z)⁻¹ • (v + z • S v) = _
-  rw [hv, smul_smul]
-  calc
-    _ = (1 + z)⁻¹ • ((1 + z * ε) • v) := by rw [add_smul, one_smul]
-    _ = _ := by rw [smul_smul, div_eq_mul_inv, mul_comm]
-
 /-- Pullback of a parameter commutes with the corresponding reflections
 whenever the specified map of coroot spaces intertwines those reflections. -/
 theorem parameter_comp_coreflection (P : RootPairing ι ℚ X Y)
@@ -142,11 +124,6 @@ Blueprint: unitary_shimura.rank_one_weyl_operator
 def genericCartanParameter (b : Module.Basis κ ℚ Y) :
     Y →ₗ[ℚ] FractionRing (MvPolynomial κ ℂ) :=
   b.constr ℚ fun i ↦ algebraMap _ _ (MvPolynomial.X i : MvPolynomial κ ℂ)
-
-@[simp] theorem genericCartanParameter_basis (b : Module.Basis κ ℚ Y) (i : κ) :
-    genericCartanParameter b (b i) =
-      algebraMap (MvPolynomial κ ℂ) (FractionRing (MvPolynomial κ ℂ)) (MvPolynomial.X i) := by
-  simp [genericCartanParameter]
 
 /-- Polynomial linear parameters with zero constant term have no singular
 denominators when regarded as parameters over the rational-function field. -/

@@ -17,6 +17,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeriesInducingEquiv
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPrincipalSeriesPullback
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuinePrincipalSeries
@@ -27,6 +28,7 @@ lean:
   - Langlands.RealCoveringGroups.normalizedPrincipalSeries
   - Langlands.RealCoveringGroups.finite_intertwiningMap_normalizedPrincipalSeries
   - Langlands.RealCoveringGroups.isAdmissible_normalizedPrincipalSeries
+  - Langlands.RealCoveringGroups.normalizedPrincipalSeries_gk
   - Langlands.RealCoveringGroups.isHarishChandraModule_normalizedPrincipalSeries_iff
   - Langlands.RealCoveringGroups.normalizedPrincipalSeries_simpleSubquotient_isHarishChandraModule
   - Langlands.RealCoveringGroups.normalizedPrincipalSeriesLieAction
@@ -121,34 +123,27 @@ Since every element of \(G\) has the form \(bk\), the map \(F\mapsto E(F)\)
 is a linear injection into \(\operatorname{Hom}_{\mathbb C}(U,V)\).
 Thus the multiplicity space of \(\tau\) is finite dimensional. \(\square\)
 
-**Proposition.** Suppose \(G=BK\) and \(K\hookrightarrow G\) is a
-smooth inclusion. The normalized principal series is a
-[[node:unitary_shimura.harish_chandra_modules|Harish-Chandra module]]
-if and only if it is finitely generated over \(U(\mathfrak g_{\mathbb C})\)
-for its differentiated Lie action. Here \(\mathfrak g_{\mathbb C}\) is
-the complexification of the Lie algebra of \(G\).
+**Proposition.** Suppose $G=BK$. Fix a
+[[node:unitary_shimura.harish_chandra_modules|complexification of the compact pair]]
+with algebraic group $K_{\mathbb C}$ and embedding $r:K\to K_{\mathbb C}$.
+Put $\mathfrak g_{\mathbb C}=\mathbb C\otimes_{\mathbb R}\operatorname{Lie}(G)$.
+The normalized principal series on the compact-finite vectors has a unique
+rational $K_{\mathbb C}$-action extending compact translation and compatible
+with its $\mathfrak g_{\mathbb C}$-action. It is a Harish-Chandra module if
+and only if the Lie action is finitely generated over $U(\mathfrak g_{\mathbb C})$.
+Every simple subquotient is a Harish-Chandra module.
 
-**Proof.** The compact inclusion has trivial kernel. The compact action
-is smooth and locally finite on the space of smooth \(K\)-finite induced
-functions. Admissibility follows from the preceding lemma. By the
-[[node:unitary_shimura.differentiated_induction|differentiation theorem]],
-the complex Lie action satisfies adjoint covariance and agrees on
-\(\operatorname{Lie}(K)\) with the compact orbit differential. Thus
-finite generation for the enveloping algebra action is the remaining
-condition in the definition of a Harish-Chandra module. \(\square\)
-
-**Corollary.** Under the same smooth compact inclusion and product
-hypotheses, every simple subquotient of the normalized principal series
-for the joint action of $K$ and $\mathfrak g_{\mathbb C}$ is a
-Harish-Chandra module.
-
-**Proof.** The differentiation theorem gives the compact differential
-identity for every intertwiner from a finite-dimensional smooth compact
-representation into the induced space. Smooth local finiteness and
-admissibility hold for the compact action of the induced space, and
-adjoint covariance holds for its Lie action. The
-[[node:unitary_shimura.joint_action_algebra|joint-action subquotient theorem]]
-now applies. $\square$
+**Proof.** On each finite-dimensional invariant subspace the smooth
+coefficients of the compact action extend to regular functions. Density
+makes the extensions agree on intersections and gives covariance for the
+extended action. Differentiation of the induced representation gives the
+required identity on $\operatorname{Lie}(K)$. Complex linearity gives it on
+$\operatorname{Lie}(K_{\mathbb C})$. For every irreducible rational type,
+restriction gives an irreducible compact type and identifies the two
+multiplicity spaces. The preceding lemma gives their finite dimension,
+leaving precisely the condition on finite generation. Apply the
+[[node:unitary_shimura.joint_action_algebra|simple subquotient corollary]]
+to obtain the last assertion. $\square$
 
 **Proposition.** On any subgroup on which \(\ell\) vanishes, the inducing
 action is the pullback of \(\delta\) along \(m\). Assume that there are

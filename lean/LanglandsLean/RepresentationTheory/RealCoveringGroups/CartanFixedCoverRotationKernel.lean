@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointConju
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointInvariantForm
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormExponentialSurjectivity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicRotationSubgroup
-import LieGroups.CoveringGroup
 
 /-! # Containment of the covering kernel in the lifted rotation subgroup -/
 

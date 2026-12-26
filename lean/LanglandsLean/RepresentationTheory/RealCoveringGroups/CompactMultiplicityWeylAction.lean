@@ -38,29 +38,41 @@ variable {δ : Representation ℂ ↥(A ⊓ K) F}
   {μ₀ : Representation ℂ K F} {μ : Representation ℂ K V}
   (hδ : μ₀.comp (Subgroup.inclusion (inf_le_right : A ⊓ K ≤ K)) = δ)
 
-private def denominatorEquiv : D ≃* ↥(A ⊓ K) :=
+/-- Identify the denominator of the Weyl quotient with the compact Cartan subgroup. -/
+def compactDenominatorEquiv : D ≃* ↥(A ⊓ K) :=
   (normalizerCartanIntersectionEquiv A K).trans (MulEquiv.subgroupCongr (inf_comm K A))
 
-private def multiplicityEquiv :
-    NormalizerMultiplicity D (compactNormalizerTypeRestriction A K μ)
-        (compactNormalizerTypeRestriction A K μ₀) ≃ₗ[ℂ] CompactMultiplicity A K δ μ :=
-  (normalizerMultiplicityEquivHom D _ _).trans
+set_option quotPrecheck false in
+local notation "jM" =>
+  (compactCartanNormalizerInclusion A K).comp (MulEquiv.subgroupCongr (inf_comm A K)).toMonoidHom
+
+/-- Identify the denominator with the compact Cartan subgroup on both
+sides of an intertwiner. Either representation may extend to the compact group. -/
+def compactDenominatorHom (π : Representation ℂ ↥N V) (σ : Representation ℂ ↥N F)
+    {α : Representation ℂ ↥(A ⊓ K) V} {β : Representation ℂ ↥(A ⊓ K) F}
+    (hp : π.comp jM = α) (hq : σ.comp jM = β) :
+    NormalizerMultiplicity D π σ ≃ₗ[ℂ] IntertwiningMap α β :=
+  (normalizerMultiplicityEquivHom D π σ).trans
     { toFun := fun f ↦
         { toLinearMap := f.toLinearMap
           isIntertwining' := fun m ↦ by
-            rw [← hδ]
-            exact f.isIntertwining' ((denominatorEquiv (A := A) (K := K)).symm m) }
+            rw [← hp, ← hq]
+            exact f.isIntertwining' ((compactDenominatorEquiv (A := A) (K := K)).symm m) }
       invFun := fun f ↦
         { toLinearMap := f.toLinearMap
           isIntertwining' := fun d ↦ by
-            let m := denominatorEquiv (A := A) (K := K) d
-            change f.toLinearMap ∘ₗ (μ.comp iM) m = (μ₀.comp iM) m ∘ₗ f.toLinearMap
-            rw [DFunLike.congr_fun hδ m]
+            let m := compactDenominatorEquiv (A := A) (K := K) d
+            change f.toLinearMap ∘ₗ (π.comp jM) m = (σ.comp jM) m ∘ₗ f.toLinearMap
+            rw [hp, hq]
             exact f.isIntertwining' m }
       left_inv := fun f ↦ by ext v; rfl
       right_inv := fun f ↦ by ext v; rfl
       map_add' := fun f g ↦ by ext v; rfl
       map_smul' := fun c f ↦ by ext v; rfl }
+
+private def multiplicityEquiv :=
+  compactDenominatorHom (A := A) (K := K) (compactNormalizerTypeRestriction A K μ)
+    (compactNormalizerTypeRestriction A K μ₀) (α := μ.comp iM) rfl hδ
 
 /-- The Weyl representation on `Hom_M(V_μ,F_δ)` defined by the extension `μ₀`
 in ABPTV Definition 10.5.

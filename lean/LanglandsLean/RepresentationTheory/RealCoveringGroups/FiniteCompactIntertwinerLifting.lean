@@ -1,58 +1,24 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIntertwinerLifting
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOrbitFixedPoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSmoothSubrepresentation
-import Mathlib.RepresentationTheory.Semisimple
+import Mathlib.Analysis.Matrix.Normed
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
 
 /-!
 # Equivariant lifting on finite-dimensional smooth subrepresentations
 
-Haar averaging of a linear lift is applied after finite-dimensional linear
-identification with normed coordinate spaces. The conclusion retains the
-original vector spaces and intertwining maps.
+The closed convex hull of the orbit of a linear lift under conjugation
+consists of lifts. A fixed point in that hull is an equivariant lift.
 -/
 
 noncomputable section
 
-open scoped Manifold ContDiff ContRepresentation
+open scoped Manifold ContDiff Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-section Coordinates
-
-variable {K X Y F P : Type*} [Group K]
-  [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [Module.Finite ℂ F]
-  [NormedAddCommGroup P] [NormedSpace ℂ P] [Module.Finite ℂ P]
-
-private def continuousCoordinateRepresentation (ρ : Representation ℂ K X) (e : X ≃ₗ[ℂ] F) :
-    ContRepresentation ℂ K F :=
-  .ofMonoidHom
-    { toFun := fun k ↦ LinearMap.toContinuousLinearMap ((e.conjAlgEquiv ℂ) (ρ k))
-      map_one' := by
-        ext v
-        change e (ρ 1 (e.symm v)) = v
-        simp
-      map_mul' := fun k l ↦ by
-        ext v
-        change e (ρ (k * l) (e.symm v)) = e (ρ k (e.symm (e (ρ l (e.symm v)))))
-        rw [e.symm_apply_apply, map_mul, Module.End.mul_apply] }
-
-private def continuousCoordinateIntertwiner
-    {ρ : Representation ℂ K X} {σ : Representation ℂ K Y}
-    (e : X ≃ₗ[ℂ] F) (d : Y ≃ₗ[ℂ] P) (q : ρ.IntertwiningMap σ) :
-    continuousCoordinateRepresentation ρ e →ⁱL continuousCoordinateRepresentation σ d where
-  toContinuousLinearMap :=
-    (d.toLinearMap.comp (q.toLinearMap.comp e.symm.toLinearMap)).toContinuousLinearMap
-  isIntertwining' k := by
-    ext v
-    change d (q (e.symm (e (ρ k (e.symm v))))) =
-      d (σ k (d.symm (d (q (e.symm v)))))
-    rw [e.symm_apply_apply, d.symm_apply_apply, q.isIntertwining ρ σ k]
-
-end Coordinates
-
-/-- Haar averaging gives an equivariant lift whenever the source of the
-given map and the space containing the lift are finite-dimensional smooth
-representations of the compact group.
+open Matrix in
+/-- A lift between finite-dimensional smooth representations of a compact
+group can be chosen equivariantly.
 
 Blueprint: unitary_shimura.smooth_locally_finite_intertwiner_lifting
 -/
@@ -70,48 +36,74 @@ theorem exists_intertwining_lift_of_smoothFinite
     (q : ρ.IntertwiningMap σ) (f : τ.IntertwiningMap σ)
     (ℓ : U →ₗ[ℂ] V) (hℓ : ∀ u, q (ℓ u) = f u) :
     ∃ a : τ.IntertwiningMap ρ, ∀ u, q (a u) = f u := by
-  let eU := (Module.finBasis ℂ U).equivFun
-  let eV := (Module.finBasis ℂ V).equivFun
-  let eW := (Module.finBasis ℂ W).equivFun
-  let τ' := continuousCoordinateRepresentation τ eU
-  let ρ' := continuousCoordinateRepresentation ρ eV
-  let σ' := continuousCoordinateRepresentation σ eW
-  let q' := continuousCoordinateIntertwiner eV eW q
-  let f' := continuousCoordinateIntertwiner eU eW f
-  let ℓ' := (eV.toLinearMap.comp (ℓ.comp eU.symm.toLinearMap)).toContinuousLinearMap
-  have hτ' : Continuous τ' := by
-    apply continuous_clm_apply.mpr
-    intro u
-    exact ((isSmoothFiniteRepresentation_iff_contMDiff _ τ eU).mp hτ (eU.symm u)).continuous
-  have hρ' : Continuous ρ' := by
-    apply continuous_clm_apply.mpr
-    intro v
-    exact ((isSmoothFiniteRepresentation_iff_contMDiff _ ρ eV).mp hρ (eV.symm v)).continuous
-  have hℓ' (u) : q' (ℓ' u) = f' u := by
-    change eW (q (eV.symm (eV (ℓ (eU.symm u))))) = eW (f (eU.symm u))
-    rw [eV.symm_apply_apply, hℓ]
-  obtain ⟨a', ha'⟩ := exists_intertwining_lift_of_compact τ' ρ' σ' hτ' hρ' q' f' ℓ' hℓ'
-  let a : τ.IntertwiningMap ρ :=
-    ⟨eV.symm.toLinearMap.comp (a'.toContinuousLinearMap.toLinearMap.comp eU.toLinearMap), fun k ↦ by
-      ext u
-      apply eV.injective
-      change eV (eV.symm (a' (eU (τ k u)))) = eV (ρ k (eV.symm (a' (eU u))))
-      rw [eV.apply_symm_apply]
-      have h := a'.isIntertwining k (eU u)
-      change a' (eU (τ k (eU.symm (eU u)))) = eV (ρ k (eV.symm (a' (eU u)))) at h
-      simpa only [eU.symm_apply_apply] using h⟩
-  refine ⟨a, fun u ↦ eW.injective ?_⟩
-  change eW (q (eV.symm (a' (eU u)))) = eW (f u)
-  have h := ha' (eU u)
-  change eW (q (eV.symm (a' (eU u)))) = eW (f (eU.symm (eU u))) at h
-  simpa only [eU.symm_apply_apply] using h
-
+  let b := Module.finBasis ℂ U
+  let c := Module.finBasis ℂ V
+  let d := Module.finBasis ℂ W
+  let R := (LinearMap.toMatrixAlgEquiv c).toMonoidHom.comp ρ
+  let S := (LinearMap.toMatrixAlgEquiv b).toMonoidHom.comp τ
+  have hR : Continuous R := continuous_matrix fun i j ↦ by
+    change Continuous fun k ↦ LinearMap.toMatrix c c (ρ k) i j
+    simp only [LinearMap.toMatrix_apply, ← Module.Basis.equivFun_apply]
+    exact (continuous_apply i).comp ((isSmoothFiniteRepresentation_iff_contMDiff _ ρ
+      c.equivFun).mp hρ (c j)).continuous
+  have hS : Continuous S := continuous_matrix fun i j ↦ by
+    change Continuous fun k ↦ LinearMap.toMatrix b b (τ k) i j
+    simp only [LinearMap.toMatrix_apply, ← Module.Basis.equivFun_apply]
+    exact (continuous_apply i).comp ((isSmoothFiniteRepresentation_iff_contMDiff _ τ
+      b.equivFun).mp hτ (b j)).continuous
+  let N := Matrix (Fin (Module.finrank ℂ V)) (Fin (Module.finrank ℂ U)) ℂ
+  let T (k : K) : N →ₗ[ℝ] N := {
+    toFun := fun A ↦ R k * A * S k⁻¹
+    map_add' := fun A B ↦ by rw [Matrix.mul_add, Matrix.add_mul]
+    map_smul' := fun a A ↦ by rw [Matrix.mul_smul, Matrix.smul_mul]; rfl }
+  have hT (k A) : T k A = R k * A * S k⁻¹ := rfl
+  obtain ⟨B, hB, hfix⟩ := exists_fixed_in_closedConvexHull T
+    (fun A ↦ by rw [hT, inv_one, map_one, map_one, Matrix.one_mul, Matrix.mul_one])
+    (fun k l A ↦ by
+      rw [hT, hT, hT, map_mul, _root_.mul_inv_rev, map_mul]
+      repeat rw [Matrix.mul_assoc])
+    (fun A ↦ (hR.matrix_mul continuous_const).matrix_mul (hS.comp continuous_inv))
+    (LinearMap.toMatrix b c ℓ)
+  let Q := LinearMap.toMatrix c d q.toLinearMap
+  let F := LinearMap.toMatrix b d f.toLinearMap
+  have hQ : Q * B = F := by
+    apply closedConvexHull_min (t := {A : N | Q * A = F}) ?_ ?_
+      (isClosed_eq (continuous_const.matrix_mul continuous_id) continuous_const) hB
+    · rintro _ ⟨k, rfl⟩
+      change Q * (R k * LinearMap.toMatrix b c ℓ * S k⁻¹) = F
+      have hq := congrArg (LinearMap.toMatrix c d) (q.isIntertwining' k)
+      have hf := congrArg (LinearMap.toMatrix b d) (f.isIntertwining' k)
+      rw [LinearMap.toMatrix_comp c c d, LinearMap.toMatrix_comp c d d] at hq
+      rw [LinearMap.toMatrix_comp b b d, LinearMap.toMatrix_comp b d d] at hf
+      have he : Q * LinearMap.toMatrix b c ℓ = F := by
+        unfold Q F
+        rw [← LinearMap.toMatrix_comp, show q.toLinearMap.comp ℓ =
+          f.toLinearMap from LinearMap.ext hℓ]
+      change Q * R k = _ * Q at hq
+      change F * S k = _ * F at hf
+      rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hq, Matrix.mul_assoc _ Q, he, ← hf,
+        Matrix.mul_assoc, ← map_mul, mul_inv_cancel, map_one, Matrix.mul_one]
+    · intro A hA B hB a b _ _ hab
+      change Q * A = F at hA
+      change Q * B = F at hB
+      change Q * (a • A + b • B) = F
+      rw [Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, hA, hB, ← add_smul, hab, one_smul]
+  obtain ⟨a, rfl⟩ := (LinearMap.toMatrix b c).surjective B
+  refine ⟨⟨a, fun k ↦ ?_⟩, fun u ↦ ?_⟩
+  · apply (LinearMap.toMatrix b c).injective
+    rw [LinearMap.toMatrix_comp b b c, LinearMap.toMatrix_comp b c c]
+    have h := congrArg (fun A : N ↦ A * S k) (hfix k).symm
+    rw [hT, Matrix.mul_assoc _ (S k⁻¹), ← map_mul, inv_mul_cancel, map_one, Matrix.mul_one] at h
+    exact h
+  · have h : q.toLinearMap.comp a = f.toLinearMap :=
+      (LinearMap.toMatrix b d).injective ((LinearMap.toMatrix_comp b c d _ _).trans hQ)
+    exact LinearMap.congr_fun h u
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
 /-- A smooth finite-dimensional representation of a compact Hausdorff
-group is semisimple. Averaging a section of the quotient by an invariant
-subspace produces an invariant complement.
+group is semisimple. An equivariant section of the quotient by an invariant
+subspace gives an invariant complement.
 
 Blueprint: unitary_shimura.smooth_locally_finite_intertwiner_lifting
 -/
@@ -179,21 +171,10 @@ theorem isSemisimpleRepresentation_of_smoothLocallyFinite
     [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
     (ρ : Representation ℂ K V) (hρ : IsSmoothLocallyFinite (I := I) ρ) :
     Representation.IsSemisimpleRepresentation ρ := by
-  classical
-  choose S hv hS hs using hρ
-  let j (v : V) : (S v).toRepresentation.IntertwiningMap ρ :=
-    ⟨(S v).toSubmodule.subtype, fun k ↦ by ext; rfl⟩
-  let J (v : V) := Representation.IntertwiningMap.equivLinearMapAsModule _ _ (j v)
-  apply (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule ρ).mpr
-  refine isSemisimpleModule_of_isSemisimpleModule_submodule' (p := fun v ↦ LinearMap.range (J v)) ?_ ?_
-  · intro v
-    let := (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule _).mp
-      (isSemisimpleRepresentation_of_smoothFinite (hS v) (S v).toRepresentation
-        (smoothFiniteRepresentation_change_realScalars (hS v) (S v).toRepresentation (hs v)))
-    exact IsSemisimpleModule.range (J v)
-  · apply top_unique
-    intro x _
-    let v := ρ.asModuleEquiv x
-    exact Submodule.mem_iSup_of_mem v ⟨⟨v, hv v⟩, rfl⟩
+  apply semisimple_of_subrepresentations
+  intro v
+  obtain ⟨S, hv, hS, hs⟩ := hρ v
+  exact ⟨S, hv, isSemisimpleRepresentation_of_smoothFinite hS S.toRepresentation
+    (smoothFiniteRepresentation_change_realScalars hS S.toRepresentation hs)⟩
 
 end Langlands.RealCoveringGroups

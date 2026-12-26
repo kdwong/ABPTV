@@ -15,9 +15,7 @@ local notation "R" => CommRingCat.of ℝ
 variable {P G H : Scheme} [P.Over (Spec R)] [G.Over (Spec R)] [H.Over (Spec R)]
   [GrpObj (P.asOver (Spec R))] [GrpObj (G.asOver (Spec R))] [GrpObj (H.asOver (Spec R))]
 
-local instance productRealPointsTopology (X : Scheme) [X.Over (Spec R)]
-    [GrpObj (X.asOver (Spec R))] : TopologicalSpace (points ℝ X ℝ) :=
-  realPointsTopology X
+attribute [local instance] realPointsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A map to the real points of an affine product is continuous if and

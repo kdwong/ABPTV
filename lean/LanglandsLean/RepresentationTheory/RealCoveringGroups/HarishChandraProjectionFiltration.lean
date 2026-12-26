@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OneSidedHarishChandraProjection
-import Mathlib.Data.Complex.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fin.VecNotation
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm
 
 

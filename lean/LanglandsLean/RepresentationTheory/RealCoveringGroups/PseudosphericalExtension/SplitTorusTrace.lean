@@ -2,13 +2,6 @@ import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Lie.OfAssociative
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCorootTracePositivity
-import Mathlib.Algebra.Lie.Weights.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.JordanChevalley
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.RingTheory.Polynomial.Tower
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.BorelMatrixOrbit
 
 /-!
@@ -52,56 +45,6 @@ theorem matrixTracePairing_isSymm (ρ : L →ₗ⁅ℝ⁆ M) :
       change (ρ x * ρ y).trace = (ρ y * ρ x).trace
       exact Matrix.trace_mul_comm _ _⟩
 
-/-- The negative trace pairing with the involution is positive in a
-faithful matrix representation in which the involution is negative transpose. -/
-theorem matrixTracePairing_neg_apply_pos_of_negativeTranspose
-    (ρ : L →ₗ⁅ℝ⁆ M) (hρ : Function.Injective ρ) (τ : L → L)
-    (hτ : ∀ x, ρ (τ x) = -(ρ x)ᵀ) (x : L) (hx : x ≠ 0) :
-    0 < -matrixTracePairing ρ (τ x) x := by
-  rw [(matrixTracePairing_isSymm ρ).eq (τ x) x]
-  change 0 < -(ρ x * ρ (τ x)).trace
-  rw [hτ, mul_neg, Matrix.trace_neg, neg_neg]
-  exact matrix_trace_mul_transpose_pos (ρ x) (fun h ↦ hx (hρ (h.trans ρ.map_zero.symm)))
-
-/-- A positive Gram matrix gives the same trace positivity as the identity
-matrix, since trace is invariant under change of basis. -/
-theorem matrixTracePairing_neg_apply_pos_of_gram
-    (ρ : L →ₗ⁅ℝ⁆ M) (hρ : Function.Injective ρ) (τ : L → L)
-    (S : Mˣ) (hgram : ∀ x, (ρ (τ x))ᵀ * ((S : M)ᵀ * (S : M)) +
-      ((S : M)ᵀ * (S : M)) * ρ x = 0)
-    (x : L) (hx : x ≠ 0) : 0 < -matrixTracePairing ρ (τ x) x := by
-  let A : M := (S : M) * ρ x * (↑S⁻¹ : M)
-  let B : M := (S : M) * ρ (τ x) * (↑S⁻¹ : M)
-  have hT₁ : (↑S⁻¹ : M)ᵀ * (S : M)ᵀ = 1 := by
-    simpa only [Matrix.transpose_mul, Matrix.transpose_one] using
-      congrArg Matrix.transpose S.mul_inv
-  have hT₂ : (S : M)ᵀ * (↑S⁻¹ : M)ᵀ = 1 := by
-    simpa only [Matrix.transpose_mul, Matrix.transpose_one] using
-      congrArg Matrix.transpose S.inv_mul
-  have h : Bᵀ + A = 0 := by
-    have he := congrArg (fun Z : M ↦ (↑S⁻¹ : M)ᵀ * Z * (↑S⁻¹ : M)) (hgram x)
-    simpa only [A, B, Matrix.transpose_mul, mul_add, add_mul, zero_mul, mul_zero, mul_assoc,
-      ← mul_assoc ((S : M)ᵀ) (↑S⁻¹ : M)ᵀ, hT₂, one_mul,
-      ← mul_assoc (↑S⁻¹ : M)ᵀ (S : M)ᵀ, hT₁, Units.mul_inv, mul_one] using he
-  have hB : B = -Aᵀ := by
-    have ht := congrArg Matrix.transpose (eq_neg_of_add_eq_zero_left h)
-    simpa only [Matrix.transpose_neg, Matrix.transpose_transpose] using ht
-  have hA : A ≠ 0 := by
-    intro h
-    have he := congrArg (fun Z : M ↦ (↑S⁻¹ : M) * Z * (S : M)) h
-    have hz : ρ x = 0 := by
-      simpa [A, mul_assoc, ← mul_assoc (↑S⁻¹ : M) (S : M)] using he
-    exact hx (hρ (hz.trans ρ.map_zero.symm))
-  rw [(matrixTracePairing_isSymm ρ).eq (τ x) x]
-  change 0 < -(ρ x * ρ (τ x)).trace
-  have htrace : (A * B).trace = (ρ x * ρ (τ x)).trace := by
-    rw [show A * B = (S : M) * (ρ x * ρ (τ x)) * (↑S⁻¹ : M) by
-      simp only [A, B, mul_assoc]
-      rw [← mul_assoc (↑S⁻¹ : M) (S : M), Units.inv_mul, one_mul],
-      Matrix.trace_units_conj]
-  rw [← htrace, hB, mul_neg, Matrix.trace_neg, neg_neg]
-  exact matrix_trace_mul_transpose_pos A hA
-
 /-- In a faithful realization of the Cartan involution by negative
 transpose, the matrix trace pairing is nondegenerate. -/
 theorem matrixTracePairing_nondegenerate_of_negativeTranspose
@@ -130,72 +73,6 @@ theorem matrixTracePairing_lie_skewAdjoint
   rw [hcyc]
   ring
 
-open scoped TensorProduct in
-/-- The scalar extension of the real trace pairing is the trace pairing
-of the complexified matrix representation. -/
-theorem matrixTracePairing_baseChange_apply (ρ : L →ₗ⁅ℝ⁆ M) (x y : ℂ ⊗[ℝ] L) :
-    (matrixTracePairing ρ).baseChange ℂ x y =
-      (complexifiedLieMatrix ρ x * complexifiedLieMatrix ρ y).trace := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | add x z hx hz =>
-    rw [map_add, LinearMap.add_apply, hx, hz, map_add, add_mul, Matrix.trace_add]
-  | tmul c x =>
-    induction y using TensorProduct.induction_on with
-    | zero => simp
-    | add y z hy hz =>
-      rw [map_add, hy, hz, map_add, mul_add, Matrix.trace_add]
-    | tmul d y =>
-      rw [LinearMap.BilinForm.baseChange_tmul, complexifiedLieMatrix_tmul,
-        complexifiedLieMatrix_tmul, Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul,
-        Matrix.trace_smul, smul_smul, ← (algebraMap ℝ ℂ).mapMatrix.map_mul]
-      change (matrixTracePairing ρ x y) • (c * d) =
-        (c * d) * Matrix.trace ((ρ x * ρ y).map (algebraMap ℝ ℂ))
-      rw [← AddMonoidHom.map_trace (algebraMap ℝ ℂ), Algebra.smul_def, mul_comm]
-      rfl
-
-open scoped TensorProduct in
-/-- The scalar extension of the matrix trace pairing is symmetric. -/
-theorem matrixTracePairing_baseChange_isSymm (ρ : L →ₗ⁅ℝ⁆ M) :
-    ((matrixTracePairing ρ).baseChange ℂ).IsSymm :=
-  ⟨fun x y ↦ by
-    rw [matrixTracePairing_baseChange_apply, matrixTracePairing_baseChange_apply, Matrix.trace_mul_comm]⟩
-
-open scoped TensorProduct in
-/-- The complexified trace pairing is invariant under the adjoint action. -/
-theorem matrixTracePairing_baseChange_lie_skewAdjoint (ρ : L →ₗ⁅ℝ⁆ M)
-    (h x y : ℂ ⊗[ℝ] L) :
-    (matrixTracePairing ρ).baseChange ℂ ⁅h, x⁆ y =
-      -(matrixTracePairing ρ).baseChange ℂ x ⁅h, y⁆ := by
-  let D := complexifiedLieMatrix ρ
-  rw [matrixTracePairing_baseChange_apply, matrixTracePairing_baseChange_apply,
-    D.map_lie, D.map_lie]
-  simp only [Ring.lie_def, sub_mul, mul_sub, Matrix.trace_sub, mul_assoc]
-  have hc := (Matrix.trace_mul_cycle' (D h) (D x) (D y)).trans
-    (Matrix.trace_mul_cycle' (D y) (D h) (D x))
-  rw [hc]
-  ring
-
-open scoped TensorProduct in
-/-- Matrix conjugation preserves the scalar extension of the trace form. -/
-theorem matrixTracePairing_baseChange_conj
-    (ρ : L →ₗ⁅ℝ⁆ M) (e : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
-    (u : (Matrix (Fin n) (Fin n) ℂ)ˣ)
-    (he : ∀ x, complexifiedLieMatrix ρ (e x) =
-      (↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ) * complexifiedLieMatrix ρ x * u.val)
-    (x y : ℂ ⊗[ℝ] L) :
-    (matrixTracePairing ρ).baseChange ℂ (e x) (e y) =
-      (matrixTracePairing ρ).baseChange ℂ x y := by
-  rw [matrixTracePairing_baseChange_apply, matrixTracePairing_baseChange_apply, he, he,
-    show (↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ) * complexifiedLieMatrix ρ x * u.val *
-        ((↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ) * complexifiedLieMatrix ρ y * u.val) =
-      (↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ) *
-        (complexifiedLieMatrix ρ x * complexifiedLieMatrix ρ y) * u.val by
-      simp only [mul_assoc]
-      rw [← mul_assoc (u : Matrix (Fin n) (Fin n) ℂ) (↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ),
-        Units.mul_inv, one_mul]]
-  exact Matrix.trace_units_conj' u _
-
 /-- The trace of the square of a nonzero real diagonalizable matrix
 is positive. -/
 theorem matrix_trace_square_pos_of_conj_diagonal
@@ -221,28 +98,10 @@ theorem matrix_trace_square_pos_of_conj_diagonal
   exact (Finset.sum_pos_iff_of_nonneg (fun j _ ↦ mul_self_nonneg (w j))).mpr
     ⟨i, Finset.mem_univ i, mul_self_pos.mpr hi⟩
 
-/-- The trace pairing vanishes on a pair of adjoint weight spaces whose
-weights have nonzero sum. -/
-theorem matrixTracePairing_apply_eq_zero_of_mem_weightSpace
-    (ρ : L →ₗ⁅ℝ⁆ M) (a : LieSubalgebra ℝ L)
-    {f g : a → ℝ} {x y : L} (hx : x ∈ LieModule.weightSpace L f)
-    (hy : y ∈ LieModule.weightSpace L g) (hfg : f + g ≠ 0) :
-    matrixTracePairing ρ x y = 0 := by
-  obtain ⟨h, hh⟩ : ∃ h : a, f h + g h ≠ 0 := by
-    by_contra! hall
-    exact hfg (funext hall)
-  have hx' : ⁅(h : L), x⁆ = f h • x := (LieModule.mem_weightSpace _ _).mp hx h
-  have hy' : ⁅(h : L), y⁆ = g h • y := (LieModule.mem_weightSpace _ _).mp hy h
-  have he := matrixTracePairing_lie_skewAdjoint ρ (h : L) x y
-  rw [hx', hy', map_smul, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul] at he
-  apply (mul_eq_zero.mp (_ : (f h + g h) * matrixTracePairing ρ x y = 0)).resolve_left hh
-  rw [add_mul, he, neg_add_cancel]
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -304,44 +163,11 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 namespace Langlands.RealCoveringGroups
 
 open LinearMap
-
-/-- The kernel of an operator skew-adjoint for a nondegenerate bilinear
-form inherits a nondegenerate restriction when the kernel and image
-are complementary. -/
-theorem nondegenerate_restrict_ker_of_skewAdjoint
-    {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-    (Q : LinearMap.BilinForm K V) (hQ : Q.Nondegenerate) (A : V →ₗ[K] V)
-    (hskew : ∀ x y, Q (A x) y = -Q x (A y))
-    (hcompl : IsCompl A.ker A.range) :
-    (Q.restrict A.ker).Nondegenerate := by
-  constructor
-  · intro x hx
-    apply Subtype.ext
-    apply hQ.1
-    intro y
-    have hy : y ∈ A.ker ⊔ A.range := hcompl.sup_eq_top.symm ▸ Submodule.mem_top
-    obtain ⟨u, hu, v, ⟨w, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hy
-    have hx0 : A x = 0 := x.property
-    have hzero : Q (x : V) u = 0 := hx ⟨u, hu⟩
-    rw [map_add, hzero, zero_add]
-    have h := hskew x w
-    rw [hx0, map_zero, LinearMap.zero_apply, zero_eq_neg] at h
-    exact h
-  · intro x hx
-    apply Subtype.ext
-    apply hQ.2
-    intro y
-    have hy : y ∈ A.ker ⊔ A.range := hcompl.sup_eq_top.symm ▸ Submodule.mem_top
-    obtain ⟨u, hu, v, ⟨w, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hy
-    have hx0 : A x = 0 := x.property
-    have hzero : Q u (x : V) = 0 := hx ⟨u, hu⟩
-    rw [map_add, LinearMap.add_apply, hzero, zero_add, hskew w x, hx0, map_zero, neg_zero]
 
 /-- If a proper subspace and the containing subspace both have nondegenerate
 restrictions of a symmetric bilinear form in characteristic zero, there
@@ -385,7 +211,6 @@ theorem exists_nonisotropic_mem_orthogonal_of_lt
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -456,7 +281,6 @@ end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -531,4 +355,3 @@ end Langlands.RealCoveringGroups
 
 end
 end
-

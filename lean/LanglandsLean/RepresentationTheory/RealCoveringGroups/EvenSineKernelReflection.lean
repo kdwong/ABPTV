@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEvenSineKernels
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Tactic
 
 /-!
 # Reflection and nonzero mass of the exact compact rank-one kernel

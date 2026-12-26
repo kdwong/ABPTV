@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorPowerContraction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactMatrixDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
 
 /-! # The mixed exterior tensor of the compact symplectic group -/
 
@@ -12,7 +11,7 @@ open scoped BigOperators TensorProduct Manifold ContDiff
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
 
@@ -22,8 +21,7 @@ local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
 local notation "C" => symplecticOrthogonalComplexMatrix (ι := ι)
 local notation "conj" => (starRingEnd ℂ)
 
-local instance typeCMixedExteriorTensorComplexModule (j : ℕ) : Module ℂ V[j] :=
-  TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 local instance typeCMixedExteriorTensorAddCommGroup (j : ℕ) : AddCommGroup V[j] :=
   Module.addCommMonoidToAddCommGroup ℂ
 
@@ -519,6 +517,23 @@ private theorem mixedExteriorTensor_eq_square_on_diagonal (k : ℕ) (g : KC)
   rw [hC]
   rfl
 
+private theorem mixedExteriorTensor_fixed_iff (k : ℕ) (x : V[k]) :
+    x ∈ Representation.invariants ((compactNormalizerTypeRestriction A KC r[k]).comp (D).subtype) ↔
+      x ∈ exteriorTensorDiagonalSubspace k := by
+  let inc : N →* KC := Subgroup.inclusion inf_le_left
+  rw [← symplecticCompactExteriorTensor_fixed_diagonal_iff]
+  constructor
+  · intro h g hg
+    let n : N := ⟨g.val, g.property, (A).le_normalizer hg⟩
+    let m : D := ⟨n, hg⟩
+    have hm : r[k] g x = x := h m
+    rwa [mixedExteriorTensor_eq_square_on_diagonal k g hg] at hm
+  · intro h m
+    change r[k] (inc m.val) x = x
+    have hm : (inc m.val).val.val.IsDiag := m.property
+    rw [mixedExteriorTensor_eq_square_on_diagonal k (inc m.val) hm]
+    exact h (inc m.val) hm
+
 set_option maxHeartbeats 1300000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The Weyl action on the Cartan-fixed mixed exterior tensors is the
@@ -534,29 +549,11 @@ def typeCCompactMixedExteriorTensorFixedEquiv (k : ℕ) :
   let J := Representation.invariants (k := ℂ) (V := V[k])
     ((compactNormalizerTypeRestriction A KC r[k]).comp (D).subtype)
   let inc : N →* KC := Subgroup.inclusion inf_le_left
-  have hfixed (x : V[k]) : x ∈ J ↔ x ∈ U := by
-    rw [← symplecticCompactExteriorTensor_fixed_diagonal_iff]
-    constructor
-    · intro h g hg
-      let n : N := ⟨g.val, g.property, (A).le_normalizer hg⟩
-      let m : D := ⟨n, hg⟩
-      have hm : r[k] g x = x := h m
-      rwa [mixedExteriorTensor_eq_square_on_diagonal k g hg] at hm
-    · intro h m
-      change r[k] (inc m.val) x = x
-      have hm : (inc m.val).val.val.IsDiag := m.property
-      rw [mixedExteriorTensor_eq_square_on_diagonal k (inc m.val) hm]
-      exact h (inc m.val) hm
-  let e : J ≃ₗ[ℂ] U :=
-    { toFun := fun x ↦ ⟨x.val, (hfixed x.val).mp x.property⟩
-      invFun := fun x ↦ ⟨x.val, (hfixed x.val).mpr x.property⟩
-      left_inv := fun x ↦ Subtype.ext rfl
-      right_inv := fun x ↦ Subtype.ext rfl
-      map_add' := fun _ _ ↦ Subtype.ext rfl
-      map_smul' := fun _ _ ↦ Subtype.ext rfl }
+  let e := LinearEquiv.ofEq J U (Submodule.ext (mixedExteriorTensor_fixed_iff k))
   refine Representation.Equiv.mk (e.trans (exteriorTensorDiagonalFixedEquiv k)) ?_
   intro w
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective w
+  refine QuotientGroup.induction_on w ?_
+  intro g
   apply LinearMap.ext
   intro x
   let s := typeCCompactNormalizerSignedPermutation g
@@ -607,17 +604,10 @@ def typeCCompactMixedContractionKernelFixedEquiv (k : ℕ) :
     { toFun := fun x ↦ ⟨x.val.val, hx x⟩
       map_add' := fun _ _ ↦ Subtype.ext rfl
       map_smul' := fun _ _ ↦ Subtype.ext rfl }
-  have hdiag (x : J) : x.val ∈ exteriorTensorDiagonalSubspace (k+1) := by
-    rw [← symplecticCompactExteriorTensor_fixed_diagonal_iff]
-    intro g hg
-    let n : N := ⟨g.val, g.property, (A).le_normalizer hg⟩
-    let m : D := ⟨n, hg⟩
-    have hm : r[k+1] g x.val = x.val := x.property m
-    rwa [mixedExteriorTensor_eq_square_on_diagonal (k+1) g hg] at hm
   have hker (x : J) : E x ∈ B ↔ T x.val = 0 := by
     change subsetDeletion k (E x) = 0 ↔ _
     rw [mixedExteriorTensorFixedEquiv_apply]
-    exact (typeC_mixedExteriorTensorContraction_eq_zero_iff k x.val (hdiag x)).symm
+    exact (typeC_mixedExteriorTensorContraction_eq_zero_iff k x.val ((mixedExteriorTensor_fixed_iff _ _).mp x.property)).symm
   let f : U →ₗ[ℂ] B.toSubmodule := (E.toLinearEquiv.toLinearMap.comp inc).codRestrict B.toSubmodule
     (fun x ↦ (hker (inc x)).mpr x.val.property)
   have hi : Function.Injective f := by
@@ -639,7 +629,8 @@ def typeCCompactMixedContractionKernelFixedEquiv (k : ℕ) :
     exact Subtype.ext he
   refine Representation.Equiv.mk (LinearEquiv.ofBijective f ⟨hi, hs⟩) ?_
   intro w
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective w
+  refine QuotientGroup.induction_on w ?_
+  intro g
   apply LinearMap.ext
   intro x
   apply Subtype.ext

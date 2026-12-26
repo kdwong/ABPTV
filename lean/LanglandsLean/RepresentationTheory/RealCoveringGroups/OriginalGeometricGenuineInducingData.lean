@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorGroupHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalRootData
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDistinguishedPrincipalSeries
@@ -174,14 +175,28 @@ theorem exists_original_geometric_genuine_inducing_data
   let : CompleteSpace (Model A) := FiniteDimensional.complete ℝ (Model A)
   let : IsTopologicalGroup Ghat := topologicalGroup_of_lieGroup 𝓘(ℝ, Ehat) ∞
   change ∃ nA : ℕ, _
-  obtain ⟨nK₀, cK₀, hLK₀, hcompact₀, nB, cB, hLB, _, _, _, a, ha₀, htri,
-    eT, _, _, _, heT, _, _, _, _, _, _, _, _, _,
-    nR, R, hRsm, hRi, hRθ, H, _, _, hH, hreg, _, _,
-    m, logA, c₀, _, hmc, hlogs, _, hret, _, hsim, hlocal,
-    hfinite, hsquare, _, _, hBi, hQimage, _, hc₀,
-    _, _, _, hlogCartan, b, k, hbs, hks, hbk, _⟩ :=
+  have hRoot :=
     exists_original_geometric_spherical_root_data G T B hT hSplit hB hTB
       ϑ hϑ θ hreal hc hA
+  refine hRoot.elim fun nK₀ z ↦ z.elim fun cK₀ z ↦ z.elim fun hLK₀ z ↦ z.elim fun hcompact₀ z ↦
+    z.elim fun nB z ↦ z.elim fun cB z ↦ z.elim fun hLB z ↦ ?_
+  refine z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun a z ↦ z.elim fun ha₀ z ↦
+    z.elim fun htri z ↦ ?_
+  refine z.elim fun eT z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ ?_
+  refine z.elim fun heT z ↦ ?_
+  have z := z.2.2.2.2.2.2.2.2.2
+  refine z.elim fun nR z ↦ z.elim fun R z ↦ z.elim fun hRsm z ↦ z.elim fun hRi z ↦ z.elim fun hRθ z ↦ ?_
+  refine z.elim fun H z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun hH z ↦ z.elim fun hreg z ↦
+    z.elim fun _ z ↦ z.elim fun _ z ↦ ?_
+  refine z.elim fun m z ↦ z.elim fun logA z ↦ z.elim fun c₀ z ↦ z.elim fun _ z ↦ ?_
+  refine z.elim fun hmc z ↦ z.elim fun hlogs z ↦ z.elim fun _ z ↦ z.elim fun hret z ↦ z.elim fun _ z ↦
+    z.elim fun hsim z ↦ z.elim fun hlocal z ↦ z.elim fun hfinite z ↦ z.elim fun hsquare z ↦ ?_
+  have hBi := z.2.2.1
+  have hQimage := z.2.2.2.1
+  have hc₀ := z.2.2.2.2.2.1
+  have hlogCartan := z.2.2.2.2.2.2.2.2.2.1
+  have z := z.2.2.2.2.2.2.2.2.2.2
+  refine z.elim fun b z ↦ z.elim fun k z ↦ z.elim fun hbs z ↦ z.elim fun hks z ↦ z.elim fun hbk _ ↦ ?_
   let := cK₀
   let := hLK₀
   let := hcompact₀
@@ -215,20 +230,9 @@ theorem exists_original_geometric_genuine_inducing_data
         (G := pt ⟶ A.X) (cT.symm X) = X := cT.apply_symm_apply X
     rwa [hx] at h
   let hM : M = Q ⊓ K := compactCartanIntersection_eq θ Q
-  have hlogM : logA.comp (Subgroup.inclusion (hM.le.trans inf_le_left)) = 1 := by
-    apply MonoidHom.ext
-    intro x
-    let y := Subgroup.inclusion (hM.le.trans inf_le_left) x
-    change (logA y).toAdd = 0
-    have hy : y ^ 2 = 1 := by
-      apply Subtype.ext
-      exact congrArg (fun t : M ↦ (t : pt ⟶ G.X)) (hsquare x)
-    have hz : (logA y) ^ 2 = 1 := by rw [← map_pow, hy, map_one]
-    have htwo : (2 : ℝ) • (logA y).toAdd = 0 := by
-      rw [two_smul]
-      simpa only [toAdd_pow, toAdd_one, two_nsmul] using
-        congrArg (fun z : Multiplicative (Model A) ↦ z.toAdd) hz
-    exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
+  have hlogM : logA.comp (Subgroup.inclusion (hM.le.trans inf_le_left)) = 1 :=
+    MonoidHom.ext fun x ↦ vectorGroupHom_eq_one_of_sq_eq_one
+      (logA.comp (Subgroup.inclusion (hM.le.trans inf_le_left))) (hsquare x)
   obtain ⟨mhat, hmhat, hmret, _, bhat, khat, hbhat, hkhat, hprod, _⟩ :=
     exists_covering_distinguishedPrincipalSeries_of_cartan_factors.{_, _, _, _, _, _, _, 0}
       C hC Q K M hM

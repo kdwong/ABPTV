@@ -12,16 +12,8 @@ uses:
 - affine_group_schemes.hopf_spec_essential_image_affine
 - affine_group_schemes.finite_dim_subcomodule_lemma
 - linear_algebraic_groups.embedding_theorem
-lean:
-  modules:
-    - LanglandsLean.AlgebraicGeometry.FaithfulRepresentation
-  declarations:
-  - Langlands.AlgebraicGeometry.existsClosedImmersionToGeneralLinear
-  - Langlands.AlgebraicGeometry.existsClosedImmersionToGeneralLinear_of_hasFaithfulLinearRepresentation
-  - Langlands.AlgebraicGeometry.HasFaithfulLinearRepresentation
 verification:
   statement: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the theorem stated for arbitrary algebraic groups over an arbitrary field?"
@@ -68,3 +60,5 @@ The proof proceeds as follows:
    homomorphism is surjective because \(W\) generates \(A\), so
    \(\rho\) is a closed immersion.
 \(\square\)
+
+The earlier Lean edition contains the formalization in [`FaithfulRepresentation.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/FaithfulRepresentation.lean#L124).

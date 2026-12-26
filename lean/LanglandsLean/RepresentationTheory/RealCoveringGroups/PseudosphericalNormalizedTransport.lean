@@ -1,9 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalQuarterTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLieAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
-import Mathlib.Algebra.Lie.Weights.RootSystem
 
 /-!
 # Conjugation identities for the normalized rotations
@@ -16,9 +14,111 @@ comparison with the Cartan representation on any further covering group.
 noncomputable section
 
 open scoped ContDiff Manifold
-open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
+
+/-!
+## Transport of the simple-root comparison to all rotations
+
+The projected conjugation law determines the corresponding conjugation of
+lifted curves by covering uniqueness. The comparison with the Cartan action
+then propagates by the induction principle for simple reflections.
+-/
+
+section
+
+variable {E H K G M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [ChartedSpace H K]
+  [Group G] [TopologicalSpace G] [Group M]
+  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+
+/-- With the indicated conjugation laws for the projected rotations, agreement
+of the differentials at the simple roots implies agreement of the differentials,
+endpoints and level bounds at every root.
+
+Blueprint: unitary_shimura.pseudospherical_quarter_transport
+-/
+theorem pseudospherical_rotation_agreement_of_simple_roots
+    {ι R X Y : Type*} [Finite ι] [CommRing R] [IsDomain R] [CharZero R]
+    [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
+    (P : RootPairing ι R X Y) [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
+    (hV : Module.Finite ℂ V) (μ : Representation ℂ K V)
+    (hμ : IsSmoothFiniteRepresentation (I := I) hV μ)
+    (q : K →* G) (hq : IsCoveringMap (q : K → G)) (j : M →* G) (hj : Function.Injective j)
+    (γ : ι → ℝ → K) (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ i)) (h0 : ∀ i, γ i 0 = 1)
+    (hmul : ∀ i s t, γ i (s + t) = γ i s * γ i t)
+    (δ : Representation ℂ M V) (m : ι → M) (z : M) (hz : δ z = -1)
+    (hsq : ∀ i, m i ^ 2 = 1 ∨ m i ^ 2 = z)
+    (hps : ∀ i, ¬ Module.End.HasEigenvalue (δ (m i)) (-1 : ℂ))
+    (hπ : ∀ i, q (γ i Real.pi) = j (m i))
+    (hcartan : ∀ k ∈ b.support, ∀ n : M, ∃ ε : Bool, ∀ t,
+      j n * q (γ k t) * (j n)⁻¹ = q (γ k (if ε then t else -t)))
+    (hneg : ∀ i, ∃ ε : Bool, ∀ t,
+      q (γ i t) = q (γ (P.reflectionPerm i i) (if ε then t else -t)))
+    (hreflect : ∀ i k, k ∈ b.support → ∃ ε : Bool, ∀ t,
+      q (γ k (Real.pi / 2)) * q (γ i t) * (q (γ k (Real.pi / 2)))⁻¹ =
+        q (γ (P.reflectionPerm k i) (if ε then t else -t)))
+    (hsimple : ∀ i ∈ b.support,
+      finiteRepresentationDifferential hV μ hμ (rootCompactGenerator (I := I) (γ i) (h0 i)) =
+        pseudosphericalEndpointOperator δ (m i)) :
+    ∀ i, (finiteRepresentationDifferential hV μ hμ
+      (rootCompactGenerator (I := I) (γ i) (h0 i)) = pseudosphericalEndpointOperator δ (m i)) ∧
+      μ (γ i Real.pi) = δ (m i) ∧
+      ∀ w : ℂ, (imaginaryFiniteRepresentationDifferential hV μ hμ
+        (rootCompactGenerator (I := I) (γ i) (h0 i))).HasEigenvalue w → ‖w‖ ≤ 1 / 2 := by
+  have hinv (i : ι) (t : ℝ) : γ i (-t) = (γ i t)⁻¹ := by
+    apply eq_inv_of_mul_eq_one_left
+    rw [← hmul, neg_add_cancel, h0]
+  have hLift (i k : ι) (a : K) (ε : Bool)
+      (hp : ∀ t, q a * q (γ i t) * (q a)⁻¹ = q (γ k (if ε then t else -t))) :
+      (∀ t, a * γ i t * a⁻¹ = γ k (if ε then t else -t)) ∧
+        j (if ε then m k else (m k)⁻¹) = q a * j (m i) * (q a)⁻¹ := by
+    constructor
+    · have hf : Continuous (fun t : ℝ ↦ a * γ i t * a⁻¹) :=
+        (continuous_const.mul (hs i).continuous).mul continuous_const
+      have hg : Continuous (fun t : ℝ ↦ γ k (if ε then t else -t)) := by
+        cases ε
+        · exact (hs k).continuous.comp continuous_neg
+        · exact (hs k).continuous
+      have he := hq.eq_of_comp_eq hf hg (a := (0 : ℝ))
+        (funext fun t ↦ by simpa only [Function.comp_apply, map_mul, map_inv] using hp t)
+        (by simp [h0])
+      exact congrFun he
+    · have he := (hp Real.pi).symm
+      cases ε
+      · simpa only [Bool.false_eq_true, if_false, hinv, map_inv, hπ] using he
+      · simpa [hπ] using he
+  let D (i : ι) := finiteRepresentationDifferential hV μ hμ
+    (rootCompactGenerator (I := I) (γ i) (h0 i))
+  have hAll (i : ι) : D i = pseudosphericalEndpointOperator δ (m i) := by
+    refine b.induction_reflect i ?_ hsimple ?_
+    · intro i hi
+      obtain ⟨ε, hp⟩ := hneg i
+      let k := P.reflectionPerm i i
+      obtain ⟨hcurve, hm⟩ := hLift i k 1 ε (fun t ↦ by simpa using hp t)
+      have he : (if ε then m k else (m k)⁻¹) = m i := hj (by simpa using hm)
+      exact differential_eq_endpointOperator_of_conjugate_curves hV μ hμ
+        (γ i) (γ k) (hs i) (hs k) (h0 i) (h0 k) δ (m i) (m k) 1 ε hcurve
+        (by rw [he, map_one, one_mul, mul_one]) hi
+    · intro i k hi hk
+      obtain ⟨ε, hp⟩ := hreflect i k hk
+      let l := P.reflectionPerm k i
+      let a := γ k (Real.pi / 2)
+      obtain ⟨hcurve, hm⟩ := hLift i l a ε hp
+      obtain ⟨s, hsign⟩ := hcartan k hk (m i)
+      have he := quarter_rotation_mul_eq_of_projected_conj hV μ hμ q j hj
+        (γ k) (hs k) (h0 k) (hmul k) δ (m k) (m i) (if ε then m l else (m l)⁻¹)
+        z hz (hsq k) (hps k) (hsimple k hk) (hπ k) s hsign hm
+      exact differential_eq_endpointOperator_of_conjugate_curves hV μ hμ
+        (γ i) (γ l) (hs i) (hs l) (h0 i) (h0 l) δ (m i) (m l) a ε hcurve he hi
+  intro i
+  exact ⟨hAll i, endpoint_eq_and_level_of_differential_eq_endpointOperator
+    hV μ hμ (γ i) (hs i) (h0 i) (hmul i) δ (m i) z hz (hsq i) (hps i) (hAll i)⟩
+
+end
+
+open LieAlgebra LieModule
 
 variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [CompleteSpace EG] [FiniteDimensional ℝ EG] [TopologicalSpace HG]
@@ -39,10 +139,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
@@ -167,56 +264,6 @@ theorem prescribedRootElements_reflectionPerm_of_involutive (α β : a.root)
       hπ.trans (congrArg Subtype.val ((hR.2.2.2.2.2 r).2.1.map_neg Real.pi))
     exact (hrev.trans hinv).symm
   · exact hπ.symm
-
-
-open scoped Classical in
-/-- On the projected compact Cartan, reflection transports a coroot sign by
-adding the reflecting coroot sign when the Cartan pairing is odd.
-
-Blueprint: unitary_shimura.projected_cartan_sign_generation
--/
-theorem projected_prescribedRootElements_reflection_eq_ite
-    (hM : ∀ x : M, x ^ 2 = 1)
-    (α β : a.root)
-    (hparity : LieGroups.lieAdjoint (I := IG) (C.proj (prescribedRootElements hR α : E))
-      (normalizedRootGenerator (φ β)) =
-      if Even ((IsKilling.rootSystem a).pairingIn ℤ β α)
-      then normalizedRootGenerator (φ β) else -normalizedRootGenerator (φ β)) :
-    let p := (preimageCover C M).proj
-    let m := fun i ↦ p (prescribedRootElements hR i)
-    m ((IsKilling.rootSystem a).reflectionPerm β α) =
-      if Even ((IsKilling.rootSystem a).pairingIn ℤ β α)
-      then m α else m β * m α := by
-  intro p m
-  let r := (IsKilling.rootSystem a).reflectionPerm β α
-  let n : E := γ β (Real.pi / 2)
-  let n₀ := (IsKilling.rootSystem a).pairingIn ℤ β α
-  have ht : C.proj (n * (prescribedRootElements hR α : E) * n⁻¹) = (m r : G) := by
-    obtain ⟨ε, h⟩ := normalizedQuarterRotation_conj_eq_or_reverse hR f hf hdf hp ha ρ hρ hρi α β
-    have hπ := congrArg (fun x : K̃[C, θ] ↦ (x : E)) (h Real.pi)
-    cases ε
-    · have hre : n * (prescribedRootElements hR α : E) * n⁻¹ =
-          (prescribedRootElements hR r : E)⁻¹ :=
-        hπ.trans (congrArg Subtype.val ((hR.2.2.2.2.2 r).2.1.map_neg Real.pi))
-      have h' := congrArg C.proj hre
-      rw [map_inv] at h'
-      have hi : (m r)⁻¹ = m r :=
-        inv_eq_of_mul_eq_one_right ((pow_two _).symm.trans (hM (m r)))
-      exact h'.trans (congrArg (fun x : M ↦ (x : G)) hi)
-    · exact congrArg C.proj hπ
-  have he := quarterRotation_conj_eq_ite_of_lieAdjoint hR hp
-    (hR.2.2.2.2.2 β).1.1 (prescribedRootElements hR α) β n₀ hparity
-  have h := congrArg C.proj he
-  change C.proj (n * (prescribedRootElements hR α : E) * n⁻¹) = _ at h
-  rw [ht] at h
-  by_cases hn : Even n₀
-  · rw [if_pos hn] at h
-    rw [if_pos hn]
-    exact Subtype.ext h
-  · rw [if_neg hn, map_mul] at h
-    rw [if_neg hn]
-    exact Subtype.ext h
-
 
 /-- For the normalized root family, differential agreement at the simple
 roots implies agreement and the level bound at every root on any further

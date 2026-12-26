@@ -13,10 +13,8 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FundamentalCartanNormalizer
   declarations:
-    - Langlands.RealCoveringGroups.map_fundamentalCartan_eq_of_map_fixedPart_eq
     - Langlands.RealCoveringGroups.exists_rootEquiv_preserving_involution_signs
     - Langlands.RealCoveringGroups.exists_rootEquiv_preserving_signs_of_normalizes
-    - Langlands.RealCoveringGroups.image_tested_coroot_sets_eq_of_normalizes
 verification:
   statement: accepted
   proof: accepted
@@ -96,3 +94,5 @@ root set. It preserves the two displayed root-space signs and each
 canonical squared length. It consequently preserves both \(S_j\).
 Since \(c(\alpha^\vee)=(F\alpha)^\vee\), it preserves both
 coroot sets. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/fundamental_cartan_normalizer.md) includes supplementary proofs for this entry.

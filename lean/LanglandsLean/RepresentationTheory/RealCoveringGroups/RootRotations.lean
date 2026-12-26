@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
-import Mathlib.Geometry.Manifold.GroupLieAlgebra
 
 /-!
 # Normalized compact root rotations
@@ -97,9 +96,6 @@ variable {FK HK K FG HG G : Type*}
   [TopologicalSpace HG] {IG : ModelWithCorners ℝ FG HG}
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
 
-local instance instLieGroupRealMinSmoothnessOfNatWithTopENat_langlandsLean_3 : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 /-- A normalized root rotation is the actual smooth one-parameter curve
 whose projected derivative is the specified normalized rank-one generator.
 The normalization hypothesis on the rank-one homomorphism is retained by
@@ -194,23 +190,6 @@ Blueprint: unitary_shimura.normalized_root_rotations
     (K M : Subgroup G) (γ : ℝ → C.preimage K)
     (hm : ((γ Real.pi) : E) ∈ C.preimage M) :
     (rootCoverElement C K M γ hm : E) = ((γ Real.pi) : E) := rfl
-
-/-- Reversal in the actual compact curve gives the inverse prescribed root
-element in the same inverse-image subgroup.
-
-Blueprint: unitary_shimura.normalized_root_rotations
--/
-theorem rootCoverElement_reverse (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (K M : Subgroup G) (γ : ℝ → C.preimage K)
-    (hneg : γ (-Real.pi) = (γ Real.pi)⁻¹)
-    (hm : ((γ Real.pi) : E) ∈ C.preimage M) :
-    rootCoverElement C K M (fun t ↦ γ (-t)) (by
-      have heq : ((γ (-Real.pi)) : E) = (((γ Real.pi) : E))⁻¹ :=
-        congrArg (fun k : C.preimage K ↦ (k : E)) hneg
-      simpa only [heq] using (C.preimage M).inv_mem hm) =
-      (rootCoverElement C K M γ hm)⁻¹ := by
-  apply Subtype.ext
-  exact congrArg (fun k : C.preimage K ↦ (k : E)) hneg
 
 end CoverElement
 

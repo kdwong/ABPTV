@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
-import Mathlib.RepresentationTheory.Maschke
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanMultiplicityContainment
 
 /-! # Petite Weyl classes and occurrence in contravariant multiplicities -/

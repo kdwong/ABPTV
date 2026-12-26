@@ -1,11 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCoverRotationKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationTorusDescent
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LiftedSelfCentralizingCompactRoots
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalIntegratedRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.StronglyOrthogonalRotations
-import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Descent of the normalized pseudospherical action
@@ -44,10 +40,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDim
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance compactExtensionAmbientFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -58,8 +51,7 @@ variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {V F : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-local instance compactExtensionRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 local instance compactExtensionSpaceComplete : CompleteSpace F := FiniteDimensional.complete ℂ F
 
@@ -320,93 +312,6 @@ private theorem exists_pseudospherical_compact_extension_aux
     apply hlevel w
     rwa [← hIm]
 
-/-- The prescribed genuine pseudospherical action extends to the original
-compact covering group under the stated infinitesimal, rotation and Cartan
-generation hypotheses.
-
-Blueprint: unitary_shimura.pseudospherical_conditional_compact_extension
--/
-theorem exists_pseudospherical_compact_extension_of_commuting_rotations
-    (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA)
-      C B (cartanFixedSubgroup θ) M θ hθ hθi a φ γ)
-    (f : a.root → RealCoveringGroup.RealSL 2 →* G)
-    (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f α))
-    (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f α) 1 X = φ α (sl2TangentLieEquiv X))
-    (hp : IsCoveringMap (C.proj : E → G))
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
-    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
-    (b : (IsKilling.rootSystem a).Base)
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    (δ : Representation ℂ (C.preimage M) V) (hg : (preimageCover C M).IsGenuine δ)
-    (hps : IsPseudosphericalMType hR δ)
-    (D : GroupLieAlgebra IK K̃[C, θ] →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (hsimple : ∀ α ∈ b.support,
-      D (compactRootVectors hR α) = pseudosphericalEndpointOperator δ (prescribedRootElements hR α))
-    {ι : Type*} [Fintype ι] (β : ι → a.root)
-    (hfi : ∀ i, Function.Injective (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f (β i)) 1))
-    (hcomm : Pairwise fun i j ↦ ∀ s t, Commute (γ (β i) s) (γ (β j) t))
-    (hdiag : ∀ i j, j ≠ i → ∀ s t : ℝ,
-      Commute (f (β j) (sl2Rotation t)) (f (β i) (sl2Diagonal s)))
-    (hπ : Function.Surjective (FundamentalGroup.map
-      (⟨Subtype.val, continuous_subtype_val⟩ :
-        C(↥(Subgroup.closure (Set.range fun u : ι × ℝ ↦ γ (β u.1) u.2)), K̃[C, θ])) 1))
-    (hM : Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤) :
-    ∃ (μ : Representation ℂ K̃[C, θ] V) (hμ : IsSmoothFiniteRepresentation (I := IK) hV μ),
-      μ.comp (coveredCartanInclusion hR) = δ ∧ Representation.IsIrreducible μ ∧
-      (∀ X, finiteRepresentationDifferential hV μ hμ X = D X) ∧
-      HasRepresentationLevelAtMost hV μ hμ (compactRootVectors hR) (1 / 2) :=
-  exists_pseudospherical_compact_extension_aux hR f hf hdf hp ha ρ hρ hρi hAcomm b hV e
-    δ hg hps D hsimple β hfi hcomm hdiag (Or.inl hπ) hM
-
-set_option maxHeartbeats 1000000 in
-/-- A pairwise strongly orthogonal family suffices for the rotation
-hypotheses in compact descent.
-
-Blueprint: unitary_shimura.pseudospherical_conditional_compact_extension
--/
-theorem exists_pseudospherical_compact_extension_of_stronglyOrthogonal_roots
-    (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA)
-      C B (cartanFixedSubgroup θ) M θ hθ hθi a φ γ)
-    (f : a.root → RealCoveringGroup.RealSL 2 →* G)
-    (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f α))
-    (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f α) 1 X = φ α (sl2TangentLieEquiv X))
-    (hp : IsCoveringMap (C.proj : E → G))
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
-    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
-    (b : (IsKilling.rootSystem a).Base)
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    (δ : Representation ℂ (C.preimage M) V) (hg : (preimageCover C M).IsGenuine δ)
-    (hps : IsPseudosphericalMType hR δ)
-    (D : GroupLieAlgebra IK K̃[C, θ] →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (hsimple : ∀ α ∈ b.support,
-      D (compactRootVectors hR α) = pseudosphericalEndpointOperator δ (prescribedRootElements hR α))
-    {ι : Type*} [Fintype ι] (β : ι → a.root)
-    (hβ : Pairwise fun i j ↦ (IsKilling.rootSystem a).IsStronglyOrthogonal (β i) (β j))
-    (hπ : Function.Surjective (FundamentalGroup.map
-      (⟨Subtype.val, continuous_subtype_val⟩ :
-        C(↥(Subgroup.closure (Set.range fun u : ι × ℝ ↦ γ (β u.1) u.2)), K̃[C, θ])) 1))
-    (hM : Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤) :
-    ∃ (μ : Representation ℂ K̃[C, θ] V) (hμ : IsSmoothFiniteRepresentation (I := IK) hV μ),
-      μ.comp (coveredCartanInclusion hR) = δ ∧ Representation.IsIrreducible μ ∧
-      (∀ X, finiteRepresentationDifferential hV μ hμ X = D X) ∧
-      HasRepresentationLevelAtMost hV μ hμ (compactRootVectors hR) (1 / 2) := by
-  apply exists_pseudospherical_compact_extension_of_commuting_rotations
-    hR f hf hdf hp ha ρ hρ hρi hAcomm b hV e δ hg hps D hsimple β ?_ ?_ ?_ hπ hM
-  · intro i x y hxy
-    apply sl2TangentLieEquiv.injective
-    apply sl2Hom_injective_of_ne_zero (φ (β i)) (hR.2.2.2.2.2 (β i)).1.2.1
-    exact (hdf (β i) x).symm.trans (hxy.trans (hdf (β i) y))
-  · intro i j hij
-    exact (normalizedRootRotations_commute_of_stronglyOrthogonal
-      hR f hf hdf hp ha ρ hρ hρi (hβ hij)).1
-  · intro i j hij s t
-    exact (normalizedRootRotations_commute_of_stronglyOrthogonal
-      hR f hf hdf hp ha ρ hρ hρi (hβ hij)).2 t s
-
 omit [IsTopologicalGroup E] [T2Space E] [FiniteDimensional ℝ EK] [IK.Boundaryless]
   [ConnectedSpace K̃[C, θ]] [IsKilling ℝ (GroupLieAlgebra IG G)]
   [IsTriangularizable ℝ a (GroupLieAlgebra IG G)] in
@@ -487,65 +392,6 @@ theorem exists_pseudospherical_compact_extension_of_nongenuine
   change w • v = Complex.I • finiteRepresentationDifferential hV μ hμ (compactRootVectors hR α) v at h
   rw [hd, LinearMap.zero_apply, smul_zero] at h
   rw [(smul_eq_zero.mp h).resolve_right hvne, norm_zero]
-
-set_option maxHeartbeats 1600000 in
-/-- A prescribed infinitesimal action for genuine types gives existence and
-uniqueness of the compact extension under the rotation and Cartan hypotheses.
-
-Blueprint: unitary_shimura.pseudospherical_conditional_compact_extension
--/
-theorem existsUnique_pseudospherical_compact_extension_of_infinitesimal_action
-    (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA)
-      C B (cartanFixedSubgroup θ) M θ hθ hθi a φ γ)
-    (f : a.root → RealCoveringGroup.RealSL 2 →* G)
-    (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f α))
-    (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f α) 1 X = φ α (sl2TangentLieEquiv X))
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (K̃[C, θ]).subtype))
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
-    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
-    (b : (IsKilling.rootSystem a).Base)
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    (δ : Representation ℂ (C.preimage M) V) (hps : IsPseudosphericalMType hR δ)
-    (hLie : (preimageCover C M).IsGenuine δ →
-      ∃ D : GroupLieAlgebra IK K̃[C, θ] →ₗ⁅ℝ⁆ Module.End ℂ V, ∀ α ∈ b.support,
-        D (compactRootVectors hR α) =
-          pseudosphericalEndpointOperator δ (prescribedRootElements hR α))
-    {ι : Type*} [Fintype ι] (β : ι → a.root)
-    (hβ : Pairwise fun i j ↦ (IsKilling.rootSystem a).IsStronglyOrthogonal (β i) (β j))
-    (hπ : Function.Surjective (FundamentalGroup.map
-      (⟨Subtype.val, continuous_subtype_val⟩ :
-        C(↥(Subgroup.closure (Set.range fun u : ι × ℝ ↦ γ (β u.1) u.2)), K̃[C, θ])) 1))
-    (hM : Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤) :
-    ∃! μ : Representation ℂ K̃[C, θ] V,
-      ∃ hμ : IsSmoothFiniteRepresentation (I := IK) hV μ,
-        μ.comp (coveredCartanInclusion hR) = δ ∧ Representation.IsIrreducible μ ∧
-        HasRepresentationLevelAtMost hV μ hμ (compactRootVectors hR) (1 / 2) := by
-  classical
-  have hex : ∃ (μ : Representation ℂ K̃[C, θ] V) (hμ : IsSmoothFiniteRepresentation (I := IK) hV μ),
-      μ.comp (coveredCartanInclusion hR) = δ ∧ Representation.IsIrreducible μ ∧
-      HasRepresentationLevelAtMost hV μ hμ (compactRootVectors hR) (1 / 2) := by
-    by_cases hgen : (preimageCover C M).IsGenuine δ
-    · obtain ⟨D, hD⟩ := hLie hgen
-      obtain ⟨μ, hμ, hres, hirr, _, hlevel⟩ :=
-        exists_pseudospherical_compact_extension_of_stronglyOrthogonal_roots
-          hR f hf hdf hp ha ρ hρ hρi hAcomm b hV e δ hgen hps D hD β hβ hπ hM
-      exact ⟨μ, hμ, hres, hirr, hlevel⟩
-    · obtain ⟨μ, hμ, hres, hirr, hlevel⟩ :=
-        exists_pseudospherical_compact_extension_of_nongenuine hR f hf hdf hV δ hgen hps hM
-      exact ⟨μ, hμ, hres, hirr, hlevel.mono (by norm_num)⟩
-  obtain ⟨μ, hμ, hres, hirr, hlevel⟩ := hex
-  have hperiod (α : a.root) : γ α (4 * Real.pi) = 1 :=
-    IsNormalizedRootRotation.four_pi_of_integrates C hp (cartanFixedSubgroup θ)
-      (hR.2.2.2.2.2 α).2.1 hi (f α) (hf α) (hdf α)
-  let : HasCentralRadical ℝ (GroupLieAlgebra IG G) :=
-    hasCentralRadical_of_radical_le ℝ _ (by rw [radical_eq_bot]; exact bot_le)
-  refine ⟨μ, ⟨hμ, hres, hirr, hlevel⟩, ?_⟩
-  rintro ν ⟨hν, hνres, _, hνlevel⟩
-  exact eq_of_pseudospherical_compact_restriction_eq hR hp hi ha hV hperiod ν μ
-    hν hμ hνlevel hlevel (hνres.trans hres.symm)
 
 set_option maxHeartbeats 2100000 in
 /-- For the Cartan fixed compact cover, the prescribed infinitesimal action

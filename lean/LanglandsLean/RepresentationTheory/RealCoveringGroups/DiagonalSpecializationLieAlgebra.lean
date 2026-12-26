@@ -20,8 +20,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR

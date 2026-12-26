@@ -37,13 +37,9 @@ tags:
 
 # Metaplectic Petite Unitarity Detection
 
-**Verification (22 November 2026).** The corrected deduction passed its
-focused check after the corrected original Lemma 14.8. The required
-Section 13 operator comparisons are derived in that lemma. The theta
-argument uses its ordered-coordinate conclusion, proved signed normalization,
-and an auxiliary rank chosen above the fixed parameter. The original
-orthogonal bound is not required. The precise original-form comparison
-domain of Proposition 13.21 remains unchanged.
+The proof uses the ordered coordinate bound in [Lemma 14.8](https://doi.org/10.1090/S0894-0347-06-00530-3), signed
+normalization and an auxiliary rank exceeding the given rank. The bound
+for the orthogonal group is unnecessary.
 
 Let \(G_M=\operatorname{Mp}(2n,\mathbb R)\) and
 \(G_O=O(n+1,n)\), with the choices of Section 14. Write
@@ -61,26 +57,25 @@ The family detects unitarity when, for every such constituent, this
 nonnegativity is equivalent to unitarizability. These are the original
 conditions of [[node:unitary_shimura.unitarity_detection|Definition 13.11]].
 
-Let \(\Sigma_M\) be the metaplectic petite family used in Theorem
-13.24, and let \(\Sigma_O\) be the full spherical petite family for
+Let \(\Sigma_M\) be the metaplectic petite family used in [Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3), and let \(\Sigma_O\) be the full spherical petite family for
 \(G_O\). Use the prescribed original normalized forms \(B_M\) and
-\(B_O\), with the form comparisons of Theorem 13.10. The ordinary
-operator comparisons of Corollary 13.19, the parameter comparison of
-Lemma 13.7, and the equality of irreducible Weyl supports are retained
-with precisely the hypotheses of Proposition 13.21. The assertion below
+\(B_O\), with the form comparisons of [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3). The ordinary
+operator comparisons of [Corollary 13.19](https://doi.org/10.1090/S0894-0347-06-00530-3), the parameter comparison of
+[Lemma 13.7](https://doi.org/10.1090/S0894-0347-06-00530-3), and the equality of irreducible Weyl supports are retained
+with precisely the hypotheses of [[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]]. The assertion below
 concerns their common parameter domain; it does not extend a
 real-parameter comparison to other parameters without that comparison.
 
-**Admitted prerequisites.** Theorem 13.10 gives nonnegativity of the
-normalized form of a unitary constituent. Theorem 13.23 detects
+**Admitted prerequisites.** [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) gives nonnegativity of the
+normalized form of a unitary constituent. [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] detects
 spherical unitarity on the full family \(\Sigma_O\). The factorization
 (13.12) remains the admitted prerequisite of the ordinary operator
-comparisons. The proof of Theorem 14.2 retains its existing admissions:
+comparisons. The proof of [Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3) retains its existing admissions:
 Facts 1--2, the Adams--Barbasch induction principle and joint harmonics,
 Li's stable-range and low-rank theorems, and Przebinda's character
 correspondence. No metaplectic detection assertion is admitted.
 
-**Corollary (ABPTV, Corollary 14.12, on the prescribed comparisons).**
+**Corollary (ABPTV, [Corollary 14.12](https://doi.org/10.1090/S0894-0347-06-00530-3), on the prescribed comparisons).**
 For every Hermitian constituent \(J_M(\nu)\) with the prescribed
 original normalized-form and ordinary-operator comparisons,
 \[
@@ -92,7 +87,7 @@ Consequently \(\Sigma_M\) detects pseudospherical unitarity in this
 domain.
 
 **Proof.** Suppose first that \(J_M(\nu)\) is unitarizable. The
-normalized-form implication of Theorem 13.10 makes \(B_M\)
+normalized-form implication of [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) makes \(B_M\)
 nonnegative on every compact type, hence on \(\Sigma_M\).
 
 Conversely, suppose that \(B_M\) is nonnegative on \(\Sigma_M\).
@@ -102,10 +97,10 @@ to the prescribed original forms and multiplicities. Its hypotheses
 identify the two ordinary operators with the corresponding Weyl
 products, compare their coroot parameters, and identify their sets of
 irreducible Weyl constituents. It follows that \(B_O\) is nonnegative
-on the full family \(\Sigma_O\). The admitted Theorem 13.23 implies
+on the full family \(\Sigma_O\). The admitted [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] implies
 that \(J_O(\nu)\) is unitarizable. Apply the proved
 [[node:unitary_shimura.theta_unitarity_equivalence|unitarity equivalence of Theorem 14.2]]
-using the proved Lemma 14.8, signed normalization and the auxiliary-rank
+using the proved [Lemma 14.8](https://doi.org/10.1090/S0894-0347-06-00530-3), signed normalization and the auxiliary-rank
 argument, with the agreed theta hypotheses. The result is unitarizability of
 \(J_M(\nu)\). This completes the proof. \(\square\)
 

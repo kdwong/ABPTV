@@ -1,9 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyHighestWeightOrbits
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalHodgeOperator
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
 
 /-! # Prescribed orthogonal exterior highest weights in arbitrary coordinates -/
 

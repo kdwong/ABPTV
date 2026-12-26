@@ -5,7 +5,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalReductiveTe
 
 Home node: unitary_shimura.original_reductive_test_set_geometry.
 Connectedness preserves each original simple ideal individually.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -14,7 +13,6 @@ open LieAlgebra LieModule Langlands.RootData
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -28,9 +26,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalConnectedTestSetTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option maxHeartbeats 1500000 in
 /-- An original connected compact Cartan normalizer preserves the literal

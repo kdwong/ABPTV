@@ -20,11 +20,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 section Comparison
 
-local instance distinguishedOrbitSubmoduleAddCommGroup {K W g : Type*} [Group K] [AddCommGroup W] [Module ℂ W]
-    [LieRing g] [LieAlgebra ℂ g] {ρ : Representation ℂ K W}
-    {d : g →ₗ⁅ℂ⁆ Module.End ℂ W} (P : Submodule (jointActionAlgebra ρ d) W) :
-    AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ d) P
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 /-- Every pair of simple subquotients containing the specified compact type
 is isomorphic by a map preserving the compact and Lie algebra actions.
@@ -51,8 +47,8 @@ def JointCompactTypeSubquotientsEquivalent
         ∃ F : Representation.Equiv
           (algebraActionRepresentation κ₁ (S ⧸ N))
           (algebraActionRepresentation κ₂ (S' ⧸ N')),
-          ∀ (X : g) (v : S ⧸ N), F (jointActionLieRepresentation ρ₁ d₁ (S ⧸ N) X v) =
-            jointActionLieRepresentation ρ₂ d₂ (S' ⧸ N') X (F v)
+          ∀ (X : g) (v : S ⧸ N), F (jointActionModuleLieHom ρ₁ d₁ (S ⧸ N) X v) =
+            jointActionModuleLieHom ρ₂ d₂ (S' ⧸ N') X (F v)
 
 variable {K U W₁ W₂ W₃ g : Type*} [Group K] [LieRing g] [LieAlgebra ℂ g]
   [AddCommGroup U] [Module ℂ U] [AddCommGroup W₁] [Module ℂ W₁]
@@ -87,8 +83,8 @@ theorem JointCompactTypeSubquotientsEquivalent.trans
   obtain ⟨e₁₂, he₁₂⟩ := h₁₂ S₁ N₁ S₂ N₂ hs₁ hs₂ f₁ f₂ hf₁ hf₂
   obtain ⟨e₂₃, he₂₃⟩ := h₂₃ S₂ N₂ S₃ N₃ hs₂ hs₃ f₂ f₃ hf₂ hf₃
   refine ⟨e₁₂.trans e₂₃, fun X v ↦ ?_⟩
-  change e₂₃ (e₁₂ (jointActionLieRepresentation ρ₁ d₁ (S₁ ⧸ N₁) X v)) =
-    jointActionLieRepresentation ρ₃ d₃ (S₃ ⧸ N₃) X (e₂₃ (e₁₂ v))
+  change e₂₃ (e₁₂ (jointActionModuleLieHom ρ₁ d₁ (S₁ ⧸ N₁) X v)) =
+    jointActionModuleLieHom ρ₃ d₃ (S₃ ⧸ N₃) X (e₂₃ (e₁₂ v))
   rw [he₁₂, he₂₃]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -127,8 +123,8 @@ theorem JointCompactTypeSubquotientsEquivalent.symm
   intro R₂ R₁ κ₂ κ₁ S₂ N₂ S₁ N₁ hs₂ hs₁ f₂ f₁ hf₂ hf₁
   obtain ⟨e, he⟩ := h S₁ N₁ S₂ N₂ hs₁ hs₂ f₁ f₂ hf₁ hf₂
   refine ⟨e.symm, fun X v ↦ e.injective ?_⟩
-  change e (e.symm (jointActionLieRepresentation ρ₂ d₂ (S₂ ⧸ N₂) X v)) =
-    e (jointActionLieRepresentation ρ₁ d₁ (S₁ ⧸ N₁) X (e.symm v))
+  change e (e.symm (jointActionModuleLieHom ρ₂ d₂ (S₂ ⧸ N₂) X v)) =
+    e (jointActionModuleLieHom ρ₁ d₁ (S₁ ⧸ N₁) X (e.symm v))
   rw [e.apply_symm_apply, he, e.apply_symm_apply]
 
 set_option backward.isDefEq.respectTransparency false in

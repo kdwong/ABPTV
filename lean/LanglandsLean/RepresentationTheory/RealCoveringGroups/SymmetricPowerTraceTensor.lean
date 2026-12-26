@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerBilinearForm
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerTraceForm
-import Mathlib.Algebra.Lie.Killing
 
 /-!
 # Adjoint-invariant tensors from traces

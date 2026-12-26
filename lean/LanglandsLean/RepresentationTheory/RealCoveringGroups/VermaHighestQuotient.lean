@@ -129,35 +129,4 @@ theorem exists_highest_coordinate_on_lieInduced_quotient_of_borel_lines
   change B.repr (B 0) 0 = 1
   rw [B.repr_self, Finsupp.single_eq_same]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2600000 in
-/-- The highest PBW coordinate descends through the submodule generated
-by singular vectors of strictly lower weight at the chosen Cartan
-element and takes value one on the highest vector.
-
-Blueprint: unitary_shimura.infinitesimal_character
--/
-theorem exists_highest_coordinate_on_lieInduced_quotient
-    (h b : LieSubalgebra ℂ g) (hhb : h ≤ b)
-    (d : b →ₗ⁅ℂ⁆ Module.End ℂ ℂ)
-    (χ : Module.Dual ℂ h) (hd : ∀ Y : h, d ⟨Y, hhb Y.property⟩ 1 = χ Y)
-    (p : Submodule ℂ g) (hp : IsCompl p b.toSubmodule)
-    {I J : Type*} [LinearOrder I] [LinearOrder J]
-    (bp : Module.Basis I ℂ p) (bb : Module.Basis J ℂ b)
-    (weights : I → Module.Dual ℂ h)
-    (hweights : ∀ i (Y : h), ⁅(Y : g), (bp i : g)⁆ = weights i Y • (bp i : g))
-    (H : h) (hneg : ∀ i, (weights i H).re ≤ 0)
-    {S : Type*} (w : S → compactLieInducedModule b d)
-    (δ : S → b →ₗ⁅ℂ⁆ Module.End ℂ ℂ) (ξ : S → Module.Dual ℂ h)
-    (hδ : ∀ s (Y : h), δ s ⟨Y, hhb Y.property⟩ 1 = ξ s Y)
-    (hw : ∀ s (X : b), ι (X : g) • w s = (δ s X 1) • w s)
-    (hξ : ∀ s, (ξ s H).re < (χ H).re) :
-    let N := Submodule.span U (Set.range w)
-    ∃ l : (compactLieInducedModule b d ⧸ N) →ₗ[ℂ] ℂ,
-      l (N.mkQ (compactLieInducedGenerator b d 1)) = 1 := by
-  exact exists_highest_coordinate_on_lieInduced_quotient_of_borel_lines
-    h b hhb d χ hd p hp bp bb weights hweights H hneg w (fun s ↦ ξ s H)
-    (fun s ↦ by simpa only [hδ s H] using hw s ⟨H, hhb H.property⟩)
-    (fun s X ↦ ⟨δ s X 1, hw s X⟩) hξ
-
 end Langlands.RealCoveringGroups

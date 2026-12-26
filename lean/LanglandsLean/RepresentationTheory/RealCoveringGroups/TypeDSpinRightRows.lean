@@ -20,8 +20,6 @@ attribute [local instance] LieRing.ofAssociativeRing
 set_option quotPrecheck false
 set_option Elab.async false
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 variable {n : ℕ} {L E : Type*}
   [Group L] [TopologicalSpace L] [IsTopologicalGroup L] [PathConnectedSpace L]
   [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [PathConnectedSpace E] [T2Space E]

@@ -40,25 +40,16 @@ lean:
   - Langlands.RealCoveringGroups.cartan_root_generator_eq_or_eq_neg
   - Langlands.RealCoveringGroups.exists_normalizedRootGenerator_eq_or_eq_neg_of_sl2Triple
   - Langlands.RealCoveringGroups.normalizedRootHom_H_eq_coroot
-  - Langlands.RealCoveringGroups.normalizedRootGenerator_eq_or_eq_neg
-  - Langlands.RealCoveringGroups.exists_normalizedRootHom
-  - Langlands.RealCoveringGroups.weightSpace_le_derivedSeries
   - Langlands.RealCoveringGroups.sl2_derivedSeries_one_eq_top
   - Langlands.RealCoveringGroups.sl2Hom_mem_derivedSeries
   - Langlands.RealCoveringGroups.rootSpace_le_derivedSeries
   - Langlands.RealCoveringGroups.sl2HomDerived
   - Langlands.RealCoveringGroups.sl2HomDerived_incl
-  - Langlands.RealCoveringGroups.sl2HomDerived_eq_iff
   - Langlands.RealCoveringGroups.sl2HomDerived_ne_zero_iff
   - Langlands.RealCoveringGroups.derivedLieEquiv
   - Langlands.RealCoveringGroups.derivedLieEquiv_involutive
   - Langlands.RealCoveringGroups.sl2HomDerived_cartan_iff
   - Langlands.RealCoveringGroups.isKilling_ideal_of_disjoint_center
-  - Langlands.RealCoveringGroups.derivedSeries_le_of_center_sup_eq_top
-  - Langlands.RealCoveringGroups.derivedSeries_disjoint_center_of_complemented
-  - Langlands.RealCoveringGroups.isKilling_derivedSeries_of_complemented
-  - Langlands.RealCoveringGroups.isCompl_center_derivedSeries
-  - Langlands.RealCoveringGroups.isKilling_derivedSeries
   - Langlands.RealCoveringGroups.exists_derived_cartan_root_sl2Hom
   - Langlands.RealCoveringGroups.derived_cartan_root_generator_eq_or_eq_neg
   - Langlands.RealCoveringGroups.hasCentralRadical_of_hasTrivialRadical_derivedSeries
@@ -170,6 +161,9 @@ Killing invariance implies that $C$ commutes with the adjoint action. The corres
 
 It follows that $qC=q$; centrality also gives $C(Z(L))=0$. Hence $x-Cx\in Z(L)$ and $C^2=C$. Its image $I=C(L)$ is an ideal complement of $Z(L)$. Thus $D(L)\subseteq I$ by the preceding lemma. Since $I\simeq Q$ is semisimple, it is perfect, whence $I=[I,I]\subseteq D(L)$. Therefore $I=D(L)$, and its Killing form is nondegenerate. $\square$
 
+The two assertions are [`TauCeti.isCompl_center_derivedSeries` and
+`TauCeti.isKilling_derivedSeries`](../../../../../../../lean/vendor/lie-integration/TauCeti/Algebra/Lie/Reductive/Basic.lean#L448).
+
 ## Normalization in the derived Cartan subalgebra
 
 **Theorem (derived normalization).** Let $L$ be a finite-dimensional real Lie algebra with $\operatorname{rad}(L)=Z(L)$. Put $D=D(L)$ and let $\iota:D\hookrightarrow L$ be the inclusion. Let $\mathfrak b$ be a splitting Cartan subalgebra of $D$, and let $\vartheta$ be a Lie automorphism of $L$ whose restriction $\vartheta_D$ is a Cartan involution satisfying $\vartheta_D(h)=-h$ for all $h\in\mathfrak b$.
@@ -199,3 +193,5 @@ The roots in this statement belong to the supplied Cartan subalgebra of $D$. App
 **Corollary.** Let $L$ be a finite-dimensional real Lie algebra, let $\vartheta$ be a Lie automorphism, and let $B_D$ be the intrinsic Killing form of $D=D(L)$. If $-B_D(X,\vartheta_DX)>0$ for every nonzero $X\in D$, then $\operatorname{rad}(L)=Z(L)$.
 
 **Proof.** The preceding proposition makes $B_D$ nondegenerate. Cartan's criterion gives $\operatorname{rad}(D)=0$, and the first proposition gives the conclusion. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/02_normalization/semisimple_root_normalization.md) includes supplementary proofs for this entry.

@@ -13,13 +13,7 @@ namespace Langlands.RealCoveringGroups
 
 set_option Elab.async false
 
-local instance planeConverseRealModule (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    Module ℝ T := Module.restrictScalars ℝ ℂ T
-local instance planeConverseScalarTower (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
-local instance planeConverseTensorGroup (V W : Type*)
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] :
-    AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section Rescaling
 

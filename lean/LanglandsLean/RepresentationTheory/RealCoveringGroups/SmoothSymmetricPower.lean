@@ -44,8 +44,7 @@ section Smooth
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace K] [ChartedSpace H K]
 
-local instance symPowerReal : Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance symPowerRealTower : IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 local instance symPowerModuleReal (n : ℕ) : Module ℝ (Sym[ℂ]^n V) :=
   Module.restrictScalars ℝ ℂ (Sym[ℂ]^n V)

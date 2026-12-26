@@ -19,8 +19,6 @@ lean:
   - Langlands.RealCoveringGroups.orthogonalPairingMonomialMatrix
   - Langlands.RealCoveringGroups.mul_orthogonalPairingMonomialMatrix_apply
   - Langlands.RealCoveringGroups.orthogonalPairingMatrixCentralizer_sup_borel
-  - Langlands.RealCoveringGroups.exists_orthogonalIsotropicEvenBlockLieEquiv
-  - Langlands.RealCoveringGroups.exists_orthogonalIsotropicOddBlockLieEquiv
 verification:
   alignment: pending
 ---
@@ -78,3 +76,5 @@ matrix $D$ of the first proposition. If $XP=PY$, invertibility of
 $P$ gives $XS=SX$ if and only if $YD=DY$. The spanning assertion
 therefore follows by applying the first proposition and transporting
 the two subspaces across $P$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_orthogonal_block_borel.md) includes supplementary proofs for this entry.

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealSplitConjugacy
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightTestedRootTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimultaneousCayleyCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
 
 /-!
 # Long generator-coroot comparisons in an original ideal
@@ -9,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
 Home node: unitary_shimura.original_ideal_long_coroot_comparison.
 All compact conjugating elements belong to the original connected compact
 group. Every ideal automorphism is its actual ambient adjoint restriction.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -19,7 +16,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -33,9 +29,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealLongComparisonTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
@@ -56,22 +50,7 @@ variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (hτ : ∀ α X, φ α (sl2NegativeTranspose X) = θQ (φ α X))
   (b : LieSubalgebra ℝ Q) [b.IsCartanSubalgebra]
 
-include hpf hθincl in
-private theorem commutes_of_original_ideal_adjoint
-    (k : K) (d : Q ≃ₗ⁅ℝ⁆ Q)
-    (hd : ∀ X : Q, (d X : L) = LieGroups.lieAdjoint (I := IG) (p k) (X : L))
-    (X : Q) : θQ (d X) = d (θQ X) := by
-  apply Subtype.ext
-  rw [hθincl, hd, hd]
-  change LieGroups.homLieDifferential (I := IG) (J := IG) θ.toMonoidHom
-    (LieGroups.lieAdjoint (I := IG) (p k) (X : L)) = _
-  rw [LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs]
-  change LieGroups.lieAdjoint (I := IG) (θ (p k))
-      (mulAutDifferential θ hs hi (X : L)) =
-    LieGroups.lieAdjoint (I := IG) (p k) (θQ X : L)
-  rw [hpf k, ← hθincl]
-
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 1500000 in
 include hp hρ hρi hs hi hpf hrange hCartan hθincl ha hφ he hτ in
 /-- Every original long split generator has a noncompact long imaginary
 coroot representative at the prescribed fundamental Cartan of its original ideal.
@@ -102,7 +81,7 @@ theorem exists_compact_ideal_conjugates_long_generator
   let : b₁.IsCartanSubalgebra := hb₁
   obtain ⟨k, d, hd, hdb⟩ := exists_compact_maps_ideal_fundamentalCartan
     p hp ρ hρ hρi θ hs hi hpf hrange Q θQ hCartan hθincl b₁ b hc₁ hcent
-  have hcomm := commutes_of_original_ideal_adjoint p θ hs hi hpf Q θQ hθincl k d hd
+  have hcomm := commutes_of_original_ideal_adjoint θ hs hi Q θQ hθincl (hpf k) d hd
   let dC := complexificationLieEquiv d
   let Θ := complexificationLieEquiv θQ
   let aC := complexifiedLieSubalgebra a
@@ -122,8 +101,7 @@ theorem exists_compact_ideal_conjugates_long_generator
       (hsign β (-1)).mp (by simpa only [neg_one_smul] using hNC)
   · intro γ
     obtain ⟨δ, rfl⟩ := E.indexEquiv.surjective γ
-    rw [← hlength δ, ← hlength β]
-    exact hlong δ
+    exact (hlength δ).ge.trans ((hlong δ).trans (hlength β).le)
   · exact (hcorE β).trans (congrArg dC hcor)
 
 include hp hρ hρi hs hi hpf hrange hCartan hθincl ha hφ he hτ in

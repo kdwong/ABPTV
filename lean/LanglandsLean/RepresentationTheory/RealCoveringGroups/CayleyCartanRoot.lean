@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCayleyConjugation
-import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # The imaginary coroot after a rank-one Cayley transform -/
@@ -124,77 +122,6 @@ theorem root_isImaginary_and_noncompact_of_neg_eigenvector
       (IsKilling.finrank_rootSpace_eq_one β.1 (b.isNonZero_coe_root β)) ⟨z, hz⟩
     have hz' : r • x = z := congrArg Subtype.val hr
     rw [← hz', map_smul, hθx, smul_neg]
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-/-- The Cayley transform at a split root takes its coroot to a noncompact
-imaginary coroot of the transported Cartan. The transported root is fixed
-by the Cartan involution, which negates its root space.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem exists_noncompact_imaginaryCoroot_of_cayley
-    [LieAlgebra ℚ L] [IsScalarTower ℚ ℂ L] [FiniteDimensional ℂ L] [IsKilling ℂ L]
-    (a : LieSubalgebra ℂ L) [a.IsCartanSubalgebra] (α : a.root)
-    (X Y : L)
-    (hX : X ∈ rootSpace a (α.1 : a → ℂ))
-    (hY : Y ∈ rootSpace a (-(α.1 : a → ℂ)))
-    (ht : IsSl2Triple ((IsKilling.coroot α.1 : a) : L) X Y)
-    (θ : L ≃ₗ⁅ℂ⁆ L) (ha : ∀ v : a, θ (v : L) = -(v : L))
-    (hθX : θ X = -Y) (hθY : θ Y = -X) :
-    ∃ c : L ≃ₗ⁅ℂ⁆ L, let b := a.map c.toLieHom
-      ∃ hb : b.IsCartanSubalgebra, letI := hb
-        ∃ β : b.root,
-          (∀ v : a, β.1 (a.equivMapOfInjective (f := c.toLieHom) c.injective v) = α.1 v) ∧
-          ((IsKilling.coroot β.1 : b) : L) = Complex.I • (X - Y) ∧
-          (∀ z : b, ∃ z' : b, θ (z : L) = (z' : L) ∧ β.1 z' = β.1 z) ∧
-          (∀ z ∈ rootSpace b (β.1 : b → ℂ), θ z = -z) := by
-  let h : a := IsKilling.coroot α.1
-  have hα : (α.1 : a → ℂ) ≠ 0 := a.isNonZero_coe_root α
-  obtain ⟨c, hcH, hcX, hcfix⟩ := exists_lieEquiv_cayley_of_sl2Triple X Y (h : L)
-    (LieAlgebra.isNilpotent_ad_of_mem_rootSpace a hα hX)
-    (LieAlgebra.isNilpotent_ad_of_mem_rootSpace a (neg_ne_zero.mpr hα) hY)
-    (ht.lie_h_e_smul ℂ) (by simpa only [neg_smul] using ht.lie_lie_smul_f ℂ) ht.lie_e_f
-  let b := a.map c.toLieHom
-  let hb : b.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv a c
-  let e := a.equivMapOfInjective (f := c.toLieHom) c.injective
-  obtain ⟨β, hβ, hcoroot, hx⟩ := exists_transported_root_of_sl2Triple a α X Y hX hY ht c
-  have hxne : c X ≠ 0 := fun hz ↦ ht.e_ne_zero (c.injective (hz.trans c.map_zero.symm))
-  have hcH' : θ (c (h : L)) = c (h : L) := by
-    rw [hcH, map_smul, map_sub, hθX, hθY, neg_sub_neg]
-  have hcX' : θ (c X) = -c X := by
-    rw [hcX, map_add, map_add, map_smul, ha h, hθX, hθY]
-    rw [smul_neg]
-    abel
-  have hStable (z : b) : θ (z : L) ∈ b := by
-    obtain ⟨v, rfl⟩ := e.surjective z
-    have hh : α.1 h = 2 := IsKilling.root_apply_coroot hα
-    let t := α.1 v / 2
-    let u : a := v - t • h
-    have huv : α.1 u = 0 := by
-      change (α.1 : a →ₗ[ℂ] ℂ) (v - t • h) = 0
-      rw [map_sub, map_smul, smul_eq_mul, show (α.1 : a →ₗ[ℂ] ℂ) h = 2 from hh]
-      change α.1 v - t * 2 = 0
-      dsimp only [t]
-      ring
-    have hfix : c (u : L) = u := by
-      apply hcfix
-      · have huX : ⁅(u : L), X⁆ = α.1 u • X := IsKilling.lie_eq_smul_of_mem_rootSpace hX u
-        rw [← lie_skew, huX, huv, zero_smul, neg_zero]
-      · have huY : ⁅(u : L), Y⁆ = (-α.1 u) • Y := IsKilling.lie_eq_smul_of_mem_rootSpace hY u
-        rw [← lie_skew, huY]
-        rw [huv, neg_zero, zero_smul, neg_zero]
-    have hv : v = u + t • h := (sub_add_cancel _ _).symm
-    have hz : θ (c (v : L)) = c ((-u + t • h : a) : L) := by
-      rw [congrArg (fun w : a ↦ (w : L)) hv]
-      change θ (c ((u : L) + t • (h : L))) = c (-(u : L) + t • (h : L))
-      rw [map_add, map_smul, hfix, map_add, map_smul, ha u, hcH', map_add, map_neg, map_smul, hfix]
-    change θ (c (v : L)) ∈ b
-    rw [hz]
-    exact (e (-u + t • h)).property
-  obtain ⟨hImag, hNC⟩ := root_isImaginary_and_noncompact_of_neg_eigenvector
-    b β (c X) hx hxne θ hStable hcX'
-  exact ⟨c, hb, β, hβ, hcoroot.trans hcH, hImag, hNC⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- For a root of maximal length, the adjoint eigenspace at its coroot for
@@ -516,7 +443,6 @@ theorem opposite_root_is_noncompact_of_imaginary_noncompact
   rw [hNC e he, hfix f (hmem f hf), map_neg, LinearMap.neg_apply] at h
   apply hB
   linear_combination -(1 / 2 : ℂ) * h
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A root space whose functional takes the value four on a coroot is zero.

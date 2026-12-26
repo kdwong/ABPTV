@@ -21,8 +21,8 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth RealGroupPoints.charts RealGroupPoints.lieGroup
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted originalCompactComponentsLieGroup
   RealGroupPoints.topologicalGroup
 
 set_option backward.isDefEq.respectTransparency false in

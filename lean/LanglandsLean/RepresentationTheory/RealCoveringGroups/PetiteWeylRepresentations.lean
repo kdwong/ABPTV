@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.RootSystem.Base
 import Mathlib.LinearAlgebra.RootSystem.Finite.G2
-import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RepresentationTheory.Intertwining
 import Mathlib.Data.Complex.Basic

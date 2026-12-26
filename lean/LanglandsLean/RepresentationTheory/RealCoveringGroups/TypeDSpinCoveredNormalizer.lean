@@ -175,18 +175,4 @@ def typeDSpinCoveredCartanEquiv
   exact (MulEquiv.subgroupCongr (inf_comm Pre[C,A] Pre[C,K])).trans
     ((normalizerCartanIntersectionEquiv Pre[C,A] Pre[C,K]).symm.trans t)
 
-theorem typeDSpinCoveredCartanEquiv_compact
-    (C : AlgebraicDoubleCover G E) (A K : Subgroup G)
-    (CL : AlgebraicDoubleCover SO L) (CR : AlgebraicDoubleCover SO R)
-    (e : L × R ≃* C.preimage K) (f : G →* Mˣ)
-    (hmem : ∀ g : G, g ∈ A ↔ (f g : M) ∈ orthogonalSplitCartanMatrices J₀)
-    (hdir : ∀ t : J → ℝ, ∃ g : A,
-      (f g.val : M).toBlocks₁₂ = orthogonalProductSplitDiagonal J₀ t)
-    (hK : ∀ g : L × R, (f (C.proj (e g).val) : M) =
-      orthogonalProductBlockMatrix ((CL.proj.prodMap CR.proj) g))
-
-    (g : (Pre[C,A] ⊓ Pre[C,K] : Subgroup E)) :
-    (typeDSpinCoveredCartanEquiv C A K CL CR e f hmem hdir hK g).val.val =
-      e.symm (Subgroup.inclusion (inf_le_right : Pre[C,A] ⊓ Pre[C,K] ≤ Pre[C,K]) g) := rfl
-
 end Langlands.RealCoveringGroups

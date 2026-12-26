@@ -19,7 +19,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactA2Level
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearPetiteRotation
   declarations:
-  - Langlands.RealCoveringGroups.compactA2_double_brackets_of_serre
   - Langlands.RealCoveringGroups.eq_zero_of_compactA2_squared_eigenvalues
   - Langlands.RealCoveringGroups.imaginaryDifferential_sq_apply_of_quarterRotation_neg
   - Langlands.RealCoveringGroups.eq_zero_of_compactA2_quarterRotations_neg
@@ -51,3 +50,5 @@ The left side lies in the zero eigenspace of $A$, so $Av=0$. Together with $A^2v
 **Proof.** The Jacobi identity gives $[f,[e,u]]=u$ and $[e,[f,v]]=v$. The vanishing relations give $[X,Y]=[e,u]+[f,v]$. Bracketing this equality with $X$ gives $-u+v=-Y$. Interchanging the pairs gives $[Y,[Y,X]]=-X$, and skew-symmetry gives the second identity. $\square$
 
 **Remark.** The application to the original compact normalizer requires identification of these Lie algebra elements and their quarter rotations with the prescribed root vectors and representatives.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactA2Level.lean#L46) includes supplementary proofs for this entry.

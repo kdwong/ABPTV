@@ -1,11 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowPolytabloids
 import Mathlib.Algebra.Pointwise.Stabilizer
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.Fintype.Perm
-import Mathlib.GroupTheory.Perm.Support
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # The three-coordinate sign condition for symmetric groups
@@ -36,10 +30,6 @@ omit [DecidableEq ι] in
 private theorem perm_rep_mul (p q : Perm ι) (v : V) :
     ρ (p * q) v = ρ p (ρ q v) := by rw [map_mul, Module.End.mul_apply]
 
-private theorem swap_conjugate_mul (p : Perm ι) (a b : ι) :
-    p * swap a b = swap (p a) (p b) * p :=
-  mul_swap_eq_swap_mul p a b
-
 /-- On the negative eigenspace of one transposition, the sum of the two
 other transpositions on the same triple acts by the identity. -/
 theorem ExcludesTripleSign.swap_add_swap (h : ExcludesTripleSign ρ)
@@ -51,13 +41,13 @@ theorem ExcludesTripleSign.swap_add_swap (h : ExcludesTripleSign ρ)
   let r := swap b c
   have hs : s * t = r * s := by
     dsimp [s, t, r]
-    rw [swap_conjugate_mul, swap_apply_left, swap_apply_of_ne_of_ne hac.symm hbc.symm]
+    rw [mul_swap_eq_swap_mul, swap_apply_left, swap_apply_of_ne_of_ne hac.symm hbc.symm]
   have hr : s * r = t * s := by
     dsimp [s, t, r]
-    rw [swap_conjugate_mul, swap_apply_right, swap_apply_of_ne_of_ne hac.symm hbc.symm]
+    rw [mul_swap_eq_swap_mul, swap_apply_right, swap_apply_of_ne_of_ne hac.symm hbc.symm]
   have ht : t * r = r * s := by
     dsimp [s, t, r]
-    rw [swap_conjugate_mul, swap_apply_of_ne_of_ne hab.symm hbc, swap_apply_right, swap_comm b a]
+    rw [mul_swap_eq_swap_mul, swap_apply_of_ne_of_ne hab.symm hbc, swap_apply_right, swap_comm b a]
     exact hs
   have hss : t * t = 1 := swap_mul_self a c
   let w := v - (ρ t v + ρ r v)
@@ -126,7 +116,7 @@ private theorem positive_swap_coefficient (h : ExcludesTripleSign ρ)
     (L : V →ₗ[ℂ] ℂ) (hL : ∀ z, L (ρ (swap a b) z) = -L z) :
     L (ρ (swap a c) w) = L w / 2 := by
   have he : swap a b * swap a c = swap b c * swap a b := by
-    rw [swap_conjugate_mul, swap_apply_left, swap_apply_of_ne_of_ne hac.symm hbc.symm]
+    rw [mul_swap_eq_swap_mul, swap_apply_left, swap_apply_of_ne_of_ne hac.symm hbc.symm]
   have he' := congrArg (fun p ↦ L (ρ p w)) he
   simp only [perm_rep_mul, hL, hw, map_neg, neg_inj] at he'
   have hsum := congrArg L (h.swap_add_swap hab hac hbc hw)
@@ -203,7 +193,7 @@ private theorem disjointSwap_fixed_of_maximal {k : ℕ} (p : Fin k × Bool ↪ �
     change ρ t w = -w
     have hc : t * swap a b = swap a b * t := by
       dsimp [t]
-      rw [swap_conjugate_mul, swap_apply_of_ne_of_ne (fun he ↦ ha ⟨_, he.symm⟩)
+      rw [mul_swap_eq_swap_mul, swap_apply_of_ne_of_ne (fun he ↦ ha ⟨_, he.symm⟩)
         (fun he ↦ ha ⟨_, he.symm⟩), swap_apply_of_ne_of_ne (fun he ↦ hb ⟨_, he.symm⟩)
         (fun he ↦ hb ⟨_, he.symm⟩)]
     dsimp [w]
@@ -248,7 +238,7 @@ private theorem permutation_fixed_of_fixed_pairs {k : ℕ} (p : Fin k × Bool �
       rw [hg, swap_apply_of_ne_of_ne (fun he ↦ h₁ ⟨j, he⟩) (fun he ↦ h₂ ⟨j, he⟩)]
     have hqcard : q.support.card < n := hn ▸ Finset.card_lt_card (swap_mul_support_ssubset g i hi)
     have he : g * swap i (g⁻¹ i) = q := by
-      rw [swap_conjugate_mul, show g (g⁻¹ i) = i from g.apply_symm_apply i, swap_comm (g i) i]
+      rw [mul_swap_eq_swap_mul, show g (g⁻¹ i) = i from g.apply_symm_apply i, swap_comm (g i) i]
     have hne : i ≠ g⁻¹ i := fun e ↦ hi ((congrArg g e).trans (g.apply_symm_apply i))
     have hs := disjointSwap_fixed_of_maximal p hv hmax hne h₁ h₃
     calc
@@ -302,7 +292,7 @@ private theorem positive_of_fix_secondEndpoints (h : ExcludesTripleSign ρ)
         simp at this
     have hqa : q a = a := swap_apply_right a x
     have hqs : swap a b * q = q * swap a b := by
-      rw [swap_conjugate_mul, hqa, hq j]
+      rw [mul_swap_eq_swap_mul, hqa, hq j]
     have hw : ρ (swap a b) (ρ q v) = -(ρ q v) := by
       rw [← perm_rep_mul, hqs, perm_rep_mul, hv j, map_neg]
     have hqpos := ih q.support.card (hn ▸ Finset.card_lt_card (swap_mul_support_ssubset g a hj))

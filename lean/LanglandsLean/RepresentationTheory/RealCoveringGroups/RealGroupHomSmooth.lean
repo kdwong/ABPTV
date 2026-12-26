@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsAtlas
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 
 /-!
 # Smoothness of homomorphisms on real points
@@ -17,23 +17,23 @@ namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
-local instance groupHomOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance groupHomGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
-local instance groupHomTopology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
-local instance groupHomSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
+
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
-local instance groupHomCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Model Q) (pt ⟶ Q.X) := realPointsChartedSpace Q.X.left
 
-
-/-- The homomorphism on real points induced by a morphism of real algebraic groups,
-obtained by evaluating the group-valued Yoneda functor at the real point.
-This auxiliary notation is deliberately unmarked. -/
+/-- The homomorphism induced on real points by a morphism of real algebraic groups. -/
 abbrev realGroupHom {H G : Grp (Over S)} (f : H ⟶ G) :
     (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
+
+theorem realGroupHom_comp {A B C : Grp (Over S)}
+    (f : A ⟶ B) (g : B ⟶ C) :
+    (realGroupHom g).comp (realGroupHom f) = realGroupHom (f ≫ g) := by
+  apply MonoidHom.ext
+  intro x
+  change (x ≫ f.hom.hom) ≫ g.hom.hom = x ≫ (f ≫ g).hom.hom
+  rw [Category.assoc, Grp.comp_hom_hom]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in

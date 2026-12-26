@@ -11,12 +11,6 @@ uses:
 - linear_algebraic_groups.linear_algebraic_groups
 - affine_group_schemes.multiplicative_group_scheme
 - affine_group_schemes.base_change
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.Torus
-  declarations:
-  - Langlands.Tori.IsTorusAlgebra
-  - Langlands.Tori.isTorusAlgebra_iff_gm_pow
 source:
   spans:
   - artifact: springer-linear-algebraic-groups
@@ -30,7 +24,6 @@ source:
 verification:
   definition: accepted
   proof: not_applicable
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the definition stated over an arbitrary field using the separable closure, without perfectness or characteristic assumptions?"
@@ -81,3 +74,5 @@ connectedness hold because both can be checked after base change to
 commutativity holds because \(T(k_s) \subseteq T(k_s)\) is the group
 \((k_s^\times)^n\) under the defining isomorphism and \(T(k_s)\) is
 schematically dense in the smooth \(k_s\)-group \(T_{k_s}\).
+
+The earlier edition records the related statements in [Torus.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean). The statement `isTorusAlgebra_iff_gm_pow` is unproved there.

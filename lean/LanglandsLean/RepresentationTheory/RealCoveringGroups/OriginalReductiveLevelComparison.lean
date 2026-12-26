@@ -5,7 +5,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalDerivedComp
 
 Home node: unitary_shimura.original_reductive_level_comparison.
 Both directions use the literal original coroot union and unchanged normalized family.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -14,7 +13,6 @@ open LieAlgebra LieModule Langlands.RootData
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -28,9 +26,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalReductiveComparisonTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
   (p : K →* G) (hp : ContMDiff IK IG ∞ p)
@@ -81,7 +77,7 @@ theorem original_reductive_levelCorootSet_comparisons :
   let aD := a.comap D.incl
   let : aD.IsCartanSubalgebra := isCartanSubalgebra_comap_derivedSeries a
   let : IsTriangularizable ℝ aD D := isTriangularizable_comap_ideal a D
-  obtain ⟨q, hq⟩ := exists_rootEquiv_derivedCartan_of_hasCentralRadical a
+  obtain ⟨q, hq⟩ := CartanRestriction.root_restriction_equiv a
   have hcomponents := original_derived_component_levelCorootSet_comparisons
     (EG := EG) (HG := HG) (G := G) (EK := EK) (HK := HK) (K := K) (A := A)
     (IG := IG) (IK := IK)

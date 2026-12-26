@@ -2,7 +2,7 @@
 id: unitary_shimura.type_a_even_grassmann_multiplicity_one
 title: Multiplicity one for the even-dimensional special orthogonal Grassmannian
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,14 +10,6 @@ uses:
 - unitary_shimura.type_a_even_grassmann_matrix_highest_weight
 - unitary_shimura.type_a_orthogonal_block_exponential
 - unitary_shimura.compact_coinduction_exactness
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
-  declarations:
-  - Langlands.RealCoveringGroups.finrank_typeAEvenGrassmannIntertwiningMap_le_one
-verification:
-  alignment: pending
 ---
 
 # Multiplicity one for the even-dimensional special orthogonal Grassmannian
@@ -38,3 +30,5 @@ at the identity identifies an equivariant map with a block-invariant
 functional. Hence evaluation of the map at $v$ and at the identity
 is an injection into $\mathbb C$. If there is no nonzero equivariant
 map, the multiplicity space is zero. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAHighestWeightPairing.lean#L391) contains the formal proof of this independent result.

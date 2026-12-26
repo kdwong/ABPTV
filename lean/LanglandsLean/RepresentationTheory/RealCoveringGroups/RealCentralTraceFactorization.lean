@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralTraceSeparation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInfinitesimalTrace
-import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Real trace factorization with the full original centre

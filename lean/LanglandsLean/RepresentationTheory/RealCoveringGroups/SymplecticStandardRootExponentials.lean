@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticShortRootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixRootVectors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-!
 # The exponential of a standard symplectic root rotation

@@ -4,8 +4,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-! # Diagonal sign invariants in the tensor square of an exterior power
 
@@ -264,13 +262,17 @@ local notation "W[" k "]" => (⋀[ℂ]^k (ι → ℂ))
 local notation "e[" k "]" => Basis.exteriorPower k (Pi.basisFun ℂ ι)
 local notation "b[" k "]" => Basis.tensorProduct e[k] e[k]
 
-private def signCast (u : ℤˣ) : ℂ := ((u : ℤ) : ℂ)
+/-- The character of the integral units taking each sign to the same complex number. -/
+def complexSign : ℤˣ →* ℂ where
+  toFun d := ((d : ℤ) : ℂ)
+  map_one' := by norm_num
+  map_mul' d c := by simp
 
-private theorem signCast_eq_one_iff (u : ℤˣ) : signCast u = 1 ↔ u = 1 := by
-  rcases Int.units_eq_one_or u with rfl | rfl <;> norm_num [signCast]
+theorem complexSign_eq_one_iff (d : ℤˣ) : complexSign d = 1 ↔ d = 1 := by
+  rcases Int.units_eq_one_or d with rfl | rfl <;> norm_num [complexSign]
 
-private theorem signCast_mul (u v : ℤˣ) : signCast (u * v) = signCast u * signCast v := by
-  simp [signCast]
+theorem complexSign_sq (d : ℤˣ) : complexSign d * complexSign d = 1 := by
+  rcases Int.units_eq_one_or d with rfl | rfl <;> norm_num [complexSign]
 
 theorem exteriorPower_diagonal_basis (k : ℕ) (d : ι → ℂ)
     (S : powersetCard ι k) :
@@ -299,18 +301,13 @@ private theorem exteriorTensor_diagonal_basis (r s : ℕ) (d : ι → ℤˣ)
     let A := (Matrix.diagonal (fun i ↦ ((d i : ℤ) : ℂ))).toLin'
     TensorProduct.map (exteriorPower.map r A) (exteriorPower.map s A)
         (Basis.tensorProduct e[r] e[s] p) =
-      signCast ((∏ i ∈ p.1.val, d i) * (∏ i ∈ p.2.val, d i)) •
+      complexSign ((∏ i ∈ p.1.val, d i) * (∏ i ∈ p.2.val, d i)) •
         Basis.tensorProduct e[r] e[s] p := by
-  let c : ℤˣ →* ℂ :=
-    { toFun := signCast
-      map_one' := by simp [signCast]
-      map_mul' := signCast_mul }
   dsimp only
   simp only [Basis.tensorProduct_apply', TensorProduct.map_tmul, exteriorPower_diagonal_basis,
     TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul]
-  have hχ : signCast ((∏ i ∈ p.1.val, d i) * (∏ i ∈ p.2.val, d i)) =
+  have hχ : complexSign ((∏ i ∈ p.1.val, d i) * (∏ i ∈ p.2.val, d i)) =
       (∏ i ∈ p.1.val, ((d i : ℤ) : ℂ)) * (∏ i ∈ p.2.val, ((d i : ℤ) : ℂ)) := by
-    change c (_ * _) = _
     rw [map_mul, map_prod, map_prod]
     rfl
   rw [hχ]
@@ -353,14 +350,14 @@ theorem exteriorTensor_fixed_diagonal_signs_iff_of_degrees (r s : ℕ) (x : W[r]
     have heq : TensorProduct.map (exteriorPower.map r A) (exteriorPower.map s A) x = x := h d hd
     change b.repr (TensorProduct.map (exteriorPower.map r A) (exteriorPower.map s A) x) p = _ at he
     rw [heq] at he
-    exact (signCast_eq_one_iff _).mp (mul_right_cancel₀ hp (he.symm.trans (one_mul _).symm))
+    exact (complexSign_eq_one_iff _).mp (mul_right_cancel₀ hp (he.symm.trans (one_mul _).symm))
   · intro h d hd
     apply b.repr.injective
     ext p
     rw [hcoord]
     by_cases hp : b.repr x p = 0
     · rw [hp, mul_zero]
-    · rw [(signCast_eq_one_iff _).mpr
+    · rw [(complexSign_eq_one_iff _).mpr
         ((prod_even_signs_mul_prod_eq_one_iff _ _).mpr (h p hp) d hd), one_mul]
 
 /-- The determinant-one sign criterion in equal exterior degrees. -/
@@ -371,7 +368,6 @@ theorem exteriorTensor_fixed_diagonal_signs_iff (k : ℕ) (x : W[k] ⊗[ℂ] W[k
     ∀ p : powersetCard ι k × powersetCard ι k, b[k].repr x p ≠ 0 →
       p.1.val = p.2.val ∨ p.2.val = p.1.valᶜ :=
   exteriorTensor_fixed_diagonal_signs_iff_of_degrees k k x
-
 
 /-- Nonzero determinant-one sign invariants in two exterior degrees at
 most half the dimension force equality of the two degrees.
@@ -431,15 +427,15 @@ theorem exteriorTensor_fixed_all_diagonal_signs_iff (k : ℕ) (x : W[k] ⊗[ℂ]
         exact Pi.mulSingle_eq_of_ne hji _
     have he := hcoord (Pi.mulSingle i (-1 : ℤˣ)) p
     rw [h _, hprod, hprod] at he
-    have hχ : signCast ((if i ∈ p.1.val then -1 else 1) *
+    have hχ : complexSign ((if i ∈ p.1.val then -1 else 1) *
         (if i ∈ p.2.val then -1 else 1)) = 1 :=
       mul_right_cancel₀ hp (he.symm.trans (one_mul _).symm)
     by_cases h₁ : i ∈ p.1.val <;> by_cases h₂ : i ∈ p.2.val
     · exact iff_of_true h₁ h₂
     · exfalso
-      norm_num [h₁, h₂, signCast] at hχ
+      norm_num [h₁, h₂, complexSign] at hχ
     · exfalso
-      norm_num [h₁, h₂, signCast] at hχ
+      norm_num [h₁, h₂, complexSign] at hχ
     · exact iff_of_false h₁ h₂
   · intro h d
     apply b[k].repr.injective
@@ -452,7 +448,7 @@ theorem exteriorTensor_fixed_all_diagonal_signs_iff (k : ℕ) (x : W[k] ⊗[ℂ]
         apply Finset.prod_eq_one
         intro i _
         rcases Int.units_eq_one_or (d i) with hi | hi <;> simp [hi]
-      rw [← h p hp, hsq, (signCast_eq_one_iff 1).mpr rfl, one_mul]
+      rw [← h p hp, hsq, (complexSign_eq_one_iff 1).mpr rfl, one_mul]
 
 /-- The fixed vectors of the compact centralizer of the standard positive split
 torus have support on equal or complementary exterior basis indices.
@@ -583,9 +579,7 @@ theorem exteriorPower_signedPermutation_basis (k : ℕ) (σ : Equiv.Perm ι)
     apply Finset.prod_eq_one
     intro i _
     rcases Int.units_eq_one_or (d i) with h | h <;> norm_num [h]
-  have hsq : signCast ε * signCast ε = 1 := by
-    rcases Int.units_eq_one_or ε with h | h <;> norm_num [h, signCast]
-  exact ⟨c * signCast ε, by rw [mul_mul_mul_comm, hc, hsq, one_mul], hε⟩
+  exact ⟨c * complexSign ε, by rw [mul_mul_mul_comm, hc, complexSign_sq, one_mul], hε⟩
 
 omit [DecidableEq ι] in
 /-- On the diagonal exterior tensors a signed permutation acts by permuting
@@ -602,29 +596,5 @@ theorem exteriorTensor_signedPermutation_diagonal (k : ℕ) (σ : Equiv.Perm ι)
   obtain ⟨c, hc, he⟩ := exteriorPower_signedPermutation_basis k σ d A hA S
   simp only [Basis.tensorProduct_apply', TensorProduct.map_tmul, he,
     TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul, hc, one_smul]
-
-/-- The actual orthogonal normalizer acts on diagonal exterior tensors by
-the permutation determined by the nonzero entries of its columns.
-
-Blueprint: unitary_shimura.exterior_tensor_sign_invariants
--/
-theorem exteriorTensor_normalizer_diagonal (g : Matrix ι ι ℝ)
-    (hg : g ∈ Matrix.orthogonalGroup ι ℝ)
-    (hn : ∀ a : ι → ℝ, (∀ i, 0 < a i) → (∏ i, a i) = 1 →
-      ∃ b : ι → ℝ, (∀ i, 0 < b i) ∧ (∏ i, b i) = 1 ∧
-        Matrix.diagonal a * g = g * Matrix.diagonal b) :
-    ∃ σ : Equiv.Perm ι, ∀ (k : ℕ) (S : powersetCard ι k),
-      let A := exteriorPower.map k (g.map (algebraMap ℝ ℂ)).toLin'
-      TensorProduct.map A A (b[k] (S, S)) =
-        b[k] (powersetCard.map k σ.toEmbedding S, powersetCard.map k σ.toEmbedding S) := by
-  obtain ⟨σ, d, hd⟩ := (orthogonal_normalizes_positive_diagonal_iff g hg).mp hn
-  refine ⟨σ, fun k S ↦ exteriorTensor_signedPermutation_diagonal k σ d _ ?_ S⟩
-  intro i
-  ext j
-  rw [Matrix.toLin'_apply, Pi.basisFun_apply, Matrix.mulVec_single_one, Matrix.col_apply,
-    Matrix.map_apply, hd, Pi.smul_apply, Pi.basisFun_apply, Pi.single_apply]
-  by_cases h : j = σ i
-  · simp [h]
-  · simp [h]
 
 end Langlands.RealCoveringGroups

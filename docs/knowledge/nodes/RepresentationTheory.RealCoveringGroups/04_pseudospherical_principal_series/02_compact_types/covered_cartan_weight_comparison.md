@@ -2,7 +2,7 @@
 id: unitary_shimura.covered_cartan_weight_comparison
 title: Cartan weight comparison in the original double cover
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -12,16 +12,9 @@ uses:
   - unitary_shimura.covering_subgroups
   - unitary_shimura.normalized_root_rotations
   - unitary_shimura.integrated_root_rotation_periods
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredCartanWeightComparison
-  declarations:
-    - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_weight_bounds_of_cover_comparisons
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Cartan weight comparison in the original double cover
@@ -102,3 +95,5 @@ applied to the prescribed \(r_j\) gives
 \(\gamma_j(4\pi)=1\). The half-integrality assertion of the same
 weight-spectrum theorem then applies to every \(X\in D_K\).
 This proves all the assertions. \(\square\)
+
+The earlier Lean edition contains the proof in [`CoveredCartanWeightComparison.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveredCartanWeightComparison.lean#L51).

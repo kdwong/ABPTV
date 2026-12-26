@@ -132,30 +132,6 @@ theorem normalized_form_nonnegative_on_trivial_isotypic
   simpa only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
     using mul_nonneg (Complex.normSq_nonneg a) hpos.le
 
-/-- The trivial type may be omitted from any testing family when the
-form is normalized to be positive on the spherical line.
-
-Blueprint: unitary_shimura.spherical_petite_compact_exhaustion
--/
-theorem nonnegative_family_iff_away_from_trivial
-    {K V : Type*} [Group K] [AddCommGroup V] [Module ℂ V]
-    (F : Set (FDRep ℂ K)) (π : Representation ℂ K V)
-    (hsph : Module.finrank ℂ π.invariants = 1) (v : π.invariants) (hv : v ≠ 0)
-    (B : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) (hpos : 0 < (B (v : V) (v : V)).re) :
-    IsNonnegativeOnCompactFamily F π B ↔ IsNonnegativeOnCompactFamily
-      {τ | τ ∈ F ∧ ¬Nonempty (Representation.Equiv τ.ρ
-        (Representation.trivial ℂ K ℂ))} π B := by
-  classical
-  constructor
-  · intro h τ hτ
-    exact h τ hτ.1
-  · intro h τ hτ x hx
-    by_cases ht : Nonempty (Representation.Equiv τ.ρ (Representation.trivial ℂ K ℂ))
-    · obtain ⟨e⟩ := ht
-      rw [iSup_intertwining_range_eq_of_equiv π e] at hx
-      exact normalized_form_nonnegative_on_trivial_isotypic π hsph v hv B hpos x hx
-    · exact h τ ⟨hτ, ht⟩ x hx
-
 /-- Detection on the full petite family implies detection on a family
 which exhausts it up to compact isomorphism and the trivial type.
 

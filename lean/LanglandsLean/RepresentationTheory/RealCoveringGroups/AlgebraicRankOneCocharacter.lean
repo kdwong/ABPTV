@@ -1,10 +1,7 @@
 import LanglandsLean.AlgebraicGroups.Tori.GeneralLinearWeightCocharacter
-import LanglandsLean.AlgebraicGroups.Tori.RealUnitExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2RepresentationPeriod
-import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # Algebraicity of the diagonal direction of a rank-one representation
@@ -102,13 +99,11 @@ section MatrixSubgroup
 variable (A : Scheme) [A.Over (Spec R)] [GrpObj (A.asOver (Spec R))] [IsAffine A]
 
 local notation "T" => Grp.mk (A.asOver (Spec R))
-local instance : TopologicalSpace (points ℝ A ℝ) := realPointsTopology A
-local instance : T2Space (points ℝ A ℝ) := realPoints_t2Space A
+attribute [local instance] realPointsTopology realPoints_t2Space
 
 variable {EA HA : Type*} [NormedAddCommGroup EA] [NormedSpace ℝ EA]
   [FiniteDimensional ℝ EA] [TopologicalSpace HA] {I : ModelWithCorners ℝ EA HA}
   [I.Boundaryless] [ChartedSpace HA (points ℝ A ℝ)] [LieGroup I ∞ (points ℝ A ℝ)]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If a tangent vector of a closed algebraic matrix subgroup is the diagonal
@@ -130,7 +125,6 @@ theorem exists_cocharacter_of_rankOne_diagonal
   let r : points ℝ A ℝ →* Mˣ := generalLinearRealPointHom A n i
   have hr : ContMDiff I 𝓘(ℝ, M) ∞ r := TauCeti.Lie.contMDiff_of_continuous_monoidHom r
     (continuous_generalLinearRealPointHom A n i)
-  let expUnit (t : ℝ) := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
   obtain ⟨c, hc⟩ := exists_generalLinear_cocharacter_of_rankOne n ρ
   have hmat (t : ℝ) : (r (lieGroupExp (I := I) (t • H)) : M) =
       NormedSpace.exp (t • ρ sl2H) := by
@@ -143,13 +137,8 @@ theorem exists_cocharacter_of_rankOne_diagonal
       simpa only [Grp.id_hom_hom, Category.comp_id] using
         (gmRealPoint_characterRealUnit (𝟙 (𝔾ₘ R)) p)
     let t := Real.log ((u ^ 2 : ℝˣ) : ℝ)
-    have he : expUnit t = u ^ 2 := by
-      apply Units.ext
-      change Real.exp t = ((u ^ 2 : ℝˣ) : ℝ)
-      apply Real.exp_log
-      rw [Units.val_pow_eq_pow_val]
-      exact sq_pos_of_ne_zero u.ne_zero
-    have hp : gmRealPoint (expUnit t) = p ^ 2 := by
+    have he : positiveUnit t = u ^ 2 := positiveUnit_log_sq u
+    have hp : gmRealPoint (positiveUnit t) = p ^ 2 := by
       let : Group (S ⟶ multiplicativeGroup R) := ((yonedaGrp.obj (𝔾ₘ R)).obj (Opposite.op S)).str
       rw [he]
       change gmRealPointHom (u ^ 2) = p ^ 2
@@ -166,18 +155,18 @@ theorem exists_cocharacter_of_rankOne_diagonal
   obtain ⟨d, hd⟩ := exists_groupHom_factor_of_comp_squareRealPoints (𝔾ₘ R) hGm i c hsquares
   have hd' : d.hom.hom ≫ i.hom.hom = c.hom.hom :=
     congrArg (fun f : 𝔾ₘ R ⟶ TauCeti.GeneralLinear.groupScheme ℝ n ↦ f.hom.hom) hd
-  have hcurve (t : ℝ) : cocharacterRealMap d (expUnit t) = lieGroupExp (I := I) (t • H) := by
+  have hcurve (t : ℝ) : cocharacterRealMap d (positiveUnit t) = lieGroupExp (I := I) (t • H) := by
     apply injective_generalLinearRealPointHom A n i
     apply Units.ext
     change (TauCeti.GeneralLinear.schemePointsMulEquiv n ℝ
-      ((gmRealPoint (expUnit t) ≫ d.hom.hom) ≫ i.hom.hom) : M) = (r (lieGroupExp (I := I) (t • H)) : M)
+      ((gmRealPoint (positiveUnit t) ≫ d.hom.hom) ≫ i.hom.hom) : M) = (r (lieGroupExp (I := I) (t • H)) : M)
     rw [Category.assoc, hd']
     exact (hc t).trans (hmat t).symm
   refine ⟨d, ?_⟩
   have hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ (cocharacterRealMap d) := contMDiff_cocharacterRealMap A d
   exact (mfderiv_comp_real_exp_unit_zero (cocharacterRealMap d) hs).symm.trans (by
     change @Eq EA
-      (mfderiv 𝓘(ℝ, ℝ) I (fun t : ℝ ↦ cocharacterRealMap d (expUnit t)) 0 (1 : ℝ)) H
+      (mfderiv 𝓘(ℝ, ℝ) I (fun t : ℝ ↦ cocharacterRealMap d (positiveUnit t)) 0 (1 : ℝ)) H
     rw [funext hcurve]
     exact mfderiv_lieGroupExp_smul_zero H)
 
@@ -193,17 +182,13 @@ variable (A : Scheme) [A.Over (Spec R)] [GrpObj (A.asOver (Spec R))] [IsAffine A
 local notation "T" => Grp.mk (A.asOver (Spec R))
 local notation "IA" => 𝓘(ℝ, Fin (realPointsDimension A) → ℝ)
 
-local instance : TopologicalSpace (points ℝ A ℝ) := realPointsTopology A
-local instance : ChartedSpace (Fin (realPointsDimension A) → ℝ) (points ℝ A ℝ) :=
-  realPointsChartedSpace A
-local instance : LieGroup IA ∞ (points ℝ A ℝ) := realPoints_lieGroup A
-local instance : T2Space (points ℝ A ℝ) := realPoints_t2Space A
+attribute [local instance] realPointsTopology realPointsChartedSpace realPoints_lieGroup
+  realPoints_t2Space
 
 variable (G : Scheme) [G.Over (Spec R)] [GrpObj (G.asOver (Spec R))] [IsAffine G]
   [Smooth (G ↘ Spec R)]
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The diagonal direction of a rank-one Lie homomorphism in an algebraic
@@ -259,14 +244,12 @@ section Full
 variable (Q : Scheme) [Q.Over (Spec R)] [IsAlgebraicGroup Q (Spec R)]
 
 local instance : IsAffine Q := isAffine_of_isAffineHom (Q ↘ Spec R)
-local instance : TopologicalSpace (points ℝ Q ℝ) := realPointsTopology Q
-local instance : T2Space (points ℝ Q ℝ) := realPoints_t2Space Q
+attribute [local instance] realPointsTopology realPoints_t2Space
 local notation "GQ" => Grp.mk (Q.asOver (Spec R))
 
 variable {EQ HQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ]
   [FiniteDimensional ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ}
   [IQ.Boundaryless] [ChartedSpace HQ (points ℝ Q ℝ)] [LieGroup IQ ∞ (points ℝ Q ℝ)]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The diagonal generator of an arbitrary rank-one Lie homomorphism into

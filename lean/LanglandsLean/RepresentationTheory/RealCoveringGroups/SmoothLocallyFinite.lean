@@ -1,13 +1,10 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexScalarRestriction
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.GroupLieAlgebra
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.RepresentationTheory.FDRep
 import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.RepresentationTheory.Subrepresentation
 
 /-!
 # Smooth locally finite representations
@@ -31,17 +28,7 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
--- Deliberately unmarked: this is the ordinary restriction of complex scalars.
-/-- The real scalar action obtained by restriction of complex scalars. -/
-abbrev canonicalComplexRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-
-attribute [local instance] canonicalComplexRealModule
-
--- Deliberately unmarked: this is the scalar tower for that same restriction.
-/-- Compatibility of the restricted real action with complex scalar multiplication. -/
-abbrev canonicalComplexScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal
 
 open scoped Manifold ContDiff
 
@@ -88,14 +75,6 @@ def IsSmoothFiniteRepresentation (hW : Module.Finite ℂ W)
   letI := finiteNormedSpace W
   letI := finiteRealNormedSpace W
   ∀ v : W, ContMDiff I 𝓘(ℝ, W) ∞ (fun k : K ↦ ρ k v)
-
-/-- Every vector belongs to a finite-dimensional invariant complex subspace.
-
-Blueprint: unitary_shimura.smooth_locally_finite
--/
-def IsLocallyFinite (ρ : Representation ℂ K V) : Prop :=
-  ∀ v : V, ∃ S : Subrepresentation ρ,
-    v ∈ S ∧ Module.Finite ℂ S.toSubmodule
 
 /-- Every vector belongs to a finite-dimensional invariant subspace whose
 restricted action is smooth.

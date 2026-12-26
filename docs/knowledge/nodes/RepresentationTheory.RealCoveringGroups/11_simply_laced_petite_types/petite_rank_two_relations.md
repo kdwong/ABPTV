@@ -20,18 +20,15 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRankTwoRelations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductWeylSign
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRootPlanes
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCompactBrackets
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCompactLinearAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSimplyLacedRankTwo
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTensorRankTwo
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylDual
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerExtension
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerNecessity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteForward
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerExtension
   declarations:
   - Langlands.RealCoveringGroups.containsRootPairSign_dual_iff_of_braid
   - Langlands.RealCoveringGroups.isPetiteWeylRepresentation_dual_iff_of_equal_rootLengths
@@ -50,11 +47,8 @@ lean:
   - Langlands.RealCoveringGroups.petite_rankTwo_relation_iff
   - Langlands.RealCoveringGroups.petite_compact_rankTwo_relation_iff
   - Langlands.RealCoveringGroups.petite_compact_rankTwo_tensor_relation_iff
-  - Langlands.RealCoveringGroups.weylSignRepresentation_ofIdx_apply
-  - Langlands.RealCoveringGroups.containsRootPairSign_iff_exists_negative_eigenvector
   - Langlands.RealCoveringGroups.containsRootPairSign_externalTensor_left_iff
   - Langlands.RealCoveringGroups.containsRootPairSign_weylGroupToPerm_iff
-  - Langlands.RealCoveringGroups.petite_compact_rankTwo_relation_iff_not_containsRootPairSign
   - Langlands.RealCoveringGroups.exists_weyl_translate_simple_span
   - Langlands.RealCoveringGroups.exists_weyl_simple_pair_subgroup_of_adjacent
   - Langlands.RealCoveringGroups.IsPetiteWeylRepresentation.not_containsRootPairSign_of_adjacent
@@ -169,7 +163,7 @@ uses two of the three directions $\alpha,\beta,\alpha+\beta$. Any two
 corresponding reflections generate the same group, since
 $s_{\alpha+\beta}=s_\alpha s_\beta s_\alpha=s_\beta s_\alpha s_\beta$.
 The sign character is invariant under Weyl conjugation. The assertion
-now follows from Definition 9.1. $\square$
+now follows from [[node:unitary_shimura.petite_weyl_definition|Definition 9.1]]. $\square$
 
 **Lemma.** Retain the normalized compact root family and faithful smooth
 realization of the [[node:unitary_shimura.pseudospherical_quarter_equivariance|quarter-rotation comparison]],
@@ -293,3 +287,5 @@ to the existence of a nonzero simultaneous $(-1)$-eigenvector of the
 two reflection operators. The operators on the tensor product are
 $s\otimes 1$ and $t\otimes 1$. Apply the criterion for common
 eigenvectors on a tensor factor. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/11_simply_laced_petite_types/petite_rank_two_relations.md) includes supplementary proofs for this entry.

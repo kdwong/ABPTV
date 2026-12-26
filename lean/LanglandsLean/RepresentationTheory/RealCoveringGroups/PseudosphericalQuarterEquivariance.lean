@@ -31,10 +31,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -84,8 +81,7 @@ theorem lieAdjoint_compactRootVector_of_conj
 variable {V A : Type*} [AddCommGroup V] [Module ℂ V]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
-local instance quarterEquivarianceRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 set_option maxHeartbeats 1600000 in
 /-- The quarter operator intertwines the prescribed linear action with the

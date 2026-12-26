@@ -34,13 +34,10 @@ lean:
   - Langlands.RealCoveringGroups.half_sub_mem_eigenspace
   - Langlands.RealCoveringGroups.half_add_add_half_sub
   - Langlands.RealCoveringGroups.involution_eigenspaces_isCompl
-  - Langlands.RealCoveringGroups.existsUnique_eigenspace_add
-  - Langlands.RealCoveringGroups.lie_mem_fixed_fixed
-  - Langlands.RealCoveringGroups.lie_mem_fixed_antifixed
   - Langlands.RealCoveringGroups.lie_mem_antifixed_antifixed
-  - Langlands.RealCoveringGroups.killingForm_fixed_antifixed
   - Langlands.RealCoveringGroups.IsCartanInvolution.killingForm_neg
   - Langlands.RealCoveringGroups.IsCartanInvolution.killingForm_pos
+  - Langlands.RealCoveringGroups.lie_eq_zero_of_antifixed_subalgebra
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -105,3 +102,5 @@ $\vartheta X=X$ and $\vartheta Y=-Y$. $\square$
 This theorem concerns Lie algebras with a specified involution. The global
 decomposition of a real Lie group and the identification of $\mathfrak k$
 with the Lie algebra of a fixed subgroup are separate assertions.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/01_lie_groups/cartan_decomposition.md) includes supplementary proofs for this entry.

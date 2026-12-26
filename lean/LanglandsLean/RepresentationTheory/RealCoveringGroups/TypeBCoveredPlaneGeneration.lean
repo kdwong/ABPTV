@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 
 /-! Generation by the actual covered coordinate-plane rotations and uniqueness of small extensions. -/
 
@@ -13,40 +12,40 @@ namespace Langlands.RealCoveringGroups
 open scoped SpecialOrthogonalCayley
 attribute [local instance] LieRing.ofAssociativeRing
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 set_option quotPrecheck false
 set_option Elab.async false
 
-private def coordinateSkew {J : Type*} [Fintype J] [DecidableEq J] (i j : J) :
+/-- The elementary skew coordinate in the actual matrix orthogonal Lie
+algebra, including the zero coordinate when the two indices coincide. -/
+def typeBRightSkewCoordinate {J : Type*} [Fintype J] [DecidableEq J] (i j : J) :
     LieAlgebra.Orthogonal.so J ℝ :=
   ⟨Matrix.single i j (1 : ℝ) - Matrix.single j i 1, by
     apply (LieAlgebra.Orthogonal.mem_so J ℝ _).mpr
     simp only [Matrix.transpose_sub, Matrix.transpose_single]
     abel⟩
 
-private theorem skewSubmodule_eq_top_of_coordinateSkew
+theorem skewSubmodule_eq_top_of_coordinateSkew
     {J : Type*} [Fintype J] [DecidableEq J]
     (T : Submodule ℝ (LieAlgebra.Orthogonal.so J ℝ))
-    (hT : ∀ i j, i ≠ j → coordinateSkew i j ∈ T) : T = ⊤ := by
+    (hT : ∀ i j, i ≠ j → typeBRightSkewCoordinate i j ∈ T) : T = ⊤ := by
   classical
   apply top_unique
   intro X _
   have htrans := (LieAlgebra.Orthogonal.mem_so J ℝ _).mp X.property
-  have hsum : X = (2 : ℝ)⁻¹ • ∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j := by
+  have hsum : X = (2 : ℝ)⁻¹ • ∑ i : J, ∑ j : J, X.val i j • typeBRightSkewCoordinate i j := by
     apply Subtype.ext
     let incl := (LieAlgebra.Orthogonal.so J ℝ).toSubmodule.subtype
-    change X.val = incl ((2 : ℝ)⁻¹ • ∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j)
+    change X.val = incl ((2 : ℝ)⁻¹ • ∑ i : J, ∑ j : J, X.val i j • typeBRightSkewCoordinate i j)
     simp only [map_sum, map_smul]
     exact skewMatrix_eq_sum_single_sub_single X.val htrans
-  have hmem : (∑ i : J, ∑ j : J, X.val i j • coordinateSkew i j) ∈ T := by
+  have hmem : (∑ i : J, ∑ j : J, X.val i j • typeBRightSkewCoordinate i j) ∈ T := by
     apply T.sum_mem
     intro i _
     apply T.sum_mem
     intro j _
     by_cases hij : i = j
     · subst j
-      have hzero : coordinateSkew i i = 0 := Subtype.ext (sub_self _)
+      have hzero : typeBRightSkewCoordinate i i = 0 := Subtype.ext (sub_self _)
       simp only [hzero, smul_zero, Submodule.zero_mem]
     · exact T.smul_mem _ (hT i j hij)
   rw [hsum]
@@ -86,7 +85,7 @@ theorem span_typeBCoveredCompactPlaneGenerators_eq_top :
     exists_real_complex_lieEquiv_of_localDiffeomorph Iₒ Iₒ C.proj hloc
   obtain ⟨B, hB⟩ := exists_specialOrthogonalCayleyLieEquiv_so («J» := J)
   let F := d.trans B
-  have hZ (e : U) : F (Z e) = coordinateSkew (e (.inl 0)) (e (.inl 1)) := by
+  have hZ (e : U) : F (Z e) = typeBRightSkewCoordinate (e (.inl 0)) (e (.inl 1)) := by
     have hroot : d (Z e) = rootCompactGenerator (I := Iₒ)
         (typeACompactPlaneRotation e) (typeACompactPlaneRotation_zero e) := by
       rw [hd, ← rootCompactGenerator_comp_monoidHom C.proj hloc.contMDiff (γ e)
@@ -105,7 +104,7 @@ theorem span_typeBCoveredCompactPlaneGenerators_eq_top :
     intro i j hij
     obtain ⟨e, he₀, he₁⟩ := exists_typeA_planeIndexEquiv i j hij
     refine ⟨Z e, Submodule.subset_span ⟨e, rfl⟩, ?_⟩
-    change F (Z e) = coordinateSkew i j
+    change F (Z e) = typeBRightSkewCoordinate i j
     rw [hZ, he₀, he₁]
   apply top_unique
   intro X _

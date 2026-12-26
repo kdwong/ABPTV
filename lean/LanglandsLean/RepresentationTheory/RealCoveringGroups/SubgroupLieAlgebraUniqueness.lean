@@ -21,11 +21,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [Group G] [TopologicalSpace G] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G] :
-    LieGroup 𝓘(ℝ, E) (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 set_option backward.isDefEq.respectTransparency false in
 /-- A smooth embedded homomorphism with image equal to the given subgroup
 has differential range equal to the subgroup's Lie algebra. -/

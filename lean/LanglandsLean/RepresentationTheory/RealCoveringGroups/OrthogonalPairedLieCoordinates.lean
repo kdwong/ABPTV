@@ -81,9 +81,9 @@ private theorem typeBMatrixInvolution_eq_pairInterchange (X : typeB J ℝ) :
     apply propext
     constructor
     · intro h
-      exact ((congrArg typeBMatrixOpposite h).trans (typeBMatrixOpposite_involutive i)).symm
+      exact ((congrArg typeBMatrixOpposite h).trans (typeBMatrixOpposite_opposite i)).symm
     · intro h
-      exact ((congrArg typeBMatrixOpposite h).trans (typeBMatrixOpposite_involutive j)).symm
+      exact ((congrArg typeBMatrixOpposite h).trans (typeBMatrixOpposite_opposite j)).symm
   have hleft (i j : I) : (Q * (X : M)) i j =
       (X : M) (typeBMatrixOpposite i) j := by
     simp [Matrix.mul_apply, hQ, ite_mul]

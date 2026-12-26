@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticFamilyDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
 
 /-! Recovering the diagonal Lie Cartan from the group comparison. -/
 

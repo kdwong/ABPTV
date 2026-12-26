@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordVolumeHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSpinConjugation
 import Mathlib.RepresentationTheory.Intertwining
-import Mathlib.RepresentationTheory.Subrepresentation
 
 /-! The conjugation modules giving the spin and half-spin Hom spaces. -/
 

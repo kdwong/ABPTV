@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneRotationLift
-import Mathlib.Analysis.Convex.PathConnected
 
 /-! # Monodromy of projected rank-one rotations -/
 

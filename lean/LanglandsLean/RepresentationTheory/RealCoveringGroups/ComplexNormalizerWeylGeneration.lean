@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanChamberStabilizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
@@ -23,28 +22,12 @@ local notation "SC" => specOver ℝ ℂ
 local notation "L" => specOver ℝ (Polynomial ℝ)
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-abbrev quotientGenerationOver := fun X ↦ @RealGroupPoints.over X
-abbrev quotientGenerationGrp := fun X ↦ @RealGroupPoints.groupObject X
-abbrev quotientGenerationSmooth := fun X ↦ @RealGroupPoints.smooth X
-abbrev quotientGenerationTopology := fun X ↦ @RealGroupPoints.topology X
-abbrev quotientGenerationCharts := fun X ↦ @RealGroupPoints.charts X
-attribute [local instance] quotientGenerationOver quotientGenerationGrp quotientGenerationSmooth
-  quotientGenerationTopology quotientGenerationCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-abbrev quotientGenerationLie := fun X ↦ @RealGroupPoints.lieGroup X
-attribute [local instance] quotientGenerationLie
-abbrev quotientGenerationT2 := fun X ↦ @RealGroupPoints.hausdorff X
-attribute [local instance] quotientGenerationT2
-local instance quotientGenerationFiniteDimensional (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] : FiniteDimensional ℝ (Tangent X) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)
-  infer_instance
-local instance quotientGenerationAlgebraicGroup (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] : IsAlgebraicGroup X.X.left (Spec RR) := inferInstance
-local instance complexNormalizerWeylComplexAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra originalCompactComponentsAlgClosure
 
 private theorem generation_of_generating_image {D E J : Type*} [Group D] [Group E]
     (F : D →* E) (hF : Function.Injective F) (r : J → D)

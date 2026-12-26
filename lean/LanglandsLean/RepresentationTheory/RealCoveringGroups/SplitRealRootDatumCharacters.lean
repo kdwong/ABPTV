@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedSplitLinearGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 
 /-!
 # Characters determined by cocharacter pairings

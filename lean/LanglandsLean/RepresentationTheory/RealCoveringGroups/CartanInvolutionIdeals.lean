@@ -1,13 +1,12 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import Mathlib.Algebra.Lie.Semisimple.Basic
 
 /-!
 # The original Cartan involution on each simple ideal
 
 Home node: unitary_shimura.cartan_involution_ideals.
 The ideals are the actual ideals of the original Lie algebra. Positivity
-rules out permutation of distinct simple ideals. Draft: unverified.
+rules out permutation of distinct simple ideals.
 -/
 
 noncomputable section

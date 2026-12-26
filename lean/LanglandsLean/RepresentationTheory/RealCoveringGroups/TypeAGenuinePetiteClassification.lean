@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCoverCo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactSingleFactorRows
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorHom
-import Mathlib.Data.Setoid.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
 
 /-! # Genuine petite compact types for the double cover of the real special linear group
@@ -19,7 +18,7 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option quotPrecheck false
 

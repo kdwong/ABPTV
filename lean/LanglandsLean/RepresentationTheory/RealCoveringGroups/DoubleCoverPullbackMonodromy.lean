@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverDifference
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoverRotationMonodromy
-import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Connected.PathComponentOne
 
 noncomputable section
@@ -77,43 +76,6 @@ theorem map_rankOneRotationLift_eq_of_coverHom
       hrp, hsp]
     exact DFunLike.congr_fun h (sl2Rotation t)
   exact congrFun (hC.eq_of_comp_eq (hF.comp hr) hs hbase 0 (by simp [hr₀, hs₀]))
-
-/-- The pulled-back cover of a path connected group is path connected
-exactly when some loop has a nonclosed lift after projection to the
-original base group.
-
-Blueprint: unitary_shimura.central_double_cover_definition
--/
-theorem doubleCoverPullback_pathConnected_iff
-    [PathConnectedSpace H] (C : AlgebraicDoubleCover G V) (f : H →* G)
-    (hC : IsTopologicalDoubleCover C) (hf : Continuous f) :
-    PathConnectedSpace (doubleCoverPullbackSubgroup C f) ↔
-      ∃ γ : Path (1 : H) 1,
-        let γG := (γ.map hf).cast f.map_one.symm f.map_one.symm
-        hC.liftPath γG 1 (γG.source.trans C.proj.map_one.symm) 1 ≠ 1 := by
-  let B := doubleCoverPullback C f
-  let hB := isTopologicalDoubleCover_doubleCoverPullback C f hC hf
-  constructor
-  · intro h
-    let _ := h
-    let Γ := PathConnectedSpace.somePath (1 : doubleCoverPullbackSubgroup C f) B.z
-    let γ := (Γ.map hB.continuous).cast B.proj.map_one.symm B.proj_z.symm
-    refine ⟨γ, fun hclosed ↦ B.z_ne_one ?_⟩
-    have hΓ : (Γ : unitInterval → doubleCoverPullbackSubgroup C f) =
-        hB.liftPath γ 1 (γ.source.trans B.proj.map_one.symm) :=
-      (hB.eq_liftPath_iff (γ.source.trans B.proj.map_one.symm)).mpr
-        ⟨Γ.continuous, rfl, Γ.source⟩
-    exact Γ.target.symm.trans ((congrFun hΓ 1).trans
-      ((doubleCoverPullback_liftPath_returns_iff C f hC hf γ).mpr hclosed))
-  · rintro ⟨γ, hnonclosed⟩
-    let Γ := hB.liftPath γ 1 (γ.source.trans B.proj.map_one.symm)
-    have hproj : B.proj (Γ 1) = 1 :=
-      (congrFun (hB.liftPath_lifts γ 1 _) 1).trans γ.target
-    have hne : Γ 1 ≠ 1 := fun hclosed ↦
-      hnonclosed ((doubleCoverPullback_liftPath_returns_iff C f hC hf γ).mp hclosed)
-    have hz : Γ 1 = B.z := ((B.kernel_iff _).mp hproj).resolve_left hne
-    exact DoubleCoverDifference.pathConnectedSpace_of_joined_kernel B hB
-      ⟨⟨Γ, hB.liftPath_zero γ 1 _, hz⟩⟩
 
 /-- Intertwined rank-one homomorphisms have the same full-rotation
 monodromy in the pulled-back and original double covers.

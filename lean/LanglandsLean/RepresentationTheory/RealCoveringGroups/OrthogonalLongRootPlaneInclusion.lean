@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalLongSumRootSL2
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalRootBlockCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearBlockExtension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanBlockExtension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation
 
@@ -110,45 +108,6 @@ theorem orthogonalLongRootPlaneInclusion_rotation (sumRoot : Bool)
   rw [specialLinearExtendByIdentity_matrix, h, ← Matrix.fromBlocks_one,
     orthogonalRootBlockCoordinates_blockDiagonal]
   rfl
-
-/-- On the ambient split Cartan, the extended long-root action
-on the split diagonal has parameters $t,-t$ for the difference
-root and $t,t$ for the sum root. The complementary pairs are fixed.
-
-Blueprint: unitary_shimura.orthogonal_rank_one_rotations
--/
-theorem orthogonalLongRootPlaneInclusion_diagonal (sumRoot : Bool)
-    (p : F ⊕ U ≃ P) (q : F ⊕ V ≃ Q) (e : Q ↪ P)
-    (hpair : ∀ i, p (.inl i) = e (q (.inl i))) (t : ℝ) :
-    let a : F → ℝ := fun _ ↦ Real.cosh t
-    let b : F → ℝ := fun j ↦ if j = 0 ∨ sumRoot = true then Real.sinh t else -Real.sinh t
-    (orthogonalLongRootPlaneInclusion sumRoot p q (sl2Diagonal t)).val =
-      orthogonalSplitCartanMatrix e (fun j ↦ Sum.elim a (fun _ ↦ 1) (q.symm j))
-        (fun j ↦ Sum.elim b (fun _ ↦ 0) (q.symm j)) := by
-  intro a b
-  let k : F ↪ F := Function.Embedding.refl F
-  have hk : Function.extend k a (fun _ ↦ 1) = a := by
-    funext j
-    exact k.injective.extend_apply a _ j
-  have hD : orthogonalProductSplitDiagonal k b = Matrix.diagonal b := by
-    ext i j
-    by_cases h : i = j
-    · subst j
-      simp [orthogonalProductSplitDiagonal, k]
-    · simp [orthogonalProductSplitDiagonal, k, h]
-  have hlocal : (longRootSL2 sumRoot (sl2Diagonal t)).val =
-      orthogonalSplitCartanMatrix k a b := by
-    rw [orthogonalSplitCartanMatrix_blocks, hk, hD, Matrix.diagonal_transpose]
-    cases sumRoot
-    · change (orthogonalLongRootSL2 (sl2Diagonal t)).val = _
-      rw [orthogonalLongRootSL2_diagonal]
-      congr 1 <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [a, b]
-    · change (orthogonalLongSumRootSL2 (sl2Diagonal t)).val = _
-      rw [orthogonalLongSumRootSL2_diagonal]
-      congr 1 <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [a, b]
-  change (specialLinearExtendByIdentity _ (longRootSL2 sumRoot (sl2Diagonal t))).val = _
-  rw [specialLinearExtendByIdentity_matrix, hlocal]
-  exact orthogonalRootBlockCoordinates_extend_splitCartan p q e k hpair a b
 
 /-- The full paired Cartan acts on the upper unipotent subgroup of
 the long-root inclusion by the difference or sum character of the

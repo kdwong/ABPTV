@@ -90,19 +90,15 @@ private def shearOverLeft : A ⊗[k] A ≃ₐ[A] A ⊗[k] A :=
     change tensorShearMulRight (R := k) (a ⊗ₜ[k] (1 : A)) = a ⊗ₜ[k] (1 : A)
     simp)
 
-private theorem shearOverLeft_mem (x : A ⊗[k] A) :
-    shearOverLeft k A x ∈ extendedAugmentation k A ↔ x ∈ KaehlerDifferential.ideal k A :=
-  shear_mem_iff k A x
-
 private def shearCotangent :
     Ω[A⁄k] ≃ₗ[A] (extendedAugmentation k A).Cotangent := by
   let T := shearOverLeft k A
   let I := KaehlerDifferential.ideal k A
   let J := extendedAugmentation k A
-  have hT : I ≤ J.comap T.toAlgHom := fun _ hx ↦ (shearOverLeft_mem k A _).mpr hx
+  have hT : I ≤ J.comap T.toAlgHom := fun _ hx ↦ (shear_mem_iff k A _).mpr hx
   have hS : J ≤ I.comap T.symm.toAlgHom := by
     intro x hx
-    apply (shearOverLeft_mem k A (T.symm x)).mp
+    apply (shear_mem_iff k A (T.symm x)).mp
     change T (T.symm x) ∈ J
     simpa only [T.apply_symm_apply] using hx
   let f := Ideal.mapCotangent I J T.toAlgHom hT

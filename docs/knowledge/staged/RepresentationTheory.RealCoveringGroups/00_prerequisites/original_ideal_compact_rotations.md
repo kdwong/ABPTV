@@ -10,6 +10,14 @@ uses:
   - unitary_shimura.connected_adjoint_ideals
   - unitary_shimura.long_root_compact_adjoint
   - unitary_shimura.normalized_generators_weyl_transport
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompactRotations
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_ideal_adjoint_of_cubic
+    - Langlands.RealCoveringGroups.exists_compact_ideal_adjoint_eq_half_bracket
+    - Langlands.RealCoveringGroups.exists_compact_ideal_root_reflection
 verification: {}
 ---
 
@@ -55,5 +63,3 @@ normalized compact generator divided by two at \(t=\pi\), and using
 the three \(\mathfrak{sl}_2\) bracket relations, gives the root-reflection
 formula. This formula is an involution on the Cartan, hence preserves
 that same Cartan. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

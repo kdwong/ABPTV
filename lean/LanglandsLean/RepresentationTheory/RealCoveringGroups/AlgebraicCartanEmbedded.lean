@@ -23,8 +23,7 @@ local notation "S" => specOver ℝ ℝ
 
 local instance (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) := ⟨G.X.hom⟩
 local instance (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
+attribute [local instance] originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- In the ambient real-point atlas, the original Borel intersection is an embedded Lie
@@ -87,7 +86,10 @@ theorem exists_lieGroup_borelThetaIntersection
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original Borel intersection is a smoothly embedded Lie subgroup for
-every compatible finite-dimensional real Lie structure on the ambient group. -/
+every compatible finite-dimensional real Lie structure on the ambient group.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
 theorem exists_lieGroup_borelThetaIntersection_prescribed
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth (G.X.left ↘ Spec R)]

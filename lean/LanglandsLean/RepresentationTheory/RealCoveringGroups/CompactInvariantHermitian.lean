@@ -1,20 +1,17 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOrbitFixedPoint
 import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Complex.Order
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Invariant Hermitian forms for compact matrix representations
 
-This is the averaging argument for the faithful realization of the Cartan
-involution in `unitary_shimura.algebraic_cartan_lie_comparison`.
+The closed convex hull of the orbit of the identity gives the form
+for the faithful realization of the Cartan involution in `unitary_shimura.algebraic_cartan_lie_comparison`.
 -/
 
 noncomputable section
 
-open Matrix MeasureTheory
+open Matrix
 open scoped ComplexOrder Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
@@ -31,80 +28,56 @@ theorem exists_posDef_transpose_eq_invariant_of_compact
       (ρ k : Matrix (Fin n) (Fin n) ℂ).map star) :
     ∃ H : Matrix (Fin n) (Fin n) ℂ, H.PosDef ∧ Hᵀ = H ∧
       ∀ k, (ρ k : Matrix (Fin n) (Fin n) ℂ)ᴴ * H * (ρ k : Matrix (Fin n) (Fin n) ℂ) = H := by
-  let : MeasurableSpace K := borel K
-  let : BorelSpace K := ⟨rfl⟩
-  let μ : Measure K := Measure.haar
   let M := Matrix (Fin n) (Fin n) ℂ
   let r (k : K) : M := ρ k⁻¹
-  let S (k : K) : M := (r k)ᴴ * r k
-  let H : M := ∫ k, S k ∂μ
-  let transposeStar : M →L[ℝ] M := LinearMap.toContinuousLinearMap {
-    toFun := Matrix.conjTranspose
-    map_add' := Matrix.conjTranspose_add
-    map_smul' := fun c A ↦ by
-      ext i j
-      change Complex.conjAe (c • A j i) = c • Complex.conjAe (A j i)
-      exact Complex.conjAe.toAlgHom.toLinearMap.map_smul c (A j i) }
-  have hcont : Continuous r := hρ.comp continuous_inv
-  have hS : Continuous S := (transposeStar.continuous.comp hcont).mul hcont
-  have hSI := hS.integrable_of_hasCompactSupport (μ := μ) (HasCompactSupport.of_compactSpace S)
-  have hHerm : H.IsHermitian := by
-    change transposeStar H = H
-    have hE : (∫ k, transposeStar (S k) ∂μ) = transposeStar H :=
-      transposeStar.integral_comp_comm hSI
-    rw [← hE]
-    apply integral_congr_ae
-    filter_upwards [] with k
-    exact Matrix.isHermitian_conjTranspose_mul_self (r k)
-  have hSpos (k : K) : (S k).PosDef := by
-    have hi : Function.Injective (r k).mulVec :=
-      Matrix.mulVec_injective_iff_isUnit.mpr (ρ k⁻¹).isUnit
-    simpa only [S, mul_one] using (Matrix.PosDef.one : (1 : M).PosDef).conjTranspose_mul_mul_same hi
+  let T (k : K) : M →ₗ[ℝ] M :=
+    (LinearMap.mulRight ℝ (r k)).comp (LinearMap.mulLeft ℝ (r k)ᴴ)
+  have hT (k) (A : M) : T k A = (r k)ᴴ * A * r k := rfl
+  have hr : Continuous r := hρ.comp continuous_inv
+  obtain ⟨H, hH, hfix⟩ := exists_fixed_in_closedConvexHull T
+    (fun A ↦ by simp [hT, r]) (fun k l A ↦ by
+      have he : r (k * l) = r l * r k := by
+        unfold r
+        rw [_root_.mul_inv_rev, map_mul]
+        rfl
+      rw [hT, hT, hT, he, Matrix.conjTranspose_mul]
+      simp only [_root_.mul_assoc])
+    (fun A ↦ (hr.matrix_conjTranspose.matrix_mul continuous_const).matrix_mul hr) 1
+  have hS (k : K) : (T k 1).PosDef :=
+    (Matrix.PosDef.one : (1 : M).PosDef).conjTranspose_mul_mul_same
+      (Matrix.mulVec_injective_iff_isUnit.mpr (ρ k⁻¹).isUnit)
   have hpos : H.PosDef := by
-    apply Matrix.PosDef.of_dotProduct_mulVec_pos hHerm
+    apply Matrix.PosDef.of_dotProduct_mulVec_pos
+    · apply closedConvexHull_min (t := {A : M | Aᴴ = A}) ?_ ?_
+        (isClosed_eq continuous_id.matrix_conjTranspose continuous_id) hH
+      · rintro _ ⟨k, rfl⟩
+        exact (hS k).isHermitian
+      · intro A hA B hB a b _ _ _
+        change Aᴴ = A at hA
+        change Bᴴ = B at hB
+        change (a • A + b • B)ᴴ = a • A + b • B
+        rw [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, Matrix.conjTranspose_smul,
+          star_trivial, star_trivial, hA, hB]
     intro v hv
-    let Q : M →L[ℂ] ℂ := LinearMap.toContinuousLinearMap {
+    let Q : M →ₗ[ℝ] ℂ := {
       toFun := fun A ↦ star v ⬝ᵥ (A *ᵥ v)
       map_add' := fun A B ↦ by rw [Matrix.add_mulVec, dotProduct_add]
       map_smul' := fun c A ↦ by rw [Matrix.smul_mulVec, dotProduct_smul]; rfl }
+    have hQ := Q.continuous_of_finiteDimensional
+    have hcont : Continuous fun k ↦ (Q (T k 1)).re :=
+      Complex.continuous_re.comp (hQ.comp ((hr.matrix_conjTranspose.matrix_mul
+        (continuous_const (y := (1 : M)))).matrix_mul hr))
+    obtain ⟨k, _, hk⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty hcont.continuousOn
+    have hp (g) : 0 < Q (T g 1) := (hS g).dotProduct_mulVec_pos hv
     change 0 < Q H
-    have hE : (∫ k, Q (S k) ∂μ) = Q H := Q.integral_comp_comm hSI
-    rw [← hE]
-    have hp (k : K) : 0 < Q (S k) := (hSpos k).dotProduct_mulVec_pos hv
-    have hQ : Continuous fun k ↦ Q (S k) := Q.continuous.comp hS
-    have hQI : Integrable (fun k ↦ Q (S k)) μ := Q.integrable_comp hSI
-    apply Complex.lt_def.mpr
-    constructor
-    · change 0 < (∫ k, Q (S k) ∂μ).re
-      have hRe : (∫ k, (Q (S k)).re ∂μ) = (∫ k, Q (S k) ∂μ).re := integral_re hQI
-      rw [← hRe]
-      have hR : Continuous fun k ↦ (Q (S k)).re := Complex.continuous_re.comp hQ
-      exact integral_pos_of_integrable_nonneg_nonzero hR
-        (hR.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-        (fun k ↦ le_of_lt (Complex.lt_def.mp (hp k)).1)
-        (ne_of_gt (Complex.lt_def.mp (hp (1 : K))).1)
-    · change 0 = (∫ k, Q (S k) ∂μ).im
-      have hIm : (∫ k, (Q (S k)).im ∂μ) = (∫ k, Q (S k) ∂μ).im := integral_im hQI
-      rw [← hIm]
-      have hzero (k : K) : (Q (S k)).im = 0 := (Complex.lt_def.mp (hp k)).2.symm
-      simp only [hzero, integral_zero]
+    apply (hp k).trans_le
+    apply closedConvexHull_min (t := {A : M | Q (T k 1) ≤ Q A}) ?_
+      (convex_halfSpace_ge Q.isLinear _) (isClosed_le continuous_const hQ) hH
+    rintro _ ⟨g, rfl⟩
+    exact Complex.le_def.mpr ⟨hk (Set.mem_univ g),
+      (Complex.lt_def.mp (hp k)).2.symm.trans (Complex.lt_def.mp (hp g)).2⟩
   have hinv (k : K) : (ρ k : M)ᴴ * H * (ρ k : M) = H := by
-    let A : M := ρ k
-    let L : M →L[ℂ] M := ((ContinuousLinearMap.mul ℂ M).flip A).comp
-      ((ContinuousLinearMap.mul ℂ M) Aᴴ)
-    change L H = H
-    have hE : (∫ k, L (S k) ∂μ) = L H := L.integral_comp_comm hSI
-    rw [← hE]
-    have hshift (g : K) : L (S g) = S (k⁻¹ * g) := by
-      have hr : r (k⁻¹ * g) = r g * A := by
-        change (↑(ρ ((k⁻¹ * g)⁻¹)) : M) = (↑(ρ g⁻¹) : M) * (↑(ρ k) : M)
-        rw [_root_.mul_inv_rev, inv_inv, map_mul]
-        rfl
-      change Aᴴ * ((r g)ᴴ * r g) * A = (r (k⁻¹ * g))ᴴ * r (k⁻¹ * g)
-      rw [hr, Matrix.conjTranspose_mul]
-      rw [← _root_.mul_assoc Aᴴ (r g)ᴴ (r g), _root_.mul_assoc (Aᴴ * (r g)ᴴ) (r g) A]
-    simp only [hshift, integral_mul_left_eq_self]
-    rfl
+    simpa only [hT, r, inv_inv] using hfix k⁻¹
   refine ⟨H + Hᵀ, hpos.add hpos.transpose, ?_, fun k ↦ ?_⟩
   · rw [Matrix.transpose_add, Matrix.transpose_transpose, add_comm]
   have ht : (ρ k : M)ᴴ * Hᵀ * (ρ k : M) = Hᵀ := by

@@ -2,22 +2,13 @@
 id: classical_and_exceptional_groups.symplectic_diagonal_torus_adjoint
 title: The diagonal symplectic torus on infinitesimal matrices
 kind: theorem
-status: proved
+status: admitted
 primary_topic: AlgebraicGroups.ClassicalAndExceptionalGroups
 topics:
 - AlgebraicGroups.ClassicalAndExceptionalGroups
 uses:
 - classical_and_exceptional_groups.symplectic_diagonal_torus
 - classical_and_exceptional_groups.symplectic_scheme_tangent_matrices
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticDiagonalTorusAdjoint
-  declarations:
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorus_conj_entry
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorus_conj_dualNumber_entry
-verification:
-  alignment: pending
 ---
 
 # The diagonal symplectic torus on infinitesimal matrices
@@ -42,3 +33,5 @@ $e([w_p])X_{pq}e([-w_q])=e([w_p-w_q])X_{pq}$.
 The comparison on points over dual numbers identifies conjugation
 by the constant lift with matrix conjugation on the infinitesimal
 coefficient. $\square$
+
+The earlier Lean edition contains the formalization in [`SymplecticDiagonalTorusAdjoint.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ClassicalAndExceptionalGroups/SymplecticDiagonalTorusAdjoint.lean#L32).

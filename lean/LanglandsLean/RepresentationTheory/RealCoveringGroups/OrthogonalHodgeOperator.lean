@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorOrbitDeletion
-import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-import Mathlib.LinearAlgebra.Dual.Basis
 
 /-! # The complex-linear Hodge operator
 

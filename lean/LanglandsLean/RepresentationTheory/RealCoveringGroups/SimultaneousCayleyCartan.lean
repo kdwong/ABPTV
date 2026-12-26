@@ -128,7 +128,13 @@ theorem card_nonzero_coroot_coordinates_of_double_rootLength
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1100000 in
-private theorem cayleyCartan_imaginary_root_coordinates
+/-- At a Cayley Cartan fixing the common root kernel and making each
+selected coroot compact, imaginary roots are exactly the transported roots
+with the selected coroot-coordinate expansion.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem imaginary_root_coordinates_of_cayley
     (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
     (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise (IsKilling.rootSystem a).IsStronglyOrthogonal)
     (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ v : a, θ (v : L) = -(v : L))
@@ -416,7 +422,7 @@ theorem exists_cayley_realCartan_fixes_commonRootKernel
     change (1 : ℂ) ⊗ₜ[ℝ] X j + Complex.I • ((1 : ℂ) ⊗ₜ[ℝ] (H j : L)) +
       (1 : ℂ) ⊗ₜ[ℝ] Y j = _
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  · apply cayleyCartan_imaginary_root_coordinates a S hS θ ha c hcU₀
+  · apply imaginary_root_coordinates_of_cayley a S hS θ ha c hcU₀
     · intro j hj
       change complexificationLieEquiv θ (c (J (H j))) = c (J (H j))
       rw [hcH j hj, complexificationLieEquiv_tmul,
@@ -502,6 +508,49 @@ theorem exists_cayley_realCartan_of_stronglyOrthogonal
     exists_cayley_realCartan_with_imaginary_root_coordinates a θ ha S hS φ hφ he hθ
   exact ⟨c, b, hb, hsum, hC, hc, hstable, hfix⟩
 
+section
+
+variable {M : Type*} [LieRing M] [LieAlgebra ℝ M] (θ : M ≃ₗ⁅ℝ⁆ M)
+  (b : LieSubalgebra ℝ M) [IsLieAbelian b]
+
+/-- A self-centralizing family determines the centralizer of its span.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem centralizes_fixedPart_iff_mem_of_spanning_family {ι : Type*}
+    (Z : ι → M) (S : Finset ι)
+    (hfix : (b ⊓ fixedLieSubalgebra θ).toSubmodule = Submodule.span ℝ (Z '' (↑S : Set ι)))
+    (hcent : ∀ x : fixedLieSubalgebra θ, (∀ j ∈ S, ⁅Z j, (x : M)⁆ = 0) →
+      (x : M) ∈ Submodule.span ℝ (Z '' (↑S : Set ι))) (x : fixedLieSubalgebra θ) :
+    (∀ y ∈ b ⊓ fixedLieSubalgebra θ, ⁅(x : M), y⁆ = 0) ↔ (x : M) ∈ b := by
+  constructor
+  · intro hx
+    have hh (j) (hj : j ∈ S) : Z j ∈ (b ⊓ fixedLieSubalgebra θ).toSubmodule := by
+      rw [hfix]
+      exact Submodule.subset_span ⟨j, hj, rfl⟩
+    have hm : (x : M) ∈ (b ⊓ fixedLieSubalgebra θ).toSubmodule :=
+      hfix.symm ▸ hcent x (fun j hj ↦ by rw [← lie_skew, hx _ (hh j hj), neg_zero])
+    exact hm.1
+  · exact fun hx y hy ↦ congrArg Subtype.val (trivial_lie_zero b b ⟨_, hx⟩ ⟨_, hy.1⟩)
+
+/-- A pointwise fixed abelian Cartan is self-centralizing in the fixed Lie algebra.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem centralizes_fixedPart_iff_mem_of_fixed_cartan [b.IsCartanSubalgebra]
+    (hfix : b.toSubmodule = (b ⊓ fixedLieSubalgebra θ).toSubmodule)
+    (x : fixedLieSubalgebra θ) :
+    (∀ y ∈ b ⊓ fixedLieSubalgebra θ, ⁅(x : M), y⁆ = 0) ↔ (x : M) ∈ b := by
+  constructor
+  · intro hx
+    have h (y : M) (hy : y ∈ b) : ⁅(x : M), y⁆ = 0 :=
+      hx y (show y ∈ (b ⊓ fixedLieSubalgebra θ).toSubmodule from hfix ▸ hy)
+    have hn := (b.mem_normalizer_iff (x : M)).mpr fun y hy ↦ by rw [h y hy]; exact b.zero_mem
+    rwa [LieSubalgebra.IsCartanSubalgebra.self_normalizing] at hn
+  · exact fun hx y hy ↦ congrArg Subtype.val (trivial_lie_zero b b ⟨_, hx⟩ ⟨_, hy.1⟩)
+
+end
+
 set_option backward.isDefEq.respectTransparency false in
 private theorem fundamentalCartan_of_selfCentralizing_root_family
     (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
@@ -539,19 +588,8 @@ private theorem fundamentalCartan_of_selfCentralizing_root_family
   obtain ⟨c, b, hb, _, hC, hc, hstable, hfix⟩ := exists_cayley_realCartan_of_stronglyOrthogonal
     a θ ha S hS φ (fun j _ ↦ hφ j) (fun j _ ↦ he j) (fun j _ ↦ hθ j)
   let : b.IsCartanSubalgebra := hb
-  refine ⟨c, b, hb, hstable, hC, hfix, fun x ↦ ?_, ?_⟩
-  · let T := Submodule.span ℝ (Z '' (↑S : Set a.root))
-    change (∀ y ∈ (b ⊓ fixedLieSubalgebra θ).toSubmodule, ⁅(x : L), y⁆ = 0) ↔ (x : L) ∈ b
-    constructor
-    · intro hx
-      have hxT : (x : L) ∈ T := hcent x (fun j hj ↦ by
-        have hjT : Z j ∈ T := Submodule.subset_span ⟨j, hj, rfl⟩
-        rw [← lie_skew, hx _ (hfix.symm ▸ hjT), neg_zero])
-      have hxB : (x : L) ∈ (b ⊓ fixedLieSubalgebra θ).toSubmodule := hfix.symm ▸ hxT
-      exact (show (x : L) ∈ b ∧ (x : L) ∈ fixedLieSubalgebra θ from hxB).1
-    · intro hx y hy
-      have hyB : y ∈ b := (show y ∈ b ∧ y ∈ fixedLieSubalgebra θ from hy).1
-      exact congrArg Subtype.val (trivial_lie_zero b b ⟨_, hx⟩ ⟨_, hyB⟩)
+  refine ⟨c, b, hb, hstable, hC, hfix, ?_, ?_⟩
+  · exact centralizes_fixedPart_iff_mem_of_spanning_family θ b Z S hfix hcent
   · intro bC j hj
     let hbC : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
     let H : a := IsKilling.coroot j.1
@@ -587,47 +625,6 @@ private theorem fundamentalCartan_of_selfCentralizing_root_family
       bC β _ hx' hxne e hStable hθX'
     exact ⟨β, fun v hv ↦ (hβ ⟨_, hv⟩).trans (hα v hv),
       hcor'.trans ((congrArg c hcor).trans (hc j hj).1), hImag, hNC⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A strongly orthogonal family can be chosen so that the simultaneous
-Cayley transform gives a real Cartan whose fixed part is maximal abelian
-in the fixed Lie algebra. The imaginary multiples of the selected
-generators are the coroots of the transported noncompact imaginary roots.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem exists_fundamentalCartan_of_normalized_split_roots
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ v : a, θ (v : L) = -(v : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hθ : ∀ j x, φ j (sl2NegativeTranspose x) = θ (φ j x)) :
-    let aC := complexifiedLieSubalgebra a
-    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-    letI : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
-    let Z (j : a.root) := normalizedRootGenerator (φ j)
-    ∃ (S : Finset a.root) (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L)) (b : LieSubalgebra ℝ L),
-      (↑S : Set a.root).Pairwise (IsKilling.rootSystem a).IsStronglyOrthogonal ∧
-      b.IsCartanSubalgebra ∧ (∀ x ∈ b, θ x ∈ b) ∧
-      complexifiedLieSubalgebra b = aC.map c.toLieHom ∧
-      (b ⊓ fixedLieSubalgebra θ).toSubmodule = Submodule.span ℝ (Z '' (↑S : Set a.root)) ∧
-      (∀ x : fixedLieSubalgebra θ,
-        (∀ y ∈ b ⊓ fixedLieSubalgebra θ, ⁅(x : L), y⁆ = 0) ↔ (x : L) ∈ b) ∧
-      let bC := aC.map c.toLieHom
-      letI : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
-      ∀ j ∈ S, ∃ β : bC.root,
-        (∀ v : a, ∀ hv : (1 : ℂ) ⊗ₜ[ℝ] (v : L) ∈ aC,
-          β.1 (aC.equivMapOfInjective (f := c.toLieHom) c.injective ⟨_, hv⟩) = (j.1 v : ℂ)) ∧
-        ((IsKilling.coroot β.1 : bC) : ℂ ⊗[ℝ] L) = Complex.I ⊗ₜ[ℝ] Z j ∧
-        (∀ z : bC, ∃ z' : bC, complexificationLieEquiv θ (z : ℂ ⊗[ℝ] L) =
-          (z' : ℂ ⊗[ℝ] L) ∧ β.1 z' = β.1 z) ∧
-        (∀ z ∈ rootSpace bC (β.1 : bC → ℂ), complexificationLieEquiv θ z = -z) := by
-  obtain ⟨S, hS, hcent⟩ := exists_selfCentralizing_span_of_stronglyOrthogonal_roots a θ ha φ hφ he hθ
-  obtain ⟨c, b, hb, hstable, hC, hfix, hcentral, hroots⟩ :=
-    fundamentalCartan_of_selfCentralizing_root_family a θ ha φ hφ he hθ S hS
-      (fun x ↦ (hcent x).mp)
-  exact ⟨S, c, b, hS, hb, hstable, hC, hfix, hcentral, hroots⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A split root of maximal squared length can be prescribed in the
@@ -869,8 +866,6 @@ theorem centralizes_commonRootKernel_of_cayley
   rw [hF, hpz, hqz, zero_smul, zero_smul, sub_zero, sub_zero] at hw
   exact hw
 
-
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
 /-- If a root has only the selected coroot coordinates and each selected
@@ -929,38 +924,5 @@ theorem exists_two_signed_root_coordinates_of_double_rootLength
   have hcast (j : a.root) : (p j : ℝ) = α.1 (IsKilling.coroot j.1) :=
     (IsKilling.rootSystem a).algebraMap_pairingIn ℤ α j
   rw [hcast u, hcast v]
-
-
-set_option backward.isDefEq.respectTransparency false in
-/-- At a Cayley Cartan fixing the common root kernel and making each
-selected coroot compact, imaginary roots are exactly the transported roots
-with the selected coroot-coordinate expansion.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem imaginary_root_coordinates_of_cayley
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (S : Finset a.root)
-    (hS : (↑S : Set a.root).Pairwise (IsKilling.rootSystem a).IsStronglyOrthogonal)
-    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ v : a, θ (v : L) = -(v : L))
-    (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
-    (hU : ∀ u ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
-      c ((1 : ℂ) ⊗ₜ[ℝ] (u : L)) = (1 : ℂ) ⊗ₜ[ℝ] (u : L))
-    (hH : ∀ j ∈ S,
-      complexificationLieEquiv θ (c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L))) =
-        c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L)))
-    (hStable : ∀ z ∈ (complexifiedLieSubalgebra a).map c.toLieHom,
-      complexificationLieEquiv θ z ∈ (complexifiedLieSubalgebra a).map c.toLieHom) :
-    let aC := complexifiedLieSubalgebra a
-    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-    let bC := aC.map c.toLieHom
-    letI : bC.IsCartanSubalgebra := isCartanSubalgebra_map_lieEquiv aC c
-    ∀ β : bC.root, ∃ α : a.root,
-      (∀ v : a, ∀ hv : (1 : ℂ) ⊗ₜ[ℝ] (v : L) ∈ aC,
-        β.1 (aC.equivMapOfInjective (f := c.toLieHom) c.injective ⟨_, hv⟩) = (α.1 v : ℂ)) ∧
-      ((∀ z : bC, ∃ z' : bC, complexificationLieEquiv θ (z : ℂ ⊗[ℝ] L) =
-        (z' : ℂ ⊗[ℝ] L) ∧ β.1 z' = β.1 z) ↔
-        (α.1 : a →ₗ[ℝ] ℝ) = ∑ j ∈ S, (α.1 (IsKilling.coroot j.1) / 2) • (j.1 : a →ₗ[ℝ] ℝ)) := by
-  exact cayleyCartan_imaginary_root_coordinates a S hS θ ha c hU hH hStable
 
 end Langlands.RealCoveringGroups

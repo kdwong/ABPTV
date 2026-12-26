@@ -17,9 +17,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanFixedTensor
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductSphericalMultiplicity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCompactNormalizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCompactSphericalMultiplicity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
   declarations:

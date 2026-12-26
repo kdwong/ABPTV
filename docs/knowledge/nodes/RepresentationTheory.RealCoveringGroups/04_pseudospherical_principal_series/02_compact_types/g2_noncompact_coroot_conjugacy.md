@@ -2,7 +2,7 @@
 id: unitary_shimura.g2_noncompact_coroot_conjugacy
 title: Normalized generators and imaginary coroots in type G2
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -11,18 +11,9 @@ uses:
   - unitary_shimura.compact_adjoint_conjugacy
   - root_data.root_chains
   - unitary_shimura.normalized_generators_weyl_transport
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.G2NoncompactCoroot
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.G2SplitGenerator
-  declarations:
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_g2_noncompact_coroot
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_g2_split_generator
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Normalized generators and imaginary coroots in type G2
@@ -145,3 +136,5 @@ fundamental-Cartan conjugacy theorem gives
 \(\vartheta\), so the transported root remains noncompact
 imaginary. Naturality of coroots gives the assertion with \(k=qw\).
 This completes the proof.
+
+The earlier Lean edition contains supporting arguments in [`G2NoncompactCoroot.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/G2NoncompactCoroot.lean#L51) and [`G2SplitGenerator.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/G2SplitGenerator.lean#L42).

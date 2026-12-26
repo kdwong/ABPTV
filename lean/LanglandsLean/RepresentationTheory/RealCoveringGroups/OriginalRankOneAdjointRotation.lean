@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
-import LieGroups.HomomorphismDifferential
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Tactic
 

@@ -43,9 +43,13 @@ def main (args : List String) : IO Unit := do
         let parameters := mappedArguments.filterMap fun argument => do
           let target ← argument[1]?
           if target == nameText || name == .str name.getPrefix target then argument[2]? else none
+        let externalRefs := (typeRefs ++ valueRefs.getD #[]).filterMap fun n =>
+          if projectNames.contains n then none else some n.toString
         let row := Json.mkObj [
           ("name", toJson nameText),
           ("module", toJson mod.toString),
+          ("external", toJson externalRefs),
+          ("axiom", toJson info.isAxiom),
           ("type", toJson (localRefs projectNames typeRefs)),
           ("value", toJson (valueRefs.map (localRefs projectNames))),
           ("used_parameters", toJson (value.map fun expr => parameters.filter (usesParameter · expr))),

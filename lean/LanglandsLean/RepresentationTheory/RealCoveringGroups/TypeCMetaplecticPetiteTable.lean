@@ -16,7 +16,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 5500000
 set_option quotPrecheck false
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 attribute [local instance] LieRing.ofAssociativeRing
 
 

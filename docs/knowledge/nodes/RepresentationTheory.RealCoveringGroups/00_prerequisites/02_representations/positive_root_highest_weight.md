@@ -2,23 +2,16 @@
 id: unitary_shimura.positive_root_highest_weight
 title: Highest-weight vectors for the constructed positive root subalgebra
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.positive_root_subalgebras
   - unitary_shimura.highest_weight_vector
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveRootHighestWeight
-  declarations:
-    - Langlands.RealCoveringGroups.exists_highestWeightVector_positiveRootSubalgebra
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Highest-weight vectors for the constructed positive root subalgebra
@@ -55,3 +48,5 @@ contrary to maximality. Hence \(Xv=0\). Linearity and the definition
 of \(\mathfrak n_+(H_0)\) imply
 \(\mathfrak n_+(H_0)v=0\). Thus \(v\) has precisely the usual
 highest-weight-vector properties. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PositiveRootHighestWeight.lean#L28) contains the formal proof of this independent result.

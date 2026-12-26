@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraProjection
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Choose
 
 /-!
 # The one-sided Harish-Chandra congruence
@@ -311,19 +309,10 @@ theorem existsUnique_opposite_harishChandra_projection_positive
       ∃ (X : nplus) (v : U), u = UniversalEnvelopingAlgebra.ι ℂ (X : g) * v}
     ∃! p : Subalgebra.center ℂ U →ₐ[ℂ] Uh,
       ∀ z : Subalgebra.center ℂ U, (z : U) - i (p z) ∈ positiveLeft := by
-  dsimp only
-  let U := UniversalEnvelopingAlgebra ℂ g
-  let Uh := UniversalEnvelopingAlgebra ℂ h
-  let i : Uh →ₐ[ℂ] U := UniversalEnvelopingAlgebra.lift ℂ
-    ((UniversalEnvelopingAlgebra.ι ℂ).comp h.incl)
-  let nplus := positiveRootSubalgebra h H
+  intro U Uh i nplus P
   let nminus := positiveRootSubalgebra h (-H)
-  let P := Submodule.span ℂ {u : U |
-    ∃ (X : nplus) (v : U), u = UniversalEnvelopingAlgebra.ι ℂ (X : g) * v}
   let N := Submodule.span ℂ {u : U |
     ∃ (X : nminus) (v : U), u = v * UniversalEnvelopingAlgebra.ι ℂ (X : g)}
-  change ∃! p : Subalgebra.center ℂ U →ₐ[ℂ] Uh,
-    ∀ z : Subalgebra.center ℂ U, (z : U) - i (p z) ∈ P
   have hreg' : ∀ a : Module.Dual ℂ h, rootSpace h (a : h → ℂ) ≠ ⊥ →
       (a H).re = 0 → a = 0 := by
     intro a ha he

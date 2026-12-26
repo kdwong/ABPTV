@@ -33,11 +33,7 @@ variable {EG HG G E : Type*}
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {φ : a.root → (SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)}
@@ -69,59 +65,5 @@ theorem prescribedRootElements_sq_eq_one_or_kernel
   have h := (hR.2.2.2.2.2 α).2.1.project_pi_eq_map_neg_one
     (hR.2.2.2.2.2 α).1.1 f hf hdf
   rw [h, ← map_pow, neg_one_sq, map_one]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- For the specified simple-root rotations, the genuine pseudospherical
-finite Cartan action extends infinitesimally once the compact presentation
-and the projected root weights are given.
-
-Blueprint: unitary_shimura.pseudospherical_endpoint_relations
--/
-theorem exists_lieHom_of_prescribedRootElements
-    (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA) C B K M θ hθ hθi a φ γ)
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (C.preimage K).subtype))
-    {ι : Type*} (b : ι → a.root) (c : ι → ι → Fin 4)
-    (e : (FreeLieAlgebra ℝ ι ⧸ compactRankTwoIdeal c) ≃ₗ⁅ℝ⁆ GroupLieAlgebra IK (C.preimage K))
-    (he : ∀ i, e (LieSubmodule.Quotient.mk (FreeLieAlgebra.of ℝ i)) = compactRootVectors hR (b i))
-    (f : ι → (RealCoveringGroup.RealSL 2 →* G))
-    (hf : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f i))
-    (hdf : ∀ i (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f i) 1 X = φ (b i) (sl2TangentLieEquiv X))
-    (hweight : ∀ i j, i ≠ j →
-      LieGroups.lieAdjoint (I := IG) (C.proj (prescribedRootElements hR (b i) : E))
-        (φ (b j) sl2E) = ((-1 : ℝ) ^ (c i j).val) • φ (b j) sl2E)
-    (ρ : Representation ℂ (C.preimage M) V)
-    (hg : (preimageCover C M).IsGenuine ρ) (hps : IsPseudosphericalMType hR ρ) :
-    ∃ D : GroupLieAlgebra IK (C.preimage K) →ₗ⁅ℝ⁆ Module.End ℂ V, ∀ i,
-      D (compactRootVectors hR (b i)) = pseudosphericalEndpointOperator ρ
-        (prescribedRootElements hR (b i)) := by
-  let m (i : ι) := prescribedRootElements hR (b i)
-  have hz : ρ (preimageCover C M).z = -1 := by
-    ext v
-    exact hg v
-  refine exists_lieHom_of_endpoint_relations c _ e he ρ (preimageCover C M).z m hz
-    (fun i ↦ prescribedRootElements_sq_eq_one_or_kernel hR (b i) (f i) (hf i) (hdf i))
-    (fun i ↦ hps.2 (b i)) ?_
-  · intro i j hij
-    let s := (-1 : ℝ) ^ (c i j).val
-    have hs : s = 1 ∨ s = -1 := by
-      rcases Nat.even_or_odd (c i j).val with h | h
-      · exact Or.inl h.neg_one_pow
-      · exact Or.inr h.neg_one_pow
-    have h := normalizedRootRotation_conj_of_upper_root_sign hR hp hi (m i) (b j) s hs
-      (hweight i j hij) Real.pi
-    by_cases hk : Even (c i j).val
-    · rw [if_pos hk]
-      have hs₁ : s = 1 := hk.neg_one_pow
-      apply Subtype.ext
-      exact h.trans (if_pos hs₁)
-    · rw [if_neg hk]
-      have hs₁ : s = -1 := (Nat.not_even_iff_odd.mp hk).neg_one_pow
-      have hsne : s ≠ 1 := by rw [hs₁]; norm_num
-      apply Subtype.ext
-      rw [if_neg hsne] at h
-      exact h.trans (congrArg (fun x : C.preimage K ↦ (x : E))
-        (((hR.2.2.2.2.2 (b j)).2.1).map_neg Real.pi))
 
 end Langlands.RealCoveringGroups

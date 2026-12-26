@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Algebra.Tower
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.RepresentationTheory.Intertwining
+import Mathlib.RepresentationTheory.Subrepresentation
 
 /-!
 # Compact action on subquotients of a module
@@ -12,6 +12,15 @@ are intertwiners for this action, including inclusions and quotient maps.
 -/
 
 namespace Langlands.RealCoveringGroups
+
+/-- Every vector belongs to a finite-dimensional invariant complex subspace.
+
+Blueprint: unitary_shimura.smooth_locally_finite
+-/
+def IsLocallyFinite {K V : Type*} [Group K] [AddCommGroup V] [Module ℂ V]
+    (ρ : Representation ℂ K V) : Prop :=
+  ∀ v : V, ∃ S : Subrepresentation ρ,
+    v ∈ S ∧ Module.Finite ℂ S.toSubmodule
 
 variable {A K : Type*} [Ring A] [Algebra ℂ A] [Group K]
   (κ : K →* A)
@@ -24,10 +33,6 @@ Blueprint: unitary_shimura.distinguished_type_subquotient
 def algebraActionRepresentation : Representation ℂ K V :=
   (Algebra.lsmul ℂ ℂ V : A →ₐ[ℂ] Module.End ℂ V).toMonoidHom.comp κ
 
-@[simp]
-theorem algebraActionRepresentation_apply (k : K) (v : V) :
-    algebraActionRepresentation κ V k v = κ k • v := rfl
-
 variable {V} {W : Type*} [AddCommGroup W] [Module ℂ W] [Module A W]
   [IsScalarTower ℂ A W]
 
@@ -38,9 +43,5 @@ Blueprint: unitary_shimura.distinguished_type_subquotient
 def algebraActionIntertwiner (f : V →ₗ[A] W) :
     (algebraActionRepresentation κ V).IntertwiningMap (algebraActionRepresentation κ W) :=
   ⟨f.restrictScalars ℂ, fun k ↦ by ext v; exact f.map_smul (κ k) v⟩
-
-@[simp]
-theorem algebraActionIntertwiner_apply (f : V →ₗ[A] W) (v : V) :
-    algebraActionIntertwiner κ f v = f v := rfl
 
 end Langlands.RealCoveringGroups

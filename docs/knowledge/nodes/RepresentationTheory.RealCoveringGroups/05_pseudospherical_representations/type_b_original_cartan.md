@@ -17,8 +17,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPairedCoordinates
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalMatrixRealization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCompactProjection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRootWeights
   declarations:

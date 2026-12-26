@@ -1,8 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExtensionCount
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
-import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 # Quotient characters in ABPTV Lemma 4.11
@@ -73,49 +69,6 @@ theorem existsUnique_character_quotient_of_central_characters
   obtain ⟨y, rfl⟩ := QuotientGroup.mk'_surjective H₀ q
   obtain ⟨z, rfl⟩ := C.proj.subgroupMap_surjective (Subgroup.center D) y
   exact (hψ z).trans (hη z).symm
-
-/-- Every quotient character gives a genuine irreducible representation with the
-twisted central character. The prescribed central elements still act trivially,
-and the representation is unique up to equivalence among all irreducible ones. -/
-theorem exists_irreducible_has_quotient_twisted_central_character [Fintype D]
-    {I : Type*} (m : I → Subgroup.center D) (χ : Subgroup.center D →* ℂˣ)
-    (hε : (χ ⟨C.z, z_mem_center C⟩ : ℂ) = -1) (hm : ∀ i, χ (m i) = 1) :
-    let Z₀ := (Subgroup.center D).map C.proj
-    let pZ := C.proj.subgroupMap (Subgroup.center D)
-    let H₀ : Subgroup Z₀ := Subgroup.closure (Set.range (fun i ↦ pZ (m i)))
-    ∀ η : Z₀ ⧸ H₀ →* ℂˣ,
-      let χη := χ * η.comp ((QuotientGroup.mk' H₀).comp pZ)
-      ∃ π : FDRep ℂ D,
-        Representation.IsIrreducible π.ρ ∧ C.IsGenuine π.ρ ∧
-        HasCentralCharacter π.ρ χη ∧
-        (∀ i, π.ρ (m i : D) = 1) ∧
-        ∀ σ : Rep ℂ D, Representation.IsIrreducible σ.ρ →
-          HasCentralCharacter σ.ρ χη → Nonempty (Representation.Equiv π.ρ σ.ρ) := by
-  let Z₀ := (Subgroup.center D).map C.proj
-  let pZ := C.proj.subgroupMap (Subgroup.center D)
-  let H₀ : Subgroup Z₀ := Subgroup.closure (Set.range (fun i ↦ pZ (m i)))
-  dsimp only
-  intro η
-  let q := (QuotientGroup.mk' H₀).comp pZ
-  let χη := χ * η.comp q
-  have hpε : pZ ⟨C.z, z_mem_center C⟩ = 1 := Subtype.ext C.proj_z
-  have hqε : q ⟨C.z, z_mem_center C⟩ = 1 := by
-    change QuotientGroup.mk' H₀ (pZ ⟨C.z, z_mem_center C⟩) = 1
-    rw [hpε, map_one]
-  have hχηε : (χη ⟨C.z, z_mem_center C⟩ : ℂ) = -1 := by
-    change ((χ ⟨C.z, z_mem_center C⟩ * η (q ⟨C.z, z_mem_center C⟩) : ℂˣ) : ℂ) = -1
-    rw [hqε, map_one, mul_one]
-    exact hε
-  have hχηm (i : I) : χη (m i) = 1 := by
-    have hq : q (m i) = 1 :=
-      (QuotientGroup.eq_one_iff (pZ (m i))).mpr (Subgroup.subset_closure ⟨i, rfl⟩)
-    change χ (m i) * η (q (m i)) = 1
-    rw [hm, hq, map_one, mul_one]
-  obtain ⟨π, hirr, hgen, hcentral, huniq, _⟩ := finite_central_character_spec C χη hχηε
-  refine ⟨π, hirr, hgen, hcentral, ?_, huniq⟩
-  intro i
-  ext v
-  exact (hcentral (m i) v).trans (by rw [hχηm]; simp)
 
 section QuotientCharacters
 

@@ -101,46 +101,6 @@ theorem map_mem_smoothLocallyFinitePart
       exact f.isIntertwining ρ τ k w.val⟩
   exact ⟨fS.range, ⟨⟨v, hvS⟩, rfl⟩, isSmoothFiniteRepresentation_intertwiningMap_range hS hs fS⟩
 
-/-- An injective intertwiner reflects membership in the smooth locally
-finite part by taking the inverse image of a finite smooth subspace.
-
-Blueprint: unitary_shimura.smooth_locally_finite_part
--/
-theorem mem_smoothLocallyFinitePart_iff_of_injective
-    {ρ : Representation ℂ K V} {τ : Representation ℂ K W}
-    (f : ρ.IntertwiningMap τ) (hf : Function.Injective f) (v : V) :
-    f v ∈ smoothLocallyFinitePart I τ ↔ v ∈ smoothLocallyFinitePart I ρ := by
-  refine ⟨?_, map_mem_smoothLocallyFinitePart f⟩
-  rintro ⟨S, hv, hS, hs⟩
-  let T : Subrepresentation ρ :=
-    ⟨S.toSubmodule.comap f.toLinearMap, fun k v hv ↦ by
-      change f (ρ k v) ∈ S
-      rw [f.isIntertwining ρ τ]
-      exact S.apply_mem_toSubmodule k hv⟩
-  let j : T.toSubmodule →ₗ[ℂ] S.toSubmodule :=
-    (f.toLinearMap.comp T.toSubmodule.subtype).codRestrict _ fun w ↦ w.property
-  have hj : Function.Injective j := fun v w h ↦ Subtype.ext (hf (congrArg Subtype.val h))
-  let := hS
-  let hT : Module.Finite ℂ T.toSubmodule := Module.Finite.of_injective j hj
-  refine ⟨T, hv, hT, isSmoothFiniteRepresentation_of_injective_intertwining
-    hS hT S.toRepresentation T.toRepresentation hs j hj ?_⟩
-  intro k w
-  exact Subtype.ext (f.isIntertwining ρ τ k w.val)
-
-/-- The intertwiner obtained by restricting domain and codomain to
-their smooth locally finite parts.
-
-Blueprint: unitary_shimura.smooth_locally_finite_part
--/
-def smoothLocallyFinitePartMap {ρ : Representation ℂ K V} {τ : Representation ℂ K W}
-    (I : ModelWithCorners ℝ E H) (f : ρ.IntertwiningMap τ) :
-    (smoothLocallyFinitePart I ρ).toRepresentation.IntertwiningMap
-      (smoothLocallyFinitePart I τ).toRepresentation :=
-  ⟨(f.toLinearMap.comp (smoothLocallyFinitePart I ρ).toSubmodule.subtype).codRestrict _
-    (fun v ↦ map_mem_smoothLocallyFinitePart f v.property), fun k ↦ by
-    ext v
-    exact f.isIntertwining ρ τ k v.val⟩
-
 /-- Intertwiners out of a finite-dimensional smooth representation factor
 uniquely through the smooth locally finite part of their codomain.
 

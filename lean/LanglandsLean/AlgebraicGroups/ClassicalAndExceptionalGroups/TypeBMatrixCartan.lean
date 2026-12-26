@@ -1,9 +1,6 @@
-import Mathlib.Algebra.Lie.CartanSubalgebra
-import Mathlib.Algebra.Lie.Classical
+import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.DiagonalBracket
 import Mathlib.Algebra.Lie.Weights.Basic
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.IsDiag
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -32,11 +29,9 @@ def typeBMatrixOpposite : J → J
   | .inr (.inl i) => .inr (.inr i)
   | .inr (.inr i) => .inr (.inl i)
 
-theorem typeBMatrixOpposite_involutive : Function.Involutive (typeBMatrixOpposite (ι := ι)) := by
-  rintro (u | i | i) <;> rfl
-
 @[simp] theorem typeBMatrixOpposite_opposite (i : J) :
-    typeBMatrixOpposite (typeBMatrixOpposite i) = i := typeBMatrixOpposite_involutive i
+    typeBMatrixOpposite (typeBMatrixOpposite i) = i := by
+  rcases i with u | i | i <;> rfl
 
 /-- The value of the defining form on a coordinate and its opposite. -/
 def typeBMatrixWeight : J → ℝ
@@ -123,7 +118,8 @@ theorem typeB_diagonal_mem (h : ι → ℝ) : diagonal (typeBDiagonalCoordinate 
   by_cases hij : i = j
   · subst j
     simp [mul_comm]
-  · rw [diagonal_apply_ne _ (typeBMatrixOpposite_involutive.injective.ne (Ne.symm hij)),
+  · have ho : Function.Involutive (@typeBMatrixOpposite ι) := typeBMatrixOpposite_opposite
+    rw [diagonal_apply_ne _ (ho.injective.ne (Ne.symm hij)),
       diagonal_apply_ne _ hij]
     simp
 
@@ -151,75 +147,26 @@ theorem typeB_diagonal_eq (X : typeB ι ℝ) (hX : (X : Mat).IsDiag) :
   · rw [hX hij, diagonal_apply_ne _ hij]
 
 /-- The diagonal Lie subalgebra of the split odd orthogonal algebra. -/
-def typeBDiagonalCartan : LieSubalgebra ℝ (typeB ι ℝ) where
-  carrier := {X | (X : Mat).IsDiag}
-  add_mem' := fun hX hY ↦ hX.add hY
-  zero_mem' := Matrix.isDiag_zero
-  smul_mem' := fun t _ hX ↦ hX.smul t
-  lie_mem' := fun {X Y} hX hY ↦ by
-    change ((X : Mat) * (Y : Mat) - (Y : Mat) * (X : Mat)).IsDiag
-    rw [← hX.diagonal_diag, ← hY.diagonal_diag, diagonal_mul_diagonal, diagonal_mul_diagonal]
-    exact (Matrix.isDiag_diagonal _).sub (Matrix.isDiag_diagonal _)
-
-theorem typeB_diagonal_bracket_entry (h : J → ℝ) (X : Mat) (i j : J) :
-    ⁅diagonal h, X⁆ i j = (h i - h j) * X i j := by
-  change ((diagonal h * X) - (X * diagonal h)) i j = _
-  rw [Matrix.sub_apply, diagonal_mul, mul_diagonal]
-  ring
+def typeBDiagonalCartan : LieSubalgebra ℝ (typeB ι ℝ) :=
+  diagonalPart (typeB ι ℝ)
 
 omit [Fintype ι] in
 theorem typeBDiagonalCoordinate_separates (i j : J) (hij : i ≠ j) :
     ∃ h : ι → ℝ, typeBDiagonalCoordinate h i ≠ typeBDiagonalCoordinate h j := by
-  rcases i with u | i | i <;> rcases j with v | j | j
-  · exact False.elim (hij (congrArg Sum.inl (Subsingleton.elim u v)))
-  · exact ⟨Pi.single j 1, by simp [typeBDiagonalCoordinate]⟩
-  · exact ⟨Pi.single j 1, by simp [typeBDiagonalCoordinate]⟩
-  · exact ⟨Pi.single i 1, by simp [typeBDiagonalCoordinate]⟩
-  · have hne : i ≠ j := fun h ↦ hij (by rw [h])
-    exact ⟨Pi.single i 1, by simp [typeBDiagonalCoordinate, hne.symm]⟩
-  · refine ⟨Pi.single i 1, ?_⟩
-    by_cases h : i = j
-    · subst j
-      norm_num [typeBDiagonalCoordinate]
-    · simp [typeBDiagonalCoordinate, Ne.symm h]
-  · exact ⟨Pi.single i 1, by simp [typeBDiagonalCoordinate]⟩
-  · refine ⟨Pi.single i 1, ?_⟩
-    by_cases h : i = j
-    · subst j
-      norm_num [typeBDiagonalCoordinate]
-    · simp [typeBDiagonalCoordinate, Ne.symm h]
-  · have hne : i ≠ j := fun h ↦ hij (by rw [h])
-    exact ⟨Pi.single i 1, by simp [typeBDiagonalCoordinate, hne.symm]⟩
+  rcases i with i | i <;> rcases j with j | j
+  · exact False.elim (hij (congrArg Sum.inl (Subsingleton.elim i j)))
+  · exact ⟨fun _ ↦ 1, by cases j <;> simp [typeBDiagonalCoordinate]⟩
+  · exact ⟨fun _ ↦ 1, by cases i <;> simp [typeBDiagonalCoordinate]⟩
+  · obtain ⟨h, hh⟩ := signedDiagonalCoordinate_separates i j (fun e ↦ hij (congrArg Sum.inr e))
+    cases i <;> cases j <;> exact ⟨h, hh⟩
 
 /-- The diagonal Lie subalgebra of the split odd orthogonal algebra is a Cartan subalgebra.
 
 Blueprint: classical_and_exceptional_groups.type_b_matrix_cartan
 -/
-theorem isCartanSubalgebra_typeBDiagonalCartan : (typeBDiagonalCartan (ι := ι)).IsCartanSubalgebra := by
-  let a := typeBDiagonalCartan (ι := ι)
-  let : IsLieAbelian a := ⟨by
-    intro X Y
-    apply Subtype.ext
-    apply Subtype.ext
-    have hX : ((X : typeB ι ℝ) : Mat).IsDiag := X.property
-    have hY : ((Y : typeB ι ℝ) : Mat).IsDiag := Y.property
-    change ((X : typeB ι ℝ) : Mat) * ((Y : typeB ι ℝ) : Mat) -
-      ((Y : typeB ι ℝ) : Mat) * ((X : typeB ι ℝ) : Mat) = 0
-    rw [← hX.diagonal_diag, ← hY.diagonal_diag, diagonal_mul_diagonal, diagonal_mul_diagonal]
-    simp only [mul_comm, sub_self]⟩
-  refine ⟨inferInstance, le_antisymm ?_ a.le_normalizer⟩
-  intro X hX
-  change (X : Mat).IsDiag
-  intro i j hij
-  obtain ⟨h, hh⟩ := typeBDiagonalCoordinate_separates i j hij
-  let H : typeB ι ℝ := ⟨diagonal (typeBDiagonalCoordinate h), typeB_diagonal_mem h⟩
-  have hH : H ∈ a := Matrix.isDiag_diagonal _
-  have hHX : ((⁅H, X⁆ : typeB ι ℝ) : Mat).IsDiag :=
-    (a.mem_normalizer_iff' X).mp hX H hH
-  have hz := hHX hij
-  change ⁅diagonal (typeBDiagonalCoordinate h), (X : Mat)⁆ i j = 0 at hz
-  rw [typeB_diagonal_bracket_entry] at hz
-  exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hh)
+theorem isCartanSubalgebra_typeBDiagonalCartan : (typeBDiagonalCartan (ι := ι)).IsCartanSubalgebra :=
+  isCartanSubalgebra_diagonalPart (typeB ι ℝ) typeBDiagonalCoordinate
+    typeB_diagonal_mem typeBDiagonalCoordinate_separates
 
 /-- The skew-adjoint matrix supported at a position and its opposite transpose. -/
 def typeBMatrixRootVector (i j : J) : Mat :=
@@ -278,7 +225,7 @@ theorem typeBMatrixRootVector_apply (i j : J) (h : i ≠ typeBMatrixOpposite j) 
 private theorem typeB_diagonal_bracket_single (h : J → ℝ) (i j : J) :
     ⁅diagonal h, Matrix.single i j (1 : ℝ)⁆ = (h i - h j) • Matrix.single i j 1 := by
   ext p q
-  rw [typeB_diagonal_bracket_entry, Matrix.smul_apply, smul_eq_mul]
+  rw [Langlands.diagonal_lie_apply, Matrix.smul_apply, smul_eq_mul]
   by_cases he : i = p ∧ j = q
   · obtain ⟨rfl, rfl⟩ := he
     rfl

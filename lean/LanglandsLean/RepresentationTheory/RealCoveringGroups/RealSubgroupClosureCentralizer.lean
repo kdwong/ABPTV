@@ -3,11 +3,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStruc
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import TauCeti.Geometry.Lie.AutomaticSmoothness
-import LieGroups.ConnectedSubgroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedIdealCentralizer
 
 /-! # Centralizers and the Zariski closure of an immersed real subgroup -/
@@ -26,14 +22,7 @@ local notation "RP" G:arg => (S ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-
-
-local instance closureCentralizerAlgebraicGroup (G : Grp (Over (Spec R)))
-    [IsAffine G.X.left] [Smooth G.X.hom] : IsAlgebraicGroup G.X.left (Spec R) := by
-  let : IsAffineHom (G.X.left ↘ Spec R) := isAffineHom_of_isAffine _
-  infer_instance
+open scoped RealGroupPoints
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
@@ -70,7 +59,7 @@ theorem lie_eq_zero_of_mem_realSubgroupClosure_differential
   have hfix : lieSubalgebraSubgroup B ≤ F := by
     apply (lieSubalgebraSubgroup_le_iff B F).mpr
     intro Y hY
-    rw [← lieGroupExp_eq_lieExp]
+    rw [← lieGroupExp]
     exact (mem_centralizer_exp_line_iff X _).mpr
       (lieAdjoint_lieGroupExp_eq_self_of_lie_eq_zero_of_faithful ρ hρ hρi X Y (hX Y hY))
   have hpfix (q : RP Q) : lieAdjoint (I := Chart G) (p q) X = X := by
@@ -104,7 +93,6 @@ theorem lie_eq_zero_of_mem_realSubgroupClosure_differential
   rw [← map_smul]
   exact (congrArg (fun g : RP G ↦ lieAdjoint (I := Chart G) g X)
     (lieGroupExp_naturality p hp (t • Z))).symm.trans (hpfix _)
-
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in

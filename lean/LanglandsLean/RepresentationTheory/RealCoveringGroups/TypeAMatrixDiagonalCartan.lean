@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalLieCartan
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicRootSpaces
-import Mathlib.LinearAlgebra.Matrix.Basis
 
 /-! # The diagonal Cartan of the full real matrix Lie algebra -/
 
@@ -32,19 +30,6 @@ def typeAMatrixDiagonalCartan (J : Type*) [Fintype J] [DecidableEq J] :
   smul_mem' := fun t _ hX ↦ hX.smul t
   lie_mem' := fun hX hY ↦ (matrix_lie_eq_zero_of_isDiag hX hY).symm ▸ Matrix.isDiag_zero
 
-/-- The diagonal coordinates identify the diagonal subalgebra with the
-real coordinate space.
-
-Blueprint: unitary_shimura.type_a_matrix_diagonal_cartan
--/
-def typeAMatrixDiagonalCoordinates : typeAMatrixDiagonalCartan J ≃ₗ[ℝ] (J → ℝ) where
-  toFun X := X.val.diag
-  invFun d := ⟨Matrix.diagonal d, Matrix.isDiag_diagonal d⟩
-  left_inv X := Subtype.ext (Matrix.IsDiag.diagonal_diag X.property)
-  right_inv d := Matrix.diag_diagonal d
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 /-- The bracket with a diagonal matrix is entrywise multiplication by
 the differences of its diagonal entries.
 
@@ -58,34 +43,6 @@ theorem typeAMatrixDiagonal_bracket_entry (H : typeAMatrixDiagonalCartan J) (X :
   rw [hd, Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal,
     Matrix.diagonal_apply_eq, Matrix.diagonal_apply_eq]
   ring
-
-/-- The diagonal subalgebra is abelian and self-normalizing.
-
-Blueprint: unitary_shimura.type_a_matrix_diagonal_cartan
--/
-theorem typeAMatrixDiagonalCartan_isCartan : (typeAMatrixDiagonalCartan J).IsCartanSubalgebra := by
-  let a := typeAMatrixDiagonalCartan J
-  let : IsLieAbelian a := ⟨fun H D ↦ Subtype.ext
-    (matrix_lie_eq_zero_of_isDiag H.property D.property)⟩
-  refine ⟨inferInstance, le_antisymm ?_ a.le_normalizer⟩
-  intro X hX
-  change X.IsDiag
-  intro i j hij
-  let D : a := ⟨Matrix.diagonal (Pi.single i 1), Matrix.isDiag_diagonal _⟩
-  have hXD : ⁅(D : M), X⁆ ∈ a := (a.mem_normalizer_iff' X).mp hX D.val D.property
-  have hz : ⁅(D : M), X⁆ i j = 0 := hXD hij
-  rw [typeAMatrixDiagonal_bracket_entry] at hz
-  simpa [D, Pi.single_eq_of_ne hij.symm] using hz
-
-/-- The inverse image of the diagonal subalgebra under a Lie equivalence
-with the full matrix algebra is a Cartan subalgebra.
-
-Blueprint: unitary_shimura.type_a_matrix_diagonal_cartan
--/
-theorem typeAMatrixDiagonalCartan_comap_isCartan {V : Type*} [LieRing V] [LieAlgebra ℝ V]
-    (D : V ≃ₗ⁅ℝ⁆ M) : ((typeAMatrixDiagonalCartan J).comap D.toLieHom).IsCartanSubalgebra := by
-  let := typeAMatrixDiagonalCartan_isCartan (J := J)
-  exact isCartanSubalgebra_comap_lieEquiv D _
 
 /-- The transported coordinate matrix units diagonalize the adjoint
 action of the diagonal Cartan over the reals.
@@ -119,7 +76,10 @@ theorem isTriangularizable_typeAMatrixDiagonalCartan_comap {V : Type*}
   rw [← h.property.diagonal_diag, matrixDiagonal_lie_single]
   rfl
 
-/-- The diagonal Cartan acts triangularizably on the trace-zero matrices. -/
+/-- The diagonal Cartan acts triangularizably on the trace-zero matrices.
+
+Blueprint: unitary_shimura.type_a_original_cartan
+-/
 theorem isTriangularizable_typeADiagonalLieCartan : IsTriangularizable ℝ (typeADiagonalLieCartan (J := J)) (SpecialLinear.sl J ℝ) := by
   refine ⟨fun H ↦ ?_⟩
   let f := toEnd ℝ M M ((H : (SpecialLinear.sl J ℝ)) : M)
@@ -131,6 +91,5 @@ theorem isTriangularizable_typeADiagonalLieCartan : IsTriangularizable ℝ (type
   let : IsTriangularizable ℝ d M := isTriangularizable_typeAMatrixDiagonalCartan_comap E
   have hspan := IsTriangularizable.maxGenEigenspace_eq_top (R := ℝ) («M» := M) h
   exact Module.End.genEigenspace_restrict_eq_top hstable hspan
-
 
 end Langlands.RealCoveringGroups

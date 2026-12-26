@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealLieSimplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
 
@@ -25,28 +24,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev originalRealLieSimplicityOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev originalRealLieSimplicityGrpObj := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev originalRealLieSimplicityTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev originalRealLieSimplicitySmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev originalRealLieSimplicityCharts := fun Y ↦ @RealGroupPoints.charts Y
-abbrev originalRealLieSimplicityLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev originalRealLieSimplicityT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2
-local instance originalRealLieSimplicityRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-local instance originalRealLieSimplicityAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 
 local notation "Tangent" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
-local instance originalRealLieSimplicityFinite : FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in

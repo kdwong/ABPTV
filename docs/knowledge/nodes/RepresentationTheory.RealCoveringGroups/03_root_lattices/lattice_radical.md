@@ -17,18 +17,9 @@ lean:
     - Langlands.RealCoveringGroups.modTwoModule
     - Langlands.RealCoveringGroups.modTwoBilinForm
     - Langlands.RealCoveringGroups.modTwoBilinForm_mk
-    - Langlands.RealCoveringGroups.modTwoBilinForm_unique
     - Langlands.RealCoveringGroups.modTwoModule_finite
-    - Langlands.RealCoveringGroups.modTwoBilinForm_isAlt
     - Langlands.RealCoveringGroups.mk_mem_modTwoBilinForm_ker
-    - Langlands.RealCoveringGroups.rationalization_injective
-    - Langlands.RealCoveringGroups.half_tmul_mem_dualSubmodule_iff
-    - Langlands.RealCoveringGroups.tmul_mem_two_smul_dualSubmodule_iff
-    - Langlands.RealCoveringGroups.mk_mem_modTwoBilinForm_ker_iff_dual
-    - Langlands.RealCoveringGroups.two_smul_le_comap_inter_dualSubmodule
-    - Langlands.RealCoveringGroups.modTwoBilinForm_ker_eq
     - Langlands.RealCoveringGroups.map_center_eq_modTwoBilinForm_ker
-    - Langlands.RealCoveringGroups.map_center_eq_lattice_inter_dual
 verification:
   statement: accepted
   proof: accepted
@@ -151,3 +142,5 @@ For the coroot lattice, \(L^*=\Gamma(P)\) in the notation of
 The identification with the actual covering group also requires the
 commutator formula (3.3), attributed there to Matsumoto; it does not follow
 from the lattice lemma alone.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/03_root_lattices/lattice_radical.md) includes supplementary proofs for this entry.

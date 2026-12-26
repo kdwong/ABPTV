@@ -9,6 +9,12 @@ topics:
 uses:
   - unitary_shimura.cartan_ideal_decomposition
   - root_data.lie_root_system
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.IdealCartanRoots
+  declarations:
+    - Langlands.RootData.exists_rootEmbedding_of_complementary_ideal
 verification: {}
 ---
 
@@ -49,5 +55,3 @@ in \(I\) with positive and negative vectors in the two opposite root
 spaces. Its image is the same triple in \(L\). In each algebra the
 semisimple member of this triple is the canonical coroot. The coroots
 therefore agree under the original inclusion. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

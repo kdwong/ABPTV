@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 /-! # Connectedness of the real special linear group -/
 

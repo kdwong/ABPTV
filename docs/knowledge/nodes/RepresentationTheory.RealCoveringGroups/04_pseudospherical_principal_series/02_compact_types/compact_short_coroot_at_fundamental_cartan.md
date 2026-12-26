@@ -2,23 +2,16 @@
 id: unitary_shimura.compact_short_coroot_at_fundamental_cartan
 title: Compact short coroots at a prescribed fundamental Cartan
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.compact_short_coroot_of_cayley
   - unitary_shimura.highest_weight_spectral_comparison
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredShortCorootAtFundamentalCartan
-  declarations:
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_compact_short_coroot_at_fundamentalCartan
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -103,3 +96,5 @@ squared length. The
 gives \(v\in\widetilde K^0\) conjugating a normalized split
 generator to that coroot, up to sign. Taking \(k=uv\) and using
 naturality of coroots proves the assertion. \(\square\)
+
+The earlier Lean edition contains the proof in [`CoveredShortCorootAtFundamentalCartan.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveredShortCorootAtFundamentalCartan.lean#L35).

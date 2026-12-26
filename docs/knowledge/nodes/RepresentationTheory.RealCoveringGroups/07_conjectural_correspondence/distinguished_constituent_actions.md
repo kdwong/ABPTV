@@ -14,15 +14,17 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientOrbit
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation84
   declarations:
-  - Langlands.RealCoveringGroups.jointActionLieHom
-  - Langlands.RealCoveringGroups.jointActionLieRepresentation
   - Langlands.RealCoveringGroups.IsUnitarizableJointAction
   - Langlands.RealCoveringGroups.isUnitarizableJointAction_iff_of_equiv
   - Langlands.RealCoveringGroups.IsUnitarizableDistinguishedConstituent
   - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff
   - Langlands.RealCoveringGroups.distinguishedComplementarySeries
   - Langlands.RealCoveringGroups.DistinguishedUnitaryShimuraCorrespondence
+  - Langlands.RealCoveringGroups.JointCompactTypeSubquotientsEquivalent.unitarizable_iff
+  - Langlands.RealCoveringGroups.normalizedPrincipalSeriesUnitarizable
 verification:
   statement: accepted
   proof: accepted
@@ -66,3 +68,9 @@ complementary series.
 The original complex Lie action on \(V\) is supplied. When \(V\) is a
 normalized principal series, its identification with the differentiated
 right-translation action is a separate assertion.
+
+**Remark.** For the normalized principal series, the unitarizability
+predicate refers to the distinguished simple subquotient at the given
+parameter. For two series with the same distinguished compact type, an
+isomorphism of their distinguished subquotients intertwining both actions
+transports invariant positive definite forms in both directions.

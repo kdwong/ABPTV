@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Lie.Weights.Killing
-import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.Data.Real.Basic
 

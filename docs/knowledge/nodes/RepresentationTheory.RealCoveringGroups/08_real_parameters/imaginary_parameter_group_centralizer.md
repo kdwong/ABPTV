@@ -16,25 +16,18 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryWeylStabilizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryWeylGeneration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryDominance
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRotationEndpoint
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviNormalizedRootData
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRootFamily
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviGroupInvolution
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylRepresentatives
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorSubgroupImages
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitFactorComponent
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorInducingData
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalConnectedFactorCenter
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieStructure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieProjections
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductKernel
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviProductGeometry
   declarations:
   - Langlands.RealCoveringGroups.exponentialSubgroup_top_eq_connectedComponentOfOne
   - Langlands.RealCoveringGroups.map_exponentialSubgroup_eq_of_differential
@@ -42,7 +35,6 @@ lean:
   - Langlands.RealCoveringGroups.range_le_subgroup_of_differential_of_connected
   - Langlands.RealCoveringGroups.ker_le_pi_of_finite_central_ker
   - Langlands.RealCoveringGroups.map_pi_noncommPiCoprod_eq_iSup
-  - Langlands.RealCoveringGroups.bijective_homLieDifferential_of_subgroup_square
   - Langlands.RealCoveringGroups.bijective_sum_of_independent_ranges
   - Langlands.RealCoveringGroups.finite_ker_noncommPiCoprod_of_central
   - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_of_positive_factor_product
@@ -51,7 +43,6 @@ lean:
   - Langlands.RealCoveringGroups.inducing_retraction_kernel_image_connected
   - Langlands.RealCoveringGroups.exists_leviFactor_inducing_retraction_and_section_of_covering
   - Langlands.RealCoveringGroups.exists_leviFactor_inducing_data_of_covering
-  - Langlands.RealCoveringGroups.originalConnectedFactor_center_finite_and_le_compact
   - Langlands.RealCoveringGroups.exists_topologicalMulEquiv_connectedComponent_of_cover_section
   - Langlands.RealCoveringGroups.exists_topologicalMulEquiv_connectedComponent_of_connected_equiv
   - Langlands.RealCoveringGroups.factorProduct_smooth_coordinates_of_localHomeomorph
@@ -64,25 +55,13 @@ lean:
   - Langlands.RealCoveringGroups.imaginaryParameterGroupCentralizer
   - Langlands.RealCoveringGroups.subgroupTangentSet_imaginaryParameterGroupCentralizer
   - Langlands.RealCoveringGroups.subgroupTangentSet_imaginaryParameterGroupCentralizer_realPoints
-  - Langlands.RealCoveringGroups.mem_imaginaryParameterGroupCentralizer_of_original_weylOrbit_negConj
   - Langlands.RealCoveringGroups.exists_compact_representative_of_split_weylGroup
-  - Langlands.RealCoveringGroups.exists_weyl_representative_in_imaginaryParameterGroupCentralizer
-  - Langlands.RealCoveringGroups.weylGroup_mem_closure_simple_coroot_zeros_of_fixed
-  - Langlands.RealCoveringGroups.original_weyl_mem_closure_imaginaryLevi_simple_reflections
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_negConj_of_imaginaryLevi_reflections
   - Langlands.RealCoveringGroups.exists_original_weyl_translate_imaginary_dominant
   - Langlands.RealCoveringGroups.sl2_image_mem_imaginaryParameterCentralizer
-  - Langlands.RealCoveringGroups.exists_smooth_rankOneHom_into_imaginaryParameterLevi
-  - Langlands.RealCoveringGroups.imaginaryLevi_rotation_endpoint_and_conjugation
-  - Langlands.RealCoveringGroups.isNormalizedRootRotation_of_injective_inclusion_differential
-  - Langlands.RealCoveringGroups.isNormalizedRootHom_of_normalizedRotation
-  - Langlands.RealCoveringGroups.isNormalizedRootRotation_of_smooth_lift
-  - Langlands.RealCoveringGroups.exists_normalized_root_datum_imaginaryParameterLevi
-  - Langlands.RealCoveringGroups.exists_normalized_root_family_imaginaryParameterLevi
-  - Langlands.RealCoveringGroups.exists_mulAut_imaginaryParameterGroupCentralizer
-  - Langlands.RealCoveringGroups.le_imaginaryParameterGroupCentralizer_of_cartan
-  - Langlands.RealCoveringGroups.levi_cartanSubgroups_eq_comap
-  - Langlands.RealCoveringGroups.isSubgroupLieAlgebra_cartan_subgroupOf_levi
+  - Langlands.RealCoveringGroups.exists_covering_connectedComponent_of_isLocalHomeomorph
+  - Langlands.RealCoveringGroups.comap_inducing_and_compact_eq_on_factor
+  - Langlands.RealCoveringGroups.OriginalLeviCoveringProduct
+  - Langlands.RealCoveringGroups.exists_originalLeviCoveringProduct
 verification:
   statement: accepted
   proof: accepted
@@ -474,3 +453,15 @@ The reference edition records the separate assertions. [connectedComponent_doubl
 The original auxiliary statements are recorded in the reference edition. [mem_imaginaryParameterGroupCentralizer_of_neg_conj](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryParameterWeylSeparation.lean#L77).
 
 The reference edition gives the tangent sum and the corresponding real linear equivalence. [sum_factorLieDifferential_eq_self](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductTangent.lean#L48) · [exists_realLinearEquiv_piFactorProjections](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviProductLieProjections.lean#L100).
+
+The following proofs are preserved in the earlier Lean edition.
+
+- [`OriginalConnectedFactorCenter.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalConnectedFactorCenter.lean#L36)
+- [`OriginalImaginaryWeylGeneration.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalImaginaryWeylGeneration.lean)
+- [`OriginalImaginaryWeylStabilizer.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalImaginaryWeylStabilizer.lean)
+- [`OriginalLeviGroupInvolution.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviGroupInvolution.lean)
+- [`OriginalLeviNormalizedRootData.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviNormalizedRootData.lean)
+- [`OriginalLeviRootFamily.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviRootFamily.lean)
+- [`OriginalLeviRotationEndpoint.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviRotationEndpoint.lean#L13)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_parameter_group_centralizer.md) includes supplementary proofs for this entry.

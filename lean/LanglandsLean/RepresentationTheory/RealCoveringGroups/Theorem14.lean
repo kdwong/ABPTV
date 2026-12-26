@@ -40,13 +40,7 @@ variable {E H G A M U E' H' G' A' M' : Type*}
   (δ' : Representation ℂ M' ℂ) (roots' : Finset (A' →ₗ[ℝ] ℝ))
   (μ' : Representation ℂ K' ℂ) (D : A' ≃ₗ[ℝ] A)
 
-
-local instance ambientPrincipalAdd (ν : A →ₗ[ℝ] ℂ) :
-    AddCommGroup (normalizedPrincipalSeries IG B K m logA δ roots ν).toSubmodule :=
-  Submodule.addCommGroup (R := ℂ) _
-local instance ambientPrincipalAdd' (η : A' →ₗ[ℝ] ℂ) :
-    AddCommGroup (normalizedPrincipalSeries IG' B' K' m' logA' δ' roots' η).toSubmodule :=
-  Submodule.addCommGroup (R := ℂ) _
+attribute [local instance] normalizedPrincipalSeriesAddCommGroup
 
 variable (hSection8 : (type_of% @theorem1324_unitarizable) →
     ∀ ν : A →ₗ[ℝ] ℂ,
@@ -79,5 +73,3 @@ theorem theorem14 (ν : A →ₗ[ℝ] ℂ)
   exact hSection8 (@theorem1324_unitarizable) ν hν
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.theorem14

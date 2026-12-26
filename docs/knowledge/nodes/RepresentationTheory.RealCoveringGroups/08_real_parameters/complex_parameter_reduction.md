@@ -17,15 +17,10 @@ uses:
 - unitary_shimura.algebraic_imaginary_centralizer
 - unitary_shimura.cocharacter_conjugation
 - unitary_shimura.associated_cartan_differential
-- unitary_shimura.coinduced_transitivity
 - unitary_shimura.normalized_induction_stages
 - unitary_shimura.compact_coinduction_exactness
-- unitary_shimura.compact_induction_haar_pairing
-- unitary_shimura.distinguished_paired_quotients
-- unitary_shimura.enveloping_hermitian_adjoint
-- unitary_shimura.hermitian_quotient
+- unitary_shimura.borel_trace_normalization
 - unitary_shimura.parabolic_compact_differential
-- unitary_shimura.normalized_parabolic_inducing_action
 - unitary_shimura.split_central_character_unitarity
 - unitary_shimura.tensor_product_unitarity
 - unitary_shimura.tensor_product_irreducibility
@@ -33,9 +28,17 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicDominantComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalProposition81
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviAmbientComparison
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviNormalization
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation84
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.Proposition81Reduction
   declarations:
   - Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff
   - Langlands.RealCoveringGroups.originalAlgebraic_proposition81
+  - Langlands.RealCoveringGroups.originalLevis_ambientUnitary_iff_of_algebraicLevi_conclusions
+  - Langlands.RealCoveringGroups.OriginalAlgebraicLeviHypotheses
+  - Langlands.RealCoveringGroups.RealGenuineSphericalComparison
+  - Langlands.RealCoveringGroups.associatedParameterPullback_simple_reflection
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -112,7 +115,7 @@ Here $\widetilde\delta_j$ is the selected irreducible compact Cartan constituent
 
 The same argument using (8.3)(a) and the linear Levi product theorem (8.3)(b) gives the linear criterion with central parameter $D_Z^t\nu_Z$ and spherical simple-factor parameters $D_{E_j}^t\nu_j$. Since $D_Z$ is a real linear isomorphism, $\operatorname{Re}(D_Z^t\nu_Z)=0$ is equivalent to $\operatorname{Re}\nu_Z=0$. This proves (8.4)(a).
 
-For a component on which the restricted cover splits, the coroot map is undoubled. The comparison of spherical constituents under the local isomorphism of the linear factors gives (8.4)(b). For a component with nontrivial restricted cover, the coroot formula identifies the comparison with that of its distinguished double cover and associated linear group. As $\nu_j$ is real, the assumed real-parameter correspondence gives (8.4)(c). The two Levi criteria are now equivalent term by term. Lemma 4.20 permits any pseudospherical linear inducing character. $\square$
+For a component on which the restricted cover splits, the coroot map is undoubled. The comparison of spherical constituents under the local isomorphism of the linear factors gives (8.4)(b). For a component with nontrivial restricted cover, the coroot formula identifies the comparison with that of its distinguished double cover and associated linear group. As $\nu_j$ is real, the assumed real-parameter correspondence gives (8.4)(c). The two Levi criteria are now equivalent term by term. [Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3) permits any pseudospherical linear inducing character. $\square$
 
 **Corollary.** If the real-parameter hypothesis is imposed only in the
 direction from the covering group to the associated linear group, then
@@ -127,8 +130,13 @@ distinguished constituent. \(\square\)
 
 **Formal statements.** [The dominant-parameter theorem](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicDominantComparison.lean#L454) proves the comparison for the prescribed based split realizations. [Proposition 8.1](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalProposition81.lean#L72) applies Weyl invariance. The induction equivalences and the real-parameter correspondence are explicit hypotheses. The reference proofs use propositional extensionality, classical choice, and the quotient principle.
 
-**Induction references.** ABPTV cite Knapp's Theorem 16.10 for the induction step and specify the extension needed for the cover and for the possibly disconnected linear group. Vogan's Lemma 3.2(5) imposes real infinitesimal character on the semisimple coefficient and nonvanishing of the purely imaginary central parameter on each nonzero adjoint weight. Adams, van Leeuwen, Trapa, and Vogan give irreducible induction for the imaginary-parameter Levi and a unitarizability criterion in the presence of invariant Hermitian forms. Applying it here requires identifying the given distinguished constituents with their Langlands quotients and treating the prescribed cover. [Knapp, Theorem 16.10](https://www.jstor.org/stable/j.ctt1bpm9sn.21) · [Vogan, §3](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf) · [Adams et al., Theorem 7.1](https://arxiv.org/pdf/1212.2192#page=35).
+**Induction references.** ABPTV cite Knapp's [Theorem 16.10](https://www.jstor.org/stable/j.ctt1bpm9sn.21) for the induction step and specify the extension needed for the cover and for the possibly disconnected linear group. Vogan's [Lemma 3.2](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf)(5) imposes real infinitesimal character on the semisimple coefficient and nonvanishing of the purely imaginary central parameter on each nonzero adjoint weight. Adams, van Leeuwen, Trapa, and Vogan give irreducible induction for the imaginary-parameter Levi and a unitarizability criterion in the presence of invariant Hermitian forms. Applying it here requires identifying the given distinguished constituents with their Langlands quotients and treating the prescribed cover. [Knapp, Theorem 16.10](https://www.jstor.org/stable/j.ctt1bpm9sn.21) · [Vogan, §3](https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-exposition-of-salamanca-vogan.pdf) · [Adams et al., Theorem 7.1](https://arxiv.org/pdf/1212.2192#page=35).
 
-The exactness, differential, and Haar pairing of normalized compact induction have their own hypotheses and proofs. They provide conditional results on preservation and reflection of unitarizability. [[node:unitary_shimura.normalized_induction_stages|Induction in stages]] · [[node:unitary_shimura.compact_coinduction_exactness|Exactness]] · [[node:unitary_shimura.parabolic_compact_differential|Differentiated compact action]] · [[node:unitary_shimura.compact_induction_haar_pairing|Haar pairing]] · [[node:unitary_shimura.distinguished_paired_quotients|Distinguished paired quotients]].
+The [[node:unitary_shimura.borel_trace_normalization|Borel trace identity]]
+identifies the normalizing character. The arguments on
+[[node:unitary_shimura.normalized_induction_stages|induction in stages in the earlier edition]],
+[[node:unitary_shimura.compact_coinduction_exactness|exactness]] and the
+[[node:unitary_shimura.parabolic_compact_differential|differentiated compact action]]
+leave the induction equivalences (8.2)(a) and (8.3)(a) as hypotheses.
 
 **Comparison with the compact proof.** In the compact edition, the equality of the coroot multipliers transports both the Cartan pairing and the simple-coroot formula. The restrictions of the inducing representation and the Cartan logarithm use the same subgroup isomorphism. The Weyl-group comparison then extends the equivalence to arbitrary complex parameters.

@@ -148,48 +148,4 @@ theorem SplitRealRootDatum.compactCartan_connectedComponent_eq_coroot_signs
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
     exact ⟨r i, (hm i).symm⟩
 
-local instance associatedComponentsLatticeFree {V : Type*} [AddCommGroup V] [Module ℚ V]
-    (L : Submodule ℤ V) [Module.Finite ℤ L] : Module.Free ℤ L := by
-  let : IsAddTorsionFree V := IsAddTorsionFree.of_module_rat V
-  exact Module.free_of_finite_type_torsion_free'
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3000000 in
-/-- For the retained datum, the kernel of the associated map on the compact
-Cartan is its intersection with the identity component of the associated
-real group. -/
-theorem associated_compactCartan_ker_eq_connectedComponent_retained
-    {I X Y : Type*} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Module ℚ Y]
-    (P : RootPairing I ℚ X Y) [Fintype I] [P.IsRootSystem] [P.IsCrystallographic]
-    {G G' : Grp (Over (Spec R))} {T : Subobject G} {T' : Subobject G'}
-    (d : SplitRealRootDatum (rootDatumOnCoweightLattice P (P.corootSpan ℤ)
-      (corootSpan_le_integralCoweightLattice P) le_rfl) G T)
-    (d' : SplitRealRootDatum (associatedRootDatum P) G' T')
-    (f : Torus T' ⟶ Torus T)
-    (hf : ∀ y, d'.cocharacter y ≫ f = d.cocharacter
-      (associatedLatticeMap P (associatedScaling : Y ≃ₗ[ℚ] Y).toLinearMap (P.corootSpan ℤ) y))
-    (ϑ : G' ⟶ G') (hϑ : ϑ ≫ ϑ = 𝟙 G') (θ : MulAut (pt ⟶ G'.X))
-    (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hc : @IsCompact (points ℝ G'.X.left ℂ) (complexPointsTopology G'.X.left)
-      {z | z ≫ ϑ.hom.hom = points.map ℝ G'.X.left Complex.conjAe.toAlgHom z})
-    (B : Subgroup (pt ⟶ G'.X))
-    (hA : borelThetaIntersection θ B = subgroupSchemePoints G' T' pt) :
-    let : IsAffineHom G'.X.hom := d'.algebraic.2.1
-    let : IsAffine G'.X.left := isAffine_of_isAffineHom G'.X.hom
-    let : Smooth G'.X.hom := d'.algebraic.1
-    let : IsTopologicalGroup (pt ⟶ G'.X) := topologicalGroup_of_lieGroup (Chart G') ∞
-    let M' := d'.cocharacterSignHom.range
-    ((((yonedaGrp.map f).app (op pt)).hom).comp M'.subtype).ker =
-      (Subgroup.connectedComponentOfOne (pt ⟶ G'.X)).comap
-        ((((yonedaGrp.map T'.arrow).app (op pt)).hom).comp M'.subtype) := by
-  let : IsAffineHom G'.X.hom := d'.algebraic.2.1
-  let : IsAffine G'.X.left := isAffine_of_isAffineHom G'.X.hom
-  let : Smooth G'.X.hom := d'.algebraic.1
-  let : GeometricallyConnected G'.X.hom := d'.algebraic.2.2.2
-  let : IsTopologicalGroup (pt ⟶ G'.X) := topologicalGroup_of_lieGroup (Chart G') ∞
-  let M' := d'.cocharacterSignHom.range
-  let hM' := d'.mem_range_cocharacterSignHom_iff
-  exact (associated_compactCartan_ker_retained P d f M' hM' d' hf).trans
-    (d'.compactCartan_connectedComponent_eq_coroot_signs ϑ hϑ θ hθ hc B hA M' hM').symm
-
 end Langlands.RealCoveringGroups

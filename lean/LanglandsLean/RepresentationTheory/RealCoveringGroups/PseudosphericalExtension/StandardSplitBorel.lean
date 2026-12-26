@@ -30,13 +30,11 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in
@@ -96,7 +94,6 @@ end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -172,12 +169,10 @@ theorem nonnegativeRootSubalgebra_normalizer_eq_self
     rw [hx0]
     exact B.toSubmodule.zero_mem
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -218,101 +213,7 @@ theorem complexified_splitBorel_orthogonal_le_and_normalizer_eq
       rw [hbC, nonnegative_rootSubalgebra_eq_cartan_sup_positive aC HC hregC]
     rw [he, nonnegativeRootSubalgebra_normalizer_eq_self aC HC hregC]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- A standard split Borel contains its trace orthogonal and is self-normalizing. -/
-theorem complexified_splitBorel_traceOrthogonal_eq_and_normalizer_eq
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] {n : ℕ}
-    (ρ : L →ₗ⁅ℝ⁆ Matrix (Fin n) (Fin n) ℝ)
-    (τ : L ≃ₗ⁅ℝ⁆ L) (hpos : ∀ x ≠ 0, 0 < -matrixTracePairing ρ (τ x) x)
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (hweight : ∀ r, rootSpace a r = weightSpace L r)
-    (hweightC : letI : (complexifiedLieSubalgebra a).IsCartanSubalgebra :=
-      isCartanSubalgebra_complexifiedLieSubalgebra a
-      ∀ r, rootSpace (complexifiedLieSubalgebra a) r = weightSpace (ℂ ⊗[ℝ] L) r)
-    (H : a) (hreg : ∀ α : a.root, α.1 H ≠ 0) (b : LieSubalgebra ℝ L)
-    (hb : b.toSubmodule = a.toSubmodule ⊔
-      ⨆ α : {α : a.root // 0 < α.1.1 H}, (rootSpace a (α.1.1 : a → ℝ)).toSubmodule) :
-    let aC := complexifiedLieSubalgebra a
-    letI : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-    let W := complexifiedLieSubalgebra b
-    let P := (positiveRootSubalgebra aC (complexifiedCartanVector a H)).toSubmodule
-    W.toSubmodule = aC.toSubmodule ⊔ P ∧
-      ((matrixTracePairing ρ).baseChange ℂ).orthogonal W.toSubmodule = P ∧
-      W.normalizer = W := by
-  let aC := complexifiedLieSubalgebra a
-  let : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-  let HC := complexifiedCartanVector a H
-  let Q := (matrixTracePairing ρ).baseChange ℂ
-  have hs := matrixTracePairing_baseChange_isSymm ρ
-  have hright (z : ℂ ⊗[ℝ] L) (hz : ∀ w, Q w z = 0) : z = 0 := by
-    by_contra hn
-    have h := re_neg_bilinForm_complexified_cartan_conj_pos τ (matrixTracePairing ρ) hpos z hn
-    change 0 < (-Q _ z).re at h
-    rw [hz, neg_zero, Complex.zero_re] at h
-    exact (lt_irrefl _ h)
-  have hQ : Q.Nondegenerate := ⟨fun z hz ↦ hright z fun w ↦ (hs.eq w z).trans (hz w), hright⟩
-  have hr := complexifiedCartanVector_regular_re_of_rootSpace_eq_weightSpace a H hreg hweight
-  have hbC := complexified_borel_eq_cartan_sup_positive_of_rootSpace_eq_weightSpace a hweight
-    hweightC H b hb
-  refine ⟨hbC, ?_, ?_⟩
-  · rw [hbC]
-    exact orthogonal_cartan_sup_positive_eq_of_invariant_form aC HC Q hQ hs
-      (matrixTracePairing_baseChange_lie_skewAdjoint ρ) hweightC hr
-  · have he : complexifiedLieSubalgebra b = nonnegativeRootSubalgebra aC HC := by
-      apply LieSubalgebra.toSubmodule_injective
-      rw [hbC, nonnegative_rootSubalgebra_eq_cartan_sup_positive aC HC hr]
-    rw [he, nonnegativeRootSubalgebra_normalizer_eq_self aC HC hr]
-
-/-- For a regular Cartan element, the zero root space is the entire
-generalized zero eigenspace of the adjoint endomorphism. -/
-theorem finrank_cartan_eq_natTrailingDegree_ad_of_regular_re
-    {L : Type*} [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L]
-    (a : LieSubalgebra ℂ L) [a.IsCartanSubalgebra] (H : a)
-    (hreg : ∀ f : Module.Dual ℂ a, rootSpace a (f : a → ℂ) ≠ ⊥ →
-      (f H).re = 0 → f = 0) :
-    Module.finrank ℂ a.toSubmodule = (ad ℂ L (H : L)).charpoly.natTrailingDegree := by
-  let D := ad ℂ L (H : L)
-  let N := ⨆ μ : ℂ, ⨆ (_ : μ ≠ 0), D.maxGenEigenspace μ
-  have hle (f : a → ℂ) :
-      (rootSpace a f).toSubmodule ≤ D.maxGenEigenspace (f H) :=
-    genWeightSpace_le_genWeightSpaceOf L H f
-  have hzero : a.toSubmodule ≤ D.maxGenEigenspace 0 := by
-    change a.toLieSubmodule.toSubmodule ≤ D.maxGenEigenspace 0
-    simpa only [rootSpace_zero_eq, Pi.zero_apply] using hle 0
-  have hspan : a.toSubmodule ⊔ N = ⊤ := by
-    have htop : ⨆ f : Weight ℂ a L, (rootSpace a (f : a → ℂ)).toSubmodule = ⊤ := by
-      rw [← LieSubmodule.iSup_toSubmodule, iSup_genWeightSpace_eq_top' ℂ a L]
-      rfl
-    apply top_unique
-    rw [← htop]
-    apply iSup_le
-    intro f
-    by_cases hz : f H = 0
-    · have hf0 : (f : Module.Dual ℂ a) = 0 :=
-        hreg f f.genWeightSpace_ne_bot' (by
-          rw [show (f : Module.Dual ℂ a) H = f H from rfl, hz, Complex.zero_re])
-      have he : (f : a → ℂ) = 0 := congrArg (fun g : Module.Dual ℂ a ↦ (g : a → ℂ)) hf0
-      rw [he, rootSpace_zero_eq]
-      exact le_sup_left
-    · have hμ : D.maxGenEigenspace (f H) ≤ N :=
-        le_iSup_of_le (f H) (le_iSup (fun _ : f H ≠ 0 ↦ D.maxGenEigenspace (f H)) hz)
-      exact (hle f).trans (hμ.trans le_sup_right)
-  have hdisj : Disjoint (D.maxGenEigenspace 0) N :=
-    D.independent_maxGenEigenspace 0
-  have he : D.maxGenEigenspace 0 = a.toSubmodule := by
-    apply le_antisymm _ hzero
-    intro x hx
-    have hx' : x ∈ a.toSubmodule ⊔ N := hspan.symm ▸ Submodule.mem_top
-    obtain ⟨u, hu, v, hv, rfl⟩ := Submodule.mem_sup.mp hx'
-    have hv' : v ∈ D.maxGenEigenspace 0 := by
-      simpa only [add_sub_cancel_left] using (D.maxGenEigenspace 0).sub_mem hx (hzero hu)
-    rw [Submodule.disjoint_def.mp hdisj _ hv' hv, add_zero]
-    exact hu
-  change Module.finrank ℂ a.toSubmodule = D.charpoly.natTrailingDegree
-  rw [← he, LinearMap.finrank_maxGenEigenspace_zero_eq]
-
 end Langlands.RealCoveringGroups
 
 end
 end
-

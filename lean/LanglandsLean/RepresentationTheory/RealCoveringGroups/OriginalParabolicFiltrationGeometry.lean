@@ -19,8 +19,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -28,7 +28,6 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Under dominance of the imaginary parameter, the original Borel lies
@@ -253,6 +252,5 @@ theorem exists_originalStandardParabolic_levi_retraction
   change m (path 0) = m (path 1) at h
   rw [hone, show path 0 = L.subtype.subgroupComap B₀ (R x) from Subtype.ext hzero] at h
   exact h
-
 
 end Langlands.RealCoveringGroups

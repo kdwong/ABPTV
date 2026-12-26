@@ -1,6 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.SpanningLongRootFamilies
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpanningStronglyOrthogonalRoots
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Self-centralizing long-root families in standard coordinates

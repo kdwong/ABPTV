@@ -1,41 +1,219 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCRotationDeterminantFromCoordinates
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCoordinateReflections
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedWeylReflection
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRootRotations
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootDeterminant
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EndpointPeriods
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDiagonalRecovery
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalGraphCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCBasedWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCHalfDeterminantLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedWeylReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticPrescribedFullTurns
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPseudosphericalCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCartanIntersection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCActualCompactLieComplexification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactLieStructure
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealGroup
 
 /-! # The genuine petite table for the original metaplectic group -/
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory Scheme Opposite LieAlgebra LieModule Matrix RealCoveringGroup RootPairing
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Matrix LieAlgebra LieModule Module RootPairing
+open scoped Matrix Matrix.Norms.Operator Manifold ContDiff
+
+variable {EG HG G EK HK K : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
+  [CompleteSpace EG] [FiniteDimensional ℝ EG] [TopologicalSpace HG]
+  {IG : ModelWithCorners ℝ EG HG}
+  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
+  [BoundarylessManifold IG G] [T2Space G]
+  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+  {IK : ModelWithCorners ℝ EK HK}
+  [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
+
+local notation "𝔤" => GroupLieAlgebra IG G
+
+attribute [local instance] finiteDimensionalGroupLieAlgebra
+
+variable {n : ℕ}
+local notation "J" => Fin (n + 1)
+local notation "R" => Matrix (J ⊕ J) (J ⊕ J) ℝ
+local notation "Sp" => (Matrix.symplecticGroup J ℝ : Type _)
+local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp J ℝ
+local notation "KC" => symplecticOrthogonalSubgroup J
+local notation "A" => symplecticDiagonalMatrixSubgroup J
+local notation "N" => (KC ⊓ Subgroup.normalizer (A : Set Sp) : Subgroup Sp)
+local notation "W" => ↥N ⧸ Subgroup.subgroupOf A N
+local notation "iN" => Subgroup.inclusion (inf_le_left : N ≤ KC)
+
+attribute [local instance] LieRing.ofAssociativeRing
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
+/-- The type C identification for the prescribed quarter turns also
+identifies the simple reflections of the coordinate base. -/
+theorem exists_typeC_based_weyl_of_prescribedQuarter
+    (b : K →* G) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
+    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
+    [IsTriangularizable ℝ a 𝔤]
+    (hdiag : ∀ X : 𝔤, X ∈ a ↔ (d X : R).IsDiag)
+    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
+    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
+    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
+    (η : a.root → ℝ → KC) (hη : ∀ α t,
+      (η α t).val.val = NormedSpace.exp (t • (d (normalizedRootGenerator (φ α)) : R))) :
+    let Q := IsKilling.rootSystem a
+    ∃ (Δ : Q.Base) (s : Δ.support ≃ J) (q : SignedPermutation J ≃* Q.weylGroup) (v : a.root → N),
+      IsEmpty Q.EmbeddedG2 ∧
+      (∀ i j, Δ.cartanMatrix i j = CartanMatrix.C (n + 1) (s i) (s j)) ∧
+      (∀ i : Δ.support, q (typeBStandardSimpleReflection n (s i)) = weylGroup.ofIdx Q i) ∧
+      (∀ α, iN (v α) = η α (Real.pi / 2)) ∧
+      (∀ α, q (typeCCompactWeylEquiv (QuotientGroup.mk (v α))) = weylGroup.ofIdx Q α) := by
+  let Q := IsKilling.rootSystem a
+  obtain ⟨hG₂, Δ, s, hcart, hcoord⟩ := exists_based_typeC_coordinates_of_symplecticLieEquiv a d hdiag
+  obtain ⟨u, hroots, v, hu, hv, hw⟩ :=
+    exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential b d a hdiag θ hθ hθi hneg φ hφ η hη
+  let q := signedPermutationWeylEquiv_of_rootSetC Q u hroots
+  have hroot (i : Δ.support) : Q.root i =
+      if ((s i : J) : ℕ) + 1 < n + 1 then u (s i) - u (Order.succ (s i))
+      else u (s i) + u (s i) := by
+    apply LinearMap.ext
+    intro X
+    split_ifs with hi
+    · simpa only [Q, if_pos hi, LinearMap.sub_apply, hu, IsKilling.rootSystem_root_apply,
+        Weight.toLinear_apply] using hcoord i X
+    · simpa only [Q, if_neg hi, LinearMap.add_apply, hu, IsKilling.rootSystem_root_apply,
+        Weight.toLinear_apply] using hcoord i X
+  exact ⟨Δ, s, q, v, hG₂, hcart,
+    typeC_signedCoordinates_preserve_simple_reflections Q u hroots Δ s hroot, hv, hw⟩
+
+end
+
+section
+
+open RootPairing Representation RealCoveringGroup Matrix
+open scoped ContDiff Manifold MonoidAlgebra TensorProduct Matrix.Norms.Operator
+
+variable {n : ℕ} {E V H : Type*} [Group E] [TopologicalSpace E] [T2Space E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] [FiniteDimensional ℝ V]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ V H} [I.Boundaryless]
+
+local notation "J" => Fin (n + 1)
+local notation "A" => symplecticDiagonalMatrixSubgroup J
+local notation "K" => symplecticOrthogonalSubgroup J
+variable (D : AlgebraicDoubleCover (Matrix.symplecticGroup (Fin (n + 1)) ℝ) E)
+local notation "Kc" => Subgroup.comap D.proj K
+
+variable [ChartedSpace H ↥(Subgroup.comap D.proj (symplecticOrthogonalSubgroup (Fin (n + 1))))]
+  [LieGroup I ∞ ↥(Subgroup.comap D.proj (symplecticOrthogonalSubgroup (Fin (n + 1))))]
+  [CompactSpace ↥(Subgroup.comap D.proj (symplecticOrthogonalSubgroup (Fin (n + 1))))]
+  {R : Type*}
+
+private local instance (X : Type*) [AddCommGroup X] [Module ℂ X] : Module ℝ X :=
+  Module.restrictScalars ℝ ℂ X
+private local instance (X : Type*) [AddCommGroup X] [Module ℂ X] : IsScalarTower ℝ ℂ X :=
+  IsScalarTower.restrictScalars ℝ ℂ X
+
+/-- A determinant half-character has level at most one half along a
+family of lifts of normalized symplectic root rotations. -/
+theorem typeC_halfDeterminant_pseudospherical_level
+    {HK : Type*} [TopologicalSpace HK] {V₀ : Type*}
+    [NormedAddCommGroup V₀] [NormedSpace ℝ V₀]
+    {I₀ : ModelWithCorners ℝ V₀ HK}
+    [ChartedSpace HK K] [LieGroup I₀ ∞ K]
+    (p : Kc →* K) (hp : ContMDiff I I₀ ∞ p)
+    (κ : Kc →* ℂˣ) (hκ : Continuous κ) (ε : Bool)
+    (hsq : ∀ g, (κ g : ℂ) ^ 2 =
+      if ε then (symplecticCompactDeterminant J (p g) : ℂ)
+      else ((symplecticCompactDeterminant J (p g) : ℂ))⁻¹)
+    (γ : R → ℝ → Kc) (hγ : ∀ r, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ r))
+    (h₀ : ∀ r, γ r 0 = 1)
+    (a : R → ℤ) (ha : ∀ r, a r = 0 ∨ a r = 1 ∨ a r = -1)
+    (hdet : ∀ r t, (symplecticCompactDeterminant J (p (γ r t)) : ℂ) =
+      Complex.exp (-(a r : ℂ) * Complex.I * (t : ℂ)))
+    (hsm : IsSmoothFiniteRepresentation (I := I) inferInstance
+      (scalarCharacterTwist κ (Representation.trivial ℂ Kc ℂ))) :
+    HasRepresentationLevelAtMost inferInstance _ hsm
+      (fun r ↦ rootCompactGenerator (γ r) (h₀ r)) (1 / 2) := by
+  have h := (hasRepresentationLevelAtMost_halfDeterminant_iff p hp
+    (inferInstance : Module.Finite ℂ ℂ) (Representation.trivial ℂ K ℂ)
+    (trivialComplexRepresentation_smooth (I := I₀)) κ hκ hsm γ hγ h₀ a hdet ε hsq (1 / 2))
+  apply h.mpr
+  refine ⟨by positivity, fun r z hz ↦ ?_⟩
+  have hz' := (trivialComplexRepresentation_level_zero (I := I₀)
+    (fun r ↦ rootCompactGenerator (I := I₀) (p ∘ γ r) (by simp [h₀ r]))).2 r z hz
+  have hz0 : z = 0 := norm_eq_zero.mp (le_antisymm hz' (norm_nonneg _))
+  rcases ha r with hr | hr | hr <;> cases ε <;> simp [hz0, hr, norm_div]
+
+end
+
+section
+
+open Matrix LieAlgebra LieModule Module RootPairing
+open scoped Matrix Matrix.Norms.Operator Manifold ContDiff
+
+variable {EG HG G EK HK K : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
+  [CompleteSpace EG] [FiniteDimensional ℝ EG] [TopologicalSpace HG]
+  {IG : ModelWithCorners ℝ EG HG}
+  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
+  [BoundarylessManifold IG G] [T2Space G]
+  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
+  {IK : ModelWithCorners ℝ EK HK}
+  [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
+
+local notation "𝔤" => GroupLieAlgebra IG G
+
+attribute [local instance] finiteDimensionalGroupLieAlgebra
+
+variable {n : ℕ}
+local notation "J" => Fin (n + 1)
+local notation "R" => Matrix (J ⊕ J) (J ⊕ J) ℝ
+local notation "Sp" => (Matrix.symplecticGroup J ℝ : Type _)
+local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp J ℝ
+local notation "KC" => symplecticOrthogonalSubgroup J
+attribute [local instance] LieRing.ofAssociativeRing
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1300000 in
+/-- In the stated symplectic coordinates the compact determinant has
+rotation exponent zero or one of the two signs. -/
+theorem exists_typeC_rotation_determinantWeights_of_coordinates
+    (b : K →* G) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
+    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
+    [IsTriangularizable ℝ a 𝔤]
+    (hdiag : ∀ X ∈ a, (d X : R).IsDiag)
+    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
+    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
+    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
+    (η : a.root → ℝ → KC) (hη : ∀ α t,
+      (η α t).val.val = NormedSpace.exp (t • (d (normalizedRootGenerator (φ α)) : R))) :
+    ∃ w : a.root → ℤ, (∀ α, w α = 0 ∨ w α = 1 ∨ w α = -1) ∧
+      ∀ α t, (symplecticCompactDeterminant J (η α t) : ℂ) =
+        Complex.exp (-(w α : ℂ) * Complex.I * (t : ℂ)) := by
+  classical
+  choose l r k hlr hk hJ using fun α ↦
+    typeCNormalizedRootGenerator_eq_root_pair b d a hdiag θ hθ hθi hneg α (φ α) (hφ α)
+  have hroot (α : a.root) (t : ℝ) : (η α t).val.val = NormedSpace.exp (t •
+      (k α • symplecticMatrixRootVector (l α) (r α) -
+        (k α)⁻¹ • symplecticMatrixRootVector (r α) (l α))) := by
+    rw [hη, hJ]
+  choose w hw hdet using fun α ↦ symplecticCompactDeterminant_of_normalizedRootRotation
+    (l α) (r α) (hlr α) (η α) (k α) (hk α) (hroot α)
+  refine ⟨w, ?_, hdet⟩
+  intro α
+  by_cases h : (l α).elim id id = (r α).elim id id
+  · exact Or.inr (by simpa only [if_pos h] using hw α)
+  · exact Or.inl (by simpa only [if_neg h] using hw α)
+
+end
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme Opposite LieAlgebra LieModule Matrix RealCoveringGroup RootPairing
 open Langlands.AlgebraicGeometry Langlands.ReductiveGroups Langlands.Tori
 open scoped CategoryTheory.MonObj ContDiff Manifold TensorProduct Matrix.Norms.Operator
 
-namespace Langlands.RealCoveringGroups
-
 set_option quotPrecheck false
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -47,17 +225,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
 local notation "Tangent" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
-local instance typeCRecoveryTangentFinite : FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
-
-local instance typeCRecoveryAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) := {
-  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-  toLocallyOfFiniteType := inferInstance }
-
-local instance typeCRecoveryRegularity {V H U : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ V H} [Group U] [TopologicalSpace U]
-    [ChartedSpace H U] [LieGroup I ∞ U] : LieGroup I (minSmoothness ℝ 3) U :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {E : Type*} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   [T2Space E] [ConnectedSpace E]
@@ -268,4 +436,3 @@ theorem exists_original_typeC_metaplecticPetiteTable_and_basedWeyl_recovered
      (χ ε) (hχ ε).1 ε (hsq ε) compactRotation hγ h₀ w hw' hdet hτ⟩
 
 end Langlands.RealCoveringGroups
-

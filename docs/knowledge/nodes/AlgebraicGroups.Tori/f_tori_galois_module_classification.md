@@ -19,27 +19,6 @@ uses:
 - tori.classification_hom_level
 - tori.characters_as_group_like_elements
 - tori.anisotropic_torus
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.CharLattice
-  - LanglandsLean.AlgebraicGroups.Tori.Classification
-  - LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
-  - LanglandsLean.AlgebraicGroups.Tori.TwistedGroupAlgebra
-  - LanglandsLean.AlgebraicGroups.ReductiveGroups.Diagonalizable
-  declarations:
-  - Langlands.Tori.charRep
-  - Langlands.Tori.TorusAlgCat
-  - Langlands.Tori.TorusCat
-  - Langlands.Tori.LatticeCat
-  - Langlands.Tori.charLatticeRep
-  - Langlands.Tori.charLatticeFunctor
-  - Langlands.Tori.charLatticeFunctor_faithful
-  - Langlands.Tori.charLatticeFunctor_full
-  - Langlands.Tori.charLatticeFunctor_essSurj
-  - Langlands.Tori.toriClassification
-  - Langlands.ReductiveGroups.diagCharEquiv
-  - Langlands.ReductiveGroups.diag_bialgEquiv_iff_addEquiv
-  - Langlands.Tori.twistedGroupAlgebra
 source:
   spans:
   - artifact: springer-linear-algebraic-groups
@@ -53,7 +32,6 @@ source:
 verification:
   statement: accepted
   proof: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Does the classification use the separable Galois action and not assume the torus is split over F?"
@@ -161,3 +139,7 @@ theory built on the almost-complement statement is
 [[node:tori.split_anisotropic_decomposition]]. Both consume this
 classification, so they are cited here only as forward pointers, not
 as inputs.
+
+The earlier Lean edition contains the remaining constructions in [`Classification.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Classification.lean#L59).
+
+The earlier edition records the related statements in [CharLattice.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharLattice.lean) and [TwistedGroupAlgebra.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/TwistedGroupAlgebra.lean).

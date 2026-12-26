@@ -16,15 +16,7 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 
-local instance chosenProductInducedAddCommGroup
-    {E H G K B V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [Group G] [TopologicalSpace G] [ChartedSpace H G]
-    [LieGroup I ∞ G] [Monoid K] [Monoid B]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V]
-    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
-    (k : K →* G) (φ : B →* G) (σ : Representation ℂ B V) :
-    AddCommGroup (smoothFiniteCoinducedSubrepresentation I k φ σ).toSubmodule :=
-  Submodule.addCommGroup (R := ℂ) (M := Representation.coindV φ σ) _
+attribute [local instance] inducedAddCommGroup
 
 private theorem transport_chosenCompactOccurrence
     {C g E F U U' : Type*} [Group C] [LieRing g] [LieAlgebra ℂ g]
@@ -129,7 +121,7 @@ theorem exists_distinguishedPiProduct_constituent_with_unitarity_iff.{uG, uV}
     exact Module.finrank_pos_iff_exists_ne_zero.mp hp
   choose f hf using hocc
   let (i : ι) : IsSimpleModule (jointActionAlgebra (π i) (d i)) (J i) :=
-    isSimpleModule_of_simple_action_module (ρ i) (b i) (hs i)
+    isSimpleModule_induced_jointActionAlgebra (ρ i) (b i) (hs i)
   let (i : ι) : Nontrivial (J i) :=
     IsSimpleModule.nontrivial (jointActionAlgebra (π i) (d i)) (J i)
   obtain ⟨T, hT, hTL⟩ :=

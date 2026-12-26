@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialAdjointCubic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import LieGroups.HomomorphismLieAlgebra
 
 /-! # Adjoint action of an exponential in a faithful smooth realization -/
 

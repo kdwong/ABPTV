@@ -9,6 +9,12 @@ topics:
 uses:
   - unitary_shimura.original_ideal_long_coroot_comparison
   - unitary_shimura.split_complex_cartan_type
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCartanType
+  declarations:
+    - Langlands.RealCoveringGroups.exists_rootEquiv_prescribed_ideal_fundamentalCartan
 verification: {}
 ---
 
@@ -33,5 +39,3 @@ carrying the original splitting Cartan complexification to the prescribed
 fundamental Cartan complexification. Apply the original Cayley root-length
 comparison and the real-to-complex Cartan-type comparison to this same
 automorphism. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

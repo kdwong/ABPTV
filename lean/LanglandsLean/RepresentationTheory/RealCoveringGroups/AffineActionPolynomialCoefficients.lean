@@ -1,6 +1,5 @@
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Analysis.Complex.Basic
 

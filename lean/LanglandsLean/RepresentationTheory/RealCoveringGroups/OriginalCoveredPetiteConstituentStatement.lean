@@ -1,14 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteChartComparison
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixKilling
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DefiniteSpinActualCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSymplecticExclusion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalBasedQuarterTurns
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactExtension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootFamilyComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorHighestWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoRowRepresentation
@@ -26,14 +21,12 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option quotPrecheck false
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -51,10 +44,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   (C : AlgebraicDoubleCover (S ⟶ G.X) E)
   (B₀ : Subobject G)
 
-private local instance : FiniteDimensional ℝ Lie[G] := inferInstanceAs (FiniteDimensional ℝ (V G))
-private local instance : IsAlgebraicGroup G.X.left (Spec R) :=
-  { toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-    toLocallyOfFiniteType := inferInstance }
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 local notation "B" => subgroupSchemePoints G B₀ S
 local notation "A" => borelThetaIntersection θ B
 local notation "M" => compactCartanIntersection θ B

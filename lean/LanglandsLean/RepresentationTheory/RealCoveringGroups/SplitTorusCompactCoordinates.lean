@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealRootDatumCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedSplitLinearGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 
 /-!
 # Compact coordinates on a split real torus
@@ -60,65 +58,6 @@ def SplitRealRootDatum.cocharacterSignHom (d : SplitRealRootDatum D G T) :
     change gmRealPoint (-1) ≫ (d.cocharacter (y.toAdd + z.toAdd)).hom.hom = _
     rw [d.cocharacter_add_hom, MonObj.comp_mul]
     rfl
-
-/-- The kernel of cocharacter evaluation at minus one is twice the lattice. -/
-theorem SplitRealRootDatum.cocharacter_neg_one_eq_one_iff
-    [Module.Free ℤ Y] [Module.Finite ℤ Y]
-    (d : SplitRealRootDatum D G T) (y : Y) :
-    cocharacterRealMap (d.cocharacter y) (-1) = 1 ↔
-      y ∈ (2 : ℤ) • (⊤ : Submodule ℤ Y) := by
-  classical
-  constructor
-  · intro h
-    let b := Module.Free.chooseBasis ℤ Y
-    let := Fintype.ofFinite (Module.Free.ChooseBasisIndex ℤ Y)
-    have heven (i : Module.Free.ChooseBasisIndex ℤ Y) : (2 : ℤ) ∣ b.coord i y := by
-      let x := D.toPerfPair.symm (b.coord i)
-      have hc := characterRealUnit_cocharacterRealMap_of_eq_zpow
-        (d.character x) (d.cocharacter y) _ (d.pairing x y) (-1)
-      rw [h, characterRealUnit_one] at hc
-      have hx : D.toLinearMap x y = b.coord i y :=
-        DFunLike.congr_fun (D.toPerfPair.apply_symm_apply (b.coord i)) y
-      rw [hx] at hc
-      rcases Int.even_or_odd (b.coord i y) with he | ho
-      · exact even_iff_two_dvd.mp he
-      · rw [ho.neg_one_zpow] at hc
-        have hv := congrArg (fun u : ℝˣ ↦ (u : ℝ)) hc
-        norm_num at hv
-    choose k hk using heven
-    refine (Submodule.mem_smul_pointwise_iff_exists _ _ _).mpr
-      ⟨∑ i, k i • b i, Submodule.mem_top, ?_⟩
-    rw [Finset.smul_sum]
-    calc
-      _ = ∑ i, b.coord i y • b i := by simp only [smul_smul, ← hk]
-      _ = y := b.sum_repr y
-  · intro hy
-    obtain ⟨z, _, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hy
-    apply d.realPoint_ext
-    intro x
-    rw [characterRealUnit_cocharacterRealMap_of_eq_zpow _ _ _ (d.pairing x _),
-      characterRealUnit_one, map_smul]
-    change (-1 : ℝˣ) ^ (2 * D.toLinearMap x z) = 1
-    rw [zpow_mul]
-    norm_num
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual endpoint map is natural for a torus homomorphism that induces
-its prescribed cocharacter-lattice map. -/
-theorem SplitRealRootDatum.cocharacter_neg_one_naturality
-    {J X' Y' : Type*} [AddCommGroup X'] [AddCommGroup Y']
-    {D' : RootDatum J X' Y'} {G' : Grp (Over S)} {T' : Subobject G'}
-    (d : SplitRealRootDatum D G T) (d' : SplitRealRootDatum D' G' T')
-    (f : Torus T ⟶ Torus T') (ψ : Y →ₗ[ℤ] Y')
-    (hf : ∀ y, d.cocharacter y ≫ f = d'.cocharacter (ψ y)) (y : Y) :
-    ((yonedaGrp.map f).app (op pt)).hom (cocharacterRealMap (d.cocharacter y) (-1)) =
-      cocharacterRealMap (d'.cocharacter (ψ y)) (-1) := by
-  change (gmRealPoint (-1) ≫ (d.cocharacter y).hom.hom) ≫ f.hom.hom = _
-  rw [Category.assoc]
-  change gmRealPoint (-1) ≫ (d.cocharacter y ≫ f).hom.hom = _
-  rw [hf]
-  rfl
-
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem torus_basis_reconstruction {J : Type*} [Fintype J]
@@ -251,5 +190,3 @@ theorem SplitRealRootDatum.mem_range_cocharacterSignHom_iff
     exact ⟨Multiplicative.ofAdd y, hy⟩
 
 end Langlands.RealCoveringGroups
-
-

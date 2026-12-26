@@ -31,7 +31,6 @@ lean:
   - Langlands.RealCoveringGroups.mfderiv_mulAut_map_lie
   - Langlands.RealCoveringGroups.mulAutDifferential
   - Langlands.RealCoveringGroups.mulAutDifferential_apply
-  - Langlands.RealCoveringGroups.isGroupCartanInvolution_iff
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -41,7 +40,7 @@ source:
 
 # The actual differential of a smooth Lie-group automorphism
 
-**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701; Cartan-intertwining discussion following (4.3), p. 710. The paper uses the differential of the actual Cartan automorphism. This auxiliary theorem proves bracket preservation and the comparison of the group and Lie algebra conditions. ABPTV does not state this general differential theorem separately.
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701; Cartan-intertwining discussion following (4.3), p. 710. The paper uses the differential of the actual Cartan automorphism. The following result gives the required bracket preservation.
 
 Let $G$ be a real Lie group with a complete normed model space. Let
 $\theta:G\to G$ be a group automorphism such that $\theta$ and
@@ -53,11 +52,6 @@ automorphism. In particular, for every $X,Y\in\mathfrak g_0$,
 $$
 d\theta_1[X,Y]=[d\theta_1X,d\theta_1Y].
 $$
-If $G$ is finite dimensional and $\mathfrak g_0$ is semisimple, then
-$\theta$ satisfies the existing group Cartan-involution condition if and
-only if $\theta^2=\operatorname{id}$ and $d\theta_1$ is a
-[[node:unitary_shimura.cartan_involutions|Cartan involution]] of
-$\mathfrak g_0$.
 
 **Proof.** The chain rule applied to the two inverse compositions shows
 that $d\theta_1$ is a linear isomorphism. Differentiating
@@ -65,7 +59,4 @@ $\theta\circ L_g=L_{\theta(g)}\circ\theta$ shows that the invariant field
 associated to $X$ is carried to the invariant field associated to
 $d\theta_1X$. Pullback by a smooth diffeomorphism preserves brackets of
 vector fields. Evaluating that identity at the identity of $G$ proves
-bracket preservation. The Cartan comparison then follows from the
-chain-rule involutivity result and the identical Killing-form positivity
-conditions. Group involutivity remains an explicit condition; it is not
-deduced from the derivative on a possibly disconnected group. $\square$
+bracket preservation. $\square$

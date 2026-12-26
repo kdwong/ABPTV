@@ -1,6 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RationalRestriction
 import Mathlib.RepresentationTheory.FDRep
-import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-! # Bijection on classes defined by occurrence of compact types -/
 
@@ -44,6 +43,14 @@ theorem compact_occurrence_of_FDRep_iso
   have hv := DFunLike.congr_fun hzero w
   exact hv
 
+/-- A joint isomorphism intertwines the restricted actions as well. -/
+theorem JointRepresentation.IsIsomorphic.restrictGroup
+    {C : Type*} [Group C] {X Y : JointRepresentation.{u} K g}
+    (h : X.IsIsomorphic Y) (ι : C →* K) :
+    (X.restrictGroup ι).IsIsomorphic (Y.restrictGroup ι) := by
+  obtain ⟨e, hk, hl⟩ := h
+  exact ⟨e, fun c ↦ hk (ι c), hl⟩
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
 /-- If occurrence matches the compact types and the joint representations
@@ -53,38 +60,39 @@ bijection on isomorphism classes.
 Blueprint: unitary_shimura.distinguished_factor
 -/
 theorem exists_compactOccurrence_class_equiv
-    (Q : ObjectProperty (FDRep ℂ K)) (P : JointRepresentation.{u} K g → Prop)
-    (hQ : ∀ a : Q.FullSubcategory, ∃ X : {X // P X}, X.1.ContainsCompactType a.obj)
-    (hP : ∀ X : {X // P X}, ∃ a : Q.FullSubcategory, X.1.ContainsCompactType a.obj)
+    {A : Type*} [Group A] (ι : K →* A)
+    (Q : ObjectProperty (FDRep ℂ K)) (P : JointRepresentation.{u} A g → Prop)
+    (hQ : ∀ a : Q.FullSubcategory, ∃ X : {X // P X}, (X.1.restrictGroup ι).ContainsCompactType a.obj)
+    (hP : ∀ X : {X // P X}, ∃ a : Q.FullSubcategory, (X.1.restrictGroup ι).ContainsCompactType a.obj)
     (hXuniq : ∀ (a : Q.FullSubcategory) (X Y : {X // P X}),
-      X.1.ContainsCompactType a.obj → Y.1.ContainsCompactType a.obj → X.1.IsIsomorphic Y.1)
+      (X.1.restrictGroup ι).ContainsCompactType a.obj → (Y.1.restrictGroup ι).ContainsCompactType a.obj → X.1.IsIsomorphic Y.1)
     (hauniq : ∀ (a b : Q.FullSubcategory) (X : {X // P X}),
-      X.1.ContainsCompactType a.obj → X.1.ContainsCompactType b.obj → Nonempty (a ≅ b)) :
+      (X.1.restrictGroup ι).ContainsCompactType a.obj → (X.1.restrictGroup ι).ContainsCompactType b.obj → Nonempty (a ≅ b)) :
     ∃ e : Quotient (isIsomorphicSetoid Q.FullSubcategory) ≃ JointRepresentation.IsomorphismClasses P,
       ∀ (a : Q.FullSubcategory) (X : {X // P X}),
-        e (Quotient.mk _ a) = Quotient.mk _ X ↔ X.1.ContainsCompactType a.obj := by
+        e (Quotient.mk _ a) = Quotient.mk _ X ↔ (X.1.restrictGroup ι).ContainsCompactType a.obj := by
   classical
   let R := JointRepresentation.isomorphismSetoid.comap
-    (Subtype.val : {X // P X} → JointRepresentation.{u} K g)
+    (Subtype.val : {X // P X} → JointRepresentation.{u} A g)
   let F (a : Q.FullSubcategory) := (hQ a).choose
-  have hF (a : Q.FullSubcategory) : (F a).1.ContainsCompactType a.obj := (hQ a).choose_spec
+  have hF (a : Q.FullSubcategory) : ((F a).1.restrictGroup ι).ContainsCompactType a.obj := (hQ a).choose_spec
   let f : Quotient (isIsomorphicSetoid Q.FullSubcategory) → Quotient R :=
     Quotient.lift (fun a ↦ Quotient.mk R (F a)) fun a b ⟨i⟩ ↦
       Quotient.sound (hXuniq b (F a) (F b) (compact_occurrence_of_FDRep_iso (Q.ι.mapIso i) (hF a)) (hF b))
   have he (a : Q.FullSubcategory) (X : {X // P X}) :
-      f (Quotient.mk _ a) = Quotient.mk R X ↔ X.1.ContainsCompactType a.obj := by
+      f (Quotient.mk _ a) = Quotient.mk R X ↔ (X.1.restrictGroup ι).ContainsCompactType a.obj := by
     constructor
     · intro h
       have heq : (F a).1.IsIsomorphic X.1 := Quotient.exact h
       obtain ⟨j, hj⟩ := hF a
-      exact heq.exists_nonzero_intertwiner a.obj.ρ j hj
+      exact (heq.restrictGroup ι).exists_nonzero_intertwiner a.obj.ρ j hj
     · intro h
       exact Quotient.sound (hXuniq a (F a) X (hF a) h)
   have hinj : Function.Injective f := by
     intro x y
     refine Quotient.inductionOn₂ x y ?_
     intro a b h
-    have hh : (F b).1.ContainsCompactType a.obj := (he a (F b)).mp h
+    have hh : ((F b).1.restrictGroup ι).ContainsCompactType a.obj := (he a (F b)).mp h
     exact Quotient.sound (hauniq a b (F b) hh (hF b))
   have hsurj : Function.Surjective f := by
     intro x

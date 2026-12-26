@@ -34,7 +34,7 @@ The root-rotation assertions are divided into four results. This entry records t
 - III. [[node:unitary_shimura.integrated_root_rotation_periods]]
 - IV. [[node:unitary_shimura.periodic_compact_spectrum]]
 
-For applications to every original algebraic root, I supplies the normalized maps, II supplies the compact rotation, and III and IV give its periods and spectra. Theorem II is proved independently of I for the normalized maps and original coroot differential identity already assumed in its statement. The general period theorem III is likewise proved for supplied maps, and the general spectral theorem IV for supplied periodic curves.
+For applications to every original algebraic root, I supplies the normalized maps, II supplies the compact rotation, and III and IV give its periods and spectra. In the earlier edition, Theorem II is proved independently of I for the normalized maps and original coroot differential identity already assumed in its statement. The general period theorem III is likewise proved for supplied maps, and the general spectral theorem IV for supplied periodic curves.
 
 ## Coverage of the former combined statement
 

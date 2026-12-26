@@ -29,8 +29,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverEndpoint
   declarations:
   - Langlands.RealCoveringGroups.rootRotation_eq_rankOneImage
-  - Langlands.RealCoveringGroups.rootCoverElement_eq_rankOneImage
-  - Langlands.RealCoveringGroups.rootCoverElement_sq_rankOneImage
   - Langlands.RealCoveringGroups.rootRotation_eq_rankOneImage_of_mfderiv_eq
 ---
 
@@ -54,3 +52,5 @@ For the assertion about the prescribed root element, fix a subgroup $M\subseteq 
 **Proof.** Uniqueness of smooth one-parameter subgroups gives equality of the projected curves from equality of their actual tangent generators. Apply the preceding theorem. $\square$
 
 The endpoint equality is a conclusion, not an assumption. The base-curve identity, the source period, and the existence of the rank-one maps must still be established in the full root-rotation theorem.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/06_coroot_endpoints/rank_one_cover_endpoint.md) includes supplementary proofs for this entry.

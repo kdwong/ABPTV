@@ -10,18 +10,12 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeARealRankOneSineMoments
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeARankOneLevelTwoKernel
   declarations:
   - Langlands.RealCoveringGroups.intervalIntegrable_typeASineMoment
   - Langlands.RealCoveringGroups.intervalIntegrable_realSineKernel
   - Langlands.RealCoveringGroups.typeASineMoment_pos
-  - Langlands.RealCoveringGroups.typeASineMoment_recurrence
-  - Langlands.RealCoveringGroups.typeASineMoment_two
-  - Langlands.RealCoveringGroups.realSineKernel_weight_two_integrals
-  - Langlands.RealCoveringGroups.realSineKernel_normalized_integral_of_levelTwo
   - Langlands.RealCoveringGroups.realSineKernel_cartan_integral
   - Langlands.RealCoveringGroups.realSineKernel_root_integral
-  - Langlands.RealCoveringGroups.bijective_realSineKernel_convolution_of_level_two
 verification:
   alignment: pending
 ---
@@ -77,3 +71,7 @@ $$
 $$
 
 **Proof.** Differentiate $2\sin(t)^\nu\cos(t)F(t)$ and $\sin(t)^{\nu+1}F(t)$ on $(0,\pi)$. In the first case the derivative is the integrand on the left plus $(\nu-1)w(t)F(t)$. In the second case it is the stated integrand. In both cases the primitive is continuous on $[0,\pi]$ and vanishes at the endpoints. The derivatives are integrable because $w$ is integrable and the other factors are continuous on the closed interval. The fundamental theorem of calculus yields both identities. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeARankOneLevelTwoKernel.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeARankOneLevelTwoKernel.lean#L193).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_real_sine_moments.md) includes supplementary proofs for this entry.

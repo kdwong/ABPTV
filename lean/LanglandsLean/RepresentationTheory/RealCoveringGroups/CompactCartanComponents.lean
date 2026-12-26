@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointConjugacy
-import Mathlib.Topology.Homotopy.Lifting
 
 /-! # Split Cartan normalizers and compact components -/
 

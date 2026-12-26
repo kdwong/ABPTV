@@ -1,8 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSymmetric
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSignedWeights
-import Mathlib.Logic.Equiv.Fintype
 
 /-!
 # The three-coordinate sign condition in a symmetric-group realization
@@ -77,7 +74,7 @@ theorem petiteWeylRepresentation_trivial_or_twoRow [Fintype I]
       intro v hv hw
       by_contra hne
       apply IsPetiteWeylRepresentation.simple_pair P hρ hi hj ha
-      apply (containsRootPairSign_iff_exists_negative_eigenvector P ρ i j).mpr
+      apply (containsRootPairSign_iff_exists_eigenvector P ρ i j).mpr
       exact ⟨v, hne, by simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, hqi] using hv,
         by simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, hqj] using hw⟩
     · intro a b' c hab hac hbc
@@ -157,7 +154,7 @@ theorem petiteWeylRepresentation_signed_trivial_or_twoRow_or_subset [Fintype I]
       v = 0 := by
     by_contra hne
     exact IsPetiteWeylRepresentation.simple_pair P hρ hi hj ha
-      ((containsRootPairSign_iff_exists_negative_eigenvector P ρ i j).mpr ⟨v, hne, hv, hw⟩)
+      ((containsRootPairSign_iff_exists_eigenvector P ρ i j).mpr ⟨v, hne, hv, hw⟩)
   apply signedPermutation_trivial_or_twoRow_or_subset R
   · by_cases hc : 3 ≤ Fintype.card I
     · obtain ⟨a, b', c, i, j, hab, hac, hbc, hi, hj, ha, hqi, hqj⟩ := h₃ hc

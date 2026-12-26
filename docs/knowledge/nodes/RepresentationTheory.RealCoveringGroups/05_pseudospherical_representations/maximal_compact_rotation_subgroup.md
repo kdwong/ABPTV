@@ -22,17 +22,11 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicRotationSubgroup
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialCentralizerComponent
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LiftedMaximalRotationSubgroup
   declarations:
-  - Langlands.RealCoveringGroups.lieGroupExp_eq_lieExp
   - Langlands.RealCoveringGroups.exists_lieGroupExp_localHomeomorph
   - Langlands.RealCoveringGroups.lie_eq_zero_of_adjoint_exp_smul_fixed
   - Langlands.RealCoveringGroups.compact_pathConnected_rotationSubgroup
   - Langlands.RealCoveringGroups.lieGroupExp_mem_rotationSubgroup_of_mem_span
-  - Langlands.RealCoveringGroups.subgroupOf_centralizer_eq_connectedComponentOfOne_of_fixed_exp
-  - Langlands.RealCoveringGroups.eq_of_connected_abelian_of_centralizer_component
-  - Langlands.RealCoveringGroups.exists_maximal_compact_rotationSubgroup
 verification:
   alignment: pending
 ---
@@ -110,3 +104,5 @@ Differentiating at zero gives $[z_i,X]=0$ for every $i$.
 The centralizer theorem now puts $X$ in the span of the $z_i$.
 By the first lemma, its exponential belongs to $\widetilde T$.
 Apply the second lemma. $\square$
+
+The earlier Lean edition contains supporting arguments in [`ExponentialCentralizerComponent.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ExponentialCentralizerComponent.lean) and [`LiftedMaximalRotationSubgroup.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LiftedMaximalRotationSubgroup.lean#L71).

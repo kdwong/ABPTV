@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedPBW
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 
 /-!
 # Symmetric tensors and the induced PBW quotient
@@ -221,10 +219,7 @@ theorem exists_compactLieInduced_symbol_intertwiner
 
 section CompactLift
 
-local instance symbolLiftReal (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance symbolLiftRealTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {E H K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

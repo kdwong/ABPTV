@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeights
-import Mathlib.Algebra.Lie.Weights.RootSystem
 
 /-!
 # Adjacent root brackets in the original reductive Lie algebra

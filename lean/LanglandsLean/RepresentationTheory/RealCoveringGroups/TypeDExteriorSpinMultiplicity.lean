@@ -1,8 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDExteriorTensorWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedSubsetDuality
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFour
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCoordinateMonomialAction
-import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 /-! # Exterior and spin factors in the covering type D multiplicity
 
@@ -202,19 +199,6 @@ private def exteriorLeftProjection (p : N →* Nₘ) : N →* K :=
 private def coveredTypeDWeyl (p : N →* Nₘ) : N →* W :=
   (typeD_splitWeylAction (J := J)).comp p
 
-private theorem signedSubset_on_basis (k : ℕ) (w : SignedPermutation J) (I : X[k]) :
-    signedSubsetRepresentation k w (b[k] I) =
-      subsetSign w.left (subsetPermutation k w.right I).val •
-        b[k] (subsetPermutation k w.right I) := by
-  classical
-  funext L
-  by_cases h : L = subsetPermutation k w.right I
-  · subst L
-    simp [Pi.basisFun_apply]
-  · have h' : (subsetPermutation k w.right).symm L ≠ I := fun he ↦
-      h ((Equiv.symm_apply_eq _).mp he)
-    simp [Pi.basisFun_apply, Pi.single_apply, h, h']
-
 set_option quotPrecheck false in
 set_option maxHeartbeats 2000000 in
 /-- The exterior and Clifford reordering signs cancel. The restriction
@@ -279,14 +263,13 @@ def typeDExteriorSpinNormalizerTensorEquiv (k : ℕ) (p : N →* Nₘ)
   change T ((signedSubsetRepresentation k w (b[k] I)) ⊗ₜ[ℂ] μ g v) =
     TensorProduct.map _ (τ g) (T (b[k] I ⊗ₜ[ℂ] v))
   have hwI : subsetPermutation k w.right I = I' := by rw [hw]
-  rw [signedSubset_on_basis, hwI, hsign, ← TensorProduct.smul_tmul', map_smul,
+  rw [signedSubset_basis, hwI, hsign, ← TensorProduct.smul_tmul', map_smul,
     tensorBasisEquiv_tmul, tensorBasisEquiv_tmul, TensorProduct.map_tmul, hleft, hright,
     TensorProduct.smul_tmul_smul, mul_mul_mul_comm, hε₂, mul_one, subsetSign_mul]
 
 section CliffordRealization
 
 variable [Module ℝ F] [IsScalarTower ℝ ℂ F]
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable (s : ℝ)
 local notation "Q" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)
@@ -483,31 +466,5 @@ theorem typeDExteriorSpin_hodgeIntertwines (k : ℕ) (h : 2 * k = Fintype.card J
       simp only [middleSubsetComplement, Set.powersetCard.coe_compl, Finset.mem_compl]
     rw [TensorProduct.smul_tmul, hA, hcomp, TensorProduct.tmul_smul]
   exact LinearMap.congr_fun he x
-
-/-- The volume character on the inducing half-spin space gives the scalar
-of the Hodge operator on a complemented subset. -/
-theorem typeDExteriorSpin_hodgeScalar (k : ℕ) (η : ℂ) (hη : η * η = 1) :
-    (-1 : ℂ) ^ (k * (k + 1) / 2) * (((-Complex.I) ^ k) * η)⁻¹ =
-      (((-1 : ℂ) ^ (k * (k - 1) / 2)) * (-Complex.I) ^ k) * η := by
-  have hk : k * (k + 1) / 2 = k * (k - 1) / 2 + k := by
-    cases k with
-    | zero => simp
-    | succ k =>
-        have h : (k + 1) * (k + 1 + 1) = (k + 1) * k + 2 * (k + 1) := by ring
-        simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel] at *
-        rw [h, Nat.add_mul_div_left _ _ (by decide : 0 < 2)]
-  have hη₀ : η ≠ 0 := by
-    intro h
-    simp [h] at hη
-  have hI₀ : (-Complex.I) ^ k ≠ 0 := pow_ne_zero _ (neg_ne_zero.mpr Complex.I_ne_zero)
-  apply mul_right_cancel₀ (mul_ne_zero hI₀ hη₀)
-  rw [mul_assoc, inv_mul_cancel₀ (mul_ne_zero hI₀ hη₀), mul_one, hk, pow_add]
-  calc
-    (-1 : ℂ) ^ (k * (k - 1) / 2) * (-1 : ℂ) ^ k =
-        (-1 : ℂ) ^ (k * (k - 1) / 2) * (((-Complex.I) ^ k * (-Complex.I) ^ k) * (η * η)) := by
-          rw [hη, mul_one, ← mul_pow]
-          simp [Complex.I_mul_I]
-    _ = ((-1 : ℂ) ^ (k * (k - 1) / 2) * (-Complex.I) ^ k) * η *
-        ((-Complex.I) ^ k * η) := by ring
 
 end Langlands.RealCoveringGroups

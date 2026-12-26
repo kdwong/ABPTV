@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
 
 noncomputable section

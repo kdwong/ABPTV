@@ -11,6 +11,12 @@ uses:
   - unitary_shimura.original_ideal_level_coroot_comparison
   - root_data.lie_equiv_cartan_roots
   - unitary_shimura.highest_weight_tested_root_transport
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalComponentInclusionComparison
+  declarations:
+    - Langlands.RealCoveringGroups.original_component_inclusion_levelCorootSet_comparisons
 verification: {}
 ---
 

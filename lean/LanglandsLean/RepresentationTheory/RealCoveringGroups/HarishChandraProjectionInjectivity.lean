@@ -142,5 +142,3 @@ theorem opposite_harishChandra_projection_injective
   exact hzero n (x - y) hn (by rw [map_sub, hxy, sub_self])
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.opposite_harishChandra_projection_injective

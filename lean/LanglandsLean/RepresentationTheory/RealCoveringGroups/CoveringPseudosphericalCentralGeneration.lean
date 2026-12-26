@@ -25,9 +25,7 @@ local notation "gC" => (ℂ ⊗[ℝ] L)
 local notation "U" => UniversalEnvelopingAlgebra ℂ gC
 local notation "ι" => UniversalEnvelopingAlgebra.ι ℂ
 
-
-local instance coveringGenerationFiniteDimensional : FiniteDimensional ℝ L :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
 
 /-! # The trivial spherical compact type
 
@@ -16,26 +15,15 @@ namespace Langlands.RealCoveringGroups
 
 variable {G : Type*} [Group G]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The trivial representation on the complex field is irreducible.
 
 Blueprint: unitary_shimura.trivial_spherical_petite_type
 -/
 theorem trivialComplexRepresentation_irreducible :
     IsIrreducible (Representation.trivial ℂ G ℂ) := by
-  let r := Representation.trivial ℂ G ℂ
-  let : Nontrivial (Subrepresentation r) := ⟨⊥, ⊤, fun h ↦
-    bot_ne_top (congrArg Subrepresentation.toSubmodule h)⟩
-  refine ⟨fun P ↦ ?_⟩
-  by_cases h : P.toSubmodule = ⊥
-  · exact Or.inl (Subrepresentation.toSubmodule_injective h)
-  · right
-    apply Subrepresentation.toSubmodule_injective
-    obtain ⟨v, hv, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-    have hone : (1 : ℂ) ∈ P.toSubmodule := by
-      simpa [smul_eq_mul, hne] using P.toSubmodule.smul_mem v⁻¹ hv
-    apply top_unique
-    intro z _
-    simpa using P.toSubmodule.smul_mem z hone
+  rw [Representation.irreducible_iff_isSimpleModule_asModule, isSimpleModule_iff]
+  exact is_simple_module_of_finrank_eq_one (Module.finrank_self ℂ)
 
 section Differential
 

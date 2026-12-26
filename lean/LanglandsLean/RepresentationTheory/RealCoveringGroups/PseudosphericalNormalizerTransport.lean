@@ -1,12 +1,7 @@
-import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCharacterAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-! # Covering automorphisms, Cartan characters and compact levels for ABPTV Lemma 5.4 -/
 
@@ -72,54 +67,6 @@ theorem exists_compactCartan_restrictions_of_cover_lift
   · have hp : C.proj (α C.z) = 1 := by rw [hα, C.proj_z, map_one]
     exact ((C.kernel_iff _).mp hp).resolve_left
       (fun h ↦ C.z_ne_one (α.injective (h.trans α.map_one.symm)))
-
-/-- A topological group automorphism lifts through a covering homomorphism
-if the automorphism and its inverse preserve the image of the fundamental
-group of the total space. The lift preserves the identity. -/
-theorem exists_coveringMulEquiv_of_fundamentalGroup_range
-    {G E : Type*} [Group G] [TopologicalSpace G]
-    [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-    [PathConnectedSpace E] [LocallyPathConnectedSpace E]
-    (p : E →* G) (hp : IsCoveringMap (p : E → G)) (f : G ≃ₜ* G)
-    (hf : let q : C(E, G) := ⟨f ∘ p, f.continuous.comp hp.continuous⟩
-      (FundamentalGroup.map q (1 : E)).range ≤
-        (FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩
-          (show p (1 : E) = q 1 by simp [q])).range)
-    (hfi : let q : C(E, G) := ⟨f.symm ∘ p, f.symm.continuous.comp hp.continuous⟩
-      (FundamentalGroup.map q (1 : E)).range ≤
-        (FundamentalGroup.mapOfEq ⟨p, hp.continuous⟩
-          (show p (1 : E) = q 1 by simp [q])).range) :
-    ∃ F : E ≃ₜ* E, ∀ x, p (F x) = f (p x) := by
-  obtain ⟨F, ⟨hF₁, hF⟩, _⟩ := hp.existsUnique_continuousMap_lifts_of_range_le _ hf
-  obtain ⟨J, ⟨hJ₁, hJ⟩, _⟩ := hp.existsUnique_continuousMap_lifts_of_range_le _ hfi
-  have hprojF (x : E) : p (F x) = f (p x) := congrFun hF x
-  have hprojJ (x : E) : p (J x) = f.symm (p x) := congrFun hJ x
-  have hmul (x y : E) : F (x * y) = F x * F y := by
-    have he := hp.eq_of_comp_eq
-      (g₁ := fun t : E × E ↦ F (t.1 * t.2))
-      (g₂ := fun t : E × E ↦ F t.1 * F t.2)
-      (F.continuous.comp continuous_mul)
-      ((F.continuous.comp continuous_fst).mul (F.continuous.comp continuous_snd))
-      (funext fun t ↦ by simp [hprojF]) (1, 1)
-      (by simp [hF₁])
-    exact congrFun he (x, y)
-  have hleft : J ∘ F = id := by
-    refine hp.eq_of_comp_eq (J.continuous.comp F.continuous) continuous_id ?_ 1 ?_
-    · funext x
-      simp [Function.comp_def, hprojJ, hprojF]
-    · simp [hF₁, hJ₁]
-  have hright : F ∘ J = id := by
-    refine hp.eq_of_comp_eq (F.continuous.comp J.continuous) continuous_id ?_ 1 ?_
-    · funext x
-      simp [Function.comp_def, hprojJ, hprojF]
-    · simp [hF₁, hJ₁]
-  exact ⟨{ toFun := F
-           invFun := J
-           left_inv := congrFun hleft
-           right_inv := congrFun hright
-           map_mul' := hmul
-           continuous_toFun := F.continuous
-           continuous_invFun := J.continuous }, hprojF⟩
 
 /-- For two genuine irreducible representations of a finite central double
 cover of an abelian group, the ratio of their central characters extends to

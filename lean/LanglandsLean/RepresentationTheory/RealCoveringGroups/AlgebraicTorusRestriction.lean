@@ -1,10 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
-import TauCeti.Geometry.Lie.Exponential.Classification
 
 /-!
 # Restriction to an original split torus from tangent invariance
@@ -148,36 +145,16 @@ theorem exists_groupHom_factor_of_comp_squareRealPoints (T : Grp (Over (Spec R))
         MonoidalCategory.tensorHom_comp_tensorHom_assoc, hg] }
   exact ⟨Grp.homMk g, Grp.hom_ext _ _ hg⟩
 
-abbrev torusRestrictionOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev torusRestrictionGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev torusRestrictionTopology := fun Q ↦ @RealGroupPoints.topology Q
-abbrev torusRestrictionT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] torusRestrictionOver torusRestrictionGrpObj torusRestrictionTopology
-  torusRestrictionT2
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsT2
 
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 
-local instance torusRestrictionCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] : ChartedSpace (Model Q) (S ⟶ Q.X) :=
-  realPointsChartedSpace Q.X.left
-local instance torusRestrictionLieGroup (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) ∞ (S ⟶ Q.X) :=
-  realPoints_lieGroup Q.X.left
+attribute [local instance] RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
 
 variable {A G : Grp (Over (Spec R))} [IsAffine A.X.left] [IsAffine G.X.left]
   [Smooth (A.X.left ↘ Spec R)] [Smooth (G.X.left ↘ Spec R)]
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem contMDiff_yonedaGrp_realPoints (f : A ⟶ G) :
-    ContMDiff (Chart A) (Chart G) ∞
-      (show (S ⟶ A.X) →* (S ⟶ G.X) from ((yonedaGrp.map f).app (op S)).hom) := by
-  let k := f.hom.hom.left
-  let : k.IsOver (Spec R) := ⟨Over.w f.hom.hom⟩
-  let : IsMonHom (k.asOver (Spec R)) := by
-    change IsMonHom f.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap A.X.left k
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Every square real point of a split torus is an exponential in that torus. -/
@@ -210,8 +187,8 @@ theorem splitTorusHom_eq_of_mfderiv_eq (hA : IsSplitTorus ℝ A) (f g : A ⟶ G)
            mfderiv (Chart A) (Chart G) gR (1 : S ⟶ A.X)) : f = g := by
   let fR : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map f).app (op S)).hom
   let gR : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map g).app (op S)).hom
-  have hf : ContMDiff (Chart A) (Chart G) ∞ fR := contMDiff_yonedaGrp_realPoints f
-  have hg : ContMDiff (Chart A) (Chart G) ∞ gR := contMDiff_yonedaGrp_realPoints g
+  have hf : ContMDiff (Chart A) (Chart G) ∞ fR := realGroupHom_smooth f
+  have hg : ContMDiff (Chart A) (Chart G) ∞ gR := realGroupHom_smooth g
   apply Grp.hom_ext
   apply eq_of_comp_squareRealPoints A hA
   intro p
@@ -240,7 +217,7 @@ theorem splitTorus_reflection_hom_eq_of_tangent_sub (hA : IsSplitTorus ℝ A) (s
     funext t
     change t ≫ w.hom.hom = t * (t ≫ q.hom.hom)⁻¹
     rw [hw, MonObj.comp_mul, Category.comp_id, GrpObj.comp_inv]
-  have hq : ContMDiff (Chart A) (Chart A) ∞ qR := contMDiff_yonedaGrp_realPoints q
+  have hq : ContMDiff (Chart A) (Chart A) ∞ qR := realGroupHom_smooth q
   have hwd (v : GroupLieAlgebra (Chart A) (S ⟶ A.X)) :
       @Eq (Model A) (mfderiv (Chart A) (Chart A) wR (1 : S ⟶ A.X) v)
         ((fun x y : Model A ↦ x - y) v (mfderiv (Chart A) (Chart A) qR (1 : S ⟶ A.X) v)) := by
@@ -250,7 +227,6 @@ theorem splitTorus_reflection_hom_eq_of_tangent_sub (hA : IsSplitTorus ℝ A) (s
   have hsw : s = w := splitTorusHom_eq_of_mfderiv_eq hA s w
     (ContinuousLinearMap.ext fun v ↦ (h v).trans (hwd v).symm)
   exact (congrArg (fun g : A ⟶ A ↦ g.hom.hom) hsw).trans hw
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The normalized tangent reflection formula for a root and a cocharacter
@@ -288,7 +264,6 @@ theorem splitTorus_reflection_hom_eq_of_coroot_tangent (hA : IsSplitTorus ℝ A)
         (mfderiv (Chart A) (Chart A) f (1 : S ⟶ A.X) v : Model A)) he).trans hchain
   exact (h v).trans (congrArg (fun z : Model A ↦ (fun x y : Model A ↦ x - y) v z) hdq.symm)
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- An algebraic homomorphism from a split torus factors through a
 closed smooth subgroup when its tangent image lies in the tangent image
@@ -310,8 +285,8 @@ theorem exists_splitTorus_factor_of_tangent_range
     ∃ s : A ⟶ T, s ≫ i = f := by
   let j : (S ⟶ T.X) →* (S ⟶ G.X) := ((yonedaGrp.map i).app (op S)).hom
   let k : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map f).app (op S)).hom
-  have hj : ContMDiff (Chart T) (Chart G) ∞ j := contMDiff_yonedaGrp_realPoints i
-  have hk : ContMDiff (Chart A) (Chart G) ∞ k := contMDiff_yonedaGrp_realPoints f
+  have hj : ContMDiff (Chart T) (Chart G) ∞ j := realGroupHom_smooth i
+  have hk : ContMDiff (Chart A) (Chart G) ∞ k := realGroupHom_smooth f
   apply exists_groupHom_factor_of_comp_squareRealPoints A hA i f
   intro p
   obtain ⟨v, hv⟩ := square_eq_torus_lieGroupExp hA p
@@ -337,8 +312,8 @@ theorem exists_torus_restriction_of_tangent_range (hA : IsSplitTorus ℝ A)
     ∃ s : A ⟶ A, s ≫ i = i ≫ f := by
   let j : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map i).app (op S)).hom
   let k : (S ⟶ G.X) →* (S ⟶ G.X) := ((yonedaGrp.map f).app (op S)).hom
-  have hj : ContMDiff (Chart A) (Chart G) ∞ j := contMDiff_yonedaGrp_realPoints i
-  have hk : ContMDiff (Chart G) (Chart G) ∞ k := contMDiff_yonedaGrp_realPoints f
+  have hj : ContMDiff (Chart A) (Chart G) ∞ j := realGroupHom_smooth i
+  have hk : ContMDiff (Chart G) (Chart G) ∞ k := realGroupHom_smooth f
   have hcomp : ((yonedaGrp.map (i ≫ f)).app (op S)).hom = k.comp j := by
     apply MonoidHom.ext
     intro x
@@ -405,8 +380,8 @@ theorem exists_torus_conjugationIso_of_involutive_tangent (hA : IsSplitTorus ℝ
   let c := (MulAut.conj g).toMonoidHom
   let D := LieGroups.homLieDifferential (I := Chart A) (J := Chart G) j
   let d := LieGroups.homLieDifferential (I := Chart A) (J := Chart A) sR
-  have hj : ContMDiff (Chart A) (Chart G) ∞ j := contMDiff_yonedaGrp_realPoints i
-  have hsR : ContMDiff (Chart A) (Chart A) ∞ sR := contMDiff_yonedaGrp_realPoints s
+  have hj : ContMDiff (Chart A) (Chart G) ∞ j := realGroupHom_smooth i
+  have hsR : ContMDiff (Chart A) (Chart A) ∞ sR := realGroupHom_smooth s
   have hc : ContMDiff (Chart G) (Chart G) ∞ c := LieGroups.contMDiff_conjugation g
   have hjinj : Function.Injective D := by
     let f := i.hom.hom.left
@@ -444,10 +419,6 @@ section RootReflection
 
 local notation "𝔞₀" => GroupLieAlgebra (Chart A) (S ⟶ A.X)
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-
-local instance torusRestrictionLieGroupMinSmoothness (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) (minSmoothness ℝ 3) (S ⟶ Q.X) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 local instance : FiniteDimensional ℝ 𝔞₀ := by
   change FiniteDimensional ℝ (Model A)

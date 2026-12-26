@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProjectedCartanSignGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBLongPathParity
-import Mathlib.GroupTheory.Index
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
 
 /-!
@@ -40,10 +39,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   [HasCentralRadical ℝ (GroupLieAlgebra IG G)]

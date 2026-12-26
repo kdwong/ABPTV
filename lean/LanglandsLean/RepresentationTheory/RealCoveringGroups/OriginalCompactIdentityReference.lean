@@ -13,8 +13,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 
-private instance compactIdentityReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 6200000 in
 /-- The actual image of the compact identity component in the ambient

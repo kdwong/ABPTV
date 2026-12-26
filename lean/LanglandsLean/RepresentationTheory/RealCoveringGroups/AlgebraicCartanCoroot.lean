@@ -24,22 +24,9 @@ local notation "S" => specOver ℝ ℝ
 local notation "E" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, E Y)
 
-local instance cartanCorootOver (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance cartanCorootGroup (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance cartanCorootTopology (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
-  originalCorootPointTopology Y.X.left
-local instance cartanCorootStructureSmooth (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance cartanCorootCharts (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (E Y) (S ⟶ Y.X) := originalCorootPointCharts Y.X.left
-local instance cartanCorootLieGroup (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := originalCorootPointLieGroup Y.X.left
-local instance cartanCorootT2Space (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :
-    T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left
+open scoped RealGroupPoints
 
-local instance cartanCorootComplexClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 section OriginalRoot
 
@@ -51,9 +38,7 @@ local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
 local notation "𝔞₀" => GroupLieAlgebra (Chart T) (S ⟶ Grp.X T)
 local notation "D" => derivedSeries ℝ 𝔤 1
 
-local instance cartanCorootFiniteDimensional : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ (E G)
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option maxHeartbeats 3500000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -154,7 +139,7 @@ theorem existsUnique_algebraicCoroot_and_mfderiv_eq_of_geometricMaximality
     rw [hθder]
     exact hneg x
   let compareScheme := @existsUnique_algebraicCoroot_and_mfderiv_eq_with_nonzero_weight (T).X.left G.X.left
-    (cartanCorootOver T) (cartanCorootOver G) (cartanCorootGroup T)
+    (originalCompactComponentsOver T) (originalCompactComponentsOver G) (originalCompactComponentsGrpObj T)
     algebraicG affineT smoothT smoothG
   let compareReductive := @compareScheme hrad
   let compare := @compareReductive a hCartan htri

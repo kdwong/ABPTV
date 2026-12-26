@@ -1,3 +1,4 @@
+import Mathlib.Data.Complex.Basic
 import Mathlib.RepresentationTheory.Irreducible
 
 /-! # Irreducibility under surjective pullback
@@ -6,6 +7,20 @@ Supporting quotient-group step for ABPTV Lemma 10.2.
 -/
 
 namespace Langlands.RealCoveringGroups
+
+open Representation
+open scoped MonoidAlgebra
+
+/-- An isomorphism to an irreducible representation implies irreducibility. -/
+theorem irreducible_of_representationEquiv {G : Type*} [Group G]
+    {A B : Type*} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+    {ρ : Representation ℂ G A} {π : Representation ℂ G B}
+    [IsIrreducible π] (e : Representation.Equiv ρ π) : IsIrreducible ρ := by
+  let q : ρ.asModule ≃ₗ[ℂ[G]] π.asModule :=
+    LinearEquiv.ofBijective (IntertwiningMap.equivLinearMapAsModule ρ π e.toIntertwiningMap)
+      e.bijective
+  have : IsSimpleModule ℂ[G] ρ.asModule := IsSimpleModule.congr q
+  exact (irreducible_iff_isSimpleModule_asModule ρ).mpr this
 
 variable {k G Q V : Type*} [Field k] [Group G] [Group Q]
   [AddCommGroup V] [Module k V]

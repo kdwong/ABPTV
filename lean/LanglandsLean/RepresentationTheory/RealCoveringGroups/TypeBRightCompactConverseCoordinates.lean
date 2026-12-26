@@ -13,12 +13,7 @@ $D(X)=\frac12\sum_{i,j}X_{ij}T_{ij}$.
 For the converse representation, the intended family is
 $T_{ij}=a_{ij}(s_{ij}-1/2)$, where $a_{ij}$ is the actual represented
 half-turn on the inducing factor and $s_{ij}$ is the coordinate
-transposition on the two-row factor. The diagonal terms are zero.
-
-This is the complete formal draft of the fixed converse Lie-action obligation. It includes the
-coordinate extension, Clifford identities, all tensor brackets, the actual compact Lie action,
-the finite-normalizer quarter action and its infinitesimal polynomial, and equivariance for
-every element of the full actual normalizer. Verification has not started. -/
+transposition on the two-row factor. The diagonal terms are zero. -/
 noncomputable section
 open CliffordAlgebra LieAlgebra Matrix Module Representation
 open Langlands.ClassicalAndExceptionalGroups
@@ -37,17 +32,6 @@ section SkewCoordinates
 variable {J W : Type*} [Fintype J] [DecidableEq J] [AddCommGroup W] [Module ℂ W]
 local notation "Mat" => Matrix J J ℝ
 local notation "so" => LieAlgebra.Orthogonal.so J ℝ
-/-- The elementary skew coordinate in the actual matrix orthogonal Lie
-algebra, including the zero coordinate when the two indices coincide. -/
-def typeBRightSkewCoordinate (i j : J) : so := ⟨Matrix.single i j 1 - Matrix.single j i 1, by
-    rw [LieAlgebra.Orthogonal.mem_so]
-    simp only [Matrix.transpose_sub, Matrix.transpose_single, neg_sub]⟩
-
-@[simp] theorem typeBRightSkewCoordinate_val (i j : J) :
-    (typeBRightSkewCoordinate i j : Mat) = Matrix.single i j 1 - Matrix.single j i 1 := rfl
-
-@[simp] theorem typeBRightSkewCoordinate_self (i : J) : typeBRightSkewCoordinate i i = 0 := by
-  apply Subtype.ext; simp [typeBRightSkewCoordinate]
 /-- The elementary skew coordinates have the standard four-term bracket. -/
 theorem typeBRightSkewCoordinate_bracket (i j k l : J) :
     ⁅typeBRightSkewCoordinate i j, typeBRightSkewCoordinate k l⁆ =
@@ -61,26 +45,12 @@ theorem typeBRightSkewCoordinate_bracket (i j k l : J) :
     apply Subtype.ext
     simp_all [typeBRightSkewCoordinate, Ring.lie_def, mul_sub, sub_mul,
       mul_add, add_mul, mul_neg, neg_mul, eq_comm] <;> abel
-set_option backward.isDefEq.respectTransparency false in
-/-- Every real skew matrix is the half-sum of its entries times the elementary skew coordinates. -/
-theorem typeBRightSkewCoordinate_expansion (X : so) :
-    X = (1 / 2 : ℝ) • ∑ i : J, ∑ j : J, (X : Mat) i j • typeBRightSkewCoordinate i j := by
-  let inc := (so).incl; apply Subtype.ext
-  change (X : Mat) = inc ((1 / 2 : ℝ) •
-    ∑ i : J, ∑ j : J, (X : Mat) i j • typeBRightSkewCoordinate i j)
-  rw [map_smul, map_sum]
-  simp_rw [map_sum, map_smul]
-  change (X : Mat) = (1 / 2 : ℝ) • ∑ i : J, ∑ j : J,
-    (X : Mat) i j • (Matrix.single i j 1 - Matrix.single j i 1 : Mat)
-  simpa only [one_div] using skewMatrix_eq_sum_single_sub_single (X : Mat)
-    ((LieAlgebra.Orthogonal.mem_so J ℝ (X : Mat)).mp X.property)
 /-- The actual orthogonal Lie algebra is spanned by its elementary skew
 coordinates; the index set includes both orders of each pair. -/
 theorem typeBRightSkewCoordinate_span :
     Submodule.span ℝ (Set.range (fun p : J × J ↦ typeBRightSkewCoordinate p.1 p.2)) = ⊤ := by
-  apply top_unique; intro X _; rw [typeBRightSkewCoordinate_expansion X]; apply Submodule.smul_mem
-  apply Submodule.sum_mem; intro i _; apply Submodule.sum_mem; intro j _
-  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨(i, j), rfl⟩)
+  exact skewSubmodule_eq_top_of_coordinateSkew _ fun i j _ ↦ Submodule.subset_span ⟨(i, j), rfl⟩
+
 /-- The real-linear extension of an ordered skew-coordinate prescription. -/
 def typeBRightSkewCoordinateLinearMap (T : J → J → Module.End ℂ W) : so →ₗ[ℝ] Module.End ℂ W where
   toFun X := (1 / 2 : ℝ) • ∑ i : J, ∑ j : J, (X : Mat) i j • T i j

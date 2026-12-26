@@ -31,7 +31,7 @@ TYPE_ASCRIPTION = re.compile(r":\s*Type\s*(_|\w+)?\s*:=")
 
 # 4. universe declarations outside pinned files.
 UNIVERSE_ALLOW_MARKERS = ("CommRingCat.{", "Rep.{", "CommHopfAlgCat.{", "Scheme.{",
-                          "JointRepresentation.{")
+                          "CommRingCat.of.{", "FGModuleCat.{", "JointRepresentation.{")
 
 # 5. Module-level Blueprint sections (stamp every decl — banned).
 MODULE_BLUEPRINT = re.compile(r"^## Blueprint\s*$")

@@ -1,8 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
-import Mathlib.Algebra.Lie.Derivation.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-! # Cayley conjugation in the normalized rank-one Lie algebra -/
 
@@ -182,58 +178,5 @@ theorem exists_lieEquiv_cayley_of_commuting_sl2Triples
       exact hcfix z (fun j hj ↦ hz j (hs j hj))
 
 end Ambient
-
-/-- In the complex special linear group of rank one, the diagonal coroot
-is conjugate to `i` times the normalized compact generator.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem exists_sl2_cayley_conjugation :
-    ∃ c : Matrix.SpecialLinearGroup (Fin 2) ℂ,
-      (c : Matrix (Fin 2) (Fin 2) ℂ) * sl2H.val.map Complex.ofReal =
-        (Complex.I • sl2CompactGenerator.val.map Complex.ofReal) *
-          (c : Matrix (Fin 2) (Fin 2) ℂ) := by
-  let c : Matrix (Fin 2) (Fin 2) ℂ := !![1, -Complex.I / 2; -Complex.I, 1 / 2]
-  have hc : c.det = 1 := by
-    norm_num [c, Matrix.det_fin_two, div_mul_eq_mul_div, Complex.I_mul_I]
-  refine ⟨⟨c, hc⟩, ?_⟩
-  change c * sl2H.val.map Complex.ofReal =
-    (Complex.I • sl2CompactGenerator.val.map Complex.ofReal) * c
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    norm_num [c, sl2H, sl2CompactGenerator, sl2E, sl2F, Matrix.single,
-      Matrix.mul_apply, Fin.sum_univ_two, div_mul_eq_mul_div, Complex.I_mul_I]
-  · ring
-  · rw [← mul_div_assoc, mul_neg, Complex.I_mul_I, neg_neg]
-
-/-- The rotation in the short-root copy of `𝔰𝔩₂(ℝ)` is conjugate by a
-unitary matrix to the diagonal generator of the compact `A₁` in `U(2)`.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem exists_sl2_unitary_conjugation :
-    ∃ u : Matrix.unitaryGroup (Fin 2) ℂ,
-      (u : Matrix (Fin 2) (Fin 2) ℂ) *
-          (-Complex.I • sl2H.val.map Complex.ofReal) =
-        sl2CompactGenerator.val.map Complex.ofReal *
-          (u : Matrix (Fin 2) (Fin 2) ℂ) := by
-  let u : Matrix (Fin 2) (Fin 2) ℂ :=
-    !![(1 + Complex.I) / 2, (1 + Complex.I) / 2;
-      (1 - Complex.I) / 2, (-1 + Complex.I) / 2]
-  have hu : u ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
-    rw [Matrix.mem_unitaryGroup_iff']
-    ext i j
-    fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-      norm_num [u, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Matrix.one_apply,
-        Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
-        Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im]
-  refine ⟨⟨u, hu⟩, ?_⟩
-  change u * (-Complex.I • sl2H.val.map Complex.ofReal) =
-    sl2CompactGenerator.val.map Complex.ofReal * u
-  ext i j
-  fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-    norm_num [u, sl2H, sl2CompactGenerator, sl2E, sl2F, Matrix.single, Matrix.mul_apply,
-      Fin.sum_univ_two, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
-      Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im]
 
 end Langlands.RealCoveringGroups

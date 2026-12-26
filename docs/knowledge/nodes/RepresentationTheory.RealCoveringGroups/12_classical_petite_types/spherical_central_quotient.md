@@ -21,11 +21,9 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteCentralQuotient
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteCentralImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComparisonCover
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCompactComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixGraph
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalMatrixGraph
   declarations:
   - Langlands.RealCoveringGroups.exists_irreducible_descend_of_central_ker_fixed
   - Langlands.RealCoveringGroups.exists_smooth_descend_level_iff_of_localDiffeomorph
@@ -34,12 +32,9 @@ lean:
   - Langlands.RealCoveringGroups.sphericalPetiteClassification_iff_of_central_localDiffeomorph
   - Langlands.RealCoveringGroups.exists_sphericalPetiteClassification_iff_of_central_image
   - Langlands.RealCoveringGroups.exists_sphericalPetiteClassification_iff_of_common_central_cover
-  - Langlands.RealCoveringGroups.ker_le_center_of_injective_homLieDifferential
-  - Langlands.RealCoveringGroups.symplecticMatrixGraph_projection_continuous_and_ker_le_center
   - Langlands.RealCoveringGroups.exists_compactLieStructure_comap_subtype_of_clopen
   - Langlands.RealCoveringGroups.exists_compactComparison_lieStructure
   - Langlands.RealCoveringGroups.exists_compactComparison_lieStructure_of_image_eq
-  - Langlands.RealCoveringGroups.exists_typeCOriginalCompactComparison_lieStructure
 verification:
   alignment: pending
 ---
@@ -165,3 +160,7 @@ The source Cartan, compact subgroup, and Lie generators coincide
 in the two applications. Composition of the two quotient
 isomorphisms through the common source gives the asserted
 identification and the equivalence of the two assertions. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeCOriginalCompactComparison.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCOriginalCompactComparison.lean#L40).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/spherical_central_quotient.md) includes supplementary proofs for this entry.

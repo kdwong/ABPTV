@@ -2,7 +2,7 @@ import LanglandsLean.AlgebraicGroups.ReductiveGroups.CentralIsogeny
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.GeometricSubgroups
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorus
 import LanglandsLean.AlgebraicGeometry.RealPoints
-import Mathlib.Analysis.Complex.Polynomial.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexAlgebraicClosure
 
 /-!
 # The split simply connected almost-simple real algebraic group
@@ -21,9 +21,7 @@ namespace Langlands.RealCoveringGroups
 
 open Langlands.ReductiveGroups
 
-local instance splitRealGroupIsAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Scheme) [G.Over (Spec (CommRingCat.of ℝ))]
   [Langlands.AlgebraicGeometry.IsAlgebraicGroup G (Spec (CommRingCat.of ℝ))]

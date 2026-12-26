@@ -2,7 +2,7 @@
 id: unitary_shimura.hermitian_quotient
 title: "Positive semidefinite forms and the quotient by the radical"
 kind: lemma
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -10,22 +10,9 @@ uses:
   - unitary_shimura.notation
   - unitary_shimura.invariant_hermitian_forms
   - unitary_shimura.smooth_locally_finite
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.HermitianQuotient
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianMultiplicityOne
-  declarations:
-    - Langlands.RealCoveringGroups.mem_hermitian_radical_iff_self_eq_zero
-    - Langlands.RealCoveringGroups.exists_positive_definite_hermitian_radical_quotient
-    - Langlands.RealCoveringGroups.ker_inner_compl₂_eq_ker_of_isSymmetric
-    - Langlands.RealCoveringGroups.exists_invariant_positive_definite_hermitian_radical_quotient
-    - Langlands.RealCoveringGroups.exists_real_smul_invariantHermitianForm_of_multiplicity_one
-    - Langlands.RealCoveringGroups.invariantHermitianForm_definite_of_unitarizable_of_multiplicity_one
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -127,3 +114,7 @@ of \(S\) into \(V\) is a scalar multiple of \(j\). Hence
 is invariant under both actions. It contains \(jx\ne 0\), so it equals
 \(V\). Thus \(h=ch_0\), and the sign of \(c\) determines the
 definiteness when \(h\ne 0\). \(\square\)
+
+The earlier Lean edition contains supporting arguments in [`InvariantHermitianMultiplicityOne.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/InvariantHermitianMultiplicityOne.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/02_invariant_forms/hermitian_quotient.md) contains the formal proof of this independent result.

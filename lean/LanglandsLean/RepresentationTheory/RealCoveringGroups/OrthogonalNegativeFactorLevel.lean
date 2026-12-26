@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductRotationLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneSpectrum
 
 /-! # Levels under projection to the negative orthogonal factor -/
 
@@ -196,41 +195,5 @@ theorem hasRepresentationLevelAtMost_orthogonalProduct_comp_snd
     have hv' : w • v = 0 := hv.apply_eq_smul.symm
     have hzero : w = 0 := (smul_eq_zero.mp hv').resolve_right hv.2
     simpa only [hzero, norm_zero] using hl.1
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1000000 in
-/-- A bound for the negative-factor pullback on one paired rotation gives
-the same bound on every coordinate-plane rotation of the negative factor.
-
-Blueprint: unitary_shimura.orthogonal_negative_factor_level
--/
-theorem hasRepresentationLevelAtMost_negativeFactor_of_pairedRotation
-    {β : Type*} [Fintype β] [DecidableEq β]
-    (hX : Module.Finite ℂ X) (ρ : Representation ℂ SO[Q] X)
-    (hs : IsSmoothFiniteRepresentation (I := I₂) hX ρ)
-    (e : Fin 2 ⊕ U ≃ P) (f : Fin 2 ⊕ V ≃ Q) (d : ℝ) (hd : d = 1 ∨ d = -1)
-    (c : ℝ) (hc : 0 ≤ c)
-    (hl : ∀ z, (imaginaryFiniteRepresentationDifferential hX (ρ.comp p₂) (hs.comp p₂ h₂)
-      (orthogonalPairedPlaneGenerator e f d)).HasEigenvalue z → ‖z‖ ≤ c) :
-    HasRepresentationLevelAtMost hX ρ hs
-      (fun f' : Fin 2 ⊕ β ≃ Q ↦ rootCompactGenerator (typeACompactPlaneRotation f')
-        (typeACompactPlaneRotation_zero f')) c := by
-  have hb : ∀ z, (imaginaryFiniteRepresentationDifferential hX ρ hs
-      (rootCompactGenerator (typeACompactPlaneRotation f)
-        (typeACompactPlaneRotation_zero f))).HasEigenvalue z → ‖z‖ ≤ c := by
-    have h := hl
-    rw [orthogonalPairedPlaneRotation_negativeFactorDifferential hX ρ hs e f d hd] at h
-    split_ifs at h with h'
-    · exact h
-    · intro z hz
-      simpa only [norm_neg] using h (-z) (Module.End.hasEigenvalue_neg_iff.mpr
-        (by simpa only [neg_neg] using hz))
-  refine ⟨hc, fun f' ↦ ?_⟩
-  obtain ⟨g, u, hu, h⟩ := exists_typeACompactPlaneRotation_conjugate f f'
-  exact rotationSpectralNormBound_of_conjugate_time_sign hX ρ hs
-    (typeACompactPlaneRotation f) (typeACompactPlaneRotation f')
-    (contMDiff_typeACompactPlaneRotation_cayley f) (contMDiff_typeACompactPlaneRotation_cayley f')
-    (typeACompactPlaneRotation_zero f) (typeACompactPlaneRotation_zero f')
-    g u hu h c hb
 
 end Langlands.RealCoveringGroups

@@ -21,11 +21,8 @@ local notation "SL" => RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth originalComponentIsogenyConnected originalComponentIsogenyAlgebraicGroup
-  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup leviFactorTangentFiniteDimensional
-  splitCartanFamilyAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalComponentIsogenyConnected originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup leviFactorTangentFiniteDimensional originalCompactComponentsAlgClosure
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 section Cover

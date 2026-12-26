@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeARankOneFourierMoments
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneScalarProducts
-import Mathlib.Tactic
 
 /-!
 # Fourier integrals for every pseudospherical rank-one weight
@@ -141,18 +140,6 @@ theorem realSineKernelFourierMoment_outward {s : ℝ} (hs : 0 < s)
       push_cast at h ⊢
       linear_combination h
 
-/-- The normalized integral on every outward compact weight, including the minimal weight.
-
-Blueprint: unitary_shimura.normalized_rank_one_scalars
--/
-theorem realSineKernelFourierMoment_normalized {s : ℝ} (hs : 0 < s)
-    {k : ℝ} (hk : |k| < 1) (n : ℕ) :
-    realSineKernelFourierMoment s (k + 2 * (n : ℝ)) /
-        realSineKernelFourierMoment s k =
-      rankOneScalarProduct ((1 + k : ℝ) : ℂ) (s : ℂ) n := by
-  rw [realSineKernelFourierMoment_outward hs (by linarith [(abs_lt.mp hk).1]) n,
-    mul_div_cancel_right₀ _ (realSineKernelFourierMoment_ne_zero hs hk)]
-
 /-- The negative weight string has the same normalized product as its positive opposite.
 
 Blueprint: unitary_shimura.normalized_rank_one_scalars
@@ -182,29 +169,5 @@ theorem realSineKernelFourierMoment_negative_outward {s : ℝ} (hs : 0 < s)
       rw [mul_right_comm _ (realSineKernelFourierMoment s (-k)), hcancel]
       push_cast at h ⊢
       linear_combination h
-
-/-- Equations (13.15)(a), (b), and (c) follow from one integral calculation.
-
-Blueprint: unitary_shimura.normalized_rank_one_scalars
--/
-theorem rankOne_fourier_three_families {s : ℝ} (hs : 0 < s) (n : ℕ) :
-    realSineKernelFourierMoment s (2 * (n : ℝ)) /
-        realSineKernelFourierMoment s 0 = rankOneScalarProduct 1 (s : ℂ) n ∧
-    realSineKernelFourierMoment s (1 / 2 + 2 * (n : ℝ)) /
-        realSineKernelFourierMoment s (1 / 2) =
-      rankOneScalarProduct (3 / 2) (s : ℂ) n ∧
-    realSineKernelFourierMoment s (3 / 2 + 2 * (n : ℝ)) /
-        realSineKernelFourierMoment s (-(1 / 2)) =
-      rankOneScalarProduct (1 / 2) (s : ℂ) (n + 1) := by
-  refine ⟨?_, ?_, ?_⟩
-  · simpa using realSineKernelFourierMoment_normalized hs (k := 0) (by norm_num) n
-  · have h := realSineKernelFourierMoment_normalized hs (k := 1 / 2) (by norm_num) n
-    norm_num at h ⊢
-    exact h
-  · have h := realSineKernelFourierMoment_normalized hs (k := -(1 / 2)) (by norm_num) (n + 1)
-    rw [show -(1 / 2 : ℝ) + 2 * ((n + 1 : ℕ) : ℝ) =
-      3 / 2 + 2 * (n : ℝ) by push_cast; ring] at h
-    norm_num at h ⊢
-    exact h
 
 end Langlands.RealCoveringGroups

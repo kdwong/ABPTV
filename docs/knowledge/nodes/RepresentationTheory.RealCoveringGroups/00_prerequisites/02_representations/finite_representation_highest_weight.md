@@ -2,7 +2,7 @@
 id: unitary_shimura.finite_representation_highest_weight
 title: Highest weights of the actual differentiated finite representation
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -11,16 +11,9 @@ uses:
   - unitary_shimura.differentiated_finite_representation
   - unitary_shimura.highest_weight_vector
   - unitary_shimura.highest_weight_vector_existence
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationHighestWeight
-  declarations:
-    - Langlands.RealCoveringGroups.exists_highestWeight_actual_finiteRepresentation
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Highest weights of the actual differentiated finite representation
@@ -63,3 +56,5 @@ corollary of that theorem applies to the displayed triangular sums
 and negative weight spaces, proving the assertion for every ordinary
 weight. No independently supplied infinitesimal action or weight
 subtraction hypothesis is used. \(\square\)
+
+The earlier Lean edition contains the proof in [`FiniteRepresentationHighestWeight.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteRepresentationHighestWeight.lean#L38).

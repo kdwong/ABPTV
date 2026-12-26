@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointVariation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRegularElement
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 
 /-! # Compact adjoint orbits and a self-centralizing span -/

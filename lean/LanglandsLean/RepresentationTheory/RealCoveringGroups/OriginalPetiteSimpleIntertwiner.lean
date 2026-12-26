@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactPetiteSimpleIntertwiner
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 
 /-!
 # The metaplectic alternatives in Proposition 13.18

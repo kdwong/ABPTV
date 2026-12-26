@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCoordinateRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneRotationLift
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Standard short-root rotations in symplectic coordinates
@@ -97,28 +95,6 @@ theorem symplecticBlockInclusion_apply_index (e : α ⊕ β ≃ ι)
       fromBlocks (g : SMat α) 0 0 (1 : SMat β) p q :=
   reindexAlgEquiv_apply_image _ _ _ _
 
-/-- Extending by the identity is continuous for the matrix topologies.
-
-Blueprint: unitary_shimura.symplectic_coordinate_rotations
--/
-theorem continuous_symplecticBlockInclusion (e : α ⊕ β ≃ ι) :
-    Continuous (symplecticBlockInclusion e) := by
-  let f := symplecticBlockIndex e
-  have hc (i j : α ⊕ α) : Continuous (fun g : symplecticGroup α ℝ ↦ (g : SMat α) i j) :=
-    (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val)
-  apply continuous_induced_rng.mpr
-  apply continuous_pi
-  intro u
-  apply continuous_pi
-  intro v
-  change Continuous (fun g : symplecticGroup α ℝ ↦
-    fromBlocks (g : SMat α) 0 0 (1 : SMat β) (f.symm u) (f.symm v))
-  cases f.symm u <;> cases f.symm v
-  · exact hc _ _
-  · exact continuous_const
-  · exact continuous_const
-  · exact continuous_const
-
 /-- Coordinate rotations on the summand extend by zero angles on its
 complement.
 
@@ -176,13 +152,6 @@ def symplecticPairEquiv {ι : Type*} (i j : ι) (hij : i ≠ j) :
 
 section Plane
 
-private theorem sl2Rotation_transpose_mul (t : ℝ) :
-    (sl2Rotation t : Matrix (Fin 2) (Fin 2) ℝ)ᵀ * (sl2Rotation t : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2Rotation, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    nlinarith [Real.sin_sq_add_cos_sq t]
-
 /-- The real two-coordinate rotation acts by the same rank-one matrix
 in both symplectic blocks.
 
@@ -193,25 +162,6 @@ def symplecticPlaneRotation (t : ℝ) : symplecticGroup (Fin 2) ℝ :=
       (sl2Rotation t : Matrix (Fin 2) (Fin 2) ℝ), by
     rw [SymplecticGroup.fromBlocks_mem_iff]
     simp [sl2Rotation_transpose_mul]⟩
-
-/-- The real two-coordinate rotation is continuous.
-
-Blueprint: unitary_shimura.symplectic_coordinate_rotations
--/
-theorem continuous_symplecticPlaneRotation : Continuous symplecticPlaneRotation := by
-  have hc (i j : Fin 2) : Continuous (fun t : ℝ ↦
-      (sl2Rotation t : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-    fin_cases i <;> fin_cases j <;> simp [sl2Rotation] <;> fun_prop
-  apply continuous_induced_rng.mpr
-  apply continuous_pi
-  intro i
-  apply continuous_pi
-  intro j
-  cases i <;> cases j
-  · exact hc _ _
-  · exact continuous_const
-  · exact continuous_const
-  · exact hc _ _
 
 @[simp] theorem symplecticPlaneRotation_zero : symplecticPlaneRotation 0 = 1 := by
   apply Subtype.ext
@@ -259,32 +209,6 @@ private theorem oppositeRotation_pi_matrix :
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
     simp [oppositeAngles]
 
-private theorem symplecticPlaneRotation_intertwines (t : ℝ) :
-    let u := symplecticCoordinateRotations (Multiplicative.ofAdd (firstPhase (Real.pi / 2))) *
-      symplecticPlaneRotation (Real.pi / 4)
-    u * symplecticCoordinateRotations (Multiplicative.ofAdd (oppositeAngles t)) =
-      symplecticPlaneRotation t * u := by
-  dsimp only
-  apply Subtype.ext
-  change
-    (symplecticCoordinateRotations (Multiplicative.ofAdd (firstPhase (Real.pi / 2))) :
-      SMat (Fin 2)) *
-      (symplecticPlaneRotation (Real.pi / 4) : SMat (Fin 2)) *
-      (symplecticCoordinateRotations (Multiplicative.ofAdd (oppositeAngles t)) :
-        SMat (Fin 2)) =
-    (symplecticPlaneRotation t : SMat (Fin 2)) *
-      ((symplecticCoordinateRotations (Multiplicative.ofAdd (firstPhase (Real.pi / 2))) :
-        SMat (Fin 2)) * (symplecticPlaneRotation (Real.pi / 4) : SMat (Fin 2)))
-  simp only [symplecticCoordinateRotations_coe, symplecticPlaneRotation, Subtype.coe_mk,
-    fromBlocks_multiply, fromBlocks_inj, zero_mul, mul_zero, add_zero, zero_add]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  all_goals
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [firstPhase, oppositeAngles, sl2Rotation, Matrix.mul_apply,
-        Fin.sum_univ_two, Matrix.diagonal_apply, Real.cos_pi_div_two, Real.sin_pi_div_two,
-        Real.cos_pi_div_four, Real.sin_pi_div_four] <;> ring
-
 /-- A quarter-turn in the first coordinate conjugates the standard rotation
 for the difference root to the rotation for the sum root.
 
@@ -322,7 +246,6 @@ theorem symplecticPlaneRotationPlus_matrix (t : ℝ) :
       simp [firstPhase, sl2Rotation, Matrix.mul_apply, Matrix.diagonal_apply,
         Real.cos_pi_div_two, Real.sin_pi_div_two]
 
-
 /-- Conjugation by the real quarter-turn interchanges the two coordinate
 phase rotations of the symplectic plane.
 
@@ -354,8 +277,27 @@ theorem symplecticPlaneRotation_opposite_coordinateRotations (t : ℝ) :
       (Multiplicative.ofAdd (![Real.pi / 2, 0] : Fin 2 → ℝ)) *
         symplecticPlaneRotation (Real.pi / 4)
     u * symplecticCoordinateRotations (Multiplicative.ofAdd (![t, -t] : Fin 2 → ℝ)) =
-      symplecticPlaneRotation t * u :=
-  symplecticPlaneRotation_intertwines t
+      symplecticPlaneRotation t * u := by
+  dsimp only
+  apply Subtype.ext
+  change
+    (symplecticCoordinateRotations (Multiplicative.ofAdd (firstPhase (Real.pi / 2))) :
+      SMat (Fin 2)) *
+      (symplecticPlaneRotation (Real.pi / 4) : SMat (Fin 2)) *
+      (symplecticCoordinateRotations (Multiplicative.ofAdd (oppositeAngles t)) :
+        SMat (Fin 2)) =
+    (symplecticPlaneRotation t : SMat (Fin 2)) *
+      ((symplecticCoordinateRotations (Multiplicative.ofAdd (firstPhase (Real.pi / 2))) :
+        SMat (Fin 2)) * (symplecticPlaneRotation (Real.pi / 4) : SMat (Fin 2)))
+  simp only [symplecticCoordinateRotations_coe, symplecticPlaneRotation, Subtype.coe_mk,
+    fromBlocks_multiply, fromBlocks_inj, zero_mul, mul_zero, add_zero, zero_add]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [firstPhase, oppositeAngles, sl2Rotation, Matrix.mul_apply,
+        Fin.sum_univ_two, Matrix.diagonal_apply, Real.cos_pi_div_two, Real.sin_pi_div_two,
+        Real.cos_pi_div_four, Real.sin_pi_div_four] <;> ring
 
 /-- The real plane rotation belongs to the orthogonal subgroup of the
 symplectic matrix group.
@@ -412,13 +354,9 @@ theorem commute_of_projected_lift_curve {G E : Type*}
     (p : E →* G) (hp : IsCoveringMap (p : E → G))
     (f : ℝ → E) (hf : Continuous f) (h0 : f 0 = 1)
     (y : E) (h : ∀ t, Commute (p (f t)) (p y)) (t : ℝ) : Commute (f t) y := by
-  have he : (fun s : ℝ ↦ f s * y) = fun s : ℝ ↦ y * f s := by
-    apply hp.eq_of_comp_eq (hf.mul continuous_const) (continuous_const.mul hf) (a := (0 : ℝ))
-    · funext s
-      change p (f s * y) = p (y * f s)
-      rw [map_mul, map_mul, (h s).eq]
-    · simp [h0]
-  exact congrFun he t
+  exact congrFun (hp.eq_of_comp_eq (hf.mul continuous_const) (continuous_const.mul hf)
+    (a := (0 : ℝ)) (funext fun s ↦ by
+      simpa only [Function.comp_apply, Pi.mul_apply, map_mul] using (h s).eq) (by simp [h0])) t
 
 private theorem commute_of_symplectic_matrix_eq_neg_one
     (g u : symplecticGroup (Fin 2) ℝ) (hu : (u : SMat (Fin 2)) = -1) : Commute g u := by
@@ -472,7 +410,7 @@ theorem symplecticPlaneRotation_lift_pi_eq_coordinate_difference
     · funext t
       change C.proj (v * liftAngles (oppositeAngles t)) = C.proj (η t * v)
       simp only [v, map_mul, hlp, hηp]
-      simpa only [map_mul] using congrArg f (symplecticPlaneRotation_intertwines t)
+      simpa only [map_mul, oppositeAngles, firstPhase] using congrArg f (symplecticPlaneRotation_opposite_coordinateRotations t)
     · simp [hη0, hopp0]
   have hphase := commute_of_projected_lift_curve C.proj hp
     (fun t ↦ liftAngles (firstPhase t)) (hl.comp firstPhase_continuous)

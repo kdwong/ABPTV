@@ -9,6 +9,12 @@ topics:
 uses:
   - root_data.lie_root_system
   - root_data.lie_equiv_cartan_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.CartanRootPairingTransport
+  declarations:
+    - Langlands.RootData.exists_rootPairingEquiv_preserving_involution_signs
 verification: {}
 ---
 
@@ -39,5 +45,3 @@ root-pairing equivalence. The canonical-length and root-space identities
 are the corresponding original Cartan transport identities. Commutation
 with \(\Theta\) preserves its scalar action on every root space.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

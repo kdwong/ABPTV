@@ -192,22 +192,4 @@ theorem nonnegative_of_irreducible_embeddings
       map_zero, sub_eq_zero] using Module.End.mem_eigenspace_iff.mp hv
   exact (isPositive_of_nonnegative_eigenvalues T hsym hnonneg).re_inner_nonneg_right
 
-/-- The preceding criterion applied to the ordered Weyl products. -/
-theorem weylWordOperator_nonnegative_of_irreducible_embeddings
-    {J E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] (ρ : Representation ℂ Γ E)
-    [IsSemisimpleRepresentation ρ]
-    (F : J → Type*) [∀ j, NormedAddCommGroup (F j)] [∀ j, InnerProductSpace ℂ (F j)]
-    (σ : ∀ j, Representation ℂ Γ (F j))
-    (P : RootPairing ι ℚ X Y) (s : ι → Γ) (τ : ι → ℚ)
-    (word : List ι) (ν : Y →ₗ[ℚ] ℂ)
-    (hsym : (weylWordOperator P ρ s τ word ν).IsSymmetric)
-    (hocc : ∀ S : Subrepresentation ρ, IsIrreducible S.toRepresentation →
-      ∃ j, ∃ f : IntertwiningMap S.toRepresentation (σ j), Function.Injective f)
-    (hpos : ∀ j v, 0 ≤ (inner ℂ v (weylWordOperator P (σ j) s τ word ν v)).re) :
-    ∀ v, 0 ≤ (inner ℂ v (weylWordOperator P ρ s τ word ν v)).re :=
-  nonnegative_of_irreducible_embeddings ρ F σ _ _ hsym
-    (fun f x ↦ weylWordOperator_intertwining P f s τ word ν x)
-    (fun _ f x ↦ weylWordOperator_intertwining P f s τ word ν x) hocc hpos
-
 end Langlands.RealCoveringGroups

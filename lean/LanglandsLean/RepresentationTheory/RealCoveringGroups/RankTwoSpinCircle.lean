@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Algebra.Order.ToIntervalMod
 
 /-! The one-parameter description of the connected double cover of
 the two-dimensional special orthogonal group. -/

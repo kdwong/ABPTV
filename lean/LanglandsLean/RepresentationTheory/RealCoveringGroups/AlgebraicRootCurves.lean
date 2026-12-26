@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.RingTheory.Nilpotent.Exp
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-! # Algebraicity of the root curves -/
@@ -109,15 +107,12 @@ theorem exists_factor_of_comp_polynomial_infinite_realPoints {Y Z : Over (Spec R
 
 variable (G : Scheme) [G.Over (Spec R)] [GrpObj (G.asOver (Spec R))] [IsAffine G]
 
-local instance rootCurvePointsTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
-local instance rootCurvePointsT2Space : T2Space (points ℝ G ℝ) := realPoints_t2Space G
+attribute [local instance] realPointsTopology realPoints_t2Space
 local notation "H" => Grp.mk (G.asOver (Spec R))
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [ChartedSpace F (points ℝ G ℝ)] [LieGroup I ∞ (points ℝ G ℝ)]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A tangent vector with nonzero adjoint weight gives an algebraic curve

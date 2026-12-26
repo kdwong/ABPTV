@@ -1,14 +1,12 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompactRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactImaginaryRootReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NoncompactCorootDifference
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NoncompactRootSum
 
 /-!
 # Original compact root reflections in an ideal
 
 Home node: unitary_shimura.original_ideal_compact_root_reflection.
 The compact exponentials are supplied by the original differential range.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,13 +15,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
-
-
-section ComplexReflection
-variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
-
-
-end ComplexReflection
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -37,9 +28,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealCompactRootReflectionTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)

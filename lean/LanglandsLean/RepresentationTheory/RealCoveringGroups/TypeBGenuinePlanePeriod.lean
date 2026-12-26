@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCoordinateRotation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuinePeriodicHalfIntegralWeights
 
 /-! The genuine period of the actual covered coordinate-plane rotations. -/
 

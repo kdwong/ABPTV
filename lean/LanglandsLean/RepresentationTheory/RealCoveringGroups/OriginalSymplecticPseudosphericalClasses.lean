@@ -4,7 +4,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRealSpec
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticSignConjugacy
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticRootFamilyEndpoints
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
 # Exceptional pseudospherical central characters in the original symplectic family
@@ -36,88 +35,10 @@ variable {«ι» G E : Type*} [Fintype «ι»] [DecidableEq «ι»]
   [Group G] [TopologicalSpace G] [Group E] [TopologicalSpace E]
   [IsTopologicalGroup E] [T2Space E]
 
-/-- Pulling the actual sign Cartan back through a topological family isomorphism
-retains abelianity of its covering preimage. This makes no identification with
-the original Borel's finite Cartan. -/
-theorem commute_preimage_comap_symplecticCorootSigns
-    (e : G ≃ₜ* Matrix.symplecticGroup «ι» ℝ)
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (hp : IsCoveringMap (C.proj : E → G))
-    (x y : C.preimage ((symplecticCorootSigns («ι» := «ι»)).range.comap
-      e.toMulEquiv.toMonoidHom)) : Commute x y := by
-  let CSp : RealCoveringGroup.AlgebraicDoubleCover (Matrix.symplecticGroup «ι» ℝ) E := {
-    proj := e.toMulEquiv.toMonoidHom.comp C.proj
-    z := C.z
-    z_ne_one := C.z_ne_one
-    z_mul_z := C.z_mul_z
-    z_central := C.z_central
-    surjective := e.surjective.comp C.surjective
-    kernel_iff := by
-      intro t
-      change e (C.proj t) = 1 ↔ t = 1 ∨ t = C.z
-      constructor
-      · intro h
-        exact (C.kernel_iff t).mp (e.injective (h.trans (map_one e).symm))
-      · intro h
-        rw [(C.kernel_iff t).mpr h, map_one] }
-  have hpSp : IsCoveringMap (CSp.proj : E → Matrix.symplecticGroup «ι» ℝ) :=
-    hp.homeomorph_comp e.toHomeomorph
-  let u : CSp.preimage (symplecticCorootSigns («ι» := «ι»)).range := ⟨(x : E), x.property⟩
-  let v : CSp.preimage (symplecticCorootSigns («ι» := «ι»)).range := ⟨(y : E), y.property⟩
-  have h := commute_preimage_symplecticCorootSigns CSp hpSp u v
-  exact Subtype.ext (congrArg Subtype.val h.eq)
-
-/-- The center of the covering preimage of the pulled-back standard sign Cartan
-projects onto that whole subgroup. The comparison with the original Borel
-Cartan is a separate geometric assertion. -/
-theorem map_center_preimage_comap_symplecticCorootSigns
-    (e : G ≃ₜ* Matrix.symplecticGroup «ι» ℝ)
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (hp : IsCoveringMap (C.proj : E → G)) :
-    let M := (symplecticCorootSigns («ι» := «ι»)).range.comap e.toMulEquiv.toMonoidHom
-    (Subgroup.center (C.preimage M)).map (C.proj.comp (C.preimage M).subtype) = M := by
-  dsimp only
-  apply le_antisymm
-  · rintro g ⟨x, _, rfl⟩
-    exact x.property
-  · intro g hg
-    obtain ⟨x, hx⟩ := C.surjective g
-    let u : C.preimage ((symplecticCorootSigns («ι» := «ι»)).range.comap
-        e.toMulEquiv.toMonoidHom) := ⟨x, by
-      change C.proj x ∈ (symplecticCorootSigns («ι» := «ι»)).range.comap
-        e.toMulEquiv.toMonoidHom
-      rwa [hx]⟩
-    refine ⟨u, ?_, hx⟩
-    exact Subgroup.mem_center_iff.mpr fun v ↦
-      (commute_preimage_comap_symplecticCorootSigns e C hp v u).eq
-
-/-- The base global center lies in the pulled-back standard sign Cartan.
-This uses the actual symplectic center computation and the same family map. -/
-theorem center_le_comap_symplecticCorootSigns
-    (i₀ : «ι») (e : G ≃ₜ* Matrix.symplecticGroup «ι» ℝ) :
-    Subgroup.center G ≤ (symplecticCorootSigns («ι» := «ι»)).range.comap
-      e.toMulEquiv.toMonoidHom := by
-  intro x hx
-  have hcentral : e x ∈ Subgroup.center (Matrix.symplecticGroup «ι» ℝ) := by
-    apply Subgroup.mem_center_iff.mpr
-    intro y
-    obtain ⟨z, rfl⟩ := e.surjective y
-    simpa only [map_mul] using congrArg e ((Subgroup.mem_center_iff.mp hx) z)
-  change e x ∈ (symplecticCorootSigns («ι» := «ι»)).range
-  rcases (mem_center_realSymplecticGroup_iff i₀ (e x)).mp hcentral with h | h
-  · have he : e x = 1 := Subtype.ext h
-    rw [he]
-    exact (symplecticCorootSigns («ι» := «ι»)).range.one_mem
-  · refine ⟨Multiplicative.ofAdd (fun _ : «ι» ↦ (1 : ℤ)), ?_⟩
-    exact Subtype.ext (symplecticCorootSigns_allOnes.trans h.symm)
-
 end Transport
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -127,14 +48,9 @@ local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 
-local instance originalSymplecticAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) := {
-  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-  toLocallyOfFiniteType := inferInstance }
-
 local notation "Tangent" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
-local instance originalSymplecticFinite : FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
   (θ : MulAut (S ⟶ G.X)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
@@ -251,28 +167,15 @@ theorem exists_original_symplectic_splitCartan_coordinates
   · rw [← map_pow, hx, map_one]
   · rw [map_pow, hx, map_one]
 
-include ϑ hϑ hθ hc in
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual original finite Cartan admits standard symplectic sign
-coordinates after a suitable family isomorphism. The comparison uses the
-centralizer of a regular exponential of the original split Cartan. -/
-theorem exists_original_symplectic_finiteCartan_coordinates
-    (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
-    (B₀ : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀)
-    (r : ℕ) (eSp : (S ⟶ G.X) ≃ₜ* Matrix.symplecticGroup (Fin r) ℝ) :
-    ∃ e : (S ⟶ G.X) ≃ₜ* Matrix.symplecticGroup (Fin r) ℝ,
-      compactCartanIntersection θ (subgroupSchemePoints G B₀ S) =
-        (symplecticCorootSigns («ι» := Fin r)).range.comap e.toMulEquiv.toMonoidHom := by
-  obtain ⟨e, _, hM⟩ := exists_original_symplectic_splitCartan_coordinates
-    (G := G) (ϑ := ϑ) (hϑ := hϑ) (θ := θ) (hθ := hθ) (hc := hc) hG B₀ hB r eSp
-  exact ⟨e, hM⟩
-
 include ϑ hϑ hθ hc hp in
 omit [ConnectedSpace E] in
 set_option backward.isDefEq.respectTransparency false in
 /-- The center of the actual original symplectic covering Cartan projects
 onto the whole original finite Cartan, using its square-one description and
-the abelianity of the covering preimage of a symplectic square-one subgroup. -/
+the abelianity of the covering preimage of a symplectic square-one subgroup.
+
+Blueprint: unitary_shimura.pseudospherical_central_character_exceptions
+-/
 theorem map_center_original_symplectic_coveringCartan
     (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
     (B₀ : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀)
@@ -294,27 +197,6 @@ theorem map_center_original_symplectic_coveringCartan
     (compactCartanIntersection_finite_and_sq_eq_one
       G T hT.1 hSplit θ (subgroupSchemePoints G B₀ S) hA).2
 
-include ϑ hϑ hθ hc in
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual global center of the original symplectic cover lies in its
-original covering Cartan. The inclusion follows from the actual base-center
-calculation and the named original finite-Cartan coordinate comparison. -/
-theorem center_le_original_symplectic_coveringCartan
-    (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
-    (B₀ : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀)
-    (r : ℕ) (hr : 1 ≤ r)
-    (eSp : (S ⟶ G.X) ≃ₜ* Matrix.symplecticGroup (Fin r) ℝ) :
-    Subgroup.center E ≤ C.preimage
-      (compactCartanIntersection θ (subgroupSchemePoints G B₀ S)) := by
-  obtain ⟨e, hM⟩ := exists_original_symplectic_finiteCartan_coordinates
-    (G := G) (ϑ := ϑ) (hϑ := hϑ) (θ := θ) (hθ := hθ) (hc := hc) hG B₀ hB r eSp
-  let i₀ : Fin r := ⟨0, hr⟩
-  rw [center_eq_preimage_center_of_preconnected C]
-  intro x hx
-  change C.proj x ∈ compactCartanIntersection θ (subgroupSchemePoints G B₀ S)
-  rw [hM]
-  exact center_le_comap_symplecticCorootSigns i₀ e hx
-
 include ϑ hϑ hθ hc hp in
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in
@@ -327,7 +209,7 @@ and their actual global central characters agree.
 This is the symplectic branch of ABPTV Lemma 5.1(2). The original Borel
 and Cartan determine the normalized rotations and their lifted endpoints.
 
-Blueprint: unitary_shimura.symplectic_pseudospherical_central_characters, unitary_shimura.pseudospherical_central_character_exceptions
+Blueprint: unitary_shimura.symplectic_pseudospherical_central_characters
 -/
 theorem exists_original_symplectic_pseudospherical_classes
     (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
@@ -566,5 +448,3 @@ theorem exists_original_symplectic_pseudospherical_classes
   exact (pseudosphericalClassAction_spec hR hp hi f hf hdf F hproj hF hneg hcomm).1
 
 end Langlands.RealCoveringGroups
-
-

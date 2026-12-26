@@ -26,7 +26,6 @@ lean:
   - Langlands.RealCoveringGroups.typeCStandardRootRotation_exteriorWeights
   - Langlands.RealCoveringGroups.symplecticCompactRoot_coefficient
   - Langlands.RealCoveringGroups.typeCCompactRootRotation_exteriorWeights
-  - Langlands.RealCoveringGroups.signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_rootExponentials
   - Langlands.RealCoveringGroups.signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_normalizedRootExponentials
 verification:
   alignment: pending
@@ -71,3 +70,5 @@ spherical petite Weyl constituent set for every $0\le k\le n$.
 on the tensor square of the exterior power. The
 [[node:unitary_shimura.type_c_spherical_petite_realization|spherical realization theorem]]
 applies. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCCompactRootWeights.lean#L322) includes supplementary proofs for this entry.

@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.Invertible
 import Mathlib.LinearAlgebra.QuadraticForm.Radical
 import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 import Mathlib.LinearAlgebra.Reflection
@@ -14,9 +15,6 @@ namespace Langlands.ClassicalAndExceptionalGroups
 section Field
 
 variable {k : Type*} [Field k] [CharZero k] {M : Type*} [AddCommGroup M] [Module k M]
-
-local instance reflectionTwoInvertible : Invertible (2 : k) :=
-  invertibleOfNonzero (by norm_num)
 
 variable (Q : QuadraticForm k M)
 
@@ -163,13 +161,9 @@ theorem mem_closure_quadraticReflections_over_field [FiniteDimensional k M]
     rw [← mul_left_cancel_iff (a := g), heq, mul_inv_cancel]
   exact hf' ▸ H.inv_mem hg
 
-
 end Field
 
 variable {M : Type*} [AddCommGroup M] [Module ℝ M] (Q : QuadraticForm ℝ M)
-
-local instance realReflectionTwoInvertible : Invertible (2 : ℝ) :=
-  invertibleOfNonzero (by norm_num)
 
 /-- The orthogonal reflection in a vector of nonzero quadratic value. -/
 def quadraticReflection (x : M) (hx : Q x ≠ 0) : M ≃ₗ[ℝ] M :=

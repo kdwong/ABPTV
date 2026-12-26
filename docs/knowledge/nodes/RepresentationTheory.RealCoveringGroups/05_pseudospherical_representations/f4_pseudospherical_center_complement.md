@@ -15,12 +15,10 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.F4PseudosphericalCenter
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters
   declarations:
   - Langlands.RealCoveringGroups.isCompl_ker_f4_shortEndpoints
   - Langlands.RealCoveringGroups.normalizedRootGenerator_fixed_iff_f4_pairing
   - Langlands.RealCoveringGroups.isCompl_globalCenter_f4_shortEndpoints
-  - Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_typeF4
 verification:
   alignment: pending
 ---
@@ -73,7 +71,7 @@ product formula by quarter-rotation conjugation. Apply the proposition.
 $\square$
 
 **Corollary.** For the prescribed Borel of the original split group of
-type $F_4$ and its connected nontrivial double cover, restriction gives a
+[[lean:Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_classified_type_on_antiFixed|type $F_4$]] and its connected nontrivial double cover, restriction gives a
 bijection from genuine pseudospherical Cartan classes to genuine
 characters of the global covering center.
 

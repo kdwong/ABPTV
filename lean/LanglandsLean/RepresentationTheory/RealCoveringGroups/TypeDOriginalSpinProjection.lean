@@ -1,30 +1,75 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinFamilyDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSimpleMatrixCartan
+import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinPathConnected
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalPairedCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalProjectedRootRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitEvenSpinDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitEvenSpinCoveredCompact
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalOrthogonalSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoverConnectedness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DefiniteSpinActualCover
 
 /-! # The split spin projection in the coordinates of the original Cartan -/
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieAlgebra.Orthogonal LieModule Matrix
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Langlands.ClassicalAndExceptionalGroups LieAlgebra
+open scoped ContDiff Manifold Matrix
+
+attribute [local instance] LieRing.ofAssociativeRing
+
+
+local notation "q[" n "]" =>
+  QuadraticMap.weightedSumSquares ℝ (Sum.elim (fun _ : Fin n ↦ (1 : ℝ)) (fun _ : Fin n ↦ -1))
+
+set_option quotPrecheck false in
+set_option backward.isDefEq.respectTransparency false in
+/-- In the split even Clifford realization, the real group is connected,
+and its Lie algebra is the split orthogonal Lie algebra of type D with
+nondegenerate Killing form. -/
+theorem connectedSpace_and_nonempty_typeDLieEquiv_of_continuous_spin_iso
+    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
+    [BoundarylessManifold I G] [T2Space G]
+    (n : ℕ) (hn : 2 ≤ n)
+    [TopologicalSpace (CliffordAlgebra q[n])] [IsModuleTopology ℝ (CliffordAlgebra q[n])]
+    (e : G ≃ₜ* spinGroup q[n]) :
+    ConnectedSpace G ∧
+      Nonempty (GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ LieAlgebra.Orthogonal.typeD (Fin n) ℝ) ∧
+      IsKilling ℝ (GroupLieAlgebra I G) := by
+  let s := Sum.elim (fun _ : Fin n ↦ (1 : ℝ)) (fun _ : Fin n ↦ (-1 : ℝ))
+  let : Nontrivial (Fin n ⊕ Fin n) :=
+    nontrivial_of_ne (.inl ⟨0, by omega⟩) (.inr ⟨0, by omega⟩) (by simp)
+  let : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
+  have hn' : 1 < n := by omega
+  let : PathConnectedSpace (spinGroup q[n]) := pathConnectedSpace_split_spinGroup
+    (by simpa only [Fintype.card_fin] using hn')
+    (by simpa only [Fintype.card_fin] using hn')
+  have hconn : ConnectedSpace G :=
+    e.toHomeomorph.symm.surjective.connectedSpace e.toHomeomorph.symm.continuous
+  obtain ⟨d, _⟩ := exists_orthogonalLieEquiv_of_continuous_spin_iso I s
+    (fun i ↦ by cases i <;> simp [s]) e
+  let d' : GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ LieAlgebra.Orthogonal.so' (Fin n) (Fin n) ℝ := d
+  let eD := d'.trans (LieAlgebra.Orthogonal.typeDEquivSo' (Fin n) ℝ).symm
+  let : Nontrivial (Fin n) :=
+    nontrivial_of_ne ⟨0, by omega⟩ ⟨1, by omega⟩ (fun h ↦ by simpa using congrArg Fin.val h)
+  let : IsKilling ℝ (LieAlgebra.Orthogonal.typeD (Fin n) ℝ) := isKilling_typeDMatrix
+  exact ⟨hconn, ⟨eD⟩, isKilling_of_equiv eD.symm⟩
+
+end
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieAlgebra.Orthogonal LieModule Matrix
 open Langlands.AlgebraicGeometry Langlands.ClassicalAndExceptionalGroups LieGroups
 open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
-
-namespace Langlands.RealCoveringGroups
 
 set_option quotPrecheck false
 set_option Elab.async false
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
-  isCartanSubalgebra_typeDDiagonalCartan isTriangularizable_typeDDiagonalCartan LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isCartanSubalgebra_typeDDiagonalCartan isTriangularizable_typeDDiagonalCartan LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -45,10 +90,9 @@ local notation "B" => indefiniteDiagonal J J ℝ
 local notation "κ" => (@splitEvenSpinBlockCompact (Fin (n + 1)) inferInstance inferInstance)
 
 private local instance : IsTopologicalGroup Gℝ := topologicalGroup_of_lieGroup (IG G) ∞
-private local instance : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ (E G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 private local instance : CompleteSpace (E G) := FiniteDimensional.complete ℝ _
 private local instance : CompleteSpace M := FiniteDimensional.complete ℝ _
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable
   [TopologicalSpace (CliffordAlgebra (QuadraticMap.weightedSumSquares ℝ

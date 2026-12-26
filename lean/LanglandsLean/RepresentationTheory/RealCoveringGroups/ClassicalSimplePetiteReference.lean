@@ -1,14 +1,10 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimplePetiteReference
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSimpleMatrixCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAReferenceSphericalPetite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBReferenceSphericalPetite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCReferenceSphericalPetite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDReferenceSphericalPetite
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalReferenceIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteRootPairingEquiv
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactConnected
 import LanglandsLean.AlgebraicGroups.RootData.ClassifiedRootLengths
-import Mathlib.Algebra.Lie.Weights.IsSimple
 
 /-! # The semisimple reference groups of the four classical Cartan types -/
 
@@ -27,8 +23,6 @@ attribute [local instance] LieRing.ofAssociativeRing typeADiagonalLieCartan_isCa
   isTriangularizable_typeBDiagonalCartan isCartanSubalgebra_typeDDiagonalCartan
   isTriangularizable_typeDDiagonalCartan isCartanSubalgebra_symplecticDiagonalCartan
   isTriangularizable_symplecticDiagonalCartan
-
-private instance simpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 private theorem map_cartan_trans_symm
     {L M N : Type*} [LieRing L] [LieAlgebra ℝ L] [LieRing M] [LieAlgebra ℝ M]
@@ -149,7 +143,7 @@ theorem exists_semisimplePetiteReference_of_classicalSimpleCartan
     let θ := typeAInverseTranspose (J := J)
     let f : G →* (Matrix J J ℝ)ˣ := Matrix.SpecialLinearGroup.toGL
     let hs := contMDiff_typeAInverseTranspose (0 : J)
-    let hi := contMDiff_typeAInverseTranspose_symm (0 : J)
+    let hi := contMDiff_typeAInverseTranspose (0 : J)
     letI : CompleteSpace E := FiniteDimensional.complete ℝ E
     letI : CompleteSpace V := FiniteDimensional.complete ℝ V
     letI : ConnectedSpace G := connectedSpace_realSpecialLinearGroup

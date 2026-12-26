@@ -1,4 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.HomomorphismLieAlgebra
 
 /-! # The negative Killing form on a compact differential image -/

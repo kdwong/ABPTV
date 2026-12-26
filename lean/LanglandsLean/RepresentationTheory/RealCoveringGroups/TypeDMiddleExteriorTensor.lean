@@ -26,10 +26,9 @@ local notation "R[" k "]" => typeDExteriorTensorRepresentation (J := J) k
 set_option quotPrecheck false in
 local notation "M" => (typeD_splitWeylAction (J := J)).ker
 
-local instance typeDMiddleExteriorTensorModule (k : ℕ) : Module ℂ V[k] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
-local instance typeDMiddleExteriorTensorAddCommGroup (k : ℕ) : AddCommGroup V[k] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeDExteriorTensorAddCommGroup
 
 /-- The Hodge operator on the first exterior factor.
 

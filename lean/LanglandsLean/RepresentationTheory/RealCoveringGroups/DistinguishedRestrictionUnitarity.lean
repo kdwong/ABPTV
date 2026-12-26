@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormEquivalence
 
 /-!
 # Real unitarity of distinguished restriction with canonical target actions
@@ -29,18 +28,8 @@ variable {K K' L L' V W U : Type*} [Group K] [Group K']
   (π : Representation ℂ K' W) (τ : (ℂ ⊗[ℝ] L') →ₗ⁅ℂ⁆ Module.End ℂ W)
   (μ : Representation ℂ K U)
 
-local instance distinguishedRealComparisonModule
-    (Z : Type*) [AddCommGroup Z] [Module ℂ Z] : Module ℝ Z :=
-  Module.restrictScalars ℝ ℂ Z
-local instance distinguishedRealComparisonTower
-    (Z : Type*) [AddCommGroup Z] [Module ℂ Z] : IsScalarTower ℝ ℂ Z :=
-  IsScalarTower.restrictScalars ℝ ℂ Z
-local instance distinguishedRealComparisonSourceAddCommGroup
-    (Q : Submodule (jointActionAlgebra ρ d) V) : AddCommGroup Q :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ d) Q
-local instance distinguishedRealComparisonTargetAddCommGroup
-    (Q : Submodule (jointActionAlgebra π τ) W) : AddCommGroup Q :=
-  Submodule.addCommGroup (R := jointActionAlgebra π τ) Q
+attribute [local instance] complexModuleReal complexModuleScalarTower
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 local notation "A" => jointActionAlgebra ρ d
 local notation "B" => jointActionAlgebra π τ
@@ -77,24 +66,9 @@ theorem isUnitarizableDistinguishedConstituent_iff_of_surjective_real_restrictio
   have hD₀copy := hD₀
   obtain ⟨P, N, hP, hmult₀, _⟩ := hD₀copy
   let μ₀ := Representation.trivial ℂ K' ℂ
-  let F₀ := μ₀.IntertwiningMap (algebraActionRepresentation κ' (P ⧸ N))
-  have hF₀ : Module.finrank ℂ F₀ = 1 := hmult₀
-  let : Nontrivial F₀ := Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hF₀]; decide)
-  obtain ⟨f₀, hf₀⟩ := exists_ne (0 : F₀)
-  have hf₀one : f₀ (1 : ℂ) ≠ 0 := by
-    intro hz
-    apply hf₀
-    apply DFunLike.ext
-    intro z
-    change f₀ z = 0
-    have hz' := f₀.toLinearMap.map_smul z (1 : ℂ)
-    change f₀ (z * 1) = z • f₀ 1 at hz'
-    simpa only [mul_one, hz, smul_zero] using hz'
-  let w : Representation.invariants (algebraActionRepresentation κ' (P ⧸ N)) :=
-    ⟨f₀ 1, fun k ↦ by
-      have hk := f₀.isIntertwining μ₀ _ k (1 : ℂ)
-      simpa only [μ₀, Representation.trivial_apply, Module.End.one_apply] using hk.symm⟩
-  have hw : w ≠ 0 := fun hz ↦ hf₀one (congrArg Subtype.val hz)
+  obtain ⟨f₀, hf₀, w, hw⟩ :=
+    exists_type_and_fixed_vector_of_trivial_multiplicity_one
+      (algebraActionRepresentation κ' (P ⧸ N)) hmult₀
   obtain ⟨e, he⟩ := hcomp S T hS f hf P N hP w hw
   let dS := jointActionModuleLieHom ρ d (S ⧸ T)
   let dP := jointActionModuleLieHom π τ (P ⧸ N)

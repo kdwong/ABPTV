@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LieGroups.ConnectedGeneration
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Module.NatInt
 
 /-!
 # Uniqueness of the original vector characters
@@ -26,9 +23,6 @@ open scoped ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
-
-local instance finiteVectorCharacterRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Agreement on a finite-index subgroup determines a real vector
 character on the original entire group.
@@ -79,7 +73,7 @@ theorem vectorCharacter_eq_of_equal_on_exponentials_of_finite_components
     apply LieGroups.subgroup_isOpen_of_lieExp_mem (I := I) C
     intro X
     change f (LieGroups.lieExp X) = g (LieGroups.lieExp X)
-    rw [← lieGroupExp_eq_lieExp]
+    rw [← lieGroupExp]
     exact hexp X
   have hSC : S ≤ C := by
     intro x hx

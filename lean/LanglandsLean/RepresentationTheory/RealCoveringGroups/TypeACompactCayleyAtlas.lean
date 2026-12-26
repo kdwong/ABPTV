@@ -51,8 +51,7 @@ along its inverse matrix isomorphism to the special orthogonal group.
 
 Blueprint: unitary_shimura.type_a_compact_cayley_atlas
 -/
-@[instance_reducible]
-def typeACompactCayleyChartedSpace : ChartedSpace ↥S K :=
+@[instance_reducible] def typeACompactCayleyChartedSpace : ChartedSpace ↥S K :=
   localHomeomorphPullbackChartedSpace (h).symm.isLocalHomeomorph
 
 /-- The pulled-back Cayley atlas makes the compact special linear subgroup a Lie group.
@@ -99,10 +98,6 @@ theorem contMDiff_specialOrthogonal_to_typeACompactCayley :
   exact q.symm.contMDiff.congr fun x ↦ (e).symm.injective
     (((e).symm_apply_apply x).trans (q.apply_symm_apply x).symm)
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
-
 set_option backward.isDefEq.respectTransparency false in
 /-- In the pulled-back atlas, the compact special linear Lie algebra identifies
 with the orthogonal Lie algebra. The image of a tangent vector of a smooth
@@ -147,11 +142,8 @@ theorem exists_typeACompactCayleyLieEquiv_so :
 
 namespace TypeACompactCayley
 
-scoped instance chartedSpace : ChartedSpace ↥S K := typeACompactCayleyChartedSpace
-
-scoped instance lieGroup : LieGroup Iₛ ∞ K := typeACompactCayleyLieGroup
-
-scoped instance compactSpace : CompactSpace K := compactSpace_typeACompactCayley
+attribute [scoped instance] typeACompactCayleyChartedSpace typeACompactCayleyLieGroup
+  compactSpace_typeACompactCayley
 
 end TypeACompactCayley
 

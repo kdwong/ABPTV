@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootFamilyComparison
 
 /-! # Central restriction on a prescribed normalized root family -/
@@ -12,12 +11,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure originalGlobalCharactersAlgebraicGroup
-  originalGlobalCharactersFinite originalGlobalCharactersSpinCliffordTopology
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure finiteDimensionalGroupLieAlgebra spinCliffordTopology
 
 /-- The exclusions of corrected Lemma 5.1(1) for the topological real group.
 

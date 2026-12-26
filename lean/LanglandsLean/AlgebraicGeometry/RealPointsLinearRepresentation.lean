@@ -35,8 +35,7 @@ section MatrixHom
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
   [GrpObj (Scheme.asOver G (Spec (.of ℝ)))] (n : ℕ)
 
-local instance realPointMatrixSourceTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
+attribute [local instance] realPointsTopology
 
 /-- The matrix representation induced by an algebraic group homomorphism on
 points with values in a commutative real algebra. -/
@@ -263,8 +262,7 @@ end MatrixHom
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
   [IsAlgebraicGroup G (Spec (.of ℝ))]
 
-local instance algebraicGroupMatrixSourceTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
+attribute [local instance] realPointsTopology
 
 /-- Every original real algebraic group has a faithful continuous finite-dimensional matrix representation on its original real-point carrier.
 

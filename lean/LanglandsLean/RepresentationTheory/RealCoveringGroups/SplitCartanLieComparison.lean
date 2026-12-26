@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanEmbedded
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricTorusZeroWeight
 
 /-!
@@ -23,22 +22,8 @@ local notation "S" => specOver ℝ ℝ
 local notation "E" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, E Y)
 
-local instance (Y : Grp (Over (Spec R))) : Y.X.left.Over (Spec R) := ⟨Y.X.hom⟩
-local instance (Y : Grp (Over (Spec R))) : GrpObj (Y.X.left.asOver (Spec R)) := Y.grp
-local instance (Y : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ Y.X) :=
-  realPointsTopology Y.X.left
-local instance (Y : Grp (Over (Spec R))) [h : Smooth Y.X.hom] :
-    Smooth (Y.X.left ↘ Spec R) := h
-local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    ChartedSpace (E Y) (S ⟶ Y.X) := realPointsChartedSpace Y.X.left
-local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] [Smooth Y.X.hom] :
-    LieGroup (Chart Y) ∞ (S ⟶ Y.X) := realPoints_lieGroup Y.X.left
-local instance (Y : Grp (Over (Spec R))) [IsAffine Y.X.left] :
-    T2Space (S ⟶ Y.X) := realPoints_t2Space Y.X.left
-
-local instance : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 section Prescribed
 
@@ -302,19 +287,8 @@ theorem exists_splitCartan_lie_comparison
   have hd₀ : d (0 : T ⟶ 𝔾ₘ R) = 0 := by
     funext h
     let χ : Ξ := (0 : T ⟶ 𝔾ₘ R)
-    have hpoint (t : S ⟶ (T).X) : t ≫ χ.hom.hom = gmRealPoint 1 := by
-      rw [gmRealPoint_one]
-      change t ≫ (toUnit _ ≫ η) = _
-      rw [comp_toUnit_assoc]
-      rfl
-    have heval : (fun t : S ⟶ (T).X ↦ (characterRealUnit χ t : ℝ)) = fun _ ↦ 1 := by
-      funext t
-      rw [characterRealUnit_val]
-      let b := (Scheme.ΓSpecIso (.of (LaurentPolynomial ℝ))).inv (LaurentPolynomial.T 1)
-      change (Scheme.ΓSpecIso R).hom (t.left.appTop (χ.hom.hom.left.appTop b)) = 1
-      have he := gmRealPoint_appTop_eq_eval (1 : ℝˣ) b
-      rw [← hpoint t, Over.comp_left, Scheme.Hom.comp_appTop] at he
-      exact he.trans (by simp [b, LaurentPolynomial.eval₂_T])
+    have heval : (fun t : S ⟶ (T).X ↦ (characterRealUnit χ t : ℝ)) = fun _ ↦ 1 :=
+      funext (characterRealUnit_trivial_val (T).X.left)
     change mvfderiv (Chart T) _ (1 : S ⟶ (T).X) (eA.symm h) = 0
     rw [heval, mvfderiv_const, zero_apply]
   have hsource : {χ : Ξ | d χ ≠ 0 ∧ LieModule.weightSpace V (d χ) ≠ ⊥} =

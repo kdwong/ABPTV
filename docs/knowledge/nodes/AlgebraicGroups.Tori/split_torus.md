@@ -12,14 +12,8 @@ uses:
 lean:
   modules:
   - LanglandsLean.AlgebraicGroups.Tori.SplitTorus
-  - LanglandsLean.AlgebraicGroups.Tori.Torus
   declarations:
-  - Langlands.Tori.splitTorusOver
   - Langlands.Tori.SplitTorus
-  - Langlands.Tori.IsSplitTorusAlgebra
-  - Langlands.Tori.isSplitTorusAlgebra_addMonoidAlgebra
-  - Langlands.Tori.isTorusAlgebra_addMonoidAlgebra
-  - Langlands.Tori.IsSplitTorusAlgebra.isTorusAlgebra
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -58,3 +52,5 @@ lattices \(\mathbb{Z}^n\) with trivial Galois action, and
 \(T(k) \cong (k^\times)^n\); more canonically
 \(T(k) = X_*(T) \otimes_{\mathbb{Z}} k^\times\) via
 \(\lambda \otimes x \mapsto \lambda(x)\).
+
+The earlier edition records the additional comparisons in [Torus.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean). The statements `IsSplitTorusAlgebra.isTorusAlgebra`, `isSplitTorusAlgebra_addMonoidAlgebra`, `isTorusAlgebra_addMonoidAlgebra` are unproved there.

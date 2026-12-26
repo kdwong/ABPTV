@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalNegativeFactorLevel
 
 /-! # Level of exterior tensors on the split orthogonal compact products -/
@@ -23,12 +22,7 @@ local notation "W[" J "," j "]" => (⋀[ℂ]^j (J → ℂ))
 local notation "K₁₂" => (SO[P] × SO[Q])
 local notation "I₁₂" => (ModelWithCorners.prod 𝓘(ℝ, ↥S₁) 𝓘(ℝ, ↥S₂))
 
-local instance orthogonalExteriorTensorRealModule (A : Type*) [AddCommGroup A] [Module ℂ A] : Module ℝ A :=
-  Module.restrictScalars ℝ ℂ A
-
-local instance orthogonalExteriorTensorScalarTower (A : Type*) [AddCommGroup A] [Module ℂ A] :
-    IsScalarTower ℝ ℂ A :=
-  IsScalarTower.restrictScalars ℝ ℂ A
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 private abbrev complexCoordinateAction (J : Type*) [Fintype J] [DecidableEq J] :
     SO[J] →* Matrix J J ℂ :=

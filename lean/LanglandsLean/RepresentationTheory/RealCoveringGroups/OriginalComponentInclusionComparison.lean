@@ -7,7 +7,6 @@ import Mathlib.Algebra.Lie.Weights.IsSimple
 
 Home node: unitary_shimura.original_component_inclusion_comparison.
 The original group and every original inclusion are retained.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -16,7 +15,6 @@ open LieAlgebra LieModule Langlands.RootData
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -30,9 +28,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalComponentInclusionTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 private theorem complexified_inclusion_adjoint
     (p : K →* G) (Q : LieIdeal ℝ L) (k : K) (d : Q ≃ₗ⁅ℝ⁆ Q)

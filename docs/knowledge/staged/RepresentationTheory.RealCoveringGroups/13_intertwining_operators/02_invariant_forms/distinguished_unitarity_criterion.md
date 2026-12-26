@@ -27,8 +27,8 @@ tags:
 
 # Unitarity and the Long Intertwining Operator
 
-**Accepted paper input.** Theorem 13.10 is explicitly admitted by the owner,
-with the same status as Theorem 13.23. The invariant-form criterion,
+**Accepted paper input.** [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) is explicitly admitted by the owner,
+with the same status as [Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3). The invariant-form criterion,
 Hermitian-dual parameter comparison, distinguished-image identification,
 and normalization of the resulting form are retained as hypotheses in
 subsequent formal deductions. Their proofs are not formalized here.

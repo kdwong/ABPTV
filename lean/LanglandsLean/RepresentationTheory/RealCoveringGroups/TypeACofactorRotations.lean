@@ -1,6 +1,5 @@
 import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearCofactorChart
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2TangentSpace
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyRotations
 
 /-! # The type A block inclusions in the cofactor atlas -/
@@ -54,10 +53,6 @@ theorem contMDiff_specialOrthogonalToSpecialLinear_cofactor (j : J) :
   apply contMDiff_into_specialLinearCofactor_of_entries
   exact contMDiff_specialOrthogonalCayley_entry
 
-local instance typeACofactorRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The standard compact rotation has the normalized generator of the
 actual rank-one block differential.
@@ -96,7 +91,7 @@ theorem exists_typeACofactorPlaneRotation_from_differential (j : J) (e : (Fin 2 
 local notation "M" => Matrix J J ℝ
 local notation "Iₘ" => 𝓘(ℝ, M)
 
-local instance typeACofactorMatrixChartedSpace : ChartedSpace M M := chartedSpaceSelf M
+attribute [local instance] chartedSpaceSelf
 
 private theorem mfderiv_cofactorEntry_eq_matrix (j a b : J)
     (D : GroupLieAlgebra (Iₗ j) SL ≃ₗ⁅ℝ⁆ LieAlgebra.SpecialLinear.sl J ℝ)

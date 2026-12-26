@@ -42,7 +42,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_orthogonalLieModuleEquiv_of_same_highestWeight
   - Langlands.RealCoveringGroups.exists_orthogonalCompactIntertwiner_of_highestWeight_line
   - Langlands.RealCoveringGroups.isSimpleModule_span_of_complexified_weight_line
-  - Langlands.RealCoveringGroups.isIrreducible_of_complexified_weight_line
   - Langlands.RealCoveringGroups.isIrreducible_orthogonal_differential
   - Langlands.RealCoveringGroups.isSl2Triple_orthogonalPairing_long
   - Langlands.RealCoveringGroups.isSl2Triple_orthogonalPairing_short
@@ -61,7 +60,6 @@ lean:
   - Langlands.RealCoveringGroups.orthogonalEvenPlane_single
   - Langlands.RealCoveringGroups.exists_orthogonalIsotropicEvenBasis
   - Langlands.RealCoveringGroups.exists_orthogonalIsotropicOddBasis
-  - Langlands.RealCoveringGroups.exists_orthogonalIsotropicEvenLieEquiv
   - Langlands.RealCoveringGroups.exists_orthogonalIsotropicOddLieEquiv
   - Langlands.RealCoveringGroups.exists_orthogonalEvenPairedPlaneCoordinates
   - Langlands.RealCoveringGroups.exists_orthogonalEvenPairedPlaneCoordinates_with_matrix
@@ -69,6 +67,7 @@ lean:
   - Langlands.RealCoveringGroups.exists_orthogonalIsotropicLieEquiv_reindex
   - Langlands.RealCoveringGroups.orthogonalIsotropic_reindex_skew_apply
   - Langlands.RealCoveringGroups.exists_orthogonalPairedPlanes_reindex
+  - Langlands.RealCoveringGroups.lie_eq_sum_smul_of_jointEigenvector
 verification:
   alignment: pending
 ---
@@ -252,3 +251,5 @@ scalar multiple of $u$, so $u\in S$. The highest-weight
 comparison identifies $V$ with $S$ as Lie algebra modules and
 carries $v$ to $u$. Connectedness implies that this isomorphism
 is $K$-equivariant. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/orthogonal_isotropic_root_spaces.md) includes supplementary proofs for this entry.

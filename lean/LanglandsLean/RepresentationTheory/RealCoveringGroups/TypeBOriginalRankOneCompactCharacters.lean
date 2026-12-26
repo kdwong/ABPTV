@@ -8,11 +8,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixInverseTransp
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneAdjointRotation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
-/-! Rank-one compact weights and original contravariant multiplicities.
-
-Full unverified draft. The final original algebraic application constructs the nonlinear full
-turn and the actual quarter-turn Weyl comparison and retains all four compact characters and
-both original inducing signs. -/
+/-! Rank-one compact weights and original contravariant multiplicities. -/
 noncomputable section
 open Representation
 open Langlands.ClassicalAndExceptionalGroups
@@ -21,10 +17,7 @@ namespace Langlands.RealCoveringGroups
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option autoImplicit false
-local instance rankOneFDRepRealModule {H : Type*} [Group H] (ρ : FDRep ℂ H) : Module ℝ ρ :=
-  Module.restrictScalars ℝ ℂ ρ
-local instance rankOneFDRepScalarTower {H : Type*} [Group H] (ρ : FDRep ℂ H) : IsScalarTower ℝ ℂ ρ :=
-  IsScalarTower.restrictScalars ℝ ℂ ρ
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 /-- A doubled compact weight in the rank-one petite range. -/
 def IsTypeBRankOnePetiteDoubledWeight (m : ℤ) : Prop := m = -3 ∨ m = -1 ∨ m = 1 ∨ m = 3
 /-- The character along the normalized rotation with imaginary differential `m / 2`. -/

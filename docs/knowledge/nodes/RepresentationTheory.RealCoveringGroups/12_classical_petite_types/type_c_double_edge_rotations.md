@@ -20,11 +20,8 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticShortRootRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDoubleEdgeMatrix
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDoubleEdgeConjugacy
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactMatrixDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDoubleEdgeRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCDoubleEdgeExponential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRankTwo
   declarations:
   - Langlands.RealCoveringGroups.symplecticPlaneRotation_quarter_interchanges_coordinateRotations
@@ -39,7 +36,6 @@ lean:
   - Langlands.RealCoveringGroups.eq_zero_of_typeC_compactDoubleEdge_quarterRotations_neg
   - Langlands.RealCoveringGroups.eq_zero_of_typeC_compactDoubleEdge_oriented_quarterRotations_neg
   - Langlands.RealCoveringGroups.eq_zero_of_typeC_compactDoubleEdge_exp_quarterRotations_neg
-  - Langlands.RealCoveringGroups.eq_zero_of_typeC_prescribedDoubleEdge_quarterRotations_neg
   - Langlands.RealCoveringGroups.eq_zero_of_typeC_prescribedDoubleEdge_quarterRotations_neg_of_matrix_exponential
 verification:
   alignment: pending
@@ -62,3 +58,5 @@ verification:
 **Corollary.** Suppose a split real Lie group and its Lie algebra are identified with the real symplectic group and its Lie algebra compatibly with exponentiation. Assume that the split Cartan subalgebra maps into the diagonal subalgebra, and that the projections of the prescribed normalized root curves into the compact symplectic matrix subgroup are smooth. Under the smoothness hypothesis on the real entries, the projected quarter rotations for any prescribed roots with coordinate functionals $e_i-e_j$ and $2e_i$ have no common nonzero negative eigenvector in any smooth finite-dimensional complex representation of level at most two along the projected family.
 
 **Proof.** The comparison at specified root positions expresses the two projections as the standard matrix exponentials, up to reversal of their parameters. The projections retain the one-parameter subgroup laws. The level bound supplies the two spectral bounds in the theorem, which therefore applies. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPrescribedRankTwo.lean#L118) includes supplementary proofs for this entry.

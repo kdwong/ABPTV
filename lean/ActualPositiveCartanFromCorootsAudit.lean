@@ -1,3 +1,0 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualPositiveCartanFromCoroots
-#print axioms Langlands.RealCoveringGroups.span_eq_top_of_equiv_spanning_family
-#print axioms Langlands.RealCoveringGroups.actual_positiveCartan_image_of_coroot_comparison

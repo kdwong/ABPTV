@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowDeletionSelfDual
-import Mathlib.RepresentationTheory.FDRep
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylComparison
 
 /-! # The two-row Specht representation and its contragredient -/

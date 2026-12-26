@@ -3,10 +3,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLie
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveFactorTangent
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCoverProductFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorSubgroupImages
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorInducingData
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullbackMonodromy
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanRoots
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitCentralFactor
@@ -22,11 +20,7 @@ namespace Langlands.RealCoveringGroups
 
 local notation "Chart" E:arg => 𝓘(ℝ, E)
 
-
-local instance originalLeviProduct_finiteDimensional {G E : Type*} [Group G] [TopologicalSpace G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] : FiniteDimensional ℝ (GroupLieAlgebra (Chart E) G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 section
 

@@ -4,10 +4,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexificat
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRadical
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
 import LieGroups.LinearLieAlgebra
-import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 import Mathlib.Analysis.InnerProductSpace.Trace
 
@@ -168,7 +166,6 @@ section GroupDifferential
 
 open scoped ContDiff Manifold Matrix.Norms.Operator
 
-
 variable {n : ℕ}
 local notation "M" => Matrix (Fin n) (Fin n) ℝ
 
@@ -279,11 +276,7 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-abbrev cartanPositivityOver := fun G ↦ @RealGroupPoints.over G
-abbrev cartanPositivityGroup := fun G ↦ @RealGroupPoints.groupObject G
-abbrev cartanPositivityTopology := fun G ↦ @RealGroupPoints.topology G
-attribute [local instance] cartanPositivityOver cartanPositivityGroup cartanPositivityTopology
-
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth (G.X.left ↘ Spec R)]
 
@@ -335,27 +328,6 @@ private theorem exists_derived_cartanForm_posDef_of_algebraicGroup_of_matrix
   refine ⟨dθ, fun _ ↦ rfl, derivedLieEquiv_involutive dθ ?_, hp,
     hasCentralRadical_of_posDef_derived_cartanForm dθ hp⟩
   exact mfderiv_one_involutive θ hs hinv
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual differential of the original algebraic Cartan involution is involutive on
-the derived ideal, with positive twisted intrinsic Killing form and central ambient
-solvable radical, given a faithful inverse-transpose realization. -/
-theorem exists_derived_cartanForm_posDef_of_algebraicGroup
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
-    (θ : MulAut (S ⟶ G.X)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (n : ℕ) (f : Grp.mk (Scheme.asOver G.X.left (Spec R)) ⟶
-      TauCeti.GeneralLinear.groupScheme ℝ n) [IsClosedImmersion f.hom.hom.left]
-    (hR : ∀ x, (generalLinearRealPointHom G.X.left n f (θ x) : Matrix (Fin n) (Fin n) ℝ) =
-      (↑((generalLinearRealPointHom G.X.left n f x)⁻¹) : Matrix (Fin n) (Fin n) ℝ)ᵀ) :
-    ∃ dθ : GroupLieAlgebra I (S ⟶ G.X) ≃ₗ⁅ℝ⁆ GroupLieAlgebra I (S ⟶ G.X),
-      (∀ x, dθ x = mfderiv I I θ (1 : S ⟶ G.X) x) ∧
-        Function.Involutive (derivedLieEquiv dθ) ∧
-        (cartanForm (derivedLieEquiv dθ)).toQuadraticMap.PosDef ∧
-        HasCentralRadical ℝ (GroupLieAlgebra I (S ⟶ G.X)) :=
-  exists_derived_cartanForm_posDef_of_algebraicGroup_of_matrix G ϑ hϑ θ hθ
-    (generalLinearRealPointHom G.X.left n f)
-    (injective_generalLinearRealPointHom G.X.left n f)
-    (continuous_generalLinearRealPointHom G.X.left n f) hR
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Compactness and separation of regular functions by the original compact

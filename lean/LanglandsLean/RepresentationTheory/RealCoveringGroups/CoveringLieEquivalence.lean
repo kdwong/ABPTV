@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedCoinducedPullback
 import LieGroups.HomomorphismLieAlgebra
-import Mathlib.Algebra.Lie.BaseChange
 
 /-!
 # The actual real and complex covering differential

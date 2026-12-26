@@ -19,8 +19,6 @@ open scoped Manifold ContDiff LieGroup TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 /-- The original normalized principal series has smooth locally finite
 compact action, a one-dimensional fixed space for the compact intersection
 with the actual identity component, and a distinguished simple subquotient
@@ -60,7 +58,7 @@ original finite Cartan map, logarithm, and retraction.
 
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
-theorem normalizedPrincipalSeries_component_character_properties
+theorem hasScalarPrincipalSeriesComponentProperties_of_cartan_retraction
     {EG EB EK G A : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
@@ -83,17 +81,9 @@ theorem normalizedPrincipalSeries_component_character_properties
     (hμ₀ : ∀ l : (Subgroup.connectedComponentOfOne G).comap K.subtype, μ (l : K) = 1)
     (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ) :
     let δ := μ.comp (Subgroup.inclusion (hM.le.trans inf_le_right))
-    let P := normalizedPrincipalSeries 𝓘(ℝ, EG) B K m logA δ positiveRoots ν
-    let L := (Subgroup.connectedComponentOfOne G).comap K.subtype
-    IsSmoothLocallyFinite (I := 𝓘(ℝ, EK)) (K := K) (V := P.toSubmodule)
-      P.toRepresentation ∧
-      Module.finrank ℂ (Representation.invariants
-        (k := ℂ) (G := L) (V := P.toSubmodule) (P.toRepresentation.comp L.subtype)) = 1 ∧
-      HasDistinguishedJointTypeSubquotient
-        (K := K) (g := ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, EG) G)
-        (U := ℂ) (W := P.toSubmodule) μ P.toRepresentation
-        (normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA δ positiveRoots ν) := by
-  dsimp only
+    HasScalarPrincipalSeriesComponentProperties (EG := EG) (EK := EK)
+      B K M m logA δ μ positiveRoots ν := by
+  dsimp only [HasScalarPrincipalSeriesComponentProperties]
   let : CompleteSpace EK := FiniteDimensional.complete ℝ EK
   let : DiscreteTopology M := Finite.instDiscreteTopology
   let : LocallyConnectedSpace G := ChartedSpace.locallyConnectedSpace EG G
@@ -140,38 +130,5 @@ theorem normalizedPrincipalSeries_component_character_properties
   exact exists_distinguished_smoothFiniteCoinduced
     𝓘(ℝ, EG) B K 𝓘(ℝ, EB) 𝓘(ℝ, EK) σ hi b k hBK hb hk hσ μ hμ hres
       (normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA δ positiveRoots ν)
-
-/-- The original retraction, logarithm, and smooth product factors give
-exactly the three compact conclusions on the original normalized space.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem hasScalarPrincipalSeriesComponentProperties_of_cartan_retraction
-    {EG EB EK G A : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
-    [FiniteDimensional ℝ EG] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    (B K M : Subgroup G) [Finite M] [CompactSpace K] (hM : M = B ⊓ K)
-    (hsq : ∀ x : M, x ^ 2 = 1)
-    (hmeet : ∀ g : G, ∃ x : M, (x : G) ∈ connectedComponent g)
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-    [ChartedSpace EB B] [LieGroup 𝓘(ℝ, EB) ∞ B]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
-    [ChartedSpace EK K] [LieGroup 𝓘(ℝ, EK) ∞ K]
-    (m : B →* M) (logA : B →* Multiplicative A) (hm : Continuous m)
-    (hlog : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, A) ∞ (fun y : B ↦ (logA y).toAdd))
-    (hret : ∀ x : M, m (Subgroup.inclusion (hM.le.trans inf_le_left) x) = x)
-    (b : G → B) (k : G → K) (hBK : ∀ g, (b g : G) * (k g : G) = g)
-    (hb : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EB) ∞ b)
-    (hk : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EK) ∞ k)
-    (μ : Representation ℂ K ℂ)
-    (hμ₀ : ∀ l : (Subgroup.connectedComponentOfOne G).comap K.subtype, μ (l : K) = 1)
-    (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ) :
-    let δ := μ.comp (Subgroup.inclusion (hM.le.trans inf_le_right))
-    HasScalarPrincipalSeriesComponentProperties (EG := EG) (EK := EK)
-      B K M m logA δ μ positiveRoots ν := by
-  exact normalizedPrincipalSeries_component_character_properties
-    B K M hM hsq hmeet m logA hm hlog hret b k hBK hb hk μ hμ₀ positiveRoots ν
 
 end Langlands.RealCoveringGroups

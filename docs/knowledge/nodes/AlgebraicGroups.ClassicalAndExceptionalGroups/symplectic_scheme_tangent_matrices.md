@@ -2,22 +2,12 @@
 id: classical_and_exceptional_groups.symplectic_scheme_tangent_matrices
 title: Infinitesimal matrices of the symplectic scheme
 kind: theorem
-status: proved
+status: admitted
 primary_topic: AlgebraicGroups.ClassicalAndExceptionalGroups
 topics:
 - AlgebraicGroups.ClassicalAndExceptionalGroups
 uses:
 - classical_and_exceptional_groups.symplectic_scheme_points
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticSchemeTangentMatrices
-  declarations:
-  - Langlands.ClassicalAndExceptionalGroups.symplecticTangentMatrixEquiv
-  - Langlands.ClassicalAndExceptionalGroups.symplecticTangentMatrixEquiv_apply
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDualNumberPoint_conj_snd
-verification:
-  alignment: pending
 ---
 
 # Infinitesimal matrices of the symplectic scheme
@@ -44,3 +34,5 @@ Thus every such $X$ gives a unique point over $D$ specializing to
 the identity. The multiplication law for matrix points identifies
 conjugation by the constant lift of $g$ with ordinary matrix
 conjugation, which gives the asserted coefficient. $\square$
+
+The earlier Lean edition contains the formalization in [`SymplecticSchemeTangentMatrices.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ClassicalAndExceptionalGroups/SymplecticSchemeTangentMatrices.lean#L75).

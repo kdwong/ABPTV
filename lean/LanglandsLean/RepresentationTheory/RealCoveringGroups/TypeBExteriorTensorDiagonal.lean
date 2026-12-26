@@ -29,10 +29,9 @@ local notation "N" => orthogonalProductSplitNormalizer e
 local notation "σ" => orthogonalProductSplitWeylAction e
 local notation "ρ[" r "," s "]" => typeBExteriorTensorRepresentation (J := J) r s
 
-local instance typeBExteriorDiagonalModule (r s : ℕ) : Module ℂ V[r,s] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
-local instance typeBExteriorDiagonalAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeBExteriorTensorAddCommGroup
 
 /-- The coefficient function on shared subsets as a diagonal exterior tensor.
 
@@ -66,21 +65,6 @@ theorem typeBExteriorDiagonalLift_basis (k : ℕ) (additional : Bool) (S : X[k])
   · subst T
     simp [eq_comm]
   · simp [h, Ne.symm h]
-
-private theorem signedSubset_basis (k : ℕ) (w : SignedPermutation J) (S : X[k]) :
-    signedSubsetRepresentation k w (Pi.basisFun ℂ X[k] S) =
-      subsetSign w.left (subsetPermutation k w.right S).val •
-        Pi.basisFun ℂ X[k] (subsetPermutation k w.right S) := by
-  let p := subsetPermutation k w.right
-  funext U
-  change subsetSign w.left U.val * (Pi.basisFun ℂ X[k] S) (p.symm U) =
-    subsetSign w.left (p S).val * (Pi.basisFun ℂ X[k] (p S)) U
-  rw [Pi.basisFun_apply, Pi.basisFun_apply, Pi.single_apply, Pi.single_apply]
-  by_cases h : U = p S
-  · subst U
-    simp
-  · have hs : p.symm U ≠ S := fun he ↦ h ((p.apply_symm_apply U).symm.trans (congrArg p he))
-    simp [h, hs]
 
 private theorem matrix_toLin'_basis_apply {T : Type*} [Fintype T] [DecidableEq T]
     (A : Matrix T T ℂ) (i j : T) : A.toLin' (Pi.basisFun ℂ T j) i = A i j := by

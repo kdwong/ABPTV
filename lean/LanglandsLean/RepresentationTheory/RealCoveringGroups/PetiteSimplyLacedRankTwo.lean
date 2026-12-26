@@ -88,15 +88,7 @@ theorem weylGroup_braid_of_odd_pairingIn (B : P.InvariantForm)
   have hv : P.pairing v u = -1 := by
     rw [← P.algebraMap_pairingIn ℤ, hvu]
     norm_num
-  have hroot : P.reflectionPerm u v = P.reflectionPerm v u := by
-    apply P.root.injective
-    simp only [P.root_reflectionPerm, P.reflection_apply_root, hu, hv, neg_one_smul,
-      sub_neg_eq_add, add_comm]
-  have h₁ := weylGroup.ofIdx_weylGroupToPerm_eq_conj P (weylGroup.ofIdx P u) v
-  have h₂ := weylGroup.ofIdx_weylGroupToPerm_eq_conj P (weylGroup.ofIdx P v) u
-  rw [weylGroupToPerm_ofIdx_apply, hroot, weylGroup.ofIdx_inv_eq] at h₁
-  rw [weylGroupToPerm_ofIdx_apply, weylGroup.ofIdx_inv_eq] at h₂
-  exact h₁.symm.trans h₂
+  exact weylGroup_braid_of_pairing_eq_neg_one P u v hu hv
 
 omit [P.IsRootSystem] [P.IsReduced] in
 /-- For equal root lengths, the root-pair sign criterion on a tensor
@@ -113,22 +105,8 @@ theorem petite_compact_rankTwo_relation_iff_of_odd_pairingIn {E F : Type*}
     (a b : Module.End ℂ F) (haa : a * a = -1) (hbb : b * b = -1) (hab : a * b = -(b * a)) :
     let x := a.lTensor E * ((σ (weylGroup.ofIdx P i)).rTensor F - (1 / 2 : ℂ) • 1)
     let y := b.lTensor E * ((σ (weylGroup.ofIdx P j)).rTensor F - (1 / 2 : ℂ) • 1)
-    ⁅x, ⁅x, y⁆⁆ + y = 0 ↔ ¬ ContainsRootPairSign P σ i j := by
-  intro x y
-  let s := weylGroup.ofIdx P i
-  let t := weylGroup.ofIdx P j
-  have hs : σ s * σ s = 1 := by rw [← map_mul, weylGroup.ofIdx_mul_self, map_one]
-  have ht : σ t * σ t = 1 := by rw [← map_mul, weylGroup.ofIdx_mul_self, map_one]
-  have hst : σ s * σ t * σ s = σ t * σ s * σ t := by
-    simpa only [map_mul, s, t] using congrArg σ (weylGroup_braid_of_odd_pairingIn P B hlen i j hodd)
-  have h := petite_compact_rankTwo_tensor_relation_iff a b (σ s) (σ t) haa hbb hab hs ht hst
-  change (⁅x, ⁅x, y⁆⁆ + y = 0 ↔ _) at h
-  rw [h, containsRootPairSign_iff_exists_negative_eigenvector]
-  constructor
-  · rintro h ⟨v, hv, hv₁, hv₂⟩
-    exact hv (h v hv₁ hv₂)
-  · intro h v hv₁ hv₂
-    by_contra hv
-    exact h ⟨v, hv, hv₁, hv₂⟩
+    ⁅x, ⁅x, y⁆⁆ + y = 0 ↔ ¬ ContainsRootPairSign P σ i j :=
+  petite_compact_rankTwo_relation_iff_of_braid P σ i j
+    (weylGroup_braid_of_odd_pairingIn P B hlen i j hodd) a b haa hbb hab
 
 end Langlands.RealCoveringGroups

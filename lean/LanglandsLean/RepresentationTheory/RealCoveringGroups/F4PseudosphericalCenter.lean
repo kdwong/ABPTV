@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
 import LanglandsLean.AlgebraicGroups.RootData.F4ShortRootTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProjectedCartanSignGeneration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExtensionCount
 
 noncomputable section
 
@@ -139,10 +138,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
@@ -216,8 +212,6 @@ theorem normalizedRootGenerator_fixed_iff_f4_pairing
   change (σ x).toAdd = 0 ↔ _
   rw [hv]
   simp only [mul_comm]
-
-
 
 include f hf hdf hp ha ρ hρ hρi
 
@@ -395,8 +389,6 @@ theorem isCompl_globalCenter_f4_shortEndpoints
   have h₃ : (q (m' 3)).toAdd = Pi.single 3 1 := by
     simpa only [he₃] using hcoord 3 (he₃.symm ▸ hs₃)
   exact isCompl_ker_f4_shortEndpoints q m' hplane h₂ h₃ hpow hrel htransport
-
-
 
 end NormalizedFamily
 

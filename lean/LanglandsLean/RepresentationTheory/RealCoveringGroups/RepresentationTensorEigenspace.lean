@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.RepresentationTheory.Subrepresentation
 
 /-! Tensor products and invariant eigenspaces. -/
 

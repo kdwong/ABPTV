@@ -36,11 +36,7 @@ variable {EK HK ι : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
   [TopologicalSpace ↥K] [ChartedSpace HK ↥K] [LieGroup IK ∞ ↥K] [CompactSpace ↥K]
 
-local instance petiteTypeRealModule (μ : FDRep ℂ K) : Module ℝ μ :=
-  Module.restrictScalars ℝ ℂ μ
-local instance petiteTypeScalarTower (μ : FDRep ℂ K) : IsScalarTower ℝ ℂ μ :=
-  IsScalarTower.restrictScalars ℝ ℂ μ
-
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 variable (Z : ι → GroupLieAlgebra IK K) (δ : Representation ℂ ↥(A ⊓ K) F)
 
 /-- The set `Σ_K` of petite compact types whose restriction contains `δ`.
@@ -140,23 +136,6 @@ theorem weylTypeMk_mem_petiteWeylConstituents_iff
   · rintro ⟨μ, hs, hi, hμ, f, hf⟩
     exact ⟨μ, hs, hi, hμ, σ, hσ, rfl, f, hf⟩
 
-omit [TopologicalSpace ↥K] [CompactSpace ↥K] in
-/-- An irreducible Weyl representation occurs for either of two isomorphic
-compact representatives if and only if it occurs for the other.
-
-Blueprint: unitary_shimura.petite_type_sets
--/
-theorem weylOccurrence_iff_of_compactIso {μ υ : FDRep ℂ K} (e : μ ≅ υ)
-    (σ : FDRep ℂ W) :
-    (∃ f : IntertwiningMap σ.ρ (compactMultiplicityRepresentation (μ := μ.ρ) hδ),
-      Function.Injective f) ↔
-    (∃ f : IntertwiningMap σ.ρ (compactMultiplicityRepresentation (μ := υ.ρ) hδ),
-      Function.Injective f) := by
-  let e' : Representation.Equiv μ.ρ υ.ρ := representationEquivOfFDRepIso e
-  let E := compactMultiplicityRepresentationCongr hδ e'
-  exact ⟨fun ⟨f, hf⟩ ↦ ⟨E.toIntertwiningMap.comp f, E.injective.comp hf⟩,
-    fun ⟨f, hf⟩ ↦ ⟨E.symm.toIntertwiningMap.comp f, E.symm.injective.comp hf⟩⟩
-
 section CoveringGroup
 
 variable {EG HG G₀ E EK₀ HK₀ EA HA : Type*}
@@ -183,12 +162,7 @@ variable [NormedAddCommGroup EK₀] [NormedSpace ℝ EK₀] [TopologicalSpace HK
 
 open LieAlgebra LieModule
 
-local instance petiteTypeLieGroupRegularity : LieGroup IG (minSmoothness ℝ 3) G₀ :=
-  lieGroupForLieDerivative
-
-local instance petiteTypeFiniteDimensional : FiniteDimensional ℝ (GroupLieAlgebra IG G₀) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G₀)} [a.IsCartanSubalgebra]
   {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G₀}

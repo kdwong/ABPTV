@@ -5,7 +5,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalReductiveLe
 
 Home node: unitary_shimura.original_reductive_test_set_geometry.
 All directions and normalizer actions belong to the original group and Cartan.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -14,7 +13,6 @@ open LieAlgebra LieModule Langlands.RootData
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -28,9 +26,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalReductiveTestSetTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
   (p : K →* G) (hp : ContMDiff IK IG ∞ p)

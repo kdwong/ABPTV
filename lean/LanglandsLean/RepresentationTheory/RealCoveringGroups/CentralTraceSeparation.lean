@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
 

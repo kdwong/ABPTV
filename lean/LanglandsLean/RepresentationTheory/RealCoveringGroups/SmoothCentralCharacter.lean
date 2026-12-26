@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
@@ -214,35 +215,6 @@ theorem smooth_abelian_covering_central_character_spec
     exact ⟨(j.ofBijective hj).trans ((Representation.equivOfIso (Rep.indCoindIso A)).symm.trans hInd)⟩
 
 omit [LieGroup I ∞ E] in
-/-- An irreducible smooth locally finite representation is finite-dimensional
-and has smooth orbit maps on its whole space. -/
-theorem IsSmoothLocallyFinite.exists_isSmoothFiniteRepresentation_of_irreducible
-    {V : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-    {ρ : Representation ℂ E V} [ρ.IsIrreducible]
-    (hs : IsSmoothLocallyFinite (I := I) ρ) :
-    ∃ hV : Module.Finite ℂ V, IsSmoothFiniteRepresentation (I := I) hV ρ := by
-  have : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[E] ρ.asModule
-  have : Nontrivial V := ρ.asModuleEquiv.symm.toEquiv.nontrivial
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
-  obtain ⟨U, hvU, hU, hsU⟩ := hs v
-  have hsU : IsSmoothFiniteRepresentation (I := I) hU U.toRepresentation :=
-    smoothFiniteRepresentation_change_realScalars hU U.toRepresentation hsU
-  have hne : U ≠ ⊥ := by
-    intro h
-    have hbot : v ∈ (⊥ : Subrepresentation ρ) := h ▸ hvU
-    change v = 0 at hbot
-    exact hv hbot
-  have htop := (eq_bot_or_eq_top U).resolve_left hne
-  subst U
-  let e : (⊤ : Subrepresentation ρ).toSubmodule ≃ₗ[ℂ] V := Submodule.topEquiv
-  have hV : Module.Finite ℂ V := Module.Finite.of_surjective e.toLinearMap e.surjective
-  let b := (Module.finBasis ℂ V).equivFun
-  refine ⟨hV, (isSmoothFiniteRepresentation_iff_contMDiff hV ρ b).mpr ?_⟩
-  intro x
-  obtain ⟨w, rfl⟩ := e.surjective x
-  exact (isSmoothFiniteRepresentation_iff_contMDiff hU _ (e.trans b)).mp hsU w
-
-omit [LieGroup I ∞ E] in
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse classification applies to every irreducible genuine smooth
 locally finite representation. Its finite dimension follows from irreducibility.
@@ -266,7 +238,7 @@ theorem existsUnique_smooth_genuine_central_character
   let : Module ℝ V := Module.restrictScalars ℝ ℂ V
   let : IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
   let : Fact (IsOpen (Subgroup.center E : Set E)) := ⟨isOpen_center_of_abelian_coveringMap C hp⟩
-  obtain ⟨hV, hsV⟩ := hs.exists_isSmoothFiniteRepresentation_of_irreducible
+  obtain ⟨hV, hsV⟩ := hs.finite_smooth_of_irreducible
   exact ⟨hV, existsUnique_smooth_genuine_central_character_of_finite C hV ρ hg hsV⟩
 
 set_option backward.isDefEq.respectTransparency false in

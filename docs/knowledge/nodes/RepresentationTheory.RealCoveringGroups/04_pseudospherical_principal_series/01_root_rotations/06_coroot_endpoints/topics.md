@@ -2,7 +2,7 @@
 
 [Section 4 overview](../../topics.md)
 
-Results supported here: [Root homomorphisms and the algebraic coroot identity](../02_normalization/algebraic_root_homomorphisms.md), [Compact root rotations and sign uniqueness](../05_compact_rotations/compact_root_rotation_construction.md).
+Results supported here: [Root homomorphisms and the algebraic coroot identity](../02_normalization/algebraic_root_homomorphisms.md), [Compact root rotations and sign uniqueness](../05_compact_rotations/compact_root_rotation_construction.md) (proof in the earlier edition).
 
 Comparison A1.2 identifies the diagonal Lie generator with the differential of the original algebraic coroot. The integration from A3 therefore satisfies the hypothesis of the all-parameter comparison theorem. Its value at minus the identity is the coroot value at minus one.
 

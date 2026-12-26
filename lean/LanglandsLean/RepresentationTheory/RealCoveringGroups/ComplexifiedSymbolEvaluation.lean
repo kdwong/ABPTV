@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerPairing
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-!
 # Symbol evaluation after complexification

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalBlockSubgroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalCayleyChart
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactLieAlgebra
 
 /-! # Exponential lines in the orthogonal block subgroup -/
@@ -64,7 +62,6 @@ local instance blockMatrixComplete : CompleteSpace M := FiniteDimensional.comple
 local instance blockSkewComplete : CompleteSpace ↥S :=
   completeSpace_coe_iff_isComplete.mpr (S).complete_of_finiteDimensional
 
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem typeASpecialOrthogonal_lieGroupExp_matrix (X : 𝔨) (t : ℝ) :
     ((lieGroupExp (I := Iₛ) (t • X) : SO) : M) =
@@ -89,63 +86,6 @@ private theorem typeASpecialOrthogonal_lieGroupExp_matrix (X : 𝔨) (t : ℝ) :
     simpa only [zero_smul, NormedSpace.exp_zero, one_mul, mul_one] using h
   have hD : D X = (2 : ℝ) • ((show ↥S from X) : M) := he.unique hm
   exact (hγ t).trans (by rw [hD])
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1000000 in
-/-- A conjugation of the orthogonal matrix tangents induces the corresponding
-conjugation of the actual special orthogonal representation differential.
-
-Blueprint: unitary_shimura.type_a_orthogonal_conjugation_differential
--/
-theorem typeAOrthogonal_differential_intertwines_conjugation
-    {V : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
-    (hρ : IsSmoothFiniteRepresentation (I := Iₛ) hV (ρ.comp ιₛ))
-    (g : K) (X Y : 𝔨)
-    (hY : ((show ↥S from Y) : M) = (g.val : M) * ((show ↥S from X) : M) * ((g⁻¹).val : M))
-    (v : V) :
-    finiteRepresentationDifferential hV (ρ.comp ιₛ) hρ Y (ρ g v) =
-      ρ g (finiteRepresentationDifferential hV (ρ.comp ιₛ) hρ X v) := by
-  let τ : Representation ℂ SO V := ρ.comp ιₛ
-  let γ (Z : 𝔨) (t : ℝ) : SO := lieGroupExp (I := Iₛ) (t • Z)
-  have hγ₀ (Z : 𝔨) : γ Z 0 = 1 := by simp [γ, lieGroupExp_zero]
-  have hγd (Z : 𝔨) : rootCompactGenerator (I := Iₛ) (γ Z) (hγ₀ Z) = Z :=
-    mfderiv_lieGroupExp_smul_zero Z
-  have hγm (t : ℝ) : ιₛ (γ Y t) = g * ιₛ (γ X t) * g⁻¹ := by
-    apply Subtype.ext
-    apply Units.ext
-    change (((lieGroupExp (I := Iₛ) (t • Y) : SO) : M)) =
-      (g.val : M) * ((lieGroupExp (I := Iₛ) (t • X) : SO) : M) * ((g⁻¹).val : M)
-    have hg : ((g⁻¹).val : M) = ((g.val)⁻¹ : Mˣ).val := rfl
-    rw [typeASpecialOrthogonal_lieGroupExp_matrix, typeASpecialOrthogonal_lieGroupExp_matrix, hY, hg]
-    simpa only [mul_smul_comm, smul_mul_assoc] using
-      (NormedSpace.exp_units_conj g.val (t • ((2 : ℝ) • ((show ↥S from X) : M))))
-  let := hV
-  let F := Fin (Module.finrank ℂ V) → ℂ
-  let e : V ≃ₗ[ℂ] F := (Module.finBasis ℂ V).equivFun
-  let A : F →L[ℝ] F :=
-    ((e.toLinearMap.comp ((ρ g).comp e.symm.toLinearMap)).restrictScalars ℝ).toContinuousLinearMap
-  have hA (w : V) : A (e w) = e (ρ g w) := by
-    change e (ρ g (e.symm (e w))) = e (ρ g w)
-    rw [e.symm_apply_apply]
-  have hcomp : A ∘ (fun t : ℝ ↦ e (τ (γ X t) v)) =
-      fun t ↦ e (τ (γ Y t) (ρ g v)) := by
-    funext t
-    change A (e (τ (γ X t) v)) = e (τ (γ Y t) (ρ g v))
-    rw [hA]
-    apply congrArg e
-    change ρ g (ρ (ιₛ (γ X t)) v) = ρ (ιₛ (γ Y t)) (ρ g v)
-    rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul, hγm]
-    simp [mul_assoc]
-  have hx := orbit_hasDerivAt_zero hV τ hρ e (γ X) (contMDiff_lieGroupExp_smul X) (hγ₀ X) v
-  have hy := orbit_hasDerivAt_zero hV τ hρ e (γ Y) (contMDiff_lieGroupExp_smul Y) (hγ₀ Y) (ρ g v)
-  have h := A.hasFDerivAt.comp_hasDerivAt 0 hx
-  rw [hcomp] at h
-  have hd := hy.unique h
-  change e (finiteOrbitDerivative hV τ (ρ g v) (rootCompactGenerator (γ Y) (hγ₀ Y))) =
-    A (e (finiteOrbitDerivative hV τ v (rootCompactGenerator (γ X) (hγ₀ X)))) at hd
-  rw [hA, hγd, hγd] at hd
-  exact e.injective hd
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The exponential of a skew tangent with zero entries across the

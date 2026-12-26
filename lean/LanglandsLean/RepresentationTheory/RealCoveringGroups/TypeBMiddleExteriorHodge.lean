@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorTensorLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBExteriorTensorFixedSupport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalHodgeOperator
-import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-! # The Hodge action in the joint maximal exterior degrees of type B
 
@@ -29,10 +28,9 @@ local notation "e" => (⟨Sum.inr, Sum.inr_injective⟩ : J ↪ I)
 local notation "N" => orthogonalProductSplitNormalizer e
 local notation "ρ[" r "," s "]" => typeBExteriorTensorRepresentation (J := J) r s
 
-local instance typeBMiddleHodgeTensorModule (r s : ℕ) : Module ℂ V[r,s] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
-local instance typeBMiddleHodgeTensorAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeBExteriorTensorAddCommGroup
 
 /-- The Hodge operator on the even-dimensional factor of the odd orthogonal product
 in the joint maximal exterior degrees.
@@ -54,7 +52,7 @@ private theorem hodge_map_sq {X : Type*} [Fintype X] [LinearOrder X] {k : ℕ}
   exact orthogonalHodgeOperator_sq h y
 
 omit [LinearOrder J] in
-private theorem card_left_even (k : ℕ) (h : Fintype.card J = 2 * k + 1) :
+theorem typeBMiddle_card_left (k : ℕ) (h : Fintype.card J = 2 * k + 1) :
     k + 1 + (k + 1) = Fintype.card IL := by
   change _ = Fintype.card (Unit ⊕ J)
   simp only [Fintype.card_sum, Fintype.card_unit]
@@ -82,7 +80,7 @@ theorem typeBExteriorHodge_commutes_compact (k : ℕ) (additional : Bool)
         (TensorProduct.map P Q).comp (TensorProduct.map LinearMap.id H)
       simp only [← TensorProduct.map_comp, LinearMap.id_comp, LinearMap.comp_id, hH]
     | true =>
-      have h' : k + 1 + (k + 1) = Fintype.card IL := card_left_even k h
+      have h' : k + 1 + (k + 1) = Fintype.card IL := typeBMiddle_card_left k h
       let P := compactExteriorPowerRepresentation (ι := IL) (k + 1) g.1
       let Q := compactExteriorPowerRepresentation (ι := J) k g.2
       let H := orthogonalHodgeOperator (ι := IL) (k + 1)
@@ -114,7 +112,7 @@ theorem typeBExteriorHodge_sq (k : ℕ) (additional : Bool)
         TensorProduct.map_smul_right, TensorProduct.map_id]
       rfl
     | true =>
-      have h' : k + 1 + (k + 1) = Fintype.card IL := card_left_even k h
+      have h' : k + 1 + (k + 1) = Fintype.card IL := typeBMiddle_card_left k h
       rw [typeBExteriorHodge, ← TensorProduct.map_comp, LinearMap.id_comp, hodge_map_sq h',
         TensorProduct.map_smul_left, TensorProduct.map_id]
       rfl

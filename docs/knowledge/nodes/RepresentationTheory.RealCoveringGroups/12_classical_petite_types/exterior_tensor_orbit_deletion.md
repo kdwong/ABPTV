@@ -24,7 +24,6 @@ lean:
   - Langlands.RealCoveringGroups.coordinatePairFactors_isotropic
   - Langlands.RealCoveringGroups.compactExteriorTensorOrbitSpan_le_comap_subsetDeletion
   - Langlands.RealCoveringGroups.diagonal_compactExteriorTensorOrbitInvariants_eq_subsetDeletion_ker
-  - Langlands.RealCoveringGroups.compactExteriorTensorOrbitSignInvariantsEquivDeletionKernel
 verification:
   alignment: pending
 ---
@@ -75,3 +74,5 @@ two-row polytabloid in $d(L^M)$. Those polytabloids span $\ker D_r$.
 This proves the equality. If $2r<n$, the sign-invariant coefficients
 are supported only on equal pairs of subsets, so $d$ is injective on
 $L^M$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ExteriorTensorOrbitDeletion.lean#L259) includes supplementary proofs for this entry.

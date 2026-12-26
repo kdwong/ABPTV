@@ -372,12 +372,8 @@
       "imaginary_levi_cartan",
       "normalized_induction_stages",
       "compact_coinduction_exactness",
-      "compact_induction_haar_pairing",
-      "distinguished_paired_quotients",
-      "enveloping_hermitian_adjoint",
-      "hermitian_quotient",
+      "borel_trace_normalization",
       "parabolic_compact_differential",
-      "normalized_parabolic_inducing_action",
       "split_central_character_unitarity",
       "tensor_product_unitarity",
       "tensor_product_irreducibility",
@@ -709,10 +705,9 @@
     "coverage": "paper-input",
     "nodes": [
       "invariant_hermitian_forms",
-      "hermitian_quotient",
       "distinguished_unitarity_criterion"
     ],
-    "note": "Theorem 13.10 is an accepted paper input, as explicitly requested by the owner. Its invariant-form criterion and the identification with the normalized long intertwiner are retained as explicit hypotheses in subsequent deductions. No proof of Theorem 13.10 is asserted; the separately verified foundations for invariant forms and radical quotients remain available.",
+    "note": "Theorem 13.10 is assumed. Its invariant-form criterion and the identification with the normalized long intertwiner remain explicit hypotheses in the subsequent deductions. The earlier edition contains the independent proof concerning the quotient by the radical.",
     "depends_on": [
       "5.5",
       "5.6"
@@ -900,7 +895,7 @@
     "nodes": [
       "metaplectic_coordinate_bound"
     ],
-    "note": "The original genuine metaplectic principal-series deduction and its weak coordinate endpoint are proved from the Section 8 reduction, the full original form construction of Theorem 13.10, and factorization (13.12). The original Haar trace proves the required Hermitian symmetry. Proposition 13.18 and canonical ordinary values prove the associated-root simple factor, including zero. Both genuine signs and the prescribed complex-parameter real factor are retained.",
+    "note": "The exclusion and the weak endpoint hold for both genuine signs and the prescribed real factor of a complex parameter. Theorem 13.10 supplies opposition and nonnegativity. Proposition 13.18 and factorization (13.12) give the normalized factors including zero. A finite sum over the Weyl group and reversal of a reduced expression give the required symmetry.",
     "depends_on": [
       "12.5",
       "13.7",
@@ -916,7 +911,7 @@
       "13.10",
       "13.12"
     ],
-    "dependency_note": "The proofs of Lemmas 14.6 and 14.8 both use canonical_cartan_fpp_obstruction. Lemma 14.8 applies this result through original_long_form_fpp_obstruction. The compact Frobenius equivalences, the positive Haar pairing and the normalizer action give the required comparisons, including (13.9)."
+    "dependency_note": "Lemmas 14.6 and 14.8 share the finite reflection obstruction. In Lemma 14.8 nonnegativity passes from the original pairing to a Weyl-invariant one by the spectral theorem. No choice of Haar measure or additional adjoint identity enters the deduction."
   },
   "14.12": {
     "coverage": "complete",

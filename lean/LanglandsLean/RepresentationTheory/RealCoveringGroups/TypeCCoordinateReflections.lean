@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalWeylPetiteness
 
 import TauCeti.Data.Fin.Basic
 

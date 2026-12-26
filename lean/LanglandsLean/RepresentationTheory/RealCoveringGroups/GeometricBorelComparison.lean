@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import LanglandsLean.AlgebraicGroups.ReductiveGroups.GeometricSubgroups
 
 /-!
 # Geometric Borel maximality and the original real subgroup
@@ -22,9 +21,7 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "CC" => CommRingCat.of ℂ
 local notation "bRC" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 
-local instance geometricBorelComparisonAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 private def complexSelfSourceIso : specOver ℂ ℂ ≅ 𝟙_ (Over (Spec CC)) :=
   Over.isoMk (Iso.refl _) (by

@@ -1,9 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterNegativeExponential
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterSmoothRealPoints
-import LanglandsLean.AlgebraicGroups.Tori.RealUnitExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneHalfRotation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RepresentationCurveDifferential
 
 /-!
@@ -40,13 +38,10 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-
-
 variable (𝔾 : Scheme) [𝔾.Over (Spec (.of ℝ))]
   [IsAlgebraicGroup 𝔾 (Spec (.of ℝ))]
 
-local instance affineCorootRealPointsTopology : TopologicalSpace (points ℝ 𝔾 ℝ) :=
-  realPointsTopology 𝔾
+attribute [local instance] realPointsTopology
 local instance affineCorootRealPointsT2Space : T2Space (points ℝ 𝔾 ℝ) := by
   have : IsAffine 𝔾 := isAffine_of_isAffineHom (𝔾 ↘ Spec (.of ℝ))
   exact realPoints_t2Space 𝔾
@@ -55,7 +50,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [ChartedSpace H (points ℝ 𝔾 ℝ)] [LieGroup I ∞ (points ℝ 𝔾 ℝ)]
-
 
 omit [I.Boundaryless] in
 private theorem mfderiv_cocharacter_positiveUnit_zero
@@ -122,12 +116,6 @@ theorem map_neg_one_eq_cocharacter_of_differential
   apply hRi
   apply Units.ext
   exact (smoothRepresentation_map_neg_one_eq_exp_pi_I_diagonal R hR φ Φ hΦ hdΦ).trans hn.symm
-
-private theorem positiveUnit_add (s t : ℝ) :
-    Langlands.Tori.positiveUnit (s + t) = Langlands.Tori.positiveUnit s * Langlands.Tori.positiveUnit t := by
-  apply Units.ext
-  exact Real.exp_add s t
-
 
 private theorem diag2_neg_unit (x : ℝˣ) :
     Matrix.SpecialLinearGroup.diag2 (((-1 : ℝˣ) * x : ℝˣ) : ℝ) (Units.ne_zero _) =

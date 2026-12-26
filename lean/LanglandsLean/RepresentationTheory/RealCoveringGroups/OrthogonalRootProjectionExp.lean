@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixGroupLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitCartan
 

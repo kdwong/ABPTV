@@ -8,11 +8,7 @@ open scoped Manifold ContDiff TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance mixedRotationRealModule (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    Module ℝ T := Module.restrictScalars ℝ ℂ T
-
-local instance mixedRotationScalarTower (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {E F X Y K L V W : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]

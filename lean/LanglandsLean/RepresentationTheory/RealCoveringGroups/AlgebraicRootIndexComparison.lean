@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedSplitLinearGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
 
@@ -22,22 +21,12 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Torus" T:arg => Subobject.underlying.obj T
 
-abbrev indexComparisonOver := fun G ↦ @RealGroupPoints.over G
-abbrev indexComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
-abbrev indexComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
-abbrev indexComparisonTopology := fun G ↦ @RealGroupPoints.topology G
-abbrev indexComparisonCharts := fun G ↦ @RealGroupPoints.charts G
-attribute [local instance] indexComparisonOver indexComparisonGrp indexComparisonSmooth
-  indexComparisonTopology indexComparisonCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-abbrev indexComparisonLie := fun G ↦ @RealGroupPoints.lieGroup G
-attribute [local instance] indexComparisonLie
-local instance indexComparisonFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
-  infer_instance
-
+attribute [local instance] originalCompactComponentsLieGroup
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {I X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   {D : RootDatum I X Y} {G : Grp (Over (Spec R))} {T : Subobject G}
@@ -103,21 +92,4 @@ theorem SplitRealRootDatum.exists_rootIndexEquiv
     exact (hf i).trans hi'
   exact ⟨Equiv.ofBijective f ⟨hfi, hfs⟩, hf⟩
 
-/-- Under the constructed character match, the original differential
-comparison identifies the rationally indexed character with the actual
-Lie-root functional, on the same torus tangent coordinates. -/
-theorem SplitRealRootDatum.root_character_differential_of_index_match
-    (d : SplitRealRootDatum D G T)
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    (eA : Tangent (Torus T) ≃ₗ[ℝ] a)
-    (χ : a.root → CharacterGroup R (Torus T))
-    (hχd : ∀ α v, characterTangentFunctional (Torus T) (χ α) v = α.1 (eA v))
-    (r : I → a.root) (hr : ∀ i, χ (r i) = d.character (D.root i)) (i : I)
-    (v : Tangent (Torus T)) :
-    characterTangentFunctional (Torus T) (d.character (D.root i)) v = (r i).1 (eA v) := by
-  rw [← hr i, hχd]
-
 end Langlands.RealCoveringGroups
-
-
-

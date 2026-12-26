@@ -15,21 +15,15 @@ noncomputable section
 
 set_option Elab.async false
 
-open RootPairing TauCeti Matrix Module RealCoveringGroup Representation MeasureTheory
+open RootPairing TauCeti Matrix Module RealCoveringGroup Representation
 open scoped Manifold ContDiff TensorProduct ComplexOrder Topology
 
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-attribute [local instance] principalSeriesLieGroup
 
-private local instance (priority := 100) metaplecticOriginalModule
-    (V : Type) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-private local instance (priority := 100) metaplecticOriginalScalarTower
-    (V : Type) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance 100] complexModuleReal complexModuleScalarTower
+attribute [local instance] normalizedPrincipalSeriesAddCommGroup
 
 /-- A prescribed symplectic double cover with the subgroups and character
 of its normalized pseudospherical principal series. -/
@@ -71,9 +65,6 @@ abbrev series (ν : (Fin n → ℝ) →ₗ[ℝ] ℂ) :=
   normalizedPrincipalSeries 𝓘(ℝ, D.F) (D.cover.preimage D.B) D.compactGroup
     D.m D.logA D.δ D.roots ν
 
-private local instance seriesAdd (ν : (Fin n → ℝ) →ₗ[ℝ] ℂ) :
-    AddCommGroup (D.series ν).toSubmodule := Submodule.addCommGroup (R := ℂ) _
-
 abbrev lieAction (ν : (Fin n → ℝ) →ₗ[ℝ] ℂ) :=
   normalizedPrincipalSeriesLieAction 𝓘(ℝ, D.F) (D.cover.preimage D.B) D.compactGroup
     D.m D.logA D.δ D.roots ν
@@ -90,14 +81,14 @@ abbrev multiplicity {V : Type} [AddCommGroup V] [Module ℂ V]
 
 end MetaplecticPrincipalSeriesRealization
 
-attribute [local instance] MetaplecticPrincipalSeriesRealization.seriesAdd
-
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
 local notation "bB[" P "," E "," h "]" => (exists_typeB_simple_coroot_pairings P E h).choose
 
+set_option genInjectivity false in
+set_option genSizeOf false in
 /-- The reflection multiplicity and the original simple and long
 intertwiners used for the real metaplectic factor in Lemma 14.8. -/
 structure MetaplecticPetiteIntertwiners {r : ℕ}
@@ -127,15 +118,7 @@ structure MetaplecticPetiteIntertwiners {r : ℕ}
   σ : Representation ℂ P.weylGroup (D.multiplicity μ)
   e : (ℂ ⊗[ℝ] (Dual ℝ (Fin (r + 1) → ℝ))) ≃ₗ[ℂ] D.multiplicity μ
   h12_5 : ∀ w v, e ((P.weylGroupRootRep w).baseChange ℂ v) = σ w (e v)
-  [measurableK : MeasurableSpace D.compactGroup]
-  u : Basis (Fin (Module.finrank ℂ V)) ℂ V
-  dk : MeasureTheory.Measure D.compactGroup
-  E : ∀ ν : (Fin (r + 1) → ℝ) →ₗ[ℝ] ℂ,
-    μ.IntertwiningMap (D.series ν).toRepresentation ≃ₗ[ℂ] D.multiplicity μ
-  hE : ∀ ν F v, E ν F v = (F v).val.val (1 : D.E)
   c : InnerProductSpace.Core ℂ (D.multiplicity μ)
-  hc : ∀ f g, c.inner f g =
-    ∑ j, ∫ t, inner ℂ (f (μ t (u j))) (g (μ t (u j))) ∂dk
   w₀ : P.weylGroup
   hw₀ : ∀ i, (bB[P,eRoot,heB]).IsPos i →
     ¬ (bB[P,eRoot,heB]).IsPos (P.weylGroupToPerm w₀ i)
@@ -187,18 +170,9 @@ structure MetaplecticPetiteIntertwiners {r : ℕ}
   h13_10 : ∀ (ν : (Fin (r + 1) → ℝ) →ₗ[ℝ] ℂ), (∀ H, (ν H).im = 0) →
     (∀ β : (bB[P,eRoot,heB]).support,
       0 ≤ P.toLinearMap (Complex.reLm.comp ν) (P.coroot β)) →
-    (D.IsUnitarizable ν →
+    D.IsUnitarizable ν →
       w₀ • (Complex.reLm.comp ν) = -(Complex.reLm.comp ν) ∧
-        ∀ v, 0 ≤ c.inner v (T (Complex.reLm.comp ν) v)) ∧
-    (w₀ • (Complex.reLm.comp ν) = -(Complex.reLm.comp ν) →
-      ∃ (B : (D.series ν).toSubmodule →ₗ⋆[ℂ] (D.series ν).toSubmodule →ₗ[ℂ] ℂ)
-        (L : (D.series ν).toRepresentation.IntertwiningMap (D.series (-ν)).toRepresentation),
-        IsInvariantHermitianForm (L := D.lieAlgebra) (V := (D.series ν).toSubmodule)
-          (D.series ν).toRepresentation (realLieAction (D.lieAction ν)) B ∧
-        (∀ v w, B v w = ∫ t, inner ℂ (v.val.val (t : D.E)) ((L w).val.val (t : D.E)) ∂dk) ∧
-        T (Complex.reLm.comp ν) = (E (-ν)).toLinearMap.comp
-          ((IntertwiningMap.llcomp μ (D.series ν).toRepresentation
-            (D.series (-ν)).toRepresentation L).comp (E ν).symm.toLinearMap))
+        ∀ v, 0 ≤ c.inner v (T (Complex.reLm.comp ν) v)
 
 namespace MetaplecticPrincipalSeriesRealization
 
@@ -252,7 +226,6 @@ variable
       (D (r + 1)).IsUnitarizable q)
 
 include h8 in
-set_option linter.style.haveILetI false in
 /-- Lemma 14.8 on the distinguished classes of the original normalized
 metaplectic principal series. The real factor is supplied by the
 Section 8 reduction. -/
@@ -264,22 +237,21 @@ theorem h148 (r s : ℕ) (x : Fin (r + 1) → ℝ) (z : Fin s → ℂ)
   let D₀ := D (r + 1 + s)
   let D₁ := D (r + 1)
   let J := I r
-  letI := D₀.connected (by omega)
-  letI := D₁.connected (by omega)
-  letI := J.finiteRoots
-  letI := J.additiveV
-  letI := J.complexV
-  letI := J.finiteV
-  letI := J.finiteMultiplicity
-  letI := J.rootSystem
-  letI := J.crystallographic
-  letI := J.reduced
-  letI := J.dualReduced
-  letI := J.normedEK
-  letI := J.realEK
-  letI := J.topologyHK
-  letI := J.chartK
-  letI := J.measurableK
+  let := D₀.connected (by omega)
+  let := D₁.connected (by omega)
+  let := J.finiteRoots
+  let := J.additiveV
+  let := J.complexV
+  let := J.finiteV
+  let := J.finiteMultiplicity
+  let := J.rootSystem
+  let := J.crystallographic
+  let := J.reduced
+  let := J.dualReduced
+  let := J.normedEK
+  let := J.realEK
+  let := J.topologyHK
+  let := J.chartK
   let ν := Fin.append (fun i ↦ (x i : ℂ)) z
   have hunit := (D₀.isUnitarizableClass_iff ν (hJ (r + 1 + s) ν)).mp hu
   exact lemma148_original_first_real_coordinate_le
@@ -287,7 +259,7 @@ theorem h148 (r s : ℕ) (x : Fin (r + 1) → ℝ) (z : Fin s → ℂ)
     (r := r) (s₀ := s) D₀.cover D₁.cover
     D₀.covering D₁.covering D₀.B D₀.K D₀.S D₁.B D₁.K D₁.S
     D₀.m D₁.m D₀.logA D₁.logA D₀.roots D₁.roots D₀.δ D₁.δ D₀.genuine D₁.genuine
-    D₀.μ D₁.μ J.μ J.P J.eRoot J.heB J.IK J.σ J.e J.h12_5 J.u J.dk J.E J.hE J.c J.hc
+    D₀.μ D₁.μ J.μ J.P J.eRoot J.heB J.IK J.σ J.e J.h12_5 J.c
     J.w₀ J.hw₀ J.hδres J.hμ J.hμ₀ J.rot J.hrot J.hrot₀ J.hadd J.h4 J.hπ J.hlevel J.hlevel₀
     J.κ J.hTwo J.n J.hn J.hσ J.S J.hmer J.hreal J.hordinary J.T J.h13_12 J.h13_10
     (parameter ν) x z (parameter_single ν) hz horder hnonneg
@@ -377,8 +349,3 @@ theorem theorem142_original (n : ℕ)
 end MetaplecticFamily
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.h148
-#print axioms Langlands.RealCoveringGroups.metaplectic_fact0b
-#print axioms Langlands.RealCoveringGroups.theorem142_original_unitarizable
-#print axioms Langlands.RealCoveringGroups.theorem142_original

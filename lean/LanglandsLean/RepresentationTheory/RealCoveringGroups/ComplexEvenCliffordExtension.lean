@@ -226,23 +226,6 @@ theorem existsUnique_complexEvenCliffordAction_of_coordinateAction
     (cliffordOrderedEvenBasis Qℝ bℝ hℝ) (complexCliffordOrderedEvenBasis Qℂ bℂ hℂ)
     (complexifyCoordinateEvenClifford_basis w hℝ hℂ) F
 
-private local instance {X : Type*} [AddCommGroup X] [Module ℂ X] : Algebra ℝ (Module.End ℂ X) :=
-  Algebra.compHom _ Complex.ofRealHom
-
-private local instance {X : Type*} [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ (Module.End ℂ X) := IsScalarTower.of_algebraMap_eq' rfl
-
-/-- Restriction from the complex even algebra gives exactly the original
-real even Clifford action on the spin subgroup. -/
-theorem realSpinRepresentationOfClifford_apply_of_realExtension
-    {X : Type*} [AddCommGroup X] [Module ℂ X]
-    (F : CliffordAlgebra.even Qℝ →ₐ[ℝ] Module.End ℂ X)
-    (G : CliffordAlgebra.even Qℂ →ₐ[ℂ] Module.End ℂ X)
-    (hG : ∀ x, G (complexifyCoordinateEvenClifford w x) = F x) (g : spinGroup Qℝ) :
-    realSpinRepresentationOfClifford w G g = F ⟨g.val, spinGroup.mem_even g.property⟩ :=
-  hG ⟨g.val, spinGroup.mem_even g.property⟩
-
 end CliffordExtension
 
 end Langlands.RealCoveringGroups
-

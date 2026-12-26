@@ -24,6 +24,7 @@ lean:
   - Langlands.ReductiveGroups.geometricallyReduced_rationalSubgroupClosure
   - Langlands.ReductiveGroups.geometricallyConnected_rationalSubgroupClosure
   - Langlands.ReductiveGroups.smooth_rationalSubgroupClosure
+  - Langlands.ReductiveGroups.rationalSubgroupClosureEvaluation
 verification:
   alignment: pending
 ---

@@ -28,12 +28,7 @@ local notation "ℬ" => jointActionAlgebra ρ d
 local notation "κ'" => jointActionCompactHom ρ' d'
 local notation "κ" => jointActionCompactHom ρ d
 
-local instance jointDescentSourceSubmoduleAddCommGroup (S : Submodule 𝒜 V') :
-    AddCommGroup S := Submodule.addCommGroup (R := 𝒜) S
-local instance jointDescentTargetSubmoduleAddCommGroup
-    {K : Type*} [Group K] {ρ₀ : Representation ℂ K V}
-    (S : Submodule (jointActionAlgebra ρ₀ d) V) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ₀ d) S
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1900000 in
@@ -118,59 +113,6 @@ theorem exists_simpleJointTypeSubquotient_of_surjective_pullback
     change qK.symm (f v) = 0 at hz
     exact qK.symm.injective (hz.trans (map_zero qK.symm).symm)
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2500000 in
-/-- Under the surjective comparison with the restricted principal series,
-the simple product subquotient embeds into the pullback of the restriction
-of the original constituent, through the prescribed compact type.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-theorem exists_jointEmbedding_of_surjective_pullback_finiteIndex
-    {K : Type*} [Group K] {ρ₀ : Representation ℂ K V}
-    (H₀ : Subgroup K) [H₀.FiniteIndex]
-    (p : K' →* H₀) (hp : Function.Surjective p)
-    (t : g' →ₗ⁅ℂ⁆ g) (ht : Function.Surjective t)
-    (e : Representation.Equiv ρ' ((ρ₀.comp H₀.subtype).comp p))
-    (he : ∀ X v, e (d' X v) = d (t X) (e v))
-    (adj : K → g → g) (hcov : ∀ k X v, ρ₀ k (d X v) = d (adj k X) (ρ₀ k v))
-    (S : Submodule (jointActionAlgebra ρ₀ d) V)
-    (N : Submodule (jointActionAlgebra ρ₀ d) S)
-    (hs : IsSimpleModule (jointActionAlgebra ρ₀ d) (S ⧸ N))
-    (μ : Representation ℂ H₀ U)
-    (f : μ.IntertwiningMap ((algebraActionRepresentation
-      (jointActionCompactHom ρ₀ d) (S ⧸ N)).comp H₀.subtype))
-    (hf : f ≠ 0) (hD : HasDistinguishedJointTypeSubquotient μ (ρ₀.comp H₀.subtype) d)
-    (π : Representation ℂ K' W) (s : g' →ₗ⁅ℂ⁆ Module.End ℂ W)
-    (hW : IsSimpleJointTypeSubquotient ρ' d' (μ.comp p) π s) :
-    ∃ j : π.IntertwiningMap (((algebraActionRepresentation
-      (jointActionCompactHom ρ₀ d) (S ⧸ N)).comp H₀.subtype).comp p),
-      Function.Injective j ∧
-      ∀ X w, j (s X w) = jointActionModuleLieHom ρ₀ d (S ⧸ N) (t X) (j w) := by
-  let ρH : Representation ℂ H₀ V := ρ₀.comp H₀.subtype
-  let κH := jointActionCompactHom ρH d
-  let Q := S ⧸ N
-  let ρQ := algebraActionRepresentation (jointActionCompactHom ρ₀ d) Q
-  let dQ := jointActionModuleLieHom ρ₀ d Q
-  obtain ⟨P, M, F, hP, hFL, a, ha⟩ :=
-    exists_simpleJointTypeSubquotient_of_surjective_pullback ρ' d' ρH d p hp t ht e he μ π s hW
-  let τ : Representation ℂ H₀ (P ⧸ M) := algebraActionRepresentation κH (P ⧸ M)
-  let b := jointActionModuleLieHom ρH d (P ⧸ M)
-  have hsub : IsSimpleJointTypeSubquotient ρH d μ τ b :=
-    ⟨P, M, Representation.Equiv.refl τ, hP, fun _ _ ↦ rfl, a, ha⟩
-  obtain ⟨i, hi, hiL⟩ := exists_jointEmbedding_of_distinguishedSubquotient_finiteIndex
-    ρ₀ d H₀ adj hcov S N hs μ f hf hD τ b hsub
-  let ip : Representation.IntertwiningMap (τ.comp p) ((ρQ.comp H₀.subtype).comp p) :=
-    ⟨i.toLinearMap, fun k ↦ i.isIntertwining' (p k)⟩
-  refine ⟨ip.comp F.symm.toIntertwiningMap, hi.comp F.symm.injective, ?_⟩
-  intro X w
-  obtain ⟨v, rfl⟩ := F.surjective w
-  change i (F.symm (s X (F v))) = dQ (t X) (i (F.symm (F v)))
-  have hinv : F.symm (s X (F v)) = b (t X) v :=
-    (congrArg F.symm (hFL X v).symm).trans (F.symm_apply_apply _)
-  rw [hinv, F.symm_apply_apply]
-  exact hiL (t X) v
-
 section Unitarity
 
 variable {K₁ K₂ L₁ L₂ V₁ V₂ U₀ : Type*} [Group K₁] [Group K₂]
@@ -180,12 +122,7 @@ variable {K₁ K₂ L₁ L₂ V₁ V₂ U₀ : Type*} [Group K₁] [Group K₂]
   (π₁ : Representation ℂ K₁ V₁) (s₁ : (ℂ ⊗[ℝ] L₁) →ₗ⁅ℂ⁆ Module.End ℂ V₁)
   (π₂ : Representation ℂ K₂ V₂) (s₂ : (ℂ ⊗[ℝ] L₂) →ₗ⁅ℂ⁆ Module.End ℂ V₂)
 
-local instance jointDescentRealModule (Z : Type*) [AddCommGroup Z] [Module ℂ Z] : Module ℝ Z :=
-  Module.restrictScalars ℝ ℂ Z
-
-local instance jointDescentRealScalarTower (Z : Type*) [AddCommGroup Z] [Module ℂ Z] :
-    IsScalarTower ℝ ℂ Z :=
-  IsScalarTower.restrictScalars ℝ ℂ Z
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in

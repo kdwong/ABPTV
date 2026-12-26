@@ -1,16 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedTorus
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelComparison
-import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.GeometricBorelAutomorphism
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelClosedness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.ComplexificationDimension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.BorelMatrixOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.CompactBorelExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
 
 /-!
 # Complex conjugacy of the algebraic Borel subgroups
@@ -77,20 +70,12 @@ def conjugationIsoByPoint (g : 𝟙_ C ⟶ A.X) : A ≅ A := by
     change conjugationByPoint A g⁻¹ ≫ conjugationByPoint A g = 𝟙 A.X
     simpa only [inv_inv] using hid g⁻¹
 
-/-- On points over a test object, the conjugation morphism conjugates
-by the pullback of the given global point. -/
-theorem comp_conjugationIsoByPoint_hom (g : 𝟙_ C ⟶ A.X) {Y : C} (f : Y ⟶ A.X) :
-    f ≫ (conjugationIsoByPoint A g).hom.hom.hom =
-      MulAut.conj (toUnit Y ≫ g) f :=
-  comp_conjugationByPoint A g f
-
 end
 
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -120,16 +105,13 @@ theorem complexPointMulEquiv_comp_conjugationIsoOfComplexPoint (G : Grp (Over S)
     (z p : specOver ℝ ℂ ⟶ G.X) :
     complexPointMulEquiv G p ≫ (conjugationIsoOfComplexPoint G z).hom.hom.hom =
       complexPointMulEquiv G (z * p * z⁻¹) := by
-  unfold conjugationIsoOfComplexPoint
-  rw [comp_conjugationIsoByPoint_hom, toUnit_unit,
-    Category.id_comp, map_mul, map_mul, map_inv, MulAut.conj_apply]
-
+  change complexPointMulEquiv G p ≫ conjugationByPoint _ (complexPointMulEquiv G z) = _
+  rw [comp_conjugationByPoint, toUnit_unit, Category.id_comp, map_mul, map_mul, map_inv]
 
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -146,8 +128,7 @@ local notation "S" => Spec R
 local notation "b" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 local notation "pt" => specOver ℝ ℝ
 
-private local instance openComplexificationOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-private local instance openComplexificationGrp (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A nonempty open set of real points of a smooth integral affine real
@@ -172,12 +153,10 @@ theorem regular_eq_zero_of_vanish_on_open_realPoints_complexification
     simp [Complex.mul_im] at h
     exact h
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -195,8 +174,7 @@ local notation "S" => Spec R
 local notation "b" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 local notation "pt" => specOver ℝ ℝ
 
-private local instance complexBorelInclusionOver (H : Grp (Over S)) : H.X.left.Over S := ⟨H.X.hom⟩
-private local instance complexBorelInclusionGrp (H : Grp (Over S)) : GrpObj (H.X.left.asOver S) := H.grp
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A morphism from the complexification of a smooth integral affine real
@@ -288,7 +266,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -305,64 +282,9 @@ local notation "S" => Spec R
 local notation "b" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 local notation "pt" => specOver ℝ ℝ
 
-private local instance geometricBorelMaximalityAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
-private local instance geometricBorelMaximalityOver (H : Grp (Over S)) : H.X.left.Over S := ⟨H.X.hom⟩
-private local instance geometricBorelMaximalityGrp (H : Grp (Over S)) :
-    GrpObj (H.X.left.asOver S) := H.grp
-
-section OverField
-variable {K : Type} [Field K] [IsAlgClosed K]
-local notation "S₀" => Spec (CommRingCat.of K)
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem solvableSubgroup_mapIso {A : Grp (Over S₀)}
-    (e : A ≅ A) (P : Subobject A) (hP : IsSmoothConnectedSolvableSubgroup A P) :
-    IsSmoothConnectedSolvableSubgroup A ((Subobject.map e.hom).obj P) := by
-  have h : (Subobject.map e.hom).obj P = Subobject.mk (P.arrow ≫ e.hom) := by
-    conv_lhs => rw [← Subobject.mk_arrow P]
-    exact Subobject.map_mk P.arrow e.hom
-  rw [h]
-  let Q := Subobject.mk (P.arrow ≫ e.hom)
-  let i := Subobject.underlyingIso (P.arrow ≫ e.hom)
-  have hi : i.hom ≫ P.arrow ≫ e.hom = Q.arrow :=
-    Subobject.underlyingIso_hom_comp_eq_mk _
-  have hleft := congrArg (fun f ↦ f.hom.hom.left) hi
-  simp only [Grp.comp_hom_hom, Over.comp_left] at hleft
-  let : IsIso i.hom.hom.hom.left := inferInstanceAs
-    (IsIso (((Grp.forget (Over S₀)) ⋙ Over.forget S₀).map i.hom))
-  let : IsIso e.hom.hom.hom.left := inferInstanceAs
-    (IsIso (((Grp.forget (Over S₀)) ⋙ Over.forget S₀).map e.hom))
-  let : IsClosedImmersion P.arrow.hom.hom.left := hP.1.1
-  let : Smooth (P : Grp (Over S₀)).X.hom := hP.1.2.1
-  let : IsAffineHom (P : Grp (Over S₀)).X.hom := hP.1.2.2.1
-  let : LocallyOfFiniteType (P : Grp (Over S₀)).X.hom := hP.1.2.2.2.1
-  let : GeometricallyConnected (P : Grp (Over S₀)).X.hom := hP.1.2.2.2.2
-  have hclosed : IsClosedSubgroupScheme A Q := by
-    change IsClosedImmersion Q.arrow.hom.hom.left
-    rw [← hleft]
-    infer_instance
-  have hsm : Smooth (Q : Grp (Over S₀)).X.hom := by
-    rw [← i.hom.hom.hom.w]
-    infer_instance
-  have haff : IsAffineHom (Q : Grp (Over S₀)).X.hom := by
-    rw [← i.hom.hom.hom.w]
-    infer_instance
-  have hft : LocallyOfFiniteType (Q : Grp (Over S₀)).X.hom := by
-    rw [← i.hom.hom.hom.w]
-    infer_instance
-  have hconn : GeometricallyConnected (Q : Grp (Over S₀)).X.hom := by
-    rw [← i.hom.hom.hom.w, MorphismProperty.cancel_left_of_respectsIso
-      (P := @GeometricallyConnected) i.hom.hom.hom.left]
-    infer_instance
-  let p := ((yonedaGrp.mapIso i).app (op (specOver K K))).groupIsoToMulEquiv
-  have hsolv : Group.IsSolvable (specOver K K ⟶ (Q : Grp (Over S₀)).X) :=
-    @Group.isSolvable_of_surjective _ _ _ _ p.symm.toMonoidHom p.symm.surjective hP.2
-  exact ⟨⟨hclosed, hsm, haff, hft, hconn⟩, hsolv⟩
-
-end OverField
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
@@ -401,7 +323,7 @@ theorem geometricBorel_complexification_eq_of_open_realPoints
     (Algebra.TensorProduct.includeRight : A →ₐ[ℝ] ℂ ⊗[ℝ] A)
     (Algebra.TensorProduct.includeRight_injective Complex.ofReal_injective)
   have hQ : IsSmoothConnectedSolvableSubgroup ((Over.pullback b).mapGrp.obj G) Q :=
-    solvableSubgroup_mapIso e _ (isSmoothConnectedSolvableSubgroup_complexification G P hP hsolv)
+    Langlands.ReductiveGroups.solvableSubgroup_mapIso e _ (isSmoothConnectedSolvableSubgroup_complexification G P hP hsolv)
   have hle := baseChangeSubgroup_le_of_open_realPoints G B Q hQ.1.1 hU hne hfac
   exact le_antisymm hle (hB.2.2 hQ hle)
 
@@ -409,7 +331,6 @@ end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -430,13 +351,8 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
-
-private abbrev realSubgroupHom {G H : Grp (Over S)} (i : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map i).app (op pt)).hom
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 /-- An ambient algebraic conjugacy between two complexified subgroups
@@ -464,17 +380,17 @@ private theorem finrank_range_homLieHom_of_closedImmersion
     {G H : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom]
     [IsAffine H.X.left] [Smooth H.X.hom]
     (j : H ⟶ G) [IsClosedImmersion j.hom.hom.left]
-    (hj : ContMDiff (Chart H) (Chart G) ∞ (realSubgroupHom j)) :
-    Module.finrank ℝ (LieGroups.homLieHom (realSubgroupHom j) hj).range =
+    (hj : ContMDiff (Chart H) (Chart G) ∞ (realGroupHom j)) :
+    Module.finrank ℝ (LieGroups.homLieHom (realGroupHom j) hj).range =
       realPointsDimension H.X.left := by
   let f := j.hom.hom.left
   let : f.IsOver S := ⟨j.hom.hom.w⟩
   let : IsMonHom (f.asOver S) := inferInstanceAs (IsMonHom j.hom.hom)
   have hd := (realPointsMap_smoothClosedEmbedding H.X.left f).2.2
   have hi : Function.Injective
-      (LieGroups.homLieHom (realSubgroupHom j) hj) := hd 1
+      (LieGroups.homLieHom (realGroupHom j) hj) := hd 1
   change Module.finrank ℝ
-      (LieGroups.homLieHom (realSubgroupHom j) hj).toLinearMap.range =
+      (LieGroups.homLieHom (realGroupHom j) hj).toLinearMap.range =
     realPointsDimension H.X.left
   rw [LinearMap.finrank_range_of_inj hi]
   change Module.finrank ℝ (Model H) = realPointsDimension H.X.left
@@ -489,14 +405,14 @@ theorem complexified_range_eq_of_le_of_eq_realPointsDimension
     {G H J : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom]
     [IsAffine H.X.left] [Smooth H.X.hom] [IsAffine J.X.left] [Smooth J.X.hom]
     (i : H ⟶ G) (j : J ⟶ G) [IsClosedImmersion i.hom.hom.left] [IsClosedImmersion j.hom.hom.left]
-    (hi : ContMDiff (Chart H) (Chart G) ∞ (realSubgroupHom i))
-    (hj : ContMDiff (Chart J) (Chart G) ∞ (realSubgroupHom j))
+    (hi : ContMDiff (Chart H) (Chart G) ∞ (realGroupHom i))
+    (hj : ContMDiff (Chart J) (Chart G) ∞ (realGroupHom j))
     (d : (ℂ ⊗[ℝ] Tangent G) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] Tangent G))
     (hd : realPointsDimension H.X.left = realPointsDimension J.X.left) :
     let U := (complexifiedLieSubalgebra
-      (LieGroups.homLieHom (realSubgroupHom i) hi).range).toSubmodule
+      (LieGroups.homLieHom (realGroupHom i) hi).range).toSubmodule
     let V := (complexifiedLieSubalgebra
-      (LieGroups.homLieHom (realSubgroupHom j) hj).range).toSubmodule
+      (LieGroups.homLieHom (realGroupHom j) hj).range).toSubmodule
     U ≤ V.map d.toLinearMap → U = V.map d.toLinearMap := by
   intro U V h
   apply Submodule.eq_of_le_of_finrank_le h
@@ -504,9 +420,9 @@ theorem complexified_range_eq_of_le_of_eq_realPointsDimension
     LinearEquiv.finrank_map_eq d.toLinearEquiv V
   rw [hdim]
   change Module.finrank ℂ (complexifiedLieSubalgebra
-      (LieGroups.homLieHom (realSubgroupHom j) hj).range) ≤
+      (LieGroups.homLieHom (realGroupHom j) hj).range) ≤
     Module.finrank ℂ (complexifiedLieSubalgebra
-      (LieGroups.homLieHom (realSubgroupHom i) hi).range)
+      (LieGroups.homLieHom (realGroupHom i) hi).range)
   rw [finrank_complexifiedLieSubalgebra, finrank_complexifiedLieSubalgebra,
     finrank_range_homLieHom_of_closedImmersion j hj, finrank_range_homLieHom_of_closedImmersion i hi, hd]
 
@@ -514,7 +430,6 @@ end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -539,15 +454,10 @@ local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 local notation "Mat" n:arg => Matrix (Fin n) (Fin n) ℝ
 local notation "CMat" n:arg => Matrix (Fin n) (Fin n) ℂ
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra originalCompactComponentsAlgClosure
 
 private local instance (n : ℕ) : CompleteSpace (Mat n) := FiniteDimensional.complete ℝ _
-
-private abbrev subgroupRealHom {G H : Grp (Over S)} (f : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in
@@ -566,14 +476,14 @@ theorem complexified_geometricBorel_eq_of_matrixLie_inclusion
     letI : IsClosedImmersion B.arrow.hom.hom.left := isClosedSubgroupScheme_of_geometricBorel G B hB
     letI : IsAffine (B : Grp (Over S)).X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
     letI : Smooth (B : Grp (Over S)).X.hom := (smooth_geometricallyConnected_of_geometricBorel G B hB).1
-    ∀ (hi : ContMDiff (Chart (B : Grp (Over S))) (Chart G) ∞ (subgroupRealHom B.arrow))
-      (hj : ContMDiff (Chart (P : Grp (Over S))) (Chart G) ∞ (subgroupRealHom P.arrow)),
+    ∀ (hi : ContMDiff (Chart (B : Grp (Over S))) (Chart G) ∞ (realGroupHom B.arrow))
+      (hj : ContMDiff (Chart (P : Grp (Over S))) (Chart G) ∞ (realGroupHom P.arrow)),
     let d := (LieGroups.unitsLieAlgebraEquiv (A := Mat n)).toLieHom.comp
       (LieGroups.homLieHom (subgroupRealMatrixHom f) hf)
     let E := complexifiedLieMatrix d
     let R := generalLinearPointHom G.X.left n ℂ f
-    let b := complexifiedLieSubalgebra (LieGroups.homLieHom (subgroupRealHom B.arrow) hi).range
-    let p := complexifiedLieSubalgebra (LieGroups.homLieHom (subgroupRealHom P.arrow) hj).range
+    let b := complexifiedLieSubalgebra (LieGroups.homLieHom (realGroupHom B.arrow) hi).range
+    let p := complexifiedLieSubalgebra (LieGroups.homLieHom (realGroupHom P.arrow) hj).range
     (∀ X, E (e X) = (R z⁻¹ : CMat n) * E X * (R z : CMat n)) →
     b.map e.toLieHom ≤ p →
     b.toSubmodule = p.toSubmodule.map e.symm.toLinearMap := by
@@ -645,7 +555,6 @@ theorem complexified_geometricBorel_eq_of_matrixLie_inclusion
   apply complexified_range_eq_of_le_of_eq_realPointsDimension B.arrow P.arrow hi hj e.symm hdim
   intro X hX
   exact ⟨e X, hinc ⟨X, hX, rfl⟩, e.symm_apply_apply X⟩
-
 
 end Langlands.RealCoveringGroups
 

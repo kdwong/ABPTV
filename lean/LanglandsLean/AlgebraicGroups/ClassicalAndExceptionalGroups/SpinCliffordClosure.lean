@@ -145,7 +145,7 @@ theorem spinCliffordClosure_coordinate_eq_zero
   let h := spinCliffordCoordinateHom Q b
   let I := rationalSubgroupVanishingHopfIdeal h.range
   let j := (CommHopfAlgCat.mkQuotient H I).hom
-  have hmem : a ∈ I.toIdeal := (mem_rationalSubgroupVanishingHopfIdeal h.range a).mpr (by
+  have hmem : a ∈ I.toIdeal := (mem_rationalSubgroupVanishingIdeal h.range a).mpr (by
     rintro ⟨y, x, rfl⟩
     exact ha x)
   have hj : j.toAlgHom a = 0 := by
@@ -442,8 +442,7 @@ theorem exists_spinElement_of_spinCliffordClosure_realPoint [FiniteDimensional �
   apply Units.ext
   exact (hleft p).symm
 
-local instance cliffordPointOver (G : Grp (Over (Spec (CommRingCat.of ℝ)))) :
-    G.X.left.Over (Spec (CommRingCat.of ℝ)) := ⟨G.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 
 local instance cliffordPointGrp (G : Grp (Over (Spec (CommRingCat.of ℝ)))) :
     GrpObj (G.X.left.asOver (Spec (CommRingCat.of ℝ))) := G.grp

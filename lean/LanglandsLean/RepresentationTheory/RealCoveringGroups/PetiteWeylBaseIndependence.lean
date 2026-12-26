@@ -1,6 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Bases
-import TauCeti.LinearAlgebra.RootSystem.HomInvariance
 
 /-! # Independence of the base in Weyl petiteness -/
 

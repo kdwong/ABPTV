@@ -1,9 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRankOneCompactCharacters
-/-! Rank-one compact weights and original contravariant multiplicities.
-
-Full unverified draft. The final original algebraic application constructs the nonlinear full
-turn and the actual quarter-turn Weyl comparison and retains all four compact characters and
-both original inducing signs. -/
+/-! Rank-one compact weights and original contravariant multiplicities. -/
 noncomputable section
 open Representation
 open Langlands.ClassicalAndExceptionalGroups
@@ -12,7 +8,7 @@ namespace Langlands.RealCoveringGroups
 set_option quotPrecheck false
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-attribute [local instance] rankOneFDRepRealModule rankOneFDRepScalarTower
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 section OriginalRankOneGeometry
 open LieAlgebra LieAlgebra.Orthogonal LieModule Matrix RealCoveringGroup
 attribute [local instance] LieRing.ofAssociativeRing
@@ -84,9 +80,7 @@ variable {EG HG EK HK EA HA G E : Type*} [NormedAddCommGroup EG] [NormedSpace �
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
 local notation "𝔤" => GroupLieAlgebra IG G
 local notation "ISL" => 𝓘(ℝ, ℝ × ℝ × ℝ)
-local instance rankOneOriginalGeometryFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
-local instance rankOneOriginalGeometryRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- In original rank one the given nonzero normalized root homomorphism
 is an isomorphism of Lie algebras. -/
@@ -480,6 +474,7 @@ theorem exists_typeBRankOne_originalQuarterComparison_of_matrix_coordinates
   change wB (QuotientGroup.mk rβ) = _; have H : rβ = r β := Subtype.ext Hval
   exact (congrArg (fun n ↦ wB (QuotientGroup.mk n)) H).trans (hwB β)
 end MatrixQuarterComparison
+set_option maxHeartbeats 600000 in
 include hf hdf in
 /-- The actual original quarter-turn class generates the full original
 Weyl quotient and is its nonidentity involution. -/

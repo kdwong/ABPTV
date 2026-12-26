@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 noncomputable section
 
 open AlgebraicGeometry CategoryTheory Scheme Opposite TauCeti
-open Langlands.AlgebraicGeometry Langlands.ReductiveGroups Langlands.Tori
+open Langlands.AlgebraicGeometry Langlands.Tori
 open scoped CategoryTheory.MonObj Matrix
 
 namespace Langlands.RealCoveringGroups
@@ -20,9 +20,7 @@ local notation "SR" => specOver ℝ ℝ
 local notation "SC" => specOver ℝ ℂ
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-abbrev normalizerActionOver := fun X ↦ @RealGroupPoints.over X
-abbrev normalizerActionGrpObj := fun X ↦ @RealGroupPoints.groupObject X
-attribute [local instance] normalizerActionOver normalizerActionGrpObj
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 private theorem permMatrix_mul_diagonal_of_eq {A Idx : Type*} [CommRing A]
     [Fintype Idx] [DecidableEq Idx] (σ : Equiv.Perm Idx) {x y : Idx → A}
@@ -294,19 +292,11 @@ section RootAction
 
 open scoped Manifold
 
-local instance normalizerRootSmooth (X : Grp (Over (Spec R))) [h : Smooth X.X.hom] :
-    Smooth (X.X.left ↘ Spec R) := h
+attribute [local instance] originalCompactComponentsSmooth
 
-local instance normalizerRootTopology (X : Grp (Over (Spec R))) :
-    TopologicalSpace (points ℝ X.X.left ℝ) := realPointsTopology X.X.left
+attribute [local instance] realPointsTopology
 
-local instance normalizerRootCharts (X : Grp (Over (Spec R)))
-    [IsAffine X.X.left] [Smooth X.X.hom] :
-    ChartedSpace (Fin (realPointsDimension X.X.left) → ℝ) (points ℝ X.X.left ℝ) :=
-  realPointsChartedSpace X.X.left
-
-local instance normalizerRootAlgebraicGroup (X : Grp (Over (Spec R)))
-    [IsAffine X.X.left] [Smooth X.X.hom] : IsAlgebraicGroup X.X.left (Spec R) := inferInstance
+attribute [local instance] realPointsChartedSpace
 
 set_option maxHeartbeats 800000 in
 set_option backward.isDefEq.respectTransparency false in

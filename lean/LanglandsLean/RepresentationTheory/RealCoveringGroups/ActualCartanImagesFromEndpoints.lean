@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCompactImageFromEndpoints
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactImageFromSignNaturality
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanImageAssembly
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NestedCartanCoverCenter
 
@@ -20,12 +19,8 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Torus" T:arg => Subobject.underlying.obj T
 
-local instance actualEndpointImageOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance actualEndpointImageGrp (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
-local instance actualEndpointImageTopology (G : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ G.X) := realPointsTopology G.X.left
-local instance actualEndpointImageTopologicalGroup (G : Grp (Over S)) [IsAffine G.X.left] :
-    IsTopologicalGroup (pt ⟶ G.X) := realPoints_isTopologicalGroup (G := G.X.left)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.topologicalGroup
 
 set_option maxHeartbeats 2500000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -86,5 +81,4 @@ theorem actual_cartan_images_of_root_endpoints
     hc hpositive
 
 end Langlands.RealCoveringGroups
-
 

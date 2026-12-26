@@ -40,15 +40,11 @@ lean:
   - Langlands.RealCoveringGroups.doubleCover_not_exists_continuous_section
   - Langlands.RealCoveringGroups.sl2RotationLift_two_pi_eq_z
   - Langlands.RealCoveringGroups.sl2RotationLift_pi_sq
-  - Langlands.RealCoveringGroups.sl2RotationLift_pi_pow_four
   - Langlands.RealCoveringGroups.Sl2UniversalCover
-  - Langlands.RealCoveringGroups.sl2UniversalCoverCoordinates
   - Langlands.RealCoveringGroups.sl2UniversalProjection
   - Langlands.RealCoveringGroups.sl2UniversalProjection_isCoveringMap
   - Langlands.RealCoveringGroups.sl2UniversalProjection_surjective
   - Langlands.RealCoveringGroups.sl2UniversalCoverProjection
-  - Langlands.RealCoveringGroups.sl2UniversalCover_one
-  - Langlands.RealCoveringGroups.sl2UniversalCoverProjection_apply
   - Langlands.RealCoveringGroups.sl2UniversalCoverProjection_ker_le_center
   - Langlands.RealCoveringGroups.sl2UniversalRotation
   - Langlands.RealCoveringGroups.continuous_sl2UniversalRotation
@@ -69,7 +65,6 @@ lean:
   - Langlands.RealCoveringGroups.sl2DoubleCover
   - Langlands.RealCoveringGroups.sl2DoubleCover_isCoveringMap
   - Langlands.RealCoveringGroups.sl2DoubleCover_connected
-  - Langlands.RealCoveringGroups.sl2DoubleCover_rotation_two_pi
   - Langlands.RealCoveringGroups.sl2CoverChartedSpace
   - Langlands.RealCoveringGroups.sl2Cover_isManifold
   - Langlands.RealCoveringGroups.contMDiff_sl2CoverProjection
@@ -78,14 +73,11 @@ lean:
   - Langlands.RealCoveringGroups.sl2Cover_isLocalDiffeomorph
   - Langlands.RealCoveringGroups.sl2Cover_lieGroup
   - Langlands.RealCoveringGroups.contMDiff_sl2RotationLift
-  - Langlands.RealCoveringGroups.sl2RotationLift_mfderiv_proj
   - Langlands.RealCoveringGroups.sl2DoubleCoverChartedSpace
   - Langlands.RealCoveringGroups.sl2DoubleCoverIsManifold
   - Langlands.RealCoveringGroups.sl2DoubleCoverLieGroup
   - Langlands.RealCoveringGroups.contMDiff_sl2DoubleCoverProjection
   - Langlands.RealCoveringGroups.sl2DoubleCover_isLocalDiffeomorph
-  - Langlands.RealCoveringGroups.sl2DoubleCover_isLieGroupDoubleCover
-  - Langlands.RealCoveringGroups.sl2DoubleCover_isConnectedLieGroupDoubleCover
 ---
 # The connected smooth rank-one double cover and its two-pi rotation
 
@@ -170,3 +162,5 @@ Such a section is impossible. The maps $\operatorname{id}_U$ and $s\circ q$ have
 The curve $\eta$ is continuous and $q\circ\eta=R$, where $R$ is smooth. The preceding smoothness criterion proves that $\eta$ is smooth. Differentiating $q\circ\eta=R$ at zero and using $\eta(0)=1$ gives $dq_1(d\eta_0(1))=dR_0(1)$. The proved matrix tangent comparison gives $T(dR_0(1))=J$, yielding the displayed formula. $\square$
 
 The construction establishes the connected smooth source cover and its actual local-diffeomorphism projection. It does not integrate the normalized root Lie homomorphisms. It also does not assert that an arbitrary separately supplied smooth atlas on a target covering group makes that target projection a local diffeomorphism; the smooth atlas here is explicitly constructed from the source projection.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/04_coverings_and_periods/connected_rank_one_rotation_period.md) includes supplementary proofs for this entry.

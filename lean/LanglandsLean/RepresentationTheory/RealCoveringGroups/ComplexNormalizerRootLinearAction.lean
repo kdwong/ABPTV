@@ -1,13 +1,12 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerTorusAction
-import Mathlib.LinearAlgebra.Dual.Defs
 
 /-! # The complex normalizer action on the real root functionals -/
 
 noncomputable section
 
 open AlgebraicGeometry CategoryTheory Scheme Opposite
-open Langlands.AlgebraicGeometry Langlands.ReductiveGroups Langlands.Tori
+open Langlands.AlgebraicGeometry Langlands.Tori
 open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
@@ -19,20 +18,13 @@ local notation "SR" => specOver ℝ ℝ
 local notation "SC" => specOver ℝ ℂ
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-abbrev rootLinearOver := fun A ↦ @RealGroupPoints.over A
-abbrev rootLinearGrpObj := fun A ↦ @RealGroupPoints.groupObject A
-abbrev rootLinearSmooth := fun A ↦ @RealGroupPoints.smooth A
-abbrev rootLinearTopology := fun A ↦ @RealGroupPoints.topology A
-abbrev rootLinearCharts := fun A ↦ @RealGroupPoints.charts A
-attribute [local instance] rootLinearOver rootLinearGrpObj rootLinearSmooth rootLinearTopology
-  rootLinearCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 
 local notation "Chart" A:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X A))) → ℝ)
 local notation "Tangent" A:arg => GroupLieAlgebra (Chart A) (SR ⟶ Grp.X A)
 
-abbrev rootLinearLieGroup := fun A ↦ @RealGroupPoints.lieGroup A
-abbrev rootLinearT2 := fun A ↦ @RealGroupPoints.hausdorff A
-attribute [local instance] rootLinearLieGroup rootLinearT2
+attribute [local instance] originalCompactComponentsLieGroup originalCompactComponentsT2
 
 section RealTangent
 
@@ -53,25 +45,17 @@ private def realPointAut : Aut A →* MulAut (SR ⟶ A.X) where
     rw [Aut.Aut_mul_def, Iso.trans_hom, Grp.comp_hom_hom, Category.assoc]
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem contMDiff_realPointAut (s : Aut A) :
-    ContMDiff (Chart A) (Chart A) ∞ (realPointAut A s) := by
-  let f := s.hom.hom.hom.left
-  let : f.IsOver (Spec R) := ⟨Over.w s.hom.hom.hom⟩
-  let : IsMonHom (f.asOver (Spec R)) := inferInstanceAs (IsMonHom s.hom.hom.hom)
-  exact contMDiff_realPointsMap A.X.left f
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Algebraic automorphisms act on the original real tangent space by
 differentiation at the identity.
 
 Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
 -/
 def realPointTangentAut : Aut A →* (Tangent A ≃ₗ[ℝ] Tangent A) where
-  toFun s := (LieGroups.equivLieEquiv (realPointAut A s) (contMDiff_realPointAut A s)
+  toFun s := (LieGroups.equivLieEquiv (realPointAut A s) (realGroupHom_smooth s.hom)
     (by
       change ContMDiff (Chart A) (Chart A) ∞ (⇑((realPointAut A s)⁻¹))
       rw [← map_inv]
-      exact contMDiff_realPointAut A s⁻¹)).toLinearEquiv
+      exact realGroupHom_smooth s.inv)).toLinearEquiv
   map_one' := by
     apply LinearEquiv.ext
     intro v
@@ -89,7 +73,7 @@ def realPointTangentAut : Aut A →* (Tangent A ≃ₗ[ℝ] Tangent A) where
     rw [map_mul]
     exact DFunLike.congr_fun (LieGroups.homLieDifferential_comp
       (realPointAut A t).toMonoidHom (realPointAut A s).toMonoidHom
-      (contMDiff_realPointAut A t) (contMDiff_realPointAut A s)) v
+      (realGroupHom_smooth t.hom) (realGroupHom_smooth s.hom)) v
 
 /-- Evaluation of the tangent action is the differential of the algebraic
 automorphism on the original real points. -/
@@ -208,7 +192,7 @@ private theorem characterTangentFunctional_comp (s : Aut A) (χ : CharacterGroup
   rw [show (fun t : SR ⟶ A.X ↦ (characterRealUnit (s.hom ≫ χ) t : ℝ)) = f ∘ e from funext hval]
   have hderiv := mvfderiv_comp_apply_of_eq (I := Chart A) (I' := Chart A)
     (1 : SR ⟶ A.X) (hf.mdifferentiableAt (by simp))
-    ((contMDiff_realPointAut A s).mdifferentiableAt (by simp)) e.map_one v
+    ((realGroupHom_smooth s.hom).mdifferentiableAt (by simp)) e.map_one v
   exact hderiv
 
 set_option backward.isDefEq.respectTransparency false in
@@ -298,8 +282,6 @@ theorem complexNormalizerQuotientLinearAction_character
         (characterTangentFunctional T χ) =
       characterTangentFunctional T ((complexNormalizerTorusAction G P hP hT n).inv ≫ χ) := by
   rw [complexNormalizerQuotientLinearAction_mk, realPointTangentDualAut_characterTangentFunctional]
-
-local instance rootLinearAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) := inferInstance
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The real differentials of the original nontrivial algebraic adjoint

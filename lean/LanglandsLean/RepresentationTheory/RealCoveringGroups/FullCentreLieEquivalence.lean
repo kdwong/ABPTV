@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Lie.Solvable
-import Mathlib.Algebra.Lie.Abelian
 import Mathlib.Data.Real.Basic
 
 /-!

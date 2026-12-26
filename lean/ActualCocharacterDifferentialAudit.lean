@@ -1,5 +1,0 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCocharacterDifferential
-#print axioms Langlands.RealCoveringGroups.cocharacterTangent_mul
-#print axioms Langlands.RealCoveringGroups.cocharacterIntegralDifferential
-#print axioms Langlands.RealCoveringGroups.cocharacterIntegralDifferential_injective
-#print axioms Langlands.RealCoveringGroups.exists_lift_span_through_injective

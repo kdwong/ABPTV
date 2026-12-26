@@ -20,7 +20,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OddOrthogonalGroup
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.TypeBCoroots
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalTypeBCoroots
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ImaginaryTypeB
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealCoordinateNormalization
   declarations:
@@ -29,7 +28,6 @@ lean:
   - Langlands.RealCoveringGroups.splitOddOrthogonalGroup_opposite_signature
   - Langlands.RealCoveringGroups.exists_typeB_simple_coroot_pairings
   - Langlands.RealCoveringGroups.exists_original_typeB_simple_coroot_pairings
-  - Langlands.RealCoveringGroups.typeB_imaginary_centralizer_root_decomposition
   - Langlands.RealCoveringGroups.lemma146_original_orthogonal
   - Langlands.RealCoveringGroups.h146
   - Langlands.RealCoveringGroups.fact0a_of_lemma146
@@ -46,7 +44,7 @@ tags:
 - abptv
 ---
 
-# The Orthogonal Spherical Bound of Lemma 14.6
+# The Orthogonal Spherical Bound of ABPTV 14.6
 
 **Definition.** Let \(V=\mathbb R^{n+1}\oplus\mathbb R^n\) and put
 \[
@@ -67,7 +65,7 @@ factors. The original Section 13 form and intertwining results are retained
 exactly as in [[node:unitary_shimura.spherical_fpp|the general FPP theorem]]. The reduction
 contains no coordinate inequality or FPP assertion.
 
-**Lemma (ABPTV, Lemma 14.6).** Let \(\nu\in\mathbb C^n\). Suppose
+**Lemma (ABPTV, [Lemma 14.6](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Let \(\nu\in\mathbb C^n\). Suppose
 that exactly the first \(r\geq1\) coordinates are real and that
 \(\nu_1\geq\cdots\geq\nu_r\geq0\). If
 \[
@@ -109,3 +107,5 @@ orthogonal Lie algebra, the paired coordinates and their root identification are
 The signed-coordinate consequence is
 [[lean:Langlands.RealCoveringGroups.fact0a_of_lemma146]].
 The metaplectic bound is [[result:14.8]].
+
+The earlier Lean edition contains supporting arguments in [`ImaginaryTypeB.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/ImaginaryTypeB.lean#L26).

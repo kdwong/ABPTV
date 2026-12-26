@@ -3,10 +3,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCompactSpher
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductWeylSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootSystemWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylBaseIndependence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothExternalTensorGroupDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupIrreducibility
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
 
 /-! # Spherical petite classification of compact products -/
@@ -18,13 +15,7 @@ open scoped ContDiff Manifold MonoidAlgebra TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance (priority := 25) productSphericalPetiteRealModule
-    (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance (priority := 25) productSphericalPetiteScalarTower
-    (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance 25] complexModuleReal complexModuleScalarTower
 
 set_option quotPrecheck false in
 local notation "W[" A "," K "]" =>

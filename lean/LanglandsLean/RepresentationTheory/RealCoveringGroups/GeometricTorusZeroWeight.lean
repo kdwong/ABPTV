@@ -5,10 +5,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieC
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
-import Mathlib.Analysis.Matrix.Hermitian
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 /-!
 # The zero adjoint weight of the original split torus
@@ -121,18 +118,8 @@ local notation "SS" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev zeroWeightOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev zeroWeightGroup := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev zeroWeightTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev zeroWeightSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev zeroWeightCharts := fun Y ↦ @RealGroupPoints.charts Y
-abbrev zeroWeightLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev zeroWeightT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] zeroWeightOver zeroWeightGroup zeroWeightTopology zeroWeightSmooth
-  zeroWeightCharts zeroWeightLieGroup zeroWeightT2
-local instance : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local notation "Tangent" Y:arg => GroupLieAlgebra (Chart Y) (SS ⟶ Grp.X Y)
 

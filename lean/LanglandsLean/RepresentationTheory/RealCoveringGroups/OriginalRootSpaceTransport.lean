@@ -186,39 +186,6 @@ theorem exists_original_rootEquiv_of_cartan_map
   rw [← heq]
   exact rootSpace_map_of_lieEquiv e a b hmap _
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual Cartan map transports the full original positive-root
-sum for the same original Cartan direction.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem positiveRootSpaceSum_map_of_lieEquiv
-    (e : L ≃ₗ⁅ℝ⁆ M) (a : LieSubalgebra ℝ L) (b : LieSubalgebra ℝ M)
-    [a.IsCartanSubalgebra] [b.IsCartanSubalgebra]
-    (hmap : a.map e.toLieHom = b) (H : a) :
-    (a.toSubmodule ⊔ (⨆ α : {α : a.root // 0 < α.1 H},
-      (rootSpace a (α.1.1 : a → ℝ)).toSubmodule)).map e.toLinearEquiv.toLinearMap =
-    b.toSubmodule ⊔ (⨆ β : {β : b.root // 0 < β.1 ((e.ofSubalgebras a b hmap) H)},
-      (rootSpace b (β.1.1 : b → ℝ)).toSubmodule) := by
-  obtain ⟨q, hq, hspace⟩ := exists_original_rootEquiv_of_cartan_map e a b hmap
-  have hcartan : a.toSubmodule.map e.toLinearEquiv.toLinearMap = b.toSubmodule :=
-    congrArg LieSubalgebra.toSubmodule hmap
-  rw [Submodule.map_sup, hcartan, Submodule.map_iSup]
-  congr 1
-  apply le_antisymm
-  · refine iSup_le fun α ↦ ?_
-    rw [hspace α.1]
-    exact le_iSup_of_le ⟨q α.1, by rw [hq]; exact α.property⟩ le_rfl
-  · refine iSup_le fun β ↦ ?_
-    let α := q.symm β.1
-    have hα : 0 < α.1 H := by
-      have h := hq α H
-      rw [q.apply_symm_apply] at h
-      exact h ▸ β.property
-    have h := hspace α
-    rw [q.apply_symm_apply] at h
-    exact le_iSup_of_le ⟨α, hα⟩ h.ge
-
 end Roots
 
 end Langlands.RealCoveringGroups

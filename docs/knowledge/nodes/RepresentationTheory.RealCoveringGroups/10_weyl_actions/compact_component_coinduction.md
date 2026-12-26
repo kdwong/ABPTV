@@ -21,8 +21,6 @@ lean:
   - Langlands.RealCoveringGroups.coindEvaluationOnCartan_injective
   - Langlands.RealCoveringGroups.finiteDimensional_coind_of_compact_factorization
   - Langlands.RealCoveringGroups.sphericalCompactMultiplicityCoindEquiv
-  - Langlands.RealCoveringGroups.coind_compact_invariant_scalarProduct
-  - Langlands.RealCoveringGroups.coind_compact_isSemisimple_of_unitary
 verification:
   alignment: pending
 ---
@@ -81,3 +79,5 @@ $H$-invariance of the given form therefore turn the summand at $ng$
 into the summand at $nm$. Right multiplication by $m$ permutes $M$,
 so the form is $K$-invariant. The orthogonal complement of each
 $K$-invariant subspace is then $K$-invariant. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/10_weyl_actions/compact_component_coinduction.md) includes supplementary proofs for this entry.

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRotationDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 
 /-! # Intertwiners and highest weights of smooth compact representations -/
 

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCoordinateMonomialAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinPlaneSubgroups
 
 /-! # The Clifford expression of the normalized coordinate rotations -/
 
@@ -20,7 +18,6 @@ local notation "SO" => Matrix.specialOrthogonalGroup J ℝ
 local notation "M" => Matrix J J ℝ
 local notation "b" => Pi.basisFun ℝ J
 private local instance : CompleteSpace M := FiniteDimensional.complete ℝ _
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 private theorem hasDerivAt_spinCoordinate_matrix (f : ℝ → M) (D : M)
     (h : ∀ i j, HasDerivAt (fun t ↦ f t i j) (D i j) 0) : HasDerivAt f D 0 := by

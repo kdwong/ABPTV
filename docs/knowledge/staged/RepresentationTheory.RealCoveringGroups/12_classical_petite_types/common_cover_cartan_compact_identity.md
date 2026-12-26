@@ -19,9 +19,8 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverCartanCompactIdentity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteCommonCoverCurves
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteFiniteCartanComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFullSphericalPetite
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteClassification
   declarations:
   - Langlands.RealCoveringGroups.centralizer_exponentialSubgroup_comap_eq_of_bijective_differential
   - Langlands.RealCoveringGroups.compactIdentityImage_coveringPreimages_eq

@@ -28,7 +28,6 @@ lean:
     - Langlands.RealCoveringGroups.commute_range_symplecticCoordinateRotations
     - Langlands.RealCoveringGroups.range_symplecticCorootSigns_le_range_coordinateRotations
     - Langlands.RealCoveringGroups.commute_preimage_symplecticCorootSigns
-    - Langlands.RealCoveringGroups.map_center_preimage_symplecticCorootSigns
     - Langlands.RealCoveringGroups.commute_preimage_symplectic_of_sq_eq_one
     - Langlands.RealCoveringGroups.map_center_preimage_eq_of_symplectic_sq_eq_one
     - Langlands.RealCoveringGroups.existsUnique_symplecticCoordinateRotationsLift
@@ -41,11 +40,9 @@ lean:
     - Langlands.RealCoveringGroups.exists_symplecticCoordinateRotationsLift_with_shortCoroot_subgroup
     - Langlands.RealCoveringGroups.symplecticBlockInclusion
     - Langlands.RealCoveringGroups.symplecticBlockInclusion_apply_index
-    - Langlands.RealCoveringGroups.continuous_symplecticBlockInclusion
     - Langlands.RealCoveringGroups.symplecticBlockInclusion_coordinateRotations
     - Langlands.RealCoveringGroups.symplecticPairEquiv
     - Langlands.RealCoveringGroups.symplecticPlaneRotation
-    - Langlands.RealCoveringGroups.continuous_symplecticPlaneRotation
     - Langlands.RealCoveringGroups.symplecticPlaneRotationPlus
     - Langlands.RealCoveringGroups.symplecticPlaneRotationPlus_matrix
     - Langlands.RealCoveringGroups.commute_of_projected_lift_curve
@@ -60,6 +57,7 @@ lean:
     - Langlands.RealCoveringGroups.symplecticCoverOfEquiv
     - Langlands.RealCoveringGroups.symplectic_prescribed_root_endpoint_at_positions
     - Langlands.RealCoveringGroups.symplectic_prescribed_involutive_endpoint_subgroup
+    - Langlands.RealCoveringGroups.symplectic_prescribed_endpoint_shapes
 verification:
   statement: accepted
   proof: accepted
@@ -268,3 +266,4 @@ Cartan. Applying the corollary at these specified positions gives the
 prescribed endpoint \(u_i u_j^{-1}\), which has square one.
 The case \(i=j\) gives the identity. \(\square\)
 
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/symplectic_coordinate_rotations.md) includes supplementary proofs for this entry.

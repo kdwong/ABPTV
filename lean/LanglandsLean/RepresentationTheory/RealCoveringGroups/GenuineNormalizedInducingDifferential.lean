@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
 
 /-!
@@ -80,7 +77,6 @@ theorem normalizedInducingRepresentation_mfderiv_one
     simp [normalizedInducingRepresentation, hb, η, L₀]
   rw [hfun.mfderiv_eq]
   exact hval
-
 
 section OriginalInducing
 
@@ -170,13 +166,7 @@ theorem original_normalizedPrincipalSeries_borel_identity_value_of_discrete_cart
 
 end OriginalInducing
 
-local instance genuineInducingRootFiniteDimensional
-    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 section PositiveRoots
 
@@ -296,6 +286,5 @@ theorem original_normalizedPrincipalSeries_positive_identity_zero_of_discrete_ca
     I B K IB hB R hR hRd a H₀ hreg hBimage m logA δ hm hlog roots ν f X hX 1
 
 end PositiveRoots
-
 
 end Langlands.RealCoveringGroups

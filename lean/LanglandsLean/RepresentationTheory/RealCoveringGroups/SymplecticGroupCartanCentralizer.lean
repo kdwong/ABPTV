@@ -28,7 +28,7 @@ theorem mem_symplecticDiagonalMatrixSubgroup_iff_commutes_diagonal_lie
     exact Matrix.commute_diagonal _ _
   · intro h
     obtain ⟨v, hv⟩ := exists_injective_symplecticDiagonalCoordinate (ι := ι)
-    let e := symplecticDiagonalCoordinate v
+    let e := signedDiagonalCoordinate v
     have he := (h (diagonal e) (diagonal_symplectic_mem v) (isDiag_diagonal e)).eq
     change g.val.IsDiag
     intro p q hpq

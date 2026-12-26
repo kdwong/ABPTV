@@ -22,9 +22,7 @@ local notation "L" => specOver ℝ (Polynomial ℝ)
 
 variable {κ : Type} {G : Grp (Over (Spec RR))}
 
-local instance complexRootSubgroupsIsAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 /-- The union of the complex points of the indicated root curves. -/
 def complexRootCurvePoints (u : κ → (L ⟶ G.X)) (roots : List κ) : Set (Sℝℂ ⟶ G.X) :=

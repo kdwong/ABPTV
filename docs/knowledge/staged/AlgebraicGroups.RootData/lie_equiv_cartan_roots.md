@@ -8,6 +8,16 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.lie_root_system
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.LieEquivCartanRoots
+    - LanglandsLean.AlgebraicGroups.RootData.LieEquivCartanScalars
+  declarations:
+    - Langlands.RootData.isCartanSubalgebra_map_of_lieEquiv
+    - Langlands.RootData.isTriangularizable_map_of_lieEquiv
+    - Langlands.RootData.exists_rootPairingEquiv_of_lieEquiv
+    - Langlands.RootData.exists_rootPairingEquiv_intertwining_scalar_actions
 verification: {}
 ---
 
@@ -37,5 +47,3 @@ is the sum of the products of these integral pairings, so its root lengths
 are preserved. The restricted Cartan map, its inverse, and its inverse dual
 give the actual root-pairing isomorphism. The intertwining identity gives
 the assertion about scalar actions on root spaces. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

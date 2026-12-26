@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCartanKern
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPrincipalSeriesPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
-import Mathlib.LinearAlgebra.Trace
 
 /-! # Borel logarithms on the Levi covering product -/
 
@@ -16,12 +15,7 @@ namespace Langlands.RealCoveringGroups
 
 local notation "Chart" E:arg => 𝓘(ℝ, E)
 
-
-local instance finiteDimensional_borelLogarithmLieAlgebra {E Q : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [Group Q] [TopologicalSpace Q] [ChartedSpace E Q] :
-    FiniteDimensional ℝ (GroupLieAlgebra (Chart E) Q) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- Restricting the product covering to one coordinate of an inverse-image
 subgroup preserves the prescribed coordinate equality.

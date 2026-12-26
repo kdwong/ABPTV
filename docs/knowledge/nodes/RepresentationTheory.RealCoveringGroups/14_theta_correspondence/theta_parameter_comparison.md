@@ -21,7 +21,7 @@ lean:
   - Langlands.RealCoveringGroups.coordinateSquares
   - Langlands.RealCoveringGroups.coordinateSquares_eq_iff
   - Langlands.RealCoveringGroups.signedCoordinateEquivalent_of_append
-  - Langlands.RealCoveringGroups.theta_auxiliary_rank_eq
+  - Langlands.RealCoveringGroups.theta_auxiliary_rank_eq_of_real_bound
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -35,7 +35,7 @@ tags:
 - abptv
 ---
 
-# The Auxiliary Rank and Signed-Coordinate Cancellation in Theorem 14.2
+# The Auxiliary Rank and Signed-Coordinate Cancellation in ABPTV 14.2
 
 **Definitions.** For every integer $s\geq0$, let
 $$\rho_s=(1/2,3/2,\ldots,s-1/2),$$
@@ -67,7 +67,7 @@ that $m\geq n+2$ and $2\ell\leq n+m$. Let $\nu\in\mathbb C^n$ and
 $\lambda\in\mathbb C^\ell$ satisfy
 $$Q(\lambda)+Q(\rho_{n+m-\ell})=Q(\nu)+Q(\rho_m).$$
 Suppose every real coordinate of $\nu$ has absolute value at most
-$n-1/2$, and every real coordinate of $\lambda$ has absolute value at
+$m-1/2$, and every real coordinate of $\lambda$ has absolute value at
 most $\ell-1/2$. Then $\ell=n$. Consequently $\lambda$ and $\nu$ are
 signed-coordinate equivalent.
 
@@ -75,7 +75,7 @@ signed-coordinate equivalent.
 The square of $s-1/2$ occurs in $Q(\rho_s)$ and cannot occur in
 $Q(\rho_m)$. Some coordinate of $\nu$ therefore equals $s-1/2$ or
 its negative. This coordinate is real and has absolute value exceeding
-$n-1/2$, a contradiction. Thus $n\leq\ell$.
+$m-1/2$, a contradiction. Thus $n\leq\ell$.
 
 Suppose $n<\ell$. From $2\ell\leq n+m$ it follows that $\ell<m$,
 and also $n+m-\ell<m$. The square of $m-1/2$ occurs in $Q(\rho_m)$
@@ -84,21 +84,8 @@ therefore equals $m-1/2$ or its negative. Its absolute value exceeds
 $\ell-1/2$, again a contradiction. Hence $\ell\leq n$, so $\ell=n$.
 Cancel $Q(\rho_m)$ and apply the preceding lemma. $\square$
 
-**Remark (a larger auxiliary rank).** The same argument also proves the
-rank equality under the weaker hypothesis that every real coordinate of
-$\nu$ has absolute value at most $m-1/2$. Indeed, if $\ell<n$, then
-$s>m$, so the forced real coordinate $\pm(s-1/2)$ contradicts this weaker
-bound. The case $n<\ell$ is unchanged. This strengthened assertion is
-`theta_auxiliary_rank_eq_of_real_bound`, an auxiliary lemma in the same
-module. For each fixed finite $\nu$, an integer $m\geq n+2$ satisfying
-the weaker bound exists by the Archimedean property; this is
-`exists_auxiliary_rank_real_bound`. Thus the strengthened form used in the
-current theta proof requires no orthogonal coordinate theorem.
-
-The first lemma is `coordinateSquares_eq_iff` and
-`signedCoordinateEquivalent_of_append`. The original auxiliary-rank lemma
-is `theta_auxiliary_rank_eq`. The strengthened auxiliary declarations
-just described retain their helper role without separate principal markers.
-Cancellation after substitution $\ell=n$ is performed in
-`theorem142_unitarizable_of_lemma148`.
-These finite-coordinate arguments have no representation-theoretic admissions.
+**Remark.** For fixed $\nu$ the set of absolute values of its real
+coordinates is finite. By the Archimedean property one can choose
+$m\geq n+2$ with $m-1/2$ greater than every element of this set.
+Thus only the bound for $\lambda$ requires a representation-theoretic
+argument.

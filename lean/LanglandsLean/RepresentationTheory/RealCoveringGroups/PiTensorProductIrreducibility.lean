@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductIrreducibility
 import Mathlib.LinearAlgebra.PiTensorProduct.Basis
-import Mathlib.Algebra.Group.Submonoid.Finite
 
 /-! # Irreducibility of a finite external tensor product -/
 

@@ -49,8 +49,7 @@ private theorem continuous_laurent_real_eval (p : LaurentPolynomial ℝ) :
 variable (G : Scheme) [G.Over (Spec (CommRingCat.of ℝ))]
   [GrpObj (Scheme.asOver G (Spec (CommRingCat.of ℝ)))]
 
-local instance cocharacterSmoothRealPointsTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
+attribute [local instance] realPointsTopology
 
 /-- The original algebraic cocharacter is continuous on the original real points with their
 regular-function topology.
@@ -70,7 +69,7 @@ theorem continuous_cocharacterRealMap
     change (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
       ((gmRealPoint x ≫ f.hom.hom).left.appTop r) = _
     rw [Over.comp_left, Scheme.Hom.comp_appTop]
-    exact gmRealPoint_appTop_eq_eval x (f.hom.hom.left.appTop r)
+    exact gmPoint_appTop_eq_eval x (f.hom.hom.left.appTop r)
   rw [he]
   exact continuous_laurent_real_eval p
 

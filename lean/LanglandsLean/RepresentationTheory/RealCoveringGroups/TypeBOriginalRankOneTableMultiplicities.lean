@@ -1,9 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRankOneGeometry
-/-! Rank-one compact weights and original contravariant multiplicities.
-
-Full unverified draft. The final original algebraic application constructs the nonlinear full
-turn and the actual quarter-turn Weyl comparison and retains all four compact characters and
-both original inducing signs. -/
+/-! Rank-one compact weights and original contravariant multiplicities. -/
 noncomputable section
 open Representation
 open Langlands.ClassicalAndExceptionalGroups
@@ -11,17 +7,14 @@ open scoped ContDiff Manifold Topology Classical Matrix.Norms.Operator
 namespace Langlands.RealCoveringGroups
 set_option quotPrecheck false
 set_option autoImplicit false
-attribute [local instance] rankOneFDRepRealModule rankOneFDRepScalarTower
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 section OriginalAlgebraicRankOneApplication
 open _root_.AlgebraicGeometry CategoryTheory Opposite LieAlgebra LieModule Matrix
 open _root_.AlgebraicGeometry.Scheme
 open Langlands.AlgebraicGeometry Langlands.Tori
 open scoped CategoryTheory.MonObj Matrix.Norms.Operator
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
-  LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 local notation "ℝₐ" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
 local notation "E[" Y "]" => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
@@ -29,10 +22,7 @@ local notation "I[" Y "]" => 𝓘(ℝ, E[Y])
 local notation "Lie[" Y "]" => GroupLieAlgebra I[Y] (Sℝ ⟶ Grp.X Y)
 variable (G : Grp (Over (Spec (CommRingCat.of ℝ)))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom] [IsKilling ℝ Lie[G]] [LieAlgebra.IsSimple ℝ Lie[G]]
-local instance rankOneAlgebraicApplicationFinite : FiniteDimensional ℝ Lie[G] :=
-  inferInstanceAs (FiniteDimensional ℝ E[G])
-local instance rankOneAlgebraicApplicationTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup I[G] ∞
+attribute [local instance] finiteDimensionalGroupLieAlgebra RealGroupPoints.topologicalGroup
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [ConnectedSpace E]
   [T2Space E] (C : RealCoveringGroup.AlgebraicDoubleCover ((specOver ℝ ℝ) ⟶ G.X) E) (hp :
   IsCoveringMap (C.proj : E → ((specOver ℝ ℝ) ⟶ G.X))) (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut

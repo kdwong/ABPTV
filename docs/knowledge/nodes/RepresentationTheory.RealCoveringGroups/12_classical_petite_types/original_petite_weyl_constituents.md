@@ -93,7 +93,7 @@ $\square$
 `originalCovered_proposition1211_for_normalized_family` were checked on
 21 November 2026. The revised type $B$ deduction,
 `exists_original_typeB_petiteWeylConstituents`, derives the equality directly
-from Lemma 12.10 and retains the Weyl identification determined by the
+from [Lemma 12.10](https://doi.org/10.1090/S0894-0347-06-00530-3) and retains the Weyl identification determined by the
 original quarter turns. On 26 November 2026, the full Lean build passed.
 The types and selected defining expressions of 23 declarations agree by
 definitional equality with their preserved originals; these declarations

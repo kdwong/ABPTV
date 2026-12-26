@@ -11,17 +11,10 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
-local instance actualCorootPosOver (A : Grp (Over S)) : A.X.left.Over S := ⟨A.X.hom⟩
-local instance actualCorootPosGrp (A : Grp (Over S)) : GrpObj (A.X.left.asOver S) := A.grp
-local instance actualCorootPosTopology (A : Grp (Over S)) : TopologicalSpace (pt ⟶ A.X) := realPointsTopology A.X.left
-local instance actualCorootPosCharts (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)] :
-    ChartedSpace (Model A) (pt ⟶ A.X) := realPointsChartedSpace A.X.left
-local instance actualCorootPosLie (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)] :
-    LieGroup (Chart A) ∞ (pt ⟶ A.X) := realPoints_lieGroup A.X.left
-local instance actualCorootPosComm (A : Grp (Over S)) [IsCommMonObj A.X] : CommGroup (CocharacterGroup R A) :=
-  inferInstanceAs (CommGroup (𝔾ₘ R ⟶ A))
-local instance actualCorootPosTopGroup (A : Grp (Over S)) [IsAffine A.X.left] :
-    IsTopologicalGroup (pt ⟶ A.X) := realPoints_isTopologicalGroup (G := A.X.left)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
+attribute [local instance] actualCocharDiffComm
+attribute [local instance] RealGroupPoints.topologicalGroup
 /-- A linear equivalence detecting a spanning family proves the original
 family spans, without assuming the conclusion on the original space. -/
 theorem span_eq_top_of_equiv_spanning_family

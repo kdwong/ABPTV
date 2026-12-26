@@ -254,6 +254,10 @@ theorem map_bilinearStabilizerGenericMatrix_point
   exact congrArg (stabilizerQuotientPoints A J p).ofConv
     (CommHopfAlgCat.mkQuotient_apply H I (X i j)).symm
 
+/-- The matrix of a point of the bilinear stabilizer determines the point.
+
+Blueprint: classical_and_exceptional_groups.bilinear_stabilizer_scheme
+-/
 theorem injective_bilinearStabilizerMatrixPointHom :
     Function.Injective (bilinearStabilizerMatrixPointHom A J) :=
   (pointsMulEquiv (R := R) (A := A) n).injective.comp

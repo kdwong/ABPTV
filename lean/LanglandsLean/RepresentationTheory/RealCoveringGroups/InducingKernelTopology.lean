@@ -64,48 +64,4 @@ theorem exists_homeomorph_ker_comp_of_section
     continuous_invFun := hg }
   exact ⟨e, (fun _ ↦ rfl), (fun _ ↦ rfl)⟩
 
-private theorem simplyConnectedSpace_prod
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [SimplyConnectedSpace X] [SimplyConnectedSpace Y] : SimplyConnectedSpace (X × Y) := by
-  apply simply_connected_iff_paths_homotopic'.mpr
-  refine ⟨inferInstance, ?_⟩
-  intro x y p q
-  obtain ⟨F⟩ := SimplyConnectedSpace.paths_homotopic
-    (p.map continuous_fst) (q.map continuous_fst)
-  obtain ⟨G⟩ := SimplyConnectedSpace.paths_homotopic
-    (p.map continuous_snd) (q.map continuous_snd)
-  exact ⟨{
-    toFun := fun z ↦ (F z, G z)
-    continuous_toFun := F.continuous.prodMk G.continuous
-    map_zero_left := fun t ↦ Prod.ext (F.map_zero_left t) (G.map_zero_left t)
-    map_one_left := fun t ↦ Prod.ext (F.map_one_left t) (G.map_one_left t)
-    prop' := fun t u hu ↦ Prod.ext (F.prop' t u hu) (G.prop' t u hu) }⟩
-
-/-- Simple connectedness of the two original kernels proves simple
-connectedness of the actual composite inducing kernel.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem simplyConnectedSpace_ker_comp_of_section
-    (q : B →* T) (hq : Continuous q) (s : T →* B) (hs : Continuous s)
-    (hqs : ∀ a, q (s a) = a) (m : T →* M)
-    [SimplyConnectedSpace m.ker] [SimplyConnectedSpace q.ker] :
-    SimplyConnectedSpace (m.comp q).ker := by
-  obtain ⟨e, _⟩ := exists_homeomorph_ker_comp_of_section q hq s hs hqs m
-  let : SimplyConnectedSpace (m.ker × q.ker) := simplyConnectedSpace_prod
-  exact e.toHomotopyEquiv.simplyConnectedSpace
-
-/-- Local path connectedness of the two original kernels is inherited by
-the actual composite inducing kernel.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem locallyPathConnectedSpace_ker_comp_of_section
-    (q : B →* T) (hq : Continuous q) (s : T →* B) (hs : Continuous s)
-    (hqs : ∀ a, q (s a) = a) (m : T →* M)
-    [LocallyPathConnectedSpace m.ker] [LocallyPathConnectedSpace q.ker] :
-    LocallyPathConnectedSpace (m.comp q).ker := by
-  obtain ⟨e, _⟩ := exists_homeomorph_ker_comp_of_section q hq s hs hqs m
-  exact e.isOpenEmbedding.locallyPathConnectedSpace
-
 end Langlands.RealCoveringGroups

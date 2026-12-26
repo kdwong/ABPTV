@@ -69,11 +69,7 @@ variable [TopologicalSpace K] [Module ℝ V] [IsScalarTower ℝ ℂ V]
   [TopologicalSpace C] {I : ModelWithCorners ℝ E C} [ChartedSpace C H]
   [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
 
-local instance (S : Submodule (jointActionAlgebra ρ σ) V) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ σ) (M := V) S
-
-local instance (P : Submodule (jointActionAlgebra (ρ.comp H.subtype) σ) V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra (ρ.comp H.subtype) σ) (M := V) P
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 local notation "A" => jointActionAlgebra ρ σ
 local notation "R" => jointActionAlgebra (ρ.comp H.subtype) σ
@@ -185,65 +181,5 @@ theorem exists_equiv_spherical_subquotient_restriction
     (⟨σ X, Algebra.subset_adjoin (Or.inr ⟨X, rfl⟩)⟩ : R) v
 
 end Restriction
-
-end Langlands.RealCoveringGroups
-
-namespace Langlands.RealCoveringGroups
-
-open scoped TensorProduct
-
-attribute [local instance 100] LieRing.ofAssociativeRing
-
-variable {K L V U : Type*} [Group K] [TopologicalSpace K] [LieRing L] [LieAlgebra ℝ L]
-  [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]
-  (ρ : Representation ℂ K V) (d : (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ Module.End ℂ V)
-  (H : Subgroup K) [H.Normal] [H.FiniteIndex]
-  {E C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace C] {I : ModelWithCorners ℝ E C} [ChartedSpace C H]
-  [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
-
-local instance (W : Type*) [AddCommGroup W] [Module ℂ W] : Module ℝ W :=
-  Module.restrictScalars ℝ ℂ W
-local instance (W : Type*) [AddCommGroup W] [Module ℂ W] : IsScalarTower ℝ ℂ W :=
-  IsScalarTower.restrictScalars ℝ ℂ W
-
-local instance (S : Submodule (jointActionAlgebra ρ d) V) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ d) (M := V) S
-local instance (P : Submodule (jointActionAlgebra (ρ.comp H.subtype) d) V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra (ρ.comp H.subtype) d) (M := V) P
-
-local notation "A" => jointActionAlgebra ρ d
-local notation "R" => jointActionAlgebra (ρ.comp H.subtype) d
-local notation "κ" => jointActionCompactHom ρ d
-local notation "κ₀" => jointActionCompactHom (ρ.comp H.subtype) d
-
-set_option maxHeartbeats 1600000 in
-/-- Unitarizability of the distinguished constituent is equivalent to
-unitarizability of a simple spherical subquotient of the restricted ambient
-representation, under the original covariance and fixed-space hypotheses.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem isUnitarizableDistinguishedConstituent_iff_spherical_subquotient
-    (adj : K → L →ₗ[ℝ] L)
-    (hcov : ∀ k X v, ρ k (d X v) =
-      d (TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) (adj k) X) (ρ k v))
-    (hρ : IsSmoothLocallyFinite (I := I) (ρ.comp H.subtype))
-    (hdim : Module.finrank ℂ (Representation.invariants (ρ.comp H.subtype)) = 1)
-    (μ : Representation ℂ K U) (hμ : ∀ (k : H) u, μ k u = u)
-    (hD : HasDistinguishedJointTypeSubquotient μ ρ d)
-    (S : Submodule A V) (T : Submodule A S) (hS : IsSimpleModule A (S ⧸ T))
-    (f : μ.IntertwiningMap (algebraActionRepresentation κ (S ⧸ T))) (hf : f ≠ 0)
-    (P : Submodule R V) (N : Submodule R P) (hP : IsSimpleModule R (P ⧸ N))
-    (w : Representation.invariants (algebraActionRepresentation κ₀ (P ⧸ N))) (hw : w ≠ 0) :
-    IsUnitarizableDistinguishedConstituent ρ d μ ↔
-      IsUnitarizableJointAction (ρ.comp H.subtype) d (P ⧸ N) := by
-  obtain ⟨_, _, hU⟩ := distinguished_subquotient_restriction ρ d H adj hcov hρ hdim
-    μ hμ hD S T hS f hf
-  obtain ⟨e, he⟩ := exists_equiv_spherical_subquotient_restriction ρ d H
-    (fun k ↦ TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) (adj k)) hcov hρ hdim
-    μ hμ S T hS f hf P N hP w hw
-  exact hU.trans (isUnitarizable_iff_of_intertwining_equiv e
-    (fun X v ↦ he (1 ⊗ₜ[ℝ] X) v))
 
 end Langlands.RealCoveringGroups

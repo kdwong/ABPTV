@@ -26,7 +26,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootIntegration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RepresentationCurveDifferential
   declarations:
   - Langlands.RealCoveringGroups.hasDerivAt_oneParameter_algebra
@@ -41,7 +40,6 @@ lean:
   - Langlands.RealCoveringGroups.smoothRepresentation_universalRotation_eq_exp
   - Langlands.RealCoveringGroups.universalRankOneHom_two_pi_eq_one_of_faithful
   - Langlands.RealCoveringGroups.existsUnique_rankOneHom_of_faithful
-  - Langlands.RealCoveringGroups.exists_derived_cartan_root_rankOneHom
 ---
 
 # Integration of rank-one Lie homomorphisms into a linear Lie group
@@ -136,3 +134,5 @@ identity in the target group is an assumption. Constructing the faithful
 smooth representation of the original algebraic group, deducing the
 derived-Cartan hypotheses, and the algebraic coroot comparison remain
 separate obligations of the full root-rotation theorem.
+
+The earlier Lean edition contains supporting arguments in [`ReductiveRootIntegration.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ReductiveRootIntegration.lean#L109).

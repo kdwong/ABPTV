@@ -17,15 +17,8 @@ variable (G : Scheme) [G.Over (Spec R)] [IsAlgebraicGroup G (Spec R)]
   [Smooth (G ↘ Spec R)]
 
 local instance algebraicAdjointDifferentialAffine : IsAffine G := isAffine_of_isAffineHom (G ↘ Spec R)
-local instance algebraicAdjointDifferentialTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
-local instance algebraicAdjointDifferentialCharts :
-    ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) :=
-  realPointsChartedSpace G
-local instance algebraicAdjointDifferentialLieGroup :
-    LieGroup 𝓘(ℝ, Fin (realPointsDimension G) → ℝ) ∞ (points ℝ G ℝ) :=
-  realPoints_lieGroup G
-local instance algebraicAdjointDifferentialT2 : T2Space (points ℝ G ℝ) := realPoints_t2Space G
+attribute [local instance] realPointsTopology realPointsChartedSpace realPoints_lieGroup
+  realPoints_t2Space
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 local notation "LG" => GroupLieAlgebra IG (points ℝ G ℝ)

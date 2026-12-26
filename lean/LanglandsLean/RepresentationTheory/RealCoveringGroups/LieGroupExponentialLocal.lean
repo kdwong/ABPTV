@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-import LieGroups.ExponentialLocalChart
 
 /-! # The local exponential and the centralizer of an exponential line -/
 
@@ -13,15 +12,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
   [BoundarylessManifold I G] [T2Space G]
-
-/-- The two exponential constructions agree by uniqueness of the smooth
-one-parameter subgroup with the given tangent.
-
-Blueprint: unitary_shimura.maximal_compact_rotation_subgroup
--/
-theorem lieGroupExp_eq_lieExp (X : GroupLieAlgebra I G) :
-    lieGroupExp (I := I) X = LieGroups.lieExp X := by
-  exact lieGroupExp_eq_oneParameterCurve_one X
 
 /-- The exponential restricts to a homeomorphism of open neighborhoods of
 zero and the identity.
@@ -44,7 +34,7 @@ theorem exists_lieGroupExp_localHomeomorph [FiniteDimensional ℝ E] :
     have hx := hψ hX
     change LieGroups.lieExp (e.symm (e X)) = ψ (e X) at hx
     change lieGroupExp (I := I) X = ψ (e X)
-    simpa only [e.symm_apply_apply, lieGroupExp_eq_lieExp] using hx
+    simpa only [e.symm_apply_apply, lieGroupExp] using hx
 
 attribute [local instance] LieRing.ofAssociativeRing
 

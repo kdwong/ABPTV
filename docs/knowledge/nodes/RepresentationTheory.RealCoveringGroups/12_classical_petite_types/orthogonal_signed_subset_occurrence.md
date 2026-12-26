@@ -25,7 +25,6 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.exists_typeBExteriorTensorSphericalEmbedding
   - Langlands.RealCoveringGroups.exists_typeDExteriorTensorSphericalEmbedding
-  - Langlands.RealCoveringGroups.exists_typeDMiddleExteriorTensorSphericalEmbedding
   - Langlands.RealCoveringGroups.exists_typeBCompactSignedRealization
   - Langlands.RealCoveringGroups.exists_typeDCompactSignedRealization
 verification:
@@ -45,3 +44,5 @@ In type $D_n$, the map from fixed vectors to the coefficients of the diagonal te
 **Corollary.** Fix a family of compact Lie algebra elements, each of which is the tangent of a standard paired or doubled orthogonal rotation up to sign. Each irreducible signed class in the proposition embeds in the spherical multiplicity of a smooth irreducible representation of the compact product of level at most two for the given family.
 
 **Proof.** The [[node:unitary_shimura.orthogonal_exterior_tensor_level|exterior tensor level bound]] applies to the tensor that contains the given class in its spherical multiplicity. The [[node:unitary_shimura.spherical_petite_realization|compact summand comparison]] gives a smooth irreducible compact summand with an embedding of that class in its spherical multiplicity. The summand inherits the level bound. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalSignedSubsetOccurrence.lean#L219) includes supplementary proofs for this entry.

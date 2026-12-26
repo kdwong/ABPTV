@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorCommonEigenvector
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
-import Mathlib.RepresentationTheory.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 
 /-! # Root-pair sign containment in an external tensor product -/
 
@@ -36,8 +35,8 @@ theorem containsRootPairSign_externalTensor_left_iff {i j : ι} {s t : κ}
     (hi : p (weylGroup.ofIdx P i) = (weylGroup.ofIdx Q s, 1))
     (hj : p (weylGroup.ofIdx P j) = (weylGroup.ofIdx Q t, 1)) :
     ContainsRootPairSign P τ i j ↔ ContainsRootPairSign Q ρ s t := by
-  rw [containsRootPairSign_iff_exists_negative_eigenvector,
-    containsRootPairSign_iff_exists_negative_eigenvector]
+  rw [containsRootPairSign_iff_exists_eigenvector,
+    containsRootPairSign_iff_exists_eigenvector]
   have hop (a : ι) (b : κ) (h : p (weylGroup.ofIdx P a) = (weylGroup.ofIdx Q b, 1)) :
       τ (weylGroup.ofIdx P a) =
         TensorProduct.map (ρ (weylGroup.ofIdx Q b)) (LinearMap.id : V →ₗ[ℂ] V) := by
@@ -84,8 +83,8 @@ theorem containsRootPairSign_externalTensor_right_iff {i j : ι} {s t : κ}
   have he (g : P.weylGroup) (x : U ⊗[ℂ] V) : τ' g (e x) = e (τ g x) :=
     TensorProduct.map_comm (σ (p g).2) (ρ (p g).1) x
   have h : ContainsRootPairSign P τ i j ↔ ContainsRootPairSign P τ' i j := by
-    rw [containsRootPairSign_iff_exists_negative_eigenvector,
-      containsRootPairSign_iff_exists_negative_eigenvector]
+    rw [containsRootPairSign_iff_exists_eigenvector,
+      containsRootPairSign_iff_exists_eigenvector]
     constructor
     · rintro ⟨x, hx, hxi, hxj⟩
       exact ⟨e x, fun h₀ ↦ hx (e.injective (h₀.trans e.map_zero.symm)),

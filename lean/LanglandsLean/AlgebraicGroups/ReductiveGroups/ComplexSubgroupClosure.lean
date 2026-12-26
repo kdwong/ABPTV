@@ -1,3 +1,4 @@
+import LanglandsLean.AlgebraicGroups.ReductiveGroups.RationalSubgroupClosure
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.GeometricSubgroups
 import Mathlib.AlgebraicGeometry.Group.Smooth
 import LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup
@@ -115,26 +116,12 @@ theorem tensorProduct_isReduced
     [CommRing A] [CommRing B] [Algebra K A] [Algebra K B]
     [Algebra.FiniteType K A] [IsReduced A] [IsReduced B] :
     IsReduced (A ⊗[K] B) := by
-  classical
-  let b := Module.Free.chooseBasis K B
-  let e := TensorProduct.equivFinsuppOfBasisRight (M := A) b
   constructor
   intro x hx
-  apply e.injective
-  ext i
-  simp only [map_zero, Finsupp.zero_apply]
-  apply eq_zero_of_forall_algHom (K := K)
+  apply Langlands.ReductiveGroups.tensor_eq_zero_of_separating_evaluations
+    (fun f : A →ₐ[K] K ↦ f) (eq_zero_of_forall_algHom (K := K))
   intro f
-  let g : A ⊗[K] B →ₐ[K] B := (Algebra.TensorProduct.lid K B).toAlgHom.comp
-    (Algebra.TensorProduct.map f (AlgHom.id K B))
-  have hg : g x = 0 := (hx.map g).eq_zero
-  have hc (y : A ⊗[K] B) : f (e y i) = b.repr (g y) i := by
-    induction y using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a c =>
-      simp [e, g, mul_comm]
-    | add y z hy hz => simpa using congrArg₂ (· + ·) hy hz
-  rw [hc, hg, map_zero, Finsupp.zero_apply]
+  exact (hx.map (Langlands.ReductiveGroups.evalLeft f)).eq_zero
 
 end Langlands.AlgebraicGeometry.ReducedTensor
 
@@ -175,30 +162,7 @@ open scoped TensorProduct
 
 namespace Langlands.AlgebraicGeometry.TensorIdempotentDescent
 
-def eval {K A B : Type*} [Field K] [CommRing A] [CommRing B]
-    [Algebra K A] [Algebra K B] (f : A →ₐ[K] K) : A ⊗[K] B →ₐ[K] B :=
-  (Algebra.TensorProduct.lid K B).toAlgHom.comp
-    (Algebra.TensorProduct.map f (AlgHom.id K B))
-
-theorem tensor_eq_zero_of_forall_eval
-    {K A B : Type*} [Field K] [IsAlgClosed K]
-    [CommRing A] [CommRing B] [Algebra K A] [Algebra K B]
-    [Algebra.FiniteType K A] [IsReduced A]
-    (x : A ⊗[K] B) (hx : ∀ f : A →ₐ[K] K, eval f x = 0) : x = 0 := by
-  classical
-  let b := Module.Free.chooseBasis K B
-  let e := TensorProduct.equivFinsuppOfBasisRight (M := A) b
-  apply e.injective
-  ext i
-  simp only [map_zero, Finsupp.zero_apply]
-  apply Langlands.AlgebraicGeometry.ReducedTensor.eq_zero_of_forall_algHom (K := K)
-  intro f
-  have hc (y : A ⊗[K] B) : f (e y i) = b.repr (eval f y) i := by
-    induction y using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a c => simp [e, eval, mul_comm]
-    | add y z hy hz => simpa using congrArg₂ (· + ·) hy hz
-  rw [hc, hx, map_zero, Finsupp.zero_apply]
+open Langlands.ReductiveGroups (evalLeft tensor_eq_zero_of_separating_evaluations)
 
 theorem exists_eq_tmul_one_of_isIdempotentElem
     {K A B : Type*} [Field K] [IsAlgClosed K]
@@ -209,20 +173,21 @@ theorem exists_eq_tmul_one_of_isIdempotentElem
   classical
   obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one K (one_ne_zero : (1 : B) ≠ 0)
   let p : A ⊗[K] B →ₗ[K] A := (TensorProduct.rid K A).toLinearMap.comp (l.lTensor A)
-  have hp (f : A →ₐ[K] K) (y : A ⊗[K] B) : f (p y) = l (eval f y) := by
+  have hp (f : A →ₐ[K] K) (y : A ⊗[K] B) : f (p y) = l (evalLeft f y) := by
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [p, eval, mul_comm]
+    | tmul a b => simp [p, evalLeft, mul_comm]
     | add y z hy hz => simpa using congrArg₂ (· + ·) hy hz
   have heq : x = p x ⊗ₜ[K] (1 : B) := by
     apply sub_eq_zero.mp
-    apply tensor_eq_zero_of_forall_eval (K := K)
+    apply tensor_eq_zero_of_separating_evaluations (fun f : A →ₐ[K] K ↦ f)
+      (ReducedTensor.eq_zero_of_forall_algHom (K := K))
     intro f
     rw [map_sub]
-    have hv : eval f x = 0 ∨ eval f x = 1 :=
-      IsIdempotentElem.iff_eq_zero_or_one.mp (hx.map (eval f))
-    have ht : eval f (p x ⊗ₜ[K] (1 : B)) = algebraMap K B (f (p x)) := by
-      simp [eval, Algebra.smul_def]
+    have hv : evalLeft f x = 0 ∨ evalLeft f x = 1 :=
+      IsIdempotentElem.iff_eq_zero_or_one.mp (hx.map (evalLeft f))
+    have ht : evalLeft f (p x ⊗ₜ[K] (1 : B)) = algebraMap K B (f (p x)) := by
+      simp [evalLeft, Algebra.smul_def]
     rw [ht, hp]
     rcases hv with h | h <;> simp [h, hl]
   refine ⟨p x, ?_, heq⟩
@@ -231,8 +196,8 @@ theorem exists_eq_tmul_one_of_isIdempotentElem
   apply Langlands.AlgebraicGeometry.ReducedTensor.eq_zero_of_forall_algHom (K := K)
   intro f
   simp only [map_sub, map_mul, hp]
-  have hv : eval f x = 0 ∨ eval f x = 1 :=
-    IsIdempotentElem.iff_eq_zero_or_one.mp (hx.map (eval f))
+  have hv : evalLeft f x = 0 ∨ evalLeft f x = 1 :=
+    IsIdempotentElem.iff_eq_zero_or_one.mp (hx.map (evalLeft f))
   rcases hv with h | h <;> simp [h, hl]
 
 end Langlands.AlgebraicGeometry.TensorIdempotentDescent

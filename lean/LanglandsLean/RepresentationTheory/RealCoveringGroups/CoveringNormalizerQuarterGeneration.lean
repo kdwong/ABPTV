@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerWeylReflectionComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerCorrespondence
 

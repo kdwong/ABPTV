@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCoveredSeriesTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanConjugateConstituents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitSeriesTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 
 /-! # The chosen genuine Cartan coefficient on a simple Levi factor -/
 
@@ -30,12 +28,7 @@ def doubleCoverPullbackPreimageToAmbient
       rw [← x.val.property]
       exact x.property)
 
-
-local instance leviGenuineSeries_finiteDimensional {F H : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [Group H] [TopologicalSpace H] [ChartedSpace F H] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, F) H) :=
-  inferInstanceAs (FiniteDimensional ℝ F)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 section PullbackConjugation
 
@@ -96,6 +89,8 @@ has the same unitarizability for any two irreducible constituents of the
 pullback of the ambient Cartan coefficient. Both compact extensions have
 level at most one half. Conjugation by the ambient Cartan acts on the
 original factor and preserves or reverses each projected root rotation.
+The map to the ambient group may be written using either projection
+from the pullback, since the two composites agree.
 
 Blueprint: unitary_shimura.imaginary_levi_cartan
 -/
@@ -111,23 +106,24 @@ theorem doubleCoverPullback_distinguished_unitarizable_iff_of_cartan_constituent
     [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
     [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedSpace ℝ W]
     [IsScalarTower ℝ ℂ W] [Module.Finite ℂ W]
-    (B K : Subgroup G) [Finite ((B ⊓ K).comap q)]
-    [ChartedSpace Fₖ (K.comap q)] [LieGroup 𝓘(ℝ, Fₖ) ∞ (K.comap q)]
+    (p : P →* G) (hp : p = q)
+    (B K : Subgroup G) [Finite ((B ⊓ K).comap p)]
+    [ChartedSpace Fₖ (K.comap p)] [LieGroup 𝓘(ℝ, Fₖ) ∞ (K.comap p)]
     (hlift : ∀ x : C.preimage (B ⊓ K), ∃ b : H ≃ₜ* H, ∀ y,
       f (b y) = C.proj (x : X) * f y * (C.proj (x : X))⁻¹)
-    (m : B.comap q →* (B ⊓ K).comap q) [ConnectedSpace m.ker] (hm : Continuous m)
+    (m : B.comap p →* (B ⊓ K).comap p) [ConnectedSpace m.ker] (hm : Continuous m)
     (hret : m.comp (Subgroup.inclusion (Subgroup.comap_mono inf_le_left)) =
-      MonoidHom.id ((B ⊓ K).comap q))
-    (ℓ : B.comap q →* Multiplicative A) (ℓ₀ : B →* Multiplicative A₀)
+      MonoidHom.id ((B ⊓ K).comap p))
+    (ℓ : B.comap p →* Multiplicative A) (ℓ₀ : B →* Multiplicative A₀)
     (d : A →ₗ[ℝ] A₀) (hd : Function.Injective d)
-    (hlog : ∀ x, d (ℓ x).toAdd = (ℓ₀ ((q).subgroupComap B x)).toAdd)
+    (hlog : ∀ x, d (ℓ x).toAdd = (ℓ₀ (p.subgroupComap B x)).toAdd)
     (ρ : Representation ℂ (C.preimage (B ⊓ K)) U) [Representation.IsIrreducible ρ]
-    (τ : Representation ℂ ((B ⊓ K).comap q) V) [Representation.IsIrreducible τ]
-    (σ : Representation ℂ ((B ⊓ K).comap q) W) [Representation.IsIrreducible σ]
-    (μ : Representation ℂ (K.comap q) V) (η : Representation ℂ (K.comap q) W)
+    (τ : Representation ℂ ((B ⊓ K).comap p) V) [Representation.IsIrreducible τ]
+    (σ : Representation ℂ ((B ⊓ K).comap p) W) [Representation.IsIrreducible σ]
+    (μ : Representation ℂ (K.comap p) V) (η : Representation ℂ (K.comap p) W)
     (hμ : IsSmoothFiniteRepresentation (I := 𝓘(ℝ, Fₖ)) inferInstance μ)
     (hη : IsSmoothFiniteRepresentation (I := 𝓘(ℝ, Fₖ)) inferInstance η)
-    (rot : J → ℝ → K.comap q)
+    (rot : J → ℝ → K.comap p)
     (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Fₖ) ∞ (rot i))
     (h₀ : ∀ i, rot i 0 = 1)
     (hmul : ∀ i t z, rot i (t + z) = rot i t * rot i z)
@@ -138,14 +134,19 @@ theorem doubleCoverPullback_distinguished_unitarizable_iff_of_cartan_constituent
     (hηlevel : HasRepresentationLevelAtMost inferInstance η hη
       (fun i ↦ rootCompactGenerator (I := 𝓘(ℝ, Fₖ)) (rot i) (h₀ i)) (1 / 2))
     (hrot : ∀ (x : C.preimage (B ⊓ K)) i,
-      (∀ t, (C.proj (x : X))⁻¹ * q (rot i t) * C.proj (x : X) = q (rot i t)) ∨
-        (∀ t, (C.proj (x : X))⁻¹ * q (rot i t) * C.proj (x : X) = q (rot i (-t))))
-    (endM : J → (B ⊓ K).comap q)
+      (∀ t, (C.proj (x : X))⁻¹ * p (rot i t) * C.proj (x : X) = p (rot i t)) ∨
+        (∀ t, (C.proj (x : X))⁻¹ * p (rot i t) * C.proj (x : X) = p (rot i (-t))))
+    (endM : J → (B ⊓ K).comap p)
     (roots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ) :
-    let iM : (B ⊓ K).comap q →* K.comap q := Subgroup.inclusion (Subgroup.comap_mono inf_le_right)
-    let jM := (doubleCoverPullbackToTotal C f).subgroupComap (C.preimage (B ⊓ K))
-    let R := normalizedPrincipalSeries 𝓘(ℝ, F) (B.comap q) (K.comap q) m ℓ τ roots ν
-    let S := normalizedPrincipalSeries 𝓘(ℝ, F) (B.comap q) (K.comap q) m ℓ σ roots ν
+    let iM : (B ⊓ K).comap p →* K.comap p := Subgroup.inclusion (Subgroup.comap_mono inf_le_right)
+    let jM : (B ⊓ K).comap p →* C.preimage (B ⊓ K) :=
+      ((doubleCoverPullbackToTotal C f).comp ((B ⊓ K).comap p).subtype).codRestrict _
+        (fun x ↦ by
+          change (C.proj.comp (doubleCoverPullbackToTotal C f)) x.val ∈ B ⊓ K
+          rw [← hp]
+          exact x.property)
+    let R := normalizedPrincipalSeries 𝓘(ℝ, F) (B.comap p) (K.comap p) m ℓ τ roots ν
+    let S := normalizedPrincipalSeries 𝓘(ℝ, F) (B.comap p) (K.comap p) m ℓ σ roots ν
     let : AddCommGroup R.toSubmodule := Submodule.addCommGroup (R := ℂ) R.toSubmodule
     let : AddCommGroup S.toSubmodule := Submodule.addCommGroup (R := ℂ) S.toSubmodule
     (∀ i, iM (endM i) = rot i Real.pi) →
@@ -153,9 +154,10 @@ theorem doubleCoverPullback_distinguished_unitarizable_iff_of_cartan_constituent
     (∃ i : Representation.IntertwiningMap τ (ρ.comp jM), Function.Injective i) →
     (∃ i : Representation.IntertwiningMap σ (ρ.comp jM), Function.Injective i) →
     (IsUnitarizableDistinguishedConstituent R.toRepresentation
-      (normalizedPrincipalSeriesLieAction 𝓘(ℝ, F) (B.comap q) (K.comap q) m ℓ τ roots ν) μ ↔
+      (normalizedPrincipalSeriesLieAction 𝓘(ℝ, F) (B.comap p) (K.comap p) m ℓ τ roots ν) μ ↔
     IsUnitarizableDistinguishedConstituent S.toRepresentation
-      (normalizedPrincipalSeriesLieAction 𝓘(ℝ, F) (B.comap q) (K.comap q) m ℓ σ roots ν) η) := by
+      (normalizedPrincipalSeriesLieAction 𝓘(ℝ, F) (B.comap p) (K.comap p) m ℓ σ roots ν) η) := by
+  subst p
   classical
   intro iM jM R S addR addS hend hτ hσ ⟨v, hv⟩ ⟨w, hw⟩
   choose b hb using hlift

@@ -26,22 +26,17 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimultaneousCayleyCartan
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryCorootConjugacy
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootStrings
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootRankTwo
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactShortRootPlane
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointConjugacy
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredImaginaryCorootConjugacy
   declarations:
-    - Langlands.RealCoveringGroups.weight_abs_le_iff_highestWeight_le
-    - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_highestWeight_le
-    - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_highestWeight_le_of_signed_spectrum
     - Langlands.RealCoveringGroups.spectralBound_iff_of_subrepresentation_and_signed_translates
     - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_of_signed_component_rotations
     - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_of_normalized_compact_constituent
     - Langlands.RealCoveringGroups.exists_lieEquiv_cayley_of_sl2Triple
     - Langlands.RealCoveringGroups.exists_lieEquiv_cayley_of_commuting_sl2Triples
-    - Langlands.RealCoveringGroups.exists_sl2_cayley_conjugation
-    - Langlands.RealCoveringGroups.exists_sl2_unitary_conjugation
     - Langlands.RealCoveringGroups.isCartanSubalgebra_map_lieEquiv
     - Langlands.RealCoveringGroups.exists_rootEquiv_of_complexCartan_map
     - Langlands.RealCoveringGroups.exists_root_detected_by_compact_eigenvector
@@ -52,7 +47,6 @@ lean:
     - Langlands.RealCoveringGroups.noncompact_imaginary_root_of_compact_short_and_noncompact_long
     - Langlands.RealCoveringGroups.exists_transported_root_of_sl2Triple
     - Langlands.RealCoveringGroups.root_isImaginary_and_noncompact_of_neg_eigenvector
-    - Langlands.RealCoveringGroups.exists_noncompact_imaginaryCoroot_of_cayley
     - Langlands.RealCoveringGroups.eigenspace_ad_coroot_two_eq_rootSpace_of_maximal_length
     - Langlands.RealCoveringGroups.isKilling_complexification
     - Langlands.RealCoveringGroups.complexifiedLieSubalgebra
@@ -65,11 +59,11 @@ lean:
     - Langlands.RealCoveringGroups.complexificationLieEquiv_commutes
     - Langlands.RealCoveringGroups.exists_real_root_of_cayleyCartan_root
     - Langlands.RealCoveringGroups.exists_complexified_root_of_sl2Triple
-    - Langlands.RealCoveringGroups.exists_noncompact_imaginaryCoroot_of_real_cayley
     - Langlands.RealCoveringGroups.exists_real_sl2Triple_of_conjugate_complex_sl2Triple
     - Langlands.RealCoveringGroups.exists_real_smul_of_complex_ad_eigenspace
     - Langlands.RealCoveringGroups.conjugate_parts_mem_opposite_rootSpace
     - Langlands.RealCoveringGroups.exists_normalized_conjugate_root_triple
+    - Langlands.RealCoveringGroups.exists_normalized_conjugate_root_triple_of_sign
     - Langlands.RealCoveringGroups.exists_real_sl2Triple_of_maximal_noncompact_imaginaryCoroot
     - Langlands.RealCoveringGroups.exists_cayleyCartan_rootEquiv_preserves_length
     - Langlands.RealCoveringGroups.exists_cayley_realCartan_of_stronglyOrthogonal
@@ -80,11 +74,9 @@ lean:
     - Langlands.RealCoveringGroups.exists_cayley_realCartan_with_imaginary_root_coordinates
     - Langlands.RealCoveringGroups.exists_cayley_realCartan_fixes_commonRootKernel
     - Langlands.RealCoveringGroups.centralizes_commonRootKernel_of_cayley
-    - Langlands.RealCoveringGroups.exists_fundamentalCartan_of_normalized_split_roots
+    - Langlands.RealCoveringGroups.centralizes_fixedPart_iff_mem_of_spanning_family
+    - Langlands.RealCoveringGroups.centralizes_fixedPart_iff_mem_of_fixed_cartan
     - Langlands.RealCoveringGroups.exists_fundamentalCartan_with_prescribed_maximal_root
-    - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_maximal_noncompact_coroot
-    - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_maximal_split_generator
-    - Langlands.RealCoveringGroups.exists_stronglyOrthogonal_long_pair_of_double_rootLength
     - Langlands.RealCoveringGroups.exists_normalized_short_string_brackets
     - Langlands.RealCoveringGroups.exists_brackets_normalizedShortGenerators
     - Langlands.RealCoveringGroups.exists_short_string_of_half_sum_orthogonal_long_roots
@@ -103,11 +95,7 @@ lean:
     - Langlands.RealCoveringGroups.exists_brackets_normalizedShortGenerators_both
     - Langlands.RealCoveringGroups.exists_fixed_eigenvector_of_normalizedShortGenerators
     - Langlands.RealCoveringGroups.normalizedRootGenerator_centralizes_orthogonal_plane_complement
-    - Langlands.RealCoveringGroups.exists_fixed_eigenvector_centralizing_commonRootKernel_of_cayley
     - Langlands.RealCoveringGroups.exists_lieAdjoint_maps_selfCentralizing_subalgebras
-    - Langlands.RealCoveringGroups.exists_compactIdentity_maps_fundamentalCartan
-    - Langlands.RealCoveringGroups.exists_compactIdentity_adjoint_eq_half_bracket_of_square
-    - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_short_generator_to_signed_long_sum
     - Langlands.RealCoveringGroups.centralizes_fixedPart_iff_mem_of_selfCentralizing_fixedPart
     - Langlands.RealCoveringGroups.exists_preimageIdentity_maps_fundamentalCartan
     - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_maximal_split_generator
@@ -1254,3 +1242,7 @@ one-dimensional. Sign uniqueness of normalized root triples therefore
 identifies its compact generator with \(Z_\alpha\) or
 \(-Z_\alpha\) for some root \(\alpha\). Complex linearity
 of the adjoint action gives the asserted equality. \(\square\)
+
+The earlier Lean edition contains supporting arguments in [`ImaginaryCorootConjugacy.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryCorootConjugacy.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/02_compact_types/highest_weight_spectral_comparison.md) includes supplementary proofs for this entry.

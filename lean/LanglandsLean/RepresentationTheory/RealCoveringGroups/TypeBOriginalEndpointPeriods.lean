@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLieAction
 import LanglandsLean.AlgebraicGroups.RootData.RecognizeTypeBRootSet
 import LanglandsLean.AlgebraicGroups.RootData.ClassifiedRootLengths
 
@@ -15,11 +14,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -30,7 +26,7 @@ local notation "Lie[" Y "]" => GroupLieAlgebra I[Y] (S ⟶ Grp.X Y)
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom] [IsKilling ℝ Lie[G]] [LieAlgebra.IsSimple ℝ Lie[G]]
 
-private local instance : FiniteDimensional ℝ Lie[G] := inferInstanceAs (FiniteDimensional ℝ D[G])
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {E : Type*} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   [ConnectedSpace E] [T2Space E]

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteClassification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinSingleFactorNormalizer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneSpectrum
 
 /-! # The two-row Specht representations in the covering type D table -/
 
@@ -16,8 +14,6 @@ attribute [local instance] LieRing.ofAssociativeRing
 
 set_option quotPrecheck false
 set_option Elab.async false
-
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 variable {n : ℕ}
 

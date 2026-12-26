@@ -32,11 +32,9 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothExternalTensorGroupDecomposition
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorTrivialFactor
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanPiProductConstituents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanPiFactorOccurrence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProduct
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductLieAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointSubquotient
@@ -45,8 +43,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.JointSubquotientDescent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactOccurrence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactSpectrum
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPiProductCompactSmooth
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductConstituentEmbedding
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation82b
   declarations:
     - Langlands.RealCoveringGroups.exists_equiv_factorCartan_constituents_of_lifted_conj
     - Langlands.RealCoveringGroups.exists_injective_compact_lift_of_multiplicity_one
@@ -62,11 +59,7 @@ lean:
     - Langlands.RealCoveringGroups.eq_bot_or_eq_top_of_tensor_invariant
     - Langlands.RealCoveringGroups.piTensorFactorAlgHom
     - Langlands.RealCoveringGroups.eq_bot_or_eq_top_of_piTensorProduct_invariant
-    - Langlands.RealCoveringGroups.eq_bot_or_eq_top_of_externalTensorProduct
     - Langlands.RealCoveringGroups.IsSimpleJointTypeSubquotient
-    - Langlands.RealCoveringGroups.IsSimpleJointTypeSubquotient.of_injective_intertwiner
-    - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_externalTensorProduct
-    - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_of_externalTensorProduct_embedding
     - Langlands.RealCoveringGroups.isotypicComponent_eq_top_of_multiplicityEvaluation_surjective
     - Langlands.RealCoveringGroups.isSemisimpleModule_of_multiplicityEvaluation_surjective
     - Langlands.RealCoveringGroups.exists_externalTensorProduct_equiv_of_finiteDimensional_irreducible
@@ -99,10 +92,8 @@ lean:
     - Langlands.RealCoveringGroups.piTensorProductDifferential_intertwines
     - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_of_externalPiTensorProduct_embedding
     - Langlands.RealCoveringGroups.exists_distinguishedPiProduct_constituent_with_unitarity_iff
-    - Langlands.RealCoveringGroups.exists_jointEmbedding_of_distinguishedSubquotient_finiteIndex
     - Langlands.RealCoveringGroups.exists_selected_constituent_equiv_finiteIndex_summand
     - Langlands.RealCoveringGroups.exists_simpleJointTypeSubquotient_of_surjective_pullback
-    - Langlands.RealCoveringGroups.exists_jointEmbedding_of_surjective_pullback_finiteIndex
     - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_equiv
 source:
   spans:
@@ -114,8 +105,7 @@ source:
 
 For the prescribed product inducing representation, pointwise evaluation maps a pure tensor of smooth induced functions to the tensor of their values followed by the equivalence of inducing coefficients. The image is compact-finite because each factor lies in a finite-dimensional invariant subspace and the map commutes with compact translation. Separation by coordinate evaluations proves injectivity. The derivative is the sum of the factor derivatives composed with the corresponding tangent projections, by the manifold chain rule for the coordinate functions and the differential of a continuous multilinear map. The resulting joint intertwiner realizes the tensor of the distinguished subquotients in the product representation.
 
-**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md).
-
+The assertion for two factors is the case $I=\{1,2\}$ of the finite product. The [earlier proofs](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md) also treat this case separately.
 
 **Lemma.** Let $U,V$ be vector spaces over a field $k$, with $V\ne0$.
 Let $(T_i)_{i\in I}$ be a family of endomorphisms of $U$, and let
@@ -421,3 +411,5 @@ The comparison for a rotation in a single factor applies the coordinate eigenval
 The differentials of the coordinate projections are jointly injective. Equality of the projected tangent vectors gives equality of the projected one-parameter subgroups, and differentiation at zero gives equality of their generators. The bracket with a vector from one factor therefore factors through that coordinate. Cycling its inclusion and projection gives the adjoint trace on that factor. The reference edition contains the corresponding sum formulas. [positiveRootSum_restrict_of_pi_logarithmic_traces](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingPiProduct.lean#L131) · [trace_ad_lieEquiv_pi](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInducingPiProduct.lean#L97).
 
 The original [embedding of the selected constituent](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedFiniteIndexEmbedding.lean#L219) follows by composing the equivalence with the inclusion of the summand.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/tensor_product_irreducibility.md) includes supplementary proofs for this entry.

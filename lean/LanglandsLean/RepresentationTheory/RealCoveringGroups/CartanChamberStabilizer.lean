@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexRootSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurveTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusMatrix
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-! # Matrix entries of the original root curves in a split Cartan basis -/
 
@@ -21,9 +19,7 @@ local notation "L" => specOver ℝ (Polynomial ℝ)
 
 variable {G : Grp (Over (Spec RR))}
 
-local instance chamberStabilizerComplexAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 section Cartan
 
@@ -36,19 +32,8 @@ local notation "SR" => specOver ℝ ℝ
 local notation "Chart" Q:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (SR ⟶ Grp.X Q)
 
-abbrev chamberOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev chamberGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev chamberSmooth := fun Q ↦ @RealGroupPoints.smooth Q
-abbrev chamberTopology := fun Q ↦ @RealGroupPoints.topology Q
-abbrev chamberCharts := fun Q ↦ @RealGroupPoints.charts Q
-abbrev chamberLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
-abbrev chamberT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] chamberOver chamberGrpObj chamberSmooth chamberTopology chamberCharts
-  chamberLieGroup chamberT2
-local instance chamberFiniteDimensional (Q : Grp (Over (Spec RR)))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension Q.X.left) → ℝ)
-  infer_instance
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "Torus" P:arg => (Subobject.underlying.obj P)
 
@@ -104,11 +89,7 @@ theorem mem_complexTorus_of_normalizes_positive_root_curves
   let : IsClosedImmersion f.hom.hom.left := hf
   let j : (SR ⟶ (Torus P).X) →* (SR ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op SR)).hom
   let dj := LieGroups.homLieDifferential (I := Chart (Torus P)) (J := Chart G) j
-  have hj : ContMDiff (Chart (Torus P)) (Chart G) ∞ j := by
-    let k := P.arrow.hom.hom.left
-    let : k.IsOver (Spec RR) := ⟨Over.w P.arrow.hom.hom⟩
-    let : IsMonHom (k.asOver (Spec RR)) := inferInstanceAs (IsMonHom P.arrow.hom.hom)
-    exact contMDiff_realPointsMap (Torus P).X.left k
+  have hj : ContMDiff (Chart (Torus P)) (Chart G) ∞ j := realGroupHom_smooth P.arrow
   obtain ⟨h₀, hh₀⟩ : ∃ h₀ : Tangent (Torus P), dj h₀ = (h : Tangent G) := by
     change (h : Tangent G) ∈ dj.toLinearMap.range
     rw [show dj.toLinearMap.range = a.toSubmodule from ha]
@@ -223,9 +204,6 @@ theorem mem_complexTorus_of_normalizes_positive_root_curves
   exact mem_complexTorus_of_mem_normalizer_of_root_curves P hP hT u neg pos ρ hρ w hdiagC hsep
     (fun i t ↦ algebraic_curve_eval_neg_eq_inv G.X.left (I := Chart G) (e i) (u i) (hu i) t)
     (fun i hi ↦ (hentries i).1 (hpos i hi)) (fun i hi ↦ (hentries i).2 (hneg i hi)) n hnT hnPos
-
-local instance chamberAlgebraicGroup (Q : Grp (Over (Spec RR)))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] : IsAlgebraicGroup Q.X.left (Spec RR) := inferInstance
 
 set_option maxHeartbeats 1500000 in
 set_option backward.isDefEq.respectTransparency false in

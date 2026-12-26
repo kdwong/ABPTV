@@ -2,21 +2,13 @@
 id: unitary_shimura.orthogonal_paired_compact_equivalence
 title: Comparison of compact types with the same paired highest weight
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.orthogonal_isotropic_root_spaces
 - unitary_shimura.finite_representation_irreducibility
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalPairedCompactEquivalence
-  declarations:
-  - Langlands.RealCoveringGroups.exists_orthogonalCompactEquiv_of_same_pairedHighestWeight
-verification:
-  alignment: pending
 ---
 
 # Comparison of compact types with the same paired highest weight
@@ -48,3 +40,5 @@ vectors have the same diagonal character. Highest-weight uniqueness
 for the paired orthogonal algebra gives a Lie module equivalence
 sending $v$ to $w$. It intertwines the original group actions because
 $K$ is connected. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalPairedCompactEquivalence.lean#L39) contains the formal proof of this independent result.

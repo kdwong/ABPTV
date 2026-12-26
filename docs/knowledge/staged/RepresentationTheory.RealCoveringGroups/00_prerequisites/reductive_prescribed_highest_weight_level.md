@@ -10,6 +10,12 @@ uses:
   - unitary_shimura.prescribed_highest_weight_level_comparison
   - unitary_shimura.compact_differential_derived_ideal
   - unitary_shimura.reductive_compact_root_geometry
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductivePrescribedHighestWeightLevel
+  declarations:
+    - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_prescribed_highestWeight_of_reductive_comparisons
 verification: {}
 ---
 
@@ -43,5 +49,4 @@ derived Cartan. Apply the prescribed semisimple highest-weight comparison
 to this factorization and rewrite the identical original compact Cartan.
 \(\square\)
 
-**Formal proof status.** Draft only; verification is deferred. This assertion
-is an auxiliary comparison theorem with explicit adjoint hypotheses.
+**Scope.** This comparison uses the stated adjoint hypotheses.

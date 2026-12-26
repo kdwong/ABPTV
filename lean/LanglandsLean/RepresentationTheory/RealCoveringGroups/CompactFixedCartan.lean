@@ -1,6 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredFixedCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import Mathlib.Algebra.Lie.Weights.Killing
 
 /-!
 # The original fundamental Cartan in the represented compact Lie algebra
@@ -72,56 +71,5 @@ theorem isCartanSubalgebra_comap_of_fixed_range
     rw [traceForm_apply_lie_apply, hyw, map_zero]
   by_contra hw
   exact (ne_of_lt (hθ.killingForm_neg hwf hw)) hB
-
-
-variable {EG HG G E EK HK : Type*}
-  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
-  [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG} [IG.Boundaryless]
-  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G] [T2Space G]
-  [Group E] [TopologicalSpace E] [T2Space E]
-  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
-  [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK} [IK.Boundaryless]
-
-local instance compactFixedCartanCompleteSource : CompleteSpace EK :=
-  FiniteDimensional.complete ℝ EK
-local instance compactFixedCartanCompleteTarget : CompleteSpace EG :=
-  FiniteDimensional.complete ℝ EG
-
-local instance compactFixedCartanTargetFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
-
-/-- The actual compact projection differential pulls the original
-fundamental Cartan back to a real Cartan and its complexification.
-
-Blueprint: unitary_shimura.compact_fixed_cartan
--/
-theorem isCartanSubalgebra_preimage_fixedCartan_of_cover
-    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra IG G)]
-    (θ : MulAut G) (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    [ChartedSpace HK (C.preimage (cartanFixedSubgroup θ))]
-    [LieGroup IK ∞ (C.preimage (cartanFixedSubgroup θ))]
-    (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hCartan : IsCartanInvolution (mulAutDifferential θ hθ hθi))
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (C.preimage (cartanFixedSubgroup θ)).subtype))
-    (b : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [b.IsCartanSubalgebra]
-    (hcent : ∀ x : fixedLieSubalgebra (mulAutDifferential θ hθ hθi),
-      (∀ y ∈ b ⊓ fixedLieSubalgebra (mulAutDifferential θ hθ hθi),
-        ⁅(x : GroupLieAlgebra IG G), y⁆ = 0) ↔ (x : GroupLieAlgebra IG G) ∈ b) :
-    let f := C.proj.comp (C.preimage (cartanFixedSubgroup θ)).subtype
-    let d := LieGroups.homLieHom f hi
-    (b.comap d).IsCartanSubalgebra ∧
-      (complexifiedLieSubalgebra (b.comap d)).IsCartanSubalgebra := by
-  intro f d
-  let : Finite f.ker := preimage_proj_comp_ker_finite C (cartanFixedSubgroup θ)
-  have hd : Function.Injective d := injective_mfderiv_of_finite_ker f hi
-  have hr : LinearMap.range d.toLinearMap =
-      (fixedLieSubalgebra (mulAutDifferential θ hθ hθi)).toSubmodule :=
-    range_mfderiv_preimage_cartanFixedSubgroup θ C hθ hθi hp hi
-  have ha := isCartanSubalgebra_comap_of_fixed_range
-    (mulAutDifferential θ hθ hθi) hCartan d hd hr b hcent
-  let : (b.comap d).IsCartanSubalgebra := ha
-  exact ⟨ha, isCartanSubalgebra_complexifiedLieSubalgebra (b.comap d)⟩
 
 end Langlands.RealCoveringGroups

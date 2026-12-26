@@ -78,31 +78,6 @@ theorem splitEvenSpinBlockProjection_block (x : splitEvenSpinBlockCompact (J := 
   exact congrArg (fun u : (Block).range ↦ u.val)
     ((splitEvenSpinBlockRangeEquiv (J := J)).apply_symm_apply a)
 
-theorem finite_splitEvenSpinBlockProjection_ker [Nonempty J] :
-    Finite (splitEvenSpinBlockProjection (J := J)).ker := by
-  letI : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-  have hQ : (Q).Nondegenerate := by
-    rw [QuadraticMap.nondegenerate_iff_radical_eq_bot, QuadraticForm.radical_weightedSumSquares]
-    apply bot_unique
-    intro w hw
-    rw [Submodule.mem_bot]
-    funext i
-    exact Pi.mem_spanSubset_iff.mp hw i (by cases i <;> norm_num)
-  let F (x : (splitEvenSpinBlockProjection (J := J)).ker) : CliffordAlgebra Q := x.val.val.val
-  have hf : Function.Injective F := fun x y h ↦ Subtype.ext (Subtype.ext (Subtype.ext h))
-  refine Finite.of_injective (fun x ↦ (⟨F x, ?_⟩ : ({1, -1} : Set (CliffordAlgebra Q))))
-    (fun x y h ↦ hf (congrArg (fun u : ({1, -1} : Set (CliffordAlgebra Q)) ↦ u.val) h))
-  have h := splitEvenSpinBlockProjection_block x.val
-  rw [show splitEvenSpinBlockProjection x.val = 1 from x.property, map_one] at h
-  have H : spinVectorAction Q x.val.val = 1 := by
-    let L : Module.End ℝ (J ⊕ J → ℝ) ≃ₐ[ℝ] Mat := LinearMap.toMatrixAlgEquiv'
-    have hm : L (spinVectorAction Q x.val.val : Module.End ℝ (J ⊕ J → ℝ)) = 1 :=
-      congrArg Units.val h.symm
-    apply Units.ext
-    exact L.injective (hm.trans (map_one L).symm)
-  change F x = 1 ∨ F x ∈ ({-1} : Set (CliffordAlgebra Q))
-  exact coe_eq_one_or_neg_one_of_spinVectorAction_eq_one Q hQ x.val.val H
-
 /-- The vector action of the two Clifford inclusions is the orthogonal
 block product of the vector actions in the summands. -/
 theorem splitEvenSpinMatrixAction_product

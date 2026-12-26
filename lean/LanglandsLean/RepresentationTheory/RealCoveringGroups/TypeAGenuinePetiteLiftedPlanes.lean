@@ -1,13 +1,12 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticShortRootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticLiftedSignLattice
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DefiniteSpinActualCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorCartanInvolution
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATriangularOrthogonalIntersection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedPermutationGenerators
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCoverRotationKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalCartanCurves
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCentralRadical
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASpinLabels
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorPrescribedWeights
@@ -364,14 +363,6 @@ theorem typeA_planeRotation_mul_signs {U : Type*} [Fintype U] [DecidableEq U] (e
 variable {G K : Type*} [Group G] [TopologicalSpace G]
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
 
-/-- A projected commutation relation lifts along a continuous curve through the identity. -/
-theorem commute_lifted_curve_of_covering (p : K →* G) (hp : IsCoveringMap (p : K → G))
-    (γ : ℝ → K) (hγ : Continuous γ) (h0 : γ 0 = 1) (g : K)
-    (hcomm : ∀ s, Commute (p g) (p (γ s))) (t : ℝ) : Commute g (γ t) := by
-  exact congrFun (hp.eq_of_comp_eq (continuous_const.mul hγ) (hγ.mul continuous_const)
-    (a := (0 : ℝ)) (funext fun s ↦ by
-      simpa only [Function.comp_apply, Pi.mul_apply, map_mul] using (hcomm s).eq) (by simp [h0])) t
-
 /-- Conjugation between two projected rotations lifts uniquely through the identity,
 with either orientation of the target parameter. -/
 theorem conjugate_lifted_plane_rotations_of_covering
@@ -400,10 +391,10 @@ theorem typeA_covered_consecutive_halfRotations_commute (e : P → PlaneEquiv)
     Commute (typeACoveredCompactPlaneRotation C hp (e i) Real.pi)
       (typeACoveredCompactPlaneRotation C hp (e j) Real.pi) := by
   let γ := typeACoveredCompactPlaneRotation C hp
-  exact commute_lifted_curve_of_covering C.proj hp (γ (e j)) (γ (e j)).continuous
+  exact (commute_of_projected_lift_curve C.proj hp (γ (e j)) (γ (e j)).continuous
     (typeACoveredCompactPlaneRotation_zero C hp (e j)) (γ (e i) Real.pi)
     (fun t ↦ by simpa only [γ, typeACoveredCompactPlaneRotation_proj C hp] using
-      (typeA_consecutivePlaneRotations_properties e he₀ he₁).1 i j Real.pi t) Real.pi
+      ((typeA_consecutivePlaneRotations_properties e he₀ he₁).1 i j Real.pi t).symm) Real.pi).symm
 
 section Endpoints
 
@@ -555,7 +546,7 @@ theorem specialOrthogonal_cover_ker_le_consecutive_rotations
   letI : IsKilling ℝ (GroupLieAlgebra IS SL) := dSL.symm.isKilling
   let θ := typeAInverseTranspose («J» := J)
   let Δ := mulAutDifferential θ (contMDiff_typeAInverseTranspose j)
-    (contMDiff_typeAInverseTranspose_symm j)
+    (contMDiff_typeAInverseTranspose j)
   let f := specialOrthogonalToSpecialLinear J
   have hf : ContMDiff Iₒ IS ∞ f := contMDiff_specialOrthogonalToSpecialLinear_cofactor j
   letI : Finite f.ker := by
@@ -625,9 +616,9 @@ theorem specialOrthogonal_cover_ker_le_of_fullTurns
     (hper : ∀ i, γ i (4 * Real.pi) = 1)
     (H : Subgroup L) (hH : ∀ i, γ i (2 * Real.pi) ∈ H) : q.ker ≤ H := by
   have hcomm : Pairwise fun i j ↦ ∀ s t : ℝ, Commute (γ i s) (γ j t) :=
-    fun i j hij s ↦ commute_lifted_curve_of_covering q hq (γ j) (γ j).continuous
+    fun i j hij s t ↦ (commute_of_projected_lift_curve q hq (γ j) (γ j).continuous
       (h0 j) (γ i s) (fun t ↦ by simpa only [hproj] using
-        (typeA_consecutivePlaneRotations_properties e he₀ he₁).1 i j s t)
+        ((typeA_consecutivePlaneRotations_properties e he₀ he₁).1 i j s t).symm) t).symm
   intro x hx
   change q x = 1 at hx
   obtain ⟨F, hF, hprod⟩ := exists_rotationProductHom (fun i s ↦ γ i s) h0 hadd hcomm
@@ -781,9 +772,6 @@ local notation "γ" => typeACoveredCompactPlaneRotation C hp
 
 private def complexUnitSign : ℤˣ →* ℂ := (Int.castRingHom ℂ).toMonoidHom.comp (Units.coeHom ℤ)
 
-private theorem complexUnitSign_injective : Function.Injective complexUnitSign :=
-  Int.cast_injective.comp Units.val_injective
-
 /-- The signs required on the spin factor for the degree-$k$ highest
 weight are the reversals of the first $k$ signs, with the additional
 prescribed sign in the last place. -/
@@ -935,7 +923,8 @@ theorem exists_typeA_spin_signs_on_covered_planes [Nontrivial F]
     · simp [η, hi, complexUnitSign]
     · simpa [η, hi, complexUnitSign] using (hsign i (Finset.mem_univ _)).resolve_left hi
   have hprod (he : Even (n + 1)) : (∏ i, η i) = ∏ i, s i := by
-    apply complexUnitSign_injective
+    have hinj : Function.Injective complexUnitSign := Int.cast_injective.comp Units.val_injective
+    apply hinj
     rw [map_prod, map_prod, hcentral he (fun i ↦ complexUnitSign (η i)) x hx hη]
     simpa [s, complexUnitSign, apply_ite] using
       ((typeA_prod_spin_signs_for_petite_weight (by omega) hk negativeLast).trans (hparity he)).symm

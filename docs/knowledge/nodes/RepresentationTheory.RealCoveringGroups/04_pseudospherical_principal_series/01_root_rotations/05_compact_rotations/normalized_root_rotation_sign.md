@@ -29,17 +29,12 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationSign
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootFamilyComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootRotations
   declarations:
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.eq_of_generator_eq
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.reverse_of_generator_eq_neg
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.eq_or_reverse_of_generator_eq_or_eq_neg
-  - Langlands.RealCoveringGroups.normalizedRootRotation_eq_or_reverse
   - Langlands.RealCoveringGroups.rootCoverElement_eq_or_inv_of_eq_or_reverse
   - Langlands.RealCoveringGroups.isPseudosphericalMType_iff_of_normalizedRootFamilies
-  - Langlands.RealCoveringGroups.exists_normalizedRootRotation_with_sign_uniqueness
-  - Langlands.RealCoveringGroups.exists_reductiveRootRotation_with_sign_uniqueness
 ---
 
 # Existence and sign uniqueness of normalized root rotations
@@ -148,3 +143,5 @@ inverse. For any complex representation $delta$ and group element
 $m$, multiplication by the inverse operator gives
 $delta(m)v=-v$ if and only if $delta(m^{-1})v=-v$. The two families
 impose the same spectral condition for every root. $square$
+
+The earlier Lean edition contains supporting arguments in [`ReductiveRootRotations.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ReductiveRootRotations.lean#L79) and [`SemisimpleRootRotations.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SemisimpleRootRotations.lean#L54).

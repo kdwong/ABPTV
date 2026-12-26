@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBExteriorTensorFixedSupport
-import Mathlib.Order.Fin.Tuple
 
 /-! # Exterior embeddings in the odd orthogonal product
 
@@ -21,10 +20,6 @@ local notation "e[" X "," k "]" => Basis.exteriorPower k (Pi.basisFun ℂ X)
 
 private def sharedOrderEmbedding : J ↪o I :=
   OrderEmbedding.ofStrictMono (toLex ∘ Sum.inr) Sum.Lex.inr_strictMono
-
-omit [Fintype J] in
-private theorem sharedOrderEmbedding_apply (j : J) :
-    sharedOrderEmbedding j = toLex (Sum.inr j : Unit ⊕ J) := rfl
 
 private def exteriorIndexEnumeration {k : ℕ} (additional : Bool) (S : powersetCard J k) :
     Fin (k + additional.toNat) ↪o I := by

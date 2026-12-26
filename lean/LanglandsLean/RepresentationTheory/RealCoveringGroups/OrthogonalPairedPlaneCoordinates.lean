@@ -18,7 +18,7 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 local notation "J" => κ ⊕ κ
 local notation "J₁" => Unit ⊕ (κ ⊕ κ)
 
-private theorem mem_so_imaginary_skewSingle {T : Type*} [Fintype T] [DecidableEq T] (a b : T) :
+theorem mem_so_imaginary_skewSingle {T : Type*} [Fintype T] [DecidableEq T] (a b : T) :
     (Complex.I • (Matrix.single a b (1 : ℂ) - Matrix.single b a 1)) ∈ so T ℂ := by
   rw [mem_so]
   rw [Matrix.transpose_smul, Matrix.transpose_sub, Matrix.transpose_single, Matrix.transpose_single,

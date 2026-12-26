@@ -3,8 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubi
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
-import LieGroups.SubgroupTangent
-import Mathlib.GroupTheory.Subgroup.Centralizer
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-!
@@ -23,15 +21,12 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
   [BoundarylessManifold I G] [T2Space G]
 
-local instance imaginaryParameterGroupCentralizerTangentFiniteDimensional :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℝ E] in
@@ -178,22 +173,12 @@ variable (X : Scheme) [X.Over (Spec (.of ℝ))]
 
 local instance imaginaryParameterGroupCentralizerRealPointsAffine : IsAffine X :=
   isAffine_of_isAffineHom (X ↘ Spec (.of ℝ))
-local instance imaginaryParameterGroupCentralizerRealPointsTopology :
-    TopologicalSpace (points ℝ X ℝ) := realPointsTopology X
-local instance imaginaryParameterGroupCentralizerRealPointsT2 : T2Space (points ℝ X ℝ) :=
-  realPoints_t2Space X
-local instance imaginaryParameterGroupCentralizerRealPointsCharts :
-    ChartedSpace (Fin (realPointsDimension X) → ℝ) (points ℝ X ℝ) :=
-  realPointsChartedSpace X
+attribute [local instance] realPointsTopology realPoints_t2Space realPointsChartedSpace
 
 local notation "Chart" => 𝓘(ℝ, Fin (realPointsDimension X) → ℝ)
 local notation "Tangent" => GroupLieAlgebra Chart (points ℝ X ℝ)
 
-local instance imaginaryParameterGroupCentralizerRealPointsLieGroup :
-    LieGroup Chart ∞ (points ℝ X ℝ) := realPoints_lieGroup X
-local instance imaginaryParameterGroupCentralizerRealPointsTangentFiniteDimensional :
-    FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Fin (realPointsDimension X) → ℝ))
+attribute [local instance] realPoints_lieGroup finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 /-- On the original real points of a smooth affine algebraic group with

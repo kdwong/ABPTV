@@ -27,9 +27,7 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRotationIdentityComponent
   declarations:
-  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.exists_identityComponent
   - Langlands.RealCoveringGroups.rootCompactGenerator
   - Langlands.RealCoveringGroups.rootCompactGenerator_eq_mfderiv
   - Langlands.RealCoveringGroups.rootCompactGenerator_reverse
@@ -41,7 +39,6 @@ lean:
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.mfderiv_rootCompactGenerator
   - Langlands.RealCoveringGroups.rootCoverElement
   - Langlands.RealCoveringGroups.rootCoverElement_coe
-  - Langlands.RealCoveringGroups.rootCoverElement_reverse
 ---
 
 # Normalized compact root rotations and prescribed root elements
@@ -110,3 +107,5 @@ reversal of parameter, their tangent generators agree up to sign.
 **Proof.** The first assertion is the chain rule at $0$. The
 differential of $t\mapsto -t$ is multiplication by $-1$, which
 gives the second assertion. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/05_compact_rotations/normalized_root_rotations.md) includes supplementary proofs for this entry.

@@ -11,10 +11,10 @@
 ## Constituents and invariant forms
 
 - [Split central characters](split_central_character_unitarity.md) · [Irreducibility](tensor_product_irreducibility.md) and [unitarizability](tensor_product_unitarity.md) of external tensor products.
-- [Distinguished paired quotients](distinguished_paired_quotients.md) · [Hermitian adjoints in the enveloping algebra](enveloping_hermitian_adjoint.md).
+- [Distinguished paired quotients](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/distinguished_paired_quotients.md) (proof in the earlier edition) · [Hermitian adjoints in the enveloping algebra](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/enveloping_hermitian_adjoint.md) (proof in the earlier edition).
 
 ## Normalized induction
 
-- [Transitivity on equivariant functions](coinduced_transitivity.md) · [Normalizing characters in stages](normalized_induction_stages.md).
-- [Exactness of compact coinduction](compact_coinduction_exactness.md) · [Images of inducing maps](compact_coinduction_image.md).
-- [Normalized inducing action](normalized_parabolic_inducing_action.md) · [Differentiation in the compact realization](parabolic_compact_differential.md) · [Haar pairing](compact_induction_haar_pairing.md).
+- [Transitivity on equivariant functions](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/coinduced_transitivity.md) (proof in the earlier edition) · [Normalizing characters in stages](normalized_induction_stages.md).
+- [Exactness of compact coinduction](compact_coinduction_exactness.md) · [Images of inducing maps](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/compact_coinduction_image.md) (proof in the earlier edition).
+- [Normalized inducing action](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_parabolic_inducing_action.md) (proof in the earlier edition) · [Tensor products and parabolic intersections](parabolic_compact_differential.md) · [Borel normalization and covering kernels](borel_trace_normalization.md).

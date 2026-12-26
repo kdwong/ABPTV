@@ -1,8 +1,7 @@
+import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.DiagonalBracket
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLowering
 import Mathlib.Algebra.Lie.Classical
-import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.LinearAlgebra.Matrix.Block
 
 /-! # Orthogonal root spaces in isotropic coordinates -/
 
@@ -107,11 +106,6 @@ def orthogonalPairingDiagonal (h : J → ℂ) (hh : ∀ i, h (opp i) = -h i) : L
       simpa only [Matrix.diagonal_apply_eq] using hh i
     · rw [Matrix.diagonal_apply_ne _ (hopp.injective.ne (Ne.symm hij)),
         Matrix.diagonal_apply_ne _ hij, neg_zero])⟩
-
-private theorem diagonal_bracket_entry (h : J → ℂ) (A : M) (i j : J) :
-    ⁅Matrix.diagonal h, A⁆ i j = (h i - h j) * A i j := by
-  simp only [Ring.lie_def, Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
-  ring
 
 /-- The commutator of a diagonal matrix with an arbitrary matrix unit. -/
 theorem matrixDiagonal_lie_single {𝕜 : Type*} [CommRing 𝕜]
@@ -229,7 +223,7 @@ theorem orthogonalPairing_positive_eigenspace_le_ker
     have he := congrArg (fun A : M ↦ A i j) hb
     change ⁅Matrix.diagonal (fun i ↦ (h i : ℂ)), (X : M)⁆ i j =
       (α • (X : M)) i j at he
-    rw [diagonal_bracket_entry, Matrix.smul_apply, smul_eq_mul] at he
+    rw [Langlands.diagonal_lie_apply, Matrix.smul_apply, smul_eq_mul] at he
     by_contra hn
     have ha := congrArg Complex.re (mul_right_cancel₀ hn he)
     simp only [Complex.sub_re, Complex.ofReal_re] at ha

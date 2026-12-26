@@ -1,6 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointGraph
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
 import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
 
@@ -23,18 +21,12 @@ local notation "F" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) →
 local notation "Chart" G:arg => 𝓘(ℝ, F G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-local instance factorConjSmooth (G : Grp (Over S)) [Smooth G.X.hom] :
-    Smooth (G.X.left ↘ S) := inferInstanceAs (Smooth G.X.hom)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth
 local instance factorConjConnected (G : Grp (Over S)) [GeometricallyConnected G.X.hom] :
     GeometricallyConnected (G.X.left ↘ S) := inferInstanceAs (GeometricallyConnected G.X.hom)
-local instance factorConjAlgebraicGroup (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    IsAlgebraicGroup G.X.left S := by
-  let : IsAffineHom (G.X.left ↘ S) := isAffineHom_of_isAffine _
-  infer_instance
-attribute [local instance] RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-local instance factorConjFiniteDimensional (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :
-    FiniteDimensional ℝ (Tangent G) := inferInstanceAs (FiniteDimensional ℝ (F G))
+attribute [local instance] originalCompactComponentsCharted originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2600000 in

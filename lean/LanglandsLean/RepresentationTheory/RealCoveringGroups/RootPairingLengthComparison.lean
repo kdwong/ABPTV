@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedRootDatum
-import Mathlib.Data.Real.Basic
 
 /-!
 # Root lengths and type under preservation of Cartan integers

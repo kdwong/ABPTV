@@ -28,7 +28,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLieAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalEndpointIntegration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalQuarterTransport
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRootTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalIntegratedRotations
   declarations:

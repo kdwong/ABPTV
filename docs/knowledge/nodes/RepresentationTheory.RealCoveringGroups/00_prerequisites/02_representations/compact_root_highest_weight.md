@@ -2,7 +2,7 @@
 id: unitary_shimura.compact_root_highest_weight
 title: Actual highest weights for the compact root decomposition
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -14,16 +14,9 @@ uses:
   - unitary_shimura.positive_root_highest_weight
   - unitary_shimura.highest_weight_lowering
   - unitary_shimura.root_triangular_decomposition
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootHighestWeight
-  declarations:
-    - Langlands.RealCoveringGroups.exists_highestWeight_actual_finiteRepresentation_of_fixed_cartan
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Actual highest weights for the compact root decomposition
@@ -69,3 +62,5 @@ The established highest-vector existence and lowering theorems now give
 the claimed vector and weight differences. The positive-root set in
 the conclusion contains only functionals with nonzero original root
 space. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactRootHighestWeight.lean#L73) contains the formal proof of this independent result.

@@ -34,23 +34,15 @@ generality:
   reviewed: true
   prompt: Are the original actions, both signs, complex parameters, ordinary operator domain, and weak endpoints
     retained?
-  verdict: The original connected symplectic covers, genuine inducing characters, distinguished subquotients, real
-    factors, both signs, canonical ordinary values at zero, and weak endpoints are retained. The full Theorem 13.10
-    form construction proves long-form Hermitian symmetry through the original Haar trace. The verified Proposition
-    13.18 proves the associated-root simple factor. Neither comparison is an additional admission; the full orthogonal
-    conclusion of Lemma 14.6 is not a prerequisite.
+  verdict: Both genuine signs, the cover, the inherited real parameters, the ordinary values at zero and the weak endpoints are retained.
+    The proof uses the unitarity implication of Theorem 13.10. Reversal of a reduced expression gives self-adjointness in a Weyl-invariant inner product.
+    The argument requires neither an isometric identification of the reflection representation nor invertibility of the long operator.
 tags:
 - unitary-shimura
 - abptv
 ---
 
-# The Metaplectic Coordinate Bound of Lemma 14.8
-
-**Verification (22 November 2026).** Both original principal-series
-conclusions passed the corrected focused check. Their axiom reports contain
-only `propext`, `Classical.choice`, and `Quot.sound`. The required operator
-identities are derived from the agreed Section 13 prerequisites. The full
-project build remains a separate publication requirement.
+# The Metaplectic Coordinate Bound of ABPTV 14.8
 
 Let \(\operatorname{Mp}(2n,\mathbb R)\) be the metaplectic double cover
 of \(\operatorname{Sp}(2n,\mathbb R)\), and let
@@ -59,10 +51,8 @@ constituent with parameter \(\nu\in\mathbb C^n\). The two choices of
 \(\widetilde\delta\) have distinguished compact types
 \(\det^{1/2}\) and \(\det^{-1/2}\), respectively.
 The connected double covers, their covering projections, and their genuine
-inducing types are prescribed. The principal declarations use the original
-`normalizedPrincipalSeries`, its differentiated Lie action, and
-`IsUnitarizableDistinguishedConstituent`; the operator space is the actual
-`CompactMultiplicity` of the real metaplectic factor.
+inducing types are prescribed. We consider the distinguished subquotient of the normalized principal series
+with its compact action and differentiated Lie algebra action.
 
 Unitarizability means existence of a positive definite Hermitian form
 invariant under the original compact action and skew invariant under
@@ -79,24 +69,19 @@ pairings \(x_i-x_{i+1}\) and \(2x_m\). These pairings are proved from
 the actual type-\(B_m\) coordinate root set. For the plus sign, the
 original petite compact type of highest weight
 \((1/2,\ldots,1/2,-3/2)\) has multiplicity representation isomorphic
-to the complexified reflection representation by Lemma 12.5. For the
+to the complexified reflection representation by [[node:unitary_shimura.metaplectic_determinant_twists|Lemma 12.5]]. For the
 minus sign, use the dual compact type. The formal deduction is quantified
 over these prescribed original actions and the complex-linear Weyl
 equivariant identification of their reflection multiplicity; it does not
 assert a new construction of those actions or of that identification.
 
 **Admitted prerequisites.** The implication (8.3)(a)--(b) passes
-unitarity to this real factor. The normalized-form criterion of Theorem
-13.10 and factorization (13.12) are the admitted Section 13 inputs.
-The original invariant-form construction in Theorem 13.10, together with
-compact Frobenius reciprocity and the positive Haar pairing, proves the
-Hermitian symmetry of the long multiplicity form. Proposition 13.18,
-proved from the original rank-one integral, gives the associated-root
-simple factor. Its canonical ordinary value is retained at zero. Neither
-(13.9) nor an independent scalar comparison is an additional admission.
-Neither Lemma 14.8 nor Fact 0(b) is assumed.
+unitarity to this real factor. [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) supplies the necessary condition for unitarity.
+Factorization (13.12) is assumed. The simple factors, including their
+ordinary values at zero, are given by
+[[node:unitary_shimura.petite_simple_intertwiner|Proposition 13.18]].
 
-**Lemma (ABPTV, Lemma 14.8).** Suppose
+**Lemma (ABPTV, [Lemma 14.8](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Suppose
 that exactly the first \(m\geq1\) coordinates of \(\nu\) are real and
 that \(\nu_1\geq\cdots\geq\nu_m\geq0\). If
 \[
@@ -112,46 +97,57 @@ with coordinates \(x_i=\nu_i\), \(1\leq i\leq m\).
 Let \(E\) be its prescribed petite multiplicity space, let \(c\)
 be its positive definite compact multiplicity inner product, and let
 \(T(q)\) denote its normalized long operator at a real parameter \(q\).
-Theorem 13.10 gives opposition of the parameter and
+[Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) gives opposition of the parameter and
 \(c(v,T(q)v)\geq0\) for every \(v\in E\).
 
-For every real dominant parameter satisfying opposition, the same theorem
-constructs an invariant Hermitian form \(B\) on the original principal
-series by insertion of its original long intertwiner in the Haar pairing.
-Let \(F\) be the inverse compact Frobenius isomorphism and let \((u_j)\)
-be a basis of the original compact representation. The verified trace
-comparison gives
-\[
-c(f,T(q)g)=\sum_j B(Ff(u_j),Fg(u_j)).
-\]
-Hermitian symmetry of \(B\) therefore proves Hermitian symmetry of this
-same long multiplicity form, including degenerate forms.
+Let $W$ be the Weyl group of the associated root system and
+$\sigma$ its action on $E$. Define
+$$
+d(v,u)=\sum_{w\in W} c(\sigma(w)v,\sigma(w)u).
+$$
+The term for the identity shows that $d$ is positive definite.
+Right translation permutes the terms, so $d$ is $W$-invariant.
+Every simple reflection acts by a $d$-unitary involution and is thus
+self-adjoint. For a simple root $\alpha$, let $\kappa_\alpha$ be the
+minimal weight, equal to $0$ or $1/2$. By [[node:unitary_shimura.petite_simple_intertwiner|Proposition 13.18]] the simple
+factor at each real argument $z\geq0$ is
+$$
+S_\alpha((1-\kappa_\alpha)z)=
+\frac{1+z\sigma(s_\alpha)}{1+z}.
+$$
+It too is self-adjoint for $d$.
 
-Choose the Weyl equivariant identification of \(E\) with the
-complexified reflection representation supplied above. Pulling \(c\)
-back along this identification and choosing an orthonormal basis gives
-an isometry from a coordinate space onto \(E\); no isometry condition
-on the original identification is required. For each root, write \(S_\alpha(s)\) for the original normalized
-rank-one family and \(\kappa_\alpha\in\{0,1/2\}\) for its
-nonmetaplectic or metaplectic minimal weight. Proposition 13.18 gives
-\[
-S_\alpha((1-\kappa_\alpha)z)
- =\frac{1+z\sigma(s_\alpha)}{1+z}\qquad(z\geq0).
-\]
-This equality is proved at the canonical ordinary meromorphic values;
-in particular it includes zero. It identifies every simple factor in these coordinates with
-the normalized reflection factor used in the proof of Lemma 14.6.
-The reduced-word coroot arguments are nonnegative on dominant real
-parameters. Consequently the ordinary comparisons suffice for every
-factor in (13.12).
+We claim that $T(p)$ is self-adjoint for $d$ whenever $p$ is dominant
+and $w_0p=-p$, where $w_0$ is the longest element of $W$.
+Write $w_0=s_1\cdots s_N$ as a reduced expression and let $\alpha_j$
+be the simple root of $s_j$. By (13.12), the argument of the $j$th
+factor in associated-root coordinates is $\langle p,\beta_j^\vee\rangle$
+with
+$$
+\beta_j^\vee=s_N\cdots s_{j+1}\alpha_j^\vee.
+$$
+These coroots are positive. Since $w_0^{-1}=w_0$, reversing the word
+gives another reduced expression for $w_0$. The coroot at the
+corresponding position is
+$$
+s_1\cdots s_{j-1}\alpha_j^\vee=-w_0\beta_j^\vee.
+$$
+Its pairing with $p$ is unchanged because $-w_0^{-1}p=p$.
+Thus reversal gives the adjoint product at the same parameter.
+Factorization (13.12) identifies both products with $T(p)$.
 
-Apply the proved finite reflection obstruction
-`reflection_multiplicity_fpp_obstruction`, which is the argument used in
-the proof of Lemma 14.6, to this same Hermitian long form. It follows that
-\(x_i-x_{i+1}\leq1\) for every \(i<m\) and \(2x_m\leq1\).
-Either stated strict inequality contradicts these conclusions.
-The argument applies to either prescribed pseudospherical sign.
-This completes the proof. \(\square\)
+In particular $T(q)$ admits a $d$-orthonormal eigenbasis with real
+eigenvalues. If $T(q)v=av$ and $v\ne0$, then
+$0\leq c(v,T(q)v)=a c(v,v)$, whence $a\geq0$. It follows that
+$d(u,T(q)u)\geq0$ for every $u\in E$, including when $T(q)$ is singular.
+
+By [[node:unitary_shimura.metaplectic_determinant_twists|Lemma 12.5]], $E$ is isomorphic to the complexified reflection
+representation. Pull back $d$ along this isomorphism and choose an
+orthonormal basis. The finite reflection obstruction in the proof of
+[Lemma 14.6](https://doi.org/10.1090/S0894-0347-06-00530-3)
+now gives $x_i-x_{i+1}\leq1$ for every $i<m$ and $2x_m\leq1$.
+Either strict inequality in the hypothesis contradicts these bounds.
+This proves the assertion for both genuine signs. $\square$
 
 **Corollary.** Under the same comparisons, a unitary constituent satisfies
 \[
@@ -159,13 +155,6 @@ This completes the proof. \(\square\)
 \]
 
 **Proof.** The preceding lemma gives \(\nu_m\leq1/2\) and
-\(\nu_i-\nu_{i+1}\leq1\). Sum the latter inequalities and telescope:
+\(\nu_i-\nu_{i+1}\leq1\). Summing the latter inequalities gives
 \(\nu_1\leq(m-1)+\nu_m\leq m-1/2\).
 Since \(m\leq n\), the second inequality follows. \(\square\)
-
-**Remark.** For a Hermitian operator, failure of nonnegativity gives
-a vector with strictly negative real diagonal value. Indeed, Hermitian
-symmetry makes every diagonal value real. If none were negative, all
-would be nonnegative. Thus the obstruction includes singular long
-operators and is not a consequence merely of a radical. No part of
-Theorem 14.2 is used in this deduction.

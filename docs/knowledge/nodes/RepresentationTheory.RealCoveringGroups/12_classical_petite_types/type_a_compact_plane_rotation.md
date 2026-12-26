@@ -26,7 +26,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorNormalizedRotations
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyPlaneRotations
   declarations:
   - Langlands.RealCoveringGroups.typeACofactor_planeRotation_matrixExp
   - Langlands.RealCoveringGroups.typeASpecialLinearPlaneInclusion
@@ -38,8 +38,6 @@ lean:
   - Langlands.RealCoveringGroups.typeACompactPlaneRotation_coordinate_weights
   - Langlands.RealCoveringGroups.typeACompactPlaneRotation_weights
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_exteriorTensor_typeAPlaneRotations
-  - Langlands.RealCoveringGroups.normalizedRootRotation_eq_typeACompactPlaneRotation
-  - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_exteriorTensor_typeANormalizedRotations
   - Langlands.RealCoveringGroups.exists_smooth_level_two_typeACompactExteriorTensorOrbit
   - Langlands.RealCoveringGroups.contMDiff_typeACompactPlaneRotation_cayley
   - Langlands.RealCoveringGroups.specialOrthogonalCayleyLieEquiv_so_plane
@@ -49,9 +47,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_typeACofactorPlaneRotation_from_differential
   - Langlands.RealCoveringGroups.typeACofactorPlaneDifferential_matrix
   - Langlands.RealCoveringGroups.exists_typeACofactorRankOneMatrixFamily
-  - Langlands.RealCoveringGroups.typeACofactor_normalizedRotation_eq_or_reverse
-  - Langlands.RealCoveringGroups.exists_typeACofactor_normalizedRootHom_and_rotation
-  - Langlands.RealCoveringGroups.exists_smooth_level_two_typeAExteriorOrbit_normalized
 verification:
   alignment: pending
 ---
@@ -199,3 +194,5 @@ tangent proves the claim about the rotations. Reversal negates
 the tangent, which preserves the absolute values of the eigenvalues
 tested in the level condition. The standard plane-rotation bound
 therefore applies. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeACofactorNormalizedRotations.lean#L372) includes supplementary proofs for this entry.

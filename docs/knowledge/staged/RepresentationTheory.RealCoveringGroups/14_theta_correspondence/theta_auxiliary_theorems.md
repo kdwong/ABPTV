@@ -27,7 +27,7 @@ tags:
 # Auxiliary Theorems for the Symplectic Unitarity Equivalence
 
 **Admitted prerequisites.** Facts 1 and 2 remain admitted in the
-deduction of Theorem 14.2, as the named hypotheses `h1` and `h2`.
+deduction of [Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3), as the named hypotheses `h1` and `h2`.
 Their proofs are not formalized here.
 The corrected deduction uses the proved
 [[node:unitary_shimura.metaplectic_coordinate_bound|bound of Lemma 14.8]],

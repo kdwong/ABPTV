@@ -17,7 +17,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 5500000
 set_option quotPrecheck false
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 attribute [local instance] LieRing.ofAssociativeRing
 
 
@@ -260,7 +260,10 @@ variable (e : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ L)
 omit e he hEntry hβ η γ hγ h₀ p q hpq c hc hExp in
 
 /-- The two signed rows are realized by the highest diagonal tensors in
-the exterior square tensors of the defining and conjugate defining actions. -/
+the exterior square tensors of the defining and conjugate defining actions.
+
+Blueprint: unitary_shimura.type_c_symplectic_petite_table
+-/
 theorem exists_symplecticEven_petite_with_signedSubset_phaseBounds
     (e : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ L)
     (he : ∀ i : J, e (Complex.I ⊗ₜ[ℝ] Z i) = Matrix.single i i 1)
@@ -367,7 +370,10 @@ omit e he hEntry hβ η γ hγ h₀ p q hpq c hc hExp in
 
 /-- The positive-degree balanced row is realized in the kernel of mixed
 exterior contraction. Its full spherical multiplicity is the inflated
-two-row representation. -/
+two-row representation.
+
+Blueprint: unitary_shimura.type_c_symplectic_petite_table
+-/
 theorem exists_symplecticBalanced_petite_with_twoRow_phaseBounds
     (e : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ L)
     (he : ∀ i : J, e (Complex.I ⊗ₜ[ℝ] Z i) = Matrix.single i i 1)
@@ -468,7 +474,10 @@ theorem exists_symplecticBalanced_petite_with_twoRow_phaseBounds
 omit e he hEntry hβ η γ hγ h₀ p q hpq c hc hExp in
 
 /-- The degree-zero row gives the trivial compact type and the trivial
-representation of the Weyl group. -/
+representation of the Weyl group.
+
+Blueprint: unitary_shimura.type_c_symplectic_petite_table
+-/
 theorem exists_symplecticZero_petite_with_trivialWeyl
     (e : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ L)
     (he : ∀ i : J, e (Complex.I ⊗ₜ[ℝ] Z i) = Matrix.single i i 1)

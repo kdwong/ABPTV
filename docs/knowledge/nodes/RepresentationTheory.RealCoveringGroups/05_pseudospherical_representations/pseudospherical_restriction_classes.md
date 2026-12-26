@@ -17,7 +17,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
   declarations:
   - Langlands.RealCoveringGroups.intertwines_of_pseudospherical_rotation_endpoints
-  - Langlands.RealCoveringGroups.eq_of_pseudospherical_compact_restriction_eq_of_rotations
   - Langlands.RealCoveringGroups.nonempty_pseudospherical_compact_equiv_iff
   - Langlands.RealCoveringGroups.pseudosphericalCompactRepresentations
   - Langlands.RealCoveringGroups.pseudosphericalCartanRepresentations
@@ -80,3 +79,5 @@ two such restrictions intertwines the prescribed endpoints, since these
 endpoints belong to $\widetilde M$. The lemma shows that the same linear
 isomorphism intertwines the compact representations, proving injectivity.
 The extension hypothesis gives surjectivity. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_restriction_classes.md) includes supplementary proofs for this entry.

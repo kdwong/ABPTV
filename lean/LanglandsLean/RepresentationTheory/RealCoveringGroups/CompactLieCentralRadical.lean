@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import Mathlib.Algebra.Lie.InvariantForm
 
 /-!
 # Central radical from a negative invariant form

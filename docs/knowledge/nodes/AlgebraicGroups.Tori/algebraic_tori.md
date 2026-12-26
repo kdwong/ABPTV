@@ -9,9 +9,6 @@ topics:
 uses:
 - linear_algebraic_groups.linear_algebraic_groups
 - affine_group_schemes.multiplicative_group_scheme
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori
 verification:
   definition: accepted
   proof: not_applicable
@@ -91,3 +88,5 @@ Galois cohomology of tori, the Kottwitz homomorphism and the subgroups
 \(T(k)_0 \subseteq T(k)_1\) of \(T(k)\), integral models and their
 filtrations, and the dual torus with the local Langlands correspondence
 for tori are tracked as later stages of this topic.
+
+The earlier Lean edition contains the formalization in [`Tori.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori.lean).

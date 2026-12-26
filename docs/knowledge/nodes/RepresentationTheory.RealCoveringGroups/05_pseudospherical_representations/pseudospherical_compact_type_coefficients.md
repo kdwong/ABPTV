@@ -16,22 +16,16 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactTypeCoefficients
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCompactPrincipalSeries
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingManifoldDerivative
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactPrincipalSeriesAffine
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientOrbit
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.JointDistinguishedSubquotientEquivalence
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLine
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientOrbit
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInducingParameterWeylAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGenuineSimpleRootReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricGenuineInducingData
   declarations:
-  - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_of_intertwining_equiv
-  - Langlands.RealCoveringGroups.JointCompactTypeSubquotientsEquivalent.of_intertwining_equivs
   - Langlands.RealCoveringGroups.intertwiningMap_eq_of_agree_on_compactType_of_multiplicity_one
   - Langlands.RealCoveringGroups.compactType_coefficients_eq_of_nonzero_intertwiner
   - Langlands.RealCoveringGroups.compactType_coefficients_reflection_eq_of_affine_generators
-  - Langlands.RealCoveringGroups.exists_orbitEmbedding_and_haarRetraction
   - Langlands.RealCoveringGroups.exists_compactType_subquotient_coefficients_eq_ambient
-  - Langlands.RealCoveringGroups.exists_equiv_compactType_subquotients_of_affine_reflection
   - Langlands.RealCoveringGroups.exists_common_compact_principalSeries_of_discrete_cartan
   - Langlands.RealCoveringGroups.normalized_exponential_mvfderiv_three_parameters_vector
   - Langlands.RealCoveringGroups.compactPrincipalSeries_lieAction_affine_of_discrete_cartan
@@ -47,6 +41,7 @@ lean:
   - Langlands.RealCoveringGroups.jointCompactTypeSubquotientsEquivalent_of_simple_reflections
   - Langlands.RealCoveringGroups.exists_equiv_original_genuine_simple_root_subquotients
   - Langlands.RealCoveringGroups.exists_original_geometric_genuine_inducing_data
+  - Langlands.RealCoveringGroups.exists_equiv_normalizedPrincipalSeries_subquotients_of_simple_reflection
 verification:
   alignment: pending
 ---
@@ -78,14 +73,13 @@ identity at each $z=2n+1$. Every scalar evaluation of the coefficient
 is a polynomial in $z$ by affine dependence of the Lie generators.
 The identity theorem for polynomials gives the assertion. $\square$
 
-In the smooth compact realization induced from $\mu|_M$, the map
-$i(u)(k)=\mu(k)u$ has retraction
-$$
-p(f)=\int_K\mu(k)f(k^{-1})\,dk,
-$$
-where $dk$ is Haar probability measure. Left invariance of $dk$
-gives equivariance, and the integrand for $p(i(u))$ is the constant
-function with value $u$.
+In the compact realization induced from $\mu|_M$, let
+$i(u)(k)=\mu(k)u$. Evaluation at $1$ gives $i(u)(1)=u$, and right
+translation gives $i(\mu(k)u)=\rho(k)i(u)$. Hence $i$ is an injective
+$K$-homomorphism. By complete reducibility, $i(U)$ admits a
+$K$-stable complement. Extending $i^{-1}$ by zero on this complement
+gives a retraction $p$. The preceding proof shows that any two such
+retractions coincide.
 
 If a simple joint subquotient contains $\mu$, compact exactness lifts
 the copy of $\mu$ to the numerator of the subquotient. Multiplicity
@@ -122,3 +116,5 @@ gives a joint isomorphism at every element of the subgroup. This follows
 by composing the isomorphisms through the distinguished constituents at
 the intermediate parameters and using their inverses for inverse
 transformations.
+
+The earlier Lean edition contains supporting arguments in [`JointDistinguishedSubquotientEquivalence.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/JointDistinguishedSubquotientEquivalence.lean).

@@ -72,25 +72,4 @@ def realSpinToComplexEvenClifford : spinGroup Qℝ →* CliffordAlgebra.even Q�
   map_one' := Subtype.ext (map_one _)
   map_mul' g h := Subtype.ext (map_mul _ g.val h.val)
 
-variable {X : Type*} [AddCommGroup X] [Module ℂ X]
-
-/-- A complex even Clifford module defines a representation of the
-real spin group of the coordinate form. -/
-def realSpinRepresentationOfClifford (F : CliffordAlgebra.even Qℂ →ₐ[ℂ] Module.End ℂ X) :
-    Representation ℂ (spinGroup Qℝ) X :=
-  F.toMonoidHom.comp (realSpinToComplexEvenClifford w)
-
-/-- The real scalar $-1$, whenever regarded as a spin element, acts
-on the Clifford module by the scalar $-1$. -/
-theorem realSpinRepresentationOfClifford_scalar_neg
-    (F : CliffordAlgebra.even Qℂ →ₐ[ℂ] Module.End ℂ X)
-    (z : spinGroup Qℝ) (hz : z.val = -1) :
-    realSpinRepresentationOfClifford w F z = -1 := by
-  have he : realSpinToComplexEvenClifford w z = -1 := by
-    apply Subtype.ext
-    change complexifyCoordinateClifford w z.val = -1
-    rw [hz, map_neg, map_one]
-  change F (realSpinToComplexEvenClifford w z) = -1
-  rw [he, map_neg, map_one]
-
 end Langlands.RealCoveringGroups

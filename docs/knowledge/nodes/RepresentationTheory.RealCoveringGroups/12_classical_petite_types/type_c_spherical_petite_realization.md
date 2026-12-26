@@ -18,7 +18,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSphericalPetiteRealization
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootWeights
   declarations:
   - Langlands.RealCoveringGroups.signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents
   - Langlands.RealCoveringGroups.typeCCoordinateRotation_weights

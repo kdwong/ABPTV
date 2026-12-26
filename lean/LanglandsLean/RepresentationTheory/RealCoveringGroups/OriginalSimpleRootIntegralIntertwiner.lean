@@ -1,22 +1,18 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesCompactKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootInducingDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneKernelDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalOtherPositiveKernelDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanRootKernelRotation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelIntertwinerCriterion
-import Mathlib.Tactic
 
 /-!
-# Full original simple-root integral intertwining
+# The simple-root intertwiner at positive odd parameters
 
-Construct the actual compact integral between the original source and
-reflected principal series. The difference of its original infinitesimal
-identity evaluations is a real linear functional on the actual original
-tangent Lie algebra. Its original Cartan, selected upper-root and other
-positive-root values vanish by the original integral theorems. The
-original Borel image and actual Iwasawa tangent sum give full original
-complex Lie intertwining, with the same nonzero spherical-line factor.
+The even power of the sine gives the compact intertwining operator.
+Its defect of infinitesimal equivariance at the identity vanishes on the
+Cartan subalgebra, the chosen root space and the remaining positive
+root spaces. The Borel criterion gives equivariance for the complexified
+Lie algebra and the mass of the kernel gives the spherical scalar.
 
 Home node: `unitary_shimura.linear_pseudospherical_criteria`.
 -/
@@ -31,10 +27,15 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance] originalRootFiniteDimensional
 open scoped Classical
 
-
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2300000 in
-private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
+set_option maxHeartbeats 3900000 in
+/-- At a positive odd coroot parameter, the simple-root integral
+intertwines the complex Lie actions at the given parameter and its
+reflection. Its scalar on the spherical line is nonzero.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_original_simple_root_integral_lie_intertwiner
     {EG EB EK G A D : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
@@ -85,26 +86,16 @@ private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
     (r : ℝ → K)
     (hr : IsNormalizedRootRotation (IG := 𝓘(ℝ, EG)) (IK := 𝓘(ℝ, EK))
       K.subtype (φ α) r)
+    (hpi : r Real.pi ∈ B.comap K.subtype)
+    (hconj : ∀ x : B.comap K.subtype,
+      (∀ t : ℝ, r t * (x : K) = (x : K) * r t) ∨
+      (∀ t : ℝ, r t * (x : K) = (x : K) * r (-t)))
     (Φ : RealCoveringGroup.RealSL 2 →* G)
     (hΦ : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, EG) ∞ Φ)
     (hdΦ : ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
       mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, EG) Φ 1 X = φ α (sl2TangentLieEquiv X))
-    (ν : A →ₗ[ℝ] ℂ) (s : ℂ) (kernel : ℝ → ℂ)
-    (hKernel :
-      let C := B.comap K.subtype
-      let U := smoothFiniteCoinducedSubrepresentation 𝓘(ℝ, EK)
-        (MonoidHom.id K) C.subtype (Representation.trivial ℂ C ℂ)
-      ∃ T : Representation.IntertwiningMap U.toRepresentation U.toRepresentation,
-        (∀ (f : U.toSubmodule) (u : K), (T f).val.val u =
-          ∫ t in (0 : ℝ)..Real.pi, kernel t * f.val.val (r t * u)) ∧
-        (∫ t in (0 : ℝ)..Real.pi, kernel t) ≠ 0)
-    (hCartan : ∀ (F F' : ℝ → ℂ), (∀ t, HasDerivAt F (F' t) t) → Continuous F' →
-      (∫ t in (0 : ℝ)..Real.pi, kernel t * ((s + 1) * (Real.cos (2 * t) : ℂ) * F t +
-        (Real.sin (2 * t) : ℂ) * F' t)) = -(s - 1) * ∫ t in (0 : ℝ)..Real.pi, kernel t * F t)
-    (hUpper : ∀ (F F' : ℝ → ℂ), (∀ t, HasDerivAt F (F' t) t) → Continuous F' →
-      (∫ t in (0 : ℝ)..Real.pi, kernel t * (((s + 1) / 2) * (Real.sin (2 * t) : ℂ) * F t +
-        (Real.sin t : ℂ) ^ 2 * F' t)) = 0)
-    (hν : ν (c₀ ⟨φ α sl2H, hH α⟩) = s) :
+    (ν : A →ₗ[ℝ] ℂ) (n : ℕ)
+    (hν : ν (c₀ ⟨φ α sl2H, hH α⟩) = ((2 * n + 1 : ℕ) : ℂ)) :
     let roots := (Finset.univ.filter (fun β : a.root ↦ 0 < β.1 H₀)).image
       (fun β ↦ (β.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap)
     let Hα := c₀ ⟨φ α sl2H, hH α⟩
@@ -120,15 +111,15 @@ private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
       (Representation.trivial ℂ M ℂ) roots η
     ∃ T : Representation.IntertwiningMap P.toRepresentation Q.toRepresentation,
       (∀ (f : P.toSubmodule) (u : K), (T f).val.val (u : G) =
-        ∫ t in (0 : ℝ)..Real.pi, kernel t *
+        ∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) *
           f.val.val ((r t * u : K) : G)) ∧
       (∀ (X : ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, EG) G) (f : P.toSubmodule),
         T (dP X f) = dQ X (T f)) ∧
       (∀ (v : Representation.invariants (V := P.toSubmodule) P.toRepresentation) (w : Representation.invariants (V := Q.toSubmodule) Q.toRepresentation),
         v.val.val.val (1 : G) = 1 → w.val.val.val (1 : G) = 1 →
           T (v : P.toSubmodule) =
-            (∫ t in (0 : ℝ)..Real.pi, kernel t) • (w : Q.toSubmodule)) ∧
-      (∫ t in (0 : ℝ)..Real.pi, kernel t) ≠ 0 ∧
+            (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n)) • (w : Q.toSubmodule)) ∧
+      (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n)) ≠ 0 ∧
       ∃ htwo : αA Hα = 2, η = ν.comp (Module.reflection htwo).toLinearMap := by
   classical
   let I := 𝓘(ℝ, EG)
@@ -137,6 +128,14 @@ private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
   let : CompleteSpace EB := FiniteDimensional.complete ℝ EB
   let : CompleteSpace EK := FiniteDimensional.complete ℝ EK
   dsimp only
+  let s : ℂ := ((2 * n + 1 : ℕ) : ℂ)
+  change _ = s at hν
+  have hs₁ : s + 1 = ((2 * n + 2 : ℕ) : ℂ) := by dsimp [s]; push_cast; ring
+  have hs₂ : (s + 1) / 2 = ((n + 1 : ℕ) : ℂ) := by dsimp [s]; push_cast; ring
+  have hs₀ : s - 1 = ((2 * n : ℕ) : ℂ) := by dsimp [s]; push_cast; ring
+  let kernel (t : ℝ) : ℂ := (Real.sin t : ℂ) ^ (2 * n)
+  have hcompact := exists_compact_evenSineKernel_intertwiner
+    𝓘(ℝ, EK) (B.comap K.subtype) r hr.1.continuous hr.2.2.1 hpi hconj n
   let roots := (Finset.univ.filter (fun β : a.root ↦ 0 < β.1 H₀)).image
     (fun β ↦ (β.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap)
   let ρ := (1 / 2 : ℝ) • (Algebra.linearMap ℝ ℂ).comp (∑ β ∈ roots, β)
@@ -196,7 +195,8 @@ private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
     rw [htwo, hν, hρ, Complex.ofReal_ofNat]
     ring
   have hcompact := exists_original_principalSeries_compact_kernel_of_convolution
-    B K M hM hsq m logA hm hlog b k hBK hb hk roots r kernel hKernel ν η
+    B K M hM hsq m logA hm hlog b k hBK hb hk roots r kernel
+      ⟨hcompact.choose, hcompact.choose_spec.1, hcompact.choose_spec.2.2⟩ ν η
   let T : Representation.IntertwiningMap P.toRepresentation Q.toRepresentation :=
     Classical.choose hcompact
   have hTpoint := (Classical.choose_spec hcompact).1
@@ -232,23 +232,24 @@ private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
           (c : ℂ) * ev (dQ (1 ⊗ₜ[ℝ] X) (T f)) =
         (c : ℂ) * (evT (dP (1 ⊗ₜ[ℝ] X) f) - ev (dQ (1 ⊗ₜ[ℝ] X) (T f)))
       ring }
+  have covariance := original_principalSeries_rankOneKernel_cartan_and_upper_of_covariance I B K IB IK
+    hB hK R hR hRi m logA hlog roots ν (φ α) r hr Φ hΦ hdΦ YH YE hYH hYE s kernel
+    (fun F F' hF hF' ↦ by simpa only [hs₁, hs₀] using evenSineKernel_cartan_integral n F F' hF hF')
+    (fun F F' hF hF' ↦ by simpa only [hs₂] using evenSineKernel_root_integral n F F' hF hF')
+    hsource f
   have hzeroH : l (φ α sl2H) = 0 := by
-    have hs := (original_principalSeries_rankOneKernel_cartan_and_upper_of_covariance I B K IB IK
-      hB hK R hR hRi m logA hlog roots ν (φ α) r hr Φ hΦ hdΦ YH YE hYH hYE s kernel hCartan hUpper hsource f).1
     have ht := original_normalizedPrincipalSeries_borel_identity_value I B K IB hB
       m logA hlog roots η (T f) YH
     rw [hYH, hlogH, htarget] at ht
     change (T (dP (1 ⊗ₜ[ℝ] φ α sl2H) f)).val.val (1 : G) -
       (dQ (1 ⊗ₜ[ℝ] φ α sl2H) (T f)).val.val (1 : G) = 0
-    rw [hTidentity, hs, ht, hTidentity, sub_self]
+    rw [hTidentity, covariance.1, ht, hTidentity, sub_self]
   have hzeroE : l (φ α sl2E) = 0 := by
-    have hs := (original_principalSeries_rankOneKernel_cartan_and_upper_of_covariance I B K IB IK
-      hB hK R hR hRi m logA hlog roots ν (φ α) r hr Φ hΦ hdΦ YH YE hYH hYE s kernel hCartan hUpper hsource f).2
     have ht := original_normalizedPrincipalSeries_positiveRootSum_identity_zero I B K IB hB
       R hR hRi a H₀ hreg hBimage m logA hlog roots η (T f) (φ α sl2E) hEN
     change (T (dP (1 ⊗ₜ[ℝ] φ α sl2E) f)).val.val (1 : G) -
       (dQ (1 ⊗ₜ[ℝ] φ α sl2E) (T f)).val.val (1 : G) = 0
-    rw [hTidentity, hs, ht, sub_self]
+    rw [hTidentity, covariance.2, ht, sub_self]
   have hzeroS (X : GroupLieAlgebra I G) (hX : X ∈ S) : l X = 0 := by
     have hs := original_principalSeries_weightedKernel_other_positive_eq_zero I B K IB IK
       hB hK R hR hRi a ϑ ha φ hφ hH hE hτ H₀ hreg hBimage m logA hlog
@@ -347,221 +348,5 @@ private theorem exists_original_simple_root_kernel_lie_intertwiner_of_covariance
         exact hzeroS X (hrootS hX)
   have hz : l (j Y) = 0 := hBker ⟨Y, rfl⟩
   exact sub_eq_zero.mp hz
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3900000 in
-/-- The actual original simple-root integral at each positive odd
-coroot parameter intertwines the full original complex Lie actions.
-The actual original reflected parameter and nonzero spherical factor
-are retained; no Lie intertwining or coefficient equality is assumed.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem exists_original_simple_root_integral_lie_intertwiner
-    {EG EB EK G A D : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
-    [FiniteDimensional ℝ EG] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    (B K M : Subgroup G) [Finite M] [CompactSpace K] (hM : M = B ⊓ K)
-    (hsq : ∀ x : M, x ^ 2 = 1)
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-    [ChartedSpace EB B] [LieGroup 𝓘(ℝ, EB) ∞ B]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
-    [ChartedSpace EK K] [LieGroup 𝓘(ℝ, EK) ∞ K]
-    (hB : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, EG) ∞ (B.subtype : B → G))
-    (hK : ContMDiff 𝓘(ℝ, EK) 𝓘(ℝ, EG) ∞ (K.subtype : K → G))
-    [NormedRing D] [NormedAlgebra ℝ D] [CompleteSpace D]
-    (R : G →* Dˣ) (hR : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, D) ∞ R)
-    (hRi : Function.Injective R)
-    [HasCentralRadical ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G)]
-    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, EG) G)]
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, EG) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, EG) G)
-    (ha : ∀ X : a, ϑ (X : GroupLieAlgebra 𝓘(ℝ, EG) G) =
-      -(X : GroupLieAlgebra 𝓘(ℝ, EG) G))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, EG) G)
-    (hφ : ∀ β, φ β ≠ 0) (hH : ∀ β, φ β sl2H ∈ a)
-    (hE : ∀ β, φ β sl2E ∈ weightSpace (GroupLieAlgebra 𝓘(ℝ, EG) G) (β.1 : a → ℝ))
-    (hτ : ∀ β X, φ β (sl2NegativeTranspose X) = ϑ (φ β X))
-    (H₀ : a) (hreg : ∀ β : a.root, β.1 H₀ ≠ 0)
-    (hBimage : (LieGroups.homLieDifferential (I := 𝓘(ℝ, EB)) (J := 𝓘(ℝ, EG))
-      B.subtype).toLinearMap.range = a.toSubmodule ⊔
-        (⨆ β : {β : a.root // 0 < β.1 H₀},
-          (rootSpace a (β.1.1 : a → ℝ)).toSubmodule))
-    (hsum : Function.Surjective
-      ((mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EG) B.subtype 1).coprod
-        (mfderiv 𝓘(ℝ, EK) 𝓘(ℝ, EG) K.subtype 1)))
-    (m : B →* M) (logA : B →* Multiplicative A) (hm : Continuous m)
-    (hlog : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, A) ∞ (fun y : B ↦ (logA y).toAdd))
-    (c₀ : a ≃ₗ[ℝ] A)
-    (hlogCartan : ∀ (Y : GroupLieAlgebra 𝓘(ℝ, EB) B)
-      (hY : mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EG) B.subtype 1 Y ∈ a),
-      mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 Y =
-        c₀ ⟨mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EG) B.subtype 1 Y, hY⟩)
-    (b : G → B) (k : G → K) (hBK : ∀ g, (b g : G) * (k g : G) = g)
-    (hb : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EB) ∞ b)
-    (hk : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EK) ∞ k)
-    (α : a.root)
-    (hSimple : IsAddIndecomposable (fun β : a.root ↦ (β.1 : a →ₗ[ℝ] ℝ))
-      {β : a.root | 0 < β.1 H₀} α)
-    (r : ℝ → K)
-    (hr : IsNormalizedRootRotation (IG := 𝓘(ℝ, EG)) (IK := 𝓘(ℝ, EK))
-      K.subtype (φ α) r)
-    (hpi : r Real.pi ∈ B.comap K.subtype)
-    (hconj : ∀ x : B.comap K.subtype,
-      (∀ t : ℝ, r t * (x : K) = (x : K) * r t) ∨
-      (∀ t : ℝ, r t * (x : K) = (x : K) * r (-t)))
-    (Φ : RealCoveringGroup.RealSL 2 →* G)
-    (hΦ : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, EG) ∞ Φ)
-    (hdΦ : ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, EG) Φ 1 X = φ α (sl2TangentLieEquiv X))
-    (ν : A →ₗ[ℝ] ℂ) (n : ℕ)
-    (hν : ν (c₀ ⟨φ α sl2H, hH α⟩) = ((2 * n + 1 : ℕ) : ℂ)) :
-    let roots := (Finset.univ.filter (fun β : a.root ↦ 0 < β.1 H₀)).image
-      (fun β ↦ (β.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap)
-    let Hα := c₀ ⟨φ α sl2H, hH α⟩
-    let αA := (α.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap
-    let η := ν - ν Hα • (Algebra.linearMap ℝ ℂ).comp αA
-    let P := normalizedPrincipalSeries 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots ν
-    let Q := normalizedPrincipalSeries 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots η
-    let dP := normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots ν
-    let dQ := normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots η
-    ∃ T : Representation.IntertwiningMap P.toRepresentation Q.toRepresentation,
-      (∀ (f : P.toSubmodule) (u : K), (T f).val.val (u : G) =
-        ∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) *
-          f.val.val ((r t * u : K) : G)) ∧
-      (∀ (X : ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, EG) G) (f : P.toSubmodule),
-        T (dP X f) = dQ X (T f)) ∧
-      (∀ (v : Representation.invariants (V := P.toSubmodule) P.toRepresentation) (w : Representation.invariants (V := Q.toSubmodule) Q.toRepresentation),
-        v.val.val.val (1 : G) = 1 → w.val.val.val (1 : G) = 1 →
-          T (v : P.toSubmodule) =
-            (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n)) • (w : Q.toSubmodule)) ∧
-      (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n)) ≠ 0 ∧
-      ∃ htwo : αA Hα = 2, η = ν.comp (Module.reflection htwo).toLinearMap := by
-  let s : ℂ := ((2 * n + 1 : ℕ) : ℂ)
-  have hs₁ : s + 1 = ((2 * n + 2 : ℕ) : ℂ) := by dsimp [s]; push_cast; ring
-  have hs₂ : (s + 1) / 2 = ((n + 1 : ℕ) : ℂ) := by dsimp [s]; push_cast; ring
-  have hs₀ : s - 1 = ((2 * n : ℕ) : ℂ) := by dsimp [s]; push_cast; ring
-  obtain ⟨T, hT, _, hmass⟩ := exists_compact_evenSineKernel_intertwiner
-    𝓘(ℝ, EK) (B.comap K.subtype) r hr.1.continuous hr.2.2.1 hpi hconj n
-  exact exists_original_simple_root_kernel_lie_intertwiner_of_covariance
-    B K M hM hsq hB hK R hR hRi a ϑ ha φ hφ hH hE hτ H₀ hreg hBimage hsum
-    m logA hm hlog c₀ hlogCartan b k hBK hb hk α hSimple r hr Φ hΦ hdΦ
-    ν s (fun t ↦ (Real.sin t : ℂ) ^ (2 * n)) ⟨T, hT, hmass⟩
-    (fun F F' hF hF' ↦ by simpa only [hs₁, hs₀] using evenSineKernel_cartan_integral n F F' hF hF')
-    (fun F F' hF hF' ↦ by simpa only [hs₂] using evenSineKernel_root_integral n F F' hF hF') hν
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3900000 in
-/-- The positive real simple-root integral intertwines the full complexified
-Lie actions on the actual original scalar principal series.
-
-Blueprint: unitary_shimura.type_a_real_simple_root_lie_intertwiner
--/
-theorem exists_original_simple_root_real_integral_lie_intertwiner
-    {EG EB EK G A D : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
-    [FiniteDimensional ℝ EG] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    (B K M : Subgroup G) [Finite M] [CompactSpace K] (hM : M = B ⊓ K)
-    (hsq : ∀ x : M, x ^ 2 = 1)
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-    [ChartedSpace EB B] [LieGroup 𝓘(ℝ, EB) ∞ B]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
-    [ChartedSpace EK K] [LieGroup 𝓘(ℝ, EK) ∞ K]
-    (hB : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, EG) ∞ (B.subtype : B → G))
-    (hK : ContMDiff 𝓘(ℝ, EK) 𝓘(ℝ, EG) ∞ (K.subtype : K → G))
-    [NormedRing D] [NormedAlgebra ℝ D] [CompleteSpace D]
-    (R : G →* Dˣ) (hR : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, D) ∞ R)
-    (hRi : Function.Injective R)
-    [HasCentralRadical ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G)]
-    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, EG) G)]
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, EG) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, EG) G)
-    (ha : ∀ X : a, ϑ (X : GroupLieAlgebra 𝓘(ℝ, EG) G) =
-      -(X : GroupLieAlgebra 𝓘(ℝ, EG) G))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, EG) G)
-    (hφ : ∀ β, φ β ≠ 0) (hH : ∀ β, φ β sl2H ∈ a)
-    (hE : ∀ β, φ β sl2E ∈ weightSpace (GroupLieAlgebra 𝓘(ℝ, EG) G) (β.1 : a → ℝ))
-    (hτ : ∀ β X, φ β (sl2NegativeTranspose X) = ϑ (φ β X))
-    (H₀ : a) (hreg : ∀ β : a.root, β.1 H₀ ≠ 0)
-    (hBimage : (LieGroups.homLieDifferential (I := 𝓘(ℝ, EB)) (J := 𝓘(ℝ, EG))
-      B.subtype).toLinearMap.range = a.toSubmodule ⊔
-        (⨆ β : {β : a.root // 0 < β.1 H₀},
-          (rootSpace a (β.1.1 : a → ℝ)).toSubmodule))
-    (hsum : Function.Surjective
-      ((mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EG) B.subtype 1).coprod
-        (mfderiv 𝓘(ℝ, EK) 𝓘(ℝ, EG) K.subtype 1)))
-    (m : B →* M) (logA : B →* Multiplicative A) (hm : Continuous m)
-    (hlog : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, A) ∞ (fun y : B ↦ (logA y).toAdd))
-    (c₀ : a ≃ₗ[ℝ] A)
-    (hlogCartan : ∀ (Y : GroupLieAlgebra 𝓘(ℝ, EB) B)
-      (hY : mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EG) B.subtype 1 Y ∈ a),
-      mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, A) (fun b : B ↦ (logA b).toAdd) 1 Y =
-        c₀ ⟨mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EG) B.subtype 1 Y, hY⟩)
-    (b : G → B) (k : G → K) (hBK : ∀ g, (b g : G) * (k g : G) = g)
-    (hb : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EB) ∞ b)
-    (hk : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EK) ∞ k)
-    (α : a.root)
-    (hSimple : IsAddIndecomposable (fun β : a.root ↦ (β.1 : a →ₗ[ℝ] ℝ))
-      {β : a.root | 0 < β.1 H₀} α)
-    (r : ℝ → K)
-    (hr : IsNormalizedRootRotation (IG := 𝓘(ℝ, EG)) (IK := 𝓘(ℝ, EK))
-      K.subtype (φ α) r)
-    (hpi : r Real.pi ∈ B.comap K.subtype)
-    (hconj : ∀ x : B.comap K.subtype,
-      (∀ t : ℝ, r t * (x : K) = (x : K) * r t) ∨
-      (∀ t : ℝ, r t * (x : K) = (x : K) * r (-t)))
-    (Φ : RealCoveringGroup.RealSL 2 →* G)
-    (hΦ : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, EG) ∞ Φ)
-    (hdΦ : ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, EG) Φ 1 X = φ α (sl2TangentLieEquiv X))
-    (ν : A →ₗ[ℝ] ℂ) {s : ℝ} (hs : 0 < s)
-    (hν : ν (c₀ ⟨φ α sl2H, hH α⟩) = (s : ℂ)) :
-    let roots := (Finset.univ.filter (fun β : a.root ↦ 0 < β.1 H₀)).image
-      (fun β ↦ (β.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap)
-    let Hα := c₀ ⟨φ α sl2H, hH α⟩
-    let αA := (α.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap
-    let η := ν - ν Hα • (Algebra.linearMap ℝ ℂ).comp αA
-    let P := normalizedPrincipalSeries 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots ν
-    let Q := normalizedPrincipalSeries 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots η
-    let dP := normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots ν
-    let dQ := normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA
-      (Representation.trivial ℂ M ℂ) roots η
-    ∃ T : Representation.IntertwiningMap P.toRepresentation Q.toRepresentation,
-      (∀ (f : P.toSubmodule) (u : K), (T f).val.val (u : G) =
-        ∫ t in (0 : ℝ)..Real.pi, ((Real.sin t ^ (s - 1) : ℝ) : ℂ) *
-          f.val.val ((r t * u : K) : G)) ∧
-      (∀ (X : ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, EG) G) (f : P.toSubmodule),
-        T (dP X f) = dQ X (T f)) ∧
-      (∀ (v : Representation.invariants (V := P.toSubmodule) P.toRepresentation) (w : Representation.invariants (V := Q.toSubmodule) Q.toRepresentation),
-        v.val.val.val (1 : G) = 1 → w.val.val.val (1 : G) = 1 →
-          T (v : P.toSubmodule) =
-            (∫ t in (0 : ℝ)..Real.pi, ((Real.sin t ^ (s - 1) : ℝ) : ℂ)) • (w : Q.toSubmodule)) ∧
-      (∫ t in (0 : ℝ)..Real.pi, ((Real.sin t ^ (s - 1) : ℝ) : ℂ)) ≠ 0 ∧
-      ∃ htwo : αA Hα = 2, η = ν.comp (Module.reflection htwo).toLinearMap := by
-  have hs₁ : (s : ℂ) + 1 = ((s + 1 : ℝ) : ℂ) := by
-    simp only [Complex.ofReal_add, Complex.ofReal_one]
-  have hs₀ : (s : ℂ) - 1 = ((s - 1 : ℝ) : ℂ) := by
-    simp only [Complex.ofReal_sub, Complex.ofReal_one]
-  have hs₂ : ((s : ℂ) + 1) / 2 = (((s + 1) / 2 : ℝ) : ℂ) := by
-    simp only [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_ofNat]
-  obtain ⟨T, hT, _, hmass⟩ := exists_compact_realSineKernel_intertwiner
-    𝓘(ℝ, EK) (B.comap K.subtype) r hr.1.continuous hr.2.2.1 hpi hconj hs
-  exact exists_original_simple_root_kernel_lie_intertwiner_of_covariance
-    B K M hM hsq hB hK R hR hRi a ϑ ha φ hφ hH hE hτ H₀ hreg hBimage hsum
-    m logA hm hlog c₀ hlogCartan b k hBK hb hk α hSimple r hr Φ hΦ hdΦ
-    ν (s : ℂ) (fun t ↦ ((Real.sin t ^ (s - 1) : ℝ) : ℂ)) ⟨T, hT, hmass⟩
-    (fun F F' hF hF' ↦ by simpa only [hs₁, hs₀] using realSineKernel_cartan_integral hs F F' hF hF')
-    (fun F F' hF hF' ↦ by simpa only [hs₂] using realSineKernel_root_integral hs F F' hF hF') hν
 
 end Langlands.RealCoveringGroups

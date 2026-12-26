@@ -2,8 +2,6 @@ import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
-import Mathlib.GroupTheory.Index
-import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Finiteness of the original compact Cartan intersection
@@ -98,7 +96,10 @@ theorem compactCartanIntersection_finite_and_sq_eq_one
 set_option backward.isDefEq.respectTransparency false in
 /-- The original algebraic involution acts by inversion on the original closed split
 Cartan, whose real points are the specified Borel intersection. Consequently its
-intersection with the compact fixed subgroup consists exactly of its two-torsion. -/
+intersection with the compact fixed subgroup consists exactly of its two-torsion.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
 theorem cartanInvolution_inverts_splitCartan
     (G : Grp (Over (Spec R))) [IsAffine G.X.left] (P : Subobject G)
     (hP : IsClosedSubgroupScheme G P) (hT : Langlands.Tori.IsSplitTorus ℝ (P : Grp _))
@@ -166,7 +167,10 @@ theorem cartanInvolution_inverts_splitCartan
 
 set_option backward.isDefEq.respectTransparency false in
 /-- In a basis of its split Cartan's character lattice the original compact
-Cartan intersection is the product of the corresponding real sign groups. -/
+Cartan intersection is the product of the corresponding real sign groups.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
 theorem compactCartanIntersection_mulEquiv_signs
     (G : Grp (Over (Spec R))) [IsAffine G.X.left] (P : Subobject G)
     (hP : IsClosedSubgroupScheme G P) {L : Type} [AddCommGroup L] {r : ℕ}

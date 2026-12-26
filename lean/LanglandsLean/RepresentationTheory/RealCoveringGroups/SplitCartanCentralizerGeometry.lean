@@ -25,8 +25,8 @@ open CategoryTheory.CartesianMonoidalCategory
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -34,9 +34,6 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
-
-private abbrev cartanRealMap {A G : Grp (Over S)} (f : A ⟶ G) :
-    (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_diagonal_tangent_lieHom
@@ -127,7 +124,7 @@ theorem isDominant_scalarExtension_oppositeSpecializationProduct_of_diagonal
     (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
     [IsTriangularizable ℝ a (Tangent G)]
     (ha : (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (cartanRealMap j)).toLinearMap.range = a.toSubmodule) (H : a)
+      (realGroupHom j)).toLinearMap.range = a.toSubmodule) (H : a)
     {n : ℕ} (ρ : G ⟶ GeneralLinear.groupScheme ℝ n) [IsClosedImmersion ρ.hom.hom.left]
     (m : Fin n → ℤ) (w : Fin n → ℝ) (hm : ∀ i k, m i < m k ↔ w i < w k)
     (hmat : ∀ t : ℝ, (generalLinearRealPointHom G.X.left n ρ
@@ -167,7 +164,7 @@ theorem isDominant_scalarExtension_oppositeSpecializationProduct_of_diagonal
   let M := (L : Grp (Over S))
   have hH : (H : Tangent G) ∈
       (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-        (cartanRealMap j)).toLinearMap.range := by
+        (realGroupHom j)).toLinearMap.range := by
     rw [ha]
     exact H.property
   let : IsClosedImmersion P.arrow.hom.hom.left := hP
@@ -229,12 +226,12 @@ theorem algebraicCentralizer_exp_geometricallyConnected_of_splitCartan
     (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
     [IsTriangularizable ℝ a (Tangent G)]
     (ha : (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (cartanRealMap j)).toLinearMap.range = a.toSubmodule) (H : a) :
+      (realGroupHom j)).toLinearMap.range = a.toSubmodule) (H : a) :
     GeometricallyConnected (algebraicRealPointCentralizer G
       (lieGroupExp (I := Chart G) (H : Tangent G)) : Grp (Over S)).X.hom := by
   have hH : (H : Tangent G) ∈
       (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-        (cartanRealMap j)).toLinearMap.range := by
+        (realGroupHom j)).toLinearMap.range := by
     rw [ha]
     exact H.property
   obtain ⟨n, ρ, w, m, c, hρ, hm, hmat, hc, hcentral⟩ :=
@@ -335,7 +332,7 @@ theorem algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots
     ∀ (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
       [IsTriangularizable ℝ a (Tangent G)],
       (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-        (cartanRealMap P.arrow)).toLinearMap.range = a.toSubmodule →
+        (realGroupHom P.arrow)).toLinearMap.range = a.toSubmodule →
       ∀ H : a, (∀ α : a.root, α.1 H ≠ 0) →
         algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (H : Tangent G)) = P := by
   dsimp only
@@ -346,7 +343,7 @@ theorem algebraicRealPointCentralizer_exp_eq_splitTorus_of_regular_roots
   intro a _ _ ha H hreg
   have hH : (H : Tangent G) ∈
       (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-        (cartanRealMap P.arrow)).toLinearMap.range := by
+        (realGroupHom P.arrow)).toLinearMap.range := by
     rw [ha]
     exact H.property
   let L := algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (H : Tangent G))
@@ -392,7 +389,7 @@ theorem centralizer_splitCartan_exponentials_eq_splitTorus
     ∀ (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
       [IsTriangularizable ℝ a (Tangent G)],
       (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-        (cartanRealMap P.arrow)).toLinearMap.range = a.toSubmodule →
+        (realGroupHom P.arrow)).toLinearMap.range = a.toSubmodule →
       Subgroup.centralizer ((lieGroupExp (I := Chart G)) '' (a : Set (Tangent G))) =
         subgroupSchemePoints G P pt := by
   dsimp only
@@ -420,7 +417,7 @@ theorem centralizer_splitCartan_exponentials_eq_splitTorus
   · intro x hx
     rw [Subgroup.mem_centralizer_iff]
     rintro _ ⟨Y, hY, rfl⟩
-    let j := cartanRealMap P.arrow
+    let j := realGroupHom P.arrow
     let j₀ := P.arrow.hom.hom.left
     let : j₀.IsOver S := ⟨Over.w P.arrow.hom.hom⟩
     let : IsMonHom (j₀.asOver S) := inferInstanceAs (IsMonHom P.arrow.hom.hom)
@@ -462,7 +459,7 @@ theorem centralizer_exponentialSubgroup_eq_comap_original_splitTorus
     ∀ (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
       [IsTriangularizable ℝ a (Tangent G)],
       (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-        (cartanRealMap P.arrow)).toLinearMap.range = a.toSubmodule →
+        (realGroupHom P.arrow)).toLinearMap.range = a.toSubmodule →
       W.map (LieGroups.homLieHom p hp).toLinearMap = a.toSubmodule →
       Subgroup.centralizer (exponentialSubgroup (M := 𝓘(ℝ, E)) W : Set H) =
         (subgroupSchemePoints G P pt).comap p := by

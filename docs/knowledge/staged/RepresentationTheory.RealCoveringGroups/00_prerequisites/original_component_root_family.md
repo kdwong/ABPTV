@@ -11,6 +11,12 @@ uses:
   - root_data.ideal_cartan_roots
   - unitary_shimura.cartan_involution_ideals
   - unitary_shimura.normalized_root_homomorphisms
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalComponentRootFamily
+  declarations:
+    - Langlands.RealCoveringGroups.exists_original_component_root_family
 verification: {}
 ---
 
@@ -49,5 +55,3 @@ original root vector consequently defines a component root. Its extension
 has the same original nonzero root vector, and hence the same root.
 Uniqueness follows from disjointness of distinct original simple ideals
 and injectivity of each original component root embedding. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

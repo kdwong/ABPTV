@@ -1,5 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalCorootLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCartanImagesFromEndpoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualPositiveCartanFromCoroots
@@ -7,7 +5,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TorusHomFromActualC
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanFromInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalEndpointCommutatorAssembly
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealLieSimplicity
 
 /-! # The metaplectic-root criterion for the original split Cartan -/
 
@@ -19,33 +16,20 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev actualCartanGeometryOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev actualCartanGeometryGrp := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev actualCartanGeometryTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev actualCartanGeometrySmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev actualCartanGeometryChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
-abbrev actualCartanGeometryLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev actualCartanGeometryT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] actualCartanGeometryOver actualCartanGeometryGrp
-  actualCartanGeometryTopology actualCartanGeometrySmooth actualCartanGeometryChartedSpace
-  actualCartanGeometryLieGroup actualCartanGeometryT2Space
-local instance actualCartanGeometryAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 variable (P : Subobject G)
 local notation "T[" Q "]" => (Q : Grp (Over (Spec R)))
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-local instance actualCartanGeometryFiniteDimensional : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
   (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (S ⟶ G.X))
@@ -64,9 +48,7 @@ local notation "K" => cartanFixedSubgroup θ
 local notation "Kt" => C.preimage K
 local notation "M" => compactCartanIntersection θ B
 
-
-local instance actualCartanGeometryCocharComm (U : Grp (Over (Spec R))) [IsCommMonObj U.X] :
-    CommGroup (CocharacterGroup R U) := inferInstanceAs (CommGroup (𝔾ₘ R ⟶ U))
+attribute [local instance] actualCocharDiffComm
 
 include hP hT ϑ hϑ hθ hA hc hC in
 set_option maxHeartbeats 10000000 in
@@ -130,23 +112,26 @@ theorem exists_actual_cartan_images_from_geometric_data
   let : IsTopologicalGroup (S ⟶ G.X) := topologicalGroup_of_lieGroup (Chart G) ∞
   have hgeometry := exists_original_metaplectic_root_criterion (E := E) (W := W)
     G P hP hT ϑ hϑ θ hθ B hA hc C hC hG
-  dsimp only at hgeometry
-  obtain ⟨nA, nK, cA, cK, hcharts⟩ := hgeometry
+  refine hgeometry.elim fun nA z ↦ z.elim fun nK z ↦ z.elim fun cA z ↦ z.elim fun cK z ↦ ?_
   let := cA
   let := cK
-  obtain ⟨hLA, hLK, hcomp, hcartan⟩ := hcharts
+  refine z.elim fun hLA z ↦ z.elim fun hLK z ↦ z.elim fun hcomp z ↦ ?_
   let := hLA
   let := hLK
   let := hcomp
-  obtain ⟨a, ha, hs, hsi, hrad, hroots⟩ := hcartan
+  refine z.elim fun a z ↦ z.elim fun ha z ↦ z.elim fun hs z ↦ z.elim fun hsi z ↦ z.elim fun hrad z ↦ ?_
   let := ha
   let := hrad
-  obtain ⟨φ, rot, χ, c, f, F, hR, hχ, _, _, hdc, hf, hdf, hF, hd, hi, hneg, hrest⟩ := hroots
+  refine z.elim fun φ z ↦ z.elim fun rot z ↦ z.elim fun χ z ↦ z.elim fun c z ↦ z.elim fun f z ↦
+    z.elim fun F z ↦ z.elim fun hR z ↦ ?_
+  refine z.elim fun hχ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun hdc z ↦ z.elim fun hf z ↦
+    z.elim fun hdf z ↦ z.elim fun hF z ↦ z.elim fun hd z ↦ z.elim fun hi z ↦ z.elim fun hneg hrest ↦ ?_
   let := hR.2.2.2.2.1
   let := isSimple_realLie_of_geometricallyAlmostSimple G hG
-  obtain ⟨hnotG2, hG2, eA, heA, hχd, hcd, hgen⟩ := hrest
+  refine hrest.elim fun hnotG2 z ↦ z.elim fun hG2 z ↦ z.elim fun eA z ↦ z.elim fun heA z ↦ z.elim fun hχd z ↦
+    z.elim fun hcd hgen ↦ ?_
   refine ⟨a, ha, hR.2.2.2.2.1, inferInstance, ?_⟩
-  dsimp only
+  whnf
   let : Module ℚ a := Module.compHom a (algebraMap ℚ ℝ)
   let : Module ℚ (Module.Dual ℝ a) := Module.compHom (Module.Dual ℝ a) (algebraMap ℚ ℝ)
   let Qr := IsKilling.rootSystem a
@@ -200,14 +185,8 @@ theorem exists_actual_cartan_images_from_geometric_data
   intro long t ht hmax
   let : Nonempty a.root := ⟨long⟩
   let : Q.IsIrreducible := rationalRootPairing_isIrreducible Qr
-  have hmeta (i : a.root) : isMeta i ↔ ¬ (2 : ℤ) ∣ t i := by
-    apply metaplectic_iff_odd_reciprocal_of_root_criterion Q Qr (Equiv.refl _)
-      (fun i j ↦ (rationalRootPairing_pairingIn Qr i j).symm) long i hmax (t i) (ht i)
-    by_cases h : Qr.IsG2
-    · exact ⟨fun _ ↦ Or.inl h, fun _ ↦ hG2 h i⟩
-    · have hn := Qr.not_isG2_iff_isNotG2.mp h
-      exact ⟨fun hm ↦ Or.inr ((hnotG2 hn i).mp hm),
-        fun hm ↦ (hnotG2 hn i).mpr (hm.resolve_left h)⟩
+  have hmeta := metaplectic_iff_odd_of_root_cases Q Qr (Equiv.refl _)
+    (fun i j ↦ (rationalRootPairing_pairingIn Qr i j).symm) long hmax t ht isMeta hnotG2 hG2
   intro J X' Y' hX hY hfree hfinite D' G' P' d' ψ hψ M' hM'
   let : IsAffineHom G'.X.hom := d'.algebraic.2.1
   let : IsAffine G'.X.left := isAffine_of_isAffineHom G'.X.hom
@@ -238,5 +217,4 @@ theorem exists_actual_cartan_images_from_geometric_data
   · exact himages
 
 end Langlands.RealCoveringGroups
-
 

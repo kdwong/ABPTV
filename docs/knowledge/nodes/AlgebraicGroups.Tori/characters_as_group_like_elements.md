@@ -12,17 +12,9 @@ uses:
 - tori.character_and_cocharacter_lattices
 - affine_group_schemes.group_scheme_homomorphism
 - affine_group_schemes.group_algebra_scheme
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
-  declarations:
-  - Langlands.Tori.diagGroupLikeEquiv
-  - Langlands.Tori.characterGroup_diag_equiv
-  - Langlands.Tori.nonempty_characterGroup_equiv_groupLike
 verification:
   statement: accepted
   proof: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the identification stated for an arbitrary affine group scheme over an arbitrary base, with the torus case as a specialization?"
@@ -88,3 +80,5 @@ group-like unit \(u\) defines an algebra map \(R[\mathbb{Z}] \to A\),
 bialgebra map. The two constructions are mutually inverse. For a Hopf
 algebra, \(S(u)\,u = \varepsilon(u) = 1\) shows group-likes are
 units.
+
+The earlier edition records the related statements in [CharacterGroup.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean). The statements `characterGroup_diag_equiv`, `nonempty_characterGroup_equiv_groupLike` are unproved there.

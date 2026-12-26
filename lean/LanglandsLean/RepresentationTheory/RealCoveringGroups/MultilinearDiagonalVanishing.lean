@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerPolarization
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Fin.VecNotation
 
 /-! # Diagonal vanishing away from a hyperplane
 
@@ -72,5 +69,3 @@ theorem multilinear_diagonal_eq_zero_of_linear_mul_eq_zero
   simpa only [zero_smul, add_zero] using hz
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.multilinear_diagonal_eq_zero_of_linear_mul_eq_zero

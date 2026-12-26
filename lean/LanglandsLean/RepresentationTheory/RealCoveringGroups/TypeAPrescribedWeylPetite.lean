@@ -1,20 +1,117 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorOrbitWeyl
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteRealization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactRankTwo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAConsecutiveSphericalMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalPetiteRealization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalWeylPetiteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearPetiteSphericalSign
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
-import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.Basic
 
 /-! # Spherical petite Weyl classes for prescribed type A planes -/
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Matrix Module Representation
+open scoped ContDiff Manifold TensorProduct
+
+variable {ι : Type} {β α E H F B : Type*}
+  [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] [Fintype β] [DecidableEq β]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace (Matrix.SpecialLinearGroup ι ℝ)]
+  [ChartedSpace H (Matrix.SpecialLinearGroup ι ℝ)]
+  [LieGroup I ∞ (Matrix.SpecialLinearGroup ι ℝ)]
+  [BoundarylessManifold I (Matrix.SpecialLinearGroup ι ℝ)] [T2Space (Matrix.SpecialLinearGroup ι ℝ)]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
+  {IC : ModelWithCorners ℝ F B}
+  [TopologicalSpace ↥(specialLinearOrthogonalSubgroup ι)]
+  [ChartedSpace B ↥(specialLinearOrthogonalSubgroup ι)]
+  [LieGroup IC ∞ ↥(specialLinearOrthogonalSubgroup ι)]
+  [T2Space ↥(specialLinearOrthogonalSubgroup ι)] [CompactSpace ↥(specialLinearOrthogonalSubgroup ι)]
+
+local notation "SLR" => Matrix.SpecialLinearGroup ι ℝ
+local notation "A" => specialLinearDiagonalCartan ι
+local notation "KC" => specialLinearOrthogonalSubgroup ι
+local notation "J" => (Fin 2 ⊕ β)
+
+local notation "W[" j "]" => (⋀[ℂ]^j (ι → ℂ))
+local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
+local notation "L[" j "," x "]" => compactExteriorTensorOrbitSpan j x
+set_option quotPrecheck false in
+local notation "T[" k "]" => (twoRowDeletionKernel (ι := ι) k).toRepresentation.comp
+  (typeACompactWeylEquiv (ι := ι)).toMonoidHom
+
+attribute [local instance] Submodule.module
+
+local instance typeAPetiteOrbitAddCommGroup (j : ℕ) (x : V[j]) :
+    AddCommGroup ↥(L[j,x]).toSubmodule :=
+  Module.addCommMonoidToAddCommGroup ℂ
+
+local instance typeAPetiteOrbitRealModule (j : ℕ) (x : V[j]) :
+    Module ℝ ↥(L[j,x]).toSubmodule := Module.restrictScalars ℝ ℂ _
+
+local instance typeAPetiteOrbitScalarTower (j : ℕ) (x : V[j]) :
+    IsScalarTower ℝ ℂ ↥(L[j,x]).toSubmodule := IsScalarTower.restrictScalars ℝ ℂ _
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1800000 in
+/-- Every positive-degree two-row deletion representation for the actual
+type A Weyl quotient belongs to the spherical petite Weyl constituent set,
+under the matrix smoothness and normalized root integration hypotheses.
+
+Blueprint: unitary_shimura.type_a_spherical_petite_realization
+-/
+theorem twoRowDeletionWeylType_mem_typeASphericalPetiteWeylConstituents
+    (k : ℕ) (hcard : 2 * (k + 1) ≤ Fintype.card ι)
+    (hEntry : ∀ a b, ContMDiff IC 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val a b))
+    (e : α → J ≃ ι)
+    (φ : α → LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I SLR)
+    (γ : α → ℝ → KC)
+    (hγ : ∀ a, IsNormalizedRootRotation (IG := I) (IK := IC) (KC).subtype (φ a) (γ a))
+    (hi : ContMDiff IC I ∞ (KC).subtype)
+    (hf : ∀ a, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (typeASpecialLinearPlaneInclusion (e a)))
+    (hdf : ∀ a (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
+      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I (typeASpecialLinearPlaneInclusion (e a)) 1 X =
+        φ a (sl2TangentLieEquiv X)) :
+    ∃ hT : IsIrreducible T[k], weylTypeMk A KC (FDRep.of T[k]) hT ∈
+      petiteWeylConstituents A KC (fun a ↦ rootCompactGenerator (I := IC) (γ a) (hγ a).2.1)
+        (Representation.trivial ℂ ↥(A ⊓ KC) ℂ) (trivial_comp_cartan_inclusion A KC) := by
+  classical
+  let : Finite ↥(A ⊓ KC) := finite_typeACompactCartanIntersection
+  let q := typeACompactWeylEquiv (ι := ι)
+  have hT : IsIrreducible T[k] :=
+    (irreducible_comp_surjective_iff q.toMonoidHom q.surjective _).mpr
+      (twoRowDeletionKernel_irreducible hcard)
+  refine ⟨hT, ?_⟩
+  obtain ⟨p⟩ : Nonempty (Fin (k + 1) × Bool ↪ ι) :=
+    Function.Embedding.nonempty_of_card_le (by simpa [Nat.mul_comm] using hcard)
+  let c : Fin (k + 1) → ℂ := fun _ ↦ Complex.I
+  have hc (i) : c i * c i = -1 := Complex.I_mul_I
+  let w := coordinatePairWedge p c
+  let x := w ⊗ₜ[ℂ] w
+  let hV : Module.Finite ℂ V[k+1] := Module.Finite.of_basis
+    (Basis.tensorProduct ((Pi.basisFun ℂ ι).exteriorPower (k + 1))
+      ((Pi.basisFun ℂ ι).exteriorPower (k + 1)))
+  let hL : Module.Finite ℂ ↥(L[k+1,x]).toSubmodule := by
+    let : IsNoetherian ℂ V[k+1] :=
+      @isNoetherian_of_isNoetherianRing_of_finite ℂ V[k+1] _ _ _ _ hV
+    exact Module.Finite.of_injective (R := ℂ) (S := ℂ) (N := V[k+1])
+      (L[k+1,x]).toSubmodule.subtype Subtype.val_injective
+  obtain ⟨hμ, hlevel⟩ :=
+    exists_smooth_level_two_typeACompactExteriorTensorOrbit (I := I) (IC := IC)
+      (k + 1) x hV hL hEntry e φ γ hγ hi hf hdf
+  exact weylTypeMk_mem_sphericalPetiteWeylConstituents_of_level A KC
+    (typeACompactExteriorTensorOrbitRepresentation (k + 1) x) hL hμ _ hlevel _ hT
+    (typeACompactExteriorTensorOrbitSphericalEquiv k p c hc hcard)
+
+end
+
 open Matrix Module Representation RootPairing
 open scoped ContDiff Manifold
-
-namespace Langlands.RealCoveringGroups
 
 variable {n : ℕ} {ι M L β E H F B : Type*}
   [Fintype ι] [AddCommGroup M] [Module ℝ M] [FiniteDimensional ℝ M]
@@ -243,6 +340,25 @@ theorem exists_typeA_sphericalPetite_eq_WeylPetite
   exact ⟨(typeACompactWeylEquiv (ι := J)).trans u,
     typeA_sphericalPetite_eq_WeylPetite_for_weylEquiv P b s hs hEntry e he₀ he₁ φ γ hγ hi hf hdf u hu⟩
 
+section
+
+variable [IsTopologicalGroup ↥(specialLinearOrthogonalSubgroup (Fin (n+1)))]
+  [ConnectedSpace ↥(specialLinearOrthogonalSubgroup (Fin (n+1)))]
+  (b : P.Base) (s : b.support ≃ Fin n)
+  (hs : ∀ i j, b.cartanMatrix i j = CartanMatrix.A n (s i) (s j))
+  (hEntry : ∀ p q, ContMDiff IC 𝓘(ℝ, ℝ) ∞ (fun g : (specialLinearOrthogonalSubgroup (Fin (n+1))) ↦
+    g.val.val p q))
+  (e : ι → (Fin 2 ⊕ β) ≃ (Fin (n+1)))
+  (he₀ : ∀ i : b.support, e i (.inl 0) = (s i).castSucc)
+  (he₁ : ∀ i : b.support, e i (.inl 1) = (s i).succ)
+  (φ : ι → LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I (Matrix.SpecialLinearGroup (Fin (n+1)) ℝ))
+  (γ : ι → ℝ → (specialLinearOrthogonalSubgroup (Fin (n+1))))
+  (hγ : ∀ a, IsNormalizedRootRotation (IG := I) (IK := IC) (specialLinearOrthogonalSubgroup (Fin (n+1))).subtype (φ a) (γ a))
+  (hi : ContMDiff IC I ∞ (specialLinearOrthogonalSubgroup (Fin (n+1))).subtype)
+  (hf : ∀ a, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (typeASpecialLinearPlaneInclusion (e a)))
+
+include hs hEntry he₀ he₁ hγ hi hf
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
 /-- Both spherical assertions hold for the composite of the compact
@@ -251,19 +367,6 @@ permutation quotient and the specified ordered Weyl identification.
 Blueprint: unitary_shimura.type_a_spherical_petite_realization
 -/
 theorem typeA_sphericalPetiteClassification_for_weylEquiv
-    [IsTopologicalGroup ↥(specialLinearOrthogonalSubgroup (Fin (n+1)))]
-    [ConnectedSpace ↥(specialLinearOrthogonalSubgroup (Fin (n+1)))]
-    (b : P.Base) (s : b.support ≃ Fin n)
-    (hs : ∀ i j, b.cartanMatrix i j = CartanMatrix.A n (s i) (s j))
-    (hEntry : ∀ p q, ContMDiff IC 𝓘(ℝ, ℝ) ∞ (fun g : K ↦ g.val.val p q))
-    (e : ι → (Fin 2 ⊕ β) ≃ J)
-    (he₀ : ∀ i : b.support, e i (.inl 0) = (s i).castSucc)
-    (he₁ : ∀ i : b.support, e i (.inl 1) = (s i).succ)
-    (φ : ι → LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I SLR)
-    (γ : ι → ℝ → K)
-    (hγ : ∀ a, IsNormalizedRootRotation (IG := I) (IK := IC) (K).subtype (φ a) (γ a))
-    (hi : ContMDiff IC I ∞ (K).subtype)
-    (hf : ∀ a, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (typeASpecialLinearPlaneInclusion (e a)))
     (hdf : ∀ a (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
       mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I (typeASpecialLinearPlaneInclusion (e a)) 1 X =
         φ a (sl2TangentLieEquiv X))
@@ -318,19 +421,6 @@ spherical multiplicity spaces.
 Blueprint: unitary_shimura.type_a_spherical_petite_realization
 -/
 theorem exists_typeA_sphericalPetite_eq_WeylPetite_and_individual
-    [IsTopologicalGroup ↥(specialLinearOrthogonalSubgroup (Fin (n+1)))]
-    [ConnectedSpace ↥(specialLinearOrthogonalSubgroup (Fin (n+1)))]
-    (b : P.Base) (s : b.support ≃ Fin n)
-    (hs : ∀ i j, b.cartanMatrix i j = CartanMatrix.A n (s i) (s j))
-    (hEntry : ∀ p q, ContMDiff IC 𝓘(ℝ, ℝ) ∞ (fun g : K ↦ g.val.val p q))
-    (e : ι → (Fin 2 ⊕ β) ≃ J)
-    (he₀ : ∀ i : b.support, e i (.inl 0) = (s i).castSucc)
-    (he₁ : ∀ i : b.support, e i (.inl 1) = (s i).succ)
-    (φ : ι → LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I SLR)
-    (γ : ι → ℝ → K)
-    (hγ : ∀ a, IsNormalizedRootRotation (IG := I) (IK := IC) (K).subtype (φ a) (γ a))
-    (hi : ContMDiff IC I ∞ (K).subtype)
-    (hf : ∀ a, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (typeASpecialLinearPlaneInclusion (e a)))
     (hdf : ∀ a (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
       mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I (typeASpecialLinearPlaneInclusion (e a)) 1 X =
         φ a (sl2TangentLieEquiv X)) :
@@ -352,5 +442,7 @@ theorem exists_typeA_sphericalPetite_eq_WeylPetite_and_individual
   obtain ⟨u, hu⟩ := exists_weylEquiv_typeA P b s hs
   exact ⟨(typeACompactWeylEquiv (ι := J)).trans u,
     typeA_sphericalPetiteClassification_for_weylEquiv P b s hs hEntry e he₀ he₁ φ γ hγ hi hf hdf u hu⟩
+
+end
 
 end Langlands.RealCoveringGroups

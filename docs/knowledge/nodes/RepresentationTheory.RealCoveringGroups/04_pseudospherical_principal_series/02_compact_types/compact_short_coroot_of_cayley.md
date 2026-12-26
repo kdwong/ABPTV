@@ -15,15 +15,11 @@ lean:
   repository: langlands
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactShortCoroot
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryCorootConjugacy
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredImaginaryCorootConjugacy
   declarations:
     - Langlands.RealCoveringGroups.noncompact_imaginary_root_of_normalized_cayley
     - Langlands.RealCoveringGroups.exists_compact_imaginary_short_coroot_of_normalized_cayley
     - Langlands.RealCoveringGroups.compact_short_coroot_eq_or_eq_neg_half_bracket_of_normalized_cayley
-    - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_short_generator_of_cayley
-    - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_prescribed_compact_short_coroot_of_cayley_plane
-    - Langlands.RealCoveringGroups.exists_compactIdentity_conjugates_compact_short_coroot_of_cayley
     - Langlands.RealCoveringGroups.exists_compact_short_coroot_eq_signed_half_bracket_of_cayley
     - Langlands.RealCoveringGroups.exists_preimageIdentity_adjoint_eq_half_bracket_of_square
     - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_compact_short_coroot_of_cayley
@@ -359,3 +355,4 @@ covered rotation lemma to \(Z_\gamma,Z_\alpha\). Its conjugating
 element belongs to \(\widetilde K^0\), and complex linearity proves
 the assertion. \(\square\)
 
+The earlier Lean edition contains supporting arguments in [`ImaginaryCorootConjugacy.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryCorootConjugacy.lean).

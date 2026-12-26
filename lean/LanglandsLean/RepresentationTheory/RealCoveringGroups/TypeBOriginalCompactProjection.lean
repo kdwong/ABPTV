@@ -1,24 +1,269 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalMatrixRealization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalPairedLieCoordinates
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalMatrixGraph
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactProductCover
 
 /-! # The original type B compact identity component in paired coordinates -/
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieAlgebra.Orthogonal Matrix
-open Langlands.AlgebraicGeometry
 open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
+
 namespace Langlands.RealCoveringGroups
+
+section
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieAlgebra.Orthogonal LieModule Matrix
+open Langlands.AlgebraicGeometry Langlands.ClassicalAndExceptionalGroups
+
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan LieRing.ofAssociativeRing
+
+local notation "R" => CommRingCat.of ℝ
+local notation "Sℝ" => specOver ℝ ℝ
+local notation "E" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
+local notation "IG" G:arg => 𝓘(ℝ, E G)
+
+variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
+  [GeometricallyConnected G.X.hom]
+
+local notation "𝔤" => GroupLieAlgebra (IG G) (Sℝ ⟶ G.X)
+
+attribute [local instance] finiteDimensionalGroupLieAlgebra
+
+set_option quotPrecheck false in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 4000000 in
+/-- The original split Cartan and its roots admit the same paired
+coordinates in which the Cartan involution is negative transpose.
+
+Blueprint: unitary_shimura.type_b_original_cartan
+-/
+theorem exists_typeBPairedLieEquiv_matching_originalCartan
+    [IsKilling ℝ 𝔤] (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
+    (θ : MulAut (Sℝ ⟶ G.X)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
+    (hc : @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
+      {z | z ≫ ϑ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z})
+    (hs : ContMDiff (IG G) (IG G) ∞ θ) (hi : ContMDiff (IG G) (IG G) ∞ θ.symm)
+    {r : ℕ} (e₀ : typeB (Fin r) ℝ ≃ₗ⁅ℝ⁆ 𝔤)
+    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a 𝔤]
+    (ha : ∀ X : a, mulAutDifferential θ hs hi (X : 𝔤) = -(X : 𝔤)) :
+    let J := Fin r
+    let M := Matrix ((Unit ⊕ J) ⊕ J) ((Unit ⊕ J) ⊕ J) ℝ
+    let a₀ : LieSubalgebra ℝ (typeB J ℝ) := typeBDiagonalCartan
+    ∃ (d : 𝔤 ≃ₗ⁅ℝ⁆ so' (Unit ⊕ J) J ℝ) (x : a ≃ₗ[ℝ] (J → ℝ))
+      (u : a.root ≃ a₀.root),
+      (∀ X, (d (mulAutDifferential θ hs hi X) : M) = -(d X : M)ᵀ) ∧
+      (∀ H : a, (d (H : 𝔤) : M) =
+        Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))
+          (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))ᵀ 0) ∧
+      ∀ (α : a.root) (H : a), α.1 H = (u α).1 (typeBDiagonalLinearEquiv (-(x H))) := by
+  classical
+  intro J M a₀
+  obtain ⟨e, hθe, hmap⟩ :=
+    exists_typeBLieEquiv_matching_originalCartan G ϑ hϑ θ hθ hc hs hi e₀ a ha
+  let : IsKilling ℝ (typeB J ℝ) := isKilling_of_equiv e.symm
+  let eₐ : a₀ ≃ₗ⁅ℝ⁆ a := e.ofSubalgebras a₀ a hmap
+  let y : a ≃ₗ[ℝ] (J → ℝ) := eₐ.symm.toLinearEquiv.trans typeBDiagonalLinearEquiv.symm
+  let x := y.trans (LinearEquiv.neg ℝ)
+  let d := e.symm.trans (typeBEquivSo' J ℝ)
+  obtain ⟨F, _, hroot, _⟩ := Langlands.RootData.exists_rootPairingEquiv_of_lieEquiv a₀ a e hmap
+  refine ⟨d, x, F.indexEquiv.symm, ?_, ?_, ?_⟩
+  · intro X
+    have h : e.symm (mulAutDifferential θ hs hi X) = typeBMatrixInvolution (e.symm X) := by
+      apply e.injective
+      change e (e.symm (mulAutDifferential θ hs hi X)) = e (typeBMatrixInvolution (e.symm X))
+      rw [e.apply_symm_apply, hθe, e.apply_symm_apply]
+    change (typeBEquivSo' J ℝ (e.symm (mulAutDifferential θ hs hi X)) : M) =
+      -(typeBEquivSo' J ℝ (e.symm X) : M)ᵀ
+    rw [h, typeBEquivSo'_matrixInvolution]
+  · intro H
+    have h : (typeBDiagonalLinearEquiv (y H) : typeB J ℝ) = e.symm (H : 𝔤) :=
+      congrArg Subtype.val (typeBDiagonalLinearEquiv.apply_symm_apply (eₐ.symm H))
+    change (typeBEquivSo' J ℝ (e.symm (H : 𝔤)) : M) = _
+    rw [← h, typeBEquivSo'_diagonalCartan]
+    rfl
+  · intro α H
+    let β := F.indexEquiv.symm α
+    have hy : typeBDiagonalLinearEquiv (-(x H)) = eₐ.symm H := by
+      change typeBDiagonalLinearEquiv (-(- (y H))) = _
+      rw [neg_neg]
+      exact typeBDiagonalLinearEquiv.apply_symm_apply (eₐ.symm H)
+    obtain ⟨v, hv, hvne⟩ := β.1.exists_ne_zero
+    have he : e v ∈ rootSpace a (α.1 : a → ℝ) := by
+      have hw := (hroot β v).mpr hv
+      rwa [show F.indexEquiv β = α from F.indexEquiv.apply_symm_apply α] at hw
+    have h₁ := IsKilling.lie_eq_smul_of_mem_rootSpace he H
+    have h₂ := IsKilling.lie_eq_smul_of_mem_rootSpace hv (eₐ.symm H)
+    have h₂' := congrArg e h₂
+    change e ⁅e.symm (H : 𝔤), v⁆ = e (β.1 (eₐ.symm H) • v) at h₂'
+    rw [e.map_lie, e.apply_symm_apply, map_smul] at h₂'
+    change ⁅(H : 𝔤), e v⁆ = α.1 H • e v at h₁
+    rw [hy]
+    have hne : e v ≠ 0 := fun hz ↦ hvne (e.injective (hz.trans e.map_zero.symm))
+    exact smul_left_injective ℝ hne (h₁.symm.trans h₂')
+
+end
+
+section
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieAlgebra.Orthogonal LieModule Matrix
+open Langlands.AlgebraicGeometry Langlands.ClassicalAndExceptionalGroups
+
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan LieRing.ofAssociativeRing openSubgroupChartedSpace openSubgroupLieGroup
+
+local notation "R" => CommRingCat.of ℝ
+local notation "Sℝ" => specOver ℝ ℝ
+local notation "E" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
+local notation "IG" G:arg => 𝓘(ℝ, E G)
+
+variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
+  [GeometricallyConnected G.X.hom]
+
+local notation "𝔤" => GroupLieAlgebra (IG G) (Sℝ ⟶ G.X)
+attribute [local instance] RealGroupPoints.topologicalGroup finiteDimensionalGroupLieAlgebra
+local instance (priority := 2000) typeBOriginalMatrixTopology
+    (J : Type) [Fintype J] : TopologicalSpace (Matrix J J ℝ) :=
+  let n : NormedAddCommGroup (Matrix J J ℝ) := inferInstance
+  n.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+
+set_option quotPrecheck false in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 4000000 in
+/-- The original connected real group of split odd orthogonal Lie type
+admits a determinant-one matrix realization whose differential matches
+its original Cartan, Cartan involution, and split root evaluations.
+
+Blueprint: unitary_shimura.type_b_original_cartan
+-/
+theorem exists_typeBMatrixHom_on_originalIdentityComponent
+    [IsKilling ℝ 𝔤] (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
+    (θ : MulAut (Sℝ ⟶ G.X)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
+    (hc : @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
+      {z | z ≫ ϑ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z})
+    (hs : ContMDiff (IG G) (IG G) ∞ θ) (hi : ContMDiff (IG G) (IG G) ∞ θ.symm)
+    {r : ℕ} (hr : 0 < r) (e₀ : typeB (Fin r) ℝ ≃ₗ⁅ℝ⁆ 𝔤)
+    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a 𝔤]
+    (ha : ∀ X : a, mulAutDifferential θ hs hi (X : 𝔤) = -(X : 𝔤)) :
+    let J := Fin r
+    let M := Matrix ((Unit ⊕ J) ⊕ J) ((Unit ⊕ J) ⊕ J) ℝ
+    let B := indefiniteDiagonal (Unit ⊕ J) J ℝ
+    let a₀ : LieSubalgebra ℝ (typeB J ℝ) := typeBDiagonalCartan
+    let C := Subgroup.connectedComponentOfOne (Sℝ ⟶ G.X)
+    let : LocallyConnectedSpace (Sℝ ⟶ G.X) := ChartedSpace.locallyConnectedSpace (E G) _
+    let : Fact (IsOpen (C : Set (Sℝ ⟶ G.X))) := ⟨isOpen_connectedComponent⟩
+    let di := LieGroups.homLieDifferential (I := IG G) (J := IG G) C.subtype
+    ∃ (f : C →* Mˣ) (hf : ContMDiff (IG G) 𝓘(ℝ, M) ∞ f)
+      (d : 𝔤 ≃ₗ⁅ℝ⁆ so' (Unit ⊕ J) J ℝ) (x : a ≃ₗ[ℝ] (J → ℝ))
+      (u : a.root ≃ a₀.root),
+      (∀ g : C, (f g : M)ᵀ * B * (f g : M) = B ∧ (f g : M).det = 1) ∧
+      (∀ X, matrixGroupLieDifferential f hf X = (d (di X) : M)) ∧
+      (∀ X, (d (mulAutDifferential θ hs hi X) : M) = -(d X : M)ᵀ) ∧
+      (∀ H : a, (d (H : 𝔤) : M) =
+        Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))
+          (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))ᵀ 0) ∧
+      ∀ (α : a.root) (H : a), α.1 H = (u α).1 (typeBDiagonalLinearEquiv (-(x H))) := by
+  classical
+  intro J M B a₀ C _ _ di
+  let : ConnectedSpace C := by
+    change ConnectedSpace (connectedComponent (1 : Sℝ ⟶ G.X))
+    exact isConnected_iff_connectedSpace.mp isConnected_connectedComponent
+  let O : TopologicalSpace.Opens (Sℝ ⟶ G.X) := ⟨(C : Set _), isOpen_connectedComponent⟩
+  have hC : IsLocalDiffeomorph (IG G) (IG G) ∞ (C.subtype : C → (Sℝ ⟶ G.X)) :=
+    TauCeti.isLocalDiffeomorph_subtype_val (U := O)
+  let p := LieGroups.homLieHom C.subtype hC.contMDiff
+  have hp : Function.Bijective p := (hC.mfderivToContinuousLinearEquiv (by simp) 1).bijective
+  let e := LieEquiv.ofBijective p hp
+  obtain ⟨d, x, u, hθd, hd, hu⟩ :=
+    exists_typeBPairedLieEquiv_matching_originalCartan G ϑ hϑ θ hθ hc hs hi e₀ a ha
+  let s : (Unit ⊕ J) ⊕ J → ℝ := Sum.elim (fun _ ↦ 1) fun _ ↦ -1
+  have hn : 2 < Fintype.card ((Unit ⊕ J) ⊕ J) := by
+    simp only [Fintype.card_sum, Fintype.card_unit, J, Fintype.card_fin]
+    omega
+  have ho : Odd (Fintype.card ((Unit ⊕ J) ⊕ J)) := by
+    refine ⟨r, ?_⟩
+    simp only [Fintype.card_sum, Fintype.card_unit, J, Fintype.card_fin]
+    omega
+  have hsign (i : (Unit ⊕ J) ⊕ J) : s i ≠ 0 := by cases i <;> norm_num [s]
+  obtain ⟨f, hf, hform, hfD⟩ :=
+    exists_orthogonalMatrixHom_of_odd_diagonal_lieEquiv hn ho s hsign (e.trans d)
+  exact ⟨f, hf, d, x, u, hform, hfD, hθd, hd, hu⟩
+
+set_option quotPrecheck false in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3000000 in
+/-- A matrix realization on the original real identity component which
+intertwines the given Cartan involution infinitesimally intertwines it
+by inverse transpose on the group and preserves the Euclidean form on
+the fixed subgroup.
+
+Blueprint: unitary_shimura.type_b_original_cartan
+-/
+theorem typeBMatrixHom_on_originalIdentityComponent_inverseTranspose
+    (θ : MulAut (Sℝ ⟶ G.X))
+    (hs : ContMDiff (IG G) (IG G) ∞ θ) (hi : ContMDiff (IG G) (IG G) ∞ θ.symm) (r : ℕ) :
+    let J := Fin r
+    let M := Matrix ((Unit ⊕ J) ⊕ J) ((Unit ⊕ J) ⊕ J) ℝ
+    let C := Subgroup.connectedComponentOfOne (Sℝ ⟶ G.X)
+    let : LocallyConnectedSpace (Sℝ ⟶ G.X) := ChartedSpace.locallyConnectedSpace (E G) _
+    let : Fact (IsOpen (C : Set (Sℝ ⟶ G.X))) := ⟨isOpen_connectedComponent⟩
+    let di := LieGroups.homLieDifferential (I := IG G) (J := IG G) C.subtype
+    ∀ (f : C →* Mˣ) (hf : ContMDiff (IG G) 𝓘(ℝ, M) ∞ f)
+      (d : 𝔤 ≃ₗ⁅ℝ⁆ so' (Unit ⊕ J) J ℝ),
+      (∀ X, matrixGroupLieDifferential f hf X = (d (di X) : M)) →
+      (∀ X, (d (mulAutDifferential θ hs hi X) : M) = -(d X : M)ᵀ) →
+      (∀ g : C, ∃ hg : θ g.val ∈ C, (f ⟨θ g.val, hg⟩ : M) = (↑((f g)⁻¹) : M)ᵀ) ∧
+      ∀ g : C, θ g.val = g.val → (f g : M)ᵀ * (f g : M) = 1 := by
+  classical
+  intro J M C _ _ di f hf d hd hneg
+  let : ConnectedSpace C := by
+    change ConnectedSpace (connectedComponent (1 : Sℝ ⟶ G.X))
+    exact isConnected_iff_connectedSpace.mp isConnected_connectedComponent
+  let O : TopologicalSpace.Opens (Sℝ ⟶ G.X) := ⟨(C : Set _), isOpen_connectedComponent⟩
+  have hC : ContMDiff (IG G) (IG G) ∞ (C.subtype : C → (Sℝ ⟶ G.X)) :=
+    (TauCeti.isLocalDiffeomorph_subtype_val (U := O)).contMDiff
+  have hmem (g : C) : θ g.val ∈ C := by
+    change θ g.val ∈ connectedComponent (1 : Sℝ ⟶ G.X)
+    simpa only [map_one] using hs.continuous.mapsTo_connectedComponent
+      (1 : Sℝ ⟶ G.X) g.property
+  let θC : C →* C := (θ.toMonoidHom.comp C.subtype).codRestrict C hmem
+  have hθC : ContMDiff (IG G) (IG G) ∞ θC :=
+    (ContMDiff.subtypeVal_comp_iff O _).mp (hs.comp hC)
+  have hcomm (X : GroupLieAlgebra (IG G) C) :
+      di (LieGroups.homLieDifferential (I := IG G) (J := IG G) θC X) =
+        mulAutDifferential θ hs hi (di X) := by
+    calc
+      _ = LieGroups.homLieDifferential (I := IG G) (J := IG G) (C.subtype.comp θC) X := by
+        rw [LieGroups.homLieDifferential_comp θC C.subtype hθC hC]
+        rfl
+      _ = LieGroups.homLieDifferential (I := IG G) (J := IG G)
+          (θ.toMonoidHom.comp C.subtype) X := rfl
+      _ = _ := by
+        rw [LieGroups.homLieDifferential_comp C.subtype θ.toMonoidHom hC hs]
+        rfl
+  have hD (X : GroupLieAlgebra (IG G) C) :
+      matrixGroupLieDifferential f hf
+        (LieGroups.homLieDifferential (I := IG G) (J := IG G) θC X) =
+          -(matrixGroupLieDifferential f hf X)ᵀ := by
+    rw [hd, hcomm, hneg, hd]
+  have hglobal := matrixGroupHom_inverseTranspose_of_differential f hf θC hθC hD
+  refine ⟨fun g ↦ ⟨hmem g, hglobal g⟩, ?_⟩
+  intro g hg
+  have he : θC g = g := Subtype.ext hg
+  have hinv := congrArg Matrix.transpose (hglobal g)
+  rw [he, Matrix.transpose_transpose] at hinv
+  rw [hinv, Units.inv_mul]
+
+end
+
+open _root_.AlgebraicGeometry CategoryTheory Scheme LieAlgebra LieAlgebra.Orthogonal Matrix
+open Langlands.AlgebraicGeometry
 
 open scoped SpecialOrthogonalCayley
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
-attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing openSubgroupChartedSpace openSubgroupLieGroup
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -33,8 +278,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
 local notation "𝔤" => GroupLieAlgebra (IG G) (Sℝ ⟶ G.X)
 
-local instance originalTypeBCompactTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (IG G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 local instance (priority := 2000) originalTypeBCompactMatrixTopology
     (J : Type) [Fintype J] : TopologicalSpace (Matrix J J ℝ) :=
   let n : NormedAddCommGroup (Matrix J J ℝ) := inferInstance

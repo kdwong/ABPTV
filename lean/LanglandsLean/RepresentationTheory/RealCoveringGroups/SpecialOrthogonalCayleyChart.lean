@@ -1,22 +1,8 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.LinearLieAlgebra
-import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalConnected
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 /-! # Cayley coordinates for the real special orthogonal group -/
 
@@ -258,14 +244,6 @@ theorem specialOrthogonalCayleyChart_source :
     (specialOrthogonalCayleyChart (J := J)).source = specialOrthogonalCayleyDomain := by
   simp [specialOrthogonalCayleyChart]
 
-/-- The target is the entire space of real skew-symmetric matrices.
-
-Blueprint: unitary_shimura.special_orthogonal_cayley_chart
--/
-theorem specialOrthogonalCayleyChart_target :
-    (specialOrthogonalCayleyChart (J := J)).target = Set.univ := by
-  simp [specialOrthogonalCayleyChart]
-
 /-- The forward chart is the Cayley fraction on its source.
 
 Blueprint: unitary_shimura.special_orthogonal_cayley_chart
@@ -314,8 +292,7 @@ special orthogonal group.
 
 Blueprint: unitary_shimura.special_orthogonal_cayley_chart
 -/
-@[instance_reducible]
-def specialOrthogonalCayleyChartedSpace : ChartedSpace ↥S ↥K where
+@[instance_reducible] def specialOrthogonalCayleyChartedSpace : ChartedSpace ↥S ↥K where
   atlas := range translatedCayleyChart
   chartAt := translatedCayleyChart
   mem_chart_source g := by
@@ -325,7 +302,7 @@ def specialOrthogonalCayleyChartedSpace : ChartedSpace ↥S ↥K where
     exact one_mem_specialOrthogonalCayleyDomain
   chart_mem_atlas g := mem_range_self g
 
-private theorem contDiffAt_matrix_inverse (A : M) (hA : A.det ≠ 0) :
+theorem contDiffAt_matrix_inverse (A : M) (hA : A.det ≠ 0) :
     ContDiffAt ℝ ∞ (fun B : M ↦ B⁻¹) A := by
   obtain ⟨u, hu⟩ := (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hA)
   simpa only [Matrix.nonsing_inv_eq_ringInverse, hu] using (contDiffAt_ringInverse ℝ (n := ∞) u)
@@ -358,7 +335,7 @@ private theorem contDiffAt_cayleyMatrix (A : M) (hA : (A + 1).det ≠ 0) :
   (contDiff_id.sub contDiff_const).contDiffAt.mul
     ((contDiffAt_matrix_inverse _ hA).comp A (contDiff_id.add contDiff_const).contDiffAt)
 
-local instance : ChartedSpace ↥S ↥K := specialOrthogonalCayleyChartedSpace
+attribute [local instance] specialOrthogonalCayleyChartedSpace
 
 /-- The translated Cayley charts have smooth transitions in the inherited
 special orthogonal matrix topology.
@@ -404,7 +381,7 @@ attribute [local instance] specialOrthogonalCayleyIsManifold
 local notation "Iₛ" => 𝓘(ℝ, ↥S)
 local notation "Iₘ" => 𝓘(ℝ, M)
 
-local instance : ChartedSpace M M := chartedSpaceSelf M
+attribute [local instance] chartedSpaceSelf
 
 local instance : ContMDiffMul Iₘ ∞ M where
   contMDiff_mul := by
@@ -638,7 +615,6 @@ theorem hasDerivAt_specialOrthogonalCayley_curve
 
 attribute [local instance] specialOrthogonalCayleyLieGroup
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in
 /-- The matrix differential of the standard compact group is a Lie
@@ -698,14 +674,8 @@ theorem exists_specialOrthogonalCayleyLieEquiv_so :
 
 namespace SpecialOrthogonalCayley
 
-scoped instance chartedSpace : ChartedSpace ↥S ↥K := specialOrthogonalCayleyChartedSpace
-
-scoped instance lieGroup : LieGroup Iₛ ∞ ↥K := specialOrthogonalCayleyLieGroup
-
-scoped instance compactSpace : CompactSpace ↥K := compactSpace_standardSpecialOrthogonal
-
-scoped instance pathConnectedSpace : PathConnectedSpace ↥K :=
-  pathConnectedSpace_standardSpecialOrthogonal
+attribute [scoped instance] specialOrthogonalCayleyChartedSpace specialOrthogonalCayleyLieGroup
+  compactSpace_standardSpecialOrthogonal pathConnectedSpace_standardSpecialOrthogonal
 
 end SpecialOrthogonalCayley
 

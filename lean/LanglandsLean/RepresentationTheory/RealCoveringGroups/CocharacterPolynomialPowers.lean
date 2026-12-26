@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentPolynomialPowers
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Free
 
 /-!
 # Polynomial powers and tangent curves in closed matrix groups
@@ -277,7 +275,7 @@ theorem exists_affineFactor_of_polynomial_squareZeroPoints {B : Type} [CommRing 
   refine ⟨Over.homMk g ?_, Over.OverMorphism.ext hg⟩
   rw [← Over.w i, ← Category.assoc, hg, Over.w v]
 
-local instance filtrationAlgebraOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance filtrationAlgebraGrpObj (G : Grp (Over S)) :
     GrpObj (G.X.left.asOver S) := G.grp
 

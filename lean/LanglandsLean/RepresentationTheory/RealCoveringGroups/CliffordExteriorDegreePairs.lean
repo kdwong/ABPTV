@@ -1,8 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordVolumeDegrees
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplementaryDegreeEigenspaces
+import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Analysis.Complex.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordVolumeHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorCliffordGrading
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantDegreeSum
+import Mathlib.Algebra.DirectSum.Module
 
 /-! # Clifford exterior degrees in complementary pairs
 
@@ -16,10 +17,188 @@ multiplication when necessary.
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+/-! ## Eigenspaces of an involution exchanging two disjoint subspaces
+
+The eigenspace in the sum of two disjoint subspaces exchanged by
+an involution is the graph of the restriction of the involution,
+scaled by the prescribed eigenvalue. The construction commutes
+with maps preserving the two subspaces and the involution.
+-/
+
+section
+open Module LinearMap
+variable {W : Type*} [AddCommGroup W] [Module ℂ W]
+  (F : Module.End ℂ W) (U V : Submodule ℂ W)
+
+/-- An involution exchanges two subspaces isomorphically if it
+carries each subspace into the other. -/
+def involutiveSubmoduleEquiv (hF : Function.Involutive F)
+    (hU : ∀ x ∈ U, F x ∈ V) (hV : ∀ x ∈ V, F x ∈ U) :
+    ↥U ≃ₗ[ℂ] ↥V where
+  toFun := fun x ↦ ⟨F x.val, hU x.val x.property⟩
+  invFun := fun y ↦ ⟨F y.val, hV y.val y.property⟩
+  left_inv := fun x ↦ Subtype.ext (hF x.val)
+  right_inv := fun y ↦ Subtype.ext (hF y.val)
+  map_add' := fun x y ↦ Subtype.ext (map_add F x.val y.val)
+  map_smul' := fun c x ↦ Subtype.ext (map_smul F c x.val)
+
+/-- The graph map into the prescribed eigenspace in a sum of
+two subspaces exchanged by the involution. -/
+def involutiveGraphMap (hF : Function.Involutive F) (hU : ∀ x ∈ U, F x ∈ V)
+    (ε : ℂ) (hε : ε * ε = 1) :
+    ↥U →ₗ[ℂ] ↥((U ⊔ V) ⊓ F.eigenspace ε) :=
+  (U.subtype + ε • (F.comp U.subtype)).codRestrict _ (fun x ↦ by
+    rw [Submodule.mem_inf, Module.End.mem_eigenspace_iff]
+    change (x.val + ε • F x.val ∈ U ⊔ V) ∧
+      F (x.val + ε • F x.val) = ε • (x.val + ε • F x.val)
+    constructor
+    · exact Submodule.add_mem _
+        ((le_sup_left : U ≤ U ⊔ V) x.property)
+        ((le_sup_right : V ≤ U ⊔ V) (V.smul_mem ε (hU x.val x.property)))
+    · rw [map_add, map_smul, hF x.val, smul_add, smul_smul, hε, one_smul]
+      exact add_comm (F x.val) (ε • x.val))
+
+private theorem involutiveGraphMap_injective (hF : Function.Involutive F)
+    (hU : ∀ x ∈ U, F x ∈ V) (hd : Disjoint U V) (ε : ℂ) (hε : ε * ε = 1) :
+    Function.Injective (involutiveGraphMap F U V hF hU ε hε) := by
+  intro x y h
+  have he : x.val + ε • F x.val = y.val + ε • F y.val := congrArg Subtype.val h
+  have hh : x.val - y.val = ε • F y.val - ε • F x.val := by
+    apply (sub_eq_sub_iff_add_eq_add).mpr
+    simpa only [add_comm] using he
+  apply Subtype.ext
+  apply sub_eq_zero.mp
+  apply (Submodule.disjoint_def.mp hd) (x.val - y.val)
+  · exact U.sub_mem x.property y.property
+  · rw [hh]
+    exact V.sub_mem (V.smul_mem ε (hU y.val y.property)) (V.smul_mem ε (hU x.val x.property))
+
+private theorem involutiveGraphMap_surjective (hF : Function.Involutive F)
+    (hU : ∀ x ∈ U, F x ∈ V) (hV : ∀ x ∈ V, F x ∈ U)
+    (hd : Disjoint U V) (ε : ℂ) (hε : ε * ε = 1) :
+    Function.Surjective (involutiveGraphMap F U V hF hU ε hε) := by
+  intro y
+  have hy := y.property
+  rw [Submodule.mem_inf, Module.End.mem_eigenspace_iff] at hy
+  obtain ⟨u, hu, v, hv, huv⟩ := Submodule.mem_sup.mp hy.1
+  have h : F u + F v = ε • u + ε • v := by
+    simpa only [← huv, map_add, smul_add] using hy.2
+  have he : F u - ε • v = ε • u - F v := (sub_eq_sub_iff_add_eq_add).mpr h
+  have hz : F u - ε • v = 0 := by
+    apply (Submodule.disjoint_def.mp hd.symm) (F u - ε • v)
+    · exact V.sub_mem (hU u hu) (V.smul_mem ε hv)
+    · rw [he]
+      exact U.sub_mem (U.smul_mem ε hu) (hV v hv)
+  refine ⟨⟨u, hu⟩, Subtype.ext ?_⟩
+  change u + ε • F u = y.val
+  rw [sub_eq_zero.mp hz, smul_smul, hε, one_smul, huv]
+
+/-- On the sum of two disjoint complementary-degree subspaces exchanged
+by an involution, projection onto either degree identifies its prescribed
+eigenspace with that degree. -/
+def involutiveGraphEquiv (hF : Function.Involutive F)
+    (hU : ∀ x ∈ U, F x ∈ V) (hV : ∀ x ∈ V, F x ∈ U)
+    (hd : Disjoint U V) (ε : ℂ) (hε : ε * ε = 1) :
+    ↥U ≃ₗ[ℂ] ↥((U ⊔ V) ⊓ F.eigenspace ε) :=
+  LinearEquiv.ofBijective (involutiveGraphMap F U V hF hU ε hε)
+    ⟨involutiveGraphMap_injective F U V hF hU hd ε hε,
+      involutiveGraphMap_surjective F U V hF hU hV hd ε hε⟩
+
+theorem involutiveGraphEquiv_apply (hF : Function.Involutive F)
+    (hU : ∀ x ∈ U, F x ∈ V) (hV : ∀ x ∈ V, F x ∈ U)
+    (hd : Disjoint U V) (ε : ℂ) (hε : ε * ε = 1) (u : U) :
+    (involutiveGraphEquiv F U V hF hU hV hd ε hε u).val = u.val + ε • F u.val :=
+  rfl
+end
+
+/-! ## Eigenconditions in a finite internal sum
+
+A linear endomorphism preserving each member of a finite independent
+family acts componentwise on their sum. An eigencondition can therefore
+be imposed on each component. The same holds for two commuting operators.
+-/
+
+section
+open Module LinearMap
+open scoped DirectSum
+variable {J X : Type*} [Fintype J] [AddCommGroup X] [Module ℂ X]
+  (A : J → Submodule ℂ X)
+
+/-- An endomorphism preserving the subspaces of an independent family
+has its eigenspace on their sum equal to the sum of their eigenspaces. -/
+theorem iSup_inf_eigenspace_of_independent (hA : iSupIndep A)
+    (F : Module.End ℂ X) (a : ℂ) (hF : ∀ i x, x ∈ A i → F x ∈ A i) :
+    (⨆ i, A i ⊓ F.eigenspace a) = (⨆ i, A i) ⊓ F.eigenspace a := by
+  classical
+  apply le_antisymm
+  · exact iSup_le (fun i ↦ inf_le_inf_right _ (le_iSup A i))
+  · intro x hx
+    obtain ⟨hxA, hxF⟩ := Submodule.mem_inf.mp hx
+    have hUniv : x ∈ ⨆ i ∈ (Finset.univ : Finset J), A i := by simpa using hxA
+    obtain ⟨v, hv⟩ := (Submodule.mem_iSup_finset_iff_exists_sum A x).mp hUniv
+    have he : ∑ i : J, F (v i).val = ∑ i : J, a • (v i).val := by
+      rw [← map_sum, ← Finset.smul_sum, hv]
+      exact Module.End.mem_eigenspace_iff.mp hxF
+    have hvF (i : J) : F (v i).val = a • (v i).val :=
+      (iSupIndep_iff_finsetSum_eq_imp_eq _).mp hA Finset.univ
+        (fun i ↦ F (v i).val) (fun i ↦ a • (v i).val)
+        (fun j _ ↦ ⟨hF j _ (v j).property, (A j).smul_mem a (v j).property⟩)
+        he i (Finset.mem_univ i)
+    rw [← hv]
+    apply Submodule.sum_mem
+    intro i _
+    exact (le_iSup (fun j ↦ A j ⊓ F.eigenspace a) i)
+      (Submodule.mem_inf.mpr ⟨(v i).property, Module.End.mem_eigenspace_iff.mpr (hvF i)⟩)
+
+/-- Two commuting endomorphisms which preserve an independent family
+impose their joint eigencondition on each summand separately. -/
+theorem iSup_inf_jointEigenspace_of_independent (hA : iSupIndep A)
+    (F G : Module.End ℂ X) (hFG : Commute F G) (a c : ℂ)
+    (hF : ∀ i x, x ∈ A i → F x ∈ A i) (hG : ∀ i x, x ∈ A i → G x ∈ A i) :
+    (⨆ i, A i ⊓ (F.eigenspace a ⊓ G.eigenspace c)) =
+      (⨆ i, A i) ⊓ (F.eigenspace a ⊓ G.eigenspace c) := by
+  let U (i : J) := A i ⊓ F.eigenspace a
+  have hU : iSupIndep U := hA.mono (fun _ ↦ inf_le_left)
+  have hUG (i : J) (x : X) (hx : x ∈ U i) : G x ∈ U i := by
+    obtain ⟨hxA, hxF⟩ := Submodule.mem_inf.mp hx
+    refine Submodule.mem_inf.mpr ⟨hG i x hxA, Module.End.mem_eigenspace_iff.mpr ?_⟩
+    change F (G x) = a • G x
+    have h := DFunLike.congr_fun hFG.eq x
+    change F (G x) = G (F x) at h
+    rw [h, Module.End.mem_eigenspace_iff.mp hxF, map_smul]
+  simp_rw [← inf_assoc]
+  rw [iSup_inf_eigenspace_of_independent U hU G c hUG,
+    iSup_inf_eigenspace_of_independent A hA F a hF]
+
+/-- The canonical summation map is an isomorphism from an independent
+family with a specified sum to that sum. -/
+def independentSubmoduleSumEquiv {B : Submodule ℂ X}
+    (hA : iSupIndep A) (hB : ⨆ i, A i = B) : (⨁ i, A i) ≃ₗ[ℂ] B := by
+  classical
+  let T : (⨁ i, A i) →ₗ[ℂ] X := DFinsupp.lsum ℕ (fun i ↦ (A i).subtype)
+  have hT : LinearMap.range T = B := (Submodule.iSup_eq_range_dfinsupp_lsum A).symm.trans hB
+  let f := T.codRestrict B (fun x ↦ hT ▸ LinearMap.mem_range_self T x)
+  refine LinearEquiv.ofBijective f ⟨?_, ?_⟩
+  · intro x y h
+    exact hA.dfinsupp_lsum_injective (congrArg Subtype.val h)
+  · intro y
+    have hy : y.val ∈ LinearMap.range T := hT.symm ▸ y.property
+    obtain ⟨x, hx⟩ := hy
+    exact ⟨x, Subtype.ext hx⟩
+
+
+/-- The canonical summation isomorphism is the inclusion on each
+summand. -/
+theorem independentSubmoduleSumEquiv_apply_lof {B : Submodule ℂ X}
+    (hA : iSupIndep A) (hB : ⨆ i, A i = B) [DecidableEq J] (i : J) (x : A i) :
+    (independentSubmoduleSumEquiv A hA hB (DirectSum.lof ℂ J (fun j ↦ A j) i x)).val = x.val := by
+  change DFinsupp.lsum ℕ (fun i ↦ (A i).subtype) (DFinsupp.single i x) = x.val
+  exact DFinsupp.lsum_single _ _ _ _
+end
 open CliffordAlgebra Module Set LinearMap
 open scoped DirectSum
-
-namespace Langlands.RealCoveringGroups
 
 private local instance : Invertible (2 : ℂ) := invertibleOfNonzero (by norm_num)
 

@@ -11,15 +11,6 @@ uses:
 - tori.character_and_cocharacter_lattices
 - tori.split_anisotropic_decomposition
 - tori.anisotropic_torus
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.Rank
-  declarations:
-  - Langlands.Tori.torusRank
-  - Langlands.Tori.torusSplitRank
-  - Langlands.Tori.torusSplitRank_le_torusRank
-  - Langlands.Tori.torusSplitRank_eq_torusRank_iff
-  - Langlands.Tori.torusSplitRank_eq_zero_iff
 source:
   spans:
   - artifact: springer-linear-algebraic-groups
@@ -33,7 +24,6 @@ source:
 verification:
   definition: accepted
   proof: not_applicable
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Are rank and split rank defined over an arbitrary field via the Galois module structure, with the equality of the two invariant-rank formulas justified?"
@@ -109,3 +99,5 @@ lattices \(X^*(T), X_*(T)\) and
 the corresponding apartment in the Bruhat–Tits building; the split
 rank of the connected center measures the non-compactness of the
 group of rational points.
+
+The earlier Lean edition contains the formalization in [`Rank.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Rank.lean#L30).

@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductExteriorAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCExteriorTensorWeyl
-import Mathlib.Algebra.GroupWithZero.Units.Fintype
 
 /-! # The nonmiddle exterior tensor multiplicities of the equal orthogonal product
 
@@ -27,7 +25,7 @@ local notation "A" => determinantOneDiagonalSigns J
 local notation "W[" k "]" => (⋀[ℂ]^k (J → ℂ))
 local notation "V[" k "]" => (W[k] ⊗[ℂ] W[k])
 
-local instance typeDExteriorTensorModule (k : ℕ) : Module ℂ V[k] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
 local instance typeDExteriorTensorAddCommGroup (k : ℕ) : AddCommGroup V[k] :=
   Module.addCommMonoidToAddCommGroup ℂ

@@ -39,36 +39,9 @@ orthogonal basis. -/
 def complexCliffordOrderedBasis : Basis (Finset I) ℂ Cl :=
   b.ExteriorAlgebra.map (CliffordAlgebra.changeFormEquiv (formComparisonProof Q))
 
-private def subsetOrderList (s : Finset I) : List I :=
-  List.ofFn fun i : Fin s.card ↦ (s.orderIsoOfFin rfl i : I)
-
 omit [Fintype I] in
-private theorem subsetOrderList_mem (s : Finset I) (i : I) :
-    i ∈ subsetOrderList s ↔ i ∈ s := by
-  simp only [subsetOrderList, List.mem_ofFn]
-  constructor
-  · rintro ⟨k, rfl⟩
-    exact (s.orderIsoOfFin rfl k).property
-  · intro hi
-    obtain ⟨k, hk⟩ := (s.orderIsoOfFin rfl).surjective ⟨i, hi⟩
-    exact ⟨k, congrArg Subtype.val hk⟩
-
-omit [Fintype I] in
-private theorem subsetOrderList_nodup (s : Finset I) : (subsetOrderList s).Nodup :=
-  List.nodup_ofFn_ofInjective (fun _ _ h ↦ (s.orderIsoOfFin rfl).injective (Subtype.ext h))
-
-omit [Fintype I] in
-private theorem subsetOrderList_length (s : Finset I) :
-    (subsetOrderList s).length = s.card := List.length_ofFn
-
-omit [Fintype I] in
-private theorem exteriorBasis_as_list (s : Finset I) :
-    b.ExteriorAlgebra s = ((subsetOrderList s).map (fun i ↦ ExteriorAlgebra.ι ℂ (b i))).prod := by
-  rw [ExteriorAlgebra.basis_apply_ofCard b (s := s) (n := s.card) rfl]
-  change ExteriorAlgebra.ιMulti ℂ s.card (fun i ↦ b (s.orderIsoOfFin rfl i : I)) = _
-  rw [ExteriorAlgebra.ιMulti_apply]
-  simp only [subsetOrderList, List.map_ofFn]
-  rfl
+private theorem exteriorIndexList_length (s : Finset I) :
+    (exteriorIndexList s).length = s.card := List.length_ofFn
 
 omit [Fintype I] [LinearOrder I] in
 private theorem changeForm_coordinateProd (horth : ∀ i j, i ≠ j → Q.IsOrtho (b i) (b j))
@@ -88,9 +61,9 @@ omit [Fintype I] in
 private theorem cliffordBasis_as_list (horth : ∀ i j, i ≠ j → Q.IsOrtho (b i) (b j))
     (s : Finset I) :
     complexCliffordOrderedBasis Q b s =
-      ((subsetOrderList s).map (fun i ↦ CliffordAlgebra.ι Q (b i))).prod := by
-  rw [complexCliffordOrderedBasis, Basis.map_apply, exteriorBasis_as_list]
-  exact changeForm_coordinateProd Q b horth _ (subsetOrderList_nodup s)
+      ((exteriorIndexList s).map (fun i ↦ CliffordAlgebra.ι Q (b i))).prod := by
+  rw [complexCliffordOrderedBasis, Basis.map_apply, exteriorBasis_eq_wedgeWord]
+  exact changeForm_coordinateProd Q b horth _ (nodup_exteriorIndexList s)
 
 omit [Fintype I] in
 /-- The ordered Clifford basis in any exterior degree agrees with the
@@ -153,8 +126,8 @@ theorem complexCliffordOrderedBasis_sq
     complexCliffordOrderedBasis Q b s * complexCliffordOrderedBasis Q b s =
       (-1 : ℂ) ^ cliffordMonomialSquareExponent s.card • (1 : Cl) := by
   rw [cliffordBasis_as_list Q b horth]
-  simpa only [subsetOrderList_length] using
-    cliffordMonomial_mul_self Q b horth hnorm (subsetOrderList s) (subsetOrderList_nodup s)
+  simpa only [exteriorIndexList_length] using
+    cliffordMonomial_mul_self Q b horth hnorm (exteriorIndexList s) (nodup_exteriorIndexList s)
 
 omit [Fintype I] in
 /-- The grade involution on a coordinate monomial acts by its degree
@@ -164,11 +137,11 @@ theorem complexCliffordOrderedBasis_involute
     CliffordAlgebra.involute (complexCliffordOrderedBasis Q b s) =
       (-1 : ℂ) ^ s.card • complexCliffordOrderedBasis Q b s := by
   rw [cliffordBasis_as_list Q b horth]
-  change CliffordAlgebra.involute ((subsetOrderList s).map ((CliffordAlgebra.ι Q : V → Cl) ∘ b)).prod =
-    (-1 : ℂ) ^ s.card • ((subsetOrderList s).map ((CliffordAlgebra.ι Q : V → Cl) ∘ b)).prod
+  change CliffordAlgebra.involute ((exteriorIndexList s).map ((CliffordAlgebra.ι Q : V → Cl) ∘ b)).prod =
+    (-1 : ℂ) ^ s.card • ((exteriorIndexList s).map ((CliffordAlgebra.ι Q : V → Cl) ∘ b)).prod
   rw [← List.map_map]
-  simpa only [List.length_map, subsetOrderList_length] using
-    involute_clifford_vector_product Q ((subsetOrderList s).map b)
+  simpa only [List.length_map, exteriorIndexList_length] using
+    involute_clifford_vector_product Q ((exteriorIndexList s).map b)
 
 /-- The exterior sign of a subset followed by its complement, in the
 ordered top exterior monomial. -/
@@ -207,14 +180,15 @@ private theorem cliffordBasis_mul_disjoint
     complexCliffordOrderedBasis Q b s * complexCliffordOrderedBasis Q b t =
       CliffordAlgebra.changeFormEquiv (formComparisonProof Q)
         (b.ExteriorAlgebra s * b.ExteriorAlgebra t) := by
-  have hdisj : (subsetOrderList s).Disjoint (subsetOrderList t) := by
+  have hdisj : (exteriorIndexList s).Disjoint (exteriorIndexList t) := by
     intro i his hit
     exact (Finset.disjoint_left.mp h)
-      ((subsetOrderList_mem s i).mp his) ((subsetOrderList_mem t i).mp hit)
-  have hn : (subsetOrderList s ++ subsetOrderList t).Nodup :=
-    List.nodup_append'.mpr ⟨subsetOrderList_nodup s, subsetOrderList_nodup t, hdisj⟩
+      ((mem_exteriorIndexList s i).mp his) ((mem_exteriorIndexList t i).mp hit)
+  have hn : (exteriorIndexList s ++ exteriorIndexList t).Nodup :=
+    List.nodup_append'.mpr ⟨nodup_exteriorIndexList s, nodup_exteriorIndexList t, hdisj⟩
   rw [cliffordBasis_as_list Q b horth, cliffordBasis_as_list Q b horth,
-    exteriorBasis_as_list, exteriorBasis_as_list, ← List.prod_append, ← List.prod_append,
+    exteriorBasis_eq_wedgeWord, exteriorBasis_eq_wedgeWord,
+    exteriorWedgeWord, exteriorWedgeWord, ← List.prod_append, ← List.prod_append,
     ← List.map_append, ← List.map_append]
   exact (changeForm_coordinateProd Q b horth _ hn).symm
 
@@ -272,16 +246,16 @@ theorem normalizedVolume_mul_cliffordBasis_evenRank
     normalizedCoordinateCliffordVolume Q b * complexCliffordOrderedBasis Q b s =
       (-1 : ℂ) ^ s.card •
         (complexCliffordOrderedBasis Q b s * normalizedCoordinateCliffordVolume Q b) := by
-  let top := subsetOrderList (Finset.univ : Finset I)
+  let top := exteriorIndexList (Finset.univ : Finset I)
   have ht (i : I) : i ∈ top :=
-    (subsetOrderList_mem Finset.univ i).mpr (Finset.mem_univ i)
+    (mem_exteriorIndexList Finset.univ i).mpr (Finset.mem_univ i)
   have he : Even top.length := by
-    simpa only [top, subsetOrderList_length, Finset.card_univ] using heven
+    simpa only [top, exteriorIndexList_length, Finset.card_univ] using heven
   have h := cliffordVolume_mul_coordinateProd Q b horth top
-    (subsetOrderList_nodup _) ht he (subsetOrderList s)
+    (nodup_exteriorIndexList _) ht he (exteriorIndexList s)
   rw [normalizedCoordinateCliffordVolume, cliffordBasis_as_list Q b horth Finset.univ,
     cliffordBasis_as_list Q b horth s, Algebra.smul_mul_assoc, Algebra.mul_smul_comm]
-  rw [show _ = _ from h, subsetOrderList_length, smul_comm]
+  rw [show _ = _ from h, exteriorIndexList_length, smul_comm]
 
 /-- The normalized Clifford volume commutes with the even algebra
 in both parities of the dimension. -/
@@ -289,12 +263,12 @@ theorem normalizedCoordinateCliffordVolume_commute_even
     (horth : ∀ i j, i ≠ j → Q.IsOrtho (b i) (b j)) (x : Cl)
     (hx : x ∈ CliffordAlgebra.even Q) :
     Commute (normalizedCoordinateCliffordVolume Q b) x := by
-  let l := subsetOrderList (Finset.univ : Finset I)
+  let l := exteriorIndexList (Finset.univ : Finset I)
   let y := (l.map (fun i ↦ CliffordAlgebra.ι Q (b i))).prod
-  have hl (i : I) : i ∈ l := (subsetOrderList_mem Finset.univ i).mpr (Finset.mem_univ i)
-  have hn : l.Nodup := subsetOrderList_nodup _
+  have hl (i : I) : i ∈ l := (mem_exteriorIndexList Finset.univ i).mpr (Finset.mem_univ i)
+  have hn : l.Nodup := nodup_exteriorIndexList _
   have hlen : l.length = Fintype.card I := by
-    rw [show l = subsetOrderList Finset.univ from rfl, subsetOrderList_length, Finset.card_univ]
+    rw [show l = exteriorIndexList Finset.univ from rfl, exteriorIndexList_length, Finset.card_univ]
   have hc : Commute y x := by
     rcases Nat.even_or_odd (Fintype.card I) with he | ho
     · exact cliffordVolume_commute_even Q b horth l hn hl (hlen.symm ▸ he) x hx

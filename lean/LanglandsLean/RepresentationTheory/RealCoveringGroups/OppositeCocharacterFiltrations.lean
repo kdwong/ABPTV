@@ -1,5 +1,5 @@
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationAlgebraPoints
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationAlgebraAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
 
@@ -17,9 +17,7 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 
-local instance oppositeFiltrationsOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance oppositeFiltrationsGrpObj (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
-local instance oppositeFiltrationsTopology (G : Grp (Over S)) : TopologicalSpace (pt ⟶ G.X) := realPointsTopology G.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A split torus whose real points are stable under an algebraic Cartan
@@ -176,69 +174,5 @@ theorem borelThetaIntersection_cocharacterFiltration_eq_centralizer
     (cocharacterFiltrationAlgebraPoints f m ℝ).map θ.toMonoidHom = _
   rw [hmap]
   exact inf_cocharacterFiltrationAlgebraPoints_neg_eq_centralizer f m (c ≫ P.arrow) u hu (hc u) ℝ
-
-section Exponential
-
-open scoped ContDiff Manifold
-
-local notation "Chart" Q:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
-local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
-
-local instance oppositeFiltrationsSmooth (Q : Grp (Over S)) [h : Smooth Q.X.hom] : Smooth (Q.X.left ↘ S) := h
-local instance oppositeFiltrationsCharts (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    ChartedSpace (Fin (realPointsDimension Q.X.left) → ℝ) (pt ⟶ Q.X) :=
-  realPointsChartedSpace Q.X.left
-local instance oppositeFiltrationsLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left] [Smooth Q.X.hom] :
-    LieGroup (Chart Q) ∞ (pt ⟶ Q.X) := realPoints_lieGroup Q.X.left
-local instance oppositeFiltrationsT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-
-set_option backward.isDefEq.respectTransparency false in
-/-- For a tangent vector in an involution-stable split torus, a real
-cocharacter filtration meets its Cartan conjugate in the real points
-of the centralizer of the exponential of that vector in the ambient group.
-
-Blueprint: unitary_shimura.opposite_cocharacter_filtrations
--/
-theorem exists_cocharacterFiltration_borelThetaIntersection_eq_exponentialCentralizer
-    (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
-    (P : Subobject G) (hP : IsClosedSubgroupScheme G P)
-    (hT : IsSplitTorus ℝ (P : Grp (Over S)))
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (pt ⟶ G.X))
-    (hreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hstable : ∀ x ∈ subgroupSchemePoints G P pt, θ x ∈ subgroupSchemePoints G P pt)
-    [CompactSpace (cartanFixedSubgroup θ)] :
-    let T := (P : Grp (Over S))
-    let : IsClosedImmersion P.arrow.hom.hom.left := hP
-    let : IsAffine T.X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
-    let : Smooth T.X.hom := hT.smooth
-    let j : (pt ⟶ T.X) →* (pt ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op pt)).hom
-    ∀ v : Tangent T,
-      let H := LieGroups.homLieDifferential (I := Chart T) (J := Chart G) j v
-      ∃ (n : ℕ) (f : G ⟶ GeneralLinear.groupScheme ℝ n)
-        (m : Fin n → ℤ) (c : 𝔾ₘ R ⟶ T),
-        IsClosedImmersion f.hom.hom.left ∧
-        (∀ u : ℝˣ, (generalLinearRealPointHom G.X.left n f (cocharacterRealMap (c ≫ P.arrow) u) :
-          Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun i ↦ ((u ^ m i : ℝˣ) : ℝ))) ∧
-        borelThetaIntersection θ (cocharacterFiltrationAlgebraPoints f m ℝ) =
-          subgroupSchemePoints G (algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) H)) pt := by
-  dsimp only
-  let T := (P : Grp (Over S))
-  let : IsClosedImmersion P.arrow.hom.hom.left := hP
-  let : IsAffine T.X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
-  let : Smooth T.X.hom := hT.smooth
-  intro v
-  let j : (pt ⟶ T.X) →* (pt ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op pt)).hom
-  let H := LieGroups.homLieDifferential (I := Chart T) (J := Chart G) j v
-  obtain ⟨n, f, m, c, hf, hc, hcentral⟩ :=
-    exists_diagonal_cocharacter_algebraicCentralizer_exp P.arrow hT H ⟨v, rfl⟩
-  let : IsClosedImmersion f.hom.hom.left := hf
-  let u : ℝˣ := Units.mk0 2 (by norm_num)
-  have hu : 1 < (u : ℝ) := by norm_num [u]
-  refine ⟨n, f, m, c, hf, hc, ?_⟩
-  rw [borelThetaIntersection_cocharacterFiltration_eq_centralizer G P hP hT
-    ϑ hϑ θ hreal hstable f m c hc u hu, hcentral u hu]
-
-end Exponential
 
 end Langlands.RealCoveringGroups

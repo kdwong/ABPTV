@@ -80,18 +80,9 @@ local notation "L" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix 
 local notation "W[" r "]" => (⋀[ℂ]^r (J → ℂ))
 local notation "U[" r "," s "]" => (W[r] ⊗[ℂ] W[s])
 
+attribute [local instance] exteriorTensorLevelRealModule exteriorTensorLevelScalarTower
 
-local instance exteriorOneColumnRegularity : LieGroup I (minSmoothness ℝ 3) K :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.out
-
-local instance exteriorOneColumnRealModule (r s : ℕ) : Module ℝ U[r,s] :=
-  Module.restrictScalars ℝ ℂ _
-
-local instance exteriorOneColumnScalarTower (r s : ℕ) : IsScalarTower ℝ ℂ U[r,s] :=
-  IsScalarTower.restrictScalars ℝ ℂ _
-
-local instance exteriorOneColumnAddCommGroup (r s : ℕ) : AddCommGroup U[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] orthogonalExteriorCompactAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in

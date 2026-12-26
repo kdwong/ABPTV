@@ -1,5 +1,8 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricDistinguishedConstituent
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSphericalRootData
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDistinguishedPrincipalSeries
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorGroupHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenDistinguishedConstituent
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuinePrincipalSeries
 
@@ -24,7 +27,6 @@ attribute [local instance] originalCompactComponentsOver originalCompactComponen
   originalCompactComponentsLieGroup originalCompactComponentsRegularity originalCompactComponentsT2
   originalCompactComponentsFinite originalCompactComponentsAlgClosure
 attribute [local instance 100] LieRing.ofAssociativeRing
-attribute [local instance] principalSeriesLieGroup
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -35,108 +37,6 @@ local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
 private local instance originalDistinguishedConnected (G : Grp (Over S))
     [h : GeometricallyConnected G.X.hom] : GeometricallyConnected (G.X.left ↘ S) := h
-
-/-- The chosen ordinary quotient is a genuine Harish-Chandra module for its
-inherited compact and Lie actions. -/
-def IsGenuineHarishChandraJointConstituent
-    {G Ghat Ehat U V : Type*} [Group G] [Group Ghat] [TopologicalSpace Ghat] [T2Space Ghat]
-    [NormedAddCommGroup Ehat] [NormedSpace ℝ Ehat] [CompleteSpace Ehat]
-    [FiniteDimensional ℝ Ehat] [ChartedSpace Ehat Ghat] [LieGroup 𝓘(ℝ, Ehat) ∞ Ghat]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G Ghat) (K : Subgroup G) (nK : ℕ)
-    [ChartedSpace (Fin nK → ℝ) (C.preimage K)]
-    [LieGroup 𝓘(ℝ, Fin nK → ℝ) ∞ (C.preimage K)] [CompactSpace (C.preimage K)]
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
-    {mu : Representation ℂ (C.preimage K) U} {ρ : Representation ℂ (C.preimage K) V}
-    {d : (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, Ehat) Ghat) →ₗ⁅ℂ⁆ Module.End ℂ V}
-    (hJ : HasDistinguishedJointTypeSubquotient mu ρ d) : Prop :=
-  let J := distinguishedJointConstituent hJ
-  letI := Module.restrictScalars ℝ ℂ J
-  letI := IsScalarTower.restrictScalars ℝ ℂ J
-  let π := algebraActionRepresentation (jointActionCompactHom ρ d) J
-  IsHarishChandraModule (IG := 𝓘(ℝ, Ehat)) (IK := 𝓘(ℝ, Fin nK → ℝ))
-    (C.preimage K).subtype π (jointActionModuleLieHom ρ d J) ∧
-    (preimageCover C K).IsGenuine π
-
-private theorem isGenuine_distinguishedJointConstituent
-    {G Ghat g U V : Type*} [Group G] [Group Ghat] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G Ghat) (K : Subgroup G)
-    {mu : Representation ℂ (C.preimage K) U} {ρ : Representation ℂ (C.preimage K) V}
-    {d : g →ₗ⁅ℂ⁆ Module.End ℂ V}
-    (hJ : HasDistinguishedJointTypeSubquotient mu ρ d)
-    (hg : (preimageCover C K).IsGenuine ρ) :
-    (preimageCover C K).IsGenuine
-      (algebraActionRepresentation (jointActionCompactHom ρ d) (distinguishedJointConstituent hJ)) := by
-  let R := jointActionAlgebra ρ d
-  let κ : C.preimage K →* R := jointActionCompactHom ρ d
-  let h : HasDistinguishedTypeSubquotient (A := R) (V := V) κ mu := hJ
-  have hg' : (preimageCover C K).IsGenuine (algebraActionRepresentation (A := R) κ V) := by
-    rw [show algebraActionRepresentation (A := R) κ V = ρ from
-      algebraActionRepresentation_jointActionCompactHom ρ d]
-    exact hg
-  exact isGenuine_algebraAction_subquotient (A := R) (V := V) C K κ hg'
-    h.numerator h.denominator
-
-private theorem exists_distinguishedConstituent_quotientMap
-    {K U A V : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
-    [Ring A] [Algebra ℂ A] [AddCommGroup V] [Module ℂ V] [Module A V]
-    [IsScalarTower ℂ A V] {κ : K →* A} {τ : Representation ℂ K U}
-    (h : HasDistinguishedTypeSubquotient (V := V) κ τ) :
-    ∃ q : h.numerator →ₗ[A] h.constituent, Function.Surjective q := by
-  exact ⟨h.denominator.mkQ, h.denominator.mkQ_surjective⟩
-
-set_option maxHeartbeats 1900000 in
-private theorem normalized_distinguished_isGenuineHarishChandra
-    {G Ghat Ehat A W : Type*} [Group G] [Group Ghat] [TopologicalSpace Ghat] [T2Space Ghat]
-    [NormedAddCommGroup Ehat] [NormedSpace ℝ Ehat] [CompleteSpace Ehat]
-    [FiniteDimensional ℝ Ehat] [ChartedSpace Ehat Ghat] [LieGroup 𝓘(ℝ, Ehat) ∞ Ghat]
-    [IsTopologicalGroup Ghat] [AddCommGroup A] [Module ℝ A]
-    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedSpace ℂ W]
-    [IsScalarTower ℝ ℂ W] [Module.Finite ℂ W]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G Ghat) (B K M : Subgroup G) (nK : ℕ)
-    [ChartedSpace (Fin nK → ℝ) (C.preimage K)]
-    [LieGroup 𝓘(ℝ, Fin nK → ℝ) ∞ (C.preimage K)] [CompactSpace (C.preimage K)]
-    (m : C.preimage B →* C.preimage M) (loghat : C.preimage B →* Multiplicative A)
-    (δ : Representation ℂ (C.preimage M) W) (positiveRoots : Finset (A →ₗ[ℝ] ℝ))
-    (ν : A →ₗ[ℝ] ℂ)
-    (hi : ContMDiff 𝓘(ℝ, Fin nK → ℝ) 𝓘(ℝ, Ehat) ∞ (C.preimage K).subtype)
-    (hBK : ∀ x : Ghat, ∃ (b : C.preimage B) (k : C.preimage K), (b : Ghat) * (k : Ghat) = x)
-    (mu : Representation ℂ (C.preimage K) W) :
-    let P := normalizedPrincipalSeries 𝓘(ℝ, Ehat) (C.preimage B) (C.preimage K)
-      m loghat δ positiveRoots ν
-    let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
-    let ρ := P.toRepresentation
-    let d := normalizedPrincipalSeriesLieAction 𝓘(ℝ, Ehat) (C.preimage B) (C.preimage K)
-      m loghat δ positiveRoots ν
-    (preimageCover C K).IsGenuine ρ →
-    ∀ hJ : HasDistinguishedJointTypeSubquotient mu ρ d,
-      IsGenuineHarishChandraJointConstituent C K nK hJ := by
-  intro P instP ρ d hPg hJ
-  let V := ↥P.toSubmodule
-  let R : Subalgebra ℂ (Module.End ℂ V) := jointActionAlgebra ρ d
-  let : Module R V := Subalgebra.moduleLeft R
-  let : IsScalarTower ℂ R V := ⟨fun _ _ _ ↦ rfl⟩
-  let κ : C.preimage K →* R := jointActionCompactHom ρ d
-  let h : HasDistinguishedTypeSubquotient (A := R) (V := V) κ mu := hJ
-  let U := h.numerator
-  letI : AddCommGroup U := @Submodule.addCommGroup R V inferInstance instP
-    (Subalgebra.moduleLeft R) U
-  let J := h.constituent
-  let := Module.restrictScalars ℝ ℂ U
-  let := IsScalarTower.restrictScalars ℝ ℂ U
-  let := Module.restrictScalars ℝ ℂ J
-  let := IsScalarTower.restrictScalars ℝ ℂ J
-  let : IsSimpleModule R J := h.constituent_isSimple
-  obtain ⟨q, hq⟩ := exists_distinguishedConstituent_quotientMap
-    (A := R) (V := V) (κ := κ) (τ := mu) h
-  unfold IsGenuineHarishChandraJointConstituent
-  dsimp only
-  constructor
-  · exact normalizedPrincipalSeries_simpleSubquotient_isHarishChandraModule («S» := U) (Q := J)
-      𝓘(ℝ, Ehat) (C.preimage B) (C.preimage K) 𝓘(ℝ, Fin nK → ℝ)
-      m loghat δ positiveRoots ν hi hBK U.subtype Subtype.val_injective q hq
-  · exact isGenuine_distinguishedJointConstituent (V := V) C K
-      (mu := mu) (ρ := ρ) (d := d) hJ hPg
 
 set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -244,7 +144,7 @@ def HasOriginalDistinguishedConstituent
                                     Qhat Khat m loghat δ positiveRoots ν
                                   Module.finrank ℂ (mu.IntertwiningMap ρ) = 1 ∧
                                     ∃ hJ : HasDistinguishedJointTypeSubquotient mu ρ d,
-                                      IsGenuineHarishChandraJointConstituent C K nK hJ
+                                      IsGenuineHarishChandraJointConstituent (EK := Fin nK → ℝ) C K hJ
 
 set_option cleanup.letToHave false in
 set_option Elab.async false in
@@ -304,20 +204,44 @@ theorem exists_original_distinguished_constituent
   let : IsClosedImmersion T.arrow.hom.hom.left := hT.1
   let : IsAffine A.X.left := isAffine_of_isAffineHom T.arrow.hom.hom.left
   let : Smooth A.X.hom := hSplit.smooth
+  let := isSimple_realLie_of_geometricallyAlmostSimple_of_compactRealForm G hsimple ϑ hϑ θ hreal hc
   have hExtData :=
-    exists_pseudospherical_extension_of_geometricallyAlmostSimple
-      G T hT hSplit ϑ hϑ θ hreal Q hA hc C hC.1 hsimple
+    exists_pseudospherical_extension_on_splitCartan G T hT hSplit ϑ hϑ θ hreal Q hA hc C hC.1
   rcases hExtData with ⟨nA, nK, cA, cK, hLA, hLK, hcompact, aR, haR, hs, hsi, φ, rot, hR, hext, _⟩
-  have hGeometry :=
-    exists_original_geometric_distinguishedPrincipalSeries_with_positiveRoots
-      G T B hT hSplit hB hTB ϑ hϑ θ hreal hc hA
-  rcases hGeometry with ⟨nK₀, cK₀, hLK₀, nB, cB, hLB, a, ha, eT, H, heT, hreg, hdiff,
-    s, p, hsB, hsp, m₀, log₀, hmc, hlogs, hfactor, hret, b, k, hbs, hks, hbk, hcovered⟩
+  have hRoot :=
+    exists_original_geometric_spherical_root_data G T B hT hSplit hB hTB ϑ hϑ θ hreal hc hA
+  refine hRoot.elim fun nK₀ z ↦ z.elim fun cK₀ z ↦ z.elim fun hLK₀ z ↦ z.elim fun hcompact₀ z ↦
+    z.elim fun nB z ↦ z.elim fun cB z ↦ z.elim fun hLB z ↦ ?_
+  refine z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun a z ↦ z.elim fun ha z ↦
+    z.elim fun htri z ↦ ?_
+  refine z.elim fun eT z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ ?_
+  refine z.elim fun heT z ↦ ?_
+  have z := z.2.2.2.2.2.2.2.2.2
+  refine z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ ?_
+  refine z.elim fun H z ↦ z.elim fun s z ↦ z.elim fun p z ↦ z.elim fun _ z ↦ z.elim fun hreg z ↦
+    z.elim fun hsB z ↦ z.elim fun hsp z ↦ ?_
+  refine z.elim fun m₀ z ↦ z.elim fun log₀ z ↦ z.elim fun _ z ↦ z.elim fun _ z ↦ ?_
+  refine z.elim fun hmc z ↦ z.elim fun hlogs z ↦ z.elim fun _ z ↦ z.elim fun hret z ↦ z.elim fun _ z ↦
+    z.elim fun hsim z ↦ z.elim fun hlocal z ↦ z.elim fun hfinite z ↦ z.elim fun hsquare z ↦ ?_
+  have hfactor := z.2.1
+  have hdiff := z.2.2.2.1
+  have z := z.2.2.2.2.2.2.2.2.2.2
+  refine z.elim fun b z ↦ z.elim fun k z ↦ z.elim fun hbs z ↦ z.elim fun hks z ↦ z.elim fun hbk _ ↦ ?_
   let := cK₀
   let := hLK₀
+  let := hcompact₀
   let := cB
   let := hLB
   let := ha
+  let : Finite M := hfinite
+  let : SimplyConnectedSpace m₀.ker := hsim
+  let : LocallyPathConnectedSpace m₀.ker := hlocal
+  have hM : M = Q ⊓ K := compactCartanIntersection_eq θ Q
+  have hlogM : log₀.comp (Subgroup.inclusion (hM.le.trans inf_le_left)) = 1 :=
+    MonoidHom.ext fun x ↦ vectorGroupHom_eq_one_of_sq_eq_one
+      (log₀.comp (Subgroup.inclusion (hM.le.trans inf_le_left))) (hsquare x)
+  have hCoverData := exists_covering_distinguishedPrincipalSeries_of_cartan_factors C hC Q K M hM
+    m₀ log₀ hmc hlogs hret hlogM b k (fun g ↦ (hbk g).1) hbs hks (fun g ↦ (hbk g).2.1)
   let cKhat₀ := coverPreimageChartedSpace (V := Fin nK₀ → ℝ) C K hC.1
   let := cKhat₀
   let hLKhat₀ := coverPreimage_lieGroup (V := Fin nK₀ → ℝ) C K hC.1
@@ -328,7 +252,6 @@ theorem exists_original_distinguished_constituent
   let := hLK
   let := hcompact
   let := haR
-  have hCoverData := hcovered Ehat Ghat C hC
   rcases hCoverData with ⟨m, hm, hmret, hcomm, bhat, khat, hbhat, hkhat, hprod, hseries⟩
   unfold HasOriginalDistinguishedConstituent
   refine ⟨T, hT, hSplit, hTB, hA, nB, cB, hLB, a, ha, eT, H, heT, hreg, hdiff, ?_⟩
@@ -353,16 +276,14 @@ theorem exists_original_distinguished_constituent
     have hSeries := hseries W δ mu hmu₀ hres positiveRoots ν
     rcases hSeries with ⟨_, _, hmult, hJ⟩
     refine ⟨hmult, hJ, ?_⟩
-    have hi : ContMDiff 𝓘(ℝ, Fin nK → ℝ) 𝓘(ℝ, Ehat) ∞ (Khat.subtype : Khat → Ghat) :=
-      TauCeti.Lie.contMDiff_of_continuous_monoidHom Khat.subtype continuous_subtype_val
     have hBK (x : Ghat) : ∃ (b : Qhat) (k : Khat), (b : Ghat) * (k : Ghat) = x :=
       ⟨bhat x, khat x, hprod x⟩
     have hPg : (preimageCover C K).IsGenuine P.toRepresentation :=
       isGenuine_normalizedPrincipalSeries 𝓘(ℝ, Ehat) C Q K M
         ((compactCartanIntersection_eq θ Q).le.trans inf_le_left)
         m hmret log₀ δ hg positiveRoots ν
-    exact normalized_distinguished_isGenuineHarishChandra
-      C Q K M nK m loghat δ positiveRoots ν hi hBK mu hPg hJ
+    exact normalized_distinguished_harishChandra_at_infinitesimalCharacter
+      (EK := Fin nK → ℝ) C Q K M m loghat δ positiveRoots ν hBK mu hPg hJ
   · rintro mu' ⟨⟨hmu', hres', hirr', hlevel', _⟩, _⟩
     exact huniq mu' ⟨hmu', hres', hirr', hlevel'⟩
 

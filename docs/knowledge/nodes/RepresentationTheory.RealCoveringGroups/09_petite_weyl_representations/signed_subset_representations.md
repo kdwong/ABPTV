@@ -20,15 +20,11 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedSubsetRepresentations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedSubsetDuality
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPermutationGenerators
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetInduction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetForkReflection
   declarations:
   - Langlands.RealCoveringGroups.signedSubsetRepresentation
   - Langlands.RealCoveringGroups.evenSignedPermutation
   - Langlands.RealCoveringGroups.subsetSign_compl_eq_total_mul
-  - Langlands.RealCoveringGroups.forall_even_subsetSign_eq_iff
-  - Langlands.RealCoveringGroups.diagonalSign_fixed_iff
-  - Langlands.RealCoveringGroups.evenDiagonalSign_fixed_iff
   - Langlands.RealCoveringGroups.signedSubsetRepresentation_irreducible
   - Langlands.RealCoveringGroups.evenSignedSubsetEigenspaceSelfDual
   - Langlands.RealCoveringGroups.signedSubsetRepresentation_even_irreducible
@@ -42,8 +38,6 @@ lean:
   - Langlands.RealCoveringGroups.evenSignedSubsetEigenspace_irreducible
   - Langlands.RealCoveringGroups.evenSignedSubsetEigenspaces_inf_sup
   - Langlands.RealCoveringGroups.signedPermutation_subgroup_eq_top_of_simple_generators
-  - Langlands.RealCoveringGroups.signedSubsetRepresentation_equiv_inducedFunctions
-  - Langlands.RealCoveringGroups.signedSubsetRepresentation_equiv_ind
 verification:
   alignment: pending
 ---
@@ -110,3 +104,7 @@ and $(f,g_t)=(f,g)$. Therefore a vector in the radical of the restricted
 form pairs to zero with every vector of $Q_k$, so it vanishes.
 The induced linear map to the dual is equivariant and injective.
 It is an isomorphism by finite dimensionality. $\square$
+
+The earlier Lean edition contains supporting arguments in [`SignedSubsetInduction.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SignedSubsetInduction.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/09_petite_weyl_representations/signed_subset_representations.md) includes supplementary proofs for this entry.

@@ -1,19 +1,13 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactWeylNecessity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactConverseIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCartanConstituents
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRestrictionIntertwining
 /-! # Classification on the actual right compact cover
 
 Plane level below always means the spectral bound on every actual lifted coordinate-plane
 tangent, with the canonical covering Lie group structure. The two-row restriction below is an
 equivalence on the full actual finite monomial normalizer. Thus it retains the Cartan
 denominator and its actual quotient action. Existence, exhaustion, and the equivalence criterion
-are proved for every right dimension n+1 with n >= 1, including dimension two.
-
-This is a full unverified draft. Its dependencies on the right root data, necessity, converse
-Lie action, and integration are also unverified drafts. -/
+are proved for every right dimension n+1 with n >= 1, including dimension two. -/
 noncomputable section
 open LieAlgebra Matrix Module RealCoveringGroup Representation
 open Langlands.ClassicalAndExceptionalGroups
@@ -96,8 +90,6 @@ variable [TopologicalSpace (CliffordAlgebra (QuadraticMap.weightedSumSquares ℝ
   _ : (Fin (n + 1)) ↦ (-1 : ℝ)))) = -1) (hx : ∀ r, (C.proj r).val = LinearMap.toMatrixAlgEquiv'
   (spinVectorAction (QuadraticMap.weightedSumSquares ℝ (fun _ : (Fin (n + 1)) ↦ (-1 : ℝ))) (E r) :
   Module.End ℝ ((Fin (n + 1)) → ℝ)))
-local instance rightClassificationRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
 include hz hx in
 /-- Every equivalence on the actual right normalizer extends to the whole
 right compact cover for genuine smooth representations of level at most two. -/

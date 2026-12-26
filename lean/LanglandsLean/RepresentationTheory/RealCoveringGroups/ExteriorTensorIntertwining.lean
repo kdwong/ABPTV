@@ -1,5 +1,4 @@
 import Mathlib.RepresentationTheory.Intertwining
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.Basic
 
 /-! # Tensoring equivariant maps after restriction -/

@@ -1,9 +1,6 @@
-import Mathlib.Algebra.Lie.CartanSubalgebra
-import Mathlib.Algebra.Lie.Classical
+import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.DiagonalBracket
 import Mathlib.Algebra.Lie.Weights.Basic
 import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.IsDiag
 import Mathlib.Tactic.Linarith
 
 /-! # The diagonal Cartan in the split even orthogonal matrix algebra -/
@@ -25,11 +22,9 @@ def typeDMatrixOpposite : J → J
   | .inl i => .inr i
   | .inr i => .inl i
 
-theorem typeDMatrixOpposite_involutive : Function.Involutive (typeDMatrixOpposite (ι := ι)) := by
-  rintro (i | i) <;> rfl
-
 @[simp] theorem typeDMatrixOpposite_opposite (i : J) :
-    typeDMatrixOpposite (typeDMatrixOpposite i) = i := typeDMatrixOpposite_involutive i
+    typeDMatrixOpposite (typeDMatrixOpposite i) = i := by
+  rcases i with i | i <;> rfl
 
 variable [DecidableEq ι]
 
@@ -77,27 +72,23 @@ theorem mem_typeD_iff_opposite_entries (X : Mat) : X ∈ typeD ι ℝ ↔
     simpa only [typeD_mul_JD_entry, typeD_JD_mul_entry, Matrix.transpose_apply,
       Matrix.neg_apply, typeDMatrixOpposite_opposite] using h (typeDMatrixOpposite i) j
 
-/-- The diagonal entries of the even hyperbolic Cartan. -/
-def typeDDiagonalCoordinate (h : ι → ℝ) : J → ℝ
-  | .inl i => h i
-  | .inr i => -h i
-
 omit [DecidableEq ι] [Fintype ι] in
 @[simp] private theorem typeDDiagonalCoordinate_opposite (h : ι → ℝ) (i : J) :
-    typeDDiagonalCoordinate h (typeDMatrixOpposite i) = -typeDDiagonalCoordinate h i := by
-  rcases i with i | i <;> simp [typeDDiagonalCoordinate, typeDMatrixOpposite]
+    signedDiagonalCoordinate h (typeDMatrixOpposite i) = -signedDiagonalCoordinate h i := by
+  rcases i with i | i <;> simp [signedDiagonalCoordinate, typeDMatrixOpposite]
 
 /-- Every diagonal of the form $(h,-h)$ belongs to the even orthogonal algebra.
 
 Blueprint: unitary_shimura.type_d_original_cartan
 -/
-theorem typeD_diagonal_mem (h : ι → ℝ) : diagonal (typeDDiagonalCoordinate h) ∈ typeD ι ℝ := by
+theorem typeD_diagonal_mem (h : ι → ℝ) : diagonal (signedDiagonalCoordinate h) ∈ typeD ι ℝ := by
   rw [mem_typeD_iff_opposite_entries]
   intro i j
   by_cases hij : i = j
   · subst j
     simp
-  · rw [diagonal_apply_ne _ (typeDMatrixOpposite_involutive.injective.ne (Ne.symm hij)),
+  · have ho : Function.Involutive (@typeDMatrixOpposite ι) := typeDMatrixOpposite_opposite
+    rw [diagonal_apply_ne _ (ho.injective.ne (Ne.symm hij)),
       diagonal_apply_ne _ hij, neg_zero]
 
 /-- Every diagonal element has its second set of entries determined by the first.
@@ -105,7 +96,7 @@ theorem typeD_diagonal_mem (h : ι → ℝ) : diagonal (typeDDiagonalCoordinate 
 Blueprint: unitary_shimura.type_d_original_cartan
 -/
 theorem typeD_diagonal_eq (X : typeD ι ℝ) (hX : (X : Mat).IsDiag) :
-    (X : Mat) = diagonal (typeDDiagonalCoordinate (fun i ↦ (X : Mat) (.inl i) (.inl i))) := by
+    (X : Mat) = diagonal (signedDiagonalCoordinate (fun i ↦ (X : Mat) (.inl i) (.inl i))) := by
   ext i j
   by_cases hij : i = j
   · subst j
@@ -116,70 +107,16 @@ theorem typeD_diagonal_eq (X : typeD ι ℝ) (hX : (X : Mat).IsDiag) :
   · rw [hX hij, diagonal_apply_ne _ hij]
 
 /-- The diagonal Lie subalgebra of the split even orthogonal algebra. -/
-def typeDDiagonalCartan : LieSubalgebra ℝ (typeD ι ℝ) where
-  carrier := {X | (X : Mat).IsDiag}
-  add_mem' := fun hX hY ↦ hX.add hY
-  zero_mem' := Matrix.isDiag_zero
-  smul_mem' := fun t _ hX ↦ hX.smul t
-  lie_mem' := fun {X Y} hX hY ↦ by
-    change ((X : Mat) * (Y : Mat) - (Y : Mat) * (X : Mat)).IsDiag
-    rw [← hX.diagonal_diag, ← hY.diagonal_diag, diagonal_mul_diagonal, diagonal_mul_diagonal]
-    exact (Matrix.isDiag_diagonal _).sub (Matrix.isDiag_diagonal _)
-
-theorem typeD_diagonal_bracket_entry (h : J → ℝ) (X : Mat) (i j : J) :
-    ⁅diagonal h, X⁆ i j = (h i - h j) * X i j := by
-  change ((diagonal h * X) - (X * diagonal h)) i j = _
-  rw [Matrix.sub_apply, diagonal_mul, mul_diagonal]
-  ring
-
-omit [Fintype ι] in
-theorem typeDDiagonalCoordinate_separates (i j : J) (hij : i ≠ j) :
-    ∃ h : ι → ℝ, typeDDiagonalCoordinate h i ≠ typeDDiagonalCoordinate h j := by
-  rcases i with i | i <;> rcases j with j | j
-  · have hne : i ≠ j := fun h ↦ hij (by rw [h])
-    exact ⟨Pi.single i 1, by simp [typeDDiagonalCoordinate, hne.symm]⟩
-  · refine ⟨Pi.single i 1, ?_⟩
-    by_cases h : i = j
-    · subst j
-      norm_num [typeDDiagonalCoordinate]
-    · simp [typeDDiagonalCoordinate, Ne.symm h]
-  · refine ⟨Pi.single i 1, ?_⟩
-    by_cases h : i = j
-    · subst j
-      norm_num [typeDDiagonalCoordinate]
-    · simp [typeDDiagonalCoordinate, Ne.symm h]
-  · have hne : i ≠ j := fun h ↦ hij (by rw [h])
-    exact ⟨Pi.single i 1, by simp [typeDDiagonalCoordinate, hne.symm]⟩
+def typeDDiagonalCartan : LieSubalgebra ℝ (typeD ι ℝ) :=
+  diagonalPart (typeD ι ℝ)
 
 /-- The diagonal Lie subalgebra of the split even orthogonal algebra is a Cartan subalgebra.
 
 Blueprint: unitary_shimura.type_d_original_cartan
 -/
-theorem isCartanSubalgebra_typeDDiagonalCartan : (typeDDiagonalCartan (ι := ι)).IsCartanSubalgebra := by
-  let a := typeDDiagonalCartan (ι := ι)
-  let : IsLieAbelian a := ⟨by
-    intro X Y
-    apply Subtype.ext
-    apply Subtype.ext
-    have hX : ((X : typeD ι ℝ) : Mat).IsDiag := X.property
-    have hY : ((Y : typeD ι ℝ) : Mat).IsDiag := Y.property
-    change ((X : typeD ι ℝ) : Mat) * ((Y : typeD ι ℝ) : Mat) -
-      ((Y : typeD ι ℝ) : Mat) * ((X : typeD ι ℝ) : Mat) = 0
-    rw [← hX.diagonal_diag, ← hY.diagonal_diag, diagonal_mul_diagonal, diagonal_mul_diagonal]
-    simp only [mul_comm, sub_self]⟩
-  refine ⟨inferInstance, le_antisymm ?_ a.le_normalizer⟩
-  intro X hX
-  change (X : Mat).IsDiag
-  intro i j hij
-  obtain ⟨h, hh⟩ := typeDDiagonalCoordinate_separates i j hij
-  let H : typeD ι ℝ := ⟨diagonal (typeDDiagonalCoordinate h), typeD_diagonal_mem h⟩
-  have hH : H ∈ a := Matrix.isDiag_diagonal _
-  have hHX : ((⁅H, X⁆ : typeD ι ℝ) : Mat).IsDiag :=
-    (a.mem_normalizer_iff' X).mp hX H hH
-  have hz := hHX hij
-  change ⁅diagonal (typeDDiagonalCoordinate h), (X : Mat)⁆ i j = 0 at hz
-  rw [typeD_diagonal_bracket_entry] at hz
-  exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hh)
+theorem isCartanSubalgebra_typeDDiagonalCartan : (typeDDiagonalCartan (ι := ι)).IsCartanSubalgebra :=
+  isCartanSubalgebra_diagonalPart (typeD ι ℝ) signedDiagonalCoordinate
+    typeD_diagonal_mem signedDiagonalCoordinate_separates
 
 /-- The paired matrix unit at an even orthogonal root position. -/
 def typeDMatrixRootVector (i j : J) : Mat :=
@@ -215,7 +152,7 @@ theorem typeDMatrixRootVector_apply (i j : J) (h : i ≠ typeDMatrixOpposite j) 
 private theorem typeD_diagonal_bracket_single (h : J → ℝ) (i j : J) :
     ⁅diagonal h, Matrix.single i j (1 : ℝ)⁆ = (h i - h j) • Matrix.single i j 1 := by
   ext p q
-  rw [typeD_diagonal_bracket_entry, Matrix.smul_apply, smul_eq_mul]
+  rw [Langlands.diagonal_lie_apply, Matrix.smul_apply, smul_eq_mul]
   by_cases he : i = p ∧ j = q
   · obtain ⟨rfl, rfl⟩ := he
     rfl
@@ -226,8 +163,8 @@ private theorem typeD_diagonal_bracket_single (h : J → ℝ) (i j : J) :
 Blueprint: unitary_shimura.type_d_original_cartan
 -/
 theorem lie_typeDMatrixRootVector (h : ι → ℝ) (i j : J) :
-    ⁅diagonal (typeDDiagonalCoordinate h), typeDMatrixRootVector i j⁆ =
-      (typeDDiagonalCoordinate h i - typeDDiagonalCoordinate h j) • typeDMatrixRootVector i j := by
+    ⁅diagonal (signedDiagonalCoordinate h), typeDMatrixRootVector i j⁆ =
+      (signedDiagonalCoordinate h i - signedDiagonalCoordinate h j) • typeDMatrixRootVector i j := by
   simp only [typeDMatrixRootVector, lie_sub, lie_smul, typeD_diagonal_bracket_single,
     typeDDiagonalCoordinate_opposite, neg_sub_neg, smul_sub]
 
@@ -274,7 +211,7 @@ theorem isTriangularizable_typeDDiagonalCartan :
   let W := ⨆ μ : ℝ, T.maxGenEigenspace μ
   let R (i j : J) : typeD ι ℝ := ⟨typeDMatrixRootVector i j, typeDMatrixRootVector_mem i j⟩
   have hm (i j : J) : R i j ∈ W := by
-    let μ := typeDDiagonalCoordinate h i - typeDDiagonalCoordinate h j
+    let μ := signedDiagonalCoordinate h i - signedDiagonalCoordinate h j
     apply (le_iSup (fun μ : ℝ ↦ T.maxGenEigenspace μ) μ)
     apply Module.End.eigenspace_le_maxGenEigenspace
     apply Module.End.mem_eigenspace_iff.mpr
@@ -296,7 +233,7 @@ theorem isTriangularizable_typeDDiagonalCartan :
   exact hXY.symm ▸ hY
 
 private def typeDOppositeLieEquiv : Mat ≃ₗ⁅ℝ⁆ Mat :=
-  Matrix.reindexLieEquiv (typeDMatrixOpposite_involutive.toPerm typeDMatrixOpposite)
+  Matrix.reindexLieEquiv (Function.Involutive.toPerm typeDMatrixOpposite typeDMatrixOpposite_opposite)
 
 private theorem typeDOppositeLieEquiv_apply (X : Mat) (i j : J) :
     typeDOppositeLieEquiv X i j = X (typeDMatrixOpposite i) (typeDMatrixOpposite j) := rfl

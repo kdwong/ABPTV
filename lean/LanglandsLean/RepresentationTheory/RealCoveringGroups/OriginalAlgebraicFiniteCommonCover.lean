@@ -1,7 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexAlgebraicClosure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanFiniteCommonCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
 
 /-!
 # Finite common coverings from the original algebraic Cartan involutions
@@ -26,29 +25,18 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "pt" => specOver ℝ ℝ
 
-abbrev originalAlgebraicCoverOver := fun G ↦ @RealGroupPoints.over G
-abbrev originalAlgebraicCoverGrpObj := fun G ↦ @RealGroupPoints.groupObject G
-abbrev originalAlgebraicCoverSmooth := fun G ↦ @RealGroupPoints.smooth G
-attribute [local instance] originalAlgebraicCoverOver originalAlgebraicCoverGrpObj
-  originalAlgebraicCoverSmooth
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
 local instance originalAlgebraicCoverConnected (G : Grp (Over (Spec RR)))
     [h : GeometricallyConnected G.X.hom] :
     GeometricallyConnected (G.X.left ↘ Spec RR) := h
-abbrev originalAlgebraicCoverTopology := fun G ↦ @RealGroupPoints.topology G
-abbrev originalAlgebraicCoverCharts := fun G ↦ @RealGroupPoints.charts G
-attribute [local instance] originalAlgebraicCoverTopology originalAlgebraicCoverCharts
+attribute [local instance] originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
-abbrev originalAlgebraicCoverLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
-attribute [local instance] originalAlgebraicCoverLieGroup
+attribute [local instance] originalCompactComponentsLieGroup
 local instance originalAlgebraicCoverTopologicalGroup (G : Grp (Over (Spec RR)))
     [IsAffine G.X.left] [Smooth G.X.hom] : IsTopologicalGroup (pt ⟶ G.X) :=
   topologicalGroup_of_lieGroup (Chart G) ∞
-abbrev originalAlgebraicCoverT2 := fun G ↦ @RealGroupPoints.hausdorff G
-attribute [local instance] originalAlgebraicCoverT2
-local instance originalAlgebraicCoverAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsT2 originalCompactComponentsAlgClosure
 
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
 
@@ -103,70 +91,5 @@ theorem exists_original_algebraic_cartan_realization
   intro x
   rw [hreal]
   exact hRθ x
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 5000000 in
-/-- The original algebraic groups have a connected common covering of
-their actual identity components with finite central kernels. The
-prescribed local Lie equivalence is expressed through the actual
-identity-component inclusion differentials.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem exists_original_algebraic_identityComponents_finite_common_cover
-    (G H : Grp (Over (Spec RR)))
-    [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]
-    [IsAffine H.X.left] [Smooth H.X.hom] [GeometricallyConnected H.X.hom]
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
-    (ψ : H ⟶ H) (hψ : ψ ≫ ψ = 𝟙 H)
-    (θ : MulAut (pt ⟶ G.X)) (eta : MulAut (pt ⟶ H.X))
-    (hθreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hetareal : ∀ x, eta x = x ≫ ψ.hom.hom)
-    (hcG : @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
-      {z | z ≫ ϑ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z})
-    (hcH : @IsCompact (points ℝ H.X.left ℂ) (complexPointsTopology H.X.left)
-      {z | z ≫ ψ.hom.hom = points.map ℝ H.X.left Complex.conjAe.toAlgHom z})
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    (b : LieSubalgebra ℝ (Tangent H)) [b.IsCartanSubalgebra]
-    (ha : ∀ X : a, mfderiv (Chart G) (Chart G) θ 1 (X : Tangent G) = -(X : Tangent G))
-    (hb : ∀ X : b, mfderiv (Chart H) (Chart H) eta 1 (X : Tangent H) = -(X : Tangent H))
-    (L : Tangent G ≃ₗ⁅ℝ⁆ Tangent H) :
-    let G₀ := Subgroup.connectedComponentOfOne (pt ⟶ G.X)
-    let H₀ := Subgroup.connectedComponentOfOne (pt ⟶ H.X)
-    let : LocallyConnectedSpace (pt ⟶ G.X) :=
-      ChartedSpace.locallyConnectedSpace (Fin (realPointsDimension G.X.left) → ℝ) _
-    let : LocallyConnectedSpace (pt ⟶ H.X) :=
-      ChartedSpace.locallyConnectedSpace (Fin (realPointsDimension H.X.left) → ℝ) _
-    let : Fact (IsOpen (G₀ : Set (pt ⟶ G.X))) := ⟨isOpen_connectedComponent⟩
-    let : Fact (IsOpen (H₀ : Set (pt ⟶ H.X))) := ⟨isOpen_connectedComponent⟩
-    ∃ (rG : GroupLieAlgebra (Chart G) G₀ ≃ₗ⁅ℝ⁆ Tangent G)
-      (rH : GroupLieAlgebra (Chart H) H₀ ≃ₗ⁅ℝ⁆ Tangent H),
-      (∀ X, rG X = LieGroups.homLieDifferential
-        (I := Chart G) (J := Chart G) G₀.subtype X) ∧
-      (∀ X, rH X = LieGroups.homLieDifferential
-        (I := Chart H) (J := Chart H) H₀.subtype X) ∧
-      let L₀ := rG.trans (L.trans rH.symm)
-      ∃ A : LieGroups.LieHomomorphismGraphIntegration L₀.toLieHom,
-        let IA := 𝓘(ℝ, LieGroups.lieSubalgebraModelSubmodule
-          (LieGroups.lieHomomorphismGraph L₀.toLieHom))
-        IsLocalDiffeomorph IA (Chart G) ∞ A.sourceHom ∧
-        IsLocalDiffeomorph IA (Chart H) ∞ A.targetHom ∧
-        Function.Surjective A.sourceHom ∧ Function.Surjective A.targetHom ∧
-        IsCoveringMap (A.sourceHom : A.Carrier → G₀) ∧
-        IsCoveringMap (A.targetHom : A.Carrier → H₀) ∧
-        A.sourceHom.ker ≤ Subgroup.center A.Carrier ∧
-        A.targetHom.ker ≤ Subgroup.center A.Carrier ∧
-        Finite A.sourceHom.ker ∧ Finite A.targetHom.ker ∧
-        Function.Injective (fun x : A.Carrier ↦ (A.sourceHom x, A.targetHom x)) ∧
-        ∀ X, rH (LieGroups.homLieDifferential (I := IA) (J := Chart H) A.targetHom X) =
-          L (rG (LieGroups.homLieDifferential (I := IA) (J := Chart G) A.sourceHom X)) := by
-  obtain ⟨hradG, hsθ, n, R, hR, hiR, hRθ⟩ :=
-    exists_original_algebraic_cartan_realization G ϑ hϑ θ hθreal hcG
-  obtain ⟨hradH, hseta, m, Q, hQ, hiQ, hQeta⟩ :=
-    exists_original_algebraic_cartan_realization H ψ hψ eta hetareal hcH
-  let : HasCentralRadical ℝ (Tangent G) := hradG
-  let : HasCentralRadical ℝ (Tangent H) := hradH
-  exact exists_original_cartan_identityComponents_finite_common_cover
-    n m θ eta hsθ hseta R Q hR hQ hiR hiQ hRθ hQeta a b ha hb L
 
 end Langlands.RealCoveringGroups

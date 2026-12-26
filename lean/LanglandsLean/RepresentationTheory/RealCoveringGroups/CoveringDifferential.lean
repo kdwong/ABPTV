@@ -2,9 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterS
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-
 
 /-!
 # Local diffeomorphism of a smooth covering projection
@@ -214,9 +211,6 @@ variable {E F H H' G D : Type*}
   [Group D] [TopologicalSpace D] [ChartedSpace H' D] [LieGroup J ∞ D]
   [BoundarylessManifold I G] [BoundarylessManifold J D] [T2Space G] [T2Space D]
 
-local instance coverDifferentialTargetLieGroupMinSmoothness : LieGroup J (minSmoothness ℝ 3) D :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 /-- The actual differential of the original smooth double-cover projection
 is bijective at every point, for the specified smooth structures.
 
@@ -294,17 +288,6 @@ def doubleCoverDifferential
     GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ GroupLieAlgebra J D :=
   { (hC.isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) (1 : G)).toLinearEquiv with
     map_lie' := fun {v w} ↦ IsLieGroupDoubleCover.mfderiv_map_lie hC v w }
-
-/-- The covering Lie algebra equivalence evaluates by the actual manifold
-derivative of the original projection at the identity.
-
-Blueprint: unitary_shimura.rank_one_cover_factorization
--/
-@[simp] theorem doubleCoverDifferential_apply
-    {C : RealCoveringGroup.AlgebraicDoubleCover D G}
-    (hC : IsLieGroupDoubleCover (IG := J) (IE := I) C)
-    (v : GroupLieAlgebra I G) :
-    doubleCoverDifferential hC v = mfderiv I J C.proj (1 : G) v := rfl
 
 end CoveringLieAlgebra
 

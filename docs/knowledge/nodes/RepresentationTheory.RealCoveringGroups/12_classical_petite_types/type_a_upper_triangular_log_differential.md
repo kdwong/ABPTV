@@ -2,22 +2,13 @@
 id: unitary_shimura.type_a_upper_triangular_log_differential
 title: The differential of the type A split logarithm
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.type_a_spherical_inducing_character
 - unitary_shimura.type_a_upper_triangular_lie_group
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAUpperTriangularLogDifferential
-  declarations:
-  - Langlands.RealCoveringGroups.contMDiff_typeAUpperTriangularLog
-  - Langlands.RealCoveringGroups.mfderiv_typeAUpperTriangularLog_apply
-verification:
-  alignment: pending
 ---
 
 # The differential of the type A split logarithm
@@ -41,3 +32,5 @@ with the smooth inclusion and the linear coordinate map. At the
 identity the diagonal entries equal one, and the derivative of
 $t\mapsto\log|t|$ at one is one. The chain rule gives the formula.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_upper_triangular_log_differential.md) contains the formal proof of this independent result.

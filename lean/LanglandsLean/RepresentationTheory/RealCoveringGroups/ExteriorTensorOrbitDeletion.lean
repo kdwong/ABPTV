@@ -158,7 +158,6 @@ theorem subsetDeletion_exteriorTensorDiagonal_eq_zero_of_isotropic {k : ℕ}
       by_cases hi : i ∈ T.val <;> simp [hi, hrep]
     _ = 0 := hsum
 
-
 omit [LinearOrder ι] in
 /-- A real special orthogonal matrix preserves the complex bilinear dot product.
 
@@ -249,39 +248,5 @@ theorem diagonal_compactExteriorTensorOrbitInvariants_eq_subsetDeletion_ker
     (subsetDeletion_ker_le_diagonal_compactExteriorTensorOrbitInvariants k p c hc hcard)
   rw [Submodule.map_le_iff_le_comap]
   exact inf_le_left.trans (compactExteriorTensorOrbitSpan_le_comap_subsetDeletion k p c hc)
-
-
-/-- Outside middle degree the diagonal map identifies the sign-fixed
-subspace of the isotropic compact orbit with the deletion kernel.
-
-Blueprint: unitary_shimura.exterior_tensor_orbit_deletion
--/
-def compactExteriorTensorOrbitSignInvariantsEquivDeletionKernel
-    (k : ℕ) (p : Fin (k + 1) × Bool ↪ ι) (c : Fin (k + 1) → ℂ)
-    (hc : ∀ a, c a * c a = -1) (hcard : 2 * (k + 1) < Fintype.card ι) :
-    let w := coordinatePairWedge p c
-    let U := (compactExteriorTensorOrbitSpan (k + 1) (w ⊗ₜ[ℂ] w)).toSubmodule ⊓
-      Representation.invariants (k := ℂ) (G := D) (V := W[k + 1] ⊗[ℂ] W[k + 1])
-        (compactExteriorTensorSignRepresentation (k + 1))
-    U ≃ₗ[ℂ] LinearMap.ker (subsetDeletion (ι := ι) k) := by
-  intro w U
-  let d := exteriorTensorDiagonal (ι := ι) (k + 1)
-  have hU : Submodule.map d U = LinearMap.ker (subsetDeletion (ι := ι) k) :=
-    diagonal_compactExteriorTensorOrbitInvariants_eq_subsetDeletion_ker k p c hc hcard.le
-  let f : U →ₗ[ℂ] LinearMap.ker (subsetDeletion (ι := ι) k) :=
-    (d.comp U.subtype).codRestrict _ fun x ↦ by
-      rw [← hU]
-      exact ⟨x.val, x.property, rfl⟩
-  refine LinearEquiv.ofBijective f ⟨?_, ?_⟩
-  · intro x y he
-    apply Subtype.ext
-    exact exteriorTensorDiagonal_injOn_sign_invariants hcard.ne.symm
-      x.property.2 y.property.2 (congrArg Subtype.val he)
-  · intro y
-    have hy : y.val ∈ Submodule.map d U := by
-      rw [hU]
-      exact y.property
-    obtain ⟨x, hx, hxy⟩ := hy
-    exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
 
 end Langlands.RealCoveringGroups

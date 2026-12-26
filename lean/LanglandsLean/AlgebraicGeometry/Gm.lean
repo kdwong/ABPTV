@@ -1,4 +1,3 @@
-import LanglandsLean.AlgebraicGeometry.HopfSpec
 import LanglandsLean.AlgebraicGeometry.AlgHomPointsPresheaf
 import LanglandsLean.AlgebraicGeometry.IsAlgebraicGroup
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
@@ -8,35 +7,10 @@ import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import Mathlib.RingTheory.FiniteType
 
 /-!
-# The multiplicative group scheme `𝔾ₘ`
+# The multiplicative group scheme
 
-For a commutative ring `R`, the multiplicative group scheme
-\(\mathbb{G}_{m,R} = \operatorname{Spec} R[T, T^{-1}]\) is constructed
-via `hopfSpec` from Mathlib's
-`LaurentPolynomial.instHopfAlgebra : HopfAlgebra R (R[T;T⁻¹])`
-(group-like comultiplication `Δ(T) = T ⊗ T`, counit `ε(T) = 1`,
-antipode `S(T) = T⁻¹`).
-
-`𝔾ₘ` is a **key construction**, not an example (owner ruling
-2026-08-19): the character and cocharacter groups of every algebraic
-group are defined as homomorphisms into/out of it, and the split
-torus is its power. It also exercises the Yoneda hopfSpec
-chain end-to-end on an actual algebraic group.
-
-## Main declarations
-
-* `multiplicativeGroup R` — `Spec R[T;T⁻¹]` as a scheme over `Spec R`.
-* `multiplicativeGroup.instGrpObj R` — the group-object structure on
-  `multiplicativeGroup R`, inherited from the Hopf algebra structure
-  on `R[T;T⁻¹]` via `hopfSpecGrpObj`.
-
-## Blueprint
-
-`affine_group_schemes.multiplicative_group_scheme`.
-
-## GitHub issue
-
-Phase D2: <https://github.com/Langlandsproject/Langlands/issues/7>.
+The coordinate ring is the Laurent polynomial algebra. Its variable is group-like,
+with counit one and antipode given by inversion.
 -/
 
 open AlgebraicGeometry CategoryTheory Opposite LaurentPolynomial
@@ -50,27 +24,34 @@ variable (R : CommRingCat.{u})
 
 /-- The Hopf algebra `R[T;T⁻¹]` of Laurent polynomials, packaged as a
 commutative `R`-algebra. Its Hopf structure is from Mathlib's
-`LaurentPolynomial.instHopfAlgebra`. -/
+`LaurentPolynomial.instHopfAlgebra`.
+
+Blueprint: affine_group_schemes.multiplicative_group_scheme
+-/
 noncomputable abbrev multiplicativeGroup.hopfAlg :
     CommAlgCat.{u} R :=
   CommAlgCat.of R (LaurentPolynomial R)
 
 /-- The multiplicative group scheme `G_{m,R} = Spec R[T;T⁻¹]` over
-`Spec R`, viewed as an object of `Over (Spec R)`. -/
+`Spec R`, viewed as an object of `Over (Spec R)`.
+
+Blueprint: affine_group_schemes.multiplicative_group_scheme
+-/
 noncomputable def multiplicativeGroup :
     Over (Scheme.Spec.obj (op R)) :=
   specObjOver R (LaurentPolynomial R)
 
 /-- The group-object structure on `multiplicativeGroup R = Spec R[T;T⁻¹]`,
 inherited from the Hopf algebra structure on `R[T;T⁻¹]` via the Yoneda
-construction `hopfSpecGrpObj`. -/
+construction `hopfSpecGrpObj`.
+
+Blueprint: affine_group_schemes.multiplicative_group_scheme
+-/
 noncomputable instance multiplicativeGroup.instGrpObj :
     GrpObj (multiplicativeGroup R) :=
   hopfSpecGrpObj R (LaurentPolynomial R)
 
-/-- `𝔾ₘ R`: the multiplicative group as an **algebraic group** over
-`Spec R` — the group-object level of the key construction, defined
-once; every Hom against `𝔾ₘ` references this.
+/-- The multiplicative group as a group object over `Spec R`.
 
 Blueprint: affine_group_schemes.multiplicative_group_scheme
 -/
@@ -78,13 +59,10 @@ noncomputable def 𝔾ₘ (R : CommRingCat.{u}) :
     Grp (Over (Scheme.Spec.obj (op R))) :=
   Grp.mk (multiplicativeGroup R)
 
-/-! ### Project-convention packaging: `IsAffineGroupScheme` instance
+/-- The underlying scheme of `multiplicativeGroup R`: `Spec R[T;T⁻¹]`.
 
-The Yoneda construction above gives `GrpObj` on the `Over (Spec R)`
-object directly. Re-expose it under the project's typeclass convention
-`(G : Scheme) [G.Over S] [GrpObj (Scheme.asOver G S)]`. -/
-
-/-- The underlying scheme of `multiplicativeGroup R`: `Spec R[T;T⁻¹]`. -/
+Blueprint: affine_group_schemes.multiplicative_group_scheme
+-/
 noncomputable abbrev Gm : Scheme.{u} := (multiplicativeGroup R).left
 
 /-- `Gm R` is canonically a scheme over `Spec R` via the structure
@@ -103,8 +81,7 @@ noncomputable instance : IsAffineHom ((Gm R) ↘ Scheme.Spec.obj (op R)) := by
   show IsAffineHom (Scheme.Spec.map _)
   infer_instance
 
-/-- `Gm R` is an affine group scheme over `Spec R`, in the
-project-convention sense (Path 4 + Level 1 aggregator). -/
+/-- `Gm R` is an affine group scheme over `Spec R`. -/
 noncomputable instance : IsAffineGroupScheme (Gm R) (Scheme.Spec.obj (op R)) :=
   inferInstance
 

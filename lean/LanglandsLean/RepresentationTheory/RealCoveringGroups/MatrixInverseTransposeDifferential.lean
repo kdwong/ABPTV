@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupDifferential
 import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 
 /-! # Differentiation of the inverse-transpose relation -/

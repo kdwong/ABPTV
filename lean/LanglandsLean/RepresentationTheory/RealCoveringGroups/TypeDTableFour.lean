@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactExteriorCyclicInvariant
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDMiddleExteriorSpherical
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorTensorLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalNegativeFactorLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
 
 /-! # The spherical compact types of ABPTV Table 4
@@ -29,7 +27,6 @@ local instance (priority := 25) typeDExteriorScalarTower {X : Type*} [AddCommGro
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 3000000
-
 
 
 section Orthogonal
@@ -61,18 +58,11 @@ local notation "sph[" τ "]" => normalizerMultiplicityRepresentation M
   ((τ).comp (N).subtype) (Representation.trivial ℂ (N : Type) ℂ)
 local notation "fixed[" τ "]" => Representation.quotientToInvariants ((τ).comp (N).subtype) M
 
-local instance typeDExteriorTensorAddGroup (k : ℕ) : AddCommGroup V[k] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeDExteriorTensorAddCommGroup
 local instance typeDExteriorTopologicalGroup : IsTopologicalGroup K :=
   topologicalGroup_of_lieGroup Iₖ ∞
 local instance typeDExteriorSignFintype : Fintype ↥M :=
   @Fintype.ofFinite _ typeD_splitWeylKernel_finite
-
-private theorem typeD_exterior_restrict (k : ℕ) :
-    ρ[k].comp (N).subtype = typeDExteriorTensorRepresentation (J := J) k := by
-  apply MonoidHom.ext
-  intro g
-  rfl
 
 private theorem span_exterior_diagonal_orbit (k : ℕ) (A : powersetCard J k) :
     Submodule.span ℂ (Set.range fun g : K ↦ ρ[k] g (B[k] (A, A))) = ⊤ := by
@@ -96,7 +86,6 @@ private theorem span_exterior_diagonal_orbit (k : ℕ) (A : powersetCard J k) :
 
 private theorem exterior_diagonal_fixed (k : ℕ) (A : powersetCard J k) :
     B[k] (A, A) ∈ Representation.invariants ((ρ[k].comp (N).subtype).comp (M).subtype) := by
-  rw [typeD_exterior_restrict]
   apply (mem_typeDExteriorTensor_invariants_iff_support k _).mpr
   intro ST hST
   have h : (A,A) = ST := by
@@ -248,10 +237,8 @@ theorem typeD_exterior_petite (k : ℕ) (hk : 2*k < Fintype.card J)
     (irreducible_comp_surjective_iff w.toMonoidHom w.surjective T).mpr
       (signedSubsetRepresentation_even_irreducible k (by omega) hmid)
   have hi : Representation.IsIrreducible fixed[ρ[k]] := by
-    rw [typeD_exterior_restrict]
     exact irreducible_of_representationEquiv (typeDExteriorTensorFixedEquiv k hmid)
   have hEquiv : Nonempty (Representation.Equiv sph[ρ[k]] (T.comp w.toMonoidHom)) := by
-    rw [typeD_exterior_restrict]
     exact ⟨typeDExteriorTensorSphericalEquiv k hmid⟩
   exact ⟨irreducible_of_cyclic_invariant ρ[k] (N).subtype M (B[k] (A', A'))
       ((B[k]).ne_zero _) (exterior_diagonal_fixed k A') (span_exterior_diagonal_orbit k A') hi,
@@ -392,8 +379,7 @@ theorem compactMiddleExteriorProjection_surjective (k : ℕ) (h : 2 * k = Fintyp
   rw [hx, smul_smul, inv_mul_cancel₀ ha₀, one_smul, ← two_smul ℂ,
     smul_smul, inv_mul_cancel₀ (by norm_num : (2 : ℂ) ≠ 0), one_smul]
 
-local instance typeDExteriorHodgeAddGroup (k : ℕ) (h : 2*k = Fintype.card J) (a : ℂ) :
-    AddCommGroup X[k,h,a] := Submodule.addCommGroup _
+attribute [local instance] Submodule.addCommGroup
 local instance typeDExteriorHodgeTensorAddGroup (k : ℕ) (h : 2*k = Fintype.card J) (a b : ℂ) :
     AddCommGroup (X[k,h,a] ⊗[ℂ] X[k,h,b]) := Module.addCommMonoidToAddCommGroup ℂ
 

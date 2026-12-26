@@ -1,7 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
-import Mathlib.RepresentationTheory.Maschke
 
 /-! # The rank-two sign criterion for spherical compact multiplicities -/
 
@@ -56,11 +55,12 @@ theorem containsRootPairSign_of_dual_of_finite
     have hh := g.isIntertwining τ χ ⟨weylGroup.ofIdx P k, hk⟩ ℓ
     change g (ρ.dual (weylGroup.ofIdx P k) ℓ) =
       weylSignRepresentation P (weylGroup.ofIdx P k) (g ℓ) at hh
-    rw [weylSignRepresentation_ofIdx_apply, ← hv (ρ.dual (weylGroup.ofIdx P k) ℓ),
+    rw [weylSignRepresentation_ofIdx, LinearMap.neg_apply, Module.End.one_apply,
+      ← hv (ρ.dual (weylGroup.ofIdx P k) ℓ),
       ← hv ℓ, Representation.dual_apply, weylGroup.ofIdx_inv_eq] at hh
     rw [map_neg]
     exact hh
-  exact (containsRootPairSign_iff_exists_negative_eigenvector P ρ i j).mpr
+  exact (containsRootPairSign_iff_exists_eigenvector P ρ i j).mpr
     ⟨v, hv₀, he i (Subgroup.subset_closure (by simp)),
       he j (Subgroup.subset_closure (by simp))⟩
 
@@ -105,7 +105,7 @@ theorem not_containsRootPairSign_spherical_of_quarter_exclusion
     change Module.Dual.transpose (σ (e.symm w⁻¹)) = σ.dual (e.symm w)
     rw [Representation.dual_apply, map_inv]
   intro h
-  obtain ⟨f, hf, hfi, hfj⟩ := (containsRootPairSign_iff_exists_negative_eigenvector P _ i j).mp h
+  obtain ⟨f, hf, hfi, hfj⟩ := (containsRootPairSign_iff_exists_eigenvector P _ i j).mp h
   have hinter (w : P.weylGroup) :
       F ((sph[ρ]) (e.symm w) f) = τ.dual w (F f) := by
     rw [hdual]
@@ -113,9 +113,9 @@ theorem not_containsRootPairSign_spherical_of_quarter_exclusion
   have hv (w : P.weylGroup) (hw : (sph[ρ]) (e.symm w) f = -f) :
       τ.dual w (F f) = -(F f) := by rw [← hinter, hw, map_neg]
   have h' : ContainsRootPairSign P τ.dual i j :=
-    (containsRootPairSign_iff_exists_negative_eigenvector P τ.dual i j).mpr
+    (containsRootPairSign_iff_exists_eigenvector P τ.dual i j).mpr
       ⟨F f, fun h₀ ↦ hf (F.injective (h₀.trans F.map_zero.symm)), hv _ hfi, hv _ hfj⟩
-  obtain ⟨v, hv₀, hvi, hvj⟩ := (containsRootPairSign_iff_exists_negative_eigenvector P τ i j).mp
+  obtain ⟨v, hv₀, hvi, hvj⟩ := (containsRootPairSign_iff_exists_eigenvector P τ i j).mp
     (containsRootPairSign_of_dual_of_finite P τ i j h')
   have hqi : e.symm (weylGroup.ofIdx P i) = QuotientGroup.mk q := by rw [← hq, e.symm_apply_apply]
   have hrj : e.symm (weylGroup.ofIdx P j) = QuotientGroup.mk r := by rw [← hr, e.symm_apply_apply]
@@ -150,11 +150,7 @@ local notation "δ" => Representation.trivial ℂ ↥(A ⊓ K) ℂ
 local notation "sph[" ρ "]" =>
   compactMultiplicityRepresentation (μ := ρ) (trivial_comp_cartan_inclusion A K)
 
-local instance linearPetiteSphericalSignRealModule (μ : FDRep ℂ K) : Module ℝ μ :=
-  Module.restrictScalars ℝ ℂ μ
-local instance linearPetiteSphericalSignScalarTower (μ : FDRep ℂ K) : IsScalarTower ℝ ℂ μ :=
-  IsScalarTower.restrictScalars ℝ ℂ μ
-
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- For a root system without embedded $G_2$, the periodic compact rotations
@@ -196,8 +192,8 @@ theorem isPetiteWeylRepresentation_of_mem_sphericalPetite_of_simple_quarter_excl
     exact hexcl i hi j hj hij μ hμ hl v hvi hvj
   apply not_containsRootPairSign_spherical_of_quarter_exclusion P A K μ.ρ e i j
     (q ⟨i, hi⟩) (q ⟨j, hj⟩) (he ⟨i, hi⟩) (he ⟨j, hj⟩) hpair
-  obtain ⟨v, hv, hvi, hvj⟩ := (containsRootPairSign_iff_exists_negative_eigenvector P _ i j).mp hsign
-  apply (containsRootPairSign_iff_exists_negative_eigenvector P _ i j).mpr
+  obtain ⟨v, hv, hvi, hvj⟩ := (containsRootPairSign_iff_exists_eigenvector P _ i j).mp hsign
+  apply (containsRootPairSign_iff_exists_eigenvector P _ i j).mpr
   refine ⟨f v, fun h ↦ hv (hf (h.trans f.map_zero.symm)), ?_, ?_⟩
   · change σ.ρ (e.symm (weylGroup.ofIdx P i)) v = -v at hvi
     change sph[μ.ρ] (e.symm (weylGroup.ofIdx P i)) (f v) = -f v

@@ -1,8 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanMultiplicityContainment
-import Mathlib.Order.WellFounded
 import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Data.Int.Interval
 import TauCeti.Algebra.Lie.Weights.Central
 import TauCeti.Algebra.Lie.Sl2.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilies
@@ -13,11 +10,9 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalHermitianU
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteFamilyExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterPetiteTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
-import Mathlib.Order.Interval.Finset.Fin
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticHighestWeightShift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCartanConstituents
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
 
 /-! # Symplectic exterior highest weights and petite compact types
 
@@ -42,7 +37,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 5500000
 set_option quotPrecheck false
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 attribute [local instance] LieRing.ofAssociativeRing
 
 
@@ -67,7 +62,10 @@ def matrixUpperTriangular : LieSubalgebra ℂ L :=
 def matrixStrictLower : LieSubalgebra ℂ L :=
   matrixNegativeSupport (fun i : ι ↦ OrderDual.toDual i)
 
-/-- The strictly lower and upper triangular matrices span the full matrix algebra. -/
+/-- The strictly lower and upper triangular matrices span the full matrix algebra.
+
+Blueprint: unitary_shimura.type_c_phase_highest_weights
+-/
 theorem matrixStrictLower_sup_upperTriangular :
     (matrixStrictLower (ι := ι)).toSubmodule ⊔ (matrixUpperTriangular (ι := ι)).toSubmodule = ⊤ := by
   apply top_unique; intro A _
@@ -183,7 +181,10 @@ theorem matrix_diagonalWeight_total_eq [LieModule.IsIrreducible ℂ L V]
   have H := TauCeti.forall_lie_eq_smul_of_lie_eq_smul ℂ L V z hv (hsum m v hD) v'
   exact_mod_cast smul_left_injective ℂ hv' (H.symm.trans (hsum m' v' hD'))
 
-/-- The upper triangular character determined by the diagonal weight and vanishing upper units. -/
+/-- The upper triangular character determined by the diagonal weight and vanishing upper units.
+
+Blueprint: unitary_shimura.type_c_phase_highest_weights
+-/
 theorem matrixUpperTriangular_lie_of_diagonalWeight (m : ι → ℤ) (v : V)
     (hv : ∀ i, ⁅Matrix.single i i (1 : ℂ), v⁆ = (m i : ℂ) • v)
     (hkill : ∀ i j : ι, i < j → ⁅Matrix.single i j (1 : ℂ), v⁆ = 0)

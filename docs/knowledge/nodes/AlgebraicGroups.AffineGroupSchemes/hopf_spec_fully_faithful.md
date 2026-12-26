@@ -8,14 +8,8 @@ topics:
 - AlgebraicGroups.AffineGroupSchemes
 uses:
 - affine_group_schemes.hopf_spec_functor
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
-  declarations:
-  - Langlands.Tori.hopfSpec_map_bijective
 verification:
   statement: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the statement formulated for an arbitrary commutative base ring \\(R\\)?"
@@ -60,3 +54,5 @@ of the group object structures in
 [[node:affine_group_schemes.hopf_spec_grpobj_via_yoneda|the Yoneda
 construction]].  
 \(\square\)
+
+The earlier edition records the related statements in [CharacterGroup.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean). The statement `hopfSpec_map_bijective` is unproved there.

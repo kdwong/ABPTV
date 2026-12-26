@@ -79,5 +79,3 @@ theorem symmetricMultilinear_eq_zero_of_partial_diagonal
   · rw [dif_neg hi]
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.symmetricMultilinear_eq_zero_of_partial_diagonal

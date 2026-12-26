@@ -17,8 +17,7 @@ namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 
-
-attribute [local instance] filtrationAlgebraOver filtrationAlgebraGrpObj
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver filtrationAlgebraGrpObj
 
 private def laurentScalarEvaluation (B : Type) [CommRing B] [Algebra ℝ B]
     (u : ℝˣ) : LaurentPolynomial B →ₐ[ℝ] B where
@@ -127,36 +126,6 @@ def cocharacterFiltrationAlgebraPointsMap :
   intro i j hij
   have hz : (generalLinearPointHom G.X.left n B f x.val) i j = 0 := x.property hij
   exact (filtrationAlgebra_entry_precomp f B a x.val i j).trans (by rw [hz, map_zero])
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The equal-weight block specialization commutes with all homomorphisms
-of commutative real algebras.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem cocharacterFiltrationAlgebraRetraction_natural [IsClosedImmersion f.hom.hom.left]
-    (rB : cocharacterFiltrationAlgebraPoints f m B →* (specOver ℝ B ⟶ G.X))
-    (rD : cocharacterFiltrationAlgebraPoints f m D →* (specOver ℝ D ⟶ G.X))
-    (hB : ∀ (g : cocharacterFiltrationAlgebraPoints f m B) (i j : Fin n),
-      (generalLinearPointHom G.X.left n B f (rB g)) i j =
-        if m i = m j then (generalLinearPointHom G.X.left n B f g.val) i j else 0)
-    (hD : ∀ (g : cocharacterFiltrationAlgebraPoints f m D) (i j : Fin n),
-      (generalLinearPointHom G.X.left n D f (rD g)) i j =
-        if m i = m j then (generalLinearPointHom G.X.left n D f g.val) i j else 0)
-    (g : cocharacterFiltrationAlgebraPoints f m B) :
-    specOverHom ℝ a ≫ rB g = rD (cocharacterFiltrationAlgebraPointsMap f m B a g) := by
-  apply injective_generalLinearPointHom G.X.left n D f
-  apply Units.ext
-  apply Matrix.ext
-  intro i j
-  change (generalLinearPointHom G.X.left n D f (specOverHom ℝ a ≫ rB g)) i j =
-    (generalLinearPointHom G.X.left n D f (rD (cocharacterFiltrationAlgebraPointsMap f m B a g))) i j
-  rw [filtrationAlgebra_entry_precomp f B a, hB, hD]
-  change a (if m i = m j then (generalLinearPointHom G.X.left n B f g.val) i j else 0) =
-    if m i = m j then
-      (generalLinearPointHom G.X.left n D f (specOverHom ℝ a ≫ g.val)) i j else 0
-  rw [filtrationAlgebra_entry_precomp f B a]
-  by_cases he : m i = m j <;> simp [he]
 
 end BaseChange
 
@@ -295,28 +264,6 @@ theorem exists_cocharacterFiltrationAlgebraConjugationCurve_with_matrix
       i j = _
     rw [hM]
     exact cocharacterConjugationFamily_eval_zero m (cocharacterFiltrationAlgebraMatrixHom f m B g) i j
-
-set_option backward.isDefEq.respectTransparency false in
-include hc in
-/-- The cocharacter conjugation curve exists over every commutative real
-algebra. At zero its matrix consists of the equal-weight blocks.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem exists_cocharacterFiltrationAlgebraConjugationCurve
-    (g : cocharacterFiltrationAlgebraPoints f m B) :
-    ∃ curve : specOver ℝ (Polynomial B) ⟶ G.X,
-      (∀ u : ℝˣ, specOverHom ℝ ((Polynomial.aeval (algebraMap ℝ B (u : ℝ)) :
-          Polynomial B →ₐ[B] B).restrictScalars ℝ) ≫ curve =
-        let x := specOverHom ℝ (Algebra.ofId ℝ B) ≫ cocharacterRealMap c u
-        x * g.val * x⁻¹) ∧
-      ∀ i j, (generalLinearPointHom G.X.left n B f
-          (specOverHom ℝ ((Polynomial.aeval (0 : B) : Polynomial B →ₐ[B] B).restrictScalars ℝ) ≫
-            curve)) i j =
-        if m i = m j then (generalLinearPointHom G.X.left n B f g.val) i j else 0 := by
-  obtain ⟨curve, _, hcurve, hzero⟩ :=
-    exists_cocharacterFiltrationAlgebraConjugationCurve_with_matrix f m B c hc g
-  exact ⟨curve, hcurve, hzero⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in

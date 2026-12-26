@@ -2,7 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplici
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowDeletionSelfDual
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorOrbitMiddle
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorOrbitDeletion
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
 
 /-! # The Weyl action on a compact exterior tensor orbit
 
@@ -22,11 +22,6 @@ local notation "W[" j "]" => (⋀[ℂ]^j (ι → ℂ))
 local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
 local notation "e[" j "]" => Basis.exteriorPower j (Pi.basisFun ℂ ι)
 local notation "b[" j "]" => Basis.tensorProduct e[j] e[j]
-
-private theorem exteriorTensorDiagonal_basis (j : ℕ) (S T R : powersetCard ι j) :
-    exteriorTensorDiagonal j (b[j] (S, T)) R = if (S, T) = (R, R) then 1 else 0 := by
-  simp only [exteriorTensorDiagonal, LinearMap.pi_apply, Basis.coord_apply,
-    Basis.repr_self, Finsupp.single_apply]
 
 /-- The diagonal map on the full tensor square intertwines the signed
 permutation action with the permutation action on subsets.
@@ -333,8 +328,7 @@ section Spherical
 
 open Representation
 
-local instance orbitSpanModule (j : ℕ) (x : V[j]) : Module ℂ ↥(L[j,x]).toSubmodule :=
-  (L[j,x]).toSubmodule.module
+attribute [local instance] Submodule.module
 
 local instance orbitSpanAddCommGroup (j : ℕ) (x : V[j]) : AddCommGroup ↥(L[j,x]).toSubmodule :=
   Module.addCommMonoidToAddCommGroup ℂ
@@ -499,39 +493,6 @@ def typeAExteriorTensorOrbitNormalizerSphericalEquiv [Nonempty ι]
   exact e.trans (typeACompactExteriorTensorOrbitSphericalEquiv k p c hc hcard)
 
 
-
-omit [Fintype ι] [DecidableEq ι] [LinearOrder ι] in
-private theorem representation_irreducible_of_equiv {G X Y : Type*} [Group G]
-    [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
-    {ρ : Representation ℂ G X} {σ : Representation ℂ G Y} (e : ρ.Equiv σ)
-    (hσ : IsIrreducible σ) : IsIrreducible ρ := by
-  let F := Submodule.orderIsoMapComap e.toLinearEquiv
-  let fwd (P : Subrepresentation ρ) : Subrepresentation σ :=
-    { toSubmodule := F P.toSubmodule
-      apply_mem_toSubmodule := by
-        intro g y hy
-        change y ∈ P.toSubmodule.map e.toLinearMap at hy
-        obtain ⟨x, hx, rfl⟩ := hy
-        exact ⟨ρ g x, P.apply_mem_toSubmodule g hx,
-          e.toIntertwiningMap.isIntertwining ρ σ g x⟩ }
-  let back (Q : Subrepresentation σ) : Subrepresentation ρ :=
-    { toSubmodule := F.symm Q.toSubmodule
-      apply_mem_toSubmodule := by
-        intro g x hx
-        change e x ∈ Q.toSubmodule at hx
-        change e (ρ g x) ∈ Q.toSubmodule
-        have he : e (ρ g x) = σ g (e x) :=
-          e.toIntertwiningMap.isIntertwining ρ σ g x
-        rw [he]
-        exact Q.apply_mem_toSubmodule g hx }
-  let E : Subrepresentation ρ ≃o Subrepresentation σ :=
-    { toFun := fwd
-      invFun := back
-      left_inv := fun P ↦ Subrepresentation.toSubmodule_injective (F.symm_apply_apply P.toSubmodule)
-      right_inv := fun Q ↦ Subrepresentation.toSubmodule_injective (F.apply_symm_apply Q.toSubmodule)
-      map_rel_iff' := fun {P Q} ↦ F.le_iff_le }
-  exact (OrderIso.isSimpleOrder_iff E).mpr hσ
-
 set_option maxHeartbeats 2200000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The spherical multiplicity of each isotropic exterior tensor orbit
@@ -552,7 +513,7 @@ theorem typeACompactExteriorTensorOrbitSpherical_irreducible [Nonempty ι]
     (twoRowDeletionKernel_irreducible hcard)
   let e : Representation.Equiv r t :=
     typeACompactExteriorTensorOrbitSphericalEquiv k p c hc hcard
-  exact representation_irreducible_of_equiv e ht
+  exact (irreducible_equiv_iff e).mpr ht
 
 end Spherical
 

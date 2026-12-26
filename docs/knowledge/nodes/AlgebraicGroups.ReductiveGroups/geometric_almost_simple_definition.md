@@ -39,7 +39,6 @@ lean:
   declarations:
   - Langlands.ReductiveGroups.IsSemisimpleAlgebraicGroup
   - Langlands.ReductiveGroups.IsAlmostSimpleAlgebraicGroup
-  - Langlands.ReductiveGroups.IsAlmostSimpleAlgebraicGroup.isSemisimple
   - Langlands.ReductiveGroups.IsGeometricallyAlmostSimple
 ---
 
@@ -79,3 +78,5 @@ not impose triviality of the scheme-theoretic center.
 **Reference.** J. S. Milne, *Algebraic Groups*, with the
 semisimplicity clause in the
 [author's correction](https://www.jmilne.org/math/Books/iag2errata.html).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/AlgebraicGroups.ReductiveGroups/geometric_almost_simple_definition.md) includes supplementary proofs for this entry.

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
 
 /-!
@@ -18,7 +19,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 attribute [local instance] LieRing.ofAssociativeRing
 
@@ -193,7 +194,8 @@ theorem lemma12_4_proved_with_theorem13_23
     by_cases hx₀ : x = 0
     · simp [hx₀]
     · let : IsTopologicalGroup ↥K := topologicalGroup_of_lieGroup (I := I) (n := ∞)
-      exact (sphericalHermitianForm_pos_def_of_isUnitarizable ρ σ hρ hirr hsph v hv B hB hpos
+      exact (sphericalHermitianForm_pos_def_of_isUnitarizable ρ σ
+        (isSemisimpleRepresentation_of_smoothLocallyFinite ρ hρ) hirr hsph v hv B hB hpos
         hunit x hx₀).le
   · exact symplectic_petite_nonnegative_of_table_exhaustion e he hβ α hsα h0α hα
       (fun a ↦ rootCompactGenerator (I := I) (γ a) (h₀ a)) hphase hshort ρ B P hP h

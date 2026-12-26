@@ -30,6 +30,7 @@ lean:
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_matrixExteriorTensor_of_weights
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_exteriorTensor_comp_of_single_plane
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_exteriorTensor_of_single_plane
+  - Langlands.RealCoveringGroups.imaginaryDifferential_matrixExteriorTensorOfDegrees_apply_basis
 verification:
   alignment: pending
 ---

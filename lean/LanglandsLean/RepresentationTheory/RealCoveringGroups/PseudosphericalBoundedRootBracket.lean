@@ -31,10 +31,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -141,8 +138,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance boundedRootBracketRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 variable (b : (IsKilling.rootSystem a).Base)
   (f : a.root → RealCoveringGroup.RealSL 2 →* G)
@@ -268,36 +264,5 @@ theorem exists_lieHom_agreeing_with_endpoints_of_isNotG2
     have h := pseudosphericalLinearAction_map_lie_of_involutive_endpoint_of_isNotG2
       hR hp hi ha ρ hρ hρi b f hf hdf hAcomm δ hg hps α β hs
     simpa only [pseudosphericalLinearAction_apply_root] using h
-
-variable [IK.Boundaryless] [ConnectedSpace K̃[C, θ]] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-
-include hp hi ha ρ hρ hρi b f hf hdf hAcomm hps in
-set_option maxHeartbeats 1600000 in
-/-- Outside type G₂, every pseudospherical Cartan type has a unique smooth
-irreducible pseudospherical compact extension under the stated fundamental-group
-and Cartan generation hypotheses.
-
-Blueprint: unitary_shimura.bounded_root_compact_adjoint
--/
-theorem existsUnique_pseudospherical_compact_extension_of_isNotG2
-    (Pform : (IsKilling.rootSystem a).RootPositiveForm ℤ)
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    {ι : Type*} [Fintype ι] (β : ι → a.root)
-    (hβ : Pairwise fun i j ↦ (IsKilling.rootSystem a).IsStronglyOrthogonal (β i) (β j))
-    (hπ : Function.Surjective (FundamentalGroup.map
-      (⟨Subtype.val, continuous_subtype_val⟩ :
-        C(↥(Subgroup.closure (Set.range fun u : ι × ℝ ↦ γ (β u.1) u.2)), K̃[C, θ])) 1))
-    (hM : Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤) :
-    ∃! μ : Representation ℂ K̃[C, θ] V,
-      ∃ hμ : IsSmoothFiniteRepresentation (I := IK) hV μ,
-        μ.comp (coveredCartanInclusion hR) = δ ∧ Representation.IsIrreducible μ ∧
-        HasRepresentationLevelAtMost hV μ hμ (compactRootVectors hR) (1 / 2) := by
-  apply existsUnique_pseudospherical_compact_extension_of_infinitesimal_action
-    hR f hf hdf hp hi ha ρ hρ hρi hAcomm b hV e δ hps ?_ β hβ hπ hM
-  intro hgen
-  obtain ⟨D, hD⟩ := exists_lieHom_agreeing_with_endpoints_of_isNotG2
-    hR hp hi ha ρ hρ hρi b f hf hdf hAcomm δ hgen hps Pform
-  exact ⟨D, fun α _ ↦ hD α⟩
 
 end Langlands.RealCoveringGroups

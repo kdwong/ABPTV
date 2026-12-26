@@ -19,20 +19,10 @@ lean:
     - Langlands.RealCoveringGroups.cartanMapDifferential
     - Langlands.RealCoveringGroups.cartanParameterPullback
     - Langlands.RealCoveringGroups.exists_cartanParameterPullback_equiv
-    - Langlands.RealCoveringGroups.im_cartanParameterPullback_eq_zero_iff
-    - Langlands.RealCoveringGroups.associatedCartanDifferential_retained
-    - Langlands.RealCoveringGroups.associatedCartanDifferential_dual
     - Langlands.RealCoveringGroups.exists_associatedCartanDifferential_equiv_retained
     - Langlands.RealCoveringGroups.exists_associatedCartanDifferential_equiv_dual
-    - Langlands.RealCoveringGroups.characterDifferential
-    - Langlands.RealCoveringGroups.characterDifferential_comp_eq_of_pow
-    - Langlands.RealCoveringGroups.map_characterDifferential_kernels_of_pow
-    - Langlands.RealCoveringGroups.purelyImaginary_cartanParameterPullback_on_rootKernels_iff
-    - Langlands.RealCoveringGroups.map_corootTangent_span_of_scale
     - Langlands.RealCoveringGroups.associatedRootCharacter_pullback_retained
     - Langlands.RealCoveringGroups.associatedRootCharacter_pullback_dual
-    - Langlands.RealCoveringGroups.associatedRootKernels_map_retained
-    - Langlands.RealCoveringGroups.associatedRootKernels_map_dual
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -118,3 +108,5 @@ if and only if the real part of its pullback vanishes on the other.
 The differential also identifies the corresponding coroot spans, since
 each coroot tangent is carried to a nonzero scalar multiple of its
 counterpart. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/07_conjectural_correspondence/associated_cartan_differential.md) includes supplementary proofs for this entry.

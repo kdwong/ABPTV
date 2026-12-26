@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitNormalizer
-import Mathlib.Analysis.Real.Sqrt
 
 /-! # Split Cartan matrices of the orthogonal product
 
@@ -373,57 +372,6 @@ theorem orthogonalProduct_preserves_splitCartanMatrices_iff (e : J ↪ T) (g : K
     rw [mul_pow, hm, one_mul]
     exact hab (σ.symm j)
 
-/-- The kernel of the signed Weyl action fixes the paired Cartan
-matrices pointwise under compact conjugation.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem orthogonalProduct_fixes_splitCartanMatrices_iff (e : J ↪ T)
-    (g : orthogonalProductSplitNormalizer e) :
-    (∀ x ∈ orthogonalSplitCartanMatrices e, compactBlock g.val * x * (compactBlock g.val)ᵀ = x) ↔
-      g ∈ (orthogonalProductSplitWeylAction e).ker := by
-  rw [orthogonalProductSplitWeylAction_mem_ker_iff]
-  constructor
-  · intro h
-    have hp := (Matrix.mem_orthogonalGroup_iff' T ℝ).mp
-      (Matrix.mem_specialOrthogonalGroup_iff.mp g.val.1.property).1
-    have hq := (Matrix.mem_orthogonalGroup_iff' J ℝ).mp
-      (Matrix.mem_specialOrthogonalGroup_iff.mp g.val.2.property).1
-    apply (orthogonalProduct_centralizes_splitDiagonal_iff e _ _ hp hq).mp
-    intro b
-    obtain ⟨a, ha⟩ := exists_cartanParameters b
-    have hx := h _ ⟨a, b, ha, rfl⟩
-    have hz := congrArg Matrix.toBlocks₁₂ hx
-    simpa only [compactBlock_conj_toBlocks₁₂, orthogonalSplitCartanMatrix_toBlocks₁₂] using hz
-  · rintro ⟨d, hp, hq⟩ x ⟨a, b, hab, rfl⟩
-    have hx := compactBlock_conj_cartan e g.val 1 d d hp hq a b
-    dsimp at hx
-    rw [hx]
-    congr 1
-    funext j
-    change ((d j : ℤ) : ℝ) * ((d j : ℤ) : ℝ) * b j = b j
-    rcases Int.units_eq_one_or (d j) with hd | hd <;> norm_num [hd]
-
-/-- Membership in the Cartan is determined by its matrix image when the
-kernel of the matrix realization lies in the Cartan.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem mem_orthogonalSplitCartan_iff_matrix
-    {G : Type*} [Group G] (e : J ↪ T) (A : Subgroup G) (f : G →* Sˣ)
-    (hker : f.ker ≤ A)
-    (hA : Set.range (fun a : A ↦ (f a.val : S)) = orthogonalSplitCartanMatrices e)
-    (x : G) : x ∈ A ↔ (f x : S) ∈ orthogonalSplitCartanMatrices e := by
-  rw [← hA]
-  constructor
-  · intro hx
-    exact ⟨⟨x, hx⟩, rfl⟩
-  · rintro ⟨a, ha⟩
-    have he : f x = f a.val := Units.ext ha.symm
-    have h : x * a.val⁻¹ ∈ A := hker (show f (x * a.val⁻¹) = 1 by
-      rw [map_mul, map_inv, he, mul_inv_cancel])
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using A.mul_mem h a.property
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
 /-- An ambient normalizer element with compact block matrix is detected by
@@ -489,28 +437,5 @@ theorem mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer_of_preimage
     refine ⟨forward g k hg hk x, fun hx ↦ ?_⟩
     have h := forward g⁻¹ k⁻¹ hginv ((orthogonalProductSplitNormalizer e).inv_mem hk) _ hx
     simpa only [inv_inv, mul_assoc, mul_inv_cancel, inv_mul_cancel, inv_mul_cancel_left, mul_one] using h
-
-set_option backward.isDefEq.respectTransparency false in
-/-- An ambient normalizer element with compact block matrix is detected by
-the split-direction stabilizer, when the Cartan has the indicated matrix image.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer
-    {G : Type*} [Group G] (e : J ↪ T) (A : Subgroup G) (f : G →* Sˣ)
-    (hker : f.ker ≤ A)
-    (hA : Set.range (fun a : A ↦ (f a.val : S)) = orthogonalSplitCartanMatrices e)
-    (g : G) (k : K) (hg : (f g : S) = compactBlock k) :
-    g ∈ Subgroup.normalizer (A : Set G) ↔ k ∈ orthogonalProductSplitNormalizer e := by
-  refine mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer_of_preimage e A f
-    (mem_orthogonalSplitCartan_iff_matrix e A f hker hA) (fun t ↦ ?_) g k hg
-  obtain ⟨u, hu⟩ := exists_cartanParameters t
-  have hx : orthogonalSplitCartanMatrix e u t ∈ orthogonalSplitCartanMatrices e :=
-    ⟨u, t, hu, rfl⟩
-  rw [← hA] at hx
-  obtain ⟨a, ha⟩ := hx
-  refine ⟨a, ?_⟩
-  change (f a.val : S) = orthogonalSplitCartanMatrix e u t at ha
-  rw [ha, orthogonalSplitCartanMatrix_toBlocks₁₂]
 
 end Langlands.RealCoveringGroups

@@ -8,6 +8,12 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.semisimple_root_normalization
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalDerivedIdealInclusions
+  declarations:
+    - Langlands.RealCoveringGroups.exists_ambient_ideal_of_derived_ideal
 verification: {}
 ---
 
@@ -27,5 +33,3 @@ and \(Y\in\mathfrak d\). For \(U\in I\), one has
 \([X,j(U)]=j([Y,U])\in j(I)\). Thus \(j(I)\) is an ideal.
 The restriction of the injective Lie homomorphism \(j\) to its image is
 bijective and preserves brackets, proving the second assertion. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

@@ -25,13 +25,12 @@ lean:
   - LanglandsLean.AlgebraicGroups.Tori.CocharacterSmoothRealPoints
   - LanglandsLean.AlgebraicGroups.Tori.RealUnitExponential
   declarations:
-  - Langlands.Tori.gmRealPoint_mul
-  - Langlands.Tori.gmRealPoint_one
+  - Langlands.Tori.gmPoint_mul
+  - Langlands.Tori.gmPoint_one
   - Langlands.Tori.gmRealPointHom
   - Langlands.Tori.cocharacterRealMap
   - Langlands.Tori.cocharacterRealMap_apply
   - Langlands.Tori.cocharacter_ext_of_mfderiv_eq
-  - Langlands.Tori.cocharacter_neg_one_eq_of_mfderiv_eq
   - Langlands.Tori.cocharacter_ext_of_mfderiv_apply_eq
   - Langlands.Tori.continuous_cocharacterRealMap
   - Langlands.Tori.contMDiff_cocharacterRealMap
@@ -43,13 +42,11 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 4, p. 711, identifies the restriction of the algebraic rank-one homomorphism to the diagonal torus with the coroot cocharacter before equation (4.7). The theorem below supplies an auxiliary uniqueness argument for actual algebraic cocharacters. It is not separately stated in ABPTV and does not construct an algebraic rank-one homomorphism.
 
-Let $H$ be an affine real group scheme. Let $H(\mathbb R)$ denote its original group of real points, and suppose its original group law is equipped with a supplied Hausdorff real Lie group topology and smooth structure without boundary. Give $\mathbb R^\times$ its usual Lie group structure as an open submanifold of $\mathbb R$.
+**Lemma.** For each commutative $\mathbb R$-algebra $A$, the assignment $x\mapsto[x]$ of [[node:tori.cocharacter_real_points|Laurent evaluation]] is a homomorphism $A^\times\to\mathbb G_{m,\mathbb R}(A)$.
 
-**Definition.** For a cocharacter $\lambda\colon\mathbb G_{m,\mathbb R}\to H$, let $\lambda_{\mathbb R}\colon\mathbb R^\times\to H(\mathbb R)$ be the map obtained by composing the actual real point $[x]$ with $\lambda$. Here $[x]$ is induced by Laurent-polynomial evaluation at $x$.
+**Proof.** For every $n\in\mathbb Z$, the comultiplication sends $T^n$ to $T^n\otimes T^n$. Hence the product of the two points $[x]$ and $[y]$ evaluates $T^n$ at $x^ny^n=(xy)^n$. The monomials span the Laurent polynomial algebra. The counit is evaluation at $1$. This proves both identities. $\square$
 
-**Lemma.** The map $x\mapsto[x]$ preserves multiplication and identity, and $\lambda_{\mathbb R}$ is a group homomorphism.
-
-**Proof.** Under the original defining identification of the functor of points of $\mathbb G_m$, multiplication is the convolution product induced by $T\mapsto T\otimes T$. Evaluation at $xy$ is therefore the product of evaluation at $x$ and evaluation at $y$. The identity follows from this multiplication formula, or from the counit $T\mapsto1$. Composition with a morphism of group schemes preserves these identities. $\square$
+**Definition.** Let $H$ be an affine real group scheme and equip $H(\mathbb R)$ with a Hausdorff real Lie group structure without boundary. Give $\mathbb R^\times$ its usual Lie group structure. For a cocharacter $\lambda\colon\mathbb G_{m,\mathbb R}\to H$, put $\lambda_{\mathbb R}(x)=\lambda\circ[x]$. This is a group homomorphism by the lemma and functoriality of points.
 
 **Theorem.** Let $\lambda,\mu\colon\mathbb G_{m,\mathbb R}\to H$ be cocharacters. Suppose their actual real-point maps $\lambda_{\mathbb R}$ and $\mu_{\mathbb R}$ are smooth for the specified Lie group structures. If
 $$
@@ -77,3 +74,5 @@ d(f\circ e)_0(1)=df_1(1).
 The source unit chart is the original inclusion in \(\mathbb R\), so its
 derivative calculation is that of the ordinary real exponential. The
 second assertion is the chain rule with this actual derivative.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/AlgebraicGroups.Tori/cocharacter_differential.md) includes supplementary proofs for this entry.

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalEndpointRelations
-import Mathlib.Tactic.NoncommRing
 
 /-! # Intertwining by the quarter operator before integration -/
 

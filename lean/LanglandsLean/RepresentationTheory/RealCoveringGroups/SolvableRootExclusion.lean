@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelLieComparison
-import LieGroups.HomomorphismLieAlgebra
 
 /-!
 # Opposite root spaces and solvable differential images

@@ -22,7 +22,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesUnitarityDetection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.IntertwinerNegativeEigenvalue
   declarations:
   - Langlands.RealCoveringGroups.IsNonnegativeOnCompactFamily
   - Langlands.RealCoveringGroups.IsNormalizedHermitianForm
@@ -35,8 +34,6 @@ lean:
   - Langlands.RealCoveringGroups.DetectsUnitarity.unitarizable_iff
   - Langlands.RealCoveringGroups.DetectsUnitarity.exists_negative
   - Langlands.RealCoveringGroups.detectsUnitarity_iff_negative
-  - Langlands.RealCoveringGroups.not_posSemidef_iff_negative_eigenvalue
-  - Langlands.RealCoveringGroups.unitarizable_iff_nonnegative_iff_negative_eigenvalue
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -166,3 +163,5 @@ which is assumed when used. The definitions above have no
 real-parameter restriction and do not assert that a specified family
 detects unitarity. In particular, the classical detection theorem
 [[node:unitary_shimura.spherical_unitarity_detection|13.23]] remains separate.
+
+The earlier Lean edition contains supporting arguments in [`IntertwinerNegativeEigenvalue.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/IntertwinerNegativeEigenvalue.lean).

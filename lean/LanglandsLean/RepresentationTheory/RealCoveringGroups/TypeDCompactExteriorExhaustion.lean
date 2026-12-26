@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIrreducibleRange
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorTensorLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyAtlas
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFour
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDMiddleExteriorSpherical
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
 
 /-!
 # Compact equivalences for the exterior rows of Table 4

@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 
 /-!
 # The span of the normalized compact root generators

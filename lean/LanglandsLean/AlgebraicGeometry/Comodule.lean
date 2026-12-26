@@ -1,37 +1,26 @@
-import LanglandsLean.AlgebraicGeometry.Conventions
 import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.Coalgebra.Basic
 import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
-# Comodules over a coalgebra
+# Right comodules over a coalgebra
 
-For a commutative semiring `R` and an `R`-coalgebra `A`, a (right)
-`A`-**comodule** is an `R`-module `V` equipped with a coaction
-`ρ : V →ₗ[R] V ⊗[R] A` satisfying coassociativity and counit axioms.
-
-This module records the basic structure and morphisms. Examples
-(regular comodule, etc.) and the link to representations of affine
-group schemes appear in follow-up modules; the blueprint counterpart
-is `affine_group_schemes.comodule_definition`.
-
-## GitHub issue
-
-Phase B2: <https://github.com/Langlandsproject/Langlands/issues/10>.
+We give the trivial and regular coactions and the quotient by a fixed line.
 -/
 
 open TensorProduct LinearMap
 
-universe u v w
-
 namespace Langlands.AlgebraicGeometry
 
-variable (R : Type u) [CommSemiring R]
-variable (A : Type v) [AddCommMonoid A] [Module R A] [Coalgebra R A]
+variable (R : Type*) [CommSemiring R]
+variable (A : Type*) [AddCommMonoid A] [Module R A] [Coalgebra R A]
 
 /-- A right `A`-comodule structure on an `R`-module `V`: a coaction
-`ρ : V → V ⊗ A` satisfying coassociativity and counit axioms. -/
-structure Comodule (V : Type w) [AddCommMonoid V] [Module R V] where
+`ρ : V → V ⊗ A` satisfying coassociativity and counit axioms.
+
+Blueprint: affine_group_schemes.comodule_definition
+-/
+structure Comodule (V : Type*) [AddCommMonoid V] [Module R V] where
   /-- The coaction map `V →ₗ[R] V ⊗[R] A`. -/
   coaction : V →ₗ[R] V ⊗[R] A
   /-- Coassociativity: applying the coaction once and then to the first
@@ -57,9 +46,11 @@ variable [AddCommMonoid V] [Module R V]
 variable [AddCommMonoid W] [Module R W]
 
 /-- A morphism of `A`-comodules: an `R`-linear map commuting with the
-coactions. -/
-@[ext]
-structure Hom (ρ : Comodule R A V) (σ : Comodule R A W) where
+coactions.
+
+Blueprint: affine_group_schemes.comodule_definition
+-/
+@[ext] structure Hom (ρ : Comodule R A V) (σ : Comodule R A W) where
   /-- The underlying `R`-linear map. -/
   toLinearMap : V →ₗ[R] W
   /-- Compatibility with the coactions: applying the underlying linear
@@ -75,19 +66,28 @@ section Trivial
 variable (B : Type*) [Semiring B] [Bialgebra R B]
 variable (V : Type*) [AddCommMonoid V] [Module R V]
 
-/-- The coaction of the **trivial comodule**: `v ↦ v ⊗ 1`. -/
+/-- The coaction of the **trivial comodule**: `v ↦ v ⊗ 1`.
+
+Blueprint: affine_group_schemes.trivial_representation_example
+-/
 def trivialCoaction : V →ₗ[R] V ⊗[R] B :=
   (TensorProduct.mk R V B).flip 1
 
-@[simp]
-theorem trivialCoaction_apply (v : V) :
+/-- The trivial coaction sends each vector to its tensor product with the unit.
+
+Blueprint: affine_group_schemes.trivial_representation_example
+-/
+@[simp] theorem trivialCoaction_apply (v : V) :
     trivialCoaction R B V v = v ⊗ₜ[R] (1 : B) := rfl
 
 /-- The **trivial comodule** on any `R`-module `V` over a bialgebra `B`.
 
 When `B` is the coordinate Hopf algebra of an affine group scheme `G`,
 this is the representation on which every point of `G` acts by the
-identity. -/
+identity.
+
+Blueprint: affine_group_schemes.trivial_representation_example
+-/
 def trivialComodule : Comodule R B V where
   coaction := trivialCoaction R B V
   coassoc := by
@@ -106,7 +106,10 @@ comultiplication `Δ : A → A ⊗ A`.
 Geometrically (when `A = O(G)` is the coordinate Hopf algebra of an
 affine group scheme `G`), this is the action of `G` on its own
 coordinate ring; see the blueprint node
-`affine_group_schemes.regular_representation_example`. -/
+`affine_group_schemes.regular_representation_example`.
+
+Blueprint: affine_group_schemes.regular_representation_example
+-/
 def regularComodule : Comodule R A A where
   coaction := CoalgebraStruct.comul
   coassoc := by

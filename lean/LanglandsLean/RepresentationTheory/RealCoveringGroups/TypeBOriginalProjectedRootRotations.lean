@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalPrescribe
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalRootProjectionExp
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductRotationLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRootWeights
-import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Prescribed type B rotations in the original compact projection -/
 
@@ -80,10 +79,7 @@ local notation "M" => Matrix (T ⊕ Jᵦ) (T ⊕ Jᵦ) ℝ
 local notation "B₀" => (typeBDiagonalCartan : LieSubalgebra ℝ (typeB Jᵦ ℝ))
 local notation "K₀" => Matrix.specialOrthogonalGroup T ℝ × Matrix.specialOrthogonalGroup Jᵦ ℝ
 
-
-local instance typeBProjectedAmbientFinite : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local instance (priority := 2000) typeBProjectedMatrixTopology : TopologicalSpace M :=
   let n : NormedAddCommGroup M := inferInstance
@@ -168,6 +164,37 @@ theorem IsNormalizedRootRotation.typeB_compactCurve_eq_standard
     refine Or.inl ⟨e, q, δ, hδ, compare (orthogonalPairedPlaneRotation e q δ) ?_⟩
     by_cases hb₁ : b = true <;> simpa [δ, hb₁, orthogonalPairedPlaneRotation] using hb
 
+local notation "MatB[" s "]" => Matrix ((Unit ⊕ Fin s) ⊕ Fin s) ((Unit ⊕ Fin s) ⊕ Fin s) ℝ
+
+section
+
+variable [IsKilling ℝ (GroupLieAlgebra I G)] [IsKilling ℝ (typeB (Fin r) ℝ)]
+  (i : K →* G) (a : LieSubalgebra ℝ (GroupLieAlgebra I G)) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra I G)]
+  (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
+  (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : (GroupLieAlgebra I G)) = -(H : (GroupLieAlgebra I G)))
+  (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ (GroupLieAlgebra I G))
+  (hφ : ∀ α, IsNormalizedRootHom (IG := I) (IC := IK) a i θ hθ hθi α (φ α))
+  (γ : a.root → ℝ → K)
+  (hγ : ∀ α, IsNormalizedRootRotation (IG := I) (IK := IK) i (φ α) (γ α))
+  (D : (GroupLieAlgebra I G) ≃ₗ⁅ℝ⁆ so' (Unit ⊕ (Fin r)) (Fin r) ℝ)
+  (hDθ : ∀ X, (D (mulAutDifferential θ hθ hθi X) : (MatB[r])) = -(D X : (MatB[r]))ᵀ)
+  (x : a ≃ₗ[ℝ] ((Fin r) → ℝ))
+  (hx : ∀ H : a, (D (H : (GroupLieAlgebra I G)) : (MatB[r])) =
+    Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))
+      (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))ᵀ 0)
+  (u : a.root ≃ (typeBDiagonalCartan : LieSubalgebra ℝ (typeB (Fin r) ℝ)).root)
+  (hu : ∀ (α : a.root) (H : a), α.1 H = (u α).1 (typeBDiagonalLinearEquiv (-(x H))))
+  (q₀ : Fin 2 ⊕ V ≃ (Fin r))
+  (p : H →* G) (hp : ContMDiff I₀ I ∞ p) (hpi : Function.Injective p)
+  (hps : Function.Surjective (LieGroups.homLieDifferential (I := I₀) (J := I) p))
+  (f : H →* (MatB[r])ˣ) (hf : ContMDiff I₀ 𝓘(ℝ, (MatB[r])) ∞ f)
+  (hd : ∀ X, matrixGroupLieDifferential f hf X =
+    (D (LieGroups.homLieDifferential (I := I₀) (J := I) p X) : (MatB[r])))
+  (g : a.root → ℝ → H) (hg : ∀ α t, p (g α t) = i (γ α t))
+  (η : a.root → ℝ → (Matrix.specialOrthogonalGroup (Unit ⊕ (Fin r)) ℝ × Matrix.specialOrthogonalGroup (Fin r) ℝ))
+
+include hneg hφ hγ hDθ hx hu q₀ hp hpi hps hd hg η
+
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3500000 in
@@ -178,30 +205,6 @@ a doubled short-root plane, up to overall parameter reversal.
 Blueprint: unitary_shimura.orthogonal_rank_one_rotations
 -/
 theorem exists_typeB_referenceCompactCurves
-    [IsKilling ℝ 𝔤] [IsKilling ℝ (typeB Jᵦ ℝ)]
-    (i : K →* G) (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a 𝔤]
-    (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := I) (IC := IK) a i θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hγ : ∀ α, IsNormalizedRootRotation (IG := I) (IK := IK) i (φ α) (γ α))
-    (D : 𝔤 ≃ₗ⁅ℝ⁆ so' T Jᵦ ℝ)
-    (hDθ : ∀ X, (D (mulAutDifferential θ hθ hθi X) : M) = -(D X : M)ᵀ)
-    (x : a ≃ₗ[ℝ] (Jᵦ → ℝ))
-    (hx : ∀ H : a, (D (H : 𝔤) : M) =
-      Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))
-        (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))ᵀ 0)
-    (u : a.root ≃ (B₀).root)
-    (hu : ∀ (α : a.root) (H : a), α.1 H = (u α).1 (typeBDiagonalLinearEquiv (-(x H))))
-    (q₀ : Fin 2 ⊕ V ≃ Jᵦ)
-    (p : H →* G) (hp : ContMDiff I₀ I ∞ p) (hpi : Function.Injective p)
-    (hps : Function.Surjective (LieGroups.homLieDifferential (I := I₀) (J := I) p))
-    (f : H →* Mˣ) (hf : ContMDiff I₀ 𝓘(ℝ, M) ∞ f)
-    (hd : ∀ X, matrixGroupLieDifferential f hf X =
-      (D (LieGroups.homLieDifferential (I := I₀) (J := I) p X) : M))
-    (g : a.root → ℝ → H) (hg : ∀ α t, p (g α t) = i (γ α t))
-    (η : a.root → ℝ → K₀)
     (hη : ∀ α t, (f (g α t) : M) = orthogonalProductBlockMatrix (η α t)) :
     ∃ (e e' : Fin 2 ⊕ (Unit ⊕ V) ≃ T) (q : Fin 2 ⊕ V ≃ Jᵦ),
       (∀ δ : ℝ, δ = 1 ∨ δ = -1 → ∃ α,
@@ -255,7 +258,6 @@ theorem exists_typeB_referenceCompactCurves
         (Function.Embedding.refl _) he' hrest' 1 (Or.inl rfl) hw
     exact ⟨α, compare α (orthogonalDoubledPlaneRotation (Q := Jᵦ) e') hc⟩
 
-
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3500000 in
@@ -263,30 +265,6 @@ set_option maxHeartbeats 3500000 in
 the two paired rotations correspond to signed sums, and the doubled
 rotation corresponds to the prescribed first coordinate. -/
 theorem exists_typeB_referenceCompactCurves_with_weights
-    [IsKilling ℝ 𝔤] [IsKilling ℝ (typeB Jᵦ ℝ)]
-    (i : K →* G) (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a 𝔤]
-    (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := I) (IC := IK) a i θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hγ : ∀ α, IsNormalizedRootRotation (IG := I) (IK := IK) i (φ α) (γ α))
-    (D : 𝔤 ≃ₗ⁅ℝ⁆ so' T Jᵦ ℝ)
-    (hDθ : ∀ X, (D (mulAutDifferential θ hθ hθi X) : M) = -(D X : M)ᵀ)
-    (x : a ≃ₗ[ℝ] (Jᵦ → ℝ))
-    (hx : ∀ H : a, (D (H : 𝔤) : M) =
-      Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))
-        (orthogonalProductSplitDiagonal Function.Embedding.inr (x H))ᵀ 0)
-    (u : a.root ≃ (B₀).root)
-    (hu : ∀ (α : a.root) (H : a), α.1 H = (u α).1 (typeBDiagonalLinearEquiv (-(x H))))
-    (q₀ : Fin 2 ⊕ V ≃ Jᵦ)
-    (p : H →* G) (hp : ContMDiff I₀ I ∞ p) (hpi : Function.Injective p)
-    (hps : Function.Surjective (LieGroups.homLieDifferential (I := I₀) (J := I) p))
-    (f : H →* Mˣ) (hf : ContMDiff I₀ 𝓘(ℝ, M) ∞ f)
-    (hd : ∀ X, matrixGroupLieDifferential f hf X =
-      (D (LieGroups.homLieDifferential (I := I₀) (J := I) p X) : M))
-    (g : a.root → ℝ → H) (hg : ∀ α t, p (g α t) = i (γ α t))
-    (η : a.root → ℝ → K₀)
     (hη : ∀ α t, (f (g α t) : M) = orthogonalProductBlockMatrix (η α t)) :
     ∃ (e e' : Fin 2 ⊕ (Unit ⊕ V) ≃ T) (q : Fin 2 ⊕ V ≃ Jᵦ),
       (∀ δ : ℝ, δ = 1 ∨ δ = -1 → ∃ α,
@@ -345,6 +323,7 @@ theorem exists_typeB_referenceCompactCurves_with_weights
         (Function.Embedding.refl _) he' hrest' 1 (Or.inl rfl) hw
     exact ⟨α, hα, compare α (orthogonalDoubledPlaneRotation (Q := Jᵦ) e') hc⟩
 
+end
 
 section RankOne
 

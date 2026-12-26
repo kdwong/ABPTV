@@ -15,19 +15,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance referenceProductFiniteModel
-    {E X G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]
-    {I : ModelWithCorners ℝ E X} [Group G] [TopologicalSpace G] [ChartedSpace X G]
-    [FiniteDimensional ℝ E] : FiniteDimensional ℝ (GroupLieAlgebra I G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
-
-private theorem homLieDifferential_mulAut_apply
-    {E X G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [TopologicalSpace X]
-    {I : ModelWithCorners ℝ E X} [Group G] [TopologicalSpace G] [ChartedSpace X G]
-    [LieGroup I ∞ G] (θ : MulAut G) (hs : ContMDiff I I ∞ θ)
-    (hi : ContMDiff I I ∞ θ.symm) (v : GroupLieAlgebra I G) :
-    homLieDifferential (I := I) (J := I) θ.toMonoidHom v = mulAutDifferential θ hs hi v :=
-  rfl
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option quotPrecheck false in
 local notation "N[" A "," K "]" => (K ⊓ Subgroup.normalizer (A : Set _) : Subgroup _)
@@ -277,10 +265,7 @@ theorem hasSphericalPetiteClassificationForNormalizedRoots_prod
     change f (φ k (sl2NegativeTranspose X)) = (θ₀ (f (φ k X)).1, ϑ₀ (f (φ k X)).2)
     rw [(hφ k).2.2.2.2.2 X]
     rw [show f (φ k X) = ((φ k X).1, (φ k X).2) from groupLieAlgebraProdEquiv_apply (φ k X)]
-    have h := homLieDifferential_prodCongr θ ϑ hs ht (φ k X)
-    rw [homLieDifferential_mulAut_apply τ hτ hτi,
-      homLieDifferential_mulAut_apply θ hs hi, homLieDifferential_mulAut_apply ϑ ht hj] at h
-    exact h
+    exact homLieDifferential_prodCongr θ ϑ hs ht (φ k X)
   obtain ⟨r, hr, _⟩ := exists_rootEquiv_of_lieEquiv_restrict f.symm S C g (fun _ ↦ rfl)
   have hleft (i : a.root) :
       let ψ := (productSourceLieHom («I» := I) («J» := J)).comp (φ (e (.inl i)))
@@ -437,11 +422,7 @@ theorem exists_prod : ∃ U : SemisimplePetiteReference,
     have hd : f (mulAutDifferential θ hθ hθi X.val) =
         (mulAutDifferential R.θ R.smooth R.smoothInv X.val.1,
           mulAutDifferential T.θ T.smooth T.smoothInv X.val.2) := by
-      have h := homLieDifferential_prodCongr R.θ T.θ R.smooth T.smooth X.val
-      rw [homLieDifferential_mulAut_apply θ hθ hθi,
-        homLieDifferential_mulAut_apply R.θ R.smooth R.smoothInv,
-        homLieDifferential_mulAut_apply T.θ T.smooth T.smoothInv] at h
-      exact h
+      exact homLieDifferential_prodCongr R.θ T.θ R.smooth T.smooth X.val
     exact hd.trans ((Prod.ext (R.negation ⟨X.val.1, h₁⟩) (T.negation ⟨X.val.2, h₂⟩)).trans
       (hfcoord (-X.val)).symm)
   have hA : A = Subgroup.centralizer (exponentialSubgroup (M := (I).prod J) a.toSubmodule : Set _) := by

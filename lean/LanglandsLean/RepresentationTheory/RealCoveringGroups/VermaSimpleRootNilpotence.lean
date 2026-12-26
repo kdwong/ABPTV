@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingLocalNilpotence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.Algebra.Lie.Weights.Chain
 
 /-!
 # Local nilpotence for the two root spaces

@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.TensorPower.Symmetric
 import Mathlib.Data.Fintype.Perm
-import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm

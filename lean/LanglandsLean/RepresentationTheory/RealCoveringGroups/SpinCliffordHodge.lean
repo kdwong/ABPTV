@@ -13,7 +13,6 @@ namespace Langlands.RealCoveringGroups
 
 variable {J V : Type*} [Fintype J] [LinearOrder J]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable (s : ℝ)
 local notation "Q" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)

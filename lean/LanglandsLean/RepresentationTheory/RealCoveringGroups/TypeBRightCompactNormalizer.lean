@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBGenuinePlanePe
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCoveredPlaneGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalTypeANormalizerProjection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightSpinCliffordExtension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityDuality
 /-! The actual right compact monomial normalizer and its permutation quotient. -/
 noncomputable section
 open Matrix Module Representation RealCoveringGroup
@@ -257,8 +256,6 @@ variable [TopologicalSpace (CliffordAlgebra (QuadraticMap.weightedSumSquares ℝ
   1)) ↦ (-1 : ℝ)))) = -1) (hx : ∀ r, (C.proj r).val = LinearMap.toMatrixAlgEquiv' (spinVectorAction
   (QuadraticMap.weightedSumSquares ℝ (fun _ : (Fin (n + 1)) ↦ (-1 : ℝ))) (E r) : Module.End ℝ ((Fin
   (n + 1)) → ℝ)))
-local instance rightTensorRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
 include hz hx in
 /-- Restriction to the actual finite right monomial normalizer preserves irreducibility for every
 genuine smooth irreducible compact representation whose coordinate-plane level is at most two. -/

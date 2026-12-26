@@ -15,14 +15,6 @@ section Endomorphisms
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-private theorem shiftedEigenvector (A U : Module.End ℂ V) (c a : ℂ) (v : V)
-    (h : ⁅A, U⁆ = c • U) (hv : A v = a • v) :
-    A (U v) = (a + c) • U v := by
-  have he := DFunLike.congr_fun h v
-  change A (U v) - U (A v) = c • U v at he
-  rw [hv, map_smul] at he
-  rw [add_smul, add_comm, ← he, sub_add_cancel]
-
 private theorem eq_zero_of_forbidden_eigenvalue (A : Module.End ℂ V) (a : ℂ)
     (h : ¬ A.HasEigenvalue a) (v : V) (hv : A v = a • v) : v = 0 := by
   by_contra hn
@@ -91,10 +83,10 @@ theorem eq_zero_of_compactDoubleEdge_squared_eigenvalues (A B C : Module.End ℂ
     module
   have hkill (x : V) (a b : ℂ) (hBx : B x = a • x) (hCx : C x = b • x)
       (ha : a = 2 ∨ a = -2) (hb : b = 2 ∨ b = -2) : A x = 0 := by
-    have hBu := shiftedEigenvector B U 1 a x (by rw [hU, one_smul]) hBx
-    have hBl := shiftedEigenvector B L (-1) a x (by rw [hL, neg_one_smul]) hBx
-    have hCu := shiftedEigenvector C U (-1) b x (by rw [hCU, neg_one_smul]) hCx
-    have hCl := shiftedEigenvector C L 1 b x (by rw [hCL, one_smul]) hCx
+    have hBu := eigenvalue_shift_of_lie_eq_smul B U 1 a x (by rw [hU, one_smul]) hBx
+    have hBl := eigenvalue_shift_of_lie_eq_smul B L (-1) a x (by rw [hL, neg_one_smul]) hBx
+    have hCu := eigenvalue_shift_of_lie_eq_smul C U (-1) b x (by rw [hCU, neg_one_smul]) hCx
+    have hCl := eigenvalue_shift_of_lie_eq_smul C L 1 b x (by rw [hCL, one_smul]) hCx
     rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
     · have hu := eq_zero_of_forbidden_eigenvalue B 3 hBp (U x) (by simpa only [show (2 : ℂ) + 1 = 3 by norm_num] using hBu)
       have hl := eq_zero_of_forbidden_eigenvalue C 3 hCp (L x) (by simpa only [show (2 : ℂ) + 1 = 3 by norm_num] using hCl)

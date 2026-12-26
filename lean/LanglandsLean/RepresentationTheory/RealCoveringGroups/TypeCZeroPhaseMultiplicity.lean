@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
 
 /-! # Spherical multiplicity irreducibility from the symplectic table -/
@@ -31,10 +30,6 @@ local notation "L" => Matrix (Fin n) (Fin n) ℂ
 local notation "β" => (typeCCompactCoordinatePhase (ι := Fin n))
 local notation "Z" => (fun i : Fin n ↦ rootCompactGenerator (I := I) (β i)
   (typeCCompactCoordinatePhase_zero i))
-
-
-local instance : LieGroup I (minSmoothness ℝ 3) ↥(symplecticOrthogonalSubgroup (Fin n)) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.out
 
 local notation "F[" r "]" => compactMultiplicityRepresentation (μ := r)
   (trivial_comp_cartan_inclusion AC KC)

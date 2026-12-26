@@ -29,31 +29,6 @@ abbrev normalizerIsotypicSubrepresentation : Subrepresentation τ :=
 
 local notation "S" => normalizerIsotypicSubrepresentation H μ₀ τ
 
-/-- The evaluation range is the sum of the images of all subgroup intertwiners.
-For an irreducible inducing representation these images are exactly zero and
-the copies of the inducing representation.
-
-Blueprint: unitary_shimura.compact_multiplicity_weyl_action
--/
-theorem normalizerIsotypicSubrepresentation_eq_iSup_range :
-    (S).toSubmodule =
-      ⨆ f : IntertwiningMap (μ₀.comp H.subtype) (τ.comp H.subtype), f.toLinearMap.range := by
-  apply le_antisymm
-  · rintro v ⟨x, rfl⟩
-    change normalizerMultiplicityEvaluation H μ₀ τ x ∈ _
-    induction x using TensorProduct.induction_on with
-    | zero =>
-      rw [map_zero]
-      exact Submodule.zero_mem _
-    | tmul f w =>
-      exact Submodule.mem_iSup_of_mem (normalizerMultiplicityEquivHom H μ₀ τ f) ⟨w, rfl⟩
-    | add x y hx hy =>
-      rw [map_add]
-      exact Submodule.add_mem _ hx hy
-  · refine iSup_le fun f ↦ ?_
-    rintro _ ⟨v, rfl⟩
-    exact ⟨(normalizerMultiplicityEquivHom H μ₀ τ).symm f ⊗ₜ[ℂ] v, rfl⟩
-
 private def isotypicInclusion : IntertwiningMap (S).toRepresentation τ :=
   ⟨(S).toSubmodule.subtype, fun _ ↦ rfl⟩
 

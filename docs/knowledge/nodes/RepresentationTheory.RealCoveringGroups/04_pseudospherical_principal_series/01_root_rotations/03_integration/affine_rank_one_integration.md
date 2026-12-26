@@ -16,7 +16,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneCover
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRootIntegration
   declarations:
   - Langlands.RealCoveringGroups.realMatrixComplexContinuousAlgHom
@@ -26,8 +25,6 @@ lean:
   - Langlands.RealCoveringGroups.injective_complexRepresentationOfRealMatrices
   - Langlands.RealCoveringGroups.continuous_complexRepresentationOfRealMatrices
   - Langlands.RealCoveringGroups.existsUnique_rankOneHom_of_algebraicGroup
-  - Langlands.RealCoveringGroups.exists_rankOneHom_and_smooth_cover_rotation_of_algebraicGroup
-  - Langlands.RealCoveringGroups.exists_derived_cartan_root_rankOneHom_of_algebraicGroup
   - Langlands.RealCoveringGroups.exists_ambient_cartan_root_rankOneHom_of_algebraicGroup
 verification:
   statement: accepted
@@ -135,3 +132,7 @@ For every root \(\alpha\) of the original \(\mathfrak a\), the intersection \(\m
 **Proof.** Apply [[node:unitary_shimura.ambient_cartan_root_normalization|normalization for the original ambient Cartan]] and then the original algebraic-group integration theorem to the constructed homomorphism. \(\square\)
 
 This corollary constructs the derived Cartan and its root; neither is supplied separately. The central-radical hypothesis, the identification of the ambient Cartan and its roots with the original algebraic torus, and the algebraic coroot comparison remain explicit obligations of the full root-rotation theorem.
+
+The earlier Lean edition contains supporting arguments in [`AffineRankOneCover.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AffineRankOneCover.lean#L69).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AffineRootIntegration.lean#L163) includes supplementary proofs for this entry.

@@ -1,10 +1,7 @@
 import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.Topology.Constructions
 import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Subgroup.Center
 import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Connected.TotallyDisconnected
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCentralizer
 

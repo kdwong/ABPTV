@@ -49,8 +49,7 @@ section Distinguished
 variable {A V : Type*} [Ring A] [Algebra ℂ A]
   [AddCommGroup V] [Module ℂ V] [Module A V] [IsScalarTower ℂ A V]
 
-local instance sphericalTypeSubmoduleAddCommGroup (P : Submodule A V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := A) P
+attribute [local instance] Submodule.addCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 700000 in

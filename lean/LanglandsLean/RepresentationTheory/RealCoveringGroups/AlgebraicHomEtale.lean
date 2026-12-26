@@ -28,15 +28,9 @@ local instance coordinateHopf (X : Scheme) [X.Over (Spec RR)] [GrpObj (X.asOver 
   AlgebraicGeometry.instHopfAlgebraCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTopOfGrpObjOverSchemeSpecAsOverOfIsAffine
     (R := RR) (G := X)
 
-local instance coordinatePointsTopology (X : Scheme) [X.Over (Spec RR)]
-    [GrpObj (X.asOver (Spec RR))] :
-    TopologicalSpace (points ℝ X ℝ) :=
-  realPointsTopology X
+attribute [local instance] realPointsTopology
 
-local instance coordinatePointsCharts (X : Scheme) [X.Over (Spec RR)]
-    [GrpObj (X.asOver (Spec RR))] [IsAffine X] [Smooth (X ↘ Spec RR)] :
-    ChartedSpace (Fin (realPointsDimension X) → ℝ) (points ℝ X ℝ) :=
-  realPointsChartedSpace X
+attribute [local instance] realPointsChartedSpace
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_coordinateBialgHom (f : G ⟶ H) [f.IsOver (Spec RR)]

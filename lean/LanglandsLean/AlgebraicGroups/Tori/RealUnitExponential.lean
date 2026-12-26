@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
@@ -27,8 +28,7 @@ namespace Langlands.Tori
 
 set_option backward.isDefEq.respectTransparency false
 
-/-- The real exponential, regarded as a unit. Auxiliary notation, deliberately
-unmarked; the derivative assertions carry the mathematical references below. -/
+/-- The real exponential with values in the multiplicative group of real units. -/
 def positiveUnit (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
 
 theorem positiveUnit_zero : positiveUnit 0 = 1 := by
@@ -39,8 +39,23 @@ theorem contMDiff_positiveUnit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ pos
   apply ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val
   exact Real.contDiff_exp.contMDiff
 
-private theorem mfderiv_positiveUnit_zero :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) positiveUnit 0 (1 : ℝ) = (1 : ℝ) := by
+theorem positiveUnit_add (s t : ℝ) :
+    positiveUnit (s + t) = positiveUnit s * positiveUnit t :=
+  Units.ext (Real.exp_add s t)
+
+theorem positiveUnit_log_sq (x : ℝˣ) :
+    positiveUnit (Real.log ((x ^ 2 : ℝˣ) : ℝ)) = x ^ 2 := by
+  apply Units.ext
+  change Real.exp (Real.log ((x ^ 2 : ℝˣ) : ℝ)) = ((x ^ 2 : ℝˣ) : ℝ)
+  exact Real.exp_log (by rw [Units.val_pow_eq_pow_val]; exact sq_pos_of_ne_zero x.ne_zero)
+
+/-- The usual real exponential into the original real-unit manifold has derivative one at zero.
+
+Blueprint: tori.cocharacter_differential
+-/
+theorem mfderiv_real_exp_unit_zero :
+    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
+      (fun t : ℝ ↦ Units.mk0 (Real.exp t) (Real.exp_ne_zero t)) 0 (1 : ℝ) = (1 : ℝ) := by
   have hv (u : ℝˣ) :
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (Units.val : ℝˣ → ℝ) u =
         ContinuousLinearMap.id ℝ ℝ := by
@@ -62,16 +77,6 @@ private theorem mfderiv_positiveUnit_zero :
   have hc' := hc.symm.trans hspan
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) positiveUnit 0 (1 : ℝ) = (1 : ℝ) at hc'
   exact hc'
-
-
-/-- The usual real exponential into the original real-unit manifold has derivative one at zero.
-
-Blueprint: tori.cocharacter_differential
--/
-theorem mfderiv_real_exp_unit_zero :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
-      (fun t : ℝ ↦ Units.mk0 (Real.exp t) (Real.exp_ne_zero t)) 0 (1 : ℝ) = (1 : ℝ) :=
-  mfderiv_positiveUnit_zero
 
 variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -99,6 +104,6 @@ theorem mfderiv_comp_real_exp_unit_zero (f : ℝˣ → N)
   let df : ℝˣ → ℝ →L[ℝ] E := fun x ↦ mfderiv 𝓘(ℝ, ℝ) I f x
   have hb : df (positiveUnit 0) = df (1 : ℝˣ) := congrArg df positiveUnit_zero
   exact hc.trans (congrArg₂ (fun (A : ℝ →L[ℝ] E) (v : ℝ) ↦ A v)
-    hb mfderiv_positiveUnit_zero)
+    hb mfderiv_real_exp_unit_zero)
 
 end Langlands.Tori

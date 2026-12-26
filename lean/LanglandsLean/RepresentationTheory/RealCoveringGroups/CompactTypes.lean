@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
-import Mathlib.CategoryTheory.IsomorphismClasses
-import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
 # Compact types as isomorphism classes

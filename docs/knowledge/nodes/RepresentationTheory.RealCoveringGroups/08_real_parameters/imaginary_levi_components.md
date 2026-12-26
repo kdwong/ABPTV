@@ -23,6 +23,8 @@ lean:
     - Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv
     - Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv_apply
     - Langlands.RealCoveringGroups.originalRealSubgroup_realPointsEquiv_smooth
+    - Langlands.RealCoveringGroups.originalLevi_ambient_compactCartan_and_components
+    - Langlands.RealCoveringGroups.originalRealSubgroup_realDifferential_range
 ---
 
 # The Borel Factorization of the Real Imaginary-Parameter Levi

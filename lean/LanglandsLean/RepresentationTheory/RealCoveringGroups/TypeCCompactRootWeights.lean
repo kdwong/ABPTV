@@ -1,15 +1,129 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCExteriorTensorWeyl
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteRealization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticStandardRootExponentials
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSphericalPetiteRealization
 
 /-! # Exterior weights of the standard compact symplectic root rotations -/
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Matrix Module Representation Set
+open scoped BigOperators ContDiff Manifold TensorProduct
+
+attribute [local instance] complexModuleReal complexModuleScalarTower
+
+variable {ι : Type} {α E H : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H}
+
+local notation "Sp" => (Matrix.symplecticGroup ι ℝ : Type _)
+local notation "A" => symplecticDiagonalMatrixSubgroup ι
+local notation "KC" => symplecticOrthogonalSubgroup ι
+local notation "W[" k "]" => (⋀[ℂ]^k (ι → ℂ))
+local notation "V[" k "]" => (W[k] ⊗[ℂ] W[k])
+
+variable [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
+  [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)]
+  [LieGroup I ∞ ↥(symplecticOrthogonalSubgroup ι)]
+  [CompactSpace ↥(symplecticOrthogonalSubgroup ι)] [T2Space ↥(symplecticOrthogonalSubgroup ι)]
+
+attribute [local instance] TensorProduct.instModule
+local instance typeCTensorAddCommGroup (k : ℕ) : AddCommGroup V[k] :=
+  Module.addCommMonoidToAddCommGroup ℂ
+set_option quotPrecheck false in
+local notation "T[" k "]" => (signedSubsetRepresentation (ι := ι) k).comp
+  (typeCCompactWeylEquiv (ι := ι)).toMonoidHom
+
+omit [LinearOrder ι] [LieGroup I ∞ ↥KC] [CompactSpace ↥KC] [T2Space ↥KC] in
+/-- Smooth real entries give smooth entries of the complex defining action. -/
+theorem contMDiff_symplecticOrthogonalComplexMatrix_entry
+    (hEntry : ∀ i j, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val i j)) (i j : ι) :
+    ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun g : KC ↦ symplecticOrthogonalComplexMatrix g i j) := by
+  let : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ := ⟨by
+    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]; exact contDiff_mul.contMDiff⟩
+  simp_rw [symplecticOrthogonalComplexMatrix_entry]
+  exact (Complex.ofRealCLM.contMDiff.comp (hEntry (.inl i) (.inl j))).add
+    (contMDiff_const.mul (Complex.ofRealCLM.contMDiff.comp (hEntry (.inr i) (.inl j))))
+
+omit [LinearOrder ι] [TopologicalSpace ↥KC] [CompactSpace ↥KC] [T2Space ↥KC] in
+/-- The defining action of the compact symplectic coordinate rotation has
+weight one on the selected line and weight zero on every other line.
+
+Blueprint: unitary_shimura.type_c_spherical_petite_realization
+-/
+theorem typeCCoordinateRotation_weights (p : ι) (t : ℝ) (i : ι) :
+    let a : ι → ℝ := Pi.single p t
+    let g : KC := ⟨symplecticCoordinateRotations (Multiplicative.ofAdd a),
+      symplecticCoordinateRotations_mem_orthogonal a⟩
+    (symplecticOrthogonalComplexMatrix g).toLin' (Pi.basisFun ℂ ι i) =
+      Complex.exp ((((if i = p then (1 : ℤ) else 0) : ℤ) : ℂ) *
+        Complex.I * (t : ℂ)) • Pi.basisFun ℂ ι i := by
+  intro a g
+  change (symplecticOrthogonalComplexMatrix ⟨_, symplecticCoordinateRotations_mem_orthogonal a⟩).toLin'
+    (Pi.basisFun ℂ ι i) = _
+  rw [symplecticOrthogonalComplexMatrix_coordinateRotations]
+  funext j
+  rw [Matrix.diagonal_toLin']
+  have h (j : ι) : (Real.cos (a j) : ℂ) + Complex.I * (Real.sin (a j) : ℂ) =
+      Complex.exp ((a j : ℂ) * Complex.I) := by
+    rw [Complex.exp_mul_I]
+    simp [mul_comm]
+  rw [Pi.smul_apply, smul_eq_mul]
+  change ((Real.cos (a j) : ℂ) + Complex.I * (Real.sin (a j) : ℂ)) *
+    Pi.basisFun ℂ ι i j = _
+  rw [h j]
+  by_cases hij : j = i
+  · subst j
+    by_cases hip : i = p <;> simp [a, hip, Pi.basisFun_apply, mul_comm]
+  · simp [Pi.basisFun_apply, hij]
+
+set_option maxHeartbeats 1400000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- The signed subset Weyl class is realized by a petite compact type
+when the prescribed smooth compact rotations have the indicated exterior
+weights and the coordinate matrix entries are smooth.
+
+Blueprint: unitary_shimura.type_c_spherical_petite_realization
+-/
+theorem signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents
+    (k : ℕ) (hk : k ≤ Fintype.card ι)
+    (hEntry : ∀ i j, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val i j))
+    (γ : α → ℝ → KC) (hs : ∀ a, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ a))
+    (h0 : ∀ a, γ a 0 = 1)
+    (hweight : ∀ a, ∃ (e : Basis ι ℂ (ι → ℂ)) (m : ι → ℤ),
+      (∀ t i, (symplecticOrthogonalComplexMatrix (γ a t)).toLin' (e i) =
+        Complex.exp ((m i : ℂ) * Complex.I * (t : ℂ)) • e i) ∧
+      ∀ S : powersetCard ι k,
+        let w := ∑ i, m (powersetCard.ofFinEmbEquiv.symm S i)
+        (-1 : ℤ) ≤ w ∧ w ≤ 1) :
+    ∃ hT : IsIrreducible T[k], weylTypeMk A KC (FDRep.of T[k]) hT ∈
+      petiteWeylConstituents A KC (fun a ↦ rootCompactGenerator (I := I) (γ a) (h0 a))
+        (Representation.trivial ℂ ↥(A ⊓ KC) ℂ) (trivial_comp_cartan_inclusion A KC) := by
+  let : Finite ↥(A ⊓ KC) := finite_typeCCompactCartanIntersection
+  let r := symplecticOrthogonalComplexMatrix (ι := ι)
+  let q := typeCCompactWeylEquiv (ι := ι)
+  have hT : IsIrreducible T[k] := (irreducible_comp_surjective_iff q.toMonoidHom q.surjective _).mpr
+    (signedSubsetRepresentation_irreducible k hk)
+  refine ⟨hT, ?_⟩
+  let hV : Module.Finite ℂ V[k] := Module.Finite.of_basis
+    (Basis.tensorProduct ((Pi.basisFun ℂ ι).exteriorPower k) ((Pi.basisFun ℂ ι).exteriorPower k))
+  have hC := contMDiff_symplecticOrthogonalComplexMatrix_entry hEntry
+  have hsm := isSmoothFiniteRepresentation_matrixExteriorTensor (I := I) r k hV hC
+  have hlevel := hasRepresentationLevelAtMost_matrixExteriorTensor_of_weights (I := I)
+    r k hV hsm γ hs h0 hweight
+  exact weylTypeMk_mem_sphericalPetiteWeylConstituents_of_level A KC
+    (symplecticCompactExteriorTensorRepresentation (ι := ι) k) hV hsm _ hlevel _ hT
+    (typeCCompactExteriorTensorSphericalEquiv (ι := ι) k)
+
+end
+
 open Matrix Module Set
 open scoped BigOperators ContDiff Manifold Matrix Matrix.Norms.Operator TensorProduct
-
-namespace Langlands.RealCoveringGroups
 
 variable {ι : Type} {β : Type*} [Fintype ι] [DecidableEq ι] [Fintype β] [DecidableEq β]
 
@@ -84,7 +198,6 @@ theorem typeCDifferenceRotation_weights (e : Fin 2 ⊕ β ≃ ι) (γ : ℝ → 
     rw [symplecticBlockPlaneRotation_complexMatrix e t (γ t) (hγ t)]
     exact hb t i⟩
 
-
 /-- The sum-root rotation has the same weights as the difference-root
 rotation, since the two are conjugate by a compact coordinate phase.
 
@@ -132,7 +245,6 @@ private theorem typeCRotationWeight_reverse (γ : ℝ → KC)
       Complex.exp (((-m i : ℤ) : ℂ) * Complex.I * (t : ℂ)) • b i := by
   intro t i
   simpa only [Complex.ofReal_neg, Int.cast_neg, neg_mul, mul_neg] using h (-t) i
-
 
 variable [LinearOrder ι]
 
@@ -247,7 +359,6 @@ theorem typeCStandardRootRotation_exteriorWeights (j : ℕ) (p q : ι ⊕ ι) (h
     intro t
     rw [hγ, he i l, he l i, neg_sub_neg]
 
-
 omit [LinearOrder ι] in
 /-- A compact exponential with reciprocal opposite-root coefficients has
 coefficient one or minus one.
@@ -313,35 +424,6 @@ section Realization
 
 variable {κ E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
-
-/-- The signed subset classes occur in the spherical petite Weyl set for
-smooth rotations given by the standard symplectic root exponentials.
-
-Blueprint: unitary_shimura.type_c_compact_root_weights
--/
-theorem signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_rootExponentials
-    {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] [LinearOrder ι₀]
-    [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι₀)]
-    [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι₀)]
-    [LieGroup I ∞ ↥(symplecticOrthogonalSubgroup ι₀)]
-    [CompactSpace ↥(symplecticOrthogonalSubgroup ι₀)] [T2Space ↥(symplecticOrthogonalSubgroup ι₀)]
-    (j : ℕ) (hj : j ≤ Fintype.card ι₀)
-    (hEntry : ∀ i l, ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun g : symplecticOrthogonalSubgroup ι₀ ↦ g.val.val i l))
-    (p q : κ → ι₀ ⊕ ι₀) (hpq : ∀ a, p a ≠ q a)
-    (γ : κ → ℝ → symplecticOrthogonalSubgroup ι₀)
-    (hs : ∀ a, ContMDiff 𝓘(ℝ, ℝ) I ∞ (γ a)) (h0 : ∀ a, γ a 0 = 1)
-    (hγ : ∀ a t, (γ a t).val.val =
-      NormedSpace.exp (t • (root (p a) (q a) - root (q a) (p a)))) :
-    let A := symplecticDiagonalMatrixSubgroup ι₀
-    let K := symplecticOrthogonalSubgroup ι₀
-    let T := (signedSubsetRepresentation (ι := ι₀) j).comp
-      (typeCCompactWeylEquiv (ι := ι₀)).toMonoidHom
-    ∃ hT : Representation.IsIrreducible T, weylTypeMk A K (FDRep.of T) hT ∈
-      petiteWeylConstituents A K (fun a ↦ rootCompactGenerator (I := I) (γ a) (h0 a))
-        (Representation.trivial ℂ ↥(A ⊓ K) ℂ) (trivial_comp_cartan_inclusion A K) :=
-  signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents j hj hEntry γ hs h0
-    (fun a ↦ typeCStandardRootRotation_exteriorWeights j (p a) (q a) (hpq a) (γ a) (hγ a))
 
 /-- The signed subset classes occur in the spherical petite Weyl set for
 smooth compact rotations given by normalized symplectic root exponentials.

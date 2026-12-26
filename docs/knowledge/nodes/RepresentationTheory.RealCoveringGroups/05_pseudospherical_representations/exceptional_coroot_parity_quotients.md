@@ -13,16 +13,10 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExceptionalCorootParity
   declarations:
   - Langlands.RealCoveringGroups.forall_even_dotProduct_iff
-  - Langlands.RealCoveringGroups.natCard_typeB_parity_quotient
   - Langlands.RealCoveringGroups.natCard_typeB_odd_parity_quotient
   - Langlands.RealCoveringGroups.typeC_shortCoroot_closure_eq_evenSum
   - Langlands.RealCoveringGroups.natCard_typeC_parity_quotient
-  - Langlands.RealCoveringGroups.mem_typeB_shortCoroot_closure_iff
-  - Langlands.RealCoveringGroups.natCard_quotient_projected_coroots
-  - Langlands.RealCoveringGroups.natCard_typeB_projected_shortCoroot_quotient
-  - Langlands.RealCoveringGroups.typeC_projected_shortCoroot_quotient
   - Langlands.RealCoveringGroups.exists_typeB_character_odd_on_shortCoroots
-  - Langlands.RealCoveringGroups.typeF4_radical_generated_by_shortCoroots
 verification:
   alignment: pending
 ---
@@ -104,3 +98,5 @@ The generators used in the two cases are the coroots of the short roots
 in types \(B\) and \(C\), respectively. Application to the covering
 Cartan requires the surjective evaluation map onto the projected
 center and its values on these generators.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/exceptional_coroot_parity_quotients.md) includes supplementary proofs for this entry.

@@ -14,11 +14,7 @@ open scoped TensorProduct Manifold ContDiff MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
 
-local instance smoothGroupDecompositionRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance smoothGroupDecompositionScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in

@@ -2,11 +2,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopol
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanRetraction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Analysis.Normed.Ring.Units
 
 /-! # Positive square roots in a closed real algebraic matrix group -/
 
@@ -23,10 +20,7 @@ set_option quotPrecheck false
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-abbrev polarOver := fun X ↦ @RealGroupPoints.over X
-abbrev polarGroup := fun X ↦ @RealGroupPoints.groupObject X
-abbrev polarTopology := fun X ↦ @RealGroupPoints.topology X
-attribute [local instance] polarOver polarGroup polarTopology
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 private theorem matrix_sqrt_eq_cfc_real {n : ℕ} (a : Matrix (Fin n) (Fin n) ℝ)
     (ha : 0 ≤ a) : CFC.sqrt a = cfc Real.sqrt a := by
@@ -157,16 +151,6 @@ theorem exists_realPoint_posDef_sqrt_mem_connectedComponent {n : ℕ}
   simp only [Units.val_mul, hyq, hsqrt, IsHermitian.cfc, Unitary.conjStarAlgAut_apply,
     RCLike.ofReal_real_eq_id]
   rfl
-
-/-- Positive square roots remain in the original algebraic group. -/
-theorem exists_realPoint_posDef_sqrt {n : ℕ}
-    (G : Grp (Over (Spec RR))) (i : G ⟶ GeneralLinear.groupScheme ℝ n)
-    [IsClosedImmersion i.hom.hom.left] (x : SR ⟶ G.X)
-    (hx : (generalLinearRealPointHom G.X.left n i x : Matrix (Fin n) (Fin n) ℝ).PosDef) :
-    ∃ y : SR ⟶ G.X, (generalLinearRealPointHom G.X.left n i y : Matrix (Fin n) (Fin n) ℝ) =
-      CFC.sqrt (generalLinearRealPointHom G.X.left n i x : Matrix (Fin n) (Fin n) ℝ) := by
-  obtain ⟨y, _, hy⟩ := exists_realPoint_posDef_sqrt_mem_connectedComponent G i x hx
-  exact ⟨y, hy⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Positive square roots in a faithful matrix realization give a continuous

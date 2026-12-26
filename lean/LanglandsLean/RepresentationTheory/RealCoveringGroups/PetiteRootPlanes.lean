@@ -1,6 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
-import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Simply laced root planes and petite Weyl representations

@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelLogar
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelRootSigns
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedSubgroupDifferential
 
 /-! # Spherical normalizations on the original geometric factor -/
 
@@ -15,8 +14,8 @@ open scoped CategoryTheory.MonObj Classical ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 local notation "RR" => CommRingCat.of ℝ
@@ -25,7 +24,6 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
-
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in

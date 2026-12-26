@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPosi
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitsAlgebraDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteRepresentationUnits
 import LanglandsLean.AlgebraicGroups.RootData.DerivedCartan
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # The original faithful complex Cartan representation

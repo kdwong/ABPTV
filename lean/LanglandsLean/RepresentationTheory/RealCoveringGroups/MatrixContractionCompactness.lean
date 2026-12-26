@@ -1,7 +1,6 @@
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Compact closure of the original matrix contraction range

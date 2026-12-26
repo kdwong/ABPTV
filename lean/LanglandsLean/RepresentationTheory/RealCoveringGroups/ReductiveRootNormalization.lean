@@ -42,24 +42,6 @@ private theorem bracket_mem_derived {K L : Type*} [Field K] [LieRing L] [LieAlge
   change ⁅x, y⁆ ∈ ⁅(⊤ : LieIdeal K L), ⊤⁆
   exact LieSubmodule.lie_mem_lie (LieSubmodule.mem_top x) (LieSubmodule.mem_top y)
 
-/-- Every simultaneous root eigenspace for a nonzero function lies in the actual derived ideal.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem weightSpace_le_derivedSeries {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
-    (a : LieSubalgebra K L) (χ : a → K) (hχ : χ ≠ 0) :
-    (weightSpace L χ).toSubmodule ≤ (derivedSeries K L 1).toSubmodule := by
-  obtain ⟨h, hh⟩ : ∃ h : a, χ h ≠ 0 := by
-    by_contra! h
-    exact hχ (funext h)
-  intro x hx
-  have he := (mem_weightSpace (M := L) χ x).mp hx h
-  have hm : χ h • x ∈ derivedSeries K L 1 := by
-    rw [← he]
-    exact bracket_mem_derived (K := K) (h : L) x
-  have hs := (derivedSeries K L 1).smul_mem (χ h)⁻¹ hm
-  simpa [smul_smul, hh] using hs
-
 /-- The existing real trace-zero matrix Lie algebra equals its derived ideal.
 
 Blueprint: unitary_shimura.semisimple_root_normalization
@@ -96,7 +78,6 @@ theorem sl2Hom_mem_derivedSeries (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ
   apply (LieIdeal.derivedSeries_map_le (f := φ) 1)
   apply LieIdeal.mem_map
   simpa only [sl2_derivedSeries_one_eq_top] using (LieSubmodule.mem_top X)
-
 
 /-- Every nonzero generalized root space for a nilpotent Lie subalgebra lies in the actual derived ideal. No diagonalizability or ambient semisimplicity is assumed.
 
@@ -152,21 +133,6 @@ Blueprint: unitary_shimura.semisimple_root_normalization
 -/
 theorem sl2HomDerived_incl (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) :
     (derivedSeries ℝ L 1).incl.comp (sl2HomDerived φ) = φ := rfl
-
-/-- The factorization of an sl2 homomorphism through the existing derived-ideal inclusion is unique.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem sl2HomDerived_eq_iff (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (ψ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ derivedSeries ℝ L 1) :
-    (derivedSeries ℝ L 1).incl.comp ψ = φ ↔ ψ = sl2HomDerived φ := by
-  constructor
-  · intro h
-    apply LieHom.ext
-    intro X
-    exact Subtype.ext (DFunLike.congr_fun h X)
-  · rintro rfl
-    rfl
 
 /-- Restriction of the codomain to the actual derived ideal preserves nonvanishing.
 
@@ -228,7 +194,6 @@ theorem sl2HomDerived_cartan_iff (ϑ : L ≃ₗ⁅ℝ⁆ L)
   · intro h X
     exact Subtype.ext (h X)
 
-
 /-- In a finite-dimensional characteristic-zero Lie algebra with central solvable radical, an ideal disjoint from the center has nondegenerate intrinsic Killing form. The structural disjointness is an explicit hypothesis.
 
 Blueprint: unitary_shimura.semisimple_root_normalization
@@ -266,70 +231,7 @@ theorem isKilling_ideal_of_disjoint_center {K L : Type*}
     simpa only [hJ0, LieSubmodule.mem_bot] using hxJ
   exact Subtype.ext hx0
 
-
-/-- An ideal which, together with the center, spans the Lie algebra contains its actual derived ideal.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem derivedSeries_le_of_center_sup_eq_top {K L : Type*}
-    [Field K] [LieRing L] [LieAlgebra K L]
-    (I : LieIdeal K L) (hI : center K L ⊔ I = ⊤) : derivedSeries K L 1 ≤ I := by
-  change (derivedSeries K L 1).toSubmodule ≤ I.toSubmodule
-  have hD : (derivedSeries K L 1).toSubmodule =
-      Submodule.span K {⁅x, y⁆ | (x : L) (y : L)} := coe_derivedSeries_one_eq K L
-  rw [hD]
-  apply Submodule.span_le.mpr
-  rintro _ ⟨x, y, rfl⟩
-  have hsup : (center K L).toSubmodule ⊔ I.toSubmodule = ⊤ := by
-    rw [← LieSubmodule.sup_toSubmodule, hI, LieSubmodule.top_toSubmodule]
-  have hx : x ∈ (center K L).toSubmodule ⊔ I.toSubmodule := by
-    rw [hsup]
-    exact Submodule.mem_top
-  obtain ⟨z, hz, i, hi, rfl⟩ := Submodule.mem_sup.mp hx
-  have hz' : ⁅y, z⁆ = 0 := (mem_maxTrivSubmodule K L L z).mp hz y
-  rw [add_lie, ← lie_skew z y, hz', neg_zero, zero_add]
-  exact lie_mem_left K L I i y hi
-
-/-- If every actual Lie ideal has an ideal complement, the actual derived ideal is disjoint from the center.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem derivedSeries_disjoint_center_of_complemented {K L : Type*}
-    [Field K] [LieRing L] [LieAlgebra K L] [ComplementedLattice (LieIdeal K L)] :
-    Disjoint (derivedSeries K L 1) (center K L) := by
-  obtain ⟨I, hI⟩ := exists_isCompl (center K L)
-  exact hI.disjoint.symm.mono_left (derivedSeries_le_of_center_sup_eq_top I hI.codisjoint.eq_top)
-
-/-- A finite-dimensional characteristic-zero Lie algebra with central radical and an ideal complement for every ideal has nondegenerate Killing form on its actual derived ideal.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem isKilling_derivedSeries_of_complemented {K L : Type*}
-    [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
-    [FiniteDimensional K L] [HasCentralRadical K L]
-    [ComplementedLattice (LieIdeal K L)] : IsKilling K (derivedSeries K L 1) :=
-  isKilling_ideal_of_disjoint_center _ derivedSeries_disjoint_center_of_complemented
-
-
-/-- A finite-dimensional characteristic-zero Lie algebra with central solvable radical is the direct sum of its original center and actual derived ideal.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem isCompl_center_derivedSeries {K L : Type*}
-    [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
-    [FiniteDimensional K L] [HasCentralRadical K L] :
-    IsCompl (center K L) (derivedSeries K L 1) :=
-  TauCeti.isCompl_center_derivedSeries K L
-
-/-- A finite-dimensional characteristic-zero Lie algebra with central solvable radical has nondegenerate intrinsic Killing form on its actual derived ideal, without an ideal-complement hypothesis.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem isKilling_derivedSeries {K L : Type*}
-    [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
-    [FiniteDimensional K L] [HasCentralRadical K L] :
-    IsKilling K (derivedSeries K L 1) :=
-  TauCeti.isKilling_derivedSeries
+export TauCeti (isCompl_center_derivedSeries isKilling_derivedSeries)
 
 section Reductive
 
@@ -402,6 +304,5 @@ theorem derived_cartan_root_generator_eq_or_eq_neg (ϑ : L ≃ₗ⁅ℝ⁆ L)
   · exact Or.inr (congrArg Subtype.val h)
 
 end Reductive
-
 
 end Langlands.RealCoveringGroups

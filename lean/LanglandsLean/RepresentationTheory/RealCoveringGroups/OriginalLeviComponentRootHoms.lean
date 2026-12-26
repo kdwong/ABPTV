@@ -1,8 +1,9 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDynkinBase
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanRoots
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneRestriction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.VanishingCorootBase
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviComponentCartanBase
-import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRootHomComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 
 /-! # The original simple root homomorphisms on each derived Levi ideal -/
 
@@ -11,6 +12,245 @@ noncomputable section
 open LieAlgebra LieModule Langlands.RootData
 
 namespace Langlands.RealCoveringGroups
+
+/-- The rank-one homomorphism for a retained ambient root has a lift
+through the injective inclusion of the imaginary-parameter Levi.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_rankOneLieHom_of_imaginaryParameterCentralizer
+    {L J : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    [LieRing J] [LieAlgebra ℝ J]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (ν : a →ₗ[ℝ] ℂ) (d : J →ₗ⁅ℝ⁆ L) (hdi : Function.Injective d)
+    (hd : d.toLinearMap.range = (imaginaryParameterCentralizer a ν).toSubmodule)
+    (α : a.root) (hα : (ν (IsKilling.coroot α.1)).im = 0)
+    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0)
+    (hE : φ sl2E ∈ rootSpace a (α.1 : a → ℝ))
+    (hF : φ sl2F ∈ rootSpace a (-α.1 : Weight ℝ a L)) :
+    ∃ ψ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ J, (∀ X, d (ψ X) = φ X) ∧ ψ ≠ 0 := by
+  have hle : φ.range ≤ d.range := by
+    rintro _ ⟨X, rfl⟩
+    change φ X ∈ d.toLinearMap.range
+    rw [hd]
+    exact sl2_image_mem_imaginaryParameterCentralizer a ν α hα φ hE hF X
+  let q := d.equivRangeOfInjective hdi
+  let f := (LieSubalgebra.inclusion hle).comp φ.rangeRestrict
+  let ψ := q.symm.toLieHom.comp f
+  have hψ (X : SpecialLinear.sl (Fin 2) ℝ) : d (ψ X) = φ X :=
+    congrArg Subtype.val (q.apply_symm_apply (f X))
+  refine ⟨ψ, hψ, fun h ↦ hφ (LieHom.ext fun X ↦ ?_)⟩
+  rw [← hψ X, h]
+  exact d.map_zero
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1400000 in
+/-- The original rank-one Lie homomorphism restricts to the Levi with its
+original root and Cartan equations. Its diagonal generator identifies the
+intrinsic coroot in the derived Levi with the original ambient coroot.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_normalizedRankOneLieHom_imaginaryParameterLevi
+    {L J : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    [LieRing J] [LieAlgebra ℝ J] [FiniteDimensional ℝ J] [HasCentralRadical ℝ J]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (ν : a →ₗ[ℝ] ℂ)
+    (d : J →ₗ⁅ℝ⁆ L) (hdi : Function.Injective d)
+    (hd : d.toLinearMap.range = (imaginaryParameterCentralizer a ν).toSubmodule)
+    (b : LieSubalgebra ℝ J) [b.IsCartanSubalgebra] [IsTriangularizable ℝ b J]
+    (e : b ≃ₗ⁅ℝ⁆ a) (he : ∀ x : b, d (x : J) = (e x : L))
+    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : ∀ x : a, θ (x : L) = -(x : L))
+    (θJ : J ≃ₗ⁅ℝ⁆ J) (hθJ : ∀ x : J, d (θJ x) = θ (d x))
+    (α : a.root) (hα : (ν (IsKilling.coroot α.1)).im = 0)
+    (β : b.root) (hβ : ∀ x : b, β.1 x = α.1 (e x))
+    (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (hφ : φ ≠ 0)
+    (hE : φ sl2E ∈ weightSpace L (α.1 : a → ℝ))
+    (hτ : ∀ X, φ (sl2NegativeTranspose X) = θ (φ X)) :
+    let D := derivedSeries ℝ J 1
+    let c := b.comap D.incl
+    let : c.IsCartanSubalgebra := isCartanSubalgebra_comap_derivedSeries b
+    let : IsKilling ℝ D := isKilling_derivedSeries
+    ∃ ψ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ J,
+      (∀ X, d (ψ X) = φ X) ∧ ψ ≠ 0 ∧ ψ sl2H ∈ b ∧
+      ψ sl2E ∈ weightSpace J (β.1 : b → ℝ) ∧
+      (∀ X, ψ (sl2NegativeTranspose X) = θJ (ψ X)) ∧
+      ∃ γ : c.root, (∀ x : c, γ.1 x = β.1 ⟨x.1.1, x.2⟩) ∧
+        ψ sl2H = ((IsKilling.coroot γ.1 : D) : J) ∧
+        d ((IsKilling.coroot γ.1 : D) : J) = (IsKilling.coroot α.1 : L) := by
+  intro D c _ _
+  obtain ⟨ψ, hψ, hn⟩ := exists_rankOneLieHom_of_imaginaryParameterCentralizer
+    a ν d hdi hd α hα φ hφ (weightSpace_le_genWeightSpace L _ hE)
+    (cartan_root_hom_F_mem_rootSpace a θ hθ α φ hE hτ)
+  have hH : φ sl2H = (IsKilling.coroot α.1 : L) :=
+    cartan_root_hom_H_eq_coroot a θ hθ α φ hφ hE hτ
+  have hHb : ψ sl2H ∈ b := by
+    let x := e.symm (IsKilling.coroot α.1)
+    have hx : ψ sl2H = (x : J) := by
+      apply hdi
+      rw [hψ, hH, he, e.apply_symm_apply]
+    rw [hx]
+    exact x.property
+  have hEb : ψ sl2E ∈ weightSpace J (β.1 : b → ℝ) := by
+    have hfun : (fun x : b ↦ α.1 (e x)) = (β.1 : b → ℝ) :=
+      funext fun x ↦ (hβ x).symm
+    rw [← hfun]
+    exact (mem_weightSpace_iff_of_imaginaryLevi_differential a d hdi b e he
+      (α.1 : a → ℝ) (ψ sl2E)).mp ((hψ sl2E).symm ▸ hE)
+  have hτb (X : SpecialLinear.sl (Fin 2) ℝ) :
+      ψ (sl2NegativeTranspose X) = θJ (ψ X) := by
+    apply hdi
+    rw [hψ, hθJ, hψ, hτ]
+  have hθb (x : b) : θJ (x : J) = -(x : J) := by
+    apply hdi
+    rw [hθJ, map_neg, he, hθ]
+  obtain ⟨γ, hγ⟩ := exists_root_comap_derivedSeries b β
+  have hcor : ψ sl2H = ((IsKilling.coroot γ.1 : D) : J) :=
+    ambientRootHom_H_eq_derived_coroot b θJ hθb β γ hγ ψ hn hEb hτb
+  exact ⟨ψ, hψ, hn, hHb, hEb, hτb, γ, hγ, hcor, hcor ▸ (hψ sl2H).trans hH⟩
+
+section
+
+set_option quotPrecheck false
+
+variable {L J : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
+    [LieRing J] [LieAlgebra ℝ J] [FiniteDimensional ℝ J] [HasCentralRadical ℝ J]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+    (ν : a →ₗ[ℝ] ℂ)
+    (d : J →ₗ⁅ℝ⁆ L) (hdi : Function.Injective d)
+    (hd : d.toLinearMap.range = (imaginaryParameterCentralizer a ν).toSubmodule)
+    (b : LieSubalgebra ℝ J) [b.IsCartanSubalgebra] [IsTriangularizable ℝ b J]
+    (e : b ≃ₗ⁅ℝ⁆ a) (he : ∀ x : b, d (x : J) = (e x : L))
+
+local notation "D" => derivedSeries ℝ J 1
+local notation "c" => b.comap (derivedSeries ℝ J 1).incl
+
+local instance leviDerivedCartanIsCartan : (b.comap (derivedSeries ℝ J 1).incl).IsCartanSubalgebra :=
+  isCartanSubalgebra_comap_derivedSeries b
+
+local instance leviDerivedCartanTriangularizable : IsTriangularizable ℝ c D :=
+  isTriangularizable_comap_ideal b D
+
+local instance leviDerivedLieKilling : IsKilling ℝ D := isKilling_derivedSeries
+
+include hdi hd he in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
+/-- The retained ambient simple roots form a base of the actual derived
+Levi root system, and the root bijection preserves all Cartan pairings.
+
+Blueprint: unitary_shimura.imaginary_levi_cartan
+-/
+theorem exists_derivedLevi_basedRootComparison
+    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : ∀ x : a, θ (x : L) = -(x : L))
+    (θJ : J ≃ₗ⁅ℝ⁆ J) (hθJ : ∀ x : J, d (θJ x) = θ (d x))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+    (hφ : ∀ α, φ α ≠ 0)
+    (hE : ∀ α, φ α sl2E ∈ weightSpace L (α.1 : a → ℝ))
+    (hτ : ∀ α X, φ α (sl2NegativeTranspose X) = θ (φ α X))
+    (Δ : (IsKilling.rootSystem a).Base)
+    (hdom : ∀ i ∈ Δ.support, 0 ≤ (ν (IsKilling.coroot i.1)).im) :
+    ∃ (r : {α : a.root // (ν (IsKilling.coroot α.1)).im = 0} ≃ (c).root)
+      (ΔJ : (IsKilling.rootSystem c).Base),
+      (∀ α, r α ∈ ΔJ.support ↔ α.1 ∈ Δ.support) ∧
+      (∀ α β, (IsKilling.rootSystem c).pairing (r α) (r β) =
+        (IsKilling.rootSystem a).pairing α.1 β.1) ∧
+      ∀ α (x : c), (r α).1 x = α.1.1 (e ⟨x.1.1, x.2⟩) := by
+  classical
+  let T := {α : a.root // (ν (IsKilling.coroot α.1)).im = 0}
+  obtain ⟨s, hs, _⟩ := exists_rootEquiv_imaginaryParameterLevi a ν d hdi hd b e he
+  obtain ⟨t, ht⟩ := exists_rootEquiv_derivedCartan b
+  let r : T ≃ (c).root := s.trans t
+  let i : (c).root ↪ a.root := r.symm.toEmbedding.trans (Function.Embedding.subtype _)
+  have hi : Set.range i = {α | (ν (IsKilling.coroot α.1)).im = 0} := by
+    ext α
+    constructor
+    · rintro ⟨β, rfl⟩
+      exact (r.symm β).property
+    · intro hα
+      exact ⟨r ⟨α, hα⟩, congrArg Subtype.val (r.symm_apply_apply ⟨α, hα⟩)⟩
+  let j : c →ₗ[ℝ] b :=
+    { toFun := fun x ↦ ⟨x.1.1, x.2⟩
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun _ _ ↦ rfl }
+  have hji : Function.Injective j := by
+    intro x y h
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun z : b ↦ (z : J)) h
+  let k := e.toLinearMap.comp j
+  have hki : Function.Injective k := e.injective.comp hji
+  let hcompl : IsCompl (D).toSubmodule (center ℝ J).toSubmodule :=
+    (LieSubmodule.isCompl_toSubmodule.mpr (isCompl_center_derivedSeries (K := ℝ) (L := J))).symm
+  let p := (D).toSubmodule.projectionOnto (center ℝ J).toSubmodule hcompl
+  have hpa (x : b) : (p (x : J) : J) ∈ b := by
+    obtain ⟨z, hz, y, hy, hxy⟩ := exists_mem_center_add_mem_cartan_comap b D
+      (center_sup_derived_toSubmodule (K := ℝ) (L := J)) x
+    have hz' : p z = 0 := (Submodule.projectionOnto_apply_eq_zero_iff hcompl).mpr hz
+    rw [hxy, map_add, hz', zero_add, Submodule.projectionOnto_apply_left hcompl y]
+    exact hy
+  let q : b →ₗ[ℝ] c :=
+    { toFun := fun x ↦ ⟨p (x : J), hpa x⟩
+      map_add' := fun x y ↦ Subtype.ext (p.map_add (x : J) (y : J))
+      map_smul' := fun u x ↦ Subtype.ext (p.map_smul u (x : J)) }
+  have hq (x : c) : q (j x) = x :=
+    Subtype.ext (Submodule.projectionOnto_apply_left hcompl x.1)
+  let l := (q.comp e.symm.toLinearMap).dualMap
+  have hli : Function.Injective l := by
+    intro u v huv
+    apply LinearMap.ext
+    intro x
+    have hh := DFunLike.congr_fun huv (k x)
+    change u (q (e.symm (e (j x)))) = v (q (e.symm (e (j x)))) at hh
+    simpa only [e.symm_apply_apply, hq] using hh
+  have hroot (α : T) (x : c) : (r α).1 x = α.1.1 (k x) :=
+    (ht (s α) x).trans (hs α (j x))
+  have hr (β : (c).root) : l ((IsKilling.rootSystem c).root β) = (IsKilling.rootSystem a).root (i β) := by
+    apply LinearMap.ext
+    intro X
+    let x := e.symm X
+    let α := r.symm β
+    change β.1 (q x) = α.1.1 X
+    have heX : e x = X := e.apply_symm_apply X
+    rw [← heX]
+    have hrα : r α = β := r.apply_symm_apply β
+    rw [← hrα]
+    have hh : (r α).1 (q x) = (s α).1 (j (q x)) := ht (s α) (q x)
+    rw [hh]
+    change (s α).1 (j (q x)) = α.1.1 (e x)
+    rw [← hs α x]
+    obtain ⟨z, hz, y, hy, hxy⟩ := exists_mem_center_add_mem_cartan_comap b D
+      (center_sup_derived_toSubmodule (K := ℝ) (L := J)) x
+    let z₀ : b := ⟨z, center_le_of_isCartanSubalgebra b hz⟩
+    let y₀ : c := ⟨y, hy⟩
+    have hx : x = z₀ + j y₀ := Subtype.ext hxy
+    have hzq : q z₀ = 0 := Subtype.ext
+      ((Submodule.projectionOnto_apply_eq_zero_iff hcompl).mpr hz)
+    rw [hx, map_add, hzq, hq, zero_add]
+    change (s α).1 (j y₀) = ((s α).1 : b →ₗ[ℝ] ℝ) (z₀ + j y₀)
+    rw [map_add]
+    change (s α).1 (j y₀) = (s α).1 z₀ + (s α).1 (j y₀)
+    rw [root_apply_center_eq_zero b (s α) z₀ hz, zero_add]
+  have hc (α : T) : k (IsKilling.coroot (r α).1) = IsKilling.coroot α.1.1 := by
+    obtain ⟨ψ, _, _, _, _, _, γ, hγ, _, hc⟩ :=
+      exists_normalizedRankOneLieHom_imaginaryParameterLevi a ν d hdi hd b e he θ hθ θJ hθJ
+        α.1 α.2 (s α) (hs α) (φ α.1) (hφ α.1) (hE α.1) (hτ α.1)
+    have hγ' : γ = r α := Subtype.ext (Weight.ext (fun x ↦ (hγ x).trans (ht (s α) x).symm))
+    rw [← hγ']
+    apply Subtype.ext
+    exact (he (j (IsKilling.coroot γ.1))).symm.trans hc
+  have hcor (β : (c).root) : k ((IsKilling.rootSystem c).coroot β) = (IsKilling.rootSystem a).coroot (i β) := by
+    change k (IsKilling.coroot β.1) = IsKilling.coroot (r.symm β).1.1
+    simpa only [r.apply_symm_apply] using hc (r.symm β)
+  obtain ⟨ΔJ, hΔJ⟩ := exists_base_of_vanishing_coroots Δ ν hdom i hi l k hli hki hr hcor
+  refine ⟨r, ΔJ, (fun α ↦ ?_), (fun α β ↦ ?_), hroot⟩
+  · rw [hΔJ]
+    change (r.symm (r α)).1 ∈ Δ.support ↔ α.1 ∈ Δ.support
+    rw [r.symm_apply_apply]
+  · rw [IsKilling.rootSystem_pairing_apply, IsKilling.rootSystem_pairing_apply,
+      hroot, hc]
+
+end
 
 set_option quotPrecheck false
 

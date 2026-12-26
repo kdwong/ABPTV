@@ -57,9 +57,7 @@ theorem contMDiff_typeACompactCayley_subtype (j : J) :
 
 end MatrixSubgroup
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup originalRealLieSimplicityT2
+open scoped RealGroupPoints
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -68,8 +66,7 @@ local notation "Iₐ" G:arg => 𝓘(ℝ, E G)
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
-local instance typeACompactComparisonTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Iₐ G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3200000 in

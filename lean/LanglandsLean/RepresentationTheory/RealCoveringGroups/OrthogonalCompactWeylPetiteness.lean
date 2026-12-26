@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalWeylPetiteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactSphericalClassification
 
 /-! # Weyl petiteness of the standard split orthogonal compact products -/
@@ -29,11 +29,11 @@ theorem petiteWeyl_of_equiv_pullback {H X Y : Type*} [Group H]
   have transfer (i j : ι) (h : ContainsRootPairSign P (r.comp f) i j) :
       ContainsRootPairSign P (s.comp f) i j := by
     obtain ⟨v, hv, hi, hj⟩ :=
-      (containsRootPairSign_iff_exists_negative_eigenvector P _ i j).mp h
+      (containsRootPairSign_iff_exists_eigenvector P _ i j).mp h
     have imageEigen (k : ι) (hk : r (f (weylGroup.ofIdx P k)) v = -v) :
         s (f (weylGroup.ofIdx P k)) (F v) = -(F v) := by
       rw [← F.isIntertwining r s, hk, map_neg]
-    exact (containsRootPairSign_iff_exists_negative_eigenvector P _ i j).mpr
+    exact (containsRootPairSign_iff_exists_eigenvector P _ i j).mpr
       ⟨F v, fun h₀ ↦ hv (hF (h₀.trans (map_zero F).symm)),
         imageEigen i hi, imageEigen j hj⟩
   exact ⟨fun i hi j hj ha h ↦ hs.1 i hi j hj ha (transfer i j h),
@@ -45,7 +45,7 @@ private theorem petiteWeyl_trivial_pullback {H X : Type*} [Group H]
   have exclude (i j : ι) : ¬ ContainsRootPairSign P ((1 : Representation ℂ H X).comp f) i j := by
     intro h
     obtain ⟨v, hv, hi, _⟩ :=
-      (containsRootPairSign_iff_exists_negative_eigenvector P _ i j).mp h
+      (containsRootPairSign_iff_exists_eigenvector P _ i j).mp h
     have he : v = -v := hi
     have hz : (2 : ℂ) • v = 0 := by
       rw [two_smul]
@@ -57,11 +57,7 @@ variable {U V : Type*} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
 
 local notation "SO[" J "]" => (Matrix.specialOrthogonalGroup J ℝ : Type _)
 local notation "𝔬[" J "]" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
-local instance orthogonalWeylPetiteRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] : Module ℝ X :=
-  Module.restrictScalars ℝ ℂ X
-local instance orthogonalWeylPetiteScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X :=
-  IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section TypeB
 

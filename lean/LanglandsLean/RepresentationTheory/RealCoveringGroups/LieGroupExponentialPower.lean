@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import Mathlib.Tactic.Group
 
 /-! # Radial pairings and derivatives of powers in a Lie group -/
 
@@ -32,8 +31,7 @@ theorem contMDiff_lieGroupExp [FiniteDimensional ℝ E] :
   have he : (fun X : E ↦ LieGroups.lieExp (e.symm (e X))) =
       (fun X : E ↦ lieGroupExp (I := I) (G := G) X) := by
     funext X
-    exact (congrArg LieGroups.lieExp (e.symm_apply_apply X)).trans
-      (lieGroupExp_eq_lieExp (I := I) (G := G) X).symm
+    exact congrArg LieGroups.lieExp (e.symm_apply_apply X)
   exact he ▸ h
 
 /-- Natural multiples exponentiate to powers.
@@ -42,7 +40,7 @@ Blueprint: unitary_shimura.radial_lie_exponential_differential
 -/
 theorem lieGroupExp_natCast_smul (X : 𝔤) (n : ℕ) :
     lieGroupExp (I := I) ((n : ℝ) • X) = (lieGroupExp (I := I) X) ^ n := by
-  simpa only [lieGroupExp_eq_lieExp, Int.cast_natCast, zpow_natCast] using
+  simpa only [lieGroupExp, Int.cast_natCast, zpow_natCast] using
     LieGroups.lieExp_int_smul X (n : ℤ)
 
 set_option backward.isDefEq.respectTransparency false in

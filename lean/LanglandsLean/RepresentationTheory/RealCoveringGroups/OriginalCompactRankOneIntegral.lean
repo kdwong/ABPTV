@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRotationDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSineKernelReflection
-import Mathlib.Tactic
 
 /-!
 # The original compact rank-one integral on the same inducing carrier

@@ -18,6 +18,11 @@ open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
+/-- Real module topology of the Clifford algebra defining the spin group. -/
+local instance spinCliffordTopology {M : Type*} [AddCommGroup M] [Module ℝ M]
+    (Q : QuadraticForm ℝ M) : TopologicalSpace (CliffordAlgebra Q) :=
+  _root_.moduleTopology ℝ (CliffordAlgebra Q)
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 local notation "Mat" => Matrix ι ι ℝ
@@ -25,8 +30,6 @@ local notation "Q" s:arg => QuadraticMap.weightedSumSquares ℝ s
 local notation "𝔰𝔬" s:arg => skewAdjointMatricesLieSubalgebra (Matrix.diagonal s)
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 /-- Preservation of a diagonal quadratic form is the corresponding
 matrix congruence identity. -/

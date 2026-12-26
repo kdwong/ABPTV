@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionEquiv
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactShortCoroot
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointConjugacy
@@ -24,13 +23,47 @@ open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
 
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
-local instance {G E : Type*} [Group G] [TopologicalSpace G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+section
 
+set_option backward.isDefEq.respectTransparency false
+variable {G D E F : Type*}
+  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
+  [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
+  (C : RealCoveringGroup.AlgebraicDoubleCover D G)
+  (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
+  (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
+  (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
+
+include hC hs hi
+
+/-- If an automorphism of the covering Lie algebra intertwines the differential
+of the involution on the base, it commutes with the adjoint action of each
+element lying over the fixed subgroup. -/
+theorem doubleCover_lieAdjoint_commutes_of_fixed_projection
+    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
+      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
+    (u : C.preimage (cartanFixedSubgroup θ)) (x : GroupLieAlgebra 𝓘(ℝ, E) G) :
+    ϑ (LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (u : G) x) =
+      LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (u : G) (ϑ x) := by
+  let e := doubleCoverDifferential hC
+  let A := LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, E)) (u : G)
+  have hAd (y : GroupLieAlgebra 𝓘(ℝ, E) G) :
+      e (A y) = LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e y) :=
+    LieGroups.homLieDifferential_adjoint C.proj hC.2 (u : G) y
+  apply e.injective
+  change e (ϑ (A x)) = e (A (ϑ x))
+  rw [hϑ, hAd, hAd, hϑ]
+  have hd := LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs (C.proj (u : G)) (e x)
+  change mulAutDifferential θ hs hi (LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x)) =
+    LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (θ (C.proj (u : G))) (mulAutDifferential θ hs hi (e x)) at hd
+  rwa [(mem_cartanFixedSubgroup θ _).mp u.property] at hd
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
@@ -40,17 +73,6 @@ inverse-image fixed subgroup. A faithful representation is required only downsta
 Blueprint: unitary_shimura.compact_short_coroot_of_cayley
 -/
 theorem exists_preimageIdentity_adjoint_eq_half_bracket_of_square
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
     {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
     (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
     (hρi : Function.Injective ρ)
@@ -118,7 +140,6 @@ theorem exists_preimageIdentity_adjoint_eq_half_bracket_of_square
     rw [smul_lie]
     abel
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
 /-- Every compact imaginary strictly short coroot at the supplied all-long Cayley Cartan
@@ -128,17 +149,6 @@ central double cover. A faithful representation is required only of the base gro
 Blueprint: unitary_shimura.compact_short_coroot_of_cayley
 -/
 theorem exists_preimageIdentity_conjugates_compact_short_coroot_of_cayley
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
     {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
     (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
     (hρi : Function.Injective ρ)
@@ -224,6 +234,20 @@ theorem exists_preimageIdentity_conjugates_compact_short_coroot_of_cayley
   · exact Or.inl (hsame.trans hrotC.symm)
   · exact Or.inr (hsame.trans (congrArg Neg.neg hrotC.symm))
 
+section
+
+variable [CompactSpace (cartanFixedSubgroup θ)]
+  {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
+  (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
+  (hρi : Function.Injective ρ)
+  [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
+  [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+  (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
+  (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+  (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
+    mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
+
+include hρ hρi hθ hϑ
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
@@ -234,27 +258,6 @@ Only the base group is required to have a faithful real matrix representation.
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem exists_preimageIdentity_maps_fundamentalCartan
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
-    [CompactSpace (cartanFixedSubgroup θ)]
-    {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
-    (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
-    (hρi : Function.Injective ρ)
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
-      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
     (b₁ b₂ : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
     [b₁.IsCartanSubalgebra] [b₂.IsCartanSubalgebra]
     (h₁ : ∀ x : fixedLieSubalgebra ϑ,
@@ -387,7 +390,6 @@ theorem exists_preimageIdentity_maps_fundamentalCartan
   obtain ⟨u, hu, rfl⟩ := hg
   exact ⟨u, hu, hb⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2600000 in
 /-- A prescribed maximal-length split generator in the original central double cover
@@ -397,27 +399,6 @@ prescribed fundamental Cartan. Only the base group has a faithful matrix represe
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem exists_preimageIdentity_conjugates_maximal_split_generator
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
-    [CompactSpace (cartanFixedSubgroup θ)]
-    {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
-    (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
-    (hρi : Function.Injective ρ)
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
-      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
     (a b : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
     [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, E) G)]
     [b.IsCartanSubalgebra]
@@ -450,8 +431,6 @@ theorem exists_preimageIdentity_conjugates_maximal_split_generator
   intro L bC
   let : bC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra b
   let I := 𝓘(ℝ, E)
-  let e := doubleCoverDifferential hC
-  let θd := mulAutDifferential θ hs hi
   let ϑC := complexificationLieEquiv ϑ
   let hK : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
   obtain ⟨c, b₁, hb₁, _, hBC, hcentral, β, _, hcor, _, hNC, hlength⟩ :=
@@ -462,27 +441,8 @@ theorem exists_preimageIdentity_conjugates_maximal_split_generator
   refine ⟨u, hu, ?_⟩
   let A := LieGroups.lieAdjointEquiv (I := I) (u : G)
   let AC := complexificationLieEquiv A
-  have hAd (x : L) : e (A x) =
-      LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x) := by
-    exact LieGroups.homLieDifferential_adjoint C.proj hC.2 (u : G) x
-  have hcomm (x : L) : ϑ (A x) = A (ϑ x) := by
-    apply e.injective
-    have hgθ : θ (C.proj (u : G)) = C.proj (u : G) :=
-      (mem_cartanFixedSubgroup θ (C.proj (u : G))).mp u.property
-    have hd := LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs
-      (C.proj (u : G)) (e x)
-    change θd (LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x)) =
-      LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (θ (C.proj (u : G))) (θd (e x)) at hd
-    rw [hgθ] at hd
-    calc
-      e (ϑ (A x)) = θd (e (A x)) := hϑ _
-      _ = θd (LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x)) :=
-        congrArg θd (hAd x)
-      _ = LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (θd (e x)) := hd
-      _ = LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e (ϑ x)) :=
-        congrArg (fun z ↦ LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) z)
-          (hϑ x).symm
-      _ = e (A (ϑ x)) := (hAd (ϑ x)).symm
+  have hcomm (x : L) : ϑ (A x) = A (ϑ x) :=
+    doubleCover_lieAdjoint_commutes_of_fixed_projection C hC θ hs hi ϑ hϑ u x
   have hcommC (z : ℂ ⊗[ℝ] L) : ϑC (AC z) = AC (ϑC z) :=
     complexificationLieEquiv_commutes ϑ A hcomm z
   let aC := complexifiedLieSubalgebra a
@@ -528,7 +488,6 @@ theorem exists_preimageIdentity_conjugates_maximal_split_generator
     exact hlength j
   exact hresult bC hMap.symm
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
 /-- A vector negated by the Cartan involution on the original covering Lie algebra
@@ -538,27 +497,6 @@ component. Only a faithful representation of the base group is used.
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem exists_preimageIdentity_lieAdjoint_mem_of_splitCartan
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
-    [CompactSpace (cartanFixedSubgroup θ)]
-    {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
-    (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
-    (hρi : Function.Injective ρ)
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
-      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
     (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
     (ha : ∀ h : a, ϑ (h : GroupLieAlgebra 𝓘(ℝ, E) G) = -(h : _))
     (H : a) (hH : ∀ X : GroupLieAlgebra 𝓘(ℝ, E) G,
@@ -659,7 +597,6 @@ theorem exists_preimageIdentity_lieAdjoint_mem_of_splitCartan
   obtain ⟨u, hu, rfl⟩ := hg
   exact ⟨u, hu, (hH _).mp hcent⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
 /-- A maximal-length noncompact imaginary coroot is conjugate, up to sign, to a
@@ -669,27 +606,6 @@ central double cover. No faithful representation of the total cover is required.
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem exists_preimageIdentity_conjugates_maximal_noncompact_coroot
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
-    [CompactSpace (cartanFixedSubgroup θ)]
-    {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
-    (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
-    (hρi : Function.Injective ρ)
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
-      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
     (a b : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
     [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, E) G)]
     [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
@@ -728,27 +644,8 @@ theorem exists_preimageIdentity_conjugates_maximal_noncompact_coroot
     exists_preimageIdentity_lieAdjoint_mem_of_splitCartan C hC θ hs hi ρ hρ hρi
       hθ ϑ hϑ a ha H₀ hH₀ H hH
   let A := LieGroups.lieAdjointEquiv (I := I) (u : G)
-  have hAd (x : L) : e (A x) =
-      LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x) := by
-    exact LieGroups.homLieDifferential_adjoint C.proj hC.2 (u : G) x
-  have hcomm (x : L) : ϑ (A x) = A (ϑ x) := by
-    apply e.injective
-    have hgθ : θ (C.proj (u : G)) = C.proj (u : G) :=
-      (mem_cartanFixedSubgroup θ (C.proj (u : G))).mp u.property
-    have hd := LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs
-      (C.proj (u : G)) (e x)
-    change θd (LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x)) =
-      LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (θ (C.proj (u : G))) (θd (e x)) at hd
-    rw [hgθ] at hd
-    calc
-      e (ϑ (A x)) = θd (e (A x)) := hϑ _
-      _ = θd (LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e x)) :=
-        congrArg θd (hAd x)
-      _ = LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (θd (e x)) := hd
-      _ = LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) (e (ϑ x)) :=
-        congrArg (fun z ↦ LieGroups.lieAdjoint (I := 𝓘(ℝ, F)) (C.proj (u : G)) z)
-          (hϑ x).symm
-      _ = e (A (ϑ x)) := (hAd (ϑ x)).symm
+  have hcomm (x : L) : ϑ (A x) = A (ϑ x) :=
+    doubleCover_lieAdjoint_commutes_of_fixed_projection C hC θ hs hi ϑ hϑ u x
   let H' : a := ⟨A H, hua⟩
   have ht' : IsSl2Triple (H' : L) (A X) (A Y) := by
     refine ⟨fun hz ↦ ht.h_ne_zero (A.injective (hz.trans A.map_zero.symm)), ?_, ?_, ?_⟩
@@ -776,5 +673,8 @@ theorem exists_preimageIdentity_conjugates_maximal_noncompact_coroot
   · exact Or.inl (congrArg (fun V : L ↦ Complex.I ⊗ₜ[ℝ] V) hz)
   · exact Or.inr (by rw [hz, TensorProduct.tmul_neg])
 
+end
+
+end
 
 end Langlands.RealCoveringGroups

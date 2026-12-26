@@ -12,6 +12,19 @@ uses:
   - unitary_shimura.original_ideal_compact_root_reflection
   - unitary_shimura.exceptional_ideal_root_geometry
   - unitary_shimura.odd_type_b_generator_conjugacy
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealExceptionalCoroot
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealExceptionalGenerator
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealOddShortCoroot
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_g2_noncompact_coroot
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_odd_b_noncompact_coroot
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_generator_of_spanning_family
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_g2_generator
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_odd_b_generator
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_odd_b_noncompact_short_coroot
 verification: {}
 ---
 
@@ -46,5 +59,3 @@ root is equal, opposite, or has root difference from the selected short
 root with Cartan integers two and one. The original compact difference-root
 reflection sends the selected coroot to the prescribed short coroot.
 Compose with the original Cartan conjugacy. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

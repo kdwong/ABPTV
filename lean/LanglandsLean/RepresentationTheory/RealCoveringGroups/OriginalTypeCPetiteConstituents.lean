@@ -1,10 +1,9 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCompactMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentStatement
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeCWeylRecovery
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPetiteConstituents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteEqualSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarInducingType
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassBaseIndependence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 
 /-! # Proposition 12.11 for the original group of type C -/
 
@@ -20,11 +19,8 @@ namespace Langlands.RealCoveringGroups
 set_option quotPrecheck false
 set_option Elab.async false
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -183,7 +179,7 @@ theorem exists_original_typeC_petiteWeylConstituents
   let Zd := fun α ↦ rootCompactGenerator (I := IC) (rot' α) (h₀' α)
   have htype := typeC_petiteWeylConstituents_eq_of_metaplecticTable
     (n := n) (I := IC) D Zd χ ε Q b s hcart q hq hG₂
-    (isIrreducible_representation_on_complex _) (fun ε ↦ (hχ ε).2) eℂ hT
+    (irreducible_complex_line _) (fun ε ↦ (hχ ε).2) eℂ hT
   have hSmooth : ContMDiff IK IC ∞ (MulEquiv.subgroupCongr hKe) := hek' ▸ hsm
   have hSmoothInv : ContMDiff IC IK ∞ (MulEquiv.subgroupCongr hKe).symm := hek' ▸ hsm'
   have he : Representation.Equiv μ₀ (τ.comp (MulEquiv.subgroupCongr hKe).toMonoidHom) := by

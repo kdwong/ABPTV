@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCExteriorTensorWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPhaseWeylAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowDeletionSelfDual
@@ -17,7 +16,7 @@ namespace Langlands.RealCoveringGroups
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
@@ -33,8 +32,7 @@ local notation "V[" k "]" => (W[k] ⊗[ℂ] W[k])
 local notation "r[" k "]" => symplecticCompactMixedExteriorTensorRepresentation (ι := ι) k
 local notation "T[" k "]" => ((twoRowDeletionKernel (ι := ι) k).toRepresentation.comp q)
 
-local instance typeCTwoRowTensorComplexModule (j : ℕ) : Module ℂ V[j] :=
-  TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 local instance typeCTwoRowTensorAddCommGroup (j : ℕ) : AddCommGroup V[j] :=
   Module.addCommMonoidToAddCommGroup ℂ
 /-- The spherical multiplicity of the mixed exterior contraction kernel
@@ -49,28 +47,6 @@ def typeCCompactMixedContractionKernelSphericalEquiv (k : ℕ) :
         (trivial_comp_cartan_inclusion A KC)) T[k] :=
   typeCCompactSphericalEquiv_of_fixedEquiv _ (twoRowDeletionKernel (ι := ι) k).toRepresentation
     q (twoRowDeletionKernelSelfDual k) (typeCCompactMixedContractionKernelFixedEquiv k)
-
-/-- If twice the exterior degree is at most the number of coordinates,
-the spherical multiplicity of the mixed contraction kernel is irreducible.
-
-Blueprint: unitary_shimura.type_c_mixed_exterior_tensor
--/
-theorem typeCCompactMixedContractionKernelSpherical_irreducible (k : ℕ)
-    (hk : 2 * (k+1) ≤ Fintype.card ι) :
-    IsIrreducible (compactMultiplicityRepresentation
-      (μ := (typeC_mixedExteriorTensorContraction (ι := ι) k).ker.toRepresentation)
-      (trivial_comp_cartan_inclusion A KC)) := by
-  have hq : Function.Surjective (q : _ →* Equiv.Perm ι) := by
-    intro σ
-    obtain ⟨w, hw⟩ := (typeCCompactWeylEquiv (ι := ι)).surjective (SemidirectProduct.inr σ)
-    refine ⟨w, ?_⟩
-    change ((typeCCompactWeylEquiv (ι := ι)) w).right = σ
-    rw [hw]
-    rfl
-  have ht : IsIrreducible T[k] := (irreducible_comp_surjective_iff q hq _).mpr
-    (twoRowDeletionKernel_irreducible hk)
-  letI := ht
-  exact irreducible_of_representationEquiv (typeCCompactMixedContractionKernelSphericalEquiv k)
 
 variable {κ E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}

@@ -19,10 +19,8 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth originalComponentIsogenyConnected originalComponentIsogenyAlgebraicGroup
-  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup leviFactorTangentFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] originalComponentIsogenyConnected originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup leviFactorTangentFiniteDimensional
 
 /-- A split based group together with its specified split torus,
 positive Borel, and compatible real Cartan involution.

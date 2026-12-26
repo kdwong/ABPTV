@@ -65,12 +65,6 @@ def normalizerMultiplicityEvaluation :
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
 
-omit [H.Normal] in
-@[simp]
-theorem normalizerMultiplicityEvaluation_tmul
-    (f : NormalizerMultiplicity H μ τ) (v : F) :
-    normalizerMultiplicityEvaluation H μ τ (f ⊗ₜ[k] v) = f.val v := rfl
-
 /-- Evaluation is equivariant for the normalizer action.
 Blueprint: unitary_shimura.multiplicity_weyl_action
 -/

@@ -10,6 +10,12 @@ uses:
   - root_data.lie_equiv_cartan_roots
   - root_data.cartan_root_pairing_transport
   - unitary_shimura.highest_weight_tested_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightTestedRootTransport
+  declarations:
+    - Langlands.RealCoveringGroups.image_levelCorootSet_eq_of_lieEquiv
 verification: {}
 ---
 
@@ -37,8 +43,6 @@ bijection consequently preserves both maximal length and strict shortness.
 Every defining alternative in the tested root set is therefore preserved.
 The actual coroot transport gives the required equality of coroot sets.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.
 
 **Extension to original inclusion equivalences.** The same assertion holds
 for a Lie isomorphism between two original Lie algebras, with their two

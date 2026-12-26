@@ -18,11 +18,7 @@ variable {ι M N : Type*} [Fintype ι] [AddCommGroup M] [Module ℝ M] [FiniteDi
   (P : RootPairing ι ℝ M N) [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced] (b : P.Base)
   {η : Type*} {U V : Type} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
 
-local instance orthogonalPetiteSpectrumRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    Module ℝ X := Module.restrictScalars ℝ ℂ X
-
-local instance orthogonalPetiteSpectrumScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X := IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 local notation "SO[" J "]" => (Matrix.specialOrthogonalGroup J ℝ : Type _)
 local notation "𝔬[" J "]" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)

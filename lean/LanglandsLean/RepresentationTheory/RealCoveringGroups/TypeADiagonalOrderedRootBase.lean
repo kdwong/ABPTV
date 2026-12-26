@@ -1,11 +1,8 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrderedRootBase
 import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Cartan
 import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
-import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 
 /-! # The ordered simple roots in the trace-zero diagonal Cartan -/
 

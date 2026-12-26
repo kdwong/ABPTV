@@ -20,8 +20,7 @@ local notation "O" => TopologicalSpace.Opens.mk (S : Set G) hS.out
 
 Blueprint: unitary_shimura.smooth_cover_product_factors
 -/
-@[instance_reducible]
-def openSubgroupChartedSpace : ChartedSpace H S := inferInstanceAs (ChartedSpace H O)
+@[instance_reducible] def openSubgroupChartedSpace : ChartedSpace H S := inferInstanceAs (ChartedSpace H O)
 
 attribute [local instance] openSubgroupChartedSpace
 

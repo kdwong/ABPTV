@@ -10,6 +10,12 @@ uses:
   - unitary_shimura.connected_adjoint_ideals
   - unitary_shimura.compact_adjoint_conjugacy
   - unitary_shimura.fundamental_cartan_normalizer
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIdealCartanConjugacy
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_maps_ideal_fundamentalCartan
 verification: {}
 ---
 
@@ -47,5 +53,3 @@ the ideal and therefore restricts to an automorphism of the original
 \(I\). In a semisimple Lie algebra with Cartan involution, each of
 the two Cartans is the full centralizer of its fixed part. Taking these
 centralizers in \(I\) proves the stated equality. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

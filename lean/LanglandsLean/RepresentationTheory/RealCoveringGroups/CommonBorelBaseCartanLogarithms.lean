@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
 
 /-!
 # Common logarithms through the original first base Cartan
@@ -20,12 +19,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-
-local instance commonBorelBaseCartanFiniteDimensional
-    {EE E : Type*} [NormedAddCommGroup EE] [NormedSpace ℝ EE]
-    [FiniteDimensional ℝ EE] [Group E] [TopologicalSpace E] [ChartedSpace EE E] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, EE) E) :=
-  inferInstanceAs (FiniteDimensional ℝ EE)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5000000 in

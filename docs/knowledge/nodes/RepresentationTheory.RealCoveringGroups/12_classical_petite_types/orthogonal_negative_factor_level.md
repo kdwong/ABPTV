@@ -26,7 +26,6 @@ lean:
   - Langlands.RealCoveringGroups.orthogonalPairedPlaneRotation_negativeFactorDifferential
   - Langlands.RealCoveringGroups.orthogonalDoubledPlaneRotation_negativeFactorDifferential
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_orthogonalProduct_comp_snd
-  - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_negativeFactor_of_pairedRotation
 verification:
   alignment: pending
 ---
@@ -69,3 +68,5 @@ its tangent is the corresponding standard generator with either sign.
 Reversal of the parameter differentiates to multiplication by $-1$
 on the source tangent space. The chain rule gives the other sign.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalNegativeFactorLevel.lean#L207) includes supplementary proofs for this entry.

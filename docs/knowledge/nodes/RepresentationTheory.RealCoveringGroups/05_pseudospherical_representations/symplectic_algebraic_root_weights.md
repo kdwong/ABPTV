@@ -2,7 +2,7 @@
 id: unitary_shimura.symplectic_algebraic_root_weights
 title: Monomial weights on the symplectic tangent matrices
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,14 +10,6 @@ topics:
 uses:
 - classical_and_exceptional_groups.symplectic_diagonal_torus_adjoint
 - unitary_shimura.symplectic_compact_cartan
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticAlgebraicRootWeights
-  declarations:
-  - Langlands.RealCoveringGroups.symplectic_monomial_adjoint_weight_iff
-verification:
-  alignment: pending
 ---
 
 # Monomial weights on the symplectic tangent matrices
@@ -47,3 +39,5 @@ nonzero entries have signed weight difference $w_p-w_q$, by the
 diagonal Lie bracket formula applied to each coordinate of the
 weight lattice. The entry formula therefore gives the required
 equation over every $A$. $\square$
+
+The earlier Lean edition contains the proof in [`SymplecticAlgebraicRootWeights.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SymplecticAlgebraicRootWeights.lean#L57).

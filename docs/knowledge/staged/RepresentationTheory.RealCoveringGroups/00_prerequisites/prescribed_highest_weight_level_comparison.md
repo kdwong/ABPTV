@@ -9,6 +9,12 @@ topics:
 uses:
   - unitary_shimura.prescribed_compact_highest_weight_bounds
   - unitary_shimura.finite_representation_cartan_weights
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedHighestWeightLevelComparison
+  declarations:
+    - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_iff_prescribed_highestWeight_of_adjoint_comparisons
 verification: {}
 ---
 
@@ -40,6 +46,5 @@ the stated highest-weight inequalities. The highest weight is itself
 an ordinary weight, so its values satisfy the same half-integrality
 assertion. \(\square\)
 
-**Formal proof status.** Draft only; verification is deferred. This is
-an auxiliary proposition. Its adjoint-comparison hypotheses must be
-proved for the original tested coroots in the full theorem.
+**Scope.** The comparison assumes the stated adjoint relations for the
+tested coroots. Their verification for the prescribed group is a separate step.

@@ -30,10 +30,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-private local instance metaplecticDetectionRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-private local instance metaplecticDetectionScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
-  IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable (KO KM LO LM : ℕ → Type*)
   [∀ n, Group (KO n)] [∀ n, Group (KM n)]
@@ -78,7 +75,6 @@ variable
   (hPrzebinda : ∀ l N (lam : Fin l → ℂ) (α : Fin N → ℂ),
     2 * l ≤ N → thetaLift l N (JM l lam) (JO N α) →
     coordinateSquares lam + coordinateSquares (rhoCoordinates (N - l)) = coordinateSquares α)
-
 
 variable {Γ ι X₁ Y₁ X₂ Y₂ VM VO : Type*} [Group Γ] [Finite Γ]
   [AddCommGroup X₁] [Module ℚ X₁] [AddCommGroup Y₁] [Module ℚ Y₁]
@@ -166,5 +162,3 @@ theorem corollary1412 :
     exact htheta.mp (h13_23 hBO (htransfer.mp hn))
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.corollary1412

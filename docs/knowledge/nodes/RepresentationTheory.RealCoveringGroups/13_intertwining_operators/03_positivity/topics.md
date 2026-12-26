@@ -9,5 +9,5 @@
 
 - [Intertwining operators on petite multiplicity spaces](petite_intertwining_formula.md) — proved assuming the explicitly accepted factorization (13.12).
 - [Transfer of positivity on petite compact types](petite_positivity_transfer.md) — proved assuming the explicitly accepted Theorem 13.10 and (13.12).
-- [Deduction of detection for a compact family from Theorem 13.23](spherical_petite_detection_reduction.md) — proved under the stated form, naturality, and constituent comparisons.
+- [Deduction of detection for a compact family from Theorem 13.23](spherical_petite_detection_reduction.md) — proved in the earlier edition under the stated form, naturality, and constituent comparisons.
 - [Detection of Spherical Unitarity for Classical Linear Groups](../../../../staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/spherical_unitarity_detection.md) — admitted as an explicit hypothesis; its proof is not asserted.

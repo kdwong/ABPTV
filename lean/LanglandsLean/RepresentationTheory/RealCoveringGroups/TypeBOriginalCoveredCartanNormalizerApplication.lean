@@ -1,12 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoveredCartanComparisons
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoveredProductGeometry
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizerMultiplicityData
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRootFamilyCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinProductCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalQuarterReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualNormalizerMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactNormalizerImage
 
 /-!
 # The original covering Cartan and its full compact normalizer
@@ -15,8 +7,6 @@ The denominator is the actual intersection of the actual covering Cartan
 with its actual compact normalizer. All equivalences preserve inclusions,
 the original short half-turn, and the original covering element. The
 signed Weyl identification is compared on every prescribed root quarter.
-
-Full unverified draft; see original-cartan-normalizer-application-proof.md.
 -/
 
 noncomputable section
@@ -42,10 +32,8 @@ section OriginalAlgebraicGroup
 attribute [local instance] isCartanSubalgebra_typeBDiagonalCartan
   isTriangularizable_typeBDiagonalCartan
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local notation "ℝₐ" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -56,10 +44,7 @@ local notation "Lie[" Y "]" => GroupLieAlgebra I[Y] (Sℝ ⟶ Grp.X Y)
 variable (G : Grp (Over (Spec ℝₐ))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom] [IsKilling ℝ Lie[G]] [LieAlgebra.IsSimple ℝ Lie[G]]
 
-local instance originalCoveredCartanApplicationFinite : FiniteDimensional ℝ Lie[G] :=
-  inferInstanceAs (FiniteDimensional ℝ E[G])
-local instance originalCoveredCartanApplicationTopologicalGroup :
-    IsTopologicalGroup (Sℝ ⟶ G.X) := topologicalGroup_of_lieGroup I[G] ∞
+attribute [local instance] finiteDimensionalGroupLieAlgebra RealGroupPoints.topologicalGroup
 
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   [ConnectedSpace E] [T2Space E]
@@ -97,7 +82,6 @@ set_option synthInstance.maxHeartbeats 240000 in
 root rotations, and actual definite covers have the full covering Cartan
 and compact-normalizer comparison. The original long and short endpoints,
 all root reflections, and the full signed quotient are retained.
-
 -/
 theorem exists_typeBOriginalCoveredCartanNormalizerApplication
     (P : Subobject G) (hP : IsClosedSubgroupScheme G P)
@@ -242,7 +226,7 @@ theorem exists_typeBOriginalCoveredCartanNormalizerApplication
     hn C hp θ hs hi a ha φ rot hφ hr F hF d₀ hd₀ hθd x hx u₀ hu₀ c hcc hcs hblock
     CL CR hL hRight α₀ (Fin.last n) hweight hshort hperiod
   obtain ⟨d, u, m, hd, hker, hu, hm⟩ :=
-    exists_typeBOriginalCoveredCartanNormalizerComparison (CL := CL) (CR := CR)
+    exists_typeBOriginalCoveredCartanNormalizerComparison_general CL CR
       C A₀ K₀ F hmem hdir c e.toMulEquiv hblock he
   obtain ⟨w, v, hv, hw⟩ := exists_typeBOriginalCoveredQuarter_reflection_comparison
     (IG := I[G]) («IK» := IK) C A₀ K₀ CL CR F hF d₀ a x hd₀ hx u₀ hu₀

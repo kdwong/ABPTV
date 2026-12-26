@@ -2,7 +2,7 @@
 id: unitary_shimura.compact_root_rotation_construction
 title: Compact root rotations and sign uniqueness
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -23,14 +23,6 @@ source:
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootRotationConstruction
-  declarations:
-  - Langlands.RealCoveringGroups.algebraic_root_generator_eq_or_eq_neg
-  - Langlands.RealCoveringGroups.compact_root_rotation_construction
 generality:
   reviewed: true
   prompt: Does Theorem II construct the curve and endpoint in the original subgroups without assuming their existence or membership?
@@ -117,3 +109,5 @@ The complete formal proof is `Langlands.RealCoveringGroups.compact_root_rotation
 Theorem I is needed when constructing the normalized maps for every original algebraic root. Those maps and the original coroot differential identity are already hypotheses of Theorem II, so Theorem I is not a logical dependency of the present result.
 
 No period, endpoint square, or spectral condition is assumed or asserted in Theorem II. These are the separate period result III and spectral corollary IV.
+
+The earlier Lean edition contains the proof in [`CompactRootRotationConstruction.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactRootRotationConstruction.lean).

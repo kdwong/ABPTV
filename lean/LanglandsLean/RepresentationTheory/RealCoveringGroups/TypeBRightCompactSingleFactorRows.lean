@@ -1,21 +1,19 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightInducingClassification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSpinCartanVolume
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordVolumeRotation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactSingleFactorClassification
 /-! # Highest weights and full Weyl multiplicities on the actual right cover
 
 The Cartan sign is specified by the actual central product of consecutive half rotations. In
 even dimension its change with degree is the parity change in `typeAPetiteLastNegative`; in odd
 dimension there is one sign. All coordinate, normalizer, and multiplicity constructions use the
-given orthogonal cover. No extension to an ambient special linear cover is used.
-
-Full draft, unverified. See right-single-factor-rows-proof.md. -/
+given orthogonal cover. No extension to an ambient special linear cover is used. -/
 noncomputable section
 open CategoryTheory LieAlgebra Matrix Module RealCoveringGroup Representation
 open Langlands.ClassicalAndExceptionalGroups
 open scoped ContDiff Manifold TensorProduct MonoidAlgebra Matrix.Norms.Operator BigOperators
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
 set_option quotPrecheck false

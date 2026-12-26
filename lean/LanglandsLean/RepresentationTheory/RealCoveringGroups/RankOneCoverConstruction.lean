@@ -1,10 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2IwasawaCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedRankOneRotationPeriod
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-
-import Mathlib.Topology.Homotopy.Product
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # Construction of the connected rank-one topological double cover
@@ -140,7 +134,6 @@ def sl2IwasawaHomeomorph : RealCoveringGroup.RealSL 2 ≃ₜ Circle × ℝ × �
     exact ((continuous_sl2CircleRotation.comp continuous_fst).mul
       (continuous_sl2Diagonal.comp (continuous_fst.comp continuous_snd))).mul
       (continuous_sl2Unipotent.comp (continuous_snd.comp continuous_snd))
-
 
 open Topology
 
@@ -315,12 +308,6 @@ instance sl2UniversalCoverContractible : ContractibleSpace Sl2UniversalCover := 
 instance sl2UniversalCoverLocallyPathConnected : LocallyPathConnectedSpace Sl2UniversalCover :=
   inferInstanceAs (LocallyPathConnectedSpace (ℝ × ℝ × ℝ))
 
-/-- The lifted Iwasawa coordinate space has its original real product topology.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-def sl2UniversalCoverCoordinates : Sl2UniversalCover ≃ₜ ℝ × ℝ × ℝ := Homeomorph.refl _
-
 /-- The covering projection sends the lifted coordinates `(t,s,x)` to the original matrix product `R(t) A(s) N(x)`.
 
 Blueprint: unitary_shimura.connected_rank_one_rotation_period
@@ -366,19 +353,6 @@ Blueprint: unitary_shimura.connected_rank_one_rotation_period
 def sl2UniversalCoverProjection : Sl2UniversalCover →* RealCoveringGroup.RealSL 2 :=
   simplyConnectedCoveringProjection sl2UniversalProjection sl2UniversalProjection_isCoveringMap
     (0,0,0) projection_zero
-
-/-- The identity of the constructed covering group has all three coordinates zero.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2UniversalCover_one : (1 : Sl2UniversalCover) = (0,0,0) := rfl
-
-/-- The covering homomorphism is the original Iwasawa projection.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2UniversalCoverProjection_apply (u : Sl2UniversalCover) :
-    sl2UniversalCoverProjection u = sl2IwasawaSynthesis (Circle.exp u.1,u.2) := rfl
 
 /-- The kernel of the constructed universal covering homomorphism is central, by uniqueness of continuous covering lifts.
 
@@ -675,15 +649,6 @@ theorem sl2DoubleCover_connected : ConnectedSpace (Sl2UniversalCover ⧸ sl2Four
 
 instance sl2DoubleCoverConnectedSpace :
     ConnectedSpace (Sl2UniversalCover ⧸ sl2FourPiSubgroup) := sl2DoubleCover_connected
-
-/-- In the constructed connected double cover, the identity-based rotation lift at two pi is the distinguished nonidentity kernel element.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2DoubleCover_rotation_two_pi :
-    sl2RotationLift sl2DoubleCover sl2DoubleCover_isCoveringMap (2*Real.pi) =
-      sl2DoubleCoverKernelElement :=
-  sl2RotationLift_two_pi_eq_z sl2DoubleCover sl2DoubleCover_isCoveringMap
 
 end Double
 end Langlands.RealCoveringGroups

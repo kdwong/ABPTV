@@ -8,7 +8,6 @@ import LanglandsLean.AlgebraicGroups.RootData.StandardTypeCoordinates
 
 Home node: unitary_shimura.original_ideal_exceptional_comparisons.
 The original group and its compact connected source are unchanged.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,7 +16,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -31,9 +29,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealExceptionalCorootTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
@@ -114,7 +110,6 @@ theorem exists_compact_ideal_conjugates_g2_noncompact_coroot
   exact hz.imp (congrArg (fun W : Q ↦ Complex.I ⊗ₜ[ℝ] W))
     (fun h ↦ (congrArg (fun W : Q ↦ Complex.I ⊗ₜ[ℝ] W) h).trans
       (TensorProduct.tmul_neg _ _))
-
 
 set_option maxHeartbeats 800000 in
 include hp hρ hρi hs hi hpf hrange hCartan hθincl ha hφ he hτ in

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerAmbient
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactDifferentialDerivedIdeal
 
 /-!
@@ -6,7 +6,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactDifferential
 
 Home node: unitary_shimura.reductive_compact_normalizer.
 The original split center is retained in the centralizer characterization.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -16,8 +15,32 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance reductiveCompactNormalizerRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
+private theorem map_real_eq_of_complexified_map_eq
+    {U : Type*} [LieRing U] [LieAlgebra ℝ U] [FiniteDimensional ℝ U]
+    (a : LieSubalgebra ℝ U) (c : U ≃ₗ⁅ℝ⁆ U)
+    (hmap : (complexifiedLieSubalgebra a).map (complexificationLieEquiv c).toLieHom =
+      complexifiedLieSubalgebra a) : a.map c.toLieHom = a := by
+  have hle : a.map c.toLieHom ≤ a := by
+    rintro _ ⟨x, hx, rfl⟩
+    have hxC : (1 : ℂ) ⊗ₜ[ℝ] x ∈ complexifiedLieSubalgebra a := by
+      apply (mem_complexifiedLieSubalgebra_iff a _).mpr
+      simpa only [complexificationPart_tmul, show Complex.reLm 1 = (1 : ℝ) from rfl,
+        show Complex.imLm 1 = (0 : ℝ) from rfl, one_smul, zero_smul] using
+          (show x ∈ a ∧ (0 : U) ∈ a from ⟨hx, a.zero_mem⟩)
+    have hy : complexificationLieEquiv c ((1 : ℂ) ⊗ₜ[ℝ] x) ∈
+        complexifiedLieSubalgebra a := hmap ▸
+      (show complexificationLieEquiv c ((1 : ℂ) ⊗ₜ[ℝ] x) ∈
+        (complexifiedLieSubalgebra a).map (complexificationLieEquiv c).toLieHom from
+          ⟨_, hxC, rfl⟩)
+    rw [complexificationLieEquiv_tmul] at hy
+    have h := ((mem_complexifiedLieSubalgebra_iff a _).mp hy).1
+    change c x ∈ a
+    simpa only [complexificationPart_tmul, show Complex.reLm 1 = (1 : ℝ) from rfl,
+      one_smul] using h
+  apply LieSubalgebra.toSubmodule_injective
+  change a.toSubmodule.map c.toLinearMap = a.toSubmodule
+  exact Submodule.eq_of_le_of_finrank_le hle
+    (LinearEquiv.finrank_map_eq c.toLinearEquiv a.toSubmodule).ge
 
 /-- Preserving the fixed part preserves the full original reductive Cartan.
 
@@ -63,9 +86,7 @@ variable {EG HG G EK HK K : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance reductiveNormalizerTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- Normalization of the original compact Cartan inverse image forces
 normalization of the full original reductive fundamental Cartan.

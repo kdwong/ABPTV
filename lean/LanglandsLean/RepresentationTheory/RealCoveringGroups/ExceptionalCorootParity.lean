@@ -3,9 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Pi
 import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
 /-!
@@ -66,35 +64,6 @@ theorem forall_even_dotProduct_iff {ι : Type*} [Fintype ι]
     push_cast at hy ⊢
     simp_rw [h]
     rw [← Finset.mul_sum, hy, mul_zero]
-
-/-- In even rank, the radical of the type B coroot form modulo the
-even-coordinate tuples has order two.
-
-Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
--/
-theorem natCard_typeB_parity_quotient {ι : Type*} [Fintype ι]
-    (i₀ : ι) (hrank : Even (Fintype.card ι))
-    (L : AddSubgroup (ι → ℤ))
-    (hL : ∀ x, x ∈ L ↔ Even (∑ i, x i) ∧
-      ∀ y : ι → ℤ, Even (∑ i, y i) → Even (∑ i, x i * y i))
-    (H : AddSubgroup L)
-    (hH : ∀ x : L, x ∈ H ↔ ∀ i, Even (x.val i)) :
-    Nat.card (L ⧸ H) = 2 := by
-  let f : L →+ ZMod 2 :=
-    (Int.castAddHom (ZMod 2)).comp ((Pi.evalAddMonoidHom (fun _ : ι ↦ ℤ) i₀).comp L.subtype)
-  have hker : f.ker = H := by
-    ext x
-    have hx := (forall_even_dotProduct_iff i₀ x.val).mp ((hL x.val).mp x.property).2
-    rw [AddMonoidHom.mem_ker, hH]
-    change ((x.val i₀ : ℤ) : ZMod 2) = 0 ↔ _
-    simp only [← cast_int_to_zmod_two_eq_zero_iff, hx]
-    exact ⟨fun h _ ↦ h, fun h ↦ h i₀⟩
-  have hone : (fun _ : ι ↦ (1 : ℤ)) ∈ L := by
-    refine (hL _).mpr ⟨?_, ?_⟩
-    · simpa using (show Even (Fintype.card ι : ℤ) by exact_mod_cast hrank)
-    · exact (forall_even_dotProduct_iff i₀ _).mpr (fun _ ↦ rfl)
-  apply natCard_addQuotient_eq_two H f hker ⟨fun _ ↦ 1, hone⟩
-  exact Int.cast_one
 
 /-- In odd rank the radical of the type B coroot form consists of the
 even-coordinate tuples, so the quotient by the short coroots has order one.
@@ -211,126 +180,6 @@ theorem natCard_typeC_parity_quotient {ι : Type*} [Fintype ι] [DecidableEq ι]
   exact ⟨hmem, (hmem _).mpr (by
     simpa using (show Even (Fintype.card ι : ℤ) by exact_mod_cast hrank)), hcard⟩
 
-/-- The short type B coroots generate the subgroup of the radical
-consisting of tuples with even coordinates.
-
-Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
--/
-theorem mem_typeB_shortCoroot_closure_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (L : AddSubgroup (ι → ℤ)) (hL : ∀ i, Pi.single i (2 : ℤ) ∈ L)
-    (x : L) :
-    x ∈ AddSubgroup.closure {y : L | ∃ i, (y : ι → ℤ) = Pi.single i 2} ↔
-      ∀ i, Even (x.val i) := by
-  classical
-  let S : Set L := {y | ∃ i, (y : ι → ℤ) = Pi.single i 2}
-  let H := AddSubgroup.closure S
-  constructor
-  · intro hx
-    induction hx using AddSubgroup.closure_induction with
-    | mem y hy =>
-      obtain ⟨i, hi⟩ := hy
-      intro j
-      by_cases h : j = i <;> simp [hi, h]
-    | zero => intro i; exact ⟨0, rfl⟩
-    | add y z hy hz hye hze => intro i; exact (hye i).add (hze i)
-    | neg y hy hye => intro i; exact (hye i).neg
-  · intro hx
-    choose c hc using hx
-    let v (i : ι) : L := ⟨Pi.single i 2, hL i⟩
-    have hv (i : ι) : v i ∈ H := AddSubgroup.subset_closure ⟨i, rfl⟩
-    have hsum : (∑ i, c i • v i) ∈ H := H.sum_mem fun i _ ↦ H.zsmul_mem (hv i) (c i)
-    have he : (∑ i, c i • v i) = x := by
-      apply Subtype.ext
-      ext j
-      change L.subtype (∑ i, c i • v i) j = x.val j
-      rw [map_sum, show (∑ i, L.subtype (c i • v i)) = ∑ i, c i • L.subtype (v i) by
-        simp only [map_zsmul]]
-      simp only [v, Finset.sum_apply, Pi.smul_apply, Int.zsmul_eq_mul]
-      rw [Finset.sum_eq_single j]
-      · change c j * (Pi.single j 2 : ι → ℤ) j = x.val j
-        rw [Pi.single_eq_same, hc j, mul_two]
-      · intro i _ hi
-        change c i * (Pi.single i 2 : ι → ℤ) j = 0
-        rw [Pi.single_eq_of_ne hi.symm, mul_zero]
-      · intro hj
-        exact (hj (Finset.mem_univ j)).elim
-    exact he ▸ hsum
-
-/-- A surjective homomorphism with kernel contained in the subgroup generated
-by the prescribed coroots preserves the order of the quotient by that subgroup.
-
-Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
--/
-theorem natCard_quotient_projected_coroots {L Z : Type*} [AddCommGroup L] [CommGroup Z]
-    (S : Set L) (q : Multiplicative L →* Z) (hq : Function.Surjective q)
-    (hk : q.ker ≤ (AddSubgroup.closure S).toSubgroup) :
-    Nat.card (Z ⧸ Subgroup.closure (q '' (Multiplicative.toAdd ⁻¹' S))) =
-      Nat.card (L ⧸ AddSubgroup.closure S) := by
-  rw [← MonoidHom.map_closure, ← AddSubgroup.toSubgroup_closure]
-  change ((AddSubgroup.closure S).toSubgroup.map q).index = (AddSubgroup.closure S).index
-  rw [Subgroup.index_map_eq _ hq hk, AddSubgroup.index_toSubgroup]
-
-/-- The type B quotient by the images of the short coroots has order two
-whenever the radical is evaluated surjectively with even-coordinate kernel.
-
-Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
--/
-theorem natCard_typeB_projected_shortCoroot_quotient
-    {ι Z I : Type*} [Fintype ι] [DecidableEq ι] [CommGroup Z]
-    (i₀ : ι) (hrank : Even (Fintype.card ι))
-    (L : AddSubgroup (ι → ℤ))
-    (hL : ∀ x, x ∈ L ↔ Even (∑ i, x i) ∧
-      ∀ y : ι → ℤ, Even (∑ i, y i) → Even (∑ i, x i * y i))
-    (q : Multiplicative L →* Z) (hq : Function.Surjective q)
-    (hk : ∀ x : L, q (Multiplicative.ofAdd x) = 1 → ∀ i, Even (x.val i))
-    (m : I → Z)
-    (hm : Set.range m = q '' {x : Multiplicative L |
-      ∃ i, (x.toAdd : ι → ℤ) = Pi.single i 2}) :
-    Nat.card (Z ⧸ Subgroup.closure (Set.range m)) = 2 := by
-  let S : Set L := {x | ∃ i, (x : ι → ℤ) = Pi.single i 2}
-  have hv (i : ι) : (Pi.single i (2 : ℤ)) ∈ L := by
-    refine (hL _).mpr ⟨by simp, (forall_even_dotProduct_iff i₀ _).mpr ?_⟩
-    have hz (j : ι) : ((Pi.single i 2 : ι → ℤ) j : ZMod 2) = 0 := by
-      apply (cast_int_to_zmod_two_eq_zero_iff _).mpr
-      by_cases h : i = j <;> simp [h]
-    intro j
-    rw [hz j, hz i₀]
-  have hH (x : L) : x ∈ AddSubgroup.closure S ↔ ∀ i, Even (x.val i) :=
-    mem_typeB_shortCoroot_closure_iff L hv x
-  have hk' : q.ker ≤ (AddSubgroup.closure S).toSubgroup :=
-    fun x hx ↦ (hH x.toAdd).mpr (hk x.toAdd hx)
-  rw [hm]
-  exact (natCard_quotient_projected_coroots S q hq hk').trans
-    (natCard_typeB_parity_quotient i₀ hrank L hL _ hH)
-
-/-- In type C the projected short coroots generate an index-two subgroup.
-It contains the image of the all-ones tuple in even rank.
-
-Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
--/
-theorem typeC_projected_shortCoroot_quotient
-    {ι Z I : Type*} [Fintype ι] [DecidableEq ι] [CommGroup Z]
-    (i₀ i₁ : ι) (hne : i₀ ≠ i₁) (hrank : Even (Fintype.card ι))
-    (q : Multiplicative (ι → ℤ) →* Z) (hq : Function.Surjective q)
-    (hk : ∀ x : ι → ℤ, q (Multiplicative.ofAdd x) = 1 → Even (∑ i, x i))
-    (m : I → Z)
-    (hm : Set.range m = q '' {x : Multiplicative (ι → ℤ) | ∃ i j, i ≠ j ∧
-      (x.toAdd = Pi.single i 1 - Pi.single j 1 ∨ x.toAdd = Pi.single i 1 + Pi.single j 1)}) :
-    q (Multiplicative.ofAdd (fun _ ↦ (1 : ℤ))) ∈ Subgroup.closure (Set.range m) ∧
-      Nat.card (Z ⧸ Subgroup.closure (Set.range m)) = 2 := by
-  let S : Set (ι → ℤ) := {x | ∃ i j, i ≠ j ∧
-    (x = Pi.single i 1 - Pi.single j 1 ∨ x = Pi.single i 1 + Pi.single j 1)}
-  obtain ⟨hH, hOne, hCard⟩ := natCard_typeC_parity_quotient i₀ i₁ hne hrank
-  have hk' : q.ker ≤ (AddSubgroup.closure S).toSubgroup :=
-    fun x hx ↦ (hH x.toAdd).mpr (hk x.toAdd hx)
-  rw [hm]
-  constructor
-  · have hmem : q (Multiplicative.ofAdd (fun _ ↦ (1 : ℤ))) ∈
-        ((AddSubgroup.closure S).toSubgroup).map q :=
-      ⟨Multiplicative.ofAdd (fun _ ↦ 1), hOne, rfl⟩
-    rwa [AddSubgroup.toSubgroup_closure, MonoidHom.map_closure] at hmem
-  · exact (natCard_quotient_projected_coroots S q hq hk').trans hCard
-
 /-- On the even-sum cocharacter lattice of type B, the half-sum character
 pairs to one with every positive short-root coroot. Every integral-coordinate
 character pairs evenly with the same coroot.
@@ -361,51 +210,5 @@ theorem exists_typeB_character_odd_on_shortCoroots {ι : Type*} [Fintype ι] [De
       simp [Pi.single_apply, mul_ite]
     rw [he]
     exact ⟨v i, by ring⟩
-
-/-- In the standard coordinates of type F₄, the parity radical of the
-even-sum coroot lattice is generated by the short coroots (2e_i) and
-(e_1+e_2+e_3+e_4).
-
-Blueprint: unitary_shimura.exceptional_coroot_parity_quotients
--/
-theorem typeF4_radical_generated_by_shortCoroots
-    (L : AddSubgroup (Fin 4 → ℤ))
-    (hL : ∀ x, x ∈ L ↔ Even (∑ i, x i) ∧
-      ∀ y : Fin 4 → ℤ, Even (∑ i, y i) → Even (∑ i, x i * y i)) :
-    AddSubgroup.closure {x : L | (∃ i, x.val = Pi.single i 2) ∨
-      x.val = fun _ ↦ 1} = ⊤ := by
-  let S : Set L := {x : L | ∃ i, x.val = Pi.single i 2}
-  let H : AddSubgroup L := AddSubgroup.closure
-    {x : L | (∃ i, x.val = Pi.single i 2) ∨ x.val = fun _ ↦ 1}
-  have htwo (i : Fin 4) : (Pi.single i (2 : ℤ)) ∈ L := by
-    refine (hL _).mpr ⟨by simp, (forall_even_dotProduct_iff 0 _).mpr ?_⟩
-    have hz (j : Fin 4) : ((Pi.single i 2 : Fin 4 → ℤ) j : ZMod 2) = 0 := by
-      apply (cast_int_to_zmod_two_eq_zero_iff _).mpr
-      by_cases h : i = j <;> simp [h]
-    intro j
-    rw [hz j, hz 0]
-  let one : L := ⟨fun _ ↦ 1, (hL _).mpr ⟨by decide,
-    (forall_even_dotProduct_iff 0 _).mpr (fun _ ↦ rfl)⟩⟩
-  have hone : one ∈ H := AddSubgroup.subset_closure (Or.inr rfl)
-  have hSH : AddSubgroup.closure S ≤ H :=
-    (AddSubgroup.closure_le _).mpr fun _ hx ↦ AddSubgroup.subset_closure (Or.inl hx)
-  apply top_unique
-  intro x _
-  have hpar := (forall_even_dotProduct_iff 0 x.val).mp ((hL _).mp x.property).2
-  have heven (y : L) (hy : ∀ i, (y.val i : ZMod 2) = 0) : y ∈ H :=
-    hSH ((mem_typeB_shortCoroot_closure_iff L htwo y).mpr
-      fun i ↦ (cast_int_to_zmod_two_eq_zero_iff _).mp (hy i))
-  rcases (show (x.val 0 : ZMod 2) = 0 ∨ (x.val 0 : ZMod 2) = 1 by
-    generalize (x.val 0 : ZMod 2) = b
-    fin_cases b
-    · exact Or.inl rfl
-    · exact Or.inr rfl) with hzero | hone'
-  · exact heven x fun i ↦ (hpar i).trans hzero
-  · have hsub : x - one ∈ H := heven (x - one) fun i ↦ by
-      change ((x.val i - 1 : ℤ) : ZMod 2) = 0
-      rw [Int.cast_sub, Int.cast_one, hpar i, hone', sub_self]
-    simpa only [sub_add_cancel] using H.add_mem hsub hone
-
-
 
 end Langlands.RealCoveringGroups

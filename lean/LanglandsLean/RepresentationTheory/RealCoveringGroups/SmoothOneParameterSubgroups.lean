@@ -1,8 +1,5 @@
 import LieGroups.OneParameterSubgroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Geometry.Manifold.GroupLieAlgebra
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 
 /-!
 # Smooth one-parameter subgroups from actual integral curves
@@ -43,34 +40,6 @@ variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem left_mdiff (g : G) : MDifferentiable I I (g * ·) :=
   (contMDiff_mul_left (I := I) (n := ∞)).mdifferentiable (by simp)
-
-private theorem invariant_pushforward (X : GroupLieAlgebra I G) (g h : G) :
-    mfderiv I I (g * ·) h (mulInvariantVectorField (I := I) X h) =
-      mulInvariantVectorField (I := I) X (g * h) := by
-  exact LieGroups.mfderiv_mul_left_mulInvariantVectorField g h X
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem integral_translate {γ : ℝ → G} {s : Set ℝ}
-    (X : GroupLieAlgebra I G) (hγ : IsMIntegralCurveOn γ (mulInvariantVectorField (I := I) X) s)
-    (g : G) : IsMIntegralCurveOn (fun t ↦ g * γ t) (mulInvariantVectorField (I := I) X) s := by
-  exact LieGroups.isMIntegralCurveOn_mul_left hγ g
-
-private theorem integral_translate_global {γ : ℝ → G}
-    (X : GroupLieAlgebra I G) (hγ : IsMIntegralCurve γ (mulInvariantVectorField (I := I) X))
-    (g : G) : IsMIntegralCurve (fun t ↦ g * γ t) (mulInvariantVectorField (I := I) X) := by
-  exact LieGroups.isMIntegralCurve_mul_left hγ g
-
-private theorem invariant_C1 (X : GroupLieAlgebra I G) :
-    ContMDiff I I.tangent 1
-      (fun g : G ↦ (⟨g, mulInvariantVectorField (I := I) X g⟩ : TangentBundle I G)) := by
-  exact (LieGroups.contMDiff_infty_mulInvariantVectorField X).of_le (by simp)
-
-private theorem exists_global_integral_hom [CompleteSpace E] [BoundarylessManifold I G] [T2Space G]
-    (X : GroupLieAlgebra I G) :
-    ∃ γ : ℝ → G, γ 0 = 1 ∧ IsMIntegralCurve γ (mulInvariantVectorField (I := I) X) ∧
-      ∀ s t : ℝ, γ (s + t) = γ s * γ t := by
-  exact ⟨LieGroups.oneParameterCurve X, LieGroups.oneParameterCurve_zero X,
-    LieGroups.oneParameterCurve_isMIntegralCurve X, LieGroups.oneParameterCurve_add X⟩
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem one_parameter_derivative {γ : ℝ → G}
@@ -133,24 +102,6 @@ theorem smooth_oneParameter_eq_of_mfderiv_eq [BoundarylessManifold I G] [T2Space
   exact LieGroups.isMIntegralCurve_mulInvariantVectorField_unique hγ
     (one_parameter_integral hδs hδ0 hδm) (hγ0.trans hδ0.symm)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
-private theorem invariant_Cinfty (v : GroupLieAlgebra I G) :
-    ContMDiff I I.tangent ∞
-      (fun g : G ↦ (⟨g, mulInvariantVectorField v g⟩ : TangentBundle I G)) := by
-  exact LieGroups.contMDiff_infty_mulInvariantVectorField v
-
-private theorem integral_smooth [CompleteSpace E] [BoundarylessManifold I G]
-    {v : (g : G) → TangentSpace I g} {γ : ℝ → G}
-    (hv : ContMDiff I I.tangent ∞ (fun g : G ↦ (⟨g, v g⟩ : TangentBundle I G)))
-    (hγ : IsMIntegralCurve γ v) : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := by
-  exact LieGroups.Manifold.contMDiff_isMIntegralCurve hγ hv
-
-omit [LieGroup I ∞ G] in
-private theorem invariant_at_one (X : GroupLieAlgebra I G) :
-    mulInvariantVectorField (I := I) X (1 : G) = X := by
-  exact LieGroups.mulInvariantVectorField_one X
-
 /-- Every actual Lie-algebra vector of a Hausdorff boundaryless real Lie group with complete model space generates a unique smooth one-parameter subgroup.
 
 Blueprint: unitary_shimura.one_parameter_subgroups
@@ -160,17 +111,14 @@ theorem exists_unique_smooth_oneParameter [CompleteSpace E] [BoundarylessManifol
     ∃! γ : ℝ → G, ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ γ 0 = 1 ∧
       (∀ s t : ℝ, γ (s + t) = γ s * γ t) ∧
       mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) = X := by
-  obtain ⟨γ, h0, hγ, hm⟩ := exists_global_integral_hom X
-  have hs := integral_smooth (invariant_Cinfty X) hγ
-  have hd : mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) = X := by
-    rw [(hγ 0).mfderiv]
-    change (1 : ℝ) • mulInvariantVectorField (I := I) X (γ 0) = X
-    rw [one_smul, h0, invariant_at_one]
-  refine ⟨γ, ⟨hs, h0, hm, hd⟩, ?_⟩
-  intro δ hδ
-  exact smooth_oneParameter_eq_of_mfderiv_eq hδ.1 hs hδ.2.1 h0 hδ.2.2.1 hm
-    (hδ.2.2.2.trans hd.symm)
-
+  refine ⟨LieGroups.oneParameterCurve X, ⟨LieGroups.oneParameterCurve_contMDiff X,
+    LieGroups.oneParameterCurve_zero X, LieGroups.oneParameterCurve_add X, ?_⟩, ?_⟩
+  · rw [(LieGroups.oneParameterCurve_hasMFDerivAt_zero X).mfderiv]
+    exact one_smul ℝ X
+  · rintro γ ⟨hs, h0, hm, hd⟩
+    have hγ := one_parameter_integral hs h0 hm
+    rw [hd] at hγ
+    exact LieGroups.oneParameterCurve_unique hγ h0
 
 variable {F H' D : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}

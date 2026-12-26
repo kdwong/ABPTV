@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.Multiset.AddSub
-import Mathlib.Data.Multiset.MapFold
 import Mathlib.Tactic
 
 /-!
@@ -162,7 +159,10 @@ private theorem rho_length_le_of_coordinateSquares_eq {n a b : ℕ}
 
 /-- A bound below the chosen auxiliary rank and the metaplectic bound
 force equality of ranks. The original parameter need not satisfy an
-orthogonal unitarity bound. -/
+orthogonal unitarity bound.
+
+Blueprint: unitary_shimura.theta_parameter_comparison
+-/
 theorem theta_auxiliary_rank_eq_of_real_bound {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤ n + m)
     (ν : Fin n → ℂ) (lam : Fin l → ℂ)
     (hν : ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (m : ℝ) - 1 / 2)
@@ -174,22 +174,6 @@ theorem theta_auxiliary_rank_eq_of_real_bound {n m l : ℕ} (hm : n + 2 ≤ m) (
   have h₂ := rho_length_le_of_coordinateSquares_eq lam (coordinateSquares ν)
     (fun i hi ↦ (hlam i hi).trans (by linarith)) hchar.symm
   omega
-
-/-- Facts 0(a) and 0(b), together with the infinitesimal-character equality,
-force the auxiliary rank in Li's theorem to be the original rank.
-Only real coordinates are bounded; nonreal coordinates remain unrestricted.
-
-Blueprint: unitary_shimura.theta_parameter_comparison
--/
-theorem theta_auxiliary_rank_eq {n m l : ℕ} (hm : n + 2 ≤ m) (hl : 2 * l ≤ n + m)
-    (ν : Fin n → ℂ) (lam : Fin l → ℂ)
-    (hν : ∀ i, (ν i).im = 0 → |(ν i).re| ≤ (n : ℝ) - 1 / 2)
-    (hlam : ∀ i, (lam i).im = 0 → |(lam i).re| ≤ (l : ℝ) - 1 / 2)
-    (hchar : coordinateSquares lam + coordinateSquares (rhoCoordinates (n + m - l)) =
-      coordinateSquares ν + coordinateSquares (rhoCoordinates m)) : l = n := by
-  have hnm : (n : ℝ) ≤ m := by exact_mod_cast (by omega : n ≤ m)
-  exact theta_auxiliary_rank_eq_of_real_bound hm hl ν lam
-    (fun i hi ↦ (hν i hi).trans (by linarith)) hlam hchar
 
 open scoped BigOperators
 
@@ -207,8 +191,4 @@ theorem exists_auxiliary_rank_real_bound {n : ℕ} (ν : Fin n → ℂ) :
   push_cast
   linarith [show (0 : ℝ) ≤ (n : ℝ) from Nat.cast_nonneg n]
 
-
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.theta_auxiliary_rank_eq_of_real_bound
-#print axioms Langlands.RealCoveringGroups.exists_auxiliary_rank_real_bound

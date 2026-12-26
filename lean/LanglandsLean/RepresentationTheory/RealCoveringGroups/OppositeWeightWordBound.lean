@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.RingTheory.Finiteness.Basic
 
 /-!
 # Finite dimensionality from opposite weight bounds

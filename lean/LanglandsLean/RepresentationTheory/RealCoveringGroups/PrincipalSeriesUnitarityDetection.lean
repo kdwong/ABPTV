@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
 
 /-!
 # Detection of unitarity for the original principal series
@@ -48,12 +47,10 @@ variable {E H G A M W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (δ : Representation ℂ M W) (roots : Finset (A →ₗ[ℝ] ℝ))
   (μ : Representation ℂ K W)
 
-
 local notation "P(" ν ")" => normalizedPrincipalSeries IG B K m logA δ roots ν
 local notation "d(" ν ")" => normalizedPrincipalSeriesLieAction IG B K m logA δ roots ν
 
-local instance detectionInducedAddCommGroup (ν : A →ₗ[ℝ] ℂ) :
-    AddCommGroup P(ν).toSubmodule := Submodule.addCommGroup (R := ℂ) _
+attribute [local instance] normalizedPrincipalSeriesAddCommGroup
 
 /-- A family detects unitarity for the fixed inducing type and distinguished
 compact extension if every Hermitian distinguished constituent is unitarizable

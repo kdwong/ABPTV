@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm
 
@@ -26,28 +25,14 @@ local notation "Torus" T:arg => Subobject.underlying.obj T
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 
-local instance positiveImageOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance positiveImageSmooth (Q : Grp (Over S)) [Smooth (Q.X.left ↘ S)] :
-    Smooth Q.X.hom := inferInstanceAs (Smooth (Q.X.left ↘ S))
-local instance positiveImageGrpObj (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
-local instance positiveImageTopology (Q : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ Q.X) := realPointsTopology Q.X.left
-local instance positiveImageTopologicalGroup (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    IsTopologicalGroup (pt ⟶ Q.X) := realPoints_isTopologicalGroup (G := Q.X.left)
-local instance positiveImageT2 (Q : Grp (Over S)) [IsAffine Q.X.left] :
-    T2Space (pt ⟶ Q.X) := realPoints_t2Space Q.X.left
-local instance positiveImageCharts (Q : Grp (Over S)) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ S)] : ChartedSpace (Model Q) (pt ⟶ Q.X) :=
-  realPointsChartedSpace Q.X.left
-local instance positiveImageLieGroup (Q : Grp (Over S)) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ S)] : LieGroup (Chart Q) ∞ (pt ⟶ Q.X) :=
-  realPoints_lieGroup Q.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.topologicalGroup originalCompactComponentsT2 RealGroupPoints.smoothHom originalCompactComponentsCharted
+  originalCompactComponentsLieGroup
 
 section TorusMap
 
 variable {A B : Grp (Over S)} [IsAffine A.X.left] [IsAffine B.X.left]
   [Smooth (A.X.left ↘ S)] [Smooth (B.X.left ↘ S)]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A homomorphism of real split tori with surjective differential maps its

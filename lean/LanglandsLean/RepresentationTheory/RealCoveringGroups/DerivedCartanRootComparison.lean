@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.LinearAlgebra.Projection
 
 /-! # Restriction of roots to the derived Cartan -/
 

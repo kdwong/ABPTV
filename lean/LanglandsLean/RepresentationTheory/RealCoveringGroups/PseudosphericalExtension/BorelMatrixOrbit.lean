@@ -1,9 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.Abel
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.CompactMatrixOrbit
 
 /-!
@@ -57,27 +52,9 @@ theorem re_neg_bilinForm_complexified_cartan_conj_pos
     neg_zero]
   linarith
 
-/-- The compact conjugation associated with a real Cartan involution
-gives a positive definite Hermitian pairing from the complexified
-Killing form. -/
-theorem re_neg_killingForm_complexified_cartan_conj_pos
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [LieAlgebra.IsSemisimple ℝ L] (τ : L ≃ₗ⁅ℝ⁆ L) (hτ : IsCartanInvolution τ)
-    (z : ℂ ⊗[ℝ] L) (hz : z ≠ 0) :
-    0 < (-killingForm ℂ (ℂ ⊗[ℝ] L)
-      (complexificationLieEquiv τ
-        (TensorProduct.map Complex.conjAe.toLinearMap LinearMap.id z)) z).re := by
-  rw [show killingForm ℂ (ℂ ⊗[ℝ] L) = (killingForm ℝ L).baseChange ℂ from
-    traceForm_baseChange ℝ L L ℂ]
-  apply re_neg_bilinForm_complexified_cartan_conj_pos τ (killingForm ℝ L) _ z hz
-  intro x hx
-  rw [traceForm_comm ℝ L L (τ x) x]
-  exact hτ.2 x hx
-
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -181,7 +158,6 @@ end Langlands.RealCoveringGroups
 
 end
 
-
 section
 
 /-!
@@ -235,7 +211,6 @@ theorem involution_apply_eq_neg_of_mem_inf_map
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -398,7 +373,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -448,29 +422,10 @@ theorem exists_compactForm_add_complexifiedBorel_of_sup_map_eq_top
   simp only [TensorProduct.tmul_add]
   abel
 
-/-- A real Lie subalgebra whose complexification contains its Killing
-orthogonal is a complement, up to intersection, to the compact real form.
-The compact summand is written in real and imaginary components. -/
-theorem exists_compactForm_add_complexifiedBorel
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [IsSemisimple ℝ L] [IsKilling ℝ L]
-    (τ : L ≃ₗ⁅ℝ⁆ L) (hτ : IsCartanInvolution τ) (b : LieSubalgebra ℝ L)
-    (hb : (killingForm ℂ (ℂ ⊗[ℝ] L)).orthogonal
-      (complexifiedLieSubalgebra b).toSubmodule ≤ (complexifiedLieSubalgebra b).toSubmodule)
-    (z : ℂ ⊗[ℝ] L) :
-    ∃ x y : L, τ x = x ∧ τ y = -y ∧
-      ∃ w ∈ complexifiedLieSubalgebra b,
-        z = ((1 : ℂ) ⊗ₜ[ℝ] x + Complex.I ⊗ₜ[ℝ] y) + w := by
-  obtain ⟨hspan, _, _⟩ := complexified_borel_sup_and_inf_sup_orthogonal τ hτ b hb
-  exact exists_compactForm_add_complexifiedBorel_of_sup_map_eq_top τ hτ.1 b
-    (sup_map_eq_top_of_complexified_sup_map_eq_top b τ hspan) z
-
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -493,10 +448,6 @@ private def matrixDifferentialLinear (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ) :
     ((LinearMap.lsmul ℂ (L →ₗ[ℝ] Matrix I I ℂ)).flip
       ((matrixScalarExtension (I := I)).toLinearMap.comp D.toLinearMap))
 
-private theorem matrixDifferentialLinear_tmul (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ) (c : ℂ) (X : L) :
-    matrixDifferentialLinear D (c ⊗ₜ[ℝ] X) = c • matrixScalarExtension (D X) := by
-  simp [matrixDifferentialLinear]
-
 /-- Scalar extension of a real matrix Lie homomorphism into the
 corresponding complex matrix Lie algebra. -/
 def complexifiedLieMatrix (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ) :
@@ -516,15 +467,16 @@ def complexifiedLieMatrix (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ) :
       | zero => simp only [hzero, map_zero, lie_zero]
       | add Y₁ Y₂ h₁ h₂ => rw [hadd, map_add, h₁, h₂, map_add, lie_add]
       | tmul d Y =>
-        rw [LieAlgebra.ExtendScalars.bracket_tmul, matrixDifferentialLinear_tmul,
-          matrixDifferentialLinear_tmul, matrixDifferentialLinear_tmul,
-          smul_lie, lie_smul, smul_smul, D.map_lie]
+        rw [LieAlgebra.ExtendScalars.bracket_tmul]
+        change (c * d) • matrixScalarExtension (D ⁅X, Y⁆) =
+          ⁅c • matrixScalarExtension (D X), d • matrixScalarExtension (D Y)⁆
+        rw [smul_lie, lie_smul, smul_smul, D.map_lie]
         simp only [LieRing.of_associative_ring_bracket, map_sub, map_mul]
 
 @[simp]
 theorem complexifiedLieMatrix_tmul (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ) (c : ℂ) (X : L) :
     complexifiedLieMatrix D (c ⊗ₜ[ℝ] X) = c • (algebraMap ℝ ℂ).mapMatrix (D X) :=
-  matrixDifferentialLinear_tmul D c X
+  rfl
 
 theorem injective_complexifiedLieMatrix (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ)
     (hD : Function.Injective D) : Function.Injective (complexifiedLieMatrix D) := by
@@ -547,12 +499,10 @@ theorem injective_complexifiedLieMatrix (D : L →ₗ⁅ℝ⁆ Matrix I I ℝ)
     show y = 0 from hD (hy.trans (map_zero D).symm), TensorProduct.tmul_zero,
     TensorProduct.tmul_zero, add_zero]
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -659,37 +609,6 @@ theorem exists_compact_conjugate_complexifiedBorel_le_of_sup_map_eq_top
   rintro x ⟨y, hy, rfl⟩
   obtain ⟨w, hw, hwe⟩ := hincl (E y) ⟨y, hy, rfl⟩
   exact (hE (hwe.trans (he y).symm)) ▸ hw
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1800000 in
-/-- For a faithful matrix realization, compact conjugation yields an
-inclusion of the complexified solvable Lie algebra in the standard
-complexified Borel. -/
-theorem exists_compact_conjugate_complexifiedBorel_le
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [IsSemisimple ℝ L] [IsKilling ℝ L] {n : ℕ}
-    (D : L →ₗ⁅ℝ⁆ Matrix (Fin n) (Fin n) ℝ) (hD : Function.Injective D)
-    (τ : L ≃ₗ⁅ℝ⁆ L) (hτ : IsCartanInvolution τ)
-    (b b₀ : LieSubalgebra ℝ L) [IsSolvable b]
-    (hb₀ : (killingForm ℂ (ℂ ⊗[ℝ] L)).orthogonal
-        (complexifiedLieSubalgebra b₀).toSubmodule ≤
-      (complexifiedLieSubalgebra b₀).toSubmodule)
-    (hn : (complexifiedLieSubalgebra b₀).normalizer = complexifiedLieSubalgebra b₀)
-    (U : Subgroup (Matrix (Fin n) (Fin n) ℂ)ˣ)
-    (hU : IsCompact (U : Set (Matrix (Fin n) (Fin n) ℂ)ˣ))
-    (hstable : ∀ u ∈ U, ∀ X ∈ (complexifiedLieMatrix D).range,
-      (↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ) * X * u.val ∈ (complexifiedLieMatrix D).range)
-    (hexp : ∀ x y : L, τ x = x → τ y = -y → ∀ t : ℝ,
-      ∃ u ∈ U, (↑u : Matrix (Fin n) (Fin n) ℂ) =
-        NormedSpace.exp (t • complexifiedLieMatrix D ((1 : ℂ) ⊗ₜ[ℝ] x + Complex.I ⊗ₜ[ℝ] y))) :
-    ∃ u ∈ U, ∃ e : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L),
-      (complexifiedLieSubalgebra b).map e.toLieHom ≤ complexifiedLieSubalgebra b₀ ∧
-      ∀ X, complexifiedLieMatrix D (e X) =
-        (↑u⁻¹ : Matrix (Fin n) (Fin n) ℂ) * complexifiedLieMatrix D X * u.val := by
-  obtain ⟨hspan, _, _⟩ := complexified_borel_sup_and_inf_sup_orthogonal τ hτ b₀ hb₀
-  exact exists_compact_conjugate_complexifiedBorel_le_of_sup_map_eq_top D hD τ hτ.1 b b₀
-    (sup_map_eq_top_of_complexified_sup_map_eq_top b₀ τ hspan) hn U hU hstable hexp
-
 
 end Langlands.RealCoveringGroups
 

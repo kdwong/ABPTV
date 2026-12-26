@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteIndexUnitarity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
 
 /-!
@@ -88,8 +87,7 @@ variable {K L V Q U : Type*} [Group K] [LieRing L] [LieAlgebra ℝ L]
 local notation "A" => jointActionAlgebra ρ d
 local notation "κ" => jointActionCompactHom ρ d
 
-local instance (S : Submodule (jointActionAlgebra ρ d) V) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ d) (M := V) S
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 local instance (W : Type*) [AddCommGroup W] [Module ℂ W] : Module ℝ W :=
   Module.restrictScalars ℝ ℂ W
@@ -134,56 +132,5 @@ theorem isUnitarizableJointAction_iff_comp_finiteIndex
       exact P.add_mem hX hY
   exact isUnitarizable_iff_comp_finiteIndex H ρQ (realLieAction dQ)
     (fun k X ↦ adj k X) hcovR hirr
-
-variable [TopologicalSpace K] [AddCommGroup U] [Module ℂ U]
-  (H : Subgroup K) [H.Normal] [H.FiniteIndex]
-  {E C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace C] {I : ModelWithCorners ℝ E C} [ChartedSpace C H]
-  [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
-
-set_option maxHeartbeats 1600000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- If the prescribed compact type is trivial on a normal finite-index
-subgroup, the distinguished constituent restricts irreducibly whenever the
-ambient restricted representation has one-dimensional fixed space. Its
-unitarizability is exactly that of this restricted constituent.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem distinguished_subquotient_restriction
-    (adj : K → L →ₗ[ℝ] L)
-    (hcov : ∀ k X v, ρ k (d X v) =
-      d (TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) (adj k) X) (ρ k v))
-    (hρ : IsSmoothLocallyFinite (I := I) (ρ.comp H.subtype))
-    (hdim : Module.finrank ℂ (Representation.invariants (ρ.comp H.subtype)) = 1)
-    (μ : Representation ℂ K U) (hμ : ∀ (k : H) u, μ k u = u)
-    (hD : HasDistinguishedJointTypeSubquotient μ ρ d)
-    (S : Submodule A V) (T : Submodule A S)
-    (hS : IsSimpleModule A (S ⧸ T))
-    (f : μ.IntertwiningMap (algebraActionRepresentation κ (S ⧸ T))) (hf : f ≠ 0) :
-    let ρQ := algebraActionRepresentation κ (S ⧸ T)
-    let dQ := jointActionModuleLieHom ρ d (S ⧸ T)
-    Module.finrank ℂ (Representation.invariants (ρQ.comp H.subtype)) = 1 ∧
-      IsSimpleModule (jointActionAlgebra (ρQ.comp H.subtype) dQ) (S ⧸ T) ∧
-      (IsUnitarizableDistinguishedConstituent ρ d μ ↔
-        IsUnitarizable (ρQ.comp H.subtype) (realLieAction dQ)) := by
-  dsimp only
-  classical
-  let := hS
-  obtain ⟨u, hu⟩ : ∃ u, f u ≠ 0 := by
-    by_contra! h
-    exact hf (DFunLike.ext _ _ h)
-  let w : Representation.invariants
-      ((algebraActionRepresentation κ (S ⧸ T)).comp H.subtype) :=
-    ⟨f u, fun k ↦ by
-      change algebraActionRepresentation κ (S ⧸ T) (k : K) (f u) = f u
-      rw [← f.isIntertwining μ _ k u, hμ k u]⟩
-  have hw : w ≠ 0 := fun he ↦ hu (congrArg Subtype.val he)
-  obtain ⟨hfixed, hirr⟩ := isSimpleModule_restriction_of_simpleSubquotient ρ d H
-    (fun k ↦ TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) (adj k)) hcov hρ
-    S.subtype Subtype.val_injective T.mkQ T.mkQ_surjective hdim w hw
-  refine ⟨hfixed, hirr, ?_⟩
-  exact (isUnitarizableDistinguishedConstituent_iff ρ d μ hD S T hS f hf).trans
-    (isUnitarizableJointAction_iff_comp_finiteIndex ρ d H adj hcov)
 
 end Langlands.RealCoveringGroups

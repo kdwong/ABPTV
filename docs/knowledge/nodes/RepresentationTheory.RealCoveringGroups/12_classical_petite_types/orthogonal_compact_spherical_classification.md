@@ -30,9 +30,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactWeylRealization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactPetiteClassification
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCompactPetiteFromCurves
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalSphericalIdentity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSphericalPetiteTransport
   declarations:
   - Langlands.RealCoveringGroups.typeB_sphericalMultiplicity_classEquiv_of_referenceRotationBounds
@@ -45,10 +42,6 @@ lean:
   - Langlands.RealCoveringGroups.typeB_compactSpherical_petite_iff_and_individual_of_curves
   - Langlands.RealCoveringGroups.exists_typeD_compactSpherical_petite_iff_and_individual
   - Langlands.RealCoveringGroups.exists_orthogonalSphericalPetite_eq_and_individual_of_comparison
-  - Langlands.RealCoveringGroups.exists_typeBOriginalIdentity_sphericalPetite_iff_and_individual
-  - Langlands.RealCoveringGroups.exists_typeBOriginalIdentity_sphericalPetite_with_quarter_turns
-  - Langlands.RealCoveringGroups.exists_typeBOriginalFull_sphericalPetite_iff_and_individual
-  - Langlands.RealCoveringGroups.exists_typeBOriginalFull_petite_iff_and_individual
 verification:
   alignment: pending
 ---
@@ -126,7 +119,7 @@ of the standard compact product of level at most two. Here the
 level is measured on any family of standard paired and doubled
 generators with either overall sign.
 
-**Proof.** Proposition 9.2 gives the trivial, inflated two-row and
+**Proof.** [Proposition 9.2](https://doi.org/10.1090/S0894-0347-06-00530-3) gives the trivial, inflated two-row and
 signed subset alternatives. In type $D$ the two middle-degree
 complement eigenspaces occur as subrepresentations of the restriction
 of the corresponding signed subset representation. The trivial
@@ -263,3 +256,5 @@ Apply the original character transfer in the
 [[node:unitary_shimura.petite_type_sets|petite constituent comparison]]
 with the prescribed coroot values at $-1$. The transfer gives both
 assertions under the same identification. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeBOriginalFullPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalFullPetite.lean#L45), [`TypeBOriginalFullSphericalPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalFullSphericalPetite.lean#L46) and [`TypeBOriginalSphericalIdentity.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalSphericalIdentity.lean).

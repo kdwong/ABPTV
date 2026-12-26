@@ -7,15 +7,26 @@ The results listed below are retained as hypotheses in the indicated deductions.
 Their proofs are not discharged by those deductions. Independently verified
 components retain the scope stated in their numbered entries. An assumption supplied as a theorem hypothesis
 remains an admitted mathematical result even when the resulting declaration
-uses only the standard Lean axioms. The numbered statements and their precise
-scopes are recorded in [status.json](status.json); the corresponding list for
-the [offline progress report](../../../progress.html) is [admissions.json](admissions.json).
+uses only the standard Lean axioms. The [numbered statements](status.json)
+record the scope of each result. The [offline progress report](../../../progress.html)
+uses the corresponding [list of assumptions](admissions.json).
+
+For Lemma 14.6, the spherical cases of Theorem 13.10 and (13.12) enter through
+the single project axiom
+[`section13_spherical_standard_intertwiners`](../../../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Section13SphericalIntertwiners.lean#L52).
+It assumes the normalized intertwiners, their Lie equivariance, the Hermitian
+form and the implication from unitarity to opposition and nonnegativity at
+real dominant parameters. It also specifies the normalization by rank-one
+integrals, meromorphic continuation and reduced factorization. The action
+of the simple factors on the Cartan subspace is proved separately.
 
 1. **Theorem 13.10.** The distinguished irreducible module and its invariant
    Hermitian form are obtained from the normalized long intertwining operator.
    The Hermitian-dual parameter comparison and normalized form identifications
    are included in this assumption. **Direct uses:** Definition 13.11,
-   Proposition 13.21, Corollary 13.22, Theorem 13.24, and Lemmas 14.6 and 14.8. See [Section 13](13.md).
+   Proposition 13.21, Corollary 13.22, Theorem 13.24, and Lemmas 14.6 and 14.8.
+   Lemma 14.8 uses only the implication from unitarity to opposition and
+   nonnegativity on the prescribed multiplicity. See [Section 13](13.md).
 2. **Factorization (13.12).** The normalized long intertwining operator factors
    into the operators for the constituent simple reflections.
    **Direct uses:** Corollary 13.19, Proposition 13.21, and Lemmas 14.6 and 14.8.

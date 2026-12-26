@@ -21,7 +21,7 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteUnitarityTransfer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenConstituentUnitarity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesPetiteInclusions
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalComplementaryInclusion
   declarations:
   - Langlands.RealCoveringGroups.unitarizable_of_petite_positivity_transfer
   - Langlands.RealCoveringGroups.parameterComparison_injective
@@ -44,8 +44,8 @@ tags:
 
 # Both Complementary-Series Inclusions at Real Parameters
 
-**Source.** ABPTV, Corollary 13.22, p. 741. The paragraph preceding
-Proposition 13.21 restricts this comparison to real infinitesimal characters.
+**Source.** ABPTV, [Corollary 13.22](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The paragraph preceding
+[[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]] restricts this comparison to real infinitesimal characters.
 
 Let \(D:\mathfrak a^{\ell}\to\mathfrak a\) be the specified real Cartan
 isomorphism and put \(\Phi(\nu)=\nu\circ D\). Let
@@ -87,10 +87,10 @@ If both detection hypotheses hold, these sets are equal. The map
 constituent is nondegenerate, normalized, and nonnegative on every
 compact isotypic subspace. The normalized-Hermitian existence comparison
 supplies a normalized invariant form on the corresponding constituent.
-Proposition 13.21 transfers nonnegativity to its petite family. Detection
+[[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]] transfers nonnegativity to its petite family. Detection
 on that side proves unitarizability. Apply this argument first from the
 covering group to the linear group and then in the opposite direction,
-using the reverse implication of Proposition 13.21. The two inclusions
+using the reverse implication of [[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]]. The two inclusions
 give equality when both families detect unitarity. Surjectivity of \(D\)
 implies injectivity of \(\Phi\). Finally, the inverse comparison is
 \(\eta\mapsto\eta\circ D^{-1}\), which preserves real-valued
@@ -113,10 +113,10 @@ mathematical proof is `lean/tmp/cor1322/proof.md`. The complete proof and
 all three contributing sources passed Lean 4.33.0. All nine transitive-axiom
 reports contain only `propext`, `Classical.choice`, and `Quot.sound`.
 The prerequisite statements remain explicit hypotheses, as requested;
-no verification of Theorem 13.10 or Proposition 13.21 is asserted here.
+no verification of [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) or [[node:unitary_shimura.petite_positivity_transfer|Proposition 13.21]] is asserted here.
 The exact sources and successful checks are recorded in
 `lean/tmp/cor1322/verification.json` and the review
 `docs/knowledge/reviews/corollary-13-22-verification-2026-11-20.md`.
 The classical application also requires the
-constituent classification and Theorem 13.23; unrestricted complex
-parameters require the separate reduction of Proposition 8.1.
+constituent classification and [Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3); unrestricted complex
+parameters require the separate reduction of [Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3).

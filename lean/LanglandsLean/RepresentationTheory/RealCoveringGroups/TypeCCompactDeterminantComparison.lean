@@ -4,7 +4,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCoverRot
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import Mathlib.Data.Matrix.Basis
 
 /-!
 Home node: unitary_shimura.metaplectic_determinant_twists.
@@ -99,20 +98,6 @@ variable {J U : Type*} [Fintype J] [DecidableEq J] [Group U]
 local notation "K" => ↥(symplecticOrthogonalSubgroup J)
 local notation "β" => (typeCCompactCoordinatePhase (ι := J))
 
-/-- The coordinate phase group lifts by an identity-based continuous
-homomorphism through any covering projection of the compact group. -/
-theorem exists_typeC_compactPhaseLift
-    (C : AlgebraicDoubleCover K U) (hC : IsCoveringMap (C.proj : U → K)) :
-    ∃ F : Multiplicative (J → ℝ) →* U,
-      Continuous (fun t : J → ℝ ↦ F (Multiplicative.ofAdd t)) ∧
-        C.proj.comp F = typeCCompactPhases := by
-  obtain ⟨γ, ⟨h0, hpγ, hadd⟩, _⟩ := existsUnique_covering_additiveMap_lift C.proj hC
-    typeCCompactPhases (continuous_symplecticCoordinateRotations.subtype_mk _)
-  exact ⟨{ toFun := fun t ↦ γ t.toAdd
-           map_one' := h0
-           map_mul' := fun s t ↦ hadd s.toAdd t.toAdd },
-    γ.continuous, MonoidHom.ext fun t ↦ congrFun hpγ t.toAdd⟩
-
 /-- Two phase lifts through the same cover agree, since both start at the
 identity and the angle space is connected. -/
 theorem typeC_compactPhaseLift_unique
@@ -149,23 +134,30 @@ variable [ChartedSpace V ↥(symplecticOrthogonalSubgroup J)]
   [LieGroup 𝓘(ℝ, V) ∞ ↥(symplecticOrthogonalSubgroup J)]
   [CompactSpace ↥(symplecticOrthogonalSubgroup J)]
 
+section
+
+variable [FiniteDimensional ℝ (GroupLieAlgebra IG G)] [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra IG G)]
+  (p : ↥(symplecticOrthogonalSubgroup J) →* G) (hp : ContMDiff 𝓘(ℝ, V) IG ∞ p)
+  (hpD : Function.Injective (LieGroups.homLieDifferential (I := 𝓘(ℝ, V)) (J := IG) p))
+  (θ : (GroupLieAlgebra IG G) ≃ₗ⁅ℝ⁆ (GroupLieAlgebra IG G)) (hθ : IsCartanInvolution θ)
+  (hfix : ∀ X : GroupLieAlgebra 𝓘(ℝ, V) ↥(symplecticOrthogonalSubgroup J),
+    θ (LieGroups.homLieDifferential (I := 𝓘(ℝ, V)) (J := IG) p X) =
+    LieGroups.homLieDifferential (I := 𝓘(ℝ, V)) (J := IG) p X)
+  (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ)
+  (hρD : Function.Injective (LieGroups.homLieDifferential (I := IG) (J := 𝓘(ℝ, A)) ρ))
+  (hβ : ∀ i : J, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, V) ∞ (typeCCompactCoordinatePhase (ι := J) i))
+  (e : (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, V) ↥(symplecticOrthogonalSubgroup J)) ≃ₗ⁅ℂ⁆ Matrix J J ℂ)
+  (he : ∀ i : J, e (Complex.I ⊗ₜ[ℝ]
+    rootCompactGenerator (typeCCompactCoordinatePhase (ι := J) i)
+      (typeCCompactCoordinatePhase_zero i)) = Matrix.single i i 1)
+  (C : AlgebraicDoubleCover ↥(symplecticOrthogonalSubgroup J) U)
+  (hC : IsCoveringMap (C.proj : U → ↥(symplecticOrthogonalSubgroup J)))
+
+include hp hpD hθ hfix hρ hρD hβ he hC
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in
 private theorem no_periodic_phaseLift_of_connected
-    [FiniteDimensional ℝ 𝔤] [LieAlgebra.IsSemisimple ℝ 𝔤]
-    (p : K →* G) (hp : ContMDiff IK IG ∞ p)
-    (hpD : Function.Injective (LieGroups.homLieDifferential (I := IK) (J := IG) p))
-    (θ : 𝔤 ≃ₗ⁅ℝ⁆ 𝔤) (hθ : IsCartanInvolution θ)
-    (hfix : ∀ X : 𝔨, θ (LieGroups.homLieDifferential (I := IK) (J := IG) p X) =
-      LieGroups.homLieDifferential (I := IK) (J := IG) p X)
-    (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ)
-    (hρD : Function.Injective (LieGroups.homLieDifferential (I := IG) (J := 𝓘(ℝ, A)) ρ))
-    (hβ : ∀ i : J, ContMDiff 𝓘(ℝ, ℝ) IK ∞ (β i))
-    (e : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ Matrix J J ℂ)
-    (he : ∀ i : J, e (Complex.I ⊗ₜ[ℝ]
-      rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) = Matrix.single i i 1)
-    (C : AlgebraicDoubleCover K U) (hC : IsCoveringMap (C.proj : U → K))
     (T : Multiplicative (J → ℝ) →* U)
     (hT : Continuous (fun t : J → ℝ ↦ T (Multiplicative.ofAdd t)))
     (hTp : C.proj.comp T = typeCCompactPhases)
@@ -236,19 +228,6 @@ the complexification identifies the phase generators.
 Blueprint: unitary_shimura.metaplectic_determinant_twists
 -/
 theorem exists_typeC_compactDeterminantCover_equiv
-    [FiniteDimensional ℝ 𝔤] [LieAlgebra.IsSemisimple ℝ 𝔤]
-    (p : K →* G) (hp : ContMDiff IK IG ∞ p)
-    (hpD : Function.Injective (LieGroups.homLieDifferential (I := IK) (J := IG) p))
-    (θ : 𝔤 ≃ₗ⁅ℝ⁆ 𝔤) (hθ : IsCartanInvolution θ)
-    (hfix : ∀ X : 𝔨, θ (LieGroups.homLieDifferential (I := IK) (J := IG) p X) =
-      LieGroups.homLieDifferential (I := IK) (J := IG) p X)
-    (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ)
-    (hρD : Function.Injective (LieGroups.homLieDifferential (I := IG) (J := 𝓘(ℝ, A)) ρ))
-    (hβ : ∀ i : J, ContMDiff 𝓘(ℝ, ℝ) IK ∞ (β i))
-    (e : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ Matrix J J ℂ)
-    (he : ∀ i : J, e (Complex.I ⊗ₜ[ℝ]
-      rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) = Matrix.single i i 1)
-    (C : AlgebraicDoubleCover K U) (hC : IsCoveringMap (C.proj : U → K))
     (F : Multiplicative (J → ℝ) →* U)
     (hF : Continuous (fun t : J → ℝ ↦ F (Multiplicative.ofAdd t)))
     (hFp : C.proj.comp F = typeCCompactPhases)
@@ -290,6 +269,8 @@ theorem exists_typeC_compactDeterminantCover_equiv
   refine ⟨g, hg, ?_⟩
   exact ((D.kernel_iff _).mp ((hg _).trans C.proj_z)).resolve_left
     (fun h ↦ C.z_ne_one (g.injective (h.trans g.map_one.symm)))
+
+end
 
 end Comparison
 

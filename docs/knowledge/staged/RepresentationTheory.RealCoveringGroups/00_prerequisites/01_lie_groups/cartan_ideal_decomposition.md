@@ -9,6 +9,16 @@ topics:
 uses:
   - unitary_shimura.cartan_involution_ideals
   - root_data.derived_cartan
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanIdealDecomposition
+  declarations:
+    - Langlands.RealCoveringGroups.exists_lieEquiv_prod_of_isCompl_ideals
+    - Langlands.RealCoveringGroups.exists_mem_cartan_ideals_add
+    - Langlands.RealCoveringGroups.isCartanSubalgebra_comap_of_complementary_ideal
+    - Langlands.RealCoveringGroups.exists_mem_fixed_cartan_ideals_add
+    - Langlands.RealCoveringGroups.fixedPart_centralizes_iff_mem_complementary_ideal
 verification: {}
 ---
 
@@ -63,5 +73,3 @@ fixed part of \(\mathfrak b_{\mathfrak i}\), it also commutes with
 \(\mathfrak b\). The original centralizer condition places that element
 in \(\mathfrak b\cap\mathfrak i\). The converse follows from
 commutativity of \(\mathfrak b\). \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

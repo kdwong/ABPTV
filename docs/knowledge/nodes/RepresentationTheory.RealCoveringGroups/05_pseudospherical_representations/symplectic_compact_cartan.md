@@ -20,13 +20,9 @@ lean:
   declarations:
     - Langlands.RealCoveringGroups.mem_range_symplecticCorootSigns_iff
     - Langlands.RealCoveringGroups.exists_conj_mem_symplecticCorootSigns_of_sq_eq_one
-    - Langlands.RealCoveringGroups.natCard_symplecticCorootSigns
-    - Langlands.RealCoveringGroups.exists_map_eq_symplecticCorootSigns_of_sq_eq_one_of_natCard
-    - Langlands.RealCoveringGroups.exists_eq_comap_symplecticCorootSigns_of_sq_eq_one_of_natCard
     - Langlands.RealCoveringGroups.exists_conj_isDiag_symplectic_of_iSup_eigenspace_eq_top
     - Langlands.RealCoveringGroups.exists_equiv_symplectic_diagonal_of_abelian_centralizer
     - Langlands.RealCoveringGroups.mem_range_symplecticCorootSigns_iff_isDiag_and_sq_eq_one
-    - Langlands.RealCoveringGroups.exists_eq_comap_symplecticCorootSigns_of_centralizer
     - Langlands.RealCoveringGroups.iSup_eigenspace_toEnd_eq_top_of_splitCartan
     - Langlands.RealCoveringGroups.iSup_eigenspace_toLin'_exp_eq_top
     - Langlands.RealCoveringGroups.mem_symplecticLie_iff_exp_smul_mem
@@ -271,3 +267,4 @@ split Cartan and Cartan involution with this pair. The comparison with the
 projected center of its covering inverse image is a separate assertion.
 The original exceptional central-character classification remains outstanding.
 
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/symplectic_compact_cartan.md) includes supplementary proofs for this entry.

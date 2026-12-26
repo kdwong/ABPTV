@@ -7,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredRootWeylConj
 Home node: unitary_shimura.original_ideal_compact_rotations.
 Every conjugating element belongs to the original connected compact source.
 The root homomorphisms and their ideal inclusions are unchanged.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,7 +16,6 @@ open LieAlgebra LieModule Module
 open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -31,9 +29,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealCompactRotationsTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
@@ -78,16 +74,7 @@ theorem exists_compact_ideal_adjoint_of_cubic (Z : Q) (hZ : θQ Z = Z) (t : ℝ)
   let c : Q ≃ₗ⁅ℝ⁆ Q := a.ofSubalgebras Q.toLieSubalgebra Q.toLieSubalgebra hQa
   have hc (X : Q) : (c X : L) = LieGroups.lieAdjoint (I := IG) (p k) (X : L) := rfl
   refine ⟨k, c, hc, ?_, ?_⟩
-  · intro X
-    apply Subtype.ext
-    rw [hθincl, hc, hc]
-    change LieGroups.homLieDifferential (I := IG) (J := IG) θ.toMonoidHom
-      (LieGroups.lieAdjoint (I := IG) (p k) (X : L)) = _
-    rw [LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs]
-    change LieGroups.lieAdjoint (I := IG) (θ (p k))
-        (mulAutDifferential θ hs hi (X : L)) =
-      LieGroups.lieAdjoint (I := IG) (p k) (θQ X : L)
-    rw [hpf k, ← hθincl]
+  · exact commutes_of_original_ideal_adjoint θ hs hi Q θQ hθincl (hpf k) c hc
   · intro X hX
     apply Subtype.ext
     have hraw : ⁅(Z : L), ⁅(Z : L), ⁅(Z : L), (X : L)⁆⁆⁆ = -⁅(Z : L), (X : L)⁆ :=

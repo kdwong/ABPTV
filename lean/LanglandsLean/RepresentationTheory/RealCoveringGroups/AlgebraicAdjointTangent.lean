@@ -20,14 +20,14 @@ namespace Langlands.RealCoveringGroups
 
 section DifferentiateWeight
 
-attribute [local instance] LieRing.ofAssociativeRing adjointWeightMinSmoothness
+attribute [local instance] LieRing.ofAssociativeRing
 
 section AlgebraicWeight
 
 local notation "R" => CommRingCat.of ℝ
 
-attribute [local instance] adjointWeightPointTopology adjointWeightPointChart
-  adjointWeightPointLieGroup adjointWeightAmbientAffine adjointWeightAmbientT2
+attribute [local instance] realPointsTopology realPointsChartedSpace realPoints_lieGroup
+  adjointWeightAmbientAffine realPoints_t2Space
 
 variable (G T : Scheme) [G.Over (Spec R)] [IsAlgebraicGroup G (Spec R)] [Smooth (G ↘ Spec R)]
   [T.Over (Spec R)] [GrpObj (T.asOver (Spec R))] [IsAffine T] [Smooth (T ↘ Spec R)]
@@ -40,20 +40,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The trivial algebraic character takes the value one at every real point. -/
 theorem characterRealUnit_trivial_val (t : points ℝ T ℝ) :
     (characterRealUnit (0 : Grp.mk (T.asOver (Spec R)) ⟶ 𝔾ₘ R) t : ℝ) = 1 := by
-  let A := Grp.mk (T.asOver (Spec R))
-  let χ : Langlands.Tori.CharacterGroup R A := (0 : A ⟶ 𝔾ₘ R)
-  rw [characterRealUnit_val]
-  let b := (Scheme.ΓSpecIso (.of (LaurentPolynomial ℝ))).inv (LaurentPolynomial.T 1)
-  change (Scheme.ΓSpecIso R).hom (t.left.appTop (χ.hom.hom.left.appTop b)) = 1
-  have hpoint : t ≫ χ.hom.hom = Langlands.Tori.gmRealPoint 1 := by
-    rw [Langlands.Tori.gmRealPoint_one]
-    change t ≫ (toUnit _ ≫ η) = _
-    rw [comp_toUnit_assoc]
-    rfl
-  have he := Langlands.Tori.gmRealPoint_appTop_eq_eval (1 : ℝˣ) b
-  rw [← hpoint, Over.comp_left, Scheme.Hom.comp_appTop] at he
-  exact he.trans (by simp [b, LaurentPolynomial.eval₂_T])
-
+  let : IsCommMonObj (𝔾ₘ R).X :=
+    (Langlands.Tori.isSplitTorus_splitTorus ℝ (FGModuleCat.of ℤ ℤ)).isCommMonObj
+  exact congrArg Units.val (characterRealUnit_trivial (Grp.mk (T.asOver (Spec R))) t)
 
 /-- The map on dual numbers induced by an algebra homomorphism and sending
 the infinitesimal generator to `r` times the target infinitesimal generator.
@@ -177,8 +166,7 @@ private theorem realPointTangent_lieAdjoint_dualNumber
 
 section ComplexTangent
 
-local instance complexTangentCoordinateAlgebra : Algebra ℝ Γ(G, ⊤) :=
-  AlgHomPointsPresheaf.gammaAlgebra R (G.asOver (Spec R))
+attribute [local instance] atlasCoordinateAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem eq_realTangent_of_evaluation

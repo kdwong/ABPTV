@@ -1,6 +1,5 @@
 import Mathlib.RepresentationTheory.Maschke
 import Mathlib.RepresentationTheory.Intertwining
-import Mathlib.LinearAlgebra.Projection
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic
 

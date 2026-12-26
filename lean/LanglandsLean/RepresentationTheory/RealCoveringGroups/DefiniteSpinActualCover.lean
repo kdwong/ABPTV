@@ -13,10 +13,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Langlands.RealCoveringGroups
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable {J : Type} [Fintype J] [DecidableEq J]
 local notation "SO" => Matrix.specialOrthogonalGroup J ℝ
@@ -25,8 +23,6 @@ local notation "Q" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)
 variable
   [TopologicalSpace (CliffordAlgebra (QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)))]
   [IsModuleTopology ℝ (CliffordAlgebra (QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)))]
-
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 /-- In definite dimension at least two, the actual Clifford group is a
 connected compact double cover of the special orthogonal group. -/

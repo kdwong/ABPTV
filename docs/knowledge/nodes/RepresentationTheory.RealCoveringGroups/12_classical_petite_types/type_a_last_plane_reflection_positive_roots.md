@@ -2,20 +2,12 @@
 id: unitary_shimura.type_a_last_plane_reflection_positive_roots
 title: Positive paired root matrices under the final-plane reflection
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.type_a_isotropic_plane_reflection
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAIsotropicPlaneReflection
-  declarations:
-  - Langlands.RealCoveringGroups.typeALastPlaneSwap_positive_or_zero
-verification:
-  alignment: pending
 ---
 
 # Positive paired root matrices under the final-plane reflection
@@ -35,3 +27,5 @@ has the same strict order after applying $\sigma$. Comparisons
 between two fixed labels are unchanged. If both labels are
 transposed, positivity gives $x=r^+$ and $y=r^-$. Then
 $\bar y=x$ and $\bar x=y$, so $Q_{xy}=0$. $\square$
+
+The earlier Lean edition contains the proof in [`TypeAIsotropicPlaneReflection.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAIsotropicPlaneReflection.lean#L129).

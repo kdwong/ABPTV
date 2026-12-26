@@ -1,8 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedPseudosphericalAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualAssociatedLatticeImage
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualRationalCorootLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalEndpointCommutatorAssembly
@@ -67,28 +65,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev originalAssociatedCharacterOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev originalAssociatedCharacterGrp := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev originalAssociatedCharacterTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev originalAssociatedCharacterSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev originalAssociatedCharacterChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
-abbrev originalAssociatedCharacterLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev originalAssociatedCharacterT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] originalAssociatedCharacterOver originalAssociatedCharacterGrp
-  originalAssociatedCharacterTopology originalAssociatedCharacterSmooth
-  originalAssociatedCharacterChartedSpace originalAssociatedCharacterLieGroup
-  originalAssociatedCharacterT2Space
-local instance originalAssociatedCharacterAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 variable (P : Subobject G)
 local notation "T[" Q "]" => (Q : Grp (Over (Spec R)))
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-local instance originalAssociatedCharacterFiniteDimensional : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
   (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (S ⟶ G.X))
@@ -124,10 +109,7 @@ private def originalAssociatedCartanCommGroup : CommGroup M :=
     mul_comm := fun u v ↦ Subtype.ext
       (commute_of_mem_splitCartan G P hT θ B hA ⟨u, u.property.1⟩ ⟨v, v.property.1⟩).eq }
 
-local instance associatedCharacterLatticeFree {V : Type*} [AddCommGroup V] [Module ℚ V]
-    (L : Submodule ℤ V) [Module.Finite ℤ L] : Module.Free ℤ L := by
-  let : IsAddTorsionFree V := IsAddTorsionFree.of_module_rat V
-  exact Module.free_of_finite_type_torsion_free'
+attribute [local instance] latticeFree
 
 include hA in
 set_option backward.isDefEq.respectTransparency false in
@@ -421,7 +403,6 @@ private theorem original_associated_compact_characters_of_lattice
       fun h ↦ associated_compactCartan_transpose_retained_iff p hps m (hall h) (fun i ↦ hsq (m i)),
       htriv, hquot, hact⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem retained_lattice_scaling_injective_and_coroot
     {I X Y : Type} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Module ℚ Y]
@@ -553,62 +534,71 @@ private theorem original_associated_character_branches_of_lattice
     exact assemble d' ψ hs.1 hψ (fun i ↦ relativeRootLength Q long i = 1)
       hs.2.1 hs.2.2 hp
 
+section RootFamily
 
-include ϑ hϑ hθ hA hc hC in
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 5000000 in
-set_option synthInstance.maxHeartbeats 40000 in
-open scoped Classical IsMulCommutative MonoidAlgebra commutatorElement in
-set_option Elab.async false in
-set_option linter.all false in
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 40000
+open scoped Classical IsMulCommutative MonoidAlgebra commutatorElement
+set_option Elab.async false
+set_option linter.all false
+
+variable
+  (hG : IsGeometricallyAlmostSimple ℝ ℂ G)
+  (nA nK : ℕ)
+  [cA : ChartedSpace (Fin nA → ℝ) (borelThetaIntersection θ B)]
+  [cK : ChartedSpace (Fin nK → ℝ) (C.preimage (cartanFixedSubgroup θ))]
+  [hLA : LieGroup 𝓘(ℝ, Fin nA → ℝ) ∞ (borelThetaIntersection θ B)]
+  [hLK : LieGroup 𝓘(ℝ, Fin nK → ℝ) ∞ (C.preimage (cartanFixedSubgroup θ))]
+  [hcomp : CompactSpace (C.preimage (cartanFixedSubgroup θ))]
+  (a : LieSubalgebra ℝ (GroupLieAlgebra (Chart G) (S ⟶ G.X))) [ha : a.IsCartanSubalgebra]
+  [hrad : HasCentralRadical ℝ (GroupLieAlgebra (Chart G) (S ⟶ G.X))]
+  (hs : ContMDiff (Chart G) (Chart G) ∞ θ)
+  (hsi : ContMDiff (Chart G) (Chart G) ∞ θ.symm)
+  (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ (GroupLieAlgebra (Chart G) (S ⟶ G.X)))
+  (rot : a.root → ℝ → (C.preimage (cartanFixedSubgroup θ)))
+  (χ : a.root → CharacterGroup R T[P]) (c : a.root → CocharacterGroup R T[P])
+  (f : a.root → RealCoveringGroup.RealSL 2 →* (S ⟶ G.X))
+  (F : a.root → (Sl2UniversalCover ⧸ sl2FourPiSubgroup) →* E)
+  (hR : IsNormalizedRootFamily (IG := Chart G) (IK := 𝓘(ℝ, Fin nK → ℝ))
+    (IA := 𝓘(ℝ, Fin nA → ℝ)) C B (cartanFixedSubgroup θ) (compactCartanIntersection θ B) θ hs hsi a φ rot)
+  (hχ : let : P.arrow.hom.hom.left.IsOver (Spec R) := ⟨Over.w P.arrow.hom.hom⟩
+    ∀ α, χ α ≠ (0 : T[P] ⟶ 𝔾ₘ R) ∧
+      IsAlgebraicAdjointWeight G.X.left (T[P]).X.left P.arrow.hom.hom.left (χ α) (φ α sl2E))
+  (hdc : ∀ α, @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ) (Chart G) (cocharacterRealMap (c α ≫ P.arrow))
+    (1 : ℝˣ) (1 : ℝ)) (φ α sl2H))
+  (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ (f α))
+  (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
+    @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) (f α) 1 X)
+      (φ α (sl2TangentLieEquiv X)))
+  (hF : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, W) ∞ (F α))
+  (hd : ∀ α, C.proj.comp (F α) = (f α).comp sl2DoubleCover.proj)
+  (hi : ContMDiff 𝓘(ℝ, Fin nK → ℝ) (Chart G) ∞ (C.proj.comp (C.preimage (cartanFixedSubgroup θ)).subtype))
+  (hneg : ∀ x : a, mulAutDifferential θ hs hsi (x : (GroupLieAlgebra (Chart G) (S ⟶ G.X))) =
+    -(x : (GroupLieAlgebra (Chart G) (S ⟶ G.X))))
+  (hrest :
+    let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
+    let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
+    let : Smooth (T[P]).X.hom := hT.smooth
+    let metaplectic α := IsMetaplecticRankOneMap (IS := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, W))
+      sl2DoubleCover (F α)
+    let := hR.2.2.2.2.1
+    let := (letI := hrad; isSimple_realLie_of_geometricallyAlmostSimple G hG)
+    let Q := IsKilling.rootSystem a
+    let form := Q.posRootForm ℤ
+    (Q.IsNotG2 → ∀ α, metaplectic α ↔ ∀ β, form.rootLength β ≤ form.rootLength α) ∧
+    (Q.IsG2 → ∀ α, metaplectic α) ∧
+    ∃ eA : GroupLieAlgebra (Chart T[P]) (S ⟶ (T[P]).X) ≃ₗ[ℝ] a,
+      (∀ v, (eA v : (GroupLieAlgebra (Chart G) (S ⟶ G.X))) = LieGroups.homLieDifferential
+        (I := Chart T[P]) (J := Chart G)
+        (show (S ⟶ (T[P]).X) →* (S ⟶ G.X) from ((yonedaGrp.map P.arrow).app (op S)).hom) v) ∧
+      (∀ α v, characterTangentFunctional T[P] (χ α) v = α.1 (eA v)) ∧
+      (∀ α, eA (mfderiv 𝓘(ℝ, ℝ) (Chart T[P]) (cocharacterRealMap (c α))
+        (1 : ℝˣ) (1 : ℝ)) = IsKilling.coroot α.1) ∧
+      Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤)
+include ϑ hϑ hθ hA hc hC hcomp hχ hdc hf hdf hF hd hi hneg hrest
+
 private theorem original_associated_cartan_cases_of_fixed_lift
-    (hG : IsGeometricallyAlmostSimple ℝ ℂ G)
-    (nA nK : ℕ)
-    [cA : ChartedSpace (Fin nA → ℝ) A] [cK : ChartedSpace (Fin nK → ℝ) Kt]
-    [hLA : LieGroup 𝓘(ℝ, Fin nA → ℝ) ∞ A]
-    [hLK : LieGroup 𝓘(ℝ, Fin nK → ℝ) ∞ Kt] [hcomp : CompactSpace Kt]
-    (a : LieSubalgebra ℝ 𝔤) [ha : a.IsCartanSubalgebra] [hrad : HasCentralRadical ℝ 𝔤]
-    (hs : ContMDiff (Chart G) (Chart G) ∞ θ)
-    (hsi : ContMDiff (Chart G) (Chart G) ∞ θ.symm)
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤) (rot : a.root → ℝ → Kt)
-    (χ : a.root → CharacterGroup R T[P]) (c : a.root → CocharacterGroup R T[P])
-    (f : a.root → RealCoveringGroup.RealSL 2 →* (S ⟶ G.X))
-    (F : a.root → (Sl2UniversalCover ⧸ sl2FourPiSubgroup) →* E)
-    (hR : IsNormalizedRootFamily (IG := Chart G) (IK := 𝓘(ℝ, Fin nK → ℝ))
-      (IA := 𝓘(ℝ, Fin nA → ℝ)) C B K M θ hs hsi a φ rot)
-    (hχ : let : P.arrow.hom.hom.left.IsOver (Spec R) := ⟨Over.w P.arrow.hom.hom⟩
-      ∀ α, χ α ≠ (0 : T[P] ⟶ 𝔾ₘ R) ∧
-        IsAlgebraicAdjointWeight G.X.left (T[P]).X.left P.arrow.hom.hom.left (χ α) (φ α sl2E))
-    (hdc : ∀ α, @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ) (Chart G) (cocharacterRealMap (c α ≫ P.arrow))
-      (1 : ℝˣ) (1 : ℝ)) (φ α sl2H))
-    (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ (f α))
-    (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) (f α) 1 X)
-        (φ α (sl2TangentLieEquiv X)))
-    (hF : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, W) ∞ (F α))
-    (hd : ∀ α, C.proj.comp (F α) = (f α).comp sl2DoubleCover.proj)
-    (hi : ContMDiff 𝓘(ℝ, Fin nK → ℝ) (Chart G) ∞ (C.proj.comp (Kt).subtype))
-    (hneg : ∀ x : a, mulAutDifferential θ hs hsi (x : 𝔤) = -(x : 𝔤))
-    (hrest :
-      let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
-      let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
-      let : Smooth (T[P]).X.hom := hT.smooth
-      let metaplectic α := IsMetaplecticRankOneMap (IS := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, W))
-        sl2DoubleCover (F α)
-      let := hR.2.2.2.2.1
-      let := (letI := hrad; isSimple_realLie_of_geometricallyAlmostSimple G hG)
-      let Q := IsKilling.rootSystem a
-      let form := Q.posRootForm ℤ
-      (Q.IsNotG2 → ∀ α, metaplectic α ↔ ∀ β, form.rootLength β ≤ form.rootLength α) ∧
-      (Q.IsG2 → ∀ α, metaplectic α) ∧
-      ∃ eA : GroupLieAlgebra (Chart T[P]) (S ⟶ (T[P]).X) ≃ₗ[ℝ] a,
-        (∀ v, (eA v : 𝔤) = LieGroups.homLieDifferential
-          (I := Chart T[P]) (J := Chart G)
-          (show (S ⟶ (T[P]).X) →* (S ⟶ G.X) from ((yonedaGrp.map P.arrow).app (op S)).hom) v) ∧
-        (∀ α v, characterTangentFunctional T[P] (χ α) v = α.1 (eA v)) ∧
-        (∀ α, eA (mfderiv 𝓘(ℝ, ℝ) (Chart T[P]) (cocharacterRealMap (c α))
-          (1 : ℝˣ) (1 : ℝ)) = IsKilling.coroot α.1) ∧
-        Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤)
     [IsCommMonObj (T[P]).X]
     (long : a.root)
     (hmax :
@@ -678,15 +668,8 @@ private theorem original_associated_cartan_cases_of_fixed_lift
           i (c i) (hdc i) (f i) (hf i) (hdf i)
         exact h₀.trans (congrArg (fun u : CocharacterGroup R T[P] ↦
           J (cocharacterRealMap u (-1))) he.symm)
-    have hmeta (i : a.root) : isMeta i ↔ ¬ (2 : ℤ) ∣ t i := by
-      as_zeta_aux_lemma =>
-        apply metaplectic_iff_odd_reciprocal_of_root_criterion Q Qr (Equiv.refl _)
-          (fun i j ↦ (rationalRootPairing_pairingIn Qr i j).symm) long i hmax (t i) (ht i)
-        by_cases h : Qr.IsG2
-        · exact ⟨fun _ ↦ Or.inl h, fun _ ↦ hG2 h i⟩
-        · have hn := Qr.not_isG2_iff_isNotG2.mp h
-          exact ⟨fun hm ↦ Or.inr ((hnotG2 hn i).mp hm),
-            fun hm ↦ (hnotG2 hn i).mpr (hm.resolve_left h)⟩
+    have hmeta := metaplectic_iff_odd_of_root_cases Q Qr (Equiv.refl _)
+      (fun i j ↦ (rationalRootPairing_pairingIn Qr i j).symm) long hmax t ht isMeta hnotG2 hG2
     have hcomm (i j : a.root) : ⁅prescribedRootElements hR i, prescribedRootElements hR j⁆ =
         if isMeta i ∧ isMeta j then p₀.z ^ Q.pairingIn ℤ i j else 1 := by
       as_zeta_aux_lemma =>
@@ -775,62 +758,7 @@ private theorem original_associated_cartan_cases_of_fixed_lift
           a Q long hmax t ht κ assemble
     exact hbranches
 
-
-include ϑ hϑ hθ hA hc hC in
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 5000000 in
-set_option synthInstance.maxHeartbeats 40000 in
-open scoped Classical IsMulCommutative MonoidAlgebra commutatorElement in
-set_option Elab.async false in
-set_option linter.all false in
-private theorem original_associated_cartan_characters_of_root_family
-    (hG : IsGeometricallyAlmostSimple ℝ ℂ G)
-    (nA nK : ℕ)
-    [cA : ChartedSpace (Fin nA → ℝ) A] [cK : ChartedSpace (Fin nK → ℝ) Kt]
-    [hLA : LieGroup 𝓘(ℝ, Fin nA → ℝ) ∞ A]
-    [hLK : LieGroup 𝓘(ℝ, Fin nK → ℝ) ∞ Kt] [hcomp : CompactSpace Kt]
-    (a : LieSubalgebra ℝ 𝔤) [ha : a.IsCartanSubalgebra] [hrad : HasCentralRadical ℝ 𝔤]
-    (hs : ContMDiff (Chart G) (Chart G) ∞ θ)
-    (hsi : ContMDiff (Chart G) (Chart G) ∞ θ.symm)
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤) (rot : a.root → ℝ → Kt)
-    (χ : a.root → CharacterGroup R T[P]) (c : a.root → CocharacterGroup R T[P])
-    (f : a.root → RealCoveringGroup.RealSL 2 →* (S ⟶ G.X))
-    (F : a.root → (Sl2UniversalCover ⧸ sl2FourPiSubgroup) →* E)
-    (hR : IsNormalizedRootFamily (IG := Chart G) (IK := 𝓘(ℝ, Fin nK → ℝ))
-      (IA := 𝓘(ℝ, Fin nA → ℝ)) C B K M θ hs hsi a φ rot)
-    (hχ : let : P.arrow.hom.hom.left.IsOver (Spec R) := ⟨Over.w P.arrow.hom.hom⟩
-      ∀ α, χ α ≠ (0 : T[P] ⟶ 𝔾ₘ R) ∧
-        IsAlgebraicAdjointWeight G.X.left (T[P]).X.left P.arrow.hom.hom.left (χ α) (φ α sl2E))
-    (hdc : ∀ α, @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ) (Chart G) (cocharacterRealMap (c α ≫ P.arrow))
-      (1 : ℝˣ) (1 : ℝ)) (φ α sl2H))
-    (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ (f α))
-    (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      @Eq (Model G) (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) (f α) 1 X)
-        (φ α (sl2TangentLieEquiv X)))
-    (hF : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, W) ∞ (F α))
-    (hd : ∀ α, C.proj.comp (F α) = (f α).comp sl2DoubleCover.proj)
-    (hi : ContMDiff 𝓘(ℝ, Fin nK → ℝ) (Chart G) ∞ (C.proj.comp (Kt).subtype))
-    (hneg : ∀ x : a, mulAutDifferential θ hs hsi (x : 𝔤) = -(x : 𝔤))
-    (hrest :
-      let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
-      let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
-      let : Smooth (T[P]).X.hom := hT.smooth
-      let metaplectic α := IsMetaplecticRankOneMap (IS := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, W))
-        sl2DoubleCover (F α)
-      let := hR.2.2.2.2.1
-      let := (letI := hrad; isSimple_realLie_of_geometricallyAlmostSimple G hG)
-      let Q := IsKilling.rootSystem a
-      let form := Q.posRootForm ℤ
-      (Q.IsNotG2 → ∀ α, metaplectic α ↔ ∀ β, form.rootLength β ≤ form.rootLength α) ∧
-      (Q.IsG2 → ∀ α, metaplectic α) ∧
-      ∃ eA : GroupLieAlgebra (Chart T[P]) (S ⟶ (T[P]).X) ≃ₗ[ℝ] a,
-        (∀ v, (eA v : 𝔤) = LieGroups.homLieDifferential
-          (I := Chart T[P]) (J := Chart G)
-          (show (S ⟶ (T[P]).X) →* (S ⟶ G.X) from ((yonedaGrp.map P.arrow).app (op S)).hom) v) ∧
-        (∀ α v, characterTangentFunctional T[P] (χ α) v = α.1 (eA v)) ∧
-        (∀ α, eA (mfderiv 𝓘(ℝ, ℝ) (Chart T[P]) (cocharacterRealMap (c α))
-          (1 : ℝˣ) (1 : ℝ)) = IsKilling.coroot α.1) ∧
-        Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤) :
+private theorem original_associated_cartan_characters_of_root_family :
     let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
     let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
     let : Smooth (T[P]).X.hom := hT.smooth
@@ -911,6 +839,7 @@ private theorem original_associated_cartan_characters_of_root_family
     as_zeta_aux_lemma =>
       exact ⟨long, hmax, hred, hirr, κ, hκorig, hbranches⟩
 
+end RootFamily
 
 include ϑ hϑ hθ hA hc hC in
 set_option backward.isDefEq.respectTransparency false in

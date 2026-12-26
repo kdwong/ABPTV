@@ -22,10 +22,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactExtension
   declarations:
   - Langlands.RealCoveringGroups.prescribedRootElements_generate_of_projected_generate
-  - Langlands.RealCoveringGroups.exists_pseudospherical_compact_extension_of_commuting_rotations
-  - Langlands.RealCoveringGroups.exists_pseudospherical_compact_extension_of_stronglyOrthogonal_roots
   - Langlands.RealCoveringGroups.exists_pseudospherical_compact_extension_of_nongenuine
-  - Langlands.RealCoveringGroups.existsUnique_pseudospherical_compact_extension_of_infinitesimal_action
 verification:
   alignment: pending
 ---
@@ -138,3 +135,5 @@ give period $4\pi$ for the lifted rotations. The
 [[node:unitary_shimura.compact_rotation_generation|uniqueness theorem]]
 then identifies any two smooth extensions of level at most $1/2$.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_conditional_compact_extension.md) includes supplementary proofs for this entry.

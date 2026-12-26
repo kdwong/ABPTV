@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedPBW
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
-import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.LeadingTerm
 
 /-!
 # Central lifts of relative PBW symbols
@@ -208,38 +207,5 @@ theorem symmetrization_lifts_induced_symbol
   have he : P.mkQ ⟨f v, hf v⟩ = P.mkQ ⟨S b • j v, hv⟩ := (hfb v).symm.trans hz
   have he' : P.mkQ (⟨f v, hf v⟩ - ⟨S b • j v, hv⟩) = 0 := by rw [map_sub, he, sub_self]
   exact (Submodule.Quotient.mk_eq_zero P).mp he'
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1300000 in
-/-- A leading term coming from an adjoint-invariant symmetric tensor
-is the leading term of a central operator on the inducing space.
-
-Blueprint: unitary_shimura.distinguished_factor
--/
-theorem exists_central_lift_of_invariant_induced_symbol
-    (k : LieSubalgebra ℂ g) (d : k →ₗ⁅ℂ⁆ Module.End ℂ V)
-    (p : Submodule ℂ g) (π : g →ₗ[ℂ] p) (hπ : ∀ X : g, X - (π X : g) ∈ k)
-    (n : ℕ) (A : Sym[ℂ]^n g →ₗ[ℂ] Sym[ℂ]^n p)
-    (hA : ∀ x : Fin n → g, A (SymmetricPower.tprod ℂ x) = SymmetricPower.tprod ℂ (π ∘ x))
-    (b : Sym[ℂ]^n g)
-    (hb : ∀ X : g, ∃ D : Sym[ℂ]^n g →ₗ[ℂ] Sym[ℂ]^n g,
-      (∀ x : Fin n → g, D (SymmetricPower.tprod ℂ x) =
-        ∑ i : Fin n, SymmetricPower.tprod ℂ (Function.update x i ⁅X, x i⁆)) ∧ D b = 0) :
-    let E := compactLieInducedModule k d
-    let F := compactLieInducedFiltration k d n
-    let P := (compactLieInducedFiltrationPrevious k d n).comap F.subtype
-    let j := compactLieInducedGenerator k d
-    let word (x : Fin n → p) := ((List.ofFn (p.subtype ∘ x)).map ⇑ι).prod
-    ∀ (T : Sym[ℂ]^n p ⊗[ℂ] V →ₗ[ℂ] F ⧸ P),
-      (∀ x v, ∃ hx : word x • j v ∈ F,
-        T (SymmetricPower.tprod ℂ x ⊗ₜ[ℂ] v) = P.mkQ ⟨word x • j v, hx⟩) →
-      ∀ (f : V → E) (hf : ∀ v, f v ∈ F),
-        (∀ v, T (A b ⊗ₜ[ℂ] v) = P.mkQ ⟨f v, hf v⟩) →
-        ∃ z : Subalgebra.center ℂ U, ∀ v,
-          f v - (z : U) • j v ∈ compactLieInducedFiltrationPrevious k d n := by
-  intro E F P j word T hT f hf hfb
-  obtain ⟨S, hS, hdeg, hlead⟩ := exists_enveloping_symmetrization (g := g) n
-  let z : Subalgebra.center ℂ U := ⟨S b, enveloping_symmetrization_mem_center n b S hS hb⟩
-  exact ⟨z, symmetrization_lifts_induced_symbol k d p π hπ n A hA b S hdeg hlead T hT f hf hfb⟩
 
 end Langlands.RealCoveringGroups

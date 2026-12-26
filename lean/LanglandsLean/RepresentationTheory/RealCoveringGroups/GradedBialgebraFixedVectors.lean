@@ -1,8 +1,7 @@
 import LanglandsLean.AlgebraicGeometry.Comodule
 import Mathlib.Data.Real.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.TensorProduct.Associator
-import Mathlib.LinearAlgebra.TensorProduct.Basis
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.RingTheory.Bialgebra.Hom
 
 noncomputable section

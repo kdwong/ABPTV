@@ -4,10 +4,7 @@ import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.RingTheory.DualNumber
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.Unramified.LocalStructure
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
@@ -409,7 +406,7 @@ variable (G : Scheme) [G.Over (Spec (.of ℝ))]
 local instance : Algebra ℝ Γ(G, ⊤) :=
   AlgHomPointsPresheaf.gammaAlgebra (.of ℝ) (Scheme.asOver G (Spec (.of ℝ)))
 
-local instance : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
+attribute [local instance] realPointsTopology
 
 omit [GrpObj (Scheme.asOver G (Spec (.of ℝ)))] in
 /-- The coordinate algebra of a smooth affine real scheme is smooth over the reals. -/
@@ -679,20 +676,6 @@ theorem exists_realPointChart_with_tangentCoordinates [Smooth (G ↘ Spec (.of �
   obtain ⟨e, a, m, he, hnonzero, hfrac, han, hExt⟩ :=
     exists_realPointChart_of_standardEtale G b P p (fun hb' ↦ hb hb')
   exact ⟨n, e, b, a, m, he, hnonzero, hfrac, han, hExt⟩
-
-/-- For a smooth affine real algebraic group, every real point has a chart for the
-regular-function topology. On its source the chart coordinates are fractions of regular
-functions with nonvanishing denominators. In the inverse chart every regular function
-is real analytic. This is the local chart assertion of `unitary_shimura.real_points_lie_structure`.
--/
-theorem exists_realPointChart [Smooth (G ↘ Spec (.of ℝ))] (p : points ℝ G ℝ) :
-    ∃ (n : ℕ) (e : OpenPartialHomeomorph (points ℝ G ℝ) (Fin n → ℝ)) (b : Γ(G, ⊤)),
-      p ∈ e.source ∧ (∀ q ∈ e.source, realPointsEvaluation G q b ≠ 0) ∧
-      (∀ i, ∃ (a : Γ(G, ⊤)) (m : ℕ), EqOn (fun q ↦ e q i)
-        (fun q ↦ realPointsEvaluation G q a / realPointsEvaluation G q b ^ m) e.source) ∧
-      (∀ a : Γ(G, ⊤), AnalyticOnNhd ℝ (fun x ↦ realPointsEvaluation G (e.symm x) a) e.target) := by
-  obtain ⟨n, e, b, a, m, he, hb, hfrac, han, _⟩ := exists_realPointChart_with_tangentCoordinates G p
-  exact ⟨n, e, b, he, hb, fun i ↦ ⟨a i, m i, hfrac i⟩, han⟩
 
 /-- A regular function on a smooth integral affine real group vanishing
 on a nonempty open set in the regular-function topology is zero.

@@ -37,23 +37,10 @@ def typeBSpinPairedRotation (e : U[m]) (f : U[n]) (b c : ℝ) (t : ℝ) : L × R
 
 local notation "γ" => typeBSpinPairedRotation CL CR hL hR
 
-@[simp] theorem typeBSpinPairedRotation_zero (e : U[m]) (f : U[n]) (b c : ℝ) :
-    γ e f b c 0 = 1 := by simp [typeBSpinPairedRotation]
-
 theorem typeBSpinPairedRotation_add (e : U[m]) (f : U[n]) (b c x y : ℝ) :
     γ e f b c (x + y) = γ e f b c x * γ e f b c y := by
   simp only [typeBSpinPairedRotation, mul_add, Prod.mk_mul_mk,
     typeACoveredCompactPlaneRotation_add]
-
-theorem contMDiff_typeBSpinPairedRotation (e : U[m]) (f : U[n]) (b c : ℝ) :
-    letI : ChartedSpace ↥S[m] L := typeACoveredCompactChartedSpace CL hL
-    letI : ChartedSpace ↥S[n] R := typeACoveredCompactChartedSpace CR hR
-    ContMDiff 𝓘(ℝ, ℝ) ((I[m]).prod I[n]) ∞ (γ e f b c) := by
-  letI : ChartedSpace ↥S[m] L := typeACoveredCompactChartedSpace CL hL
-  letI : ChartedSpace ↥S[n] R := typeACoveredCompactChartedSpace CR hR
-  exact ((contMDiff_typeACoveredCompactPlaneRotation CL hL e).comp
-    (contMDiff_const.mul contMDiff_id)).prodMk
-    ((contMDiff_typeACoveredCompactPlaneRotation CR hR f).comp (contMDiff_const.mul contMDiff_id))
 
 /-- A continuous rotation based at the identity is determined by its
 two projected orthogonal rotations. -/

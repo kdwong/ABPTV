@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
-import Mathlib.RepresentationTheory.Coinduced
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.Analysis.Complex.Polynomial.Basic
 

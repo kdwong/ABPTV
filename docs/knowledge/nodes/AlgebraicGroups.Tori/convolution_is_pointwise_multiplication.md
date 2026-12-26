@@ -12,15 +12,9 @@ uses:
 - affine_group_schemes.group_scheme_homomorphism
 - affine_group_schemes.coordinate_hopf_algebra_of_group_scheme
 - affine_group_schemes.hopf_spec_grpobj_via_yoneda
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
-  declarations:
-  - Langlands.Tori.convMul_apply_of_isGroupLikeElem
 verification:
   statement: accepted
   proof: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the statement given both for point groups of an arbitrary affine group scheme and for character groups, over an arbitrary base?"
@@ -79,3 +73,5 @@ the pointwise product \(\chi_1\chi_2\) is the composite
 exactly the convolution of the corresponding bialgebra maps. On
 group-like elements \(u_i = \chi_i(e^1)\), convolution evaluates to
 \(u_1 u_2\).
+
+The earlier edition records the related statements in [CharacterGroup.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean).

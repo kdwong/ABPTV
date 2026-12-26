@@ -23,6 +23,69 @@ generality:
 tags:
 - unitary-shimura
 - abptv
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualNormalizerMultiplicity
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerCorrespondence
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicContainment
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicEvaluation
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerIsotypic
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicity
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityMap
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorIrreducibility
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorUnit
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
+  declarations:
+    - Langlands.RealCoveringGroups.normalizerCartanIntersectionEquiv
+    - Langlands.RealCoveringGroups.finite_normalizerCartanDenominator
+    - Langlands.RealCoveringGroups.compactCartanNormalizerInclusion
+    - Langlands.RealCoveringGroups.compactNormalizerTypeRestriction
+    - Langlands.RealCoveringGroups.exists_injective_intertwiner_of_isotypic
+    - Langlands.RealCoveringGroups.multiplicityEvaluation
+    - Langlands.RealCoveringGroups.finrank_multiplicity_tensor_of_isotypic
+    - Langlands.RealCoveringGroups.isotypic_of_multiplicityEvaluation_surjective
+    - Langlands.RealCoveringGroups.multiplicityTensorUnit
+    - Langlands.RealCoveringGroups.multiplicityTensorUnit_injective
+    - Langlands.RealCoveringGroups.multiplicityEvaluation_tensor_surjective
+    - Langlands.RealCoveringGroups.multiplicityTensorUnit_bijective
+    - Langlands.RealCoveringGroups.normalizerTensorTypeEmbedding
+    - Langlands.RealCoveringGroups.normalizerTensorTypeEmbedding_injective
+    - Langlands.RealCoveringGroups.normalizerTensor_contains
+    - Langlands.RealCoveringGroups.normalizerMultiplicity_irreducible_of_contains
+    - Langlands.RealCoveringGroups.normalizerTensorEquiv
+    - Langlands.RealCoveringGroups.normalizerTensor_equiv_iff
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluation_hom_tensor
+    - Langlands.RealCoveringGroups.normalizerRestriction_isIsotypic_of_contains
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluation_bijective
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluationEquiv
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluationEquiv_of_finite
+    - Langlands.RealCoveringGroups.NormalizerMultiplicity
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEquivHom
+    - Langlands.RealCoveringGroups.normalizerMultiplicityRepresentation
+    - Langlands.RealCoveringGroups.normalizerMultiplicityRepresentation_apply
+    - Langlands.RealCoveringGroups.normalizerTensorRepresentation
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluation
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluationIntertwiner
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluation_surjective
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEvaluation_surjective_of_contains
+    - Langlands.RealCoveringGroups.normalizerMultiplicityMapLinear
+    - Langlands.RealCoveringGroups.normalizerMultiplicityMap
+    - Langlands.RealCoveringGroups.normalizerMultiplicityMap_injective
+    - Langlands.RealCoveringGroups.normalizerMultiplicityEquiv
+    - Langlands.RealCoveringGroups.subrepresentationTensorInclusion
+    - Langlands.RealCoveringGroups.irreducible_left_of_tensor
+    - Langlands.RealCoveringGroups.normalizerTensorRepresentation_irreducible
+    - Langlands.RealCoveringGroups.quotient_irreducible_of_normalizerTensor
+    - Langlands.RealCoveringGroups.normalizerTensorRepresentation_irreducible_iff
+    - Langlands.RealCoveringGroups.normalizerTensorRepresentation_restrict
+    - Langlands.RealCoveringGroups.normalizerTensorUnit
+    - Langlands.RealCoveringGroups.normalizerTensorUnitIntertwiner
+    - Langlands.RealCoveringGroups.normalizerTensorUnit_bijective
+    - Langlands.RealCoveringGroups.normalizerTensorUnitEquiv
+    - Langlands.RealCoveringGroups.subrepresentationCompSurjectiveOrderIso
+    - Langlands.RealCoveringGroups.irreducible_comp_surjective_iff
 ---
 
 # The Weyl Action on Compact Multiplicity Spaces
@@ -37,6 +100,9 @@ Use the [[node:unitary_shimura.notation|fixed group notation]]. Fix an irreducib
 1\longrightarrow\widetilde M\longrightarrow\widetilde M'
 \longrightarrow W\longrightarrow1.
 \]
+The [[lean:Langlands.RealCoveringGroups.finite_normalizerCartanDenominator|finiteness of the kernel]]
+follows from the finiteness of the intersection of the Cartan subgroup with
+$\widetilde K$ under the identification of this intersection with $\widetilde M$.
 
 **Definition.** For a finite-dimensional complex representation
 \((\mu,V_\mu)\) of \(\widetilde K\), its \(\widetilde\delta\)-multiplicity space is

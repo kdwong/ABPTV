@@ -96,8 +96,7 @@ Its restriction to the nonlinear complementary-series set is therefore
 an injection into the stated linear complementary-series set.
 \(\square\)
 
-The Lean statement proves the displayed pointwise implication using Theorem
-13.24 and the admitted forward reduction of Section 8. The injectivity of the
+The Lean statement proves the displayed pointwise implication using [[node:unitary_shimura.classical_real_inclusion|Theorem 13.24]] and the admitted forward reduction of Section 8. The injectivity of the
 Cartan transpose is `parameterComparison_injective`.
 
 ## Remarks

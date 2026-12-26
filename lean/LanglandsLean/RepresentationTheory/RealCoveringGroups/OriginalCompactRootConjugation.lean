@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LieGroups.HomomorphismLieAlgebra
 import Mathlib.Tactic
 
 /-!

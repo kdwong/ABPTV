@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicCoordinates
-import Mathlib.LinearAlgebra.Matrix.Reindex
 
 /-! # Reindexing orthogonal Lie algebras in paired coordinates
 
@@ -58,11 +57,6 @@ private def matrixLieReindex (e : J ≃ L)
       change f (f.symm X) ∈ Q
       rwa [f.apply_symm_apply]
   exact (P.equivMapOfInjective f.toLieHom f.injective).trans (LieEquiv.ofEq _ _ he)
-
-private theorem matrixLieReindex_apply (e : J ≃ L)
-    (P : LieSubalgebra ℂ (Matrix J J ℂ)) (Q : LieSubalgebra ℂ (Matrix L L ℂ))
-    (h : ∀ X, Matrix.reindex e e X ∈ Q ↔ X ∈ P) (X : P) :
-    (matrixLieReindex e P Q h X : Matrix L L ℂ) = Matrix.reindex e e (X : Matrix J J ℂ) := rfl
 
 /-- The complex orthogonal matrix Lie algebra and the Lie algebra of a
 paired form are preserved by reindexing the coordinates. A comparison

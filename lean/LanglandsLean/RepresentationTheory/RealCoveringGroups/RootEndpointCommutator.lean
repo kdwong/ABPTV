@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Algebra.Ring.Int.Parity
 
 /-!
 # The commutator of prescribed root endpoints

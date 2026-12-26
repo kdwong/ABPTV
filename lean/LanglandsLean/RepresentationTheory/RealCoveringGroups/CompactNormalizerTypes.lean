@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
 
 /-! # The irreducible correspondence for the compact normalizer
@@ -44,9 +43,6 @@ Blueprint: unitary_shimura.normalizer_type_correspondence
 def NormalizerType (δ : Representation ℂ ↥M F) :=
   Quotient (isIsomorphicSetoid (normalizerRepresentationsContaining δ).FullSubcategory)
 
-private def denominatorEquiv : D ≃* ↥M :=
-  (normalizerCartanIntersectionEquiv A K).trans (MulEquiv.subgroupCongr (inf_comm K A))
-
 variable {δ : Representation ℂ ↥(A ⊓ K) F} {μ₀ : Representation ℂ K F}
   (hδ : μ₀.comp (Subgroup.inclusion (inf_le_right : A ⊓ K ≤ K)) = δ)
 
@@ -58,23 +54,7 @@ Blueprint: unitary_shimura.normalizer_type_correspondence
 def compactNormalizerMultiplicityEquivHom {V : Type*} [AddCommGroup V] [Module ℂ V]
     (τ : Representation ℂ ↥N V) :
     NormalizerMultiplicity D (μN μ₀) τ ≃ₗ[ℂ] IntertwiningMap δ (τ.comp jM) :=
-  (normalizerMultiplicityEquivHom D (μN μ₀) τ).trans
-    { toFun := fun f ↦
-        { toLinearMap := f.toLinearMap
-          isIntertwining' := fun m ↦ by
-            rw [← hδ]
-            exact f.isIntertwining' ((denominatorEquiv (A := A) (K := K)).symm m) }
-      invFun := fun f ↦
-        { toLinearMap := f.toLinearMap
-          isIntertwining' := fun d ↦ by
-            let m := denominatorEquiv (A := A) (K := K) d
-            change f.toLinearMap ∘ₗ (μ₀.comp iM) m = (τ.comp jM) m ∘ₗ f.toLinearMap
-            rw [DFunLike.congr_fun hδ m]
-            exact f.isIntertwining' m }
-      left_inv := fun f ↦ by ext v; rfl
-      right_inv := fun f ↦ by ext v; rfl
-      map_add' := fun f g ↦ by ext v; rfl
-      map_smul' := fun c f ↦ by ext v; rfl }
+  compactDenominatorHom (A := A) (K := K) (μN μ₀) τ hδ rfl
 
 /-- The Weyl action on the covariant space of Cartan intertwiners. -/
 def compactNormalizerMultiplicityRepresentation {V : Type*} [AddCommGroup V] [Module ℂ V]
@@ -106,15 +86,12 @@ private def multiplicityEquiv {V : Type*} [AddCommGroup V] [Module ℂ V]
 include hδ in
 private theorem irreducible_denominator [IsIrreducible δ] :
     IsIrreducible ((μN μ₀).comp (Subgroup.subtype D)) := by
-  let d := denominatorEquiv (A := A) (K := K)
+  let d := compactDenominatorEquiv (A := A) (K := K)
   have h : (μN μ₀).comp (Subgroup.subtype D) = δ.comp d.toMonoidHom := by rw [← hδ]; rfl
   rw [h]
   exact (irreducible_comp_surjective_iff d.toMonoidHom d.surjective δ).mpr inferInstance
 
 variable [Finite ↥(A ⊓ K)] [FiniteDimensional ℂ F] [IsIrreducible δ]
-
-private theorem finite_denominator : Finite D :=
-  Finite.of_equiv ↥M (denominatorEquiv (A := A) (K := K)).symm.toEquiv
 
 /-- The evaluation map is an isomorphism of normalizer representations
 for every irreducible target whose restriction contains the given type.
@@ -126,7 +103,7 @@ def compactNormalizerEvaluationEquiv {V : Type*} [AddCommGroup V] [Module ℂ V]
     (f : IntertwiningMap δ (τ.comp jM)) (hf : Function.Injective f) :
     (normalizerTensorRepresentation D (μN μ₀)
       (compactNormalizerMultiplicityRepresentation hδ τ)).Equiv τ := by
-  let := finite_denominator (A := A) (K := K)
+  let := finite_normalizerCartanDenominator A K
   let := irreducible_denominator hδ
   let g := (compactNormalizerMultiplicityEquivHom hδ τ).symm f
   exact (normalizerTensorEquiv D (μN μ₀) (multiplicityEquiv hδ τ).symm).trans
@@ -145,7 +122,7 @@ theorem compactNormalizerEvaluationEquiv_tmul {V : Type*} [AddCommGroup V] [Modu
 
 private def tensorRepresentative (σ : FDRep ℂ W) (hσ : IsIrreducible σ.ρ) :
     (normalizerRepresentationsContaining δ).FullSubcategory := by
-  let := finite_denominator (A := A) (K := K)
+  let := finite_normalizerCartanDenominator A K
   let := irreducible_denominator hδ
   let := hσ
   let : Nontrivial (Representation.asModule σ.ρ) := IsSimpleModule.nontrivial ℂ[W] _
@@ -158,7 +135,7 @@ private def tensorRepresentative (σ : FDRep ℂ W) (hσ : IsIrreducible σ.ρ) 
 
 private def multiplicityType (τ : (normalizerRepresentationsContaining δ).FullSubcategory) :
     WeylType A K := by
-  let := finite_denominator (A := A) (K := K)
+  let := finite_normalizerCartanDenominator A K
   let := irreducible_denominator hδ
   let := τ.property.1
   let σ := compactNormalizerMultiplicityRepresentation hδ τ.obj.ρ
@@ -193,7 +170,7 @@ def compactNormalizerTypeEquiv : WeylType A K ≃ NormalizerType δ where
     intro σ
     induction σ using Quotient.ind with
     | _ σ =>
-      let := finite_denominator (A := A) (K := K)
+      let := finite_normalizerCartanDenominator A K
       let := irreducible_denominator hδ
       apply Quotient.sound
       exact ⟨ObjectProperty.isoMk _ (fdRepIsoOfRepresentationEquiv

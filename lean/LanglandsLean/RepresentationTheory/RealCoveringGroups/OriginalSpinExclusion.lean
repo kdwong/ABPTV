@@ -1,9 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinCliffordClosure
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinPathConnected
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixKilling
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointGraph
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicIsogenyCenter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinFamilyDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCenterBound
 
@@ -23,38 +21,21 @@ local notation "RP" G:arg => (specOver ℝ ℝ ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-abbrev spinComparisonOver := fun G ↦ @RealGroupPoints.over G
-abbrev spinComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
-abbrev spinComparisonTopology := fun G ↦ @RealGroupPoints.topology G
-abbrev spinComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
-attribute [local instance] spinComparisonOver spinComparisonGrp spinComparisonTopology
-  spinComparisonSmooth
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth
 
 local instance spinComparisonConnected (G : Grp (Over (Spec RR)))
     [h : GeometricallyConnected G.X.hom] :
     GeometricallyConnected (G.X.left ↘ Spec RR) := h
 
-local instance spinComparisonAlgebraic (G : Grp (Over (Spec RR)))
-    [IsAffine G.X.left] [Smooth G.X.hom] : IsAlgebraicGroup G.X.left (Spec RR) := by
-  let : IsAffineHom (G.X.left ↘ Spec RR) := isAffineHom_of_isAffine _
-  infer_instance
+attribute [local instance] originalCompactComponentsCharted originalCompactComponentsLieGroup
 
-abbrev spinComparisonCharts := fun G ↦ @RealGroupPoints.charts G
-abbrev spinComparisonLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
-attribute [local instance] spinComparisonCharts spinComparisonLieGroup
-
-
-local instance spinComparisonFinite (G : Grp (Over (Spec RR))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) :=
-  inferInstanceAs (FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ))
-
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "Q" r:arg => QuadraticMap.weightedSumSquares ℝ
   (Sum.elim (fun _ : Fin (r + 1) ↦ (1 : ℝ)) (fun _ : Fin r ↦ (-1 : ℝ)))
 
-local instance spinComparisonCliffordTopology {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (q : QuadraticForm ℝ V) : TopologicalSpace (CliffordAlgebra q) :=
-  moduleTopology ℝ (CliffordAlgebra q)
+attribute [local instance] spinCliffordTopology
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in
@@ -135,7 +116,7 @@ theorem nonempty_spinMulHomeomorph_of_hasCartanType_of_card_complexCenter_le
   let := hIso
   exact ⟨(realPointMulHomeomorphOfSchemeIso f).trans u⟩
 
-attribute [local instance] originalRealLieSimplicityAlgClosure
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in

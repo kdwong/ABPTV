@@ -50,14 +50,14 @@ theorem normalized_distinguished_globalCentralCharacter
   · intro w
     exact (DFunLike.congr_fun (DFunLike.congr_fun hμ (Subgroup.inclusion hZ z)) w).trans (hcentral z w)
   · intro v
-    let V : Type _ := P.toSubmodule
+    let V := ↥P.toSubmodule
     let ρ : Representation ℂ K V := P.toRepresentation
     let R : Subalgebra ℂ (Module.End ℂ V) := jointActionAlgebra ρ d
     let : Module R V := Subalgebra.moduleLeft R
     let : IsScalarTower ℂ R V := ⟨fun _ _ _ ↦ rfl⟩
     let κ : K →* R := jointActionCompactHom ρ d
     let h : HasDistinguishedTypeSubquotient (A := R) (V := V) κ μ := hJ
-    let Q : Type _ := h.constituent
+    let Q := h.constituent
     change algebraActionRepresentation (A := R) κ Q
       (Subgroup.inclusion (hZ.trans hMK) z) v = (centralChar z : ℂ) • v
     exact normalizedPrincipalSeries_jointAction_globalCenter 𝓘(ℝ, E)

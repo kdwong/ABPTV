@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import Mathlib.Tactic.Module
 
 /-!
 # Semisimple root normalization
@@ -397,11 +396,7 @@ variable {EG HG G EC HC C : Type*}
   [Group C] [TopologicalSpace C] [ChartedSpace HC C]
   [LieGroup IC ∞ C] [CompactSpace C]
 
-
-local instance semisimpleRootTangentFiniteDimensional :
-    FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   (a : LieSubalgebra ℝ (GroupLieAlgebra IG G))
@@ -419,43 +414,6 @@ theorem normalizedRootHom_H_eq_coroot
     (hφ : IsNormalizedRootHom (IC := IC) a i θ hθ hθi α φ) :
     φ sl2H = (IsKilling.coroot α.1 : GroupLieAlgebra IG G) :=
   cartan_root_hom_H_eq_coroot a (mulAutDifferential θ hθ hθi) ha α φ hφ.2.1 hφ.2.2.2.1 hφ.2.2.2.2.2
-
-/-- In the stated semisimple splitting setting, the compact generators of two existing normalized homomorphisms for the same actual root differ by at most sign.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem normalizedRootGenerator_eq_or_eq_neg
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    {α : a.root} {φ ψ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
-    (hφ : IsNormalizedRootHom (IC := IC) a i θ hθ hθi α φ)
-    (hψ : IsNormalizedRootHom (IC := IC) a i θ hθ hθi α ψ) :
-    normalizedRootGenerator ψ = normalizedRootGenerator φ ∨
-      normalizedRootGenerator ψ = -normalizedRootGenerator φ :=
-  cartan_root_generator_eq_or_eq_neg a (mulAutDifferential θ hθ hθi) ha α φ ψ hφ.2.1 hψ.2.1
-    hφ.2.2.2.1 hψ.2.2.2.1 hφ.2.2.2.2.2 hψ.2.2.2.2.2
-
-/-- An actual normalized rank-one homomorphism exists under the actual group Cartan condition, negation of the splitting Cartan, smoothness of the compact map, and equality of its actual differential range with the actual fixed Lie subalgebra.
-
-Blueprint: unitary_shimura.semisimple_root_normalization
--/
-theorem exists_normalizedRootHom
-    (hCartan : IsGroupCartanInvolution (I := IG) θ)
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    (hi : ContMDiff IC IG ∞ i)
-    (hRange : LinearMap.range (mfderiv IC IG i (1 : C)).toLinearMap =
-      (fixedLieSubalgebra (mulAutDifferential θ hθ hθi)).toSubmodule) (α : a.root) :
-    ∃ φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G,
-      IsNormalizedRootHom (IC := IC) a i θ hθ hθi α φ := by
-  obtain ⟨φ, hφ, hh, he, hτ⟩ :=
-    exists_cartan_root_sl2Hom a (mulAutDifferential θ hθ hθi)
-      ((isGroupCartanInvolution_iff θ hθ hθi).mp hCartan).2 ha α
-  refine ⟨φ, hi, hφ, ?_, he, ?_, hτ⟩
-  · rw [hh]
-    exact (IsKilling.coroot α.1).property
-  · rw [hRange]
-    apply (mem_fixedLieSubalgebra (L := GroupLieAlgebra IG G) _ _).mpr
-    simpa only [sl2NegativeTranspose_compactGenerator, normalizedRootGenerator] using
-      (hτ sl2CompactGenerator).symm
 
 end Groups
 

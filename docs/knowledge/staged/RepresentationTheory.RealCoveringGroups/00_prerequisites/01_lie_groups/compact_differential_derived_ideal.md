@@ -10,6 +10,17 @@ uses:
   - unitary_shimura.semisimple_root_normalization
   - unitary_shimura.ambient_cartan_root_normalization
   - root_data.derived_cartan
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactDifferentialDerivedIdeal
+  declarations:
+    - Langlands.RealCoveringGroups.neg_on_center_of_neg_on_cartan
+    - Langlands.RealCoveringGroups.fixedLieSubalgebra_le_derivedSeries_of_neg_on_center
+    - Langlands.RealCoveringGroups.exists_compact_differential_derived
+    - Langlands.RealCoveringGroups.fixedPart_centralizes_iff_mem_derivedCartan
+    - Langlands.RealCoveringGroups.killingForm_neg_on_fixed_of_reductive
+    - Langlands.RealCoveringGroups.centralizes_fixedPart_iff_mem_of_reductive_selfCentralizing_fixedPart
 verification: {}
 ---
 
@@ -80,5 +91,3 @@ central component commutes with the whole algebra, so centralizing
 component lying in \(\mathfrak b\cap\mathfrak d\). Every Cartan
 contains the center. The centralizer in the whole original algebra is
 therefore exactly \(\mathfrak b\). \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

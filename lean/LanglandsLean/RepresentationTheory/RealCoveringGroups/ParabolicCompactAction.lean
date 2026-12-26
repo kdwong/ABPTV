@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteDifferential
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # Smooth tensor products of finite-dimensional compact representations -/
 
@@ -12,11 +9,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance parabolicCompactActionModuleReal (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    Module ℝ X := Module.restrictScalars ℝ ℂ X
-
-local instance parabolicCompactActionScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X := IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section TensorProduct
 

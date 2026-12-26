@@ -20,6 +20,28 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
+/-- Multiplicity one of the trivial type supplies both a nonzero intertwiner
+and a nonzero invariant vector.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_type_and_fixed_vector_of_trivial_multiplicity_one
+    {H Z : Type*} [Group H] [AddCommGroup Z] [Module ℂ Z]
+    (π : Representation ℂ H Z)
+    (hmult : Module.finrank ℂ ((Representation.trivial ℂ H ℂ).IntertwiningMap π) = 1) :
+    ∃ f : (Representation.trivial ℂ H ℂ).IntertwiningMap π,
+      f ≠ 0 ∧ ∃ w : π.invariants, w ≠ 0 := by
+  let F := (Representation.trivial ℂ H ℂ).IntertwiningMap π
+  let typeNontrivial : Nontrivial F :=
+    Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hmult]; decide)
+  obtain ⟨f, hf⟩ := exists_ne (0 : F)
+  have hfix : Module.finrank ℂ π.invariants = 1 :=
+    (finrank_invariants_eq_finrank_intertwiningMap_trivial π).trans hmult
+  let fixedNontrivial : Nontrivial π.invariants :=
+    Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hfix]; decide)
+  obtain ⟨w, hw⟩ := exists_ne (0 : π.invariants)
+  exact ⟨f, hf, w, hw⟩
+
 section Comparison
 
 variable {K K' g h V W U : Type*} [Group K] [Group K']
@@ -30,12 +52,7 @@ variable {K K' g h V W U : Type*} [Group K] [Group K']
   (H : Subgroup K) (π : Representation ℂ K' W) (τ : h →ₗ⁅ℂ⁆ Module.End ℂ W)
   (q : H →* K') (t : g →ₗ⁅ℂ⁆ h) (μ : Representation ℂ K U)
 
-local instance distinguishedComparisonSourceAddCommGroup
-    (Q : Submodule (jointActionAlgebra ρ σ) V) : AddCommGroup Q :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ σ) Q
-local instance distinguishedComparisonTargetAddCommGroup
-    (Q : Submodule (jointActionAlgebra π τ) W) : AddCommGroup Q :=
-  Submodule.addCommGroup (R := jointActionAlgebra π τ) Q
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 local notation "A" => jointActionAlgebra ρ σ
 local notation "B" => jointActionAlgebra π τ
@@ -58,6 +75,7 @@ def HasDistinguishedSubquotientRestrictionComparison : Prop :=
       ∀ (X : g) (v : Q ⧸ N), e (jointActionModuleLieHom ρ σ (Q ⧸ N) X v) =
         jointActionModuleLieHom π τ (Q₀ ⧸ N₀) (t X) (e v)
 
+set_option maxHeartbeats 2600000 in
 /-- The ambient surjective intertwining equivalence gives the full
 quantified comparison with the original canonical target quotients.
 
@@ -78,9 +96,22 @@ theorem hasDistinguishedSubquotientRestrictionComparison_of_surjective_restricti
     (hdim : Module.finrank ℂ (Representation.invariants (ρ.comp H.subtype)) = 1)
     (hμ : ∀ (k : H) u, μ k u = u) :
     HasDistinguishedSubquotientRestrictionComparison ρ σ H π τ q t μ := by
-  intro Q N hQ f hf Q₀ N₀ hQ₀ w hw
-  exact exists_equiv_spherical_subquotient_of_surjective_restriction_equiv
-    ρ σ H π τ q hq t ht adj hcov eV heV hρ hdim μ hμ Q N hQ f hf Q₀ N₀ hQ₀ w hw
+  intro S T hS f hf P N hP wP hwP
+  have hD := hasDistinguishedJointTypeSubquotient_trivial_of_finrank_invariants_eq_one
+    (ρ.comp H.subtype) σ hρ hdim
+  obtain ⟨P₀, N₀, hP₀, hmult₀, _⟩ := id hD
+  let κ₀ := jointActionCompactHom (ρ.comp H.subtype) σ
+  obtain ⟨_, _, w₀, hw₀⟩ :=
+    exists_type_and_fixed_vector_of_trivial_multiplicity_one
+      (algebraActionRepresentation κ₀ (P₀ ⧸ N₀)) hmult₀
+  obtain ⟨e₁, he₁⟩ := exists_equiv_spherical_subquotient_restriction ρ σ H adj hcov hρ hdim
+    μ hμ S T hS f hf P₀ N₀ hP₀ w₀ hw₀
+  obtain ⟨e₂, he₂⟩ := exists_equiv_spherical_subquotients_of_surjective_comparison
+    (ρ.comp H.subtype) σ π τ q hq t ht eV heV hD P₀ N₀ hP₀ w₀ hw₀ P N hP wP hwP
+  refine ⟨e₁.trans e₂, fun X v ↦ ?_⟩
+  change e₂ (e₁ (jointActionModuleLieHom ρ σ (S ⧸ T) X v)) =
+    jointActionModuleLieHom π τ (P ⧸ N) (t X) (e₂ (e₁ v))
+  rw [he₁, he₂]
 
 end Comparison
 
@@ -105,10 +136,7 @@ theorem invariants_comp_eq_of_surjective (π : Representation ℂ K' W)
     exact hw k'
   · exact fun hw k ↦ hw (q k)
 
-local instance distinguishedSurjectiveTargetAddCommGroup
-    (π : Representation ℂ K' W) (τ : h →ₗ⁅ℂ⁆ Module.End ℂ W)
-    (Q : Submodule (jointActionAlgebra π τ) W) : AddCommGroup Q :=
-  Submodule.addCommGroup (R := jointActionAlgebra π τ) Q
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 set_option maxHeartbeats 1800000 in
 /-- A smooth locally finite surjective compact pullback with one-dimensional

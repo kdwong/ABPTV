@@ -36,7 +36,6 @@ local instance : NormedAddCommGroup (Matrix (Fin 2) (Fin 2) ℝ) :=
 local instance : NormedSpace ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
   inferInstanceAs (NormedSpace ℝ (Fin 2 → Fin 2 → ℝ))
 
-
 private def matrixCoordinates (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ × ℝ × ℝ :=
   (M 0 0, M 1 0, (M 0 0 * M 0 1 + M 1 0 * M 1 1) / ((M 0 0)^2 + (M 1 0)^2))
 
@@ -95,16 +94,6 @@ private lemma matrixCoordinates_hasFDerivAt (M : Matrix (Fin 2) (Fin 2) ℝ)
     simp +instances [e, ContinuousLinearMap.proj, LinearMap.proj, div_eq_mul_inv, pow_two]
     ring
 
-private lemma coordinates_mfderiv (g : RealCoveringGroup.RealSL 2) :
-    mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) sl2Coordinates g =
-      ContinuousLinearMap.id ℝ (ℝ × ℝ × ℝ) := by
-  have heq : (extChartAt 𝓘(ℝ, ℝ × ℝ × ℝ) g : RealCoveringGroup.RealSL 2 → ℝ × ℝ × ℝ) =
-      sl2Coordinates := by
-    change (chartAt (ℝ × ℝ × ℝ) g : RealCoveringGroup.RealSL 2 → ℝ × ℝ × ℝ) = sl2Coordinates
-    exact sl2Coordinates_isOpenEmbedding.singletonChartedSpace_chartAt_eq (x := g)
-  rw [← heq]
-  exact mfderiv_extChartAt_self
-
 private lemma inclusion_invariant_vector (v : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ)
     (RealCoveringGroup.RealSL 2)) (g : RealCoveringGroup.RealSL 2) :
     mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, Matrix (Fin 2) (Fin 2) ℝ)
@@ -157,7 +146,7 @@ private lemma invariant_vector_coordinates
     (contMDiff_sl2Inclusion.mdifferentiableAt (by simp)) (mulInvariantVectorField v g)
   change (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ)
     sl2Coordinates g) (mulInvariantVectorField v g) = _ at h
-  erw [coordinates_mfderiv, inclusion_invariant_vector, mfderiv_eq_fderiv, hd.fderiv] at h
+  erw [sl2_mfderiv_coordinates, inclusion_invariant_vector, mfderiv_eq_fderiv, hd.fderiv] at h
   change mulInvariantVectorField v g =
     matrixCoordinatesDerivative (g : Matrix (Fin 2) (Fin 2) ℝ)
       ((g : Matrix (Fin 2) (Fin 2) ℝ) * sl2InclusionDifferential v) at h
@@ -242,7 +231,7 @@ private lemma bracket_coordinates
         sl2Coordinates (coordinateInvariantField u) = mulInvariantVectorField u := by
     funext g
     unfold VectorField.mpullback
-    erw [coordinates_mfderiv, ContinuousLinearMap.inverse_id]
+    erw [sl2_mfderiv_coordinates, ContinuousLinearMap.inverse_id]
     exact (invariant_vector_coordinates u g).symm
   have hm (u : ℝ × ℝ × ℝ) :
       MDifferentiableAt 𝓘(ℝ, ℝ × ℝ × ℝ) (𝓘(ℝ, ℝ × ℝ × ℝ)).tangent
@@ -260,7 +249,7 @@ private lemma bracket_coordinates
   change _ = ⁅v,w⁆ at h
   rw [← h]
   unfold VectorField.mpullback
-  erw [coordinates_mfderiv, ContinuousLinearMap.inverse_id]
+  erw [sl2_mfderiv_coordinates, ContinuousLinearMap.inverse_id]
   simp only [VectorField.mlieBracket,
     VectorField.mlieBracketWithin_eq_lieBracketWithin, VectorField.lieBracketWithin_univ, h0]
   rw [VectorField.lieBracket, (coordinateField_hasFDerivAt w).fderiv,
@@ -292,5 +281,24 @@ def sl2TangentLieEquiv :
     GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2) ≃ₗ⁅ℝ⁆
       LieAlgebra.SpecialLinear.sl (Fin 2) ℝ :=
   { sl2TangentLinearEquiv with map_lie' := sl2TangentLinearEquiv_map_lie _ _ }
+
+/-- A homomorphism from SL₂ with nonzero differential is nontrivial. -/
+theorem sl2Hom_ne_one_of_nonzero_differential
+    {G E : Type*} [Group G] [TopologicalSpace G] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) (minSmoothness ℝ 3) G]
+    (f : RealCoveringGroup.RealSL 2 →* G)
+    (φ : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+    (hφ : φ ≠ 0)
+    (hd : ∀ X, mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, E) f 1 X = φ (sl2TangentLieEquiv X)) :
+    f ≠ 1 := by
+  rintro rfl
+  apply hφ
+  apply LieHom.ext
+  intro Y
+  obtain ⟨X, rfl⟩ := sl2TangentLieEquiv.surjective Y
+  have h := hd X
+  change mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, E) (fun _ : RealCoveringGroup.RealSL 2 ↦ (1 : G)) 1 X = _ at h
+  rw [mfderiv_const] at h
+  exact h.symm
 
 end Langlands.RealCoveringGroups

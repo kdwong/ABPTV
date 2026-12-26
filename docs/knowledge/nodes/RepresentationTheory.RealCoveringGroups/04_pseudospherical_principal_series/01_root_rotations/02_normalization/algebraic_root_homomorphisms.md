@@ -27,7 +27,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
   declarations:
   - Langlands.RealCoveringGroups.exists_normalized_algebraicRootHom
-  - Langlands.RealCoveringGroups.exists_algebraicRootIntegration_and_unique_lift
 generality:
   reviewed: true
   prompt: Does Theorem I retain the original reductive scope and construct the maps from each original algebraic root?
@@ -87,7 +86,7 @@ For each normalized homomorphism satisfying the displayed conditions, apply the 
 
 ## Formal proof status
 
-The declaration `exists_normalized_algebraicRootHom` constructs the normalized Lie homomorphism from the original geometric hypotheses and identifies its diagonal value with the differential of the original algebraic coroot. The declaration `exists_algebraicRootIntegration_and_unique_lift` proves unique smooth integration for every prescribed normalized homomorphism, the diagonal identity for every nonzero real parameter, and the unique smooth lift from any prescribed connected smooth source double cover.
+The declaration `exists_normalized_algebraicRootHom` constructs the normalized Lie homomorphism from the original geometric hypotheses and identifies its diagonal value with the differential of the original algebraic coroot. The earlier [integration theorem](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicRootHomomorphisms.lean#L272) proves unique smooth integration for every prescribed normalized homomorphism, the diagonal identity for every nonzero real parameter, and the unique smooth lift from any prescribed connected smooth source double cover.
 
 The prerequisites are A1.1, A1.2, ambient Cartan normalization, affine real-point integration, the all-parameter coroot comparison, and smooth covering lift. The compact subgroup comparison A1.3 and Theorem II are not prerequisites of Theorem I.
 

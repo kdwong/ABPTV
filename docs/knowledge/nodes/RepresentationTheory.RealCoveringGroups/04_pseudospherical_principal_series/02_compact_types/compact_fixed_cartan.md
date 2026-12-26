@@ -19,7 +19,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFixedCartan
   declarations:
     - Langlands.RealCoveringGroups.isCartanSubalgebra_comap_of_fixed_range
-    - Langlands.RealCoveringGroups.isCartanSubalgebra_preimage_fixedCartan_of_cover
 verification:
   statement: accepted
   proof: accepted
@@ -87,3 +86,5 @@ identifies its image with \(\mathfrak k\). The lemma therefore
 applies to this actual differential. The
 [[node:unitary_shimura.highest_weight_spectral_comparison|Cartan complexification theorem]]
 gives the final assertion. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactFixedCartan.lean#L102) includes supplementary proofs for this entry.

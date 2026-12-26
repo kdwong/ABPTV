@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
@@ -23,20 +22,8 @@ set_option maxHeartbeats 1200000
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-abbrev cartanFactorsOver := fun T ↦ @RealGroupPoints.over T
-abbrev cartanFactorsGrpObj := fun T ↦ @RealGroupPoints.groupObject T
-abbrev cartanFactorsTopology := fun T ↦ @RealGroupPoints.topology T
-abbrev cartanFactorsTopologicalGroup := fun T ↦ @RealGroupPoints.topologicalGroup T
-attribute [local instance] cartanFactorsOver cartanFactorsGrpObj cartanFactorsTopology
-  cartanFactorsTopologicalGroup
-local instance cartanFactorsCharts (T : Grp (Over (Spec R))) [IsAffine T.X.left]
-    [Smooth (T.X.left ↘ Spec R)] :
-    ChartedSpace (Fin (realPointsDimension T.X.left) → ℝ) (S ⟶ T.X) :=
-  realPointsChartedSpace T.X.left
-local instance cartanFactorsLieGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left]
-    [Smooth (T.X.left ↘ Spec R)] :
-    LieGroup 𝓘(ℝ, Fin (realPointsDimension T.X.left) → ℝ) ∞ (S ⟶ T.X) :=
-  realPoints_lieGroup T.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.topologicalGroup RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
 
 variable (T : Grp (Over (Spec R))) (hT : IsSplitTorus ℝ T)
   [IsAffine T.X.left] [Smooth (T.X.left ↘ Spec R)]

@@ -11,25 +11,9 @@ uses:
 lean:
   modules:
   - LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
-  - LanglandsLean.AlgebraicGroups.Tori.CharLattice
-  - LanglandsLean.AlgebraicGroups.Tori.Duality
-  - LanglandsLean.AlgebraicGroups.ReductiveGroups.Diagonalizable
   declarations:
-  - Langlands.Tori.CharLattice
-  - Langlands.Tori.charGalAct
-  - Langlands.Tori.CocharLattice
-  - Langlands.Tori.charPairing
-  - Langlands.Tori.charPairing_perfect
   - Langlands.Tori.CharacterGroup
   - Langlands.Tori.CocharacterGroup
-  - Langlands.ReductiveGroups.diagCharEquiv
-  - Langlands.Tori.diagCocharEquiv
-  - Langlands.Tori.diagGroupLikeEquiv
-  - Langlands.Tori.characterGroup_inv_mul_cancel
-  - Langlands.Tori.comul_comp_antipode
-  - Langlands.Tori.gmAntipodeBialgHom
-  - Langlands.Tori.groupLikeSingle
-  - Langlands.Tori.zmultiplesAddEquiv
 verification:
   definition: accepted
   proof: not_applicable
@@ -134,3 +118,7 @@ quadruple \((X^*(T), \Phi, X_*(T), \Phi^\vee)\) is the root datum
 invariants of \(T(k)\) over discretely valued fields are expressed
 through \(X_*(T)\), which is why the cocharacter lattice is the
 preferred working lattice of this topic.
+
+The earlier Lean edition contains the remaining constructions in [`Duality.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean#L67).
+
+The earlier edition records the additional comparisons in [CharLattice.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharLattice.lean) and [CharacterGroup.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean). The statement `comul_comp_antipode` is unproved there.

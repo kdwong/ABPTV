@@ -1,12 +1,10 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSpinCartanVolume
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalGenuinePetiteExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinOddExteriorMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinTableSixStatement
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinEvenExteriorMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordVolumeRotation
 /-! # Even right dimension in the original Table 6
 
-Unverified draft; see original-even-spin-table-multiplicities-proof.md. The volume signs are
+The volume signs are
 compared with the actual highest-weight signs before the original multiplicities and their
 parity conditions are assembled. -/
 noncomputable section
@@ -24,17 +22,11 @@ set_option maxErrors 25
 attribute [local instance] tensorAddCommGroup directSumTensorAddCommGroup LieRing.ofAssociativeRing
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 open scoped SpecialOrthogonalCayley
-local instance originalEvenRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance originalEvenScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-local instance originalEvenRealEndAlgebra (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Algebra ℝ (Module.End ℂ V) := Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexModuleReal complexModuleScalarTower
+attribute [local instance] complexEndRealAlgebra
 local instance originalEvenExteriorFinite (k : ℕ) :
     Module.Finite ℂ (ExteriorAlgebra ℂ (Fin k → ℂ)) :=
   Module.Finite.of_basis (Pi.basisFun ℂ (Fin k)).ExteriorAlgebra
-local instance originalEvenTensorGroup (V W : Type*) [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup W] [Module ℂ W] : AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
 /-- The sign of a highest-weight label: true denotes a negative last coordinate. -/
 def typeBSpinLabelSign {n : ℕ} (b : TypeASpinLabel n) : ℂ := if b.val then -1 else 1
 
@@ -62,20 +54,17 @@ local notation "Qr" => QuadraticMap.weightedSumSquares ℝ w
 local notation "Qc" => QuadraticMap.weightedSumSquares ℂ (fun j ↦ (w j : ℂ))
 local notation "b" => Pi.basisFun ℂ J
 
-theorem originalEvenCoordinate_ortho (i j : J) (hij : i ≠ j) : (Qc).IsOrtho (b i) (b j) := by
-  simpa only [Complex.ofReal_neg, Complex.ofReal_one] using negativeComplexCoordinate_ortho i j hij
-
 theorem originalEvenCoordinate_norm (i : J) : Qc (b i) = -1 := by
   simp [QuadraticMap.weightedSumSquares, Pi.basisFun_apply, Pi.single_apply]
 
 theorem originalEvenVolume_sq :
     normalizedCoordinateCliffordVolume Qc b * normalizedCoordinateCliffordVolume Qc b = 1 :=
-  normalizedCoordinateCliffordVolume_sq Qc b originalEvenCoordinate_ortho originalEvenCoordinate_norm
+  normalizedCoordinateCliffordVolume_sq Qc b typeB_negativeComplex_ortho originalEvenCoordinate_norm
 /-- The explicit actual right half-spin action with the specified normalized volume eigenvalue. -/
 def typeBRightEvenCompactHalfSpin (ER : R ≃* spinGroup Qr) (he : Even (Fintype.card J)) (ε : ℂ) :
     Representation ℂ R (↥(((typeBRightEvenCliffordExteriorEquiv («J» := J) he)
         (normalizedCoordinateCliffordVolume Qc b)).eigenspace ε)) :=
-  (evenCliffordVolumeAction Qc b originalEvenCoordinate_ortho
+  (evenCliffordVolumeAction Qc b typeB_negativeComplex_ortho
     (typeBRightEvenCliffordExteriorEquiv («J» := J) he) ε).toMonoidHom.comp
       (typeBRightComplexCliffordHom ER)
 end HalfSpinDefinitions
@@ -101,29 +90,18 @@ variable [TopologicalSpace (CliffordAlgebra (QuadraticMap.weightedSumSquares ℝ
 local notation "Γ" => CR.preimage (diagonalSignsToSpecialOrthogonal («ι» := J)).range
 local notation "γ" => typeACoveredCompactPlaneRotation CR hpR
 include hxER in
-/-- The normalized volume is the precise complex scalar multiple of the
-actual product of consecutive plane half turns. -/
-theorem typeBRight_normalizedVolume_eq_halfTurns
-    (Ξ : TypeBRightCompactRowCoordinates CR hpR) (he : Even (n + 1)) :
-    typeBEvenNormalizedVolume originalEvenCoordinate_ortho (by simpa using he) =
-      (Complex.I ^ cliffordMonomialSquareExponent (n + 1) * (-1 : ℂ)^r) •
-        typeBRightComplexCliffordHom ER.toMulEquiv
-          (((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (Ξ.e i) Real.pi)).prod) := by
-  exact orthogonal_normalizedVolume_eq_halfTurns CR hpR ER hxER
-    Ξ.e Ξ.he₀ Ξ.he₁ originalEvenCoordinate_ortho he
-include hxER in
 /-- A normalized-volume scalar gives the exact actual half-turn character,
 with the same sign as the highest-weight convention. -/
 theorem typeBRight_halfTurns_character_of_normalizedVolume
     (Ξ : TypeBRightCompactRowCoordinates CR hpR) (he : Even (n + 1))
     (T : CliffordAlgebra.even Qc →ₐ[ℂ] Module.End ℂ V) (η : ℂ)
-    (hη : T (typeBEvenNormalizedVolume originalEvenCoordinate_ortho (by simpa using he)) =
+    (hη : T (typeBEvenNormalizedVolume typeB_negativeComplex_ortho (by simpa using he)) =
       η • (1 : Module.End ℂ V)) :
     (T.toMonoidHom.comp (typeBRightComplexCliffordHom ER.toMulEquiv))
       (((Finset.univ : Finset (Fin r)).toList.map (fun i ↦ γ (Ξ.e i) Real.pi)).prod) =
         ((-Complex.I)^r * η) • (1 : Module.End ℂ V) := by
   exact orthogonal_halfTurns_character_of_normalizedVolume CR hpR ER hxER
-    Ξ.e Ξ.he₀ Ξ.he₁ originalEvenCoordinate_ortho he T η hη
+    Ξ.e Ξ.he₀ Ξ.he₁ typeB_negativeComplex_ortho he T η hη
 include hxER in
 /-- Every finite-dimensional complex even Clifford action is smooth and has
 level at most one half on every actual right coordinate plane. -/
@@ -147,7 +125,7 @@ theorem typeBRightEvenCompactHalfSpin_properties
       HasTypeBRightCompactPlaneLevel CR hpR σ (1 / 2) := by
   intro σ
   obtain ⟨hi, hg⟩ := typeBRightCartan_explicit_halfSpin CR ER.toMulEquiv hxER
-    originalEvenCoordinate_ortho hzER he (typeBRightEvenCliffordExteriorEquiv («J» := J) he)
+    typeB_negativeComplex_ortho hzER he (typeBRightEvenCliffordExteriorEquiv («J» := J) he)
     originalEvenVolume_sq ε hε
   letI : IsIrreducible (σ.comp (Γ).subtype) := hi
   exact ⟨hi, fun v ↦ hg v, isIrreducible_of_restriction σ (Γ).subtype,

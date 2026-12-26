@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexOneParameterCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
 # Original determinant characters on exponential curves

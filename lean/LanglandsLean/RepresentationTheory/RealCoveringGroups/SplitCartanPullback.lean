@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
 import Mathlib.Algebra.Lie.Weights.Killing
 
@@ -293,68 +294,5 @@ theorem cartan_sup_positive_root_sum_comap_lieEquiv
   rfl
 
 end Pullback
-
-open scoped ContDiff Manifold
-
-
-local instance splitCartanPullbackFiniteLie
-    {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [Group G] [TopologicalSpace G] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The original inverse-image subgroup has smooth inclusion whose actual
-differential image is its Cartan plus its own positive root sum.
-
-Blueprint: unitary_shimura.infinitesimal_character -/
-theorem coveringPreimage_differential_range_eq_cartan_sup_positive_roots
-    {EG EE ES G E : Type*}
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
-    [NormedAddCommGroup EE] [NormedSpace ℝ EE] [FiniteDimensional ℝ EE]
-    [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
-    [Group G] [TopologicalSpace G] [ChartedSpace EG G]
-    [LieGroup 𝓘(ℝ, EG) ∞ G] [T2Space G]
-    [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-    [ChartedSpace EE E] [LieGroup 𝓘(ℝ, EE) ∞ E] [T2Space E]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G)]
-    (p : E →* G) (hp : IsCoveringMap (p : E → G))
-    (hpd : IsLocalDiffeomorph 𝓘(ℝ, EE) 𝓘(ℝ, EG) ∞ p)
-    (r : GroupLieAlgebra 𝓘(ℝ, EE) E ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, EG) G)
-    (hr : ∀ X, r X = LieGroups.homLieDifferential
-      (I := 𝓘(ℝ, EE)) (J := 𝓘(ℝ, EG)) p X)
-    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G)) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, EG) G)]
-    (H : a) (Hhat : a.comap r.toLieHom)
-    (hH : r (Hhat : GroupLieAlgebra 𝓘(ℝ, EE) E) = (H : GroupLieAlgebra 𝓘(ℝ, EG) G))
-    (S : Subgroup G) [ChartedSpace ES S] [LieGroup 𝓘(ℝ, ES) ∞ S]
-    (hi : ContMDiff 𝓘(ℝ, ES) 𝓘(ℝ, EG) ∞ (S.subtype : S → G))
-    (hS : (LieGroups.homLieDifferential (I := 𝓘(ℝ, ES)) (J := 𝓘(ℝ, EG))
-      S.subtype).toLinearMap.range = a.toSubmodule ⊔
-        (⨆ α : {α : a.root // 0 < α.1 H},
-          (rootSpace a (α.1.1 : a → ℝ)).toSubmodule)) :
-    let q := p.subgroupComap S
-    let hq : IsCoveringMap (q : S.comap p → S) := hp.restrictPreimage (S : Set G)
-    let charts := localHomeomorphPullbackChartedSpace (V := ES) hq.isLocalHomeomorph
-    let := charts
-    let lie := localHomeomorphPullback_lieGroup (V := ES) q hq.isLocalHomeomorph
-    let := lie
-    ContMDiff 𝓘(ℝ, ES) 𝓘(ℝ, EE) ∞ ((S.comap p).subtype : S.comap p → E) ∧
-      (LieGroups.homLieDifferential (I := 𝓘(ℝ, ES)) (J := 𝓘(ℝ, EE))
-        (S.comap p).subtype).toLinearMap.range = (a.comap r.toLieHom).toSubmodule ⊔
-          (⨆ β : {β : (a.comap r.toLieHom).root // 0 < β.1 Hhat},
-            (rootSpace (a.comap r.toLieHom)
-              (β.1.1 : a.comap r.toLieHom → ℝ)).toSubmodule) := by
-  have hlinear : (LieGroups.homLieDifferential (I := 𝓘(ℝ, EE))
-      (J := 𝓘(ℝ, EG)) p).toLinearMap = r.toLinearMap := by
-    ext X
-    exact (hr X).symm
-  obtain ⟨hsub, hrange⟩ :=
-    coveringPreimage_subtype_smooth_and_differential_range p hp hpd S hi
-  refine ⟨hsub, ?_⟩
-  rw [hrange, hS, hlinear]
-  exact cartan_sup_positive_root_sum_comap_lieEquiv r a H Hhat hH
-
 
 end Langlands.RealCoveringGroups

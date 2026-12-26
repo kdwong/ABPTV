@@ -18,7 +18,7 @@ Weyl operators, invariant forms, radical quotients, positivity, and the classica
 
 - [Invariant Hermitian forms and unitarizability of specified actions](02_invariant_forms/invariant_hermitian_forms.md) — definition formalized.
 - [Hermitian and unitarizable Harish-Chandra modules](02_invariant_forms/hermitian_harish_chandra_modules.md) — definition formalized.
-- [Positive semidefinite forms and the quotient by the radical](02_invariant_forms/hermitian_quotient.md) — proved.
+- [Positive semidefinite forms and the quotient by the radical](02_invariant_forms/hermitian_quotient.md) — proved in the earlier edition.
 - [Unitarity and the Long Intertwining Operator](../../../staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/02_invariant_forms/distinguished_unitarity_criterion.md) — Theorem 13.10 is an accepted paper input (unproved).
 
 ## Intertwining formulas and positivity
@@ -32,7 +32,7 @@ Weyl operators, invariant forms, radical quotients, positivity, and the classica
 
 - [Intertwining operators on petite multiplicity spaces](03_positivity/petite_intertwining_formula.md) — proved assuming the explicitly accepted factorization (13.12).
 - [Transfer of positivity on petite compact types](03_positivity/petite_positivity_transfer.md) — proved assuming the explicitly accepted Theorem 13.10 and (13.12).
-- [Deduction of detection for a compact family from Theorem 13.23](03_positivity/spherical_petite_detection_reduction.md) — proved under the stated comparisons.
+- [Deduction of detection for a compact family from Theorem 13.23](03_positivity/spherical_petite_detection_reduction.md) — proved in the earlier edition under the stated comparisons.
 - [Detection of Spherical Unitarity for Classical Linear Groups](../../../staged/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/spherical_unitarity_detection.md) — admitted as an explicit hypothesis; its proof is not asserted.
 
 ## The classical injection

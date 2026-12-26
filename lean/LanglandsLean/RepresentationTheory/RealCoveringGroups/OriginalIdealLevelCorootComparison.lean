@@ -1,8 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealExceptionalCoroot
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealExceptionalGenerator
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealShortCoroot
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealShortGenerator
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassifiedLongRootFamilies
-import Mathlib.Tactic.FinCases
 
 /-!
 # Complete original simple-ideal level-coroot comparison
@@ -10,7 +9,6 @@ import Mathlib.Tactic.FinCases
 Home node: unitary_shimura.original_ideal_level_coroot_comparison.
 The type, coordinates, long family and both comparisons are derived.
 The original group, original ideal and original normalized family are retained.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -19,7 +17,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
 
 universe u
 
@@ -35,9 +32,7 @@ variable {EG : Type u} {HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealLevelComparisonTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
@@ -288,8 +283,8 @@ theorem original_ideal_levelCorootSet_comparisons
         rcases hcases with hsame | ⟨S, hS, hmaxS, hself⟩
         · exact (hδ (hsame α δ)).elim
         · obtain ⟨β, hβ, hshortβ, _, k, d, hd, hcor⟩ :=
-            exists_compact_ideal_conjugates_short_generator p hp ρ hρ hρi θ hs hi hpf hrange
-              Q θQ hCartan hθincl a ha φ hφ he hτ S hS hmaxS hself b hcent α hshort
+            (compact_ideal_short_generator_coroot_correspondence p hp ρ hρ hρi θ hs hi hpf hrange
+              Q θQ hCartan hθincl a ha φ hφ he hτ S hS hmaxS hself b hcent).1 α hshort
           refine ⟨((IsKilling.coroot β.1 : bC) : ℂ ⊗[ℝ] Q), ?_, k, d, hd, hcor⟩
           exact ⟨β, hset.symm ▸ Or.inr ⟨hβ, hshortβ⟩, rfl⟩
     · rintro T ⟨β, hβ, rfl⟩
@@ -307,9 +302,8 @@ theorem original_ideal_levelCorootSet_comparisons
           rw [← hlength α, ← hlength δ] at hγ
           exact (not_lt_of_ge (hsame α δ) hγ).elim
         · obtain ⟨α, _, k, d, hd, hcor⟩ :=
-            exists_compact_ideal_conjugates_compact_short_coroot p hp ρ hρ hρi θ hs hi hpf
-              hrange Q θQ hCartan hθincl a ha φ hφ he hτ S hS hmaxS hself b hcent
-                β hComp hshort
+            (compact_ideal_short_generator_coroot_correspondence p hp ρ hρ hρi θ hs hi hpf
+              hrange Q θQ hCartan hθincl a ha φ hφ he hτ S hS hmaxS hself b hcent).2 β hComp hshort
           exact ⟨α, k, d, hd, hcor⟩
 
 end Langlands.RealCoveringGroups

@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
 
@@ -26,10 +25,7 @@ local notation "𝔤" => GroupLieAlgebra I G
 local notation "Mat" => Matrix J J ℝ
 local notation "𝔰𝔩" => SpecialLinear.sl J ℝ
 
-
-local instance typeAOriginalRootGeneratorFiniteDimensional : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in

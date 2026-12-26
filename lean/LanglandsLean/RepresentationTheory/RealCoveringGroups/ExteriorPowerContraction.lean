@@ -1,7 +1,6 @@
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.ExteriorPower.Basic
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.TensorProduct.Associator
 
 /-! # Contraction of two exterior powers by a bilinear pairing -/
 

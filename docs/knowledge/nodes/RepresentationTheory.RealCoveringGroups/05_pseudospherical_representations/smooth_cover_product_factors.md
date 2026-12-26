@@ -23,25 +23,13 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedSubgroupDifferential
   declarations:
   - Langlands.RealCoveringGroups.contMDiff_of_comp_localDiffeomorph
-  - Langlands.RealCoveringGroups.exists_smooth_coverLift_of_doubleCoverPullback_section
-  - Langlands.RealCoveringGroups.exists_smooth_coverLift_of_doubleCoverPullback_equiv
   - Langlands.RealCoveringGroups.exists_smooth_product_factors_of_lift
   - Langlands.RealCoveringGroups.exists_smooth_cover_product_factors
-  - Langlands.RealCoveringGroups.exists_smooth_product_factors_of_simplyConnected_positive
-  - Langlands.RealCoveringGroups.exists_continuous_cover_lift_of_simplyConnected_factors
-  - Langlands.RealCoveringGroups.preconnectedSpace_preimage_of_simplyConnected_factors
   - Langlands.RealCoveringGroups.bijective_subgroup_mul_of_mem_nhds_one_of_meets_components
   - Langlands.RealCoveringGroups.exists_diffeomorph_subgroup_mul_of_localDiffeomorphAt_of_meets_components
   - Langlands.RealCoveringGroups.exists_diffeomorph_subgroup_mul_of_tangent_sum_of_meets_components
-  - Langlands.RealCoveringGroups.bijective_subgroup_mul_of_mem_nhds_one
-  - Langlands.RealCoveringGroups.exists_diffeomorph_subgroup_mul_of_localDiffeomorphAt
-  - Langlands.RealCoveringGroups.exists_diffeomorph_subgroup_mul_of_tangent_sum
   - Langlands.RealCoveringGroups.openSubgroupChartedSpace
   - Langlands.RealCoveringGroups.openSubgroupLieGroup
-  - Langlands.RealCoveringGroups.embeddedImage_subtype_mfderiv_range
-  - Langlands.RealCoveringGroups.subgroupSchemeIdentityComponent
-  - Langlands.RealCoveringGroups.exists_lieGroup_subgroupSchemeIdentityComponent
-  - Langlands.RealCoveringGroups.isCompl_cartan_sup_positiveRootSpaces_fixed
   - Langlands.RealCoveringGroups.mem_rootSpace_neg_of_cartan_neg
   - Langlands.RealCoveringGroups.isCompl_cartan_sup_positiveRootSpaces_fixed_of_involutive
   - Langlands.RealCoveringGroups.bijective_tangent_sum_cartanFixedSubgroup
@@ -309,3 +297,5 @@ isomorphism. The equality \(\iota=i\circ e\) proves smoothness
 of \(\iota\), and the chain rule gives
 \(d\iota_1=di_1\circ de_1\). Surjectivity of \(de_1\)
 proves the asserted equality of images. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/smooth_cover_product_factors.md) includes supplementary proofs for this entry.

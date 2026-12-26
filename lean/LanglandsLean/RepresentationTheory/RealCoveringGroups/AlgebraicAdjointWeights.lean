@@ -2,14 +2,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubi
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
-import LieGroups.HomomorphismLieAlgebra
-import LieGroups.LinearLieAlgebra
-import Mathlib.Data.Matrix.Basis
 import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-!
 # The algebraic adjoint action on the real-point tangent Lie algebra
@@ -110,11 +104,7 @@ def conjugationIsoByRealPoint (g : points ℝ G ℝ) : Grp.mk H ≅ Grp.mk H := 
 
 variable [IsAffine G] [Smooth (G ↘ Spec R)]
 
-local instance algebraicAdjointTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
-local instance algebraicAdjointCharts :
-    ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) :=
-  realPointsChartedSpace G
+attribute [local instance] realPointsTopology realPointsChartedSpace
 local notation "I" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -140,8 +130,6 @@ end RealPoints
 section DifferentiateWeight
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-local instance adjointWeightMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem mvfderiv_mul_algebra_apply
@@ -250,20 +238,13 @@ open scoped Matrix.Norms.Operator
 
 local notation "R" => CommRingCat.of ℝ
 
-local instance adjointWeightPointTopology (Y : Scheme) [Y.Over (Spec R)]
-    [GrpObj (Y.asOver (Spec R))] : TopologicalSpace (points ℝ Y ℝ) := realPointsTopology Y
-local instance adjointWeightPointChart (Y : Scheme) [Y.Over (Spec R)]
-    [GrpObj (Y.asOver (Spec R))] [IsAffine Y] [Smooth (Y ↘ Spec R)] :
-    ChartedSpace (Fin (realPointsDimension Y) → ℝ) (points ℝ Y ℝ) := realPointsChartedSpace Y
-local instance adjointWeightPointLieGroup (Y : Scheme) [Y.Over (Spec R)]
-    [GrpObj (Y.asOver (Spec R))] [IsAffine Y] [Smooth (Y ↘ Spec R)] :
-    LieGroup 𝓘(ℝ, Fin (realPointsDimension Y) → ℝ) ∞ (points ℝ Y ℝ) := realPoints_lieGroup Y
+attribute [local instance] realPointsTopology realPointsChartedSpace realPoints_lieGroup
 
 variable (G T : Scheme) [G.Over (Spec R)] [IsAlgebraicGroup G (Spec R)] [Smooth (G ↘ Spec R)]
   [T.Over (Spec R)] [GrpObj (T.asOver (Spec R))] [IsAffine T] [Smooth (T ↘ Spec R)]
 
 local instance adjointWeightAmbientAffine : IsAffine G := isAffine_of_isAffineHom (G ↘ Spec R)
-local instance adjointWeightAmbientT2 : T2Space (points ℝ G ℝ) := realPoints_t2Space G
+attribute [local instance] realPoints_t2Space
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 local notation "IT" => 𝓘(ℝ, Fin (realPointsDimension T) → ℝ)
 
@@ -346,43 +327,6 @@ theorem exists_evaluation_lieAdjoint_coefficient
   simp only [map_sum, map_mul, hconst, RingHom.mapMatrix_apply, Matrix.map_apply]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- An algebraic adjoint weight, evaluated on real points, differentiates to
-the corresponding ordinary Lie weight on the original tangent Lie algebra. -/
-theorem lieBracket_eq_differentiated_algebraic_weight
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))]
-    (b : Γ(T, ⊤)) (X : GroupLieAlgebra IG (points ℝ G ℝ))
-    (hweight : ∀ (t : points ℝ T ℝ) (a : Γ(G, ⊤)),
-      realPointTangentLieEquiv G X ((conjugationByRealPoint G (realPointsMap j t)).left.appTop a) =
-        realPointsEvaluation T t b * realPointTangentLieEquiv G X a)
-    (v : GroupLieAlgebra IT (points ℝ T ℝ)) :
-    ⁅LieGroups.homLieDifferential (I := IT) (J := IG) (realPointsMap j) v, X⁆ =
-      mvfderiv IT (fun t ↦ realPointsEvaluation T t b) (1 : points ℝ T ℝ) v • X := by
-  have hAd (t : points ℝ T ℝ) : LieGroups.lieAdjoint (I := IG) (realPointsMap j t) X =
-      realPointsEvaluation T t b • X := by
-    let := realPointLieCoordinateBialgebra G
-    let := realPointLieCoordinateAlgebra G
-    let := realPointLieCounitAlgebra G
-    let := realPointIdentityDerivationLieRing G
-    let := realPointIdentityDerivationLieAlgebra G
-    let e := (realPointTangentLieEquiv G).toLinearEquiv
-    apply e.injective
-    apply Derivation.ext
-    intro a
-    change realPointTangentLieEquiv G (LieGroups.lieAdjoint (I := IG) (realPointsMap j t) X) a =
-      realPointTangentLieEquiv G (realPointsEvaluation T t b • X) a
-    rw [realPointTangentLieEquiv_lieAdjoint G]
-    refine (hweight t a).trans ?_
-    exact (congrArg (fun d ↦ d a) (e.map_smul (realPointsEvaluation T t b) X)).symm
-  obtain ⟨n, r, hri, hrc⟩ := exists_faithful_continuous_matrixRepresentation G
-  let M := Matrix (Fin n) (Fin n) ℝ
-  let : CompleteSpace M := FiniteDimensional.complete ℝ M
-  have hr : ContMDiff IG 𝓘(ℝ, M) ∞ r :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom r hrc
-  exact lieBracket_differential_eq_smul_of_adjoint_weight r hr hri (realPointsMap j)
-    (contMDiff_realPointsMap T j) (fun t ↦ realPointsEvaluation T t b)
-    (contMDiff_realPointsEvaluation T b) X hAd v
-
-set_option backward.isDefEq.respectTransparency false in
 /-- The original split torus acts on the original tangent Lie algebra with a
 spanning family of adjoint weight vectors for its algebraic characters.
 The same vectors satisfy the ordinary Lie weight equations after differentiation. -/
@@ -430,24 +374,6 @@ theorem exists_character_adjoint_weight_sum
   exact ⟨hw i, fun v ↦ lieBracket_differential_eq_smul_of_adjoint_weight ρ hρ hρi
     (realPointsMap j) (contMDiff_realPointsMap T j) (fun t ↦ realPointsEvaluation T t b)
     (contMDiff_realPointsEvaluation T b) (w i) (hw i) v⟩
-
-/-- The original split torus acts on the original tangent Lie algebra with a
-spanning family of adjoint weight vectors with regular lattice monomial weights.
-The same vectors satisfy the ordinary Lie weight equations after differentiation. -/
-theorem exists_algebraic_adjoint_weight_sum
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))]
-    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
-    (X : GroupLieAlgebra IG (points ℝ G ℝ)) :
-    ∃ (n : ℕ) (b : Fin n → Γ(T, ⊤))
-      (w : Fin n → GroupLieAlgebra IG (points ℝ G ℝ)), X = ∑ i, w i ∧
-      ∀ i, (∀ t : points ℝ T ℝ, LieGroups.lieAdjoint (realPointsMap j t) (w i) =
-          realPointsEvaluation T t (b i) • w i) ∧
-        ∀ v : GroupLieAlgebra IT (points ℝ T ℝ),
-          ⁅LieGroups.homLieDifferential (I := IT) (J := IG) (realPointsMap j) v, w i⁆ =
-            mvfderiv IT (fun t ↦ realPointsEvaluation T t (b i)) (1 : points ℝ T ℝ) v • w i := by
-  obtain ⟨n, χ, w, hx, hw⟩ := exists_character_adjoint_weight_sum G T j hT X
-  simp only [characterRealUnit_val] at hw
-  exact ⟨n, fun i ↦ Langlands.Tori.characterCoordinate R (χ i), w, hx, hw⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The adjoint eigenspace of each algebraic character on the original split

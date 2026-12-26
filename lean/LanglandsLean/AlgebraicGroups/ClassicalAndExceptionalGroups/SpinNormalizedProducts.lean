@@ -13,8 +13,6 @@ namespace Langlands.ClassicalAndExceptionalGroups
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)
 
-local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-
 private theorem prod_eq_one_or_neg_one (l : List V)
     (h : ∀ v ∈ l, Q v = 1 ∨ Q v = -1) :
     (l.map Q).prod = 1 ∨ (l.map Q).prod = -1 := by

@@ -108,24 +108,6 @@ theorem IsSplitTorus.hom_ext_of_characters {k : Type u} [Field k]
   exact (cancel_mono d.hom).mp heq
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The character form of a reflection on a split torus determines the
-corresponding equality of morphisms on the torus. The integer attached to
-each character is its exponent after composition with the cocharacter. -/
-theorem IsSplitTorus.reflection_hom_eq_of_characters {k : Type u} [Field k]
-    {A : Grp (Over (Spec (.of k)))} (hA : IsSplitTorus k A)
-    (s : A ⟶ A) (α : CharacterGroup (.of k) A) (c : CocharacterGroup (.of k) A)
-    (m : CharacterGroup (.of k) A → ℤ)
-    (hpair : ∀ χ, c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup (.of k))) ^ m χ)
-    (hs : ∀ χ, s.hom.hom ≫ χ.hom.hom = χ.hom.hom * α.hom.hom ^ (-m χ)) :
-    s.hom.hom = (𝟙 A.X) * (α.hom.hom ≫ c.hom.hom)⁻¹ := by
-  apply hA.hom_ext_of_characters
-  intro χ
-  rw [hs, MonObj.mul_comp, Category.id_comp, GrpObj.inv_comp, Category.assoc,
-    hpair χ, GrpObj.comp_zpow]
-  have hid : α.hom.hom ≫ 𝟙 (multiplicativeGroup (.of k)) = α.hom.hom := Category.comp_id _
-  rw [hid, zpow_neg]
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Pullback along the algebraic torus reflection has the root-datum formula
 for each character, with its exponent given by the character–cocharacter pairing. -/
 theorem reflection_character_eq_of_hom_eq {k : Type u} [Field k]

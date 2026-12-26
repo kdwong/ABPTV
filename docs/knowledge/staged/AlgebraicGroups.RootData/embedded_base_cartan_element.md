@@ -8,6 +8,12 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.positive_cartan_element_of_base
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.EmbeddedBaseCartanElement
+  declarations:
+    - Langlands.RootData.exists_cartan_element_embedded_root_eq_height
 verification: {}
 ---
 

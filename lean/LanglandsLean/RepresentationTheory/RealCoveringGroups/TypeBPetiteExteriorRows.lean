@@ -44,7 +44,7 @@ local notation "Sph[" X "," τ "]" => normalizerMultiplicityRepresentation (k :=
 local notation "Subset[" l "]" => (signedSubsetRepresentation (ι := J) l).comp
   (typeB_splitWeylEquiv (J := J)).toMonoidHom
 
-local instance typeBPetiteExteriorAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] := Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeBExteriorTensorAddCommGroup
 local instance (priority := 25) typeBPetiteExteriorRealModule {X : Type*} [AddCommGroup X] [Module ℂ X] : Module ℝ X :=
   Module.restrictScalars ℝ ℂ X
 local instance (priority := 25) typeBPetiteExteriorScalarTower {X : Type*} [AddCommGroup X] [Module ℂ X] : IsScalarTower ℝ ℂ X :=
@@ -53,12 +53,6 @@ local instance typeBPetiteExteriorTopologicalGroup : IsTopologicalGroup K := top
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-
-omit [Nonempty J] in
-private theorem typeB_exterior_restrict (r s : ℕ) :
-    ρ[r,s].comp (N).subtype = typeBExteriorTensorRepresentation (J := J) r s := by
-  ext g x
-  rfl
 
 private theorem span_typeB_exterior_basis_orbit (r s : ℕ)
     (S : powersetCard IL r) (T : powersetCard J s) :
@@ -85,7 +79,7 @@ omit [Nonempty J] in
 private theorem typeB_exterior_diagonal_fixed (k : ℕ) (b : Bool) (S : powersetCard J k) :
     B[k+b.toNat,k] (typeBExteriorIndex b S,S) ∈
       Representation.invariants ((ρ[k+b.toNat,k].comp (N).subtype).comp (M).subtype) := by
-  rw [typeB_exterior_restrict, ← typeBExteriorDiagonalLift_basis]
+  rw [← typeBExteriorDiagonalLift_basis]
   exact typeBExteriorDiagonalLift_mem_invariants k b _
 
 omit [LinearOrder J] [Nonempty J] in
@@ -118,7 +112,6 @@ theorem typeB_exterior_petite (k l : ℕ) (b : Bool)
   intro τ hV hs
   let X := V[k+b.toNat,k]
   let A := typeBExteriorTensorRepresentation (J := J) (k+b.toNat) k
-  have hrestriction : τ.comp (N).subtype = A := typeB_exterior_restrict (k+b.toNat) k
   have hle : l ≤ Fintype.card J := by cases b <;> simp at hl <;> omega
   let w := typeB_splitWeylEquiv (J := J)
   let : IrredW[Subset[l]] :=
@@ -126,7 +119,7 @@ theorem typeB_exterior_petite (k l : ℕ) (b : Bool)
       (signedSubsetRepresentation (ι := J) l)).mpr (signedSubsetRepresentation_irreducible l hle)
   have hfixed : IrredW[Representation.quotientToInvariants (k := ℂ) (V := X) A M] :=
     irreducible_of_representationEquiv (typeBExteriorTensorFixedEquiv (J := J) k l b hr hk hn hl)
-  have hi : IrredW[Fix[X,τ]] := hrestriction.symm ▸ hfixed
+  have hi : IrredW[Fix[X,τ]] := hfixed
   let : IsSemisimpleRepresentation (k := ℂ) (G := K) (V := X) τ :=
     isSemisimpleRepresentation_of_smoothFinite (I := Iₖ) hV τ hs
   obtain ⟨S⟩ := typeB_exterior_diagonal_exists (J := J) k (by omega)
@@ -140,7 +133,7 @@ theorem typeB_exterior_petite (k l : ℕ) (b : Bool)
   have he : Nonempty (Representation.Equiv m Subset[l]) :=
     ⟨typeBExteriorTensorSphericalEquiv (J := J) k l b hr hk hn hl⟩
   exact ⟨hτ, hasRepresentationLevelAtMost_orthogonalProductExterior (P := IL) (Q := J)
-      (k+b.toNat) k Z hZ, hrestriction.symm ▸ hirr, hrestriction.symm ▸ he⟩
+      (k+b.toNat) k Z hZ, hirr, he⟩
 
 /-- In the joint maximal degrees the prescribed compact representation is
 the eigenspace of the Hodge star in the even-dimensional factor. -/

@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurveTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
@@ -22,25 +21,8 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (SR ⟶ Grp.X Q)
 
-abbrev torusNormalizerOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev torusNormalizerGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev torusNormalizerSmooth := fun Q ↦ @RealGroupPoints.smooth Q
-abbrev torusNormalizerTopology := fun Q ↦ @RealGroupPoints.topology Q
-abbrev torusNormalizerCharts := fun Q ↦ @RealGroupPoints.charts Q
-abbrev torusNormalizerLie := fun Q ↦ @RealGroupPoints.lieGroup Q
-abbrev torusNormalizerT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] torusNormalizerOver torusNormalizerGrpObj torusNormalizerSmooth
-  torusNormalizerTopology torusNormalizerCharts torusNormalizerLie torusNormalizerT2
-local instance torusNormalizerRegularity (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] :
-    LieGroup (Chart Q) (minSmoothness ℝ 3) (SR ⟶ Q.X) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-local instance torusNormalizerFinite (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] :
-    FiniteDimensional ℝ (Tangent Q) := inferInstanceAs (FiniteDimensional ℝ (Model Q))
-
-private abbrev realPointMap {T G : Grp (Over (Spec R))} (i : T ⟶ G) :
-    (SR ⟶ T.X) →* (SR ⟶ G.X) := ((yonedaGrp.map i).app (op SR)).hom
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- The split Cartan and a nonzero vector in each root space span the
 ambient Lie algebra. -/
@@ -80,7 +62,7 @@ theorem mem_complexNormalizer_of_splitTorus_root_signs
     (hX : let : i.hom.hom.left.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
       ∀ j, IsAlgebraicAdjointWeight G.X.left T.X.left i.hom.hom.left (χ j) (X j))
     (hspan : (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-        (realPointMap i)).toLinearMap.range ⊔ Submodule.span ℝ (Set.range X) = ⊤)
+        (realGroupHom i)).toLinearMap.range ⊔ Submodule.span ℝ (Set.range X) = ⊤)
     (q : SC ⟶ T.X) (hsquare : ∀ j, (pointAlgHom T.X.left q (characterCoordinate R (χ j))) ^ 2 = 1) :
     let g := complexPointMulEquiv G (q ≫ i.hom.hom)
     let embed := realPointComplexificationHom G
@@ -93,7 +75,7 @@ theorem mem_complexNormalizer_of_splitTorus_root_signs
   let f := i.hom.hom.left
   let : f.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
   let : IsMonHom (f.asOver (Spec R)) := inferInstanceAs (IsMonHom i.hom.hom)
-  let Jreal := realPointMap i
+  let Jreal := realGroupHom i
   let Jcomplex : (SC ⟶ T.X) →* (SC ⟶ G.X) := ((yonedaGrp.map i).app (op SC)).hom
   have hJ : ContMDiff (Chart T) (Chart G) ∞ Jreal := contMDiff_realPointsMap T.X.left f
   let d := LieGroups.homLieDifferential (I := Chart T) (J := Chart G) Jreal
@@ -194,7 +176,7 @@ theorem exists_complexNormalizer_with_simpleRoot_signs
     (hX : let : i.hom.hom.left.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
       ∀ j, IsAlgebraicAdjointWeight G.X.left T.X.left i.hom.hom.left (χ j) (X j))
     (hspan : (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-        (realPointMap i)).toLinearMap.range ⊔ Submodule.span ℝ (Set.range X) = ⊤)
+        (realGroupHom i)).toLinearMap.range ⊔ Submodule.span ℝ (Set.range X) = ⊤)
     (neg : b.support → Bool) :
     ∃ q : SC ⟶ T.X,
       (∀ j : b.support, pointAlgHom T.X.left q (characterCoordinate R (χ j)) =

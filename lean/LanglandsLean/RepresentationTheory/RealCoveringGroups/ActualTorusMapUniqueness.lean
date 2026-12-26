@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealRootDatumCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TorusHomFromActualCocharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 
 /-! # Uniqueness of the prescribed actual torus map
 
@@ -45,14 +44,5 @@ theorem SplitRealRootDatum.torusHom_eq_of_prescribed_actualCocharacters
     (hf : ∀ y, d.cocharacter y ≫ f = (k y).toMul)
     (hg : ∀ y, d.cocharacter y ≫ g = (k y).toMul) : f = g :=
   d.torusHom_ext_of_actualCocharacters hU f g (fun y ↦ (hf y).trans (hg y).symm)
-
-/-- The constructed map is the unique map with its prescribed cocharacter action. -/
-theorem SplitRealRootDatum.existsUnique_torusHom_of_actualCocharacters
-    [Module.Free ℤ Y] [Module.Finite ℤ Y]
-    (d : SplitRealRootDatum D G T) {U : Grp (Over S)} (hU : IsSplitTorus ℝ U)
-    [IsCommMonObj U.X] (k : Y →ₗ[ℤ] Additive (𝔾ₘ R ⟶ U)) :
-    ∃! f : Torus T ⟶ U, ∀ y, d.cocharacter y ≫ f = (k y).toMul := by
-  obtain ⟨f, hf⟩ := d.exists_torusHom_of_actualCocharacters U k
-  exact ⟨f, hf, fun g hg ↦ d.torusHom_eq_of_prescribed_actualCocharacters hU k g f hg hf⟩
 
 end Langlands.RealCoveringGroups

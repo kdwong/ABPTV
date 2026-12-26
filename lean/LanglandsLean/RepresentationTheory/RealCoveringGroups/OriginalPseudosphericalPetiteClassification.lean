@@ -12,11 +12,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -27,10 +24,7 @@ local notation "Lie[" G "]" => GroupLieAlgebra (Iₐ G) (Sℝ ⟶ Grp.X G)
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom]
 
-local instance originalPseudosphericalPetiteTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Iₐ G) ∞
-local instance originalPseudosphericalPetiteFinite : FiniteDimensional ℝ Lie[G] :=
-  inferInstanceAs (FiniteDimensional ℝ (E G))
+attribute [local instance] RealGroupPoints.topologicalGroup finiteDimensionalGroupLieAlgebra
 
 variable {Rts X Y : Type*} [Fintype Rts]
   [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]

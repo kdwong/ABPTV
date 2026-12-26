@@ -2,7 +2,7 @@
 id: unitary_shimura.symplectic_geometric_maximal_torus
 title: Geometric maximality of the real symplectic diagonal torus
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -12,14 +12,6 @@ uses:
 - classical_and_exceptional_groups.symplectic_diagonal_torus
 - classical_and_exceptional_groups.symplectic_scheme_points
 - unitary_shimura.algebraic_imaginary_centralizer
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticGeometricMaximalTorus
-  declarations:
-  - Langlands.RealCoveringGroups.symplecticDiagonalTorus_geometricMaximal
-verification:
-  alignment: pending
 ---
 
 # Geometric maximality of the real symplectic diagonal torus
@@ -49,3 +41,5 @@ Scalar extension preserves the equalizer defining the centralizer.
 Every torus over $\mathbb C$ containing $T_{\mathbb C}$ centralizes
 the image of $s$ and hence lies in $T_{\mathbb C}$. This proves
 maximality. $\square$
+
+The earlier Lean edition contains the proof in [`SymplecticGeometricMaximalTorus.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SymplecticGeometricMaximalTorus.lean#L186).

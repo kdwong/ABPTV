@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionReparametrization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSubquotientEquivalence
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientEquivalence
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientComparison
 
 /-!
 # Spherical subquotients with canonical target actions
@@ -15,49 +16,37 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 
-open scoped Manifold ContDiff
-
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-section Spherical
-
 variable {K K' g h V W : Type*} [Group K] [Group K']
   [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
+  [AddCommGroup V] [Module ℂ V]
   [AddCommGroup W] [Module ℂ W]
   (ρ : Representation ℂ K V) (σ : g →ₗ⁅ℂ⁆ Module.End ℂ V)
   (π : Representation ℂ K' W) (τ : h →ₗ⁅ℂ⁆ Module.End ℂ W)
-  {E C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace C] {I : ModelWithCorners ℝ E C}
-  [TopologicalSpace K] [ChartedSpace C K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
 
-local instance sphericalComparisonSourceAddCommGroup
-    (P : Submodule (jointActionAlgebra ρ σ) V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ σ) P
-local instance sphericalComparisonTargetAddCommGroup
-    (S : Submodule (jointActionAlgebra π τ) W) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra π τ) S
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 local notation "A" => jointActionAlgebra ρ σ
 local notation "B" => jointActionAlgebra π τ
 local notation "κ" => jointActionCompactHom ρ σ
 local notation "κ'" => jointActionCompactHom π τ
 
+set_option synthInstance.maxHeartbeats 100000 in
 set_option maxHeartbeats 2400000 in
-/-- Spherical simple subquotients are explicitly equivalent through
-surjective changes of the compact group and complex Lie algebra. The target
-quotient is the original quotient for the canonical target action algebra.
+/-- A surjective change of the compact group and Lie algebra identifies the two given
+spherical simple subquotients whenever the source has a distinguished spherical subquotient.
 
 Blueprint: unitary_shimura.linear_pseudospherical_criteria
 -/
-theorem exists_equiv_spherical_subquotients_of_surjective_intertwining_equiv
+theorem exists_equiv_spherical_subquotients_of_surjective_comparison
     (q : K →* K') (hq : Function.Surjective q)
     (t : g →ₗ⁅ℂ⁆ h) (ht : Function.Surjective t)
     (eV : Representation.Equiv ρ (π.comp q))
     (heV : ∀ X v, eV (σ X v) = τ (t X) (eV v))
-    (hρ : IsSmoothLocallyFinite (I := I) ρ) (hdim : Module.finrank ℂ ρ.invariants = 1)
+    (hD : HasDistinguishedJointTypeSubquotient (Representation.trivial ℂ K ℂ) ρ σ)
     (P : Submodule A V) (N : Submodule A P) (hP : IsSimpleModule A (P ⧸ N))
     (wP : Representation.invariants (algebraActionRepresentation κ (P ⧸ N))) (hwP : wP ≠ 0)
     (S : Submodule B W) (T : Submodule B S) (hS : IsSimpleModule B (S ⧸ T))
@@ -144,7 +133,6 @@ theorem exists_equiv_spherical_subquotients_of_surjective_intertwining_equiv
     have he := DFunLike.congr_fun hz (1 : ℂ)
     change (1 : ℂ) • (wS : S ⧸ T) = 0 at he
     simpa only [one_smul] using he
-  have hD := hasDistinguishedJointTypeSubquotient_trivial_of_finrank_invariants_eq_one ρ σ hρ hdim
   let j : S →ₗ[A] V := eA.symm.toLinearMap.comp (S.subtype.restrictScalars A)
   obtain ⟨eR⟩ := nonempty_linearEquiv_of_distinguished_type_subquotient κ μ hD P N hP fP hfP
     j (eA.symm.injective.comp Subtype.val_injective)
@@ -160,83 +148,5 @@ theorem exists_equiv_spherical_subquotients_of_surjective_intertwining_equiv
   change eR.symm (jointActionLieHom ρ σ X • v) =
     jointActionLieHom π τ (t X) • eR.symm v
   rw [eR.symm.map_smul, hsmul, hσ]
-
-end Spherical
-
-section Restriction
-
-variable {K K' g h V W U : Type*} [Group K] [TopologicalSpace K] [Group K']
-  [LieRing g] [LieAlgebra ℂ g] [LieRing h] [LieAlgebra ℂ h]
-  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-  [AddCommGroup W] [Module ℂ W] [AddCommGroup U] [Module ℂ U]
-  (ρ : Representation ℂ K V) (σ : g →ₗ⁅ℂ⁆ Module.End ℂ V)
-  (H : Subgroup K) [H.Normal] [H.FiniteIndex]
-  (π : Representation ℂ K' W) (τ : h →ₗ⁅ℂ⁆ Module.End ℂ W)
-  {E C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace C] {I : ModelWithCorners ℝ E C} [ChartedSpace C H]
-  [IsTopologicalGroup H] [T2Space H] [CompactSpace H]
-
-local instance restrictedComparisonSourceAddCommGroup
-    (S : Submodule (jointActionAlgebra ρ σ) V) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ σ) S
-local instance restrictedComparisonTargetAddCommGroup
-    (P : Submodule (jointActionAlgebra π τ) W) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra π τ) P
-local instance restrictedComparisonIntersectionAddCommGroup
-    (P : Submodule (jointActionAlgebra (ρ.comp H.subtype) σ) V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra (ρ.comp H.subtype) σ) P
-
-local notation "A" => jointActionAlgebra ρ σ
-local notation "B" => jointActionAlgebra π τ
-local notation "κ" => jointActionCompactHom ρ σ
-local notation "κ'" => jointActionCompactHom π τ
-
-set_option maxHeartbeats 2600000 in
-/-- Finite-index distinguished restriction identifies the original source
-quotient with the original canonical target quotient through the prescribed
-surjective compact and complex Lie maps.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem exists_equiv_spherical_subquotient_of_surjective_restriction_equiv
-    (q : H →* K') (hq : Function.Surjective q)
-    (t : g →ₗ⁅ℂ⁆ h) (ht : Function.Surjective t)
-    (adj : K → g → g)
-    (hcov : ∀ k X v, ρ k (σ X v) = σ (adj k X) (ρ k v))
-    (eV : Representation.Equiv (ρ.comp H.subtype) (π.comp q))
-    (heV : ∀ X v, eV (σ X v) = τ (t X) (eV v))
-    (hρ : IsSmoothLocallyFinite (I := I) (ρ.comp H.subtype))
-    (hdim : Module.finrank ℂ (Representation.invariants (ρ.comp H.subtype)) = 1)
-    (μ : Representation ℂ K U) (hμ : ∀ (k : H) u, μ k u = u)
-    (S : Submodule A V) (T : Submodule A S) (hS : IsSimpleModule A (S ⧸ T))
-    (f : μ.IntertwiningMap (algebraActionRepresentation κ (S ⧸ T))) (hf : f ≠ 0)
-    (P : Submodule B W) (N : Submodule B P) (hP : IsSimpleModule B (P ⧸ N))
-    (wP : Representation.invariants (algebraActionRepresentation κ' (P ⧸ N))) (hwP : wP ≠ 0) :
-    ∃ e : Representation.Equiv
-        ((algebraActionRepresentation κ (S ⧸ T)).comp H.subtype)
-        ((algebraActionRepresentation κ' (P ⧸ N)).comp q),
-      ∀ (X : g) (v : S ⧸ T), e (jointActionModuleLieHom ρ σ (S ⧸ T) X v) =
-        jointActionModuleLieHom π τ (P ⧸ N) (t X) (e v) := by
-  have hD := hasDistinguishedJointTypeSubquotient_trivial_of_finrank_invariants_eq_one
-    (ρ.comp H.subtype) σ hρ hdim
-  rcases hD with ⟨P₀, N₀, hP₀, hmult₀, _⟩
-  let κ₀ := jointActionCompactHom (ρ.comp H.subtype) σ
-  have hfix₀ : Module.finrank ℂ
-      (Representation.invariants (algebraActionRepresentation κ₀ (P₀ ⧸ N₀))) = 1 :=
-    (finrank_invariants_eq_finrank_intertwiningMap_trivial _).trans hmult₀
-  let : Nontrivial (Representation.invariants (algebraActionRepresentation κ₀ (P₀ ⧸ N₀))) :=
-    Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hfix₀]; decide)
-  obtain ⟨w₀, hw₀⟩ := exists_ne
-    (0 : Representation.invariants (algebraActionRepresentation κ₀ (P₀ ⧸ N₀)))
-  obtain ⟨e₁, he₁⟩ := exists_equiv_spherical_subquotient_restriction ρ σ H adj hcov hρ hdim
-    μ hμ S T hS f hf P₀ N₀ hP₀ w₀ hw₀
-  obtain ⟨e₂, he₂⟩ := exists_equiv_spherical_subquotients_of_surjective_intertwining_equiv
-    (ρ.comp H.subtype) σ π τ q hq t ht eV heV hρ hdim P₀ N₀ hP₀ w₀ hw₀ P N hP wP hwP
-  refine ⟨e₁.trans e₂, fun X v ↦ ?_⟩
-  change e₂ (e₁ (jointActionModuleLieHom ρ σ (S ⧸ T) X v)) =
-    jointActionModuleLieHom π τ (P ⧸ N) (t X) (e₂ (e₁ v))
-  rw [he₁, he₂]
-
-end Restriction
 
 end Langlands.RealCoveringGroups

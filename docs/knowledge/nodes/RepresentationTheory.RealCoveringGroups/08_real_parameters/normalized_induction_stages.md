@@ -7,10 +7,8 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
-- unitary_shimura.coinduced_transitivity
 - unitary_shimura.compact_coinduction_exactness
 - unitary_shimura.normalized_principal_series
-- unitary_shimura.normalized_parabolic_inducing_action
 - unitary_shimura.parabolic_compact_differential
 - unitary_shimura.cocharacter_conjugation
 - unitary_shimura.central_double_cover_definition
@@ -21,32 +19,15 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviInducingRestriction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicFiltrationGeometry
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelCompactIntersection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviBorelProjectionKernel
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRestrictionAlong
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviPositiveRoots
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLeviRetractionKernel
   declarations:
   - Langlands.RealCoveringGroups.scalarCharacterTwist
-  - Langlands.RealCoveringGroups.coinducedTwistedTransitivity
-  - Langlands.RealCoveringGroups.coinducedTwistedTransitivity_apply
-  - Langlands.RealCoveringGroups.coinducedTwistedTransitivity_eval
-  - Langlands.RealCoveringGroups.mem_kFiniteVectors_coinducedTwistedTransitivity_iff
-  - Langlands.RealCoveringGroups.contMDiff_coinducedTwistedTransitivity_iff
-  - Langlands.RealCoveringGroups.splitExponentialCharacter
-  - Langlands.RealCoveringGroups.normalizedInducingRepresentation_union
-  - Langlands.RealCoveringGroups.normalizedInductionStages
   - Langlands.RealCoveringGroups.exists_originalLevi_inducing_data_at_exponential
   - Langlands.RealCoveringGroups.exists_originalStandardParabolic_levi_retraction
   - Langlands.RealCoveringGroups.subgroupComapSubtypeInfEquiv
-  - Langlands.RealCoveringGroups.exists_mulEquiv_leviBorelCompactIntersection
-  - Langlands.RealCoveringGroups.exists_equiv_smoothCompactCoinduced_comp_inducing
-  - Langlands.RealCoveringGroups.leviBorelProjectionKernelHomeomorph
-  - Langlands.RealCoveringGroups.imaginaryLevi_positiveRoots_partition
   - Langlands.RealCoveringGroups.exists_equiv_smoothCompactRestrictionAlong
   - Langlands.RealCoveringGroups.exists_equiv_smoothCompactRestriction_piSubgroups
   - Langlands.RealCoveringGroups.exists_inducedCompactOrbit_of_restriction_equiv
-  - Langlands.RealCoveringGroups.exists_homeomorph_coveringLeviRetraction_kernel
 verification:
   statement: accepted
   proof: accepted
@@ -59,10 +40,11 @@ source:
 
 # The Normalizing Character in Induction in Stages
 
-**Auxiliary analytic results.** The reference edition also formalizes the supplementary analytic statements on this page. Their hypotheses and original proofs are recorded in the [reference exposition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_induction_stages.md) and the [list of supplementary declarations](../../../../../reduction/verification/proposition-8-1/supplementary-results.json). The metadata above lists the declarations retained in the compact edition.
-
-
-**Supplementary results.** The additional analytic assertions on this page are used in independent comparisons of parabolic induction. Their original proofs are identified in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_induction_stages.md).
+**Scope.** The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/normalized_induction_stages.md) proves transitivity for equivariant
+functions and its compatibility with the normalizing characters. We retain
+the character twist, the Levi retraction, the inducing action and the compact
+restriction maps. The unitarity equivalences (8.2)(a) and (8.3)(a) of
+[ABPTV, Section 8](https://doi.org/10.1090/S0894-0347-06-00530-3) remain hypotheses.
 
 Let $\operatorname{Ind}_j(\sigma)$ denote the space of functions $f:G\to V$ satisfying
 $f(j(b)g)=\sigma(b)f(g)$, for a homomorphism $j:B\to G$ and a complex representation
@@ -238,8 +220,17 @@ the compact differential. By compact equivariance, $(Ev)(j(s_K(k)))=v(1)(k)$, an
 identity holds for $A(dj(Y))v$. Apply the preceding proposition and extend by $D$-equivariance.
 In particular a compact Frobenius vector $k\mapsto a(\mu(k)v)$ attached to a compact type
 $\mu$ and a Cartan intertwiner $a$ extends to an ambient function with identity value $a(v)$.
-[[node:unitary_shimura.coinduced_transitivity|Evaluation in stages]]. $\square$
+[Evaluation in stages](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/coinduced_transitivity.md). $\square$
 
 The reference edition records the separate assertions. [originalLeviRetraction_ker_le_borelRadical](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalParabolicKernelInBorel.lean#L39).
 
 The reference edition gives the corresponding [Lie structure on the inverse image](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSubgroupLieStructure.lean#L21).
+
+The following proofs are preserved in the earlier Lean edition.
+
+- [`CoveringLeviRetractionKernel.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringLeviRetractionKernel.lean#L20)
+- [`ImaginaryLeviPositiveRoots.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviPositiveRoots.lean#L19)
+- [`LeviBorelCompactIntersection.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviBorelCompactIntersection.lean)
+- [`LeviBorelProjectionKernel.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviBorelProjectionKernel.lean#L13)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedInductionStages.lean#L212) includes supplementary proofs for this entry.

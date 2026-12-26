@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixInvolution
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixRootSystem
 import LanglandsLean.AlgebraicGroups.RootData.LieEquivCartanRoots
@@ -22,13 +21,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure
-attribute [local instance] isCartanSubalgebra_typeBDiagonalCartan
-  isTriangularizable_typeBDiagonalCartan
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -40,11 +34,9 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
 local notation "L" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
-local instance originalTypeBTopologicalGroup : IsTopologicalGroup (S ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Chart G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
-local instance originalTypeBFinite : FiniteDimensional ℝ L :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in

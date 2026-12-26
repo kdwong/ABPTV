@@ -9,6 +9,12 @@ topics:
 uses:
   - root_data.coordinate_root_datum_base_change
   - root_data.standard_coordinate_root_sets
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.F4RootDatumCoordinates
+  declarations:
+    - Langlands.RootData.exists_rootSetF4_f4_coordinateBaseChange
 verification: {}
 ---
 
@@ -41,5 +47,3 @@ gives precisely the displayed vectors. Each signed vector, each signed
 pair, and each half-sum occurs in that table. These finite identities
 are equalities of rational coordinates and remain equalities over the
 real field. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

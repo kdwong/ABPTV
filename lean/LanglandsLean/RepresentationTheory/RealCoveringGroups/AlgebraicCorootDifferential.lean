@@ -1,6 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # Coroot identification from the differentiated reflection
@@ -27,49 +26,6 @@ variable {K L : Type*} [Field K] [CharZero K]
   [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
-private theorem eq_coroot_of_reflection_preserves_traceForm
-    (α : Weight K H L) (h : H) (htwo : α h = 2)
-    (hisom : ∀ x y : H,
-      traceForm K H L (x - α x • h) (y - α y • h) = traceForm K H L x y) :
-    h = IsKilling.coroot α := by
-  have horth : h ∈ (traceForm K H L).orthogonal α.ker := by
-    intro x hx
-    have hxzero : α x = 0 := hx
-    have hneg : h - α h • h = -h := by
-      rw [htwo]
-      module
-    have hxfix : x - α x • h = x := by simp [hxzero]
-    have heq := hisom h x
-    rw [hneg, hxfix, map_neg, LinearMap.neg_apply] at heq
-    have hmul : (2 : K) * traceForm K H L h x = 0 := by
-      linear_combination -heq
-    rw [traceForm_comm]
-    exact (mul_eq_zero.mp hmul).resolve_left two_ne_zero
-  have hspan : h ∈ K ∙ IsKilling.coroot α := by
-    rw [← IsKilling.orthogonal_span_coroot_eq_ker α,
-      LinearMap.BilinForm.orthogonal_orthogonal
-        (IsKilling.traceForm_cartan_nondegenerate K L H)
-        (traceForm_isSymm K H L).isRefl] at horth
-    exact horth
-  apply IsKilling.eq_coroot_of_mem_corootSpace_of_two α _ htwo
-  change h ∈ (corootSpace α).toSubmodule
-  rwa [IsKilling.coe_corootSpace_eq_span_singleton]
-
-/-- A Lie automorphism inducing the normalized reflection on the original
-Cartan identifies its reflection vector with the canonical Lie coroot.
-Preservation of the Killing form follows from the Lie automorphism. -/
-theorem eq_coroot_of_lieEquiv_reflection
-    (α : Weight K H L) (h : H) (htwo : α h = 2)
-    (f : L ≃ₗ⁅K⁆ L)
-    (hreflect : ∀ x : H, f (x : L) = (x : L) - α x • (h : L)) :
-    h = IsKilling.coroot α := by
-  apply eq_coroot_of_reflection_preserves_traceForm H α h htwo
-  intro x y
-  change killingForm K L ((x : L) - α x • (h : L))
-    ((y : L) - α y • (h : L)) = killingForm K L (x : L) (y : L)
-  rw [← hreflect x, ← hreflect y]
-  exact LieAlgebra.killingForm_of_equiv_apply f x y
-
 section Derived
 
 variable {k g : Type*} [Field k] [CharZero k] [LieRing g] [LieAlgebra k g]
@@ -77,42 +33,6 @@ variable {k g : Type*} [Field k] [CharZero k] [LieRing g] [LieAlgebra k g]
   (a : LieSubalgebra k g)
   [(a.comap (derivedSeries k g 1).incl).IsCartanSubalgebra]
   [IsTriangularizable k (a.comap (derivedSeries k g 1).incl) (derivedSeries k g 1)]
-
-/-- The reflection vector belongs to the actual derived ideal and equals the canonical
-coroot there. Membership follows by applying the reflection to a vector of the
-derived Cartan on which the root is nonzero. -/
-theorem eq_derived_coroot_of_ambient_lieEquiv_reflection
-    (β : (a.comap (derivedSeries k g 1).incl).root) (χ : a → k)
-    (hβ : ∀ x : a.comap (derivedSeries k g 1).incl, β.1 x = χ ⟨x.1.1, x.2⟩)
-    (h : a) (htwo : χ h = 2) (f : g ≃ₗ⁅k⁆ g)
-    (hreflect : ∀ x : a, f (x : g) = (x : g) - χ x • (h : g)) :
-    (h : g) = (((IsKilling.coroot β.1 : a.comap (derivedSeries k g 1).incl) :
-      derivedSeries k g 1) : g) := by
-  let D := derivedSeries k g 1
-  let b := a.comap D.incl
-  obtain ⟨x, hx⟩ : ∃ x : b, β.1 x ≠ 0 := by
-    by_contra! hz
-    exact b.isNonZero_coe_root β (funext hz)
-  have hfx : f (x.1 : g) ∈ D := (derivedLieEquiv f x.1).property
-  have hxsub : β.1 x • (h : g) ∈ D := by
-    have hd := D.sub_mem x.1.property hfx
-    have he : f (x.1 : g) = (x.1 : g) - β.1 x • (h : g) := by
-      rw [hβ]
-      exact hreflect ⟨x.1.1, x.2⟩
-    rwa [he, sub_sub_cancel] at hd
-  have hh : (h : g) ∈ D := by
-    change (h : g) ∈ D.toSubmodule
-    simpa only [smul_smul, inv_mul_cancel₀ hx, one_smul] using D.smul_mem (β.1 x)⁻¹ hxsub
-  let y : b := ⟨⟨h, hh⟩, h.property⟩
-  have hy : β.1 y = 2 := (hβ y).trans htwo
-  have hreflect' (z : b) : derivedLieEquiv f (z : D) =
-      (z : D) - β.1 z • (y : D) := by
-    apply Subtype.ext
-    change f (z.1 : g) = (z.1 : g) - β.1 z • (h : g)
-    rw [hβ]
-    exact hreflect ⟨z.1.1, z.2⟩
-  exact congrArg (fun z : b ↦ (z.1 : g))
-    (eq_coroot_of_lieEquiv_reflection b β.1 y hy (derivedLieEquiv f) hreflect')
 
 /-- An automorphism preserving the ambient Cartan and fixing a root kernel
 acts on the Cartan by the identity or by the canonical root reflection. -/

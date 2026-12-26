@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootBaseRegularDirection
-import Mathlib.Tactic
 
 /-!
 # The exact simple-root half-sum and positive-root shifts

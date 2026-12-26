@@ -14,10 +14,8 @@ namespace Langlands.RealCoveringGroups
 
 set_option quotPrecheck false
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -35,10 +33,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   (C : AlgebraicDoubleCover (S ⟶ G.X) E)
   (B₀ : Subobject G)
 
-private local instance : FiniteDimensional ℝ Lie[G] := inferInstanceAs (FiniteDimensional ℝ (V G))
-private local instance : IsAlgebraicGroup G.X.left (Spec R) :=
-  { toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-    toLocallyOfFiniteType := inferInstance }
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 private local instance {H : Type*} [Group H] (δ : FDRep ℂ H) : Module ℝ δ :=
   Module.restrictScalars ℝ ℂ δ
 private local instance {H : Type*} [Group H] (δ : FDRep ℂ H) : IsScalarTower ℝ ℂ δ :=
@@ -141,58 +136,5 @@ theorem OriginalCoveredPetiteConstituentEquality.for_normalized_family
     exact Representation.Equiv.refl _
   have hInducing := petiteWeylConstituents_eq_of_inducing_equiv Ac Kc (compactRootVectors hR) hδ hδ₁ hInd
   exact ⟨κ, hκ, hδ, hLevel, hInducing.trans (hCharts.symm.trans (hClasses₁ κ₁ hκ₁ hδ₁ hLevel₁))⟩
-
-include hϑ hθ hc in
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2300000 in
-/-- The constituent equality for a prescribed Weyl identification and
-pseudospherical compact extension. The quarter turns determine the Weyl
-identification, and Proposition 5.2 determines the extension. -/
-theorem OriginalCoveredPetiteConstituentEquality.for_prescribed_weyl
-    (hp : IsCoveringMap (C.proj : E → (S ⟶ G.X)))
-    (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
-    (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀)
-    (hProof : OriginalCoveredPetiteConstituentEquality G θ C B₀)
-    [IsKilling ℝ Lie[G]] {nA nK : ℕ}
-    [ChartedSpace (Fin nA → ℝ) A] [LieGroup 𝓘(ℝ, Fin nA → ℝ) ∞ A]
-    [ChartedSpace (Fin nK → ℝ) Kc] [LieGroup 𝓘(ℝ, Fin nK → ℝ) ∞ Kc] [CompactSpace Kc]
-    {a : LieSubalgebra ℝ Lie[G]} [a.IsCartanSubalgebra]
-    {hs : ContMDiff (J G) (J G) ∞ θ} {hi : ContMDiff (J G) (J G) ∞ θ.symm}
-    {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ Lie[G]} {rot : a.root → ℝ → Kc}
-    (hR : IsNormalizedRootFamily (IG := J G) (IK := 𝓘(ℝ, Fin nK → ℝ))
-      (IA := 𝓘(ℝ, Fin nA → ℝ)) C B K M θ hs hi a φ rot) :
-    letI : IsTriangularizable ℝ a Lie[G] := hR.2.2.2.2.1
-    let Q := IsKilling.rootSystem a
-    let IK := 𝓘(ℝ, Fin nK → ℝ)
-    ∀ (b : Q.Base) (w : W ≃* Q.weylGroup) (v : a.root → ↥N),
-      (∀ α, (v α : E) = (rot α (Real.pi / 2) : E)) →
-      (∀ α, w (QuotientGroup.mk (v α)) = weylGroup.ofIdx Q α) →
-      ∀ (δ : FDRep ℂ Mc), (preimageCover C M).IsGenuine δ.ρ → IsPseudosphericalMType hR δ.ρ →
-        ∀ (κ : Representation ℂ Kc δ)
-          (hκ : IsSmoothFiniteRepresentation (I := IK) inferInstance κ)
-          (hδ : κ.comp (coveredCartanInclusion hR) = δ.ρ),
-          HasRepresentationLevelAtMost _ κ hκ (compactRootVectors hR) (1 / 2) →
-          petiteWeylConstituents (IK := IK) Ac Kc (compactRootVectors hR) δ.ρ hδ =
-            petiteIrreducibleWeylTypes Ac Kc Q b w := by
-  intro Q IK b w v hv hw δ hg hps κ hκ hδ hLevel
-  letI := hR.2.2.2.2.1
-  obtain ⟨w₀, v₀, hv₀, hw₀, hClasses⟩ := OriginalCoveredPetiteConstituentEquality.for_normalized_family
-    G ϑ hϑ θ hθ hc C B₀ hG hB hProof hR
-  have hWeyl : w = w₀ := by
-    have hinv := weylMulEquiv_eq_of_simple_reflections Q b (f := w.symm) (g := w₀.symm) (by
-      intro i
-      have hTurn : v i = v₀ i := Subtype.ext ((hv i).trans (hv₀ i).symm)
-      calc
-        w.symm (weylGroup.ofIdx Q i) = QuotientGroup.mk (v i) := w.symm_apply_eq.mpr (hw i).symm
-        _ = QuotientGroup.mk (v₀ i) := congrArg QuotientGroup.mk hTurn
-        _ = w₀.symm (weylGroup.ofIdx Q i) := (w₀.symm_apply_eq.mpr (hw₀ i).symm).symm)
-    exact congrArg MulEquiv.symm hinv
-  obtain ⟨κ₀, hκ₀, hδ₀, hLevel₀, hEq⟩ := hClasses b δ hg hps
-  obtain ⟨_, _, hUnique⟩ := existsUnique_petite_inducing_extension_for_family
-    G ϑ hϑ θ hθ hc C B₀ hp hG hB hR δ hps
-  have hExtension : κ = κ₀ :=
-    (hUnique κ ⟨hκ, hδ, hLevel⟩).trans (hUnique κ₀ ⟨hκ₀, hδ₀, hLevel₀⟩).symm
-  subst κ₀
-  simpa only [hWeyl] using hEq
 
 end Langlands.RealCoveringGroups

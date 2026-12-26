@@ -19,22 +19,12 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalQuarterTurnWeyl
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalBasedQuarterTurns
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalQuarterReflection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRotationNormalizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullNormalizer
   declarations:
   - Langlands.RealCoveringGroups.exists_typeB_prescribedQuarter_reflection_of_projection
-  - Langlands.RealCoveringGroups.exists_typeBOriginalFullCompactWeylEquiv_on_prescribedQuarterTurns
-  - Langlands.RealCoveringGroups.exists_orthogonalPairedPlaneRotation_quarter_weyl
-  - Langlands.RealCoveringGroups.exists_orthogonalDoubledPlaneRotation_quarter_weyl
-  - Langlands.RealCoveringGroups.exists_typeB_chain_quarter_weyl
-  - Langlands.RealCoveringGroups.exists_typeB_short_quarter_weyl
-  - Langlands.RealCoveringGroups.exists_typeD_paired_quarter_weyl
   - Langlands.RealCoveringGroups.signedPermutationWeylEquiv_of_rootSetB_simple
   - Langlands.RealCoveringGroups.exists_typeB_prescribedQuarter_weylEquiv_of_projection
-  - Langlands.RealCoveringGroups.exists_typeBOriginalCompactWeylEquiv_on_prescribedQuarterTurns
 verification:
   alignment: pending
 ---
@@ -99,3 +89,7 @@ Each prescribed curve lies in the compact identity component
 because it is continuous and begins at the identity. The comparison
 therefore applies to its value at $\pi/2$, with the given original
 split torus. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeBOriginalFullNormalizer.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalFullNormalizer.lean#L46) and [`TypeBOriginalRotationNormalizer.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalRotationNormalizer.lean#L46).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/orthogonal_quarter_turn_weyl.md) includes supplementary proofs for this entry.

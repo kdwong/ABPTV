@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
-import Mathlib.GroupTheory.NoncommPiCoprod
 
 /-!
 # The original Borel logarithms from their actual Cartan differentials

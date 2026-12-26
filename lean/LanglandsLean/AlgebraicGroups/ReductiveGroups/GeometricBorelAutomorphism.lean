@@ -26,7 +26,7 @@ variable {K : Type u} [Field K] [IsAlgClosed K]
 local notation "S" => Spec (CommRingCat.of K)
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem solvableSubgroup_mapIso {A : Grp (Over S)}
+theorem solvableSubgroup_mapIso {A : Grp (Over S)}
     (e : A ≅ A) (P : Subobject A) (hP : IsSmoothConnectedSolvableSubgroup A P) :
     IsSmoothConnectedSolvableSubgroup A ((Subobject.map e.hom).obj P) := by
   have h : (Subobject.map e.hom).obj P = Subobject.mk (P.arrow ≫ e.hom) := by
@@ -125,25 +125,5 @@ theorem IsGeometricBorelSubgroup.mapIso {k K : Type u} [Field k] [Field K]
   change IsBorelSubgroup (F.obj A) (baseChangeSubgroup f A ((Subobject.map e.hom).obj P))
   rw [baseChangeSubgroup_mapIso]
   exact borel_mapIso (F.mapIso e) _ hP
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The inverse image of a geometric Borel under an algebraic involution is a geometric Borel.
-
-Blueprint: unitary_shimura.borel_cartan_comparison
--/
-theorem IsGeometricBorelSubgroup.pullback_involution {k K : Type u} [Field k] [Field K]
-    [Algebra k K] [IsAlgClosure k K] {A : Grp (Over (Spec (CommRingCat.of.{u} k)))}
-    {P : Subobject A} (hP : IsGeometricBorelSubgroup k K A P) (f : A ⟶ A)
-    (hf : f ≫ f = 𝟙 A) : IsGeometricBorelSubgroup k K A ((Subobject.pullback f).obj P) := by
-  let e : A ≅ A := ⟨f, f, hf, hf⟩
-  let : IsIso f := e.isIso_hom
-  have he : (Subobject.map f).obj ((Subobject.map f).obj P) = P := by
-    let E := Subobject.mapIsoToOrderIso e
-    change E (E.symm P) = P
-    exact E.apply_symm_apply P
-  have h := Subobject.pullback_map_self f ((Subobject.map f).obj P)
-  rw [he] at h
-  rw [h]
-  exact hP.mapIso e
 
 end Langlands.ReductiveGroups

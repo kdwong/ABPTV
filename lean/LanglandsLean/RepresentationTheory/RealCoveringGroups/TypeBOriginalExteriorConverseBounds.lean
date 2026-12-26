@@ -4,7 +4,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinTableSixSt
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupIrreducibility
 /-! # Converse for the original genuine petite compact types
 
-Unverified draft; see original-genuine-petite-converse-proof.md. The bounds concern every
+The bounds concern every
 original normalized root, and inducing occurrences are maps on the literal original covering
 Cartan. -/
 noncomputable section
@@ -21,12 +21,7 @@ set_option maxErrors 25
 attribute [local instance] tensorAddCommGroup directSumTensorAddCommGroup LieRing.ofAssociativeRing
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 open scoped SpecialOrthogonalCayley
-local instance originalGenuineConverseRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance originalGenuineConverseScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-local instance originalGenuineConverseTensorGroup (V W : Type*) [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup W] [Module ℂ W] : AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 section ExteriorSmoothness
 variable {J Γ E H : Type*} [Fintype J] [LinearOrder J] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [Group Γ] [TopologicalSpace Γ]
@@ -81,8 +76,7 @@ local notation "Jₗ" => Fin (n + 2)
 local notation "Uₗ" => (Fin 2 ⊕ Fin (Fintype.card Jₗ - 2)) ≃ Jₗ
 local notation "Sₗ" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so Jₗ ℝ)
 local notation "Iₗ" => 𝓘(ℝ, ↥Sₗ)
-local instance originalConversePositiveOrder : LinearOrder J₀ :=
-  inferInstanceAs (LinearOrder (Unit ⊕ₗ Fin (n + 1)))
+attribute [local instance] originalExhaustionPositiveCoordinateOrder originalExhaustionHodgeAddCommGroup
 variable (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup ((Unit ⊕ Fin (n + 1))) ℝ) L)
   (hpL : IsCoveringMap (CL.proj : L → _))
 /-- The native positive exterior pullback is smooth and has plane level one
@@ -116,16 +110,13 @@ theorem typeBOriginalLeftExterior_plane_properties (k : ℕ) :
   have he₀ (t : ℝ) : CL.proj (typeACoveredCompactPlaneRotation CL' hpL' e t) =
       typeACompactPlaneRotation e₀ t := by
     apply F.injective
-    rw [hproj, typeACoveredCompactPlaneRotation_proj, specialOrthogonalCoordinateReindex_plane]
+    rw [hproj, typeACoveredCompactPlaneRotation_proj, specialOrthogonalReindex_planeRotation]
     congr 1; ext i; change (e i).val = (p (p.symm (e i))).val
     exact congrArg Fin.val (p.apply_symm_apply (e i)).symm
   exact typeBOriginal_exterior_plane_bound CL.proj k hs
     (typeACoveredCompactPlaneRotation CL' hpL' e)
     (contMDiff_typeACoveredCompactPlaneRotation CL' hpL' e)
     (typeACoveredCompactPlaneRotation_zero CL' hpL' e) e₀ he₀ z hz
-local instance originalConverseHodgeGroup (k : ℕ) (hk : 2 * k = Fintype.card J₀) (u : ℂ) :
-    AddCommGroup ↥(compactMiddleExteriorEigenspace («J» := J₀) k hk u).toSubmodule :=
-  Submodule.addCommGroup _
 /-- The actual native middle-Hodge pullback inherits smoothness and the
 unit plane bound through its invariant inclusion in the exterior power. -/
 theorem typeBOriginalLeftMiddle_plane_properties (k : ℕ) (hk : 2 * k = Fintype.card J₀) (u : ℂ) :

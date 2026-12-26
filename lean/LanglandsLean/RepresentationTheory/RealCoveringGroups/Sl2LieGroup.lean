@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2IwasawaCoordinates
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Structures
 
 /-!
@@ -45,10 +43,6 @@ Blueprint: unitary_shimura.sl2_lie_group
 def sl2Coordinates (g : RealCoveringGroup.RealSL 2) : (ℝ × ℝ × ℝ) :=
   (g 0 0, g 1 0, sl2IwasawaUnipotentParameter g)
 
-private lemma firstColumn_pos (g : RealCoveringGroup.RealSL 2) :
-    0 < (g 0 0)^2 + (g 1 0)^2 :=
-  Real.sqrt_pos.mp (sl2IwasawaRadius_pos g)
-
 private lemma den_pos (p : sl2CoordinateDomain) : 0 < p.val.1^2+p.val.2.1^2 := p.property
 
 private def fromCoordinates (p : sl2CoordinateDomain) : RealCoveringGroup.RealSL 2 :=
@@ -61,8 +55,8 @@ private def fromCoordinates (p : sl2CoordinateDomain) : RealCoveringGroup.RealSL
     ring⟩
 
 private lemma from_coordinates (g : RealCoveringGroup.RealSL 2) :
-    fromCoordinates ⟨sl2Coordinates g, firstColumn_pos g⟩ = g := by
-  have hD : (g 0 0)^2 + (g 1 0)^2 ≠ 0 := (firstColumn_pos g).ne'
+    fromCoordinates ⟨sl2Coordinates g, sl2_first_column_sq_pos g⟩ = g := by
+  have hD : (g 0 0)^2 + (g 1 0)^2 ≠ 0 := (sl2_first_column_sq_pos g).ne'
   have hd : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
     simpa only [Matrix.det_fin_two] using g.property
   apply Subtype.ext
@@ -111,7 +105,7 @@ private lemma continuous_fromCoordinates : Continuous fromCoordinates := by
 Blueprint: unitary_shimura.sl2_lie_group
 -/
 def sl2CoordinatesHomeomorph : RealCoveringGroup.RealSL 2 ≃ₜ sl2CoordinateDomain where
-  toFun g := ⟨sl2Coordinates g, firstColumn_pos g⟩
+  toFun g := ⟨sl2Coordinates g, sl2_first_column_sq_pos g⟩
   invFun := fromCoordinates
   left_inv := from_coordinates
   right_inv p := Subtype.ext (coordinates_from p)
@@ -170,7 +164,7 @@ lemma contMDiff_sl2Entry (i j : Fin 2) :
     (contDiff_snd.comp contDiff_snd).contMDiff.comp contMDiff_sl2Coordinates
   have hden := (ha.pow 2).add (hc.pow 2)
   have hdne : ∀ g : RealCoveringGroup.RealSL 2, (g 0 0)^2+(g 1 0)^2 ≠ 0 :=
-    fun g => (firstColumn_pos g).ne'
+    fun g => (sl2_first_column_sq_pos g).ne'
   fin_cases i <;> fin_cases j
   · exact ha
   · change ContMDiff 𝓘(ℝ,(ℝ × ℝ × ℝ)) 𝓘(ℝ,ℝ) ∞ (fun g : RealCoveringGroup.RealSL 2 => g 0 1)
@@ -202,19 +196,10 @@ lemma contMDiff_toRealSL_of_entries {f : N → RealCoveringGroup.RealSL 2}
     ContMDiff J 𝓘(ℝ,(ℝ × ℝ × ℝ)) ∞ f := by
   apply ContMDiff.of_comp_isOpenEmbedding sl2Coordinates_isOpenEmbedding
   have hden := ((h 0 0).pow 2).add ((h 1 0).pow 2)
-  have hne : ∀ n : N, (f n 0 0)^2+(f n 1 0)^2 ≠ 0 := fun n => (firstColumn_pos (f n)).ne'
+  have hne : ∀ n : N, (f n 0 0)^2+(f n 1 0)^2 ≠ 0 := fun n => (sl2_first_column_sq_pos (f n)).ne'
   have hx : ContMDiff J 𝓘(ℝ,ℝ) ∞ (fun n => sl2IwasawaUnipotentParameter (f n)) :=
     (((h 0 0).mul (h 0 1)).add ((h 1 0).mul (h 1 1))).div₀ hden hne
   exact (h 0 0).prodMk_space ((h 1 0).prodMk_space hx)
-
-/-- Smoothness into the actual special linear group is equivalent to smoothness of its actual matrix coefficients.
-
-Blueprint: unitary_shimura.sl2_lie_group
--/
-theorem contMDiff_toRealSL_iff_entries {f : N → RealCoveringGroup.RealSL 2} :
-    ContMDiff J 𝓘(ℝ, ℝ × ℝ × ℝ) ∞ f ↔
-      ∀ i j, ContMDiff J 𝓘(ℝ, ℝ) ∞ (fun n ↦ f n i j) :=
-  ⟨fun hf i j ↦ (contMDiff_sl2Entry i j).comp hf, contMDiff_toRealSL_of_entries⟩
 
 /-- Actual matrix multiplication and adjugate inversion make the original special linear group a smooth real Lie group.
 

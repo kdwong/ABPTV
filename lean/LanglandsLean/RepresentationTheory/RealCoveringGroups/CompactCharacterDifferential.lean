@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 Home node: unitary_shimura.metaplectic_determinant_twists.

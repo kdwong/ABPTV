@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LieGroups.HomomorphismDifferential
 
 /-! # Locating a central kernel by conjugating its logarithms -/
 

@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootWei
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCharacterDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
-import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 Home node: unitary_shimura.metaplectic_determinant_twists.

@@ -1,5 +1,4 @@
 import Mathlib.RepresentationTheory.Intertwining
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
 
 /-!

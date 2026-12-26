@@ -55,10 +55,14 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharactersForFamily
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
   declarations:
   - Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection
   - Langlands.RealCoveringGroups.HasNonexceptionalPseudosphericalCenter
   - Langlands.RealCoveringGroups.exists_original_central_character_bijection_for_normalizedRootFamily
+  - Langlands.RealCoveringGroups.center_le_splitTorus_points_of_regularCartan
+  - Langlands.RealCoveringGroups.splitTorus_exp_eq_one_of_mem_center
+  - Langlands.RealCoveringGroups.center_le_compactCartanIntersection_of_faithful_lie
 verification:
   alignment: pending
 generality:

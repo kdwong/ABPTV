@@ -1,21 +1,77 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalWeylPetiteness
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactWeylPetiteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilies
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassEquality
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylClassOccurrence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilyPetiteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoRowRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 
 /-! # The signed and two-row families in types B and C -/
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Function Set Module RootPairing
+
+section SignedWeylFamily
+
+open Representation
+
+variable {ι X Y : Type*} [Fintype ι] [AddCommGroup X] [Module ℝ X]
+  [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
+  (P : RootPairing ι ℝ X Y) [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]
+  (b : P.Base) {n : ℕ}
+
+private theorem cartanMatrix_C_ne_zero_iff_B {i j : Fin (n + 1)} :
+    CartanMatrix.C (n + 1) i j ≠ 0 ↔ CartanMatrix.B (n + 1) i j ≠ 0 := by
+  rw [← CartanMatrix.B_transpose]
+  simp only [Matrix.transpose_apply, CartanMatrix.B, Matrix.of_apply, Fin.ext_iff]
+  split_ifs <;> omega
+
+/-- The signed and two-row families are petite for the same based
+identification in types B and C. -/
+theorem signedSubset_and_twoRow_petite_of_based_weylEquiv
+    (e : b.support ≃ Fin (n + 1))
+    (hC : (∀ i j, b.cartanMatrix i j = CartanMatrix.B (n + 1) (e i) (e j)) ∨
+          (∀ i j, b.cartanMatrix i j = CartanMatrix.C (n + 1) (e i) (e j)))
+    (q : SignedPermutation (Fin (n + 1)) ≃* P.weylGroup)
+    (hq : ∀ i : b.support, q (typeBStandardSimpleReflection n (e i)) = weylGroup.ofIdx P i)
+    (hG₂ : IsEmpty P.EmbeddedG2) :
+    (∀ k, IsPetiteWeylRepresentation P b
+      ((signedSubsetRepresentation (ι := Fin (n + 1)) k).comp q.symm.toMonoidHom)) ∧
+    (∀ k, IsPetiteWeylRepresentation P b
+      ((twoRowDeletionKernel (ι := Fin (n + 1)) k).toRepresentation.comp
+        (SemidirectProduct.rightHom.comp q.symm.toMonoidHom))) := by
+  rcases hC with hC | hC
+  · constructor
+    · intro k
+      exact petite_of_labelled_pair_test P b e _ hC (typeBStandardSimpleReflection n) q hq hG₂
+        (signedSubsetRepresentation k) typeB_signedSubset_pair_eq_zero
+    · intro k
+      apply petite_comp_subrepresentation P b
+      exact petite_of_labelled_pair_test P b e _ hC (typeBStandardSimpleReflection n) q hq hG₂
+        ((unsignedSubsetRepresentation (ι := Fin (n + 1)) (k + 1)).comp
+          SemidirectProduct.rightHom) typeB_unsignedSubset_pair_eq_zero
+  · constructor
+    · intro k
+      exact petite_of_labelled_pair_test P b e _ hC (typeBStandardSimpleReflection n) q hq hG₂
+        (signedSubsetRepresentation k) (fun i j hij hc ↦
+          typeB_signedSubset_pair_eq_zero i j hij (cartanMatrix_C_ne_zero_iff_B.mp hc))
+    · intro k
+      apply petite_comp_subrepresentation P b
+      exact petite_of_labelled_pair_test P b e _ hC (typeBStandardSimpleReflection n) q hq hG₂
+        ((unsignedSubsetRepresentation (ι := Fin (n + 1)) (k + 1)).comp
+          SemidirectProduct.rightHom) (fun i j hij hc ↦
+          typeB_unsignedSubset_pair_eq_zero i j hij (cartanMatrix_C_ne_zero_iff_B.mp hc))
+
+end SignedWeylFamily
+
+end
+
 open Equiv RootPairing Representation
 open scoped ContDiff Manifold MonoidAlgebra
-
-namespace Langlands.RealCoveringGroups
 
 variable {n : ℕ}
 local notation "J" => Fin (n + 1)
@@ -25,18 +81,6 @@ section Based
 
 variable {ι X Y : Type*} [Fintype ι] [AddCommGroup X] [Module ℝ X]
   [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
-
-private theorem petiteWeylPullback_of_equiv
-    (P : RootPairing ι ℝ X Y) [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]
-    (b : P.Base) {L U V : Type*} [Group L]
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
-    {r : Representation ℂ L U} {s : Representation ℂ L V}
-    (e : Representation.Equiv r s) (f : P.weylGroup →* L)
-    (h : IsPetiteWeylRepresentation P b (s.comp f)) :
-    IsPetiteWeylRepresentation P b (r.comp f) := by
-  let g : IntertwiningMap (r.comp f) (s.comp f) :=
-    ⟨e.toLinearEquiv.toLinearMap, fun x ↦ e.toIntertwiningMap.isIntertwining' (f x)⟩
-  exact IsPetiteWeylRepresentation.of_injectiveIntertwiner P h g e.injective
 
 private theorem typeBC_cartan_rank {t : TauCeti.DynkinType}
     (ht : t = .B (n + 1) ∨ t = .C (n + 1)) : t.rank = n + 1 := by
@@ -99,12 +143,12 @@ theorem petiteWeyl_iff_signedSubset_or_twoRow
     obtain ⟨hs, ht⟩ :=
       signedSubset_and_twoRow_petite_of_based_weylEquiv P b e' hc q hq hG₂
     rcases h with ⟨k, _, ⟨a⟩⟩ | ⟨(_ | k), _, ⟨a⟩⟩
-    · exact petiteWeylPullback_of_equiv P b a q.symm.toMonoidHom (hs k)
+    · exact petiteWeyl_of_equiv_pullback P b a q.symm.toMonoidHom (hs k)
     · let z := signedSubsetZeroEquivTrivial (n := n)
       let z' : Representation.Equiv (signedTwoRow n 0) (signedSubsetRepresentation (ι := J) 0) :=
         Representation.Equiv.mk z.symm.toLinearEquiv (fun g ↦ z.symm.isIntertwining' g)
-      exact petiteWeylPullback_of_equiv P b (a.trans z') q.symm.toMonoidHom (hs 0)
-    · exact petiteWeylPullback_of_equiv P b a q.symm.toMonoidHom (ht k)
+      exact petiteWeyl_of_equiv_pullback P b (a.trans z') q.symm.toMonoidHom (hs 0)
+    · exact petiteWeyl_of_equiv_pullback P b a q.symm.toMonoidHom (ht k)
 
 end Based
 
@@ -208,4 +252,3 @@ theorem petiteWeylConstituents_eq_of_signed_multiplicities
 end Occurrence
 
 end Langlands.RealCoveringGroups
-

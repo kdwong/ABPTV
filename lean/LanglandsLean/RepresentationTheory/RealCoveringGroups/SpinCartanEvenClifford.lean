@@ -1,6 +1,5 @@
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.CliffordVectorProducts
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinNormalizerComparison
-import Mathlib.LinearAlgebra.Basis.Basic
 
 /-! # Coordinate monomials in the even Clifford algebra -/
 
@@ -82,37 +81,6 @@ theorem span_evenCoordinateMonomials_eq_even :
       · exact fun u v _ _ hy ↦ hpair u v hy
 
 variable [Invertible (2 : k)]
-
-/-- Products of an even number of vectors of an orthonormal basis lie in
-the spin group and span the even Clifford algebra. -/
-theorem span_evenCoordinateSpinProducts (hQ : ∀ i, Q (e i) = 1) :
-    Submodule.span k
-      {x : CliffordAlgebra Q | x ∈ spinGroup Q ∧
-        ∃ l : List J, Even l.length ∧ x = (l.map (fun i ↦ CliffordAlgebra.ι Q (e i))).prod} =
-      (CliffordAlgebra.even Q).toSubmodule := by
-  have hset :
-      {x : CliffordAlgebra Q | x ∈ spinGroup Q ∧
-        ∃ l : List J, Even l.length ∧ x = (l.map (fun i ↦ CliffordAlgebra.ι Q (e i))).prod} =
-      Set.range (evenCoordinateMonomial Q e) := by
-    ext x
-    constructor
-    · rintro ⟨_, l, hl, hx⟩
-      exact ⟨⟨l, hl⟩, hx.symm⟩
-    · rintro ⟨⟨l, hl⟩, rfl⟩
-      refine ⟨?_, l, hl, rfl⟩
-      change (l.map ((CliffordAlgebra.ι Q : V → CliffordAlgebra Q) ∘ e)).prod ∈ spinGroup Q
-      rw [← List.map_map (f := e) (g := CliffordAlgebra.ι Q)]
-      apply vector_product_mem_spinGroup Q (l.map e)
-      · rintro v hv
-        obtain ⟨i, _, rfl⟩ := List.mem_map.mp hv
-        exact (hQ i).trans_ne one_ne_zero
-      · simpa only [List.length_map] using hl
-      · clear hl
-        induction l with
-        | nil => rfl
-        | cons i l ih =>
-          simp only [List.map_cons, List.prod_cons, hQ, one_mul, ih]
-  rw [hset, span_evenCoordinateMonomials_eq_even]
 
 omit [Fintype J] [Invertible (2 : k)] in
 /-- A coordinate vector anticommutes with each of the distinct coordinate
@@ -234,129 +202,5 @@ theorem cliffordVolume_commute_even
   | zero => rw [mul_zero, zero_mul]
   | add y z hy hz ihy ihz => rw [mul_add, add_mul, ihy, ihz]
   | smul a y hy ih => rw [Algebra.mul_smul_comm, Algebra.smul_mul_assoc, ih]
-
-section Chirality
-
-variable {A : Type*} [Ring A] [Algebra k A]
-
-omit [Invertible (2 : k)] in
-/-- If a Clifford element has parity sign η with respect to the volume
-element, its component from the ε-eigenspace to the γ-eigenspace
-vanishes unless γ = ηε. The idempotents are represented by p and q. -/
-theorem chirality_component_eq_zero
-    (ω c p q : A) (ε γ η : k)
-    (hp : ω * p = ε • p) (hq : ω * q = γ • q)
-    (hcomm : Commute ω q) (hc : ω * c = η • (c * ω))
-    (h : γ ≠ η * ε) : q * c * p = 0 := by
-  have h₁ : ω * (q * c * p) = γ • (q * c * p) := by
-    rw [← mul_assoc, ← mul_assoc, hq, Algebra.smul_mul_assoc, Algebra.smul_mul_assoc]
-  have h₂ : ω * (q * c * p) = (η * ε) • (q * c * p) := by
-    rw [← mul_assoc ω, ← mul_assoc ω, hcomm.eq, mul_assoc q ω,
-      hc, Algebra.mul_smul_comm, Algebra.smul_mul_assoc]
-    simp only [mul_assoc, hp, Algebra.mul_smul_comm, smul_smul]
-  have hz : (γ - η * ε) • (q * c * p) = 0 := by
-    rw [sub_smul, ← h₁, ← h₂, sub_self]
-  exact (smul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr h)
-
-end Chirality
-
-section VectorAction
-
-variable {U I : Type*} [AddCommGroup U] [Module ℝ U] [DecidableEq I]
-  (P : QuadraticForm ℝ U) (b : Basis I ℝ U)
-
-/-- An even spin product of distinct orthogonal coordinate vectors acts
-on the original quadratic space by reversing exactly those coordinates
-that occur in the product. -/
-theorem spinVectorAction_of_evenCoordinateMonomial
-    (horth : ∀ i j, i ≠ j → P.IsOrtho (b i) (b j))
-    (l : List I) (hn : l.Nodup) (he : Even l.length)
-    (x : spinGroup P)
-    (hx : (x : CliffordAlgebra P) = (l.map (fun i ↦ CliffordAlgebra.ι P (b i))).prod)
-    (i : I) :
-    (spinVectorAction P x : Module.End ℝ U) (b i) =
-      (if i ∈ l then (-1 : ℝ) else 1) • b i := by
-  let c : ℝ := if i ∈ l then -1 else 1
-  let v := CliffordAlgebra.ι P (b i)
-  have hc : c * c = 1 := by by_cases h : i ∈ l <;> simp [c, h]
-  have h₀ : v * (x : CliffordAlgebra P) = c • ((x : CliffordAlgebra P) * v) := by
-    by_cases hl : i ∈ l
-    · have hpos : 0 < l.length := List.length_pos_of_mem hl
-      have ho : Odd (l.length - 1) := by
-        obtain ⟨s, hs⟩ := he
-        exact ⟨s - 1, by omega⟩
-      rw [hx, show c = -1 from if_pos hl, ← ho.neg_one_pow]
-      exact cliffordCoordinate_mul_prod_of_mem P b horth i l hn hl
-    · rw [hx, show c = 1 from if_neg hl, ← he.neg_one_pow]
-      exact cliffordCoordinate_mul_prod_of_notMem P b horth i l hl
-  have h₁ : (x : CliffordAlgebra P) * v = c • (v * (x : CliffordAlgebra P)) := by
-    calc
-      (x : CliffordAlgebra P) * v = c • (c • ((x : CliffordAlgebra P) * v)) := by
-        rw [smul_smul, hc, one_smul]
-      _ = c • (v * (x : CliffordAlgebra P)) := congrArg (fun u ↦ c • u) h₀.symm
-  have hinv : (x : CliffordAlgebra P) * (x⁻¹ : spinGroup P) = 1 :=
-    congrArg Subtype.val (mul_inv_cancel x)
-  apply clifford_ι_injective P
-  rw [ι_spinVectorAction]
-  change ((x : CliffordAlgebra P) * v) * (x⁻¹ : spinGroup P) = CliffordAlgebra.ι P (c • b i)
-  rw [h₁, Algebra.smul_mul_assoc, mul_assoc, hinv, mul_one, map_smul]
-
-/-- The diagonal sign action with an even number of reversed coordinates
-has a spin lift given by the corresponding coordinate product. Every
-other spin lift has the same Clifford value up to the scalar sign. -/
-theorem exists_spinLift_coordinateSigns
-    [Nontrivial U] [FiniteDimensional ℝ U]
-    (hP : P.Nondegenerate) (q : ℝ) (hq : q = 1 ∨ q = -1)
-    (hval : ∀ i, P (b i) = q)
-    (horth : ∀ i j, i ≠ j → P.IsOrtho (b i) (b j))
-    (l : List I) (hn : l.Nodup) (he : Even l.length) :
-    let sign (i : I) : ℝ := if i ∈ l then -1 else 1
-    ∃ x : spinGroup P,
-      (x : CliffordAlgebra P) = (l.map (fun i ↦ CliffordAlgebra.ι P (b i))).prod ∧
-      (∀ i, (spinVectorAction P x : Module.End ℝ U) (b i) = sign i • b i) ∧
-      ∀ y : spinGroup P, (∀ i, (spinVectorAction P y : Module.End ℝ U) (b i) = sign i • b i) →
-        (y : CliffordAlgebra P) = x ∨ (y : CliffordAlgebra P) = -(x : CliffordAlgebra P) := by
-  intro sign
-  let : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-  let monomial := (l.map (fun i ↦ CliffordAlgebra.ι P (b i))).prod
-  have hmem : monomial ∈ spinGroup P := by
-    change (l.map ((CliffordAlgebra.ι P : U → CliffordAlgebra P) ∘ b)).prod ∈ spinGroup P
-    rw [← List.map_map (f := b) (g := CliffordAlgebra.ι P)]
-    apply vector_product_mem_spinGroup P (l.map b)
-    · intro u hu
-      obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
-      rw [hval]
-      rcases hq with h | h <;> rw [h] <;> norm_num
-    · simpa using he
-    · have hprod : ((l.map b).map P).prod = q ^ l.length := by
-        clear he hn
-        induction l with
-        | nil => simp
-        | cons i t ih => simp only [List.map_cons, List.prod_cons, hval, ih,
-            List.length_cons, pow_succ']
-      rw [hprod]
-      rcases hq with h | h
-      · rw [h, one_pow]
-      · rw [h, he.neg_one_pow]
-  let x : spinGroup P := ⟨monomial, hmem⟩
-  have haction (i : I) : (spinVectorAction P x : Module.End ℝ U) (b i) = sign i • b i :=
-    spinVectorAction_of_evenCoordinateMonomial P b horth l hn he x rfl i
-  refine ⟨x, rfl, haction, fun y hy ↦ ?_⟩
-  have heq : spinVectorAction P y = spinVectorAction P x := by
-    apply Units.ext
-    apply b.ext
-    exact fun i ↦ (hy i).trans (haction i).symm
-  let z := y * x⁻¹
-  have hz : spinVectorAction P z = 1 := by
-    dsimp only [z]
-    rw [map_mul, map_inv, heq, mul_inv_cancel]
-  have hzx : z * x = y := inv_mul_cancel_right y x
-  have heq' : (y : CliffordAlgebra P) = (z : CliffordAlgebra P) * (x : CliffordAlgebra P) :=
-    (congrArg Subtype.val hzx).symm
-  rcases coe_eq_one_or_neg_one_of_spinVectorAction_eq_one P hP z hz with h | h
-  · exact Or.inl (by rw [heq', h, one_mul])
-  · exact Or.inr (by rw [heq', h, neg_one_mul])
-
-end VectorAction
 
 end Langlands.ClassicalAndExceptionalGroups

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedReductiveLieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCartanRootSystem
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFixedCartan
 import LanglandsLean.AlgebraicGroups.RootData.EmbeddedBaseCartanElement
 
@@ -9,7 +8,7 @@ import LanglandsLean.AlgebraicGroups.RootData.EmbeddedBaseCartanElement
 Home node: unitary_shimura.compact_root_system_and_base.
 The root span is literally the span of the original Cartan root functionals.
 The coweight space is the actual derived Cartan, and the regular element
-is constructed from an arbitrary prescribed usual base. Draft: unverified.
+is constructed from an arbitrary prescribed usual base.
 -/
 
 noncomputable section
@@ -69,7 +68,7 @@ theorem exists_compact_rootSystem_with_base_element
   let : IsTriangularizable ℂ A (ℂ ⊗[ℝ] U) := inferInstance
   let S := Set.range fun i : A.root ↦ (i.1 : A →ₗ[ℂ] ℂ)
   obtain ⟨_, _, P, hP, hPZ, hPred, hroot, _⟩ :=
-    exists_rootSystem_on_ambientRootSpan_of_hasCentralRadical A
+    CartanRestriction.root_system_on_span A
       (LinearEquiv.refl ℂ A) S rfl
   have hroot_eval (i : A.root) (H : A) :
       ((Submodule.span ℂ S).subtype (P.root i)) H = i.1 H := by

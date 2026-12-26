@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleDistinguishedType
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteIntertwinerLifting
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.SimpleModule.Basic
 
 /-!
 # The irreducible subquotient containing a compact type of multiplicity one
@@ -23,40 +20,12 @@ variable {K U A V : Type*} [Group K] [AddCommGroup U] [Module ℂ U]
   [AddCommGroup V] [Module ℂ V]
   [Module A V] [IsScalarTower ℂ A V] {τ : Representation ℂ K U}
 
-private theorem finite_span_range [Module.Finite ℂ U] (f : U →ₗ[ℂ] V) :
-    Module.Finite A (Submodule.span A (Set.range f)) := by
-  exact finite_compactTypeSpan (A := A) f
-
-private theorem submodule_type_scalar
-    {f : τ.IntertwiningMap (algebraActionRepresentation κ V)} (hf : f ≠ 0)
-    (hdim : Module.finrank ℂ (τ.IntertwiningMap (algebraActionRepresentation κ V)) = 1)
-    (S : Submodule A V) (a : τ.IntertwiningMap (algebraActionRepresentation κ S)) :
-    ∃ c : ℂ, ∀ u, (a u : V) = c • f u := by
-  exact compactTypeMap_scalar_of_multiplicity_one κ hf hdim S a
-
-private theorem span_le_of_nonzero_type
-    {f : τ.IntertwiningMap (algebraActionRepresentation κ V)} (hf : f ≠ 0)
-    (hdim : Module.finrank ℂ (τ.IntertwiningMap (algebraActionRepresentation κ V)) = 1)
-    (S : Submodule A V) {a : τ.IntertwiningMap (algebraActionRepresentation κ S)}
-    (ha : a ≠ 0) : Submodule.span A (Set.range f) ≤ S := by
-  exact compactTypeSpan_le_of_nonzero_map κ hf hdim S ha
-
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace K] [ChartedSpace H K] [IsTopologicalGroup K]
   [T2Space K] [CompactSpace K]
   [Module ℝ U] [IsScalarTower ℝ ℂ U] [Module.Finite ℂ U]
   [Module ℝ V] [IsScalarTower ℝ ℂ V]
-
-private theorem exists_nonzero_type_lift
-    (hτ : IsSmoothFiniteRepresentation (I := I) (inferInstance : Module.Finite ℂ U) τ)
-    (hV : IsSmoothLocallyFinite (I := I) (algebraActionRepresentation κ V))
-    {W : Type*} [AddCommGroup W] [Module ℂ W] [Module A W] [IsScalarTower ℂ A W]
-    (q : V →ₗ[A] W) (hq : Function.Surjective q)
-    {g : τ.IntertwiningMap (algebraActionRepresentation κ W)} (hg : g ≠ 0) :
-    ∃ a : τ.IntertwiningMap (algebraActionRepresentation κ V),
-      a ≠ 0 ∧ ∀ u, q (a u) = g u := by
-  exact exists_nonzero_compactType_lift κ (isSemisimpleRepresentation_of_smoothLocallyFinite _ hV) q hq hg
 
 /-- A nonzero intertwiner from a finite-dimensional smooth compact representation
 of multiplicity one generates an algebra submodule with a unique maximal

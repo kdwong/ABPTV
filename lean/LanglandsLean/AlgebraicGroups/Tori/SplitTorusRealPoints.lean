@@ -559,42 +559,6 @@ private theorem diagonalValue_pos_of_mem_connectedComponent (m : L) {p : S ⟶ D
   exact one_ne_zero he
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem diagonal_contractible_identity_component :
-    ContractibleSpace (connectedComponent (1 : S ⟶ D)) := by
-  obtain ⟨q, hcont, hq⟩ := exists_diagonal_scale L
-  let C := connectedComponent (1 : S ⟶ D)
-  let e : C := ⟨1, mem_connectedComponent⟩
-  have hzero (p : S ⟶ D) : q (0, p) = 1 := by
-    apply diagonalPoint_ext L
-    intro m
-    change diagonalValue L m (q (0, p)) = diagonalValueHom L m 1
-    rw [hq, zero_mul, Real.exp_zero, map_one]
-  have hone (p : C) : q (1, p.val) = p.val := by
-    apply diagonalPoint_ext L
-    intro m
-    rw [hq, one_mul, Real.exp_log (diagonalValue_pos_of_mem_connectedComponent L m p.property)]
-  have hmem (t : ℝ) (p : C) : q (t, p.val) ∈ C := by
-    have hc : Continuous (fun s : ℝ ↦ q (s, p.val)) :=
-      hcont.comp (continuous_id.prodMk continuous_const)
-    have ht := hc.mapsTo_connectedComponent 0
-      (show t ∈ connectedComponent (0 : ℝ) by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial)
-    rwa [hzero] at ht
-  let H (z : unitInterval × C) : C := ⟨q (1 - (z.1 : ℝ), z.2.val), hmem _ _⟩
-  have hH : Continuous H :=
-    (hcont.comp ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).prodMk
-      (continuous_subtype_val.comp continuous_snd))).subtype_mk _
-  apply (contractible_iff_id_nullhomotopic C).mpr
-  refine ⟨e, ⟨⟨⟨H, hH⟩, ?_, ?_⟩⟩⟩
-  · intro p
-    apply Subtype.ext
-    change q (1 - (0 : ℝ), p.val) = p.val
-    rw [sub_zero, hone]
-  · intro p
-    apply Subtype.ext
-    change q (1 - (1 : ℝ), p.val) = 1
-    rw [sub_self, hzero]
-
-set_option backward.isDefEq.respectTransparency false in
 private theorem diagonal_exists_square_of_mem_connectedComponent
     {Idx : Type*} (b : Module.Basis Idx ℤ L) {p : S ⟶ D}
     (hp : p ∈ connectedComponent (1 : S ⟶ D)) : ∃ q : S ⟶ D, q ^ 2 = p := by
@@ -849,41 +813,6 @@ theorem eq_one_of_mem_connectedComponent_one_and_sq_eq_one (hT : IsSplitTorus �
       (h ▸ diagonalValue_pos_of_mem_connectedComponent L m hp'))
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The identity component of the real points of a split torus is simply
-connected.
-
-Blueprint: tori.split_torus_scheme
--/
-theorem simplyConnectedSpace_connectedComponent_one (hT : IsSplitTorus ℝ T) :
-    SimplyConnectedSpace (connectedComponent (1 : S ⟶ T.X)) := by
-  obtain ⟨L, _, ⟨e⟩⟩ := hT
-  let D := diagGroupOver RR L
-  let j : (S ⟶ T.X) ≃* (S ⟶ D) :=
-    ((yonedaGrp.mapIso e).app (op S)).groupIsoToMulEquiv
-  have hj : Continuous j := continuous_realPoints_postcomp (G := T.X.left)
-    (H := D.left) e.hom.hom.hom
-  have hk : Continuous j.symm := continuous_realPoints_postcomp (G := D.left)
-    (H := T.X.left) e.inv.hom.hom
-  let C := connectedComponent (1 : S ⟶ T.X)
-  let C' := connectedComponent (1 : S ⟶ D)
-  have hjC (p : C) : j p.val ∈ C' := by
-    have h := hj.mapsTo_connectedComponent 1 p.property
-    rwa [map_one] at h
-  have hkC (p : C') : j.symm p.val ∈ C := by
-    have h := hk.mapsTo_connectedComponent 1 p.property
-    rwa [map_one] at h
-  let i : C ≃ₜ C' := {
-    toFun := fun p ↦ ⟨j p.val, hjC p⟩
-    invFun := fun p ↦ ⟨j.symm p.val, hkC p⟩
-    left_inv := fun p ↦ Subtype.ext (j.symm_apply_apply p.val)
-    right_inv := fun p ↦ Subtype.ext (j.apply_symm_apply p.val)
-    continuous_toFun := (hj.comp continuous_subtype_val).subtype_mk _
-    continuous_invFun := (hk.comp continuous_subtype_val).subtype_mk _ }
-  let : ContractibleSpace C' := diagonal_contractible_identity_component L
-  let : ContractibleSpace C := i.contractibleSpace
-  exact SimplyConnectedSpace.ofContractible C
-
-set_option backward.isDefEq.respectTransparency false in
 /-- A vector whose orbit under the original split torus has regular coefficients
 is a finite sum of weight vectors for algebraic characters of the original torus. -/
 theorem exists_character_weight_sum (hT : IsSplitTorus ℝ T)
@@ -935,17 +864,5 @@ theorem exists_character_weight_sum (hT : IsSplitTorus ℝ T)
       (characterCoordinate_diagonalMonomialCharacter RR L (k i : L))
   rw [hχ]
   exact h.trans (congrArg (fun z : ℝ ↦ z • w (k i)) he)
-
-/-- A vector whose orbit under the original split torus has regular coefficients
-is a finite sum of weight vectors for regular lattice monomials. -/
-theorem exists_regular_weight_sum (hT : IsSplitTorus ℝ T)
-    {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
-    (r : (S ⟶ T.X) →* Module.End ℝ V) (x : V)
-    (hreg : ∀ ℓ : V →ₗ[ℝ] ℝ, ∃ a : Γ(T.X.left, ⊤), ∀ p : S ⟶ T.X,
-      realPointsEvaluation T.X.left p a = ℓ (r p x)) :
-    ∃ (n : ℕ) (b : Fin n → Γ(T.X.left, ⊤)) (w : Fin n → V), x = ∑ i, w i ∧
-      ∀ i p, r p (w i) = realPointsEvaluation T.X.left p (b i) • w i := by
-  obtain ⟨n, χ, w, hx, hw⟩ := exists_character_weight_sum T hT r x hreg
-  exact ⟨n, fun i ↦ characterCoordinate RR (χ i), w, hx, hw⟩
 
 end Langlands.Tori

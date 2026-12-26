@@ -12,7 +12,7 @@ uses:
 lean:
   repository: langlands
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SelfCentralizingRootDetection
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SelectedShortRootPlane
   declarations:
     - Langlands.RealCoveringGroups.exists_nonorthogonal_member_of_selfCentralizing_maximal_family
 verification:

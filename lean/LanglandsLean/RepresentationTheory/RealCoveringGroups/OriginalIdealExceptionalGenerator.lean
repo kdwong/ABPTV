@@ -9,7 +9,6 @@ import LanglandsLean.AlgebraicGroups.RootData.StandardTypeCoordinates
 
 Home node: unitary_shimura.original_ideal_exceptional_comparisons.
 All conjugating elements belong to the original connected compact group.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -19,7 +18,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -33,9 +31,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealExceptionalGeneratorTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
@@ -93,32 +89,10 @@ theorem exists_compact_ideal_conjugates_generator_of_spanning_family
   have hbT : b₁.toSubmodule = Submodule.span ℝ (Z '' (↑S : Set a.root)) := by
     rw [hker, Submodule.map_bot, bot_sup_eq] at hsum
     exact hsum
-  have hcent₁ (X : fixedLieSubalgebra θQ) :
-      (∀ Y ∈ b₁ ⊓ fixedLieSubalgebra θQ, ⁅(X : Q), Y⁆ = 0) ↔ (X : Q) ∈ b₁ := by
-    constructor
-    · intro hX
-      have hn : (X : Q) ∈ b₁.normalizer := by
-        apply (b₁.mem_normalizer_iff (X : Q)).mpr
-        intro Y hY
-        have hYT : Y ∈ Submodule.span ℝ (Z '' (↑S : Set a.root)) := hbT ▸ hY
-        have hYF : Y ∈ (b₁ ⊓ fixedLieSubalgebra θQ).toSubmodule := hfix₁.symm ▸ hYT
-        rw [hX Y hYF]
-        exact b₁.zero_mem
-      rwa [LieSubalgebra.IsCartanSubalgebra.self_normalizing] at hn
-    · intro hX Y hY
-      exact congrArg Subtype.val (trivial_lie_zero b₁ b₁ ⟨X, hX⟩ ⟨Y, hY.1⟩)
+  have hcent₁ := centralizes_fixedPart_iff_mem_of_fixed_cartan θQ b₁ (hbT.trans hfix₁.symm)
   obtain ⟨u, du, hdu, hub⟩ := exists_compact_maps_ideal_fundamentalCartan
     p hp ρ hρ hρi θ hs hi hpf hrange Q θQ hCartan hθincl b₁ b hcent₁ hcent
-  have hcomm (X : Q) : θQ (du X) = du (θQ X) := by
-    apply Subtype.ext
-    rw [hθincl, hdu, hdu]
-    change LieGroups.homLieDifferential (I := IG) (J := IG) θ.toMonoidHom
-      (LieGroups.lieAdjoint (I := IG) (p u) (X : L)) = _
-    rw [LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs]
-    change LieGroups.lieAdjoint (I := IG) (θ (p u))
-        (mulAutDifferential θ hs hi (X : L)) =
-      LieGroups.lieAdjoint (I := IG) (p u) (θQ X : L)
-    rw [hpf u, ← hθincl]
+  have hcomm := commutes_of_original_ideal_adjoint θ hs hi Q θQ hθincl (hpf u) du hdu
   let aC := complexifiedLieSubalgebra a
   let : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
   let t := aC.map c.toLieHom

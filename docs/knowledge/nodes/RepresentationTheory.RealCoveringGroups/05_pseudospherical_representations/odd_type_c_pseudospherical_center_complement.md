@@ -15,11 +15,9 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OddTypeCPseudosphericalCenter
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters
   declarations:
   - Langlands.RealCoveringGroups.isCompl_ker_of_even_offDiagonal_signs
   - Langlands.RealCoveringGroups.isCompl_globalCenter_odd_typeC_shortEndpoints
-  - Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_odd_typeC
 verification:
   alignment: pending
 ---
@@ -68,7 +66,7 @@ $\mathbb F_2^{r-1}$. The
 gives the conclusion. $\square$
 
 **Corollary.** For the prescribed Borel of the original split group of
-type $C_r$, where $r\geq3$ is odd, and its connected nontrivial double
+[[lean:Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_classified_type_on_antiFixed|type $C_r$]], where $r\geq3$ is odd, and its connected nontrivial double
 cover, restriction gives a bijection from genuine pseudospherical Cartan
 classes to genuine characters of the global covering center.
 

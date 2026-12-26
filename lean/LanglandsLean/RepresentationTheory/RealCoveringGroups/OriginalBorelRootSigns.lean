@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSpaceTransport
-import Mathlib.Order.SupIndep
 
 /-!
 # Positive root signs from the original Borel Lie image
@@ -87,25 +86,5 @@ theorem positive_root_signs_of_positiveRootSpaceSum_eq
   intro α
   rw [← rootSpace_le_positiveRootSpaceSum_iff a H α,
     ← rootSpace_le_positiveRootSpaceSum_iff a J α, h]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A prescribed original Cartan equivalence that maps the original
-positive Borel Lie images automatically has the original root signs.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem positive_root_signs_of_mapped_borelLieImage
-    (e : L ≃ₗ⁅ℝ⁆ M) (a : LieSubalgebra ℝ L) (b : LieSubalgebra ℝ M)
-    [a.IsCartanSubalgebra] [b.IsCartanSubalgebra]
-    (hmap : a.map e.toLieHom = b) (H : a) (J : b)
-    (hB : (a.toSubmodule ⊔ (⨆ α : {α : a.root // 0 < α.1 H},
-      (rootSpace a (α.1.1 : a → ℝ)).toSubmodule)).map e.toLinearEquiv.toLinearMap =
-        b.toSubmodule ⊔ (⨆ β : {β : b.root // 0 < β.1 J},
-          (rootSpace b (β.1.1 : b → ℝ)).toSubmodule)) :
-    ∀ β : b.root, 0 < β.1 ((e.ofSubalgebras a b hmap) H) ↔ 0 < β.1 J := by
-  apply positive_root_signs_of_positiveRootSpaceSum_eq b
-    ((e.ofSubalgebras a b hmap) H) J
-  rw [← positiveRootSpaceSum_map_of_lieEquiv e a b hmap H]
-  exact hB
 
 end Langlands.RealCoveringGroups

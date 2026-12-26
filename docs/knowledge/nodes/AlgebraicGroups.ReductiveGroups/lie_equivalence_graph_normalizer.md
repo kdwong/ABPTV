@@ -2,18 +2,10 @@
 id: reductive_groups.lie_equivalence_graph_normalizer
 title: Normalizer of the graph of a Lie algebra isomorphism
 kind: theorem
-status: proved
+status: admitted
 primary_topic: AlgebraicGroups.ReductiveGroups
 topics:
 - AlgebraicGroups.ReductiveGroups
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.AlgebraicGroups.ReductiveGroups.LieEquivalenceGraph
-  declarations:
-  - Langlands.ReductiveGroups.normalizer_graph_lieEquiv
-verification:
-  alignment: pending
 ---
 
 # Normalizer of the graph of a Lie algebra isomorphism
@@ -33,3 +25,5 @@ $$
 Surjectivity of $d$ gives $Y-dX\in Z(\mathfrak h)=0$.
 Thus $(X,Y)$ belongs to $\Gamma_d$. The reverse inclusion follows
 because $\Gamma_d$ is a Lie subalgebra. $\square$
+
+The earlier Lean edition contains the formalization in [`LieEquivalenceGraph.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ReductiveGroups/LieEquivalenceGraph.lean#L18).

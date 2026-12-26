@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-!
 # Lie structure on a subgroup's covering preimage
@@ -243,38 +241,6 @@ theorem embeddedImage_subtype_smoothEmbedding
   exact ((hl x).mfderivToContinuousLinearEquiv (by simp)).injective
     (hd (q x) ((he a).symm.trans (hab.trans (he b))))
 
-/-- Transport to an embedded image preserves the differential image at the identity.
-
-Blueprint: unitary_shimura.smooth_cover_product_factors
--/
-theorem embeddedImage_subtype_mfderiv_range
-    (hs : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, W) ∞ f) :
-    let := embeddedImageChartedSpace (V := V) f hf
-    (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) f.range.subtype 1).toLinearMap.range =
-      (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) f 1).toLinearMap.range := by
-  let := embeddedImageChartedSpace (V := V) f hf
-  let q := (MonoidHom.ofInjective hf.injective).symm.toMonoidHom
-  have hq : IsLocalHomeomorph q := (imageHomeomorph f hf).symm.isLocalHomeomorph
-  have hl : IsLocalDiffeomorph 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ q :=
-    localHomeomorphPullback_isLocalDiffeomorph (V := V) hq
-  have heq : (f : U → G) ∘ q = f.range.subtype :=
-    funext (MonoidHom.apply_ofInjective_symm hf.injective)
-  have he (v : TangentSpace 𝓘(ℝ, V) (1 : f.range)) : @Eq W
-      (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) f.range.subtype 1 v)
-      (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) f 1 (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) q 1 v)) := by
-    have hc := mfderiv_comp_apply_of_eq 1 (hs.mdifferentiableAt (by simp))
-      ((hl 1).mdifferentiableAt (by simp)) q.map_one v
-    have hm := congrArg (fun g : f.range → G ↦ (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) g 1 v : W)) heq
-    exact hm.symm.trans hc
-  dsimp only
-  ext w
-  constructor
-  · rintro ⟨v, rfl⟩
-    exact ⟨_, (he v).symm⟩
-  · rintro ⟨v, rfl⟩
-    obtain ⟨u, hu⟩ := ((hl 1).mfderivToContinuousLinearEquiv (by simp)).surjective v
-    exact ⟨u, (he u).trans (congrArg (fun x ↦ (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) f 1 x : W)) hu)⟩
-
 end EmbeddedImage
 
 section CoveringPreimage
@@ -289,12 +255,6 @@ variable {G E V : Type*} [Group G] [Group E]
 @[instance_reducible]
 def coverPreimageChartedSpace : ChartedSpace V (C.preimage H) :=
   localHomeomorphPullbackChartedSpace (preimage_proj_isCoveringMap C H hp).isLocalHomeomorph
-
-/-- Pulling back the subgroup atlas gives a smooth manifold on the original preimage. -/
-theorem coverPreimage_isManifold [IsManifold 𝓘(ℝ, V) ∞ H] :
-    let := coverPreimageChartedSpace (V := V) C H hp
-    IsManifold 𝓘(ℝ, V) ∞ (C.preimage H) :=
-  localHomeomorphPullback_isManifold (preimage_proj_isCoveringMap C H hp).isLocalHomeomorph
 
 /-- In the lifted structure the original restricted projection is a local diffeomorphism. -/
 theorem coverPreimage_proj_isLocalDiffeomorph :
@@ -313,48 +273,5 @@ theorem coverPreimage_lieGroup [IsTopologicalGroup E] [LieGroup 𝓘(ℝ, V) ∞
     (preimage_proj_isCoveringMap C H hp).isLocalHomeomorph
   exact localHomeomorphPullback_lieGroup (V := V) q hq
 
-variable {W Z : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
-  [ChartedSpace W E] [ChartedSpace Z G]
-
-/-- The original inclusion of the covering preimage is an embedding with smooth map
-and injective differential if the original subgroup inclusion has these properties. -/
-theorem coverPreimage_subtype_smoothEmbedding
-    (hpd : IsLocalDiffeomorph 𝓘(ℝ, W) 𝓘(ℝ, Z) ∞ (C.proj : E → G))
-    (hi : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, Z) ∞ (H.subtype : H → G))
-    (hid : ∀ x : H, Function.Injective (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, Z) H.subtype x)) :
-    let := coverPreimageChartedSpace (V := V) C H hp
-    IsEmbedding ((C.preimage H).subtype : C.preimage H → E) ∧
-      ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, W) ∞ ((C.preimage H).subtype : C.preimage H → E) ∧
-      ∀ x : C.preimage H, Function.Injective
-        (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) (C.preimage H).subtype x) := by
-  let := coverPreimageChartedSpace (V := V) C H hp
-  let j := (C.preimage H).subtype
-  let q : C.preimage H →* H := C.proj.subgroupComap H
-  have hq : IsLocalDiffeomorph 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ (q : C.preimage H → H) :=
-    coverPreimage_proj_isLocalDiffeomorph (V := V) C H hp
-  have hcomm : (C.proj : E → G) ∘ j = H.subtype ∘ q := rfl
-  have hcomp : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, Z) ∞ ((C.proj : E → G) ∘ j) := by
-    rw [hcomm]
-    exact hi.comp hq.contMDiff
-  have hj : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, W) ∞ j := fun x ↦
-    contMDiffAt_of_comp_of_injective_mfderiv (hpd (j x)).contMDiffAt
-      ((hpd (j x)).mfderivToContinuousLinearEquiv (by simp)).injective
-      continuous_subtype_val.continuousAt (hcomp x)
-  refine ⟨IsEmbedding.subtypeVal, hj, fun x a b hab ↦ ?_⟩
-  have hd (v : TangentSpace 𝓘(ℝ, V) x) :
-      mfderiv 𝓘(ℝ, W) 𝓘(ℝ, Z) C.proj (j x) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) j x v) =
-        mfderiv 𝓘(ℝ, V) 𝓘(ℝ, Z) H.subtype (q x) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) q x v) := by
-    have hleft := mfderiv_comp_apply x ((hpd (j x)).mdifferentiableAt (by simp))
-      (hj.contMDiffAt.mdifferentiableAt (by simp)) v
-    have hright := mfderiv_comp_apply x (hi.contMDiffAt.mdifferentiableAt (by simp))
-      ((hq x).mdifferentiableAt (by simp)) v
-    exact hleft.symm.trans hright
-  change mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) j x a = mfderiv 𝓘(ℝ, V) 𝓘(ℝ, W) j x b at hab
-  have he : mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) q x a = mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) q x b :=
-    hid (q x) (by rw [← hd a, ← hd b, hab])
-  exact ((hq x).mfderivToContinuousLinearEquiv (by simp)).injective he
-
 end CoveringPreimage
-
 end Langlands.RealCoveringGroups

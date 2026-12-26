@@ -40,9 +40,6 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-local instance universalRankOneMinSmoothnessLEInfty :
-    ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 /-- The covering atlas on the original universal covering group, pulled back through its actual projection.
 
 Blueprint: unitary_shimura.rank_one_lie_integration

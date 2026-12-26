@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter
-import Mathlib.GroupTheory.Commutator.Basic
 
 /-!
 # Central double covers of connected abelian groups

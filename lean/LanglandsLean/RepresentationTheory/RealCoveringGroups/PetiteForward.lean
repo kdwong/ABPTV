@@ -1,16 +1,243 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSimplyLacedRankTwo
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerExtension
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerNecessity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCartanConstituents
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteMultiplicityComparison
 
 /-! # Restriction of genuine petite compact types -/
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open RootPairing
+
+variable {ι M N V : Type*} [AddCommGroup M] [Module ℝ M]
+  [AddCommGroup N] [Module ℝ N] (P : RootPairing ι ℝ M N)
+  [FiniteDimensional ℝ M]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+
+/-- For a pair of involutions satisfying the length-three braid relation,
+the simultaneous negative eigenspace is nonzero on a finite-dimensional
+space precisely when it is nonzero on the dual space.
+
+Blueprint: unitary_shimura.petite_rank_two_relations
+-/
+theorem containsRootPairSign_dual_iff_of_braid
+    (σ : Representation ℂ P.weylGroup V) (i j : ι)
+    (hb : weylGroup.ofIdx P i * weylGroup.ofIdx P j * weylGroup.ofIdx P i =
+      weylGroup.ofIdx P j * weylGroup.ofIdx P i * weylGroup.ofIdx P j) :
+    ContainsRootPairSign P σ.dual i j ↔ ContainsRootPairSign P σ i j := by
+  let u := weylGroup.ofIdx P i
+  let v := weylGroup.ofIdx P j
+  let s := σ u
+  let t := σ v
+  have hs : s * s = 1 := by
+    change σ u * σ u = 1
+    rw [← map_mul, weylGroup.ofIdx_mul_self, map_one]
+  have ht : t * t = 1 := by
+    change σ v * σ v = 1
+    rw [← map_mul, weylGroup.ofIdx_mul_self, map_one]
+  have hst : s * t * s = t * s * t := by
+    simpa only [map_mul, s, t, u, v] using congrArg σ hb
+  have hu : σ.dual u = s.dualMap := by
+    rw [Representation.dual_apply, weylGroup.ofIdx_inv_eq]
+    rfl
+  have hv : σ.dual v = t.dualMap := by
+    rw [Representation.dual_apply, weylGroup.ofIdx_inv_eq]
+    rfl
+  have hs' : σ.dual u * σ.dual u = 1 := by rw [← map_mul, weylGroup.ofIdx_mul_self, map_one]
+  have ht' : σ.dual v * σ.dual v = 1 := by rw [← map_mul, weylGroup.ofIdx_mul_self, map_one]
+  have hst' : σ.dual u * σ.dual v * σ.dual u = σ.dual v * σ.dual u * σ.dual v := by
+    simpa only [map_mul, u, v] using congrArg σ.dual hb
+  let p : Module.End ℂ V := 1 - s - t + s * t + t * s - s * t * s
+  have hp : p.dualMap = 1 - σ.dual u - σ.dual v + σ.dual u * σ.dual v +
+      σ.dual v * σ.dual u - σ.dual u * σ.dual v * σ.dual u := by
+    apply LinearMap.ext
+    intro l
+    apply LinearMap.ext
+    intro x
+    rw [hu, hv]
+    simp only [p, LinearMap.dualMap_apply, LinearMap.sub_apply, LinearMap.add_apply,
+      Module.End.mul_apply, Module.End.one_apply, map_add, map_sub]
+    abel
+  have hinj : Function.Injective (fun f : Module.End ℂ V ↦ f.dualMap) := by
+    intro f g h
+    apply LinearMap.ext
+    intro x
+    apply (Module.evalEquiv ℂ V).injective
+    apply LinearMap.ext
+    intro l
+    exact DFunLike.congr_fun (DFunLike.congr_fun h l) x
+  have hzero : p.dualMap = 0 ↔ p = 0 := by
+    have hz : (0 : Module.End ℂ V).dualMap = 0 := by ext l x; simp
+    rw [← hz, hinj.eq_iff]
+  rw [containsRootPairSign_iff_exists_eigenvector,
+    containsRootPairSign_iff_exists_eigenvector]
+  change (∃ l : Module.Dual ℂ V, l ≠ 0 ∧ σ.dual u l = -l ∧ σ.dual v l = -l) ↔
+    ∃ x : V, x ≠ 0 ∧ s x = -x ∧ t x = -x
+  have h₁ := rankTwo_alternating_sum_eq_zero_iff (σ.dual u) (σ.dual v) hs' ht' hst'
+  have h₂ := rankTwo_alternating_sum_eq_zero_iff s t hs ht hst
+  have heq := h₁.symm.trans ((hp ▸ hzero).trans h₂)
+  have hneg := not_congr heq
+  push Not at hneg
+  exact ⟨fun ⟨l, hl, h₁, h₂⟩ ↦ by
+      obtain ⟨x, hx₁, hx₂, hx⟩ := hneg.mp ⟨l, h₁, h₂, hl⟩
+      exact ⟨x, hx, hx₁, hx₂⟩,
+    fun ⟨x, hx, h₁, h₂⟩ ↦ by
+      obtain ⟨l, hl₁, hl₂, hl⟩ := hneg.mpr ⟨x, h₁, h₂, hx⟩
+      exact ⟨l, hl, hl₁, hl₂⟩⟩
+
+/-- In a reduced crystallographic root system with one root length,
+petiteness is preserved by taking the dual.
+
+Blueprint: unitary_shimura.petite_rank_two_relations
+-/
+theorem isPetiteWeylRepresentation_dual_iff_of_equal_rootLengths
+    [Fintype ι] [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]
+    (B : P.InvariantForm)
+    (hlen : ∀ i j, B.form (P.root i) (P.root i) = B.form (P.root j) (P.root j))
+    (b : P.Base) (σ : Representation ℂ P.weylGroup V) :
+    IsPetiteWeylRepresentation P b σ.dual ↔ IsPetiteWeylRepresentation P b σ := by
+  have hempty := isEmpty_embeddedG2_of_equal_rootLengths P B hlen
+  have heq (i j : ι) (h : AreAdjacentRoots P i j) :
+      ContainsRootPairSign P σ.dual i j ↔ ContainsRootPairSign P σ i j :=
+    containsRootPairSign_dual_iff_of_braid P σ i j
+      (weylGroup_braid_of_odd_pairingIn P B hlen i j
+        ((not_even_pairingIn_iff_areAdjacentRoots P B hlen i j).mpr h))
+  refine ⟨fun h ↦ ⟨?_, fun S ↦ isEmptyElim S⟩, fun h ↦ ⟨?_, fun S ↦ isEmptyElim S⟩⟩
+  · exact fun i hi j hj ha ↦ (not_congr (heq i j ha)).mp (h.1 i hi j hj ha)
+  · exact fun i hi j hj ha ↦ (not_congr (heq i j ha)).mpr (h.1 i hi j hj ha)
+
+end
+
+section
+
 open scoped ContDiff Manifold TensorProduct
 open LieAlgebra LieModule
 
-namespace Langlands.RealCoveringGroups
+variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
+  [CompleteSpace EG] [FiniteDimensional ℝ EG] [TopologicalSpace HG]
+  {IG : ModelWithCorners ℝ EG HG}
+  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
+  [BoundarylessManifold IG G] [T2Space G]
+  [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
+  {C : RealCoveringGroup.AlgebraicDoubleCover G E} {B M : Subgroup G}
+  {θ : MulAut G} {hθ : ContMDiff IG IG ∞ θ} {hθi : ContMDiff IG IG ∞ θ.symm}
+  {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
+  [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
+
+local notation "K̃[" c "," t "]" =>
+  RealCoveringGroup.AlgebraicDoubleCover.preimage c (cartanFixedSubgroup t)
+
+variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
+  [IK.Boundaryless] [BoundarylessManifold IK K̃[C, θ]] [CompactSpace K̃[C, θ]]
+  {EA HA : Type*} [NormedAddCommGroup EA] [NormedSpace ℝ EA] [CompleteSpace EA]
+  [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
+  [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
+
+attribute [local instance] finiteDimensionalGroupLieAlgebra
+
+variable [IsKilling ℝ (GroupLieAlgebra IG G)]
+  {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
+  [IsTriangularizable ℝ a (GroupLieAlgebra IG G)] [(IsKilling.rootSystem a).IsNotG2]
+  {φ : a.root → (SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)}
+  {γ : a.root → ℝ → K̃[C, θ]}
+  (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA)
+    C B (cartanFixedSubgroup θ) M θ hθ hθi a φ γ)
+
+open RootPairing
+
+local notation "Kₜ" => K̃[C, θ]
+local notation "Q" => IsKilling.rootSystem a
+local notation "𝔨" => GroupLieAlgebra IK Kₜ
+
+variable {V F : Type*} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
+  [AddCommGroup F] [Module ℂ F] [Module.Finite ℂ F] [Nontrivial F]
+  [Module ℝ F] [IsScalarTower ℝ ℂ F]
+
+attribute [local instance] petiteRotationTensorRealModule petiteRotationTensorScalarTower
+attribute [local instance] LieRing.ofAssociativeRing
+
+set_option maxHeartbeats 2500000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- If a normalizer tensor representation admits a genuine petite
+extension, its Weyl factor is petite.
+
+Blueprint: unitary_shimura.petite_rank_two_relations
+-/
+theorem isPetiteWeylRepresentation_of_petite_normalizerTensor_extension
+    (hp : IsCoveringMap (C.proj : E → G))
+    (hi : ContMDiff IK IG ∞ (C.proj.comp (Kₜ).subtype))
+    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
+    {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
+    (ρ : G →* Rˣ) (hρ : ContMDiff IG 𝓘(ℝ, R) ∞ ρ) (hρi : Function.Injective ρ)
+    (form : (Q).RootPositiveForm ℤ) (hlen : ∀ α β, form.rootLength α = form.rootLength β)
+    (b : (Q).Base)
+    (hZ : ∀ α, γ α (2 * Real.pi) = (preimageCover C (cartanFixedSubgroup θ)).z)
+    (hperiod : ∀ α, γ α (4 * Real.pi) = 1)
+    {N : Type*} [Group N] (D : Subgroup N) [D.Normal]
+    (j : N →* Kₜ) (q : a.root → N) (hq : ∀ α, j (q α) = γ α (Real.pi / 2))
+    (w : N ⧸ D ≃* (Q).weylGroup)
+    (hw : ∀ α, w (QuotientGroup.mk (q α)) = weylGroup.ofIdx Q α)
+    (σ : Representation ℂ (Q).weylGroup V) (μ₀ : Representation ℂ Kₜ F)
+    (hμ₀ : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ F) μ₀)
+    (hg₀ : (preimageCover C (cartanFixedSubgroup θ)).IsGenuine μ₀)
+    (hlev₀ : HasRepresentationLevelAtMost _ μ₀ hμ₀ (compactRootVectors hR) (1 / 2))
+    (μ : Representation ℂ Kₜ (V ⊗[ℂ] F))
+    (hμ : IsSmoothFiniteRepresentation (I := IK) inferInstance μ)
+    (hgμ : (preimageCover C (cartanFixedSubgroup θ)).IsGenuine μ)
+    (hlev : HasRepresentationLevelAtMost _ μ hμ (compactRootVectors hR) 2)
+    (hres : μ.comp j = normalizerTensorRepresentation D (μ₀.comp j) (σ.comp w.toMonoidHom)) :
+    IsPetiteWeylRepresentation Q b σ := by
+  let A (α : a.root) := μ₀ (γ α Real.pi)
+  let Z := compactRootVectors hR
+  let L := finiteRepresentationDifferential inferInstance μ hμ
+  have hadd (α : a.root) := (hR.2.2.2.2.2 α).2.1.2.2.1
+  have hA (α : a.root) : A α * A α = -1 := by
+    change μ₀ (γ α Real.pi) * μ₀ (γ α Real.pi) = -1
+    rw [← map_mul, ← hadd, ← two_mul, hZ]
+    exact LinearMap.ext hg₀
+  have hL (α : a.root) : L (Z α) =
+      (A α).lTensor V * ((σ (weylGroup.ofIdx Q α)).rTensor F - (1 / 2 : ℂ) • 1) := by
+    have hs : (QuotientGroup.mk (q α) : N ⧸ D) ^ 2 = 1 := by
+      apply w.injective
+      rw [map_pow, hw, pow_two, weylGroup.ofIdx_mul_self, map_one]
+    have hg : μ (γ α (2 * Real.pi)) = -1 := by
+      rw [hZ]
+      exact LinearMap.ext hgμ
+    have hγ := (hR.2.2.2.2.2 α).2.1
+    have hh := petite_normalizerTensor_rotation_differential D j (σ.comp w.toMonoidHom)
+      _ μ₀ hμ₀ _ μ hμ hres (γ α) hγ.1 hγ.2.1 (hadd α) (hperiod α)
+      (hlev₀.2 α) (hlev.2 α) hg (hA α) (q α) (hq α) hs
+    simpa only [L, Z, compactRootVectors, A, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+      hw] using hh
+  have hlen' (α β : a.root) : form.form ((Q).root α) ((Q).root α) =
+      form.form ((Q).root β) ((Q).root β) := by
+    rw [← form.algebraMap_rootLength, ← form.algebraMap_rootLength, hlen α β]
+  have hempty := isEmpty_embeddedG2_of_equal_rootLengths Q form.toInvariantForm hlen'
+  refine ⟨?_, fun S ↦ isEmptyElim S⟩
+  intro α _ β _ hAdj
+  have hOdd := (not_even_pairingIn_iff_areAdjacentRoots Q form.toInvariantForm hlen' α β).mpr hAdj
+  have hAB := genuine_halfRotations_anticommute_of_odd_pairingIn
+    hR hp hi ha ρ hρ hρi μ₀ hg₀ α β (hZ β) hOdd
+  have hDouble : ⁅Z α, ⁅Z α, Z β⁆⁆ = -Z β :=
+    ((compactRootBracket_and_doubleBracket_of_equal_rootLengths hR hp hi ha ρ hρ hρi
+      form hlen α β).2 hOdd).2
+  have hMap (X Y : 𝔨) : L ⁅X, Y⁆ = ⁅L X, L Y⁆ :=
+    finiteRepresentationDifferential_map_lie inferInstance μ hμ X Y
+  have hDoubleL : ⁅L (Z α), ⁅L (Z α), L (Z β)⁆⁆ = -(L (Z β)) := by
+    rw [← hMap, ← hMap, hDouble, map_neg]
+  apply (petite_compact_rankTwo_relation_iff_of_odd_pairingIn Q form.toInvariantForm hlen'
+    σ α β hOdd (A α) (A β) (hA α) (hA β) hAB).mp
+  rw [← hL α, ← hL β, hDoubleL, neg_add_cancel]
+
+end
+
+open scoped ContDiff Manifold TensorProduct
+open LieAlgebra LieModule
 
 section Transport
 
@@ -58,10 +285,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -87,13 +311,9 @@ local notation "D" => (Ac).subgroupOf N
 local notation "iM" => coveredCartanInclusion hR
 local notation "iN" => Subgroup.inclusion (inf_le_left : N ≤ Kₜ)
 
-local instance petiteClassificationRealModule {H : Type*} [Group H] (V : FDRep ℂ H) :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance petiteClassificationScalarTower {H : Type*} [Group H] (V : FDRep ℂ H) :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3500000 in
+set_option maxHeartbeats 5000000 in
 /-- Every genuine petite compact type restricts irreducibly to the compact
 normalizer and isotypically to the compact Cartan. Its Weyl multiplicity
 representation is the dual of the Weyl factor in the tensor restriction.
@@ -234,4 +454,3 @@ theorem exists_petite_normalizerTensor_equiv_of_petite
       nonempty_compactMultiplicity_equiv_dual_of_tensor hδ (σ.comp w.toMonoidHom) ev
 
 end Langlands.RealCoveringGroups
-

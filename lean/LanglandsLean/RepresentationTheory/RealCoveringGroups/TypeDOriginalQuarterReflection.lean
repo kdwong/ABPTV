@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomQu
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalQuarterCartanAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSplitNormalizer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSignedWeyl
 
 /-! # The prescribed quarter turns on the split even orthogonal graph -/
 
@@ -33,8 +32,7 @@ local notation "Nₘ" => orthogonalProductSplitNormalizer emb
 set_option quotPrecheck false in
 local notation "Dₘ" => (typeD_splitWeylAction («J» := J)).ker
 
-local instance typeDQuarterAmbientFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in

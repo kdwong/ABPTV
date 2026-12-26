@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneRotationLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2IwasawaCoordinates
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
@@ -148,17 +147,5 @@ theorem sl2RotationLift_pi_sq
       rw [pow_two, sl2RotationLift_add]
     _ = sl2RotationLift q hq (2 * Real.pi) := by congr 1; ring
     _ = q.z := sl2RotationLift_two_pi_eq_z q hq
-
-/-- The actual pi rotation in the connected rank-one double cover has fourth
-power one, as a consequence of its proved kernel square.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2RotationLift_pi_pow_four
-    (q : RealCoveringGroup.AlgebraicDoubleCover (RealCoveringGroup.RealSL 2) U)
-    (hq : IsCoveringMap (q.proj : U → RealCoveringGroup.RealSL 2)) :
-    (sl2RotationLift q hq Real.pi) ^ 4 = 1 := by
-  rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, sl2RotationLift_pi_sq]
-  simpa only [pow_two] using q.z_mul_z
 
 end Langlands.RealCoveringGroups

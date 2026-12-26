@@ -2,7 +2,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.Analysis.Complex.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import Mathlib.RepresentationTheory.Intertwining
 
@@ -81,12 +80,6 @@ def submoduleBaseChangeEquiv
     change ((π.baseChange S).comp (p.subtype.baseChange S)) x =
       ((π.baseChange S).comp (p.subtype.baseChange S)) y at he'
     simpa only [hpS, LinearMap.id_apply] using he', p.toBaseChange_surjective S⟩
-
-@[simp] theorem submoduleBaseChangeEquiv_tmul
-    {F S V : Type*} [Field F] [CommSemiring S] [Algebra F S]
-    [AddCommGroup V] [Module F V] (p : Submodule F V) (z : S) (x : p) :
-    (submoduleBaseChangeEquiv (S := S) p (z ⊗ₜ[F] x) : S ⊗[F] V) = z ⊗ₜ[F] (x : V) :=
-  rfl
 
 /-- The complexified negative eigenspace complements the complexified fixed Lie subalgebra.
 

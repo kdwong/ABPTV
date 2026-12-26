@@ -1,5 +1,4 @@
 import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Analysis.Complex.Basic
 
 /-!

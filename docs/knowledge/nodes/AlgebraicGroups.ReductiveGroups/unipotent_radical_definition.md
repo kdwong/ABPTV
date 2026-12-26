@@ -36,15 +36,10 @@ lean:
   - Langlands.ReductiveGroups.canonicalCoordinateHopfSpecIso
   - Langlands.RealCoveringGroups.isNilpotent_generalLinear_matrix_sub_one_map_of_unipotent
   - Langlands.RealCoveringGroups.isNilpotent_generalLinear_matrix_sub_one_of_unipotent
-  - Langlands.RealCoveringGroups.isNilpotent_generalLinear_real_matrix_sub_one_of_unipotent
   - Langlands.RealCoveringGroups.isNilpotent_generalLinear_dualNumber_matrix_snd_of_unipotent
-  - Langlands.RealCoveringGroups.isNilpotent_ad_of_unipotent_realPointDifferential
   - Langlands.ReductiveGroups.isUnipotentAlgebraicGroup_of_hopfSpec_fixedVectors
   - Langlands.ReductiveGroups.IsSmoothConnectedUnipotentSubgroup
   - Langlands.ReductiveGroups.IsUnipotentRadical
-  - Langlands.ReductiveGroups.IsUnipotentRadical.isSmoothConnectedUnipotentSubgroup
-  - Langlands.ReductiveGroups.IsUnipotentRadical.isNormal
-  - Langlands.ReductiveGroups.IsUnipotentRadical.le_of_candidate
   - Langlands.ReductiveGroups.IsUnipotentRadical.unique
 ---
 
@@ -156,3 +151,5 @@ Antisymmetry of the subobject order gives equality. $\square$
 Over $\mathbb R$ this is the usual smooth connected unipotent radical.
 Its existence and its compatibility with extension of the ground field
 are separate theorems.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/AlgebraicGroups.ReductiveGroups/unipotent_radical_definition.md) includes supplementary proofs for this entry.

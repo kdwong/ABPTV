@@ -11,10 +11,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
-  IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The finite-index comparison for an irreducible compatible pair of
@@ -86,6 +83,3 @@ theorem JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex
     (isUnitarizable_iff_of_intertwining_equiv eK (fun Z v ↦ heL (1 ⊗ₜ[ℝ] Z) v)).symm
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.JointRepresentation.isUnitarizable_iff_comp_of_finiteIndex
-#print axioms Langlands.RealCoveringGroups.JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex

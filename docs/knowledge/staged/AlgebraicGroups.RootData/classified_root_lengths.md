@@ -8,6 +8,15 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.irreducible_root_system_classification
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.ClassifiedRootLengths
+  declarations:
+    - Langlands.RootData.rootLength_eq_of_hasCartanType_isSimplyLaced
+    - Langlands.RootData.maximal_rootLength_of_hasCartanType_isSimplyLaced
+    - Langlands.RootData.hasCartanType_G2_iff
+    - Langlands.RootData.isNotG2_of_hasCartanType_ne_G2
 verification: {}
 ---
 
@@ -41,5 +50,3 @@ with the existence of a Cartan integer \(-3\). Uniqueness of the valid
 Cartan type therefore excludes this integer in every other type.
 The crystallographic reduced root-string bounds then give the five
 remaining possible Cartan integers. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

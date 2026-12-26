@@ -14,7 +14,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.EnergyMinimizingExponentialProduct
   declarations:
   - Langlands.RealCoveringGroups.exists_energy_minimizing_exponential_product_of_mem_connectedComponent
-  - Langlands.RealCoveringGroups.exists_energy_minimizing_exponential_product
 verification:
   alignment: pending
 ---
@@ -45,3 +44,5 @@ compact. The function $\sum_i Q(X_i)$ attains its minimum on this
 set. At a minimum, each $Q(X_i)$ is bounded above by the total
 energy, which is less than $\delta$. Thus $\lVert X_i\rVert<r$ for
 every $i$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/EnergyMinimizingExponentialProduct.lean#L118) includes supplementary proofs for this entry.

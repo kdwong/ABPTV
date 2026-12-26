@@ -1,10 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPositiveCoordinateReindex
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothExternalTensorGroupDecomposition
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 
 /-! Smooth transport from the original compact subgroup to its covering product. -/
 
@@ -18,13 +15,7 @@ namespace Langlands.RealCoveringGroups
 set_option quotPrecheck false
 set_option Elab.async false
 
-local instance originalTransportRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance originalTransportScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-local instance originalTransportTensorGroup (V W : Type*)
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] :
-    AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section NormalizedData
 
@@ -39,10 +30,7 @@ variable {EG EK EP HG HK HP G K P : Type*}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
   [Group P] [TopologicalSpace P] [ChartedSpace HP P] [LieGroup IP ∞ P] [CompactSpace P]
 
-local instance originalNormalizedTransportFiniteDimensional :
-    FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
-
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original normalized rank-one homomorphism and its actual rotation

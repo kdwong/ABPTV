@@ -1,8 +1,5 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Algebra.Algebra.Equiv
-import Mathlib.Algebra.Group.Commute.Units
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic.NormNum
 
 /-! # The volume eigenspaces and the Hom spaces between half-spin modules
 

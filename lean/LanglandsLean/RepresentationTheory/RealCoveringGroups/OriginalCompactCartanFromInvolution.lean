@@ -15,10 +15,7 @@ open scoped CategoryTheory.MonObj
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-abbrev compactInversionOver := fun G ↦ @RealGroupPoints.over G
-abbrev compactInversionGroup := fun G ↦ @RealGroupPoints.groupObject G
-abbrev compactInversionTopology := fun G ↦ @RealGroupPoints.topology G
-attribute [local instance] compactInversionOver compactInversionGroup compactInversionTopology
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The actual compact Cartan equals the image of the square-one subgroup of

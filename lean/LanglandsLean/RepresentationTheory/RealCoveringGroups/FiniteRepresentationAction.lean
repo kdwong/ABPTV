@@ -3,7 +3,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.RepresentationTheory.Basic
 
 /-!

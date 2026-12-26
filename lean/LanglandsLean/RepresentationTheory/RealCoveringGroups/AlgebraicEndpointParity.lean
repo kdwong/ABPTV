@@ -5,17 +5,11 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoverRotationMonodr
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverDifference
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootFamilyCoverComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoverConnectedness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanEndpointGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedMetaplecticEndpoint
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRank
 import Mathlib.Algebra.Lie.Weights.IsSimple
-import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
 
 /-! # Cartan parity for the original algebraic root endpoints -/
@@ -33,25 +27,12 @@ set_option quotPrecheck false
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-abbrev endpointParityOver := fun X ↦ @RealGroupPoints.over X
-abbrev endpointParityGrpObj := fun X ↦ @RealGroupPoints.groupObject X
-abbrev endpointParitySmooth := fun X ↦ @RealGroupPoints.smooth X
-abbrev endpointParityTopology := fun X ↦ @RealGroupPoints.topology X
-abbrev endpointParityCharts := fun X ↦ @RealGroupPoints.charts X
-attribute [local instance] endpointParityOver endpointParityGrpObj endpointParitySmooth
-  endpointParityTopology endpointParityCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (S ⟶ Grp.X X)
-abbrev endpointParityLieGroup := fun X ↦ @RealGroupPoints.lieGroup X
-attribute [local instance] endpointParityLieGroup
-abbrev endpointParityHausdorff := fun X ↦ @RealGroupPoints.hausdorff X
-attribute [local instance] endpointParityHausdorff
-local instance endpointParityFiniteDimensional (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    FiniteDimensional ℝ (Tangent X) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)
-  infer_instance
-local instance endpointParityAlgebraicGroup (X : Grp (Over (Spec R))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    IsAlgebraicGroup X.X.left (Spec R) := inferInstance
+attribute [local instance] originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1700000 in
@@ -638,7 +619,6 @@ theorem exists_projected_signBasis_of_splitCartan
   have hc := two_pow_rank_le_natCard_compactCartanIntersection G P hP hT ϑ hϑ hreal hA e b
   exact exists_signBasis_of_generates_and_card_le m hsq hm (by simpa only [Fintype.card_coe] using hc)
 
-
 set_option maxHeartbeats 5000000 in
 set_option maxRecDepth 4096 in
 set_option backward.isDefEq.respectTransparency false in
@@ -855,7 +835,6 @@ theorem rankOneRotation_monodromy_of_algebraic_cartan
   rw [hendpoint, ← hsq]
   exact ⟨fun h hz ↦ D.z_ne_one (hz.symm.trans h),
     fun h ↦ ((D.kernel_iff _).mp hperiod).resolve_right h⟩
-
 
 omit [IsTriangularizable ℝ a (Tangent G)] [FiniteDimensional ℝ EK]
   [BoundarylessManifold IK K̃[C, θ]] in

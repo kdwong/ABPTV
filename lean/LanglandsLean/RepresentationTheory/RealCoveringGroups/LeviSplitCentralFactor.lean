@@ -1,11 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialPower
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothVectorCharacterUniqueness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupInductionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCentralPrincipalSeries
-import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 /-! # The positive split central factor of the Levi -/
 

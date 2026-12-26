@@ -1,8 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicRotationSubgroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCartanFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialPower
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # The logarithm of the positive factor of a split real torus
@@ -25,21 +24,12 @@ set_option maxHeartbeats 1500000
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-abbrev torusLogOver := fun T ↦ @RealGroupPoints.over T
-abbrev torusLogGrpObj := fun T ↦ @RealGroupPoints.groupObject T
-abbrev torusLogTopology := fun T ↦ @RealGroupPoints.topology T
-abbrev torusLogTopologicalGroup := fun T ↦ @RealGroupPoints.topologicalGroup T
-attribute [local instance] torusLogOver torusLogGrpObj torusLogTopology torusLogTopologicalGroup
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.topologicalGroup
 local notation "V" T:arg => (Fin (realPointsDimension (Over.left (Grp.X T))) → ℝ)
 local notation "Chart" T:arg => 𝓘(ℝ, V T)
-local instance torusLogCharts (T : Grp (Over (Spec R))) [IsAffine T.X.left]
-    [Smooth (T.X.left ↘ Spec R)] : ChartedSpace (V T) (S ⟶ T.X) :=
-  realPointsChartedSpace T.X.left
-local instance torusLogLieGroup (T : Grp (Over (Spec R))) [IsAffine T.X.left]
-    [Smooth (T.X.left ↘ Spec R)] : LieGroup (Chart T) ∞ (S ⟶ T.X) :=
-  realPoints_lieGroup T.X.left
-abbrev torusLogT2 := fun T ↦ @RealGroupPoints.hausdorff T
-attribute [local instance] torusLogT2
+attribute [local instance] RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
+  originalCompactComponentsT2
 
 variable (T : Grp (Over (Spec R))) (hT : IsSplitTorus ℝ T)
   [IsAffine T.X.left] [Smooth (T.X.left ↘ Spec R)]
@@ -57,24 +47,15 @@ private theorem torusExp_mem_component (X : 𝔱) :
 include hT
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem torusExp_add (X Y : 𝔱) :
+/-- The exponential of a real split torus is a homomorphism on its entire Lie algebra.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem splitTorus_lieGroupExp_add (X Y : 𝔱) :
     lieGroupExp (I := Chart T) (X + Y) = lieGroupExp X * lieGroupExp Y := by
-  let : CommGroup (S ⟶ T.X) :=
-    { (inferInstance : Group (S ⟶ T.X)) with mul_comm := realPoints_mul_comm T hT }
-  let c (t : ℝ) := lieGroupExp (I := Chart T) (t • X) * lieGroupExp (t • Y)
-  have hc : ContMDiff 𝓘(ℝ, ℝ) (Chart T) ∞ c :=
-    (contMDiff_lieGroupExp_smul X).mul (contMDiff_lieGroupExp_smul Y)
-  have hc0 : c 0 = 1 := by simp only [c, zero_smul, lieGroupExp_zero, one_mul]
-  have hadd (s t : ℝ) : c (s + t) = c s * c t := by
-    simp only [c, lieGroupExp_smul_add, mul_mul_mul_comm]
-  have hd : mfderiv 𝓘(ℝ, ℝ) (Chart T) c 0 (1 : ℝ) = X + Y := by
-    rw [mfderiv_mul_at_zero_apply (contMDiff_lieGroupExp_smul X)
-      (contMDiff_lieGroupExp_smul Y) (by simp [lieGroupExp_zero])
-      (by simp [lieGroupExp_zero]), mfderiv_lieGroupExp_smul_zero,
-      mfderiv_lieGroupExp_smul_zero]
-  have h := oneParameter_eq_lieGroupExp hc hc0 hadd 1
-  rw [hd, one_smul] at h
-  simpa only [c, one_smul] using h.symm
+  simpa only [one_smul] using
+    lieGroupExp_smul_add_of_commuting_lines (I := Chart T) X Y
+      (fun _ _ ↦ realPoints_mul_comm T hT _ _) 1
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The exponential of the original real split torus is injective.
@@ -111,7 +92,7 @@ theorem injective_splitTorus_lieGroupExp :
   intro X Y h
   apply sub_eq_zero.mp
   apply hker
-  rw [sub_eq_add_neg, torusExp_add T hT, lieGroupExp_neg, h, mul_inv_cancel]
+  rw [sub_eq_add_neg, splitTorus_lieGroupExp_add T hT, lieGroupExp_neg, h, mul_inv_cancel]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The exponential image of the original real split torus is exactly its
@@ -168,7 +149,7 @@ theorem exists_smooth_splitTorus_cartan_logarithm
     rfl
   have hLmul (x y : S ⟶ T.X) : L (x * y) = L x + L y := by
     apply hinj
-    rw [hL, map_mul, torusExp_add T hT, hL, hL]
+    rw [hL, map_mul, splitTorus_lieGroupExp_add T hT, hL, hL]
     rfl
   let logA : (S ⟶ T.X) →* Multiplicative 𝔱 :=
     { toFun := fun t ↦ Multiplicative.ofAdd (L t)
@@ -188,7 +169,7 @@ theorem exists_smooth_splitTorus_cartan_logarithm
   have hLeq (t : S ⟶ T.X) (ht : t ∈ Φ.target) (htC : t ∈ C) :
       L t = e.symm (Φ.symm t) := by
     apply hinj
-    rw [hLC t htC, lieGroupExp_eq_lieExp]
+    rw [hLC t htC, lieGroupExp]
     exact ((hΦ (Φ.map_target ht)).trans (Φ.right_inv ht)).symm
   have hs1 : ContMDiffAt (Chart T) 𝓘(ℝ, V T) ∞ (fun t ↦ e (L t)) 1 := by
     have hs := Φ.symm.contMDiffOn.contMDiffAt (Φ.open_target.mem_nhds hΦtarget)

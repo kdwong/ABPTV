@@ -19,7 +19,6 @@ lean:
   - Langlands.RealCoveringGroups.cocharacterFiltrationAlgebraPoints_map_eq_of_involution
   - Langlands.RealCoveringGroups.inf_cocharacterFiltrationAlgebraPoints_neg_eq_centralizer
   - Langlands.RealCoveringGroups.borelThetaIntersection_cocharacterFiltration_eq_centralizer
-  - Langlands.RealCoveringGroups.exists_cocharacterFiltration_borelThetaIntersection_eq_exponentialCentralizer
 verification:
   alignment: pending
 ---
@@ -90,3 +89,5 @@ intersection formula. For the second, choose the
 It factors through \(T\), is diagonal in a faithful algebraic
 representation, and satisfies \(Z_G(\lambda(u))=Z_G(\exp H)\) for
 every real \(u>1\). \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OppositeCocharacterFiltrations.lean#L206) includes supplementary proofs for this entry.

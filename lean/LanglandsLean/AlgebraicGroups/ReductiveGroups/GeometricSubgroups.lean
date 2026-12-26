@@ -100,15 +100,6 @@ def IsBorelSubgroup [IsAlgClosed K] (A : Grp (Over (Spec (CommRingCat.of.{u} K))
     (P : Subobject A) : Prop :=
   IsSmoothConnectedAlgebraicGroup A ∧ Maximal (IsSmoothConnectedSolvableSubgroup A) P
 
-/-- Two comparable Borel subgroup schemes are equal.
-
-Blueprint: reductive_groups.geometric_borel_definition
--/
-theorem IsBorelSubgroup.eq_of_le [IsAlgClosed K] {A : Grp (Over (Spec (CommRingCat.of.{u} K)))}
-    {P Q : Subobject A} (hP : IsBorelSubgroup A P) (hQ : IsBorelSubgroup A Q)
-    (hPQ : P ≤ Q) : P = Q := by
-  exact le_antisymm hPQ (hP.2.2 hQ.2.1 hPQ)
-
 /-- Semisimplicity is triviality of every smooth connected solvable closed
 normal subgroup scheme, together with the smooth connected algebraic scope.
 
@@ -131,15 +122,6 @@ def IsAlmostSimpleAlgebraicGroup [IsAlgClosed K]
   IsSemisimpleAlgebraicGroup A ∧ ¬ IsCommMonObj A.X ∧
     ∀ P : Subobject A, IsSmoothConnectedAlgebraicSubgroup A P →
       IsNormalSubgroupScheme A P → P = ⊥ ∨ P = ⊤
-
-/-- An almost-simple algebraic group has the semisimplicity property used in
-the existing project convention.
-
-Blueprint: reductive_groups.geometric_almost_simple_definition
--/
-theorem IsAlmostSimpleAlgebraicGroup.isSemisimple [IsAlgClosed K]
-    {A : Grp (Over (Spec (CommRingCat.of.{u} K)))} (hA : IsAlmostSimpleAlgebraicGroup A) :
-    IsSemisimpleAlgebraicGroup A := hA.1
 
 end AlgebraicallyClosed
 

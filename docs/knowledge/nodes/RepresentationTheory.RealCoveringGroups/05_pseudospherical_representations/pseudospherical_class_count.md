@@ -15,7 +15,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCharacterAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalClassAction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCentralCharacterRestriction
   declarations:
   - Langlands.RealCoveringGroups.specifiedCentralCharacters_eq_of_mem_projectedEndpoints
   - Langlands.RealCoveringGroups.natCard_specifiedCentralCharacters
@@ -23,7 +22,6 @@ lean:
   - Langlands.RealCoveringGroups.pseudosphericalCentralCharacter_restriction_fiber
   - Langlands.RealCoveringGroups.pseudosphericalCentralCharacter_globalRestriction_fiber
   - Langlands.RealCoveringGroups.pseudosphericalCentralCharacters_common_globalRestriction
-  - Langlands.RealCoveringGroups.exists_genuine_global_character_excluded_by_root_endpoint
 verification:
   alignment: pending
 ---
@@ -108,3 +106,5 @@ there is a character taking the value \(-1\) at both. In a representation
 with that scalar action of the global center, every nonzero vector is an
 eigenvector for the action of \(m\) with eigenvalue \(-1\). The spectral condition for a
 pseudospherical type excludes this eigenvalue. \(\square\)
+
+The earlier Lean edition contains supporting arguments in [`PseudosphericalCentralCharacterRestriction.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalCentralCharacterRestriction.lean#L56).

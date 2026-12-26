@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationDominance
-import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 
 /-!
 # Regularity of the original real geometric Borel
@@ -23,9 +22,7 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "CC" => CommRingCat.of ℂ
 local notation "bRC" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 
-local instance geometricBorelRegularityAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in

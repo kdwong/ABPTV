@@ -1,8 +1,6 @@
 import Mathlib.Data.Matrix.Basis
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.SymplecticGroup
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.NormNum
 
 /-!
 # The center of the symplectic group

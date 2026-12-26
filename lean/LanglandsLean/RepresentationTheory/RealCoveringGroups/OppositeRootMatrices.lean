@@ -1,6 +1,5 @@
 import Mathlib.Data.Matrix.Basic
 import Mathlib.RingTheory.Nilpotent.Exp
-import Mathlib.Algebra.Group.Subgroup.Pointwise
 import Mathlib.Tactic.Group
 
 /-! # Matrix support for the opposite root subgroups -/

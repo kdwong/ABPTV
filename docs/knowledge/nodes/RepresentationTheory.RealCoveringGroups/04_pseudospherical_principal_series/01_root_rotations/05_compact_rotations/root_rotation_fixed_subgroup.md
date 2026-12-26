@@ -32,19 +32,9 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedRootRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCartanRootRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCompactRootRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanRootRotations
   declarations:
   - Langlands.RealCoveringGroups.map_sl2Rotation_eq_lieGroupExp_normalizedRootGenerator
   - Langlands.RealCoveringGroups.map_sl2Rotation_mem_cartanFixedSubgroup
-  - Langlands.RealCoveringGroups.map_sl2RotationLift_mem_preimage_cartanFixedSubgroup
-  - Langlands.RealCoveringGroups.isNormalizedRootRotation_of_project_eq_map_sl2Rotation
-  - Langlands.RealCoveringGroups.exists_ambient_cartan_root_rotation_of_algebraicGroup
-  - Langlands.RealCoveringGroups.ambient_cartan_root_rotation_eq_or_reverse_of_algebraicGroup
-  - Langlands.RealCoveringGroups.exists_ambient_cartan_compact_root_rotation_of_algebraicGroup
-  - Langlands.RealCoveringGroups.exists_ambient_cartan_root_rotation_with_spectrum_of_algebraicGroup
-  - Langlands.RealCoveringGroups.exists_ambient_cartan_root_rotation_with_spectrum_of_posDef_cartanForm
 ---
 
 # Constructed root rotations in the original Cartan-fixed subgroup
@@ -174,3 +164,7 @@ apply. \(\square\)
 This corollary derives central radical from the stated positive form.
 The identification of the original algebraic Cartan, roots and coroot
 differential remains separate.
+
+The earlier Lean edition contains supporting arguments in [`AffineCartanRootRotations.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AffineCartanRootRotations.lean), [`AffineCompactRootRotations.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AffineCompactRootRotations.lean) and [`PositiveCartanRootRotations.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PositiveCartanRootRotations.lean#L87).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/05_compact_rotations/root_rotation_fixed_subgroup.md) includes supplementary proofs for this entry.

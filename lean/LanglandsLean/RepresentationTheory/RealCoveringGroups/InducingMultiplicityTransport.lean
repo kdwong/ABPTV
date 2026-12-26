@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
-import Mathlib.RepresentationTheory.Maschke
 
 /-! # Petite Weyl classes and occurrence in contravariant multiplicities -/
 

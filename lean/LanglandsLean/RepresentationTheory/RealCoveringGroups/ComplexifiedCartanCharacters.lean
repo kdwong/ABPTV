@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OneSidedHarishChandraProjection
-import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Characters of the original complexified Cartan
@@ -112,24 +111,6 @@ theorem existsUnique_complexified_cartan_character_with_evaluation
     exact sub_eq_zero.mp he
   · intro μ hμ
     exact huniq μ hμ.1
-
-/-- Vanishing of a linear Lie evaluation on every original real generator
-implies vanishing on the whole actual complexified image subalgebra. -/
-theorem complexified_lie_evaluation_zero_of_real
-    {L V W : Type*} [LieRing L] [LieAlgebra ℝ L]
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
-    (a : LieSubalgebra ℝ L) (d : (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ Module.End ℂ V)
-    (F : V →ₗ[ℂ] W)
-    (hreal : ∀ (X : a) (v : V), F (d ((1 : ℂ) ⊗ₜ[ℝ] (X : L)) v) = 0)
-    (Z : complexifiedLieSubalgebra a) (v : V) :
-    F (d (Z : ℂ ⊗[ℝ] L) v) = 0 := by
-  let G : complexifiedLieSubalgebra a →ₗ[ℂ] W :=
-    F.comp ((d.toLinearMap.flip v).comp (complexifiedLieSubalgebra a).incl.toLinearMap)
-  have hG : G = 0 := by
-    apply complexifiedLieSubalgebra_linearMap_eq_zero_of_one_tmul a
-    intro X hX
-    exact hreal X v
-  exact LinearMap.congr_fun hG Z
 
 /-- The real Cartan weight, Cartan evaluation identity and positive-generator
 vanishing construct the ordinary central parameter character and its identity

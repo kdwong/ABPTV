@@ -10,6 +10,7 @@ uses: []
 lean:
   repository: langlands
   modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothRepresentationRestriction
   declarations:
@@ -71,8 +72,9 @@ $$
 for every smooth irreducible finite-dimensional complex representation
 $\tau$ of $K$. The vector space of intertwiners is the ordinary space of
 complex-linear maps commuting with the specified actions.
-Smooth local finiteness is a separate requirement in the definition of a
-Harish-Chandra module.
+For a specified compact real form, restriction of a rational action
+has this smooth local finiteness property. The regular coefficients
+restrict to smooth functions on the compact group.
 
 **Proposition.** Let \(K'\) be a real Lie group and let
 \(f:K'\to K\) be a smooth homomorphism. If \(\rho\) is smooth

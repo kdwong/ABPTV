@@ -7,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 
 Home node: unitary_shimura.original_cover_identity_root_data.
 The original covering projection is restricted along the actual open inclusion.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

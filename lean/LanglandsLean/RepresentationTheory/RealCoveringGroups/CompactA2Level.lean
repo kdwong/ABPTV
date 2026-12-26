@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NoncommRing
 
 /-!
 # The level-two bound for compact rotations in type A₂
@@ -19,53 +17,11 @@ exclude a nonzero vector on which $A^2$ acts by $4$ and $B^2$ by $-4$.
 
 namespace Langlands.RealCoveringGroups
 
-section LieAlgebra
-
-variable {𝔤 : Type*} [LieRing 𝔤]
-
-private theorem compact_double_bracket (e f u v : 𝔤)
-    (heu : ⁅e, ⁅e, u⁆⁆ = 0) (hfv : ⁅f, ⁅f, v⁆⁆ = 0)
-    (hev : ⁅e, v⁆ = 0) (hfu : ⁅f, u⁆ = 0)
-    (hu : ⁅⁅e, f⁆, u⁆ = -u) (hv : ⁅⁅e, f⁆, v⁆ = v) :
-    ⁅e - f, ⁅e - f, u - v⁆⁆ = -(u - v) := by
-  have hu' : ⁅f, ⁅e, u⁆⁆ = u := by
-    rw [lie_lie, hfu, lie_zero, zero_sub] at hu
-    exact neg_inj.mp hu
-  have hv' : ⁅e, ⁅f, v⁆⁆ = v := by
-    rwa [lie_lie, hev, lie_zero, sub_zero] at hv
-  simp only [sub_lie, lie_sub, heu, hfv, hev, hfu, hu', hv', sub_zero, zero_sub, lie_neg,
-    neg_sub]
-  abel
-
-/-- For two simple root triples with the type $A_2$ Serre relations, the
-compact generators given by the differences of positive and negative root
-vectors satisfy the compact double-bracket relations.
-
-Blueprint: unitary_shimura.linear_petite_rank_two
--/
-theorem compactA2_double_brackets_of_serre (e f u v : 𝔤)
-    (hev : ⁅e, v⁆ = 0) (hfu : ⁅f, u⁆ = 0)
-    (heu : ⁅e, ⁅e, u⁆⁆ = 0) (hfv : ⁅f, ⁅f, v⁆⁆ = 0)
-    (hue : ⁅u, ⁅u, e⁆⁆ = 0) (hvf : ⁅v, ⁅v, f⁆⁆ = 0)
-    (hu : ⁅⁅e, f⁆, u⁆ = -u) (hv : ⁅⁅e, f⁆, v⁆ = v)
-    (he : ⁅⁅u, v⁆, e⁆ = -e) (hf : ⁅⁅u, v⁆, f⁆ = f) :
-    ⁅e - f, ⁅e - f, u - v⁆⁆ = -(u - v) ∧
-      ⁅u - v, ⁅e - f, u - v⁆⁆ = e - f := by
-  refine ⟨compact_double_bracket e f u v heu hfv hev hfu hu hv, ?_⟩
-  have huf : ⁅u, f⁆ = 0 := by rw [← lie_skew, hfu, neg_zero]
-  have hve : ⁅v, e⁆ = 0 := by rw [← lie_skew, hev, neg_zero]
-  have h := compact_double_bracket u v e f hue hvf huf hve he hf
-  calc
-    _ = -⁅u - v, ⁅u - v, e - f⁆⁆ := by rw [← lie_skew (e - f) (u - v), lie_neg]
-    _ = _ := by rw [h, neg_neg]
-
-end LieAlgebra
-
 attribute [local instance] LieRing.ofAssociativeRing
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-private theorem shifted_eigenvalue (A U : Module.End ℂ V) (c a : ℂ) (v : V)
+theorem eigenvalue_shift_of_lie_eq_smul (A U : Module.End ℂ V) (c a : ℂ) (v : V)
     (h : ⁅A, U⁆ = c • U) (hv : A v = a • v) :
     A (U v) = (a + c) • U v := by
   have he := DFunLike.congr_fun h v
@@ -116,13 +72,13 @@ theorem eq_zero_of_compactA2_squared_eigenvalues (A B : Module.End ℂ V)
     apply hp
     apply Module.End.hasEigenvalue_of_hasEigenvector (x := R vp)
     refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, hn⟩
-    convert shifted_eigenvalue A R 1 2 vp hR hvp using 1; norm_num
+    convert eigenvalue_shift_of_lie_eq_smul A R 1 2 vp hR hvp using 1; norm_num
   have hLm : L vm = 0 := by
     by_contra hn
     apply hm
     apply Module.End.hasEigenvalue_of_hasEigenvector (x := L vm)
     refine ⟨Module.End.mem_eigenspace_iff.mpr ?_, hn⟩
-    convert shifted_eigenvalue A L (-1) (-2) vm hL hvm using 1; norm_num
+    convert eigenvalue_shift_of_lie_eq_smul A L (-1) (-2) vm hL hvm using 1; norm_num
   have hp₁ : R (L vp) = (-4 : ℂ) • vp := by
     have he := DFunLike.congr_fun hRL vp
     change R (L vp) - L (R vp) = -(A vp + A vp) at he
@@ -137,12 +93,12 @@ theorem eq_zero_of_compactA2_squared_eigenvalues (A B : Module.End ℂ V)
     module
   have hp₂ : A (L (L vp)) = 0 := by
     have hp' : A (L vp) = (1 : ℂ) • L vp := by
-      convert shifted_eigenvalue A L (-1) 2 vp hL hvp using 1; norm_num
-    convert shifted_eigenvalue A L (-1) 1 (L vp) hL hp' using 1; norm_num
+      convert eigenvalue_shift_of_lie_eq_smul A L (-1) 2 vp hL hvp using 1; norm_num
+    convert eigenvalue_shift_of_lie_eq_smul A L (-1) 1 (L vp) hL hp' using 1; norm_num
   have hm₂ : A (R (R vm)) = 0 := by
     have hm' : A (R vm) = (-1 : ℂ) • R vm := by
-      convert shifted_eigenvalue A R 1 (-2) vm hR hvm using 1; norm_num
-    convert shifted_eigenvalue A R 1 (-1) (R vm) hR hm' using 1; norm_num
+      convert eigenvalue_shift_of_lie_eq_smul A R 1 (-2) vm hR hvm using 1; norm_num
+    convert eigenvalue_shift_of_lie_eq_smul A R 1 (-1) (R vm) hR hm' using 1; norm_num
   have hfour (u : V) :
       R (R u) + R (L u) + L (R u) + L (L u) = (4 : ℂ) • B (B u) := by
     have h := DFunLike.congr_fun (congrArg (fun T : Module.End ℂ V ↦ T * T) hsum) u
@@ -175,4 +131,3 @@ theorem eq_zero_of_compactA2_squared_eigenvalues (A B : Module.End ℂ V)
   exact (smul_eq_zero.mp hAv.symm).resolve_left (by norm_num)
 
 end Langlands.RealCoveringGroups
-

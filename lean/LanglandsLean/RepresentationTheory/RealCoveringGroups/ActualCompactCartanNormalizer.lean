@@ -6,7 +6,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanNormalizerAct
 Home node: unitary_shimura.actual_compact_cartan_normalizer.
 The normalizer consists of the original group elements whose actual
 complex adjoint maps carry the given Lie subalgebra onto itself.
-Draft: verification is deferred until the remaining sources are ready.
 -/
 
 noncomputable section

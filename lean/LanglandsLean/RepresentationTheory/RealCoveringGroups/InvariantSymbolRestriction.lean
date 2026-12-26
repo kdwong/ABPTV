@@ -34,23 +34,4 @@ theorem injOn_linearMap_of_orbit_evaluations
   have hfix : R k (s - t) = s - t := by rw [map_sub, hs k, ht k]
   rw [← he k x (s - t), hfix, hky, ← hj, map_sub, hst, sub_self, map_zero]
 
-/-- If restriction is injective on compact invariants, then a compatible
-adjoint-invariant lift of the restricted symbol lifts the entire symbol.
-
-Blueprint: unitary_shimura.distinguished_factor
--/
-theorem exists_invariant_lift_of_injOn_restriction
-    {K W U S T : Type*}
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup S] [Module ℂ S] [AddCommGroup T] [Module ℂ T]
-    (D : U → Prop) (R : K → S →ₗ[ℂ] S) (A : W → T →ₗ[ℂ] T)
-    (p : U →ₗ[ℂ] S) (q : S →ₗ[ℂ] T)
-    (hinj : Set.InjOn q {s | ∀ k, R k s = s})
-    (hR : ∀ b, D b → ∀ k, R k (p b) = p b)
-    (hA : ∀ s, (∀ k, R k s = s) → ∀ w, A w (q s) = q s)
-    (hC : ∀ t, (∀ w, A w t = t) → ∃ b, D b ∧ q (p b) = t)
-    (s : S) (hs : ∀ k, R k s = s) :
-    ∃ b, D b ∧ p b = s := by
-  obtain ⟨b, hb, he⟩ := hC (q s) (hA s hs)
-  exact ⟨b, hb, hinj (hR b hb) hs he⟩
-
 end Langlands.RealCoveringGroups

@@ -6,9 +6,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
 import LanglandsLean.AlgebraicGroups.RootData.ClassifiedRootLengths
 import LanglandsLean.AlgebraicGroups.RootData.TypeBSimpleRootLengths
-import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinNormalizerComparison
-import Mathlib.Topology.Algebra.Module.ModuleTopology
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
 # Exceptional pseudospherical central characters in the original Spin family
@@ -39,10 +36,7 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-/-- Reuse the canonical module topology on the original Clifford algebra. -/
-local instance originalSpinCliffordTopology
-    {M : Type*} [AddCommGroup M] [Module ℝ M] (Q : QuadraticForm ℝ M) :
-    TopologicalSpace (CliffordAlgebra Q) := moduleTopology ℝ (CliffordAlgebra Q)
+attribute [local instance] spinCliffordTopology
 
 local instance originalSpinIsModuleTopology
     {M : Type*} [AddCommGroup M] [Module ℝ M] (Q : QuadraticForm ℝ M) :
@@ -54,25 +48,8 @@ local instance originalSpinTopologicalGroup
     (Q : QuadraticForm ℝ M) : IsTopologicalGroup (spinGroup Q) :=
   Langlands.ClassicalAndExceptionalGroups.isTopologicalGroup_spinGroup Q
 
-/-- The actual signed weighted sum of squares in the named exceptional family
-is nondegenerate; no signature regularity assumption is added to the principal. -/
-theorem nondegenerate_originalSpin_signature (n : ℕ) :
-    (QuadraticMap.weightedSumSquares ℝ
-      (Sum.elim (fun _ : Fin (2 * n + 1) ↦ (1 : ℝ))
-        (fun _ : Fin (2 * n) ↦ (-1 : ℝ)))).Nondegenerate := by
-  let : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-  rw [QuadraticMap.nondegenerate_iff_radical_eq_bot, QuadraticForm.radical_weightedSumSquares]
-  apply bot_unique
-  intro x hx
-  rw [Submodule.mem_bot]
-  ext i
-  exact Pi.mem_spanSubset_iff.mp hx i (by cases i <;> simp)
-
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -82,14 +59,9 @@ local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 
-local instance originalSpinAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) := {
-  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-  toLocallyOfFiniteType := inferInstance }
-
 local notation "Tangent" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
-local instance originalSpinFinite : FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
   (θ : MulAut (S ⟶ G.X)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
@@ -104,7 +76,10 @@ include ϑ hϑ hθ hc hp in
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 7000000 in
-/-- The original type B class count and common global central character. -/
+/-- The original type B class count and common global central character.
+
+Blueprint: unitary_shimura.pseudospherical_central_character_exceptions
+-/
 theorem exists_original_pseudospherical_classes_of_typeB
     (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
     (B₀ : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B₀) (n : ℕ)
@@ -345,7 +320,7 @@ This is the Spin branch of ABPTV Lemma 5.1(2) for the existing Clifford
 Spin group. The identification with the textbook even norm-one
 normalizer is the separate statement in `SpinNormalizerComparison`.
 
-Blueprint: unitary_shimura.spin_pseudospherical_central_characters, unitary_shimura.pseudospherical_central_character_exceptions
+Blueprint: unitary_shimura.spin_pseudospherical_central_characters
 -/
 theorem exists_original_spin_pseudospherical_classes
     (hG : IsSplitSimplyConnectedAlmostSimpleRealGroup G.X.left)
@@ -405,8 +380,3 @@ theorem exists_original_spin_pseudospherical_classes
   exact ⟨nA, nK, cA, cK, hLA, hLK, hcomp, a, ha, hs, hsi, φ, rot, hR,
     by simpa only [if_pos hodd] using hCount, hRest⟩
 end Langlands.RealCoveringGroups
-
-
-
-
-

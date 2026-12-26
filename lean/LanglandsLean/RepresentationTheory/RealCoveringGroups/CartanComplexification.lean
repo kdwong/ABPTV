@@ -1,11 +1,8 @@
+import LanglandsLean.AlgebraicGeometry.SmoothReducedOverField
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
 import Mathlib.AlgebraicGeometry.Group.Smooth
 import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.Smooth.Flat
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Unramified.LocalStructure
 
 open Set CategoryTheory CategoryTheory.Limits AlgebraicGeometry Scheme TopologicalSpace
 open Langlands.AlgebraicGeometry
@@ -22,36 +19,6 @@ complexification. This is the geometric input for real-point separation in
 noncomputable section
 
 namespace Langlands.RealCoveringGroups
-
-private theorem isReduced_of_smooth_over_field
-    (k A : Type*) [Field k] [CommRing A] [Algebra k A] [Algebra.Smooth k A] :
-    IsReduced A := by
-  constructor
-  intro a ha
-  apply eq_zero_of_localization a
-  intro q hq
-  let : q.IsPrime := hq.isPrime
-  let : Algebra.IsSmoothAt k q := by
-    change (⟨q, inferInstance⟩ : PrimeSpectrum A) ∈ Algebra.smoothLocus k A
-    rw [Algebra.smoothLocus_eq_univ]
-    trivial
-  obtain ⟨b, hb, n, hAlg, hTower, hEtale⟩ :=
-    Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial (R := k) (p := q)
-  let _ := hAlg
-  let _ := hTower
-  let _ := hEtale
-  let R := MvPolynomial (Fin n) k
-  let S := Localization.Away b
-  let K := FractionRing R
-  have hinj : Function.Injective (Algebra.TensorProduct.includeRight : S →ₐ[R] K ⊗[R] S) :=
-    Algebra.TensorProduct.includeRight_injective (IsFractionRing.injective R K)
-  let : IsReduced (K ⊗[R] S) := Algebra.FormallyUnramified.isReduced_of_field K _
-  let : IsReduced S := isReduced_of_injective _ hinj
-  have hz : algebraMap A S a = 0 := (ha.map (algebraMap A S)).eq_zero
-  let f : S →ₐ[A] Localization.AtPrime q :=
-    IsLocalization.Away.liftAlgHom b (f := Algebra.ofId A (Localization.AtPrime q))
-      (IsLocalization.map_units (Localization.AtPrime q) (⟨b, hb⟩ : q.primeCompl))
-  rw [← f.commutes a, hz, map_zero]
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -194,7 +161,7 @@ theorem isDomain_complexification_of_geometricallyConnected
     irreducibleSpace_complexification_of_geometricallyConnected H
   let : IrreducibleSpace ↥(Spec (.of B)) := e.hom.homeomorph.irreducibleSpace_iff.mp hirr
   let : Algebra.Smooth ℝ A := smooth_coordinateAlgebra G
-  let : _root_.IsReduced B := isReduced_of_smooth_over_field ℂ B
+  let : _root_.IsReduced B := isReduced_smooth_algebra ℂ B
   exact (affine_isIntegral_iff (.of B)).mp (isIntegral_of_irreducibleSpace_of_isReduced _)
 
 set_option backward.isDefEq.respectTransparency false in

@@ -21,8 +21,8 @@ theorem irreducible_externalTensorProduct {G H U V : Type*} [Group G] [Group H]
     [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (ρ : Representation ℂ G U) (σ : Representation ℂ H V)
-    [IsIrreducible ρ] [IsIrreducible σ] :
-    IsIrreducible (Representation.tprod (ρ.comp (MonoidHom.fst G H))
+    [Representation.IsIrreducible ρ] [Representation.IsIrreducible σ] :
+    Representation.IsIrreducible (Representation.tprod (ρ.comp (MonoidHom.fst G H))
       (σ.comp (MonoidHom.snd G H))) := by
   let τ := Representation.tprod (ρ.comp (MonoidHom.fst G H)) (σ.comp (MonoidHom.snd G H))
   let : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[G] ρ.asModule
@@ -42,7 +42,7 @@ theorem irreducible_externalTensorProduct {G H U V : Type*} [Group G] [Group H]
     have hm : u ⊗ₜ[ℂ] v ∈ (⊥ : Subrepresentation τ) := hh ▸ Set.mem_univ _
     exact ht hm
   let : Nontrivial (Subrepresentation τ) := ⟨⟨⊥, ⊤, hbot⟩⟩
-  change IsIrreducible τ
+  change Representation.IsIrreducible τ
   apply IsSimpleOrder.of_forall_eq_top
   intro S hS
   have hEnd (f : Module.End ℂ[G] ρ.asModule) : ∃ c : ℂ, ∀ u, f u = c • u := by

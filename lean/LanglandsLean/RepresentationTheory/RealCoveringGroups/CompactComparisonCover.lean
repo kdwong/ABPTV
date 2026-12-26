@@ -20,43 +20,6 @@ namespace Langlands.RealCoveringGroups
 open LieGroups
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A smooth homomorphism with injective differential out of a connected
-finite-dimensional real Lie group has central kernel.
-
-Blueprint: unitary_shimura.spherical_central_quotient
--/
-theorem ker_le_center_of_injective_homLieDifferential
-    {E F M N G H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-    [TopologicalSpace M] [TopologicalSpace N] {I : ModelWithCorners ℝ E M}
-    {J : ModelWithCorners ℝ F N}
-    [Group G] [TopologicalSpace G] [ChartedSpace M G] [LieGroup I ∞ G]
-    [BoundarylessManifold I G] [T2Space G] [ConnectedSpace G]
-    [Group H] [TopologicalSpace H] [ChartedSpace N H] [LieGroup J ∞ H]
-    (f : G →* H) (hf : ContMDiff I J ∞ f)
-    (hd : Function.Injective (homLieDifferential (I := I) (J := J) f)) :
-    f.ker ≤ Subgroup.center G := by
-  intro x hx
-  let c := (MulAut.conj x).toMonoidHom
-  have hc : ContMDiff I I ∞ c := contMDiff_conjugation x
-  have hdiff : homLieDifferential (I := I) (J := I) c =
-      homLieDifferential (I := I) (J := I) (MonoidHom.id G) := by
-    apply ContinuousLinearMap.ext
-    intro X
-    have h := homLieDifferential_adjoint f hf x X
-    rw [show f x = 1 from hx, lieAdjoint_one, ContinuousLinearMap.id_apply] at h
-    have hfix := hd h
-    change lieAdjoint (I := I) x X = mfderiv I I (id : G → G) (1 : G) X
-    rw [mfderiv_id]
-    exact hfix
-  have he := hom_eq_of_homLieDifferential_eq c (MonoidHom.id G) hc contMDiff_id hdiff
-  rw [Subgroup.mem_center_iff]
-  intro y
-  have hy := DFunLike.congr_fun he y
-  change x * y * x⁻¹ = y at hy
-  exact (mul_inv_eq_iff_eq_mul.mp hy).symm
-
-set_option backward.isDefEq.respectTransparency false in
 /-- The intersection with a clopen ambient subgroup carries the restricted
 compact Lie structure, expressed as a subgroup of that ambient subgroup.
 

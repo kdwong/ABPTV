@@ -26,49 +26,14 @@ local notation "pt" => specOver ℝ ℝ
 local notation "V" T:arg => (Fin (realPointsDimension (Over.left (Grp.X T))) → ℝ)
 local notation "Chart" T:arg => 𝓘(ℝ, V T)
 
-local instance positiveCoverOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩
-local instance positiveCoverGrpObj (T : Grp (Over S)) :
-    GrpObj (T.X.left.asOver S) := T.grp
-local instance positiveCoverTopology (T : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left
-local instance positiveCoverTopologicalGroup (T : Grp (Over S)) [IsAffine T.X.left] :
-    IsTopologicalGroup (pt ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)
-local instance positiveCoverCharts (T : Grp (Over S)) [IsAffine T.X.left]
-    [Smooth (T.X.left ↘ S)] : ChartedSpace (V T) (pt ⟶ T.X) :=
-  realPointsChartedSpace T.X.left
-local instance positiveCoverLieGroup (T : Grp (Over S)) [IsAffine T.X.left]
-    [Smooth (T.X.left ↘ S)] : LieGroup (Chart T) ∞ (pt ⟶ T.X) :=
-  realPoints_lieGroup T.X.left
-local instance positiveCoverT2 (T : Grp (Over S)) [IsAffine T.X.left] :
-    T2Space (pt ⟶ T.X) := realPoints_t2Space T.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.topologicalGroup RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
+  originalCompactComponentsT2
 
 variable (T : Grp (Over S)) (hT : IsSplitTorus ℝ T)
   [IsAffine T.X.left] [Smooth (T.X.left ↘ S)]
 
-local notation "𝔱" => GroupLieAlgebra (Chart T) (pt ⟶ T.X)
-
 include hT
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 400000 in
-private theorem positive_torus_exp_add (X Y : 𝔱) :
-    lieGroupExp (I := Chart T) (X + Y) = lieGroupExp X * lieGroupExp Y := by
-  let : CommGroup (pt ⟶ T.X) :=
-    { (inferInstance : Group (pt ⟶ T.X)) with mul_comm := realPoints_mul_comm T hT }
-  let c (t : ℝ) := lieGroupExp (I := Chart T) (t • X) * lieGroupExp (t • Y)
-  have hc : ContMDiff 𝓘(ℝ, ℝ) (Chart T) ∞ c :=
-    (contMDiff_lieGroupExp_smul X).mul (contMDiff_lieGroupExp_smul Y)
-  have hc0 : c 0 = 1 := by simp only [c, zero_smul, lieGroupExp_zero, one_mul]
-  have hadd (s t : ℝ) : c (s + t) = c s * c t := by
-    simp only [c, lieGroupExp_smul_add, mul_mul_mul_comm]
-  have hd : mfderiv 𝓘(ℝ, ℝ) (Chart T) c 0 (1 : ℝ) = X + Y := by
-    rw [mfderiv_mul_at_zero_apply (contMDiff_lieGroupExp_smul X)
-      (contMDiff_lieGroupExp_smul Y) (by simp [lieGroupExp_zero])
-      (by simp [lieGroupExp_zero]), mfderiv_lieGroupExp_smul_zero,
-      mfderiv_lieGroupExp_smul_zero]
-  have h := oneParameter_eq_lieGroupExp hc hc0 hadd 1
-  rw [hd, one_smul] at h
-  simpa only [c, one_smul] using h.symm
 
 variable {Ehat Hhat E H Ghat G : Type*}
   [NormedAddCommGroup Ehat] [NormedSpace ℝ Ehat] [CompleteSpace Ehat]
@@ -119,7 +84,7 @@ theorem exists_lifted_splitTorus_exponential
   have ha : ContMDiff 𝓘(ℝ, V T) Ihat ∞ a₀ := by
     have hexp : ContMDiff 𝓘(ℝ, Ehat) Ihat ∞
         (fun X : Ehat ↦ lieGroupExp (I := Ihat) (chat.symm X)) := by
-      simpa only [lieGroupExp_eq_lieExp] using
+      simpa only [lieGroupExp] using
         (LieGroups.lieExp_contMDiff_model (I := Ihat) (G := Ghat))
     have hL : ContMDiff 𝓘(ℝ, V T) 𝓘(ℝ, Ehat) ∞ L := L.contMDiff
     have heq : (fun X ↦ lieGroupExp (I := Ihat) (chat.symm (L X))) = a₀ := by
@@ -146,7 +111,7 @@ theorem exists_lifted_splitTorus_exponential
       (by
         funext z
         simp only [Function.comp_apply, hproj, map_mul, map_add,
-          positive_torus_exp_add T hT])
+          splitTorus_lieGroupExp_add T hT])
       (0, 0) (by simp only [zero_add, hzero, one_mul])
     exact congrFun he (X, Y)
   let a : Multiplicative (V T) →* Ghat := {

@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 
 /-!
@@ -17,22 +16,12 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
-abbrev endpointComparisonOver := fun G ↦ @RealGroupPoints.over G
-abbrev endpointComparisonGrp := fun G ↦ @RealGroupPoints.groupObject G
-abbrev endpointComparisonSmooth := fun G ↦ @RealGroupPoints.smooth G
-abbrev endpointComparisonTopology := fun G ↦ @RealGroupPoints.topology G
-abbrev endpointComparisonCharts := fun G ↦ @RealGroupPoints.charts G
-attribute [local instance] endpointComparisonOver endpointComparisonGrp endpointComparisonSmooth
-  endpointComparisonTopology endpointComparisonCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
-abbrev endpointComparisonLie := fun G ↦ @RealGroupPoints.lieGroup G
-abbrev endpointComparisonT2 := fun G ↦ @RealGroupPoints.hausdorff G
-attribute [local instance] endpointComparisonLie endpointComparisonT2
-local instance endpointComparisonFinite (G : Grp (Over (Spec R))) [IsAffine G.X.left]
-    [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension G.X.left) → ℝ)
-  infer_instance
+attribute [local instance] originalCompactComponentsLieGroup originalCompactComponentsT2
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (G T : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [IsAffine T.X.left] [Smooth T.X.hom]
@@ -101,8 +90,4 @@ theorem lieAdjoint_prescribedRootElement_eq_algebraicWeight
     (φ α sl2E)).mpr hχ (cocharacterRealMap c (-1))
 
 end Langlands.RealCoveringGroups
-
-
-
-
 

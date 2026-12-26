@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalGenuinePetiteConverse
 /-! # Original inducing types, labelled compact extensions, and Definition 10.5
 
-Unverified draft; see original-inducing-extension-labels-proof.md. The original Cartan, endpoint
+The original Cartan, endpoint
 and normalizer comparisons are retained. -/
 noncomputable section
 open Matrix Module Representation RealCoveringGroup
@@ -35,8 +35,7 @@ local notation "𝔤" => GroupLieAlgebra IG G
 local notation "Ds" => (diagonalSignsToSpecialOrthogonal («ι» := J)).range
 local notation "Sᵣ" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
 local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
-local instance originalInducingTangentFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 local instance (priority := 2000) originalInducingMatrixTopology : TopologicalSpace Mat :=
   let N : NormedAddCommGroup Mat := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
@@ -341,8 +340,7 @@ theorem exists_typeBOriginalInducingExtensionLabels_of_matrix_coordinates
     (hcases := hcases') (m := m) (hm := hm) (hmz := hmz) (α₀ := α₀) (hms := hms)
     (ER := ER) (hzER := hzER) (hxER := hxER) hn hp hproj ha
 section ExhaustionApplication
-attribute [local instance] originalExhaustionRealModule originalExhaustionScalarTower
-  originalExhaustionTensorGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 /-- The original compact-factor decomposition and its exhaustive dichotomy: a trivial left factor
 with a right two-row restriction, or a nontrivial left exterior factor with a right spin factor.
 Deliberately unmarked: the conclusion of the following existence theorem. -/

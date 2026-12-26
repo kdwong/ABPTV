@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitsAlgebraDifferential
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Finite matrix coordinates for the original smooth representation

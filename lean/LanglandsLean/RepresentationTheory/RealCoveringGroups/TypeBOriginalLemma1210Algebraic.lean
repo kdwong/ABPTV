@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLemma1210Matrix
-/-! Complete unverified draft of the original Lemma 12.10.  All original groups, normalized roots, actual inducing occurrences, and full Weyl actions are
-retained. See original-lemma1210-proof.md. -/
+/-! # The algebraic comparison in Lemma 12.10 -/
 noncomputable section
 open AlgebraicGeometry CategoryTheory Scheme Opposite Matrix CliffordAlgebra Module
   Representation RealCoveringGroup LieAlgebra LieAlgebra.Orthogonal LieModule
@@ -16,13 +15,11 @@ attribute [local instance] LieRing.ofAssociativeRing tensorAddCommGroup directSu
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 attribute [local instance 50] originalOddSubmoduleGroup
 open scoped SpecialOrthogonalCayley
-attribute [local instance] originalLemma1210RealModule originalLemma1210ScalarTower
-  originalLemma1210RealEndAlgebra originalLemma1210TensorGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
+  complexEndRealAlgebra
 section OriginalAlgebraicLemma1210
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure isKilling_typeB
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isKilling_typeB
 local notation "ℝₐ" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
 local notation "E[" Y "]" => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
@@ -30,10 +27,7 @@ local notation "I[" Y "]" => 𝓘(ℝ, E[Y])
 local notation "Lie[" Y "]" => GroupLieAlgebra I[Y] (Sℝ ⟶ Grp.X Y)
 variable (G : Grp (Over (Spec (CommRingCat.of ℝ)))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom] [IsKilling ℝ Lie[G]] [LieAlgebra.IsSimple ℝ Lie[G]]
-local instance originalLemma1210AlgebraicFinite : FiniteDimensional ℝ Lie[G] :=
-  inferInstanceAs (FiniteDimensional ℝ E[G])
-local instance originalLemma1210AlgebraicTopologicalGroup :
-    IsTopologicalGroup (Sℝ ⟶ G.X) := topologicalGroup_of_lieGroup I[G] ∞
+attribute [local instance] finiteDimensionalGroupLieAlgebra RealGroupPoints.topologicalGroup
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [ConnectedSpace E]
   [T2Space E] (C : AlgebraicDoubleCover ((specOver ℝ ℝ) ⟶ G.X) E) (hp : IsCoveringMap (C.proj : E →
   ((specOver ℝ ℝ) ⟶ G.X))) (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut ((specOver ℝ ℝ) ⟶ G.X)) (hθ :

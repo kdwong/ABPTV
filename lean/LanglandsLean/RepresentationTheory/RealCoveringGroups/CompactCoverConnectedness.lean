@@ -15,10 +15,7 @@ namespace Langlands.RealCoveringGroups
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance compactCoverOver (G : Grp (Over (Spec R))) : G.X.left.Over (Spec R) := ⟨G.X.hom⟩
-local instance compactCoverGroup (G : Grp (Over (Spec R))) : GrpObj (G.X.left.asOver (Spec R)) := G.grp
-local instance compactCoverTopology (G : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ G.X) :=
-  realPointsTopology G.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in

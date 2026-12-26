@@ -3,8 +3,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteConstitu
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredCompactGenuineness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoveredCartanNormalizerApplication
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRankOneTableMultiplicities
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DefiniteSpinActualCover
-/-! Complete unverified draft of the original Lemma 12.10. All original groups, normalized roots, actual inducing occurrences, and full Weyl actions are retained. See original-lemma1210-proof.md. -/
+/-! # The matrix realization in Lemma 12.10 -/
 noncomputable section
 open AlgebraicGeometry CategoryTheory Scheme Opposite Matrix CliffordAlgebra Module
   Representation RealCoveringGroup LieAlgebra LieAlgebra.Orthogonal LieModule
@@ -22,14 +21,8 @@ attribute [local instance] LieRing.ofAssociativeRing tensorAddCommGroup directSu
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 attribute [local instance 50] originalOddSubmoduleGroup
 open scoped SpecialOrthogonalCayley
-local instance originalLemma1210RealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance originalLemma1210ScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-local instance originalLemma1210RealEndAlgebra (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Algebra ℝ (Module.End ℂ V) := Algebra.compHom _ Complex.ofRealHom
-local instance originalLemma1210TensorGroup (V W : Type*) [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup W] [Module ℂ W] : AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
+attribute [local instance] complexEndRealAlgebra
 local notation "HalfSpace[" index "," parity "," scalar "]" =>
   ↥(((typeBRightEvenCliffordExteriorEquiv («J» := index) parity) (normalizedCoordinateCliffordVolume
       (QuadraticMap.weightedSumSquares ℂ (fun _ : index ↦ ((-1 : ℝ) : ℂ)))
@@ -62,8 +55,7 @@ local notation "Mat" => Matrix (T ⊕ J) (T ⊕ J) ℝ
 local notation "𝔤" => GroupLieAlgebra IG G
 local notation "Ds" => (diagonalSignsToSpecialOrthogonal («ι» := J)).range
 local notation "Sᵣ" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
-local instance originalLemma1210TangentFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 local instance (priority := 2000) originalLemma1210MatrixTopology : TopologicalSpace Mat :=
   let N : NormedAddCommGroup Mat := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
@@ -120,7 +112,7 @@ theorem typeBOriginalSignedWeylEquiv_eq (d₁ d₂ : Ñ ≃* Np) (u₁ u₂ : N
   apply MulEquiv.ext; rintro ⟨g⟩
   exact (hu₁ g).trans ((congrArg wp (Subtype.ext ((hd₁ g).trans (hd₂ g).symm))).trans (hu₂ g).symm)
 section OddTable
-attribute [local instance] originalOddRealModule originalOddScalarTower originalOddSubmoduleGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower originalOddSubmoduleGroup
 /-- All odd-dimensional multiplicities and occurrences for a fixed full signed Weyl identification. Deliberately unmarked: the assertion of the following theorem. -/
 abbrev OriginalTypeBOddSpinTable (ho : Odd (Fintype.card J))
     (u : Ñ ⧸ D̃ ≃* SignedPermutation J) : Prop :=
@@ -258,8 +250,8 @@ theorem exists_typeBOriginalOddSpinTableMultiplicities_of_matrix_coordinates
 end OddTable
 open scoped MonoidAlgebra
 section EvenTable
-attribute [local instance] originalEvenRealModule originalEvenScalarTower
-  originalEvenRealEndAlgebra originalEvenExteriorFinite originalEvenTensorGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower complexEndRealAlgebra
+  originalEvenExteriorFinite
 local notation "HS[" h "," ε "]" => HalfSpace[J,h,ε]
 /-- All labelled even-dimensional multiplicities and occurrences for fixed paired coordinates and a full signed Weyl identification. Deliberately unmarked: the assertion of the following theorem. -/
 abbrev OriginalTypeBEvenSpinRows (heven : Even (n + 1)) (Ξ : TypeBRightCompactRowCoordinates CR hpR)
@@ -632,7 +624,6 @@ theorem typeBOriginal_petiteWeylConstituents_of_lemma1210 [Finite M̃] (hn : 1 �
   classical
   letI : Finite ↥((C.preimage A₀) ⊓ K̃) := ‹Finite M̃›; let eK := e.toMulEquiv
   letI := typeACoveredCompactChartedSpace CR hpR; letI := typeACoveredCompactLieGroup CR hpR
-  letI : LinearOrder T := originalExhaustionPositiveCoordinateOrder (n := n)
   letI : IsIrreducible δ.ρ := hps.1; obtain ⟨Ξ, label, hExt⟩ := H.1
   obtain ⟨δR, hiδR, hgδR, μR, hsR, hδR, hresR, hgR, hiR, hhalfR,
     _, hoddR, hevenR, hCanonical⟩ := hExt δ hps hgδ

@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RepresentationTheory.Maschke
 
 /-!
 # The compact type selected by a Levi Cartan summand
@@ -113,7 +111,8 @@ theorem exists_injective_compact_lift_of_multiplicity_one
     (hdim : Module.finrank ℂ (μ.IntertwiningMap ρ) = 1)
     (b : μ.IntertwiningMap τ) (hb : b ≠ 0) :
     ∃ a : μ.IntertwiningMap η, j.comp a = f ∧ Function.Injective (q.comp a) := by
-  obtain ⟨a, ha⟩ := exists_intertwining_lift_of_smoothLocallyFinite hμ hη q hq b
+  obtain ⟨a, ha⟩ := exists_intertwining_lift_of_semisimple
+    (isSemisimpleRepresentation_of_smoothLocallyFinite _ hη) q hq b
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' f hf).mp hdim (j.comp a)
   have hca (u : U) : c • f u = j (a u) := DFunLike.congr_fun hc u
   have hc₀ : c ≠ 0 := by
@@ -138,11 +137,7 @@ theorem exists_injective_compact_lift_of_multiplicity_one
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance orbitNumeratorAddCommGroup
-    {K g V : Type*} [Group K] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ K V}
-    {d : g →ₗ⁅ℂ⁆ Module.End ℂ V} (S : Submodule (jointActionAlgebra ρ d) V) :
-    AddCommGroup S := Submodule.addCommGroup (R := jointActionAlgebra ρ d) S
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
@@ -185,7 +180,5 @@ theorem exists_distinguishedJointNumerator_lift_of_occurrence
   obtain ⟨f, hf, hfi⟩ := exists_injective_compact_lift_of_multiplicity_one hμ
     (hρ.of_injective j hj) j hj q hq A hA hm b hb
   exact ⟨S, N, f, hS, fun v ↦ DFunLike.congr_fun hf v, hfi⟩
-
-attribute [local instance] complexModuleReal complexModuleScalarTower
 
 end Langlands.RealCoveringGroups

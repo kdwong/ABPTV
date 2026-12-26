@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.TensorProduct.Associator
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! The factor scalars forced by genuine Cartan occurrence in the compact product. -/
 
@@ -13,10 +11,6 @@ open scoped TensorProduct MonoidAlgebra
 namespace Langlands.RealCoveringGroups
 
 set_option Elab.async false
-
-local instance occurrenceTensorGroup (V W : Type*)
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] :
-    AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
 
 variable {K L H V W Z : Type*} [Group K] [Group L] [Group H]
   [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]

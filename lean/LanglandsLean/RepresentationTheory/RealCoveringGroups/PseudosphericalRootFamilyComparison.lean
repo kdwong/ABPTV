@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SubgroupLieAlgebraUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 
 /-! # Independence of the normalized family for pseudospherical Cartan types -/
 
@@ -13,12 +11,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-
-local instance pseudosphericalRootFamilyComparisonFiniteLie
-    {EG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
-    [Group G] [TopologicalSpace G] [ChartedSpace EG G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G) :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1800000 in

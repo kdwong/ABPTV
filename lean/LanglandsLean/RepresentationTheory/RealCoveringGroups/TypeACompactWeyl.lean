@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
 
 /-! # The compact Weyl quotient of the real special linear group
@@ -82,9 +81,6 @@ private theorem orthogonal_of_mem_specialLinearOrthogonalSubgroup {g : G} (hg : 
 
 private def HasSignedColumns (g : Matrix ι ι ℝ) (σ : Equiv.Perm ι) : Prop :=
   ∃ d : ι → ℤˣ, ∀ i j, g i j = if i = σ j then ((d j : ℤ) : ℝ) else 0
-
-private theorem real_sign_ne_zero (d : ℤˣ) : ((d : ℤ) : ℝ) ≠ 0 :=
-  Int.cast_ne_zero.mpr (Units.ne_zero d)
 
 /-- A compact element normalizes the full diagonal Cartan precisely when
 its matrix is a signed permutation matrix.
@@ -171,7 +167,7 @@ private theorem signedColumns_unique {g : Matrix ι ι ℝ} {σ τ : Equiv.Perm 
   by_contra hn
   have h := (hd (σ j) j).symm.trans (he (σ j) j)
   rw [if_pos rfl, if_neg hn] at h
-  exact real_sign_ne_zero (d j) h
+  exact (Int.cast_ne_zero.mpr (Units.ne_zero (d j))) h
 
 private theorem signedColumns_mul {g h : Matrix ι ι ℝ} {σ τ : Equiv.Perm ι}
     (hg : HasSignedColumns g σ) (hh : HasSignedColumns h τ) :
@@ -241,7 +237,7 @@ theorem typeACompactNormalizerPermutation_ker :
     by_contra hn
     have h := hd (typeACompactNormalizerPermutation g j) j
     rw [if_pos rfl, ha, Matrix.diagonal_apply_ne _ hn] at h
-    exact real_sign_ne_zero (d j) h.symm
+    exact (Int.cast_ne_zero.mpr (Units.ne_zero (d j))) h.symm
 
 /-- Every permutation has a representative in the compact normalizer.
 

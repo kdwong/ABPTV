@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteClassification
 
 /-! The parameters and Weyl modules in ABPTV Table 6.

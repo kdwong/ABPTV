@@ -21,7 +21,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCharacterDifferential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCSymplecticPetiteTable
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMetaplecticPetiteTable
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticHighestWeightShift
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticPseudosphericalCharacters
@@ -40,8 +39,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_typeC_compactDeterminantCover_equiv
   - Langlands.RealCoveringGroups.symplecticCompactDeterminant_of_normalizedRootRotation
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_halfDeterminant_iff
-  - Langlands.RealCoveringGroups.exists_symplecticEven_petite_with_signedSubset_phaseBounds
-  - Langlands.RealCoveringGroups.exists_symplecticBalanced_petite_with_twoRow_phaseBounds
   - Langlands.RealCoveringGroups.typeCMetaplecticPetiteTable_of_coordinates
   - Langlands.RealCoveringGroups.metaplectic_highestWeight_of_halfDeterminant
   - Langlands.RealCoveringGroups.genuine_pseudospherical_scalar_action_iff

@@ -202,8 +202,7 @@ theorem isSmoothFiniteRepresentation_compactExteriorTensor_comp
   exact isSmoothFiniteRepresentation_matrixExteriorTensor (I := I) f j hV hf
 
 
-local instance exteriorTensorOrbitModule (j : ℕ) (x : V[j]) : Module ℂ ↥(L[j,x]).toSubmodule :=
-  (L[j,x]).toSubmodule.module
+attribute [local instance] Submodule.module
 
 local instance exteriorTensorOrbitAddCommGroup (j : ℕ) (x : V[j]) :
     AddCommGroup ↥(L[j,x]).toSubmodule :=

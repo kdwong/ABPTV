@@ -1,8 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothRepresentationRestriction
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # Rotation spectra of external tensor products -/
 
@@ -12,11 +9,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance compactTensorModuleReal (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance compactTensorScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 /-- Coordinate projections to an intertwining factor detect every eigenvalue. -/
 theorem hasEigenvalue_of_intertwining_coordinates

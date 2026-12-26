@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationDifferential
-import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
-import Mathlib.RepresentationTheory.Rep.Basic
 
 /-!
 # Differentiation of the diagonal action on a finite tensor product
@@ -16,11 +14,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance tensorDifferentialModuleReal (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance tensorDifferentialScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {E H K V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieGroup
-import Mathlib.Geometry.Manifold.GroupLieAlgebra
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
 /-!
 # The actual special-linear tangent space
@@ -43,7 +41,7 @@ private lemma sl2_extChart (g : RealCoveringGroup.RealSL 2) :
   change (chartAt (ℝ × ℝ × ℝ) g : RealCoveringGroup.RealSL 2 → ℝ × ℝ × ℝ) = sl2Coordinates
   exact sl2Coordinates_isOpenEmbedding.singletonChartedSpace_chartAt_eq (x := g)
 
-private lemma sl2_mfderiv_coordinates (g : RealCoveringGroup.RealSL 2) :
+lemma sl2_mfderiv_coordinates (g : RealCoveringGroup.RealSL 2) :
     mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) sl2Coordinates g =
       ContinuousLinearMap.id ℝ (ℝ × ℝ × ℝ) := by
   rw [← sl2_extChart g]
@@ -189,21 +187,6 @@ def sl2TangentLinearEquiv :
     fin_cases i <;> fin_cases j <;> simp
   map_add' v w := Subtype.ext (map_add sl2InclusionDifferential v w)
   map_smul' c v := Subtype.ext (map_smul sl2InclusionDifferential c v)
-
-/-- The tangent-space identification is literally the actual inclusion differential.
-
-Blueprint: unitary_shimura.sl2_tangent_matrix
--/
-theorem sl2TangentLinearEquiv_apply
-    (v : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)) :
-    (sl2TangentLinearEquiv v).val = sl2InclusionDifferential v := rfl
-
-/-- The inverse of the actual tangent-space identification has the displayed matrix-entry formula.
-
-Blueprint: unitary_shimura.sl2_tangent_matrix
--/
-theorem sl2TangentLinearEquiv_symm_apply (X : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ) :
-    sl2TangentLinearEquiv.symm X = (X.val 0 0, X.val 1 0, X.val 0 1 + X.val 1 0) := rfl
 
 /-- The original matrix inclusion is smooth for the constructed special-linear manifold.
 

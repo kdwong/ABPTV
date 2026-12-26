@@ -1,13 +1,6 @@
 import TauCeti.Algebra.Lie.Sl2.Spectrum
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.Module
 
 /-!
 # The two-pi identity for finite-dimensional rank-one representations

@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerWeylQuotient
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearRootData
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
 
 /-! # The original normalizer correspondence
 

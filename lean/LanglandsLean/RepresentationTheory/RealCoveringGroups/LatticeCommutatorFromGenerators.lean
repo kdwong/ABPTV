@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommutatorPairing
 import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Algebra.Group.Subgroup.Lattice
 
 /-! # Extending a lattice commutator formula from generators
 

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InducedActionReparametrization
-import Mathlib.GroupTheory.NoncommPiCoprod
 import Mathlib.Topology.Covering.Basic
 
 /-! # The Levi principal series on the covering product -/
@@ -14,9 +12,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
-
-local instance leviPullbackRegularity : ENat.LEInfty (minSmoothness ℝ 3) :=
-  finiteLieDerivativeOrder
 
 /-- When the inverse image of a subgroup is the product of prescribed
 factor subgroups, the product of their domains maps bijectively onto it.

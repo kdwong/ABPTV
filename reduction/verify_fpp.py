@@ -5,10 +5,19 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from inventory import BASE, ROOT, git, save_json
+from inventory import BASE, RCG, ROOT, git, save_json
 
 RECEIPT = ROOT / "reduction/verification/fpp-example"
 MANIFEST = RECEIPT / "protected-sources.json"
+# These eight independent files are preserved in the published revision.
+ARCHIVED = {
+    f"{RCG}/SphericalFPP/{name}.lean"
+    for name in (
+        "CartanEigen", "CartanMultiplicityRestriction", "HarishChandraTypeB",
+        "ImaginaryTypeB", "OriginalCartanRankOne", "OriginalFPPFromLongForm",
+        "OriginalSphericalConstituent", "SplitLinearFPP",
+    )
+}
 
 
 def digest(data):
@@ -28,8 +37,18 @@ def read_archive(path):
 
 
 def check():
-    sources = json.loads(MANIFEST.read_text(encoding="utf8"))["sha256"]
-    failures = [p for p,h in sources.items() if not (ROOT/p).is_file() or digest((ROOT/p).read_bytes()) != h]
+    record = json.loads(MANIFEST.read_text(encoding="utf8"))
+    sources = record["sha256"]
+    if record["revision"] != BASE or len(sources) != 54 or not ARCHIVED <= sources.keys():
+        raise ValueError("The original spherical FPP manifest is incomplete.")
+    failures = []
+    for p, h in sources.items():
+        path = ROOT / p
+        if p in ARCHIVED:
+            if path.exists() or digest(git("show", BASE + ":" + p)) != h:
+                failures.append(p)
+        elif not path.is_file() or digest(path.read_bytes()) != h:
+            failures.append(p)
     if failures:
         raise ValueError("Modified or missing published FPP source: " + ", ".join(failures))
     return sources
@@ -41,4 +60,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.record_archive:
         read_archive(args.record_archive)
-    print(f"{len(check())} complete published FPP files match the supplied archive byte for byte.")
+    sources = check()
+    print(f"{len(sources) - len(ARCHIVED)} retained FPP files and {len(ARCHIVED)} in Git history "
+          "match the supplied archive byte for byte.")

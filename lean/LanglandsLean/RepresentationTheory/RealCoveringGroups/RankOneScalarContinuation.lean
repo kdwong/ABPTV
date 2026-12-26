@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneFourierScalars
 import Mathlib.Analysis.Meromorphic.IsolatedZeros
-import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Meromorphic continuation of the rank-one Fourier ratios
@@ -81,46 +80,5 @@ theorem meromorphic_eventuallyEq_of_positive_real
   have he := meromorphicOrderAt_eq_top_iff.mp hz
   filter_upwards [he] with w hw
   exact sub_eq_zero.mp hw
-
-/-- Equality of meromorphic continuations implies equality at ordinary continuous values.
-
-Blueprint: unitary_shimura.normalized_rank_one_scalars
--/
-theorem meromorphic_eq_of_positive_real
-    {f g : ℂ → E} (hf : MeromorphicOn f univ) (hg : MeromorphicOn g univ)
-    (h : ∀ s : ℝ, 0 < s → f (s : ℂ) = g (s : ℂ))
-    {z : ℂ} (hfz : ContinuousAt f z) (hgz : ContinuousAt g z) : f z = g z := by
-  exact tendsto_nhds_unique_of_eventuallyEq
-    (hfz.tendsto.mono_left nhdsWithin_le_nhds)
-    (hgz.tendsto.mono_left nhdsWithin_le_nhds)
-    (meromorphic_eventuallyEq_of_positive_real hf hg h z)
-
-/-- The actual integral ratios possess the meromorphic continuation computed in Lemma 13.13.
-Its values on the positive real axis and its uniqueness are proved.
-
-Blueprint: unitary_shimura.normalized_rank_one_scalars
--/
-theorem exists_meromorphic_rankOne_fourier_ratio {κ : ℝ} (hκ : |κ| < 1) (n : ℕ) :
-    ∃ f : ℂ → ℂ, MeromorphicOn f univ ∧
-      (∀ s : ℝ, 0 < s → f (s : ℂ) =
-        realSineKernelFourierMoment s (κ + 2 * (n : ℝ)) /
-          realSineKernelFourierMoment s κ) ∧
-      (∀ z : ℂ, f z = rankOneScalarProduct ((1 + κ : ℝ) : ℂ) z n) ∧
-      ∀ g : ℂ → ℂ, MeromorphicOn g univ →
-        (∀ s : ℝ, 0 < s → g (s : ℂ) =
-          realSineKernelFourierMoment s (κ + 2 * (n : ℝ)) /
-            realSineKernelFourierMoment s κ) →
-        ∀ z : ℂ, g =ᶠ[𝓝[≠] z] f := by
-  let f (z : ℂ) := rankOneScalarProduct ((1 + κ : ℝ) : ℂ) z n
-  have hf : MeromorphicOn f univ := rankOneScalarProduct_meromorphic _ n
-  have hreal (s : ℝ) (hs : 0 < s) : f (s : ℂ) =
-      realSineKernelFourierMoment s (κ + 2 * (n : ℝ)) /
-        realSineKernelFourierMoment s κ :=
-    (realSineKernelFourierMoment_normalized hs hκ n).symm
-  refine ⟨f, hf, hreal, fun _ ↦ rfl, ?_⟩
-  intro g hg hgreal
-  apply meromorphic_eventuallyEq_of_positive_real hg hf
-  intro s hs
-  exact (hgreal s hs).trans (hreal s hs).symm
 
 end Langlands.RealCoveringGroups

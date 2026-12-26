@@ -20,8 +20,6 @@ variable {U V W : Type*}
   [AddCommGroup W] [Module ℝ W]
   {Q : QuadraticForm ℝ U} {P : QuadraticForm ℝ V} {R : QuadraticForm ℝ W}
 
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-
 /-- A quadratic vector of value plus or minus one gives the scalar
 minus one in the corresponding real spin group. -/
 theorem neg_one_mem_spinGroup_of_unit (a : U) (ha : Q a = 1 ∨ Q a = -1) :

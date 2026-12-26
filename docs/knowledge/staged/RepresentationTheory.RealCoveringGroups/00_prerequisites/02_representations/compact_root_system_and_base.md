@@ -11,6 +11,12 @@ uses:
   - unitary_shimura.reductive_cartan_root_system
   - unitary_shimura.compact_fixed_cartan
   - root_data.embedded_base_cartan_element
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSystemAndBase
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_rootSystem_with_base_element
 verification: {}
 ---
 

@@ -2,7 +2,7 @@
 id: unitary_shimura.short_generator_at_fundamental_cartan
 title: Split short generators at a prescribed fundamental Cartan
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -11,16 +11,9 @@ uses:
   - unitary_shimura.compact_short_coroot_of_cayley
   - unitary_shimura.normalized_generators_weyl_transport
   - unitary_shimura.highest_weight_spectral_comparison
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredShortGeneratorAtFundamentalCartan
-  declarations:
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_short_generator_at_fundamentalCartan
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Split short generators at a prescribed fundamental Cartan
@@ -117,3 +110,5 @@ of coroots gives
 =\pm\operatorname{Ad}(uvw)(iZ_\xi).
 \]
 The assertion follows with \(k=uvw\). \(\square\)
+
+The earlier Lean edition contains the proof in [`CoveredShortGeneratorAtFundamentalCartan.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveredShortGeneratorAtFundamentalCartan.lean#L41).

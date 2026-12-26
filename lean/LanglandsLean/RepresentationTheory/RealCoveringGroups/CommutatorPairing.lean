@@ -122,16 +122,6 @@ theorem commutatorPairing_mul_right (x y z : G) :
     commutatorPairing_apply_proj]
   exact commutator_mul_right C a b c
 
-/-- The pairing is alternating: `b(x,x) = 1` for every `x`.
-
-Blueprint: unitary_shimura.central_cover_pairing
--/
-@[simp] theorem commutatorPairing_self (x : G) : commutatorPairing C x x = 1 := by
-  obtain ⟨a, rfl⟩ := C.surjective x
-  apply Subtype.ext
-  change (commutatorPairing C (C.proj a) (C.proj a) : E) = 1
-  rw [commutatorPairing_apply_proj, commutatorElement_self]
-
 @[simp] theorem commutatorPairing_one_left (x : G) : commutatorPairing C 1 x = 1 := by
   obtain ⟨a, rfl⟩ := C.surjective x
   apply Subtype.ext
@@ -181,24 +171,5 @@ theorem map_center_eq_commutatorRadical :
     change (commutatorPairing C (C.proj a) (C.proj b) : E) = 1 at h
     rw [commutatorPairing_apply_proj, commutatorElement_eq_one_iff_mul_comm] at h
     exact h.symm
-
-/-- The full commutator-pairing lemma: evaluation using arbitrary lifts, multiplicativity
-in both arguments, alternation, and the equality of the center's image with the radical.
-
-Blueprint: unitary_shimura.central_cover_pairing
--/
-theorem commutatorPairing_spec :
-    (∀ (x y : G) (a b : E), C.proj a = x → C.proj b = y →
-      (commutatorPairing C x y : E) = ⁅a, b⁆) ∧
-    (∀ x y z, commutatorPairing C (x * y) z =
-      commutatorPairing C x z * commutatorPairing C y z) ∧
-    (∀ x y z, commutatorPairing C x (y * z) =
-      commutatorPairing C x y * commutatorPairing C x z) ∧
-    (∀ x, commutatorPairing C x x = 1) ∧
-    (Subgroup.center E).map C.proj = commutatorRadical C := by
-  refine ⟨?_, commutatorPairing_mul_left C, commutatorPairing_mul_right C,
-    commutatorPairing_self C, map_center_eq_commutatorRadical C⟩
-  intro x y a b ha hb
-  rw [← ha, ← hb, commutatorPairing_apply_proj]
 
 end Langlands.RealCoveringGroups

@@ -1,4 +1,3 @@
-import Lean
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanCoveringSphericalSeries
 
 /-!

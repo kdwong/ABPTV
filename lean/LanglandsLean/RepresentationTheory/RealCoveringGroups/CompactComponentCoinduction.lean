@@ -1,8 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
 import Mathlib.RepresentationTheory.Coinduced
-import Mathlib.RepresentationTheory.Semisimple
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
 # Spherical multiplicity under compact coinduction
@@ -285,93 +282,5 @@ def sphericalCompactMultiplicityCoindEquiv
     rw [map_eval_cartanSum_supported A K H hHK σ _ u hl,
       smul_smul, inv_mul_cancel₀ hc, one_smul]
     rfl
-
-/-- Coinduction preserves the existence of an invariant scalar product
-when the compact subgroup is normal and the Cartan intersection is finite.
-
-Blueprint: unitary_shimura.compact_component_coinduction
--/
-theorem coind_compact_invariant_scalarProduct [(H.comap K.subtype).Normal]
-    (hprod : ∀ k : K, ∃ m : ↥(M[K]), ∃ h : H, (m : G) * (h : G) = (k : G))
-    (d : InnerProductSpace.Core ℂ U)
-    (hσ : ∀ (h : H) (v w : U), d.inner (σ h v) (σ h w) = d.inner v w) :
-    ∃ dV : InnerProductSpace.Core ℂ V,
-      ∀ (g : K) (F B : V), dV.inner (π g F) (π g B) = dV.inner F B := by
-  let : InnerProductSpace.Core ℂ U := d
-  let : NormedAddCommGroup U := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
-  let : InnerProductSpace ℂ U := InnerProductSpace.ofCore inferInstance
-  let E := coindEvaluationOnCartan A K H hHK σ
-  let R : V →ₗ[ℂ] PiLp 2 (fun _ : ↥(M[K]) ↦ U) :=
-    (WithLp.linearEquiv 2 ℂ (↥(M[K]) → U)).symm.toLinearMap.comp E
-  have hR : Function.Injective R :=
-    (WithLp.linearEquiv 2 ℂ (↥(M[K]) → U)).symm.injective.comp
-      (coindEvaluationOnCartan_injective A K H hHK σ hprod)
-  let dV : InnerProductSpace.Core ℂ V :=
-    { inner := fun F B ↦ inner ℂ (R F) (R B)
-      conj_inner_symm := fun F B ↦ inner_conj_symm (R F) (R B)
-      re_inner_nonneg := fun F ↦ inner_self_nonneg
-      add_left := fun F B C ↦ by rw [map_add, inner_add_left]
-      smul_left := fun F B a ↦ by rw [map_smul, inner_smul_left]
-      definite := fun F h ↦ hR ((inner_self_eq_zero.mp h).trans (map_zero R).symm) }
-  refine ⟨dV, ?_⟩
-  intro g F B
-  change (∑ n : ↥(M[K]), inner ℂ ((π g F).val (iM[K] n)) ((π g B).val (iM[K] n))) =
-    ∑ n : ↥(M[K]), inner ℂ (F.val (iM[K] n)) (B.val (iM[K] n))
-  obtain ⟨h, m, hg⟩ := exists_subgroup_mul_cartan A K H hHK hprod g
-  have hterm (n : ↥(M[K])) :
-      inner ℂ ((π g F).val (iM[K] n)) ((π g B).val (iM[K] n)) =
-        inner ℂ (F.val (iM[K] (n * m))) (B.val (iM[K] (n * m))) := by
-    have hn : (iH h : K) ∈ H.comap K.subtype := h.property
-    have hc : iM[K] n * iH h * (iM[K] n)⁻¹ ∈ H.comap K.subtype :=
-      (inferInstance : (H.comap K.subtype).Normal).conj_mem _ hn (iM[K] n)
-    let h' : H := ⟨(n : G) * (h : G) * (n : G)⁻¹, hc⟩
-    have he : iM[K] n * g = iH h' * iM[K] (n * m) := by
-      rw [← hg]
-      apply Subtype.ext
-      change (n : G) * ((h : G) * (m : G)) =
-        ((n : G) * (h : G) * (n : G)⁻¹) * ((n : G) * (m : G))
-      simp only [mul_assoc, inv_mul_cancel_left]
-    change inner ℂ (F.val (iM[K] n * g)) (B.val (iM[K] n * g)) = _
-    rw [he, F.property, B.property]
-    exact hσ h' _ _
-  simp_rw [hterm]
-  exact Equiv.sum_comp (Equiv.mulRight m) (fun n : ↥(M[K]) ↦
-    inner ℂ (F.val (iM[K] n)) (B.val (iM[K] n)))
-
-/-- A finite-dimensional coinduced compact module is semisimple if the
-inducing representation is unitary and the inducing subgroup is normal.
-
-Blueprint: unitary_shimura.compact_component_coinduction
--/
-theorem coind_compact_isSemisimple_of_unitary [(H.comap K.subtype).Normal] [FiniteDimensional ℂ U]
-    (hprod : ∀ k : K, ∃ m : ↥(M[K]), ∃ h : H, (m : G) * (h : G) = (k : G))
-    (d : InnerProductSpace.Core ℂ U)
-    (hσ : ∀ (h : H) (v w : U), d.inner (σ h v) (σ h w) = d.inner v w) :
-    IsSemisimpleRepresentation π := by
-  obtain ⟨dV, hπ⟩ := coind_compact_invariant_scalarProduct A K H hHK σ hprod d hσ
-  let : InnerProductSpace.Core ℂ V := dV
-  let : NormedAddCommGroup V := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
-  let : InnerProductSpace ℂ V := InnerProductSpace.ofCore inferInstance
-  let : FiniteDimensional ℂ V := finiteDimensional_coind_of_compact_factorization A K H hHK σ hprod
-  let : CompleteSpace V := FiniteDimensional.complete ℂ V
-  constructor
-  intro S
-  let T : Subrepresentation π :=
-    { toSubmodule := S.toSubmoduleᗮ
-      apply_mem_toSubmodule := fun g x hx ↦ by
-        apply (S.toSubmodule.mem_orthogonal _).mpr
-        intro y hy
-        have he := hπ g (π g⁻¹ y) x
-        change inner ℂ (π g (π g⁻¹ y)) (π g x) = inner ℂ (π g⁻¹ y) x at he
-        rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply] at he
-        exact he.trans ((S.toSubmodule.mem_orthogonal x).mp hx _
-          (S.apply_mem_toSubmodule g⁻¹ hy)) }
-  refine ⟨T, ?_⟩
-  have h := S.toSubmodule.isCompl_orthogonal
-  constructor
-  · apply disjoint_iff.mpr
-    exact Subrepresentation.toSubmodule_injective h.inf_eq_bot
-  · apply codisjoint_iff.mpr
-    exact Subrepresentation.toSubmodule_injective h.sup_eq_top
 
 end Langlands.RealCoveringGroups

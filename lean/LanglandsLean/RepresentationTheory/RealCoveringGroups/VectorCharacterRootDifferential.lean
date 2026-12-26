@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothVectorCharacterUniqueness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointVariation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSpaceTransport
 
 /-!
@@ -19,7 +18,6 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-
 section Differential
 
 variable {E H G V : Type*}
@@ -29,26 +27,6 @@ variable {E H G V : Type*}
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
   [BoundarylessManifold I G] [T2Space G]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual original vector-character differential is invariant
-under every actual original adjoint map.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem vectorCharacter_mfderiv_adjoint_invariant
-    (f : G →* Multiplicative V)
-    (hf : ContMDiff I 𝓘(ℝ, V) ∞ (fun g ↦ (f g).toAdd))
-    (g : G) (X : GroupLieAlgebra I G) :
-    mfderiv I 𝓘(ℝ, V) (fun g ↦ (f g).toAdd) 1
-        (LieGroups.lieAdjoint (I := I) g X) =
-      mfderiv I 𝓘(ℝ, V) (fun g ↦ (f g).toAdd) 1 X := by
-  rw [← vectorCharacter_lieGroupExp_eq_mfderiv I f hf,
-    ← vectorCharacter_lieGroupExp_eq_mfderiv I f hf]
-  simp only [lieGroupExp_eq_lieExp]
-  rw [LieGroups.lieExp_adjoint, f.map_mul, f.map_mul, f.map_inv]
-  simp only [toAdd_mul, toAdd_inv]
-  abel
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The identity differential of a smooth vector character kills Lie brackets. -/

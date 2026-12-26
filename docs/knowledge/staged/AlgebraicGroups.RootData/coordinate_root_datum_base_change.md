@@ -8,6 +8,15 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.irreducible_root_system_classification
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.CoordinateRootDatumBaseChange
+  declarations:
+    - Langlands.RootData.isReduced_of_abs_pairing_le_two
+    - Langlands.RootData.isRootSystem_coordinateBaseChange_of_card_support
+    - Langlands.RootData.hasCartanType_coordinateBaseChange
+    - Langlands.RootData.nonempty_equiv_coordinateBaseChange_of_hasCartanType
 verification: {}
 ---
 
@@ -41,5 +50,3 @@ are either both two or both minus two. The roots are therefore equal or
 opposite. This proves reducedness, which passes to the scalar extension.
 The final assertion is the existing equivalence theorem for root systems
 with bases of the same Cartan type. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

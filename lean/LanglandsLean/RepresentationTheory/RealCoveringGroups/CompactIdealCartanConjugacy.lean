@@ -8,7 +8,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.FundamentalCartanNo
 Home node: unitary_shimura.compact_ideal_cartan_conjugacy.
 The compact source, target group, differential, and ideal are the original
 objects. No Lie group or covering for an individual ideal is introduced.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -18,7 +17,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -32,9 +30,26 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance compactIdealCartanConjugacyTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
+
+/-- The adjoint action of a fixed group element commutes with the
+restriction of the differential to an invariant ideal. -/
+theorem commutes_of_original_ideal_adjoint
+    (θ : MulAut G) (hs : ContMDiff IG IG ∞ θ) (hi : ContMDiff IG IG ∞ θ.symm)
+    (Q : LieIdeal ℝ L) (θQ : Q ≃ₗ⁅ℝ⁆ Q)
+    (hθincl : ∀ X : Q, (θQ X : L) = mulAutDifferential θ hs hi (X : L))
+    {g : G} (hg : θ g = g) (d : Q ≃ₗ⁅ℝ⁆ Q)
+    (hd : ∀ X : Q, (d X : L) = LieGroups.lieAdjoint (I := IG) g (X : L))
+    (X : Q) : θQ (d X) = d (θQ X) := by
+  apply Subtype.ext
+  rw [hθincl, hd, hd]
+  change LieGroups.homLieDifferential (I := IG) (J := IG) θ.toMonoidHom
+    (LieGroups.lieAdjoint (I := IG) g (X : L)) = _
+  rw [LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs]
+  change LieGroups.lieAdjoint (I := IG) (θ g)
+      (mulAutDifferential θ hs hi (X : L)) =
+    LieGroups.lieAdjoint (I := IG) g (θQ X : L)
+  rw [hg, ← hθincl]
 
 /-- The original connected compact group conjugates the given fundamental
 Cartans inside the original ideal, through its original ambient adjoint action.

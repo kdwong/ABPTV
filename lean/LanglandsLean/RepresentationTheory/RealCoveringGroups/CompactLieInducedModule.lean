@@ -1,7 +1,5 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.Enveloping
 import TauCeti.Algebra.Lie.UniversalEnveloping.Functoriality
-import Mathlib.Algebra.Lie.UniversalEnveloping
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Analysis.Complex.Basic
 
 /-!
@@ -86,29 +84,15 @@ theorem compactLieInducedGenerator_balanced (u : UniversalEnvelopingAlgebra ℂ 
     TauCeti.UniversalEnvelopingAlgebra.map ℂ k.incl u • compactLieInducedGenerator k d v =
       compactLieInducedGenerator k d (UniversalEnvelopingAlgebra.lift ℂ d u v) := by
   let φ := TauCeti.UniversalEnvelopingAlgebra.map ℂ k.incl
-  let η := UniversalEnvelopingAlgebra.lift ℂ d
-  have h : ∀ (u : UniversalEnvelopingAlgebra ℂ k) (v : V),
-      φ u • compactLieInducedGenerator k d v = compactLieInducedGenerator k d (η u v) := by
-    intro u
-    induction u using TauCeti.UniversalEnvelopingAlgebra.induction_ι with
-    | «ι» X =>
-      intro v
-      change TauCeti.UniversalEnvelopingAlgebra.map ℂ k.incl (ι X) •
-        compactLieInducedGenerator k d v =
-          compactLieInducedGenerator k d (UniversalEnvelopingAlgebra.lift ℂ d (ι X) v)
-      rw [TauCeti.UniversalEnvelopingAlgebra.map_ι, UniversalEnvelopingAlgebra.lift_ι_apply]
-      exact compactLieInducedGenerator_intertwines k d X v
-    | algebraMap c =>
-      intro v
-      rw [φ.commutes, η.commutes, IsScalarTower.algebraMap_smul]
-      rw [Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, Module.End.one_apply, map_smul]
-    | add x y hx hy =>
-      intro v
-      simp only [map_add, add_smul, LinearMap.add_apply, hx v, hy v]
-    | mul x y hx hy =>
-      intro v
-      simp only [map_mul, mul_smul, Module.End.mul_apply, hy v, hx (η y v)]
-  exact h u v
+  let A : U →ₐ[ℂ] Module.End ℂ (compactLieInducedModule k d) := Algebra.lsmul ℂ ℂ _
+  apply Eq.symm
+  refine HarishChandra.intertwines_of_generators (UniversalEnvelopingAlgebra.lift ℂ d)
+    (A.comp φ) (compactLieInducedGenerator k d) ?_ u v
+  intro X w
+  rw [UniversalEnvelopingAlgebra.lift_ι_apply, AlgHom.comp_apply]
+  unfold φ
+  rw [TauCeti.UniversalEnvelopingAlgebra.map_ι]
+  exact (compactLieInducedGenerator_intertwines k d X w).symm
 
 /-- The image of the inducing space generates the induced module over the
 enveloping algebra.
@@ -179,23 +163,6 @@ theorem existsUnique_compactLieInduced_lift
       rw [compactLieInduction_mk_tmul, map_smul, map_smul, hF' v]
       exact congrArg (fun z : W ↦ u • z) h1.symm
     | add x y hx hy => simp only [map_add, hx, hy]
-
-/-- The extension is surjective whenever the image of the inducing
-space generates the target module.
-
-Blueprint: unitary_shimura.distinguished_factor
--/
-theorem compactLieInduced_lift_surjective_of_span
-    {W : Type*} [AddCommGroup W] [Module ℂ W] [Module U W] [IsScalarTower ℂ U W]
-    (f : V →ₗ[ℂ] W) (F : compactLieInducedModule k d →ₗ[U] W)
-    (hF : ∀ v, F (compactLieInducedGenerator k d v) = f v)
-    (hf : Submodule.span U (Set.range f) = ⊤) : Function.Surjective F := by
-  apply LinearMap.range_eq_top.mp
-  apply top_unique
-  rw [← hf]
-  apply Submodule.span_le.mpr
-  rintro _ ⟨v, rfl⟩
-  exact ⟨compactLieInducedGenerator k d v, hF v⟩
 
 end Induction
 

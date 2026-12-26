@@ -8,6 +8,12 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.ideal_cartan_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.RootSimpleIdeal
+  declarations:
+    - Langlands.RootData.exists_unique_atomic_ideal_rootSpace_le
 verification: {}
 ---
 
@@ -33,5 +39,3 @@ ideal \(I\), so \([I,X]=0\) for every such \(I\). These ideals span
 \([H,X]=\alpha(H)X\) for an \(H\) with \(\alpha(H)\ne0\).
 Existence follows. Distinct minimal nonzero ideals are disjoint, whereas
 the root space is nonzero; this proves uniqueness. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneRotationLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
 
 /-! # Coordinate-plane rotations in the standard type A matrix group
 
@@ -59,13 +57,6 @@ def typeASpecialLinearPlaneInclusion (e : J ≃ ι) :
   map_one' := Subtype.ext (planeBlock_one e)
   map_mul' g h := Subtype.ext (planeBlock_mul e g.val h.val)
 
-private theorem sl2Rotation_orthogonal (t : ℝ) :
-    (sl2Rotation t).val * (sl2Rotation t).valᵀ = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [sl2Rotation, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      nlinarith [Real.sin_sq_add_cos_sq t]
-
 /-- The compact coordinate-plane rotation with the rank-one parameter.
 
 Blueprint: unitary_shimura.type_a_compact_plane_rotation
@@ -73,9 +64,9 @@ Blueprint: unitary_shimura.type_a_compact_plane_rotation
 def typeACompactPlaneRotation (e : J ≃ ι) (t : ℝ) : SO :=
   ⟨planeBlock e (sl2Rotation t).val, Matrix.mem_specialOrthogonalGroup_iff.mpr
     ⟨(Matrix.mem_orthogonalGroup_iff ι ℝ).mpr (by
-        rw [planeBlock_transpose, ← planeBlock_mul, sl2Rotation_orthogonal, planeBlock_one]),
+        rw [planeBlock_transpose, ← planeBlock_mul,
+          mul_eq_one_comm.mpr (sl2Rotation_transpose_mul t), planeBlock_one]),
       (planeBlock_det e _).trans (sl2Rotation t).property⟩⟩
-
 
 /-- The underlying matrix of the coordinate-plane rotation is the rank-one
 block extended by the identity, in the chosen coordinates.
@@ -299,7 +290,6 @@ theorem typeACompactPlaneRotation_weights (e : J ≃ ι) :
   exact ⟨b, e (.inl 0), e (.inl 1),
     fun h ↦ Fin.zero_ne_one (Sum.inl.inj (e.injective h)), hb⟩
 
-
 section Level
 
 variable [LinearOrder ι] {E H α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -310,11 +300,7 @@ variable [LinearOrder ι] {E H α : Type*} [NormedAddCommGroup E] [NormedSpace �
 local notation "W[" j "]" => (⋀[ℂ]^j (ι → ℂ))
 local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
 
-local instance planeRotationRealModule (j : ℕ) : Module ℝ V[j] :=
-  Module.restrictScalars ℝ ℂ V[j]
-
-local instance planeRotationScalarTower (j : ℕ) : IsScalarTower ℝ ℂ V[j] :=
-  IsScalarTower.restrictScalars ℝ ℂ V[j]
+attribute [local instance] exteriorTensorSmoothRealModule exteriorTensorSmoothScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The exterior tensor square has level at most two along the actual
@@ -338,7 +324,6 @@ theorem hasRepresentationLevelAtMost_exteriorTensor_typeAPlaneRotations
 
 end Level
 
-
 section Normalized
 
 variable {E H F B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -352,73 +337,12 @@ variable {E H F B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {IC : ModelWithCorners ℝ F B} [TopologicalSpace (Matrix.specialOrthogonalGroup ι ℝ)]
   [ChartedSpace B (Matrix.specialOrthogonalGroup ι ℝ)]
 
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A normalized compact rotation whose root homomorphism integrates
-to the coordinate-plane inclusion equals the literal block rotation.
-
-Blueprint: unitary_shimura.type_a_compact_plane_rotation
--/
-theorem normalizedRootRotation_eq_typeACompactPlaneRotation (e : J ≃ ι)
-    (φ : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I SLR)
-    (γ : ℝ → SO)
-    (hγ : IsNormalizedRootRotation (IG := I) (IK := IC)
-      (specialOrthogonalToSpecialLinear ι) φ γ)
-    (hi : ContMDiff IC I ∞ (specialOrthogonalToSpecialLinear ι))
-    (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (typeASpecialLinearPlaneInclusion e))
-    (hdf : ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I (typeASpecialLinearPlaneInclusion e) 1 X =
-        φ (sl2TangentLieEquiv X)) :
-    γ = typeACompactPlaneRotation e := by
-  have h := hγ.project_eq_map_sl2Rotation hi (typeASpecialLinearPlaneInclusion e) hf hdf
-  funext t
-  apply Subtype.ext
-  have he := congrArg (fun g : SLR ↦ g.val)
-    ((congrFun h t).trans (typeACompactPlaneRotation_projects e t).symm)
-  exact he
-
 variable [LinearOrder ι] {α : Type*}
 
 local notation "W[" j "]" => (⋀[ℂ]^j (ι → ℂ))
 local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
 
-local instance normalizedPlaneRealModule (j : ℕ) : Module ℝ V[j] :=
-  Module.restrictScalars ℝ ℂ V[j]
-
-local instance normalizedPlaneScalarTower (j : ℕ) : IsScalarTower ℝ ℂ V[j] :=
-  IsScalarTower.restrictScalars ℝ ℂ V[j]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The type A exterior tensor square has level at most two for a family
-of normalized compact root rotations integrated by the coordinate-plane
-special linear inclusions.
-
-Blueprint: unitary_shimura.type_a_compact_plane_rotation
--/
-theorem hasRepresentationLevelAtMost_exteriorTensor_typeANormalizedRotations
-    (j : ℕ) (hV : Module.Finite ℂ V[j])
-    (hρ : IsSmoothFiniteRepresentation (K := SO) (W := V[j]) (I := IC) hV
-      (compactExteriorTensorRepresentation (ι := ι) j))
-    (e : α → J ≃ ι)
-    (φ : α → LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I SLR)
-    (γ : α → ℝ → SO)
-    (hγ : ∀ a, IsNormalizedRootRotation (IG := I) (IK := IC)
-      (specialOrthogonalToSpecialLinear ι) (φ a) (γ a))
-    (hi : ContMDiff IC I ∞ (specialOrthogonalToSpecialLinear ι))
-    (hf : ∀ a, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ (typeASpecialLinearPlaneInclusion (e a)))
-    (hdf : ∀ a (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I (typeASpecialLinearPlaneInclusion (e a)) 1 X =
-        φ a (sl2TangentLieEquiv X)) :
-    HasRepresentationLevelAtMost (K := SO) (V := V[j]) (I := IC) hV
-      (compactExteriorTensorRepresentation (ι := ι) j) hρ
-      (fun a ↦ rootCompactGenerator (I := IC) (γ a) (hγ a).2.1) 2 := by
-  apply hasRepresentationLevelAtMost_exteriorTensor_of_single_plane (I := IC) j hV hρ
-    γ (fun a ↦ (hγ a).1) (fun a ↦ (hγ a).2.1)
-  intro a
-  rw [normalizedRootRotation_eq_typeACompactPlaneRotation (e a) (φ a) (γ a)
-    (hγ a) hi (hf a) (hdf a)]
-  exact typeACompactPlaneRotation_weights (e a)
-
+attribute [local instance] exteriorTensorSmoothRealModule exteriorTensorSmoothScalarTower
 
 section CompactSubgroup
 
@@ -458,8 +382,7 @@ theorem exists_typeACompactNormalizer_normalizedQuarter (e : J ≃ ι)
   refine ⟨g, hg.trans ?_, hσ⟩
   exact (typeACompactPlaneRotation_projects e (Real.pi / 2)).trans hproj.symm
 
-local instance typeAOrbitModule (j : ℕ) (x : V[j]) : Module ℂ ↥(L[j,x]).toSubmodule :=
-  (L[j,x]).toSubmodule.module
+attribute [local instance] Submodule.module
 
 local instance typeAOrbitAddCommGroup (j : ℕ) (x : V[j]) :
     AddCommGroup ↥(L[j,x]).toSubmodule :=

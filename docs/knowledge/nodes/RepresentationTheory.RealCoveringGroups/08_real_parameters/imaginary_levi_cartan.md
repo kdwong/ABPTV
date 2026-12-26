@@ -16,30 +16,26 @@ uses:
   - root_data.split_cartan_lie_basis
 lean:
   modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelLogarithmDifferential
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLogarithmSection
     - LanglandsLean.AlgebraicGroups.RootData.DynkinComponentIdeal
     - LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
     - LanglandsLean.AlgebraicGroups.RootData.RootIdealGeneration
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.VanishingCorootBase
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviDynkinBase
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneIdealImage
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneIdealSubgroup
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentRootHoms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedIdealCentralizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosureCentralizer
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealMatrixRestrictionDeterminant
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanDerivedIdealClosure
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviIdealClosure
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviComponentCartanBase
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRootHomComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentRootHoms
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentIsogeny
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviRootLengthRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviLinearFactorComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSphericalNormalization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviGeometricSphericalNormalization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSpecifiedSphericalComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviRotationTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedSphericalFactor
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCoveredCompactTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCoveredSeriesTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConjugation
@@ -48,11 +44,15 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveFactorTangent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanRoots
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviPositiveRootCoordinates
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanInvolution
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneLieHom
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviReflectionCoordinates
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCentralParameter
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConstituentUnitarity
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCartanIntersection
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAmbientBorelLogarithm
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation82b
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleFactorBorelNormalization
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitBorelCoverRealization
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSubdiagramRealization
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.Proposition81Reduction
   declarations:
     - Langlands.RootData.exists_atom_rootSet_eq_dynkinComponent
     - Langlands.RootData.exists_unique_atom_rootSet_eq_dynkinComponent
@@ -67,11 +67,6 @@ lean:
     - Langlands.RootData.lieIdeal_eq_of_simpleRootSet_eq
     - Langlands.RootData.lieSpan_rootSl2Subalgebras_eq_ideal
     - Langlands.RootData.lieSpan_image_rootSl2Subalgebras_eq_map_ideal
-    - Langlands.RealCoveringGroups.range_sl2Hom_eq_sl2SubalgebraOfRoot
-    - Langlands.RealCoveringGroups.lieSpan_range_rootHom_eq_map_ideal
-    - Langlands.RealCoveringGroups.span_range_rootHom_eq_map_ideal
-    - Langlands.RealCoveringGroups.closure_exp_lines_eq_exponentialSubgroup_of_span
-    - Langlands.RealCoveringGroups.iSup_map_rankOne_connectedComponent_eq_exponentialSubgroup
     - Langlands.RealCoveringGroups.mem_derivedIdeal_of_lie_killingCompl_eq_zero
     - Langlands.RealCoveringGroups.mem_center_sup_derivedIdeal_of_lie_killingCompl_eq_zero
     - Langlands.RealCoveringGroups.hasDerivAt_realMatrix_det_of_one
@@ -90,16 +85,9 @@ lean:
     - Langlands.RootData.isG2_ambient_of_subdiagram
     - Langlands.RootData.isG2_or_maximal_rootLength_of_ambient_isG2
     - Langlands.RootData.metaplectic_simpleRoot_iff_of_subdiagram
-    - Langlands.RootData.associatedPairing_of_subdiagram
     - Langlands.RealCoveringGroups.exists_map_rotation_eq_or_reverse_of_simple
     - Langlands.RealCoveringGroups.exists_map_liftedRotation_eq_or_reverse_of_simple
-    - Langlands.RealCoveringGroups.exists_leviCartan_inducing_pullback
-    - Langlands.RealCoveringGroups.exists_splitLeviCartan_trivial_inducing_pullback
-    - Langlands.RealCoveringGroups.exists_connectedLeviCartan_genuine_inducing_constituent
-    - Langlands.RealCoveringGroups.leviCartan_genuine_and_endpoints_of_embedding
     - Langlands.RealCoveringGroups.nonempty_trivialCartanEquiv_of_splitLeviCartan_embedding
-    - Langlands.RealCoveringGroups.exists_leviCartan_inducing_pullback_of_coverLift
-    - Langlands.RealCoveringGroups.exists_splitLeviCartan_trivial_inducing_of_coverLift
     - Langlands.RealCoveringGroups.exists_sphericalCompact_extension_on_selectedCartan
     - Langlands.RealCoveringGroups.coveringPreimageContinuousMulEquiv
     - Langlands.RealCoveringGroups.exists_connectedLeviFactor_equiv_over_projection
@@ -112,39 +100,21 @@ lean:
     - Langlands.RealCoveringGroups.doubleCoverPullback_distinguished_unitarizable_iff_of_cartan_constituents
     - Langlands.RealCoveringGroups.normalizedPrincipalSeries_distinguished_unitarizable_iff_of_type_equivs
     - Langlands.RealCoveringGroups.splitLeviFactor_extendCartan_and_unitarity_iff
-    - Langlands.RootData.associatedFactor_cartan_square_of_simpleCoroots
     - Langlands.RealCoveringGroups.exists_linearLeviFactor_lieEquiv_and_cartan_square
-    - Langlands.RealCoveringGroups.sphericalLeviFactor_mem_iff_of_cartan_square
-    - Langlands.RealCoveringGroups.genuineLeviFactor_mem_iff_of_real_comparison_and_cartan_square
-    - Langlands.RealCoveringGroups.sphericalComplementarySeries_eq_of_borel_normalizations
     - Langlands.RealCoveringGroups.geometricBorel_sphericalComplementarySeries_eq_of_factorizations
     - Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_specified_factorizations
     - Langlands.RealCoveringGroups.original_borel_logarithm_eq_comp_torus_logarithm
     - Langlands.RealCoveringGroups.geometricBorel_logarithm_smooth_of_factorization
-    - Langlands.RealCoveringGroups.exists_splitLeviCartan_trivial_inducing_of_section
-    - Langlands.RealCoveringGroups.exists_connectedLeviCartan_genuine_inducing_of_equiv
     - Langlands.RootData.exists_base_of_vanishing_coroots
     - Langlands.RootData.exists_base_of_coroots_in_span
     - Langlands.RealCoveringGroups.exists_derivedLevi_basedRootComparison
-    - Langlands.RealCoveringGroups.imaginaryLeviCorootSpan
     - Langlands.RealCoveringGroups.imaginaryLeviCenterCartan
     - Langlands.RealCoveringGroups.imaginaryParameterCentralizer_toSubmodule
     - Langlands.RealCoveringGroups.borel_inf_imaginaryParameterCentralizer_toSubmodule
     - Langlands.RealCoveringGroups.mem_imaginaryLeviCenterCartan_iff
-    - Langlands.RealCoveringGroups.imaginaryParameterElement_mem_imaginaryLeviCenterCartan
     - Langlands.RealCoveringGroups.imaginaryLeviCenterCartan_map_and_purelyImaginary_iff
-    - Langlands.RealCoveringGroups.exists_leviComponentCorootSpan_equiv_and_parameter
-    - Langlands.RealCoveringGroups.exists_matchedImaginaryLeviDynkinComponents
-    - Langlands.RealCoveringGroups.root_restrict_imaginaryLeviCenterCartan_eq_zero_iff
-    - Langlands.RealCoveringGroups.isCompl_imaginaryLeviCorootSpan_imaginaryLeviCenterCartan
-    - Langlands.RealCoveringGroups.factorCartan_range_eq_span_simpleCoroots
-    - Langlands.RealCoveringGroups.sup_iSup_factorCartan_ranges_eq_top
-    - Langlands.RealCoveringGroups.im_eq_zero_on_imaginaryLeviCorootSpan
-    - Langlands.RealCoveringGroups.originalLevi_center_realPart_eq_zero_and_coroot_imagPart_eq_zero
     - Langlands.RealCoveringGroups.imaginaryParameterCentralizer_center_iff
     - Langlands.RealCoveringGroups.cartanInImaginaryCentralizer
-    - Langlands.RealCoveringGroups.imaginaryLeviCorootSpan_eq_comap_derived
-    - Langlands.RealCoveringGroups.imaginaryParameterCentralizer_ideal_eq_bot_of_isNilpotent_ad
     - Langlands.RealCoveringGroups.exists_cartanEquiv_imaginaryParameterLevi
     - Langlands.RealCoveringGroups.exists_originalLevi_centerCartan_linearMap
     - Langlands.RealCoveringGroups.exists_originalLevi_centerCartan_linearMap_in_log_coordinates
@@ -152,11 +122,49 @@ lean:
     - Langlands.RealCoveringGroups.mem_weightSpace_iff_of_imaginaryLevi_differential
     - Langlands.RealCoveringGroups.isTriangularizable_of_imaginaryLevi_differential
     - Langlands.RealCoveringGroups.exists_rootEquiv_imaginaryParameterLevi
-    - Langlands.RealCoveringGroups.imaginaryLevi_positiveRoots_in_cartanCoordinates
     - Langlands.RealCoveringGroups.exists_cartanInvolution_data_imaginaryParameterLevi
     - Langlands.RealCoveringGroups.exists_normalizedRankOneLieHom_imaginaryParameterLevi
     - Langlands.RealCoveringGroups.exists_rankOneLieHom_of_imaginaryParameterCentralizer
-    - Langlands.RealCoveringGroups.imaginaryLevi_reflectedParameter_in_cartanCoordinates
+    - Langlands.RealCoveringGroups.originalLeviFactor_exists_compactType_and_unitarizable_iff
+    - Langlands.RealCoveringGroups.exists_splitTorus_factor_of_tangent_range
+    - Langlands.RealCoveringGroups.IsOriginalGeometricBorelFactorization
+    - Langlands.RealCoveringGroups.doubleCoverPullbackPreimageToAmbient
+    - Langlands.RealCoveringGroups.associatedCartan_scaled_pairing
+    - Langlands.RealCoveringGroups.associatedLevi_scaled_pairing_and_restriction
+    - Langlands.RealCoveringGroups.exists_linearLeviFactor_lieEquiv_and_normalized_square
+    - Langlands.RealCoveringGroups.exists_map_rotation_eq_or_reverse_of_simple_in
+    - Langlands.RealCoveringGroups.SphericalPrincipalSeriesUnitarizable
+    - Langlands.RealCoveringGroups.sphericalPrincipalSeriesUnitarizable_iff_of_retraction
+    - Langlands.RealCoveringGroups.OriginalBorelLogarithmInCompatibleCharts
+    - Langlands.RealCoveringGroups.originalBorel_logarithm_of_localDiffeomorph
+    - Langlands.RealCoveringGroups.originalBorel_logarithm_of_covering
+    - Langlands.RealCoveringGroups.originalBorel_logarithm_of_changeOfCharts
+    - Langlands.RealCoveringGroups.originalBorel_logarithm_eq_one_on_finite
+    - Langlands.RealCoveringGroups.exists_original_geometricBorelFactorization
+    - Langlands.RealCoveringGroups.original_geometric_sphericalComparison_of_borelFactorizations
+    - Langlands.RealCoveringGroups.original_geometric_LeviFactor_spherical_and_cartan_square
+    - Langlands.RealCoveringGroups.exists_originalLevi_componentMaps_with_cartan_data
+    - Langlands.RealCoveringGroups.OriginalLeviFullCompactData
+    - Langlands.RealCoveringGroups.OriginalLeviFactorCoverCases
+    - Langlands.RealCoveringGroups.OriginalLeviBorelNormalization
+    - Langlands.RealCoveringGroups.exists_originalLeviBorelNormalization
+    - Langlands.RealCoveringGroups.OriginalSimpleFactorBorelDatum
+    - Langlands.RealCoveringGroups.OriginalSimpleFactorBorelRealization
+    - Langlands.RealCoveringGroups.originalSimpleFactorBorelRealization
+    - Langlands.RealCoveringGroups.OriginalSplitBorelCoverRealization
+    - Langlands.RealCoveringGroups.originalSplitBorelCoverRealization
+    - Langlands.RealCoveringGroups.originalSplitBorel_algebraicRoots_of_upperWeights
+    - Langlands.RealCoveringGroups.OriginalBasedSplitGroup
+    - Langlands.RealCoveringGroups.OriginalBasedSplitGroupFamily
+    - Langlands.RealCoveringGroups.OriginalSubdiagramRealization
+    - Langlands.RealCoveringGroups.OriginalBasedSplitGroup.HasAssociatedPairing
+    - Langlands.RealCoveringGroups.OriginalAssociatedSubdiagramRealization
+    - Langlands.RealCoveringGroups.quotientComponent_nonempty_and_connected
+    - Langlands.RealCoveringGroups.ConnectedDynkinSubdiagram
+    - Langlands.RealCoveringGroups.retainedDynkinComponentSubdiagram
+    - Langlands.RealCoveringGroups.retainedDynkinComponent_verticesEquiv
+    - Langlands.RealCoveringGroups.retainedDynkinComponent_factorBases
+    - Langlands.RealCoveringGroups.associatedImaginaryLevi_components_and_center
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -164,6 +172,13 @@ source:
 ---
 
 # The Cartan Decomposition for the Imaginary-Parameter Levi
+
+**Scope.** The Cartan comparison for the Levi subgroup in
+[ABPTV, Section 8](https://doi.org/10.1090/S0894-0347-06-00530-3) is the normalized
+square of the specified simple-factor maps. The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/imaginary_levi_cartan.md)
+also gives independent proofs using the derived coroot span and obtains
+the inducing representations separately for a section and for a chosen
+equivalence of covers.
 
 **Proposition.** Let $\mathfrak d$ be a split semisimple Lie algebra
 over a field of characteristic zero, with a prescribed split Cartan
@@ -580,3 +595,11 @@ The separate comparison is recorded in the reference edition. [exists_dominant_i
 The separate constructions of compact extensions and their inducing actions are recorded in the reference edition. [exists_distinguishedGenuineFactor_of_selectedLeviCartan](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSelectedFactorSeries.lean#L34) · [exists_distinguishedSphericalFactor_of_selectedLeviCartan](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSelectedSphericalFactor.lean#L27) · [exists_genuineCompact_extension_on_connectedLeviFactor](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCoveredCompactTransport.lean#L144) · [normalizedInducingRepresentation_comp_of_coveringEquiv](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviCoveredCompactTransport.lean#L44).
 
 The previous split-factor comparisons are recorded in the reference edition. [normalizedPrincipalSeries_distinguished_unitarizable_iff_spherical_of_splitEquiv](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean#L97) · [splitLeviFactor_fullCover_distinguished_unitarity_iff](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean#L399) · [splitLeviFactor_selectedCompact_and_unitarity_iff](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitSeriesTransport.lean#L303).
+
+The following proofs are preserved in the earlier Lean edition.
+
+- [`LeviSphericalNormalization.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSphericalNormalization.lean#L35)
+- [`OriginalLeviCentralParameter.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviCentralParameter.lean#L24)
+- [`OriginalLeviPositiveRootCoordinates.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviPositiveRootCoordinates.lean#L18)
+- [`OriginalLeviReflectionCoordinates.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalLeviReflectionCoordinates.lean#L17)
+- [`RankOneIdealSubgroup.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneIdealSubgroup.lean)

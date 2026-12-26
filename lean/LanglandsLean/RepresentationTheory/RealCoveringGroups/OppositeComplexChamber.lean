@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.RootSystem.Base
-import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 
 /-!

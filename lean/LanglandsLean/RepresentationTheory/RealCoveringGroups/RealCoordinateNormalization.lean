@@ -147,9 +147,3 @@ theorem fact0a_of_lemma146
     (typeB_violation_of_first_coordinate_gt x hlarge).symm hunit
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.eq_abs_re_or_neg_abs_re_of_im_eq_zero
-#print axioms Langlands.RealCoveringGroups.exists_signed_real_coordinate_block
-
-#print axioms Langlands.RealCoveringGroups.real_coordinate_bound_of_signed_ordered_blocks
-#print axioms Langlands.RealCoveringGroups.fact0a_of_lemma146

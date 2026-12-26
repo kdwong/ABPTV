@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticGroupCartanCentralizer
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! # Exponential and sign factors of the symplectic diagonal Cartan
 
@@ -74,10 +72,10 @@ theorem exists_compactSymplectic_mul_exp_of_mem_diagonal
     rw [fromBlocks_diagonal, diagonal_transpose, diagonal_mul_diagonal, ← Matrix.diagonal_one]
     exact congrArg diagonal (funext fun p ↦ by cases p <;> apply hs)
   let w (i : ι) := Real.log |u i|
-  let Z : 𝔰𝔭 := ⟨diagonal (symplecticDiagonalCoordinate w), diagonal_symplectic_mem w⟩
+  let Z : 𝔰𝔭 := ⟨diagonal (signedDiagonalCoordinate w), diagonal_symplectic_mem w⟩
   refine ⟨⟨⟨S, hS⟩, ho⟩, Z, (isDiag_diagonal _).fromBlocks (isDiag_diagonal _),
     isDiag_diagonal _, ?_⟩
-  change g.val = S * NormedSpace.exp (diagonal (symplecticDiagonalCoordinate w))
+  change g.val = S * NormedSpace.exp (diagonal (signedDiagonalCoordinate w))
   rw [huv, show S = _ from fromBlocks_diagonal s s, fromBlocks_diagonal, Matrix.exp_diagonal,
     diagonal_mul_diagonal]
   apply congrArg diagonal
@@ -85,9 +83,9 @@ theorem exists_compactSymplectic_mul_exp_of_mem_diagonal
   have he (i : ι) : Real.exp (w i) = |u i| := Real.exp_log (abs_pos.mpr (hu i))
   cases p with
   | inl i =>
-    simpa [symplecticDiagonalCoordinate, Pi.exp_def, ← Real.exp_eq_exp_ℝ, he i] using (hsu i).symm
+    simpa [signedDiagonalCoordinate, Pi.exp_def, ← Real.exp_eq_exp_ℝ, he i] using (hsu i).symm
   | inr i =>
-    simpa [symplecticDiagonalCoordinate, Pi.exp_def, ← Real.exp_eq_exp_ℝ, Real.exp_neg, he i]
+    simpa [signedDiagonalCoordinate, Pi.exp_def, ← Real.exp_eq_exp_ℝ, Real.exp_neg, he i]
       using (hsv i).symm
 
 /-- A symplectic group homomorphism whose image contains the compact subgroup

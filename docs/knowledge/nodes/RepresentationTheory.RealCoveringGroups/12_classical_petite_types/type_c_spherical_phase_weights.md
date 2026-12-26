@@ -31,8 +31,6 @@ lean:
   - Langlands.RealCoveringGroups.typeC_abs_phaseWeight_sub_le_two
   - Langlands.RealCoveringGroups.typeC_integralPhaseWeight_level_bounds
   - Langlands.RealCoveringGroups.typeC_spherical_fixed_eq_iSup_phaseWeights_of_level_two
-  - Langlands.RealCoveringGroups.exists_typeC_phaseCurves_of_prescribed_level_two
-  - Langlands.RealCoveringGroups.typeC_prescribed_spherical_fixed_eq_iSup_phaseWeights_of_level_two
   - Langlands.RealCoveringGroups.exists_typeC_phaseCurves_of_prescribed_level_two_of_matrix_exponential
 verification:
   alignment: pending
@@ -55,3 +53,5 @@ For every simultaneous integral phase weight $w$ of $V$, the same spectral bound
 **Corollary.** Assume that the split Cartan and its Lie algebra are given in the diagonal symplectic coordinates of the prescribed root comparison. Assume that the group and Lie algebra identifications intertwine the exponentials and that the projected prescribed rotations are smooth. If $\rho$ has level at most two for the projected prescribed rotations, the same decomposition holds.
 
 **Proof.** In the dual basis of the first diagonal block, $2e_j$ and $e_j-e_k$ for $j\ne k$ are roots. The exponential comparison identifies their prescribed rotations with $\beta_j$ and $\alpha_{jk}$ up to reversal of the parameter. Reversal preserves smoothness and negates the imaginary differential, so the spectral bounds in the theorem follow from the bounds for the prescribed family. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_c_spherical_phase_weights.md) includes supplementary proofs for this entry.

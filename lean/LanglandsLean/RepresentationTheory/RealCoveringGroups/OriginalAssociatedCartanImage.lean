@@ -3,8 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualTorusMapUniqu
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualGeometricCartanImages
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualAssociatedLatticeImage
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCartanSourceTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCompactCoordinates
-import Mathlib.Tactic.DefEqTransformations
 
 /-! # The image of the associated Cartan homomorphism
 
@@ -28,31 +26,17 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
-local instance originalAssociatedImageCocharacterCommGroup (U : Grp (Over (Spec R)))
-    [IsCommMonObj U.X] : CommGroup (CocharacterGroup R U) :=
-  inferInstanceAs (CommGroup (𝔾ₘ R ⟶ U))
+attribute [local instance] actualCocharDiffComm
 
-abbrev originalAssociatedImageOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev originalAssociatedImageGrp := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev originalAssociatedImageTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev originalAssociatedImageSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev originalAssociatedImageChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
-abbrev originalAssociatedImageLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev originalAssociatedImageT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] originalAssociatedImageOver originalAssociatedImageGrp
-  originalAssociatedImageTopology originalAssociatedImageSmooth originalAssociatedImageChartedSpace
-  originalAssociatedImageLieGroup originalAssociatedImageT2Space
-local instance originalAssociatedImageAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 variable (P : Subobject G)
 local notation "T[" Q "]" => (Q : Grp (Over (Spec R)))
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-local instance originalAssociatedImageFiniteDimensional : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
   (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (S ⟶ G.X))
@@ -69,10 +53,47 @@ variable (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
 local notation "A" => borelThetaIntersection θ B
 local notation "M" => compactCartanIntersection θ B
 
-local instance originalAssociatedImageLatticeFree {V : Type*} [AddCommGroup V] [Module ℚ V]
-    (L : Submodule ℤ V) [Module.Finite ℤ L] : Module.Free ℤ L := by
-  let : IsAddTorsionFree V := IsAddTorsionFree.of_module_rat V
-  exact Module.free_of_finite_type_torsion_free'
+attribute [local instance] latticeFree
+
+section Associated
+
+variable {I X Y : Type} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Module ℚ Y]
+  (Q : RootPairing I ℚ X Y) [Fintype I] [Q.IsRootSystem] [Q.IsCrystallographic]
+  [Q.IsReduced] [Q.IsIrreducible] (long : I)
+  (hmax : ∀ i, Q.RootForm (Q.root i) (Q.root i) ≤ Q.RootForm (Q.root long) (Q.root long))
+  (F : ∀ {J X' Y' : Type} [AddCommGroup X'] [AddCommGroup Y'],
+    RootDatum J X' Y' → (Y' →ₗ[ℤ] Q.corootSpan ℤ) → Prop)
+
+/-- A property of the associated datum and its lattice map, in the two
+cases of Definition 6.1.
+
+Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+-/
+def ForAssociatedRootDatum : Prop :=
+  (((∀ i, relativeRootLength Q long i = 1) ∨ Q.IsG2) →
+    F (associatedRootDatum Q) (associatedLatticeMap Q
+      (associatedScaling : Y ≃ₗ[ℚ] Y).toLinearMap (Q.corootSpan ℤ))) ∧
+  (∀ h : ¬((∀ i, relativeRootLength Q long i = 1) ∨ Q.IsG2),
+    let : Q.IsNotG2 := Q.not_isG2_iff_isNotG2.mp (fun hG₂ ↦ h (Or.inr hG₂))
+    F (associatedDualRootDatum Q long hmax)
+      (associatedLatticeMap Q.flip (associatedDualScaling Q long).toLinearMap (Q.corootSpan ℤ)))
+
+private theorem forAssociatedRootDatum_of_range
+    (t : I → ℤ) (ht : ∀ i, (t i : ℚ) * relativeRootLength Q long i = 1)
+    (H : ∀ (J X' Y' : Type) [AddCommGroup X'] [AddCommGroup Y'] [Module.Free ℤ Y']
+      [Module.Finite ℤ Y'] (D : RootDatum J X' Y') (ψ : Y' →ₗ[ℤ] Q.corootSpan ℤ),
+      (∀ x, x ∈ ψ.range ↔ ∀ y, (2 : ℤ) ∣ integralNormalizedCorootForm Q long t ht x y) →
+      F D ψ) :
+    ForAssociatedRootDatum Q long hmax @F := by
+  constructor
+  · intro hret
+    exact H _ _ _ _ _ (mem_range_associatedLatticeMap_of_retained_iff Q long hmax t ht hret)
+  · intro hret
+    let : Q.IsNotG2 := Q.not_isG2_iff_isNotG2.mp (fun hG₂ ↦ hret (Or.inr hG₂))
+    exact H _ _ _ _ _ (mem_range_associatedDualLatticeMap_iff Q long _
+      (cast_integralNormalizedCorootForm Q long t ht))
+
+end Associated
 
 private theorem originalAssociatedImage_simple [IsKilling ℝ 𝔤]
     (hG : IsGeometricallyAlmostSimple ℝ ℂ G) : IsSimple ℝ 𝔤 := by
@@ -176,15 +197,8 @@ theorem exists_original_associated_cartan_images
                 Ψ.range = ZA.subgroupOf i.range ∧
                   ((compactCartanIntersection θ' B').subgroupOf j.range).map Ψ =
                     ZM.subgroupOf i.range
-          (((∀ k, relativeRootLength Q long k = 1) ∨ Q.IsG2) →
-            ∀ d : SplitRealRootDatum (associatedRootDatum Q) G' P',
-              compare d (associatedLatticeMap Q
-                (associatedScaling : _ ≃ₗ[ℚ] _).toLinearMap (Q.corootSpan ℤ))) ∧
-          (∀ h : ¬((∀ k, relativeRootLength Q long k = 1) ∨ Q.IsG2),
-            let : Q.IsNotG2 := Q.not_isG2_iff_isNotG2.mp (fun hG₂ ↦ h (Or.inr hG₂))
-            ∀ d : SplitRealRootDatum (associatedDualRootDatum Q long hmax) G' P',
-              compare d (associatedLatticeMap Q.flip (associatedDualScaling Q long).toLinearMap
-                (Q.corootSpan ℤ))) := by
+          ForAssociatedRootDatum Q long hmax
+            (fun {_ _ _} [_] [_] D ψ ↦ ∀ d : SplitRealRootDatum D G' P', compare d ψ) := by
   classical
   let : IsClosedImmersion P.arrow.hom.hom.left := hP.1
   let : IsAffine (T[P]).X.left := isAffine_of_isAffineHom P.arrow.hom.hom.left
@@ -218,36 +232,15 @@ theorem exists_original_associated_cartan_images
     (fun H : Subgroup (S ⟶ G.X) ↦
       (Subgroup.center (C.preimage H)).map (C.proj.comp (C.preimage H).subtype))
     hA.symm
-  constructor
-  · intro hret d
-    let ψ := associatedLatticeMap Q
-      (associatedScaling : _ ≃ₗ[ℚ] _).toLinearMap (Q.corootSpan ℤ)
-    have hψ := mem_range_associatedLatticeMap_of_retained_iff Q long hmax t ht hret
-    let N := d.cocharacterSignHom.range
-    have hN := d.mem_range_cocharacterSignHom_iff
-    have himage :=
-      hcore long t ht hmax _ _ _ (associatedRootDatum Q) G' P' d ψ hψ N hN
-    refine himage.elim fun eA h ↦ h.elim fun κ h ↦ h.elim fun f h ↦ ?_
-    rcases h with ⟨heA, hκ, hf, hcompact, hfull⟩
-    refine ⟨eA, κ, heA, fun x ↦ (heA _).symm.trans (congrArg (fun v : a ↦ (v : 𝔤)) (hκ x)), ?_⟩
-    exact prescribed_cartan_map_on_embedded_subgroups G P hT d ϑ' hϑ' θ' hθ' B' hA'
-      (κ.comp ψ) f hf N hN _ _ (hfull.trans hcentreA) hcompact
-  · intro hret
-    let : Q.IsNotG2 := Q.not_isG2_iff_isNotG2.mp (fun hG₂ ↦ hret (Or.inr hG₂))
-    whnf
-    intro d
-    let ψ := associatedLatticeMap Q.flip (associatedDualScaling Q long).toLinearMap
-      (Q.corootSpan ℤ)
-    have hψ := mem_range_associatedDualLatticeMap_iff Q long _
-      (cast_integralNormalizedCorootForm Q long t ht)
-    let N := d.cocharacterSignHom.range
-    have hN := d.mem_range_cocharacterSignHom_iff
-    have himage :=
-      hcore long t ht hmax _ _ _ (associatedDualRootDatum Q long hmax) G' P' d ψ hψ N hN
-    refine himage.elim fun eA h ↦ h.elim fun κ h ↦ h.elim fun f h ↦ ?_
-    rcases h with ⟨heA, hκ, hf, hcompact, hfull⟩
-    refine ⟨eA, κ, heA, fun x ↦ (heA _).symm.trans (congrArg (fun v : a ↦ (v : 𝔤)) (hκ x)), ?_⟩
-    exact prescribed_cartan_map_on_embedded_subgroups G P hT d ϑ' hϑ' θ' hθ' B' hA'
-      (κ.comp ψ) f hf N hN _ _ (hfull.trans hcentreA) hcompact
+  intro i j ZA ZM compare
+  refine forAssociatedRootDatum_of_range Q long hmax _ t ht ?_
+  intro J X Y _ _ _ _ D ψ hψ d
+  have hN := d.mem_range_cocharacterSignHom_iff
+  have himage := hcore long t ht hmax J X Y D G' P' d ψ hψ d.cocharacterSignHom.range hN
+  refine himage.elim fun eA h ↦ h.elim fun κ h ↦ h.elim fun f h ↦ ?_
+  rcases h with ⟨heA, hκ, hf, hcompact, hfull⟩
+  refine ⟨eA, κ, heA, fun x ↦ (heA _).symm.trans (congrArg (fun v : a ↦ (v : 𝔤)) (hκ x)), ?_⟩
+  exact prescribed_cartan_map_on_embedded_subgroups G P hT d ϑ' hϑ' θ' hθ' B' hA'
+    (κ.comp ψ) f hf _ hN _ _ (hfull.trans hcentreA) hcompact
 
 end Langlands.RealCoveringGroups

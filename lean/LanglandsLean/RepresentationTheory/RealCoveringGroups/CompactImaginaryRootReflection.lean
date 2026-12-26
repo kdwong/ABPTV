@@ -1,8 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionEquiv
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootAdjoint
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
@@ -24,7 +22,6 @@ section Normalization
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
 /-- A compact imaginary root admits a normalized complex root triple whose opposite
 root vectors are negative conjugates; its compact generator is a real fixed vector.
 
@@ -46,224 +43,44 @@ theorem exists_normalized_compact_conjugate_root_triple
         rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ) ∧
       (-((1 : ℂ) ⊗ₜ[ℝ] u) + Complex.I ⊗ₜ[ℝ] v) ∈
         rootSpace (complexifiedLieSubalgebra b) (-(β.1 : _ → ℂ)) := by
-  let C := ℂ ⊗[ℝ] L
-  let a := complexifiedLieSubalgebra b
-  let B := killingForm ℝ L
-  let Bc := killingForm ℂ C
-  have hβ : β.1.IsNonZero := a.isNonZero_coe_root β
-  obtain ⟨e, he, he0⟩ := β.1.exists_ne_zero
-  let u := complexificationPart Complex.reLm e
-  let v := complexificationPart Complex.imLm e
-  have heParts : e = (1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v := complexification_eq_parts e
-  let f := -((1 : ℂ) ⊗ₜ[ℝ] u) + Complex.I ⊗ₜ[ℝ] v
-  have hθe := hComp e he
-  rw [heParts] at hθe
-  simp only [map_add, complexificationLieEquiv_tmul] at hθe
-  have hu : θ u = u := by
-    simpa [complexificationPart_tmul] using congrArg (complexificationPart Complex.reLm) hθe
-  have hv : θ v = v := by
-    simpa [complexificationPart_tmul] using congrArg (complexificationPart Complex.imLm) hθe
-  have hpos (x : L) (hx : θ x = x) (hx0 : x ≠ 0) : 0 < -B x x :=
-    neg_pos.mpr (hθ.killingForm_neg ((mem_fixedLieSubalgebra θ x).mpr hx) hx0)
-  have hnonneg (x : L) (hx : θ x = x) : 0 ≤ -B x x := by
-    by_cases h0 : x = 0
-    · simp [h0]
-    · exact (hpos x hx h0).le
-  let S := -B u u + -B v v
-  have hS : 0 < S := by
-    by_cases h0 : u = 0
-    · have hv0 : v ≠ 0 := by
-        intro hv0
-        apply he0
-        simp [heParts, h0, hv0]
-      exact add_pos_of_nonneg_of_pos (hnonneg u hu) (hpos v hv hv0)
-    · exact add_pos_of_pos_of_nonneg (hpos u hu h0) (hnonneg v hv)
-  have hImag (t : b) (ht : (1 : ℂ) ⊗ₜ[ℝ] (t : L) ∈ a) :
-      (β.1 ⟨_, ht⟩).re = 0 := by
-    let z : a := ⟨_, ht⟩
-    let q := β.1 z
-    have h := IsKilling.lie_eq_smul_of_mem_rootSpace he z
-    change ⁅(1 : ℂ) ⊗ₜ[ℝ] (t : L), e⁆ = q • e at h
-    rw [heParts] at h
-    have hpart (p : ℂ →ₗ[ℝ] ℝ) (w : C) :
-        complexificationPart p ⁅(1 : ℂ) ⊗ₜ[ℝ] (t : L), w⁆ =
-          ⁅(t : L), complexificationPart p w⁆ := by
-      rw [← lie_skew, map_neg, complexificationPart_lie_one_tmul, lie_skew]
-    have htu : ⁅(t : L), u⁆ = q.re • u - q.im • v := by
-      simpa [hpart, complexificationPart_tmul, smul_add, TensorProduct.smul_tmul',
-        Complex.mul_re, sub_eq_add_neg, neg_smul] using
-        congrArg (complexificationPart Complex.reLm) h
-    have htv : ⁅(t : L), v⁆ = q.im • u + q.re • v := by
-      simpa [hpart, complexificationPart_tmul, smul_add, TensorProduct.smul_tmul',
-        Complex.mul_im] using congrArg (complexificationPart Complex.imLm) h
-    have hskew (x : L) : B ⁅(t : L), x⁆ x = 0 := by
-      have hh := LieModule.traceForm_apply_lie_apply ℝ L L (t : L) x x
-      simpa [B] using hh
-    have htu' := congrArg (fun x : L ↦ B x u) htu
-    have htv' := congrArg (fun x : L ↦ B x v) htv
-    simp only [hskew, map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply,
-      LinearMap.smul_apply, smul_eq_mul] at htu' htv'
-    have hsymm : B v u = B u v := LieModule.traceForm_comm ℝ L L v u
-    rw [hsymm] at htu'
-    change q.re = 0
-    have hp : q.re * S = 0 := by
-      change q.re * (-B u u + -B v v) = 0
-      rw [mul_add, mul_neg, mul_neg]
-      linarith only [htu', htv']
-    exact (mul_eq_zero.mp hp).resolve_right hS.ne'
-  have hf : f ∈ rootSpace a (-(β.1 : a → ℂ)) := by
-    have hbar := conjugate_parts_mem_opposite_rootSpace b β hImag u v (heParts ▸ he)
-    have hfEq : f = -((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) := by
-      dsimp only [f]
-      abel
-    rw [hfEq]
-    exact (rootSpace a _).neg_mem hbar
-  have hBc : Bc = B.baseChange ℂ := traceForm_baseChange ℝ L L ℂ
-  have hefForm : Bc e f = (S : ℂ) := by
-    have hfEq : f = -((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) := by
-      dsimp only [f]
-      abel
-    have hbarForm : Bc e ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) =
-        ((B u u + B v v : ℝ) : ℂ) := by
-      rw [heParts, hBc]
-      have hform (x y : L) (c d : ℂ) : B.baseChange ℂ (c ⊗ₜ[ℝ] x) (d ⊗ₜ[ℝ] y) =
-          B x y • (c * d) := LinearMap.BilinForm.baseChange_tmul B c x d y
-      simp only [map_add, LinearMap.add_apply, map_sub]
-      rw [hform u u 1 1, hform v u Complex.I 1, hform u v 1 Complex.I,
-        hform v v Complex.I Complex.I, Complex.I_mul_I]
-      rw [show B v u = B u v from LieModule.traceForm_comm ℝ L L v u]
-      simp only [Algebra.smul_def, Complex.coe_algebraMap, Complex.ofReal_add, mul_one]
-      ring
-    rw [hfEq, map_neg, hbarForm]
-    simp only [S, Complex.ofReal_add, Complex.ofReal_neg, neg_add_rev]
-    abel
-  let Z := ⁅u, v⁆ - ⁅v, u⁆
-  have hefZ : ⁅e, f⁆ = Complex.I ⊗ₜ[ℝ] Z := by
-    rw [heParts]
-    dsimp only [f, Z]
-    simp only [lie_add, add_lie, lie_neg, LieAlgebra.ExtendScalars.bracket_tmul,
-      mul_one, one_mul, lie_self, TensorProduct.tmul_sub, TensorProduct.tmul_neg]
-    abel
-  have hθZ : θ Z = Z := by
-    dsimp only [Z]
-    simp only [map_sub, θ.map_lie, hu, hv, neg_lie, lie_neg, neg_neg]
-  have hBracket := IsKilling.lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg he hf
-  have hdMem : ⁅e, f⁆ ∈ a := by
-    rw [hBracket]
-    exact a.smul_mem _ (Subtype.property _)
-  let d : a := ⟨⁅e, f⁆, hdMem⟩
-  have hd0 : (d : C) ≠ 0 := by
-    change ⁅e, f⁆ ≠ 0
-    rw [hBracket]
-    apply smul_ne_zero
-    · rw [hefForm]
-      exact_mod_cast hS.ne'
-    · intro hz
-      apply IsKilling.root_apply_cartanEquivDual_symm_ne_zero hβ
-      have hz' : (IsKilling.cartanEquivDual a).symm β.1 = 0 := Subtype.ext hz
-      rw [hz']
-      change (β.1 : a →ₗ[ℂ] ℂ) 0 = 0
-      exact map_zero _
-  have hZ0 : Z ≠ 0 := by
-    intro hz
-    apply hd0
-    change ⁅e, f⁆ = 0
-    simp [hefZ, hz]
-  have hD : 0 < -B Z Z := neg_pos.mpr
-    (hθ.killingForm_neg (Module.End.mem_eigenspace_iff.mpr (by simpa using hθZ)) hZ0)
-  have hdForm : Bc (d : C) (d : C) = ((-B Z Z : ℝ) : ℂ) := by
-    change Bc ⁅e, f⁆ ⁅e, f⁆ = _
-    rw [hefZ, hBc, LinearMap.BilinForm.baseChange_tmul, Complex.I_mul_I]
-    simp [Algebra.smul_def]
-  have hdInv : Bc (d : C) (d : C) = β.1 d * (S : ℂ) := by
-    change LieModule.traceForm ℂ C C ⁅e, f⁆ (d : C) = _
-    rw [LieModule.traceForm_apply_lie_apply]
-    have hh : ⁅f, (d : C)⁆ = β.1 d • f := by
-      have hdf : ⁅(d : C), f⁆ = (-β.1 d) • f :=
-        IsKilling.lie_eq_smul_of_mem_rootSpace hf d
-      rw [← lie_skew, hdf]
-      change -((-β.1 d) • f) = _
-      rw [neg_smul, neg_neg]
-    rw [hh]
-    change Bc e (β.1 d • f) = _
-    rw [map_smul, hefForm, smul_eq_mul]
-  let q := (-B Z Z) / S
-  have hq : 0 < q := div_pos hD hS
-  have hdq : β.1 d = (q : ℂ) := by
-    have hn : (S : ℂ) ≠ 0 := by exact_mod_cast hS.ne'
-    rw [hdForm] at hdInv
-    push_cast [q]
-    exact (eq_div_iff hn).mpr (by simpa using hdInv.symm)
-  let r := Real.sqrt (2 / q)
-  have hr : r * r * q = 2 := by
-    rw [← pow_two, Real.sq_sqrt (by positivity : 0 ≤ 2 / q), div_mul_cancel₀ _ hq.ne']
-  let e' := (r : ℂ) • e
-  let f' := (r : ℂ) • f
-  let Z' := (r * r) • Z
-  have hE' : e' = (1 : ℂ) ⊗ₜ[ℝ] (r • u) + Complex.I ⊗ₜ[ℝ] (r • v) := by
-    rw [show e' = (r : ℂ) • e from rfl, heParts, smul_add, TensorProduct.tmul_smul,
-      TensorProduct.tmul_smul, TensorProduct.smul_tmul', TensorProduct.smul_tmul']
-    rfl
-  have hF' : f' = -((1 : ℂ) ⊗ₜ[ℝ] (r • u)) + Complex.I ⊗ₜ[ℝ] (r • v) := by
-    dsimp only [f', f]
-    rw [smul_add, smul_neg, TensorProduct.tmul_smul, TensorProduct.tmul_smul,
-      TensorProduct.smul_tmul', TensorProduct.smul_tmul']
-    rfl
-  let d' : a := ((r : ℂ) * (r : ℂ)) • d
-  have hbr : ⁅e', f'⁆ = (d' : C) := by
-    change ⁅(r : ℂ) • e, (r : ℂ) • f⁆ = ((r : ℂ) * (r : ℂ)) • ⁅e, f⁆
-    rw [smul_lie (r : ℂ) e ((r : ℂ) • f), lie_smul (r : ℂ) e f, smul_smul]
-  have hDZ : (d' : C) = Complex.I ⊗ₜ[ℝ] Z' := by
-    change ((r : ℂ) * (r : ℂ)) • ⁅e, f⁆ = _
-    rw [hefZ, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
-    have hrI : (r * r : ℝ) • Complex.I = ((r : ℂ) * (r : ℂ)) • Complex.I := by
-      change ((r * r : ℝ) : ℂ) * Complex.I = _
-      rw [Complex.ofReal_mul]
-      rfl
-    rw [TensorProduct.smul_tmul' (r * r : ℝ) Complex.I Z, hrI]
-  have hvalue : β.1 d' = 2 := by
-    change (β.1 : a →ₗ[ℂ] ℂ) (((r : ℂ) * (r : ℂ)) • d) = 2
-    rw [map_smul, Weight.toLinear_apply, hdq, smul_eq_mul]
-    exact_mod_cast hr
-  have he' : e' ∈ rootSpace a (β.1 : a → ℂ) := (rootSpace a _).smul_mem _ he
-  have hf' : f' ∈ rootSpace a (-(β.1 : a → ℂ)) := (rootSpace a _).smul_mem _ hf
-  have ht' : IsSl2Triple (d' : C) e' f' := by
-    refine ⟨?_, hbr, ?_, ?_⟩
-    · intro hz
-      have hdz : d' = 0 := Subtype.ext hz
-      rw [hdz] at hvalue
-      simp at hvalue
-    · have h := IsKilling.lie_eq_smul_of_mem_rootSpace he' d'
-      rw [hvalue, two_smul] at h
-      simpa [two_nsmul] using h
-    · have h := IsKilling.lie_eq_smul_of_mem_rootSpace hf' d'
-      change ⁅(d' : C), f'⁆ = (-β.1 d') • f' at h
-      rw [hvalue, neg_smul, two_smul] at h
-      simpa [two_nsmul] using h
-  have hcoroot := ht'.h_eq_coroot hβ he' hf'
-  refine ⟨r • u, r • v, Z', ?_, ?_, hcoroot.symm.trans hDZ, ?_, ?_, ?_⟩
-  · rw [map_smul, hu]
-  · rw [map_smul, hv]
-  · rw [← hE', ← hF', ← hDZ]
-    exact ht'
-  · exact hE' ▸ he'
-  · exact hF' ▸ hf'
+  simpa only [Complex.ofReal_neg, Complex.ofReal_one, neg_neg, neg_smul, one_smul,
+    sub_eq_add_neg, neg_add] using
+    exists_normalized_conjugate_root_triple_of_sign b β θ hθ (-1) (Or.inr rfl)
+      (by simpa only [neg_neg, one_smul] using hComp)
 
 end Normalization
 
-section ComplexReflection
-variable {L : Type*} [LieRing L] [LieAlgebra ℂ L]
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
+section
 
-end ComplexReflection
+set_option backward.isDefEq.respectTransparency false
+variable {G D E F : Type*}
+  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
+  [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
+  (C : RealCoveringGroup.AlgebraicDoubleCover D G)
+  (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
+  (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
+  (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
+  {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
+  (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
+  (hρi : Function.Injective ρ)
+  [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
+  [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+  (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
+  (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
+  (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
+    mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
+  (b : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
+  [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
+  [IsKilling ℂ (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G)]
+  (β : (complexifiedLieSubalgebra b).root)
 
-
-local instance {G E : Type*} [Group G] [TopologicalSpace G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
-
+include hρ hρi hθ hϑ β
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2800000 in
@@ -273,30 +90,6 @@ Cartan by an element of the original covering compact identity component.
 Blueprint: unitary_shimura.compact_imaginary_root_reflections
 -/
 theorem exists_preimageIdentity_adjoint_eq_compact_root_reflection
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
-    {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
-    (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
-    (hρi : Function.Injective ρ)
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
-      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
-    (b : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
-    [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
-    [IsKilling ℂ (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (β : (complexifiedLieSubalgebra b).root)
     (hComp : ∀ z ∈ rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ),
       complexificationLieEquiv ϑ z = z) :
     ∃ k : C.preimage (cartanFixedSubgroup θ),
@@ -405,30 +198,6 @@ coroot by one element of the original covering compact identity component.
 Blueprint: unitary_shimura.compact_imaginary_root_reflections
 -/
 theorem exists_preimageIdentity_conjugates_coroots_of_compact_root_reflection
-    {G D E F : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [ChartedSpace F D] [LieGroup 𝓘(ℝ, F) ∞ D]
-    (C : RealCoveringGroup.AlgebraicDoubleCover D G)
-    (hC : IsLieGroupDoubleCover (IG := 𝓘(ℝ, F)) (IE := 𝓘(ℝ, E)) C)
-    (θ : MulAut D) (hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ θ.symm)
-    {n : ℕ} (ρ : D →* (Matrix (Fin n) (Fin n) ℝ)ˣ)
-    (hρ : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ ρ)
-    (hρi : Function.Injective ρ)
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, F) D)]
-    [IsKilling ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (hθ : IsCartanInvolution (mulAutDifferential θ hs hi))
-    (ϑ : GroupLieAlgebra 𝓘(ℝ, E) G ≃ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hϑ : ∀ x, doubleCoverDifferential hC (ϑ x) =
-      mulAutDifferential θ hs hi (doubleCoverDifferential hC x))
-    (b : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G))
-    [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
-    [IsKilling ℂ (ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (β : (complexifiedLieSubalgebra b).root)
     (hComp : ∀ z ∈ rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ),
       complexificationLieEquiv ϑ z = z) :
     let bC := complexifiedLieSubalgebra b
@@ -449,5 +218,7 @@ theorem exists_preimageIdentity_conjugates_coroots_of_compact_root_reflection
     rw [P.coroot_reflectionPerm, P.coreflection_apply_coroot]
   exact (congrArg (Subtype.val : complexifiedLieSubalgebra b →
     ℂ ⊗[ℝ] GroupLieAlgebra 𝓘(ℝ, E) G) h).symm
+
+end
 
 end Langlands.RealCoveringGroups

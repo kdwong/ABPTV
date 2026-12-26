@@ -1,10 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealRankOneLieIntertwining
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanRootKernelRotation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootRotationSubspace
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
 
 /-!
 # Real rank-one Lie intertwining on the prescribed cover
@@ -21,13 +18,7 @@ open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
 
-
-local instance {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 7900000 in

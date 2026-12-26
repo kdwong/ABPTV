@@ -25,135 +25,6 @@ open scoped Pointwise TensorProduct commutatorElement
 
 variable {L K : Type*} [AddCommGroup L] [AddCommGroup K]
 
-/-- The homomorphism on compact parts is the lattice homomorphism modulo two.
-
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
--/
-def associatedCompactCartanMap (ψ : L →ₗ[ℤ] K) :
-    (L ⧸ (2 : ℤ) • (⊤ : Submodule ℤ L)) →ₗ[ℤ]
-      K ⧸ (2 : ℤ) • (⊤ : Submodule ℤ K) :=
-  Submodule.mapQ _ _ ψ <| by
-    intro x hx
-    obtain ⟨y, _, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists x (2 : ℤ) ⊤).mp hx
-    change ψ ((2 : ℤ) • y) ∈ (2 : ℤ) • (⊤ : Submodule ℤ K)
-    rw [map_smul]
-    exact Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top
-
-/-- The map on the split real tori is induced from the lattice map by
-tensoring with the group of nonzero real numbers.
-
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
--/
-def associatedRealCartanMap (ψ : L →ₗ[ℤ] K) :
-    Multiplicative (Additive ℝˣ ⊗[ℤ] L) →* Multiplicative (Additive ℝˣ ⊗[ℤ] K) :=
-  (TensorProduct.map (LinearMap.id : Additive ℝˣ →ₗ[ℤ] Additive ℝˣ) ψ).toAddMonoidHom.toMultiplicative
-
-@[simp] theorem associatedRealCartanMap_tmul (ψ : L →ₗ[ℤ] K) (u : ℝˣ) (x : L) :
-    associatedRealCartanMap ψ (Multiplicative.ofAdd (Additive.ofMul u ⊗ₜ[ℤ] x)) =
-      Multiplicative.ofAdd (Additive.ofMul u ⊗ₜ[ℤ] ψ x) := by
-  change TensorProduct.map (LinearMap.id : Additive ℝˣ →ₗ[ℤ] Additive ℝˣ) ψ
-    (Additive.ofMul u ⊗ₜ[ℤ] x) = _
-  rw [TensorProduct.map_tmul, LinearMap.id_apply]
-  rfl
-
-private theorem range_associatedCompactCartanMap_eq_radical (ψ : L →ₗ[ℤ] K)
-    (B : BilinForm ℤ K) (hψ : ∀ x, x ∈ ψ.range ↔ ∀ y, (2 : ℤ) ∣ B x y) :
-    (associatedCompactCartanMap ψ).range =
-      (modTwoBilinForm B).ker.restrictScalars ℤ := by
-  ext q
-  constructor
-  · rintro ⟨l, rfl⟩
-    obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ l
-    change Submodule.Quotient.mk (ψ v) ∈ (modTwoBilinForm B).ker
-    exact (mk_mem_modTwoBilinForm_ker B (ψ v)).mpr ((hψ _).mp ⟨v, rfl⟩)
-  · obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ q
-    intro hx
-    obtain ⟨v, hv⟩ := (hψ x).mpr ((mk_mem_modTwoBilinForm_ker B x).mp hx)
-    exact ⟨Submodule.Quotient.mk v, congrArg Submodule.Quotient.mk hv⟩
-
-/-- The image on compact parts is the image of the center of the double
-cover whenever the lattice image is the even-pairing sublattice and the
-commutator is given by the integral form.
-
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
--/
-theorem range_associatedCompactCartanMap_eq_map_center {E : Type*} [Group E]
-    (ψ : L →ₗ[ℤ] K) (B : BilinForm ℤ K)
-    (hψ : ∀ x, x ∈ ψ.range ↔ ∀ y, (2 : ℤ) ∣ B x y)
-    (C : RealCoveringGroup.AlgebraicDoubleCover
-      (Multiplicative (K ⧸ (2 : ℤ) • (⊤ : Submodule ℤ K))) E)
-    (hcomm : ∀ (x y : K) (a b : E),
-      C.proj a = Multiplicative.ofAdd (Submodule.Quotient.mk x) →
-      C.proj b = Multiplicative.ofAdd (Submodule.Quotient.mk y) →
-      ⁅a, b⁆ = C.z ^ B x y) :
-    (associatedCompactCartanMap ψ).toAddMonoidHom.toMultiplicative.range =
-      (Subgroup.center E).map C.proj := by
-  rw [map_center_eq_modTwoBilinForm_ker B C hcomm]
-  have hr := range_associatedCompactCartanMap_eq_radical ψ B hψ
-  ext q
-  exact SetLike.ext_iff.mp hr q.toAdd
-
-/-- In the positive and compact factorization of the split real Cartans, a
-surjection on positive factors and the prescribed map on compact factors
-have image equal to the projection of the center. The commutator formula is
-stated on the original lifts in the cover of the product.
-
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
--/
-theorem range_prod_associatedCompactCartanMap_eq_map_center
-    {A A' E : Type*} [CommGroup A] [CommGroup A'] [Group E]
-    (f : A' →* A) (hf : Function.Surjective f)
-    (ψ : L →ₗ[ℤ] K) (B : BilinForm ℤ K)
-    (hψ : ∀ x, x ∈ ψ.range ↔ ∀ y, (2 : ℤ) ∣ B x y)
-    (C : RealCoveringGroup.AlgebraicDoubleCover
-      (A × Multiplicative (K ⧸ (2 : ℤ) • (⊤ : Submodule ℤ K))) E)
-    (hcomm : ∀ (u v : A) (x y : K) (a b : E),
-      C.proj a = (u, Multiplicative.ofAdd (Submodule.Quotient.mk x)) →
-      C.proj b = (v, Multiplicative.ofAdd (Submodule.Quotient.mk y)) →
-      ⁅a, b⁆ = C.z ^ B x y) :
-    (f.prodMap (associatedCompactCartanMap ψ).toAddMonoidHom.toMultiplicative).range =
-      (Subgroup.center E).map C.proj := by
-  let g := (associatedCompactCartanMap ψ).toAddMonoidHom.toMultiplicative
-  have hz : orderOf C.z = 2 :=
-    orderOf_eq_prime (by simpa only [pow_two] using C.z_mul_z) C.z_ne_one
-  rw [map_center_eq_commutatorRadical]
-  ext ⟨u, q⟩
-  obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ q.toAdd
-  have hq : Multiplicative.ofAdd (Submodule.Quotient.mk x) = q :=
-    congrArg Multiplicative.ofAdd hx
-  subst q
-  have hprod : (u, Multiplicative.ofAdd (Submodule.Quotient.mk x)) ∈ (f.prodMap g).range ↔
-      Multiplicative.ofAdd (Submodule.Quotient.mk x) ∈ g.range := by
-    constructor
-    · rintro ⟨⟨a, b⟩, hab⟩
-      exact ⟨b, congrArg Prod.snd hab⟩
-    · rintro ⟨b, hb⟩
-      obtain ⟨a, ha⟩ := hf u
-      exact ⟨(a, b), Prod.ext ha hb⟩
-  change (u, Multiplicative.ofAdd (Submodule.Quotient.mk x)) ∈ (f.prodMap g).range ↔ _
-  rw [hprod, mem_commutatorRadical]
-  change Submodule.Quotient.mk x ∈ (associatedCompactCartanMap ψ).range ↔ _
-  rw [range_associatedCompactCartanMap_eq_radical ψ B hψ]
-  change Submodule.Quotient.mk x ∈ (modTwoBilinForm B).ker ↔ _
-  rw [mk_mem_modTwoBilinForm_ker]
-  obtain ⟨a, ha⟩ := C.surjective (u, Multiplicative.ofAdd (Submodule.Quotient.mk x))
-  have hp (v : A) (y : K) :
-      commutatorPairing C (u, Multiplicative.ofAdd (Submodule.Quotient.mk x))
-        (v, Multiplicative.ofAdd (Submodule.Quotient.mk y)) = 1 ↔ (2 : ℤ) ∣ B x y := by
-    obtain ⟨b, hb⟩ := C.surjective (v, Multiplicative.ofAdd (Submodule.Quotient.mk y))
-    rw [← Subtype.coe_inj, Subgroup.coe_one, ← ha, ← hb, commutatorPairing_apply_proj,
-      hcomm u v x y a b ha hb, ← orderOf_dvd_iff_zpow_eq_one, hz]
-    rfl
-  constructor
-  · intro h p
-    obtain ⟨v, q⟩ := p
-    obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective _ q.toAdd
-    rw [← show Multiplicative.ofAdd (Submodule.Quotient.mk y) = q from
-      congrArg Multiplicative.ofAdd hy]
-    exact (hp v y).mpr (h y)
-  · intro h y
-    exact (hp 1 y).mp (h (1, Multiplicative.ofAdd (Submodule.Quotient.mk y)))
-
 section RootSystem
 
 variable {ι X Y : Type*} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Module ℚ Y]
@@ -238,20 +109,6 @@ def integralNormalizedCorootForm [P.IsCrystallographic] (long : ι)
   LinearMap.restrictScalarsRange₂_apply (P.corootSpan ℤ).subtype (P.corootSpan ℤ).subtype
     (Algebra.linearMap ℤ ℚ) (FaithfulSMul.algebraMap_injective ℤ ℚ)
     (normalizedCorootForm P long) (normalizedCorootForm_mem_int P long t ht) x y
-
-/-- Pairing a lattice element with a coroot in the normalized integral form
-is evaluation of the corresponding root times its reciprocal length factor. -/
-theorem integralNormalizedCorootForm_apply_coroot_right [P.IsCrystallographic]
-    (long : ι) (t : ι → ℤ) (ht : ∀ i, (t i : ℚ) * relativeRootLength P long i = 1)
-    (x : P.corootSpan ℤ) (i : ι) :
-    integralNormalizedCorootForm P long t ht x (P.corootSpanMem ℤ i) =
-      t i * P.root'In ℤ i x := by
-  apply Int.cast_injective (α := ℚ)
-  rw [Int.cast_mul, cast_integralNormalizedCorootForm, (normalizedCorootForm_isSymm P long).eq]
-  change normalizedCorootForm P long (P.coroot i) (x : Y) = _
-  rw [normalizedCorootForm_apply_coroot P long t ht]
-  congr 1
-  exact (P.algebraMap_root'In_apply ℤ i x).symm
 
 private theorem half_form_apply (long : ι)
     (B : BilinForm ℤ (P.corootSpan ℤ))
@@ -345,27 +202,6 @@ theorem mem_range_associatedLatticeMap_iff [P.IsCrystallographic] (long : ι)
     change (associatedScaling : Y ≃ₗ[ℚ] Y) v ∈ P.corootSpan ℤ
     rw [hv]
     exact x.property
-
-/-- The map on the compact part is trivial for the unchanged system of
-type `G₂`. The coweight and coroot lattices agree in this case.
-
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
--/
-theorem associatedCompactCartanMap_eq_zero_of_isG2 [P.IsG2] :
-    associatedCompactCartanMap
-      (associatedLatticeMap P (associatedScaling : Y ≃ₗ[ℚ] Y).toLinearMap (P.corootSpan ℤ)) = 0 := by
-  apply LinearMap.ext
-  intro q
-  obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ q
-  have hx : (x : Y) ∈ P.corootSpan ℤ :=
-    le_of_eq (integralCoweightLattice_eq_corootSpan_of_isG2 P) x.property.1
-  change Submodule.Quotient.mk (associatedLatticeMap P
-    (associatedScaling : Y ≃ₗ[ℚ] Y).toLinearMap (P.corootSpan ℤ) x) = 0
-  rw [Submodule.Quotient.mk_eq_zero]
-  refine (Submodule.mem_smul_pointwise_iff_exists _ _ _).mpr ⟨⟨x, hx⟩, Submodule.mem_top, ?_⟩
-  apply Subtype.ext
-  change (2 : ℤ) • (x : Y) = (2 : ℚ) • (x : Y)
-  rw [← Int.cast_smul_eq_zsmul ℚ, Int.cast_ofNat]
 
 end RootSystem
 

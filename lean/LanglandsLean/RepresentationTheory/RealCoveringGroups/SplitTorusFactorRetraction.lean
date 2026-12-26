@@ -23,10 +23,7 @@ set_option maxHeartbeats 1400000
 local notation "R" => CommRingCat.of ℝ
 local notation "pt" => specOver ℝ ℝ
 
-abbrev factorRetractionOver := fun T ↦ @RealGroupPoints.over T
-abbrev factorRetractionGrpObj := fun T ↦ @RealGroupPoints.groupObject T
-abbrev factorRetractionTopology := fun T ↦ @RealGroupPoints.topology T
-attribute [local instance] factorRetractionOver factorRetractionGrpObj factorRetractionTopology
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A compact square-one factor in a prescribed split torus factorization

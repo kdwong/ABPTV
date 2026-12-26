@@ -48,7 +48,7 @@ theorem center_typeB_eq_bot : center ℝ 𝔟 = ⊥ := by
     have hpq : p ≠ typeBMatrixOpposite q := by simp [p, q, typeBMatrixOpposite]
     have hbr := congrArg (fun Y : 𝔟 ↦ (Y : Mat) p q) hb
     change ⁅(X : Mat), typeBMatrixRootVector p q⁆ p q = 0 at hbr
-    rw [hdiag, typeB_diagonal_bracket_entry, typeBMatrixRootVector_apply p q hpq] at hbr
+    rw [hdiag, Langlands.diagonal_lie_apply, typeBMatrixRootVector_apply p q hpq] at hbr
     simpa [p, q, typeBDiagonalCoordinate] using hbr
   have hz : typeBDiagonalCoordinate h = 0 := by
     funext j

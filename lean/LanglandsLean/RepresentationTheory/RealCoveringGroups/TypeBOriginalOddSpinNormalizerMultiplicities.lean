@@ -1,10 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalGenuinePetiteExhaustion
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalGeneralCoveredNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinOddExteriorMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinTableSixStatement
 /-! # Odd right dimension in the original Table 6
 
-Unverified draft; see original-odd-spin-table-multiplicities-proof.md. All multiplicities are
+All multiplicities are
 the contravariant multiplicities of Definition 10.5 on the literal original normalizer quotient. -/
 noncomputable section
 open Matrix CliffordAlgebra Module Representation RealCoveringGroup LieAlgebra
@@ -21,10 +20,7 @@ set_option maxErrors 25
 attribute [local instance] LieRing.ofAssociativeRing
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 open scoped SpecialOrthogonalCayley
-local instance originalOddRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance originalOddScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 attribute [local instance] tensorAddCommGroup directSumTensorAddCommGroup
 local instance (priority := 50) originalOddSubmoduleGroup
     {V : Type*} [AddCommMonoid V] [Module ℂ V] (U : Submodule ℂ V) :
@@ -33,7 +29,6 @@ section CompactRows
 variable {J : Type} {L R K V : Type*} [Fintype J] [LinearOrder J] [Nonempty J] [Group L] [Group R]
   [Group K] [AddCommGroup V] [Module ℂ V]
 local notation "T" => Unit ⊕ J
-local instance originalOddPositiveOrder : LinearOrder T := inferInstanceAs (LinearOrder (Unit ⊕ₗ J))
 /-- Pullback of the actual right compact action to the original compact group. -/
 def typeBOriginalRightCompactPullback (e : L × R ≃* K) (σ : Representation ℂ R V) :
     Representation ℂ K V :=

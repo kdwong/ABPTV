@@ -17,6 +17,7 @@ lean:
   declarations:
     - Langlands.RealCoveringGroups.evenSignedPermutation_trivial_or_twoRow_or_subset
     - Langlands.RealCoveringGroups.petiteWeylRepresentation_evenSigned_trivial_or_twoRow_or_subset
+    - Langlands.RealCoveringGroups.evenSignedPermutation_trivial_or_twoRow_or_subset_of_card
 verification:
   statement: accepted
   proof: accepted
@@ -70,3 +71,9 @@ holds under this identification.
 gives the absence of a common negative eigenvector for the two
 transpositions. Conjugation by unsigned permutations gives the
 exclusion on all coordinate triples. The proposition applies. $\square$
+
+**Remark.** The same list holds for $n=3$. In this case the simultaneous
+change of all three signs belongs to $W\setminus W^+$ and commutes with
+every unsigned permutation. It therefore serves as the second coset
+representative in the coinduction argument. The sign exclusion holds on
+both cosets, and the restriction argument applies unchanged.

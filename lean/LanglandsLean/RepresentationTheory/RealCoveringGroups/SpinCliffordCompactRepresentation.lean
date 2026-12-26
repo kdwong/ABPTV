@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCoordinateRotation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteRepresentationUnits
 
 /-! # The compact action associated with an even Clifford representation -/
 
@@ -27,7 +26,6 @@ local notation "Iₒ" => 𝓘(ℝ, ↥S)
 local notation "b" => Pi.basisFun ℝ J
 private local instance : IsUniformAddGroup ↥S := (S).toAddSubgroup.isUniformAddGroup
 private local instance : CompleteSpace ↥S := FiniteDimensional.complete ℝ ↥S
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable (s : ℝ)
 local notation "Q" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)

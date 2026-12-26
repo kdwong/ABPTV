@@ -1,6 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelInducingFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusProductFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieComparison
@@ -27,8 +25,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -39,13 +37,9 @@ local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 local notation "S₂" => RealCoveringGroup.RealSL 2
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 
-local instance geometricBorelKernelProductPointTopologicalGroup (A : Grp (Over S)) [IsAffine A.X.left] [Smooth A.X.hom] :
-    IsTopologicalGroup (pt ⟶ A.X) := topologicalGroup_of_lieGroup (Chart A) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
-local instance geometricBorelKernelProductAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
-
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in

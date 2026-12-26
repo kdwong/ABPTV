@@ -18,7 +18,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticAlgebraicIsogeny
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSymplecticExclusion
   declarations:
   - Langlands.RealCoveringGroups.exists_symplectic_etale_centralIsogeny_of_hasCartanType
   - Langlands.RealCoveringGroups.natCard_center_symplecticGroupScheme_complexPoints

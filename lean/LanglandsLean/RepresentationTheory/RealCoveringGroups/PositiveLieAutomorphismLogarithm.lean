@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanProductPositiveSpectrum
 import Mathlib.Algebra.Lie.Derivation.Killing
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # The inner logarithm of the original positive Lie automorphism

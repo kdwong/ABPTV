@@ -6,9 +6,13 @@ The goal is to formalize the whole paper, including its definitions,
 proofs, and required foundations. The unitarity theorems **1.4 and 1.5**
 are principal milestones within that goal.
 
-[Paper blueprint](ABPTV.md) · [Progress](progress.html) · [Admitted results](docs/knowledge/paper/admissions.md) · [Local reading instructions](docs/publishing.md)
+[Paper blueprint](ABPTV.md) · [Progress](progress.html) · [Admitted results](docs/knowledge/paper/admissions.md) · [Source comparison](REDUCTION_PROGRESS.md) · [Local reading instructions](docs/publishing.md)
 
-The local edition of 12 December 2026 incorporates the compact proofs in the main project. Lean verification of this edition is pending. The reduction figures refer to the experimental revision recorded in the [compact source checkpoint](PROPOSITION81_CHECKPOINT.md).
+The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) covers all 14 sections.
+Of the 61 numbered entries, 56 have Lean declarations for the results in
+their stated scope. Theorems 13.10 and 13.23 and Lemma 14.1 are assumed.
+Conjectures 1.3 and 7.1 remain open. The [record of assumptions](docs/knowledge/paper/admissions.md)
+also lists hypotheses of individual deductions.
 
 ## Milestones
 
@@ -24,26 +28,44 @@ The local edition of 12 December 2026 incorporates the compact proofs in the mai
 
 <!-- END ABPTV MILESTONES -->
 
-The checklist and offline report record the formalization as of
-23 November 2026. Lemma 14.8 and Corollary 14.12 are proved under the
-agreed hypotheses. The required long-form symmetry and rank-one comparison
-are derived from Section 13. Theorem 14.2 uses the proved metaplectic
-bound, signed normalization and a sufficiently large auxiliary rank;
-its auxiliary Section 14 admissions are Facts 1–2. The precise original
-forms and parameter domains are recorded with the numbered results.
+## The algebraic library
 
-Theorems 1.4 and 1.5 passed a joint focused Lean check. Theorem 1.4 uses
-Theorem 13.24 and the admitted forward Section 8 reduction. Theorem 1.5 uses
-Theorem 14.2 with the admitted same-rank identification of Lemma 14.1.
-Lemma 14.6 follows from the proved general spherical FPP theorem and
-the admitted Section 8 reduction. M6 is complete relative to the listed
-admitted results, including Lemma 14.1.
-See the [verification record](docs/knowledge/reviews/theorems-1-4-and-1-5-verification-2026-11-22.json)
-for Theorems 1.4 and 1.5, the
-[spherical FPP and Lemma 14.6 verification](docs/knowledge/reviews/spherical-fpp-lemma-14-6-verification-2026-11-23.json),
-and the [record of admissions](docs/knowledge/paper/admissions.md).
+The [Harish-Chandra library](lean/HarishChandra.md) can be built separately
+with `lake build HarishChandra` from `lean/`. It contains the abelian category
+of algebraic modules for a pair and its Serre subcategory of admissible
+modules finitely generated over the enveloping algebra. The
+[proofs](docs/knowledge/nodes/RepresentationTheory.HarishChandra/topics.md)
+include the equivalence of rational representations and right comodules.
 
-Lemmas 4.19–4.20 use the algebraic $(\mathfrak g,K)$-module formulation.
+## Scope of the proofs
+
+We work with [algebraic Harish-Chandra modules](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/harish_chandra_modules.md).
+The complex reductive group $K$ may be disconnected. The differential
+of its rational action is taken in the coordinate ring. The
+[correspondence between rational representations and right comodules](ABPTV.md#algebraic-arguments-for-the-unitary-correspondence)
+holds in arbitrary dimension and preserves the intertwining maps. For
+normalized induction from a real group we specify the complexification
+of the compact real form, retaining the kernel of the double cover.
+Positivity refers to the compact real form and the real Lie algebra.
+
+[Proposition 8.1](docs/knowledge/paper/08.md) assumes the real-parameter
+comparison, the specified split realizations and Knapp’s induction
+results (8.2)(a) and (8.3)(a). The deductions of (8.2)(b) and (8.3)(b)
+share the argument for a product of simple factors.
+
+[Theorem 1.4](docs/knowledge/paper/01.md) uses Theorem 13.24 and the
+forward reduction of Section 8. The forward reduction remains a hypothesis
+in that application. Theorem 1.5 uses the parametrization in Section 5,
+Lemma 14.1, Theorem 14.2 and the orthogonal restriction comparison.
+The proof of [Lemma 14.6](docs/knowledge/paper/14.md)
+uses the general spherical bound and the stipulated reduction to real parameters.
+Lemma 14.8 uses the adjoint of the product in (13.12) for a Hermitian
+form invariant under the finite Weyl group. The argument includes
+singular parameters and both genuine signs.
+
+Independent supporting proofs cited in the blueprint remain available in
+the [earlier edition](https://github.com/kdwong/ABPTV/tree/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean).
+The blueprint distinguishes these references from the proofs in this edition.
 
 ## Build
 

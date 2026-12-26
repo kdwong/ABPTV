@@ -1,8 +1,5 @@
 import Mathlib.LinearAlgebra.FreeModule.ModN
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.SetTheory.Cardinal.Finite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRank
-import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-! # The kernel of sign evaluation without an integral realization
@@ -55,7 +52,7 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 
-local instance signKernelOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance signKernelGrp (T : Grp (Over S)) : GrpObj (T.X.left.asOver S) := T.grp
 local instance signKernelSmooth (T : Grp (Over S)) [h : Smooth T.X.hom] :
     Smooth (T.X.left ↘ S) := h

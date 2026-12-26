@@ -74,29 +74,4 @@ theorem exists_eq_center_smul_of_equivariant_homogeneous_lifts
       exact (sub_eq_iff_eq_add.mp he).trans (add_smul _ _ _).symm
   exact hbounded m f hm
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 850000 in
-/-- If each compact intertwiner of bounded filtration degree agrees with
-a central operator on the canonical inducing space modulo lower degree,
-then each compact intertwiner is the action of a single central element.
-
-Blueprint: unitary_shimura.distinguished_factor
--/
-theorem exists_eq_center_smul_of_homogeneous_lifts
-    (k : LieSubalgebra ℂ g) (d : k →ₗ⁅ℂ⁆ Module.End ℂ V)
-    (μ : Representation ℂ K V) (ρ : Representation ℂ K (compactLieInducedModule k d))
-    (hcenter : ∀ (t : K) (z : Subalgebra.center ℂ U) (v : V),
-      ρ t ((z : U) • compactLieInducedGenerator k d v) =
-        (z : U) • compactLieInducedGenerator k d (μ t v))
-    (hLift : ∀ (n : ℕ) (f : μ.IntertwiningMap ρ),
-      (∀ v, f v ∈ compactLieInducedFiltration k d n) →
-      ∃ z : Subalgebra.center ℂ U, ∀ v,
-        f v - (z : U) • compactLieInducedGenerator k d v ∈ compactLieInducedFiltrationPrevious k d n)
-    (f : μ.IntertwiningMap ρ) :
-    ∃ z : Subalgebra.center ℂ U, ∀ v, f v = (z : U) • compactLieInducedGenerator k d v := by
-  apply exists_eq_center_smul_of_equivariant_homogeneous_lifts k d μ ρ _ f
-  intro n a ha
-  obtain ⟨z, hz⟩ := hLift n a ha
-  exact ⟨z, fun t v ↦ hcenter t z v, hz⟩
-
 end Langlands.RealCoveringGroups

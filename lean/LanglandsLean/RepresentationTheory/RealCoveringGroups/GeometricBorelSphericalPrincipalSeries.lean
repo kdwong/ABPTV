@@ -1,10 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesComponents
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelProductFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPrincipalSeriesGlobalFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelInducingFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusProductFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanLieComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoverConnectedness
 
 /-!
 # The original geometric Borel maps with kernel topology and global factors
@@ -20,15 +16,102 @@ expresses an additive logarithm as a group homomorphism.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Scheme Opposite Topology TauCeti
+namespace Langlands.RealCoveringGroups
+
+/-!
+## The original spherical principal series from its global factors
+
+The original scalar inducing representation is trivial on the compact Borel
+intersection because its elements have square one and the original
+logarithm is additive. The original smooth compact realization then gives
+the spherical constituent for the original infinitesimal action.
+-/
+
+section
+
+open Topology
+open scoped Classical Manifold ContDiff LieGroup TensorProduct
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2000000 in
+/-- The same original global factors give smooth local finiteness,
+one-dimensional whole-compact invariants and the distinguished spherical
+constituent of the original normalized family, for every parameter.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem normalizedPrincipalSeries_spherical_properties_of_global_factors
+    {EG EB EK G A : Type*}
+    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
+    [FiniteDimensional ℝ EG] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    (B K M : Subgroup G) [Finite M] [CompactSpace K] (hM : M = B ⊓ K)
+    (hsq : ∀ x : M, x ^ 2 = 1)
+    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
+    [ChartedSpace EB B] [LieGroup 𝓘(ℝ, EB) ∞ B]
+    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]
+    [ChartedSpace EK K] [LieGroup 𝓘(ℝ, EK) ∞ K]
+    (m : B →* M) (logA : B →* Multiplicative A) (hm : Continuous m)
+    (hlog : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, A) ∞ (fun y : B ↦ (logA y).toAdd))
+    (b : G → B) (k : G → K) (hBK : ∀ g, (b g : G) * (k g : G) = g)
+    (hb : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EB) ∞ b)
+    (hk : ContMDiff 𝓘(ℝ, EG) 𝓘(ℝ, EK) ∞ k)
+    (positiveRoots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ) :
+    let P := normalizedPrincipalSeries 𝓘(ℝ, EG) B K m logA
+      (Representation.trivial ℂ M ℂ) positiveRoots ν
+    let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
+    IsSmoothLocallyFinite (I := 𝓘(ℝ, EK)) P.toRepresentation ∧
+      Module.finrank ℂ P.toRepresentation.invariants = 1 ∧
+      HasDistinguishedJointTypeSubquotient (Representation.trivial ℂ K ℂ)
+        P.toRepresentation (normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA
+          (Representation.trivial ℂ M ℂ) positiveRoots ν) := by
+  let : CompleteSpace EK := FiniteDimensional.complete ℝ EK
+  let : IsTopologicalGroup K := topologicalGroup_of_lieGroup 𝓘(ℝ, EK) ∞
+  let : DiscreteTopology M := Finite.instDiscreteTopology
+  let δ := Representation.trivial ℂ M ℂ
+  let μ := Representation.trivial ℂ K ℂ
+  let σ := normalizedInducingRepresentation m logA δ positiveRoots ν
+  let C := B.comap K.subtype
+  let j := K.subtype.subgroupComap B
+  let iC : C →* M := (K.subtype.comp C.subtype).codRestrict M (fun x ↦ by
+    rw [hM]
+    exact ⟨x.property, x.val.property⟩)
+  have hsqC (x : C) : x ^ 2 = 1 := by
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun y : M ↦ (y : G)) (hsq (iC x))
+  have hres : σ.comp j = μ.comp C.subtype := by
+    calc
+      σ.comp j = δ.comp (m.comp j) :=
+        normalizedInducingRepresentation_comp_of_sq_eq_one m logA δ positiveRoots ν j hsqC
+      _ = μ.comp C.subtype := rfl
+  have hi : ContMDiff 𝓘(ℝ, EK) 𝓘(ℝ, EG) ∞ (K.subtype : K → G) :=
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom K.subtype continuous_subtype_val
+  have hσ (v : ℂ) : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, ℂ) ∞ (fun y : B ↦ σ y v) :=
+    contMDiff_normalizedInducingRepresentation 𝓘(ℝ, EB)
+      m logA δ positiveRoots ν hm hlog v
+  let : Representation.IsIrreducible (μ.comp C.subtype) :=
+    irreducible_complex_line (μ.comp C.subtype)
+  have hρ := isSmoothLocallyFinite_smoothFiniteCoinduced
+    𝓘(ℝ, EG) 𝓘(ℝ, EK) K.subtype B.subtype σ hi
+  have hdim := finrank_invariants_smoothFiniteCoinduced_eq_one
+    𝓘(ℝ, EG) B K 𝓘(ℝ, EB) 𝓘(ℝ, EK) σ hi b k hBK hb hk hσ hres
+  have hD := exists_distinguished_smoothFiniteCoinduced
+    𝓘(ℝ, EG) B K 𝓘(ℝ, EB) 𝓘(ℝ, EK) σ hi b k hBK hb hk hσ μ
+    (fun _ ↦ contMDiff_const) hres
+    (normalizedPrincipalSeriesLieAction 𝓘(ℝ, EG) B K m logA δ positiveRoots ν)
+  exact ⟨hρ, hdim, hD⟩
+
+end
+
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Scheme Opposite Topology TauCeti
 open LieAlgebra LieModule
 open Langlands.AlgebraicGeometry Langlands.ReductiveGroups Langlands.Tori
 open scoped Classical CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
-namespace Langlands.RealCoveringGroups
-
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -39,12 +122,9 @@ local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 local notation "S₂" => RealCoveringGroup.RealSL 2
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 
-local instance geometricBorelSphericalPointTopologicalGroup (A : Grp (Over S)) [IsAffine A.X.left] [Smooth A.X.hom] :
-    IsTopologicalGroup (pt ⟶ A.X) := topologicalGroup_of_lieGroup (Chart A) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
-local instance geometricBorelSphericalAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in

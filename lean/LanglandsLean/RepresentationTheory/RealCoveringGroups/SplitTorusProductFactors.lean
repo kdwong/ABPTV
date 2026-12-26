@@ -25,10 +25,7 @@ set_option maxHeartbeats 1800000
 local notation "R" => CommRingCat.of ℝ
 local notation "pt" => specOver ℝ ℝ
 
-abbrev torusProductOver := fun T ↦ @RealGroupPoints.over T
-abbrev torusProductGrpObj := fun T ↦ @RealGroupPoints.groupObject T
-abbrev torusProductTopology := fun T ↦ @RealGroupPoints.topology T
-attribute [local instance] torusProductOver torusProductGrpObj torusProductTopology
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original split torus projection, its compact-times-positive

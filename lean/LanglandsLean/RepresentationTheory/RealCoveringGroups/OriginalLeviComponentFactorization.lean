@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviComponents
-import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionTransport
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-! # The Borel component factorization on the ambient real Levi subgroup -/
 

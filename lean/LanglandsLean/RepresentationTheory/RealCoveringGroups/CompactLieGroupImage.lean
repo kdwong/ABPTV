@@ -1,6 +1,5 @@
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 /-! # The Lie group structure transported to a compact image -/
 
@@ -77,54 +76,5 @@ theorem exists_lieGroup_chartedSpace_of_compact_mulEquiv
       change y⁻¹ = e (e.symm y)⁻¹
       simp
   exact ⟨c, hL, hs, hsi⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A surjective local diffeomorphism with central kernel on a compact
-Lie group transports to the literal image of a continuous injective
-homomorphism into a Hausdorff group.
-
-Blueprint: unitary_shimura.compact_component_multiplicity
--/
-theorem exists_compactProjection_on_range
-    {E H K F Y L G : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [Group K] [TopologicalSpace K] [CompactSpace K]
-    [ChartedSpace H K] [LieGroup I ∞ K]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace Y]
-    {J : ModelWithCorners ℝ F Y} [Group L] [TopologicalSpace L] [ChartedSpace Y L]
-    [Group G] [TopologicalSpace G] [T2Space G]
-    (j : K →* G) (hj : Continuous j) (hji : Function.Injective j)
-    (c : K →* L) (hc : Function.Surjective c) (hd : IsLocalDiffeomorph I J ∞ c)
-    (hz : c.ker ≤ Subgroup.center K) :
-    let K' := j.range
-    ∃ s : ChartedSpace H K', letI := s
-      LieGroup I ∞ K' ∧ CompactSpace K' ∧
-      ∃ (e : K ≃* K') (c' : K' →* L),
-        (∀ k, (e k).val = j k) ∧ ContMDiff I I ∞ e ∧ ContMDiff I I ∞ e.symm ∧
-        (∀ k, c' (e k) = c k) ∧ Function.Surjective c' ∧
-        IsLocalDiffeomorph I J ∞ c' ∧ c'.ker ≤ Subgroup.center K' := by
-  intro K'
-  let e : K ≃* K' := MulEquiv.ofBijective j.rangeRestrict
-    ⟨fun _ _ h ↦ hji (congrArg Subtype.val h), j.rangeRestrict_surjective⟩
-  have he : Continuous e := hj.subtype_mk _
-  obtain ⟨s, hl, hse, hsi⟩ := exists_lieGroup_chartedSpace_of_compact_mulEquiv
-    (I := I) e he
-  let := s
-  let := hl
-  let u : K ≃ₘ⟮I, I⟯ K' :=
-    { e.toEquiv with contMDiff_toFun := hse, contMDiff_invFun := hsi }
-  let c' := c.comp e.symm.toMonoidHom
-  have hd' : IsLocalDiffeomorph I J ∞ c' := by
-    intro x
-    exact IsLocalDiffeomorphAt.comp (K := J) (P := L)
-      (hf := u.symm.isLocalDiffeomorph x) (hg := hd (e.symm x))
-  refine ⟨s, hl, e.surjective.compactSpace he, e, c', fun _ ↦ rfl, hse, hsi,
-    fun k ↦ congrArg c (e.symm_apply_apply k), hc.comp e.symm.surjective, hd', ?_⟩
-  intro x hx
-  have h := hz (show e.symm x ∈ c.ker from hx)
-  rw [Subgroup.mem_center_iff] at h ⊢
-  intro y
-  apply e.symm.injective
-  simpa only [map_mul] using h (e.symm y)
 
 end Langlands.RealCoveringGroups

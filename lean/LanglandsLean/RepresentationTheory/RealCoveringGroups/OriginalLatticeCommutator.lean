@@ -41,29 +41,4 @@ theorem commutatorElement_lattice_of_root_endpoints
   exact commutatorElement_eq_integralNormalizedCorootForm P long t ht C.z
     (by simpa only [pow_two] using C.z_mul_z) m metaplectic hmeta hcomm i j
 
-open scoped Classical in
-/-- The compact centre image follows from the root endpoint calculation and the
-associated lattice image. This theorem works on the actual base groups. -/
-theorem range_eq_map_center_of_root_endpoints
-    {L G G' E : Type*} [AddCommGroup L] [CommGroup G] [Group G'] [Group E]
-    (ψ : L →ₗ[ℤ] P.corootSpan ℤ)
-    (hψ : ∀ x, x ∈ ψ.range ↔ ∀ y, (2 : ℤ) ∣ integralNormalizedCorootForm P long t ht x y)
-    (q : Multiplicative (P.corootSpan ℤ) →* G) (hq : Function.Surjective q)
-    (q' : Multiplicative L →* G') (hq' : Function.Surjective q')
-    (f : G' →* G) (hf : ∀ x : L, f (q' (Multiplicative.ofAdd x)) =
-      q (Multiplicative.ofAdd (ψ x)))
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (m : I → E) (hm : ∀ i, C.proj (m i) = q (Multiplicative.ofAdd (P.corootSpanMem ℤ i)))
-    (metaplectic : I → Prop)
-    (hmeta : ∀ i, metaplectic i ↔ ¬ (2 : ℤ) ∣ t i)
-    (hcomm : ∀ i j, ⁅m i, m j⁆ =
-      if metaplectic i ∧ metaplectic j then C.z ^ P.pairingIn ℤ i j else 1) :
-    f.range = (Subgroup.center E).map C.proj := by
-  exact range_eq_map_center_of_lattice_evaluation ψ
-    (integralNormalizedCorootForm P long t ht) hψ q hq q' hq' f hf C
-    (commutatorElement_lattice_of_root_endpoints P long t ht C q m hm
-      metaplectic hmeta hcomm)
-
 end Langlands.RealCoveringGroups
-
-

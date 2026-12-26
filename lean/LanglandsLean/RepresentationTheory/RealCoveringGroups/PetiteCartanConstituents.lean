@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicitySummands
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
 import Mathlib.RepresentationTheory.FinGroupCharZero
 
 /-! # Genuine constituents on the covering Cartan -/

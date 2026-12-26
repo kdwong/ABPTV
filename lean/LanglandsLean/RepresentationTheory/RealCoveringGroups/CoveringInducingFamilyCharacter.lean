@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralEvaluationPropagation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuineNormalizedInducingDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanWeyl
 
 /-! # Infinitesimal characters of a fixed covering inducing family -/
@@ -17,12 +16,7 @@ attribute [local instance] isCartanSubalgebra_comap_lieEquiv
 attribute [local instance] isTriangularizable_comap_lieEquiv
 attribute [local instance] isCartanSubalgebra_complexifiedLieSubalgebra
 
-
-local instance inducingFamilyCharacterFiniteLie
-    {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [Group G] [TopologicalSpace G] [ChartedSpace E G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 universe u
 

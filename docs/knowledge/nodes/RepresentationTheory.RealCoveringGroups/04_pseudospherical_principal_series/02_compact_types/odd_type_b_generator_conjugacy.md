@@ -2,7 +2,7 @@
 id: unitary_shimura.odd_type_b_generator_conjugacy
 title: Normalized generators and noncompact imaginary coroots in odd type B
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -12,20 +12,9 @@ uses:
   - unitary_shimura.highest_weight_spectral_comparison
   - unitary_shimura.noncompact_coroot_difference
   - root_data.short_root_differences_type_b
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OddTypeBSplitGenerator
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OddTypeBNoncompactCoroot
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OddTypeBCorootConverse
-  declarations:
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_odd_type_b_split_generator
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_odd_type_b_noncompact_short_coroot
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_odd_type_b_noncompact_coroot
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Normalized generators and noncompact imaginary coroots in odd type B
@@ -119,3 +108,5 @@ split generator multiplied by \(i\).
 shorter than some root. Apply the established maximal-length converse
 in the first case and the short-root converse above in the second.
 \(\square\)
+
+The earlier Lean edition contains supporting arguments in [`OddTypeBCorootConverse.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OddTypeBCorootConverse.lean#L33), [`OddTypeBNoncompactCoroot.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OddTypeBNoncompactCoroot.lean#L44) and [`OddTypeBSplitGenerator.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OddTypeBSplitGenerator.lean#L39).

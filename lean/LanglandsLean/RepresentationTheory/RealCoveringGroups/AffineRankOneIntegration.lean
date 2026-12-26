@@ -1,11 +1,6 @@
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import TauCeti.Geometry.Lie.AutomaticSmoothness
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.Group.Units
 
 /-!
 # Rank-one integration for the original real algebraic group
@@ -117,8 +112,7 @@ open Langlands.AlgebraicGeometry
 variable (𝔾 : Scheme) [𝔾.Over (Spec (.of ℝ))]
   [IsAlgebraicGroup 𝔾 (Spec (.of ℝ))]
 
-local instance affineRankOneRealPointsTopology : TopologicalSpace (points ℝ 𝔾 ℝ) :=
-  realPointsTopology 𝔾
+attribute [local instance] realPointsTopology
 
 local instance affineRankOneRealPointsT2Space : T2Space (points ℝ 𝔾 ℝ) := by
   have : IsAffine 𝔾 := isAffine_of_isAffineHom (𝔾 ↘ Spec (.of ℝ))
@@ -128,10 +122,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [ChartedSpace H (points ℝ 𝔾 ℝ)] [LieGroup I ∞ (points ℝ 𝔾 ℝ)]
-
-local instance affineRankOneLieGroupMinSmoothness :
-    LieGroup I (minSmoothness ℝ 3) (points ℝ 𝔾 ℝ) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- Every prescribed real matrix sl2 Lie homomorphism into the actual Lie algebra of the original real algebraic group has a unique smooth integration on the original real SL2. The faithful representation and its smoothness are constructed, rather than supplied.
 

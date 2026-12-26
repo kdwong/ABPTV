@@ -52,7 +52,7 @@ eigenspace in the product. To see the equality, expand a vector in
 coordinates along a basis of the other representation space. Since
 that space is nonzero, the simultaneous negative eigenspace in the
 product is zero precisely when the factor eigenspace is zero. The
-sign criterion of Definition 9.1 gives the assertion. $\square$
+sign criterion of [[node:unitary_shimura.petite_weyl_definition|Definition 9.1]] gives the assertion. $\square$
 
 **Proposition.** Let two compact groups with finite compact Cartan
 intersections and prescribed rotation families satisfy the spherical

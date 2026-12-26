@@ -17,11 +17,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance inducedModuleReal (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance inducedModuleScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {E H K g V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -73,26 +69,11 @@ theorem isSmoothLocallyFinite_compactLieInduced_action
         rfl⟩
     exact ⟨B.range, ⟨X ⊗ₜ[ℂ] (⟨w, hwS⟩ : S.toSubmodule), hB X ⟨w, hwS⟩⟩,
       isSmoothFiniteRepresentation_intertwiningMap_range hT ht B⟩
-  have hstable (u : U) : ∀ w : W, w ∈ P → u • w ∈ P := by
-    induction u using TauCeti.UniversalEnvelopingAlgebra.induction_ι with
-    | «ι» X => exact hι X
-    | algebraMap c =>
-      intro w hw
-      rw [IsScalarTower.algebraMap_smul]
-      exact P.smul_mem c hw
-    | add x y hx hy =>
-      intro w hw
-      rw [add_smul]
-      exact P.add_mem (hx w hw) (hy w hw)
-    | mul x y hx hy =>
-      intro w hw
-      rw [mul_smul]
-      exact hx _ (hy _ hw)
   let Q : Submodule U W :=
     { carrier := P
       zero_mem' := P.zero_mem
       add_mem' := P.add_mem
-      smul_mem' := fun u w ↦ hstable u w }
+      smul_mem' := TauCeti.UniversalEnvelopingAlgebra.smul_mem_of_forall_ι_smul_mem hι }
   have hspan : Submodule.span U (Set.range (compactLieInducedGenerator k d)) ≤ Q :=
     Submodule.span_le.mpr (fun w ⟨v, hv⟩ ↦ hv ▸ hgen v)
   rw [compactLieInducedGenerator_span] at hspan

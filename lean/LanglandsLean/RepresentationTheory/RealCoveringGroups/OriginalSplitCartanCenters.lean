@@ -1,11 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanFromInvolution
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCartanIntersection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPositiveCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanCenterFactors
 
@@ -26,11 +20,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -38,18 +29,9 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
 
-local instance splitCartanCentersTopologicalGroup (T : Grp (Over (Spec R)))
-    [IsAffine T.X.left] : IsTopologicalGroup (S ⟶ T.X) :=
-  realPoints_isTopologicalGroup (G := T.X.left)
+attribute [local instance] RealGroupPoints.topologicalGroup
 
-local instance splitCartanCentersAlgebraicGroup (G : Grp (Over (Spec R)))
-    [IsAffine G.X.left] [Smooth G.X.hom] : IsAlgebraicGroup G.X.left (Spec R) where
-  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-  toLocallyOfFiniteType := inferInstance
-
-local instance splitCartanCentersFiniteDimensional (G : Grp (Over (Spec R)))
-    [IsAffine G.X.left] [Smooth G.X.hom] : FiniteDimensional ℝ (Tangent G) :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 private theorem range_le_center_preimage_of_continuous_lift
     {G E P : Type*} [Group G] [Group E] [Group P] [TopologicalSpace G]
@@ -154,13 +136,7 @@ private theorem splitCartan_centers_of_compatible_torus
     exact C.z_ne_one
   let dj := LieGroups.homLieDifferential (I := Chart T) (J := Chart G) j
   have hcartanRange : dj.toLinearMap.range = a.toSubmodule := by
-    ext X
-    constructor
-    · rintro ⟨Y, rfl⟩
-      exact (heA Y) ▸ (eA Y).property
-    · intro hX
-      obtain ⟨Y, hY⟩ := eA.surjective ⟨X, hX⟩
-      exact ⟨Y, (heA Y).symm.trans (congrArg Subtype.val hY)⟩
+    exact range_eq_cartan_of_linearEquiv _ eA heA
   have hnonzero (α : a.root) : ∃ X : a, (α.1 : a →ₗ[ℝ] ℝ) X ≠ 0 := by
     by_contra! hz
     exact a.isNonZero_coe_root α (funext hz)

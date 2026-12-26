@@ -21,10 +21,7 @@ noncomputable section
 open scoped TensorProduct
 namespace Langlands.RealCoveringGroups
 attribute [local instance 100] LieRing.ofAssociativeRing
-private local instance thetaMetaplecticRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-private local instance thetaMetaplecticScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
-  IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable (KO KM LO LM : ℕ → Type*)
   [∀ n, Group (KO n)] [∀ n, Group (KM n)]
@@ -122,7 +119,6 @@ theorem theorem142_of_metaplectic_bound (n : ℕ)
     refine ⟨⟨JO n ν, ⟨ν, rfl⟩⟩, (hunit ν).mpr hτ, ?_⟩
     exact Subtype.ext (h14_1 ν)
 
-
 variable
   (h148 : ∀ (r s : ℕ) (x : Fin (r + 1) → ℝ) (z : Fin s → ℂ),
     (∀ i : Fin r, x i.succ ≤ x i.castSucc) → 0 ≤ x (Fin.last r) →
@@ -163,8 +159,3 @@ theorem theorem142_of_lemma148 (n : ℕ)
     hb h1 h2 hinduction hstable hLi_harmonics hPrzebinda n theta h14_1 h14_1_inj
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.theorem142_unitarizable_of_metaplectic_bound
-#print axioms Langlands.RealCoveringGroups.theorem142_of_metaplectic_bound
-#print axioms Langlands.RealCoveringGroups.theorem142_unitarizable_of_lemma148
-#print axioms Langlands.RealCoveringGroups.theorem142_of_lemma148

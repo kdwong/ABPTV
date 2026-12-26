@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanCompactProjection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HomogeneousRestrictionHighestWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
 
 /-! # Homogeneous lifting from a split Cartan -/
 

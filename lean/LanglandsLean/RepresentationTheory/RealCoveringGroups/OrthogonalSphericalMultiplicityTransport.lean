@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductCartanKernel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
 
@@ -78,37 +77,6 @@ private theorem exists_orthogonalProductSphericalMultiplicityEquiv_of_projection
     exact hρ ▸ E
   exact ⟨E'.trans (compactMultiplicityRepresentationEquivNormalizer
     (trivial_comp_cartan_inclusion A K))⟩
-
-/-- For a split orthogonal matrix realization with surjective compact
-projection, the induced isomorphism of compact Weyl quotients identifies
-the spherical multiplicities of a compact representation and its pullback.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem exists_orthogonalProductSphericalMultiplicityEquiv_of_matrix
-    {G W X : Type*} [Group G] [Group W] [AddCommGroup X] [Module ℂ X]
-    (A K : Subgroup G) (e : J ↪ T)
-    (f : G →* (Matrix (T ⊕ J) (T ⊕ J) ℝ)ˣ)
-    (hker : f.ker ≤ A)
-    (hA : Set.range (fun a : A ↦ (f a.val : Matrix (T ⊕ J) (T ⊕ J) ℝ)) =
-      orthogonalSplitCartanMatrices e)
-    (c : K →* K₀) (hc : Function.Surjective c)
-    (hblock : ∀ k : K, (f k.val : Matrix (T ⊕ J) (T ⊕ J) ℝ) = orthogonalProductBlockMatrix (c k))
-    (w : orthogonalProductSplitNormalizer e →* W)
-    (hwker : ∀ n, w n = 1 ↔ orthogonalProductBlockMatrix n.val ∈ orthogonalSplitCartanMatrices e) :
-    let L := K ⊓ Subgroup.normalizer (A : Set G)
-    let N := orthogonalProductSplitNormalizer e
-    ∃ q : L ⧸ A.subgroupOf L ≃* N ⧸ w.ker,
-      (∀ (g : L) (n : N), c (Subgroup.inclusion inf_le_left g) = n.val →
-        q (QuotientGroup.mk g) = QuotientGroup.mk n) ∧
-      ∀ ρ : Representation ℂ K₀ X, Nonempty (Representation.Equiv
-        ((normalizerMultiplicityRepresentation w.ker (ρ.comp N.subtype)
-          (Representation.trivial ℂ N ℂ)).comp q.toMonoidHom)
-        (compactMultiplicityRepresentation (μ := ρ.comp c) (trivial_comp_cartan_inclusion A K))) := by
-  obtain ⟨q, hq, hρ⟩ :=
-    exists_orthogonalProductSphericalMultiplicityEquiv_of_projection A K e c w
-      (exists_orthogonalProductNormalizerProjection_of_matrix A K e f hker hA c hc hblock w hwker)
-  exact ⟨q, hq, hρ X⟩
 
 /-- The isomorphism of Weyl quotients given by the compact projection identifies
 spherical multiplicities for every complex coefficient space.
@@ -235,46 +203,6 @@ private theorem exists_orthogonalProductSphericalDescend_of_comparison
   obtain ⟨hσ, hσlev⟩ :=
     exists_smooth_descend_level_iff_of_localDiffeomorph c hc hd hX σ hρ Z l
   exact ⟨q, hq, σ, hσ, hσi, rfl, hσlev.mp hl, hmult σ⟩
-
-/-- In a split orthogonal matrix realization, a smooth spherical compact
-representation descends along the compact projection when it is a surjective
-local diffeomorphism with central kernel. The descent preserves the level bound
-on the image family and the full spherical multiplicity under the Weyl isomorphism.
-
-Blueprint: unitary_shimura.orthogonal_product_split_diagonal
--/
-theorem exists_orthogonalProductSphericalDescend_of_matrix
-    (A K : Subgroup G) [TopologicalSpace ↥K] [ChartedSpace H ↥K] [LieGroup I ∞ ↥K]
-    (e : J ↪ T) (f : G →* (Matrix (T ⊕ J) (T ⊕ J) ℝ)ˣ)
-    (hker : f.ker ≤ A)
-    (hA : Set.range (fun a : A ↦ (f a.val : Matrix (T ⊕ J) (T ⊕ J) ℝ)) =
-      orthogonalSplitCartanMatrices e)
-    (c : K →* K₀) (hc : Function.Surjective c)
-    (hd : IsLocalDiffeomorph I I₀ ∞ c) (hcentral : c.ker ≤ Subgroup.center ↥K)
-    (hblock : ∀ k : K, (f k.val : Matrix (T ⊕ J) (T ⊕ J) ℝ) = orthogonalProductBlockMatrix (c k))
-    (w : orthogonalProductSplitNormalizer e →* W)
-    (hwker : ∀ n, w n = 1 ↔ orthogonalProductBlockMatrix n.val ∈ orthogonalSplitCartanMatrices e)
-    (hX : Module.Finite ℂ X) (ρ : Representation ℂ K X) [Representation.IsIrreducible ρ]
-    (hρ : IsSmoothFiniteRepresentation (I := I) hX ρ)
-    (Z : η → GroupLieAlgebra I K) (l : ℝ) (hl : HasRepresentationLevelAtMost hX ρ hρ Z l)
-    (v : X) (hv : v ≠ 0)
-    (hfix : ∀ x : ↥(A ⊓ K), ρ (Subgroup.inclusion inf_le_right x) v = v) :
-    let L := K ⊓ Subgroup.normalizer (A : Set G)
-    let N := orthogonalProductSplitNormalizer e
-    ∃ q : L ⧸ A.subgroupOf L ≃* N ⧸ w.ker,
-      (∀ (g : L) (n : N), c (Subgroup.inclusion inf_le_left g) = n.val →
-        q (QuotientGroup.mk g) = QuotientGroup.mk n) ∧
-      ∃ (σ : Representation ℂ K₀ X) (hσ : IsSmoothFiniteRepresentation (I := I₀) hX σ),
-        Representation.IsIrreducible σ ∧ σ.comp c = ρ ∧
-        HasRepresentationLevelAtMost hX σ hσ
-          (fun a ↦ LieGroups.homLieDifferential (I := I) (J := I₀) c (Z a)) l ∧
-        Nonempty (Representation.Equiv
-          ((normalizerMultiplicityRepresentation w.ker (σ.comp N.subtype)
-            (Representation.trivial ℂ N ℂ)).comp q.toMonoidHom)
-          (compactMultiplicityRepresentation (μ := ρ) (trivial_comp_cartan_inclusion A K))) :=
-  exists_orthogonalProductSphericalDescend_of_comparison A K e f hker c hc hd hcentral hblock w
-    (exists_orthogonalProductSphericalMultiplicityEquiv_of_matrix A K e f hker hA c hc hblock w hwker)
-    hX ρ hρ Z l hl v hv hfix
 
 /-- In the inverse image formulation of the split Cartan, descent under a
 surjective local diffeomorphism with central kernel preserves both the level

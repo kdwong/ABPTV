@@ -28,14 +28,11 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorHighestWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorCompactRealization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorOneColumn
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCayleyExteriorPower
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCayleyReferencePlane
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductExteriorReduction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactExteriorDegrees
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAExteriorHighestWeightOrbits
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyHighestWeightOrbits
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPrescribedExteriorCompactTypes
   declarations:
   - Langlands.RealCoveringGroups.orthogonalExteriorPairWeight
   - Langlands.RealCoveringGroups.existsUnique_orthogonalExteriorPairWeight
@@ -54,18 +51,8 @@ lean:
   - Langlands.RealCoveringGroups.exists_orthogonalProductExteriorReduction_of_referenceRotationBounds
   - Langlands.RealCoveringGroups.exists_coordinatePairWedge_of_equal_exterior_degrees
   - Langlands.RealCoveringGroups.exists_coordinatePairWedge_of_equal_exterior_degrees_with_support
-  - Langlands.RealCoveringGroups.exists_typeAExteriorOrbit_highestWeight
   - Langlands.RealCoveringGroups.typeAExteriorHighestWeight
-  - Langlands.RealCoveringGroups.typeAExteriorHighestWeight_properties
-  - Langlands.RealCoveringGroups.exists_typeAExteriorOrbit_prescribedHighestWeight
-  - Langlands.RealCoveringGroups.exists_typeAExteriorOrbit_isotropicPairs_prescribedHighestWeight
-  - Langlands.RealCoveringGroups.exists_typeAExteriorOrbit_isotropicPairs_prescribedHighestWeight_with_support
-  - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyExteriorOrbit_prescribedHighestWeight
-  - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyExteriorOrbit_prescribedHighestWeight_with_support
-  - Langlands.RealCoveringGroups.exists_specialOrthogonalCayleyExteriorOrbit_prescribedHighestWeight_with_matrix
   - Langlands.RealCoveringGroups.exists_typeA_consecutivePairing_height_comparison
-  - Langlands.RealCoveringGroups.exists_typeA_prescribedExteriorCompactType
-  - Langlands.RealCoveringGroups.exists_typeA_prescribedExteriorCompactType_normalized
 verification:
   alignment: pending
 ---
@@ -286,3 +273,7 @@ reference plane in one factor. Apply the preceding corollary with
 the corresponding bound. In the presence of the doubled bound, the
 positive factor has bound one and the case with trivial negative
 factor is covered by the two exterior embeddings. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeAPrescribedExteriorCompactTypes.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAPrescribedExteriorCompactTypes.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/orthogonal_exterior_weights.md) includes supplementary proofs for this entry.

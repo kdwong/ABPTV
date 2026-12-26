@@ -1,8 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactParameterDerivative
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Affine parameter dependence of the actual inducing manifold differential

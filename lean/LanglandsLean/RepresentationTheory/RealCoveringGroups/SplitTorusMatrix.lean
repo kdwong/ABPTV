@@ -2,8 +2,6 @@ import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Extending a diagonal realization from real squares of a split torus -/
 
@@ -19,8 +17,13 @@ local notation "R" => CommRingCat.of ℝ
 
 variable {T : Grp (Over (Spec R))}
 
-local instance splitTorusMatrixOver : T.X.left.Over (Spec R) := ⟨T.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance splitTorusMatrixGrp : GrpObj (T.X.left.asOver (Spec R)) := T.grp
+
+/-- The matrix realization of real points of the bundled group. -/
+abbrev subgroupRealMatrixHom {G : Grp (Over (Spec R))} {n : ℕ}
+    (f : G ⟶ GeneralLinear.groupScheme ℝ n) : (specOver ℝ ℝ ⟶ G.X) →* (Matrix (Fin n) (Fin n) ℝ)ˣ :=
+  generalLinearRealPointHom G.X.left n f
 
 set_option maxHeartbeats 750000 in
 set_option backward.isDefEq.respectTransparency false in

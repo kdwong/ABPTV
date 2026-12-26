@@ -26,28 +26,28 @@ attribute [local instance] isCartanSubalgebra_typeDDiagonalCartan
 
 /-- The positive hyperbolic coordinates identify the diagonal Cartan with the coordinate space. -/
 def typeDDiagonalLinearEquiv : (ι → ℝ) ≃ₗ[ℝ] a where
-  toFun h := ⟨⟨diagonal (typeDDiagonalCoordinate h), typeD_diagonal_mem h⟩, isDiag_diagonal _⟩
+  toFun h := ⟨⟨diagonal (signedDiagonalCoordinate h), typeD_diagonal_mem h⟩, isDiag_diagonal _⟩
   invFun H i := ((H : 𝔡) : Mat) (.inl i) (.inl i)
-  left_inv h := funext fun i ↦ diagonal_apply_eq (typeDDiagonalCoordinate h) (.inl i)
+  left_inv h := funext fun i ↦ diagonal_apply_eq (signedDiagonalCoordinate h) (.inl i)
   right_inv H := Subtype.ext (Subtype.ext (typeD_diagonal_eq (H : 𝔡) H.property).symm)
   map_add' h k := by
     apply Subtype.ext
     apply Subtype.ext
-    change diagonal (typeDDiagonalCoordinate (h + k)) =
-      diagonal (typeDDiagonalCoordinate h) + diagonal (typeDDiagonalCoordinate k)
-    have he : typeDDiagonalCoordinate (h + k) =
-        fun i ↦ typeDDiagonalCoordinate h i + typeDDiagonalCoordinate k i := by
+    change diagonal (signedDiagonalCoordinate (h + k)) =
+      diagonal (signedDiagonalCoordinate h) + diagonal (signedDiagonalCoordinate k)
+    have he : signedDiagonalCoordinate (h + k) =
+        fun i ↦ signedDiagonalCoordinate h i + signedDiagonalCoordinate k i := by
       funext i
-      rcases i with i | i <;> simp [typeDDiagonalCoordinate, add_comm]
+      rcases i with i | i <;> simp [signedDiagonalCoordinate, add_comm]
     rw [he, diagonal_add]
   map_smul' c h := by
     apply Subtype.ext
     apply Subtype.ext
-    change diagonal (typeDDiagonalCoordinate (c • h)) = c • diagonal (typeDDiagonalCoordinate h)
+    change diagonal (signedDiagonalCoordinate (c • h)) = c • diagonal (signedDiagonalCoordinate h)
     rw [← diagonal_smul]
     congr 1
     funext i
-    rcases i with i | i <;> simp [typeDDiagonalCoordinate]
+    rcases i with i | i <;> simp [signedDiagonalCoordinate]
 
 /-- The coordinate functionals on the diagonal Cartan. -/
 def typeDDiagonalDualBasis : Basis ι ℝ (Dual ℝ a) :=
@@ -66,9 +66,9 @@ private def typeDWeightCoordinate (e : Basis ι ℝ (Dual ℝ a)) : J → Dual �
 
 private theorem typeDWeightCoordinate_apply (p : J) (H : a) :
     typeDWeightCoordinate typeDDiagonalDualBasis p H =
-      typeDDiagonalCoordinate (typeDDiagonalLinearEquiv.symm H) p := by
+      signedDiagonalCoordinate (typeDDiagonalLinearEquiv.symm H) p := by
   rcases p with i | i <;>
-    simp [typeDWeightCoordinate, typeDDiagonalCoordinate, typeDDiagonalDualBasis_apply,
+    simp [typeDWeightCoordinate, signedDiagonalCoordinate, typeDDiagonalDualBasis_apply,
       typeDDiagonalLinearEquiv]
 
 private theorem typeD_rootSet_eq_differences (e : Basis ι ℝ (Dual ℝ a)) :
@@ -122,7 +122,7 @@ theorem range_root_typeDDiagonalCartan :
       have h := IsKilling.lie_eq_smul_of_mem_rootSpace hX H
       have h := congrArg (fun Y : 𝔡 ↦ (Y : Mat) i j) h
       change ⁅((H : 𝔡) : Mat), (X : Mat)⁆ i j = α.val H * (X : Mat) i j at h
-      rw [typeD_diagonal_eq (H : 𝔡) H.property, typeD_diagonal_bracket_entry] at h
+      rw [typeD_diagonal_eq (H : 𝔡) H.property, Langlands.diagonal_lie_apply] at h
       simp only [IsKilling.rootSystem_root_apply, LinearMap.sub_apply, typeDWeightCoordinate_apply]
       exact (mul_right_cancel₀ hij₀ h).symm
     have hij : i ≠ j := by
@@ -163,7 +163,7 @@ theorem range_root_typeDDiagonalCartan :
       simpa only [h, LieSubmodule.mem_bot] using weightSpace_le_genWeightSpace 𝔡 (χ : a → ℝ) hX)⟩
     have hα : α.IsNonZero := by
       intro hz
-      obtain ⟨h, hh⟩ := typeDDiagonalCoordinate_separates i j hij
+      obtain ⟨h, hh⟩ := signedDiagonalCoordinate_separates i j hij
       have he := congrFun hz (typeDDiagonalLinearEquiv h)
       change χ (typeDDiagonalLinearEquiv h) = 0 at he
       simp only [χ, LinearMap.sub_apply, typeDWeightCoordinate_apply,

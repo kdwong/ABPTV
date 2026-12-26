@@ -1,17 +1,82 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LongRootCompactAdjoint
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootBasis
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalQuarterEquivariance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactExtension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
 
 /-! # The bracket comparison for roots of maximal length -/
 
 noncomputable section
 
-open scoped ContDiff Manifold
 open LieAlgebra LieModule
 
 namespace Langlands.RealCoveringGroups
+
+section
+
+variable {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
+  [IsKilling ℝ L] (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+
+/-- On the fixed Lie subalgebra, the compact adjoint operator of a root
+of maximal length satisfies the polynomial (t^3+t).
+
+Blueprint: unitary_shimura.long_root_compact_adjoint
+-/
+theorem long_root_compact_adjoint_cubic
+    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ) (α : a.root)
+    (hmax : ∀ β, B.rootLength β ≤ B.rootLength α)
+    (ϑ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ h : a, ϑ (h : L) = -(h : L))
+    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+    (hφ : ∀ β, φ β ≠ 0)
+    (he : ∀ β : a.root, φ β sl2E ∈ weightSpace L (β.1 : a → ℝ))
+    (hτ : ∀ β X, φ β (sl2NegativeTranspose X) = ϑ (φ β X))
+    (X : fixedLieSubalgebra ϑ) :
+    let Z := normalizedRootGenerator (φ α)
+    ⁅Z, ⁅Z, ⁅Z, (X : L)⁆⁆⁆ = -⁅Z, (X : L)⁆ := by
+  let P := IsKilling.rootSystem a
+  let z (j : a.root) := normalizedRootGenerator (φ j)
+  let Z := z α
+  let T := LieAlgebra.ad ℝ L Z
+  let S := T.comp (T.comp T) + T
+  have hS (v : L) : S v = T (T (T v)) + T v := rfl
+  have hz : T Z = 0 := lie_self _
+  have hgen (j : a.root) : T (z j) = 0 ∨ T (T (z j)) = -z j := by
+    by_cases hpos : P.root j = P.root α
+    · have heq := P.root.injective hpos
+      exact Or.inl (heq.symm ▸ hz)
+    by_cases hneg : P.root j = -P.root α
+    · rw [P.root_eq_neg_iff.mp hneg]
+      rcases normalizedRootGenerator_opposite_eq_or_eq_neg a ϑ ha α φ hφ he hτ with heq | heq
+      · change z (P.reflectionPerm α α) = Z at heq
+        rw [heq]
+        exact Or.inl hz
+      · change z (P.reflectionPerm α α) = -Z at heq
+        rw [heq, map_neg, hz, neg_zero]
+        exact Or.inl rfl
+    by_cases horth : P.root j (IsKilling.coroot α.1) = 0
+    · have hs := isStronglyOrthogonal_of_rootLength_max_in_subspace a B ⊤ α j
+        (fun l _ ↦ hmax l) Submodule.mem_top Submodule.mem_top horth
+      exact Or.inl (normalizedRootGenerator_lie_eq_zero_of_stronglyOrthogonal a ϑ ha α j
+        hs (φ α) (φ j) (hφ j) (he α) (he j) (hτ α) (hτ j)).1
+    · exact Or.inr (compact_root_adjoint_sq_of_maximal_in_subspace a B ⊤ α j
+        (fun l _ ↦ hmax l) Submodule.mem_top Submodule.mem_top hpos hneg horth
+        ϑ ha φ hφ he hτ)
+  have hker : Submodule.span ℝ (Set.range z) ≤ S.ker := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨j, rfl⟩
+    change S (z j) = 0
+    rcases hgen j with h0 | h2
+    · simp only [hS, h0, map_zero, add_zero]
+    · rw [hS, h2, map_neg, neg_add_cancel]
+  let : HasCentralRadical ℝ L := hasCentralRadical_of_radical_le ℝ _ (by rw [radical_eq_bot]; exact bot_le)
+  have hspan : Submodule.span ℝ (Set.range z) = (fixedLieSubalgebra ϑ).toSubmodule :=
+    span_normalizedRootGenerators_eq_fixed a ϑ ha φ hφ he hτ
+  have hX : S (X : L) = 0 := hker (hspan.symm ▸ X.property)
+  exact eq_neg_of_add_eq_zero_left hX
+
+end
+
+open scoped ContDiff Manifold
 
 variable {EG HG G E : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG] [FiniteDimensional ℝ EG]
@@ -33,10 +98,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -162,8 +224,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance longRootBracketRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 variable (b : (IsKilling.rootSystem a).Base)
   (f : a.root → RealCoveringGroup.RealSL 2 →* G)
@@ -224,55 +285,5 @@ theorem pseudosphericalLinearAction_map_lie_of_rootLength_max
     have hs : (1 / 2 : ℂ) * 2 = 1 := by norm_num
     rw [hs, one_smul] at hb
     exact hb.symm
-
-include hp hi ha ρ hρ hρi b f hf hdf hAcomm hg hps in
-/-- If all roots have the same length, the prescribed endpoint action
-extends to a Lie algebra homomorphism on the actual compact Lie algebra.
-
-Blueprint: unitary_shimura.long_root_compact_adjoint
--/
-theorem exists_lieHom_agreeing_with_endpoints_of_rootLength_constant
-    (Pform : (IsKilling.rootSystem a).RootPositiveForm ℤ)
-    (hlen : ∀ α β, Pform.rootLength α = Pform.rootLength β) :
-    ∃ D : k →ₗ⁅ℝ⁆ Module.End ℂ V, ∀ α,
-      D (compactRootVectors hR α) =
-        pseudosphericalEndpointOperator δ (prescribedRootElements hR α) := by
-  apply (exists_lieHom_agreeing_with_endpoints_iff hR hp hi ha b δ).mpr
-  intro α β
-  have h := pseudosphericalLinearAction_map_lie_of_rootLength_max hR hp hi ha ρ hρ hρi
-    b f hf hdf hAcomm δ hg hps Pform α (fun j ↦ (hlen j α).le) (compactRootVectors hR β)
-  simpa only [pseudosphericalLinearAction_apply_root] using h
-
-variable [IK.Boundaryless] [ConnectedSpace K̃[C, θ]] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-
-include hp hi ha ρ hρ hρi b f hf hdf hAcomm hps in
-set_option maxHeartbeats 1600000 in
-/-- For roots of one length, every pseudospherical Cartan type has a unique
-smooth irreducible pseudospherical compact extension under the stated
-fundamental-group and Cartan generation hypotheses.
-
-Blueprint: unitary_shimura.long_root_compact_adjoint
--/
-theorem existsUnique_pseudospherical_compact_extension_of_rootLength_constant
-    (Pform : (IsKilling.rootSystem a).RootPositiveForm ℤ)
-    (hlen : ∀ α β, Pform.rootLength α = Pform.rootLength β)
-    (hV : Module.Finite ℂ V) (e : V ≃ₗ[ℂ] F)
-    {ι : Type*} [Fintype ι] (β : ι → a.root)
-    (hβ : Pairwise fun i j ↦ (IsKilling.rootSystem a).IsStronglyOrthogonal (β i) (β j))
-    (hπ : Function.Surjective (FundamentalGroup.map
-      (⟨Subtype.val, continuous_subtype_val⟩ :
-        C(↥(Subgroup.closure (Set.range fun u : ι × ℝ ↦ γ (β u.1) u.2)), K̃[C, θ])) 1))
-    (hM : Subgroup.closure (Set.range (prescribedRootElements hR)) = ⊤) :
-    ∃! μ : Representation ℂ K̃[C, θ] V,
-      ∃ hμ : IsSmoothFiniteRepresentation (I := IK) hV μ,
-        μ.comp (coveredCartanInclusion hR) = δ ∧ Representation.IsIrreducible μ ∧
-        HasRepresentationLevelAtMost hV μ hμ (compactRootVectors hR) (1 / 2) := by
-  apply existsUnique_pseudospherical_compact_extension_of_infinitesimal_action
-    hR f hf hdf hp hi ha ρ hρ hρi hAcomm b hV e δ hps ?_ β hβ hπ hM
-  intro hgen
-  obtain ⟨D, hD⟩ := exists_lieHom_agreeing_with_endpoints_of_rootLength_constant
-    hR hp hi ha ρ hρ hρi b f hf hdf hAcomm δ hgen hps Pform hlen
-  exact ⟨D, fun α _ ↦ hD α⟩
 
 end Langlands.RealCoveringGroups

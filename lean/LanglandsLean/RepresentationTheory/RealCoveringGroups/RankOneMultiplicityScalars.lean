@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneFourierScalars
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEndpointWeights
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Rank-one scalar action on compact multiplicity maps

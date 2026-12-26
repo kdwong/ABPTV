@@ -9,6 +9,13 @@ topics:
 uses:
   - unitary_shimura.compact_differential_derived_ideal
   - unitary_shimura.compact_normalizer_ambient_cartan
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCompactNormalizer
+  declarations:
+    - Langlands.RealCoveringGroups.map_reductive_fundamentalCartan_eq_of_map_fixedPart_eq
+    - Langlands.RealCoveringGroups.reductive_ambientCartan_preserved_of_compactCartan_normalizes
 verification: {}
 ---
 
@@ -32,5 +39,3 @@ adjoint naturality show that \(\operatorname{Ad}(p(k))\) preserves
 centralizer of this compact part, including the original central
 directions. Consequently the same adjoint action preserves
 \(\mathfrak b\). \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

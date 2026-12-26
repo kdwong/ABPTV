@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSpecifiedSphericalComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentIsogeny
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDuality
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelTraceNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
 
 /-! # The Borel normalization of an original simple Levi factor -/
@@ -23,16 +23,11 @@ local notation "SL" => RealCoveringGroup.RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth originalComponentIsogenyAlgebraicGroup originalComponentIsogenyConnected
-  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup cartanMatrixCompleteSpace
-  cartanMatrixUnitsChartedSpace
+open scoped RealGroupPoints
+attribute [local instance] originalComponentIsogenyConnected originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup cartanMatrixCompleteSpace cartanMatrixUnitsChartedSpace
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance simpleFactorBorel_isAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local instance leviFactorTangentFiniteDimensional {E G : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -381,17 +376,8 @@ def originalSimpleFactorBorelRealization
     rw [← h.torusImage, ← hd, LinearMap.range_comp_of_range_eq_top _
       (LinearMap.range_eq_top_of_surjective _ eT.surjective), Submodule.range_subtype]
   subst a₀
-  have hfn (α : a.root) : f α ≠ 1 := by
-    intro htrivial
-    apply (hφ α).2.1
-    apply LieHom.ext
-    intro X
-    obtain ⟨Z, rfl⟩ := sl2TangentLieEquiv.surjective X
-    have hd := hdf α Z
-    rw [htrivial] at hd
-    change mfderiv IS (Chart G) (fun _ : SL ↦ (1 : RP G)) 1 Z = _ at hd
-    rw [mfderiv_const] at hd
-    exact hd.symm
+  have hfn (α : a.root) : f α ≠ 1 :=
+    sl2Hom_ne_one_of_nonzero_differential (f α) (φ α) (hφ α).2.1 (hdf α)
   have hE (α : a.root) : φ α sl2E ∈ rootSpace a (α.val : a → ℝ) :=
     weightSpace_le_genWeightSpace (Tangent G) _ (hφ α).2.2.2.1
   have hF (α : a.root) : φ α sl2F ∈ rootSpace a (-(α.val : a → ℝ)) :=
@@ -465,6 +451,5 @@ def originalSimpleFactorBorelRealization
     positiveCartanExp := hexp }⟩
 
 end SpecifiedBorel
-
 
 end Langlands.RealCoveringGroups

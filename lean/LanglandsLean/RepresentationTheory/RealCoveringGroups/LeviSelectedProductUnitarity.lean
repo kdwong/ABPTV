@@ -28,21 +28,9 @@ local instance selectedProductCoindModuleScalarTower
   IsScalarTower.restrictScalars ℝ ℂ _
 
 
-local instance selectedProductInducedAddCommGroup
-    {E H G K B V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [Group G] [TopologicalSpace G] [ChartedSpace H G]
-    [LieGroup I ∞ G] [Monoid K] [Monoid B]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V]
-    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
-    (k : K →* G) (φ : B →* G) (σ : Representation ℂ B V) :
-    AddCommGroup (smoothFiniteCoinducedSubrepresentation I k φ σ).toSubmodule :=
-  Submodule.addCommGroup (R := ℂ) (M := Representation.coindV φ σ) _
+attribute [local instance] inducedAddCommGroup
 
-local instance selectedInducingNumeratorAddCommGroup
-    {K g V : Type*} [Group K] [LieRing g] [LieAlgebra ℂ g]
-    [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ K V}
-    {d : g →ₗ⁅ℂ⁆ Module.End ℂ V} (S : Submodule (jointActionAlgebra ρ d) V) :
-    AddCommGroup S := Submodule.addCommGroup (R := jointActionAlgebra ρ d) S
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 
 set_option backward.isDefEq.respectTransparency false in

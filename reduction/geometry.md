@@ -1,6 +1,52 @@
 # Geometric Lie theory in the ABPTV formalization
 
-## Scope of dependence
+## The algebraic Harish-Chandra category
+
+Let $K$ be a possibly disconnected complex reductive algebraic group.
+An action on a complex vector space $V$ is rational if every vector
+belongs to a finite-dimensional invariant subspace and all matrix
+coefficients are regular. The
+[coaction of the coordinate ring](../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RationalRestriction.lean)
+is unique. Its contraction with a derivation at the counit gives the
+differential. The [definition of a Harish-Chandra module](../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HarishChandraModules.lean)
+uses this differential, the rational action of the entire group,
+finite multiplicities, and finite generation over the universal
+enveloping algebra. Neither connectedness nor a choice of a real
+manifold enters this definition.
+
+The argument of [Theorem 1.5](../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem15.lean)
+concerns isomorphism classes and restriction to the specified real form.
+Its separate parametrization theorem uses connectedness of the compact
+metaplectic group when passing from infinitesimal commutation to
+commutation with the group. In general the action of a disconnected
+group on the center of the enveloping algebra need not be trivial.
+
+### The role of the real groups
+
+| Result | Use of the real group |
+| --- | --- |
+| Sections 2–4 | The covering projection, its kernel, the real Cartan subgroups and restrictions of genuine characters are part of the assertions. |
+| Section 5 | For the normalized principal series, the rational action on a simple subquotient extends compact translation. The [complexification](../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactRealForm.lean) is specified. It identifies the regular functions with the smooth representative functions on the compact form. |
+| Sections 6 and 8 | The comparisons use the indicated real points, Cartan maps, and normalized induction from the actual Levi subgroups. |
+| Sections 9–12 | Real root rotations, their lifts and the action of the covering kernel determine the compact types and the signs in the Weyl actions. |
+| Section 13 | The rank-one integrals and their meromorphic continuation determine the normalization of the original intertwiners. |
+| Section 14 | Positivity refers to the compact real form and the real Lie algebra. For Lemma 14.8 the comparison of Hermitian forms takes place on a finite-dimensional Weyl group representation. |
+
+The [convex hull argument](../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactOrbitFixedPoint.lean)
+gives the invariant positive matrix and the equivariant finite-dimensional
+lift used in the real-group comparisons. The [long intertwiner](../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MetaplecticReflectionBound.lean)
+is self-adjoint for the auxiliary form obtained by summation over the
+finite Weyl group. This deduction uses the factorization of the
+intertwiner, including at singular parameters.
+
+## Historical comparison
+
+The counts below refer to the earlier geometric development and the
+individual revisions indicated there. The earlier statement of Theorem
+1.5 used a differentiable action in its definition of a Harish-Chandra
+module.
+
+### Scope of dependence
 
 At the reference revision the two declaration modules for Theorems 1.4 and 1.5 import 38 and 23 ABPTV-specific modules, respectively, counting the module itself. Their union consists of 49 modules and 8,181 physical lines. The import computation follows all project imports, including the shared foundations, before restricting the count to ABPTV-specific source. None of the 48 modules whose final name contains `Geometric` belongs to this union. These 48 modules comprise 12,062 lines. There are also 246 modules with `Cartan` in their final name, comprising 49,256 lines. The two classifications overlap. [Module inventory](baseline/modules.tsv).
 

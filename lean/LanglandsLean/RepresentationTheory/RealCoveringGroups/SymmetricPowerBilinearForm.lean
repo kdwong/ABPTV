@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedComplement
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerPairing
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 
 /-!

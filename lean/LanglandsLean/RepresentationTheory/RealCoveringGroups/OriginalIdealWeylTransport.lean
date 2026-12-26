@@ -6,7 +6,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompac
 Home node: unitary_shimura.original_ideal_weyl_transport.
 Every Weyl representative is an element of the original compact source.
 The original ideal inclusion and prescribed normalized homomorphisms remain fixed.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -16,7 +15,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -30,9 +28,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealWeylTransportTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)

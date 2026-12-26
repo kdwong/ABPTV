@@ -11,7 +11,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LogarithmicEnergyVariation
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.EnergyMinimizingExponentialProduct
   declarations:
   - Langlands.RealCoveringGroups.exists_lieGroupExp_localDiffeomorph
   - Langlands.RealCoveringGroups.hasDerivAt_logarithmic_energy

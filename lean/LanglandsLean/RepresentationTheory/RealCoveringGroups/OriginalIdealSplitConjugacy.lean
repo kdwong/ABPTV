@@ -7,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactDifferential
 Home node: unitary_shimura.original_ideal_split_conjugacy.
 Optimization and conjugation occur in the original ambient group.
 The original ideal and its prescribed split Cartan are retained.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,7 +16,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -31,9 +29,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealSplitConjugacyTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- The actual original compact action conjugates an anti-fixed vector
 in an original ideal into the prescribed original split Cartan of that ideal.

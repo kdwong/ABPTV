@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LieGroups.ConnectedGeneration
 
 /-!
 # Equality of the original determinant characters from real traces
@@ -77,7 +76,7 @@ theorem matrix_det_eq_exp_of_real_trace_factorization
       Complex.exp (Λ (fun j ↦
         (matrixLogAbsDetHom (ρ j) (LieGroups.lieExp X)).toAdd) : ℂ)
     have hσexp := matrix_det_lieGroupExp_smul I σ hσ X 1
-    simp only [one_smul, Complex.ofReal_one, one_mul, lieGroupExp_eq_lieExp] at hσexp
+    simp only [one_smul, Complex.ofReal_one, one_mul, lieGroupExp] at hσexp
     rw [hσexp]
     apply congrArg Complex.exp
     change Matrix.trace (LieGroups.unitsLieAlgebraEquiv (LieGroups.homLieHom σ hσ X)) = _
@@ -87,7 +86,7 @@ theorem matrix_det_eq_exp_of_real_trace_factorization
     funext j
     change ((LieGroups.unitsLieAlgebraEquiv.comp
       (LieGroups.homLieHom (ρ j) (hρ j))) X).trace.re = _
-    simpa only [lieGroupExp_eq_lieExp] using
+    simpa only [lieGroupExp] using
       (matrixLogAbsDetHom_lieGroupExp I (ρ j) (hρ j) X).symm
   intro g
   have h : χ g = ψ g := show g ∈ χ.eqLocus ψ from heq.symm ▸ Subgroup.mem_top g

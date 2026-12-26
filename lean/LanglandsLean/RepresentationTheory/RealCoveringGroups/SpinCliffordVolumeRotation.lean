@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCoordinateRotat
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCartanCliffordSpan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinVolumeLabels
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordHodge
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
 /-! # The spin volume element and consecutive half turns -/
 
@@ -19,7 +18,6 @@ local notation "r" => ((n + 1) / 2)
 local notation "U" => (Fin 2 ⊕ Fin (Fintype.card J - 2)) ≃ J
 local notation "SO" => Matrix.specialOrthogonalGroup J ℝ
 local notation "b" => Pi.basisFun ℝ J
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable (s : ℝ)
 local notation "Q" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ s)

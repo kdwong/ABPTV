@@ -3,9 +3,6 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 
 /-! # Complex exponential lines in real algebraic matrix groups

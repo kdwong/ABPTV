@@ -1,9 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import LieGroups.HomomorphismDifferential
-import Mathlib.LinearAlgebra.DFinsupp
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Logic.Equiv.Option
 
 /-! # Tangent summands of the connected reductive factors -/
 
@@ -34,7 +30,7 @@ theorem center_and_derived_simpleIdeals_direct_sum
   let : IsSemisimple ℝ D := inferInstance
   let Z := (center ℝ L).toSubmodule
   have hdcomp : IsCompl Z D.toSubmodule :=
-    LieSubmodule.isCompl_toSubmodule.mpr isCompl_center_derivedSeries
+    LieSubmodule.isCompl_toSubmodule.mpr (isCompl_center_derivedSeries ℝ L)
   have hind : iSupIndep (fun i : J ↦ i.1.toSubmodule) :=
     LieSubmodule.iSupIndep_toSubmodule.mpr
       ((sSupIndep_iff {I : LieIdeal ℝ D | IsAtom I}).mp

@@ -9,21 +9,6 @@ topics:
 - AlgebraicGroups.RootData
 uses:
 - reductive_groups.diagonalizable_group_characterization
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.CharacterGroup
-  - LanglandsLean.AlgebraicGroups.ReductiveGroups.Diagonalizable
-  declarations:
-  - Langlands.ReductiveGroups.diagCharEquiv
-  - Langlands.ReductiveGroups.diagHomEquiv
-  - Langlands.ReductiveGroups.diag_bialgEquiv_iff_addEquiv
-  - Langlands.ReductiveGroups.charLift
-  - Langlands.ReductiveGroups.IsDiagonalizableAlgebra
-  - Langlands.Tori.characterGroup_inv_mul_cancel
-  - Langlands.Tori.comul_comp_antipode
-  - Langlands.Tori.gmAntipodeBialgHom
-  - Langlands.Tori.groupLikeSingle
-  - Langlands.Tori.zmultiplesAddEquiv
 source:
   spans:
   - artifact: springer-linear-algebraic-groups
@@ -33,7 +18,6 @@ source:
 verification:
   statement: accepted
   proof: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Does the statement distinguish diagonalizable groups from tori?"
@@ -82,3 +66,5 @@ inverse to each other. Groups with torsion-free character group are
 precisely the split tori; note that in characteristic \(p > 0\)
 connectedness alone does not force torsion-freeness, since the character
 group \(\mathbb{Z}/p\) gives the connected non-smooth group \(\mu_p\).
+
+The earlier edition records the related statements in [Diagonalizable.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ReductiveGroups/Diagonalizable.lean).

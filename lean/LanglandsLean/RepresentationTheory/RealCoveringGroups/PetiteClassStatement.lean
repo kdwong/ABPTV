@@ -12,7 +12,7 @@ namespace Langlands.RealCoveringGroups
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4300000
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option quotPrecheck false
 
@@ -84,9 +84,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -121,37 +119,5 @@ def GenuinePetiteCompactParametrization (b : (Q).Base) (w : (↥N ⧸ D) ≃* (Q
         HasRepresentationLevelAtMost _ μ.ρ hs (compactRootVectors hR) 2)
     (genuinePseudosphericalCartanRepresentations hR)
     (fun σ ↦ Representation.IsIrreducible σ.ρ ∧ IsPetiteWeylRepresentation Q b σ.ρ)
-
-set_option synthInstance.maxHeartbeats 60000 in
-/-- The tensor restriction relation determines the bijection on genuine
-petite compact classes and gives the Cartan and contravariant Weyl actions.
-
-Blueprint: unitary_shimura.genuine_petite_compact_parametrization
--/
-theorem genuinePetiteCompactParametrization_of_normalizedRootFamily
-    [Finite Mc] [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra IG G)]
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (Kₜ).subtype))
-    (hCartan : IsCartanInvolution (mulAutDifferential θ hθ hθi))
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
-    (ρ : G →* Rˣ) (hρ : ContMDiff IG 𝓘(ℝ, R) ∞ ρ) (hρi : Function.Injective ρ)
-    (f : a.root → RealCoveringGroup.RealSL 2 →* G)
-    (hf : ∀ α, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f α))
-    (hdf : ∀ α (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f α) 1 X = φ α (sl2TangentLieEquiv X))
-    (form : (Q).RootPositiveForm ℤ) (hlen : ∀ α β, form.rootLength α = form.rootLength β)
-    (b : (Q).Base)
-    (hZ : ∀ α, γ α (2 * Real.pi) = (preimageCover C (cartanFixedSubgroup θ)).z)
-    (q : a.root → ↥N) (hq : ∀ α, iN (q α) = γ α (Real.pi / 2))
-    (hqgen : Subgroup.closure (Set.range q) = ⊤)
-    (w : ↥N ⧸ D ≃* (Q).weylGroup)
-    (hw : ∀ α, w (QuotientGroup.mk (q α)) = weylGroup.ofIdx Q α)
-    (hHalf : ∀ (δ : FDRep ℂ Mc), IsPseudosphericalMType hR δ.ρ →
-      ∃ (μ₀ : Representation ℂ Kₜ δ) (hs : IsSmoothFiniteRepresentation (I := IK) inferInstance μ₀),
-        μ₀.comp iM = δ.ρ ∧ HasRepresentationLevelAtMost _ μ₀ hs (compactRootVectors hR) (1 / 2)) :
-    GenuinePetiteCompactParametrization hR b w :=
-  exists_genuine_petite_compact_type_equiv hR hp hi hCartan ha ρ hρ hρi f hf hdf
-    form hlen b hZ q hq hqgen w hw hHalf
 
 end Langlands.RealCoveringGroups

@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Instances.Matrix
 
 /-! # Positivity in continuous Hermitian families of constant rank -/
 

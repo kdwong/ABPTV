@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCompactPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLieAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
 
 /-!
 # The compact rank-one integral for genuine pseudospherical types
@@ -43,10 +42,7 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
@@ -123,55 +119,6 @@ theorem original_pseudospherical_rankOne_rotation_data
     · rw [h, one_mul]
     · rw [h, Q.z_mul_z]
   exact ⟨hπ, hconj, h4, h2⟩
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 5200000 in
-/-- The compact simple-root integral for the original genuine inducing type
-is nonzero on its pseudospherical compact extension.
-
-Blueprint: unitary_shimura.pseudospherical_rank_one_weight_coefficients
--/
-theorem exists_original_pseudospherical_compact_rankOne_intertwiner
-    [IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
-    [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (K̃[C, θ]).subtype))
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V]
-    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V] [CompleteSpace V]
-    (μ : Representation ℂ K̃[C, θ] V)
-    (hμ : IsSmoothFiniteRepresentation (I := IK) (inferInstance : Module.Finite ℂ V) μ)
-    (hlevel : HasRepresentationLevelAtMost inferInstance μ hμ (compactRootVectors hR) (1 / 2))
-    (hgen : (preimageCover C (cartanFixedSubgroup θ)).IsGenuine μ)
-    (α : a.root) (n : ℕ) :
-    let M₀ := (C.preimage B).comap (K̃[C, θ]).subtype
-    let P := smoothFiniteCoinducedSubrepresentation IK (MonoidHom.id K̃[C, θ])
-      M₀.subtype (μ.comp M₀.subtype)
-    ∃ (T : Representation.IntertwiningMap P.toRepresentation P.toRepresentation) (c : ℂ),
-      c ≠ 0 ∧
-      (∀ (v : P.toSubmodule) (k : K̃[C, θ]),
-        (T v).val.val k = μ (γ α (-(Real.pi / 2)))
-          (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) • v.val.val (γ α t * k))) ∧
-      ∀ (v : P.toSubmodule) (w : V),
-        (∀ k : K̃[C, θ], v.val.val k = μ k w) → T v = c • v := by
-  classical
-  intro M₀ P
-  let r := γ α
-  have hr := (hR.2.2.2.2.2 α).2.1
-  obtain ⟨hπ, hconj, h4, h2⟩ :=
-    original_pseudospherical_rankOne_rotation_data hR f hf hdf hp hi ha hAcomm α
-  have hg : r (2 * Real.pi) = 1 ∨ ∀ v : V, μ (r (2 * Real.pi)) v = -v := by
-    rcases h2 with h | h
-    · exact Or.inl h
-    · right
-      intro v
-      change μ (γ α (2 * Real.pi)) v = -v
-      rw [h]
-      exact hgen v
-  exact exists_reflected_compact_evenSineKernel_intertwiner_nonzero_on_pseudospherical_type
-    IK M₀ r hr.1 hr.2.1 hr.2.2.1 hπ hconj (μ.comp M₀.subtype) μ rfl hμ h4
-    (hlevel.2 α) hg n
 
 end NormalizedFamily
 
@@ -266,4 +213,3 @@ theorem exists_pseudospherical_principalSeries_compact_kernel
     rw [hTμ (eν f) w hν, hg', map_smul, eη.symm_apply_apply]
 
 end Langlands.RealCoveringGroups
-

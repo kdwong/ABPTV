@@ -2,12 +2,11 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorPlane
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoveredCartanComparisons
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactSingleFactorRows
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinCoveredRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPseudosphericalProductFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCompactSpinTarget
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactMultiplicityTarget
 /-! # Original inducing types, labelled compact extensions, and Definition 10.5
 
-Unverified draft; see original-inducing-extension-labels-proof.md. The original Cartan, endpoint
+The original Cartan, endpoint
 and normalizer comparisons are retained. -/
 noncomputable section
 open Matrix Module Representation RealCoveringGroup
@@ -21,13 +20,7 @@ set_option autoImplicit false
 section PlaneBounds
 attribute [local instance] LieRing.ofAssociativeRing
 open scoped SpecialOrthogonalCayley
-local instance originalConverseRealModule (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    Module ℝ T := Module.restrictScalars ℝ ℂ T
-local instance originalConverseScalarTower (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
-local instance originalConverseTensorGroup (V W : Type*)
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] :
-    AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 variable {n : ℕ} {L R V W A B D : Type*} [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
   [Group R] [TopologicalSpace R] [IsTopologicalGroup R] [AddCommGroup V] [Module ℂ V]
   [Module.Finite ℂ V] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W] [Fintype B] [DecidableEq B]
@@ -121,7 +114,7 @@ theorem typeBOriginalProduct_level_of_factor_plane_bounds
         Matrix.specialOrthogonalGroup Jᵣ ℝ ↦ (F k.1, k.2)) (he t)
       change (F (CL.proj (γ a t).1), CR.proj (γ a t).2) = _
       simpa only [η, typeACoveredCompactPlaneRotation_proj, F,
-        specialOrthogonalCoordinateReindex_plane, hfL, hfR] using hh
+        specialOrthogonalReindex_planeRotation, hfL, hfR] using hh
     · have hb := externalTensor_paired_rotation_bound_of_factor_bounds ρ σ hρ hσ hπ
         (typeACoveredCompactPlaneRotation CL' hpL' fL)
         (typeACoveredCompactPlaneRotation CR hpR fR)
@@ -157,7 +150,7 @@ theorem typeBOriginalProduct_level_of_factor_plane_bounds
         Matrix.specialOrthogonalGroup Jᵣ ℝ ↦ (F k.1, k.2)) (he t)
       change (F (CL.proj (γ a t).1), CR.proj (γ a t).2) = _
       simpa only [η, typeACoveredCompactPlaneRotation_proj, map_one, F,
-        specialOrthogonalCoordinateReindex_plane, hfS] using hh
+        specialOrthogonalReindex_planeRotation, hfS] using hh
     · have hb := externalTensor_doubled_left_rotation_bound ρ σ hρ hπ
         (typeACoveredCompactPlaneRotation CL' hpL' fS)
         (contMDiff_typeACoveredCompactPlaneRotation CL' hpL' fS)
@@ -211,7 +204,7 @@ theorem typeBOriginalProduct_endpoint_cases_of_projected_curves (hn : 1 ≤ n)
       have H := congrArg (fun k : Matrix.specialOrthogonalGroup J₀ ℝ ×
         Matrix.specialOrthogonalGroup Jᵣ ℝ ↦ (F k.1, k.2)) (he t)
       simpa only [CL', typeBPositiveCoordinateCover, doubleCoverOfBaseEquiv_proj, F,
-        specialOrthogonalCoordinateReindex_plane, hfL, hfR, mul_assoc] using H
+        specialOrthogonalReindex_planeRotation, hfL, hfR, mul_assoc] using H
     have hcurve := eq_typeBSpinPairedRotation_of_projection CL' CR hpL' hpR
       (γ a) (hγ a) (hγ0 a) fL fR s (d * s) hproj
     have hds : d * s = 1 ∨ d * s = -1 := by
@@ -237,7 +230,7 @@ theorem typeBOriginalProduct_endpoint_cases_of_projected_curves (hn : 1 ≤ n)
       change (F (CL.proj (γ a t).1), CR.proj (γ a t).2) = _
       have H := congrArg (fun k : Matrix.specialOrthogonalGroup J₀ ℝ ×
         Matrix.specialOrthogonalGroup Jᵣ ℝ ↦ (F k.1, k.2)) (he t)
-      simpa only [CL', typeBPositiveCoordinateCover, doubleCoverOfBaseEquiv_proj, F, specialOrthogonalCoordinateReindex_plane,
+      simpa only [CL', typeBPositiveCoordinateCover, doubleCoverOfBaseEquiv_proj, F, specialOrthogonalReindex_planeRotation,
         hfS, zero_mul, typeACompactPlaneRotation_zero, mul_assoc] using H
     have hcurve := eq_typeBSpinPairedRotation_of_projection CL' CR hpL' hpR
       (γ a) (hγ a) (hγ0 a) fS fR (2 * s) 0 hproj
@@ -298,11 +291,7 @@ theorem typeBOriginalCartan_pseudospherical_iff_right
     simpa only [δP, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, m.symm_apply_apply] using hpP
 end InducingDescent
 section CompactExtension
-attribute [local instance] LieRing.ofAssociativeRing
-local instance originalExtensionRealModule (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    Module ℝ T := Module.restrictScalars ℝ ℂ T
-local instance originalExtensionScalarTower (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
+attribute [local instance] LieRing.ofAssociativeRing complexModuleReal complexModuleScalarTower
 open LieAlgebra
 open scoped SpecialOrthogonalCayley
 variable {n : ℕ} {L R K H I B D F EK HK : Type*} [Group L] [TopologicalSpace L]

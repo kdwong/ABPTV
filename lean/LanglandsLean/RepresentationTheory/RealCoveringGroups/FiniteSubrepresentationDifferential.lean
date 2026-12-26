@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationDifferential
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Smoothness and actual differentials of original finite subrepresentations

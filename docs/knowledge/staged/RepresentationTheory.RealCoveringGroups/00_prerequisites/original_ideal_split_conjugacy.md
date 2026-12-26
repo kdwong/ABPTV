@@ -10,6 +10,12 @@ uses:
   - unitary_shimura.connected_adjoint_ideals
   - unitary_shimura.compact_differential_derived_ideal
   - unitary_shimura.compact_adjoint_conjugacy
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealSplitConjugacy
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_ideal_adjoint_mem_splitCartan
 verification: {}
 ---
 
@@ -41,5 +47,3 @@ The original adjoint action commutes with \(d\theta\), since
 Consequently the preceding bracket equation is an equation in the
 original ideal \(I\). The prescribed centralizer property of \(H\)
 implies \(\operatorname{Ad}(p(k))X\in\mathfrak a\). \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

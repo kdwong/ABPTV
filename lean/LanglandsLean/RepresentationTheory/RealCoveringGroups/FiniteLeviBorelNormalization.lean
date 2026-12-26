@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieProjections
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import Mathlib.Topology.Algebra.Group.Pointwise
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPiProduct
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 

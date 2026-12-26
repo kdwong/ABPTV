@@ -1,7 +1,5 @@
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixKilling
-import LanglandsLean.AlgebraicGroups.RootData.RecognizeTypeBRootSet
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCompactPetiteFromCurves
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactPetiteClassification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalPairedLieCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalReferenceCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSphericalPetiteTransport
@@ -46,8 +44,7 @@ local notation "Iₘ" => 𝓘(ℝ, ↥(so T ℝ).toSubmodule).prod 𝓘(ℝ, ↥
 local instance (priority := 2000) typeBReferenceMatrixTopology : TopologicalSpace M :=
   let m : NormedAddCommGroup M := inferInstance
   m.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-local instance typeBReferenceFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 local instance typeBReferenceKilling : IsKilling ℝ (typeB J ℝ) := isKilling_typeB
 
 set_option quotPrecheck false in

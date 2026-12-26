@@ -8,7 +8,7 @@
   {
     "id": "13.12",
     "title": "Factorization (13.12)",
-    "statement": "The normalized long intertwining operator factors into the operators for the constituent simple reflections."
+    "statement": "The normalized long intertwining operator factors into the operators for the constituent simple reflections. In Lemma 14.6 the spherical form of this assertion is assumed together with Theorem 13.10, rank-one integral normalization and meromorphic continuation in section13_spherical_standard_intertwiners."
   },
   {
     "id": "13.23",

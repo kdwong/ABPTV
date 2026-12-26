@@ -42,7 +42,6 @@ lean:
   - Langlands.ReductiveGroups.IsSmoothConnectedAlgebraicSubgroup
   - Langlands.ReductiveGroups.IsSmoothConnectedSolvableSubgroup
   - Langlands.ReductiveGroups.IsBorelSubgroup
-  - Langlands.ReductiveGroups.IsBorelSubgroup.eq_of_le
   - Langlands.ReductiveGroups.IsGeometricBorelSubgroup
 ---
 
@@ -94,3 +93,5 @@ The base changes are the categorical pullbacks of the given group schemes
 and the given inclusion. No independently supplied extension of the group
 or the subgroup is substituted. No existence or conjugacy theorem is part
 of these definitions.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/AlgebraicGroups.ReductiveGroups/geometric_borel_definition.md) includes supplementary proofs for this entry.

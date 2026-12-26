@@ -2,23 +2,16 @@
 id: affine_group_schemes.faithful_linear_representation_definition
 title: Faithful Linear Representation
 kind: definition
-status: formalized
+status: admitted
 primary_topic: AlgebraicGroups.AffineGroupSchemes
 topics:
 - AlgebraicGroups.AffineGroupSchemes
 uses:
 - affine_group_schemes.algebraic_group_definition
 - affine_group_schemes.affine_general_linear_hopf
-lean:
-  modules:
-    - LanglandsLean.AlgebraicGeometry.FaithfulRepresentation
-  declarations:
-    - Langlands.AlgebraicGeometry.FaithfulLinearRepresentation
-    - Langlands.AlgebraicGeometry.GeneralLinearGroupSchemeModel
 verification:
   definition: accepted
   proof: not_applicable
-  alignment: aligned
 generality:
   reviewed: true
   prompt: "Does the definition allow an arbitrary finite-dimensional representation space \\(V\\) over the base field?"
@@ -58,3 +51,5 @@ does not satisfy this requirement merely by being a group scheme.
 
 This is a definition. The existence assertion is recorded separately in
 [[node:linear_algebraic_groups.affine_finite_type_faithful_representation|the embedding theorem]].
+
+The earlier Lean edition contains the formalization in [`FaithfulRepresentation.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/FaithfulRepresentation.lean#L51).

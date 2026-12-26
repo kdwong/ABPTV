@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylWeightMultiplicity
-import Mathlib.LinearAlgebra.Basis.Submodule
 
 /-!
 # Finite Cartan weight bases

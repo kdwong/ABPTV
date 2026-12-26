@@ -2,8 +2,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SubsetPermutation
 import Mathlib.Algebra.Ring.Int.Units
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Set.PowersetCard
 import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.RepresentationTheory.Irreducible
 
@@ -118,6 +118,23 @@ def signedSubsetRepresentation (k : ℕ) :
     signedSubsetRepresentation k g v I =
       subsetSign g.left I.1 * v ((subsetPermutation k g.right).symm I) := rfl
 
+/-- The image of the coordinate vector of a subset under a signed permutation. -/
+theorem signedSubset_basis [Fintype ι] [LinearOrder ι] (k : ℕ) (w : SignedPermutation ι)
+    (S : Set.powersetCard ι k) :
+    signedSubsetRepresentation k w (Pi.basisFun ℂ (Set.powersetCard ι k) S) =
+      subsetSign w.left (subsetPermutation k w.right S).val •
+        Pi.basisFun ℂ (Set.powersetCard ι k) (subsetPermutation k w.right S) := by
+  let p := subsetPermutation k w.right
+  funext U
+  change subsetSign w.left U.val * (Pi.basisFun ℂ (Set.powersetCard ι k) S) (p.symm U) =
+    subsetSign w.left (p S).val * (Pi.basisFun ℂ (Set.powersetCard ι k) (p S)) U
+  rw [Pi.basisFun_apply, Pi.basisFun_apply, Pi.single_apply, Pi.single_apply]
+  by_cases h : U = p S
+  · subst U
+    simp
+  · have hs : p.symm U ≠ S := fun he ↦ h ((p.apply_symm_apply U).symm.trans (congrArg p he))
+    simp [h, hs]
+
 private theorem subsetSign_single (i : ι) (I : Finset ι) :
     subsetSign (Pi.mulSingle i (-1 : ℤˣ)) I = if i ∈ I then -1 else 1 := by
   classical
@@ -165,7 +182,8 @@ def evenSignedPermutation : Subgroup (SignedPermutation ι) :=
   (totalCoordinateSign (ι := ι)).ker
 
 omit [Fintype ι] in
-private theorem subsetSign_sq (ε : ι → ℤˣ) (I : Finset ι) : subsetSign ε I ^ 2 = 1 := by
+/-- Each subset sign has order dividing two. -/
+theorem subsetSign_sq (ε : ι → ℤˣ) (I : Finset ι) : subsetSign ε I ^ 2 = 1 := by
   rw [pow_two, ← subsetSign_mul]
   have he : ε * ε = 1 := by
     funext i
@@ -223,78 +241,6 @@ private theorem subsetSign_even_separates (I J : Finset ι) (h : I ≠ J) (hc : 
       simp only [hj]
     rw [← heq]
     exact fun h' ↦ hneq (mul_right_cancel₀ (subsetSign_ne_zero _ _) h')
-
-/-- Two subset characters agree on all even sign changes precisely when the
-subsets are equal or complementary.
-
-Blueprint: unitary_shimura.signed_subset_representations
--/
-theorem forall_even_subsetSign_eq_iff (I J : Finset ι) :
-    (∀ ε : ι → ℤˣ, subsetSign ε Finset.univ = 1 → subsetSign ε I = subsetSign ε J) ↔
-      I = J ∨ Iᶜ = J := by
-  constructor
-  · intro h
-    by_contra! h'
-    obtain ⟨ε, he, hne⟩ := subsetSign_even_separates I J h'.1 h'.2
-    exact hne (h ε he)
-  · rintro (rfl | rfl) ε he
-    · rfl
-    · rw [subsetSign_compl_eq_total_mul, he, one_mul]
-
-omit [Fintype ι] in
-private theorem subsetSign_product_eq_one_iff (ε : ι → ℤˣ) (I J : Finset ι) :
-    subsetSign ε I * subsetSign ε J = 1 ↔ subsetSign ε I = subsetSign ε J := by
-  have h := subsetSign_sq ε J
-  rw [pow_two] at h
-  constructor
-  · intro h'
-    exact mul_right_cancel₀ (subsetSign_ne_zero ε J) (h'.trans h.symm)
-  · intro h'
-    rw [h', h]
-
-/-- In a tensor of coordinate wedge bases, the simultaneous even diagonal
-signs fix exactly the coefficients on equal or complementary subsets.
-
-Blueprint: unitary_shimura.signed_subset_representations
--/
-theorem evenDiagonalSign_fixed_iff {X : Type*} (I J : X → Finset ι) (v : X → ℂ) :
-    (∀ ε : ι → ℤˣ, subsetSign ε Finset.univ = 1 → ∀ x,
-      subsetSign ε (I x) * subsetSign ε (J x) * v x = v x) ↔
-      ∀ x, v x ≠ 0 → I x = J x ∨ (I x)ᶜ = J x := by
-  constructor
-  · intro h x hx
-    apply (forall_even_subsetSign_eq_iff (I x) (J x)).mp
-    intro ε hε
-    apply (subsetSign_product_eq_one_iff ε (I x) (J x)).mp
-    apply mul_right_cancel₀ hx
-    simpa using h ε hε x
-  · intro h ε hε x
-    by_cases hx : v x = 0
-    · simp [hx]
-    have he := (forall_even_subsetSign_eq_iff (I x) (J x)).mpr (h x hx) ε hε
-    rw [(subsetSign_product_eq_one_iff ε (I x) (J x)).mpr he, one_mul]
-
-omit [Fintype ι] in
-/-- With independent diagonal signs, fixed coefficients in a tensor of
-coordinate wedge bases are supported on the pairs of equal subsets.
-
-Blueprint: unitary_shimura.signed_subset_representations
--/
-theorem diagonalSign_fixed_iff {X : Type*} (I J : X → Finset ι) (v : X → ℂ) :
-    (∀ ε : ι → ℤˣ, ∀ x, subsetSign ε (I x) * subsetSign ε (J x) * v x = v x) ↔
-      ∀ x, v x ≠ 0 → I x = J x := by
-  constructor
-  · intro h x hx
-    by_contra hne
-    obtain ⟨ε, hε⟩ := subsetSign_separates (I x) (J x) hne
-    apply hε
-    apply (subsetSign_product_eq_one_iff ε (I x) (J x)).mp
-    apply mul_right_cancel₀ hx
-    simpa using h ε x
-  · intro h ε x
-    by_cases hx : v x = 0
-    · simp [hx]
-    rw [h x hx, ← pow_two, subsetSign_sq, one_mul]
 
 end EvenSigns
 

@@ -1,11 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Analysis.Complex.Basic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
 
 /-!
 # Irreducibility of external tensor products
@@ -138,76 +132,5 @@ theorem eq_bot_or_eq_top_of_tensor_invariant
     obtain ⟨b', hb'⟩ := exists_smul_eq_of_simpleModule (R := B) hj w
     have ht := hW b' _ (hV a' _ h₀)
     simpa [ha', hb'] using ht
-
-section JointActions
-
-attribute [local instance 100] LieRing.ofAssociativeRing
-
-variable {K H L M U : Type*} [Group K] [Group H]
-  [LieRing L] [LieRing M] [LieAlgebra ℂ L] [LieAlgebra ℂ M]
-  [AddCommGroup U] [Module ℂ U]
-
-private theorem preserves_submodule_of_adjoin {T : Type*} [AddCommGroup T] [Module ℂ T]
-    (S : Submodule ℂ T) (f : Module.End ℂ V →ₐ[ℂ] Module.End ℂ T)
-    {s : Set (Module.End ℂ V)} (hs : ∀ a ∈ s, ∀ x ∈ S, f a x ∈ S)
-    {a : Module.End ℂ V} (ha : a ∈ Algebra.adjoin ℂ s) : ∀ x ∈ S, f a x ∈ S := by
-  refine Algebra.adjoin_induction (p := fun b _ ↦ ∀ x ∈ S, f b x ∈ S) hs ?_ ?_ ?_ ha
-  · intro c x hx
-    rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
-    exact S.smul_mem c hx
-  · intro a b _ _ ha hb x hx
-    rw [map_add, LinearMap.add_apply]
-    exact S.add_mem (ha x hx) (hb x hx)
-  · intro a b _ _ ha hb x hx
-    rw [map_mul, Module.End.mul_apply]
-    exact ha _ (hb x hx)
-
-/-- An invariant complex subspace of the external tensor product of
-simple joint action modules is zero or the whole product if the first
-factor contains a compact type of multiplicity one.
-
-Blueprint: unitary_shimura.tensor_product_irreducibility
--/
-theorem eq_bot_or_eq_top_of_externalTensorProduct
-    (ρ : Representation ℂ K V) (π : Representation ℂ H W)
-    (σ : L →ₗ⁅ℂ⁆ Module.End ℂ V) (τ : M →ₗ⁅ℂ⁆ Module.End ℂ W)
-    [IsSimpleModule (jointActionAlgebra ρ σ) V] [IsSimpleModule (jointActionAlgebra π τ) W]
-    (μ : Representation ℂ K U) (i : μ.IntertwiningMap ρ) (hi : i ≠ 0)
-    (hm : Module.finrank ℂ (μ.IntertwiningMap ρ) = 1)
-    (S : Submodule ℂ (V ⊗[ℂ] W))
-    (hK : ∀ (k : K × H) x, x ∈ S →
-      Representation.tprod (ρ.comp (MonoidHom.fst K H)) (π.comp (MonoidHom.snd K H)) k x ∈ S)
-    (hL : ∀ (X : L × M) x, x ∈ S → tensorProductLieAction σ τ X x ∈ S) :
-    S = ⊥ ∨ S = ⊤ := by
-  have hEnd (f : Module.End (jointActionAlgebra ρ σ) V) : ∃ c : ℂ, ∀ v, f v = c • v := by
-    have hk := algebraActionRepresentation_jointActionCompactHom ρ σ
-    let j : μ.IntertwiningMap (algebraActionRepresentation (jointActionCompactHom ρ σ) V) :=
-      ⟨i.toLinearMap, fun k ↦ by rw [hk]; exact i.isIntertwining' k⟩
-    have hj : j ≠ 0 := fun h ↦ hi (DFunLike.ext _ _ fun u ↦ DFunLike.congr_fun h u)
-    have hjm : Module.finrank ℂ
-        (μ.IntertwiningMap (algebraActionRepresentation (jointActionCompactHom ρ σ) V)) = 1 := by
-      rw [hk]
-      exact hm
-    exact endomorphism_isScalar_of_multiplicity_one μ (jointActionCompactHom ρ σ) j hj hjm f
-  refine eq_bot_or_eq_top_of_tensor_invariant
-    (A := jointActionAlgebra ρ σ) (B := jointActionAlgebra π τ) hEnd S ?_ ?_
-  · rintro ⟨a, ha⟩ x hx
-    change (Module.End.rTensorAlgHom ℂ V W a) x ∈ S
-    apply preserves_submodule_of_adjoin S (Module.End.rTensorAlgHom ℂ V W) ?_ ha x hx
-    rintro _ (⟨k, rfl⟩ | ⟨X, rfl⟩) y hy
-    · change (ρ k).rTensor W y ∈ S
-      simpa [LinearMap.rTensor, MonoidHom.comp_apply, Module.End.one_eq_id] using hK (k, 1) y hy
-    · change (σ X).rTensor W y ∈ S
-      simpa [tensorProductLieAction] using hL (X, 0) y hy
-  · rintro ⟨a, ha⟩ x hx
-    change (Module.End.lTensorAlgHom ℂ W V a) x ∈ S
-    apply preserves_submodule_of_adjoin S (Module.End.lTensorAlgHom ℂ W V) ?_ ha x hx
-    rintro _ (⟨k, rfl⟩ | ⟨X, rfl⟩) y hy
-    · change (π k).lTensor V y ∈ S
-      simpa [LinearMap.lTensor, MonoidHom.comp_apply, Module.End.one_eq_id] using hK (1, k) y hy
-    · change (τ X).lTensor V y ∈ S
-      simpa [tensorProductLieAction] using hL (0, X) y hy
-
-end JointActions
 
 end Langlands.RealCoveringGroups

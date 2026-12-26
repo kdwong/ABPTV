@@ -17,63 +17,6 @@ variable {A B U V P Q : Type*}
     [DecidableEq A] [DecidableEq B] [DecidableEq U] [DecidableEq V]
     [DecidableEq P] [DecidableEq Q]
 
-/-- An active paired Cartan matrix extends to the ambient paired
-Cartan matrix whose complementary parameters are one on the
-diagonal and zero off the diagonal.
-
-Blueprint: unitary_shimura.orthogonal_rank_one_rotations
--/
-theorem orthogonalRootBlockCoordinates_extend_splitCartan
-    (p : A ⊕ U ≃ P) (q : B ⊕ V ≃ Q) (e : Q ↪ P) (k : B ↪ A)
-    (hpair : ∀ j, p (.inl (k j)) = e (q (.inl j))) (a b : B → ℝ) :
-    (Matrix.fromBlocks (orthogonalSplitCartanMatrix k a b) 0 0
-      (1 : Matrix (U ⊕ V) (U ⊕ V) ℝ)).submatrix
-        (orthogonalRootBlockCoordinates p q).symm (orthogonalRootBlockCoordinates p q).symm =
-    orthogonalSplitCartanMatrix e
-      (fun j ↦ Sum.elim a (fun _ ↦ 1) (q.symm j))
-      (fun j ↦ Sum.elim b (fun _ ↦ 0) (q.symm j)) := by
-  classical
-  let aQ (j : Q) := Sum.elim a (fun _ ↦ 1) (q.symm j)
-  let bQ (j : Q) := Sum.elim b (fun _ ↦ 0) (q.symm j)
-  let aP (i : P) := Sum.elim (Function.extend k a (fun _ ↦ 1)) (fun _ ↦ 1) (p.symm i)
-  have hext : Function.extend e aQ (fun _ ↦ 1) = aP := by
-    funext i
-    by_cases hi : ∃ j, e j = i
-    · obtain ⟨j, rfl⟩ := hi
-      rw [e.injective.extend_apply]
-      obtain ⟨j, rfl⟩ := q.surjective j
-      cases j with
-      | inl j =>
-        simp [aQ, aP, ← hpair j, k.injective.extend_apply]
-      | inr v =>
-        obtain ⟨i, hi⟩ := p.surjective (e (q (.inr v)))
-        rw [← hi]
-        cases i with
-        | inl i =>
-          have hik : ¬∃ j, k j = i := by
-            rintro ⟨j, rfl⟩
-            exact Sum.inl_ne_inr (q.injective (e.injective ((hpair j).symm.trans hi)))
-          simp [aQ, aP, Function.extend_apply' _ _ _ hik]
-        | inr u => simp [aQ, aP]
-    · rw [Function.extend_apply' _ _ _ hi]
-      obtain ⟨i, rfl⟩ := p.surjective i
-      cases i with
-      | inl i =>
-        have hik : ¬∃ j, k j = i := by
-          rintro ⟨j, rfl⟩
-          exact hi ⟨q (.inl j), (hpair j).symm⟩
-        simp [aP, Function.extend_apply' _ _ _ hik]
-      | inr u => simp [aP]
-  change _ = orthogonalSplitCartanMatrix e aQ bQ
-  rw [orthogonalSplitCartanMatrix_blocks k, orthogonalSplitCartanMatrix_blocks e, hext]
-  ext i j
-  obtain ⟨i, rfl⟩ := (Equiv.sumCongr p q).surjective i
-  obtain ⟨j, rfl⟩ := (Equiv.sumCongr p q).surjective j
-  rcases i with ((i | i) | (i | i)) <;> rcases j with ((j | j) | (j | j)) <;>
-    simp [orthogonalRootBlockCoordinates, Equiv.sumSumSumComm, Matrix.submatrix_apply,
-      Matrix.diagonal_apply, Matrix.one_apply, orthogonalProductSplitDiagonal,
-      aQ, bQ, aP, ← hpair, p.injective.eq_iff, q.injective.eq_iff]
-
 /-- When the pairing respects the active and complementary coordinates,
 the full Cartan matrix is the direct sum of the Cartan matrices on
 these two spaces.

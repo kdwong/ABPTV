@@ -150,19 +150,4 @@ theorem isCompl_cartan_sup_positiveRootSpaces_fixed_of_involutive
   rw [hUp]
   exact hcompl
 
-/-- The split Cartan and the positive root spaces for a regular Cartan element
-form a complement to the fixed subalgebra of the Cartan involution.
-
-Blueprint: unitary_shimura.smooth_cover_product_factors
--/
-theorem isCompl_cartan_sup_positiveRootSpaces_fixed
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (H : a) (hH : ∀ α : a.root, (α.1 : a → ℝ) H ≠ 0)
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hinv : ∀ x : L, θ (θ x) = x)
-    (ha : ∀ x : a, θ (x : L) = -(x : L)) :
-    IsCompl (a.toSubmodule ⊔ (⨆ α : {α : a.root // 0 < (α.1 : a → ℝ) H},
-      (rootSpace a (α.1.1 : a → ℝ)).toSubmodule)) (fixedLieSubalgebra θ).toSubmodule := by
-  exact isCompl_cartan_sup_positiveRootSpaces_fixed_of_involutive a H hH θ hinv ha
-
 end Langlands.RealCoveringGroups

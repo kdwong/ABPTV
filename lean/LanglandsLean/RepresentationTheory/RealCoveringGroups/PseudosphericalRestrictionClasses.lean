@@ -105,36 +105,6 @@ theorem intertwines_of_pseudospherical_rotation_endpoints
     pseudospherical_rotation_differential hW σ hσ _ (hs j) (h0 j) (hmul j) (hperiod j) (hσlevel j)]
   simp only [LinearMap.smul_apply, LinearMap.sub_apply, map_smul, map_sub, hends, hneg']
 
-/-- Smooth compact actions of level at most one half on the same
-carrier coincide if they have the same Cartan restriction and the
-Cartan contains the half-turns of the generating rotations.
-
-Blueprint: unitary_shimura.pseudospherical_restriction_classes
--/
-theorem eq_of_pseudospherical_compact_restriction_eq_of_rotations
-    {M J : Type*} [Group M] (i : M →* K) (hV : Module.Finite ℂ V)
-    (ρ σ : Representation ℂ K V)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hσ : IsSmoothFiniteRepresentation (I := I) hV σ)
-    (rot : J → ℝ → K)
-    (hs : ∀ j, ContMDiff 𝓘(ℝ, ℝ) I ∞ (rot j)) (h₀ : ∀ j, rot j 0 = 1)
-    (hmul : ∀ j s t, rot j (s + t) = rot j s * rot j t)
-    (hper : ∀ j, rot j (4 * Real.pi) = 1)
-    (hgen : Subgroup.closure (Set.range fun p : J × ℝ ↦ rot p.1 p.2) = ⊤)
-    (hρlevel : HasRepresentationLevelAtMost hV ρ hρ
-      (fun j ↦ rootCompactGenerator (I := I) (rot j) (h₀ j)) (1 / 2))
-    (hσlevel : HasRepresentationLevelAtMost hV σ hσ
-      (fun j ↦ rootCompactGenerator (I := I) (rot j) (h₀ j)) (1 / 2))
-    (m : J → M) (hm : ∀ j, i (m j) = rot j Real.pi) (hres : ρ.comp i = σ.comp i) : ρ = σ := by
-  have hend (j : J) (v : V) : (LinearMap.id : V →ₗ[ℂ] V) (ρ (rot j Real.pi) v) =
-      σ (rot j Real.pi) ((LinearMap.id : V →ₗ[ℂ] V) v) := by
-    rw [← hm j]
-    exact DFunLike.congr_fun (DFunLike.congr_fun hres (m j)) v
-  apply MonoidHom.ext
-  intro k
-  exact LinearMap.ext (intertwines_of_pseudospherical_rotation_endpoints hV hV ρ σ hρ hσ rot
-    hs h₀ hmul hper hρlevel.2 hσlevel.2 hgen LinearMap.id hend k)
-
 end Rotations
 
 section Normalized
@@ -159,9 +129,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]

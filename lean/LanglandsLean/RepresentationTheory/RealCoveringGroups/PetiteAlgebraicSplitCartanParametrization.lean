@@ -1,14 +1,9 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalG2Bracket
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalRootFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassStatement
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-import Mathlib.Algebra.Lie.Weights.IsSimple
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerExtension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringNormalizerQuarterGeneration
 
 /-! # Petite extensions on the original compact covering group -/
@@ -21,32 +16,19 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev originalPetiteOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev originalPetiteGrpObj := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev originalPetiteTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev originalPetiteSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev originalPetiteCharts := fun Y ↦ @RealGroupPoints.charts Y
-abbrev originalPetiteLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev originalPetiteT2 := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] originalPetiteOver originalPetiteGrpObj originalPetiteTopology
-  originalPetiteSmooth originalPetiteCharts originalPetiteLieGroup originalPetiteT2
-local instance originalPetiteRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-local instance originalPetiteAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 variable (P : Subobject G)
 local notation "T[" p "]" => (p : Grp (Over (Spec R)))
 local notation "𝔤[" g "]" => GroupLieAlgebra (Chart g) (S ⟶ Grp.X g)
-local instance originalPetiteFinite : FiniteDimensional ℝ 𝔤[G] :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [GeometricallyConnected (G.X.left ↘ Spec R)]
   (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
@@ -72,11 +54,7 @@ local notation "Mc" => C.preimage M
 local notation "N" => (Kc ⊓ Subgroup.normalizer (Ac : Set E))
 local notation "D" => Subgroup.subgroupOf Ac N
 
-local instance originalPetiteRealModule {H : Type*} [Group H] (V : FDRep ℂ H) : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-local instance originalPetiteScalarTower {H : Type*} [Group H] (V : FDRep ℂ H) : IsScalarTower ℝ ℂ V :=
-  IsScalarTower.restrictScalars ℝ ℂ V
-
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 section SplitCartan
 
 variable [IsKilling ℝ 𝔤[G]] [LieAlgebra.IsSimple ℝ 𝔤[G]]
@@ -335,7 +313,7 @@ theorem exists_petite_parametrization_on_splitCartan_with_cartan_data
           hρi b f hf hdf hAcomm δ.ρ hδ hcartan (inferInstance : Module.Finite ℂ δ)
           (Module.finBasis ℂ δ).equivFun hM
       exact ⟨mu₀, hs₀, hres, hlev₀⟩
-    exact genuinePetiteCompactParametrization_of_normalizedRootFamily (IG := Chart G) (IA := IA) (IK := IK) hR hp hi hcartan hneg ρ hρ hρi
+    exact exists_genuine_petite_compact_type_equiv (IG := Chart G) (IA := IA) (IK := IK) hR hp hi hcartan hneg ρ hρ hρi
       f hf hdf form hlen b hZ q hq' hqgen w hw' hHalf
 
 end SplitCartan

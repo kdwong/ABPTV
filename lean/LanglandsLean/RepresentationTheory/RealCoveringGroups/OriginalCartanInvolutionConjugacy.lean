@@ -21,18 +21,15 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-
-local instance originalCartanConjugacyFiniteDimension
-    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in
 /-- An ambient exponential intertwines the two involutions on the Killing ideal and
-fixes the fixed space of their product pointwise. -/
+fixes the fixed space of their product pointwise.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
 theorem exists_cartan_conjugator_fixing_product
     {E H G A : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -172,39 +169,5 @@ theorem exists_cartan_conjugator_fixing_product
     change θ₁ (θ₂ Z) = (1 : ℝ) • Z
     simpa only [one_smul] using hZ
   simpa only [Real.log_one, zero_div, Real.exp_zero, one_smul] using hC 1 Z he
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 4000000 in
-/-- Two original Cartan involutions on the original Killing ideal are
-intertwined by the actual adjoint action of an original ambient
-exponential. The ambient realization is only required to have
-injective actual differential.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem exists_original_inner_conjugates_cartanInvolutions_on_ideal
-    {E H G A : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H]
-    (I : ModelWithCorners ℝ E H)
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
-    [BoundarylessManifold I G] [T2Space G]
-    [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
-    (ρ : G →* Aˣ) (hρ : ContMDiff I 𝓘(ℝ, A) ∞ ρ)
-    (hρd : Function.Injective (LieGroups.homLieDifferential (I := I) (J := 𝓘(ℝ, A)) ρ))
-    (Q : LieIdeal ℝ (GroupLieAlgebra I G)) [LieAlgebra.IsKilling ℝ Q]
-    (θ₁ θ₂ : Q ≃ₗ⁅ℝ⁆ Q)
-    (hθ₁ : IsCartanInvolution θ₁) (hθ₂ : IsCartanInvolution θ₂) :
-    let : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
-    ∃ (Y : Q) (S : Q ≃ₗ⁅ℝ⁆ Q),
-      lieGroupExp (I := I) (Y : GroupLieAlgebra I G) ∈
-        Subgroup.connectedComponentOfOne G ∧
-      (∀ Z : Q, (S Z : GroupLieAlgebra I G) =
-        LieGroups.lieAdjoint (I := I)
-          (lieGroupExp (I := I) (Y : GroupLieAlgebra I G)) (Z : GroupLieAlgebra I G)) ∧
-      ∀ Z : Q, S (θ₂ Z) = θ₁ (S Z) := by
-  obtain ⟨Y, S, hY, hS, hθ, _⟩ :=
-    exists_cartan_conjugator_fixing_product I ρ hρ hρd Q θ₁ θ₂ hθ₁ hθ₂
-  exact ⟨Y, S, hY, hS, hθ⟩
 
 end Langlands.RealCoveringGroups

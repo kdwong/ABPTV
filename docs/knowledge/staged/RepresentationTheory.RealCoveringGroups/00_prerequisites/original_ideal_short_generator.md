@@ -12,6 +12,12 @@ uses:
   - unitary_shimura.original_ideal_weyl_transport
   - unitary_shimura.compact_short_coroot_of_cayley
   - root_data.cartan_root_pairing_transport
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealShortGenerator
+  declarations:
+    - Langlands.RealCoveringGroups.compact_ideal_short_generator_coroot_correspondence
 verification: {}
 ---
 
@@ -47,5 +53,3 @@ the prescribed fundamental Cartan. Root-pairing transport preserves the
 compact sign, coroot, and canonical length. Multiplication of these three
 original compact elements proves the required identity. Transport of any
 longer root proves strict shortness at the prescribed Cartan. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

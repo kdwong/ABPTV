@@ -31,7 +31,6 @@ lean:
   - Langlands.RealCoveringGroups.typeAInverseTranspose
   - Langlands.RealCoveringGroups.typeAInverseTranspose_fixed_iff
   - Langlands.RealCoveringGroups.contMDiff_typeAInverseTranspose
-  - Langlands.RealCoveringGroups.contMDiff_typeAInverseTranspose_symm
   - Langlands.RealCoveringGroups.typeACofactorInverseTranspose_mfderiv_matrix
 verification:
   alignment: pending

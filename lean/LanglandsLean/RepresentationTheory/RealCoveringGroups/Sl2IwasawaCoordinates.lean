@@ -48,12 +48,12 @@ Blueprint: unitary_shimura.sl2_iwasawa_coordinates
 def sl2Unipotent (x : ℝ) : RealCoveringGroup.RealSL 2 :=
   Matrix.SpecialLinearGroup.transvection (i := (0 : Fin 2)) (j := 1) (by decide) x
 
-private theorem diagonal_coe (t : ℝ) :
+theorem sl2Diagonal_matrix (t : ℝ) :
     (sl2Diagonal t : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.exp t, 0; 0, Real.exp (-t)] := by
   rw [sl2Diagonal, Matrix.SpecialLinearGroup.diag2_coe']
   simp [Real.exp_neg]
 
-private theorem unipotent_coe (x : ℝ) :
+theorem sl2Unipotent_matrix (x : ℝ) :
     (sl2Unipotent x : Matrix (Fin 2) (Fin 2) ℝ) = !![1, x; 0, 1] := by
   rw [sl2Unipotent, Matrix.SpecialLinearGroup.transvection_coe]
   ext i j
@@ -82,7 +82,7 @@ Blueprint: unitary_shimura.sl2_iwasawa_coordinates
 -/
 @[simp] theorem sl2Diagonal_zero : sl2Diagonal 0 = 1 := by
   apply Subtype.ext
-  rw [diagonal_coe]
+  rw [sl2Diagonal_matrix]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -110,7 +110,7 @@ Blueprint: unitary_shimura.sl2_iwasawa_coordinates
 theorem continuous_sl2Diagonal : Continuous sl2Diagonal := by
   apply continuous_induced_rng.mpr
   change Continuous (fun t : ℝ ↦ (sl2Diagonal t : Matrix (Fin 2) (Fin 2) ℝ))
-  simp_rw [diagonal_coe]
+  simp_rw [sl2Diagonal_matrix]
   fun_prop
 
 /-- The upper unipotent map is continuous in the original matrix topology.
@@ -120,10 +120,10 @@ Blueprint: unitary_shimura.sl2_iwasawa_coordinates
 theorem continuous_sl2Unipotent : Continuous sl2Unipotent := by
   apply continuous_induced_rng.mpr
   change Continuous (fun x : ℝ ↦ (sl2Unipotent x : Matrix (Fin 2) (Fin 2) ℝ))
-  simp_rw [unipotent_coe]
+  simp_rw [sl2Unipotent_matrix]
   fun_prop
 
-private theorem first_column_sq_pos (g : RealCoveringGroup.RealSL 2) :
+theorem sl2_first_column_sq_pos (g : RealCoveringGroup.RealSL 2) :
     0 < (g 0 0) ^ 2 + (g 1 0) ^ 2 := by
   have hd := g.property
   rw [Matrix.det_fin_two] at hd
@@ -144,7 +144,7 @@ def sl2IwasawaRadius (g : RealCoveringGroup.RealSL 2) : ℝ :=
 Blueprint: unitary_shimura.sl2_iwasawa_coordinates
 -/
 theorem sl2IwasawaRadius_pos (g : RealCoveringGroup.RealSL 2) : 0 < sl2IwasawaRadius g :=
-  Real.sqrt_pos.mpr (first_column_sq_pos g)
+  Real.sqrt_pos.mpr (sl2_first_column_sq_pos g)
 
 /-- The Iwasawa circle coordinate is `a/r - i c/r` for the actual first
 column `[a,c]` and its positive radius `r`.
@@ -158,7 +158,7 @@ def sl2IwasawaAngle (g : RealCoveringGroup.RealSL 2) : Circle :=
     rw [Complex.norm_def]
     have hr0 := (sl2IwasawaRadius_pos g).ne'
     have hr2 : sl2IwasawaRadius g ^ 2 = (g 0 0) ^ 2 + (g 1 0) ^ 2 :=
-      Real.sq_sqrt (le_of_lt (first_column_sq_pos g))
+      Real.sq_sqrt (le_of_lt (sl2_first_column_sq_pos g))
     have hn : (g 0 0 / sl2IwasawaRadius g) ^ 2 + (g 1 0 / sl2IwasawaRadius g) ^ 2 = 1 := by
       field_simp [hr0]
       nlinarith [hr2]
@@ -219,7 +219,7 @@ theorem continuous_sl2IwasawaUnipotentParameter : Continuous sl2IwasawaUnipotent
   exact ((continuous_entry 0 0).mul (continuous_entry 0 1) |>.add
     ((continuous_entry 1 0).mul (continuous_entry 1 1))).div
     (((continuous_entry 0 0).pow 2).add ((continuous_entry 1 0).pow 2))
-    (fun g ↦ (first_column_sq_pos g).ne')
+    (fun g ↦ (sl2_first_column_sq_pos g).ne')
 
 /-- The radius coordinate of the identity is one.
 
@@ -266,8 +266,8 @@ theorem sl2_iwasawa_decomposition (g : RealCoveringGroup.RealSL 2) :
   let x := sl2IwasawaUnipotentParameter g
   have hr : 0 < r := sl2IwasawaRadius_pos g
   have hr0 : r ≠ 0 := hr.ne'
-  have hD0 : D ≠ 0 := (first_column_sq_pos g).ne'
-  have hr2 : r * r = D := Real.mul_self_sqrt (le_of_lt (first_column_sq_pos g))
+  have hD0 : D ≠ 0 := (sl2_first_column_sq_pos g).ne'
+  have hr2 : r * r = D := Real.mul_self_sqrt (le_of_lt (sl2_first_column_sq_pos g))
   have hd : a * d - b * c = 1 := by
     simpa only [Matrix.det_fin_two] using g.property
   have hb : a * x - c / D = b := by
@@ -293,7 +293,7 @@ theorem sl2_iwasawa_decomposition (g : RealCoveringGroup.RealSL 2) :
   have hzre : (sl2IwasawaAngle g : ℂ).re = a / r := by simp [sl2IwasawaAngle, a, r]
   have hzim : (sl2IwasawaAngle g : ℂ).im = -c / r := by simp [sl2IwasawaAngle, c, r, neg_div]
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_mul, diagonal_coe, unipotent_coe]
+  simp only [Matrix.SpecialLinearGroup.coe_mul, sl2Diagonal_matrix, sl2Unipotent_matrix]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [sl2CircleRotation, Matrix.mul_apply, Fin.sum_univ_two, hzre, hzim,

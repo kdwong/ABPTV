@@ -40,8 +40,6 @@ lean:
   - Langlands.RealCoveringGroups.hasCompactTypeLevelAtMost_mk
   - Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost.mono
   - Langlands.RealCoveringGroups.hasCompactTypeLevelAtMost_iff_of_sign
-  - Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost.one_of_half
-  - Langlands.RealCoveringGroups.HasCompactTypeLevelAtMost.two_of_one
 ---
 
 # Spectral level of compact types
@@ -68,7 +66,8 @@ $\mu$ along $\gamma$ coincide. Their imaginary differentials and
 hence their eigenvalues agree. Apply the ambient bound for each
 retained rotation. $\square$
 
-The ABPTV bounds $1/2$, $1$, and $2$ apply to the normalized
+By monotonicity the bound $1/2$ implies the bound $1$, which implies
+the bound $2$. These three bounds apply to the normalized
 root-rotation family in the pseudospherical-type definition.
 
 

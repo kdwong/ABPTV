@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerCorrespondence
-import Mathlib.RepresentationTheory.FDRep
-import Mathlib.RingTheory.Artinian.Module
 
 /-! # Finite-dimensional irreducible representations of a product
 

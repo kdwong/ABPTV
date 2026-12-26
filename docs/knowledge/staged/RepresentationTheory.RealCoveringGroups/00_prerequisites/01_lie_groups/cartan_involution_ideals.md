@@ -9,6 +9,16 @@ topics:
 uses:
   - unitary_shimura.cartan_involutions
   - unitary_shimura.semisimple_root_normalization
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionIdeals
+  declarations:
+    - Langlands.RealCoveringGroups.killingForm_eq_zero_of_disjoint_ideals
+    - Langlands.RealCoveringGroups.cartanInvolution_mem_ideal_iff_of_isAtom
+    - Langlands.RealCoveringGroups.cartanInvolution_mem_ideal_iff
+    - Langlands.RealCoveringGroups.isKilling_ideal
+    - Langlands.RealCoveringGroups.exists_cartanInvolution_ideal
 verification: {}
 ---
 
@@ -46,6 +56,3 @@ simple ideals, so every ideal is preserved. The restriction is involutive.
 The intrinsic Killing form of an ideal is the restriction of \(B\),
 and the restricted twisted form is therefore positive definite. This
 proves the final assertion. \(\square\)
-
-**Formal proof status.** Draft only. Verification remains deferred until
-the remaining sources, including the original final theorem, are written.

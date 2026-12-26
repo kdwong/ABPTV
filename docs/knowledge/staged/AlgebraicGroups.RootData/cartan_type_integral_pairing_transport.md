@@ -8,6 +8,12 @@ topics:
   - AlgebraicGroups.RootData
 uses:
   - root_data.irreducible_root_system_classification
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.CartanTypeIntegralPairingTransport
+  declarations:
+    - Langlands.RootData.exists_base_hasCartanType_of_pairingIn_eq
 verification: {}
 ---
 
@@ -47,5 +53,3 @@ argument with roots and coroots interchanged gives the coroot assertion.
 These are exactly the defining properties of a base. The Cartan-matrix
 and Cartan-type assertions now follow from the given pairing identities.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

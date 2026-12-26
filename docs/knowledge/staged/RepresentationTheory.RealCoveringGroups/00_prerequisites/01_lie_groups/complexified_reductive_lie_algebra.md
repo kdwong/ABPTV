@@ -10,6 +10,13 @@ uses:
   - unitary_shimura.compact_lie_central_radical
   - unitary_shimura.semisimple_root_normalization
   - unitary_shimura.compact_cartan_pullback
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedReductiveLieAlgebra
+  declarations:
+    - Langlands.RealCoveringGroups.hasCentralRadical_complexification
+    - Langlands.RealCoveringGroups.hasCentralRadical_complexification_of_fixed_image
 verification: {}
 ---
 

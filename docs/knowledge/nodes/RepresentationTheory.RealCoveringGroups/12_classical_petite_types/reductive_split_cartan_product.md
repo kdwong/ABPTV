@@ -23,39 +23,32 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveSplitCartanProduct
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductivePetiteReferenceCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCenterSphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSimpleMatrixCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteRootPairingEquiv
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceProductFaithfulMatrix
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceProductCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.FaithfulLieHomLift
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixReferenceIntegration
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothVectorCharacterUniqueness
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixReferenceCompact
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalReferenceIntegration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticReferenceIntegration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceRootRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalReferenceCartan
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCReferenceSphericalPetite
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceRootRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDReferenceSphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBReferenceSphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAReferenceSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCReferenceSphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceProductRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceProductClassification
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimplePetiteReference
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSimplePetiteReference
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSimplePetiteReference
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductivePetiteReferenceCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleReferenceRootFamily
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactIdentityReference
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalReferenceFamily
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactIdentityReference
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteIdentity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteClassification
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixKilling
   declarations:
   - Langlands.RealCoveringGroups.exists_reductiveLieEquiv_center_derived_of_splitCartan
-  - Langlands.RealCoveringGroups.exists_semisimpleLieEquiv_prod_of_splitCartan
   - Langlands.RealCoveringGroups.exists_splitCenter_sphericalPetiteComparison
   - Langlands.RealCoveringGroups.isKilling_typeDMatrix
   - Langlands.RealCoveringGroups.exists_lieEquiv_typeA_map_cartan_of_hasCartanType
@@ -69,9 +62,8 @@ lean:
   - Langlands.RealCoveringGroups.groupLieAlgebraProdEquiv
   - Langlands.RealCoveringGroups.homLieDifferential_prodCongr
   - Langlands.RealCoveringGroups.cartanFixedSubgroup_prodCongr
-  - Langlands.RealCoveringGroups.exists_referenceProduct_compactLieStructure
   - Langlands.RealCoveringGroups.centralizer_exponentialSubgroup_prod
-  - Langlands.RealCoveringGroups.isLieAbelian_splitCenter
+  - Langlands.RealCoveringGroups.realVectorGroup_isLieAbelian
   - Langlands.RealCoveringGroups.exists_smoothHom_lift_of_injective
   - Langlands.RealCoveringGroups.exists_matrixReferenceIntegration
   - Langlands.RealCoveringGroups.exists_referenceCompact_lieStructure
@@ -319,7 +311,7 @@ spherical assertions. It identifies the specified quarter-turn
 representatives through their common lifted curves. $\square$
 
 **Lemma 10.9.** Let $G$ be a classical split linear group in the
-setting of Definition 4.1. For the actual compact normalizer quotient,
+setting of [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3). For the actual compact normalizer quotient,
 choose the Weyl identification assigning to each prescribed quarter
 turn the reflection of its root. For every pseudospherical character
 $\delta$ of $M$, the classes in $\Sigma_W(G,\delta)$ are precisely the
@@ -728,3 +720,5 @@ The Cartan of the product is the inverse image of $A$. Projection
 takes each rotation and its tangent to the prescribed rotation and
 tangent in $K$. The comparison along a central image gives the
 assertion and identifies the representative classes. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/reductive_split_cartan_product.md) includes supplementary proofs for this entry.

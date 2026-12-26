@@ -25,7 +25,7 @@ local notation "𝔟" => typeB ι ℝ
 attribute [local instance] LieRing.ofAssociativeRing
 
 private def typeBMatrixOppositeEquiv : J ≃ J :=
-  typeBMatrixOpposite_involutive.toPerm typeBMatrixOpposite
+  Function.Involutive.toPerm typeBMatrixOpposite typeBMatrixOpposite_opposite
 
 private def typeBMatrixOppositeLieEquiv : Mat ≃ₗ⁅ℝ⁆ Mat :=
   Matrix.reindexLieEquiv typeBMatrixOppositeEquiv
@@ -76,8 +76,9 @@ theorem typeBMatrixInvolution_apply_diagonal (X : typeBDiagonalCartan (ι := ι)
   have hd (h : ι → ℝ) (k : J) :
       typeBDiagonalCoordinate h (typeBMatrixOpposite k) = -typeBDiagonalCoordinate h k := by
     rcases k with u | k | k <;> simp [typeBDiagonalCoordinate, typeBMatrixOpposite]
+  have ho : Function.Involutive (@typeBMatrixOpposite ι) := typeBMatrixOpposite_opposite
   simp only [typeBMatrixOppositeLieEquiv_apply, Matrix.neg_apply, Matrix.diagonal_apply,
-    typeBMatrixOpposite_involutive.injective.eq_iff, hd]
+    ho.injective.eq_iff, hd]
   split <;> simp
 
 private def typeBMatrixScale (i : J) : ℝ := Real.sqrt (typeBMatrixWeight i)

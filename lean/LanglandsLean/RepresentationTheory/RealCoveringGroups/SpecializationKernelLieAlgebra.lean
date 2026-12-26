@@ -1,11 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationScheme
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationKernelGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
-import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.LinearAlgebra.RootSystem.Base
 
 /-!
 # The Lie algebras of the specialization splitting
@@ -28,35 +26,22 @@ local notation "S" => Spec RR
 local notation "pt" => specOver ℝ ℝ
 local notation "Dpt" => specOver ℝ (DualNumber ℝ)
 
-abbrev kernelOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev kernelGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev kernelTopology := fun Q ↦ @RealGroupPoints.topology Q
-attribute [local instance] kernelOver kernelGrpObj kernelTopology
-local instance kernelSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth
 
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-abbrev kernelCharts := fun Q ↦ @RealGroupPoints.charts Q
-abbrev kernelLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
-abbrev kernelT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] kernelCharts kernelLieGroup kernelT2
-local instance kernelMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-local instance kernelFiniteDimensional (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
-  inferInstanceAs (FiniteDimensional ℝ (Model Q))
-
-private abbrev rmap {H G : Grp (Over S)} (f : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
+attribute [local instance] originalCompactComponentsCharted originalCompactComponentsLieGroup originalCompactComponentsT2
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem kernel_realTangent_natural {K G : Grp (Over S)}
     [IsAffine K.X.left] [Smooth K.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
     (i : K ⟶ G) (v : Tangent K) :
     (realPointTangent G.X.left (1 : pt ⟶ G.X)
-      (LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap i) v)).val =
+      (LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom i) v)).val =
       (realPointTangent K.X.left (1 : pt ⟶ K.X) v).val ≫ i.hom.hom := by
   let f := i.hom.hom.left
   let : f.IsOver S := ⟨i.hom.hom.w⟩
@@ -73,7 +58,7 @@ private theorem mem_differential_range_iff_tangent_factor {K G : Grp (Over S)}
     [IsAffine K.X.left] [Smooth K.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
     (i : K ⟶ G) [Mono i.hom.hom] (X : Tangent G) :
     X ∈ (LieGroups.homLieDifferential (I := Chart K) (J := Chart G)
-      (rmap i)).toLinearMap.range ↔
+      (realGroupHom i)).toLinearMap.range ↔
       ∃ y : Dpt ⟶ K.X, y ≫ i.hom.hom = (realPointTangent G.X.left (1 : pt ⟶ G.X) X).val := by
   constructor
   · rintro ⟨v, rfl⟩
@@ -138,7 +123,7 @@ theorem mem_specializationKernel_realDifferential_range_iff
     let D := (LieGroups.unitsLieAlgebraEquiv (A := M)).toLinearEquiv.toLinearMap.comp
       (LieGroups.homLieDifferential (I := Chart G) (J := 𝓘(ℝ, M)) ρ).toLinearMap
     X ∈ (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S))) (J := Chart G)
-      (rmap (U.arrow ≫ P.arrow))).toLinearMap.range ↔
+      (realGroupHom (U.arrow ≫ P.arrow))).toLinearMap.range ↔
       ∀ i k, m i ≤ m k → D X i k = 0 := by
   let M := Matrix (Fin n) (Fin n) ℝ
   let : CompleteSpace M := FiniteDimensional.complete ℝ M
@@ -239,7 +224,7 @@ theorem specializationKernel_realDifferential_range_eq_iSup_positiveRootSpace
     [IsAffine (U : Grp (Over S)).X.left] [Smooth (U : Grp (Over S)).X.hom]
     (hU : U = equalizerSubobject r (0 : (P : Grp (Over S)) ⟶ (P : Grp (Over S)))) :
     (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S))) (J := Chart G)
-      (rmap (U.arrow ≫ P.arrow))).toLinearMap.range =
+      (realGroupHom (U.arrow ≫ P.arrow))).toLinearMap.range =
       ⨆ α : {α : a.root // 0 < (ν (LieAlgebra.IsKilling.coroot α.1)).im},
         (LieAlgebra.rootSpace a α.1.1).toSubmodule := by
   let H : Tangent G := imaginaryParameterElement a ν
@@ -296,9 +281,9 @@ theorem mem_equalizer_realDifferential_range_iff
     (X : Tangent K) :
     let E := equalizerSubobject f g
     X ∈ (LieGroups.homLieDifferential (I := Chart (E : Grp (Over S))) (J := Chart K)
-      (rmap E.arrow)).toLinearMap.range ↔
-      LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap f) X =
-      LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap g) X := by
+      (realGroupHom E.arrow)).toLinearMap.range ↔
+      LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom f) X =
+      LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom g) X := by
   let E := equalizerSubobject f g
   let : Mono E.arrow.hom.hom := inferInstanceAs (Mono ((Grp.forget (Over S)).map E.arrow))
   dsimp only
@@ -326,9 +311,9 @@ theorem algebraicCentralizer_realDifferential_range_eq_imaginaryParameterCentral
       (lieGroupExp (I := Chart G) (imaginaryParameterElement a ν : Tangent G)))
     (hpts : subgroupSchemePoints G L pt = imaginaryParameterGroupCentralizer a ν) :
     (LieGroups.homLieDifferential (I := Chart (L : Grp (Over S))) (J := Chart G)
-      (rmap L.arrow)).toLinearMap.range = (imaginaryParameterCentralizer a ν).toSubmodule := by
+      (realGroupHom L.arrow)).toLinearMap.range = (imaginaryParameterCentralizer a ν).toSubmodule := by
   let H := (L : Grp (Over S))
-  let i := rmap L.arrow
+  let i := realGroupHom L.arrow
   let d := LieGroups.homLieDifferential (I := Chart H) (J := Chart G) i
   let j := L.arrow.hom.hom.left
   let : j.IsOver S := ⟨L.arrow.hom.hom.w⟩
@@ -361,17 +346,17 @@ theorem algebraicCentralizer_realDifferential_range_eq_imaginaryParameterCentral
       rw [Subgroup.mem_centralizer_iff]
       rintro _ ⟨t, rfl⟩
       have hc := commute_lieGroupExp_of_lie_eq_zero_of_faithful ρ hρ hρi Z (t • X)
-        (by rw [lie_smul, hbr, smul_zero])
+        ((lie_smul t Z X).trans ((congrArg (t • ·) hbr).trans (smul_zero t)))
       exact hc.eq.symm
     have hfix := (mem_centralizer_exp_line_iff (I := Chart G) X z).mp hz
     let c : G ⟶ G := (conjugationIsoByRealPoint G.X.left z).hom
     change L = equalizerSubobject c (𝟙 G) at hL
     subst L
     apply (mem_equalizer_realDifferential_range_iff c (𝟙 G) X).mpr
-    have hc : rmap c = (MulAut.conj z).toMonoidHom := by
+    have hc : realGroupHom c = (MulAut.conj z).toMonoidHom := by
       apply MonoidHom.ext
       exact realPoint_comp_conjugationByRealPoint G.X.left z
-    have hid : rmap (𝟙 G) = MonoidHom.id _ := by
+    have hid : realGroupHom (𝟙 G) = MonoidHom.id _ := by
       apply MonoidHom.ext
       intro x
       change x ≫ 𝟙 G.X = x
@@ -382,26 +367,18 @@ theorem algebraicCentralizer_realDifferential_range_eq_imaginaryParameterCentral
     rw [mfderiv_id]
     exact hfix
 
-
-private theorem rmap_comp {K L G : Grp (Over S)} (f : K ⟶ L) (g : L ⟶ G) :
-    rmap (f ≫ g) = (rmap g).comp (rmap f) := by
-  apply MonoidHom.ext
-  intro x
-  change x ≫ (f ≫ g).hom.hom = (x ≫ f.hom.hom) ≫ g.hom.hom
-  rw [Grp.comp_hom_hom, Category.assoc]
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem rmap_differential_comp {K L G : Grp (Over S)}
     [IsAffine K.X.left] [Smooth K.X.hom] [IsAffine L.X.left] [Smooth L.X.hom]
     [IsAffine G.X.left] [Smooth G.X.hom]
     (f : K ⟶ L) (g : L ⟶ G) (X : Tangent K) :
-    LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap (f ≫ g)) X =
-      LieGroups.homLieDifferential (I := Chart L) (J := Chart G) (rmap g)
-        (LieGroups.homLieDifferential (I := Chart K) (J := Chart L) (rmap f) X) := by
-  rw [rmap_comp]
+    LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom (f ≫ g)) X =
+      LieGroups.homLieDifferential (I := Chart L) (J := Chart G) (realGroupHom g)
+        (LieGroups.homLieDifferential (I := Chart K) (J := Chart L) (realGroupHom f) X) := by
+  rw [← realGroupHom_comp]
   exact congrArg (fun D : Model K →L[ℝ] Model G ↦ D X)
     (LieGroups.homLieDifferential_comp (I := Chart K) (J := Chart L) (L := Chart G)
-      (rmap f) (rmap g) (realGroupHom_smooth f) (realGroupHom_smooth g))
+      (realGroupHom f) (realGroupHom g) (realGroupHom_smooth f) (realGroupHom_smooth g))
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
@@ -417,37 +394,37 @@ theorem specialization_realDifferential_range_eq_sup
     (U : Subobject K) (hU : U = equalizerSubobject (p ≫ s) (0 : K ⟶ K))
     [IsAffine (U : Grp (Over S)).X.left] [Smooth (U : Grp (Over S)).X.hom] :
     (LieGroups.homLieDifferential (I := Chart K) (J := Chart G)
-      (rmap i)).toLinearMap.range =
+      (realGroupHom i)).toLinearMap.range =
     (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S))) (J := Chart G)
-      (rmap (U.arrow ≫ i))).toLinearMap.range ⊔
+      (realGroupHom (U.arrow ≫ i))).toLinearMap.range ⊔
     (LieGroups.homLieDifferential (I := Chart L) (J := Chart G)
-      (rmap (s ≫ i))).toLinearMap.range := by
+      (realGroupHom (s ≫ i))).toLinearMap.range := by
   subst U
   let U := equalizerSubobject (p ≫ s) (0 : K ⟶ K)
-  let d := LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap i)
-  let dp := LieGroups.homLieDifferential (I := Chart K) (J := Chart L) (rmap p)
-  let ds := LieGroups.homLieDifferential (I := Chart L) (J := Chart K) (rmap s)
+  let d := LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom i)
+  let dp := LieGroups.homLieDifferential (I := Chart K) (J := Chart L) (realGroupHom p)
+  let ds := LieGroups.homLieDifferential (I := Chart L) (J := Chart K) (realGroupHom s)
   let du := LieGroups.homLieDifferential (I := Chart (U : Grp (Over S))) (J := Chart K)
-    (rmap U.arrow)
+    (realGroupHom U.arrow)
   have hret (y : Tangent L) : dp (ds y) = y := by
     have h := (rmap_differential_comp s p y).symm
     rw [hsp] at h
-    have hid : (rmap (𝟙 L) : (pt ⟶ L.X) → (pt ⟶ L.X)) = id := by
+    have hid : (realGroupHom (𝟙 L) : (pt ⟶ L.X) → (pt ⟶ L.X)) = id := by
       funext x
       change x ≫ 𝟙 L.X = x
       exact Category.comp_id _
-    change dp (ds y) = mfderiv (Chart L) (Chart L) (rmap (𝟙 L)) 1 y at h
+    change dp (ds y) = mfderiv (Chart L) (Chart L) (realGroupHom (𝟙 L)) 1 y at h
     rw [hid, mfderiv_id] at h
     exact h
   have hker (x : Tangent K) : x ∈ du.toLinearMap.range ↔ ds (dp x) = 0 := by
     have h := mem_equalizer_realDifferential_range_iff (p ≫ s) (0 : K ⟶ K) x
     dsimp only at h
     rw [rmap_differential_comp p s] at h
-    have hzero : (rmap (0 : K ⟶ K) : (pt ⟶ K.X) → (pt ⟶ K.X)) = fun _ ↦ 1 := by
+    have hzero : (realGroupHom (0 : K ⟶ K) : (pt ⟶ K.X) → (pt ⟶ K.X)) = fun _ ↦ 1 := by
       funext y
       change y ≫ (1 : K.X ⟶ K.X) = 1
       exact MonObj.comp_one _
-    change _ ↔ ds (dp x) = mfderiv (Chart K) (Chart K) (rmap (0 : K ⟶ K)) 1 x at h
+    change _ ↔ ds (dp x) = mfderiv (Chart K) (Chart K) (realGroupHom (0 : K ⟶ K)) 1 x at h
     rw [hzero, mfderiv_const, zero_apply] at h
     exact h
   refine le_antisymm ?_ (sup_le ?_ ?_)
@@ -489,10 +466,10 @@ theorem imaginaryParameterFiltration_realDifferential_range_eq_nonnegRoots
     (U : Subobject K) (hU : U = equalizerSubobject (p ≫ s) (0 : K ⟶ K))
     [IsAffine (U : Grp (Over S)).X.left] [Smooth (U : Grp (Over S)).X.hom]
     (hV : (LieGroups.homLieDifferential (I := Chart (U : Grp (Over S))) (J := Chart G)
-      (rmap (U.arrow ≫ i))).toLinearMap.range =
+      (realGroupHom (U.arrow ≫ i))).toLinearMap.range =
         ⨆ α : {α : a.root // 0 < (ν (LieAlgebra.IsKilling.coroot α.1)).im},
           (LieAlgebra.rootSpace a α.1.1).toSubmodule) :
-    (LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap i)).toLinearMap.range =
+    (LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom i)).toLinearMap.range =
       a.toSubmodule ⊔ ⨆ α : {α : a.root // 0 ≤ (ν (LieAlgebra.IsKilling.coroot α.1)).im},
         (LieAlgebra.rootSpace a α.1.1).toSubmodule := by
   rw [specialization_realDifferential_range_eq_sup i p s hsp U hU, hsi, hV,
@@ -568,6 +545,5 @@ theorem imaginaryParameter_coroot_nonneg_iff_positive_or_vanishing_span
     · exact (root_imaginaryParameterElement_nonneg_iff a ν α.1
         (a.isNonZero_coe_root α)).mp (hpos α hp)
     · exact hz.ge
-
 
 end Langlands.RealCoveringGroups

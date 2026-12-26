@@ -1,10 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootEndpoint
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRankOneCocharacter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationExistence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
 
 /-! # Normalized root families on the original algebraic Cartan -/
 
@@ -24,16 +21,14 @@ local notation "GrpOf[" t "]" => Grp.mk (Scheme.asOver t (Spec R))
 local notation "RealPt[" t "]" => points ℝ t ℝ
 
 local instance normalizedRootFamilyAffine : IsAffine 𝔾 := isAffine_of_isAffineHom (𝔾 ↘ Spec R)
-local instance : TopologicalSpace RealPt[𝔾] := realPointsTopology 𝔾
-local instance : T2Space RealPt[𝔾] := realPoints_t2Space 𝔾
+attribute [local instance] realPointsTopology realPoints_t2Space
 
 variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
   [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG} [IG.Boundaryless]
   [ChartedSpace HG RealPt[𝔾]] [LieGroup IG ∞ RealPt[𝔾]]
 
 local instance : CompleteSpace EG := FiniteDimensional.complete ℝ EG
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG RealPt[𝔾]) :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (θ : MulAut RealPt[𝔾]) (B : Subgroup RealPt[𝔾])
 local notation "A[" t "," b "]" => borelThetaIntersection t b
@@ -59,24 +54,21 @@ private theorem exists_cartan_cocharacter_factor
   have hY : @Eq EG (mfderiv IA IG (A[θ, B]).subtype (1 : A[θ, B]) Y) (Z : GroupLieAlgebra IG RealPt[𝔾]) :=
     (subgroupLieAlgebraEquiv_apply (A[θ, B]) hLie Y).symm.trans
       (congrArg (fun X : a ↦ (X : GroupLieAlgebra IG RealPt[𝔾])) (e.apply_symm_apply Z))
-  let u (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
-  have hu : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ u :=
-    ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val Real.contDiff_exp.contMDiff
-  have hu₀ : u 0 = 1 := Units.ext Real.exp_zero
-  have hu_add (s t : ℝ) : u (s + t) = u s * u t := Units.ext (Real.exp_add s t)
   have hs := contMDiff_cocharacterRealMap (I := IG) 𝔾 d
-  have hcurve (t : ℝ) : cocharacterRealMap d (u t) =
+  have hcurve (t : ℝ) : cocharacterRealMap d (positiveUnit t) =
       (A[θ, B]).subtype (lieGroupExp (I := IA) (t • Y)) := by
-    have hs' : ContMDiff 𝓘(ℝ, ℝ) IG ∞ (fun s ↦ cocharacterRealMap d (u s)) := hs.comp hu
-    have h0 : cocharacterRealMap d (u 0) = 1 := by rw [hu₀, map_one]
-    have hadd (s t : ℝ) : cocharacterRealMap d (u (s + t)) =
-        cocharacterRealMap d (u s) * cocharacterRealMap d (u t) := by rw [hu_add, map_mul]
+    have hs' : ContMDiff 𝓘(ℝ, ℝ) IG ∞ (fun s ↦ cocharacterRealMap d (positiveUnit s)) :=
+      hs.comp contMDiff_positiveUnit
+    have h0 : cocharacterRealMap d (positiveUnit 0) = 1 := by rw [positiveUnit_zero, map_one]
+    have hadd (s t : ℝ) : cocharacterRealMap d (positiveUnit (s + t)) =
+        cocharacterRealMap d (positiveUnit s) * cocharacterRealMap d (positiveUnit t) := by
+      rw [positiveUnit_add, map_mul]
     have hgen := mfderiv_comp_real_exp_unit_zero (cocharacterRealMap d) hs
-    change @Eq EG (mfderiv 𝓘(ℝ, ℝ) IG (fun s ↦ cocharacterRealMap d (u s)) 0 (1 : ℝ))
+    change @Eq EG (mfderiv 𝓘(ℝ, ℝ) IG (fun s ↦ cocharacterRealMap d (positiveUnit s)) 0 (1 : ℝ))
       (Z : GroupLieAlgebra IG RealPt[𝔾]) at hgen
     calc
-      cocharacterRealMap d (u t) = lieGroupExp (I := IG)
-          (t • mfderiv 𝓘(ℝ, ℝ) IG (fun s ↦ cocharacterRealMap d (u s)) 0 (1 : ℝ)) :=
+      cocharacterRealMap d (positiveUnit t) = lieGroupExp (I := IG)
+          (t • mfderiv 𝓘(ℝ, ℝ) IG (fun s ↦ cocharacterRealMap d (positiveUnit s)) 0 (1 : ℝ)) :=
         oneParameter_eq_lieGroupExp hs' h0 hadd t
       _ = lieGroupExp (I := IG) (t • mfderiv IA IG (A[θ, B]).subtype (1 : A[θ, B]) Y) :=
         congrArg (fun X : EG ↦ lieGroupExp (I := IG) (G := RealPt[𝔾]) (t • X)) (hgen.trans hY.symm)
@@ -90,15 +82,12 @@ private theorem exists_cartan_cocharacter_factor
     simpa only [Grp.id_hom_hom, Category.comp_id] using
       gmRealPoint_characterRealUnit (𝟙 (𝔾ₘ R)) p
   let t := Real.log ((x ^ 2 : ℝˣ) : ℝ)
-  have ht : u t = x ^ 2 := by
-    apply Units.ext
-    change Real.exp t = ((x ^ 2 : ℝˣ) : ℝ)
-    exact Real.exp_log (by rw [Units.val_pow_eq_pow_val]; exact sq_pos_of_ne_zero x.ne_zero)
-  have hp : gmRealPoint (u t) = p ^ 2 := by
+  have ht : positiveUnit t = x ^ 2 := positiveUnit_log_sq x
+  have hp : gmRealPoint (positiveUnit t) = p ^ 2 := by
     let : Group (S ⟶ multiplicativeGroup R) := ((yonedaGrp.obj (𝔾ₘ R)).obj (op S)).str
     rw [ht]
     exact (gmRealPointHom.map_pow x 2).trans (congrArg (fun q : S ⟶ (𝔾ₘ R).X ↦ q ^ 2) hx)
-  have hm : cocharacterRealMap d (u t) ∈ A[θ, B] := by
+  have hm : cocharacterRealMap d (positiveUnit t) ∈ A[θ, B] := by
     rw [hcurve]
     exact (lieGroupExp (I := IA) (t • Y)).property
   rw [hA] at hm

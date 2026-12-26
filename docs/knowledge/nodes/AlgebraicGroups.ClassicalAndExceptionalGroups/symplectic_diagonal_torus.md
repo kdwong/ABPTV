@@ -2,7 +2,7 @@
 id: classical_and_exceptional_groups.symplectic_diagonal_torus
 title: The diagonal split torus of the symplectic group
 kind: theorem
-status: proved
+status: admitted
 primary_topic: AlgebraicGroups.ClassicalAndExceptionalGroups
 topics:
 - AlgebraicGroups.ClassicalAndExceptionalGroups
@@ -11,19 +11,6 @@ uses:
 - classical_and_exceptional_groups.bilinear_stabilizer_scheme
 - classical_and_exceptional_groups.symplectic_diagonal_centralizer
 - classical_and_exceptional_groups.symplectic_scheme_points
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticDiagonalTorus
-  declarations:
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorusInclusion
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorus_isSplit
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorusInclusion_isClosedImmersion
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorusInclusion_point_matrix
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorusInclusion_range_iff
-  - Langlands.ClassicalAndExceptionalGroups.symplecticDiagonalTorusInclusion_centralizer
-verification:
-  alignment: pending
 ---
 
 # The diagonal split torus of the symplectic group
@@ -60,3 +47,5 @@ over $A[\mathbb Z^r]$. The
 forces the original matrix to be diagonal. Conversely, two
 diagonal matrices commute after every extension of scalars.
 $\square$
+
+The earlier Lean edition contains the formalization in [`SymplecticDiagonalTorus.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ClassicalAndExceptionalGroups/SymplecticDiagonalTorus.lean#L82).

@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCoordinat
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import Mathlib.LinearAlgebra.Eigenspace.Pi
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-import Mathlib.FieldTheory.Separable
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
 # Symplectic conjugacy into the sign Cartan
@@ -343,65 +341,6 @@ theorem mem_range_symplecticCorootSigns_iff_isDiag_and_sq_eq_one {n : ℕ}
   · intro he
     exact congrArg (fun x : symplecticGroup (Fin n) ℝ ↦ (x : Mat n)) he
 
-/-- The sign Cartan has two independent choices in each symplectic pair.
-
-Blueprint: unitary_shimura.symplectic_compact_cartan
--/
-theorem natCard_symplecticCorootSigns {ι : Type*} [Fintype ι] [DecidableEq ι] :
-    Nat.card (symplecticCorootSigns (ι := ι)).range = 2 ^ Fintype.card ι := by
-  let q : Multiplicative (ι → ℤ) →* Multiplicative (ι → ZMod 2) :=
-    (AddMonoidHom.pi fun i ↦
-      (Int.castAddHom (ZMod 2)).comp (Pi.evalAddMonoidHom (fun _ : ι ↦ ℤ) i)).toMultiplicative
-  have hq (x : ι → ℤ) : (q (Multiplicative.ofAdd x)).toAdd = fun i ↦ (x i : ZMod 2) := rfl
-  have hsurj : Function.Surjective q := by
-    intro a
-    choose x hx using fun i ↦ ZMod.intCast_surjective (a.toAdd i)
-    refine ⟨Multiplicative.ofAdd x, ?_⟩
-    apply Multiplicative.toAdd.injective
-    exact (hq x).trans (funext hx)
-  have hker : (symplecticCorootSigns (ι := ι)).ker = q.ker := by
-    ext x
-    change symplecticCorootSigns (Multiplicative.ofAdd x.toAdd) = 1 ↔ q x = 1
-    rw [symplecticCorootSigns_eq_one_iff]
-    change (∀ i, Even (x.toAdd i)) ↔ (fun i ↦ (x.toAdd i : ZMod 2)) = 0
-    rw [funext_iff]
-    apply forall_congr'
-    intro i
-    change Even (x.toAdd i) ↔ (x.toAdd i : ZMod 2) = 0
-    exact even_iff_two_dvd.trans (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).symm
-  rw [← Nat.card_congr (QuotientGroup.quotientKerEquivRange
-    (symplecticCorootSigns (ι := ι))).toEquiv, hker,
-    Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective q hsurj).toEquiv]
-  change Nat.card (ι → ZMod 2) = 2 ^ Fintype.card ι
-  rw [Nat.card_fun, Nat.card_zmod, Nat.card_eq_fintype_card]
-
-/-- An exponent-two subgroup of maximal order is conjugate onto the
-standard sign Cartan.
-
-Blueprint: unitary_shimura.symplectic_compact_cartan
--/
-theorem exists_map_eq_symplecticCorootSigns_of_sq_eq_one_of_natCard {n : ℕ}
-    (H : Subgroup (symplecticGroup (Fin n) ℝ)) (hsq : ∀ x : H, x ^ 2 = 1)
-    (hcard : Nat.card H = 2 ^ n) :
-    ∃ g : symplecticGroup (Fin n) ℝ,
-      H.map (MulAut.conj g⁻¹).toMonoidHom = (symplecticCorootSigns (ι := Fin n)).range := by
-  obtain ⟨g, hg⟩ := exists_conj_mem_symplecticCorootSigns_of_sq_eq_one H hsq
-  let f := MulAut.conj g⁻¹
-  let D := (symplecticCorootSigns (ι := Fin n)).range
-  have hD : Nat.card D = 2 ^ n := by simpa only [Fintype.card_fin] using
-    (natCard_symplecticCorootSigns (ι := Fin n))
-  let : Finite D := Nat.finite_of_card_ne_zero (hD ▸ pow_ne_zero _ (by decide : 2 ≠ 0))
-  refine ⟨g, Subgroup.eq_of_le_of_card_ge ?_ ?_⟩
-  · change H.map f.toMonoidHom ≤ D
-    rintro _ ⟨x, hx, rfl⟩
-    change g⁻¹ * x * (g⁻¹)⁻¹ ∈ D
-    rw [inv_inv]
-    exact hg ⟨x, hx⟩
-  · change Nat.card D ≤ Nat.card (H.map f.toMonoidHom)
-    have he : Nat.card H = Nat.card (H.map f.toMonoidHom) :=
-      Nat.card_congr (f.subgroupMap H).toEquiv
-    rw [hD, ← he, hcard]
-
 private theorem sq_eq_one_map {G G' : Type*} [Group G] [Group G']
     (f : G →* G') (H : Subgroup G) (hsq : ∀ x : H, x ^ 2 = 1) :
     ∀ x : H.map f, x ^ 2 = 1 := by
@@ -411,106 +350,6 @@ private theorem sq_eq_one_map {G G' : Type*} [Group G] [Group G']
   apply Subtype.ext
   change (x : G') ^ 2 = 1
   rw [← he, ← map_pow, hy₂, map_one]
-
-/-- After composing a symplectic family isomorphism with inner conjugation,
-a subgroup of exponent two and order `2 ^ n` is the inverse image of the
-standard sign Cartan.
-
-Blueprint: unitary_shimura.symplectic_compact_cartan
--/
-theorem exists_eq_comap_symplecticCorootSigns_of_sq_eq_one_of_natCard {n : ℕ}
-    {G : Type*} [Group G] [TopologicalSpace G]
-    (e : G ≃ₜ* symplecticGroup (Fin n) ℝ)
-    (H : Subgroup G) (hsq : ∀ x : H, x ^ 2 = 1) (hcard : Nat.card H = 2 ^ n) :
-    ∃ e' : G ≃ₜ* symplecticGroup (Fin n) ℝ,
-      H = (symplecticCorootSigns (ι := Fin n)).range.comap e'.toMulEquiv.toMonoidHom := by
-  let Sp := symplecticGroup (Fin n) ℝ
-  let HSp := H.map e.toMulEquiv.toMonoidHom
-  have hcardSp : Nat.card HSp = 2 ^ n :=
-    (Nat.card_congr (e.toMulEquiv.subgroupMap H).toEquiv).symm.trans hcard
-  obtain ⟨g, hg⟩ := exists_map_eq_symplecticCorootSigns_of_sq_eq_one_of_natCard
-    HSp (sq_eq_one_map e.toMulEquiv.toMonoidHom H hsq) hcardSp
-  let a : Sp ≃ₜ* Sp :=
-    { toMulEquiv := MulAut.conj g⁻¹
-      continuous_toFun := by
-        change Continuous (fun x : Sp ↦ g⁻¹ * x * (g⁻¹)⁻¹)
-        fun_prop
-      continuous_invFun := by
-        change Continuous (fun x : Sp ↦ (g⁻¹)⁻¹ * x * g⁻¹)
-        fun_prop }
-  let e' := e.trans a
-  have he' : H.map e'.toMulEquiv.toMonoidHom = (symplecticCorootSigns (ι := Fin n)).range := by
-    change H.map ((MulAut.conj g⁻¹).toMonoidHom.comp e.toMulEquiv.toMonoidHom) = _
-    rwa [← Subgroup.map_map]
-  refine ⟨e', ?_⟩
-  rw [← he', Subgroup.comap_map_eq_self_of_injective e'.injective]
-
-/-- If the square-one elements of the centralizer of a real-diagonalizable
-symplectic element form a subgroup, that subgroup is the full sign Cartan
-after a suitable symplectic conjugation.
-
-Blueprint: unitary_shimura.symplectic_compact_cartan
--/
-theorem exists_eq_comap_symplecticCorootSigns_of_centralizer {n : ℕ}
-    {G : Type*} [Group G] [TopologicalSpace G]
-    (e : G ≃ₜ* symplecticGroup (Fin n) ℝ) (M : Subgroup G) (z : G)
-    (hM : ∀ x : G, x ∈ M ↔ Commute x z ∧ x ^ 2 = 1)
-    (hspan : (⨆ a : ℝ, eigenspace (Matrix.toLin' (e z : Mat n)) a) = ⊤) :
-    ∃ e' : G ≃ₜ* symplecticGroup (Fin n) ℝ,
-      M = (symplecticCorootSigns (ι := Fin n)).range.comap e'.toMulEquiv.toMonoidHom := by
-  let Sp := symplecticGroup (Fin n) ℝ
-  let D := (symplecticCorootSigns (ι := Fin n)).range
-  have hD : Nat.card D = 2 ^ n := by
-    simpa only [Fintype.card_fin] using natCard_symplecticCorootSigns (ι := Fin n)
-  let : Finite D := Nat.finite_of_card_ne_zero (hD ▸ pow_ne_zero _ (by decide : 2 ≠ 0))
-  have hsq (x : M) : x ^ 2 = 1 := Subtype.ext ((hM x).mp x.property).2
-  let H := M.map e.toMulEquiv.toMonoidHom
-  obtain ⟨k, hk⟩ := exists_conj_mem_symplecticCorootSigns_of_sq_eq_one
-    H (sq_eq_one_map e.toMulEquiv.toMonoidHom M hsq)
-  let toSigns (x : M) : D :=
-    ⟨k⁻¹ * e (x : G) * k, hk ⟨e (x : G), ⟨(x : G), x.property, rfl⟩⟩⟩
-  have hi : Function.Injective toSigns := by
-    intro x y hxy
-    apply Subtype.ext
-    apply e.injective
-    apply (MulAut.conj k⁻¹).injective
-    simp only [MulAut.conj_apply, inv_inv]
-    exact congrArg (fun u : D ↦ (u : Sp)) hxy
-  let : Finite M := Finite.of_injective toSigns hi
-  have hle : Nat.card M ≤ Nat.card D := Nat.card_le_card_of_injective toSigns hi
-  obtain ⟨g, hg⟩ := exists_conj_isDiag_symplectic_of_iSup_eigenspace_eq_top (e z) hspan
-  let j : Sp →* G := e.symm.toMulEquiv.toMonoidHom.comp (MulAut.conj g).toMonoidHom
-  have hz : j (g⁻¹ * e z * g) = z := by
-    change e.symm (g * (g⁻¹ * e z * g) * g⁻¹) = z
-    rw [show g * (g⁻¹ * e z * g) * g⁻¹ = e z by group]
-    exact e.symm_apply_apply z
-  have hj (x : D) : j x ∈ M := by
-    obtain ⟨hx, hxorth⟩ := (mem_range_symplecticCorootSigns_iff (x : Sp)).mp x.property
-    have hcomm : Commute (x : Sp) (g⁻¹ * e z * g) := by
-      apply Subtype.ext
-      change ((x : Sp) : Mat n) * ((g⁻¹ * e z * g : Sp) : Mat n) =
-        ((g⁻¹ * e z * g : Sp) : Mat n) * ((x : Sp) : Mat n)
-      rw [← hx.diagonal_diag, ← hg.diagonal_diag, diagonal_mul_diagonal, diagonal_mul_diagonal]
-      exact congrArg diagonal (mul_comm _ _)
-    have hxt : ((x : Sp) : Mat n)ᵀ = ((x : Sp) : Mat n) := by
-      conv_lhs => rw [← hx.diagonal_diag, diagonal_transpose, hx.diagonal_diag]
-    have hxsq : (x : Sp) ^ 2 = 1 := by
-      rw [pow_two]
-      apply Subtype.ext
-      change ((x : Sp) : Mat n) * ((x : Sp) : Mat n) = 1
-      rwa [hxt] at hxorth
-    refine (hM _).mpr ⟨?_, ?_⟩
-    · simpa only [hz] using hcomm.map j
-    · rw [← map_pow, hxsq, map_one]
-  let fromSigns (x : D) : M := ⟨j x, hj x⟩
-  have hfrom : Function.Injective fromSigns := by
-    intro x y hxy
-    apply Subtype.ext
-    apply (e.symm.injective.comp (MulAut.conj g).injective)
-    exact congrArg (fun t : M ↦ (t : G)) hxy
-  have hge : Nat.card D ≤ Nat.card M := Nat.card_le_card_of_injective fromSigns hfrom
-  exact exists_eq_comap_symplecticCorootSigns_of_sq_eq_one_of_natCard
-    e M hsq ((le_antisymm hle hge).trans hD)
 
 /-- The inverse image of a subgroup of exponent two in the symplectic
 group is abelian in any central double covering.

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanRootSpaces
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 
 /-!
 # Opposite roots for an invariant nondegenerate form

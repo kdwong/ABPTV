@@ -24,14 +24,10 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteExteriorRows
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteSingleFactor
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteTableTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalPetiteTable
   declarations:
   - Langlands.RealCoveringGroups.typeB_exterior_petite
   - Langlands.RealCoveringGroups.typeB_middle_exterior_petite
-  - Langlands.RealCoveringGroups.exists_typeB_single_factor_petite
-  - Langlands.RealCoveringGroups.exists_typeB_petiteTable_pullback
   - Langlands.RealCoveringGroups.exists_typeBOriginal_petiteTable_projection
 verification:
   alignment: pending
@@ -80,3 +76,5 @@ multiplicity on the corresponding Weyl quotient. In rank one the
 only rotation is a doubled positive plane rotation. Both middle
 weights of the two-dimensional positive factor occur and each
 has the sign Weyl multiplicity. This completes the proof. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeBPetiteSingleFactor.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBPetiteSingleFactor.lean#L107) and [`TypeBPetiteTableTransport.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBPetiteTableTransport.lean#L49).

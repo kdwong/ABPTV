@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
 
 /-!
 # Unitarizability of the chosen distinguished ordinary quotient
@@ -24,10 +23,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance chosenUnitarityRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance chosenUnitarityScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Unitarizability of the distinguished constituent is unitarizability of

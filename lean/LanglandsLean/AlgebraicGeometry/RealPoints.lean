@@ -34,6 +34,11 @@ open scoped CategoryTheory.MonObj TensorProduct
 
 namespace Langlands.AlgebraicGeometry
 
+/-- The structure map of a real group scheme over its base. -/
+@[instance_reducible]
+def originalCompactComponentsOver (G : Grp (Over (Spec (.of ℝ)))) :
+    G.X.left.Over (Spec (.of ℝ)) := ⟨G.X.hom⟩
+
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
   [GrpObj (Scheme.asOver G (Spec (.of ℝ)))]
 
@@ -51,7 +56,7 @@ Blueprint: affine_group_schemes.real_points_topology
 @[instance_reducible] def realPointsTopology : TopologicalSpace (points ℝ G ℝ) :=
   TopologicalSpace.induced (realPointsEvaluation G) inferInstance
 
-local instance : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
+attribute [local instance] realPointsTopology
 
 /-- Every global regular function is continuous on real points.
 

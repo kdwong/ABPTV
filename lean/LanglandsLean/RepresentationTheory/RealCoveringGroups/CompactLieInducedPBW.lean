@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Decomposition
 import Mathlib.RepresentationTheory.Subrepresentation
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import Mathlib.LinearAlgebra.Finsupp.LSum
 
 /-!
 # The PBW filtration of a Lie-induced module

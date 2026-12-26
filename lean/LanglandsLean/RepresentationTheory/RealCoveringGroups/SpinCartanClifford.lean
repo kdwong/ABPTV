@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordExteriorMon
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinPlaneSubgroups
-import Mathlib.Data.Nat.Choose.Basic
 
 /-! # Extending the genuine Cartan action to the even Clifford algebra -/
 
@@ -81,7 +80,6 @@ section CoordinateCartan
 
 variable {J L : Type*} [Fintype J] [LinearOrder J] [Group L]
 
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 local notation "SO" => Matrix.specialOrthogonalGroup J ℝ
 local notation "D" => MonoidHom.range (diagonalSignsToSpecialOrthogonal (ι := J))
 local notation "b" => Pi.basisFun ℝ J
@@ -105,25 +103,6 @@ theorem typeDCliffordCoordinate_ortho (i j : J) (h : i ≠ j) : (Q).IsOrtho (b i
   · simp [Pi.basisFun_apply, Pi.single_apply, ht]
 
 local notation "B" => cliffordOrderedBasis Q b
-
-private def orderedCoordinateList (A : Finset J) : List J :=
-  List.ofFn fun i : Fin A.card ↦ (Set.powersetCard.orderIsoOfFin
-    (Set.powersetCard.ofCard (s := A) rfl) i : J)
-
-omit [Fintype J] in
-private theorem mem_orderedCoordinateList (A : Finset J) (j : J) :
-    j ∈ orderedCoordinateList A ↔ j ∈ A := by
-  let e := Set.powersetCard.orderIsoOfFin (Set.powersetCard.ofCard (s := A) rfl)
-  change j ∈ List.ofFn (fun i ↦ (e i : J)) ↔ _
-  rw [List.mem_ofFn]
-  exact ⟨fun ⟨i, hi⟩ ↦ hi ▸ (e i).property,
-    fun hj ↦ ⟨e.symm ⟨j, hj⟩, congrArg Subtype.val (e.apply_symm_apply _)⟩⟩
-
-omit [Fintype J] in
-private theorem orderedCoordinateList_nodup (A : Finset J) : (orderedCoordinateList A).Nodup := by
-  rw [orderedCoordinateList, List.nodup_ofFn]
-  intro i j hij
-  exact (Set.powersetCard.orderIsoOfFin _).injective (Subtype.ext hij)
 
 local notation "u" => fun j : J ↦ CliffordAlgebra.ι Q (b j)
 
@@ -152,9 +131,9 @@ private theorem cliffordCoordinateWord_commute (j : J) (l : List J) (hl : l.Nodu
 
 theorem cliffordOrderedBasis_commute_coordinate (A : Finset J) (j : J) :
     B A * u j = (((-1 : ℝ) ^ A.card) * (if j ∈ A then -1 else 1)) • (u j * B A) := by
-  have h := cliffordCoordinateWord_commute s j (orderedCoordinateList A) (orderedCoordinateList_nodup A)
-  simp only [mem_orderedCoordinateList] at h
-  simp only [orderedCoordinateList, List.length_ofFn,
+  have h := cliffordCoordinateWord_commute s j (exteriorIndexList A) (nodup_exteriorIndexList A)
+  simp only [mem_exteriorIndexList] at h
+  simp only [exteriorIndexList, List.length_ofFn,
     List.map_ofFn, Function.comp_def] at h
   rw [cliffordOrderedBasis_apply Q b (typeDCliffordCoordinate_ortho s)]
   exact h
@@ -187,19 +166,19 @@ the scalar $(-1)^{\binom{k}{2}}s^k$. -/
 theorem spinCoordinateWord_sq (A : Finset J) :
     B A * B A = (((-1 : ℝ) ^ A.card.choose 2) * s ^ A.card) • (1 : CliffordAlgebra Q) := by
   rw [cliffordOrderedBasis_apply Q b (typeDCliffordCoordinate_ortho s)]
-  simpa only [orderedCoordinateList, List.length_ofFn, List.map_ofFn, Function.comp_def] using
-    cliffordCoordinateWord_sq s (orderedCoordinateList A) (orderedCoordinateList_nodup A)
+  simpa only [exteriorIndexList, List.length_ofFn, List.map_ofFn, Function.comp_def] using!
+    cliffordCoordinateWord_sq s (exteriorIndexList A) (nodup_exteriorIndexList A)
 
 private def coordinateSpinWord (hs : s = 1 ∨ s = -1)
     (A : {A : Finset J // Even A.card}) : spinGroup Q :=
   ⟨B A.val, by
     rw [cliffordOrderedBasis_apply Q b (typeDCliffordCoordinate_ortho s)]
-    let l := (orderedCoordinateList A.val).map b
+    let l := (exteriorIndexList A.val).map b
     change (List.ofFn fun i : Fin A.val.card ↦ u
       (Set.powersetCard.orderIsoOfFin (Set.powersetCard.ofCard (s := A.val) rfl) i)).prod ∈ _
-    have he : Even l.length := by simpa [l, orderedCoordinateList] using A.property
+    have he : Even l.length := by simpa [l, exteriorIndexList] using A.property
     have hm : l.map Q = List.replicate l.length s := by
-      change ((orderedCoordinateList A.val).map b).map Q = _
+      change ((exteriorIndexList A.val).map b).map Q = _
       rw [List.map_map]
       simp only [Function.comp_def, typeDCliffordCoordinate_sq, List.map_const', l, List.length_map]
     have hN : (l.map Q).prod = 1 := by
@@ -211,7 +190,7 @@ private def coordinateSpinWord (hs : s = 1 ∨ s = -1)
       obtain ⟨i, _, rfl⟩ := List.mem_map.mp hv
       rw [typeDCliffordCoordinate_sq]
       rcases hs with h | h <;> norm_num [h]
-    simpa only [l, orderedCoordinateList, List.map_ofFn, Function.comp_def] using
+    simpa only [l, exteriorIndexList, List.map_ofFn, Function.comp_def] using!
       vector_product_mem_spinGroup Q l hn he hN⟩
 
 private theorem coordinateSpinWord_action (hs : s = 1 ∨ s = -1)

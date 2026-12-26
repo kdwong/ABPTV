@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicRootSpaces
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # Highest-weight comparison in paired orthogonal coordinates -/
@@ -125,8 +124,6 @@ theorem exists_orthogonalLieModuleEquiv_of_same_highestWeight
   exact ⟨c, by rwa [sub_lie, sub_eq_zero, hcv] at hv',
     by rwa [sub_lie, sub_eq_zero, hcw] at hw'⟩
 
-
-
 /-- A common eigenvector for a family of diagonal directions is an
 eigenvector for every linear combination of those directions.
 
@@ -192,7 +189,6 @@ theorem exists_maximal_real_jointEigenvector_of_iSup_eq_top
     exact Module.End.mem_eigenspace_iff.mp (he s hw)
   exact ⟨s, z, w, hw₀, hact s w hw, hwH, hmax⟩
 
-
 /-- A vector with maximal eigenvalue real part for a real diagonal is
 annihilated by each paired matrix unit of positive weight.
 
@@ -247,55 +243,5 @@ theorem orthogonalPairingBorel_eigenvector_of_maximal
     (fun p X hX ↦ lie_eq_zero_of_positive_eigenspace_of_maximal H z v hv hmax (hb p) X hX) _ hpos
   obtain ⟨c, hc⟩ := hdiag a ha
   exact ⟨c, by rwa [sub_lie, sub_eq_zero, hc] at he⟩
-
-/-- The grading eigenvalue of a paired highest-weight vector has maximal
-real part and its eigenspace is the highest-weight line.
-
-Blueprint: unitary_shimura.paired_highest_weight_grading_line
--/
-theorem orthogonalPairing_grading_maximality_and_line
-    [LieModule.IsIrreducible ℂ L[opp] V]
-    (hopp : Function.Involutive opp) (h : J → ℝ) (hh : ∀ i, h (opp i) = -h i)
-    (hi : Function.Injective h) (z : ℂ) (v : V) (hv : v ≠ 0)
-    (hd : ∀ (a : J → ℂ) (ha : ∀ i, a (opp i) = -a i), ∃ c : ℂ,
-      ⁅orthogonalPairingDiagonal opp hopp a ha, v⁆ = c • v)
-    (hp : ∀ i j, h j < h i → ⁅orthogonalPairingRootVector opp hopp i j, v⁆ = 0) :
-    let H := orthogonalPairingDiagonal opp hopp (fun i ↦ (h i : ℂ)) (by
-      intro i
-      rw [hh, Complex.ofReal_neg])
-    ⁅H, v⁆ = z • v →
-      (∀ (t : ℂ) (w : V), w ≠ 0 → ⁅H, w⁆ = t • w → t.re ≤ z.re) ∧
-        (LieModule.toEnd ℂ L[opp] V H).eigenspace z = ℂ ∙ v := by
-  intro H hHv
-  let α (p : {p : J × J // h p.1 < h p.2}) : ℂ := (h p.val.2 : ℂ) - (h p.val.1 : ℂ)
-  have hα (p : {p : J × J // h p.1 < h p.2}) : 0 < (α p).re := by
-    simpa only [α, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
-  have hn := orthogonalPairingNegative_le_iSup_eigenspace (hopp := hopp) opp h hh
-  have hb : ∀ Y ∈ orthogonalPairingBorel opp h, ∃ c : ℂ, ⁅Y, v⁆ = c • v := by
-    intro Y hY
-    let a (i : J) := (Y : M) i i
-    have ha (i : J) : a (opp i) = -a i :=
-      (mem_orthogonalPairingLieAlgebra_iff opp hopp _).mp Y.property i i
-    let D := orthogonalPairingDiagonal opp hopp a ha
-    let β (p : {p : J × J // h p.2 < h p.1}) : ℂ := (h p.val.1 : ℂ) - (h p.val.2 : ℂ)
-    have hβ (p : {p : J × J // h p.2 < h p.1}) : 0 < (β p).re := by
-      simpa only [β, Complex.sub_re, Complex.ofReal_re] using sub_pos.mpr p.property
-    have hpos : Y - D ∈ ⨆ p, (LieModule.toEnd ℂ L[opp] L[opp] H).eigenspace (β p) :=
-      orthogonalPairingBorel_sub_diagonal_le_iSup_eigenspace (hopp := hopp) opp h hh hi hY
-    let A : L[opp] →ₗ[ℂ] V :=
-      { toFun := fun X ↦ ⁅X, v⁆
-        map_add' := fun X Z ↦ add_lie X Z v
-        map_smul' := fun c X ↦ smul_lie c X v }
-    have he : ⁅Y - D, v⁆ = 0 := lie_eq_zero_of_mem_positive_iSup H v β (fun p X hX ↦
-      LinearMap.mem_ker.mp (orthogonalPairing_positive_eigenspace_le_ker opp hopp h hh A hp
-        (β p) (hβ p) hX)) _ hpos
-    obtain ⟨c, hc⟩ := hd a ha
-    exact ⟨c, by rwa [sub_lie, sub_eq_zero, hc] at he⟩
-  have hsum := orthogonalPairingNegative_sup_borel opp h hh
-  have hneg : (orthogonalPairingNegative opp h).toSubmodule ≤
-      ⨆ p, (LieModule.toEnd ℂ L[opp] L[opp] H).eigenspace (-α p) := by
-    simpa only [α, neg_sub] using hn
-  exact ⟨realPart_le_of_negative_generation _ _ hsum H α hα hneg z v hv hHv hb,
-    eigenspace_eq_span_singleton_of_negative_generation _ _ hsum H α hα hneg z v hv hHv hb⟩
 
 end Langlands.RealCoveringGroups

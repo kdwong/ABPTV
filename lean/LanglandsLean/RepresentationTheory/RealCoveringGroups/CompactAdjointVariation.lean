@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-import Mathlib.Analysis.LocallyConvex.HahnBanach
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 
 /-! # Continuity and first variation of the adjoint action -/

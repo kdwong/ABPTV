@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnergyMinimizingExponentialProduct
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LogarithmicEnergyVariation
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-! # Surjectivity of the exponential in the presence of an invariant positive form -/
 

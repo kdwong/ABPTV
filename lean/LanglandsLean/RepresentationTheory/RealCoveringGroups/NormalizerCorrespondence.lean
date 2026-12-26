@@ -27,10 +27,6 @@ def normalizerTensorTypeEmbedding (σ : Representation ℂ (G ⧸ H) E) (e : E) 
   normalizerMultiplicityEquivHom H μ (normalizerTensorRepresentation H μ σ)
     (normalizerTensorUnit H μ σ e)
 
-@[simp] theorem normalizerTensorTypeEmbedding_apply
-    (σ : Representation ℂ (G ⧸ H) E) (e : E) (f : F) :
-    normalizerTensorTypeEmbedding H μ σ e f = e ⊗ₜ[ℂ] f := rfl
-
 /-- Tensoring with a nonzero quotient vector is injective.
 Blueprint: unitary_shimura.multiplicity_weyl_action
 -/
@@ -39,6 +35,7 @@ theorem normalizerTensorTypeEmbedding_injective
     Function.Injective (normalizerTensorTypeEmbedding H μ σ e) := by
   obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ he
   intro f f' h
+  change e ⊗ₜ[ℂ] f = e ⊗ₜ[ℂ] f' at h
   have hh := congrArg (fun x : E ⊗[ℂ] F =>
     TensorProduct.lid ℂ F (TensorProduct.map l (LinearMap.id : F →ₗ[ℂ] F) x)) h
   simpa [hl] using hh
@@ -52,17 +49,6 @@ theorem normalizerTensor_contains (σ : Representation ℂ (G ⧸ H) E) [Nontriv
   obtain ⟨e, he⟩ := exists_ne (0 : E)
   exact ⟨normalizerTensorTypeEmbedding H μ σ e,
     normalizerTensorTypeEmbedding_injective H μ σ he⟩
-
-/-- An isomorphism to an irreducible representation implies irreducibility. -/
-theorem irreducible_of_representationEquiv
-    {A B : Type*} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
-    {ρ : Representation ℂ G A} {π : Representation ℂ G B}
-    [IsIrreducible π] (e : Representation.Equiv ρ π) : IsIrreducible ρ := by
-  let q : ρ.asModule ≃ₗ[ℂ[G]] π.asModule :=
-    LinearEquiv.ofBijective (IntertwiningMap.equivLinearMapAsModule ρ π e.toIntertwiningMap)
-      e.bijective
-  have : IsSimpleModule ℂ[G] ρ.asModule := IsSimpleModule.congr q
-  exact (irreducible_iff_isSimpleModule_asModule ρ).mpr this
 
 /-- The multiplicity representation of an irreducible ambient representation containing
 the fixed type is irreducible for the quotient.
@@ -114,33 +100,4 @@ theorem normalizerTensor_equiv_iff [Finite H]
   · rintro ⟨e⟩
     exact ⟨normalizerTensorEquiv H μ e⟩
 
-/-- Algebraic form of ABPTV Lemma 10.2: tensoring and taking covariant multiplicities
-preserve the specified irreducibles, and the canonical unit and evaluation give inverse
-isomorphisms. The equivalence of isomorphism classes is `normalizerTensor_equiv_iff`.
-Blueprint: unitary_shimura.multiplicity_weyl_action
--/
-theorem normalizer_irreducible_correspondence [Finite H]
-    [FiniteDimensional ℂ F] [FiniteDimensional ℂ E] [FiniteDimensional ℂ V]
-    [IsIrreducible (μ.comp H.subtype)]
-    (σ : Representation ℂ (G ⧸ H) E) [IsIrreducible σ]
-    (τ : Representation ℂ G V) [IsIrreducible τ]
-    (f : IntertwiningMap (μ.comp H.subtype) (τ.comp H.subtype))
-    (hf : Function.Injective f) :
-    IsIrreducible (normalizerTensorRepresentation H μ σ) ∧
-    (∃ a : IntertwiningMap (μ.comp H.subtype)
-      ((normalizerTensorRepresentation H μ σ).comp H.subtype), Function.Injective a) ∧
-    IsIrreducible (normalizerMultiplicityRepresentation H μ τ) ∧
-    Nonempty (Representation.Equiv σ
-      (normalizerMultiplicityRepresentation H μ (normalizerTensorRepresentation H μ σ))) ∧
-    Nonempty (Representation.Equiv
-      (normalizerTensorRepresentation H μ (normalizerMultiplicityRepresentation H μ τ)) τ) := by
-  have : Nontrivial σ.asModule := IsSimpleModule.nontrivial ℂ[G ⧸ H] σ.asModule
-  have : Nontrivial E := σ.asModuleEquiv.symm.toEquiv.nontrivial
-  exact ⟨normalizerTensorRepresentation_irreducible H μ σ,
-    normalizerTensor_contains H μ σ,
-    normalizerMultiplicity_irreducible_of_contains H μ τ f hf,
-    ⟨normalizerTensorUnitEquiv H μ σ⟩,
-    ⟨normalizerMultiplicityEvaluationEquiv_of_finite H μ τ f hf⟩⟩
-
 end Langlands.RealCoveringGroups
-

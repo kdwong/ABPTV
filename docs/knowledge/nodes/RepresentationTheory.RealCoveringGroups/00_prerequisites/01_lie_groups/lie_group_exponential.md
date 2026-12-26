@@ -33,14 +33,13 @@ lean:
   - Langlands.RealCoveringGroups.lieGroupExp_smul_add
   - Langlands.RealCoveringGroups.lieGroupExp_neg
   - Langlands.RealCoveringGroups.lieGroupExp_naturality
-  - Langlands.RealCoveringGroups.rootCoverElement_eq_lieGroupExp
 ---
 
 # The Lie-group exponential and its one-parameter characterization
 
-**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Integration paragraph following (4.3), p. 710; equation (4.6), p. 711. The exponential and its one-parameter characterization are standard Lie-theoretic background for these passages. This entry constructs them from the proved one-parameter theorem; it is not a separately numbered ABPTV result.
+**Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Integration paragraph following (4.3), p. 710; equation (4.6), p. 711. The exponential and its one-parameter characterization are standard Lie-theoretic background for these passages. The map `lieGroupExp` is `LieGroups.lieExp`, the exponential defined by the integral curve of the left invariant vector field.
 
-Let $G$ be a Hausdorff real Lie group without boundary, with complete real normed model space. For each $X\in\operatorname{Lie}(G)$, let $\gamma_X:\mathbb R\to G$ be the unique smooth one-parameter subgroup satisfying $d\gamma_{X,0}(1)=X$, whose existence and uniqueness were proved in the preceding theorem.
+Let $G$ be a Hausdorff real Lie group without boundary, with complete real normed model space. For each $X\in\operatorname{Lie}(G)$, let $\gamma_X:\mathbb R\to G$ be the unique smooth one-parameter subgroup satisfying $d\gamma_{X,0}(1)=X$, given by the existence and uniqueness theorem for one-parameter subgroups.
 
 **Definition.** The Lie-group exponential is the map
 $$
@@ -100,3 +99,5 @@ This corollary does not prove the endpoint-membership assumption, the
 existence of compatible subgroup Lie structures, or the smoothness of their
 actual inclusion. It does not assume an exponential or the desired endpoint
 equality.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LieGroupExponential.lean#L257) includes supplementary proofs for this entry.

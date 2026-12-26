@@ -1,8 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationScheme
-import Mathlib.GroupTheory.Solvable
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Algebra.Order.Archimedean.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationKernelGeometry
 
 /-! # Solvability of cocharacter filtrations with torus specialization
 
@@ -131,8 +127,7 @@ private theorem isSolvable_of_strictWeightMatrixRepresentation
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 
-local instance filtrationSolvableOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
-local instance filtrationSolvableGroup (Q : Grp (Over S)) : GrpObj (Q.X.left.asOver S) := Q.grp
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 open CategoryTheory.CartesianMonoidalCategory in

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticOrthogonalComplexAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowPolytabloids
 
 /-! # The diagonal exterior tensor action in type C
 
@@ -21,11 +19,6 @@ local notation "W[" j "]" => (⋀[ℂ]^j (ι → ℂ))
 local notation "V[" j "]" => (W[j] ⊗[ℂ] W[j])
 local notation "e[" j "]" => Basis.exteriorPower j (Pi.basisFun ℂ ι)
 local notation "b[" j "]" => Basis.tensorProduct e[j] e[j]
-
-private theorem diagonalCoefficient_basis (k : ℕ) (S T R : powersetCard ι k) :
-    exteriorTensorDiagonal k (b[k] (S, T)) R = if (S, T) = (R, R) then 1 else 0 := by
-  simp only [exteriorTensorDiagonal, LinearMap.pi_apply, Basis.coord_apply,
-    Basis.repr_self, Finsupp.single_apply]
 
 set_option maxHeartbeats 1100000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -77,8 +70,8 @@ theorem exteriorTensorDiagonal_intertwines_signedSubset
     rw [hdiag]
     change exteriorTensorDiagonal k (subsetSign g.left (P S).val • b[k] (P S, P S)) R =
       subsetSign g.left R.val * exteriorTensorDiagonal k (b[k] (S, S)) (P.symm R)
-    rw [map_smul, Pi.smul_apply, smul_eq_mul, diagonalCoefficient_basis,
-      diagonalCoefficient_basis]
+    rw [map_smul, Pi.smul_apply, smul_eq_mul, exteriorTensorDiagonal_basis,
+      exteriorTensorDiagonal_basis]
     by_cases h : (P S, P S) = (R, R)
     · have hR : P S = R := congrArg Prod.fst h
       rw [if_pos h, if_pos ((hm S S).mp h), hR]
@@ -90,7 +83,7 @@ theorem exteriorTensorDiagonal_intertwines_signedSubset
       simp only [Basis.tensorProduct_apply', TensorProduct.map_tmul, hε, hη,
         TensorProduct.smul_tmul_smul]
     rw [hoff]
-    rw [map_smul, Pi.smul_apply, diagonalCoefficient_basis, diagonalCoefficient_basis,
+    rw [map_smul, Pi.smul_apply, exteriorTensorDiagonal_basis, exteriorTensorDiagonal_basis,
       if_neg hne, if_neg (mt (hm S T).mpr hne), smul_zero, mul_zero]
 
 

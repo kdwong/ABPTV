@@ -31,7 +31,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
   declarations:
-  - Langlands.RealCoveringGroups.cartanFixedSubgroups_lieStructure
   - Langlands.RealCoveringGroups.isClosedEmbedding_complexPoints_closedImmersion
   - Langlands.RealCoveringGroups.isCompact_realForm_of_closedImmersion
 generality:
@@ -98,7 +97,7 @@ The original ambient covering projection $p$ is also a local diffeomorphism, by 
 
 The [[node:unitary_shimura.covering_subgroups|properness of the original covering projection]] and compactness of $K$ imply compactness of $\widetilde K=p^{-1}(K)$. This completes the proof. $\square$
 
-**Formal proof.** The declaration `cartanFixedSubgroups_lieStructure` applies the smooth closed-embedding theorem to the original algebraic equalizer and transports the structure along its real-point inclusion onto $K$. It then constructs the Lie structure on $\widetilde K$ and proves the two smooth embeddings, compactness, and the smooth central double covering and local diffeomorphism. The identification of the fixed Lie subalgebra used subsequently is the separate differential theorem cited above.
+**Formal proof.** The earlier [construction of the fixed group](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CartanFixedLieStructure.lean#L210) applies the smooth closed-embedding theorem to the original algebraic equalizer and transports the structure along its real-point inclusion onto $K$. It then constructs the Lie structure on $\widetilde K$ and proves the two smooth embeddings, compactness, and the smooth central double covering and local diffeomorphism. The identification of the fixed Lie subalgebra used subsequently is the separate differential theorem cited above.
 
 **Proposition.** Let $i:\mathbf L\hookrightarrow\mathbf G$ be a
 closed immersion of affine real algebraic groups. Give their complex

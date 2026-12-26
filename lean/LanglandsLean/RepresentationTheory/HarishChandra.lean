@@ -1,0 +1,5 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.Comodules
+import LanglandsLean.RepresentationTheory.HarishChandra.Contragredient
+import LanglandsLean.RepresentationTheory.HarishChandra.Isotypic
+import LanglandsLean.RepresentationTheory.HarishChandra.Serre
+import LanglandsLean.RepresentationTheory.HarishChandra.SimpleQuotients

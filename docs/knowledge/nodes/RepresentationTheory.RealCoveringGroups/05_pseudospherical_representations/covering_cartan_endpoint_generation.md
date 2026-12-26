@@ -24,10 +24,7 @@ lean:
   - Langlands.RealCoveringGroups.prescribedRootElements_generate_of_algebraic_cartan
   - Langlands.RealCoveringGroups.mem_prescribedRootElementSubgroup_of_cartan_sign_of_mem_connectedComponent
   - Langlands.RealCoveringGroups.mem_prescribedRootElementSubgroup_of_cartan_sign
-  - Langlands.RealCoveringGroups.coveringInvolution_mem_prescribedRootElementSubgroup
-  - Langlands.RealCoveringGroups.prescribedRootElements_generate_of_projected_generate_of_cartan
   - Langlands.RealCoveringGroups.exists_prescribedRootElement_sq_eq_kernel_of_generate
-  - Langlands.RealCoveringGroups.exists_prescribedRootElement_sq_eq_kernel_of_projected_generate
 verification:
   alignment: pending
 ---
@@ -109,3 +106,5 @@ original character, and the same eigenvalue acts on the corresponding
 compact generator. The positive coroot diagonals belong to
 $\mathbf A(\mathbb R)$ by the coroot comparison and commute with
 $p(m)$. The proposition applies to every $m\in\widetilde M$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/covering_cartan_endpoint_generation.md) includes supplementary proofs for this entry.

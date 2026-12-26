@@ -31,15 +31,12 @@ variable {EG HG G E : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   [ChartedSpace HK (C.preimage K)] [LieGroup IK ∞ (C.preimage K)]
   [CompactSpace (C.preimage K)]
 
-
 local notation "𝔤" => GroupLieAlgebra IG G
 
-local instance symplecticFullTurnTangentFinite : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 attribute [local instance] LieRing.ofAssociativeRing
-local instance symplecticFullTurnMatrixComplete : CompleteSpace SMat := FiniteDimensional.complete ℝ _
+attribute [local instance] symplecticEndpointMatrixComplete
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3600000 in
@@ -75,66 +72,16 @@ theorem symplectic_prescribed_endpoints_and_fullTurns
     ∀ i, L (Multiplicative.ofAdd (Pi.single i (2 * Real.pi))) = C.z := by
   let q := L.comp symplecticHalfTurnAngles
   let u (i : «ι») := q (Multiplicative.ofAdd (Pi.single i 1))
-  let m (α : a.root) : E := γ α Real.pi
   let D := symplecticCoverOfEquiv C e.toMulEquiv
-  have hpD : IsCoveringMap (D.proj : E → symplecticGroup «ι» ℝ) :=
-    hp.homeomorph_comp e.toHomeomorph
-  have hu (i : «ι») : u i = L (Multiplicative.ofAdd (Pi.single i Real.pi)) := by
-    change L (symplecticHalfTurnAngles (Multiplicative.ofAdd (Pi.single i (1 : ℤ)))) = _
-    apply congrArg L
-    apply Multiplicative.toAdd.injective
-    funext j
-    change ((Pi.single i 1 : «ι» → ℤ) j : ℝ) * Real.pi = (Pi.single i Real.pi : «ι» → ℝ) j
-    by_cases h : j = i <;> simp [h]
-  have hsq (i j : «ι») : (u i) ^ 2 = (u j) ^ 2 :=
-    symplecticLiftedHalfTurn_sq_eq D hpD L hL hLp i j
-  have hshort (i j : «ι») : (u i * (u j)⁻¹) ^ 2 = 1 := by
-    have hc : Commute (u i) (u j) :=
-      (Commute.all (Multiplicative.ofAdd (Pi.single i 1))
-        (Multiplicative.ofAdd (Pi.single j 1))).map q
-    rw [hc.inv_right.mul_pow, inv_pow, hsq i j, mul_inv_cancel]
-  have hpos (α : a.root) (p q : «ι» ⊕ «ι») (hpq : p ≠ q)
-      (hα : ∀ H : a, α.1 H =
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
-      let i := p.elim id id
-      let j := q.elim id id
-      if i = j then m α = u i ∨ m α = (u i)⁻¹
-      else m α = u i * (u j)⁻¹ := by
-    simpa only [m, hu] using symplectic_prescribed_root_endpoint_at_positions C K hp e d hde L
-      hL hLp a (fun H hH ↦ (hd H).mp hH) θ hθ hθi hneg α (φ α) (hφ α) (γ α) (hr α)
-      (hπ α) p q hpq hα
-  have hshape (α : a.root) :
-      (∃ i, m α = u i ∨ m α = (u i)⁻¹) ∨ (∃ i j, m α = u i * (u j)⁻¹) := by
-    obtain ⟨p, q, hpq, hα, _⟩ := exists_smul_symplecticMatrixRootVector_of_mem_rootSpace a d
-      (fun H hH ↦ (hd H).mp hH) α (hφ α).2.2.2.1
-      (sl2Hom_imageTriple (φ α) (hφ α).2.1).e_ne_zero
-    let i := p.elim id id
-    let j := q.elim id id
-    have hh := hpos α p q hpq hα
-    change (if i = j then m α = u i ∨ m α = (u i)⁻¹ else m α = u i * (u j)⁻¹) at hh
-    by_cases hij : i = j
-    · exact Or.inl ⟨i, by simpa only [if_pos hij] using hh⟩
-    · exact Or.inr ⟨i, j, by simpa only [if_neg hij] using hh⟩
-  have hlong (i : «ι») : (u i) ^ 2 ≠ 1 := by
-    obtain ⟨α, hα⟩ := hne
-    intro hi
-    apply hα
-    change (m α) ^ 2 = 1
-    rcases hshape α with ⟨j, hj | hj⟩ | ⟨j, k, hjk⟩
-    · rw [hj, hsq j i, hi]
-    · rw [hj, inv_pow, hsq j i, hi, inv_one]
-    · rw [hjk, hshort]
+  obtain ⟨hu, _, hshape, hdiff, hlong⟩ :=
+    symplectic_prescribed_endpoint_shapes C K hp e d hde L hL hLp a hd θ hθ hθi hneg φ hφ γ hr hπ hne
   refine ⟨?_, ?_, ?_⟩
-  · simpa only [m, hu] using hshape
-  · intro i j hij
-    obtain ⟨α, hα⟩ := exists_symplectic_root_of_difference a d hd i j hij
-    refine ⟨α, ?_⟩
-    have h := hpos α (.inl i) (.inl j) (fun h ↦ hij (Sum.inl.inj h)) hα
-    simpa only [Sum.elim_inl, id_eq, if_neg hij, m, hu] using h
+  · simpa only [hu] using hshape
+  · simpa only [hu] using hdiff
   intro i
   have heq : L (Multiplicative.ofAdd (Pi.single i (2 * Real.pi))) = (u i) ^ 2 := by
-    rw [hu, ← map_pow, pow_two, two_mul, Pi.single_add]
+    have eq : u i = L (Multiplicative.ofAdd (Pi.single i Real.pi)) := hu i
+    rw [eq, ← map_pow, pow_two, two_mul, Pi.single_add]
     rfl
   rw [heq]
   have hpr : (D.proj.comp q) = symplecticCorootSigns := by

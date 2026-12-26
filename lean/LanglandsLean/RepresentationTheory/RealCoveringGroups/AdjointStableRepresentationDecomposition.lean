@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.RepresentationTheory.Semisimple
-import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Original irreducible summands of an adjoint-stable representation
@@ -78,57 +76,5 @@ theorem isSemisimpleRepresentation_of_adjoint_range
   · apply codisjoint_iff.mpr
     apply Subrepresentation.toSubmodule_injective
     exact hcomp.sup_eq_top
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-/-- The original adjoint-stable smooth representation has a finite
-decomposition into actual simple group-algebra submodules, whose original
-subrepresentation actions are smooth and have their original inclusions.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem exists_smooth_irreducible_decomposition_of_adjoint_range
-    {E H G V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    [Group G] [TopologicalSpace G] [ChartedSpace H G]
-    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
-    [NormedSpace ℝ V] [IsScalarTower ℝ ℂ V]
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ G V)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hadj : ∀ g : G, ∃ h : G, (ρ g).adjoint = ρ h) :
-    ∃ (m : ℕ) (S : Fin m → Submodule ℂ[G] ρ.asModule)
-      (e : ρ.asModule ≃ₗ[ℂ[G]] Π₀ i : Fin m, S i),
-      (∀ i, IsSimpleModule ℂ[G] (S i)) ∧
-      ∀ i : Fin m,
-        let τ := Representation.ofModule' (k := ℂ) (G := G) (S i)
-        let j : S i →ₗ[ℂ] V :=
-          ρ.asModuleEquiv.toLinearMap.comp ((S i).subtype.restrictScalars ℂ)
-        Representation.IsIrreducible τ ∧ Function.Injective j ∧
-        (∀ g w, j (τ g w) = ρ g (j w)) ∧
-        ∃ hS : Module.Finite ℂ (S i), IsSmoothFiniteRepresentation (I := I) hS τ := by
-  let : Representation.IsSemisimpleRepresentation ρ :=
-    isSemisimpleRepresentation_of_adjoint_range ρ hadj
-  let : IsSemisimpleModule ℂ[G] ρ.asModule :=
-    (Representation.isSemisimpleRepresentation_iff_isSemisimpleModule_asModule ρ).mp
-      inferInstance
-  let : Module.Finite ℂ[G] ρ.asModule := Module.Finite.of_restrictScalars_finite ℂ ℂ[G] _
-  obtain ⟨m, S, e, hS⟩ :=
-    IsSemisimpleModule.exists_linearEquiv_fin_dfinsupp ℂ[G] ρ.asModule
-  refine ⟨m, S, e, hS, ?_⟩
-  intro i
-  let : IsSimpleModule ℂ[G] (S i) := hS i
-  let τ := Representation.ofModule' (k := ℂ) (G := G) (S i)
-  let j : S i →ₗ[ℂ] V :=
-    ρ.asModuleEquiv.toLinearMap.comp ((S i).subtype.restrictScalars ℂ)
-  have hj : Function.Injective j := ρ.asModuleEquiv.injective.comp (S i).subtype_injective
-  have hτ : Representation.IsIrreducible τ :=
-    isIrreducible_ofModule'_of_isSimpleModule (S i)
-  have hinter (g : G) (w : S i) : j (τ g w) = ρ g (j w) := by
-    change ρ.asModuleEquiv ((MonoidAlgebra.of ℂ G g) • (w : ρ.asModule)) = _
-    rw [Representation.asModuleEquiv_map_smul, Representation.asAlgebraHom_of]
-    rfl
-  let hfinite : Module.Finite ℂ (S i) := Module.Finite.of_injective j hj
-  exact ⟨hτ, hj, hinter, hfinite,
-    isSmoothFiniteRepresentation_of_injective_intertwining hV hfinite ρ τ hρ j hj hinter⟩
 
 end Langlands.RealCoveringGroups

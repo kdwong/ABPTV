@@ -1,18 +1,9 @@
 import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Lie.LieTheorem
-import Mathlib.Algebra.Lie.Quotient
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Closed projective orbits of solvable groups
@@ -430,7 +421,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
 
 private local instance : CompleteSpace V := FiniteDimensional.complete ℂ V
 
-private theorem complex_operatorExp_mem_of_invariant (S : Submodule ℂ V)
+theorem complex_operatorExp_mem_of_invariant (S : Submodule ℂ V)
     (D : V →L[ℂ] V) (hD : ∀ w ∈ S, D w ∈ S) (w : V) (hw : w ∈ S) :
     NormedSpace.exp D w ∈ S := by
   have hp (n : ℕ) : (D ^ n) w ∈ S := by

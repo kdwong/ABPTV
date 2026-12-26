@@ -1,11 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverConstruction
-import Mathlib.LinearAlgebra.RootSystem.Chain
 import Mathlib.GroupTheory.IsPerfect
-import Mathlib.Topology.Algebra.OpenSubgroup
 
 /-! # Rank-one differential images in solvable groups
 

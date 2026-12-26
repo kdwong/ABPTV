@@ -1,9 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicFiltrationGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentFactorization
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Homotopy.Contractible
 
 /-! # Restricted inducing data on the real algebraic Levi -/
 
@@ -15,9 +11,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth RealGroupPoints.charts RealGroupPoints.lieGroup
-  RealGroupPoints.topologicalGroup RealGroupPoints.hausdorff algebraicCentralizerMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] RealGroupPoints.topologicalGroup finiteDimensionalGroupLieAlgebra
 
 local notation "S" => Spec (CommRingCat.of ℝ)
 local notation "pt" => specOver ℝ ℝ

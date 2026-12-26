@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAdjoint
-import Mathlib.Algebra.Lie.Weights.Basic
 
 /-!
 # Actual Cartan weight spaces under normalizer conjugation

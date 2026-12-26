@@ -1,9 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Int.Basic
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
-import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic
 
 /-! # Extremal exterior tensor weights for paired orthogonal coordinates -/

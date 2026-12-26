@@ -23,7 +23,7 @@ lean:
   - LanglandsLean.AlgebraicGroups.Tori.CocharacterRealPoints
   declarations:
   - Langlands.Tori.gmRealPoint
-  - Langlands.Tori.gmRealPoint_appTop_eq_eval
+  - Langlands.Tori.gmPoint_appTop_eq_eval
   - Langlands.Tori.laurentPolynomial_eq_zero_of_eval_pos
   - Langlands.Tori.gm_hom_ext_of_pos
   - Langlands.Tori.cocharacter_ext_of_pos
@@ -37,14 +37,15 @@ tags:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 4, p. 711, identifies the restriction of a rank-one homomorphism to the diagonal torus with the coroot cocharacter before evaluating that identity at $-1$ in equation (4.7). The assertion below is an auxiliary algebraic separation lemma for that passage; it is not a separately stated theorem of ABPTV. It does not construct the rank-one homomorphism or the coroot cocharacter.
 
-**Definition.** Let $\mathbb G_{m,\mathbb R}=\operatorname{Spec}\mathbb R[T,T^{-1}]$ be the existing multiplicative group scheme. For every $x\in\mathbb R^\times$, let $[x]\colon\operatorname{Spec}\mathbb R\to\mathbb G_{m,\mathbb R}$ be the real point induced by the evaluation homomorphism
+**Definition.** Put $\mathbb G_{m,\mathbb R}=\operatorname{Spec}\mathbb R[T,T^{-1}]$. For a commutative $\mathbb R$-algebra $A$ and a unit $x\in A^\times$, let $[x]\colon\operatorname{Spec} A\to\mathbb G_{m,\mathbb R}$ be the point induced by the homomorphism
 $$
-\mathbb R[T,T^{-1}]\longrightarrow\mathbb R,\qquad P\longmapsto P(x).
+\mathbb R[T,T^{-1}]\longrightarrow A,\qquad P\longmapsto P(x).
 $$
+Thus, under the canonical identifications of the regular functions on these affine schemes with their coordinate rings, $[x]^*P=P(x)$.
 
 **Lemma.** If two Laurent polynomials $P,Q\in\mathbb R[T,T^{-1}]$ satisfy $P(x)=Q(x)$ for every positive real number $x$, then $P=Q$.
 
-**Proof.** Choose an integer $n\geq0$ such that $T^n(P-Q)$ is a polynomial. This polynomial vanishes at every positive real number, so it is zero: a nonzero real polynomial has only finitely many roots. Since $T^n$ is invertible in the Laurent polynomial ring, $P-Q=0$. $\square$
+**Proof.** Choose an integer $n\geq0$ such that $T^n(P-Q)$ is a polynomial. It vanishes at every positive real number and is therefore zero by the finiteness of the roots of a nonzero polynomial. Since $T^n$ is invertible in the Laurent polynomial ring, $P-Q=0$. $\square$
 
 **Theorem.** Let $H$ be an affine real scheme, and let $f,g\colon\mathbb G_{m,\mathbb R}\to H$ be scheme morphisms. Suppose that $f\circ[x]=g\circ[x]$ for every $x\in\mathbb R^\times$ with $x>0$. Then $f=g$.
 

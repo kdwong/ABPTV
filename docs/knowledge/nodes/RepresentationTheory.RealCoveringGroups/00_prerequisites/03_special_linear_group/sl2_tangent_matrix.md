@@ -33,8 +33,6 @@ lean:
   - Langlands.RealCoveringGroups.sl2InclusionDifferential_apply
   - Langlands.RealCoveringGroups.trace_sl2InclusionDifferential
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv
-  - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_apply
-  - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_symm_apply
   - Langlands.RealCoveringGroups.contMDiff_sl2Inclusion
   - Langlands.RealCoveringGroups.mfderiv_sl2Entry_one
   - Langlands.RealCoveringGroups.sl2TangentLinearEquiv_rotation_generator
@@ -147,3 +145,5 @@ Substitution into the formula for $T$ and multiplication of the two matrices $T(
 Finally, differentiation of the four trigonometric entries gives $(\iota\circ R)'(0)=J$. The chain rule yields $d\iota_1(dR_0(1))=J$. $\square$
 
 The theorem constructs the comparison on the original matrix group and its actual tangent Lie algebra. Existence of the connected rank-one covering group and integration of root Lie algebra homomorphisms remain separate assertions.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/03_special_linear_group/sl2_tangent_matrix.md) includes supplementary proofs for this entry.

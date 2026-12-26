@@ -2,7 +2,7 @@
 id: unitary_shimura.type_a_even_paired_highest_weight_reflection
 title: Reflection of the final coordinate of an even paired highest weight
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,14 +10,6 @@ uses:
 - unitary_shimura.type_a_last_plane_reflection_positive_roots
 - unitary_shimura.type_a_even_block_matrix_lie_equiv
 - unitary_shimura.type_a_orthogonal_reflection_complex_differential
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAEvenPairedHighestWeightReflection
-  declarations:
-  - Langlands.RealCoveringGroups.typeAEvenPairedHighestWeight_reflection
-verification:
-  alignment: pending
 ---
 
 # Reflection of the final coordinate of an even paired highest weight
@@ -45,3 +37,5 @@ which it negates. Apply the complexified differential identity
 to $g$, using $g^2=1$. The former annihilation identities and the
 diagonal eigenvalue identities give the assertions for $\rho(g)v$.
 Since $\rho(g)$ is invertible, $\rho(g)v$ is nonzero. $\square$
+
+The earlier Lean edition contains the proof in [`TypeAEvenPairedHighestWeightReflection.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAEvenPairedHighestWeightReflection.lean#L114).

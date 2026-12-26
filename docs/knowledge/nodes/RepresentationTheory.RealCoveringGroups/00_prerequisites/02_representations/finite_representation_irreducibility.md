@@ -20,11 +20,13 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationLieDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationIrreducibility
   declarations:
+    - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_prod_of_smooth
     - Langlands.RealCoveringGroups.exists_smooth_units_realizing_finiteRepresentationDifferential
     - Langlands.RealCoveringGroups.submodule_invariant_of_finiteRepresentationDifferential
     - Langlands.RealCoveringGroups.isIntertwining_of_finiteRepresentationDifferential
     - Langlands.RealCoveringGroups.fixed_of_finiteRepresentationDifferential_eq_zero
     - Langlands.RealCoveringGroups.isIrreducible_complexifiedFiniteRepresentation
+    - Langlands.RealCoveringGroups.isIrreducible_finiteRepresentationDifferential_of_lieEquiv
 verification:
   statement: accepted
   proof: accepted
@@ -32,6 +34,14 @@ verification:
 ---
 
 # Irreducibility of the actual differentiated representation
+
+**Lemma.** Let $K$ be a real Lie group and let $\rho_i$ be smooth
+complex representations of $K$ on finite-dimensional spaces $V_i$ for
+$i=1,2$. Then $\rho_1\oplus\rho_2$ is smooth.
+
+**Proof.** Fix $v_i\in V_i$ for $i=1,2$. The orbit map of $(v_1,v_2)$
+has components $k\mapsto\rho_i(k)v_i$. Both maps are smooth by hypothesis,
+so their product is smooth. $\square$
 
 Let \(K\) be a connected finite-dimensional real Lie group, and let
 \(\rho:K\to\operatorname{GL}_{\mathbb C}(V)\) be a smooth

@@ -46,13 +46,11 @@ lean:
   - Langlands.RealCoveringGroups.doubleCoverPullback
   - Langlands.RealCoveringGroups.doubleCoverPullbackToTotal
   - Langlands.RealCoveringGroups.doubleCoverPullback_commutes
-  - Langlands.RealCoveringGroups.exists_coverLift_of_doubleCoverPullback_section
-  - Langlands.RealCoveringGroups.exists_coverLift_of_doubleCoverPullback_equiv
+  - Langlands.RealCoveringGroups.exists_coverLift_of_doubleCoverPullback
   - Langlands.RealCoveringGroups.isTopologicalDoubleCover_doubleCoverPullback
   - Langlands.RealCoveringGroups.DoubleCoverDifference.pathConnectedSpace_of_joined_kernel
   - Langlands.RealCoveringGroups.doubleCoverPullback_liftPath_returns_iff
   - Langlands.RealCoveringGroups.map_rankOneRotationLift_eq_of_coverHom
-  - Langlands.RealCoveringGroups.doubleCoverPullback_pathConnected_iff
   - Langlands.RealCoveringGroups.doubleCoverPullback_rankOneRotation_returns_iff
   - Langlands.RealCoveringGroups.exists_doubleCoverPullback_section_of_not_pathConnected
 ---
@@ -158,14 +156,24 @@ lifting. Its intersection with the kernel is trivial, so its
 projection is a bijective open homomorphism. The inverse gives
 the section. $\square$
 
-Composing a continuous homomorphic section with the second projection
-of the fibre product gives a continuous lift of the factor map to the
-ambient covering group. If a prescribed double cover of $H$ is
-equivalent to the pullback over $H$, the inverse equivalence followed by
-the second projection gives a continuous lift from the prescribed cover.
-The latter lift sends its distinguished involution to the distinguished
-involution of the ambient cover, because the involution in the fibre
-product is $(1,\epsilon)$.
+**Lemma.** Let $q:\widetilde G\to G$ be a central double cover with
+distinguished kernel element $\epsilon\ne1$, and let $f:H\to G$ be a
+homomorphism. Put $P=H\times_G\widetilde G$, with projections $p_1,p_2$.
+Let $p:W\to H$ be a group homomorphism and $s:W\to P$ a continuous
+homomorphism such that $p_1s=p$. Then $fp$ has a continuous lift
+$F:W\to\widetilde G$ satisfying $F(z)=\epsilon$ whenever
+$s(z)=(1,\epsilon)$.
+
+**Proof.** Take $F=p_2s$. The defining equation of the fibre product gives
+$qF=fp_1s=fp$, and the assertion about $z$ follows by projection. $\square$
+
+**Corollary.** A continuous homomorphic section of $p_1$ gives a lift of $f$.
+An isomorphism of topological double covers $P\simeq W$ over $H$ gives
+a lift of $fp$ carrying the distinguished involution of $W$ to $\epsilon$,
+where $p:W\to H$ is the prescribed cover.
+
+**Proof.** In the first case take $p=1_H$. In the second case take $s$
+to be the inverse isomorphism. $\square$
 
 **Proposition.** Let $H$ be a Hausdorff, path connected and locally path
 connected topological group with a continuous rank-one homomorphism for
@@ -195,3 +203,5 @@ the two lifts, so the homomorphism and its inverse are continuous.
 $\square$
 
 The separate simple-root specializations are recorded in the reference edition. [Original simple-rotation comparisons](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SimpleRotationCoverDetection.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DoubleCoverPullbackMonodromy.lean#L87) includes supplementary proofs for this entry.

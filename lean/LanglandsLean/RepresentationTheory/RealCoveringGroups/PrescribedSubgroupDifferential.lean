@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.HomomorphismLieAlgebra
 import TauCeti.Geometry.Lie.AutomaticSmoothness
-import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
 # The differential image in a prescribed subgroup Lie structure

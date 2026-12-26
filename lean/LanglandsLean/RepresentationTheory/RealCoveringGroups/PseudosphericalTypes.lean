@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 
 /-!
@@ -55,12 +54,7 @@ variable {EG HG G E : Type*}
   [ChartedSpace HA (borelThetaIntersection θ B)]
   [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance instLieGroupRealMinSmoothnessOfNatWithTopENat_langlandsLean_4 :
-    LieGroup IG (minSmoothness ℝ 3) G := lieGroupForLieDerivative
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (a : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [a.IsCartanSubalgebra]
   (φ : a.root → (SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G))
@@ -148,7 +142,7 @@ Blueprint: unitary_shimura.pseudospherical_types
 theorem IsPseudosphericalCompactType.isFine
     {τ : CompactType (I := IK) (K := C.preimage K)}
     (hτ : IsPseudosphericalCompactType hR τ) : IsFineCompactType hR τ :=
-  HasCompactTypeLevelAtMost.one_of_half hτ
+  HasCompactTypeLevelAtMost.mono hτ (by norm_num)
 
 /-- Every fine compact type is petite.
 
@@ -157,7 +151,7 @@ Blueprint: unitary_shimura.pseudospherical_types
 theorem IsFineCompactType.isPetite
     {τ : CompactType (I := IK) (K := C.preimage K)}
     (hτ : IsFineCompactType hR τ) : IsPetiteCompactType hR τ :=
-  HasCompactTypeLevelAtMost.two_of_one hτ
+  HasCompactTypeLevelAtMost.mono hτ (by norm_num)
 
 local instance (τ : FDRep ℂ (C.preimage K)) : Module ℝ τ :=
   Module.restrictScalars ℝ ℂ τ

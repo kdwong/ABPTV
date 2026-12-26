@@ -27,12 +27,7 @@ lean:
   - Langlands.RealCoveringGroups.pseudosphericalEndpointOperator_inv
   - Langlands.RealCoveringGroups.pseudosphericalEndpointOperator_semiconj
   - Langlands.RealCoveringGroups.mul_pseudosphericalEndpointOperator
-  - Langlands.RealCoveringGroups.compactRankTwoRelator
   - Langlands.RealCoveringGroups.pseudosphericalEndpointOperator_zero_or_half_smul
-  - Langlands.RealCoveringGroups.compactRankTwoRelator_endpointOperator_eq_zero
-  - Langlands.RealCoveringGroups.compactRankTwoIdeal
-  - Langlands.RealCoveringGroups.exists_lieHom_of_endpoint_relations
-  - Langlands.RealCoveringGroups.exists_lieHom_of_prescribedRootElements
   - Langlands.RealCoveringGroups.endpoint_eq_and_level_of_differential_eq_endpointOperator
 verification:
   alignment: pending
@@ -144,3 +139,5 @@ respectively. Their difference is $2iv$, so these vectors, as $v$
 varies, span $V$. The scalar orbit equation at $\pi$ gives the action
 of $T$ on both eigenspaces because $\exp(\pm i\pi/2)=\pm i$.
 The eigenvalues of $iD(m)$ on these spaces are $\mp 1/2$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_endpoint_relations.md) includes supplementary proofs for this entry.

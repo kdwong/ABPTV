@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import Mathlib.Algebra.Lie.Killing
 
 /-! # Centralizing the complement of an ideal in the derived algebra -/
 
@@ -62,7 +61,7 @@ theorem mem_center_sup_derivedIdeal_of_lie_killingCompl_eq_zero
       (I.toLieSubalgebra.map (derivedSeries ℝ L 1).incl).toSubmodule := by
   let D := derivedSeries ℝ L 1
   have hsum : (center ℝ L).toSubmodule ⊔ D.toSubmodule = ⊤ :=
-    (LieSubmodule.isCompl_toSubmodule.mpr isCompl_center_derivedSeries).sup_eq_top
+    (LieSubmodule.isCompl_toSubmodule.mpr (isCompl_center_derivedSeries ℝ L)).sup_eq_top
   obtain ⟨z, hz, d, hd, rfl⟩ := Submodule.mem_sup.mp
     (show X ∈ (center ℝ L).toSubmodule ⊔ D.toSubmodule from hsum.symm ▸ Submodule.mem_top)
   have hD : (⟨d, hd⟩ : D) ∈ I := by

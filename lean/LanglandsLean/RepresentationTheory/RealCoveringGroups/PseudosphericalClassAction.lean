@@ -1,8 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExtensionCount
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter
-import Mathlib.Algebra.Group.Action.TransferInstance
 
 /-!
 # The character action on genuine pseudospherical isomorphism classes
@@ -81,14 +77,7 @@ variable {EG HG G E : Type*}
   [ChartedSpace HA (borelThetaIntersection θ B)]
   [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact ENat.LEInfty.out)
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {φ : a.root → (SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G)}
@@ -111,6 +100,22 @@ variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   (ha : ∀ h : a, mulAutDifferential θ hθ hθi
     (h : GroupLieAlgebra IG G) = -(h : GroupLieAlgebra IG G))
   (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
+
+private theorem commutative_of_compactCartan
+    (hM : M = compactCartanIntersection θ B)
+    (h : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G)) :
+    IsMulCommutative M := by
+  subst M
+  exact IsMulCommutative.of_comm fun u v ↦
+    Subtype.ext (h ⟨u, u.property.1⟩ ⟨v, v.property.1⟩).eq
+
+private theorem existsUnique_smul_of_equiv {A X Y : Type*} [Monoid A] [MulAction A Y]
+    (e : X ≃ Y) (h : ∀ x y : Y, ∃! a : A, a • x = y) (x y : X) :
+    letI := e.mulAction A
+    ∃! a : A, a • x = y := by
+  change ∃! a : A, e.symm (a • e x) = y
+  simp only [e.symm_apply_eq]
+  exact h (e x) (e y)
 
 include hR hp hi hf hdf hd hF ha hAcomm
 
@@ -138,10 +143,7 @@ omit [Finite (C.preimage M)] in
 open scoped IsMulCommutative in
 private theorem pseudospherical_iff_central_character (π : FDRep ℂ D) :
     P π ↔ Representation.IsIrreducible π.ρ ∧ ∃ χ : S, HasCentralCharacter π.ρ χ.1 := by
-  have : IsMulCommutative M := IsMulCommutative.of_comm fun u v ↦ by
-    have hu : (u : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ u.property
-    have hv : (v : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ v.property
-    exact Subtype.ext ((hAcomm ⟨u, hu.1⟩ ⟨v, hv.1⟩).eq)
+  have : IsMulCommutative M := commutative_of_compactCartan hR.2.1 hAcomm
   constructor
   · rintro ⟨hgen, hps⟩
     have : Representation.IsIrreducible π.ρ := hps.1
@@ -165,10 +167,7 @@ Deliberately unmarked: this bijection is an auxiliary construction for the
 character-action theorem linked below. -/
 def pseudosphericalCentralCharacterEquiv : X ≃ S := by
   let : Fintype D := Fintype.ofFinite _
-  have : IsMulCommutative M := IsMulCommutative.of_comm fun u v ↦ by
-    have hu : (u : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ u.property
-    have hv : (v : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ v.property
-    exact Subtype.ext ((hAcomm ⟨u, hu.1⟩ ⟨v, hv.1⟩).eq)
+  have : IsMulCommutative M := commutative_of_compactCartan hR.2.1 hAcomm
   exact centralCharacterEquiv (preimageCover C M) P S (fun _ hχ ↦ hχ.1)
     (pseudospherical_iff_central_character hR hp hi f hf hdf F hd hF ha hAcomm)
 
@@ -180,15 +179,13 @@ Deliberately unmarked: the mathematical assertion and its laws are linked throug
 the character-action specification below. -/
 @[instance_reducible]
 def pseudosphericalClassAction : MulAction (Q →* ℂˣ) X := by
-  have : IsMulCommutative M := IsMulCommutative.of_comm fun u v ↦ by
-    have hu : (u : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ u.property
-    have hv : (v : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ v.property
-    exact Subtype.ext ((hAcomm ⟨u, hu.1⟩ ⟨v, hv.1⟩).eq)
+  have : IsMulCommutative M := commutative_of_compactCartan hR.2.1 hAcomm
   letI : MulAction (Q →* ℂˣ) S := quotientCharacterAction (preimageCover C M) m
   exact (pseudosphericalCentralCharacterEquiv
     hR hp hi f hf hdf F hd hF ha hAcomm).mulAction (Q →* ℂˣ)
 
 open scoped IsMulCommutative in
+set_option maxHeartbeats 480000 in
 /-- The class action has the specified central-character formula and is free and
 pairwise transitive. The set of classes is allowed to be empty. -/
 theorem pseudosphericalClassAction_spec :
@@ -200,10 +197,7 @@ theorem pseudosphericalClassAction_spec :
       (e (η • x)).1 = (e x).1 * η.comp ((QuotientGroup.mk' H₀).comp pZ)) ∧
       ∀ x y : X, ∃! η : Q →* ℂˣ, η • x = y := by
   let : Fintype D := Fintype.ofFinite _
-  have : IsMulCommutative M := IsMulCommutative.of_comm fun u v ↦ by
-    have hu : (u : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ u.property
-    have hv : (v : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ v.property
-    exact Subtype.ext ((hAcomm ⟨u, hu.1⟩ ⟨v, hv.1⟩).eq)
+  have : IsMulCommutative M := commutative_of_compactCartan hR.2.1 hAcomm
   let : MulAction (Q →* ℂˣ) S := quotientCharacterAction (preimageCover C M) m
   let e := pseudosphericalCentralCharacterEquiv hR hp hi f hf hdf F hd hF ha hAcomm
   let := e.mulAction (Q →* ℂˣ)
@@ -216,16 +210,8 @@ theorem pseudosphericalClassAction_spec :
     change (e (e.symm (η • e x))).1 = (e x).1 * η.comp ((QuotientGroup.mk' H₀).comp pZ)
     rw [e.apply_symm_apply]
     rfl
-  · intro x y
-    obtain ⟨η, hη, huniq⟩ :=
-      existsUnique_quotientCharacterAction_smul (preimageCover C M) m (e x) (e y)
-    refine ⟨η, ?_, fun ζ hζ ↦ huniq ζ ?_⟩
-    · apply e.injective
-      change e (e.symm (η • e x)) = e y
-      exact (e.apply_symm_apply _).trans hη
-    · have h := congrArg e hζ
-      change e (e.symm (ζ • e x)) = e y at h
-      exact (e.apply_symm_apply _).symm.trans h
+  · exact existsUnique_smul_of_equiv (A := Q →* ℂˣ) e
+      (existsUnique_quotientCharacterAction_smul (preimageCover C M) m)
 
 open scoped IsMulCommutative in
 /-- The quotient-character action on the classes of genuine pseudospherical
@@ -249,77 +235,10 @@ theorem natCard_pseudosphericalClasses
     (hε : (⟨(preimageCover C M).z, z_mem_center (preimageCover C M)⟩ : Subgroup.center D)
       ∉ Subgroup.closure (Set.range m)) :
     Nat.card X = Nat.card Q := by
-  have : IsMulCommutative M := IsMulCommutative.of_comm fun u v ↦ by
-    have hu : (u : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ u.property
-    have hv : (v : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ v.property
-    exact Subtype.ext ((hAcomm ⟨u, hu.1⟩ ⟨v, hv.1⟩).eq)
+  have : IsMulCommutative M := commutative_of_compactCartan hR.2.1 hAcomm
   exact (Nat.card_congr (pseudosphericalCentralCharacterEquiv
     hR hp hi f hf hdf F hd hF ha hAcomm)).trans
       (natCard_specifiedCentralCharacters (preimageCover C M) m hε)
-
-/-- If one nonmetaplectic endpoint projects to a nonidentity central element
-and the compact normalizer transports its root to every nonmetaplectic root,
-then the lifted endpoints generate a subgroup omitting the kernel involution.
-
-Blueprint: unitary_shimura.transported_root_rotations
--/
-theorem kernel_not_mem_of_central_transported_endpoints [PreconnectedSpace E] [T2Space E]
-    (α₀ : R)
-    (hZ : C.proj ((m α₀ : D) : E) ∈ Subgroup.center G)
-    (hne : C.proj ((m α₀ : D) : E) ≠ 1)
-    (htrans : ∀ α : R, ∃ (x : C.preimage K) (w : a ≃ₗ[ℝ] a),
-      (∀ h : a, α₀.1.1 h = α.1.1 (w h)) ∧
-      ∀ h : a,
-        LieGroups.lieAdjoint (I := IG) (C.proj (x : E)) (h : GroupLieAlgebra IG G) =
-          (w h : GroupLieAlgebra IG G)) :
-    (⟨(preimageCover C M).z, z_mem_center (preimageCover C M)⟩ : Subgroup.center D) ∉
-      Subgroup.closure (Set.range m) := by
-  classical
-  have hZ' : (γ α₀.1 Real.pi : E) ∈ Subgroup.center E := by
-    rw [center_eq_preimage_center_of_preconnected C]
-    exact hZ
-  have hsq (α : R) : (m α)^2 = 1 := by
-    rw [pow_two]
-    apply Subtype.ext
-    exact (pow_two (prescribedRootElements hR α.1)).symm.trans
-      (prescribedRootElements_sq_eq_one_and_mem_center_of_not_metaplectic
-        hR hp hi f hf hdf F hd hF ha hAcomm α.1 α.2).1
-  have hsame (α : R) : m α = m α₀ := by
-    obtain ⟨x, w, hw, hAa⟩ := htrans α
-    have hc : (x : E) * (γ α₀.1 Real.pi : E) * (x : E)⁻¹ = (γ α₀.1 Real.pi : E) := by
-      rw [(Subgroup.mem_center_iff.mp hZ') (x : E), mul_assoc, mul_inv_cancel, mul_one]
-    apply Subtype.ext
-    apply Subtype.ext
-    change (γ α.1 Real.pi : E) = (γ α₀.1 Real.pi : E)
-    rcases normalizedRootRotation_conj_eq_or_reverse_of_root_transport hR hp hi ha
-      x α₀.1 α.1 w hw hAa with heq | hrev
-    · exact (heq Real.pi).symm.trans hc
-    · have hinv : (m α)⁻¹ = m α := inv_eq_of_mul_eq_one_right
-        (by rw [← pow_two]; exact hsq α)
-      have hneg : (γ α.1 (-Real.pi) : E) = (γ α.1 Real.pi : E) :=
-        (congrArg (fun k : C.preimage K ↦ (k : E))
-          ((hR.2.2.2.2.2 α.1).2.1.map_neg Real.pi)).trans
-            (congrArg (fun t : Subgroup.center D ↦ ((t : D) : E)) hinv)
-      exact (hrev Real.pi |>.trans hneg).symm.trans hc
-  let ε : Subgroup.center D := ⟨(preimageCover C M).z, z_mem_center (preimageCover C M)⟩
-  let p : Subgroup.center D →* G := C.proj.comp ((D).subtype.comp (Subgroup.center D).subtype)
-  have hpε : p ε = 1 := C.proj_z
-  have hε : ε ≠ 1 := fun h ↦ C.z_ne_one (congrArg (fun t : Subgroup.center D ↦ ((t : D) : E)) h)
-  have hm₀ : m α₀ ≠ 1 := fun h ↦ hne ((congrArg p h).trans p.map_one)
-  have hord : orderOf (m α₀) = 2 := orderOf_eq_prime (hsq α₀) hm₀
-  have hle : Subgroup.closure (Set.range m) ≤ Subgroup.zpowers (m α₀) := by
-    apply (Subgroup.closure_le _).mpr
-    rintro _ ⟨α, rfl⟩
-    rw [hsame α]
-    exact Subgroup.mem_zpowers (m α₀)
-  intro hz
-  have hz' : ε ∈ Subgroup.zpowers (m α₀) := hle hz
-  rw [(isOfFinOrder_of_finite (m α₀)).mem_zpowers_iff_mem_range_orderOf, hord] at hz'
-  obtain ⟨i, hi, he⟩ := Finset.mem_image.mp hz'
-  have hi' : i < 2 := Finset.mem_range.mp hi
-  interval_cases i
-  · exact hε (by simpa only [pow_zero] using he.symm)
-  · exact hne ((congrArg p (by simpa only [pow_one] using he : m α₀ = ε)).trans hpε)
 
 open scoped IsMulCommutative in
 /-- If the projected nonmetaplectic endpoints generate a subgroup containing
@@ -336,10 +255,7 @@ theorem pseudosphericalCentralCharacters_common_globalRestriction
     ∃ j : Subgroup.center E →* Subgroup.center D,
       (∀ x, (((j x : D) : E)) = (x : E)) ∧
       ∀ x y : X, (e x).1.comp j = (e y).1.comp j := by
-  have : IsMulCommutative M := IsMulCommutative.of_comm fun u v ↦ by
-    have hu : (u : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ u.property
-    have hv : (v : G) ∈ compactCartanIntersection θ B := hR.2.1 ▸ v.property
-    exact Subtype.ext ((hAcomm ⟨u, hu.1⟩ ⟨v, hv.1⟩).eq)
+  have : IsMulCommutative M := commutative_of_compactCartan hR.2.1 hAcomm
   let i := M.subtype.comp (Subgroup.subtype Z₀)
   have hmap : (H₀).map i =
       Subgroup.closure (Set.range (fun α : R ↦ C.proj ((m α : D) : E))) := by
@@ -423,7 +339,6 @@ theorem pseudosphericalCentralCharacter_restriction_fiber
     obtain ⟨ψ, hψH, hψL⟩ := (exists_character_extension_trivial_on_iff H L χ).mpr h
     let x := E'.symm ⟨ψ, hψH, hψL⟩
     exact ⟨x.val, x.property⟩
-
 
 open scoped IsMulCommutative in
 /-- Once the global center is contained in the covering Cartan, a genuine
@@ -552,7 +467,6 @@ theorem exists_pseudosphericalGlobalCentralCharacterEquiv
   intro π z v
   exact (pseudosphericalClassAction_spec hR hp hi f hf hdf F hd hF ha hAcomm).1 π (j z) v
 
-
 open scoped IsMulCommutative in
 /-- If every normalized rank-one map is metaplectic, global central
 restriction is a bijection on genuine pseudospherical classes.
@@ -591,8 +505,6 @@ theorem exists_pseudosphericalGlobalCentralCharacterEquiv_of_all_metaplectic
     rw [hEmpty, Subgroup.closure_empty]
   exact exists_pseudosphericalGlobalCentralCharacterEquiv hR hp hi f hf hdf F hd hF ha hAcomm
     hEM (by rw [hj, hL, sup_bot_eq]) (by rw [hL, inf_bot_eq])
-
-
 
 open scoped IsMulCommutative in
 /-- A complement generated by the involutive prescribed endpoints gives
@@ -636,7 +548,4 @@ theorem exists_pseudosphericalGlobalCentralCharacterEquiv_of_involutive_endpoint
   exact exists_pseudosphericalGlobalCentralCharacterEquiv hR hp hi f hf hdf F hd hF ha hAcomm
     hEM (by rw [hL]; exact hcompl.sup_eq_top) (by rw [hL]; exact hcompl.inf_eq_bot)
 
-
-
 end Langlands.RealCoveringGroups
-

@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactExterio
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorOrbitWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicitySummands
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorCompactRealization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorOneColumn
 
 /-!
@@ -47,20 +45,9 @@ set_option quotPrecheck false in
 local notation "D[" k "]" => (twoRowDeletionKernel (ι := J) k).toRepresentation.comp
   (typeACompactWeylEquiv (ι := J)).toMonoidHom
 
-local instance typeAExhaustionMultiplicityDiagonalRealModule (k : ℕ) : Module ℝ ET[k,k] :=
-  Module.restrictScalars ℝ ℂ _
-local instance typeAExhaustionMultiplicityDiagonalScalarTower (k : ℕ) : IsScalarTower ℝ ℂ ET[k,k] :=
-  IsScalarTower.restrictScalars ℝ ℂ _
-local instance typeAExhaustionMultiplicitySpanAddCommGroup (k : ℕ) (x : ET[k,k]) :
-    AddCommGroup ↥(P[k,x]).toSubmodule :=
-  Module.addCommMonoidToAddCommGroup ℂ
-local instance typeAExhaustionMultiplicitySpanRealModule (k : ℕ) (x : ET[k,k]) :
-    Module ℝ ↥(P[k,x]).toSubmodule :=
-  Module.restrictScalars ℝ ℂ _
-local instance typeAExhaustionMultiplicitySpanScalarTower (k : ℕ) (x : ET[k,k]) :
-    IsScalarTower ℝ ℂ ↥(P[k,x]).toSubmodule :=
-  IsScalarTower.restrictScalars ℝ ℂ _
-
+attribute [local instance] exteriorTensorSmoothRealModule exteriorTensorSmoothScalarTower
+attribute [local instance] exteriorTensorOrbitAddCommGroup
+attribute [local instance] exteriorTensorOrbitRealModule exteriorTensorOrbitScalarTower
 set_option maxHeartbeats 1600000 in
 /-- An irreducible compact representation containing a highest exterior
 square in an injective realization is the entire corresponding compact orbit. -/
@@ -182,17 +169,8 @@ local notation "𝔨" => GroupLieAlgebra I ↥K
 local notation "𝔨ℂ" => (ℂ ⊗[ℝ] 𝔨)
 local notation "L" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix opp)
 
-
-local instance typeAExhaustionIsotropicRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.out
-
-local instance typeAExhaustionMultiplicityExteriorAddCommGroup (r s : ℕ) : AddCommGroup ET[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
-local instance typeAExhaustionMultiplicityExteriorRealModule (r s : ℕ) : Module ℝ ET[r,s] :=
-  Module.restrictScalars ℝ ℂ _
-local instance typeAExhaustionMultiplicityExteriorScalarTower (r s : ℕ) : IsScalarTower ℝ ℂ ET[r,s] :=
-  IsScalarTower.restrictScalars ℝ ℂ _
-
+attribute [local instance] orthogonalExteriorCompactAddCommGroup
+attribute [local instance] exteriorTensorLevelRealModule exteriorTensorLevelScalarTower
 set_option maxHeartbeats 1600000 in
 /-- Every spherical compact representation of level at most two in the
 paired coordinates is trivial or one of the exterior-square compact orbits.

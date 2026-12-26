@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerPairing
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
@@ -129,5 +128,3 @@ theorem lie_ι_mem_pbwFiltrationPrevious (n : ℕ) (X : g) {u : U}
     exact hD hu
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.symmetricPower_eq_zero_of_symmetrization_mem_previous

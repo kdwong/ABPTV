@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedRootRotations
-import LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup
 
 /-!
 # The coroot endpoint in the original compact intersection
@@ -35,12 +34,10 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-
 variable (𝔾 : Scheme) [𝔾.Over (Spec (.of ℝ))]
   [IsAlgebraicGroup 𝔾 (Spec (.of ℝ))]
 
-local instance affineCorootEndpointRealPointsTopology : TopologicalSpace (points ℝ 𝔾 ℝ) :=
-  realPointsTopology 𝔾
+attribute [local instance] realPointsTopology
 local instance affineCorootEndpointRealPointsT2Space : T2Space (points ℝ 𝔾 ℝ) := by
   have : IsAffine 𝔾 := isAffine_of_isAffineHom (𝔾 ↘ Spec (.of ℝ))
   exact realPoints_t2Space 𝔾
@@ -49,7 +46,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [ChartedSpace H (points ℝ 𝔾 ℝ)] [LieGroup I ∞ (points ℝ 𝔾 ℝ)]
-
 
 local instance affineCorootEndpointCompleteSpace : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
@@ -88,25 +84,6 @@ theorem map_neg_one_mem_compactCartanIntersection_of_cocharacter_differential :
     exact Category.assoc _ _ _
   · simpa only [sl2Rotation_pi] using
       map_sl2Rotation_mem_cartanFixedSubgroup θ hθ hθi φ hτ Φ hΦ hdΦ Real.pi
-
-/-- The actual covering rotation at pi lies in the original covering preimage
-of the compact intersection; this membership is a conclusion.
-
-Blueprint: unitary_shimura.rank_one_coroot_comparison
--/
-theorem map_sl2RotationLift_pi_mem_preimage_compactCartanIntersection
-    {U V : Type*} [Group U] [TopologicalSpace U] [Group V]
-    (q : RealCoveringGroup.AlgebraicDoubleCover (RealCoveringGroup.RealSL 2) U)
-    (hq : IsCoveringMap (q.proj : U → RealCoveringGroup.RealSL 2))
-    (C : RealCoveringGroup.AlgebraicDoubleCover (points ℝ 𝔾 ℝ) V)
-    (F : U →* V) (hF : C.proj.comp F = Φ.comp q.proj) :
-    F (sl2RotationLift q hq Real.pi) ∈ C.preimage (compactCartanIntersection θ B) := by
-  change C.proj (F (sl2RotationLift q hq Real.pi)) ∈ compactCartanIntersection θ B
-  have hp := DFunLike.congr_fun hF (sl2RotationLift q hq Real.pi)
-  simp only [MonoidHom.comp_apply, sl2RotationLift_proj, sl2Rotation_pi] at hp
-  rw [hp]
-  exact map_neg_one_mem_compactCartanIntersection_of_cocharacter_differential
-    𝔾 A f θ B hA hθ hθi φ hτ Φ hΦ hdΦ hd
 
 /-- Every actual normalized compact rotation has its prescribed endpoint in
 the original covering preimage of the compact intersection.

@@ -3,8 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightTested
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanIdealDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactDifferentialDerivedIdeal
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
-import Mathlib.LinearAlgebra.DFinsupp
-import Mathlib.LinearAlgebra.Dimension.Finite
 
 /-!
 # The original reductive componentwise tested coroot set
@@ -15,7 +13,6 @@ of the original simple ideals of the original derived ideal, included
 through their original complexified inclusions.
 Lengths are compared only within each original ideal. Auxiliary bases
 serve only to read that ideal's Cartan type, and do not affect its test set.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

@@ -21,7 +21,6 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.exists_algebraicAdjointGraphClosure
   - Langlands.RealCoveringGroups.exists_algebraicGraphClosure_bijective_differentials
-  - Langlands.RealCoveringGroups.exists_algebraicGraphClosure_etale_projections
   - Langlands.RealCoveringGroups.exists_etale_centralIsogeny_with_tangentLieEquiv
   - Langlands.RealCoveringGroups.exists_etale_centralIsogeny_of_tangentLieEquiv
 verification:
@@ -85,3 +84,5 @@ Algebraic simple connectedness of $G$ implies that $p_G$ is an
 isomorphism. Thus $p_H\circ p_G^{-1}$ is an étale central isogeny.
 Its differential is $dp_H\circ (dp_G)^{-1}=e$.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicAdjointGraph.lean#L288) includes supplementary proofs for this entry.

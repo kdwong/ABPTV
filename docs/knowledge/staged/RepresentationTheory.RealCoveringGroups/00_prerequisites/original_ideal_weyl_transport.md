@@ -9,6 +9,14 @@ topics:
 uses:
   - unitary_shimura.original_ideal_compact_rotations
   - unitary_shimura.normalized_generators_weyl_transport
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealWeylTransport
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_conjugates_ideal_generators_of_reflection
+    - Langlands.RealCoveringGroups.exists_compact_conjugates_ideal_generators_of_weyl
+    - Langlands.RealCoveringGroups.exists_compact_conjugates_ideal_generators_of_rootLength_eq
 verification: {}
 ---
 
@@ -43,5 +51,3 @@ by its root reflections, so multiplication of the corresponding original
 compact elements proves the second assertion; signs multiply in the
 same way. In a finite irreducible root system, two roots of equal length
 belong to the same Weyl orbit. This gives the last assertion. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

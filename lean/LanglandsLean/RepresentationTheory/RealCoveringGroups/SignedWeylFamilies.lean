@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATwoRowRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
 
 noncomputable section
 open Representation

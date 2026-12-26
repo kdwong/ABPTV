@@ -16,7 +16,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters
   declarations:
-  - Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_classified_type
   - Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_classified_type_on_antiFixed
 verification:
   alignment: pending

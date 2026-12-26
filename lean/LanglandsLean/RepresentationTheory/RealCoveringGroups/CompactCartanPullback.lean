@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
-import LieGroups.HomomorphismLieAlgebra
 
 /-!
 # Ambient Cartan comparisons on the represented subgroup

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitCartanType
-import Mathlib.Algebra.Lie.Weights.IsSimple
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 
 /-! # Classification of the splitting Cartans used in Lemma 5.1 -/
@@ -13,12 +12,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure
-  originalGlobalCharactersAlgebraicGroup originalGlobalCharactersFinite
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure finiteDimensionalGroupLieAlgebra
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ

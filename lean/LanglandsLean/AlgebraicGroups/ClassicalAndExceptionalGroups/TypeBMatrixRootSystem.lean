@@ -145,7 +145,7 @@ theorem range_root_typeBDiagonalCartan :
       have h := IsKilling.lie_eq_smul_of_mem_rootSpace hX H
       have h := congrArg (fun Y : 𝔟 ↦ (Y : Mat) i j) h
       change ⁅((H : 𝔟) : Mat), (X : Mat)⁆ i j = α.val H * (X : Mat) i j at h
-      rw [typeB_diagonal_eq (H : 𝔟) H.property, typeB_diagonal_bracket_entry] at h
+      rw [typeB_diagonal_eq (H : 𝔟) H.property, Langlands.diagonal_lie_apply] at h
       simp only [IsKilling.rootSystem_root_apply, LinearMap.sub_apply, typeBWeightCoordinate_apply]
       exact (mul_right_cancel₀ hij₀ h).symm
     have hij : i ≠ j := by

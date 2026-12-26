@@ -1,9 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeComplexChamber
-import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
 import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
-import Mathlib.Tactic.Module
 
 /-!
 # Weyl invariance of opposite Harish–Chandra evaluation

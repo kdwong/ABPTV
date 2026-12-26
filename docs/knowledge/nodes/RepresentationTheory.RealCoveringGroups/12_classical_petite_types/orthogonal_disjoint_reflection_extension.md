@@ -2,21 +2,13 @@
 id: unitary_shimura.orthogonal_disjoint_reflection_extension
 title: Uniqueness for two summands exchanged by reflection
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.type_a_positive_determinant
 - unitary_shimura.orthogonal_paired_compact_equivalence
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalDisjointReflectionExtension
-  declarations:
-  - Langlands.RealCoveringGroups.exists_representationEquiv_of_disjoint_reflected_pair
-verification:
-  alignment: pending
 ---
 
 # Uniqueness for two summands exchanged by reflection
@@ -37,3 +29,5 @@ on $U$. The element $r$ exchanges the factors. The image is
 therefore invariant under $K$, and it is the whole representation
 by irreducibility. Both representations have this description on
 $U\oplus U$, yielding the stated equivalence. $\square$
+
+The earlier Lean edition contains the proof in [`OrthogonalDisjointReflectionExtension.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalDisjointReflectionExtension.lean#L112).

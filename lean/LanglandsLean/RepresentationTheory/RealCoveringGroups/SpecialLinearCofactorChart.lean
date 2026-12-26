@@ -1,17 +1,8 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalCayleyChart
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantDifferential
 import LieGroups.LinearLieAlgebra
-import LieGroups.HomomorphismLieAlgebra
 import Mathlib.Algebra.Lie.Classical
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Algebra.Group.Matrix
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 /-! # Cofactor coordinates on the real special linear group -/
 
@@ -280,8 +271,7 @@ private theorem translatedCofactorChart_symm_apply (j : J) (g : SL) (B : S j)
 
 Blueprint: unitary_shimura.special_linear_cofactor_chart
 -/
-@[instance_reducible]
-def specialLinearCofactorChartedSpace (j : J) : ChartedSpace ↥(S j) SL where
+@[instance_reducible] def specialLinearCofactorChartedSpace (j : J) : ChartedSpace ↥(S j) SL where
   atlas := Set.range (translatedCofactorChart j)
   chartAt := translatedCofactorChart j
   mem_chart_source g := by
@@ -336,8 +326,7 @@ private theorem contDiffOn_cofactorInverse (j : J) :
   intro B hB
   exact ((contDiffAt_slRestoreDiagonal j (B : M) hB).comp B (S j).subtypeL.contDiff.contDiffAt).contDiffWithinAt
 
-local instance cofactorChartedSpace (j : J) : ChartedSpace ↥(S j) SL :=
-  specialLinearCofactorChartedSpace j
+attribute [local instance] specialLinearCofactorChartedSpace
 
 /-- The cofactor coordinates define a smooth manifold on the determinant-one matrix group.
 
@@ -370,7 +359,7 @@ attribute [local instance] specialLinearCofactorIsManifold
 local notation "Iₛ" j => 𝓘(ℝ, ↥(S j))
 local notation "Iₘ" => 𝓘(ℝ, M)
 
-local instance cofactorAmbientChartedSpace : ChartedSpace M M := chartedSpaceSelf M
+attribute [local instance] chartedSpaceSelf
 
 local instance cofactorAmbientMul : ContMDiffMul Iₘ ∞ M where
   contMDiff_mul := by
@@ -453,11 +442,6 @@ theorem contMDiff_into_specialLinearCofactor_of_entries (j : J) {E H N : Type*}
     contMDiff_finsetSum (t := Finset.univ) fun k _ ↦ hs i k).congr ?_
   exact fun x ↦ Matrix.matrix_eq_sum_single ((f x).val)
 
-private theorem contDiffAt_slMatrixInverse (A : M) (hA : A.det ≠ 0) :
-    ContDiffAt ℝ ∞ (fun B : M ↦ B⁻¹) A := by
-  obtain ⟨u, hu⟩ := (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hA)
-  simpa only [Matrix.nonsing_inv_eq_ringInverse, hu] using (contDiffAt_ringInverse ℝ (n := ∞) u)
-
 /-- The real special linear group is a Lie group in the cofactor atlas.
 
 Blueprint: unitary_shimura.special_linear_cofactor_chart
@@ -474,7 +458,7 @@ theorem specialLinearCofactorLieGroup (j : J) : LieGroup (Iₛ j) ∞ SL where
       simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.inv_def, g.property]
     rw [hi]
     intro g
-    exact (contDiffAt_slMatrixInverse g.val (g.property.symm ▸ one_ne_zero)).contMDiffAt.comp g
+    exact (contDiffAt_matrix_inverse g.val (g.property.symm ▸ one_ne_zero)).contMDiffAt.comp g
       (contMDiff_specialLinearCofactor_val j).contMDiffAt
 
 private def traceCLM : M →L[ℝ] ℝ :=
@@ -573,9 +557,6 @@ theorem mfderiv_specialLinearCofactor_val_one_apply (j : J) (X : S j) :
 
 attribute [local instance] specialLinearCofactorLieGroup
 
-local instance cofactorMatrixRegularity (j : J) : LieGroup (Iₛ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) (by rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out)
-
 private theorem trace_traceZeroLift (j : J) (X : S j) : (traceZeroLift j X).trace = 0 := by
   change ((X : M) - (X : M).trace • Matrix.single j j 1).trace = 0
   rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_single_eq_same, smul_eq_mul, mul_one, sub_self]
@@ -651,11 +632,7 @@ theorem exists_specialLinearCofactorLieEquiv_sl (j : J) :
 
 namespace SpecialLinearCofactor
 
-scoped instance chartedSpace (j : J) : ChartedSpace ↥(S j) SL :=
-  specialLinearCofactorChartedSpace j
-
-scoped instance lieGroup (j : J) : LieGroup (Iₛ j) ∞ SL :=
-  specialLinearCofactorLieGroup j
+attribute [scoped instance] specialLinearCofactorChartedSpace specialLinearCofactorLieGroup
 
 end SpecialLinearCofactor
 

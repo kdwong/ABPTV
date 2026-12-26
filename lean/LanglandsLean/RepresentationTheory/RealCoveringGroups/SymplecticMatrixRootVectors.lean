@@ -1,6 +1,6 @@
+import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.DiagonalBracket
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixDifferential
 import Mathlib.Algebra.Lie.Weights.Killing
-import Mathlib.Data.Matrix.Basis
 
 /-!
 # Root vectors for the diagonal symplectic Cartan
@@ -22,12 +22,6 @@ local notation "SMat" => Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ
 local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp ι ℝ
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-/-- The diagonal coordinates on the defining representation of the split
-symplectic Cartan. -/
-def symplecticDiagonalCoordinate (h : ι → ℝ) : ι ⊕ ι → ℝ
-  | .inl i => h i
-  | .inr i => -h i
 
 private def symmetricEntry (i j : ι) : Matrix ι ι ℝ :=
   if i = j then single i j 1 else single i j 1 + single j i 1
@@ -131,22 +125,16 @@ theorem symplecticMatrixRootVector_apply (p q : ι ⊕ ι) :
 omit [Fintype ι] in
 private theorem symplecticMatrixRootVector_support (h : ι → ℝ)
     {p q r s : ι ⊕ ι} (hE : symplecticMatrixRootVector p q r s ≠ 0) :
-    symplecticDiagonalCoordinate h r - symplecticDiagonalCoordinate h s =
-      symplecticDiagonalCoordinate h p - symplecticDiagonalCoordinate h q := by
+    signedDiagonalCoordinate h r - signedDiagonalCoordinate h s =
+      signedDiagonalCoordinate h p - signedDiagonalCoordinate h q := by
   rcases p with i | i <;> rcases q with j | j <;>
     rcases r with k | k <;> rcases s with l | l <;>
     simp [symplecticMatrixRootVector] at hE
-  all_goals simp only [symplecticDiagonalCoordinate]
+  all_goals simp only [signedDiagonalCoordinate]
   all_goals first
     | obtain ⟨rfl, rfl⟩ := (show _ ∧ _ by simpa [single_apply] using hE)
       ring
     | rcases symmetricEntry_support hE with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> ring
-
-private theorem diagonal_lie_entry (f : ι ⊕ ι → ℝ) (X : SMat) (p q : ι ⊕ ι) :
-    ⁅diagonal f, X⁆ p q = (f p - f q) * X p q := by
-  change ((diagonal f * X) - (X * diagonal f)) p q = _
-  rw [Matrix.sub_apply, diagonal_mul, mul_diagonal]
-  ring
 
 /-- The adjoint weight of a standard root matrix is the difference of the
 signed coordinates at its specified entry.
@@ -154,11 +142,11 @@ signed coordinates at its specified entry.
 Blueprint: unitary_shimura.symplectic_compact_cartan
 -/
 theorem lie_symplecticMatrixRootVector (h : ι → ℝ) (p q : ι ⊕ ι) :
-    ⁅diagonal (symplecticDiagonalCoordinate h), symplecticMatrixRootVector p q⁆ =
-      (symplecticDiagonalCoordinate h p - symplecticDiagonalCoordinate h q) •
+    ⁅diagonal (signedDiagonalCoordinate h), symplecticMatrixRootVector p q⁆ =
+      (signedDiagonalCoordinate h p - signedDiagonalCoordinate h q) •
         symplecticMatrixRootVector p q := by
   ext r s
-  rw [diagonal_lie_entry]
+  rw [Langlands.diagonal_lie_apply]
   change _ = _ * symplecticMatrixRootVector p q r s
   by_cases hE : symplecticMatrixRootVector p q r s = 0
   · simp [hE]
@@ -228,7 +216,7 @@ Blueprint: unitary_shimura.symplectic_compact_cartan
 -/
 theorem diagonal_eq_symplecticDiagonalCoordinate (X : 𝔰𝔭) (hX : (X : SMat).IsDiag) :
     (X : SMat) =
-      diagonal (symplecticDiagonalCoordinate (fun i ↦ (X : SMat) (.inl i) (.inl i))) := by
+      diagonal (signedDiagonalCoordinate (fun i ↦ (X : SMat) (.inl i) (.inl i))) := by
   have hx := X.property
   rw [← fromBlocks_toBlocks (X : SMat), fromBlocks_mem_symplecticLie_iff] at hx
   have hd (i : ι) : (X : SMat) (.inr i) (.inr i) = -(X : SMat) (.inl i) (.inl i) :=
@@ -249,8 +237,8 @@ private theorem smul_symplecticMatrixRootVector_of_weight
     (d : L ≃ₗ⁅ℝ⁆ 𝔰𝔭) (hd : ∀ H ∈ a, (d H : SMat).IsDiag)
     (χ : Weight ℝ a L) (hχ : χ.IsNonZero) (p q : ι ⊕ ι)
     (hχpq : ∀ H : a, χ H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q)
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q)
     {X : L} (hX : X ∈ weightSpace L (χ : a → ℝ)) (hX₀ : X ≠ 0) :
     ∃ c : ℝ, c ≠ 0 ∧ c • symplecticMatrixRootVector p q = (d X : SMat) := by
   let E : 𝔰𝔭 := ⟨symplecticMatrixRootVector p q, symplecticMatrixRootVector_mem p q⟩
@@ -300,8 +288,8 @@ theorem exists_smul_symplecticMatrixRootVector_of_mem_rootSpace
     (α : a.root) {X : L} (hX : X ∈ weightSpace L (α.1 : a → ℝ)) (hX₀ : X ≠ 0) :
     ∃ p q : ι ⊕ ι, p ≠ q ∧
       (∀ H : a, α.1 H =
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) ∧
+        signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+        signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) ∧
       ∃ c : ℝ, c ≠ 0 ∧ c • symplecticMatrixRootVector p q = (d X : SMat) := by
   have hentry : ∃ p q, (d X : SMat) p q ≠ 0 := by
     by_contra hn
@@ -312,7 +300,7 @@ theorem exists_smul_symplecticMatrixRootVector_of_mem_rootSpace
     ext p q
     simpa using hn p q
   obtain ⟨p, q, hpq⟩ := hentry
-  let f (H : a) := symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i))
+  let f (H : a) := signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i))
   have hdiag (H : a) : (d H : SMat) = diagonal (f H) :=
     diagonal_eq_symplecticDiagonalCoordinate (d H) (hd H H.property)
   have hα (H : a) : α.1 H = f H p - f H q := by
@@ -322,7 +310,7 @@ theorem exists_smul_symplecticMatrixRootVector_of_mem_rootSpace
     change (d ⁅(H : L), X⁆ : SMat) p q = (d ((α.1 H) • X) : SMat) p q at h'
     rw [d.map_lie, map_smul] at h'
     change ⁅(d H : SMat), (d X : SMat)⁆ p q = (α.1 H) * (d X : SMat) p q at h'
-    rw [hdiag H, diagonal_lie_entry] at h'
+    rw [hdiag H, Langlands.diagonal_lie_apply] at h'
     exact (mul_right_cancel₀ hpq h').symm
   have hpq' : p ≠ q := by
     rintro rfl
@@ -340,13 +328,13 @@ private theorem symplecticMatrixRootVector_opposite_coefficient
     (hXY : ⁅⁅X, Y⁆, X⁆ = (2 : ℝ) • X)
     (p q : ι ⊕ ι) (hpq : p ≠ q)
     (hα : ∀ H : a, α.1 H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q)
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q)
     (c : ℝ) (hc : c ≠ 0) (hc' : c • symplecticMatrixRootVector p q = (d X : SMat)) :
     c⁻¹ • symplecticMatrixRootVector q p = (d Y : SMat) := by
   have hneg (H : a) : (-α.1) H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p := by
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q -
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p := by
     rw [show (-α.1) H = -α.1 H from rfl, hα H, neg_sub]
   obtain ⟨b, _, hb⟩ := smul_symplecticMatrixRootVector_of_weight a d hd (-α.1)
     (a.isNonZero_coe_root α).neg q p hneg hY hY₀
@@ -376,8 +364,8 @@ theorem exists_symplecticMatrixRootVector_coefficients_at_positions
     (hXY : ⁅⁅X, Y⁆, X⁆ = (2 : ℝ) • X)
     (p q : ι ⊕ ι) (hpq : p ≠ q)
     (hα : ∀ H : a, α.1 H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
     ∃ c : ℝ, c ≠ 0 ∧ c • symplecticMatrixRootVector p q = (d X : SMat) ∧
       c⁻¹ • symplecticMatrixRootVector q p = (d Y : SMat) := by
   obtain ⟨c, hc, he⟩ := smul_symplecticMatrixRootVector_of_weight a d hd α.1
@@ -401,8 +389,8 @@ theorem exists_symplecticMatrixRootVector_of_opposite_pair
     (hXY : ⁅⁅X, Y⁆, X⁆ = (2 : ℝ) • X) :
     ∃ p q : ι ⊕ ι, p ≠ q ∧
       (∀ H : a, α.1 H =
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-        symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) ∧
+        signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+        signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) ∧
       ∃ c : ℝ, c ≠ 0 ∧ c • symplecticMatrixRootVector p q = (d X : SMat) ∧
         c⁻¹ • symplecticMatrixRootVector q p = (d Y : SMat) := by
   obtain ⟨p, q, hpq, hα, c, hc, he⟩ :=

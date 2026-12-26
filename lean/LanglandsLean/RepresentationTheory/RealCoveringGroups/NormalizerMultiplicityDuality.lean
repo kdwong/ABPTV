@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicity
 import Mathlib.RepresentationTheory.FinGroupCharZero
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # Duality of the two normalizer multiplicity spaces
 

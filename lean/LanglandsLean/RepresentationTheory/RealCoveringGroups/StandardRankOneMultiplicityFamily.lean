@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteOrdinaryScalars
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteMultiplicityScalars
 
 /-!
 # The standard family on the full compact multiplicity space

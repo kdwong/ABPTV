@@ -11,13 +11,7 @@ namespace Langlands.RealCoveringGroups
 open Set Submodule LinearMap
 variable {I X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
     (Q : RootPairing I ℝ X Y) [Q.IsRootSystem] [Q.IsCrystallographic]
-local instance rationalSpanModuleX : Module ℚ X := Module.compHom X (algebraMap ℚ ℝ)
-local instance rationalSpanModuleY : Module ℚ Y := Module.compHom Y (algebraMap ℚ ℝ)
-
-local instance rationalSpanTowerX : IsScalarTower ℚ ℝ X :=
-  IsScalarTower.of_algebraMap_smul (fun _ _ ↦ rfl)
-local instance rationalSpanTowerY : IsScalarTower ℚ ℝ Y :=
-  IsScalarTower.of_algebraMap_smul (fun _ _ ↦ rfl)
+attribute [local instance] rationalModule rationalTower
 
 /-- Rational restriction does not change the integral coroot lattice; the
 comparison is the actual nested-subtype inclusion. -/
@@ -76,6 +70,5 @@ theorem rationalRootPairing_isIrreducible [Q.IsIrreducible] [Nonempty I] :
   simp at hz
 
 end Langlands.RealCoveringGroups
-
 
 

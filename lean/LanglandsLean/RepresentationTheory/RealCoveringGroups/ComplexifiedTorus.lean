@@ -1,8 +1,9 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexAlgebraicClosure
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexScalarExtension
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison
-import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Square real points in a complexified split torus
@@ -70,20 +71,6 @@ theorem pointOfComplexification_natural {X Y : Over (Spec R)} (f : X ⟶ Y)
   · simp only [Over.pullback_map_left, Category.assoc, pullback.lift_fst,
       pointOfComplexification_fst_assoc, pointOfComplexification_fst, Over.comp_left]
   · simp [Over.pullback_map_left]
-
-private theorem exists_one_tmul_add_I_tmul {A : Type*} [AddCommGroup A] [Module ℝ A]
-    (y : ℂ ⊗[ℝ] A) : ∃ a b : A, y = (1 : ℂ) ⊗ₜ[ℝ] a + Complex.I ⊗ₜ[ℝ] b := by
-  induction y using TensorProduct.induction_on with
-  | zero => exact ⟨0, 0, by simp⟩
-  | tmul z a =>
-    refine ⟨z.re • a, z.im • a, ?_⟩
-    rw [← TensorProduct.smul_tmul, ← TensorProduct.smul_tmul, ← TensorProduct.add_tmul]
-    congr 1
-    simp [Algebra.smul_def]
-  | add y z hy hz =>
-    obtain ⟨a, b, rfl⟩ := hy
-    obtain ⟨c, d, rfl⟩ := hz
-    exact ⟨a + c, b + d, by rw [TensorProduct.tmul_add, TensorProduct.tmul_add, add_add_add_comm]⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- On real points, every regular function of the affine complexification
@@ -173,7 +160,6 @@ theorem exists_eval_complexified_point_decomposition
     rw [hrs, ← htr, ← hts] at he
     exact he.symm.trans (by simp only [map_add, map_mul, eval_left, eval_right])
 
-
 private theorem complexPoint_mem_basicOpen {Y : Scheme}
     (q : Spec C ⟶ Y) (a : Γ(Y, ⊤)) :
     q (IsLocalRing.closedPoint ℂ) ∈ Y.basicOpen a ↔
@@ -262,7 +248,7 @@ private theorem regular_eq_zero_of_eval_complexified_points
     (hsep s fun j ↦ by simpa [Complex.mul_im] using congrArg Complex.im (hx j))
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem baseChangeSubgroupIso_inv_comp_arrow
+theorem baseChangeSubgroupIso_inv_comp_arrow
     (G : Grp (Over (Spec R))) (P : Subobject G) :
     (baseChangeSubgroupIso bRC G P).inv ≫ (baseChangeSubgroup bRC G P).arrow =
       ((Over.pullback bRC).mapGrp).map P.arrow := by
@@ -377,9 +363,7 @@ private theorem mem_realPoints_of_mem_complexified
     exact (congrArg ev ha).trans (map_zero ev)
   exact Complex.ofReal_injective (by simpa only [Complex.ofReal_zero] using hz0)
 
-local instance : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If the complexification of a real family is a family of diagonal
@@ -409,7 +393,7 @@ theorem mem_realTorus_of_diagonalExponential
   obtain ⟨u, hu⟩ := hsq p
   exact ⟨u, by rw [squarePointOfComplexifiedTorus_comp_arrow, hu]⟩
 
-attribute [local instance] lieInclusion_kernelTopology
+attribute [local instance] originalCompactComponentsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Inclusion of original subgroup schemes is preserved by their actual

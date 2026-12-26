@@ -1,6 +1,10 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelOriginalProjections
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteInducingComponents
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringInducingProjection
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
+import TauCeti.Geometry.Lie.AutomaticSmoothness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelBaseCartanLogarithms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteOriginalBorelPreimageComponents
 
 /-!
 # Original common Borel logarithms from the finite covering
@@ -16,17 +20,197 @@ Home node: `unitary_shimura.linear_pseudospherical_criteria`.
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+/-!
+## Finitely many components of the original Borel inverse image
+
+The original finite covering kernel makes the actual finite Cartan
+inverse image finite. The existing original lifted retraction has a
+connected kernel, the continuous image of its original kernel section.
+-/
+
+section
+
+open Topology
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2000000 in
+/-- The full original Borel inverse image has finitely many connected
+components. Its lifted Cartan target is finite and its lifted kernel
+connected, both derived from the original covering and retraction.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem finite_components_original_borel_preimage
+    {E G : Type*} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+    [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (p : E →* G) (hp : IsCoveringMap (p : E → G)) [Finite p.ker]
+    (B M : Subgroup G) [Finite M] (hMB : M ≤ B)
+    (m : B →* M) (hm : Continuous m)
+    (hret : ∀ x : M, m (Subgroup.inclusion hMB x) = x)
+    [SimplyConnectedSpace m.ker] [LocallyPathConnectedSpace m.ker] :
+    Finite ((B.comap p) ⧸ Subgroup.connectedComponentOfOne (B.comap p)) := by
+  let M₀ := M.subgroupOf B
+  let eM : M₀ ≃* M := Subgroup.subgroupOfEquivOfLe hMB
+  let : Finite M₀ := Finite.of_injective eM eM.injective
+  let m₀ : B →* M₀ := eM.symm.toMonoidHom.comp m
+  have hker : m₀.ker = m.ker :=
+    MonoidHom.ker_comp_of_injective m eM.symm.toMonoidHom eM.symm.injective
+  let : SimplyConnectedSpace m₀.ker := by rw [hker]; infer_instance
+  let : LocallyPathConnectedSpace m₀.ker := by rw [hker]; infer_instance
+  have heM : Continuous eM.symm :=
+    ((show Continuous (fun x : M ↦ (x : G)) from continuous_subtype_val).subtype_mk
+      (fun x ↦ hMB x.property)).subtype_mk _
+  have hm₀ : Continuous m₀ := heM.comp hm
+  have hret₀ (x : M₀) : m₀ (x : B) = x := by
+    apply eM.injective
+    change eM (eM.symm (m (x : B))) = eM x
+    rw [eM.apply_symm_apply]
+    exact hret (eM x)
+  let q := p.subgroupComap B
+  have hq : IsCoveringMap (q : B.comap p → B) := hp.restrictPreimage (B : Set G)
+  let k : q.ker → p.ker := fun x ↦ ⟨((x : B.comap p) : E), by
+    exact congrArg (fun z : B ↦ (z : G)) x.property⟩
+  have hki : Function.Injective k := by
+    intro x y h
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun z : p.ker ↦ (z : E)) h
+  let : Finite q.ker := Finite.of_injective k hki
+  let : Finite (M₀.comap q) := finite_comap_of_finite_ker q M₀
+  obtain ⟨s, r, hs, hps, hr, hcomm, hfix, hrker, hnormal⟩ :=
+    exists_covering_finiteCartan_projection q hq M₀ m₀ hm₀ hret₀
+  let f : m₀.ker → r.ker := fun x ↦ ⟨s x, by
+    rw [hrker]
+    exact ⟨x, rfl⟩⟩
+  have hf : Continuous f := hs.subtype_mk _
+  have hfs : Function.Surjective f := by
+    intro y
+    obtain ⟨x, hx⟩ : (y : B.comap p) ∈ s.range := hrker ▸ y.property
+    exact ⟨x, Subtype.ext hx⟩
+  let : ConnectedSpace r.ker := hfs.connectedSpace hf
+  exact finite_components_of_finite_character_connected_kernel r
+
+end
+
+/-!
+## The actual common Borel projections and original differential image
+
+The first original covering supplies the atlas on its literal Borel
+inverse image. Equality with the second original inverse image gives
+the second restricted projection on this same subgroup. Both original
+inclusion squares and the original first Borel Lie image are retained.
+-/
+
+section
+
+open scoped ContDiff Manifold
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2600000 in
+/-- The actual original common Borel has both smooth restricted
+projections, their commuting inclusion squares, and precisely the
+original first Borel Lie image under the first ambient projection.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem commonBorel_original_projections_and_differential_image
+    {EE EG₁ EG₂ EB₁ EB₂ E G₁ G₂ : Type*}
+    [NormedAddCommGroup EE] [NormedSpace ℝ EE] [CompleteSpace EE]
+    [FiniteDimensional ℝ EE]
+    [NormedAddCommGroup EG₁] [NormedSpace ℝ EG₁] [CompleteSpace EG₁]
+    [FiniteDimensional ℝ EG₁]
+    [NormedAddCommGroup EG₂] [NormedSpace ℝ EG₂] [CompleteSpace EG₂]
+    [FiniteDimensional ℝ EG₂]
+    [NormedAddCommGroup EB₁] [NormedSpace ℝ EB₁] [CompleteSpace EB₁]
+    [FiniteDimensional ℝ EB₁]
+    [NormedAddCommGroup EB₂] [NormedSpace ℝ EB₂] [CompleteSpace EB₂]
+    [FiniteDimensional ℝ EB₂]
+    [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
+    [ChartedSpace EE E] [LieGroup 𝓘(ℝ, EE) ∞ E]
+    [Group G₁] [TopologicalSpace G₁] [T2Space G₁]
+    [ChartedSpace EG₁ G₁] [LieGroup 𝓘(ℝ, EG₁) ∞ G₁]
+    [Group G₂] [TopologicalSpace G₂] [T2Space G₂]
+    [ChartedSpace EG₂ G₂] [LieGroup 𝓘(ℝ, EG₂) ∞ G₂]
+    (P₁ : E →* G₁) (P₂ : E →* G₂)
+    (hP₁ : IsCoveringMap (P₁ : E → G₁))
+    (hdP₁ : IsLocalDiffeomorph 𝓘(ℝ, EE) 𝓘(ℝ, EG₁) ∞ P₁)
+    (hP₂ : ContMDiff 𝓘(ℝ, EE) 𝓘(ℝ, EG₂) ∞ P₂)
+    (B₁ : Subgroup G₁) (B₂ : Subgroup G₂)
+    [ChartedSpace EB₁ B₁] [LieGroup 𝓘(ℝ, EB₁) ∞ B₁]
+    [ChartedSpace EB₂ B₂] [LieGroup 𝓘(ℝ, EB₂) ∞ B₂]
+    (hi₁ : ContMDiff 𝓘(ℝ, EB₁) 𝓘(ℝ, EG₁) ∞ B₁.subtype)
+    (hi₂ : ContMDiff 𝓘(ℝ, EB₂) 𝓘(ℝ, EG₂) ∞ B₂.subtype)
+    (hB : B₁.comap P₁ = B₂.comap P₂) :
+    let Bh := B₁.comap P₁
+    let q₁ := P₁.subgroupComap B₁
+    let hq₁ : IsCoveringMap (q₁ : Bh → B₁) :=
+      hP₁.restrictPreimage (B₁ : Set G₁)
+    let charts := localHomeomorphPullbackChartedSpace (V := EB₁) hq₁.isLocalHomeomorph
+    let := charts
+    let lie := localHomeomorphPullback_lieGroup (V := EB₁) q₁ hq₁.isLocalHomeomorph
+    let := lie
+    let q₂ := (P₂.subgroupComap B₂).comp (MulEquiv.subgroupCongr hB).toMonoidHom
+    ContMDiff 𝓘(ℝ, EB₁) 𝓘(ℝ, EE) ∞ Bh.subtype ∧
+      ContMDiff 𝓘(ℝ, EB₁) 𝓘(ℝ, EB₁) ∞ q₁ ∧
+      ContMDiff 𝓘(ℝ, EB₁) 𝓘(ℝ, EB₂) ∞ q₂ ∧
+      B₁.subtype.comp q₁ = P₁.comp Bh.subtype ∧
+      B₂.subtype.comp q₂ = P₂.comp Bh.subtype ∧
+      ((LieGroups.homLieDifferential (I := 𝓘(ℝ, EE)) (J := 𝓘(ℝ, EG₁)) P₁).comp
+        (LieGroups.homLieDifferential (I := 𝓘(ℝ, EB₁)) (J := 𝓘(ℝ, EE))
+          Bh.subtype)).toLinearMap.range =
+        (LieGroups.homLieDifferential (I := 𝓘(ℝ, EB₁)) (J := 𝓘(ℝ, EG₁))
+          B₁.subtype).toLinearMap.range := by
+  dsimp only
+  let Bh := B₁.comap P₁
+  let q₁ := P₁.subgroupComap B₁
+  have hq₁ : IsCoveringMap (q₁ : Bh → B₁) := hP₁.restrictPreimage (B₁ : Set G₁)
+  let charts := localHomeomorphPullbackChartedSpace (V := EB₁) hq₁.isLocalHomeomorph
+  let := charts
+  let lie := localHomeomorphPullback_lieGroup (V := EB₁) q₁ hq₁.isLocalHomeomorph
+  let := lie
+  let q₂ := (P₂.subgroupComap B₂).comp (MulEquiv.subgroupCongr hB).toMonoidHom
+  obtain ⟨hi, _⟩ := coveringPreimage_subtype_smooth_and_differential_range
+    P₁ hP₁ hdP₁ B₁ hi₁
+  have hqd : IsLocalDiffeomorph 𝓘(ℝ, EB₁) 𝓘(ℝ, EB₁) ∞ q₁ :=
+    localHomeomorphPullback_isLocalDiffeomorph (V := EB₁) hq₁.isLocalHomeomorph
+  have hq₂c : Continuous q₂ :=
+    (hP₂.continuous.comp continuous_subtype_val).subtype_mk _
+  have hq₂s : ContMDiff 𝓘(ℝ, EB₁) 𝓘(ℝ, EB₂) ∞ q₂ :=
+    TauCeti.Lie.contMDiff_of_continuous_monoidHom q₂ hq₂c
+  have hc₁ : B₁.subtype.comp q₁ = P₁.comp Bh.subtype := rfl
+  have hc₂ : B₂.subtype.comp q₂ = P₂.comp Bh.subtype := by
+    ext x
+    rfl
+  let dq₁ := LieGroups.homLieDifferential
+    (I := 𝓘(ℝ, EB₁)) (J := 𝓘(ℝ, EB₁)) q₁
+  let di₁ := LieGroups.homLieDifferential
+    (I := 𝓘(ℝ, EB₁)) (J := 𝓘(ℝ, EG₁)) B₁.subtype
+  have hdq₁ : Function.Surjective dq₁ :=
+    ((hqd (1 : Bh)).mfderivToContinuousLinearEquiv (by simp)).surjective
+  have hchain : (LieGroups.homLieDifferential
+      (I := 𝓘(ℝ, EE)) (J := 𝓘(ℝ, EG₁)) P₁).comp
+        (LieGroups.homLieDifferential
+          (I := 𝓘(ℝ, EB₁)) (J := 𝓘(ℝ, EE)) Bh.subtype) = di₁.comp dq₁ := by
+    rw [← LieGroups.homLieDifferential_comp Bh.subtype P₁ hi hdP₁.contMDiff,
+      ← hc₁, LieGroups.homLieDifferential_comp q₁ B₁.subtype hqd.contMDiff hi₁]
+  refine ⟨hi, hqd.contMDiff, hq₂s, hc₁, hc₂, ?_⟩
+  rw [hchain]
+  ext X
+  constructor
+  · rintro ⟨Y, rfl⟩
+    exact ⟨dq₁ Y, rfl⟩
+  · rintro ⟨Y, rfl⟩
+    obtain ⟨Z, hZ⟩ := hdq₁ Y
+    exact ⟨Z, congrArg di₁ hZ⟩
+
+end
+
 open Topology LieAlgebra LieModule
 open scoped ContDiff Manifold
 
-namespace Langlands.RealCoveringGroups
-
-
-local instance originalCommonBorelLogarithmFiniteDimensional
-    {EE E : Type*} [NormedAddCommGroup EE] [NormedSpace ℝ EE]
-    [FiniteDimensional ℝ EE] [Group E] [TopologicalSpace E] [ChartedSpace EE E] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, EE) E) :=
-  inferInstanceAs (FiniteDimensional ℝ EE)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5000000 in

@@ -19,7 +19,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactComponentCoinduction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentPetiteCoinduction
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentSphericalPetite
   declarations:
   - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_coind_of_open_normal
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_coind_of_signed_rotations

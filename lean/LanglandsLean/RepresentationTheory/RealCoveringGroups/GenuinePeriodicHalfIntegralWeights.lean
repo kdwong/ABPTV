@@ -90,28 +90,4 @@ theorem genuine_rotation_spectral_bound_three_halves
   rw [he, norm_div, Complex.norm_intCast, Complex.norm_ofNat]
   linarith
 
-/-- For a genuine four-pi periodic rotation, a spectral bound of one improves to one half. -/
-theorem genuine_rotation_spectral_bound_half
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (γ : ℝ → K) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (h0 : γ 0 = 1)
-    (hmul : ∀ s t, γ (s + t) = γ s * γ t)
-    (hperiod : γ (4 * Real.pi) = 1) (hg : ρ (γ (2 * Real.pi)) = -1)
-    (hlevel : ∀ z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := I) γ h0)).HasEigenvalue z → ‖z‖ ≤ 1) :
-    ∀ z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := I) γ h0)).HasEigenvalue z → ‖z‖ ≤ 1 / 2 := by
-  intro z hz
-  obtain ⟨m, hm, he⟩ := genuine_four_pi_period_imaginary_eigenvalue hV ρ hρ
-    γ hs h0 hmul hperiod hg z hz
-  have hbound := hlevel z hz
-  rw [he, norm_div, Complex.norm_intCast, Complex.norm_ofNat] at hbound ⊢
-  have hmabs : |m| ≤ 2 := by
-    exact_mod_cast (show |(m : ℝ)| ≤ 2 by linarith)
-  have hmod := Int.odd_iff.mp (odd_abs.mpr hm)
-  have hn := abs_nonneg m
-  have habs : |m| = 1 := by omega
-  have hreal : |(m : ℝ)| = 1 := by exact_mod_cast habs
-  rw [hreal]
-
 end Langlands.RealCoveringGroups

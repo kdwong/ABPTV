@@ -1,6 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverFactorization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteComponentVectorCharacters
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 

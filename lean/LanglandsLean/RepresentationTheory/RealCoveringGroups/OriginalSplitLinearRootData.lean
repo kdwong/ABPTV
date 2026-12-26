@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPseudosphericalTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationExistence
 
 /-!
 # Construction of the original split-linear root data
@@ -32,6 +30,15 @@ local notation "SR" => specOver ℝ ℝ
 local notation "Model" X:arg => (Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Chart" X:arg => 𝓘(ℝ, Model X)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
+
+/-- If a linear map is the inclusion of a Cartan subalgebra under a linear
+identification of its domain, its image is that subalgebra. -/
+theorem range_eq_cartan_of_linearEquiv
+    {V L : Type*} [AddCommGroup V] [Module ℝ V] [LieRing L] [LieAlgebra ℝ L]
+    (a : LieSubalgebra ℝ L) (e : V ≃ₗ[ℝ] a) {d : V →ₗ[ℝ] L}
+    (hd : ∀ x, (e x : L) = d x) : d.range = a.toSubmodule := by
+  have he : a.toSubmodule.subtype.comp e.toLinearMap = d := LinearMap.ext hd
+  rw [← he, LinearEquiv.range_comp, Submodule.range_subtype]
 
 variable (G : Grp (Over (Spec RR))) (P : Subobject G)
   [IsAffine G.X.left] [Smooth G.X.hom] [GeometricallyConnected G.X.hom]

@@ -7,6 +7,13 @@ primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
 uses: []
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.MaximalConnectedAbelian
+  declarations:
+    - Langlands.RealCoveringGroups.oneParameter_mem_of_maximal_connected_abelian
+    - Langlands.RealCoveringGroups.oneParameter_mem_of_maximal_closed_connected_abelian
 verification: {}
 ---
 

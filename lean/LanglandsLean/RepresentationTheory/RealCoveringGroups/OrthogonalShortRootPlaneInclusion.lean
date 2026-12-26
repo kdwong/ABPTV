@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalShortRootSL2
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalLongRootSL2
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalRootBlockCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearBlockExtension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanBlockExtension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation
 
@@ -191,31 +189,6 @@ private theorem shortRootDiagonal_reindex (t : ℝ) :
       simp [Matrix.submatrix_apply, shortRootCoordinateOrder_inl, shortRootCoordinateOrder_inr,
         orthogonalProductSplitDiagonal, hk, b]
   · simp [Matrix.submatrix_apply, shortRootCoordinateOrder_inr, a]
-
-/-- The ambient short-root action on the split diagonal has hyperbolic
-parameter $2t$ on its paired plane and fixes the complementary pairs.
-
-Blueprint: unitary_shimura.orthogonal_rank_one_rotations
--/
-theorem orthogonalShortRootPlaneInclusion_diagonal (p : F ⊕ U ≃ P) (q : Unit ⊕ V ≃ Q)
-    (e : Q ↪ P) (hpair : p (.inl 1) = e (q (.inl ()))) (t : ℝ) :
-    let a : Unit → ℝ := fun _ ↦ Real.cosh (2 * t)
-    let b : Unit → ℝ := fun _ ↦ Real.sinh (2 * t)
-    (orthogonalShortRootPlaneInclusion p q (sl2Diagonal t)).val =
-      orthogonalSplitCartanMatrix e (fun j ↦ Sum.elim a (fun _ ↦ 1) (q.symm j))
-        (fun j ↦ Sum.elim b (fun _ ↦ 0) (q.symm j)) := by
-  intro a b
-  change (specialLinearExtendByIdentity (shortRootFullCoordinates p q)
-    (orthogonalShortRootSL2 (sl2Diagonal t))).val = _
-  rw [specialLinearExtendByIdentity_matrix]
-  change ((Matrix.fromBlocks (orthogonalShortRootSL2 (sl2Diagonal t)).val 0 0
-    (1 : Matrix (U ⊕ V) (U ⊕ V) ℝ)).submatrix
-    (Equiv.sumCongr shortRootCoordinateOrder (.refl _))
-    (Equiv.sumCongr shortRootCoordinateOrder (.refl _))).submatrix
-    (orthogonalRootBlockCoordinates p q).symm (orthogonalRootBlockCoordinates p q).symm = _
-  rw [submatrix_blockDiagonal_sumCongr, shortRootDiagonal_reindex]
-  exact orthogonalRootBlockCoordinates_extend_splitCartan p q e shortRootPairing
-    (fun j ↦ by cases j; exact hpair) a b
 
 /-- The full paired Cartan acts on the upper unipotent subgroup of the
 short-root inclusion by the character of its chosen paired coordinate.

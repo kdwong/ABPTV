@@ -24,7 +24,7 @@ private theorem isReduced_etale_of_domain (R B : Type*) [CommRing R] [IsDomain R
     (Algebra.TensorProduct.includeRight : B →ₐ[R] K ⊗[R] B)
     (Algebra.TensorProduct.includeRight_injective (IsFractionRing.injective R K))
 
-private theorem isReduced_smooth_algebra (k B : Type*) [Field k] [CommRing B]
+theorem isReduced_smooth_algebra (k B : Type*) [Field k] [CommRing B]
     [Algebra k B] [Algebra.Smooth k B] : _root_.IsReduced B := by
   obtain ⟨s, hs, hstd⟩ := Algebra.Smooth.exists_span_eq_top_isStandardSmooth k B
   have hred (x : B) (hx : x ∈ s) : _root_.IsReduced (Localization.Away x) := by

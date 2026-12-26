@@ -56,7 +56,7 @@ theorem nonempty_equiv_inducingType_of_distinguishedJointRepresentation
       (∃ f : μ.IntertwiningMap J.compactAction, f ≠ 0) →
       Nonempty (Representation.Equiv (μ.comp (Subgroup.inclusion (hM.le.trans inf_le_right))) δ) := by
   intro P instP d hJ J hμJ
-  let V : Type _ := P.toSubmodule
+  let V := ↥P.toSubmodule
   let ρ : Representation ℂ K V := P.toRepresentation
   let R : Subalgebra ℂ (Module.End ℂ V) := jointActionAlgebra ρ d
   let : Module R V := Subalgebra.moduleLeft R
@@ -67,7 +67,7 @@ theorem nonempty_equiv_inducingType_of_distinguishedJointRepresentation
   let : AddCommGroup S := @Submodule.addCommGroup R V inferInstance instP (Subalgebra.moduleLeft R) S
   let : Module ℝ S := Module.restrictScalars ℝ ℂ S
   let : IsScalarTower ℝ ℂ S := IsScalarTower.restrictScalars ℝ ℂ S
-  let T : Type _ := h.constituent
+  let T := h.constituent
   let π : Representation ℂ K S := algebraActionRepresentation (A := R) κ S
   let τ : Representation ℂ K T := algebraActionRepresentation (A := R) κ T
   let p : π.IntertwiningMap ρ :=

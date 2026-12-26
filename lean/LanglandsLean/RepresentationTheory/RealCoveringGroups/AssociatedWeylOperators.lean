@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperators
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedRootDatum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairingMetaplecticParity
 
 /-!

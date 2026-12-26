@@ -1,6 +1,4 @@
 import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Tactic.Group
 
 /-! # Normalizers of Cartans that centralize their identity components -/

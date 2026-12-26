@@ -12,6 +12,13 @@ uses:
   - unitary_shimura.compact_root_reflection
   - unitary_shimura.normalizer_highest_weight_bounds
   - unitary_shimura.compact_cartan_root_reality
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedCompactHighestWeightBounds
+  declarations:
+    - Langlands.RealCoveringGroups.im_root_on_imaginary_cartan_eq_zero
+    - Langlands.RealCoveringGroups.weight_norm_le_iff_prescribed_highestWeight_le
 verification: {}
 ---
 
@@ -54,5 +61,3 @@ representative. The compatible element \(H_0\) supplies one real linear
 functional positive on all its coroots. The prescribed-base subtraction
 theorem applies to the given vector \(v\). The normalizer highest-weight
 bound theorem now gives the equivalence. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

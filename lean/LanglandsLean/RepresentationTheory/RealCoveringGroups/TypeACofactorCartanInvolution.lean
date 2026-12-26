@@ -74,15 +74,7 @@ theorem contMDiff_typeAInverseTranspose (j : J) :
   intro a b
   exact (contMDiff_specialLinearCofactor_entry j b a).comp (contMDiff_inv (Iₗ j) ∞)
 
-/-- The inverse of the inverse-transpose automorphism is smooth.
-
-Blueprint: unitary_shimura.special_linear_cofactor_chart
--/
-theorem contMDiff_typeAInverseTranspose_symm (j : J) :
-    ContMDiff (Iₗ j) (Iₗ j) ∞ (typeAInverseTranspose (J := J)).symm :=
-  contMDiff_typeAInverseTranspose j
-
-local instance typeACofactorInvolutionMatrixChartedSpace : ChartedSpace M M := chartedSpaceSelf M
+attribute [local instance] chartedSpaceSelf
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in

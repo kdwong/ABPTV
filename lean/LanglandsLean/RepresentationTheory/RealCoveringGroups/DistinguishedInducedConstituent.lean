@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedTypeSubquotient
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRealization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothInducedCompactAction
 
 /-!
 # The distinguished subquotient of a smooth induced representation

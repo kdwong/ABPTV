@@ -2,21 +2,13 @@
 id: unitary_shimura.type_a_even_grassmann_matrix_highest_weight
 title: Matrix coordinates of an even orthogonal Grassmannian highest weight
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.type_a_orthogonal_grassmann_highest_weights
 - unitary_shimura.type_a_even_block_matrix_lie_equiv
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAHighestWeightPairing
-  declarations:
-  - Langlands.RealCoveringGroups.exists_typeAEvenGrassmannHighestWeight_with_matrix
-verification:
-  alignment: pending
 ---
 
 # Matrix coordinates of an even orthogonal Grassmannian highest weight
@@ -41,3 +33,5 @@ highest-weight vector on which this functional is nonzero and
 gives the evenness, dominance, and support conditions. Retaining
 the two matrix identities and this evaluation gives the claim.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAHighestWeightPairing.lean#L253) contains the formal proof of this independent result.

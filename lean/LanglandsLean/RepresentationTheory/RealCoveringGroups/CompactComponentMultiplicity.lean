@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
 
 /-!
 # Spherical multiplicity and the compact subgroup
@@ -222,28 +221,5 @@ def sphericalCompactMultiplicityRestrictionEquiv [IsIrreducible μ]
     rfl
   rw [he]
   exact IntertwiningMap.ofBijective r ⟨hr, hs⟩
-
-/-- Irreducibility of the subgroup's spherical multiplicity representation
-implies irreducibility on the whole compact normalizer quotient when the
-original spherical multiplicity is nonzero.
-
-Blueprint: unitary_shimura.compact_component_multiplicity
--/
-theorem sphericalCompactMultiplicity_irreducible_of_subgroup [IsIrreducible μ]
-    (hprod : ∀ k : K, ∃ m : ↥(M[K]), ∃ h : H, (m : G) * (h : G) = (k : G))
-    (i : IntertwiningMap σ (μ.comp (Subgroup.inclusion hHK))) (hi : i ≠ 0)
-    [Nontrivial C[K, μ]] [IsIrreducible sph[H, σ]] :
-    IsIrreducible sph[K, μ] := by
-  let q := compactComponentNormalizerQuotientEquiv A K H hHK hprod
-  let r := (sph[K, μ]).comp q.toMonoidHom
-  let t := sph[H, σ]
-  let e : Representation.Equiv r t := sphericalCompactMultiplicityRestrictionEquiv A K H hHK hprod i hi
-  let E := LinearEquiv.ofBijective
-    (IntertwiningMap.equivLinearMapAsModule r t e.toIntertwiningMap) e.bijective
-  have ht : IsSimpleModule (MonoidAlgebra ℂ W[H]) (Representation.asModule t) :=
-    (irreducible_iff_isSimpleModule_asModule t).mp inferInstance
-  have hr : IsIrreducible r :=
-    (irreducible_iff_isSimpleModule_asModule r).mpr (IsSimpleModule.congr E)
-  exact (irreducible_comp_surjective_iff q.toMonoidHom q.surjective _).mp hr
 
 end Langlands.RealCoveringGroups

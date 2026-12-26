@@ -2,11 +2,6 @@ import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorus
 import LanglandsLean.AlgebraicGroups.Tori.DiagonalWeightEmbedding
 import LanglandsLean.AlgebraicGroups.Tori.GeneralLinearWeightCocharacter
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Topology.Algebra.Order.Archimedean
-import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
 
 /-!
 # Diagonal exponentials and algebraic tori
@@ -87,7 +82,6 @@ private theorem eq_zero_of_forall_expWeightEvaluation (weights : M →+ (V →�
   have hz := ha v.toAdd
   rw [expWeightEvaluation, AddMonoidAlgebra.lift_apply] at hz
   exact hz
-
 
 open scoped TensorProduct
 open TauCeti
@@ -319,7 +313,7 @@ private theorem exists_real_diagonalExponential_torus_and_cocharacter {n : ℕ}
       rw [map_zero]
       apply laurentPolynomial_eq_zero_of_eval_pos
       intro u _
-      exact (gmRealPoint_appTop_eq_eval u a).symm.trans (ha u)
+      exact (gmPoint_appTop_eq_eval u a).symm.trans (ha u)
     let : IsClosedImmersion k.hom.hom.left := hk
     obtain ⟨q, hq⟩ := exists_groupHom_factor_of_separatingPoints k c gmRealPoint hsepGm (by
       intro u
@@ -354,36 +348,6 @@ theorem exists_realPoint_of_diagonalExponential_of_integerPoints {n : ℕ}
   intro t
   obtain ⟨p, hpt⟩ := hp t
   exact ⟨p ≫ j.hom.hom, by simpa only [Grp.comp_hom_hom, Category.assoc] using hpt⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A real diagonal exponential line lies in a closed split torus whose
-diagonal entries over every real algebra agree on equal exponential weights.
-
-Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
--/
-theorem exists_closedSplitTorus_of_real_diagonalExponential {n : ℕ}
-    (G : Grp (Over (Spec RR))) (i : G ⟶ GeneralLinear.groupScheme ℝ n)
-    [IsClosedImmersion i.hom.hom.left] (w : Fin n → ℝ) (g : ℝ → (pt ⟶ G.X))
-    (hg : ∀ t, (GeneralLinear.schemePointsMulEquiv n ℝ (g t ≫ i.hom.hom) :
-      Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun a ↦ Real.exp (t * w a))) :
-    ∃ (D : Grp (Over (Spec RR))) (j : D ⟶ G), IsSplitTorus ℝ D ∧
-      IsClosedImmersion j.hom.hom.left ∧
-      (∀ t, ∃ p : pt ⟶ D.X, p ≫ j.hom.hom = g t) ∧
-      ∀ (B : Type) [CommRing B] [Algebra ℝ B] (p : specOver ℝ B ⟶ D.X),
-        ∃ v : Fin n → B,
-          (GeneralLinear.schemePointsMulEquiv n B (p ≫ (j ≫ i).hom.hom) :
-            Matrix (Fin n) (Fin n) B) = Matrix.diagonal v ∧
-          ∀ a b, w a = w b → v a = v b := by
-  obtain ⟨D, j, hD, hj, hgD, hdiag, _⟩ :=
-    exists_real_diagonalExponential_torus_and_cocharacter (AddMonoidHom.id ℝ) ⟨1, rfl⟩ G i w g hg
-  refine ⟨D, j, hD, hj, ?_, hdiag⟩
-  intro t
-  obtain ⟨p, hp⟩ := hgD t
-  refine ⟨p, ?_⟩
-  let : Mono i.hom.hom := Over.mono_of_mono_left i.hom.hom
-  apply (cancel_mono i.hom.hom).mp
-  rw [Category.assoc, ← Grp.comp_hom_hom]
-  exact (GeneralLinear.schemePointsMulEquiv n ℝ).injective (Units.ext (hp.trans (hg t).symm))
 
 /-- A real diagonal exponential line admits an algebraic cocharacter with
 the same order and equalities among its weights.

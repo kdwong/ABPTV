@@ -1,6 +1,4 @@
 import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.TensorProduct.Associator
-import Mathlib.Algebra.Module.Torsion.Free
 
 /-! # Removal of a trivial irreducible factor of a tensor product -/
 

@@ -13,7 +13,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalBlockRotations
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalGrassmannHighestWeights
   declarations:
   - Langlands.RealCoveringGroups.typeACompactPlaneHalfTurn_mem_block
   - Langlands.RealCoveringGroups.typeACompactPlaneRotation_mem_block_of_same_block

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # A weight basis of the negative root subalgebra

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
-import Mathlib.RepresentationTheory.Basic
 
 /-!
 # Extension of the original compact Cartan representation

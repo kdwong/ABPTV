@@ -1,14 +1,12 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalComponentInclusionComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalComponentRootFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveLevelCorootSet
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCartanRootSystem
 
 /-!
 # Original derived component contributions to the level comparison
 
 Home node: unitary_shimura.original_reductive_level_comparison.
 Every homomorphism is restricted from the unchanged original normalized family.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,7 +15,6 @@ open LieAlgebra LieModule Langlands.RootData
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -31,9 +28,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalDerivedComponentTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 private theorem nonempty_split_roots_of_simple
     {U : Type*} [LieRing U] [LieAlgebra ℝ U] [FiniteDimensional ℝ U]

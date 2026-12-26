@@ -1,5 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordCompactRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordVolumeRotation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinSingleFactorRows
 
 /-! # The inducing and target spin actions in the exterior rows -/
@@ -17,8 +15,6 @@ attribute [local instance] LieRing.ofAssociativeRing
 set_option quotPrecheck false
 set_option Elab.async false
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
 variable {n : ℕ} {E : Type*} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   [T2Space E] [ConnectedSpace E]
 
@@ -34,7 +30,6 @@ local notation "S" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
 local notation "Iₒ" => 𝓘(ℝ, ↥S)
 private local instance : IsUniformAddGroup ↥S := (S).toAddSubgroup.isUniformAddGroup
 private local instance : CompleteSpace ↥S := FiniteDimensional.complete ℝ ↥S
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 variable (C : AlgebraicDoubleCover (Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ) E)
   (hp : IsCoveringMap (C.proj : E → Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ)) (s : ℝ)

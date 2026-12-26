@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRankOneWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRankOneAbsoluteScalars
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRankOneMultiplicityFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperators
 
 /-!
@@ -247,28 +247,6 @@ theorem petite_rankOne_meromorphic_formula
   exact congrArg (fun T ↦ (T φ) v)
     (petite_rankOne_positive_formula C r hπ μ μ₀ Q hQ hV hμ hr h0 hadd h4 hlevel
       hκ hweights S hS s hs)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- At ordinary parameters, the continuous standard value equals the rational factor.
-
-Blueprint: unitary_shimura.petite_simple_intertwiner
--/
-theorem petite_rankOne_ordinary_formula (z : ℂ)
-    (hden : 1 + z / ((1 - κ : ℝ) : ℂ) ≠ 0)
-    (hcont : ∀ φ v, ContinuousAt (fun w ↦ (S w φ) v) z) :
-    S z = normalizedWeylFactor Q (z / ((1 - κ : ℝ) : ℂ)) := by
-  ext φ v
-  have hfactor : ContinuousAt
-      (fun w : ℂ ↦ (normalizedWeylFactor Q (w / ((1 - κ : ℝ) : ℂ)) φ) v) z := by
-    change ContinuousAt (fun w : ℂ ↦ (1 + w / ((1 - κ : ℝ) : ℂ))⁻¹ •
-      (φ v + (w / ((1 - κ : ℝ) : ℂ)) • (Q φ) v)) z
-    exact ((continuousAt_const.add (continuousAt_id.div_const _)).inv₀ hden).smul
-      (continuousAt_const.add ((continuousAt_id.div_const _).smul continuousAt_const))
-  exact tendsto_nhds_unique_of_eventuallyEq
-    ((hcont φ v).tendsto.mono_left nhdsWithin_le_nhds)
-    (hfactor.tendsto.mono_left nhdsWithin_le_nhds)
-    (petite_rankOne_meromorphic_formula C r hπ μ μ₀ Q hQ hV hμ hr h0 hadd h4 hlevel
-      hκ hweights S hS φ v z)
 
 end Petite
 

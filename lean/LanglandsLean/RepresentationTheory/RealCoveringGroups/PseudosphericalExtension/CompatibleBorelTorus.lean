@@ -1,18 +1,13 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
-import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Matrix.Hermitian
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointTangent
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricMaximalityFromCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClosedRootSetCartanElement
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.SplitBorelIntersection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelStableSplitTorus
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 /-!
 # A compatible torus from a split Cartan
@@ -101,7 +96,6 @@ end Langlands.RealCoveringGroups
 
 end
 
-
 section
 
 /-!
@@ -127,14 +121,8 @@ local notation "Chart" G:arg =>
   𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
-
-private abbrev realHom {T G : Grp (Over S)} (f : T ⟶ G) :
-    (pt ⟶ T.X) →* (pt ⟶ G.X) :=
-  ((yonedaGrp.map f).app (op pt)).hom
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
@@ -147,7 +135,7 @@ theorem mem_realDifferential_range_of_lieGroupExp_mem
     (X : Tangent G)
     (hX : ∀ t : ℝ, ∃ y : pt ⟶ T.X,
       y ≫ f.hom.hom = lieGroupExp (I := Chart G) (t • X)) :
-    X ∈ (LieGroups.homLieDifferential (I := Chart T) (J := Chart G) (realHom f)).toLinearMap.range := by
+    X ∈ (LieGroups.homLieDifferential (I := Chart T) (J := Chart G) (realGroupHom f)).toLinearMap.range := by
   let q : dpt ⟶ G.X := (realPointTangent G.X.left (1 : pt ⟶ G.X) X).val
   have hf := (IsClosedImmersion.isAffine_surjective_of_isAffine f.hom.hom.left).2
   have hker : RingHom.ker f.hom.hom.left.appTop.hom ≤ RingHom.ker q.left.appTop.hom := by
@@ -209,7 +197,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -227,10 +214,8 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
@@ -292,7 +277,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -306,14 +290,11 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup originalRealLieSimplicityT2
-  originalRealLieSimplicityRegularity originalRealLieSimplicityFinite
-  originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra originalCompactComponentsAlgClosure
 
-attribute [local instance] matrixRepresentationPointTopology matrixRepresentationPointT2
-  matrixRepresentationPointChart matrixRepresentationPointLieGroup matrixRepresentationComplete
+attribute [local instance] realPointsTopology realPoints_t2Space realPointsChartedSpace
+  realPoints_lieGroup matrixRepresentationComplete
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -321,7 +302,6 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
-
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4500000 in
@@ -341,7 +321,7 @@ theorem exists_splitTorus_of_negated_borelIntersection
     letI : Smooth (B : Grp (Over S)).X.hom := (smooth_geometricallyConnected_of_geometricBorel G B hB).1
     ∀ (hs : ContMDiff (Chart G) (Chart G) ∞ θ) (hi : ContMDiff (Chart G) (Chart G) ∞ θ.symm),
       let j : (pt ⟶ (B : Grp (Over S)).X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
-      let b := (LieGroups.homLieHom j (contMDiff_borelGroupHom_realPoints B.arrow)).range
+      let b := (LieGroups.homLieHom j (realGroupHom_smooth B.arrow)).range
       let τ := mulAutDifferential θ hs hi
       let a := b ⊓ b.comap τ.toLieHom
       (∀ X : a, τ (X : Tangent G) = -(X : Tangent G)) →
@@ -352,7 +332,7 @@ theorem exists_splitTorus_of_negated_borelIntersection
           letI : Smooth (T : Grp (Over S)).X.hom := hsplit.smooth
           let i : (pt ⟶ (T : Grp (Over S)).X) →* (pt ⟶ G.X) := ((yonedaGrp.map T.arrow).app (op pt)).hom
           T ≤ B ⊓ (Subobject.pullback ϑ).obj B ∧
-            (LieGroups.homLieHom i (contMDiff_borelGroupHom_realPoints T.arrow)).range = a := by
+            (LieGroups.homLieHom i (realGroupHom_smooth T.arrow)).range = a := by
   intro hs hi j b τ a hneg
   let C := (B : Grp (Over S))
   let : IsClosedImmersion B.arrow.hom.hom.left := isClosedSubgroupScheme_of_geometricBorel G B hB
@@ -361,7 +341,7 @@ theorem exists_splitTorus_of_negated_borelIntersection
   let I := Chart G
   let J := B ⊓ (Subobject.pullback ϑ).obj B
   let A := (J : Grp (Over S))
-  let hj := contMDiff_borelGroupHom_realPoints B.arrow
+  let hj := realGroupHom_smooth B.arrow
   let : IsSolvable (Tangent C) := isSolvable_realLie_of_geometricBorel G B hB
   let : IsSolvable b := inferInstanceAs (IsSolvable (LieGroups.homLieHom j hj).range)
   obtain ⟨n, f, hf, hRθ⟩ := exists_algebraic_cartanMatrix_closedImmersion G ϑ hϑ θ hreal hc
@@ -481,29 +461,27 @@ theorem exists_splitTorus_of_negated_borelIntersection
     have h₂ : r₂ ≫ B.arrow = T.arrow ≫ ϑ := by
       dsimp only [r₂]
       rw [Category.assoc, (Subobject.isPullback ϑ B).w, ← Category.assoc, Subobject.ofLE_arrow]
-    let rmap {U V : Grp (Over S)} (r : U ⟶ V) :
-        (pt ⟶ U.X) →* (pt ⟶ V.X) := ((yonedaGrp.map r).app (op pt)).hom
-    have hj₁ : (rmap B.arrow).comp (rmap r₁) = rmap T.arrow := by
+    have hj₁ : (realGroupHom B.arrow).comp (realGroupHom r₁) = realGroupHom T.arrow := by
       apply MonoidHom.ext
       intro x
       change (x ≫ r₁.hom.hom) ≫ B.arrow.hom.hom = x ≫ T.arrow.hom.hom
       rw [Category.assoc, ← Grp.comp_hom_hom, h₁]
-    have hj₂ : (rmap B.arrow).comp (rmap r₂) = θ.toMonoidHom.comp (rmap T.arrow) := by
+    have hj₂ : (realGroupHom B.arrow).comp (realGroupHom r₂) = θ.toMonoidHom.comp (realGroupHom T.arrow) := by
       apply MonoidHom.ext
       intro x
       change (x ≫ r₂.hom.hom) ≫ B.arrow.hom.hom = θ (x ≫ T.arrow.hom.hom)
       rw [hreal, Category.assoc, ← Grp.comp_hom_hom, h₂, Grp.comp_hom_hom, Category.assoc]
-    have hd₁ := LieGroups.homLieDifferential_comp (rmap r₁) (rmap B.arrow)
-      (contMDiff_borelGroupHom_realPoints r₁) hj
-    have hd₂ := LieGroups.homLieDifferential_comp (rmap r₂) (rmap B.arrow)
-      (contMDiff_borelGroupHom_realPoints r₂) hj
-    have hd₃ := LieGroups.homLieDifferential_comp (rmap T.arrow) θ.toMonoidHom
-      (contMDiff_borelGroupHom_realPoints T.arrow) hs
+    have hd₁ := LieGroups.homLieDifferential_comp (realGroupHom r₁) (realGroupHom B.arrow)
+      (realGroupHom_smooth r₁) hj
+    have hd₂ := LieGroups.homLieDifferential_comp (realGroupHom r₂) (realGroupHom B.arrow)
+      (realGroupHom_smooth r₂) hj
+    have hd₃ := LieGroups.homLieDifferential_comp (realGroupHom T.arrow) θ.toMonoidHom
+      (realGroupHom_smooth T.arrow) hs
     rw [hj₁] at hd₁
     rw [hj₂] at hd₂
-    exact ⟨⟨LieGroups.homLieHom (rmap r₁) (contMDiff_borelGroupHom_realPoints r₁) Z,
+    exact ⟨⟨LieGroups.homLieHom (realGroupHom r₁) (realGroupHom_smooth r₁) Z,
         (congrArg (fun d ↦ d Z) hd₁).symm⟩,
-      ⟨LieGroups.homLieHom (rmap r₂) (contMDiff_borelGroupHom_realPoints r₂) Z,
+      ⟨LieGroups.homLieHom (realGroupHom r₂) (realGroupHom_smooth r₂) Z,
         (congrArg (fun d ↦ d Z) (hd₃.symm.trans hd₂)).symm⟩⟩
   · intro X hX
     apply mem_realDifferential_range_of_lieGroupExp_mem T.arrow X
@@ -531,7 +509,7 @@ theorem exists_stable_splitMaximalTorus_of_borelIntersection
     letI : Smooth (B : Grp (Over S)).X.hom := (smooth_geometricallyConnected_of_geometricBorel G B hB).1
     ∀ (hs : ContMDiff (Chart G) (Chart G) ∞ θ) (hi : ContMDiff (Chart G) (Chart G) ∞ θ.symm),
       let j : (pt ⟶ (B : Grp (Over S)).X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
-      let b := (LieGroups.homLieHom j (contMDiff_borelGroupHom_realPoints B.arrow)).range
+      let b := (LieGroups.homLieHom j (realGroupHom_smooth B.arrow)).range
       let τ := mulAutDifferential θ hs hi
       let a := b ⊓ b.comap τ.toLieHom
       (∀ X : a, τ (X : Tangent G) = -(X : Tangent G)) →
@@ -572,7 +550,6 @@ theorem exists_stable_splitMaximalTorus_of_borelIntersection
   exact stable_splitTorus_of_le_geometricBorel_and_pullback G B hB ϑ hϑ θ hreal hc
     T hclosed hsplit (hTJ.trans inf_le_left) (hTJ.trans inf_le_right)
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in
 /-- Negation and self-centralization for a prescribed Borel are obtained from
@@ -596,7 +573,7 @@ theorem exists_stable_splitMaximalTorus_of_splitBorelComparison_of_isKilling
     letI : IsAffine (B : Grp (Over S)).X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
     letI : Smooth (B : Grp (Over S)).X.hom := (smooth_geometricallyConnected_of_geometricBorel G B hB).1
     let j : (pt ⟶ (B : Grp (Over S)).X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
-    let b := (LieGroups.homLieHom j (contMDiff_borelGroupHom_realPoints B.arrow)).range
+    let b := (LieGroups.homLieHom j (realGroupHom_smooth B.arrow)).range
     (complexifiedLieSubalgebra b).toSubmodule =
       (complexifiedLieSubalgebra b₀).toSubmodule.map e.toLinearMap →
     ∃ T : Subobject G, IsGeometricMaximalTorus ℝ ℂ G T ∧
@@ -610,7 +587,7 @@ theorem exists_stable_splitMaximalTorus_of_splitBorelComparison_of_isKilling
   let : GeometricallyConnected (G.X.left ↘ S) := ‹GeometricallyConnected G.X.hom›
   intro j b hcomp
   let : IsSolvable (Tangent C) := isSolvable_realLie_of_geometricBorel G B hB
-  let : IsSolvable b := (LieGroups.homLieHom j (contMDiff_borelGroupHom_realPoints B.arrow)).isSolvable_range
+  let : IsSolvable b := (LieGroups.homLieHom j (realGroupHom_smooth B.arrow)).isSolvable_range
   obtain ⟨hs, hi, hab⟩ :=
     exists_cartanDifferential_solvable_intersection_isLieAbelian G ϑ hϑ θ hreal hc
   let τ := mulAutDifferential θ hs hi
@@ -634,44 +611,6 @@ theorem exists_stable_splitMaximalTorus_of_splitBorelComparison_of_isKilling
     refine ⟨?_, hcent x⟩
     intro hx y
     exact congrArg Subtype.val (trivial_lie_zero _ _ y ⟨x, hx⟩)
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2500000 in
-/-- The original geometric Borel contains a compatible split maximal
-torus when its complexified Lie algebra is conjugate to the
-nonnegative root spaces of an original split Cartan. -/
-theorem exists_stable_splitMaximalTorus_of_splitBorelComparison
-    (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
-    [GeometricallyConnected G.X.hom]
-    (hG : IsGeometricallyAlmostSimple ℝ ℂ G)
-    (B : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B)
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
-    (θ : MulAut (pt ⟶ G.X)) (hreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hc : @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
-      {z | z ≫ ϑ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z})
-    (a₀ : LieSubalgebra ℝ (Tangent G)) [a₀.IsCartanSubalgebra] [IsTriangularizable ℝ a₀ (Tangent G)]
-    (H : a₀) (hreg : ∀ α : a₀.root, α.1 H ≠ 0)
-    (b₀ : LieSubalgebra ℝ (Tangent G))
-    (h₀ : b₀.toSubmodule = a₀.toSubmodule ⊔
-      ⨆ α : {α : a₀.root // 0 < α.1.1 H}, (rootSpace a₀ (α.1.1 : a₀ → ℝ)).toSubmodule)
-    (e : (ℂ ⊗[ℝ] Tangent G) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] Tangent G)) :
-    letI : IsClosedImmersion B.arrow.hom.hom.left := isClosedSubgroupScheme_of_geometricBorel G B hB
-    letI : IsAffine (B : Grp (Over S)).X.left := isAffine_of_isAffineHom B.arrow.hom.hom.left
-    letI : Smooth (B : Grp (Over S)).X.hom := (smooth_geometricallyConnected_of_geometricBorel G B hB).1
-    let j : (pt ⟶ (B : Grp (Over S)).X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
-    let b := (LieGroups.homLieHom j (contMDiff_borelGroupHom_realPoints B.arrow)).range
-    (complexifiedLieSubalgebra b).toSubmodule =
-      (complexifiedLieSubalgebra b₀).toSubmodule.map e.toLinearMap →
-    ∃ T : Subobject G, IsGeometricMaximalTorus ℝ ℂ G T ∧
-      IsSplitTorus ℝ (T : Grp (Over S)) ∧ T ≤ B ∧
-      ∀ x ∈ subgroupSchemePoints G T pt, θ x ∈ subgroupSchemePoints G T pt := by
-  let : GeometricallyConnected (G.X.left ↘ S) := ‹GeometricallyConnected G.X.hom›
-  let : Smooth (G.X.left ↘ S) := ‹Smooth G.X.hom›
-  let : IsSimple ℝ (Tangent G) :=
-    isSimple_realLie_of_geometricallyAlmostSimple_of_compactRealForm G hG ϑ hϑ θ hreal hc
-  exact exists_stable_splitMaximalTorus_of_splitBorelComparison_of_isKilling
-    G B hB ϑ hϑ θ hreal hc a₀ H hreg b₀ h₀ e
-
 
 end Langlands.RealCoveringGroups
 

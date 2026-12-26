@@ -2,7 +2,7 @@
 id: unitary_shimura.symplectic_real_tangent_matrices
 title: Real tangent vectors and symplectic infinitesimal matrices
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -11,15 +11,6 @@ uses:
 - unitary_shimura.real_points_lie_structure
 - classical_and_exceptional_groups.symplectic_scheme_smooth
 - classical_and_exceptional_groups.symplectic_scheme_tangent_matrices
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticRealTangentMatrices
-  declarations:
-  - Langlands.RealCoveringGroups.realSymplecticTangentMatrixEquiv
-  - Langlands.RealCoveringGroups.realSymplecticTangentMatrixEquiv_baseChange
-verification:
-  alignment: pending
 ---
 
 # Real tangent vectors and symplectic infinitesimal matrices
@@ -40,3 +31,5 @@ infinitesimal matrix comparison takes each such point to the
 coefficient of $\varepsilon$. Naturality of the matrix point map
 applies the given homomorphism of dual numbers to each entry.
 $\square$
+
+The earlier Lean edition contains the proof in [`SymplecticRealTangentMatrices.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SymplecticRealTangentMatrices.lean).

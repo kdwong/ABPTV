@@ -2,24 +2,16 @@
 id: unitary_shimura.spherical_petite_detection_reduction
 title: Deduction of detection for a compact family from Theorem 13.23
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.spherical_unitarity_detection
 - unitary_shimura.petite_positivity_transfer
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteDetection
-  declarations:
-  - Langlands.RealCoveringGroups.spherical_unitarizable_iff_of_theorem1323
-verification:
-  alignment: aligned
 ---
 
-# Deduction of detection for a compact family from Theorem 13.23
+# Deduction of detection for a compact family from ABPTV 13.23
 
 Let \(K\) be a group, let \(\mathfrak l\) be a real Lie algebra, and
 let \(V\) be a complex vector space with compatible actions \(\pi\)
@@ -67,8 +59,7 @@ this equivalence with the stated detection equivalence on
 
 In Lemmas 12.1, 12.4, 12.7, and 12.9, the multiplicity representations
 must be the actual spherical Weyl multiplicities. The form
-identifications and operator naturality must be supplied from Theorem
-13.10 and Corollary 13.19 on their established parameter domain. The
+identifications and operator naturality must be supplied from [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Corollary 13.19](https://doi.org/10.1090/S0894-0347-06-00530-3) on their established parameter domain. The
 displayed tables and the classical classification of petite Weyl
 representations must supply the equality of irreducible supports.
 These applications are not asserted merely by the general deduction.
@@ -81,3 +72,5 @@ trivial compact representation when comparing irreducible Weyl supports.
 The spherical normalization already makes the form positive on its
 isotypic subspace. Adjoining this representation therefore leaves the
 required nonnegativity condition unchanged.
+
+The earlier Lean edition contains the proof in [`SphericalPetiteDetection.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalPetiteDetection.lean#L35).

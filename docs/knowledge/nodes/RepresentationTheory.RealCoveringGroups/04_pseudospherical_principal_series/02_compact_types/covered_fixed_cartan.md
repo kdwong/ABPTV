@@ -2,7 +2,7 @@
 id: unitary_shimura.covered_fixed_cartan
 title: The fixed part of the original Cartan under the covering differential
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -10,16 +10,9 @@ uses:
   - unitary_shimura.cartan_fixed_differential
   - unitary_shimura.one_parameter_subgroups
   - unitary_shimura.covering_subgroups
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredFixedCartan
-  declarations:
-    - Langlands.RealCoveringGroups.exists_lieEquiv_comap_fixedPart_of_cover
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # The fixed part of the original Cartan under the covering differential
@@ -62,3 +55,5 @@ with \(dX=Y\). Since \(Y\in\mathfrak b\), this \(X\) belongs to
 \(d^{-1}(\mathfrak b)\). The restriction is therefore surjective.
 It preserves brackets and scalar multiplication because it is the
 restriction of the actual differential Lie homomorphism. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveredFixedCartan.lean#L43) contains the formal proof of this independent result.

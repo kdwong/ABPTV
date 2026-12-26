@@ -141,24 +141,6 @@ theorem orthogonalLongSumRootSL2_rotation (t : ℝ) :
   rw [orthogonalLongRootSL2_rotation]
   simp [longSumRootChange, Matrix.fromBlocks_multiply, negativePlaneReflection_rotation]
 
-/-- For the long sum root the two paired planes have equal
-hyperbolic parameters.
-
-Blueprint: unitary_shimura.orthogonal_rank_one_rotations
--/
-theorem orthogonalLongSumRootSL2_diagonal (t : ℝ) :
-    (orthogonalLongSumRootSL2 (sl2Diagonal t)).val =
-      Matrix.fromBlocks (Matrix.diagonal ![Real.cosh t, Real.cosh t])
-        (Matrix.diagonal ![Real.sinh t, Real.sinh t])
-        (Matrix.diagonal ![Real.sinh t, Real.sinh t])
-        (Matrix.diagonal ![Real.cosh t, Real.cosh t]) := by
-  change longSumRootChange * (orthogonalLongRootSL2 (sl2Diagonal t)).val * longSumRootChange = _
-  rw [orthogonalLongRootSL2_diagonal]
-  simp only [longSumRootChange, Matrix.fromBlocks_multiply, Matrix.zero_mul, Matrix.mul_zero,
-    Matrix.one_mul, Matrix.mul_one, add_zero, zero_add, negativePlaneReflection]
-  congr 1 <;> simp only [Matrix.diagonal_mul_diagonal] <;>
-    congr 1 <;> funext i <;> fin_cases i <;> simp
-
 private theorem longSumRootChange_conj_cartan (x y : ℝ) :
     longSumRootChange * orthogonalLongSplitCartan x (-y) * longSumRootChange =
       orthogonalLongSplitCartan x y := by

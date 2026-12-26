@@ -12,17 +12,10 @@ local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
-local instance actualPosOver (A : Grp (Over S)) : A.X.left.Over S := ⟨A.X.hom⟩
-local instance actualPosGrp (A : Grp (Over S)) : GrpObj (A.X.left.asOver S) := A.grp
-local instance actualPosTopology (A : Grp (Over S)) : TopologicalSpace (pt ⟶ A.X) := realPointsTopology A.X.left
-local instance actualPosCharts (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)] :
-    ChartedSpace (Model A) (pt ⟶ A.X) := realPointsChartedSpace A.X.left
-local instance actualPosLie (A : Grp (Over S)) [IsAffine A.X.left] [Smooth (A.X.left ↘ S)] :
-    LieGroup (Chart A) ∞ (pt ⟶ A.X) := realPoints_lieGroup A.X.left
-local instance actualPosComm (A : Grp (Over S)) [IsCommMonObj A.X] : CommGroup (CocharacterGroup R A) :=
-  inferInstanceAs (CommGroup (𝔾ₘ R ⟶ A))
-local instance actualPosTopGroup (A : Grp (Over S)) [IsAffine A.X.left] :
-    IsTopologicalGroup (pt ⟶ A.X) := realPoints_isTopologicalGroup (G := A.X.left)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup
+attribute [local instance] actualCocharDiffComm
+attribute [local instance] RealGroupPoints.topologicalGroup
 variable {A B : Grp (Over S)} [IsAffine A.X.left] [IsAffine B.X.left]
   [Smooth (A.X.left ↘ S)] [Smooth (B.X.left ↘ S)]
 
@@ -31,13 +24,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem actual_cartanMapDifferential_cocharacter (f : A ⟶ B) (c : CocharacterGroup R A) :
     cartanMapDifferential f (cocharacterTangent c) = cocharacterTangent (c ≫ f) := by
   let fR : (pt ⟶ A.X) →* (pt ⟶ B.X) := ((yonedaGrp.map f).app (op pt)).hom
-  have hf : ContMDiff (Chart A) (Chart B) ∞ fR := by
-    let g := f.hom.hom.left
-    let : g.IsOver S := ⟨Over.w f.hom.hom⟩
-    let : IsMonHom (g.asOver S) := by
-      change IsMonHom f.hom.hom
-      infer_instance
-    exact contMDiff_realPointsMap A.X.left g
+  have hf : ContMDiff (Chart A) (Chart B) ∞ fR := realGroupHom_smooth f
   have hc : ContMDiff 𝓘(ℝ, ℝ) (Chart A) ∞ (cocharacterRealMap c) := by
     let : TopologicalSpace (points ℝ A.X.left ℝ) := realPointsTopology A.X.left
     let : ChartedSpace (Model A) (points ℝ A.X.left ℝ) := realPointsChartedSpace A.X.left
@@ -102,6 +89,4 @@ theorem two_smul_mem_range_of_even_pairing_range
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
   exact dvd_mul_right 2 (B x y)
 end Langlands.RealCoveringGroups
-
-
 

@@ -1,9 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalReferenceFamily
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactIdentityReference
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAmbientCoveringMaps
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteFiniteCartanComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
 
 /-! # Spherical petite types on the original compact identity subgroup -/
 
@@ -42,19 +40,7 @@ local notation "C[" K "]" => (Subgroup.connectedComponentOfOne ↥K).map (K).sub
 set_option quotPrecheck false in
 local notation "N[" A "," K "]" => K ⊓ Subgroup.normalizer (A : Set _)
 set_option quotPrecheck false in
-local notation "Q[" A "," K "]" => ↥(N[A, K]) ⧸ (A).subgroupOf (N[A, K])
-set_option quotPrecheck false in
 local notation "d[" src "," dst "," f "]" => (homLieDifferential (I := src) (J := dst) f).toLinearMap
-
-set_option maxHeartbeats 1500000 in
-private def HasPrescribedSphericalPetiteClassification
-    (A K : Subgroup H) [ChartedSpace W K] [LieGroup IW ∞ K] [CompactSpace K]
-    (rootOf : rootIndex → R) (rotation : rootIndex → ℝ → K) (h₀ : ∀ i, rotation i 0 = 1) : Prop :=
-  ∃ (Δ : P.Base) (w : Q[A, K] ≃* P.weylGroup) (v : rootIndex → ↥(N[A, K])),
-    (∀ i, (v i).val = (rotation i (Real.pi / 2)).val) ∧
-    (∀ i, w (QuotientGroup.mk (v i)) = weylGroup.ofIdx P (rootOf i)) ∧
-    SphericalPetiteClassification (I := IW) P Δ A K
-      (fun i ↦ rootCompactGenerator (I := IW) (rotation i) (h₀ i)) w
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3600000 in
@@ -104,112 +90,8 @@ private theorem exists_prescribedSphericalPetiteClassification_of_finiteCartanCo
 
 end ReferenceTransfer
 
-section PrescribedReferenceFamily
-
-open Matrix
-
-attribute [local instance] realVectorGroupChartedSpace realVectorGroupLieGroup
-
-private instance prescribedReferenceFinite {E G : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [Group G] [TopologicalSpace G] [ChartedSpace E G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) := inferInstanceAs (FiniteDimensional ℝ E)
-
-local instance (priority := 2000) prescribedReferenceMatrixTopology
-    {i : Type*} [Fintype i] [DecidableEq i] : TopologicalSpace (Matrix i i ℝ) :=
-  let m : NormedAddCommGroup (Matrix i i ℝ) := inferInstance
-  m.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-
-local instance prescribedReferenceMatrixComplete
-    {i : Type*} [Fintype i] [DecidableEq i] : CompleteSpace (Matrix i i ℝ) :=
-  FiniteDimensional.complete ℝ _
-
-local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 4200000 in
-private theorem exists_classical_reductive_reference_with_prescribed_weyl_data
-    {G E V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-    [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    [HasCentralRadical ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (θ : MulAut G) (hs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ)
-    (hi : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ θ.symm) (hinv : Function.Involutive θ)
-    [ChartedSpace V (cartanFixedSubgroup θ)] [LieGroup 𝓘(ℝ, V) ∞ (cartanFixedSubgroup θ)]
-    [CompactSpace (cartanFixedSubgroup θ)]
-    {r : ℕ} (R : G →* (Matrix (Fin r) (Fin r) ℝ)ˣ)
-    (hR : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Matrix (Fin r) (Fin r) ℝ) ∞ R)
-    (hRi : Function.Injective R)
-    (hRθ : ∀ x, (R (θ x) : Matrix (Fin r) (Fin r) ℝ) =
-      (↑((R x)⁻¹) : Matrix (Fin r) (Fin r) ℝ)ᵀ)
-    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a (GroupLieAlgebra 𝓘(ℝ, E) G)]
-    (ha : ∀ X : a, mulAutDifferential θ hs hi (X : GroupLieAlgebra 𝓘(ℝ, E) G) =
-      -(X : GroupLieAlgebra 𝓘(ℝ, E) G))
-    (hAb : ∀ X Y : a, ⁅(X : GroupLieAlgebra 𝓘(ℝ, E) G),
-      (Y : GroupLieAlgebra 𝓘(ℝ, E) G)⁆ = 0)
-    (φ : a.root → 𝔰 →ₗ⁅ℝ⁆ GroupLieAlgebra 𝓘(ℝ, E) G)
-    (hφ : ∀ α, IsNormalizedRootHom (IC := 𝓘(ℝ, V)) a (cartanFixedSubgroup θ).subtype
-      θ hs hi α (φ α)) :
-    let 𝔤 := GroupLieAlgebra 𝓘(ℝ, E) G
-    let D := derivedSeries ℝ 𝔤 1
-    let aD := a.comap D.incl
-    let : IsKilling ℝ D := isKilling_derivedSeries
-    let : aD.IsCartanSubalgebra := isCartanSubalgebra_comap_derivedSeries a
-    let : IsTriangularizable ℝ aD D := Langlands.RootData.isTriangularizable_comap_ideal a D
-    let P := IsKilling.rootSystem aD
-    let n := Module.finrank ℝ (center ℝ 𝔤)
-    let Z := Multiplicative (Fin n → ℝ)
-    HasClassicalSimpleCartanTypes aD →
-    ∃ T : SemisimplePetiteReference,
-      let H := Z × T.G
-      let M := 𝓘(ℝ, (Fin n → ℝ) × T.E)
-      let J := 𝓘(ℝ, T.V)
-      let : ChartedSpace ((Fin n → ℝ) × T.E) H :=
-        inferInstanceAs (ChartedSpace (ModelProd (Fin n → ℝ) T.E) H)
-      let : LieGroup M ∞ H :=
-        (show M = (𝓘(ℝ, Fin n → ℝ)).prod 𝓘(ℝ, T.E) from modelWithCornersSelf_prod).symm ▸
-          inferInstanceAs (LieGroup ((𝓘(ℝ, Fin n → ℝ)).prod 𝓘(ℝ, T.E)) ∞ H)
-      let 𝔥 := GroupLieAlgebra M H
-      let τ := (splitCenterInvolution (Fin n → ℝ)).prodCongr T.θ
-      let A' := T.A.comap (MonoidHom.snd Z T.G)
-      let K' := (⊥ : Subgroup Z).prod T.K
-      ∃ (L : 𝔤 ≃ₗ⁅ℝ⁆ 𝔥) (b : LieSubalgebra ℝ 𝔥)
-        (hτ : ContMDiff M M ∞ τ) (hτi : ContMDiff M M ∞ τ.symm),
-        HasCentralRadical ℝ 𝔥 ∧ b.IsCartanSubalgebra ∧
-        (∀ X : b, mulAutDifferential τ hτ hτi (X : 𝔥) = -(X : 𝔥)) ∧
-        (∀ X, X ∈ a ↔ L X ∈ b) ∧
-        (∀ X, L (mulAutDifferential θ hs hi X) = mulAutDifferential τ hτ hτi (L X)) ∧
-        cartanFixedSubgroup τ = K' ∧
-        A' = Subgroup.centralizer (exponentialSubgroup (M := M) b.toSubmodule : Set H) ∧
-        ∃ (m : ℕ) (Q : H →* (Matrix (Fin m) (Fin m) ℝ)ˣ),
-          ContMDiff M 𝓘(ℝ, Matrix (Fin m) (Fin m) ℝ) ∞ Q ∧ Function.Injective Q ∧
-          (∀ x, (Q (τ x) : Matrix (Fin m) (Fin m) ℝ) = (↑((Q x)⁻¹) : Matrix (Fin m) (Fin m) ℝ)ᵀ) ∧
-          ∃ (s : ChartedSpace T.V K'),
-            letI := s
-            ∃ (hKL : LieGroup J ∞ K') (hKc : CompactSpace K') (hKn : ConnectedSpace K'),
-              letI := hKL
-              letI := hKc
-              letI := hKn
-              ContMDiff J M ∞ K'.subtype ∧
-              ∃ (q : a.root ≃ aD.root) (refRotation : a.root → ℝ → K') (hη₀ : ∀ α, refRotation α 0 = 1),
-                (∀ α (X : aD), (q α).1 X = α.1 ⟨X.val.val, X.property⟩) ∧
-                (∀ α, ContMDiff 𝓘(ℝ, ℝ) J ∞ (refRotation α)) ∧ (∀ α s t, refRotation α (s + t) = refRotation α s * refRotation α t) ∧
-                (∀ α, mfderiv 𝓘(ℝ, ℝ) M (fun t ↦ K'.subtype (refRotation α t)) 0 (1 : ℝ) =
-                  L (normalizedRootGenerator (φ α))) ∧
-                HasPrescribedSphericalPetiteClassification (W := T.V)
-                  P A' K' q.toFun refRotation hη₀ := by
-  exact exists_classical_reductive_reference_of_prescribed_roots
-    (V := V) θ hs hi hinv R hR hRi hRθ a ha hAb φ hφ
-
-end PrescribedReferenceFamily
-
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing openSubgroupChartedSpace
-  openSubgroupLieGroup realVectorGroupChartedSpace realVectorGroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing openSubgroupChartedSpace openSubgroupLieGroup realVectorGroupChartedSpace realVectorGroupLieGroup
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -274,7 +156,7 @@ set_option quotPrecheck false in
 local notation "W[" A "," K "]" => ↥(N[A, K]) ⧸ (A).subgroupOf (N[A, K])
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 14000000 in
+set_option maxHeartbeats 56000000 in
 set_option synthInstance.maxHeartbeats 180000 in
 /-- The original compact identity subgroup has the spherical petite
 classification for its prescribed normalized family, with precisely
@@ -365,7 +247,7 @@ theorem exists_originalClassicalIdentity_sphericalPetite
   have hinv : Function.Involutive θ := by
     intro x
     rw [hθ, hθ, Category.assoc, ← Grp.comp_hom_hom, hϑ, Grp.id_hom_hom, Category.comp_id]
-  have reference := exists_classical_reductive_reference_with_prescribed_weyl_data
+  have reference := exists_classical_reductive_reference_of_prescribed_roots
     («E» := E G) (V := V) θ hs hi hinv R₀ hR₀ hR₀i hR₀θ
   have prescribed := reference a ha hAb φ hφ
   have family := prescribed hClassical

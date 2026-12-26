@@ -2,9 +2,7 @@ import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorusRestrictio
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearRootData
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 
 /-! # The Borel subgroup meets every real component of the imaginary-parameter Levi -/
 

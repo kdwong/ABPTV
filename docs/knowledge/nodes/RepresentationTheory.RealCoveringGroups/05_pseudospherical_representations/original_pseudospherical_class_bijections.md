@@ -8,6 +8,7 @@ topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.original_distinguished_constituent
+- unitary_shimura.harish_chandra_modules
 - unitary_shimura.infinitesimal_character
 - unitary_shimura.distinguished_factor
 - unitary_shimura.pseudospherical_extension
@@ -41,7 +42,20 @@ correspondence sends an inducing class to its distinguished constituent of
 global central character gives bijections from all three sets of classes
 to the genuine characters of the covering group's centre.
 
-The Lean declaration constructs the compatible split Cartan for the given
-Borel and verifies these bijections and the scalar actions on their
-representatives. Its transitive axioms are `propext`, `Classical.choice`,
-and `Quot.sound`.
+Fix a [[node:unitary_shimura.harish_chandra_modules|complexification]]
+$r:\widetilde K\to K_{\mathbb C}$ of the compact subgroup of the given cover.
+The classes on the Harish-Chandra side are taken for the algebraic pair.
+The compact types and the action of the central kernel are read on
+restriction along $r$. The nonidentity element of the kernel acts by $-1$.
+
+**Proof.** The distinguished quotient of [[result:5.5]] has a unique
+rational extension to the complexified compact group. Since $r$ has
+Zariski dense image, a linear map between two such extensions intertwines
+their rational actions if it intertwines the restrictions. Indeed, for
+each vector and each linear functional the difference of the two matrix
+coefficients is regular and vanishes on the image of $r$. Thus the
+fixed-character uniqueness and compact-type recovery in [[result:5.6]]
+give inverse maps on the indicated classes. Central elements act on the
+quotient by the same scalars as on the inducing type. Applying the
+corrected restriction theorem of [[result:5.1]] proves the assertion
+about central characters. $\square$

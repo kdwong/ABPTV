@@ -25,10 +25,7 @@ variable {EG HG G EK HK : Type*}
   [ChartedSpace HK (cartanFixedSubgroup θ)] [LieGroup IK ∞ (cartanFixedSubgroup θ)]
   [BoundarylessManifold IK (cartanFixedSubgroup θ)] [CompactSpace (cartanFixedSubgroup θ)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "KC" => cartanFixedSubgroup θ
 local notation "𝔤" => GroupLieAlgebra IG G

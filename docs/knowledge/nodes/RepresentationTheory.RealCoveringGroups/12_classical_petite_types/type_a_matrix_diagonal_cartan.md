@@ -14,10 +14,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixDiagonalCartan
   declarations:
   - Langlands.RealCoveringGroups.typeAMatrixDiagonalCartan
-  - Langlands.RealCoveringGroups.typeAMatrixDiagonalCoordinates
   - Langlands.RealCoveringGroups.typeAMatrixDiagonal_bracket_entry
-  - Langlands.RealCoveringGroups.typeAMatrixDiagonalCartan_isCartan
-  - Langlands.RealCoveringGroups.typeAMatrixDiagonalCartan_comap_isCartan
   - Langlands.RealCoveringGroups.isTriangularizable_typeAMatrixDiagonalCartan_comap
 verification:
   alignment: pending
@@ -49,3 +46,5 @@ so $\mathfrak a$ is self-normalizing. Finally, the matrix units form
 a simultaneous real eigenbasis for the adjoint action of
 $\mathfrak a$. A Lie isomorphism preserves the Cartan property and
 transports this eigenbasis to its inverse image. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_matrix_diagonal_cartan.md) includes supplementary proofs for this entry.

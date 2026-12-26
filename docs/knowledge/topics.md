@@ -14,3 +14,4 @@ are organized by the same fourteen paper sections.
 - [RootData](nodes/AlgebraicGroups.RootData/topics.md)
 - [Tori](nodes/AlgebraicGroups.Tori/topics.md)
 - [Foundations](nodes/Foundations/topics.md)
+- [Algebraic Harish-Chandra modules](nodes/RepresentationTheory.HarishChandra/topics.md)

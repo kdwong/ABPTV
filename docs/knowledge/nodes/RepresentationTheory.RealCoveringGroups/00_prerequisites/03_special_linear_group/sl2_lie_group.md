@@ -37,7 +37,6 @@ lean:
   - Langlands.RealCoveringGroups.contMDiff_sl2Coordinates
   - Langlands.RealCoveringGroups.contMDiff_sl2Entry
   - Langlands.RealCoveringGroups.contMDiff_toRealSL_of_entries
-  - Langlands.RealCoveringGroups.contMDiff_toRealSL_iff_entries
   - Langlands.RealCoveringGroups.sl2LieGroup
   - Langlands.RealCoveringGroups.contMDiff_sl2Rotation
 ---
@@ -72,3 +71,5 @@ is smooth for the constructed structure.
 **Proof.** The determinant equation makes the first column nonzero. It proves the displayed inverse formula by direct substitution, with no vanishing denominator. Both maps are continuous in the original matrix and Euclidean topologies. The resulting open chart supplies the atlas. Its coordinate functions and inverse coefficients are rational functions with nonzero denominators on $V$, so they are smooth. This proves the coefficient criterion. Matrix multiplication is polynomial in the coefficients, and inversion on determinant-one matrices is the adjugate, hence also polynomial. Apply the coefficient criterion to obtain smooth group operations and to the trigonometric entries of the rotation curve. $\square$
 
 No manifold structure is assumed as an additional hypothesis. An isomorphism between the resulting actual tangent Lie algebra and the existing trace-zero matrix Lie algebra requires a separate proof of the bracket comparison.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Sl2LieGroup.lean#L214) includes supplementary proofs for this entry.

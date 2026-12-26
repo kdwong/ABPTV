@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
 import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
 import LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups.InvariantDerivations
-import Mathlib.Algebra.DualNumber
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
@@ -111,7 +109,7 @@ section RealPointAtlas
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
   [GrpObj (Scheme.asOver G (Spec (.of ℝ)))] [IsAffine G]
 
-local instance atlasRealPointsTopology : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
+attribute [local instance] realPointsTopology
 local instance atlasCoordinateAlgebra : Algebra ℝ Γ(G, ⊤) :=
   AlgHomPointsPresheaf.gammaAlgebra (.of ℝ) (Scheme.asOver G (Spec (.of ℝ)))
 local instance atlasRealPointsTopologicalGroup : IsTopologicalGroup (points ℝ G ℝ) :=
@@ -334,13 +332,6 @@ def realPointsChartedSpace : ChartedSpace (Fin (realPointsDimension G) → ℝ) 
   translatedRealPointAtlas G (realPointsIdentityChart G)
     (realPointsIdentityChart_properties G).choose_spec.1
 
-/-- The original real points of a smooth affine real group form a smooth manifold. -/
-theorem realPoints_isManifold :
-    letI := realPointsChartedSpace G
-    IsManifold 𝓘(ℝ, Fin (realPointsDimension G) → ℝ) ∞ (points ℝ G ℝ) := by
-  obtain ⟨b, he, hb, hfrac, han⟩ := realPointsIdentityChart_properties G
-  exact isManifold_translatedRealPointAtlas G (realPointsIdentityChart G) he b hb hfrac han
-
 /-- The original multiplication and inversion are smooth in the regular-function atlas.
 
 Blueprint: unitary_shimura.real_points_smooth_closed_embedding
@@ -369,7 +360,7 @@ theorem contMDiff_realPointsEvaluation (a : Γ(G, ⊤)) :
 variable {H : Scheme} [H.Over (Spec (.of ℝ))] [GrpObj (Scheme.asOver H (Spec (.of ℝ)))]
   [IsAffine H] [Smooth (H ↘ Spec (.of ℝ))]
 
-local instance mapTargetRealPointsTopology : TopologicalSpace (points ℝ H ℝ) := realPointsTopology H
+attribute [local instance] realPointsTopology
 
 /-- An algebraic group homomorphism induces a smooth homomorphism on the original real points.
 

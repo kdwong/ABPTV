@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOccurrenceBijection
 
 /-!
@@ -72,7 +71,7 @@ theorem pseudospherical_centralCharacter_class_bijections
     (K M : Subgroup E) (hMK : M ≤ K) (hZ : Subgroup.center E ≤ M)
     (ε : Subgroup.center E)
     (Q : ObjectProperty (FDRep ℂ K)) (D : ObjectProperty (FDRep ℂ M))
-    (JProp : JointRepresentation K g → Prop)
+    {A : Type*} [Group A] (ι : K →* A) (JProp : JointRepresentation A g → Prop)
     (r : Quotient (isIsomorphicSetoid Q.FullSubcategory) ≃
       Quotient (isIsomorphicSetoid D.FullSubcategory))
     (e : Quotient (isIsomorphicSetoid Q.FullSubcategory) ≃ JointRepresentation.IsomorphismClasses JProp)
@@ -86,7 +85,7 @@ theorem pseudospherical_centralCharacter_class_bijections
       d.obj.ρ (Subgroup.inclusion hZ z) v = ((eM (Quotient.mk _ d)).1 z : ℂ) • v) →
     (∀ d : D.FullSubcategory, ∃ Y : {Y // JProp Y}, F (Quotient.mk _ d) = Quotient.mk _ Y ∧
       ∀ (z : Subgroup.center E) (v : Y.1.V),
-        Y.1.compactAction (Subgroup.inclusion (hZ.trans hMK) z) v =
+        Y.1.compactAction (ι (Subgroup.inclusion (hZ.trans hMK) z)) v =
           ((eM (Quotient.mk _ d)).1 z : ℂ) • v) →
     ∃ (eKZ : Quotient (isIsomorphicSetoid Q.FullSubcategory) ≃ {χ : Subgroup.center E →* ℂˣ | χ ε = -1})
       (eJZ : JointRepresentation.IsomorphismClasses JProp ≃ {χ : Subgroup.center E →* ℂˣ | χ ε = -1}),
@@ -94,7 +93,7 @@ theorem pseudospherical_centralCharacter_class_bijections
       (∀ (a : Q.FullSubcategory) (z : Subgroup.center E) (v : a.obj),
         a.obj.ρ (Subgroup.inclusion (hZ.trans hMK) z) v = ((eKZ (Quotient.mk _ a)).1 z : ℂ) • v) ∧
       ∀ (X : {X // JProp X}) (z : Subgroup.center E) (v : X.1.V),
-        X.1.compactAction (Subgroup.inclusion (hZ.trans hMK) z) v = ((eJZ (Quotient.mk _ X)).1 z : ℂ) • v := by
+        X.1.compactAction (ι (Subgroup.inclusion (hZ.trans hMK) z)) v = ((eJZ (Quotient.mk _ X)).1 z : ℂ) • v := by
   intro res F hr hMχ hJχ
   let eKZ := r.trans eM
   let eJZ := F.symm.trans eM
@@ -114,7 +113,7 @@ theorem pseudospherical_centralCharacter_class_bijections
     have hYX : Y.1.IsIsomorphic X.1 := Quotient.exact (hY.symm.trans hX)
     obtain ⟨i, hi, _⟩ := hYX
     obtain ⟨w, rfl⟩ := i.surjective v
-    change X.1.compactAction (Subgroup.inclusion (hZ.trans hMK) z) (i w) =
+    change X.1.compactAction (ι (Subgroup.inclusion (hZ.trans hMK) z)) (i w) =
       ((eM (F.symm (Quotient.mk _ X))).1 z : ℂ) • i w
     rw [← hd, ← hi, hYχ, map_smul]
 

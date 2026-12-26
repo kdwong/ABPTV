@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFixedCartanConjugacy
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanInvolutionConjugacy
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
 
 /-!
@@ -19,8 +19,7 @@ open scoped ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-attribute [local instance] originalCartanConjugacyFiniteDimension
-
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4500000 in
@@ -65,7 +64,7 @@ theorem exists_original_inner_conjugates_reductive_cartanInvolutions_fixing_comm
   let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ E)
   let Q := derivedSeries ℝ L 1
   obtain ⟨Y, S, hg, hS, hintertwine, hfixed⟩ :=
-    exists_original_inner_conjugates_cartanInvolutions_fixing_product I ρ hρ hρd Q
+    exists_cartan_conjugator_fixing_product I ρ hρ hρd Q
       (derivedLieEquiv θ₁) (derivedLieEquiv θ₂) hθ₁ hθ₂
   let C := LieGroups.lieAdjointEquiv (I := I) (lieGroupExp (I := I) (Y : L))
   have hCZ (Z : L) (hZ : Z ∈ center ℝ L) : C Z = Z := by

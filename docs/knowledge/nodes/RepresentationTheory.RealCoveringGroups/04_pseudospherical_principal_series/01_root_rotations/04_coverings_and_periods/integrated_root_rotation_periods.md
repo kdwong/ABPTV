@@ -32,35 +32,19 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.IntegratedRootRotationPeriods
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticRootRotationPeriods
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
   declarations:
   - Langlands.RealCoveringGroups.rootRotation_eq_sl2RotationLift
-  - Langlands.RealCoveringGroups.rootRotation_four_pi
-  - Langlands.RealCoveringGroups.rootRotation_two_pi_of_factors
-  - Langlands.RealCoveringGroups.rootCoverElement_pow_four
-  - Langlands.RealCoveringGroups.rootCoverElement_sq_of_factors
-  - Langlands.RealCoveringGroups.rootRotation_half_integral_eigenvalue
-  - Langlands.RealCoveringGroups.rootRotation_integral_eigenvalue_of_factors
-  - Langlands.RealCoveringGroups.rootRotation_pi_sq_eq_kernelImage
-  - Langlands.RealCoveringGroups.rootCoverElement_sq_eq_kernelImage
-  - Langlands.RealCoveringGroups.rootCoverElement_sq_eq_z_iff_metaplectic
-  - Langlands.RealCoveringGroups.rootCoverElement_sq_eq_one_iff_not_metaplectic
-  - Langlands.RealCoveringGroups.rootRotation_two_pi_of_not_metaplectic
   - Langlands.RealCoveringGroups.mfderiv_map_sl2Rotation
   - Langlands.RealCoveringGroups.map_sl2Rotation_eq_lieGroupExp
-  - Langlands.RealCoveringGroups.map_neg_one_eq_lieGroupExp
-  - Langlands.RealCoveringGroups.lieGroupExp_two_pi_sl2_generator
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.mfderiv_eq_map_sl2Rotation
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.project_eq_map_sl2Rotation
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.project_pi_eq_map_neg_one
   - Langlands.RealCoveringGroups.rootRotation_eq_sl2RotationLift_of_differential
   - Langlands.RealCoveringGroups.normalizedRootRotation_pi_mem_preimage_iff
   - Langlands.RealCoveringGroups.exists_smooth_rankOneLift_with_rotation
-  - Langlands.RealCoveringGroups.doubleCover_orderOf_eq_four_of_sq_eq_z
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.four_pi_of_integrates
-  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.half_integral_eigenvalue_of_integrates
 ---
 
 # Periods of root rotations from actual rank-one maps
@@ -144,3 +128,5 @@ In the metaplectic case, $\gamma(\pi)$ has exact order four.
 **Proof.** Construct the lift $F$ and identify the normalized compact rotation with $F\circ\eta$ by the preceding differential comparison. The four-pi period follows from the source rotation. Apply the periodic-spectrum theorem to the actual smooth compact representation. $\square$
 
 The initial base homomorphism $f$ and, for the corollary, its differential identity remain hypotheses. Their construction from the algebraic root and the algebraic-coroot identity are still required for the full root-rotation theorem.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/04_coverings_and_periods/integrated_root_rotation_periods.md) includes supplementary proofs for this entry.

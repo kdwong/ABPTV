@@ -1,11 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LieGroups.ConnectedGeneration
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Algebra.Module.Submodule.Pointwise
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
 /-!
 # The original ideals and connected adjoint actions
@@ -13,7 +6,6 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 Home node: unitary_shimura.connected_adjoint_ideals.
 The target Lie algebra and the original homomorphism are unchanged.
 No connected group for an individual simple ideal is introduced.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -74,17 +66,13 @@ theorem exp_conj_mem_of_lie_invariant_submodule [FiniteDimensional ℝ A]
 
 end ExponentialConjugation
 
-
 variable {E HG G A : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace HG] {IG : ModelWithCorners ℝ E HG} [IG.Boundaryless]
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G] [T2Space G]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [FiniteDimensional ℝ A]
 
-local instance connectedAdjointIdealsTangentFinite :
-    FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- The actual adjoint action of an original exponential preserves every
 original Lie ideal. A faithful smooth realization is required only of G.
@@ -148,7 +136,7 @@ theorem lieAdjoint_map_ideal_eq_of_connected
   have hexp (X : GroupLieAlgebra IH H) (Y : GroupLieAlgebra IG G) (hY : Y ∈ I) :
       R (LieGroups.lieExp X) Y ∈ I := by
     change LieGroups.lieAdjoint (I := IG) (p (LieGroups.lieExp X)) Y ∈ I
-    rw [LieGroups.lieExp_map p hp, ← lieGroupExp_eq_lieExp]
+    rw [LieGroups.lieExp_map p hp, ← lieGroupExp]
     simpa only [one_smul] using lieAdjoint_lieGroupExp_mem_ideal ρ hρ hρi I
       (LieGroups.homLieDifferential p X) Y hY 1
   let S : Subgroup H :=

@@ -12,7 +12,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterRootCharacters
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCenterBound
   declarations:
   - Langlands.RealCoveringGroups.characterCoordinate_eq_one_of_complex_center
 verification:

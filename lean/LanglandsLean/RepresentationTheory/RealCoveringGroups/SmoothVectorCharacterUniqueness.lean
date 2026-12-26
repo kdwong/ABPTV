@@ -1,7 +1,6 @@
 import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteInducingComponents
 import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 /-!
 # Actual differentials determine the original smooth vector characters
@@ -49,7 +48,10 @@ theorem realVectorGroupLieGroup (V : Type*) [NormedAddCommGroup V] [NormedSpace 
 
 attribute [local instance] realVectorGroupLieGroup
 
-/-- The Lie algebra of a real vector group has zero bracket. -/
+/-- The Lie algebra of a real vector group has zero bracket.
+
+Blueprint: unitary_shimura.reductive_split_cartan_product
+-/
 theorem realVectorGroup_isLieAbelian (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [CompleteSpace V] : IsLieAbelian (GroupLieAlgebra (Chart V) (Multiplicative V)) := by
   constructor

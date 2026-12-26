@@ -22,7 +22,6 @@ lean:
   - Langlands.RealCoveringGroups.typeCCompactExteriorTensorFixedEquiv
   - Langlands.RealCoveringGroups.signedSubsetRepresentationSelfDual
   - Langlands.RealCoveringGroups.typeCCompactExteriorTensorSphericalEquiv
-  - Langlands.RealCoveringGroups.typeCCompactExteriorTensorSpherical_irreducible
 verification:
   alignment: pending
 ---
@@ -48,3 +47,5 @@ action, since the sign on each coordinate occurs twice and the
 coordinates are permuted. This identifies the contragredient with
 the same signed subset representation. Its irreducibility in the stated
 range is the signed subset irreducibility theorem. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCExteriorTensorWeyl.lean#L197) includes supplementary proofs for this entry.

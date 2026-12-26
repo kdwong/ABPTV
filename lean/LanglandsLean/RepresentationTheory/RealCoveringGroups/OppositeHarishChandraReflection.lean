@@ -1,8 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OneSidedHarishChandraProjection
-import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.LinearAlgebra.Projection
 
 /-!
 # Simple-reflection comparison of Cartan evaluations

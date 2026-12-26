@@ -1,7 +1,6 @@
-import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixKilling
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeDMatrixRootSystem
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalWeylPetiteness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixKilling
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalOrderedRootBase
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCentralRadical
@@ -37,15 +36,15 @@ private theorem center_typeD_eq_bot : center ℝ 𝔡 = ⊥ := by
     rw [← ha.self_normalizing]
     exact (a.mem_normalizer_iff' X).mpr fun Y _ ↦ by rw [hc]; exact a.zero_mem
   let h (i : ι) := (X : Mat) (.inl i) (.inl i)
-  have hdiag : (X : Mat) = diagonal (typeDDiagonalCoordinate h) :=
+  have hdiag : (X : Mat) = diagonal (signedDiagonalCoordinate h) :=
     typeD_diagonal_eq X hXdiag
   have hweight (p q : J) (hpq : p ≠ typeDMatrixOpposite q) :
-      typeDDiagonalCoordinate h p = typeDDiagonalCoordinate h q := by
+      signedDiagonalCoordinate h p = signedDiagonalCoordinate h q := by
     let E : 𝔡 := ⟨typeDMatrixRootVector p q, typeDMatrixRootVector_mem p q⟩
     have hb : ⁅X, E⁆ = 0 := by rw [← lie_skew, hc, neg_zero]
     have he := congrArg (fun Y : 𝔡 ↦ (Y : Mat) p q) hb
     change ⁅(X : Mat), typeDMatrixRootVector p q⁆ p q = 0 at he
-    rw [hdiag, typeD_diagonal_bracket_entry, typeDMatrixRootVector_apply p q hpq,
+    rw [hdiag, Langlands.diagonal_lie_apply, typeDMatrixRootVector_apply p q hpq,
       mul_one] at he
     exact sub_eq_zero.mp he
   have hzero (i : ι) : h i = 0 := by
@@ -54,9 +53,9 @@ private theorem center_typeD_eq_bot : center ℝ 𝔡 = ⊥ := by
     have hplus : h i = -h j :=
       hweight (.inl i) (.inr j) (by simpa [typeDMatrixOpposite] using hji.symm)
     linarith
-  have hz : typeDDiagonalCoordinate h = 0 := by
+  have hz : signedDiagonalCoordinate h = 0 := by
     funext j
-    rcases j with i | i <;> simp [typeDDiagonalCoordinate, hzero]
+    rcases j with i | i <;> simp [signedDiagonalCoordinate, hzero]
   change X = 0
   apply Subtype.ext
   rw [hdiag, hz]

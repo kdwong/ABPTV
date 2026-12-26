@@ -1,14 +1,11 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.AlgebraicGroups.RootData.RootSimpleIdeal
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionIdeals
 
 /-!
 # The original normalized family in the original simple ideals
 
 Home node: unitary_shimura.original_component_root_family.
 Restriction changes only the codomain of each prescribed root homomorphism.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

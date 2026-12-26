@@ -20,7 +20,10 @@ def symplecticBlockChartMatrix (a : Matˣ) (p q : Mat) :
   fromBlocks (a : Mat) ((a : Mat) * q) (p * (a : Mat))
     (((a⁻¹ : Matˣ) : Mat)ᵀ + p * ((a : Mat) * q))
 
-/-- The three factors of the block chart preserve the standard symplectic form. -/
+/-- The three factors of the block chart preserve the standard symplectic form.
+
+Blueprint: classical_and_exceptional_groups.symplectic_block_chart
+-/
 theorem symplecticBlockChartMatrix_mem (a : Matˣ) (p q : Mat)
     (hp : pᵀ = p) (hq : qᵀ = q) :
     symplecticBlockChartMatrix a p q ∈ Matrix.symplecticGroup l R := by

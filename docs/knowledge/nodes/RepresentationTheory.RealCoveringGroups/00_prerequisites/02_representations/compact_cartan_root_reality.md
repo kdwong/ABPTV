@@ -17,7 +17,6 @@ lean:
     - Langlands.RealCoveringGroups.re_eq_zero_of_negative_invariant_ad_eigenvector
     - Langlands.RealCoveringGroups.re_weight_on_real_cartan_eq_zero
     - Langlands.RealCoveringGroups.conjugate_parts_mem_opposite_weightSpace
-    - Langlands.RealCoveringGroups.re_eq_zero_of_fixed_image_ad_eigenvector
 verification:
   statement: accepted
   proof: accepted
@@ -81,3 +80,5 @@ intrinsic Killing form on \(\mathfrak u\).
 **Proof.** The ambient Killing form is symmetric and invariant and is
 negative definite on the fixed algebra. Injectivity of \(d\) gives
 negative definiteness of its actual pullback. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactCartanRootReality.lean#L167) includes supplementary proofs for this entry.

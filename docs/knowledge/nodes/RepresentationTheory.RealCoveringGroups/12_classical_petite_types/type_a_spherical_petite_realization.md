@@ -25,7 +25,6 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalPetiteRealization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPrescribedWeylPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalSphericalMultiplicity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPairedPlaneMultiplicity
@@ -36,8 +35,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_typeA_sphericalPetite_eq_WeylPetite
   - Langlands.RealCoveringGroups.exists_typeA_sphericalPetite_eq_WeylPetite_and_individual
   - Langlands.RealCoveringGroups.typeA_sphericalPetiteClassification_for_weylEquiv
-  - Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_irreducible_of_exterior_orbit
-  - Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_classEquiv_of_exterior_orbit
   - Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_irreducible_of_isotropic_comparison
   - Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_classEquiv_of_isotropic_comparison
   - Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_irreducible_of_pairedPlaneRotations
@@ -45,7 +42,6 @@ lean:
   - Langlands.RealCoveringGroups.typeA_sphericalMultiplicity_irreducible_of_consecutivePlaneRotations
   - Langlands.RealCoveringGroups.representation_eq_one_of_equiv
   - Langlands.RealCoveringGroups.typeAOrthogonalSphericalMultiplicity_classEquiv_of_reference_bound
-  - Langlands.RealCoveringGroups.typeAOrthogonalSphericalMultiplicity_irreducible_of_reference_bound
 verification:
   alignment: pending
 ---
@@ -164,3 +160,5 @@ preceding corollary makes the full spherical multiplicity irreducible.
 The identity intertwiner exhibits it as a constituent of itself.
 The constituent equality therefore implies its Weyl-petiteness.
 $\square$
+
+The [comparison by exterior orbits](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOrthogonalSphericalMultiplicity.lean) is given in the reference edition.

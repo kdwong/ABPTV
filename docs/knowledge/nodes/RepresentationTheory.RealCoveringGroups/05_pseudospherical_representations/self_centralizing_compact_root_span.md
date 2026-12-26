@@ -18,7 +18,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootCentralizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SelfCentralizingCompactRoots
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LiftedSelfCentralizingCompactRoots
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCompactRootCentralizer
@@ -30,7 +29,6 @@ lean:
   - Langlands.RealCoveringGroups.compactRootSpanIn
   - Langlands.RealCoveringGroups.compactRootSpanInAddSubgroup
   - Langlands.RealCoveringGroups.compactRootSpanInAddSubgroup_eq_inf_fixed
-  - Langlands.RealCoveringGroups.compactRootSpanIn_inf_ad_ker_of_maximal
   - Langlands.RealCoveringGroups.compactRootSpanInAddSubgroup_inf_ad_ker_of_maximal
   - Langlands.RealCoveringGroups.exists_stronglyOrthogonal_centralizer_in_compactRootSpan
   - Langlands.RealCoveringGroups.exists_stronglyOrthogonal_centralizer_in_compactRootSpanInAddSubgroup
@@ -192,3 +190,5 @@ algebra. The preceding semisimple selection gives a strongly orthogonal
 set whose compact generators span their common centralizer there.
 The diagonal bracket vanishes by strong orthogonality. Including the
 derived ideal into $\mathfrak g$ gives both assertions. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactRootCentralizer.lean#L163) includes supplementary proofs for this entry.

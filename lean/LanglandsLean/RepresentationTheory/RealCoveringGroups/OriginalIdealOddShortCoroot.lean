@@ -8,7 +8,6 @@ import LanglandsLean.AlgebraicGroups.RootData.ShortRootDifferences
 
 Home node: unitary_shimura.original_ideal_exceptional_comparisons.
 Only the original compact group acts on the original ideal.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,8 +16,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
-
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -32,9 +29,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealOddShortCorootTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
@@ -57,7 +52,7 @@ variable (p : K →* G) (hp : ContMDiff IK IG ∞ p)
   (hcent : ∀ X : fixedLieSubalgebra θQ,
     (∀ Y ∈ b ⊓ fixedLieSubalgebra θQ, ⁅(X : Q), Y⁆ = 0) ↔ (X : Q) ∈ b)
 
-set_option maxHeartbeats 1500000 in
+set_option maxHeartbeats 2700000 in
 include hp hρ hρi hs hi hpf hrange hCartan hθincl ha hφ he hτ hcent in
 /-- Every noncompact strictly short coroot in odd B is conjugate up to sign
 by the original compact group to an original normalized split generator.
@@ -101,21 +96,7 @@ theorem exists_compact_ideal_conjugates_odd_b_noncompact_short_coroot
   have hbT : b₁.toSubmodule = Submodule.span ℝ (Z '' (↑S : Set a.root)) := by
     rw [hker, Submodule.map_bot, bot_sup_eq] at hsum
     exact hsum
-  have hcentral (x : fixedLieSubalgebra θQ) :
-      (∀ y ∈ b₁ ⊓ fixedLieSubalgebra θQ, ⁅(x : Q), y⁆ = 0) ↔ (x : Q) ∈ b₁ := by
-    constructor
-    · intro hx
-      have hn : (x : Q) ∈ b₁.normalizer := by
-        apply (b₁.mem_normalizer_iff (x : Q)).mpr
-        intro y hy
-        have hyT : y ∈ Submodule.span ℝ (Z '' (↑S : Set a.root)) := hbT ▸ hy
-        have hyB : y ∈ (b₁ ⊓ fixedLieSubalgebra θQ).toSubmodule := hfix.symm ▸ hyT
-        rw [hx y hyB]
-        exact b₁.zero_mem
-      rwa [LieSubalgebra.IsCartanSubalgebra.self_normalizing] at hn
-    · intro hx y hy
-      have hyB : y ∈ b₁ := (show y ∈ b₁ ∧ y ∈ fixedLieSubalgebra θQ from hy).1
-      exact congrArg Subtype.val (trivial_lie_zero b₁ b₁ ⟨_, hx⟩ ⟨_, hyB⟩)
+  have hcentral := centralizes_fixedPart_iff_mem_of_fixed_cartan θQ b₁ (hbT.trans hfix.symm)
   let aC := complexifiedLieSubalgebra a
   let : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
   let t := aC.map c.toLieHom
@@ -134,16 +115,7 @@ theorem exists_compact_ideal_conjugates_odd_b_noncompact_short_coroot
   obtain ⟨u, dU, hdU, huMap⟩ := exists_compact_maps_ideal_fundamentalCartan
     p hp ρ hρ hρi θ hs hi hpf hrange Q θQ hCartan hθincl b₁ b hcentral hcent
   let AC := complexificationLieEquiv dU
-  have hcomm (X : Q) : θQ (dU X) = dU (θQ X) := by
-    apply Subtype.ext
-    rw [hθincl, hdU, hdU]
-    change LieGroups.homLieDifferential (I := IG) (J := IG) θ.toMonoidHom
-      (LieGroups.lieAdjoint (I := IG) (p u) (X : L)) = _
-    rw [LieGroups.homLieDifferential_adjoint θ.toMonoidHom hs]
-    change LieGroups.lieAdjoint (I := IG) (θ (p u))
-        (mulAutDifferential θ hs hi (X : L)) =
-      LieGroups.lieAdjoint (I := IG) (p u) (θQ X : L)
-    rw [hpf u, ← hθincl]
+  have hcomm := commutes_of_original_ideal_adjoint θ hs hi Q θQ hθincl (hpf u) dU hdU
   have hcommC (z : ℂ ⊗[ℝ] Q) : ϑC (AC z) = AC (ϑC z) :=
     complexificationLieEquiv_commutes θQ dU hcomm z
   let t' := t.map AC.toLieHom

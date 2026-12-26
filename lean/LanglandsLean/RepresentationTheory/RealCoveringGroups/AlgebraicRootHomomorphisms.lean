@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRootIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedRankOneCoverLift
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanLieComparison
 
 /-!
@@ -63,13 +61,13 @@ variable {A G : Scheme} [A.Over (Spec R)] [G.Over (Spec R)]
   [IsAffine A] [Smooth (A ↘ Spec R)] [Smooth (G ↘ Spec R)]
 local notation "T" => Grp.mk (A.asOver (Spec R))
 local notation "B" => Grp.mk (G.asOver (Spec R))
-attribute [local instance] originalCorootAmbientAffine originalCorootPointTopology
-  originalCorootPointCharts originalCorootPointLieGroup originalCorootPointMinSmoothness
+attribute [local instance] originalCorootAmbientAffine realPointsTopology realPointsChartedSpace
+  realPoints_lieGroup
 local notation "𝔞₀" => GroupLieAlgebra (Chart A) (points ℝ A ℝ)
 local notation "𝔤" => GroupLieAlgebra (Chart G) (points ℝ G ℝ)
 local notation "D" => derivedSeries ℝ 𝔤 1
 variable [HasCentralRadical ℝ (GroupLieAlgebra (Chart G) (points ℝ G ℝ))]
-attribute [local instance] originalCorootAmbientFiniteDimensional originalCorootDerivedKilling
+attribute [local instance] finiteDimensionalGroupLieAlgebra originalCorootDerivedKilling
 variable (a : LieSubalgebra ℝ (GroupLieAlgebra (Chart G) (points ℝ G ℝ))) [a.IsCartanSubalgebra]
   [LieModule.IsTriangularizable ℝ a (GroupLieAlgebra (Chart G) (points ℝ G ℝ))]
 attribute [local instance] originalCorootDerivedCartan originalCorootDerivedTriangularizable
@@ -107,19 +105,9 @@ local notation "S" => specOver ℝ ℝ
 local notation "E" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, E Y)
 
-abbrev rootHomOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev rootHomGroup := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev rootHomTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev rootHomStructureSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev rootHomCharts := fun Y ↦ @RealGroupPoints.charts Y
-abbrev rootHomLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev rootHomT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] rootHomOver rootHomGroup rootHomTopology rootHomStructureSmooth
-  rootHomCharts rootHomLieGroup rootHomT2Space
+open scoped RealGroupPoints
 
-local instance rootHomComplexClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 section OriginalRoot
 
@@ -131,9 +119,7 @@ local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ Grp.X G)
 local notation "𝔞₀" => GroupLieAlgebra (Chart T) (S ⟶ Grp.X T)
 local notation "D" => derivedSeries ℝ 𝔤 1
 
-local instance rootHomFiniteDimensional : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ (E G)
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency true in
@@ -226,15 +212,15 @@ theorem exists_normalized_algebraicRootHom
   have hneg' (x : a) : mulAutDifferential θ hθs hθsi (x : 𝔤) = -(x : 𝔤) := by
     rw [hθder]
     exact hneg x
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := rootHomTopology G
-  let : ChartedSpace (E G) (points ℝ G.X.left ℝ) := rootHomCharts G
-  let : LieGroup (Chart G) ∞ (points ℝ G.X.left ℝ) := rootHomLieGroup G
+  let : TopologicalSpace (points ℝ G.X.left ℝ) := originalCompactComponentsTopology G
+  let : ChartedSpace (E G) (points ℝ G.X.left ℝ) := originalCompactComponentsCharted G
+  let : LieGroup (Chart G) ∞ (points ℝ G.X.left ℝ) := originalCompactComponentsLieGroup G
   let : FiniteDimensional ℝ (GroupLieAlgebra (Chart G) (points ℝ G.X.left ℝ)) := by
     change FiniteDimensional ℝ (E G)
     infer_instance
   let compareScheme := @normalizedRootHom_of_comparison
     (T).X.left G.X.left
-    (rootHomOver T) (rootHomOver G) (rootHomGroup T)
+    (originalCompactComponentsOver T) (originalCompactComponentsOver G) (originalCompactComponentsGrpObj T)
     algebraicG affineT smoothT smoothG
   let compareReductive := @compareScheme hrad
   let compare := @compareReductive a hCartan htri
@@ -255,55 +241,6 @@ theorem exists_normalized_algebraicRootHom
     rfl
   · intro X
     exact hτ X
-
-set_option maxHeartbeats 600000 in
-set_option backward.isDefEq.respectTransparency true in
-/-- Every prescribed normalized Lie homomorphism has a unique smooth integration.
-Its restriction to all nonzero real diagonal parameters is the original cocharacter,
-and it has a unique smooth lift from every connected smooth source double cover.
-
-Blueprint: unitary_shimura.algebraic_root_homomorphisms
--/
-theorem exists_algebraicRootIntegration_and_unique_lift
-    (c₀ : CocharacterGroup R T) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hd : @Eq (E G) (φ sl2H)
-      (mfderiv 𝓘(ℝ, ℝ) (Chart G) (cocharacterRealMap (c₀ ≫ P.arrow)) (1 : ℝˣ) (1 : ℝ))) :
-    ∃ Φ : RealCoveringGroup.RealSL 2 →* (S ⟶ G.X),
-      (ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ Φ ∧
-        ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
-          mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) Φ 1 X = φ (sl2TangentLieEquiv X)) ∧
-      (∀ Ψ : RealCoveringGroup.RealSL 2 →* (S ⟶ G.X),
-        (ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) ∞ Ψ ∧
-          ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
-            mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) (Chart G) Ψ 1 X = φ (sl2TangentLieEquiv X)) →
-        Ψ = Φ) ∧
-      (∀ x : ℝˣ, Φ (Matrix.SpecialLinearGroup.diag2 (x : ℝ) x.ne_zero) =
-        cocharacterRealMap (c₀ ≫ P.arrow) x) ∧
-      ∀ {U V WU WV : Type*}
-        [Group U] [TopologicalSpace U] [T2Space U] [ConnectedSpace U]
-        [Group V] [TopologicalSpace V] [T2Space V]
-        [NormedAddCommGroup WU] [NormedSpace ℝ WU] [FiniteDimensional ℝ WU]
-        [NormedAddCommGroup WV] [NormedSpace ℝ WV] [FiniteDimensional ℝ WV]
-        [ChartedSpace WU U] [LieGroup 𝓘(ℝ, WU) ∞ U]
-        [ChartedSpace WV V] [LieGroup 𝓘(ℝ, WV) ∞ V]
-        (q : RealCoveringGroup.AlgebraicDoubleCover (RealCoveringGroup.RealSL 2) U)
-        (_hq : IsLieGroupDoubleCover (IG := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, WU)) q)
-        (C : RealCoveringGroup.AlgebraicDoubleCover (S ⟶ G.X) V)
-        (_hC : IsLieGroupDoubleCover (IG := Chart G) (IE := 𝓘(ℝ, WV)) C),
-      ∃! F : U →* V, ContMDiff 𝓘(ℝ, WU) 𝓘(ℝ, WV) ∞ F ∧
-        C.proj.comp F = Φ.comp q.proj := by
-  let algebraicG : IsAlgebraicGroup G.X.left (Spec R) := {
-    toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-    toLocallyOfFiniteType := inferInstance }
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := rootHomTopology G
-  let : ChartedSpace (E G) (points ℝ G.X.left ℝ) := rootHomCharts G
-  let : LieGroup (Chart G) ∞ (points ℝ G.X.left ℝ) := rootHomLieGroup G
-  obtain ⟨Φ, ⟨hΦ, hdΦ⟩, hu⟩ := existsUnique_rankOneHom_of_algebraicGroup G.X.left φ
-  refine ⟨Φ, ⟨hΦ, hdΦ⟩, hu, ?_, ?_⟩
-  · exact map_diag2_eq_cocharacter_of_differential G.X.left (c₀ ≫ P.arrow)
-      φ Φ hΦ hdΦ hd.symm
-  · intro U V WU WV _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ q hq C hC
-    exact existsUnique_smooth_connectedRankOneCoverLift q hq C hC Φ hΦ
 
 end OriginalRoot
 

@@ -1,8 +1,9 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLeftFactorRows
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalInducingDescent
 /-! # Exhaustion of the original genuine petite compact types
 
-Unverified draft; see original-genuine-petite-exhaustion-proof.md. The original nonzero
+The original nonzero
 contravariant Cartan occurrence is retained. Exterior powers and middle Hodge eigenspaces use
 the original positive coordinates. -/
 noncomputable section
@@ -18,13 +19,7 @@ set_option autoImplicit false
 attribute [local instance] LieRing.ofAssociativeRing
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 open scoped SpecialOrthogonalCayley
-local instance originalExhaustionRealModule (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    Module ℝ T := Module.restrictScalars ℝ ℂ T
-local instance originalExhaustionScalarTower (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
-local instance originalExhaustionTensorGroup (V W : Type*)
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] :
-    AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 section ExteriorCoordinates
 variable {J T : Type} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
 /-- Coordinate relabelling intertwines the actual exterior representations.
@@ -148,24 +143,6 @@ end CartanQuotient
 section TrivialLeft
 variable {L R V W : Type*} [Group L] [Group R] [AddCommGroup V] [Module ℂ V] [AddCommGroup W]
   [Module ℂ W]
-/-- An irreducible trivial action is equivalent to the usual one-dimensional
-trivial representation. -/
-theorem typeBOriginalTrivialLeft_equiv_scalar
-    (ρ : Representation ℂ L V) [IsIrreducible ρ] (hρ : ρ = 1) :
-    Nonempty (Representation.Equiv ρ (Representation.trivial ℂ L ℂ)) := by
-  letI : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[L] _
-  letI : Nontrivial V := ρ.asModuleEquiv.symm.toEquiv.nontrivial
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
-  let f : IntertwiningMap (Representation.trivial ℂ L ℂ) ρ :=
-    ⟨LinearMap.toSpanSingleton ℂ V v, fun g ↦ by ext a; simp [hρ, Representation.trivial]⟩
-  have hf : f ≠ 0 := by
-    intro h; apply hv
-    simpa [f] using congrArg (fun t : IntertwiningMap (Representation.trivial ℂ L ℂ) ρ ↦ t 1) h
-  have hinj : Function.Injective f := by
-    intro a b hab
-    have hzero : (a - b) • v = 0 := by change a • v = b • v at hab; rw [sub_smul, hab, sub_self]
-    exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hv)
-  exact ⟨(f.ofBijective ⟨hinj, (IsIrreducible.surjective_or_eq_zero f).resolve_right hf⟩).symm⟩
 /-- Removing the one-dimensional trivial left factor gives an equivalence
 of representations of the entire compact product. -/
 theorem typeBOriginalTrivialLeft_tensor_equiv
@@ -182,7 +159,7 @@ local notation "Qᵣ" => QuadraticMap.weightedSumSquares ℝ (fun _ : J ↦ (-1 
 local notation "Q꜀" => QuadraticMap.weightedSumSquares ℂ (fun _ : J ↦ ((-1 : ℝ) : ℂ))
 local notation "b꜀" => Pi.basisFun ℂ J
 
-private theorem originalExhaustionNegativeComplex_ortho (i j : J) (hij : i ≠ j) :
+theorem typeB_negativeComplex_ortho (i j : J) (hij : i ≠ j) :
     Q꜀.IsOrtho (b꜀ i) (b꜀ j) := by
   simpa only [Complex.ofReal_neg, Complex.ofReal_one] using negativeComplexCoordinate_ortho i j hij
 /-- Equivalence with the explicit spin representation in odd right dimension and with one of the two
@@ -193,7 +170,7 @@ def HasTypeBOriginalRightSpinRow (ER : R ≃* spinGroup Qᵣ) (σ : Representati
     ((typeBRightOddCliffordExteriorEquiv («J» := J) ho).toAlgHom.toMonoidHom.comp
       (typeBRightComplexCliffordHom ER)))) ∧
   (∀ he : Even (Fintype.card J), ∃ ε : ℂ, ε * ε = 1 ∧ Nonempty (Representation.Equiv σ
-      ((evenCliffordVolumeAction Q꜀ b꜀ originalExhaustionNegativeComplex_ortho
+      ((evenCliffordVolumeAction Q꜀ b꜀ typeB_negativeComplex_ortho
         (typeBRightEvenCliffordExteriorEquiv («J» := J) he) ε).toMonoidHom.comp
         (typeBRightComplexCliffordHom ER))))
 end RightSpinRows
@@ -281,7 +258,7 @@ theorem typeBOriginalCompactFactor_exhaustion (hn : 1 ≤ n)
     have hμ : μ = μ₀ := eq_typeBCompact_of_half_level_cartan CR hpR inferInstance
       μ μ₀ hsμ hs₀ hbμ hb₀ (hres.trans hμres.symm)
     rw [hμ] at hrow
-    exact Or.inl ⟨htrivial, typeBOriginalTrivialLeft_equiv_scalar ρ htrivial, k, hk, hrow⟩
+    exact Or.inl ⟨htrivial, nonempty_compactEquiv_trivial_of_eq_one ρ htrivial, k, hk, hrow⟩
   · have hhalf : HasRepresentationLevelAtMost (I := Iᵣ) inferInstance σ hσ
         (fun eR : Uᵣ ↦ rootCompactGenerator (I := Iᵣ) (typeACoveredCompactPlaneRotation CR hpR eR)
           (typeACoveredCompactPlaneRotation_zero CR hpR eR)) (1 / 2) := by

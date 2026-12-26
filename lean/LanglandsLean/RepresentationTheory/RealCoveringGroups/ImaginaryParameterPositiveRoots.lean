@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # Positive root spaces for the imaginary parameter

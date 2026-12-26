@@ -18,13 +18,10 @@ open Set Submodule LinearMap
 variable {I X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
     (Q : RootPairing I ℝ X Y) [Q.IsRootSystem] [Q.IsCrystallographic]
 
-local instance rationalRestrictionModuleX : Module ℚ X := Module.compHom X (algebraMap ℚ ℝ)
-local instance rationalRestrictionModuleY : Module ℚ Y := Module.compHom Y (algebraMap ℚ ℝ)
-
-local instance rationalTowerX : IsScalarTower ℚ ℝ X :=
-  IsScalarTower.of_algebraMap_smul (fun _ _ ↦ rfl)
-local instance rationalTowerY : IsScalarTower ℚ ℝ Y :=
-  IsScalarTower.of_algebraMap_smul (fun _ _ ↦ rfl)
+local instance rationalModule (Z : Type*) [AddCommGroup Z] [Module ℝ Z] :
+    Module ℚ Z := Module.compHom Z (algebraMap ℚ ℝ)
+local instance rationalTower (Z : Type*) [AddCommGroup Z] [Module ℝ Z] :
+    IsScalarTower ℚ ℝ Z := IsScalarTower.of_algebraMap_smul (fun _ _ ↦ rfl)
 
 instance rationalRootPairing_crystallographic : Q.restrictScalarsRat.IsCrystallographic where
   exists_value i j := by
@@ -66,7 +63,5 @@ instance rationalRootPairing_reduced [Q.IsReduced] : Q.restrictScalarsRat.IsRedu
     · exact Or.inr (Subtype.ext h)
 
 end Langlands.RealCoveringGroups
-
-
 
 

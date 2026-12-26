@@ -10,6 +10,13 @@ uses:
   - unitary_shimura.compact_root_system_and_base
   - unitary_shimura.root_triangular_decomposition
   - unitary_shimura.highest_weight_vector_existence
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedCompactPositiveBase
+  declarations:
+    - Langlands.RealCoveringGroups.positive_root_set_eq_of_base_height
+    - Langlands.RealCoveringGroups.IsHighestWeightVector.sub_weight_mem_closure_of_base_height
 verification: {}
 ---
 
@@ -47,6 +54,3 @@ the asserted equality of subalgebras. Opposite-root symmetry identifies the
 negative subalgebra with a sum of ordinary negative weight spaces. The
 triangular sums and the highest-weight subtraction theorem, applied to the
 given vector \(v\), give the final assertion. \(\square\)
-
-**Formal proof status.** Draft only. Verification is deferred until the
-remaining sources, including the original final theorem, have been written.

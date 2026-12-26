@@ -63,7 +63,7 @@ theorem center_sp_eq_bot : center ℝ 𝔰𝔭 = ⊥ := by
     rw [← ha.self_normalizing]
     exact (a.mem_normalizer_iff' X).mpr fun Y _ ↦ by rw [hc]; exact a.zero_mem
   let h (i : ι) := (X : SMat) (.inl i) (.inl i)
-  have hdiag : (X : SMat) = diagonal (symplecticDiagonalCoordinate h) :=
+  have hdiag : (X : SMat) = diagonal (signedDiagonalCoordinate h) :=
     diagonal_eq_symplecticDiagonalCoordinate X hXdiag
   have hzero (i : ι) : h i = 0 := by
     let p : J := .inl i
@@ -72,12 +72,12 @@ theorem center_sp_eq_bot : center ℝ 𝔰𝔭 = ⊥ := by
     have hb : ⁅X, E⁆ = 0 := by rw [← lie_skew, hc, neg_zero]
     have hbr := congrArg (fun Y : 𝔰𝔭 ↦ (Y : SMat) p q) hb
     change ⁅(X : SMat), symplecticMatrixRootVector p q⁆ p q = 0 at hbr
-    rw [hdiag, symplectic_diagonal_bracket_entry, symplecticMatrixRootVector_apply p q] at hbr
+    rw [hdiag, Langlands.diagonal_lie_apply, symplecticMatrixRootVector_apply p q] at hbr
     change (h i - -h i) * 1 = 0 at hbr
     linarith
-  have hz : symplecticDiagonalCoordinate h = 0 := by
+  have hz : signedDiagonalCoordinate h = 0 := by
     funext p
-    rcases p with i | i <;> simp [symplecticDiagonalCoordinate, hzero]
+    rcases p with i | i <;> simp [signedDiagonalCoordinate, hzero]
   change X = 0
   apply Subtype.ext
   rw [hdiag, hz]

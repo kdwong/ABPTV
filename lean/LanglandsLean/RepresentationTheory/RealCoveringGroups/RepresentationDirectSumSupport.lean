@@ -1,5 +1,4 @@
 import Mathlib.RepresentationTheory.Intertwining
-import Mathlib.Algebra.DirectSum.Module
 
 /-! Finite direct sums whose nonzero summands have specified indices. -/
 

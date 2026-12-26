@@ -144,5 +144,3 @@ theorem invariant_symmetricMultilinear_eq_zero_of_cartan
   exact hSlots Finset.univ x (fun i hi ↦ (hi (Finset.mem_univ i)).elim)
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.invariant_symmetricMultilinear_eq_zero_of_cartan

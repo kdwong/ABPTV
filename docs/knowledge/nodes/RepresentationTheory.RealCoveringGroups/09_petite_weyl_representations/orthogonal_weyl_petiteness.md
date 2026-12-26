@@ -20,6 +20,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalWeylPetiteness
   declarations:
   - Langlands.RealCoveringGroups.isEmpty_embeddedG2_of_typeB_cartan
   - Langlands.RealCoveringGroups.isEmpty_embeddedG2_of_typeD_cartan

@@ -14,7 +14,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalLieCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalCartanCurves
   declarations:
   - Langlands.RealCoveringGroups.typeADiagonalLieCartan
   - Langlands.RealCoveringGroups.typeADiagonalLieCartan_isCartan
@@ -28,7 +27,6 @@ lean:
   - Langlands.RealCoveringGroups.typeADiagonalRootDirection_matrix
   - Langlands.RealCoveringGroups.typeADiagonalRootDirection_difference
   - Langlands.RealCoveringGroups.exists_typeADiagonalCartanIn_root_of_pair
-  - Langlands.RealCoveringGroups.typeADiagonalCartanIn_mem_iff_diagonalCurve
 verification:
   alignment: pending
 ---
@@ -100,3 +98,5 @@ Conversely, the function associated with an ordered pair of distinct
 coordinates is a weight because $D^{-1}E_{pq}$ is a nonzero joint
 eigenvector. The function has value two at $D^{-1}(E_{pp}-E_{qq})$,
 and hence is a root. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_diagonal_lie_cartan.md) includes supplementary proofs for this entry.

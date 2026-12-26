@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommutatorPairing
 import Mathlib.GroupTheory.Index
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Covering.Basic
 
 /-!
 # The global center of a connected double cover

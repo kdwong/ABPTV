@@ -2,8 +2,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.RepresentationTheory.Coinduced
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Smooth and compact-finite induced functions

@@ -67,47 +67,4 @@ theorem exists_surjective_latticeSignMap_of_endpoint_generation
   obtain ⟨x, hx⟩ := hy
   exact ⟨x, Subtype.ext hx⟩
 
-open _root_.AlgebraicGeometry CategoryTheory _root_.AlgebraicGeometry.Scheme Opposite
-open Langlands.AlgebraicGeometry Langlands.Tori
-open scoped CategoryTheory.MonObj
-local notation "R" => CommRingCat.of ℝ
-local notation "S" => Spec R
-local notation "pt" => specOver ℝ ℝ
-local notation "Torus" T:arg => Subobject.underlying.obj T
-
-/-- For the actual realized simply connected root datum, the original torus
-sign map restricts surjectively to the original compact Cartan. Its endpoint
-identity is the projection statement for the original normalized root family. -/
-theorem exists_surjective_originalCompactSignMap_of_endpoints
-    {I J X Y E : Type*} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Module ℚ Y]
-    [Group E] (P : RootPairing I ℚ X Y) [Fintype I] [P.IsRootSystem]
-    [P.IsCrystallographic] {G : Grp (Over S)} {T : Subobject G}
-    (d : SplitRealRootDatum (rootDatumOnCoweightLattice P (P.corootSpan ℤ)
-      (corootSpan_le_integralCoweightLattice P) le_rfl) G T)
-    (C : RealCoveringGroup.AlgebraicDoubleCover (pt ⟶ G.X) E)
-    (M : Subgroup (pt ⟶ G.X)) (m : J → C.preimage M)
-    (hm : Subgroup.closure (Set.range m) = ⊤) (r : I ≃ J)
-    (hproj : ∀ i, C.proj (m (r i) : E) =
-      ((yonedaGrp.map T.arrow).app (op pt)).hom
-        (cocharacterRealMap (d.cocharacter (P.corootSpanMem ℤ i)) (-1))) :
-    ∃ qM : Multiplicative (P.corootSpan ℤ) →* M,
-      (∀ x, (qM x : pt ⟶ G.X) =
-        ((yonedaGrp.map T.arrow).app (op pt)).hom (d.cocharacterSignHom x)) ∧
-      Function.Surjective qM := by
-  let q := ((yonedaGrp.map T.arrow).app (op pt)).hom.comp d.cocharacterSignHom
-  have hm' : Subgroup.closure (Set.range (fun i ↦ m (r i))) = ⊤ := by
-    have he : Set.range (fun i ↦ m (r i)) = Set.range m := by
-      ext y
-      constructor
-      · rintro ⟨i, rfl⟩; exact ⟨r i, rfl⟩
-      · rintro ⟨j, rfl⟩; exact ⟨r.symm j, by exact congrArg m (r.apply_symm_apply j)⟩
-    rw [he, hm]
-  exact exists_surjective_latticeSignMap_of_endpoint_generation C M q
-    (P.corootSpanMem ℤ) (closure_range_corootSpanMem_eq_top P)
-    (fun i ↦ m (r i)) hm' (fun i ↦ (hproj i).symm)
-
 end Langlands.RealCoveringGroups
-
-
-
-

@@ -38,10 +38,6 @@ def restrictCoinduced : Representation.IntertwiningMap ρ τ where
       map_smul' := fun _ _ ↦ rfl }
   isIntertwining' _ := by ext; rfl
 
-@[simp]
-theorem restrictCoinduced_apply (f : F) (k : K) :
-    (restrictCoinduced B K σ f).val k = f.val (k : G) := rfl
-
 /-- The values on the second subgroup determine the function on the product
 of the two subgroups.
 
@@ -94,10 +90,6 @@ def extendCoinduced (f : U) : F :=
       rw [hBK, Subgroup.coe_mul, mul_assoc, hBK]
     exact (induced_value_eq_of_mul_eq B K σ f _ _ _ _ h).trans
       (by rw [map_mul, Module.End.mul_apply])⟩
-
-@[simp]
-theorem extendCoinduced_apply (f : U) (g : G) :
-    (extendCoinduced B K σ b k hBK f).val g = σ (b g) (f.val (k g)) := rfl
 
 /-- Extension followed by restriction recovers the original function.
 

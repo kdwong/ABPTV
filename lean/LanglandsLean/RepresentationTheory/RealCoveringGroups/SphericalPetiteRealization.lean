@@ -15,7 +15,7 @@ open scoped Manifold ContDiff MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable {G E H ι : Type*} {V F : Type} [Group G]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -95,50 +95,6 @@ theorem weylTypeMk_mem_sphericalPetiteWeylConstituents_of_level
   exact (weylTypeMk_mem_petiteWeylConstituents_iff A K Z δ
     (trivial_comp_cartan_inclusion A K) (FDRep.of t) ht).mpr
     ⟨τ, hτ, hi, hpetite, eτ.symm.toIntertwiningMap, eτ.symm.injective⟩
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-/-- An irreducible Weyl class embedded in the spherical multiplicity of a
-smooth level-two compact representation belongs to the spherical petite
-constituent set.
-
-Blueprint: unitary_shimura.spherical_petite_realization
--/
-theorem weylTypeMk_mem_sphericalPetiteWeylConstituents_of_embedding
-    (μ : Representation ℂ K V) (hV : Module.Finite ℂ V)
-    (hμ : IsSmoothFiniteRepresentation (I := I) hV μ)
-    (Z : ι → GroupLieAlgebra I K) (hlevel : HasRepresentationLevelAtMost hV μ hμ Z 2)
-    (t : Representation ℂ Q F) (ht : IsIrreducible t)
-    (j : IntertwiningMap t sph[μ]) (hj : Function.Injective j) :
-    weylTypeMk A K (FDRep.of t) ht ∈
-      petiteWeylConstituents A K Z δ (trivial_comp_cartan_inclusion A K) := by
-  classical
-  let : IsTopologicalGroup ↥K := topologicalGroup_of_lieGroup (I := I) (n := ∞)
-  let : IsSemisimpleRepresentation μ := isSemisimpleRepresentation_of_smoothFinite hV μ hμ
-  let : IsIrreducible t := ht
-  obtain ⟨P, hP, i, hi, k, hk⟩ :=
-    exists_irreducible_compact_summand_of_spherical_embedding A K t j hj
-  let τ := Representation.ofModule (k := ℂ) (G := K) P
-  let hτ : Module.Finite ℂ (RestrictScalars ℂ (MonoidAlgebra ℂ ↥K) (↥P)) :=
-    letI := hV
-    Module.Finite.of_injective i.toLinearMap hi
-  have hsτ := isSmoothFiniteRepresentation_of_injective_intertwining hV hτ μ τ hμ
-    i.toLinearMap hi (i.isIntertwining τ μ)
-  have hlev := hlevel.of_injective_intertwining i hi (hW := hτ) (hτ := hsτ)
-  let T := FDRep.of τ
-  have hsT : IsSmoothFiniteRepresentation (I := I)
-      (inferInstance : Module.Finite ℂ T) T.ρ := hsτ
-  let : Nontrivial F := IsSimpleModule.nontrivial ℂ[Q] t.asModule
-  obtain ⟨x, hx⟩ := exists_ne (0 : F)
-  have hf : k x ≠ 0 := fun h ↦ hx (hk (h.trans k.map_zero.symm))
-  let : Fintype ↥M := Fintype.ofFinite _
-  obtain ⟨l, hl⟩ := exists_trivial_intertwiner_of_invariant_functional ↥M _ (k x) hf
-  have hpet : compactTypeMk T hsT hP ∈ petiteCompactTypes A K Z δ :=
-    (compactTypeMk_mem_petiteCompactTypes_iff A K Z δ T hsT hP).mpr
-      ⟨(hasCompactTypeLevelAtMost_mk Z 2 T hsT hP).mpr hlev, l, hl⟩
-  exact (weylTypeMk_mem_petiteWeylConstituents_iff A K Z δ
-    (trivial_comp_cartan_inclusion A K) (FDRep.of t) ht).mpr
-    ⟨T, hsT, hP, hpet, k, hk⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in

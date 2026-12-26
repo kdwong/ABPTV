@@ -46,15 +46,6 @@ theorem typeDExterior_smooth_with_degree_zero (k : ℕ) :
     Complex.ofRealCLM.contDiff.contMDiff.comp (contMDiff_specialOrthogonalCayley_entry i j)
   exact isSmoothFiniteRepresentation_matrixExteriorTensorOfDegrees _ _ k 0 inferInstance he he
 
-/-- In middle degree a diagonal sign change intertwines the Hodge operator
-with its product by the determinant of the sign change. In particular,
-reversing the orientation of one plane exchanges the Hodge eigenspaces. -/
-theorem orthogonalHodgeOperator_exteriorPower_signDiagonal (k : ℕ)
-    (hk : k+k = Fintype.card J) (d : J → ℤˣ) :
-    let R := exteriorPower.map k (Matrix.diagonal (fun i ↦ ((d i : ℤ) : ℂ))).toLin'
-    (orthogonalHodgeOperator (ι := J) k).comp R = subsetSign d Finset.univ • R.comp (orthogonalHodgeOperator (ι := J) k) := by
-  exact orthogonalHodgeOperator_exteriorPower_signDiagonal_reindex k hk d
-
 set_option maxHeartbeats 1650000 in
 /-- The asserted exterior highest weight occurs on a unique weight line.
 The second tensor factor is the trivial exterior power of degree zero. -/
@@ -79,26 +70,6 @@ theorem exists_orthogonalExterior_prescribed_highestWeight_line
           (k+k = Fintype.card J → ∃ c : ℂ, c*c = (-1 : ℂ)^k ∧
             TensorProduct.map (orthogonalHodgeOperator (ι := J) k) LinearMap.id v = c • v) := by
   exact exists_orthogonalExterior_prescribed_highestWeight_line_reindex (Equiv.refl J) k hk
-
-set_option maxHeartbeats 2000000 in
-/-- The Hodge eigenvalues on the two prescribed middle highest-weight lines
-are opposite. The rotation on each consecutive plane fixes the orientation
-used to assign the last highest-weight coordinate. -/
-theorem orthogonalExterior_middle_highestWeight_hodge_sign
-    (k : ℕ) (hmid : k+k = Fintype.card J)
-    (e : P → (Fin 2 ⊕ Fin (Fintype.card J - 2)) ≃ J)
-    (he : ∀ i, e i (.inl 0) = (a i).castSucc ∧ e i (.inl 1) = (a i).succ)
-    (vPos vNeg : V[k]) (hvPos : vPos ≠ 0) (cPos cNeg : ℂ) :
-    let T (i : P) := imaginaryFiniteRepresentationDifferential (I := Iₛ)
-      inferInstance ρ[k] (typeDExterior_smooth_with_degree_zero k)
-      (rootCompactGenerator (typeACompactPlaneRotation (e i)) (typeACompactPlaneRotation_zero (e i)))
-    let H := TensorProduct.map (orthogonalHodgeOperator (ι := J) k)
-      (LinearMap.id : E[0] →ₗ[ℂ] E[0])
-    (∀ i, T i vPos = (orthogonalExteriorHighestWeight k false i : ℂ) • vPos) →
-    (∀ u, (∀ i, T i u = (orthogonalExteriorHighestWeight k true i : ℂ) • u) → u ∈ ℂ ∙ vNeg) →
-    H vPos = cPos • vPos → H vNeg = cNeg • vNeg → cNeg = -cPos := by
-  exact orthogonalExterior_middle_highestWeight_hodge_sign_reindex
-    (Equiv.refl J) k hmid e he vPos vNeg hvPos cPos cNeg
 
 set_option maxHeartbeats 1600000 in
 /-- The positive and negative middle highest weights occur in the Hodge
@@ -140,24 +111,5 @@ def compactExteriorTrivialFactorEquiv (k : ℕ) :
   simp only [F, LinearEquiv.trans_apply, TensorProduct.congr_tmul, LinearEquiv.refl_apply,
     TensorProduct.rid_tmul, hB, map_smul]
 
-/-- Removing the degree-zero factor commutes with the Hodge operator on the
-other factor. -/
-theorem compactExteriorTrivialFactorEquiv_hodge (k : ℕ) (x : V[k]) :
-    compactExteriorTrivialFactorEquiv k
-      (TensorProduct.map (orthogonalHodgeOperator (ι := J) k) LinearMap.id x) =
-    orthogonalHodgeOperator k (compactExteriorTrivialFactorEquiv k x) := by
-  let H := orthogonalHodgeOperator (ι := J) k
-  let F := compactExteriorTrivialFactorEquiv (n := n) k
-  have h : F.toLinearEquiv.toLinearMap.comp (TensorProduct.map H LinearMap.id) =
-      H.comp F.toLinearEquiv.toLinearMap := by
-    apply TensorProduct.ext'
-    intro u v
-    change F (H u ⊗ₜ[ℂ] v) = H (F (u ⊗ₜ[ℂ] v))
-    change exteriorPower.zeroEquiv ℂ (J → ℂ) v • H u =
-      H (exteriorPower.zeroEquiv ℂ (J → ℂ) v • u)
-    rw [map_smul]
-  exact LinearMap.congr_fun h x
-
 
 end Langlands.RealCoveringGroups
-

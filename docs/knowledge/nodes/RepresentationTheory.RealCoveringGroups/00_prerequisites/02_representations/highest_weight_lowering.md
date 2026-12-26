@@ -14,7 +14,6 @@ lean:
   declarations:
     - Langlands.RealCoveringGroups.lieSpan_eq_top_of_complementary_eigenvector
     - Langlands.RealCoveringGroups.annihilatingLinearMap_eq_of_complementary_eigenvector
-    - Langlands.RealCoveringGroups.eigenspace_eq_span_singleton_of_negative_generation
     - Langlands.RealCoveringGroups.eigenspace_inf_lieSpan_eq_span_singleton_of_negative_generation
     - Langlands.RealCoveringGroups.exists_lieModuleEquiv_of_same_highestWeight
     - Langlands.RealCoveringGroups.highestWeight_sub_weight_mem_closure_of_negative_generation
@@ -136,3 +135,5 @@ of \(v\), and the proposition applies. \(\square\)
 **Proposition.** In a triangular decomposition with a grading element $H$ whose adjoint eigenvalues on the negative root spaces have strictly negative real parts, let $V$ and $W$ be irreducible modules. If $v\in V$ and $w\in W$ are highest-weight vectors of the same weight, there is a module isomorphism carrying $v$ to $w$.
 
 **Proof.** Let $N$ be the Lie span of $(v,w)$ in $V\times W$, and write $z$ for the common eigenvalue of $H$. The negative subalgebra generates $N$, since the Borel preserves the line through $(v,w)$. The action of each negative root space strictly decreases the real part of the $H$-eigenvalue. Therefore the $z$-eigenspace of $H$ in $N$ is precisely $\mathbb C(v,w)$. The two projections of $N$ are surjective by irreducibility. If the first projection has nonzero kernel, the second projection maps that kernel onto $W$. This would give $(0,w)\in N$, an eigenvector of eigenvalue $z$ outside $\mathbb C(v,w)$. The same argument for the other projection proves that both are isomorphisms. Their composite, using the inverse of the first, carries $v$ to $w$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HighestWeightLowering.lean#L227) includes supplementary proofs for this entry.

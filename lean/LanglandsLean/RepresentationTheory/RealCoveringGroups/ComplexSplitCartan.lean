@@ -17,28 +17,29 @@ namespace Langlands.RealCoveringGroups
 variable {L : Type*} [LieRing L] [LieAlgebra ℝ L]
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1200000 in
-/-- A noncompact root space in the complexification of a real Cartan
-admits conjugate root vectors whose bracket is the canonical coroot.
-The real and imaginary parts are negated by the Cartan involution.
+set_option maxHeartbeats 1600000 in
+/-- Suppose the complexified Cartan involution acts by the scalar $-s$ on the
+root space, with $s = 1$ or $s = -1$. One can normalize a root vector so that
+its bracket with $s$ times its conjugate is the canonical coroot.
 
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
-theorem exists_normalized_conjugate_root_triple
+theorem exists_normalized_conjugate_root_triple_of_sign
     [FiniteDimensional ℝ L] [LieAlgebra.IsSemisimple ℝ L] [IsKilling ℂ (ℂ ⊗[ℝ] L)]
     (b : LieSubalgebra ℝ L) [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
     (β : (complexifiedLieSubalgebra b).root)
     (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (hNC : ∀ z ∈ rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ),
-      complexificationLieEquiv θ z = -z) :
-    ∃ u v Z : L, θ u = -u ∧ θ v = -v ∧
+    (s : ℝ) (hs : s = 1 ∨ s = -1)
+    (hroot : ∀ z ∈ rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ),
+      complexificationLieEquiv θ z = (-s) • z) :
+    ∃ u v Z : L, θ u = (-s) • u ∧ θ v = (-s) • v ∧
       ((IsKilling.coroot β.1 : complexifiedLieSubalgebra b) : ℂ ⊗[ℝ] L) = Complex.I ⊗ₜ[ℝ] Z ∧
       IsSl2Triple (Complex.I ⊗ₜ[ℝ] Z)
         ((1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v)
-        ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) ∧
+        ((s : ℂ) • ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v)) ∧
       ((1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v) ∈
         rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ) ∧
-      ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) ∈
+      ((s : ℂ) • ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v)) ∈
         rootSpace (complexifiedLieSubalgebra b) (-(β.1 : _ → ℂ)) := by
   let C := ℂ ⊗[ℝ] L
   let a := complexifiedLieSubalgebra b
@@ -49,21 +50,27 @@ theorem exists_normalized_conjugate_root_triple
   let u := complexificationPart Complex.reLm e
   let v := complexificationPart Complex.imLm e
   have heParts : e = (1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v := complexification_eq_parts e
-  let f := (1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v
-  have hθe := hNC e he
+  let zbar := (1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v
+  let f := (s : ℂ) • zbar
+  have hθe := hroot e he
   rw [heParts] at hθe
   simp only [map_add, complexificationLieEquiv_tmul] at hθe
-  have hu : θ u = -u := by
+  have hu : θ u = (-s) • u := by
     simpa [complexificationPart_tmul] using congrArg (complexificationPart Complex.reLm) hθe
-  have hv : θ v = -v := by
+  have hv : θ v = (-s) • v := by
     simpa [complexificationPart_tmul] using congrArg (complexificationPart Complex.imLm) hθe
-  have hpos (x : L) (hx : θ x = -x) (hx0 : x ≠ 0) : 0 < B x x :=
-    hθ.killingForm_pos (Module.End.mem_eigenspace_iff.mpr (by simpa using hx)) hx0
-  have hnonneg (x : L) (hx : θ x = -x) : 0 ≤ B x x := by
+  have hpos (x : L) (hx : θ x = (-s) • x) (hx0 : x ≠ 0) : 0 < s * B x x := by
+    rcases hs with rfl | rfl
+    · rw [one_mul]
+      exact hθ.killingForm_pos (Module.End.mem_eigenspace_iff.mpr hx) hx0
+    · rw [neg_one_mul]
+      exact neg_pos.mpr (hθ.killingForm_neg
+        (Module.End.mem_eigenspace_iff.mpr (by simpa using hx)) hx0)
+  have hnonneg (x : L) (hx : θ x = (-s) • x) : 0 ≤ s * B x x := by
     by_cases h0 : x = 0
     · simp [h0]
     · exact (hpos x hx h0).le
-  let S := B u u + B v v
+  let S := s * B u u + s * B v v
   have hS : 0 < S := by
     by_cases h0 : u = 0
     · have hv0 : v ≠ 0 := by
@@ -101,34 +108,44 @@ theorem exists_normalized_conjugate_root_triple
     rw [hsymm] at htu'
     change q.re = 0
     have hp : q.re * S = 0 := by
-      change q.re * (B u u + B v v) = 0
-      rw [mul_add]
-      linarith
+      have hq : q.re * (B u u + B v v) = 0 := by
+        rw [mul_add]
+        linarith only [htu', htv']
+      dsimp only [S]
+      rw [← mul_add, mul_left_comm, hq, mul_zero]
     exact (mul_eq_zero.mp hp).resolve_right hS.ne'
   have hf : f ∈ rootSpace a (-(β.1 : a → ℂ)) :=
-    conjugate_parts_mem_opposite_rootSpace b β hImag u v (heParts ▸ he)
+    (rootSpace a _).smul_mem (s : ℂ)
+      (conjugate_parts_mem_opposite_rootSpace b β hImag u v (heParts ▸ he))
   have hBc : Bc = B.baseChange ℂ := traceForm_baseChange ℝ L L ℂ
   have hefForm : Bc e f = (S : ℂ) := by
     rw [heParts, hBc]
-    dsimp only [f, S]
+    dsimp only [f, zbar, S]
+    rw [map_smul, smul_eq_mul]
     have hform (x y : L) (c d : ℂ) : B.baseChange ℂ (c ⊗ₜ[ℝ] x) (d ⊗ₜ[ℝ] y) =
         B x y • (c * d) := LinearMap.BilinForm.baseChange_tmul B c x d y
     simp only [map_add, LinearMap.add_apply, map_sub]
     rw [hform u u 1 1, hform v u Complex.I 1, hform u v 1 Complex.I,
       hform v v Complex.I Complex.I, Complex.I_mul_I]
     rw [show B v u = B u v from LieModule.traceForm_comm ℝ L L v u]
-    simp only [Algebra.smul_def, Complex.coe_algebraMap, Complex.ofReal_add, mul_one]
+    simp only [Algebra.smul_def, Complex.coe_algebraMap, Complex.ofReal_add, Complex.ofReal_mul, mul_one]
     ring
-  let Z := ⁅v, u⁆ - ⁅u, v⁆
-  have hefZ : ⁅e, f⁆ = Complex.I ⊗ₜ[ℝ] Z := by
+  let Z₀ := ⁅v, u⁆ - ⁅u, v⁆
+  have heZ : ⁅e, zbar⁆ = Complex.I ⊗ₜ[ℝ] Z₀ := by
     rw [heParts]
-    dsimp only [f, Z]
+    dsimp only [zbar, Z₀]
     simp only [lie_sub, add_lie, LieAlgebra.ExtendScalars.bracket_tmul, mul_one, one_mul,
       lie_self, TensorProduct.tmul_sub]
     abel
+  let Z := s • Z₀
+  have hefZ : ⁅e, f⁆ = Complex.I ⊗ₜ[ℝ] Z := by
+    dsimp only [f, Z]
+    rw [lie_smul (s : ℂ) e zbar, heZ, TensorProduct.tmul_smul s Complex.I Z₀]
+    rfl
   have hθZ : θ Z = Z := by
-    dsimp only [Z]
-    simp only [map_sub, θ.map_lie, hu, hv, neg_lie, lie_neg, neg_neg]
+    dsimp only [Z, Z₀]
+    rw [map_smul, map_sub, θ.map_lie, θ.map_lie, hu, hv]
+    rcases hs with rfl | rfl <;> simp [neg_lie, lie_neg]
   have hBracket := IsKilling.lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg he hf
   have hdMem : ⁅e, f⁆ ∈ a := by
     rw [hBracket]
@@ -186,9 +203,9 @@ theorem exists_normalized_conjugate_root_triple
     rw [show e' = (r : ℂ) • e from rfl, heParts, smul_add, TensorProduct.tmul_smul,
       TensorProduct.tmul_smul, TensorProduct.smul_tmul', TensorProduct.smul_tmul']
     rfl
-  have hF' : f' = (1 : ℂ) ⊗ₜ[ℝ] (r • u) - Complex.I ⊗ₜ[ℝ] (r • v) := by
-    dsimp only [f', f]
-    rw [smul_sub, TensorProduct.tmul_smul, TensorProduct.tmul_smul,
+  have hF' : f' = (s : ℂ) • ((1 : ℂ) ⊗ₜ[ℝ] (r • u) - Complex.I ⊗ₜ[ℝ] (r • v)) := by
+    dsimp only [f', f, zbar]
+    rw [smul_comm (r : ℂ) (s : ℂ), smul_sub, TensorProduct.tmul_smul, TensorProduct.tmul_smul,
       TensorProduct.smul_tmul', TensorProduct.smul_tmul']
     rfl
   let d' : a := ((r : ℂ) * (r : ℂ)) • d
@@ -197,7 +214,7 @@ theorem exists_normalized_conjugate_root_triple
     rw [smul_lie (r : ℂ) e ((r : ℂ) • f), lie_smul (r : ℂ) e f, smul_smul]
   have hDZ : (d' : C) = Complex.I ⊗ₜ[ℝ] Z' := by
     change ((r : ℂ) * (r : ℂ)) • ⁅e, f⁆ = _
-    rw [hefZ, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
+    rw [hefZ, TensorProduct.tmul_smul (r * r : ℝ) Complex.I Z, TensorProduct.smul_tmul']
     have hrI : (r * r : ℝ) • Complex.I = ((r : ℂ) * (r : ℂ)) • Complex.I := by
       change ((r * r : ℝ) : ℂ) * Complex.I = _
       rw [Complex.ofReal_mul]
@@ -224,12 +241,40 @@ theorem exists_normalized_conjugate_root_triple
       simpa [two_nsmul] using h
   have hcoroot := ht'.h_eq_coroot hβ he' hf'
   refine ⟨r • u, r • v, Z', ?_, ?_, hcoroot.symm.trans hDZ, ?_, ?_, ?_⟩
-  · rw [map_smul, hu, smul_neg]
-  · rw [map_smul, hv, smul_neg]
+  · rw [map_smul, hu, smul_comm r (-s)]
+  · rw [map_smul, hv, smul_comm r (-s)]
   · rw [← hE', ← hF', ← hDZ]
     exact ht'
   · exact hE' ▸ he'
   · exact hF' ▸ hf'
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A noncompact root space in the complexification of a real Cartan
+admits conjugate root vectors whose bracket is the canonical coroot.
+The real and imaginary parts are negated by the Cartan involution.
+
+Blueprint: unitary_shimura.highest_weight_spectral_comparison
+-/
+theorem exists_normalized_conjugate_root_triple
+    [FiniteDimensional ℝ L] [LieAlgebra.IsSemisimple ℝ L] [IsKilling ℂ (ℂ ⊗[ℝ] L)]
+    (b : LieSubalgebra ℝ L) [(complexifiedLieSubalgebra b).IsCartanSubalgebra]
+    (β : (complexifiedLieSubalgebra b).root)
+    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
+    (hNC : ∀ z ∈ rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ),
+      complexificationLieEquiv θ z = -z) :
+    ∃ u v Z : L, θ u = -u ∧ θ v = -v ∧
+      ((IsKilling.coroot β.1 : complexifiedLieSubalgebra b) : ℂ ⊗[ℝ] L) = Complex.I ⊗ₜ[ℝ] Z ∧
+      IsSl2Triple (Complex.I ⊗ₜ[ℝ] Z)
+        ((1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v)
+        ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) ∧
+      ((1 : ℂ) ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v) ∈
+        rootSpace (complexifiedLieSubalgebra b) (β.1 : _ → ℂ) ∧
+      ((1 : ℂ) ⊗ₜ[ℝ] u - Complex.I ⊗ₜ[ℝ] v) ∈
+        rootSpace (complexifiedLieSubalgebra b) (-(β.1 : _ → ℂ)) := by
+  simpa only [Complex.ofReal_one, neg_smul, one_smul] using
+    exists_normalized_conjugate_root_triple_of_sign b β θ hθ 1 (Or.inl rfl)
+      (by simpa only [neg_smul, one_smul] using hNC)
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
 /-- A maximal-length noncompact imaginary coroot is the imaginary

@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Projection
 import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Topology.Instances.Matrix
 
 /-! # A single element with the common centralizer of a commuting family -/
 

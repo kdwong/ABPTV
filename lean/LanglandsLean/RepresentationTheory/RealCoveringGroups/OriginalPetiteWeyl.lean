@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerWeylReflectionComparison
 
@@ -20,28 +19,12 @@ local notation "SC" => specOver ℝ ℂ
 local notation "L" => specOver ℝ (Polynomial ℝ)
 local notation "b" => specOverHom ℝ (Algebra.ofId ℝ ℂ)
 
-abbrev petiteWeylOver := fun X ↦ @RealGroupPoints.over X
-abbrev petiteWeylGrp := fun X ↦ @RealGroupPoints.groupObject X
-abbrev petiteWeylSmooth := fun X ↦ @RealGroupPoints.smooth X
-abbrev petiteWeylTopology := fun X ↦ @RealGroupPoints.topology X
-abbrev petiteWeylCharts := fun X ↦ @RealGroupPoints.charts X
-attribute [local instance] petiteWeylOver petiteWeylGrp petiteWeylSmooth petiteWeylTopology
-  petiteWeylCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-abbrev petiteWeylLie := fun X ↦ @RealGroupPoints.lieGroup X
-attribute [local instance] petiteWeylLie
-abbrev petiteWeylT2 := fun X ↦ @RealGroupPoints.hausdorff X
-attribute [local instance] petiteWeylT2
-local instance petiteWeylFiniteDimensional (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] : FiniteDimensional ℝ (Tangent X) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)
-  infer_instance
-local instance petiteWeylAlgebraicGroup (X : Grp (Over (Spec RR)))
-    [IsAffine X.X.left] [Smooth X.X.hom] : IsAlgebraicGroup X.X.left (Spec RR) := inferInstance
-local instance petiteWeylComplexAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra originalCompactComponentsAlgClosure
 
 open RootPairing
 

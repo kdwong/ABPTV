@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedSubsetRepresentations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSignedWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylComparison
 import Mathlib.RepresentationTheory.Coinduced
-import Mathlib.RepresentationTheory.Maschke
 
 /-!
 # Petite representations of the even signed permutation group
@@ -380,6 +378,10 @@ theorem evenSignedPermutation_trivial_or_twoRow_or_subset_of_card
       exact hf₀ hf₀'
     exact Or.inr (Or.inr ⟨k, hk.le, evenSigned_quotient_of_subset ρ hk.le F hF⟩)
 
+/-- The three alternatives for the even signed permutation group in rank at least four.
+
+Blueprint: unitary_shimura.petite_even_signed_permutation_group
+-/
 theorem evenSignedPermutation_trivial_or_twoRow_or_subset
     (ρ : Representation ℂ H V) [Representation.IsIrreducible ρ]
     (e : Fin 4 ↪ I) (h : ExcludesTripleSign (ρ.comp (evenSignedUnsigned (I := I)))) :
@@ -439,7 +441,7 @@ theorem petiteWeylRepresentation_evenSigned_trivial_or_twoRow_or_subset
   intro v hv hw
   by_contra hne
   apply IsPetiteWeylRepresentation.simple_pair P hρ hi hj ha
-  apply (containsRootPairSign_iff_exists_negative_eigenvector P ρ i j).mpr
+  apply (containsRootPairSign_iff_exists_eigenvector P ρ i j).mpr
   exact ⟨v, hne, by simpa only [R, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, hqi] using hv,
     by simpa only [R, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, hqj] using hw⟩
 

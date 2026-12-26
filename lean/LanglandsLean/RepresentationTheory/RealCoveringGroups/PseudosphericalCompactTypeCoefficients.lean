@@ -1,14 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSubquotientCoefficientComparison
-import Mathlib.LinearAlgebra.Dual.Lemmas
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineActionPolynomialCoefficients
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OddIntegralPolynomialIdentity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCoefficientIntertwiner
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteIntertwinerLifting
-import Mathlib.RepresentationTheory.Irreducible
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactInvariantFunctional
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-!
 # Compact-type coefficients of the normalized induction
@@ -52,7 +44,8 @@ theorem intertwiningMap_eq_of_agree_on_compactType_of_multiplicity_one
   by_contra hpq
   have hL : L ≠ 0 := sub_ne_zero.mpr hpq
   have hsurj := (Representation.IsIrreducible.surjective_or_eq_zero L).resolve_right hL
-  obtain ⟨g, hg⟩ := exists_intertwining_lift_of_smoothLocallyFinite hτ hρ L hsurj
+  obtain ⟨g, hg⟩ := exists_intertwining_lift_of_semisimple
+    (isSemisimpleRepresentation_of_smoothLocallyFinite _ hρ) L hsurj
     (Representation.IntertwiningMap.id τ)
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' i hi).mp hmult g
   apply hi
@@ -159,110 +152,6 @@ theorem compactType_coefficients_reflection_eq_of_affine_generators
   exact congrFun hff' z
 
 end CompactType
-end Langlands.RealCoveringGroups
-
-open MeasureTheory TopologicalSpace
-
-namespace Langlands.RealCoveringGroups
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3200000 in
-/-- The orbit functions of the compact extension have the Haar
-retraction on the actual smooth compact realization.
-
-Blueprint: unitary_shimura.pseudospherical_compact_type_coefficients
--/
-theorem exists_orbitEmbedding_and_haarRetraction
-    {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    [Group K] [TopologicalSpace K] [ChartedSpace H K] [LieGroup I ∞ K]
-    [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V]
-    [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V] [CompleteSpace V]
-    (M : Subgroup K) (μ : Representation ℂ K V)
-    (hμ : ∀ v : V, ContMDiff I 𝓘(ℝ, V) ∞ (fun k ↦ μ k v)) :
-    let : MeasurableSpace K := borel K
-    let : BorelSpace K := ⟨rfl⟩
-    let Haar : Measure K := Measure.haarMeasure (⊤ : PositiveCompacts K)
-    let P := smoothFiniteCoinducedSubrepresentation I (MonoidHom.id K)
-      M.subtype (μ.comp M.subtype)
-    ∃ (i : μ.IntertwiningMap P.toRepresentation) (p : P.toRepresentation.IntertwiningMap μ),
-      (∀ (v : V) (k : K), (i v).val.val k = μ k v) ∧
-      (∀ f : P.toSubmodule, p f = ∫ k : K, μ k (f.val.val k⁻¹) ∂Haar) ∧
-      ∀ v : V, p (i v) = v := by
-  classical
-  intro _ _ Haar P
-  have hHaar : Haar Set.univ = 1 := by
-    simpa only [Haar, PositiveCompacts.coe_top] using
-      (Measure.haarMeasure_self (K₀ := (⊤ : PositiveCompacts K)))
-  choose j hj using fun v : V ↦ exists_orbitFunction_smoothFiniteCoinduced_compact M μ hμ v
-  let i : μ.IntertwiningMap P.toRepresentation :=
-    { toLinearMap :=
-        { toFun := j
-          map_add' := by
-            intro u v
-            apply Subtype.ext
-            apply Subtype.ext
-            funext k
-            change (j (u + v)).val.val k = (j u).val.val k + (j v).val.val k
-            rw [hj, hj, hj, map_add]
-          map_smul' := by
-            intro c v
-            apply Subtype.ext
-            apply Subtype.ext
-            funext k
-            change (j (c • v)).val.val k = c • (j v).val.val k
-            rw [hj, hj, map_smul] }
-      isIntertwining' := by
-        intro k
-        apply LinearMap.ext
-        intro v
-        apply Subtype.ext
-        apply Subtype.ext
-        funext u
-        change (j (μ k v)).val.val u = (j v).val.val (u * k)
-        rw [hj, hj, map_mul, Module.End.mul_apply] }
-  have hc (f : P.toSubmodule) : Continuous (fun k : K ↦ μ k (f.val.val k⁻¹)) :=
-    (contMDiff_finiteRepresentation_action μ hμ).continuous.comp
-      (continuous_id.prodMk (f.property.1.continuous.comp continuous_inv))
-  have hi (f : P.toSubmodule) : Integrable (fun k : K ↦ μ k (f.val.val k⁻¹)) Haar :=
-    (hc f).integrable_of_hasCompactSupport (μ := Haar) (HasCompactSupport.of_compactSpace _)
-  let p : P.toRepresentation.IntertwiningMap μ :=
-    { toLinearMap :=
-        { toFun := fun f ↦ ∫ k : K, μ k (f.val.val k⁻¹) ∂Haar
-          map_add' := by
-            intro f g
-            change (∫ k : K, μ k (f.val.val k⁻¹ + g.val.val k⁻¹) ∂Haar) = _
-            simp only [map_add]
-            exact integral_add (hi f) (hi g)
-          map_smul' := by
-            intro c f
-            change (∫ k : K, μ k (c • f.val.val k⁻¹) ∂Haar) =
-              c • ∫ k : K, μ k (f.val.val k⁻¹) ∂Haar
-            simp only [map_smul]
-            exact integral_smul c _ }
-      isIntertwining' := by
-        intro g
-        apply LinearMap.ext
-        intro f
-        let F (k : K) := μ k (f.val.val k⁻¹)
-        change (∫ k : K, μ k (f.val.val (k⁻¹ * g)) ∂Haar) =
-          μ g (∫ k : K, F k ∂Haar)
-        have hshift (k : K) : μ k (f.val.val (k⁻¹ * g)) = μ g (F (g⁻¹ * k)) := by
-          dsimp only [F]
-          rw [mul_inv_rev, inv_inv, ← Module.End.mul_apply, ← map_mul]
-          simp
-        have hmap := (μ g).toContinuousLinearMap.integral_comp_comm (hi f)
-        change (∫ k : K, μ g (F k) ∂Haar) = μ g (∫ k : K, F k ∂Haar) at hmap
-        simp_rw [hshift]
-        rw [← hmap]
-        exact integral_mul_left_eq_self (fun k : K ↦ μ g (F k)) g⁻¹ }
-  refine ⟨i, p, hj, fun _ ↦ rfl, fun v ↦ ?_⟩
-  change (∫ k : K, μ k ((j v).val.val k⁻¹) ∂Haar) = v
-  have hfixed (k : K) : μ k ((j v).val.val k⁻¹) = v := by
-    rw [hj, ← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
-  simp only [hfixed, integral_const, measureReal_def, hHaar, ENNReal.toReal_one, one_smul]
-
 section QuotientCoefficients
 
 variable {E H K U V A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -297,7 +186,8 @@ theorem exists_compactType_subquotient_coefficients_eq_ambient
   let qP := algebraActionIntertwiner κ N.mkQ
   have hP := hV.of_injective jP Subtype.val_injective
   have hN := hP.of_injective jN Subtype.val_injective
-  obtain ⟨b, hb⟩ := exists_intertwining_lift_of_smoothLocallyFinite hτ hP qP N.mkQ_surjective f
+  obtain ⟨b, hb⟩ := exists_intertwining_lift_of_semisimple
+    (isSemisimpleRepresentation_of_smoothLocallyFinite _ hP) qP N.mkQ_surjective f
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' i hi).mp hdim (jP.comp b)
   have hc' (u : U) : c • i u = jP (b u) := DFunLike.congr_fun hc u
   have hc₀ : c ≠ 0 := by
@@ -326,7 +216,8 @@ theorem exists_compactType_subquotient_coefficients_eq_ambient
   have hpN : pN = 0 := by
     by_contra hne
     have hs := (Representation.IsIrreducible.surjective_or_eq_zero pN).resolve_right hne
-    obtain ⟨d, hd⟩ := exists_intertwining_lift_of_smoothLocallyFinite hτ hN pN hs
+    obtain ⟨d, hd⟩ := exists_intertwining_lift_of_semisimple
+      (isSemisimpleRepresentation_of_smoothLocallyFinite _ hN) pN hs
       (Representation.IntertwiningMap.id τ)
     obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' i hi).mp hdim (jP.comp (jN.comp d))
     have he (u : U) : a • i u = jP (jN (d u)) := DFunLike.congr_fun ha u
@@ -376,73 +267,7 @@ variable {E H K U V g : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "R[" z "]" => jointActionAlgebra ρ (d z)
 local notation "κ[" z "]" => jointActionCompactHom ρ (d z)
 
-local instance compactTypeReflectionSubmoduleAddCommGroup (z : ℂ)
-    (P : Submodule R[z] V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := R[z]) P
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 4500000 in
-/-- The distinguished subquotients of an affine family at opposite parameters
-are equivalent if there are joint intertwiners at every positive odd
-integral parameter that are nonzero on the distinguished compact type.
-
-Blueprint: unitary_shimura.pseudospherical_compact_type_coefficients
--/
-theorem exists_equiv_compactType_subquotients_of_affine_reflection
-    (A B : g → Module.End ℂ V)
-    (haffine : ∀ (z : ℂ) (X : g), d z X = A X + z • B X)
-    (hτ : IsSmoothFiniteRepresentation (I := I) (inferInstance : Module.Finite ℂ U) τ)
-    (hρ : IsSmoothLocallyFinite (I := I) ρ)
-    (hmult : Module.finrank ℂ (τ.IntertwiningMap ρ) = 1)
-    (i : τ.IntertwiningMap ρ) (hi : i ≠ 0) (p : ρ.IntertwiningMap τ)
-    (hp : ∀ u : U, p (i u) = u)
-    (T : ℕ → ρ.IntertwiningMap ρ) (c : ℕ → ℂ) (hc : ∀ n, c n ≠ 0)
-    (hTi : ∀ (n : ℕ) (u : U), T n (i u) = c n • i u)
-    (hT : ∀ (n : ℕ) (X : g) (x : V),
-      T n (d (2 * (n : ℂ) + 1) X x) = d (-(2 * (n : ℂ) + 1)) X (T n x))
-    (z : ℂ)
-    (P : Submodule R[z] V) (N : Submodule R[z] P)
-    (S : Submodule R[-z] V) (M : Submodule R[-z] S)
-    (hP : IsSimpleModule R[z] (P ⧸ N)) (hS : IsSimpleModule R[-z] (S ⧸ M))
-    (fP : τ.IntertwiningMap (algebraActionRepresentation κ[z] (P ⧸ N))) (hfP : fP ≠ 0)
-    (fS : τ.IntertwiningMap (algebraActionRepresentation κ[-z] (S ⧸ M))) (hfS : fS ≠ 0) :
-    ∃ e : Representation.Equiv
-        (algebraActionRepresentation κ[z] (P ⧸ N))
-        (algebraActionRepresentation κ[-z] (S ⧸ M)),
-      ∀ (X : g) (v : P ⧸ N),
-        e (jointActionLieRepresentation ρ (d z) (P ⧸ N) X v) =
-          jointActionLieRepresentation ρ (d (-z)) (S ⧸ M) X (e v) := by
-  have hdescent (w : ℂ) (P' : Submodule R[w] V) (N' : Submodule R[w] P')
-      (f : τ.IntertwiningMap (algebraActionRepresentation κ[w] (P' ⧸ N'))) (hf : f ≠ 0) :
-      ∃ (j : τ.IntertwiningMap (algebraActionRepresentation κ[w] (P' ⧸ N')))
-        (q : (P' ⧸ N') →ₗ[ℂ] U), (∀ u : U, q (j u) = u) ∧
-          ∀ (a : R[w]) (u : U), q (a • j u) = p (a • i u) := by
-    have hρ' : IsSmoothLocallyFinite (I := I) (algebraActionRepresentation κ[w] V) := hρ
-    exact exists_compactType_subquotient_coefficients_eq_ambient κ[w]
-      hτ hρ' i hi hmult p hp P' N' f hf
-  obtain ⟨j₁, q₁, hj₁, hq₁⟩ := hdescent z P N fP hfP
-  obtain ⟨j₂, q₂, hj₂, hq₂⟩ := hdescent (-z) S M fS hfS
-  have hu : ∃ u : U, u ≠ 0 := by
-    by_contra! h
-    apply hi
-    ext u
-    change i u = 0
-    rw [h u, map_zero]
-  obtain ⟨u, hu⟩ := hu
-  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hu
-  let l₁ := l.comp q₁
-  let l₂ := l.comp q₂
-  have hl₁ : l₁ (j₁ u) = 1 := by change l (q₁ (j₁ u)) = 1; rw [hj₁, hl]
-  have hl₂ : l₂ (j₂ u) = 1 := by change l (q₂ (j₂ u)) = 1; rw [hj₂, hl]
-  have hcoeff := compactType_coefficients_reflection_eq_of_affine_generators d A B haffine
-    hτ hρ hmult i hi p hp T c hc hTi hT
-  obtain ⟨e, he, _, _⟩ := exists_equiv_original_subquotients_of_equal_cyclic_coefficients
-    ρ (d z) ρ (d (-z)) P N S M hP hS (j₁ u) (j₂ u) l₁ l₂ hl₁ hl₂ (by
-      intro r
-      change l (q₁ (_ • j₁ u)) = l (q₂ (_ • j₂ u))
-      rw [hq₁, hq₂]
-      exact hcoeff z r u l)
-  exact ⟨e, he⟩
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 end SimpleQuotientReflection
 
@@ -464,9 +289,7 @@ variable {E H K U W g : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "R[" z "]" => jointActionAlgebra (ρ z) (d z)
 local notation "κ[" z "]" => jointActionCompactHom (ρ z) (d z)
 
-local instance compactOriginalReflectionSubmoduleAddCommGroup (z : ℂ)
-    (P : Submodule R[z] (V z)) : AddCommGroup P :=
-  Submodule.addCommGroup (R := R[z]) P
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 6500000 in
@@ -502,8 +325,8 @@ theorem exists_equiv_original_compactType_subquotients_of_affine_reflection
         (algebraActionRepresentation κ[z] (P ⧸ N))
         (algebraActionRepresentation κ[-z] (S ⧸ M)),
       ∀ (X : g) (v : P ⧸ N),
-        F (jointActionLieRepresentation (ρ z) (d z) (P ⧸ N) X v) =
-          jointActionLieRepresentation (ρ (-z)) (d (-z)) (S ⧸ M) X (F v) := by
+        F (jointActionModuleLieHom (ρ z) (d z) (P ⧸ N) X v) =
+          jointActionModuleLieHom (ρ (-z)) (d (-z)) (S ⧸ M) X (F v) := by
   let D := fun w : ℂ ↦ ((e w).toLinearEquiv.lieConj.toLieHom).comp (d w)
   let T₀ : ℕ → ρ₀.IntertwiningMap ρ₀ := fun n ↦
     (e (-(2 * (n : ℂ) + 1))).toIntertwiningMap.comp

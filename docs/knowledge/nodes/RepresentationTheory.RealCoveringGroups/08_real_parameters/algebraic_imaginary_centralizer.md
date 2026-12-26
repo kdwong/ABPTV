@@ -21,22 +21,14 @@ lean:
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer
     - Langlands.RealCoveringGroups.isClosedSubgroupScheme_algebraicRealPointCentralizer
     - Langlands.RealCoveringGroups.subgroupSchemePoints_algebraicRealPointCentralizer
-    - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_affineLine_iff
     - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_splitTorus
     - Langlands.RealCoveringGroups.mem_algebraicRealPointCentralizer_iff_diagonal_blocks
     - Langlands.RealCoveringGroups.mem_algebraicCentralizer_exp_splitTorus
     - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_le_of_splitTorus
-    - Langlands.RealCoveringGroups.algebraicRealPointCentralizer_exp_eq_of_splitTorus
-    - Langlands.RealCoveringGroups.exists_splitSubtorus_algebraicCentralizer_exp
-    - Langlands.RealCoveringGroups.exists_cocharacter_algebraicCentralizer_exp
-    - Langlands.RealCoveringGroups.exists_diagonal_cocharacter_algebraicCentralizer_exp
     - Langlands.RealCoveringGroups.exists_ordered_diagonal_cocharacter_algebraicCentralizer_exp
     - Langlands.RealCoveringGroups.centralizer_exp_line_eq_singleton_of_splitTorus
     - Langlands.RealCoveringGroups.subgroupSchemePoints_algebraicCentralizer_exp_of_splitTorus
     - Langlands.RealCoveringGroups.subgroupSchemePoints_algebraicCentralizer_imaginaryParameter
-    - Langlands.RealCoveringGroups.mem_algebraicCentralizer_affineLine_exp_iff
-    - Langlands.RealCoveringGroups.mem_algebraicCentralizer_rootCurve_iff
-    - Langlands.RealCoveringGroups.existsUnique_algebraicCentralizer_rootCurve
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -102,3 +94,5 @@ zero, hence $\alpha(H)=0$. The converse follows from the same formula. The
 with $\operatorname{Im}\nu(\alpha^\vee)=0$. $\square$
 
 The reference edition states the restriction of the split maximal torus separately. [exists_original_splitMaximalTorus_exp_centralizer](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ImaginaryLeviMaximalTorus.lean#L40).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/algebraic_imaginary_centralizer.md) includes supplementary proofs for this entry.

@@ -1,8 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactSymplecticLogarithm
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCompactImage
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalMatrixGraph
-import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
 /-! # The compact image of a symplectic graph
 
@@ -40,7 +37,6 @@ local instance (priority := 2000) graphCompactImageMatrixTopology : TopologicalS
   n.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
 local instance graphCompactImageMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
-
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1600000 in
@@ -94,11 +90,8 @@ end General
 
 section OriginalGroup
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure openSubgroupChartedSpace openSubgroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure openSubgroupChartedSpace openSubgroupLieGroup
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -109,8 +102,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
 local notation "𝔤" => GroupLieAlgebra (Iₐ G) (Sℝ ⟶ G.X)
 
-local instance typeCCompactImageTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Iₐ G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
 local instance (priority := 2000) typeCCompactImageMatrixTopology
     (J : Type) [Fintype J] : TopologicalSpace (Matrix J J ℝ) :=

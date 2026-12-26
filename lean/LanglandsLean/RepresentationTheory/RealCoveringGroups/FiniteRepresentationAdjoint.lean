@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import LieGroups.HomomorphismLieAlgebra
-import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-!
 # Adjoint conjugacy and actual representation differentials

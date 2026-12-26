@@ -1,30 +1,12 @@
 import LieGroups.HomomorphismLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 
-/-!
-# The actual differential of a smooth Lie-group automorphism
+/-! # Differentials of Lie group automorphisms
 
-The home node is `unitary_shimura.lie_group_differential`, in
-`RepresentationTheory.RealCoveringGroups`.
-
-The Lie algebra is the existing `GroupLieAlgebra I G`, with Mathlib's bracket
-defined by invariant vector fields. The derivative is the actual `mfderiv`
-of the actual group automorphism. Smoothness of the inverse is explicit.
-
-## Conversion glossary
-
-The private continuous linear equivalence uses the actual derivatives of the
-two inverse maps and the actual chain rule. The private derivative at the
-identity regards that same derivative as an endomorphism of the existing
-tangent space at the identity, using the equality `θ 1 = 1`. The explicit
-bracket type in `mfderiv_mulAut_map_lie` fixes this existing tangent-at-identity
-bracket despite the opaque basepoint parameter of Mathlib's tangent-space type.
-No new tangent-space or bracket structure is introduced.
-
-The Cartan comparison retains group involutivity: a derivative at the identity
-does not detect an automorphism on all components of a disconnected group.
-No manifold structure on the real points of an algebraic group is constructed
-or independently substituted here.
+The derivative at the identity of an involution is involutive by the chain
+rule. For a smooth automorphism with smooth inverse, preservation of the
+bracket identifies this derivative with a Lie algebra automorphism.
 -/
 
 noncomputable section
@@ -33,15 +15,36 @@ open VectorField
 
 namespace Langlands.RealCoveringGroups
 
+/-- The tangent Lie algebra is finite-dimensional when the space of local coordinates is finite-dimensional. -/
+local instance finiteDimensionalGroupLieAlgebra
+    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
+    FiniteDimensional ℝ (GroupLieAlgebra I G) :=
+  inferInstanceAs (FiniteDimensional ℝ E)
+
 variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [Group G] [TopologicalSpace G]
   [ChartedSpace H G] [LieGroup I ∞ G]
 
+omit [CompleteSpace E] [LieGroup I ∞ G] in
+/-- The derivative at the identity of an involutive smooth group automorphism
+is involutive, by the actual manifold chain rule.
 
-local instance [FiniteDimensional ℝ E] : FiniteDimensional ℝ (GroupLieAlgebra I G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+Blueprint: unitary_shimura.cartan_involutions
+-/
+theorem mfderiv_one_involutive (θ : MulAut G) (hθ : ContMDiff I I ∞ θ)
+    (hinv : Function.Involutive θ) :
+    Function.Involutive (mfderiv I I θ (1 : G)) := by
+  have hcomp : (θ : G → G) ∘ θ = id := funext hinv
+  have hd : MDifferentiableAt I I θ (1 : G) :=
+    hθ.mdifferentiableAt (by simp)
+  have hchain := mfderiv_comp (I' := I) (I'' := I) (1 : G)
+    (show MDifferentiableAt I I θ (θ 1) by simpa using hd) hd
+  rw [hcomp, mfderiv_id, map_one] at hchain
+  intro X
+  exact (congrArg (fun f ↦ f X) hchain).symm
 
 omit [CompleteSpace E] [LieGroup I ∞ G] in
 private theorem symm_deriv_comp (θ : MulAut G)
@@ -65,32 +68,6 @@ private def derivativeEquiv (θ : MulAut G)
       have h := symm_deriv_comp θ.symm hi hθ (θ g)
       rw [MulEquiv.symm_symm, θ.symm_apply_apply] at h
       exact congrArg (fun f ↦ f v) h }
-
-omit [CompleteSpace E] [LieGroup I ∞ G] in
-private theorem inverse_deriv (θ : MulAut G)
-    (hθ : ContMDiff I I ∞ θ) (hi : ContMDiff I I ∞ θ.symm) (g : G) :
-    (mfderiv I I θ g).inverse = mfderiv I I θ.symm (θ g) := by
-  exact ContinuousLinearMap.inverse_equiv (derivativeEquiv θ hθ hi g)
-
-private def derivativeOne (θ : MulAut G) : GroupLieAlgebra I G →L[ℝ] GroupLieAlgebra I G :=
-  mfderiv I I θ (1 : G)
-
-omit [CompleteSpace E] in
-private theorem invariant_naturality (θ : MulAut G)
-    (hθ : ContMDiff I I ∞ θ) (g : G) (v : GroupLieAlgebra I G) :
-    mfderiv I I θ g (mulInvariantVectorField v g) =
-      mulInvariantVectorField (derivativeOne θ v) (θ g) := by
-  exact LieGroups.homLieDifferential_mulInvariantVectorField θ.toMonoidHom hθ v g
-
-omit [CompleteSpace E] in
-private theorem pullback_invariant (θ : MulAut G)
-    (hθ : ContMDiff I I ∞ θ) (hi : ContMDiff I I ∞ θ.symm)
-    (v : GroupLieAlgebra I G) :
-    mpullback I I θ (mulInvariantVectorField (derivativeOne θ v)) =
-      mulInvariantVectorField v := by
-  funext g
-  rw [mpullback_apply, ← invariant_naturality θ hθ g v, inverse_deriv θ hθ hi g]
-  exact congrArg (fun f ↦ f (mulInvariantVectorField v g)) (symm_deriv_comp θ hθ hi g)
 
 /-- The actual derivative at the identity preserves the existing tangent Lie
 bracket when the given group automorphism and its inverse are smooth.
@@ -124,26 +101,5 @@ Blueprint: unitary_shimura.lie_group_differential
     (hθ : ContMDiff I I ∞ θ) (hi : ContMDiff I I ∞ θ.symm)
     (v : GroupLieAlgebra I G) :
     mulAutDifferential θ hθ hi v = mfderiv I I θ (1 : G) v := rfl
-
-/-- The group Cartan condition is equivalent to group involutivity and the
-Cartan condition for the actual derivative. Group involutivity is retained
-even when the group is disconnected.
-
-Blueprint: unitary_shimura.lie_group_differential
--/
-theorem isGroupCartanInvolution_iff [FiniteDimensional ℝ E]
-    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra I G)]
-    (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hi : ContMDiff I I ∞ θ.symm) :
-    IsGroupCartanInvolution (I := I) θ ↔
-      Function.Involutive θ ∧
-        IsCartanInvolution (mulAutDifferential θ hθ hi) := by
-  constructor
-  · rintro ⟨_, hinv, hpos⟩
-    refine ⟨hinv, ?_, ?_⟩
-    · intro v
-      exact mfderiv_one_involutive θ hθ hinv v
-    · exact hpos
-  · rintro ⟨hinv, hD⟩
-    exact ⟨hθ, hinv, hD.2⟩
 
 end Langlands.RealCoveringGroups

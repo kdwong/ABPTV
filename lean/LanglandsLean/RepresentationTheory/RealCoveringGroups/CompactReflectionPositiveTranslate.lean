@@ -1,6 +1,4 @@
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Order.Compact
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
 /-!
 # Positive translates under the original compact reflection action
@@ -55,33 +53,5 @@ theorem exists_positive_translate_of_compact_reflections
   have hnonneg : 0 ≤ α j (σ u X) :=
     (mul_nonneg_iff_of_pos_right (hpos j)).mp hmul
   exact lt_of_le_of_ne hnonneg (hregular u j).symm
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Original root permutation identities derive the regularity needed
-for the original compact reflection argument on a selected root set.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem exists_positive_translate_of_compact_root_permutations
-    {N V Φ : Type*} [Group N] [TopologicalSpace N] [CompactSpace N]
-    [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
-    [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] [FiniteDimensional ℝ V]
-    (σ : N →* (V ≃ₗ[ℝ] V)) (hσ : ∀ X : V, Continuous (fun n ↦ σ n X))
-    (α : Φ → V →ₗ[ℝ] ℝ) (H : Φ → V) (q : V →ₗ[ℝ] ℝ)
-    (positive : Finset Φ)
-    (hpos : ∀ i ∈ positive, 0 < q (H i))
-    (hreflection : ∀ i ∈ positive, ∃ s : N, ∀ Y : V, σ s Y = Y - α i Y • H i)
-    (π : N → Equiv.Perm Φ)
-    (hπ : ∀ n i Y, α i (σ n Y) = α (π n i) Y)
-    (X : V) (hregular : ∀ i, α i X ≠ 0) :
-    ∃ u : N, ∀ i ∈ positive, 0 < α i (σ u X) := by
-  obtain ⟨u, hu⟩ := exists_positive_translate_of_compact_reflections
-    σ hσ (fun i : {i // i ∈ positive} ↦ α i.1)
-      (fun i : {i // i ∈ positive} ↦ H i.1) q
-      (fun i ↦ hpos i.1 i.2) (fun i ↦ hreflection i.1 i.2) X (by
-        intro n i
-        rw [hπ]
-        exact hregular _)
-  exact ⟨u, fun i hi ↦ hu ⟨i, hi⟩⟩
 
 end Langlands.RealCoveringGroups

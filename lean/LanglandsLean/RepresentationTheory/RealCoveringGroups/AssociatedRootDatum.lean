@@ -1,10 +1,6 @@
 import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.RootSystem.Finite.G2
-import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
-import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
 import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
 # The associated root datum
@@ -76,11 +72,6 @@ theorem corootSpan_le_associatedCocharacterLattice (P : RootPairing ι ℚ X Y)
   refine le_inf (corootSpan_le_integralCoweightLattice P) (Submodule.span_le.mpr ?_)
   rintro _ ⟨i, rfl⟩
   exact hψ i
-
-theorem associatedCocharacterLattice_le_integralCoweightLattice
-    (P : RootPairing ι ℚ X Y) (ψ : Y →ₗ[ℚ] Z) (K : Submodule ℤ Z) :
-    associatedCocharacterLattice P ψ K ≤ integralCoweightLattice P :=
-  inf_le_left
 
 instance (P : RootPairing ι ℚ X Y) (ψ : Y ≃ₗ[ℚ] Z) (K : Submodule ℤ Z)
     [Module.Finite ℤ K] :
@@ -334,60 +325,6 @@ theorem exists_relativeRootLength_eq_one_or_third [P.IsG2] :
     linarith
   · right
     linarith
-
-omit [P.IsRootSystem] in
-/-- In type `G₂`, the coweight lattice equals the coroot lattice.
-
-Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
--/
-theorem integralCoweightLattice_eq_corootSpan_of_isG2 [P.IsG2] :
-    integralCoweightLattice P = P.corootSpan ℤ := by
-  let := RootPairing.IsG2.toEmbeddedG2 P
-  let long := RootPairing.EmbeddedG2.long P
-  let short := RootPairing.EmbeddedG2.short P
-  apply le_antisymm ?_ (corootSpan_le_integralCoweightLattice P)
-  intro y hy
-  obtain ⟨a, ha⟩ := (mem_integralCoweightLattice_iff P y).mp hy long
-  obtain ⟨b, hb⟩ := (mem_integralCoweightLattice_iff P y).mp hy short
-  change (a : ℚ) = P.toLinearMap (P.root long) y at ha
-  change (b : ℚ) = P.toLinearMap (P.root short) y at hb
-  let z := (2 * a + 3 * b) • P.coroot long + (a + 2 * b) • P.coroot short
-  have hz : z ∈ P.corootSpan ℤ := by
-    exact add_mem (Submodule.smul_mem _ _ (P.corootSpanMem ℤ long).property)
-      (Submodule.smul_mem _ _ (P.corootSpanMem ℤ short).property)
-  suffices hyz : y = z by simpa only [hyz] using hz
-  apply P.flip.toPerfPair.injective
-  apply LinearMap.ext_on (RootPairing.EmbeddedG2.span_eq_top P)
-  intro x hx
-  have hls : P.toLinearMap (P.root long) (P.coroot short) = -3 :=
-    RootPairing.EmbeddedG2.pairing_long_short P
-  have hsl : P.toLinearMap (P.root short) (P.coroot long) = -1 :=
-    RootPairing.EmbeddedG2.pairing_short_long P
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-  rcases hx with hx | hx
-  · change x = P.root long at hx
-    subst x
-    change P.toLinearMap (P.root long) y = P.toLinearMap (P.root long) z
-    simp only [z, map_add, ← Int.cast_smul_eq_zsmul ℚ, map_smul, smul_eq_mul,
-      P.root_coroot_two, hls, ← ha]
-    push_cast
-    ring
-  · subst x
-    change P.toLinearMap (P.root short) y = P.toLinearMap (P.root short) z
-    simp only [z, map_add, ← Int.cast_smul_eq_zsmul ℚ, map_smul, smul_eq_mul,
-      P.root_coroot_two, hsl, ← hb]
-    push_cast
-    ring
-
-theorem mem_integralCoweightLattice_normalizedWeightToCoweight_iff (long : ι)
-    (hlen : ∀ i, relativeRootLength P long i = 1) (x : X) :
-    normalizedWeightToCoweight P long x ∈ integralCoweightLattice P ↔
-      x ∈ integralCoweightLattice P.flip := by
-  rw [mem_integralCoweightLattice_iff, mem_integralCoweightLattice_iff]
-  apply forall_congr'
-  intro i
-  rw [pairing_normalizedWeightToCoweight_symm, normalizedWeightToCoweight_root, hlen, one_smul]
-  rfl
 
 /-- The integral root datum of Definition 6.1 in the cases where the
 rational root system is retained.

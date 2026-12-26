@@ -12,6 +12,14 @@ uses:
   - unitary_shimura.reductive_level_coroot_set
   - unitary_shimura.reductive_cartan_root_system
   - unitary_shimura.compact_differential_derived_ideal
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalDerivedComponentComparison
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalReductiveLevelComparison
+  declarations:
+    - Langlands.RealCoveringGroups.original_derived_component_levelCorootSet_comparisons
+    - Langlands.RealCoveringGroups.original_reductive_levelCorootSet_comparisons
 verification: {}
 ---
 
@@ -45,5 +53,3 @@ The component comparison supplies a component root; its original root
 embedding and the inverse derived root bijection give the required original
 split root. The composite original inclusion sends its unchanged normalized
 generator to the original ambient generator. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

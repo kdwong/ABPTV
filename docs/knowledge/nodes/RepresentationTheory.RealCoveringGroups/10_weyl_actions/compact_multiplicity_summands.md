@@ -21,7 +21,6 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.exists_sphericalMultiplicity_equiv_of_injective_intertwiner
   - Langlands.RealCoveringGroups.compactMultiplicityPrecomp
-  - Langlands.RealCoveringGroups.exists_irreducible_compact_summand_of_spherical_embedding
   - Langlands.RealCoveringGroups.exists_sphericalMultiplicity_equiv_irreducible_summand
   - Langlands.RealCoveringGroups.exists_sphericalMultiplicity_equiv_irreducible_summand_of_pullback
   - Langlands.RealCoveringGroups.exists_irreducible_summand_of_normalizerSphericalEmbedding
@@ -88,3 +87,5 @@ unitarity hypotheses, the coinduced form gives semisimplicity. $\square$
 **Proof.** The image of a nonzero vector is a nonzero invariant functional. Since the compact representation is a sum of irreducible subrepresentations, the functional restricts nontrivially to one of them. Restriction is Weyl equivariant. Its composite with the given embedding is therefore injective by irreducibility. $\square$
 
 If a specified compact summand has nonzero spherical multiplicity and the ambient spherical multiplicity is irreducible, restriction is an equivalence. Indeed, the compact projection gives a right inverse on spherical functionals, so restriction is surjective. The nonzero target implies that restriction is nonzero, and its kernel vanishes by irreducibility of the source.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactMultiplicitySummands.lean#L286) includes supplementary proofs for this entry.

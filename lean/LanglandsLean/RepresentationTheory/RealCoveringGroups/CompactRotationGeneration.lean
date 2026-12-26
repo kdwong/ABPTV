@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import LieGroups.Manifold.SubmersionDifferential
 import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Connected.Clopen
 import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 
 /-!

@@ -1,27 +1,15 @@
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
-import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import LanglandsLean.AlgebraicGroups.Tori.RealUnitExponential
 
 /-!
 # Differential determination of algebraic cocharacters
 
-The original Yoneda group law of the project's existing multiplicative
-group scheme makes its actual real-unit evaluation points multiplicative.
-Composition with a group-scheme cocharacter gives the original real-point
-homomorphism, on the existing over-scheme morphism carrier.
-
-For a supplied Hausdorff boundaryless real Lie structure on that original
-target group, two smooth real-point cocharacters with the same actual
-differential at one are equal as algebraic cocharacters. The subgroup
-law of their positive exponential curves follows from the proved group
-law; uniqueness of smooth one-parameter subgroups and algebraic separation
-then give equality on the whole multiplicative group scheme.
-
-Mathlib's existing manifold on the real units is used. The target topology
-and atlas are supplied; this module does not construct the canonical
-smooth structure on real points or prove that algebraic morphisms are
-smooth for an arbitrary supplied atlas.
+Evaluation defines a homomorphism from the units of a commutative real
+algebra to the corresponding points of the multiplicative group scheme.
+Over the reals, two smooth cocharacters with the same differential at one
+coincide on the positive units by uniqueness of one-parameter subgroups.
+Algebraic separation then gives equality on the multiplicative group scheme.
 
 ## Knowledge base
 
@@ -37,92 +25,93 @@ open scoped CategoryTheory.MonObj Manifold ContDiff TensorProduct
 
 namespace Langlands.Tori
 
-local instance gmDifferentialGrpObj : GrpObj
-    (multiplicativeGroup (CommRingCat.of ℝ) : Over (Spec (CommRingCat.of ℝ))) :=
-  multiplicativeGroup.instGrpObj (CommRingCat.of ℝ)
+attribute [local instance] Langlands.AlgebraicGeometry.multiplicativeGroup.instGrpObj
 
-local instance gmDifferentialPointGroup : Group
-    (specOver ℝ ℝ ⟶ multiplicativeGroup (CommRingCat.of ℝ)) :=
-  ((yonedaGrp.obj (𝔾ₘ (CommRingCat.of ℝ))).obj (op (specOver ℝ ℝ))).str
+local instance gmPointGroup {A : Type} [CommRing A] [Algebra ℝ A] : Group
+    (specOver ℝ A ⟶ multiplicativeGroup (CommRingCat.of ℝ)) :=
+  ((yonedaGrp.obj (𝔾ₘ (CommRingCat.of ℝ))).obj (op (specOver ℝ A))).str
 
-local instance gmDifferentialGammaAlgebra : Algebra ℝ Γ((specOver ℝ ℝ).left, ⊤) :=
-  gammaAlgebra (CommRingCat.of ℝ) (specOver ℝ ℝ)
+local instance gmGammaAlgebra {A : Type} [CommRing A] [Algebra ℝ A] : Algebra ℝ Γ((specOver ℝ A).left, ⊤) :=
+  gammaAlgebra (CommRingCat.of ℝ) (specOver ℝ A)
 
-set_option backward.isDefEq.respectTransparency false in
+section
+
+variable {A : Type} [CommRing A] [Algebra ℝ A]
+set_option backward.isDefEq.respectTransparency false
+
 private theorem gm_coordinate_mul
-    (p q : specOver ℝ ℝ ⟶ multiplicativeGroup (CommRingCat.of ℝ)) :
-    homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ ℝ) (p * q) =
+    (p q : specOver ℝ A ⟶ multiplicativeGroup (CommRingCat.of ℝ)) :
+    homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ A) (p * q) =
       HopfConvolution.convAlg
-        (homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ ℝ) p)
-        (homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ ℝ) q) := by
+        (homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ A) p)
+        (homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ A) q) := by
   let e := yonedaGrpObjIsoOfRepresentableBy
     (specObjOver (CommRingCat.of ℝ) (LaurentPolynomial ℝ))
     (pointsPresheaf (CommRingCat.of ℝ) (LaurentPolynomial ℝ))
     (specRepresentability (CommRingCat.of ℝ) (LaurentPolynomial ℝ))
-  exact (e.hom.app (op (specOver ℝ ℝ))).hom.map_mul p q
+  exact (e.hom.app (op (specOver ℝ A))).hom.map_mul p q
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem gm_coordinate_eval (x : ℝˣ) (p : LaurentPolynomial ℝ) :
-    (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
-      (homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ ℝ)
-        (gmRealPoint x) p) = LaurentPolynomial.eval₂ (RingHom.id ℝ) x p := by
-  change (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
-    ((gmRealPoint x).left.appTop
+private theorem gm_coordinate_eval (x : Aˣ) (p : LaurentPolynomial ℝ) :
+    (Scheme.ΓSpecIso (CommRingCat.of A)).hom
+      (homOverToAlgHom (CommRingCat.of ℝ) (LaurentPolynomial ℝ) (specOver ℝ A)
+        (gmPoint x) p) = LaurentPolynomial.eval₂ (algebraMap ℝ A) x p := by
+  change (Scheme.ΓSpecIso (CommRingCat.of A)).hom
+    ((gmPoint x).left.appTop
       ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).inv p)) = _
-  rw [gmRealPoint_appTop_eq_eval]
+  rw [gmPoint_appTop_eq_eval]
   congr 1
   exact (Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).commRingCatIsoToRingEquiv.apply_symm_apply p
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The actual real points obtained by Laurent evaluation preserve
-multiplication for the original represented Hopf group law of the existing Gm.
+/-- Evaluation preserves multiplication for the represented Hopf group law.
 
 Blueprint: tori.cocharacter_differential
 -/
-theorem gmRealPoint_mul (x y : ℝˣ) : gmRealPoint (x * y) = gmRealPoint x * gmRealPoint y := by
+theorem gmPoint_mul (x y : Aˣ) :
+    gmPoint (x * y) = gmPoint x * gmPoint y := by
   apply (specRepresentability (CommRingCat.of ℝ) (LaurentPolynomial ℝ)).homEquiv.injective
   change homOverToAlgHom _ _ _ _ = homOverToAlgHom _ _ _ _
   rw [gm_coordinate_mul]
   apply AddMonoidAlgebra.algHom_ext
   · intro n
-    apply (Scheme.ΓSpecIso (CommRingCat.of ℝ)).commRingCatIsoToRingEquiv.injective
+    apply (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.injective
     have hc := (AddMonoidAlgebra.isGroupLikeElem_single_one (R := ℝ) (A := ℝ) n).comul_eq_tmul_self
     simp only [HopfConvolution.convAlg, AlgHom.comp_apply,
       Bialgebra.comulAlgHom_apply, hc, Algebra.TensorProduct.map_tmul,
       Algebra.TensorProduct.lmul'_apply_tmul]
-    change (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
-      (homOverToAlgHom _ _ _ (gmRealPoint (x * y)) (AddMonoidAlgebra.single n 1)) =
-      (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
-      (homOverToAlgHom _ _ _ (gmRealPoint x) (AddMonoidAlgebra.single n 1) *
-        homOverToAlgHom _ _ _ (gmRealPoint y) (AddMonoidAlgebra.single n 1))
-    rw [map_mul]
-    rw [gm_coordinate_eval]
-    change LaurentPolynomial.eval₂ (RingHom.id ℝ) (x * y) (LaurentPolynomial.T n) = _
-    rw [LaurentPolynomial.eval₂_T]
-    rw [gm_coordinate_eval, gm_coordinate_eval]
-    change ((x * y) ^ n : ℝˣ).val = _
+    change (Scheme.ΓSpecIso (CommRingCat.of A)).hom
+      (homOverToAlgHom _ _ _ (gmPoint (x * y)) (AddMonoidAlgebra.single n 1)) =
+      (Scheme.ΓSpecIso (CommRingCat.of A)).hom
+      (homOverToAlgHom _ _ _ (gmPoint x) (AddMonoidAlgebra.single n 1) *
+        homOverToAlgHom _ _ _ (gmPoint y) (AddMonoidAlgebra.single n 1))
+    rw [map_mul, gm_coordinate_eval]
+    change LaurentPolynomial.eval₂ (algebraMap ℝ A) (x * y) (LaurentPolynomial.T n) = _
+    rw [LaurentPolynomial.eval₂_T, gm_coordinate_eval, gm_coordinate_eval]
     simp [LaurentPolynomial.eval₂_T, mul_zpow]
   · exact Subsingleton.elim _ _
 
-/-- Evaluation at the real unit one is the identity of the original
-real-point group of the existing multiplicative group scheme.
+/-- The point defined by the unit element is the group identity.
 
 Blueprint: tori.cocharacter_differential
 -/
-theorem gmRealPoint_one : gmRealPoint 1 = 1 := by
-  have h := gmRealPoint_mul 1 1
-  apply mul_left_cancel (a := gmRealPoint 1)
+theorem gmPoint_one : gmPoint (1 : Aˣ) = 1 := by
+  have h := gmPoint_mul (1 : Aˣ) 1
+  apply mul_left_cancel (a := gmPoint (1 : Aˣ))
   simpa using h.symm
 
-/-- The actual real-unit evaluation map, with its proved group
-homomorphism laws and the original Yoneda group structure on its target.
+/-- The unit group of a commutative real algebra maps to the corresponding points. -/
+def gmPointHom : Aˣ →*
+    (specOver ℝ A ⟶ multiplicativeGroup (CommRingCat.of ℝ)) where
+  toFun := gmPoint
+  map_one' := gmPoint_one
+  map_mul' := gmPoint_mul
+
+end
+
+/-- Evaluation on real units as a group homomorphism.
 
 Blueprint: tori.cocharacter_differential
 -/
-def gmRealPointHom : ℝˣ →* (specOver ℝ ℝ ⟶ multiplicativeGroup (CommRingCat.of ℝ)) where
-  toFun := gmRealPoint
-  map_one' := gmRealPoint_one
-  map_mul' := gmRealPoint_mul
+abbrev gmRealPointHom := gmPointHom (A := ℝ)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The real-point homomorphism of an existing algebraic cocharacter:
@@ -145,21 +134,6 @@ theorem cocharacterRealMap_apply {G : Grp (Over (Spec (CommRingCat.of ℝ)))}
     (f : CocharacterGroup (CommRingCat.of ℝ) G) (x : ℝˣ) :
     cocharacterRealMap f x = gmRealPoint x ≫ f.hom.hom := rfl
 
-private def expUnit (t : ℝ) : ℝˣ := Units.mk0 (Real.exp t) (Real.exp_ne_zero t)
-
-private theorem expUnit_zero : expUnit 0 = 1 := by
-  apply Units.ext
-  simp [expUnit]
-
-private theorem expUnit_add (s t : ℝ) : expUnit (s + t) = expUnit s * expUnit t := by
-  apply Units.ext
-  simp [expUnit, Real.exp_add]
-
-private theorem contMDiff_expUnit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ expUnit := by
-  apply ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val
-  change ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ Real.exp
-  exact Real.contDiff_exp.contMDiff
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem hom_eq_on_pos_of_mfderiv_eq
     {K E H : Type*} [Group K] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -170,28 +144,20 @@ private theorem hom_eq_on_pos_of_mfderiv_eq
     (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ f) (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ g)
     (hd : mfderiv 𝓘(ℝ, ℝ) I f (1 : ℝˣ) = mfderiv 𝓘(ℝ, ℝ) I g (1 : ℝˣ)) :
     ∀ x : ℝˣ, 0 < (x : ℝ) → f x = g x := by
-  have heq : (fun t : ℝ ↦ f (expUnit t)) =
-      (fun t : ℝ ↦ g (expUnit t)) := by
+  have heq : (fun t : ℝ ↦ f (positiveUnit t)) =
+      (fun t : ℝ ↦ g (positiveUnit t)) := by
     apply Langlands.RealCoveringGroups.smooth_oneParameter_eq_of_mfderiv_eq
-      (hf.comp contMDiff_expUnit) (hg.comp contMDiff_expUnit)
-    · simp only [Function.comp_apply, expUnit_zero, map_one]
-    · simp only [Function.comp_apply, expUnit_zero, map_one]
+      (hf.comp contMDiff_positiveUnit) (hg.comp contMDiff_positiveUnit)
+    · simp only [Function.comp_apply, positiveUnit_zero, map_one]
+    · simp only [Function.comp_apply, positiveUnit_zero, map_one]
     · intro s t
-      simp only [Function.comp_apply, expUnit_add, map_mul]
+      simp only [Function.comp_apply, positiveUnit_add, map_mul]
     · intro s t
-      simp only [Function.comp_apply, expUnit_add, map_mul]
-    · have hcf := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I) (0 : ℝ)
-        (hf.mdifferentiableAt (x := expUnit 0) (by simp))
-        (contMDiff_expUnit.mdifferentiableAt (x := 0) (by simp))
-      have hcg := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I) (0 : ℝ)
-        (hg.mdifferentiableAt (x := expUnit 0) (by simp))
-        (contMDiff_expUnit.mdifferentiableAt (x := 0) (by simp))
-      have hline : mfderiv 𝓘(ℝ, ℝ) I ((f) ∘ expUnit) 0 =
-          mfderiv 𝓘(ℝ, ℝ) I ((g) ∘ expUnit) 0 := by
-        rw [hcf, hcg, expUnit_zero, hd]
-      exact congrArg (fun A ↦ A (1 : ℝ)) hline
+      simp only [Function.comp_apply, positiveUnit_add, map_mul]
+    · exact (mfderiv_comp_real_exp_unit_zero f hf).trans
+        ((congrArg (fun A ↦ A (1 : ℝ)) hd).trans (mfderiv_comp_real_exp_unit_zero g hg).symm)
   intro x hx
-  have ht : expUnit (Real.log (x : ℝ)) = x := by
+  have ht : positiveUnit (Real.log (x : ℝ)) = x := by
     apply Units.ext
     exact Real.exp_log hx
   have hxmap := congrFun heq (Real.log (x : ℝ))
@@ -228,20 +194,6 @@ theorem cocharacter_ext_of_mfderiv_eq
     _ = (cocharacterRealMap f x).left := rfl
     _ = (cocharacterRealMap g x).left := congrArg Over.Hom.left h
     _ = _ := rfl
-
-/-- Equality of the actual real differentials of smooth algebraic
-cocharacters implies equality of their values at minus one.
-
-Blueprint: tori.cocharacter_differential
--/
-theorem cocharacter_neg_one_eq_of_mfderiv_eq
-    {f g : CocharacterGroup (CommRingCat.of ℝ) G}
-    (hf : ContMDiff 𝓘(ℝ, ℝ) I ∞ (cocharacterRealMap f))
-    (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ (cocharacterRealMap g))
-    (hd : mfderiv 𝓘(ℝ, ℝ) I (cocharacterRealMap f) (1 : ℝˣ) =
-      mfderiv 𝓘(ℝ, ℝ) I (cocharacterRealMap g) (1 : ℝˣ)) :
-    cocharacterRealMap f (-1) = cocharacterRealMap g (-1) := by
-  rw [cocharacter_ext_of_mfderiv_eq hf hg hd]
 
 /-- It suffices to compare the actual differentials on the tangent
 vector one in Mathlib's original real-unit manifold. This is the

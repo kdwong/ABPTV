@@ -28,7 +28,6 @@ lean:
   - Langlands.RealCoveringGroups.map_neg_one_eq_cocharacter_of_differential
   - Langlands.RealCoveringGroups.map_diag2_eq_cocharacter_of_differential
   - Langlands.RealCoveringGroups.map_neg_one_mem_compactCartanIntersection_of_cocharacter_differential
-  - Langlands.RealCoveringGroups.map_sl2RotationLift_pi_mem_preimage_compactCartanIntersection
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.pi_mem_preimage_compactCartanIntersection
   - Langlands.RealCoveringGroups.IsNormalizedRootRotation.project_pi_eq_cocharacter_neg_one
 source:
@@ -143,3 +142,5 @@ The corollary derives endpoint membership from actual subgroup
 factorization, Cartan intertwining and the cocharacter differential
 identity. The equality of the original algebraic torus point subgroup
 with \(B\cap\theta(B)\) remains an explicit geometric hypothesis.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AffineCorootEndpoint.lean#L107) includes supplementary proofs for this entry.

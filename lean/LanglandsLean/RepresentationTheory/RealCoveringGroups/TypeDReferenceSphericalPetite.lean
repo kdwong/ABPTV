@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProj
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactPetiteClassification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalReferenceCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSphericalPetiteTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalPairedCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalProjectedRootRotations
@@ -45,8 +44,7 @@ local notation "Iₘ" => ModelWithCorners.prod 𝓘(ℝ, U) 𝓘(ℝ, U)
 local instance (priority := 2000) typeDReferenceMatrixTopology : TopologicalSpace M :=
   let m : NormedAddCommGroup M := inferInstance
   m.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-local instance typeDReferenceFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 local instance typeDReferenceKilling : IsKilling ℝ (typeD J ℝ) := by
   letI : Nontrivial J := Fin.nontrivial_iff_two_le.mpr (by omega)
   exact isKilling_typeDMatrix

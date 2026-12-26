@@ -25,7 +25,7 @@ tags:
 # Detection of Spherical Unitarity for Classical Linear Groups
 
 **Admitted theorem.** The owner explicitly requested on 20 November 2026
-that Theorem 13.23 be admitted. The deduction of
+that [Theorem 13.23](https://doi.org/10.1090/S0894-0347-06-00530-3) be admitted. The deduction of
 [[node:unitary_shimura.classical_real_inclusion|Theorem 13.24]] therefore
 uses its statement as the named hypothesis `h13_23`, expressed by the
 existing `DetectsSphericalUnitarity` predicate. No Lean proof of this

@@ -1,6 +1,4 @@
 import Mathlib.RingTheory.Nilpotent.Exp
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.Tactic.Module
 
 /-!

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
 
 /-! # Distinguished subquotients from compact multiplicity one -/
 

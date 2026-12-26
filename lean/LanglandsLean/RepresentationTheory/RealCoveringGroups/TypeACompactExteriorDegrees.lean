@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorWeights
 

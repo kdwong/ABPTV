@@ -3,7 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanCompon
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoverConnectedness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
-import Mathlib.Topology.Algebra.Group.Quotient
 
 /-! # Components of the original split real group -/
 
@@ -18,27 +17,18 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-abbrev originalCompactComponentsOver := fun X ↦ @RealGroupPoints.over X
-abbrev originalCompactComponentsGrpObj := fun X ↦ @RealGroupPoints.groupObject X
-abbrev originalCompactComponentsSmooth := fun X ↦ @RealGroupPoints.smooth X
-abbrev originalCompactComponentsTopology := fun X ↦ @RealGroupPoints.topology X
-abbrev originalCompactComponentsCharted := fun X ↦ @RealGroupPoints.charts X
 attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
   originalCompactComponentsSmooth originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-abbrev originalCompactComponentsLieGroup := fun X ↦ @RealGroupPoints.lieGroup X
 attribute [local instance] originalCompactComponentsLieGroup
 local instance originalCompactComponentsRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-abbrev originalCompactComponentsT2 := fun X ↦ @RealGroupPoints.hausdorff X
 attribute [local instance] originalCompactComponentsT2
 local instance originalCompactComponentsFinite (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
     FiniteDimensional ℝ (Tangent X) := by
   change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)
   infer_instance
-local instance originalCompactComponentsAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec RR))) (P : Subobject G)
   [IsAffine G.X.left] [Smooth G.X.hom]

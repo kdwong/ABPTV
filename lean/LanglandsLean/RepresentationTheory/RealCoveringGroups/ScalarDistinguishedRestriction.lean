@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionEquivalence
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesComponents
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionUnitarity
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothRepresentationRestriction
 
 /-!
 # Distinguished spherical restriction of the original scalar principal series
@@ -91,13 +92,13 @@ def HasSphericalDistinguishedPrincipalSeriesRestriction
         IsUnitarizableDistinguishedConstituent
           (K := L) (L := GroupLieAlgebra I G) (V := F₀.toSubmodule) (U := ℂ)
           F₀.toRepresentation d₀ (Representation.trivial ℂ L ℂ)) ∧
-        HasDistinguishedSubquotientRestrictionEquivalences
+        HasDistinguishedSubquotientRestrictionComparison
           (K := K) (g := ℂ ⊗[ℝ] GroupLieAlgebra I G)
           (V := P.toSubmodule) (W := F₀.toSubmodule) (U := ℂ)
-          P.toRepresentation d L F₀.toRepresentation d₀ μ
+          P.toRepresentation d L F₀.toRepresentation d₀ (MonoidHom.id L) LieHom.id μ
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2800000 in
+set_option maxHeartbeats 3700000 in
 /-- The original Cartan retraction and global factors give the full spherical
 restriction, including explicit equivalences of the original distinguished
 subquotients and their differentiated actions.
@@ -147,6 +148,7 @@ theorem hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction
   let : L.Normal := inferInstance
   let : Finite (K ⧸ L) := Subgroup.quotient_finite_of_isOpen L hLopen
   let : L.FiniteIndex := ⟨Subgroup.index_ne_zero_of_finite⟩
+  have hMB : M ≤ B := hM.le.trans inf_le_left
   have hMK : M ≤ K := hM.le.trans inf_le_right
   let δ := μ.comp (Subgroup.inclusion hMK)
   let P := normalizedPrincipalSeries I B K m logA δ positiveRoots ν
@@ -154,9 +156,13 @@ theorem hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction
   let d := normalizedPrincipalSeriesLieAction I B K m logA δ positiveRoots ν
   have hprops := hasScalarPrincipalSeriesComponentProperties_of_cartan_retraction
     B K M hM hsq hmeet m logA hm hlog hret b k hBK hb hk μ hμ₀ positiveRoots ν
-  obtain ⟨eLie, heLie, e, he, hLie, hπ, hdimπ, hDπ, hU⟩ :=
-    exists_normalizedPrincipalSeries_component_constituent_comparison
-      B K M hM hsq hmeet m logA hm hlog hret hmcomp b k hBK hb hk μ hμ₀ positiveRoots ν
+  have hsm := hprops.1
+  have hdim := hprops.2.1
+  have hδ (x : M) (hx : (x : G) ∈ S) : δ x = 1 :=
+    hμ₀ ⟨⟨x, hMK x.property⟩, hx⟩
+  have hr := hasNormalizedPrincipalSeriesIdentityComponentRestriction_of_cartan_components
+    (E := EG) B K M hMB hmeet m hmcomp logA δ hδ positiveRoots ν
+  obtain ⟨eLie, heLie, e, he, hLie⟩ := hr
   let D := B.comap S.subtype
   let i := K.subtype.subgroupComap S
   let j := S.subtype.subgroupComap B
@@ -166,19 +172,39 @@ theorem hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction
   let : AddCommGroup F₀.toSubmodule := Submodule.addCommGroup (R := ℂ) F₀.toSubmodule
   let : LieRing (Module.End ℂ F₀.toSubmodule) := LieRing.ofAssociativeRing
   let d₀ := (differentiatedInducedAction (I := I) i D.subtype σ₀).comp eLie.symm.toLieHom
-  refine ⟨eLie, heLie, e, he, hLie, hprops, hπ, hdimπ, hDπ, hU, ?_⟩
-  let adj (u : K) (Z : ℂ ⊗[ℝ] GroupLieAlgebra I G) :=
-    TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ)
-      (LieGroups.lieAdjoint (I := I) (u : G)).toLinearMap Z
-  have hcov (u : K) (Z : ℂ ⊗[ℝ] GroupLieAlgebra I G) (v : P.toSubmodule) :
-      P.toRepresentation u (d Z v) = d (adj u Z) (P.toRepresentation u v) :=
+  have hLsub : ContMDiff 𝓘(ℝ, EK) 𝓘(ℝ, EK) ∞ (L.subtype : L → K) :=
+    contMDiff_subtype_val (U := (⟨(L : Set K), hLopen⟩ : TopologicalSpace.Opens K))
+  have hsmL := hsm.comp L.subtype hLsub
+  have hπ : IsSmoothLocallyFinite (I := 𝓘(ℝ, EK))
+      (K := L) (V := F₀.toSubmodule) F₀.toRepresentation :=
+    hsmL.of_injective e.symm.toIntertwiningMap e.symm.injective
+  have hdimπ : Module.finrank ℂ (Representation.invariants
+      (k := ℂ) (G := L) (V := F₀.toSubmodule) F₀.toRepresentation) = 1 :=
+    (finrank_invariants_of_equiv e).symm.trans hdim
+  have hDπ := hasDistinguishedJointTypeSubquotient_trivial_of_finrank_invariants_eq_one
+    (I := 𝓘(ℝ, EK)) (K := L) (g := ℂ ⊗[ℝ] GroupLieAlgebra I G)
+    (V := F₀.toSubmodule) F₀.toRepresentation d₀ hπ hdimπ
+  let adj (u : K) := (LieGroups.lieAdjoint (I := I) (u : G)).toLinearMap
+  have hcov (u : K) (X : ℂ ⊗[ℝ] GroupLieAlgebra I G) (v : P.toSubmodule) :
+      P.toRepresentation u (d X v) =
+        d (TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) (adj u) X)
+          (P.toRepresentation u v) :=
     differentiatedInducedAction_covariant K.subtype B.subtype
-      (normalizedInducingRepresentation m logA δ positiveRoots ν) u Z v
+      (normalizedInducingRepresentation m logA δ positiveRoots ν) u X v
   have hμL (u : L) (v : ℂ) : μ (u : K) v = v := by
     rw [hμ₀ u, Module.End.one_apply]
-  exact hasDistinguishedSubquotientRestrictionEquivalences_of_restriction_equiv
-    (K := K) (g := ℂ ⊗[ℝ] GroupLieAlgebra I G)
-    (V := P.toSubmodule) (W := F₀.toSubmodule) (U := ℂ) (I := 𝓘(ℝ, EK))
-    P.toRepresentation d L F₀.toRepresentation d₀ μ adj hcov e hLie hπ hdimπ hμL
+  have hcomp := hasDistinguishedSubquotientRestrictionComparison_of_surjective_restriction_equiv
+    (I := 𝓘(ℝ, EK)) (V := P.toSubmodule) (W := F₀.toSubmodule)
+    P.toRepresentation d L F₀.toRepresentation d₀ (MonoidHom.id L) LieHom.id μ
+    Function.surjective_id Function.surjective_id
+    (fun k ↦ TensorProduct.map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) (adj k))
+    hcov e hLie hsmL hdim hμL
+  have hU := isUnitarizableDistinguishedConstituent_iff_of_surjective_real_restriction_comparison
+    (L := GroupLieAlgebra I G) (L' := GroupLieAlgebra I G)
+    (V := P.toSubmodule) (W := F₀.toSubmodule)
+    P.toRepresentation d L F₀.toRepresentation d₀ μ (MonoidHom.id L)
+    Function.surjective_id LieHom.id Function.surjective_id LieHom.id
+    (fun _ _ ↦ rfl) adj hcov hprops.2.2 hDπ hcomp
+  exact ⟨eLie, heLie, e, he, hLie, hprops, hπ, hdimπ, hDπ, hU, hcomp⟩
 
 end Langlands.RealCoveringGroups

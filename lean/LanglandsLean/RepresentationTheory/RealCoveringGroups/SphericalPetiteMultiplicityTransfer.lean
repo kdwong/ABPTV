@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactWeylPetiteness
 
 /-! # Transfer of spherical petite Weyl classes and individual multiplicities -/
@@ -10,13 +9,7 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
-local instance (priority := 25) petiteMultiplicityTransferRealModule
-    (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-
-local instance (priority := 25) petiteMultiplicityTransferScalarTower
-    (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
-  IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance 25] complexModuleReal complexModuleScalarTower
 
 variable {G G' E X E' X' ι ι' Rts U V : Type*} [Group G] [Group G']
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X] {I : ModelWithCorners ℝ E X}

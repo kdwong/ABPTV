@@ -19,10 +19,6 @@ lean:
   - Langlands.RealCoveringGroups.intertwinerWordOperator
   - Langlands.RealCoveringGroups.intertwinerWordOperator_eq_weylWordOperator
   - Langlands.RealCoveringGroups.weylWordRegular_smul_eventually
-  - Langlands.RealCoveringGroups.weylWordOperator_eventuallyEq_of_regular
-  - Langlands.RealCoveringGroups.weylWordOperator_eq_of_continuous_representatives
-  - Langlands.RealCoveringGroups.weylWordOperator_smul_meromorphic
-  - Langlands.RealCoveringGroups.intertwiner_smul_meromorphic_of_regular
   - Langlands.RealCoveringGroups.compact_petite_intertwiner_product
   - Langlands.RealCoveringGroups.linear_petite_intertwiner_product
   - Langlands.RealCoveringGroups.original_petite_intertwiner_product
@@ -141,3 +137,5 @@ the accepted factorization identifies both with the same standard operator.
 ### Lean verification
 
 Both supporting sources and the complete single-file proof passed Lean 4.33.0. All eleven transitive-axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. The accepted factorization (13.12) is a theorem hypothesis, not a custom axiom or an admitted proof. The first complete draft is preserved in `lean/tmp/cor1319/draft/`; the final complete proof is `lean/tmp/cor1319/Complete.lean`. Exact source hashes and verification results are recorded in `lean/tmp/cor1319/verification.json`. No whole-project build is asserted.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/petite_intertwining_formula.md) includes supplementary proofs for this entry.

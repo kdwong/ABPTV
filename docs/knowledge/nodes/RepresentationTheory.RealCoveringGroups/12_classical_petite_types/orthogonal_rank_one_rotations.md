@@ -31,16 +31,14 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalLongSumRootSL2
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalShortRootSL2
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorSimultaneousRotation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorPairedWeightBounds
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductRotationLevel
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductFactorWeights
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductExteriorReduction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearBlockExtension
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalRootBlockCoordinates
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanBlockExtension
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalLongRootPlaneInclusion
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalShortRootPlaneInclusion
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalRootUnipotentDifferential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixInverseTransposeDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixGroupLieDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalPrescribedRootRotations
@@ -53,7 +51,6 @@ lean:
   - Langlands.RealCoveringGroups.continuous_orthogonalLongRootSL2_matrix
   - Langlands.RealCoveringGroups.orthogonalLongRootSL2_transpose
   - Langlands.RealCoveringGroups.orthogonalLongRootSL2_rotation
-  - Langlands.RealCoveringGroups.orthogonalLongRootSL2_diagonal
   - Langlands.RealCoveringGroups.orthogonalLongSplitCartan
   - Langlands.RealCoveringGroups.orthogonalLongRootSL2_cartan_mul_unipotent
   - Langlands.RealCoveringGroups.sl2Diagonal_mul_unipotent
@@ -62,7 +59,6 @@ lean:
   - Langlands.RealCoveringGroups.continuous_orthogonalLongSumRootSL2_matrix
   - Langlands.RealCoveringGroups.orthogonalLongSumRootSL2_transpose
   - Langlands.RealCoveringGroups.orthogonalLongSumRootSL2_rotation
-  - Langlands.RealCoveringGroups.orthogonalLongSumRootSL2_diagonal
   - Langlands.RealCoveringGroups.orthogonalLongSumRootSL2_cartan_mul_unipotent
   - Langlands.RealCoveringGroups.orthogonalShortRootSL2
   - Langlands.RealCoveringGroups.orthogonalShortRootSL2_preserves_form
@@ -93,27 +89,23 @@ lean:
   - Langlands.RealCoveringGroups.orthogonalRootBlockCoordinates
   - Langlands.RealCoveringGroups.orthogonalRootBlockCoordinates_form
   - Langlands.RealCoveringGroups.orthogonalRootBlockCoordinates_blockDiagonal
-  - Langlands.RealCoveringGroups.orthogonalRootBlockCoordinates_extend_splitCartan
   - Langlands.RealCoveringGroups.orthogonalRootBlockCoordinates_splitCartan
   - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion
   - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion_preserves_form
   - Langlands.RealCoveringGroups.continuous_orthogonalLongRootPlaneInclusion_matrix
   - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion_transpose
   - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion_rotation
-  - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion_diagonal
   - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion_cartan_mul_unipotent
   - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion
   - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion_preserves_form
   - Langlands.RealCoveringGroups.continuous_orthogonalShortRootPlaneInclusion_matrix
   - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion_transpose
   - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion_rotation
-  - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion_diagonal
   - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion_cartan_mul_unipotent
   - Langlands.RealCoveringGroups.orthogonalSplitCartanCurve
   - Langlands.RealCoveringGroups.hasDerivAt_orthogonalSplitCartanCurve_zero
   - Langlands.RealCoveringGroups.orthogonalLongRootPlaneInclusion_tangent_weight
   - Langlands.RealCoveringGroups.orthogonalShortRootPlaneInclusion_tangent_weight
-  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.project_eq_map_sl2Rotation_or_neg_of_same_root
   - Langlands.RealCoveringGroups.mfderiv_comp_inv_linear
   - Langlands.RealCoveringGroups.contMDiff_sl2InverseTranspose
   - Langlands.RealCoveringGroups.sl2TangentLieEquiv_inverseTranspose
@@ -122,9 +114,6 @@ lean:
   - Langlands.RealCoveringGroups.matrixGroupLieDifferential_mem_skewAdjoint
   - Langlands.RealCoveringGroups.matrixGroupHom_preserves_form_and_det_of_skewAdjoint
   - Langlands.RealCoveringGroups.matrixGroupHom_inverseTranspose_of_differential
-  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.matrix_eq_sl2Rotation_or_neg
-  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.matrix_eq_orthogonalLongPlaneRotations
-  - Langlands.RealCoveringGroups.IsNormalizedRootRotation.matrix_eq_orthogonalShortPlaneRotation
   - Langlands.RealCoveringGroups.IsNormalizedRootHom.matrixExp_eq_sl2Rotation_or_neg
   - Langlands.RealCoveringGroups.IsNormalizedRootHom.matrixExp_eq_orthogonalLongPlaneRotations
   - Langlands.RealCoveringGroups.IsNormalizedRootHom.matrixExp_eq_orthogonalShortPlaneRotation
@@ -455,3 +444,5 @@ rotations have the same paired planes and the two relative
 orientations. The weight $x_i$ also occurs. Its normalized rotation
 uses the positive plane spanned by the unpaired coordinate and
 the coordinate paired with $i$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/orthogonal_rank_one_rotations.md) includes supplementary proofs for this entry.

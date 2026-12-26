@@ -32,7 +32,6 @@ lean:
   - Langlands.RealCoveringGroups.sl2CompactGenerator
   - Langlands.RealCoveringGroups.sl2NegativeTranspose
   - Langlands.RealCoveringGroups.sl2_isSl2Triple
-  - Langlands.RealCoveringGroups.sl2NegativeTranspose_H
   - Langlands.RealCoveringGroups.sl2NegativeTranspose_E
   - Langlands.RealCoveringGroups.sl2NegativeTranspose_F
   - Langlands.RealCoveringGroups.sl2NegativeTranspose_compactGenerator
@@ -76,3 +75,5 @@ $\varphi(F)$ vanish. Since $H,E,F$ span $\mathfrak{sl}_2(\mathbb R)$,
 this would give $\varphi=0$, a contradiction. $\square$
 
 No existence or uniqueness of such homomorphisms, and no whole-ambient Killing-form hypothesis, is asserted. The canonical-coroot identification is a separate comparison theorem where that coroot construction is available.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NormalizedRootHomomorphisms.lean#L105) includes supplementary proofs for this entry.

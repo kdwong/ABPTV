@@ -17,10 +17,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCZeroPhaseMultiplicity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedPhaseWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedWeylReflection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalSphericalIdentity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalSphericalGraph
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalFullSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalFullPetite
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCReferenceSphericalPetite
   declarations:
   - Langlands.RealCoveringGroups.typeC_sphericalMultiplicity_irreducible_of_spherical_phase_bounds
   - Langlands.RealCoveringGroups.typeC_prescribed_sphericalMultiplicity_irreducible
@@ -28,9 +25,6 @@ lean:
   - Langlands.RealCoveringGroups.typeC_prescribed_sphericalMultiplicity_irreducible_of_matrix_exponential
   - Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_eq_WeylPetite_and_individual_of_matrix_exponential
   - Langlands.RealCoveringGroups.exists_typeC_sphericalPetite_of_compactComparison
-  - Langlands.RealCoveringGroups.exists_typeCOriginalIdentity_sphericalPetite_with_quarter_turns
-  - Langlands.RealCoveringGroups.exists_typeCOriginalFull_sphericalPetite_iff_and_individual
-  - Langlands.RealCoveringGroups.exists_typeCOriginalFull_petite_iff_and_individual
 verification:
   lean: pending
   mathematical: pending
@@ -114,3 +108,5 @@ Cartan inverse image, so the point projects to the original compact
 normalizer as well. The quotient isomorphism equates the classes of
 these two projections and hence preserves the prescribed root
 reflection. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeCOriginalFullPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCOriginalFullPetite.lean#L45), [`TypeCOriginalFullSphericalPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCOriginalFullSphericalPetite.lean#L46) and [`TypeCOriginalSphericalGraph.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCOriginalSphericalGraph.lean#L52).

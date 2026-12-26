@@ -1,17 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.MonoidAlgebra.Lift
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.Analysis.Complex.Polynomial.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.SplitTorusTrace
 
 /-!

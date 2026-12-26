@@ -13,8 +13,6 @@ uses:
 - unitary_shimura.type_a_grassmann_reflection_evaluation
 - unitary_shimura.orthogonal_fixed_reflection_extension
 - unitary_shimura.orthogonal_disjoint_reflection_extension
-verification:
-  alignment: pending
 ---
 
 # Orthogonal Grassmannian types in even dimension

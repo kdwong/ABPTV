@@ -1,7 +1,8 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanIdealDecomposition
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimplePetiteReference
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCenterSphericalPetite
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FullCentreLieEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveSplitCartanProduct
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReferenceProductCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
@@ -10,14 +11,57 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open LieAlgebra LieModule Langlands.RootData
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The addition isomorphism for the actual centre and derived ideal
+preserves the specified splitting Cartan and involution. The prescribed
+rank-one maps have zero central component.
+
+Blueprint: unitary_shimura.reductive_split_cartan_product
+-/
+theorem exists_reductiveLieEquiv_center_derived_of_splitCartan
+    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [HasCentralRadical ℝ L]
+    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra]
+    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ X : a, θ (X : L) = -(X : L)) :
+    let D := derivedSeries ℝ L 1
+    let Z := center ℝ L
+    ∃ e : (Z × D) ≃ₗ⁅ℝ⁆ L,
+      (∀ (z : Z) (X : D), e (z, X) = (z : L) + (X : L)) ∧
+      (∀ (z : Z) (X : D), e (z, X) ∈ a ↔ (X : L) ∈ a) ∧
+      (∀ (z : Z) (X : D), θ (e (z, X)) = e (-z, derivedLieEquiv θ X)) ∧
+      (∀ (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L) (X : SpecialLinear.sl (Fin 2) ℝ),
+        e.symm (φ X) = (0, sl2HomDerived φ X)) := by
+  intro D Z
+  have hcomp : IsCompl Z.toSubmodule D.toSubmodule :=
+    LieSubmodule.isCompl_toSubmodule.mpr (isCompl_center_derivedSeries (K := ℝ) (L := L))
+  obtain ⟨e, _, he⟩ := exists_lieEquiv_prod_of_isCompl_ideals Z D hcomp
+  have hz (z : Z) : (z : L) ∈ a := center_le_of_isCartanSubalgebra a z.property
+  refine ⟨e, he, ?_, ?_, ?_⟩
+  · intro z X
+    rw [he]
+    exact ⟨fun h ↦ by simpa only [add_sub_cancel_left] using a.sub_mem h (hz z),
+      fun h ↦ a.add_mem (hz z) h⟩
+  · intro z X
+    rw [he, map_add, he, ha ⟨z.val, hz z⟩]
+    rfl
+  · intro φ X
+    apply e.injective
+    change e (e.symm (φ X)) = e (0, sl2HomDerived φ X)
+    rw [e.apply_symm_apply, he]
+    change φ X = 0 + φ X
+    rw [zero_add]
+
+end
+
 open LieAlgebra LieModule LieGroups Matrix
 open scoped ContDiff Manifold Matrix.Norms.Operator
 
-namespace Langlands.RealCoveringGroups
-
 attribute [local instance] realVectorGroupChartedSpace realVectorGroupLieGroup
-
-private instance reductiveReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 local instance (priority := 2000) reductiveReferenceMatrixTopology
     {i : Type*} [Fintype i] [DecidableEq i] : TopologicalSpace (Matrix i i ℝ) :=
@@ -81,7 +125,7 @@ private theorem exists_reductivePetiteReference_cartan_on_model
   have he (X : 𝔥) : e X = (X.1, X.2) := by
     exact groupLieAlgebraProdEquiv_apply (E := V) (F := T.E) (G := Z) (H := T.G) X
   let L : LieSubalgebra ℝ 𝔷 := ⊤
-  letI : IsLieAbelian 𝔷 := isLieAbelian_splitCenter V
+  letI : IsLieAbelian 𝔷 := realVectorGroup_isLieAbelian V
   letI : LieRing.IsNilpotent 𝔷 := inferInstance
   letI : L.IsCartanSubalgebra := inferInstanceAs ((⊤ : LieSubalgebra ℝ 𝔷).IsCartanSubalgebra)
   letI : IsTriangularizable ℝ L 𝔷 := by

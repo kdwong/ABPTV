@@ -2,7 +2,6 @@ import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinOrthogona
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinPathConnected
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinFamilyDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalCayleyChart
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalConnected
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverDifference
 
 /-! # The definite Clifford spin group covers the special orthogonal group -/
@@ -25,10 +24,6 @@ local notation "S" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so ι ℝ
 local notation "Iₒ" => 𝓘(ℝ, ↥S)
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
 
 omit [DecidableEq ι] in
 theorem nondegenerate_definiteWeightedSumSquares (s : ℝ) (hs : s ≠ 0) :

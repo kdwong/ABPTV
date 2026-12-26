@@ -1,11 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanKillingSymbolRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanSymbolLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedCartanEigenspaceAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedCompactWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalInvariantSymbols
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerAdjointFixed
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
 
 /-! # Invariant symbol lifting for the compact inverse image -/
 
@@ -24,9 +22,7 @@ variable {E F G Ghat : Type*}
 local notation "IG₀" => 𝓘(ℝ, E)
 local notation "L" => GroupLieAlgebra IG₀ G
 
-
-local instance coveringSymbolFiniteDimensional : FiniteDimensional ℝ L :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in

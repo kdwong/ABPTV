@@ -39,16 +39,33 @@ local notation "Aᵦ" => (typeBDiagonalCartan : LieSubalgebra ℝ (typeB Jᵦ �
 local notation "eᵦ" => (Function.Embedding.inr : Jᵦ ↪ Tᵦ)
 local notation "Kᵦ" => (Matrix.specialOrthogonalGroup Tᵦ ℝ × Matrix.specialOrthogonalGroup Jᵦ ℝ)
 
-local instance typeBQuarterAmbientFinite : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ E
-  infer_instance
-
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local instance (priority := 2000) typeBQuarterMatrixTopology : TopologicalSpace Mᵦ :=
   let N : NormedAddCommGroup Mᵦ := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
 local instance typeBQuarterMatrixComplete : CompleteSpace Mᵦ := FiniteDimensional.complete ℝ _
+
+local notation "MatB[" s "]" => Matrix ((Unit ⊕ Fin s) ⊕ Fin s) ((Unit ⊕ Fin s) ⊕ Fin s) ℝ
+
+section
+
+variable [IsKilling ℝ (GroupLieAlgebra I G)] [IsKilling ℝ (typeB (Fin (n + 1)) ℝ)]
+  (i : K →* G) (a : LieSubalgebra ℝ (GroupLieAlgebra I G)) [a.IsCartanSubalgebra]
+  [IsTriangularizable ℝ a (GroupLieAlgebra I G)]
+  (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
+  (hneg : ∀ X : a, mulAutDifferential θ hθ hθi (X : (GroupLieAlgebra I G)) = -(X : (GroupLieAlgebra I G)))
+  (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ (GroupLieAlgebra I G))
+  (hφ : ∀ α, IsNormalizedRootHom (IG := I) (IC := IK) a i θ hθ hθi α (φ α))
+  (γ : a.root → ℝ → K)
+  (hr : ∀ α, IsNormalizedRootRotation (IG := I) (IK := IK) i (φ α) (γ α))
+  (D : (GroupLieAlgebra I G) ≃ₗ⁅ℝ⁆ so' (Unit ⊕ (Fin (n + 1))) (Fin (n + 1)) ℝ) (x : a ≃ₗ[ℝ] ((Fin (n + 1)) → ℝ))
+  (hx : ∀ X : a, (D (X : (GroupLieAlgebra I G)) : MatB[(n + 1)]) =
+    Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal Function.Embedding.inr (x X))
+      (orthogonalProductSplitDiagonal Function.Embedding.inr (x X))ᵀ 0)
+
+include hneg hφ hr hx
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in
@@ -60,19 +77,6 @@ their root reflections.
 Blueprint: unitary_shimura.orthogonal_quarter_turn_weyl
 -/
 theorem exists_typeB_prescribedQuarter_reflection_of_projection
-    [IsKilling ℝ 𝔤] [IsKilling ℝ (typeB Jᵦ ℝ)]
-    (i : K →* G) (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a 𝔤]
-    (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
-    (hneg : ∀ X : a, mulAutDifferential θ hθ hθi (X : 𝔤) = -(X : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := I) (IC := IK) a i θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := I) (IK := IK) i (φ α) (γ α))
-    (D : 𝔤 ≃ₗ⁅ℝ⁆ so' Tᵦ Jᵦ ℝ) (x : a ≃ₗ[ℝ] (Jᵦ → ℝ))
-    (hx : ∀ X : a, (D (X : 𝔤) : Mᵦ) =
-      Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal eᵦ (x X))
-        (orthogonalProductSplitDiagonal eᵦ (x X))ᵀ 0)
     (p : H →* G) (hp : ContMDiff I₀ I ∞ p) (hpi : Function.Injective p)
     (hps : Function.Surjective (LieGroups.homLieDifferential (I := I₀) (J := I) p))
     (f : H →* Mᵦˣ) (hf : ContMDiff I₀ 𝓘(ℝ, Mᵦ) ∞ f)
@@ -144,19 +148,6 @@ to the reflection in that root.
 Blueprint: unitary_shimura.orthogonal_quarter_turn_weyl
 -/
 theorem exists_typeB_prescribedQuarter_weylEquiv_of_projection
-    [IsKilling ℝ 𝔤] [IsKilling ℝ (typeB Jᵦ ℝ)]
-    (i : K →* G) (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a 𝔤]
-    (θ : MulAut G) (hθ : ContMDiff I I ∞ θ) (hθi : ContMDiff I I ∞ θ.symm)
-    (hneg : ∀ X : a, mulAutDifferential θ hθ hθi (X : 𝔤) = -(X : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := I) (IC := IK) a i θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := I) (IK := IK) i (φ α) (γ α))
-    (D : 𝔤 ≃ₗ⁅ℝ⁆ so' Tᵦ Jᵦ ℝ) (x : a ≃ₗ[ℝ] (Jᵦ → ℝ))
-    (hx : ∀ X : a, (D (X : 𝔤) : Mᵦ) =
-      Matrix.fromBlocks 0 (orthogonalProductSplitDiagonal eᵦ (x X))
-        (orthogonalProductSplitDiagonal eᵦ (x X))ᵀ 0)
     (u : a.root ≃ (Aᵦ).root)
     (hu : ∀ (α : a.root) (X : a), α.1 X = (u α).1 (typeBDiagonalLinearEquiv (-(x X))))
     (p : H →* G) (hp : ContMDiff I₀ I ∞ p) (hpi : Function.Injective p)
@@ -186,5 +177,7 @@ theorem exists_typeB_prescribedQuarter_weylEquiv_of_projection
       i a θ hθ hθi hneg φ hφ γ hr D x hx p hp hpi hps f hf hd A hmem hdir j c hblock k hk
       q hq b hb hroots
   exact ⟨signedPermutationWeylEquiv_of_rootSetB P b hroots, v, hv, hw⟩
+
+end
 
 end Langlands.RealCoveringGroups

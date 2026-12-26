@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorUni
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityMap
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicContainment
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicity
-import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
 /-! # Irreducibility and the normalizer tensor construction
 Supporting invariant-subspace arguments for ABPTV Lemma 10.2.

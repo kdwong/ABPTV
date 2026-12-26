@@ -38,9 +38,11 @@ $z^{\langle\alpha,\beta^\vee\rangle}$ if both roots are metaplectic, and
 $1$ otherwise. Here $\langle\alpha,\beta^\vee\rangle$ is the integer
 specified by $\alpha(\beta^\vee(s))=s^{\langle\alpha,\beta^\vee\rangle}$.
 
-**Proof.** The commutator formula used in the proof of the
+**Proof.** The [[node:unitary_shimura.original_cartan_rank_one_calculations|formula for the prescribed lifts]]
+applies to the same lifts and supplies the required identities. To recall
+the parity argument, the exponent of the commutator in the
 [[node:unitary_shimura.original_cartan_lattice_center|centre-image lemma]]
-gives the exponent $(\alpha^\vee,\beta^\vee)$. Let $t(\alpha)$ denote the
+is $(\alpha^\vee,\beta^\vee)$. Let $t(\alpha)$ denote the
 ratio of the squared length of a long root to that of $\alpha$. The
 [[node:unitary_shimura.original_cartan_rank_one_calculations|rank-one square relation]]
 shows that $\alpha$ is metaplectic precisely when $t(\alpha)$ is odd.

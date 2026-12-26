@@ -18,6 +18,7 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootEndpointCommutator
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootConjugation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylGeneration
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
@@ -25,7 +26,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerTorusAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactNormalizerInvariance
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalWeylInvariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
@@ -40,10 +41,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanChamberStabilizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticCartanParity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticRootLengths
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoverMonodromy
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneFundamentalGroup
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CWCoveringSections
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FlagCoveringEndpoints
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticEndpointExistence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanRetraction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
@@ -52,8 +49,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedMetaplecticEndpoint
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFlagComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2BruhatCell
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRank
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerWeylReflectionComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteWeyl
@@ -82,10 +77,8 @@ lean:
     - Langlands.RealCoveringGroups.normalizedRootGenerator_lieAdjoint_eq_smul_of_upper_root
     - Langlands.RealCoveringGroups.normalizedRootRotation_conj_of_upper_root_sign
     - Langlands.RealCoveringGroups.commute_prescribedRootElements_iff_lieAdjoint
-    - Langlands.RealCoveringGroups.mem_coveringCartan_center_iff_lieAdjoint
     - Langlands.RealCoveringGroups.commute_rootRotation_of_mem_coveringCartan_center
     - Langlands.RealCoveringGroups.quarterRotation_conj_eq_endpoint_mul_of_neg_lieAdjoint
-    - Langlands.RealCoveringGroups.quarterRotation_conj_eq_ite_of_lieAdjoint
     - Langlands.RealCoveringGroups.lieAdjoint_prescribedRootElement_eq_ite_pairingIn
     - Langlands.RealCoveringGroups.nonempty_equiv_comp_conj
     - Langlands.RealCoveringGroups.nonempty_equiv_comp_of_mem_closure
@@ -118,7 +111,6 @@ lean:
     - Langlands.RealCoveringGroups.exists_factor_of_comp_polynomial_infinite_realPoints
     - Langlands.RealCoveringGroups.exists_algebraic_curve_of_lie_eq_smul_over_algebras
     - Langlands.RealCoveringGroups.algebraic_curve_eq_finite_exp_of_lie_eq_smul
-    - Langlands.RealCoveringGroups.algebraic_curve_conj_complexPoint_of_lieAdjoint_eq_smul
     - Langlands.RealCoveringGroups.exists_bracket_eq_smul_of_algebraicAdjointRoot
     - Langlands.RealCoveringGroups.algebraic_curve_eval_dualNumber_eq_realPointTangent
     - Langlands.RealCoveringGroups.algebraic_curve_conj_complexPoint_of_conj_tangent
@@ -127,7 +119,6 @@ lean:
     - Langlands.RealCoveringGroups.orderedRootProduct
     - Langlands.RealCoveringGroups.orderedRootProduct_eval
     - Langlands.RealCoveringGroups.isDominant_complexification_orderedRootProduct
-    - Langlands.RealCoveringGroups.exists_dominant_orderedRootProduct_of_root_vectors
     - Langlands.RealCoveringGroups.complex_rootProductSource_finiteType_irreducible
     - Langlands.RealCoveringGroups.complexPointEquiv
     - Langlands.RealCoveringGroups.complexPointEquiv_natural
@@ -163,7 +154,6 @@ lean:
     - Langlands.RealCoveringGroups.mem_complexTorus_of_preserves_positive_algebraicRoots
     - Langlands.RealCoveringGroups.prescribedRootElements_conj_of_cartanInteger
     - Langlands.RealCoveringGroups.prescribedRootElements_conj_eq_ite_even
-    - Langlands.RealCoveringGroups.prescribedRootElements_sq_eq_of_root_transport
     - Langlands.RealCoveringGroups.prescribedRootElements_sq_eq_kernel_iff_isMetaplectic
     - Langlands.RealCoveringGroups.sq_eq_one_of_signed_conjugations
     - Langlands.RealCoveringGroups.sq_eq_sq_of_mutual_inversion
@@ -173,36 +163,20 @@ lean:
     - Langlands.RealCoveringGroups.endpoint_sq_eq_sq_of_rootLength_eq
     - Langlands.RealCoveringGroups.endpoint_sq_eq_kernel_iff_long_of_exists
     - Langlands.RealCoveringGroups.endpoint_sq_eq_sq_of_isG2
-    - Langlands.RealCoveringGroups.monodromyPerm_projected_path_apply_identity
-    - Langlands.RealCoveringGroups.monodromyPerm_projected_path_eq_one_iff
-    - Langlands.RealCoveringGroups.exists_monodromyPerm_ne_one_of_pathConnected
-    - Langlands.RealCoveringGroups.exists_monodromyPerm_ne_one_of_closure_range
-    - Langlands.RealCoveringGroups.exists_rotation_square_eq_kernel_of_projected_loops_generate
-    - Langlands.RealCoveringGroups.rotation_square_eq_kernel_of_projected_loop_generates
-    - Langlands.RealCoveringGroups.isMetaplecticRankOneMap_of_fundamentalGroup_surjective
-    - Langlands.RealCoveringGroups.zpowers_sl2_rotation_loop_eq_top
-    - Langlands.RealCoveringGroups.exists_covering_section_of_oneSkeleton
-    - Langlands.RealCoveringGroups.bijective_of_covering_section_oneSkeleton
-    - Langlands.RealCoveringGroups.bijective_of_CW_oneCell_lifts
-    - Langlands.RealCoveringGroups.subgroup_eq_of_lifted_CW_oneCells
-    - Langlands.RealCoveringGroups.exists_homeomorph_coveringCompactFlag
     - Langlands.RealCoveringGroups.natCard_cover_preimage
     - Langlands.RealCoveringGroups.natCard_le_two_pow_of_commuting_involutions
     - Langlands.RealCoveringGroups.exists_endpoint_sq_eq_kernel_of_generates
-    - Langlands.RealCoveringGroups.exists_endpoint_sq_eq_kernel_of_flag_cells
     - Langlands.RealCoveringGroups.exists_continuous_lift_sq
     - Langlands.RealCoveringGroups.connectedSpace_cover_preimage_of_square_polar_factor
     - Langlands.RealCoveringGroups.exists_realPoint_of_diagonalExponential_of_integerPoints
     - Langlands.RealCoveringGroups.connectedSpace_preimage_cartanFixedSubgroup_of_algebraic_matrix
     - Langlands.RealCoveringGroups.natCard_compactCartanIntersection_eq_two_pow
-    - Langlands.RealCoveringGroups.exists_homeomorph_compactFlag_of_mul_mem_nhds
-    - Langlands.RealCoveringGroups.sl2UpperTriangular
-    - Langlands.RealCoveringGroups.sl2OpenBruhatCellHomeomorph
-    - Langlands.RealCoveringGroups.exists_sl2BruhatCell_halfRotation
     - Langlands.RealCoveringGroups.closure_rootEndpoints_eq_closure_simple
     - Langlands.RealCoveringGroups.prescribedRootElements_conj_eq_ite_pairingIn
     - Langlands.RealCoveringGroups.prescribedRootElements_sq_reflectionPerm
     - Langlands.RealCoveringGroups.prescribedRootElements_sq_criterion
+    - Langlands.RealCoveringGroups.realPointTangentAut
+    - Langlands.RealCoveringGroups.realPointTangentDualAut_characterTangentFunctional
 verification:
   statement: accepted
   proof: accepted
@@ -698,3 +672,12 @@ of the quotient map.
 generated subgroup with the same image in the quotient. The quotient of
 the two elements belongs to the kernel and hence to the generated
 subgroup. $\square$
+
+The following proofs are preserved in the earlier Lean edition.
+
+- [`CWCoveringSections.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CWCoveringSections.lean)
+- [`CompactFlagComparison.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactFlagComparison.lean#L17)
+- [`CoverMonodromy.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoverMonodromy.lean)
+- [`FlagCoveringEndpoints.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FlagCoveringEndpoints.lean)
+- [`RankOneFundamentalGroup.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneFundamentalGroup.lean#L17)
+- [`Sl2BruhatCell.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Sl2BruhatCell.lean)

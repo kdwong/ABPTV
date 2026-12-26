@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactRankTwo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import Mathlib.Algebra.Lie.Classical
 
 /-! # The compact orthogonal Lie algebra in type A -/
 
@@ -88,7 +87,6 @@ local notation "K" => specialLinearOrthogonalSubgroup ι
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "R" => Matrix ι ι ℝ
 
-
 /-- The matrix differential of the compact group is skew-symmetric.
 
 Blueprint: unitary_shimura.type_a_compact_lie_algebra
@@ -153,7 +151,6 @@ local notation "K" => specialLinearOrthogonalSubgroup J
 local notation "𝔨" => GroupLieAlgebra I K
 local notation "R" => Matrix J J ℝ
 local notation "X[" i "," j "]" => (Matrix.single i j 1 - Matrix.single j i 1)
-
 
 /-- The actual compact Lie algebra is the orthogonal matrix Lie algebra
 when the consecutive coordinate-plane curves are smooth. The comparison
@@ -351,9 +348,6 @@ variable {ι E H : Type*} [Fintype ι] [DecidableEq ι]
 
 local notation "K" => specialLinearOrthogonalSubgroup ι
 local notation "𝔨" => GroupLieAlgebra I K
-
-local instance typeAComplexificationRegularity : LieGroup I (minSmoothness ℝ 3) ↥K :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- A real compact orthogonal Lie comparison extends to the complex Lie
 algebra and retains its entrywise formula on each simple tensor.

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupInductionRestriction
 import LieGroups.HomomorphismLieAlgebra
-import Mathlib.Algebra.Lie.BaseChange
 
 /-!
 # A common complex Lie algebra for open subgroup restriction

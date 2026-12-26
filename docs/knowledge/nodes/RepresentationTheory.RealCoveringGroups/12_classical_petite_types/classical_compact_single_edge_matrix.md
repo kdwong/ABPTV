@@ -21,14 +21,12 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactSingleEdgeMatrix
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactRankTwo
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactSingleEdge
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRankTwo
   declarations:
   - Langlands.RealCoveringGroups.compactSingleEdge_skewMatrix_brackets
   - Langlands.RealCoveringGroups.eq_zero_of_typeA_compactSingleEdge_quarterRotations_neg
   - Langlands.RealCoveringGroups.typeC_compactSingleEdge_matrix_brackets
   - Langlands.RealCoveringGroups.eq_zero_of_typeC_compactSingleEdge_exp_quarterRotations_neg
-  - Langlands.RealCoveringGroups.eq_zero_of_typeC_prescribedSingleEdge_quarterRotations_neg
   - Langlands.RealCoveringGroups.eq_zero_of_typeC_prescribedSingleEdge_quarterRotations_neg_of_matrix_exponential
 verification:
   alignment: pending
@@ -51,3 +49,5 @@ verification:
 **Corollary.** Under the diagonal Cartan, exponential comparison, and smoothness hypotheses of the prescribed type $C$ rotations, the projected quarter rotations for prescribed roots with coordinate functionals $e_i-e_j$ and $e_j-e_k$ have no common nonzero negative eigenvector in any smooth finite-dimensional complex representation of level at most two along the projected family.
 
 **Proof.** The comparison at specified root positions gives the required matrix exponentials, and the level bound along the family gives the two spectral bounds. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPrescribedRankTwo.lean#L205) includes supplementary proofs for this entry.

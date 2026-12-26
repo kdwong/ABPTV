@@ -94,7 +94,8 @@ def main():
             end = mask.find("\n",m.end())
         row = {"name":name, "reconstruction":name, "entries":sorted(owners[name]),
                "kind":m[1], "module":path[5:-5].replace("/", "."), "path":path,
-               "line":1+mask.count("\n",0,m.start()), "header":source_text(sources[path])[m.start():end].strip(),
+               "line":1+mask.count("\n",0,m.start()),
+               "header_sha256":hashlib.sha256(source_text(sources[path])[m.start():end].strip().encode()).hexdigest(),
                "module_sha256":hashlib.sha256(sources[path]).hexdigest()}
         records[name] = row
     OUT.mkdir(exist_ok=True)

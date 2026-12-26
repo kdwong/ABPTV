@@ -2,22 +2,13 @@
 id: unitary_shimura.type_a_isotropic_plane_reflection
 title: Reflection of a coordinate plane in isotropic coordinates
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.orthogonal_isotropic_root_spaces
 - unitary_shimura.type_a_orthogonal_block_borel
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAIsotropicPlaneReflection
-  declarations:
-  - Langlands.RealCoveringGroups.typeAOrthogonalIsotropicChange_reflection
-  - Langlands.RealCoveringGroups.orthogonalPairingMonomialMatrix_sandwich_rootVector
-verification:
-  alignment: pending
 ---
 
 # Reflection of a coordinate plane in isotropic coordinates
@@ -49,3 +40,5 @@ follows by evaluating on the coordinate vectors. The analogous
 coefficient for $E_{\bar j\bar i}$ is
 $c_{\bar j}c_{\sigma\bar i}=c_{\sigma j}c_i$. The displayed equality
 follows by subtraction. $\square$
+
+The earlier Lean edition contains the proof in [`TypeAIsotropicPlaneReflection.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAIsotropicPlaneReflection.lean).

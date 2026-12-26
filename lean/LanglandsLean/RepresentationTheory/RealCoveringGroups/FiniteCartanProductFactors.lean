@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplementarySubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
-import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
 /-!
 # Smooth global factors from a discrete compact Cartan retraction

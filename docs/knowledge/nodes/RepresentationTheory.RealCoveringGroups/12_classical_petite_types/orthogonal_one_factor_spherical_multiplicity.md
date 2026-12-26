@@ -16,7 +16,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalOneFactorSphericalMultiplicity
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactSphericalClassification
   declarations:
   - Langlands.RealCoveringGroups.orthogonalProductSphericalMultiplicity_classEquiv_of_trivial_positive
   - Langlands.RealCoveringGroups.typeD_sphericalMultiplicity_classEquiv_of_trivial_negative

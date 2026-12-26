@@ -1,11 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # Spectra of periodic one-parameter subgroups

@@ -368,7 +368,10 @@ def symplecticBlockChartAlgEquiv : O ≃ₐ[R] P :=
   AlgEquiv.ofAlgHom (chartToParameters R r) (parametersToChart R r)
     (chartToParameters_comp_parametersToChart R r) (parametersToChart_comp_chartToParameters R r)
 
-/-- The upper-left determinant takes the value one at the identity. -/
+/-- The upper-left determinant takes the value one at the identity.
+
+Blueprint: classical_and_exceptional_groups.symplectic_affine_chart
+-/
 theorem symplecticUpperLeftDeterminant_counit :
     Bialgebra.counitAlgHom R S (symplecticUpperLeftDeterminant R r) = 1 := by
   let f := Bialgebra.counitAlgHom R S

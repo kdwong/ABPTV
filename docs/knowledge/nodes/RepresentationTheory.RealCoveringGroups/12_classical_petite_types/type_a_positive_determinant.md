@@ -13,41 +13,14 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAPositiveDeterminant
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASpecialLinearRetraction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGeneralLinearOrthogonal
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADeterminantKernelAtlas
   declarations:
-  - Langlands.RealCoveringGroups.positiveScalarSpecialLinearEquiv
-  - Langlands.RealCoveringGroups.positiveScalarSpecialLinearEquiv_matrix
-  - Langlands.RealCoveringGroups.positiveScalarSpecialLinearEquiv_one
-  - Langlands.RealCoveringGroups.typeAOrthogonalDeterminantRepresentative
-  - Langlands.RealCoveringGroups.typeAOrthogonalDeterminantRepresentative_orthogonal
-  - Langlands.RealCoveringGroups.typeAOrthogonalDeterminantRepresentative_det
-  - Langlands.RealCoveringGroups.typeAOrthogonalDeterminantRepresentative_mul_mem_glpos
-  - Langlands.RealCoveringGroups.typeASpecialLinearRetraction
-  - Langlands.RealCoveringGroups.contMDiff_typeASpecialLinearRetraction
-  - Langlands.RealCoveringGroups.typeASpecialLinearRetraction_toGL
-  - Langlands.RealCoveringGroups.exists_typeASpecialLinearRetraction_diagonal_factor
-  - Langlands.RealCoveringGroups.typeASpecialLinearRetraction_mem_specialOrthogonal
   - Langlands.RealCoveringGroups.typeAOrthogonalToGeneralLinear
   - Langlands.RealCoveringGroups.typeAGeneralLinearOrthogonalSubgroup
   - Langlands.RealCoveringGroups.mem_typeAGeneralLinearOrthogonalSubgroup
   - Langlands.RealCoveringGroups.typeASpecialOrthogonalToDeterminantKernel
   - Langlands.RealCoveringGroups.typeASpecialOrthogonalToDeterminantKernel_surjective
   - Langlands.RealCoveringGroups.finiteIndex_typeAOrthogonalDeterminantKernel
-  - Langlands.RealCoveringGroups.typeASpecialOrthogonalEquivDeterminantKernel
-  - Langlands.RealCoveringGroups.typeASpecialOrthogonalHomeomorphDeterminantKernel
-  - Langlands.RealCoveringGroups.typeADeterminantKernelChartedSpace
-  - Langlands.RealCoveringGroups.contMDiff_typeADeterminantKernel_to_specialOrthogonal
-  - Langlands.RealCoveringGroups.compactSpace_typeADeterminantKernel
-  - Langlands.RealCoveringGroups.isOpen_typeAOrthogonalDeterminantKernel
-  - Langlands.RealCoveringGroups.compactSpace_typeAGeneralLinearOrthogonalSubgroup
-  - Langlands.RealCoveringGroups.exists_typeAOrthogonalSmooth_specialOrthogonalFactor
-  - Langlands.RealCoveringGroups.typeAOrthogonalReflection
-  - Langlands.RealCoveringGroups.typeAOrthogonal_mem_kernel_or_translate
-  - Langlands.RealCoveringGroups.typeAOrthogonalChartedSpace
-  - Langlands.RealCoveringGroups.contMDiff_typeAOrthogonal_subtype
 verification:
   alignment: pending
 ---
@@ -155,3 +128,5 @@ is given by this map, followed by the kernel inclusion and left
 translation by the coset representative. The kernel inclusion is smooth
 because the Cayley parametrization has smooth matrix entries and the
 invertible matrices form an open subset of matrix space. $\square$
+
+The determinant homomorphism, the surjectivity onto its kernel and the finite index of that kernel are used here. The reference edition also treats the [diagonal representatives](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAPositiveDeterminant.lean) and the [transport of charts to the kernel](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeADeterminantKernelAtlas.lean).

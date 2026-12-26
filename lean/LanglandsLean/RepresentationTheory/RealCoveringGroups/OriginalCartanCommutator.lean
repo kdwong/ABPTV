@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootEndpointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanFromInvolution
@@ -73,28 +72,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev originalCartanCommutatorOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev originalCartanCommutatorGrp := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev originalCartanCommutatorTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev originalCartanCommutatorSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev originalCartanCommutatorChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
-abbrev originalCartanCommutatorLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev originalCartanCommutatorT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] originalCartanCommutatorOver originalCartanCommutatorGrp
-  originalCartanCommutatorTopology originalCartanCommutatorSmooth
-  originalCartanCommutatorChartedSpace originalCartanCommutatorLieGroup
-  originalCartanCommutatorT2Space
-local instance originalCartanCommutatorAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 variable (P : Subobject G)
 local notation "T[" Q "]" => (Q : Grp (Over (Spec R)))
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-local instance originalCartanCommutatorFiniteDimensional : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
   (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (S ⟶ G.X))
@@ -248,15 +234,9 @@ theorem exists_original_cartan_commutator_eq_realHilbertSymbol
     exact hweight
   have hrot := normalizedRootRotation_conj_of_upper_root_sign hR hC.isTopologicalDoubleCover
     hi r₀ α ε hε hweight' Real.pi
-  have hmeta :
-      IsMetaplecticRankOneMap (IS := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, W))
-        sl2DoubleCover (F α) ↔ ¬ (2 : ℤ) ∣ t α := by
-    apply metaplectic_iff_odd_reciprocal_of_root_criterion Q Qr (Equiv.refl _)
-      (fun i k ↦ (rationalRootPairing_pairingIn Qr i k).symm) long α hmax (t α) (ht α)
-    by_cases h : Qr.IsG2
-    · exact ⟨fun _ ↦ Or.inl h, fun _ ↦ hG2 h α⟩
-    · have hn := Qr.not_isG2_iff_isNotG2.mp h
-      simpa only [h, false_or, Equiv.refl_apply] using hnotG2 hn α
+  have hmeta := metaplectic_iff_odd_of_root_cases Q Qr (Equiv.refl _)
+    (fun i j ↦ (rationalRootPairing_pairingIn Qr i j).symm) long hmax t ht
+    (fun i ↦ IsMetaplecticRankOneMap (IS := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, W)) sl2DoubleCover (F i)) hnotG2 hG2 α
   have hsq : (s₀ : E) ^ 2 = C.z ^ t α := by
     have hz : C.z ^ (2 : ℤ) = 1 := by rw [zpow_two, C.z_mul_z]
     have hmetasq := prescribedRootElements_sq_eq_kernel_iff_isMetaplectic hR

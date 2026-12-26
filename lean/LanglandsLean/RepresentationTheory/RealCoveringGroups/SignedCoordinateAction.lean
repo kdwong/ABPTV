@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
 /-!
 # The real coordinate action of signed permutations

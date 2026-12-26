@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverPullback
-import Mathlib.Topology.Connected.Clopen
 
 /-! # The connected source of a Levi factor in the two covering alternatives -/
 

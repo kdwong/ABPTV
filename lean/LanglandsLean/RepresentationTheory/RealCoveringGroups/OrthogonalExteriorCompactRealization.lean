@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactHighestWeight
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorHighestWeights
 
@@ -29,15 +28,7 @@ local notation "L" => skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix 
 local notation "W[" r "]" => (⋀[ℂ]^r (J → ℂ))
 local notation "U[" r "," s "]" => (W[r] ⊗[ℂ] W[s])
 
-
-local instance orthogonalExteriorCompactRegularity : LieGroup I (minSmoothness ℝ 3) K :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.out
-
-local instance orthogonalExteriorCompactRealModule (r s : ℕ) : Module ℝ U[r,s] :=
-  Module.restrictScalars ℝ ℂ _
-local instance orthogonalExteriorCompactScalarTower (r s : ℕ) : IsScalarTower ℝ ℂ U[r,s] :=
-  IsScalarTower.restrictScalars ℝ ℂ _
-
+attribute [local instance] exteriorTensorLevelRealModule exteriorTensorLevelScalarTower
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ K] [T2Space K]
   [ConnectedSpace K] [CompactSpace K] [IsTopologicalGroup K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V] [Fintype ι] in

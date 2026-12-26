@@ -8,6 +8,14 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.cartan_decomposition
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieCentralRadical
+  declarations:
+    - Langlands.RealCoveringGroups.solvableIdeal_le_center_of_negative_invariant_form
+    - Langlands.RealCoveringGroups.hasCentralRadical_of_negative_invariant_form
+    - Langlands.RealCoveringGroups.hasCentralRadical_of_fixed_image
 verification: {}
 ---
 

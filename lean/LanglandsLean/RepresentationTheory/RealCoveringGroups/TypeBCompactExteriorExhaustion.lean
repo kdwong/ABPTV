@@ -1,9 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIrreducibleRange
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorTensorLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyAtlas
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteExteriorRows
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBMiddleExteriorSpherical
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSphericalExteriorReduction
 
 /-! # Spherical multiplicities of exterior factor types in the odd orthogonal product -/
 
@@ -38,9 +36,6 @@ local notation "secondProjection" => MonoidHom.comp (MonoidHom.snd O[I] O[J]) (S
 local notation "source[" ρ "," σ "]" =>
   tprod (MonoidHom.comp ρ firstProjection) (MonoidHom.comp σ secondProjection)
 local notation "triv" => Representation.trivial ℂ N ℂ
-local notation "tensorType[" r "," s "]" => typeBExteriorTensorRepresentation (J := J) r s
-local notation "subsetType[" l "]" => MonoidHom.comp (signedSubsetRepresentation (ι := J) l)
-  (MulEquiv.toMonoidHom (typeB_splitWeylEquiv (J := J)))
 
 local notation "K" => (O[I] × O[J])
 local notation "Iₖ" => ModelWithCorners.prod
@@ -128,33 +123,10 @@ theorem typeB_compactEquiv_table_of_exteriorEmbeddings [Nonempty J]
          Nonempty (Representation.Equiv full[ρ,σ]
            (typeBCompactMiddleExterior (J := J) k b h a).toRepresentation)) := by
   classical
-  let τ := source[ρ,σ]
-  let : Finite ↥M := typeB_splitWeylKernel_finite
-  let : Fintype ↥M := Fintype.ofFinite _
-  let : Invertible (Fintype.card ↥M : ℂ) :=
-    invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
-  have hdegrees : r = k ∨ r = k + 1 := by
-    let e := normalizerSphericalMultiplicityEquivDualInvariants M τ
-    obtain ⟨l, hl⟩ := exists_ne (0 : NormalizerMultiplicity M τ triv)
-    have he : e l ≠ 0 := fun h ↦ hl (e.injective (h.trans (map_zero e).symm))
-    obtain ⟨x, hx⟩ : ∃ x, e l x ≠ 0 := by
-      by_contra! hz
-      exact he (LinearMap.ext hz)
-    have hx₀ : x.val ≠ 0 := fun hz ↦
-      hx ((congrArg (e l) (Subtype.ext (by exact hz) : x = 0)).trans (map_zero (e l)))
-    let E : IntertwiningMap τ tensorType[r,k] :=
-      tensorIntertwiningMapComp firstProjection secondProjection i j
-    have hE : Function.Injective E :=
-      tensorIntertwiningMapComp_injective firstProjection secondProjection i j hi hj
-    have hE₀ : E x.val ≠ 0 := fun hz ↦ hx₀ (hE (hz.trans (map_zero E).symm))
-    have hfix : E x.val ∈ Representation.invariants (tensorType[r,k].comp (M).subtype) := by
-      rw [Representation.mem_invariants]
-      intro g
-      change tensorType[r,k] g.val (E x.val) = E x.val
-      exact (E.isIntertwining _ _ g.val x.val).symm.trans (congrArg E (x.property g))
-    exact typeB_exteriorTensor_degrees_of_nonzero_invariant r k hr hk (E x.val) hE₀ hfix
+  have hmult := @typeB_sphericalMultiplicity_classEquiv_of_exteriorEmbeddings
+    J X Y _ _ _ _ _ _ _ ρ σ _ _ r k hr hk i j hi hj hSpherical
   obtain ⟨b, hb⟩ : ∃ b : Bool, r = k + b.toNat := by
-    rcases hdegrees with h | h
+    rcases hmult.2 with ⟨h, _⟩ | ⟨h, _⟩
     · exact ⟨false, h⟩
     · exact ⟨true, h⟩
   refine ⟨b, hb, ?_⟩

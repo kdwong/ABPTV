@@ -17,40 +17,6 @@ open scoped TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-/-- Preserving the fixed part of a fundamental Cartan preserves the whole
-original Cartan, by its established centralizer characterization.
-
-Blueprint: unitary_shimura.fundamental_cartan_normalizer
--/
-theorem map_fundamentalCartan_eq_of_map_fixedPart_eq
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [LieAlgebra.IsSemisimple ℝ L]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (b : LieSubalgebra ℝ L) [b.IsCartanSubalgebra]
-    (hcent : ∀ x : fixedLieSubalgebra θ,
-      (∀ y ∈ b ⊓ fixedLieSubalgebra θ, ⁅(x : L), y⁆ = 0) ↔ (x : L) ∈ b)
-    (c : L ≃ₗ⁅ℝ⁆ L)
-    (hmap : (b ⊓ fixedLieSubalgebra θ).map c.toLieHom =
-      b ⊓ fixedLieSubalgebra θ) : b.map c.toLieHom = b := by
-  let t := b ⊓ fixedLieSubalgebra θ
-  have ht : t.map c.toLieHom = t := hmap
-  have hc := centralizes_fixedPart_iff_mem_of_selfCentralizing_fixedPart θ hθ b hcent
-  apply le_antisymm
-  · rintro _ ⟨x, hx, rfl⟩
-    apply (hc (c x)).mp
-    intro y hy
-    obtain ⟨z, hz, rfl⟩ : y ∈ t.map c.toLieHom := ht.symm ▸ hy
-    change ⁅c x, c z⁆ = 0
-    rw [← c.map_lie, (hc x).mpr hx z hz, map_zero]
-  · intro x hx
-    refine ⟨c.symm x, (hc (c.symm x)).mp ?_, c.apply_symm_apply x⟩
-    intro y hy
-    have hcy : c y ∈ t := ht ▸ (show c y ∈ t.map c.toLieHom from ⟨y, hy, rfl⟩)
-    apply c.injective
-    change c ⁅c.symm x, y⁆ = c 0
-    rw [c.map_lie, c.apply_symm_apply, map_zero]
-    exact (hc x).mpr hx (c y) hcy
-
 /-- The same Cartan root equivalence preserves coroots, canonical lengths,
 and every scalar by which a commuting automorphism acts on a root space.
 
@@ -120,53 +86,5 @@ theorem exists_rootEquiv_preserving_signs_of_normalizes
     subst b
     exact exists_rootEquiv_preserving_involution_signs a c θ hcomm
   exact hresult a hmap.symm
-
-private theorem image_coroot_set_of_root_equiv
-    {J L : Type*} (F : J ≃ J) (c : L → L) (cor : J → L)
-    (hcor : ∀ i, c (cor i) = cor (F i))
-    (S : Set J) (hS : ∀ i, i ∈ S ↔ F i ∈ S) :
-    c '' (cor '' S) = cor '' S := by
-  ext x
-  constructor
-  · rintro ⟨_, ⟨i, hi, rfl⟩, rfl⟩
-    exact ⟨F i, (hS i).mp hi, (hcor i).symm⟩
-  · rintro ⟨i, hi, rfl⟩
-    refine ⟨cor (F.symm i), ⟨F.symm i, ?_, rfl⟩, ?_⟩
-    · exact (hS (F.symm i)).mpr (by simpa only [F.apply_symm_apply] using hi)
-    · simpa only [F.apply_symm_apply] using hcor (F.symm i)
-
-/-- A normalizing automorphism commuting with the involution preserves
-both coroot sets used componentwise in the highest-weight level criterion.
-
-Blueprint: unitary_shimura.fundamental_cartan_normalizer
--/
-theorem image_tested_coroot_sets_eq_of_normalizes
-    {L : Type*} [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L]
-    [IsKilling ℂ L] (a : LieSubalgebra ℂ L) [a.IsCartanSubalgebra]
-    (c θ : L ≃ₗ⁅ℂ⁆ L) (hcomm : ∀ x, θ (c x) = c (θ x))
-    (hmap : a.map c.toLieHom = a) :
-    let P := IsKilling.rootSystem a
-    let ℓ := (P.posRootForm ℤ).rootLength
-    let nc (i : a.root) := ∀ x ∈ rootSpace a (i.1 : a → ℂ), θ x = -x
-    let comp (i : a.root) := ∀ x ∈ rootSpace a (i.1 : a → ℂ), θ x = x
-    let D₁ := (fun i : a.root ↦ ((IsKilling.coroot i.1 : a) : L)) '' {i | nc i}
-    let D₂ := (fun i : a.root ↦ ((IsKilling.coroot i.1 : a) : L)) ''
-      {i | (nc i ∧ ∀ j, ℓ j ≤ ℓ i) ∨ (comp i ∧ ∃ j, ℓ i < ℓ j)}
-    c '' D₁ = D₁ ∧ c '' D₂ = D₂ := by
-  intro P ℓ nc comp D₁ D₂
-  obtain ⟨F, hcor, _, hlength, hsign⟩ :=
-    exists_rootEquiv_preserving_signs_of_normalizes a c θ hcomm hmap
-  have hnc (i : a.root) : nc i ↔ nc (F i) := by
-    simpa only [nc, neg_one_smul] using hsign i (-1)
-  have hcomp (i : a.root) : comp i ↔ comp (F i) := by
-    simpa only [comp, one_smul] using hsign i 1
-  have hℓ (i : a.root) : ℓ i = ℓ (F i) := hlength i
-  constructor
-  · exact image_coroot_set_of_root_equiv F c _ (fun i ↦ (hcor i).symm) _ hnc
-  · apply image_coroot_set_of_root_equiv F c _ (fun i ↦ (hcor i).symm)
-    intro i
-    change (nc i ∧ ∀ j, ℓ j ≤ ℓ i) ∨ (comp i ∧ ∃ j, ℓ i < ℓ j) ↔
-      (nc (F i) ∧ ∀ j, ℓ j ≤ ℓ (F i)) ∨ (comp (F i) ∧ ∃ j, ℓ (F i) < ℓ j)
-    rw [← hnc i, ← hcomp i, ← hℓ i]
 
 end Langlands.RealCoveringGroups

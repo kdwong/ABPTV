@@ -15,9 +15,6 @@ lean:
   declarations:
     - Langlands.RealCoveringGroups.IsInvariantHermitianForm
     - Langlands.RealCoveringGroups.IsUnitarizable
-    - Langlands.RealCoveringGroups.group_invariant_iff_isAdjointPair
-    - Langlands.RealCoveringGroups.infinitesimal_invariant_iff_isAdjointPair
-    - Langlands.RealCoveringGroups.isInvariantHermitianForm_iff
     - Langlands.RealCoveringGroups.isUnitarizable_iff
     - Langlands.RealCoveringGroups.isUnitarizable_iff_of_intertwining_equiv
     - Langlands.RealCoveringGroups.isUnitarizable_comp_lieHom_iff_of_surjective
@@ -111,3 +108,5 @@ form is infinitesimally invariant under \(\sigma\), substitution of
 \(\sigma\circ f\) gives the infinitesimal invariance equation for every
 \(X\). The same positive definite Hermitian forms therefore serve in
 both assertions. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/02_invariant_forms/invariant_hermitian_forms.md) includes supplementary proofs for this entry.

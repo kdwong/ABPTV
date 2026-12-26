@@ -1,14 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsAtlas
-import LanglandsLean.AlgebraicGeometry.RealPointsClosedImmersion
-import LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups.InvariantDerivations
-import Mathlib.Algebra.DualNumber
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import TauCeti.Geometry.Lie.InvariantVectorField.Basic
-import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
 /-!
 # Real-point Lie structures and the tangent comparison
@@ -141,8 +132,7 @@ private theorem coordinateAlgebra_eq_evaluationAlgebra :
   rw [AlgebraicGeometry.algebraMap_presheafObj, he]
   rfl
 
-local instance realPointCoordinateBialgebraInstance : Bialgebra R Γ(G, ⊤) :=
-  coordinateBialgebra R G
+attribute [local instance] coordinateBialgebra
 local instance (priority := high) realPointCoordinateAlgebraInstance : Algebra R Γ(G, ⊤) :=
   (coordinateBialgebra R G).toAlgebra
 
@@ -212,13 +202,8 @@ section RealPointTangent
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
   [GrpObj (Scheme.asOver G (Spec (.of ℝ)))] [IsAffine G] [Smooth (G ↘ Spec (.of ℝ))]
 
-local instance tangentSourceRealPointsTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
-local instance tangentSourceRealPointsChartedSpace :
-    ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) :=
-  realPointsChartedSpace G
-local instance tangentSourceCoordinateAlgebra : Algebra ℝ Γ(G, ⊤) :=
-  AlgHomPointsPresheaf.gammaAlgebra (.of ℝ) (Scheme.asOver G (Spec (.of ℝ)))
+attribute [local instance] realPointsTopology realPointsChartedSpace
+attribute [local instance] atlasCoordinateAlgebra
 
 private def realPointTangentAlgHom (p : points ℝ G ℝ)
     (v : TangentSpace 𝓘(ℝ, Fin (realPointsDimension G) → ℝ) p) :
@@ -551,8 +536,7 @@ local instance realPointLieCoordinateBialgebra : Bialgebra ℝ A :=
 local instance (priority := high) realPointLieCoordinateAlgebra : Algebra ℝ A :=
   (realPointLieCoordinateBialgebra G).toAlgebra
 local instance realPointLieCounitAlgebra : Algebra A ℝ := counitAlgebra ℝ A
-local instance realPointLieComparisonGroup : LieGroup I ∞ (points ℝ G ℝ) := realPoints_lieGroup G
-local instance realPointLieComparisonT2 : T2Space (points ℝ G ℝ) := realPoints_t2Space G
+attribute [local instance] realPoints_lieGroup realPoints_t2Space
 
 omit [Smooth (G ↘ Spec (.of ℝ))] in
 private theorem realPointCounitAlgebra_eq_evaluation :
@@ -600,15 +584,6 @@ def realPointTangentCounitDerivationEquiv : TangentSpace I p ≃ₗ[ℝ] Derivat
     (realPointCounitAlgebra_eq_evaluation G).symm)
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem realPointTangentCounitDerivationEquiv_apply (v : TangentSpace I p) (a : A) :
-    realPointTangentCounitDerivationEquiv G v a =
-      mvfderiv I (fun q ↦ realPointsEvaluation G q a) p v := by
-  exact (derivationCongrAlgebras_apply
-    (coordinateAlgebra_eq_evaluationAlgebra (.of ℝ) G).symm
-    (realPointCounitAlgebra_eq_evaluation G).symm
-    (realPointTangentDerivationEquiv G v) a).trans (realPointTangentDerivationEquiv_apply G v a)
-
-set_option backward.isDefEq.respectTransparency false in
 private theorem mvfderiv_regular_invariant (v : GroupLieAlgebra I (points ℝ G ℝ))
     (g : points ℝ G ℝ) (a : A) :
     mvfderiv I (fun q ↦ realPointsEvaluation G q a) g (mulInvariantVectorField v g) =
@@ -632,8 +607,9 @@ private theorem mvfderiv_regular_invariant (v : GroupLieAlgebra I (points ℝ G 
   calc
     _ = mvfderiv I (fun q ↦ realPointsEvaluation G (g * q) a) p v := hchain.symm
     _ = mvfderiv I (fun q ↦ realPointsEvaluation G q b) p v := by rw [← hb]
-    _ = realPointTangentCounitDerivationEquiv G v b :=
-      (realPointTangentCounitDerivationEquiv_apply G v b).symm
+    _ = realPointTangentCounitDerivationEquiv G v b := by
+      simp only [realPointTangentCounitDerivationEquiv, LinearEquiv.trans_apply,
+        derivationCongrAlgebras_apply, realPointTangentDerivationEquiv_apply]
     _ = _ := by
       rw [← hEval, extendIdentityDerivation_apply]
       exact coordinateLeftTranslation_directional R G g
@@ -644,6 +620,7 @@ local instance realPointIdentityDerivationLieRing : LieRing (Derivation ℝ A �
 local instance realPointIdentityDerivationLieAlgebra : LieAlgebra ℝ (Derivation ℝ A ℝ) :=
   (identityDerivationEquivLeftInvariant ℝ A).lieAlgebra
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem realPointTangentCounitDerivationEquiv_map_lie
     (v w : GroupLieAlgebra I (points ℝ G ℝ)) :
     realPointTangentCounitDerivationEquiv G ⁅v, w⁆ =
@@ -651,7 +628,9 @@ private theorem realPointTangentCounitDerivationEquiv_map_lie
   apply Derivation.ext
   intro a
   rw [identityDerivation_lie_apply]
-  simp only [realPointTangentCounitDerivationEquiv_apply G, GroupLieAlgebra.bracket_def]
+  simp only [realPointTangentCounitDerivationEquiv, LinearEquiv.trans_apply,
+    derivationCongrAlgebras_apply, realPointTangentDerivationEquiv_apply,
+    GroupLieAlgebra.bracket_def]
   rw [mvfderiv_mlieBracket (contMDiff_realPointsEvaluation G a).contMDiffAt
     ENat.LEInfty.minSmoothness_le_infty
     (mdifferentiableAt_mulInvariantVectorField v)
@@ -659,6 +638,7 @@ private theorem realPointTangentCounitDerivationEquiv_map_lie
   rw [funext (fun g ↦ mvfderiv_regular_invariant G w g a),
     funext (fun g ↦ mvfderiv_regular_invariant G v g a)]
   rw [mulInvariantVectorField_one, mulInvariantVectorField_one]
+  rfl
 
 /-- The tangent Lie algebra of the original real-point group is the algebraic
 tangent Lie algebra, with its bracket induced by invariant derivations. -/
@@ -667,22 +647,22 @@ def realPointTangentLieEquiv :
   { realPointTangentCounitDerivationEquiv G with
     map_lie' := fun {v w} ↦ realPointTangentCounitDerivationEquiv_map_lie G v w }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The Lie equivalence sends a tangent vector to differentiation of regular evaluation. -/
 theorem realPointTangentLieEquiv_apply (v : GroupLieAlgebra I (points ℝ G ℝ)) (a : A) :
     realPointTangentLieEquiv G v a =
       mvfderiv I (fun q ↦ realPointsEvaluation G q a) p v :=
-  realPointTangentCounitDerivationEquiv_apply G v a
+  (derivationCongrAlgebras_apply
+    (coordinateAlgebra_eq_evaluationAlgebra (.of ℝ) G).symm
+    (realPointCounitAlgebra_eq_evaluation G).symm
+    (realPointTangentDerivationEquiv G v) a).trans (realPointTangentDerivationEquiv_apply G v a)
 
 end RealPointLieComparison
 
 variable {H : Scheme} [H.Over (Spec (.of ℝ))] [GrpObj (Scheme.asOver H (Spec (.of ℝ)))]
   [IsAffine H] [Smooth (H ↘ Spec (.of ℝ))]
 
-local instance tangentTargetRealPointsTopology : TopologicalSpace (points ℝ H ℝ) :=
-  realPointsTopology H
-local instance tangentTargetRealPointsChartedSpace :
-    ChartedSpace (Fin (realPointsDimension H) → ℝ) (points ℝ H ℝ) :=
-  realPointsChartedSpace H
+attribute [local instance] realPointsTopology realPointsChartedSpace
 
 /-- Taking the point over the dual numbers commutes with the manifold differential
 of an algebraic group homomorphism. -/

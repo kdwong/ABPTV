@@ -14,8 +14,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimplyConnectedSubgroupLift
   declarations:
   - Langlands.RealCoveringGroups.existsUnique_covering_section_of_simplyConnected
-  - Langlands.RealCoveringGroups.existsUnique_preimage_section_of_simplyConnected
-  - Langlands.RealCoveringGroups.mem_preimage_iff_exists_lifted_factorization
 verification:
   alignment: pending
 ---
@@ -53,3 +51,5 @@ p^{-1}(B)=p^{-1}(M)s_A(A)s_N(N).
 **Proof.** If \(p(x)=man\), then \(x(s_A(a)s_N(n))^{-1}\) projects to
 \(m\), so it belongs to \(p^{-1}(M)\). Conversely, a product of the
 indicated form projects to \(MAN\). \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/simply_connected_subgroup_lift.md) includes supplementary proofs for this entry.

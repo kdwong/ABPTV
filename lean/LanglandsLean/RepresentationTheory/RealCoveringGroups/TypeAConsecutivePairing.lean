@@ -1,6 +1,5 @@
 import Mathlib.Data.Fin.SuccPred
 import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 

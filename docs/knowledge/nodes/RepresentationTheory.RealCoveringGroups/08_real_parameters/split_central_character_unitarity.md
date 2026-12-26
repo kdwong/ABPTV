@@ -14,13 +14,11 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCentralPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitCentralFactor
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitSeriesTransport
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviProductGeometry
   declarations:
-    - Langlands.RealCoveringGroups.norm_splitExponentialCharacter_eq_one_iff
     - Langlands.RealCoveringGroups.re_parameterPullback_eq_zero_iff
     - Langlands.RealCoveringGroups.isUnitarizable_splitCentralLine_iff
-    - Langlands.RealCoveringGroups.exists_splitCentralPrincipalSeries_eval_equiv
     - Langlands.RealCoveringGroups.exists_splitCentralPrincipalSeries_eval_equiv_of_surjective
-    - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_distinguished_and_unitarity_iff
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_distinguished_and_unitarity_iff_of_surjective
     - Langlands.RealCoveringGroups.exists_levi_splitCentral_covering_coordinate
     - Langlands.RealCoveringGroups.exists_levi_splitCentralExponential_of_positiveCartan
@@ -29,6 +27,7 @@ lean:
     - Langlands.RealCoveringGroups.splitCentralVectorGroup_inducingData
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_selectedCompact_and_unitarity_iff
     - Langlands.RealCoveringGroups.splitCentralPrincipalSeries_selectedCompact_and_unitarity_iff_of_borel_logarithm
+    - Langlands.RealCoveringGroups.exists_originalLevi_splitCentralCoordinate
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -81,3 +80,5 @@ invariance equations. \(\square\)
 The reference edition records the separate assertions. [exists_levi_splitCentralFactor](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean#L81) · [splitCentralVectorGroup_distinguished_and_unitarity_iff](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean#L345).
 
 The split central group is a vector group in additive coordinates. The kernel of its trivial retraction is the full Borel subgroup and is therefore simply connected and locally path connected. The original assertion for the full Borel subgroup and trivial compact subgroup is recorded in the [reference edition](https://github.com/kdwong/ABPTV/blob/c3863ce916cae85f3bc6f228628ff3afd87627e1/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/LeviSplitCentralFactor.lean#L438).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/08_real_parameters/split_central_character_unitarity.md) includes supplementary proofs for this entry.

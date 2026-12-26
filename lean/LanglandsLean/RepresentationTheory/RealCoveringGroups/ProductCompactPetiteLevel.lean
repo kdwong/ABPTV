@@ -10,10 +10,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance productPetiteLevelReal (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance productPetiteLevelTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 private theorem hasEigenvalue_iff_exists_eq_smul {V : Type*} [AddCommGroup V] [Module ℂ V]
     (D : Module.End ℂ V) (z : ℂ) :

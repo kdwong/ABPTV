@@ -1,4 +1,3 @@
-import LanglandsLean.AlgebraicGeometry.HopfSpec
 import LanglandsLean.AlgebraicGeometry.AlgHomPointsPresheaf
 import LanglandsLean.AlgebraicGeometry.IsAlgebraicGroup
 import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra

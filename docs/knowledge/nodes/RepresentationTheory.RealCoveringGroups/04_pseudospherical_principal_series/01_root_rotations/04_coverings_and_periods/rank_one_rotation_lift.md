@@ -37,7 +37,6 @@ lean:
   - Langlands.RealCoveringGroups.sl2RotationLift
   - Langlands.RealCoveringGroups.sl2RotationLift_zero
   - Langlands.RealCoveringGroups.sl2RotationLift_proj
-  - Langlands.RealCoveringGroups.sl2RotationLift_unique
   - Langlands.RealCoveringGroups.sl2RotationLift_add
   - Langlands.RealCoveringGroups.sl2RotationLift_two_pi
   - Langlands.RealCoveringGroups.sl2RotationLift_four_pi
@@ -65,3 +64,5 @@ $$
 **Proof.** The determinant and subgroup identities follow from the trigonometric identities. The simply connected real line admits a unique identity-based lift through the actual covering projection. For each fixed $s$, the two curves $t\mapsto\eta(s+t)$ and $t\mapsto\eta(s)\eta(t)$ have the same projection and the same initial value. Covering-lift uniqueness proves the subgroup law. Since $R(2\pi)=1$, the two-element kernel description gives the alternative at $2\pi$. Both possible values have square one, so the subgroup law gives $\eta(4\pi)=1$. Differentiating the four real matrix entries at zero, using $\cos'=-\sin$ and $\sin'=\cos$, gives the displayed matrix $J$. $\square$
 
 The equality $\eta(2\pi)=z_q$ for the specified connected nontrivial rank-one cover requires a further topological argument. This theorem does not construct a smooth structure on the special linear group or integrate an arbitrary normalized root Lie homomorphism.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RankOneRotationLift.lean#L177) includes supplementary proofs for this entry.

@@ -16,23 +16,6 @@ section Isometries
 variable {k V W : Type*} [Field k] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W] {Q : QuadraticForm k V} {Q' : QuadraticForm k W}
 
-private theorem cliffordMap_mem_even (f : Q →qᵢ Q') {x : CliffordAlgebra Q}
-    (hx : x ∈ CliffordAlgebra.even Q) : CliffordAlgebra.map f x ∈ CliffordAlgebra.even Q' := by
-  change x ∈ CliffordAlgebra.evenOdd Q 0 at hx
-  refine CliffordAlgebra.even_induction Q
-    (motive := fun y _ ↦ CliffordAlgebra.map f y ∈ CliffordAlgebra.even Q')
-    ?_ ?_ ?_ x hx
-  · intro c
-    rw [AlgHom.commutes]
-    exact (CliffordAlgebra.even Q').algebraMap_mem c
-  · intro x y _ _ hx hy
-    rw [map_add]
-    exact (CliffordAlgebra.even Q').add_mem hx hy
-  · intro u v x _ hx
-    rw [map_mul, map_mul, CliffordAlgebra.map_apply_ι, CliffordAlgebra.map_apply_ι]
-    exact (CliffordAlgebra.even Q').mul_mem
-      (CliffordAlgebra.ι_mul_ι_mem_evenOdd_zero Q' _ _) hx
-
 /-- An isometry induces an algebra equivalence on the even Clifford subalgebras. -/
 def evenCliffordEquivOfIsometry (f : Q.IsometryEquiv Q') :
     CliffordAlgebra.even Q ≃ₐ[k] CliffordAlgebra.even Q' where

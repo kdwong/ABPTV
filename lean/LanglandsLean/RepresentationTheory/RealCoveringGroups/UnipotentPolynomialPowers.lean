@@ -164,19 +164,6 @@ theorem exists_unipotentPolynomialPowers_with_logarithm {B : Type*} [CommRing B]
         smul_eq_mul]
       rfl
 
-/-- Interpolation of the nonnegative powers of a unipotent matrix.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem exists_unipotentPolynomialPowers {B : Type*} [CommRing B] [Algebra ℝ B] {n : ℕ}
-    (g : Matrix.GeneralLinearGroup (Fin n) B)
-    (hg : IsNilpotent ((g : Matrix (Fin n) (Fin n) B) - 1)) :
-    ∃ v : Matrix.GeneralLinearGroup (Fin n) (Polynomial B),
-      ∀ q : ℕ, Matrix.GeneralLinearGroup.map (Polynomial.evalRingHom (q : B)) v = g ^ q := by
-  obtain ⟨d, hd⟩ := hg
-  obtain ⟨v, hv, _⟩ := exists_unipotentPolynomialPowers_with_logarithm g d hd
-  exact ⟨v, hv⟩
-
 private theorem aeval_inl_add_eps {B D : Type*} [CommRing B] [CommRing D] [Algebra B D]
     (s : D) (p : Polynomial B) :
     p.aeval (TrivSqZeroExt.inl s + (DualNumber.eps : DualNumber D)) =

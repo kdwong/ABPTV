@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCartan
 import LanglandsLean.AlgebraicGroups.RootData.RecognizeTypeCRootSet
 import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.LinearAlgebra.Dual.Basis
 
 /-! # Roots of the diagonal symplectic Cartan -/
 
@@ -45,16 +44,16 @@ private def cartanCoordinates (d : L ≃ₗ⁅ℝ⁆ 𝔰𝔭)
     change (d X : SMat) = (d Y : SMat)
     rw [diagonal_eq_symplecticDiagonalCoordinate (d X) ((hd X).mp X.property),
       diagonal_eq_symplecticDiagonalCoordinate (d Y) ((hd Y).mp Y.property)]
-    exact congrArg (fun v ↦ diagonal (symplecticDiagonalCoordinate v)) h
+    exact congrArg (fun v ↦ diagonal (signedDiagonalCoordinate v)) h
   · intro v
-    let Y : 𝔰𝔭 := ⟨diagonal (symplecticDiagonalCoordinate v), diagonal_symplectic_mem v⟩
+    let Y : 𝔰𝔭 := ⟨diagonal (signedDiagonalCoordinate v), diagonal_symplectic_mem v⟩
     refine ⟨⟨d.symm Y, (hd _).mpr ?_⟩, ?_⟩
     · rw [d.apply_symm_apply]
       exact isDiag_diagonal _
     · funext i
       change (d (d.symm Y) : SMat) (.inl i) (.inl i) = v i
       rw [d.apply_symm_apply]
-      exact diagonal_apply_eq (symplecticDiagonalCoordinate v) (.inl i)
+      exact diagonal_apply_eq (signedDiagonalCoordinate v) (.inl i)
 
 private def signedBasis {V : Type*} [AddCommGroup V] [Module ℝ V]
     (e : Basis (Fin r) ℝ V) : J → V
@@ -127,9 +126,9 @@ theorem exists_rootSetC_of_symplecticLieEquiv (d : L ≃ₗ⁅ℝ⁆ 𝔰𝔭)
   have he (i : Fin r) (H : a) : e i H = c H i := by
     simp [e, Pi.basisFun_repr]
   have hcoord (p : J) (H : a) :
-      signedBasis e p H = symplecticDiagonalCoordinate (c H) p := by
-    rcases p with i | i <;> simp [signedBasis, symplecticDiagonalCoordinate, he]
-  have hdiag (H : a) : (d H : SMat) = diagonal (symplecticDiagonalCoordinate (c H)) :=
+      signedBasis e p H = signedDiagonalCoordinate (c H) p := by
+    rcases p with i | i <;> simp [signedBasis, signedDiagonalCoordinate, he]
+  have hdiag (H : a) : (d H : SMat) = diagonal (signedDiagonalCoordinate (c H)) :=
     diagonal_eq_symplecticDiagonalCoordinate (d H) ((hd H).mp H.property)
   refine ⟨e, he, ?_⟩
   rw [rootSetC_eq_signed_differences]

@@ -17,10 +17,8 @@ lean:
     - Langlands.RealCoveringGroups.commutatorPairing_apply_proj
     - Langlands.RealCoveringGroups.commutatorPairing_mul_left
     - Langlands.RealCoveringGroups.commutatorPairing_mul_right
-    - Langlands.RealCoveringGroups.commutatorPairing_self
     - Langlands.RealCoveringGroups.commutatorRadical
     - Langlands.RealCoveringGroups.map_center_eq_commutatorRadical
-    - Langlands.RealCoveringGroups.commutatorPairing_spec
 verification:
   statement: accepted
   proof: accepted
@@ -68,3 +66,5 @@ They establish multiplicativity; \([u,u]=1\) establishes alternation.
 A lift of \(x\) belongs to \(Z(\widetilde H)\) exactly when it commutes
 with every lift of every \(y\in H\). Surjectivity identifies this condition
 with the defining condition for the radical. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/02_central_characters/central_cover_pairing.md) includes supplementary proofs for this entry.

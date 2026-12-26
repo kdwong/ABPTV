@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianForms
-import Mathlib.Analysis.Complex.Trigonometric
 
 /-!
 # Unitarity of the split central character
@@ -18,26 +17,6 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {Z A A' : Type*} [Group Z] [AddCommGroup A] [Module ℝ A]
   [AddCommGroup A'] [Module ℝ A']
-
-/-- For a surjective split logarithm, the exponential character has
-absolute value one precisely when the parameter is purely imaginary.
-
-Blueprint: unitary_shimura.split_central_character_unitarity
--/
-theorem norm_splitExponentialCharacter_eq_one_iff
-    (logZ : Z →* Multiplicative A) (hs : Function.Surjective logZ) (ν : A →ₗ[ℝ] ℂ) :
-    (∀ z : Z, ‖(splitExponentialCharacter logZ ν z : ℂ)‖ = 1) ↔
-      ∀ X : A, (ν X).re = 0 := by
-  have h (z : Z) :
-      ‖(splitExponentialCharacter logZ ν z : ℂ)‖ = 1 ↔ (ν (logZ z).toAdd).re = 0 := by
-    change ‖Complex.exp (ν (logZ z).toAdd)‖ = 1 ↔ _
-    rw [Complex.norm_exp, Real.exp_eq_one_iff]
-  constructor
-  · intro hunit X
-    obtain ⟨z, hz⟩ := hs (Multiplicative.ofAdd X)
-    simpa [hz] using (h z).mp (hunit z)
-  · intro him z
-    exact (h z).mpr (him _)
 
 /-- A surjective real differential between the split central Lie algebras
 preserves and reflects the purely imaginary parameter condition.

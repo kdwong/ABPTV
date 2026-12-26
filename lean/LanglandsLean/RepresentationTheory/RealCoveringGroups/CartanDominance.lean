@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraWeyl
-import Mathlib.LinearAlgebra.Dual.Basis
 
 /-!
 # Integral and dominant Cartan weights

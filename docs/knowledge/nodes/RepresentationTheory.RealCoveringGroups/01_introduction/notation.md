@@ -43,7 +43,7 @@ source:
 generality:
   reviewed: true
   prompt: "Are all compatible choices defined on the actual carriers, with the extra Lie-theoretic hypotheses explicit and the original existence assertions retained separately?"
-  verdict: "The conditional definitions retain the original schemes, points, subgroup inclusions, covering projection, root system, and representations. Tangent semisimplicity, Killing nondegeneracy, Cartan and triangularization hypotheses, and actual differential comparisons are explicit. Three separate staged theorem goals retain the unproved existence and comparison assertions; admission of this definition does not certify their derivation from the algebraic assumptions alone."
+  verdict: "The real group determines the covering homomorphism, the real form and the roots. The representations are Harish-Chandra modules for the complex algebraic pair, including the specified central kernel."
 tags:
   - unitary-shimura
   - abptv
@@ -57,40 +57,24 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypes
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicSubgroupNotation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
   declarations:
   - Langlands.RealCoveringGroups.cartanFixedSubgroup
   - Langlands.RealCoveringGroups.borelThetaIntersection
   - Langlands.RealCoveringGroups.compactCartanIntersection
-  - Langlands.RealCoveringGroups.cartanIdentityComponent
   - Langlands.RealCoveringGroups.mem_cartanFixedSubgroup
-  - Langlands.RealCoveringGroups.mem_borelThetaIntersection
   - Langlands.RealCoveringGroups.mem_borelThetaIntersection_iff
   - Langlands.RealCoveringGroups.borelThetaIntersection_map
   - Langlands.RealCoveringGroups.mem_compactCartanIntersection
   - Langlands.RealCoveringGroups.compactCartanIntersection_eq
-  - Langlands.RealCoveringGroups.mem_cartanIdentityComponent
-  - Langlands.RealCoveringGroups.cartanIdentityComponent_le
   - Langlands.RealCoveringGroups.CompactType
   - Langlands.RealCoveringGroups.compactTypeMk
   - Langlands.RealCoveringGroups.compactTypeMk_eq_iff
   - Langlands.RealCoveringGroups.IsSubgroupLieAlgebra
   - Langlands.RealCoveringGroups.subgroupLieAlgebraEquiv
   - Langlands.RealCoveringGroups.subgroupLieAlgebraEquiv_apply
-  - Langlands.RealCoveringGroups.subgroupParameterEquiv
-  - Langlands.RealCoveringGroups.subgroupParameterEquiv_apply
   - Langlands.RealCoveringGroups.rootsInLieSubalgebra
   - Langlands.RealCoveringGroups.IsBorelPositiveSystem
-  - Langlands.RealCoveringGroups.complexParameterRepresentation
-  - Langlands.RealCoveringGroups.complexParameterRepresentation_apply
-  - Langlands.RealCoveringGroups.complexParameterRepresentation_reflection_apply
-  - Langlands.RealCoveringGroups.subgroupComplexParameterRepresentation
-  - Langlands.RealCoveringGroups.subgroupComplexParameterRepresentation_apply
-  - Langlands.RealCoveringGroups.subgroupComplexParameterRepresentation_reflection_apply
-  - Langlands.RealCoveringGroups.unipotentRadicalRealPoints
-  - Langlands.RealCoveringGroups.mem_unipotentRadicalRealPoints
-  - Langlands.RealCoveringGroups.unipotentRadicalRealPoints_le
   - Langlands.RealCoveringGroups.IsConnectedLieGroupDoubleCover
 ---
 
@@ -139,7 +123,9 @@ For the following Lie-theoretic definitions, supply finite-dimensional
 Hausdorff real Lie-group structures on these same carriers with these topologies.
 The subgroup inclusions used below are required to be smooth, with
 injective differential at the identity.
-Fix a [[node:unitary_shimura.cartan_involutions|Cartan involution]] \(\theta\), put \(K=G^\theta\), and choose a real Borel
+Fix a smooth involutive automorphism $\theta$ of $G$ whose differential
+is a [[node:unitary_shimura.cartan_involutions|Cartan involution]].
+Put $K=G^\theta$ and choose a real Borel
 subgroup $\mathbf B$ with point-image subgroup \(B\subseteq G\).
 Choose a subgroup $\mathbf N\subseteq\mathbf B$ satisfying the
 [[node:reductive_groups.unipotent_radical_definition|unipotent-radical condition]].
@@ -176,36 +162,19 @@ roots are exactly this root-space-containment subset.
 The [[node:unitary_shimura.cartan_decomposition|Cartan eigenspace decomposition]]
 gives the direct sum and bracket relations for a specified Lie involution.
 The [[node:unitary_shimura.lie_group_differential|actual differential of a smooth automorphism]]
-with smooth inverse preserves the tangent Lie bracket and gives the
-group-to-Lie-algebra Cartan comparison.
+with smooth inverse preserves the tangent Lie bracket.
 The [[node:root_data.lie_root_system|Lie-root construction and Weyl evaluation]]
 use the actual Cartan subalgebra and canonical root system. Their comparison
 with the roots of the algebraic torus remains a separate theorem.
 
 **Lemma.** If $\theta$ is involutive, then $\theta(A)=A$ and
 $x\in A$ if and only if $x\in B$ and $\theta(x)\in B$. For every
-automorphism $\theta$, one has $M=B\cap K$ and $A^0\subseteq A$.
+automorphism $\theta$, one has $M=B\cap K$.
 
 **Proof.** Involutivity interchanges the two subgroups in
 $B\cap\theta(B)$. If $x\in B\cap K$, then
-$x=\theta(x)\in\theta(B)$, giving $x\in A\cap K$; the reverse
-inclusion follows from $A\subseteq B$. The identity component is, by
-definition, a subgroup of $A$. $\square$
-
-**Lemma.** On complex-valued real-linear parameters, pullback along the
-canonical Weyl action is a complex-linear representation. If $s_\alpha$
-is a root reflection and $\alpha^\vee$ its canonical coroot, then
-$$
-(s_\alpha\nu)(H)=\nu(H)-\alpha(H)\nu(\alpha^\vee).
-$$
-For parameters on the actual tangent space of $A$, this action is
-transported by its actual inclusion differential.
-
-**Proof.** The coweight maps compose in the reverse order, so their
-pullbacks compose in the stated order. The reflection identity follows
-by evaluating $\nu$ on $H-\alpha(H)\alpha^\vee$. The tangent-parameter
-statement follows by conjugating by the differential-induced linear
-equivalence. $\square$
+$x=\theta(x)\in\theta(B)$, giving $x\in A\cap K$. The reverse
+inclusion follows from $A\subseteq B$. $\square$
 
 A **central double cover** of \(G\) is a surjective covering homomorphism
 \(p:\widetilde G\to G\) whose kernel is the central subgroup
@@ -225,37 +194,23 @@ by connectedness of the same total group. Existence and uniqueness are
 separate assertions. A trivial double cover is allowed in statements that
 explicitly treat the linear case.
 
-For the following compact-representation definitions, supply the indicated
-compatible finite-dimensional Lie-group structure on the actual subgroup
-$\widetilde K=p^{-1}(K)$, and require this subgroup to be compact.
-The compact-group homomorphism into $G$ is the actual map
-$p\circ\iota$, where $\iota:\widetilde K\hookrightarrow\widetilde G$
-is the subgroup inclusion.
+Write $\widetilde K=p^{-1}(K)$ and suppose that it is compact. Its map
+to $G$ is the restriction of $p$. Fix a complex reductive algebraic group
+$K_{\mathbb C}$ with compact real form $\widetilde K$, including the
+element $\epsilon$ of the covering kernel. The complexified adjoint
+action of $p|_{\widetilde K}$ and the differential of this map determine
+the actions and embedding of the specified
+[[node:unitary_shimura.harish_chandra_modules|algebraic Harish-Chandra pair]]
+$(\mathfrak g,K_{\mathbb C})$.
 
-A **Harish-Chandra module** for \((\mathfrak g,\widetilde K)\) is a complex
-\(\mathfrak g\)-module \(V\), finitely generated over the universal
-enveloping algebra \(U(\mathfrak g)\), with a compatible locally finite
-smooth action of \(\widetilde K\), such that every irreducible
-\(\widetilde K\)-representation occurs with finite multiplicity. Compatibility
-is understood as follows. For each \(v\in V\), the span of its
-\(\widetilde K\)-orbit is finite dimensional, and the action on this span
-is smooth for its usual finite-dimensional topology. The differential on
-each such span agrees with the Lie algebra action under the map
-\(\operatorname{Lie}(\widetilde K)\to\mathfrak g_0\) induced by \(p\)
-and the inclusion \(K\subseteq G\). In addition,
-\(k(Xv)=(\operatorname{Ad}(k)X)(kv)\).
-Here \(\operatorname{Ad}(k)\) denotes \(\operatorname{Ad}(p(k))\),
-extended complex linearly to \(\mathfrak g\).
-The finite-multiplicity condition means explicitly that
-\(\dim_{\mathbb C}\operatorname{Hom}_{\widetilde K}(\tau,V)<\infty\)
-for every smooth irreducible finite-dimensional compact representation \(\tau\).
-A **compact type** is an isomorphism class of smooth irreducible finite-dimensional
-complex representations of \(\widetilde K\).
-Smooth local finiteness and finite multiplicities are specified in
-[[node:unitary_shimura.smooth_locally_finite|smooth compact actions]].
-The map \(\widetilde K\to G\) has finite kernel. The definition for such
-compact-group maps is given in
-[[node:unitary_shimura.harish_chandra_modules|Harish-Chandra modules with finite-kernel compact maps]].
+In the sequel a Harish-Chandra module has a rational $K_{\mathbb C}$-action,
+with the compatibility, finite multiplicities and finite generation in
+that definition. A **compact type** is the isomorphism class of a
+finite-dimensional irreducible rational $K_{\mathbb C}$-module. For
+the compact realization one uses its restriction to $\widetilde K$.
+The [[node:unitary_shimura.smooth_locally_finite|restricted action]]
+on each finite-dimensional subspace stable under $K_{\mathbb C}$ is
+smooth. Genuineness means that $\epsilon$ acts by $-\operatorname{id}$.
 
 A **Hermitian form** is a conjugate-linear-in-the-first-variable,
 linear-in-the-second-variable form \(h\) with
@@ -265,20 +220,14 @@ h(kv,kw)=h(v,w),\qquad h(Xv,w)+h(v,Xw)=0
 \]
 for every \(k\in\widetilde K\) and \(X\in\mathfrak g_0\).
 A Harish-Chandra module is **unitarizable** when it admits a positive definite
-invariant Hermitian form. The assertion that such a module is infinitesimally
-equivalent to a unitary group representation uses the standard unitarization
-theorem for Harish-Chandra modules and is retained as a separate prerequisite.
-The form and its invariance conditions are given separately in
-[[node:unitary_shimura.invariant_hermitian_forms|invariant Hermitian forms
-and unitarizability of specified actions]].
-A **Hermitian Harish-Chandra module** is a Harish-Chandra module equipped
-with a nondegenerate invariant Hermitian form. The
-[[node:unitary_shimura.hermitian_harish_chandra_modules|Hermitian and unitarizable Harish-Chandra conditions]]
-retain the full smooth compact action, differential compatibility,
-admissibility, and enveloping-algebra finite generation.
+invariant Hermitian form. See
+[[node:unitary_shimura.invariant_hermitian_forms|invariant forms]]
+and [[node:unitary_shimura.hermitian_harish_chandra_modules|Hermitian Harish-Chandra modules]].
 
 Throughout the statements below, equality of irreducible representations
 means isomorphism. Positive semidefiniteness means
 $\operatorname{Re}h(v,v)\geq0$ for every $v$ and permits nonzero radical
 vectors. Positive definiteness requires $\operatorname{Re}h(v,v)>0$
 for every $v\ne0$.
+
+The earlier Lean edition contains supporting arguments in [`AlgebraicSubgroupNotation.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicSubgroupNotation.lean).

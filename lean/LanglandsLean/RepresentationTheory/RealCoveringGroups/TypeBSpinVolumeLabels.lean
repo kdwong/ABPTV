@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexEvenCliffordExtension
-import Mathlib.Algebra.Group.Nat.Even
 
 /-! The normalized Clifford volume and the half-spin signs in Table 6. -/
 
@@ -102,26 +101,4 @@ def typeBEvenNormalizedVolume
   rw [complexCliffordOrderedEvenBasis_val]
   rfl
 
-/-- If the real volume character has the phase obtained from the
-consecutive half rotations, its extension takes the normalized volume
-to the scalar equal to the last-coordinate sign. -/
-theorem typeBEvenNormalizedVolume_character
-    (hᵣ : ∀ i j, i ≠ j → (Qᵣ).IsOrtho (bᵣ i) (bᵣ j))
-    (hComplex : ∀ i j, i ≠ j → (Q꜀).IsOrtho (b꜀ i) (b꜀ j))
-    (r : ℕ) (hr : Fintype.card J = 2*r) (η : ℂ)
-    (F : CliffordAlgebra.even Qᵣ →ₐ[ℝ] Module.End ℂ X)
-    (G : Cl₀ →ₐ[ℂ] Module.End ℂ X)
-    (hG : ∀ x, G (complexifyCoordinateEvenClifford w x) = F x) :
-    let he : Even (Fintype.card J) := ⟨r, by omega⟩
-    let a : {a : Finset J // Even a.card} := ⟨Finset.univ, by simpa only [Finset.card_univ] using he⟩
-    F (cliffordOrderedEvenBasis Qᵣ bᵣ hᵣ a) =
-      ((-1 : ℂ)^r * (-Complex.I)^r * η) • (1 : Module.End ℂ X) →
-    G (typeBEvenNormalizedVolume hComplex he) = η • (1 : Module.End ℂ X) := by
-  intro he a hF
-  unfold typeBEvenNormalizedVolume
-  change G (_ • complexCliffordOrderedEvenBasis Q꜀ b꜀ hComplex a) = _
-  rw [map_smul, ← complexifyCoordinateEvenClifford_basis w hᵣ hComplex a, hG, hF,
-    smul_smul, hr, ← mul_assoc, typeB_evenSpinVolume_phase, one_mul]
-
 end Langlands.RealCoveringGroups
-

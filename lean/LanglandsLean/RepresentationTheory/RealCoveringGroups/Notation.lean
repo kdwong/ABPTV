@@ -1,23 +1,10 @@
 import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Algebra.Group.End
 
-/-!
-# The subgroups in the ABPTV notation
+/-! # The subgroups in the ABPTV notation
 
-The subgroups denoted by `K`, `A`, `M`, and `A⁰` are formed from the given
-group, its actual automorphism, and its specified subgroup `B`. They use
-Mathlib's existing equalizer subgroup, intersection, subgroup image, and
-identity component. No replacement group or subgroup type is introduced.
-
-The formulas make sense in the stated generality. Identifying the resulting
-intersection with a split Cartan subgroup uses the algebraic and Cartan
-hypotheses of the application; that structure theorem is not assumed in
-these elementary definitions.
-
-## Knowledge base
-
-The home node is `unitary_shimura.notation`, in
-`RepresentationTheory.RealCoveringGroups`.
+For an involution θ and a subgroup B, let K be its fixed subgroup,
+A the intersection of B and θ(B), and M the intersection of A and K.
 -/
 
 namespace Langlands.RealCoveringGroups
@@ -47,30 +34,12 @@ Blueprint: unitary_shimura.notation
 def compactCartanIntersection (θ : MulAut G) (B : Subgroup G) : Subgroup G :=
   borelThetaIntersection θ B ⊓ cartanFixedSubgroup θ
 
-/-- The identity component `A⁰`, regarded as a subgroup of the original
-group by the existing subgroup inclusion. The topology on `A` is inherited.
-
-Blueprint: unitary_shimura.notation
--/
-def cartanIdentityComponent [TopologicalSpace G] [IsTopologicalGroup G]
-    (θ : MulAut G) (B : Subgroup G) : Subgroup G :=
-  (Subgroup.connectedComponentOfOne (borelThetaIntersection θ B)).map
-    (borelThetaIntersection θ B).subtype
-
 /-- Membership in `K` is precisely the fixed-point equation.
 
 Blueprint: unitary_shimura.notation
 -/
 @[simp] theorem mem_cartanFixedSubgroup (θ : MulAut G) (x : G) :
     x ∈ cartanFixedSubgroup θ ↔ θ x = x := Iff.rfl
-
-/-- Membership in `A` retains the actual image membership in `θ(B)`.
-
-Blueprint: unitary_shimura.notation
--/
-theorem mem_borelThetaIntersection (θ : MulAut G) (B : Subgroup G) (x : G) :
-    x ∈ borelThetaIntersection θ B ↔
-      x ∈ B ∧ ∃ y : G, y ∈ B ∧ θ y = x := Iff.rfl
 
 /-- For an involutive automorphism, membership in `A` is membership of
 both the element and its image in `B`.
@@ -135,27 +104,5 @@ theorem compactCartanIntersection_eq (θ : MulAut G) (B : Subgroup G) :
     exact ⟨hxB, hxK⟩
   · rintro ⟨hxB, hxK⟩
     exact ⟨⟨hxB, ⟨x, hxB, hxK⟩⟩, hxK⟩
-
-/-- Membership in `A⁰` is the image of membership in the identity component
-of the actual subgroup `A` with its inherited topology.
-
-Blueprint: unitary_shimura.notation
--/
-theorem mem_cartanIdentityComponent [TopologicalSpace G] [IsTopologicalGroup G]
-    (θ : MulAut G) (B : Subgroup G) (x : G) :
-    x ∈ cartanIdentityComponent θ B ↔
-      ∃ y : borelThetaIntersection θ B,
-        y ∈ connectedComponent (1 : borelThetaIntersection θ B) ∧ (y : G) = x := Iff.rfl
-
-/-- The identity component is contained in the subgroup whose topology is
-used to form it.
-
-Blueprint: unitary_shimura.notation
--/
-theorem cartanIdentityComponent_le [TopologicalSpace G] [IsTopologicalGroup G]
-    (θ : MulAut G) (B : Subgroup G) :
-    cartanIdentityComponent θ B ≤ borelThetaIntersection θ B := by
-  rintro x ⟨y, _, rfl⟩
-  exact y.property
 
 end Langlands.RealCoveringGroups

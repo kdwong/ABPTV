@@ -15,20 +15,11 @@ lean:
   modules:
   - LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeDMatrixCartan
   - LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeDMatrixRootSystem
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalPairedCoordinates
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalMatrixGraph
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSignatureBlockPositivity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalGraphCompactImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalGraphCompactComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalRootWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalProjectedRootRotations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalQuarterReflection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalTableFour
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalWeylCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalSphericalGraph
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalFullSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalFullPetite
   declarations:
   - Langlands.ClassicalAndExceptionalGroups.mem_typeD_iff_opposite_entries
   - Langlands.ClassicalAndExceptionalGroups.typeD_diagonal_mem
@@ -40,22 +31,14 @@ lean:
   - Langlands.ClassicalAndExceptionalGroups.isTriangularizable_typeDDiagonalCartan
   - Langlands.ClassicalAndExceptionalGroups.typeDMatrixInvolution_apply_diagonal
   - Langlands.ClassicalAndExceptionalGroups.range_root_typeDDiagonalCartan
-  - Langlands.RealCoveringGroups.exists_typeDLieEquiv_matching_originalCartan
   - Langlands.RealCoveringGroups.typeDEquivSo'_diagonalCartan
-  - Langlands.RealCoveringGroups.exists_typeDPairedLieEquiv_matching_originalCartan
-  - Langlands.RealCoveringGroups.exists_typeDMatrixGraph_on_originalIdentityComponent
   - Langlands.RealCoveringGroups.orthogonalMatrix_toBlocks₁₁_det_pos_of_connected
   - Langlands.RealCoveringGroups.orthogonalGraph_image_fixed_eq_compactProduct
-  - Langlands.RealCoveringGroups.exists_orthogonalGraphCompactComparison
   - Langlands.RealCoveringGroups.typeD_pairedRootWeights_iff
   - Langlands.RealCoveringGroups.exists_rootSetD_of_typeD_pairedRootWeights
   - Langlands.RealCoveringGroups.typeD_projectedCurves_and_reference_planes
   - Langlands.RealCoveringGroups.exists_typeD_liftedQuarter_reflection_of_exponential
-  - Langlands.RealCoveringGroups.exists_typeDOriginal_compactProduct_sphericalTransport
   - Langlands.RealCoveringGroups.exists_typeD_base_with_signed_reflections
-  - Langlands.RealCoveringGroups.exists_typeDOriginalIdentity_sphericalPetite_with_quarter_turns
-  - Langlands.RealCoveringGroups.exists_typeDOriginalFull_sphericalPetite_iff_and_individual
-  - Langlands.RealCoveringGroups.exists_typeDOriginalFull_petite_iff_and_individual
 verification:
   alignment: pending
 ---
@@ -138,7 +121,7 @@ exponential. These exponentials generate the connected
 compact matrix product. $\square$
 
 **Proposition.** In rank at least four, the type $D$ matrix
-comparison gives both assertions of Lemma 10.9 on the original
+comparison gives both assertions of [Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3) on the original
 compact subgroup, with the prescribed quarter turns representing
 the corresponding Weyl reflections.
 
@@ -167,3 +150,14 @@ classification on the original compact identity component.
 The compact component comparison and twisting by the character
 extension give the assertions for the full compact subgroup and
 the given pseudospherical character. $\square$
+
+The following proofs are preserved in the earlier Lean edition.
+
+- [`OrthogonalGraphCompactComparison.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalGraphCompactComparison.lean#L33)
+- [`TypeDOriginalFullPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalFullPetite.lean#L45)
+- [`TypeDOriginalFullSphericalPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalFullSphericalPetite.lean#L46)
+- [`TypeDOriginalMatrixGraph.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalMatrixGraph.lean#L53)
+- [`TypeDOriginalSphericalGraph.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalSphericalGraph.lean#L57)
+- [`TypeDOriginalTableFour.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalTableFour.lean#L88)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/staged/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_d_original_cartan.md) includes supplementary proofs for this entry.

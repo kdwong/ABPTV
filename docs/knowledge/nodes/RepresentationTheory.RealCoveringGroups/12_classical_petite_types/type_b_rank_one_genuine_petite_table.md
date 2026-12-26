@@ -58,7 +58,7 @@ Restriction to the generator $\gamma(\pi)$ shows that the two
 characters agree on $\widetilde M$ if and only if
 $e^{i(m-m_0)\pi}=1$, equivalently $m-m_0\in2\mathbb Z$.
 Schur's lemma gives the asserted dimensions. The original Weyl
-reflection is represented by $\gamma(\pi/2)$. Definition 10.5
+reflection is represented by $\gamma(\pi/2)$. [Definition 10.5](https://doi.org/10.1090/S0894-0347-06-00530-3)
 therefore gives its action on the multiplicity as
 $e^{i(m_0-m)\pi/2}$. This scalar is $1$ when $m=m_0$ and $-1$
 for the other allowed weight in the same congruence class.

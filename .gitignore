@@ -1,4 +1,5 @@
 lean/.lake/
+lean/HarishChandra/.lake/
 lean/**/*.olean
 lean/**/*.ilean
 
@@ -13,6 +14,7 @@ references/
 .pytest_cache/
 /tmp/
 /lean/tmp/
+/.compact-work/
 /tmp-*.log
 /tmp-*.exit
 /tmp-*.lean

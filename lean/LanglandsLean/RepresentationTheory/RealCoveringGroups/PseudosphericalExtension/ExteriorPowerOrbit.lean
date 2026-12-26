@@ -1,16 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.ProjectiveOrbit
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Topology.Algebra.Module.Equiv
 
 /-!
 # Compact orbits in exterior powers

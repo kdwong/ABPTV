@@ -22,7 +22,6 @@ lean:
     - Langlands.RealCoveringGroups.exteriorTensor_fixed_compact_centralizer_iff
     - Langlands.RealCoveringGroups.exteriorPower_signedPermutation_basis
     - Langlands.RealCoveringGroups.exteriorTensor_signedPermutation_diagonal
-    - Langlands.RealCoveringGroups.exteriorTensor_normalizer_diagonal
 verification:
   statement: accepted
   proof: accepted
@@ -89,3 +88,5 @@ differences in every pair of exterior degrees. A nonzero fixed tensor
 has at least one nonzero coordinate. For equal subsets the degrees
 coincide. For complementary subsets the degrees sum to $|I|$, so the
 two half-dimension bounds force both to equal $|I|/2$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/exterior_tensor_sign_invariants.md) includes supplementary proofs for this entry.

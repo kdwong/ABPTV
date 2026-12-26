@@ -114,19 +114,6 @@ def doubleCoverPullbackContinuousMulEquivOfConj
   · change Continuous (fun x : P ↦ u⁻¹ * x.val.2 * (u⁻¹)⁻¹)
     exact (continuous_const.mul h₂).mul continuous_const
 
-/-- The pullback conjugation preserves the distinguished involution. -/
-theorem doubleCoverPullbackContinuousMulEquivOfConj_z
-    [TopologicalSpace H] [TopologicalSpace V] [IsTopologicalGroup V]
-    (u : V) (a : H ≃ₜ* H)
-    (ha : ∀ x, f (a x) = C.proj u * f x * (C.proj u)⁻¹) :
-    doubleCoverPullbackContinuousMulEquivOfConj C f u a ha (doubleCoverPullback C f).z =
-      (doubleCoverPullback C f).z := by
-  apply Subtype.ext
-  apply Prod.ext
-  · exact a.map_one
-  · change u * C.z * u⁻¹ = C.z
-    rw [← C.z_central u, mul_assoc, mul_inv_cancel, mul_one]
-
 section Topological
 
 variable [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace V]
@@ -134,45 +121,23 @@ variable [TopologicalSpace H] [TopologicalSpace G] [TopologicalSpace V]
 
 omit [TopologicalSpace G] [IsTopologicalGroup H] [IsTopologicalGroup G]
   [IsTopologicalGroup V] in
-/-- A section of the pullback gives a continuous lift of the factor map
-to the ambient cover.
+/-- A continuous homomorphism to the pullback induces a lift to the
+ambient cover. A preimage of the distinguished involution maps to the
+distinguished involution of the ambient cover.
 
 Blueprint: unitary_shimura.central_double_cover_definition
 -/
-theorem exists_coverLift_of_doubleCoverPullback_section
-    (s : H →* P) (hs : Continuous s)
-    (hproj : (doubleCoverPullback C f).proj.comp s = MonoidHom.id H) :
-    ∃ F : H →* V, Continuous F ∧ C.proj.comp F = f := by
+theorem exists_coverLift_of_doubleCoverPullback
+    {W : Type*} [Group W] [TopologicalSpace W] (p : W →* H)
+    (s : W →* P) (hs : Continuous s) (hproj : (doubleCoverPullback C f).proj.comp s = p) :
+    ∃ F : W →* V, Continuous F ∧ C.proj.comp F = f.comp p ∧
+      ∀ z, s z = (doubleCoverPullback C f).z → F z = C.z := by
   let t := doubleCoverPullbackToTotal C f
-  refine ⟨t.comp s, (continuous_snd.comp continuous_subtype_val).comp hs, ?_⟩
-  apply MonoidHom.ext
-  intro x
-  exact (DFunLike.congr_fun (doubleCoverPullback_commutes C f) (s x)).trans
-    (congrArg f (DFunLike.congr_fun hproj x))
-
-omit [TopologicalSpace G] [IsTopologicalGroup H] [IsTopologicalGroup G]
-  [IsTopologicalGroup V] in
-/-- An equivalence of the pullback with a prescribed double cover gives
-a continuous lift from that cover preserving the distinguished element.
-
-Blueprint: unitary_shimura.central_double_cover_definition
--/
-theorem exists_coverLift_of_doubleCoverPullback_equiv
-    {W : Type*} [Group W] [TopologicalSpace W] (D : AlgebraicDoubleCover H W)
-    (e : P ≃ₜ* W) (he : ∀ x, D.proj (e x) = (doubleCoverPullback C f).proj x)
-    (hz : e (doubleCoverPullback C f).z = D.z) :
-    ∃ F : W →* V, Continuous F ∧ C.proj.comp F = f.comp D.proj ∧ F D.z = C.z := by
-  let t := doubleCoverPullbackToTotal C f
-  refine ⟨t.comp e.symm.toMonoidHom, (continuous_snd.comp continuous_subtype_val).comp
-    e.symm.continuous, ?_, ?_⟩
-  · apply MonoidHom.ext
-    intro x
-    change C.proj (t (e.symm x)) = f (D.proj x)
-    rw [show C.proj (t (e.symm x)) = f ((doubleCoverPullback C f).proj (e.symm x)) from
-      DFunLike.congr_fun (doubleCoverPullback_commutes C f) (e.symm x),
-      ← he, e.apply_symm_apply]
-  · change t (e.symm D.z) = C.z
-    rw [← hz, e.symm_apply_apply]
+  refine ⟨t.comp s, (continuous_snd.comp continuous_subtype_val).comp hs, ?_, ?_⟩
+  · rw [← MonoidHom.comp_assoc, doubleCoverPullback_commutes, MonoidHom.comp_assoc, hproj]
+  · intro z hz
+    change t (s z) = C.z
+    rw [hz]
     rfl
 
 /-- The pullback along a continuous homomorphism is a topological

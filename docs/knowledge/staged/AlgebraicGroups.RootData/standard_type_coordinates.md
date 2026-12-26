@@ -11,6 +11,17 @@ uses:
   - root_data.f4_root_datum_coordinates
   - root_data.canonical_coordinate_root_form
   - root_data.classified_root_lengths
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.StandardTypeCoordinates
+  declarations:
+    - Langlands.RootData.exists_canonical_coordinates_of_hasCartanType_B
+    - Langlands.RootData.exists_canonical_coordinates_of_hasCartanType_C
+    - Langlands.RootData.exists_canonical_coordinates_of_hasCartanType_F4
+    - Langlands.RootData.exists_canonical_coordinates_of_hasCartanType_B_even
+    - Langlands.RootData.exists_canonical_coordinates_of_hasCartanType_B_odd
+    - Langlands.RootData.classified_component_root_geometry
 verification: {}
 ---
 
@@ -46,8 +57,6 @@ basis gives the stated root set. In each of the three root sets, the
 canonical invariant form makes the coordinate vectors orthogonal and
 of one common positive squared length, by the canonical coordinate-form
 proposition. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.
 
 **Corollary.** In type \(B_{2m}\), the coordinate basis may be indexed by
 \(\{1,\ldots,m\}\times\{1,2\}\). In type \(B_{2m+1}\), with

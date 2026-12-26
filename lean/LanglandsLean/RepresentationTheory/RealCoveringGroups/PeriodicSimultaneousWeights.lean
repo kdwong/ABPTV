@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.Algebra.Ring.Int.Parity
 
 /-! # Simultaneous weights of commuting periodic rotations -/
 
@@ -321,21 +319,5 @@ theorem periodic_halfTurnFixed_eq_iSup_boundedEvenWeights
     apply Module.End.mem_eigenspace_iff.mpr
     rw [periodWeight_halfTurn hV ρ hρ (γ i) (hs i) (h0 i) (hm i) v _ (Module.End.mem_eigenspace_iff.mp (hv i))]
     rcases m.property i with h | h | h <;> rw [h] <;> norm_num
-
-omit [Module ℝ V] [IsScalarTower ℝ ℂ V] in
-/-- Simultaneous eigenspaces indexed by distinct integer weight tuples are independent.
-
-Blueprint: unitary_shimura.periodic_simultaneous_weights
--/
-theorem iSupIndep_jointIntegerWeightSpaces (D : ι → Module.End ℂ V)
-    {κ : Type*} (m : κ → ι → ℤ) (hm : Function.Injective m) :
-    iSupIndep (fun a : κ ↦ ⨅ i, (D i).eigenspace (-Complex.I * (m a i : ℂ))) := by
-  have hinj : Function.Injective (fun a i ↦ -Complex.I * (m a i : ℂ)) := by
-    intro a b h
-    apply hm
-    funext i
-    have hi := congrFun h i
-    exact_mod_cast (mul_left_cancel₀ (neg_ne_zero.mpr Complex.I_ne_zero) hi)
-  exact (iSupIndep.iInf (fun i ↦ (D i).eigenspace) fun i ↦ (D i).eigenspaces_iSupIndep).comp hinj
 
 end Langlands.RealCoveringGroups

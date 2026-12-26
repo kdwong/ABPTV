@@ -1,14 +1,8 @@
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.UnipotentRadical
 import LanglandsLean.AlgebraicGeometry.RealPointsLinearRepresentation
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
-import Mathlib.Algebra.Lie.AdjointAction.Basic
-import TauCeti.Algebra.Lie.Basic
-
 
 /-!
 # Matrix coefficients of representations of unipotent groups
@@ -114,7 +108,6 @@ theorem exists_generalLinear_coefficientMatrix (G : Scheme) [G.Over S]
 
 end Langlands.RealCoveringGroups
 
-
 namespace Langlands.AlgebraicGeometry.Comodule
 
 variable {k A : Type*} [Field k] [Semiring A] [Bialgebra k A] {n : ℕ}
@@ -163,7 +156,6 @@ private theorem contraction_ofCoefficientMatrix_basis (M : Matrix (Fin n) (Fin n
   rw [matrixCoaction_basis]
   simp
 
-
 private theorem toMatrix_contraction_ofCoefficientMatrix (M : Matrix (Fin n) (Fin n) A)
     (hΔ : ∀ i j, (CoalgebraStruct.comul (R := k)) (M i j) =
       ∑ l, M i l ⊗ₜ[k] M l j)
@@ -177,8 +169,6 @@ private theorem toMatrix_contraction_ofCoefficientMatrix (M : Matrix (Fin n) (Fi
   rw [LinearMap.toMatrixAlgEquiv_apply, contraction_ofCoefficientMatrix_basis]
   simp [Pi.single_apply, Finset.sum_ite_eq]
 end Langlands.AlgebraicGeometry.Comodule
-
-
 
 open AlgebraicGeometry CategoryTheory Scheme Opposite TauCeti
 open Langlands.AlgebraicGeometry Langlands.ReductiveGroups
@@ -226,7 +216,7 @@ theorem isNilpotent_generalLinear_matrix_sub_one_map_of_unipotent
     by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
   rwa [heval] at hm
 
-private theorem matrix_pow_card_eq_zero_of_isNilpotent {n : ℕ}
+theorem matrix_pow_card_eq_zero_of_isNilpotent {n : ℕ}
     {M : Matrix (Fin n) (Fin n) ℝ} (hM : IsNilpotent M) : M ^ n = 0 := by
   have h := (Matrix.isNilpotent_charpoly_sub_pow_of_isNilpotent hM).eq_zero
   rw [sub_eq_zero, Fintype.card_fin] at h
@@ -290,20 +280,6 @@ theorem isNilpotent_generalLinear_matrix_sub_one_of_unipotent
   ⟨n, matrix_pow_eq_zero_of_forall_real_contractions _
     (isNilpotent_generalLinear_matrix_sub_one_map_of_unipotent G hU f B p)⟩
 
-/-- The image of each real point of a unipotent group has nilpotent
-matrix deviation from the identity.
-
-Blueprint: reductive_groups.unipotent_radical_definition
--/
-theorem isNilpotent_generalLinear_real_matrix_sub_one_of_unipotent
-    (G : Scheme) [G.Over S] [IsAlgebraicGroup G S]
-    (hU : IsUnipotentAlgebraicGroup ℝ G) {n : ℕ}
-    (f : Grp.mk (G.asOver S) ⟶ GeneralLinear.groupScheme ℝ n)
-    (p : points ℝ G ℝ) :
-    IsNilpotent ((generalLinearPointHom G n ℝ f p).val - 1) := by
-  simpa only [LinearMap.id_coe, Matrix.map_id] using
-    isNilpotent_generalLinear_matrix_sub_one_map_of_unipotent G hU f ℝ p LinearMap.id
-
 /-- The infinitesimal matrix of a dual-number point of a unipotent group
 is nilpotent in any algebraic matrix representation.
 
@@ -337,17 +313,8 @@ section LieDifferential
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
-attribute [local instance] LieRing.ofAssociativeRing
-local instance matrixRepresentationPointTopology (Y : Scheme) [Y.Over S]
-    [GrpObj (Y.asOver S)] : TopologicalSpace (points ℝ Y ℝ) := realPointsTopology Y
-local instance matrixRepresentationPointT2 (Y : Scheme) [Y.Over S]
-    [GrpObj (Y.asOver S)] [IsAffine Y] : T2Space (points ℝ Y ℝ) := realPoints_t2Space Y
-local instance matrixRepresentationPointChart (Y : Scheme) [Y.Over S]
-    [GrpObj (Y.asOver S)] [IsAffine Y] [Smooth (Y ↘ S)] :
-    ChartedSpace (Fin (realPointsDimension Y) → ℝ) (points ℝ Y ℝ) := realPointsChartedSpace Y
-local instance matrixRepresentationPointLieGroup (Y : Scheme) [Y.Over S]
-    [GrpObj (Y.asOver S)] [IsAffine Y] [Smooth (Y ↘ S)] :
-    LieGroup 𝓘(ℝ, Fin (realPointsDimension Y) → ℝ) ∞ (points ℝ Y ℝ) := realPoints_lieGroup Y
+attribute [local instance] LieRing.ofAssociativeRing realPointsTopology realPoints_t2Space
+  realPointsChartedSpace realPoints_lieGroup
 local instance matrixRepresentationComplete (n : ℕ) : CompleteSpace (Matrix (Fin n) (Fin n) ℝ) :=
   FiniteDimensional.complete ℝ _
 
@@ -408,67 +375,6 @@ theorem generalLinear_differential_eq_dualNumber_snd {n : ℕ}
     (hp.symm.trans (pointAlgHom_realTangent_coordinates G v a))
   exact hb.symm.trans ht.symm
 
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1000000 in
-/-- The differential image of a smooth unipotent algebraic group consists
-of adjoint-nilpotent elements in the Lie algebra of its smooth target.
-
-Blueprint: reductive_groups.unipotent_radical_definition
--/
-theorem isNilpotent_ad_of_unipotent_realPointDifferential
-    (H : Scheme) [H.Over S] [IsAlgebraicGroup H S] [IsAffine H] [Smooth (H ↘ S)]
-    (hU : Langlands.ReductiveGroups.IsUnipotentAlgebraicGroup ℝ H)
-    (f : H ⟶ G) [f.IsOver S] [IsMonHom (f.asOver S)]
-    (v : GroupLieAlgebra 𝓘(ℝ, Fin (realPointsDimension H) → ℝ) (points ℝ H ℝ)) :
-    IsNilpotent (LieAlgebra.ad ℝ (GroupLieAlgebra IG (points ℝ G ℝ))
-      (LieGroups.homLieHom (realPointsMap f) (contMDiff_realPointsMap H f) v)) := by
-  obtain ⟨n, j, hj⟩ := exists_closedImmersion_generalLinear (k := ℝ) G
-  let : IsClosedImmersion j.hom.hom.left := hj
-  let r := generalLinearRealPointHom G n j
-  have hr : ContMDiff IG 𝓘(ℝ, Mat n) ∞ r := TauCeti.Lie.contMDiff_of_continuous_monoidHom r
-    (continuous_generalLinearRealPointHom G n j)
-  let q := (realPointsMap f : points ℝ H ℝ →* points ℝ G ℝ)
-  have hq := contMDiff_realPointsMap H f
-  let u : Grp.mk (H.asOver S) ⟶ GeneralLinear.groupScheme ℝ n := Grp.homMk (f.asOver S) ≫ j
-  let s := generalLinearRealPointHom H n u
-  have hs : s = r.comp q := by
-    apply MonoidHom.ext
-    intro p
-    change GeneralLinear.schemePointsMulEquiv n ℝ (p ≫ u.hom.hom) =
-      GeneralLinear.schemePointsMulEquiv n ℝ ((p ≫ f.asOver S) ≫ j.hom.hom)
-    simp only [u, Grp.comp_hom_hom, Grp.homMk_hom_hom, Category.assoc]
-  have hsmooth : ContMDiff 𝓘(ℝ, Fin (realPointsDimension H) → ℝ) 𝓘(ℝ, Mat n) ∞ s := by
-    rw [hs]
-    exact hr.comp hq
-  let ρ := (LieGroups.unitsLieAlgebraEquiv (A := Mat n)).toLieHom.comp (LieGroups.homLieHom r hr)
-  have hri : Function.Injective r := injective_generalLinearRealPointHom G n j
-  let : Finite r.ker := by
-    rw [r.ker_eq_bot_iff.mpr hri]
-    infer_instance
-  have hinj : Function.Injective ρ := (LieGroups.unitsLieAlgebraEquiv (A := Mat n)).injective.comp
-    (injective_mfderiv_of_finite_ker r hr)
-  let x := LieGroups.homLieHom q hq v
-  have hn : IsNilpotent (ρ x) := by
-    have hm := isNilpotent_generalLinear_dualNumber_matrix_snd_of_unipotent H hU u
-      (realPointTangent H (1 : points ℝ H ℝ) v).val
-    rw [← generalLinear_differential_eq_dualNumber_snd H u hsmooth v] at hm
-    have hcomp : LieGroups.homLieHom s hsmooth =
-        (LieGroups.homLieHom r hr).comp (LieGroups.homLieHom q hq) := by
-      have hcongr (a b : points ℝ H ℝ →* (Mat n)ˣ)
-          (ha : ContMDiff 𝓘(ℝ, Fin (realPointsDimension H) → ℝ) 𝓘(ℝ, Mat n) ∞ a)
-          (hb : ContMDiff 𝓘(ℝ, Fin (realPointsDimension H) → ℝ) 𝓘(ℝ, Mat n) ∞ b)
-          (hab : a = b) : LieGroups.homLieHom a ha = LieGroups.homLieHom b hb := by
-        subst b
-        rfl
-      exact (hcongr s (r.comp q) hsmooth (hr.comp hq) hs).trans
-        (LieGroups.homLieHom_comp q r hq hr)
-    rw [hcomp] at hm
-    exact hm
-  obtain ⟨d, hd⟩ := LieAlgebra.ad_nilpotent_of_nilpotent (R := ℝ) hn
-  refine ⟨d, LinearMap.ext fun y ↦ hinj ?_⟩
-  change ρ (((LieAlgebra.ad ℝ _ x) ^ d) y) = ρ 0
-  rw [ρ.map_ad_pow, hd, LinearMap.zero_apply, map_zero]
 end LieDifferential
 
 end Langlands.RealCoveringGroups

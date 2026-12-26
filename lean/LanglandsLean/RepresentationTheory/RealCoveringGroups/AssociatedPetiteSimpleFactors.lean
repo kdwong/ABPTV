@@ -30,23 +30,29 @@ local notation "iM" => Subgroup.inclusion (inf_le_right : A ⊓ K ≤ K)
 local notation "iN" => Subgroup.inclusion (inf_le_left : K ⊓ Subgroup.normalizer A ≤ K)
 local notation "M" => CompactMultiplicity A K (μ₀.comp iM) μ
 
+section
+
+variable (hV : Module.Finite ℂ V) (hμ : IsSmoothFiniteRepresentation (I := I) hV μ)
+  (hW : Module.Finite ℂ W) (hμ₀ : IsSmoothFiniteRepresentation (I := I) hW μ₀)
+  (r : ℝ → K) (hr : ContMDiff 𝓘(ℝ, ℝ) I ∞ r) (h0 : r 0 = 1)
+  (hadd : ∀ s t, r (s + t) = r s * r t) (h4 : r (4 * Real.pi) = 1)
+  (hπ : (r Real.pi : G) ∈ A)
+  (hlevel : ∀ z, (imaginaryFiniteRepresentationDifferential hV μ hμ
+    (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 2)
+  (hlevel₀ : ∀ z, (imaginaryFiniteRepresentationDifferential hW μ₀ hμ₀
+    (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
+  (κ : ℝ)
+  (hTwo : (κ = 0 ∧ r (2 * Real.pi) = 1) ∨
+    (κ = 1 / 2 ∧ ∀ w : W, μ₀ (r (2 * Real.pi)) w = -w))
+  (n : ↥(K ⊓ Subgroup.normalizer A))
+  (hn : Subgroup.inclusion (inf_le_left : K ⊓ Subgroup.normalizer A ≤ K) n = r (Real.pi / 2))
+
+include hr hadd h4 hπ hlevel hlevel₀ hTwo hn
+
 set_option backward.isDefEq.respectTransparency false in
-/-- The original simple factor in the associated-root coordinate is the
-normalized reflection factor for every nonnegative real parameter. -/
+/-- At a point of continuity, substitution of the associated-root parameter
+gives the normalized reflection factor. -/
 theorem associated_compact_petite_simple_intertwiner
-    (hV : Module.Finite ℂ V) (hμ : IsSmoothFiniteRepresentation (I := I) hV μ)
-    (hW : Module.Finite ℂ W) (hμ₀ : IsSmoothFiniteRepresentation (I := I) hW μ₀)
-    (r : ℝ → K) (hr : ContMDiff 𝓘(ℝ, ℝ) I ∞ r) (h0 : r 0 = 1)
-    (hadd : ∀ s t, r (s + t) = r s * r t) (h4 : r (4 * Real.pi) = 1)
-    (hπ : (r Real.pi : G) ∈ A)
-    (hlevel : ∀ z, (imaginaryFiniteRepresentationDifferential hV μ hμ
-      (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 2)
-    (hlevel₀ : ∀ z, (imaginaryFiniteRepresentationDifferential hW μ₀ hμ₀
-      (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
-    (κ : ℝ)
-    (hTwo : (κ = 0 ∧ r (2 * Real.pi) = 1) ∨
-      (κ = 1 / 2 ∧ ∀ w : W, μ₀ (r (2 * Real.pi)) w = -w))
-    (n : ↥(K ⊓ Subgroup.normalizer A)) (hn : iN n = r (Real.pi / 2))
     (S : ℂ → Module.End ℂ M)
     (hmer : ∀ φ v, MeromorphicOn (fun z ↦ (S z φ) v) univ)
     (hreal : ∀ (s : ℝ), 0 < s → ∀ φ v, (S (s : ℂ) φ) v =
@@ -72,29 +78,14 @@ theorem associated_compact_petite_simple_intertwiner
       (hcont _ (by simpa only [hscale] using hden))
   simpa only [hscale] using h
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The original simple factor in the associated-root coordinate is the
 normalized reflection factor for every nonnegative real parameter. -/
 theorem associated_compact_petite_simple_intertwiner_ordinary
-    (hV : Module.Finite ℂ V) (hμ : IsSmoothFiniteRepresentation (I := I) hV μ)
-    (hW : Module.Finite ℂ W) (hμ₀ : IsSmoothFiniteRepresentation (I := I) hW μ₀)
-    (r : ℝ → K) (hr : ContMDiff 𝓘(ℝ, ℝ) I ∞ r) (h0 : r 0 = 1)
-    (hadd : ∀ s t, r (s + t) = r s * r t) (h4 : r (4 * Real.pi) = 1)
-    (hπ : (r Real.pi : G) ∈ A)
-    (hlevel : ∀ z, (imaginaryFiniteRepresentationDifferential hV μ hμ
-      (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 2)
-    (hlevel₀ : ∀ z, (imaginaryFiniteRepresentationDifferential hW μ₀ hμ₀
-      (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
-    (κ : ℝ)
-    (hTwo : (κ = 0 ∧ r (2 * Real.pi) = 1) ∨
-      (κ = 1 / 2 ∧ ∀ w : W, μ₀ (r (2 * Real.pi)) w = -w))
-    (n : ↥(K ⊓ Subgroup.normalizer A)) (hn : iN n = r (Real.pi / 2))
     (S : ℂ → Module.End ℂ M)
     (hmer : ∀ φ v, MeromorphicOn (fun z ↦ (S z φ) v) univ)
     (hreal : ∀ (s : ℝ), 0 < s → ∀ φ v, (S (s : ℂ) φ) v =
-      rankOneMultiplicityIntegral r μ μ₀ κ s φ.toLinearMap v)
- :
+      rankOneMultiplicityIntegral r μ μ₀ κ s φ.toLinearMap v) :
     ∀ s : ℝ, 0 ≤ s → ∀ φ v,
       toMeromorphicNFAt (fun z ↦ (S z φ) v)
         (((1 - κ) * s : ℝ) : ℂ) (((1 - κ) * s : ℝ) : ℂ) =
@@ -132,29 +123,15 @@ theorem associated_compact_petite_simple_intertwiner_ordinary
   simpa only [hscale] using hh.eq_of_nhds
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The original simple factor in the associated-root coordinate is the
-normalized reflection factor for every nonnegative real parameter. -/
+/-- Restriction of the inducing type along the given extension identifies
+the two ordinary values of the normalized reflection factor. -/
 theorem associated_compact_petite_simple_intertwiner_ordinary_of_extension
-    (hV : Module.Finite ℂ V) (hμ : IsSmoothFiniteRepresentation (I := I) hV μ)
-    (hW : Module.Finite ℂ W) (hμ₀ : IsSmoothFiniteRepresentation (I := I) hW μ₀)
-    (r : ℝ → K) (hr : ContMDiff 𝓘(ℝ, ℝ) I ∞ r) (h0 : r 0 = 1)
-    (hadd : ∀ s t, r (s + t) = r s * r t) (h4 : r (4 * Real.pi) = 1)
-    (hπ : (r Real.pi : G) ∈ A)
-    (hlevel : ∀ z, (imaginaryFiniteRepresentationDifferential hV μ hμ
-      (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 2)
-    (hlevel₀ : ∀ z, (imaginaryFiniteRepresentationDifferential hW μ₀ hμ₀
-      (rootCompactGenerator (I := I) r h0)).HasEigenvalue z → ‖z‖ ≤ 1 / 2)
-    (κ : ℝ)
-    (hTwo : (κ = 0 ∧ r (2 * Real.pi) = 1) ∨
-      (κ = 1 / 2 ∧ ∀ w : W, μ₀ (r (2 * Real.pi)) w = -w))
-    (n : ↥(K ⊓ Subgroup.normalizer A)) (hn : iN n = r (Real.pi / 2))
     (δ : Representation ℂ ↥(A ⊓ K) W)
     (hδ : μ₀.comp (Subgroup.inclusion (inf_le_right : A ⊓ K ≤ K)) = δ)
     (S : ℂ → Module.End ℂ (CompactMultiplicity A K δ μ))
     (hmer : ∀ φ v, MeromorphicOn (fun z ↦ (S z φ) v) univ)
     (hreal : ∀ (s : ℝ), 0 < s → ∀ φ v, (S (s : ℂ) φ) v =
-      rankOneMultiplicityIntegral r μ μ₀ κ s φ.toLinearMap v)
- :
+      rankOneMultiplicityIntegral r μ μ₀ κ s φ.toLinearMap v) :
     ∀ s : ℝ, 0 ≤ s → ∀ φ v,
       toMeromorphicNFAt (fun z ↦ (S z φ) v)
         (((1 - κ) * s : ℝ) : ℂ) (((1 - κ) * s : ℝ) : ℂ) =
@@ -162,40 +139,9 @@ theorem associated_compact_petite_simple_intertwiner_ordinary_of_extension
         (compactMultiplicityRepresentation (μ := μ) (μ₀ := μ₀) hδ
           (QuotientGroup.mk n)) (s : ℂ) φ) v := by
   subst δ
-  have hκ : κ = 0 ∨ κ = 1 / 2 := hTwo.imp And.left And.left
-  have hne : ((1 - κ : ℝ) : ℂ) ≠ 0 := by
-    rcases hκ with h | h <;> rw [h] <;> norm_num
-  intro s hs
-  have hscale : ((((1 - κ) * s : ℝ) : ℂ) / ((1 - κ : ℝ) : ℂ)) = (s : ℂ) := by
-    rw [Complex.ofReal_mul]
-    exact mul_div_cancel_left₀ _ hne
-  have hden : 1 + (s : ℂ) ≠ 0 := by
-    exact_mod_cast (show (1 : ℝ) + s ≠ 0 by linarith)
-  intro φ v
-  let Q := compactMultiplicityRepresentation (μ := μ) (μ₀ := μ₀) rfl
-    (QuotientGroup.mk n)
-  have hevent := (compact_petite_simple_intertwiner A K μ μ₀ hV hμ hW hμ₀
-    r hr h0 hadd h4 hπ hlevel hlevel₀ κ hTwo n hn S hmer hreal).1
-      φ v (((1 - κ) * s : ℝ) : ℂ)
-  have hp : AnalyticAt ℂ (fun z : ℂ ↦ z / ((1 - κ : ℝ) : ℂ))
-      (((1 - κ) * s : ℝ) : ℂ) := analyticAt_id.div_const
-  have hregular : AnalyticAt ℂ
-      (fun z : ℂ ↦ (normalizedWeylFactor Q (z / ((1 - κ : ℝ) : ℂ)) φ) v)
-      (((1 - κ) * s : ℝ) : ℂ) := by
-    change AnalyticAt ℂ (fun z : ℂ ↦ (1 + z / ((1 - κ : ℝ) : ℂ))⁻¹ •
-      (φ v + (z / ((1 - κ : ℝ) : ℂ)) • (Q φ) v)) _
-    exact ((analyticAt_const.add hp).inv (by
-      change 1 + ((((1 - κ) * s : ℝ) : ℂ) / ((1 - κ : ℝ) : ℂ)) ≠ 0
-      simpa only [hscale] using hden)).smul
-      (analyticAt_const.add (hp.smul analyticAt_const))
-  have hh := toMeromorphicNFAt_eventuallyEq_nhds_congr hevent
-  rw [toMeromorphicNFAt_eq_self.mpr hregular.meromorphicNFAt] at hh
-  simpa only [hscale] using hh.eq_of_nhds
+  exact associated_compact_petite_simple_intertwiner_ordinary A K μ μ₀ hV hμ hW hμ₀
+    r hr h0 hadd h4 hπ hlevel hlevel₀ κ hTwo n hn S hmer hreal
+
+end
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner
-
-#print axioms Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary
-
-#print axioms Langlands.RealCoveringGroups.associated_compact_petite_simple_intertwiner_ordinary_of_extension

@@ -21,41 +21,29 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEndpointWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneMultiplicityScalars
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneScalarContinuation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneMultiplicityContinuation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneScalarFormula
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteWeights
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneDifferentialWeights
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRankOneWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneMultiplicityRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPseudosphericalRankOneIntegral
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteMultiplicityScalars
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealRankOneIntegral
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteMultiplicityScalars
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesRankOneEvaluation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRankOneWeights
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteOrdinaryScalars
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealRankOneVectorKernels
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealRankOneKernelDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealRankOneLieIntertwining
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealCoveringRankOneLieIntertwining
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneMultiplicityScalars
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRankOneMultiplicityFamily
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRankOneAbsoluteScalars
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalStandardRankOneFamily
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneForbiddenWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneScalarFamily
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneFrobenius
   declarations:
   - Langlands.RealCoveringGroups.rankOneScalarProduct
-  - Langlands.RealCoveringGroups.rankOneScalarProduct_reverse
-  - Langlands.RealCoveringGroups.eq_rankOneScalarProduct_of_recurrence
-  - Langlands.RealCoveringGroups.rankOneScalarProduct_rational
-  - Langlands.RealCoveringGroups.rankOneScalarProduct_initial_values
   - Langlands.RealCoveringGroups.centeredSineKernelMoment
   - Langlands.RealCoveringGroups.centeredSineKernelMoment_neg
   - Langlands.RealCoveringGroups.centeredSineKernelMoment_re_pos
   - Langlands.RealCoveringGroups.realSineKernelFourierMoment_outward
-  - Langlands.RealCoveringGroups.realSineKernelFourierMoment_normalized
   - Langlands.RealCoveringGroups.realSineKernelFourierMoment_negative_outward
-  - Langlands.RealCoveringGroups.rankOne_fourier_three_families
   - Langlands.RealCoveringGroups.rotation_weight_of_pseudospherical_endpoint
   - Langlands.RealCoveringGroups.intertwiner_rotation_weight_of_endpoint
   - Langlands.RealCoveringGroups.rankOneMultiplicityIntegral
@@ -65,16 +53,11 @@ lean:
   - Langlands.RealCoveringGroups.rankOneMultiplicityIntegral_equivariant_weight_pair
   - Langlands.RealCoveringGroups.rankOneScalarProduct_meromorphic
   - Langlands.RealCoveringGroups.meromorphic_eventuallyEq_of_positive_real
-  - Langlands.RealCoveringGroups.meromorphic_eq_of_positive_real
-  - Langlands.RealCoveringGroups.exists_meromorphic_rankOne_fourier_ratio
-  - Langlands.RealCoveringGroups.exists_meromorphic_rankOneMultiplicityIntegral
-  - Langlands.RealCoveringGroups.rankOneScalarProduct_descending
   - Langlands.RealCoveringGroups.continuousAt_rankOneScalarProduct
   - Langlands.RealCoveringGroups.rotationWeightSpace
   - Langlands.RealCoveringGroups.absoluteRotationWeightSpace
   - Langlands.RealCoveringGroups.absoluteRotationWeightSubrepresentation
   - Langlands.RealCoveringGroups.rotationWeightSpace_eq_eigenspace
-  - Langlands.RealCoveringGroups.absoluteRotationWeightSpace_eq_eigenspaces
   - Langlands.RealCoveringGroups.exists_intertwiningMap_extension
   - Langlands.RealCoveringGroups.exists_normalized_real_pseudospherical_rankOne_integral
   - Langlands.RealCoveringGroups.normalized_rankOne_absoluteWeight_integral
@@ -82,22 +65,17 @@ lean:
   - Langlands.RealCoveringGroups.exists_original_normalized_real_rankOne_compact_integral
   - Langlands.RealCoveringGroups.normalizedPrincipalSeries_rankOne_integral_evaluation
   - Langlands.RealCoveringGroups.exists_pseudospherical_rankOne_minimal_weights
-  - Langlands.RealCoveringGroups.normalized_rankOne_absoluteWeight_ordinary_value
   - Langlands.RealCoveringGroups.realSineKernel_cartan_and_root_integrals_vector
   - Langlands.RealCoveringGroups.normalizedPrincipalSeries_realSineKernel_cartan_and_upper_of_rotationAdjoint
   - Langlands.RealCoveringGroups.realSineKernel_intertwines_lieAction_of_borel_decomposition
   - Langlands.RealCoveringGroups.covering_real_rankOne_integral_intertwines_lieAction
   - Langlands.RealCoveringGroups.normalizedPrincipalSeries_rankOne_absoluteWeight_scalar
-  - Langlands.RealCoveringGroups.normalizedPrincipalSeries_rankOne_meromorphic_scalar
   - Langlands.RealCoveringGroups.IsNormalizedRankOneMultiplicityFamily
   - Langlands.RealCoveringGroups.normalizedRankOneFamily_absoluteWeight_meromorphic_formula
   - Langlands.RealCoveringGroups.normalizedRankOneFamily_absoluteWeight_ordinary_formula
-  - Langlands.RealCoveringGroups.normalizedStandardRankOne_absoluteWeight_scalar_formula
   - Langlands.RealCoveringGroups.isNormalizedRankOneMultiplicityFamily_of_original_integrals
   - Langlands.RealCoveringGroups.intertwiner_rotationWeight_eq_zero_of_forbidden_weight
-  - Langlands.RealCoveringGroups.subsingleton_absoluteRotationMultiplicity_of_forbidden_weight
   - Langlands.RealCoveringGroups.exists_original_rankOne_intertwiner_and_scalar_continuation
-  - Langlands.RealCoveringGroups.exists_normalizedPrincipalSeries_frobenius_representative
 verification:
   alignment: aligned
 source:
@@ -320,3 +298,7 @@ characters. If neither congruence $k\in\kappa+2\mathbb Z$ nor
 $k\in-\kappa+2\mathbb Z$ holds, the actual absolute-weight multiplicity
 space is zero. This accounts for all excluded half-integral weights.
 This completes the proof.
+
+The earlier Lean edition contains supporting arguments in [`OriginalRankOneFrobenius.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalRankOneFrobenius.lean#L24).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/normalized_rank_one_scalars.md) includes supplementary proofs for this entry.

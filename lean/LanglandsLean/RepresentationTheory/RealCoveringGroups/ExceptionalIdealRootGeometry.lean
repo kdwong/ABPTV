@@ -1,14 +1,10 @@
-import LanglandsLean.AlgebraicGroups.RootData.StrongOrthogonality
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveredImaginaryCorootConjugacy
-import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 
 /-!
 # Intrinsic exceptional ideal root geometry
 
 Home node: unitary_shimura.exceptional_ideal_root_geometry.
 The pure root calculations retain the original real Lie algebra.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedRootEquiv
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanRootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInducingParameterWeylAction
 

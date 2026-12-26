@@ -1,6 +1,5 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Topology.Algebra.Group.Pointwise
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
 /-!
@@ -185,70 +184,5 @@ theorem exists_diffeomorph_subgroup_mul_of_tangent_sum_of_meets_components
     (LinearMap.range_eq_top_of_surjective df.toLinearMap hd.2)
   exact TauCeti.isLocalDiffeomorphAt_of_mfderiv_eq hf.contMDiffOn isOpen_univ (Set.mem_univ _)
     BoundarylessManifold.isInteriorPoint (by simp) (show e.toContinuousLinearMap = df from rfl)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The product of a closed subgroup and a compact subgroup with trivial
-intersection gives unique factors if it contains a neighborhood of the identity.
-
-Blueprint: unitary_shimura.smooth_cover_product_factors
--/
-theorem bijective_subgroup_mul_of_mem_nhds_one
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [PreconnectedSpace G] (S K : Subgroup G)
-    (hS : IsClosed (S : Set G)) (hK : IsCompact (K : Set G)) (hd : Disjoint S K)
-    (hlocal : (S : Set G) * (K : Set G) ∈ 𝓝 (1 : G)) :
-    Function.Bijective (fun p : S × K ↦ (p.1 : G) * (p.2 : G)) :=
-  bijective_subgroup_mul_of_mem_nhds_one_of_meets_components S K hS hK hd
-    (fun g ↦ ⟨1, by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial⟩) hlocal
-
-set_option backward.isDefEq.respectTransparency false in
-/-- If multiplication of complementary closed and compact subgroups is a
-local diffeomorphism at the identity, it is a global diffeomorphism.
-
-Blueprint: unitary_shimura.smooth_cover_product_factors
--/
-theorem exists_diffeomorph_subgroup_mul_of_localDiffeomorphAt
-    {G EG HG ES HS EK HK : Type*} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [PreconnectedSpace G]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [TopologicalSpace HG]
-    {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G] [LieGroup IG ∞ G]
-    (S K : Subgroup G) [NormedAddCommGroup ES] [NormedSpace ℝ ES] [TopologicalSpace HS]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
-    {IS : ModelWithCorners ℝ ES HS} {IK : ModelWithCorners ℝ EK HK}
-    [ChartedSpace HS S] [LieGroup IS ∞ S] [ChartedSpace HK K] [LieGroup IK ∞ K]
-    (hs : ContMDiff IS IG ∞ (S.subtype : S → G)) (hk : ContMDiff IK IG ∞ (K.subtype : K → G))
-    (hS : IsClosed (S : Set G)) (hK : IsCompact (K : Set G)) (hd : Disjoint S K)
-    (hlocal : IsLocalDiffeomorphAt (IS.prod IK) IG ∞
-      (fun p : S × K ↦ (p.1 : G) * (p.2 : G)) (1, 1)) :
-    ∃ e : Diffeomorph (IS.prod IK) IG (S × K) G ∞,
-      ∀ p, e p = (p.1 : G) * (p.2 : G) :=
-  exists_diffeomorph_subgroup_mul_of_localDiffeomorphAt_of_meets_components S K hs hk hS hK hd
-    (fun g ↦ ⟨1, by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial⟩) hlocal
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A bijective sum of the two inclusion differentials at the identity
-gives a global multiplication diffeomorphism.
-
-Blueprint: unitary_shimura.smooth_cover_product_factors
--/
-theorem exists_diffeomorph_subgroup_mul_of_tangent_sum
-    {G EG HG ES HS EK HK : Type*} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [PreconnectedSpace G]
-    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG] [TopologicalSpace HG]
-    {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G] [LieGroup IG ∞ G]
-    (S K : Subgroup G)
-    [NormedAddCommGroup ES] [NormedSpace ℝ ES] [CompleteSpace ES] [TopologicalSpace HS]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [CompleteSpace EK] [TopologicalSpace HK]
-    {IS : ModelWithCorners ℝ ES HS} {IK : ModelWithCorners ℝ EK HK}
-    [ChartedSpace HS S] [LieGroup IS ∞ S] [BoundarylessManifold IS S]
-    [ChartedSpace HK K] [LieGroup IK ∞ K] [BoundarylessManifold IK K]
-    (hs : ContMDiff IS IG ∞ (S.subtype : S → G)) (hk : ContMDiff IK IG ∞ (K.subtype : K → G))
-    (hS : IsClosed (S : Set G)) (hK : IsCompact (K : Set G)) (hd : Disjoint S K)
-    (hsum : Function.Bijective
-      ((mfderiv IS IG (S.subtype : S → G) 1).coprod (mfderiv IK IG (K.subtype : K → G) 1))) :
-    ∃ e : Diffeomorph (IS.prod IK) IG (S × K) G ∞,
-      ∀ p, e p = (p.1 : G) * (p.2 : G) :=
-  exists_diffeomorph_subgroup_mul_of_tangent_sum_of_meets_components S K hs hk hS hK hd
-    (fun g ↦ ⟨1, by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial⟩) hsum
 
 end Langlands.RealCoveringGroups

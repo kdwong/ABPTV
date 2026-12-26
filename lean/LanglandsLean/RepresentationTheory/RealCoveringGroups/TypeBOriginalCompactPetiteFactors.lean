@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCompactProductTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizedProductDichotomy
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
 
 /-! The petite factor dichotomy for the representation of the original compact group. -/
 
@@ -18,13 +17,7 @@ attribute [local instance] LieRing.ofAssociativeRing
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 open scoped SpecialOrthogonalCayley
 
-local instance originalPetiteFactorsRealModule (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    Module ℝ T := Module.restrictScalars ℝ ℂ T
-local instance originalPetiteFactorsScalarTower (T : Type*) [AddCommGroup T] [Module ℂ T] :
-    IsScalarTower ℝ ℂ T := IsScalarTower.restrictScalars ℝ ℂ T
-local instance originalPetiteFactorsTensorGroup (V W : Type*)
-    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] :
-    AddCommGroup (V ⊗[ℂ] W) := TensorProduct.addCommGroup
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 /-- Exclusion of the eigenvalue minus one at the actual short endpoint implies
 that this endpoint acts trivially. Its order two follows from the compact
@@ -69,8 +62,7 @@ local notation "Iᵣ" => 𝓘(ℝ, ↥Sᵣ)
 local notation "𝔤" => GroupLieAlgebra IG G
 local notation "M₀" => Matrix (J₀ ⊕ Jᵣ) (J₀ ⊕ Jᵣ) ℝ
 
-local instance originalPetiteFactorsTangentFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 local instance (priority := 2000) originalPetiteFactorsMatrixTopology : TopologicalSpace M₀ :=
   let N : NormedAddCommGroup M₀ := inferInstance
   N.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace

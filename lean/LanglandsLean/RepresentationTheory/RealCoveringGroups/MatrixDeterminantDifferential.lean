@@ -3,10 +3,6 @@ import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Topology.Instances.Matrix
 
 /-!
 # The differential of the original determinant
@@ -64,15 +60,6 @@ theorem hasFDerivAt_det_one_of_rclike :
   exact (D.hasFDerivAt _).comp _ toRows.hasFDerivAt
 
 end
-
-/-- The original complex determinant is smooth in the matrix entries.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem contDiff_matrix_det : ContDiff ℂ ∞ (Matrix.det : Matrix n n ℂ → ℂ) := by
-  let toRows : Matrix n n ℂ →L[ℂ] (n → n → ℂ) :=
-    (LinearMap.id : Matrix n n ℂ →ₗ[ℂ] (n → n → ℂ)).toContinuousLinearMap
-  exact (continuousRowDeterminant (n := n) (𝕜 := ℂ)).contDiff.comp toRows.contDiff
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The differential at the identity of the original determinant is the

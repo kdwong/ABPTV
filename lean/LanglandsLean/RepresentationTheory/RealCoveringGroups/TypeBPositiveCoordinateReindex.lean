@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalRe
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAConsecutivePairing
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DoubleCoverBaseEquivalence
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Topology.Covering.Basic
 
 /-! The positive compact factor in the original and finite ordinal coordinates. -/
 
@@ -23,39 +21,6 @@ variable {J K : Type*} [Fintype J] [DecidableEq J] [Fintype K] [DecidableEq K]
     (A : Matrix.specialOrthogonalGroup J ℝ) :
     (specialOrthogonalReindex e A).val = Matrix.reindex e e A.val := rfl
 
-/-- The compact plane rotation is carried to the same oriented plane in
-the relabelled orthonormal basis, with its parameter unchanged. -/
-theorem specialOrthogonalCoordinateReindex_plane
-    {B : Type*} [Fintype B] [DecidableEq B]
-    (e : J ≃ K) (p : (Fin 2 ⊕ B) ≃ J) (t : ℝ) :
-    specialOrthogonalReindex e (typeACompactPlaneRotation p t) =
-      typeACompactPlaneRotation (p.trans e) t := by
-  apply Subtype.ext
-  rw [specialOrthogonalCoordinateReindex_val, typeACompactPlaneRotation_matrix,
-    typeACompactPlaneRotation_matrix]
-  rfl
-
-private theorem compactPlaneRotation_matrix_formula
-    {B : Type*} [Fintype B] [DecidableEq B] (p : (Fin 2 ⊕ B) ≃ J) (t : ℝ) :
-    (typeACompactPlaneRotation p t).val =
-      1 + (Real.cos t - 1) •
-        (Matrix.single (p (.inl 0)) (p (.inl 0)) 1 +
-          Matrix.single (p (.inl 1)) (p (.inl 1)) 1) +
-        Real.sin t •
-          (Matrix.single (p (.inl 0)) (p (.inl 1)) 1 -
-            Matrix.single (p (.inl 1)) (p (.inl 0)) 1) := by
-  rw [typeACompactPlaneRotation_matrix]
-  ext i j
-  obtain ⟨i, rfl⟩ := p.surjective i
-  obtain ⟨j, rfl⟩ := p.surjective j
-  simp only [Matrix.submatrix_apply, Equiv.symm_apply_apply, Matrix.add_apply, Matrix.sub_apply,
-    Matrix.smul_apply, smul_eq_mul, Matrix.one_apply, Matrix.single_apply, p.injective.eq_iff]
-  rcases i with i | i <;> rcases j with j | j
-  · fin_cases i <;> fin_cases j <;> simp [sl2Rotation]
-  · fin_cases i <;> simp
-  · fin_cases j <;> simp
-  · simp [Matrix.one_apply]
-
 /-- The curve depends only on its two ordered plane coordinates, not on
 the choice or labelling of the complementary coordinates. -/
 theorem typeACompactPlaneRotation_eq_of_ordered_entries
@@ -64,7 +29,7 @@ theorem typeACompactPlaneRotation_eq_of_ordered_entries
     (h0 : p (.inl 0) = q (.inl 0)) (h1 : p (.inl 1) = q (.inl 1)) (t : ℝ) :
     typeACompactPlaneRotation p t = typeACompactPlaneRotation q t := by
   apply Subtype.ext
-  rw [compactPlaneRotation_matrix_formula, compactPlaneRotation_matrix_formula, h0, h1]
+  rw [typeACompactPlaneRotation_matrix_add, typeACompactPlaneRotation_matrix_add, h0, h1]
 
 /-- An arbitrary complementary index set can be replaced by the fixed finite
 ordinal complement without changing the full rotation curve. -/
@@ -101,12 +66,5 @@ theorem typeBPositiveCoordinateCover_isCoveringMap {n : ℕ} {L : Type*}
       L → Matrix.specialOrthogonalGroup (Fin (n + 2)) ℝ) :=
   hpL.homeomorph_comp
     (specialOrthogonalReindex (typeBPositiveCoordinateEquiv n)).toHomeomorph
-
-/-- Genuineness is unchanged by the positive coordinate comparison. -/
-theorem typeBPositiveCoordinateCover_isGenuine_iff {n : ℕ} {L V : Type*}
-    [Group L] [AddCommGroup V] [Module ℂ V]
-    (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Unit ⊕ Fin (n + 1)) ℝ) L)
-    (ρ : Representation ℂ L V) :
-    (typeBPositiveCoordinateCover CL).IsGenuine ρ ↔ CL.IsGenuine ρ := Iff.rfl
 
 end Langlands.RealCoveringGroups

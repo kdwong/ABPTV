@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteComponentVectorCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
 # Finitely many components from the original connected inducing kernel

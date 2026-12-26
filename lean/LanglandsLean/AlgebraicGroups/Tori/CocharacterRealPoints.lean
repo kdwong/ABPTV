@@ -6,9 +6,8 @@ import Mathlib.Order.Interval.Set.Infinite
 /-!
 # Algebraic cocharacters and positive real points
 
-The source is the project's existing multiplicative group scheme. A real
-unit determines its actual scheme point by the spectrum of Laurent
-evaluation. Morphisms from this scheme to any affine scheme are determined
+The spectrum of Laurent evaluation at a unit of a commutative real
+algebra defines a point of the multiplicative group. Morphisms from this scheme to any affine scheme are determined
 by their values on positive real units. The proof uses global regular
 functions and the finite-root theorem for a nonzero polynomial.
 
@@ -32,7 +31,11 @@ open scoped CategoryTheory.MonObj
 
 namespace Langlands.Tori
 
-private theorem laurent_eq_zero_of_eval_pos (p : LaurentPolynomial ℝ)
+/-- A Laurent polynomial is zero if its value at every positive real unit is zero.
+
+Blueprint: tori.cocharacter_real_points
+-/
+theorem laurentPolynomial_eq_zero_of_eval_pos (p : LaurentPolynomial ℝ)
     (h : ∀ x : ℝˣ, 0 < (x : ℝ) → LaurentPolynomial.eval₂ (RingHom.id ℝ) x p = 0) :
     p = 0 := by
   obtain ⟨n, q, hq⟩ := p.exists_T_pow
@@ -48,64 +51,47 @@ private theorem laurent_eq_zero_of_eval_pos (p : LaurentPolynomial ℝ)
     rw [← hq, hqzero, map_zero]
   exact (mul_eq_zero.mp hmul).resolve_right (LaurentPolynomial.isUnit_T _).ne_zero
 
-/-- A Laurent polynomial is zero if its value at every positive real unit is zero.
-
-Blueprint: tori.cocharacter_real_points
--/
-theorem laurentPolynomial_eq_zero_of_eval_pos (p : LaurentPolynomial ℝ)
-    (h : ∀ x : ℝˣ, 0 < (x : ℝ) → LaurentPolynomial.eval₂ (RingHom.id ℝ) x p = 0) :
-    p = 0 := laurent_eq_zero_of_eval_pos p h
-
 private theorem laurent_eq_of_eval_pos (p q : LaurentPolynomial ℝ)
     (h : ∀ x : ℝˣ, 0 < (x : ℝ) → LaurentPolynomial.eval₂ (RingHom.id ℝ) x p =
       LaurentPolynomial.eval₂ (RingHom.id ℝ) x q) : p = q := by
   apply sub_eq_zero.mp
-  apply laurent_eq_zero_of_eval_pos
+  apply laurentPolynomial_eq_zero_of_eval_pos
   intro x hx
   rw [map_sub, h x hx, sub_self]
 
-/-- The real point of the existing multiplicative group scheme at a real
-unit, as the actual morphism over the real base induced by Laurent evaluation.
-
-Blueprint: tori.cocharacter_real_points
--/
-def gmRealPoint (x : ℝˣ) : specOver ℝ ℝ ⟶ multiplicativeGroup (CommRingCat.of ℝ) := by
+/-- Laurent evaluation defines a point of the multiplicative group over any
+commutative real algebra. -/
+def gmPoint {A : Type} [CommRing A] [Algebra ℝ A] (z : Aˣ) :
+    specOver ℝ A ⟶ multiplicativeGroup (CommRingCat.of ℝ) := by
   refine Over.homMk (Spec.map (CommRingCat.ofHom
-    (LaurentPolynomial.eval₂ (RingHom.id ℝ) x))) ?_
-  change Spec.map (CommRingCat.ofHom (LaurentPolynomial.eval₂ (RingHom.id ℝ) x)) ≫
+    (LaurentPolynomial.eval₂ (algebraMap ℝ A) z))) ?_
+  change Spec.map (CommRingCat.ofHom (LaurentPolynomial.eval₂ (algebraMap ℝ A) z)) ≫
     Spec.map (CommRingCat.ofHom (algebraMap ℝ (LaurentPolynomial ℝ))) =
-    Spec.map (CommRingCat.ofHom (algebraMap ℝ ℝ))
+    Spec.map (CommRingCat.ofHom (algebraMap ℝ A))
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext r
   exact LaurentPolynomial.eval₂_C _ _ r
 
-private theorem gmRealPoint_appTop (x : ℝˣ) (p : LaurentPolynomial ℝ) :
-    (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
-      ((gmRealPoint x).left.appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).inv p)) =
-      LaurentPolynomial.eval₂ (RingHom.id ℝ) x p := by
-  change (((Spec.map (CommRingCat.ofHom (LaurentPolynomial.eval₂ (RingHom.id ℝ) x))).appTop ≫
-    (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom)
-      ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).inv p)) = _
-  rw [Scheme.ΓSpecIso_naturality]
-  simp
-
-/-- Pullback along the actual real point is Laurent-polynomial evaluation,
-under the canonical global-section isomorphism of the existing affine scheme.
+/-- Evaluation at a real unit.
 
 Blueprint: tori.cocharacter_real_points
 -/
-theorem gmRealPoint_appTop_eq_eval (x : ℝˣ)
+abbrev gmRealPoint (x : ℝˣ) := gmPoint x
+
+/-- Pullback of a global function along a point is Laurent evaluation.
+
+Blueprint: tori.cocharacter_real_points
+-/
+theorem gmPoint_appTop_eq_eval {A : Type} [CommRing A] [Algebra ℝ A] (z : Aˣ)
     (p : Γ(Gm (CommRingCat.of ℝ), ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom ((gmRealPoint x).left.appTop p) =
-      LaurentPolynomial.eval₂ (RingHom.id ℝ) x
+    (Scheme.ΓSpecIso (CommRingCat.of A)).hom ((gmPoint z).left.appTop p) =
+      LaurentPolynomial.eval₂ (algebraMap ℝ A) z
         ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).hom p) := by
-  have hi : (Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).inv
-      ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).hom p) = p :=
-    (Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).commRingCatIsoToRingEquiv.symm_apply_apply p
-  simpa only [hi] using gmRealPoint_appTop x
-    ((Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial ℝ))).hom p)
+  change ((Spec.map (CommRingCat.ofHom (LaurentPolynomial.eval₂ (algebraMap ℝ A) z))).appTop ≫
+    (Scheme.ΓSpecIso (CommRingCat.of A)).hom) p = _
+  rw [Scheme.ΓSpecIso_naturality]
+  rfl
 
 /-- Scheme morphisms from the existing real multiplicative group to an
 affine scheme are equal if their values agree at every positive real unit.
@@ -129,7 +115,7 @@ theorem gm_hom_ext_of_pos {H : Scheme} [IsAffine H]
     ((gmRealPoint x).left.appTop (f.appTop a)) =
     (Scheme.ΓSpecIso (CommRingCat.of ℝ)).hom
     ((gmRealPoint x).left.appTop (g.appTop a)) at he
-  rw [gmRealPoint_appTop_eq_eval, gmRealPoint_appTop_eq_eval] at he
+  rw [gmRealPoint, gmPoint_appTop_eq_eval, gmPoint_appTop_eq_eval] at he
   exact he
 
 /-- Two actual cocharacters of an affine real group scheme are equal if

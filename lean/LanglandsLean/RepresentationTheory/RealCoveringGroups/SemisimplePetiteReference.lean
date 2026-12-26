@@ -1,8 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieIdealExponentialSubgroups
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
-import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 
 /-! # Connected semisimple reference groups for the spherical classification -/
 
@@ -19,13 +16,7 @@ set_option quotPrecheck false in
 local notation "W[" A "," K "]" => ↥(N[A, K]) ⧸ (A).subgroupOf (N[A, K])
 local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ
 
-private instance semisimpleReferenceRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-
-local instance semisimpleReferenceFiniteModel
-    {E X G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]
-    {I : ModelWithCorners ℝ E X} [Group G] [TopologicalSpace G] [ChartedSpace X G]
-    [FiniteDimensional ℝ E] : FiniteDimensional ℝ (GroupLieAlgebra I G) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local instance (priority := 2000) semisimpleReferenceMatrixTopology
     {ι : Type*} [Fintype ι] [DecidableEq ι] : TopologicalSpace (Matrix ι ι ℝ) :=
@@ -133,9 +124,5 @@ attribute [instance] SemisimplePetiteReference.normE SemisimplePetiteReference.s
   SemisimplePetiteReference.isCartan SemisimplePetiteReference.isSplit
   SemisimplePetiteReference.finiteCartan SemisimplePetiteReference.noEmbeddedG2
   SemisimplePetiteReference.indexFinite SemisimplePetiteReference.indexDecidable
-
-private instance semisimpleReferenceTangentFinite (R : SemisimplePetiteReference) :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, R.E) R.G) :=
-  inferInstanceAs (FiniteDimensional ℝ R.E)
 
 end Langlands.RealCoveringGroups

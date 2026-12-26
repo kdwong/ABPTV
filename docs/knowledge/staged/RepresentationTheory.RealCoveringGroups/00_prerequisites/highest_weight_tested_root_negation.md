@@ -8,6 +8,13 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.highest_weight_tested_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightTestedRootNegation
+  declarations:
+    - Langlands.RealCoveringGroups.exists_opposite_mem_levelRootSet
+    - Langlands.RealCoveringGroups.neg_mem_levelCorootSet
 verification: {}
 ---
 
@@ -40,5 +47,3 @@ have the same compact or noncompact sign. Every defining alternative
 in the original tested root set is therefore preserved. Finally,
 \((-\alpha)^\vee=-\alpha^\vee\), which proves the assertion for
 the original coroot set. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

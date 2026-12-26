@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Lie.Semisimple.Defs
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.Lie.Weights.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Tactic.Module
 
 /-!
 # Negative generation from an eigenvector for a complementary subalgebra
@@ -216,87 +214,6 @@ theorem eigenspace_inf_lieSpan_eq_span_singleton_of_negative_generation
   have hey : y ∈ T.eigenspace z := by simpa using (T.eigenspace z).sub_mem hw.1 (hp hx)
   have hy0 : y = 0 := Submodule.disjoint_def.mp hd y hey hy
   simpa only [hy0, add_zero] using hx
-
-/-- For a grading element in a triangular decomposition, the eigenspace of
-a vector generating the module under the negative subalgebra is its line,
-provided that every negative direction strictly decreases the real part of
-the eigenvalue.
-
-Blueprint: unitary_shimura.highest_weight_lowering
--/
-theorem eigenspace_eq_span_singleton_of_negative_generation
-    [LieModule.IsIrreducible ℂ L V]
-    (n b : LieSubalgebra ℂ L) (hspan : n.toSubmodule ⊔ b.toSubmodule = ⊤)
-    (H : L) {J : Type*} (α : J → ℂ) (hpos : ∀ j, 0 < (α j).re)
-    (hn : n.toSubmodule ≤ ⨆ j, (LieModule.toEnd ℂ L L H).eigenspace (-α j))
-    (z : ℂ) (v : V) (hv : v ≠ 0) (hHv : ⁅H, v⁆ = z • v)
-    (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v) :
-    (LieModule.toEnd ℂ L V H).eigenspace z = ℂ ∙ v := by
-  let N := LieSubmodule.lieSpan ℂ L ({v} : Set V)
-  have htop : N = ⊤ := (eq_bot_or_eq_top N).resolve_left (by
-    simpa [N, LieSubmodule.lieSpan_eq_bot_iff] using hv)
-  have h := eigenspace_inf_lieSpan_eq_span_singleton_of_negative_generation n b hspan
-    H α hpos hn z v hHv hbv
-  simpa only [show LieSubmodule.lieSpan ℂ L ({v} : Set V) = ⊤ from htop,
-    LieSubmodule.top_toSubmodule, inf_top_eq] using h
-
-/-- A generating Borel eigenvector has maximal real part of its grading eigenvalue
-when every lowering weight has nonnegative real part. -/
-theorem realPart_le_of_nonnegative_lowering_weights
-    [LieModule.IsIrreducible ℂ L V]
-    (n b : LieSubalgebra ℂ L) (hspan : n.toSubmodule ⊔ b.toSubmodule = ⊤)
-    (H : L) {J : Type*} (α : J → ℂ) (hα : ∀ j, 0 ≤ (α j).re)
-    (hn : n.toSubmodule ≤ ⨆ j, (LieModule.toEnd ℂ L L H).eigenspace (-α j))
-    (z : ℂ) (v : V) (hv : v ≠ 0) (hHv : ⁅H, v⁆ = z • v)
-    (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v)
-    (u : ℂ) (w : V) (hw : w ≠ 0) (hHw : ⁅H, w⁆ = u • w) : u.re ≤ z.re := by
-  let T := LieModule.toEnd ℂ L V H
-  let S := ⨆ t ∈ {t : ℂ | t.re ≤ z.re}, T.eigenspace t
-  have hvS : v ∈ S := Submodule.mem_iSup_of_mem z
-    (Submodule.mem_iSup_of_mem (by simp only [Set.mem_setOf_eq, le_refl])
-      (Module.End.mem_eigenspace_iff.mpr hHv))
-  let A : Submodule ℂ L :=
-    { carrier := {Y | ∀ x ∈ S, ⁅Y, x⁆ ∈ S}
-      zero_mem' := by intro x _; simpa only [zero_lie] using S.zero_mem
-      add_mem' := by intro Y Z hY hZ x hx; rw [add_lie]; exact S.add_mem (hY x hx) (hZ x hx)
-      smul_mem' := by intro c Y hY x hx; rw [smul_lie]; exact S.smul_mem c (hY x hx) }
-  have hA : n.toSubmodule ≤ A := hn.trans (iSup_le fun j Y hY ↦ by
-    suffices S ≤ S.comap (LieModule.toEnd ℂ L V Y) from fun x hx ↦ this hx
-    apply iSup_le; intro t; apply iSup_le; intro ht x hx
-    have hY' := Module.End.mem_eigenspace_iff.mp hY
-    have hx' := Module.End.mem_eigenspace_iff.mp hx
-    change ⁅H, Y⁆ = (-α j) • Y at hY'
-    change ⁅H, x⁆ = t • x at hx'
-    have hle : (t - α j).re ≤ z.re := by
-      change t.re ≤ z.re at ht; rw [Complex.sub_re]; linarith [hα j]
-    refine Submodule.mem_iSup_of_mem (t - α j)
-      (Submodule.mem_iSup_of_mem hle (Module.End.mem_eigenspace_iff.mpr ?_))
-    change ⁅H, ⁅Y, x⁆⁆ = (t - α j) • ⁅Y, x⁆
-    rw [leibniz_lie, hY', hx', smul_lie, lie_smul]; module)
-  let S' : LieSubmodule ℂ n V := { S with lie_mem := fun {Y x} hx ↦ hA Y.property x hx }
-  have hle : (LieSubmodule.lieSpan ℂ n ({v} : Set V)).toSubmodule ≤ S :=
-    LieSubmodule.lieSpan_le.mpr (Set.singleton_subset_iff.mpr (show v ∈ S' from hvS))
-  rw [lieSpan_eq_top_of_complementary_eigenvector n b hspan v hv hbv] at hle
-  by_contra hbad
-  have hd : Disjoint (T.eigenspace u) S := T.eigenspaces_iSupIndep.disjoint_biSup hbad
-  exact hw (Submodule.disjoint_def.mp hd w (Module.End.mem_eigenspace_iff.mpr hHw)
-    (hle Submodule.mem_top))
-
-/-- The eigenvalue of a generating Borel line has maximal real part for
-the grading element when all negative directions lower its eigenvalues.
-
-Blueprint: unitary_shimura.graded_highest_weight_maximality
--/
-theorem realPart_le_of_negative_generation
-    [LieModule.IsIrreducible ℂ L V]
-    (n b : LieSubalgebra ℂ L) (hspan : n.toSubmodule ⊔ b.toSubmodule = ⊤)
-    (H : L) {J : Type*} (α : J → ℂ) (hpos : ∀ j, 0 < (α j).re)
-    (hn : n.toSubmodule ≤ ⨆ j, (LieModule.toEnd ℂ L L H).eigenspace (-α j))
-    (z : ℂ) (v : V) (hv : v ≠ 0) (hHv : ⁅H, v⁆ = z • v)
-    (hbv : ∀ Y ∈ b, ∃ c : ℂ, ⁅Y, v⁆ = c • v)
-    (u : ℂ) (w : V) (hw : w ≠ 0) (hHw : ⁅H, w⁆ = u • w) : u.re ≤ z.re :=
-  realPart_le_of_nonnegative_lowering_weights n b hspan H α (fun j ↦ (hpos j).le)
-    hn z v hv hHv hbv u w hw hHw
 
 section HighestWeightComparison
 

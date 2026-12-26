@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterG
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurves
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalExponentialTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusMatrix
-import LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup
-import Mathlib.Tactic.LinearCombination
 
 /-!
 # Algebraic centralizers of real points
@@ -32,7 +30,7 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-local instance algebraicCentralizerOver (Q : Grp (Over S)) : Q.X.left.Over S := ⟨Q.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance algebraicCentralizerGrpObj (Q : Grp (Over S)) :
     GrpObj (Q.X.left.asOver S) := Q.grp
 
@@ -68,27 +66,6 @@ theorem subgroupSchemePoints_algebraicRealPointCentralizer (G : Grp (Over S)) (s
   rw [Category.comp_id, realPoint_comp_conjugationByRealPoint, MulAut.conj_apply,
     mul_inv_eq_iff_eq_mul, Subgroup.mem_centralizer_iff]
   simp
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A curve in an affine algebraic group factors through the algebraic
-centralizer if and only if all its real values belong to the real centralizer.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem mem_algebraicRealPointCentralizer_affineLine_iff (G : Grp (Over S))
-    [IsAffine G.X.left] (s : pt ⟶ G.X) (u : Line ⟶ G.X) :
-    u ∈ subgroupSchemePoints G (algebraicRealPointCentralizer G s) Line ↔
-      ∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ u ∈
-        subgroupSchemePoints G (algebraicRealPointCentralizer G s) pt := by
-  simp only [algebraicRealPointCentralizer, mem_subgroupSchemePoints_equalizer_iff]
-  constructor
-  · intro h t
-    simpa only [Category.assoc] using
-      congrArg (fun f : Line ⟶ G.X ↦ specOverHom ℝ (Polynomial.aeval t) ≫ f) h
-  · intro h
-    apply affineLineHom_ext_of_realPoints (Z := G.X)
-    intro t
-    simpa only [Category.assoc] using h t
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A split torus factors through the algebraic centralizer of the image

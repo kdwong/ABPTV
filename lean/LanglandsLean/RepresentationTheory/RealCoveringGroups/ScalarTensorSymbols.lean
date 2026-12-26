@@ -1,5 +1,4 @@
 import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.TensorProduct.Associator
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.RepresentationTheory.Intertwining
 import Mathlib.Analysis.Complex.Basic

@@ -20,7 +20,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MaximalTorusLieCentralizer
   declarations:
     - Langlands.RealCoveringGroups.mem_range_torusDifferential_of_lie_eq_zero
-    - Langlands.RealCoveringGroups.fixedPart_centralizes_iff_mem_of_maximal_torus
 verification:
   statement: accepted
   proof: accepted
@@ -76,3 +75,5 @@ differential image. The proposition puts that lift in
 \(\mathfrak t=d^{-1}\mathfrak b\), proving the forward implication.
 The reverse implication follows from commutativity of a Cartan in
 a real semisimple Lie algebra. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MaximalTorusLieCentralizer.lean#L134) includes supplementary proofs for this entry.

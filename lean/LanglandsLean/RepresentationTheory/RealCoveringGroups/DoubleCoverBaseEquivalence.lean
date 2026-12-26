@@ -29,19 +29,7 @@ def doubleCoverOfBaseEquiv (C : RealCoveringGroup.AlgebraicDoubleCover G E)
     change e (C.proj x) = 1 ↔ x = 1 ∨ x = C.z
     rw [← e.map_one, e.injective.eq_iff, C.kernel_iff]
 
-/-- Transport of the base carries the original projected centre to the
-projected centre of the transported cover. -/
-theorem map_center_doubleCoverOfBaseEquiv (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (e : G ≃* H) :
-    (Subgroup.center E).map (doubleCoverOfBaseEquiv C e).proj =
-      ((Subgroup.center E).map C.proj).map e.toMonoidHom := by
-  rw [Subgroup.map_map]
-  rfl
-
 @[simp] theorem doubleCoverOfBaseEquiv_proj (C : RealCoveringGroup.AlgebraicDoubleCover G E)
     (e : G ≃* H) (x : E) : (doubleCoverOfBaseEquiv C e).proj x = e (C.proj x) := rfl
-
-@[simp] theorem doubleCoverOfBaseEquiv_z (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (e : G ≃* H) : (doubleCoverOfBaseEquiv C e).z = C.z := rfl
 
 end Langlands.RealCoveringGroups

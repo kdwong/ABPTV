@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
-import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # Positivity on the original coroots from the original faithful trace

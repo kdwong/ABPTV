@@ -27,21 +27,6 @@ theorem scalarCharacterTwist_inv_cancel (χ : K →* ℂˣ) (ρ : Representation
   change (↑((χ k)⁻¹) : ℂ) • ((χ k : ℂ) • ρ k v) = ρ k v
   rw [smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul]
 
-theorem scalarCharacterTwist_irreducible (χ : K →* ℂˣ) (ρ : Representation ℂ K V)
-    (hρ : IsIrreducible ρ) : IsIrreducible (scalarCharacterTwist χ ρ) := by
-  let := hρ
-  let e : Subrepresentation (scalarCharacterTwist χ ρ) ≃o Subrepresentation ρ := {
-    toFun := fun S ↦ ⟨S.toSubmodule, fun k v hv ↦ by
-      have h := S.toSubmodule.smul_mem (↑((χ k)⁻¹) : ℂ) (S.apply_mem_toSubmodule k hv)
-      change (↑((χ k)⁻¹) : ℂ) • ((χ k : ℂ) • ρ k v) ∈ S.toSubmodule at h
-      rwa [smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul] at h⟩
-    invFun := fun S ↦ ⟨S.toSubmodule, fun k v hv ↦
-      S.toSubmodule.smul_mem (χ k : ℂ) (S.apply_mem_toSubmodule k hv)⟩
-    left_inv := fun _ ↦ Subrepresentation.toSubmodule_injective rfl
-    right_inv := fun _ ↦ Subrepresentation.toSubmodule_injective rfl
-    map_rel_iff' := Iff.rfl }
-  exact e.isSimpleOrder_iff.mpr inferInstance
-
 private theorem twist_intertwines (χ : K →* ℂˣ)
     (ρ : Representation ℂ K V) (τ : Representation ℂ K F) (f : V →ₗ[ℂ] F) :
     (∀ k, f.comp (scalarCharacterTwist χ ρ k) = (scalarCharacterTwist χ τ k).comp f) ↔
@@ -178,10 +163,7 @@ variable {E H ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace ↥K] [ChartedSpace H ↥K] [LieGroup I ∞ ↥K] [CompactSpace ↥K]
 
-private local instance componentPetiteRealModule (τ : FDRep ℂ K) : Module ℝ τ := Module.restrictScalars ℝ ℂ τ
-private local instance componentPetiteScalarTower (τ : FDRep ℂ K) : IsScalarTower ℝ ℂ τ :=
-  IsScalarTower.restrictScalars ℝ ℂ τ
-
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 local notation "iM[" A "," K "]" => cartanInclusion A K
 
 private theorem petiteWeylConstituents_subset_characterTwist

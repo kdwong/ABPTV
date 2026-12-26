@@ -10,6 +10,13 @@ uses:
   - unitary_shimura.original_ideal_compact_rotations
   - unitary_shimura.compact_imaginary_root_reflections
   - unitary_shimura.noncompact_coroot_difference
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompactRootReflection
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_coroots_of_compact_reflection
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_noncompact_coroots_of_difference
 verification: {}
 ---
 
@@ -47,5 +54,3 @@ pointwise. If noncompact roots \(\beta,\gamma\) have difference a root
 the root spaces of \(\beta\) and \(-\gamma\) is the root space of
 \(\delta\); hence \(\delta\) is compact. Its reflection sends
 \(\beta\) to \(\gamma\). Apply the theorem. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

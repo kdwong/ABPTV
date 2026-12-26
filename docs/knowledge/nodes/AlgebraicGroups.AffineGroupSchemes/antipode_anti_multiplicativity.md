@@ -9,12 +9,13 @@ topics:
 uses:
 - foundations.hopf_algebras
 - affine_group_schemes.coordinate_rings_and_hopf_algebras
+- affine_group_schemes.multiplication_is_coalgebra_hom
 lean:
+  repository: mathlib
   modules:
-    - LanglandsLean.AlgebraicGeometry.HopfObjectBridge
+  - Mathlib.RingTheory.HopfAlgebra.Convolution
   declarations:
-  - Langlands.AlgebraicGeometry.HopfAntipode.antipode_anti_multiplicativity_commutative
-  - Langlands.AlgebraicGeometry.HopfAntipode.antipode_anti_multiplicativity
+  - HopfAlgebra.antipode_mul_antidistrib
 verification:
   statement: accepted
   proof: accepted
@@ -22,7 +23,7 @@ verification:
 generality:
   reviewed: true
   prompt: "Is the lemma stated for arbitrary Hopf algebras (no commutativity assumption)?"
-  verdict: "Yes. Anti-multiplicativity holds for every Hopf algebra; the Lean wrapper delegates to Mathlib's ring-theoretic theorem."
+  verdict: Anti-multiplicativity holds for every Hopf algebra over a commutative ring.
 tags:
 - antipode
 - hopf-algebra
@@ -32,46 +33,23 @@ tags:
 
 # Antipode of a Hopf Algebra Is Anti-Multiplicative
 
-Let \(R\) be a commutative ring and \(A\) an \(R\)-Hopf algebra with
-antipode \(S : A \to A\). For all \(a, b \in A\),
+Let $R$ be a commutative ring and $A$ a Hopf algebra over $R$ with
+antipode $S$, multiplication $m$, coproduct $\Delta$ and counit $\varepsilon$.
 
-\[
-S(a \cdot b) \;=\; S(b) \cdot S(a).
-\]
+**Theorem.** For all $a,b\in A$, one has $S(ab)=S(b)S(a)$.
 
-*Proof.*  
-The standard argument uses uniqueness of inverses in the convolution
-algebra. Consider the convolution algebra \(\operatorname{End}_R(A \otimes_R A, A)\)
-with convolution multiplication coming from the coalgebra structure on
-\(A \otimes A\) and the algebra structure on \(A\). The multiplication
-map \(\mu : A \otimes A \to A\) is an element of this algebra. We
-exhibit two convolution-inverses of \(\mu\) and conclude they are
-equal:
+**Proof.** On $\operatorname{Hom}_R(A\otimes_R A,A)$ take convolution
+for the tensor product coalgebra and the given multiplication of $A$.
+Since [[node:affine_group_schemes.multiplication_is_coalgebra_hom|$m$ is a coalgebra homomorphism]],
+$S\circ m$ is a left inverse of $m$ under convolution. Define
+$T(a\otimes b)=S(b)S(a)$. Writing $\Delta(a)=\sum a_1\otimes a_2$
+and similarly for $b$, one obtains
+$$
+(m*T)(a\otimes b)
+ = \sum a_1 b_1 S(b_2) S(a_2)
+ = \varepsilon(b)\sum a_1 S(a_2)
+ = \varepsilon(a)\varepsilon(b)1_A.
+$$
+Thus $T$ is a right inverse of $m$, so $S\circ m=T$. $\square$
 
-1. \(\mu \circ (S \otimes S) \circ \tau\), where \(\tau\) is the
-   tensor-swap, satisfies
-   \(\mu * (\mu \circ (S \otimes S) \circ \tau) = \eta \circ \varepsilon \circ \mu\),
-   by direct Sweedler computation using the antipode axiom on each
-   factor.
-2. \(S \circ \mu\) satisfies the analogous identity by a similar
-   computation, using that \(\varepsilon\) is multiplicative
-   (\(\varepsilon(ab) = \varepsilon(a) \varepsilon(b)\), the bialgebra
-   axiom).
-
-Convolution inverses in an algebra are unique, hence the two maps are
-equal: \(S \circ \mu = \mu \circ (S \otimes S) \circ \tau\), i.e.\
-\(S(ab) = S(b) S(a)\).  
-\(\square\)
-
-**Mathlib state.** This lemma is now proved directly at the
-ring-theoretic level as \(\texttt{HopfAlgebra.antipode\_mul}\) in
-\(\texttt{Mathlib.RingTheory.HopfAlgebra.Basic}\). The project exposes
-the same theorem under
-\(\texttt{Langlands.AlgebraicGeometry.HopfAntipode.antipode\_anti\_multiplicativity}\)
-so downstream nodes do not depend on Mathlib naming details.
-
-**Project use.** For affine group schemes we usually use the
-**commutative-source** specialization,
-[[node:affine_group_schemes.antipode_multiplicativity_commutative_hopf|the
-multiplicativity statement \(S(ab) = S(a) S(b)\)]], which follows from
-anti-multiplicativity plus commutativity of the coordinate ring.
+For a separate treatment see [the earlier HopfObjectBridge construction](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/HopfObjectBridge.lean).

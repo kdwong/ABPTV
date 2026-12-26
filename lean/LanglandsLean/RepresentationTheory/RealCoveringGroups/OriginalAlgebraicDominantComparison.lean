@@ -26,10 +26,8 @@ local notation "SL" => RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth originalComponentIsogenyConnected originalComponentIsogenyAlgebraicGroup
-  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup tangentFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] originalComponentIsogenyConnected originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup tangentFiniteDimensional
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 section RetainedFactorBases
@@ -71,20 +69,6 @@ private theorem realizedRetainedFactorBases
 
 end RetainedFactorBases
 
-private theorem splitFactorEquations {ι V : Type*} [AddCommGroup V] [Module ℝ V]
-    (m : ι → ℝ) (hm : ∀ x, m x = 1) (pair : ι → ι → ℝ) (coroot : ι → V) :
-    (∀ i j, m i * pair i j = m j * pair i j) ∧
-      ∀ i, (LinearMap.id : V →ₗ[ℝ] V) (coroot i) = m i • coroot i := by
-  simp only [hm, LinearMap.id_apply, one_smul, implies_true, and_self]
-
-private theorem coveredFactorEquations {ι V W : Type*}
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
-    (m q : ι → ℝ) (hm : ∀ i, m i = q i) (source target : ι → ι → ℝ)
-    (u : ι → W) (v : ι → V) (f : W →ₗ[ℝ] V)
-    (hp : ∀ x y, q x * source x y = q y * target x y) (hc : ∀ x, f (u x) = q x • v x) :
-    (∀ x y, m x * source x y = m y * target x y) ∧ ∀ x, f (u x) = m x • v x := by
-  simpa only [hm] using And.intro hp hc
-
 /-- The image of a coroot basis vector under a linear equivalence. -/
 private theorem mappedCoweight_apply
     {I M N A : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]
@@ -93,140 +77,6 @@ private theorem mappedCoweight_apply
     (b.toCoweightBasis.map c) x = c (P.coroot x) :=
   (Module.Basis.map_apply b.toCoweightBasis c x).trans
     (congrArg (fun v : N ↦ c v) (b.toCoweightBasis_apply x))
-
-open Lean Meta Elab Tactic in
-private def prop81KernelType (proof : Expr) : MetaM Expr := do
-  let proof := ShareCommon.shareCommon (← instantiateMVars proof)
-  if proof.hasMVar then throwError "the proof contains an unresolved metavariable"
-  match Kernel.check (← getEnv) (← getLCtx) proof with
-  | .ok type => return type
-  | .error e => throwError "kernel type check failed: {e.toMessageData (← getOptions)}"
-
-open Lean Meta Elab Tactic in
-elab "note_checked_application " name:ident " := " fn:ident "[" args:term,* "]" : tactic => do
-  instantiateMVarDeclMVars (← getMainGoal)
-  withMainContext do
-    let mut proof := (← getLocalDeclFromUserName fn.getId).toExpr
-    let mut type ← inferType proof
-    for arg in args.getElems do
-      let .forallE _ domain body _ ← whnf type |
-        throwErrorAt arg "the function has no further argument here"
-      let value ← match arg with
-        | `(term| inferInstance) => synthInstance domain
-        | _ =>
-          if let some localArg := (← getLCtx).findFromUserName? arg.raw.getId then
-            pure localArg.toExpr
-          else
-            elabTerm arg none
-      let value ← instantiateMVars value
-      proof := mkApp proof value
-      type := body.instantiate1 value
-    let verifiedType ← prop81KernelType proof
-    let (_, next) ← (← getMainGoal).note name.getId proof (some verifiedType)
-    replaceMainGoal [next]
-
-open Lean Meta Elab Tactic in
-elab "transport_checked_parameter " equality:ident " using " source:ident : tactic => do
-  instantiateMVarDeclMVars (← getMainGoal)
-  withMainContext do
-    let goal ← getMainGoal
-    let target ← instantiateMVars (← goal.getType)
-    let some (left, _) := target.consumeMData.iff? |
-      throwError "expected a unitarity equivalence"
-    let args := left.consumeMData.getAppArgs
-    if args.size < 2 then throwError "the left side has too few arguments"
-    let parameter := args[args.size - 2]!
-    let equality ← elabTerm equality none
-    let source ← elabTerm source none
-    let some (domain, _, _) := (← inferType equality).eq? |
-      throwError "expected an equality of parameters"
-    let motive ← withLocalDeclD `parameter domain fun x => do
-      let body := target.replace fun e => if e == parameter then some x else none
-      mkLambdaFVars #[x] body
-    let eqProof ← mkCongrArg motive equality
-    let sourceType ← inferType source
-    let candidate := mkApp4 (mkConst ``Eq.mpr [.zero]) target sourceType eqProof source
-    let result ← prop81KernelType candidate
-    match Kernel.isDefEq (← getEnv) (← getLCtx) result target with
-    | .ok true => goal.assign candidate; replaceMainGoal []
-    | .ok false => throwError "the transported proof has a different conclusion"
-    | .error e => throwError "kernel equality check failed: {e.toMessageData (← getOptions)}"
-private theorem prop81_conditional_eq {α : Sort u} {p : Prop} (d₁ d₂ : Decidable p) (a b : α) :
-    @ite α p d₁ a b = @ite α p d₂ a b :=
-  congrArg (fun d : Decidable p ↦ @ite α p d a b) (Subsingleton.elim d₁ d₂)
-
-open Lean Meta Elab Tactic in
-private def prop81Close (goal : MVarId) (proof : Expr) : TacticM Unit := do
-  let type ← prop81KernelType proof
-  match Kernel.isDefEq (← getEnv) (← getLCtx) type (← goal.getType) with
-  | .ok true => goal.assign proof; replaceMainGoal []
-  | .ok false => throwError "the proof has a different conclusion"
-  | .error e => throwError "kernel equality check failed: {e.toMessageData (← getOptions)}"
-
-open Lean Meta Elab Tactic in
-private def prop81Local (name : Name) : MetaM Expr := do
-  return (← getLocalDeclFromUserName name).toExpr
-
-open Lean Meta Elab Tactic in
-elab "close_checked_with " name:ident : tactic => do
-  let goal ← getMainGoal
-  instantiateMVarDeclMVars goal
-  goal.withContext do prop81Close goal (← prop81Local name.getId)
-
-open Lean Meta Elab Tactic in
-elab "close_checked_chain " first:ident " through " rest:ident,+ : tactic => do
-  let goal ← getMainGoal
-  instantiateMVarDeclMVars goal
-  goal.withContext do
-    let mut proof ← prop81Local first.getId
-    for arg in rest.getElems do
-      proof ← mkEqTrans proof (← prop81Local arg.getId)
-    prop81Close goal proof
-
-open Lean Meta in
-private def prop81Conditional (e : Expr) : MetaM Expr := do
-  let some e ← whnfUntil e ``ite | throwError "expected a conditional root multiplier"
-  unless e.isAppOfArity ``ite 5 do throwError "expected a conditional root multiplier"
-  return e
-
-open Lean Meta Elab Tactic in
-private def prop81CloseConditional (source : Option Name) : TacticM Unit := do
-  let goal ← getMainGoal
-  instantiateMVarDeclMVars goal
-  goal.withContext do
-    let target ← whnf (← goal.getType)
-    let some (_, left, right) := target.eq? | throwError "expected an equality"
-    let prior ← source.mapM (fun n ↦ do return ← prop81Local n)
-    let first ← match prior with
-      | none => pure left
-      | some p => do
-        let some (_, _, mid) := (← whnf (← inferType p)).eq? | throwError "expected an equality"
-        pure mid
-    let f ← prop81Conditional first
-    let g ← prop81Conditional right
-    let a := f.getAppArgs
-    let b := g.getAppArgs
-    let level ← getLevel a[0]!
-    let eq := mkAppN (mkConst ``prop81_conditional_eq [level]) #[a[0]!, a[1]!, a[2]!, b[2]!, a[3]!, a[4]!]
-    let proof ← match prior with
-      | none => pure eq
-      | some p => mkEqTrans p eq
-    prop81Close goal proof
-
-
-open Lean Elab Tactic in
-elab "close_checked_conditional" : tactic => prop81CloseConditional none
-
-open Lean Elab Tactic in
-elab "close_checked_conditional_from " h:ident : tactic => prop81CloseConditional (some h.getId)
-
-open Lean Elab Tactic in
-elab "prop81_step " _label:str body:tacticSeq : tactic =>
-  Core.withCurrHeartbeats <| Term.withoutErrToSorry <| withoutRecover <| evalTactic body
-
-elab "check_without_recovery " ts:tacticSeq : tactic =>
-  Lean.Elab.Term.withoutErrToSorry <|
-    Lean.Elab.Tactic.withoutRecover <| Lean.Elab.Tactic.evalTactic ts
 
 set_option maxHeartbeats 2500000 in
 private theorem geometricLeviFactor_spherical_and_cartan_square_coordinates
@@ -296,9 +146,11 @@ private theorem geometricLeviFactor_spherical_and_cartan_square_coordinates
       if covered ∧ (Q.IsG2 ∨ ∀ k, B'.rootLength k ≤ B'.rootLength i) then 2 else 1
     (∀ i : Δ'.support, k (v i) =
       (if P.IsG2 ∨ ∀ j, B.rootLength j ≤ B.rootLength (s i) then (2 : ℝ) else 1)) →
-    (∀ i j : Δ'.support, d₁ i * (IsKilling.rootSystem a₁).pairing (v₁ i) (v₁ j) =
-      d₁ j * Q.pairing i j) →
-    (∀ i : Δ'.support, D₁ ((IsKilling.rootSystem a₁).coroot (v₁ i)) = d₁ i • Q.coroot i) →
+    ∀ m : Δ'.support → ℝ, ((¬ covered ∧ ∀ x, m x = 1) ∨
+      (covered ∧ ∀ x, m x = if Q.IsG2 ∨ ∀ k, B'.rootLength k ≤ B'.rootLength x then 2 else 1)) →
+    (∀ i j : Δ'.support, m i * (IsKilling.rootSystem a₁).pairing (v₁ i) (v₁ j) =
+      m j * Q.pairing i j) →
+    (∀ i : Δ'.support, D₁ ((IsKilling.rootSystem a₁).coroot (v₁ i)) = m i • Q.coroot i) →
     let roots₁ := (Finset.univ.filter (fun α : a₁.root ↦ 0 < α.1 Y₁)).image
       (fun α ↦ (α.1 : a₁ →ₗ[ℝ] ℝ).comp c₁.symm.toLinearMap)
     let roots₂ := (Finset.univ.filter (fun α : a₂.root ↦ 0 < α.1 Y₂)).image
@@ -313,7 +165,12 @@ private theorem geometricLeviFactor_spherical_and_cartan_square_coordinates
   intro A₁ A₂ Q₁ Q₂ K₁ K₂
     _ _ _ _ I J I' V W V' W' Y V'' Y' X X' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     P Q _ _ _ _ _ _ Δ Δ' s hpair B B' b₁ b₂ v₁ v₂ P' e' v hv hpair₂ D D₁ k l hcoroot hroot
-    c c' c_H d_H d_H' hu₁ hu₂ covered d d₁ hscale h₁ hD₁ roots₁ roots₂ D_norm D_ref
+    c c' c_H d_H d_H' hu₁ hu₂ covered d d₁ hscale m hcases h₁ hD₁ roots₁ roots₂ D_norm D_ref
+  have hm (x : Δ'.support) : m x = d₁ x := by
+    rcases hcases with ⟨h, hx⟩ | ⟨h, hx⟩
+    · simpa only [d₁, h, false_and, if_false] using hx x
+    · simpa only [d₁, h, true_and] using hx x
+  rw [funext hm] at h₁ hD₁
   have hscaleCoordinates (i : Δ'.support) : k (v i) = d (s i) := by
     simpa only [d] using hscale i
   obtain ⟨h₂, hD⟩ := associatedLevi_scaled_pairing_and_restriction
@@ -339,9 +196,6 @@ private theorem geometricLeviFactor_spherical_and_cartan_square_coordinates
   exact ⟨F, by simpa only [hd₁, hd₂] using hcartan,
     original_geometric_sphericalComparison_of_borelFactorizations
       G₁ G₂ T₁ B₁ T₂ B₂ θ₁ θ₂ a₁ a₂ Y₁ Y₂ c₁ c₂ m₁ m₂ log₁ log₂ hGeom₁ hGeom₂ e hmap⟩
-
-#print axioms geometricLeviFactor_spherical_and_cartan_square_coordinates
-run_cmd do (← IO.getStdout).flush
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in
@@ -497,8 +351,6 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
     let s := lieGroupExp (I := Chart G) (I : Tangent G)
     let L_alg := algebraicRealPointCentralizer G s
     let L := subgroupSchemePoints G L_alg pt
-    let BL := B.comap L.subtype
-    let KL := K.comap L.subtype
     let R₀ : Set a.root := {α ∈ Δ.support | (ν (coroot α.val)).im = 0}
     let rₛ := Relation.EqvGen.setoid (fun x y : R₀ ↦ x ≠ y ∧ (rootSystem a).pairing x y ≠ 0)
     let J := Quotient rₛ
@@ -864,8 +716,8 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
     have hRefCoroot (i : J) (x : (ΔH i).support) :
         D_ref_raw i ((rootSystem (a_ref i)).coroot (v_ref i x)) =
           q_ref i x • (rootSystem (aH i)).coroot x := by
-      set_option backward.isDefEq.respectTransparency true in
-      with_reducible exact (geo_H i).associatedCartanMap_coroot (geo_ref i) (v_ref i) x
+      have hx := (geo_H i).associatedCartanMap_coroot (geo_ref i) (v_ref i) x
+      close_checked_with hx
     let D_ref i := (cH i).toLinearMap.comp ((D_ref_raw i).comp (c_ref i).symm.toLinearMap)
     let r_ref (i : J) := (Finset.univ.filter (fun α : (a_ref i).root ↦ 0 < α.val (Y_ref i))).image
         (fun α ↦ (α.val : a_ref i →ₗ[ℝ] ℝ).comp (c_ref i).symm.toLinearMap)
@@ -943,16 +795,14 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
             ϑ hϑ θ hreal hc hθ hθi hθC a hneg c ν Δ hdom Y hY hYsimple φ p hp hdp
             ρ hρ hρi hρd pos hposi hpos hCartan ha hB hK hBi hBr m hm hret ℓ hℓ hℓM hBLog
             b k hb hk hBK ξ hR κ hκ hgenκ hirrκ hκlevel hκend eT heT χ hχ hχd cT hcTd
-      prop81_step "cover-geometry"
+      prop81_step "cover-geometry-and-roots"
         note_checked_application hCoverGeometry := hCoverAmbient [
           H, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
           T_H, hT_H, hSplit_H, θ_H, B_alg_H, hCartan_H,
           aH, inferInstance, inferInstance, ΔH, eH, YH, hYH, hH, hpair, hTor, Borel_H]
-      prop81_step "cover-root-data"
         note_checked_application hCoverClaim := hCoverGeometry [
           X_H, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
           C_H, hC_H, cover_H, ϑ_H, hϑ_H, hreal_H, hc_H]
-      prop81_step "cover-unpack"
         obtain ⟨n, cL, lL, m_L, u, hu, eB, eK, d, hd, hcases, h82⟩ := hCoverClaim
       prop81_step "cover-conclusion"
         set_option backward.isDefEq.respectTransparency true in
@@ -971,27 +821,23 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
             ϑ' hϑ' θ' hreal' hc' hθ' hθi' hθC' a' hneg' c' ν' Δ' hdom' Y' hY' hYsimple' φ' p' hp' hdp'
             ρ' hρ' hρi' hρd' pos' hposi' hpos' hCartan' ha' hB' hK' hBi' hBr' m' hm' hret' ℓ' hℓ' hℓM' hBLog'
             b' k' hb' hk' hBK' hφ' hφE' hφτ' κ' hκ'
-      prop81_step "associated-geometry"
+      prop81_step "associated-levi"
         note_checked_application hLinearConclusion := hLinearAmbient [
           H', inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
           T_H', hT_H', hSplit_H', θ_H', B_alg_H', hCartan_H',
           aH', inferInstance, inferInstance, ΔH', eH', YH', hYH', hH', hpair', hTor', Borel_H']
-      prop81_step "associated-factor-criterion"
         obtain ⟨n, cL, lL, m_L, d, hm_L, hret_L, hd, h83⟩ := hLinearConclusion
-      prop81_step "associated-witnesses"
         refine ⟨n, cL, lL, m_L, d, hm_L, hret_L, ?_, ?_⟩
-      ·
-        prop81_step "associated-coordinates"
+      · prop81_step "associated-coordinates"
           intro i x
           set_option backward.isDefEq.respectTransparency true in
           with_reducible
             exact (congrArg (fun y : A_H' i ↦ d i y)
               (mappedCoweight_apply (ΔH' i) (cH' i) x)).trans (hd i x)
-      ·
-        prop81_step "associated-parameter"
+      · prop81_step "associated-parameter"
           transport_checked_parameter hparameter using h83
     · intro d d' hd hd'
-      prop81_step "matched-vertices-data"
+      prop81_step "matched-vertices"
         refine forall_and.mp ?_
         intro i
         let j := matchComponent i
@@ -1006,14 +852,13 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
         let w (x : (ΔH i).support) := F.symm ((eH i).symm x)
         let v (x : (ΔH i).support) := (w x).val.val
         let u := (eH i).symm.trans (F.symm.trans (eH' j))
-      prop81_step "matched-vertices"
         have hv (x : (ΔH i).support) : rootMatch (v x) = (s x).val := by
           have hRoundTrip : F (w x) = ((eH i).symm x : E i) :=
             F.apply_symm_apply ((eH i).symm x)
           have hImage : (F (w x)).val.val = (s x).val :=
             congrArg (fun y : E i ↦ y.val.val) hRoundTrip
           exact (hF (w x)).symm.trans hImage
-      prop81_step "cover-pairing"
+      prop81_step "pairings"
         have hq (x y : (ΔH i).support) : Q.pairingIn ℤ x y = P.pairingIn ℤ (s x) (s y) := by
           apply Int.cast_injective (α := ℝ)
           change algebraMap ℤ ℝ (Q.pairingIn ℤ x y) = algebraMap ℤ ℝ (P.pairingIn ℤ (s x) (s y))
@@ -1026,30 +871,23 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
           have hRight := P.algebraMap_pairingIn ℤ (s x) (s y)
           have hBack := hRight.symm
           close_checked_chain hLeft through he, hMatched, hBack
-      prop81_step "associated-pairing"
         have hq' (x y : (ΔH i).support) :
             (rootSystem (aH' j)).pairing (u x) (u y) = (rootSystem a').pairing (v x) (v y) := by
           note_checked_application hPairing := hpair' [j, (w x), (w y)]
           close_checked_with hPairing
-      prop81_step "cover-coroots"
+      prop81_step "coroots"
         have hdu (x : (ΔH i).support) : d i (cH i (Q.coroot x)) = c (P.coroot (s x)) := by
           have hm := mappedCoweight_apply (ΔH i) (cH i) x
           have hx := congrArg (fun y : A_H i ↦ d i y) hm.symm
           note_checked_application hy := hd [i, x]
           close_checked_chain hx through hy
-      prop81_step "associated-coroots"
         have hdv (x : (ΔH i).support) :
             d' j (cH' j ((rootSystem (aH' j)).coroot (u x))) = c' ((rootSystem a').coroot (v x)) := by
-          prop81_step "associated-inverse"
-            have huInv := (eH' j).symm_apply_apply (w x)
-          prop81_step "associated-basis"
-            have hm := mappedCoweight_apply (ΔH' j) (cH' j) (u x)
-          prop81_step "associated-basis-image"
-            have hx := congrArg (fun y : A_H' j ↦ d' j y) hm.symm
-          prop81_step "associated-coordinate"
-            note_checked_application hy := hd' [j, (u x)]
-          prop81_step "associated-vertex-image"
-            have hz := congrArg (fun y : E' j ↦ c' (coroot y.val.val.val)) huInv
+          have huInv := (eH' j).symm_apply_apply (w x)
+          have hm := mappedCoweight_apply (ΔH' j) (cH' j) (u x)
+          have hx := congrArg (fun y : A_H' j ↦ d' j y) hm.symm
+          note_checked_application hy := hd' [j, (u x)]
+          have hz := congrArg (fun y : E' j ↦ c' (coroot y.val.val.val)) huInv
           close_checked_chain hx through hy, hz
       prop81_step "coroot-multipliers"
         have hs (x : (ΔH i).support) :
@@ -1062,10 +900,6 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
           note_checked_application hMatch := hv [x]
           have hTransport := congrArg multiplier hMatch
           close_checked_chain hScale through hTransport
-      let multiplier (x : (ΔH i).support) : ℝ :=
-        if (∃ z : (ΔH i).support, P.IsG2 ∨ ∀ β, (P.posRootForm ℤ).rootLength β ≤
-          (P.posRootForm ℤ).rootLength (s z)) ∧
-          (Q.IsG2 ∨ ∀ β, (Q.posRootForm ℤ).rootLength β ≤ (Q.posRootForm ℤ).rootLength x) then 2 else 1
       constructor
       · intro hi
         have hUncovered : ¬ (∃ x : (ΔH i).support, P.IsG2 ∨ ∀ β,
@@ -1083,13 +917,9 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
           have hSquareScale := hSquareParameters (by
             intro x
             note_checked_application hActualScale := hs [x]
-            close_checked_conditional_from hActualScale)
-          have hSplitConditions := splitFactorEquations multiplier
-            (fun _ ↦ if_neg (fun h ↦ hUncovered h.1))
-            (fun x y : (ΔH i).support ↦ Q.pairing x y) (fun x : (ΔH i).support ↦ Q.coroot x)
-          note_checked_application hSplitComparison := hSquareScale
-            [(hSplitConditions.1), (hSplitConditions.2)]
-        prop81_step "split-unpack"
+            close_checked_conditional_from hActualScale) (fun _ ↦ 1)
+              (Or.inl ⟨hUncovered, fun _ ↦ rfl⟩)
+          have hSplitComparison := hSquareScale (fun _ _ ↦ rfl) (fun x ↦ (one_smul ℝ (Q.coroot x)).symm)
           obtain ⟨F₀, hSquare, hSpherical⟩ := hSplitComparison
         prop81_step "split-conclusion"
           have hId : (cH i).toLinearMap.comp (idCartan.comp (cH i).symm.toLinearMap) = LinearMap.id :=
@@ -1114,21 +944,10 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
           have hSquareScale := hSquareParameters (by
             intro x
             note_checked_application hActualScale := hs [x]
-            close_checked_conditional_from hActualScale)
-
-          have hm (x : (ΔH i).support) : multiplier x = q_ref i x := by
-            have hx : q_ref i x = (if Q.IsG2 ∨ ∀ β, (Q.posRootForm ℤ).rootLength β ≤
-                (Q.posRootForm ℤ).rootLength x then (2 : ℝ) else 1) := by close_checked_conditional
-            rw [hx]
-            simp only [multiplier, and_iff_right hCovered]
-          have hCoveredConditions := coveredFactorEquations multiplier (q_ref i) hm
-            (fun x y ↦ (rootSystem (a_ref i)).pairing (v_ref i x) (v_ref i y))
-            (fun x y : (ΔH i).support ↦ Q.pairing x y)
-            (fun x ↦ (rootSystem (a_ref i)).coroot (v_ref i x)) (fun x : (ΔH i).support ↦ Q.coroot x)
-            (D_ref_raw i) (reference.pairing (E_sub i)) (hRefCoroot i)
+            close_checked_conditional_from hActualScale) (q_ref i)
+              (Or.inr ⟨hCovered, by intro x; close_checked_conditional⟩)
           note_checked_application hConnectedComparison := hSquareScale
-            [(hCoveredConditions.1), (hCoveredConditions.2)]
-        prop81_step "connected-unpack"
+            [(reference.pairing (E_sub i)), (hRefCoroot i)]
           obtain ⟨F₀, hSquare, hSpherical⟩ := hConnectedComparison
         prop81_step "connected-conclusion"
           refine ⟨F₀.toLinearMap, ?_, ?_⟩
@@ -1137,16 +956,12 @@ theorem originalAlgebraicLevis_dominant_ambientUnitary_iff
 
     · intro i hi proj localProj mE hmE hretE hprojE
       intro W normW complexW realW towerW finiteW δ₁ κ₁ hκ₁ hδirr hδendpoint hκgen hκirr hκres hκlevel ν₁ hν₁
-      prop81_step "real-hypothesis"
+      prop81_step "real-comparison"
         have hComparison := hrealFactor i (hCoveredRoot i hi)
-      prop81_step "real-factors"
         set_option backward.isDefEq.respectTransparency true in
         have hResult := @hComparison mE hmE hretE hprojE W normW complexW realW towerW finiteW
           δ₁ κ₁ hκ₁ hδirr hδendpoint hκgen hκirr hκres hκlevel ν₁ hν₁
-      prop81_step "real-conclusion"
         set_option backward.isDefEq.respectTransparency true in
         with_reducible exact hResult
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.originalAlgebraicLevis_dominant_ambientUnitary_iff

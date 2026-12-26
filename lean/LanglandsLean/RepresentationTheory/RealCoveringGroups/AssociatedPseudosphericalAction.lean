@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCharacterAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
-import Mathlib.Algebra.Group.Action.TransferInstance
 
 /-! # Tensoring by the associated pseudospherical character
 
@@ -19,37 +17,6 @@ open scoped MonoidAlgebra TensorProduct
 namespace Langlands.RealCoveringGroups
 
 set_option quotPrecheck false
-
-/-- Multiplication identifies the tensor product by a one-dimensional
-character with the corresponding scalar twist. -/
-def characterTensorEquivScalarTwist
-    {D V : Type*} [Group D] [AddCommGroup V] [Module ℂ V]
-    (χ : D →* ℂˣ) (ρ : Representation ℂ D V) :
-    ((scalarCharacterTwist χ (1 : Representation ℂ D ℂ)).tprod ρ).Equiv
-      (scalarCharacterTwist χ ρ) := by
-  refine Representation.Equiv.mk (TensorProduct.lid ℂ V) fun g ↦ ?_
-  apply TensorProduct.ext'
-  intro a v
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Representation.tprod_apply,
-    TensorProduct.map_tmul, TensorProduct.lid_tmul, scalarCharacterTwist, MonoidHom.coe_mk,
-    OneHom.coe_mk, LinearMap.smul_apply, MonoidHom.one_apply, Module.End.one_apply]
-  simp only [map_smul, smul_smul, smul_eq_mul]
-
-private theorem scalarCharacterTwist_irreducible
-    {D V : Type*} [Group D] [AddCommGroup V] [Module ℂ V]
-    (χ : D →* ℂˣ) (ρ : Representation ℂ D V) [Representation.IsIrreducible ρ] :
-    Representation.IsIrreducible (scalarCharacterTwist χ ρ) := by
-  let e : Subrepresentation (scalarCharacterTwist χ ρ) ≃o Subrepresentation ρ := {
-    toFun := fun W ↦ ⟨W.toSubmodule, fun g v hv ↦ by
-      have hw := W.toSubmodule.smul_mem (↑((χ g)⁻¹) : ℂ) (W.apply_mem_toSubmodule g hv)
-      change (↑((χ g)⁻¹) : ℂ) • ((χ g : ℂ) • ρ g v) ∈ W.toSubmodule at hw
-      rwa [smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul] at hw⟩
-    invFun := fun W ↦ ⟨W.toSubmodule, fun g v hv ↦
-      W.toSubmodule.smul_mem (χ g : ℂ) (W.apply_mem_toSubmodule g hv)⟩
-    left_inv := fun _ ↦ Subrepresentation.toSubmodule_injective rfl
-    right_inv := fun _ ↦ Subrepresentation.toSubmodule_injective rfl
-    map_rel_iff' := Iff.rfl }
-  exact e.isSimpleOrder_iff.mpr inferInstance
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
@@ -154,7 +121,7 @@ theorem associated_pseudospherical_tensor_action
         exact congrArg (fun u : ℂˣ ↦ (χ.val z * u : ℂˣ) • v) (hξZ (pZ z))
       letI : Representation.IsIrreducible π.obj.ρ := ((hP π.obj).mp π.property).1
       have hπ' : P π' := (hP π').mpr
-        ⟨scalarCharacterTwist_irreducible _ _, χ', hχ'⟩
+        ⟨scalarCharacterTwist_irreducible _ _ inferInstance, χ', hχ'⟩
       refine ⟨hπ', e.injective ?_⟩
       change e (e.symm χ') = e (Quotient.mk _ ⟨π', hπ'⟩)
       rw [e.apply_symm_apply]

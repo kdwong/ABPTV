@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexMatrixRealif
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticOrthogonalComplexAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitaryMatrixLogarithm
-import Mathlib.Topology.Connected.PathConnected
 
 /-! # Skew-symmetric logarithms of orthogonal symplectic matrices
 

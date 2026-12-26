@@ -3,7 +3,6 @@ import LanglandsLean.AlgebraicGeometry.FixedSubgroupSmoothness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Compactness of the original Cartan fixed subgroup
@@ -48,69 +47,10 @@ theorem isCompact_orthogonalGroup_matrix (I : Type*) [Fintype I] [DecidableEq I]
       (f := fun k ↦ A i k * A i k) (fun k _ ↦ mul_self_nonneg (A i k)) (Finset.mem_univ j)
     exact abs_le.mp (abs_le_one_iff_mul_self_le_one.mpr hle)
 
-private theorem isCompact_orthogonal_units (n : ℕ) :
-    IsCompact {g : Matrix.GeneralLinearGroup (Fin n) ℝ |
-      (g : Matrix (Fin n) (Fin n) ℝ) ∈ Matrix.orthogonalGroup (Fin n) ℝ} := by
-  let f (A : Matrix.orthogonalGroup (Fin n) ℝ) : Matrix.GeneralLinearGroup (Fin n) ℝ :=
-    ⟨A, (A : Matrix (Fin n) (Fin n) ℝ)ᵀ, (Matrix.mem_orthogonalGroup_iff (Fin n) ℝ).mp A.property,
-      (Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).mp A.property⟩
-  have hf : Continuous f :=
-    Units.continuous_iff.mpr ⟨continuous_subtype_val, continuous_subtype_val.matrix_transpose⟩
-  have h : Set.range f = {g : Matrix.GeneralLinearGroup (Fin n) ℝ |
-      (g : Matrix (Fin n) (Fin n) ℝ) ∈ Matrix.orthogonalGroup (Fin n) ℝ} := by
-    ext g
-    constructor
-    · rintro ⟨A, rfl⟩
-      exact A.property
-    · intro hg
-      exact ⟨⟨g, hg⟩, Units.ext rfl⟩
-  rw [← h]
-  let : CompactSpace (Matrix.orthogonalGroup (Fin n) ℝ) :=
-    isCompact_iff_compactSpace.mp (isCompact_orthogonalGroup_matrix (Fin n))
-  exact isCompact_range hf
-
 variable (G : Scheme) [G.Over (Spec (.of ℝ))]
     [GrpObj (Scheme.asOver G (Spec (.of ℝ)))] (n : ℕ)
 
-local instance cartanMatrixRealPointsTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
-
-/-- In a faithful algebraic inverse-transpose realization of the original automorphism,
-its fixed subgroup is compact in the inherited topology of the original real points. -/
-theorem cartanFixedSubgroup_compactSpace_of_closedImmersion
-    (f : Grp.mk (Scheme.asOver G (Spec (.of ℝ))) ⟶ TauCeti.GeneralLinear.groupScheme ℝ n)
-    [IsClosedImmersion f.hom.hom.left] (θ : MulAut (points ℝ G ℝ))
-    (hθ : ∀ g, (generalLinearRealPointHom G n f (θ g) : Matrix (Fin n) (Fin n) ℝ) =
-      (↑((generalLinearRealPointHom G n f g)⁻¹) : Matrix (Fin n) (Fin n) ℝ)ᵀ) :
-    CompactSpace (cartanFixedSubgroup θ) := by
-  let R := generalLinearRealPointHom G n f
-  have hR := isClosedEmbedding_generalLinearRealPointHom G n f
-  have hset : (cartanFixedSubgroup θ : Set (points ℝ G ℝ)) =
-      R ⁻¹' {u | (u : Matrix (Fin n) (Fin n) ℝ) ∈ Matrix.orthogonalGroup (Fin n) ℝ} := by
-    ext g
-    change θ g = g ↔ (R g : Matrix (Fin n) (Fin n) ℝ) ∈ Matrix.orthogonalGroup (Fin n) ℝ
-    rw [Matrix.mem_orthogonalGroup_iff]
-    have he :
-        (R g : Matrix (Fin n) (Fin n) ℝ)ᵀ =
-          (↑((R g)⁻¹) : Matrix (Fin n) (Fin n) ℝ) ↔ θ g = g := by
-      constructor
-      · intro hh
-        apply hR.injective
-        apply Units.ext
-        rw [hθ, ← hh, Matrix.transpose_transpose]
-      · intro hg
-        have hh := hθ g
-        rw [hg] at hh
-        simpa only [Matrix.transpose_transpose] using congrArg Matrix.transpose hh
-    rw [← he]
-    have hi : (R g : Matrix (Fin n) (Fin n) ℝ) *
-        (↑((R g)⁻¹) : Matrix (Fin n) (Fin n) ℝ) = 1 :=
-      congrArg Units.val (mul_inv_cancel (R g))
-    refine ⟨fun h ↦ by rw [h]; exact hi, fun h ↦ ?_⟩
-    exact (R g).isUnit.mul_right_injective (h.trans hi.symm)
-  apply (isCompact_iff_compactSpace (s := (cartanFixedSubgroup θ : Set (points ℝ G ℝ)))).mp
-  rw [hset]
-  exact hR.isProperMap.isCompact_preimage (isCompact_orthogonal_units n)
+attribute [local instance] realPointsTopology
 
 /-- The original fixed subgroup on real points is the real-point subgroup of
 the smooth algebraic equalizer of the involution and the identity. -/
@@ -139,10 +79,8 @@ private def complexEvaluation (z : points ℝ G ℂ) : Γ(G, ⊤) →+* ℂ :=
 def complexPointsTopology : TopologicalSpace (points ℝ G ℂ) :=
   TopologicalSpace.induced (fun z a ↦ complexEvaluation G z a) inferInstance
 
-local instance cartanComplexPointsTopology : TopologicalSpace (points ℝ G ℂ) :=
-  complexPointsTopology G
-local instance cartanRealFormPointsTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
+attribute [local instance] complexPointsTopology
+attribute [local instance] realPointsTopology
 
 private theorem complexEvaluation_injective [IsAffine G] :
     Function.Injective (complexEvaluation G) := by
@@ -157,9 +95,6 @@ section ClosedImmersion
 
 variable {H : Scheme} [H.Over (Spec (.of ℝ))]
   [GrpObj (Scheme.asOver H (Spec (.of ℝ)))]
-
-local instance cartanClosedImmersionComplexPointsTopology :
-    TopologicalSpace (points ℝ H ℂ) := complexPointsTopology H
 
 private theorem complexEvaluation_postcomp
     (i : H.asOver (Spec (.of ℝ)) ⟶ G.asOver (Spec (.of ℝ)))

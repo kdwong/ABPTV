@@ -1,9 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieGroup
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2TangentSpace
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverConstruction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-!
 # The smooth structure on the actual connected rank-one double cover
@@ -257,45 +253,6 @@ theorem contMDiff_sl2RotationLift {U : Type*} [Group U] [TopologicalSpace U]
   refine ⟨(sl2RotationLift q hq).continuous, ?_⟩
   simpa only [Function.comp_def, sl2RotationLift_proj] using contMDiff_sl2Rotation
 
-/-- The actual projection differential sends the derivative of the constructed smooth source rotation to the tangent corresponding to the standard compact matrix generator.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2RotationLift_mfderiv_proj {U : Type*} [Group U] [TopologicalSpace U]
-    (q : RealCoveringGroup.AlgebraicDoubleCover (RealCoveringGroup.RealSL 2) U)
-    (hq : IsCoveringMap (q.proj : U → RealCoveringGroup.RealSL 2)) :
-    let := sl2CoverChartedSpace q.proj hq
-    mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) q.proj 1
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (sl2RotationLift q hq) 0 1) =
-      sl2TangentLinearEquiv.symm sl2CompactGenerator := by
-  let := sl2CoverChartedSpace q.proj hq
-  have hgen : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) sl2Rotation 0 1 =
-      sl2TangentLinearEquiv.symm sl2CompactGenerator := by
-    apply sl2TangentLinearEquiv.injective
-    exact sl2TangentLinearEquiv_rotation_generator.trans
-      (sl2TangentLinearEquiv.apply_symm_apply _).symm
-  have hc := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ × ℝ × ℝ))
-    (I'' := 𝓘(ℝ, ℝ × ℝ × ℝ)) (f := sl2RotationLift q hq) (g := q.proj) 0
-    ((contMDiff_sl2CoverProjection q.proj hq).mdifferentiableAt (by simp))
-    ((contMDiff_sl2RotationLift q hq).mdifferentiableAt (by simp)) 1
-  have heq : (q.proj ∘ sl2RotationLift q hq) = sl2Rotation :=
-    funext (sl2RotationLift_proj q hq)
-  change @Eq (ℝ × ℝ × ℝ)
-    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (q.proj ∘ sl2RotationLift q hq) 0 1)
-    (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) q.proj (sl2RotationLift q hq 0)
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (sl2RotationLift q hq) 0 1)) at hc
-  rw [heq, hgen] at hc
-  have hb : @Eq (ℝ × ℝ × ℝ)
-    (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) q.proj (sl2RotationLift q hq 0)
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (sl2RotationLift q hq) 0 1))
-    (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) q.proj 1
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (sl2RotationLift q hq) 0 1)) :=
-    congrArg (fun u : U ↦
-      (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) q.proj u
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (sl2RotationLift q hq) 0 1) :
-          ℝ × ℝ × ℝ)) (sl2RotationLift_zero q hq)
-  exact hb.symm.trans hc.symm
-
 /-- The constructed connected rank-one quotient cover carries the atlas pulled back from the original special linear group.
 
 Blueprint: unitary_shimura.connected_rank_one_rotation_period
@@ -335,23 +292,5 @@ Blueprint: unitary_shimura.connected_rank_one_rotation_period
 theorem sl2DoubleCover_isLocalDiffeomorph :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) ∞ sl2DoubleCover.proj :=
   sl2Cover_isLocalDiffeomorph sl2DoubleCover.proj sl2DoubleCover_isCoveringMap
-
-/-- The constructed rank-one cover satisfies the existing smooth central double-cover predicate.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2DoubleCover_isLieGroupDoubleCover :
-    IsLieGroupDoubleCover (IG := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, ℝ × ℝ × ℝ))
-      sl2DoubleCover :=
-  ⟨sl2DoubleCover_isCoveringMap, contMDiff_sl2DoubleCoverProjection⟩
-
-/-- The constructed rank-one cover satisfies the existing connected smooth central double-cover predicate; existence of the source cover is thus established.
-
-Blueprint: unitary_shimura.connected_rank_one_rotation_period
--/
-theorem sl2DoubleCover_isConnectedLieGroupDoubleCover :
-    IsConnectedLieGroupDoubleCover (IG := 𝓘(ℝ, ℝ × ℝ × ℝ)) (IE := 𝓘(ℝ, ℝ × ℝ × ℝ))
-      sl2DoubleCover :=
-  ⟨sl2DoubleCover_isLieGroupDoubleCover, inferInstance⟩
 
 end Langlands.RealCoveringGroups

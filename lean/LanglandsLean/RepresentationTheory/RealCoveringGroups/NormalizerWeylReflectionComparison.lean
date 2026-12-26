@@ -1,6 +1,5 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.RootSystem.WeylGroup
-import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-! # Identifying a normalizer quotient by its reflection representatives -/
 

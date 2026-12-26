@@ -1,14 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplecticRootCriterion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalClassAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCenter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCartanIntersection
 
 /-! # The original compact Cartan and the base center -/
 
@@ -20,36 +13,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-/-- Restricting a genuine Cartan central character along the literal global
-center inclusion gives a genuine global central character.
-
-Blueprint: unitary_shimura.original_pseudospherical_central_character_bijection
--/
-theorem centralCharacter_globalRestriction_genuine
-    {G E V : Type*} [Group G] [Group E]
-    [AddCommGroup V] [Module ℂ V] [Nontrivial V]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E) (M : Subgroup G)
-    (j : Subgroup.center E →* Subgroup.center (C.preimage M))
-    (hj : ∀ z, (((j z : C.preimage M) : E)) = (z : E))
-    (ρ : Representation ℂ (C.preimage M) V)
-    (χ : Subgroup.center (C.preimage M) →* ℂˣ)
-    (hχ : HasCentralCharacter ρ χ) (hρ : (preimageCover C M).IsGenuine ρ) :
-    (χ.comp j) ⟨C.z, z_mem_center C⟩ = -1 := by
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
-  have hz : (j ⟨C.z, z_mem_center C⟩ : C.preimage M) = (preimageCover C M).z :=
-    Subtype.ext (hj ⟨C.z, z_mem_center C⟩)
-  have h : (χ (j ⟨C.z, z_mem_center C⟩) : ℂ) • v = -v := by
-    rw [← hχ, hz]
-    exact hρ v
-  apply Units.ext
-  change (χ (j ⟨C.z, z_mem_center C⟩) : ℂ) = -1
-  exact smul_left_injective ℂ hv (by simpa only [neg_one_smul] using h)
-
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -59,14 +24,9 @@ local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 
-local instance originalGlobalCharactersAlgebraicGroup : IsAlgebraicGroup G.X.left (Spec R) := {
-  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-  toLocallyOfFiniteType := inferInstance }
-
 local notation "Tangent" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
 
-local instance originalGlobalCharactersFinite : FiniteDimensional ℝ Tangent :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
   (θ : MulAut (S ⟶ G.X)) (hθ : ∀ x, θ x = x ≫ ϑ.hom.hom)
@@ -102,43 +62,6 @@ theorem center_le_splitTorus_points_of_regularCartan
     P hP hT a hrange H hreg
   rw [← he, subgroupSchemePoints_algebraicRealPointCentralizer]
   exact Subgroup.center_le_centralizer _
-
-include ϑ hϑ hθ in
-set_option backward.isDefEq.respectTransparency false in
-/-- Once the actual finite global base center lies in the original split
-torus, it lies in the original compact Cartan. Finiteness is explicit in
-this auxiliary lemma, not an assumption of the original principal result.
-
-Blueprint: unitary_shimura.original_pseudospherical_central_character_bijection
--/
-theorem center_le_compactCartanIntersection_of_finite_center
-    (P : Subobject G) (hP : IsClosedSubgroupScheme G P)
-    (hT : IsSplitTorus ℝ (P : Grp (Over (Spec R))))
-    (B : Subgroup (S ⟶ G.X))
-    (hA : borelThetaIntersection θ B = subgroupSchemePoints G P S)
-    [CompactSpace (cartanFixedSubgroup θ)] [Finite (Subgroup.center (S ⟶ G.X))]
-    (hZ : Subgroup.center (S ⟶ G.X) ≤ subgroupSchemePoints G P S) :
-    Subgroup.center (S ⟶ G.X) ≤ compactCartanIntersection θ B := by
-  let T := (P : Grp (Over (Spec R)))
-  let j : (S ⟶ T.X) →* (S ⟶ G.X) := ((yonedaGrp.map P.arrow).app (op S)).hom
-  have hji : Function.Injective j := subgroupSchemePoints_injective G P S
-  let Z := Subgroup.center (S ⟶ G.X)
-  let H := Z.comap j
-  let : Finite H := Finite.of_injective (j.subgroupComap Z) (fun x y h ↦
-    Subtype.ext (hji (congrArg Subtype.val h)))
-  let : CompactSpace H := Finite.compactSpace
-  obtain ⟨_, hsq⟩ := Langlands.Tori.compactSubgroup_finite_and_sq_eq_one T hT H
-  have hM := (cartanInvolution_inverts_splitCartan G P hP hT ϑ hϑ θ hθ B hA).2
-  intro z hz
-  apply (hM z).mpr
-  refine ⟨hA.symm ▸ hZ hz, ?_⟩
-  obtain ⟨p, hp⟩ := hZ hz
-  let t : S ⟶ T.X := p
-  have ht : j t = z := hp
-  let q : H := ⟨t, by change j t ∈ Z; rw [ht]; exact hz⟩
-  have he := congrArg (fun x : H ↦ j (x : S ⟶ T.X)) (hsq q)
-  change j (t ^ 2) = j 1 at he
-  rwa [map_pow, map_one, ht] at he
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3500000 in
@@ -282,13 +205,7 @@ theorem center_le_original_compactCartanIntersection
     ((yonedaGrp.map T.arrow).app (op S)).hom
   have hrange : (LieGroups.homLieDifferential (I := Chart (T : Grp (Over (Spec R))))
       (J := Chart G) j).toLinearMap.range = a.toSubmodule := by
-    ext X
-    constructor
-    · rintro ⟨Y, rfl⟩
-      exact (heT Y) ▸ (eT Y).property
-    · intro hX
-      obtain ⟨Y, hY⟩ := eT.surjective ⟨X, hX⟩
-      exact ⟨Y, (heT Y).symm.trans (congrArg Subtype.val hY)⟩
+    exact range_eq_cartan_of_linearEquiv _ eT heT
   have hnonzero (α : a.root) : ∃ X : a, (α.1 : a →ₗ[ℝ] ℝ) X ≠ 0 := by
     by_contra! hz
     exact a.isNonZero_coe_root α (funext hz)

@@ -20,54 +20,6 @@ open scoped ContDiff Manifold
 namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A smooth homomorphism has bijective differential on the indicated
-subgroups when its ambient differential is bijective and their
-inclusion images satisfy the inverse-image identity.
-
-Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
--/
-theorem bijective_homLieDifferential_of_subgroup_square
-    {E F U V G H S T : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup U] [NormedSpace ℝ U]
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [Group G] [TopologicalSpace G] [ChartedSpace E G] [LieGroup 𝓘(ℝ, E) ∞ G]
-    [Group H] [TopologicalSpace H] [ChartedSpace F H] [LieGroup 𝓘(ℝ, F) ∞ H]
-    [Group S] [TopologicalSpace S] [ChartedSpace U S] [LieGroup 𝓘(ℝ, U) ∞ S]
-    [Group T] [TopologicalSpace T] [ChartedSpace V T] [LieGroup 𝓘(ℝ, V) ∞ T]
-    (p : G →* H) (q : S →* T) (i : S →* G) (j : T →* H)
-    (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
-    (hq : ContMDiff 𝓘(ℝ, U) 𝓘(ℝ, V) ∞ q)
-    (hi : ContMDiff 𝓘(ℝ, U) 𝓘(ℝ, E) ∞ i)
-    (hj : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, F) ∞ j)
-    (hsq : p.comp i = j.comp q) :
-    let dp := LieGroups.homLieDifferential (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, F)) p
-    let dq := LieGroups.homLieDifferential (I := 𝓘(ℝ, U)) (J := 𝓘(ℝ, V)) q
-    let di := LieGroups.homLieDifferential (I := 𝓘(ℝ, U)) (J := 𝓘(ℝ, E)) i
-    let dj := LieGroups.homLieDifferential (I := 𝓘(ℝ, V)) (J := 𝓘(ℝ, F)) j
-    Function.Bijective dp → Function.Injective di → Function.Injective dj →
-    di.toLinearMap.range = dj.toLinearMap.range.comap dp.toLinearMap →
-    Function.Bijective dq := by
-  intro dp dq di dj hdp hdi hdj hr
-  have hcomp : dp.comp di = dj.comp dq := by
-    rw [← LieGroups.homLieDifferential_comp i p hi hp, hsq,
-      LieGroups.homLieDifferential_comp q j hq hj]
-  have hcompApply (X : U) : dp (di X) = dj (dq X) := DFunLike.congr_fun hcomp X
-  constructor
-  · intro X Y hXY
-    apply hdi (hdp.injective ?_)
-    rw [hcompApply, hcompApply, hXY]
-  · intro Y
-    obtain ⟨X, hX⟩ := hdp.surjective (dj Y)
-    have hmem : X ∈ di.toLinearMap.range := by
-      rw [hr]
-      exact ⟨Y, hX.symm⟩
-    obtain ⟨Z, hZ⟩ := hmem
-    exact ⟨Z, hdj ((hcompApply Z).symm.trans (hZ ▸ hX))⟩
-
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2200000 in
 /-- The original inverse-image subgroup has a smooth original inclusion,
 whose actual differential image is the inverse image under the actual

@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearCartanEndpointGeneration
 
@@ -15,23 +14,13 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 
-abbrev originalLinearEndpointsOver := fun X ↦ @RealGroupPoints.over X
-abbrev originalLinearEndpointsGrpObj := fun X ↦ @RealGroupPoints.groupObject X
-abbrev originalLinearEndpointsSmooth := fun X ↦ @RealGroupPoints.smooth X
-abbrev originalLinearEndpointsTopology := fun X ↦ @RealGroupPoints.topology X
-abbrev originalLinearEndpointsCharted := fun X ↦ @RealGroupPoints.charts X
-attribute [local instance] originalLinearEndpointsOver originalLinearEndpointsGrpObj
-  originalLinearEndpointsSmooth originalLinearEndpointsTopology originalLinearEndpointsCharted
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 local notation "Chart" X:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X X))) → ℝ)
 local notation "Tangent" X:arg => GroupLieAlgebra (Chart X) (SR ⟶ Grp.X X)
-abbrev originalLinearEndpointsLieGroup := fun X ↦ @RealGroupPoints.lieGroup X
-attribute [local instance] originalLinearEndpointsLieGroup
-abbrev originalLinearEndpointsT2 := fun X ↦ @RealGroupPoints.hausdorff X
-attribute [local instance] originalLinearEndpointsT2
-local instance originalLinearEndpointsFinite (X : Grp (Over (Spec RR))) [IsAffine X.X.left] [Smooth X.X.hom] :
-    FiniteDimensional ℝ (Tangent X) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension X.X.left) → ℝ)
-  infer_instance
+attribute [local instance] originalCompactComponentsLieGroup
+attribute [local instance] originalCompactComponentsT2
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (G : Grp (Over (Spec RR))) (P : Subobject G)
   [IsAffine G.X.left] [Smooth G.X.hom] [HasCentralRadical ℝ (Tangent G)]

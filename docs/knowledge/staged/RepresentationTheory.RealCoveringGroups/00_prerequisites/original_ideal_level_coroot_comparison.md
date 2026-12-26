@@ -14,6 +14,12 @@ uses:
   - unitary_shimura.classified_long_root_families
   - unitary_shimura.original_ideal_cartan_type
   - unitary_shimura.highest_weight_tested_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealLevelCorootComparison
+  declarations:
+    - Langlands.RealCoveringGroups.original_ideal_levelCorootSet_comparisons
 verification: {}
 ---
 

@@ -32,33 +32,25 @@ local notation "M" => (orthogonalProductSplitWeylAction e).ker
 local notation "ρ[" k "," b "]" => typeBExteriorTensorRepresentation (J := J) (k + Bool.toNat b) k
 local notation "H[" k "," b "]" => typeBExteriorHodge (J := J) k b
 
-local instance typeBMiddleHodgeCoordinateModule (r s : ℕ) : Module ℂ V[r,s] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
-local instance typeBMiddleHodgeCoordinateAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeBExteriorTensorAddCommGroup
 
 omit [LinearOrder J] in
 private theorem card_right_middle (k : ℕ) (h : Fintype.card J = 2 * k) :
     k + k = Fintype.card J := by omega
 
-omit [LinearOrder J] in
-private theorem card_left_middle (k : ℕ) (h : Fintype.card J = 2 * k + 1) :
-    k + 1 + (k + 1) = Fintype.card IL := by
-  change _ = Fintype.card (Unit ⊕ J)
-  simp only [Fintype.card_sum, Fintype.card_unit]
-  omega
-
 private def hodgeIndex (k : ℕ) (b : Bool)
     (h : Fintype.card J = 2 * k + b.toNat) : Equiv.Perm P[k,b] :=
   match b with
   | false => Equiv.prodCongr (Equiv.refl _) (powersetCard.compl (card_right_middle k h))
-  | true => Equiv.prodCongr (powersetCard.compl (card_left_middle k h)) (Equiv.refl _)
+  | true => Equiv.prodCongr (powersetCard.compl (typeBMiddle_card_left k h)) (Equiv.refl _)
 
 private def hodgeSign (k : ℕ) (b : Bool)
     (h : Fintype.card J = 2 * k + b.toNat) : P[k,b] → ℂ :=
   match b with
   | false => fun p ↦ orthogonalHodgeSign (card_right_middle k h) p.2
-  | true => fun p ↦ orthogonalHodgeSign (card_left_middle k h) p.1
+  | true => fun p ↦ orthogonalHodgeSign (typeBMiddle_card_left k h) p.1
 
 private theorem hodgeIndex_involutive (k : ℕ) (b : Bool)
     (h : Fintype.card J = 2 * k + b.toNat) (p : P[k,b]) :
@@ -76,8 +68,8 @@ private theorem hodgeSign_ne_zero (k : ℕ) (b : Bool)
     rcases orthogonalHodgeSign_eq_one_or_neg_one (card_right_middle k h) p.2 with he | he <;>
       simp [he]
   | true =>
-    change orthogonalHodgeSign (card_left_middle k h) p.1 ≠ 0
-    rcases orthogonalHodgeSign_eq_one_or_neg_one (card_left_middle k h) p.1 with he | he <;>
+    change orthogonalHodgeSign (typeBMiddle_card_left k h) p.1 ≠ 0
+    rcases orthogonalHodgeSign_eq_one_or_neg_one (typeBMiddle_card_left k h) p.1 with he | he <;>
       simp [he]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -86,7 +78,7 @@ private theorem hodge_basis (k : ℕ) (b : Bool)
     H[k,b] (B[k,b] p) = hodgeSign k b h p • B[k,b] (hodgeIndex k b h p) := by
   cases b with
   | false => exact typeBExteriorHodge_right_basis k (card_right_middle k h) p.1 p.2
-  | true => exact typeBExteriorHodge_left_basis k (card_left_middle k h) p.1 p.2
+  | true => exact typeBExteriorHodge_left_basis k (typeBMiddle_card_left k h) p.1 p.2
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem hodge_coord (k : ℕ) (b : Bool) (h : Fintype.card J = 2 * k + b.toNat)
@@ -140,11 +132,11 @@ private theorem hodgeIndex_diag_off [Nonempty J] (k : ℕ) (b : Bool)
     rw [powersetCard.mem_compl] at hh
     tauto
   | true =>
-    change powersetCard.compl (card_left_middle k h) (typeBExteriorIndex true T) =
+    change powersetCard.compl (typeBMiddle_card_left k h) (typeBExteriorIndex true T) =
       typeBExteriorIndex true T at he
     have hz : z ∈ typeBExteriorIndex true T :=
       (mem_typeBExteriorIndex_additional true T).mpr rfl
-    have hn : z ∉ powersetCard.compl (card_left_middle k h) (typeBExteriorIndex true T) := by
+    have hn : z ∉ powersetCard.compl (typeBMiddle_card_left k h) (typeBExteriorIndex true T) := by
       rw [powersetCard.mem_compl]
       exact not_not.mpr hz
     exact hn (he.symm ▸ hz)
@@ -202,8 +194,8 @@ private theorem invariant_support_hodge (k : ℕ) (b : Bool)
         rw [powersetCard.mem_compl]
         exact hshared j
     | true =>
-      change powersetCard.compl (card_left_middle k h) p.1 = typeBExteriorIndex true p.2
-      apply exteriorIndex_of_membership true (powersetCard.compl (card_left_middle k h) p.1) p.2
+      change powersetCard.compl (typeBMiddle_card_left k h) p.1 = typeBExteriorIndex true p.2
+      apply exteriorIndex_of_membership true (powersetCard.compl (typeBMiddle_card_left k h) p.1) p.2
       · rw [powersetCard.mem_compl]
         simp only [iff_true]
         exact hz

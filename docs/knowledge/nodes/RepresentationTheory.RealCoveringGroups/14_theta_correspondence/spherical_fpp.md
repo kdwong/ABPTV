@@ -19,20 +19,16 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalSphericalFPP
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedFactors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CanonicalFPP
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanRankOne
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanCoordinates
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedWordDomain
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.SplitLinearFPP
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalMultiplicityFPP
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.HarishChandraFPP
   declarations:
   - Langlands.RealCoveringGroups.SphericalFPP
   - Langlands.RealCoveringGroups.reducedWeylFactors
   - Langlands.RealCoveringGroups.canonical_cartan_fpp_obstruction
-  - Langlands.RealCoveringGroups.original_cartan_rank_one_of_section13
   - Langlands.RealCoveringGroups.exists_original_cartan_coordinates
   - Langlands.RealCoveringGroups.nonneg_coroot_argument_of_reduced_product
-  - Langlands.RealCoveringGroups.sphericalFPP_split_linear
   - Langlands.RealCoveringGroups.sphericalFPP_of_multiplicity_forms
   - Langlands.RealCoveringGroups.sphericalFPP
 source:
@@ -74,8 +70,7 @@ used in its factors are
 The function `reducedWeylFactors` records the pairs \((i_j,\beta_j)\).
 These roots are positive when the word is reduced.
 
-**Admitted prerequisites.** The original long-form criterion of Theorem
-13.10 and the factorization (13.12) are the admitted Section 13 inputs.
+**Admitted prerequisites.** The original long-form criterion of [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) and the factorization (13.12) are the admitted Section 13 inputs.
 For the compact multiplicities the criterion supplies the Hermitian long form
 at an opposing parameter with zero central part. On the complexified derived
 Cartan the normalized rank-one integral has compact weights $0,\pm2$.
@@ -120,7 +115,7 @@ restricted form. These comparisons are proved in the cited declarations.
 
 Suppose that \(J_G(\lambda)\) is unitary and that
 \(S=\{\alpha\in\Delta:\langle\nu,\alpha^\vee\rangle>1\}\)
-is nonempty. Theorem 13.10 gives \(w_0\nu=-\nu\) and a nonnegative
+is nonempty. [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) gives \(w_0\nu=-\nu\) and a nonnegative
 initial long form. Let
 \(\eta=\sum_{\alpha\in S}\varpi_\alpha\), where the fundamental
 weights satisfy
@@ -164,9 +159,13 @@ The proof includes singular long forms at reducibility parameters.
 Only the Cartan restriction is asserted to have constant rank; the full
 adjoint representation is not required to be petite. \(\square\)
 
+## Applications
+
 The application to complex orthogonal parameters is
 [[node:unitary_shimura.orthogonal_spherical_bound|Lemma 14.6]].
 The formal proof of [[lean:Langlands.RealCoveringGroups.sphericalFPP]]
 uses [[lean:Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners]]
 for the Section 13 assumptions stated above.
 [Verification of the general theorem and Lemma 14.6](https://github.com/kdwong/ABPTV/blob/main/docs/knowledge/reviews/spherical-fpp-lemma-14-6-verification-2026-11-23.json)
+
+The earlier Lean edition contains supporting arguments in [`OriginalCartanRankOne.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/OriginalCartanRankOne.lean#L25) and [`SplitLinearFPP.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/SplitLinearFPP.lean#L46).

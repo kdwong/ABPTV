@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.Invertible
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SpinGroupTopology
 
 /-!
@@ -17,9 +18,6 @@ namespace Langlands.ClassicalAndExceptionalGroups
 section Field
 
 variable {k : Type*} [Field k] [CharZero k] {M : Type*} [AddCommGroup M] [Module k M]
-
-local instance spinVectorTwoInvertibleOverField : Invertible (2 : k) :=
-  invertibleOfNonzero (by norm_num)
 
 /-- Projection onto the vector subspace, using the existing exterior
 algebra comparison and the exterior degree-one projection. -/
@@ -50,9 +48,6 @@ end Field
 
 variable {M : Type*} [AddCommGroup M] [Module ℝ M]
 
-local instance spinVectorTwoInvertible : Invertible (2 : ℝ) :=
-  invertibleOfNonzero (by norm_num)
-
 /-- Projection onto the vector subspace, using the existing exterior
 algebra comparison and the exterior degree-one projection. -/
 def cliffordVectorProjection (Q : QuadraticForm ℝ M) : CliffordAlgebra Q →ₗ[ℝ] M :=
@@ -81,59 +76,46 @@ private def spinVectorLinear (Q : QuadraticForm ℝ M) (u : spinGroup Q) : Modul
   map_add' v w := by simp only [map_add, mul_add, add_mul]
   map_smul' a v := by simp only [map_smul, mul_smul_comm, smul_mul_assoc, RingHom.id_apply]
 
-private theorem ι_spinVectorLinear (Q : QuadraticForm ℝ M) (u : spinGroup Q) (v : M) :
-    CliffordAlgebra.ι Q (spinVectorLinear Q u v) =
+private theorem exists_spin_conjugate (Q : QuadraticForm ℝ M) (u : spinGroup Q) (v : M) :
+    ∃ w, CliffordAlgebra.ι Q w =
       (u : CliffordAlgebra Q) * CliffordAlgebra.ι Q v * (u⁻¹ : spinGroup Q) := by
   have h := spinGroup.conjAct_smul_ι_mem_range_ι (x := spinGroup.toUnits u) u.property v
   rw [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct, ← map_inv] at h
-  change (u : CliffordAlgebra Q) * CliffordAlgebra.ι Q v * (u⁻¹ : spinGroup Q) ∈
-    LinearMap.range (CliffordAlgebra.ι Q) at h
-  obtain ⟨w, hw⟩ := h
-  change CliffordAlgebra.ι Q (cliffordVectorProjection Q
-    ((u : CliffordAlgebra Q) * CliffordAlgebra.ι Q v * (u⁻¹ : spinGroup Q))) = _
-  rw [← hw, cliffordVectorProjection_ι]
+  exact h
 
-private theorem spinVectorLinear_one (Q : QuadraticForm ℝ M) :
-    spinVectorLinear Q 1 = 1 := by
-  ext v
-  apply clifford_ι_injective Q
-  rw [ι_spinVectorLinear]
-  simp
-
-private theorem spinVectorLinear_mul (Q : QuadraticForm ℝ M) (u v : spinGroup Q) :
-    spinVectorLinear Q (u * v) = spinVectorLinear Q u * spinVectorLinear Q v := by
-  ext w
-  apply clifford_ι_injective Q
-  rw [ι_spinVectorLinear, Module.End.mul_apply, ι_spinVectorLinear, ι_spinVectorLinear,
-    mul_inv_rev]
-  change ((u : CliffordAlgebra Q) * (v : CliffordAlgebra Q)) * CliffordAlgebra.ι Q w *
-      ((v⁻¹ : spinGroup Q) * (u⁻¹ : spinGroup Q) : spinGroup Q) =
-    (u : CliffordAlgebra Q) *
-      ((v : CliffordAlgebra Q) * CliffordAlgebra.ι Q w * (v⁻¹ : spinGroup Q)) * (u⁻¹ : spinGroup Q)
-  simp only [Submonoid.coe_mul, mul_assoc]
-
-/-- The defining representation of the actual real Spin group on its
-original vector space.
+/-- The defining representation of the real Spin group on its vector space.
 
 Blueprint: classical_and_exceptional_groups.spin_vector_action
 -/
-def spinVectorAction (Q : QuadraticForm ℝ M) : spinGroup Q →* (Module.End ℝ M)ˣ where
-  toFun u :=
-    ⟨spinVectorLinear Q u, spinVectorLinear Q u⁻¹,
-      by rw [← spinVectorLinear_mul, mul_inv_cancel, spinVectorLinear_one],
-      by rw [← spinVectorLinear_mul, inv_mul_cancel, spinVectorLinear_one]⟩
-  map_one' := Units.ext (spinVectorLinear_one Q)
-  map_mul' u v := Units.ext (spinVectorLinear_mul Q u v)
+def spinVectorAction (Q : QuadraticForm ℝ M) : spinGroup Q →* (Module.End ℝ M)ˣ :=
+  MonoidHom.toHomUnits {
+    toFun := spinVectorLinear Q
+    map_one' := by
+      ext v
+      change cliffordVectorProjection Q
+        (((1 : spinGroup Q) : CliffordAlgebra Q) * CliffordAlgebra.ι Q v *
+          ((1 : spinGroup Q)⁻¹ : spinGroup Q)) = v
+      simp [cliffordVectorProjection_ι]
+    map_mul' := by
+      intro u v
+      ext w
+      obtain ⟨z, hz⟩ := exists_spin_conjugate Q v w
+      simp only [Module.End.mul_apply, spinVectorLinear, LinearMap.coe_mk, AddHom.coe_mk,
+        mul_inv_rev, Submonoid.coe_mul, ← hz, cliffordVectorProjection_ι]
+      rw [hz]
+      simp only [mul_assoc] }
 
-/-- The action is intertwined with actual Clifford conjugation by the
-original vector inclusion.
+/-- The Clifford inclusion intertwines the vector action with conjugation.
 
 Blueprint: classical_and_exceptional_groups.spin_vector_action
 -/
 theorem ι_spinVectorAction (Q : QuadraticForm ℝ M) (u : spinGroup Q) (v : M) :
     CliffordAlgebra.ι Q ((spinVectorAction Q u : Module.End ℝ M) v) =
-      (u : CliffordAlgebra Q) * CliffordAlgebra.ι Q v * (u⁻¹ : spinGroup Q) :=
-  ι_spinVectorLinear Q u v
+      (u : CliffordAlgebra Q) * CliffordAlgebra.ι Q v * (u⁻¹ : spinGroup Q) := by
+  obtain ⟨w, hw⟩ := exists_spin_conjugate Q u v
+  change CliffordAlgebra.ι Q (cliffordVectorProjection Q
+    ((u : CliffordAlgebra Q) * CliffordAlgebra.ι Q v * (u⁻¹ : spinGroup Q))) = _
+  rw [← hw, cliffordVectorProjection_ι]
 
 /-- Clifford conjugation by the actual Spin group preserves the quadratic form.
 

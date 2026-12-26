@@ -1,6 +1,175 @@
-# ABPTV reduction experiment
+# The algebraic Harish-Chandra edition
 
-This report and the inventories under `reduction/current/` describe the compact experiment before its integration on 12 December 2026. The saved sources and the final outcome of its last build are recorded in the [compact source checkpoint](PROPOSITION81_CHECKPOINT.md).
+The [catalogue](MAIN_THEOREM_PRESERVATION.md) records all 61 paper entries in
+14 sections. Of these, 56 have assigned Lean declarations. Theorems 13.10 and
+13.23 and Lemma 14.1 remain hypotheses. Conjectures 1.3 and 7.1 remain open.
+The [mathematical assumptions](docs/knowledge/paper/admissions.md) and the
+[verification record](docs/knowledge/reviews/algebraic-category-verification.json)
+distinguish the hypotheses of each proof from its conclusion.
+
+## Source comparison
+
+| Edition or part | Files | Lines | Excluding comments and blanks |
+| --- | ---: | ---: | ---: |
+| [Earlier GitHub edition](https://github.com/kdwong/ABPTV/tree/975b0697b5c2249e2b5329775a985cd1792dda7d) | 2,211 | 439,843 | 362,176 |
+| Compact experiment | 2,131 | 425,376 | 348,985 |
+| Combined edition at the beginning of this revision | 2,080 | 404,458 | 330,844 |
+| **Current project** | 1,542 | 317,322 | 260,429 |
+| Current default target | 1,541 | 317,280 | 260,389 |
+| Current real covering group directory and its import module | 1,411 | 294,841 | 243,293 |
+| [Harish-Chandra library](lean/HarishChandra.md) | 26 | 3,413 | 2,414 |
+
+The project has **87,136 fewer lines** than the combined edition.
+The last three rows overlap. The project count includes
+the shared mathematical foundations and the separate Cartan check. It excludes
+dependencies, package configuration and maintenance scripts.
+[Detailed counts](reduction/verification/algebraic-category/changes.json).
+
+### Algebraic Harish-Chandra modules
+
+| Change | Net change in lines |
+| --- | ---: |
+| Pairs, modules, restriction, subquotients and central characters | +56 |
+| Invariant forms, radicals, multiplicities and reflections | −2,078 |
+| The positive form in Lemma 14.8 and Theorem 14.2 | −216 |
+| The compact orbit and equivariant lifts | −59 |
+| Independent library including the comodule equivalence | +1,556 |
+| Import of the library | +1 |
+| Applications to central actions, simple quotients and equivariant lifts | −475 |
+| **Total including new proofs** | **−1,215** |
+
+The independently importable library contains 10 shared files
+and 16 new ones. Before the general equivalence of rational actions
+and comodules, the shared files contained 1,857 lines. They now
+contain 1,966. The new files contribute 1,447.
+Thus the library added 1,556 lines. Including one import and
+subtracting the 475 lines saved in applications gives a net
+change of +1,082 lines. These changes are already included
+in the table above.
+
+A further 1,532 lines were saved by sharing the arguments for
+induction and spherical subquotients. These figures exclude the separate
+removal of independent material. The [account of the real groups](reduction/geometry.md)
+explains the uses of real points, covering maps and normalized intertwining operators.
+
+### Scope of the reformulations
+
+Of the 123 declarations assigned to paper numbers, 117 have the
+same types by Lean's definitional equality after expansion of the retired
+local definitions. The six reformulated declarations belong to Theorem 1.5,
+Definition 5.5, Proposition 5.6 and Lemma 14.8. Of the six additional
+declarations compared with this group, only the metaplectic parametrization
+changed. A separate comparison of 47 supporting declarations, including
+two in the first group, found no differences. These comparisons concern
+the statements in the present mathematical setting. They do not assert
+an equivalence with the former analytic category.
+
+For [Definition 5.5 and Proposition 5.6](docs/knowledge/paper/05.md), let $C$
+be the compact group of the real cover and let $r:C\to K$ be its specified
+complexification. In particular $r$ is injective, its image is Zariski dense
+and restriction identifies the regular functions on $K$ with the smooth
+representative functions on $C$. The existence of such a complexification
+for every real cover is outside the assertion. The distinguished quotient
+is simple, the nonidentity kernel element acts by $-1$, and for each such
+complexification the action of $C$ on the quotient extends uniquely to a
+rational action making the quotient a Harish-Chandra module. The
+class bijections refer to this category.
+
+In [Theorem 1.5](docs/knowledge/paper/01.md) the occurrence of the
+half-determinant and the invariant form are tested after restriction along
+$r$. The deduction uses the parametrization, Lemma 14.1, Theorem 14.2
+and the orthogonal restriction comparison. The separate
+[metaplectic parametrization](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalClassBijections.lean)
+applies when the chosen family is realized by the normalized principal
+series and the prescribed genuine half-determinant has level at most $1/2$.
+
+For [Lemma 14.8](docs/knowledge/paper/14.md), averaging over the finite Weyl
+group gives the auxiliary invariant positive definite Hermitian form.
+The proof uses the Section 8 reduction, the necessary condition for
+unitarity in Theorem 13.10 and factorization (13.12).
+
+### Imports of the numbered results
+
+The witnesses of the 56 assigned entries occur in 80 files.
+Following their imports gives 1,528 project files.
+Every ABPTV proof file occurs among these imports. Apart from the three catalogues,
+the 10 remaining files belong to the independent Harish-Chandra library.
+They contain 26 lemmas and theorems in 1,084
+lines, including the results on the abelian category and its Serre subcategory.
+
+All of these files belong to the default build. The [dependency table](reduction/verification/algebraic-category/numbered-support.json)
+counts the project declarations occurring in the types and proofs of
+each numbered result. In particular, the metaplectic parametrization and
+the exhaustion theorem use the same normalized family.
+Sharing a file with another theorem does not make one a consequence of the other.
+
+### Cost of the proofs
+
+In (8.3)(b), applying the linear Levi criterion separately and comparing its
+conclusion with the goal reduced one individual check from 1,287 to 774 seconds.
+The comparison at a dominant imaginary parameter remained expensive. One
+individual check took 4,054 seconds. The [timings](reduction/verification/algebraic-category/times.json)
+record elapsed times on this computer, including imports, under varying load.
+
+The [Cartan lattice and center](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanLatticeCenter.lean)
+required 12,926 seconds for 381 lines.
+Separating the construction of the lifted coroots increased this file to
+445 lines and took 13,001 seconds in
+a separate check. The shorter proof was retained. The profiler for the
+longer version recorded approximately
+6,260 seconds for elaboration and
+6,290 seconds for writing the compiled module.
+The intervals may overlap.
+
+Using one Cartan retraction for both principal-series restrictions
+reduced the [argument](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricBorelPrincipalSeries.lean) from
+772 lines in four files to 297 lines in one. The four
+earlier checks took 944 seconds in total. The combined proof
+took 973 seconds under Lake and
+618 seconds in a separate check.
+
+The [pseudospherical class bijections](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalClassBijections.lean)
+illustrate a cost of sharing hypotheses. The four proofs now use a single
+list of hypotheses, reducing 818 lines to 565.
+Under Lake the combined file took 997 seconds,
+whereas the four earlier files took 406 seconds in total.
+The combined file took 1,758 seconds in a separate
+single-threaded check. The measurements include different imports and
+system loads.
+
+Of the 859 files with recorded times and matching sources,
+the following took the longest to check. The times include the cost of
+loading dependencies. Checks made in parallel overlap.
+
+| File | Seconds |
+| --- | ---: |
+| [OriginalCartanLatticeCenter](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanLatticeCenter.lean) | 12,926 |
+| [TypeDOriginalGenuinePetite](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeDOriginalGenuinePetite.lean) | 3,425 |
+| [OriginalAlgebraicDominantComparison](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalAlgebraicDominantComparison.lean) | 2,988 |
+| [TypeBOriginalLemma1210Matrix](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeBOriginalLemma1210Matrix.lean) | 2,797 |
+| [OriginalClassicalPetiteIdentity](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalClassicalPetiteIdentity.lean) | 2,588 |
+| [ProductSphericalPetiteClassification](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ProductSphericalPetiteClassification.lean) | 2,419 |
+
+### Repeated statements
+
+The comparison identified **75 redundant statements in 68 families** of
+143 declarations. It takes account of implicit hypotheses and local instances.
+In 63 families one common declaration remains. The other
+5 families no longer require a local declaration.
+Across all 68 families the length decreased from 3,268 to 2,262 lines, a saving of
+1,006 lines including documentation and local options. Changes to applications
+are included in the project count. The comparisons measure overlapping parts
+of the project. Every paper number retains its own entry.
+
+The earlier edition preserves independent
+supporting proofs outside the present scope. Deleting an unproved auxiliary
+assertion does not constitute a proof of that assertion.
+
+---
+
+# Historical comparison of the compact edition
+
+This report and the inventories under `reduction/current/` describe the compact experiment before its integration on 12 December 2026. The [guide to Proposition 8.1](PROPOSITION81_CHECKPOINT.md) distinguishes that draft from the present proof.
 
 The independent reference revision is `c3863ce916cae85f3bc6f228628ff3afd87627e1`. The local tag `reduction-baseline-20261123` preserves it. The experimental branch is `experiment/lean-70pct-reduction`. All dependency checkouts, compiler products and verification logs for the experiment are private to this clone. The paper blueprint retains the baseline scope of all numbered entries.
 
@@ -37,7 +206,7 @@ The reference has 430,082 physical lines. At the geometric reconstruction checkp
 | Affine real group schemes and their groups of real points | 345 | Eight equalities by reflexivity certify the original group object, topology, smoothness and Lie group constructions. There are 514 replacements in 83 modules. Both foundational modules and two full applications passed independent checks. [Applications and source digests](reduction/verification/real-points/applications.json) · [Definitional equalities](reduction/VerifyRealGroupPoints.lean) |
 | Integral curves of left-invariant fields and the bracket of a differentiated automorphism | 121 | The pinned Lie-group library supplies left translation, global existence, smoothness, uniqueness and bracket naturality. All 26 original declarations, including the private mathematical lemmas, have identical kernel types and transitive axioms. [Comparison](reduction/verification/fundamental-lie-differentiation/comparison.json) |
 | The conjugating element for Cartan involutions, with its action on the fixed space | 115 | The fixed-space result gives the weaker conjugacy, including the reductive case. All nine original declarations have identical elaborated types and axioms. [Comparison](reduction/verification/cartan-conjugacy/comparison.json) |
-| Rank bounds from the squares of coordinates in the theta correspondence | 56 | A single comparison of the largest added square gives both rank inequalities. All thirteen original declarations agree. Theorems 1.4 and 1.5 were both checked again. [Rank bound](reduction/verification/theta-rank-bound/comparison.json) · [Principal statements](reduction/verification/principal-theorems-after-theta/comparison.json) |
+| Rank bounds from the squares of coordinates in the theta correspondence | 56 | A single comparison of the largest added square gives both rank inequalities. All thirteen original declarations agree. Theorems 1.4 and 1.5 were both checked again. [Rank bound](reduction/verification/theta-rank-bound/comparison.json) · [Principal statements](reduction/verification/principal-theorems/comparison.json) |
 | Exponentials of Lie group elements | 40 | Uniqueness identifies the original parameter curve with the one-parameter subgroup in the pinned Lie group development. All eighteen original declarations agree. [Comparison](reduction/verification/lie-exponential/comparison.json) |
 | Even sine moments in the rank-one intertwining integral | 51 | The even exponent is obtained at the positive real parameter $s=2n+1$. All seven original declarations agree. [Comparison](reduction/verification/rank-one-sine-moments/comparison.json) |
 | The generators of the joint action of the compact group and the Lie algebra | −4 | All 26 original declarations agree by kernel conversion, including the defining terms and original axioms. [Comparison](reduction/verification/algebraic-joint-generators/conversion.json) |
@@ -82,4 +251,4 @@ The 122 named witnesses of the numbered results retain their original written st
 
 The two principal theorem proofs together reach 278 project declarations in 25 modules when both types and proof terms are followed. The much larger numbered supporting results have their own independent mathematical content. [Closure of the principal proofs](reduction/verification/principal-support/support.json).
 
-At the earlier comparison, the experimental tree passed all 112 Python tests. The knowledge check had zero errors and 133 warnings, and the reverse-reference check retained 5,111 matches and zero cross-mismatches. The 43 design findings agreed individually with the reference after line numbers were omitted. The Section 8 comparison records the latest full build and the independent comparisons of declarations and their axioms. [Section 8 verification](reduction/proposition81.md). The baseline Python, design, and blueprint results are recorded above. The 70% physical-line target has not been reached.
+At the earlier comparison, the experimental tree passed all 112 Python tests. The knowledge check had zero errors and 133 warnings, and the reverse-reference check retained 5,111 matches and zero cross-mismatches. The 43 design findings agreed individually with the reference after line numbers were omitted. The Section 8 report records the comparisons of declarations and their axioms for that draft. [Section 8 verification](reduction/proposition81.md). The baseline Python, design, and blueprint results are recorded above. The 70% physical-line target has not been reached.

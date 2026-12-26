@@ -1,6 +1,6 @@
 {
   "title": "ABPTV progress",
-  "verification_record": "docs/knowledge/reviews/streamlined-proofs-verification-2026-12-11.json",
+  "verification_record": "docs/knowledge/reviews/algebraic-category-verification.json",
   "summary": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
   "milestones": [
     {
@@ -754,6 +754,11 @@
       "date": "2026-12-11",
       "title": "Streamlined proofs verified",
       "description": "The complete default Lean build passed with 11181 jobs, including every published inline reference. Thirty-one selected transitive axiom reports and their stated premises were inspected; 112 auxiliary tests passed. Existing admitted inputs remain explicit. The verification record identifies the exact Lean source tree."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Algebraic Harish-Chandra modules and genuine constituents",
+      "description": "The rational module and comodule constructions agree on objects and intertwining maps. The proof of Lemma 14.8 uses the finite Weyl group and the factorization of the long intertwiner. The whole project and the 56 assigned numbered results were checked with their stated hypotheses."
     }
   ],
   "checks": [
@@ -835,15 +840,11 @@
       "scope": "Exact Lean tree 0712d8545168123edb767a64ed2e9b6946da08cc. All 1623 published project modules and 486 inline project declarations are included. Theorem 1.4 retains the admitted forward Section 8 reduction. Theorem 1.5 retains the supplied parametrization, Lemma 14.1, Theorem 14.2 and restriction premises."
     }
   ],
-  "source_checkpoint": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
-  "verified_at": "2026-11-11T15:48:12.910857+08:00",
-  "published_commit": "2697ca6cdc39fa7d3dd96b4291fa43c6f9c60a9c",
-  "reviewed_remote_commit": "4483dadacfc2aac4394f051e1d3410ce4eae3e17",
-  "reviewed_remote_scope": "README-only report of local proof verification; no mathematical sources in that commit.",
-  "verification_scope": "Whole-project build of the publication checkout containing Lemmas 4.19 and 4.20 and their dependencies.",
+  "verified_at": "2026-12-26T18:12:39.833734+08:00",
+  "verification_scope": "Algebraic Harish-Chandra modules, the complete default project, the separate Cartan check and the declarations of the 56 assigned numbered results. Conditional proofs retain their stated mathematical hypotheses.",
   "progress_snapshot": {
-    "recorded_at": "2026-12-11T11:35+08:00",
-    "source_digest": "96a8060e412250f38fec7657a8651a1ddad685a3fd7e13dab2d3d34c362accbb",
+    "recorded_at": "2026-12-26T19:04+08:00",
+    "source_digest": "ce2ec94c664904e74ffda89b78beebb4cb416621dc1ed8fcd69db3c5c22c9b0d",
     "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
       "formalized": 12,
@@ -854,14 +855,16 @@
     },
     "paper_total": 61,
     "counts": {
-      "proved": 425,
+      "proved": 314,
+      "admitted": 34,
       "formalized": 38,
       "staged": 60
     },
     "excluded_expository_topics": 1,
     "section_counts": {
       "0": {
-        "proved": 29,
+        "proved": 25,
+        "admitted": 3,
         "formalized": 11,
         "staged": 41
       },
@@ -878,11 +881,13 @@
         "proved": 7
       },
       "4": {
-        "proved": 53,
+        "proved": 44,
+        "admitted": 9,
         "formalized": 6
       },
       "5": {
-        "proved": 100,
+        "proved": 96,
+        "admitted": 3,
         "formalized": 3
       },
       "6": {
@@ -895,7 +900,7 @@
         "staged": 1
       },
       "8": {
-        "proved": 19
+        "proved": 14
       },
       "9": {
         "proved": 8,
@@ -910,12 +915,14 @@
         "proved": 4
       },
       "12": {
-        "proved": 163,
         "staged": 9,
+        "proved": 76,
+        "admitted": 17,
         "formalized": 4
       },
       "13": {
-        "proved": 12,
+        "proved": 10,
+        "admitted": 2,
         "staged": 3,
         "formalized": 4
       },
@@ -925,5 +932,6 @@
       }
     }
   },
-  "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations."
+  "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
+  "checked_lean_git_tree": "7e7789fc29309b58fd89ddb34ff7fff14c594b03"
 }

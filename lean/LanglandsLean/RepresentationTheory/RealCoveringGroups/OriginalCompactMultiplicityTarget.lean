@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityMap
 
 /-! Target comparison for the literal multiplicity action of Definition 10.5. -/
 

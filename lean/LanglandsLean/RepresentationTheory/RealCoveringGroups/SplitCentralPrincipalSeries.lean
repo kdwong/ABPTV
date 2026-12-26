@@ -5,7 +5,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedCompac
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! # The principal series of the connected split centre -/
 
@@ -17,9 +16,6 @@ open scoped ContDiff Manifold TensorProduct
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-
-local instance instLEInftyMinSmoothnessRealOfNatWithTopENat_langlandsLean : ENat.LEInfty (minSmoothness ℝ 3) :=
-  finiteLieDerivativeOrder
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
@@ -104,38 +100,7 @@ theorem exists_splitCentralPrincipalSeries_eval_equiv_of_surjective
   simpa only [zero_smul, add_zero, zero_mul, mvfderiv_const, zero_apply,
     zero_add, D] using h
 
-/-- Evaluation at the identity realizes the normalized series induced
-from the whole split centre as the scalar line, with differential given
-by the parameter composed with the logarithm differential.
-
-Blueprint: unitary_shimura.split_central_character_unitarity
--/
-theorem exists_splitCentralPrincipalSeries_eval_equiv
-    {E H Z K M A : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    [Group Z] [TopologicalSpace Z] [ChartedSpace H Z] [LieGroup I ∞ Z]
-    [Group K] [Group M]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    (m : Z →* M) (logA : Z →* Multiplicative A)
-    (hlog : ContMDiff I 𝓘(ℝ, A) ∞ (fun g : Z ↦ (logA g).toAdd))
-    (ν : A →ₗ[ℝ] ℂ) :
-    let σ := normalizedInducingRepresentation m logA (Representation.trivial ℂ M ℂ) ∅ ν
-    let P := smoothFiniteCoinducedSubrepresentation I (1 : K →* Z) (MonoidHom.id Z) σ
-    let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
-    let d := differentiatedInducedAction (I := I) (1 : K →* Z) (MonoidHom.id Z) σ
-    let D := mvfderiv I (fun g : Z ↦ (logA g).toAdd) (1 : Z)
-    ∃ e : Representation.Equiv P.toRepresentation (Representation.trivial ℂ K ℂ),
-      (∀ f, e f = f.val.val 1) ∧
-      (∀ X f, e (d (1 ⊗ₜ[ℝ] X) f) = ν (D X) • e f) := by
-  exact exists_splitCentralPrincipalSeries_eval_equiv_of_surjective (K := K)
-    I (MonoidHom.id Z) Function.surjective_id (1 : K →* Z) (fun _ ↦ rfl) m logA hlog ν
-
-local instance splitCentralModuleReal (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance splitCentralModuleScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem isUnitarizableDistinguishedConstituent_iff_of_one_dimensional
@@ -242,34 +207,5 @@ theorem splitCentralPrincipalSeries_distinguished_and_unitarity_iff_of_surjectiv
   exact ⟨hd, hU.trans ((isUnitarizable_iff_of_intertwining_equiv e hLie).trans
     ((isUnitarizable_splitCentralLine_iff (ν.comp D.toLinearMap) d₀ hscalar).trans
       (re_parameterPullback_eq_zero_iff D.toLinearMap hD ν)))⟩
-
-/-- The distinguished constituent for induction from the split centre
-itself is unitary precisely when the split central parameter is purely
-imaginary.
-
-Blueprint: unitary_shimura.split_central_character_unitarity
--/
-theorem splitCentralPrincipalSeries_distinguished_and_unitarity_iff
-    {E H EK HK Z K M A : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    [Group Z] [TopologicalSpace Z] [ChartedSpace H Z] [LieGroup I ∞ Z]
-    [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
-    (IK : ModelWithCorners ℝ EK HK) [ChartedSpace HK K]
-    [Group M] [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    (m : Z →* M) (logA : Z →* Multiplicative A)
-    (hlog : ContMDiff I 𝓘(ℝ, A) ∞ (fun g : Z ↦ (logA g).toAdd))
-    (hD : Function.Surjective (mvfderiv I (fun g : Z ↦ (logA g).toAdd) (1 : Z)))
-    (ν : A →ₗ[ℝ] ℂ) :
-    let σ := normalizedInducingRepresentation m logA (Representation.trivial ℂ M ℂ) ∅ ν
-    let P := smoothFiniteCoinducedSubrepresentation I (1 : K →* Z) (MonoidHom.id Z) σ
-    let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
-    let d := differentiatedInducedAction (I := I) (1 : K →* Z) (MonoidHom.id Z) σ
-    let μ := Representation.trivial ℂ K ℂ
-    HasDistinguishedJointTypeSubquotient μ P.toRepresentation d ∧
-      (IsUnitarizableDistinguishedConstituent P.toRepresentation d μ ↔ ∀ X : A, (ν X).re = 0) := by
-  exact splitCentralPrincipalSeries_distinguished_and_unitarity_iff_of_surjective
-    I IK (MonoidHom.id Z) Function.surjective_id (1 : K →* Z) (fun _ ↦ rfl) m logA hlog hD ν
 
 end Langlands.RealCoveringGroups

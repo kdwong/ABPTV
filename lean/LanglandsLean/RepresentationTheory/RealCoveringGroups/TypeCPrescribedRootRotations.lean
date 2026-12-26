@@ -1,8 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCTwoRowPetiteRealization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootNilradical
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-! # The prescribed normalized root rotations in compact symplectic coordinates -/
 
@@ -26,13 +23,10 @@ variable {EG HG G EK HK K : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   {IK : ModelWithCorners ℝ EK HK}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
 
-
 local notation "𝔤" => GroupLieAlgebra IG G
 local notation "𝔰𝔭" => LieAlgebra.Symplectic.sp ι ℝ
 
-local instance : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℝ EG] [LieGroup IK ∞ K] [CompactSpace K] in
@@ -83,43 +77,6 @@ theorem symplecticCompactMatrixExponential_add (η : ℝ → symplecticOrthogona
   exact NormedSpace.exp_add_of_commute ((Commute.refl Z).smul_left s |>.smul_right t)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A compact matrix exponential curve is smooth for the real Lie charts
-on the standard compact subgroup with its inherited topology.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem contMDiff_symplecticCompactMatrixExponential {V : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    [ChartedSpace V ↥(symplecticOrthogonalSubgroup ι)]
-    [LieGroup 𝓘(ℝ, V) ∞ ↥(symplecticOrthogonalSubgroup ι)]
-    (η : ℝ → symplecticOrthogonalSubgroup ι) (Z : SMat)
-    (he : ∀ t, (η t).val.val = NormedSpace.exp (t • Z)) :
-    ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, V) ∞ η := by
-  let : CompleteSpace SMat := FiniteDimensional.complete ℝ SMat
-  let : NormedAlgebra ℚ SMat := NormedAlgebra.restrictScalars ℚ ℝ SMat
-  let q : Multiplicative ℝ →* symplecticOrthogonalSubgroup ι :=
-    { toFun := fun t ↦ η t.toAdd
-      map_one' := symplecticCompactMatrixExponential_zero η Z he
-      map_mul' := fun s t ↦ symplecticCompactMatrixExponential_add η Z he s.toAdd t.toAdd }
-  have hmat : Continuous (fun t ↦ (η t).val.val) := by
-    simp only [he]
-    exact NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const)
-  have hq : Continuous q :=
-    continuous_induced_rng.mpr (continuous_induced_rng.mpr hmat)
-  let : ChartedSpace ℝ (Multiplicative ℝ) := inferInstanceAs (ChartedSpace ℝ ℝ)
-  let : LieGroup 𝓘(ℝ, ℝ) ∞ (Multiplicative ℝ) :=
-    { toContMDiffMul :=
-        { toIsManifold := inferInstanceAs (IsManifold 𝓘(ℝ, ℝ) ∞ ℝ)
-          contMDiff_mul := by
-            change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-              (fun x : ℝ × ℝ ↦ x.1 + x.2)
-            rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-            exact (contDiff_fst.add contDiff_snd).contMDiff }
-      contMDiff_inv := show ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ ↦ -x) from
-        contDiff_neg.contMDiff }
-  exact TauCeti.Lie.contMDiff_of_continuous_monoidHom q hq
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in
 omit [BoundarylessManifold IG G] [T2Space G] in
 /-- The matrix of a normalized compact generator is a difference
@@ -157,36 +114,6 @@ theorem typeCNormalizedRootGenerator_eq_root_pair
   change (d X : SMat) - (d Y : SMat) = _
   rw [← he, ← hf]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- In diagonal symplectic coordinates the projection of the prescribed
-normalized compact root rotation is an exponential of opposite standard
-root matrices with reciprocal coefficients.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem typeCPrescribedRootRotation_eq_normalizedExponential
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : SMat) =
-      NormedSpace.exp (t • (d X : SMat)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H ∈ a, (d H : SMat).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (α : a.root) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α φ)
-    (γ : ℝ → K)
-    (hr : IsNormalizedRootRotation (IG := IG) (IK := IK) b φ γ) :
-    ∃ (p q : ι ⊕ ι) (c : ℝ), p ≠ q ∧ c ≠ 0 ∧
-      ∀ t, (e (b (γ t)) : SMat) = NormedSpace.exp (t •
-        (c • symplecticMatrixRootVector p q - c⁻¹ • symplecticMatrixRootVector q p)) := by
-  obtain ⟨p, q, c, hpq, hc, he⟩ :=
-    typeCNormalizedRootGenerator_eq_root_pair b d a hd θ hθ hθi hneg α φ hφ
-  refine ⟨p, q, c, hpq, hc, fun t ↦ ?_⟩
-  rw [typeCPrescribedRootRotation_matrix_exponential b hφ.1 e d hde φ γ hr, he]
-
-
-
 omit [BoundarylessManifold IG G] [T2Space G] in
 set_option maxHeartbeats 1300000 in
 /-- When the two specified positions represent the prescribed root, the
@@ -208,8 +135,8 @@ theorem typeCPrescribedRootRotation_eq_exp_at_positions_of_matrix_exponential
     (hη : ∀ t, (η t).val.val = NormedSpace.exp (t • (d (normalizedRootGenerator φ) : SMat)))
     (p q : ι ⊕ ι) (hpq : p ≠ q)
     (hα : ∀ H : a, α.1 H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
+      signedDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
     let X := symplecticMatrixRootVector p q - symplecticMatrixRootVector q p
     (∀ t, (η t).val.val = NormedSpace.exp (t • X)) ∨
       (∀ t, (η t).val.val = NormedSpace.exp ((-t) • X)) := by
@@ -237,46 +164,6 @@ theorem typeCPrescribedRootRotation_eq_exp_at_positions_of_matrix_exponential
     simp only [inv_neg, inv_one, neg_smul, one_smul, neg_sub_neg] at h
     rw [neg_smul, ← smul_neg, neg_sub]
     exact h
-
-set_option maxHeartbeats 1300000 in
-/-- When the two specified positions represent the prescribed root, the
-whole projected compact rotation is the standard exponential with either
-orientation of the parameter.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem typeCPrescribedRootRotation_eq_exp_at_positions
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : SMat) =
-      NormedSpace.exp (t • (d X : SMat)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H ∈ a, (d H : SMat).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (α : a.root) (φ : SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α φ)
-    (γ : ℝ → K)
-    (hr : IsNormalizedRootRotation (IG := IG) (IK := IK) b φ γ)
-    (η : ℝ → symplecticOrthogonalSubgroup ι)
-    (hη : ∀ t, (η t).val = e (b (γ t)))
-    (p q : ι ⊕ ι) (hpq : p ≠ q)
-    (hα : ∀ H : a, α.1 H =
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) p -
-      symplecticDiagonalCoordinate (fun i ↦ (d H : SMat) (.inl i) (.inl i)) q) :
-    let X := symplecticMatrixRootVector p q - symplecticMatrixRootVector q p
-    (∀ t, (η t).val.val = NormedSpace.exp (t • X)) ∨
-      (∀ t, (η t).val.val = NormedSpace.exp ((-t) • X)) := by
-  have hrot (t : ℝ) : (η t).val.val = NormedSpace.exp (t • (d (normalizedRootGenerator φ) : SMat)) := by
-    have hbase : b (γ t) = lieGroupExp (I := IG) (t • normalizedRootGenerator φ) := by
-      have h := oneParameter_eq_lieGroupExp (I := IG) (γ := fun u ↦ b (γ u))
-        (hφ.1.comp hr.1) (by rw [hr.2.1, map_one])
-        (fun s u ↦ (congrArg b (hr.2.2.1 s u)).trans (map_mul b _ _)) t
-      exact h.trans (congrArg (fun Z : 𝔤 ↦ lieGroupExp (I := IG) (t • Z)) hr.2.2.2)
-    rw [hη, hbase]
-    exact hde (normalizedRootGenerator φ) t
-  exact typeCPrescribedRootRotation_eq_exp_at_positions_of_matrix_exponential
-    b d a hd θ hθ hθi hneg α φ hφ η hrot p q hpq hα
 
 section Realization
 
@@ -331,46 +218,6 @@ theorem signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matrix_
     c hc (fun α t ↦ by rw [hη, hZ])
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The signed subset Weyl classes occur in the compact symplectic spherical
-constituent set for the smooth projections of the prescribed normalized
-root rotations.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_prescribedRotations
-    (j : ℕ) (hj : j ≤ Fintype.card ι)
-    (hEntry : ∀ i l, ContMDiff IC 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val i l))
-    (b : K →* G) (e : G ≃* Sp₀) (d : 𝔤 ≃ₗ⁅ℝ⁆ LieAlgebra.Symplectic.sp ι ℝ)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : SMat₀) =
-      NormedSpace.exp (t • (d X : SMat₀)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H ∈ a, (d H : SMat₀).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC)
-    (hη : ∀ α t, (η α t).val = e (b (γ α t)))
-    (hs : ∀ α, ContMDiff 𝓘(ℝ, ℝ) IC ∞ (η α)) :
-    let T := (signedSubsetRepresentation (ι := ι) j).comp
-      (typeCCompactWeylEquiv (ι := ι)).toMonoidHom
-    ∃ hT : Representation.IsIrreducible T, weylTypeMk A KC (FDRep.of T) hT ∈
-      petiteWeylConstituents A KC (fun α ↦ rootCompactGenerator (I := IC) (η α)
-        (by
-          apply Subtype.ext
-          change (η α 0).val = (1 : Sp₀)
-          rw [hη, (hr α).2.1, map_one, map_one]))
-        (Representation.trivial ℂ ↥(A ⊓ KC) ℂ) (trivial_comp_cartan_inclusion A KC) := by
-  apply signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matrix_exponential
-    j hj hEntry b d a hd θ hθ hθi hneg φ hφ η ?_ hs
-  intro α t
-  rw [hη]
-  exact typeCPrescribedRootRotation_matrix_exponential b (hφ α).1 e d hde (φ α) (γ α) (hr α) t
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1400000 in
 /-- The positive-degree inflated two-row Weyl classes occur in the compact symplectic spherical
 constituent set for the smooth projections of the prescribed normalized
@@ -405,46 +252,6 @@ theorem twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matri
   exact twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents
     k hcard hEntry η hs (fun α ↦ symplecticCompactMatrixExponential_zero (η α) _ (hη α))
     p q hpq c hc (fun α t ↦ by rw [hη, hZ])
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The positive-degree inflated two-row Weyl classes occur in the compact symplectic spherical
-constituent set for the smooth projections of the prescribed normalized
-root rotations.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents_of_prescribedRotations
-    (k : ℕ) (hcard : 2 * (k + 1) ≤ Fintype.card ι)
-    (hEntry : ∀ i l, ContMDiff IC 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val i l))
-    (b : K →* G) (e : G ≃* Sp₀) (d : 𝔤 ≃ₗ⁅ℝ⁆ LieAlgebra.Symplectic.sp ι ℝ)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : SMat₀) =
-      NormedSpace.exp (t • (d X : SMat₀)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H ∈ a, (d H : SMat₀).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC)
-    (hη : ∀ α t, (η α t).val = e (b (γ α t)))
-    (hs : ∀ α, ContMDiff 𝓘(ℝ, ℝ) IC ∞ (η α)) :
-    let q := SemidirectProduct.rightHom.comp (typeCCompactWeylEquiv (ι := ι)).toMonoidHom
-    let T := (twoRowDeletionKernel (ι := ι) k).toRepresentation.comp q
-    ∃ hT : Representation.IsIrreducible T, weylTypeMk A KC (FDRep.of T) hT ∈
-      petiteWeylConstituents A KC (fun α ↦ rootCompactGenerator (I := IC) (η α)
-        (by
-          apply Subtype.ext
-          change (η α 0).val = (1 : Sp₀)
-          rw [hη, (hr α).2.1, map_one, map_one]))
-        (Representation.trivial ℂ ↥(A ⊓ KC) ℂ) (trivial_comp_cartan_inclusion A KC) := by
-  apply twoRowDeletionWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matrix_exponential
-    k hcard hEntry b d a hd θ hθ hθi hneg φ hφ η ?_ hs
-  intro α t
-  rw [hη]
-  exact typeCPrescribedRootRotation_matrix_exponential b (hφ α).1 e d hde (φ α) (γ α) (hr α) t
 
 end Realization
 

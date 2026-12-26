@@ -25,14 +25,9 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "Torus" T:arg => Subobject.underlying.obj T
 
-local instance associatedSplitGroupIsAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+attribute [local instance] originalCompactComponentsAlgClosure
 
-local instance groupOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance groupObject (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
-local instance realPointTopology (G : Grp (Over S)) :
-    TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj realPointsTopology
 
 variable {I X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 

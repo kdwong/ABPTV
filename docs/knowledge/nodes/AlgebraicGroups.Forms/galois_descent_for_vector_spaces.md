@@ -9,21 +9,9 @@ topics:
 - AlgebraicGroups.Tori
 uses:
 - forms.galois_groups_and_descent_data
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Forms.GaloisDescent
-  - LanglandsLean.AlgebraicGroups.Forms.GaloisDescentStatements
-  declarations:
-  - Langlands.Forms.span_fixedPoints_eq_top
-  - Langlands.Tori.span_twistedGroupAlgebra_eq_top
-  - Langlands.Forms.span_galEval_eq_top
-  - Langlands.Forms.linearIndependent_algEquiv
-  - Langlands.Forms.descentMap_bijective
-  - Langlands.Forms.linearIndependent_fixedPoints
 verification:
   statement: accepted
   proof: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the theorem stated for arbitrary semilinear actions on arbitrary (possibly infinite-dimensional) vector spaces over a finite extension?"
@@ -101,3 +89,5 @@ contradicting \(k\)-independence.
 **Isomorphism.** Surjectivity of \(E \otimes_k V^\Gamma \to V\) is
 the spanning half; injectivity is the independence half applied to a
 \(k\)-basis of \(V^\Gamma\).
+
+The earlier edition records the related statements in [GaloisDescent.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Forms/GaloisDescent.lean), [GaloisDescentStatements.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Forms/GaloisDescentStatements.lean) and [TwistedGroupAlgebra.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/TwistedGroupAlgebra.lean).

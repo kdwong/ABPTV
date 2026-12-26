@@ -2,7 +2,7 @@
 id: unitary_shimura.noncompact_coroot_difference
 title: Conjugacy of noncompact coroots through a difference root
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -10,16 +10,9 @@ uses:
   - unitary_shimura.noncompact_root_sum
   - unitary_shimura.compact_imaginary_root_reflections
   - unitary_shimura.highest_weight_spectral_comparison
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NoncompactCorootDifference
-  declarations:
-    - Langlands.RealCoveringGroups.exists_preimageIdentity_conjugates_noncompact_coroots_of_difference
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Conjugacy of noncompact coroots through a difference root
@@ -64,3 +57,5 @@ roots \(\beta,\gamma\) are orthogonal unit vectors. Their difference
 Cartan integers are respectively two and one. The proposition gives the
 comparison required for the noncompact short roots once the compact
 Cartan and the selected noncompact short root have been constructed.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/NoncompactCorootDifference.lean#L33) contains the formal proof of this independent result.

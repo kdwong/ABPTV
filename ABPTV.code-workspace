@@ -17,7 +17,11 @@
       "**/__pycache__": true
     },
     "search.exclude": {
-      "**/.lake": true
+      "**/.lake": true,
+      ".compact-work": true,
+      "tmp": true,
+      "lean/tmp": true,
+      "tmp-*.lean": true
     }
   },
   "extensions": {

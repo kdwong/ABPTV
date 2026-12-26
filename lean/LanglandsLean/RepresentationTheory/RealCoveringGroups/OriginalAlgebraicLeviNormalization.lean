@@ -24,10 +24,8 @@ local notation "SL" => RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "sl" => SpecialLinear.sl (Fin 2) ℝ
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth originalComponentIsogenyConnected originalComponentIsogenyAlgebraicGroup
-  RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
-  originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup tangentFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] originalComponentIsogenyConnected originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup tangentFiniteDimensional
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 section
@@ -191,7 +189,6 @@ private def originalCoveringLeviInductionHypothesis
           (U_G ↔ normalizedPrincipalSeriesUnitarizable (F := Fin n → ℝ)
             BLhat KLhat m₀ ℓ_L δ_L r₀ νV κ_L)
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in
 set_option maxHeartbeats 12000000 in
@@ -238,7 +235,6 @@ private def originalLinearLeviInductionHypothesis
         (∀ z, m_L' (Subgroup.inclusion inf_le_left z) = z) →
         (U_G' ↔ normalizedPrincipalSeriesUnitarizable (F := Fin n' → ℝ)
           BL' KL' m_L' ℓ_L' δ_L' roots₀' νV' κ_L')
-
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in

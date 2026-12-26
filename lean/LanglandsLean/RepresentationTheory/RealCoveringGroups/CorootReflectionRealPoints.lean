@@ -3,10 +3,7 @@ import LanglandsLean.AlgebraicGroups.Tori.SplitTorusCharacters
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCorootDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
-import LieGroups.HomomorphismLieAlgebra
 import LieGroups.LinearLieAlgebra
-import TauCeti.Geometry.Lie.Exponential.Classification
-import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 
 /-!
 # Differentiating the coroot reflection on the original real points
@@ -58,15 +55,6 @@ theorem mfderiv_mul_of_eq_one
     (mfderiv (J.prod J) J (fun p : G × G ↦ p.1 * p.2) (1, 1) z : F)) hp).trans
       (mfderiv_mul_apply_one (I := J) _ _))
 
-private theorem mfderiv_sq_unit_one :
-    @Eq ℝ (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝˣ ↦ t ^ 2) (1 : ℝˣ) (1 : ℝ)) 2 := by
-  have h := mfderiv_mul_of_eq_one (E := ℝ) (F := ℝ) (A := ℝˣ) (G := ℝˣ)
-    id id contMDiff_id contMDiff_id rfl rfl (1 : ℝ)
-  have hp : (fun t : ℝˣ ↦ t ^ 2) = fun t : ℝˣ ↦ id t * id t := funext fun t ↦ pow_two t
-  have he := congrArg (fun f : ℝˣ → ℝˣ ↦
-    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f (1 : ℝˣ) (1 : ℝ) : ℝ)) hp
-  exact he.trans (h.trans (by norm_num [mfderiv_id, id]))
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem mfderiv_zpow_unit_one (m : ℤ) :
     @Eq ℝ (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝˣ ↦ t ^ m) (1 : ℝˣ) (1 : ℝ)) (m : ℝ) := by
@@ -100,69 +88,7 @@ private theorem mfderiv_zpow_unit_one (m : ℤ) :
       (congrArg (fun x : ℝ ↦ -x) (hn (n + 1))))
     simpa only [Function.comp_apply, zpow_negSucc, Int.cast_negSucc, Nat.cast_succ] using! h'
 
-private theorem mfderiv_character_apply_cocharacter
-    (χ : A → ℝˣ) (c : ℝˣ →* A)
-    (hχ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ χ)
-    (hc : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ c)
-    (hpair : ∀ t, χ (c t) = t ^ 2) :
-    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) χ (1 : A)
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (1 : ℝˣ) (1 : ℝ)) = (2 : ℝ) := by
-  have h := mfderiv_comp_apply_of_eq (1 : ℝˣ)
-    (hχ.mdifferentiableAt (x := (1 : A)) (by simp)) (hc.mdifferentiableAt (by simp))
-    (map_one c) (1 : ℝ)
-  have he := congrArg (fun f : ℝˣ → ℝˣ ↦
-    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f (1 : ℝˣ) (1 : ℝ) : ℝ)) (funext hpair)
-  exact h.symm.trans (he.trans mfderiv_sq_unit_one)
-
 variable [CompleteSpace F]
-
-/-- Differentiating conjugation on the torus gives the normalized reflection formula
-on the image of its tangent space. -/
-theorem lieAdjointEquiv_apply_of_coroot_reflection
-    (j : A →* G) (χ : A → ℝˣ) (c : ℝˣ →* G) (n : G)
-    (hj : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ j)
-    (hχ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ χ)
-    (hc : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, F) ∞ c)
-    (hχ₁ : χ 1 = 1)
-    (hreflect : ∀ t : A, MulAut.conj n (j t) = j t * (c (χ t))⁻¹)
-    (v : TangentSpace 𝓘(ℝ, E) (1 : A)) :
-    let I := 𝓘(ℝ, E)
-    let J := 𝓘(ℝ, F)
-    @Eq F (LieGroups.lieAdjointEquiv (I := J) n (mfderiv I J j (1 : A) v))
-      ((fun (x : F) (r : ℝ) (y : F) ↦ x - r • y) (mfderiv I J j (1 : A) v)
-        (mfderiv I 𝓘(ℝ, ℝ) χ (1 : A) v) (mfderiv 𝓘(ℝ, ℝ) J c (1 : ℝˣ) (1 : ℝ))) := by
-  let I := 𝓘(ℝ, E)
-  let J := 𝓘(ℝ, F)
-  have hconj := LieGroups.contMDiff_conjugation (I := J) n
-  have hleft := mfderiv_comp_apply_of_eq (1 : A)
-    (hconj.mdifferentiableAt (x := (1 : G)) (by simp))
-    (hj.mdifferentiableAt (by simp)) (map_one j) v
-  have hcomp₁ : (c ∘ χ) 1 = 1 := by simp [hχ₁]
-  have hcomp := hc.comp hχ
-  have hinv := (contMDiff_inv J ∞).comp hcomp
-  have hv₁ : (fun t : A ↦ (c (χ t))⁻¹) 1 = 1 := by simp [hχ₁]
-  have hright := mfderiv_mul_of_eq_one (fun t ↦ j t) (fun t ↦ (c (χ t))⁻¹)
-    hj hinv (map_one j) hv₁ v
-  have hinv' := mfderiv_comp_apply_of_eq (1 : A)
-    ((contMDiff_inv J ∞).mdifferentiableAt (x := (1 : G)) (by simp))
-    (hcomp.mdifferentiableAt (by simp)) hcomp₁ v
-  have hχc := mfderiv_comp_apply_of_eq (1 : A)
-    (hc.mdifferentiableAt (x := (1 : ℝˣ)) (by simp))
-    (hχ.mdifferentiableAt (by simp)) hχ₁ v
-  have hinv'' : @Eq F (mfderiv I J (fun t : A ↦ (c (χ t))⁻¹) (1 : A) v)
-      (-(mfderiv 𝓘(ℝ, ℝ) J c (1 : ℝˣ) (mfderiv I 𝓘(ℝ, ℝ) χ (1 : A) v) : F)) :=
-    hinv'.trans ((GroupLieAlgebra.mfderiv_inv_one_apply (I := J)
-      (mfderiv I J (c ∘ χ) (1 : A) v)).trans (congrArg (fun z : F ↦ -z) hχc))
-  let r : ℝ := mfderiv I 𝓘(ℝ, ℝ) χ (1 : A) v
-  let dc : ℝ →L[ℝ] F := mfderiv 𝓘(ℝ, ℝ) J c (1 : ℝˣ)
-  let dj : F := mfderiv I J j (1 : A) v
-  have hs : dc r = r • dc 1 := by rw [← map_smul, smul_eq_mul, mul_one]
-  have he := congrArg (fun f : A → G ↦ (mfderiv I J f (1 : A) v : F))
-    (show (MulAut.conj n : G → G) ∘ j = fun t : A ↦ j t * (c (χ t))⁻¹ from funext hreflect)
-  rw [hinv''] at hright
-  change @Eq F _ (dj + -(dc r)) at hright
-  rw [hs] at hright
-  exact hleft.symm.trans (he.trans (hright.trans (sub_eq_add_neg dj (r • dc 1)).symm))
 
 end Reflection
 
@@ -171,14 +97,13 @@ section Algebraic
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
 
-local instance corootReflectionOver (A : Grp (Over (Spec R))) : A.X.left.Over (Spec R) := ⟨A.X.hom⟩
+attribute [local instance] Langlands.AlgebraicGeometry.originalCompactComponentsOver
 local instance corootReflectionGroup (A : Grp (Over (Spec R))) : GrpObj (A.X.left.asOver (Spec R)) := A.grp
 local instance corootReflectionTopology (A : Grp (Over (Spec R))) : TopologicalSpace (S ⟶ A.X) :=
   realPointsTopology A.X.left
 
-local instance corootReflectionGmGroup : GrpObj (multiplicativeGroup R) := multiplicativeGroup.instGrpObj R
-local instance corootReflectionGmPoints : Group (S ⟶ multiplicativeGroup R) :=
-  ((yonedaGrp.obj (𝔾ₘ R)).obj (op S)).str
+attribute [local instance] Langlands.AlgebraicGeometry.multiplicativeGroup.instGrpObj
+attribute [local instance] Langlands.Tori.gmPointGroup
 
 private def gmCoordinate : Γ(Gm R, ⊤) :=
   (Scheme.ΓSpecIso (.of (LaurentPolynomial ℝ))).inv (LaurentPolynomial.T 1)
@@ -221,18 +146,6 @@ theorem contMDiff_characterRealUnit (A : Grp (Over (Spec R))) [IsAffine A.X.left
   simp only [characterRealUnit_val]
   exact contMDiff_realPointsEvaluation A.X.left (χ.hom.hom.left.appTop gmCoordinate)
 
-private theorem characterRealUnit_apply_cocharacter {A : Grp (Over (Spec R))}
-    (χ : CharacterGroup R A) (c : CocharacterGroup R A)
-    (hpair : ∀ t : ℝˣ, cocharacterRealMap c t ≫ χ.hom.hom = gmRealPoint (t ^ 2))
-    (t : ℝˣ) : characterRealUnit χ (cocharacterRealMap c t) = t ^ 2 := by
-  apply Units.ext
-  rw [characterRealUnit, IsUnit.unit_spec]
-  change (Scheme.ΓSpecIso R).hom
-    (((cocharacterRealMap c t) ≫ χ.hom.hom).left.appTop gmCoordinate) = _
-  rw [hpair]
-  exact (gmRealPoint_appTop_eq_eval (t ^ 2) gmCoordinate).trans (by
-    simp [gmCoordinate, LaurentPolynomial.eval₂_T])
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Evaluation of an algebraic character gives the real point of the original
 multiplicative group corresponding to its value as a real unit. -/
@@ -253,7 +166,7 @@ theorem gmRealPoint_characterRealUnit {A : Grp (Over (Spec R))}
     (((t ≫ χ.hom.hom).left.appTop ≫ (Scheme.ΓSpecIso R).hom).hom)).unit_spec
   change (characterRealUnit χ t : ℝ) =
     (Scheme.ΓSpecIso R).hom ((t ≫ χ.hom.hom).left.appTop gmCoordinate) at h
-  exact (gmRealPoint_appTop_eq_eval (characterRealUnit χ t) gmCoordinate).trans (by
+  exact (gmPoint_appTop_eq_eval (characterRealUnit χ t) gmCoordinate).trans (by
     simpa [gmCoordinate, LaurentPolynomial.eval₂_T] using h)
 
 /-- The structure morphism with target the real base in the slice category. -/
@@ -262,13 +175,6 @@ def realBaseStructureMap (X : Over (Spec R)) : X ⟶ S :=
     have hs : (S).hom = 𝟙 (Spec R) := by simp [specOver]
     rw [hs]
     exact Category.comp_id X.hom)
-
-private theorem comp_realBaseStructureMap (X : Over (Spec R)) (t : S ⟶ X) :
-    t ≫ realBaseStructureMap X = 𝟙 S := by
-  ext
-  change t.left ≫ X.hom = 𝟙 (Spec R)
-  rw [Over.w t]
-  simp [specOver]
 
 local instance corootReflectionCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
     [Smooth (Q.X.left ↘ Spec R)] :
@@ -280,12 +186,7 @@ local instance corootReflectionLieGroup (Q : Grp (Over (Spec R))) [IsAffine Q.X.
     LieGroup 𝓘(ℝ, Fin (realPointsDimension Q.X.left) → ℝ) ∞ (S ⟶ Q.X) :=
   realPoints_lieGroup Q.X.left
 
-local instance corootReflectionFiniteDimensional (Q : Grp (Over (Spec R))) [IsAffine Q.X.left] [Smooth (Q.X.left ↘ Spec R)] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, Fin (realPointsDimension Q.X.left) → ℝ)
-      (S ⟶ Q.X)) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension Q.X.left) → ℝ)
-  infer_instance
-
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (A G : Grp (Over (Spec R))) [IsAffine A.X.left] [IsAffine G.X.left]
   [Smooth (A.X.left ↘ Spec R)] [Smooth (G.X.left ↘ Spec R)]
@@ -300,7 +201,7 @@ private theorem injective_gmRealPoint : Function.Injective gmRealPoint := by
   intro x y h
   apply Units.ext
   have he (t : ℝˣ) : (Scheme.ΓSpecIso R).hom ((gmRealPoint t).left.appTop gmCoordinate) =
-      (t : ℝ) := (gmRealPoint_appTop_eq_eval t gmCoordinate).trans (by
+      (t : ℝ) := (gmPoint_appTop_eq_eval t gmCoordinate).trans (by
         simp [gmCoordinate, LaurentPolynomial.eval₂_T])
   rw [← he x, ← he y, h]
 
@@ -315,7 +216,9 @@ theorem characterRealUnit_mul (A : Grp (Over (Spec R))) [IsCommMonObj (𝔾ₘ R
     (χ ψ : A ⟶ 𝔾ₘ R) (t : S ⟶ A.X) :
     characterRealUnit (χ * ψ) t = characterRealUnit χ t * characterRealUnit ψ t := by
   apply injective_gmRealPoint
-  simp only [gmRealPoint_mul, gmRealPoint_characterRealUnit]
+  rw [gmRealPoint_characterRealUnit, gmRealPoint, gmPoint_mul]
+  change _ = gmRealPoint (characterRealUnit χ t) * gmRealPoint (characterRealUnit ψ t)
+  rw [gmRealPoint_characterRealUnit, gmRealPoint_characterRealUnit]
   change t ≫ (χ.hom.hom * ψ.hom.hom) = (t ≫ χ.hom.hom) * (t ≫ ψ.hom.hom)
   rw [MonObj.comp_mul]
 
@@ -329,7 +232,7 @@ theorem characterRealUnit_trivial (A : Grp (Over (Spec R))) [IsCommMonObj (𝔾�
     (t : S ⟶ A.X) :
     characterRealUnit (1 : A ⟶ 𝔾ₘ R) t = 1 := by
   apply injective_gmRealPoint
-  simp only [gmRealPoint_characterRealUnit, gmRealPoint_one]
+  rw [gmRealPoint_characterRealUnit, gmRealPoint, gmPoint_one]
   change t ≫ (1 : A.X ⟶ (𝔾ₘ R).X) = 1
   rw [MonObj.comp_one]
 
@@ -509,152 +412,6 @@ theorem character_cocharacter_pair_eq_zpow_of_differential
   have hnm : n = m := Int.cast_injective (α := ℝ)
     ((character_cocharacter_differential_eq_of_zpow A χ c n hn).symm.trans h)
   exact hnm ▸ hn
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The original algebraic cocharacter has the canonical derived Lie coroot as its
-differential, given the algebraic torus reflection, the root-coroot pairing,
-and the tangent identifications for the original torus. -/
-theorem cocharacter_mfderiv_eq_derived_coroot_of_reflection
-    (i : A ⟶ G) (χ : CharacterGroup R A) (c : CocharacterGroup R A) (n : S ⟶ G.X)
-    (hpair : c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ 2)
-    (hreflect : (realBaseStructureMap A.X ≫ n) * i.hom.hom *
-      (realBaseStructureMap A.X ≫ n)⁻¹ =
-        i.hom.hom * (χ.hom.hom ≫ (c ≫ i).hom.hom)⁻¹)
-    [IsKilling ℝ D] (a : LieSubalgebra ℝ 𝔤) [(a.comap (D).incl).IsCartanSubalgebra]
-    [IsTriangularizable ℝ (a.comap (D).incl) D]
-    (e : GroupLieAlgebra IA (S ⟶ A.X) ≃ₗ[ℝ] a)
-    (he : ∀ v, (e v : 𝔤) = mfderiv IA IG
-      (show (S ⟶ A.X) →* (S ⟶ G.X) from ((yonedaGrp.map i).app (op S)).hom)
-      (1 : S ⟶ A.X) v)
-    (β : (a.comap (D).incl).root)
-    (hβ : ∀ x : a.comap (D).incl,
-      β.1 x = mfderiv IA IU (characterRealUnit χ) (1 : S ⟶ A.X) (e.symm ⟨x.1.1, x.2⟩)) :
-    @Eq 𝔤 (mfderiv IU IG (cocharacterRealMap (c ≫ i)) (1 : ℝˣ) (1 : ℝ))
-      (((IsKilling.coroot β.1 : a.comap (D).incl) : D) : 𝔤) := by
-  let j : (S ⟶ A.X) →* (S ⟶ G.X) := ((yonedaGrp.map i).app (op S)).hom
-  let f := i.hom.hom.left
-  let : f.IsOver (Spec R) := ⟨Over.w i.hom.hom⟩
-  let : IsMonHom (f.asOver (Spec R)) := by
-    change IsMonHom i.hom.hom
-    infer_instance
-  have hj : ContMDiff IA IG ∞ j := contMDiff_realPointsMap A.X.left f
-  have hχ := contMDiff_characterRealUnit A χ
-  have hc : ContMDiff IU IA ∞ (cocharacterRealMap c) := by
-    let : TopologicalSpace (points ℝ A.X.left ℝ) := realPointsTopology A.X.left
-    let : ChartedSpace (Fin (realPointsDimension A.X.left) → ℝ) (points ℝ A.X.left ℝ) :=
-      realPointsChartedSpace A.X.left
-    let : LieGroup IA ∞ (points ℝ A.X.left ℝ) := realPoints_lieGroup A.X.left
-    exact contMDiff_cocharacterRealMap A.X.left c
-  have hpair' (t : ℝˣ) : cocharacterRealMap c t ≫ χ.hom.hom = gmRealPoint (t ^ 2) := by
-    rw [cocharacterRealMap_apply, Category.assoc, hpair, MonObj.comp_pow, Category.comp_id]
-    exact (gmRealPointHom.map_pow t 2).symm
-  have hp := characterRealUnit_apply_cocharacter χ c hpair'
-  have hχ₁ : characterRealUnit χ (1 : S ⟶ A.X) = 1 := by simpa using hp 1
-  have hreflect' (t : S ⟶ A.X) : MulAut.conj n (j t) =
-      j t * (cocharacterRealMap (c ≫ i) (characterRealUnit χ t))⁻¹ := by
-    have h := congrArg (fun q : A.X ⟶ G.X ↦ t ≫ q) hreflect
-    simp only [MonObj.comp_mul, GrpObj.comp_inv, ← Category.assoc, comp_realBaseStructureMap,
-      Category.id_comp, ← gmRealPoint_characterRealUnit, ← cocharacterRealMap_apply] at h
-    exact h
-  have hcj : (cocharacterRealMap (c ≫ i) : ℝˣ → (S ⟶ G.X)) = j ∘ cocharacterRealMap c := by
-    funext t
-    change gmRealPoint t ≫ (c ≫ i).hom.hom = (gmRealPoint t ≫ c.hom.hom) ≫ i.hom.hom
-    rw [Grp.comp_hom_hom, Category.assoc]
-  have hcG : ContMDiff IU IG ∞ (cocharacterRealMap (c ≫ i)) := by
-    rw [hcj]
-    exact hj.comp hc
-  let v : GroupLieAlgebra IA (S ⟶ A.X) := mfderiv IU IA (cocharacterRealMap c) (1 : ℝˣ) (1 : ℝ)
-  let h : a := e v
-  let χdot (x : a) : ℝ := mfderiv IA IU (characterRealUnit χ) (1 : S ⟶ A.X) (e.symm x)
-  have hd : @Eq 𝔤 (mfderiv IU IG (cocharacterRealMap (c ≫ i)) (1 : ℝˣ) (1 : ℝ)) (h : 𝔤) := by
-    have hchain := mfderiv_comp_apply_of_eq (1 : ℝˣ) (hj.mdifferentiableAt (by simp))
-      (hc.mdifferentiableAt (by simp)) (map_one (cocharacterRealMap c)) (1 : ℝ)
-    exact (congrArg (fun q : ℝˣ → (S ⟶ G.X) ↦ (mfderiv IU IG q 1 (1 : ℝ) : 𝔤)) hcj).trans
-      (hchain.trans (he v).symm)
-  have htwo : χdot h = 2 := by
-    change @Eq ℝ (mfderiv IA IU (characterRealUnit χ) (1 : S ⟶ A.X) (e.symm (e v))) 2
-    rw [e.symm_apply_apply]
-    exact mfderiv_character_apply_cocharacter (characterRealUnit χ) (cocharacterRealMap c) hχ hc hp
-  have hreflection (x : a) : LieGroups.lieAdjointEquiv (I := IG) n (x : 𝔤) =
-      (x : 𝔤) - χdot x • (h : 𝔤) := by
-    have hx := lieAdjointEquiv_apply_of_coroot_reflection j (characterRealUnit χ)
-      (cocharacterRealMap (c ≫ i)) n hj hχ hcG hχ₁ hreflect' (e.symm x)
-    have hdx : @Eq 𝔤 (mfderiv IA IG j (1 : S ⟶ A.X) (e.symm x)) (x : 𝔤) :=
-      (he (e.symm x)).symm.trans (congrArg Subtype.val (e.apply_symm_apply x))
-    change @Eq 𝔤 (LieGroups.lieAdjointEquiv (I := IG) n (mfderiv IA IG j 1 (e.symm x)))
-      ((fun p q : 𝔤 ↦ p - χdot x • q) (mfderiv IA IG j 1 (e.symm x))
-        (mfderiv IU IG (cocharacterRealMap (c ≫ i)) (1 : ℝˣ) (1 : ℝ))) at hx
-    rwa [hdx, hd] at hx
-  exact hd.trans (eq_derived_coroot_of_ambient_lieEquiv_reflection a β χdot hβ h htwo
-    (LieGroups.lieAdjointEquiv (I := IG) n) hreflection)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The normalization and algebraic conjugation identity characterize at most
-one cocharacter of the original torus, independently of the representative. -/
-theorem cocharacter_eq_of_normalized_algebraic_reflections
-    (i : A ⟶ G) [IsClosedImmersion i.hom.hom.left] (α : CharacterGroup R A)
-    (c d : CocharacterGroup R A) (n n' : S ⟶ G.X)
-    (hc : c.hom.hom ≫ α.hom.hom = (𝟙 (multiplicativeGroup R)) ^ 2)
-    (hd : d.hom.hom ≫ α.hom.hom = (𝟙 (multiplicativeGroup R)) ^ 2)
-    (hcn : (realBaseStructureMap A.X ≫ n) * i.hom.hom * (realBaseStructureMap A.X ≫ n)⁻¹ =
-      i.hom.hom * (α.hom.hom ≫ (c ≫ i).hom.hom)⁻¹)
-    (hdn : (realBaseStructureMap A.X ≫ n') * i.hom.hom * (realBaseStructureMap A.X ≫ n')⁻¹ =
-      i.hom.hom * (α.hom.hom ≫ (d ≫ i).hom.hom)⁻¹)
-    [IsKilling ℝ D] (a : LieSubalgebra ℝ 𝔤) [(a.comap (D).incl).IsCartanSubalgebra]
-    [IsTriangularizable ℝ (a.comap (D).incl) D]
-    (e : GroupLieAlgebra IA (S ⟶ A.X) ≃ₗ[ℝ] a)
-    (he : ∀ v, (e v : 𝔤) = mfderiv IA IG
-      (show (S ⟶ A.X) →* (S ⟶ G.X) from ((yonedaGrp.map i).app (op S)).hom)
-      (1 : S ⟶ A.X) v)
-    (β : (a.comap (D).incl).root)
-    (hβ : ∀ x : a.comap (D).incl,
-      β.1 x = mfderiv IA IU (characterRealUnit α) (1 : S ⟶ A.X) (e.symm ⟨x.1.1, x.2⟩)) :
-    c = d := by
-  have hc' := cocharacter_mfderiv_eq_derived_coroot_of_reflection A G i α c n hc hcn a e he β hβ
-  have hd' := cocharacter_mfderiv_eq_derived_coroot_of_reflection A G i α d n' hd hdn a e he β hβ
-  let : T2Space (S ⟶ G.X) := realPoints_t2Space G.X.left
-  have hs (u : CocharacterGroup R G) : ContMDiff IU IG ∞ (cocharacterRealMap u) := by
-    let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-    let : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (points ℝ G.X.left ℝ) :=
-      realPointsChartedSpace G.X.left
-    let : LieGroup IG ∞ (points ℝ G.X.left ℝ) := realPoints_lieGroup G.X.left
-    exact contMDiff_cocharacterRealMap G.X.left u
-  have heq : c ≫ i = d ≫ i :=
-    cocharacter_ext_of_mfderiv_apply_eq (hs (c ≫ i)) (hs (d ≫ i)) (hc'.trans hd'.symm)
-  let : Mono i.hom.hom := Over.mono_of_mono_left i.hom.hom
-  apply Grp.hom_ext
-  exact (cancel_mono i.hom.hom).mp (congrArg (fun q : CocharacterGroup R G ↦ q.hom.hom) heq)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The Weyl reflection formula on algebraic characters and the
-character–coroot exponents suffice for the comparison of differentials. -/
-theorem cocharacter_mfderiv_eq_derived_coroot_of_character_action
-    (hA : IsSplitTorus ℝ A) (i : A ⟶ G) (α : CharacterGroup R A) (c : CocharacterGroup R A)
-    (n : S ⟶ G.X) (s : A ⟶ A) (m : CharacterGroup R A → ℤ)
-    (hconj : (realBaseStructureMap A.X ≫ n) * i.hom.hom * (realBaseStructureMap A.X ≫ n)⁻¹ =
-      s.hom.hom ≫ i.hom.hom)
-    (hpair : ∀ χ, c.hom.hom ≫ χ.hom.hom = (𝟙 (multiplicativeGroup R)) ^ m χ)
-    (hs : ∀ χ, s.hom.hom ≫ χ.hom.hom = χ.hom.hom * α.hom.hom ^ (-m χ))
-    (hm : m α = 2)
-    [IsKilling ℝ D] (a : LieSubalgebra ℝ 𝔤) [(a.comap (D).incl).IsCartanSubalgebra]
-    [IsTriangularizable ℝ (a.comap (D).incl) D]
-    (e : GroupLieAlgebra IA (S ⟶ A.X) ≃ₗ[ℝ] a)
-    (he : ∀ v, (e v : 𝔤) = mfderiv IA IG
-      (show (S ⟶ A.X) →* (S ⟶ G.X) from ((yonedaGrp.map i).app (op S)).hom)
-      (1 : S ⟶ A.X) v)
-    (β : (a.comap (D).incl).root)
-    (hβ : ∀ x : a.comap (D).incl,
-      β.1 x = mfderiv IA IU (characterRealUnit α) (1 : S ⟶ A.X) (e.symm ⟨x.1.1, x.2⟩)) :
-    @Eq 𝔤 (mfderiv IU IG (cocharacterRealMap (c ≫ i)) (1 : ℝˣ) (1 : ℝ))
-      (((IsKilling.coroot β.1 : a.comap (D).incl) : D) : 𝔤) := by
-  have htwo : c.hom.hom ≫ α.hom.hom = (𝟙 (multiplicativeGroup R)) ^ 2 := by
-    simpa only [hm, zpow_ofNat] using hpair α
-  have hreflect : (realBaseStructureMap A.X ≫ n) * i.hom.hom *
-      (realBaseStructureMap A.X ≫ n)⁻¹ =
-        i.hom.hom * (α.hom.hom ≫ (c ≫ i).hom.hom)⁻¹ := by
-    rw [hconj, hA.reflection_hom_eq_of_characters s α c m hpair hs, MonObj.mul_comp,
-      Category.id_comp, GrpObj.inv_comp, Category.assoc, Grp.comp_hom_hom]
-  exact cocharacter_mfderiv_eq_derived_coroot_of_reflection A G i α c n htwo hreflect a e he β hβ
 
 end Algebraic
 

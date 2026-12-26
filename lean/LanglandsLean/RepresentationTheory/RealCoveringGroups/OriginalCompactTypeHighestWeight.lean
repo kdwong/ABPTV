@@ -12,7 +12,6 @@ Home node: unitary_shimura.highest_weight_level.
 The original algebraic group, central double cover, every original normalized root family,
 prescribed maximal torus and arbitrary identity-component constituent are retained.
 The literal coroot set is componentwise, with strict shortness and both exceptions.
-Draft: verification is deferred until the complete proof body is written.
 -/
 
 noncomputable section
@@ -93,16 +92,10 @@ open scoped CategoryTheory.MonObj ContDiff Manifold TensorProduct Matrix Matrix.
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalCompactHighestWeightRegularity :
-    ENat.LEInfty (minSmoothness ℝ 3) := originalPseudosphericalSmoothness
-
 attribute [local instance] LieRing.ofAssociativeRing
 
-attribute [local instance] originalPseudosphericalOver originalPseudosphericalGrp
-  originalPseudosphericalSmooth originalPseudosphericalTopology originalPseudosphericalChartedSpace
-  originalPseudosphericalLieGroup originalPseudosphericalT2Space originalPseudosphericalSmoothness
-  originalPseudosphericalAlgClosure
-attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure openSubgroupChartedSpace openSubgroupLieGroup
 
 local notation "R" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
@@ -130,10 +123,7 @@ local notation "Kt" => C.preimage K
 local notation "M₀" => compactCartanIntersection θ Borel
 local notation "𝔤" => GroupLieAlgebra (Chart G) (SR ⟶ G.X)
 
-local instance originalCompactHighestWeightFinite : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ (Model G)
-  exact FiniteDimensional.finiteDimensional_pi («K» := ℝ)
-    («ι» := Fin (realPointsDimension G.X.left))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local instance originalCompactHighestWeightGroupLieAlgebraFinite
     {F : Type*} {M : Type*} {H : Type*}

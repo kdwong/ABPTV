@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBExteriorTensorWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDExteriorTensorWeyl
-import Mathlib.RepresentationTheory.Maschke
 
 /-! # Signed subset classes in the ambient orthogonal spherical multiplicities -/
 
@@ -93,8 +92,7 @@ local notation "R[" r "," s "]" => typeBExteriorTensorRepresentation (J := J) r 
 local notation "Sph[" r "," s "]" =>
   normalizerMultiplicityRepresentation M R[r,s] (Representation.trivial ℂ N ℂ)
 
-local instance typeBSignedOccurrenceAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeBExteriorTensorAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
@@ -174,8 +172,7 @@ local notation "T[" k "]" => (signedSubsetRepresentation (ι := J) k).comp ((D).
 local notation "Sph[" k "]" =>
   normalizerMultiplicityRepresentation M R[k] (Representation.trivial ℂ N ℂ)
 
-local instance typeDSignedOccurrenceAddCommGroup (k : ℕ) : AddCommGroup V[k] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeDExteriorTensorAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
@@ -209,22 +206,6 @@ theorem exists_typeDExteriorTensorSphericalEmbedding (k : ℕ) :
   exact exists_sphericalEmbedding_of_surjective_invariants M r T[k]
     (selfDual_pullback (signedSubsetRepresentation k) ((D).subtype.comp qD)
       (signedSubsetRepresentationSelfDual k)) f hf
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Both complement eigenspaces occur in the middle spherical multiplicity
-of the equal orthogonal exterior tensor.
-
-Blueprint: unitary_shimura.orthogonal_signed_subset_occurrence
--/
-theorem exists_typeDMiddleExteriorTensorSphericalEmbedding (k : ℕ)
-    (h : 2 * k = Fintype.card J) (a : ℂ) :
-    ∃ j : IntertwiningMap ((evenSignedSubsetEigenspace (ι := J) k h a).toRepresentation.comp qD)
-      Sph[k], Function.Injective j := by
-  let S := evenSignedSubsetEigenspace (ι := J) k h a
-  let i : IntertwiningMap (S.toRepresentation.comp qD) T[k] :=
-    ⟨S.toSubmodule.subtype, fun g ↦ LinearMap.ext fun x ↦ rfl⟩
-  obtain ⟨j, hj⟩ := exists_typeDExteriorTensorSphericalEmbedding (J := J) k
-  exact ⟨j.comp i, hj.comp Subtype.val_injective⟩
 
 end TypeD
 

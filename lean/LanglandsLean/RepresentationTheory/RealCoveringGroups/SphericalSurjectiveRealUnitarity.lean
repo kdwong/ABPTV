@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalJointSurjectiveComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionUnitarity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormEquivalence
 
 /-!
 # Original spherical constituents and real forms under surjective comparison
@@ -23,39 +22,14 @@ variable {K K' L L' V W : Type*} [Group K] [Group K']
   [LieRing L] [LieAlgebra ℝ L] [LieRing L'] [LieAlgebra ℝ L']
   [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
 
-local instance sphericalRealComparisonModule (Z : Type*) [AddCommGroup Z] [Module ℂ Z] :
-    Module ℝ Z := Module.restrictScalars ℝ ℂ Z
-local instance sphericalRealComparisonTower (Z : Type*) [AddCommGroup Z] [Module ℂ Z] :
-    IsScalarTower ℝ ℂ Z := IsScalarTower.restrictScalars ℝ ℂ Z
-
-private theorem exists_type_and_fixed_vector_of_trivial_multiplicity_one
-    {H Z : Type*} [Group H] [AddCommGroup Z] [Module ℂ Z]
-    (π : Representation ℂ H Z)
-    (hmult : Module.finrank ℂ ((Representation.trivial ℂ H ℂ).IntertwiningMap π) = 1) :
-    ∃ f : (Representation.trivial ℂ H ℂ).IntertwiningMap π,
-      f ≠ 0 ∧ ∃ w : π.invariants, w ≠ 0 := by
-  let F := (Representation.trivial ℂ H ℂ).IntertwiningMap π
-  let typeNontrivial : Nontrivial F :=
-    Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hmult]; decide)
-  obtain ⟨f, hf⟩ := exists_ne (0 : F)
-  have hfix : Module.finrank ℂ π.invariants = 1 :=
-    (finrank_invariants_eq_finrank_intertwiningMap_trivial π).trans hmult
-  let fixedNontrivial : Nontrivial π.invariants :=
-    Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hfix]; decide)
-  obtain ⟨w, hw⟩ := exists_ne (0 : π.invariants)
-  exact ⟨f, hf, w, hw⟩
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 variable (ρ : Representation ℂ K V)
   (σ : (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ Module.End ℂ V)
   (π : Representation ℂ K' W)
   (τ : (ℂ ⊗[ℝ] L') →ₗ⁅ℂ⁆ Module.End ℂ W)
 
-local instance sphericalRealSourceAddCommGroup
-    (P : Submodule (jointActionAlgebra ρ σ) V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ σ) P
-local instance sphericalRealTargetAddCommGroup
-    (P : Submodule (jointActionAlgebra π τ) W) : AddCommGroup P :=
-  Submodule.addCommGroup (R := jointActionAlgebra π τ) P
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 local notation "κ" => jointActionCompactHom ρ σ
 local notation "κ'" => jointActionCompactHom π τ
@@ -82,10 +56,8 @@ theorem isUnitarizableDistinguishedConstituent_iff_of_surjective_real_intertwini
   have hDsource :=
     (hasDistinguishedJointTypeSubquotient_trivial_iff_of_surjective_intertwining_equiv
       ρ σ π τ q hq c.toLieHom c.surjective eV heV).mpr hDtarget
-  have hsourceCopy := hDsource
-  have htargetCopy := hDtarget
-  obtain ⟨P, N, hP, hmultP, _⟩ := hsourceCopy
-  obtain ⟨S, T, hS, hmultS, _⟩ := htargetCopy
+  obtain ⟨P, N, hP, hmultP, _⟩ := id hDsource
+  obtain ⟨S, T, hS, hmultS, _⟩ := id hDtarget
   obtain ⟨fP, hfP, wP, hwP⟩ :=
     exists_type_and_fixed_vector_of_trivial_multiplicity_one
       (algebraActionRepresentation κ (P ⧸ N)) hmultP

@@ -1,0 +1,534 @@
+{
+  "verified": true,
+  "date": "2026-12-26",
+  "completed_utc": "2026-12-26T10:12:39.833734+00:00",
+  "scope": "Algebraic Harish-Chandra modules, the complete default project, the separate Cartan check and the declarations of the 56 assigned numbered results. Conditional proofs retain their stated mathematical hypotheses.",
+  "checked_lean_git_tree": "7e7789fc29309b58fd89ddb34ff7fff14c594b03",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "build": {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "directory": "lean",
+    "threads": 1,
+    "jobs": 10585,
+    "exit_code": 0,
+    "default_modules": 1541,
+    "log_sha256": "dc555332a90cc3c60249ca9c1ffadb4ed9f20ea7e719e1d143cf2c5883f4d310",
+    "additional": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "CartanAudit.lean"
+      ],
+      "exit_code": 0,
+      "log": "CartanAudit.log",
+      "log_sha256": "82d9087a3c69c08cb94772eb7a3b2093a3c6bdf39ae7365fb6e58a2018b73933"
+    }
+  },
+  "sources": {
+    "modules": 1542,
+    "physical": 317322,
+    "code": 260429
+  },
+  "harish_chandra": {
+    "command": [
+      "lake",
+      "--no-cache",
+      "build",
+      "HarishChandra"
+    ],
+    "directory": "Independent package without the paper or realcoveringgroup",
+    "client": {
+      "directory": "External project requiring lean/HarishChandra by relative path",
+      "config": {
+        "lakefile.toml": "792178ae7ba5077861c04fc3d88e92d1359087f5db6f5f35fbf96a5fc5e6167e",
+        "lake-manifest.json": "3f9665d549b31ea83d93e843fd5a972f5a3f1e13c0e6f2366b6c99315cb4f68e"
+      },
+      "example": "import LanglandsLean.RepresentationTheory.HarishChandra\n\nopen Langlands.HarishChandra Langlands.RealCoveringGroups CategoryTheory\n#check comoduleEquivalence\n#check harishChandra_iff_of_shortExact\n#check contragredient\n#check equiv_of_multiplicity\n\nvariable {K g : Type} [Group K] [LieRing g] [LieAlgebra ℂ g] (P : HarishChandraPair K g)\nexample : Abelian (GK.{0} P) := inferInstance\nexample : Limits.HasCoproducts.{0} (GK.{0} P) := inferInstance\nexample : Abelian (HC.{0} P) := inferInstance\n",
+      "checked": "2026-12-25T13:23:51.423388+00:00",
+      "command": [
+        "lake",
+        "--no-cache",
+        "build"
+      ],
+      "log_sha256": "4b93e19b863331458834e5990f15f0bf9c0afeb4860e78684cadbeca7e090f8d",
+      "exit": 0
+    },
+    "compiled_utc": "2026-12-25T08:04:15.666211+00:00",
+    "results": {
+      "modules": 26,
+      "physical": 3413,
+      "code": 2414
+    },
+    "external_imports": [
+      "Mathlib.Algebra.Algebra.Tower",
+      "Mathlib.Algebra.Category.ModuleCat.Basic",
+      "Mathlib.Algebra.DualNumber",
+      "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+      "Mathlib.Algebra.Lie.BaseChange",
+      "Mathlib.Algebra.Lie.Subalgebra",
+      "Mathlib.Algebra.Lie.TensorProduct",
+      "Mathlib.Algebra.Lie.TransferInstance",
+      "Mathlib.Algebra.Lie.UniversalEnveloping",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.CategoryTheory.Abelian.SerreClass.Basic",
+      "Mathlib.CategoryTheory.Abelian.Subcategory",
+      "Mathlib.CategoryTheory.Preadditive.LeftExact",
+      "Mathlib.LinearAlgebra.Dimension.Free",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "Mathlib.LinearAlgebra.Quotient.Basic",
+      "Mathlib.LinearAlgebra.TensorProduct.Basis",
+      "Mathlib.RepresentationTheory.Intertwining",
+      "Mathlib.RepresentationTheory.Irreducible",
+      "Mathlib.RepresentationTheory.Rep.Basic",
+      "Mathlib.RepresentationTheory.Semisimple",
+      "Mathlib.RepresentationTheory.Subrepresentation",
+      "Mathlib.RingTheory.Bialgebra.Basic",
+      "Mathlib.RingTheory.Coalgebra.Basic",
+      "Mathlib.RingTheory.Derivation.Lie",
+      "Mathlib.RingTheory.FiniteType",
+      "Mathlib.RingTheory.HopfAlgebra.Basic",
+      "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+      "Mathlib.RingTheory.Polynomial.Basic",
+      "Mathlib.RingTheory.SimpleModule.Basic",
+      "Mathlib.RingTheory.SimpleModule.Isotypic",
+      "TauCeti.Algebra.Lie.UniversalEnveloping.Module",
+      "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis"
+    ],
+    "declarations": [
+      "Langlands.HarishChandra.isotypic_decomposition",
+      "Langlands.HarishChandra.finite_component",
+      "Langlands.HarishChandra.Hom",
+      "Langlands.HarishChandra.composition",
+      "Langlands.HarishChandra.intertwines_of_generators",
+      "Langlands.HarishChandra.enveloping_covariance",
+      "Langlands.HarishChandra.GK",
+      "Langlands.HarishChandra.homEquiv",
+      "Langlands.HarishChandra.stable",
+      "Langlands.HarishChandra.GK.submodule",
+      "Langlands.HarishChandra.GK.quotient",
+      "Langlands.HarishChandra.GK.nullspaceIsKernel",
+      "Langlands.HarishChandra.GK.quotientRangeIsCokernel",
+      "Langlands.HarishChandra.comoduleEquivalence",
+      "Langlands.HarishChandra.enveloping_noetherian",
+      "Langlands.HarishChandra.HC",
+      "Langlands.HarishChandra.joint_isomorphic_iff",
+      "Langlands.HarishChandra.harishChandra_iff_of_shortExact",
+      "Langlands.HarishChandra.equiv_of_multiplicity",
+      "Langlands.HarishChandra.tensor",
+      "Langlands.HarishChandra.contragredient",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.IsRational.semisimple",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.isRational_iff_existsUnique_coaction",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.IsRational.existsUnique_differential",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.comoduleHomEquiv",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.comoduleEquivRational",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.rationalAction",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.coaction_commute_iff",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.Dense.covariant",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.Dense.extension_of_injective",
+      "Langlands.RealCoveringGroups.ComplexAffineGroup.FiniteMultiplicities.extension",
+      "Langlands.HarishChandra.mkHom",
+      "Langlands.HarishChandra.Hom.enveloping",
+      "Langlands.HarishChandra.Hom.lie",
+      "Langlands.HarishChandra.rational_dual",
+      "Langlands.HarishChandra.coactionOf",
+      "Langlands.HarishChandra.evaluation_coactionOf",
+      "Langlands.HarishChandra.GK.underlying",
+      "Langlands.HarishChandra.GK.exact",
+      "Langlands.HarishChandra.GK.injective",
+      "Langlands.HarishChandra.GK.surjective",
+      "Langlands.HarishChandra.GK.nullspace",
+      "Langlands.HarishChandra.GK.quotientRange",
+      "Langlands.RealCoveringGroups.HarishChandraPair",
+      "Langlands.RealCoveringGroups.IsGKModule",
+      "Langlands.RealCoveringGroups.IsHarishChandraModule",
+      "Langlands.RealCoveringGroups.isGKModule_iff_of_coaction",
+      "Langlands.RealCoveringGroups.IsGKModule.of_subquotient",
+      "Langlands.RealCoveringGroups.IsGKModule.simple_subquotient",
+      "Langlands.RealCoveringGroups.isHarishChandraModule_iff_of_simple",
+      "Langlands.RealCoveringGroups.semisimple_of_subrepresentations",
+      "Langlands.RealCoveringGroups.exists_intertwining_lift_of_semisimple"
+    ],
+    "instance_checks": [
+      "generalAbelian",
+      "generalCoproducts",
+      "harishChandraSerre",
+      "harishChandraAbelian",
+      "exactLeft",
+      "exactRight"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "source_sha256_utf8_lf": {
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction": "6946417e9de17a20d0f51db05ca10aac48fd5216636e4c93bed134e59e7c87df",
+      "LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups.InvariantDerivations": "ac2aac01ae34fa178ba6055325a773297e4cd084fb6b2dabd9995e5e8d233626",
+      "LanglandsLean.AlgebraicGeometry.Comodule": "f0624513438adaa44d3141a547bc5cb7315cbb7d233f2ba78f18d27a19814067",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra": "7971ddea3db83888e1fb1e36118863a230f46fc2e5c6f535b4386d575172410a",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators": "a9e179f36909c3700dbd824088a0cdaca214a8c1408332ac78f0563b73ae68b0",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses": "711571407eb3dbeffd8f7d980e557078679309849614a96267f30b703bfc3cb6",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules": "6d45f5a51a65b29f8cc9dd25105b70c0e102b4a877e4f0e412f61734dce1e183",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.RationalRestriction": "221724a9b020c13180f845fbeab1dd02e8a1aa36812d852e7d75126d4ff1d261",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraSubquotients": "ffb223da81583d19b2841e80ae120584ad955dc5df5cfd292df05978738409d8",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Noetherian": "1647863d5b10a756698eb433519c8b5cc74470e20707d382f60ec9c9302d6a1a",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Enveloping": "f6bd4462e65082be62c7438a601e67b6c6a9feacfeb58ef9720154a5637ea93a",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Hom": "27bf06041b272f1dd000f7d959e52a32aa7e812e6cd90021f4eb31e05d1b976e",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Relations": "f4549b7b58428c9403f0935518664f7c89e9a95eab5b23f19520398db8be4cd9",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Category": "7f7e402f4a0368da6f1871bf825327a49b7688794063446ed6f2c9a955a3a9c8",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Subquotient": "2bb3a8a4cd5877cf5bb7798b2c64213bc753c760f14d7ea930cdffaf2fe44844",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Exact": "9a3ffe8424800384cabd186df0a05bf54546cb77915c6fa65692280c19d14c2b",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Admissible": "66659c1029c0fb4f8d4e93c6b11fdbba98d8fcc6a40999c3d0b3c688462a46a4",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Serre": "a667e1d7bf6f2990695e132dae06cadb6cf2d5ed39ed2c476608c72dfd51337b",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Isotypic": "d17ce66ce4f4280026819e3f719043d4dd450caffe10ce7940acb442ea03fe2e",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Tensor": "74fcf9e7863806b6b92999ea327c990c31428e1e1f336a367e62ddb4a5f85dac",
+      "LanglandsLean.RepresentationTheory.HarishChandra.FinitePart": "de6427747c42536fed5afff7120d2f46c0cc023357f20cdec9ff545a8fcdaa94",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Contragredient": "00a910b12eb1594c78c046d54ed36847123061d8e0612fa99048b99c194b2078",
+      "LanglandsLean.RepresentationTheory.HarishChandra.Comodules": "c93cf64faa41cef25eb9df33616a66b2f673ef7521a03ec034d55ce2801aebc3",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity": "2142104e95df71ba9bc7f6b8df5ffd76a7ab494b51a126c4d9fbda4ad728377b",
+      "LanglandsLean.RepresentationTheory.HarishChandra.SimpleQuotients": "d2fcf680fa286c5acbd1c21392065973d6ea713ffba6339bc1c3a358fbc94d73",
+      "LanglandsLean.RepresentationTheory.HarishChandra": "761e21a98ef8142156d8e5ca3bfedee410f1f0b30f8c433c7aef49c9aa2cbc4c"
+    }
+  },
+  "numbered": {
+    "entries": 61,
+    "coverage": {
+      "complete": 56,
+      "conjecture": 2,
+      "paper-input": 3
+    },
+    "distinct_declarations": 123,
+    "without_assigned_declarations": [
+      "1.3",
+      "7.1",
+      "13.10",
+      "13.23",
+      "14.1"
+    ],
+    "axioms_in_addition_to_standard": {
+      "14.6": [
+        "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+      ]
+    }
+  },
+  "axioms": {
+    "standard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "checked_including_support": 209,
+    "additional": {
+      "Langlands.RealCoveringGroups.h146": [
+        "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+      ],
+      "Langlands.RealCoveringGroups.lemma146_original_orthogonal": [
+        "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+      ],
+      "Langlands.RealCoveringGroups.sphericalFPP": [
+        "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+      ]
+    },
+    "named_in_blueprint": 4086,
+    "extra_in_blueprint": {
+      "Langlands.RealCoveringGroups.h146": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original",
+        [
+          "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+        ]
+      ],
+      "Langlands.RealCoveringGroups.lemma146_original_orthogonal": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original",
+        [
+          "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+        ]
+      ],
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Section13SphericalIntertwiners",
+        [
+          "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+        ]
+      ],
+      "Langlands.RealCoveringGroups.sphericalFPP": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.HarishChandraFPP",
+        [
+          "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+        ]
+      ],
+      "Langlands.RealCoveringGroups.orthogonal_unitary_coordinate_bounds": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original",
+        [
+          "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+        ]
+      ],
+      "Langlands.RealCoveringGroups.sphericalFPP_typeB_original_coordinates": [
+        "LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Lemma146Original",
+        [
+          "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+        ]
+      ]
+    },
+    "default_project": [
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+    ],
+    "sorry": []
+  },
+  "changes": {
+    "prior_unproved_declarations": [
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+        "line": 192,
+        "token": "sorry",
+        "owner": "hopfSpec_map_bijective"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+        "line": 203,
+        "token": "sorry",
+        "owner": "characterGroup_diag_equiv"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+        "line": 403,
+        "token": "sorry",
+        "owner": "comul_comp_antipode"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/CharacterGroup.lean",
+        "line": 422,
+        "token": "sorry",
+        "owner": "nonempty_characterGroup_equiv_groupLike"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+        "line": 57,
+        "token": "sorry",
+        "owner": "IsTorusAlgebra.isCocomm"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+        "line": 89,
+        "token": "sorry",
+        "owner": "charPairing_add_left"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+        "line": 101,
+        "token": "sorry",
+        "owner": "charPairing_mul_right"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+        "line": 116,
+        "token": "sorry",
+        "owner": "charPairing_perfect"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean",
+        "line": 123,
+        "token": "sorry",
+        "owner": "charPairing_left_injective"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Rank.lean",
+        "line": 61,
+        "token": "sorry",
+        "owner": "torusSplitRank_eq_torusRank_iff"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Rank.lean",
+        "line": 72,
+        "token": "sorry",
+        "owner": "torusSplitRank_eq_zero_iff"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+        "line": 104,
+        "token": "sorry",
+        "owner": "isSplitTorusAlgebra_addMonoidAlgebra"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+        "line": 114,
+        "token": "sorry",
+        "owner": "isTorusAlgebra_addMonoidAlgebra"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+        "line": 124,
+        "token": "sorry",
+        "owner": "IsSplitTorusAlgebra.isTorusAlgebra"
+      },
+      {
+        "path": "lean/LanglandsLean/AlgebraicGroups/Tori/Torus.lean",
+        "line": 136,
+        "token": "sorry",
+        "owner": "isTorusAlgebra_iff_gm_pow"
+      },
+      {
+        "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesFiniteness.lean",
+        "line": 120,
+        "token": "sorry",
+        "owner": "isFinitelyGeneratedLieAction_original_normalizedPrincipalSeries"
+      },
+      {
+        "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPrincipalSeriesFiniteness.lean",
+        "line": 181,
+        "token": "sorry",
+        "owner": "isFiniteLength_original_harishChandraModule"
+      },
+      {
+        "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalPseudosphericalPrincipalSeries.lean",
+        "line": 370,
+        "token": "sorry",
+        "owner": "exists_original_distinguished_pseudospherical_constituent"
+      },
+      {
+        "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Section13SphericalIntertwiners.lean",
+        "line": 52,
+        "token": "axiom",
+        "owner": "section13_spherical_standard_intertwiners"
+      }
+    ],
+    "current_unproved_declarations": [
+      {
+        "path": "lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SphericalFPP/Section13SphericalIntertwiners.lean",
+        "line": 52,
+        "token": "axiom",
+        "owner": "section13_spherical_standard_intertwiners"
+      }
+    ],
+    "qualification": "The retired auxiliary assertions are not counted as newly proved results."
+  },
+  "direct_comparisons": {
+    "numbered": {
+      "comparison": "d848f393109f3fc6a8c01abd99be408f95adc2a0d5645983f0f0e6e9ec70a92b",
+      "targets": 129,
+      "nonconvertible": [
+        {
+          "universe_parameters_equal": true,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.exists_covering_pseudospherical_class_bijections",
+          "definiens_checked_and_definitionally_equal": true
+        },
+        {
+          "universe_parameters_equal": false,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.exists_metaplectic_normalized_parameter",
+          "definiens_checked_and_definitionally_equal": true
+        },
+        {
+          "universe_parameters_equal": true,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.lemma148_original_first_real_coordinate_le",
+          "definiens_checked_and_definitionally_equal": true
+        },
+        {
+          "universe_parameters_equal": true,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.lemma148_original_metaplectic",
+          "definiens_checked_and_definitionally_equal": true
+        },
+        {
+          "universe_parameters_equal": true,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.exists_original_distinguished_constituent",
+          "definiens_checked_and_definitionally_equal": true
+        },
+        {
+          "universe_parameters_equal": true,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.exists_original_pseudospherical_class_bijections",
+          "definiens_checked_and_definitionally_equal": true
+        },
+        {
+          "universe_parameters_equal": false,
+          "type_checked_and_definitionally_equal": false,
+          "name": "Langlands.RealCoveringGroups.theorem15",
+          "definiens_checked_and_definitionally_equal": true
+        }
+      ],
+      "compared_to": "e4c026b2de0fab151702b9d37adc4e358c3fb65fbc4b18080fe06b9f35e10bd1",
+      "converted": 122
+    },
+    "supporting": {
+      "comparison": "07a1860a517bc779af6a28554e3ca6033ab99faadb6d8ba3980564ef9e78a9ea",
+      "targets": 47,
+      "nonconvertible": [],
+      "compared_to": "8519900beee486f7c54c727f43e52b85a449229bbb9ac2df24066389690eacbc",
+      "converted": 47
+    }
+  },
+  "search": {
+    "unique": {
+      "node title": {
+        "distinct": 567,
+        "references": 567
+      },
+      "full entry": {
+        "distinct": 567,
+        "references": 567
+      },
+      "declaration": {
+        "distinct": 3810,
+        "references": 3810
+      },
+      "set of declarations": {
+        "distinct": 447,
+        "references": 447
+      },
+      "mathematical statement": {
+        "distinct": 1664,
+        "references": 1664
+      },
+      "numbered assertion": {
+        "distinct": 61,
+        "references": 61
+      },
+      "paper link": {
+        "distinct": 23,
+        "references": 23
+      },
+      "numbered reference": {
+        "distinct": 123,
+        "references": 123
+      },
+      "entire numbering group": {
+        "distinct": 56,
+        "references": 56
+      }
+    },
+    "repetitions": 0
+  },
+  "checks": {
+    "knowledge": {
+      "errors": 0,
+      "warnings": [
+        "lean.repository.langlands: Lean repository 'langlands' has uncommitted or untracked files"
+      ]
+    },
+    "references": {
+      "matched": 4067,
+      "mathlib": 12,
+      "missing": 0,
+      "cross_mismatch": 0
+    },
+    "tests": 115,
+    "spherical_FPP": {
+      "retained": 46,
+      "archived": 8,
+      "identical": true
+    },
+    "design": {
+      "prior": 31,
+      "remaining": 12,
+      "additional": 0
+    }
+  }
+}

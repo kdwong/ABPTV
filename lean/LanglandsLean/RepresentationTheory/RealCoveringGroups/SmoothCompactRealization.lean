@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInductionMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinduction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothInducedCompactAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteSubrepresentations
 
@@ -146,7 +145,8 @@ theorem nonempty_equiv_restriction_of_smoothFiniteCoinduced_subquotient
     Nonempty (Representation.Equiv (μ.comp (M).subtype) σM) := by
   have hF := isSmoothLocallyFinite_smoothFiniteCoinduced IG IK K.subtype B.subtype σ hi
   have hτ := hF.of_injective j hj
-  obtain ⟨a, ha⟩ := exists_intertwining_lift_of_smoothLocallyFinite hμ hτ q hq f
+  obtain ⟨a, ha⟩ := exists_intertwining_lift_of_semisimple
+    (isSemisimpleRepresentation_of_smoothLocallyFinite _ hτ) q hq f
   obtain ⟨e, _⟩ := exists_equiv_smoothFiniteCoinduced_restriction IG B K IB IK σ
     hi b k hBK hb hk (contMDiff_finiteRepresentation_action σ hσ)
   let g := e.toIntertwiningMap.comp (j.comp a)

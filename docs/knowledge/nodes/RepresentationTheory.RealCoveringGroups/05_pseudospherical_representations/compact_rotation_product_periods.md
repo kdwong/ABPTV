@@ -24,10 +24,7 @@ lean:
   declarations:
   - Langlands.RealCoveringGroups.sl2Diagonal_parameter_add
   - Langlands.RealCoveringGroups.exists_int_mul_pi_of_rankOne_rotation_commutes_diagonal
-  - Langlands.RealCoveringGroups.exists_int_mul_pi_of_rankOne_rotation_product_eq_one
-  - Langlands.RealCoveringGroups.rankOne_rotation_product_mem_endpointSubgroup_of_map_eq_one
   - Langlands.RealCoveringGroups.rankOne_rotation_product_mem_endpointSubgroup_of_map_commutes_diagonal
-  - Langlands.RealCoveringGroups.existsUnique_smooth_descent_of_endpoint_agreement
   - Langlands.RealCoveringGroups.injective_cover_of_lifted_fundamentalGroup_surjective
   - Langlands.RealCoveringGroups.injective_cover_of_compact_subgroup_fundamentalGroup_surjective
   - Langlands.RealCoveringGroups.injective_cover_of_compact_subgroup_endpoint_agreement
@@ -156,3 +153,5 @@ $\ker q\subseteq T'$, then $q$ is injective.
 $T'\cap\ker q\subseteq\langle x_i\mid i\in J\rangle$. Hence
 endpoint agreement gives $f(x)=1$ for every $x\in\ker q$.
 Injectivity of $(q,f)$ now gives $\ker q=\{1\}$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/compact_rotation_product_periods.md) includes supplementary proofs for this entry.

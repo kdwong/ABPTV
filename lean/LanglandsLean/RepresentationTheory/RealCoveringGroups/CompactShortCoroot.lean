@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactShortRootPlane
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootRankTwo
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
 
 /-!
 # Compact imaginary short coroots at a simultaneous Cayley Cartan
@@ -95,6 +93,40 @@ theorem noncompact_imaginary_root_of_normalized_cayley
   exact ⟨hImag, hNC, opposite_root_is_noncompact_of_imaginary_noncompact bC β
     (complexificationLieEquiv θ) hInvC hImag hNC⟩
 
+section
+
+variable [LieAlgebra.IsSemisimple ℝ L]
+  (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+  [(IsKilling.rootSystem a).IsNotG2]
+  (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
+  (ha : ∀ h : a, θ (h : L) = -(h : L))
+  (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+  (hφ : ∀ j, φ j ≠ 0)
+  (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
+  (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
+
+include hθ ha hφ he hτ
+
+section
+
+variable (B : (IsKilling.rootSystem a).RootPositiveForm ℤ)
+  (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
+    (IsKilling.rootSystem a).IsStronglyOrthogonal)
+  (hmax : ∀ j ∈ S, ∀ δ, B.rootLength δ ≤ B.rootLength j)
+  (γ α u v : a.root) (huS : u ∈ S) (hvS : v ∈ S) (huv : u ≠ v)
+  (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
+  (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
+  (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
+  (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
+  (hαu : α.1 (IsKilling.coroot u.1) = 1) (hαv : α.1 (IsKilling.coroot v.1) = 1)
+  (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
+  (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
+    c ((1 : ℂ) ⊗ₜ[ℝ] (w : L)) = (1 : ℂ) ⊗ₜ[ℝ] (w : L))
+  (hcH : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L)) =
+    Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j))
+
+include hS hmax huS hvS huv hu hv huγ hvγ huα hvα hαu hαv hcU hcH
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in
 /-- The half bracket of the prescribed orthogonal short-root generators is
@@ -104,30 +136,6 @@ Cayley Cartan. The resulting root has the original short root's length.
 Blueprint: unitary_shimura.compact_short_coroot_of_cayley
 -/
 theorem exists_compact_imaginary_short_coroot_of_normalized_cayley
-    [LieAlgebra.IsSemisimple ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsNotG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (ha : ∀ h : a, θ (h : L) = -(h : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
-    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ)
-    (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
-      (IsKilling.rootSystem a).IsStronglyOrthogonal)
-    (hmax : ∀ j ∈ S, ∀ δ, B.rootLength δ ≤ B.rootLength j)
-    (γ α u v : a.root) (huS : u ∈ S) (hvS : v ∈ S) (huv : u ≠ v)
-    (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
-    (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
-    (hαu : α.1 (IsKilling.coroot u.1) = 1) (hαv : α.1 (IsKilling.coroot v.1) = 1)
-    (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
-    (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
-      c ((1 : ℂ) ⊗ₜ[ℝ] (w : L)) = (1 : ℂ) ⊗ₜ[ℝ] (w : L))
-    (hcH : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L)) =
-      Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j))
     (hcE : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] φ j sl2E) = (1 : ℂ) ⊗ₜ[ℝ] φ j sl2E +
       Complex.I ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L) + (1 : ℂ) ⊗ₜ[ℝ] φ j sl2F) :
     let aC := complexifiedLieSubalgebra a
@@ -391,30 +399,6 @@ the two selected long coroots is the normalized compact half bracket, up to sign
 Blueprint: unitary_shimura.compact_short_coroot_of_cayley
 -/
 theorem compact_short_coroot_eq_or_eq_neg_half_bracket_of_normalized_cayley
-    [LieAlgebra.IsSemisimple ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsNotG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (ha : ∀ h : a, θ (h : L) = -(h : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
-    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ)
-    (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
-      (IsKilling.rootSystem a).IsStronglyOrthogonal)
-    (hmax : ∀ j ∈ S, ∀ δ, B.rootLength δ ≤ B.rootLength j)
-    (γ α u v : a.root) (huS : u ∈ S) (hvS : v ∈ S) (huv : u ≠ v)
-    (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
-    (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
-    (hαu : α.1 (IsKilling.coroot u.1) = 1) (hαv : α.1 (IsKilling.coroot v.1) = 1)
-    (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
-    (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
-      c ((1 : ℂ) ⊗ₜ[ℝ] (w : L)) = (1 : ℂ) ⊗ₜ[ℝ] (w : L))
-    (hcH : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L)) =
-      Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j))
     (hcE : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] φ j sl2E) = (1 : ℂ) ⊗ₜ[ℝ] φ j sl2E +
       Complex.I ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L) + (1 : ℂ) ⊗ₜ[ℝ] φ j sl2F) :
     let aC := complexifiedLieSubalgebra a
@@ -540,6 +524,8 @@ theorem compact_short_coroot_eq_or_eq_neg_half_bracket_of_normalized_cayley
     exact h.trans (congrArg Neg.neg hβcor)
 
 
+end
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in
 /-- Every compact imaginary strictly short coroot at the Cayley Cartan
@@ -549,15 +535,6 @@ up to sign, with the required double-bracket identity.
 Blueprint: unitary_shimura.compact_short_coroot_of_cayley
 -/
 theorem exists_compact_short_coroot_eq_signed_half_bracket_of_cayley
-    [LieAlgebra.IsSemisimple ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsNotG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (ha : ∀ h : a, θ (h : L) = -(h : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
     (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
       (IsKilling.rootSystem a).IsStronglyOrthogonal)
     (hmax : ∀ j ∈ S, ∀ δ, ((IsKilling.rootSystem a).posRootForm ℤ).rootLength δ ≤
@@ -697,5 +674,7 @@ theorem exists_compact_short_coroot_eq_signed_half_bracket_of_cayley
     exists_brackets_normalizedShortGenerators a θ hθ ha φ hφ he hτ γ α u v
       huEq hvEq huγ hvγ huα hvα hαu hαv
   exact ⟨α, γ, hαlen.trans hξlen, hfix γ, hsq, hsame⟩
+
+end
 
 end Langlands.RealCoveringGroups

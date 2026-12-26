@@ -1,5 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InducedCentralCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter
 
@@ -111,65 +109,5 @@ theorem central_character_spec_of_finiteIndex [(Subgroup.center E).FiniteIndex]
   let : Representation.IsIrreducible σ.ρ := hσ
   let : FiniteDimensional ℂ σ := finiteDimensional_of_irreducible_of_central_character σ.ρ hσχ
   exact nonempty_equiv_of_genuine_central_character C hg hπχ hσχ
-
-/-- The finite-group specialization of ABPTV Proposition 2.2, including existence,
-uniqueness up to equivalence, the dimension formula, and the induced decomposition.
-
-Blueprint: unitary_shimura.finite_central_character
--/
-theorem finite_central_character_spec [Fintype E]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (χ : Subgroup.center E →* ℂˣ)
-    (hχz : (χ ⟨C.z, z_mem_center C⟩ : ℂ) = -1) :
-    ∃ π : FDRep ℂ E,
-      Representation.IsIrreducible π.ρ ∧
-      C.IsGenuine π.ρ ∧
-      HasCentralCharacter π.ρ χ ∧
-      (∀ σ : Rep ℂ E, Representation.IsIrreducible σ.ρ →
-        HasCentralCharacter σ.ρ χ → Nonempty (Representation.Equiv π.ρ σ.ρ)) ∧
-      Module.finrank ℂ π ^ 2 = (Subgroup.center E).index ∧
-      Nonempty (Representation.Equiv
-        (Rep.ind (Subgroup.center E).subtype
-          (Rep.of (centralCharacterRepresentation χ))).ρ
-        (Representation.directSum (fun _ : Fin (Module.finrank ℂ π) ↦ π.ρ))) :=
-  central_character_spec_of_finiteIndex C χ hχz
-
-/-- For an abelian Lie group with finite component group, genuine central
-characters classify finite-dimensional genuine irreducible representations
-of a double cover. The formula for induction uses algebraic induction. -/
-theorem abelian_covering_central_character_spec
-    [TopologicalSpace G] [TopologicalSpace E] [IsTopologicalGroup G] [IsTopologicalGroup E]
-    [T2Space E] [Finite (G ⧸ Subgroup.connectedComponentOfOne G)]
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (hp : IsCoveringMap (C.proj : E → G)) :
-    (∀ σ : FDRep ℂ E, Representation.IsIrreducible σ.ρ → C.IsGenuine σ.ρ →
-      ∃! χ : Subgroup.center E →* ℂˣ,
-        HasCentralCharacter σ.ρ χ ∧ (χ ⟨C.z, z_mem_center C⟩ : ℂ) = -1) ∧
-    ∀ (χ : Subgroup.center E →* ℂˣ), (χ ⟨C.z, z_mem_center C⟩ : ℂ) = -1 →
-      ∃ π : FDRep ℂ E,
-        Representation.IsIrreducible π.ρ ∧
-        C.IsGenuine π.ρ ∧
-        HasCentralCharacter π.ρ χ ∧
-        (∀ σ : Rep ℂ E, Representation.IsIrreducible σ.ρ →
-          HasCentralCharacter σ.ρ χ → Nonempty (Representation.Equiv π.ρ σ.ρ)) ∧
-        Module.finrank ℂ π ^ 2 = (Subgroup.center E).index ∧
-        Nonempty (Representation.Equiv
-          (Rep.ind (Subgroup.center E).subtype
-            (Rep.of (centralCharacterRepresentation χ))).ρ
-          (Representation.directSum (fun _ : Fin (Module.finrank ℂ π) ↦ π.ρ))) := by
-  have : (Subgroup.center E).FiniteIndex := finiteIndex_center_of_abelian_coveringMap C hp
-  constructor
-  · intro σ hσ hg
-    let ρ : Representation ℂ E σ := σ.ρ
-    let : ρ.IsIrreducible := hσ
-    have : Nontrivial ρ.asModule := IsSimpleModule.nontrivial ℂ[E] ρ.asModule
-    have : Nontrivial σ := ρ.asModuleEquiv.symm.toEquiv.nontrivial
-    obtain ⟨χ, hχ⟩ := exists_has_central_character_of_irreducible σ.ρ
-    refine ⟨χ, ⟨hχ, ?_⟩, fun ψ hψ ↦ hψ.1.eq hχ⟩
-    obtain ⟨v, hv⟩ := exists_ne (0 : σ)
-    apply smul_left_injective ℂ hv
-    exact (hχ ⟨C.z, z_mem_center C⟩ v).symm.trans (by
-      simpa only [neg_smul, one_smul] using hg v)
-  · exact central_character_spec_of_finiteIndex C
 
 end Langlands.RealCoveringGroups

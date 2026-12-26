@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicEvaluation
-import Mathlib.RepresentationTheory.Maschke
 
 /-!
 # Evaluation for irreducible normalizer representations

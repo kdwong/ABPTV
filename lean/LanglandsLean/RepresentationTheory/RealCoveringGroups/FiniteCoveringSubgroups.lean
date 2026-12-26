@@ -82,4 +82,24 @@ theorem finite_comap_of_finite_ker
       (fun _ _ h ↦ Subtype.ext (Subtype.ext (congrArg (fun z : p.ker ↦ (z : E)) h)))
   exact f.finite_iff_finite_ker_range.mpr ⟨hk, inferInstance⟩
 
+/-- Compactness of the closure of an original subset is preserved and
+reflected by a proper map between Hausdorff spaces.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem isCompact_closure_image_iff_of_isProperMap
+    {E G : Type*} [TopologicalSpace E] [TopologicalSpace G] [T2Space E] [T2Space G]
+    (p : E → G) (hp : IsProperMap p) (S : Set E) :
+    IsCompact (closure (p '' S)) ↔ IsCompact (closure S) := by
+  constructor
+  · intro himage
+    have hcompact := hp.isCompact_preimage himage
+    have hsub : S ⊆ p ⁻¹' closure (p '' S) := fun x hx ↦ subset_closure ⟨x, hx, rfl⟩
+    exact hcompact.of_isClosed_subset isClosed_closure
+      (closure_minimal hsub (isClosed_closure.preimage hp.continuous))
+  · intro hS
+    have hcompact : IsCompact (p '' closure S) := hS.image hp.continuous
+    have hsub : p '' S ⊆ p '' closure S := Set.image_mono subset_closure
+    exact hcompact.of_isClosed_subset isClosed_closure (closure_minimal hsub hcompact.isClosed)
+
 end Langlands.RealCoveringGroups

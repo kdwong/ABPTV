@@ -16,7 +16,6 @@ lean:
   declarations:
     - Langlands.RealCoveringGroups.finiteRepresentationLieHom
     - Langlands.RealCoveringGroups.complexifiedFiniteRepresentationLieHom
-    - Langlands.RealCoveringGroups.finiteRepresentationLieHom_apply
     - Langlands.RealCoveringGroups.complexifiedFiniteRepresentationLieHom_apply
 verification:
   definition: accepted
@@ -50,3 +49,5 @@ d\rho_{\mathbb C}:\mathbb C\otimes_{\mathbb R}\mathfrak k
 These maps are Lie algebra homomorphisms by the
 [[node:unitary_shimura.finite_representation_lie_differential|bracket identities]]
 for the original differential and its complex-linear extension.
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DifferentiatedFiniteRepresentation.lean#L72) includes supplementary proofs for this entry.

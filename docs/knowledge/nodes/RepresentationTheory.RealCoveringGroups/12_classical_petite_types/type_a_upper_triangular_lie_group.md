@@ -2,7 +2,7 @@
 id: unitary_shimura.type_a_upper_triangular_lie_group
 title: The upper triangular Lie subgroup in type A
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,20 +10,6 @@ uses:
 - unitary_shimura.type_a_spherical_inducing_character
 - unitary_shimura.type_a_triangular_orthogonal_factors
 - unitary_shimura.type_a_orthogonal_cayley_lie_group
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAUpperTriangularLieGroup
-  declarations:
-  - Langlands.RealCoveringGroups.typeAUpperTriangularUnitsEquiv
-  - Langlands.RealCoveringGroups.typeAUpperTriangularUnitsHomeomorph
-  - Langlands.RealCoveringGroups.lieGroup_typeAUpperTriangular
-  - Langlands.RealCoveringGroups.contMDiff_typeAUpperTriangular_subtype
-  - Langlands.RealCoveringGroups.contMDiff_into_typeAUpperTriangular_iff
-  - Langlands.RealCoveringGroups.exists_typeASmoothTriangularOrthogonalFactors
-  - Langlands.RealCoveringGroups.typeAUpperTriangular_differential_mem_iff
-verification:
-  alignment: pending
 ---
 
 # The upper triangular Lie subgroup in type A
@@ -80,3 +66,5 @@ followed by the map on units induced by the inclusion of matrix algebras.
 In units tangent coordinates the differential of the latter map is the
 linear inclusion of the triangular matrices in the full matrix algebra.
 The chain rule gives the asserted image. $\square$
+
+The [identification with the upper triangular units](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAUpperTriangularLieGroup.lean) belongs to the reference edition.

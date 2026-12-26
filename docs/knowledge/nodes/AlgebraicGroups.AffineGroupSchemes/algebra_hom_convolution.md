@@ -11,11 +11,11 @@ uses:
 - foundations.hopf_algebras
 - foundations.commutative_algebra
 lean:
+  repository: mathlib
   modules:
-    - LanglandsLean.AlgebraicGeometry.HopfConvolution
+  - Mathlib.RingTheory.Bialgebra.Convolution
   declarations:
-    - Langlands.AlgebraicGeometry.HopfConvolution.convLinear
-    - Langlands.AlgebraicGeometry.HopfConvolution.convLinear_apply
+  - AlgHom.convMul_def
 verification:
   definition: accepted
   proof: not_applicable
@@ -33,29 +33,15 @@ tags:
 
 # Convolution of Algebra Homomorphisms
 
-Let \(R\) be a commutative ring, \(A\) an \(R\)-bialgebra (in particular, an
-\(R\)-coalgebra with comultiplication \(\Delta : A \to A \otimes_R A\)),
-and \(B\) a commutative \(R\)-algebra with multiplication
-\(m_B : B \otimes_R B \to B\). For two \(R\)-algebra homomorphisms
-\(f, g : A \to B\), their **convolution** \(f * g : A \to B\) is the
-\(R\)-linear map
+Let $R$ be a commutative ring, $A$ an $R$-bialgebra with coproduct
+$\Delta$, and $B$ a commutative $R$-algebra with multiplication $m_B$.
 
-\[
-f * g \;=\; m_B \circ (f \otimes_R g) \circ \Delta.
-\]
+**Definition.** For $R$-algebra homomorphisms $f,g:A\to B$, their
+*convolution* is the map
+$$
+f*g=m_B\circ(f\otimes g)\circ\Delta.
+$$
+Thus $(f*g)(a)=\sum f(a_1)g(a_2)$ if $\Delta(a)=\sum a_1\otimes a_2$.
+The result is [[node:affine_group_schemes.convolution_of_algebra_homs_is_algebra_hom|an algebra homomorphism]].
 
-Using sumless Sweedler notation \(\Delta(a) = \sum_{(a)} a_{(1)} \otimes a_{(2)}\),
-the formula reads
-
-\[
-(f * g)(a) \;=\; \sum_{(a)} f(a_{(1)}) \cdot g(a_{(2)}).
-\]
-
-Convolution restricts the general
-\(\operatorname{Hom}_R(A, B)\)-level convolution from
-[[node:foundations.hopf_algebras|the Hopf algebra
-infrastructure]] (Mathlib's
-\(\texttt{Mathlib.RingTheory.Coalgebra.Convolution}\)) to the subset of
-\(R\)-algebra homomorphisms. That this subset is closed under
-convolution is the content of
-[[node:affine_group_schemes.convolution_of_algebra_homs_is_algebra_hom|the next theorem]].
+For a separate treatment see [the earlier HopfConvolution construction](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/HopfConvolution.lean).

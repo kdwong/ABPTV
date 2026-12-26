@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
-import Mathlib.GroupTheory.Index
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-! # The orthogonal subgroup of the general linear group -/
 

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveredPetiteConstituentTarget
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalBasedWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoveredCartanNormalizerApplication
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLemma1210
 
 /-! Table 6 on the original connected nonlinear type B cover.
@@ -19,10 +18,8 @@ namespace Langlands.RealCoveringGroups
 
 set_option quotPrecheck false
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing
 
 local notation "R" => CommRingCat.of ℝ
 local notation "S" => specOver ℝ ℝ
@@ -40,10 +37,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   (C : AlgebraicDoubleCover (S ⟶ G.X) E)
   (B₀ : Subobject G)
 
-private local instance : FiniteDimensional ℝ Lie[G] := inferInstanceAs (FiniteDimensional ℝ (V G))
-private local instance : IsAlgebraicGroup G.X.left (Spec R) :=
-  { toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-    toLocallyOfFiniteType := inferInstance }
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 private local instance {H : Type*} [Group H] (δ : FDRep ℂ H) : Module ℝ δ :=
   Module.restrictScalars ℝ ℂ δ
 private local instance {H : Type*} [Group H] (δ : FDRep ℂ H) : IsScalarTower ℝ ℂ δ :=

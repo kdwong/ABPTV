@@ -14,12 +14,8 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalBlockSubgroup
   declarations:
   - Langlands.RealCoveringGroups.typeAOrthogonalSigns
-  - Langlands.RealCoveringGroups.typeAOrthogonalPermutation
-  - Langlands.RealCoveringGroups.typeAOrthogonalPermutation_entry
   - Langlands.RealCoveringGroups.typeAOrthogonalBlockSubgroup
   - Langlands.RealCoveringGroups.mem_typeAOrthogonalBlockSubgroup_iff
-  - Langlands.RealCoveringGroups.typeAOrthogonalSigns_mem_block
-  - Langlands.RealCoveringGroups.typeAOrthogonalPermutation_mem_block
 verification:
   alignment: pending
 ---
@@ -42,3 +38,5 @@ same block and is $2$ or $-2$ for indices in distinct blocks. This gives
 the claimed description. A diagonal matrix has zero entries between
 distinct blocks, and so does any permutation matrix preserving the
 blocks. Both kinds of matrices are orthogonal. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_orthogonal_block_subgroup.md) includes supplementary proofs for this entry.

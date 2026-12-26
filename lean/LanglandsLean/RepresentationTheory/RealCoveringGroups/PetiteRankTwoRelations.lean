@@ -2,9 +2,7 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Tactic.NoncommRing
 
 /-!
 # The rank-two relation for petite compact representations
@@ -240,7 +238,7 @@ theorem petite_compact_rankTwo_relation_iff {V : Type*} [AddCommGroup V] [Module
   rw [← smul_add, smul_eq_zero_iff_right (by norm_num : (8 : ℂ) ≠ 0)] at h
   exact h
 
-private theorem commute_lTensor_rTensor {E F : Type*} [AddCommGroup E] [Module ℂ E]
+theorem commute_lTensor_rTensor {E F : Type*} [AddCommGroup E] [Module ℂ E]
     [AddCommGroup F] [Module ℂ F] (a : Module.End ℂ F) (s : Module.End ℂ E) :
     Commute (a.lTensor E) (s.rTensor F) := by
   show a.lTensor E * s.rTensor F = s.rTensor F * a.lTensor E

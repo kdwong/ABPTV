@@ -1,23 +1,11 @@
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.Lie.UniversalEnveloping
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
 
-/-!
-# Infinitesimal characters of the actual Lie action
+/-! # Infinitesimal characters
 
-A complex Lie-algebra module has infinitesimal character χ if every element
-z of the center of U(g) acts on every vector v as χ(z) times v, where χ is a
-complex-algebra homomorphism Z(U(g)) → ℂ. The existing universal enveloping
-algebra, its existing center, and the lift of the actual given Lie action
-are used directly. No new carrier or character-type alias is introduced.
-
-The character attached to the original principal-series parameter remains
-a separate construction. For the actual convention exp((ν+ρ)(log a)) and
-right translation, the opposite PBW projection must be evaluated at ν+ρ,
-equivalently translated by +ρ before evaluation at ν. This module does not
-replace that unconstructed map by an arbitrary supplied ν-character.
-
-Home node: `unitary_shimura.infinitesimal_character`.
+The centre of the enveloping algebra acts through the specified character.
+For normalized induction with right translation the opposite Harish-Chandra
+projection is evaluated at ν + ρ.
 -/
 
 noncomputable section
@@ -85,17 +73,5 @@ theorem HasInfinitesimalCharacter.of_injective
       hU z v
     _ = χ z • F v := hχ z (F v)
     _ = F (χ z • v) := (F.map_smul (χ z) v).symm
-
-/-
-ORIGINAL PARAMETER CONSTRUCTION DRAFT:
-HarishChandraProjection characterizes the actual opposite PBW algebra map
-into U(h). Ordinary Cartan enveloping evaluation directly defines its
-parameter character at ν+ρ; no symmetric-algebra identification is needed.
-OriginalPseudosphericalPrincipalSeries now drafts the actual character and
-fixed-character uniqueness as conclusions. The PBW proof and the central
-action identity for actual normalized induction remain explicit proof
-obligations, as does Weyl invariance. No original-result declaration here
-assumes an arbitrary character χ_ν.
--/
 
 end Langlands.RealCoveringGroups

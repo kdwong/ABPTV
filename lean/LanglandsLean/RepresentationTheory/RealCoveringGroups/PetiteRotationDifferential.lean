@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import Mathlib.Tactic.NoncommRing
-import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Infinitesimal action of a genuine petite rotation

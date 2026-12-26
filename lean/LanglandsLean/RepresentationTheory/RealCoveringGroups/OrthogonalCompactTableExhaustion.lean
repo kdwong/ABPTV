@@ -2,10 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBCompactExterio
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDCompactExteriorExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactSphericalClassification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductExteriorReduction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalOneFactorSphericalMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSphericalExteriorReduction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSphericalExteriorReduction
 
 /-! # Spherical multiplicities of the standard split orthogonal compact products -/
 
@@ -28,18 +24,11 @@ local notation "𝔬₁" => 𝔬[J]
 set_option quotPrecheck false in
 local notation "deletion[" k "]" => (twoRowDeletionKernel (ι := J) k).toRepresentation
 
-local instance orthogonalTableExhaustionRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] : Module ℝ X :=
-  Module.restrictScalars ℝ ℂ X
-
-local instance orthogonalTableExhaustionScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X :=
-  IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section TypeB
 
 local notation "J₀" => Unit ⊕ₗ J
-local instance orthogonalTableExhaustionPositiveOrder : LinearOrder J₀ :=
-  inferInstanceAs (LinearOrder (Unit ⊕ₗ J))
 local notation "𝔬₀" => 𝔬[J₀]
 local notation "Kᵦ" => SO[J₀] × SO[J]
 local notation "Iᵦ" => ModelWithCorners.prod 𝓘(ℝ, ↥𝔬₀) 𝓘(ℝ, ↥𝔬₁)

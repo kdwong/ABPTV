@@ -19,7 +19,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactTwoRowRealization
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactWeylRealization
   declarations:
   - Langlands.RealCoveringGroups.exists_orthogonalCompactInflatedTwoRowRealization
 verification:

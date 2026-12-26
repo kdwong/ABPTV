@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityMap
-import Mathlib.LinearAlgebra.Contraction
 
 /-! Tensor–Hom adjunction and the quotient normalizer action. -/
 
@@ -83,69 +82,8 @@ def representationDualTensorEquiv (α : Representation k G X) (β : Representati
     β g (dualTensorHom k X Y (f ⊗ₜ[k] y) (α g⁻¹ x))
   simp [dualTensorHom_apply, Representation.dual, map_smul]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- A curried multiplicity is the fixed space of the dual exterior factor
-tensored with the conjugation representation on the right Hom. -/
-def normalizerMultiplicityTensorInvariantsEquiv
-    (α : Representation k G X) (β : Representation k G Y) (γ : Representation k G Z)
-    [FiniteDimensional k X] :
-    (normalizerMultiplicityRepresentation H (α.tprod β) γ).Equiv
-      (Representation.quotientToInvariants (V := Module.Dual k X ⊗[k] (Y →ₗ[k] Z))
-        (α.dual.tprod (linHom β γ)) H) :=
-  (normalizerMultiplicityTensorHomEquiv H α β γ).trans
-    (quotientInvariantsEquiv H (representationDualTensorEquiv α (linHom β γ)).symm)
-
-/-- Component projections give the decomposition of the Weyl action
-when the target of the Cartan Hom has two direct summands. -/
-def normalizerMultiplicityProdEquiv
-    (α : Representation k G X) (β : Representation k G Y) (γ : Representation k G Z) :
-    (normalizerMultiplicityRepresentation H α (β.prod γ)).Equiv
-      ((normalizerMultiplicityRepresentation H α β).prod
-        (normalizerMultiplicityRepresentation H α γ)) := by
-  let e : NormalizerMultiplicity H α (β.prod γ) ≃ₗ[k]
-      NormalizerMultiplicity H α β × NormalizerMultiplicity H α γ :=
-    { toFun := fun f ↦
-        (⟨(LinearMap.fst k Y Z).comp f.val, fun h ↦ by
-          apply LinearMap.ext
-          intro x
-          exact congrArg Prod.fst (LinearMap.congr_fun (f.property h) x)⟩,
-        ⟨(LinearMap.snd k Y Z).comp f.val, fun h ↦ by
-          apply LinearMap.ext
-          intro x
-          exact congrArg Prod.snd (LinearMap.congr_fun (f.property h) x)⟩)
-      invFun := fun fg ↦ ⟨fg.1.val.prod fg.2.val, fun h ↦ by
-        apply LinearMap.ext
-        intro x
-        exact Prod.ext (LinearMap.congr_fun (fg.1.property h) x)
-          (LinearMap.congr_fun (fg.2.property h) x)⟩
-      left_inv := fun f ↦ Subtype.ext (LinearMap.ext fun x ↦ Prod.eta _)
-      right_inv := fun fg ↦ Prod.ext (Subtype.ext rfl) (Subtype.ext rfl)
-      map_add' := fun f g ↦ Prod.ext (Subtype.ext rfl) (Subtype.ext rfl)
-      map_smul' := fun c f ↦ Prod.ext (Subtype.ext rfl) (Subtype.ext rfl) }
-  refine Representation.Equiv.mk e ?_
-  intro q
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective H q
-  rfl
-
 variable {N : Type*} [Group N]
   (L : Subgroup N) [L.Normal] (p : G →* N) (hp : H.map p = L)
-
-/-- After the right conjugation action has descended to the orthogonal
-normalizer, the covering multiplicity is the pullback of the orthogonal
-Cartan Hom. This comparison uses the full Hom, with its quotient action. -/
-def normalizerTensorMultiplicityEquiv_of_descendedHom
-    (α : Representation k N X) (β : Representation k G Y) (γ : Representation k G Z)
-    {F : Type*} [AddCommGroup F] [Module k F] (η : Representation k N F)
-    (e : Representation.Equiv (linHom β γ) (η.comp p)) :
-    Representation.Equiv
-      (normalizerMultiplicityRepresentation H (Representation.tprod (α.comp p) β) γ)
-      ((normalizerMultiplicityRepresentation L α η).comp
-        (QuotientGroup.map H L p
-          ((Subgroup.map_le_iff_le_comap).mp (le_of_eq hp)))) :=
-  let a := normalizerMultiplicityTensorHomEquiv H (α.comp p) β γ
-  let b := normalizerMultiplicityEquiv H (α.comp p) e
-  let c := normalizerMultiplicityEquiv_comp_of_map_eq H L p hp α η
-  a.trans (b.trans c.symm)
 
 /-- Tensor equivalences pull back along homomorphisms with the same quotient action. -/
 -- Deliberately unmarked: this is the given tensor equivalence after pullback

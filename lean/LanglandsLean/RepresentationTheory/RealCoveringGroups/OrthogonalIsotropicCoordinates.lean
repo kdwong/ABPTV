@@ -1,6 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicRootSpaces
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalBlockBorel
-import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Isotropic coordinates for the paired compact rotation planes -/
 
@@ -115,12 +113,6 @@ private theorem pairingEvenInverse_mul :
 @[instance_reducible] private def invertibleOrthogonalIsotropicChange :
     Invertible (orthogonalIsotropicChange (ι := ι)) :=
   invertibleOfLeftInverse _ _ pairingEvenInverse_mul
-
-/-- Right multiplication by the paired isotropic change of basis is injective. -/
-theorem orthogonalIsotropicChange_mul_right_cancel {X Y : Matrix J J ℂ}
-    (h : X * orthogonalIsotropicChange = Y * orthogonalIsotropicChange) : X = Y := by
-  let := invertibleOrthogonalIsotropicChange (ι := ι)
-  exact (Matrix.mul_left_inj_of_invertible (A := orthogonalIsotropicChange)).mp h
 
 private def oddIsotropicChange : Matrix (Unit ⊕ J) (Unit ⊕ J) ℂ :=
   Matrix.fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 orthogonalIsotropicChange
@@ -304,23 +296,6 @@ private theorem exists_lieEquiv_of_gram
     exact (Matrix.inv_mul_eq_iff_eq_mul_of_invertible P _ _).symm
   exact hF
 
-/-- Isotropic coordinates identify the even-dimensional compact orthogonal
-complex Lie algebra with the algebra of the paired form, and simultaneously
-diagonalize the imaginary rotation directions.
-
-Blueprint: unitary_shimura.orthogonal_isotropic_root_spaces
--/
-theorem exists_orthogonalIsotropicEvenLieEquiv :
-    ∃ f : so J ℂ ≃ₗ⁅ℂ⁆ skewAdjointMatricesLieSubalgebra
-          (orthogonalPairingMatrix (orthogonalEvenOpposite (ι := ι))),
-      ∀ (s : ι → ℂ) (A : so J ℂ),
-        (A : Matrix J J ℂ) = Complex.I • orthogonalEvenPlane s →
-          (f A : Matrix J J ℂ) = orthogonalOppositeDiagonal s := by
-  obtain ⟨f, hf⟩ := exists_lieEquiv_of_gram
-    (orthogonalIsotropicChange (ι := ι)) _ invertibleOrthogonalIsotropicChange orthogonalIsotropicChange_gram
-  refine ⟨f, fun s A hA ↦ (hf A _).mp ?_⟩
-  exact (congrArg (· * orthogonalIsotropicChange) hA).trans (imaginaryPlane_mul_change s)
-
 /-- Isotropic coordinates give the corresponding diagonalization in odd
 dimension, with weight zero on the remaining coordinate.
 
@@ -431,96 +406,6 @@ theorem exists_orthogonalIsotropicEvenBlockMatrixLieEquiv (r : ι → ℝ) (t : 
       (evenBlockHeight r) (by rintro (i | i) <;> simp [evenBlockHeight, orthogonalEvenOpposite])
       t (evenBlockScale r t) hs hso hs₀
   · exact (hf A _).mp ((congrArg (· * P) hA).trans (imaginaryPlane_mul_change s))
-
-/-- In even dimension the standard block centralizer is carried to the
-monomial centralizer by the same isotropic equivalence that diagonalizes
-the imaginary plane generators.
-
-Blueprint: unitary_shimura.type_a_orthogonal_block_borel
--/
-theorem exists_orthogonalIsotropicEvenBlockLieEquiv (r : ι → ℝ) (t : ℝ) :
-    let h := Sum.elim (fun i ↦ -r i) r
-    let S := Matrix.diagonal (Sum.elim (fun i ↦ if t < |r i| then (1 : ℂ) else -1) (fun _ ↦ -1))
-    ∃ (f : so J ℂ ≃ₗ⁅ℂ⁆ skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix op))
-      (C : LieSubalgebra ℂ (skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix op))),
-      (∀ A : so J ℂ, Commute (A : Matrix J J ℂ) S ↔ f A ∈ C) ∧
-      C.toSubmodule ⊔ (orthogonalPairingBorel op h).toSubmodule = ⊤ ∧
-      ∀ (s : ι → ℂ) (A : so J ℂ),
-        (A : Matrix J J ℂ) = Complex.I • orthogonalEvenPlane s →
-          (f A : Matrix J J ℂ) = orthogonalOppositeDiagonal s := by
-  obtain ⟨f, C, _, hf, hC, hdiag⟩ := exists_orthogonalIsotropicEvenBlockMatrixLieEquiv r t
-  exact ⟨f, C, hf, hC, hdiag⟩
-
-/-- In odd dimension the unpaired coordinate has sign $-1$ and height
-zero. The standard block centralizer has the same paired description.
-
-Blueprint: unitary_shimura.type_a_orthogonal_block_borel
--/
-theorem exists_orthogonalIsotropicOddBlockLieEquiv (r : ι → ℝ) (t : ℝ) :
-    let h : J₁ → ℝ := Sum.elim (fun _ ↦ 0) (Sum.elim (fun i ↦ -r i) r)
-    let S : Matrix J₁ J₁ ℂ := Matrix.fromBlocks (-1 : Matrix Unit Unit ℂ) 0 0
-      (Matrix.diagonal (Sum.elim (fun i ↦ if t < |r i| then (1 : ℂ) else -1) (fun _ ↦ -1)))
-    ∃ (f : so J₁ ℂ ≃ₗ⁅ℂ⁆ skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix op₁))
-      (C : LieSubalgebra ℂ (skewAdjointMatricesLieSubalgebra (orthogonalPairingMatrix op₁))),
-      (∀ A : so J₁ ℂ, Commute (A : Matrix J₁ J₁ ℂ) S ↔ f A ∈ C) ∧
-      C.toSubmodule ⊔ (orthogonalPairingBorel op₁ h).toSubmodule = ⊤ ∧
-      ∀ (s : ι → ℂ) (A : so J₁ ℂ),
-        (A : Matrix J₁ J₁ ℂ) =
-            Matrix.fromBlocks (0 : Matrix Unit Unit ℂ) 0 0 (Complex.I • orthogonalEvenPlane s) →
-          (f A : Matrix J₁ J₁ ℂ) =
-            Matrix.fromBlocks (0 : Matrix Unit Unit ℂ) 0 0 (orthogonalOppositeDiagonal s) := by
-  intro h S
-  let h' : J₁ → ℝ := Sum.elim (fun _ ↦ 0) (evenBlockHeight r)
-  let s : J₁ → ℂ := Sum.elim (fun _ ↦ -1) (evenBlockScale r t)
-  let σ := orthogonalPairingBlockExchange op₁ h' t
-  let D := orthogonalPairingMonomialMatrix σ s
-  have hσ₀ (u : Unit) : σ (.inl u) = .inl u := by
-    simp [σ, h', orthogonalPairingBlockExchange, orthogonalOddOpposite]
-  have hσ₁ (i : J) : σ (.inr i) = .inr (orthogonalPairingBlockExchange op (evenBlockHeight r) t i) := by
-    by_cases hi : t < |evenBlockHeight r i| <;>
-      simp [σ, h', orthogonalPairingBlockExchange, orthogonalOddOpposite, hi]
-  have hD : D = Matrix.fromBlocks (-1 : Matrix Unit Unit ℂ) 0 0 D[r,t] := by
-    ext (i | i) (j | j)
-    · cases i
-      cases j
-      simp [D, s, orthogonalPairingMonomialMatrix, hσ₀]
-    · simp [D, orthogonalPairingMonomialMatrix, hσ₁]
-    · simp [D, orthogonalPairingMonomialMatrix, hσ₀]
-    · simp [D, s, orthogonalPairingMonomialMatrix, hσ₁]
-  let P := oddIsotropicChange (ι := ι)
-  let : Invertible P := invertibleOddIsotropicChange
-  have hSP : S * P = P * D := by
-    change Matrix.fromBlocks (-1 : Matrix Unit Unit ℂ) 0 0 (Matrix.diagonal (evenBlockSigns r t)) *
-      Matrix.fromBlocks 1 0 0 orthogonalIsotropicChange =
-        Matrix.fromBlocks 1 0 0 orthogonalIsotropicChange * D
-    rw [hD, Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
-    simp [evenBlockSigns_mul_change r t]
-  obtain ⟨f, hf⟩ := exists_lieEquiv_of_gram P _ inferInstance oddIsotropicChange_gram
-  refine ⟨f, orthogonalPairingMatrixCentralizer op₁ D, fun A ↦ ?_, ?_, fun u A hA ↦ ?_⟩
-  · exact commute_iff_of_isotropic_change P _ _ S D ((hf A _).mpr rfl) hSP
-  · obtain ⟨hs, hso, hs₀⟩ := evenBlockScale_spec r t
-    have hh (i : J₁) : h' (op₁ i) = -h' i := by
-      rcases i with u | (j | j) <;>
-        simp [h', evenBlockHeight, orthogonalOddOpposite, orthogonalEvenOpposite]
-    refine orthogonalPairingMatrixCentralizer_sup_borel op₁ orthogonalOddOpposite_involutive
-      h' hh t s ?_ ?_ ?_
-    · rintro (i | i)
-      · change s (σ (.inl i)) * s (.inl i) = 1
-        simp [hσ₀, s]
-      · change s (σ (.inr i)) * s (.inr i) = 1
-        rw [hσ₁]
-        exact hs i
-    · rintro (i | i)
-      · change s (op₁ (.inl i)) = s (σ (.inl i))
-        rw [hσ₀]
-        rfl
-      · change s (op₁ (.inr i)) = s (σ (.inr i))
-        rw [hσ₁]
-        exact hso i
-    · rintro (i | i) hi
-      · rfl
-      · exact hs₀ i hi
-  · exact (hf A _).mp ((congrArg (· * P) hA).trans (oddPlane_mul_change u))
 
 end Block
 

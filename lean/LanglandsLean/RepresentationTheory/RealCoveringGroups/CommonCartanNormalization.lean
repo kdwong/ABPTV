@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootCoordinates
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonBorelOriginalLogarithms
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSigns
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLogarithmSection
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
 
 /-!
@@ -17,6 +18,83 @@ Home node: `unitary_shimura.linear_pseudospherical_criteria`.
 noncomputable section
 
 namespace Langlands.RealCoveringGroups
+
+/-!
+## The literal original positive-root Finsets in Cartan coordinates
+
+The same original Cartan equivalence transports both the generalized
+root spaces and the original finite sets of root functionals in the
+original full Cartan coordinate spaces.
+-/
+
+section
+
+open LieAlgebra LieModule
+
+variable {L M : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
+  [LieRing M] [LieAlgebra ℝ M] [FiniteDimensional ℝ M]
+
+set_option backward.isDefEq.respectTransparency false in
+open scoped Classical in
+set_option maxHeartbeats 2000000 in
+/-- The literal positive-root Finsets in the two original full Cartan
+coordinate spaces are related by the actual coordinate pullback.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem positive_root_finset_eq_image_of_original_cartan_equivalence
+    {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁]
+    [AddCommGroup V₂] [Module ℝ V₂]
+    (e : L ≃ₗ⁅ℝ⁆ M) (a : LieSubalgebra ℝ L) (b : LieSubalgebra ℝ M)
+    [a.IsCartanSubalgebra] [b.IsCartanSubalgebra]
+    (hmap : a.map e.toLieHom = b) (c₁ : a ≃ₗ[ℝ] V₁) (c₂ : b ≃ₗ[ℝ] V₂)
+    (H₁ : a) (H₂ : b)
+    (hsign : ∀ β : b.root,
+      0 < β.1 ((e.ofSubalgebras a b hmap) H₁) ↔ 0 < β.1 H₂) :
+    let roots₁ := (Finset.univ.filter (fun α : a.root ↦ 0 < α.1 H₁)).image
+      (fun α ↦ (α.1 : a →ₗ[ℝ] ℝ).comp c₁.symm.toLinearMap)
+    let roots₂ := (Finset.univ.filter (fun β : b.root ↦ 0 < β.1 H₂)).image
+      (fun β ↦ (β.1 : b →ₗ[ℝ] ℝ).comp c₂.symm.toLinearMap)
+    let q := c₂.symm.trans ((e.ofSubalgebras a b hmap).symm.toLinearEquiv.trans c₁)
+    roots₂ = roots₁.image (fun α ↦ α.comp q.toLinearMap) := by
+  classical
+  dsimp only
+  let f := e.ofSubalgebras a b hmap
+  let q := c₂.symm.trans (f.symm.toLinearEquiv.trans c₁)
+  obtain ⟨r, hr, _⟩ := exists_original_rootEquiv_of_cartan_map e a b hmap
+  have hfunction (α : a.root) :
+      ((r α).1 : b →ₗ[ℝ] ℝ).comp c₂.symm.toLinearMap =
+        ((α.1 : a →ₗ[ℝ] ℝ).comp c₁.symm.toLinearMap).comp q.toLinearMap := by
+    ext X
+    change (r α).1 (c₂.symm X) = α.1 (c₁.symm (c₁ (f.symm (c₂.symm X))))
+    rw [c₁.symm_apply_apply, ← hr α (f.symm (c₂.symm X)), f.apply_symm_apply]
+  ext «λ»
+  constructor
+  · intro «hλ»
+    obtain ⟨β, hβ, rfl⟩ := Finset.mem_image.mp «hλ»
+    let α := r.symm β
+    have hα : 0 < α.1 H₁ := by
+      have hp := (hsign β).mpr (Finset.mem_filter.mp hβ).2
+      have heq := hr α H₁
+      rw [r.apply_symm_apply] at heq
+      exact heq ▸ hp
+    apply Finset.mem_image.mpr
+    refine ⟨(α.1 : a →ₗ[ℝ] ℝ).comp c₁.symm.toLinearMap, ?_, ?_⟩
+    · exact Finset.mem_image.mpr
+        ⟨α, Finset.mem_filter.mpr ⟨Finset.mem_univ α, hα⟩, rfl⟩
+    · have heq := hfunction α
+      rw [r.apply_symm_apply] at heq
+      exact heq.symm
+  · intro «hλ»
+    obtain ⟨μ, hμ, rfl⟩ := Finset.mem_image.mp «hλ»
+    obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hμ
+    have hp : 0 < (r α).1 H₂ := (hsign (r α)).mp (by
+      rw [hr]
+      exact (Finset.mem_filter.mp hα).2)
+    exact Finset.mem_image.mpr ⟨r α,
+      Finset.mem_filter.mpr ⟨Finset.mem_univ (r α), hp⟩, hfunction α⟩
+
+end
 
 section LieAlgebra
 
@@ -44,94 +122,6 @@ theorem commonCartan_inverseImages_eq
   · rintro ⟨Y, hY, hYX⟩
     exact e.injective hYX ▸ hY
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The original common Cartan coordinates have exactly the transition
-map induced by the original ambient Lie equivalence and base coordinates.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem commonCartan_coordinate_transition_eq
-    {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁]
-    [AddCommGroup V₂] [Module ℝ V₂]
-    (d₁ : L →ₗ⁅ℝ⁆ L₁) (d₂ : L →ₗ⁅ℝ⁆ L₂) (e : L₁ ≃ₗ⁅ℝ⁆ L₂)
-    (hrel : ∀ X : L, e (d₁ X) = d₂ X)
-    (a : LieSubalgebra ℝ L) (a₁ : LieSubalgebra ℝ L₁) (a₂ : LieSubalgebra ℝ L₂)
-    (hmap : a₁.map e.toLieHom = a₂)
-    (c₁ : a₁ ≃ₗ[ℝ] V₁) (c₂ : a₂ ≃ₗ[ℝ] V₂)
-    (A₁ : a ≃ₗ[ℝ] V₁) (A₂ : a ≃ₗ[ℝ] V₂)
-    (hA₁ : ∀ X : a, d₁ (X : L) = (c₁.symm (A₁ X) : L₁))
-    (hA₂ : ∀ X : a, d₂ (X : L) = (c₂.symm (A₂ X) : L₂)) :
-    A₂.symm.trans A₁ = c₂.symm.trans
-      ((e.ofSubalgebras a₁ a₂ hmap).symm.toLinearEquiv.trans c₁) := by
-  let f := e.ofSubalgebras a₁ a₂ hmap
-  ext v
-  let X := A₂.symm v
-  have hv : f (c₁.symm (A₁ X)) = c₂.symm v := by
-    apply Subtype.ext
-    change e (c₁.symm (A₁ X) : L₁) = (c₂.symm v : L₂)
-    rw [← hA₁, hrel, hA₂, A₂.apply_symm_apply]
-  have hpre : c₁.symm (A₁ X) = f.symm (c₂.symm v) := by
-    exact (f.symm_apply_apply _).symm.trans (congrArg f.symm hv)
-  have h := congrArg c₁ hpre
-  change A₁ X = c₁ (f.symm (c₂.symm v))
-  simpa only [c₁.apply_symm_apply] using h
-
 end LieAlgebra
-
-section Coordinates
-
-variable {B B₁ B₂ A V₁ V₂ : Type*} [Group B] [Group B₁] [Group B₂]
-  [AddCommGroup A] [Module ℝ A]
-  [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
-
-/-- The original global coordinate identity gives equality of the two
-literal original lifted logarithms on the same common Cartan.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem commonCartan_lifted_logarithms_eq
-    (q₁ : B →* B₁) (q₂ : B →* B₂)
-    (log₁ : B₁ →* Multiplicative V₁) (log₂ : B₂ →* Multiplicative V₂)
-    (A₁ : A ≃ₗ[ℝ] V₁) (A₂ : A ≃ₗ[ℝ] V₂)
-    (loghat₁ loghat₂ : B →* Multiplicative A)
-    (hhat₁ : ∀ b, A₁ (loghat₁ b).toAdd = (log₁ (q₁ b)).toAdd)
-    (hhat₂ : ∀ b, A₂ (loghat₂ b).toAdd = (log₂ (q₂ b)).toAdd)
-    (hlog : ∀ b, (log₁ (q₁ b)).toAdd = (A₂.symm.trans A₁) (log₂ (q₂ b)).toAdd) :
-    loghat₁ = loghat₂ := by
-  apply MonoidHom.ext
-  intro b
-  apply Multiplicative.toAdd.injective
-  apply A₁.injective
-  rw [hhat₁, hlog, ← hhat₂]
-  change A₁ (A₂.symm (A₂ (loghat₂ b).toAdd)) = A₁ (loghat₂ b).toAdd
-  rw [A₂.symm_apply_apply]
-
-open scoped Classical in
-/-- The two literal original positive-root images on the common
-Cartan are equal under the exact original coordinate transition.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem commonCartan_positiveRoot_images_eq
-    (A₁ : A ≃ₗ[ℝ] V₁) (A₂ : A ≃ₗ[ℝ] V₂)
-    (roots₁ : Finset (V₁ →ₗ[ℝ] ℝ)) (roots₂ : Finset (V₂ →ₗ[ℝ] ℝ))
-    (hroots : roots₂ = roots₁.image
-      (fun α ↦ α.comp (A₂.symm.trans A₁).toLinearMap)) :
-    roots₂.image (fun β ↦ β.comp A₂.toLinearMap) =
-      roots₁.image (fun α ↦ α.comp A₁.toLinearMap) := by
-  classical
-  calc
-    roots₂.image (fun β ↦ β.comp A₂.toLinearMap) =
-        (roots₁.image (fun α ↦ α.comp (A₂.symm.trans A₁).toLinearMap)).image
-          (fun β ↦ β.comp A₂.toLinearMap) := congrArg _ hroots
-    _ = _ := by
-      rw [Finset.image_image]
-      congr 1
-      funext α
-      ext X
-      change α (A₁ (A₂.symm (A₂ X))) = α (A₁ X)
-      rw [A₂.symm_apply_apply]
-
-end Coordinates
 
 end Langlands.RealCoveringGroups

@@ -1,14 +1,115 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorNormalizedRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyAtlas
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorRotations
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorCartanInvolution
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAConsecutivePairing
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationSign
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixGroupLieDifferential
 
 /-! # The standard plane rotations in the compact special linear subgroup -/
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Matrix LieAlgebra LieModule
+open scoped ContDiff Manifold Matrix.Norms.Operator TensorProduct
+
+attribute [local instance] LieRing.ofAssociativeRing
+open scoped SpecialLinearCofactor SpecialOrthogonalCayley
+
+variable {J : Type*} [Fintype J] [DecidableEq J]
+
+local notation "M" => Matrix J J ℝ
+local notation "SL" => Matrix.SpecialLinearGroup J ℝ
+local notation "S" => specialLinearCofactorSpace
+local notation "Iₗ" j => 𝓘(ℝ, ↥(S j))
+local notation "𝔤" j => GroupLieAlgebra (Iₗ j) SL
+
+local instance typeANormalizedFinite (j : J) : FiniteDimensional ℝ (𝔤 j) := by
+  change FiniteDimensional ℝ ↥(S j)
+  infer_instance
+
+set_option backward.isDefEq.respectTransparency false in
+local instance typeANormalizedComplete (j : J) : CompleteSpace ↥(S j) :=
+  FiniteDimensional.complete ℝ _
+
+omit [Fintype J] in
+private theorem plane_block_single {β : Type*} (e : (Fin 2 ⊕ β) ≃ J) (a b : Fin 2) (c : ℝ) :
+    (Matrix.fromBlocks (Matrix.single a b c) 0 0 (0 : Matrix β β ℝ)).submatrix e.symm e.symm =
+      Matrix.single (e (.inl a)) (e (.inl b)) c := by
+  ext r s
+  obtain ⟨r, rfl⟩ := e.surjective r
+  obtain ⟨s, rfl⟩ := e.surjective s
+  rcases r with r | r <;> rcases s with s | s <;>
+    simp [Matrix.submatrix_apply, Matrix.single_apply, e.injective.eq_iff]
+
+omit [Fintype J] [DecidableEq J] in
+private theorem plane_block_sub {β : Type*} (e : (Fin 2 ⊕ β) ≃ J) (X Y : Matrix (Fin 2) (Fin 2) ℝ) :
+    (Matrix.fromBlocks (X - Y) 0 0 (0 : Matrix β β ℝ)).submatrix e.symm e.symm =
+      (Matrix.fromBlocks X 0 0 (0 : Matrix β β ℝ)).submatrix e.symm e.symm -
+      (Matrix.fromBlocks Y 0 0 (0 : Matrix β β ℝ)).submatrix e.symm e.symm := by
+  ext r s
+  obtain ⟨r, rfl⟩ := e.surjective r
+  obtain ⟨s, rfl⟩ := e.surjective s
+  rcases r with r | r <;> rcases s with s | s <;> simp [Matrix.submatrix_apply, Matrix.sub_apply]
+
+omit [Fintype J] in
+private theorem plane_block_compact {β : Type*} (e : (Fin 2 ⊕ β) ≃ J) :
+    (Matrix.fromBlocks sl2CompactGenerator.val 0 0 (0 : Matrix β β ℝ)).submatrix e.symm e.symm =
+      Matrix.single (e (.inl 0)) (e (.inl 1)) 1 - Matrix.single (e (.inl 1)) (e (.inl 0)) 1 := by
+  change (Matrix.fromBlocks (Matrix.single 0 1 1 - Matrix.single 1 0 1)
+    0 0 (0 : Matrix β β ℝ)).submatrix e.symm e.symm = _
+  rw [plane_block_sub, plane_block_single, plane_block_single]
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1800000 in
+/-- The canonical plane rotation is the matrix exponential of
+$E_{pq}-E_{qp}$ in its ordered plane.
+
+Blueprint: unitary_shimura.type_a_compact_plane_rotation
+-/
+theorem typeACofactor_planeRotation_matrixExp
+    {β : Type*} [Fintype β] [DecidableEq β] (j : J) (e : (Fin 2 ⊕ β) ≃ J) (t : ℝ) :
+    ((specialOrthogonalToSpecialLinear J (typeACompactPlaneRotation e t)) : M) =
+      NormedSpace.exp (t • (Matrix.single (e (.inl 0)) (e (.inl 1)) (1 : ℝ) -
+        Matrix.single (e (.inl 1)) (e (.inl 0)) 1) : M) := by
+  let : CompleteSpace M := FiniteDimensional.complete ℝ _
+  let Iₘ := 𝓘(ℝ, M)
+  let q : SL →* Mˣ := Matrix.SpecialLinearGroup.toGL
+  have hq : ContMDiff (Iₗ j) Iₘ ∞ q :=
+    ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val (contMDiff_specialLinearCofactor_val j)
+  obtain ⟨D, hD, hFamily⟩ := exists_typeACofactorRankOneMatrixFamily (β := β) j
+  obtain ⟨φ, hBlock, hrot⟩ := hFamily e
+  let η (s : ℝ) := specialOrthogonalToSpecialLinear J (typeACompactPlaneRotation e s)
+  let i := specialOrthogonalToSpecialLinear J
+  have hi := contMDiff_specialOrthogonalToSpecialLinear_cofactor j
+  have hη : ContMDiff 𝓘(ℝ, ℝ) (Iₗ j) ∞ η := hi.comp hrot.1
+  have hη₀ : η 0 = 1 := (congrArg i hrot.2.1).trans (map_one i)
+  have hηadd (s u : ℝ) : η (s + u) = η s * η u :=
+    (congrArg i (hrot.2.2.1 s u)).trans (map_mul i _ _)
+  have hηexp := oneParameter_eq_lieGroupExp hη hη₀ hηadd t
+  change η t = lieGroupExp (I := Iₗ j)
+    (t • mfderiv 𝓘(ℝ, ℝ) (Iₗ j) (fun s ↦
+      specialOrthogonalToSpecialLinear J (typeACompactPlaneRotation e s)) 0 1) at hηexp
+  rw [hrot.2.2.2] at hηexp
+  change (q (η t) : M) = _
+  rw [hηexp, lieGroupExp_naturality q hq, units_val_lieGroupExp]
+  apply congrArg NormedSpace.exp
+  have hdiff (X : 𝔤 j) : matrixGroupLieDifferential q hq X = (D X : M) := by
+    rw [matrixGroupLieDifferential_apply]
+    change mfderiv (Iₗ j) Iₘ (fun g : SL ↦ g.val) (1 : SL) (show S j from X) = _
+    rw [mfderiv_specialLinearCofactor_val_one_apply, hD]
+  change matrixGroupLieDifferential q hq (t • normalizedRootGenerator φ) = _
+  rw [hdiff, map_smul]
+  change t • (D (φ sl2CompactGenerator) : M) = _
+  rw [hBlock, plane_block_compact]
+
+end
+
 open Matrix LieAlgebra
 open scoped ContDiff Manifold Matrix.Norms.Operator
-
-namespace Langlands.RealCoveringGroups
 
 open scoped SpecialLinearCofactor TypeACompactCayley SpecialOrthogonalCayley
 
@@ -25,9 +126,6 @@ set_option quotPrecheck false in
 local notation "Iₖ" => 𝓘(ℝ, ↥(LieAlgebra.Orthogonal.so J ℝ).toSubmodule)
 local notation "I₂" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "compactEquiv" => (specialOrthogonalEquivSpecialLinearOrthogonalSubgroup (ι := J))
-
-local instance typeACayleyPlaneRegularity (j : J) : LieGroup (Iₗ j) (minSmoothness ℝ 3) SL :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The canonical plane rotation in the compact subgroup of the

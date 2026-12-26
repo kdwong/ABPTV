@@ -9,6 +9,7 @@ topics:
 uses:
 - unitary_shimura.compact_multiplicity_weyl_action
 - unitary_shimura.linear_pseudospherical_criteria
+- unitary_shimura.cocharacter_conjugation
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -17,19 +18,14 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentPetiteRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCompactMultiplicityImage
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentSphericalPetite
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIdentitySphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIdentityImageAtlas
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteSignedGenerators
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteCompactImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIdentitySphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalComponentGeometry
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCartanNormalizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitTorusComponentNormalizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotientImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactComponentQuotient
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieGroupImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
   declarations:
@@ -40,11 +36,9 @@ lean:
   - Langlands.RealCoveringGroups.sphericalCompactMultiplicityRestriction
   - Langlands.RealCoveringGroups.sphericalCompactMultiplicityRestriction_injective
   - Langlands.RealCoveringGroups.sphericalCompactMultiplicityRestrictionEquiv
-  - Langlands.RealCoveringGroups.sphericalCompactMultiplicity_irreducible_of_subgroup
   - Langlands.RealCoveringGroups.exists_sphericalPetiteRestriction_equiv_of_irreducible
   - Langlands.RealCoveringGroups.normalizer_comap_subtype_eq_of_component_centralizer
   - Langlands.RealCoveringGroups.centralizer_componentIn_original_splitTorus
-  - Langlands.RealCoveringGroups.original_splitTorus_normalizer_on_identityComponent
   - Langlands.RealCoveringGroups.exists_normalizerQuotientEquiv_map_of_comap
   - Langlands.RealCoveringGroups.exists_sphericalCompactMultiplicityEquiv_of_image
   - Langlands.RealCoveringGroups.exists_compactIdentityImage_atlas
@@ -55,10 +49,7 @@ lean:
   - Langlands.RealCoveringGroups.sphericalPetite_iff_and_individual_of_compact_image
   - Langlands.RealCoveringGroups.exists_sphericalPetite_full_of_compact_identity_image
   - Langlands.RealCoveringGroups.original_spherical_component_geometry
-  - Langlands.RealCoveringGroups.exists_compactNormalizerQuotientEquiv_from_identityComponent
-  - Langlands.RealCoveringGroups.exists_compactWeylEquiv_on_full_normalizer
   - Langlands.RealCoveringGroups.exists_lieGroup_chartedSpace_of_compact_mulEquiv
-  - Langlands.RealCoveringGroups.exists_compactProjection_on_range
   - Langlands.RealCoveringGroups.compact_inter_original_splitTorus_finite_and_sq_eq_one
 verification:
   alignment: pending
@@ -311,3 +302,6 @@ the compact-component comparison then gives them on $K$. Each
 comparison carries a normalizer representative to one with the same
 ambient value, as does their composite. $\square$
 
+The earlier Lean edition contains supporting arguments in [`OriginalCompactComponentQuotient.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCompactComponentQuotient.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/10_weyl_actions/compact_component_multiplicity.md) includes supplementary proofs for this entry.

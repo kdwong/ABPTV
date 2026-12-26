@@ -17,6 +17,7 @@ source:
 lean:
   repository: langlands
   modules:
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
   declarations:
   - Langlands.RealCoveringGroups.matrixExteriorPowerRepresentation
@@ -29,6 +30,7 @@ lean:
   - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_compactExteriorTensor_comp
   - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_compactExteriorTensorOrbit_comp
   - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_compactExteriorTensorOrbit_comp
+  - Langlands.RealCoveringGroups.matrixExteriorTensorOfDegrees
 verification:
   alignment: pending
 ---

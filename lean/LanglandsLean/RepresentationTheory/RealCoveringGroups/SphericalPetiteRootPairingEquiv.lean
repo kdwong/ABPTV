@@ -1,7 +1,5 @@
 import Compat.RootPairingBaseMap
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
-import TauCeti.LinearAlgebra.RootSystem.Weyl.Transport
 
 /-! # Spherical petite classification under an isomorphism of root pairings -/
 
@@ -84,7 +82,7 @@ private theorem rootPairSign_indexEquiv_iff {V : Type*} [AddCommGroup V] [Module
     (e : P.Equiv Q) (ρ : Representation ℂ Q.weylGroup V) (i j : ι) :
     ContainsRootPairSign Q ρ (e.indexEquiv i) (e.indexEquiv j) ↔
       ContainsRootPairSign P (ρ.comp e.weylGroupEquiv.toMonoidHom) i j := by
-  simp only [containsRootPairSign_iff_exists_negative_eigenvector, MonoidHom.comp_apply,
+  simp only [containsRootPairSign_iff_exists_eigenvector, MonoidHom.comp_apply,
     MulEquiv.coe_toMonoidHom, e.weylGroupEquiv_ofIdx]
 
 /-- Pullback under a root pairing isomorphism preserves both sign

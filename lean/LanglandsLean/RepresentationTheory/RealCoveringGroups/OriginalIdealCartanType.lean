@@ -7,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitComplexCartanT
 Home node: unitary_shimura.original_ideal_cartan_type.
 The prescribed fundamental Cartan is reached by actual original compact
 conjugacy. Its type and length comparisons are conclusions.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -17,7 +16,6 @@ open LieAlgebra LieModule
 open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -31,9 +29,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalIdealCartanTypeTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option maxHeartbeats 800000 in
 /-- The original splitting Cartan and prescribed fundamental Cartan of

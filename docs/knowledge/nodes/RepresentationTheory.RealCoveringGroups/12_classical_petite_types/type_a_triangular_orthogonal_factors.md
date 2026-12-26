@@ -2,7 +2,7 @@
 id: unitary_shimura.type_a_triangular_orthogonal_factors
 title: Smooth triangular and orthogonal factors in real type A
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,19 +10,6 @@ uses:
 - unitary_shimura.type_a_positive_determinant
 - unitary_shimura.type_a_spherical_inducing_character
 - unitary_shimura.linear_pseudospherical_criteria
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeATriangularOrthogonalFactors
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalFixedLine
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalDistinguishedQuotient
-  declarations:
-  - Langlands.RealCoveringGroups.exists_typeATriangularOrthogonalFactors
-  - Langlands.RealCoveringGroups.exists_typeASphericalFixedLine
-  - Langlands.RealCoveringGroups.finrank_typeASphericalOrthogonalInvariants
-  - Langlands.RealCoveringGroups.hasDistinguished_typeASphericalGeneralLinearSubquotient
-verification:
-  alignment: pending
 ---
 
 # Smooth triangular and orthogonal factors in real type A
@@ -78,3 +65,7 @@ the inclusion of the orthogonal subgroup is smooth. The compact action
 on the smooth compact-finite inducing space is therefore smooth and
 locally finite. The one-dimensional orthogonal fixed line gives the
 distinguished subquotient for the trivial orthogonal type. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeASphericalDistinguishedQuotient.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeASphericalDistinguishedQuotient.lean#L44) and [`TypeASphericalFixedLine.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeASphericalFixedLine.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeATriangularOrthogonalFactors.lean#L153) contains the formal proof of this independent result.

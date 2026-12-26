@@ -4,11 +4,10 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianF
 /-!
 # Hermitian and unitarizable Harish-Chandra modules
 
-The home node is `unitary_shimura.hermitian_harish_chandra_modules`, in
-`RepresentationTheory.RealCoveringGroups`. The full existing Harish-Chandra
-condition is retained. The forms, their nondegeneracy, and the real action of
-the complexified tangent Lie algebra are the existing constructions.
-No new representation, form, or module carrier is introduced.
+Let L be the specified real form of the Lie algebra and let r be the
+inclusion of the compact real form in the algebraic group. The invariance
+conditions concern L and the restriction of the rational action along r.
+The definitions make sense along any group homomorphism r.
 -/
 
 namespace Langlands.RealCoveringGroups
@@ -40,36 +39,24 @@ end Forms
 
 section Groups
 
-open scoped Manifold ContDiff TensorProduct
+open scoped TensorProduct
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {EG HG G EK HK K V : Type*}
-  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [CompleteSpace EG]
-  [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG}
-  [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
-  [NormedAddCommGroup EK] [NormedSpace ℝ EK] [CompleteSpace EK]
-  [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
-  [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K]
-  [CompactSpace K] [T2Space G] [T2Space K]
-  [FiniteDimensional ℝ EG] [FiniteDimensional ℝ EK]
+variable {C K L V : Type*} [Group C] [Group K] [LieRing L] [LieAlgebra ℝ L]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) (by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact (inferInstance : ENat.LEInfty (3 : ℕ∞ω)).out)
+  (P : HarishChandraPair K (ℂ ⊗[ℝ] L)) (r : C →* K)
+  (ρ : Representation ℂ K V) (σ : (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ Module.End ℂ V)
 
 /-- The specified nondegenerate invariant Hermitian form makes the given full
 Harish-Chandra module a Hermitian Harish-Chandra module.
 
 Blueprint: unitary_shimura.hermitian_harish_chandra_modules
 -/
-def IsHermitianHarishChandraModule (i : K →* G) (ρ : Representation ℂ K V)
-    (σ : (ℂ ⊗[ℝ] GroupLieAlgebra IG G) →ₗ⁅ℂ⁆ Module.End ℂ V)
+def IsHermitianHarishChandraModule
     (h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) : Prop :=
-  IsHarishChandraModule (IG := IG) (IK := IK) i ρ σ ∧
-    IsInvariantHermitianForm ρ (realLieAction σ) h ∧ h.Nondegenerate
+  IsHarishChandraModule P ρ σ ∧
+    IsInvariantHermitianForm (ρ.comp r) (realLieAction σ) h ∧ h.Nondegenerate
 
 /-- A unitarizable Harish-Chandra module retains the full Harish-Chandra
 condition and admits an invariant positive definite form for its actual
@@ -77,62 +64,26 @@ compact action and the real restriction of its specified complex Lie action.
 
 Blueprint: unitary_shimura.hermitian_harish_chandra_modules
 -/
-def IsUnitarizableHarishChandraModule (i : K →* G) (ρ : Representation ℂ K V)
-    (σ : (ℂ ⊗[ℝ] GroupLieAlgebra IG G) →ₗ⁅ℂ⁆ Module.End ℂ V) : Prop :=
-  IsHarishChandraModule (IG := IG) (IK := IK) i ρ σ ∧
-    IsUnitarizable ρ (realLieAction σ)
-
-/-- The underlying module retains all Harish-Chandra hypotheses.
-
-Blueprint: unitary_shimura.hermitian_harish_chandra_modules
--/
-theorem IsHermitianHarishChandraModule.isHarishChandraModule
-    {i : K →* G} {ρ : Representation ℂ K V}
-    {σ : (ℂ ⊗[ℝ] GroupLieAlgebra IG G) →ₗ⁅ℂ⁆ Module.End ℂ V}
-    {h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
-    (hh : IsHermitianHarishChandraModule (IG := IG) (IK := IK) i ρ σ h) :
-    IsHarishChandraModule (IG := IG) (IK := IK) i ρ σ := hh.1
-
-/-- The specified Hermitian form satisfies both actual invariance equations.
-
-Blueprint: unitary_shimura.hermitian_harish_chandra_modules
--/
-theorem IsHermitianHarishChandraModule.isInvariantHermitianForm
-    {i : K →* G} {ρ : Representation ℂ K V}
-    {σ : (ℂ ⊗[ℝ] GroupLieAlgebra IG G) →ₗ⁅ℂ⁆ Module.End ℂ V}
-    {h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
-    (hh : IsHermitianHarishChandraModule (IG := IG) (IK := IK) i ρ σ h) :
-    IsInvariantHermitianForm ρ (realLieAction σ) h := hh.2.1
-
-/-- The Hermitian Harish-Chandra condition includes nondegeneracy of the form.
-
-Blueprint: unitary_shimura.hermitian_harish_chandra_modules
--/
-theorem IsHermitianHarishChandraModule.nondegenerate
-    {i : K →* G} {ρ : Representation ℂ K V}
-    {σ : (ℂ ⊗[ℝ] GroupLieAlgebra IG G) →ₗ⁅ℂ⁆ Module.End ℂ V}
-    {h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ}
-    (hh : IsHermitianHarishChandraModule (IG := IG) (IK := IK) i ρ σ h) :
-    h.Nondegenerate := hh.2.2
+def IsUnitarizableHarishChandraModule : Prop :=
+  IsHarishChandraModule P ρ σ ∧
+    IsUnitarizable (ρ.comp r) (realLieAction σ)
 
 /-- Unitarizability is exactly existence of a positive definite form giving a
-Hermitian Harish-Chandra module; positivity supplies nondegeneracy.
+Hermitian Harish-Chandra module. Positivity supplies nondegeneracy.
 
 Blueprint: unitary_shimura.hermitian_harish_chandra_modules
 -/
-theorem isUnitarizableHarishChandraModule_iff
-    (i : K →* G) (ρ : Representation ℂ K V)
-    (σ : (ℂ ⊗[ℝ] GroupLieAlgebra IG G) →ₗ⁅ℂ⁆ Module.End ℂ V) :
-    IsUnitarizableHarishChandraModule (IG := IG) (IK := IK) i ρ σ ↔
+theorem isUnitarizableHarishChandraModule_iff :
+    IsUnitarizableHarishChandraModule P r ρ σ ↔
       ∃ h : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ,
-        IsHermitianHarishChandraModule (IG := IG) (IK := IK) i ρ σ h ∧
+        IsHermitianHarishChandraModule P r ρ σ h ∧
           ∀ v : V, v ≠ 0 → 0 < (h v v).re := by
   constructor
   · rintro ⟨hHC, hunit⟩
-    obtain ⟨h, hinv, hpos⟩ := (isUnitarizable_iff ρ (realLieAction σ)).mp hunit
+    obtain ⟨h, hinv, hpos⟩ := (isUnitarizable_iff (ρ.comp r) (realLieAction σ)).mp hunit
     exact ⟨h, ⟨hHC, hinv, nondegenerate_of_re_pos h hpos⟩, hpos⟩
   · rintro ⟨h, ⟨hHC, hinv, _⟩, hpos⟩
-    exact ⟨hHC, (isUnitarizable_iff ρ (realLieAction σ)).mpr ⟨h, hinv, hpos⟩⟩
+    exact ⟨hHC, (isUnitarizable_iff (ρ.comp r) (realLieAction σ)).mpr ⟨h, hinv, hpos⟩⟩
 
 end Groups
 

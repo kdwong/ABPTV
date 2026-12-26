@@ -11,6 +11,12 @@ uses:
   - unitary_shimura.original_ideal_compact_rotations
   - unitary_shimura.compact_short_coroot_of_cayley
   - root_data.cartan_root_pairing_transport
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealShortGenerator
+  declarations:
+    - Langlands.RealCoveringGroups.compact_ideal_short_generator_coroot_correspondence
 verification: {}
 ---
 
@@ -46,5 +52,3 @@ quarter rotation carries \(Z_\alpha\) to the half bracket. Compose it
 with the original Cartan-conjugating element and transport the canonical
 coroot. This proves the displayed identity and the length assertion.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

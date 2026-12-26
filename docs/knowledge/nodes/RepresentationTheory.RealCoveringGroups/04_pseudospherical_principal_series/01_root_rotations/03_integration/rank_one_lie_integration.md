@@ -27,7 +27,6 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.UniversalRankOneIntegration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootIntegration
   declarations:
   - Langlands.RealCoveringGroups.sl2UniversalCoverChartedSpace
   - Langlands.RealCoveringGroups.sl2UniversalCoverIsManifold
@@ -42,7 +41,6 @@ lean:
   - Langlands.RealCoveringGroups.universalRankOneHom_unique
   - Langlands.RealCoveringGroups.universalRankOneHom_factors_iff
   - Langlands.RealCoveringGroups.universalRankOneHom_descent_mfderiv
-  - Langlands.RealCoveringGroups.exists_derived_cartan_root_universalHom
 ---
 
 # Integration of rank-one Lie homomorphisms and descent to SL2
@@ -112,3 +110,5 @@ an assumption. $\square$
 The corollary retains the hypotheses displayed above. Identifying this
 derived Cartan and its roots with those of the original algebraic torus
 is not inferred from these hypotheses alone.
+
+The earlier Lean edition contains supporting arguments in [`ReductiveRootIntegration.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/ReductiveRootIntegration.lean#L69).

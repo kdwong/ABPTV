@@ -1,10 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
-import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
 import LanglandsLean.AlgebraicGroups.RootData.CartanDeterminantIndex
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.RootSystem.Base
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! # Prescribed character values on the original complex split torus -/
 
@@ -20,13 +15,8 @@ local notation "R" => CommRingCat.of ℝ
 local notation "SR" => specOver ℝ ℝ
 local notation "SC" => specOver ℝ ℂ
 
-abbrev complexTorusCharacterOver := fun A ↦ @RealGroupPoints.over A
-abbrev complexTorusCharacterGrpObj := fun A ↦ @RealGroupPoints.groupObject A
-abbrev complexTorusCharacterSmooth := fun A ↦ @RealGroupPoints.smooth A
-abbrev complexTorusCharacterTopology := fun A ↦ @RealGroupPoints.topology A
-abbrev complexTorusCharacterCharts := fun A ↦ @RealGroupPoints.charts A
-attribute [local instance] complexTorusCharacterOver complexTorusCharacterGrpObj
-  complexTorusCharacterSmooth complexTorusCharacterTopology complexTorusCharacterCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsSmooth
+  originalCompactComponentsTopology originalCompactComponentsCharted
 
 local notation "Chart" A:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X A))) → ℝ)
 local notation "Tangent" A:arg => GroupLieAlgebra (Chart A) (SR ⟶ Grp.X A)

@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactNormali
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCExteriorTensorDiagonal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # The signed subset representation of the compact Weyl quotient
 
@@ -30,7 +28,7 @@ set_option quotPrecheck false in
 local notation "inc" => Subgroup.inclusion (show N ≤ KC from inf_le_left)
 local notation "W[" k "]" => (⋀[ℂ]^k (ι → ℂ))
 local notation "V[" k "]" => (W[k] ⊗[ℂ] W[k])
-local instance typeCWeylTensorModule (k : ℕ) : Module ℂ V[k] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
 local instance typeCWeylTensorAddCommGroup (k : ℕ) : AddCommGroup V[k] :=
   Module.addCommMonoidToAddCommGroup ℂ
@@ -96,16 +94,6 @@ def typeCCompactExteriorTensorFixedEquiv (k : ℕ) :
     (symplecticCompactExteriorTensor_fixed_diagonal_iff k)
     typeCCompactNormalizerSignedPermutation_entries
 
-
-omit [Fintype ι] [DecidableEq ι] [LinearOrder ι] in
-private theorem subsetSign_sq (d : ι → ℤˣ) (I : Finset ι) :
-    subsetSign d I * subsetSign d I = 1 := by
-  rw [← subsetSign_mul, show d * d = 1 by
-    funext i
-    change d i * d i = 1
-    rcases Int.units_eq_one_or (d i) with h | h <;> simp [h]]
-  exact subsetSign_one I
-
 omit [LinearOrder ι] in
 set_option backward.isDefEq.respectTransparency false in
 /-- The signed subset representation is self-dual for the standard
@@ -144,7 +132,7 @@ def signedSubsetRepresentationSelfDual (k : ℕ) :
       _ = ∑ I, u (p.symm I) * v (p.symm I) := by
         apply Finset.sum_congr rfl
         intro I _
-        rw [mul_mul_mul_comm, subsetSign_sq, one_mul]
+        rw [mul_mul_mul_comm, ← pow_two, subsetSign_sq, one_mul]
       _ = _ := Equiv.sum_comp p.symm (fun I ↦ u I * v I)
   change Q (ρ g x) y = Q x (ρ g⁻¹ y)
   have hy : ρ g (ρ g⁻¹ y) = y := by
@@ -187,24 +175,5 @@ def typeCCompactExteriorTensorSphericalEquiv (k : ℕ) :
   typeCCompactSphericalEquiv_of_fixedEquiv r[k] (signedSubsetRepresentation k)
     (typeCCompactWeylEquiv (ι := ι)).toMonoidHom (signedSubsetRepresentationSelfDual k)
     (typeCCompactExteriorTensorFixedEquiv k)
-
-
-/-- For every degree at most the number of coordinates, the spherical
-multiplicity is irreducible under the actual compact Weyl quotient.
-
-Blueprint: unitary_shimura.type_c_exterior_tensor_weyl
--/
-theorem typeCCompactExteriorTensorSpherical_irreducible (k : ℕ) (hk : k ≤ Fintype.card ι) :
-    IsIrreducible
-      (compactMultiplicityRepresentation (μ := r[k]) (trivial_comp_cartan_inclusion A KC)) := by
-  let q := typeCCompactWeylEquiv (ι := ι)
-  have ht : IsIrreducible T[k] := (irreducible_comp_surjective_iff
-    q.toMonoidHom q.surjective _).mpr (signedSubsetRepresentation_irreducible k hk)
-  rw [irreducible_iff_isSimpleModule_asModule] at ht ⊢
-  let e := typeCCompactExteriorTensorSphericalEquiv (ι := ι) k
-  let q' := LinearEquiv.ofBijective
-    (IntertwiningMap.equivLinearMapAsModule _ _ e.toIntertwiningMap) e.bijective
-  let : IsSimpleModule _ (Representation.asModule T[k]) := ht
-  exact IsSimpleModule.congr q'
 
 end Langlands.RealCoveringGroups

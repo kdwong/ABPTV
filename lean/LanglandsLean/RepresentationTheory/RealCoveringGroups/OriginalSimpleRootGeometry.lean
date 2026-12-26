@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRootHalfSum
-import Mathlib.Tactic
 
 /-!
 # Original full-Cartan simple roots, half-sum and adjacent roots

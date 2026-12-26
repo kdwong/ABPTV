@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationDescent
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProductPeriods
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.GroupTheory.NoncommPiCoprod
 
 /-!
 # Descent using commuting periodic rotations

@@ -19,10 +19,7 @@ open scoped SpecialOrthogonalCayley
 variable {J U : Type} [Fintype J] [LinearOrder J] [Nonempty J]
   [Fintype U] [DecidableEq U]
 
-local instance rankOnePetiteRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    Module ℝ X := Module.restrictScalars ℝ ℂ X
-local instance rankOnePetiteScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X := IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 local notation "J₀" => Unit ⊕ₗ J
 local notation "O[" T "]" => (Matrix.specialOrthogonalGroup T ℝ : Type _)

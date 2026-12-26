@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedCartanCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 
 /-!
 # The original positive root sum under complexification

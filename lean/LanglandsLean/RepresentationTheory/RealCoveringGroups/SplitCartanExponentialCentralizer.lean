@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
 
 /-!
 # The differential of a split torus exponential centralizer
@@ -18,8 +17,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] kernelOver kernelGrpObj kernelTopology kernelSmooth kernelCharts
-  kernelLieGroup kernelT2 kernelMinSmoothness kernelFiniteDimensional
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -80,14 +79,13 @@ theorem algebraicCentralizer_exp_realDifferential_range_eq_ker_toEnd
     rw [subgroupTangentSet_centralizer_exp_line ρ hρ hρi H] at hv
     exact hv
   · intro X hX
-    have hbr : ⁅H, X⁆ = 0 := hX
     let z := lieGroupExp (I := Chart G) H
     have hz : z ∈ Subgroup.centralizer
         (Set.range fun t : ℝ ↦ lieGroupExp (I := Chart G) (t • X)) := by
       rw [Subgroup.mem_centralizer_iff]
       rintro _ ⟨t, rfl⟩
       have hc := commute_lieGroupExp_of_lie_eq_zero_of_faithful ρ hρ hρi H (t • X)
-        (by rw [lie_smul, hbr, smul_zero])
+        ((toEnd ℝ (Tangent G) (Tangent G) H).ker.smul_mem t hX)
       exact hc.eq.symm
     have hfix := (mem_centralizer_exp_line_iff (I := Chart G) X z).mp hz
     let c : G ⟶ G := (conjugationIsoByRealPoint G.X.left z).hom

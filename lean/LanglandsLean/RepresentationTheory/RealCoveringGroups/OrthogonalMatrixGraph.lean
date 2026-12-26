@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalDiagonalLieCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixGroupLieDifferential
-import LieGroups.GraphIntegrationLocalDiffeomorph
-import LieGroups.CoveringGroup
 
 /-! # Integration of an orthogonal Lie realization on a connected covering group -/
 
@@ -27,8 +25,6 @@ local instance (priority := 2000) orthogonalMatrixGraphTopology : TopologicalSpa
   n.toSeminormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
 local instance orthogonalGraphMatrixComplete : CompleteSpace M := FiniteDimensional.complete ℝ M
-
-local instance orthogonalGraphRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2500000 in

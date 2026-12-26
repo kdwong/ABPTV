@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootR
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootRotationDifferentiation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # The actual original kernel vanishes in all other positive-root directions
@@ -25,14 +24,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance originalOtherPositiveFiniteDimensional
-    {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
-
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 7500000 in
@@ -172,68 +164,5 @@ theorem original_principalSeries_weightedKernel_other_positive_eq_zero
   change (∫ t in (0 : ℝ)..Real.pi, w t *
     (d (1 ⊗ₜ[ℝ] X) f).val.val (r t : G)) = 0
   simp only [hpoint, mul_zero, intervalIntegral.integral_zero]
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1900000 in
-/-- For every original parameter and every even nonnegative exponent,
-the actual original simple-root kernel integral of the original Lie action
-vanishes on all the other original positive-root directions. Actual
-character vanishing and original rotation preservation are derived.
-
-Blueprint: unitary_shimura.linear_pseudospherical_criteria
--/
-theorem original_principalSeries_evenSineKernel_other_positive_eq_zero
-    {E H EB HB EK HK G A M D : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H]
-    (I : ModelWithCorners ℝ E H)
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
-    [BoundarylessManifold I G] [T2Space G]
-    [NormedAddCommGroup EB] [NormedSpace ℝ EB] [CompleteSpace EB]
-    [FiniteDimensional ℝ EB] [TopologicalSpace HB]
-    [NormedAddCommGroup EK] [NormedSpace ℝ EK] [TopologicalSpace HK]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
-    [Group M] [NormedRing D] [NormedAlgebra ℝ D] [CompleteSpace D]
-    (B K : Subgroup G) (IB : ModelWithCorners ℝ EB HB) (IK : ModelWithCorners ℝ EK HK)
-    [ChartedSpace HB B] [LieGroup IB ∞ B] [BoundarylessManifold IB B]
-    [ChartedSpace HK K] [LieGroup IK ∞ K]
-    (hB : ContMDiff IB I ∞ (B.subtype : B → G))
-    (hK : ContMDiff IK I ∞ (K.subtype : K → G))
-    (R : G →* Dˣ) (hR : ContMDiff I 𝓘(ℝ, D) ∞ R) (hRi : Function.Injective R)
-    [HasCentralRadical ℝ (GroupLieAlgebra I G)]
-    (a : LieSubalgebra ℝ (GroupLieAlgebra I G))
-    [a.IsCartanSubalgebra] [IsTriangularizable ℝ a (GroupLieAlgebra I G)]
-    (ϑ : GroupLieAlgebra I G ≃ₗ⁅ℝ⁆ GroupLieAlgebra I G)
-    (ha : ∀ X : a, ϑ (X : GroupLieAlgebra I G) = -(X : GroupLieAlgebra I G))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra I G)
-    (hφ : ∀ α, φ α ≠ 0) (hH : ∀ α, φ α sl2H ∈ a)
-    (hE : ∀ α, φ α sl2E ∈ weightSpace (GroupLieAlgebra I G) (α.1 : a → ℝ))
-    (hτ : ∀ α X, φ α (sl2NegativeTranspose X) = ϑ (φ α X))
-    (H₀ : a) (hreg : ∀ β : a.root, β.1 H₀ ≠ 0)
-    (hBimage : (LieGroups.homLieDifferential (I := IB) (J := I) B.subtype).toLinearMap.range = a.toSubmodule ⊔
-        (⨆ β : {β : a.root // 0 < β.1 H₀},
-          (rootSpace a (β.1.1 : a → ℝ)).toSubmodule))
-    (m : B →* M) (logA : B →* Multiplicative A)
-    (hlog : ContMDiff IB 𝓘(ℝ, A) ∞ (fun b : B ↦ (logA b).toAdd))
-    (roots : Finset (A →ₗ[ℝ] ℝ)) (ν : A →ₗ[ℝ] ℂ)
-    (α : a.root)
-    (hSimple : IsAddIndecomposable (fun β : a.root ↦ (β.1 : a →ₗ[ℝ] ℝ))
-      {β : a.root | 0 < β.1 H₀} α)
-    (r : ℝ → K)
-    (hr : IsNormalizedRootRotation (IG := I) (IK := IK) K.subtype (φ α) r) :
-    let S : Submodule ℝ (GroupLieAlgebra I G) :=
-      ⨆ β : {β : a.root // 0 < β.1 H₀ ∧ β ≠ α},
-        (rootSpace a (β.1.1 : a → ℝ)).toSubmodule
-    let P := normalizedPrincipalSeries I B K m logA
-      (Representation.trivial ℂ M ℂ) roots ν
-    let d := normalizedPrincipalSeriesLieAction I B K m logA
-      (Representation.trivial ℂ M ℂ) roots ν
-    ∀ (n : ℕ) (X : GroupLieAlgebra I G), X ∈ S → ∀ f : P.toSubmodule,
-      (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n) *
-        (d (1 ⊗ₜ[ℝ] X) f).val.val (r t : G)) = 0 := by
-  intro S P d n X hX f
-  exact original_principalSeries_weightedKernel_other_positive_eq_zero
-    I B K IB IK hB hK R hR hRi a ϑ ha φ hφ hH hE hτ H₀ hreg hBimage m logA hlog
-    roots ν α hSimple r hr (fun t ↦ (Real.sin t : ℂ) ^ (2 * n)) X hX f
 
 end Langlands.RealCoveringGroups

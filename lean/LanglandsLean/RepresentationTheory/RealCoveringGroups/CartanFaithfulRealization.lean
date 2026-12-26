@@ -1,9 +1,9 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexScalarExtension
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactInvariantHermitian
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.RingTheory.Etale.Descent
-import Mathlib.RingTheory.Flat.Basic
 
 /-!
 # A positive invariant form for the original compact real form
@@ -269,21 +269,6 @@ theorem exists_faithful_cartanMatrix_of_compact_realForm_of_separates
   have he := congrArg (fun T : M ↦ T * (↑((r' x)⁻¹) : M)) hprod
   rw [mul_assoc, Units.mul_inv, mul_one, one_mul] at he
   simpa only [Matrix.transpose_transpose] using congrArg Matrix.transpose he
-
-private theorem exists_one_tmul_add_I_tmul {F : Type*} [AddCommMonoid F] [Module ℝ F]
-    (z : ℂ ⊗[ℝ] F) : ∃ u v : F, z = 1 ⊗ₜ[ℝ] u + Complex.I ⊗ₜ[ℝ] v := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, 0, by simp⟩
-  | tmul z u =>
-      refine ⟨z.re • u, z.im • u, ?_⟩
-      rw [← TensorProduct.smul_tmul, ← TensorProduct.smul_tmul, ← TensorProduct.add_tmul]
-      congr 1
-      simp [Algebra.smul_def, Complex.re_add_im]
-  | add z w hz hw =>
-      obtain ⟨u, v, rfl⟩ := hz
-      obtain ⟨u', v', rfl⟩ := hw
-      exact ⟨u + u', v + v', by rw [TensorProduct.tmul_add, TensorProduct.tmul_add,
-        add_add_add_comm]⟩
 
 private theorem complexification_fixedSubalgebra_bijective
     {B : Type*} [CommRing B] [Algebra ℝ B] [Algebra ℂ B] [IsScalarTower ℝ ℂ B]

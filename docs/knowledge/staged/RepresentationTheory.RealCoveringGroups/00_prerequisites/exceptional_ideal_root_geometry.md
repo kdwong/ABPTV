@@ -8,6 +8,13 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.g2_noncompact_coroot_conjugacy
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExceptionalIdealRootGeometry
+  declarations:
+    - Langlands.RealCoveringGroups.exists_g2_spanning_stronglyOrthogonal_family_intrinsic
+    - Langlands.RealCoveringGroups.exists_real_sl2Triple_of_g2_noncompact_imaginaryCoroot_intrinsic
 verification: {}
 ---
 
@@ -39,5 +46,3 @@ nonparallel roots belongs to \(\{0,\pm1,\pm3\}\). Consequently the
 eigenvalue-two space of \(\operatorname{ad}(\beta^\vee)\) is exactly its
 one-dimensional root space. Cayley conjugacy and real descent give the
 asserted real eigenspace identity. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

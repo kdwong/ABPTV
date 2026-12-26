@@ -11,6 +11,13 @@ uses:
   - unitary_shimura.original_ideal_split_conjugacy
   - root_data.cartan_root_pairing_transport
   - unitary_shimura.highest_weight_tested_roots
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealLongCorootComparison
+  declarations:
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_long_generator
+    - Langlands.RealCoveringGroups.exists_compact_ideal_conjugates_long_noncompact_coroot
 verification: {}
 ---
 
@@ -58,5 +65,3 @@ The transported triple is therefore the original normalized triple of
 some split root, up to simultaneous sign on the two root vectors.
 Its compact generator is consequently \(\pm Z_\alpha\), proving the
 second identity. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

@@ -1,9 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimultaneousCayleyCartan
-import Mathlib.Tactic.Module
 
 /-!
 # The original compact differential and the actual derived inclusion
@@ -11,7 +6,6 @@ import Mathlib.Tactic.Module
 Home node: unitary_shimura.compact_differential_derived_ideal.
 The differential is restricted only in its codomain. Its values, Cartan
 inverse image, and complexification retain their original formulas.
-Draft: verification is deferred until the final proof sources are ready.
 -/
 
 noncomputable section

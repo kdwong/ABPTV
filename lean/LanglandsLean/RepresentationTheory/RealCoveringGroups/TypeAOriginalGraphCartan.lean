@@ -1,7 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixGroupLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixDiagonalCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalMatrixGraph
 
 /-! # The split Cartan on the real special linear graph -/
@@ -164,11 +162,8 @@ end General
 
 open scoped SpecialLinearCofactor
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup originalRealLieSimplicityT2
-  originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
-  openSubgroupChartedSpace openSubgroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure openSubgroupChartedSpace openSubgroupLieGroup
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -180,8 +175,7 @@ variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
 
 local notation "𝔤" => GroupLieAlgebra (Iₐ G) (Sℝ ⟶ G.X)
 
-local instance typeAOriginalGraphCartanTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Iₐ G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in

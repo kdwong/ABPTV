@@ -38,9 +38,6 @@ variable {EC HC C EG HG G : Type*}
   [Group G] [TopologicalSpace G] [ChartedSpace HG G] [LieGroup IG ∞ G]
   [BoundarylessManifold IG G] [T2Space G]
 
-local instance rootRotationSignLieGroupSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 /-- Equal projected normalized generators give equality of the actual compact curves.
 
 Blueprint: unitary_shimura.normalized_root_rotation_sign
@@ -112,33 +109,7 @@ theorem IsNormalizedRootRotation.eq_or_reverse_of_generator_eq_or_eq_neg
   · exact Or.inl (hγ.eq_of_generator_eq hδ hi hgen)
   · exact Or.inr ((hγ.reverse_of_generator_eq_neg hi hgen).eq_of_generator_eq hδ hi rfl)
 
-local instance rootRotationSignTangentFiniteDimensional [FiniteDimensional ℝ EG] :
-    FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
-
-/-- Two normalized root homomorphisms for the same root in the stated
-semisimple splitting setting give equal or parameter-reversed actual rotations.
-
-Blueprint: unitary_shimura.normalized_root_rotation_sign
--/
-theorem normalizedRootRotation_eq_or_reverse [FiniteDimensional ℝ EG] [CompactSpace C]
-    [LieAlgebra.IsKilling ℝ (GroupLieAlgebra IG G)]
-    (a : LieSubalgebra ℝ (GroupLieAlgebra IG G)) [a.IsCartanSubalgebra]
-    [LieModule.IsTriangularizable ℝ a (GroupLieAlgebra IG G)]
-    (i : C →* G) [Finite i.ker] (θ : MulAut G)
-    (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -h)
-    {α : a.root}
-    {φ ψ : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
-    (hφ : IsNormalizedRootHom (IG := IG) (IC := IC) a i θ hθ hθi α φ)
-    (hψ : IsNormalizedRootHom (IG := IG) (IC := IC) a i θ hθ hθi α ψ)
-    {γ δ : ℝ → C}
-    (hγ : IsNormalizedRootRotation (IG := IG) (IK := IC) i φ γ)
-    (hδ : IsNormalizedRootRotation (IG := IG) (IK := IC) i ψ δ) :
-    δ = γ ∨ δ = fun t ↦ γ (-t) :=
-  hγ.eq_or_reverse_of_generator_eq_or_eq_neg hδ hφ.1
-    (normalizedRootGenerator_eq_or_eq_neg a i θ hθ hθi ha hφ hψ)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 end Curves
 

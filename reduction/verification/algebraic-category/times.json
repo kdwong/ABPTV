@@ -1,0 +1,368 @@
+{
+  "scope": "Elapsed seconds on the same computer under varying load. The individual Lean checks include imports and cover selected proof variants. The Lake table lists the longest recorded times for matching files in this revision. Modules built together can overlap in time.",
+  "individual_lean_checks": {
+    "Direct application of the linear Levi criterion inside the final tuple": {
+      "module": "OriginalAlgebraicLinearLeviEquation83b",
+      "seconds": 1287.42,
+      "ended": "2026-12-24T11:54:30.706997+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "b79f9a83d5f278d53e09246983df4ea313204ee8602199c69359756bbd05bc6a",
+      "source_sha256": "1a4edce773e128df1efe1ea889af02155810d15db63547c1fad213bd31714038",
+      "checked_lemmas_and_theorems": [
+        "originalAlgebraicLevi_linear_unitarity"
+      ]
+    },
+    "Separate application of the criterion followed by kernel conversion": {
+      "module": "OriginalAlgebraicLinearLeviEquation83b",
+      "seconds": 773.7,
+      "ended": "2026-12-24T12:20:28.650286+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "d0c9d383e09ebc4968d83d45459b178e62c710490a45ffb34b61b2bad228255c",
+      "source_sha256": "21dae9ade587aa9c545bc07ad19d6789d8cc0cc48e76ad130fc7973132a6fbf5",
+      "checked_lemmas_and_theorems": [
+        "originalAlgebraicLevi_linear_unitarity"
+      ]
+    },
+    "Covering Levi criterion": {
+      "module": "OriginalAlgebraicLeviEquation82b",
+      "seconds": 1785.73,
+      "ended": "2026-12-24T12:12:15.970911+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "43198aa9943a6f2fb8fa2fbe4a0605ae30f80d289f04d18461d9c172dae40e83",
+      "source_sha256": "1403073bfaef328e099c97125e44a82d94f1d1df110ae197853d9096b788f2bf",
+      "checked_lemmas_and_theorems": [
+        "originalAlgebraicLevi_covering_unitarity"
+      ]
+    },
+    "Comparison at a dominant imaginary parameter": {
+      "module": "OriginalAlgebraicDominantComparison",
+      "seconds": 4053.67,
+      "ended": "2026-12-24T15:50:28.120934+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "393159dd74466261ddfe6be020e180ed1ab600f5a8c80e2c6f702f393208c682",
+      "source_sha256": "7cc9bb98eb10ebdadb22d253903f33d9210a8c11fc945cb98e369156827b2095",
+      "checked_lemmas_and_theorems": [
+        "realizedRetainedFactorBases",
+        "mappedCoweight_apply",
+        "geometricLeviFactor_spherical_and_cartan_square_coordinates",
+        "originalAlgebraicLevis_dominant_ambientUnitary_iff"
+      ]
+    },
+    "Constituents for simply laced groups": {
+      "module": "SimplyLacedPetiteConstituents",
+      "seconds": 110.95,
+      "ended": "2026-12-24T19:18:16.047824+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "43015c704d294f0264fa3354c99a595259070ad125b96eeb84229af295856452",
+      "source_sha256": "773da7dd826ccd872da3013c34371f049156bda480038d32bd27945969b89585",
+      "checked_lemmas_and_theorems": [
+        "exists_injective_intertwiningMap_of_source_eq",
+        "constituents_of_correspondence",
+        "petiteWeylConstituents_eq_of_genuinePetiteCompactParametrization"
+      ]
+    },
+    "Commutator of prescribed normalized root elements, checked separately": {
+      "module": "OriginalCartanLatticeCenter",
+      "seconds": 142.73,
+      "ended": "2026-12-24T17:15:18.330376+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "61bf8559d77ff40f706517659343c563d4cae21d0cde6f773e741ff330540793",
+      "source_sha256": "48e39e7d3425da49671f2417c3a7f9b5333c5d45b259a5f9904f566d4d475b71",
+      "checked_lemmas_and_theorems": [
+        "exists_original_prescribedRootElements_commutator_of_normalized"
+      ]
+    },
+    "Global central character bijection, checked separately": {
+      "module": "OriginalPseudosphericalCentralCharacters",
+      "seconds": 1925.25,
+      "ended": "2026-12-25T08:00:44.990737+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "38920c2dac39bd9ea10dbd06bd613a349322cbc5d37d6b33e4bc976aa1199bb8",
+      "source_sha256": "ee147cbdc3aff4a1bc936389fbae7d6a878823dadb392aea1ca92fe13468fddf",
+      "checked_lemmas_and_theorems": [
+        "exists_original_pseudospherical_global_central_character_bijection"
+      ]
+    },
+    "Comparison of the two Cartan images": {
+      "module": "OriginalAssociatedCartanImage",
+      "seconds": 2019.3,
+      "ended": "2026-12-24T22:09:38.000908+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "be8b0ee62b12e3b6fa0d4e798e7adb0ba5219b8b16b90fb254ee6f18336b995d",
+      "source_sha256": "6aaa08a8c5deb3815f29b5bded4c486671c164025854fe9fed14be95a7fccdaa",
+      "checked_lemmas_and_theorems": [
+        "forAssociatedRootDatum_of_range",
+        "originalAssociatedImage_simple",
+        "prescribed_cartan_map_on_embedded_subgroups",
+        "exists_original_associated_cartan_images"
+      ]
+    },
+    "Normalizer multiplicity and petite types": {
+      "module": "PetiteForward",
+      "seconds": 863.95,
+      "ended": "2026-12-25T07:55:13.432476+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "df6a0512338636973477ed699a7360b44dd8f1df314189a949acd58d23b391c1",
+      "source_sha256": "b194e613e07e9633171e375484e1aae1ce5ce65c81e55c12732651014e18354b",
+      "checked_lemmas_and_theorems": [
+        "containsRootPairSign_dual_iff_of_braid",
+        "isPetiteWeylRepresentation_dual_iff_of_equal_rootLengths",
+        "isPetiteWeylRepresentation_of_petite_normalizerTensor_extension",
+        "exists_smooth_compact_extension_of_normalizerEquiv",
+        "exists_petite_normalizerTensor_equiv_of_petite"
+      ]
+    },
+    "Metaplectic unitarity": {
+      "module": "ThetaOriginalMetaplecticUnitarity",
+      "seconds": 178.28,
+      "ended": "2026-12-24T20:26:31.831985+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "e1909f19fe81be28260c342eb4dd8eba68cd868b153636c387b2362377b32bf2",
+      "source_sha256": "de8a39b8ea52b2f3516cf21b81a28edbed5d10fc4d1ad1f23bff56bbb15237c7",
+      "checked_lemmas_and_theorems": [
+        "parameter_single",
+        "isUnitarizableClass_iff",
+        "h148",
+        "metaplectic_fact0b",
+        "theorem142_original_unitarizable",
+        "theorem142_original"
+      ]
+    },
+    "Integral intertwiner using the chosen compact operator": {
+      "module": "OriginalSimpleRootIntegralIntertwiner",
+      "seconds": 107.58,
+      "ended": "2026-12-25T12:16:20.250956+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "ea123fbfa7888534889c9b3111e14ddd74f5a1b1dc678afd23e48473f8389a94",
+      "source_sha256": "68c0fc404b55bfff79563c7f838539b8e95852b619bd07f6c32b80b261ecd8a4",
+      "checked_lemmas_and_theorems": [
+        "exists_original_simple_root_integral_lie_intertwiner"
+      ]
+    },
+    "Uniqueness for the pseudospherical compact type": {
+      "module": "CoveringPseudosphericalUniqueness",
+      "seconds": 111.16,
+      "ended": "2026-12-25T10:45:30.453465+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "3c91f825717879e5cf3db5f19189b5a7dd61e969bc8cd9c825c435abfb74d7fa",
+      "checked_lemmas_and_theorems": [
+        "harishChandra_covering_transported_actions",
+        "exists_complexified_compact_differential_equiv",
+        "covering_compact_inducing_action_covariant",
+        "compact_intertwiner_intertwines_covering_inducing_action",
+        "exists_jointEquiv_of_covering_pseudospherical_type",
+        "exists_jointEquiv_of_covering_pseudospherical_harishChandra"
+      ]
+    },
+    "Restriction of the principal series by a common retraction": {
+      "module": "OriginalGeometricBorelPrincipalSeries",
+      "seconds": 618.42,
+      "ended": "2026-12-25T12:47:20.701029+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "83c47ee946e0792ccfe8ee26f02ed2ec7901a83f86f5568444b461bc294aecaa",
+      "checked_lemmas_and_theorems": [
+        "exists_original_geometricBorel_principalSeries_restriction"
+      ]
+    },
+    "Joint construction of the coroot and its normalized homomorphism": {
+      "module": "AlgebraicCartanCoroot",
+      "seconds": 912.31,
+      "ended": "2026-12-25T11:36:17.583182+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "15d0297d948472409423b0f7acc28ae01295aa5a7710b0f3772fc95812a5ac5c",
+      "checked_lemmas_and_theorems": [
+        "exists_normalizedRootHom_with_coroot",
+        "existsUnique_algebraicCoroot_and_normalizedRootHom"
+      ]
+    },
+    "Shared tensor equivalence in the petite parametrization": {
+      "module": "PetiteParametrization",
+      "seconds": 901.48,
+      "ended": "2026-12-25T12:34:52.303707+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "1dd800fa8018c7cdfb9a799a535bfb11a95edbfb88d00a3fa99df6200b4d8c5a",
+      "source_sha256": "76083d09f74ab7903e47a5619ede42f4523e85b2466073a62aa8179a0e789334",
+      "checked_lemmas_and_theorems": [
+        "exists_genuine_petite_compact_type_equiv"
+      ]
+    }
+  },
+  "principal_series": {
+    "before": [
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelDistinguishedRestriction",
+        "lines": 178,
+        "source_sha256": "549b5fe10fa3629ff70a1acdee194e3d441709177edc140265e2cbbb1c71dbaa",
+        "seconds": 274.0
+      },
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelPrincipalSeries",
+        "lines": 167,
+        "source_sha256": "9da5a5522f6b29dc3d20970acccbc952e87fd62896efd48b673251040b291cc0",
+        "seconds": 184.0
+      },
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries",
+        "lines": 196,
+        "source_sha256": "07363862be892ab23659a77dea84e2fe8067e2bd3fbfbd7b9ce2569b8b2ca9cd",
+        "seconds": 199.0
+      },
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPrincipalSeriesRestriction",
+        "lines": 231,
+        "source_sha256": "cf8b3bdb0a7048e06be37c2313b250958c7379e6a776e40bc797900d2535b753",
+        "seconds": 287.0
+      }
+    ],
+    "prior_log_sha256": "697c44f91fc713baac6a5a071a1d660156f04ff182226b8b9e4e6e3bcb001b34",
+    "combined": 297,
+    "trial": {
+      "module": "OriginalGeometricBorelPrincipalSeries",
+      "seconds": 618.42,
+      "ended": "2026-12-25T12:47:20.701029+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final_file": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries",
+    "lake": {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries",
+      "seconds": 973.0,
+      "log_sha256": "1e57af51b7d9a327d2ab1607379ecd642fe57a95cecf2f7e12b95024c8160108"
+    }
+  },
+  "class_bijections": {
+    "before": [
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalClassBijections",
+        "lines": 215,
+        "source_sha256": "1d39e40ae512e4f11e458a10aa7d43eeabbea6aeada7034af0e8d65fe9d7db11",
+        "seconds": 161.0
+      },
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalExhaustion",
+        "lines": 143,
+        "source_sha256": "c92c9227bc323bf0a890adc53d848e250b4fdcfa4e1ac5d96d69ecd87573a800",
+        "seconds": 66.0
+      },
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalParametrization",
+        "lines": 309,
+        "source_sha256": "a2737db811174d7c8df773dd13a578e1368970489d59f2a3d3bea94faf954e70",
+        "seconds": 108.0
+      },
+      {
+        "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticNormalizedParameter",
+        "lines": 151,
+        "source_sha256": "d6a58476bb05417850baa0aba1dda473d93cdbbac08c795662902ae54c34e7c5",
+        "seconds": 71.0
+      }
+    ],
+    "prior_log_sha256": "6f9565b8e2fd362ba830776cd2a2634dc37883f2de41a24867591c59577f58cf",
+    "combined": 565,
+    "trial": {
+      "module": "CoveringPseudosphericalClassBijections",
+      "seconds": 1758.06,
+      "ended": "2026-12-25T15:33:12.729896+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final_file": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalClassBijections",
+    "lake": {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalClassBijections",
+      "seconds": 997.0,
+      "log_sha256": "31fa7cbbb1d6ab2b5798b9c18f97d04cecb23898dcbf69a47c209d73fcd259a1"
+    }
+  },
+  "cartan_lattice": {
+    "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLatticeCenter",
+    "kept_lines": 381,
+    "kept": {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLatticeCenter",
+      "seconds": 12926.0,
+      "log_sha256": "697c44f91fc713baac6a5a071a1d660156f04ff182226b8b9e4e6e3bcb001b34"
+    },
+    "separate_lifted_coroots": {
+      "module": "OriginalCartanLatticeCenter",
+      "seconds": 13001.09,
+      "ended": "2026-12-25T16:38:00.895948+00:00",
+      "parallelism": "-j1",
+      "log_sha256": "a0bc937bbcbb860b3f2c6e2300b8d868410497973ac53221f0fda5c50e3f4ecd",
+      "source_sha256": "613becfcd6695f657f2b7635d2f18fa990cef41113b92e11c4447b081a4077a0",
+      "lines": 445,
+      "profile_seconds": {
+        ".olean serialization": 6290.0,
+        "elaboration": 6260.0,
+        "import": 23.4,
+        "tactic execution": 313.0,
+        "type checking": 37.2
+      }
+    },
+    "scope": "The profiler measured the longer variant only. Cumulative category times may overlap. The independent check includes importing prior results and writing the compiled module."
+  },
+  "files_with_Lake_timings": 859,
+  "slowest": [
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLatticeCenter",
+      "seconds": 12926.0,
+      "log_sha256": "697c44f91fc713baac6a5a071a1d660156f04ff182226b8b9e4e6e3bcb001b34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDOriginalGenuinePetite",
+      "seconds": 3425.0,
+      "log_sha256": "dc555332a90cc3c60249ca9c1ffadb4ed9f20ea7e719e1d143cf2c5883f4d310"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicDominantComparison",
+      "seconds": 2988.0,
+      "log_sha256": "31fa7cbbb1d6ab2b5798b9c18f97d04cecb23898dcbf69a47c209d73fcd259a1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalLemma1210Matrix",
+      "seconds": 2797.0,
+      "log_sha256": "dc555332a90cc3c60249ca9c1ffadb4ed9f20ea7e719e1d143cf2c5883f4d310"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalClassicalPetiteIdentity",
+      "seconds": 2588.0,
+      "log_sha256": "815b9cefb41a02c47e8a46243794736f5f81272f82248e6e957d0beadd85316f"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductSphericalPetiteClassification",
+      "seconds": 2419.0,
+      "log_sha256": "31fa7cbbb1d6ab2b5798b9c18f97d04cecb23898dcbf69a47c209d73fcd259a1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartanParametrization",
+      "seconds": 2308.0,
+      "log_sha256": "31fa7cbbb1d6ab2b5798b9c18f97d04cecb23898dcbf69a47c209d73fcd259a1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualGeometricCartanImages",
+      "seconds": 2275.0,
+      "log_sha256": "697c44f91fc713baac6a5a071a1d660156f04ff182226b8b9e4e6e3bcb001b34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAssociatedCartanImage",
+      "seconds": 2020.0,
+      "log_sha256": "697c44f91fc713baac6a5a071a1d660156f04ff182226b8b9e4e6e3bcb001b34"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviEquation82b",
+      "seconds": 1852.0,
+      "log_sha256": "31fa7cbbb1d6ab2b5798b9c18f97d04cecb23898dcbf69a47c209d73fcd259a1"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalTypeBTableSix",
+      "seconds": 1813.0,
+      "log_sha256": "dc555332a90cc3c60249ca9c1ffadb4ed9f20ea7e719e1d143cf2c5883f4d310"
+    },
+    {
+      "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries",
+      "seconds": 1702.0,
+      "log_sha256": "697c44f91fc713baac6a5a071a1d660156f04ff182226b8b9e4e6e3bcb001b34"
+    }
+  ]
+}

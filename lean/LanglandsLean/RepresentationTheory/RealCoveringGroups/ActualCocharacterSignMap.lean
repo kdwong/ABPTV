@@ -33,29 +33,4 @@ def actualCocharacterSignHom {L : Type*} [AddCommGroup L]
     rw [MonObj.comp_mul]
     rfl
 
-/-- Evaluation agrees definitionally with the original cocharacter morphism. -/
-theorem actualCocharacterSignHom_apply {L : Type*} [AddCommGroup L]
-    (U : Grp (Over (Spec R))) [IsCommMonObj U.X]
-    (κ : L →ₗ[ℤ] Additive (𝔾ₘ R ⟶ U)) (x : L) :
-    actualCocharacterSignHom U κ (Multiplicative.ofAdd x) =
-      cocharacterRealMap (κ x).toMul (-1) := rfl
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Compatibility of actual cocharacters implies naturality of sign evaluation. -/
-theorem actualCocharacterSignHom_naturality
-    {L L' : Type*} [AddCommGroup L] [AddCommGroup L']
-    (U V : Grp (Over (Spec R))) [IsCommMonObj U.X] [IsCommMonObj V.X]
-    (κ : L →ₗ[ℤ] Additive (𝔾ₘ R ⟶ U))
-    (κ' : L' →ₗ[ℤ] Additive (𝔾ₘ R ⟶ V))
-    (f : U ⟶ V) (ψ : L →ₗ[ℤ] L')
-    (hf : ∀ x, (κ x).toMul ≫ f = (κ' (ψ x)).toMul) (x : L) :
-    ((yonedaGrp.map f).app (op pt)).hom
-      (actualCocharacterSignHom U κ (Multiplicative.ofAdd x)) =
-      actualCocharacterSignHom V κ' (Multiplicative.ofAdd (ψ x)) := by
-  change (gmRealPoint (-1) ≫ (κ x).toMul.hom.hom) ≫ f.hom.hom =
-    gmRealPoint (-1) ≫ (κ' (ψ x)).toMul.hom.hom
-  rw [Category.assoc]
-  exact congrArg (fun c : 𝔾ₘ R ⟶ V ↦ gmRealPoint (-1) ≫ c.hom.hom) (hf x)
-
 end Langlands.RealCoveringGroups
-

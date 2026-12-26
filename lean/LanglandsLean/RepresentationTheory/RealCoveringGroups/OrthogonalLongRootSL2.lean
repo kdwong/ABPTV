@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2IwasawaCoordinates
-import Mathlib.Algebra.Lie.Classical
 
 /-! # The split orthogonal long-root action of the rank-one group
 
@@ -174,12 +173,6 @@ theorem orthogonalLongRootSL2_transpose (g : RealCoveringGroup.RealSL 2) :
     Matrix.transpose_smul, Matrix.transpose_add, Matrix.transpose_sub]
   rfl
 
-private theorem sl2Rotation_inverse_transpose (t : ℝ) :
-    ((sl2Rotation t)⁻¹).valᵀ = (sl2Rotation t).val := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [sl2Rotation]
-
 /-- A long difference-root rotation acts by the same rank-one
 rotation in both definite two-dimensional factors.
 
@@ -192,27 +185,6 @@ theorem orthogonalLongRootSL2_rotation (t : ℝ) :
   dsimp only
   rw [← two_smul ℝ, smul_smul]
   norm_num
-
-private theorem sl2Diagonal_matrix (t : ℝ) :
-    (sl2Diagonal t).val = !![Real.exp t, 0; 0, Real.exp (-t)] := by
-  rw [sl2Diagonal, Matrix.SpecialLinearGroup.diag2_coe', Real.exp_neg]
-
-/-- On the two paired planes the split diagonal acts by the
-hyperbolic parameters $t$ and $-t$, respectively.
-
-Blueprint: unitary_shimura.orthogonal_rank_one_rotations
--/
-theorem orthogonalLongRootSL2_diagonal (t : ℝ) :
-    (orthogonalLongRootSL2 (sl2Diagonal t)).val =
-      Matrix.fromBlocks (Matrix.diagonal ![Real.cosh t, Real.cosh t])
-        (Matrix.diagonal ![Real.sinh t, -Real.sinh t])
-        (Matrix.diagonal ![Real.sinh t, -Real.sinh t])
-        (Matrix.diagonal ![Real.cosh t, Real.cosh t]) := by
-  rw [orthogonalLongRootSL2_blocks, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
-    sl2Diagonal_matrix]
-  dsimp only
-  congr 1 <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Real.cosh_eq, Real.sinh_eq] <;> ring
 
 /-- The paired Cartan matrix with hyperbolic parameters $x,y$ in
 signature $(2,2)$.
@@ -230,15 +202,9 @@ private theorem longRootChange_conj_mul (A B : M) :
   simp only [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc longRootChangeInv longRootChange, longRootChange_inv_mul, one_mul]
 
-private theorem sl2Unipotent_val (u : ℝ) :
-    (sl2Unipotent u).val = !![1, u; 0, 1] := by
-  rw [sl2Unipotent, Matrix.SpecialLinearGroup.transvection_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single]
-
 private theorem sl2Unipotent_dual (u : ℝ) :
     ((sl2Unipotent u)⁻¹).valᵀ = !![1, 0; -u, 1] := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, sl2Unipotent_val]
+  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, sl2Unipotent_matrix]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -268,7 +234,7 @@ theorem orthogonalLongRootSL2_cartan_mul_unipotent (x y u : ℝ) :
     congr 1
     ring
   have h₁ : D * (sl2Unipotent u).val = (sl2Unipotent v).val * D := by
-    rw [sl2Unipotent_val, sl2Unipotent_val]
+    rw [sl2Unipotent_matrix, sl2Unipotent_matrix]
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [D, v, Matrix.diagonal_mul, Matrix.mul_diagonal]
@@ -300,7 +266,7 @@ theorem sl2Diagonal_mul_unipotent (x u : ℝ) :
   apply Subtype.ext
   change (sl2Diagonal x).val * (sl2Unipotent u).val =
     (sl2Unipotent (Real.exp (2 * x) * u)).val * (sl2Diagonal x).val
-  rw [sl2Diagonal_matrix, sl2Unipotent_val, sl2Unipotent_val]
+  rw [sl2Diagonal_matrix, sl2Unipotent_matrix, sl2Unipotent_matrix]
   have hx : Real.exp x = Real.exp (2 * x) * Real.exp (-x) := by
     rw [← Real.exp_add]
     congr 1

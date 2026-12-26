@@ -23,7 +23,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_hasCartanType_C_of_symplecticLieEquiv
   - Langlands.RealCoveringGroups.exists_based_typeC_coordinates_of_symplecticLieEquiv
   - Langlands.RealCoveringGroups.typeC_adjacent_indices_consecutive
-  - Langlands.RealCoveringGroups.exists_typeC_base_prescribed_quarter_exclusion
   - Langlands.RealCoveringGroups.exists_typeC_base_prescribed_quarter_exclusion_of_matrix_exponential
 verification:
   alignment: pending
@@ -76,3 +75,5 @@ differences. At the final edge, the two functionals are $e_{r-1}-e_r$
 and $2e_r$. Apply the double-edge exclusion with the short difference
 written in the opposite order, which reverses the corresponding
 matrix generator. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCPrescribedRankTwo.lean#L334) includes supplementary proofs for this entry.

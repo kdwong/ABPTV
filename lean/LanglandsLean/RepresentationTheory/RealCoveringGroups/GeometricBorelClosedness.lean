@@ -21,22 +21,7 @@ local notation "RR" => CommRingCat.of ℝ
 local notation "CC" => CommRingCat.of ℂ
 local notation "bRC" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 
-local instance geometricBorelClosednessAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem complexifiedBorel_inv_comp_arrow
-    (G : Grp (Over (Spec RR))) (B : Subobject G) :
-    (baseChangeSubgroupIso bRC G B).inv ≫ (baseChangeSubgroup bRC G B).arrow =
-      ((Over.pullback bRC).mapGrp).map B.arrow := by
-  let : Mono B.arrow.hom.hom := inferInstanceAs (Mono ((Grp.forget _).map B.arrow))
-  let : Mono ((Over.pullback bRC).map B.arrow.hom.hom) := inferInstance
-  let : Mono (((Over.pullback bRC).mapGrp).map B.arrow) :=
-    (Grp.forget _).mono_of_mono_map
-      (inferInstanceAs (Mono ((Over.pullback bRC).map B.arrow.hom.hom)))
-  unfold baseChangeSubgroupIso baseChangeSubgroup
-  exact Subobject.underlyingIso_arrow _
+attribute [local instance] originalCompactComponentsAlgClosure
 
 set_option backward.isDefEq.respectTransparency false in
 set_option cleanup.letToHave false in
@@ -59,7 +44,7 @@ theorem isClosedSubgroupScheme_of_geometricBorel
     (IsIso (((Grp.forget (Over (Spec CC))) ⋙ Over.forget (Spec CC)).map e.inv))
   let : IsClosedImmersion (baseChangeSubgroup bRC G B).arrow.hom.hom.left := hB.2.1.1.1
   have hφ : IsClosedImmersion φ := by
-    have he := congrArg (fun f ↦ f.hom.hom.left) (complexifiedBorel_inv_comp_arrow G B)
+    have he := congrArg (fun f ↦ f.hom.hom.left) (baseChangeSubgroupIso_inv_comp_arrow G B)
     simp only [Grp.comp_hom_hom, Over.comp_left] at he
     change IsClosedImmersion (((Over.pullback bRC).mapGrp).map B.arrow).hom.hom.left
     rw [← he]

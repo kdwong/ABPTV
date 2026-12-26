@@ -11,6 +11,7 @@ uses:
 lean:
   repository: langlands
   modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowDeletionSpan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowPolytabloids
   declarations:
     - Langlands.RealCoveringGroups.subsetDeletion
@@ -24,7 +25,6 @@ lean:
     - Langlands.RealCoveringGroups.unsignedSubsetRepresentation
     - Langlands.RealCoveringGroups.twoRowDeletionKernel
     - Langlands.RealCoveringGroups.twoRowDeletionKernel_irreducible
-    - Langlands.RealCoveringGroups.eq_zero_of_twoRowDeletionInvariant_of_card_lt
     - Langlands.RealCoveringGroups.exteriorTensorDiagonal
     - Langlands.RealCoveringGroups.exteriorTensorDiagonal_isotropicWedgeSquare
 verification:
@@ -145,3 +145,5 @@ disjoint column belongs to $G$ and negates the polytabloid. Averaging
 over $G$ is invariant under this transposition, so the average of
 the polytabloid is zero. The polytabloids span $\ker D_k$, and the
 average acts as the identity on the fixed subspace. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/two_row_polytabloids.md) includes supplementary proofs for this entry.

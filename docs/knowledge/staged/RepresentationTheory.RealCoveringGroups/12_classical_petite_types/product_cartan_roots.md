@@ -16,12 +16,10 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanRoots
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanCoroots
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootSystemBases
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootSystemWeyl
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductSplitCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootHomomorphisms
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanTransport
   declarations:
   - Langlands.RealCoveringGroups.exists_productCartan_rootEquiv
   - Langlands.RealCoveringGroups.exists_productCartan_root_corootEquivalences

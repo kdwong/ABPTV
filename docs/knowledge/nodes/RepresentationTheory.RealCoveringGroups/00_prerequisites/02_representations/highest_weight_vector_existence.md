@@ -14,7 +14,6 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightVector
   declarations:
-    - Langlands.RealCoveringGroups.exists_highestWeightVector_of_positive_weight_spaces
     - Langlands.RealCoveringGroups.IsHighestWeightVector.sub_weight_mem_closure
 verification:
   statement: accepted
@@ -80,3 +79,5 @@ by the displayed family.
 [[node:unitary_shimura.highest_weight_lowering|highest-weight subtraction theorem]]
 to the Cartan-weight and positive-annihilation conditions in the
 definition of the given vector. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/HighestWeightVector.lean#L41) includes supplementary proofs for this entry.

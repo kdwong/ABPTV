@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRealPointCentralizer
 
@@ -27,7 +28,7 @@ local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q)))
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-attribute [local instance] algebraicCentralizerOver algebraicCentralizerGrpObj
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 private theorem off_block_zero_of_commute_diagonal {B : Type} [CommRing B] [Algebra ℝ B]
     {d : ℕ} (w : Fin d → ℝ) (M : Matrix (Fin d) (Fin d) B)
@@ -51,15 +52,6 @@ private theorem commute_diagonal_of_equal_values {B : Type} [CommRing B] [Algebr
   by_cases hw : w i = w j
   · rw [hv i j hw, mul_comm]
   · simp [off_block_zero_of_commute_diagonal w M h i j hw]
-
-private theorem commute_diagonal_of_equal_weights {B : Type} [CommRing B] [Algebra ℝ B]
-    {d : ℕ} (w : Fin d → ℝ) (M : Matrix (Fin d) (Fin d) B)
-    (s : ℝ) (hs : s ≠ 0)
-    (h : Commute (Matrix.diagonal (fun i ↦ algebraMap ℝ B (Real.exp (s * w i)))) M)
-    (v : Fin d → B) (hv : ∀ i j, w i = w j → v i = v j) :
-    Commute (Matrix.diagonal v) M :=
-  commute_diagonal_of_equal_values (fun i ↦ Real.exp (s * w i)) M h v
-    (fun i j he ↦ hv i j (mul_left_cancel₀ hs (Real.exp_injective he)))
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem mem_algebraicRealPointCentralizer_iff_commute (G : Grp (Over S))
@@ -275,7 +267,6 @@ private theorem exists_squareZeroLift_vanishing_of_eigenvectors
   obtain ⟨φ, hφ, hvφ⟩ := hLift Finset.univ
   exact ⟨φ, hφ, fun i ↦ hvφ i (Finset.mem_univ i)⟩
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2000000 in
 /-- A real point diagonal in a faithful representation has smooth
@@ -421,23 +412,12 @@ theorem algebraicRealPointCentralizer_smooth_of_diagonal
   change Q.X.hom.appTop.hom b = Q.X.hom.appTop.hom (e.symm (e b))
   rw [e.symm_apply_apply]
 
-
 section Exponential
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance algebraicCentralizerSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
-abbrev algebraicCentralizerTopology := fun Q ↦ @RealGroupPoints.topology Q
-abbrev algebraicCentralizerCharts := fun Q ↦ @RealGroupPoints.charts Q
-abbrev algebraicCentralizerLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
-abbrev algebraicCentralizerT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] algebraicCentralizerTopology algebraicCentralizerCharts
-  algebraicCentralizerLieGroup algebraicCentralizerT2
-local instance algebraicCentralizerMinSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-local instance algebraicCentralizerFiniteDimensional (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
-  inferInstanceAs (FiniteDimensional ℝ (Model Q))
+attribute [local instance] originalCompactComponentsSmooth originalCompactComponentsTopology originalCompactComponentsCharted
+  originalCompactComponentsLieGroup originalCompactComponentsT2 finiteDimensionalGroupLieAlgebra
 
 variable {G A : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom]
   [IsAffine A.X.left] [Smooth A.X.hom]
@@ -451,11 +431,7 @@ private theorem exists_lift_exp_line
       p t ≫ j.hom.hom = lieGroupExp (I := Chart G) (t • H) := by
   let jR : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map j).app (op pt)).hom
   let dj := LieGroups.homLieDifferential (I := Chart A) (J := Chart G) jR
-  have hj : ContMDiff (Chart A) (Chart G) ∞ jR := by
-    let k := j.hom.hom.left
-    let : k.IsOver S := ⟨Over.w j.hom.hom⟩
-    let : IsMonHom (k.asOver S) := inferInstanceAs (IsMonHom j.hom.hom)
-    exact contMDiff_realPointsMap A.X.left k
+  have hj : ContMDiff (Chart A) (Chart G) ∞ jR := realGroupHom_smooth j
   obtain ⟨H₀, hH₀⟩ : ∃ H₀ : Tangent A, dj H₀ = H := hH
   refine ⟨fun t ↦ lieGroupExp (I := Chart A) (t • H₀), fun t ↦ ?_⟩
   change jR (lieGroupExp (I := Chart A) (t • H₀)) = _
@@ -558,26 +534,6 @@ theorem algebraicRealPointCentralizer_exp_smooth_of_splitTorus
   simpa only [one_smul, one_mul] using hmat 1
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The algebraic Levi centralizing the imaginary-parameter exponential
-is smooth.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem algebraicCentralizer_imaginaryParameter_smooth
-    (j : A ⟶ G) (hA : IsSplitTorus ℝ A) [IsKilling ℝ (Tangent G)]
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    (ha : (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range =
-        a.toSubmodule)
-    (ν : a →ₗ[ℝ] ℂ) :
-    Smooth (algebraicRealPointCentralizer G
-      (lieGroupExp (I := Chart G) (imaginaryParameterElement a ν : Tangent G)) :
-      Grp (Over S)).X.hom := by
-  apply algebraicRealPointCentralizer_exp_smooth_of_splitTorus j hA
-  rw [ha]
-  exact (imaginaryParameterElement a ν).property
-
-set_option backward.isDefEq.respectTransparency false in
 /-- For a generator in the split torus, the algebraic centralizer at any
 nonzero time is contained in the algebraic centralizer at every time.
 
@@ -597,20 +553,6 @@ theorem algebraicRealPointCentralizer_exp_le_of_splitTorus
     _ _ (hmat s) (hmat t)
     (fun i k he ↦ congrArg (fun x : ℝ ↦ Real.exp (t * x))
       (mul_left_cancel₀ hs (Real.exp_injective he)))
-
-/-- All nonzero times give the same algebraic centralizer.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem algebraicRealPointCentralizer_exp_eq_of_splitTorus
-    (j : A ⟶ G) (hA : IsSplitTorus ℝ A) (H : Tangent G)
-    (hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range)
-    (s t : ℝ) (hs : s ≠ 0) (ht : t ≠ 0) :
-    algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (s • H)) =
-      algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) (t • H)) :=
-  le_antisymm (algebraicRealPointCentralizer_exp_le_of_splitTorus j hA H hH s t hs)
-    (algebraicRealPointCentralizer_exp_le_of_splitTorus j hA H hH t s ht)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The cocharacter realizing the centralizer can be taken diagonal in a
@@ -684,102 +626,6 @@ theorem exists_ordered_diagonal_cocharacter_algebraicCentralizer_exp
     (algebraicRealPointCentralizer_le_of_equal_diagonal_values G f t s y x hy hx
       (fun i k ↦ (hxEq i k).mpr))
 
-/-- The diagonal cocharacter and its centralizer, with the real weight
-comparison omitted from the conclusion.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem exists_diagonal_cocharacter_algebraicCentralizer_exp
-    (j : A ⟶ G) [IsClosedImmersion j.hom.hom.left] (hA : IsSplitTorus ℝ A) (H : Tangent G)
-    (hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range) :
-    ∃ (n : ℕ) (f : G ⟶ GeneralLinear.groupScheme ℝ n) (m : Fin n → ℤ) (c : 𝔾ₘ R ⟶ A),
-      IsClosedImmersion f.hom.hom.left ∧
-      (∀ u : ℝˣ, (generalLinearRealPointHom G.X.left n f (cocharacterRealMap (c ≫ j) u) :
-        Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun i ↦ ((u ^ m i : ℝˣ) : ℝ))) ∧
-      ∀ u : ℝˣ, 1 < (u : ℝ) →
-        algebraicRealPointCentralizer G (cocharacterRealMap (c ≫ j) u) =
-          algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) H) := by
-  obtain ⟨n, f, _, m, c, hf, _, _, hc, hcentral⟩ :=
-    exists_ordered_diagonal_cocharacter_algebraicCentralizer_exp j hA H hH
-  exact ⟨n, f, m, c, hf, hc, hcentral⟩
-
-/-- A cocharacter in the original split torus gives the centralizer of the
-exponential as the centralizer of its value at any real unit greater than one.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem exists_cocharacter_algebraicCentralizer_exp
-    (j : A ⟶ G) [IsClosedImmersion j.hom.hom.left] (hA : IsSplitTorus ℝ A) (H : Tangent G)
-    (hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range) :
-    ∃ c : 𝔾ₘ R ⟶ A, ∀ u : ℝˣ, 1 < (u : ℝ) →
-      algebraicRealPointCentralizer G (cocharacterRealMap (c ≫ j) u) =
-        algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) H) := by
-  obtain ⟨_, _, _, c, _, _, h⟩ := exists_diagonal_cocharacter_algebraicCentralizer_exp j hA H hH
-  exact ⟨c, h⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The time-one algebraic centralizer is the centralizer of a closed
-split subtorus of the given torus, on points over every real algebra.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem exists_splitSubtorus_algebraicCentralizer_exp
-    (j : A ⟶ G) [IsClosedImmersion j.hom.hom.left] (hA : IsSplitTorus ℝ A) (H : Tangent G)
-    (hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range) :
-    ∃ (D : Grp (Over S)) (k : D ⟶ A), IsSplitTorus ℝ D ∧ IsClosedImmersion k.hom.hom.left ∧
-      ∀ (B : Type) [CommRing B] [Algebra ℝ B] (x : specOver ℝ B ⟶ G.X),
-        x ∈ subgroupSchemePoints G
-            (algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) H)) (specOver ℝ B) ↔
-          ∀ q : specOver ℝ B ⟶ D.X, Commute (q ≫ (k ≫ j).hom.hom) x := by
-  obtain ⟨n, f, w, hf, hmat⟩ := exists_diagonal_exp_line j hA H hH
-  let : IsClosedImmersion f.hom.hom.left := hf
-  let : IsClosedImmersion (j ≫ f).hom.hom.left :=
-    IsClosedImmersion.comp j.hom.hom.left f.hom.hom.left
-  obtain ⟨p, hp⟩ := exists_lift_exp_line j H hH
-  have hpMat (t : ℝ) :
-      (GeneralLinear.schemePointsMulEquiv n ℝ (p t ≫ (j ≫ f).hom.hom) :
-        Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun i ↦ Real.exp (t * w i)) := by
-    rw [Grp.comp_hom_hom, ← Category.assoc, hp]
-    exact hmat t
-  obtain ⟨D, k, hD, hk, hlift, hdiag⟩ :=
-    exists_closedSplitTorus_of_real_diagonalExponential A (j ≫ f) w p hpMat
-  obtain ⟨a, ha⟩ := hlift 1
-  let s : pt ⟶ G.X := lieGroupExp (I := Chart G) H
-  have hsa : a ≫ (k ≫ j).hom.hom = s := by
-    rw [Grp.comp_hom_hom, ← Category.assoc, ha, hp, one_smul]
-  refine ⟨D, k, hD, hk, ?_⟩
-  intro B _ _ x
-  rw [mem_algebraicRealPointCentralizer_iff_commute]
-  let M := Matrix (Fin n) (Fin n) B
-  let ρ : (specOver ℝ B ⟶ G.X) →* Mˣ := generalLinearPointHom G.X.left n B f
-  have hs : (generalLinearRealPointHom G.X.left n f s : Matrix (Fin n) (Fin n) ℝ) =
-      Matrix.diagonal (fun i ↦ Real.exp (1 * w i)) := by
-    simpa only [one_smul] using hmat 1
-  have hsB := diagonal_realPoint_baseChange f s _ hs B
-  change (ρ (realBaseStructureMap (specOver ℝ B) ≫ s) : M) = _ at hsB
-  constructor
-  · intro hx q
-    change Commute (realBaseStructureMap (specOver ℝ B) ≫ s) x at hx
-    obtain ⟨v, hv, hvw⟩ := hdiag B q
-    have hq : (ρ (q ≫ (k ≫ j).hom.hom) : M) = Matrix.diagonal v := by
-      change (GeneralLinear.schemePointsMulEquiv n B ((q ≫ (k ≫ j).hom.hom) ≫ f.hom.hom) :
-        M) = _
-      simpa only [Grp.comp_hom_hom, Category.assoc] using hv
-    have hcomm := congrArg (fun z ↦ (ρ z : M)) hx.eq
-    simp only [map_mul, Units.val_mul, hsB] at hcomm
-    change (q ≫ (k ≫ j).hom.hom) * x = x * (q ≫ (k ≫ j).hom.hom)
-    apply injective_generalLinearPointHom G.X.left n B f
-    change ρ _ = ρ _
-    apply Units.ext
-    simp only [map_mul, Units.val_mul, hq]
-    exact (commute_diagonal_of_equal_weights w (ρ x : M) 1 one_ne_zero hcomm v hvw).eq
-  · intro hx
-    have haB := hx (realBaseStructureMap (specOver ℝ B) ≫ a)
-    rwa [Category.assoc, hsa] at haB
-
 /-- A real Lie algebra element in the differential image of a split torus
 has the same exponential-line centralizer as the centralizer of its
 time-one point. This is an equality inside the original real group.
@@ -841,114 +687,6 @@ theorem subgroupSchemePoints_algebraicCentralizer_imaginaryParameter
   apply subgroupSchemePoints_algebraicCentralizer_exp_of_splitTorus j hA
   rw [ha]
   exact (imaginaryParameterElement a ν).property
-
-set_option backward.isDefEq.respectTransparency false in
-/-- An algebraic exponential curve factors through the algebraic
-centralizer of a split torus exponential exactly when its tangent
-generator commutes with the torus tangent vector.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem mem_algebraicCentralizer_affineLine_exp_iff
-    (j : A ⟶ G) (hA : IsSplitTorus ℝ A) (H X : Tangent G)
-    (hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range)
-    (u : Line ⟶ G.X)
-    (hu : ∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ u =
-      lieGroupExp (I := Chart G) (t • X)) :
-    u ∈ subgroupSchemePoints G (algebraicRealPointCentralizer G (lieGroupExp (I := Chart G) H))
-      Line ↔ ⁅H, X⁆ = 0 := by
-  rw [mem_algebraicRealPointCentralizer_affineLine_iff,
-    subgroupSchemePoints_algebraicCentralizer_exp_of_splitTorus j hA H hH]
-  simp only [hu]
-  let : IsAlgebraicGroup G.X.left S := inferInstance
-  obtain ⟨d, f, hi, hc⟩ := exists_faithful_continuous_matrixRepresentation G.X.left
-  let M := Matrix (Fin d) (Fin d) ℝ
-  let : CompleteSpace M := FiniteDimensional.complete ℝ M
-  let ρ : (pt ⟶ G.X) →* Mˣ := f
-  have hρ : ContMDiff (Chart G) 𝓘(ℝ, M) ∞ ρ :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom ρ hc
-  constructor
-  · intro h
-    have ht : X ∈ LieGroups.subgroupTangentSet (I := Chart G)
-        (Subgroup.centralizer (Set.range fun t : ℝ ↦ lieGroupExp (I := Chart G) (t • H))) :=
-      ⟨fun t : ℝ ↦ lieGroupExp (I := Chart G) (t • X), by simp [lieGroupExp_zero], h,
-        (contMDiff_lieGroupExp_smul X).mdifferentiableAt (by simp),
-        mfderiv_lieGroupExp_smul_zero X⟩
-    rwa [subgroupTangentSet_centralizer_exp_line ρ hρ hi H] at ht
-  · intro h t
-    rw [Subgroup.mem_centralizer_iff]
-    rintro _ ⟨s, rfl⟩
-    exact commute_lieGroupExp_of_lie_eq_zero_of_faithful ρ hρ hi _ _ (by
-      rw [smul_lie, lie_smul, h, smul_zero, smul_zero])
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The original algebraic root curve factors through the imaginary-parameter
-centralizer exactly when the imaginary part vanishes on its coroot.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem mem_algebraicCentralizer_rootCurve_iff
-    (j : A ⟶ G) (hA : IsSplitTorus ℝ A) [IsKilling ℝ (Tangent G)]
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a (Tangent G)]
-    (ha : (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range =
-        a.toSubmodule)
-    (ν : a →ₗ[ℝ] ℂ) (α : Weight ℝ a (Tangent G)) (hα : α.IsNonZero)
-    (X : Tangent G) (hX : X ∈ rootSpace a α) (hX₀ : X ≠ 0)
-    (u : Line ⟶ G.X)
-    (hu : ∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ u =
-      lieGroupExp (I := Chart G) (t • X)) :
-    u ∈ subgroupSchemePoints G
-      (algebraicRealPointCentralizer G
-        (lieGroupExp (I := Chart G) (imaginaryParameterElement a ν : Tangent G))) Line ↔
-      (ν (IsKilling.coroot α)).im = 0 := by
-  have hH : (imaginaryParameterElement a ν : Tangent G) ∈
-      (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-        (show (pt ⟶ A.X) →* (pt ⟶ G.X) from
-          ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range := by
-    rw [ha]
-    exact (imaginaryParameterElement a ν).property
-  rw [mem_algebraicCentralizer_affineLine_exp_iff j hA _ X hH u hu]
-  exact mem_imaginaryParameterCentralizer_iff a ν α hα hX hX₀
-
-set_option backward.isDefEq.respectTransparency false in
-/-- For each nonzero root vector, there is a unique algebraic exponential
-curve, and its factorization through the centralizer is determined by the
-corresponding coroot.
-
-Blueprint: unitary_shimura.algebraic_imaginary_centralizer
--/
-theorem existsUnique_algebraicCentralizer_rootCurve
-    (j : A ⟶ G) (hA : IsSplitTorus ℝ A) [IsKilling ℝ (Tangent G)]
-    (a : LieSubalgebra ℝ (Tangent G)) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a (Tangent G)]
-    (ha : (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map j).app (op pt)).hom)).toLinearMap.range =
-        a.toSubmodule)
-    (ν : a →ₗ[ℝ] ℂ) (α : a.root) (X : Tangent G) (hX : X ∈ rootSpace a α.1)
-    (hX₀ : X ≠ 0) :
-    ∃! u : Line ⟶ G.X,
-      (∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ u =
-        lieGroupExp (I := Chart G) (t • X)) ∧
-      (u ∈ subgroupSchemePoints G (algebraicRealPointCentralizer G
-        (lieGroupExp (I := Chart G) (imaginaryParameterElement a ν : Tangent G))) Line ↔
-        (ν (IsKilling.coroot α.1)).im = 0) := by
-  let : IsAlgebraicGroup G.X.left S := inferInstance
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-  let : ChartedSpace (Model G) (points ℝ G.X.left ℝ) := realPointsChartedSpace G.X.left
-  let : LieGroup (Chart G) ∞ (points ℝ G.X.left ℝ) := realPoints_lieGroup G.X.left
-  obtain ⟨n, f, hf⟩ := exists_closedImmersion_generalLinear (k := ℝ) G.X.left
-  let ρ : G ⟶ GeneralLinear.groupScheme ℝ n := f
-  let : IsClosedImmersion ρ.hom.hom.left := hf
-  obtain ⟨Y, hY⟩ := Function.ne_iff.mp (a.isNonZero_coe_root α)
-  obtain ⟨u, hu, _⟩ := exists_algebraic_curve_of_lie_eq_smul G.X.left (I := Chart G)
-    n ρ (Y : Tangent G) X (α.1 Y) hY (IsKilling.lie_eq_smul_of_mem_rootSpace hX Y)
-  refine ⟨u, ⟨hu, mem_algebraicCentralizer_rootCurve_iff j hA a ha ν α.1
-    (a.isNonZero_coe_root α) X hX hX₀ u hu⟩, ?_⟩
-  intro v hv
-  exact affineLineHom_ext_of_realPoints (Z := G.X) (fun t ↦ (hv.1 t).trans (hu t).symm)
 
 end Exponential
 

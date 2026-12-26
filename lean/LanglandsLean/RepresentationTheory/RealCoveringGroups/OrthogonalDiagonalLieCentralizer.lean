@@ -1,7 +1,5 @@
 import Mathlib.Algebra.Lie.Classical
-import Mathlib.Data.Matrix.Basis
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
 
 /-! # The matrix centralizer of an orthogonal Lie algebra in diagonal coordinates -/
 

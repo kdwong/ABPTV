@@ -15,10 +15,8 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalClassAction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharacters
   declarations:
   - Langlands.RealCoveringGroups.exists_pseudosphericalGlobalCentralCharacterEquiv_of_all_metaplectic
-  - Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_root_type
 verification:
   alignment: pending
 ---
@@ -39,9 +37,9 @@ nonmetaplectic endpoints is trivial. Apply the
 [[node:unitary_shimura.pseudospherical_global_center_restriction|restriction bijection]].
 $\square$
 
-**Corollary.** For the original group and Borel of Proposition 5.6,
+**Corollary.** For the original group and Borel of [Proposition 5.6](https://doi.org/10.1090/S0894-0347-06-00530-3),
 the central-restriction bijection holds if the split root system has
-equal root lengths or has type $G_2$.
+[[lean:Langlands.RealCoveringGroups.exists_original_pseudospherical_global_central_character_bijection_of_classified_type_on_antiFixed|equal root lengths or has type $G_2$]].
 
 **Proof.** Construct the compatible split torus for the given Borel.
 Pulling back the Lie charts through the covering projection gives

@@ -50,7 +50,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraWeyl
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralEvaluationPropagation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricInfinitesimalCharacter
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraProjection
   declarations:
   - Langlands.RealCoveringGroups.HasInfinitesimalCharacter
   - Langlands.RealCoveringGroups.HasInfinitesimalCharacter.of_surjective
@@ -67,7 +67,6 @@ lean:
   - Langlands.RealCoveringGroups.envelopingCenterMapOfLieEquiv
   - Langlands.RealCoveringGroups.HasInfinitesimalCharacter.comp_lieEquiv
   - Langlands.RealCoveringGroups.exists_covering_inducingFamily_character
-  - Langlands.RealCoveringGroups.exists_original_geometric_principalSeries_infinitesimal_character
   - Langlands.RealCoveringGroups.exists_invariant_symmetricPower_trace_tensor
   - Langlands.RealCoveringGroups.exists_invariant_symmetricPower_trace_tensor_of_weight_basis
   - Langlands.RealCoveringGroups.mem_span_symmetricPower_average_diagonal
@@ -82,7 +81,6 @@ lean:
   - Langlands.RealCoveringGroups.exists_negativeRootSubalgebra_weight_basis
   - Langlands.RealCoveringGroups.exists_root_of_nonzero_root_eigenvector
   - Langlands.RealCoveringGroups.exists_highest_coordinate_on_lieInduced_quotient_of_borel_lines
-  - Langlands.RealCoveringGroups.exists_highest_coordinate_on_lieInduced_quotient
   - Langlands.RealCoveringGroups.exists_enveloping_pow_smul_eq_zero_of_ad_nilpotent
   - Langlands.RealCoveringGroups.lieInduced_quotient_span_singleton
   - Langlands.RealCoveringGroups.exists_enveloping_pow_smul_eq_zero_on_lieInduced_quotient
@@ -126,6 +124,7 @@ lean:
   - Langlands.RealCoveringGroups.exists_complexCartan_weyl_opposite
   - Langlands.RealCoveringGroups.exists_lieCharacter_of_cartan_sup_positive
   - Langlands.RealCoveringGroups.exists_rankOne_data_of_positive_simple_root
+  - Langlands.RealCoveringGroups.existsUnique_opposite_harishChandra_projection
 source:
   spans:
   - artifact: abptv-unitary-shimura-2007
@@ -184,7 +183,7 @@ $$
 Here $\operatorname{ev}_{\nu+\rho}$ is the algebra homomorphism induced by
 the linear functional $\nu+\rho$ on the abelian Cartan Lie algebra.
 
-The [[lean:Langlands.RealCoveringGroups.exists_original_geometric_principalSeries_infinitesimal_character|scalar-action theorem]]
+The [scalar-action theorem](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricInfinitesimalCharacter.lean#L221)
 proves the formula with the prescribed compatible split torus and Borel.
 The geometric construction in the proof of [[result:5.6]] supplies those
 data. The [[lean:Langlands.RealCoveringGroups.homogeneous_chevalley_restriction|homogeneous restriction theorem]]
@@ -194,3 +193,7 @@ Consequently the
 [[lean:Langlands.RealCoveringGroups.original_normalized_infinitesimalCharacters_eq_iff_weylOrbit|normalized parameter comparison]]
 gives $\chi_\nu=\chi_{\nu'}$ precisely when $\nu$ and $\nu'$ belong to the
 same Weyl orbit.
+
+The earlier Lean edition contains supporting arguments in [`OriginalGeometricInfinitesimalCharacter.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalGeometricInfinitesimalCharacter.lean#L221).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/VermaHighestQuotient.lean#L140) includes supplementary proofs for this entry.

@@ -34,10 +34,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]] [Boundaryless
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -153,36 +150,6 @@ theorem exists_prescribedRootElement_sq_eq_kernel_of_generate
     (fun i : b.support ↦ m i) (hclosure.symm.trans hgen) hcard'
     (fun i ↦ hsqproj i) (fun i k ↦ hconj i k)
   exact ⟨i.val, i.property, Subtype.ext hi⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Generation by the projected endpoints and the rank formula for the
-Cartan imply the existence of a simple endpoint with nontrivial square.
-
-Blueprint: unitary_shimura.covering_cartan_endpoint_generation
--/
-theorem exists_prescribedRootElement_sq_eq_kernel_of_projected_generate
-    (hR : IsNormalizedRootFamily (IG := IG) (IK := IK) (IA := IA)
-      C B (cartanFixedSubgroup θ) M θ hθ hθi a φ γ)
-    (hp : IsCoveringMap (C.proj : E → G))
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (K̃[C, θ]).subtype))
-    (hCartan : IsCartanInvolution (mulAutDifferential θ hθ hθi))
-    (ha : ∀ h : a, mulAutDifferential θ hθ hθi (h : GroupLieAlgebra IG G) = -(h : _))
-    (hAcomm : ∀ u v : borelThetaIntersection θ B, Commute (u : G) (v : G))
-    {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
-    (ρ : G →* Aˣ) (hρ : ContMDiff IG 𝓘(ℝ, A) ∞ ρ) (hρi : Function.Injective ρ)
-    (f : a.root → RealCoveringGroup.RealSL 2 →* G)
-    (hf : ∀ i, ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ (f i))
-    (hdf : ∀ i (X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2)),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG (f i) 1 X = φ i (sl2TangentLieEquiv X))
-    (b : (IsKilling.rootSystem a).Base) [Finite (C.preimage M)]
-    (hcard : Nat.card M = 2 ^ b.support.card)
-    (hgen : Subgroup.closure (Set.range fun i ↦ (preimageCover C M).proj
-      (prescribedRootElements hR i)) = ⊤) :
-    ∃ i : a.root, i ∈ b.support ∧
-      prescribedRootElements hR i ^ 2 = (preimageCover C M).z :=
-  exists_prescribedRootElement_sq_eq_kernel_of_generate hR hp hi ha hAcomm ρ hρ hρi f hf hdf
-    b hcard.ge (prescribedRootElements_generate_of_projected_generate_of_cartan
-      hR hp hi hCartan ha ρ hρ hρi f hf hdf hgen)
 
 omit [BoundarylessManifold IK K̃[C, θ]] [ConnectedSpace K̃[C, θ]]
   [FiniteDimensional ℝ EK] [T2Space E] in

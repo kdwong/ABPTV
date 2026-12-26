@@ -2,21 +2,13 @@
 id: unitary_shimura.type_a_orthogonal_reflection_complex_differential
 title: Complexification of the orthogonal reflection identity
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.type_a_orthogonal_conjugation_differential
 - unitary_shimura.type_a_orthogonal_block_exponential
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrthogonalReflectionDifferential
-  declarations:
-  - Langlands.RealCoveringGroups.typeAOrthogonalReflection_complexDifferential
-verification:
-  alignment: pending
 ---
 
 # Complexification of the orthogonal reflection identity
@@ -35,3 +27,5 @@ obtained by conjugating the corresponding matrices for $X$ by $R$.
 Indeed, both factors of $R$ have real entries. Apply the real
 differential conjugation identity to both parts, and combine the
 identities by complex linearity. $\square$
+
+The earlier Lean edition contains the proof in [`TypeAOrthogonalReflectionDifferential.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOrthogonalReflectionDifferential.lean#L40).

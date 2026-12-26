@@ -6,7 +6,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCompactRoo
 
 Home node: unitary_shimura.reductive_prescribed_highest_weight_level.
 The original compact group and compact Cartan are unchanged by the derived factorization.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -18,7 +17,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {E H K V L R J : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -29,10 +27,7 @@ variable {E H K V L R J : Type*}
   [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   [HasCentralRadical ℝ L]
 
-local instance reductivePrescribedLevelTangentFinite :
-    FiniteDimensional ℝ (GroupLieAlgebra I K) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- The original reductive derived factorization gives the prescribed highest-weight
 criterion and half-integrality under the actual two-sided adjoint comparisons.

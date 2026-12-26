@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientOrbit
 import TauCeti.LinearAlgebra.RootSystem.SimpleReflections
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
-import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 
 /-!
 # Weyl action on the original complex inducing parameters
@@ -33,8 +32,7 @@ precomposition with its action on the Cartan in the given coordinates.
 
 Blueprint: unitary_shimura.pseudospherical_compact_type_coefficients
 -/
-@[instance_reducible]
-def originalComplexInducingParameterAction :
+@[instance_reducible] def originalComplexInducingParameterAction :
     MulAction (RootPairing.weylGroup P) (A →ₗ[ℝ] ℂ) where
   smul w ν := ν.comp (c₀.toLinearMap.comp
     ((RootPairing.Equiv.coweightEquiv P P w.1).toLinearMap.comp c₀.symm.toLinearMap))

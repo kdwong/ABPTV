@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEndpointWeights
-import Mathlib.RepresentationTheory.Subrepresentation
 
 /-!
 # Absolute rotation weights and the compact Cartan action
@@ -40,10 +39,6 @@ Blueprint: unitary_shimura.normalized_rank_one_scalars
 -/
 def absoluteRotationWeightSpace (μ : Representation ℂ K V) (r : ℝ → K) (k : ℝ) :
     Submodule ℂ V := rotationWeightSpace μ r k ⊔ rotationWeightSpace μ r (-k)
-
-@[simp] theorem absoluteRotationWeightSpace_zero (μ : Representation ℂ K V) (r : ℝ → K) :
-    absoluteRotationWeightSpace μ r 0 = rotationWeightSpace μ r 0 := by
-  simp [absoluteRotationWeightSpace]
 
 theorem rotationWeightSpace_cartan_apply
     (C : Subgroup K) (μ : Representation ℂ K V) (r : ℝ → K)

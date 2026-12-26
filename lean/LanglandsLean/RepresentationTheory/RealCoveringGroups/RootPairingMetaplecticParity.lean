@@ -202,6 +202,22 @@ theorem metaplectic_iff_odd_reciprocal_of_root_criterion
   rw [hlength]
   exact isG2_or_maximal_iff_odd_reciprocal P long i hmax t ht
 
+/-- The two geometric criteria together determine the parity of every reciprocal length.
+
+Blueprint: unitary_shimura.associated_root_datum_and_cartan_image
+-/
+theorem metaplectic_iff_odd_of_root_cases
+    (e : ι ≃ κ) (hpair : ∀ i j, Q.pairingIn ℤ (e i) (e j) = P.pairingIn ℤ i j)
+    (long : ι) (hmax : ∀ j, P.RootForm (P.root j) (P.root j) ≤ P.RootForm (P.root long) (P.root long))
+    (t : ι → ℤ) (ht : ∀ i, (t i : ℚ) * relativeRootLength P long i = 1)
+    (m : κ → Prop) (hn : Q.IsNotG2 → ∀ i, m i ↔ ∀ j,
+      (Q.posRootForm ℤ).rootLength j ≤ (Q.posRootForm ℤ).rootLength i)
+    (hg : Q.IsG2 → ∀ i, m i) (i : ι) : m (e i) ↔ ¬ (2 : ℤ) ∣ t i := by
+  apply metaplectic_iff_odd_reciprocal_of_root_criterion P Q e hpair long i hmax (t i) (ht i)
+  by_cases h : Q.IsG2
+  · exact ⟨fun _ ↦ Or.inl h, fun _ ↦ hg h _⟩
+  · simpa only [h, false_or] using hn (Q.not_isG2_iff_isNotG2.mp h) (e i)
+
 open scoped Classical in
 /-- In the dual case the multipliers and the Cartan pairings of
 the rational associated datum satisfy the scaling identity with

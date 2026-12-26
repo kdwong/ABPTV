@@ -1,13 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RepresentationTheory.Invariants
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra
 
 /-! # Semisimplicity under finite-index restriction -/
 

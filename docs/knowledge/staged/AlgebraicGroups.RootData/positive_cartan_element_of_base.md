@@ -7,6 +7,12 @@ primary_topic: AlgebraicGroups.RootData
 topics:
   - AlgebraicGroups.RootData
 uses: []
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.BaseCartanElement
+  declarations:
+    - Langlands.RootData.exists_cartan_element_root_eq_height
 verification: {}
 ---
 

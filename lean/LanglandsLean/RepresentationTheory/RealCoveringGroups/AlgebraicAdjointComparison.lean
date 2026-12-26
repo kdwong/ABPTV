@@ -24,21 +24,20 @@ namespace Langlands.RealCoveringGroups
 
 section DifferentiateWeight
 
-attribute [local instance] LieRing.ofAssociativeRing adjointWeightMinSmoothness
+attribute [local instance] LieRing.ofAssociativeRing
 
 section AlgebraicWeight
 
 local notation "R" => CommRingCat.of ℝ
 
-attribute [local instance] adjointWeightPointTopology adjointWeightPointChart
-  adjointWeightPointLieGroup adjointWeightAmbientAffine adjointWeightAmbientT2
+attribute [local instance] realPointsTopology realPointsChartedSpace realPoints_lieGroup
+  adjointWeightAmbientAffine realPoints_t2Space
 
 variable (G T : Scheme) [G.Over (Spec R)] [IsAlgebraicGroup G (Spec R)] [Smooth (G ↘ Spec R)]
   [T.Over (Spec R)] [GrpObj (T.asOver (Spec R))] [IsAffine T] [Smooth (T ↘ Spec R)]
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 local notation "IT" => 𝓘(ℝ, Fin (realPointsDimension T) → ℝ)
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original split real torus fixes exactly the vectors commuting with the
@@ -57,88 +56,6 @@ theorem lieAdjoint_fixed_iff_lieBracket_zero
   have hd : (fun t : points ℝ T ℝ ↦ (characterRealUnit χ t : ℝ)) = fun _ ↦ 1 := funext hvalue
   simpa only [hd, hvalue, one_smul, mvfderiv_const, zero_apply, zero_smul]
     using lieAdjoint_weight_iff_lieBracket_weight G T j hT χ X
-
-set_option backward.isDefEq.respectTransparency false in
-/-- When the original split torus is its own algebraic centralizer, its
-differential image is the fixed space of its adjoint action on the original tangent Lie algebra. -/
-theorem mem_range_torusDifferential_iff_lieAdjoint_fixed
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
-    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
-    (hcentralizer : ∀ g : points ℝ G ℝ,
-      j.asOver (Spec R) ≫ conjugationByRealPoint G g = j.asOver (Spec R) →
-        ∃ a : points ℝ T ℝ, realPointsMap j a = g)
-    (X : GroupLieAlgebra IG (points ℝ G ℝ)) :
-    X ∈ (LieGroups.homLieDifferential (I := IT) (J := IG) (realPointsMap j)).toLinearMap.range ↔
-      ∀ a : points ℝ T ℝ, LieGroups.lieAdjoint (I := IG) (realPointsMap j a) X = X := by
-  let i := realPointsMap j
-  obtain ⟨hemb, hi, hinj⟩ := realPointsMap_smoothClosedEmbedding T j
-  constructor
-  · rintro ⟨v, rfl⟩ a
-    have hc : (MulAut.conj a).toMonoidHom = MonoidHom.id (points ℝ T ℝ) := by
-      apply MonoidHom.ext
-      intro b
-      change a * b * a⁻¹ = b
-      rw [Langlands.Tori.realPoints_mul_comm (Grp.mk (T.asOver (Spec R))) hT a b,
-        mul_inv_cancel_right]
-    have hAd : LieGroups.lieAdjoint (I := IT) a v = v := by
-      simp only [LieGroups.lieAdjoint, hc, LieGroups.homLieDifferential_id,
-        ContinuousLinearMap.id_apply]
-    have h := LieGroups.homLieDifferential_adjoint (I := IT) (J := IG) i hi a v
-    rw [hAd] at h
-    exact h.symm
-  · intro hX
-    obtain ⟨curve, ⟨hγs, hγ0, hγm, hγd⟩, _⟩ := exists_unique_smooth_oneParameter (I := IG) X
-    have hcomm (a : points ℝ T ℝ) (s : ℝ) : i a * curve s = curve s * i a := by
-      have h := smooth_oneParameter_fixed_of_mfderiv_fixed (MulAut.conj (i a))
-        (LieGroups.contMDiff_conjugation (I := IG) (i a)) hγs hγ0 hγm (by
-          rw [hγd]
-          exact hX a) s
-      change i a * curve s * (i a)⁻¹ = curve s at h
-      exact mul_inv_eq_iff_eq_mul.mp h
-    have hfactor (s : ℝ) : ∃ a : points ℝ T ℝ, i a = curve s := by
-      apply hcentralizer (curve s)
-      let : IsAffine (G.asOver (Spec R)).left := inferInstanceAs (IsAffine G)
-      apply Langlands.Tori.eq_of_comp_squareRealPoints (Grp.mk (T.asOver (Spec R))) hT
-      intro p
-      rw [← Category.assoc, realPoint_comp_conjugationByRealPoint G]
-      change curve s * i (p ^ 2) * (curve s)⁻¹ = i (p ^ 2)
-      rw [← hcomm (p ^ 2) s, mul_inv_cancel_right]
-    choose lifted hδ using hfactor
-    have hδ0 : lifted 0 = 1 := hemb.isEmbedding.injective (by rw [hδ, hγ0, map_one])
-    have hcomp : (i : points ℝ T ℝ → points ℝ G ℝ) ∘ lifted = curve := funext hδ
-    have hδc : Continuous lifted := by
-      apply hemb.isEmbedding.continuous_iff.mpr
-      rw [hcomp]
-      exact hγs.continuous
-    have hδs : ContMDiffAt 𝓘(ℝ, ℝ) IT ∞ lifted 0 := by
-      apply contMDiffAt_of_comp_of_injective_mfderiv (I := IT) (J := IG)
-        (K := 𝓘(ℝ, ℝ)) (f := i)
-      · exact hi.contMDiffAt
-      · exact hinj (lifted 0)
-      · exact hδc.continuousAt
-      · rw [hcomp]
-        exact hγs.contMDiffAt
-    refine ⟨mfderiv 𝓘(ℝ, ℝ) IT lifted 0 (1 : ℝ), ?_⟩
-    have hchain := mfderiv_comp_apply_of_eq (x := (0 : ℝ))
-      (hi.mdifferentiableAt (x := (1 : points ℝ T ℝ)) (by simp))
-      (hδs.mdifferentiableAt (by simp)) hδ0 (1 : ℝ)
-    rw [hcomp, hγd] at hchain
-    exact hchain.symm
-
-/-- If the original split torus is its own algebraic centralizer, the zero
-Lie weight space is the image of the differential of the torus inclusion. -/
-theorem mem_range_torusDifferential_iff_lieBracket_zero
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
-    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
-    (hcentralizer : ∀ g : points ℝ G ℝ,
-      j.asOver (Spec R) ≫ conjugationByRealPoint G g = j.asOver (Spec R) →
-        ∃ a : points ℝ T ℝ, realPointsMap j a = g)
-    (X : GroupLieAlgebra IG (points ℝ G ℝ)) :
-    X ∈ (LieGroups.homLieDifferential (I := IT) (J := IG) (realPointsMap j)).toLinearMap.range ↔
-    ∀ v : GroupLieAlgebra IT (points ℝ T ℝ),
-      ⁅LieGroups.homLieDifferential (I := IT) (J := IG) (realPointsMap j) v, X⁆ = 0 :=
-  (mem_range_torusDifferential_iff_lieAdjoint_fixed G T j hT hcentralizer X).trans
-    (lieAdjoint_fixed_iff_lieBracket_zero G T j hT X)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A point of a split torus in a connected real group is central exactly
@@ -215,8 +132,6 @@ theorem realPointsMap_mem_center_iff_adjoint_weights
       A X = ∑ i, A (w i) := by rw [hX, map_sum]
       _ = ∑ i, w i := Finset.sum_congr rfl fun i _ ↦ hfixed i
       _ = X := hX.symm
-
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If a cocharacter pairs evenly with every algebraic adjoint root and
@@ -303,7 +218,10 @@ theorem iSup_weightSpace_torusDifferential_eq_top
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If the zero weight space equals the differential image of a split torus,
-that image is a splitting Cartan subalgebra. -/
+that image is a splitting Cartan subalgebra.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
 theorem torusDifferential_range_isCartanSubalgebra_and_isTriangularizable_of_zero_weight
     (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
     (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
@@ -338,21 +256,6 @@ theorem torusDifferential_range_isCartanSubalgebra_and_isTriangularizable_of_zer
     rw [← he u]
     exact (hzero X).1 h (e.symm u)
   exact isCartanSubalgebra_and_isTriangularizable_of_weight_decomposition a d hspan hzero'
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A self-centralizing algebraic split torus gives a splitting Cartan
-subalgebra in the Lie algebra of the original real-point group. -/
-theorem torusDifferential_range_isCartanSubalgebra_and_isTriangularizable
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
-    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
-    (hcentralizer : ∀ g : points ℝ G ℝ,
-      j.asOver (Spec R) ≫ conjugationByRealPoint G g = j.asOver (Spec R) →
-        ∃ a : points ℝ T ℝ, realPointsMap j a = g) :
-    let dj := LieGroups.homLieHom (realPointsMap j) (contMDiff_realPointsMap T j)
-    dj.range.IsCartanSubalgebra ∧
-      LieModule.IsTriangularizable ℝ dj.range (GroupLieAlgebra IG (points ℝ G ℝ)) :=
-  torusDifferential_range_isCartanSubalgebra_and_isTriangularizable_of_zero_weight G T j hT
-    (mem_range_torusDifferential_iff_lieBracket_zero G T j hT hcentralizer)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Given the zero weight equality, differentiation bijects the occurring nontrivial
@@ -429,38 +332,11 @@ private theorem torusDifferential_bijOn_lieRoots_and_finrank_of_zero_weight
   exact finrank_rootSpace_and_le_derivedSeries_of_hasCentralRadical a ψ hψ.1 hψ.2
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Differentiation bijects the occurring nontrivial algebraic characters of the
-original real adjoint action with the nonzero Lie roots. If the original tangent
-algebra has central radical, the corresponding root spaces are one dimensional
-and lie in its actual derived ideal. -/
-theorem torusDifferential_bijOn_lieRoots_and_finrank
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
-    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
-    (hcentralizer : ∀ g : points ℝ G ℝ,
-      j.asOver (Spec R) ≫ conjugationByRealPoint G g = j.asOver (Spec R) →
-        ∃ a : points ℝ T ℝ, realPointsMap j a = g)
-    [LieAlgebra.HasCentralRadical ℝ (GroupLieAlgebra IG (points ℝ G ℝ))] :
-    let V := GroupLieAlgebra IG (points ℝ G ℝ)
-    let dj := LieGroups.homLieHom (realPointsMap j) (contMDiff_realPointsMap T j)
-    let a := dj.range
-    let e := torusDifferentialEquiv G T j
-    let hC := torusDifferential_range_isCartanSubalgebra_and_isTriangularizable G T j hT hcentralizer
-    let := hC.1
-    let A := Grp.mk (T.asOver (Spec R))
-    let Ξ := Langlands.Tori.CharacterGroup R A
-    let d (χ : Ξ) (h : a) : ℝ :=
-      mvfderiv IT (fun t ↦ (characterRealUnit χ t : ℝ)) (1 : points ℝ T ℝ) (e.symm h)
-    let roots := {ψ : a → ℝ | ψ ≠ 0 ∧ LieAlgebra.rootSpace a ψ ≠ ⊥}
-    Set.BijOn d {χ : Ξ | χ ≠ (0 : A ⟶ 𝔾ₘ R) ∧ ∃ X : V, X ≠ 0 ∧
-      ∀ t : points ℝ T ℝ, LieGroups.lieAdjoint (realPointsMap j t) X = (characterRealUnit χ t : ℝ) • X} roots ∧
-    ∀ ψ ∈ roots, Module.finrank ℝ (LieAlgebra.rootSpace a ψ) = 1 ∧
-      (LieAlgebra.rootSpace a ψ).toSubmodule ≤ (LieAlgebra.derivedSeries ℝ V 1).toSubmodule :=
-  torusDifferential_bijOn_lieRoots_and_finrank_of_zero_weight G T j hT
-    (mem_range_torusDifferential_iff_lieBracket_zero G T j hT hcentralizer)
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Given the zero weight equality, differentiation bijects the algebraic roots
-with the nonzero Lie roots, with one-dimensional root spaces in the derived ideal. -/
+with the nonzero Lie roots, with one-dimensional root spaces in the derived ideal.
+
+Blueprint: unitary_shimura.algebraic_cartan_lie_comparison
+-/
 theorem torusDifferential_bijOn_algebraicRoots_and_finrank_of_zero_weight
     (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
     (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
@@ -497,35 +373,6 @@ theorem torusDifferential_bijOn_algebraicRoots_and_finrank_of_zero_weight
   dsimp only at h ⊢
   rw [hsource] at h
   exact h
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Differentiation bijects the nontrivial characters of the algebraic adjoint
-representation with nonzero eigenspaces and the nonzero roots of the real Lie
-algebra. Each corresponding Lie root space is one dimensional in the derived ideal. -/
-theorem torusDifferential_bijOn_algebraicRoots_and_finrank
-    (j : T ⟶ G) [j.IsOver (Spec R)] [IsMonHom (j.asOver (Spec R))] [IsClosedImmersion j]
-    (hT : Langlands.Tori.IsSplitTorus ℝ (Grp.mk (T.asOver (Spec R))))
-    (hcentralizer : ∀ g : points ℝ G ℝ,
-      j.asOver (Spec R) ≫ conjugationByRealPoint G g = j.asOver (Spec R) →
-        ∃ a : points ℝ T ℝ, realPointsMap j a = g)
-    [LieAlgebra.HasCentralRadical ℝ (GroupLieAlgebra IG (points ℝ G ℝ))] :
-    let V := GroupLieAlgebra IG (points ℝ G ℝ)
-    let dj := LieGroups.homLieHom (realPointsMap j) (contMDiff_realPointsMap T j)
-    let a := dj.range
-    let e := torusDifferentialEquiv G T j
-    let hC := torusDifferential_range_isCartanSubalgebra_and_isTriangularizable G T j hT hcentralizer
-    let := hC.1
-    let A := Grp.mk (T.asOver (Spec R))
-    let Ξ := Langlands.Tori.CharacterGroup R A
-    let d (χ : Ξ) (h : a) : ℝ :=
-      mvfderiv IT (fun t ↦ (characterRealUnit χ t : ℝ)) (1 : points ℝ T ℝ) (e.symm h)
-    let roots := {ψ : a → ℝ | ψ ≠ 0 ∧ LieAlgebra.rootSpace a ψ ≠ ⊥}
-    Set.BijOn d {χ : Ξ | χ ≠ (0 : A ⟶ 𝔾ₘ R) ∧ ∃ X : V, X ≠ 0 ∧
-      IsAlgebraicAdjointWeight G T j χ X} roots ∧
-    ∀ ψ ∈ roots, Module.finrank ℝ (LieAlgebra.rootSpace a ψ) = 1 ∧
-      (LieAlgebra.rootSpace a ψ).toSubmodule ≤ (LieAlgebra.derivedSeries ℝ V 1).toSubmodule :=
-  torusDifferential_bijOn_algebraicRoots_and_finrank_of_zero_weight G T j hT
-    (mem_range_torusDifferential_iff_lieBracket_zero G T j hT hcentralizer)
 
 set_option maxHeartbeats 1100000 in
 set_option backward.isDefEq.respectTransparency false in

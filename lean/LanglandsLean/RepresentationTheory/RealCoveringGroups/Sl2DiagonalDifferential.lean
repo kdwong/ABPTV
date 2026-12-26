@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2IwasawaCoordinates
 import Mathlib.Analysis.Matrix.Normed
 
 /-!
@@ -29,12 +28,6 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-
-private theorem sl2Diagonal_matrix (t : ℝ) :
-    (sl2Diagonal t : Matrix (Fin 2) (Fin 2) ℝ) =
-      !![Real.exp t, 0; 0, Real.exp (-t)] := by
-  rw [sl2Diagonal, Matrix.SpecialLinearGroup.diag2_coe']
-  simp only [Real.exp_neg]
 
 /-- The existing positive diagonal curve is smooth in the original special-linear atlas.
 
@@ -92,12 +85,6 @@ theorem sl2TangentLinearEquiv_diagonal_generator :
   have h' := h.symm.trans hspan
   erw [sl2Diagonal_zero] at h'
   exact h'
-
-private theorem sl2Unipotent_matrix (t : ℝ) :
-    (sl2Unipotent t : Matrix (Fin 2) (Fin 2) ℝ) = !![1, t; 0, 1] := by
-  rw [sl2Unipotent, Matrix.SpecialLinearGroup.transvection_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single]
 
 /-- The upper unipotent curve is smooth in the original rank-one group.
 

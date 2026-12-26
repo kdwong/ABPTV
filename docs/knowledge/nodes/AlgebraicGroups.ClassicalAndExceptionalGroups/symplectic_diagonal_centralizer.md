@@ -2,19 +2,10 @@
 id: classical_and_exceptional_groups.symplectic_diagonal_centralizer
 title: The universal diagonal symplectic matrix and its centralizer
 kind: theorem
-status: proved
+status: admitted
 primary_topic: AlgebraicGroups.ClassicalAndExceptionalGroups
 topics:
 - AlgebraicGroups.ClassicalAndExceptionalGroups
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.SymplecticDiagonalCentralizer
-  declarations:
-  - Langlands.ClassicalAndExceptionalGroups.commute_symplecticUniversalDiagonal_iff
-  - Langlands.ClassicalAndExceptionalGroups.exists_symplecticDiagonalMatrix_iff
-verification:
-  alignment: pending
 ---
 
 # The universal diagonal symplectic matrix and its centralizer
@@ -38,3 +29,5 @@ commute. In the symplectic equation, the pairing of the $i$th
 coordinate in the first block with the $i$th coordinate in the second
 block forces the product of the corresponding diagonal entries to
 be $1$. Thus they are units inverse to each other. $\square$
+
+The earlier Lean edition contains the formalization in [`SymplecticDiagonalCentralizer.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/ClassicalAndExceptionalGroups/SymplecticDiagonalCentralizer.lean#L81).

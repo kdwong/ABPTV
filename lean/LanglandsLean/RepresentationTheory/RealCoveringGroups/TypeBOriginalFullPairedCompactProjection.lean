@@ -14,13 +14,8 @@ namespace Langlands.RealCoveringGroups
 
 open scoped SpecialOrthogonalCayley
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
-attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
-  isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing openSubgroupChartedSpace openSubgroupLieGroup isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -34,7 +29,7 @@ local notation "Gℝ" => (Sℝ ⟶ G.X)
 local notation "𝔤" => GroupLieAlgebra (I G) Gℝ
 
 private local instance : IsTopologicalGroup Gℝ := topologicalGroup_of_lieGroup (I G) ∞
-private local instance : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ (E G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false

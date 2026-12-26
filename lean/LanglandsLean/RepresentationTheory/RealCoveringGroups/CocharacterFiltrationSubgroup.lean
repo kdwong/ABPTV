@@ -1,15 +1,8 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationAlgebraPoints
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationAlgebraAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GradedBialgebraFixedVectors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicImaginaryCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeRootMatrices
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.UnipotentRadical
-import LanglandsLean.AlgebraicGroups.Tori.GeneralLinearWeightCocharacter
-import LanglandsLean.AlgebraicGeometry.AlgebraicSubgroup
-import Mathlib.AlgebraicGeometry.Geometrically.Connected
-import Mathlib.AlgebraicGeometry.Group.Affine
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.RingTheory.GradedAlgebra.Basic
 
 /-!
 # The closed subgroup scheme preserving the cocharacter weight filtration
@@ -29,10 +22,8 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 
-local instance filtrationSchemeGammaAlgebra (T : Over S) : Algebra ℝ Γ(T.left, ⊤) :=
-  gammaAlgebra RR T
-local instance filtrationSchemeOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance filtrationSchemeGrpObj (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
+attribute [local instance] Langlands.Tori.realSectionAlgebra
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_closed_locus (Z : Over S) [IsAffine Z.left]
@@ -452,44 +443,6 @@ private theorem exists_subgroupLift_of_specPoints {K : Grp (Over S)} [IsAffine K
   exact ⟨Grp.homMk v, Grp.hom_ext _ _ hv⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- For a fixed cocharacter the closed weight-filtration subgroup scheme
-is independent of the choice of faithful diagonal representation.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem cocharacterFiltrationScheme_eq_of_same_cocharacter [IsAffine G.X.left]
-    [IsClosedImmersion f.hom.hom.left] {d : ℕ} (g : G ⟶ GeneralLinear.groupScheme ℝ d)
-    [IsClosedImmersion g.hom.hom.left] (w : Fin d → ℤ) (c : 𝔾ₘ RR ⟶ G)
-    (hf : ∀ u : ℝˣ, (generalLinearRealPointHom G.X.left n f (cocharacterRealMap c u) :
-      Matrix (Fin n) (Fin n) ℝ) = Matrix.diagonal (fun i ↦ ((u ^ m i : ℝˣ) : ℝ)))
-    (hg : ∀ u : ℝˣ, (generalLinearRealPointHom G.X.left d g (cocharacterRealMap c u) :
-      Matrix (Fin d) (Fin d) ℝ) = Matrix.diagonal (fun i ↦ ((u ^ w i : ℝˣ) : ℝ)))
-    (P Q : Subobject G) (hP : IsClosedSubgroupScheme G P) (hQ : IsClosedSubgroupScheme G Q)
-    (hPf : ∀ (B : Type) [CommRing B] [Algebra ℝ B],
-      subgroupSchemePoints G P (specOver ℝ B) = cocharacterFiltrationAlgebraPoints f m B)
-    (hQg : ∀ (B : Type) [CommRing B] [Algebra ℝ B],
-      subgroupSchemePoints G Q (specOver ℝ B) = cocharacterFiltrationAlgebraPoints g w B) :
-    P = Q := by
-  have hpoint (B : Type) [CommRing B] [Algebra ℝ B] (x : specOver ℝ B ⟶ G.X) :
-      x ∈ subgroupSchemePoints G P (specOver ℝ B) ↔
-      x ∈ subgroupSchemePoints G Q (specOver ℝ B) := by
-    rw [hPf, hQg]
-    exact (mem_cocharacterFiltrationAlgebraPoints_iff_exists_extension f m B c hf x).trans
-      (mem_cocharacterFiltrationAlgebraPoints_iff_exists_extension g w B c hg x).symm
-  have hle (U V : Subobject G) (hU : IsClosedSubgroupScheme G U)
-      (h : ∀ (B : Type) [CommRing B] [Algebra ℝ B] (x : specOver ℝ B ⟶ G.X),
-        x ∈ subgroupSchemePoints G U (specOver ℝ B) →
-        x ∈ subgroupSchemePoints G V (specOver ℝ B)) : U ≤ V := by
-    let : IsClosedImmersion U.arrow.hom.hom.left := hU
-    let : IsAffine (U : Grp (Over S)).X.left := isAffine_of_isAffineHom U.arrow.hom.hom.left
-    obtain ⟨q, hq⟩ := exists_subgroupLift_of_specPoints U.arrow V (by
-      intro B _ _ x
-      exact h B _ ((mem_subgroupSchemePoints_iff G U _ _).mpr ⟨x, rfl⟩))
-    exact Subobject.le_of_comm q hq
-  exact le_antisymm (hle P Q hP (fun B _ _ x ↦ (hpoint B x).mp))
-    (hle Q P hQ (fun B _ _ x ↦ (hpoint B x).mpr))
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Specialization on the filtration subgroup splits through the algebraic
 centralizer of the cocharacter at any real unit greater than one.
 
@@ -583,6 +536,5 @@ theorem exists_cocharacterFiltrationCentralizerSplitting [IsAffine G.X.left]
   · rintro ⟨y, hy, _⟩
     change y ≫ s = x at hy
     rw [← hy, Category.assoc, ← hproj, ← Category.assoc s p, hsec, Category.id_comp]
-
 
 end Langlands.RealCoveringGroups

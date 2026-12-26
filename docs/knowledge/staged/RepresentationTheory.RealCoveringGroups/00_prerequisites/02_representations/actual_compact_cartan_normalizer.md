@@ -8,6 +8,13 @@ topics:
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.cartan_normalizer_action
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCompactCartanNormalizer
+  declarations:
+    - Langlands.RealCoveringGroups.compactCartanNormalizer
+    - Langlands.RealCoveringGroups.compactCartanNormalizer_preserves
 verification: {}
 ---
 

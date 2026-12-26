@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalHermitianUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
 
@@ -40,7 +41,8 @@ theorem spherical_unitarizable_iff_nonnegative_on_compactFamily
   by_cases hx₀ : x = 0
   · simp [hx₀]
   · let : IsTopologicalGroup K := topologicalGroup_of_lieGroup (I := I) (n := ∞)
-    exact (sphericalHermitianForm_pos_def_of_isUnitarizable ρ σ hρ hirr hsph v hv B hB hpos
+    exact (sphericalHermitianForm_pos_def_of_isUnitarizable ρ σ
+      (isSemisimpleRepresentation_of_smoothLocallyFinite ρ hρ) hirr hsph v hv B hB hpos
       hunit x hx₀).le
 
 end Langlands.RealCoveringGroups

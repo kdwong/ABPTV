@@ -1,4 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactPositiveTranslate
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointVariation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCorootTracePositivity
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactReflectionPositiveTranslate
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
 
 /-!
@@ -16,19 +18,298 @@ Home node: `unitary_shimura.linear_pseudospherical_criteria`.
 
 noncomputable section
 
-open Topology LieAlgebra LieModule
-open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
-
 namespace Langlands.RealCoveringGroups
+
+/-!
+## The original real group normalizer of the original Lie subalgebra
+
+N_G(a) is the original subgroup defined by Ad(g)(a) = a. Its closedness
+uses the original finite-dimensional subspace and actual adjoint orbit
+maps. Its intersection with the original compact subgroup acts on the
+same original real Cartan by restriction of the actual adjoint action.
+-/
+
+section
+
+open Topology
+open scoped ContDiff Manifold
+
+variable {EG G : Type*}
+  [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
+  [Group G] [TopologicalSpace G] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
+
+local notation "IG" => 𝓘(ℝ, EG)
+local notation "L" => GroupLieAlgebra IG G
+
+private theorem real_map_eq_iff_mem (a : LieSubalgebra ℝ L) (A : L ≃ₗ⁅ℝ⁆ L) :
+    a.map A.toLieHom = a ↔ ∀ X, A X ∈ a ↔ X ∈ a := by
+  constructor
+  · intro h X
+    constructor
+    · intro hX
+      obtain ⟨Y, hY, hYX⟩ : A X ∈ a.map A.toLieHom := h.symm ▸ hX
+      exact A.injective hYX ▸ hY
+    · intro hX
+      exact h ▸ (show A X ∈ a.map A.toLieHom from ⟨X, hX, rfl⟩)
+  · intro h
+    ext X
+    constructor
+    · rintro ⟨Y, hY, rfl⟩
+      exact (h Y).mpr hY
+    · intro hX
+      exact ⟨A.symm X, (h (A.symm X)).mp (by rwa [A.apply_symm_apply]),
+        A.apply_symm_apply X⟩
+
+/-- The real group normalizer of the original Lie subalgebra is the
+original subgroup defined literally by Ad(g)(a) = a.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+def realLieSubalgebraNormalizer (a : LieSubalgebra ℝ L) : Subgroup G where
+  carrier := {g | a.map (LieGroups.lieAdjointEquiv (I := IG) g).toLieHom = a}
+  one_mem' := by
+    apply (real_map_eq_iff_mem a _).mpr
+    intro X
+    rw [LieGroups.lieAdjointEquiv_one]
+    rfl
+  mul_mem' := by
+    intro g h hg hh
+    apply (real_map_eq_iff_mem a _).mpr
+    intro X
+    rw [LieGroups.lieAdjointEquiv_mul]
+    change LieGroups.lieAdjointEquiv (I := IG) g
+      (LieGroups.lieAdjointEquiv (I := IG) h X) ∈ a ↔ X ∈ a
+    rw [(real_map_eq_iff_mem a _).mp hg, (real_map_eq_iff_mem a _).mp hh]
+  inv_mem' := by
+    intro g hg
+    apply (real_map_eq_iff_mem a _).mpr
+    intro X
+    rw [LieGroups.lieAdjointEquiv_inv]
+    have h := (real_map_eq_iff_mem a _).mp hg
+      ((LieGroups.lieAdjointEquiv (I := IG) g).symm X)
+    rw [LieEquiv.apply_symm_apply] at h
+    exact h.symm
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Forward invariance of the original finite-dimensional Cartan under
+the actual adjoint equivalence already gives equality of its image.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem mem_realLieSubalgebraNormalizer_iff (a : LieSubalgebra ℝ L) (g : G) :
+    g ∈ realLieSubalgebraNormalizer a ↔
+      ∀ X : a, LieGroups.lieAdjoint (I := IG) g (X : L) ∈ a := by
+  let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ EG)
+  let A := LieGroups.lieAdjointEquiv (I := IG) g
+  constructor
+  · intro hg X
+    exact ((real_map_eq_iff_mem a A).mp hg (X : L)).mpr X.property
+  · intro h
+    have hle : a.toSubmodule.map A.toLinearMap ≤ a.toSubmodule := by
+      rintro _ ⟨X, hX, rfl⟩
+      exact h ⟨X, hX⟩
+    have heq : a.toSubmodule.map A.toLinearMap = a.toSubmodule :=
+      Submodule.eq_of_le_of_finrank_le hle
+        (LinearEquiv.finrank_map_eq A.toLinearEquiv a.toSubmodule).ge
+    ext X
+    exact show X ∈ a.toSubmodule.map A.toLinearMap ↔ X ∈ a.toSubmodule from
+      (SetLike.ext_iff.mp heq) X
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The original real group normalizer is closed under continuity of
+the actual original adjoint orbit maps.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem isClosed_realLieSubalgebraNormalizer
+    (a : LieSubalgebra ℝ L)
+    (hAd : ∀ X : L, Continuous (fun g : G ↦ LieGroups.lieAdjoint (I := IG) g X)) :
+    IsClosed (realLieSubalgebraNormalizer a : Set G) := by
+  let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ EG)
+  have ha : IsClosed (a : Set L) := a.toSubmodule.closed_of_finiteDimensional
+  have heq : (realLieSubalgebraNormalizer a : Set G) =
+      ⋂ X : a, (fun g : G ↦ LieGroups.lieAdjoint (I := IG) g (X : L)) ⁻¹' (a : Set L) := by
+    ext g
+    simp only [Set.mem_iInter, Set.mem_preimage]
+    exact mem_realLieSubalgebraNormalizer_iff a g
+  rw [heq]
+  exact isClosed_iInter (fun X : a ↦ ha.preimage (hAd X))
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The original compact real normalizer acts continuously on the
+original real Cartan by the same actual adjoint maps.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_compact_realNormalizer_action
+    (K : Subgroup G) [CompactSpace K] (a : LieSubalgebra ℝ L)
+    (hAd : ∀ X : L, Continuous (fun g : G ↦ LieGroups.lieAdjoint (I := IG) g X)) :
+    let N := K ⊓ realLieSubalgebraNormalizer a
+    CompactSpace N ∧ ∃ σ : N →* (a ≃ₗ[ℝ] a),
+      (∀ n X, (σ n X : L) = LieGroups.lieAdjoint (I := IG) (n : G) (X : L)) ∧
+      ∀ X : a, Continuous (fun n : N ↦ σ n X) := by
+  let N := K ⊓ realLieSubalgebraNormalizer a
+  have hK : IsCompact (K : Set G) := isCompact_iff_compactSpace.mpr inferInstance
+  have hN : IsCompact (N : Set G) :=
+    hK.inter_right (isClosed_realLieSubalgebraNormalizer a hAd)
+  have hc : CompactSpace N := isCompact_iff_compactSpace.mp hN
+  let σ : N →* (a ≃ₗ[ℝ] a) := {
+    toFun := fun n ↦ ((LieGroups.lieAdjointEquiv (I := IG) (n : G)).ofSubalgebras
+      a a n.property.2).toLinearEquiv
+    map_one' := by
+      ext X
+      exact congrArg (fun f ↦ f (X : L)) (LieGroups.lieAdjoint_one (I := IG))
+    map_mul' := fun n m ↦ by
+      ext X
+      exact congrArg (fun f ↦ f (X : L))
+        (LieGroups.lieAdjoint_mul (I := IG) (n : G) (m : G)) }
+  refine ⟨hc, σ, fun _ _ ↦ rfl, ?_⟩
+  intro X
+  exact ((hAd (X : L)).comp continuous_subtype_val).subtype_mk _
+
+end
+
+/-!
+## The original compact normalizer gives a positive translate
+
+The original regular centralizer identity supplies nonvanishing on the
+actual normalizer orbit. The original faithful trace supplies strict
+coroot positivity. The actual represented root reflections and original
+compact normalizer then supply the positive translate.
+-/
+
+section
+
+open Topology LieAlgebra
+open scoped ContDiff Manifold Matrix
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance originalNormalizedPositiveFiniteDimension
-    {EG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
-    [FiniteDimensional ℝ EG] [Group G] [TopologicalSpace G] [ChartedSpace EG G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G) :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
 
+set_option backward.isDefEq.respectTransparency false in
+/-- An original nonzero ordinary root cannot vanish on a normalizer
+translate of the original element with the prescribed Cartan centralizer.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem root_value_ne_zero_on_regular_normalizer_translate
+    {L : Type*} [LieRing L] [LieAlgebra ℝ L]
+    (a : LieSubalgebra ℝ L)
+    (hab : ∀ X Y : a, ⁅(X : L), (Y : L)⁆ = 0)
+    (H : a) (hH : ∀ X : L, ⁅(H : L), X⁆ = 0 ↔ X ∈ a)
+    (A : L ≃ₗ⁅ℝ⁆ L) (hA : a.map A.toLieHom = a)
+    (α : a →ₗ[ℝ] ℝ) (hα : α ≠ 0) (E : L) (hE : E ≠ 0)
+    (hroot : ∀ X : a, ⁅(X : L), E⁆ = α X • E) :
+    α ((A.ofSubalgebras a a hA) H) ≠ 0 := by
+  intro hz
+  have hcentral : ⁅A (H : L), E⁆ = 0 := by
+    have h := hroot ((A.ofSubalgebras a a hA) H)
+    rw [hz, zero_smul] at h
+    change ⁅A (H : L), E⁆ = 0 at h
+    exact h
+  have hpre : A.symm E ∈ a := (hH _).mp (by
+    apply A.injective
+    rw [A.toLieHom.map_lie, map_zero]
+    change ⁅A (H : L), A (A.symm E)⁆ = 0
+    rw [A.apply_symm_apply]
+    exact hcentral)
+  have hEa : E ∈ a := by
+    rw [← hA]
+    exact ⟨A.symm E, hpre, A.apply_symm_apply E⟩
+  apply hα
+  ext X
+  have hzero : α X • E = 0 := (hroot X).symm.trans (hab X ⟨E, hEa⟩)
+  exact (smul_eq_zero.mp hzero).resolve_right hE
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 3500000 in
+/-- The original compact normalizer gives a positive translate using the
+original trace root data and original represented reflections. Coroot
+positivity and orbit regularity are derived conclusions in the proof.
+
+Blueprint: unitary_shimura.linear_pseudospherical_criteria
+-/
+theorem exists_compactNormalizer_positive_translate_of_trace_root_data
+    {EG G Φ : Type*}
+    [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
+    [Group G] [TopologicalSpace G] [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]
+    (K : Subgroup G) [CompactSpace K]
+    (a : LieSubalgebra ℝ (GroupLieAlgebra 𝓘(ℝ, EG) G))
+    (hab : ∀ X Y : a,
+      ⁅(X : GroupLieAlgebra 𝓘(ℝ, EG) G), (Y : GroupLieAlgebra 𝓘(ℝ, EG) G)⁆ = 0)
+    (hAd : ∀ X : GroupLieAlgebra 𝓘(ℝ, EG) G,
+      Continuous (fun g : G ↦ LieGroups.lieAdjoint (I := 𝓘(ℝ, EG)) g X))
+    {n : ℕ} (D : GroupLieAlgebra 𝓘(ℝ, EG) G →ₗ⁅ℝ⁆ Matrix (Fin n) (Fin n) ℝ)
+    (hD : Function.Injective D)
+    (α : Φ → a →ₗ[ℝ] ℝ)
+    (E F : Φ → GroupLieAlgebra 𝓘(ℝ, EG) G) (Hα : Φ → a)
+    (hE : ∀ i, E i ≠ 0) (hEF : ∀ i, ⁅E i, F i⁆ = (Hα i : GroupLieAlgebra 𝓘(ℝ, EG) G))
+    (htranspose : ∀ i, D (F i) = (D (E i))ᵀ)
+    (hroot : ∀ i (X : a),
+      ⁅(X : GroupLieAlgebra 𝓘(ℝ, EG) G), E i⁆ = α i X • E i)
+    (r : Φ → K)
+    (hreflection : ∀ i (X : a),
+      LieGroups.lieAdjoint (I := 𝓘(ℝ, EG)) (r i : G)
+          (X : GroupLieAlgebra 𝓘(ℝ, EG) G) =
+        (X : GroupLieAlgebra 𝓘(ℝ, EG) G) - α i X •
+          (Hα i : GroupLieAlgebra 𝓘(ℝ, EG) G))
+    (H₀ : a) (hpositive : ∀ i, 0 < α i H₀)
+    (H : a) (hH : ∀ X : GroupLieAlgebra 𝓘(ℝ, EG) G,
+      ⁅(H : GroupLieAlgebra 𝓘(ℝ, EG) G), X⁆ = 0 ↔ X ∈ a) :
+    ∃ u : ↥(K ⊓ realLieSubalgebraNormalizer a),
+      ∀ i, 0 < α i (((LieGroups.lieAdjointEquiv (I := 𝓘(ℝ, EG)) (u : G)).ofSubalgebras a a u.property.2) H) := by
+  let I := 𝓘(ℝ, EG)
+  let L := GroupLieAlgebra I G
+  let : FiniteDimensional ℝ L := inferInstanceAs (FiniteDimensional ℝ EG)
+  let : FiniteDimensional ℝ a := inferInstanceAs (FiniteDimensional ℝ a.toSubmodule)
+  let : IsTopologicalAddGroup a := inferInstanceAs (IsTopologicalAddGroup a.toSubmodule)
+  let : ContinuousSMul ℝ a := inferInstanceAs (ContinuousSMul ℝ a.toSubmodule)
+  let : T2Space a := inferInstanceAs (T2Space a.toSubmodule)
+  let N := K ⊓ realLieSubalgebraNormalizer a
+  obtain ⟨hN, σ, hσpoint, hσ⟩ := exists_compact_realNormalizer_action K a hAd
+  let : CompactSpace N := hN
+  obtain ⟨q, _, hq⟩ := exists_positive_coroot_trace_functional D hD a α E F Hα
+    hE hEF htranspose hroot H₀ hpositive
+  have hrmem (i : Φ) : (r i : G) ∈ realLieSubalgebraNormalizer a := by
+    apply (mem_realLieSubalgebraNormalizer_iff a (r i : G)).mpr
+    intro X
+    rw [hreflection]
+    exact a.sub_mem X.property (a.smul_mem _ (Hα i).property)
+  let rN (i : Φ) : N := ⟨(r i : G), (r i).property, hrmem i⟩
+  have hreflection (i : Φ) (X : a) : σ (rN i) X = X - α i X • Hα i := by
+    apply Subtype.ext
+    rw [hσpoint]
+    exact hreflection i X
+  have hregular (u : N) (i : Φ) : α i (σ u H) ≠ 0 := by
+    have hα : α i ≠ 0 := by
+      intro hz
+      have hp := hpositive i
+      rw [hz, LinearMap.zero_apply] at hp
+      exact (lt_irrefl 0) hp
+    have hpoint : σ u H =
+        ((LieGroups.lieAdjointEquiv (I := I) (u : G)).ofSubalgebras
+          a a u.property.2) H := Subtype.ext (hσpoint u H)
+    rw [hpoint]
+    exact root_value_ne_zero_on_regular_normalizer_translate a hab H hH
+      (LieGroups.lieAdjointEquiv (I := I) (u : G)) u.property.2
+      (α i) hα (E i) (hE i) (hroot i)
+  obtain ⟨u, hu⟩ := exists_positive_translate_of_compact_reflections
+    σ hσ α Hα q hq (fun i ↦ ⟨rN i, hreflection i⟩) H hregular
+  refine ⟨u, ?_⟩
+  intro i
+  have hpoint : σ u H =
+      ((LieGroups.lieAdjointEquiv (I := I) (u : G)).ofSubalgebras
+        a a u.property.2) H := Subtype.ext (hσpoint u H)
+  simpa only [hpoint] using hu i
+
+end
+
+open Topology LieAlgebra LieModule
+open scoped ContDiff Manifold Matrix Matrix.Norms.Operator
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5000000 in

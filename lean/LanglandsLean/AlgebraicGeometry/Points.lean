@@ -2,28 +2,9 @@ import LanglandsLean.AlgebraicGeometry.IsAlgebraicGroup
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
 /-!
-# Points functor for an affine group scheme over a field
+# The functor of points of a group scheme
 
-For an affine group scheme `G` over `Spec k` and a `k`-algebra `R`, this
-file defines `Langlands.AlgebraicGeometry.points k G R`, the set of
-`Spec k`-morphisms `Spec R → G`, and equips it with a group structure via
-Mathlib's `Hom.group` on Cartesian-monoidal categories.
-
-## Main declarations
-
-* `Langlands.AlgebraicGeometry.specOver k R` — `Spec R` viewed as an
-  `Over (Spec k)` object, via the canonical `k → R` algebra map.
-* `Langlands.AlgebraicGeometry.points k G R` — the `R`-points of `G` as
-  a `Type`.
-* `Langlands.AlgebraicGeometry.points.map` — functoriality in `R`.
-
-The `Group` instance on `points` is inherited from `Hom.group`
-(`Mathlib.CategoryTheory.Monoidal.Cartesian.Grp_`) once
-`CategoryTheory.MonObj` is opened or the instance attribute is unscoped.
-
-## GitHub issue
-
-Phase A4: <https://github.com/Langlandsproject/Langlands/issues/4>.
+For a `k`-algebra `R` the `R`-valued points are morphisms from `Spec R` to `G` over `Spec k`.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme
@@ -33,29 +14,30 @@ universe u
 namespace Langlands.AlgebraicGeometry
 
 /-- `Spec R` viewed as an `Over (Spec k)` object via the `k`-algebra
-structure of `R`. -/
+structure of `R`.
+
+Blueprint: affine_group_schemes.points_functor_definition
+-/
 noncomputable def specOver (k R : Type u) [Field k] [CommRing R] [Algebra k R] :
     Over (Spec (CommRingCat.of k)) :=
   Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k R)))
 
-/-- The `R`-points of an affine group scheme `G` over `Spec k`.
+/-- The group of `R`-valued points of `G`.
 
-This is the set of `Spec k`-morphisms `Spec R → G`, i.e. morphisms in
-`Over (Spec k)` from `specOver k R` to `Scheme.asOver G (Spec k)`. It
-inherits a `Group` instance from Mathlib's `Hom.group` once
-`CategoryTheory.MonObj` is opened.
-
-Declared as `abbrev` so that typeclass inference unfolds it and finds the
-`Group` instance automatically. -/
+Blueprint: affine_group_schemes.points_functor_definition
+-/
 abbrev points (k : Type u) [Field k]
     (G : Scheme.{u}) [G.Over (Spec (CommRingCat.of k))]
     [GrpObj (Scheme.asOver G (Spec (CommRingCat.of k)))]
-    (R : Type u) [CommRing R] [Algebra k R] : Type u :=
+    (R : Type u) [CommRing R] [Algebra k R] :=
   specOver k R ⟶ Scheme.asOver G (Spec (CommRingCat.of k))
 
 open scoped CategoryTheory.MonObj
 
-/-- The `R`-points of `G` form a group, via Mathlib's `Hom.group`. -/
+/-- The `R`-points of `G` form a group, via Mathlib's `Hom.group`.
+
+Blueprint: affine_group_schemes.points_form_group
+-/
 noncomputable instance points.instGroup (k : Type u) [Field k]
     (G : Scheme.{u}) [G.Over (Spec (CommRingCat.of k))]
     [GrpObj (Scheme.asOver G (Spec (CommRingCat.of k)))]
@@ -65,7 +47,10 @@ noncomputable instance points.instGroup (k : Type u) [Field k]
 
 /-- The over-morphism `specOver k R' ⟶ specOver k R` induced by a
 `k`-algebra homomorphism `f : R →ₐ[k] R'`. (Note the reversal: `Spec`
-is contravariant on rings.) -/
+is contravariant on rings.)
+
+Blueprint: affine_group_schemes.points_functor_definition
+-/
 noncomputable def specOverHom (k : Type u) [Field k]
     {R R' : Type u} [CommRing R] [Algebra k R] [CommRing R'] [Algebra k R']
     (f : R →ₐ[k] R') : specOver k R' ⟶ specOver k R := by
@@ -79,7 +64,10 @@ noncomputable def specOverHom (k : Type u) [Field k]
 
 /-- Functoriality in `R`: a `k`-algebra homomorphism `R →ₐ[k] R'` induces
 a function `points k G R → points k G R'` by precomposing with
-`specOverHom k f`. -/
+`specOverHom k f`.
+
+Blueprint: affine_group_schemes.points_functor_definition
+-/
 noncomputable def points.map (k : Type u) [Field k]
     (G : Scheme.{u}) [G.Over (Spec (CommRingCat.of k))]
     [GrpObj (Scheme.asOver G (Spec (CommRingCat.of k)))]
@@ -93,7 +81,10 @@ Statement form; the formal proof packages `Hom(-, G)` as a functor of
 monoid objects valued in Cartesian-monoidal categories, and follows from
 `Hom.group` (`Mathlib.CategoryTheory.Monoidal.Cartesian.Grp_`) being
 natural in the first argument. The missing Mathlib machinery is
-`Hom.group`'s naturality lemma in the source variable. -/
+`Hom.group`'s naturality lemma in the source variable.
+
+Blueprint: affine_group_schemes.points_form_group
+-/
 theorem points.map_is_group_hom (k : Type u) [Field k]
     (G : Scheme.{u}) [G.Over (Spec (CommRingCat.of k))]
     [GrpObj (Scheme.asOver G (Spec (CommRingCat.of k)))]

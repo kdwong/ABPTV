@@ -1,8 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
-import Mathlib.RepresentationTheory.FiniteIndex
-import Mathlib.RepresentationTheory.Maschke
 import Mathlib.RingTheory.SimpleModule.Isotypic
 
 /-!

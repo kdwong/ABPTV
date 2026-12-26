@@ -29,13 +29,10 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSplitNormalizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductExteriorAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanExponential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanCentralizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanRealization
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSplitCartanCentralizer
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalOrthogonalSplitCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactNormalizerImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactProductProjection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactProductCover
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductCartanKernel
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalSphericalMultiplicityTransport
@@ -76,14 +73,10 @@ lean:
   - Langlands.RealCoveringGroups.orthogonalSplitCartanMatrix_blocks
   - Langlands.RealCoveringGroups.orthogonalSplitCartanMatrices
   - Langlands.RealCoveringGroups.orthogonalProduct_preserves_splitCartanMatrices_iff
-  - Langlands.RealCoveringGroups.orthogonalProduct_fixes_splitCartanMatrices_iff
   - Langlands.RealCoveringGroups.orthogonalProductBlockMatrix_mem_splitCartanMatrices_iff
-  - Langlands.RealCoveringGroups.orthogonalProduct_mem_splitNormalizer_of_matrix_mem_splitCartan
   - Langlands.RealCoveringGroups.orthogonalProductSplitWeylAction_mem_ker_of_matrix_mem_splitCartan
   - Langlands.RealCoveringGroups.typeD_splitWeylAction_mem_ker_iff_cartan
   - Langlands.RealCoveringGroups.typeB_splitWeylAction_mem_ker_iff_cartan
-  - Langlands.RealCoveringGroups.mem_orthogonalSplitCartan_iff_matrix
-  - Langlands.RealCoveringGroups.mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer
   - Langlands.RealCoveringGroups.orthogonalSplitCartanMatrix_cosh_sinh_add
   - Langlands.RealCoveringGroups.commute_orthogonalSplitCartanMatrix_splitDirection
   - Langlands.RealCoveringGroups.mem_orthogonalSplitCartanMatrices_iff_commute
@@ -98,13 +91,9 @@ lean:
   - Langlands.RealCoveringGroups.exists_exp_orthogonalSplitCartanDirection_toBlocks₁₂
   - Langlands.RealCoveringGroups.exists_orthogonalSplitCartan_realized_toBlocks₁₂
   - Langlands.RealCoveringGroups.mem_normalizer_iff_orthogonalProduct_mem_splitNormalizer_of_preimage
-  - Langlands.RealCoveringGroups.exists_orthogonalProductNormalizerProjection_of_matrix
   - Langlands.RealCoveringGroups.exists_orthogonalProductNormalizerProjection_of_preimage
-  - Langlands.RealCoveringGroups.exists_orthogonalProductCompactWeylEquiv_of_matrix
-  - Langlands.RealCoveringGroups.exists_orthogonalProductSphericalMultiplicityEquiv_of_matrix
   - Langlands.RealCoveringGroups.exists_orthogonalProductSphericalMultiplicityEquiv_of_preimage
   - Langlands.RealCoveringGroups.exists_orthogonalProductSphericalMultiplicityEquiv_all_of_preimage
-  - Langlands.RealCoveringGroups.exists_orthogonalProductSphericalDescend_of_matrix
   - Langlands.RealCoveringGroups.exists_orthogonalProductSphericalDescend_of_preimage
 verification:
   alignment: pending
@@ -510,3 +499,5 @@ zero. The signed-column criterion gives membership in the compact
 split normalizer. The signed Weyl action is characterized by its
 values on these rectangular matrices, so it equals $R$.
 $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/orthogonal_product_split_diagonal.md) includes supplementary proofs for this entry.

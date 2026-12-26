@@ -1,11 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIrreducibleRange
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorTensorLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACayleyCompactExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPetiteExteriorRows
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFour
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductExteriorReduction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalTypeANormalizerProjection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorTrivialFactor
 
 /-!
 # The complete spherical petite compact families in types A, B, and D
@@ -29,10 +27,7 @@ open scoped SpecialOrthogonalCayley
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance classicalPetiteRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    Module ℝ X := Module.restrictScalars ℝ ℂ X
-local instance classicalPetiteScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X := IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 local instance classicalPetiteTensorAddGroup (X Y : Type*)
     [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y] :
     AddCommGroup (X ⊗[ℂ] Y) := Module.addCommMonoidToAddCommGroup ℂ

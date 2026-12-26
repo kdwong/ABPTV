@@ -11,6 +11,13 @@ uses:
   - unitary_shimura.compact_fixed_cartan
   - unitary_shimura.compact_root_system_and_base
   - unitary_shimura.compact_root_reflection
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCompactRootGeometry
+  declarations:
+    - Langlands.RealCoveringGroups.isCartanSubalgebra_comap_of_reductive_fixed_range
+    - Langlands.RealCoveringGroups.exists_reductive_compact_rootSystem_with_base_element
 verification: {}
 ---
 
@@ -51,5 +58,3 @@ map. Apply the compact reflection theorem to the same original group
 \(K\); its exponential representatives require no alteration of that
 group. The inverse-image equality returns all assertions to
 \(\mathfrak a\). \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

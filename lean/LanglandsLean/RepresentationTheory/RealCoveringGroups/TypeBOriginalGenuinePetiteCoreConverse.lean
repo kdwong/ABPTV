@@ -15,8 +15,8 @@ set_option maxErrors 25
 attribute [local instance] tensorAddCommGroup directSumTensorAddCommGroup LieRing.ofAssociativeRing
   isCartanSubalgebra_typeBDiagonalCartan isTriangularizable_typeBDiagonalCartan
 open scoped SpecialOrthogonalCayley
-attribute [local instance] originalGenuineConverseRealModule originalGenuineConverseScalarTower
-  originalGenuineConverseTensorGroup originalEvenExteriorFinite
+attribute [local instance] complexModuleReal complexModuleScalarTower
+  originalEvenExteriorFinite
 open DoubleCoverDifference
 section RightSpinBounds
 variable {n : ℕ} {R V : Type*} [Group R] [TopologicalSpace R] [IsTopologicalGroup R]
@@ -26,9 +26,6 @@ local notation "Qc" => QuadraticMap.weightedSumSquares ℂ (fun _ : J ↦ ((-1 :
 local notation "b" => Pi.basisFun ℂ J
 local notation "Sr" => LieSubalgebra.toSubmodule (LieAlgebra.Orthogonal.so J ℝ)
 
-private theorem originalConverseNegativeComplex_ortho (i j : J) (hij : i ≠ j) :
-    (Qc).IsOrtho (b i) (b j) := by
-  simpa only [Complex.ofReal_neg, Complex.ofReal_one] using negativeComplexCoordinate_ortho i j hij
 variable [TopologicalSpace (CliffordAlgebra ((QuadraticMap.weightedSumSquares ℝ (fun _ : (Fin (n +
   1)) ↦ (-1 : ℝ)))))] [IsModuleTopology ℝ (CliffordAlgebra ((QuadraticMap.weightedSumSquares ℝ (fun
   _ : (Fin (n + 1)) ↦ (-1 : ℝ)))))] (CR : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup ((Fin
@@ -69,7 +66,7 @@ theorem typeBOriginalRightSpinRow_converse_properties
     obtain ⟨A⟩ := hrow.1 ho'; let F := typeBRightOddCliffordExteriorEquiv («J» := J) ho'
     let τ := F.toAlgHom.toMonoidHom.comp (typeBRightComplexCliffordHom ER.toMulEquiv)
     obtain ⟨hiΓ, hgΓ⟩ := typeBRightCartan_irreducible_genuine_of_clifford
-      CR ER.toMulEquiv hxER originalConverseNegativeComplex_ortho hzER F.toAlgHom F.surjective
+      CR ER.toMulEquiv hxER typeB_negativeComplex_ortho hzER F.toAlgHom F.surjective
     letI : IsIrreducible (τ.comp
         (CR.preimage (diagonalSignsToSpecialOrthogonal («ι» := J)).range).subtype) := hiΓ
     letI : IsIrreducible τ := isIrreducible_of_restriction τ

@@ -7,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCompactRoo
 Home node: unitary_shimura.prescribed_torus_compact_roots.
 The centralizer condition is deduced from the maximality of the given
 torus. The fundamental Cartan and its original inverse image are retained.
-Draft: verification is deferred until all remaining proof sources are ready.
 -/
 
 noncomputable section
@@ -18,7 +17,6 @@ open scoped Manifold ContDiff TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-
 variable {E H K ET HT R L : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [Group K] [TopologicalSpace K] [ChartedSpace H K]
@@ -28,10 +26,7 @@ variable {E H K ET HT R L : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
   [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L] [HasCentralRadical ℝ L]
 
-local instance prescribedTorusCompactTangentFinite :
-    FiniteDimensional ℝ (GroupLieAlgebra I K) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (f : K →* Rˣ) (hf : ContMDiff I 𝓘(ℝ, R) ∞ f) [Finite f.ker]
   (T : Subgroup K) [ChartedSpace HT T] [LieGroup IT ∞ T]

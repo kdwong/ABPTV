@@ -1,14 +1,9 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFaithfulRealization
-import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexMatrixExponentialMembership
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import TauCeti.Geometry.Lie.Exponential.Trotter
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Algebra.DualNumber
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
 
 /-!
@@ -105,12 +100,10 @@ theorem compactRealForm_iff_preserves_gram [IsClosedImmersion f.hom.hom.left]
 
 end
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -153,12 +146,10 @@ theorem linear_gram_identity_of_exponential
   exact hd.unique ((hasDerivAt_const (0 : ℝ) P).congr_of_eventuallyEq
     (Filter.Eventually.of_forall h))
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -288,12 +279,10 @@ theorem isClosed_range_complexMatrixPoints
   rw [hset]
   exact isClosed_iInter fun a ↦ isClosed_eq (hF a) continuous_const
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -365,12 +354,10 @@ theorem exists_exp_add_mem_closedSubgroup [FiniteDimensional ℝ A]
   exact ⟨w, hH.mem_of_tendsto hs
     (Eventually.of_forall fun n ↦ H.pow_mem (H.mul_mem (hu _) (hv _)) n), hw⟩
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -424,12 +411,10 @@ theorem exists_complexPoint_of_matrixExponential_linearCombination
   obtain ⟨u, ⟨p, rfl⟩, hu⟩ := exists_exp_add_mem_closedSubgroup R.range hc X Y hX hY 1
   exact ⟨p, by simpa only [hR, one_smul] using hu⟩
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -504,12 +489,10 @@ theorem exists_compactRealForm_matrixExponential
   rw [hz]
   exact star_exp_mul_gram_mul_exp Q _ ht
 
-
 end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -544,11 +527,9 @@ theorem map_snd_mul_constant_matrices (a b : Matrix I I K) (x : Matrix I I (Dual
     simp [TrivSqZeroExt.snd_mul, smul_eq_mul, mul_comm]
   rw [h₂, h₁]
 
-
 end Langlands.RealCoveringGroups
 
 end
-
 
 section
 
@@ -568,12 +549,8 @@ variable (G : Scheme) [G.Over S] [IsAlgebraicGroup G S] [IsAffine G] [Smooth (G 
 
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
 
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-private local instance : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
-private local instance : T2Space (points ℝ G ℝ) := realPoints_t2Space G
-private local instance : ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) :=
-  realPointsChartedSpace G
-private local instance : LieGroup IG ∞ (points ℝ G ℝ) := realPoints_lieGroup G
+attribute [local instance] realPointsTopology realPoints_t2Space realPointsChartedSpace
+  realPoints_lieGroup
 private local instance (n : ℕ) : CompleteSpace (Matrix (Fin n) (Fin n) ℝ) :=
   FiniteDimensional.complete ℝ _
 private local instance : Algebra ℝ Γ(G, ⊤) :=
@@ -627,7 +604,6 @@ theorem exists_matrix_parts_of_complex_dualNumber {n : ℕ}
     ((pointAlgHom G q a).snd.re : ℂ) + Complex.I * ((pointAlgHom G q a).snd.im : ℂ)
   rw [mul_comm Complex.I]
   exact (Complex.re_add_im (pointAlgHom G q a).snd).symm
-
 
 omit [IsAffine G] [Smooth (G ↘ S)] in
 set_option backward.isDefEq.respectTransparency false in
@@ -730,7 +706,6 @@ theorem conjugate_realDifferential_eq_complexified {n : ℕ}
     simp [k, dualNumberBaseChange_apply]
   change _ = (T (u * p * u⁻¹)).val.map TrivSqZeroExt.snd
   rw [map_mul, map_mul, Units.val_mul, Units.val_mul, hu, hui, map_snd_mul_constant_matrices, hps]
-
 
 end Langlands.RealCoveringGroups
 

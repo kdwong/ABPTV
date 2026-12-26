@@ -1,17 +1,149 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactLieComplexification
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPhaseWeylAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCZeroPhaseMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixRootSystem
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPhaseWeylAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCActualCompactLieComplexification
 
 /-! # Phase weights for the prescribed type C root family -/
 
 noncomputable section
 
+namespace Langlands.RealCoveringGroups
+
+section
+
+open Matrix
+open scoped Matrix Matrix.Norms.Operator Manifold ContDiff TensorProduct
+
+attribute [local instance] LieRing.ofAssociativeRing
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace ↥(symplecticOrthogonalSubgroup ι)]
+  [ChartedSpace H ↥(symplecticOrthogonalSubgroup ι)]
+  [LieGroup I ∞ ↥(symplecticOrthogonalSubgroup ι)] [T2Space ↥(symplecticOrthogonalSubgroup ι)]
+
+local notation "KC" => symplecticOrthogonalSubgroup ι
+local notation "R" => Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ
+local notation "B" => Matrix ι ι ℂ
+local notation "Q" => (typeCConjugateComplexMatrix (ι := ι))
+local notation "β" => (typeCCompactCoordinatePhase (ι := ι))
+
+
+omit [I.Boundaryless] [T2Space ↥(symplecticOrthogonalSubgroup ι)] in
+private theorem conjugateComplexLieDifferential_of_exp
+    (D : GroupLieAlgebra I KC →ₗ⁅ℝ⁆ B)
+    (hcurve : ∀ (η : ℝ → KC) (_hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ η) (h₀ : η 0 = 1)
+      (i j : ι), HasDerivAt (fun t ↦ Q (η t) i j) (D (rootCompactGenerator η h₀) i j) 0)
+    (η : ℝ → KC) (hs : ContMDiff 𝓘(ℝ, ℝ) I ∞ η) (h₀ : η 0 = 1)
+    (X : R) (hexp : ∀ t, (η t).val.val = NormedSpace.exp (t • X)) (i j : ι) :
+    D (rootCompactGenerator η h₀) i j = (X (.inl i) (.inl j) : ℂ) -
+      Complex.I * (X (.inr i) (.inl j) : ℂ) := by
+  let M (t : ℝ) : R := NormedSpace.exp (t • X)
+  let : CompleteSpace R := FiniteDimensional.complete ℝ _
+  have hM := hasDerivAt_exp_smul_const X (0 : ℝ)
+  rw [zero_smul, NormedSpace.exp_zero, one_mul] at hM
+  have hd (p q : ι ⊕ ι) : HasDerivAt (fun t ↦ ((M t p q : ℝ) : ℂ)) (X p q : ℂ) 0 := by
+    let F : R →L[ℝ] ℂ := Complex.ofRealCLM.comp (Matrix.entryLinearMap ℝ ℝ p q).toContinuousLinearMap
+    exact F.hasFDerivAt.comp_hasDerivAt 0 hM
+  let F : ℂ →L[ℝ] ℂ := ((ContinuousLinearMap.lsmul ℂ ℂ) Complex.I).restrictScalars ℝ
+  have h₂ : HasDerivAt (fun t ↦ Complex.I * (M t (.inr i) (.inl j) : ℂ))
+      (Complex.I * (X (.inr i) (.inl j) : ℂ)) 0 :=
+    F.hasFDerivAt.comp_hasDerivAt 0 (hd (.inr i) (.inl j))
+  have h := (hd (.inl i) (.inl j)).sub h₂
+  have hη := hcurve η hs h₀ i j
+  simp_rw [typeCConjugateComplexMatrix_entry, hexp] at hη
+  exact hη.unique h
+
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 2300000 in
+/-- With smooth real entries and smooth coordinate long and short difference
+curves, the actual complexified compact Lie algebra identifies with matrices
+and each imaginary phase tangent corresponds to its diagonal matrix unit.
+
+Blueprint: unitary_shimura.type_c_phase_highest_weights
+-/
+theorem exists_typeC_actualCompactLieComplexification
+    (hEntry : ∀ p q, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val p q))
+    (hs : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (β i))
+    (α : ∀ i j : ι, i ≠ j → ℝ → KC)
+    (hsα : ∀ i j hij, ContMDiff 𝓘(ℝ, ℝ) I ∞ (α i j hij))
+    (h0α : ∀ i j hij, α i j hij 0 = 1)
+    (hα : ∀ i j hij t, (α i j hij t).val =
+      symplecticBlockInclusion (symplecticPairEquiv i j hij) (symplecticPlaneRotation t)) :
+    ∃ e : (ℂ ⊗[ℝ] GroupLieAlgebra I KC) ≃ₗ⁅ℂ⁆ B, ∀ i,
+      e (Complex.I ⊗ₜ[ℝ] rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) =
+        Matrix.single i i 1 := by
+  obtain ⟨D, hDi, hD⟩ := exists_typeC_conjugateComplexLieDifferential hEntry
+  refine exists_complexificationEquiv_of_skewHermitian_matrix_generators D hDi
+    (typeC_conjugateComplexLieDifferential_skewHermitian D hD)
+    (fun i ↦ rootCompactGenerator (β i) (typeCCompactCoordinatePhase_zero i)) ?_ ?_ ?_
+  · intro i
+    let X : R := symplecticMatrixRootVector (.inl i) (.inr i) -
+      symplecticMatrixRootVector (.inr i) (.inl i)
+    have hexp (t : ℝ) : (β i t).val.val = NormedSpace.exp (t • (-X)) := by
+      change (symplecticCoordinateRotations (Multiplicative.ofAdd (Pi.single i t)) : R) = _
+      simpa only [X, neg_neg, smul_neg, neg_smul] using symplecticCoordinateRotation_single_eq_exp i (-t)
+    ext p q
+    rw [conjugateComplexLieDifferential_of_exp D hD (β i) (hs i)
+      (typeCCompactCoordinatePhase_zero i) (-X) hexp, show X = _ from
+        symplecticMatrixRootVector_long_difference i]
+    simp [Matrix.single_apply, Matrix.smul_apply, smul_eq_mul, apply_ite]
+  · intro i j hij
+    let X : R := symplecticMatrixRootVector (.inl i) (.inl j) -
+      symplecticMatrixRootVector (.inl j) (.inl i)
+    have hexp (t : ℝ) : (α i j hij t).val.val = NormedSpace.exp (t • X) := by
+      rw [hα]
+      simpa only [X, symplecticPairEquiv_zero, symplecticPairEquiv_one] using
+        symplecticPlaneRotation_eq_exp (symplecticPairEquiv i j hij) t
+    refine ⟨rootCompactGenerator (α i j hij) (h0α i j hij), ?_⟩
+    ext p q
+    rw [conjugateComplexLieDifferential_of_exp D hD _ (hsα i j hij) _ X hexp]
+    simp [X, symplecticMatrixRootVector, Matrix.single_apply]
+    split_ifs <;> simp
+  · intro i j hij
+    let e := symplecticPairEquiv i j hij
+    let a : Fin 2 → ℝ := ![Real.pi / 2, 0]
+    let u := β i (Real.pi / 2)
+    have hu : u.val = symplecticBlockInclusion e (symplecticCoordinateRotations (Multiplicative.ofAdd a)) := by
+      change symplecticCoordinateRotations (Multiplicative.ofAdd (Pi.single i (Real.pi / 2))) = _
+      rw [symplecticBlockInclusion_coordinateRotations]
+      congr 2
+      funext x
+      obtain ⟨x, rfl⟩ := e.surjective x
+      simp only [Function.comp_apply, Equiv.symm_apply_apply]
+      rcases x with k | k
+      · fin_cases k <;> simp [e, a, hij.symm]
+      · have hne : e (.inr k) ≠ i := fun h ↦ Sum.inr_ne_inl
+          (e.injective (h.trans (symplecticPairEquiv_zero i j hij).symm))
+        simp [hne]
+    let γ (t : ℝ) : KC := u * α i j hij (-t) * u⁻¹
+    have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
+      (contMDiff_const.mul ((hsα i j hij).comp contDiff_neg.contMDiff)).mul contMDiff_const
+    have hγ0 : γ 0 = 1 := by simp [γ, h0α i j hij]
+    let X : R := symplecticMatrixRootVector (.inr i) (.inl j) -
+      symplecticMatrixRootVector (.inl j) (.inr i)
+    have hexp (t : ℝ) : (γ t).val.val = NormedSpace.exp (t • (-X)) := by
+      have hg : (γ t).val = symplecticBlockInclusion e (symplecticPlaneRotationPlus (-t)) := by
+        change u.val * (α i j hij (-t)).val * u.val⁻¹ = _
+        rw [hu, hα]
+        simp only [symplecticPlaneRotationPlus, map_mul, map_inv]
+        rfl
+      rw [hg]
+      simpa only [X, e, symplecticPairEquiv_zero, symplecticPairEquiv_one, smul_neg, neg_smul] using
+        symplecticPlaneRotationPlus_eq_exp e (-t)
+    refine ⟨rootCompactGenerator γ hγ0, ?_⟩
+    ext p q
+    rw [conjugateComplexLieDifferential_of_exp D hD γ hγ hγ0 (-X) hexp,
+      show X = _ from symplecticMatrixRootVector_sum_difference i j hij]
+    simp [Matrix.single_apply, Matrix.smul_apply, smul_eq_mul, mul_add]
+    split_ifs <;> simp
+
+end
+
 open Matrix LieAlgebra LieModule Module
 open scoped Matrix Matrix.Norms.Operator Manifold ContDiff BigOperators
-
-namespace Langlands.RealCoveringGroups
 
 variable {n : ℕ}
 local notation "J" => Fin n
@@ -37,9 +169,7 @@ variable {EG HG G EK HK K EC HC : Type*} [NormedAddCommGroup EG] [NormedSpace �
 
 local notation "𝔤" => GroupLieAlgebra IG G
 
-local instance : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2900000 in
@@ -75,8 +205,8 @@ theorem exists_typeC_metaplectic_coordinate_curves (b : K →* G) (d : 𝔤 ≃�
     rw [hroots]
     exact Or.inr ⟨i, j, hij, 1, -1, Or.inl rfl, Or.inr rfl, by simp [sub_eq_add_neg]⟩
   have hexp (α : a.root) (p q : J ⊕ J) (hpq : p ≠ q) (hα : ∀ H : a, α.1 H =
-        symplecticDiagonalCoordinate (fun i ↦ (d H : R) (.inl i) (.inl i)) p -
-        symplecticDiagonalCoordinate (fun i ↦ (d H : R) (.inl i) (.inl i)) q) :=
+        signedDiagonalCoordinate (fun i ↦ (d H : R) (.inl i) (.inl i)) p -
+        signedDiagonalCoordinate (fun i ↦ (d H : R) (.inl i) (.inl i)) q) :=
     typeCPrescribedRootRotation_eq_exp_at_positions_of_matrix_exponential b d a (fun H hH ↦ (hd H).mp hH)
       θ hθ hθi hneg α (φ α) (hφ α) (η α) (hη α) p q hpq hα
   have hb (i : J) : ∃ α, η α = typeCCompactCoordinatePhase i ∨
@@ -119,7 +249,6 @@ theorem exists_typeC_metaplectic_coordinate_curves (b : K →* G) (d : 𝔤 ≃�
         · funext t; simp
     choose c hc0 hc hcM hcr using ha
     exact ⟨c, hc0, hc, hcM, hcr⟩
-
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
@@ -186,87 +315,6 @@ theorem exists_typeC_phaseCurves_of_prescribed_level_two_of_matrix_exponential
     c, hc0, hcs, hc, fun i j hij ↦ hbound _ (hc0 i j hij) (hshort i j hij)⟩
 
 set_option backward.isDefEq.respectTransparency false in
-omit [LieGroup IC ∞ ↥(symplecticOrthogonalSubgroup (Fin n))] in
-/-- The prescribed type C root family supplies smooth coordinate phases and
-short difference rotations satisfying the level-two bounds.
-
-Blueprint: unitary_shimura.type_c_spherical_phase_weights
--/
-theorem exists_typeC_phaseCurves_of_prescribed_level_two
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : R) =
-      NormedSpace.exp (t • (d X : R)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H : 𝔤, H ∈ a ↔ (d H : R).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC) (hη : ∀ α t, (η α t).val = e (b (γ α t)))
-    (hs : ∀ α, ContMDiff 𝓘(ℝ, ℝ) IC ∞ (η α)) (h0 : ∀ α, η α 0 = 1)
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ KC V)
-    (hρ : IsSmoothFiniteRepresentation (I := IC) hV ρ)
-    (hl : HasRepresentationLevelAtMost hV ρ hρ
-      (fun α ↦ rootCompactGenerator (I := IC) (η α) (h0 α)) 2) :
-    (∀ i : J, ContMDiff 𝓘(ℝ, ℝ) IC ∞ (typeCCompactCoordinatePhase i)) ∧
-    (∀ (i : J) z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (typeCCompactCoordinatePhase i)
-        (typeCCompactCoordinatePhase_zero i))).HasEigenvalue z → ‖z‖ ≤ 2) ∧
-    ∃ c : ∀ i j : J, i ≠ j → ℝ → KC,
-      ∃ hc0 : ∀ i j hij, c i j hij 0 = 1,
-        (∀ i j hij, ContMDiff 𝓘(ℝ, ℝ) IC ∞ (c i j hij)) ∧
-        (∀ i j hij t, (c i j hij t).val =
-          symplecticBlockInclusion (symplecticPairEquiv i j hij) (symplecticPlaneRotation t)) ∧
-        ∀ i j hij z, (imaginaryFiniteRepresentationDifferential hV ρ hρ
-          (rootCompactGenerator (c i j hij) (hc0 i j hij))).HasEigenvalue z → ‖z‖ ≤ 2 := by
-  apply exists_typeC_phaseCurves_of_prescribed_level_two_of_matrix_exponential
-    b d a hd θ hθ hθi hneg φ hφ η ?_ hs h0 hV ρ hρ hl
-  intro α t
-  rw [hη]
-  exact typeCPrescribedRootRotation_matrix_exponential b (hφ α).1 e d hde (φ α) (γ α) (hr α) t
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2800000 in
-/-- The diagonal compact Cartan fixed space for the prescribed type C root family
-has only the joint phase weights with entries in $\{-2,0,2\}$ and differences
-of absolute value at most two.
-
-Blueprint: unitary_shimura.type_c_spherical_phase_weights
--/
-theorem typeC_prescribed_spherical_fixed_eq_iSup_phaseWeights_of_level_two
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : R) =
-      NormedSpace.exp (t • (d X : R)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hd : ∀ H : 𝔤, H ∈ a ↔ (d H : R).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K)
-    (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC) (hη : ∀ α t, (η α t).val = e (b (γ α t)))
-    (hs : ∀ α, ContMDiff 𝓘(ℝ, ℝ) IC ∞ (η α)) (h0 : ∀ α, η α 0 = 1)
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ KC V)
-    (hρ : IsSmoothFiniteRepresentation (I := IC) hV ρ)
-    (hl : HasRepresentationLevelAtMost hV ρ hρ
-      (fun α ↦ rootCompactGenerator (I := IC) (η α) (h0 α)) 2) :
-    let M := A ⊓ KC
-    let ρM := ρ.comp (Subgroup.inclusion (inf_le_right : M ≤ KC))
-    let D (i : J) := finiteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (typeCCompactCoordinatePhase i) (typeCCompactCoordinatePhase_zero i))
-    Representation.invariants ρM =
-      ⨆ m : {m : J → ℤ // (∀ i, m i = -2 ∨ m i = 0 ∨ m i = 2) ∧ ∀ i j, |m i - m j| ≤ 2},
-        ⨅ i, (D i).eigenspace (-Complex.I * (m.val i : ℂ)) := by
-  obtain ⟨hbs, hbl, c, hc0, hcs, hc, hcl⟩ :=
-    exists_typeC_phaseCurves_of_prescribed_level_two b e d hde a hd θ hθ hθi hneg φ hφ γ hr η hη hs h0 hV ρ hρ hl
-  exact typeC_spherical_fixed_eq_iSup_phaseWeights_of_level_two hV ρ hρ hbs hbl c hcs hc0 hc hcl
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3000000 in
 /-- For the prescribed type C root family, every irreducible smooth
 level-two compact representation with a nonzero spherical fixed space
@@ -305,7 +353,6 @@ theorem typeC_prescribed_sphericalMultiplicity_irreducible_of_matrix_exponential
   obtain ⟨f, hf⟩ := exists_typeC_actualCompactLieComplexification hEntry hbs c hcs hc0 hc
   exact typeC_sphericalMultiplicity_irreducible_of_spherical_phase_bounds
     hEntry hV ρ hρ f hf hbs hbl c hcs hc0 hc hcl hfixed
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- For the prescribed type C root family, every irreducible smooth

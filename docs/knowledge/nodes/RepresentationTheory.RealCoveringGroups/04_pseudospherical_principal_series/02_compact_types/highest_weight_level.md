@@ -187,7 +187,7 @@ the private Cartan-bracket lemma has its original type and universe. Both
 completed declarations depend only on `propext`, `Classical.choice` and
 `Quot.sound`. The exact accepted source and object were integrated on
 2026-11-10. The fixed 193-declaration source-acceptance cohort is complete.
-This is distinct from the unfinished local-isomorphism work in Lemma 4.20.
+This is distinct from the unfinished local-isomorphism work in [Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3).
 
 The verification record is
 `docs/knowledge/reviews/highest_weight_level_verified_2026-11-10.md`.

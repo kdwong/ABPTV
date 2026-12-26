@@ -2,12 +2,9 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStruc
 import LanglandsLean.AlgebraicGeometry.RealPointsProduct
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.EtaleCentralIsogeny
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosure
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicHomEtale
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
-import LieGroups.GraphIntegration
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # The algebraic closure of the connected Lie graph -/
 
@@ -26,15 +23,8 @@ local notation "RP" G:arg => (S ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-abbrev graphClosureOver := fun G ↦ @RealGroupPoints.over G
-abbrev graphClosureGrp := fun G ↦ @RealGroupPoints.groupObject G
-abbrev graphClosureTopology := fun G ↦ @RealGroupPoints.topology G
-abbrev graphClosureSmooth := fun G ↦ @RealGroupPoints.smooth G
-abbrev graphClosureCharts := fun G ↦ @RealGroupPoints.charts G
-abbrev graphClosureLieGroup := fun G ↦ @RealGroupPoints.lieGroup G
-attribute [local instance] graphClosureOver graphClosureGrp graphClosureTopology graphClosureSmooth
-  graphClosureCharts graphClosureLieGroup
-
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted originalCompactComponentsLieGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3200000 in
@@ -142,20 +132,6 @@ theorem exists_algebraicAdjointGraphClosure (G H : Grp (Over (Spec R)))
       (map_zero ((Scheme.ΓSpecIso R).hom.hom.comp q.left.appTop.hom)))
   exact (hc (q ≫ i.hom.hom)).symm.trans hev
 
-private def algebraicGraphPointHom {Q G : Grp (Over (Spec R))} (f : Q ⟶ G) :
-    RP Q →* RP G :=
-  ((yonedaGrp.map f).app (op S)).hom
-
-private theorem contMDiff_algebraicGraphPointHom {Q G : Grp (Over (Spec R))}
-    [IsAffine Q.X.left] [IsAffine G.X.left] [Smooth Q.X.hom] [Smooth G.X.hom]
-    (f : Q ⟶ G) : ContMDiff (Chart Q) (Chart G) ∞ (algebraicGraphPointHom f) := by
-  let g := f.hom.hom.left
-  let : g.IsOver (Spec R) := ⟨Over.w f.hom.hom⟩
-  let : IsMonHom (g.asOver (Spec R)) := by
-    change IsMonHom f.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap Q.X.left g
-
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in
 /-- The algebraic Lie graph of an isomorphism with centerless target has
@@ -185,13 +161,13 @@ theorem exists_algebraicGraphClosure_bijective_differentials (G H : Grp (Over (S
   let _ := hQa
   let _ := hQs
   let : T2Space (RP Q) := realPoints_t2Space Q.X.left
-  let p₁ := algebraicGraphPointHom (i ≫ fst G H)
-  let p₂ := algebraicGraphPointHom (i ≫ snd G H)
+  let p₁ := realGroupHom (i ≫ fst G H)
+  let p₂ := realGroupHom (i ≫ snd G H)
   let d₁ := homLieDifferential (I := Chart Q) (J := Chart G) p₁
   let d₂ := homLieDifferential (I := Chart Q) (J := Chart H) p₂
   change Function.Bijective d₁ ∧ Function.Bijective d₂ ∧ ∀ X, d₂ X = e (d₁ X)
-  have hp₁ := contMDiff_algebraicGraphPointHom (i ≫ fst G H)
-  have hp₂ := contMDiff_algebraicGraphPointHom (i ≫ snd G H)
+  have hp₁ := realGroupHom_smooth (i ≫ fst G H)
+  have hp₂ := realGroupHom_smooth (i ≫ snd G H)
   let : IsAffineHom (G.X.left ↘ Spec R) := isAffineHom_of_isAffine _
   let : IsAffineHom (H.X.left ↘ Spec R) := isAffineHom_of_isAffine _
   let : IsAffineHom (Q.X.left ↘ Spec R) := isAffineHom_of_isAffine _
@@ -258,34 +234,13 @@ private theorem etale_of_bijective_algebraicGraphPointDifferential {Q G : Grp (O
     [IsAffine Q.X.left] [IsAffine G.X.left] [Smooth Q.X.hom] [Smooth G.X.hom]
     (f : Q ⟶ G)
     (hf : Function.Bijective (homLieDifferential (I := Chart Q) (J := Chart G)
-      (algebraicGraphPointHom f))) : Etale f.hom.hom.left := by
+      (realGroupHom f))) : Etale f.hom.hom.left := by
   let g := f.hom.hom.left
   let : g.IsOver (Spec R) := ⟨Over.w f.hom.hom⟩
   let : IsMonHom (g.asOver (Spec R)) := by
     change IsMonHom f.hom.hom
     infer_instance
   exact etale_of_bijective_mfderiv_realPointsMap_one g hf
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The projections of the algebraic Lie graph onto the original smooth
-affine groups are étale.
-
-Blueprint: unitary_shimura.algebraic_adjoint_graph
--/
-theorem exists_algebraicGraphClosure_etale_projections (G H : Grp (Over (Spec R)))
-    [IsAffine G.X.left] [IsAffine H.X.left] [Smooth G.X.hom] [Smooth H.X.hom]
-    (e : Tangent G ≃ₗ⁅ℝ⁆ Tangent H) (hcen : LieAlgebra.center ℝ (Tangent H) = ⊥) :
-    ∃ (Q : Grp (Over (Spec R))) (i : Q ⟶ G ⊗ H),
-      IsAffine Q.X.left ∧ Smooth Q.X.hom ∧
-      IsClosedImmersion i.hom.hom.left ∧ GeometricallyConnected Q.X.hom ∧
-      Etale (i ≫ fst G H).hom.hom.left ∧ Etale (i ≫ snd G H).hom.hom.left := by
-  obtain ⟨Q, i, hQa, hQs, hi, hQc, h₁, h₂, _⟩ :=
-    exists_algebraicGraphClosure_bijective_differentials G H e hcen
-  let _ := hQa
-  let _ := hQs
-  exact ⟨Q, i, hQa, hQs, hi, hQc,
-    etale_of_bijective_algebraicGraphPointDifferential (i ≫ fst G H) h₁,
-    etale_of_bijective_algebraicGraphPointDifferential (i ≫ snd G H) h₂⟩
 
 section CentralIsogenies
 
@@ -294,11 +249,6 @@ open Langlands.ReductiveGroups
 local instance graphClosureConnected (Q : Grp (Over (Spec R)))
     [h : GeometricallyConnected Q.X.hom] :
     GeometricallyConnected (Q.X.left ↘ Spec R) := h
-
-local instance graphClosureAlgebraicGroup (Q : Grp (Over (Spec R)))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] : IsAlgebraicGroup Q.X.left (Spec R) := by
-  let : IsAffineHom (Q.X.left ↘ Spec R) := isAffineHom_of_isAffine _
-  infer_instance
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in

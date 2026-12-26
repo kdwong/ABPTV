@@ -1,9 +1,6 @@
 import TauCeti.Algebra.Lie.Sl2.Spectrum
 import Mathlib.Algebra.Lie.Weights.RootSystem
-import Mathlib.LinearAlgebra.Eigenspace.Pi
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-import Mathlib.FieldTheory.Separable
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 

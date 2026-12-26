@@ -25,7 +25,6 @@ lean:
   - Langlands.RealCoveringGroups.hasDistinguishedTypeSubquotient_of_finrank_eq_one
   - Langlands.RealCoveringGroups.nonempty_linearEquiv_of_distinguished_type_subquotient
   - Langlands.RealCoveringGroups.exists_jointAction_simpleSubquotient_of_intertwiners
-  - Langlands.RealCoveringGroups.nonempty_linearEquiv_distinguished_subquotients_of_intertwiner
   - Langlands.RealCoveringGroups.HasDistinguishedTypeSubquotient.numerator
   - Langlands.RealCoveringGroups.HasDistinguishedTypeSubquotient.denominator
   - Langlands.RealCoveringGroups.HasDistinguishedTypeSubquotient.constituent
@@ -145,3 +144,4 @@ is isomorphic to it. `distinguishedJointConstituent` specializes this same quoti
 the original joint compact/Lie action algebra. This is conditional selection, not a
 proof of the original geometric existence obligations in [[result:5.5]].
 
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DistinguishedSubquotientEquivalence.lean#L85) includes supplementary proofs for this entry.

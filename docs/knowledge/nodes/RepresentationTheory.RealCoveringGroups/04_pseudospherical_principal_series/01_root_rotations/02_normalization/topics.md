@@ -2,7 +2,7 @@
 
 [Section 4 overview](../../topics.md)
 
-Results supported here: [Root homomorphisms and the algebraic coroot identity](algebraic_root_homomorphisms.md), [Compact root rotations and sign uniqueness](../05_compact_rotations/compact_root_rotation_construction.md).
+Results supported here: [Root homomorphisms and the algebraic coroot identity](algebraic_root_homomorphisms.md), [Compact root rotations and sign uniqueness](../05_compact_rotations/compact_root_rotation_construction.md) (proof in the earlier edition).
 
 Assume the Lie Cartan, root correspondence, and Cartan-form properties in A1.1. The semisimple result is the lemma used inside the derived Lie algebra; the ambient-Cartan result is its reductive application. The latter is the result used in the main proof. It yields the canonical Lie coroot. Comparison A1.2 identifies that coroot with the differential of the original algebraic coroot.
 

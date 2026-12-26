@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalClassBijections
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricGenuineInducingData
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedCoverCenter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedGlobalCentralCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCentralCharacterTransfer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalCentralCharactersForFamily
@@ -22,7 +21,7 @@ attribute [local instance] originalCompactComponentsOver originalCompactComponen
   originalCompactComponentsSmooth originalCompactComponentsTopology originalCompactComponentsCharted
   originalCompactComponentsLieGroup originalCompactComponentsRegularity originalCompactComponentsT2
   originalCompactComponentsFinite originalCompactComponentsAlgClosure
-attribute [local instance] classFDRepRealModule classFDRepScalarTower classFDRepNorm
+attribute [local instance] fdRepModuleReal fdRepScalarTower classFDRepNorm
   classFDRepComplexNormedSpace classFDRepRealNormedSpace
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -53,6 +52,7 @@ def HasOriginalPseudosphericalClassBijections
     (C : RealCoveringGroup.AlgebraicDoubleCover G Ghat) (B K M : Subgroup G)
     [ChartedSpace EK (C.preimage K)] [LieGroup 𝓘(ℝ, EK) ∞ (C.preimage K)]
     [CompactSpace (C.preimage K)] (hMK : C.preimage M ≤ C.preimage K)
+    (L : ComplexifiedPair (IG := 𝓘(ℝ, Ehat)) (IC := 𝓘(ℝ, EK)) (C.preimage K).subtype)
     (QK : ObjectProperty (FDRep ℂ (C.preimage K))) (D : ObjectProperty (FDRep ℂ (C.preimage M)))
     (m : C.preimage B →* C.preimage M) (logA : C.preimage B →* Multiplicative A)
     (roots : Finset (A →ₗ[ℝ] ℝ)) : Prop :=
@@ -72,12 +72,12 @@ def HasOriginalPseudosphericalClassBijections
     (∀ a₀ : QK.FullSubcategory, ∃ hd : D (res.obj a₀.obj),
       r (Quotient.mk _ a₀) = Quotient.mk _ ⟨res.obj a₀.obj, hd⟩) ∧
     ∀ ν : A →ₗ[ℝ] ℂ,
-      let JProp : JointRepresentation.{u} Khat g → Prop :=
-        genuineHarishChandraRepresentationsContainingCompactType C K EK QK (χ ν)
+      let JProp : JointRepresentation.{u} L.K g → Prop :=
+        genuineHarishChandraRepresentationsContainingCompactType C K L.pair L.r QK (χ ν)
       ∃ e : Quotient (isIsomorphicSetoid QK.FullSubcategory) ≃
           JointRepresentation.IsomorphismClasses JProp,
         (∀ (a₀ : QK.FullSubcategory) (X : {X // JProp X}),
-          e (Quotient.mk _ a₀) = Quotient.mk _ X ↔ X.1.ContainsCompactType a₀.obj) ∧
+          e (Quotient.mk _ a₀) = Quotient.mk _ X ↔ (X.1.restrictGroup L.r).ContainsCompactType a₀.obj) ∧
         (∀ d₀ : D.FullSubcategory,
           ∃ (mu : Representation ℂ Khat d₀.obj) (hmu : QK (FDRep.of mu)),
             mu.comp (Subgroup.inclusion hMK) = d₀.obj.ρ ∧
@@ -86,9 +86,10 @@ def HasOriginalPseudosphericalClassBijections
             let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
             let d := normalizedPrincipalSeriesLieAction 𝓘(ℝ, Ehat) Qhat Khat m logA d₀.obj.ρ roots ν
             ∃ (hJ : HasDistinguishedJointTypeSubquotient (W := P.toSubmodule) mu P.toRepresentation d)
-              (hJP : JProp (distinguishedJointRepresentation (V := P.toSubmodule) hJ)),
+              (X : JointRepresentation.{u} L.K g) (hJP : JProp X),
+              X.restrictGroup L.r = distinguishedJointRepresentation (V := P.toSubmodule) hJ ∧
               (r.symm.trans e) (Quotient.mk _ d₀) =
-                Quotient.mk _ ⟨distinguishedJointRepresentation (V := P.toSubmodule) hJ, hJP⟩) ∧
+                Quotient.mk _ ⟨X, hJP⟩) ∧
         (HasNonexceptionalPseudosphericalCenter G →
         ∃ (eM : Quotient (isIsomorphicSetoid D.FullSubcategory) ≃ ZGen),
           (∀ (d₀ : D.FullSubcategory) (z : Subgroup.center Ghat) (v : d₀.obj),
@@ -100,7 +101,7 @@ def HasOriginalPseudosphericalClassBijections
               a₀.obj.ρ (Subgroup.inclusion (hZ.trans hMK) z) v =
                 ((eKZ (Quotient.mk _ a₀)).1 z : ℂ) • v) ∧
             ∀ (X : {X // JProp X}) (z : Subgroup.center Ghat) (v : X.1.V),
-              X.1.compactAction (Subgroup.inclusion (hZ.trans hMK) z) v =
+              X.1.compactAction (L.r (Subgroup.inclusion (hZ.trans hMK) z)) v =
                 ((eJZ (Quotient.mk _ X)).1 z : ℂ) • v)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -116,6 +117,7 @@ private theorem originalClassBijections_of_normalizedFamily
     (C : RealCoveringGroup.AlgebraicDoubleCover G Ghat) (B K M : Subgroup G)
     [ChartedSpace EK (C.preimage K)] [LieGroup 𝓘(ℝ, EK) ∞ (C.preimage K)]
     [CompactSpace (C.preimage K)] (hMK : C.preimage M ≤ C.preimage K)
+    (L : ComplexifiedPair (IG := 𝓘(ℝ, Ehat)) (IC := 𝓘(ℝ, EK)) (C.preimage K).subtype)
     (QK : ObjectProperty (FDRep ℂ (C.preimage K))) (D : ObjectProperty (FDRep ℂ (C.preimage M)))
     (m : C.preimage B →* C.preimage M) (logA : C.preimage B →* Multiplicative A)
     (roots : Finset (A →ₗ[ℝ] ℝ))
@@ -136,12 +138,12 @@ private theorem originalClassBijections_of_normalizedFamily
         (∀ a₀ : QK.FullSubcategory, ∃ hd : D (res.obj a₀.obj),
           r (Quotient.mk _ a₀) = Quotient.mk _ ⟨res.obj a₀.obj, hd⟩) ∧
         ∀ ν : A →ₗ[ℝ] ℂ,
-          let JProp : JointRepresentation.{u} Khat g → Prop :=
-            genuineHarishChandraRepresentationsContainingCompactType C K EK QK (χ ν)
+          let JProp : JointRepresentation.{u} L.K g → Prop :=
+            genuineHarishChandraRepresentationsContainingCompactType C K L.pair L.r QK (χ ν)
           ∃ e : Quotient (isIsomorphicSetoid QK.FullSubcategory) ≃
               JointRepresentation.IsomorphismClasses JProp,
             (∀ (a₀ : QK.FullSubcategory) (X : {X // JProp X}),
-              e (Quotient.mk _ a₀) = Quotient.mk _ X ↔ X.1.ContainsCompactType a₀.obj) ∧
+              e (Quotient.mk _ a₀) = Quotient.mk _ X ↔ (X.1.restrictGroup L.r).ContainsCompactType a₀.obj) ∧
             ∀ d₀ : D.FullSubcategory,
               ∃ (mu : Representation ℂ Khat d₀.obj) (hmu : QK (FDRep.of mu)),
                 mu.comp (Subgroup.inclusion hMK) = d₀.obj.ρ ∧
@@ -150,15 +152,16 @@ private theorem originalClassBijections_of_normalizedFamily
                 let : AddCommGroup P.toSubmodule := Submodule.addCommGroup (R := ℂ) P.toSubmodule
                 let d := normalizedPrincipalSeriesLieAction 𝓘(ℝ, Ehat) Qhat Khat m logA d₀.obj.ρ roots ν
                 ∃ (hJ : HasDistinguishedJointTypeSubquotient (W := P.toSubmodule) mu P.toRepresentation d)
-                  (hJP : JProp (distinguishedJointRepresentation (V := P.toSubmodule) hJ)),
+                  (X : JointRepresentation.{u} L.K g) (hJP : JProp X),
+                  X.restrictGroup L.r = distinguishedJointRepresentation (V := P.toSubmodule) hJ ∧
                   (r.symm.trans e) (Quotient.mk _ d₀) =
-                    Quotient.mk _ ⟨distinguishedJointRepresentation (V := P.toSubmodule) hJ, hJP⟩)
+                    Quotient.mk _ ⟨X, hJP⟩)
     (hInducing : HasNonexceptionalPseudosphericalCenter G →
       ∃ eM : Quotient (isIsomorphicSetoid D.FullSubcategory) ≃
           {χ : Subgroup.center Ghat →* ℂˣ | χ ⟨C.z, z_mem_center C⟩ = -1},
         ∀ (d₀ : D.FullSubcategory) (z : Subgroup.center Ghat) (v : d₀.obj),
           d₀.obj.ρ (Subgroup.inclusion hZ z) v = ((eM (Quotient.mk _ d₀)).1 z : ℂ) • v) :
-    HasOriginalPseudosphericalClassBijections (Ehat := Ehat) W EK C B K M hMK QK D m logA roots := by
+    HasOriginalPseudosphericalClassBijections (Ehat := Ehat) W EK C B K M hMK L QK D m logA roots := by
   unfold HasOriginalPseudosphericalClassBijections
   rcases hFamily with ⟨χ, r, horbit, hr, hClass⟩
   refine ⟨hZ, χ, r, horbit, hr, ?_⟩
@@ -170,11 +173,16 @@ private theorem originalClassBijections_of_normalizedFamily
   refine ⟨eM, hMχ, ?_⟩
   let ε : Subgroup.center Ghat := ⟨C.z, z_mem_center C⟩
   refine pseudospherical_centralCharacter_class_bijections (C.preimage K) (C.preimage M)
-    hMK hZ ε QK D JProp r e eM hr hMχ ?_
+    hMK hZ ε QK D L.r JProp r e eM hr hMχ ?_
   intro d₀
-  obtain ⟨mu, _, hres, _, hJ, hJP, hJclass⟩ := hChosen d₀
-  refine ⟨⟨distinguishedJointRepresentation hJ, hJP⟩, hJclass, ?_⟩
-  intro z v
+  obtain ⟨mu, _, hres, _, hJ, X, hJP, hx, hJclass⟩ := hChosen d₀
+  refine ⟨⟨X, hJP⟩, hJclass, ?_⟩
+  intro z
+  change ∀ v : (X.restrictGroup L.r).V,
+    (X.restrictGroup L.r).compactAction (Subgroup.inclusion (hZ.trans hMK) z) v =
+      ((eM (Quotient.mk _ d₀)).1 z : ℂ) • v
+  rw [hx]
+  intro v
   exact (normalized_distinguished_globalCentralCharacter (C.preimage B) (C.preimage K) (C.preimage M)
     hMB hMK hZ m logA d₀.obj.ρ roots ν hret hlogM mu hres (eM (Quotient.mk _ d₀)).1 (hMχ d₀) hJ z).2 v
 
@@ -262,9 +270,10 @@ def HasOriginalPseudosphericalClassBijectionsOnCartan
             let : MulAction (IsKilling.rootSystem a).weylGroup (Model A →ₗ[ℝ] ℂ) :=
               originalComplexInducingParameterAction a c₀
             let roots := originalPseudosphericalPositiveRoots a H c₀
+            ∀ L : ComplexifiedPair (IG := 𝓘(ℝ, Ehat)) (IC := 𝓘(ℝ, Fin nK → ℝ)) Khat.subtype,
             HasOriginalPseudosphericalClassBijections
               (Ehat := Ehat) (IsKilling.rootSystem a).weylGroup (Fin nK → ℝ)
-              C Q K M (Subgroup.comap_mono ((compactCartanIntersection_eq θ Q).le.trans inf_le_right))
+              C Q K M (Subgroup.comap_mono ((compactCartanIntersection_eq θ Q).le.trans inf_le_right)) L
               (genuinePseudosphericalCompactRepresentations hR)
               (genuinePseudosphericalCartanRepresentations hR) m logA roots
 
@@ -278,7 +287,7 @@ classes at a fixed normalized infinitesimal character. Outside the
 families excluded in corrected Lemma 5.1(1), the central-character maps
 on all three sets of classes are bijective.
 
-Blueprint: unitary_shimura.distinguished_factor, unitary_shimura.original_pseudospherical_class_bijections
+Blueprint: unitary_shimura.original_pseudospherical_class_bijections
 -/
 theorem exists_original_pseudospherical_class_bijections
     (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
@@ -374,10 +383,10 @@ theorem exists_original_pseudospherical_class_bijections
     ((compactCartanIntersection_eq θ Q).le.trans inf_le_right)
   let hMB : Mhat ≤ Qhat := Subgroup.comap_mono
     ((compactCartanIntersection_eq θ Q).le.trans inf_le_left)
-  exact originalClassBijections_of_normalizedFamily
-    (IsKilling.rootSystem a).weylGroup (Fin nK → ℝ) C Q K M hMK
+  exact fun L ↦ originalClassBijections_of_normalizedFamily
+    (IsKilling.rootSystem a).weylGroup (Fin nK → ℝ) C Q K M hMK L
     (genuinePseudosphericalCompactRepresentations hR) (genuinePseudosphericalCartanRepresentations hR)
-    m logA (originalPseudosphericalPositiveRoots a H c₀) hMB hZ hret hlogM hClasses
+    m logA (originalPseudosphericalPositiveRoots a H c₀) hMB hZ hret hlogM (hClasses L)
     (fun hExc ↦ exists_original_central_character_bijection_for_normalizedRootFamily
       G hG B hB ϑ hϑ θ hreal hc C hC.1 hExc hZ a hs hsi hneg φ rot hR)
 

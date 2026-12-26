@@ -10,13 +10,6 @@ uses:
 - tori.algebraic_tori
 - tori.torus_definition
 - tori.character_and_cocharacter_lattices
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.Duality
-  - LanglandsLean.AlgebraicGroups.Tori.Rank
-  declarations:
-  - Langlands.Tori.IsAnisotropicAlgebra
-  - Langlands.Tori.torusSplitRank_eq_zero_iff
 source:
   spans:
   - artifact: kaletha-prasad-bruhat-tits
@@ -26,7 +19,6 @@ source:
 verification:
   definition: accepted
   proof: not_applicable
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Are the character-side and cocharacter-side formulations both recorded, with their equivalence proved rather than assumed?"
@@ -73,3 +65,5 @@ Over a discretely valued Henselian field, anisotropy of \(T\) is
 further equivalent to boundedness of the group \(T(k)\); that
 equivalence belongs to the arithmetic stage of this topic and is
 recorded with the source span above.
+
+The earlier Lean edition contains the formalization in [`Duality.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Duality.lean#L142) and [`Rank.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Rank.lean#L69).

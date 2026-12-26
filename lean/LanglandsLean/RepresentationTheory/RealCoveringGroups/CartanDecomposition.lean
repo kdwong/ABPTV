@@ -1,8 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolution
-import Mathlib.Algebra.Lie.Subalgebra
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.Tactic.Module
 
 /-!
 # Eigenspaces of a real Lie algebra involution
@@ -110,41 +106,6 @@ theorem involution_eigenspaces_isCompl (ϑ : L ≃ₗ⁅ℝ⁆ L)
     exact Submodule.mem_sup.mpr ⟨_, half_add_mem_eigenspace ϑ hϑ x,
       _, half_sub_mem_eigenspace ϑ hϑ x, half_add_add_half_sub ϑ x⟩
 
-/-- Every vector has a unique expression as a sum of fixed and anti-fixed vectors.
-
-Blueprint: unitary_shimura.cartan_decomposition
--/
-theorem existsUnique_eigenspace_add (ϑ : L ≃ₗ⁅ℝ⁆ L)
-    (hϑ : Function.Involutive ϑ) (x : L) :
-    ∃! u : Module.End.eigenspace ϑ.toLinearMap 1 ×
-        Module.End.eigenspace ϑ.toLinearMap (-1),
-      (u.1 : L) + u.2 = x :=
-  Submodule.existsUnique_add_of_isCompl_prod (involution_eigenspaces_isCompl ϑ hϑ) x
-
-/-- The bracket of two fixed vectors is fixed.
-
-Blueprint: unitary_shimura.cartan_decomposition
--/
-theorem lie_mem_fixed_fixed (ϑ : L ≃ₗ⁅ℝ⁆ L) {x y : L}
-    (hx : x ∈ Module.End.eigenspace ϑ.toLinearMap 1)
-    (hy : y ∈ Module.End.eigenspace ϑ.toLinearMap 1) :
-    ⁅x, y⁆ ∈ Module.End.eigenspace ϑ.toLinearMap 1 :=
-  (fixedLieSubalgebra ϑ).lie_mem hx hy
-
-/-- The bracket of a fixed vector and an anti-fixed vector is anti-fixed.
-
-Blueprint: unitary_shimura.cartan_decomposition
--/
-theorem lie_mem_fixed_antifixed (ϑ : L ≃ₗ⁅ℝ⁆ L) {x y : L}
-    (hx : x ∈ Module.End.eigenspace ϑ.toLinearMap 1)
-    (hy : y ∈ Module.End.eigenspace ϑ.toLinearMap (-1)) :
-    ⁅x, y⁆ ∈ Module.End.eigenspace ϑ.toLinearMap (-1) := by
-  simp only [Module.End.mem_eigenspace_iff, one_smul, neg_one_smul] at hx hy ⊢
-  change ϑ x = x at hx
-  change ϑ y = -y at hy
-  change ϑ ⁅x, y⁆ = -⁅x, y⁆
-  rw [ϑ.map_lie, hx, hy, lie_neg]
-
 /-- The bracket of two anti-fixed vectors is fixed.
 
 Blueprint: unitary_shimura.cartan_decomposition
@@ -178,23 +139,6 @@ theorem lie_eq_zero_of_antifixed_subalgebra (a : LieSubalgebra ℝ L)
     simpa only [two_smul, neg_add_cancel] using
       congrArg (fun z : L ↦ z + ⁅(x : L), (y : L)⁆) (hfix.symm.trans hneg)
   exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
-
-/-- Fixed and anti-fixed vectors are orthogonal for the Killing form.
-
-Blueprint: unitary_shimura.cartan_decomposition
--/
-theorem killingForm_fixed_antifixed [FiniteDimensional ℝ L]
-    (ϑ : L ≃ₗ⁅ℝ⁆ L) {x y : L}
-    (hx : x ∈ Module.End.eigenspace ϑ.toLinearMap 1)
-    (hy : y ∈ Module.End.eigenspace ϑ.toLinearMap (-1)) :
-    killingForm ℝ L x y = 0 := by
-  simp only [Module.End.mem_eigenspace_iff, one_smul, neg_one_smul] at hx hy
-  change ϑ x = x at hx
-  change ϑ y = -y at hy
-  have h := LieAlgebra.killingForm_of_equiv_apply ϑ x y
-  change killingForm ℝ L (ϑ x) (ϑ y) = _ at h
-  rw [hx, hy, map_neg] at h
-  linarith
 
 /-- For a Cartan involution, the Killing form is negative on nonzero fixed vectors.
 

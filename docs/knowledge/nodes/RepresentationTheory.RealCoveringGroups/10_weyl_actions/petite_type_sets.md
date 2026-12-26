@@ -33,7 +33,6 @@ lean:
   - Langlands.RealCoveringGroups.weylTypeMk
   - Langlands.RealCoveringGroups.petiteWeylConstituents
   - Langlands.RealCoveringGroups.weylTypeMk_mem_petiteWeylConstituents_iff
-  - Langlands.RealCoveringGroups.weylOccurrence_iff_of_compactIso
   - Langlands.RealCoveringGroups.coveredPetiteCompactTypes
   - Langlands.RealCoveringGroups.coveredPetiteWeylConstituents
   - Langlands.RealCoveringGroups.compactMultiplicityRepresentationEquivCharacterTwist
@@ -120,3 +119,4 @@ kernel containing $K\cap G^\circ$. This subgroup is open because $G$
 is locally connected. Apply the preceding corollary to the compact
 extension. $\square$
 
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/10_weyl_actions/petite_type_sets.md) includes supplementary proofs for this entry.

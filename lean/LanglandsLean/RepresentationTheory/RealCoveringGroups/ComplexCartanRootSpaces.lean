@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CayleyCartanRoot
-import Mathlib.Algebra.Lie.TraceForm
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Root spaces under complexification of a real Cartan Lie algebra
@@ -362,31 +360,6 @@ theorem one_tmul_mem_complexified_rootSpace
   exact (mem_weightSpace _ _).mpr (IsKilling.lie_eq_smul_of_mem_rootSpace hX)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- If ordinary adjoint weights span over the reals, their scalar extensions
-span over the complex numbers. -/
-theorem iSup_complexified_weightSpace_eq_top
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra]
-    {ι : Type*} (χ : ι → a → ℝ)
-    (hspan : ⨆ i, (weightSpace L (χ i)).toSubmodule = ⊤) :
-    ⨆ i, (weightSpace (ℂ ⊗[ℝ] L) (complexifiedRootFunctional a (χ i))).toSubmodule = ⊤ := by
-  let W : Submodule ℂ (ℂ ⊗[ℝ] L) :=
-    ⨆ i, (weightSpace (ℂ ⊗[ℝ] L) (complexifiedRootFunctional a (χ i))).toSubmodule
-  let J := TensorProduct.mk ℝ ℂ L 1
-  have hJ : (⊤ : Submodule ℝ L) ≤ (W.restrictScalars ℝ).comap J := by
-    rw [← hspan]
-    apply iSup_le
-    intro i x hx
-    exact Submodule.mem_iSup_of_mem i (one_tmul_mem_complexified_weightSpace a (χ i) hx)
-  suffices h : ∀ x, x ∈ W from top_unique fun x _ ↦ h x
-  intro x
-  induction x using TensorProduct.induction_on with
-  | zero => exact W.zero_mem
-  | tmul s x =>
-    rw [TensorProduct.tmul_eq_smul_one_tmul]
-    exact W.smul_mem s (hJ (Submodule.mem_top : x ∈ (⊤ : Submodule ℝ L)))
-  | add x y hx hy => exact W.add_mem hx hy
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Every complex root is the extension of a real root if the real adjoint
 root spaces are ordinary weight spaces. -/
 theorem exists_real_root_of_complexified_root_of_rootSpace_eq_weightSpace
@@ -561,57 +534,6 @@ theorem exists_complexified_root_of_sl2Triple
   have hc : j H = ((IsKilling.coroot β.1 : b) : ℂ ⊗[ℝ] L) :=
     ht'.h_eq_coroot hβ₀ hx hy
   exact ⟨β, hq, hx, hy, hc.symm, hc ▸ ht'⟩
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1400000 in
-/-- After the Cayley transform at a normalized real split root, the
-canonical coroot of the transported root is the imaginary multiple of
-the original compact generator. The root is imaginary and noncompact
-for the complex-linear extension of the Cartan involution.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem exists_noncompact_imaginaryCoroot_of_real_cayley
-    [FiniteDimensional ℝ L] [IsKilling ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    (α : a.root) (X Y : L)
-    (hX : X ∈ rootSpace a (α.1 : a → ℝ))
-    (hY : Y ∈ rootSpace a (-(α.1 : a → ℝ)))
-    (ht : IsSl2Triple ((IsKilling.coroot α.1 : a) : L) X Y)
-    (θ : L ≃ₗ⁅ℝ⁆ L) (ha : ∀ v : a, θ (v : L) = -(v : L))
-    (hθX : θ X = -Y) (hθY : θ Y = -X) :
-    letI : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
-    ∃ c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L),
-      let b := (complexifiedLieSubalgebra a).map c.toLieHom
-      ∃ hb : b.IsCartanSubalgebra, letI := hb
-        ∃ β : b.root,
-          (∀ v : a, ∀ hv : (1 : ℂ) ⊗ₜ[ℝ] (v : L) ∈ complexifiedLieSubalgebra a,
-            β.1 ((complexifiedLieSubalgebra a).equivMapOfInjective
-              (f := c.toLieHom) c.injective ⟨_, hv⟩) = (α.1 v : ℂ)) ∧
-          ((IsKilling.coroot β.1 : b) : ℂ ⊗[ℝ] L) = Complex.I ⊗ₜ[ℝ] (X - Y) ∧
-          (∀ z : b, ∃ z' : b, complexificationLieEquiv θ (z : ℂ ⊗[ℝ] L) =
-            (z' : ℂ ⊗[ℝ] L) ∧ β.1 z' = β.1 z) ∧
-          (∀ z ∈ rootSpace b (β.1 : b → ℂ), complexificationLieEquiv θ z = -z) := by
-  let aC := complexifiedLieSubalgebra a
-  let haC : aC.IsCartanSubalgebra := isCartanSubalgebra_complexifiedLieSubalgebra a
-  let hK : IsKilling ℂ (ℂ ⊗[ℝ] L) := isKilling_complexification
-  let hQ : LieAlgebra ℚ (ℂ ⊗[ℝ] L) :=
-    LieAlgebra.RestrictScalars.lieAlgebra ℚ ℂ (ℂ ⊗[ℝ] L)
-  let θC := complexificationLieEquiv θ
-  have hθC (z : aC) : θC (z : ℂ ⊗[ℝ] L) = -(z : ℂ ⊗[ℝ] L) := by
-    obtain ⟨hr, hi⟩ := (mem_complexifiedLieSubalgebra_iff a z).mp z.property
-    have hu := ha ⟨_, hr⟩
-    have hv := ha ⟨_, hi⟩
-    rw [complexification_eq_parts (z : ℂ ⊗[ℝ] L)]
-    simp only [θC, map_add, complexificationLieEquiv_tmul, hu, hv, TensorProduct.tmul_neg,
-      neg_add_rev, add_comm]
-  obtain ⟨αC, hαC, hx, hy, _, htriple⟩ := exists_complexified_root_of_sl2Triple a α X Y hX hY ht
-  obtain ⟨c, hb, β, hβ, hcoroot, hImag, hNC⟩ := exists_noncompact_imaginaryCoroot_of_cayley
-    aC αC _ _ hx hy htriple θC hθC
-    (by simp only [θC, complexificationLieEquiv_tmul, hθX, TensorProduct.tmul_neg])
-    (by simp only [θC, complexificationLieEquiv_tmul, hθY, TensorProduct.tmul_neg])
-  refine ⟨c, hb, β, fun v hv ↦ (hβ ⟨_, hv⟩).trans (hαC v hv), hcoroot.trans ?_, hImag, hNC⟩
-  rw [← TensorProduct.tmul_sub, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A complex rank-one triple with conjugate upper and lower vectors in the

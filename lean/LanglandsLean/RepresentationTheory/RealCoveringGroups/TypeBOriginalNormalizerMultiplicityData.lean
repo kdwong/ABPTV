@@ -80,48 +80,4 @@ def typeBCoveredNormalizerMatrixProjection
     (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) : H →* N :=
   ((CL.proj.prodMap CR.proj).subgroupComap N).comp d.toMonoidHom
 
-#check @typeBCoveredNormalizerMatrixProjection
-
-/-- Every matrix normalizer element has a lift to the original
-normalizer under the compact product comparison. -/
-theorem typeBCoveredNormalizerMatrixProjection_surjective
-    (CL : AlgebraicDoubleCover SO[P] L) (CR : AlgebraicDoubleCover SO[J] R)
-    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) :
-    Function.Surjective (typeBCoveredNormalizerMatrixProjection CL CR d) :=
-  typeBCoveredNormalizerMatrixProjection_surjective_general CL CR d
-
-/-- The original Cartan maps onto the matrix Cartan, with the Cartan
-subgroup specified by the kernel equality in the original comparison. -/
-theorem typeBCoveredNormalizerMatrixProjection_map_cartan
-    (CL : AlgebraicDoubleCover SO[P] L) (CR : AlgebraicDoubleCover SO[J] R)
-    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj)))
-    (A : Subgroup H)
-    (hA : (((w).comp ((CL.proj.prodMap CR.proj).subgroupComap N)).ker).comap
-      d.toMonoidHom = A) :
-    A.map (typeBCoveredNormalizerMatrixProjection CL CR d) = (w).ker :=
-  typeBCoveredNormalizerMatrixProjection_map_cartan_general CL CR d A hA
-
-local notation "a" => fun _ : J ↦ (-1 : ℝ)
-local notation "Qᵣ" => QuadraticMap.weightedSumSquares ℝ a
-
-/-- The right spin action on the original compact normalizer. -/
-def typeBCoveredNormalizerRightSpin
-    (CL : AlgebraicDoubleCover SO[P] L) (CR : AlgebraicDoubleCover SO[J] R)
-    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) (eR : R ≃* spinGroup Qᵣ) :
-    H →* spinGroup Qᵣ :=
-  eR.toMonoidHom.comp ((MonoidHom.snd L R).comp
-    (((N).comap (CL.proj.prodMap CR.proj)).subtype.comp d.toMonoidHom))
-
-/-- Complexifying the right spin vector action gives precisely the
-right matrix action in the original normalizer comparison. -/
-theorem typeBCoveredNormalizerRightSpin_vector
-    (CL : AlgebraicDoubleCover SO[P] L) (CR : AlgebraicDoubleCover SO[J] R)
-    (d : H ≃* ↥((N).comap (CL.proj.prodMap CR.proj))) (eR : R ≃* spinGroup Qᵣ)
-    (heR : ∀ r : R, (CR.proj r).val = LinearMap.toMatrixAlgEquiv'
-      (spinVectorAction Qᵣ (eR r) : Module.End ℝ (J → ℝ))) (g : H) :
-    (complexCoordinateSpinIsometry a (typeBCoveredNormalizerRightSpin CL CR d eR g)).toLinearMap =
-      ((algebraMap ℝ ℂ).mapMatrix
-        (typeBCoveredNormalizerMatrixProjection CL CR d g).val.2.val).toLin' :=
-  typeBCoveredNormalizerRightSpin_vector_general CL CR d eR heR g
-
 end Langlands.RealCoveringGroups

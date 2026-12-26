@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HermitianHarishChandraModules
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantFormEquivalence
 
 /-!
 # Unitarizability of the distinguished constituent
@@ -21,36 +21,12 @@ variable {K g V : Type*} [Group K] [LieRing g] [LieAlgebra ℂ g]
   [AddCommGroup V] [Module ℂ V]
   (ρ : Representation ℂ K V) (σ : g →ₗ⁅ℂ⁆ Module.End ℂ V)
 
-/-- The original Lie action with codomain restricted to the algebra generated
-by the compact and Lie actions.
-
-Blueprint: unitary_shimura.distinguished_constituent_actions
--/
-def jointActionLieHom : g →ₗ⁅ℂ⁆ jointActionAlgebra ρ σ where
-  toLinearMap := σ.toLinearMap.codRestrict (jointActionAlgebra ρ σ).toSubmodule
-    (fun X ↦ Algebra.subset_adjoin (Or.inr ⟨X, rfl⟩))
-  map_lie' := fun {X Y} ↦ Subtype.ext (σ.map_lie X Y)
-
-/-- On a module over the joint action algebra, the Lie action is obtained
-by restricting its module action along the original Lie homomorphism.
-
-Blueprint: unitary_shimura.distinguished_constituent_actions
--/
-def jointActionLieRepresentation (W : Type*) [AddCommGroup W] [Module ℂ W]
-    [Module (jointActionAlgebra ρ σ) W] [IsScalarTower ℂ (jointActionAlgebra ρ σ) W] :
-    g →ₗ⁅ℂ⁆ Module.End ℂ W :=
-  (Algebra.lsmul ℂ ℂ W : jointActionAlgebra ρ σ →ₐ[ℂ] Module.End ℂ W).toLieHom.comp
-    (jointActionLieHom ρ σ)
-
 section Unitarity
 
 variable {L U : Type*} [LieRing L] [LieAlgebra ℝ L] [AddCommGroup U] [Module ℂ U]
   (d : (ℂ ⊗[ℝ] L) →ₗ⁅ℂ⁆ Module.End ℂ V) (μ : Representation ℂ K U)
 
-local instance distinguishedConstituentRealModule (W : Type*) [AddCommGroup W] [Module ℂ W] : Module ℝ W :=
-  Module.restrictScalars ℝ ℂ W
-local instance distinguishedConstituentScalarTower (W : Type*) [AddCommGroup W] [Module ℂ W] : IsScalarTower ℝ ℂ W :=
-  IsScalarTower.restrictScalars ℝ ℂ W
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 /-- A joint action module is unitarizable when its induced compact action
 and real Lie action preserve a positive definite Hermitian form.
@@ -60,41 +36,7 @@ Blueprint: unitary_shimura.distinguished_constituent_actions
 def IsUnitarizableJointAction (W : Type*) [AddCommGroup W] [Module ℂ W]
     [Module (jointActionAlgebra ρ d) W] [IsScalarTower ℂ (jointActionAlgebra ρ d) W] : Prop :=
   IsUnitarizable (algebraActionRepresentation (jointActionCompactHom ρ d) W)
-    (realLieAction (jointActionLieRepresentation ρ d W))
-
-private theorem isUnitarizableJointAction_of_equiv {W W' : Type*}
-    [AddCommGroup W] [Module ℂ W] [Module (jointActionAlgebra ρ d) W]
-    [IsScalarTower ℂ (jointActionAlgebra ρ d) W]
-    [AddCommGroup W'] [Module ℂ W'] [Module (jointActionAlgebra ρ d) W']
-    [IsScalarTower ℂ (jointActionAlgebra ρ d) W'] (e : W ≃ₗ[jointActionAlgebra ρ d] W')
-    (h : IsUnitarizableJointAction ρ d W') : IsUnitarizableJointAction ρ d W := by
-  obtain ⟨b, ⟨hs, hK, hL⟩, hp⟩ := (isUnitarizable_iff _ _).mp h
-  let f : W ≃ₗ[ℂ] W' := e.restrictScalars ℂ
-  let form : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ :=
-    LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ) (fun v w ↦ b (f v) (f w))
-      (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp) (fun _ _ _ ↦ by simp)
-      (fun _ _ _ ↦ by simp)
-  have hk (k : K) (v : W) :
-      f (algebraActionRepresentation (jointActionCompactHom ρ d) W k v) =
-        algebraActionRepresentation (jointActionCompactHom ρ d) W' k (f v) :=
-    e.map_smul (jointActionCompactHom ρ d k) v
-  have hl (X : L) (v : W) :
-      f (realLieAction (jointActionLieRepresentation ρ d W) X v) =
-        realLieAction (jointActionLieRepresentation ρ d W') X (f v) :=
-    e.map_smul (jointActionLieHom ρ d (1 ⊗ₜ[ℝ] X)) v
-  apply (isUnitarizable_iff _ _).mpr
-  refine ⟨form, ⟨?_, ?_, ?_⟩, ?_⟩
-  · exact ⟨fun v w ↦ hs.eq (f v) (f w)⟩
-  · intro k v w
-    change b (f _) (f _) = b (f v) (f w)
-    rw [hk, hk]
-    exact hK k _ _
-  · intro X v w
-    change b (f _) (f w) + b (f v) (f _) = 0
-    rw [hl, hl]
-    exact hL X _ _
-  · intro v hv
-    exact hp (f v) (fun he ↦ hv (f.injective (he.trans f.map_zero.symm)))
+    (realLieAction (jointActionModuleLieHom ρ d W))
 
 /-- Unitarizability is invariant under isomorphism of the modules carrying
 the two original actions.
@@ -106,11 +48,16 @@ theorem isUnitarizableJointAction_iff_of_equiv {W W' : Type*}
     [IsScalarTower ℂ (jointActionAlgebra ρ d) W]
     [AddCommGroup W'] [Module ℂ W'] [Module (jointActionAlgebra ρ d) W']
     [IsScalarTower ℂ (jointActionAlgebra ρ d) W'] (e : W ≃ₗ[jointActionAlgebra ρ d] W') :
-    IsUnitarizableJointAction ρ d W ↔ IsUnitarizableJointAction ρ d W' :=
-  ⟨isUnitarizableJointAction_of_equiv ρ d e.symm, isUnitarizableJointAction_of_equiv ρ d e⟩
+    IsUnitarizableJointAction ρ d W ↔ IsUnitarizableJointAction ρ d W' := by
+  unfold IsUnitarizableJointAction
+  refine isUnitarizable_iff_of_intertwining_equiv (.mk (e.restrictScalars ℂ) ?_) ?_
+  · intro k
+    ext v
+    exact e.map_smul (jointActionCompactHom ρ d k) v
+  · intro X v
+    exact e.map_smul (jointActionLieHom ρ d (1 ⊗ₜ[ℝ] X)) v
 
-local instance (S : Submodule (jointActionAlgebra ρ d) V) : AddCommGroup S :=
-  Submodule.addCommGroup (R := jointActionAlgebra ρ d) (M := V) S
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The distinguished constituent is unitarizable if a simple subquotient

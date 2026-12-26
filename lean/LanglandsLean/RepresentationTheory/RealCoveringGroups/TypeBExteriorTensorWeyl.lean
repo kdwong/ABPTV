@@ -35,10 +35,9 @@ set_option quotPrecheck false in
 local notation "T[" k "]" => (signedSubsetRepresentation (ι := J) k).comp
   (typeB_splitWeylEquiv (J := J)).toMonoidHom
 
-local instance typeBExteriorWeylModule (r s : ℕ) : Module ℂ V[r,s] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
-local instance typeBExteriorWeylAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] :=
-  Module.addCommMonoidToAddCommGroup ℂ
+attribute [local instance] typeBExteriorTensorAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in

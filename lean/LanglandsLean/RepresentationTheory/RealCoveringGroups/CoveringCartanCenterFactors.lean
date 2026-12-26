@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommutatorPairing
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCartanFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCocharacterSignMap
 
@@ -70,113 +69,6 @@ theorem commutatorPairing_realUnit (c : ℝˣ →* G) (a : G) (x : ℝˣ) :
       simp
     rw [← hx', map_mul, commutatorPairing_mul_right, hs _ hneg, mul_one]
   · exact hs x (lt_of_le_of_ne (le_of_not_gt hx) (Units.ne_zero x).symm)
-
-/-- Suppose lattice evaluations represent every point modulo squares, and the
-commutator of such an evaluation with `c(-1)` has exponent `t * n`. If the
-character takes the value `(-1)^n` on the same evaluation, the commutator with
-`c(x)` is given by the real Hilbert-symbol formula. Its value is `z^t` when
-both arguments are negative and `1` otherwise. -/
-theorem commutatorPairing_eq_realHilbertSymbol_of_lattice
-    {L : Type*} [AddCommGroup L] (q : Multiplicative L →* G)
-    (α : G →* ℝˣ) (c : ℝˣ →* G) (t : ℤ) (n : L → ℤ)
-    (hfactor : ∀ a : G, ∃ l : L, ∃ v : G, q (Multiplicative.ofAdd l) * v ^ 2 = a)
-    (hα : ∀ l, α (q (Multiplicative.ofAdd l)) = (-1 : ℝˣ) ^ n l)
-    (hcomm : ∀ l, (commutatorPairing C (q (Multiplicative.ofAdd l)) (c (-1)) : E) =
-      C.z ^ (t * n l)) (a : G) (x : ℝˣ) :
-    (commutatorPairing C a (c x) : E) =
-      if (α a : ℝ) < 0 ∧ (x : ℝ) < 0 then C.z ^ t else 1 := by
-  rw [commutatorPairing_realUnit]
-  by_cases hx : (x : ℝ) < 0
-  · simp only [hx, if_true, and_true]
-    obtain ⟨l, v, rfl⟩ := hfactor a
-    rw [commutatorPairing_mul_left, pairing_square_left, mul_one, hcomm]
-    have hs : (α (q (Multiplicative.ofAdd l) * v ^ 2) : ℝ) < 0 ↔
-        (α (q (Multiplicative.ofAdd l)) : ℝ) < 0 := by
-      rw [map_mul, map_pow, Units.val_mul, Units.val_pow_eq_pow_val]
-      have hv := sq_pos_of_ne_zero (Units.ne_zero (α v))
-      constructor
-      · intro h
-        by_contra! hh
-        exact (not_lt_of_ge (mul_nonneg hh hv.le)) h
-      · intro h
-        exact mul_neg_of_neg_of_pos h hv
-    simp only [hs, hα]
-    have hz : C.z ^ (2 : ℤ) = 1 := by rw [zpow_two, C.z_mul_z]
-    have hunit : (-1 : ℝˣ) ^ (2 : ℤ) = 1 := by
-      rw [zpow_two]
-      apply Units.ext
-      change (-1 : ℝ) * (-1) = 1
-      norm_num
-    by_cases he : (2 : ℤ) ∣ n l
-    · obtain ⟨k, hn⟩ := he
-      simp only [hn, zpow_mul (-1 : ℝˣ), hunit, one_zpow]
-      rw [show t * (2 * k) = 2 * (t * k) by ring, zpow_mul, hz, one_zpow]
-      change 1 = if (1 : ℝ) < 0 then C.z ^ t else 1
-      norm_num
-    · let k := n l / 2
-      have hn : n l = 2 * k + 1 := by dsimp [k]; omega
-      simp only [hn, zpow_add (-1 : ℝˣ), zpow_mul (-1 : ℝˣ), hunit, one_zpow, one_mul, zpow_one]
-      rw [show t * (2 * k + 1) = 2 * (t * k) + t by ring, zpow_add, zpow_mul, hz,
-        one_zpow, one_mul]
-      change C.z ^ t = if (-1 : ℝ) < 0 then C.z ^ t else 1
-      norm_num
-  · simp [hx]
-
-/-- The real Hilbert-symbol calculation transports through an embedding of
-the abelian torus into the ambient group. The lattice formula may be given
-using any chosen lifts in the ambient double cover. -/
-theorem commutatorElement_eq_realHilbertSymbol_of_torus_embedding
-    {T G₀ E₀ L : Type*} [CommGroup T] [Group G₀] [Group E₀] [AddCommGroup L]
-    (D : RealCoveringGroup.AlgebraicDoubleCover G₀ E₀)
-    (j : T →* G₀) (hj : Function.Injective j) (q : Multiplicative L →* T)
-    (α : T →* ℝˣ) (c : ℝˣ →* T) (t : ℤ) (n : L → ℤ)
-    (hfactor : ∀ a : T, ∃ l : L, ∃ v : T, q (Multiplicative.ofAdd l) * v ^ 2 = a)
-    (hα : ∀ l, α (q (Multiplicative.ofAdd l)) = (-1 : ℝˣ) ^ n l)
-    (hcomm : ∀ l, ∃ u v : E₀,
-      D.proj u = j (q (Multiplicative.ofAdd l)) ∧ D.proj v = j (c (-1)) ∧
-        ⁅u, v⁆ = D.z ^ (t * n l))
-    (a : T) (x : ℝˣ) (u v : E₀)
-    (hu : D.proj u = j a) (hv : D.proj v = j (c x)) :
-    ⁅u, v⁆ = if (α a : ℝ) < 0 ∧ (x : ℝ) < 0 then D.z ^ t else 1 := by
-  let e : T ≃* j.range := MulEquiv.ofBijective j.rangeRestrict
-    ⟨fun _ _ h ↦ hj (congrArg Subtype.val h), j.rangeRestrict_surjective⟩
-  let D₀ := preimageCover D j.range
-  let D' : RealCoveringGroup.AlgebraicDoubleCover T (D.preimage j.range) :=
-    { D₀ with
-      proj := e.symm.toMonoidHom.comp D₀.proj
-      surjective := e.symm.surjective.comp D₀.surjective
-      kernel_iff := fun y ↦ by
-        change e.symm (D₀.proj y) = 1 ↔ y = 1 ∨ y = D₀.z
-        rw [← e.symm.map_one, e.symm.injective.eq_iff]
-        exact D₀.kernel_iff y }
-  let lift (a : T) (y : E₀) (hy : D.proj y = j a) : D.preimage j.range := ⟨y, a, hy.symm⟩
-  have hlift (a : T) (y : E₀) (hy : D.proj y = j a) : D'.proj (lift a y hy) = a := by
-    apply e.injective
-    change e (e.symm (D₀.proj (lift a y hy))) = e a
-    rw [e.apply_symm_apply]
-    exact Subtype.ext hy
-  have hpair (a b : T) (r s : E₀) (hr : D.proj r = j a) (hs : D.proj s = j b) :
-      (commutatorPairing D' a b : D.preimage j.range) = ⁅lift a r hr, lift b s hs⁆ := by
-    calc
-      _ = (commutatorPairing D' (D'.proj (lift a r hr))
-          (D'.proj (lift b s hs)) : D.preimage j.range) :=
-        congrArg₂ (fun x y : T ↦ (commutatorPairing D' x y : D.preimage j.range))
-          (hlift a r hr).symm (hlift b s hs).symm
-      _ = _ := by rw [commutatorPairing_apply_proj]
-  have hcomm' (l : L) :
-      (commutatorPairing D' (q (Multiplicative.ofAdd l)) (c (-1)) : D.preimage j.range) =
-        D'.z ^ (t * n l) := by
-    obtain ⟨r, s, hr, hs, hrs⟩ := hcomm l
-    rw [hpair _ _ r s hr hs]
-    exact Subtype.ext hrs
-  have h := commutatorPairing_eq_realHilbertSymbol_of_lattice D' q α c t n
-    hfactor hα hcomm' a x
-  rw [hpair a (c x) u v hu hv] at h
-  by_cases hneg : (α a : ℝ) < 0 ∧ (x : ℝ) < 0
-  · rw [if_pos hneg] at h ⊢
-    exact congrArg (fun y : D.preimage j.range ↦ (y : E₀)) h
-  · rw [if_neg hneg] at h ⊢
-    exact congrArg (fun y : D.preimage j.range ↦ (y : E₀)) h
 
 /-- Suppose that the centre of the compact covering Cartan equals the global
 centre. If the other Cartan factor has a central lift, the centre of the full
@@ -311,12 +203,8 @@ local notation "R" => CommRingCat.of ℝ
 local notation "S" => Spec R
 local notation "pt" => specOver ℝ ℝ
 
-local instance centerFactorsOver (T : Grp (Over S)) : T.X.left.Over S := ⟨T.X.hom⟩
-local instance centerFactorsGrpObj (T : Grp (Over S)) : GrpObj (T.X.left.asOver S) := T.grp
-local instance centerFactorsTopology (T : Grp (Over S)) :
-    TopologicalSpace (pt ⟶ T.X) := realPointsTopology T.X.left
-local instance centerFactorsTopologicalGroup (T : Grp (Over S)) [IsAffine T.X.left] :
-    IsTopologicalGroup (pt ⟶ T.X) := realPoints_isTopologicalGroup (G := T.X.left)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.topologicalGroup
 
 variable (T : Grp (Over S)) (hT : IsSplitTorus ℝ T) [IsAffine T.X.left]
   {E : Type*} [Group E] (C : RealCoveringGroup.AlgebraicDoubleCover (pt ⟶ T.X) E)
@@ -357,47 +245,6 @@ theorem mem_splitTorus_doubleCover_center_image_iff_factors [Smooth (T.X.left �
     exact (mem_connectedComponent_one_iff_exists_square T hT p).mp p.property
   · intro y
     exact ⟨m y, a y, hprod y⟩
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A commutator formula for coroot sign evaluations on a split torus extends
-to all its real points. The remaining factors lie in the identity component
-and are squares. The algebraic character-cocharacter exponents determine the
-signs in the real Hilbert symbol. -/
-theorem commutatorElement_eq_realHilbertSymbol_of_splitTorus [Smooth (T.X.left ↘ S)]
-    {G F L : Type*} [Group G] [Group F] [AddCommGroup L]
-    [IsCommMonObj T.X]
-    (D : RealCoveringGroup.AlgebraicDoubleCover G F)
-    (j : (pt ⟶ T.X) →* G) (hj : Function.Injective j)
-    (κ : L →ₗ[ℤ] Additive (𝔾ₘ R ⟶ T))
-    (χ : CharacterGroup R T) (c : CocharacterGroup R T) (t : ℤ) (n : L → ℤ)
-    (hq : ∀ s : pt ⟶ T.X, s ^ 2 = 1 →
-      ∃ l : L, cocharacterRealMap (κ l).toMul (-1) = s)
-    (hχ : ∀ l : L, (κ l).toMul.hom.hom ≫ χ.hom.hom =
-      (𝟙 (multiplicativeGroup R)) ^ n l)
-    (hcomm : ∀ l : L, ∃ u v : F,
-      D.proj u = j (cocharacterRealMap (κ l).toMul (-1)) ∧
-      D.proj v = j (cocharacterRealMap c (-1)) ∧ ⁅u, v⁆ = D.z ^ (t * n l))
-    (a : pt ⟶ T.X) (x : ℝˣ) (u v : F)
-    (hu : D.proj u = j a) (hv : D.proj v = j (cocharacterRealMap c x)) :
-    ⁅u, v⁆ = if (characterRealUnit χ a : ℝ) < 0 ∧ (x : ℝ) < 0 then D.z ^ t else 1 := by
-  let : CommGroup (pt ⟶ T.X) :=
-    { (inferInstance : Group (pt ⟶ T.X)) with mul_comm := realPoints_mul_comm T hT }
-  let q := actualCocharacterSignHom T κ
-  let N := (powMonoidHom (α := pt ⟶ T.X) 2).ker
-  have hN (s : pt ⟶ T.X) : s ∈ N ↔ s ^ 2 = 1 := Iff.rfl
-  obtain ⟨m, p, _, _, hprod, _, _⟩ := exists_continuous_splitTorus_cartan_factors T hT N hN
-  have hfactor (b : pt ⟶ T.X) :
-      ∃ l : L, ∃ v : pt ⟶ T.X, q (Multiplicative.ofAdd l) * v ^ 2 = b := by
-    obtain ⟨l, hl⟩ := hq (m b) ((hN _).mp (m b).property)
-    obtain ⟨w, hw⟩ := (mem_connectedComponent_one_iff_exists_square T hT _).mp (p b).property
-    refine ⟨l, w, ?_⟩
-    change cocharacterRealMap (κ l).toMul (-1) * w ^ 2 = b
-    rw [hl, hw, hprod]
-  have hsign (l : L) : characterRealUnitHom T χ (q (Multiplicative.ofAdd l)) =
-      (-1 : ℝˣ) ^ n l :=
-    characterRealUnit_cocharacterRealMap_of_eq_zpow χ (κ l).toMul (n l) (hχ l) (-1)
-  exact commutatorElement_eq_realHilbertSymbol_of_torus_embedding D j hj q
-    (characterRealUnitHom T χ) (cocharacterRealMap c) t n hfactor hsign hcomm a x u v hu hv
 
 end RealTorus
 

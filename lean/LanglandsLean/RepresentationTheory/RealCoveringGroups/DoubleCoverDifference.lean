@@ -148,9 +148,6 @@ def cover : AlgebraicDoubleCover G (Carrier C₁ C₂) where
       · exact (congrArg (quotientProjection C₁ C₂) h).trans (map_one _)
       · exact (congrArg (quotientProjection C₁ C₂) h).trans C₁.proj_z
 
-@[simp] theorem cover_proj_quotientHom (x : P) :
-    (cover C₁ C₂).proj (quotientHom C₁ C₂ x) = C₁.proj x.val.1 := rfl
-
 private theorem finite_diagonalKernel : (diagonalKernel C₁ C₂ : Set P).Finite := by
   change ({1, diagonalInvolution C₁ C₂} : Set P).Finite
   exact Set.finite_insert.mpr (Set.finite_singleton _)
@@ -503,4 +500,3 @@ theorem existsUnique_lift_of_common_monodromy.{u, v, w}
     exact ⟨i, fun h ↦ hi ((hreturns i).mp h)⟩
 
 end Langlands.RealCoveringGroups.DoubleCoverDifference
-

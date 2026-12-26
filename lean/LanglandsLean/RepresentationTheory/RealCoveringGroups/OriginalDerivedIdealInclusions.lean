@@ -1,5 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 
 /-!
@@ -7,7 +5,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSp
 
 Home node: unitary_shimura.original_derived_ideal_inclusions.
 The bridge uses the actual image subspace under the original inclusion.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

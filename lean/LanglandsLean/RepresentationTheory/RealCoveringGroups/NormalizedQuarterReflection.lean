@@ -26,10 +26,7 @@ variable {EG HG G EK HK K : Type*}
   [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K]
 
-
-local instance quarterReflectionLieAlgebraFinite : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
   {α : a.root} {i : K →* G} {θ : MulAut G}

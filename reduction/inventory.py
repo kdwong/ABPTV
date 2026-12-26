@@ -135,6 +135,26 @@ def summarize(rows):
         cat.update(files=1, physical=row["physical"], code=row["code"], reachable=int(row["reachable"]))
     return result
 
+def harish_chandra_library(rows):
+    """Count the independent library once, including shared files in other directories."""
+    root = "LanglandsLean.RepresentationTheory.HarishChandra"
+    project = {r["module"]: r for r in rows.values() if r["module"].startswith("LanglandsLean")}
+    if root not in project:
+        return None
+    seen, external, pending = set(), set(), [root]
+    while pending:
+        name = pending.pop()
+        if name in seen:
+            continue
+        if name not in project:
+            external.add(name)
+            continue
+        seen.add(name)
+        pending.extend(project[name]["imports"])
+    return dict(files=len(seen), physical=sum(project[m]["physical"] for m in seen),
+                code=sum(project[m]["code"] for m in seen), modules=sorted(seen),
+                outside_imports=sorted(external))
+
 def save_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
 
@@ -155,6 +175,7 @@ def main():
     primary = {k: sum(v[k] for c, v in totals.items() if c.startswith("ABPTV-"))
                for k in ("files","physical","code","reachable")}
     save_json(args.output/"counts.json", dict(primary=primary, groups=totals,
+                                              harish_chandra=harish_chandra_library(rows),
                                               unresolved_project_imports=missing))
     print(json.dumps(primary), "Missing project imports:", len(missing))
 

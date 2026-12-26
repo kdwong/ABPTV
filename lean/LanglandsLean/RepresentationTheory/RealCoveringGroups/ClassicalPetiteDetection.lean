@@ -24,10 +24,7 @@ namespace Langlands.RealCoveringGroups
 attribute [local instance] LieRing.ofAssociativeRing
 open scoped SpecialOrthogonalCayley
 
-local instance classicalDetectionRealModule (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    Module ℝ X := Module.restrictScalars ℝ ℂ X
-local instance classicalDetectionScalarTower (X : Type*) [AddCommGroup X] [Module ℂ X] :
-    IsScalarTower ℝ ℂ X := IsScalarTower.restrictScalars ℝ ℂ X
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 /-- The full spherical petite family for a compact group, its compact
 Cartan normalizer, and the normalized compact root generators. Sphericity
@@ -100,8 +97,6 @@ end TypeD
 section TypeB
 
 local notation "J₀" => Unit ⊕ₗ J
-local instance classicalDetectionPositiveOrder : LinearOrder J₀ :=
-  inferInstanceAs (LinearOrder (Unit ⊕ₗ J))
 local notation "K" => O[J₀] × O[J]
 local notation "Iₖ" => ModelWithCorners.prod 𝓘(ℝ, ↥𝔬[J₀]) 𝓘(ℝ, ↥𝔬[J])
 local notation "ed" => (Function.Embedding.inr : J ↪ J₀)

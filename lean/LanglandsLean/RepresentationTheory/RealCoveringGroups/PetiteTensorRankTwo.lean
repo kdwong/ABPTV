@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSimplyLacedRankTwo
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRotationDifferential
-import Mathlib.Tactic.NoncommRing
 
 /-! # Quarter conjugation on the normalizer tensor space -/
 
@@ -15,13 +14,6 @@ variable {ι M N E F : Type*} [Fintype ι] [AddCommGroup M] [Module ℝ M]
   [AddCommGroup N] [Module ℝ N] (P : RootPairing ι ℝ M N)
   [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]
   [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F]
-
-private theorem tensor_commute (a : Module.End ℂ F) (s : Module.End ℂ E) :
-    Commute (a.lTensor E) (s.rTensor F) := by
-  show a.lTensor E * s.rTensor F = s.rTensor F * a.lTensor E
-  apply TensorProduct.ext'
-  intro e f
-  simp only [Module.End.mul_apply, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul]
 
 /-- A petite Weyl factor makes the bracket of the prescribed tensor
 differentials equal to conjugation by the quarter rotation at every
@@ -84,7 +76,7 @@ theorem petite_tensor_bracket_eq_quarter_conjugation [FiniteDimensional ℝ M]
     ((not_even_pairingIn_iff_areAdjacentRoots P B hlen i j).mp hodd)
   have hp : 1 - s - t + s * t + t * s - s * t * s = 0 := by
     apply (rankTwo_alternating_sum_eq_zero_iff s t hs ht hbraid).mpr
-    rw [containsRootPairSign_iff_exists_negative_eigenvector] at hsign
+    rw [containsRootPairSign_iff_exists_eigenvector] at hsign
     intro v hv₁ hv₂
     by_contra hv
     exact hsign ⟨v, hv, hv₁, hv₂⟩
@@ -94,7 +86,7 @@ theorem petite_tensor_bracket_eq_quarter_conjugation [FiniteDimensional ℝ M]
       (LinearMap.rTensorHom F).map_sub u v
     simpa only [hsub, LinearMap.rTensor_add, hR1, LinearMap.rTensor_mul, LinearMap.rTensor_zero,
       S, T] using congrArg (LinearMap.rTensor F) hp
-  have hAS : Commute A S := tensor_commute a s
+  have hAS : Commute A S := commute_lTensor_rTensor a s
   have hplus : S * (1 + A) * S = 1 + A := by
     have h := (Commute.one_left S).add_left hAS
     rw [mul_assoc, h.eq, ← mul_assoc, hS, one_mul]
@@ -117,6 +109,6 @@ theorem petite_tensor_bracket_eq_quarter_conjugation [FiniteDimensional ℝ M]
   change ⁅A * (S - (1 / 2 : ℂ) • 1), D * (T - (1 / 2 : ℂ) • 1)⁆ = _
   rw [show (q : Module.End ℂ (E ⊗[ℂ] F)) = c • (S * (1 + A)) from hq, hqinv]
   exact petite_rankTwo_bracket_eq_quarter_conjugation A D S T c hc ha had' hS
-    hAS (tensor_commute a t) (tensor_commute d s) hp'
+    hAS (commute_lTensor_rTensor a t) (commute_lTensor_rTensor d s) hp'
 
 end Langlands.RealCoveringGroups

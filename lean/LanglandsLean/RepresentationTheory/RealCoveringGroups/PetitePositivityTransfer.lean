@@ -121,69 +121,6 @@ theorem ordinary_nonnegative_iff_of_constituents
       exact (hconst π hS).mp ⟨j, inc, Subtype.val_injective⟩
     · exact hp
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-/-- Equality of irreducible constituent sets transfers nonnegativity for the
-corresponding symmetric Weyl operators. No equality of multiplicities is required.
-
-Blueprint: unitary_shimura.petite_positivity_transfer
--/
-theorem weylWordOperator_nonnegative_iff_of_constituents
-    {J K : Type*} (E : J → Type) (F : K → Type)
-    [∀ j, AddCommGroup (E j)] [∀ j, Module ℂ (E j)] [∀ j, Module.Finite ℂ (E j)]
-    [∀ k, AddCommGroup (F k)] [∀ k, Module ℂ (F k)] [∀ k, Module.Finite ℂ (F k)]
-    (ρ : ∀ j, Representation ℂ Γ (E j)) (σ : ∀ k, Representation ℂ Γ (F k))
-    (c : ∀ j, InnerProductSpace.Core ℂ (E j))
-    (d : ∀ k, InnerProductSpace.Core ℂ (F k))
-    (P : RootPairing ι ℚ X Y) (Q : RootPairing ι ℚ U V)
-    (s : ι → Γ) (τ : ι → ℚ) (D : V →ₗ[ℚ] Y)
-    (hcoroot : ∀ i, D (Q.coroot i) = τ i • P.coroot i)
-    (hreflection : ∀ i y, D (Q.coreflection i y) = P.coreflection i (D y))
-    (word : List ι) (ν : Y →ₗ[ℚ] ℂ)
-    (hρ : ∀ j x y, (c j).inner (weylWordOperator P (ρ j) s τ word ν x) y =
-      (c j).inner x (weylWordOperator P (ρ j) s τ word ν y))
-    (hσ : ∀ k x y,
-      (d k).inner (weylWordOperator Q (σ k) s (fun _ ↦ 1) word (ν.comp D) x) y =
-        (d k).inner x (weylWordOperator Q (σ k) s (fun _ ↦ 1) word (ν.comp D) y))
-    (hconst : ∀ (π : FDRep ℂ Γ) (_ : IsIrreducible π.ρ),
-      (∃ j, ∃ f : IntertwiningMap π.ρ (ρ j), Function.Injective f) ↔
-      (∃ k, ∃ f : IntertwiningMap π.ρ (σ k), Function.Injective f)) :
-    (∀ j x, 0 ≤ ((c j).inner x (weylWordOperator P (ρ j) s τ word ν x)).re) ↔
-      ∀ k x, 0 ≤ ((d k).inner x
-        (weylWordOperator Q (σ k) s (fun _ ↦ 1) word (ν.comp D) x)).re := by
-  let (j : J) : NormedAddCommGroup (E j) := (c j).toNormedAddCommGroup
-  let (j : J) : InnerProductSpace ℂ (E j) := InnerProductSpace.ofCore (c j).toCore
-  let (k : K) : NormedAddCommGroup (F k) := (d k).toNormedAddCommGroup
-  let (k : K) : InnerProductSpace ℂ (F k) := InnerProductSpace.ofCore (d k).toCore
-  have he (k : K) := weylWordOperator_comp P Q (σ k) s τ D hcoroot hreflection word ν
-  have hσ' (k : K) : (weylWordOperator P (σ k) s τ word ν).IsSymmetric := by
-    rw [he k]
-    exact hσ k
-  constructor
-  · intro hp k
-    rw [← he k]
-    apply weylWordOperator_nonnegative_of_irreducible_embeddings
-      (σ k) E ρ P s τ word ν (hσ' k)
-    · intro S hS
-      let π := FDRep.of S.toRepresentation
-      let inc : IntertwiningMap π.ρ (σ k) :=
-        ⟨S.toSubmodule.subtype, fun _ ↦ by ext; rfl⟩
-      exact (hconst π hS).mpr ⟨k, inc, Subtype.val_injective⟩
-    · exact hp
-  · intro hp j
-    have hp' (k : K) : ∀ x,
-        0 ≤ (inner ℂ x (weylWordOperator P (σ k) s τ word ν x)).re := by
-      rw [he k]
-      exact hp k
-    apply weylWordOperator_nonnegative_of_irreducible_embeddings
-      (ρ j) F σ P s τ word ν (hρ j)
-    · intro S hS
-      let π := FDRep.of S.toRepresentation
-      let inc : IntertwiningMap π.ρ (ρ j) :=
-        ⟨S.toSubmodule.subtype, fun _ ↦ by ext; rfl⟩
-      exact (hconst π hS).mp ⟨j, inc, Subtype.val_injective⟩
-    · exact hp'
-
 section CompactFamilies
 
 variable {G F₀ E₀ H₀ : Type*} [Group G] [AddCommGroup F₀] [Module ℂ F₀]

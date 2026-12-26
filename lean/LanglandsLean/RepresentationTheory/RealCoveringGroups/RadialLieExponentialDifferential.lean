@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialPower
-import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! # The radial differential of the Lie exponential -/
 

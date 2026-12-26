@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootTriple
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-import Mathlib.Tactic.Module
 
 /-!
 # Compact-root reflections in the original identity component
@@ -49,7 +48,6 @@ private theorem compact_root_ad_cubic
   · rw [hYYX]
     module
 
-
 variable {E H K R : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [Group K] [TopologicalSpace K] [ChartedSpace H K]
@@ -58,10 +56,7 @@ variable {E H K R : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local instance compactRootReflectionComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance compactRootReflectionTangentFinite :
-    FiniteDimensional ℝ (GroupLieAlgebra I K) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- A normalized compact root triple gives its reflection by the actual
 exponential in the original identity component, on the whole complex Cartan.

@@ -26,8 +26,6 @@ lean:
   - Langlands.RealCoveringGroups.symplecticOrthogonalComplexMatrix
   - Langlands.RealCoveringGroups.symplecticCoordinateRotations_mem_orthogonal
   - Langlands.RealCoveringGroups.symplecticOrthogonalComplexMatrix_coordinateRotations
-  - Langlands.RealCoveringGroups.exists_symplecticOrthogonalComplexMatrix_diagonalSigns
-  - Langlands.RealCoveringGroups.symplecticOrthogonalComplexMatrix_quarterRotation
   - Langlands.RealCoveringGroups.exists_symplecticOrthogonalComplexMatrix_permutation
   - Langlands.RealCoveringGroups.symplecticOrthogonalComplexMatrix_diagonal_range
   - Langlands.RealCoveringGroups.symplecticCompactExteriorPowerRepresentation
@@ -157,3 +155,5 @@ to $g$ in $K$. $\square$
 **Corollary.** Let $K=\operatorname{Sp}(2n,\mathbb R)\cap\operatorname O(2n)$ carry a compact topology for which all real matrix-entry functions are continuous. Then $K$ is connected.
 
 **Proof.** The matrix inclusion is continuous and injective into the Hausdorff real matrix space. Compactness therefore makes it an embedding. Its image is the same subset as for the usual matrix topology and is connected by the preceding path-connectedness theorem. An embedding reflects connectedness of its image, so $K$ is connected. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/symplectic_orthogonal_complex_action.md) includes supplementary proofs for this entry.

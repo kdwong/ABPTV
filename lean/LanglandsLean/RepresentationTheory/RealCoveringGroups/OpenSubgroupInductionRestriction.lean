@@ -2,8 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedRestrictio
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
-import Mathlib.GroupTheory.Index
-import Mathlib.RingTheory.Finiteness.Lattice
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 

@@ -24,6 +24,7 @@ lean:
   - Langlands.RealCoveringGroups.compactSpace_typeACompactCayley
   - Langlands.RealCoveringGroups.contMDiff_typeACompactCayley_to_specialOrthogonal
   - Langlands.RealCoveringGroups.contMDiff_specialOrthogonal_to_typeACompactCayley
+  - Langlands.RealCoveringGroups.exists_typeACompactCayleyLieEquiv_so
 verification:
   alignment: pending
 ---
@@ -46,3 +47,17 @@ The pullback of the Cayley atlas along the homeomorphism makes $u^{-1}$
 a bijective local diffeomorphism. Its inverse $u$ is therefore smooth.
 Multiplication and inversion on $K$ are smooth by transport along this
 group isomorphism. $\square$
+
+**Corollary.** There is a real Lie algebra isomorphism
+$D\colon\operatorname{Lie}(K)\longrightarrow\mathfrak{so}(\mathbb R^J)$
+such that for every smooth curve $\eta\colon\mathbb R\to K$ with $\eta(0)=1$
+and all $a,b\in J$,
+$$
+D(\eta'(0))_{ab}=\left.\frac{d}{dt}\right|_{t=0}\eta(t)_{ab}.
+$$
+
+**Proof.** Compose the differential of $u^{-1}$ at the identity with the
+identification of the Lie algebra of the special orthogonal group with the
+skew-symmetric matrices. The latter identification differentiates each entry.
+Since $u^{-1}$ preserves the entries, the assertion follows from the chain rule.
+$\square$

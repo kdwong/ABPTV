@@ -39,7 +39,6 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-
 variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
@@ -95,29 +94,6 @@ theorem map_sl2Rotation_eq_lieGroupExp (f : RealCoveringGroup.RealSL 2 →* G)
     (t • mfderiv 𝓘(ℝ, ℝ) I (fun t ↦ f (sl2Rotation t)) 0 1) at h
   rw [mfderiv_map_sl2Rotation f hf] at h
   exact h
-
-/-- The image of minus the identity is the exponential at pi of the actual infinitesimal compact generator.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem map_neg_one_eq_lieGroupExp (f : RealCoveringGroup.RealSL 2 →* G)
-    (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ f) :
-    f (-1) = lieGroupExp (I := I)
-      (Real.pi • mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I f 1
-        (sl2TangentLieEquiv.symm sl2CompactGenerator)) := by
-  simpa only [sl2Rotation_pi] using map_sl2Rotation_eq_lieGroupExp f hf Real.pi
-
-/-- The actual infinitesimal generator of a smooth homomorphism from the linear special-linear group has the proved two-pi exponential period.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem lieGroupExp_two_pi_sl2_generator (f : RealCoveringGroup.RealSL 2 →* G)
-    (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) I ∞ f) :
-    lieGroupExp (I := I) (G := G)
-      ((2 * Real.pi) • mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) I f 1
-        (sl2TangentLieEquiv.symm sl2CompactGenerator)) = 1 := by
-  rw [← map_sl2Rotation_eq_lieGroupExp f hf, sl2Rotation_two_pi, map_one]
-
 
 section Normalized
 

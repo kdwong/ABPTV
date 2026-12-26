@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneRotationLift
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
@@ -22,7 +21,6 @@ namespace Langlands.RealCoveringGroups
 local notation "S" => RealCoveringGroup.RealSL 2
 local notation "IS" => 𝓘(ℝ, ℝ × ℝ × ℝ)
 local notation "IR" => 𝓘(ℝ, ℝ)
-
 
 private theorem sl2_quarter_conj_diagonal (t : ℝ) :
     MulAut.conj (sl2Rotation (Real.pi / 2)) (sl2Diagonal t) = sl2Diagonal (-t) := by
@@ -86,43 +84,9 @@ theorem rankOne_quarter_lieAdjoint_diagonal (Φ : S →* G) (hΦ : ContMDiff IS 
 
 variable [CompleteSpace E] [BoundarylessManifold I G] [T2Space G]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- If the adjoint action along a smooth curve through the identity fixes the
-image of the rank-one differential, the rank-one subgroup fixes the curve's
-tangent at the identity. -/
-theorem rankOne_lieAdjoint_eq_self_of_curve_fixes_differential
-    (Φ : S →* G) (hΦ : ContMDiff IS I ∞ Φ) (c : ℝ → G) (hc : ContMDiff IR I ∞ c)
-    (hzero : c 0 = 1)
-    (hfix : ∀ (t : ℝ) (v : GroupLieAlgebra IS S),
-      LieGroups.lieAdjoint (I := I) (c t) (LieGroups.homLieDifferential (I := IS) (J := I) Φ v) =
-        LieGroups.homLieDifferential (I := IS) (J := I) Φ v)
-    (x : S) :
-    LieGroups.lieAdjoint (I := I) (Φ x) (mfderiv IR I c 0 (1 : ℝ)) =
-      mfderiv IR I c 0 (1 : ℝ) := by
-  let : ConnectedSpace S := sl2UniversalProjection_surjective.connectedSpace
-    contMDiff_sl2UniversalCoverProjection.continuous
-  have hconj (t : ℝ) : (MulAut.conj (c t)).toMonoidHom.comp Φ = Φ := by
-    have hs := LieGroups.contMDiff_conjugation (I := I) (c t)
-    apply LieGroups.hom_eq_of_homLieDifferential_eq _ _ (hs.comp hΦ) hΦ
-    rw [LieGroups.homLieDifferential_comp Φ _ hΦ hs]
-    ext v
-    exact hfix t v
-  have he : (MulAut.conj (Φ x) : G → G) ∘ c = c := by
-    funext t
-    have ht := DFunLike.congr_fun (hconj t) x
-    change c t * Φ x * (c t)⁻¹ = Φ x at ht
-    change Φ x * c t * (Φ x)⁻¹ = c t
-    exact mul_inv_eq_iff_eq_mul.mpr (mul_inv_eq_iff_eq_mul.mp ht).symm
-  have hd := mfderiv_comp_apply_of_eq (0 : ℝ)
-    ((LieGroups.contMDiff_conjugation (I := I) (Φ x)).mdifferentiableAt (x := (1 : G)) (by simp))
-    (hc.mdifferentiableAt (by simp)) hzero (1 : ℝ)
-  rw [he] at hd
-  exact hd.symm
-
 section Linear
 
 attribute [local instance] LieRing.ofAssociativeRing
-
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
 

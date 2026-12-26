@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductIrreducibility
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors
-import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
 /-! # Normalized inducing actions on a finite family of Levi factors -/
 

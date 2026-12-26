@@ -18,8 +18,6 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixCompactImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixGraph
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalMatrixGraph
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCompactImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalGraphCartan

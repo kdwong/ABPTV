@@ -6,9 +6,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedTorus
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.ComplexSubgroupClosure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieIdealExponentialSubgroups
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 
 /-! # Simplicity of the real Lie algebra of a geometrically almost-simple group -/
 
@@ -32,21 +29,8 @@ local notation "Model" Q:arg => Fin (realPointsDimension (Over.left (Grp.X Q))) 
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (SR ⟶ Grp.X Q)
 
-local instance realClosureAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
-abbrev realClosureOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev realClosureGrp := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev realClosureSmooth := fun Q ↦ @RealGroupPoints.smooth Q
-abbrev realClosureTopology := fun Q ↦ @RealGroupPoints.topology Q
-abbrev realClosureCharted := fun Q ↦ @RealGroupPoints.charts Q
-abbrev realClosureLie := fun Q ↦ @RealGroupPoints.lieGroup Q
-abbrev realClosureT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] realClosureOver realClosureGrp realClosureSmooth realClosureTopology
-  realClosureCharted realClosureLie realClosureT2
-local instance realClosureFinite (Q : Grp (Over (Spec RR))) [IsAffine Q.X.left]
-    [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
-  inferInstanceAs (FiniteDimensional ℝ (Model Q))
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem value_of_realPointComplexificationHom
@@ -216,6 +200,5 @@ theorem isSimple_realLie_of_geometricallyAlmostSimple
     · rintro _ ⟨x, hx, rfl⟩
       exact Commute.map (show Commute x g from Subgroup.mem_centralizer_iff.mp hgc x hx) L
   exact false_of_almostSimple_of_proper_connected_closure Gc hGc H hd hconn hne hproper
-
 
 end Langlands.RealCoveringGroups

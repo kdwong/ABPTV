@@ -22,13 +22,7 @@ open scoped ContDiff Manifold TensorProduct Classical
 
 namespace Langlands.RealCoveringGroups
 
-
-local instance {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [Group G] [TopologicalSpace G] [ChartedSpace H G] :
-    FiniteDimensional ℝ (GroupLieAlgebra I G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 7900000 in
@@ -121,7 +115,6 @@ theorem exists_original_rankOne_intertwiner_and_scalar_continuation
     let Q := normalizedPrincipalSeries 𝓘(ℝ, E) B K m logA δ roots η
     let dP := normalizedPrincipalSeriesLieAction 𝓘(ℝ, E) B K m logA δ roots ν
     let dQ := normalizedPrincipalSeriesLieAction 𝓘(ℝ, E) B K m logA δ roots η
-
 
     ∃ κ : ℝ, (κ = 0 ∨ κ = 1 / 2) ∧ centeredSineKernelMoment s κ ≠ 0 ∧
       ∃ T : Representation.IntertwiningMap P.toRepresentation Q.toRepresentation,

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LieGroups.HomomorphismDifferential
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-!
@@ -139,38 +138,5 @@ theorem range_homLieDifferential_inf_eq
     obtain ⟨X, hX, _⟩ := exists_tangent_inf_of_eq_ambient P K hP hK hC Y Z (hY.trans hZ.symm)
     change dj X = Y at hX
     exact ⟨X, (hPC X).trans ((congrArg dP hX).trans hY)⟩
-
-
-omit [T2Space G] [FiniteDimensional ℝ EG] [LieGroup (Chart EG) ∞ G]
-  [FiniteDimensional ℝ EK] [LieGroup (Chart EK) ∞ K] in
-set_option backward.isDefEq.respectTransparency false in
-/-- The tangent sum with the compact subgroup remains surjective after
-enlarging the minimal inducing subgroup to a parabolic subgroup with its
-inherited Lie structure.
-
-Blueprint: unitary_shimura.parabolic_compact_differential
--/
-theorem surjective_parabolicCompactTangentSum_of_le
-    {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-    (B : Subgroup G) [ChartedSpace EB B] [LieGroup (Chart EB) ∞ B]
-    (hBP : B ≤ P)
-    (hP : ContMDiff (Chart EP) (Chart EG) ∞ P.subtype)
-    (hSpan : Function.Surjective ((LieGroups.homLieDifferential (I := Chart EB) (J := Chart EG) B.subtype).toLinearMap.coprod
-      (LieGroups.homLieDifferential (I := Chart EK) (J := Chart EG) K.subtype).toLinearMap)) :
-    Function.Surjective ((LieGroups.homLieDifferential (I := Chart EP) (J := Chart EG) P.subtype).toLinearMap.coprod
-      (LieGroups.homLieDifferential (I := Chart EK) (J := Chart EG) K.subtype).toLinearMap) := by
-  let i := Subgroup.inclusion hBP
-  have hi : ContMDiff (Chart EB) (Chart EP) ∞ i :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom i (continuous_subtype_val.subtype_mk _)
-  intro X
-  obtain ⟨⟨Y, Z⟩, hYZ⟩ := hSpan X
-  refine ⟨⟨LieGroups.homLieDifferential (I := Chart EB) (J := Chart EP) i Y, Z⟩, ?_⟩
-  have hcomp : LieGroups.homLieDifferential (I := Chart EB) (J := Chart EG) B.subtype Y =
-      LieGroups.homLieDifferential (I := Chart EP) (J := Chart EG) P.subtype (LieGroups.homLieDifferential (I := Chart EB) (J := Chart EP) i Y) :=
-    DFunLike.congr_fun (LieGroups.homLieDifferential_comp i P.subtype hi hP) Y
-  change LieGroups.homLieDifferential (I := Chart EP) (J := Chart EG) P.subtype (LieGroups.homLieDifferential (I := Chart EB) (J := Chart EP) i Y) +
-    LieGroups.homLieDifferential (I := Chart EK) (J := Chart EG) K.subtype Z = X
-  rw [← hcomp]
-  exact hYZ
 
 end Langlands.RealCoveringGroups

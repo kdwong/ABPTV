@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFiniteOrbitAveraging
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HermitianQuotient
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantHermitianForms
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
+import Mathlib.RepresentationTheory.Invariants
 
 /-! # Uniqueness of the invariant form on a spherical module -/
 
@@ -9,10 +10,7 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {E H K L V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [T2Space K] [CompactSpace K]
-  [ChartedSpace H K] [LieRing L] [LieAlgebra ℝ L]
+variable {K L V : Type*} [Group K] [LieRing L] [LieAlgebra ℝ L]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -22,7 +20,7 @@ Blueprint: unitary_shimura.spherical_hermitian_uniqueness
 -/
 theorem invariantHermitianForm_eq_of_spherical_normalization
     (ρ : Representation ℂ K V) (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (hρ : IsSmoothLocallyFinite (I := I) ρ)
+    (hρ : Representation.IsSemisimpleRepresentation ρ)
     (hirr : ∀ S : Submodule ℂ V, (∀ k v, v ∈ S → ρ k v ∈ S) →
       (∀ X v, v ∈ S → σ X v ∈ S) → S = ⊥ ∨ S = ⊤)
     (hsph : Module.finrank ℂ ρ.invariants = 1)
@@ -41,91 +39,42 @@ theorem invariantHermitianForm_eq_of_spherical_normalization
   have hl (k : K) (x : V) : h (v : V) (ρ k x) = h (v : V) x := by
     simpa only [v.property k] using hK k (v : V) x
   have hvh : (v : V) ∈ h.ker := by
-    apply (mem_hermitian_radical_iff h (v : V)).mpr
-    intro x
-    obtain ⟨a, ha⟩ := exists_compact_fixed_mean_preserving_invariant_functionals ρ hρ x
-    obtain ⟨z, hz⟩ := (finrank_eq_one_iff_of_nonzero' v hv).mp hsph a
-    have hzV : z • (v : V) = (a : V) := congrArg Subtype.val hz
-    have hvh' : h (v : V) (v : V) = 0 := sub_eq_zero.mpr hvbc
-    rw [← ha (h (v : V)) hl, ← hzV, map_smul, hvh', smul_zero]
+    rw [LinearMap.mem_ker]
+    ext x
+    change h (v : V) x = 0
+    by_contra hx
+    let q : ρ.IntertwiningMap (Representation.trivial ℂ K ℂ) :=
+      ⟨h (v : V), fun k ↦ LinearMap.ext (hl k)⟩
+    have hq : Function.Surjective q := by
+      intro z
+      refine ⟨(z / h (v : V) x) • x, ?_⟩
+      change h (v : V) _ = z
+      rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hx]
+    obtain ⟨a, ha⟩ := exists_intertwining_lift_of_semisimple hρ q hq
+      (Representation.IntertwiningMap.id _)
+    let w : ρ.invariants := ⟨a 1, fun k ↦ (a.isIntertwining _ _ k 1).symm⟩
+    obtain ⟨z, hz⟩ := (finrank_eq_one_iff_of_nonzero' v hv).mp hsph w
+    have h1 : h (v : V) (w : V) = 1 := ha 1
+    have h0 : h (v : V) (v : V) = 0 := sub_eq_zero.mpr hvbc
+    have he : z • (v : V) = (w : V) := congrArg Subtype.val hz
+    rw [← he, map_smul, h0, smul_zero] at h1
+    exact zero_ne_one h1
   have htop := (hirr h.ker
-      (fun k _ hx ↦ hermitian_radical_group_stable ρ h hK k hx)
-      (fun X _ hx ↦ hermitian_radical_lie_stable σ h hL X hx)).resolve_left
+      (fun k x hx ↦ by
+        rw [LinearMap.mem_ker] at hx ⊢
+        ext y
+        have hi := hK k x (ρ k⁻¹ y)
+        simpa [hx] using hi)
+      (fun X x hx ↦ by
+        rw [LinearMap.mem_ker] at hx ⊢
+        ext y
+        simpa only [hx, LinearMap.zero_apply, add_zero] using hL X x y)).resolve_left
     (fun he ↦ by
       apply hv
       apply Subtype.ext
       change (v : V) = 0
       simpa only [he, Submodule.mem_bot] using hvh)
   exact sub_eq_zero.mp (LinearMap.ker_eq_top.mp htop)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- An endomorphism fixing the spherical vector and intertwining the two actions with themselves up to conjugation preserves the invariant form.
-
-Blueprint: unitary_shimura.spherical_hermitian_uniqueness
--/
-theorem sphericalHermitianForm_invariant_of_fixed_vector
-    (ρ : Representation ℂ K V) (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (hρ : IsSmoothLocallyFinite (I := I) ρ)
-    (hirr : ∀ S : Submodule ℂ V, (∀ k v, v ∈ S → ρ k v ∈ S) →
-      (∀ X v, v ∈ S → σ X v ∈ S) → S = ⊥ ∨ S = ⊤)
-    (hsph : Module.finrank ℂ ρ.invariants = 1)
-    (v : ρ.invariants) (hv : v ≠ 0)
-    (b : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ) (hb : IsInvariantHermitianForm ρ σ b)
-    (T : V →ₗ[ℂ] V) (hTv : T (v : V) = (v : V))
-    (hTK : ∀ k, ∃ k', ∀ x, T (ρ k x) = ρ k' (T x))
-    (hTL : ∀ X, ∃ X', ∀ x, T (σ X x) = σ X' (T x)) :
-    ∀ x y, b (T x) (T y) = b x y := by
-  let c := (b.compl₂ T).comp T
-  have he (x y : V) : c x y = b (T x) (T y) := rfl
-  have hc : IsInvariantHermitianForm ρ σ c := by
-    refine ⟨⟨fun x y ↦ hb.1.eq (T x) (T y)⟩, ?_, ?_⟩
-    · intro k x y
-      obtain ⟨k', hk'⟩ := hTK k
-      rw [he, he, hk', hk', hb.2.1]
-    · intro X x y
-      obtain ⟨X', hX'⟩ := hTL X
-      rw [he, he, hX', hX', hb.2.2]
-  have hbc : c = b := invariantHermitianForm_eq_of_spherical_normalization ρ σ hρ hirr hsph
-    v hv c b hc hb (by rw [he, hTv])
-  intro x y
-  rw [← he, hbc]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- A restricted invariant form on a spherical simple module is invariant
-under the full compact action when the subgroup is normal and the full
-group fixes the spherical vector and transports the real Lie action.
-
-Blueprint: unitary_shimura.spherical_hermitian_uniqueness
--/
-theorem isInvariantHermitianForm_of_normal_spherical_restriction
-    {G : Type*} [Group G] (P : Subgroup G) [P.Normal]
-    [TopologicalSpace P] [IsTopologicalGroup P] [T2Space P] [CompactSpace P]
-    [ChartedSpace H P]
-    (ρ : Representation ℂ G V) (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (adj : G → L → L)
-    (hcov : ∀ k X v, ρ k (σ X v) = σ (adj k X) (ρ k v))
-    (hρ : IsSmoothLocallyFinite (I := I) (ρ.comp P.subtype))
-    (hirr : ∀ S : Submodule ℂ V, (∀ (k : P) v, v ∈ S → ρ k v ∈ S) →
-      (∀ X v, v ∈ S → σ X v ∈ S) → S = ⊥ ∨ S = ⊤)
-    (hsph : Module.finrank ℂ (Representation.invariants (ρ.comp P.subtype)) = 1)
-    (v : Representation.invariants ρ) (hv : v ≠ 0)
-    (b : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ)
-    (hb : IsInvariantHermitianForm (ρ.comp P.subtype) σ b) :
-    IsInvariantHermitianForm ρ σ b := by
-  let F := Representation.invariants (ρ.comp P.subtype)
-  let w : F :=
-    ⟨v.val, fun k ↦ v.property k.val⟩
-  have hw : w ≠ 0 := fun he ↦ hv (Subtype.ext (congrArg (fun y : F ↦ y.val) he))
-  refine ⟨hb.1, fun k ↦ ?_, hb.2.2⟩
-  apply sphericalHermitianForm_invariant_of_fixed_vector (I := I) (ρ.comp P.subtype) σ hρ hirr
-    hsph w hw b hb (ρ k) (v.property k)
-  · intro h
-    let h' : P := ⟨k * (h : G) * k⁻¹,
-      (inferInstance : P.Normal).conj_mem h h.property k⟩
-    refine ⟨h', fun x ↦ ?_⟩
-    change (ρ k * ρ (h : G)) x = (ρ (k * (h : G) * k⁻¹) * ρ k) x
-    rw [← map_mul, ← map_mul, inv_mul_cancel_right]
-  · exact fun X ↦ ⟨adj k X, hcov k X⟩
 
 omit [Module ℝ V] [IsScalarTower ℝ ℂ V] in
 private theorem hermitian_diagonal_im_eq_zero
@@ -144,7 +93,7 @@ Blueprint: unitary_shimura.spherical_hermitian_uniqueness
 -/
 theorem sphericalHermitianForm_pos_def_of_isUnitarizable
     (ρ : Representation ℂ K V) (σ : L →ₗ⁅ℝ⁆ Module.End ℂ V)
-    (hρ : IsSmoothLocallyFinite (I := I) ρ)
+    (hρ : Representation.IsSemisimpleRepresentation ρ)
     (hirr : ∀ S : Submodule ℂ V, (∀ k v, v ∈ S → ρ k v ∈ S) →
       (∀ X v, v ∈ S → σ X v ∈ S) → S = ⊥ ∨ S = ⊤)
     (hsph : Module.finrank ℂ ρ.invariants = 1)

@@ -1,5 +1,4 @@
 import LanglandsLean.AlgebraicGroups.RootData.IrreducibleRootClassification
-import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FundamentalCartanNormalizer
 import TauCeti.LinearAlgebra.RootSystem.Weyl.CartanType
 
@@ -10,7 +9,6 @@ Home node: unitary_shimura.highest_weight_tested_roots.
 Each use is componentwise. The base here reads the ambient component type;
 it is independent of the positive compact base defining a highest weight.
 Longness and strict shortness are measured only in that same component.
-Draft: verification is deferred until all final proof sources are ready.
 -/
 
 noncomputable section

@@ -9,6 +9,12 @@ topics:
 uses:
   - root_data.standard_type_coordinates
   - unitary_shimura.standard_long_root_families
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassifiedLongRootFamilies
+  declarations:
+    - Langlands.RealCoveringGroups.exists_selfCentralizing_maximal_family_of_classified_type
 verification: {}
 ---
 
@@ -37,5 +43,3 @@ long signed pairs on two pairs of axes. The existing standard-family
 construction proves strong orthogonality, maximal length, vanishing common
 root kernel and the stated self-centralizing identity for the same
 original normalized generators. \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

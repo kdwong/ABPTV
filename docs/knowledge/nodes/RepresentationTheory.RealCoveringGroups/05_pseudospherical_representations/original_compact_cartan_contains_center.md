@@ -13,7 +13,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanCenter
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootConjugation
   declarations:
   - Langlands.RealCoveringGroups.center_le_original_compactCartanIntersection
   - Langlands.RealCoveringGroups.mem_global_center_iff_fixes_normalized_generators

@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteTensorProductDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # The sum of the bounds on the two periodic tensor factors -/
 
@@ -12,10 +11,7 @@ open scoped ContDiff Manifold TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : Module ℝ V :=
-  Module.restrictScalars ℝ ℂ V
-private local instance (V : Type*) [AddCommGroup V] [Module ℂ V] : IsScalarTower ℝ ℂ V :=
-  IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 private theorem eigenvalue_norm_le_of_eigenbasis {U X : Type*} [AddCommGroup U] [Module ℂ U]
     (D : Module.End ℂ U) (b : Basis X ℂ U) (a : X → ℂ) (c : ℝ)

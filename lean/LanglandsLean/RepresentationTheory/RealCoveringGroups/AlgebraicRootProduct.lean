@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointTopology
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurves
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
@@ -6,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeig
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusSmooth
 import Mathlib.Algebra.AffineMonoid.UniqueSums
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 import Mathlib.AlgebraicGeometry.AffineSpace
 
 /-! # The ordered product of root curves and the split torus -/
@@ -208,33 +208,12 @@ open CategoryTheory.Limits
 local notation "S" => specOver ℝ ℝ
 local notation "Chart" Q:arg => 𝓘(ℝ, Fin (realPointsDimension (Grp.X Q).left) → ℝ)
 
-abbrev rootProductOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev rootProductGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev rootProductTopology := fun Q ↦ @RealGroupPoints.topology Q
-attribute [local instance] rootProductOver rootProductGrpObj rootProductTopology
-local instance rootProductCharts (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] :
-    ChartedSpace (Fin (realPointsDimension Q.X.left) → ℝ) (S ⟶ Q.X) :=
-  realPointsChartedSpace Q.X.left
-local instance rootProductLieGroup (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) ∞ (S ⟶ Q.X) :=
-  realPoints_lieGroup Q.X.left
-abbrev rootProductT2Space := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] rootProductT2Space
-local instance rootProductLieGroupMinSmoothness (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] : LieGroup (Chart Q) (minSmoothness ℝ 3) (S ⟶ Q.X) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-local instance rootProductFiniteDimensional (Q : Grp (Over (Spec R))) [IsAffine Q.X.left]
-    [Smooth (Q.X.left ↘ Spec R)] :
-    FiniteDimensional ℝ (GroupLieAlgebra (Chart Q) (S ⟶ Q.X)) := by
-  change FiniteDimensional ℝ (Fin (realPointsDimension Q.X.left) → ℝ)
-  infer_instance
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  RealGroupPoints.smoothHom originalCompactComponentsCharted originalCompactComponentsLieGroup originalCompactComponentsT2
+  finiteDimensionalGroupLieAlgebra
 
 local notation "𝔱" => GroupLieAlgebra (Chart T) (S ⟶ T.X)
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-private def rootProductRealHom (j : T ⟶ G) : (S ⟶ T.X) →* (S ⟶ G.X) :=
-  ((yonedaGrp.map j).app (op S)).hom
-
 variable [IsAffine T.X.left] [IsAffine G.X.left]
   [Smooth (T.X.left ↘ Spec R)] [Smooth (G.X.left ↘ Spec R)]
 
@@ -254,20 +233,14 @@ theorem isDominant_complexification_orderedRootProduct [Fintype κ]
     (hu : ∀ (i : κ) (t : ℝ), specOverHom ℝ (Polynomial.aeval t) ≫ u i =
       lieGroupExp (I := Chart G) (t • e i))
     (hspan : (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-      (rootProductRealHom j)).toLinearMap.range ⊔ Submodule.span ℝ (Set.range e) = ⊤) :
+      (realGroupHom j)).toLinearMap.range ⊔ Submodule.span ℝ (Set.range e) = ⊤) :
     IsDominant (((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ)))).map
       (orderedRootProduct j u neg pos)).left) := by
   classical
   let f := orderedRootProduct j u neg pos
-  let J := rootProductRealHom j
+  let J := realGroupHom j
   let dj := LieGroups.homLieDifferential (I := Chart T) (J := Chart G) J
-  have hJ : ContMDiff (Chart T) (Chart G) ∞ J := by
-    let k := j.hom.hom.left
-    let : k.IsOver (Spec R) := ⟨Over.w j.hom.hom⟩
-    let : IsMonHom (k.asOver (Spec R)) := by
-      change IsMonHom j.hom.hom
-      infer_instance
-    exact contMDiff_realPointsMap T.X.left k
+  have hJ : ContMDiff (Chart T) (Chart G) ∞ J := realGroupHom_smooth j
   let τ := Module.Free.ChooseBasisIndex ℝ 𝔱
   let basis : Module.Basis τ ℝ 𝔱 := Module.Free.chooseBasis ℝ 𝔱
   let : Fintype τ := Fintype.ofFinite τ
@@ -343,53 +316,6 @@ theorem isDominant_complexification_orderedRootProduct [Fintype κ]
   change _ * J t * _ = _
   simp only [hu, l, t, List.map_append, List.prod_append, List.map_map, Function.comp_def,
     map_list_prod, curve, Sum.elim_inl, Sum.elim_inr]
-
-open LieAlgebra LieModule in
-set_option maxHeartbeats 600000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- For a splitting Cartan subalgebra equal to the tangent image of the
-torus, the ordered product of its root curves and the torus is dominant
-over the complex numbers.
-
-Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
--/
-theorem exists_dominant_orderedRootProduct_of_root_vectors
-    [GeometricallyConnected (G.X.left ↘ Spec R)] [HasCentralRadical ℝ 𝔤]
-    (j : T ⟶ G) (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra]
-    [IsTriangularizable ℝ a 𝔤]
-    (ha : (LieGroups.homLieDifferential (I := Chart T) (J := Chart G)
-      (rootProductRealHom j)).toLinearMap.range = a.toSubmodule)
-    (e : a.root → 𝔤) (he₀ : ∀ α, e α ≠ 0)
-    (he : ∀ α, e α ∈ weightSpace 𝔤 (α.1 : a → ℝ))
-    (neg pos : List a.root) (hl : (neg ++ pos).Nodup) (hlmem : ∀ i, i ∈ neg ++ pos) :
-    ∃ u : a.root → (RootLine ⟶ G.X),
-      (∀ (i : a.root) (t : ℝ), specOverHom ℝ (Polynomial.aeval t) ≫ u i =
-        lieGroupExp (I := Chart G) (t • e i)) ∧
-      IsDominant (((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ)))).map
-        (orderedRootProduct j u neg pos)).left) := by
-  classical
-  let : IsAlgebraicGroup G.X.left (Spec R) := inferInstance
-  obtain ⟨n, f, hf⟩ := exists_closedImmersion_generalLinear (k := ℝ) G.X.left
-  let k : G ⟶ TauCeti.GeneralLinear.groupScheme ℝ n := f
-  let : IsClosedImmersion k.hom.hom.left := hf
-  let : TopologicalSpace (points ℝ G.X.left ℝ) := realPointsTopology G.X.left
-  let : ChartedSpace (Fin (realPointsDimension G.X.left) → ℝ) (points ℝ G.X.left ℝ) :=
-    realPointsChartedSpace G.X.left
-  let : LieGroup (Chart G) ∞ (points ℝ G.X.left ℝ) :=
-    realPoints_lieGroup G.X.left
-  have hcurve (α : a.root) : ∃ u : RootLine ⟶ G.X,
-      ∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ u =
-        lieGroupExp (I := Chart G) (t • e α) := by
-    obtain ⟨h, hh⟩ := Function.ne_iff.mp (a.isNonZero_coe_root α)
-    have hweight := (mem_weightSpace (M := 𝔤) (α.1 : a → ℝ) (e α)).mp (he α) h
-    obtain ⟨u, hu, _⟩ := exists_algebraic_curve_of_lie_eq_smul G.X.left
-      (I := Chart G) n k (h : 𝔤) (e α) (α.1 h) hh hweight
-    exact ⟨u, hu⟩
-  choose u hu using hcurve
-  refine ⟨u, hu, isDominant_complexification_orderedRootProduct j u neg pos hl hlmem e hu ?_⟩
-  rw [ha]
-  exact sup_span_root_vectors_eq_top a e he₀
-    (fun α ↦ weightSpace_le_genWeightSpace 𝔤 _ (he α))
 
 end Dominance
 

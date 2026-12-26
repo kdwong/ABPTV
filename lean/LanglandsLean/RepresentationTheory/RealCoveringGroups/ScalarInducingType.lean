@@ -9,25 +9,6 @@ open scoped MonoidAlgebra
 
 namespace Langlands.RealCoveringGroups
 
-/-- Every representation on the one-dimensional complex vector space
-is irreducible. -/
-theorem isIrreducible_representation_on_complex
-    {G : Type*} [Group G] (ρ : Representation ℂ G ℂ) :
-    Representation.IsIrreducible ρ := by
-  let : Nontrivial (Subrepresentation ρ) :=
-    ⟨⊥, ⊤, fun h ↦ bot_ne_top (congrArg Subrepresentation.toSubmodule h)⟩
-  refine ⟨fun L ↦ ?_⟩
-  by_cases h : L.toSubmodule = ⊥
-  · exact Or.inl (Subrepresentation.toSubmodule_injective h)
-  · right
-    apply Subrepresentation.toSubmodule_injective
-    obtain ⟨v, hv, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-    have h₁ : (1 : ℂ) ∈ L.toSubmodule := by
-      simpa [smul_eq_mul, hne] using L.toSubmodule.smul_mem v⁻¹ hv
-    apply top_unique
-    intro z _
-    simpa using L.toSubmodule.smul_mem z h₁
-
 /-- If an irreducible representation acts by a scalar character on
 every vector, it is isomorphic to that one-dimensional character. -/
 theorem nonempty_equiv_scalar_character_of_irreducible

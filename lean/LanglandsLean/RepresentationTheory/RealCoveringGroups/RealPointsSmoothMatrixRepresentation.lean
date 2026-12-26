@@ -19,8 +19,8 @@ local notation "pt" => specOver ℝ ℝ
 local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 
-attribute [local instance] groupHomOver groupHomGrpObj groupHomTopology
-  groupHomSmooth groupHomCharts
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth originalCompactComponentsCharted
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The original real points of a smooth affine group admit a faithful

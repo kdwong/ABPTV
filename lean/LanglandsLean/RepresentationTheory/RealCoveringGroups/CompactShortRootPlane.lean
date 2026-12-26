@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimultaneousCayleyCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootRankTwo
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
 
 /-!
 # Compact vectors and centralizers in a short-root plane
@@ -75,6 +74,24 @@ theorem exists_fixed_minus_two_eigenvector_of_compact_plane
     rw [lie_sub z ((1 : ℂ) ⊗ₜ[ℝ] A) (Complex.I ⊗ₜ[ℝ] B), hI,
       lie_smul Complex.I z ((1 : ℂ) ⊗ₜ[ℝ] B), hzA, hzB, smul_zero, sub_self]
 
+section
+
+variable [FiniteDimensional ℝ L] [IsKilling ℝ L] [LieAlgebra.IsSemisimple ℝ L]
+  (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
+  [(IsKilling.rootSystem a).IsNotG2]
+  (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
+  (ha : ∀ h : a, θ (h : L) = -(h : L))
+  (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
+  (hφ : ∀ j, φ j ≠ 0)
+  (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
+  (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
+  (γ α u v : a.root)
+  (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
+  (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
+  (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
+  (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
+
+include hθ ha hφ he hτ hu hv huγ hvγ huα hvα
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1500000 in
@@ -84,20 +101,6 @@ the orthogonal short roots, with the prescribed generators at every root.
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem exists_brackets_normalizedShortGenerators_both
-    [FiniteDimensional ℝ L] [IsKilling ℝ L] [LieAlgebra.IsSemisimple ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsNotG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (ha : ∀ h : a, θ (h : L) = -(h : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
-    (γ α u v : a.root)
-    (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
-    (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
     (hαu : α.1 (IsKilling.coroot u.1) = 1) (hαv : α.1 (IsKilling.coroot v.1) = 1) :
     let Z (j : a.root) := normalizedRootGenerator (φ j)
     ∃ r s : ℝ, (r = 1 ∨ r = -1) ∧ (s = 1 ∨ s = -1) ∧
@@ -159,20 +162,6 @@ weight minus two for the signed sum of the two long compact generators.
 Blueprint: unitary_shimura.highest_weight_spectral_comparison
 -/
 theorem exists_fixed_eigenvector_of_normalizedShortGenerators
-    [FiniteDimensional ℝ L] [IsKilling ℝ L] [LieAlgebra.IsSemisimple ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsNotG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (ha : ∀ h : a, θ (h : L) = -(h : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
-    (γ α u v : a.root)
-    (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
-    (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
     (hαu : α.1 (IsKilling.coroot u.1) = 1) (hαv : α.1 (IsKilling.coroot v.1) = 1) :
     let Z (j : a.root) := normalizedRootGenerator (φ j)
     ∃ r s : ℝ, (r = 1 ∨ r = -1) ∧ (s = 1 ∨ s = -1) ∧
@@ -195,6 +184,8 @@ theorem exists_fixed_eigenvector_of_normalizedShortGenerators
     module
   rw [hD] at hDx
   exact ⟨r, s, hr, hs, x, hx, hθx, hDx, hcent⟩
+
+end
 
 section OrthogonalPlane
 
@@ -268,86 +259,6 @@ theorem normalizedRootGenerator_centralizes_orthogonal_plane_complement
       hstrong (hE j) (hF j) (hE χ) (hF χ)
     rw [hZ, hZ, sub_lie, lie_sub, lie_sub, hee, hef, hfe, hff]
     simp
-
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1500000 in
-/-- For the simultaneous Cayley transform, the compact eigenvector from the
-prescribed short-root generators centralizes the common kernel of the two
-transported long-root functionals.
-
-Blueprint: unitary_shimura.highest_weight_spectral_comparison
--/
-theorem exists_fixed_eigenvector_centralizing_commonRootKernel_of_cayley
-    [LieAlgebra.IsSemisimple ℝ L]
-    (a : LieSubalgebra ℝ L) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a L]
-    [(IsKilling.rootSystem a).IsNotG2]
-    (θ : L ≃ₗ⁅ℝ⁆ L) (hθ : IsCartanInvolution θ)
-    (ha : ∀ h : a, θ (h : L) = -(h : L))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ L)
-    (hφ : ∀ j, φ j ≠ 0)
-    (he : ∀ j : a.root, φ j sl2E ∈ weightSpace L (j.1 : a → ℝ))
-    (hτ : ∀ j X, φ j (sl2NegativeTranspose X) = θ (φ j X))
-    (B : (IsKilling.rootSystem a).RootPositiveForm ℤ)
-    (S : Finset a.root) (hS : (↑S : Set a.root).Pairwise
-      (IsKilling.rootSystem a).IsStronglyOrthogonal)
-    (hmax : ∀ j ∈ S, ∀ δ, B.rootLength δ ≤ B.rootLength j)
-    (γ α u v : a.root) (huS : u ∈ S) (hvS : v ∈ S) (huv : u ≠ v)
-    (hu : (u.1 : a →ₗ[ℝ] ℝ) = (γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (hv : (v.1 : a →ₗ[ℝ] ℝ) = -(γ.1 : a →ₗ[ℝ] ℝ) + (α.1 : a →ₗ[ℝ] ℝ))
-    (huγ : u.1 (IsKilling.coroot γ.1) = 2) (hvγ : v.1 (IsKilling.coroot γ.1) = -2)
-    (huα : u.1 (IsKilling.coroot α.1) = 2) (hvα : v.1 (IsKilling.coroot α.1) = 2)
-    (hαu : α.1 (IsKilling.coroot u.1) = 1) (hαv : α.1 (IsKilling.coroot v.1) = 1)
-    (c : (ℂ ⊗[ℝ] L) ≃ₗ⁅ℂ⁆ (ℂ ⊗[ℝ] L))
-    (hcU : ∀ w ∈ (⨅ j : S, LinearMap.ker (j.1.1 : a →ₗ[ℝ] ℝ)),
-      c ((1 : ℂ) ⊗ₜ[ℝ] (w : L)) = (1 : ℂ) ⊗ₜ[ℝ] (w : L))
-    (hcH : ∀ j ∈ S, c ((1 : ℂ) ⊗ₜ[ℝ] ((IsKilling.coroot j.1 : a) : L)) =
-      Complex.I ⊗ₜ[ℝ] normalizedRootGenerator (φ j)) :
-    let Z (j : a.root) := normalizedRootGenerator (φ j)
-    let aC := complexifiedLieSubalgebra a
-    let bC := aC.map c.toLieHom
-    let e := aC.equivMapOfInjective (f := c.toLieHom) c.injective
-    ∀ p q : bC →ₗ[ℂ] ℂ,
-      (∀ w : a, ∀ hw : (1 : ℂ) ⊗ₜ[ℝ] (w : L) ∈ aC,
-        p (e ⟨_, hw⟩) = (u.1 w : ℂ)) →
-      (∀ w : a, ∀ hw : (1 : ℂ) ⊗ₜ[ℝ] (w : L) ∈ aC,
-        q (e ⟨_, hw⟩) = (v.1 w : ℂ)) →
-      ∃ r s : ℝ, (r = 1 ∨ r = -1) ∧ (s = 1 ∨ s = -1) ∧
-        ∃ x : ℂ ⊗[ℝ] L, x ≠ 0 ∧ complexificationLieEquiv θ x = x ∧
-          ⁅Complex.I ⊗ₜ[ℝ] (r • Z u - s • Z v), x⁆ = (-2 : ℂ) • x ∧
-          ∀ z : bC, p z = 0 → q z = 0 → ⁅(z : ℂ ⊗[ℝ] L), x⁆ = 0 := by
-  intro Z aC bC e p q hp hq
-  obtain ⟨r, s, hr, hs, x, hx, hθx, hDx, hcent⟩ :=
-    exists_fixed_eigenvector_of_normalizedShortGenerators a θ hθ ha φ hφ he hτ γ α u v
-      hu hv huγ hvγ huα hvα hαu hαv
-  have hZcent (χ : a.root) (hplane : ∃ r s : ℝ, (χ.1 : a →ₗ[ℝ] ℝ) =
-      r • (u.1 : a →ₗ[ℝ] ℝ) + s • (v.1 : a →ₗ[ℝ] ℝ)) :
-      ∀ z : bC, p z = 0 → q z = 0 →
-        ⁅(z : ℂ ⊗[ℝ] L), (1 : ℂ) ⊗ₜ[ℝ] Z χ⁆ = 0 := by
-    obtain ⟨hU, hJ⟩ := normalizedRootGenerator_centralizes_orthogonal_plane_complement
-      a θ ha φ he hτ B S hS hmax u v χ huS hvS hplane
-    apply centralizes_commonRootKernel_of_cayley a S hS u v huS hvS huv c p q hp hq
-      ((1 : ℂ) ⊗ₜ[ℝ] Z χ)
-    · intro w hw
-      have hU₀ : ⁅(w : L), Z χ⁆ = 0 := hU w hw
-      rw [hcU w hw, LieAlgebra.ExtendScalars.bracket_tmul, one_mul,
-        hU₀, TensorProduct.tmul_zero]
-    · intro j hj hju hjv
-      have hJ₀ : ⁅normalizedRootGenerator (φ j), Z χ⁆ = 0 := hJ j hj hju hjv
-      rw [hcH j hj, LieAlgebra.ExtendScalars.bracket_tmul, mul_one,
-        hJ₀, TensorProduct.tmul_zero]
-  refine ⟨r, s, hr, hs, x, hx, hθx, hDx, ?_⟩
-  intro z hpz hqz
-  apply hcent (z : ℂ ⊗[ℝ] L)
-  · apply hZcent γ _ z hpz hqz
-    refine ⟨(2⁻¹ : ℝ), -(2⁻¹ : ℝ), ?_⟩
-    rw [hu, hv]
-    module
-  · apply hZcent α _ z hpz hqz
-    refine ⟨(2⁻¹ : ℝ), (2⁻¹ : ℝ), ?_⟩
-    rw [hu, hv]
-    module
-
 
 end OrthogonalPlane
 

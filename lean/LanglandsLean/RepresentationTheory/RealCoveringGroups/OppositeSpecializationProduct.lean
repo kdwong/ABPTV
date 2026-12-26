@@ -1,11 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationScheme
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationKernelGeometry
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Mathlib.AlgebraicGeometry.Group.Affine
 import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.Topology.JacobsonSpace
-import Mathlib.Topology.NoetherianSpace
-import Mathlib.Topology.Sober
 
 /-!
 # Multiplication of the opposite specialization kernel and the filtration group
@@ -187,8 +183,7 @@ open CategoryTheory.Limits Opposite TauCeti Langlands.AlgebraicGeometry Langland
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 
-local instance oppositeProductOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-local instance oppositeProductGrpObj (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 750000 in
@@ -348,6 +343,5 @@ theorem universallyInjective_oppositeSpecializationKernel_mul_filtration
   change Disjoint (i₂.comp i₁).range (subgroupSchemePoints G P T)
   rw [MonoidHom.range_comp]
   exact disjoint_oppositeSpecializationKernel_filtration_points f m P Q hP hQ hQpoints r hr B
-
 
 end Langlands.RealCoveringGroups

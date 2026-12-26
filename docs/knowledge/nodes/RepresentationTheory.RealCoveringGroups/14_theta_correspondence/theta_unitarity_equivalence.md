@@ -50,7 +50,7 @@ tags:
 
 # Unitarity Equivalence for the Symplectic Shimura Correspondence
 
-**Scope of the formal deduction.** Lemma 14.1 and Facts 1 and 2
+**Scope of the formal deduction.** [Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and Facts 1 and 2
 are explicitly admitted. Adams–Barbasch's induction principle,
 Li's stable-range and low-rank theorems, Przebinda's infinitesimal-character
 correspondence, and the joint-harmonics comparison are also explicitly
@@ -63,20 +63,24 @@ chosen distinguished classes by applying
 Its realization retains the original Section 8 reduction and Section 13
 intertwiner comparisons. Every complex parameter is signed-permutation equivalent to
 one with its real coordinates nonnegative and weakly decreasing, followed
-by its nonreal coordinates. Applying Lemma 14.8 to this real block proves
+by its nonreal coordinates. Applying [[node:unitary_shimura.metaplectic_coordinate_bound|Lemma 14.8]] to this real block proves
 that each real coordinate of a unitary rank-$l$ metaplectic constituent
 has absolute value at most $l-1/2$. The normalization preserves repeated
 and zero coordinates. Choosing the auxiliary rank above the fixed
 orthogonal parameter then proves the rank equality without the orthogonal
-bound of Lemma 14.6. The original-family declarations invoke the resulting
+bound of [Lemma 14.6](https://doi.org/10.1090/S0894-0347-06-00530-3). The original-family declarations invoke the resulting
 `metaplectic_fact0b`.
 
 The spherical orthogonal and specified pseudospherical metaplectic
 distinguished families, with their usual parametrization up to signed
 permutation, are supplied for all ranks. Their values are isomorphism
-classes of the existing joint compact-group and complexified-real-Lie-algebra
-representations. Unitarizability is the descent of the existing invariant
-positive definite Hermitian form condition to these isomorphism classes.
+classes of the compact and complexified Lie algebra actions. In [Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3)
+the metaplectic module is an irreducible
+[[node:unitary_shimura.harish_chandra_modules|algebraic Harish-Chandra module]].
+The half-determinant type is tested on the inverse image of $U(n)$ in the
+double cover. Unitarizability requires a positive definite form invariant
+under that compact real form and infinitesimally invariant under the real
+Lie algebra.
 The same-rank theta map is supplied on the ranges of these families.
 Its values and injectivity are the hypotheses `h14_1` and `h14_1_inj`.
 No total theta lift is asserted on representations for which the lift vanishes.
@@ -85,7 +89,7 @@ The new mathematical argument proves the rank equality, cancellation with
 multiplicities, both unitarity implications, and bijectivity of the restriction.
 It covers all complex parameters. The reverse implication uses the admitted
 induction principle and stable-range theorem directly, without invoking
-Theorem 13.24 or a real-infinitesimal-character restriction.
+[Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3) or a real-infinitesimal-character restriction.
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 704; [Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and [Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 743, with proof through p. 750. This is the symplectic unitarity equivalence, with the parameter identification supplied by [ABPTV, Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3) and the proof developed in Section 14.
 
@@ -198,9 +202,16 @@ component \(SO(n+1,n)^0\), using [ABPTV, Lemma 4.20](https://doi.org/10.1090/S08
 \(SO(n+1,n)\) formulation of [ABPTV, Theorem 1.5](https://doi.org/10.1090/S0894-0347-06-00530-3), without an assumption
 that the full real special orthogonal group is connected. \(\square\)
 
-The Lean declaration `theorem15` uses Theorem 14.2 on the supplied
-distinguished families. Its parametrization is verified by
-`exists_metaplectic_normalized_parameter`, and the determinant-one
-comparison follows from the verified finite-index restriction theorem
-`JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex`.
-The comparison of Lemma 14.1 is the admitted same-rank identification.
+**Scope of the formal deduction.** The theorem `theorem15` takes as hypotheses
+the parametrization of the simple Harish-Chandra modules containing the
+half-determinant type, the same-rank identification in
+[ABPTV, Lemma 14.1](https://doi.org/10.1090/S0894-0347-06-00530-3),
+the unitarity equivalence in
+[ABPTV, Theorem 14.2](https://doi.org/10.1090/S0894-0347-06-00530-3)
+and the determinant-one restriction comparison.
+The first hypothesis is established separately by
+`exists_metaplectic_normalized_parameter` for the specified complexification,
+normalized principal series and genuine half-determinant character. The
+restriction comparison follows from
+`JointRepresentation.isUnitarizableClass_iff_comp_of_finiteIndex` for the
+determinant-one subgroup. The same-rank identification remains an assumption.

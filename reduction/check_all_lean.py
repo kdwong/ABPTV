@@ -6,12 +6,19 @@ import json
 import subprocess
 from pathlib import Path
 
-from inventory import ROOT, save_json
+from inventory import ROOT, inventory, save_json
+from verify_fpp import ARCHIVED, MANIFEST, check as check_fpp
 
 
 def project_sources(edition):
-    inventory = ROOT / "reduction" / edition / "modules.tsv"
-    with inventory.open(encoding="utf8", newline="") as stream:
+    if edition == "current":
+        rows, missing = inventory("WORKTREE")
+        if missing:
+            raise ValueError(f"Unresolved project imports: {missing}")
+        return {row["module"]: {**row, "imports": " ".join(row["imports"])}
+                for row in rows.values() if row["module"] and row["category"] != "vendor"}
+    path = ROOT / "reduction" / edition / "modules.tsv"
+    with path.open(encoding="utf8", newline="") as stream:
         return {row["module"]: row for row in csv.DictReader(stream, delimiter="\t")
                 if row["module"] and row["category"] != "vendor"}
 
@@ -31,14 +38,16 @@ def closure(names, graph):
 def plan(edition):
     graph = project_sources(edition)
     primary = {n for n, row in graph.items() if row["category"].startswith("ABPTV-")}
-    protected_record = ROOT / "reduction/verification/fpp-example/protected-sources.json"
-    protected = {p.removeprefix("lean/").removesuffix(".lean").replace("/", ".")
-                 for p in json.loads(protected_record.read_text(encoding="utf8"))["sha256"]}
+    if edition == "current":
+        sources = check_fpp().keys() - ARCHIVED
+    else:
+        sources = json.loads(MANIFEST.read_text(encoding="utf8"))["sha256"]
+    protected = {p.removeprefix("lean/").removesuffix(".lean").replace("/", ".") for p in sources}
     assert (primary | protected) <= graph.keys()
     project_library = {n for n in graph if n.startswith("LanglandsLean.")}
     ordinary = closure(["LanglandsLean"], graph)
     outside = (primary | protected | project_library) - ordinary
-    # The ten top-level audit files are checked with Lean itself. Lake owns all
+    # Top-level audit files are checked with Lean itself. Lake owns all
     # names in the LanglandsLean library and supplies the ordinary import paths.
     direct = {n for n in outside if not n.startswith("LanglandsLean.")}
     imports_of_direct = closure(direct, graph) - direct

@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CorootReflectionRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaTangent
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
-import Mathlib.LinearAlgebra.Prod
 
 /-!
 # The sum of the original Iwasawa inclusion differentials
@@ -19,12 +18,7 @@ open scoped ContDiff Manifold LieGroup
 
 namespace Langlands.RealCoveringGroups
 
-
-local instance {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [Group G] [TopologicalSpace G] [ChartedSpace E G] :
-    FiniteDimensional ℝ (GroupLieAlgebra 𝓘(ℝ, E) G) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in

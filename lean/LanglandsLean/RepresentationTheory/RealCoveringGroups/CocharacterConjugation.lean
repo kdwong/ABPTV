@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Algebra.Group.Submonoid.Units
-import Mathlib.Algebra.Polynomial.Eval.Defs
 
 /-!
 # Conjugation by an integral diagonal cocharacter

@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSmoothSubrepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFiniteIntertwinerLifting
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
 import Mathlib.RepresentationTheory.Invariants
-import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Smooth local finiteness of subrepresentations
@@ -174,7 +173,8 @@ theorem IsAdmissible.of_surjective [IsTopologicalGroup K] [T2Space K] [CompactSp
   let L := Representation.IntertwiningMap.llcomp τ.ρ ρ σ q
   have hL : Function.Surjective L := by
     intro f
-    obtain ⟨a, ha⟩ := exists_intertwining_lift_of_smoothLocallyFinite hs hsρ q hq f
+    obtain ⟨a, ha⟩ := exists_intertwining_lift_of_semisimple
+      (isSemisimpleRepresentation_of_smoothLocallyFinite _ hsρ) q hq f
     exact ⟨a, DFunLike.ext _ _ ha⟩
   let := hρ τ hs hi
   exact Module.Finite.of_surjective L hL

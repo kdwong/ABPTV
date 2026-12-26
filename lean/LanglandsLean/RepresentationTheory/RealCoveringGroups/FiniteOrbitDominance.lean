@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Linarith
 
 /-!

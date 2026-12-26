@@ -63,48 +63,6 @@ theorem rootRotation_eq_rankOneImage
     rw [hγ0, hη0, map_one]
     rfl
 
-/-- The existing prescribed root element has the literal underlying value
-of the actual integrated rank-one curve at pi.
-
-Blueprint: unitary_shimura.rank_one_cover_endpoint
--/
-theorem rootCoverElement_eq_rankOneImage
-    (q : RealCoveringGroup.AlgebraicDoubleCover S U)
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (hC : IsCoveringMap (C.proj : E → G))
-    (K M : Subgroup G) (γ : ℝ → C.preimage K)
-    (hγ : Continuous γ) (hγ0 : γ 0 = 1)
-    (hm : ((γ Real.pi) : E) ∈ C.preimage M)
-    (Φ : U →* E) (hΦ : Continuous Φ) (φ : S →* G)
-    (hd : C.proj.comp Φ = φ.comp q.proj)
-    (η : ℝ → U) (hη : Continuous η) (hη0 : η 0 = 1)
-    (hbase : ∀ t : ℝ, C.proj ((γ t) : E) = φ (q.proj (η t))) :
-    (rootCoverElement C K M γ hm : E) = Φ (η Real.pi) :=
-  congrFun (rootRotation_eq_rankOneImage q C hC K γ hγ hγ0 Φ hΦ φ hd η hη hη0 hbase)
-    Real.pi
-
-/-- The actual source-cover square identity is transported to the existing
-prescribed root element. Its value is computed through the original homomorphism.
-
-Blueprint: unitary_shimura.rank_one_cover_endpoint
--/
-theorem rootCoverElement_sq_rankOneImage
-    (q : RealCoveringGroup.AlgebraicDoubleCover S U)
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (hC : IsCoveringMap (C.proj : E → G))
-    (K M : Subgroup G) (γ : ℝ → C.preimage K)
-    (hγ : Continuous γ) (hγ0 : γ 0 = 1)
-    (hm : ((γ Real.pi) : E) ∈ C.preimage M)
-    (Φ : U →* E) (hΦ : Continuous Φ) (φ : S →* G)
-    (hd : C.proj.comp Φ = φ.comp q.proj)
-    (η : ℝ → U) (hη : Continuous η) (hη0 : η 0 = 1)
-    (hbase : ∀ t : ℝ, C.proj ((γ t) : E) = φ (q.proj (η t)))
-    (hperiod : (η Real.pi) ^ 2 = q.z) :
-    (rootCoverElement C K M γ hm : E) ^ 2 = Φ q.z := by
-  rw [rootCoverElement_eq_rankOneImage q C hC K M γ hγ hγ0 hm Φ hΦ φ hd
-    η hη hη0 hbase]
-  exact doubleCover_image_sq q Φ (η Real.pi) hperiod
-
 section DifferentialComparison
 
 variable {FG HG : Type*} [NormedAddCommGroup FG] [NormedSpace ℝ FG]

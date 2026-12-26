@@ -1,14 +1,12 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalConnectedTestSetInvariance
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveCompactNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductivePrescribedHighestWeightLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanPullback
 
 /-!
 # Highest-weight level on the original connected compact source
 
 Home node: unitary_shimura.original_reductive_highest_weight.
 All comparisons and test-set properties are derived for the original objects.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section
@@ -19,7 +17,6 @@ open scoped ContDiff Manifold TensorProduct Classical
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
-
 
 variable {EG HG G EK HK K A : Type*}
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]
@@ -33,9 +30,7 @@ variable {EG HG G EK HK K A : Type*}
 
 local notation "L" => GroupLieAlgebra IG G
 
-local instance originalReductiveHighestWeightTargetFinite : FiniteDimensional ℝ L := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [HasCentralRadical ℝ (GroupLieAlgebra IG G)]
   (p : K →* G) (hp : ContMDiff IK IG ∞ p)

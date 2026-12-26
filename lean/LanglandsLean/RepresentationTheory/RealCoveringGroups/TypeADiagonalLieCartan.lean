@@ -2,8 +2,6 @@ import Mathlib.Algebra.Lie.Classical
 import Mathlib.Algebra.Lie.Weights.Cartan
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.Linarith
 
 /-! # The trace-zero diagonal Cartan subalgebra in type A -/
 

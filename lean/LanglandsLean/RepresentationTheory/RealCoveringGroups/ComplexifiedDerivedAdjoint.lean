@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
 
 /-! # The adjoint action on the complexified derived Lie algebra
@@ -26,7 +25,6 @@ variable {E H G K : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [Group G] [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G]
   [Group K]
-
 
 local notation "D" => derivedSeries ℝ (GroupLieAlgebra I G) 1
 
@@ -137,35 +135,6 @@ theorem complexifiedDerivedAdjoint_fixes_cartan_of_centralizes
     | add X Y hX hY => simp only [map_add, hX, hY]
   simpa only [hW] using hfixed W
 
-set_option backward.isDefEq.respectTransparency false in
-/-- The compact intersection with an actual commutative torus image fixes
-the complexified derived Cartan. Its fixed-vector condition is a consequence
-of membership in that intersection. -/
-theorem complexifiedDerivedAdjoint_fixes_torus_cartan
-    (j : A →* G) (hj : ContMDiff IA I ∞ j)
-    (hcommA : ∀ s t : A, Commute s t)
-    (a : LieSubalgebra ℝ (GroupLieAlgebra I G))
-    (hrange : (LieGroups.homLieDifferential (I := IA) (J := I) j).toLinearMap.range =
-      a.toSubmodule) (C : Subgroup G) :
-    ∀ (m : ↥(j.range ⊓ C)) (Z : complexifiedLieSubalgebra (a.comap (D).incl)),
-      complexifiedDerivedAdjoint (I := I) C.subtype
-        (Subgroup.inclusion (inf_le_right : j.range ⊓ C ≤ C) m) (Z : ℂ ⊗[ℝ] D) =
-      (Z : ℂ ⊗[ℝ] D) := by
-  intro m Z
-  obtain ⟨t, ht⟩ := m.property.1
-  have hcentral (u : A) :
-      C.subtype (Subgroup.inclusion (inf_le_right : j.range ⊓ C ≤ C) m) * j u =
-      j u * C.subtype (Subgroup.inclusion (inf_le_right : j.range ⊓ C ≤ C) m) := by
-    change (m : G) * j u = j u * (m : G)
-    rw [← ht]
-    exact ((hcommA t u).map j).eq
-  exact complexifiedDerivedAdjoint_fixes_cartan_of_centralizes IA j hj a hrange
-    C.subtype (Subgroup.inclusion (inf_le_right : j.range ⊓ C ≤ C) m) hcentral Z
-
 end Torus
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.complexifiedDerivedAdjoint_map_lie
-#print axioms Langlands.RealCoveringGroups.complexifiedDerivedAdjoint_fixes_cartan_of_centralizes
-#print axioms Langlands.RealCoveringGroups.complexifiedDerivedAdjoint_fixes_torus_cartan

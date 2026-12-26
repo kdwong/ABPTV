@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBExteriorDegrees
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
-import Mathlib.Algebra.GroupWithZero.Units.Fintype
-import Mathlib.Data.Sum.Order
 
 /-! # Cartan fixed vectors in the odd orthogonal exterior tensor
 
@@ -22,10 +20,7 @@ local notation "I" => (Unit ⊕ J)
 local notation "IL" => (Unit ⊕ₗ J)
 local notation "O[" X "]" => (Matrix.specialOrthogonalGroup X ℝ : Type _)
 
-private def sharedCoordinateEmbedding (J : Type*) : J ↪ Unit ⊕ J :=
-  ⟨Sum.inr, Sum.inr_injective⟩
-
-local notation "e" => sharedCoordinateEmbedding J
+local notation "e" => (Function.Embedding.inr : J ↪ Unit ⊕ J)
 local notation "N" => orthogonalProductSplitNormalizer e
 set_option quotPrecheck false in
 local notation "M" => (orthogonalProductSplitWeylAction e).ker
@@ -35,7 +30,7 @@ local notation "V[" r "," s "]" => (W[I,r] ⊗[ℂ] W[J,s])
 local notation "B[" r "," s "]" => Basis.tensorProduct
   (Basis.exteriorPower r (Pi.basisFun ℂ IL)) (Basis.exteriorPower s (Pi.basisFun ℂ J))
 
-local instance typeBExteriorTensorModule (r s : ℕ) : Module ℂ V[r,s] := TensorProduct.instModule
+attribute [local instance] TensorProduct.instModule
 
 local instance typeBExteriorTensorAddCommGroup (r s : ℕ) : AddCommGroup V[r,s] :=
   Module.addCommMonoidToAddCommGroup ℂ
@@ -130,7 +125,7 @@ private def typeB_signKernelElement (d : D) : M := by
       P.val i (e j) = if i = e j then ((d.val j : ℤ) : ℝ) else 0 := by
     change P.val i (Sum.inr j) = _
     by_cases hij : i = Sum.inr j <;>
-      simp [P, sharedCoordinateEmbedding, determinantOneExtendedSigns,
+      simp [P, determinantOneExtendedSigns,
         diagonalSignsToSpecialOrthogonal, extendedSigns, hij]
   have hQ (i j : J) : Q.val i j = if i = j then ((d.val j : ℤ) : ℝ) else 0 := by
     by_cases hij : i = j <;> simp [Q, diagonalSignsToSpecialOrthogonal, hij]
@@ -146,14 +141,6 @@ private theorem typeB_signKernelElement_surjective :
 
 theorem typeB_splitWeylKernel_finite : Finite ↥M :=
   Finite.of_surjective typeB_signKernelElement typeB_signKernelElement_surjective
-
-private def complexSign : ℤˣ →* ℂ where
-  toFun d := ((d : ℤ) : ℂ)
-  map_one' := by norm_num
-  map_mul' d c := by simp
-
-private theorem complexSign_eq_one (d : ℤˣ) : complexSign d = 1 ↔ d = 1 := by
-  rcases Int.units_eq_one_or d with rfl | rfl <;> norm_num [complexSign]
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem typeB_signKernel_on_basis (r s : ℕ) (d : D)
@@ -222,7 +209,7 @@ theorem mem_typeBExteriorTensor_invariants_iff (r s : ℕ) (x : V[r,s]) :
     have hz := hx (typeB_signKernelElement z)
     change ρ[r,s] (typeB_signKernelElement z).val x = x at hz
     rw [hz] at he
-    exact (complexSign_eq_one _).mp
+    exact (complexSign_eq_one_iff _).mp
       (mul_right_cancel₀ hp (he.symm.trans (one_mul _).symm))
   · intro hx z
     obtain ⟨d, rfl⟩ := typeB_signKernelElement_surjective z
@@ -235,7 +222,7 @@ theorem mem_typeBExteriorTensor_invariants_iff (r s : ℕ) (x : V[r,s]) :
     · rw [hp, mul_zero]
     · have hχ : χ d p = 1 :=
         (prod_even_signs_mul_prod_eq_one_iff _ _).mpr (hx p hp) d.val d.property
-      rw [(complexSign_eq_one _).mpr hχ, one_mul]
+      rw [(complexSign_eq_one_iff _).mpr hχ, one_mul]
 
 private def lexSumOptionEquiv : IL ≃ Option J where
   toFun x := Sum.elim (fun _ ↦ none) some (ofLex x)

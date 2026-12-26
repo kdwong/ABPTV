@@ -45,7 +45,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
   declarations:
   - Langlands.RealCoveringGroups.exists_closedSplitTorus_of_diagonalExponential
-  - Langlands.RealCoveringGroups.exists_closedSplitTorus_of_real_diagonalExponential
   - Langlands.RealCoveringGroups.exists_orderedCocharacter_of_real_diagonalExponential
   - Langlands.RealCoveringGroups.mem_maximalTorus_of_diagonalExponential
   - Langlands.RealCoveringGroups.regular_eq_zero_of_eval_complexified_squareRealPoints
@@ -265,3 +264,5 @@ cocharacter assertion, the integer pairing $\langle\chi,c\rangle$ is the
 exponent of $\chi\circ c$, so $\chi(c(-1))=(-1)^{\langle\chi,c\rangle}$.
 The even pairings imply centrality. The odd pairing distinguishes $c(-1)$
 from the identity, and $j$ is injective on real points. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/DiagonalExponentialTorus.lean#L364) includes supplementary proofs for this entry.

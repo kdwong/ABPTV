@@ -1,10 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricArbitraryCartanComplementarySeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelRootSigns
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrescribedFiniteCommonCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverFullSphericalSeries
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCommonBorelLogarithms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPositiveRootCoordinates
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarSphericalComplementarySeries
 
 /-!
 # The prescribed comparison from the original torus inclusion differentials
@@ -54,7 +49,7 @@ set_option maxHeartbeats 4000000 in
 gives the original geometric complementary-series comparison under the
 prescribed local Cartan map itself, for arbitrary positive systems.
 
-Blueprint: unitary_shimura.linear_pseudospherical_criteria, unitary_shimura.linear_pseudospherical_types
+Blueprint: unitary_shimura.linear_pseudospherical_types
 -/
 theorem exists_original_geometric_complementarySeries_prescribed_torus_maps
     (G₁ G₂ : Grp (Over S))
@@ -251,26 +246,14 @@ theorem exists_original_geometric_complementarySeries_prescribed_torus_maps
     have heT (Y : Tangent A₁) : (eT Y : Tangent G₁) =
         LieGroups.homLieDifferential (I := Chart A₁) (J := Chart G₁) j₁ Y :=
       hc₁ Y
-    ext X
-    constructor
-    · rintro ⟨Y, rfl⟩
-      exact (heT Y) ▸ (eT Y).property
-    · intro hX
-      obtain ⟨Y, hY⟩ := eT.surjective ⟨X, hX⟩
-      exact ⟨Y, (heT Y).symm.trans (congrArg Subtype.val hY)⟩
+    exact range_eq_cartan_of_linearEquiv _ eT heT
   have hTimage₂ : (LieGroups.homLieDifferential
       (I := Chart A₂) (J := Chart G₂) j₂).toLinearMap.range = a₂.toSubmodule := by
     let eT : Tangent A₂ ≃ₗ[ℝ] a₂ := cT₂.toLinearEquiv.trans c₂.symm
     have heT (Y : Tangent A₂) : (eT Y : Tangent G₂) =
         LieGroups.homLieDifferential (I := Chart A₂) (J := Chart G₂) j₂ Y :=
       hc₂ Y
-    ext X
-    constructor
-    · rintro ⟨Y, rfl⟩
-      exact (heT Y) ▸ (eT Y).property
-    · intro hX
-      obtain ⟨Y, hY⟩ := eT.surjective ⟨X, hX⟩
-      exact ⟨Y, (heT Y).symm.trans (congrArg Subtype.val hY)⟩
+    exact range_eq_cartan_of_linearEquiv _ eT heT
   refine ⟨a₁, hCartan₁, a₂, hCartan₂, H₁, H₂, c₁, c₂, m₁, m₂, log₁, log₂,
     s₁, p₁, s₂, p₂, hreg₁, hreg₂, hBimage₁, hBimage₂,
     hsB₁, hsp₁, hsB₂, hsp₂, hfactor₁, hfactor₂, hc₁, hc₂, ?_⟩

@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneAbsoluteMultiplicityScalars
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # Vanishing of the forbidden absolute-weight multiplicities
@@ -78,55 +77,5 @@ theorem intertwiner_rotationWeight_eq_zero_of_forbidden_weight
   change φ (μ (r Real.pi) v) = μ₀ (r Real.pi) (φ v) at h
   rw [(mem_rotationWeightSpace μ r k v).mp hv Real.pi, map_smul] at h
   exact h.symm
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Vanishing of the forbidden absolute-weight multiplicities.
-
-Blueprint: unitary_shimura.normalized_rank_one_scalars
--/
-theorem subsingleton_absoluteRotationMultiplicity_of_forbidden_weight
-    {K V W : Type*} [Group K] [AddCommGroup V] [Module ℂ V]
-    [AddCommGroup W] [Module ℂ W]
-    (C : Subgroup K) [Finite C] (r : ℝ → K) (hπ : r Real.pi ∈ C)
-    (hconj : ∀ m : C,
-      (∀ t : ℝ, r t * (m : K) = (m : K) * r t) ∨
-      (∀ t : ℝ, r t * (m : K) = (m : K) * r (-t)))
-    (μ : Representation ℂ K V) (μ₀ : Representation ℂ K W) (κ k : ℝ)
-    (hweights : ∀ w : W, ∃ w₁ w₂ : W, w = w₁ + w₂ ∧
-      (∀ t : ℝ, μ₀ (r t) w₁ =
-        Complex.exp (((κ * t : ℝ) : ℂ) * Complex.I) • w₁) ∧
-      ∀ t : ℝ, μ₀ (r t) w₂ =
-        Complex.exp (((-κ * t : ℝ) : ℂ) * Complex.I) • w₂)
-    (hplus : ¬ ∃ n : ℤ, k = κ + 2 * (n : ℝ))
-    (hminus : ¬ ∃ n : ℤ, k = -κ + 2 * (n : ℝ)) :
-    let S := absoluteRotationWeightSubrepresentation C μ r hconj k
-    Subsingleton (Representation.IntertwiningMap S.toRepresentation (μ₀.comp C.subtype)) := by
-  intro S
-  have hp : ¬ ∃ n : ℤ, -k = κ + 2 * (n : ℝ) := by
-    rintro ⟨n, hn⟩
-    apply hminus
-    refine ⟨-n, ?_⟩
-    push_cast
-    linarith
-  have hm : ¬ ∃ n : ℤ, -k = -κ + 2 * (n : ℝ) := by
-    rintro ⟨n, hn⟩
-    apply hplus
-    refine ⟨-n, ?_⟩
-    push_cast
-    linarith
-  have hzero (φ : Representation.IntertwiningMap S.toRepresentation (μ₀.comp C.subtype)) :
-      φ = 0 := by
-    obtain ⟨Φ, hΦ⟩ := exists_intertwiningMap_extension (μ.comp C.subtype)
-      (μ₀.comp C.subtype) S φ
-    ext v
-    change φ v = 0
-    rw [← hΦ v]
-    obtain ⟨v₁, h₁, v₂, h₂, he⟩ := Submodule.mem_sup.mp v.property
-    have hz₁ := intertwiner_rotationWeight_eq_zero_of_forbidden_weight
-      C r hπ μ μ₀ κ k hweights hplus hminus Φ v₁ h₁
-    have hz₂ := intertwiner_rotationWeight_eq_zero_of_forbidden_weight
-      C r hπ μ μ₀ κ (-k) hweights hp hm Φ v₂ h₂
-    rw [← he, map_add, hz₁, hz₂, add_zero]
-  exact ⟨fun φ ψ ↦ (hzero φ).trans (hzero ψ).symm⟩
 
 end Langlands.RealCoveringGroups

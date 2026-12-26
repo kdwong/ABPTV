@@ -1,3 +1,0 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoweightRootDatumPairing
-#print axioms Langlands.RealCoveringGroups.rootDatumOnCoweightLattice_root_coroot_pairing
-#print axioms Langlands.RealCoveringGroups.rootDatumOnCoweightLattice_pairingIn

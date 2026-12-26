@@ -13,7 +13,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterCartanBound
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCenterBound
   declarations:
   - Langlands.RealCoveringGroups.finite_and_card_complexCenter_le_of_cartanDet
 verification:

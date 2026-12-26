@@ -19,14 +19,12 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperatorPositivity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetitePositivityTransfer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteConstituentComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetitePositivityTransfer
   declarations:
   - Langlands.RealCoveringGroups.weylWordOperator_intertwining
   - Langlands.RealCoveringGroups.nonnegative_of_irreducible_embeddings
   - Langlands.RealCoveringGroups.ordinary_intertwiner_intertwining
   - Langlands.RealCoveringGroups.ordinary_nonnegative_iff_of_constituents
-  - Langlands.RealCoveringGroups.weylWordOperator_nonnegative_iff_of_constituents
   - Langlands.RealCoveringGroups.petiteWeylConstituents_occurrence_iff
   - Langlands.RealCoveringGroups.petite_positivity_transfer
   - Langlands.RealCoveringGroups.petiteWeylConstituents_eq_imp_occurrence_iff
@@ -50,7 +48,7 @@ tags:
 
 # Transfer of Positivity on Petite Compact Types
 
-**Accepted hypotheses.** Theorem 13.10 is assumed without a Lean proof, as
+**Accepted hypotheses.** [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) is assumed without a Lean proof, as
 authorized by the owner on 20 November 2026. The assumption includes the
 identification of the normalized invariant form on the distinguished
 constituent with the form induced by the ordinary long intertwiner,
@@ -65,10 +63,10 @@ containing the inducing type, let
 \[
 E_\mu=\operatorname{Hom}_{\widetilde M}(V_\mu,V_{\mu_0}).
 \]
-Its Weyl representation is the existing representation of Definition 10.5.
+Its Weyl representation is the existing representation of [[node:unitary_shimura.compact_multiplicity_weyl_action|Definition 10.5]].
 The positive definite compact-invariant forms induce the positive
 definite form on \(E_\mu\). The sets \(\Sigma_{\widetilde K}\),
-\(\Sigma_{K^\ell}\), and \(\Sigma_W\) are those of Definition 10.7.
+\(\Sigma_{K^\ell}\), and \(\Sigma_W\) are those of [Definition 10.7](https://doi.org/10.1090/S0894-0347-06-00530-3).
 Nonnegativity on a compact family means nonnegativity of the normalized
 invariant form on every corresponding isotypic subspace, as in
 [[result:13.11]].
@@ -127,7 +125,7 @@ functional to the identity and pass to the limit at one. Continuity
 and uniqueness of limits prove the identity at the ordinary value.
 Linear functionals separate the finite-dimensional spaces.
 
-By the assumed Theorem 13.10 the ordinary long operators are symmetric,
+By the assumed [Theorem 13.10](https://doi.org/10.1090/S0894-0347-06-00530-3) the ordinary long operators are symmetric,
 and their nonnegativity is precisely nonnegativity of the normalized
 forms on the corresponding compact isotypic components of the
 distinguished constituents. Apply the lemma to these operators.
@@ -140,3 +138,5 @@ explicitly calls `compact_petite_intertwiner_product` and
 `linear_petite_intertwiner_product`, the formalized results of 13.19.
 The hypotheses `h13_10` and `h13_10'` state the accepted form
 identifications. The hypotheses `hfactor` and `hfactor'` state (13.12).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/13_intertwining_operators/03_positivity/petite_positivity_transfer.md) includes supplementary proofs for this entry.

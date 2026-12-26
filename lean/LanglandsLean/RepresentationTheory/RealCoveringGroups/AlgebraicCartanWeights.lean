@@ -88,19 +88,6 @@ end
 variable {L Λ : Type*} [LieRing L] [LieAlgebra ℝ L] (a : LieSubalgebra ℝ L)
   [LieRing.IsNilpotent a]
 
-/-- A spanning family of subspaces on which the adjoint action has distinct scalar
-weights gives the corresponding Lie root spaces. -/
-theorem rootSpace_eq_of_le_weightSpace_of_iSup_eq_top
-    (χ : Λ → a → ℝ) (hχ : Function.Injective χ) (W : Λ → Submodule ℝ L)
-    (hW : ∀ i, W i ≤ (weightSpace L (χ i)).toSubmodule)
-    (hspan : ⨆ i, W i = ⊤) (i : Λ) :
-    (rootSpace a (χ i)).toSubmodule = W i := by
-  have hind : iSupIndep (fun ψ : a → ℝ ↦ (rootSpace a ψ).toSubmodule) :=
-    LieSubmodule.iSupIndep_toSubmodule.mpr (iSupIndep_genWeightSpace ℝ a L)
-  have hle (j : Λ) : W j ≤ (rootSpace a (χ j)).toSubmodule :=
-    (hW j).trans (weightSpace_le_genWeightSpace L (χ j))
-  exact (congrFun ((hind.comp hχ).le_iff_eq_of_iSup_eq_top hspan |>.mp hle) i).symm
-
 /-- A spanning family of ordinary weights with zero space equal to the given nilpotent
 subalgebra makes that subalgebra a splitting Cartan. -/
 theorem isCartanSubalgebra_and_isTriangularizable_of_weight_decomposition
@@ -144,28 +131,6 @@ theorem bijOn_lieRoots_of_spanning_weights (χ : Λ → a → ℝ) (hχ : Functi
     refine ⟨i, ⟨hψ.1, ?_⟩, rfl⟩
     rw [← rootSpace_eq_weightSpace_of_iSup_eq_top a χ hspan]
     exact hψ.2
-
-/-- If every index except the one at the zero weight occurs, all those indices
-parametrize the nonzero Lie roots. -/
-theorem bijOn_lieRoots_of_weight_decomposition (χ : Λ → a → ℝ) (hχ : Function.Injective χ)
-    (i₀ : Λ) (hχ₀ : χ i₀ = 0) (hspan : ⨆ i, (weightSpace L (χ i)).toSubmodule = ⊤)
-    (hweight : ∀ i ≠ i₀, weightSpace L (χ i) ≠ ⊥) :
-    Set.BijOn χ {i | i ≠ i₀} {ψ | ψ ≠ 0 ∧ rootSpace a ψ ≠ ⊥} := by
-  have hindex : {i | χ i ≠ 0 ∧ weightSpace L (χ i) ≠ ⊥} = {i | i ≠ i₀} := by
-    ext i
-    exact ⟨fun hi h ↦ hi.1 (h.symm ▸ hχ₀), fun hi ↦
-      ⟨fun hz ↦ hi (hχ (hz.trans hχ₀.symm)), hweight i hi⟩⟩
-  simpa only [hindex] using bijOn_lieRoots_of_spanning_weights a χ hχ hspan
-
-/-- A one-dimensional ordinary weight space at a nonzero weight gives the corresponding
-one-dimensional Lie root space in the derived ideal. -/
-theorem finrank_rootSpace_and_le_derivedSeries_of_weight_decomposition
-    (χ : Λ → a → ℝ) (hspan : ⨆ i, (weightSpace L (χ i)).toSubmodule = ⊤)
-    (ψ : a → ℝ) (hψ : ψ ≠ 0) (hdim : Module.finrank ℝ (weightSpace L ψ) = 1) :
-    Module.finrank ℝ (rootSpace a ψ) = 1 ∧
-      (rootSpace a ψ).toSubmodule ≤ (derivedSeries ℝ L 1).toSubmodule := by
-  exact ⟨by rwa [rootSpace_eq_weightSpace_of_iSup_eq_top a χ hspan],
-    rootSpace_le_derivedSeries a ψ hψ⟩
 
 /-- A nonzero root of a splitting Cartan in a finite-dimensional real Lie algebra
 with central radical has a one-dimensional root space in the original derived ideal. -/

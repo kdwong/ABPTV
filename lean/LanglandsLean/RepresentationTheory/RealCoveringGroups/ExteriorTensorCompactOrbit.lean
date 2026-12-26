@@ -1,8 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowPolytabloids
-import Mathlib.Algebra.GroupWithZero.Units.Fintype
-import Mathlib.Logic.Equiv.Fintype
-import Mathlib.RepresentationTheory.Subrepresentation
 
 /-! # The compact orbit of an isotropic exterior tensor square
 
@@ -135,6 +132,11 @@ variable [LinearOrder ι] {j : ℕ}
 local notation "b[" j "]" => Basis.tensorProduct
   (Basis.exteriorPower j (Pi.basisFun ℂ ι)) (Basis.exteriorPower j (Pi.basisFun ℂ ι))
 
+theorem exteriorTensorDiagonal_basis (j : ℕ) (S T R : powersetCard ι j) :
+    exteriorTensorDiagonal j (b[j] (S, T)) R = if (S, T) = (R, R) then 1 else 0 := by
+  simp only [exteriorTensorDiagonal, LinearMap.pi_apply, Basis.coord_apply,
+    Basis.repr_self, Finsupp.single_apply]
+
 /-- In the actual compact representation, the sign-fixed tensors are
 precisely those supported on equal or complementary subset indices.
 
@@ -192,11 +194,6 @@ Blueprint: unitary_shimura.exterior_tensor_compact_orbit
 def coordinatePairWedge (p : Fin j × Bool ↪ ι) (c : Fin j → ℂ) : W[j] :=
   exteriorPower.ιMulti ℂ j (fun i ↦
     Pi.basisFun ℂ ι (p (i, false)) + c i • Pi.basisFun ℂ ι (p (i, true)))
-
-private def complexSign (d : ℤˣ) : ℂ := ((d : ℤ) : ℂ)
-
-private theorem complexSign_sq (d : ℤˣ) : complexSign d * complexSign d = 1 := by
-  rcases Int.units_eq_one_or d with rfl | rfl <;> norm_num [complexSign]
 
 omit [LinearOrder ι] in
 private theorem compactMatrix_basis_of_signedPermutation (g : Matrix ι ι ℝ)

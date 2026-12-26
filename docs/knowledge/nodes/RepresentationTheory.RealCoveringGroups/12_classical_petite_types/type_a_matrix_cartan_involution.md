@@ -12,14 +12,9 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCartanInvolution
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCentralRadical
   declarations:
   - Langlands.RealCoveringGroups.typeAMatrixNegativeTranspose
-  - Langlands.RealCoveringGroups.typeAMatrixCartanInvolution
-  - Langlands.RealCoveringGroups.typeAMatrixCartanInvolution_involutive
-  - Langlands.RealCoveringGroups.typeAMatrixCartanInvolution_diagonal
-  - Langlands.RealCoveringGroups.typeAMatrixDiagonalCoordinates_comap
-  - Langlands.RealCoveringGroups.mfderiv_typeAUpperTriangularLog_cartan
 verification:
   alignment: pending
 ---
@@ -51,3 +46,5 @@ then $d\ell_1(Y)=c(X)$.
 **Proof.** Each coordinate of $d\ell_1(Y)$ is the corresponding
 diagonal entry of $D(X)$. These are exactly the coordinates
 defining $c$. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_matrix_cartan_involution.md) includes supplementary proofs for this entry.

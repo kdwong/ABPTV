@@ -37,8 +37,8 @@ tags:
 
 # The Classical Complementary-Series Inclusion at Real Parameters
 
-**Source.** ABPTV, Theorem 13.24, p. 741. The paragraph preceding
-Proposition 13.21 restricts consideration to real infinitesimal characters.
+**Source.** ABPTV, [Theorem 13.24](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 741. The paragraph preceding
+[Proposition 13.21](https://doi.org/10.1090/S0894-0347-06-00530-3) restricts consideration to real infinitesimal characters.
 
 Let \(G\) be a classical split group in the setting of
 [[result:7.1]], let \(\widetilde G\to G\) be its prescribed connected
@@ -56,7 +56,7 @@ complex-valued real-linear duals. Thus \(\nu\in S\) means
 explicitly requested on 20 November 2026. Its proof is not asserted.
 The formal deduction uses the named hypothesis `h13_23`, with the
 existing `DetectsSphericalUnitarity` predicate. The normalized-Hermitian
-existence comparison and Proposition 13.21 retain the exact explicit
+existence comparison and [Proposition 13.21](https://doi.org/10.1090/S0894-0347-06-00530-3) retain the exact explicit
 hypotheses used in the verified [[result:13.22]].
 
 **Theorem (13.24, relative to these prerequisite statements).** One has
@@ -68,10 +68,10 @@ The parameter comparison is injective on this complementary series.
 
 **Proof.** Lemma [[result:10.9]] and Proposition [[result:12.11]] identify
 the two petite Weyl constituent sets. This supplies the constituent-set
-hypothesis in Proposition 13.21 and Corollary 13.22. The associated
-linear group is classical, so the admitted Theorem 13.23 supplies the
+hypothesis in [Proposition 13.21](https://doi.org/10.1090/S0894-0347-06-00530-3) and [[node:unitary_shimura.real_classical_injection|Corollary 13.22]]. The associated
+linear group is classical, so the admitted [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] supplies the
 linear spherical detection hypothesis. Apply the forward implication
-of Corollary 13.22. It gives the displayed inclusion, including
+of [[node:unitary_shimura.real_classical_injection|Corollary 13.22]]. It gives the displayed inclusion, including
 reducibility parameters. No detection assertion for the covering group
 is needed.
 
@@ -86,24 +86,24 @@ Thus \(\nu=\eta\). \(\square\)
 `theorem1324_unitarizable` states its pointwise implication for the
 original constituents, and `theorem1324_injOn` proves injectivity on
 the real complementary series. The hypotheses `hreal13_10` and
-`hreal13_21` are retained verbatim from Corollary 13.22; this deduction
+`hreal13_21` are retained verbatim from [[node:unitary_shimura.real_classical_injection|Corollary 13.22]]; this deduction
 does not remove those inherited hypotheses or verify their proofs.
-Theorem 13.23 is admitted as a named hypothesis, not claimed as proved.
+[[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] is admitted as a named hypothesis, not claimed as proved.
 
 The first complete draft is preserved in `lean/tmp/theorem1324/draft/`.
 The mathematical proof is `lean/tmp/theorem1324/proof.md`.
 
-The unrestricted complex-parameter statement of Theorem 1.4 remains
+The unrestricted complex-parameter statement of [Theorem 1.4](https://doi.org/10.1090/S0894-0347-06-00530-3) remains
 the separate [[node:unitary_shimura.classical_injection|classical
-injection]]; its proof additionally requires Proposition 8.1.
+injection]]; its proof additionally requires [Proposition 8.1](https://doi.org/10.1090/S0894-0347-06-00530-3).
 
 
 ### Verification
 
 The exact library declaration and the complete assembled proof passed
 Lean 4.33.0. All three transitive-axiom reports contain only `propext`,
-`Classical.choice`, and `Quot.sound`. The admission of Theorem 13.23 is
+`Classical.choice`, and `Quot.sound`. The admission of [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] is
 an explicit theorem hypothesis; no proof of it is asserted. The sources
-inherited from the verification of Corollary 13.22 are unchanged.
+inherited from the verification of [[node:unitary_shimura.real_classical_injection|Corollary 13.22]] are unchanged.
 The exact checks and source hashes are recorded in
 `lean/tmp/theorem1324/verification.json`. No whole-project build is asserted.

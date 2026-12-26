@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeARealRankOneSineMoments
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic
 
 /-!

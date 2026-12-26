@@ -19,12 +19,8 @@ namespace Langlands.RealCoveringGroups
 
 open scoped SpecialOrthogonalCayley
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure LieRing.ofAssociativeRing
-attribute [local instance] openSubgroupChartedSpace openSubgroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure LieRing.ofAssociativeRing openSubgroupChartedSpace openSubgroupLieGroup
 
 local notation "R" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
@@ -37,8 +33,7 @@ local notation "SO[" L "]" => (Matrix.specialOrthogonalGroup L ℝ : Type)
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom]
 
-local instance typeBOriginalTableTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) := topologicalGroup_of_lieGroup (Iₐ G) ∞
-local instance typeBOriginalTableLieFinite : FiniteDimensional ℝ Lie[G] := inferInstanceAs (FiniteDimensional ℝ (E G))
+attribute [local instance] RealGroupPoints.topologicalGroup finiteDimensionalGroupLieAlgebra
 
 set_option quotPrecheck false in
 set_option backward.isDefEq.respectTransparency false in

@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSpan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
-import Mathlib.LinearAlgebra.RootSystem.Base
 
 /-! # The positive-root basis of the compact Lie algebra -/
 

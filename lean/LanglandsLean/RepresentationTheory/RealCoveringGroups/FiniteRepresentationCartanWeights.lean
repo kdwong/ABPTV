@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import Mathlib.Algebra.Lie.Weights.Linear
-import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Weights of the actual differentiated Cartan action
@@ -69,22 +67,9 @@ private theorem hasEigenvalue_toEnd_iff_exists_weightSpace (X : L) (a : ℂ) :
     rw [← he]
     exact χ.hasEigenvalueAt X
 
-private theorem finite_ordinary_weights :
-    {ξ : Module.Dual ℂ L | LieModule.weightSpace W (ξ : L → ℂ) ≠ ⊥}.Finite := by
-  let f : LieModule.Weight ℂ L W → Module.Dual ℂ L := fun χ ↦ χ.toLinear
-  apply (Set.finite_range f).subset
-  intro ξ hξ
-  have hg : LieModule.genWeightSpace W (ξ : L → ℂ) ≠ ⊥ :=
-    ne_bot_of_le_ne_bot hξ (LieModule.weightSpace_le_genWeightSpace W (ξ : L → ℂ))
-  refine ⟨⟨ξ, hg⟩, ?_⟩
-  ext X
-  rfl
-
 end LieModule
 
 attribute [local instance] LieRing.ofAssociativeRing
-
-private local instance finiteCartanRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -115,25 +100,6 @@ theorem hasEigenvalue_complexifiedFiniteRepresentationDifferential_iff_exists_we
   let := hV
   change (LieModule.toEnd ℂ a V X).HasEigenvalue z ↔ _
   exact hasEigenvalue_toEnd_iff_exists_weightSpace X z
-
-/-- The ordinary weights of the actual differentiated Cartan restriction
-form a finite set in the dual of the original Lie subalgebra.
-
-Blueprint: unitary_shimura.finite_representation_cartan_weights
--/
-theorem finite_weightSpace_complexifiedFiniteRepresentation
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (a : LieSubalgebra ℂ (ℂ ⊗[ℝ] GroupLieAlgebra I K)) [LieRing.IsNilpotent a] :
-    let d := (complexifiedFiniteRepresentationLieHom hV ρ hρ).comp a.incl
-    letI : LieRingModule a V := LieRingModule.compLieHom V d
-    letI : LieModule ℂ a V := LieModule.compLieHom V d
-    {ξ : Module.Dual ℂ a | LieModule.weightSpace V (ξ : a → ℂ) ≠ ⊥}.Finite := by
-  intro d
-  let : LieRingModule a V := LieRingModule.compLieHom V d
-  let : LieModule ℂ a V := LieModule.compLieHom V d
-  let := hV
-  exact finite_ordinary_weights
 
 /-- Both actual adjoint comparisons give the spectral-level criterion in
 terms of the ordinary weights of the actual Cartan restriction.

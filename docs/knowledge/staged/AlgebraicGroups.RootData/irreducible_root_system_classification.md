@@ -6,6 +6,14 @@ status: staged
 primary_topic: AlgebraicGroups.RootData
 topics:
   - AlgebraicGroups.RootData
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.AlgebraicGroups.RootData.IrreducibleRootClassification
+  declarations:
+    - Langlands.RootData.exists_unique_valid_dynkinType
+    - Langlands.RootData.classifiedDynkinType_eq_of_base
+    - Langlands.RootData.classifiedDynkinType_map
 verification: {}
 ---
 
@@ -41,7 +49,3 @@ The last two assertions follow. \(\square\)
 `RootPairing.Base.classifiedDynkinType_eq_classifiedDynkinType`, and
 `RootPairing.Equiv.classifiedDynkinType_map`, in
 [Tau Ceti, pinned source](https://github.com/TauCetiProject/TauCeti/blob/2b5dd6bd4220e96206255421178d4f5b51d963a0/TauCeti/LinearAlgebra/RootSystem/FiniteType/Classification.lean).
-
-**Formal proof status.** The selected external proof sources and their
-dependencies have been saved. Adaptation to this project's Lean and Mathlib
-versions and verification are deferred until the complete proof is drafted.

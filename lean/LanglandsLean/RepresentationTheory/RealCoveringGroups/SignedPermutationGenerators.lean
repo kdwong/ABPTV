@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Simple generators of the signed permutation group

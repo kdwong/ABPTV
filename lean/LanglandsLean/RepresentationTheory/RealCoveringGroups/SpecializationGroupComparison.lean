@@ -22,35 +22,19 @@ open scoped CategoryTheory.MonObj MonoidalCategory TensorProduct ContDiff Manifo
 
 namespace Langlands.RealCoveringGroups
 
-
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 local notation "pt" => specOver ℝ ℝ
 
-abbrev lieInclusion_kernelOver := fun Q ↦ @RealGroupPoints.over Q
-abbrev lieInclusion_kernelGrpObj := fun Q ↦ @RealGroupPoints.groupObject Q
-abbrev lieInclusion_kernelTopology := fun Q ↦ @RealGroupPoints.topology Q
-attribute [local instance] lieInclusion_kernelOver lieInclusion_kernelGrpObj
-  lieInclusion_kernelTopology
-local instance lieInclusion_kernelSmooth (Q : Grp (Over S)) [Smooth Q.X.hom] :
-    Smooth (Q.X.left ↘ S) := inferInstanceAs (Smooth Q.X.hom)
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth
 
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 local notation "Tangent" Q:arg => GroupLieAlgebra (Chart Q) (pt ⟶ Grp.X Q)
 
-abbrev lieInclusion_kernelCharts := fun Q ↦ @RealGroupPoints.charts Q
-abbrev lieInclusion_kernelLieGroup := fun Q ↦ @RealGroupPoints.lieGroup Q
-abbrev lieInclusion_kernelT2 := fun Q ↦ @RealGroupPoints.hausdorff Q
-attribute [local instance] lieInclusion_kernelCharts lieInclusion_kernelLieGroup
-  lieInclusion_kernelT2
-local instance lieInclusion_kernelFiniteDimensional (Q : Grp (Over S))
-    [IsAffine Q.X.left] [Smooth Q.X.hom] : FiniteDimensional ℝ (Tangent Q) :=
-  inferInstanceAs (FiniteDimensional ℝ (Model Q))
-
-private abbrev rmap {H G : Grp (Over S)} (f : H ⟶ G) :
-    (pt ⟶ H.X) →* (pt ⟶ G.X) := ((yonedaGrp.map f).app (op pt)).hom
-
+attribute [local instance] originalCompactComponentsCharted originalCompactComponentsLieGroup originalCompactComponentsT2
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
@@ -135,14 +119,14 @@ theorem subgroupScheme_le_of_realDifferential_range_le
     [GeometricallyConnected (P : Grp (Over S)).X.hom]
     [IsAffine (Q : Grp (Over S)).X.left] [Smooth (Q : Grp (Over S)).X.hom]
     (hLie : (LieGroups.homLieDifferential (I := Chart (P : Grp (Over S))) (J := Chart G)
-        (rmap P.arrow)).toLinearMap.range ≤
+        (realGroupHom P.arrow)).toLinearMap.range ≤
       (LieGroups.homLieDifferential (I := Chart (Q : Grp (Over S))) (J := Chart G)
-        (rmap Q.arrow)).toLinearMap.range) :
+        (realGroupHom Q.arrow)).toLinearMap.range) :
     P ≤ Q := by
   let H := (P : Grp (Over S))
   let K := (Q : Grp (Over S))
-  let dP := LieGroups.homLieDifferential (I := Chart H) (J := Chart G) (rmap P.arrow)
-  let dQ := LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (rmap Q.arrow)
+  let dP := LieGroups.homLieDifferential (I := Chart H) (J := Chart G) (realGroupHom P.arrow)
+  let dQ := LieGroups.homLieDifferential (I := Chart K) (J := Chart G) (realGroupHom Q.arrow)
   obtain ⟨E, hE0, hE1, hE⟩ :=
     exists_lieGroupExp_localHomeomorph (I := Chart H) (G := pt ⟶ H.X)
   have h1 : (1 : pt ⟶ H.X) ∈ E.target := hE1 ▸ E.map_source hE0
@@ -154,9 +138,9 @@ theorem subgroupScheme_le_of_realDifferential_range_le
     obtain ⟨Y, hY⟩ := hLie (show dP X ∈ dP.toLinearMap.range from ⟨X, rfl⟩)
     have hY' : dQ Y = dP X := hY
     refine ⟨lieGroupExp (I := Chart K) Y, ?_⟩
-    change rmap P.arrow x = rmap Q.arrow (lieGroupExp (I := Chart K) Y)
+    change realGroupHom P.arrow x = realGroupHom Q.arrow (lieGroupExp (I := Chart K) Y)
     calc
-      _ = rmap P.arrow (lieGroupExp (I := Chart H) X) := congrArg (rmap P.arrow) hxExp.symm
+      _ = realGroupHom P.arrow (lieGroupExp (I := Chart H) X) := congrArg (realGroupHom P.arrow) hxExp.symm
       _ = lieGroupExp (I := Chart G) (dP X) := lieGroupExp_naturality _ (realGroupHom_smooth P.arrow) _
       _ = lieGroupExp (I := Chart G) (dQ Y) := congrArg (lieGroupExp (I := Chart G)) hY'.symm
       _ = _ := (lieGroupExp_naturality _ (realGroupHom_smooth Q.arrow) _).symm
@@ -164,28 +148,6 @@ theorem subgroupScheme_le_of_realDifferential_range_le
   intro x hx
   obtain ⟨y, hy⟩ := hfactor x hx
   exact (mem_subgroupSchemePoints_iff G Q pt _).mpr ⟨y, hy.symm⟩
-
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Smooth geometrically connected closed subgroups of the same smooth
-affine real algebraic group coincide when their ambient Lie images coincide.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem subgroupScheme_eq_of_realDifferential_range_eq
-    {G : Grp (Over S)} [IsAffine G.X.left] [Smooth G.X.hom]
-    (P Q : Subobject G) (hP : IsClosedSubgroupScheme G P) (hQ : IsClosedSubgroupScheme G Q)
-    [IsAffine (P : Grp (Over S)).X.left] [Smooth (P : Grp (Over S)).X.hom]
-    [GeometricallyConnected (P : Grp (Over S)).X.hom]
-    [IsAffine (Q : Grp (Over S)).X.left] [Smooth (Q : Grp (Over S)).X.hom]
-    [GeometricallyConnected (Q : Grp (Over S)).X.hom]
-    (hLie : (LieGroups.homLieDifferential (I := Chart (P : Grp (Over S))) (J := Chart G)
-        (rmap P.arrow)).toLinearMap.range =
-      (LieGroups.homLieDifferential (I := Chart (Q : Grp (Over S))) (J := Chart G)
-        (rmap Q.arrow)).toLinearMap.range) :
-    P = Q :=
-  le_antisymm (subgroupScheme_le_of_realDifferential_range_le P Q hQ hLie.le)
-    (subgroupScheme_le_of_realDifferential_range_le Q P hP hLie.ge)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A split specialization with smooth kernel and Levi has a smooth
@@ -212,43 +174,6 @@ theorem specialization_smooth
   exact hsmooth
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1000000 in
-/-- A split specialization with smooth geometrically connected kernel
-and Levi has a smooth geometrically connected filtration group.
-
-Blueprint: unitary_shimura.cocharacter_conjugation
--/
-theorem specialization_smooth_and_geometricallyConnected
-    {K L : Grp (Over S)} (r : K ⟶ K) (s : L ⟶ K) (p : K ⟶ L)
-    (hps : p ≫ s = r) (hsp : s ≫ p = 𝟙 L)
-    [Smooth L.X.hom] [GeometricallyConnected L.X.hom]
-    [Smooth ((equalizerSubobject r (0 : K ⟶ K) : Subobject K) : Grp (Over S)).X.hom]
-    [GeometricallyConnected
-      ((equalizerSubobject r (0 : K ⟶ K) : Subobject K) : Grp (Over S)).X.hom] :
-    Smooth K.X.hom ∧ GeometricallyConnected K.X.hom := by
-  let U := (equalizerSubobject r (0 : K ⟶ K) : Grp (Over S))
-  obtain ⟨E, _, _⟩ := exists_specializationKernel_productIso r s p hps hsp
-  let e : U.X ⊗ L.X ≅ K.X :=
-    (CartesianMonoidalCategory.tensorLeftIsoProd U.X).app L.X ≪≫ E
-  let f := Limits.pullback.fst U.X.hom L.X.hom
-  let : Smooth U.X.hom := inferInstanceAs (Smooth U.X.hom)
-  let : GeometricallyConnected U.X.hom := inferInstanceAs (GeometricallyConnected U.X.hom)
-  let : Smooth f := inferInstanceAs (Smooth (Limits.pullback.fst U.X.hom L.X.hom))
-  let : GeometricallyConnected f :=
-    inferInstanceAs (GeometricallyConnected (Limits.pullback.fst U.X.hom L.X.hom))
-  have hconnected : GeometricallyConnected (U.X ⊗ L.X).hom := by
-    change GeometricallyConnected (f ≫ U.X.hom)
-    exact GeometricallyConnected.comp f U.X.hom
-  let : IsIso e.hom.left := Functor.map_isIso (Over.forget S) e.hom
-  let : (MorphismProperty.RespectsIso (@GeometricallyConnected)) := by
-    rw [GeometricallyConnected.eq_geometrically]
-    infer_instance
-  refine ⟨specialization_smooth r s p hps hsp, ?_⟩
-  rw [← MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyConnected) e.hom.left,
-    e.hom.w]
-  exact hconnected
-
-set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in
 /-- A cocharacter filtration whose block-diagonal specialization splits
 through the algebraic centralizer of the split-torus exponential is smooth.
@@ -260,7 +185,7 @@ theorem cocharacterFiltration_smooth_of_exponentialCentralizerSplitting
     [IsAffine A.X.left] [Smooth A.X.hom]
     (j : A ⟶ G) (hA : Langlands.Tori.IsSplitTorus ℝ A) (H : Tangent G)
     (hH : H ∈ (LieGroups.homLieDifferential (I := Chart A) (J := Chart G)
-      (rmap j)).toLinearMap.range)
+      (realGroupHom j)).toLinearMap.range)
     {d : ℕ} (ρ : G ⟶ GeneralLinear.groupScheme ℝ d) [IsClosedImmersion ρ.hom.hom.left]
     (m : Fin d → ℤ) (P : Subobject G) (hP : IsClosedSubgroupScheme G P)
     (hpoints : ∀ (B : Type) [CommRing B] [Algebra ℝ B],

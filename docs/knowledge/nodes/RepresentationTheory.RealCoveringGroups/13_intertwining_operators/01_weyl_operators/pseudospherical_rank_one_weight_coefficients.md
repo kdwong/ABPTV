@@ -9,7 +9,6 @@ topics:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRankOneCoefficients
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEvenSineKernels
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
@@ -24,29 +23,21 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalSimpleRootLieIntertwining
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGenuineOddSimpleRootIntertwiner
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGenuineSimpleRootReflection
   declarations:
-  - Langlands.RealCoveringGroups.pseudosphericalRankOneCoefficient
-  - Langlands.RealCoveringGroups.existsUnique_pseudosphericalRankOneCoefficient
-  - Langlands.RealCoveringGroups.pseudosphericalRankOneCoefficient_intertwining
   - Langlands.RealCoveringGroups.evenSineKernel_centeredWeight_integral
   - Langlands.RealCoveringGroups.exists_smooth_kFinite_compact_weightedConvolution
   - Langlands.RealCoveringGroups.exists_smooth_kFinite_compact_weightedConvolution_of_intervalIntegrable
   - Langlands.RealCoveringGroups.exists_reflected_compact_evenSineKernel_intertwiner
   - Langlands.RealCoveringGroups.exists_nonzero_evenSineKernel_scalar_on_rotation_weights
   - Langlands.RealCoveringGroups.exists_pseudospherical_rotation_weight_decomposition
-  - Langlands.RealCoveringGroups.evenSineKernel_cartan_and_root_integrals_vector
   - Langlands.RealCoveringGroups.exists_reflected_compact_evenSineKernel_intertwiner_nonzero_on_pseudospherical_type
-  - Langlands.RealCoveringGroups.exists_original_pseudospherical_compact_rankOne_intertwiner
   - Langlands.RealCoveringGroups.covering_rootRotation_lieAdjoint_cartan_and_upper
-  - Langlands.RealCoveringGroups.normalizedPrincipalSeries_evenSineKernel_cartan_and_upper_of_rotationAdjoint
   - Langlands.RealCoveringGroups.exists_borel_rank_one_decomposition
   - Langlands.RealCoveringGroups.linearCharacter_eq_zero_of_ambient_positive_root_sum
   - Langlands.RealCoveringGroups.projected_simple_rootRotation_preserves_other_positive_root_sum
   - Langlands.RealCoveringGroups.projected_rootRotation_fixes_cartan_root_kernel
   - Langlands.RealCoveringGroups.surjective_tangent_sum_of_smooth_product_factors
-  - Langlands.RealCoveringGroups.evenSineKernel_intertwines_lieAction_of_borel_decomposition
-  - Langlands.RealCoveringGroups.covering_rankOne_integral_intertwines_lieAction
   - Langlands.RealCoveringGroups.exists_pseudospherical_principalSeries_compact_kernel
   - Langlands.RealCoveringGroups.covering_borel_differential_range_and_logarithm
   - Langlands.RealCoveringGroups.exists_covering_pseudospherical_simple_root_integral_intertwiner
@@ -136,3 +127,11 @@ the Cartan and upper-root sine-kernel identities on the rank-one summand,
 equality of inducing scalars on the fixed Cartan directions, and zero on
 the other positive root spaces. The compact equivariance and the
 surjectivity of the tangent sum give the full intertwining identity.
+
+For every $n\in\mathbb N$, set $s=2n+1$ in the [intertwining identity for real parameters](../../../../../../lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RealCoveringRankOneLieIntertwining.lean#L30).
+Then $s>0$ and $(\sin t)^{s-1}=(\sin t)^{2n}$ on $0<t<\pi$.
+Thus the Cartan and root identities and the intertwining relation for even powers follow from the same calculation.
+
+The earlier Lean edition contains supporting arguments in [`PseudosphericalRankOneCoefficients.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalRankOneCoefficients.lean).
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalCompactRankOneIntegral.lean#L138) includes supplementary proofs for this entry.

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MaximalConnectedAbelian
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LieGroups.ConnectedGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
 
@@ -85,7 +84,7 @@ theorem mem_range_torusDifferential_of_lie_eq_zero
     apply LieGroups.subgroup_eq_top_of_lieExp_mem (I := IT)
     intro Y
     change T.subtype (LieGroups.lieExp Y) ∈ S
-    rw [← lieGroupExp_eq_lieExp, lieGroupExp_naturality T.subtype hi]
+    rw [← lieGroupExp, lieGroupExp_naturality T.subtype hi]
     exact hTexp Y
   have hTS : T ≤ S := by
     intro t ht
@@ -122,52 +121,5 @@ theorem mem_range_torusDifferential_of_lie_eq_zero
     (hηs.mdifferentiableAt (by simp)) hη0 (1 : ℝ)
   rw [hcomp, mfderiv_lieGroupExp_smul_zero] at hchain
   exact hchain.symm
-
-/-- Identifying the actual torus differential image with the original
-inverse-image Cartan derives the fundamental-Cartan centralizer hypothesis.
-
-Blueprint: unitary_shimura.maximal_torus_lie_centralizer
--/
-theorem fixedPart_centralizes_iff_mem_of_maximal_torus
-    (ρ : K →* Rˣ) (hρ : ContMDiff I 𝓘(ℝ, R) ∞ ρ) [Finite ρ.ker]
-    (T : Subgroup K) [ChartedSpace HT T] [LieGroup IT ∞ T]
-    (hi : ContMDiff IT I ∞ T.subtype)
-    (hconn : IsConnected (T : Set K))
-    (hab : ∀ x ∈ T, ∀ y ∈ T, Commute x y)
-    (hmax : ∀ S : Subgroup K, T ≤ S → IsClosed (S : Set K) →
-      IsConnected (S : Set K) → (∀ x ∈ S, ∀ y ∈ S, Commute x y) → S = T)
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    [LieAlgebra.IsSemisimple ℝ L] (θ : L ≃ₗ⁅ℝ⁆ L)
-    (d : GroupLieAlgebra I K →ₗ⁅ℝ⁆ L) (hd : Function.Injective d)
-    (hr : LinearMap.range d.toLinearMap = (fixedLieSubalgebra θ).toSubmodule)
-    (b : LieSubalgebra ℝ L) [b.IsCartanSubalgebra]
-    (hT : b.comap d = (LieGroups.homLieHom T.subtype hi).range) :
-    ∀ x : fixedLieSubalgebra θ,
-      (∀ y ∈ b ⊓ fixedLieSubalgebra θ, ⁅(x : L), y⁆ = 0) ↔ (x : L) ∈ b := by
-  let dT := LieGroups.homLieHom T.subtype hi
-  have hfixed (X : GroupLieAlgebra I K) : d X ∈ fixedLieSubalgebra θ := by
-    change d X ∈ (fixedLieSubalgebra θ).toSubmodule
-    rw [← hr]
-    exact ⟨X, rfl⟩
-  intro x
-  constructor
-  · intro hx
-    have hxr : (x : L) ∈ LinearMap.range d.toLinearMap := by rw [hr]; exact x.property
-    obtain ⟨X, hX⟩ := hxr
-    change d X = (x : L) at hX
-    have hc : ∀ Y : GroupLieAlgebra IT T, ⁅X, dT Y⁆ = 0 := by
-      intro Y
-      have hY : dT Y ∈ b.comap d := hT.symm ▸
-        (show dT Y ∈ (LieGroups.homLieHom T.subtype hi).range from ⟨Y, rfl⟩)
-      apply hd
-      rw [d.map_lie, hX, map_zero]
-      exact hx (d (dT Y)) ⟨hY, hfixed _⟩
-    have hXm := mem_range_torusDifferential_of_lie_eq_zero ρ hρ T hi hconn hab hmax X hc
-    have hXb : X ∈ b.comap d := hT.symm ▸ hXm
-    change d X ∈ b at hXb
-    rwa [hX] at hXb
-  · intro hx y hy
-    exact congrArg Subtype.val
-      (trivial_lie_zero b b (⟨(x : L), hx⟩ : b) (⟨y, hy.1⟩ : b))
 
 end Langlands.RealCoveringGroups

@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalLongRootPlaneInclusion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalShortRootPlaneInclusion
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-! # Split Cartan weights of the orthogonal upper root tangents -/

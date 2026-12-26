@@ -67,11 +67,6 @@ def symplecticMatrixPointEquiv :
       rw [e.apply_symm_apply, toConv_ofConv]
       exact symplecticGenericBlockMatrix_map_eval R r (g : M) g.property)
 
-theorem symplecticMatrixPointEquiv_apply_matrix (p : pt ⟶ X) :
-    (symplecticMatrixPointEquiv R A r p).val =
-      (symplecticGenericBlockMatrix R r).map (stabilizerQuotientPoints A J₀ p).ofConv :=
-  rfl
-
 /-- Extension of the value algebra maps the entries of the symplectic matrix.
 
 Blueprint: classical_and_exceptional_groups.symplectic_scheme_points
@@ -87,7 +82,6 @@ theorem symplecticMatrixPointEquiv_precomp
   have he : (stabilizerQuotientPoints B J₀ (q ≫ p)).ofConv =
       f.comp (stabilizerQuotientPoints A J₀ p).ofConv :=
     congrArg WithConv.ofConv h
-  rw [symplecticMatrixPointEquiv_apply_matrix, symplecticMatrixPointEquiv_apply_matrix]
   change (symplecticGenericBlockMatrix R r).map (stabilizerQuotientPoints B J₀ (q ≫ p)).ofConv = _
   rw [he]
   rfl

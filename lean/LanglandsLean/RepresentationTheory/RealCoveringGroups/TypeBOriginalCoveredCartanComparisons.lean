@@ -1,11 +1,11 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoveredProductGeometry
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCoordinateCompactProduct
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalEndpointPeriods
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalFullPairedCompactProjection
+import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.TypeBMatrixKilling
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalCompactPetiteFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalNormalizerMultiplicityData
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRootFamilyCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinProductCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalQuarterReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualNormalizerMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCompactNormalizerImage
 
 /-!
 # The original covering Cartan and its full compact normalizer
@@ -14,8 +14,6 @@ The denominator is the actual intersection of the actual covering Cartan
 with its actual compact normalizer. All equivalences preserve inclusions,
 the original short half-turn, and the original covering element. The
 signed Weyl identification is compared on every prescribed root quarter.
-
-Full unverified draft; see original-cartan-normalizer-application-proof.md.
 -/
 
 noncomputable section
@@ -52,12 +50,6 @@ def typeBOriginalCoveredCartanDenominatorEquiv
       ext x
       change C.proj x ∈ K ∧ C.proj x ∈ A ↔ C.proj x ∈ A ∧ C.proj x ∈ K
       exact and_comm))
-
-@[simp] theorem typeBOriginalCoveredCartanDenominatorEquiv_val
-    (C : AlgebraicDoubleCover G E) (A K : Subgroup G)
-    (d : (C.preimage A).subgroupOf
-      (C.preimage K ⊓ Subgroup.normalizer (C.preimage A))) :
-    (typeBOriginalCoveredCartanDenominatorEquiv C A K d : E) = d.val.val := rfl
 
 end CartanIntersection
 
@@ -129,18 +121,11 @@ section CompactProduct
 variable {J G E L R : Type} [Fintype J] [LinearOrder J] [Nonempty J]
   [Group G] [Group E] [Group L] [Group R]
 
-local notation "T" => Unit ⊕ J
-local notation "Mat" => Matrix (T ⊕ J) (T ⊕ J) ℝ
-local notation "emb" => (Function.Embedding.inr : J ↪ T)
-local notation "Nₘ" => orthogonalProductSplitNormalizer emb
 local notation "Dₘ" => (diagonalSignsToSpecialOrthogonal («ι» := J)).range
 
 variable (CL : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ) L)
   (CR : AlgebraicDoubleCover (Matrix.specialOrthogonalGroup J ℝ) R)
 
-local notation "Nₚ" => (Nₘ).comap (CL.proj.prodMap CR.proj)
-local notation "wₚ" => typeBSpinProductWeylAction CL CR
-local notation "Dₚ" => (wₚ).ker
 local notation "b" => ((specialOrthogonalFixExtraLine («J» := J)).comp (Dₘ).subtype)
 local notation "Pᶜ" => ↥(fiberProduct (G := ↥Dₘ)
   (doubleCoverPullback (H := ↥Dₘ) CL b) (preimageCover CR Dₘ))
@@ -152,34 +137,6 @@ theorem typeBSpinProductCartan_pair_injective :
   intro x y h
   apply (typeBSpinProductCartanEquiv CL CR).symm.injective
   exact Subtype.ext (Subtype.ext h)
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2800000 in
-/-- On the actual covering groups, the compact product comparison
-constructs the normalizer comparison, its exact denominator, and the
-Cartan fibre-product comparison simultaneously. -/
-theorem exists_typeBOriginalCoveredCartanNormalizerComparison
-    (C : AlgebraicDoubleCover G E) (A K : Subgroup G)
-    (f : G →* Matˣ)
-    (hA : ∀ g : G, g ∈ A ↔ (f g : Mat) ∈ orthogonalSplitCartanMatrices emb)
-    (hdir : ∀ t : J → ℝ, ∃ g : A,
-      (f g.val : Mat).toBlocks₁₂ = orthogonalProductSplitDiagonal emb t)
-    (c : K →* (Matrix.specialOrthogonalGroup (Unit ⊕ J) ℝ ×
-      Matrix.specialOrthogonalGroup J ℝ))
-    (e : L × R ≃* C.preimage K)
-    (hblock : ∀ k : K, (f k.val : Mat) = orthogonalProductBlockMatrix (c k))
-    (he : ∀ x : L × R, c ((preimageCover C K).proj (e x)) =
-      (CL.proj x.1, CR.proj x.2)) :
-    let N := C.preimage K ⊓ Subgroup.normalizer (C.preimage A)
-    let D := (C.preimage A).subgroupOf N
-    ∃ (d : N ≃* Nₚ) (u : N ⧸ D ≃* SignedPermutation J)
-      (m : C.preimage (A ⊓ K) ≃* Pᶜ),
-      (∀ g : N, (d g).val = e.symm ⟨g.val, g.property.1⟩) ∧
-      (Dₚ).comap d.toMonoidHom = D ∧
-      (∀ g : N, u (QuotientGroup.mk g) = wₚ (d g)) ∧
-      ∀ h : C.preimage (A ⊓ K),
-        ((m h).val.1.val.2, (m h).val.2.val) = e.symm ⟨h.val, h.property.2⟩ :=
-  exists_typeBOriginalCoveredCartanNormalizerComparison_general CL CR C A K f hA hdir c e hblock he
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The right projection on the literal original Cartan is surjective.
@@ -234,8 +191,7 @@ local notation "emb" => (Function.Embedding.inr : J ↪ T)
 local notation "Nₘ" => orthogonalProductSplitNormalizer emb
 local notation "wₘ" => orthogonalProductSplitWeylAction emb
 
-local instance originalCoveredQuarterFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (C : AlgebraicDoubleCover G E) (A K : Subgroup G)
   [ChartedSpace HK (C.preimage K)] [LieGroup IK ∞ (C.preimage K)]

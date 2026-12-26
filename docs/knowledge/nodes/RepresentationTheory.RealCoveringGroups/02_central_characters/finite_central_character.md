@@ -18,7 +18,6 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
   declarations:
-    - Langlands.RealCoveringGroups.finite_central_character_spec
     - Langlands.RealCoveringGroups.centralCharacterEquiv
     - Langlands.RealCoveringGroups.centralCharacterEquiv_hasCentralCharacter
 verification:
@@ -83,3 +82,5 @@ requires a separate reduction to a finite projective representation.
 **Corollary (isomorphism classes).** Let $S$ be a set of characters of $Z$ taking the value $-1$ at $\epsilon$. Let $P$ be a property of finite-dimensional complex representations of $\widetilde H$ such that $P(\pi)$ holds if and only if $\pi$ is irreducible and has central character belonging to $S$. Form the full subcategory whose objects satisfy $P$, with the usual intertwining maps as morphisms. The map assigning a representation its central character induces a bijection from the isomorphism classes of this subcategory onto $S$.
 
 **Proof.** Schur's lemma gives the unique central character of every irreducible object. An isomorphism preserves its scalar action, so the map is defined on isomorphism classes. Existence in the preceding proposition gives surjectivity. Two objects with the same central character are genuine by the condition on $S$, and the uniqueness assertion of the proposition gives an isomorphism between them. This proves injectivity. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/FiniteClassification.lean#L120) includes supplementary proofs for this entry.

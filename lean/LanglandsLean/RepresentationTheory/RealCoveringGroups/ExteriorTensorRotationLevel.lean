@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
 
 /-! # Levels of exterior tensor squares along plane rotations
 

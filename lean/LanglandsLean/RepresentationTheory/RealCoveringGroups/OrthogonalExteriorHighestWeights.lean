@@ -4,11 +4,9 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRestrictionIn
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuinePeriodicHalfIntegralWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSignedWeights
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
 import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.RingTheory.Flat.Basic
 
 /-! # Exterior and genuine orthogonal highest weights
 
@@ -24,7 +22,7 @@ namespace Langlands.RealCoveringGroups
 
 set_option backward.isDefEq.respectTransparency false
 
-attribute [local instance] canonicalComplexRealModule canonicalComplexScalarTower
+attribute [local instance] complexModuleReal complexModuleScalarTower
 attribute [local instance] LieRing.ofAssociativeRing
 
 section ExteriorHighestWeights

@@ -3,20 +3,9 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingTriangula
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
 import Mathlib.Algebra.Lie.Weights.IsSimple
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.Tactic.NoncommRing
-import Mathlib.LinearAlgebra.TensorAlgebra.Basic
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.Abel
-import Mathlib.Algebra.Lie.Weights.Killing
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.TensorAlgebra.Basis
-import Mathlib.Algebra.Lie.Abelian
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.LinearAlgebra.Dual.Basis
 
 /-!
 # The opposite Harish-Chandra projection
@@ -36,8 +25,6 @@ open LieAlgebra LieModule
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-
-
 
 /-- Every linear endomorphism extends uniquely to a linear endomorphism of
 the original tensor algebra which vanishes at one, extends the given map on
@@ -96,7 +83,6 @@ private theorem existsUnique_tensorAlgebra_derivation
   | ι m => exact (hE.2.1 m).trans (hgen m).symm
   | mul u v hu hv => rw [hE.2.2, hmul, hu, hv]
   | add u v hu hv => rw [map_add, map_add, hu, hv]
-
 
 /-- The unique derivation extensions form the canonical Lie homomorphism
 from the original linear endomorphisms to endomorphisms of the tensor algebra. -/
@@ -170,8 +156,6 @@ private theorem existsUnique_tensorAlgebra_end_lieHom
   change γ f = d f
   exact hu f (γ f) ⟨hγ.1 f, hγ.2.1 f, hγ.2.2 f⟩
 
-
-
 /-- The actual adjoint action extends to the original tensor algebra. Products
 of nonzero original root vectors give nonzero vectors of the summed Cartan weight. -/
 private theorem exists_tensorAlgebra_adjoint_root_weight_products
@@ -217,8 +201,6 @@ private theorem exists_tensorAlgebra_adjoint_root_weight_products
       intro H
       rw [hmul, hweight, ih.2 H, mul_smul_comm, smul_mul_assoc, add_smul]
       exact add_comm _ _
-
-
 
 /-- The ordinary enveloping algebra of an abelian Lie algebra is the polynomial
 algebra on any given basis. The isomorphism preserves the canonical generators. -/
@@ -363,7 +345,6 @@ private theorem enveloping_lift_injective_of_nat_weight_vectors
   apply hkernel
   rw [map_sub, he, sub_self]
 
-
 /-- The canonical map from a Cartan enveloping algebra into the original
 complex semisimple enveloping algebra is injective. -/
 private theorem cartan_enveloping_inclusion_injective
@@ -452,8 +433,6 @@ private theorem cartan_enveloping_inclusion_injective
   change UniversalEnvelopingAlgebra.lift ℂ ρ (i u) =
     UniversalEnvelopingAlgebra.lift ℂ ρ (i v)
   rw [huv]
-
-
 
 /-- A complementary Cartan subalgebra gives an algebra homomorphism on the
 center when the complement is stable under multiplication by central
@@ -657,7 +636,6 @@ private theorem enveloping_word_commutator_mem_of_shorter_words
       · simpa only [List.map_append, List.map_cons, List.map_nil, List.prod_append,
           List.prod_cons, List.prod_nil, mul_one] using hsecond
 
-
 /-- The enveloping image of the middle subalgebra and the positive-left
 and negative-right terms span the enveloping algebra whenever the original
 Lie subalgebras span and the middle subalgebra normalizes the positive one. -/
@@ -757,24 +735,6 @@ private theorem enveloping_triangular_span_eq_top
   rw [TauCeti.UniversalEnvelopingAlgebra.adjoin_range_ι R L] at hle
   exact le_antisymm le_top hle
 
-
-/-- A Lie character has a unique character of its ordinary universal
-enveloping algebra with the specified values on the canonical generators.
-
-Blueprint: unitary_shimura.infinitesimal_character
--/
-theorem existsUnique_enveloping_character
-    {h : Type*} [LieRing h] [LieAlgebra ℂ h] («λ» : h →ₗ⁅ℂ⁆ ℂ) :
-    ∃! ev : UniversalEnvelopingAlgebra ℂ h →ₐ[ℂ] ℂ,
-      ∀ H : h, ev (UniversalEnvelopingAlgebra.ι ℂ H) = «λ» H := by
-  refine ⟨UniversalEnvelopingAlgebra.lift ℂ «λ», ?_, ?_⟩
-  · intro H
-    exact UniversalEnvelopingAlgebra.lift_ι_apply ℂ «λ» H
-  · intro ev hev
-    apply (UniversalEnvelopingAlgebra.lift_unique ℂ «λ» ev).mp
-    funext H
-    exact hev H
-
 /-- The opposite Harish-Chandra projection is the unique algebra map on
 the actual enveloping center whose included value differs from the
 original central element by positive-left and negative-right PBW terms.
@@ -800,20 +760,8 @@ theorem existsUnique_opposite_harishChandra_projection
     ∃! p : Subalgebra.center ℂ U →ₐ[ℂ] Uh,
       ∀ z : Subalgebra.center ℂ U,
         (z : U) - i (p z) ∈ positiveLeft ⊔ negativeRight := by
-  dsimp only
-  let U := UniversalEnvelopingAlgebra ℂ g
-  let Uh := UniversalEnvelopingAlgebra ℂ h
-  let i : Uh →ₐ[ℂ] U := UniversalEnvelopingAlgebra.lift ℂ
-    ((UniversalEnvelopingAlgebra.ι ℂ).comp h.incl)
-  let nplus := positiveRootSubalgebra h H
-  let nminus := positiveRootSubalgebra h (-H)
-  let positiveLeft := Submodule.span ℂ {u : U | ∃ (X : nplus) (v : U),
-    u = UniversalEnvelopingAlgebra.ι ℂ (X : g) * v}
-  let negativeRight := Submodule.span ℂ {u : U | ∃ (X : nminus) (v : U),
-    u = v * UniversalEnvelopingAlgebra.ι ℂ (X : g)}
+  intro U Uh i nplus nminus positiveLeft negativeRight
   let J := positiveLeft ⊔ negativeRight
-  change ∃! p : Subalgebra.center ℂ U →ₐ[ℂ] Uh,
-    ∀ z : Subalgebra.center ℂ U, (z : U) - i (p z) ∈ J
   have hnormal : ∀ (Y : h) (X : nplus), ⁅(Y : g), (X : g)⁆ ∈ nplus := by
     intro Y X
     let S := ⨆ a : Module.Dual ℂ h, ⨆ (_ : 0 < (a H).re), rootSpace h (a : h → ℂ)
@@ -845,49 +793,5 @@ theorem existsUnique_opposite_harishChandra_projection
       hnormalNegative
   exact existsUnique_center_projection_of_isCompl i hi J
     ⟨hPBW, codisjoint_iff.mpr hspanU⟩ hcentral hcartan
-
-/-- Opposite PBW projection and ordinary Cartan evaluation construct the
-parameter character. The input is a Cartan Lie character, not a supplied
-character of the center. The original application below identifies that
-Lie character with the actual normalized value ν+ρ.
-
-Blueprint: unitary_shimura.infinitesimal_character
--/
-theorem exists_opposite_harishChandra_parameter_character
-    {g : Type*} [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g] [IsKilling ℂ g]
-    (h : LieSubalgebra ℂ g) [h.IsCartanSubalgebra]
-    (H : h) (hreg : ∀ α : h.root, (α.1 H).re ≠ 0)
-    («λ» : h →ₗ⁅ℂ⁆ ℂ) :
-    let U := UniversalEnvelopingAlgebra ℂ g
-    let Uh := UniversalEnvelopingAlgebra ℂ h
-    let i : Uh →ₐ[ℂ] U := UniversalEnvelopingAlgebra.lift ℂ
-      ((UniversalEnvelopingAlgebra.ι ℂ).comp h.incl)
-    let positiveLeft := Submodule.span ℂ {u : U | ∃ (X : positiveRootSubalgebra h H) (v : U),
-      u = UniversalEnvelopingAlgebra.ι ℂ (X : g) * v}
-    let negativeRight := Submodule.span ℂ {u : U | ∃ (X : positiveRootSubalgebra h (-H)) (v : U),
-      u = v * UniversalEnvelopingAlgebra.ι ℂ (X : g)}
-    ∃ p : Subalgebra.center ℂ U →ₐ[ℂ] Uh,
-      (∀ z : Subalgebra.center ℂ U, (z : U) - i (p z) ∈ positiveLeft ⊔ negativeRight) ∧
-      ∃ χ : Subalgebra.center ℂ U →ₐ[ℂ] ℂ,
-        χ = (UniversalEnvelopingAlgebra.lift ℂ «λ»).comp p ∧
-        ∀ z, χ z = (UniversalEnvelopingAlgebra.lift ℂ «λ») (p z) := by
-  dsimp only
-  obtain ⟨p, hp, _⟩ := existsUnique_opposite_harishChandra_projection h H hreg
-  exact ⟨p, hp, (UniversalEnvelopingAlgebra.lift ℂ «λ»).comp p, rfl, fun _ ↦ rfl⟩
-
-/-
-ORIGINAL PARAMETER NORMALIZATION:
-OriginalPseudosphericalPrincipalSeries now returns the actual complexified covering
-Cartan, its coordinate equivalence, the original regular positive element, the above
-PBW congruence, and the Lie character specified on every real Cartan generator by
-ν+ρ. Its χν is literally ordinary enveloping evaluation composed with that projection.
-The identity for actual induced functions and the Harish-Chandra subquotient theorem
-are separate explicit proof obligations in that principal declaration. No global
-chosen projection is defined from an unfinished existence proof, and no arbitrary
-supplied χν is used. The opposite projection and ordinary parameter-character
-construction are proved.
-The identity on actual induced functions and fixed-character uniqueness remain separate
-proof obligations in the original principal-series declaration.
--/
 
 end Langlands.RealCoveringGroups

@@ -36,9 +36,7 @@ variable {EA HA : Type*} [NormedAddCommGroup EA] [NormedSpace ℝ EA] [CompleteS
   [ChartedSpace HK₂ K[C₂, θ]] [LieGroup IK₂ ∞ K[C₂, θ]] [CompactSpace K[C₂, θ]]
   [BoundarylessManifold IK₂ K[C₂, θ]]
 
-
-local instance coverComparisonFiniteDimensional : FiniteDimensional ℝ (GroupLieAlgebra IG G) :=
-  inferInstanceAs (FiniteDimensional ℝ EG)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The same normalized rank-one Lie homomorphisms give a normalized root

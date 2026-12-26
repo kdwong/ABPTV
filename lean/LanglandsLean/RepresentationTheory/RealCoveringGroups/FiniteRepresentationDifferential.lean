@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothLocallyFinite
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 
 /-!
 # Actual differentials of finite-dimensional complex representations
@@ -49,7 +48,6 @@ private theorem orbitDerivative_add (hV : Module.Finite ℂ V) (ρ : Representat
   rw [heq, mfderiv_add hv hw]
   rfl
 
-
 private theorem orbitDerivative_smul (hV : Module.Finite ℂ V) (ρ : Representation ℂ K V)
     (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
     (a : ℂ) (v : V) (X : GroupLieAlgebra I K) :
@@ -95,8 +93,6 @@ private theorem orbitDerivative_intertwines (hV : Module.Finite ℂ V) (hW : Mod
   simp only [LinearEquiv.trans_apply]
   rw [Representation.Equiv.toLinearEquiv_apply, e.toIntertwiningMap.isIntertwining]
   rfl
-
-
 
 private theorem orbitDerivative_add_tangent (hV : Module.Finite ℂ V)
     (ρ : Representation ℂ K V) (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
@@ -193,20 +189,6 @@ Blueprint: unitary_shimura.compact_representation_differential
     imaginaryFiniteRepresentationDifferential hV ρ hρ X v =
       Complex.I • finiteOrbitDerivative hV ρ v X := by
   simp [imaginaryFiniteRepresentationDifferential]
-
-/-- An existing equivalence of representations intertwines their actual differentials.
-
-Blueprint: unitary_shimura.compact_representation_differential
--/
-theorem finiteRepresentationDifferential_intertwines
-    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
-    (ρ : Representation ℂ K V) (σ : Representation ℂ K W)
-    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
-    (hσ : IsSmoothFiniteRepresentation (I := I) hW σ)
-    (e : Representation.Equiv ρ σ) (X : GroupLieAlgebra I K) (v : V) :
-    e (finiteRepresentationDifferential hV ρ hρ X v) =
-      finiteRepresentationDifferential hW σ hσ X (e v) :=
-  orbitDerivative_intertwines hV hW ρ σ hρ hσ e v X
 
 /-- The same existing equivalence intertwines the imaginary differentials.
 

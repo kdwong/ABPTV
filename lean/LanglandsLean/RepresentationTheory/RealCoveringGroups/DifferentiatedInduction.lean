@@ -5,7 +5,6 @@ import Mathlib.Algebra.Lie.BaseChange
 import Mathlib.RingTheory.Finiteness.Lattice
 import LieGroups.HomomorphismDifferential
 import TauCeti.Geometry.Lie.InvariantVectorField.Basic
-import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
 /-!
@@ -250,10 +249,6 @@ section Bracket
 
 variable [CompleteSpace E]
 
-local instance differentiatedInductionLieGroup :
-    LieGroup I (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
 /-- The commutator of differentiated right translations is differentiation
 in the Lie bracket direction.
 
@@ -289,9 +284,6 @@ local notation "Induced" => Subrepresentation.toSubmodule
 
 local instance differentiatedActionAddCommGroup : AddCommGroup Induced :=
   Submodule.addCommGroup (R := ℂ) (M := Representation.coindV φ σ) Induced
-
-local instance differentiatedActionLieGroup : LieGroup I (minSmoothness ℝ 3) G :=
-  lieGroupForLieDerivative
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -412,7 +404,6 @@ variable {EK HK K B : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK]
   [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] [Module.Finite ℂ V]
   [CompleteSpace E] [FiniteDimensional ℝ E]
   (i : K →* G) (φ : B →* G) (σ : Representation ℂ B V)
-
 
 local notation "F" => smoothFiniteCoinducedSubrepresentation I i φ σ
 local notation "W" => Subrepresentation.toSubmodule (F)

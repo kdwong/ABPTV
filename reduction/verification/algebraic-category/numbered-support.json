@@ -1,0 +1,768 @@
+{
+  "markers": {
+    "smooth_group": [
+      "LieGroup",
+      "GroupLieAlgebra",
+      "ChartedSpace",
+      "ContMDiff",
+      "mfderiv",
+      "IsManifold",
+      "ModelWithCorners"
+    ],
+    "topological_cover": [
+      "IsCoveringMap",
+      "IsLocalHomeomorph"
+    ],
+    "algebraic_cover": [
+      "RealCoveringGroup.AlgebraicDoubleCover"
+    ],
+    "compactness": [
+      "CompactSpace",
+      "IsCompact"
+    ],
+    "integration": [
+      "intervalIntegral",
+      "MeasureTheory.integral"
+    ],
+    "haar": [
+      "MeasureTheory.Measure.haar",
+      "MeasureTheory.Measure.haarMeasure",
+      "MeasureTheory.Measure.IsHaarMeasure"
+    ]
+  },
+  "assigned": {
+    "1.1": {
+      "declarations": 47,
+      "modules": 7,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "1.4": {
+      "declarations": 214,
+      "modules": 22,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group"
+      ]
+    },
+    "1.5": {
+      "declarations": 65,
+      "modules": 12,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "1.6": {
+      "declarations": 67,
+      "modules": 2,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "1.7": {
+      "declarations": 67,
+      "modules": 2,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "2.2": {
+      "declarations": 104,
+      "modules": 16,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover"
+      ]
+    },
+    "3.5": {
+      "declarations": 17,
+      "modules": 1,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "3.8": {
+      "declarations": 1983,
+      "modules": 189,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "3.10": {
+      "declarations": 1861,
+      "modules": 176,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "3.12": {
+      "declarations": 2851,
+      "modules": 246,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.1": {
+      "declarations": 31,
+      "modules": 5,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.4": {
+      "declarations": 1,
+      "modules": 1,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "algebraic_cover"
+      ]
+    },
+    "4.5": {
+      "declarations": 1792,
+      "modules": 164,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.8": {
+      "declarations": 1503,
+      "modules": 132,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.9": {
+      "declarations": 137,
+      "modules": 12,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.11": {
+      "declarations": 1970,
+      "modules": 150,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.18": {
+      "declarations": 2708,
+      "modules": 266,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "4.19": {
+      "declarations": 1645,
+      "modules": 138,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness"
+      ]
+    },
+    "4.20": {
+      "declarations": 3116,
+      "modules": 371,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness",
+        "integration"
+      ]
+    },
+    "5.1": {
+      "declarations": 4166,
+      "modules": 348,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "5.2": {
+      "declarations": 3053,
+      "modules": 263,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "5.4": {
+      "declarations": 3028,
+      "modules": 257,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "5.5": {
+      "declarations": 4107,
+      "modules": 367,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "5.6": {
+      "declarations": 5722,
+      "modules": 557,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "6.1": {
+      "declarations": 67,
+      "modules": 2,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "6.3": {
+      "declarations": 2055,
+      "modules": 208,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "6.4": {
+      "declarations": 2652,
+      "modules": 230,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "8.1": {
+      "declarations": 4958,
+      "modules": 559,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness",
+        "integration"
+      ]
+    },
+    "9.1": {
+      "declarations": 9,
+      "modules": 1,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "9.2": {
+      "declarations": 446,
+      "modules": 21,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "10.2": {
+      "declarations": 1901,
+      "modules": 138,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness"
+      ]
+    },
+    "10.5": {
+      "declarations": 158,
+      "modules": 16,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group"
+      ]
+    },
+    "10.7": {
+      "declarations": 188,
+      "modules": 19,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "10.9": {
+      "declarations": 6688,
+      "modules": 535,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness"
+      ]
+    },
+    "11.1": {
+      "declarations": 3697,
+      "modules": 322,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "12.1": {
+      "declarations": 779,
+      "modules": 82,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness"
+      ]
+    },
+    "12.2": {
+      "declarations": 2316,
+      "modules": 194,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "12.4": {
+      "declarations": 1045,
+      "modules": 82,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "compactness"
+      ]
+    },
+    "12.5": {
+      "declarations": 4421,
+      "modules": 371,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "12.7": {
+      "declarations": 1370,
+      "modules": 125,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness"
+      ]
+    },
+    "12.8": {
+      "declarations": 6555,
+      "modules": 521,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "12.9": {
+      "declarations": 2751,
+      "modules": 264,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness"
+      ]
+    },
+    "12.10": {
+      "declarations": 6173,
+      "modules": 488,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "12.11": {
+      "declarations": 9405,
+      "modules": 724,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "compactness"
+      ]
+    },
+    "13.7": {
+      "declarations": 40,
+      "modules": 3,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    },
+    "13.11": {
+      "declarations": 179,
+      "modules": 15,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group"
+      ]
+    },
+    "13.13": {
+      "declarations": 584,
+      "modules": 76,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "integration"
+      ]
+    },
+    "13.18": {
+      "declarations": 358,
+      "modules": 36,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "integration"
+      ]
+    },
+    "13.19": {
+      "declarations": 372,
+      "modules": 37,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "integration"
+      ]
+    },
+    "13.21": {
+      "declarations": 275,
+      "modules": 38,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "compactness",
+        "integration"
+      ]
+    },
+    "13.22": {
+      "declarations": 211,
+      "modules": 21,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group"
+      ]
+    },
+    "13.24": {
+      "declarations": 215,
+      "modules": 21,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group"
+      ]
+    },
+    "14.2": {
+      "declarations": 677,
+      "modules": 76,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "integration"
+      ]
+    },
+    "14.6": {
+      "declarations": 2636,
+      "modules": 270,
+      "project_axioms": [
+        "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+      ],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "compactness",
+        "integration"
+      ]
+    },
+    "14.8": {
+      "declarations": 488,
+      "modules": 64,
+      "project_axioms": [],
+      "sorry": [],
+      "references": [
+        "smooth_group",
+        "topological_cover",
+        "algebraic_cover",
+        "integration"
+      ]
+    },
+    "14.12": {
+      "declarations": 104,
+      "modules": 16,
+      "project_axioms": [],
+      "sorry": [],
+      "references": []
+    }
+  },
+  "unassigned": [
+    "1.3",
+    "7.1",
+    "13.10",
+    "13.23",
+    "14.1"
+  ],
+  "union": {
+    "declarations": 16496,
+    "modules": 1508,
+    "project_axioms": [
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+    ],
+    "sorry": [],
+    "references": [
+      "smooth_group",
+      "topological_cover",
+      "algebraic_cover",
+      "compactness",
+      "integration"
+    ]
+  },
+  "project": {
+    "declarations": 31459,
+    "modules": 1537,
+    "project_axioms": [
+      "Langlands.RealCoveringGroups.section13_spherical_standard_intertwiners"
+    ],
+    "sorry": [],
+    "references": [
+      "smooth_group",
+      "topological_cover",
+      "algebraic_cover",
+      "compactness",
+      "integration"
+    ]
+  },
+  "imports": {
+    "witness_files": 80,
+    "including_imports": 1528,
+    "excluded_catalogues": [
+      "LanglandsLean",
+      "LanglandsLean.RepresentationTheory.HarishChandra",
+      "LanglandsLean.RepresentationTheory.RealCoveringGroups"
+    ],
+    "outside_abptv": {
+      "files": 0,
+      "physical": 0,
+      "lemmas_and_theorems": 0,
+      "modules": {}
+    },
+    "outside_general_library": {
+      "files": 10,
+      "physical": 1084,
+      "lemmas_and_theorems": 26,
+      "modules": {
+        "LanglandsLean.RepresentationTheory.HarishChandra.Category": {
+          "lines": 139,
+          "names": []
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Comodules": {
+          "lines": 65,
+          "names": [
+            "evaluation_coactionOf"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Contragredient": {
+          "lines": 86,
+          "names": [
+            "dual_covariance",
+            "dual_stable",
+            "contragredient"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Exact": {
+          "lines": 87,
+          "names": [
+            "injective",
+            "surjective",
+            "exact"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.FinitePart": {
+          "lines": 94,
+          "names": [
+            "point_inv",
+            "locallyFinite_part",
+            "rational_dual"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Noetherian": {
+          "lines": 172,
+          "names": [
+            "pbw_left",
+            "pbw_piece",
+            "pbw_mul_X",
+            "pbw_remainder",
+            "symbol_strict",
+            "enveloping_noetherian"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Relations": {
+          "lines": 135,
+          "names": [
+            "relations_at",
+            "relations_joint",
+            "Relations.map",
+            "exists_joint_iff",
+            "isGKModule_of_relations"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Serre": {
+          "lines": 163,
+          "names": [
+            "joint_isomorphic_iff",
+            "harishChandra_iff_of_shortExact",
+            "serre_products"
+          ]
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Subquotient": {
+          "lines": 76,
+          "names": []
+        },
+        "LanglandsLean.RepresentationTheory.HarishChandra.Tensor": {
+          "lines": 67,
+          "names": [
+            "diagonal_tmul",
+            "tensor"
+          ]
+        }
+      }
+    },
+    "outside_other": {
+      "files": 0,
+      "physical": 0,
+      "lemmas_and_theorems": 0,
+      "modules": {}
+    }
+  }
+}

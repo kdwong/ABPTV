@@ -19,13 +19,10 @@ lean:
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteParametrization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassStatement
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteAlgebraicSplitCartanParametrization
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPetiteParametrization
   declarations:
   - Langlands.RealCoveringGroups.exists_genuine_petite_compact_type_equiv
-  - Langlands.RealCoveringGroups.genuinePetiteCompactParametrization_of_normalizedRootFamily
-  - Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan
   - Langlands.RealCoveringGroups.exists_petite_parametrization_on_splitCartan_with_cartan_data
   - Langlands.RealCoveringGroups.exists_original_petite_compact_type_bijection
 source:

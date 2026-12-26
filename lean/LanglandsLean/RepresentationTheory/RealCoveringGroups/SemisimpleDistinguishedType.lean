@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! # The simple subquotient containing a multiplicity-one type -/
 

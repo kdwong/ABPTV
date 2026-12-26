@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NoncommRing
 
 /-! # Conjugation by an exponential under a cubic adjoint identity -/
 

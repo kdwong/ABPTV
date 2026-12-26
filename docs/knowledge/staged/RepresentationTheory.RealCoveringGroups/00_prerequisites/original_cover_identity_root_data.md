@@ -10,6 +10,13 @@ uses:
   - unitary_shimura.cartan_fixed_differential
   - unitary_shimura.normalized_root_rotations
   - unitary_shimura.linear_pseudospherical_criteria
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoverIdentityRootData
+  declarations:
+    - Langlands.RealCoveringGroups.original_cover_identity_projection
+    - Langlands.RealCoveringGroups.normalized_root_rotation_on_original_identity_component
 verification: {}
 ---
 
@@ -36,5 +43,3 @@ therefore unchanged. The projection kernel embeds in the original finite
 covering kernel. Equality of the rotation curves under the original
 inclusion preserves their group law, period and projected derivative.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.

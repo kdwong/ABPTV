@@ -1,4 +1,3 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
@@ -173,11 +172,6 @@ def orthogonalProductUnsignedWeylAction (e : J ↪ T) :
     (SemidirectProduct.rightHom.comp (splitAction[e])) (fun g hg ↦ by
       change SemidirectProduct.rightHom (splitAction[e] g) = 1
       rw [show splitAction[e] g = 1 from hg, map_one])
-
-omit [Fintype U] [DecidableEq U] in
-@[simp] theorem orthogonalProductUnsignedWeylAction_mk (e : J ↪ T) (g : N[e]) :
-    orthogonalProductUnsignedWeylAction e (QuotientGroup.mk g) = (splitAction[e] g).right :=
-  rfl
 
 omit [Fintype T] [DecidableEq T] [Fintype U] [DecidableEq U] in
 /-- In type B, the unsigned action is the permutation projection of

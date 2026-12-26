@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
-import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # Imaginary weights of simultaneous rotations in an external tensor
 
@@ -13,11 +12,7 @@ open scoped Manifold ContDiff TensorProduct
 
 namespace Langlands.RealCoveringGroups
 
-local instance simultaneousTensorRealModule (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-
-local instance simultaneousTensorScalarTower (V : Type*) [AddCommGroup V] [Module ℂ V] :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
+attribute [local instance] complexModuleReal complexModuleScalarTower
 
 section Product
 

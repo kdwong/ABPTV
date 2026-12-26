@@ -12,7 +12,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricCenterSplitCartan
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanCenterBound
   declarations:
   - Langlands.RealCoveringGroups.center_le_splitTorus_points_on_testScheme
 verification:

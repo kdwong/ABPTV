@@ -14,7 +14,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootConjugation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalClassAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
@@ -24,7 +24,6 @@ lean:
   - Langlands.RealCoveringGroups.root_apply_normalized_diagonal
   - Langlands.RealCoveringGroups.normalizedQuarterRotation_lieAdjoint_cartan_of_faithful
   - Langlands.RealCoveringGroups.normalizedQuarterRotation_lieAdjoint_cartan_derived_of_faithful
-  - Langlands.RealCoveringGroups.kernel_not_mem_of_central_transported_endpoints
   - Langlands.RealCoveringGroups.prescribedRootElements_reflectionPerm_of_involutive
 verification:
   alignment: pending
@@ -113,3 +112,5 @@ parameter reversal inverts an endpoint, and each of these endpoints
 squares to \(1\). Hence the endpoints are all equal. Their common
 value has order two and projects to a nonidentity element, so
 the subgroup it generates omits \(z\). \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/transported_root_rotations.md) includes supplementary proofs for this entry.

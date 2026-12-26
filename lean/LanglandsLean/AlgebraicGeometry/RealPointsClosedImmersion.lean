@@ -55,8 +55,7 @@ theorem affine_factor_of_ker_le {X H G : Scheme} [IsAffine H] [IsAffine G]
 variable {H G : Scheme} [H.Over (Spec (.of ℝ))] [G.Over (Spec (.of ℝ))]
     [GrpObj (H.asOver (Spec (.of ℝ)))] [GrpObj (G.asOver (Spec (.of ℝ)))]
 
-local instance : TopologicalSpace (points ℝ G ℝ) := realPointsTopology G
-local instance : TopologicalSpace (points ℝ H ℝ) := realPointsTopology H
+attribute [local instance] realPointsTopology
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A real point belongs to the image of a closed immersion precisely when

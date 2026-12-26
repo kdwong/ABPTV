@@ -132,38 +132,4 @@ theorem compact_petite_simple_intertwiner
     ((hcont φ v).tendsto.mono_left nhdsWithin_le_nhds)
     (hfactor.tendsto.mono_left nhdsWithin_le_nhds) (hevent φ v z)
 
-/-- The three ordinary eigenvalue formulas in Proposition 13.18.
-The metaplectic scalar is written with the original coroot parameter.
-
-Blueprint: unitary_shimura.petite_simple_intertwiner
--/
-theorem petite_simple_factor_eigenvalues {F : Type*} [AddCommGroup F] [Module ℂ F]
-    (Q : Module.End ℂ F) (z : ℂ) (φ : F) :
-    (1 + z ≠ 0 → Q φ = φ → normalizedWeylFactor Q z φ = φ) ∧
-    (Q φ = -φ → normalizedWeylFactor Q z φ = ((1 - z) / (1 + z)) • φ) ∧
-    (Q φ = -φ → normalizedWeylFactor Q (2 * z) φ =
-      (((1 / 2 : ℂ) - z) / ((1 / 2 : ℂ) + z)) • φ) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro hden hφ
-    have hh := normalizedWeylFactor_apply_eigenvector Q z 1 φ (by simpa using hφ)
-    simpa [hden] using hh
-  · intro hφ
-    have hh := normalizedWeylFactor_apply_eigenvector Q z (-1) φ (by simpa using hφ)
-    simpa [sub_eq_add_neg] using hh
-  · intro hφ
-    have hh := normalizedWeylFactor_apply_eigenvector Q (2 * z) (-1) φ
-      (by simpa using hφ)
-    rw [hh]
-    congr 1
-    by_cases hden : (1 / 2 : ℂ) + z = 0
-    · have hz : z = -(1 / 2 : ℂ) := by linear_combination hden
-      rw [hz]
-      norm_num
-    · have hden' : (1 : ℂ) + 2 * z ≠ 0 := by
-        intro he
-        apply hden
-        linear_combination (1 / 2 : ℂ) * he
-      field_simp
-      <;> ring
-
 end Langlands.RealCoveringGroups

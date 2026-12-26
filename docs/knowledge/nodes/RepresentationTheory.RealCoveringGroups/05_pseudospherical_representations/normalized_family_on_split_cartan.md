@@ -23,7 +23,6 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
   declarations:
   - Langlands.RealCoveringGroups.exists_normalized_family_on_splitCartan
-  - Langlands.RealCoveringGroups.exists_rankOneRotation_monodromy_family_on_splitCartan
 verification:
   alignment: pending
 ---

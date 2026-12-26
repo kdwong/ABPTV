@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionIdeals
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
 import LanglandsLean.AlgebraicGroups.RootData.DerivedCartan
 import Mathlib.Algebra.Lie.Prod
-import Mathlib.LinearAlgebra.Projection
 
 /-!
 # The prescribed Cartan and the original complementary ideals
@@ -10,7 +8,6 @@ import Mathlib.LinearAlgebra.Projection
 Home node: unitary_shimura.cartan_ideal_decomposition.
 The existing complementary-submodule equivalence is bracket preserving.
 Its actual projections preserve the given Cartan and split its fixed part.
-Draft: verification is deferred until the remaining sources are ready.
 -/
 
 noncomputable section

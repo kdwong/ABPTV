@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
-import Mathlib.Algebra.Lie.Sl2
 
 /-!
 # Adjoint identities for compact root generators

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import Mathlib.Topology.Covering.Basic
 
 /-!
 # Coverings of the original positive Cartan in its original coordinates
@@ -70,7 +69,7 @@ theorem exists_lifted_positiveCartan_exponential
   have hf : ContMDiff 𝓘(ℝ, V) Ihat ∞ f := by
     have he : ContMDiff 𝓘(ℝ, Ehat) Ihat ∞
         (fun Y : Ehat ↦ lieGroupExp (I := Ihat) (chat.symm Y)) := by
-      simpa only [lieGroupExp_eq_lieExp] using
+      simpa only [lieGroupExp] using
         (LieGroups.lieExp_contMDiff_model (I := Ihat) (G := Ghat))
     have heq : (fun X ↦ lieGroupExp (I := Ihat) (chat.symm (L X))) = f := by
       funext X

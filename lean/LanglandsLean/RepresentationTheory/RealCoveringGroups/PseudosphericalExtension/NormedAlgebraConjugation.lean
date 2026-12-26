@@ -1,7 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Operator.NormedSpace
 
 /-!
 # Conjugation in a complex normed algebra

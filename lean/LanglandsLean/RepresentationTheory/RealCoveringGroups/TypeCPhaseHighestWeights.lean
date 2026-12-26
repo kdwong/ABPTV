@@ -35,19 +35,6 @@ theorem typeC_signedRootShift_violates_phaseLevel
     by_cases hki : k = i <;> by_cases hkj : k = j <;>
     simp_all [w, Pi.single_apply] <;> omega
 
-/-- Adding a positive coordinate difference to a nonzero tuple with entries
-zero or two violates one of the type C level-two weight bounds, provided the
-entries are ordered so that the coordinate increased has the larger entry.
-
-Blueprint: unitary_shimura.type_c_phase_highest_weights
--/
-theorem typeC_positiveRootShift_violates_phaseLevel
-    (m : ι → ℤ) (hm : ∀ k, m k = 0 ∨ m k = 2) (hpos : ∃ k, m k = 2)
-    (i j : ι) (hij : i ≠ j) (horder : m j ≤ m i) :
-    let w := m + Pi.single i (1 : ℤ) - Pi.single j (1 : ℤ)
-    ¬ ((∀ k, |w k| ≤ 2) ∧ ∀ k l, |w k - w l| ≤ 2) := by
-  exact typeC_signedRootShift_violates_phaseLevel true m hm hpos i j hij horder
-
 omit [DecidableEq ι] in
 /-- An integral type C weight with level at most two and zero total weight
 has entries in $\{-1,0,1\}$.

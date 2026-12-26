@@ -17,7 +17,6 @@ lean:
   - Langlands.RealCoveringGroups.one_mem_specialOrthogonalCayleyDomain
   - Langlands.RealCoveringGroups.specialOrthogonalCayleyChart
   - Langlands.RealCoveringGroups.specialOrthogonalCayleyChart_source
-  - Langlands.RealCoveringGroups.specialOrthogonalCayleyChart_target
   - Langlands.RealCoveringGroups.specialOrthogonalCayleyChart_apply
   - Langlands.RealCoveringGroups.specialOrthogonalCayleyChart_symm_apply
   - Langlands.RealCoveringGroups.specialOrthogonalCayleyChartedSpace
@@ -138,3 +137,4 @@ differential with multiplication by $2$ followed by inclusion.
 Since $2$ is nonzero, the differential is an isomorphism onto
 $\mathfrak s$. $\square$
 
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SpecialOrthogonalCayleyChart.lean#L264) includes supplementary proofs for this entry.

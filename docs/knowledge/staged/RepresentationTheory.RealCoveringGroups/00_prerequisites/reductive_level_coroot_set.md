@@ -11,6 +11,18 @@ uses:
   - unitary_shimura.cartan_involution_ideals
   - unitary_shimura.cartan_ideal_decomposition
   - unitary_shimura.compact_differential_derived_ideal
+lean:
+  repository: langlands
+  modules:
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveLevelCorootSet
+  declarations:
+    - Langlands.RealCoveringGroups.componentLevelCorootSet_eq_image
+    - Langlands.RealCoveringGroups.reductiveLevelCorootSet
+    - Langlands.RealCoveringGroups.finite_reductiveLevelCorootSet
+    - Langlands.RealCoveringGroups.neg_mem_reductiveLevelCorootSet
+    - Langlands.RealCoveringGroups.mem_reductiveLevelCorootSet_of_component_mem
+    - Langlands.RealCoveringGroups.exists_component_levelCorootSet_of_mem
+    - Langlands.RealCoveringGroups.reductiveLevelCorootSet_subset_complexifiedCartan
 verification: {}
 ---
 
@@ -48,8 +60,6 @@ many ideals, since \(D\) is finite-dimensional. Each \(D_I\) is finite,
 being the image of a subset of its original finite root set. The displayed
 union and its image under the original inclusions are therefore finite.
 \(\square\)
-
-**Formal proof status.** Draft only; verification is deferred.
 
 **Proposition.** If the prescribed Cartan is stable under the original
 involution, the original reductive tested coroot set is stable under negation.

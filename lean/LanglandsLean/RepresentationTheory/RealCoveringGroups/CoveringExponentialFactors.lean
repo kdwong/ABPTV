@@ -2,12 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveFactorTang
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductKernel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviFactorInducingData
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import LieGroups.CoveringGroup
-import LieGroups.GraphIntegrationLocalDiffeomorph
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.LinearAlgebra.DFinsupp
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 /-! # The exponential subgroups of the simple factors of a reductive cover -/
 

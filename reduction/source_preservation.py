@@ -32,9 +32,12 @@ def examine(rev,decls):
 def main():
     out=ROOT/"reduction"
     decls=json.loads((out/"baseline/declarations.json").read_text(encoding="utf8"))
-    old,ob,counts=examine(BASE,decls);new,nb,ncounts=examine("WORKTREE",decls)
-    assert all(n in old and H(row["header"])==old[n] for n,row in decls.items())
-    source={n:{"path":v["path"],"original":old[n],"reconstructed":new.get(n),"same_written_statement":old[n]==new.get(n)} for n,v in decls.items()}
+    # Resolve changes of source file by the original fully qualified name.
+    files=json.loads((ROOT/"docs/knowledge/paper/lean-dependencies.json").read_text(encoding="utf8"))["lean_files"]
+    current={n:{"path":files.get(n,v["path"])} for n,v in decls.items()}
+    old,ob,counts=examine(BASE,decls);new,nb,ncounts=examine("WORKTREE",current)
+    assert all(n in old and row["header_sha256"] == old[n] for n,row in decls.items())
+    source={n:{"path":v["path"],"original":old[n],"reconstructed":new.get(n),"same_written_statement":old[n]==new.get(n)} for n,v in current.items()}
     save_json(out/"current/statement-comparisons.json",source)
     save_json(out/"baseline/proof-obligations.json",ob)
     save_json(out/"current/proof-obligations.json",nb)

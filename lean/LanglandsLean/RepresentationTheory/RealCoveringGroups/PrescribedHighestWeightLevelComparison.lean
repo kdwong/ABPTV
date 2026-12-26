@@ -8,7 +8,6 @@ Home node: unitary_shimura.prescribed_highest_weight_level_comparison.
 This is the representation-theoretic application of the comparisons.
 It is auxiliary to the original theorem: its comparison hypotheses must
 still be supplied for the literal componentwise tested coroot set.
-Draft: verification is deferred until all remaining sources are written.
 -/
 
 noncomputable section
@@ -21,7 +20,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {E H K V L R J : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -32,10 +30,7 @@ variable {E H K V L R J : Type*}
   [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   [LieAlgebra.IsSemisimple ℝ L]
 
-local instance prescribedLevelComparisonTangentFinite :
-    FiniteDimensional ℝ (GroupLieAlgebra I K) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- Two-sided actual adjoint comparison and the original four-pi periods
 give the prescribed highest-weight criterion and half-integrality. Real

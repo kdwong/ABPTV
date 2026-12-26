@@ -18,18 +18,27 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedProductUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviSphericalRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviBorelNormalization
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation82b
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviProductUnitarity
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFullFactorUnitarity
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviProductCriteria
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLeviEquation82b
+    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicLinearLeviEquation83b
   declarations:
-    - Langlands.RealCoveringGroups.tensorProductLieAction
-    - Langlands.RealCoveringGroups.isUnitarizable_externalTensorProduct_iff
     - Langlands.RealCoveringGroups.exists_piTensorProductInnerProductCore
     - Langlands.RealCoveringGroups.isUnitarizable_externalPiTensorProduct_iff
     - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_of_levi_covering_product
     - Langlands.RealCoveringGroups.linearLevi_sphericalRestriction_and_complementarySeries_eq
     - Langlands.RealCoveringGroups.factorComplementarySeries_eq_spherical_of_connected_inducing_maps
     - Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe_of_coordinate
-    - Langlands.RealCoveringGroups.factorProductSubgroupMap_mulSingle_coe_of_coordinate
     - Langlands.RealCoveringGroups.originalLinearLeviBorel_logarithmic_surjective_and_trace
+    - Langlands.RealCoveringGroups.isUnitarizableDistinguishedConstituent_iff_linearLevi_of_fixed_product
+    - Langlands.RealCoveringGroups.originalLevi_unitarizable_iff_splitCenter_and_full_factors
+    - Langlands.RealCoveringGroups.originalLevi_linear_and_covering_criteria
+    - Langlands.RealCoveringGroups.originalAlgebraicLevi_covering_unitarity
+    - Langlands.RealCoveringGroups.originalAlgebraicLevi_linear_unitarity
+    - Langlands.RealCoveringGroups.originalLeviFactor_logarithm_coordinates_of_cartan_map
+    - Langlands.RealCoveringGroups.OriginalLeviEquation82b
 source:
   spans:
     - artifact: abptv-unitary-shimura-2007
@@ -195,7 +204,7 @@ rule in the specified coordinates. The positive root spaces and the finite compo
 the identity on each factor Borel as above. The Borel covering transports the adjoint traces, hence
 the half-sums. Additivity on the product now verifies the hypotheses of the corollary. For a scalar
 compact character trivial on the compact subgroup of the identity component, the component
-restriction of Lemma 4.20, under its hypotheses, identifies the same unitarity condition with that
+restriction of [Lemma 4.20](https://doi.org/10.1090/S0894-0347-06-00530-3), under its hypotheses, identifies the same unitarity condition with that
 of the connected spherical factor. The prescribed connected Cartan retraction is determined by its
 composite with the inclusion of the finite Cartan.
 

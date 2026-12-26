@@ -233,22 +233,4 @@ theorem hasCompactTypeLevelAtMost_iff_of_sign
   | h τ =>
     exact hasRepresentationLevelAtMost_iff_of_sign _ _ τ.property.1 Z Z' c hZ
 
-/-- The bound one half implies the bound one for the same tangent family.
-
-Blueprint: unitary_shimura.compact_type_level
--/
-theorem HasCompactTypeLevelAtMost.one_of_half {Z : ι → GroupLieAlgebra I K}
-    {τ : CompactType (I := I) (K := K)}
-    (h : HasCompactTypeLevelAtMost Z (1 / 2) τ) : HasCompactTypeLevelAtMost Z 1 τ :=
-  h.mono (by norm_num)
-
-/-- The bound one implies the bound two for the same tangent family.
-
-Blueprint: unitary_shimura.compact_type_level
--/
-theorem HasCompactTypeLevelAtMost.two_of_one {Z : ι → GroupLieAlgebra I K}
-    {τ : CompactType (I := I) (K := K)}
-    (h : HasCompactTypeLevelAtMost Z 1 τ) : HasCompactTypeLevelAtMost Z 2 τ :=
-  h.mono (by norm_num)
-
 end Langlands.RealCoveringGroups

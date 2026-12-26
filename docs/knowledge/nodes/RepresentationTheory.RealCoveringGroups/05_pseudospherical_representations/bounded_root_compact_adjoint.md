@@ -28,7 +28,6 @@ lean:
   - Langlands.RealCoveringGroups.prescribedRootElements_conj_eq_ite_even_of_isNotG2
   - Langlands.RealCoveringGroups.pseudosphericalLinearAction_map_lie_of_involutive_endpoint_of_isNotG2
   - Langlands.RealCoveringGroups.exists_lieHom_agreeing_with_endpoints_of_isNotG2
-  - Langlands.RealCoveringGroups.existsUnique_pseudospherical_compact_extension_of_isNotG2
 verification:
   alignment: pending
 ---
@@ -121,3 +120,5 @@ $1/2$.
 for every genuine pseudospherical type. The
 [[node:unitary_shimura.pseudospherical_conditional_compact_extension|compact extension and uniqueness theorem]]
 then applies to each genuine or nongenuine type. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PseudosphericalBoundedRootBracket.lean#L287) includes supplementary proofs for this entry.

@@ -1,13 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.ProjectiveOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FaithfulCompactCoverRepresentation
-import Mathlib.LinearAlgebra.Prod
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LieGroups.ConnectedGeneration
-import Mathlib.Algebra.Lie.Semisimple.Defs
-import Mathlib.Algebra.Module.Submodule.Pointwise
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.RepresentationTheory.Irreducible
 import TauCeti.Algebra.Lie.Basic
 
 /-!
@@ -27,6 +21,32 @@ open scoped Manifold ContDiff TensorProduct Pointwise
 
 namespace Langlands.RealCoveringGroups
 
+attribute [local instance 25] complexModuleReal complexModuleScalarTower in
+/-- A finite direct sum of two smooth finite-dimensional representations
+is smooth for the diagonal group action.
+
+Blueprint: unitary_shimura.finite_representation_irreducibility
+-/
+theorem isSmoothFiniteRepresentation_prod_of_smooth
+    {K E H V W : Type*} [Group K] [TopologicalSpace K]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [ChartedSpace H K]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    (ρ : Representation ℂ K V) (τ : Representation ℂ K W)
+    (hV : Module.Finite ℂ V) (hW : Module.Finite ℂ W)
+    (hρ : IsSmoothFiniteRepresentation (I := I) hV ρ)
+    (hτ : IsSmoothFiniteRepresentation (I := I) hW τ) :
+    ∃ h : Module.Finite ℂ (V × W), IsSmoothFiniteRepresentation (I := I) h (ρ.prod τ) := by
+  let : Module.Finite ℂ V := hV
+  let : Module.Finite ℂ W := hW
+  let h : Module.Finite ℂ (V × W) := inferInstance
+  let e := (Module.finBasis ℂ V).equivFun
+  let f := (Module.finBasis ℂ W).equivFun
+  refine ⟨h, (isSmoothFiniteRepresentation_iff_contMDiff h (ρ.prod τ) (e.prodCongr f)).mpr ?_⟩
+  intro v
+  exact ((isSmoothFiniteRepresentation_iff_contMDiff hV ρ e).mp hρ v.1).prodMk_space
+    ((isSmoothFiniteRepresentation_iff_contMDiff hW τ f).mp hτ v.2)
+
 section Exponential
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
@@ -34,23 +54,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 local instance finiteIrreducibilityCompleteSpace : CompleteSpace F :=
   FiniteDimensional.complete ℂ F
-
-private theorem exp_preserves_submodule (P : Submodule ℂ F) (D : F →L[ℂ] F)
-    (hD : ∀ w ∈ P, D w ∈ P) (w : F) (hw : w ∈ P) :
-    NormedSpace.exp D w ∈ P := by
-  have hp (n : ℕ) : ∀ z ∈ P, (D ^ n) z ∈ P := by
-    induction n with
-    | zero => intro z hz; simpa only [pow_zero, one_apply_eq_self] using hz
-    | succ n ih =>
-      intro z hz
-      rw [pow_succ']
-      exact hD _ (ih z hz)
-  let eval : (F →L[ℂ] F) →L[ℂ] F := ContinuousLinearMap.apply ℂ F w
-  rw [NormedSpace.exp_eq_tsum ℂ]
-  change eval (∑' n : ℕ, (n.factorial : ℂ)⁻¹ • D ^ n) ∈ P
-  rw [eval.map_tsum (NormedSpace.expSeries_summable' (𝕂 := ℂ) D)]
-  exact tsum_mem P.closed_of_finiteDimensional fun n ↦
-    P.smul_mem _ (hp n w hw)
 
 end Exponential
 
@@ -91,12 +94,12 @@ theorem submodule_invariant_of_finiteRepresentationDifferential
     exact hdiff X v
   have hExp (X : GroupLieAlgebra I K) :
       (R (LieGroups.lieExp X) : F →L[ℂ] F) = NormedSpace.exp (D X) := by
-    rw [LieGroups.lieExp_map R hR, ← lieGroupExp_eq_lieExp, units_val_lieGroupExp]
+    rw [LieGroups.lieExp_map R hR, ← lieGroupExp, units_val_lieGroupExp]
   have hInvExp (X : GroupLieAlgebra I K) (v : V) (hv : v ∈ N) :
       ρ (LieGroups.lieExp X) v ∈ N := by
     have he : e (ρ (LieGroups.lieExp X) v) ∈ P := by
       rw [hact, hExp]
-      exact exp_preserves_submodule P (D X) (hD X) (e v) ⟨v, hv, rfl⟩
+      exact Langlands.complex_operatorExp_mem_of_invariant P (D X) (hD X) (e v) ⟨v, hv, rfl⟩
     obtain ⟨w, hw, he⟩ := he
     exact e.injective he ▸ hw
   let A : K →* (V ≃ₗ[ℂ] V) :=
@@ -256,7 +259,7 @@ theorem fixed_of_finiteRepresentationDifferential_eq_zero
     apply e.injective
     let D : F →L[ℂ] F := LieGroups.unitsLieAlgebraEquiv (LieGroups.homLieDifferential R X)
     have hExp : (R (LieGroups.lieExp X) : F →L[ℂ] F) = NormedSpace.exp D := by
-      rw [LieGroups.lieExp_map R hR, ← lieGroupExp_eq_lieExp, units_val_lieGroupExp]
+      rw [LieGroups.lieExp_map R hR, ← lieGroupExp, units_val_lieGroupExp]
     rw [hact, hExp]
     have hD : D (e v) = 0 := by
       have he : e (finiteRepresentationDifferential hV ρ hρ X v) = D (e v) := hdiff X v

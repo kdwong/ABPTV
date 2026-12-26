@@ -77,24 +77,6 @@ theorem map_center_eq_modTwoBilinForm_ker
     apply Subtype.ext
     exact (hp x y).trans ((kernel_zpow_eq_one_iff C (B x y)).mpr (h y))
 
-/-- Under the prescribed commutator formula, the image of the center is
-`(L ∩ 2L*) / 2L`, as a subgroup of the original quotient.
-
-Blueprint: unitary_shimura.lattice_radical
--/
-theorem map_center_eq_lattice_inter_dual
-    (hcomm : ∀ (x y : L) (a b : E),
-      C.proj a = Multiplicative.ofAdd (Submodule.Quotient.mk x) →
-      C.proj b = Multiplicative.ofAdd (Submodule.Quotient.mk y) →
-      ⁅a, b⁆ = C.z ^ B x y) :
-    (Subgroup.center E).map C.proj =
-      ((((TensorProduct.mk ℤ ℚ L 1).range ⊓
-        (2 : ℤ) • (B.baseChange ℚ).dualSubmodule (TensorProduct.mk ℤ ℚ L 1).range).comap
-        (TensorProduct.mk ℤ ℚ L 1)).map
-          ((2 : ℤ) • (⊤ : Submodule ℤ L)).mkQ).toAddSubgroup.toSubgroup := by
-  rw [map_center_eq_modTwoBilinForm_ker B C hcomm, ← modTwoBilinForm_ker_eq]
-  rfl
-
 /-- A surjective sign evaluation with kernel twice the lattice identifies the
 actual compact Cartan with the quotient of the lattice by twice the lattice.
 Under that identification the reduced radical is the image of the centre. -/

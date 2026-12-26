@@ -2,7 +2,7 @@
 id: unitary_shimura.compact_normalizer_ambient_cartan
 title: Ambient Cartan preservation by the original compact normalizer
 kind: proposition
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
   - RepresentationTheory.RealCoveringGroups
@@ -10,16 +10,9 @@ uses:
   - unitary_shimura.fundamental_cartan_normalizer
   - unitary_shimura.covered_fixed_cartan
   - unitary_shimura.compact_cartan_pullback
-lean:
-  repository: langlands
-  modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerAmbient
-  declarations:
-    - Langlands.RealCoveringGroups.ambientCartan_preserved_of_preimage_compactCartan_normalizes
 verification:
   statement: accepted
   proof: accepted
-  alignment: aligned
 ---
 
 # Ambient Cartan preservation by the original compact normalizer
@@ -64,3 +57,5 @@ fundamental-Cartan normalizer theorem proves preservation of
 Finally \(\theta(f(k))=f(k)\). Differentiating conjugation by this
 same element gives commutation with the Cartan involution.
 \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactNormalizerAmbient.lean#L81) contains the formal proof of this independent result.

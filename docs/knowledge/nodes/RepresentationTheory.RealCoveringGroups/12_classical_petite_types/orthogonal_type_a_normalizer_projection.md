@@ -27,7 +27,6 @@ lean:
   - Langlands.RealCoveringGroups.orthogonalProductTypeANormalizerProjection_map_kernel
   - Langlands.RealCoveringGroups.orthogonalProductTypeAQuotientProjection
   - Langlands.RealCoveringGroups.orthogonalProductUnsignedWeylAction
-  - Langlands.RealCoveringGroups.orthogonalProductUnsignedWeylAction_mk
   - Langlands.RealCoveringGroups.orthogonalProductUnsignedWeylAction_typeB
   - Langlands.RealCoveringGroups.typeD_splitWeylAction_ker_eq_splitAction
   - Langlands.RealCoveringGroups.orthogonalProductUnsignedWeylAction_typeD
@@ -102,3 +101,5 @@ the proposition to the latter representation. $\square$
 **Corollary.** Suppose $T=J$. If $E\otimes_{\mathbb C} F$ is an external tensor product of the two factors, with $F$ irreducible and the negative factor acting trivially on $F$, then its full spherical multiplicity is the pullback of the type $A$ spherical multiplicity of $E$ along the same quotient map.
 
 **Proof.** Exchanging the equal compact factors preserves the split normalizer, preserves $M$, and induces the identity on $N/M$. Precomposition with the exchange therefore identifies the spherical multiplicities as representations of $N/M$. The tensor interchange identifies the representation after exchange with $F\otimes_{\mathbb C}E$, to which the preceding corollary applies. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OrthogonalTypeANormalizerProjection.lean#L178) includes supplementary proofs for this entry.

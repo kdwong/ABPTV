@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperators
 import Mathlib.Analysis.Meromorphic.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
 
 /-!
@@ -96,92 +95,5 @@ theorem weylWordRegular_smul_eventually (P : RootPairing ι ℚ X Y)
     · simpa [mul_assoc, mul_left_comm, mul_comm] using ht
     · simpa only [LinearMap.smul_comp] using htail
 
-/-- Equality on the ordinary domain implies equality on punctured
-neighborhoods along every complex line through the origin.
-
-Blueprint: unitary_shimura.petite_intertwining_formula
--/
-theorem weylWordOperator_eventuallyEq_of_regular
-    (P : RootPairing ι ℚ X Y) (σ : Representation ℂ Γ E)
-    (s : ι → Γ) (τ : ι → ℚ) (word : List ι)
-    (T : (Y →ₗ[ℚ] ℂ) → Module.End ℂ E)
-    (hT : ∀ ν, WeylWordRegular P τ word ν → T ν = weylWordOperator P σ s τ word ν)
-    (ν : Y →ₗ[ℚ] ℂ) (z : ℂ) :
-    (fun t ↦ T (t • ν)) =ᶠ[𝓝[≠] z]
-      (fun t ↦ weylWordOperator P σ s τ word (t • ν)) := by
-  filter_upwards [weylWordRegular_smul_eventually P τ word ν z] with t ht
-  exact hT _ ht
-
-variable {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
-
-/-- Ordinary continuous representatives of the same operator-valued
-meromorphic expression have equal values, also at removable singularities.
-The map `L` may be any linear evaluation of the operator space.
-
-Blueprint: unitary_shimura.petite_intertwining_formula
--/
-theorem weylWordOperator_eq_of_continuous_representatives
-    (P : RootPairing ι ℚ X Y) (σ : Representation ℂ Γ E)
-    (s : ι → Γ) (τ : ι → ℚ) (word : List ι)
-    (T : (Y →ₗ[ℚ] ℂ) → Module.End ℂ E)
-    (hT : ∀ ν, WeylWordRegular P τ word ν → T ν = weylWordOperator P σ s τ word ν)
-    (ν : Y →ₗ[ℚ] ℂ) (L : Module.End ℂ E →ₗ[ℂ] D)
-    (f g : ℂ → D)
-    (hf : f =ᶠ[𝓝[≠] (1 : ℂ)] (fun t ↦ L (T (t • ν))))
-    (hg : g =ᶠ[𝓝[≠] (1 : ℂ)]
-      (fun t ↦ L (weylWordOperator P σ s τ word (t • ν))))
-    (hfc : ContinuousAt f 1) (hgc : ContinuousAt g 1) : f 1 = g 1 := by
-  have he := weylWordOperator_eventuallyEq_of_regular P σ s τ word T hT ν 1
-  have hfg : f =ᶠ[𝓝[≠] (1 : ℂ)] g := by
-    filter_upwards [hf, hg, he] with t hft hgt het
-    rw [hft, hgt, het]
-  exact tendsto_nhds_unique_of_eventuallyEq
-    (hfc.tendsto.mono_left nhdsWithin_le_nhds)
-    (hgc.tendsto.mono_left nhdsWithin_le_nhds) hfg
-
-/-- Along every complex line, every linear evaluation of the rational Weyl
-product is meromorphic. No topology on the multiplicity space is required.
-
-Blueprint: unitary_shimura.petite_intertwining_formula
--/
-theorem weylWordOperator_smul_meromorphic (P : RootPairing ι ℚ X Y)
-    (σ : Representation ℂ Γ E) (s : ι → Γ) (τ : ι → ℚ)
-    (word : List ι) (ν : Y →ₗ[ℚ] ℂ) (φ : E) (L : E →ₗ[ℂ] D) :
-    MeromorphicOn (fun t : ℂ ↦ L (weylWordOperator P σ s τ word (t • ν) φ)) univ := by
-  induction word generalizing ν φ with
-  | nil => simpa only [weylWordOperator, Module.End.one_apply] using
-      (MeromorphicOn.const (L φ) : MeromorphicOn (fun _ : ℂ ↦ L φ) univ)
-  | cons i word ih =>
-    let η := ν.comp (P.coreflection i).toLinearMap
-    let a : ℂ := (τ i : ℂ) * ν (P.coroot i)
-    have h₁ := ih η φ
-    have h₂ := ih η (σ (s i) φ)
-    have ha : MeromorphicOn (fun t : ℂ ↦ t * a) univ :=
-      MeromorphicOn.id.mul (MeromorphicOn.const a)
-    have hh := ((MeromorphicOn.const 1).add ha).inv.smul (h₁.add (ha.smul h₂))
-    convert hh using 1
-    funext t
-    simp [weylWordOperator, normalizedWeylFactor, LinearMap.smul_comp, η, a,
-      map_add, map_smul, mul_left_comm]
-
-/-- The standard operator identified on the ordinary domain has the same
-meromorphic continuation along every complex line, after every linear evaluation.
-
-Blueprint: unitary_shimura.petite_intertwining_formula
--/
-theorem intertwiner_smul_meromorphic_of_regular
-    (P : RootPairing ι ℚ X Y) (σ : Representation ℂ Γ E)
-    (s : ι → Γ) (τ : ι → ℚ) (word : List ι)
-    (T : (Y →ₗ[ℚ] ℂ) → Module.End ℂ E)
-    (hT : ∀ ν, WeylWordRegular P τ word ν → T ν = weylWordOperator P σ s τ word ν)
-    (ν : Y →ₗ[ℚ] ℂ) (φ : E) (L : E →ₗ[ℂ] D) :
-    MeromorphicOn (fun t : ℂ ↦ L (T (t • ν) φ)) univ := by
-  intro z _
-  apply (weylWordOperator_smul_meromorphic P σ s τ word ν φ L z (mem_univ z)).congr
-  filter_upwards [weylWordOperator_eventuallyEq_of_regular P σ s τ word T hT ν z]
-    with t ht
-  rw [ht]
-
 end ComplexLines
-
 end Langlands.RealCoveringGroups

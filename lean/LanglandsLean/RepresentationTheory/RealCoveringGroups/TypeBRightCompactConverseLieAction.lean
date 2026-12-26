@@ -9,12 +9,7 @@ $D(X)=\frac12\sum_{i,j}X_{ij}T_{ij}$.
 For the converse representation, the intended family is
 $T_{ij}=a_{ij}(s_{ij}-1/2)$, where $a_{ij}$ is the actual represented
 half-turn on the inducing factor and $s_{ij}$ is the coordinate
-transposition on the two-row factor. The diagonal terms are zero.
-
-This is the complete formal draft of the fixed converse Lie-action obligation. It includes the
-coordinate extension, Clifford identities, all tensor brackets, the actual compact Lie action,
-the finite-normalizer quarter action and its infinitesimal polynomial, and equivariance for
-every element of the full actual normalizer. Verification has not started. -/
+transposition on the two-row factor. The diagonal terms are zero. -/
 noncomputable section
 open CliffordAlgebra LieAlgebra Matrix Module Representation
 open Langlands.ClassicalAndExceptionalGroups
@@ -50,8 +45,6 @@ variable [TopologicalSpace (CliffordAlgebra ((QuadraticMap.weightedSumSquares �
   ((Fin (n + 1)) → ℝ))) (Φ : letI : Algebra ℝ (Module.End ℂ F) := Module.End.instAlgebra ℝ ℂ F
   CliffordAlgebra.even ((QuadraticMap.weightedSumSquares ℝ (fun _ : (Fin (n + 1)) ↦ (-1 : ℝ))))
   →ₐ[ℝ] Module.End ℂ F)
-local instance rightConverseCoordinateRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]; exact ENat.LEInfty.out⟩
 include hx in
 /-- The actual half-turn of the compact even Clifford representation is
 the image of the oriented even coordinate bivector. -/

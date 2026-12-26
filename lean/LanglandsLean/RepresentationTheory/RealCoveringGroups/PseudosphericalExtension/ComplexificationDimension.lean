@@ -1,10 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import Mathlib.RingTheory.Ideal.CotangentBaseChange
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.Ring
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 
 /-!
@@ -112,7 +106,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -128,8 +121,7 @@ local notation "C" => CommRingCat.of ℂ
 local notation "S" => Spec R
 local notation "b" => Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))
 
-private local instance complexifiedAffinePointOver (G : Grp (Over S)) : G.X.left.Over S := ⟨G.X.hom⟩
-private local instance complexifiedAffinePointGrp (G : Grp (Over S)) : GrpObj (G.X.left.asOver S) := G.grp
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in
@@ -210,7 +202,6 @@ end Langlands.RealCoveringGroups
 
 end
 end
-
 
 section
 
@@ -387,7 +378,6 @@ end Langlands.RealCoveringGroups
 end
 end
 
-
 section
 
 noncomputable section
@@ -407,10 +397,8 @@ local notation "Model" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G)))
 local notation "Chart" G:arg => 𝓘(ℝ, Model G)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (pt ⟶ Grp.X G)
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicitySmooth originalRealLieSimplicityTopology originalRealLieSimplicityCharts
-  originalRealLieSimplicityLieGroup originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityFinite
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 private theorem realPointsDimension_eq_finrank_augmentationCotangent
     (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom] :

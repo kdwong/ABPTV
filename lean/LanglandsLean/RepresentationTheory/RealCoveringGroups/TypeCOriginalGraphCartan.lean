@@ -8,7 +8,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelCarta
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.OriginalCompatibleTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealGroup
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticDiagonalExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCOriginalCompactImage
 
@@ -76,19 +75,13 @@ end General
 
 section OriginalGroup
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity
-  originalRealLieSimplicityAlgClosure openSubgroupChartedSpace openSubgroupLieGroup
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure openSubgroupChartedSpace openSubgroupLieGroup
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "Sℝ" => specOver ℝ ℝ
 local notation "E" G:arg => (Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Iₐ" G:arg => 𝓘(ℝ, E G)
-
-private abbrev typeCGraphCartanRealMap {Q G : Grp (Over (Spec RR))} (i : Q ⟶ G) :
-    (Sℝ ⟶ Q.X) →* (Sℝ ⟶ G.X) := ((yonedaGrp.map i).app (op Sℝ)).hom
 
 variable (G : Grp (Over (Spec RR))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected G.X.hom]
@@ -100,8 +93,7 @@ local instance typeCGraphCartanGeometricallyConnected :
 
 local notation "𝔤" => GroupLieAlgebra (Iₐ G) (Sℝ ⟶ G.X)
 
-local instance typeCGraphCartanTopologicalGroup : IsTopologicalGroup (Sℝ ⟶ G.X) :=
-  topologicalGroup_of_lieGroup (Iₐ G) ∞
+attribute [local instance] RealGroupPoints.topologicalGroup
 
 local instance (priority := 2000) typeCGraphCartanMatrixTopology
     (J : Type) [Fintype J] : TopologicalSpace (Matrix J J ℝ) :=
@@ -134,7 +126,7 @@ theorem typeCOriginalSymplecticGraph_comap_cartan_and_diagonal_le_range
     let di := homLieDifferential (I := Iₐ G) (J := Iₐ G) C.subtype
     ∀ (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsTriangularizable ℝ a 𝔤],
       (homLieDifferential (I := Iₐ T) (J := Iₐ G)
-        (typeCGraphCartanRealMap P.arrow)).toLinearMap.range =
+        (realGroupHom P.arrow)).toLinearMap.range =
         a.toSubmodule →
       ∀ (d : 𝔤 ≃ₗ⁅ℝ⁆ L) (e : GroupLieAlgebra (Iₐ G) C ≃ₗ⁅ℝ⁆ L),
         (∀ X, X ∈ a ↔ (d X : M).IsDiag) →
@@ -185,9 +177,8 @@ theorem typeCOriginalSymplecticGraph_comap_cartan_and_diagonal_le_range
       refine ⟨lieGroupExp (I := Iₑ) Y, ?_⟩
       simpa only [one_smul, LieEquiv.apply_symm_apply] using (hY 1).2
 
-
 set_option quotPrecheck false
-attribute [local instance] originalRealLieSimplicityFinite
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {UCover : Type*} [Group UCover] [TopologicalSpace UCover] [IsTopologicalGroup UCover]
   [T2Space UCover] [ConnectedSpace UCover]

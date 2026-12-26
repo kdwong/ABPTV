@@ -30,7 +30,6 @@ lean:
   - Langlands.RealCoveringGroups.typeCCompactNormalizerSignedPermutation_surjective
   - Langlands.RealCoveringGroups.typeCCompactWeylEquiv
   - Langlands.RealCoveringGroups.typeCCompactWeylEquiv_mk
-  - Langlands.RealCoveringGroups.typeC_coordinateQuarter_represents_sign
   - Langlands.RealCoveringGroups.typeCCompactNormalizer_diagonal_intertwines
   - Langlands.RealCoveringGroups.mem_typeCCompactNormalizer_of_diagonal_intertwines
   - Langlands.RealCoveringGroups.exists_injective_symplecticDiagonalCoordinate
@@ -113,3 +112,5 @@ second case, it interchanges them. This gives the stated formula.
 Regular $D(x)$ exist by taking distinct positive $x_j$. The converse
 follows from the distinct eigenspaces of a regular diagonal matrix,
 which force $g$ to permute the real coordinate lines. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeCCompactNormalizer.lean#L542) includes supplementary proofs for this entry.

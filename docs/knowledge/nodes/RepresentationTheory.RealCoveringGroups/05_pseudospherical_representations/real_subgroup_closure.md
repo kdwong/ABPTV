@@ -14,7 +14,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosure
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupClosure
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanDerivedIdealClosure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosureCentralizer
   declarations:
   - Langlands.RealCoveringGroups.exists_realSubgroupClosure

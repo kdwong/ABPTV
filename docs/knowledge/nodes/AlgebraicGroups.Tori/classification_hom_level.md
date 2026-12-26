@@ -13,14 +13,6 @@ uses:
 - tori.character_and_cocharacter_lattices
 - tori.characters_as_group_like_elements
 - tori.twisted_form_of_lattice
-lean:
-  modules:
-  - LanglandsLean.AlgebraicGroups.Tori.CharLattice
-  - LanglandsLean.AlgebraicGroups.Tori.Classification
-  declarations:
-  - Langlands.Tori.charLatticeMap
-  - Langlands.Tori.charLatticeMap_galAct
-  - Langlands.Tori.existsUnique_bialgHom_of_equivariant
 source:
   spans:
   - artifact: springer-linear-algebraic-groups
@@ -30,7 +22,6 @@ source:
 verification:
   statement: accepted
   proof: accepted
-  alignment: pending
 generality:
   reviewed: true
   prompt: "Is the hom bijection stated for tori over an arbitrary field split by a common finite Galois extension, contravariantly and compatibly with composition?"
@@ -96,3 +87,7 @@ group-like bases by the lattice actions
 the conjugation action are exactly the \(\Gamma\)-equivariant lattice
 maps. Combining the three displays gives the bijection; functoriality
 holds because each step is compatible with composition. \(\square\)
+
+The earlier Lean edition contains the remaining constructions in [`Classification.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/Classification.lean#L199).
+
+The earlier edition records the related statements in [CharLattice.lean](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGroups/Tori/CharLattice.lean).

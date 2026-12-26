@@ -13,6 +13,10 @@ open scoped ContDiff Manifold
 
 namespace Langlands.RealCoveringGroups
 
+/-- The image of the connected kernel in the ambient group is connected.
+
+Blueprint: unitary_shimura.imaginary_parameter_group_centralizer
+-/
 theorem inducing_retraction_kernel_image_connected
     {G M : Type*} [Group G] [TopologicalSpace G] [Group M]
     (B : Subgroup G) (m : B →* M) [ConnectedSpace m.ker] :

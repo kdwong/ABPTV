@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeHarishChandraWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingTranslation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacterOrbitSeparation
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Basis
 
 /-!

@@ -251,38 +251,6 @@ def IsUnipotentRadical (A : Grp (Over (Spec (CommRingCat.of.{u} k))))
   IsGreatest {P : Subobject A |
     IsSmoothConnectedUnipotentSubgroup k A P ∧ IsNormalSubgroupScheme A P} U
 
-/-- A subgroup satisfying the radical condition has the stated
-smoothness, geometric connectedness, closedness, and unipotence.
-
-Blueprint: reductive_groups.unipotent_radical_definition
--/
-theorem IsUnipotentRadical.isSmoothConnectedUnipotentSubgroup
-    {A : Grp (Over (Spec (CommRingCat.of.{u} k)))} {U : Subobject A}
-    (hU : IsUnipotentRadical k A U) : IsSmoothConnectedUnipotentSubgroup k A U :=
-  hU.1.1
-
-/-- A subgroup satisfying the radical condition is normal on every
-test-scheme point group of the specified ambient group.
-
-Blueprint: reductive_groups.unipotent_radical_definition
--/
-theorem IsUnipotentRadical.isNormal
-    {A : Grp (Over (Spec (CommRingCat.of.{u} k)))} {U : Subobject A}
-    (hU : IsUnipotentRadical k A U) : IsNormalSubgroupScheme A U :=
-  hU.1.2
-
-/-- Every smooth geometrically connected closed normal unipotent
-subgroup is contained in a subgroup satisfying the radical condition.
-
-Blueprint: reductive_groups.unipotent_radical_definition
--/
-theorem IsUnipotentRadical.le_of_candidate
-    {A : Grp (Over (Spec (CommRingCat.of.{u} k)))} {U P : Subobject A}
-    (hU : IsUnipotentRadical k A U)
-    (hP : IsSmoothConnectedUnipotentSubgroup k A P)
-    (hPnormal : IsNormalSubgroupScheme A P) : P ≤ U :=
-  hU.2 ⟨hP, hPnormal⟩
-
 /-- The subgroup satisfying the unipotent-radical condition is unique.
 
 Blueprint: reductive_groups.unipotent_radical_definition

@@ -17,8 +17,7 @@ namespace Langlands.RealCoveringGroups
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
 
-
-attribute [local instance] filtrationSchemeGammaAlgebra filtrationSchemeOver filtrationSchemeGrpObj
+attribute [local instance] Langlands.Tori.realSectionAlgebra originalCompactComponentsOver originalCompactComponentsGrpObj
 
 variable {G : Grp (Over S)} {n : ℕ} (f : G ⟶ GeneralLinear.groupScheme ℝ n)
   (m : Fin n → ℤ)
@@ -480,6 +479,5 @@ theorem specializationKernel_isUnipotentAlgebraicGroup [IsAffine G.X.left]
   obtain ⟨_, _, _, _, _, _, _, _, _, hH, _⟩ :=
     exists_specializationKernel_coordinateAction f m P hP hpoints c hc r hr
   exact (hH H e).2 V ρ
-
 
 end Langlands.RealCoveringGroups

@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
-import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Differential and restriction of a pseudospherical rotation

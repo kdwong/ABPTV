@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRootIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRankOneCocharacter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
 
 /-!
 # Algebraic coroots and their real Lie differentials
@@ -33,21 +32,11 @@ local notation "B" => Grp.mk (G.asOver (Spec R))
 
 local instance : IsAffine G := isAffine_of_isAffineHom (G ↘ Spec R)
 
-local instance corootPointTopology (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] : TopologicalSpace (points ℝ Q ℝ) := realPointsTopology Q
+attribute [local instance] realPointsTopology
 
-local instance corootPointCharts (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
-    ChartedSpace (Model Q) (points ℝ Q ℝ) := realPointsChartedSpace Q
+attribute [local instance] realPointsChartedSpace
 
-local instance corootPointLieGroup (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
-    LieGroup (Chart Q) ∞ (points ℝ Q ℝ) := realPoints_lieGroup Q
-
-local instance corootPointMinSmoothness (Q : Scheme) [Q.Over (Spec R)]
-    [GrpObj (Q.asOver (Spec R))] [IsAffine Q] [Smooth (Q ↘ Spec R)] :
-    LieGroup (Chart Q) (minSmoothness ℝ 3) (points ℝ Q ℝ) :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
+attribute [local instance] realPoints_lieGroup
 
 local notation "𝔞₀" => GroupLieAlgebra (Chart A) (points ℝ A ℝ)
 local notation "𝔤" => GroupLieAlgebra (Chart G) (points ℝ G ℝ)
@@ -55,9 +44,7 @@ local notation "D" => derivedSeries ℝ 𝔤 1
 
 variable [HasCentralRadical ℝ (GroupLieAlgebra (Chart G) (points ℝ G ℝ))]
 
-local instance : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ (Model G)
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local instance : IsKilling ℝ D := isKilling_derivedSeries
 

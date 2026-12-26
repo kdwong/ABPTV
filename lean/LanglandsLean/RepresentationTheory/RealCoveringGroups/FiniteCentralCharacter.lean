@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuineCharacter
-import Mathlib.RepresentationTheory.Character
-import Mathlib.GroupTheory.Index
 
 /-!
 # Genuine irreducible representations with a prescribed central character
@@ -27,14 +25,6 @@ variable [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
 variable (C : RealCoveringGroup.AlgebraicDoubleCover G E)
 variable {ρ : Representation ℂ E V} {σ : Representation ℂ E W}
 variable {χ : Subgroup.center E →* ℂˣ}
-
-/-- On the center, the character is the dimension times the central character. -/
-theorem character_eq_finrank_mul (hχ : HasCentralCharacter ρ χ) (z : Subgroup.center E) :
-    ρ.character (z : E) = (Module.finrank ℂ V : ℂ) * (χ z : ℂ) := by
-  have hz : ρ (z : E) = (χ z : ℂ) • LinearMap.id := by
-    ext v
-    exact hχ z v
-  simp [Representation.character, hz, mul_comm]
 
 private theorem finrank_ne_zero_of_irreducible [Representation.IsIrreducible ρ] :
     Module.finrank ℂ V ≠ 0 := by
@@ -173,53 +163,6 @@ theorem HasCentralCharacter.isSemisimpleModule [(Subgroup.center E).FiniteIndex]
   have hx := congrArg c (hp (c.symm x))
   change P (N.subtype (c (c.symm x))) = c (c.symm x) at hx
   simpa only [c.apply_symm_apply, Submodule.subtype_apply] using hx
-
-section Finite
-
-variable [Fintype E]
-
-/-- The sum of the products of two genuine characters with the same central character
-is supported on the center. -/
-theorem sum_character_mul_character_inv (hρ : C.IsGenuine ρ)
-    (hρχ : HasCentralCharacter ρ χ) (hσχ : HasCentralCharacter σ χ) :
-    (∑ g : E, ρ.character g * σ.character g⁻¹) =
-      (Nat.card (Subgroup.center E) : ℂ) * Module.finrank ℂ V * Module.finrank ℂ W := by
-  classical
-  have hz (z : Subgroup.center E) :
-      ρ.character (z : E) * σ.character (z : E)⁻¹ =
-        (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W := by
-    rw [character_eq_finrank_mul hρχ z,
-      show (z : E)⁻¹ = ((z⁻¹ : Subgroup.center E) : E) from rfl,
-      character_eq_finrank_mul hσχ z⁻¹]
-    have hχz : (χ z : ℂ) * (χ z⁻¹ : ℂ) = 1 := by
-      rw [← Units.val_mul, ← map_mul]
-      simp
-    calc
-      (Module.finrank ℂ V : ℂ) * (χ z : ℂ) *
-          (Module.finrank ℂ W * (χ z⁻¹ : ℂ)) =
-          (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W *
-            ((χ z : ℂ) * (χ z⁻¹ : ℂ)) := by ring
-      _ = (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W := by rw [hχz, mul_one]
-  calc
-    (∑ g : E, ρ.character g * σ.character g⁻¹) =
-        ∑ _z : Subgroup.center E, (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W := by
-      have hs := Finset.sum_congr_set (Subgroup.center E : Set E)
-        (fun g ↦ ρ.character g * σ.character g⁻¹)
-        (fun _ ↦ (Module.finrank ℂ V : ℂ) * Module.finrank ℂ W)
-        (fun g hg ↦ hz ⟨g, hg⟩)
-        (fun g hg ↦ by rw [character_eq_zero_of_not_mem_center C ρ hρ hg, zero_mul])
-      have he : (Subgroup.center E : Set E) ≃ Subgroup.center E :=
-        { toFun := fun z ↦ ⟨z.val, z.property⟩
-          invFun := fun z ↦ ⟨z.val, z.property⟩
-          left_inv := fun _ ↦ rfl
-          right_inv := fun _ ↦ rfl }
-      simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_eq_nat_card,
-        Nat.card_congr he] using hs
-    _ = (Nat.card (Subgroup.center E) : ℂ) * Module.finrank ℂ V * Module.finrank ℂ W := by
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
-        Fintype.card_eq_nat_card, mul_assoc]
-
-end Finite
 
 variable [(Subgroup.center E).FiniteIndex]
 

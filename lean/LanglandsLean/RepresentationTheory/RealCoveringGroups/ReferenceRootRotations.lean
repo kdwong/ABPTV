@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationExistence
 
 /-! # Transport of the prescribed root rotations to a reference group -/
@@ -22,9 +21,7 @@ local notation "J" => 𝓘(ℝ, V)
 local notation "𝔤" => GroupLieAlgebra I G
 local notation "𝔰" => SpecialLinear.sl (Fin 2) ℝ
 
-
-local instance referenceRootFinite : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4200000 in

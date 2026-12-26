@@ -1,7 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
 import Mathlib.RepresentationTheory.FiniteIndex
 import Mathlib.RepresentationTheory.Maschke
-import Mathlib.RepresentationTheory.FDRep
 
 /-!
 # Existence of irreducible representations with a prescribed central character

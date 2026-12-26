@@ -1,7 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinTableFiveShape
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinTableFiveShape
 
 /-! # The compact-factor weights under isomorphisms of covers
 
@@ -28,8 +26,6 @@ attribute [local instance] LieRing.ofAssociativeRing
 set_option quotPrecheck false
 set_option Elab.async false
 set_option autoImplicit false
-
-private local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
 variable {n : ℕ}
 local notation "J" => Fin (n + 1)

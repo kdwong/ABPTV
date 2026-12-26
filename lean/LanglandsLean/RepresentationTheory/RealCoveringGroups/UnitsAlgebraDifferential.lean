@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
 import LieGroups.LinearLieAlgebra
-import LieGroups.HomomorphismLieAlgebra
-import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 
 /-!
 # The actual units differential under an original algebra homomorphism

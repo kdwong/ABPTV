@@ -19,7 +19,6 @@ lean:
   - Langlands.RealCoveringGroups.periodic_iSup_jointBoundedImaginaryWeights_eq_top
   - Langlands.RealCoveringGroups.periodic_iSup_jointBoundedImaginaryWeights_eq_top_of_bound
   - Langlands.RealCoveringGroups.periodic_halfTurnFixed_eq_iSup_boundedEvenWeights
-  - Langlands.RealCoveringGroups.iSupIndep_jointIntegerWeightSpaces
 verification:
   alignment: pending
 ---
@@ -60,3 +59,5 @@ V_m=\bigcap_{j\in J}\ker(D_j+i m_j\operatorname{id}_V),\qquad m\in\{-2,0,2\}^{J}
 $$
 
 **Proof.** Differentiating the commutation relations shows that the $D_j$ commute with one another and with the half-turn operators $\rho(\gamma_k(\pi))$. Hence the common half-turn fixed space is invariant under all the $D_j$. The period implies that each generalized eigenspace of $D_j$ equals its ordinary eigenspace. The same holds on the fixed space, so the simultaneous eigenspaces there span it. On a joint eigenvector with $D_j$-eigenvalue $-i m_j$, periodicity gives $m_j\in\mathbb Z$. The half turn acts on that vector by $(-1)^{m_j}$, so $m_j$ is even. The norm bound gives $|m_j|\leq 2$. Conversely, for any tuple of even integers, the joint eigenspace is fixed by all the half turns. Simultaneous eigenspaces indexed by distinct eigenvalue tuples are independent, since the eigenspaces of each individual endomorphism are independent. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/PeriodicSimultaneousWeights.lean#L330) includes supplementary proofs for this entry.

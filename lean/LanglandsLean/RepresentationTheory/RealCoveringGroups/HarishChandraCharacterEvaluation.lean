@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraProjec
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.HomogeneousChevalleyLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanWeyl
 import Mathlib.RingTheory.Invariant.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-! # Evaluation of infinitesimal characters on a complex Cartan -/
 
@@ -155,6 +154,3 @@ theorem exists_normalizedParameter_of_infinitesimalCharacter
   rwa [hEq']
 
 end Langlands.RealCoveringGroups
-
-#print axioms Langlands.RealCoveringGroups.exists_cartan_evaluation_of_infinitesimalCharacter
-#print axioms Langlands.RealCoveringGroups.exists_normalizedParameter_of_infinitesimalCharacter

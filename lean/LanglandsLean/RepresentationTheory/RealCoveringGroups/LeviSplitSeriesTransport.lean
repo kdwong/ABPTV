@@ -3,8 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedSphericalFactor
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCentralPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviSphericalRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitFactorComponent
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 
 /-! # The spherical constituent of a split Levi factor -/
 

@@ -38,10 +38,8 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverHomomorphism
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedRankOneCoverLift
   declarations:
   - Langlands.RealCoveringGroups.doubleCover_factors_iff
-  - Langlands.RealCoveringGroups.doubleCover_continuous_factors_iff
   - Langlands.RealCoveringGroups.contMDiff_iff_comp_of_surjective_isLocalDiffeomorph
   - Langlands.RealCoveringGroups.doubleCover_smooth_factors_iff
   - Langlands.RealCoveringGroups.doubleCover_kernel_image
@@ -50,7 +48,6 @@ lean:
   - Langlands.RealCoveringGroups.isMetaplecticRankOneMap_iff_ne_one
   - Langlands.RealCoveringGroups.isMetaplecticRankOneMap_iff_eq_kernel
   - Langlands.RealCoveringGroups.isMetaplecticRankOneMap_iff_image_sq_eq_kernel
-  - Langlands.RealCoveringGroups.not_isMetaplecticRankOneMap_iff_image_sq_eq_one
   - Langlands.RealCoveringGroups.existsUnique_rankOneCoverLift
   - Langlands.RealCoveringGroups.existsUnique_smooth_rankOneCoverLift
   - Langlands.RealCoveringGroups.contMDiffAt_of_comp_of_injective_mfderiv
@@ -59,9 +56,7 @@ lean:
   - Langlands.RealCoveringGroups.IsLieGroupDoubleCover.bijective_mfderiv
   - Langlands.RealCoveringGroups.IsLieGroupDoubleCover.mfderiv_map_lie
   - Langlands.RealCoveringGroups.doubleCoverDifferential
-  - Langlands.RealCoveringGroups.doubleCoverDifferential_apply
   - Langlands.RealCoveringGroups.IsLieGroupDoubleCover.existsUnique_smooth_rankOneCoverLift
-  - Langlands.RealCoveringGroups.existsUnique_smooth_connectedRankOneCoverLift
 ---
 # Lifting and factorization of rank-one covering homomorphisms
 
@@ -173,3 +168,5 @@ $F_0:Q\to V$ with $p\circ F_0=f\circ q_0$. Set $F=F_0\circ e^{-1}$.
 The required identity follows. Any two continuous lifts agree at the identity;
 connectedness of $U$ and covering uniqueness imply that they are equal.
 This completes the proof. $\square$
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/04_pseudospherical_principal_series/01_root_rotations/04_coverings_and_periods/rank_one_cover_factorization.md) includes supplementary proofs for this entry.

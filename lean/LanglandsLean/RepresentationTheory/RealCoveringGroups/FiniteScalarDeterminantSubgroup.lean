@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RepresentationTheory.Basic
-import Mathlib.RingTheory.RootsOfUnity.Basic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
 
 /-!

@@ -75,7 +75,7 @@ theorem IsSplitTorus.smooth {k : Type*} [Field k]
   have hformal : Algebra.FormallySmooth k (AddMonoidAlgebra k M) :=
     @formallySmooth_addMonoidAlgebra k M _ _ (hm ▸ hfree)
   let : Algebra.Smooth k (AddMonoidAlgebra k M) := ⟨hformal, inferInstance⟩
-  have hs : Smooth (splitTorusOver (.of k) M).hom := by
+  have hs : Smooth (Langlands.AlgebraicGeometry.diagGroupOver (.of k) M).hom := by
     change Smooth (Spec.map (CommRingCat.ofHom (algebraMap k (AddMonoidAlgebra k M))))
     rw [HasRingHomProperty.Spec_iff (P := @Smooth)]
     change (algebraMap k (AddMonoidAlgebra k M)).Smooth
@@ -83,7 +83,7 @@ theorem IsSplitTorus.smooth {k : Type*} [Field k]
     infer_instance
   let forget := Grp.forget (Over (Spec (.of k))) ⋙ Over.forget (Spec (.of k))
   let i := (forget.mapIso e).hom
-  have hi : i ≫ (splitTorusOver (.of k) M).hom = T.X.hom := Over.w e.hom.hom.hom
+  have hi : i ≫ (Langlands.AlgebraicGeometry.diagGroupOver (.of k) M).hom = T.X.hom := Over.w e.hom.hom.hom
   rw [← hi]
   exact HasRingHomProperty.comp_of_isOpenImmersion (P := @Smooth) i _ hs
 

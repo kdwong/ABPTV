@@ -167,15 +167,4 @@ theorem genuine_not_hasEigenvalue_neg_one (C : RealCoveringGroup.AlgebraicDouble
   exact not_hasEigenvalue_neg_one_of_sq_eq_neg_one (ρ m)
     (genuine_sq_eq_neg_one C ρ hρ m hm)
 
-/-- For a genuine representation, every eigenvalue at an element whose square
-is the original distinguished kernel element is plus or minus the imaginary unit.
-
-Blueprint: unitary_shimura.root_element_spectral_lemmas
--/
-theorem genuine_eigenvalue_eq_I_or_neg_I
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E) (ρ : Representation ℂ E V)
-    (hρ : C.IsGenuine ρ) (m : E) (hm : m ^ 2 = C.z) {γ : ℂ}
-    (hγ : Module.End.HasEigenvalue (ρ m) γ) : γ = Complex.I ∨ γ = -Complex.I :=
-  eigenvalue_eq_I_or_neg_I_of_sq_eq_neg_one (ρ m) (genuine_sq_eq_neg_one C ρ hρ m hm) hγ
-
 end Langlands.RealCoveringGroups

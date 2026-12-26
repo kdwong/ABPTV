@@ -1,9 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactDeterminantCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Algebra.BigOperators.Pi
 
 /-!
 Home node: unitary_shimura.metaplectic_determinant_twists.

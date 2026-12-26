@@ -16,8 +16,6 @@ lean:
     - Langlands.RealCoveringGroups.smoothLocallyFinitePart
     - Langlands.RealCoveringGroups.isSmoothFiniteRepresentation_intertwiningMap_range
     - Langlands.RealCoveringGroups.map_mem_smoothLocallyFinitePart
-    - Langlands.RealCoveringGroups.mem_smoothLocallyFinitePart_iff_of_injective
-    - Langlands.RealCoveringGroups.smoothLocallyFinitePartMap
     - Langlands.RealCoveringGroups.smoothLocallyFinitePartIntertwiningEquiv
     - Langlands.RealCoveringGroups.isSmoothLocallyFinite_smoothLocallyFinitePart
 ---
@@ -53,3 +51,5 @@ finite-dimensional smooth subrepresentation \(S\), then
 finite dimensional and its orbit maps are smooth by applying a linear
 left inverse to the orbit maps in \(S\). Thus \(v\in V_{\mathrm{sf}}\).
 \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/smooth_locally_finite_part.md) includes supplementary proofs for this entry.

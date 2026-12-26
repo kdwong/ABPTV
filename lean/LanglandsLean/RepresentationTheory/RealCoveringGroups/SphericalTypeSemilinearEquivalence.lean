@@ -1,6 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalTypeModuleEquivalence
-import Mathlib.Algebra.Module.Submodule.Map
-import Mathlib.RingTheory.SimpleModule.Basic
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SurjectiveSphericalType
 
 /-!
 # Distinguished spherical subquotients through an algebra equivalence
@@ -23,10 +21,7 @@ local instance sphericalSemilinearRingHomInvPair (E : A ≃ₐ[ℂ] B) :
     RingHomInvPair E.toRingHom E.symm.toRingHom :=
   RingHomInvPair.of_ringEquiv E.toRingEquiv
 
-local instance sphericalSemilinearSourceAddCommGroup (P : Submodule A V) : AddCommGroup P :=
-  Submodule.addCommGroup (R := A) P
-local instance sphericalSemilinearTargetAddCommGroup (P : Submodule B W) : AddCommGroup P :=
-  Submodule.addCommGroup (R := B) P
+attribute [local instance] Submodule.addCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_complex_linearEquiv_of_algebra_semilinearEquiv

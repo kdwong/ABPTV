@@ -5,7 +5,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightTested
 
 Home node: unitary_shimura.highest_weight_tested_root_negation.
 The original root predicates, root spaces, canonical lengths, and canonical
-Lie coroots are retained. Draft: verification is deferred.
+Lie coroots are retained.
 -/
 
 noncomputable section

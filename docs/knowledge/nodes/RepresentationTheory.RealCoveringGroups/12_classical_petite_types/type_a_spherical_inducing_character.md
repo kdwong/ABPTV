@@ -2,7 +2,7 @@
 id: unitary_shimura.type_a_spherical_inducing_character
 title: The spherical inducing character for real type A
 kind: theorem
-status: proved
+status: admitted
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
 - RepresentationTheory.RealCoveringGroups
@@ -10,32 +10,6 @@ uses:
 - unitary_shimura.normalized_principal_series
 - unitary_shimura.type_a_positive_determinant
 - unitary_shimura.differentiated_induction
-lean:
-  repository: langlands
-  modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalInducingCharacter
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalInductionRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeASphericalCentralDirections
-  declarations:
-  - Langlands.RealCoveringGroups.typeAUpperTriangularSubgroup
-  - Langlands.RealCoveringGroups.typeAUpperTriangularLog
-  - Langlands.RealCoveringGroups.typeAUpperTriangularLog_sum
-  - Langlands.RealCoveringGroups.typeAUpperTriangularLog_eq_const_of_diag_abs
-  - Langlands.RealCoveringGroups.normalizedInducingRepresentation_typeA_eq_one_of_diag_abs
-  - Langlands.RealCoveringGroups.typeASplitCartanSum
-  - Langlands.RealCoveringGroups.typeASplitCartanProjection
-  - Langlands.RealCoveringGroups.typeAUpperTriangularLog_mem_splitCartanSum_ker
-  - Langlands.RealCoveringGroups.existsUnique_typeACentralTrivialParameter
-  - Langlands.RealCoveringGroups.exists_equiv_typeASphericalInductionRestriction
-  - Langlands.RealCoveringGroups.exists_equiv_typeASphericalPrincipalSeriesRestriction
-  - Langlands.RealCoveringGroups.exists_typeASpecialLinear_tangent_decomposition
-  - Langlands.RealCoveringGroups.exists_typeASpecialLinear_tangent_projection
-  - Langlands.RealCoveringGroups.typeASphericalInducingFunction_scalar
-  - Langlands.RealCoveringGroups.rightTranslationDerivative_typeASpherical_scalar
-  - Langlands.RealCoveringGroups.typeASphericalDifferentiatedAction_ofProjection
-  - Langlands.RealCoveringGroups.range_typeASphericalDifferentiatedAction_comp
-verification:
-  alignment: pending
 ---
 
 # The spherical inducing character for real type A
@@ -148,3 +122,7 @@ every real general linear tangent is the differential of the action on
 a special linear tangent. The assertion extends to finite sums of
 simple tensors by complex linearity. The opposite inclusion follows
 from the definition of restriction. $\square$
+
+The earlier Lean edition contains supporting arguments in [`TypeASphericalCentralDirections.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeASphericalCentralDirections.lean) and [`TypeASphericalInductionRestriction.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeASphericalInductionRestriction.lean).
+
+The reference edition contains the [separate construction of the inducing character](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeASphericalInducingCharacter.lean).

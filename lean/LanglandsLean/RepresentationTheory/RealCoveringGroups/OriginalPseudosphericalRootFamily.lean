@@ -1,16 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicEndpointParity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineCorootEndpoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanCoroot
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationExistence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneLiftedRotations
-import Mathlib.Algebra.Lie.Weights.IsSimple
-import Mathlib.LinearAlgebra.RootSystem.BaseExists
-import Mathlib.Analysis.Matrix.Normed
 
 /-! # Pseudospherical types for the original split Cartan -/
 
@@ -27,28 +18,15 @@ local notation "S" => specOver ℝ ℝ
 local notation "Model" Y:arg => (Fin (realPointsDimension (Over.left (Grp.X Y))) → ℝ)
 local notation "Chart" Y:arg => 𝓘(ℝ, Model Y)
 
-abbrev originalPseudosphericalOver := fun Y ↦ @RealGroupPoints.over Y
-abbrev originalPseudosphericalGrp := fun Y ↦ @RealGroupPoints.groupObject Y
-abbrev originalPseudosphericalTopology := fun Y ↦ @RealGroupPoints.topology Y
-abbrev originalPseudosphericalSmooth := fun Y ↦ @RealGroupPoints.smooth Y
-abbrev originalPseudosphericalChartedSpace := fun Y ↦ @RealGroupPoints.charts Y
-abbrev originalPseudosphericalLieGroup := fun Y ↦ @RealGroupPoints.lieGroup Y
-abbrev originalPseudosphericalT2Space := fun Y ↦ @RealGroupPoints.hausdorff Y
-attribute [local instance] originalPseudosphericalOver originalPseudosphericalGrp
-  originalPseudosphericalTopology originalPseudosphericalSmooth originalPseudosphericalChartedSpace
-  originalPseudosphericalLieGroup originalPseudosphericalT2Space
-local instance originalPseudosphericalSmoothness : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
-local instance originalPseudosphericalAlgClosure : IsAlgClosure ℝ ℂ where
-  isAlgClosed := inferInstance
-  isAlgebraic := inferInstance
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure
 
 variable (G : Grp (Over (Spec R))) [IsAffine G.X.left] [Smooth G.X.hom]
   [GeometricallyConnected (G.X.left ↘ Spec R)]
 variable (P : Subobject G)
 local notation "T[" Q "]" => (Q : Grp (Over (Spec R)))
 local notation "𝔤" => GroupLieAlgebra (Chart G) (S ⟶ G.X)
-local instance originalPseudosphericalFiniteDimensional : FiniteDimensional ℝ 𝔤 :=
-  inferInstanceAs (FiniteDimensional ℝ (Model G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable (hP : IsGeometricMaximalTorus ℝ ℂ G P) (hT : IsSplitTorus ℝ T[P])
   (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G) (θ : MulAut (S ⟶ G.X))

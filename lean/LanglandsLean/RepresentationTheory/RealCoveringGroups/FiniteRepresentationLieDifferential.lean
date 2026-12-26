@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteRepresentationUnits
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Algebra.Lie.BaseChange
 
 /-!
 # Lie brackets of the actual finite-dimensional orbit differential
@@ -21,15 +19,13 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {E H K V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [Group K] [TopologicalSpace K] [ChartedSpace H K]
   [LieGroup I ∞ K] [T2Space K]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-local instance finiteRepresentationEndRealAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ K] [T2Space K] in
 private theorem exists_smooth_units_of_finite_representation
@@ -124,10 +120,6 @@ theorem finiteRepresentationDifferential_map_lie
             finiteRepresentationDifferential hV ρ hρ Y
               (finiteRepresentationDifferential hV ρ hρ X v))
   rw [map_sub, hd, hd, hd, hd]
-
-local instance : ENat.LEInfty (minSmoothness ℝ 3) := ⟨by
-  rw [minSmoothness_of_isRCLikeNormedField]
-  exact ENat.LEInfty.out⟩
 
 /-- The existing complex-linear extension of the actual orbit differential
 also preserves the Lie bracket.

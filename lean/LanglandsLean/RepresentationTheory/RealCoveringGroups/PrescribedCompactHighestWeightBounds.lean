@@ -8,8 +8,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerHighestWe
 
 Home node: unitary_shimura.prescribed_compact_highest_weight_bounds.
 The original compact group supplies the reflections. The given highest
-vector and the prescribed base supply subtraction. All sources in this
-draft pass remain unverified until the final theorem has been drafted.
+vector and the prescribed base supply subtraction.
 -/
 
 noncomputable section
@@ -57,7 +56,6 @@ theorem im_root_on_imaginary_cartan_eq_zero
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-
 variable {E H K V L R : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [Group K] [TopologicalSpace K] [ChartedSpace H K]
@@ -67,10 +65,7 @@ variable {E H K V L R : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   [LieAlgebra.IsSemisimple ℝ L]
 
-local instance prescribedCompactBoundsTangentFinite :
-    FiniteDimensional ℝ (GroupLieAlgebra I K) := by
-  change FiniteDimensional ℝ E
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 /-- The prescribed base and usual highest vector imply the weight-norm
 criterion on an imaginary finite invariant set in the actual compact Cartan.

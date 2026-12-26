@@ -3,9 +3,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSpan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.RepresentationTheory.Irreducible
 
 /-!
 # Pseudospherical types for linear groups
@@ -290,10 +287,7 @@ variable {EG HG G EK HK V : Type*}
   [BoundarylessManifold IK (cartanFixedSubgroup θ)]
   [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 local notation "K" => cartanFixedSubgroup θ
 local notation "g" => GroupLieAlgebra IG G

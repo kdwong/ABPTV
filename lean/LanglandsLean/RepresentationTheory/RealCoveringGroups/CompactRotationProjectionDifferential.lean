@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
-import LieGroups.HomomorphismDifferential
 
 /-! # Differentiation of projected compact rotations -/
 

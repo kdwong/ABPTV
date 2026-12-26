@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-import LieGroups.GraphIntegrationLocalDiffeomorph
-import LieGroups.CoveringGroup
 
 /-!
 # Orbit differentials of smooth homomorphisms into units
@@ -67,8 +65,7 @@ theorem exists_smoothFiniteRepresentation_of_units
 
 attribute [local instance] LieRing.ofAssociativeRing
 
-local instance finiteUnitsRealEndAlgebra : Algebra ℝ (Module.End ℂ V) :=
-  Algebra.compHom _ Complex.ofRealHom
+attribute [local instance] complexEndRealAlgebra
 
 local instance finiteUnitsEndFiniteDimensional : FiniteDimensional ℝ (F →L[ℂ] F) :=
   FiniteDimensional.trans ℝ ℂ (F →L[ℂ] F)

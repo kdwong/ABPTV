@@ -4,13 +4,7 @@ import LanglandsLean.AlgebraicGroups.ReductiveGroups.SplitMaximalTorus
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRealLieSimplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelClosedness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentMatrixRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusMatrix
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.FDeriv.Mul
 import LanglandsLean.AlgebraicGroups.ReductiveGroups.GeometricBorelAutomorphism
 
 /-!
@@ -34,14 +28,11 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup originalRealLieSimplicityT2
-  originalRealLieSimplicityRegularity originalRealLieSimplicityFinite
-  originalRealLieSimplicityAlgClosure
+open scoped RealGroupPoints
+attribute [local instance] finiteDimensionalGroupLieAlgebra originalCompactComponentsAlgClosure
 
-attribute [local instance] matrixRepresentationPointTopology matrixRepresentationPointT2
-  matrixRepresentationPointChart matrixRepresentationPointLieGroup matrixRepresentationComplete
+attribute [local instance] realPointsTopology realPoints_t2Space realPointsChartedSpace
+  realPoints_lieGroup matrixRepresentationComplete
 
 local notation "RR" => CommRingCat.of ℝ
 local notation "S" => Spec RR
@@ -338,37 +329,6 @@ private theorem commute_transpose_of_mem_solvable_cartan_intersection
   exact commute_iff_lie_eq.mpr hmat
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The faithful image of a solvable Cartan-intersection element has no
-nonzero nilpotent direction. A commuting-transpose nilpotent matrix has
-nilpotent Gram matrix, whose trace is a vanishing sum of real squares. -/
-private theorem eq_zero_of_nilpotent_mem_solvable_cartan_intersection
-    {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
-    (τ : L ≃ₗ⁅ℝ⁆ L) (hτ : Function.Involutive τ)
-    {n : ℕ} (ρ : L →ₗ⁅ℝ⁆ Matrix (Fin n) (Fin n) ℝ)
-    (hρ : Function.Injective ρ) (hρτ : ∀ X, ρ (τ X) = -(ρ X)ᵀ)
-    (b : LieSubalgebra ℝ L) [IsSolvable b]
-    (X : L) (hX : X ∈ b ⊓ b.comap τ.toLieHom)
-    (hnil : IsNilpotent (ρ X)) : X = 0 := by
-  have hcomm := commute_transpose_of_mem_solvable_cartan_intersection
-    τ hτ ρ hρ hρτ b X hX
-  have hgram : IsNilpotent (ρ X * (ρ X)ᵀ) := by
-    obtain ⟨k, hk⟩ := hnil
-    exact ⟨k, by rw [hcomm.mul_pow, hk, zero_mul]⟩
-  have htrace : (ρ X * (ρ X)ᵀ).trace = 0 :=
-    isNilpotent_iff_eq_zero.mp (Matrix.isNilpotent_trace_of_isNilpotent hgram)
-  apply hρ
-  rw [map_zero]
-  ext i j
-  have hsum : (∑ k, ∑ l, ρ X k l * ρ X k l) = 0 := by
-    simpa only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
-      using htrace
-  have hi := (Finset.sum_eq_zero_iff_of_nonneg
-    (fun k _ ↦ Finset.sum_nonneg fun l _ ↦ mul_self_nonneg (ρ X k l))).mp
-    hsum i (Finset.mem_univ i)
-  exact mul_self_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg
-    (fun l _ ↦ mul_self_nonneg (ρ X i l))).mp hi j (Finset.mem_univ j))
-
-set_option backward.isDefEq.respectTransparency false in
 /-- The Cartan-positive realization can be retained as an actual algebraic
 closed immersion. Conjugation by the real point corresponding to the
 Gram-basis change algebraizes the existing inverse-transpose realization. -/
@@ -419,23 +379,6 @@ theorem exists_algebraic_cartanMatrix_closedImmersion
   refine ⟨n, j, hj, ?_⟩
   intro x
   simpa only [hpoints, hreal, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] using hQθ x
-
-set_option backward.isDefEq.respectTransparency false in
-/-- In the actual algebraic representation of a smooth unipotent group,
-the matrix of its genuine Lie differential is nilpotent. The bridge is
-the existing equality with evaluation on the actual dual-number tangent. -/
-private theorem isNilpotent_matrix_differential_of_unipotent
-    (U : Scheme) [U.Over S] [IsAlgebraicGroup U S] [IsAffine U] [Smooth (U ↘ S)]
-    (hU : IsUnipotentAlgebraicGroup ℝ U) {n : ℕ}
-    (f : Grp.mk (U.asOver S) ⟶ GeneralLinear.groupScheme ℝ n)
-    (hf : ContMDiff 𝓘(ℝ, Fin (realPointsDimension U) → ℝ)
-      𝓘(ℝ, Matrix (Fin n) (Fin n) ℝ) ∞ (generalLinearRealPointHom U n f))
-    (Y : GroupLieAlgebra 𝓘(ℝ, Fin (realPointsDimension U) → ℝ) (points ℝ U ℝ)) :
-    IsNilpotent (LieGroups.unitsLieAlgebraEquiv (A := Matrix (Fin n) (Fin n) ℝ)
-      (LieGroups.homLieHom (generalLinearRealPointHom U n f) hf Y)) := by
-  rw [generalLinear_differential_eq_dualNumber_snd U f hf Y]
-  exact isNilpotent_generalLinear_dualNumber_matrix_snd_of_unipotent U hU f
-    (realPointTangent U (1 : points ℝ U ℝ) Y).val
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Compactness of the original twisted real form supplies the faithful
@@ -604,7 +547,6 @@ private theorem transpose_eq_of_commute_transpose_of_eigenbasis
   rw [hC, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at he
   exact sub_eq_zero.mp he
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The matrix differential of an algebraic representation of a real split
 torus admits a real eigenbasis. The eigenlines are the original algebraic
@@ -653,71 +595,6 @@ theorem exists_real_eigenbasis_of_splitTorus_matrix_differential
   exact ⟨b, w, hw⟩
 
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 2000000 in
-/-- A Cartan involution negates any central tangent vector in the
-differential image of a split torus. -/
-theorem cartanDifferential_eq_neg_of_mem_center_of_splitTorus
-    (G A : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
-    [GeometricallyConnected G.X.hom] [IsAffine A.X.left] [Smooth A.X.hom]
-    (hA : IsSplitTorus ℝ A) (i : A ⟶ G)
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
-    (θ : MulAut (pt ⟶ G.X)) (hreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hc : @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
-      {z | z ≫ ϑ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z})
-    (hs : ContMDiff (Chart G) (Chart G) ∞ θ)
-    (hi : ContMDiff (Chart G) (Chart G) ∞ θ.symm) :
-    let j : (pt ⟶ A.X) →* (pt ⟶ G.X) := ((yonedaGrp.map i).app (op pt)).hom
-    ∀ (hj : ContMDiff (Chart A) (Chart G) ∞ j) (v : Tangent A),
-      LieGroups.homLieHom j hj v ∈ center ℝ (Tangent G) →
-      mulAutDifferential θ hs hi (LieGroups.homLieHom j hj v) =
-        -LieGroups.homLieHom j hj v := by
-  intro j hj v hv
-  obtain ⟨n, f, hf, hRθ⟩ := exists_algebraic_cartanMatrix_closedImmersion G ϑ hϑ θ hreal hc
-  let M := Matrix (Fin n) (Fin n) ℝ
-  let : IsClosedImmersion f.hom.hom.left := hf
-  let : CompleteSpace M := FiniteDimensional.complete ℝ M
-  let R := generalLinearRealPointHom G.X.left n f
-  have hRi := injective_generalLinearRealPointHom G.X.left n f
-  have hR : ContMDiff (Chart G) 𝓘(ℝ, M) ∞ R :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom R
-      (continuous_generalLinearRealPointHom G.X.left n f)
-  let e := LieGroups.unitsLieAlgebraEquiv (A := M)
-  let ρ := e.toLieHom.comp (LieGroups.homLieHom R hR)
-  have : Finite R.ker := by rw [R.ker_eq_bot_iff.mpr hRi]; infer_instance
-  have hρ : Function.Injective ρ := e.injective.comp (injective_mfderiv_of_finite_ker R hR)
-  let τ := mulAutDifferential θ hs hi
-  let X := LieGroups.homLieHom j hj v
-  have hρτ : ρ (τ X) = -(ρ X)ᵀ :=
-    matrixLieDifferential_neg_transpose θ hs R hR hRθ X
-  have hbr : ⁅τ X, X⁆ = 0 := (mem_maxTrivSubmodule ℝ (Tangent G) (Tangent G) X).mp hv (τ X)
-  have hbr' : ⁅X, τ X⁆ = 0 := by rw [← lie_skew X (τ X), hbr, neg_zero]
-  have hcomm : Commute (ρ X) (ρ X)ᵀ := by
-    apply commute_iff_lie_eq.mpr
-    have he : (ρ X)ᵀ = -ρ (τ X) := by rw [hρτ, neg_neg]
-    rw [he, lie_neg, ← ρ.map_lie, hbr', map_zero, neg_zero]
-  let r := generalLinearRealPointHom A.X.left n (i ≫ f)
-  have hr : ContMDiff (Chart A) 𝓘(ℝ, M) ∞ r :=
-    TauCeti.Lie.contMDiff_of_continuous_monoidHom r
-      (continuous_generalLinearRealPointHom A.X.left n (i ≫ f))
-  have hcomp : R.comp j = r := by
-    apply MonoidHom.ext
-    intro p
-    change GeneralLinear.schemePointsMulEquiv n ℝ ((p ≫ i.hom.hom) ≫ f.hom.hom) =
-      GeneralLinear.schemePointsMulEquiv n ℝ (p ≫ (i ≫ f).hom.hom)
-    rw [Grp.comp_hom_hom, Category.assoc]
-  obtain ⟨b, w, hb⟩ := exists_real_eigenbasis_of_splitTorus_matrix_differential A hA (i ≫ f) hr v
-  have hd := LieGroups.homLieDifferential_comp (I := Chart A) (J := Chart G)
-    (L := 𝓘(ℝ, M)) j R hj hR
-  rw [hcomp] at hd
-  have he : ρ X = e (LieGroups.homLieHom r hr v) :=
-    (congrArg (fun d ↦ e (d v)) hd).symm
-  have hsym := transpose_eq_of_commute_transpose_of_eigenbasis _ hcomm b w
-    (fun m ↦ by rw [he]; exact hb m)
-  apply hρ
-  change ρ (τ X) = ρ (-X)
-  rw [hρτ, hsym, map_neg]
-
-set_option backward.isDefEq.respectTransparency false in
 /-- Exponentiation carries the intersection of the Borel tangent image and its
 Cartan transform into the actual scheme intersection on real points. This
 requires no smoothness assumption on the scheme intersection. -/
@@ -763,19 +640,6 @@ theorem lieGroupExp_mem_borel_intersection_of_mem_differential_inf
   change lieGroupExp (I := Chart G) (τ (t • X)) ∈ _
   rw [map_smul]
   exact hline (τ X) hX.2
-
-set_option backward.isDefEq.respectTransparency false in
-theorem contMDiff_borelGroupHom_realPoints {A G : Grp (Over S)}
-    [IsAffine A.X.left] [Smooth A.X.hom] [IsAffine G.X.left] [Smooth G.X.hom]
-    (f : A ⟶ G) :
-    ContMDiff (Chart A) (Chart G) ∞
-      (show (pt ⟶ A.X) →* (pt ⟶ G.X) from ((yonedaGrp.map f).app (op pt)).hom) := by
-  let k := f.hom.hom.left
-  let : k.IsOver S := ⟨Over.w f.hom.hom⟩
-  let : IsMonHom (k.asOver S) := by
-    change IsMonHom f.hom.hom
-    infer_instance
-  exact contMDiff_realPointsMap A.X.left k
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 5000000 in
@@ -826,10 +690,10 @@ theorem stable_splitTorus_of_le_geometricBorel_and_pullback
   let jB : (pt ⟶ C.X) →* (pt ⟶ G.X) := ((yonedaGrp.map B.arrow).app (op pt)).hom
   let ju : (pt ⟶ A.X) →* (pt ⟶ C.X) := ((yonedaGrp.map u).app (op pt)).hom
   let jv : (pt ⟶ A.X) →* (pt ⟶ C.X) := ((yonedaGrp.map v).app (op pt)).hom
-  have hjT : ContMDiff (Chart A) (Chart G) ∞ jT := contMDiff_borelGroupHom_realPoints T.arrow
-  have hjB : ContMDiff (Chart C) (Chart G) ∞ jB := contMDiff_borelGroupHom_realPoints B.arrow
-  have hju : ContMDiff (Chart A) (Chart C) ∞ ju := contMDiff_borelGroupHom_realPoints u
-  have hjv : ContMDiff (Chart A) (Chart C) ∞ jv := contMDiff_borelGroupHom_realPoints v
+  have hjT : ContMDiff (Chart A) (Chart G) ∞ jT := realGroupHom_smooth T.arrow
+  have hjB : ContMDiff (Chart C) (Chart G) ∞ jB := realGroupHom_smooth B.arrow
+  have hju : ContMDiff (Chart A) (Chart C) ∞ ju := realGroupHom_smooth u
+  have hjv : ContMDiff (Chart A) (Chart C) ∞ jv := realGroupHom_smooth v
   have hjBu : jB.comp ju = jT := by
     apply MonoidHom.ext
     intro p
@@ -912,56 +776,5 @@ theorem stable_splitTorus_of_le_geometricBorel_and_pullback
   apply (mem_subgroupSchemePoints_iff G T pt _).mpr
   refine ⟨p ≫ s.hom.hom, ?_⟩
   rw [Category.assoc, ← Grp.comp_hom_hom, hrestr, Grp.comp_hom_hom, ← Category.assoc, ← hreal]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- If the real points of a closed split torus in a Borel are stable under
-the involution, the torus also lies in the algebraic inverse image of the
-Borel. -/
-theorem le_borel_pullback_of_stable_splitTorus
-    (G : Grp (Over S)) [IsAffine G.X.left]
-    (B T : Subobject G) (hT : IsSplitTorus ℝ (T : Grp (Over S)))
-    (hTB : T ≤ B) (hBclosed : IsClosedSubgroupScheme G B)
-    (ϑ : G ⟶ G) (θ : MulAut (pt ⟶ G.X))
-    (hreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hstable : ∀ x ∈ subgroupSchemePoints G T pt, θ x ∈ subgroupSchemePoints G T pt) :
-    T ≤ (Subobject.pullback ϑ).obj B := by
-  let : IsClosedImmersion B.arrow.hom.hom.left := hBclosed
-  have hp (p : pt ⟶ (T : Grp (Over S)).X) :
-      ∃ q : pt ⟶ (B : Grp (Over S)).X,
-        q ≫ B.arrow.hom.hom = (p ^ 2) ≫ (T.arrow ≫ ϑ).hom.hom := by
-    have hx := (mem_subgroupSchemePoints_iff G T pt _).mpr ⟨p ^ 2, rfl⟩
-    obtain ⟨q, hq⟩ := (mem_subgroupSchemePoints_iff G T pt _).mp (hstable _ hx)
-    refine ⟨q ≫ (Subobject.ofLE T B hTB).hom.hom, ?_⟩
-    rw [Category.assoc, ← Grp.comp_hom_hom, Subobject.ofLE_arrow, hq, hreal,
-      Grp.comp_hom_hom, Category.assoc]
-  obtain ⟨g, hg⟩ := exists_groupHom_factor_of_comp_squareRealPoints
-    (T : Grp (Over S)) hT B.arrow (T.arrow ≫ ϑ) hp
-  let h := Subobject.isPullback ϑ B
-  exact Subobject.le_of_comm (h.lift g T.arrow hg) (h.lift_snd _ _ _)
-
-/-- Existence of a stable split maximal torus in the Borel is equivalent to
-existence of a split maximal torus common to the Borel and its inverse image
-under the Cartan involution. -/
-theorem exists_stable_splitMaximalTorus_iff_common
-    (G : Grp (Over S)) [IsAffine G.X.left] [Smooth G.X.hom]
-    [GeometricallyConnected G.X.hom]
-    (B : Subobject G) (hB : IsGeometricBorelSubgroup ℝ ℂ G B)
-    (ϑ : G ⟶ G) (hϑ : ϑ ≫ ϑ = 𝟙 G)
-    (θ : MulAut (pt ⟶ G.X)) (hreal : ∀ x, θ x = x ≫ ϑ.hom.hom)
-    (hc : @IsCompact (points ℝ G.X.left ℂ) (complexPointsTopology G.X.left)
-      {z | z ≫ ϑ.hom.hom = points.map ℝ G.X.left Complex.conjAe.toAlgHom z}) :
-    (∃ T : Subobject G, IsGeometricMaximalTorus ℝ ℂ G T ∧
-      IsSplitTorus ℝ (T : Grp (Over S)) ∧ T ≤ B ∧
-      ∀ x ∈ subgroupSchemePoints G T pt, θ x ∈ subgroupSchemePoints G T pt) ↔
-    (∃ T : Subobject G, IsGeometricMaximalTorus ℝ ℂ G T ∧
-      IsSplitTorus ℝ (T : Grp (Over S)) ∧ T ≤ B ∧ T ≤ (Subobject.pullback ϑ).obj B) := by
-  constructor
-  · rintro ⟨T, hT, hSplit, hTB, hs⟩
-    exact ⟨T, hT, hSplit, hTB, le_borel_pullback_of_stable_splitTorus G B T hSplit hTB
-      (isClosedSubgroupScheme_of_geometricBorel G B hB) ϑ θ hreal hs⟩
-  · rintro ⟨T, hT, hSplit, hTB, hTθB⟩
-    exact ⟨T, hT, hSplit, hTB,
-      stable_splitTorus_of_le_geometricBorel_and_pullback G B hB ϑ hϑ θ hreal hc T hT.1
-        hSplit hTB hTθB⟩
 
 end Langlands.RealCoveringGroups

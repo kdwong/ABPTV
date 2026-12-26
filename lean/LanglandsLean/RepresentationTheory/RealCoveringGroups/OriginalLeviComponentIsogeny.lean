@@ -2,7 +2,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCompone
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCompactCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviIdealClosure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConjugation
-import TauCeti.Algebra.Lie.Solvable.Basic
 
 /-! # Isogeny of a prescribed split group onto a factor of the original Levi -/
 
@@ -20,18 +19,13 @@ local notation "RP" G:arg => (S ⟶ (Grp.X G))
 local notation "Chart" G:arg => 𝓘(ℝ, Fin (realPointsDimension (Over.left (Grp.X G))) → ℝ)
 local notation "Tangent" G:arg => GroupLieAlgebra (Chart G) (RP G)
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth
+attribute [local instance] originalCompactComponentsOver originalCompactComponentsGrpObj originalCompactComponentsTopology
+  originalCompactComponentsSmooth
 
 local instance originalComponentIsogenyConnected (G : Grp (Over (Spec R)))
     [h : GeometricallyConnected G.X.hom] : GeometricallyConnected (G.X.left ↘ Spec R) := h
 
-local instance originalComponentIsogenyAlgebraicGroup (G : Grp (Over (Spec R)))
-    [IsAffine G.X.left] [Smooth G.X.hom] : IsAlgebraicGroup G.X.left (Spec R) := by
-  let : IsAffineHom (G.X.left ↘ Spec R) := isAffineHom_of_isAffine _
-  infer_instance
-
-attribute [local instance] RealGroupPoints.charts RealGroupPoints.lieGroup RealGroupPoints.hausdorff
+attribute [local instance] originalCompactComponentsCharted originalCompactComponentsLieGroup originalCompactComponentsT2
 
 local instance originalComponentIsogenyRegularity : ENat.LEInfty (minSmoothness ℝ 3) := ⟨ENat.LEInfty.minSmoothness_le_infty⟩
 
@@ -88,14 +82,6 @@ private theorem originalLeviClosedSubgroup_differential_injective
   let : IsMonHom (i.asOver (Spec R)) := inferInstanceAs (IsMonHom L.arrow.hom.hom)
   let : IsClosedImmersion i := hL
   exact injective_mfderiv_realPointsMap_one (L : Grp (Over (Spec R))).X.left i
-
-private theorem realGroupHom_comp_levi {A B C : Grp (Over (Spec R))}
-    (f : A ⟶ B) (g : B ⟶ C) :
-    (realGroupHom g).comp (realGroupHom f) = realGroupHom (f ≫ g) := by
-  apply MonoidHom.ext
-  intro x
-  change (x ≫ f.hom.hom) ≫ g.hom.hom = x ≫ (f ≫ g).hom.hom
-  rw [Category.assoc, Grp.comp_hom_hom]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 22000000 in
@@ -273,7 +259,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
       d (dT x) = homLieDifferential (I := Chart A₀) (J := Chart G) (realGroupHom A.arrow) x := by
     have h := homLieDifferential_comp (realGroupHom jT) (realGroupHom L.arrow)
       (realGroupHom_smooth jT) (realGroupHom_smooth L.arrow)
-    rw [realGroupHom_comp_levi, hjT] at h
+    rw [realGroupHom_comp, hjT] at h
     exact (DFunLike.congr_fun h x).symm
   have hcenterT : (center ℝ (Tangent M)).toSubmodule ≤ dT.toLinearMap.range := by
     intro z hz
@@ -360,7 +346,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
       apply LieHom.ext
       intro X
       change homLieDifferential (I := Chart (H i)) (J := Chart M) (realGroupHom (f ≫ inc)) X = _
-      rw [← realGroupHom_comp_levi f inc, homLieDifferential_comp (realGroupHom f) (realGroupHom inc)
+      rw [← realGroupHom_comp f inc, homLieDifferential_comp (realGroupHom f) (realGroupHom inc)
         (realGroupHom_smooth f) (realGroupHom_smooth inc), ContinuousLinearMap.comp_apply, hdf]
       simpa only [LieEquiv.trans_apply, vQ.apply_symm_apply, LieHom.comp_apply,
         LieEquiv.coe_coe, D_M] using (hQ ((v.trans vQ.symm) X)).symm
@@ -371,7 +357,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
     let : Mono inc.hom.hom := Over.mono_of_mono_left inc.hom.hom
     have hinci : Function.Injective (realGroupHom inc) := fun _ _ h ↦ (cancel_mono inc.hom.hom).mp h
     have hker : (realGroupHom (f ≫ inc)).ker ≤ Subgroup.center (RP (H i)) := by
-      rw [← realGroupHom_comp_levi, MonoidHom.ker_comp_of_injective _ _ hinci]
+      rw [← realGroupHom_comp, MonoidHom.ker_comp_of_injective _ _ hinci]
       exact hf.2.2.2 S
     refine ⟨g, hker, hgi, ?_, ?_⟩
     · change dg.toLinearMap.range = _
@@ -383,7 +369,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
     · intro α X
       change homLieDifferential (I := Chart (H i)) (J := Chart G)
         (realGroupHom (g ≫ L.arrow)) (ψ i α X) = _
-      rw [← realGroupHom_comp_levi g L.arrow,
+      rw [← realGroupHom_comp g L.arrow,
         homLieDifferential_comp _ _ (realGroupHom_smooth g) (realGroupHom_smooth L.arrow)]
       change d (dg (ψ i α X)) = _
       rw [hdiff, he i α]
@@ -407,7 +393,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
   have hcomp : L_R.subtype.comp eL.toMonoidHom = realGroupHom L.arrow :=
     MonoidHom.ext (originalRealSubgroup_realPointsEquiv_apply G L hClosed)
   have hgPoint (i : J) : L_R.subtype.comp (u i) = realGroupHom (g i ≫ L.arrow) :=
-    (congrArg (fun f ↦ f.comp (realGroupHom (g i))) hcomp).trans (realGroupHom_comp_levi (g i) L.arrow)
+    (congrArg (fun f ↦ f.comp (realGroupHom (g i))) hcomp).trans (realGroupHom_comp (g i) L.arrow)
   have huKer (i : J) : (u i).ker ≤ Subgroup.center (RP (H i)) := by
     change (eL.toMonoidHom.comp (realGroupHom (g i))).ker ≤ _
     rw [MonoidHom.ker_comp_of_injective _ _ eL.injective]
@@ -497,7 +483,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
     have ht : (homLieDifferential (I := Chart A₀) (J := Chart G)
         (realGroupHom (T₀.arrow ≫ f₀))).toLinearMap.range ≤
         (homLieDifferential (I := Chart A_real) (J := Chart G) (realGroupHom A.arrow)).toLinearMap.range := by
-      rw [ha, ← realGroupHom_comp_levi T₀.arrow f₀, homLieDifferential_comp _ _ (realGroupHom_smooth T₀.arrow) (realGroupHom_smooth f₀)]
+      rw [ha, ← realGroupHom_comp T₀.arrow f₀, homLieDifferential_comp _ _ (realGroupHom_smooth T₀.arrow) (realGroupHom_smooth f₀)]
       rintro _ ⟨x, rfl⟩
       apply hCartan
       apply hb.le
@@ -516,7 +502,7 @@ theorem exists_originalLevi_componentMaps_with_cartan_data
         exact ⟨w, hw.symm⟩)
     have hmapT : (subgroupSchemePoints H₀ T₀ S).map qf ≤ subgroupSchemePoints G A S := by
       change ((realGroupHom T₀.arrow).range).map qf ≤ (realGroupHom A.arrow).range
-      rw [MonoidHom.map_range, realGroupHom_comp_levi, ← hTorusMap, ← realGroupHom_comp_levi]
+      rw [MonoidHom.map_range, realGroupHom_comp, ← hTorusMap, ← realGroupHom_comp]
       rintro _ ⟨t, rfl⟩
       exact ⟨realGroupHom torusMap t, rfl⟩
     have hMB : B ⊓ K ≤ subgroupSchemePoints G A S := by

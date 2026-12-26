@@ -17,7 +17,7 @@ The labels I–IV name the four results. A1–A7 name the existing groups of com
 
 ## II. Compact rotations and sign uniqueness
 
-[Theorem II](05_compact_rotations/compact_root_rotation_construction.md) is proved under its unchanged hypotheses. It constructs the curve in the original compact subgroup, identifies its exponential and endpoint, and compares different normalizations. A1.3 supplies the compact subgroup Lie structures, and A1.1 supplies the root comparison required by the sign theorem. The assumed original coroot differential identity gives the endpoint directly. Theorem I supplies the normalized maps when applying II to every root, but is not a dependency of II.
+[Theorem II](05_compact_rotations/compact_root_rotation_construction.md) is proved in the earlier edition under the stated hypotheses. It constructs the curve in the original compact subgroup, identifies its exponential and endpoint, and compares different normalizations. A1.3 supplies the compact subgroup Lie structures, and A1.1 supplies the root comparison required by the sign theorem. The assumed original coroot differential identity gives the endpoint directly. Theorem I supplies the normalized maps when applying II to every root, but is not a dependency of II.
 
 - [Compact-rotation existence and sign lemmas](05_compact_rotations/topics.md).
 - [Endpoint membership and covering-lift comparison](06_coroot_endpoints/topics.md).

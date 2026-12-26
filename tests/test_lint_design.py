@@ -42,3 +42,16 @@ def test_correct_topic_and_historical_affine_location_are_accepted(tmp_path, mod
 def test_theorem_may_witness_a_result_in_another_topic(tmp_path):
     _sources(tmp_path, kind="theorem")
     assert lint_project(tmp_path) == []
+
+
+@pytest.mark.parametrize("type_expr,pinned", [
+    ("CommRingCat.of.{u} k", True),
+    ("FGModuleCat.{u} ℤ", True),
+    ("CommRingCat.of k", False),
+])
+def test_explicit_universes_of_split_tori(tmp_path, type_expr, pinned):
+    _sources(tmp_path, module_topic="AlgebraicGroups/Tori")
+    example = next((tmp_path / "lean").rglob("Example.lean"))
+    example.write_text(f"universe u\n#check {type_expr}\n", encoding="utf-8")
+    findings = lint_project(tmp_path)
+    assert any("[universe]" in line for line in findings) == (not pinned)

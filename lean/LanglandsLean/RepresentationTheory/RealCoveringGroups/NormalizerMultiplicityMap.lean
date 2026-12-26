@@ -41,11 +41,6 @@ def normalizerMultiplicityMap (a : IntertwiningMap τ π) : IntertwiningMap
     change a (τ g (f.val (μ g⁻¹ v))) = π g (a (f.val (μ g⁻¹ v)))
     exact Representation.IntertwiningMap.isIntertwining τ π a g _
 
-@[simp]
-theorem normalizerMultiplicityMap_apply (a : IntertwiningMap τ π)
-    (f : NormalizerMultiplicity H μ τ) (v : F) :
-    (normalizerMultiplicityMap H μ a f).val v = a (f.val v) := rfl
-
 /-- Injective maps induce injective maps on covariant multiplicity spaces.
 Blueprint: unitary_shimura.multiplicity_weyl_action
 -/

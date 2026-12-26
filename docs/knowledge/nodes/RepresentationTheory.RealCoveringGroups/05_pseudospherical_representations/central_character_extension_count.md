@@ -17,7 +17,6 @@ lean:
   - Langlands.RealCoveringGroups.natCard_character_extensions
   - Langlands.RealCoveringGroups.exists_character_extension_trivial_on_iff
   - Langlands.RealCoveringGroups.natCard_character_extensions_trivial_on
-  - Langlands.RealCoveringGroups.exists_character_neg_one_on_involutions
 verification:
   alignment: pending
 ---
@@ -90,3 +89,5 @@ at \(z\). The finite central-character theorem gives one irreducible
 isomorphism class per extension. The projection from \(Z(D)\) onto
 \(Z_0\) has kernel contained in \(H\), so it identifies the two quotient
 groups. \(\square\)
+
+The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CentralCharacterExtensionCount.lean#L192) includes supplementary proofs for this entry.

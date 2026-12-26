@@ -22,23 +22,18 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCartan
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixCentralRadical
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAMatrixDiagonalCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearConnected
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearMatrixGraph
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalMatrixGraph
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalGraphCartan
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearMatrixOrthogonality
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCompactImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalCompactComparison
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalRootGenerators
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOrderedRootBase
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalOrderedRootBase
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyPlaneRotations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAProjectedSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalSphericalGraph
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalFullSphericalPetite
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAOriginalFullPetite
+  - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAReferenceSphericalPetite
   declarations:
   - Langlands.RealCoveringGroups.isKilling_typeASpecialLinear
   - Langlands.RealCoveringGroups.isTriangularizable_typeADiagonalLieCartan
@@ -49,9 +44,6 @@ lean:
   - Langlands.RealCoveringGroups.specialLinearMatrixHom_conjugation_eq_adjoint
   - Langlands.RealCoveringGroups.specialLinearGraph_comap_diagonal_eq_comap_expCentralizer
   - Langlands.RealCoveringGroups.typeAOriginalSpecialLinearGraph_comap_cartan
-  - Langlands.RealCoveringGroups.specialLinearMatrix_transpose_mul_eq_one_of_conjugation_transpose
-  - Langlands.RealCoveringGroups.specialLinearGraph_image_fixed_eq_compact
-  - Langlands.RealCoveringGroups.typeAOriginalSpecialLinearGraph_image_fixed_eq_compact
   - Langlands.RealCoveringGroups.contMDiff_typeACompactCayley_entry
   - Langlands.RealCoveringGroups.contMDiff_typeACompactCayley_subtype
   - Langlands.RealCoveringGroups.exists_typeAOriginalCompactComparison_lieStructure
@@ -66,9 +58,6 @@ lean:
   - Langlands.RealCoveringGroups.typeACompactCayleyRotation_eq_or_reverse_of_matrixExp
   - Langlands.RealCoveringGroups.exists_typeACompactNormalizer_signedQuarter
   - Langlands.RealCoveringGroups.exists_typeA_sphericalPetite_of_matrix_exponential
-  - Langlands.RealCoveringGroups.exists_typeAOriginalIdentity_sphericalPetite_with_quarter_turns
-  - Langlands.RealCoveringGroups.exists_typeAOriginalFull_sphericalPetite_iff_and_individual
-  - Langlands.RealCoveringGroups.exists_typeAOriginalFull_petite_iff_and_individual
 verification:
   alignment: pending
 ---
@@ -161,7 +150,7 @@ transposition to the prescribed root reflection. $\square$
 
 **Theorem.** For an original split linear group with Lie algebra
 $\mathfrak{sl}_{n+2}(\mathbb R)$, the two petite assertions of
-Lemma 10.9 hold with the original reflection representatives.
+[Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3) hold with the original reflection representatives.
 
 **Proof.** Lift the generator of each prescribed rotation to the
 common graph. Its exponential projects to the prescribed curve
@@ -328,3 +317,11 @@ as $cE_{pq}$ with $c\ne0$. The bracket of the two generators is
 $c^2(E_{pp}-E_{qq})$. The relation between this bracket and
 the upper generator forces $c^2=1$. The compact generator is
 the difference of the upper and lower generators. $\square$
+
+The following proofs are preserved in the earlier Lean edition.
+
+- [`SpecialLinearMatrixOrthogonality.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/SpecialLinearMatrixOrthogonality.lean#L23)
+- [`TypeAOriginalCompactImage.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOriginalCompactImage.lean)
+- [`TypeAOriginalFullPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOriginalFullPetite.lean#L45)
+- [`TypeAOriginalFullSphericalPetite.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOriginalFullSphericalPetite.lean#L46)
+- [`TypeAOriginalSphericalGraph.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/TypeAOriginalSphericalGraph.lean#L53)

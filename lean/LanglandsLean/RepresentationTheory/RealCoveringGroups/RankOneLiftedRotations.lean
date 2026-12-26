@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverHomomorphism
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MetaplecticRootRotationPeriods
-import Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # Constructed smooth rank-one lifts and their rotations
@@ -112,27 +110,10 @@ theorem exists_smooth_rankOneLift_with_rotation
 
 end SmoothCover
 
-omit [TopologicalSpace G] [TopologicalSpace E] [IsTopologicalGroup E] in
-/-- An element whose square is the original nontrivial double-cover kernel
-element has exact order four.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem doubleCover_orderOf_eq_four_of_sq_eq_z
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E) {x : E}
-    (hx : x ^ 2 = C.z) : orderOf x = 4 := by
-  have hn : x ^ 2 ≠ 1 := by rw [hx]; exact C.z_ne_one
-  have hf : x ^ 4 = 1 := by
-    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, hx, pow_two, C.z_mul_z]
-  exact orderOf_eq_prime_pow (p := 2) (n := 1) hn hf
-
 section Normalized
 variable [LieGroup IG ∞ G] [BoundarylessManifold IG G] [T2Space G] [CompleteSpace EG]
   {FK HK : Type*} [NormedAddCommGroup FK] [NormedSpace ℝ FK] [TopologicalSpace HK]
   {IK : ModelWithCorners ℝ FK HK}
-
-local instance liftedRotationTargetLieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
 
 /-- A normalized compact rotation has the four-pi period as soon as its
 Lie homomorphism is integrated by a given smooth base map. The source cover
@@ -163,41 +144,4 @@ theorem IsNormalizedRootRotation.four_pi_of_integrates
 
 end Normalized
 
-section NormalizedSpectrum
-variable [LieGroup IG ∞ G] [BoundarylessManifold IG G] [T2Space G] [CompleteSpace EG]
-  {FK HK V : Type*} [NormedAddCommGroup FK] [NormedSpace ℝ FK] [TopologicalSpace HK]
-  {IK : ModelWithCorners ℝ FK HK}
-  [AddCommGroup V] [Module ℂ V] [Module ℝ V] [IsScalarTower ℝ ℂ V]
-
-local instance liftedRotationSpectrumLieGroupMinSmoothness : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
-/-- The constructed lift and source period give half-integral eigenvalues of
-the actual imaginary compact representation differential, without a supplied
-covering lift or period.
-
-Blueprint: unitary_shimura.integrated_root_rotation_periods
--/
-theorem IsNormalizedRootRotation.half_integral_eigenvalue_of_integrates
-    (C : RealCoveringGroup.AlgebraicDoubleCover G E)
-    (hC : IsCoveringMap (C.proj : E → G))
-    (K : Subgroup G) [ChartedSpace HK (C.preimage K)]
-    {φ : LieAlgebra.SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ GroupLieAlgebra IG G}
-    {γ : ℝ → C.preimage K}
-    (hγ : IsNormalizedRootRotation (IG := IG) (IK := IK)
-      (C.proj.comp (C.preimage K).subtype) φ γ)
-    (hi : ContMDiff IK IG ∞ (C.proj.comp (C.preimage K).subtype))
-    (f : RealCoveringGroup.RealSL 2 →* G)
-    (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) IG ∞ f)
-    (hdf : ∀ X : GroupLieAlgebra 𝓘(ℝ, ℝ × ℝ × ℝ) (RealCoveringGroup.RealSL 2),
-      mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) IG f 1 X = φ (sl2TangentLieEquiv X))
-    (hV : Module.Finite ℂ V) (ρ : Representation ℂ (C.preimage K) V)
-    (hρ : IsSmoothFiniteRepresentation (I := IK) hV ρ) (z : ℂ)
-    (hz : (imaginaryFiniteRepresentationDifferential hV ρ hρ
-      (rootCompactGenerator (I := IK) γ hγ.2.1)).HasEigenvalue z) :
-    ∃ n : ℤ, z = (n : ℂ) / 2 := by
-  exact four_pi_period_imaginary_eigenvalue hV ρ hρ γ hγ.1 hγ.2.1 hγ.2.2.1
-    (hγ.four_pi_of_integrates C hC K hi f hf hdf) z hz
-
-end NormalizedSpectrum
 end Langlands.RealCoveringGroups

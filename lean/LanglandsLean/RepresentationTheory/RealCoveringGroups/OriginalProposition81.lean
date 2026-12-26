@@ -7,7 +7,7 @@ noncomputable section
 
 open AlgebraicGeometry CategoryTheory Scheme
 open Langlands.AlgebraicGeometry Langlands.ReductiveGroups
-open LieAlgebra LieModule MeasureTheory RealCoveringGroup Representation RootPairing
+open LieAlgebra LieModule RealCoveringGroup Representation RootPairing
 open scoped CategoryTheory.MonObj ContDiff Manifold TensorProduct Classical Pointwise
 
 namespace Langlands.RealCoveringGroups
@@ -23,10 +23,8 @@ local notation "RP" Q:arg => (pt ⟶ Grp.X Q)
 local notation "Model" Q:arg => (Fin (realPointsDimension (Over.left (Grp.X Q))) → ℝ)
 local notation "Chart" Q:arg => 𝓘(ℝ, Model Q)
 
-attribute [local instance] RealGroupPoints.over RealGroupPoints.groupObject RealGroupPoints.topology
-  RealGroupPoints.smooth originalComponentIsogenyAlgebraicGroup RealGroupPoints.charts
-  RealGroupPoints.lieGroup RealGroupPoints.hausdorff originalComponentIsogenyRegularity
-  RealGroupPoints.topologicalGroup
+open scoped RealGroupPoints
+attribute [local instance] originalComponentIsogenyRegularity RealGroupPoints.topologicalGroup
 
 variable (G_alg G_alg' : Grp (Over S))
   [IsAffine G_alg.X.left] [Smooth G_alg.X.hom] [GeometricallyConnected G_alg.X.hom]
@@ -55,7 +53,7 @@ variable [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
 
 include hC in
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3500000 in
+set_option maxHeartbeats 6000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 /-- Proposition 8.1 for the original normalized families. At a dominant
 imaginary parameter, use the original algebraic Levi realizations to
@@ -281,118 +279,36 @@ theorem originalAlgebraic_proposition81
     hasSphericalDistinguishedPrincipalSeriesRestriction_of_cartan_retraction
       (BorelPoints G_alg' B_alg') (cartanFixedSubgroup θ') M' hM' hsq' hmeet' m' logA' hm' hlog' hret' hmcomp b' k' hBK' hb' hk' μ₀
         (fun _ ↦ rfl) roots' ν
-  let : IsIrreducible δ₀ := trivialComplexRepresentation_irreducible
-  have hJ₀ (ν : A' →ₗ[ℝ] ℂ) :
-      HasDistinguishedJointTypeSubquotient (g := ℂ ⊗[ℝ] GroupLieAlgebra I' (RP G_alg'))
-        (W := (Q ν).toSubmodule) μ₀ (Q ν).toRepresentation (d₀ ν) :=
-    (normalizedPrincipalSeries_properties_of_cartan_retraction
-      (BorelPoints G_alg' B_alg') (cartanFixedSubgroup θ') M' hM' m' logA' hm' hlog' hret' hlogM₀ b' k' hBK' hb' hk' δ₀ μ₀
-        (fun _ ↦ contMDiff_const) rfl roots' ν).2.2.2
-  have hW₀ (α : a'.root) (hα : α ∈ Δ'.support) (ν : A' →ₗ[ℝ] ℂ) :
-      let z := weylGroup.ofIdx (IsKilling.rootSystem a') α • ν
-      JointCompactTypeSubquotientsEquivalent (g := ℂ ⊗[ℝ] GroupLieAlgebra I' (RP G_alg'))
-        (W₁ := (Q ν).toSubmodule) (W₂ := (Q z).toSubmodule)
-        μ₀ (Q ν).toRepresentation (d₀ ν) (Q z).toRepresentation (d₀ z) := by
-    let B' := BorelPoints G_alg' B_alg'
-    let K' := cartanFixedSubgroup θ'
-    let L' := ℂ ⊗[ℝ] GroupLieAlgebra I' (RP G_alg')
-    have hlogC : logA'.comp (K'.subtype.subgroupComap B') = 1 := by
-      apply MonoidHom.ext
-      intro u
-      let x : M' := ⟨(u : K'), by rw [hM']; exact ⟨u.property, (u : K').property⟩⟩
-      exact DFunLike.congr_fun hlogM₀ x
-    let Hα := c' ⟨φ' α sl2H, hH' α⟩
-    let αC := (Algebra.linearMap ℝ ℂ).comp
-      ((α.val : a' →ₗ[ℝ] ℝ).comp c'.symm.toLinearMap)
-    let slope : A' →ₗ[ℝ] ℂ := (1 / 2 : ℝ) • αC
-    let z := ν Hα
-    let ν₀ := ν - z • slope
-    let line (w : ℂ) := ν₀ + w • slope
-    obtain ⟨_, _, hreflect, hslope, hline⟩ := original_simple_root_normalized_parameter_coordinates
-      a' ϑ' ha' φ' hφ' hH' hE' hτ' H' hreg' c' α (hSimple' α hα)
-    have hν₀ : ν₀ Hα = 0 := by
-      change ν Hα - z * slope Hα = 0
-      rw [show slope Hα = 1 from hslope, mul_one, sub_self]
-    have hlineη (w : ℂ) : line w - line w Hα • αC = line (-w) := by
-      have h := (hreflect (line w)).symm.trans ((hline ν₀ hν₀).1 w)
-      simpa only [line, neg_smul, sub_eq_add_neg] using h
-    let OddPair (ξ ξ' : A' →ₗ[ℝ] ℂ) : Prop :=
-      ∃ c : ℂ, c ≠ 0 ∧
-        ∃ T : (Q ξ).toRepresentation.IntertwiningMap (Q ξ').toRepresentation,
-          (∀ (X : L') (f : (Q ξ).toSubmodule), T (d₀ ξ X f) = d₀ ξ' X (T f)) ∧
-          ∀ (f : (Q ξ).toSubmodule) (g : (Q ξ').toSubmodule) (v : ℂ),
-            (∀ u : K', f.val.val (u : RP G_alg') = μ₀ u v) →
-            (∀ u : K', g.val.val (u : RP G_alg') = μ₀ u v) → T f = c • g
-    have hOdd (n : ℕ) :
-        OddPair (line (2 * (n : ℂ) + 1)) (line (-(2 * (n : ℂ) + 1))) := by
-      let w : ℂ := 2 * (n : ℂ) + 1
-      let ξ := line w
-      let ξ' := ξ - ξ Hα • αC
-      have hw : ξ Hα = ((2 * n + 1 : ℕ) : ℂ) := by
-        change ν₀ Hα + (2 * (n : ℂ) + 1) * slope Hα = _
-        rw [hν₀, show slope Hα = 1 from hslope, zero_add, mul_one]
-        push_cast
-        rfl
-      have h : OddPair ξ ξ' := by
-        let : DiscreteTopology M' := Finite.instDiscreteTopology
-        let : IsTopologicalGroup K' := topologicalGroup_of_lieGroup 𝓘(ℝ, E'K) ∞
-        obtain ⟨T, hT, hLie, _, hc, _⟩ := exists_original_simple_root_integral_lie_intertwiner
-          B' K' M' hM' hsq' hB' hK' R' hR' hRi' a' ϑ' ha' φ' hφ' hH' hE' hτ' H' hreg'
-          hBimage' hsum' m' logA' hm' hlog' c' hlogCartan' b' k' hBK' hb' hk'
-          α (hSimple' α hα) (rot' α) (hr' α) (hpi' α) (hconj' α) (Φ' α) (hΦ' α) (hdΦ' α) ξ n hw
-        refine ⟨_, hc, T, hLie, ?_⟩
-        intro f g v hf hg
-        apply Subtype.ext
-        apply restrictCoinduced_injective B' K' (normalizedInducingRepresentation m' logA' δ₀ roots' ξ')
-          (fun y ↦ ⟨b' y, k' y, hBK' y⟩)
-        apply Subtype.ext
-        funext u
-        change (T f).val.val (u : RP G_alg') =
-          (∫ t in (0 : ℝ)..Real.pi, (Real.sin t : ℂ) ^ (2 * n)) * g.val.val (u : RP G_alg')
-        rw [hT]
-        simp only [hf, hg, μ₀, Representation.trivial_apply]
-        exact intervalIntegral.integral_mul_const _ _
-      exact Eq.mp (congrArg (OddPair ξ) (hlineη w)) h
-    let Comparison (ξ ξ' : A' →ₗ[ℝ] ℂ) : Prop :=
-      JointCompactTypeSubquotientsEquivalent
-        (g := L') (W₁ := (Q ξ).toSubmodule) (W₂ := (Q ξ').toSubmodule)
-        μ₀ (Q ξ).toRepresentation (d₀ ξ) (Q ξ').toRepresentation (d₀ ξ')
-    let : IsTopologicalGroup K' := topologicalGroup_of_lieGroup 𝓘(ℝ, E'K) ∞
-    let : Representation.IsIrreducible μ₀ := trivialComplexRepresentation_irreducible
-    let : Representation.IsIrreducible (μ₀.comp (B'.comap K'.subtype).subtype) :=
-      trivialComplexRepresentation_irreducible
-    have hComp : Comparison (line z) (line (-z)) :=
-      exists_equiv_normalizedPrincipalSeries_compactType_subquotients_of_odd_intertwiners
-        B' K' m' logA' hm' hlog' δ₀ μ₀ trivialComplexRepresentation_smooth hlogC rfl
-        b' k' hBK' hb' hk' roots' ν₀ slope hOdd z
-    have hν : line z = ν := sub_add_cancel ν (z • slope)
-    have hdiag : (⟨φ' α sl2H, hH' α⟩ : a') = IsKilling.coroot α.val := Subtype.ext
-      (cartan_root_hom_H_eq_coroot a' ϑ' ha' α (φ' α) (hφ' α) (hE' α) (hτ' α))
-    have hη := originalComplexInducingParameterAction_reflection a' c' α ν
-    rw [← hdiag] at hη
-    have hη' := hlineη z
-    rw [hν] at hη'
-    exact (congrArg₂ Comparison hν (hη'.symm.trans hη.symm)).mp hComp
   have hScalar := scalarComplementarySeries_eq_spherical_of_same_inducing_maps
     (EG := Model G_alg') (EK := E'K) (BorelPoints G_alg' B_alg') (cartanFixedSubgroup θ')
     M' m' logA' δ' μ' roots' hmcomp hμ' hδ' htriv
-  have hTest (z : A' →ₗ[ℝ] ℂ) :
-      IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
-        (V := (P' z).toSubmodule) (P' z).toRepresentation (d' z) μ' ↔
-      IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
-        (V := (Q z).toSubmodule) (Q z).toRepresentation (d₀ z) μ₀ :=
-    Set.ext_iff.mp hScalar z
+  let spherical (z : A' →ₗ[ℝ] ℂ) :=
+    IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
+      (V := (Q z).toSubmodule) (Q z).toRepresentation (d₀ z) μ₀
+  let linearUnitary (ν' : A' →ₗ[ℝ] ℂ) :=
+    IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
+      (V := (P' ν').toSubmodule) (P' ν').toRepresentation (d' ν') μ'
+  have hTest (z : A' →ₗ[ℝ] ℂ) : linearUnitary z ↔ spherical z := by
+    have hz := Set.ext_iff.mp hScalar z
+    close_checked_with hz
   have hW' (α : a'.root) (hα : α ∈ Δ'.support) (ν : A' →ₗ[ℝ] ℂ) :
-      let z := weylGroup.ofIdx (IsKilling.rootSystem a') α • ν
-      IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
-        (V := (P' z).toSubmodule) (P' z).toRepresentation (d' z) μ' ↔
-        IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
-          (V := (P' ν).toSubmodule) (P' ν).toRepresentation (d' ν) μ' := by
-    intro z
+      linearUnitary (weylGroup.ofIdx (IsKilling.rootSystem a') α • ν) ↔ linearUnitary ν := by
+    let z := weylGroup.ofIdx (IsKilling.rootSystem a') α • ν
+    have hdiag : (⟨φ' α sl2H, hH' α⟩ : a') = IsKilling.coroot α.val := Subtype.ext
+      (cartan_root_hom_H_eq_coroot a' ϑ' ha' α (φ' α) (hφ' α) (hE' α) (hτ' α))
+    have hη := (originalComplexInducingParameterAction_reflection a' c' α ν).trans
+      (congrArg (fun X : a' ↦ ν - ν (c' X) •
+        (Algebra.linearMap ℝ ℂ).comp ((α.1 : a' →ₗ[ℝ] ℝ).comp c'.symm.toLinearMap)) hdiag.symm)
     set_option backward.isDefEq.respectTransparency true in
-    exact (hTest z).trans
-      (((hW₀ α hα ν).unitarizable_iff (L := GroupLieAlgebra I' (RP G_alg'))
-        (hJ₀ ν) (hJ₀ z)).symm.trans (hTest ν).symm)
+      have hNative := original_normalizedPrincipalSeries_simple_reflection_unitarity
+        (BorelPoints G_alg' B_alg') (cartanFixedSubgroup θ') M' hM' hsq' hB' hK' R' hR' hRi'
+        a' ϑ' ha' φ' hφ' hH' hE' hτ' H' hreg' hBimage' hsum' m' logA' hm' hlog'
+        c' hlogCartan' b' k' hBK' hb' hk' α (hSimple' α hα) (rot' α) (hr' α) (hpi' α)
+        (hconj' α) (Φ' α) (hΦ' α) (hdΦ' α) ν
+      refine (hTest z).trans (Iff.trans (Iff.symm ?_) (hTest ν).symm)
+      change spherical ν ↔ spherical (weylGroup.ofIdx (IsKilling.rootSystem a') α • ν)
+      rw [hη]
+      close_checked_with hNative
   have hLog : OriginalBorelLogarithmInCompatibleCharts (BorelPoints G_alg B_alg) a c₀ ℓ := by
     intro E _ _ _ _ _ hBase
     have hpB : ContMDiff 𝓘(ℝ, EB) (Chart G_alg) ∞ (C.proj.comp Bhat.subtype) :=
@@ -417,9 +333,6 @@ theorem originalAlgebraic_proposition81
   let coveringUnitary (ν : A →ₗ[ℝ] ℂ) :=
     IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I Ghat)
       (V := (P ν).toSubmodule) (P ν).toRepresentation (d ν) κ
-  let linearUnitary (ν' : A' →ₗ[ℝ] ℂ) :=
-    IsUnitarizableDistinguishedConstituent (L := GroupLieAlgebra I' (RP G_alg'))
-      (V := (P' ν').toSubmodule) (P' ν').toRepresentation (d' ν') μ'
   have hdominant (ν : A →ₗ[ℝ] ℂ)
       (hdom : ∀ α ∈ Δ.support, 0 ≤ (ν (c₀ (IsKilling.coroot α.val))).im) :
       coveringUnitary ν ↔ linearUnitary (ν.comp D.toLinearMap) :=
@@ -435,7 +348,7 @@ theorem originalAlgebraic_proposition81
   let Ψ := IsKilling.rootSystem a
   let F := LinearEquiv.congrLeft ℂ ℂ D.symm
   let coverSeries := {ν : A →ₗ[ℝ] ℂ | coveringUnitary ν}
-  let linearSeries := {η : A' →ₗ[ℝ] ℂ | linearUnitary η}
+  let linearSeries := {ξ : A' →ₗ[ℝ] ℂ | linearUnitary ξ}
   let linearPreimage := F ⁻¹' linearSeries
   have hInv (U : Set (A →ₗ[ℝ] ℂ))
       (h : ∀ α ∈ Δ.support, ∀ ν, weylGroup.ofIdx Ψ α • ν ∈ U ↔ ν ∈ U)
@@ -454,31 +367,45 @@ theorem originalAlgebraic_proposition81
     have hdiag : (⟨φ α sl2H, hφ₀.2.2.1⟩ : a) = IsKilling.coroot α.val := Subtype.ext
       (cartan_root_hom_H_eq_coroot a (mulAutDifferential θ hs hsi) ha α (φ α)
         hφ₀.2.1 hφ₀.2.2.2.1 hφ₀.2.2.2.2.2)
-    have hη := originalComplexInducingParameterAction_reflection a c₀ α ν
-    rw [← hdiag] at hη
+    have hη := (originalComplexInducingParameterAction_reflection a c₀ α ν).trans
+      (congrArg (fun X : a ↦ ν - ν (c₀ X) •
+        (Algebra.linearMap ℝ ℂ).comp ((α.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap)) hdiag.symm)
     have hReflection := exists_equiv_original_genuine_simple_root_subquotients
       (C := C) (hC := hC) (B := (BorelPoints G_alg B_alg)) (θ := θ)
       hs hsi a ha φ rot hR Φ hΦ hdΦ hAcomm R hlin hlininj hB hK H₀ hreg hBimage
       m hm logA hlog c₀ hlogCartan δ κ hμ hlevel hgen hlogM hres b k hBK hb hk α (hSimple₀ α hα) ν
     change coveringUnitary (weylGroup.ofIdx Ψ α • ν) ↔ coveringUnitary ν
     rw [hη]
-    set_option backward.isDefEq.respectTransparency true in
-    exact (hReflection.unitarizable_iff (hJ ν) (hJ _)).symm
+    let ν₁ := ν - ν (c₀ ⟨φ α sl2H, hφ₀.2.2.1⟩) •
+      (Algebra.linearMap ℝ ℂ).comp ((α.1 : a →ₗ[ℝ] ℝ).comp c₀.symm.toLinearMap)
+    refine Iff.symm (JointCompactTypeSubquotientsEquivalent.unitarizable_iff
+      (L := GroupLieAlgebra I Ghat) ?_ (hJ ν) (hJ ν₁))
+    close_checked_with hReflection
   have hLinear (α : a.root) (hα : α ∈ Δ.support) (ν : A →ₗ[ℝ] ℂ) :
       weylGroup.ofIdx Ψ α • ν ∈ linearPreimage ↔ ν ∈ linearPreimage := by
-    obtain ⟨β, rfl⟩ := e.surjective α
-    change linearUnitary ((weylGroup.ofIdx Ψ (e β) • ν).comp D.toLinearMap) ↔
-      linearUnitary (ν.comp D.toLinearMap)
-    rw [associatedParameterPullback_simple_reflection a a' D₀ c₀ c' (e β) β
-      (s β) (t β) (hcoroot β) (hroot β)]
-    exact hW' β ((hΔ β).mpr hα) (ν.comp D.toLinearMap)
+    let β := e.symm α
+    have he : e β = α := e.apply_symm_apply α
+    have hβ : β ∈ Δ'.support := (hΔ β).mpr (by rw [he]; exact hα)
+    have hp := associatedParameterPullback_simple_reflection a a' D₀ c₀ c' (e β) β
+      (s β) (t β) (hcoroot β) (hroot β) ν
+    have href := (congrArg (fun (rootIndex : a.root) ↦ (weylGroup.ofIdx Ψ rootIndex • ν).comp D.toLinearMap)
+      he.symm).trans hp
+    have hshift := hW' β hβ (ν.comp D.toLinearMap)
+    have hleft := (congrArg linearUnitary href).to_iff
+    have hboth := hleft.trans hshift
+    close_checked_with hboth
   have hST : coverSeries = linearPreimage := Set.ext fun ν ↦ by
-    obtain ⟨w, hw⟩ := exists_original_weyl_translate_imaginary_dominant a c₀ ν Δ
-    exact (hInv coverSeries hCover w ν).symm.trans
-      ((hdominant (w • ν) hw).trans (hInv linearPreimage hLinear w ν))
+    have htranslate := exists_original_weyl_translate_imaginary_dominant a c₀ ν Δ
+    let w := htranslate.choose
+    have hw := htranslate.choose_spec
+    have hc := hInv coverSeries hCover w ν
+    have hl := hInv linearPreimage hLinear w ν
+    have hm := hdominant (w • ν) hw
+    refine hc.symm.trans (Iff.trans ?_ hl)
+    close_checked_with hm
   change Set.BijOn F coverSeries linearSeries
-  rw [hST]
-  exact F.bijective.bijOn_preimage
+  have hb : Set.BijOn F linearPreimage linearSeries := F.bijective.bijOn_preimage
+  exact Eq.mpr (congrArg (fun U ↦ Set.BijOn F U linearSeries) hST) hb
 
 end Covering
 

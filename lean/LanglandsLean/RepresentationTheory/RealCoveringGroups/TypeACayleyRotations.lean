@@ -1,6 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalCayleyChart
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactPlaneRotation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAIsotropicRotationComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicCoordinates
 
@@ -44,7 +42,6 @@ theorem contMDiff_typeACompactPlaneRotation_cayley (e : (Fin 2 ⊕ β) ≃ J) :
   · simpa [typeACompactPlaneRotation_matrix] using hconst 0
   · simpa [typeACompactPlaneRotation_matrix] using hconst 0
   · simpa [typeACompactPlaneRotation_matrix] using hconst ((1 : Matrix β β ℝ) i j)
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The matrix differential of the coordinate-plane rotation is the
@@ -106,22 +103,6 @@ theorem exists_specialOrthogonalCayleyComplexLieEquiv_so_with_matrix :
     rw [show (d X : M) = _ from hv]
     simp [Matrix.single_apply]
     split_ifs <;> norm_num
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The complexified Cayley differential sends the imaginary plane velocities
-to the imaginary elementary skew matrices.
-
-Blueprint: unitary_shimura.type_a_compact_lie_algebra
--/
-theorem exists_specialOrthogonalCayleyComplexLieEquiv_so :
-    ∃ φ : (ℂ ⊗[ℝ] 𝔨) ≃ₗ⁅ℂ⁆ LieAlgebra.Orthogonal.so J ℂ,
-      ∀ e : (Fin 2 ⊕ β) ≃ J,
-        (φ (Complex.I ⊗ₜ[ℝ] rootCompactGenerator (I := Iₛ) (typeACompactPlaneRotation e)
-          (typeACompactPlaneRotation_zero e)) : Matrix J J ℂ) =
-          Complex.I • (Matrix.single (e (.inl 0)) (e (.inl 1)) 1 -
-            Matrix.single (e (.inl 1)) (e (.inl 0)) 1) := by
-  obtain ⟨φ, _, hφ⟩ := exists_specialOrthogonalCayleyComplexLieEquiv_so_with_matrix (J := J) (β := β)
-  exact ⟨φ, hφ⟩
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
@@ -219,22 +200,10 @@ local notation "W[" k "]" => (⋀[ℂ]^k (J → ℂ))
 local notation "V[" k "]" => (W[k] ⊗[ℂ] W[k])
 local notation "L[" k "," x "]" => compactExteriorTensorOrbitSpan k x
 
-local instance cayleyRotationExteriorRealModule (k : ℕ) : Module ℝ V[k] :=
-  Module.restrictScalars ℝ ℂ _
-local instance cayleyRotationExteriorScalarTower (k : ℕ) : IsScalarTower ℝ ℂ V[k] :=
-  IsScalarTower.restrictScalars ℝ ℂ _
+attribute [local instance] exteriorTensorSmoothRealModule exteriorTensorSmoothScalarTower
+attribute [local instance] exteriorTensorOrbitAddCommGroup
 
-local instance cayleyRotationOrbitAddCommGroup (k : ℕ) (x : V[k]) :
-    AddCommGroup ↥(L[k,x]).toSubmodule :=
-  Module.addCommMonoidToAddCommGroup ℂ
-
-local instance cayleyRotationOrbitRealModule (k : ℕ) (x : V[k]) :
-    Module ℝ ↥(L[k,x]).toSubmodule :=
-  Module.restrictScalars ℝ ℂ _
-
-local instance cayleyRotationOrbitScalarTower (k : ℕ) (x : V[k]) :
-    IsScalarTower ℝ ℂ ↥(L[k,x]).toSubmodule :=
-  IsScalarTower.restrictScalars ℝ ℂ _
+attribute [local instance] exteriorTensorOrbitRealModule exteriorTensorOrbitScalarTower
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 900000 in

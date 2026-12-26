@@ -21,11 +21,8 @@ open scoped CategoryTheory.MonObj ContDiff Manifold Matrix.Norms.Operator Monoid
 
 namespace Langlands.RealCoveringGroups
 
-attribute [local instance] originalRealLieSimplicityOver originalRealLieSimplicityGrpObj
-  originalRealLieSimplicityTopology originalRealLieSimplicitySmooth
-  originalRealLieSimplicityCharts originalRealLieSimplicityLieGroup
-  originalRealLieSimplicityT2 originalRealLieSimplicityRegularity originalRealLieSimplicityAlgClosure
-  isCartanSubalgebra_typeDDiagonalCartan isTriangularizable_typeDDiagonalCartan LieRing.ofAssociativeRing
+open scoped RealGroupPoints
+attribute [local instance] originalCompactComponentsAlgClosure isCartanSubalgebra_typeDDiagonalCartan isTriangularizable_typeDDiagonalCartan LieRing.ofAssociativeRing
 
 private local instance {V : Type*} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V) :
     TopologicalSpace (CliffordAlgebra Q) := moduleTopology ℝ _
@@ -64,12 +61,8 @@ local notation "N[" B₀ "]" =>
   (Kc ⊓ Subgroup.normalizer ((C.preimage A[B₀]) : Set E) : Subgroup E)
 local notation "D[" B₀ "]" => Subgroup.subgroupOf (C.preimage A[B₀]) N[B₀]
 
-private local instance : FiniteDimensional ℝ 𝔤 := inferInstanceAs (FiniteDimensional ℝ (V G))
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 private local instance : CompleteSpace (V G) := FiniteDimensional.complete ℝ _
-private local instance : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-private local instance : IsAlgebraicGroup G.X.left (Spec R) := {
-  toIsAffineGroupScheme := { toGrpObj := G.grp, toIsAffineHom := inferInstance }
-  toLocallyOfFiniteType := inferInstance }
 
 variable {n : ℕ}
 local notation "J" => Fin (n + 2)

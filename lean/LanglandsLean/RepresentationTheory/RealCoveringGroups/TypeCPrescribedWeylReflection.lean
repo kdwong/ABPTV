@@ -1,9 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedMatrixQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedRankTwo
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalSignedWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixRootSystem
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCWeylCoordinateClassification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TrivialSphericalPetiteType
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCPrescribedPhaseWeights
 
 /-! # The Weyl classes of prescribed type C quarter rotations -/
@@ -24,12 +21,9 @@ variable {EG HG G EK HK K : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG]
   {IK : ModelWithCorners ℝ EK HK}
   [Group K] [TopologicalSpace K] [ChartedSpace HK K] [LieGroup IK ∞ K] [CompactSpace K]
 
-
 local notation "𝔤" => GroupLieAlgebra IG G
 
-local instance : FiniteDimensional ℝ 𝔤 := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable {n : ℕ}
 local notation "J" => Fin (n + 1)
@@ -149,9 +143,9 @@ theorem exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential
     rw [hη]
     exact typeC_prescribedQuarter_diagonal_intertwines b d a θ hθ hθi hneg α (φ α) (hφ α) X
   obtain ⟨x, hx⟩ := exists_injective_symplecticDiagonalCoordinate (ι := J)
-  let Y : 𝔰𝔭 := ⟨diagonal (symplecticDiagonalCoordinate x), diagonal_symplectic_mem x⟩
+  let Y : 𝔰𝔭 := ⟨diagonal (signedDiagonalCoordinate x), diagonal_symplectic_mem x⟩
   let X : a := ⟨d.symm Y, (hdiag _).mpr (by rw [d.apply_symm_apply]; exact isDiag_diagonal _)⟩
-  have hdX : (d X : R) = diagonal (symplecticDiagonalCoordinate x) := by
+  have hdX : (d X : R) = diagonal (signedDiagonalCoordinate x) := by
     change (d (d.symm Y) : R) = _
     rw [d.apply_symm_apply]
   have hn (α : a.root) : (η α t).val ∈ Subgroup.normalizer (A : Set Sp) := by
@@ -177,15 +171,15 @@ theorem exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential
       u i (T Y) = ((s.left i : ℤ) : ℝ) * u (s.right.symm i) Y := by
     let y (j : J) := u j Y
     let y' (j : J) := u j (T Y)
-    have hdY : (d Y : R) = diagonal (symplecticDiagonalCoordinate y) := by
+    have hdY : (d Y : R) = diagonal (signedDiagonalCoordinate y) := by
       simp only [y, hu]
       exact diagonal_eq_symplecticDiagonalCoordinate (d Y) ((hdiag Y).mp Y.property)
-    have hdY' : (d (T Y) : R) = diagonal (symplecticDiagonalCoordinate y') := by
+    have hdY' : (d (T Y) : R) = diagonal (signedDiagonalCoordinate y') := by
       simp only [y', hu]
       exact diagonal_eq_symplecticDiagonalCoordinate (d (T Y)) ((hdiag (T Y)).mp (T Y).property)
     have h1 := typeCCompactNormalizer_diagonal_intertwines (q α) y
-    change (η α t).val.val * diagonal (symplecticDiagonalCoordinate y) =
-      diagonal (symplecticDiagonalCoordinate (signedCoordinateRepresentation s y)) * (η α t).val.val at h1
+    change (η α t).val.val * diagonal (signedDiagonalCoordinate y) =
+      diagonal (signedDiagonalCoordinate (signedCoordinateRepresentation s y)) * (η α t).val.val at h1
     have h2 := hrot α Y
     change _ = (d (T Y) : R) * _ at h2
     rw [hdY, hdY'] at h2
@@ -193,7 +187,7 @@ theorem exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential
     have ho := (Matrix.mem_orthogonalGroup_iff (J ⊕ J) ℝ).mp (η α t).property
     simp only [Matrix.mul_assoc, ho, Matrix.mul_one] at h3
     have hi := congrArg (fun B : R ↦ B (.inl i) (.inl i)) h3
-    simpa only [Matrix.diagonal_apply_eq, symplecticDiagonalCoordinate,
+    simpa only [Matrix.diagonal_apply_eq, signedDiagonalCoordinate,
       signedCoordinateRepresentation_apply, y, y'] using hi
   change w₀ (typeCCompactWeylEquiv (QuotientGroup.mk (q α))) = RootPairing.weylGroup.ofIdx P α
   rw [typeCCompactWeylEquiv_mk]
@@ -222,40 +216,6 @@ theorem exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential
   rw [href, signedBasisLinearEquiv_apply_basis, LinearMap.smul_apply, smul_eq_mul, hT]
   rw [s.right.symm_apply_apply, ← mul_assoc]
   rcases Int.units_eq_one_or (s.left (s.right i)) with h | h <;> simp [h]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The compact quotient of the diagonal symplectic normalizer has a Weyl
-group identification sending each projected prescribed quarter rotation
-to its root reflection.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem exists_typeC_prescribedQuarter_weylEquiv
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : R) =
-      NormedSpace.exp (t • (d X : R)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hdiag : ∀ X : 𝔤, X ∈ a ↔ (d X : R).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K) (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC) (hη : ∀ α t, (η α t).val = e (b (γ α t))) :
-    let P := IsKilling.rootSystem a
-    ∃ (u : Basis J ℝ (Dual ℝ a)) (hroots : Set.range P.root = Langlands.RootData.rootSetC u)
-      (q : a.root → N),
-      (∀ i (X : a), u i X = (d X : R) (.inl i) (.inl i)) ∧
-      (∀ α, iN (q α) = η α (Real.pi / 2)) ∧
-      ∀ α, ((typeCCompactWeylEquiv (ι := J)).trans
-        (signedPermutationWeylEquiv_of_rootSetC P u hroots)) (QuotientGroup.mk (q α)) =
-        RootPairing.weylGroup.ofIdx P α := by
-  apply exists_typeC_prescribedQuarter_weylEquiv_of_matrix_exponential
-    b d a hdiag θ hθ hθi hneg φ hφ η
-  intro α t
-  rw [hη]
-  exact typeCPrescribedRootRotation_matrix_exponential b (hφ α).1 e d hde (φ α) (γ α) (hr α) t
 
 section Spherical
 
@@ -340,53 +300,6 @@ theorem exists_typeC_sphericalPetite_subset_WeylPetite_of_matrix_exponential
     let : Module ℝ μ := Module.restrictScalars ℝ ℂ μ
     let : IsScalarTower ℝ ℂ μ := IsScalarTower.restrictScalars ℝ ℂ μ
     exact hx μ (inferInstance : Module.Finite ℂ μ) μ.ρ hμ hl ⟨i, hi⟩ ⟨j, hj⟩ hij v hvi hvj
-
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 1600000 in
-/-- In the positive-rank diagonal symplectic setting, every irreducible
-spherical petite constituent is Weyl-petite under the compact Weyl
-identification furnished by the projected prescribed rotations.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem exists_typeC_sphericalPetite_subset_WeylPetite
-    (hEntry : ∀ p q, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val p q))
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : R) =
-      NormedSpace.exp (t • (d X : R)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hdiag : ∀ X : 𝔤, X ∈ a ↔ (d X : R).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K) (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC) (hη : ∀ α t, (η α t).val = e (b (γ α t)))
-    (hs : ∀ α, ContMDiff 𝓘(ℝ, ℝ) I ∞ (η α)) :
-    let P := IsKilling.rootSystem a
-    ∃ (u : Basis J ℝ (Dual ℝ a)) (hroots : Set.range P.root = Langlands.RootData.rootSetC u)
-      (B : P.Base) (s : B.support ≃ J),
-      (∀ i j, B.cartanMatrix i j = CartanMatrix.C (n + 1) (s i) (s j)) ∧
-      (∀ i : B.support, P.root i =
-        if ((s i : J) : ℕ) + 1 < n + 1 then u (s i) - u (Order.succ (s i)) else u (s i) + u (s i)) ∧
-      let w := (typeCCompactWeylEquiv (ι := J)).trans (signedPermutationWeylEquiv_of_rootSetC P u hroots)
-      ∀ (σ : FDRep ℂ W) (hσ : Representation.IsIrreducible σ.ρ),
-        weylTypeMk A KC σ hσ ∈ petiteWeylConstituents A KC
-          (fun α ↦ rootCompactGenerator (I := I) (η α) (by
-            apply Subtype.ext
-            change (η α 0).val = (1 : Sp)
-            rw [hη, (hr α).2.1, map_one, map_one]))
-          (Representation.trivial ℂ ↥(A ⊓ KC) ℂ) (trivial_comp_cartan_inclusion A KC) →
-        IsPetiteWeylRepresentation P B (σ.ρ.comp w.symm.toMonoidHom) := by
-  have he (α : a.root) (t : ℝ) : (η α t).val.val =
-      NormedSpace.exp (t • (d (normalizedRootGenerator (φ α)) : R)) := by
-    rw [hη]
-    exact typeCPrescribedRootRotation_matrix_exponential b (hφ α).1 e d hde (φ α) (γ α) (hr α) t
-  obtain ⟨u, hroots, B, s, hcart, hcoord, _, hsub⟩ :=
-    exists_typeC_sphericalPetite_subset_WeylPetite_of_matrix_exponential
-      hEntry b d a hdiag θ hθ hθi hneg φ hφ η he hs
-  exact ⟨u, hroots, B, s, hcart, hcoord, hsub⟩
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
   [T2Space ↥(symplecticOrthogonalSubgroup (Fin (n + 1)))] in
@@ -474,45 +387,6 @@ theorem exists_typeC_sphericalPetite_eq_WeylPetite_of_matrix_exponential
     obtain ⟨hτ, h⟩ := signedSubsetWeylType_mem_typeCSphericalPetiteWeylConstituents_of_matrix_exponential
       j (by simpa only [Fintype.card_fin] using hj) hEntry b d a hd θ hθ hθi hneg φ hφ η hη hs
     exact typeC_weyl_occurs_of_equiv Z σ _ hσ hτ (restr f) h
-
-set_option backward.isDefEq.respectTransparency false in
-/-- In positive-rank diagonal symplectic coordinates, the spherical
-petite constituents are exactly the irreducible petite Weyl types.
-
-Blueprint: unitary_shimura.type_c_prescribed_root_rotations
--/
-theorem exists_typeC_sphericalPetite_eq_WeylPetite
-    (hEntry : ∀ p q, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun g : KC ↦ g.val.val p q))
-    (b : K →* G) (e : G ≃* Sp) (d : 𝔤 ≃ₗ⁅ℝ⁆ 𝔰𝔭)
-    (hde : ∀ (X : 𝔤) (t : ℝ), (e (lieGroupExp (I := IG) (t • X)) : R) =
-      NormedSpace.exp (t • (d X : R)))
-    (a : LieSubalgebra ℝ 𝔤) [a.IsCartanSubalgebra] [IsKilling ℝ 𝔤]
-    [IsTriangularizable ℝ a 𝔤]
-    (hdiag : ∀ X : 𝔤, X ∈ a ↔ (d X : R).IsDiag)
-    (θ : MulAut G) (hθ : ContMDiff IG IG ∞ θ) (hθi : ContMDiff IG IG ∞ θ.symm)
-    (hneg : ∀ H : a, mulAutDifferential θ hθ hθi (H : 𝔤) = -(H : 𝔤))
-    (φ : a.root → SpecialLinear.sl (Fin 2) ℝ →ₗ⁅ℝ⁆ 𝔤)
-    (hφ : ∀ α, IsNormalizedRootHom (IG := IG) (IC := IK) a b θ hθ hθi α (φ α))
-    (γ : a.root → ℝ → K) (hr : ∀ α, IsNormalizedRootRotation (IG := IG) (IK := IK) b (φ α) (γ α))
-    (η : a.root → ℝ → KC) (hη : ∀ α t, (η α t).val = e (b (γ α t)))
-    (hs : ∀ α, ContMDiff 𝓘(ℝ, ℝ) I ∞ (η α)) :
-    let P := IsKilling.rootSystem a
-    ∃ (w : W ≃* P.weylGroup) (B : P.Base), TauCeti.HasCartanType P B (.C (n + 1)) ∧
-      ∀ (σ : FDRep ℂ W) (hσ : Representation.IsIrreducible σ.ρ),
-        weylTypeMk A KC σ hσ ∈ petiteWeylConstituents A KC
-          (fun α ↦ rootCompactGenerator (I := I) (η α) (by
-            apply Subtype.ext
-            change (η α 0).val = (1 : Sp)
-            rw [hη, (hr α).2.1, map_one, map_one]))
-          (Representation.trivial ℂ ↥(A ⊓ KC) ℂ) (trivial_comp_cartan_inclusion A KC) ↔
-        IsPetiteWeylRepresentation P B (σ.ρ.comp w.symm.toMonoidHom) := by
-  have he (α : a.root) (t : ℝ) : (η α t).val.val =
-      NormedSpace.exp (t • (d (normalizedRootGenerator (φ α)) : R)) := by
-    rw [hη]
-    exact typeCPrescribedRootRotation_matrix_exponential b (hφ α).1 e d hde (φ α) (γ α) (hr α) t
-  obtain ⟨w, B, hB, _, hEq⟩ := exists_typeC_sphericalPetite_eq_WeylPetite_of_matrix_exponential
-    hEntry b d a hdiag θ hθ hθi hneg φ hφ η he hs
-  exact ⟨w, B, hB, hEq⟩
 
 local instance typeCPrescribedWeylCompactRealModule (μ : FDRep ℂ KC) : Module ℝ μ :=
   Module.restrictScalars ℝ ℂ μ

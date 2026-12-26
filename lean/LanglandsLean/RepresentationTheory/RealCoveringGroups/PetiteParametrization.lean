@@ -1,8 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteForward
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRestrictionIntertwining
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
-
 
 /-! # Parametrization of genuine petite compact types -/
 
@@ -33,12 +31,7 @@ variable [ChartedSpace HK K̃[C, θ]] [LieGroup IK ∞ K̃[C, θ]]
   [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
   [ChartedSpace HA (borelThetaIntersection θ B)] [LieGroup IA ∞ (borelThetaIntersection θ B)]
 
-local instance : LieGroup IG (minSmoothness ℝ 3) G :=
-  LieGroup.of_le (n := ∞) ENat.LEInfty.minSmoothness_le_infty
-
-local instance : FiniteDimensional ℝ (GroupLieAlgebra IG G) := by
-  change FiniteDimensional ℝ EG
-  infer_instance
+attribute [local instance] finiteDimensionalGroupLieAlgebra
 
 variable [IsKilling ℝ (GroupLieAlgebra IG G)]
   {a : LieSubalgebra ℝ (GroupLieAlgebra IG G)} [a.IsCartanSubalgebra]
@@ -64,14 +57,11 @@ local notation "D" => (Ac).subgroupOf N
 local notation "iM" => coveredCartanInclusion hR
 local notation "iN" => Subgroup.inclusion (inf_le_left : N ≤ Kₜ)
 
-local instance petiteParametrizationRealModule {H : Type*} [Group H] (V : FDRep ℂ H) :
-    Module ℝ V := Module.restrictScalars ℝ ℂ V
-local instance petiteParametrizationScalarTower {H : Type*} [Group H] (V : FDRep ℂ H) :
-    IsScalarTower ℝ ℂ V := IsScalarTower.restrictScalars ℝ ℂ V
-
+attribute [local instance] fdRepModuleReal fdRepScalarTower
 set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 9200000 in
 set_option synthInstance.maxHeartbeats 60000 in
+set_option cleanup.letToHave false in
 /-- The tensor restriction relation determines the bijection on genuine
 petite compact classes and gives the Cartan and contravariant Weyl actions.
 
@@ -229,19 +219,19 @@ theorem exists_genuine_petite_compact_type_equiv
         (Representation.asModuleEquiv (Representation.dual σ'.obj.ρ)).symm.toEquiv.nontrivial
       have eD := nonempty_cartanEquiv_of_normalizerTensor_equiv D (μ₀.comp iN) (μ₀'.comp iN) π π' eT
       rw [hresD μ₀ hδ, hresD μ₀' hδ'] at eD
-      obtain ⟨eδ⟩ := (nonempty_representationEquiv_comp_mulEquiv_iff d δ.obj.ρ δ'.obj.ρ).mp eD
-      obtain ⟨m⟩ := hLift eδ
-      obtain ⟨s⟩ := nonempty_normalizerTensor_equiv_of_cartanEquiv D m π
-      obtain ⟨eπ⟩ := (normalizerTensor_equiv_iff D (μ₀'.comp iN) π π').mp ⟨s.symm.trans eT⟩
-      obtain ⟨eσ⟩ := (nonempty_representationEquiv_comp_mulEquiv_iff w _ _).mp ⟨eπ⟩
+      let eδ := ((nonempty_representationEquiv_comp_mulEquiv_iff d δ.obj.ρ δ'.obj.ρ).mp eD).some
+      let m := (hLift eδ).some
+      let s := (nonempty_normalizerTensor_equiv_of_cartanEquiv D m π).some
+      let eπ := ((normalizerTensor_equiv_iff D (μ₀'.comp iN) π π').mp ⟨s.symm.trans eT⟩).some
+      let eσ := ((nonempty_representationEquiv_comp_mulEquiv_iff w _ _).mp ⟨eπ⟩).some
       let eσ' := (nonempty_dual_representationEquiv eσ).some
       let a₁ := (nonempty_representation_equiv_doubleDual σ.obj.ρ).some
       let a₂ := (nonempty_representation_equiv_doubleDual σ'.obj.ρ).some
       exact ⟨⟨A.isoMk (fdRepIsoOfRepresentationEquiv eδ)⟩,
         ⟨W.isoMk (fdRepIsoOfRepresentationEquiv (a₁.trans (eσ'.symm.trans a₂.symm)))⟩⟩
     · rintro ⟨⟨eδ⟩, ⟨eσ⟩⟩
-      obtain ⟨m⟩ := hLift (representationEquivOfFDRepIso (A.ι.mapIso eδ))
-      obtain ⟨s⟩ := nonempty_normalizerTensor_equiv_of_cartanEquiv D m π
+      let m := (hLift (representationEquivOfFDRepIso (A.ι.mapIso eδ))).some
+      let s := (nonempty_normalizerTensor_equiv_of_cartanEquiv D m π).some
       let eW := (nonempty_dual_representationEquiv
         (representationEquivOfFDRepIso (W.ι.mapIso eσ))).some.symm
       let eπ := (nonempty_representationEquiv_comp_mulEquiv_iff w _ _).mpr ⟨eW⟩
@@ -265,21 +255,15 @@ theorem exists_genuine_petite_compact_type_equiv
     (isIsomorphicSetoid W.FullSubcategory) T hT₁ hT₂ hIso
   refine ⟨e, hT₁, hT₂, ?_⟩
   intro μ δ σ μ₀ hs₀ hδ hlev₀ h
-  refine ⟨he μ δ σ ⟨μ₀, hs₀, hδ, hlev₀, h⟩, ?_, ?_⟩
-  · let : Representation.IsIrreducible δ.obj.ρ := δ.property.1.1
-    obtain ⟨t⟩ := h
-    have hdi (m : Mc) : iN ((D).subtype (d.symm m)) = iM m := by
+  refine ⟨he μ δ σ ⟨μ₀, hs₀, hδ, hlev₀, h⟩, ?_⟩
+  let : Representation.IsIrreducible δ.obj.ρ := δ.property.1.1
+  let t := h.some
+  constructor
+  · have hdi (m : Mc) : iN ((D).subtype (d.symm m)) = iM m := by
       apply Subtype.ext
       exact congrArg (fun x : Mc ↦ (x : E)) (d.apply_symm_apply m)
     exact isotypic_of_normalizerTensor_equiv_comp_denominator D d iN iM hdi δ.obj.ρ μ₀ hδ _ μ.obj.ρ t
-  · let : Representation.IsIrreducible δ.obj.ρ := δ.property.1.1
-    obtain ⟨t⟩ := h
-    have hm := nonempty_compactMultiplicity_equiv_dual_of_tensor hδ _ t
-    obtain ⟨m⟩ := hm
-    obtain ⟨e'⟩ := nonempty_dual_comp_mulEquiv_equiv w σ.obj.ρ
-    exact ⟨m.trans e'⟩
+  · let m := (nonempty_compactMultiplicity_equiv_dual_of_tensor hδ _ t).some
+    exact ⟨m.trans (nonempty_dual_comp_mulEquiv_equiv w σ.obj.ρ).some⟩
 
 end Langlands.RealCoveringGroups
-
-
-

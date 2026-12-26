@@ -1,10 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorCompactOrbit
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCoordinateRotations
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
-import Mathlib.RepresentationTheory.Basic
 
 /-! # The complex coordinate action of the compact symplectic matrix subgroup
 
@@ -132,7 +127,6 @@ def symplecticOrthogonalComplexMatrix : KC →* Matrix ι ι ℂ where
     rw [hXY]
     exact complexBlocks_mul _ _ _ _
 
-
 /-- The real and imaginary parts of the complex coordinate matrix are
 the upper-left and lower-left real blocks.
 
@@ -167,7 +161,6 @@ theorem symplecticOrthogonalComplexMatrix_injective :
   exact (symplecticOrthogonal_fromBlocks g).trans (by
     rw [hb₁, hb₂]
     exact (symplecticOrthogonal_fromBlocks h).symm)
-
 
 /-- The second family of real columns is obtained from the first by
 multiplication by the standard complex structure.
@@ -213,42 +206,6 @@ theorem symplecticOrthogonalComplexMatrix_coordinateRotations (t : ι → ℝ) :
   rw [symplecticCoordinateRotations_coe]
   ext i j
   by_cases hij : i = j <;> simp [complexBlocks, hij, smul_eq_mul]
-
-
-/-- Every independent diagonal sign occurs in the complex coordinate action
-of the compact symplectic subgroup.
-
-Blueprint: unitary_shimura.symplectic_orthogonal_complex_action
--/
-theorem exists_symplecticOrthogonalComplexMatrix_diagonalSigns (d : ι → ℤˣ) :
-    ∃ g : KC, symplecticOrthogonalComplexMatrix g = diagonal (fun i ↦ ((d i : ℤ) : ℂ)) := by
-  let t (i : ι) : ℝ := if d i = 1 then 0 else Real.pi
-  refine ⟨⟨symplecticCoordinateRotations (Multiplicative.ofAdd t),
-    symplecticCoordinateRotations_mem_orthogonal t⟩, ?_⟩
-  rw [symplecticOrthogonalComplexMatrix_coordinateRotations]
-  congr 1
-  funext i
-  rcases Int.units_eq_one_or (d i) with h | h <;>
-    norm_num [t, h, Real.cos_pi, Real.sin_pi]
-
-/-- A quarter rotation on one real coordinate plane acts in the complex
-coordinates by multiplication by \(i\) on that line.
-
-Blueprint: unitary_shimura.symplectic_orthogonal_complex_action
--/
-theorem symplecticOrthogonalComplexMatrix_quarterRotation (i : ι) :
-    let t := Pi.single i (Real.pi / 2)
-    symplecticOrthogonalComplexMatrix
-      ⟨symplecticCoordinateRotations (Multiplicative.ofAdd t),
-        symplecticCoordinateRotations_mem_orthogonal t⟩ =
-      diagonal (fun j ↦ if j = i then Complex.I else 1) := by
-  intro t
-  rw [symplecticOrthogonalComplexMatrix_coordinateRotations]
-  congr 1
-  funext j
-  by_cases h : j = i <;>
-    simp [t, h, Real.cos_pi_div_two, Real.sin_pi_div_two]
-
 
 /-- The simultaneous permutation of the two real coordinate sets is a
 compact symplectic matrix, with its ordinary permutation matrix in
@@ -354,4 +311,3 @@ def symplecticCompactExteriorTensorRepresentation (k : ℕ) : Representation ℂ
     (symplecticCompactExteriorPowerRepresentation k)
 
 end Langlands.RealCoveringGroups
-

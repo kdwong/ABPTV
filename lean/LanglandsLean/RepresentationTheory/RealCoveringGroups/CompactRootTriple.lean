@@ -1,6 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanRootReality
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactFixedCartan
-import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Normalized triples for roots of the compact Lie algebra

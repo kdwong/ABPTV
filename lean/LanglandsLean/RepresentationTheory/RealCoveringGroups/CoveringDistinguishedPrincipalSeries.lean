@@ -30,7 +30,6 @@ open scoped ContDiff Manifold TensorProduct
 namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-attribute [local instance] principalSeriesLieGroup
 
 private theorem isIrreducible_comp_surjective
     {D H V : Type*} [Group D] [Group H] [AddCommGroup V] [Module ℂ V]
@@ -224,7 +223,6 @@ theorem exists_normalizedPrincipalSeries_compactOrbit_of_cartan_retraction
   let : Module ℝ W := Module.restrictScalars ℝ ℂ W
   let : IsScalarTower ℝ ℂ W := IsScalarTower.restrictScalars ℝ ℂ W
   exact (isSmoothFiniteRepresentation_iff_contMDiff _ μ t).mpr ht
-
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 2400000 in

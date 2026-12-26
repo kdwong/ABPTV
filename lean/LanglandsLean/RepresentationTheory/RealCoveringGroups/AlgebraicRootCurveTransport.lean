@@ -1,7 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterPolynomialPowers
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurves
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.LinearAlgebra.Matrix.DualNumber
 
 /-! # Conjugation of algebraic root curves -/
@@ -19,81 +17,20 @@ local notation "L" => specOver ℝ (Polynomial ℝ)
 
 variable (G : Scheme) [G.Over (Spec R)] [GrpObj (G.asOver (Spec R))] [IsAffine G]
 
-local instance rootCurveTransportPointsTopology : TopologicalSpace (points ℝ G ℝ) :=
-  realPointsTopology G
-local instance rootCurveTransportPointsT2Space : T2Space (points ℝ G ℝ) := realPoints_t2Space G
+attribute [local instance] realPointsTopology realPoints_t2Space
 local notation "H" => Grp.mk (G.asOver (Spec R))
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [ChartedSpace F (points ℝ G ℝ)] [LieGroup I ∞ (points ℝ G ℝ)]
 
-
-
-set_option maxHeartbeats 600000 in
-set_option backward.isDefEq.respectTransparency false in
-/-- Conjugation by an original real group element transports the complex
-points of an algebraic root curve according to its action on the tangent
-vector of the real curve.
-
-Blueprint: unitary_shimura.root_endpoint_and_weyl_comparisons
--/
-theorem algebraic_curve_conj_complexPoint_of_lieAdjoint_eq_smul
-    (g : points ℝ G ℝ) (e e' : GroupLieAlgebra I (points ℝ G ℝ)) (c : ℝ)
-    (h : LieGroups.lieAdjoint (I := I) g e = c • e')
-    (u v : L ⟶ (H).X)
-    (hu : ∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ u = lieGroupExp (I := I) (t • e))
-    (hv : ∀ t : ℝ, specOverHom ℝ (Polynomial.aeval t) ≫ v = lieGroupExp (I := I) (t • e'))
-    (t : ℂ) :
-    let a := specOverHom ℝ (Algebra.ofId ℝ ℂ) ≫ g
-    a * (specOverHom ℝ (Polynomial.aeval t) ≫ u) * a⁻¹ =
-      specOverHom ℝ (Polynomial.aeval (c • t)) ≫ v := by
-  let scale := specOverHom ℝ (Polynomial.aeval (c • (Polynomial.X : Polynomial ℝ)))
-  have hscale {B : Type} [CommRing B] [Algebra ℝ B] (s : B) :
-      specOverHom ℝ (Polynomial.aeval s) ≫ scale =
-        specOverHom ℝ (Polynomial.aeval (c • s)) := by
-    have hc : (Polynomial.aeval s).comp (Polynomial.aeval (c • (Polynomial.X : Polynomial ℝ))) =
-        Polynomial.aeval (c • s) := by
-      apply Polynomial.algHom_ext
-      simp only [AlgHom.comp_apply, Polynomial.aeval_X, map_smul]
-    apply Over.OverMorphism.ext
-    change CategoryStruct.comp
-        (Spec.map (CommRingCat.ofHom (Polynomial.aeval s : Polynomial ℝ →ₐ[ℝ] B).toRingHom))
-        (Spec.map (CommRingCat.ofHom
-          (Polynomial.aeval (c • (Polynomial.X : Polynomial ℝ))).toRingHom)) =
-      Spec.map (CommRingCat.ofHom (Polynomial.aeval (c • s) : Polynomial ℝ →ₐ[ℝ] B).toRingHom)
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    exact congrArg (fun k : Polynomial ℝ →ₐ[ℝ] B ↦ Spec.map (CommRingCat.ofHom k.toRingHom)) hc
-  let : IsAffine (H).X.left := inferInstanceAs (IsAffine G)
-  have he : u ≫ conjugationByRealPoint G g = scale ≫ v := by
-    apply affineLineHom_ext_of_realPoints
-    intro s
-    rw [← Category.assoc, ← Category.assoc, hscale, hu, hv,
-      realPoint_comp_conjugationByRealPoint]
-    have hsmooth : ContMDiff I I ∞ (MulAut.conj g : points ℝ G ℝ → points ℝ G ℝ) := by
-      change ContMDiff I I ∞ (fun x : points ℝ G ℝ ↦ g * x * g⁻¹)
-      exact (contMDiff_const.mul contMDiff_id).mul contMDiff_const
-    change (MulAut.conj g).toMonoidHom (lieGroupExp (I := I) (s • e)) =
-      lieGroupExp (I := I) ((c • s) • e')
-    rw [lieGroupExp_naturality (MulAut.conj g).toMonoidHom hsmooth]
-    change lieGroupExp (I := I) (LieGroups.lieAdjoint (I := I) g (s • e)) =
-      lieGroupExp (I := I) ((c • s) • e')
-    rw [map_smul, h, smul_smul, smul_eq_mul, mul_comm s c]
-  have hp := congrArg (fun f : L ⟶ (H).X ↦ specOverHom ℝ (Polynomial.aeval t) ≫ f) he
-  rw [← Category.assoc, ← Category.assoc, hscale, comp_conjugationByRealPoint] at hp
-  have hb : realBaseStructureMap (specOver ℝ ℂ) = specOverHom ℝ (Algebra.ofId ℝ ℂ) :=
-    Over.OverMorphism.ext rfl
-  rw [hb] at hp
-  exact hp
-
 section DualNumbers
 
 variable [Smooth (G ↘ Spec R)]
 
-local instance rootCurveTangentCharts :
-    ChartedSpace (Fin (realPointsDimension G) → ℝ) (points ℝ G ℝ) := realPointsChartedSpace G
+attribute [local instance] realPointsChartedSpace
 local notation "IG" => 𝓘(ℝ, Fin (realPointsDimension G) → ℝ)
-local instance rootCurveTangentLieGroup : LieGroup IG ∞ (points ℝ G ℝ) := realPoints_lieGroup G
+attribute [local instance] realPoints_lieGroup
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem aeval_dualNumber_inr {B : Type} [CommRing B] [Algebra ℝ B]
@@ -342,11 +279,9 @@ section SplitTorus
 variable (T : Scheme) [T.Over (Spec R)] [GrpObj (T.asOver (Spec R))]
   [IsAffine T] [Smooth (T ↘ Spec R)]
 
-local instance rootCurveTorusTopology : TopologicalSpace (points ℝ T ℝ) := realPointsTopology T
-local instance rootCurveTorusCharts :
-    ChartedSpace (Fin (realPointsDimension T) → ℝ) (points ℝ T ℝ) := realPointsChartedSpace T
+attribute [local instance] realPointsTopology realPointsChartedSpace
 local notation "IT" => 𝓘(ℝ, Fin (realPointsDimension T) → ℝ)
-local instance rootCurveTorusLieGroup : LieGroup IT ∞ (points ℝ T ℝ) := realPoints_lieGroup T
+attribute [local instance] realPoints_lieGroup
 
 set_option maxHeartbeats 950000 in
 set_option backward.isDefEq.respectTransparency false in
@@ -437,8 +372,6 @@ theorem complexTorus_conj_real_root_exponential
     inc ≫ lieGroupExp (I := IG) ((s * t) • X)
   rw [hbase t, hbase (s * t)]
   simpa only [Complex.ofReal_mul] using hc
-
-
 
 end SplitTorus
 

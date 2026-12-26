@@ -19,7 +19,7 @@ General Lie-group, representation-theoretic, and rank-one results used by ABPTV;
 [Open this group](02_representations/topics.md)
 
 - [Smooth locally finite representations and finite compact multiplicities](02_representations/smooth_locally_finite.md) — definition formalized.
-- [Harish-Chandra modules for a real Lie group and a compact group](02_representations/harish_chandra_modules.md) — definition formalized.
+- [Algebraic Harish-Chandra pairs and modules](02_representations/harish_chandra_modules.md) — definition formalized.
 - [[node:unitary_shimura.smooth_locally_finite_subrepresentations|Smooth compact actions on subquotients]].
 - [[node:unitary_shimura.invariant_hermitian_forms|Invariant Hermitian forms and unitarizability]].
 - [[node:unitary_shimura.hermitian_quotient|Positive semidefinite forms and the quotient by the radical]].

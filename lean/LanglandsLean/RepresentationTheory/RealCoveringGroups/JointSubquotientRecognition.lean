@@ -15,9 +15,7 @@ variable {K g V S Q : Type*} [Group K] [LieRing g] [LieAlgebra ℂ g]
 local notation "A" => jointActionAlgebra ρ d
 local notation "κ" => jointActionCompactHom ρ d
 
-local instance jointSubquotientRecognitionAddCommGroup (P : Submodule A V) :
-    AddCommGroup P :=
-  Submodule.addCommGroup (R := A) (M := V) P
+attribute [local instance] jointActionSubmoduleAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in

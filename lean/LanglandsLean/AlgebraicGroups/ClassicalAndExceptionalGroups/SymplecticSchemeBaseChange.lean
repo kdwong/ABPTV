@@ -70,15 +70,11 @@ def symplecticCoordinateBaseChange : ST ≃ₐ[T] S₁ := by
         (symplecticGenericBlockMatrix R r).map (symplecticBaseChangeInclude R T r)
     rw [symplecticBaseChangeForward_matrix, symplecticBaseChangeBackward_matrix]
 
-/-- The coordinate algebra comparison sends the extended universal matrix to
-the universal matrix over the new base. -/
-theorem symplecticCoordinateBaseChange_matrix :
-    ((symplecticGenericBlockMatrix R r).map (Algebra.TensorProduct.includeRight (R := R) (A := T))).map
-      (symplecticCoordinateBaseChange R T r) = symplecticGenericBlockMatrix T r :=
-  symplecticBaseChangeForward_matrix R T r
-
 /-- The function defining the block chart is preserved by the coordinate
-algebra comparison under extension of scalars. -/
+algebra comparison under extension of scalars.
+
+Blueprint: classical_and_exceptional_groups.symplectic_scheme_base_change
+-/
 theorem symplecticCoordinateBaseChange_upperLeftDeterminant :
     symplecticCoordinateBaseChange R T r
       (Algebra.TensorProduct.includeRight (R := R) (A := T) (symplecticUpperLeftDeterminant R r)) =
@@ -88,7 +84,7 @@ theorem symplecticCoordinateBaseChange_upperLeftDeterminant :
   change f (g (symplecticGenericBlockMatrix R r).toBlocks₁₁.det) =
     (symplecticGenericBlockMatrix T r).toBlocks₁₁.det
   rw [AlgHom.map_det, AlgHom.map_det, AlgHom.mapMatrix_apply, AlgHom.mapMatrix_apply]
-  exact congrArg (fun m ↦ m.toBlocks₁₁.det) (symplecticCoordinateBaseChange_matrix R T r)
+  exact congrArg (fun m ↦ m.toBlocks₁₁.det) (symplecticBaseChangeForward_matrix R T r)
 
 /-- Scalar extension of the underlying affine symplectic scheme.
 

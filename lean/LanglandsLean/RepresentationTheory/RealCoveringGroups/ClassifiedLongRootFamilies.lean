@@ -7,7 +7,6 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardLongRootFam
 Home node: unitary_shimura.classified_long_root_families.
 The coordinate roots, canonical metric, and self-centralizing family are
 conclusions, not independent hypotheses on the original component.
-Draft: verification is deferred until all remaining proofs are written.
 -/
 
 noncomputable section

@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.Invertible
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.QuadraticReflectionFactorization
 import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 
@@ -12,9 +13,6 @@ namespace Langlands.ClassicalAndExceptionalGroups
 section Field
 
 variable {k : Type*} [Field k] [CharZero k] {M : Type*} [AddCommGroup M] [Module k M]
-
-local instance spinReflectionTwoInvertible : Invertible (2 : k) :=
-  invertibleOfNonzero (by norm_num)
 
 variable (Q : QuadraticForm k M)
 

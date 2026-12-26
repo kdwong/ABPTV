@@ -1,5 +1,4 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRealization
-import Mathlib.RepresentationTheory.Invariants
 
 /-! # The one-dimensional fixed space of the spherical principal series -/
 
@@ -152,20 +151,8 @@ Blueprint: unitary_shimura.smooth_compact_realization
 -/
 theorem irreducible_complex_line {K : Type*} [Group K]
     (ρ : Representation ℂ K ℂ) : Representation.IsIrreducible ρ := by
-  refine { exists_pair_ne := ⟨⊥, ⊤, ?_⟩, eq_bot_or_eq_top := ?_ }
-  · intro h
-    have he : (⊥ : Submodule ℂ ℂ) = ⊤ := congrArg Subrepresentation.toSubmodule h
-    exact bot_ne_top he
-  · intro S
-    rcases eq_bot_or_eq_top S.toSubmodule with hS | hS
-    · left
-      apply Subrepresentation.toSubmodule_injective
-      change S.toSubmodule = (⊥ : Submodule ℂ ℂ)
-      exact hS
-    · right
-      apply Subrepresentation.toSubmodule_injective
-      change S.toSubmodule = (⊤ : Submodule ℂ ℂ)
-      exact hS
+  rw [Representation.irreducible_iff_isSimpleModule_asModule, isSimpleModule_iff]
+  exact is_simple_module_of_finrank_eq_one (Module.finrank_self ℂ)
 
 variable {EG HG EB HB EK HK G : Type*} [Group G] [TopologicalSpace G]
   [NormedAddCommGroup EG] [NormedSpace ℝ EG] [TopologicalSpace HG]

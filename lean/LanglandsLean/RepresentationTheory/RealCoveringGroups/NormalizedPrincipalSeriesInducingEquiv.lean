@@ -16,9 +16,6 @@ namespace Langlands.RealCoveringGroups
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-local instance inducingCoefficientRegularity : ENat.LEInfty (minSmoothness ℝ 3) :=
-  finiteLieDerivativeOrder
-
 section Coefficients
 
 variable {E H G B K V W : Type*}
@@ -198,7 +195,6 @@ theorem exists_split_differentiatedInduction_over_equiv
   · intro X f
     change V' (e (d (t X) f)) = dP X (V' (e f))
     rw [he, hVL]
-
 
 end Coefficients
 
