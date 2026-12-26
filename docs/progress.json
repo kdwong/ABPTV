@@ -840,11 +840,11 @@
       "scope": "Exact Lean tree 0712d8545168123edb767a64ed2e9b6946da08cc. All 1623 published project modules and 486 inline project declarations are included. Theorem 1.4 retains the admitted forward Section 8 reduction. Theorem 1.5 retains the supplied parametrization, Lemma 14.1, Theorem 14.2 and restriction premises."
     }
   ],
-  "verified_at": "2026-12-26T18:12:39.833734+08:00",
+  "verified_at": "2026-12-26T20:58:11.023020+08:00",
   "verification_scope": "Algebraic Harish-Chandra modules, the complete default project, the separate Cartan check and the declarations of the 56 assigned numbered results. Conditional proofs retain their stated mathematical hypotheses.",
   "progress_snapshot": {
-    "recorded_at": "2026-12-26T19:04+08:00",
-    "source_digest": "ce2ec94c664904e74ffda89b78beebb4cb416621dc1ed8fcd69db3c5c22c9b0d",
+    "recorded_at": "2026-12-26T21:05+08:00",
+    "source_digest": "4f0a406eeeac44e16f8cd27ef76078ac90cef13a5d4d0817b914e882b68b43c9",
     "scope": "Recorded local formalization; admissions and precise scopes are listed with the numbered results",
     "paper_counts": {
       "formalized": 12,
@@ -858,7 +858,7 @@
       "proved": 314,
       "admitted": 34,
       "formalized": 38,
-      "staged": 60
+      "staged": 59
     },
     "excluded_expository_topics": 1,
     "section_counts": {
@@ -866,7 +866,7 @@
         "proved": 25,
         "admitted": 3,
         "formalized": 11,
-        "staged": 41
+        "staged": 40
       },
       "1": {
         "staged": 3,
@@ -933,5 +933,5 @@
     }
   },
   "project_goal": "Formalize the whole ABPTV paper, including its definitions, proofs, and required foundations.",
-  "checked_lean_git_tree": "7e7789fc29309b58fd89ddb34ff7fff14c594b03"
+  "checked_lean_git_tree": "40d8585b3139e6a7e4334945a057b72842fa59e1"
 }

@@ -9,7 +9,6 @@ topics:
 uses:
   - unitary_shimura.original_ideal_long_coroot_comparison
   - unitary_shimura.original_ideal_short_generator
-  - unitary_shimura.original_ideal_short_coroot
   - unitary_shimura.original_ideal_exceptional_comparisons
   - unitary_shimura.classified_long_root_families
   - unitary_shimura.original_ideal_cartan_type

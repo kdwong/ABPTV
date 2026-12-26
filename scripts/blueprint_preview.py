@@ -38,7 +38,9 @@ LEGACY_GRAPH_REPLACEMENT = f"""    {LEGACY_MARKER}
   async function fetchTopicSubgraph"""
 GRAPH_REPLACEMENT = f"""    {MARKER}
     const params = new URLSearchParams(window.location.search);
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    let hash = decodeURIComponent(window.location.hash.slice(1));
+    if (hash === "unitary_shimura.original_ideal_short_coroot")
+      hash = "unitary_shimura.original_ideal_short_generator";
     const requestedTopic = params.get("topic")
       || (hash.startsWith("topic:") ? hash.slice(6) : null);
     if (requestedTopic || params.get("view") !== "subjects") {{
@@ -283,3 +285,12 @@ def prepare_preview(site: Path, *, knowledge_root: Path | None = None) -> None:
     else:
         prepare_paper_sections(site, knowledge_root=knowledge_root)
     prepare_proof_sections(site)
+    # Both implications now share a theorem. Preserve the old direct link.
+    target = catalogue_path.with_name("unitary_shimura_original_ideal_short_generator.html")
+    former = target.with_name("unitary_shimura_original_ideal_short_coroot.html")
+    if target.is_file() and not former.exists():
+        former.write_text(
+            f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={target.name}">'
+            f'<title>Short coroots</title><a href="{target.name}">Short generators and coroots</a>\n',
+            encoding="utf-8",
+        )

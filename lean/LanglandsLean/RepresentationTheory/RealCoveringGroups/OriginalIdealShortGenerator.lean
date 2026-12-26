@@ -37,7 +37,7 @@ set_option maxHeartbeats 6000000 in
 and compact strictly short imaginary coroots. Both directions use the
 same conjugacy from the simultaneous Cayley Cartan to the given Cartan.
 
-Blueprint: unitary_shimura.original_ideal_short_generator unitary_shimura.original_ideal_short_coroot
+Blueprint: unitary_shimura.original_ideal_short_generator
 -/
 theorem compact_ideal_short_generator_coroot_correspondence
     (p : K →* G) (hp : ContMDiff IK IG ∞ p)

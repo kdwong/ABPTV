@@ -1,9 +1,9 @@
 {
   "verified": true,
   "date": "2026-12-26",
-  "completed_utc": "2026-12-26T10:12:39.833734+00:00",
+  "completed_utc": "2026-12-26T12:58:11.023020+00:00",
   "scope": "Algebraic Harish-Chandra modules, the complete default project, the separate Cartan check and the declarations of the 56 assigned numbered results. Conditional proofs retain their stated mathematical hypotheses.",
-  "checked_lean_git_tree": "7e7789fc29309b58fd89ddb34ff7fff14c594b03",
+  "checked_lean_git_tree": "40d8585b3139e6a7e4334945a057b72842fa59e1",
   "toolchain": "leanprover/lean4:v4.33.0",
   "build": {
     "command": [
@@ -15,7 +15,7 @@
     "jobs": 10585,
     "exit_code": 0,
     "default_modules": 1541,
-    "log_sha256": "dc555332a90cc3c60249ca9c1ffadb4ed9f20ea7e719e1d143cf2c5883f4d310",
+    "log_sha256": "e12d585f8481e7e05e1e5b1bf7c678efead5fbc5df89727d7ea7d77aa4ca96e2",
     "additional": {
       "command": [
         "lake",
@@ -514,12 +514,12 @@
       ]
     },
     "references": {
-      "matched": 4067,
+      "matched": 4066,
       "mathlib": 12,
       "missing": 0,
       "cross_mismatch": 0
     },
-    "tests": 115,
+    "tests": 116,
     "spherical_FPP": {
       "retained": 46,
       "archived": 8,
@@ -530,5 +530,13 @@
       "remaining": 12,
       "additional": 0
     }
+  },
+  "comparison_source": {
+    "commit": "aa9d99f725d2a9e15bdf64962611583cd98d9362",
+    "lean_git_tree": "7e7789fc29309b58fd89ddb34ff7fff14c594b03",
+    "note": "The comparison with earlier statements preceded the consolidation of the two references to the short-root correspondence. The only subsequent Lean change removed a second reference from its docstring. The proof and the statement are identical. The full build was repeated.",
+    "module": "LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealShortGenerator",
+    "previous_sha256": "119986188b7de909436a516e3872fe53cbb93d847b53b2c6152e3aa3baae7e29",
+    "updated_sha256": "bfaafe82d85008f648797c212d65dbf746a7e0ff3919289c73f24a02a3069479"
   }
 }

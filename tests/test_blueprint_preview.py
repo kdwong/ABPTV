@@ -179,6 +179,18 @@ def statement_preview(tmp_path: Path, monkeypatch) -> Path:
     return tmp_path
 
 
+def test_short_coroot_bookmarks_reach_the_joint_theorem(statement_preview: Path) -> None:
+    directory = statement_preview / 'RepresentationTheory' / 'RealCoveringGroups'
+    target = directory / 'unitary_shimura_original_ideal_short_generator.html'
+    old = directory / 'unitary_shimura_original_ideal_short_coroot.html'
+    target.write_text('Both directions', encoding='utf-8')
+    blueprint_preview.prepare_preview(statement_preview)
+    assert f'href="{target.name}"' in old.read_text(encoding='utf-8')
+    assert f'url={target.name}' in old.read_text(encoding='utf-8')
+    assert target.read_text(encoding='utf-8') == 'Both directions'
+    assert 'unitary_shimura.original_ideal_short_coroot' in GRAPH_REPLACEMENT
+
+
 @pytest.mark.parametrize('legacy_hidden_status', [False, True])
 def test_graph_details_keep_status_badges_and_hide_only_completed_lean_details(
     statement_preview: Path, tmp_path: Path, legacy_hidden_status: bool,
