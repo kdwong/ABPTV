@@ -25,4 +25,4 @@ verification:
 
 **Proposition.** Suppose two inductions from the same parabolic have the same outer twist, the same compact module for the inducing data and the same admissible compact realization. An injective morphism between the two inducing modules induces an equivalence on the common outer space.
 
-**Proof.** In the section realization the map is given by applying the inner operator pointwise. It intertwines the Lie actions by the parabolic evaluation identities. The compact translates of the outer evaluation separate vectors, so injectivity is preserved. An injective compact endomorphism of an admissible rational module is surjective, since it is bijective on each finite-dimensional isotypic component. $\square$
+**Proof.** In the section realization the map is given by applying the inner operator pointwise. It intertwines the Lie actions by the parabolic evaluation identities. The compact translates of the outer evaluation separate vectors, so injectivity is preserved. An injective compact endomorphism of an admissible rational module is surjective, since it is bijective on each finite-dimensional isotypic component. $`\square`$

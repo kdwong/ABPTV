@@ -24,10 +24,10 @@ verification:
 
 # A finite compact submodule containing prescribed images
 
-**Lemma.** Let $V$ be a locally finite $K$-module, $S$ a stable subspace and $L\subseteq S$ a finite-dimensional subspace. Then $L$ lies in a finite-dimensional $K$-submodule contained in $S$.
+**Lemma.** Let $`V`$ be a locally finite $`K`$-module, $`S`$ a stable subspace and $`L\subseteq S`$ a finite-dimensional subspace. Then $`L`$ lies in a finite-dimensional $`K`$-submodule contained in $`S`$.
 
-**Proof.** For each member of a basis of $L$ choose a finite-dimensional compact submodule containing that vector. Intersect the sum of these submodules with $S$. $\square$
+**Proof.** For each member of a basis of $`L`$ choose a finite-dimensional compact submodule containing that vector. Intersect the sum of these submodules with $`S`$. $`\square`$
 
-**Corollary.** Suppose $V$ is an algebraic pair module and $S$ is a pair submodule. Given a finite-dimensional $W\subseteq S$ and finitely many $X_i\in\mathfrak g$, there exists a finite-dimensional compact submodule $U\subseteq S$ containing $W$ and every $X_i W$.
+**Corollary.** Suppose $`V`$ is an algebraic pair module and $`S`$ is a pair submodule. Given a finite-dimensional $`W\subseteq S`$ and finitely many $`X_i\in\mathfrak g`$, there exists a finite-dimensional compact submodule $`U\subseteq S`$ containing $`W`$ and every $`X_i W`$.
 
-**Proof.** Apply the lemma to $W+\sum_i X_i W$. $\square$
+**Proof.** Apply the lemma to $`W+\sum_i X_i W`$. $`\square`$

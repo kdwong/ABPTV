@@ -37,14 +37,14 @@ verification:
 
 The statement and proof of the correspondence are given in [[result:11.1]].
 The class map is characterized by a relation on representatives. Let
-$\widetilde\delta$ be a genuine pseudospherical $\widetilde M$-type,
-let $\mu_0$ be its extension of level at most $1/2$ from [[result:5.2]],
-and let $\sigma$ be an irreducible petite representation of $W$. A genuine
-irreducible petite $\widetilde K$-type $\mu$ corresponds to
-$(\widetilde\delta,\sigma)$ if its restriction to $\widetilde M'$ is
-equivalent to the tensor product of $\mu_0|_{\widetilde M'}$ with the
-pullback of $\sigma^*$ from $W$. The contravariant multiplicity space of
-[[result:10.5]] then has Weyl action isomorphic to $\sigma$.
+$`\widetilde\delta`$ be a genuine pseudospherical $`\widetilde M`$-type,
+let $`\mu_0`$ be its extension of level at most $`1/2`$ from [[result:5.2]],
+and let $`\sigma`$ be an irreducible petite representation of $`W`$. A genuine
+irreducible petite $`\widetilde K`$-type $`\mu`$ corresponds to
+$`(\widetilde\delta,\sigma)`$ if its restriction to $`\widetilde M'`$ is
+equivalent to the tensor product of $`\mu_0|_{\widetilde M'}`$ with the
+pullback of $`\sigma^*`$ from $`W`$. The contravariant multiplicity space of
+[[result:10.5]] then has Weyl action isomorphic to $`\sigma`$.
 
 The relation has a representative over every compact type and every pair.
 An isomorphism between two related compact types identifies their
@@ -60,4 +60,4 @@ homomorphisms identify the projected quarter rotations with the
 corresponding root reflections. Their lifts generate the covering
 normalizer because their squares generate the covered Cartan
 intersection. The endpoint criterion makes every rotation at
-$2\pi$ equal to the covering involution in simply laced type.
+$`2\pi`$ equal to the covering involution in simply laced type.

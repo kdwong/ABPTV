@@ -26,12 +26,14 @@ verification:
 
 # The transpose of a first-order action on regular averages
 
-Let $m$ be a linear form on a commutative complex algebra $\mathcal A$ annihilating the images of the derivations $D_j$. Write $\ell_h(v)=m(hF_v)$ for a linear map $F:V\to\mathcal A$.
+Let $`m`$ be a linear form on a commutative complex algebra $`\mathcal A`$ annihilating the images of the derivations $`D_j`$. Write $`\ell_h(v)=m(hF_v)`$ for a linear map $`F:V\to\mathcal A`$.
 
-**Proposition.** If $F_{Bv}=bF_v+\sum_j c_jD_j F_v$, then
+**Proposition.** If $`F_{Bv}=bF_v+\sum_j c_jD_j F_v`$, then
+
 $$
  \ell_h B=\ell_{bh-\sum_j D_j(c_jh)}.
 $$
-For $\mathcal A=\mathbb C[K]$ and a left invariant $m$, all averages of $F_v(k)=d(k)q(\rho(k^{-1})v)$ are compact finite for every regular weight $d$.
 
-**Proof.** Expand $m(D_j(c_jh F_v))=0$ by the Leibniz rule, and sum. For the second assertion replace the test function $h$ by $hd$ and use compact finiteness of the unweighted averages. $\square$
+For $`\mathcal A=\mathbb C[K]`$ and a left invariant $`m`$, all averages of $`F_v(k)=d(k)q(\rho(k^{-1})v)`$ are compact finite for every regular weight $`d`$.
+
+**Proof.** Expand $`m(D_j(c_jh F_v))=0`$ by the Leibniz rule, and sum. For the second assertion replace the test function $`h`$ by $`hd`$ and use compact finiteness of the unweighted averages. $`\square`$

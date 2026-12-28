@@ -26,6 +26,6 @@ verification:
 
 # Finite length in the compact realization of the source
 
-**Proposition.** Suppose $E$ is admissible and the normalized parabolic twist is compatible with the compact action. If the canonical inductions $I_P(E,\nu)$ and $I_P(E^\vee,-\nu)$ are finitely generated over $U(\mathfrak g)$, every compact realization of the first has finite length.
+**Proposition.** Suppose $`E`$ is admissible and the normalized parabolic twist is compatible with the compact action. If the canonical inductions $`I_P(E,\nu)`$ and $`I_P(E^\vee,-\nu)`$ are finitely generated over $`U(\mathfrak g)`$, every compact realization of the first has finite length.
 
-**Proof.** The compact evaluation comparison identifies the realization with the canonical induction. This transfers finite generation and hence the ascending chain condition. The contragredient equivalence identifies the second canonical induction with the restricted dual of the first. Apply the descending chain condition for a module with finitely generated restricted dual and transport it by the first isomorphism. An equivalence carries a strict submodule inclusion to a strict inclusion by injectivity. $\square$
+**Proof.** The compact evaluation comparison identifies the realization with the canonical induction. This transfers finite generation and hence the ascending chain condition. The contragredient equivalence identifies the second canonical induction with the restricted dual of the first. Apply the descending chain condition for a module with finitely generated restricted dual and transport it by the first isomorphism. An equivalence carries a strict submodule inclusion to a strict inclusion by injectivity. $`\square`$

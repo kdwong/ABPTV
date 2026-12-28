@@ -22,6 +22,6 @@ verification:
 
 # Generic equivalence on every transverse affine line
 
-**Lemma.** Let $L$ be a linear form on a complex vector space. Suppose that every affine line of direction $w$ with $L(w)=1$ meets the complement of a set $S$ in at most countably many parameter values. The same holds for each direction $v$ with $L(v)\ne0$.
+**Lemma.** Let $`L`$ be a linear form on a complex vector space. Suppose that every affine line of direction $`w`$ with $`L(w)=1`$ meets the complement of a set $`S`$ in at most countably many parameter values. The same holds for each direction $`v`$ with $`L(v)\ne0`$.
 
-**Proof.** Write $w=L(v)^{-1}v$. The change of parameter $z\mapsto L(v)z$ is bijective. $\square$
+**Proof.** Write $`w=L(v)^{-1}v`$. The change of parameter $`z\mapsto L(v)z`$ is bijective. $`\square`$

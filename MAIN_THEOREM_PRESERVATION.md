@@ -14,7 +14,7 @@ The reference revision `c3863ce916cae85f3bc6f228628ff3afd87627e1` is preserved i
 | [Conjecture 1.3](docs/knowledge/paper/01.md#L13) · The unitary Shimura correspondence | Conjecture |
 | [Theorem 1.4](docs/knowledge/paper/01.md#L21) · The classical injection | [`theorem14`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem14.lean#L64) |
 | [Theorem 1.5](docs/knowledge/paper/01.md#L32) · Metaplectic–orthogonal unitarity equivalence | [`theorem15`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/Theorem15.lean#L52) |
-| [Definition 1.6](docs/knowledge/paper/01.md#L43) · The associated group in simply laced type and type $G_2$ | [`isAssociatedSplitLinearGroup_iff_of_retained`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean#L171) |
+| [Definition 1.6](docs/knowledge/paper/01.md#L43) · The associated group in simply laced type and type $`G_2`$ | [`isAssociatedSplitLinearGroup_iff_of_retained`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean#L171) |
 | [Definition 1.7](docs/knowledge/paper/01.md#L51) · The associated group in the dual realization | [`isAssociatedSplitLinearGroup_iff_of_dual`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedSplitLinearGroup.lean#L184) |
 
 ## Section 2
@@ -30,7 +30,7 @@ The reference revision `c3863ce916cae85f3bc6f228628ff3afd87627e1` is preserved i
 | [Lemma 3.5](docs/knowledge/paper/03.md#L5) · The normalized identification of roots and coroots | [`associatedDualScaling_root`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean#L227)<br>[`associatedScaling`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean#L207)<br>[`associatedDualScaling`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AssociatedRootDatum.lean#L214) |
 | [Lemma 3.8](docs/knowledge/paper/03.md#L15) · The image of the centre modulo two | [`exists_original_compact_cartan_lattice_center`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanLatticeCenter.lean#L159) |
 | [Lemma 3.10](docs/knowledge/paper/03.md#L34) · A torus commutator formula | [`exists_original_cartan_commutator_eq_realHilbertSymbol`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalCartanCommutator.lean#L114) |
-| [Lemma 3.12](docs/knowledge/paper/03.md#L44) · The centre in simply laced type and type $G_2$ | [`original_splitCartan_centers_of_simplyLaced_or_G2`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSplitCartanCenters.lean#L237) |
+| [Lemma 3.12](docs/knowledge/paper/03.md#L44) · The centre in simply laced type and type $`G_2`$ | [`original_splitCartan_centers_of_simplyLaced_or_G2`](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/OriginalSplitCartanCenters.lean#L237) |
 
 ## Section 4
 

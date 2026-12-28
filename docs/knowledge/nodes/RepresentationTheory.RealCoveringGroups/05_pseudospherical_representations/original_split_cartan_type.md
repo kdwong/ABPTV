@@ -24,23 +24,23 @@ verification:
 
 # Cartan type for splitting Cartans negated by the involution
 
-**Proposition.** Let $G$ be a smooth geometrically connected affine
+**Proposition.** Let $`G`$ be a smooth geometrically connected affine
 real algebraic group whose real Lie algebra has nondegenerate Killing
-form. Let $\theta$ be induced on real points by an algebraic
-involution of $G$ defining a compact real form. Suppose that
-$\mathfrak a$ and $\mathfrak b$ are splitting Cartan subalgebras of
-the real Lie algebra on which $d\theta$ acts by minus the identity.
-If a base for $\mathfrak a$ has Cartan type $t$, then a base for
-$\mathfrak b$ has Cartan type $t$.
+form. Let $`\theta`$ be induced on real points by an algebraic
+involution of $`G`$ defining a compact real form. Suppose that
+$`\mathfrak a`$ and $`\mathfrak b`$ are splitting Cartan subalgebras of
+the real Lie algebra on which $`d\theta`$ acts by minus the identity.
+If a base for $`\mathfrak a`$ has Cartan type $`t`$, then a base for
+$`\mathfrak b`$ has Cartan type $`t`$.
 
 **Proof.** The compact real form gives a faithful matrix
 representation in which the involution acts by inverse transpose.
 The two Cartan subalgebras are abelian by nondegeneracy of the
 Killing form. The compact conjugacy theorem gives an element of the
 identity component of the fixed subgroup whose adjoint action
-carries $\mathfrak a$ to $\mathfrak b$. The corresponding Lie
+carries $`\mathfrak a`$ to $`\mathfrak b`$. The corresponding Lie
 equivalence transports the root pairing, the chosen base, and the
-Cartan matrix. $\square$
+Cartan matrix. $`\square`$
 
 **Corollary.** Under the original Section 5 hypotheses, the splitting
 Cartans negated by the original involution have a common valid Dynkin
@@ -51,4 +51,4 @@ supplies one such Cartan. Its root system is irreducible because the
 original real Lie algebra is simple. The root system has a base and the
 classification assigns that base a valid Dynkin type. The proposition
 transports the base and its type to every splitting Cartan negated by
-the involution. $\square$
+the involution. $`\square`$

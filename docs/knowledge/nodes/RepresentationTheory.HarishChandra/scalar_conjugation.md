@@ -23,6 +23,6 @@ verification:
 
 # Trace of a matrix with noncommuting entries under scalar conjugation
 
-**Lemma.** Let $R$ be an associative unital complex algebra, $D$ a square matrix over $R$, and $U,V$ complex matrices of the same size with $UV=VU=1$. Regard complex entries as central elements of $R$. Then $\operatorname{tr}(UD)=\operatorname{tr}(DU)$. If a ring endomorphism $\varphi$ of $R$ satisfies $\varphi(D)=UDV$ entry by entry, then $\varphi(\operatorname{tr}(D^n))=\operatorname{tr}(D^n)$ for every $n\ge0$.
+**Lemma.** Let $`R`$ be an associative unital complex algebra, $`D`$ a square matrix over $`R`$, and $`U,V`$ complex matrices of the same size with $`UV=VU=1`$. Regard complex entries as central elements of $`R`$. Then $`\mathrm{tr}(UD)=\mathrm{tr}(DU)`$. If a ring endomorphism $`\varphi`$ of $`R`$ satisfies $`\varphi(D)=UDV`$ entry by entry, then $`\varphi(\mathrm{tr}(D^n))=\mathrm{tr}(D^n)`$ for every $`n\ge0`$.
 
-**Proof.** In the double sum for the first trace, interchange the summation indices and commute the scalar entries past the entries of $D$. Matrix multiplication is respected by entrywise application of $\varphi$. Thus $\varphi(D^n)=UD^nV$ by induction on $n$, and cycling the scalar matrix $U$ gives the second assertion. $\square$
+**Proof.** In the double sum for the first trace, interchange the summation indices and commute the scalar entries past the entries of $`D`$. Matrix multiplication is respected by entrywise application of $`\varphi`$. Thus $`\varphi(D^n)=UD^nV`$ by induction on $`n`$, and cycling the scalar matrix $`U`$ gives the second assertion. $`\square`$

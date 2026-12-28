@@ -40,4 +40,4 @@ spans the entire morphism space at the two ends.
 the opposite chamber. Apply the factorization theorem in
 several variables. Its long operator is nonzero by the
 conclusion for the full interval. Apply compact comparison
-at the endpoints. $\square$
+at the endpoints. $`\square`$

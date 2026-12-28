@@ -23,6 +23,6 @@ verification:
 
 # Finite generators for the joint action
 
-**Lemma.** Let $V$ be a $(\mathfrak g,K)$-module which is finitely generated over $U(\mathfrak g)$. Every $v\in V$ belongs to a finite set $F$ for which the vectors $w u$, $u\in F$, $w$ a word in $K$ and $\mathfrak g$, span $V$ over $\mathbb C$.
+**Lemma.** Let $`V`$ be a $`(\mathfrak g,K)`$-module which is finitely generated over $`U(\mathfrak g)`$. Every $`v\in V`$ belongs to a finite set $`F`$ for which the vectors $`w u`$, $`u\in F`$, $`w`$ a word in $`K`$ and $`\mathfrak g`$, span $`V`$ over $`\mathbb C`$.
 
-**Proof.** Adjoin $v$ to a finite set of generators over $U(\mathfrak g)$. The indicated complex span contains these generators and is stable under $\mathfrak g$, hence under the whole enveloping algebra. $\square$
+**Proof.** Adjoin $`v`$ to a finite set of generators over $`U(\mathfrak g)`$. The indicated complex span contains these generators and is stable under $`\mathfrak g`$, hence under the whole enveloping algebra. $`\square`$

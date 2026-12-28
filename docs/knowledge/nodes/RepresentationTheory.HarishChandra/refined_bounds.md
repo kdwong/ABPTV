@@ -26,6 +26,6 @@ verification:
 
 # Ordinary bounds from scalarity of covariant traces
 
-**Theorem.** Let $V$ be an admissible algebraic module for a reductive Harish-Chandra pair. Assume an infinitesimal Iwasawa decomposition with a regular refinement of its integral grading. If all positive trace powers of covariant matrices act by scalars, then the real parts of all ordinary exponents of all submodules of $V$ are uniformly bounded.
+**Theorem.** Let $`V`$ be an admissible algebraic module for a reductive Harish-Chandra pair. Assume an infinitesimal Iwasawa decomposition with a regular refinement of its integral grading. If all positive trace powers of covariant matrices act by scalars, then the real parts of all ordinary exponents of all submodules of $`V`$ are uniformly bounded.
 
-**Proof.** The centralizer of the refining element acts by commuting semisimple adjoint operators, so it has a joint eigenbasis on $\mathfrak g$. Adjoin to the corresponding derived matrix a diagonal block for the finite compact-stable spanning set of the centre. The result satisfies the trace, spanning and commutation hypotheses of the theorem on bounds by traces. $\square$
+**Proof.** The centralizer of the refining element acts by commuting semisimple adjoint operators, so it has a joint eigenbasis on $`\mathfrak g`$. Adjoin to the corresponding derived matrix a diagonal block for the finite compact-stable spanning set of the centre. The result satisfies the trace, spanning and commutation hypotheses of the theorem on bounds by traces. $`\square`$

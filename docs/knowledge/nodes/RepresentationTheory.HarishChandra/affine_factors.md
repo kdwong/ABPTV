@@ -22,4 +22,4 @@ verification:
 
 # Products of affine factors with multiplicities
 
-**Definition.** For complex scalars $a_i,b_i$ indexed by $I$ and a finite list $L$ in $I$, write $P_L(z,X)=\prod_{i\in L}(X-(a_i+zb_i))$. Products are taken with repetitions. The empty list gives the constant polynomial one.
+**Definition.** For complex scalars $`a_i,b_i`$ indexed by $`I`$ and a finite list $`L`$ in $`I`$, write $`P_L(z,X)=\prod_{i\in L}(X-(a_i+zb_i))`$. Products are taken with repetitions. The empty list gives the constant polynomial one.

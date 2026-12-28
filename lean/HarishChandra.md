@@ -44,40 +44,40 @@ specifies the revisions of the dependencies.
 
 ## Definitions
 
-**Harish-Chandra pair.** Let $K$ be a complex reductive algebraic group,
-possibly disconnected. Put $A=\mathbb C[K]$ and $\mathfrak k=\operatorname{Lie}(K)$.
+**Harish-Chandra pair.** Let $`K`$ be a complex reductive algebraic group,
+possibly disconnected. Put $`A=\mathbb C[K]`$ and $`\mathfrak k=\mathrm{Lie}(K)`$.
 A [pair](LanglandsLean/RepresentationTheory/HarishChandra/Modules/HarishChandraModules.lean)
-$P=(\mathfrak g,K,\iota,\operatorname{Ad})$ consists of a finite-dimensional
-complex Lie algebra $\mathfrak g$, a Lie algebra embedding
-$\iota:\mathfrak k\hookrightarrow\mathfrak g$ and a rational action of $K$
-by Lie algebra automorphisms of $\mathfrak g$. The map $\iota$ is
-$K$-equivariant for the adjoint action on $\mathfrak k$, and
-$d\operatorname{Ad}(Y)X=[\iota(Y),X]$ for all $Y\in\mathfrak k$ and
-$X\in\mathfrak g$. Reductivity is expressed by complete reducibility of
+$`P=(\mathfrak g,K,\iota,\mathrm{Ad})`$ consists of a finite-dimensional
+complex Lie algebra $`\mathfrak g`$, a Lie algebra embedding
+$`\iota:\mathfrak k\hookrightarrow\mathfrak g`$ and a rational action of $`K`$
+by Lie algebra automorphisms of $`\mathfrak g`$. The map $`\iota`$ is
+$`K`$-equivariant for the adjoint action on $`\mathfrak k`$, and
+$`d\mathrm{Ad}(Y)X=[\iota(Y),X]`$ for all $`Y\in\mathfrak k`$ and
+$`X\in\mathfrak g`$. Reductivity is expressed by complete reducibility of
 finite-dimensional rational representations.
 
-**Algebraic module.** A $K$-action is rational when each vector belongs to
+**Algebraic module.** A $`K`$-action is rational when each vector belongs to
 a finite-dimensional invariant subspace and every matrix coefficient is
-regular. For its right coaction $\delta:V\to V\otimes A$, the differential
-is $d\rho(Y)=(1_V\otimes Y)\delta$, where $Y$ acts as a derivation at the
-counit. A module for $P$ consists of a complex vector space $V$, a rational
-action $\rho$ of $K$ and a complex Lie action $\sigma$ of $\mathfrak g$ with
+regular. For its right coaction $`\delta:V\to V\otimes A`$, the differential
+is $`d\rho(Y)=(1_V\otimes Y)\delta`$, where $`Y`$ acts as a derivation at the
+counit. A module for $`P`$ consists of a complex vector space $`V`$, a rational
+action $`\rho`$ of $`K`$ and a complex Lie action $`\sigma`$ of $`\mathfrak g`$ with
 
 $$
-\rho(k)\sigma(X)v=\sigma(\operatorname{Ad}(k)X)\rho(k)v,\qquad
+\rho(k)\sigma(X)v=\sigma(\mathrm{Ad}(k)X)\rho(k)v,\qquad
 d\rho(Y)v=\sigma(\iota(Y))v
 $$
 
-for all $k\in K$, $X\in\mathfrak g$, $Y\in\mathfrak k$ and $v\in V$.
-This is `IsGKModule P ρ σ`. The object determined by a proof $h$ of
+for all $`k\in K`$, $`X\in\mathfrak g`$, $`Y\in\mathfrak k`$ and $`v\in V`$.
+This is `IsGKModule P ρ σ`. The object determined by a proof $`h`$ of
 these conditions is `ofActions h` in `GK P`.
 
-**Harish-Chandra module.** Let $U(\mathfrak g)$ denote the universal
-enveloping algebra. A module for $P$ is admissible if
-$\operatorname{Hom}_K(\tau,V)$ is finite dimensional for every irreducible
-finite-dimensional rational $K$-module $\tau$. A Harish-Chandra module
-is an admissible module finitely generated over $U(\mathfrak g)$.
-This is `IsHarishChandraModule P ρ σ`. For a proof $h$ of these
+**Harish-Chandra module.** Let $`U(\mathfrak g)`$ denote the universal
+enveloping algebra. A module for $`P`$ is admissible if
+$`\mathrm{Hom}_K(\tau,V)`$ is finite dimensional for every irreducible
+finite-dimensional rational $`K`$-module $`\tau`$. A Harish-Chandra module
+is an admissible module finitely generated over $`U(\mathfrak g)`$.
+This is `IsHarishChandraModule P ρ σ`. For a proof $`h`$ of these
 conditions, `ofHarishChandra h` is the corresponding object in `HC P`.
 
 ## Results and proofs
@@ -89,18 +89,18 @@ conditions, `ofHarishChandra h` is the corresponding object in `HC P`.
 | The abelian category of all algebraic modules | [`GK.underlying`, `GK.nullspaceIsKernel`, `GK.quotientRangeIsCokernel`](LanglandsLean/RepresentationTheory/HarishChandra/Modules/Exact.lean) | [Kernels and cokernels](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/pair_category.md) |
 | Arbitrary small direct sums | [`HasCoproducts (GK P)`](LanglandsLean/RepresentationTheory/HarishChandra/Modules/Category.lean) | [Coproducts](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/pair_category.md) |
 | Diagonal tensor products | [`diagonal_tmul`, `tensor`](LanglandsLean/RepresentationTheory/HarishChandra/TensorProducts/Tensor.lean) | [Tensor products](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/tensor_dual.md) |
-| The $K$-finite part of the algebraic dual | [`rational_dual`](LanglandsLean/RepresentationTheory/HarishChandra/Duality/FinitePart.lean), [`dual_stable`, `contragredient`](LanglandsLean/RepresentationTheory/HarishChandra/Duality/Contragredient.lean) | [Contragredients](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/tensor_dual.md) |
-| Isotypic direct sum for the whole group $K$ | [`isotypic_decomposition`, `finite_component`](LanglandsLean/RepresentationTheory/HarishChandra/KTypes/Isotypic.lean) | [Isotypic components](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/isotypic.md) |
-| Compatibility with $U(\mathfrak g)$ | [`Hom.enveloping`, `enveloping_covariance`](LanglandsLean/RepresentationTheory/HarishChandra/Modules/Hom.lean), [`intertwines_of_generators`](LanglandsLean/RepresentationTheory/HarishChandra/EnvelopingAlgebras/Enveloping.lean) | [Enveloping algebra](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/pair_category.md) |
-| Rational modules and right $A$-comodules in arbitrary dimension | [`coactionOf`, `evaluation`, `comoduleEquivalence`](LanglandsLean/RepresentationTheory/HarishChandra/RationalRepresentations/Comodules.lean), [`comoduleHomEquiv`](LanglandsLean/RepresentationTheory/HarishChandra/RationalRepresentations/RationalRestriction.lean) | [Equivalence of categories](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/rational_comodules.md) |
+| The $`K`$-finite part of the algebraic dual | [`rational_dual`](LanglandsLean/RepresentationTheory/HarishChandra/Duality/FinitePart.lean), [`dual_stable`, `contragredient`](LanglandsLean/RepresentationTheory/HarishChandra/Duality/Contragredient.lean) | [Contragredients](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/tensor_dual.md) |
+| Isotypic direct sum for the whole group $`K`$ | [`isotypic_decomposition`, `finite_component`](LanglandsLean/RepresentationTheory/HarishChandra/KTypes/Isotypic.lean) | [Isotypic components](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/isotypic.md) |
+| Compatibility with $`U(\mathfrak g)`$ | [`Hom.enveloping`, `enveloping_covariance`](LanglandsLean/RepresentationTheory/HarishChandra/Modules/Hom.lean), [`intertwines_of_generators`](LanglandsLean/RepresentationTheory/HarishChandra/EnvelopingAlgebras/Enveloping.lean) | [Enveloping algebra](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/pair_category.md) |
+| Rational modules and right $`A`$-comodules in arbitrary dimension | [`coactionOf`, `evaluation`, `comoduleEquivalence`](LanglandsLean/RepresentationTheory/HarishChandra/RationalRepresentations/Comodules.lean), [`comoduleHomEquiv`](LanglandsLean/RepresentationTheory/HarishChandra/RationalRepresentations/RationalRestriction.lean) | [Equivalence of categories](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/rational_comodules.md) |
 | The Serre subcategory of Harish-Chandra modules | [`enveloping_noetherian`](LanglandsLean/RepresentationTheory/HarishChandra/EnvelopingAlgebras/Noetherian.lean), [`harishChandra_iff_of_shortExact`, `joint_isomorphic_iff`](LanglandsLean/RepresentationTheory/HarishChandra/Modules/Serre.lean) | [Subobjects, quotients and extensions](../docs/knowledge/nodes/RepresentationTheory.HarishChandra/serre.md) |
 
 **Remark.** Direct sums, tensor products and contragredients above are
 constructions in the category of all algebraic modules. The Serre property
 concerns a short exact sequence of such modules. The middle term is a
 Harish-Chandra module if and only if both end terms are Harish-Chandra
-modules. The isotypic decomposition is a decomposition as a $K$-module.
-The action of $\mathfrak g$ need not preserve its summands.
+modules. The isotypic decomposition is a decomposition as a $`K`$-module.
+The action of $`\mathfrak g`$ need not preserve its summands.
 
 ## Application to simple quotients
 
@@ -122,8 +122,8 @@ For the results on standard intertwining operators, import
 import LanglandsLean.RepresentationTheory.HarishChandra.StandardModules.StandardOperators
 ```
 
-For a real parabolic subgroup $P=MAN$ let $E$ be an irreducible
-tempered module of $M$ and take $\operatorname{Re}\nu$ strictly
+For a real parabolic subgroup $`P=MAN`$ let $`E`$ be an irreducible
+tempered module of $`M`$ and take $`\mathrm{Re}\nu`$ strictly
 positive on the coroots in the nilradical. The inducing module
 may have arbitrary compact types. See [Standard intertwining
 operators](StandardModules.md) for the hypotheses on the groups,

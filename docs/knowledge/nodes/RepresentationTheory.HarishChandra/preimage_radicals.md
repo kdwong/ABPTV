@@ -22,6 +22,6 @@ verification:
 
 # Nilradicals in an inverse image of a parabolic
 
-**Lemma.** In a commutative square of Lie algebra maps $rc=ys$ with $c,y$ injective, suppose $\operatorname{im}c=r^{-1}(\operatorname{im}y)$ and $rt=1$. For any further projection $z$ on the codomain of $s$ there is a vector space isomorphism $\ker r\oplus\ker z\to\ker(zs)$ carrying $(u,v)$ to the unique preimage of $u+t(yv)$ under $c$.
+**Lemma.** In a commutative square of Lie algebra maps $`rc=ys`$ with $`c,y`$ injective, suppose $`\mathrm{im}c=r^{-1}(\mathrm{im}y)`$ and $`rt=1`$. For any further projection $`z`$ on the codomain of $`s`$ there is a vector space isomorphism $`\ker r\oplus\ker z\to\ker(zs)`$ carrying $`(u,v)`$ to the unique preimage of $`u+t(yv)`$ under $`c`$.
 
-**Proof.** The inverse image assumption gives the required vector $X$ and $ysX=rcX=yv$ gives $sX=v$. The map $X\mapsto(cX-t(ysX),sX)$ is a linear inverse. $\square$
+**Proof.** The inverse image assumption gives the required vector $`X`$ and $`ysX=rcX=yv`$ gives $`sX=v`$. The map $`X\mapsto(cX-t(ysX),sX)`$ is a linear inverse. $`\square`$

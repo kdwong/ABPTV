@@ -4,7 +4,7 @@
 
 The root-rotation constructions and their comparisons are proved under their
 stated hypotheses. The highest-weight characterization in Lemma 4.18 is also proved,
-including constituent independence and half-integrality. Lemmas 4.19 and 4.20 are proved in the algebraic $(\mathfrak g,K)$-module category, including the comparisons for every prescribed compatible Cartan map. The links below lead to their full statements and current proof status.
+including constituent independence and half-integrality. Lemmas 4.19 and 4.20 are proved in the algebraic $`(\mathfrak g,K)`$-module category, including the comparisons for every prescribed compatible Cartan map. The links below lead to their full statements and current proof status.
 
 ## Compact types and principal series
 

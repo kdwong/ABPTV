@@ -25,16 +25,16 @@ verification:
 
 # The named symplectic comparison for the original group
 
-**Proposition.** Let $G$ and its covering group satisfy the original
+**Proposition.** Let $`G`$ and its covering group satisfy the original
 Section 5 hypotheses. Suppose the splitting Cartan subalgebras negated
-by the original involution have type $C_r$, with $r>0$. Then $G(\mathbb R)$ is
-isomorphic as a topological group to $\operatorname{Sp}(2r,\mathbb R)$.
+by the original involution have type $`C_r`$, with $`r>0`$. Then $`G(\mathbb R)`$ is
+isomorphic as a topological group to $`\mathrm{Sp}(2r,\mathbb R)`$.
 
 **Proof.** The split torus compatible with the given Borel and
 involution supplies the splitting Cartan, the algebraic root
 characters with their adjoint weight vectors, and the algebraic
-coroot cocharacters. The standard type $C_r$ Cartan matrix has
+coroot cocharacters. The standard type $`C_r`$ Cartan matrix has
 determinant two, so the determinant bound gives
-$|Z(G(\mathbb C))|\le2$. The étale isogeny to the standard symplectic
+$`|Z(G(\mathbb C))|\le2`$. The étale isogeny to the standard symplectic
 group is therefore an isomorphism. Passing to real points gives the
-assertion. $\square$
+assertion. $`\square`$

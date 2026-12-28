@@ -49,9 +49,9 @@ Let R be a finite reduced crystallographic real root system, with chosen simple 
 
 The subgroup is Mathlib's subgroup closure of the two actual reflections. The sign representation is the determinant character of the real reflection representation, extended to complex scalars. Containment means an injective complex-linear intertwining map from this one-dimensional representation to the restricted representation. The six long roots of each Mathlib EmbeddedG2 are beta, 3 alpha + beta, 3 alpha + 2 beta and their negatives. Adjacency means independent nonorthogonal roots.
 
-**Lemma.** The sign representation occurs in the restriction to a reflection pair if and only if the two reflections have a common nonzero $(-1)$-eigenvector. In particular, every subrepresentation of a petite Weyl representation is petite.
+**Lemma.** The sign representation occurs in the restriction to a reflection pair if and only if the two reflections have a common nonzero $`(-1)`$-eigenvector. In particular, every subrepresentation of a petite Weyl representation is petite.
 
-**Proof.** A root reflection acts by $-1$ on the root line and by the identity on the quotient by that line. Its determinant is therefore $-1$. If sign embeds, the image of $1$ is a common nonzero $(-1)$-eigenvector. Conversely, such a vector spans a line on which both generators act by the determinant character. They generate the subgroup, so the line affords sign. An injective intertwining map carries any such vector to another common nonzero $(-1)$-eigenvector. $\square$
+**Proof.** A root reflection acts by $`-1`$ on the root line and by the identity on the quotient by that line. Its determinant is therefore $`-1`$. If sign embeds, the image of $`1`$ is a common nonzero $`(-1)`$-eigenvector. Conversely, such a vector spans a line on which both generators act by the determinant character. They generate the subgroup, so the line affords sign. An injective intertwining map carries any such vector to another common nonzero $`(-1)`$-eigenvector. $`\square`$
 
 The [[node:unitary_shimura.petite_classical_classification|classical classification of irreducible petite Weyl representations]] is proved separately. The [[node:unitary_shimura.petite_weyl_constituents|classical petite-constituent collection]] also concerns the occurrence of Weyl representations in compact multiplicity spaces.
 
@@ -62,4 +62,4 @@ adjacency, since it preserves linear independence and root-coroot
 pairings. It conjugates the corresponding reflection pairs
 simultaneously. Conjugation preserves the existence of a common
 nonzero negative eigenvector. The condition for long roots in each
-embedded $G_2$ subsystem is independent of the base. $\square$
+embedded $`G_2`$ subsystem is independent of the base. $`\square`$

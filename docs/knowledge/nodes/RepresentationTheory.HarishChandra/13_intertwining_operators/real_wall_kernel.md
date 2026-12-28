@@ -25,10 +25,12 @@ verification:
 
 # The complex wall equation from the real kernel
 
-**Lemma.** Let $J:U\to\mathfrak m$ and $\lambda:U\to\mathbb R$ be real linear. Suppose $\lambda(u)=1$ and $nJ(\ker\lambda)\subseteq\mathfrak z(\mathfrak l)$. For every $z\in \mathbb C\otimes_{\mathbb R}U$ one has
+**Lemma.** Let $`J:U\to\mathfrak m`$ and $`\lambda:U\to\mathbb R`$ be real linear. Suppose $`\lambda(u)=1`$ and $`nJ(\ker\lambda)\subseteq\mathfrak z(\mathfrak l)`$. For every $`z\in \mathbb C\otimes_{\mathbb R}U`$ one has
+
 $$
  nJ_{\mathbb C}(z)-\lambda_{\mathbb C}(z)nJ(u)\in\mathfrak z(\mathfrak l).
 $$
-If $\theta nJ=-nJ$, then $\theta nJ_{\mathbb C}=-nJ_{\mathbb C}$.
 
-**Proof.** For $y\in U$ apply centrality to $y-\lambda(y)u$. Both assertions extend by complex linearity. $\square$
+If $`\theta nJ=-nJ`$, then $`\theta nJ_{\mathbb C}=-nJ_{\mathbb C}`$.
+
+**Proof.** For $`y\in U`$ apply centrality to $`y-\lambda(y)u`$. Both assertions extend by complex linearity. $`\square`$

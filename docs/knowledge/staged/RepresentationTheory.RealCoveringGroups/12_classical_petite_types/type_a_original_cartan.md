@@ -64,39 +64,39 @@ verification:
 
 # The original split Cartan in trace-zero coordinates
 
-Write $\mathfrak{sl}_r(\mathbb R)$ for the trace-zero real matrix Lie
-algebra and $\mathfrak d$ for its diagonal subalgebra.
+Write $`\mathfrak{sl}_r(\mathbb R)`$ for the trace-zero real matrix Lie
+algebra and $`\mathfrak d`$ for its diagonal subalgebra.
 
-**Lemma.** The adjoint action of $\mathfrak d$ on
-$\mathfrak{sl}_r(\mathbb R)$ is triangularizable over $\mathbb R$.
+**Lemma.** The adjoint action of $`\mathfrak d`$ on
+$`\mathfrak{sl}_r(\mathbb R)`$ is triangularizable over $`\mathbb R`$.
 
-**Proof.** If $H=\operatorname{diag}(h_1,\ldots,h_r)$, then
-$[H,E_{ij}]=(h_i-h_j)E_{ij}$. The elementary matrices form an
+**Proof.** If $`H=\mathrm{diag}(h_1,\ldots,h_r)`$, then
+$`[H,E_{ij}]=(h_i-h_j)E_{ij}`$. The elementary matrices form an
 eigenbasis in the full matrix algebra. The trace-zero subspace is
 stable because the trace of every commutator is zero. Restriction
-to this subspace preserves triangularizability. $\square$
+to this subspace preserves triangularizability. $`\square`$
 
-**Lemma.** In dimension $n+1$, the differences of successive
+**Lemma.** In dimension $`n+1`$, the differences of successive
 diagonal entries give an ordered base of the root system of
-$\mathfrak d$.
+$`\mathfrak d`$.
 
-**Proof.** For each $i$ from $1$ to $n$, take the trace-zero
+**Proof.** For each $`i`$ from $`1`$ to $`n`$, take the trace-zero
 diagonal matrix with diagonal vector equal to the characteristic
-function of the first $i$ positions minus its mean. The $j$th
-adjacent difference on this matrix is $\delta_{ij}$. Hence the
+function of the first $`i`$ positions minus its mean. The $`j`$th
+adjacent difference on this matrix is $`\delta_{ij}`$. Hence the
 adjacent roots are linearly independent. Every root is a difference
 of two diagonal entries. Such a difference or its negative is a
 sum of consecutive adjacent roots, so the adjacent roots form a
-base with the asserted indexing. $\square$
+base with the asserted indexing. $`\square`$
 
 **Lemma.** The coroot of the difference of the diagonal entries
-in distinct positions $p,q$ is $E_{pp}-E_{qq}$.
+in distinct positions $`p,q`$ is $`E_{pp}-E_{qq}`$.
 
-**Proof.** The two opposite root spaces contain $E_{pq}$ and
-$E_{qp}$ respectively, and their bracket is $E_{pp}-E_{qq}$.
+**Proof.** The two opposite root spaces contain $`E_{pq}`$ and
+$`E_{qp}`$ respectively, and their bracket is $`E_{pp}-E_{qq}`$.
 The root takes value two on this bracket. The characterization
 of the coroot as the unique element of its coroot space with
-root value two proves the claim. $\square$
+root value two proves the claim. $`\square`$
 
 **Corollary.** In the specified order, the Cartan matrix of these
 simple roots has diagonal entries two, entries minus one for
@@ -106,7 +106,7 @@ neighboring indices, and entries zero otherwise.
 entries on the diagonal coroot for the other index. The two
 positions agree on the diagonal and are disjoint for indices
 whose distance exceeds one. Neighboring indices have one
-position in common, which contributes minus one. $\square$
+position in common, which contributes minus one. $`\square`$
 
 **Proposition.** The Weyl group identification that sends each
 adjacent transposition to the corresponding simple reflection
@@ -122,7 +122,7 @@ The coroot formula for the difference of any two coordinates
 gives the transposition of those functionals. All roots are
 differences of these functionals, and the Weyl action on their
 span is faithful. The two Weyl group elements therefore agree.
-$\square$
+$`\square`$
 
 **Corollary.** Either orientation of a standard compact
 coordinate-plane rotation has the prescribed reflection class
@@ -131,7 +131,7 @@ at a quarter turn.
 **Proof.** Reversing the parameter inverts the quarter turn in
 the compact group. In the Weyl quotient the standard quarter
 turn represents the coordinate transposition, which equals
-its inverse. $\square$
+its inverse. $`\square`$
 
 **Proposition.** Suppose the projected compact root curves have
 the matrix exponentials of the prescribed original normalized
@@ -146,10 +146,10 @@ orientation. Reversing the corresponding tangent vectors preserves
 both spherical petite assertions. Each projected quarter turn
 represents the transposition of its two coordinates. The Weyl
 identification for the ordered simple roots sends this
-transposition to the prescribed root reflection. $\square$
+transposition to the prescribed root reflection. $`\square`$
 
 **Theorem.** For an original split linear group with Lie algebra
-$\mathfrak{sl}_{n+2}(\mathbb R)$, the two petite assertions of
+$`\mathfrak{sl}_{n+2}(\mathbb R)`$, the two petite assertions of
 [Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3) hold with the original reflection representatives.
 
 **Proof.** Lift the generator of each prescribed rotation to the
@@ -165,89 +165,89 @@ representative. The compact component comparison gives the
 classification on the full original compact subgroup. Finally,
 twisting by the extension of the prescribed pseudospherical
 character preserves the level condition and identifies the entire
-multiplicity representations. $\square$
+multiplicity representations. $`\square`$
 
-**Proposition.** Let $G$ be a smooth geometrically connected affine
-real algebraic group with a prescribed Cartan involution $\theta$
+**Proposition.** Let $`G`$ be a smooth geometrically connected affine
+real algebraic group with a prescribed Cartan involution $`\theta`$
 whose real form is compact. Suppose the real Lie algebra
-$\mathfrak g$ of $G$ is isomorphic to $\mathfrak{sl}_r(\mathbb R)$.
-Let $\mathfrak a$ be an abelian real splitting Cartan in $\mathfrak g$
-on which $d\theta$ acts by minus the identity. There exists a real
-Lie algebra isomorphism $d:\mathfrak g\to\mathfrak{sl}_r(\mathbb R)$
-such that $d(\mathfrak a)=\mathfrak d$ and
-$d(d\theta(X))=-d(X)^{\mathsf T}$ for every $X$.
+$`\mathfrak g`$ of $`G`$ is isomorphic to $`\mathfrak{sl}_r(\mathbb R)`$.
+Let $`\mathfrak a`$ be an abelian real splitting Cartan in $`\mathfrak g`$
+on which $`d\theta`$ acts by minus the identity. There exists a real
+Lie algebra isomorphism $`d:\mathfrak g\to\mathfrak{sl}_r(\mathbb R)`$
+such that $`d(\mathfrak a)=\mathfrak d`$ and
+$`d(d\theta(X))=-d(X)^{\mathsf T}`$ for every $`X`$.
 
 **Proof.** Negative transpose is an involutive Lie automorphism
 of the trace-zero matrices and is minus the identity on
-$\mathfrak d$. Faithful matrix inclusion gives positivity of the
+$`\mathfrak d`$. Faithful matrix inclusion gives positivity of the
 Cartan form on the derived Lie algebra. The preceding lemma and
-the Cartan property of $\mathfrak d$ give the hypotheses of the
+the Cartan property of $`\mathfrak d`$ give the hypotheses of the
 simultaneous Cartan comparison. Invert the resulting equivalence
-from $\mathfrak{sl}_r(\mathbb R)$ to $\mathfrak g$. $\square$
+from $`\mathfrak{sl}_r(\mathbb R)`$ to $`\mathfrak g`$. $`\square`$
 
-**Lemma.** If $r\geq2$, then $\operatorname{SL}_r(\mathbb R)$
+**Lemma.** If $`r\geq2`$, then $`\mathrm{SL}_r(\mathbb R)`$
 is connected in the topology inherited from the matrix algebra.
 
-**Proof.** For $i\ne j$, put $T_{ij}(t)=1+tE_{ij}$.
-The curve $t\mapsto T_{ij}(t)$ is continuous and
-$T_{ij}(0)=1$. Hence every transvection belongs to the identity
-component. For $c\ne0$, the diagonal matrix with entries $c,c^{-1}$
-in positions $i,j$ and $1$ elsewhere is
-$T_{ij}(c-1)T_{ji}(1)T_{ij}(c^{-1}-1)T_{ji}(-c)$.
+**Proof.** For $`i\ne j`$, put $`T_{ij}(t)=1+tE_{ij}`$.
+The curve $`t\mapsto T_{ij}(t)`$ is continuous and
+$`T_{ij}(0)=1`$. Hence every transvection belongs to the identity
+component. For $`c\ne0`$, the diagonal matrix with entries $`c,c^{-1}`$
+in positions $`i,j`$ and $`1`$ elsewhere is
+$`T_{ij}(c-1)T_{ji}(1)T_{ij}(c^{-1}-1)T_{ji}(-c)`$.
 The transvection decomposition generates the special linear group
 from these matrices. The identity component is a subgroup, so it
-is the whole group. $\square$
+is the whole group. $`\square`$
 
-**Proposition.** Let $H$ be a connected finite-dimensional real
-Lie group, let $r\geq2$, and let
-$d:\operatorname{Lie}(H)\to\mathfrak{sl}_r(\mathbb R)$ be a
-Lie algebra isomorphism. The connected graph integrating $d$
+**Proposition.** Let $`H`$ be a connected finite-dimensional real
+Lie group, let $`r\geq2`$, and let
+$`d:\mathrm{Lie}(H)\to\mathfrak{sl}_r(\mathbb R)`$ be a
+Lie algebra isomorphism. The connected graph integrating $`d`$
 using the cofactor Lie charts has covering projections
-$p$ to $H$ and $F$ to $\operatorname{SL}_r(\mathbb R)$.
-The kernel of $p$ is finite and central. On the Lie algebra
-of the graph one has $F(\exp X)=\exp(d(dp(X)))$ in the matrix
+$`p`$ to $`H`$ and $`F`$ to $`\mathrm{SL}_r(\mathbb R)`$.
+The kernel of $`p`$ is finite and central. On the Lie algebra
+of the graph one has $`F(\exp X)=\exp(d(dp(X)))`$ in the matrix
 algebra.
 
 **Proof.** The cofactor differential identifies the Lie algebra
 of the target with the trace-zero matrices. The connected graph
-covering theorem applies to the composite of $d$ with the inverse
+covering theorem applies to the composite of $`d`$ with the inverse
 of that identification. The two projections jointly distinguish
-points. Therefore $F$ embeds $\ker p$ into the center of the
-special linear group, since $F$ is surjective and $\ker p$ is
+points. Therefore $`F`$ embeds $`\ker p`$ into the center of the
+special linear group, since $`F`$ is surjective and $`\ker p`$ is
 central. This center is finite because it identifies with the real
-$r$-th roots of unity. Naturality of the exponential, first under
-$F$ and then under matrix inclusion into the matrix units,
-gives the stated formula. $\square$
+$`r`$-th roots of unity. Naturality of the exponential, first under
+$`F`$ and then under matrix inclusion into the matrix units,
+gives the stated formula. $`\square`$
 
 **Corollary.** For the original group in the simultaneous Cartan
-comparison, assume $r\geq2$. There is a common graph with covering
+comparison, assume $`r\geq2`$. There is a common graph with covering
 projections to its real identity component and to the standard
-special linear group. For every $X\in\mathfrak g$, there is
+special linear group. For every $`X\in\mathfrak g`$, there is
 a generator on the graph whose exponential line projects to
-$t\mapsto\exp(tX)$ and $t\mapsto\exp(t d(X))$ respectively.
+$`t\mapsto\exp(tX)`$ and $`t\mapsto\exp(t d(X))`$ respectively.
 
 **Proof.** The real identity component is open, and its inclusion
 induces an isomorphism on Lie algebras. Compose that isomorphism
-with $d$ before applying the graph proposition. The source covering
-has invertible differential, so every $X$ lifts. Naturality under
+with $`d`$ before applying the graph proposition. The source covering
+has invertible differential, so every $`X`$ lifts. Naturality under
 the source projection followed by the original inclusion gives
 the first exponential formula. The proposition gives the second.
-$\square$
+$`\square`$
 
-**Proposition.** The centralizer of $\mathfrak d$ in
-$\operatorname{SL}_r(\mathbb R)$ is the determinant-one diagonal
+**Proposition.** The centralizer of $`\mathfrak d`$ in
+$`\mathrm{SL}_r(\mathbb R)`$ is the determinant-one diagonal
 subgroup. In the common graph, the inverse image of that subgroup
 equals the inverse image of the centralizer of the exponentials
-of $\mathfrak a$ in the original group.
+of $`\mathfrak a`$ in the original group.
 
-**Proof.** For $i\ne j$, a matrix commuting with $E_{ii}-E_{jj}$
-has its $(i,j)$ entry equal to zero. Conversely, two diagonal
+**Proof.** For $`i\ne j`$, a matrix commuting with $`E_{ii}-E_{jj}`$
+has its $`(i,j)`$ entry equal to zero. Conversely, two diagonal
 matrices commute. The covariance of the Lie differentials of the
 graph projections identifies the two pointwise adjoint stabilizers
-of the prescribed Lie Cartans. An element fixes $X$ under the
-adjoint action exactly when it commutes with $\exp(tX)$ for every
-$t\in\mathbb R$. This gives the asserted equality of inverse images.
-$\square$
+of the prescribed Lie Cartans. An element fixes $`X`$ under the
+adjoint action exactly when it commutes with $`\exp(tX)`$ for every
+$`t\in\mathbb R`$. This gives the asserted equality of inverse images.
+$`\square`$
 
 **Corollary.** If the original splitting Cartan is the Lie algebra
 of the given split maximal torus, the inverse images of the two
@@ -255,27 +255,27 @@ split Cartan subgroups on the graph are equal.
 
 **Proof.** The original split-torus centralizer theorem identifies
 the centralizer of the Cartan exponentials with the given split
-torus. Apply the preceding proposition. $\square$
+torus. Apply the preceding proposition. $`\square`$
 
-**Lemma.** Let $U\in\operatorname{SL}_r(\mathbb R)$ for $r\geq1$.
-If $\operatorname{Ad}(U)$ commutes with transpose on
-$\mathfrak{sl}_r(\mathbb R)$, then $U^{\mathsf T}U=1$.
+**Lemma.** Let $`U\in\mathrm{SL}_r(\mathbb R)`$ for $`r\geq1`$.
+If $`\mathrm{Ad}(U)`$ commutes with transpose on
+$`\mathfrak{sl}_r(\mathbb R)`$, then $`U^{\mathsf T}U=1`$.
 
 **Proof.** The commutation identity gives
-$U^{\mathsf T}U X^{\mathsf T}=X^{\mathsf T}U^{\mathsf T}U$
-for every trace-zero $X$. Applying this to off-diagonal matrix units
-shows that the Gram matrix $U^{\mathsf T}U$ is scalar. Its diagonal
+$`U^{\mathsf T}U X^{\mathsf T}=X^{\mathsf T}U^{\mathsf T}U`$
+for every trace-zero $`X`$. Applying this to off-diagonal matrix units
+shows that the Gram matrix $`U^{\mathsf T}U`$ is scalar. Its diagonal
 entries are nonnegative sums of squares and its determinant is one.
-Thus its scalar is the unique nonnegative real $r$-th root of one.
-$\square$
+Thus its scalar is the unique nonnegative real $`r`$-th root of one.
+$`\square`$
 
-**Proposition.** Let $p$ and $F$ be the projections of the common
-graph, and let $K$ be the fixed subgroup of the original Cartan
-involution. Write $K_0$ for its intersection with the original
-real identity component. Then $F(p^{-1}(K_0))$ is the special
+**Proposition.** Let $`p`$ and $`F`$ be the projections of the common
+graph, and let $`K`$ be the fixed subgroup of the original Cartan
+involution. Write $`K_0`$ for its intersection with the original
+real identity component. Then $`F(p^{-1}(K_0))`$ is the special
 orthogonal subgroup of the standard special linear group.
 
-**Proof.** The adjoint action of an element of $K_0$ commutes
+**Proof.** The adjoint action of an element of $`K_0`$ commutes
 with the involution differential. Under the compatible matrix
 realization it commutes with transpose on the trace-zero Lie
 algebra, so the preceding lemma gives the forward inclusion.
@@ -286,37 +286,37 @@ an original tangent fixed by the involution differential. Its
 lifted exponential projects to the original fixed subgroup and
 to the prescribed compact matrix exponential. Thus the image
 contains every such exponential and hence the whole compact
-matrix subgroup. $\square$
+matrix subgroup. $`\square`$
 
-**Corollary.** Suppose $K$ is compact with its compatible Lie
+**Corollary.** Suppose $`K`$ is compact with its compatible Lie
 charts and its intersection with the original split Cartan is
-finite. The two compact projections from $p^{-1}(K_0)$ are local
+finite. The two compact projections from $`p^{-1}(K_0)`$ are local
 diffeomorphisms in the restricted original atlas and the matrix
 Cayley atlas.
 
 **Proof.** Since the real identity component is open and closed,
-$K_0$ carries the restricted compact charts. In the matrix Cayley
+$`K_0`$ carries the restricted compact charts. In the matrix Cayley
 atlas, the entries are smooth by comparison with the usual
 special orthogonal group. They also give smoothness of inclusion
 into the cofactor atlas on the special linear group. The inverse
 images of the split Cartans coincide, and the compact Cartan
 intersection on the original identity component embeds into
 the original finite intersection. Apply the compact common cover
-comparison. $\square$
+comparison. $`\square`$
 
 **Proposition.** In the prescribed diagonal trace-zero
 realization, the normalized compact generator of the root
-with functional $H\mapsto H_{pp}-H_{qq}$ is
-$c(E_{pq}-E_{qp})$ for some $c\in\{1,-1\}$.
+with functional $`H\mapsto H_{pp}-H_{qq}`$ is
+$`c(E_{pq}-E_{qp})`$ for some $`c\in\lbrace1,-1\rbrace`$.
 
-**Proof.** A diagonal direction $E_{pp}-E_{qq}$ acts with
+**Proof.** A diagonal direction $`E_{pp}-E_{qq}`$ acts with
 eigenvalue two on the upper generator, so the upper generator
-belongs to $\mathbb R E_{pq}$. Negative transpose then makes
+belongs to $`\mathbb R E_{pq}`$. Negative transpose then makes
 the lower generator its transpose. Write the upper generator
-as $cE_{pq}$ with $c\ne0$. The bracket of the two generators is
-$c^2(E_{pp}-E_{qq})$. The relation between this bracket and
-the upper generator forces $c^2=1$. The compact generator is
-the difference of the upper and lower generators. $\square$
+as $`cE_{pq}`$ with $`c\ne0`$. The bracket of the two generators is
+$`c^2(E_{pp}-E_{qq})`$. The relation between this bracket and
+the upper generator forces $`c^2=1`$. The compact generator is
+the difference of the upper and lower generators. $`\square`$
 
 The following proofs are preserved in the earlier Lean edition.
 

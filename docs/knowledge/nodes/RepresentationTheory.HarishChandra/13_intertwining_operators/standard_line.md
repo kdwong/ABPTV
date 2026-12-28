@@ -50,4 +50,4 @@ in the single chosen direction. Induction in stages constructs
 a regular specialization with injective pullback across each
 wall. Apply the normalization theorem on a line.
 Use the rational normalization theorem with the initial chamber. Induction on
-the number of intervals gives the string identity. $\square$
+the number of intervals gives the string identity. $`\square`$

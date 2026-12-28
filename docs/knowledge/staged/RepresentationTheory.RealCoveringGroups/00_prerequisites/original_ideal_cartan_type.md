@@ -38,4 +38,4 @@ actual ideal adjoint automorphism. This gives an actual complex automorphism
 carrying the original splitting Cartan complexification to the prescribed
 fundamental Cartan complexification. Apply the original Cayley root-length
 comparison and the real-to-complex Cartan-type comparison to this same
-automorphism. \(\square\)
+automorphism. $`\square`$

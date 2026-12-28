@@ -31,9 +31,9 @@ there is a formal morphism with nonzero constant coefficient, then
 at every parameter outside a countable set there is a nonzero
 intertwining map of the two algebraic pair modules.
 
-**Proof.** Choose a scalar coefficient $d$ nonzero in degree zero.
+**Proof.** Choose a scalar coefficient $`d`$ nonzero in degree zero.
 All scalar coefficient sequences lie in the span of a countable
 set. Apply the proposition on linear specialization to this space
-and $d$. For each parameter outside the exceptional set the
+and $`d`$. For each parameter outside the exceptional set the
 resulting operator is compact equivariant and infinitesimally
-equivariant. Its chosen scalar coefficient equals one. $\square$
+equivariant. Its chosen scalar coefficient equals one. $`\square`$

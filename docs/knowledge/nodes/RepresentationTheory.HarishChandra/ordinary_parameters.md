@@ -40,4 +40,4 @@ For the second take a basis of the subspace. The images of
 each basis vector lie in a fixed finite-dimensional space.
 Discard the zeros of the finitely many denominators needed
 for its coordinates. All other coefficients on the given
-subspace are constant linear combinations of these. $\square$
+subspace are constant linear combinations of these. $`\square`$

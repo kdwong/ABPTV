@@ -27,12 +27,12 @@ verification:
 
 # Greatest kernels and least images under inflation
 
-**Theorem.** Suppose a morphism $T:V\to W$ of algebraic pair
+**Theorem.** Suppose a morphism $`T:V\to W`$ of algebraic pair
 modules has greatest proper kernel and least nonzero image, and
-every morphism from $V$ to $W$ is a unique scalar multiple of $T$.
+every morphism from $`V`$ to $`W`$ is a unique scalar multiple of $`T`$.
 Inflate both actions through the same surjective Lie homomorphism
 and add the same character, retaining the compact actions. If the
-resulting actions are compatible with the enlarged pair and $V$
+resulting actions are compatible with the enlarged pair and $`V`$
 has finite compact multiplicities, then the three assertions still
 hold. The new source and image are Harish-Chandra modules, the
 image is simple, and every simple quotient of the new source is
@@ -44,4 +44,4 @@ Descend each submodule of either new action by
 follow at once. Use [[node:harish_chandra.central_system]] for
 scalar uniqueness. Apply [[node:harish_chandra.simple_image]] and
 [[node:harish_chandra.standard_finiteness]] to the new actions.
-$\square$
+$`\square`$

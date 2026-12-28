@@ -22,12 +22,12 @@ verification:
 
 # Evaluation of any nonzero submodule
 
-**Lemma.** Let $j$ specify the restriction of the two actions in
+**Lemma.** Let $`j`$ specify the restriction of the two actions in
 [[node:harish_chandra.pair_induction|algebraic pair induction]], and
-let $E$ be irreducible for the restricted actions. Then evaluation
-maps each nonzero submodule of the induced representation onto $E$.
+let $`E`$ be irreducible for the restricted actions. Then evaluation
+maps each nonzero submodule of the induced representation onto $`E`$.
 
 **Proof.** The image is stable under the restricted actions. If
 the image were zero then all translates of every vector in the
 submodule would vanish under evaluation, so all the vectors would
-be zero. Irreducibility gives surjectivity. $\square$
+be zero. Irreducibility gives surjectivity. $`\square`$

@@ -24,15 +24,15 @@ verification:
 
 # When a reverse factor specializes
 
-Suppose compact intertwiners $A_z,B_z$ are inverse to each
+Suppose compact intertwiners $`A_z,B_z`$ are inverse to each
 other on a subset of a complex vector space. Suppose
-$A_z$ has regular value $T$ at $x$ in the Zariski closure
+$`A_z`$ has regular value $`T`$ at $`x`$ in the Zariski closure
 of this set.
 Assume rational compact modules with finite multiplicities.
-Then $B_z$ admits a regular operator value at $x$ if and
-only if $T$ is an isomorphism.
+Then $`B_z`$ admits a regular operator value at $`x`$ if and
+only if $`T`$ is an isomorphism.
 
 **Proof.** If both values exist the two product identities
 specialize, so the values are inverse. Conversely solve
-$A_zv=w$ by the theorem on transitions, using the constant
-identity family for the numerator. $\square$
+$`A_zv=w`$ by the theorem on transitions, using the constant
+identity family for the numerator. $`\square`$

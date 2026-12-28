@@ -25,6 +25,6 @@ verification:
 
 # Finite generation of the inner induction at a wall
 
-**Proposition.** Suppose two parabolic splittings and the twists factor through a wall Levi. If the direct source in its compact realization is finitely generated under $\mathfrak g$ at $x$, then the inner source at $L(x)$ is finitely generated under the Lie algebra of the wall Levi. In particular the full hypothesis for constructing the adjacent operator holds.
+**Proposition.** Suppose two parabolic splittings and the twists factor through a wall Levi. If the direct source in its compact realization is finitely generated under $`\mathfrak g`$ at $`x`$, then the inner source at $`L(x)`$ is finitely generated under the Lie algebra of the wall Levi. In particular the full hypothesis for constructing the adjacent operator holds.
 
-**Proof.** Apply the factorization in stages to the compact realization of the inner induction. Evaluation for the outer parabolic is surjective, and finite generation descends to its inducing representation. Transport that conclusion by the equivalence with the inner normalized induction. $\square$
+**Proof.** Apply the factorization in stages to the compact realization of the inner induction. Evaluation for the outer parabolic is surjective, and finite generation descends to its inducing representation. Transport that conclusion by the equivalence with the inner normalized induction. $`\square`$

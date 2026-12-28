@@ -6,7 +6,7 @@ The goal is to formalize the whole paper, including its definitions,
 proofs, and required foundations. The unitarity theorems **1.4 and 1.5**
 are principal milestones within that goal.
 
-[Paper blueprint](ABPTV.md) · [Progress](progress.html) · [Admitted results](docs/knowledge/paper/admissions.md) · [Source comparison](REDUCTION_PROGRESS.md) · [Local reading instructions](docs/publishing.md)
+[Paper blueprint](ABPTV.md) · [Progress](https://kdwong.github.io/ABPTV/progress.html) · [Admitted results](docs/knowledge/paper/admissions.md) · [Source comparison](REDUCTION_PROGRESS.md) · [Local reading instructions](docs/publishing.md)
 
 The [statement catalogue](MAIN_THEOREM_PRESERVATION.md) covers all 14 sections.
 Of the 61 numbered entries, 56 have Lean declarations for the results in
@@ -44,7 +44,7 @@ groups the Lean sources by topic.
 ## Scope of the proofs
 
 We work with [algebraic Harish-Chandra modules](docs/knowledge/nodes/RepresentationTheory.HarishChandra/00_prerequisites/02_representations/harish_chandra_modules.md).
-The complex reductive group $K$ may be disconnected. The differential
+The complex reductive group $`K`$ may be disconnected. The differential
 of its rational action is taken in the coordinate ring. The
 [correspondence between rational representations and right comodules](ABPTV.md#algebraic-arguments-for-the-unitary-correspondence)
 holds in arbitrary dimension and preserves the intertwining maps. For
@@ -77,8 +77,6 @@ The blueprint distinguishes these references from the proofs in this edition.
 cd lean
 lake build
 ```
-
-For offline reading, download [progress.html](progress.html) and open it in a browser.
 
 Shared foundations come from [Langlands](https://github.com/Langlandsproject/Langlands)
 and [Jia-Jun Ma's realcoveringgroup](https://github.com/jiajunma/realcoveringgroup).

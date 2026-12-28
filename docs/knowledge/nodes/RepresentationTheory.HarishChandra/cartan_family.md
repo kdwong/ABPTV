@@ -22,9 +22,10 @@ verification:
 
 # A finite affine list of Cartan weights
 
-**Proposition.** Consider a family $\sigma_z$ of representations of a complex semisimple Lie algebra on $V$ for $z\in D\subseteq\mathbb C$, with scalar central action at each parameter. Suppose that at every $z$ there is a nonzero linear form annihilating the positive algebra applied to $V$ with Cartan weight $\psi+z\zeta$. Every other weight of such a form belongs to the finite list
+**Proposition.** Consider a family $`\sigma_z`$ of representations of a complex semisimple Lie algebra on $`V`$ for $`z\in D\subseteq\mathbb C`$, with scalar central action at each parameter. Suppose that at every $`z`$ there is a nonzero linear form annihilating the positive algebra applied to $`V`$ with Cartan weight $`\psi+z\zeta`$. Every other weight of such a form belongs to the finite list
+
 $$
- \rho+w(\psi-\rho)+z\,w\zeta,\qquad w\in W_{\mathbb C}.
+ \rho+w(\psi-\rho)+z\thinspace w\zeta,\qquad w\in W_{\mathbb C}.
 $$
 
-**Proof.** Apply the Cartan orbit comparison at each $z$ and use linearity of the Weyl action. $\square$
+**Proof.** Apply the Cartan orbit comparison at each $`z`$ and use linearity of the Weyl action. $`\square`$

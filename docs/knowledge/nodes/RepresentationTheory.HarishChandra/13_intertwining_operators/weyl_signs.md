@@ -28,17 +28,17 @@ verification:
 
 # The relation between sign chambers and Weyl elements
 
-Let $\xi$ be positive for $J$. A relative chamber is a set
-of normalized forms negative at some point of $X_J$ off the
-walls. It corresponds to $w$ when $wJ\subset\Delta$ and it
+Let $`\xi`$ be positive for $`J`$. A relative chamber is a set
+of normalized forms negative at some point of $`X_J`$ off the
+walls. It corresponds to $`w`$ when $`wJ\subset\Delta`$ and it
 contains the form of each root with strictly positive
-$\xi$-pairing exactly when that root belongs to the inversion
-set of $w$. Each $w$ taking $J$ to simple roots has exactly
+$`\xi`$-pairing exactly when that root belongs to the inversion
+set of $`w`$. Each $`w`$ taking $`J`$ to simple roots has exactly
 one such chamber.
 
-**Proof.** Use the point in $X_J$ furnished by the Weyl chamber
+**Proof.** Use the point in $`X_J`$ furnished by the Weyl chamber
 point lemma. All relevant roots are positive by dominance of
-$\xi$. The sign of each form is the sign of the corresponding
+$`\xi`$. The sign of each form is the sign of the corresponding
 coroot pairing, so the point is regular and its chamber has the
 required signs. Each form is obtained from such a root, which
-also proves uniqueness. $\square$
+also proves uniqueness. $`\square`$

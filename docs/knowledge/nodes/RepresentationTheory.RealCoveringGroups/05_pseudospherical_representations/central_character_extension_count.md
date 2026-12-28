@@ -23,71 +23,72 @@ verification:
 
 # Number of extensions of a central character
 
-**Lemma.** Let \(Z\) be a finite abelian group, let \(L\leq Z\), and
-let \(z\in Z\) satisfy \(z^2=1\). There is a character
-\(\chi:Z\to\mathbb C^\times\) with \(\chi(z)=-1\) and \(\chi|_L=1\)
-if and only if \(z\notin L\).
+**Lemma.** Let $`Z`$ be a finite abelian group, let $`L\leq Z`$, and
+let $`z\in Z`$ satisfy $`z^2=1`$. There is a character
+$`\chi:Z\to\mathbb C^\times`$ with $`\chi(z)=-1`$ and $`\chi|_L=1`$
+if and only if $`z\notin L`$.
 
-**Proof.** If such a character exists, then \(z\notin L\). Conversely,
-if \(z\notin L\), its class in \(Z/L\) has order two. Characters of
-the finite abelian group \(Z/L\) separate its points, so some character
-takes a value different from \(1\) on that class. Its value is therefore
-\(-1\). Pull this character back along \(Z\to Z/L\). \(\square\)
+**Proof.** If such a character exists, then $`z\notin L`$. Conversely,
+if $`z\notin L`$, its class in $`Z/L`$ has order two. Characters of
+the finite abelian group $`Z/L`$ separate its points, so some character
+takes a value different from $`1`$ on that class. Its value is therefore
+$`-1`$. Pull this character back along $`Z\to Z/L`$. $`\square`$
 
-**Lemma.** Let \(Z\) be a finite abelian group, \(H\leq Z\), and
-\(\lambda:H\to\mathbb C^\times\) a character. Then
-\[
-\bigl|\{\chi:Z\to\mathbb C^\times\mid \chi|_H=\lambda\}\bigr|=[Z:H].
-\]
+**Lemma.** Let $`Z`$ be a finite abelian group, $`H\leq Z`$, and
+$`\lambda:H\to\mathbb C^\times`$ a character. Then
+
+$$
+\bigl|\lbrace\chi:Z\to\mathbb C^\times\mid \chi|_H=\lambda\rbrace\bigr|=[Z:H].
+$$
 
 **Proof.** Finite abelian duality implies that the restriction homomorphism
-\(\widehat Z\to\widehat H\) is surjective and that its kernel is
-\(\widehat{Z/H}\). Multiplication by an extension of \(\lambda\) gives a
-bijection from the kernel to the fiber over \(\lambda\). Finite abelian
-duality gives \(|\widehat{Z/H}|=|Z/H|\). \(\square\)
+$`\widehat Z\to\widehat H`$ is surjective and that its kernel is
+$`\widehat{Z/H}`$. Multiplication by an extension of $`\lambda`$ gives a
+bijection from the kernel to the fiber over $`\lambda`$. Finite abelian
+duality gives $`|\widehat{Z/H}|=|Z/H|`$. $`\square`$
 
-**Lemma.** Let \(Z\) be a finite abelian group, let \(H,L\leq Z\), and
-let \(\lambda:H\to\mathbb C^\times\) be a character. There exists a
-character of \(Z\) extending \(\lambda\) and trivial on \(L\) if and
-only if \(\lambda\) is trivial on \(H\cap L\).
+**Lemma.** Let $`Z`$ be a finite abelian group, let $`H,L\leq Z`$, and
+let $`\lambda:H\to\mathbb C^\times`$ be a character. There exists a
+character of $`Z`$ extending $`\lambda`$ and trivial on $`L`$ if and
+only if $`\lambda`$ is trivial on $`H\cap L`$.
 
-**Proof.** Any such extension is trivial on \(H\cap L\). Conversely,
-the quotient map \(Z\to Z/L\) restricts to a homomorphism on \(H\)
-with kernel \(H\cap L\). Thus \(\lambda\) descends to a character of
-the image of \(H\) in \(Z/L\). Extend that character to \(Z/L\) by
-finite abelian duality and pull back to \(Z\). \(\square\)
+**Proof.** Any such extension is trivial on $`H\cap L`$. Conversely,
+the quotient map $`Z\to Z/L`$ restricts to a homomorphism on $`H`$
+with kernel $`H\cap L`$. Thus $`\lambda`$ descends to a character of
+the image of $`H`$ in $`Z/L`$. Extend that character to $`Z/L`$ by
+finite abelian duality and pull back to $`Z`$. $`\square`$
 
-**Lemma.** Let $Z$ be a finite abelian group, let $H,L\leq Z$, and let
-$\lambda$ be a character of $H$ trivial on $H\cap L$. The number of characters
-of $Z$ that extend $\lambda$ and are trivial on $L$ is $[Z:HL]$.
+**Lemma.** Let $`Z`$ be a finite abelian group, let $`H,L\leq Z`$, and let
+$`\lambda`$ be a character of $`H`$ trivial on $`H\cap L`$. The number of characters
+of $`Z`$ that extend $`\lambda`$ and are trivial on $`L`$ is $`[Z:HL]`$.
 
-**Proof.** Choose such an extension $\chi_0$ by the preceding lemma. Division
-by $\chi_0$ takes the set of these extensions bijectively to the characters
-of $Z$ trivial on $H$ and on $L$. The latter characters are exactly the
-characters of $Z/(HL)$ pulled back to $Z$. Finite abelian duality gives
-their number as $[Z:HL]$. $\square$
+**Proof.** Choose such an extension $`\chi_0`$ by the preceding lemma. Division
+by $`\chi_0`$ takes the set of these extensions bijectively to the characters
+of $`Z`$ trivial on $`H`$ and on $`L`$. The latter characters are exactly the
+characters of $`Z/(HL)`$ pulled back to $`Z`$. Finite abelian duality gives
+their number as $`[Z:HL]`$. $`\square`$
 
-**Corollary.** Let \(\epsilon\) and \(m\) be elements of order
-two in a finite abelian group \(Z\). Then there exists a character of
-\(Z\) taking the value \(-1\) at both \(\epsilon\) and \(m\).
+**Corollary.** Let $`\epsilon`$ and $`m`$ be elements of order
+two in a finite abelian group $`Z`$. Then there exists a character of
+$`Z`$ taking the value $`-1`$ at both $`\epsilon`$ and $`m`$.
 
-**Proof.** The involution \(\epsilon\) does not belong to the subgroup
-generated by \(\epsilon m\). Choose a character trivial on that subgroup
-and taking the value \(-1\) at \(\epsilon\), by the first lemma. Its value
-at \(m\) is then also \(-1\). \(\square\)
+**Proof.** The involution $`\epsilon`$ does not belong to the subgroup
+generated by $`\epsilon m`$. Choose a character trivial on that subgroup
+and taking the value $`-1`$ at $`\epsilon`$, by the first lemma. Its value
+at $`m`$ is then also $`-1`$. $`\square`$
 
-**Corollary.** Let \(D\to A\) be a central double cover of a finite
-abelian group and let \(z\) be its nontrivial kernel element. If
-\(H\leq Z(D)\) contains \(z\) and \(\lambda(z)=-1\), then there are
-\([Z(D):H]\) isomorphism classes of irreducible representations of \(D\)
-whose central character restricts to \(\lambda\). Moreover, if \(Z_0\)
-is the image of \(Z(D)\) in \(A\) and \(\bar H\) is the image of \(H\),
-then \([Z(D):H]=[Z_0:\bar H]\).
+**Corollary.** Let $`D\to A`$ be a central double cover of a finite
+abelian group and let $`z`$ be its nontrivial kernel element. If
+$`H\leq Z(D)`$ contains $`z`$ and $`\lambda(z)=-1`$, then there are
+$`[Z(D):H]`$ isomorphism classes of irreducible representations of $`D`$
+whose central character restricts to $`\lambda`$. Moreover, if $`Z_0`$
+is the image of $`Z(D)`$ in $`A`$ and $`\bar H`$ is the image of $`H`$,
+then $`[Z(D):H]=[Z_0:\bar H]`$.
 
-**Proof.** Every extension is genuine because it takes the value \(-1\)
-at \(z\). The finite central-character theorem gives one irreducible
-isomorphism class per extension. The projection from \(Z(D)\) onto
-\(Z_0\) has kernel contained in \(H\), so it identifies the two quotient
-groups. \(\square\)
+**Proof.** Every extension is genuine because it takes the value $`-1`$
+at $`z`$. The finite central-character theorem gives one irreducible
+isomorphism class per extension. The projection from $`Z(D)`$ onto
+$`Z_0`$ has kernel contained in $`H`$, so it identifies the two quotient
+groups. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CentralCharacterExtensionCount.lean#L192) includes supplementary proofs for this entry.

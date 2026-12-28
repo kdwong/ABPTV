@@ -27,8 +27,8 @@ verification:
 
 # Specialization along a gallery
 
-**Definition.** Let $\sigma,\delta$ be families of infinitesimal actions on a common compact module. A simultaneous map $T$ at $x$ is a gallery value with wall set $I$ if $T=A(x)$ for a product over $I$ which intertwines the infinitesimal actions on a set generic along $w$.
+**Definition.** Let $`\sigma,\delta`$ be families of infinitesimal actions on a common compact module. A simultaneous map $`T`$ at $`x`$ is a gallery value with wall set $`I`$ if $`T=A(x)`$ for a product over $`I`$ which intertwines the infinitesimal actions on a set generic along $`w`$.
 
-**Proposition.** The identity is a gallery value for the empty set, and gallery values over disjoint sets compose. Under admissibility and $\ell_i(w)=1$, each gallery value is a regular specialization.
+**Proposition.** The identity is a gallery value for the empty set, and gallery values over disjoint sets compose. Under admissibility and $`\ell_i(w)=1`$, each gallery value is a regular specialization.
 
-**Proof.** Composition uses the intersection of the two generic sets. For regularity intersect the set of intertwining equations with the generic set defining the regular value of the product. $\square$
+**Proof.** Composition uses the intersection of the two generic sets. For regularity intersect the set of intertwining equations with the generic set defining the regular value of the product. $`\square`$

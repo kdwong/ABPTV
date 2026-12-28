@@ -22,6 +22,6 @@ verification:
 
 # A nonnegative continuous function of integral one
 
-**Lemma.** Suppose $L$ is a compact Hausdorff space with a finite Borel measure positive on nonempty open sets. For any neighborhood $U$ of $e\in L$ there exists a nonnegative continuous real function on $L$, zero off $U$, of integral one.
+**Lemma.** Suppose $`L`$ is a compact Hausdorff space with a finite Borel measure positive on nonempty open sets. For any neighborhood $`U`$ of $`e\in L`$ there exists a nonnegative continuous real function on $`L`$, zero off $`U`$, of integral one.
 
-**Proof.** Take an open neighborhood inside $U$ and by Urysohn's lemma a continuous function with values in $[0,1]$, equal to one at $e$ and zero outside the smaller neighborhood. The integral is positive since the set of nonzero values is open and nonempty. Divide by the integral. $\square$
+**Proof.** Take an open neighborhood inside $`U`$ and by Urysohn's lemma a continuous function with values in $`[0,1]`$, equal to one at $`e`$ and zero outside the smaller neighborhood. The integral is positive since the set of nonzero values is open and nonempty. Divide by the integral. $`\square`$

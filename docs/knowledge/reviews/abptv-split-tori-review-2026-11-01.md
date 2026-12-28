@@ -51,8 +51,8 @@ of their authors. The primary reference for geometric maximality is Conrad,
 Definition 3.2.1 and Proposition 3.2.2, printed
 pp. 91–92. The beginning of Section 5.1, printed p. 136, explicitly gives the
 field case of splitness as existence of a split geometrically maximal torus.
-The discussion there also identifies a split torus with \(D_k(M)\) for a finite
-free integer module \(M\). [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3),
+The discussion there also identifies a split torus with $`D_k(M)`$ for a finite
+free integer module $`M`$. [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3),
 Introduction and Definition 1.1, pp. 701–702,
 gives the split, simple, and algebraically simply connected assumptions used by
 the third target.
@@ -64,7 +64,7 @@ group and module structures. Its concluding isomorphism is an isomorphism in
 the existing category of group objects over the field. The target has exactly
 `splitTorusOver` as its over-object and exactly
 `diagGroupOver.instGrpObj` as its group law. Thus the defining sentence is
-precisely isomorphism to the existing \(D_k(M)\), including its specified group
+precisely isomorphism to the existing $`D_k(M)`$, including its specified group
 law. The identity and composition arguments establish the stated invariance
 results. Extension to a field uses the actual pullback functor on group objects.
 
@@ -99,7 +99,7 @@ torus. Both uses of `Grp.mk` retain the given over-object and the group law
 already supplied by `IsAlgebraicGroup`. The algebraic-simple-connectedness
 predicate uses that same scheme and law; its explicit hypotheses retain
 smoothness and geometric connectedness. The local algebraic-closure instance
-uses the standard extension \(\mathbb R\subseteq\mathbb C\). The geometric
+uses the standard extension $`\mathbb R\subseteq\mathbb C`$. The geometric
 almost-simple condition permits a finite center. No topological simple
 connectedness is substituted, and no analytic manifold or Lie-group structure
 on the real-point carrier is asserted by this conjunction.

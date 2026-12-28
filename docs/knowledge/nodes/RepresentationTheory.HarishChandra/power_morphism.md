@@ -24,13 +24,13 @@ verification:
 
 # Functoriality of nilradical powers and comparison of images
 
-**Lemma.** Let $q:V\to W$ intertwine the Lie actions.
-For any set $R\subseteq\mathfrak g$ one has
-$q(R^dV)\subseteq R^dW$. Let $U,C\subset V$ be subspaces
-with $q(C)=0$. If the image of $U$ in $V/R^dV$ is contained
-in that of $C$, then $q(U)\subseteq R^dW$.
+**Lemma.** Let $`q:V\to W`$ intertwine the Lie actions.
+For any set $`R\subseteq\mathfrak g`$ one has
+$`q(R^dV)\subseteq R^dW`$. Let $`U,C\subset V`$ be subspaces
+with $`q(C)=0`$. If the image of $`U`$ in $`V/R^dV`$ is contained
+in that of $`C`$, then $`q(U)\subseteq R^dW`$.
 
 **Proof.** The first assertion follows by induction on the
-degree using $q(Xv)=Xq(v)$. For $v\in U$ choose $w\in C$
-with $v-w\in R^d V$. Then $q(v)=q(v-w)\in R^d W$.
-$\square$
+degree using $`q(Xv)=Xq(v)`$. For $`v\in U`$ choose $`w\in C`$
+with $`v-w\in R^d V`$. Then $`q(v)=q(v-w)\in R^d W`$.
+$`\square`$

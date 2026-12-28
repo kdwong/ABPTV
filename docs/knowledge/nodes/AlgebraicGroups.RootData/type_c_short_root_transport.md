@@ -30,31 +30,35 @@ verification:
 
 # Short-root transport and parity in type C
 
-**Proposition.** Let $r\geq2$ and realize $C_r$ in its standard
-orthogonal coordinates $e_0,\dots,e_{r-1}$. For distinct $i,j$, the
-short roots supported on $\{i,j\}$ form one orbit under the long-root
-reflections. If $0<i<j$, then
+**Proposition.** Let $`r\geq2`$ and realize $`C_r`$ in its standard
+orthogonal coordinates $`e_0,\dots,e_{r-1}`$. For distinct $`i,j`$, the
+short roots supported on $`\lbrace i,j\rbrace`$ form one orbit under the long-root
+reflections. If $`0<i<j`$, then
+
 $$
 s_{e_0-e_i}(e_0-e_j)=e_i-e_j,\qquad
 \langle e_0-e_i,(e_0-e_j)^\vee\rangle=1.
 $$
-For every coroot $v$, the pairing with a long root is even, and
+
+For every coroot $`v`$, the pairing with a long root is even, and
+
 $$
 \langle e_i-e_j,v\rangle\equiv
 \langle e_0-e_i,v\rangle+\langle e_0-e_j,v\rangle\pmod 2.
 $$
-In particular, the pairing matrix of the roots $e_0-e_i$ for $i>0$
+
+In particular, the pairing matrix of the roots $`e_0-e_i`$ for $`i>0`$
 with their coroots has zero diagonal and every off-diagonal entry is
 one modulo two.
 
-**Proof.** Reflection in $2e_i$ changes the sign of the $i$-th
+**Proof.** Reflection in $`2e_i`$ changes the sign of the $`i`$-th
 coordinate. The long-root reflections therefore act transitively on
 the four sign choices for the fixed support of a short root. The
-coroots of $e_0-e_i$ and $2e_i$ are $e_0-e_i$ and $e_i$, respectively.
+coroots of $`e_0-e_i`$ and $`2e_i`$ are $`e_0-e_i`$ and $`e_i`$, respectively.
 The reflection formula gives the displayed identity. The parity
 claims follow by evaluating the indicated coordinate pairings.
-$\square$
+$`\square`$
 
-Any based root system of Cartan type $C_r$ admits this indexing with
+Any based root system of Cartan type $`C_r`$ admits this indexing with
 the same Cartan integers and Weyl reflections, by the
 [[node:root_data.coordinate_root_datum_base_change|equivalence with the integral coordinate datum]].

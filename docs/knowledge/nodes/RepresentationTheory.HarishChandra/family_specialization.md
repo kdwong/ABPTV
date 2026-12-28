@@ -27,15 +27,15 @@ verification:
 
 Let two normalized inductions from a fixed admissible module
 have the same compact sections and evaluation, with characters
-depending affinely on $z\in\mathbb C$. Assume that on an infinite
-set $S$ the source is simple and a nonzero intertwiner exists.
-Assume that at $x\notin S$ the source is finitely generated.
+depending affinely on $`z\in\mathbb C`$. Assume that on an infinite
+set $`S`$ the source is simple and a nonzero intertwiner exists.
+Assume that at $`x\notin S`$ the source is finitely generated.
 
-**Proposition.** Some nonzero morphism at $x$ is a regular
-specialization. If a morphism at $x$ spans the full morphism space,
+**Proposition.** Some nonzero morphism at $`x`$ is a regular
+specialization. If a morphism at $`x`$ spans the full morphism space,
 then that morphism is a regular specialization as well.
 
 **Proof.** Apply the specialization theorem on a spectral line to
 the two evaluation laws. For the last claim express the resulting
 nonzero morphism as a multiple of the given generator. The scalar
-is nonzero, so multiplication by its inverse suffices. $\square$
+is nonzero, so multiplication by its inverse suffices. $`\square`$

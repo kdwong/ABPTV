@@ -23,20 +23,22 @@ verification:
 
 # Solving the simultaneous multiplication equations
 
-Let $G$ be the contraction defined by the dual families. For
-$v:\mathfrak u\to U$ linear write $(T u)(X)=T_Xu$.
+Let $`G`$ be the contraction defined by the dual families. For
+$`v:\mathfrak u\to U`$ linear write $`(T u)(X)=T_Xu`$.
 
-**Proposition.** If $v$ takes values in $J_m$ and satisfies
-$T_Xv(Y)=T_Yv(X)$, there is a solution $u\in J_{m+1}$ of
-$T_Xu=v(X)$ for every $X$.
+**Proposition.** If $`v`$ takes values in $`J_m`$ and satisfies
+$`T_Xv(Y)=T_Yv(X)`$, there is a solution $`u\in J_{m+1}`$ of
+$`T_Xu=v(X)`$ for every $`X`$.
 
-**Proof.** Set $P_0(v)=0$. For $m\ge0$ put
+**Proof.** Set $`P_0(v)=0`$. For $`m\ge0`$ put
+
 $$
  P_{m+1}(v)=\frac{1}{m+1}
  \left(G(v)+P_m((m+1)v-TG(v))\right).
 $$
-For $v$ of values in $J_{m+1}$ satisfying the compatibility
-equations, the corrected system takes values in $J_m$ by the Euler
+
+For $`v`$ of values in $`J_{m+1}`$ satisfying the compatibility
+equations, the corrected system takes values in $`J_m`$ by the Euler
 identity, and satisfies the compatibility equations by commutation
-of the $T_X$. Induction now gives $T_X P_{m+1}(v)=v(X)$.
-The order bound follows since $G(v)$ belongs to $J_{m+2}$. $\square$
+of the $`T_X`$. Induction now gives $`T_X P_{m+1}(v)=v(X)`$.
+The order bound follows since $`G(v)`$ belongs to $`J_{m+2}`$. $`\square`$

@@ -24,15 +24,15 @@ verification:
 
 # An ordinary eigenform on every module mapping to an induction
 
-Let $P$ be a split parabolic with grading $a$, normalized
-inducing character $\nu$ and irreducible inducing module $E$
-on which $a$ acts by $\omega$. If a module admits a nonzero
-morphism to $I_P(E,\nu)$ then it has a nonzero ordinary
-eigenform at $\nu(a)+\rho_P(a)+\omega$ for $a$ on its
-$\mathfrak n$-coinvariants.
+Let $`P`$ be a split parabolic with grading $`a`$, normalized
+inducing character $`\nu`$ and irreducible inducing module $`E`$
+on which $`a`$ acts by $`\omega`$. If a module admits a nonzero
+morphism to $`I_P(E,\nu)`$ then it has a nonzero ordinary
+eigenform at $`\nu(a)+\rho_P(a)+\omega`$ for $`a`$ on its
+$`\mathfrak n`$-coinvariants.
 
-**Proof.** Evaluation maps the nonzero image onto $E$.
+**Proof.** Evaluation maps the nonzero image onto $`E`$.
 Compose the given morphism with evaluation and a nonzero
-linear form on $E$. The resulting functional is nonzero,
+linear form on $`E`$. The resulting functional is nonzero,
 kills the nilradical and has the required eigenvalue by
-the normalization of induction. $\square$
+the normalization of induction. $`\square`$

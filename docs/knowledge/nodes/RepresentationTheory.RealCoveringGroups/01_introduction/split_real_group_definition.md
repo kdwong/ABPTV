@@ -44,25 +44,25 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Opening paragraph of Section 1, p. 701, and [Definition 1.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 702. These passages specify the split real form of a simple simply connected algebraic group. This entry makes the algebraic conditions explicit on the original real group scheme; it does not assert the existence of its compatible analytic structure.
 
-Let $\mathbf G$ be a smooth geometrically connected affine algebraic
-group over $\mathbb R$.
+Let $`\mathbf G`$ be a smooth geometrically connected affine algebraic
+group over $`\mathbb R`$.
 
-**Definition.** The group $\mathbf G$ satisfies the **split simply
+**Definition.** The group $`\mathbf G`$ satisfies the **split simply
 connected almost-simple real algebraic group condition** if:
 
-1. Its actual complexification $\mathbf G_{\mathbb C}$ is
+1. Its actual complexification $`\mathbf G_{\mathbb C}`$ is
    [[node:reductive_groups.geometric_almost_simple_definition|almost simple]].
 2. It is [[node:reductive_groups.central_isogeny_definition|algebraically simply connected]].
 3. It has a [[node:reductive_groups.split_maximal_torus_definition|split geometrically maximal torus]]
-   over $\mathbb R$, with maximality tested after the actual extension
-   $\mathbb R\subseteq\mathbb C$.
+   over $`\mathbb R`$, with maximality tested after the actual extension
+   $`\mathbb R\subseteq\mathbb C`$.
 
 These are the algebraic group assumptions used in the ABPTV notation.
 The simplicity convention permits a finite center. Algebraic simple
 connectedness is the central-isogeny condition, independent of topological
 simple connectedness.
 
-The real group has the existing point carrier $G=\mathbf G(\mathbb R)$
+The real group has the existing point carrier $`G=\mathbf G(\mathbb R)`$
 and the existing
 [[node:affine_group_schemes.real_points_topology|regular-function topology]].
 Construction of its compatible smooth manifold and Lie-group structure

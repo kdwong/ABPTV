@@ -24,13 +24,12 @@ verification:
 
 # Complexification of the real split family
 
-**Proposition.** Let $U$ be a real vector space and
-$a:U\to\mathfrak m$ a real linear map with central, compact-fixed
+**Proposition.** Let $`U`$ be a real vector space and
+$`a:U\to\mathfrak m`$ a real linear map with central, compact-fixed
 values whose images are orthogonal to the compact algebra.
-The complex linear extension $A=a_{\mathbb C}$ to $\mathbb C
-\otimes_{\mathbb R} U$ has these same properties and
-$A(z\otimes y)=z a(y)$.
+The complex linear extension $`A=a_{\mathbb C}`$ to $`\mathbb C \otimes_{\mathbb R} U`$ has these same properties and
+$`A(z\otimes y)=z a(y)`$.
 
-**Proof.** Extend the balanced map $(z,y)\mapsto z a(y)$ to the
+**Proof.** Extend the balanced map $`(z,y)\mapsto z a(y)`$ to the
 tensor product. Centrality, fixedness and orthogonality hold on
-pure tensors and extend to their sums by linearity. $\square$
+pure tensors and extend to their sums by linearity. $`\square`$

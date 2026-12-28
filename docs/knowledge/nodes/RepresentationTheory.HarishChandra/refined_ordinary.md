@@ -24,6 +24,6 @@ verification:
 
 # Preserving simultaneous ordinary weights in a Cartan refinement
 
-**Proposition.** In a Cartan refinement let $V$ be finitely generated over $U(\mathfrak u)$ and let $L$ be stable under the Cartan and the positive algebra. Suppose there is a nonzero form vanishing on $L+\mathfrak u V$ and having prescribed weights for a subfamily of the split directions. Then there is a nonzero Cartan eigenform with those same weights which vanishes on $L+j\mathfrak n^+ V$.
+**Proposition.** In a Cartan refinement let $`V`$ be finitely generated over $`U(\mathfrak u)`$ and let $`L`$ be stable under the Cartan and the positive algebra. Suppose there is a nonzero form vanishing on $`L+\mathfrak u V`$ and having prescribed weights for a subfamily of the split directions. Then there is a nonzero Cartan eigenform with those same weights which vanishes on $`L+j\mathfrak n^+ V`$.
 
-**Proof.** The subspace of forms satisfying the given vanishing and eigenvalue equations is finite dimensional, since it lies in $(V/\mathfrak u V)^*$. The normalization and bracket conditions in the definition of a Cartan refinement imply that all the Cartan and positive transposes preserve this subspace. The extremal Cartan form lemma now applies. $\square$
+**Proof.** The subspace of forms satisfying the given vanishing and eigenvalue equations is finite dimensional, since it lies in $`(V/\mathfrak u V)^*`$. The normalization and bracket conditions in the definition of a Cartan refinement imply that all the Cartan and positive transposes preserve this subspace. The extremal Cartan form lemma now applies. $`\square`$

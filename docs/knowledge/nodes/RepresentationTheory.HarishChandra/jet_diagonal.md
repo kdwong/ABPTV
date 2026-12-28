@@ -26,20 +26,21 @@ verification:
 
 # The diagonal nilradical action for one Levi direction
 
-Let $y$ be a derivation of $\mathfrak u$ and
-$W=U\oplus\operatorname{Hom}(\mathfrak u^*,U)$. Denote the
-componentwise action of $A$ by $A^\Delta$ and set
+Let $`y`$ be a derivation of $`\mathfrak u`$ and
+$`W=U\oplus\mathrm{Hom}(\mathfrak u^*,U)`$. Denote the
+componentwise action of $`A`$ by $`A^\Delta`$ and set
+
 $$
  \Sigma_X(u,b)=
- (S_Xu,f\mapsto S_X b(f)+ f(yX)u-b(f\circ\operatorname{ad}X)).
+ (S_Xu,f\mapsto S_X b(f)+ f(yX)u-b(f\circ\mathrm{ad}X)).
 $$
 
-**Lemma.** If $S$ is an antirepresentation, so is $\Sigma$.
-Replacing $S$ by $S+T$ adds $T_X^\Delta$ to $\Sigma_X$.
+**Lemma.** If $`S`$ is an antirepresentation, so is $`\Sigma`$.
+Replacing $`S`$ by $`S+T`$ adds $`T_X^\Delta`$ to $`\Sigma_X`$.
 
-**Proof.** The two terms independent of $S$ express the
+**Proof.** The two terms independent of $`S`$ express the
 right adjoint action on the span of the nilradical and one
-element $Y$ acting by $y$. Their bracket has the negative
-sign by Jacobi and $y[X,Z]=[yX,Z]+[X,yZ]$. They commute
+element $`Y`$ acting by $`y`$. Their bracket has the negative
+sign by Jacobi and $`y[X,Z]=[yX,Z]+[X,yZ]`$. They commute
 with all componentwise operators, proving the assertions.
-$\square$
+$`\square`$

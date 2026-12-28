@@ -26,6 +26,6 @@ verification:
 
 # Finite first coinvariants of a simple contragredient
 
-**Proposition.** Suppose $E$ is an irreducible admissible module for a reductive pair with the infinitesimal Iwasawa decomposition. If $M$ spans the image of the nilradical $\mathfrak u$, then the ordinary quotient $E^\vee/ME^\vee$ is finite dimensional.
+**Proposition.** Suppose $`E`$ is an irreducible admissible module for a reductive pair with the infinitesimal Iwasawa decomposition. If $`M`$ spans the image of the nilradical $`\mathfrak u`$, then the ordinary quotient $`E^\vee/ME^\vee`$ is finite dimensional.
 
-**Proof.** The finite contragredient of $E$ is irreducible and admissible. Consequently it is generated over the enveloping algebra by a finite-dimensional compact submodule. Osborne's lemma gives finite generation over $U(\mathfrak u)$. The images of a finite set of generators span the asserted quotient, since the images of $M$ and of $\mathfrak u$ span the same space of operators. $\square$
+**Proof.** The finite contragredient of $`E`$ is irreducible and admissible. Consequently it is generated over the enveloping algebra by a finite-dimensional compact submodule. Osborne's lemma gives finite generation over $`U(\mathfrak u)`$. The images of a finite set of generators span the asserted quotient, since the images of $`M`$ and of $`\mathfrak u`$ span the same space of operators. $`\square`$

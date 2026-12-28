@@ -24,14 +24,16 @@ verification:
 
 # Split families of inducing characters
 
-**Definition.** Let $e$ embed the Levi pair in the ambient pair.
-A complex linear family $A:\Omega\to\mathfrak m$ of split directions
-will mean that each $A(z)$ is central in $\mathfrak m$, is fixed by
+**Definition.** Let $`e`$ embed the Levi pair in the ambient pair.
+A complex linear family $`A:\Omega\to\mathfrak m`$ of split directions
+will mean that each $`A(z)`$ is central in $`\mathfrak m`$, is fixed by
 the compact Levi, and satisfies
-$\kappa_{\mathfrak g}(e A(z),\mathfrak k)=0$. Given a Lie character
-$\nu_0$ of $\mathfrak m$, put
+$`\kappa_{\mathfrak g}(e A(z),\mathfrak k)=0`$. Given a Lie character
+$`\nu_0`$ of $`\mathfrak m`$, put
+
 $$
  \nu_z(X)=\nu_0(X)+\kappa_{\mathfrak g}(e A(z),e X).
 $$
+
 This defines a Lie character, since invariance of the Killing form
-and centrality give $\kappa_{\mathfrak g}(e A(z),e[X,Y])=0$.
+and centrality give $`\kappa_{\mathfrak g}(e A(z),e[X,Y])=0`$.

@@ -23,6 +23,6 @@ verification:
 
 # Direct sums of covariant matrices and central diagonal entries
 
-**Lemma.** If $A$ and $B$ are covariant matrices for the same pair, then the block diagonal matrix $A\oplus B$ is covariant. A diagonal matrix of central elements fixed by the compact action is covariant.
+**Lemma.** If $`A`$ and $`B`$ are covariant matrices for the same pair, then the block diagonal matrix $`A\oplus B`$ is covariant. A diagonal matrix of central elements fixed by the compact action is covariant.
 
-**Proof.** Take the direct sums of the respective complex conjugating matrices and of the infinitesimal matrices. For the central diagonal matrix use the identity and zero, respectively. $\square$
+**Proof.** Take the direct sums of the respective complex conjugating matrices and of the infinitesimal matrices. For the central diagonal matrix use the identity and zero, respectively. $`\square`$

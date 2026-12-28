@@ -29,16 +29,16 @@ verification:
 
 # The algebraic isogeny to the standard symplectic group
 
-**Proposition.** Let $G$ be a smooth geometrically connected
-algebraically simply connected affine algebraic group over $\mathbb R$
+**Proposition.** Let $`G`$ be a smooth geometrically connected
+algebraically simply connected affine algebraic group over $`\mathbb R`$
 whose real tangent Lie algebra is simple. If a splitting Cartan
-subalgebra of this Lie algebra has type $C_r$, then there is an étale
-central isogeny $G\to\operatorname{Sp}_{2r}$ to the standard affine
-symplectic group scheme over $\mathbb R$. For $r\ge1$, the center of the
+subalgebra of this Lie algebra has type $`C_r`$, then there is an étale
+central isogeny $`G\to\mathrm{Sp}_{2r}`$ to the standard affine
+symplectic group scheme over $`\mathbb R`$. For $`r\ge1`$, the center of the
 complex point group of the standard scheme has order two.
 
-**Proof.** The type $C_r$ Lie algebra comparison identifies the tangent
-Lie algebra of $G(\mathbb R)$ with $\mathfrak{sp}_{2r}(\mathbb R)$.
+**Proof.** The type $`C_r`$ Lie algebra comparison identifies the tangent
+Lie algebra of $`G(\mathbb R)`$ with $`\mathfrak{sp}_{2r}(\mathbb R)`$.
 The real point comparison for the standard symplectic scheme gives
 the same tangent Lie algebra by differentiating the isomorphism with
 the real matrix group. The symplectic matrix Lie algebra has zero
@@ -49,13 +49,13 @@ central isogeny.
 The complex points of the standard symplectic scheme identify with
 the complex symplectic matrix group. Its center consists of the
 identity and its negative, which are distinct in positive rank.
-$\square$
+$`\square`$
 
-**Corollary.** In the situation of the proposition, suppose that $r\ge1$
-and that $Z(G(\mathbb C))$ is finite of order at most two. Then
-$G(\mathbb R)$ is isomorphic as a topological group to
-$\operatorname{Sp}(2r,\mathbb R)$.
+**Corollary.** In the situation of the proposition, suppose that $`r\ge1`$
+and that $`Z(G(\mathbb C))`$ is finite of order at most two. Then
+$`G(\mathbb R)`$ is isomorphic as a topological group to
+$`\mathrm{Sp}(2r,\mathbb R)`$.
 
 **Proof.** The center comparison for étale isogenies implies that the
 isogeny in the proposition is an isomorphism. It therefore induces an
-isomorphism of topological groups on real points. $\square$
+isomorphism of topological groups on real points. $`\square`$

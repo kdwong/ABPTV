@@ -29,22 +29,22 @@ verification:
 
 # Values of rational functions at a specialization
 
-Let $R$ be a complex subalgebra of the scalar functions on a set
-$\Omega$, let $S\subset\Omega$, and let $x\in\Omega$.
+Let $`R`$ be a complex subalgebra of the scalar functions on a set
+$`\Omega`$, let $`S\subset\Omega`$, and let $`x\in\Omega`$.
 
-**Definition.** A scalar function $f$ has regular value $a$ at $x$
-relative to $S$ if there exist $p,q\in R$ such that $p(x)\ne0$,
-$pf=q$ on $S$, and $p(x)a=q(x)$.
+**Definition.** A scalar function $`f`$ has regular value $`a`$ at $`x`$
+relative to $`S`$ if there exist $`p,q\in R`$ such that $`p(x)\ne0`$,
+$`pf=q`$ on $`S`$, and $`p(x)a=q(x)`$.
 
-**Lemma.** A function in $R$ has its ordinary value. The property
-depends only on the restriction to $S$. It is preserved by sums,
+**Lemma.** A function in $`R`$ has its ordinary value. The property
+depends only on the restriction to $`S`$. It is preserved by sums,
 products and multiplication by constants, with the corresponding
-operations on values. If every element of $R$ vanishing on $S$
-vanishes at $x$, a regular value at $x$ is unique.
+operations on values. If every element of $`R`$ vanishing on $`S`$
+vanishes at $`x`$, a regular value at $`x`$ is unique.
 
-**Proof.** Take $p=1$ for a function in $R$. Equality on $S$ preserves
+**Proof.** Take $`p=1`$ for a function in $`R`$. Equality on $`S`$ preserves
 the defining relation. For a sum or product use the product of the
 two denominators, and apply induction for finite sums.
-For two pairs $p,q$ and $p',q'$ for the same function,
-$q p'-q'p$ vanishes on $S$, hence at $x$. Cancellation of
-$p(x)p'(x)$ proves uniqueness. $\square$
+For two pairs $`p,q`$ and $`p',q'`$ for the same function,
+$`q p'-q'p`$ vanishes on $`S`$, hence at $`x`$. Cancellation of
+$`p(x)p'(x)`$ proves uniqueness. $`\square`$

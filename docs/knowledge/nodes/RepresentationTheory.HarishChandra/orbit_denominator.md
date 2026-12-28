@@ -27,18 +27,18 @@ verification:
 
 # One denominator for all translates
 
-**Proposition.** Let $K$ be a complex affine group, $A$ a
-subalgebra of its regular functions, and $f$ a regular function.
-Suppose that whenever two elements of $K$ have the same values
-on $A$, their values on every right translate of $f$ agree.
-For each minimal prime $\mathfrak p$ of $A$ there is $d\in A$
-outside $\mathfrak p$ with $d\, f(\,\cdot\, k)\in A$ for all $k\in K$.
-Here $f(\,\cdot\, k)$ means the function $x\mapsto f(xk)$.
+**Proposition.** Let $`K`$ be a complex affine group, $`A`$ a
+subalgebra of its regular functions, and $`f`$ a regular function.
+Suppose that whenever two elements of $`K`$ have the same values
+on $`A`$, their values on every right translate of $`f`$ agree.
+For each minimal prime $`\mathfrak p`$ of $`A`$ there is $`d\in A`$
+outside $`\mathfrak p`$ with $`d\thinspace f(\thinspace\cdot\thinspace k)\in A`$ for all $`k\in K`$.
+Here $`f(\thinspace\cdot\thinspace k)`$ means the function $`x\mapsto f(xk)`$.
 
-**Proof.** Identify $A$ with its inverse image in the coordinate
+**Proof.** Identify $`A`$ with its inverse image in the coordinate
 algebra using separation of points by regular functions.
 The generic fibre proposition supplies a denominator for each
-individual translate. The right translates of $f$ span a finite
+individual translate. The right translates of $`f`$ span a finite
 dimensional space, so finitely many of them span the same space.
 Take the product of the denominators for these translates.
-It stays outside $\mathfrak p$ by primality. $\square$
+It stays outside $`\mathfrak p`$ by primality. $`\square`$

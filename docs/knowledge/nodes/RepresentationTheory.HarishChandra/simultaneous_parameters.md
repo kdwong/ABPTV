@@ -33,4 +33,4 @@ simple and every prescribed map is invertible.
 the reducibility points. For each prescribed pair take one
 coefficient nonzero at the specialization point. Exclude its
 finitely many zeros on the common domain. The resulting maps
-are nonzero between simple modules, hence bijective. $\square$
+are nonzero between simple modules, hence bijective. $`\square`$

@@ -23,6 +23,6 @@ verification:
 
 # Eigenforms at roots of the minimal polynomial
 
-**Lemma.** Suppose $A$ acts algebraically on $V/U$. If the quotient has no eigenform of exponent in $\chi-\mathbb R_{\ge0}$, a polynomial nonvanishing on this ray annihilates the quotient.
+**Lemma.** Suppose $`A`$ acts algebraically on $`V/U`$. If the quotient has no eigenform of exponent in $`\chi-\mathbb R_{\ge0}`$, a polynomial nonvanishing on this ray annihilates the quotient.
 
-**Proof.** If $\eta$ on the ray were a root of the minimal polynomial $p$, then $q=p/(X-\eta)$ would give a nonzero operator on the quotient. Choose a linear form $g$ there nonzero on its image. Then $gq(A)$ is an eigenform at $\eta$, a contradiction. $\square$
+**Proof.** If $`\eta`$ on the ray were a root of the minimal polynomial $`p`$, then $`q=p/(X-\eta)`$ would give a nonzero operator on the quotient. Choose a linear form $`g`$ there nonzero on its image. Then $`gq(A)`$ is an eigenform at $`\eta`$, a contradiction. $`\square`$

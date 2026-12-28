@@ -26,8 +26,8 @@ verification:
 
 # Cancellation modulo a principal ideal at a point
 
-**Definition.** In a complex algebra $R$ of functions, $d\in R$ preserves divisibility by $p$ at $x$ if $df=pg$ in $R$ implies $af=pb$ for some $a,b\in R$ with $a(x)\ne0$.
+**Definition.** In a complex algebra $`R`$ of functions, $`d\in R`$ preserves divisibility by $`p`$ at $`x`$ if $`df=pg`$ in $`R`$ implies $`af=pb`$ for some $`a,b\in R`$ with $`a(x)\ne0`$.
 
-**Lemma.** This property holds if $d(x)\ne0$ and is closed under multiplication, powers, and equality of functions.
+**Lemma.** This property holds if $`d(x)\ne0`$ and is closed under multiplication, powers, and equality of functions.
 
-**Proof.** In the first case take $a=d$. If $d_1d_2 f=pg$ then $a_1d_2 f=pb_1$ with $a_1(x)\ne0$. Applying the second cancellation to $d_2(a_1f)$ gives $a_2a_1f=pb_2$ with $a_2(x)\ne0$. Powers follow by induction and equality by substitution. $\square$
+**Proof.** In the first case take $`a=d`$. If $`d_1d_2 f=pg`$ then $`a_1d_2 f=pb_1`$ with $`a_1(x)\ne0`$. Applying the second cancellation to $`d_2(a_1f)`$ gives $`a_2a_1f=pb_2`$ with $`a_2(x)\ne0`$. Powers follow by induction and equality by substitution. $`\square`$

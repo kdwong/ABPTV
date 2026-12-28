@@ -31,10 +31,10 @@ inducing characters add under pullback. Fix simultaneous compact
 realizations of the direct induction, of the inner induction, and
 of the outer induction from the latter.
 
-**Proposition.** There exists a single compact Levi morphism $a$
+**Proposition.** There exists a single compact Levi morphism $`a`$
 from the direct realization to the inner realization, making the
 direct family a compact realization of the outer induction. Inner
-evaluation composed with $a$ is direct evaluation.
+evaluation composed with $`a`$ is direct evaluation.
 
 **Proof.** For each parameter, compare both the direct and iterated
 realizations with the algebraic direct induction. The resulting
@@ -44,4 +44,4 @@ All these isomorphisms agree as linear maps by separation of the
 iterated realization by compact translates of the composite
 evaluation. Compose this fixed isomorphism with the outer evaluation.
 The normalized covariance, separation and fullness follow from the
-corresponding assertions for the iterated realization. $\square$
+corresponding assertions for the iterated realization. $`\square`$

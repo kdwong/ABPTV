@@ -23,6 +23,6 @@ verification:
 
 # Normalized standard operators on a compact realization
 
-**Definition.** Let $\rho$ be the common compact action, $\pi_i(z)$ the infinitesimal actions, and $C_i$ the finite sets of walls separating the chambers from a fixed initial chamber. Write $i\le j$ for $C_i\subseteq C_j$. Fix a point $x$ and a direction $w$ in the space of characters.
+**Definition.** Let $`\rho`$ be the common compact action, $`\pi_i(z)`$ the infinitesimal actions, and $`C_i`$ the finite sets of walls separating the chambers from a fixed initial chamber. Write $`i\le j`$ for $`C_i\subseteq C_j`$. Fix a point $`x`$ and a direction $`w`$ in the space of characters.
 
-A normalized system consists of maps $D_{ji}$ at $x$ which for every $i\le j$ are nonzero regular specializations in direction $w$ and span the entire space of such specializations. Moreover $D_{ii}=1$, and $D_{ki}=D_{kj}D_{ji}$ for every $i\le j\le k$. One rational cocycle on a Zariski dense set must specialize regularly at $x$ to all these maps for $i\le j$. No regularity of the inverse is required at $x$.
+A normalized system consists of maps $`D_{ji}`$ at $`x`$ which for every $`i\le j`$ are nonzero regular specializations in direction $`w`$ and span the entire space of such specializations. Moreover $`D_{ii}=1`$, and $`D_{ki}=D_{kj}D_{ji}`$ for every $`i\le j\le k`$. One rational cocycle on a Zariski dense set must specialize regularly at $`x`$ to all these maps for $`i\le j`$. No regularity of the inverse is required at $`x`$.

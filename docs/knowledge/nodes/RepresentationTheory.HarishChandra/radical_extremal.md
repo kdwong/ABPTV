@@ -23,12 +23,12 @@ verification:
 
 # The radical and socle under uniqueness of the extremal submodules
 
-**Lemma.** If $B$ is the greatest proper submodule of a pair module
-$X$, then $\operatorname{rad}X=B$. If $C$ is its least nonzero
-submodule, then $\operatorname{soc}X=C$.
+**Lemma.** If $`B`$ is the greatest proper submodule of a pair module
+$`X`$, then $`\mathrm{rad}X=B`$. If $`C`$ is its least nonzero
+submodule, then $`\mathrm{soc}X=C`$.
 
 **Proof.** The greatest proper submodule is maximal proper.
 Every maximal proper submodule is contained in it and hence is
-equal to it. Thus their intersection is $B$. Dually every minimal
-nonzero submodule contains $C$, which is itself minimal nonzero,
-so their sum is $C$. $\square$
+equal to it. Thus their intersection is $`B`$. Dually every minimal
+nonzero submodule contains $`C`$, which is itself minimal nonzero,
+so their sum is $`C`$. $`\square`$

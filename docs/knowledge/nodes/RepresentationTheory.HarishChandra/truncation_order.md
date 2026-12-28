@@ -25,20 +25,22 @@ verification:
 
 # The order on submodules is reflected in a single truncation
 
-**Theorem.** Let $V$ be an admissible algebraic module for
+**Theorem.** Let $`V`$ be an admissible algebraic module for
 a reductive pair with integral Iwasawa grading and ordinary
-exponent bounds $[b,c]$. Assume the minimal nilradical is
-finite dimensional and nilpotent. If $c<b+d$ and
-$\pi:V\to V/\mathfrak u^d V$ is projection, then
+exponent bounds $`[b,c]`$. Assume the minimal nilradical is
+finite dimensional and nilpotent. If $`c<b+d`$ and
+$`\pi:V\to V/\mathfrak u^d V`$ is projection, then
+
 $$
  \pi(U)\subseteq\pi(C)\quad\Longleftrightarrow\quad U\subseteq C
 $$
-for all pair submodules $U,C\subseteq V$. In particular the
+
+for all pair submodules $`U,C\subseteq V`$. In particular the
 map of submodules is strictly increasing.
 
 **Proof.** For the direct implication take the quotient
-$q:V\to V/C$. It is admissible by compact complete reducibility
+$`q:V\to V/C`$. It is admissible by compact complete reducibility
 and inherits the same bounds by pullback. By functoriality,
-$q(U)\subseteq\mathfrak u^d(V/C)$. The detection theorem gives
-$q(U)=0$. The other implication follows from linearity.
-$\square$
+$`q(U)\subseteq\mathfrak u^d(V/C)`$. The detection theorem gives
+$`q(U)=0`$. The other implication follows from linearity.
+$`\square`$

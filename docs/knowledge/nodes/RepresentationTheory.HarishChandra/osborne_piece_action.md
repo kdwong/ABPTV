@@ -24,6 +24,6 @@ verification:
 
 # The kernel and action on a single degree
 
-**Lemma.** For $v\in F_n$ one has $\iota_n(v)=0$ if and only if $v\in R_n$. Also $s(X)\iota_n(v)=\iota_{n+1}(\sigma(X)v)$. For a finite family of vectors in $F_n$ their sum belongs to $F_n$ and its class is the sum of their classes.
+**Lemma.** For $`v\in F_n`$ one has $`\iota_n(v)=0`$ if and only if $`v\in R_n`$. Also $`s(X)\iota_n(v)=\iota_{n+1}(\sigma(X)v)`$. For a finite family of vectors in $`F_n`$ their sum belongs to $`F_n`$ and its class is the sum of their classes.
 
-**Proof.** A sequence supported in degree $n$ belongs to the denominator precisely when its value there belongs to $R_n$. The formula for $s(X)$ is the definition of the shift applied to such a sequence. The last assertion follows by linearity. $\square$
+**Proof.** A sequence supported in degree $`n`$ belongs to the denominator precisely when its value there belongs to $`R_n`$. The formula for $`s(X)`$ is the definition of the shift applied to such a sequence. The last assertion follows by linearity. $`\square`$

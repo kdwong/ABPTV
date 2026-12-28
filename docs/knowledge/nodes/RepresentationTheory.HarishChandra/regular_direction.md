@@ -27,21 +27,21 @@ verification:
 
 # Regular directions for two parabolics with common Levi
 
-Write $A,B$ for parabolic splittings with the same Levi algebra and
-write $j_-$ for the inclusion of the kernel of the second Levi
-projection. Let $\nu_z$ be a line of characters of the Levi.
+Write $`A,B`$ for parabolic splittings with the same Levi algebra and
+write $`j_-`$ for the inclusion of the kernel of the second Levi
+projection. Let $`\nu_z`$ be a line of characters of the Levi.
 
-**Definition.** A regular direction is a linear form $\eta$ on
-$\mathfrak g$ vanishing on $\mathfrak k$ and restricting to
-$\nu_1-\nu_0$ through each Levi projection, such that every $Y$
-with $\eta([Y,\mathfrak g])=0$ belongs to the Levi.
+**Definition.** A regular direction is a linear form $`\eta`$ on
+$`\mathfrak g`$ vanishing on $`\mathfrak k`$ and restricting to
+$`\nu_1-\nu_0`$ through each Levi projection, such that every $`Y`$
+with $`\eta([Y,\mathfrak g])=0`$ belongs to the Levi.
 
 **Lemma.** The second radical is finite dimensional. There exists
-a linear map $c:\mathfrak g\to\mathfrak k$ with
-$X-c(X)\in\mathfrak p$ for all $X$. The direction vanishes on
+a linear map $`c:\mathfrak g\to\mathfrak k`$ with
+$`X-c(X)\in\mathfrak p`$ for all $`X`$. The direction vanishes on
 the second radical and on all brackets within either parabolic.
 
 **Proof.** The radical embeds in the ambient algebra. Take a linear
-section of the sum map of the first parabolic and $\mathfrak k$
+section of the sum map of the first parabolic and $`\mathfrak k`$
 and project onto the second factor. The vanishing assertions
-follow from the character restrictions. $\square$
+follow from the character restrictions. $`\square`$

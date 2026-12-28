@@ -24,27 +24,29 @@ verification:
 
 # Absolute convergence of the scalar rank one integral
 
-**Proposition.** Let $E,F$ be real normed vector spaces of finite
-dimensions $m,k$ with additive Haar measures. If $4s>m+2k$, then
-$$
- (x,y)\longmapsto \big((1+\|x\|^2)^2+\|y\|^2\big)^{-s}
-$$
-is integrable on $E\times F$.
+**Proposition.** Let $`E,F`$ be real normed vector spaces of finite
+dimensions $`m,k`$ with additive Haar measures. If $`4s>m+2k`$, then
 
-**Proof.** Choose $a>m$ and $b>k$ with $a/4+b/2=s$. The quantity
-in parentheses dominates both $(1+\|x\|^2)^2$ and $1+\|y\|^2$.
+$$
+ (x,y)\longmapsto \big((1+\Vert x\Vert^2)^2+\Vert y\Vert^2\big)^{-s}
+$$
+
+is integrable on $`E\times F`$.
+
+**Proof.** Choose $`a>m`$ and $`b>k`$ with $`a/4+b/2=s`$. The quantity
+in parentheses dominates both $`(1+\Vert x\Vert^2)^2`$ and $`1+\Vert y\Vert^2`$.
 Consequently the integrand is bounded above by
-$(1+\|x\|^2)^{-a/2}(1+\|y\|^2)^{-b/2}$. Each factor is integrable
+$`(1+\Vert x\Vert^2)^{-a/2}(1+\Vert y\Vert^2)^{-b/2}`$. Each factor is integrable
 on the corresponding space by the radial integral criterion. Fubini's
-theorem proves the claim. $\square$
+theorem proves the claim. $`\square`$
 
-**Corollary.** For $s=(m+2k)/4+t/2$ the conclusion holds for every
-$t>0$. In rank one these are the exponents of the scalar section
+**Corollary.** For $`s=(m+2k)/4+t/2`$ the conclusion holds for every
+$`t>0`$. In rank one these are the exponents of the scalar section
 in coordinates scaled so that its denominator has the displayed
-form, with $m=\dim\mathfrak g_\alpha$ and
-$k=\dim\mathfrak g_{2\alpha}$. The case $k=0$ is included.
+form, with $`m=\dim\mathfrak g_\alpha`$ and
+$`k=\dim\mathfrak g_{2\alpha}`$. The case $`k=0`$ is included.
 
-**Proof.** The hypothesis is equivalent to $2t>0$. $\square$
+**Proof.** The hypothesis is equivalent to $`2t>0`$. $`\square`$
 
 This verifies the numerical integral used for
 [[node:unitary_shimura.tempered_domination|scalar domination]].

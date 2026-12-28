@@ -28,4 +28,4 @@ intertwines the complexifications of their differentials.
 **Proof.** The assertion on a real tangent follows by differentiating
 the identity of the two orbit maps. On a simple tensor it follows
 by complex linearity of the intertwiner. Additivity extends the
-identity to every complexified tangent. $\square$
+identity to every complexified tangent. $`\square`$

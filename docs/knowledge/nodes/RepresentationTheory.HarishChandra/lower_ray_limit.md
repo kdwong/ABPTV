@@ -22,6 +22,6 @@ verification:
 
 # Specialization of a lower ray for a finite set of weights
 
-**Lemma.** Let $S\subset\mathbb C^2$ be finite, let $\chi,\delta\in\mathbb C$, and suppose that for every $t>0$ there is a pair $(\mu,\eta)\in S$ with $\mu+t\eta\in\chi+t\delta-\mathbb R_{\ge0}$. Then $\mu\in\chi-\mathbb R_{\ge0}$ for some $(\mu,\eta)\in S$.
+**Lemma.** Let $`S\subset\mathbb C^2`$ be finite, let $`\chi,\delta\in\mathbb C`$, and suppose that for every $`t>0`$ there is a pair $`(\mu,\eta)\in S`$ with $`\mu+t\eta\in\chi+t\delta-\mathbb R_{\ge0}`$. Then $`\mu\in\chi-\mathbb R_{\ge0}`$ for some $`(\mu,\eta)\in S`$.
 
-**Proof.** For each pair the condition is the vanishing of the imaginary part of $\chi+t\delta-\mu-t\eta$ together with nonnegativity of its real part. It holds on a closed subset of the real line. The finite union of these closed sets contains every positive $t$, hence contains zero. $\square$
+**Proof.** For each pair the condition is the vanishing of the imaginary part of $`\chi+t\delta-\mu-t\eta`$ together with nonnegativity of its real part. It holds on a closed subset of the real line. The finite union of these closed sets contains every positive $`t`$, hence contains zero. $`\square`$

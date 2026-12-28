@@ -55,45 +55,53 @@ verification:
 
 # Exhaustion of the four spherical petite compact families
 
-Let $G$ be one of the groups in Lemmas 12.1, 12.4, 12.7, and 12.9,
-let $K$ be the specified maximal compact subgroup, and let $M=K\cap A$
-for the specified split Cartan subgroup $A$. A spherical petite
-$K$-type is an irreducible petite $K$-representation with a nonzero
-$M$-fixed vector. Write $\Sigma_K(G,1)$ for its set of isomorphism classes,
-as in [[node:unitary_shimura.petite_type_sets|Definition 10.7]]. Let $\mathcal C$ be the family displayed in the
+Let $`G`$ be one of the groups in Lemmas 12.1, 12.4, 12.7, and 12.9,
+let $`K`$ be the specified maximal compact subgroup, and let $`M=K\cap A`$
+for the specified split Cartan subgroup $`A`$. A spherical petite
+$`K`$-type is an irreducible petite $`K`$-representation with a nonzero
+$`M`$-fixed vector. Write $`\Sigma_K(G,1)`$ for its set of isomorphism classes,
+as in [[node:unitary_shimura.petite_type_sets|Definition 10.7]]. Let $`\mathcal C`$ be the family displayed in the
 corresponding lemma, including every indicated middle-degree choice.
 
 **Theorem.** For each of the four groups,
-$$\Sigma_K(G,1)=\mathcal C\cup\{\mathbf1\}.$$
+
+$$
+\Sigma_K(G,1)=\mathcal C\cup\lbrace\mathbf1\rbrace.
+$$
+
 Consequently, assuming [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]], the displayed family detects
 spherical unitarity. The trivial type is petite: every compact root
 generator acts on it by zero.
 
 **Proof.** The previously proved compact calculations show that every
-member of $\mathcal C$ is petite and spherical. We prove the converse.
+member of $`\mathcal C`$ is petite and spherical. We prove the converse.
 All identifications below are identifications of compact representations.
 
-For $G=\operatorname{SL}(n,\mathbb R)$, the level bound and the
+For $`G=\mathrm{SL}(n,\mathbb R)`$, the level bound and the
 orthogonal highest-weight realization embed a spherical petite compact
 representation into a tensor product of two exterior powers. Invariance
 under the determinant-one diagonal signs forces their degrees to agree.
 The image of a highest-weight vector is a nonzero multiple of the square
 of an isotropic exterior vector. Its irreducible compact span is therefore
-the given compact representation. Degree zero gives $\mathbf1$; positive
+the given compact representation. Degree zero gives $`\mathbf1`$; positive
 degree gives the weights in [[node:unitary_shimura.orthogonal_exterior_weights|Lemma 12.1]]. The two possible last-coordinate
 signs are retained in middle degree.
 
-For $G=\operatorname{Sp}(2n,\mathbb R)$, identify $K$ with $U(n)$.
+For $`G=\mathrm{Sp}(2n,\mathbb R)`$, identify $`K`$ with $`U(n)`$.
 The phase and difference rotations give, for every torus weight
-$(m_1,\ldots,m_n)$,
-$$|m_i|\leq2,\qquad |m_i-m_j|\leq2.$$
-A nonzero $M$-fixed vector has an even torus weight. If its total weight
+$`(m_1,\ldots,m_n)`$,
+
+$$
+|m_i|\leq2,\qquad |m_i-m_j|\leq2.
+$$
+
+A nonzero $`M`$-fixed vector has an even torus weight. If its total weight
 is nonzero, ordering its coordinates and applying the positive-root
-weight bounds gives a highest-weight vector with coordinates $0,2$, or
-with coordinates $0,-2$. If the total weight is zero, the highest weight
-has entries in $\{-1,0,1\}$, with equally many entries $1$ and $-1$.
+weight bounds gives a highest-weight vector with coordinates $`0,2`$, or
+with coordinates $`0,-2`$. If the total weight is zero, the highest weight
+has entries in $`\lbrace-1,0,1\rbrace`$, with equally many entries $`1`$ and $`-1`$.
 These are precisely the three rows of [[node:unitary_shimura.type_c_symplectic_petite_table|Lemma 12.4]]. Degree zero includes
-$\mathbf1$.
+$`\mathbf1`$.
 
 For the equal orthogonal product, use both orientations of a paired
 compact root rotation. The irreducible compact representation is an
@@ -106,35 +114,35 @@ in middle degree, the two factorwise Hodge operators select the indicated
 constituents. The embeddings into these irreducible targets are
 isomorphisms. When one factor is trivial, the preceding special-linear
 calculation classifies the other factor. This gives exactly Table 4,
-including $\mathbf1$.
+including $`\mathbf1`$.
 
 For the odd orthogonal product, the doubled rotation in the larger
 factor forces that factor to have level at most one. The paired bounds
 then give either two exterior factors, or a trivial larger factor and
 a level-two smaller factor. In the exterior case, the diagonal signs
-force the degrees to be $k,k$ or $k+1,k$. The middle exterior power splits
+force the degrees to be $`k,k`$ or $`k+1,k`$. The middle exterior power splits
 by the Hodge operator in the even-dimensional factor, and both choices
 are retained. The remaining one-factor case is the special-linear
-calculation. In rank one, $\operatorname{SO}(1)$ is trivial and the doubled
+calculation. In rank one, $`\mathrm{SO}(1)`$ is trivial and the doubled
 rotation bound leaves the trivial representation and the two middle
 exterior characters. Thus [[node:unitary_shimura.type_b_petite_table|Lemma 12.9]] gives the complete family in every
 rank under consideration.
 
 The original-group comparisons preserve the compact Cartan, normalized
 root rotations, and level bounds. A spherical irreducible compact type
-descends through a central compact quotient whose kernel lies in $M$;
+descends through a central compact quotient whose kernel lies in $`M`$;
 the proved spherical descent and compact comparisons therefore preserve
 these identifications on the supplied original realizations.
 
 Finally, the invariant Hermitian form is normalized to be positive on
 the spherical line, so its restriction to the trivial isotypic subspace
 is nonnegative. The equality of compact families identifies
-nonnegativity on the displayed types together with $\mathbf1$ with
+nonnegativity on the displayed types together with $`\mathbf1`$ with
 nonnegativity on the full spherical petite family. [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] gives
 unitarizability. Conversely, spherical uniqueness identifies the
 normalized form of a unitarizable irreducible spherical module with a
 positive definite form. This proves all four detection assertions.
-$\square$
+$`\square`$
 
 [[node:unitary_shimura.spherical_unitarity_detection|Theorem 13.23]] is the only admitted result used in these detection
 deductions. Theorems 13.10 and (13.12) are not required for this direct

@@ -43,4 +43,4 @@ holds on every translate of the given direction in every
 chamber. Pullback of the inner operators and induction in stages
 give the adjacent specializations with injective transpose.
 Apply simultaneous normalization and use induction on the
-number of intervals. $\square$
+number of intervals. $`\square`$

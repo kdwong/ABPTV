@@ -28,10 +28,10 @@ verification:
 
 # An affine line in the direction of a split grading
 
-**Definition.** Let $a$ be a grading for opposite parabolics and
-$\eta=\kappa(a,-)$. We consider affine lines of inducing characters
-with slope $\eta|_{\mathfrak l}$. Assume the symmetric decomposition,
-$\eta(\mathfrak k)=0$, and equality of the full stabilizer with the
+**Definition.** Let $`a`$ be a grading for opposite parabolics and
+$`\eta=\kappa(a,-)`$. We consider affine lines of inducing characters
+with slope $`\eta|_{\mathfrak l}`$. Assume the symmetric decomposition,
+$`\eta(\mathfrak k)=0`$, and equality of the full stabilizer with the
 compact Levi.
 
 **Theorem.** Suppose the inducing module is irreducible and admissible.
@@ -40,9 +40,9 @@ irreducible outside a countable set. For opposite parabolics at
 any parameter with finitely generated source, the regular values
 of rational families of intertwining operators form a line.
 
-**Proof.** For a parabolic with another grading $c$ the element $a$
-commutes with $c$. The slope therefore vanishes on its radical
+**Proof.** For a parabolic with another grading $`c`$ the element $`a`$
+commutes with $`c`$. The slope therefore vanishes on its radical
 by invariance of the Killing form. Semisimplicity of the grading
 and the theorem on regular functions of the symmetric orbit give
 generic irreducibility. For the opposite endpoints use existence
-and uniqueness of regular specializations. $\square$
+and uniqueness of regular specializations. $`\square`$

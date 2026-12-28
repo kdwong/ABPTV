@@ -30,7 +30,7 @@ verification:
 **Theorem.** Let two opposite parabolic splittings in a reductive
 pair have the same reductive Levi. Suppose their normalized
 inductions of a nonzero admissible Levi module have a common
-compact realization on the line $\nu_z$ with regular direction.
+compact realization on the line $`\nu_z`$ with regular direction.
 Suppose one member of the first family is finitely generated.
 Then outside a countable subset of the line there is a nonzero
 intertwining map between the two corresponding inductions.
@@ -45,4 +45,4 @@ by the infinitesimal Iwasawa sum. Compact evaluation gives
 admissibility. One finitely generated realization gives a
 countable spanning set. The formal intertwiner with constant
 coefficient the identity specializes by the theorem on
-ordinary parameters. $\square$
+ordinary parameters. $`\square`$

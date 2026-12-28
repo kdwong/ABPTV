@@ -23,11 +23,11 @@ verification:
 # Dual families for a nondegenerate bilinear form
 
 **Lemma.** For a finite dimensional complex Lie algebra and a
-bilinear form $B$ with zero left kernel, any basis $e_i$ admits
-a family $z_i$ with
-$\sum_i B(z_i,X)e_i=X=\sum_i B(X,e_i)z_i$ for all $X$.
+bilinear form $`B`$ with zero left kernel, any basis $`e_i`$ admits
+a family $`z_i`$ with
+$`\sum_i B(z_i,X)e_i=X=\sum_i B(X,e_i)z_i`$ for all $`X`$.
 
-**Proof.** The linear map $B$ into the dual space is an isomorphism
-by equality of dimensions. Take for $z_i$ the preimages of the
+**Proof.** The linear map $`B`$ into the dual space is an isomorphism
+by equality of dimensions. Take for $`z_i`$ the preimages of the
 coordinate forms. The first identity is the basis expansion.
-Apply $B$ to the second and evaluate on the basis vectors. $\square$
+Apply $`B`$ to the second and evaluate on the basis vectors. $`\square`$

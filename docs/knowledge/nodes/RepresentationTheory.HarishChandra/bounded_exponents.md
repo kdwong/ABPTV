@@ -26,18 +26,18 @@ verification:
 
 # Uniform ordinary exponent bounds on submodules
 
-**Definition.** Set $NU=\sum_{Y\in N}YU$ for a set of
-endomorphisms $N$ and a subspace $U$. Fix a grading element
-$H$, bounds $b,c\in\mathbb R$, and a Lie homomorphism
-$i:\mathfrak u\to\mathfrak g$. Uniform ordinary exponent bounds
-on $V$ mean that $b\le\operatorname{Re}\eta\le c$ for every
-exponent $\eta$ of an $H$-eigenform on $U/\mathfrak uU$,
-for every $(\mathfrak g,K)$-submodule $U\subseteq V$.
-A form on $U$ can be extended linearly to $V$.
+**Definition.** Set $`NU=\sum_{Y\in N}YU`$ for a set of
+endomorphisms $`N`$ and a subspace $`U`$. Fix a grading element
+$`H`$, bounds $`b,c\in\mathbb R`$, and a Lie homomorphism
+$`i:\mathfrak u\to\mathfrak g`$. Uniform ordinary exponent bounds
+on $`V`$ mean that $`b\le\mathrm{Re}\eta\le c`$ for every
+exponent $`\eta`$ of an $`H`$-eigenform on $`U/\mathfrak uU`$,
+for every $`(\mathfrak g,K)`$-submodule $`U\subseteq V`$.
+A form on $`U`$ can be extended linearly to $`V`$.
 
 **Lemma.** This condition is inherited by quotients.
 
 **Proof.** Take the inverse image of the submodule and pull
 the form back along the quotient map. It stays nonzero by
 surjectivity, and the two action identities are preserved by
-intertwining. $\square$
+intertwining. $`\square`$

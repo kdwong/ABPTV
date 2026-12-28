@@ -26,4 +26,4 @@ verification:
 
 **Lemma.** For normalized induction from an admissible module, factorization of ordinary eigenforms through evaluation for any set of generators and any lower ray implies the corresponding factorization after passage to the finite bidual of the inducing module.
 
-**Proof.** The canonical bidual isomorphism induces a surjection by exactness of induction. Naturality of evaluation and injectivity of the bidual map show that the evaluation kernel maps onto the evaluation kernel. Pull back ordinary eigenforms. $\square$
+**Proof.** The canonical bidual isomorphism induces a surjection by exactness of induction. Naturality of evaluation and injectivity of the bidual map show that the evaluation kernel maps onto the evaluation kernel. Pull back ordinary eigenforms. $`\square`$

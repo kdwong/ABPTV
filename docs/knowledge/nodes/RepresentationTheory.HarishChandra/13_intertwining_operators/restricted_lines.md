@@ -26,12 +26,12 @@ verification:
 # The two lines in the adjoint tensor power
 
 **Proposition.** For the preceding Iwasawa coordinates and every
-strictly positive $x$, the adjoint tensor power construction gives
-an extremal pair for $N$, $H_i=-A(\alpha_i^\vee)$, $A(x)$ and $X_j$.
+strictly positive $`x`$, the adjoint tensor power construction gives
+an extremal pair for $`N`$, $`H_i=-A(\alpha_i^\vee)`$, $`A(x)`$ and $`X_j`$.
 
-**Proof.** Every vector of $N$ has nonzero weight for $A(x)$.
-The kernel of $p$ is stable under $N$, $A(x)$ and the $H_i$.
-The $f_j$ are eigenvectors of $A(x)$ and $H_i$, of respective weights
-$-c_jx(\alpha(j))$ and $c_j\langle\alpha(j),\alpha_i^\vee\rangle$.
-Their span is stable under all $X_j$. The determinant formula with
-restricted multiplicities therefore applies. $\square$
+**Proof.** Every vector of $`N`$ has nonzero weight for $`A(x)`$.
+The kernel of $`p`$ is stable under $`N`$, $`A(x)`$ and the $`H_i`$.
+The $`f_j`$ are eigenvectors of $`A(x)`$ and $`H_i`$, of respective weights
+$`-c_jx(\alpha(j))`$ and $`c_j\langle\alpha(j),\alpha_i^\vee\rangle`$.
+Their span is stable under all $`X_j`$. The determinant formula with
+restricted multiplicities therefore applies. $`\square`$

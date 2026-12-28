@@ -24,6 +24,6 @@ verification:
 
 # Simultaneous bounds on finitely many polynomials
 
-**Lemma.** Let $S$ generate a complex algebra. Every finite set of elements of the algebra satisfies the polynomial estimate with a common degree $d$ and a common real constant $C\ge1$.
+**Lemma.** Let $`S`$ generate a complex algebra. Every finite set of elements of the algebra satisfies the polynomial estimate with a common degree $`d`$ and a common real constant $`C\ge1`$.
 
-**Proof.** The monomials in $S$ span the algebra. A monomial of degree $r$ satisfies the estimate with $d=r$ and $C=1$. For a scalar multiple multiply the constant by the modulus of the scalar. For a sum take the larger degree and add the constants. Finally increase the degrees and constants to common upper bounds. $\square$
+**Proof.** The monomials in $`S`$ span the algebra. A monomial of degree $`r`$ satisfies the estimate with $`d=r`$ and $`C=1`$. For a scalar multiple multiply the constant by the modulus of the scalar. For a sum take the larger degree and add the constants. Finally increase the degrees and constants to common upper bounds. $`\square`$

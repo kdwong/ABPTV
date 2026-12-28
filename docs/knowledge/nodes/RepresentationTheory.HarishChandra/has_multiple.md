@@ -30,8 +30,8 @@ verification:
 
 # Scalar multiples with cancellable denominators
 
-**Definition.** Given an algebra $R$ of functions, $p\in R$, a point $x$, and a subset $S$, write $F\in M(m)$ if $dF=mb$ on $S$ where $b\in R$ and $d$ preserves divisibility by $p$ at $x$.
+**Definition.** Given an algebra $`R`$ of functions, $`p\in R`$, a point $`x`$, and a subset $`S`$, write $`F\in M(m)`$ if $`dF=mb`$ on $`S`$ where $`b\in R`$ and $`d`$ preserves divisibility by $`p`$ at $`x`$.
 
-**Proposition.** Membership depends only on values on $S$. Each $M(m)$ is closed under finite sums, and products from $M(m),M(n)$ belong to $M(mn)$. Regular functions at $x$ belong to $M(1)$. If $S$ determines polynomial identities and $1\in M(p)$, then $p(x)\ne0$.
+**Proposition.** Membership depends only on values on $`S`$. Each $`M(m)`$ is closed under finite sums, and products from $`M(m),M(n)`$ belong to $`M(mn)`$. Regular functions at $`x`$ belong to $`M(1)`$. If $`S`$ determines polynomial identities and $`1\in M(p)`$, then $`p(x)\ne0`$.
 
-**Proof.** Clear denominators by multiplication, using closure of cancellable denominators under products. A denominator nonzero at $x$ is cancellable. For the last assertion the relation $d=pb$ on $S$ holds identically. Cancellation gives $a\cdot 1=pc$ with $a(x)\ne0$, as required. $\square$
+**Proof.** Clear denominators by multiplication, using closure of cancellable denominators under products. A denominator nonzero at $`x`$ is cancellable. For the last assertion the relation $`d=pb`$ on $`S`$ holds identically. Cancellation gives $`a\cdot 1=pc`$ with $`a(x)\ne0`$, as required. $`\square`$

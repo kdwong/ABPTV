@@ -28,6 +28,6 @@ verification:
 
 # Evaluation and divisibility of vector polynomials
 
-**Lemma.** Vector polynomials over $\mathbb C$ are determined by their evaluations. Multiplication by $z$ is injective, and evaluation at $a$ sends $Tf$ to $a f(a)$. Evaluation is onto with kernel $(T-a)V[z]$. For an affine family $A(z)$, the action $\widetilde A$ satisfies $(\widetilde A f)(a)=A(a)f(a)$.
+**Lemma.** Vector polynomials over $`\mathbb C`$ are determined by their evaluations. Multiplication by $`z`$ is injective, and evaluation at $`a`$ sends $`Tf`$ to $`a f(a)`$. Evaluation is onto with kernel $`(T-a)V[z]`$. For an affine family $`A(z)`$, the action $`\widetilde A`$ satisfies $`(\widetilde A f)(a)=A(a)f(a)`$.
 
-**Proof.** Apply every linear form to the coefficients. A scalar polynomial vanishing at infinitely many points is zero. This gives both uniqueness and injectivity of multiplication by $z$. Evaluation on constants is onto. For a monomial $z^n v$, subtract its value $a^n v$ and use the divisibility of $z^n-a^n$ by $z-a$. Additivity gives the assertion on the kernel. The two evaluation formulas follow by linearity. $\square$
+**Proof.** Apply every linear form to the coefficients. A scalar polynomial vanishing at infinitely many points is zero. This gives both uniqueness and injectivity of multiplication by $`z`$. Evaluation on constants is onto. For a monomial $`z^n v`$, subtract its value $`a^n v`$ and use the divisibility of $`z^n-a^n`$ by $`z-a`$. Additivity gives the assertion on the kernel. The two evaluation formulas follow by linearity. $`\square`$

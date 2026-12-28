@@ -26,23 +26,23 @@ verification:
 
 # Finiteness of Hom and the central action on a Harish-Chandra module
 
-**Theorem.** Let $V$ be a rational $(\mathfrak g,K)$-module finitely
-generated over $U(\mathfrak g)$, and let $W$ be an admissible
-$(\mathfrak g,K)$-module. Then
-$\operatorname{Hom}_{\mathfrak g,K}(V,W)$ is finite-dimensional.
+**Theorem.** Let $`V`$ be a rational $`(\mathfrak g,K)`$-module finitely
+generated over $`U(\mathfrak g)`$, and let $`W`$ be an admissible
+$`(\mathfrak g,K)`$-module. Then
+$`\mathrm{Hom}_{\mathfrak g,K}(V,W)`$ is finite-dimensional.
 
-**Proof.** Fix finitely many generators $v_1,\ldots,v_s$. For each
-$i$ the vectors $T v_i$ as $T$ runs over all compact intertwiners
-lie in a single finite-dimensional subspace $W_i$ by
+**Proof.** Fix finitely many generators $`v_1,\ldots,v_s`$. For each
+$`i`$ the vectors $`T v_i`$ as $`T`$ runs over all compact intertwiners
+lie in a single finite-dimensional subspace $`W_i`$ by
 [[node:harish_chandra.finite_multiplicity|admissibility]].
 Simultaneous evaluation on these generators embeds the stated
-space into $\bigoplus_i W_i$. $\square$
+space into $`\bigoplus_i W_i`$. $`\square`$
 
 **Corollary.** Every endomorphism of a Harish-Chandra module satisfies
 a nonzero polynomial. In particular this holds for the action of every
-central element of $\mathfrak g$ fixed by $K$.
+central element of $`\mathfrak g`$ fixed by $`K`$.
 
 **Proof.** Evaluation of polynomials at an endomorphism is a linear map
 from the infinite-dimensional polynomial algebra into a finite-dimensional
 endomorphism space and is therefore not injective. A fixed central
-element commutes with both actions. $\square$
+element commutes with both actions. $`\square`$

@@ -25,6 +25,6 @@ verification:
 
 # A criterion for generation by a finite-dimensional compact submodule
 
-**Theorem.** Let $V$ be an algebraic pair module and $D$ a pair module isomorphic to $V^\vee$. If there is a finite-dimensional subspace $S\subseteq D$ meeting every nonzero pair submodule of $D$ nontrivially, then $V$ is finitely generated over the enveloping algebra.
+**Theorem.** Let $`V`$ be an algebraic pair module and $`D`$ a pair module isomorphic to $`V^\vee`$. If there is a finite-dimensional subspace $`S\subseteq D`$ meeting every nonzero pair submodule of $`D`$ nontrivially, then $`V`$ is finitely generated over the enveloping algebra.
 
-**Proof.** Regard $S$ as a space of linear forms on $V$. Take a finite-dimensional separating subspace as in the preceding lemma and enlarge it to a finite compact submodule $L$. Every proper pair submodule containing $L$ has a nonzero annihilator in $D$ by restricted dual separation. This annihilator is a pair submodule, so it meets $S$ nontrivially. Such an intersection is impossible by the choice of $L$. Thus $L$ generates as a pair module and hence over the enveloping algebra. $\square$
+**Proof.** Regard $`S`$ as a space of linear forms on $`V`$. Take a finite-dimensional separating subspace as in the preceding lemma and enlarge it to a finite compact submodule $`L`$. Every proper pair submodule containing $`L`$ has a nonzero annihilator in $`D`$ by restricted dual separation. This annihilator is a pair submodule, so it meets $`S`$ nontrivially. Such an intersection is impossible by the choice of $`L`$. Thus $`L`$ generates as a pair module and hence over the enveloping algebra. $`\square`$

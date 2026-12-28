@@ -25,16 +25,16 @@ verification:
 
 # Vanishing of morphisms to the opposite induction
 
-Let $V=I_P(E,\nu)$ and $W=I_{\bar P}(E,\nu)$ with irreducible
-admissible $E$ and opposite grading elements $a,-a$. Suppose
-the lower ray exclusion for the evaluation on $V^\vee$ and
-the comparison of opposite ordinary exponents on $V$ hold
-at $\chi=\rho_P(a)-\nu(a)-\omega_E(a)$. Then
-$\operatorname{Hom}(C,W)=0$ for every proper submodule
-$C\subset V$.
+Let $`V=I_P(E,\nu)`$ and $`W=I_{\bar P}(E,\nu)`$ with irreducible
+admissible $`E`$ and opposite grading elements $`a,-a`$. Suppose
+the lower ray exclusion for the evaluation on $`V^\vee`$ and
+the comparison of opposite ordinary exponents on $`V`$ hold
+at $`\chi=\rho_P(a)-\nu(a)-\omega_E(a)`$. Then
+$`\mathrm{Hom}(C,W)=0`$ for every proper submodule
+$`C\subset V`$.
 
 **Proof.** The normalized evaluation of the finite dual has
 irreducible target and separating translates. The theorem on
-proper submodules excludes $\chi$ at $-a$ for each $C$.
-A nonzero morphism to $W$ gives this very eigenform, since
-$\nu(-a)+\rho_{\bar P}(-a)+\omega_E(-a)=\chi$. $\square$
+proper submodules excludes $`\chi`$ at $`-a`$ for each $`C`$.
+A nonzero morphism to $`W`$ gives this very eigenform, since
+$`\nu(-a)+\rho_{\bar P}(-a)+\omega_E(-a)=\chi`$. $`\square`$

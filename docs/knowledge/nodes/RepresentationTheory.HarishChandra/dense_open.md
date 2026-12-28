@@ -23,13 +23,13 @@ verification:
 
 # Removing a hypersurface from a generic set
 
-Let $S\subseteq\Omega$ be generic along a fixed direction
-and let $d$ be a polynomial nonzero at one point $x$.
-Then $S\cap\{d\ne0\}$ is Zariski dense in $\Omega$.
+Let $`S\subseteq\Omega`$ be generic along a fixed direction
+and let $`d`$ be a polynomial nonzero at one point $`x`$.
+Then $`S\cap\lbrace d\ne0\rbrace`$ is Zariski dense in $`\Omega`$.
 
-**Proof.** If $f$ vanishes on this intersection, $df$
-vanishes on $S$ and therefore on the whole space.
-For each $y$ consider the line $y+t(x-y)$. The polynomial
-$d$ on this line is nonzero at $1$ and has only finitely
-many zeros. Thus $f$ vanishes identically on the line,
-in particular at $y$. $\square$
+**Proof.** If $`f`$ vanishes on this intersection, $`df`$
+vanishes on $`S`$ and therefore on the whole space.
+For each $`y`$ consider the line $`y+t(x-y)`$. The polynomial
+$`d`$ on this line is nonzero at $`1`$ and has only finitely
+many zeros. Thus $`f`$ vanishes identically on the line,
+in particular at $`y`$. $`\square`$

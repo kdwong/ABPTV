@@ -23,4 +23,4 @@ verification:
 
 # A compact real form of the complex algebraic group
 
-**Definition.** For the algebraic group $K$ and a finite family of compact directions $Y_j$, take a compact Hausdorff topological group $L$ with a bi-invariant Borel probability measure positive on nonempty open sets. Require an injective homomorphism $a:L\to K$ such that restriction of regular functions gives an injection into $C(L,\mathbb C)$ with image closed under conjugation. Require the compact direction condition at $1$ for the invariant derivations $Y_j$ on the coordinate algebra.
+**Definition.** For the algebraic group $`K`$ and a finite family of compact directions $`Y_j`$, take a compact Hausdorff topological group $`L`$ with a bi-invariant Borel probability measure positive on nonempty open sets. Require an injective homomorphism $`a:L\to K`$ such that restriction of regular functions gives an injection into $`C(L,\mathbb C)`$ with image closed under conjugation. Require the compact direction condition at $`1`$ for the invariant derivations $`Y_j`$ on the coordinate algebra.

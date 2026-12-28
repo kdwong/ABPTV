@@ -39,41 +39,33 @@ pairing, with the usual finiteness assumptions supplied independently.
 
 ## Definition
 
-Let \(X\) and \(X^\vee\) be abelian groups. In Mathlib,
+Let $`X`$ and $`X^\vee`$ be abelian groups. In Mathlib,
 
 $$
-RootDatum\ \iota\ X\ X^\vee
-  := RootPairing\ \iota\ \mathbb Z\ X\ X^\vee.
+RootDatum\space\iota\space X\space X^\vee
+  := RootPairing\space\iota\space\mathbb Z\space X\space X^\vee.
 $$
 
-Unpacked, an element \(P:RootDatum\ \iota\ X\ X^\vee\) contains:
+Unpacked, an element $`P:RootDatum\space\iota\space X\space X^\vee`$ contains:
 
 - a perfect bilinear pairing
 
-  $$
-  \langle-,-\rangle:X\times X^\vee\longrightarrow\mathbb Z;
-  $$
+  $`\displaystyle \langle-,-\rangle:X\times X^\vee\longrightarrow\mathbb Z;`$
 
-- injections \(i\mapsto\alpha_i\) into \(X\) and
-  \(i\mapsto\alpha_i^\vee\) into \(X^\vee\);
+- injections $`i\mapsto\alpha_i`$ into $`X`$ and
+  $`i\mapsto\alpha_i^\vee`$ into $`X^\vee`$;
 - the normalization
-  \(\langle\alpha_i,\alpha_i^\vee\rangle=2\);
-- permutations \(r_i\) of the common index type \(\iota\) satisfying
+  $`\langle\alpha_i,\alpha_i^\vee\rangle=2`$;
+- permutations $`r_i`$ of the common index type $`\iota`$ satisfying
 
-  $$
-  \alpha_{r_i(j)}
-    =\alpha_j-\langle\alpha_j,\alpha_i^\vee\rangle\alpha_i,
-  $$
+  $`\displaystyle \alpha_{r_i(j)} =\alpha_j-\langle\alpha_j,\alpha_i^\vee\rangle\alpha_i,`$
 
   and
 
-  $$
-  \alpha_{r_i(j)}^\vee
-    =\alpha_j^\vee-\langle\alpha_i,\alpha_j^\vee\rangle\alpha_i^\vee.
-  $$
+  $`\displaystyle \alpha_{r_i(j)}^\vee =\alpha_j^\vee-\langle\alpha_i,\alpha_j^\vee\rangle\alpha_i^\vee.`$
 
-The images \(\Phi=\{\alpha_i\}\subseteq X\) and
-\(\Phi^\vee=\{\alpha_i^\vee\}\subseteq X^\vee\) are the roots and coroots.
+The images $`\Phi=\lbrace\alpha_i\rbrace\subseteq X`$ and
+$`\Phi^\vee=\lbrace\alpha_i^\vee\rbrace\subseteq X^\vee`$ are the roots and coroots.
 Using a common index type makes the root--coroot bijection and its
 compatibility with reflections part of the data.
 
@@ -81,15 +73,15 @@ compatibility with reflections part of the data.
 
 For the root datum of a connected reductive group, one additionally assumes:
 
-- \(X\) and \(X^\vee\) are finitely generated; perfect pairing then gives
+- $`X`$ and $`X^\vee`$ are finitely generated; perfect pairing then gives
   finite-rank free abelian groups;
-- the indexing type \(\iota\) is finite;
-- \(P.IsReduced\).
+- the indexing type $`\iota`$ is finite;
+- $`P.IsReduced`$.
 
-These are mixins around \(RootDatum\), not fields duplicated inside the
+These are mixins around $`RootDatum`$, not fields duplicated inside the
 abbreviation.
 
-No spanning condition is imposed on \(\Phi\) inside \(X\). This is essential:
+No spanning condition is imposed on $`\Phi`$ inside $`X`$. This is essential:
 the quotient direction records the central torus, and even for a semisimple
 group the root lattice may have finite index in the character lattice.
 
@@ -98,16 +90,16 @@ group the root lattice may have finite index in the character lattice.
 The datum is **semisimple** when the roots span after rationalization:
 
 $$
-\operatorname{span}_{\mathbb Q}(\Phi)
+\mathrm{span}_{\mathbb Q}(\Phi)
   =X\otimes_{\mathbb Z}\mathbb Q.
 $$
 
-It is **toral** when \(\iota\) is empty. A general reductive root datum may
+It is **toral** when $`\iota`$ is empty. A general reductive root datum may
 contain both a semisimple part and a central torus part.
 
-One should not express semisimplicity by placing \(P.IsRootSystem\) directly
-on the integer root datum: that would require the roots to span \(X\) over
-\(\mathbb Z\), which is stronger than rational spanning and depends on the
+One should not express semisimplicity by placing $`P.IsRootSystem`$ directly
+on the integer root datum: that would require the roots to span $`X`$ over
+$`\mathbb Z`$, which is stronger than rational spanning and depends on the
 isogeny form.
 
 ## Root datum of a reductive group
@@ -116,14 +108,14 @@ isogeny form.
 are formalized. Constructing a root datum from a reductive group is a
 separate assertion and is not certified by this definition.
 
-For a split connected reductive group \(G\) with split maximal torus \(T\),
+For a split connected reductive group $`G`$ with split maximal torus $`T`$,
 
 $$
 X=X^*(T),\qquad X^\vee=X_*(T),
 $$
 
-with the evaluation pairing. The roots are the nonzero weights of \(T\) on
-\(\operatorname{Lie}(G)\), and the coroots are the associated one-parameter
+with the evaluation pairing. The roots are the nonzero weights of $`T`$ on
+$`\mathrm{Lie}(G)`$, and the coroots are the associated one-parameter
 subgroups. This construction is treated separately in
 [[node:root_data.root_datum_from_reductive_group|Root Datum of a
 Reductive Group]].

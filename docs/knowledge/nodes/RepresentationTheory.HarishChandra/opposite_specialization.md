@@ -31,14 +31,14 @@ admissible Levi module along an affine character line in the Killing
 direction of the grading. Assume the direction vanishes on the compact
 algebra and generates the regular functions on the compact quotient
 by its orbit coordinates. If the source is finitely generated at
-$x$, their regular specializations of generic intertwiners at $x$ form
+$`x`$, their regular specializations of generic intertwiners at $`x`$ form
 a one-dimensional space.
 
 **Proof.** The grading is semisimple and the Killing direction is
 regular. Generic simplicity applies to each induction. Generic
 existence for opposite splittings gives nonzero intertwiners outside
-a countable set. Exclude also $x$ and the parameters with nonsimple
+a countable set. Exclude also $`x`$ and the parameters with nonsimple
 source, then apply the specialization theorem to obtain a nonzero
 regular value. Proportionality on the intersection of two such sets
 gives uniqueness of the resulting line. Constant multiples preserve
-regularity. $\square$
+regularity. $`\square`$

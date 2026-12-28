@@ -25,11 +25,13 @@ verification:
 
 # Weights of multilinear images of inverse root powers
 
-**Lemma.** Use the notation of the preceding definition and suppose $J$ satisfies the cell action identity. If $[h_i,z_i]=a_i z_i$ and $[h,u]=b u$, then $j(f)=J(z,u,f)$ satisfies
+**Lemma.** Use the notation of the preceding definition and suppose $`J`$ satisfies the cell action identity. If $`[h_i,z_i]=a_i z_i`$ and $`[h,u]=b u`$, then $`j(f)=J(z,u,f)`$ satisfies
+
 $$
  Bj(f)-j(C f)\equiv (c+b+\sum_i a_i)j(f)\pmod L
  \qquad(f\in F_0).
 $$
-In particular if $[h_i,e_i]=a_i e_i$ with $e_i$ invertible, $z_i=e_i^{-1-k_i}$ and $[h,u]=-d u$, the scalar is $c-d-\sum_i (1+k_i)a_i$.
 
-**Proof.** Substitute the commutator identities in the cell action identity. Multilinearity extracts each scalar in its respective factor. Apply the preceding inverse-power lemma in each separate algebra for the second assertion. $\square$
+In particular if $`[h_i,e_i]=a_i e_i`$ with $`e_i`$ invertible, $`z_i=e_i^{-1-k_i}`$ and $`[h,u]=-d u`$, the scalar is $`c-d-\sum_i (1+k_i)a_i`$.
+
+**Proof.** Substitute the commutator identities in the cell action identity. Multilinearity extracts each scalar in its respective factor. Apply the preceding inverse-power lemma in each separate algebra for the second assertion. $`\square`$

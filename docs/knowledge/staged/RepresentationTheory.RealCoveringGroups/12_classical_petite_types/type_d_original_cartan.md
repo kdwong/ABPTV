@@ -45,41 +45,41 @@ verification:
 
 # The original split Cartan in even orthogonal coordinates
 
-**Definition.** For a finite set $I$, index the hyperbolic basis by
-$I\sqcup I$ and denote the exchange of the two copies by
-$i\mapsto\bar i$. Let $J_D$ be the matrix with entries one at
-$(i,\bar i)$ and zero elsewhere. The split even orthogonal Lie
-algebra consists of the matrices $X$ satisfying
-$X^{\mathsf T}J_D+J_DX=0$.
+**Definition.** For a finite set $`I`$, index the hyperbolic basis by
+$`I\sqcup I`$ and denote the exchange of the two copies by
+$`i\mapsto\bar i`$. Let $`J_D`$ be the matrix with entries one at
+$`(i,\bar i)`$ and zero elsewhere. The split even orthogonal Lie
+algebra consists of the matrices $`X`$ satisfying
+$`X^{\mathsf T}J_D+J_DX=0`$.
 
-**Proposition.** The diagonal matrices with entries $(h,-h)$,
-where $h\in\mathbb R^I$, are a splitting Cartan subalgebra.
-Relative to the coordinate functionals of $h$, the roots are
-$\varepsilon_i\pm\varepsilon_j$ and their negatives for
-$i\ne j$. The matrix involution given by exchanging the two
-copies of $I$ restricts to negative transpose.
+**Proposition.** The diagonal matrices with entries $`(h,-h)`$,
+where $`h\in\mathbb R^I`$, are a splitting Cartan subalgebra.
+Relative to the coordinate functionals of $`h`$, the roots are
+$`\varepsilon_i\pm\varepsilon_j`$ and their negatives for
+$`i\ne j`$. The matrix involution given by exchanging the two
+copies of $`I`$ restricts to negative transpose.
 
 **Proof.** The skew-adjoint equation is
-$X_{\bar j,\bar i}=-X_{ij}$. It gives the stated diagonal
+$`X_{\bar j,\bar i}=-X_{ij}`$. It gives the stated diagonal
 subalgebra. Two distinct positions have distinct coordinate
-functionals on the subalgebra. If $X$ normalizes it, the
-$(i,j)$ entry of $[H,X]$ is zero for every diagonal $H$ and
-$i\ne j$. Choosing $H$ with $H_{ii}\ne H_{jj}$ shows that $X$
+functionals on the subalgebra. If $`X`$ normalizes it, the
+$`(i,j)`$ entry of $`[H,X]`$ is zero for every diagonal $`H`$ and
+$`i\ne j`$. Choosing $`H`$ with $`H_{ii}\ne H_{jj}`$ shows that $`X`$
 is diagonal. The diagonal subalgebra is abelian, so it is
 Cartan.
 
-The paired matrix units $E_{ij}-E_{\bar j,\bar i}$ span the
+The paired matrix units $`E_{ij}-E_{\bar j,\bar i}`$ span the
 skew-adjoint space, since projecting a matrix to its
 skew-adjoint part sends every ordinary matrix unit to one
 half of the corresponding paired unit. Each paired unit
 is a simultaneous eigenvector with weight the difference
-of the diagonal coordinates in positions $i,j$. This gives
+of the diagonal coordinates in positions $`i,j`$. This gives
 the splitting property. The weight is nonzero precisely
-for $i\ne j$, and the paired unit vanishes for $i=\bar j$.
+for $`i\ne j`$, and the paired unit vanishes for $`i=\bar j`$.
 The remaining differences are exactly the asserted roots.
 The entry relation also gives
-$X_{\bar i,\bar j}=-X_{ji}$, so exchange of the hyperbolic
-coordinates agrees with negative transpose. $\square$
+$`X_{\bar i,\bar j}=-X_{ji}`$, so exchange of the hyperbolic
+coordinates agrees with negative transpose. $`\square`$
 
 **Corollary.** If the original Lie algebra is isomorphic to this
 split even orthogonal algebra, the isomorphism can be chosen
@@ -88,18 +88,18 @@ to match the prescribed splitting Cartan and Cartan involution.
 **Proof.** The involution is negative transpose in a faithful
 matrix realization and negates the diagonal Cartan. Apply the
 simultaneous Cartan comparison to the two splitting Cartans
-and their Cartan involutions. $\square$
+and their Cartan involutions. $`\square`$
 
 **Lemma.** Let a continuous matrix homomorphism from a connected
 group preserve the split signature form. The determinant of
 its upper-left block is positive everywhere.
 
-**Proof.** Write $P$ for the upper-left block and $R$ for the
+**Proof.** Write $`P`$ for the upper-left block and $`R`$ for the
 lower-left block of the matrix. Preservation of the form gives
-$P^{\mathsf T}P=1+R^{\mathsf T}R$, so $P$ is injective and has
+$`P^{\mathsf T}P=1+R^{\mathsf T}R`$, so $`P`$ is injective and has
 nonzero determinant. The determinant is continuous and takes
 value one at the identity. Its sign is therefore positive
-throughout the group. $\square$
+throughout the group. $`\square`$
 
 **Proposition.** On the connected even orthogonal graph, the
 inverse image of the fixed subgroup of the original Cartan
@@ -118,9 +118,9 @@ Conversely, each block-diagonal skew generator lifts to a
 generator fixed by the original involution. Its exponential
 lies in the fixed inverse image and maps to the given matrix
 exponential. These exponentials generate the connected
-compact matrix product. $\square$
+compact matrix product. $`\square`$
 
-**Proposition.** In rank at least four, the type $D$ matrix
+**Proposition.** In rank at least four, the type $`D`$ matrix
 comparison gives both assertions of [Lemma 10.9](https://doi.org/10.1090/S0894-0347-06-00530-3) on the original
 compact subgroup, with the prescribed quarter turns representing
 the corresponding Weyl reflections.
@@ -139,7 +139,7 @@ of the compact matrix classification.
 
 The ordered simple roots are the consecutive differences
 and the sum of the last two coordinates. These have the type
-$D$ Cartan matrix and determine the identification of the
+$`D`$ Cartan matrix and determine the identification of the
 matrix Weyl group with the Weyl group of the original Cartan.
 At every prescribed quarter turn, the rank-one exponential
 acts on the Cartan by its coroot reflection. Consequently the
@@ -149,7 +149,7 @@ multiplicities along the two compact projections give the
 classification on the original compact identity component.
 The compact component comparison and twisting by the character
 extension give the assertions for the full compact subgroup and
-the given pseudospherical character. $\square$
+the given pseudospherical character. $`\square`$
 
 The following proofs are preserved in the earlier Lean edition.
 

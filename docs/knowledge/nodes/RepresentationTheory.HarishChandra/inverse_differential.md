@@ -25,9 +25,10 @@ verification:
 
 # Differentiation of an inverse coefficient
 
-**Proposition.** Let $(\rho,\sigma)$ be an algebraic $(\mathfrak g,K)$-module. For a left-invariant compact derivation $Y$ and $F_v(k)=q(\rho(k^{-1})v)$,
+**Proposition.** Let $`(\rho,\sigma)`$ be an algebraic $`(\mathfrak g,K)`$-module. For a left-invariant compact derivation $`Y`$ and $`F_v(k)=q(\rho(k^{-1})v)`$,
+
 $$
  Y F_v(k)=-q(\sigma(Y)\rho(k^{-1})v).
 $$
 
-**Proof.** By complete reducibility extend the restriction of $q$ on a finite compact submodule containing $v$ and $\sigma(Y)\rho(k^{-1})v$ to a compact finite form. The coefficient is unchanged. Apply the contragredient differential at the identity to the left translate of that coefficient. $\square$
+**Proof.** By complete reducibility extend the restriction of $`q`$ on a finite compact submodule containing $`v`$ and $`\sigma(Y)\rho(k^{-1})v`$ to a compact finite form. The coefficient is unchanged. Apply the contragredient differential at the identity to the left translate of that coefficient. $`\square`$

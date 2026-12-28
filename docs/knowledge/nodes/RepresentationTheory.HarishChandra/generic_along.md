@@ -28,14 +28,14 @@ verification:
 
 # Zariski density from parallel parameter lines
 
-Call a set $S$ generic along $a$ if on every line
-$t\mapsto y+ta$ only countably many parameters fall outside
-$S$. The condition is preserved under passage to larger sets
-and countable intersections. A polynomial vanishing on $S$
+Call a set $`S`$ generic along $`a`$ if on every line
+$`t\mapsto y+ta`$ only countably many parameters fall outside
+$`S`$. The condition is preserved under passage to larger sets
+and countable intersections. A polynomial vanishing on $`S`$
 vanishes everywhere.
 
 **Proof.** Countable unions of countable sets are countable.
-Each linear form restricted to such a line is affine in $t$,
+Each linear form restricted to such a line is affine in $`t`$,
 so every polynomial restricts to a polynomial. Its zeros
 include the complement of a countable set. Thus it vanishes
-on the entire line, including at $t=0$. $\square$
+on the entire line, including at $`t=0`$. $`\square`$

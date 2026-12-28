@@ -25,6 +25,6 @@ verification:
 
 # Separation of cotangent vectors by left-invariant derivations
 
-**Lemma.** Let $A$ be a complex commutative algebra with augmentation $\epsilon$ and $m=\ker\epsilon$. An element $a\in m$ whose value under every derivation to the residue field is zero belongs to $m^2$. In particular, for the coordinate ring of an affine group it suffices to test the values at the identity of all left-invariant derivations.
+**Lemma.** Let $`A`$ be a complex commutative algebra with augmentation $`\epsilon`$ and $`m=\ker\epsilon`$. An element $`a\in m`$ whose value under every derivation to the residue field is zero belongs to $`m^2`$. In particular, for the coordinate ring of an affine group it suffices to test the values at the identity of all left-invariant derivations.
 
-**Proof.** If $a\notin m^2$, take a functional $f$ on $A$ vanishing on $m^2$ with $f(a)\ne0$. Then $d(x)=f(x-\epsilon(x)1)$ is a derivation to the residue field, by expanding the product of the two centred factors. It has $d(a)\ne0$. For an affine group every such derivation extends by comultiplication to a left-invariant derivation. $\square$
+**Proof.** If $`a\notin m^2`$, take a functional $`f`$ on $`A`$ vanishing on $`m^2`$ with $`f(a)\ne0`$. Then $`d(x)=f(x-\epsilon(x)1)`$ is a derivation to the residue field, by expanding the product of the two centred factors. It has $`d(a)\ne0`$. For an affine group every such derivation extends by comultiplication to a left-invariant derivation. $`\square`$

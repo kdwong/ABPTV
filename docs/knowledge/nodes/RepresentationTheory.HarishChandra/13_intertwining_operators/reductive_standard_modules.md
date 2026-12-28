@@ -59,4 +59,4 @@ product and specialization equations. Apply
 [[node:unitary_shimura.weyl_products]] and
 [[node:harish_chandra.central_image]]. Simplicity of the Levi
 module follows by descent of stable subspaces. Admissibility
-uses only the unchanged compact action. $\square$
+uses only the unchanged compact action. $`\square`$

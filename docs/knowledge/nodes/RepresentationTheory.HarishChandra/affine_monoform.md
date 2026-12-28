@@ -28,10 +28,10 @@ verification:
 # A criterion for monoformness using generic ordinary exponents
 
 **Theorem.** In [[node:harish_chandra.evaluation_spectrum]], let the
-inducing module $E$ be irreducible with nonzero ordinary minimal
+inducing module $`E`$ be irreducible with nonzero ordinary minimal
 Levi quotient. Assume the minimal Levi directions are root vectors
-and that $a$ acts by $\omega$ on $E$. Take the ray with endpoint
-$\chi=\nu_0(a)+\rho_P(a)+\omega$, the normalized evaluation exponent.
+and that $`a`$ acts by $`\omega`$ on $`E`$. Take the ray with endpoint
+$`\chi=\nu_0(a)+\rho_P(a)+\omega`$, the normalized evaluation exponent.
 Assume finite generation over the minimal nilradical of the canonical
 induction at zero and on the prescribed uncountable set. Then the
 canonical induction at zero is monoform, meaning that every nonzero
@@ -44,4 +44,4 @@ Finite generation passes to the compact realization. Apply
 [[node:harish_chandra.transport_torsion_tests]], the polynomial
 tests so obtained hold on the canonical induction. The two given
 spanning families define identical powers of the nilradical.
-Now [[node:harish_chandra.minimal_monoform]] applies. $\square$
+Now [[node:harish_chandra.minimal_monoform]] applies. $`\square`$

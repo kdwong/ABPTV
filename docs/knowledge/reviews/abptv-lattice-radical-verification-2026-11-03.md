@@ -8,16 +8,16 @@ The existing entry `unitary_shimura.lattice_radical` is proved and has moved fro
 `staged/RepresentationTheory.RealCoveringGroups/03_root_lattices/` to the corresponding
 directory under `nodes/`. Its identifier and mathematical topic are unchanged.
 
-For a finite free abelian group $L$ with an even symmetric integral bilinear form $B$,
+For a finite free abelian group $`L`$ with an even symmetric integral bilinear form $`B`$,
 whose rational extension is nondegenerate, the proved assertions are the existence
-and uniqueness of the reduced bilinear form on $L/2L$, its alternation, and
+and uniqueness of the reduced bilinear form on $`L/2L`$, its alternation, and
 
 $$
-\operatorname{rad}(\overline B)=(L\cap2L^*)/2L.
+\mathrm{rad}(\overline B)=(L\cap2L^*)/2L.
 $$
 
 The right-hand side is identified with its image under the original quotient map.
-The inclusion $2L\subseteq L\cap2L^*$ is also proved. For the original central double
+The inclusion $`2L\subseteq L\cap2L^*`$ is also proved. For the original central double
 cover with the explicitly prescribed commutator, the image of the center is proved
 equal to this same subspace.
 
@@ -33,7 +33,7 @@ on an abelian group killed by two. Integer scalar multiplication is the canonica
 one on the original abelian group.
 
 The rational extension is `ℚ ⊗[ℤ] L`, and its integral lattice is the image of
-`TensorProduct.mk ℤ ℚ L 1`. The injectivity of this map for free $L$ is proved using
+`TensorProduct.mk ℤ ℚ L 1`. The injectivity of this map for free $`L`$ is proved using
 Mathlib's flatness theorem. The integral dual is the existing
 `BilinForm.dualSubmodule`, applied to the actual scalar extension `B.baseChange ℚ`.
 It is defined by integrality of the pairing, not by a substitute condition on even
@@ -48,7 +48,7 @@ the previously established objects.
 The formal radical identity is proved more generally as a preimage-and-image identity
 for every integral bilinear form on an abelian group. Freeness gives the literal
 intersection interpretation in the stated lattice setting. Finite generation gives
-finite-dimensionality over $\mathbb F_2$, and evenness gives alternation. Thus the
+finite-dimensionality over $`\mathbb F_2`$, and evenness gives alternation. Thus the
 original hypotheses suffice, and no additional premise is introduced.
 
 The mathematical statements and their formal witnesses were reviewed together in

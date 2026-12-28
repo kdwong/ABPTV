@@ -59,28 +59,28 @@ generality:
 ```
 
 The predicate `IsNormalizedRootRotation` uses an actual group homomorphism
-$i:K\to G$, an actual Lie homomorphism $\varphi$, and a curve in the
-actual group $K$. Its conditions are precisely smoothness,
-$\gamma(0)=1$, the additive-to-multiplicative group law, and
-$d(i\circ\gamma)_0(1)=\varphi(J)$. The surrounding normalized-root
+$`i:K\to G`$, an actual Lie homomorphism $`\varphi`$, and a curve in the
+actual group $`K`$. Its conditions are precisely smoothness,
+$`\gamma(0)=1`$, the additive-to-multiplicative group law, and
+$`d(i\circ\gamma)_0(1)=\varphi(J)`$. The surrounding normalized-root
 hypothesis is supplied separately; the predicate does not assert that an
-arbitrary input $\varphi$ is normalized. The parent combines these two
+arbitrary input $`\varphi`$ is normalized. The parent combines these two
 conditions explicitly. The general group-map formulation includes the
-covering application with $i$ equal to the original projection composed
+covering application with $`i`$ equal to the original projection composed
 with the actual inverse-image subgroup inclusion.
 
 `rootCompactGenerator` is the actual manifold derivative of this curve
-in the real direction $1$, transported from the tangent space at
-$\gamma(0)$ to the tangent space at $1$ using the supplied equality.
+in the real direction $`1`$, transported from the tangent space at
+$`\gamma(0)`$ to the tangent space at $`1`$ using the supplied equality.
 No independent tangent vector or linear identification is an input.
-`rootCoverElement` is the same curve's actual value at $\pi$, with an
+`rootCoverElement` is the same curve's actual value at $`\pi`$, with an
 explicit proof that this value lies in the original inverse-image
 subgroup. It does not choose an element of that fiber by surjectivity.
 
 The derivative comparison applies the manifold chain rule to the actual
-maps and uses smoothness of $i$ explicitly. The reversed-parameter
+maps and uses smoothness of $`i`$ explicitly. The reversed-parameter
 derivative is the negative derivative by composition with real negation.
-The group law gives $\gamma(-t)=\gamma(t)^{-1}$, hence reverses the
+The group law gives $`\gamma(-t)=\gamma(t)^{-1}`$, hence reverses the
 prescribed endpoint by inversion. No period or order conclusion follows
 from these proofs, and none is asserted by this entry.
 
@@ -118,11 +118,11 @@ generality:
 ```
 
 **Actual subgroup and root data.** `IsNormalizedRootFamily` requires
-$K=G^\theta$ and $M=(B\cap\theta(B))\cap G^\theta$, together with
+$`K=G^\theta`$ and $`M=(B\cap\theta(B))\cap G^\theta`$, together with
 involutivity of the actual smooth group automorphism. Its supplied
 Cartan subalgebra is identified by `IsSubgroupLieAlgebra` with the range
 of the actual differential of the actual inclusion
-$B\cap\theta(B)\hookrightarrow G$. This includes smoothness and
+$`B\cap\theta(B)\hookrightarrow G`$. This includes smoothness and
 injectivity of that inclusion differential. The triangularizability
 condition is over the real field on the actual ambient tangent Lie
 algebra.
@@ -134,19 +134,19 @@ split central torus by imposing a semisimple Killing-form criterion.
 For every actual root, the family requires both the normalized Lie
 homomorphism, including the true simultaneous eigenspace condition, and
 a compact rotation whose actual projected derivative is that same
-$\varphi_\alpha(J)$. Finally it requires the actual value at $\pi$ to
-belong to the actual inverse-image subgroup of $M$.
+$`\varphi_\alpha(J)`$. Finally it requires the actual value at $`\pi`$ to
+belong to the actual inverse-image subgroup of $`M`$.
 
 The family condition is not a construction of algebraic real points,
 a Borel subgroup, a Cartan involution, or a covering Lie structure.
 Those remain supplied by the surrounding mathematical setting. In
 particular, it does not prove that an arbitrary subgroup supplied as
-$B$ is Borel. This is consistent with the entry's explicit conditional
+$`B`$ is Borel. This is consistent with the entry's explicit conditional
 scope and its reference to the existing notation entry.
 
 **Prescribed vectors and elements.** `compactRootVectors` uses the
 actual derivatives of those same curves, with their identity initial
-values. `prescribedRootElements` uses their values at $\pi$ and the
+values. `prescribedRootElements` uses their values at $`\pi`$ and the
 membership proofs already required by the family condition. These are
 not independently supplied operators, unrelated Lie-algebra elements,
 or arbitrary lifts of elements of the linear group. This distinction is
@@ -155,7 +155,7 @@ the pseudospherical condition on a genuine representation.
 
 **Definition 4.9(1).** `IsPseudosphericalMType` requires
 `Representation.IsIrreducible` of the given representation of the
-original inverse-image subgroup, and excludes the eigenvalue $-1$ at
+original inverse-image subgroup, and excludes the eigenvalue $`-1`$ at
 every prescribed root element. It adds no genuineness requirement. This
 matches Definition 4.9, which precedes the genuinely nonlinear
 specializations. It also permits the trivial covering group in the
@@ -163,10 +163,10 @@ linear case.
 
 **Definition 4.9(2).** The three compact predicates are the previously
 proved predicates on the existing compact-type quotient, applied to the
-same actual compact root-vector family, with bounds $1/2$, $1$, and $2$.
+same actual compact root-vector family, with bounds $`1/2`$, $`1`$, and $`2`$.
 Their operators are the actual orbit differentials, complexified by the
 existing tensor-product construction and evaluated at
-$i\otimes\widetilde Z_\alpha$. The original smoothness,
+$`i\otimes\widetilde Z_\alpha`$. The original smoothness,
 irreducibility, and finite-dimensionality of compact representatives
 are retained by `CompactType`; the definitions do not replace the
 compact-type carrier.
@@ -184,7 +184,7 @@ genuineness, or auxiliary action is imposed on the full representation.
 are exactly monotonicity of the existing level predicate. Independent
 sign invariance is supplied by the proved compact-level theorem.
 Reversal gives the inverse endpoint by the rotation theorem, and the
-root-element spectral theorem proves that exclusion of $-1$ is invariant
+root-element spectral theorem proves that exclusion of $`-1`$ is invariant
 under this inversion. These prove the entry's elementary proposition;
 they do not prove existence or sign uniqueness of normalized root data.
 The final ten Lean references agree with these actual definitions and
@@ -213,7 +213,7 @@ semantic_audit:
 ```
 
 The definition retains failure of factorization of the actual integrated
-rank-one homomorphism through the linear $\operatorname{SL}_2(\mathbb R)$.
+rank-one homomorphism through the linear $`\mathrm{SL}_2(\mathbb R)`$.
 It specifies the connected nontrivial double cover, the commuting maps,
 and their normalized differential comparison. It does not replace
 nonfactorization by an order condition. The standard smooth
@@ -253,10 +253,10 @@ This entry retains the existence, integration, coroot identification,
 sign uniqueness, inverse-image membership, exponential comparison,
 metaplectic and nonmetaplectic periods, and the resulting eigenvalue
 integrality assertions. The revised final statement explicitly quantifies
-the smooth finite-dimensional complex representation $\mu$ of the actual
-$\widetilde K$. These conclusions require the genuine geometric and
+the smooth finite-dimensional complex representation $`\mu`$ of the actual
+$`\widetilde K`$. These conclusions require the genuine geometric and
 period theorems, not merely the supplied-curve predicate. In particular,
-the notation $\exp_{\widetilde G}(\pi Z_\alpha)$ is an identification to
+the notation $`\exp_{\widetilde G}(\pi Z_\alpha)`$ is an identification to
 be proved under the actual covering differential, not a new exponential
 function introduced by the conditional definition. The missing formal
 proof concerns these stated structure theorems in their full scope.
@@ -359,7 +359,7 @@ semantic_audit:
   lean_link_vs_alignment: not_applicable
 ```
 
-The revised entry explicitly assumes $n\geq1$, the Section 5 simple
+The revised entry explicitly assumes $`n\geq1`$, the Section 5 simple
 algebraically simply connected group, and its connected nontrivial
 double cover. This repairs the possible misapplication to a trivial
 cover permitted by the parent definition. The two exceptional families

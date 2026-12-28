@@ -2,8 +2,8 @@
 
 ## The algebraic Harish-Chandra category
 
-Let $K$ be a possibly disconnected complex reductive algebraic group.
-An action on a complex vector space $V$ is rational if every vector
+Let $`K`$ be a possibly disconnected complex reductive algebraic group.
+An action on a complex vector space $`V`$ is rational if every vector
 belongs to a finite-dimensional invariant subspace and all matrix
 coefficients are regular. The
 [coaction of the coordinate ring](../lean/LanglandsLean/RepresentationTheory/HarishChandra/RationalRepresentations/RationalRestriction.lean)
@@ -75,7 +75,7 @@ There is also exact repetition beyond differences of notation. After removal of 
 
 A second calculation identifies geometry by the mathematical expressions used in each source. The three families comprise real points of group schemes, differentiable Lie groups, and Lie algebras with their Cartan subalgebras. A module enters a family when one of its noncomment, nonimport lines mentions a listed construction. In total 34,520 lines explicitly mention such constructions, distributed over 1,482 files containing 328,795 physical lines. Of those files, 250, with 42,631 physical lines, lie outside the import closure of all assigned principal witnesses. [Counting expressions and results](baseline/geometric-dependencies.json) · [Every classified module](baseline/geometric-objects-by-module.tsv).
 
-For a module $M$, consider all chains of imports beginning at any assigned principal witness. Associate to $M$ the modules reached only by chains passing through $M$, including $M$ itself. The size of such a family measures the part of the source for which $M$ is the sole point of access from these witnesses. Establishing a reduction requires identifying a common mathematical argument.
+For a module $`M`$, consider all chains of imports beginning at any assigned principal witness. Associate to $`M`$ the modules reached only by chains passing through $`M`$, including $`M`$ itself. The size of such a family measures the part of the source for which $`M`$ is the sole point of access from these witnesses. Establishing a reduction requires identifying a common mathematical argument.
 
 | Mathematical comparison | All lines reached exclusively through the comparison | Lines in modules using the specified geometric constructions |
 | --- | ---: | ---: |
@@ -90,36 +90,37 @@ The highest-weight assertion concerns every constituent on the identity componen
 
 ## Differentiability orders in Lie theory
 
-**Proposition.** Let $k$ be a normed field of real or complex type and let $n$ be a differentiability order at most $C^\infty$. Then the order required for Lie differentiation at $n$ over $k$ is at most $C^\infty$.
+**Proposition.** Let $`k`$ be a normed field of real or complex type and let $`n`$ be a differentiability order at most $`C^\infty`$. Then the order required for Lie differentiation at $`n`$ over $`k`$ is at most $`C^\infty`$.
 
-**Proof.** Mathlib's equality `minSmoothness_of_isRCLikeNormedField` identifies the required order with $n$. The assumed bound on $n$ gives the result. $\square$
+**Proof.** Mathlib's equality `minSmoothness_of_isRCLikeNormedField` identifies the required order with $`n`$. The assumed bound on $`n`$ gives the result. $`\square`$
 
 This lemma replaces 713 separate proofs in 672 modules. The original and revised proofs of the inequality, the order witnesses they define, and the induced Lie group regularity witnesses agree by reflexivity. The common mathematical module and its imports are included in the net reduction of 1,161 physical lines. [All applications](verification/lie-regularity/applications.json) · [Lean equalities](VerifyLieRegularity.lean).
 
 ## The real points of an affine group scheme
 
-Let $G$ be a group scheme over $\operatorname{Spec}\mathbb R$, and put $G(\mathbb R)=\operatorname{Hom}_{\mathbb R}(\operatorname{Spec}\mathbb R,G)$. Its group object in the over category and its topology on real points depend only on the structure morphism. Affineness supplies the Hausdorff property and continuity of the group operations. If the structure morphism is also smooth, the existing real atlas gives the charts and the Lie group structure. All eight identifications with the original formal constructions, including the topology and the charts as mathematical data, hold by reflexivity. Specialization replaces 514 local constructions in 83 modules and removes 345 physical lines after both general modules have been counted. [Identifications](VerifyRealGroupPoints.lean) · [Applications](verification/real-points/applications.json).
+Let $`G`$ be a group scheme over $`\mathrm{Spec}\mathbb R`$, and put $`G(\mathbb R)=\mathrm{Hom}_{\mathbb R}(\mathrm{Spec}\mathbb R,G)`$. Its group object in the over category and its topology on real points depend only on the structure morphism. Affineness supplies the Hausdorff property and continuity of the group operations. If the structure morphism is also smooth, the existing real atlas gives the charts and the Lie group structure. All eight identifications with the original formal constructions, including the topology and the charts as mathematical data, hold by reflexivity. Specialization replaces 514 local constructions in 83 modules and removes 345 physical lines after both general modules have been counted. [Identifications](VerifyRealGroupPoints.lean) · [Applications](verification/real-points/applications.json).
 
 ## The derived Cartan and its roots
 
-Let $F$ be a field of characteristic zero, let $\mathfrak g$ be a finite-dimensional Lie algebra over $F$ with central radical, and let $\mathfrak a$ be a splitting Cartan subalgebra. Restriction to the Cartan in the derived ideal identifies the nonzero roots. The induced map identifies the span of the ambient roots with the dual of the derived Cartan. Consequently the canonical reduced crystallographic root system of the derived ideal transports to the span of the ambient roots. Each real assertion follows from the corresponding assertion over $F$ by specialization. The comparison for the diagonal element of a normalized $\mathfrak{sl}_2$ triple retains its own proof. Both complete modules were checked before and after the change. All fourteen original declarations have exactly the same types and transitive axioms. The two files together lose 126 lines. [Kernel comparisons](verification/cartan-restriction/comparison.json).
+Let $`F`$ be a field of characteristic zero, let $`\mathfrak g`$ be a finite-dimensional Lie algebra over $`F`$ with central radical, and let $`\mathfrak a`$ be a splitting Cartan subalgebra. Restriction to the Cartan in the derived ideal identifies the nonzero roots. The induced map identifies the span of the ambient roots with the dual of the derived Cartan. Consequently the canonical reduced crystallographic root system of the derived ideal transports to the span of the ambient roots. Each real assertion follows from the corresponding assertion over $`F`$ by specialization. The comparison for the diagonal element of a normalized $`\mathfrak{sl}_2`$ triple retains its own proof. Both complete modules were checked before and after the change. All fourteen original declarations have exactly the same types and transitive axioms. The two files together lose 126 lines. [Kernel comparisons](verification/cartan-restriction/comparison.json).
 
 ## Positive roots of an imaginary parameter
 
-**Proposition.** Let $\mathfrak g$ be a finite-dimensional real Lie algebra with nondegenerate Killing form $B$. Let $\mathfrak a$ be a Cartan subalgebra whose adjoint action on $\mathfrak g$ is triangularizable over $\mathbb R$. For $\nu\in\operatorname{Hom}_{\mathbb R}(\mathfrak a,\mathbb C)$, define $H_\nu\in\mathfrak a$ by $B(H_\nu,X)=\operatorname{Im}\nu(X)$ for every $X\in\mathfrak a$. Suppose that $D\colon\mathfrak g\to\mathfrak{gl}_n(\mathbb R)$ is a faithful representation and $D(H_\nu)=\operatorname{diag}(w_1,\ldots,w_n)$. Write $H_\alpha$ for the coroot of $\alpha$ and $\mathfrak g_\alpha$ for its generalized root space. Then
+**Proposition.** Let $`\mathfrak g`$ be a finite-dimensional real Lie algebra with nondegenerate Killing form $`B`$. Let $`\mathfrak a`$ be a Cartan subalgebra whose adjoint action on $`\mathfrak g`$ is triangularizable over $`\mathbb R`$. For $`\nu\in\mathrm{Hom}_{\mathbb R}(\mathfrak a,\mathbb C)`$, define $`H_\nu\in\mathfrak a`$ by $`B(H_\nu,X)=\mathrm{Im}\nu(X)`$ for every $`X\in\mathfrak a`$. Suppose that $`D\colon\mathfrak g\to\mathfrak{gl}_n(\mathbb R)`$ is a faithful representation and $`D(H_\nu)=\mathrm{diag}(w_1,\ldots,w_n)`$. Write $`H_\alpha`$ for the coroot of $`\alpha`$ and $`\mathfrak g_\alpha`$ for its generalized root space. Then
+
 $$
-\{X\in\mathfrak g \mid D(X)_{ij}=0\text{ whenever }w_i\le w_j\}
-=\sum_{\operatorname{Im}\nu(H_\alpha)>0}\mathfrak g_\alpha .
+\lbrace X\in\mathfrak g \mid D(X)_{ij}=0\text{ whenever }w_i\le w_j\rbrace
+=\sum_{\mathrm{Im}\nu(H_\alpha)>0}\mathfrak g_\alpha .
 $$
 
-**Proof.** Apply the established diagonal-Cartan theorem to $H_\nu$. It identifies the space on the left with the sum over $\alpha(H_\nu)>0$. For each nonzero root $\alpha$, the established coroot comparison gives $\alpha(H_\nu)>0$ if and only if $\operatorname{Im}\nu(H_\alpha)>0$. Substitution in the indexing set gives the assertion. $\square$
+**Proof.** Apply the established diagonal-Cartan theorem to $`H_\nu`$. It identifies the space on the left with the sum over $`\alpha(H_\nu)>0`$. For each nonzero root $`\alpha`$, the established coroot comparison gives $`\alpha(H_\nu)>0`$ if and only if $`\mathrm{Im}\nu(H_\alpha)>0`$. Substitution in the indexing set gives the assertion. $`\square`$
 
 The specialized proof previously constructed a Cartan-stable subspace, decomposed it into generalized weight spaces, and checked matrix entries anew. The replacement uses the existing diagonal theorem and a reindexing of the same supremum of subspaces. The file loses 72 lines. All three original declarations in this module have identical kernel expressions for their types and identical transitive axiom lists. [Kernel comparisons](verification/positive-roots/comparison.json).
 
 ## Further repeated constructions
 
 - **Conjugacy of Cartan involutions.** For two Cartan involutions of a Killing ideal, the positive square root of their product is realized by an ambient adjoint exponential. The proof with the additional fixed-space conclusion supplies the required conjugator in the theorem without that conclusion. The reductive deduction retains the action on the centre and the hypothesis that the centre and derived ideal span the Lie algebra. The four conjugacy modules were independently compiled in both forms, and the nine original declarations agree. [Verification](verification/cartan-conjugacy/comparison.json).
-- **Compact and noncompact imaginary roots.** The two normalizations of an $\mathfrak{sl}_2$ triple share computations in the complexified Lie algebra. The compact case gives the negative of the conjugate opposite root vector. The noncompact case gives the conjugate. Any common theorem must carry this sign through the Killing-form normalization and the bracket.
+- **Compact and noncompact imaginary roots.** The two normalizations of an $`\mathfrak{sl}_2`$ triple share computations in the complexified Lie algebra. The compact case gives the negative of the conjugate opposite root vector. The noncompact case gives the conjugate. Any common theorem must carry this sign through the Killing-form normalization and the bracket.
 - **Complementary series on geometric covers.** The versions with a prescribed positive Cartan map require that the specified tangent isomorphism carry the two Cartans and their positive systems to each other. The unconstrained version constructs the needed Cartan and chamber conjugations. Projecting from a theorem for a prescribed map requires first proving those hypotheses for the given map.
 
 [Comparison of repeated proofs](baseline/repeated-bodies.tsv) · [Repeated source passages](baseline/repeated-passages.tsv).

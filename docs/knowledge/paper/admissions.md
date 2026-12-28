@@ -8,7 +8,7 @@ Their proofs are not discharged by those deductions. Independently verified
 components retain the scope stated in their numbered entries. An assumption supplied as a theorem hypothesis
 remains an admitted mathematical result even when the resulting declaration
 uses only the standard Lean axioms. The [numbered statements](status.json)
-record the scope of each result. The [offline progress report](../../../progress.html)
+record the scope of each result. The [progress page](https://kdwong.github.io/ABPTV/progress.html)
 uses the corresponding [list of assumptions](admissions.json).
 
 For Lemma 14.6, the spherical cases of Theorem 13.10 and (13.12) enter through

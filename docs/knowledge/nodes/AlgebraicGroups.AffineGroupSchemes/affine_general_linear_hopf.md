@@ -30,13 +30,13 @@ source:
 
 # The general linear Hopf algebra over an affine base
 
-Let $R$ be a commutative ring and let $n$ be a nonnegative integer.
-Let $A=R[x_{ij}]_{\det(x_{ij})}$ be the original determinant-localization
-coordinate ring of the general linear scheme over $\operatorname{Spec}R$.
+Let $`R`$ be a commutative ring and let $`n`$ be a nonnegative integer.
+Let $`A=R[x_{ij}]_{\det(x_{ij})}`$ be the original determinant-localization
+coordinate ring of the general linear scheme over $`\mathrm{Spec}R`$.
 
 **Proposition.** The standard matrix comultiplication, counit, and antipode
-give $A$ its usual Hopf algebra structure. The original over-scheme
-$\operatorname{Spec}A\to\operatorname{Spec}R$ is consequently a group
+give $`A`$ its usual Hopf algebra structure. The original over-scheme
+$`\mathrm{Spec}A\to\mathrm{Spec}R`$ is consequently a group
 object. Its over-scheme and its entire group object agree with the same
 general linear group obtained from that Hopf algebra by relative spectrum.
 All assertions hold on the original coordinate ring and scheme.
@@ -45,7 +45,7 @@ All assertions hold on the original coordinate ring and scheme.
 checked general linear Hopf construction. Apply that Hopf structure to
 the original ring and apply the existing relative-spectrum group-object
 construction. The underlying over-scheme and the full group object
-then agree by their definitions. $\square$
+then agree by their definitions. $`\square`$
 
 **Source in ABPTV.** This is standard algebraic background for the linearity
 used in the integration paragraph following (4.3), p. 710, of

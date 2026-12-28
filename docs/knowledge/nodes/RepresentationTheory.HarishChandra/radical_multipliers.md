@@ -29,22 +29,23 @@ verification:
 # First derivatives on the common compact realization
 
 For an affine spectral line and a regular direction let
-$D=\sigma_0,\ M_X=\sigma_1(X)-\sigma_0(X)$ on the common compact
-space. Denote evaluation by $q$.
+$`D=\sigma_0,\space M_X=\sigma_1(X)-\sigma_0(X)`$ on the common compact
+space. Denote evaluation by $`q`$.
 
-**Lemma.** One has $q M_X=\eta(X)q$ and
-$[D_Z,M_X]=M_{[Z,X]}$ for $Z\in\mathfrak k$. The $M_X$ are
-commuting scalar multipliers at evaluation. For $X,Y$ in the
-opposite radical and $j_-Y=U+Z$ in the infinitesimal Iwasawa
+**Lemma.** One has $`q M_X=\eta(X)q`$ and
+$`[D_Z,M_X]=M_{[Z,X]}`$ for $`Z\in\mathfrak k`$. The $`M_X`$ are
+commuting scalar multipliers at evaluation. For $`X,Y`$ in the
+opposite radical and $`j_-Y=U+Z`$ in the infinitesimal Iwasawa
 sum, one has
+
 $$
  qD_{j_-Y} M_{j_-X}=\eta([Z,j_-X])q.
 $$
 
 **Proof.** Subtract the two parabolic evaluation laws, using that
 the compact differential is fixed. Subtract the two bracket
-laws to obtain the commutator with $D_Z$. This proves membership
-in the space of multipliers. Evaluation at each translate of $1$
+laws to obtain the commutator with $`D_Z`$. This proves membership
+in the space of multipliers. Evaluation at each translate of $`1`$
 gives a scalar, so the commutators vanish by separation. For the
-last assertion, $qM_{j_-X}=0$ and hence $qD_U M_{j_-X}=0$.
-Commute $D_Z$ through the remaining term. $\square$
+last assertion, $`qM_{j_-X}=0`$ and hence $`qD_U M_{j_-X}=0`$.
+Commute $`D_Z`$ through the remaining term. $`\square`$

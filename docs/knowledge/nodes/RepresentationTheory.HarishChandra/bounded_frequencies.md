@@ -23,6 +23,6 @@ verification:
 
 # Finite sets of possible integral frequencies
 
-**Lemma.** For each $B\in\mathbb R$, there is a finite list $L$ of real numbers containing every $r\ge0$ such that $\sqrt r$ is an integer at most $B$.
+**Lemma.** For each $`B\in\mathbb R`$, there is a finite list $`L`$ of real numbers containing every $`r\ge0`$ such that $`\sqrt r`$ is an integer at most $`B`$.
 
-**Proof.** Choose a natural number $N>B$. The list of squares of the integers $0,\ldots,N-1$ has the required property. $\square$
+**Proof.** Choose a natural number $`N>B`$. The list of squares of the integers $`0,\ldots,N-1`$ has the required property. $`\square`$

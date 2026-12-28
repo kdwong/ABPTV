@@ -14,8 +14,8 @@ verification:
   proof: not_applicable
 generality:
   reviewed: true
-  prompt: "Does the definition allow an arbitrary finite-dimensional representation space \\(V\\) over the base field?"
-  verdict: "Yes. \\(V\\) is any finite-dimensional \\(k\\)-vector space; the target group scheme is a model of \\(\\operatorname{GL}(V)\\)."
+  prompt: "Does the definition allow an arbitrary finite-dimensional representation space $V$ over the base field?"
+  verdict: "Yes. $V$ is any finite-dimensional $k$-vector space; the target group scheme is a model of $\\mathrm{GL}(V)$."
 tags:
 - representation
 - definition
@@ -24,29 +24,28 @@ tags:
 
 # Faithful Linear Representation
 
-Let \(k\) be a field and \(G\) an
+Let $`k`$ be a field and $`G`$ an
 [[node:affine_group_schemes.algebraic_group_definition|algebraic group]]
-over \(\operatorname{Spec} k\). A **faithful finite-dimensional
-representation** of \(G\) consists of:
+over $`\mathrm{Spec}\thinspace k`$. A **faithful finite-dimensional
+representation** of $`G`$ consists of:
 
-1. a finite-dimensional \(k\)-vector space \(V\);
+1. a finite-dimensional $`k`$-vector space $`V`$;
 2. a scheme-theoretic model of the general linear group
-   \(\operatorname{GL}(V)\), namely a scheme over \(\operatorname{Spec}
-   k\) equipped with a group object structure realizing the functor
-   \(R \mapsto \operatorname{GL}_R(V \otimes_k R)\);
-3. a morphism of group schemes \(\rho : G \to \operatorname{GL}(V)\) over
-   \(\operatorname{Spec} k\);
-4. the requirement that the underlying morphism of schemes \(\rho\) is a
+   $`\mathrm{GL}(V)`$, namely a scheme over $`\mathrm{Spec}\thinspace k`$ equipped with a group object structure realizing the functor
+   $`R \mapsto \mathrm{GL}_R(V \otimes_k R)`$;
+3. a morphism of group schemes $`\rho : G \to \mathrm{GL}(V)`$ over
+   $`\mathrm{Spec}\thinspace k`$;
+4. the requirement that the underlying morphism of schemes $`\rho`$ is a
    closed immersion.
 
-Equivalently, a faithful finite-dimensional representation exhibits \(G\)
+Equivalently, a faithful finite-dimensional representation exhibits $`G`$
 as a closed subgroup scheme of some scheme-theoretic
-\(\operatorname{GL}_n\).
+$`\mathrm{GL}_n`$.
 
 The formal definition requires an isomorphism of the target group scheme
 with the existing determinant-localization construction of
-$\operatorname{GL}_{n,k}$, where $n=\dim_k V$. A choice of basis identifies
-this group scheme with $\operatorname{GL}(V)$. An arbitrary group scheme
+$`\mathrm{GL}_{n,k}`$, where $`n=\dim_k V`$. A choice of basis identifies
+this group scheme with $`\mathrm{GL}(V)`$. An arbitrary group scheme
 does not satisfy this requirement merely by being a group scheme.
 
 This is a definition. The existence assertion is recorded separately in

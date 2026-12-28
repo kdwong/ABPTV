@@ -23,14 +23,14 @@ verification:
 
 # A minimal annihilator detects precisely the ordinary exponents
 
-**Lemma.** Suppose $U\subset V$ is stable under $A$ and $V/U$
-is finite dimensional. There exists a nonzero polynomial $p$
-with $p(A)V\subseteq U$ such that the roots of $p$ are precisely
-the exponents of the eigenforms on $V/U$.
+**Lemma.** Suppose $`U\subset V`$ is stable under $`A`$ and $`V/U`$
+is finite dimensional. There exists a nonzero polynomial $`p`$
+with $`p(A)V\subseteq U`$ such that the roots of $`p`$ are precisely
+the exponents of the eigenforms on $`V/U`$.
 
 **Proof.** Choose an annihilator of least degree. Each eigenform
-gives a root by evaluation. For a root $z$ write $p=(X-z)q$.
-By minimality, $q(A)V$ is not contained in $U$. Choose a form
-$f$ killing $U$ and nonzero on this image. Then $fq(A)$
-is a nonzero eigenform of exponent $z$ and vanishes on $U$.
-$\square$
+gives a root by evaluation. For a root $`z`$ write $`p=(X-z)q`$.
+By minimality, $`q(A)V`$ is not contained in $`U`$. Choose a form
+$`f`$ killing $`U`$ and nonzero on this image. Then $`fq(A)`$
+is a nonzero eigenform of exponent $`z`$ and vanishes on $`U`$.
+$`\square`$

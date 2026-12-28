@@ -25,13 +25,13 @@ verification:
 
 # Existence of simple quotients for finitely generated pair modules
 
-**Lemma.** Let $\mathfrak g$ be finite dimensional. Every nonzero
-$(\mathfrak g,K)$-module finitely generated over $U(\mathfrak g)$
+**Lemma.** Let $`\mathfrak g`$ be finite dimensional. Every nonzero
+$`(\mathfrak g,K)`$-module finitely generated over $`U(\mathfrak g)`$
 has a maximal proper submodule. More generally the image of any
 surjective morphism of representations with maximal proper kernel
 is irreducible.
 
-**Proof.** A simultaneous submodule is a $U(\mathfrak g)$-submodule.
+**Proof.** A simultaneous submodule is a $`U(\mathfrak g)`$-submodule.
 By the [[node:harish_chandra.serre|Noetherian theorem for the
 enveloping algebra]], strictly increasing chains of simultaneous
 submodules terminate. The set of proper submodules is nonempty,
@@ -40,4 +40,4 @@ image of any submodule of the target contains the kernel. If the
 inverse image equals the kernel, the submodule is zero by surjectivity.
 Otherwise the inverse image is the whole source and the submodule
 equals the whole target. The target is nonzero as the kernel is
-proper. $\square$
+proper. $`\square`$

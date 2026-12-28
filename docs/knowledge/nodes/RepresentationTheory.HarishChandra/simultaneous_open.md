@@ -24,15 +24,15 @@ verification:
 # Simultaneous isomorphisms over a dense open subset of the given set
 
 Fix a finite collection of families of modules irreducible
-on $S$. For each of a prescribed set of ordered pairs suppose
-that a nonzero regular specialization at $x$ is given over
-$S$. There is one function $d$ in the coefficient algebra
-with $d(x)\ne0$ such that all the chosen representatives
-are isomorphisms on $S\cap\{d\ne0\}$.
+on $`S`$. For each of a prescribed set of ordered pairs suppose
+that a nonzero regular specialization at $`x`$ is given over
+$`S`$. There is one function $`d`$ in the coefficient algebra
+with $`d(x)\ne0`$ such that all the chosen representatives
+are isomorphisms on $`S\cap\lbrace d\ne0\rbrace`$.
 
 **Proof.** Choose for each pair one coefficient with nonzero
 specialized value. After clearing its denominator the numerator
-is nonzero at $x$, and nonvanishing of this numerator on $S$
+is nonzero at $`x`$, and nonvanishing of this numerator on $`S`$
 implies nonvanishing of the map. A nonzero morphism of simple
 modules is an isomorphism. Multiply these finitely many
-numerators. $\square$
+numerators. $`\square`$

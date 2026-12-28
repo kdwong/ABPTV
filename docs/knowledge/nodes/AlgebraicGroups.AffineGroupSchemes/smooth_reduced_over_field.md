@@ -20,4 +20,4 @@ verification:
 
 **Proposition.** A smooth affine scheme over a field is reduced.
 
-**Proof.** The standard smooth affine opens admit étale morphisms to affine space. On such an open, let $A$ be the polynomial coordinate ring of the affine space and $B$ the coordinate ring of the open. Flatness embeds $B$ into its generic fiber $B\otimes_A\operatorname{Frac}(A)$. This fiber is reduced because it is étale over a field. Thus $B$ is reduced, and the opens cover the scheme. $\square$
+**Proof.** The standard smooth affine opens admit étale morphisms to affine space. On such an open, let $`A`$ be the polynomial coordinate ring of the affine space and $`B`$ the coordinate ring of the open. Flatness embeds $`B`$ into its generic fiber $`B\otimes_A\mathrm{Frac}(A)`$. This fiber is reduced because it is étale over a field. Thus $`B`$ is reduced, and the opens cover the scheme. $`\square`$

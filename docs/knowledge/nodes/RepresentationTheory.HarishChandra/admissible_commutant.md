@@ -22,15 +22,15 @@ verification:
 
 # Schur's lemma in the presence of an admissible compact action
 
-Let $V$ carry a rational admissible action of the reductive group
-$K$ and a simple complex representation of a monoid $D$ whose
-operators include the action of $K$.
+Let $`V`$ carry a rational admissible action of the reductive group
+$`K`$ and a simple complex representation of a monoid $`D`$ whose
+operators include the action of $`K`$.
 
-**Lemma.** Every endomorphism commuting with $D$ is scalar.
+**Lemma.** Every endomorphism commuting with $`D`$ is scalar.
 
-**Proof.** Fix a nonzero finite dimensional compact submodule $U$.
+**Proof.** Fix a nonzero finite dimensional compact submodule $`U`$.
 Composition with the given endomorphism acts on the nonzero
-finite dimensional space $\operatorname{Hom}_K(U,V)$. Choose a
+finite dimensional space $`\mathrm{Hom}_K(U,V)`$. Choose a
 nonzero eigenvector there. Its image lies in a nonzero eigenspace
-of the endomorphism on $V$. This eigenspace is a subrepresentation
-for $D$ and therefore equals $V$. $\square$
+of the endomorphism on $`V`$. This eigenspace is a subrepresentation
+for $`D`$ and therefore equals $`V`$. $`\square`$

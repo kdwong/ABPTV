@@ -25,8 +25,8 @@ verification:
 
 # A regular semisimple refinement of the split grading
 
-**Definition.** A refinement $(i,H,\Delta,S,j)$ is called regular if $L=j(\mathfrak n^-)+\operatorname{span}(S)$ contains $[\Delta,\mathfrak g]$, the centralizer $\mathfrak t$ of $\Delta$ is abelian and each element of $\mathfrak t$ acts semisimply by the adjoint action.
+**Definition.** A refinement $`(i,H,\Delta,S,j)`$ is called regular if $`L=j(\mathfrak n^-)+\mathrm{span}(S)`$ contains $`[\Delta,\mathfrak g]`$, the centralizer $`\mathfrak t`$ of $`\Delta`$ is abelian and each element of $`\mathfrak t`$ acts semisimply by the adjoint action.
 
-**Lemma.** One has $L\subseteq[\mathfrak g,\mathfrak g]$. If $\mathfrak g$ is finite dimensional reductive, the Killing orthogonal of $L$ is contained in $\mathfrak t$.
+**Lemma.** One has $`L\subseteq[\mathfrak g,\mathfrak g]`$. If $`\mathfrak g`$ is finite dimensional reductive, the Killing orthogonal of $`L`$ is contained in $`\mathfrak t`$.
 
-**Proof.** Eigenvectors for $\operatorname{ad}\Delta$ with nonzero eigenvalue are brackets. For $X\perp L$, invariance of the Killing form gives $\kappa(Y,[X,\Delta])=\kappa([\Delta,Y],X)=0$ for all $Y$. The bracket belongs to the derived ideal, where the Killing form detects zero. $\square$
+**Proof.** Eigenvectors for $`\mathrm{ad}\Delta`$ with nonzero eigenvalue are brackets. For $`X\perp L`$, invariance of the Killing form gives $`\kappa(Y,[X,\Delta])=\kappa([\Delta,Y],X)=0`$ for all $`Y`$. The bracket belongs to the derived ideal, where the Killing form detects zero. $`\square`$

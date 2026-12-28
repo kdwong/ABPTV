@@ -23,16 +23,16 @@ verification:
 
 # Projection onto compact types meeting the simple head and socle
 
-Let $T:V\to V'$ span the morphism space, with greatest proper
-kernel and least nonzero image. Fix $u,f$ with $f(Tu)\ne0$.
+Let $`T:V\to V'`$ span the morphism space, with greatest proper
+kernel and least nonzero image. Fix $`u,f`$ with $`f(Tu)\ne0`$.
 Choose a common finite projection onto compact types containing
-$u$, commuting with $T$ in the two compact realizations. The
-coefficient at $u,f$ determines every solution of the projected
+$`u`$, commuting with $`T`$ in the two compact realizations. The
+coefficient at $`u,f`$ determines every solution of the projected
 equations at this parameter.
 
-**Proof.** The projected source generates because $u$ lies
+**Proof.** The projected source generates because $`u`$ lies
 outside the greatest proper submodule. The translated target
 projection separates because the submodule it kills cannot
-contain $Tu$. Lift the projected morphism to a morphism on
+contain $`Tu`$. Lift the projected morphism to a morphism on
 the full modules. Its distinguished coefficient determines
-its scalar, and projection recovers the original map. $\square$
+its scalar, and projection recovers the original map. $`\square`$

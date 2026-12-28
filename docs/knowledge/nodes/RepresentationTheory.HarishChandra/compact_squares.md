@@ -25,10 +25,12 @@ verification:
 
 # Norm identities on a compact eigenspace
 
-**Lemma.** Let $Y_i$ be skew symmetric endomorphisms of a real inner product space and $C=-\sum_iY_i^2$. Then
+**Lemma.** Let $`Y_i`$ be skew symmetric endomorphisms of a real inner product space and $`C=-\sum_iY_i^2`$. Then
+
 $$
  \langle x,Cy\rangle=\sum_i\langle Y_i x,Y_i y\rangle .
 $$
-In particular $C$ is symmetric. If $C=cI$ and $t^2c=1$, then $D_i=tY_i$ satisfy $\sum_i\|D_i x\|^2=\|x\|^2$ and each $D_i$ is a contraction.
 
-**Proof.** Move one of the two factors across the scalar product and cancel the signs. Symmetry follows by symmetry of the scalar product. Take $y=x$ and multiply by $t^2$. Every summand is nonnegative, which gives the last inequality. $\square$
+In particular $`C`$ is symmetric. If $`C=cI`$ and $`t^2c=1`$, then $`D_i=tY_i`$ satisfy $`\sum_i\Vert D_i x\Vert^2=\Vert x\Vert^2`$ and each $`D_i`$ is a contraction.
+
+**Proof.** Move one of the two factors across the scalar product and cancel the signs. Symmetry follows by symmetry of the scalar product. Take $`y=x`$ and multiply by $`t^2`$. Every summand is nonnegative, which gives the last inequality. $`\square`$

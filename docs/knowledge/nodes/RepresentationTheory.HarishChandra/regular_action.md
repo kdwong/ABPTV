@@ -25,16 +25,16 @@ verification:
 
 # Right translation of regular vector-valued functions
 
-**Definition.** For an affine algebraic group $K$ and a complex vector
-space $E$ the right translation action of $K$ on
-[[node:harish_chandra.regular_functions|regular $E$-valued functions]]
-is $(R(x)f)(k)=f(kx)$.
+**Definition.** For an affine algebraic group $`K`$ and a complex vector
+space $`E`$ the right translation action of $`K`$ on
+[[node:harish_chandra.regular_functions|regular $`E`$-valued functions]]
+is $`(R(x)f)(k)=f(kx)`$.
 
 **Lemma.** This action is rational. Moreover restriction of any rational
-representation along a group homomorphism $H\to K$ which preserves
+representation along a group homomorphism $`H\to K`$ which preserves
 regularity of scalar functions is rational.
 
 **Proof.** Regularity of the map of all right translates follows from
 the coproduct. For the second statement a finite invariant subspace for
-$K$ is invariant under $H$, and the coefficients of the restriction
-are pullbacks of the given coefficients. $\square$
+$`K`$ is invariant under $`H`$, and the coefficients of the restriction
+are pullbacks of the given coefficients. $`\square`$

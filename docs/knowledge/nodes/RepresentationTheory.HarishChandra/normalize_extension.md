@@ -25,26 +25,26 @@ verification:
 
 # Extending a relative form with a prescribed normalization
 
-**Lemma.** Let $U,L,S\subseteq V$ be complex subspaces with
-$S\cap(U+L)=0$. If a form $f$ vanishes on $U\cap L$, there
-is a form $g$ agreeing with $f$ on $U$ and zero on $L+S$.
+**Lemma.** Let $`U,L,S\subseteq V`$ be complex subspaces with
+$`S\cap(U+L)=0`$. If a form $`f`$ vanishes on $`U\cap L`$, there
+is a form $`g`$ agreeing with $`f`$ on $`U`$ and zero on $`L+S`$.
 Every subspace of finite codimension admits a finite-dimensional
 complement.
 
-**Proof.** One has $U\cap(L+S)=U\cap L$ by the disjointness
+**Proof.** One has $`U\cap(L+S)=U\cap L`$ by the disjointness
 assumption. Apply the annihilator identity
-$(U\cap(L+S))^\perp=U^\perp+(L+S)^\perp$ and take the
+$`(U\cap(L+S))^\perp=U^\perp+(L+S)^\perp`$ and take the
 second summand. The last assertion follows since the quotient
-map embeds any complement in the quotient. $\square$
+map embeds any complement in the quotient. $`\square`$
 
-**Proposition.** Suppose $V$ is finitely generated over
-$U(\mathfrak u)$ for a finite-dimensional nilpotent Lie algebra
-and $U$ is invariant. There is an $n\geq0$ such that every
-form zero on $\mathfrak uU$ vanishes on
-$U\cap\mathfrak u^{n+1}V$.
+**Proposition.** Suppose $`V`$ is finitely generated over
+$`U(\mathfrak u)`$ for a finite-dimensional nilpotent Lie algebra
+and $`U`$ is invariant. There is an $`n\geq0`$ such that every
+form zero on $`\mathfrak uU`$ vanishes on
+$`U\cap\mathfrak u^{n+1}V`$.
 
 **Proof.** Apply Artin–Rees to the filtration with zeroth term
-$U$ and all positive terms $U\cap\ker f$. The hypotheses give
+$`U`$ and all positive terms $`U\cap\ker f`$. The hypotheses give
 the required stability. Alternatively apply the same argument
-with every positive term equal to $\mathfrak u U$. This latter
-choice gives $n$ independent of $f$. $\square$
+with every positive term equal to $`\mathfrak u U`$. This latter
+choice gives $`n`$ independent of $`f`$. $`\square`$

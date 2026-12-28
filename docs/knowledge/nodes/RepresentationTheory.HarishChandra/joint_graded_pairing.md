@@ -24,6 +24,6 @@ verification:
 
 # A single invariant pairing for all positive perturbations
 
-**Proposition.** Fix simultaneous nonnegative and positive gradings $a,b$ and $c,d$ on two systems of nilradical generators. Assume both first coinvariant spaces are finite dimensional. Suppose a bilinear pairing on the locally finite Jacquet spaces for $b,d$ is nondegenerate on the left and intertwines both $a,c$ and $b,d$. Then it gives a graded pairing for $a+tb,c+td$ for every $t>0$.
+**Proposition.** Fix simultaneous nonnegative and positive gradings $`a,b`$ and $`c,d`$ on two systems of nilradical generators. Assume both first coinvariant spaces are finite dimensional. Suppose a bilinear pairing on the locally finite Jacquet spaces for $`b,d`$ is nondegenerate on the left and intertwines both $`a,c`$ and $`b,d`$. Then it gives a graded pairing for $`a+tb,c+td`$ for every $`t>0`$.
 
-**Proof.** The Jacquet spaces are unchanged by either positive perturbation. The corresponding endomorphisms on the fixed spaces are the sums of the respective completed actions with coefficients $1,t$. Bilinearity and the two intertwining identities give the assertion. $\square$
+**Proof.** The Jacquet spaces are unchanged by either positive perturbation. The corresponding endomorphisms on the fixed spaces are the sums of the respective completed actions with coefficients $`1,t`$. Bilinearity and the two intertwining identities give the assertion. $`\square`$

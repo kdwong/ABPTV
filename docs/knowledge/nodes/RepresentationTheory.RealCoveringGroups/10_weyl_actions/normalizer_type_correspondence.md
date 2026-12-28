@@ -50,22 +50,24 @@ lean:
 
 # Irreducible representations of the compact normalizer over a fixed type
 
-**Lemma.** With the notation of [[result:10.2]], let $F$ be the fixed
-irreducible inducing representation of $\widetilde M$, and let $\mu_0$
-be its extension to $\widetilde K$. The quotient homomorphism
-$q\colon\widetilde M'\to W$ of (10.1) identifies
-$\widetilde M'/\widetilde M$ with the Weyl group of the full real
+**Lemma.** With the notation of [[result:10.2]], let $`F`$ be the fixed
+irreducible inducing representation of $`\widetilde M`$, and let $`\mu_0`$
+be its extension to $`\widetilde K`$. The quotient homomorphism
+$`q\colon\widetilde M'\to W`$ of (10.1) identifies
+$`\widetilde M'/\widetilde M`$ with the Weyl group of the full real
 normalizer of the split Cartan. The assignments
+
 $$
 [\sigma]\longmapsto [E_\sigma\otimes F],
 \qquad
-[\tau]\longmapsto [\operatorname{Hom}_{\widetilde M}(F,E_\tau)]
+[\tau]\longmapsto [\mathrm{Hom}_{\widetilde M}(F,E_\tau)]
 $$
-are inverse bijections between irreducible complex $W$-classes and
-irreducible complex $\widetilde M'$-classes containing $F$ on restriction.
-In the first assignment, $n$ acts on the factors by $\sigma(q(n))$
-and $\mu_0(n)$. In the second, $q(n)$ acts by
-$f\mapsto\tau(n)f\mu_0(n^{-1})$.
+
+are inverse bijections between irreducible complex $`W`$-classes and
+irreducible complex $`\widetilde M'`$-classes containing $`F`$ on restriction.
+In the first assignment, $`n`$ acts on the factors by $`\sigma(q(n))`$
+and $`\mu_0(n)`$. In the second, $`q(n)`$ acts by
+$`f\mapsto\tau(n)f\mu_0(n^{-1})`$.
 The same assertions hold in the linear case.
 
 **Proof.** The normalized compact root rotations represent the simple
@@ -81,5 +83,5 @@ original finite intersection.
 
 The representation-theoretic argument is given in [[result:10.2]].
 It uses the fixed compact extension to define the normalizer action
-and gives the inverse isomorphisms $f\otimes w\mapsto f(w)$ and
-$v\mapsto(w\mapsto v\otimes w)$. $\square$
+and gives the inverse isomorphisms $`f\otimes w\mapsto f(w)`$ and
+$`v\mapsto(w\mapsto v\otimes w)`$. $`\square`$

@@ -24,6 +24,6 @@ verification:
 
 # The negative sum of squares on the real dual
 
-**Lemma.** Let $V$ be a real vector space, $Z_i$ endomorphisms and $C=-\sum_i Z_i^2$. The negative sum of squares for the transposes is $C^t$. In particular if $C=cI$ then the corresponding operator on the dual is scalar with the same value. If $V$ is finite dimensional, every eigenvalue of $C^t$ is an eigenvalue of $C$.
+**Lemma.** Let $`V`$ be a real vector space, $`Z_i`$ endomorphisms and $`C=-\sum_i Z_i^2`$. The negative sum of squares for the transposes is $`C^t`$. In particular if $`C=cI`$ then the corresponding operator on the dual is scalar with the same value. If $`V`$ is finite dimensional, every eigenvalue of $`C^t`$ is an eigenvalue of $`C`$.
 
-**Proof.** Transposition commutes with squaring. For the last assertion, a nonzero form in the kernel of $C^t-r$ annihilates the image of $C-r$. Thus $C-r$ is not surjective. In finite dimension its kernel is then nonzero. $\square$
+**Proof.** Transposition commutes with squaring. For the last assertion, a nonzero form in the kernel of $`C^t-r`$ annihilates the image of $`C-r`$. Thus $`C-r`$ is not surjective. In finite dimension its kernel is then nonzero. $`\square`$

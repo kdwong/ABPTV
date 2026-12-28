@@ -23,9 +23,10 @@ verification:
 
 # Growth of successive differentiations of a monomial
 
-**Lemma.** Under the assumptions of the first-order monomial estimate, let $p$ be bounded by one on all monomials in $S$. Let $C\ge1$. For every $n\ge0$ and every monomial $w$ of degree $m$ in $S$,
+**Lemma.** Under the assumptions of the first-order monomial estimate, let $`p`$ be bounded by one on all monomials in $`S`$. Let $`C\ge1`$. For every $`n\ge0`$ and every monomial $`w`$ of degree $`m`$ in $`S`$,
+
 $$
  p(T^nw)\le ((m+nd+1)C)^n .
 $$
 
-**Proof.** Induct on $n$. For the induction step take $q(f)=p(T^nf)$. For monomials of degree at most $m+d$ the induction hypothesis gives $q(f)\le ((m+(n+1)d+1)C)^n$. Apply the single differentiation estimate and bound $m+1$ by $m+(n+1)d+1$. $\square$
+**Proof.** Induct on $`n`$. For the induction step take $`q(f)=p(T^nf)`$. For monomials of degree at most $`m+d`$ the induction hypothesis gives $`q(f)\le ((m+(n+1)d+1)C)^n`$. Apply the single differentiation estimate and bound $`m+1`$ by $`m+(n+1)d+1`$. $`\square`$

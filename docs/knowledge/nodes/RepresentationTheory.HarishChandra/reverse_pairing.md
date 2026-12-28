@@ -25,12 +25,14 @@ verification:
 
 # Opposite comparison on the whole restricted dual
 
-**Definition.** Let $X$ be an algebraic $(\mathfrak g,K)$-module. Give $M,N\subseteq\mathfrak g$ spanning families $L,R$ of their respective linear spans. Suppose $-a,-b$ on $L$ and $a,b$ on $R$ satisfy the conditions for a positive perturbation. A reverse pairing is a bilinear pairing on the locally finite completions
+**Definition.** Let $`X`$ be an algebraic $`(\mathfrak g,K)`$-module. Give $`M,N\subseteq\mathfrak g`$ spanning families $`L,R`$ of their respective linear spans. Suppose $`-a,-b`$ on $`L`$ and $`a,b`$ on $`R`$ satisfy the conditions for a positive perturbation. A reverse pairing is a bilinear pairing on the locally finite completions
+
 $$
  J_{R,b}(X^\vee)\times J_{L,-b}(X)\longrightarrow\mathbb C
 $$
-nondegenerate on the left, intertwining the actions of $a,-a$ and $b,-b$, respectively. We require finite dimensionality of the two ordinary spaces $X^\vee/NX^\vee$ and $X/MX$.
 
-**Proposition.** If such families and a reverse pairing exist, every weight $\chi$ of $a$ on $X^\vee/NX^\vee$ gives a weight of $-a$ on $X/MX$ in $\chi-\mathbb R_{\ge 0}$.
+nondegenerate on the left, intertwining the actions of $`a,-a`$ and $`b,-b`$, respectively. We require finite dimensionality of the two ordinary spaces $`X^\vee/NX^\vee`$ and $`X/MX`$.
 
-**Proof.** Powers of the two radicals depend only upon their linear spans. Apply the invariance of the locally finite parts under positive perturbation and then the comparison at the boundary, with $X^\vee$ in the first argument. $\square$
+**Proposition.** If such families and a reverse pairing exist, every weight $`\chi`$ of $`a`$ on $`X^\vee/NX^\vee`$ gives a weight of $`-a`$ on $`X/MX`$ in $`\chi-\mathbb R_{\ge 0}`$.
+
+**Proof.** Powers of the two radicals depend only upon their linear spans. Apply the invariance of the locally finite parts under positive perturbation and then the comparison at the boundary, with $`X^\vee`$ in the first argument. $`\square`$

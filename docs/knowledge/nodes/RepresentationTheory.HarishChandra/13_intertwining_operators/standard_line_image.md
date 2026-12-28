@@ -50,4 +50,4 @@ the factorization theorem along the line.
 Use the rational normalization theorem with the initial chamber. Its long operator
 is nonzero since the initial and final chambers are comparable.
 Apply the compact comparison theorem to this operator.
-$\square$
+$`\square`$

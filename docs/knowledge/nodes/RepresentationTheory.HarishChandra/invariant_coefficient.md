@@ -24,6 +24,6 @@ verification:
 
 # Left-invariant derivations on coefficients of rational representations
 
-**Lemma.** Suppose $\rho$ is a rational representation of an affine group and $Y$ a left-invariant derivation on its coordinate ring. If $a(k)=f(\rho(k)v)$ and $d\rho(Y)v=0$, then $Y(a)=0$ in the coordinate ring.
+**Lemma.** Suppose $`\rho`$ is a rational representation of an affine group and $`Y`$ a left-invariant derivation on its coordinate ring. If $`a(k)=f(\rho(k)v)`$ and $`d\rho(Y)v=0`$, then $`Y(a)=0`$ in the coordinate ring.
 
-**Proof.** The defining invariance gives $(Ya)(k)=Y_1(h\mapsto a(kh))$ by contracting the first tensor factor of the comultiplication with evaluation at $k$. The translated function is the coefficient of $v$ against $f\circ\rho(k)$, so its derivative at the identity vanishes. Evaluations at the group points separate regular functions. $\square$
+**Proof.** The defining invariance gives $`(Ya)(k)=Y_1(h\mapsto a(kh))`$ by contracting the first tensor factor of the comultiplication with evaluation at $`k`$. The translated function is the coefficient of $`v`$ against $`f\circ\rho(k)`$, so its derivative at the identity vanishes. Evaluations at the group points separate regular functions. $`\square`$

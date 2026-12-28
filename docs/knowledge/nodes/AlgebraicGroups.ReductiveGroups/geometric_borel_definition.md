@@ -49,45 +49,46 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Section 1, p. 701, and [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 709. This is standard algebraic background for the algebraic Borel subgroup defined over the split real field used in these passages. ABPTV does not supply the general definition or proof given here; the original textbook sources below remain the primary references for that general statement.
 
-Let $K$ be an algebraically closed field. A **smooth connected algebraic
-group** over $K$ means a group scheme whose structure morphism is smooth
+Let $`K`$ be an algebraically closed field. A **smooth connected algebraic
+group** over $`K`$ means a group scheme whose structure morphism is smooth
 and affine of finite type and whose underlying scheme is geometrically
 connected. These conditions give the existing algebraic-group structure
 on the same scheme with the same group law.
 
-Let $G$ be such a smooth connected algebraic group.
-A **smooth connected solvable algebraic subgroup** of $G$ is a closed
-subgroup scheme $H$ whose structure morphism is smooth and affine of finite
+Let $`G`$ be such a smooth connected algebraic group.
+A **smooth connected solvable algebraic subgroup** of $`G`$ is a closed
+subgroup scheme $`H`$ whose structure morphism is smooth and affine of finite
 type, whose underlying scheme is geometrically connected, and whose actual
-group $H(K)$ is solvable. Here solvability has its ordinary group-theoretic
+group $`H(K)`$ is solvable. Here solvability has its ordinary group-theoretic
 meaning: the derived series terminates at the trivial subgroup.
 This is the convention of Conrad’s definition of solvability within the stated
 smooth algebraic scope.
 
-**Definition.** A subgroup scheme $B\subseteq G$ is a **Borel subgroup** if
-it is maximal among smooth connected solvable algebraic subgroups of $G$.
-Thus $B$ has these properties, and every subgroup $H$ with these properties
-and $B\subseteq H$ satisfies $H=B$.
+**Definition.** A subgroup scheme $`B\subseteq G`$ is a **Borel subgroup** if
+it is maximal among smooth connected solvable algebraic subgroups of $`G`$.
+Thus $`B`$ has these properties, and every subgroup $`H`$ with these properties
+and $`B\subseteq H`$ satisfies $`H=B`$.
 
-**Lemma.** If $B$ and $B'$ are Borel subgroups of $G$ and $B\subseteq B'$,
-then $B=B'$.
+**Lemma.** If $`B`$ and $`B'`$ are Borel subgroups of $`G`$ and $`B\subseteq B'`$,
+then $`B=B'`$.
 
-**Proof.** The subgroup $B'$ is smooth, connected, and solvable. Maximality
-of $B$ therefore gives the reverse inclusion $B'\subseteq B$, proving
-the assertion. $\square$
+**Proof.** The subgroup $`B'`$ is smooth, connected, and solvable. Maximality
+of $`B`$ therefore gives the reverse inclusion $`B'\subseteq B`$, proving
+the assertion. $`\square`$
 
-Let $k$ be a field, let $\overline{k}$ be a specified algebraic closure,
-and let $B\subseteq G$ be a subgroup scheme over $k$. Write
+Let $`k`$ be a field, let $`\overline{k}`$ be a specified algebraic closure,
+and let $`B\subseteq G`$ be a subgroup scheme over $`k`$. Write
+
 $$
-G_{\overline{k}}=G\times_{\operatorname{Spec} k}\operatorname{Spec}\overline{k},
+G_{\overline{k}}=G\times_{\mathrm{Spec}\thinspace k}\mathrm{Spec}\overline{k},
 \qquad
-B_{\overline{k}}=B\times_{\operatorname{Spec} k}\operatorname{Spec}\overline{k}.
+B_{\overline{k}}=B\times_{\mathrm{Spec}\thinspace k}\mathrm{Spec}\overline{k}.
 $$
 
-**Definition.** The subgroup $B$ is a **geometric Borel subgroup** if
-$B_{\overline{k}}$ is a Borel subgroup of $G_{\overline{k}}$ in the preceding
+**Definition.** The subgroup $`B`$ is a **geometric Borel subgroup** if
+$`B_{\overline{k}}`$ is a Borel subgroup of $`G_{\overline{k}}`$ in the preceding
 sense. In particular, maximality is tested against all smooth connected
-solvable algebraic subgroups of $G_{\overline{k}}$.
+solvable algebraic subgroups of $`G_{\overline{k}}`$.
 
 The base changes are the categorical pullbacks of the given group schemes
 and the given inclusion. No independently supplied extension of the group

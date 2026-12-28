@@ -36,7 +36,7 @@ lean:
 
 # Induced actions and distinguished constituents
 
-For a Lie algebra inclusion $\mathfrak k\subseteq\mathfrak g$ and a $\mathfrak k$-module $E$, Lie algebra induction gives $U(\mathfrak g)\otimes_{U(\mathfrak k)}E$. The filtration comes from the degree filtration on $U(\mathfrak g)$. In the principal series the normalization is part of the inducing action. A distinguished quotient carries the actions induced by the compact and Lie algebra actions on the original representation.
+For a Lie algebra inclusion $`\mathfrak k\subseteq\mathfrak g`$ and a $`\mathfrak k`$-module $`E`$, Lie algebra induction gives $`U(\mathfrak g)\otimes_{U(\mathfrak k)}E`$. The filtration comes from the degree filtration on $`U(\mathfrak g)`$. In the principal series the normalization is part of the inducing action. A distinguished quotient carries the actions induced by the compact and Lie algebra actions on the original representation.
 
 The following entries give the precise hypotheses and applications.
 

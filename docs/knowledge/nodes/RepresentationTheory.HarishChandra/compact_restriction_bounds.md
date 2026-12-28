@@ -27,6 +27,6 @@ verification:
 
 # Bounds on restriction to a compact form
 
-**Lemma.** The compact seminorm is bounded by any nonnegative common bound on pointwise moduli. It dominates pointwise moduli, is submultiplicative and satisfies $p(1)\le1$. If $\mu$ has mass one, $|m(f)|\le p(f)$. For injective $\iota$, the restricted algebra separates points.
+**Lemma.** The compact seminorm is bounded by any nonnegative common bound on pointwise moduli. It dominates pointwise moduli, is submultiplicative and satisfies $`p(1)\le1`$. If $`\mu`$ has mass one, $`|m(f)|\le p(f)`$. For injective $`\iota`$, the restricted algebra separates points.
 
-**Proof.** Apply the supremum norm inequalities and the triangle inequality for integrals. The evaluation homomorphisms at two distinct points of the algebraic group are distinct. $\square$
+**Proof.** Apply the supremum norm inequalities and the triangle inequality for integrals. The evaluation homomorphisms at two distinct points of the algebraic group are distinct. $`\square`$

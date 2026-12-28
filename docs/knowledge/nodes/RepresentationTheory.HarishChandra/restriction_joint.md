@@ -26,15 +26,15 @@ verification:
 
 # Restriction on the simultaneous action
 
-**Lemma.** For an embedding $c$ of Harish-Chandra pairs, denote by
-$c_*$ the map on words applying the group and Lie maps to their
+**Lemma.** For an embedding $`c`$ of Harish-Chandra pairs, denote by
+$`c_*`$ the map on words applying the group and Lie maps to their
 respective generators. The simultaneous action of the restricted
 pair module is composition of the original simultaneous action
-with $c_*$. It satisfies the relations of the smaller pair.
+with $`c_*`$. It satisfies the relations of the smaller pair.
 Embeddings inverse on the two sorts of generators induce inverse
 maps on words.
 
 **Proof.** The two descriptions agree on every generator and
 therefore on products. The assertion about the relations follows
 from [[node:harish_chandra.levi_coinvariants|restriction to a pair]].
-$\square$
+$`\square`$

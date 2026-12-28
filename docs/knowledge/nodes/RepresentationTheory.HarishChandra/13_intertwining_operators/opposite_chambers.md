@@ -26,16 +26,16 @@ verification:
 
 # The two extreme chambers and the relative longest element
 
-Let $\xi$ be positive for the standard Levi $J$. Under the
+Let $`\xi`$ be positive for the standard Levi $`J`$. Under the
 bijection of chambers and admissible Weyl elements the empty
 chamber corresponds to the identity. The full chamber corresponds
-to $w_Gw_J$ for the longest elements of the full Weyl group
-and the stabilizer of $\xi$.
+to $`w_Gw_J`$ for the longest elements of the full Weyl group
+and the stabilizer of $`\xi`$.
 
 **Proof.** The identity inverts no root. The relative longest
 element inverts exactly the positive roots pairing strictly
-positively with $\xi$. A shortest Weyl element carrying $-\xi$
+positively with $`\xi`$. A shortest Weyl element carrying $`-\xi`$
 to the dominant chamber has exactly these inversions as well.
-Thus the two coincide, and the latter carries $J$ to simple
+Thus the two coincide, and the latter carries $`J`$ to simple
 roots. All relative walls therefore occur in its sign set.
-$\square$
+$`\square`$

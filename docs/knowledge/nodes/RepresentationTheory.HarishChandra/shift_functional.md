@@ -23,16 +23,16 @@ verification:
 
 # Linear specialization outside a countable set
 
-Let $U$ be the span of a countable set of complex sequences.
-Fix $d$ with $d_0\ne0$.
+Let $`U`$ be the span of a countable set of complex sequences.
+Fix $`d`$ with $`d_0\ne0`$.
 
-**Proposition.** Outside a countable set of $z$ there exists a
-linear functional $\varphi$ on the space of all sequences with
-$\varphi(d)=1$ and $\varphi(c)=z\varphi(Lc)$ for every $c\in U$.
+**Proposition.** Outside a countable set of $`z`$ there exists a
+linear functional $`\varphi`$ on the space of all sequences with
+$`\varphi(d)=1`$ and $`\varphi(c)=z\varphi(Lc)`$ for every $`c\in U`$.
 
-**Proof.** By independence of the solutions of $(1-zL)c=d$,
+**Proof.** By independence of the solutions of $`(1-zL)c=d`$,
 any finite dimensional subspace contains solutions for at most
-finitely many $z$. The span $U$ is the countable union of the spans
-of finite subsets of a countable set. Thus $d\notin (1-zL)U$
+finitely many $`z`$. The span $`U`$ is the countable union of the spans
+of finite subsets of a countable set. Thus $`d\notin (1-zL)U`$
 outside a countable set. A linear form on the quotient taking
-the class of $d$ to one suffices. $\square$
+the class of $`d`$ to one suffices. $`\square`$

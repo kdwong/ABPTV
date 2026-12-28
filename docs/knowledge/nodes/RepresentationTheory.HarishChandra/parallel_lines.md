@@ -24,7 +24,7 @@ verification:
 
 # Restriction and translation of the parameter
 
-Let $\nu$ depend affinely on a complex parameter space.
+Let $`\nu`$ depend affinely on a complex parameter space.
 If its restriction to one linear direction is a grading line,
 all parallel translates are grading lines for the same element.
 The compact evaluation identities for a family restrict under
@@ -33,4 +33,4 @@ every change of parameters.
 **Proof.** Subtraction of the constant term on the translated
 line gives precisely the original slope. All other grading
 conditions are independent of the constant term. Restrict
-the evaluation identities by substitution. $\square$
+the evaluation identities by substitution. $`\square`$

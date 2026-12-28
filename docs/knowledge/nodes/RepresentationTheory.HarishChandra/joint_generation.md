@@ -37,4 +37,4 @@ since otherwise adjoining one vector would enlarge it.
 Take finite compact spans of its generators. Their sum
 generates over the enveloping algebra. For the last assertion,
 the annihilator in the restricted dual reverses inclusions
-strictly by separation. $\square$
+strictly by separation. $`\square`$

@@ -23,6 +23,6 @@ verification:
 
 # Finite generation from a compact real form
 
-**Theorem.** Suppose the fixed Levi has a minimal Iwasawa decomposition and the compact directions of a compact real form transform orthogonally under $K$. Assume the adapted bracket and parabolic projection conditions of the finite-generation theorem. Then normalized induction of every irreducible admissible Levi module at every compatible character is a Harish-Chandra module.
+**Theorem.** Suppose the fixed Levi has a minimal Iwasawa decomposition and the compact directions of a compact real form transform orthogonally under $`K`$. Assume the adapted bracket and parabolic projection conditions of the finite-generation theorem. Then normalized induction of every irreducible admissible Levi module at every compatible character is a Harish-Chandra module.
 
-**Proof.** The contragredient inducing module is irreducible and admissible. Its ordinary minimal coinvariants provide the finite-dimensional evaluation separating compact translates of the corresponding induction. Apply the theorem on bounded compact spectrum by averaging. The adapted Casimir estimate and the generation argument for induction now apply verbatim. Admissibility follows by compact restriction. $\square$
+**Proof.** The contragredient inducing module is irreducible and admissible. Its ordinary minimal coinvariants provide the finite-dimensional evaluation separating compact translates of the corresponding induction. Apply the theorem on bounded compact spectrum by averaging. The adapted Casimir estimate and the generation argument for induction now apply verbatim. Admissibility follows by compact restriction. $`\square`$

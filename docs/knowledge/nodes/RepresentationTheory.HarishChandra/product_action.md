@@ -23,4 +23,4 @@ verification:
 
 # The action on an unrestricted product of Lie modules
 
-**Definition.** If $\sigma_j$ is a Lie algebra representation on $V_j$ for each $j\in J$, the product representation $\sigma$ on $\prod_{j\in J}V_j$ is defined by $(\sigma(X)v)_j=\sigma_j(X)v_j$. The Lie identity holds in each coordinate.
+**Definition.** If $`\sigma_j`$ is a Lie algebra representation on $`V_j`$ for each $`j\in J`$, the product representation $`\sigma`$ on $`\prod_{j\in J}V_j`$ is defined by $`(\sigma(X)v)_j=\sigma_j(X)v_j`$. The Lie identity holds in each coordinate.

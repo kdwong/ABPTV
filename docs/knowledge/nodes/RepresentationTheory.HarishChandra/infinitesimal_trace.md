@@ -23,10 +23,10 @@ verification:
 
 # Infinitesimal covariance and the action of trace operators
 
-**Lemma.** Let $R$ be an associative unital complex algebra, $M$ a square matrix over $R$, $a\in R$, and $U$ a scalar matrix in the sense of a matrix with entries in $\mathbf C$. Suppose $aI+U$ commutes with $M$. Then $a$ commutes with $\operatorname{tr}(M^n)$ for all $n\geq0$.
+**Lemma.** Let $`R`$ be an associative unital complex algebra, $`M`$ a square matrix over $`R`$, $`a\in R`$, and $`U`$ a scalar matrix in the sense of a matrix with entries in $`\mathbf C`$. Suppose $`aI+U`$ commutes with $`M`$. Then $`a`$ commutes with $`\mathrm{tr}(M^n)`$ for all $`n\geq0`$.
 
-**Proof.** Take traces in $(aI+U)M^n=M^n(aI+U)$. The terms involving $U$ agree because its entries are central. $\square$
+**Proof.** Take traces in $`(aI+U)M^n=M^n(aI+U)`$. The terms involving $`U`$ agree because its entries are central. $`\square`$
 
-**Proposition.** Let $A$ be a square matrix over $\mathfrak g$. Suppose that for every $X\in\mathfrak g$ there is a complex matrix $U$ with $[X,A]=AU-UA$, the bracket on the left being taken entry by entry. Then $\operatorname{tr}(\sigma(A)^n)$ commutes with $\sigma(X)$ for every Lie representation $\sigma$, every $X$ and every $n\geq0$.
+**Proposition.** Let $`A`$ be a square matrix over $`\mathfrak g`$. Suppose that for every $`X\in\mathfrak g`$ there is a complex matrix $`U`$ with $`[X,A]=AU-UA`$, the bracket on the left being taken entry by entry. Then $`\mathrm{tr}(\sigma(A)^n)`$ commutes with $`\sigma(X)`$ for every Lie representation $`\sigma`$, every $`X`$ and every $`n\geq0`$.
 
-**Proof.** Applying $\sigma$ to the covariance equation gives precisely the commutation hypothesis for $a=\sigma(X)$ and $M=\sigma(A)$. $\square$
+**Proof.** Applying $`\sigma`$ to the covariance equation gives precisely the commutation hypothesis for $`a=\sigma(X)`$ and $`M=\sigma(A)`$. $`\square`$

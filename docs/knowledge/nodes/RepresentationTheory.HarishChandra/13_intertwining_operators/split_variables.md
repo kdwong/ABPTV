@@ -24,7 +24,8 @@ verification:
 
 # The complexification of the real split directions
 
-**Definition.** Write $X$ for the real span of the restricted roots and $D=X^*\times X^*$. For $y=(y_1,y_2)\in D$, $\lambda\in X$ and $w$ in the Weyl group put
+**Definition.** Write $`X`$ for the real span of the restricted roots and $`D=X^*\times X^*`$. For $`y=(y_1,y_2)\in D`$, $`\lambda\in X`$ and $`w`$ in the Weyl group put
+
 $$
  \langle y,\lambda\rangle=y_1(\lambda)+\mathrm i y_2(\lambda),\qquad
  yw=(y_1\circ w,y_2\circ w).

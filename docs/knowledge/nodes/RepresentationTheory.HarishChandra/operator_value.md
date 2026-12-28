@@ -28,11 +28,11 @@ verification:
 
 # Specialization of a specified family of compact intertwiners
 
-Fix a family $A(z)$ of compact intertwiners. Say it has
-operator value $T$ at $x$ on $S$ when every matrix coefficient
-has regular value there equal to that of $T$. Restricting $S$
-preserves this condition. If $x$ belongs to the Zariski closure
-of $S$, this value is unique. Under rationality of the compact
+Fix a family $`A(z)`$ of compact intertwiners. Say it has
+operator value $`T`$ at $`x`$ on $`S`$ when every matrix coefficient
+has regular value there equal to that of $`T`$. Restricting $`S`$
+preserves this condition. If $`x`$ belongs to the Zariski closure
+of $`S`$, this value is unique. Under rationality of the compact
 source and finite multiplicities of the intermediate compact
 space, composition of such families has as its value the
 composition of the two given values. The constant identity
@@ -42,4 +42,4 @@ family has the identity as its value.
 The images of a fixed vector under compact intertwiners lie
 in one finite-dimensional space by finite multiplicities.
 The entries of a composite are therefore finite sums of
-products of regular coefficients. $\square$
+products of regular coefficients. $`\square`$

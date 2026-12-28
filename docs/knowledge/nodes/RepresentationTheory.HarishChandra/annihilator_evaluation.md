@@ -23,12 +23,12 @@ verification:
 
 # Surjectivity of evaluation on the annihilator of a proper submodule
 
-Let $C\subsetneq V$ be a proper submodule. Let $q:V^\vee\to E$
+Let $`C\subsetneq V`$ be a proper submodule. Let $`q:V^\vee\to E`$
 be equivariant for a submonoid and have separating translates
-by the full action. Suppose $E$ is irreducible for that
-submonoid. Then $q(C^\perp\cap V^\vee)=E$.
+by the full action. Suppose $`E`$ is irreducible for that
+submonoid. Then $`q(C^\perp\cap V^\vee)=E`$.
 
 **Proof.** The annihilator is nonzero by separation and is
 stable for the full action. The restricted map therefore
 cannot vanish identically. Its image is an invariant subspace
-of the irreducible target, as required. $\square$
+of the irreducible target, as required. $`\square`$

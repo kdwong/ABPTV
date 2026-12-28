@@ -25,17 +25,17 @@ verification:
 
 # The grading line from the compact centralizer
 
-**Lemma.** Let $a$ be the grading element of a Cartan chamber with
-Levi inclusion $e$, and suppose the opposite split coordinates
-satisfy $A(x)=-e(a)$. Suppose the compact centralizer of $e(a)$
-lies in the compact Levi subgroup. Then $\kappa(e(a),-)$ vanishes
-on $\mathfrak k$ and its compact stabilizer is contained in the
+**Lemma.** Let $`a`$ be the grading element of a Cartan chamber with
+Levi inclusion $`e`$, and suppose the opposite split coordinates
+satisfy $`A(x)=-e(a)`$. Suppose the compact centralizer of $`e(a)`$
+lies in the compact Levi subgroup. Then $`\kappa(e(a),-)`$ vanishes
+on $`\mathfrak k`$ and its compact stabilizer is contained in the
 compact Levi subgroup. The symmetric decomposition required for
 the grading line exists.
 
-**Proof.** The split coordinates put $e(a)$ in $\mathfrak p$.
+**Proof.** The split coordinates put $`e(a)`$ in $`\mathfrak p`$.
 Orthogonality and the bracket condition follow from the Cartan
-decomposition. The refined complex Cartan realizes $e(a)$ in
+decomposition. The refined complex Cartan realizes $`e(a)`$ in
 the image of the semisimple summand. The stabilizer lemma therefore
 identifies the stabilizer of the functional with the centralizer of
-the grading. $\square$
+the grading. $`\square`$

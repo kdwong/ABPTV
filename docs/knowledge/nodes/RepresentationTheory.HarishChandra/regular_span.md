@@ -26,14 +26,14 @@ verification:
 
 # A subspace defined by linear systems at the origin
 
-**Definition.** For a complex vector space $M$, a linear endomorphism
-$T$ and a subspace $F$, let $\mathcal R_T(F)$ consist of the
-elements of the finite-dimensional subspaces $W$ satisfying
-$W\subseteq F+TW$.
+**Definition.** For a complex vector space $`M`$, a linear endomorphism
+$`T`$ and a subspace $`F`$, let $`\mathcal R_T(F)`$ consist of the
+elements of the finite-dimensional subspaces $`W`$ satisfying
+$`W\subseteq F+TW`$.
 
-**Lemma.** This is a subspace containing $F$ and stable under $T$.
+**Lemma.** This is a subspace containing $`F`$ and stable under $`T`$.
 
 **Proof.** The given finite-dimensional subspaces are closed under
-finite sums. A line through a vector of $F$ is one such subspace.
-For stability enlarge $W$ to $W+TW$, which also satisfies the
-containment. $\square$
+finite sums. A line through a vector of $`F`$ is one such subspace.
+For stability enlarge $`W`$ to $`W+TW`$, which also satisfies the
+containment. $`\square`$

@@ -23,10 +23,12 @@ verification:
 
 # Diagonal adjoint coordinates modulo the compact and nilpotent directions
 
-**Lemma.** Write $B$ for the Killing form, $L\subseteq\mathfrak g$ for a linear subspace containing its radical, and $e$ for a basis of the finite-dimensional Lie algebra. Every linear functional killing $L$ is of the form $B(X,-)$ with $B(X,L)=0$. Suppose $\operatorname{ad}(X)$ is diagonal in $e$ whenever $B(X,L)=0$. If
-$$
- B(X,A_{ij})=(\operatorname{ad}X)_{ij}
-$$
-for every $X,i,j$, then $A_{ij}\in L$ for $i\ne j$ and the $A_{ii}$ span $\mathfrak g/L$.
+**Lemma.** Write $`B`$ for the Killing form, $`L\subseteq\mathfrak g`$ for a linear subspace containing its radical, and $`e`$ for a basis of the finite-dimensional Lie algebra. Every linear functional killing $`L`$ is of the form $`B(X,-)`$ with $`B(X,L)=0`$. Suppose $`\mathrm{ad}(X)`$ is diagonal in $`e`$ whenever $`B(X,L)=0`$. If
 
-**Proof.** The image of the dual of the map $X\mapsto B(X,-)$ is the annihilator of its kernel. Reflexivity and symmetry give the first assertion. Every functional killing $L$ therefore vanishes on each off-diagonal element. If it kills the diagonal elements too, the representing $X$ satisfies $\operatorname{ad}X=0$. Thus $B(X,-)=0$. Separation by linear functionals gives both conclusions. $\square$
+$$
+ B(X,A_{ij})=(\mathrm{ad}X)_{ij}
+$$
+
+for every $`X,i,j`$, then $`A_{ij}\in L`$ for $`i\ne j`$ and the $`A_{ii}`$ span $`\mathfrak g/L`$.
+
+**Proof.** The image of the dual of the map $`X\mapsto B(X,-)`$ is the annihilator of its kernel. Reflexivity and symmetry give the first assertion. Every functional killing $`L`$ therefore vanishes on each off-diagonal element. If it kills the diagonal elements too, the representing $`X`$ satisfies $`\mathrm{ad}X=0`$. Thus $`B(X,-)=0`$. Separation by linear functionals gives both conclusions. $`\square`$

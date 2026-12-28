@@ -42,4 +42,4 @@ by inclusion. Their source, the Levi torsion dual, is countably
 spanned, so by induction each filtration space lies in a countably
 spanned subspace. In particular this holds for the annihilator of
 the first minimal power. The finite codimension lemma applies.
-$\square$
+$`\square`$

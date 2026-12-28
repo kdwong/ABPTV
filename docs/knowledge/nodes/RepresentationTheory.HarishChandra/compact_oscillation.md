@@ -22,10 +22,12 @@ verification:
 
 # Control of the oscillation by the compact derivatives
 
-**Lemma.** Suppose the compact direction condition holds. Given $U$ a neighborhood of $e$ and $\delta>0$, there is a neighborhood $U'$ of $e$ on which
+**Lemma.** Suppose the compact direction condition holds. Given $`U`$ a neighborhood of $`e`$ and $`\delta>0`$, there is a neighborhood $`U'`$ of $`e`$ on which
+
 $$
  |r(f)(e)-r(f)(k)|\le\delta M
 $$
-simultaneously for all $M\ge0$ and all $f$ with $|r(D_j f)|\le M$ on $U$ for every $j$.
 
-**Proof.** Along each of the specified paths the derivative is bounded in modulus by $\sum_j |w_j(t)| M\le\delta M$. Use the mean value inequality on $[0,1]$. $\square$
+simultaneously for all $`M\ge0`$ and all $`f`$ with $`|r(D_j f)|\le M`$ on $`U`$ for every $`j`$.
+
+**Proof.** Along each of the specified paths the derivative is bounded in modulus by $`\sum_j |w_j(t)| M\le\delta M`$. Use the mean value inequality on $`[0,1]`$. $`\square`$

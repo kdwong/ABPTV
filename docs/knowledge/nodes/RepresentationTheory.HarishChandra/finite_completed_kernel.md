@@ -25,6 +25,6 @@ verification:
 
 # Finite dimensionality of the kernel of a grading polynomial
 
-**Theorem.** Let the operators in $N$ have finite dimensional span, with positive weights in a finite set for the grading $A$. If $V/NV$ is finite dimensional then the kernel of every nonzero polynomial in the completed grading is finite dimensional.
+**Theorem.** Let the operators in $`N`$ have finite dimensional span, with positive weights in a finite set for the grading $`A`$. If $`V/NV`$ is finite dimensional then the kernel of every nonzero polynomial in the completed grading is finite dimensional.
 
-**Proof.** Apply the layer bound to an annihilator of $V/NV$ and the given polynomial $d$. Beyond a fixed layer $m$, the layer annihilators are coprime to $d$. For a vector annihilated by $d$, vanishing at level $m$ implies vanishing at every higher level by the component lemma. It implies vanishing at the lower levels by compatibility. Thus projection to $V/N^mV$ is injective on the kernel. The quotient is finite dimensional by finite dimensionality of its dual annihilator. $\square$
+**Proof.** Apply the layer bound to an annihilator of $`V/NV`$ and the given polynomial $`d`$. Beyond a fixed layer $`m`$, the layer annihilators are coprime to $`d`$. For a vector annihilated by $`d`$, vanishing at level $`m`$ implies vanishing at every higher level by the component lemma. It implies vanishing at the lower levels by compatibility. Thus projection to $`V/N^mV`$ is injective on the kernel. The quotient is finite dimensional by finite dimensionality of its dual annihilator. $`\square`$

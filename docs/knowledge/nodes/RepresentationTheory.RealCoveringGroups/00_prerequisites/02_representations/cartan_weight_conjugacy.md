@@ -25,33 +25,39 @@ verification:
 
 # Actual Cartan weights under normalizer conjugation
 
-Let \(K\) be a finite-dimensional real Lie group and let \(\rho\) be
-a smooth finite-dimensional complex representation on \(V\). Let
-\(\mathfrak a\subseteq\operatorname{Lie}(K)_{\mathbb C}\) be a
-complex Lie subalgebra. For \(\xi\in\mathfrak a^*\), define
-\[
-V_\xi=\{v\in V:d\rho(H)v=\xi(H)v\text{ for every }H\in\mathfrak a\}.
-\]
-Suppose that \(g\in K\) satisfies
-\(\operatorname{Ad}(g)\mathfrak a=\mathfrak a\), and write
-\(e=\operatorname{Ad}(g)|_{\mathfrak a}\).
+Let $`K`$ be a finite-dimensional real Lie group and let $`\rho`$ be
+a smooth finite-dimensional complex representation on $`V`$. Let
+$`\mathfrak a\subseteq\mathrm{Lie}(K)_{\mathbb C}`$ be a
+complex Lie subalgebra. For $`\xi\in\mathfrak a^*`$, define
 
-**Proposition.** For every \(\xi\in\mathfrak a^*\),
-\[
+$$
+V_\xi=\lbrace v\in V:d\rho(H)v=\xi(H)v\text{ for every }H\in\mathfrak a\rbrace.
+$$
+
+Suppose that $`g\in K`$ satisfies
+$`\mathrm{Ad}(g)\mathfrak a=\mathfrak a`$, and write
+$`e=\mathrm{Ad}(g)|_{\mathfrak a}`$.
+
+**Proposition.** For every $`\xi\in\mathfrak a^*`$,
+
+$$
 \rho(g)V_\xi=V_{\xi\circ e^{-1}}.
-\]
+$$
+
 In particular, the ordinary weight set is preserved by
-\(\xi\mapsto\xi\circ e^{-1}\). For every ordinary weight \(\xi\)
-and \(H\in\mathfrak a\), the ordinary weight
-\(\nu=\xi\circ e^{-1}\) satisfies \(\nu(eH)=\xi(H)\).
+$`\xi\mapsto\xi\circ e^{-1}`$. For every ordinary weight $`\xi`$
+and $`H\in\mathfrak a`$, the ordinary weight
+$`\nu=\xi\circ e^{-1}`$ satisfies $`\nu(eH)=\xi(H)`$.
 
 **Proof.** The actual differentiated adjoint identity gives
-\[
+
+$$
 d\rho(eH)\rho(g)v=\rho(g)d\rho(H)v.
-\]
-For \(v\in V_\xi\), replace \(H\) by \(e^{-1}H\) to obtain
-\(\rho(g)v\in V_{\xi\circ e^{-1}}\). Conversely, if
-\(w\in V_{\xi\circ e^{-1}}\), the same identity, applied to
-\(\rho(g^{-1})w\), gives \(\rho(g^{-1})w\in V_\xi\).
-Since \(\rho(g)\) is invertible, this proves the equality and all
-the stated consequences. \(\square\)
+$$
+
+For $`v\in V_\xi`$, replace $`H`$ by $`e^{-1}H`$ to obtain
+$`\rho(g)v\in V_{\xi\circ e^{-1}}`$. Conversely, if
+$`w\in V_{\xi\circ e^{-1}}`$, the same identity, applied to
+$`\rho(g^{-1})w`$, gives $`\rho(g^{-1})w\in V_\xi`$.
+Since $`\rho(g)`$ is invertible, this proves the equality and all
+the stated consequences. $`\square`$

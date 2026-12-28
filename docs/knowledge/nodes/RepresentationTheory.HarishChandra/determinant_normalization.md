@@ -24,16 +24,17 @@ verification:
 
 # The normalized alternating tensor pairs to one
 
-**Lemma.** Suppose $v_1,\ldots,v_n$ map to the coordinate
-basis under $p:V\to\mathbb C^n$. In a tensor power let $l$
+**Lemma.** Suppose $`v_1,\ldots,v_n`$ map to the coordinate
+basis under $`p:V\to\mathbb C^n`$. In a tensor power let $`l`$
 be the determinant functional of [[node:harish_chandra.determinant_trace]].
 Then
+
 $$
- l\left(\frac{1}{n!}\sum_{\pi\in S_n}\operatorname{sgn}(\pi)
+ l\left(\frac{1}{n!}\sum_{\pi\in S_n}\mathrm{sgn}(\pi)
         v_{\pi(1)}\otimes\cdots\otimes v_{\pi(n)}\right)=1 .
 $$
 
-**Proof.** On pure tensors $l$ is an alternating form. Each
+**Proof.** On pure tensors $`l`$ is an alternating form. Each
 permuted term therefore contributes the square of the sign
-times the determinant of the identity. The sum has $n!$ terms.
-The same assertion holds for $n=0$. $\square$
+times the determinant of the identity. The sum has $`n!`$ terms.
+The same assertion holds for $`n=0`$. $`\square`$

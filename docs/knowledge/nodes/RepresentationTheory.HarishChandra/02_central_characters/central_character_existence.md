@@ -38,20 +38,22 @@ source:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Proof of [Proposition 2.2](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 706, beginning with induction of a prescribed central character. This auxiliary theorem treats every finite group and every character of its center. It proves the finite existence step used in the paper, without imposing the extra double-cover or genuineness assumptions.
 
-Let \(E\) be a finite group and let \(\chi:Z(E)\to\mathbb C^\times\)
-be a group homomorphism. There exists an irreducible representation of \(E\)
+Let $`E`$ be a finite group and let $`\chi:Z(E)\to\mathbb C^\times`$
+be a group homomorphism. There exists an irreducible representation of $`E`$
 on a finite-dimensional complex vector space with
-[[node:unitary_shimura.central_character|central character]] \(\chi\).
+[[node:unitary_shimura.central_character|central character]] $`\chi`$.
 
-**Proof.** Consider the vector space of functions \(f:E\to\mathbb C\)
-satisfying \(f(zx)=\chi(z)f(x)\) for all \(z\in Z(E)\) and \(x\in E\).
-Right translation defines a representation of \(E\) on this space.
+**Proof.** Consider the vector space of functions $`f:E\to\mathbb C`$
+satisfying $`f(zx)=\chi(z)f(x)`$ for all $`z\in Z(E)`$ and $`x\in E`$.
+Right translation defines a representation of $`E`$ on this space.
 The space is finite-dimensional and contains a nonzero function supported on
-\(Z(E)\), namely the function equal to \(\chi\) on \(Z(E)\) and zero elsewhere.
-For \(z\in Z(E)\), centrality gives
-\[
+$`Z(E)`$, namely the function equal to $`\chi`$ on $`Z(E)`$ and zero elsewhere.
+For $`z\in Z(E)`$, centrality gives
+
+$$
 (\rho(z)f)(x)=f(xz)=f(zx)=\chi(z)f(x).
-\]
+$$
+
 By Maschke's theorem, this nonzero representation contains an irreducible
 subrepresentation. The same scalar-action identity holds on that
-subrepresentation. \(\square\)
+subrepresentation. $`\square`$

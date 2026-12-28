@@ -24,6 +24,6 @@ verification:
 
 # Realization of a nonzero specialization on a punctured line
 
-**Lemma.** Suppose the source of a line of compact realizations is simple off a countable set. Every nonzero regular specialization $T$ at $x$ is represented by a compact family whose value at $x$ equals $T$, which intertwines on a co-countable subset of the punctured line and is injective there.
+**Lemma.** Suppose the source of a line of compact realizations is simple off a countable set. Every nonzero regular specialization $`T`$ at $`x`$ is represented by a compact family whose value at $`x`$ equals $`T`$, which intertwines on a co-countable subset of the punctured line and is injective there.
 
-**Proof.** Choose a coefficient nonzero at $x$. The numerator of a regular expression for this coefficient is a nonzero polynomial. Exclude its finitely many zeros together with the exceptional sets and $x$. Every remaining map is a nonzero map from a simple module and hence injective. Assign $T$ at $x$. $\square$
+**Proof.** Choose a coefficient nonzero at $`x`$. The numerator of a regular expression for this coefficient is a nonzero polynomial. Exclude its finitely many zeros together with the exceptional sets and $`x`$. Every remaining map is a nonzero map from a simple module and hence injective. Assign $`T`$ at $`x`$. $`\square`$

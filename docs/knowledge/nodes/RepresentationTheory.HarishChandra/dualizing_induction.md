@@ -29,34 +29,38 @@ verification:
 
 **Theorem.** Retain the hypotheses and notation of
 [[node:harish_chandra.ordinary_head|the ordinary quotient theorem]],
-including finite generation of $V$. Let $P'$ be another parabolic
-with the same Levi. Suppose an automorphism $c$ of the ambient
-pair carries $P'$ to $P$, with the compatibility of
+including finite generation of $`V`$. Let $`P'`$ be another parabolic
+with the same Levi. Suppose an automorphism $`c`$ of the ambient
+pair carries $`P'`$ to $`P`$, with the compatibility of
 [[node:harish_chandra.parabolic_transport|transport of induction]].
-Suppose it changes $\nu$ to $-\nu$, carries $E^\vee$ to $E$ on the
+Suppose it changes $`\nu`$ to $`-\nu`$, carries $`E^\vee`$ to $`E`$ on the
 Levi, and satisfies
+
 $$
  J\simeq (J^\vee)^c
 $$
-for every irreducible admissible ambient module $J$.
 
-There exists a morphism $T:I_P(E,\nu)\to I_{P'}(E,\nu)$ whose
+for every irreducible admissible ambient module $`J`$.
+
+There exists a morphism $`T:I_P(E,\nu)\to I_{P'}(E,\nu)`$ whose
 kernel is the greatest proper submodule of the source. Its image
 is an irreducible Harish-Chandra module contained in every nonzero
 submodule of the target. Every morphism from source to target is
-a unique scalar multiple of $T$.
+a unique scalar multiple of $`T`$.
 
 **Proof.** The source is admissible by compact restriction.
 Its finite dual is monoform by the ordinary exponent argument.
 The algebraic duality for normalized induction and transport give
+
 $$
  V^\vee\simeq I_P(E^\vee,-\nu),\qquad
  (V^\vee)^c\simeq I_{P'}(E,\nu).
 $$
-Apply [[node:harish_chandra.dualizing_image|the dualizing image
-theorem]]. $\square$
 
-In the Langlands application $P'=\bar P$. For groups of real points
+Apply [[node:harish_chandra.dualizing_image|the dualizing image
+theorem]]. $`\square`$
+
+In the Langlands application $`P'=\bar P`$. For groups of real points
 of connected reductive algebraic groups, see
 [Adams, Theorem 1.2, Corollary 1.4 and the proof of Lemma 3.7](https://math.umd.edu/~jda/preprints/realchevalley.pdf#page=2).
 The dualizing property is an external hypothesis. The conclusion

@@ -21,30 +21,30 @@ verification:
 
 # The Cartan involution and the split logarithm in type A
 
-**Proposition.** For a finite coordinate set $J$, the map
-$X\mapsto-X^{\mathsf T}$ is an involutive Lie automorphism of
-$\mathfrak{gl}(\mathbb R^J)$. Under a Lie isomorphism
-$D:\mathfrak g\to\mathfrak{gl}(\mathbb R^J)$, it induces an
-involution on $\mathfrak g$ that is minus the identity on the
-inverse image $\mathfrak a$ of the diagonal subalgebra. The diagonal
-coordinates of $D$ give a linear isomorphism
-$c:\mathfrak a\to\mathbb R^J$.
+**Proposition.** For a finite coordinate set $`J`$, the map
+$`X\mapsto-X^{\mathsf T}`$ is an involutive Lie automorphism of
+$`\mathfrak{gl}(\mathbb R^J)`$. Under a Lie isomorphism
+$`D:\mathfrak g\to\mathfrak{gl}(\mathbb R^J)`$, it induces an
+involution on $`\mathfrak g`$ that is minus the identity on the
+inverse image $`\mathfrak a`$ of the diagonal subalgebra. The diagonal
+coordinates of $`D`$ give a linear isomorphism
+$`c:\mathfrak a\to\mathbb R^J`$.
 
 **Proof.** Transposition reverses the order of matrix multiplication,
 so negative transpose preserves the commutator. A second application
 is the identity, and transposition fixes diagonal matrices. The
-restriction of $D$ identifies $\mathfrak a$ with the diagonal
+restriction of $`D`$ identifies $`\mathfrak a`$ with the diagonal
 subalgebra, on which taking the diagonal coordinates has inverse
-given by forming a diagonal matrix. $\square$
+given by forming a diagonal matrix. $`\square`$
 
-**Corollary.** Let $B\hookrightarrow G$ be the original upper triangular
-inclusion, let $\ell$ be its split logarithm, and use the units Lie
-equivalence for $D:T_1G\to\mathfrak{gl}(\mathbb R^J)$. If
-$Y\in T_1B$ has inclusion differential $X\in\mathfrak a$,
-then $d\ell_1(Y)=c(X)$.
+**Corollary.** Let $`B\hookrightarrow G`$ be the original upper triangular
+inclusion, let $`\ell`$ be its split logarithm, and use the units Lie
+equivalence for $`D:T_1G\to\mathfrak{gl}(\mathbb R^J)`$. If
+$`Y\in T_1B`$ has inclusion differential $`X\in\mathfrak a`$,
+then $`d\ell_1(Y)=c(X)`$.
 
-**Proof.** Each coordinate of $d\ell_1(Y)$ is the corresponding
-diagonal entry of $D(X)$. These are exactly the coordinates
-defining $c$. $\square$
+**Proof.** Each coordinate of $`d\ell_1(Y)`$ is the corresponding
+diagonal entry of $`D(X)`$. These are exactly the coordinates
+defining $`c`$. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/type_a_matrix_cartan_involution.md) includes supplementary proofs for this entry.

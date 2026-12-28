@@ -27,9 +27,9 @@ verification:
 **Proposition.** The trivial action on a finite-dimensional
 complex vector space is an algebraic pair action. The
 zero-fold tensor power is realized on the trivial line with
-the empty tensor equal to $1$.
+the empty tensor equal to $`1`$.
 
 **Proof.** All compact coefficients are constant regular
 functions with zero differential. A form on the line is
-uniquely determined by its value at $1$, which can be any
-complex number. There is precisely one empty tuple. $\square$
+uniquely determined by its value at $`1`$, which can be any
+complex number. There is precisely one empty tuple. $`\square`$

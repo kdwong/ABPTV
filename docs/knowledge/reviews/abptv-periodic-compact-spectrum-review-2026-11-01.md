@@ -37,38 +37,38 @@ generator of the curve. Complex eigenvalues, scalar multiplication,
 the derivative, and the complex exponential retain their existing
 Mathlib meanings.
 
-**Proof review.** Fix an eigenvector \(v\ne0\) for the actual operator
-\(d\mu(iX)\), with eigenvalue \(\lambda\in\mathbb C\). Since
-\(d\mu(iX)=i\,d\mu(X)\), the actual orbit derivative satisfies
-\(d\mu(X)v=-i\lambda v\). The private theorem
+**Proof review.** Fix an eigenvector $`v\ne0`$ for the actual operator
+$`d\mu(iX)`$, with eigenvalue $`\lambda\in\mathbb C`$. Since
+$`d\mu(iX)=i\thinspace d\mu(X)`$, the actual orbit derivative satisfies
+$`d\mu(X)v=-i\lambda v`$. The private theorem
 `orbit_hasDerivAt_zero` obtains this derivative by the manifold chain
 rule, using `finiteOrbitDerivative_map` and the actual curve derivative
 `rootCompactGenerator`. It does not introduce a separate infinitesimal
 representation.
 
 The subgroup law gives
-\(\mu(\gamma(s+x))v=\mu(\gamma(s))\mu(\gamma(x))v\).
+$`\mu(\gamma(s+x))v=\mu(\gamma(s))\mu(\gamma(x))v`$.
 The proof transports the original representation to a finite complex
 coordinate space only within the argument. The transported linear map
-\(\mu(\gamma(s))\) is continuous and complex linear. Applying this map
+$`\mu(\gamma(s))`$ is continuous and complex linear. Applying this map
 to the derivative at zero and translating the real parameter proves
-\(f'(s)=-i\lambda f(s)\) for the actual orbit at every real \(s\).
+$`f'(s)=-i\lambda f(s)`$ for the actual orbit at every real $`s`$.
 No assertion that an infinitesimal operator exponentiates is assumed.
 
 The private theorem `constant_of_linear_ode` differentiates
-\(e^{i\lambda t}f(t)\), proves that its derivative vanishes everywhere,
+$`e^{i\lambda t}f(t)`$, proves that its derivative vanishes everywhere,
 and uses the real mean-value theorem to conclude that it is constant.
 Thus the proof obtains the actual orbit identity
-\(\mu(\gamma(t))v=e^{-i\lambda t}v\). Evaluating at the supplied period
-\(T\) gives \(e^{i\lambda T}=1\), since \(v\ne0\).
+$`\mu(\gamma(t))v=e^{-i\lambda t}v`$. Evaluating at the supplied period
+$`T`$ gives $`e^{i\lambda T}=1`$, since $`v\ne0`$.
 The existing theorem `Complex.exp_eq_one_iff` then gives
-\(i\lambda T=2\pi i n\) for some \(n\in\mathbb Z\).
-Cancellation of \(i\) and division by the nonzero real number \(T\)
-give \(\lambda=2\pi n/T\). This also proves reality of the eigenvalue;
+$`i\lambda T=2\pi i n`$ for some $`n\in\mathbb Z`$.
+Cancellation of $`i`$ and division by the nonzero real number $`T`$
+give $`\lambda=2\pi n/T`$. This also proves reality of the eigenvalue;
 reality is not an additional hypothesis. The substitutions
-\(T=2\pi\) and \(T=4\pi\) give the two stated corollaries. \(\square\)
+$`T=2\pi`$ and $`T=4\pi`$ give the two stated corollaries. $`\square`$
 
-Half-integral means membership in \(\tfrac12\mathbb Z\), including
+Half-integral means membership in $`\tfrac12\mathbb Z`$, including
 integers. The theorem does not assert that the numerator is odd. Neither
 genuineness, irreducibility, unitarity, nor compactness of the group is
 required. A stronger parity conclusion for genuine representations needs

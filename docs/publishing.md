@@ -2,11 +2,11 @@
 
 The sources form one ABPTV project. `docs/knowledge/paper/` follows the
 fourteen sections of the paper; supporting entries and staged statements
-are included in the same site. The standalone `progress.html` is the
-tracked offline report. The complete generated blueprint is kept outside
+are included in the same site. The [progress page](https://kdwong.github.io/ABPTV/progress.html) is published from
+`progress.html` on GitHub Pages. The complete generated blueprint is kept outside
 the source repository.
 
-## Offline progress report
+## Progress page
 
 From the repository root:
 
@@ -15,8 +15,8 @@ python scripts/update_progress.py
 ```
 
 Regeneration uses Graphviz (`dot` on the path).
-Open `progress.html` directly in a browser. Its mathematical catalogue and
-statuses remain readable without a network connection or JavaScript.
+GitHub Pages publishes the generated report from the repository's main
+branch. The statements and formal sources open in the GitHub repository.
 `docs/progress.json` supplies the dated progress record; the mathematical
 entries and `docs/knowledge/paper/status.json` supply the coverage labels.
 `docs/knowledge/paper/admissions.json` lists the admitted results. Their
@@ -25,7 +25,7 @@ The corresponding mathematical record is `docs/knowledge/paper/admissions.md`.
 The entire “Admitted results” section is collapsed by default. When expanded,
 it displays “Some assumed facts in theta-correspondence” alongside the other
 entries, with all six facts visible without a second disclosure. This applies
-to that record, the offline report and the complete blueprint.
+to that record, the progress page and the complete blueprint.
 A completed proof using an admitted result is labelled
 “Proved in Lean (with admitted result)”. Completed conditional parts of
 an otherwise unfinished assertion are listed separately under `proved_parts`;

@@ -24,12 +24,14 @@ verification:
 
 # A common regular average detecting controlled coefficients
 
-**Lemma.** Fix $B>0$. There exists $h\in\mathbb C[K]$ such that for every regular function $f$ with
+**Lemma.** Fix $`B>0`$. There exists $`h\in\mathbb C[K]`$ such that for every regular function $`f`$ with
+
 $$
  f(1)\ne0,\qquad
- \|f\|_\infty\le 2|f(1)|,\qquad
- \|z_i f\|_\infty\le 2B|f(1)|\quad\text{for all }i
+ \Vert f\Vert_\infty\le 2|f(1)|,\qquad
+ \Vert z_i f\Vert_\infty\le 2B|f(1)|\quad\text{for all }i
 $$
-on the compact real form, one has $m(hf)\ne0$, where $m$ denotes the probability Haar integral.
 
-**Proof.** Use the short paths of length at most $\delta/B$ to bound the oscillation at the identity by $2\delta|f(1)|$. Apply the uniform approximation lemma with $P(f)=2|f(1)|$ and error $1/4$. The resulting $h$ satisfies $|m(hf)-f(1)|\le |f(1)|/2$. $\square$
+on the compact real form, one has $`m(hf)\ne0`$, where $`m`$ denotes the probability Haar integral.
+
+**Proof.** Use the short paths of length at most $`\delta/B`$ to bound the oscillation at the identity by $`2\delta|f(1)|`$. Apply the uniform approximation lemma with $`P(f)=2|f(1)|`$ and error $`1/4`$. The resulting $`h`$ satisfies $`|m(hf)-f(1)|\le |f(1)|/2`$. $`\square`$

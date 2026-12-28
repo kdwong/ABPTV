@@ -24,22 +24,24 @@ verification:
 
 # The action on the determinant of a quotient
 
-**Lemma.** Let $p:V\to\mathbb C^n$ be a linear map and
-$A\in\operatorname{End} V$ satisfy $pA=Cp$ for an $n\times n$
-matrix $C$. On $V^{\otimes n}$ let $l$ be given on pure
-tensors by the determinant of the matrix whose rows are $p(v_i)$.
-Then $l\circ A_{\mathrm{diag}}=(\operatorname{tr} C)l$, where
-$A_{\mathrm{diag}}$ denotes the sum of the actions on the factors.
+**Lemma.** Let $`p:V\to\mathbb C^n`$ be a linear map and
+$`A\in\mathrm{End}\thinspace V`$ satisfy $`pA=Cp`$ for an $`n\times n`$
+matrix $`C`$. On $`V^{\otimes n}`$ let $`l`$ be given on pure
+tensors by the determinant of the matrix whose rows are $`p(v_i)`$.
+Then $`l\circ A_{\mathrm{diag}}=(\mathrm{tr}\thinspace C)l`$, where
+$`A_{\mathrm{diag}}`$ denotes the sum of the actions on the factors.
 
-**Proof.** Write $M$ for the matrix of rows. The transpose of
-the matrix of new rows $p(Av_i)$ is $CM^t$. By the cofactor
+**Proof.** Write $`M`$ for the matrix of rows. The transpose of
+the matrix of new rows $`p(Av_i)`$ is $`CM^t`$. By the cofactor
 formula the sum of determinants obtained by replacing one row
 at a time is
+
 $$
- \operatorname{tr}(\operatorname{adj}(M^t)CM^t)
-  =\operatorname{tr}(CM^t\operatorname{adj}(M^t))
-  =\det(M)\operatorname{tr}(C).
+ \mathrm{tr}(\mathrm{adj}(M^t)CM^t)
+  =\mathrm{tr}(CM^t\mathrm{adj}(M^t))
+  =\det(M)\mathrm{tr}(C).
 $$
-This calculation holds also when $M$ is singular.
+
+This calculation holds also when $`M`$ is singular.
 The tensor power formula gives the assertion on pure tensors,
-which determine a linear form. $\square$
+which determine a linear form. $`\square`$

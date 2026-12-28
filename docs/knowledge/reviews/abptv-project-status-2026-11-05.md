@@ -20,8 +20,8 @@ assertions recorded separately where needed.
 
 ## Established results and their scope
 
-- **Section 3.** For an even lattice \(L\) with integral dual \(L^*\), the
-  radical of the induced form modulo two is \((L\cap 2L^*)/2L\). The
+- **Section 3.** For an even lattice $`L`$ with integral dual $`L^*`$, the
+  radical of the induced form modulo two is $`(L\cap 2L^*)/2L`$. The
   identification of the image of the center of the covering Cartan with this
   radical assumes the covering commutator formula. [Lattice radical](../nodes/RepresentationTheory.RealCoveringGroups/03_root_lattices/lattice_radical.md)
 - **Section 4.** Theorems I and II construct the normalized rank-one
@@ -40,12 +40,12 @@ assertions recorded separately where needed.
   and the lifted root endpoints generate the inverse image of the
   intersection of the split Cartan with the maximal compact subgroup. A separate
   result establishes compact extension when the algebraic coroots span
-  the cocharacter lattice over \(\mathbb Z\), under its stated group
+  the cocharacter lattice over $`\mathbb Z`$, under its stated group
   hypotheses. The normalized principal series is admissible under the
-  product hypothesis \(G=BK\), where \(B\) is the inducing subgroup and
-  \(K\) is the compact subgroup. With smooth product factors and a supplied
+  product hypothesis $`G=BK`$, where $`B`$ is the inducing subgroup and
+  $`K`$ is the compact subgroup. With smooth product factors and a supplied
   compact type whose restriction agrees with the irreducible inducing type
-  on \(B\cap K\), the distinguished simple subquotient is characterized up
+  on $`B\cap K`$, the distinguished simple subquotient is characterized up
   to isomorphism by that compact type. [Compact extension](../nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_cartan_compact_extension.md),
   [cocharacter spanning result](../nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/pseudospherical_extension_on_split_cartan.md),
   [normalized principal series](../nodes/RepresentationTheory.RealCoveringGroups/05_pseudospherical_representations/normalized_principal_series.md)

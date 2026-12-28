@@ -23,6 +23,6 @@ verification:
 
 # Positivity of the Killing form in a real split direction
 
-**Lemma.** Let $\mathfrak g$ be a finite-dimensional complex Lie algebra. Suppose that $\mathfrak g$ is spanned by eigenvectors of $\operatorname{ad}a$ with real eigenvalues and $a$ is noncentral. Then $\kappa_{\mathfrak g}(a,a)$ is real and strictly positive.
+**Lemma.** Let $`\mathfrak g`$ be a finite-dimensional complex Lie algebra. Suppose that $`\mathfrak g`$ is spanned by eigenvectors of $`\mathrm{ad}a`$ with real eigenvalues and $`a`$ is noncentral. Then $`\kappa_{\mathfrak g}(a,a)`$ is real and strictly positive.
 
-**Proof.** Choose a basis among the given vectors and write $r_i$ for its eigenvalues. At least one $r_i$ is nonzero, since otherwise $\operatorname{ad}a$ vanishes on a basis. Therefore $\operatorname{tr}((\operatorname{ad}a)^2)=\sum_i r_i^2>0$. $\square$
+**Proof.** Choose a basis among the given vectors and write $`r_i`$ for its eigenvalues. At least one $`r_i`$ is nonzero, since otherwise $`\mathrm{ad}a`$ vanishes on a basis. Therefore $`\mathrm{tr}((\mathrm{ad}a)^2)=\sum_i r_i^2>0`$. $`\square`$

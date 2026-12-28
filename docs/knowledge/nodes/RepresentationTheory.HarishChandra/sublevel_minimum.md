@@ -23,6 +23,6 @@ verification:
 
 # A least real eigenvalue on a subspace
 
-**Lemma.** Suppose $V_{\le b}$ is finite dimensional for each $b$. For any vector $v$ with $C_Zv=rv$ and $r\in\mathbb R$, $r\le b$, one has $v\in V_{\le b}$. If a subset of $V$ contains a nonzero eigenvector of real eigenvalue then among all such eigenvectors in the subset there exists one of least real eigenvalue.
+**Lemma.** Suppose $`V_{\le b}`$ is finite dimensional for each $`b`$. For any vector $`v`$ with $`C_Zv=rv`$ and $`r\in\mathbb R`$, $`r\le b`$, one has $`v\in V_{\le b}`$. If a subset of $`V`$ contains a nonzero eigenvector of real eigenvalue then among all such eigenvectors in the subset there exists one of least real eigenvalue.
 
-**Proof.** The first assertion follows from the defining sum. Take as $b$ any one of the eigenvalues in question. Choose one nonzero eigenvector for each eigenvalue at most $b$ occurring in the subset. These vectors are linearly independent because their eigenvalues are distinct. They lie in $V_{\le b}$, so there are only finitely many. Take the least of the resulting nonempty finite set. $\square$
+**Proof.** The first assertion follows from the defining sum. Take as $`b`$ any one of the eigenvalues in question. Choose one nonzero eigenvector for each eigenvalue at most $`b`$ occurring in the subset. These vectors are linearly independent because their eigenvalues are distinct. They lie in $`V_{\le b}`$, so there are only finitely many. Take the least of the resulting nonempty finite set. $`\square`$

@@ -24,9 +24,10 @@ verification:
 
 # Accretivity from the maximum on the compact real form
 
-**Proposition.** Suppose $r:\mathcal A\to C(L,\mathbb C)$ and $D_j$ satisfy the compact direction condition, $L$ compact. Let $T f=bf+\sum_j c_jD_j f$. Suppose $\operatorname{Re}r(b)\ge0$ and $r(c_j)$ is real for each $j$. Then
+**Proposition.** Suppose $`r:\mathcal A\to C(L,\mathbb C)`$ and $`D_j`$ satisfy the compact direction condition, $`L`$ compact. Let $`T f=bf+\sum_j c_jD_j f`$. Suppose $`\mathrm{Re}r(b)\ge0`$ and $`r(c_j)`$ is real for each $`j`$. Then
+
 $$
- \|r(f)\|_\infty\le \|r(f+tTf)\|_\infty\qquad(t\ge0).
+ \Vert r(f)\Vert_\infty\le \Vert r(f+tTf)\Vert_\infty\qquad(t\ge0).
 $$
 
-**Proof.** Take a point where $|r(f)|$ is maximal. Differentiating the squared modulus along the real tangent curves gives $\operatorname{Re}(\overline{r(f)}\,r(D_jf))=0$. At that point $\operatorname{Re}(\overline{r(f)}\,r(Tf))=\operatorname{Re}r(b)|r(f)|^2\ge0$. Expand the squared modulus at the same point. $\square$
+**Proof.** Take a point where $`|r(f)|`$ is maximal. Differentiating the squared modulus along the real tangent curves gives $`\mathrm{Re}(\overline{r(f)}\thinspace r(D_jf))=0`$. At that point $`\mathrm{Re}(\overline{r(f)}\thinspace r(Tf))=\mathrm{Re}r(b)|r(f)|^2\ge0`$. Expand the squared modulus at the same point. $`\square`$

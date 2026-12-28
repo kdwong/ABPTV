@@ -27,22 +27,25 @@ verification:
 
 # Positive generators of a parabolic nilradical
 
-**Definition.** Given a parabolic splitting with projection $r$,
-Levi inclusion $t$, embedding $j$ and grading element $a$, set
-$$R=\{jY:rY=0,\ [t(a),Y]=cY\text{ for some real }c>0\}.$$
+**Definition.** Given a parabolic splitting with projection $`r`$,
+Levi inclusion $`t`$, embedding $`j`$ and grading element $`a`$, set
 
-**Lemma.** If $a$ is central in the Levi and fixed by its compact
-subgroup, then $R$ is stable under this subgroup and under brackets
+$$
+R=\lbrace jY:rY=0,\space[t(a),Y]=cY\text{ for some real }c>0\rbrace.
+$$
+
+**Lemma.** If $`a`$ is central in the Levi and fixed by its compact
+subgroup, then $`R`$ is stable under this subgroup and under brackets
 with the Levi. Its elements satisfy the same positive weight equation
 in the ambient Lie algebra. For opposite parabolics in the given order,
-the powers formed with $R$ in any representation are exactly those
-formed with $j(\ker r)$.
+the powers formed with $`R`$ in any representation are exactly those
+formed with $`j(\ker r)`$.
 
-**Proof.** Apply $j$ to the displayed bracket. Compact equivariance
-and injectivity of $j$ imply the assertion about the compact subgroup.
-The Jacobi identity and $[a,Z]=0$ give
-$[t(a),[t(Z),Y]]=c[t(Z),Y]$. The bracket lies in $\ker r$.
-By the positive spanning hypothesis, $\ker r$ is spanned by the
-specified eigenvectors. Taking images under $j$ and then under the
+**Proof.** Apply $`j`$ to the displayed bracket. Compact equivariance
+and injectivity of $`j`$ imply the assertion about the compact subgroup.
+The Jacobi identity and $`[a,Z]=0`$ give
+$`[t(a),[t(Z),Y]]=c[t(Z),Y]`$. The bracket lies in $`\ker r`$.
+By the positive spanning hypothesis, $`\ker r`$ is spanned by the
+specified eigenvectors. Taking images under $`j`$ and then under the
 representation preserves this equality of spans. The assertion follows
-from [[node:harish_chandra.jacquet_power|the span criterion]]. $\square$
+from [[node:harish_chandra.jacquet_power|the span criterion]]. $`\square`$

@@ -27,10 +27,10 @@ verification:
 
 For two opposite compact inductions from an irreducible
 admissible module take an affine finite-dimensional family of
-characters admitting a grading direction. Let $T$ be an
-intertwiner at $x$ whose kernel is greatest proper and whose
+characters admitting a grading direction. Let $`T`$ be an
+intertwiner at $`x`$ whose kernel is greatest proper and whose
 image is least nonzero, spanning the morphism space. Then
-$T$ is a regular specialization for the full polynomial
+$`T`$ is a regular specialization for the full polynomial
 algebra of the parameter space on a set generic along the
 given direction.
 
@@ -39,4 +39,4 @@ and existence of a nonzero map to the target hold simultaneously
 on a set generic along the grading direction. There the
 morphisms are injective. Apply the theorem on regular
 specialization using the polynomial dependence of each word
-in both actions. $\square$
+in both actions. $`\square`$

@@ -24,6 +24,6 @@ verification:
 
 # Real coefficients and tangents of the compact representation
 
-**Lemma.** Let $K_0\to K$ be a compact real form with compact directions $z_i$, and let $\rho$ be a rational representation of $K$ on $V$. For every real linear functional $x$ on $V$ and $v\in V$, the function $k\mapsto x(\rho(k)v)$ on $K_0$ is continuous. For each $i$ there is a curve $\gamma$ through $1$ on which every such function has derivative $x(d\rho(z_i)v)$ at zero.
+**Lemma.** Let $`K_0\to K`$ be a compact real form with compact directions $`z_i`$, and let $`\rho`$ be a rational representation of $`K`$ on $`V`$. For every real linear functional $`x`$ on $`V`$ and $`v\in V`$, the function $`k\mapsto x(\rho(k)v)`$ on $`K_0`$ is continuous. For each $`i`$ there is a curve $`\gamma`$ through $`1`$ on which every such function has derivative $`x(d\rho(z_i)v)`$ at zero.
 
-**Proof.** A real linear functional is the real part of the complex linear functional $x_{\mathbb C}(v)=x(v)-\sqrt{-1}\,x(\sqrt{-1}v)$. Apply regularity of the complex coefficient for continuity, and the tangent identity for the coefficient at the identity for differentiability. Take real parts. $\square$
+**Proof.** A real linear functional is the real part of the complex linear functional $`x_{\mathbb C}(v)=x(v)-\sqrt{-1}\thinspace x(\sqrt{-1}v)`$. Apply regularity of the complex coefficient for continuity, and the tangent identity for the coefficient at the identity for differentiability. Take real parts. $`\square`$

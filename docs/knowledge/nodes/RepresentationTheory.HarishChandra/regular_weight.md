@@ -24,9 +24,10 @@ verification:
 
 # Leibniz formulas and change of weight
 
-**Lemma.** One has $D_c f=\sum_j c_jD_j f$ and $T=T_{b,D}$ satisfies $T(fg)=(Tf-fT1)g+fTg$. If $Dd=td$, then for every integer $n\ge0$,
+**Lemma.** One has $`D_c f=\sum_j c_jD_j f`$ and $`T=T_{b,D}`$ satisfies $`T(fg)=(Tf-fT1)g+fTg`$. If $`Dd=td`$, then for every integer $`n\ge0`$,
+
 $$
  d^n T_{b,D}f=T_{b-nt,D}(d^nf).
 $$
 
-**Proof.** The first identity is linearity of evaluation. Apply the Leibniz rule, using $D1=0$ and $D(d^n)=ntd^n$ by induction. $\square$
+**Proof.** The first identity is linearity of evaluation. Apply the Leibniz rule, using $`D1=0`$ and $`D(d^n)=ntd^n`$ by induction. $`\square`$

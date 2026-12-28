@@ -26,16 +26,16 @@ verification:
 
 # Contragredience on simultaneous morphisms
 
-**Definition.** For a morphism $f:X\to Y$ of algebraic pair modules
-the finite transpose $f^\vee:Y^\vee\to X^\vee$ sends $\ell$ to
-$\ell\circ f$.
+**Definition.** For a morphism $`f:X\to Y`$ of algebraic pair modules
+the finite transpose $`f^\vee:Y^\vee\to X^\vee`$ sends $`\ell`$ to
+$`\ell\circ f`$.
 
-**Lemma.** This is a simultaneous morphism. If $f$ is surjective,
-$f^\vee$ is injective.
+**Lemma.** This is a simultaneous morphism. If $`f`$ is surjective,
+$`f^\vee`$ is injective.
 
 **Proof.** The ordinary transpose commutes with the contragredient
-action of $K$, hence carries every finite-dimensional $K$-stable
+action of $`K`$, hence carries every finite-dimensional $`K`$-stable
 space to another such space. For the infinitesimal action one has
-$\ell(f(Xv))=\ell(Xf(v))$, and both contragredient actions have
-the same minus sign. If $f$ is onto, vanishing on its image is
-vanishing on all of $Y$. $\square$
+$`\ell(f(Xv))=\ell(Xf(v))`$, and both contragredient actions have
+the same minus sign. If $`f`$ is onto, vanishing on its image is
+vanishing on all of $`Y`$. $`\square`$

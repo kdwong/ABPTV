@@ -23,14 +23,14 @@ verification:
 
 # Regular functions constant on affine fibres
 
-**Lemma.** Let $A\subset B$ be finitely generated commutative
-algebras over an algebraically closed field $k$. For $f\in B$,
-suppose any two $k$-points of $B$ which agree on $A$ have equal
-values on $f$. Then $f\otimes1-1\otimes f$ is nilpotent in
-$B\otimes_A B$.
+**Lemma.** Let $`A\subset B`$ be finitely generated commutative
+algebras over an algebraically closed field $`k`$. For $`f\in B`$,
+suppose any two $`k`$-points of $`B`$ which agree on $`A`$ have equal
+values on $`f`$. Then $`f\otimes1-1\otimes f`$ is nilpotent in
+$`B\otimes_A B`$.
 
-**Proof.** Every $k$-point of the tensor product restricts to two
+**Proof.** Every $`k`$-point of the tensor product restricts to two
 such points, so the difference vanishes there. The tensor product is
-of finite type over $k$. By the Nullstellensatz every maximal ideal
-is the kernel of a $k$-point and their intersection is the
-nilradical. $\square$
+of finite type over $`k`$. By the Nullstellensatz every maximal ideal
+is the kernel of a $`k`$-point and their intersection is the
+nilradical. $`\square`$

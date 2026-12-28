@@ -25,6 +25,6 @@ verification:
 
 # Comparison for duals of all submodules
 
-**Theorem.** Suppose $-a$ and $a$ positively grade two generating sets in the Lie algebra of a Harish-Chandra pair. For every submodule $C$ assume algebraicity of the gradings on the respective ordinary quotients of $C$ and $C^\vee$, together with a graded pairing of the completed modules. Then opposite ordinary exponent comparison holds at every $\chi$.
+**Theorem.** Suppose $`-a`$ and $`a`$ positively grade two generating sets in the Lie algebra of a Harish-Chandra pair. For every submodule $`C`$ assume algebraicity of the gradings on the respective ordinary quotients of $`C`$ and $`C^\vee`$, together with a graded pairing of the completed modules. Then opposite ordinary exponent comparison holds at every $`\chi`$.
 
-**Proof.** The adjoint action has only finitely many distinct weights. An eigenform on $C$ vanishing on the first generating set annihilates the corresponding first power. Apply the graded pairing proposition to $C,C^\vee$. Pull back the resulting eigenform on $C^\vee$ along the surjection $V^\vee\to C^\vee$. This preserves nonvanishing, kills the annihilator of $C$ and preserves the required eigenform equations. $\square$
+**Proof.** The adjoint action has only finitely many distinct weights. An eigenform on $`C`$ vanishing on the first generating set annihilates the corresponding first power. Apply the graded pairing proposition to $`C,C^\vee`$. Pull back the resulting eigenform on $`C^\vee`$ along the surjection $`V^\vee\to C^\vee`$. This preserves nonvanishing, kills the annihilator of $`C`$ and preserves the required eigenform equations. $`\square`$

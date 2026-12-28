@@ -24,6 +24,6 @@ verification:
 
 # The lowest ordinary eigenforms of tempered induction
 
-**Theorem.** Assume the ordinary tempered criterion and the Bruhat expansion for normalized induction $D$ with grading $A$. Let $q$ be evaluation and let $\operatorname{Re}\chi=\ell(\rho_m-\xi)$. Every ordinary eigenform on $D/\mathfrak n_0D$ at a weight in $\chi-\mathbb R_{\ge0}$ factors through $q$.
+**Theorem.** Assume the ordinary tempered criterion and the Bruhat expansion for normalized induction $`D`$ with grading $`A`$. Let $`q`$ be evaluation and let $`\mathrm{Re}\chi=\ell(\rho_m-\xi)`$. Every ordinary eigenform on $`D/\mathfrak n_0D`$ at a weight in $`\chi-\mathbb R_{\ge0}`$ factors through $`q`$.
 
-**Proof.** The finite dimension of the Levi algebra ensures that the span of the inducing root actions is finite dimensional. The Lie relations imply the commutator identities in the tempered weight estimate. It gives the strict real bound for each shifted summand. The kernel of evaluation is stable under $A$ by Levi covariance. The filtration argument for torsion functionals therefore gives an individual polynomial nonvanishing on the indicated ray. Apply the eigenform criterion to that polynomial. $\square$
+**Proof.** The finite dimension of the Levi algebra ensures that the span of the inducing root actions is finite dimensional. The Lie relations imply the commutator identities in the tempered weight estimate. It gives the strict real bound for each shifted summand. The kernel of evaluation is stable under $`A`$ by Levi covariance. The filtration argument for torsion functionals therefore gives an individual polynomial nonvanishing on the indicated ray. Apply the eigenform criterion to that polynomial. $`\square`$

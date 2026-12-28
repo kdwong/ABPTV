@@ -23,4 +23,4 @@ verification:
 
 # Multiplication by the parameter on polynomial sections
 
-**Definition.** Write $V[z]$ for the space of polynomials with coefficients in a complex vector space $V$. Let $T$ denote multiplication by $z$. For a family $A(z)$ of endomorphisms write $\widetilde A$ for the endomorphism of $V[z]$ which applies $A(0)$ coefficientwise plus $T$ times the coefficientwise action of $A(1)-A(0)$. When $A(z)=A(0)+z(A(1)-A(0))$, the endomorphism $\widetilde A$ acts pointwise.
+**Definition.** Write $`V[z]`$ for the space of polynomials with coefficients in a complex vector space $`V`$. Let $`T`$ denote multiplication by $`z`$. For a family $`A(z)`$ of endomorphisms write $`\widetilde A`$ for the endomorphism of $`V[z]`$ which applies $`A(0)`$ coefficientwise plus $`T`$ times the coefficientwise action of $`A(1)-A(0)`$. When $`A(z)=A(0)+z(A(1)-A(0))`$, the endomorphism $`\widetilde A`$ acts pointwise.

@@ -2,6 +2,17 @@
 
 [Subject index](../LanglandsLean/RepresentationTheory/HarishChandra/README.md) · [Definitions and Lean declarations](../HarishChandra.md) · [Import instructions](../HarishChandra.md#use-in-another-lean-project)
 
+The [standalone library](lakefile.toml) and ABPTV share the same Lean
+sources. The twenty entries below state the principal results and link
+to their proofs. The [supporting entries awaiting review](../../docs/knowledge/staged/RepresentationTheory.HarishChandra/)
+retain their individual review status.
+
+- [Algebraic modules](#algebraic-modules) (1–5)
+- [Admissibility, finite generation and irreducibility](#admissibility-finite-generation-and-irreducibility) (6–10)
+- [Contragredients](#contragredients) (11–14)
+- [Infinitesimal characters and the Harish-Chandra isomorphism](#infinitesimal-characters-and-the-harish-chandra-isomorphism) (15–18)
+- [Induced modules and intertwining operators](#induced-modules-and-intertwining-operators) (19–20)
+
 ## Definitions
 
 Fix a [Harish-Chandra pair](../LanglandsLean/RepresentationTheory/HarishChandra/Modules/HarishChandraModules.lean).

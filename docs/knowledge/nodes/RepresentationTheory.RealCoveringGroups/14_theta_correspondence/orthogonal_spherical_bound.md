@@ -46,18 +46,20 @@ tags:
 
 # The Orthogonal Spherical Bound of ABPTV 14.6
 
-**Definition.** Let \(V=\mathbb R^{n+1}\oplus\mathbb R^n\) and put
-\[
-B((x,y),(x',y'))=x\cdot x'-y\cdot y'.
-\]
-The group \(O(n+1,n)\) is the full isometry subgroup of this bilinear
-form in \(\operatorname{GL}(V)\). These are the objects denoted by
-`splitOddOrthogonalForm` and `splitOddOrthogonalGroup`. Negating \(B\)
-does not change its isometry subgroup, so the opposite signature convention
-\(O(n,n+1)\) gives the same assertion. All components are retained.
+**Definition.** Let $`V=\mathbb R^{n+1}\oplus\mathbb R^n`$ and put
 
-Let \(J_G(\nu)\) be the distinguished spherical constituent of the
-original normalized principal series of \(G=O(n+1,n)\).
+$$
+B((x,y),(x',y'))=x\cdot x'-y\cdot y'.
+$$
+
+The group $`O(n+1,n)`$ is the full isometry subgroup of this bilinear
+form in $`\mathrm{GL}(V)`$. These are the objects denoted by
+`splitOddOrthogonalForm` and `splitOddOrthogonalGroup`. Negating $`B`$
+does not change its isometry subgroup, so the opposite signature convention
+$`O(n,n+1)`$ gives the same assertion. All components are retained.
+
+Let $`J_G(\nu)`$ be the distinguished spherical constituent of the
+original normalized principal series of $`G=O(n+1,n)`$.
 
 **Admitted prerequisites.** The reduction (8.3)(a)--(b) passes unitarity
 to the Levi centralizing the imaginary parameter and to its real semisimple
@@ -65,38 +67,42 @@ factors. The original Section 13 form and intertwining results are retained
 exactly as in [[node:unitary_shimura.spherical_fpp|the general FPP theorem]]. The reduction
 contains no coordinate inequality or FPP assertion.
 
-**Lemma (ABPTV, [Lemma 14.6](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Let \(\nu\in\mathbb C^n\). Suppose
-that exactly the first \(r\geq1\) coordinates are real and that
-\(\nu_1\geq\cdots\geq\nu_r\geq0\). If
-\[
+**Lemma (ABPTV, [Lemma 14.6](https://doi.org/10.1090/S0894-0347-06-00530-3)).** Let $`\nu\in\mathbb C^n`$. Suppose
+that exactly the first $`r\geq1`$ coordinates are real and that
+$`\nu_1\geq\cdots\geq\nu_r\geq0`$. If
+
+$$
 \nu_r>\tfrac12
 \quad\text{or}\quad
 \nu_i-\nu_{i+1}>1\text{ for some }1\leq i<r,
-\]
-then \(J_G(\nu)\) is not unitarizable.
+$$
+
+then $`J_G(\nu)`$ is not unitarizable.
 
 **Proof.** Apply (8.3)(a)–(b) to a unitarizable spherical constituent.
-The orthogonal factor on the zero coordinates of $\operatorname{Im}\nu$
-has type $B_r$ and inherits the real parameter $x=(\nu_1,\ldots,\nu_r)$.
-In the paired Cartan the simple coroots evaluate on $x$ as
-$x_i-x_{i+1}$ for $i<r$ and $2x_r$ for the final short root.
-Thus $x$ is dominant. Applying the
+The orthogonal factor on the zero coordinates of $`\mathrm{Im}\nu`$
+has type $`B_r`$ and inherits the real parameter $`x=(\nu_1,\ldots,\nu_r)`$.
+In the paired Cartan the simple coroots evaluate on $`x`$ as
+$`x_i-x_{i+1}`$ for $`i<r`$ and $`2x_r`$ for the final short root.
+Thus $`x`$ is dominant. Applying the
 [[node:unitary_shimura.spherical_fpp|spherical fundamental-parallelepiped theorem]]
-gives $x_i-x_{i+1}\leq1$ for every $i<r$ and $x_r\leq\tfrac12$,
-contradicting the hypothesis. $\square$
+gives $`x_i-x_{i+1}\leq1`$ for every $`i<r`$ and $`x_r\leq\tfrac12`$,
+contradicting the hypothesis. $`\square`$
 
 **Corollary.** Under the same ordering, unitarity implies
-\(\nu_1\leq r-\tfrac12\leq n-\tfrac12\).
+$`\nu_1\leq r-\tfrac12\leq n-\tfrac12`$.
 
-**Proof.** Sum the adjacent inequalities and use \(\nu_r\leq1/2\):
-\[
+**Proof.** Sum the adjacent inequalities and use $`\nu_r\leq1/2`$:
+
+$$
 \nu_1=\nu_r+\sum_{i=1}^{r-1}(\nu_i-\nu_{i+1})
 \leq\tfrac12+(r-1)=r-\tfrac12.
-\]
+$$
+
 The necessary inequality permits equality. Signed Weyl invariance
-therefore gives \(\lvert\nu_i\rvert\leq n-\tfrac12\) for every real
-coordinate \(\nu_i\), which is Fact 0(a). When there are no real
-coordinates the assertion is vacuous. \(\square\)
+therefore gives $`\lvert\nu_i\rvert\leq n-\tfrac12`$ for every real
+coordinate $`\nu_i`$, which is Fact 0(a). When there are no real
+coordinates the assertion is vacuous. $`\square`$
 
 The formal statement uses `SphericalPrincipalSeriesUnitarizable` for the
 distinguished constituent of the full orthogonal group. Its Section 8

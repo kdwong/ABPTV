@@ -91,37 +91,37 @@ structure on this same carrier is an explicit additional choice. The
 subgroup definitions use the original group law, actual automorphism,
 subgroup image, intersection, and inherited topology. The fixed subgroup
 is the existing equalizer of the automorphism and identity. The subgroup
-$A$ is literally $B\cap\theta(B)$, and $M$ is its intersection with that
+$`A`$ is literally $`B\cap\theta(B)`$, and $`M`$ is its intersection with that
 fixed subgroup. The image of the identity component of the actual subtype
-$A$ is exactly the stated $A^0$.
+$`A`$ is exactly the stated $`A^0`$.
 
 The two elementary subgroup lemmas are correct in their stated generality.
-Involutivity interchanges the two factors defining $A$, proving stability
-and the asserted membership equivalence. The equality $M=B\cap K$ needs
-only that elements of $K$ are fixed, so the formal theorem correctly
+Involutivity interchanges the two factors defining $`A`$, proving stability
+and the asserted membership equivalence. The equality $`M=B\cap K`$ needs
+only that elements of $`K`$ are fixed, so the formal theorem correctly
 requires no involutivity. The identity-component inclusion is the original
-subgroup inclusion. None of these proofs asserts that $A$ is a split
-Cartan subgroup or that $K$ is maximal compact.
+subgroup inclusion. None of these proofs asserts that $`A`$ is a split
+Cartan subgroup or that $`K`$ is maximal compact.
 
 **Unipotent radical and its real points.** The coordinate Hopf structure
 in the new radical dependency is Mathlib's structure derived from the
 given group object through its canonical affine identification. The
 unipotence definition supplies no unrelated coordinate coalgebra. Its
-finite-dimensional comodules and the equation $\rho(v)=v\otimes1$ are the
+finite-dimensional comodules and the equation $`\rho(v)=v\otimes1`$ are the
 representation-theoretic definition stated explicitly in Milne,
 Sections 6.45--6.46 and Chapter 14(b). Smoothness and geometric
 connectedness are imposed on radical candidates separately from
 unipotence. Greatestness is with respect to the existing subobject order,
 and normality is tested on all schemes over the ground field.
 
-For a Borel subgroup object $B$ and a subgroup object $U$ inside $B$, the
-radical condition is imposed inside $B$. It does not assert that $U$ is
-normal in the ambient group $G$. `unipotentRadicalRealPoints` uses the
-actual composite $U\to B\to G$. Its membership theorem is literal
+For a Borel subgroup object $`B`$ and a subgroup object $`U`$ inside $`B`$, the
+radical condition is imposed inside $`B`$. It does not assert that $`U`$ is
+normal in the ambient group $`G`$. `unipotentRadicalRealPoints` uses the
+actual composite $`U\to B\to G`$. Its membership theorem is literal
 factorization through those inclusions. The final inclusion proof uses
-`mem_subgroupSchemePoints_iff` and associativity to conclude $N\subseteq B$.
+`mem_subgroupSchemePoints_iff` and associativity to conclude $`N\subseteq B`$.
 The helper is meaningful for arbitrary subgroup objects; the parent
-context separately requires the supplied object $B$ to be the specified
+context separately requires the supplied object $`B`$ to be the specified
 real Borel. No radical existence theorem is inferred from this definition.
 
 **Actual subgroup Lie algebras.** `IsSubgroupLieAlgebra` requires the actual
@@ -149,17 +149,17 @@ Killing-form criterion silently to reductive Lie algebras with centers.
 
 `rootsInLieSubalgebra` is precisely root-space containment in the specified
 subalgebra. The parent requires that subalgebra to be the actual
-differential image of $B$. `IsBorelPositiveSystem` compares the positive
+differential image of $`B`$. `IsBorelPositiveSystem` compares the positive
 roots of an existing base with this very containment subset. It does not
 assert that an arbitrary subalgebra defines a positive system or that such
 a compatible base has been constructed.
 
 The Weyl action on complex-valued real-linear parameters is complex
-linear. If $c_w$ denotes the existing contravariant coweight map, the
-formal formula is $(w\nu)(H)=\nu(c_wH)$. Since
-$c_{uv}=c_v\circ c_u$, pullback is a representation in the stated order.
+linear. If $`c_w`$ denotes the existing contravariant coweight map, the
+formal formula is $`(w\nu)(H)=\nu(c_wH)`$. Since
+$`c_{uv}=c_v\circ c_u`$, pullback is a representation in the stated order.
 With the conventional left action on the Cartan space defined by
-$wH=c_w^{-1}H$, this is the stated inverse-pullback convention. The
+$`wH=c_w^{-1}H`$, this is the stated inverse-pullback convention. The
 reflection formula uses the actual root and coroot. Conjugation by
 `subgroupParameterEquiv` gives the formula on the actual subgroup tangent
 space, including the inverse differential equivalence in the coroot term.
@@ -186,7 +186,7 @@ admissibility, covariance, compatibility with the actual derivative of
 the finite-kernel compact map, and finite generation for the existing
 universal-enveloping-algebra action. In the stated application this map
 is the actual restricted covering projection followed by inclusion into
-$G$. The Hermitian predicates use the real restriction of the given
+$`G`$. The Hermitian predicates use the real restriction of the given
 complexified tangent Lie action, distinguish nondegeneracy from
 positivity, and retain the full Harish-Chandra condition. No unitary
 globalization theorem is claimed by those definitions.
@@ -268,14 +268,14 @@ The older topic `reductive_groups.unipotent_groups` includes two claims
 that must not be used to justify the new definition in its general
 characteristic scope:
 
-1. It builds connectedness into unipotence. In characteristic $p$, the
-   constant group $\mathbb Z/p\mathbb Z$, embedded in $\mathbb G_a$ by
-   $x^p-x=0$, is unipotent and disconnected. Connectedness is therefore
+1. It builds connectedness into unipotence. In characteristic $`p`$, the
+   constant group $`\mathbb Z/p\mathbb Z`$, embedded in $`\mathbb G_a`$ by
+   $`x^p-x=0`$, is unipotent and disconnected. Connectedness is therefore
    a separate condition, as in the new radical predicate.
 2. It states that every commutative unipotent group in characteristic
-   $p$ is annihilated by $p$. The length-two Witt group is a
-   counterexample: over $\mathbb F_p$ its group of rational points is
-   cyclic of order $p^2$.
+   $`p`$ is annihilated by $`p`$. The length-two Witt group is a
+   counterexample: over $`\mathbb F_p`$ its group of rational points is
+   cyclic of order $`p^2`$.
 
 These are inherited source findings. This review changes neither that
 older entry nor any other source node to conceal the discrepancy. The

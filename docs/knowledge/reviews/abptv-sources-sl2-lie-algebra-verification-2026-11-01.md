@@ -6,11 +6,13 @@ The source-attribution request is complete for the ABPTV blueprint: all 68 entri
 
 ## Mathematical result proved
 
-Let $S=\mathrm{SL}_2(\mathbb R)$ be Jiajun Ma's existing matrix group, with its original topology and the smooth structure already constructed in `Sl2LieGroup.lean`. The differential of the original inclusion $S\to M_2(\mathbb R)$ induces a Lie algebra isomorphism
+Let $`S=\mathrm{SL}_2(\mathbb R)`$ be Jiajun Ma's existing matrix group, with its original topology and the smooth structure already constructed in `Sl2LieGroup.lean`. The differential of the original inclusion $`S\to M_2(\mathbb R)`$ induces a Lie algebra isomorphism
+
 $$
 T_1S\simeq\mathfrak{sl}_2(\mathbb R).
 $$
-The target is Mathlib's existing trace-zero matrix Lie algebra. The source bracket is the bracket of the actual left-invariant vector fields of $S$. Preservation of this bracket is proved by differentiating the matrix inclusion and the global coordinate map, computing the left-invariant vector fields, and applying naturality of the vector-field bracket. No alternative Lie bracket is imposed on the source. The same isomorphism sends the derivative of the literal matrix rotation to $J=E-F$.
+
+The target is Mathlib's existing trace-zero matrix Lie algebra. The source bracket is the bracket of the actual left-invariant vector fields of $`S`$. Preservation of this bracket is proved by differentiating the matrix inclusion and the global coordinate map, computing the left-invariant vector fields, and applying naturality of the vector-field bracket. No alternative Lie bracket is imposed on the source. The same isomorphism sends the derivative of the literal matrix rotation to $`J=E-F`$.
 
 The proof occupies `Sl2TangentSpace.lean` and `Sl2LieAlgebra.lean`, under `lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/`. The ten principal declarations have matching references in the separate proved entry `unitary_shimura.sl2_tangent_matrix`. The two files are imported by the RealCoveringGroups umbrella module.
 
@@ -22,10 +24,10 @@ The full root-rotation theorem retains its original hypotheses and conclusions. 
 
 1. Existence of the connected rank-one double cover with a compatible smooth covering structure.
 2. Integration of the normalized root Lie algebra homomorphisms into the required rank-one group homomorphisms.
-3. Comparison with the algebraic coroot at $-1$, and hence membership of the prescribed endpoint in $\widetilde M$.
+3. Comparison with the algebraic coroot at $`-1`$, and hence membership of the prescribed endpoint in $`\widetilde M`$.
 4. The structural comparisons passing from the proved semisimple Cartan hypotheses to the full reductive setting.
 
-The positive diagonal one-parameter subgroup alone does not establish the coroot comparison at $-1$. This distinction remains explicit in the full theorem entry. The full entry has no Lean witness and no completed verification fields.
+The positive diagonal one-parameter subgroup alone does not establish the coroot comparison at $`-1`$. This distinction remains explicit in the full theorem entry. The full entry has no Lean witness and no completed verification fields.
 
 ## Source attribution
 

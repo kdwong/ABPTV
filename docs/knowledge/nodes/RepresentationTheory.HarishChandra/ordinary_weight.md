@@ -22,8 +22,10 @@ verification:
 
 # Ordinary simultaneous weights of a nilpotent quotient
 
-**Definition.** Let $\sigma$ be a Lie algebra action on $V$, let $i:\mathfrak u\to\mathfrak g$ be a Lie homomorphism and let $Z:I\to\mathfrak g$. An ordinary weight is a function $\mu:I\to\mathbb C$ for which there is a nonzero linear form $f$ with
+**Definition.** Let $`\sigma`$ be a Lie algebra action on $`V`$, let $`i:\mathfrak u\to\mathfrak g`$ be a Lie homomorphism and let $`Z:I\to\mathfrak g`$. An ordinary weight is a function $`\mu:I\to\mathbb C`$ for which there is a nonzero linear form $`f`$ with
+
 $$
  f(\sigma(iX)v)=0,\qquad f(\sigma(Z_y)v)=\mu(y)f(v)
 $$
-for every $X,y,v$. When the $Z_y$ normalize $i\mathfrak u$ and commute modulo $i\mathfrak u$, these are the simultaneous weights of the transposed action on $(V/\mathfrak u V)^*$.
+
+for every $`X,y,v`$. When the $`Z_y`$ normalize $`i\mathfrak u`$ and commute modulo $`i\mathfrak u`$, these are the simultaneous weights of the transposed action on $`(V/\mathfrak u V)^*`$.

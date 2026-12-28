@@ -34,4 +34,4 @@ constant coefficient the identity.
 nonzero. Use the formal evaluation at the opposite parabolic
 and lift by compact Frobenius reciprocity. The zeroth coefficient
 has the same evaluation as the identity and commutes with the
-compact action. Separation gives the assertion. $\square$
+compact action. Separation gives the assertion. $`\square`$

@@ -106,26 +106,26 @@ verification:
 
 # The original split Cartan in the reductive decomposition
 
-**Proposition.** Let $K_1$ and $K_2$ be compact Lie subgroups of
-$G_1$ and $G_2$, respectively. Give their product subgroup the Lie
-structure transported from $K_1\times K_2$. A specified normalized
+**Proposition.** Let $`K_1`$ and $`K_2`$ be compact Lie subgroups of
+$`G_1`$ and $`G_2`$, respectively. Give their product subgroup the Lie
+structure transported from $`K_1\times K_2`$. A specified normalized
 rotation into the product compact subgroup projects to smooth
-one-parameter subgroups into $K_1$ and $K_2$. The tangent generators
+one-parameter subgroups into $`K_1`$ and $`K_2`$. The tangent generators
 of their ambient projections are exactly the two coordinates of
 the tangent generator of the original ambient curve. If one of these
 coordinates is zero, the corresponding compact projection is
 identically the identity.
 
 **Proof.** The compact projections are smooth homomorphisms. After
-the inclusions into $G_1$ and $G_2$, each projection is the
+the inclusions into $`G_1`$ and $`G_2`$, each projection is the
 corresponding ambient projection of the original curve. By the
 chain rule its derivative is the appropriate coordinate. A smooth
 one-parameter subgroup with zero tangent generator is constant at
 the identity by uniqueness of the exponential curve. The compact
-inclusions are injective. $\square$
+inclusions are injective. $`\square`$
 
 **Corollary.** Suppose the Cartan roots and coroots decompose into
-the two factors, with no embedded $G_2$ in either factor. Suppose
+the two factors, with no embedded $`G_2`$ in either factor. Suppose
 further that the projected rank-one homomorphism is normalized in
 the factor of its root and vanishes in the other factor. If each
 factor has the spherical classification for its projected family,
@@ -140,7 +140,7 @@ product equivalence the original rotation is therefore the
 corresponding factor rotation with identity in the other factor.
 Apply the product classification to these factor rotations. This
 identification preserves their compact tangent generators and
-their values at $\pi/2$. $\square$
+their values at $`\pi/2`$. $`\square`$
 
 Call the spherical classification *valid for normalized root
 families* if, for each family of normalized rank-one maps and
@@ -151,7 +151,7 @@ turn to its root reflection.
 **Proposition.** This assertion is preserved by taking the product
 of two semisimple reference groups with their splitting Cartans and
 compact fixed subgroups, provided both factor root systems contain
-no embedded $G_2$.
+no embedded $`G_2`$.
 
 **Proof.** Transport the product Lie algebra to the tangent Lie
 algebra using the differentials of the projections. The product
@@ -161,7 +161,7 @@ factor. Its projection to the indicated factor is nonzero and
 satisfies the diagonal, weight, and involution identities.
 Its compact generator is fixed by the factor involution, hence
 belongs to the actual compact differential range. It is therefore
-normalized. Apply the preceding corollary. $\square$
+normalized. Apply the preceding corollary. $`\square`$
 
 A *semisimple reference group with the spherical classification*
 consists of a connected real Lie group with a smooth faithful matrix
@@ -169,7 +169,7 @@ representation and an involution acting by inverse transpose. It has
 a connected compact fixed subgroup, a splitting Cartan on which the
 involution acts by negation, and a nondegenerate Killing form. Its
 exponential Cartan centralizer has finite intersection with the compact
-subgroup. Its root system contains no embedded $G_2$, and its spherical
+subgroup. Its root system contains no embedded $`G_2`$, and its spherical
 classification is valid for normalized root families.
 
 **Proposition.** The product of two such groups again has these
@@ -182,8 +182,8 @@ subgroup and Cartan centralizer are the respective products. Their
 intersection is finite since both factor intersections are finite.
 The Killing form of the product is nondegenerate and the splitting
 Cartan is the product Cartan. The root decomposition excludes an
-embedded $G_2$ in the product, and the preceding proposition supplies
-the classification for each normalized family. $\square$
+embedded $`G_2`$ in the product, and the preceding proposition supplies
+the classification for each normalized family. $`\square`$
 
 The split vector centre has trivial compact subgroup. The projection
 from the compact subgroup of the product with the centre to the
@@ -204,7 +204,7 @@ is its Cartan. The Cartan and triangularizability assertions follow from
 the product Cartan theorem. The differential of inversion is negation,
 and the product differential has the two given components. The vector
 group centralizes its entire exponential subgroup. The product formula
-for exponential centralizers proves the last assertion. $\square$
+for exponential centralizers proves the last assertion. $`\square`$
 
 **Proposition.** Suppose a reductive Lie algebra is isomorphic to a
 product of an abelian Lie algebra and a Lie algebra with nondegenerate
@@ -220,7 +220,7 @@ sum of the original centre and derived algebra is the whole algebra.
 Thus the second projection is surjective on the derived algebra.
 Injectivity follows from the vanishing of the first projection there.
 The Cartan assertion follows by restricting the product Cartan identity
-to the derived algebra and using surjectivity. $\square$
+to the derived algebra and using surjectivity. $`\square`$
 
 **Proposition.** A Cartan- and involution-preserving Lie isomorphism
 to the semisimple reference group transports the specified rank-one
@@ -234,7 +234,7 @@ given Lie isomorphism and take their reference normalized rotations.
 Their ambient derivatives are the images of the specified generators.
 Apply the reference spherical classification, compose the Weyl
 identification with the inverse root-pairing isomorphism, and reindex
-the rotations and representatives by the source roots. $\square$
+the rotations and representatives by the source roots. $`\square`$
 
 **Proposition.** Adjoining the split vector centre preserves the two
 spherical assertions and the prescribed quarter turns. The compact
@@ -248,7 +248,7 @@ normalizer quotient and both assertions. The compact isomorphism
 identifies the new compact subgroup with the connected semisimple
 compact group. Its ambient inclusion is the constant identity in
 the first coordinate and the given smooth inclusion in the second.
-The chain rule gives the asserted derivative. $\square$
+The chain rule gives the asserted derivative. $`\square`$
 
 **Proposition.** The image of the compact identity component in
 the ambient identity component has its transported compact Lie
@@ -265,7 +265,7 @@ Thus the chain rule gives the differential range assertion. A smooth
 rotation starting at the identity lies in the compact identity
 component, so it lifts along the compact isomorphism. The lifted
 curve has identical ambient values, hence identical ambient
-derivative. $\square$
+derivative. $`\square`$
 
 **Proposition.** For a split reductive group whose simple Lie ideals
 have classical Cartan types, there is a connected faithful reference
@@ -286,7 +286,7 @@ the derived Cartan. Transport the normalized homomorphisms by the
 derived isomorphism and apply the semisimple reference classification.
 Adjoining the trivial compact central coordinate retains all the
 prescribed classes and gives the required full tangent identities.
-$\square$
+$`\square`$
 
 The *classical derived Cartan condition* on a reductive Lie algebra
 means that its Cartan restricted to the derived ideal has classical
@@ -308,16 +308,16 @@ subspaces, while the matched normalized maps identify the ambient
 tangents of the specified rotations. The finite common-cover comparison
 gives the quotient isomorphism on the two compact subgroups and both
 spherical assertions. It identifies the specified quarter-turn
-representatives through their common lifted curves. $\square$
+representatives through their common lifted curves. $`\square`$
 
-**Lemma 10.9.** Let $G$ be a classical split linear group in the
+**Lemma 10.9.** Let $`G`$ be a classical split linear group in the
 setting of [Definition 4.1](https://doi.org/10.1090/S0894-0347-06-00530-3). For the actual compact normalizer quotient,
 choose the Weyl identification assigning to each prescribed quarter
 turn the reflection of its root. For every pseudospherical character
-$\delta$ of $M$, the classes in $\Sigma_W(G,\delta)$ are precisely the
-irreducible petite Weyl classes. If an irreducible petite $K$-type
-$\mu$ contains $\delta$, the entire multiplicity representation
-$V_\mu[\delta]$ is irreducible and petite.
+$`\delta`$ of $`M`$, the classes in $`\Sigma_W(G,\delta)`$ are precisely the
+irreducible petite Weyl classes. If an irreducible petite $`K`$-type
+$`\mu`$ contains $`\delta`$, the entire multiplicity representation
+$`V_\mu[\delta]`$ is irreducible and petite.
 
 **Proof.** Construct the normalized family for the original split
 torus and original Cartan involution. The preceding proposition gives
@@ -326,12 +326,12 @@ The full compact component comparison extends these assertions and
 preserves the quarter-turn classes in the actual normalizer quotient.
 The root and coroot identifications on the derived Cartan follow by
 restriction and by the diagonal generator of each normalized
-$\mathfrak{sl}_2$ map. Finally, a pseudospherical character extends
+$`\mathfrak{sl}_2`$ map. Finally, a pseudospherical character extends
 to a character of the component group. Twisting by the inverse of
 this extension preserves the compact level and identifies each
 multiplicity with the spherical multiplicity as a Weyl representation.
 The inverse twist gives the converse inclusion of constituent classes.
-$\square$
+$`\square`$
 
 **Proposition.** A split simple Lie algebra of classical Cartan type
 is the tangent algebra of a semisimple reference group as above, with
@@ -339,14 +339,14 @@ the given splitting Cartan carried to the reference Cartan.
 
 **Proof.** Choose a base of the prescribed Cartan root system. Its
 canonical type supplies the Lie isomorphism to the corresponding
-diagonal matrix Cartan. For type $A$ use the special linear group.
-For types $B$ and $D$ integrate the paired signature orthogonal Lie
-algebra. In type $C$ integrate the symplectic Lie algebra. The
+diagonal matrix Cartan. For type $`A`$ use the special linear group.
+For types $`B`$ and $`D`$ integrate the paired signature orthogonal Lie
+algebra. In type $`C`$ integrate the symplectic Lie algebra. The
 reference calculations supply the compact subgroup, the finite Cartan
 intersection, and the spherical assertions for the normalized families.
 The roots of a classical irreducible root system have Cartan integers
-between $-2$ and $2$, so there is no embedded $G_2$. This condition
-is preserved by the induced isomorphism of root pairings. $\square$
+between $`-2`$ and $`2`$, so there is no embedded $`G_2`$. This condition
+is preserved by the induced isomorphism of root pairings. $`\square`$
 
 **Proposition.** Suppose a nonzero finite-dimensional semisimple
 Lie algebra has a semisimple reference group for each of its simple
@@ -361,7 +361,7 @@ subset, its intersection with the sum of the other ideals is zero.
 The bracket between the two summands lies in the intersection and
 therefore vanishes. Addition gives a Lie isomorphism from the product
 onto their sum. Take the product of the two reference groups and apply
-the preceding proposition. $\square$
+the preceding proposition. $`\square`$
 
 If the Lie algebra is zero, take the one-element reference group.
 Its Cartan and compact subgroup coincide, and its root system is
@@ -370,28 +370,27 @@ and there are no quarter turns to consider.
 
 A splitting Cartan in a semisimple Lie algebra has *classical
 simple Cartan types* if the root system of its intersection with
-each simple ideal has canonical Cartan type $A$, $B$, $C$, or $D$.
+each simple ideal has canonical Cartan type $`A`$, $`B`$, $`C`$, or $`D`$.
 For every such Cartan the preceding propositions construct a
 semisimple reference group of the entire Lie algebra, including
 the case of the zero Lie algebra.
 
-**Proposition.** Let $\mathfrak g$ be a finite-dimensional real
-reductive Lie algebra with centre $\mathfrak z$, derived ideal
-$\mathfrak d$ and splitting Cartan $\mathfrak a$. Let $\theta$
-be a Lie automorphism acting by negation on $\mathfrak a$.
-The addition isomorphism $\mathfrak z\times\mathfrak d\to
-\mathfrak g$ identifies $\mathfrak a$ with
-$\mathfrak z\times(\mathfrak a\cap\mathfrak d)$ and intertwines
-$\theta$ with negation on $\mathfrak z$ and its restriction
-to $\mathfrak d$. Every homomorphism from
-$\mathfrak{sl}_2(\mathbb R)$ has zero central projection.
+**Proposition.** Let $`\mathfrak g`$ be a finite-dimensional real
+reductive Lie algebra with centre $`\mathfrak z`$, derived ideal
+$`\mathfrak d`$ and splitting Cartan $`\mathfrak a`$. Let $`\theta`$
+be a Lie automorphism acting by negation on $`\mathfrak a`$.
+The addition isomorphism $`\mathfrak z\times\mathfrak d\to \mathfrak g`$ identifies $`\mathfrak a`$ with
+$`\mathfrak z\times(\mathfrak a\cap\mathfrak d)`$ and intertwines
+$`\theta`$ with negation on $`\mathfrak z`$ and its restriction
+to $`\mathfrak d`$. Every homomorphism from
+$`\mathfrak{sl}_2(\mathbb R)`$ has zero central projection.
 
 **Proof.** The centre lies in the Cartan. Under the addition
 isomorphism, subtracting the central summand proves the
 Cartan identity. The derived ideal is characteristic and
-the centre lies in the subspace negated by $\theta$.
+the centre lies in the subspace negated by $`\theta`$.
 The assertion about rank-one maps follows because
-$\mathfrak{sl}_2(\mathbb R)$ equals its derived algebra. $\square$
+$`\mathfrak{sl}_2(\mathbb R)`$ equals its derived algebra. $`\square`$
 
 **Proposition.** For complementary ideals of a semisimple Lie
 algebra, the addition isomorphism identifies the splitting Cartan
@@ -401,85 +400,85 @@ their restricted Cartan involutions to the given Cartan involution.
 **Proof.** The two complementary projections take the given
 Cartan into itself. Both ideals are preserved by the given Cartan
 involution. The two assertions follow by adding the actual
-projections and their images under the involution. $\square$
+projections and their images under the involution. $`\square`$
 
-**Proposition.** Let $\mathfrak l$ be a finite-dimensional split
-simple real Lie algebra with splitting Cartan $\mathfrak h$.
-If the Cartan matrix of a base is of type $A_r$, then a Lie
-isomorphism from $\mathfrak l$ to $\mathfrak{sl}_{r+1}(\mathbb R)$
-carries $\mathfrak h$ onto the trace-zero diagonal Cartan. If the
-Cartan matrix is of type $D_r$ with $r\geq 4$, then a Lie isomorphism
-from $\mathfrak l$ to the split even orthogonal Lie algebra on
-$2r$ coordinates carries $\mathfrak h$ onto the diagonal Cartan
+**Proposition.** Let $`\mathfrak l`$ be a finite-dimensional split
+simple real Lie algebra with splitting Cartan $`\mathfrak h`$.
+If the Cartan matrix of a base is of type $`A_r`$, then a Lie
+isomorphism from $`\mathfrak l`$ to $`\mathfrak{sl}_{r+1}(\mathbb R)`$
+carries $`\mathfrak h`$ onto the trace-zero diagonal Cartan. If the
+Cartan matrix is of type $`D_r`$ with $`r\geq 4`$, then a Lie isomorphism
+from $`\mathfrak l`$ to the split even orthogonal Lie algebra on
+$`2r`$ coordinates carries $`\mathfrak h`$ onto the diagonal Cartan
 in its hyperbolic basis.
 
 **Proof.** The centre of each matrix Lie algebra is contained in
 its diagonal Cartan by self-normalization. For the special linear
 algebra, commutation with the off-diagonal matrix units makes all
 diagonal entries equal, and their sum is zero. For the even
-orthogonal algebra, write the diagonal entries as $(h,-h)$.
-For distinct $i,j$, commutation with the vectors of weights
-$h_i-h_j$ and $h_i+h_j$ gives $h_i=h_j$ and $h_i=-h_j$.
+orthogonal algebra, write the diagonal entries as $`(h,-h)`$.
+For distinct $`i,j`$, commutation with the vectors of weights
+$`h_i-h_j`$ and $`h_i+h_j`$ gives $`h_i=h_j`$ and $`h_i=-h_j`$.
 Thus the centres vanish. In each algebra, negative transpose gives
 a positive definite twisted Killing form on the derived ideal by
 the faithful matrix representation. Hence the solvable radical is
 central, so the Killing form is nondegenerate. The ordered simple
 roots of the two diagonal Cartans have the required Cartan matrices.
 The isomorphism determined by bases with the same Cartan matrix
-carries the specified Cartans onto one another. $\square$
+carries the specified Cartans onto one another. $`\square`$
 
-**Corollary.** If the canonical Dynkin type of $\mathfrak l$ is
+**Corollary.** If the canonical Dynkin type of $`\mathfrak l`$ is
 classical, a Lie isomorphism carries its splitting Cartan to the
 diagonal Cartan of one of the four standard matrix Lie algebras.
-The ranks in the four cases satisfy $r\geq 1$ in type $A$,
-$r\geq 2$ in type $B$, $r\geq 3$ in type $C$, and $r\geq 4$
-in type $D$.
+The ranks in the four cases satisfy $`r\geq 1`$ in type $`A`$,
+$`r\geq 2`$ in type $`B`$, $`r\geq 3`$ in type $`C`$, and $`r\geq 4`$
+in type $`D`$.
 
 **Proof.** The rank restrictions are part of the canonical Dynkin
 classification. Apply the Cartan-preserving matrix isomorphism for
-the indicated type. $\square$
+the indicated type. $`\square`$
 
-**Proposition.** Let $e$ be an isomorphism of finite reduced
-crystallographic real root systems, let $\Delta$ be a base of the
-source, and let $e_W$ be the induced isomorphism of Weyl groups.
-A representation of the target Weyl group is petite for $e\Delta$
-if and only if its pullback along $e_W$ is petite for $\Delta$.
+**Proposition.** Let $`e`$ be an isomorphism of finite reduced
+crystallographic real root systems, let $`\Delta`$ be a base of the
+source, and let $`e_W`$ be the induced isomorphism of Weyl groups.
+A representation of the target Weyl group is petite for $`e\Delta`$
+if and only if its pullback along $`e_W`$ is petite for $`\Delta`$.
 Consequently, composing the identification of a compact
-normalizer quotient with $e_W$ preserves both spherical
+normalizer quotient with $`e_W`$ preserves both spherical
 classification assertions. A class represented by a prescribed
 quarter turn is carried to the reflection of the image root.
 
 **Proof.** The root indices, the pairings, and linear independence
-are preserved by $e$, so adjacency is preserved. Containment of
+are preserved by $`e`$, so adjacency is preserved. Containment of
 the sign representation for the two reflections is equivalent to
 the existence of a nonzero vector on which each reflection acts
-by minus one. This condition is unchanged by pullback, since $e_W$
+by minus one. This condition is unchanged by pullback, since $`e_W`$
 identifies the two reflections with the reflections of the image
-roots. An embedded $G_2$ is specified by an ordered pair whose
-Cartan pairing is $-3$. Its long roots are preserved by the
+roots. An embedded $`G_2`$ is specified by an ordered pair whose
+Cartan pairing is $`-3`$. Its long roots are preserved by the
 isomorphism since they are the negatives and the three specified
 linear combinations of the two roots. Applying these observations
-to $e$ and its inverse transports both sign exclusions. The two
+to $`e`$ and its inverse transports both sign exclusions. The two
 spherical assertions follow by applying the equivalence to each
-representation of the same compact normalizer quotient. $\square$
+representation of the same compact normalizer quotient. $`\square`$
 
 **Proposition.** Suppose that each of two real Lie groups has a
 faithful smooth real matrix representation in which its specified
 involution acts by inverse transpose. Then the product group has
 such a representation for the product involution. The additive
-group of $\mathbb R^r$ also has such a representation for negation,
+group of $`\mathbb R^r`$ also has such a representation for negation,
 and its subgroup fixed by negation is trivial.
 
 **Proof.** Take the block diagonal matrix of the two given
 representations. Matrix multiplication, inversion, and transpose
 act on the two blocks separately. The linear map forming the
 block diagonal matrix is smooth, and its two diagonal block
-projections recover the factors. For $\mathbb R^r$, exponentiate
+projections recover the factors. For $`\mathbb R^r`$, exponentiate
 the coordinates and place them on the diagonal. This gives a
 smooth homomorphism by the exponential addition law. Injectivity
 follows from injectivity of real exponentiation. Negating the
 coordinates inverts this diagonal matrix. A vector fixed by
-negation is zero. $\square$
+negation is zero. $`\square`$
 
 **Proposition.** The tangent Lie algebra of the product is the
 product of the two tangent Lie algebras under the differentials
@@ -507,63 +506,62 @@ preserves the Lie bracket, which therefore equals its negative
 on every pair of tangent vectors and vanishes. The coordinate
 isomorphism transports the compact product charts to the fixed
 subgroup, and its inclusion is the product of the two factor
-inclusions. $\square$
+inclusions. $`\square`$
 
-**Lemma.** Let $G,H,L$ be finite-dimensional real Lie groups,
-with $G$ connected. Let $p:H\to L$ be a smooth injective
-homomorphism and let $r:G\to L$ be a smooth homomorphism. If a
-Lie algebra homomorphism $\varphi:\operatorname{Lie}(G)\to
-\operatorname{Lie}(H)$ satisfies $d p\circ\varphi=d r$, then
-there is a smooth homomorphism $q:G\to H$ satisfying $p q=r$
-and $d q=\varphi$.
+**Lemma.** Let $`G,H,L`$ be finite-dimensional real Lie groups,
+with $`G`$ connected. Let $`p:H\to L`$ be a smooth injective
+homomorphism and let $`r:G\to L`$ be a smooth homomorphism. If a
+Lie algebra homomorphism $`\varphi:\mathrm{Lie}(G)\to \mathrm{Lie}(H)`$ satisfies $`d p\circ\varphi=d r`$, then
+there is a smooth homomorphism $`q:G\to H`$ satisfying $`p q=r`$
+and $`d q=\varphi`$.
 
-**Proof.** Integrate the graph of $\varphi$ as a connected
-immersed Lie subgroup of $G\times H$, with projections
-$\pi_G$ and $\pi_H$. The two homomorphisms $p\pi_H$ and
-$r\pi_G$ have equal differentials and therefore agree by
-connectedness. Injectivity of $p$ and of the inclusion of the
-graph now implies injectivity of $\pi_G$. The differential of
-$\pi_G$ is an isomorphism, so $\pi_G$ is a local diffeomorphism.
-Its image is an open subgroup of $G$, hence equals $G$. Set
-$q=\pi_H\pi_G^{-1}$. The claimed identities follow from the
+**Proof.** Integrate the graph of $`\varphi`$ as a connected
+immersed Lie subgroup of $`G\times H`$, with projections
+$`\pi_G`$ and $`\pi_H`$. The two homomorphisms $`p\pi_H`$ and
+$`r\pi_G`$ have equal differentials and therefore agree by
+connectedness. Injectivity of $`p`$ and of the inclusion of the
+graph now implies injectivity of $`\pi_G`$. The differential of
+$`\pi_G`$ is an isomorphism, so $`\pi_G`$ is a local diffeomorphism.
+Its image is an open subgroup of $`G`$, hence equals $`G`$. Set
+$`q=\pi_H\pi_G^{-1}`$. The claimed identities follow from the
 graph differential and the equality of the two homomorphisms.
-$\square$
+$`\square`$
 
-**Proposition.** Let $\mathfrak l\subseteq\mathfrak{gl}_n(\mathbb R)$
+**Proposition.** Let $`\mathfrak l\subseteq\mathfrak{gl}_n(\mathbb R)`$
 be a Lie subalgebra stable under negative transpose.
-Its connected immersed integration in $\mathrm{GL}_n(\mathbb R)$
+Its connected immersed integration in $`\mathrm{GL}_n(\mathbb R)`$
 has a smooth involution inducing negative transpose on
-$\mathfrak l$ and inverse transpose on the image of the group.
+$`\mathfrak l`$ and inverse transpose on the image of the group.
 
 **Proof.** The injective immersion of the integration induces
-an isomorphism onto $\mathfrak l$. Via that isomorphism,
+an isomorphism onto $`\mathfrak l`$. Via that isomorphism,
 negative transpose defines an automorphism of the tangent
 Lie algebra. The matrix inverse transpose has this derivative.
 Apply the lemma to the inclusion and its composite with matrix
 inverse transpose. The resulting lift is involutive by
 injectivity of the inclusion and involutivity of matrix inverse
-transpose. Its inverse is therefore smooth. $\square$
+transpose. Its inverse is therefore smooth. $`\square`$
 
-**Corollary.** In the situation of the proposition, let $N$ be
+**Corollary.** In the situation of the proposition, let $`N`$ be
 a subgroup of the reference group. Suppose that its matrix image
 is the image of a faithful smooth representation of a connected
-compact Lie group $K$, and that the differential of the latter
-representation lands in $\mathfrak l$. Then the identification
-$K\to N$ transports its compact Lie group structure to $N$ with
-its ambient topology, and the inclusion of $N$ is smooth.
+compact Lie group $`K`$, and that the differential of the latter
+representation lands in $`\mathfrak l`$. Then the identification
+$`K\to N`$ transports its compact Lie group structure to $`N`$ with
+its ambient topology, and the inclusion of $`N`$ is smooth.
 
-**Proof.** The homomorphism from $K$ lifts through the faithful
+**Proof.** The homomorphism from $`K`$ lifts through the faithful
 inclusion by the lemma. The matrix image equality and faithfulness
-identify the image of the lift with $N$. The lift factors through
-a continuous isomorphism to $N$. A continuous bijection from
+identify the image of the lift with $`N`$. The lift factors through
+a continuous isomorphism to $`N`$. A continuous bijection from
 a compact space to a Hausdorff space is a homeomorphism.
 Transporting the compact charts gives the stated smooth
-inclusion. $\square$
+inclusion. $`\square`$
 
-**Corollary.** For the diagonal form with signature $(p,q)$
+**Corollary.** For the diagonal form with signature $`(p,q)`$
 in dimension at least three, the connected integration of its
 orthogonal Lie algebra has the fixed subgroup
-$\mathrm{SO}(p)\times\mathrm{SO}(q)$ in its block diagonal
+$`\mathrm{SO}(p)\times\mathrm{SO}(q)`$ in its block diagonal
 matrix realization. The given compact Lie group structure on
 that product is the structure on the fixed subgroup with its
 ambient topology.
@@ -577,7 +575,7 @@ orthogonal compact-image comparison, applied with the identity
 as source projection. Differentiation of preservation of the
 signature form puts the tangent of the block product in the
 orthogonal Lie algebra. The preceding corollary gives the
-compact charts and the smooth inclusion. $\square$
+compact charts and the smooth inclusion. $`\square`$
 
 **Corollary.** The connected reference integration of the real
 symplectic Lie algebra has the standard orthogonal symplectic
@@ -593,7 +591,7 @@ Its inclusion lifts to the reference group. The lift is fixed
 under the lifted inverse transpose since all of its matrices
 are orthogonal. Faithfulness identifies the fixed subgroup
 with this compact image, and its charts transport along the
-lift. $\square$
+lift. $`\square`$
 
 **Proposition.** Let a Cartan-preserving Lie isomorphism carry
 a splitting Cartan and its involution to those of a reference
@@ -613,7 +611,7 @@ the differential image of the actual compact fixed subgroup.
 The normalized rotation existence theorem gives the rotation
 with that projected generator. The one-parameter subgroup
 identity identifies its projection with the asserted
-exponential. $\square$
+exponential. $`\square`$
 
 **Corollary.** In a faithful orthogonal reference realization,
 suppose the specified splitting Cartan has the paired matrix
@@ -631,7 +629,7 @@ surjectivity of the real hyperbolic sine gives all upper-right
 blocks. In the compact intersection the paired Cartan matrices
 are simultaneous signs on the paired coordinates. Faithfulness
 and the compact block identification give an injection into
-the finite set of these signs. $\square$
+the finite set of these signs. $`\square`$
 
 **Proposition.** In the faithful connected even orthogonal
 reference group of rank at least four, take the pullback of the
@@ -643,7 +641,7 @@ quarter rotation to the reflection of its root.
 
 **Proof.** The paired coordinate equivalence takes the prescribed
 Cartan to the paired directions and identifies its roots with the
-type $D$ coordinate roots. Every prescribed rotation projects to
+type $`D`$ coordinate roots. Every prescribed rotation projects to
 a paired plane rotation up to reversal, and both relative signs
 occur on any chosen reference plane. Therefore the compact
 matrix classification gives both assertions with the based
@@ -652,7 +650,7 @@ the smooth compact isomorphism transport the multiplicity
 representations to the reference group. In the same quotient
 comparison the prescribed quarter rotations act on the Cartan
 by the respective coroot reflections. This gives the assertion
-for every prescribed representative. $\square$
+for every prescribed representative. $`\square`$
 
 **Proposition.** The corresponding assertions hold on the
 faithful connected odd orthogonal reference group of rank at
@@ -660,14 +658,14 @@ least two, for the pullback of the diagonal splitting Cartan
 and its prescribed normalized root rotation family.
 
 **Proof.** The paired Cartan identifies the roots with the
-type $B$ coordinate roots. The projected rotations are the
+type $`B`$ coordinate roots. The projected rotations are the
 paired plane rotations of the long roots and the doubled plane
 rotations of the short roots. The family contains both relative
 signs for the reference long planes and the reference doubled
-rotation. Apply the type $B$ matrix classification and transport
+rotation. Apply the type $`B`$ matrix classification and transport
 it through the compact isomorphism and the signed Weyl quotient.
 The coroot reflection formula gives the asserted class of each
-quarter rotation under that same quotient comparison. $\square$
+quarter rotation under that same quotient comparison. $`\square`$
 
 **Proposition.** For the standard real special linear group
 in its cofactor atlas, the diagonal Cartan is the exponential
@@ -686,7 +684,7 @@ prescribed normalized rotations have projected matrix values
 given by exponentiation of their normalized compact generators.
 The trace-zero matrix classification applies to these rotations
 on the actual orthogonal compact subgroup and gives both
-assertions and every quarter-turn identity. $\square$
+assertions and every quarter-turn identity. $`\square`$
 
 **Proposition.** Both spherical petite assertions hold on the
 compact fixed subgroup of the connected symplectic reference
@@ -704,21 +702,21 @@ The compact rotation matrix values are the exponentials of
 their normalized Lie generators. Applying the symplectic
 compact comparison with the identity as source projection
 gives the two spherical assertions and transports the
-representatives of all root reflections. $\square$
+representatives of all root reflections. $`\square`$
 
-**Corollary.** Let $Z$ be an abelian central factor with
-trivial compact subgroup. In $Z\times G$, take the Cartan
-$Z\times A$, the compact group $\{1\}\times K$, and each
-rotation $t\mapsto(1,\gamma_\alpha(t))$. Then the spherical
-petite classification is equivalent to that for $A,K$ in $G$.
+**Corollary.** Let $`Z`$ be an abelian central factor with
+trivial compact subgroup. In $`Z\times G`$, take the Cartan
+$`Z\times A`$, the compact group $`\lbrace1\rbrace\times K`$, and each
+rotation $`t\mapsto(1,\gamma_\alpha(t))`$. Then the spherical
+petite classification is equivalent to that for $`A,K`$ in $`G`$.
 The Weyl comparison projects each prescribed representative
 to the original representative.
 
 **Proof.** Projection is a central homomorphism and its compact
 restriction is a diffeomorphism for the transported compact charts.
-The Cartan of the product is the inverse image of $A$. Projection
+The Cartan of the product is the inverse image of $`A`$. Projection
 takes each rotation and its tangent to the prescribed rotation and
-tangent in $K$. The comparison along a central image gives the
-assertion and identifies the representative classes. $\square$
+tangent in $`K`$. The comparison along a central image gives the
+assertion and identifies the representative classes. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/12_classical_petite_types/reductive_split_cartan_product.md) includes supplementary proofs for this entry.

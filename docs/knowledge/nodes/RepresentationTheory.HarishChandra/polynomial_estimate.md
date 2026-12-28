@@ -22,4 +22,4 @@ verification:
 
 # A bound on a polynomial from bounds on monomials
 
-**Definition.** For a set $S$ in a complex algebra, $f$ satisfies the polynomial estimate with degree $d$ and constant $C$ if, for every seminorm $q$ on the algebra and every $t\ge0$ bounding $q$ on products of at most $d$ elements of $S$, one has $q(f)\le Ct$. The empty product is included.
+**Definition.** For a set $`S`$ in a complex algebra, $`f`$ satisfies the polynomial estimate with degree $`d`$ and constant $`C`$ if, for every seminorm $`q`$ on the algebra and every $`t\ge0`$ bounding $`q`$ on products of at most $`d`$ elements of $`S`$, one has $`q(f)\le Ct`$. The empty product is included.

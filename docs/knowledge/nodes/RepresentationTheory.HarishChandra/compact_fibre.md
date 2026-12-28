@@ -25,13 +25,13 @@ verification:
 # Irreducibility on the fibre and generation of compact sections
 
 **Proposition.** In a compact realization with irreducible inducing
-module $E$, let $W$ be a nonzero compact submodule stable under
-multiplication by all left $H$-invariant regular functions on $K$.
-Suppose its image by evaluation $q$ at the identity is stable
-under the infinitesimal Levi action. Then $W$ is the full space.
+module $`E`$, let $`W`$ be a nonzero compact submodule stable under
+multiplication by all left $`H`$-invariant regular functions on $`K`$.
+Suppose its image by evaluation $`q`$ at the identity is stable
+under the infinitesimal Levi action. Then $`W`$ is the full space.
 
-**Proof.** The image $qW$ is stable under $H$ by equivariance.
-It is nonzero by separation under translations, hence equals $E$
+**Proof.** The image $`qW`$ is stable under $`H`$ by equivariance.
+It is nonzero by separation under translations, hence equals $`E`$
 by irreducibility. Complete reducibility of the restricted compact
 action permits application of [[node:harish_chandra.compact_generation]].
-$\square$
+$`\square`$

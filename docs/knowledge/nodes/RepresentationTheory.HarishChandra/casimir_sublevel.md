@@ -22,9 +22,11 @@ verification:
 
 # The spectral subspaces of the compact Casimir
 
-**Definition.** For complex endomorphisms $Z_i$ and $C_Z=-\sum_iZ_i^2$ define the spectral subspace below $r\in\mathbb R$ by
+**Definition.** For complex endomorphisms $`Z_i`$ and $`C_Z=-\sum_iZ_i^2`$ define the spectral subspace below $`r\in\mathbb R`$ by
+
 $$
- V_{\le r}=\sum_{\lambda\in\mathbb R,\ \lambda\le r}
+ V_{\le r}=\sum_{\lambda\in\mathbb R,\space\lambda\le r}
            \ker(C_Z-\lambda I).
 $$
+
 No assumption of finite dimension of this subspace is made in the definition.

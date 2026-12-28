@@ -23,4 +23,4 @@ verification:
 
 # Multiplication and derivations on the coordinate algebra
 
-**Definition.** Put $T_{b,D}(f)=bf+Df$ for a derivation $D$ and an element $b$ of a commutative complex algebra. For a finite family of derivations $D_j$ and coefficients $c_j$ write $D_c=\sum_j c_j D_j$.
+**Definition.** Put $`T_{b,D}(f)=bf+Df`$ for a derivation $`D`$ and an element $`b`$ of a commutative complex algebra. For a finite family of derivations $`D_j`$ and coefficients $`c_j`$ write $`D_c=\sum_j c_j D_j`$.

@@ -28,52 +28,53 @@ verification:
 
 # Self-centralization from the original torus inclusion
 
-Let \(K\) be a Hausdorff finite-dimensional real Lie group with a smooth
+Let $`K`$ be a Hausdorff finite-dimensional real Lie group with a smooth
 homomorphism of finite kernel into the unit group of a complete normed
-real algebra. Let \(T\subseteq K\) be a connected abelian subgroup
-maximal among closed connected abelian subgroups. Give \(T\) a
+real algebra. Let $`T\subseteq K`$ be a connected abelian subgroup
+maximal among closed connected abelian subgroups. Give $`T`$ a
 finite-dimensional real Lie group structure whose topology is the
-subspace topology and for which the inclusion \(i:T\to K\) is smooth.
-Put \(\mathfrak k=\operatorname{Lie}(K)\), and write
-\(di_1:\operatorname{Lie}(T)\to\mathfrak k\) for the differential
+subspace topology and for which the inclusion $`i:T\to K`$ is smooth.
+Put $`\mathfrak k=\mathrm{Lie}(K)`$, and write
+$`di_1:\mathrm{Lie}(T)\to\mathfrak k`$ for the differential
 at the identity. Set
-\(\mathfrak t=\operatorname{im}(di_1)\subseteq\mathfrak k\).
+$`\mathfrak t=\mathrm{im}(di_1)\subseteq\mathfrak k`$.
 
-**Proposition.** Every \(X\in\mathfrak k\) which centralizes
-\(\mathfrak t\) belongs to \(\mathfrak t\).
+**Proposition.** Every $`X\in\mathfrak k`$ which centralizes
+$`\mathfrak t`$ belongs to $`\mathfrak t`$.
 
 **Proof.** Connected generation by exponentials and the adjoint
-exponential identity show that \(\operatorname{Ad}(t)X=X\) for
-every \(t\in T\). Indeed, \([Y,X]=0\) for
-\(Y\in\mathfrak t\), so \(\operatorname{Ad}(\exp Y)X=X\), and
+exponential identity show that $`\mathrm{Ad}(t)X=X`$ for
+every $`t\in T`$. Indeed, $`[Y,X]=0`$ for
+$`Y\in\mathfrak t`$, so $`\mathrm{Ad}(\exp Y)X=X`$, and
 the original torus inclusion carries its exponentials to these
 ambient exponentials. Naturality of exponentiation now shows that
-the one-parameter subgroup \(s\mapsto\exp(sX)\) centralizes \(T\).
-The maximality proposition puts this entire curve in \(T\).
+the one-parameter subgroup $`s\mapsto\exp(sX)`$ centralizes $`T`$.
+The maximality proposition puts this entire curve in $`T`$.
 
 The subgroup-valued curve is continuous in the original subgroup
 topology. The inclusion differential is injective, and smooth
 cancellation for this actual inclusion makes the curve smooth at
-zero. Differentiating its composite with \(i\) gives
-\(X=di_1(Y)\) for its original torus tangent \(Y\). Thus
-\(X\in\mathfrak t\). \(\square\)
+zero. Differentiating its composite with $`i`$ gives
+$`X=di_1(Y)`$ for its original torus tangent $`Y`$. Thus
+$`X\in\mathfrak t`$. $`\square`$
 
 **Corollary (The fundamental-Cartan hypothesis).** Let
-\(\mathfrak g\) be real semisimple with involution \(\theta\),
-and let \(d:\mathfrak k\to\mathfrak g\) be an injective Lie
-homomorphism onto \(\mathfrak g^\theta\). Let \(\mathfrak b\)
-be a Cartan such that \(d^{-1}\mathfrak b=\mathfrak t\).
-Then, for every \(x\in\mathfrak g^\theta\),
-\[
+$`\mathfrak g`$ be real semisimple with involution $`\theta`$,
+and let $`d:\mathfrak k\to\mathfrak g`$ be an injective Lie
+homomorphism onto $`\mathfrak g^\theta`$. Let $`\mathfrak b`$
+be a Cartan such that $`d^{-1}\mathfrak b=\mathfrak t`$.
+Then, for every $`x\in\mathfrak g^\theta`$,
+
+$$
 [x,\mathfrak b\cap\mathfrak g^\theta]=0
 \quad\Longleftrightarrow\quad x\in\mathfrak b.
-\]
+$$
 
-**Proof.** Lift \(x\) through \(d\). Injectivity and bracket
+**Proof.** Lift $`x`$ through $`d`$. Injectivity and bracket
 preservation show that its lift centralizes the original torus
 differential image. The proposition puts that lift in
-\(\mathfrak t=d^{-1}\mathfrak b\), proving the forward implication.
+$`\mathfrak t=d^{-1}\mathfrak b`$, proving the forward implication.
 The reverse implication follows from commutativity of a Cartan in
-a real semisimple Lie algebra. \(\square\)
+a real semisimple Lie algebra. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/MaximalTorusLieCentralizer.lean#L134) includes supplementary proofs for this entry.

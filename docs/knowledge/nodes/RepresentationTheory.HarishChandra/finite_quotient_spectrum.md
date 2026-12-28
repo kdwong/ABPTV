@@ -23,6 +23,6 @@ verification:
 
 # Polynomial and ordinary spectrum on a finite dimensional quotient
 
-**Lemma.** Let $A$ be an endomorphism of a complex vector space $V$, preserving a subspace $U$ of finite codimension. Some nonzero polynomial $p$ satisfies $p(A)V\subset U$. The set of numbers $\mu$ for which there is a nonzero $f\in V^*$ with $f(U)=0$ and $fA=\mu f$ is finite.
+**Lemma.** Let $`A`$ be an endomorphism of a complex vector space $`V`$, preserving a subspace $`U`$ of finite codimension. Some nonzero polynomial $`p`$ satisfies $`p(A)V\subset U`$. The set of numbers $`\mu`$ for which there is a nonzero $`f\in V^*`$ with $`f(U)=0`$ and $`fA=\mu f`$ is finite.
 
-**Proof.** Use the characteristic polynomial of the induced map on $V/U$. By Cayley–Hamilton it annihilates the quotient. A functional as in the statement gives $0=f p(A)=p(\mu) f$, whence $p(\mu)=0$. $\square$
+**Proof.** Use the characteristic polynomial of the induced map on $`V/U`$. By Cayley–Hamilton it annihilates the quotient. A functional as in the statement gives $`0=f p(A)=p(\mu) f`$, whence $`p(\mu)=0`$. $`\square`$

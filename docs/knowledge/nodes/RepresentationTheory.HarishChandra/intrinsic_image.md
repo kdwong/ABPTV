@@ -27,23 +27,25 @@ verification:
 # The intrinsic simple quotient and opposite socle
 
 **Theorem.** Every simultaneous submodule of a Harish-Chandra module
-is Harish-Chandra. Let $X,Y$ be algebraic pair modules with $Y$
+is Harish-Chandra. Let $`X,Y`$ be algebraic pair modules with $`Y`$
 Harish-Chandra and monoform. Suppose
-$\operatorname{Hom}(C,Y)=0$ for every proper submodule $C$ of $X$.
-Then for each nonzero homomorphism $T:X\to Y$ one has
+$`\mathrm{Hom}(C,Y)=0`$ for every proper submodule $`C`$ of $`X`$.
+Then for each nonzero homomorphism $`T:X\to Y`$ one has
+
 $$
- \ker T=\operatorname{rad}X,\qquad \operatorname{im}T=\operatorname{soc}Y.
+ \ker T=\mathrm{rad}X,\qquad \mathrm{im}T=\mathrm{soc}Y.
 $$
-The head and the opposite socle are irreducible, and $T$ induces the
+
+The head and the opposite socle are irreducible, and $`T`$ induces the
 unique isomorphism of the two compatible with the given projection and
-inclusion. Every homomorphism $X\to Y$ has the form $cT$ for a unique
-$c\in\mathbb C$.
+inclusion. Every homomorphism $`X\to Y`$ has the form $`cT`$ for a unique
+$`c\in\mathbb C`$.
 
 **Proof.** The first assertion follows from closure under subobjects.
-Vanishing implies that the kernel of $T$ is the greatest proper
+Vanishing implies that the kernel of $`T`$ is the greatest proper
 submodule and that the simple image is a quotient of no proper
 submodule. By monoformness that image is least nonzero. Apply the
 two extremal identifications and the head isomorphism. Finally the
 image is Harish-Chandra by the first assertion. Scalar uniqueness
 follows from Schur's lemma and multiplicity one as in the scalar
-comparison for a long operator. $\square$
+comparison for a long operator. $`\square`$

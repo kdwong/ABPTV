@@ -22,11 +22,12 @@ verification:
 
 # Central projections onto finite sums of compact types
 
-**Theorem.** Let $K$ be reductive and let $V$ be a rational
-$K$-module of finite multiplicities. For any $v,w\in V$ there are a
-finite dimensional $K$-submodule $U\subseteq V$ containing $v,w$ and
-a $K$-equivariant retraction $p\colon V\to U$ such that for inclusion
-$j\colon U\to V$ and every $T\in\operatorname{End}_K(V)$,
+**Theorem.** Let $`K`$ be reductive and let $`V`$ be a rational
+$`K`$-module of finite multiplicities. For any $`v,w\in V`$ there are a
+finite dimensional $`K`$-submodule $`U\subseteq V`$ containing $`v,w`$ and
+a $`K`$-equivariant retraction $`p\colon V\to U`$ such that for inclusion
+$`j\colon U\to V`$ and every $`T\in\mathrm{End}_K(V)`$,
+
 $$
               Tjp=jpT.
 $$
@@ -37,4 +38,4 @@ collection of components contains the supports of both vectors.
 Each component has finite dimension. Project onto the sum of the
 chosen components along the sum of the others. Every endomorphism
 preserves each isotypic component, so commutes with this projection.
-$\square$
+$`\square`$

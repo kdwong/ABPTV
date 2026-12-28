@@ -25,13 +25,13 @@ verification:
 
 # Bounds on the roots of the ordinary annihilator
 
-**Proposition.** Let $X$ be a Harish-Chandra module
-with uniform ordinary exponent bounds $b,c$ and integral
-Iwasawa grading $H$. There exists a nonzero polynomial $p$
-annihilating $X/\mathfrak u X$ such that every root $z$
-satisfies $b\le\operatorname{Re}z\le c$.
+**Proposition.** Let $`X`$ be a Harish-Chandra module
+with uniform ordinary exponent bounds $`b,c`$ and integral
+Iwasawa grading $`H`$. There exists a nonzero polynomial $`p`$
+annihilating $`X/\mathfrak u X`$ such that every root $`z`$
+satisfies $`b\le\mathrm{Re}z\le c`$.
 
 **Proof.** Osborne's lemma implies finite dimensionality
-of the quotient. The grading preserves $\mathfrak u X$.
+of the quotient. The grading preserves $`\mathfrak u X`$.
 Apply the minimal annihilator lemma and use the bounds on
-ordinary eigenforms with the submodule $X$ itself. $\square$
+ordinary eigenforms with the submodule $`X`$ itself. $`\square`$

@@ -25,6 +25,6 @@ verification:
 
 # Infinitesimal covariance of induction on compact sections
 
-**Proposition.** Let $r,q$ be the compact evaluations of two normalized inductions with the same outer parabolic and character. Let $B,F$ intertwine the outer and inner compact actions respectively and satisfy $qB=Fr$. Whenever $F$ intertwines the inducing infinitesimal actions, $B$ intertwines the outer infinitesimal actions. The evaluation $r$ is onto for every inducing pair module.
+**Proposition.** Let $`r,q`$ be the compact evaluations of two normalized inductions with the same outer parabolic and character. Let $`B,F`$ intertwine the outer and inner compact actions respectively and satisfy $`qB=Fr`$. Whenever $`F`$ intertwines the inducing infinitesimal actions, $`B`$ intertwines the outer infinitesimal actions. The evaluation $`r`$ is onto for every inducing pair module.
 
-**Proof.** The identity $qB=Fr$ implies the parabolic covariance of $qB$ by the identical twists. Thus Frobenius reciprocity gives a simultaneous intertwiner with the same evaluation. The two operators agree by separation by translates. Surjectivity follows from the existence of compact sections with prescribed value at the identity. $\square$
+**Proof.** The identity $`qB=Fr`$ implies the parabolic covariance of $`qB`$ by the identical twists. Thus Frobenius reciprocity gives a simultaneous intertwiner with the same evaluation. The two operators agree by separation by translates. Surjectivity follows from the existence of compact sections with prescribed value at the identity. $`\square`$

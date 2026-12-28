@@ -9,28 +9,30 @@ used in its proof.
 
 ## Mathematical statements and their scope
 
-Let \(G\) be the original real-point group of a real affine algebraic group,
+Let $`G`$ be the original real-point group of a real affine algebraic group,
 with its regular-function topology and a prescribed compatible
 finite-dimensional real Lie structure without boundary. Let
-\(\lambda:\mathbb G_{m,\mathbb R}\to\mathbf G\) be an original algebraic
-cocharacter. Let \(\varphi:\mathfrak{sl}_2(\mathbb R)\to\operatorname{Lie}(G)\)
-be a Lie algebra homomorphism, and let \(\Phi:\mathrm{SL}_2(\mathbb R)\to G\)
-be smooth with full actual differential \(\varphi\). The comparison proves
-\[
+$`\lambda:\mathbb G_{m,\mathbb R}\to\mathbf G`$ be an original algebraic
+cocharacter. Let $`\varphi:\mathfrak{sl}_2(\mathbb R)\to\mathrm{Lie}(G)`$
+be a Lie algebra homomorphism, and let $`\Phi:\mathrm{SL}_2(\mathbb R)\to G`$
+be smooth with full actual differential $`\varphi`$. The comparison proves
+
+$$
 d(\lambda_{\mathbb R})_1(1)=\varphi(H)
 \quad\Longrightarrow\quad
 \Phi\begin{pmatrix}x&0\\0&x^{-1}\end{pmatrix}=\lambda_{\mathbb R}(x)
 \quad(x\in\mathbb R^\times).
-\]
-The conclusion includes every negative real parameter and \(x=-1\).
-Neither algebraicity of \(\Phi\) nor a value at minus one is assumed.
+$$
+
+The conclusion includes every negative real parameter and $`x=-1`$.
+Neither algebraicity of $`\Phi`$ nor a value at minus one is assumed.
 
 If the original cocharacter factors through the original torus subgroup
-scheme, whose point subgroup is the stated \(A=B\cap\theta(B)\), and
-\(\varphi\) intertwines negative transpose with the actual Cartan
-differential, then \(\Phi(-I)\in M=A\cap G^\theta\). The actual covering
+scheme, whose point subgroup is the stated $`A=B\cap\theta(B)`$, and
+$`\varphi`$ intertwines negative transpose with the actual Cartan
+differential, then $`\Phi(-I)\in M=A\cap G^\theta`$. The actual covering
 rotation and every normalized compact curve have their prescribed
-endpoints in the original covering preimage of \(M\). Membership in this
+endpoints in the original covering preimage of $`M`$. Membership in this
 subgroup is a conclusion, not a hypothesis.
 
 These are conditional assertions. They do not identify the original
@@ -57,7 +59,7 @@ auxiliary justifications, without separate ABPTV theorem numbers.
 3. Uniqueness of smooth one-parameter subgroups proves equality at every
    positive parameter.
 4. A faithful algebraic representation is constructed from the original
-   algebraic group. The represented value of \(\Phi(-I)\) is the proved
+   algebraic group. The represented value of $`\Phi(-I)`$ is the proved
    imaginary diagonal exponential. The same formula for the actual
    algebraic cocharacter is supplied by
    `tori.cocharacter_neg_one_exponential`. The smooth representation

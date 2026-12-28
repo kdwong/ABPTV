@@ -25,21 +25,23 @@ verification:
 
 # Lie brackets and the actual finite-dimensional representation differential
 
-Let \(K\) be a finite-dimensional real Lie group and let \(\rho\) be a
+Let $`K`$ be a finite-dimensional real Lie group and let $`\rho`$ be a
 smooth representation on a finite-dimensional complex vector space
-\(V\). Write \(d\rho\) for the
+$`V`$. Write $`d\rho`$ for the
 [[node:unitary_shimura.compact_representation_differential|actual orbit differential]].
-The Lie bracket on \(\operatorname{End}_{\mathbb C}(V)\) is the commutator
-\([S,T]=S\circ T-T\circ S\).
+The Lie bracket on $`\mathrm{End}_{\mathbb C}(V)`$ is the commutator
+$`[S,T]=S\circ T-T\circ S`$.
 
-**Proposition.** For all \(X,Y\in\operatorname{Lie}(K)\),
-\[
+**Proposition.** For all $`X,Y\in\mathrm{Lie}(K)`$,
+
+$$
 d\rho([X,Y])=[d\rho(X),d\rho(Y)].
-\]
-The complex-linear extension of \(d\rho\) also preserves the Lie
-bracket on \(\mathbb C\otimes_{\mathbb R}\operatorname{Lie}(K)\).
+$$
 
-**Proof.** Choose a complex basis of \(V\). The given representation
+The complex-linear extension of $`d\rho`$ also preserves the Lie
+bracket on $`\mathbb C\otimes_{\mathbb R}\mathrm{Lie}(K)`$.
+
+**Proof.** Choose a complex basis of $`V`$. The given representation
 then determines a homomorphism to the group of invertible complex
 endomorphisms of its coordinate space. Each matrix entry is a coordinate
 of the orbit map of a basis vector, so this homomorphism is smooth.
@@ -50,6 +52,6 @@ identifies this differential, evaluated on a vector, with the original
 orbit differential. Transport the bracket identity through the chosen
 linear isomorphism. For the complex-linear extension, the same identity
 on pure tensors follows from
-\([a\otimes X,b\otimes Y]=ab\otimes[X,Y]\) and complex bilinearity of
+$`[a\otimes X,b\otimes Y]=ab\otimes[X,Y]`$ and complex bilinearity of
 the commutator. Additivity extends it to arbitrary tensors. This proves
-the assertion. \(\square\)
+the assertion. $`\square`$

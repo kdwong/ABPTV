@@ -23,11 +23,11 @@ verification:
 
 # Existence of all finite tensor powers
 
-**Theorem.** Every finite-dimensional algebraic pair module $V$
-admits a diagonal tensor power of every degree $n\ge0$ with the
+**Theorem.** Every finite-dimensional algebraic pair module $`V`$
+admits a diagonal tensor power of every degree $`n\ge0`$ with the
 universal property for scalar multilinear forms.
 
 **Proof.** The empty tensor gives degree zero by
 [[node:harish_chandra.tensor_power_zero]]. Adjoin one factor
 at a time using [[node:harish_chandra.tensor_power_succ]].
-Induction gives the assertion for every $n$. $\square$
+Induction gives the assertion for every $`n`$. $`\square`$

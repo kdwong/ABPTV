@@ -30,30 +30,33 @@ tags:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Conjecture 1.3](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 703, and [Conjecture 7.1](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 723. This entry records the conjectural correspondence in the paper. Its conjectural status is retained; the separate classical injection and symplectic equivalence are the proved results stated by ABPTV.
 
-Let \(G\), its connected double cover \(\widetilde G\), the associated
-linear group \(G^\sharp\), the parameter isomorphism \(D^t\), and the
+Let $`G`$, its connected double cover $`\widetilde G`$, the associated
+linear group $`G^\sharp`$, the parameter isomorphism $`D^t`$, and the
 distinguished representations be as in the cited definitions.
-Fix a genuine pseudospherical \(\widetilde M\)-representation
-\(\widetilde\delta\), and a pseudospherical character \(\delta^\sharp\)
-of \(M^\sharp\). Define
-\[
-\begin{aligned}
-\operatorname{CS}(\widetilde\delta,\widetilde G)
-&=\{\nu\in\mathfrak a^*_{\mathbb C}:
-J_{\widetilde G}(\widetilde\delta,\nu)\text{ is unitarizable}\},\\
-\operatorname{CS}(\delta^\sharp,G^\sharp)
-&=\{\eta\in(\mathfrak a^\sharp)^*_{\mathbb C}:
-J_{G^\sharp}(\delta^\sharp,\eta)\text{ is unitarizable}\}.
-\end{aligned}
-\]
+Fix a genuine pseudospherical $`\widetilde M`$-representation
+$`\widetilde\delta`$, and a pseudospherical character $`\delta^\sharp`$
+of $`M^\sharp`$. Define
 
-**Conjecture (ABPTV, Conjectures 1.3 and 7.1).** For every \(\nu\),
-\[
+$$
+\begin{aligned}
+\mathrm{CS}(\widetilde\delta,\widetilde G)
+&=\lbrace\nu\in\mathfrak a^*_{\mathbb C}:
+J_{\widetilde G}(\widetilde\delta,\nu)\text{ is unitarizable}\rbrace,\\
+\mathrm{CS}(\delta^\sharp,G^\sharp)
+&=\lbrace\eta\in(\mathfrak a^\sharp)^*_{\mathbb C}:
+J_{G^\sharp}(\delta^\sharp,\eta)\text{ is unitarizable}\rbrace.
+\end{aligned}
+$$
+
+**Conjecture (ABPTV, Conjectures 1.3 and 7.1).** For every $`\nu`$,
+
+$$
 J_{\widetilde G}(\widetilde\delta,\nu)\text{ is unitarizable}
 \quad\Longleftrightarrow\quad
 J_{G^\sharp}(\delta^\sharp,D^t\nu)\text{ is unitarizable}.
-\]
-Equivalently, \(D^t\) restricts to a bijection of the two complementary
+$$
+
+Equivalently, $`D^t`$ restricts to a bijection of the two complementary
 series sets.
 
 The [[node:unitary_shimura.complementary_series_of_constituents|set formulation]]
@@ -74,7 +77,7 @@ be supplied to identify the two families in the conjecture.
 forward implication for classical groups.
 [[node:unitary_shimura.theta_unitarity_equivalence|Theorems 1.5 and 14.2]]
 establish the two implications for the specified metaplectic representations
-containing \(\det^{1/2}\).
+containing $`\det^{1/2}`$.
 Neither assertion is a proof of the displayed conjecture for arbitrary
 split simple groups. The present statement records the status of the
 assertions in ABPTV; it does not assert that no subsequent work exists.

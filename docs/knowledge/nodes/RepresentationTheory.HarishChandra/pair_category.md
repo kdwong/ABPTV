@@ -38,41 +38,44 @@ verification:
 
 # The abelian category of algebraic pair modules
 
-**Definition.** Fix a Harish-Chandra pair \(P=(\mathfrak g,K)\) with structure maps
-\(\iota:\operatorname{Lie}(K)\to\mathfrak g\) and \(\operatorname{Ad}\). An object of
-\(\mathcal M(P)\) is a complex vector space \(V\) with a rational \(K\)-action
-\(\rho_V\) and a complex Lie action \(\sigma_V\) satisfying
-\[
- \rho_V(k)\sigma_V(X)=\sigma_V(\operatorname{Ad}(k)X)\rho_V(k),
+**Definition.** Fix a Harish-Chandra pair $`P=(\mathfrak g,K)`$ with structure maps
+$`\iota:\mathrm{Lie}(K)\to\mathfrak g`$ and $`\mathrm{Ad}`$. An object of
+$`\mathcal M(P)`$ is a complex vector space $`V`$ with a rational $`K`$-action
+$`\rho_V`$ and a complex Lie action $`\sigma_V`$ satisfying
+
+$$
+ \rho_V(k)\sigma_V(X)=\sigma_V(\mathrm{Ad}(k)X)\rho_V(k),
  \qquad d\rho_V(Y)=\sigma_V(\iota Y)
-\]
-for all \(k\in K\), \(X\in\mathfrak g\) and \(Y\in\operatorname{Lie}(K)\).
-For the corresponding coaction \(\delta_V\), the differential is
-\(d\rho_V(Y)=(1\otimes Y)\delta_V\), where \(Y\) acts as a derivation at the counit.
-A morphism \(V\to W\) is a complex linear map intertwining both actions.
+$$
+
+for all $`k\in K`$, $`X\in\mathfrak g`$ and $`Y\in\mathrm{Lie}(K)`$.
+For the corresponding coaction $`\delta_V`$, the differential is
+$`d\rho_V(Y)=(1\otimes Y)\delta_V`$, where $`Y`$ acts as a derivation at the counit.
+A morphism $`V\to W`$ is a complex linear map intertwining both actions.
 
 **Proposition.** The morphisms form complex vector spaces, and composition is bilinear.
-Each morphism intertwines the induced actions of \(U(\mathfrak g)\). If
-\(\widetilde\sigma_V\) denotes the extension of \(\sigma_V\), then
-\[
+Each morphism intertwines the induced actions of $`U(\mathfrak g)`$. If
+$`\widetilde\sigma_V`$ denotes the extension of $`\sigma_V`$, then
+
+$$
  \rho_V(k)\widetilde\sigma_V(u)
-   =\widetilde\sigma_V(U(\operatorname{Ad}(k))(u))\rho_V(k)
+   =\widetilde\sigma_V(U(\mathrm{Ad}(k))(u))\rho_V(k)
  \quad (u\in U(\mathfrak g)).
-\]
+$$
 
 **Proof.** The intertwining conditions are linear and preserved by composition.
 Equivalently, the maps intertwine the representations of the free monoid on the disjoint
-union \(K\sqcup\mathfrak g\), since the condition on a product follows from the conditions
-on its factors. The Lie action extends by the universal property of \(U(\mathfrak g)\).
+union $`K\sqcup\mathfrak g`$, since the condition on a product follows from the conditions
+on its factors. The Lie action extends by the universal property of $`U(\mathfrak g)`$.
 For any two actions of this algebra, the elements whose actions are intertwined by
 a specified linear map form a unital subalgebra. It is the whole algebra if it contains
-the image of \(\mathfrak g\). Apply this first to a morphism and then to \(\rho_V(k)\)
-with the target action composed with \(U(\operatorname{Ad}(k))\). \(\square\)
+the image of $`\mathfrak g`$. Apply this first to a morphism and then to $`\rho_V(k)`$
+with the target action composed with $`U(\mathrm{Ad}(k))`$. $`\square`$
 
-**Theorem.** The category \(\mathcal M(P)\) is abelian. A submodule is a complex
+**Theorem.** The category $`\mathcal M(P)`$ is abelian. A submodule is a complex
 subspace stable under both actions. Submodules and their quotients carry the induced
-actions. For a morphism \(f:V\to W\), the kernel is \(\ker f\) with its inclusion
-and the cokernel is \(W/f(V)\) with its projection. Arbitrary small direct sums
+actions. For a morphism $`f:V\to W`$, the kernel is $`\ker f`$ with its inclusion
+and the cokernel is $`W/f(V)`$ with its projection. Arbitrary small direct sums
 exist, with the actions on each summand.
 
 **Proof.** Restriction to a stable subspace and passage to the quotient preserve
@@ -83,13 +86,13 @@ induced differential in each case. Covariance follows by restriction or passage
 to the quotient. Conversely, the image of an injective morphism is stable under
 both actions.
 
-The nullspace and image of \(f\) are stable. The universal factorizations through
-the nullspace and through the projection onto \(W/f(V)\) respect both actions by
+The nullspace and image of $`f`$ are stable. The universal factorizations through
+the nullspace and through the projection onto $`W/f(V)`$ respect both actions by
 injectivity of the inclusion and surjectivity of the projection. The canonical
-linear isomorphism \(V/\ker f\to f(V)\) intertwines both actions, as does its inverse.
+linear isomorphism $`V/\ker f\to f(V)`$ intertwines both actions, as does its inverse.
 
 On a direct sum each vector has finite support, so its orbit spans a finite-dimensional
 space and its coefficients are finite sums of regular functions. Both compatibility
 identities follow on each summand. The linear map induced by a family of morphisms out
 of the summands is a morphism, proving the coproduct property. In particular finite
-biproducts exist, completing the proof of the abelian category assertion. \(\square\)
+biproducts exist, completing the proof of the abelian category assertion. $`\square`$

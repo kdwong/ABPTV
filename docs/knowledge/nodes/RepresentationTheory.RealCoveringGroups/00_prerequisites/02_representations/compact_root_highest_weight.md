@@ -21,46 +21,50 @@ verification:
 
 # Actual highest weights for the compact root decomposition
 
-Let \(K\) be a connected finite-dimensional real Lie group and let
-\(\rho\) be a smooth irreducible finite-dimensional complex
-representation of \(K\) on \(V\). Let \(\mathfrak g\) be real
-semisimple with Cartan involution \(\theta\). Suppose that
-\(d:\operatorname{Lie}(K)\to\mathfrak g\) is an injective Lie
-homomorphism with image \(\mathfrak g^\theta\). Let
-\(\mathfrak b\subseteq\mathfrak g\) be a real Cartan subalgebra
-such that \(\mathfrak b\cap\mathfrak g^\theta\) is self-centralizing
-in \(\mathfrak g^\theta\), and put
-\[
+Let $`K`$ be a connected finite-dimensional real Lie group and let
+$`\rho`$ be a smooth irreducible finite-dimensional complex
+representation of $`K`$ on $`V`$. Let $`\mathfrak g`$ be real
+semisimple with Cartan involution $`\theta`$. Suppose that
+$`d:\mathrm{Lie}(K)\to\mathfrak g`$ is an injective Lie
+homomorphism with image $`\mathfrak g^\theta`$. Let
+$`\mathfrak b\subseteq\mathfrak g`$ be a real Cartan subalgebra
+such that $`\mathfrak b\cap\mathfrak g^\theta`$ is self-centralizing
+in $`\mathfrak g^\theta`$, and put
+
+$$
 \mathfrak a=(d^{-1}\mathfrak b)_{\mathbb C}.
-\]
-Suppose that \(H_0\in\mathfrak a\) satisfies
-\(\operatorname{Re}\alpha(H_0)\ne0\) for every nonzero
-complex-linear functional \(\alpha\) having nonzero adjoint root space.
+$$
+
+Suppose that $`H_0\in\mathfrak a`$ satisfies
+$`\mathrm{Re}\alpha(H_0)\ne0`$ for every nonzero
+complex-linear functional $`\alpha`$ having nonzero adjoint root space.
 Define the set of genuine positive roots by
-\[
-\Delta^+(H_0)=\{\alpha\in\mathfrak a^*:
+
+$$
+\Delta^+(H_0)=\lbrace\alpha\in\mathfrak a^*:
 \mathfrak k_{\mathbb C,\alpha}\ne0,
-\ \operatorname{Re}\alpha(H_0)>0\},
-\qquad \mathfrak k=\operatorname{Lie}(K).
-\]
+\space\mathrm{Re}\alpha(H_0)>0\rbrace,
+\qquad \mathfrak k=\mathrm{Lie}(K).
+$$
 
-**Proposition.** For the actual complexified differential of \(\rho\),
-there exist \(\lambda\in\mathfrak a^*\) and a nonzero ordinary weight
-vector \(v\in V_\lambda\) annihilated by the positive root subalgebra.
-For every ordinary weight \(\xi\) of this same representation,
-\[
+**Proposition.** For the actual complexified differential of $`\rho`$,
+there exist $`\lambda\in\mathfrak a^*`$ and a nonzero ordinary weight
+vector $`v\in V_\lambda`$ annihilated by the positive root subalgebra.
+For every ordinary weight $`\xi`$ of this same representation,
+
+$$
 \lambda-\xi\in\sum_{\alpha\in\Delta^+(H_0)}\mathbb Z_{\geq0}\alpha.
-\]
+$$
 
-**Proof.** The fixed-Cartan theorem makes \(\mathfrak a\) a Cartan,
+**Proof.** The fixed-Cartan theorem makes $`\mathfrak a`$ a Cartan,
 and the original differentiated representation is irreducible.
 The ordinary root-space theorem and the opposite-root theorem apply to
-the same injective map \(d\). Regularity gives the constructed
+the same injective map $`d`$. Regularity gives the constructed
 triangular sums. Every negative root space is the space of the negative
-of a member of \(\Delta^+(H_0)\), and is an ordinary weight space.
+of a member of $`\Delta^+(H_0)`$, and is an ordinary weight space.
 The established highest-vector existence and lowering theorems now give
 the claimed vector and weight differences. The positive-root set in
 the conclusion contains only functionals with nonzero original root
-space. \(\square\)
+space. $`\square`$
 
 The [earlier edition](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CompactRootHighestWeight.lean#L73) contains the formal proof of this independent result.

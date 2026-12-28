@@ -24,6 +24,6 @@ verification:
 
 # Local finiteness for a commuting endomorphism
 
-**Lemma.** Let $A,B$ commute. Suppose $\ker p(A)$ is finite dimensional for every nonzero polynomial $p$. Every $A$-finite vector is then $B$-finite. If the same hypothesis holds with $A$ replaced by $B$, the two locally finite parts coincide.
+**Lemma.** Let $`A,B`$ commute. Suppose $`\ker p(A)`$ is finite dimensional for every nonzero polynomial $`p`$. Every $`A`$-finite vector is then $`B`$-finite. If the same hypothesis holds with $`A`$ replaced by $`B`$, the two locally finite parts coincide.
 
-**Proof.** A vector killed by $p(A)$ belongs to a finite dimensional $B$-stable subspace, since $B$ commutes with $p(A)$. The characteristic polynomial of the restriction of $B$ to that subspace annihilates the vector. Interchange $A,B$ for the second assertion. $\square$
+**Proof.** A vector killed by $`p(A)`$ belongs to a finite dimensional $`B`$-stable subspace, since $`B`$ commutes with $`p(A)`$. The characteristic polynomial of the restriction of $`B`$ to that subspace annihilates the vector. Interchange $`A,B`$ for the second assertion. $`\square`$

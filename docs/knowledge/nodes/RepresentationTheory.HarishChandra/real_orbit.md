@@ -22,12 +22,12 @@ verification:
 
 # Differentiation of a real coefficient on a compact orbit
 
-**Lemma.** Write $y(k)=\operatorname{Ad}(k^{-1})a$ on the compact
-real form. Suppose that $q$ is a complex linear form with $q(y(k))$
-real for every $k$. For every compact tangent basis vector $Z_j$,
-$q([Z_j,y(k)])$ is real.
+**Lemma.** Write $`y(k)=\mathrm{Ad}(k^{-1})a`$ on the compact
+real form. Suppose that $`q`$ is a complex linear form with $`q(y(k))`$
+real for every $`k`$. For every compact tangent basis vector $`Z_j`$,
+$`q([Z_j,y(k)])`$ is real.
 
 **Proof.** Restrict the regular coefficient to the tangent curve at
-$k$ in direction $Z_j$. The imaginary part of this restriction
+$`k`$ in direction $`Z_j`$. The imaginary part of this restriction
 vanishes identically. Its derivative at zero is
-$-\operatorname{Im}q([Z_j,y(k)])$. $\square$
+$`-\mathrm{Im}q([Z_j,y(k)])`$. $`\square`$

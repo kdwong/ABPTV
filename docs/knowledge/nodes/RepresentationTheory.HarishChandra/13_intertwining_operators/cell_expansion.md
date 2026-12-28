@@ -25,6 +25,6 @@ verification:
 
 # The Bruhat expansion from localized tensors
 
-**Theorem.** Suppose $A$ preserves the kernel $U_0$ of evaluation. A cell filtration implies the Bruhat expansion by shifted Levi maps.
+**Theorem.** Suppose $`A`$ preserves the kernel $`U_0`$ of evaluation. A cell filtration implies the Bruhat expansion by shifted Levi maps.
 
-**Proof.** Enlarge each filtration space $F_i$ to $F_i+U_0^\perp$. This is stable under $-A^t$, and the initial space is $U_0^\perp$. Consider a cell term contributing to the next space. By the shift proposition its image on the torsion subspace either lies in the enlarged preceding space or occurs among the shifted Levi maps. Taking spans gives the required inclusion in every degree. $\square$
+**Proof.** Enlarge each filtration space $`F_i`$ to $`F_i+U_0^\perp`$. This is stable under $`-A^t`$, and the initial space is $`U_0^\perp`$. Consider a cell term contributing to the next space. By the shift proposition its image on the torsion subspace either lies in the enlarged preceding space or occurs among the shifted Levi maps. Taking spans gives the required inclusion in every degree. $`\square`$

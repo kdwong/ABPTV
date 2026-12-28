@@ -12,11 +12,11 @@ reflections, and multiplication is in the order of ABPTV (13.3).
 `WeylWordRegular` specifies the ordinary domain by requiring every
 denominator to be nonzero. The comparison proves equality of these domains.
 
-The retained-system specialization uses the prescribed map $2I$.
-The dual-system specialization uses the prescribed map $2\Gamma$ and its
+The retained-system specialization uses the prescribed map $`2I`$.
+The dual-system specialization uses the prescribed map $`2\Gamma`$ and its
 proved reflection identity. The existing root-length theorem identifies
-the multipliers with $2$ on long roots and $1$ on short roots outside type
-$G_2$. The type-$G_2$ case uses the retained system, as in Definition 6.1.
+the multipliers with $`2`$ on long roots and $`1`$ on short roots outside type
+$`G_2`$. The type-$`G_2`$ case uses the retained system, as in Definition 6.1.
 No equality of operators or additional Weyl-equivariance assertion is assumed
 in either specialized theorem.
 
@@ -24,7 +24,7 @@ The complex-parameter statements explicitly use the transpose of the complex
 scalar extension of the Cartan map. The rational statements extend every
 given complex Weyl representation to the fraction field of complex
 polynomials and use the universal Cartan parameter. The nonvanishing of all
-universal denominators is proved: their constant terms are $1$.
+universal denominators is proved: their constant terms are $`1`$.
 Finite-dimensionality and unitarity are unnecessary for this identity.
 
 ## Formal verification

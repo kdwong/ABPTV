@@ -32,13 +32,13 @@ tags:
 
 # Antipode of a Commutative Hopf Algebra Is Multiplicative
 
-Let $R$ be a commutative ring and $A$ a commutative Hopf algebra over $R$
-with antipode $S$.
+Let $`R`$ be a commutative ring and $`A`$ a commutative Hopf algebra over $`R`$
+with antipode $`S`$.
 
-**Corollary.** The antipode $S:A\to A$ is an $R$-algebra homomorphism.
+**Corollary.** The antipode $`S:A\to A`$ is an $`R`$-algebra homomorphism.
 
-**Proof.** The antipode is $R$-linear, and the antipode identity at $1$
-gives $S(1)=1$. By [[node:affine_group_schemes.antipode_anti_multiplicativity|anti-multiplicativity]]
-and commutativity, $S(ab)=S(b)S(a)=S(a)S(b)$ for all $a,b\in A$. $\square$
+**Proof.** The antipode is $`R`$-linear, and the antipode identity at $`1`$
+gives $`S(1)=1`$. By [[node:affine_group_schemes.antipode_anti_multiplicativity|anti-multiplicativity]]
+and commutativity, $`S(ab)=S(b)S(a)=S(a)S(b)`$ for all $`a,b\in A`$. $`\square`$
 
 For a separate treatment see [the earlier HopfObjectBridge construction](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/HopfObjectBridge.lean).

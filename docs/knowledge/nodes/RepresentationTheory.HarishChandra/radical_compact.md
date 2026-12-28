@@ -24,12 +24,12 @@ verification:
 
 # Equivariance of the jets for the compact Levi subgroup
 
-**Lemma.** If evaluation is nonzero then for each $n$ the
-formal evaluation $Q_n$ intertwines the compact Levi action.
+**Lemma.** If evaluation is nonzero then for each $`n`$ the
+formal evaluation $`Q_n`$ intertwines the compact Levi action.
 
-**Proof.** For each $h$ the adjoint action restricts to an
+**Proof.** For each $`h`$ the adjoint action restricts to an
 automorphism of the opposite radical. The two infinitesimal
 actions transform by that automorphism because they are compatible
 with the compact action. The initial evaluation is equivariant,
 so the compact equivariance lemma for formal coefficients applies.
-$\square$
+$`\square`$

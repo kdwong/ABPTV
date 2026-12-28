@@ -21,21 +21,21 @@ verification: {}
 
 # The original compact normalizer and the full reductive Cartan
 
-Let \(p:K\to G\) be the original smooth compact homomorphism whose
+Let $`p:K\to G`$ be the original smooth compact homomorphism whose
 differential has image the full fixed Lie algebra. Assume the original
 reductive algebra, split center and derived Cartan involution. Let
-\(\mathfrak b\) be the original fundamental Cartan, characterized by
+$`\mathfrak b`$ be the original fundamental Cartan, characterized by
 the self-centralizing fixed part, and put
-\(\mathfrak t=(dp)^{-1}(\mathfrak b)\).
+$`\mathfrak t=(dp)^{-1}(\mathfrak b)`$.
 
-**Theorem.** If \(k\in K\) normalizes \(\mathfrak t_{\mathbb C}\)
-under the original complexified adjoint action, then \(p(k)\) normalizes
-the whole original \(\mathfrak b\).
+**Theorem.** If $`k\in K`$ normalizes $`\mathfrak t_{\mathbb C}`$
+under the original complexified adjoint action, then $`p(k)`$ normalizes
+the whole original $`\mathfrak b`$.
 
 **Proof.** Normalization of the complexified real subspace implies
 normalization of its real part. The full fixed differential range and
-adjoint naturality show that \(\operatorname{Ad}(p(k))\) preserves
-\(\mathfrak b\cap\mathfrak k\). The original reductive Cartan is the
+adjoint naturality show that $`\mathrm{Ad}(p(k))`$ preserves
+$`\mathfrak b\cap\mathfrak k`$. The original reductive Cartan is the
 centralizer of this compact part, including the original central
 directions. Consequently the same adjoint action preserves
-\(\mathfrak b\). \(\square\)
+$`\mathfrak b`$. $`\square`$

@@ -22,6 +22,6 @@ verification:
 
 # Uniform density of the restricted coordinate algebra
 
-**Proposition.** Let $r:\mathcal A\to C(L,\mathbb C)$ be a homomorphism of unital complex algebras, where $L$ is compact Hausdorff. If its image is stable under complex conjugation and separates points, every continuous function on $L$ is uniformly approximable by $r(\mathcal A)$.
+**Proposition.** Let $`r:\mathcal A\to C(L,\mathbb C)`$ be a homomorphism of unital complex algebras, where $`L`$ is compact Hausdorff. If its image is stable under complex conjugation and separates points, every continuous function on $`L`$ is uniformly approximable by $`r(\mathcal A)`$.
 
-**Proof.** Apply the complex Stone–Weierstrass theorem to the image, viewed as a self-adjoint subalgebra of $C(L,\mathbb C)$. $\square$
+**Proof.** Apply the complex Stone–Weierstrass theorem to the image, viewed as a self-adjoint subalgebra of $`C(L,\mathbb C)`$. $`\square`$

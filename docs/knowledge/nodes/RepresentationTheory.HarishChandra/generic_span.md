@@ -24,11 +24,11 @@ verification:
 
 # Generic spanning in a polynomial family
 
-Let $V$ be a finite dimensional complex vector space. Let
-$A_i(z)$, for $i$ in an arbitrary set, be polynomial families
-of vectors in $V$.
+Let $`V`$ be a finite dimensional complex vector space. Let
+$`A_i(z)`$, for $`i`$ in an arbitrary set, be polynomial families
+of vectors in $`V`$.
 
-**Lemma.** If the vectors span $V$ at one point, they span $V$
+**Lemma.** If the vectors span $`V`$ at one point, they span $`V`$
 outside a finite subset of the line. Dually, if a family of forms
 has zero common kernel at one point, the same holds outside a
 finite set.
@@ -39,5 +39,5 @@ zero elsewhere. By elimination with pivots nonzero at the given
 point, each coordinate of the chosen solution is annihilated by a
 polynomial nonzero at that point. There are only finitely many
 zeros for these finitely many polynomials. Apply this assertion
-to evaluation on $A_i(z)$ in the dual of $V$ to obtain the first
-assertion. $\square$
+to evaluation on $`A_i(z)`$ in the dual of $`V`$ to obtain the first
+assertion. $`\square`$

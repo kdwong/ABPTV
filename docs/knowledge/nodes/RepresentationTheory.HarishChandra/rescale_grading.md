@@ -24,15 +24,16 @@ verification:
 
 # Positive rescaling and the value of the grading line
 
-**Lemma.** If $B,B'$ are opposite with grading $b$, they are
-opposite with grading $rb$ for every real $r>0$. If $\mu$ is a
-grading line for the Levi embedding $n$ and the grading $b$, then
+**Lemma.** If $`B,B'`$ are opposite with grading $`b`$, they are
+opposite with grading $`rb`$ for every real $`r>0`$. If $`\mu`$ is a
+grading line for the Levi embedding $`n`$ and the grading $`b`$, then
+
 $$
  \mu_t(X)=\mu_0(X)+t\kappa_{\mathfrak l}(nb,nX).
 $$
 
 **Proof.** Rescaling preserves centrality and compact fixedness and
-multiplies every grading eigenvalue by $r$, preserving both signs.
+multiplies every grading eigenvalue by $`r`$, preserving both signs.
 The second assertion follows from the affine equation, since a
-complex linear form on $\mathbb C$ is multiplication by its value
-at one. $\square$
+complex linear form on $`\mathbb C`$ is multiplication by its value
+at one. $`\square`$

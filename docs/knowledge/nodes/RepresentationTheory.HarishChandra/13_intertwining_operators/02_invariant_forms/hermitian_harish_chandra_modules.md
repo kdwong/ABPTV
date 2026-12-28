@@ -42,30 +42,32 @@ source:
 
 # Hermitian and unitarizable Harish-Chandra modules
 
-Fix a real form $\mathfrak g_0$ of the complex Lie algebra $\mathfrak g$
-and a compact real form $r:C\to K$ of the algebraic group. Let $(V,\rho,\sigma)$
+Fix a real form $`\mathfrak g_0`$ of the complex Lie algebra $`\mathfrak g`$
+and a compact real form $`r:C\to K`$ of the algebraic group. Let $`(V,\rho,\sigma)`$
 be an [[node:unitary_shimura.harish_chandra_modules|algebraic Harish-Chandra module]].
-Write $\sigma_0(X)=\sigma(1\otimes X)$ for $X\in\mathfrak g_0$.
+Write $`\sigma_0(X)=\sigma(1\otimes X)`$ for $`X\in\mathfrak g_0`$.
 
-**Definition.** A Hermitian structure on $V$ is a nondegenerate Hermitian
-form $h$, conjugate-linear in its first argument, satisfying
+**Definition.** A Hermitian structure on $`V`$ is a nondegenerate Hermitian
+form $`h`$, conjugate-linear in its first argument, satisfying
+
 $$
  \begin{aligned}
  h(\rho(r(c))v,\rho(r(c))w)&=h(v,w),\\
  h(\sigma_0(X)v,w)+h(v,\sigma_0(X)w)&=0
  \end{aligned}
 $$
-for all $c\in C$, $X\in\mathfrak g_0$ and $v,w\in V$. Nondegeneracy means
+
+for all $`c\in C`$, $`X\in\mathfrak g_0`$ and $`v,w\in V`$. Nondegeneracy means
 that both radicals vanish. The module is **unitarizable** if it admits a
 positive definite [[node:unitary_shimura.invariant_hermitian_forms|invariant Hermitian form]].
 
 **Proposition.** The module is unitarizable if and only if it admits a
-Hermitian structure $h$ satisfying $\operatorname{Re}h(v,v)>0$ for every $v\ne0$.
+Hermitian structure $`h`$ satisfying $`\mathrm{Re}h(v,v)>0`$ for every $`v\ne0`$.
 
 **Proof.** A vector in either radical has zero diagonal value. Strict
 positivity on nonzero vectors therefore implies nondegeneracy. Conversely,
 an invariant Hermitian structure satisfying the stated inequality is
-positive definite since its diagonal values are real. $\square$
+positive definite since its diagonal values are real. $`\square`$
 
 **Source.** [ABPTV, Theorem 13.10 and Definition 13.11](https://doi.org/10.1090/S0894-0347-06-00530-3),
 p. 738. This assertion concerns the module itself and makes no claim about

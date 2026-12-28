@@ -22,4 +22,4 @@ verification:
 
 # A vector in a single degree
 
-**Definition.** For $v\in F_n$, let $\iota_n(v)$ be the class of the sequence supported at $n$ with value $v$ in that degree. This defines a linear map $F_n\to Q$.
+**Definition.** For $`v\in F_n`$, let $`\iota_n(v)`$ be the class of the sequence supported at $`n`$ with value $`v`$ in that degree. This defines a linear map $`F_n\to Q`$.

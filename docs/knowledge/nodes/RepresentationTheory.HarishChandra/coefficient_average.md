@@ -23,4 +23,4 @@ verification:
 
 # A linear form associated to a regular averaging function
 
-**Definition.** Let $m$ be a linear form on $\mathbb C[K]$, and $F:V\to\mathbb C[K]$ linear. For $h\in\mathbb C[K]$ define $\ell_h\in V^*$ by $\ell_h(v)=m(hF_v)$. This depends linearly on $h$.
+**Definition.** Let $`m`$ be a linear form on $`\mathbb C[K]`$, and $`F:V\to\mathbb C[K]`$ linear. For $`h\in\mathbb C[K]`$ define $`\ell_h\in V^*`$ by $`\ell_h(v)=m(hF_v)`$. This depends linearly on $`h`$.

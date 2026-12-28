@@ -27,17 +27,19 @@ verification:
 
 # Two opposite positive perturbations in restricted coordinates
 
-**Proposition.** Let $x$ belong to the closed positive chamber and
-let $y$ belong to its interior. Every positive root takes a strictly
-positive value on $y$. With the preceding coordinates,
-$y(\gamma_j)>0$ if and only if $\gamma_j\ne0$, and the two triples
+**Proposition.** Let $`x`$ belong to the closed positive chamber and
+let $`y`$ belong to its interior. Every positive root takes a strictly
+positive value on $`y`$. With the preceding coordinates,
+$`y(\gamma_j)>0`$ if and only if $`\gamma_j\ne0`$, and the two triples
+
 $$
  (N,A(x),A(y)),\qquad(\bar N,-A(x),-A(y))
 $$
+
 are positive perturbations.
 
 **Proof.** A positive root is a nonzero linear combination of simple
-roots with nonnegative coefficients. Its value at $x$ is nonnegative
-and its value at $y$ is positive. Apply this assertion to each
-nonzero restricted weight. For $\bar N$ the two signs cancel.
-Commutativity follows from the abelian split subspace. $\square$
+roots with nonnegative coefficients. Its value at $`x`$ is nonnegative
+and its value at $`y`$ is positive. Apply this assertion to each
+nonzero restricted weight. For $`\bar N`$ the two signs cancel.
+Commutativity follows from the abelian split subspace. $`\square`$

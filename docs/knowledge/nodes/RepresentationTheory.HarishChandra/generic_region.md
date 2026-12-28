@@ -38,4 +38,4 @@ parallel line.
 module have a countable spanning set. Restrict both families to
 each translate of the line. Apply the simplicity theorem and
 the formal intertwiner theorem in their versions for a
-countable spanning set. $\square$
+countable spanning set. $`\square`$

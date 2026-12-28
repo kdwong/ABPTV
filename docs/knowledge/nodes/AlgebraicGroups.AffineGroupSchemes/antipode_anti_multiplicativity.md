@@ -33,23 +33,25 @@ tags:
 
 # Antipode of a Hopf Algebra Is Anti-Multiplicative
 
-Let $R$ be a commutative ring and $A$ a Hopf algebra over $R$ with
-antipode $S$, multiplication $m$, coproduct $\Delta$ and counit $\varepsilon$.
+Let $`R`$ be a commutative ring and $`A`$ a Hopf algebra over $`R`$ with
+antipode $`S`$, multiplication $`m`$, coproduct $`\Delta`$ and counit $`\varepsilon`$.
 
-**Theorem.** For all $a,b\in A$, one has $S(ab)=S(b)S(a)$.
+**Theorem.** For all $`a,b\in A`$, one has $`S(ab)=S(b)S(a)`$.
 
-**Proof.** On $\operatorname{Hom}_R(A\otimes_R A,A)$ take convolution
-for the tensor product coalgebra and the given multiplication of $A$.
-Since [[node:affine_group_schemes.multiplication_is_coalgebra_hom|$m$ is a coalgebra homomorphism]],
-$S\circ m$ is a left inverse of $m$ under convolution. Define
-$T(a\otimes b)=S(b)S(a)$. Writing $\Delta(a)=\sum a_1\otimes a_2$
-and similarly for $b$, one obtains
+**Proof.** On $`\mathrm{Hom}_R(A\otimes_R A,A)`$ take convolution
+for the tensor product coalgebra and the given multiplication of $`A`$.
+Since [[node:affine_group_schemes.multiplication_is_coalgebra_hom|$`m`$ is a coalgebra homomorphism]],
+$`S\circ m`$ is a left inverse of $`m`$ under convolution. Define
+$`T(a\otimes b)=S(b)S(a)`$. Writing $`\Delta(a)=\sum a_1\otimes a_2`$
+and similarly for $`b`$, one obtains
+
 $$
 (m*T)(a\otimes b)
  = \sum a_1 b_1 S(b_2) S(a_2)
  = \varepsilon(b)\sum a_1 S(a_2)
  = \varepsilon(a)\varepsilon(b)1_A.
 $$
-Thus $T$ is a right inverse of $m$, so $S\circ m=T$. $\square$
+
+Thus $`T`$ is a right inverse of $`m`$, so $`S\circ m=T`$. $`\square`$
 
 For a separate treatment see [the earlier HopfObjectBridge construction](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/AlgebraicGeometry/HopfObjectBridge.lean).

@@ -23,6 +23,6 @@ verification:
 
 # Nonvanishing of a product at the standard parameter
 
-**Theorem.** Suppose two polynomial families have the same countably spanned admissible compact representation. Assume their Hom space at $x$ is spanned by a simultaneous intertwiner with greatest proper kernel and least nonzero image. Every product in distinct normalized wall coordinates which intertwines the two families generically is nonzero at $x$.
+**Theorem.** Suppose two polynomial families have the same countably spanned admissible compact representation. Assume their Hom space at $`x`$ is spanned by a simultaneous intertwiner with greatest proper kernel and least nonzero image. Every product in distinct normalized wall coordinates which intertwines the two families generically is nonzero at $`x`$.
 
-**Proof.** A zero would give a common vanishing factor by the coefficient ratio theorem. The preceding proposition precludes such a factor. The compact space is nonzero since the kernel is proper. $\square$
+**Proof.** A zero would give a common vanishing factor by the coefficient ratio theorem. The preceding proposition precludes such a factor. The compact space is nonzero since the kernel is proper. $`\square`$

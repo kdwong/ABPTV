@@ -32,10 +32,10 @@ verification:
 # The trivial spherical compact type
 
 **Proposition.** The trivial one-dimensional complex representation of
-a real Lie group $K$ is smooth, irreducible, and of level zero relative
+a real Lie group $`K`$ is smooth, irreducible, and of level zero relative
 to every prescribed family of compact tangent vectors. For subgroups
-$A,K$ of a group $G$, its spherical multiplicity for $M=K\cap A$ is
-the trivial one-dimensional representation of $N_K(A)/M$.
+$`A,K`$ of a group $`G`$, its spherical multiplicity for $`M=K\cap A`$ is
+the trivial one-dimensional representation of $`N_K(A)/M`$.
 
 **Proof.** Every orbit map is constant. Hence it is smooth and its
 differential vanishes. Each imaginary differential is therefore zero
@@ -43,16 +43,16 @@ and has no eigenvalue other than zero. The representation is
 irreducible by dimension one.
 
 The spherical multiplicity consists of all linear maps
-$\mathbb C\to\mathbb C$. Evaluation at one identifies this space
-with $\mathbb C$, with inverse given by multiplication by a scalar.
+$`\mathbb C\to\mathbb C`$. Evaluation at one identifies this space
+with $`\mathbb C`$, with inverse given by multiplication by a scalar.
 In the spherical action, a representative of the normalizer acts by
 precomposition with its inverse on the trivial representation, so the
-action is the identity. $\square$
+action is the identity. $`\square`$
 
 **Corollary.** For any specified family of compact tangent vectors
-in a compact real Lie group $K$, the trivial Weyl class belongs to
+in a compact real Lie group $`K`$, the trivial Weyl class belongs to
 the [[node:unitary_shimura.petite_type_sets|spherical petite constituent set]].
 
 **Proof.** The trivial compact type has level at most two and contains
 the trivial Cartan character. Its spherical multiplicity is the
-trivial Weyl representation by the proposition. $\square$
+trivial Weyl representation by the proposition. $`\square`$

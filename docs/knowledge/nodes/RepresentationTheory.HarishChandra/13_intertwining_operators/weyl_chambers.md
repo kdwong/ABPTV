@@ -29,17 +29,17 @@ verification:
 
 # The parameter chambers and the Weyl elements carrying a standard Levi to a standard Levi
 
-For a parabolically positive parameter $\xi$ there is a
-bijection between $\{w:wJ\subset\Delta\}$ and the chambers
+For a parabolically positive parameter $`\xi`$ there is a
+bijection between $`\lbrace w:wJ\subset\Delta\rbrace`$ and the chambers
 of the relative walls. In this bijection the separating walls
-are precisely the distinct forms of roots inverted by $w$.
+are precisely the distinct forms of roots inverted by $`w`$.
 
 **Proof.** The theorem on Weyl signs gives one chamber for
-each such element. Conversely take $y$ in the desired chamber.
-A shortest Weyl element taking $y$ into the closed dominant
+each such element. Conversely take $`y`$ in the desired chamber.
+A shortest Weyl element taking $`y`$ into the closed dominant
 chamber inverts the positive roots with negative evaluation
 and sends the simple roots with zero evaluation to simple roots.
-In particular it transports $J$ to simple roots. Thus it gives
+In particular it transports $`J`$ to simple roots. Thus it gives
 the required chamber. The chamber determines the signs outside
 the Levi, and the signs of positive Levi roots remain positive.
-All positive-root signs determine the Weyl element. $\square$
+All positive-root signs determine the Weyl element. $`\square`$

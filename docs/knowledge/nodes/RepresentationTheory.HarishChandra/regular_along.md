@@ -26,17 +26,17 @@ verification:
 
 # Regular values on a generic set in the parameter space
 
-Say that a map is a regular specialization along $u$ if it
-is the value at $x$ of a family on some set generic along $u$,
-with coefficients regular in all variables at $x$.
-Suppose both modules are generically simple along $u$ and
+Say that a map is a regular specialization along $`u`$ if it
+is the value at $`x`$ of a family on some set generic along $`u`$,
+with coefficients regular in all variables at $`x`$.
+Suppose both modules are generically simple along $`u`$ and
 the source is rational and admissible for the compact group.
 Then all such specializations are scalar multiples of any
-nonzero one. For a single parameter and $u=1$ the definition
+nonzero one. For a single parameter and $`u=1`$ the definition
 agrees with regular specialization on the line.
 
 **Proof.** Intersect the two parameter sets and the two
 simplicity sets. The resulting set is Zariski dense, so
 the theorem on minors applies. In one variable the condition
 on the exceptional set is equivalent to countability, since
-translation by a fixed complex number is bijective. $\square$
+translation by a fixed complex number is bijective. $`\square`$

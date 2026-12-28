@@ -8,62 +8,76 @@ The final original composition and its weak endpoint passed focused verification
 
 ## Original multiplicity forms
 
-Let $G$ be the prescribed real Lie group, let $B$ be its inducing subgroup,
-and let $K$ be its compact subgroup. Let $M=B\cap K$, let
-$\delta:M\longrightarrow\mathbb C^\times$ be the inducing character, and
-let $I(\delta,\nu)$ denote the original normalized principal series.
-Let $\mu:K\longrightarrow\operatorname{GL}(U)$ be the prescribed
+Let $`G`$ be the prescribed real Lie group, let $`B`$ be its inducing subgroup,
+and let $`K`$ be its compact subgroup. Let $`M=B\cap K`$, let
+$`\delta:M\longrightarrow\mathbb C^\times`$ be the inducing character, and
+let $`I(\delta,\nu)`$ denote the original normalized principal series.
+Let $`\mu:K\longrightarrow\mathrm{GL}(U)`$ be the prescribed
 finite-dimensional smooth compact representation. Set
+
 $$
-\mathcal M=\operatorname{Hom}_M(U|_M,\delta).
+\mathcal M=\mathrm{Hom}_M(U|_M,\delta).
 $$
-For every parameter $\nu$, compact Frobenius reciprocity gives the
+
+For every parameter $`\nu`$, compact Frobenius reciprocity gives the
 evaluation isomorphism
+
 $$
-E_\nu:\operatorname{Hom}_K(U,I(\delta,\nu))\longrightarrow\mathcal M,
+E_\nu:\mathrm{Hom}_K(U,I(\delta,\nu))\longrightarrow\mathcal M,
 \qquad E_\nu(F)(u)=F(u)(1).
 $$
-Fix a basis $(u_j)$ of $U$ and a positive right-invariant Haar measure $dk$
-on $K$. The original multiplicity pairing is
+
+Fix a basis $`(u_j)`$ of $`U`$ and a positive right-invariant Haar measure $`dk`$
+on $`K`$. The original multiplicity pairing is
+
 $$
 c(f,g)=\sum_j\int_K
-  \overline{f(\mu(k)u_j)}\,g(\mu(k)u_j)\,dk.
+  \overline{f(\mu(k)u_j)}\thinspace g(\mu(k)u_j)\thinspace dk.
 $$
+
 The compact induction Haar pairing and the injectivity of Frobenius
-reciprocity prove that $c$ is positive definite. These constructions apply
+reciprocity prove that $`c`$ is positive definite. These constructions apply
 to every scalar inducing character, including either genuine character
 occurring in Lemma 14.8.
 
 **Proposition.** Let
-$L:I(\delta,\nu)\longrightarrow I(\delta,\eta)$ be the original
-compact intertwiner. Let $B_\nu$ be an invariant Hermitian form on
-$I(\delta,\nu)$ satisfying the original formula
+$`L:I(\delta,\nu)\longrightarrow I(\delta,\eta)`$ be the original
+compact intertwiner. Let $`B_\nu`$ be an invariant Hermitian form on
+$`I(\delta,\nu)`$ satisfying the original formula
+
 $$
-B_\nu(v,w)=\int_K\overline{v(k)}\,(Lw)(k)\,dk.
+B_\nu(v,w)=\int_K\overline{v(k)}\thinspace(Lw)(k)\thinspace dk.
 $$
-Let $T=E_\eta\circ L_*\circ E_\nu^{-1}$, where
-$L_*(F)=L\circ F$. Then
+
+Let $`T=E_\eta\circ L_*\circ E_\nu^{-1}`$, where
+$`L_*(F)=L\circ F`$. Then
+
 $$
 c(f,Tg)=\sum_j B_\nu(E_\nu^{-1}(f)(u_j),E_\nu^{-1}(g)(u_j)).
 $$
-Consequently $c(f,Tg)=\overline{c(g,Tf)}$. If $B_\nu(v,v)\geq0$
-for every $v$, then $c(f,Tf)\geq0$ for every $f$.
+
+Consequently $`c(f,Tg)=\overline{c(g,Tf)}`$. If $`B_\nu(v,v)\geq0`$
+for every $`v`$, then $`c(f,Tf)\geq0`$ for every $`f`$.
 
 **Proof.** Compact equivariance and evaluation at the identity give
+
 $$
 F(u)(k)=E_\nu(F)(\mu(k)u).
 $$
+
 Hence
+
 $$
 E_\nu^{-1}(f)(u)(k)=f(\mu(k)u),\qquad
 L(E_\nu^{-1}(g)(u))(k)=(Tg)(\mu(k)u).
 $$
+
 Substitution in the defining Haar formula proves the displayed trace
 identity term by term. Hermitian symmetry follows by conjugating the
 finite sum. Nonnegativity follows by applying the nonnegative diagonal
-of $B_\nu$ to each term. This completes the proof. $\square$
+of $`B_\nu`$ to each term. This completes the proof. $`\square`$
 
-The accepted form construction in Theorem 13.10 supplies $B_\nu$ for a
+The accepted form construction in Theorem 13.10 supplies $`B_\nu`$ for a
 real dominant parameter satisfying the longest-element opposition condition.
 The proposition therefore proves the required long multiplicity symmetry.
 The trace identity and that symmetry are not further admitted assertions.
@@ -78,21 +92,25 @@ and `Quot.sound`.
 
 ## Associated-root simple factors
 
-For a prescribed root rotation, let $S(s)$ be the original normalized
-rank-one meromorphic family on the same petite multiplicity. Let $w$ be
-its original Weyl reflection. Write $\kappa=0$ in the nonmetaplectic case
-and $\kappa=1/2$ in the metaplectic case. Proposition 13.18, proved from
+For a prescribed root rotation, let $`S(s)`$ be the original normalized
+rank-one meromorphic family on the same petite multiplicity. Let $`w`$ be
+its original Weyl reflection. Write $`\kappa=0`$ in the nonmetaplectic case
+and $`\kappa=1/2`$ in the metaplectic case. Proposition 13.18, proved from
 the rank-one integrals of Lemma 13.13, gives
+
 $$
-S(s)=\frac{1+\dfrac{s}{1-\kappa}\,w}{1+\dfrac{s}{1-\kappa}}
+S(s)=\frac{1+\dfrac{s}{1-\kappa}\thinspace w}{1+\dfrac{s}{1-\kappa}}
 $$
-on its ordinary domain. Substitution of $s=(1-\kappa)z$ gives
+
+on its ordinary domain. Substitution of $`s=(1-\kappa)z`$ gives
+
 $$
 S((1-\kappa)z)=\frac{1+zw}{1+z}\qquad(z\geq0).
 $$
+
 In particular the ordinary value at zero is the identity. Its eigenvalues
-on the $+1$ and $-1$ eigenspaces of $w$ are respectively $1$ and
-$(1-z)/(1+z)$. These formulas are consequences of Proposition 13.18;
+on the $`+1`$ and $`-1`$ eigenspaces of $`w`$ are respectively $`1`$ and
+$`(1-z)/(1+z)`$. These formulas are consequences of Proposition 13.18;
 they are not independently supplied scalar assumptions.
 
 `associated_compact_petite_simple_intertwiner` in

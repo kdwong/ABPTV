@@ -26,6 +26,6 @@ verification:
 
 # Cancellation of denominators in one wall coordinate
 
-**Lemma.** Let $L(w)=1$ and suppose that $p$ is nonzero somewhere on the affine hyperplane $L=L(x)$. Every nonzero polynomial in the single coordinate $L$ preserves divisibility by $p$ at $x$.
+**Lemma.** Let $`L(w)=1`$ and suppose that $`p`$ is nonzero somewhere on the affine hyperplane $`L=L(x)`$. Every nonzero polynomial in the single coordinate $`L`$ preserves divisibility by $`p`$ at $`x`$.
 
-**Proof.** Put $d=L-L(x)$. If $df=pg$, then $g$ vanishes on the hyperplane by the preceding lemma. Hence $g=dq$ and cancellation gives $f=pq$. Every nonzero polynomial in $L$ is a power of $d$ times a polynomial nonzero at $x$, by taking the multiplicity at $L(x)$. Both factors can be cancelled. $\square$
+**Proof.** Put $`d=L-L(x)`$. If $`df=pg`$, then $`g`$ vanishes on the hyperplane by the preceding lemma. Hence $`g=dq`$ and cancellation gives $`f=pq`$. Every nonzero polynomial in $`L`$ is a power of $`d`$ times a polynomial nonzero at $`x`$, by taking the multiplicity at $`L(x)`$. Both factors can be cancelled. $`\square`$

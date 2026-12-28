@@ -38,32 +38,32 @@ tori in itself, before and independently of reductive structure theory.
 
 Fixed for every node of this topic and for downstream consumers.
 
-- \(k\) denotes the base field, \(k_s\) a separable closure,
-  \(\Theta = \operatorname{Gal}(k_s/k)\). Statements are phrased over
-  \(k_s\), never over an algebraic closure: a torus splits over a finite
-  separable extension, so \(\bar{k}\) is an unnecessary strengthening.
+- $`k`$ denotes the base field, $`k_s`$ a separable closure,
+  $`\Theta = \mathrm{Gal}(k_s/k)`$. Statements are phrased over
+  $`k_s`$, never over an algebraic closure: a torus splits over a finite
+  separable extension, so $`\bar{k}`$ is an unnecessary strengthening.
 - The **character lattice** is
-  \(X^*(T) = \operatorname{Hom}_{k_s\text{-grp}}(T_{k_s}, \mathbb{G}_m)\)
+  $`X^*(T) = \mathrm{Hom}_{k_s\text{-grp}}(T_{k_s}, \mathbb{G}_m)`$
   and the **cocharacter lattice** is
-  \(X_*(T) = \operatorname{Hom}_{k_s\text{-grp}}(\mathbb{G}_m, T_{k_s})\),
-  in perfect duality; the continuous \(\Theta\)-action on each is part
+  $`X_*(T) = \mathrm{Hom}_{k_s\text{-grp}}(\mathbb{G}_m, T_{k_s})`$,
+  in perfect duality; the continuous $`\Theta`$-action on each is part
   of the data, not built into the Hom. See
   [[node:tori.character_and_cocharacter_lattices]].
-- **Anisotropic** means \(X_*(T)^{\Theta} = 0\); this is equivalent to
-  \(X^*(T)^{\Theta} = 0\) (see [[node:tori.anisotropic_torus]]), and the
+- **Anisotropic** means $`X_*(T)^{\Theta} = 0`$; this is equivalent to
+  $`X^*(T)^{\Theta} = 0`$ (see [[node:tori.anisotropic_torus]]), and the
   cocharacter form is the one used downstream.
-- \(X_*\) is the preferred working lattice: valuation-theoretic
-  invariants of \(T(k)\) and, downstream, apartments of buildings are
-  expressed through \(X_*\).
-- Primitive maps are \(\mathbb{Z}\)-valued into finitely generated
-  abelian groups. Tensoring with \(\mathbb{Q}\) or \(\mathbb{R}\)
+- $`X_*`$ is the preferred working lattice: valuation-theoretic
+  invariants of $`T(k)`$ and, downstream, apartments of buildings are
+  expressed through $`X_*`$.
+- Primitive maps are $`\mathbb{Z}`$-valued into finitely generated
+  abelian groups. Tensoring with $`\mathbb{Q}`$ or $`\mathbb{R}`$
   happens at the point of use, never inside a definition.
 
 ## Core nodes
 
 - [[node:tori.torus_definition]] — the definition.
 - [Tori among Groups of Multiplicative Type](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/multiplicative_type_characterization.md) — tori among
-  groups of multiplicative type; the characteristic-\(p\) trichotomy.
+  groups of multiplicative type; the characteristic-$`p`$ trichotomy.
 - [[node:tori.f_tori_galois_module_classification]] — the
   anti-equivalence with Galois lattices, the complete invariant.
 - [[node:tori.splitting_field]] — the minimal splitting field.
@@ -76,7 +76,7 @@ Fixed for every node of this topic and for downstream consumers.
 - [Weil Restriction of Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/weil_restriction_of_tori.md), [Norm-One Torus of a Separable Extension](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/norm_one_torus.md),
   [Classification of Rank-One Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/rank_one_classification.md) — the basic examples.
 - [Induced Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/induced_torus.md), [Resolution of a Torus by Induced Tori](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/induced_resolution.md) — the
-  class that behaves like \(\mathbb{G}_m\), and the resolution of an
+  class that behaves like $`\mathbb{G}_m`$, and the resolution of an
   arbitrary torus by it.
 - [Unramified Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/unramified_torus.md), [Tamely Ramified Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/tamely_ramified_torus.md),
   [Weakly Induced Torus](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9cb599d3b13b68237fbae150c77/docs/knowledge/nodes/AlgebraicGroups.Tori/weakly_induced_torus.md) — ramification classes over
@@ -85,7 +85,7 @@ Fixed for every node of this topic and for downstream consumers.
 ## Planned extensions
 
 Galois cohomology of tori, the Kottwitz homomorphism and the subgroups
-\(T(k)_0 \subseteq T(k)_1\) of \(T(k)\), integral models and their
+$`T(k)_0 \subseteq T(k)_1`$ of $`T(k)`$, integral models and their
 filtrations, and the dual torus with the local Langlands correspondence
 for tori are tracked as later stages of this topic.
 

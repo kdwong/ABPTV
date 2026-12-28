@@ -105,56 +105,64 @@ The following argument specifies the next unformalized construction;
 it is not part of the proved scope above. It gives a route which also
 allows a center in the compact Lie algebra.
 
-Let \(\mathfrak u\) be the original real compact Lie algebra, let
-\(\mathfrak t\) be its real Cartan, and let \(B\) be the negative
+Let $`\mathfrak u`$ be the original real compact Lie algebra, let
+$`\mathfrak t`$ be its real Cartan, and let $`B`$ be the negative
 definite invariant form obtained by restricting the ambient Killing
-form through the actual injective differential. Let \(\alpha\ne0\)
-be a compact adjoint root and choose \(E\ne0\) in its ordinary root
-space. Conjugation is taken relative to \(\mathfrak u\).
+form through the actual injective differential. Let $`\alpha\ne0`$
+be a compact adjoint root and choose $`E\ne0`$ in its ordinary root
+space. Conjugation is taken relative to $`\mathfrak u`$.
 
-First establish that \(\alpha\) is purely imaginary on
-\(\mathfrak t\), using skew-adjointness for \(B\), as in the
+First establish that $`\alpha`$ is purely imaginary on
+$`\mathfrak t`$, using skew-adjointness for $`B`$, as in the
 existing compact imaginary-root normalization proof. Then
-\(\overline E\) has weight \(-\alpha\) and
-\(H_1=[E,\overline E]\) belongs to the zero root space
-\(\mathfrak t_{\mathbb C}\). It is a purely imaginary Cartan
+$`\overline E`$ has weight $`-\alpha`$ and
+$`H_1=[E,\overline E]`$ belongs to the zero root space
+$`\mathfrak t_{\mathbb C}`$. It is a purely imaginary Cartan
 vector. The following values of the complex bilinear extension
-\(B_{\mathbb C}\) are real and satisfy
-\[
+$`B_{\mathbb C}`$ are real and satisfy
+
+$$
 B_{\mathbb C}(E,\overline E)<0,
 \qquad
 B_{\mathbb C}(H_1,H_1)
 =\alpha(H_1)B_{\mathbb C}(E,\overline E).
-\]
-The root is nonzero, so invariance also excludes \(H_1=0\).
-Negativity of \(B\) on real vectors therefore makes the left side
-strictly positive. Thus \(\alpha(H_1)\) is negative real. Put
-\[
-c=-\operatorname{Re}\alpha(H_1)/2>0,\qquad
+$$
+
+The root is nonzero, so invariance also excludes $`H_1=0`$.
+Negativity of $`B`$ on real vectors therefore makes the left side
+strictly positive. Thus $`\alpha(H_1)`$ is negative real. Put
+
+$$
+c=-\mathrm{Re}\alpha(H_1)/2>0,\qquad
 E_0=E/\sqrt c,\qquad F_0=-\overline E/\sqrt c,
 \qquad H_\alpha=-H_1/c.
-\]
+$$
+
 These vectors satisfy the normalized rank-one brackets. The vector
-\(Y=E_0-F_0\) is real compact. The existing cubic adjoint rotation
-argument should give, for every \(X\in\mathfrak t_{\mathbb C}\),
-\[
-\exp\bigl((\pi/2)\operatorname{ad}Y\bigr)X
+$`Y=E_0-F_0`$ is real compact. The existing cubic adjoint rotation
+argument should give, for every $`X\in\mathfrak t_{\mathbb C}`$,
+
+$$
+\exp\bigl((\pi/2)\mathrm{ad}Y\bigr)X
 =X-\alpha(X)H_\alpha.
-\]
+$$
+
 Realize this rotation in the original compact group by its original
-exponential. On the tested imaginary coroots, \(\alpha(X)\) is real,
+exponential. On the tested imaginary coroots, $`\alpha(X)`$ is real,
 so this gives exactly the reflection formula used by the new theorem.
 
-For an element \(H_0\) positive on the chosen roots in real
+For an element $`H_0`$ positive on the chosen roots in real
 evaluation, take
-\(q(X)=\operatorname{Re}B_{\mathbb C}(H_0,X)\). Invariance gives
-\[
+$`q(X)=\mathrm{Re}B_{\mathbb C}(H_0,X)`$. Invariance gives
+
+$$
 q(H_\alpha)
-=\operatorname{Re}\alpha(H_0)\,B_{\mathbb C}(E_0,F_0)>0.
-\]
+=\mathrm{Re}\alpha(H_0)\thinspace B_{\mathbb C}(E_0,F_0)>0.
+$$
+
 Thus the same normalized triples supply the common positive functional
 required in the finite-orbit theorem, without an intrinsic Killing-form
-hypothesis on \(\mathfrak u\). Preservation of the original ambient
+hypothesis on $`\mathfrak u`$. Preservation of the original ambient
 fundamental Cartan and tested imaginary coroot set must then be proved
 for these original compact rotations.
 

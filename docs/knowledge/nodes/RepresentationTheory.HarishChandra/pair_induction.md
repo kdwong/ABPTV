@@ -29,34 +29,36 @@ verification:
 
 # Algebraic induction and Frobenius reciprocity
 
-**Definition.** Let \((\mathfrak p,H)\to(\mathfrak g,K)\) be a morphism of
-Harish-Chandra pairs. The algebraically induced module \(I(E)\) of a
-\((\mathfrak p,H)\)-module \(E\) is the value at \(E\) of the right adjoint
+**Definition.** Let $`(\mathfrak p,H)\to(\mathfrak g,K)`$ be a morphism of
+Harish-Chandra pairs. The algebraically induced module $`I(E)`$ of a
+$`(\mathfrak p,H)`$-module $`E`$ is the value at $`E`$ of the right adjoint
 to restriction. For ordinary normalized parabolic induction, the action
-on \(E\) includes inflation from the Levi and the half trace of the
+on $`E`$ includes inflation from the Levi and the half trace of the
 adjoint action on the nilradical.
 
-**Proposition.** Write \(B\) and \(D\) for the free monoids on
-\(H\sqcup\mathfrak p\) and \(K\sqcup\mathfrak g\), respectively, and
-\(j:B\to D\) for the induced homomorphism. In the space of functions
-\(f:D\to E\) satisfying \(f(j(b)d)=b f(d)\), take the subspace on which
+**Proposition.** Write $`B`$ and $`D`$ for the free monoids on
+$`H\sqcup\mathfrak p`$ and $`K\sqcup\mathfrak g`$, respectively, and
+$`j:B\to D`$ for the induced homomorphism. In the space of functions
+$`f:D\to E`$ satisfying $`f(j(b)d)=b f(d)`$, take the subspace on which
 all right translates satisfy the relations of the ambient pair, including
 rationality and the differential relation. The resulting representation is
-an algebraic pair module. For every algebraic pair module \(V\), evaluation
-at \(1\) induces a linear isomorphism
-\[
- \operatorname{Hom}_{\mathfrak g,K}(V,I(E))
- \simeq\operatorname{Hom}_{\mathfrak p,H}(V,E).
-\]
+an algebraic pair module. For every algebraic pair module $`V`$, evaluation
+at $`1`$ induces a linear isomorphism
+
+$$
+ \mathrm{Hom}_{\mathfrak g,K}(V,I(E))
+ \simeq\mathrm{Hom}_{\mathfrak p,H}(V,E).
+$$
+
 In particular this construction realizes the right adjoint. No finiteness
-condition is imposed on \(E\).
+condition is imposed on $`E`$.
 
 **Proof.** The stated subspace is stable by associativity. The relations
 descend to the restricted action by a linear retraction of the inclusion.
-Given a morphism \(b:V\to E\) of the smaller pair, the map
-\(v\mapsto[d\mapsto b(dv)]\) intertwines right translation. Each of its
+Given a morphism $`b:V\to E`$ of the smaller pair, the map
+$`v\mapsto[d\mapsto b(dv)]`$ intertwines right translation. Each of its
 values and all translates satisfy the ambient relations since these hold
-in \(V\) and are preserved by equivariant linear maps. Evaluation at
-\(1\) recovers \(b\). Conversely equivariance recovers every value from
-the value at \(1\). Both constructions commute with precomposition and
-postcomposition. \(\square\)
+in $`V`$ and are preserved by equivariant linear maps. Evaluation at
+$`1`$ recovers $`b`$. Conversely equivariance recovers every value from
+the value at $`1`$. Both constructions commute with precomposition and
+postcomposition. $`\square`$

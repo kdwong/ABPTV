@@ -42,4 +42,4 @@ generic along the chosen direction, hence Zariski dense.
 Apply the chamber normalization theorem on this intersection,
 then the rational cocycle theorem with the initial chamber.
 Proportionality holds for specializations with any domain
-generic in this direction by intersection once more. $\square$
+generic in this direction by intersection once more. $`\square`$

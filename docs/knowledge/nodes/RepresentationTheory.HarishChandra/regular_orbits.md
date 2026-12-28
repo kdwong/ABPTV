@@ -24,12 +24,12 @@ verification:
 
 # Inverse translation of a regular vector function
 
-**Lemma.** For a rational representation $\rho$ of an affine
-algebraic group $K$ on $V$, if $F:K\to V$ is regular, so is
-$k\mapsto\rho(k^{-1})F(k)$.
+**Lemma.** For a rational representation $`\rho`$ of an affine
+algebraic group $`K`$ on $`V`$, if $`F:K\to V`$ is regular, so is
+$`k\mapsto\rho(k^{-1})F(k)`$.
 
-**Proof.** Write $F$ as a finite sum of scalar regular functions
+**Proof.** Write $`F`$ as a finite sum of scalar regular functions
 times fixed vectors. The inverse translates of any fixed vector
 lie in a finite dimensional subspace. Their coefficients are
 regular by the antipode identity. Products with regular functions
-and finite sums preserve regularity. $\square$
+and finite sums preserve regularity. $`\square`$

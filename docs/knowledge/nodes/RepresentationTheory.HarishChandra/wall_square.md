@@ -24,15 +24,16 @@ verification:
 
 # The ratio of the two Killing squares
 
-**Lemma.** In the preceding notation let $r=p/q$, where
-$p=\kappa_G(ed,ed)$ and $q=\kappa_L(d,d)$. Then $r>0$ and
+**Lemma.** In the preceding notation let $`r=p/q`$, where
+$`p=\kappa_G(ed,ed)`$ and $`q=\kappa_L(d,d)`$. Then $`r>0`$ and
+
 $$
  \kappa_G(en A(z),ed)=\lambda(z)p
    =\lambda(z)\kappa_L(n(rb),d).
 $$
 
 **Proof.** Positivity follows from the two positive squares.
-The element $nA(z)-\lambda(z)d$ is central in $\mathfrak l$.
-The pullback of $\kappa_G$ is an invariant form on $\mathfrak l$,
+The element $`nA(z)-\lambda(z)d`$ is central in $`\mathfrak l`$.
+The pullback of $`\kappa_G`$ is an invariant form on $`\mathfrak l`$,
 so every central vector is orthogonal to the derived ideal. Apply
-this to $d$ and use $rq=p$. $\square$
+this to $`d`$ and use $`rq=p`$. $`\square`$

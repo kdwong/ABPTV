@@ -26,27 +26,33 @@ verification:
 
 # The differentiated finite-dimensional representation
 
-Let \(K\) be a finite-dimensional real Lie group and let \(\rho\) be a
+Let $`K`$ be a finite-dimensional real Lie group and let $`\rho`$ be a
 smooth representation on a finite-dimensional complex vector space
-\(V\). Put \(\mathfrak k=\operatorname{Lie}(K)\). The bracket on
-\(\operatorname{End}_{\mathbb C}(V)\) is the commutator.
+$`V`$. Put $`\mathfrak k=\mathrm{Lie}(K)`$. The bracket on
+$`\mathrm{End}_{\mathbb C}(V)`$ is the commutator.
 
 **Definition.** The differentiated representation is the real Lie
 algebra homomorphism
-\[
-d\rho:\mathfrak k\longrightarrow\operatorname{End}_{\mathbb C}(V)
-\]
+
+$$
+d\rho:\mathfrak k\longrightarrow\mathrm{End}_{\mathbb C}(V)
+$$
+
 whose underlying linear map is the
 [[node:unitary_shimura.compact_representation_differential|actual orbit differential]]:
-\[
+
+$$
 (d\rho(X))v=d(k\mapsto\rho(k)v)_1(X).
-\]
+$$
+
 Its complexification is the complex Lie algebra homomorphism
-\[
+
+$$
 d\rho_{\mathbb C}:\mathbb C\otimes_{\mathbb R}\mathfrak k
-\longrightarrow\operatorname{End}_{\mathbb C}(V),
-\qquad d\rho_{\mathbb C}(z\otimes X)=z\,d\rho(X).
-\]
+\longrightarrow\mathrm{End}_{\mathbb C}(V),
+\qquad d\rho_{\mathbb C}(z\otimes X)=z\thinspace d\rho(X).
+$$
+
 These maps are Lie algebra homomorphisms by the
 [[node:unitary_shimura.finite_representation_lie_differential|bracket identities]]
 for the original differential and its complex-linear extension.

@@ -22,4 +22,4 @@ verification:
 
 # Complex linear extension of a split map
 
-**Definition.** For a real linear map $a:U\to\mathfrak m$ let $a_{\mathbb C}:\mathbb C\otimes_{\mathbb R} U\to\mathfrak m$ be the complex linear extension defined by $a_{\mathbb C}(z\otimes y)=za(y)$.
+**Definition.** For a real linear map $`a:U\to\mathfrak m`$ let $`a_{\mathbb C}:\mathbb C\otimes_{\mathbb R} U\to\mathfrak m`$ be the complex linear extension defined by $`a_{\mathbb C}(z\otimes y)=za(y)`$.

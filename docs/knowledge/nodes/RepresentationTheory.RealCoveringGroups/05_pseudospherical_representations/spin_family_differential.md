@@ -22,25 +22,25 @@ verification:
 
 # Differential of the split Spin family isomorphism
 
-**Proposition.** Let $G$ be a finite-dimensional real Lie group and let
-$G\simeq\operatorname{Spin}(Q)$ be a topological group
-isomorphism, where $Q(x)=\sum_i s_i x_i^2$ and $s_i\in\{1,-1\}$ on at least
+**Proposition.** Let $`G`$ be a finite-dimensional real Lie group and let
+$`G\simeq\mathrm{Spin}(Q)`$ be a topological group
+isomorphism, where $`Q(x)=\sum_i s_i x_i^2`$ and $`s_i\in\lbrace1,-1\rbrace`$ on at least
 two coordinates. The differential of the Clifford vector action identifies
-$\operatorname{Lie}(G)$ with the Lie algebra of matrices skew-adjoint for
-$S=\operatorname{diag}(s_i)$. It intertwines the exponential maps through the
-vector action. For signature $(r+1,r)$, with $r\geq1$, the resulting Lie
+$`\mathrm{Lie}(G)`$ with the Lie algebra of matrices skew-adjoint for
+$`S=\mathrm{diag}(s_i)`$. It intertwines the exponential maps through the
+vector action. For signature $`(r+1,r)`$, with $`r\geq1`$, the resulting Lie
 algebra is isomorphic to the standard split orthogonal matrix Lie algebra.
 
 **Proof.** The continuous vector representation is smooth. Polarization of
-the preserved quadratic form gives $A^{\mathsf T}SA=S$ for every matrix $A$
-in its image. Differentiation gives $X^{\mathsf T}S=-SX$ for every $X$ in the
+the preserved quadratic form gives $`A^{\mathsf T}SA=S`$ for every matrix $`A`$
+in its image. Differentiation gives $`X^{\mathsf T}S=-SX`$ for every $`X`$ in the
 image of the differential. The Clifford plane subgroups transport to smooth
-one-parameter subgroups of $G$. Their derivatives span the skew-adjoint
+one-parameter subgroups of $`G`$. Their derivatives span the skew-adjoint
 matrices, so the differential is surjective. For a vector in the kernel,
 naturality places its exponential line in the two-element kernel of
 the vector action. The exponential line is connected and begins at the
 identity, so it is constant. Differentiating at zero proves injectivity.
 The exponential identity
-follows from naturality. In signature $(r+1,r)$, a change to a basis with
-$r$ hyperbolic pairs and one positive vector gives the standard split
-orthogonal form. $\square$
+follows from naturality. In signature $`(r+1,r)`$, a change to a basis with
+$`r`$ hyperbolic pairs and one positive vector gives the standard split
+orthogonal form. $`\square`$

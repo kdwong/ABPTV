@@ -23,6 +23,6 @@ verification:
 
 # Generic equivalence along a chain of parabolics
 
-**Lemma.** Let $\pi_i(z)$ be representations indexed by a set with a relation $\mathcal R$. Assume $\pi_i(z)$ and $\pi_j(z)$ are generically equivalent along $w$ whenever $i\mathcal R j$. Then they are generically equivalent along $w$ whenever there is a finite chain of such relations from $i$ to $j$.
+**Lemma.** Let $`\pi_i(z)`$ be representations indexed by a set with a relation $`\mathcal R`$. Assume $`\pi_i(z)`$ and $`\pi_j(z)`$ are generically equivalent along $`w`$ whenever $`i\mathcal R j`$. Then they are generically equivalent along $`w`$ whenever there is a finite chain of such relations from $`i`$ to $`j`$.
 
-**Proof.** The relation of generic equivalence is reflexive by the identity map. For transitivity intersect the two generic sets and compose the two isomorphisms at each point of the intersection. Induction on the length gives the result. $\square$
+**Proof.** The relation of generic equivalence is reflexive by the identity map. For transitivity intersect the two generic sets and compose the two isomorphisms at each point of the intersection. Induction on the length gives the result. $`\square`$

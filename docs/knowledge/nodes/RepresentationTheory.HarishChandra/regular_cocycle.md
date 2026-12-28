@@ -27,11 +27,11 @@ verification:
 Suppose that the hypotheses of simultaneous specialization
 hold on a set generic along a fixed direction, with polynomial
 coefficient algebra. Assume rational admissible compact actions.
-If there is an initial index $p$ with all pairs from $p$ prescribed,
-and the specializations $T_{ji}$ satisfy $T_{jp}=T_{ji}T_{ip}$,
+If there is an initial index $`p`$ with all pairs from $`p`$ prescribed,
+and the specializations $`T_{ji}`$ satisfy $`T_{jp}=T_{ji}T_{ip}`$,
 then a single rational cocycle on a Zariski dense subset of the
-parameter space has the specified values at $x$.
+parameter space has the specified values at $`x`$.
 
 **Proof.** Pass to a common domain of isomorphisms by deleting
 one hypersurface. The remaining set is Zariski dense. Apply
-the simultaneous normalization theorem there. $\square$
+the simultaneous normalization theorem there. $`\square`$

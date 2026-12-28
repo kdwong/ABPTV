@@ -26,17 +26,19 @@ verification:
 
 **Proposition.** In the notation of
 [[node:unitary_shimura.weyl_exponent|the strict Weyl inequality]],
-let $F_i$ be subspaces of the full dual of a complex vector space
-with operator $A$. Suppose $F_{i+1}$ is spanned modulo $F_i$ by
-generalized weight vectors for $-A^t$ with real parts
+let $`F_i`$ be subspaces of the full dual of a complex vector space
+with operator $`A`$. Suppose $`F_{i+1}`$ is spanned modulo $`F_i`$ by
+generalized weight vectors for $`-A^t`$ with real parts
+
 $$
- -\operatorname{Re}\chi+(w\xi)(a)-\xi(a)-
+ -\mathrm{Re}\chi+(w\xi)(a)-\xi(a)-
  \sum_{\alpha\in J}c_\alpha(w\alpha)(a)-d.
 $$
-Here $w$ is a minimal coset representative, $c_\alpha\ge0$, $d\ge0$,
-and $d>0$ if $w=1$. Then the strict bound required in the
+
+Here $`w`$ is a minimal coset representative, $`c_\alpha\ge0`$, $`d\ge0`$,
+and $`d>0`$ if $`w=1`$. Then the strict bound required in the
 [[node:harish_chandra.jacquet_ordinary|ordinary exponent criterion]]
 holds on every one of these quotients.
 
 **Proof.** Apply the strict Weyl inequality, including its tempered
-correction term, to every spanning vector. $\square$
+correction term, to every spanning vector. $`\square`$

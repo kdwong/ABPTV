@@ -45,22 +45,22 @@ The review is independent of the authors of `Notation.lean` and
 above; it is not a review of every declaration linked to the parent node.
 
 The fixed subgroup is the existing equalizer of the given automorphism and
-the identity homomorphism. The subgroup \(A\) is the intersection of \(B\)
-with its actual image under the automorphism. The subgroup \(M\) is exactly
-\(A\cap K\). These statements retain the original group law, subgroup order,
-and inclusion maps. The membership criterion for \(A\) correctly uses an
-element of \(B\) mapping to the given element; it does not replace the image
+the identity homomorphism. The subgroup $`A`$ is the intersection of $`B`$
+with its actual image under the automorphism. The subgroup $`M`$ is exactly
+$`A\cap K`$. These statements retain the original group law, subgroup order,
+and inclusion maps. The membership criterion for $`A`$ correctly uses an
+element of $`B`$ mapping to the given element; it does not replace the image
 by an inverse image without justification.
 
 For an involution, applying the automorphism interchanges the two factors
-of \(B\cap\theta(B)\), proving both stability and the stated membership
-criterion. For an arbitrary automorphism, a fixed element of \(B\) already
-belongs to \(\theta(B)\), proving \(M=B\cap K\) without an unnecessary
+of $`B\cap\theta(B)`$, proving both stability and the stated membership
+criterion. For an arbitrary automorphism, a fixed element of $`B`$ already
+belongs to $`\theta(B)`$, proving $`M=B\cap K`$ without an unnecessary
 involutivity assumption. The identity component is formed in the actual
-subgroup \(A\) with its inherited topology and then mapped into the original
+subgroup $`A`$ with its inherited topology and then mapped into the original
 group by the actual subtype inclusion. Its stated containment is therefore
-the literal containment in \(A\). None of these elementary arguments claims
-that \(A\) is a split Cartan subgroup or that \(K\) is maximal compact.
+the literal containment in $`A`$. None of these elementary arguments claims
+that $`A`$ is a split Cartan subgroup or that $`K`$ is maximal compact.
 
 The compact-type definition uses the existing category `FDRep ℂ K`. The
 selected objects have precisely the previously defined smoothness property

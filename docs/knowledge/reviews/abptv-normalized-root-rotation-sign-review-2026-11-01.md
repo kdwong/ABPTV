@@ -43,26 +43,28 @@ The second states that changing that sign inverts the prescribed root
 element. The reviewed result proves the intermediate equality or reversal
 of the entire actual compact one-parameter subgroups.
 
-Let $i:C\to G$ be the actual smooth homomorphism in the statement. Its
-finite kernel gives injectivity of the actual differential $di_1$. For two
-normalized curves $\gamma$ and $\delta$, the existing manifold chain-rule
+Let $`i:C\to G`$ be the actual smooth homomorphism in the statement. Its
+finite kernel gives injectivity of the actual differential $`di_1`$. For two
+normalized curves $`\gamma`$ and $`\delta`$, the existing manifold chain-rule
 identity gives
+
 $$
 di_1(d\gamma_0(1))=\varphi(J),\qquad
  di_1(d\delta_0(1))=\psi(J).
 $$
+
 If the two right-hand sides agree, injectivity identifies the actual compact
 tangent generators. The already proved uniqueness of smooth one-parameter
-subgroups then gives $\delta=\gamma$. No infinitesimal action independent of
+subgroups then gives $`\delta=\gamma`$. No infinitesimal action independent of
 these actual curves is introduced.
 
 For the opposite-generator case, parameter reversal gives a smooth
-one-parameter subgroup $t\mapsto\gamma(-t)$. The derivative of the actual
+one-parameter subgroup $`t\mapsto\gamma(-t)`$. The derivative of the actual
 projected reversed curve is the negative of the original derivative. This
 is proved by applying the existing derivative-of-reversal theorem to
-$i\circ\gamma$, using smoothness of the actual composition. Thus the
-reversed curve is normalized for $\psi$ when $\psi(J)=-\varphi(J)$.
-The preceding uniqueness argument identifies it with $\delta$.
+$`i\circ\gamma`$, using smoothness of the actual composition. Thus the
+reversed curve is normalized for $`\psi`$ when $`\psi(J)=-\varphi(J)`$.
+The preceding uniqueness argument identifies it with $`\delta`$.
 The use of equalities in the tangent model spaces expresses the existing
 identity-basepoint identifications; it does not replace the actual manifold
 derivative by separately supplied linear maps. The reversal construction
@@ -83,9 +85,9 @@ given normalized homomorphisms; the separate theorem constructing those
 homomorphisms retains its stronger existence hypotheses.
 
 The endpoint comparison uses Ma's original central double cover and the
-original inverse-image subgroups. Both memberships at $\pi$ are explicit.
+original inverse-image subgroups. Both memberships at $`\pi`$ are explicit.
 Equality of curves gives equality of their prescribed endpoints. Reversal,
-together with $\gamma(-\pi)=\gamma(\pi)^{-1}$, gives inversion. The last
+together with $`\gamma(-\pi)=\gamma(\pi)^{-1}`$, gives inversion. The last
 identity is supplied explicitly in the most general endpoint declaration
 and follows immediately from the one-parameter subgroup law in the stated
 application. Equality in the inverse-image subgroup is proved through its

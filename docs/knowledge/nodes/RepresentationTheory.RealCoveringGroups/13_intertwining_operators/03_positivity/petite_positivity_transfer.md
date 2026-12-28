@@ -56,17 +56,19 @@ also at reducibility parameters. Equation (13.12), the factorization of
 normalized standard intertwiners, retains the accepted status used for
 [[result:13.19]]. Neither assertion is introduced as a custom axiom.
 
-Use the associated linear group \(G^\ell\) and the parameter comparison
-\(D^t=(d\Psi)^t\) of [[result:7.1]]. Identify the two Weyl groups through
-the prescribed isomorphism. For each petite compact representation \(\mu\)
+Use the associated linear group $`G^\ell`$ and the parameter comparison
+$`D^t=(d\Psi)^t`$ of [[result:7.1]]. Identify the two Weyl groups through
+the prescribed isomorphism. For each petite compact representation $`\mu`$
 containing the inducing type, let
-\[
-E_\mu=\operatorname{Hom}_{\widetilde M}(V_\mu,V_{\mu_0}).
-\]
+
+$$
+E_\mu=\mathrm{Hom}_{\widetilde M}(V_\mu,V_{\mu_0}).
+$$
+
 Its Weyl representation is the existing representation of [[node:unitary_shimura.compact_multiplicity_weyl_action|Definition 10.5]].
 The positive definite compact-invariant forms induce the positive
-definite form on \(E_\mu\). The sets \(\Sigma_{\widetilde K}\),
-\(\Sigma_{K^\ell}\), and \(\Sigma_W\) are those of [Definition 10.7](https://doi.org/10.1090/S0894-0347-06-00530-3).
+definite form on $`E_\mu`$. The sets $`\Sigma_{\widetilde K}`$,
+$`\Sigma_{K^\ell}`$, and $`\Sigma_W`$ are those of [Definition 10.7](https://doi.org/10.1090/S0894-0347-06-00530-3).
 Nonnegativity on a compact family means nonnegativity of the normalized
 invariant form on every corresponding isotypic subspace, as in
 [[result:13.11]].
@@ -75,39 +77,41 @@ the distinguished pseudospherical compact types. An ordinary value of a
 meromorphic family means the value of a specified holomorphic representative
 at a point where that representative is defined.
 
-**Lemma.** Let \(W\) be finite. On each member of two families of
-finite-dimensional complex \(W\)-representations, prescribe a symmetric
+**Lemma.** Let $`W`$ be finite. On each member of two families of
+finite-dimensional complex $`W`$-representations, prescribe a symmetric
 operator. Suppose every equivariant linear map within or between the
 families intertwines their operators. If the families have the same sets
 of irreducible constituents, their operators are simultaneously positive
 semidefinite.
 
 **Proof.** Suppose the second family has nonnegative operators, and fix a
-member \(E\) of the first family. For each irreducible subrepresentation
-\(S\subset E\), choose an equivariant projection \(p:E\to S\) by
+member $`E`$ of the first family. For each irreducible subrepresentation
+$`S\subset E`$, choose an equivariant projection $`p:E\to S`$ by
 Maschke's theorem. Naturality for the projection followed by inclusion
-shows that \(T_E\) preserves \(S\). Equality of constituent sets gives an
-injective equivariant map \(f:S\to F\) for some member \(F\) of the
-second family. Naturality for \(fp\) gives \(fT_S=T_Ff\).
+shows that $`T_E`$ preserves $`S`$. Equality of constituent sets gives an
+injective equivariant map $`f:S\to F`$ for some member $`F`$ of the
+second family. Naturality for $`fp`$ gives $`fT_S=T_Ff`$.
 
-If \(a<0\) and \(T_Sv=av\), then
-\(0\leq\langle fv,T_Ffv\rangle=a\lVert fv\rVert^2\). Thus \(fv=0\),
-and injectivity gives \(v=0\). Consequently \(T_S-a\) is bijective.
+If $`a<0`$ and $`T_Sv=av`$, then
+$`0\leq\langle fv,T_Ffv\rangle=a\lVert fv\rVert^2`$. Thus $`fv=0`$,
+and injectivity gives $`v=0`$. Consequently $`T_S-a`$ is bijective.
 Every irreducible subrepresentation therefore lies in the range of
-\(T_E-a\). Such subrepresentations span \(E\), so \(T_E-a\) is
-surjective and hence injective. Thus \(T_E\) has no negative eigenvalue.
+$`T_E-a`$. Such subrepresentations span $`E`$, so $`T_E-a`$ is
+surjective and hence injective. Thus $`T_E`$ has no negative eigenvalue.
 The spectral theorem proves positive semidefiniteness. Interchanging
-the families proves the converse. \(\square\)
+the families proves the converse. $`\square`$
 
 **Proposition 13.21, under the accepted hypotheses.** Suppose
-\[
+
+$$
 \Sigma_W(\widetilde G,\widetilde\delta)=\Sigma_W(G^\ell,1).
-\]
-Let \(\nu\) be real dominant and Hermitian, and put
-\(\nu^\ell=D^t\nu\). Then \(J(\widetilde\delta,\nu)\) is nonnegative
-on \(\Sigma_{\widetilde K}(\widetilde G,\widetilde\delta)\) if and
-only if \(J(\nu^\ell)\) is nonnegative on
-\(\Sigma_{K^\ell}(G^\ell,1)\).
+$$
+
+Let $`\nu`$ be real dominant and Hermitian, and put
+$`\nu^\ell=D^t\nu`$. Then $`J(\widetilde\delta,\nu)`$ is nonnegative
+on $`\Sigma_{\widetilde K}(\widetilde G,\widetilde\delta)`$ if and
+only if $`J(\nu^\ell)`$ is nonnegative on
+$`\Sigma_{K^\ell}(G^\ell,1)`$.
 
 **Proof.** Apply the proved covering and linear cases of [[result:13.19]]
 to the original compact multiplicity spaces, using the same reduced
@@ -119,8 +123,8 @@ factor, because that factor is a linear combination of the identity
 and a Weyl action. It therefore commutes with their ordered product.
 
 The intertwining identities extend to every common ordinary value.
-Indeed, on \(t\mapsto t\nu\) every denominator is \(1+ta\), hence
-nonzero on a punctured neighborhood of \(t=1\). Apply any linear
+Indeed, on $`t\mapsto t\nu`$ every denominator is $`1+ta`$, hence
+nonzero on a punctured neighborhood of $`t=1`$. Apply any linear
 functional to the identity and pass to the limit at one. Continuity
 and uniqueness of limits prove the identity at the ordinary value.
 Linear functionals separate the finite-dimensional spaces.
@@ -130,7 +134,7 @@ and their nonnegativity is precisely nonnegativity of the normalized
 forms on the corresponding compact isotypic components of the
 distinguished constituents. Apply the lemma to these operators.
 Zero eigenvalues are allowed throughout, including at reducibility
-parameters. This completes the proof. \(\square\)
+parameters. This completes the proof. $`\square`$
 
 The original compact multiplicities and the existing constituent sets
 occur literally in `original_petite_positivity_transfer`. Its proof

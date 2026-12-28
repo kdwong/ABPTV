@@ -33,21 +33,21 @@ verification:
 
 **Proposition.** Choose a Cartan chamber
 [[node:unitary_shimura.cartan_chamber]] and an irreducible admissible
-Levi module $E$. Its quotient by the chosen minimal Levi nilradical
-is nonzero. For every compatible character $\mu$ the normalized
-induction $I_P(E,\mu)$ is a Harish-Chandra module. Suppose moreover
-that the grading line exists, that $E$ has tempered ordinary
-exponents, that $a$ acts on $E$ by $\omega$, and that
-$\operatorname{Re}(\mu+\rho_P-r)=-\xi-\rho_M$ on the real split
-coordinates, where $r$ is the minimal half trace and $\xi$ is
+Levi module $`E`$. Its quotient by the chosen minimal Levi nilradical
+is nonzero. For every compatible character $`\mu`$ the normalized
+induction $`I_P(E,\mu)`$ is a Harish-Chandra module. Suppose moreover
+that the grading line exists, that $`E`$ has tempered ordinary
+exponents, that $`a`$ acts on $`E`$ by $`\omega`$, and that
+$`\mathrm{Re}(\mu+\rho_P-r)=-\xi-\rho_M`$ on the real split
+coordinates, where $`r`$ is the minimal half trace and $`\xi`$ is
 strictly positive off the Levi. The induction is monoform. Every
 minimal ordinary eigenform on the lower ray from
-$\mu(a)+\rho_P(a)+\omega$ factors through evaluation.
+$`\mu(a)+\rho_P(a)+\omega`$ factors through evaluation.
 
 **Proof.** Separation for the Levi Iwasawa decomposition implies
-that a zero quotient forces $E=0$. The second assertion follows
+that a zero quotient forces $`E=0`$. The second assertion follows
 from [[node:harish_chandra.compact_real_generation]]. Consequently all
 inductions in the grading family are finitely generated over
 the minimal nilradical by the Iwasawa filtration theorem. The simple
 wall identities follow from [[node:unitary_shimura.minimal_chamber_walls]]. Apply
-[[node:unitary_shimura.cartan_leading]]. $\square$
+[[node:unitary_shimura.cartan_leading]]. $`\square`$

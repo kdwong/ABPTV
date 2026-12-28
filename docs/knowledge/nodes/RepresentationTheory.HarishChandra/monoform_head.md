@@ -26,20 +26,22 @@ verification:
 # The simple quotient detected by a monoform contragredient
 
 **Theorem.** If the finite contragredient of an algebraic
-$(\mathfrak g,K)$-module $V$ is monoform, any surjection $q$ from
-$V$ onto an irreducible module $J$ has greatest proper kernel and
+$`(\mathfrak g,K)`$-module $`V`$ is monoform, any surjection $`q`$ from
+$`V`$ onto an irreducible module $`J`$ has greatest proper kernel and
+
 $$
-   \operatorname{Hom}_{\mathfrak g,K}(C,J)=0
+   \mathrm{Hom}_{\mathfrak g,K}(C,J)=0
    \quad\text{for every proper submodule } C\subset V .
 $$
-If $V$ is finitely generated over $U(\mathfrak g)$, such a simple
+
+If $`V`$ is finitely generated over $`U(\mathfrak g)`$, such a simple
 quotient exists in the category of algebraic pair modules.
 
-**Proof.** A nonzero morphism $C\to J$ is surjective, contrary to
+**Proof.** A nonzero morphism $`C\to J`$ is surjective, contrary to
 [[node:harish_chandra.dual_quotients|the exclusion of common
-quotients]]. In particular $q|_C=0$. Hence every proper submodule
-is contained in $\ker q$ and this kernel is proper. For existence
-note that $V\ne0$ since its finite dual is nonzero. Apply
+quotients]]. In particular $`q|_C=0`$. Hence every proper submodule
+is contained in $`\ker q`$ and this kernel is proper. For existence
+note that $`V\ne0`$ since its finite dual is nonzero. Apply
 [[node:harish_chandra.maximal_submodule|existence of a maximal proper
 submodule]] and take its quotient in the category of pair modules.
-$\square$
+$`\square`$

@@ -27,4 +27,4 @@ verification:
 
 **Lemma.** Every invariant subspace of a module for a finite-dimensional complex Lie algebra carries the restricted Lie action. If the module is finitely generated over the enveloping algebra, so is every Lie module admitting an injective morphism into it.
 
-**Proof.** Restriction of linear maps preserves the defining relations of the Lie algebra. A morphism of Lie modules intertwines the enveloping algebra actions. The enveloping algebra is left Noetherian, so each submodule of a finitely generated module is finitely generated. $\square$
+**Proof.** Restriction of linear maps preserves the defining relations of the Lie algebra. A morphism of Lie modules intertwines the enveloping algebra actions. The enveloping algebra is left Noetherian, so each submodule of a finitely generated module is finitely generated. $`\square`$

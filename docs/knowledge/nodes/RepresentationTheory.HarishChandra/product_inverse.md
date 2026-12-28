@@ -25,6 +25,6 @@ verification:
 
 # Denominators of the inverse of a wall product
 
-**Proposition.** Let $p$ be a polynomial nonzero somewhere on every affine wall of a product. The product has a generic left inverse whose coefficients are in $M(1)$ relative to $p$.
+**Proposition.** Let $`p`$ be a polynomial nonzero somewhere on every affine wall of a product. The product has a generic left inverse whose coefficients are in $`M(1)`$ relative to $`p`$.
 
-**Proof.** For a single factor use the inverse in one coordinate. Take the identity for the empty product. For a composite, intersect the generic sets and compose the two left inverses in the reverse order. Membership in $M(1)$ persists under restriction of the set and follows for the composite by the finite-dimensional expansion of coefficients. $\square$
+**Proof.** For a single factor use the inverse in one coordinate. Take the identity for the empty product. For a composite, intersect the generic sets and compose the two left inverses in the reverse order. Membership in $`M(1)`$ persists under restriction of the set and follows for the composite by the finite-dimensional expansion of coefficients. $`\square`$

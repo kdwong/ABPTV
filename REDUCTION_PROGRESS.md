@@ -64,24 +64,24 @@ two in the first group, found no differences. These comparisons concern
 the statements in the present mathematical setting. They do not assert
 an equivalence with the former analytic category.
 
-For [Definition 5.5 and Proposition 5.6](docs/knowledge/paper/05.md), let $C$
-be the compact group of the real cover and let $r:C\to K$ be its specified
-complexification. In particular $r$ is injective, its image is Zariski dense
-and restriction identifies the regular functions on $K$ with the smooth
-representative functions on $C$. The existence of such a complexification
+For [Definition 5.5 and Proposition 5.6](docs/knowledge/paper/05.md), let $`C`$
+be the compact group of the real cover and let $`r:C\to K`$ be its specified
+complexification. In particular $`r`$ is injective, its image is Zariski dense
+and restriction identifies the regular functions on $`K`$ with the smooth
+representative functions on $`C`$. The existence of such a complexification
 for every real cover is outside the assertion. The distinguished quotient
-is simple, the nonidentity kernel element acts by $-1$, and for each such
-complexification the action of $C$ on the quotient extends uniquely to a
+is simple, the nonidentity kernel element acts by $`-1`$, and for each such
+complexification the action of $`C`$ on the quotient extends uniquely to a
 rational action making the quotient a Harish-Chandra module. The
 class bijections refer to this category.
 
 In [Theorem 1.5](docs/knowledge/paper/01.md) the occurrence of the
 half-determinant and the invariant form are tested after restriction along
-$r$. The deduction uses the parametrization, Lemma 14.1, Theorem 14.2
+$`r`$. The deduction uses the parametrization, Lemma 14.1, Theorem 14.2
 and the orthogonal restriction comparison. The separate
 [metaplectic parametrization](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/CoveringPseudosphericalClassBijections.lean)
 applies when the chosen family is realized by the normalized principal
-series and the prescribed genuine half-determinant has level at most $1/2$.
+series and the prescribed genuine half-determinant has level at most $`1/2`$.
 
 For [Lemma 14.8](docs/knowledge/paper/14.md), averaging over the finite Weyl
 group gives the auxiliary invariant positive definite Hermitian form.
@@ -208,7 +208,7 @@ The reference has 430,082 physical lines. At the geometric reconstruction checkp
 | The conjugating element for Cartan involutions, with its action on the fixed space | 115 | The fixed-space result gives the weaker conjugacy, including the reductive case. All nine original declarations have identical elaborated types and axioms. [Comparison](reduction/verification/cartan-conjugacy/comparison.json) |
 | Rank bounds from the squares of coordinates in the theta correspondence | 56 | A single comparison of the largest added square gives both rank inequalities. All thirteen original declarations agree. Theorems 1.4 and 1.5 were both checked again. [Rank bound](reduction/verification/theta-rank-bound/comparison.json) · [Principal statements](reduction/verification/principal-theorems/comparison.json) |
 | Exponentials of Lie group elements | 40 | Uniqueness identifies the original parameter curve with the one-parameter subgroup in the pinned Lie group development. All eighteen original declarations agree. [Comparison](reduction/verification/lie-exponential/comparison.json) |
-| Even sine moments in the rank-one intertwining integral | 51 | The even exponent is obtained at the positive real parameter $s=2n+1$. All seven original declarations agree. [Comparison](reduction/verification/rank-one-sine-moments/comparison.json) |
+| Even sine moments in the rank-one intertwining integral | 51 | The even exponent is obtained at the positive real parameter $`s=2n+1`$. All seven original declarations agree. [Comparison](reduction/verification/rank-one-sine-moments/comparison.json) |
 | The generators of the joint action of the compact group and the Lie algebra | −4 | All 26 original declarations agree by kernel conversion, including the defining terms and original axioms. [Comparison](reduction/verification/algebraic-joint-generators/conversion.json) |
 | Equivariant lifting and the distinguished simple subquotient for a semisimple compact action | −65 | The formerly smooth lifting and simple-subquotient assertions follow from the algebraic results. All eight original assertions and definitions agree literally, including the four private lemmas. [Comparison](reduction/verification/semisimple-distinguished-type/comparison.json) |
 | Removal of filesystem writes and the wait for an external proof from the Section 8 dominant comparison | 49 | The retained tactic was checked separately. Verification of the entire comparison belongs to the complete build. |
@@ -237,13 +237,13 @@ Across all numbered entries, every import path to modules totalling 27,225 lines
 
 The deduction of Theorem 14.2 from the ordered-coordinate statement of Lemma 14.8 has been compiled with ten ABPTV modules, comprising 1,304 physical lines. The original deduction imported eighteen modules, comprising 2,868 lines. The test includes the published bound and all original theta hypotheses. The thirteen declarations of the two theta modules have literally equal exported types, defining terms for definitions, and transitive axiom lists. These figures describe the prerequisites of the deduction. The whole-project count above includes every retained geometric development. [Kernel comparison](reduction/verification/algebraic-theta-unitarity/comparison.json).
 
-For the compact type $\mu$, the space $\operatorname{Hom}_K(\mu,Q)$ for the original quotient $Q$ is the relevant multiplicity space. An equivariant isomorphism of quotients identifies these spaces by postcomposition. A surjection of compact groups identifies them after pullback of both representations. The given double cover and its central action enter through the actual compact group. The realization of the infinitesimal action on an induced representation, and the explicitly stated theta correspondence, have independent mathematical content.
+For the compact type $`\mu`$, the space $`\mathrm{Hom}_K(\mu,Q)`$ for the original quotient $`Q`$ is the relevant multiplicity space. An equivariant isomorphism of quotients identifies these spaces by postcomposition. A surjection of compact groups identifies them after pullback of both representations. The given double cover and its central action enter through the actual compact group. The realization of the infinitesimal action on an induced representation, and the explicitly stated theta correspondence, have independent mathematical content.
 
 The isolated complete experimental build reported an allocation failure in the compiler while processing the original compact rank-one integral. The same whole module subsequently passed an independent focused compilation. The full reference build continues independently. The original Section 8 proof command also requires an unpublished filesystem directory even on the identity proof. A separate execution reproduced the missing-directory error. The experimental proof command passes the same identity test. The status of the *entire* Section 8 proof requires the normal project build. [Verification record](reduction/verification/checks.json).
 
 ## The spherical fundamental parallelepiped as a comparison
 
-The recovered spherical fundamental-parallelepiped development and its type $B$ application contain 13,711 added lines. The published form contains 2,261 added lines on the same basis, a reduction of 11,450 (83.51%). Retiring 114 files removed 11,736 lines, and the retained and shared sources grew by 286. The unchanged predicate concerns the distinguished subquotient of the original spherical principal series. A single comparison of its long intertwining form with the Cartan multiplicity space gives all simple-coroot inequalities from the reflection obstruction. The 54 published files agree with the frozen experimental reference, which already incorporates this reduction. The recovered draft and the publication formulate the accepted Section 13 input differently. The supplied historical comparison establishes no equivalence of those two hypotheses. [Independent comparison](reduction/verification/fpp-example/comparison.json).
+The recovered spherical fundamental-parallelepiped development and its type $`B`$ application contain 13,711 added lines. The published form contains 2,261 added lines on the same basis, a reduction of 11,450 (83.51%). Retiring 114 files removed 11,736 lines, and the retained and shared sources grew by 286. The unchanged predicate concerns the distinguished subquotient of the original spherical principal series. A single comparison of its long intertwining form with the Cartan multiplicity space gives all simple-coroot inequalities from the reflection obstruction. The 54 published files agree with the frozen experimental reference, which already incorporates this reduction. The recovered draft and the publication formulate the accepted Section 13 input differently. The supplied historical comparison establishes no equivalence of those two hypotheses. [Independent comparison](reduction/verification/fpp-example/comparison.json).
 
 ## Principal statements and checks
 

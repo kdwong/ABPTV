@@ -23,6 +23,6 @@ verification:
 
 # One rational cocycle from regular values on varying dense sets
 
-**Proposition.** Consider finitely many generically simple families of admissible compact representations. Suppose a nonzero regular specialization along $w$ is specified on each increasing interval with the composition law from a common initial module. These values admit a common rational cocycle on a dense set of parameters.
+**Proposition.** Consider finitely many generically simple families of admissible compact representations. Suppose a nonzero regular specialization along $`w`$ is specified on each increasing interval with the composition law from a common initial module. These values admit a common rational cocycle on a dense set of parameters.
 
-**Proof.** Pick a set generic along $w$ for each interval. The intersection of all these sets with the simplicity sets is generic along $w$. Restrict each family to that intersection and apply rational transition from the initial module. $\square$
+**Proof.** Pick a set generic along $`w`$ for each interval. The intersection of all these sets with the simplicity sets is generic along $`w`$. Restrict each family to that intersection and apply rational transition from the initial module. $`\square`$

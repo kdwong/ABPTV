@@ -24,10 +24,12 @@ verification:
 
 # Detection of pair submodules by one compact spectral subspace
 
-**Theorem.** Suppose the compact form conditions and the adapted brackets hold for an algebraic pair module $V$. Assume each compact Casimir sublevel is finite dimensional. Suppose a finite family of real forms $q_m$ has compact translates separating the points of $V$ and satisfies
+**Theorem.** Suppose the compact form conditions and the adapted brackets hold for an algebraic pair module $`V`$. Assume each compact Casimir sublevel is finite dimensional. Suppose a finite family of real forms $`q_m`$ has compact translates separating the points of $`V`$ and satisfies
+
 $$
  q_m(X_i v)-q_m(Z_i v)=\sum_l e_{iml}q_l(v)
 $$
-for fixed real coefficients. Then some compact Casimir sublevel meets every nonzero pair submodule of $V$ nontrivially.
 
-**Proof.** Choose uniform row bounds on the finite arrays of structure constants and the coefficients $e_{iml}$. For each nonzero submodule choose a nonzero finite compact eigenspace of least eigenvalue $c$ and enlarge it within that submodule to a finite compact submodule containing its translates by the $X_i$. If $c\ge1$ use the bound for finite evaluation. The larger of this bound and one works simultaneously for all nonzero submodules. $\square$
+for fixed real coefficients. Then some compact Casimir sublevel meets every nonzero pair submodule of $`V`$ nontrivially.
+
+**Proof.** Choose uniform row bounds on the finite arrays of structure constants and the coefficients $`e_{iml}`$. For each nonzero submodule choose a nonzero finite compact eigenspace of least eigenvalue $`c`$ and enlarge it within that submodule to a finite compact submodule containing its translates by the $`X_i`$. If $`c\ge1`$ use the bound for finite evaluation. The larger of this bound and one works simultaneously for all nonzero submodules. $`\square`$

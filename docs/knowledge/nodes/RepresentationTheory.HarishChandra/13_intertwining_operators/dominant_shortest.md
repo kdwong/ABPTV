@@ -25,22 +25,24 @@ verification:
 
 # The shortest translate into the dominant chamber
 
-For every real parameter $y$ there exists a Weyl element $w$
-with $wy$ dominant such that for every positive root $\alpha$
+For every real parameter $`y`$ there exists a Weyl element $`w`$
+with $`wy`$ dominant such that for every positive root $`\alpha`$
+
 $$
  w\alpha<0\quad\Longleftrightarrow\quad
  \langle y,\alpha^\vee\rangle<0.
 $$
+
 Two Weyl elements with the same signs on the positive roots
 are equal.
 
-**Proof.** Let $h$ be linear and equal to one on all simple
-roots. Maximize $h(wy)$ and, among the maximizers, minimize
+**Proof.** Let $`h`$ be linear and equal to one on all simple
+roots. Maximize $`h(wy)`$ and, among the maximizers, minimize
 the length. Reflection in a simple root proves dominance of
-$wy$. For a positive root $\alpha$ with nonzero pairing, the
-sign of $w\alpha$ follows by dominance. If the pairing vanishes,
-the reflection $s_\alpha$ fixes $y$. A negative $w\alpha$
-would give $\ell(ws_\alpha)<\ell(w)$ by the exchange theorem,
-contrary to minimality. For uniqueness, if $v,w$ have the
-same signs then $vw^{-1}$ preserves the positive system and
-is the identity. $\square$
+$`wy`$. For a positive root $`\alpha`$ with nonzero pairing, the
+sign of $`w\alpha`$ follows by dominance. If the pairing vanishes,
+the reflection $`s_\alpha`$ fixes $`y`$. A negative $`w\alpha`$
+would give $`\ell(ws_\alpha)<\ell(w)`$ by the exchange theorem,
+contrary to minimality. For uniqueness, if $`v,w`$ have the
+same signs then $`vw^{-1}`$ preserves the positive system and
+is the identity. $`\square`$

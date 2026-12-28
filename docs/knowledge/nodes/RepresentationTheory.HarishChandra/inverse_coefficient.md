@@ -22,4 +22,4 @@ verification:
 
 # Regular coefficients on inverse compact elements
 
-**Definition.** For a rational representation $\rho$ of $K$ on $V$ and $q\in V^*$ the linear map $F:V\to\mathbb C[K]$ sends $v$ to the regular function $F_v(k)=q(\rho(k^{-1})v)$. Regularity follows from rationality and the antipode.
+**Definition.** For a rational representation $`\rho`$ of $`K`$ on $`V`$ and $`q\in V^*`$ the linear map $`F:V\to\mathbb C[K]`$ sends $`v`$ to the regular function $`F_v(k)=q(\rho(k^{-1})v)`$. Regularity follows from rationality and the antipode.

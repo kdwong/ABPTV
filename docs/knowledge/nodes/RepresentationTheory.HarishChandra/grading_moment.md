@@ -27,19 +27,20 @@ verification:
 
 # Polynomial moments of a grading element
 
-For $A\in\operatorname{End}(V)$ define the bilinear map
-$m:V^*\times V\to\mathbb C[X]^*$ by $m(f,v)(p)=f(p(A)v)$.
-Then $m(f,v)(1)=f(v)$ and $T^n m(f,v)(p)=f(p(A+n)v)$.
+For $`A\in\mathrm{End}(V)`$ define the bilinear map
+$`m:V^*\times V\to\mathbb C[X]^*`$ by $`m(f,v)(p)=f(p(A)v)`$.
+Then $`m(f,v)(1)=f(v)`$ and $`T^n m(f,v)(p)=f(p(A+n)v)`$.
 
-**Lemma.** If $[A,B]=nB$ and $[A,C]=-nC$ for
-$n\in\mathbb N$, then
+**Lemma.** If $`[A,B]=nB`$ and $`[A,C]=-nC`$ for
+$`n\in\mathbb N`$, then
+
 $$
  m(f,Bv)=T^n m(fB,v),\qquad
  m(fC,v)=T^n m(f,Cv).
 $$
 
-**Proof.** Substitution $X\mapsto X+1$ iterated $n$ times
-gives $X+n$. For $A_1U=UA_2$ one has
-$p(A_1)U=Up(A_2)$, first for constants and powers and
+**Proof.** Substitution $`X\mapsto X+1`$ iterated $`n`$ times
+gives $`X+n`$. For $`A_1U=UA_2`$ one has
+$`p(A_1)U=Up(A_2)`$, first for constants and powers and
 then for all polynomials by linearity. Apply this to
-$AB=B(A+n)$ and $(A+n)C=CA$. $\square$
+$`AB=B(A+n)`$ and $`(A+n)C=CA`$. $`\square`$

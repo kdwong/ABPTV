@@ -25,6 +25,6 @@ verification:
 
 # Lower rays of ordinary and completed exponents
 
-**Theorem.** Suppose the grading acts algebraically on the ordinary quotient, and the generating weights of $\mathfrak n$ form a finite set of positive real numbers. Each lower ray meets the ordinary eigenform spectrum if and only if it meets the eigenvector spectrum of the completion.
+**Theorem.** Suppose the grading acts algebraically on the ordinary quotient, and the generating weights of $`\mathfrak n`$ form a finite set of positive real numbers. Each lower ray meets the ordinary eigenform spectrum if and only if it meets the eigenvector spectrum of the completion.
 
-**Proof.** The forward direction is the lifting of a lowest eigenvector. Conversely, the absence of ordinary eigenforms on the ray gives an annihilator nonzero on this ray. Propagation to higher coinvariants with the zero evaluation gives such an annihilator in every degree. Every component of a weight vector on the ray is therefore zero. $\square$
+**Proof.** The forward direction is the lifting of a lowest eigenvector. Conversely, the absence of ordinary eigenforms on the ray gives an annihilator nonzero on this ray. Propagation to higher coinvariants with the zero evaluation gives such an annihilator in every degree. Every component of a weight vector on the ray is therefore zero. $`\square`$

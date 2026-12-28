@@ -25,6 +25,6 @@ verification:
 
 # Commuting and affine combinations of completed actions
 
-**Lemma.** If $A$ preserves a filtration $U_j=N^jV$, the value of its completion in degree $j$ on a vector represented there by $v$ is represented by $Av$. Commuting endomorphisms preserving these powers have commuting completions. The completion of $A+tB$ equals $\widehat A+t\widehat B$ whenever $A$ and $B$ preserve all powers.
+**Lemma.** If $`A`$ preserves a filtration $`U_j=N^jV`$, the value of its completion in degree $`j`$ on a vector represented there by $`v`$ is represented by $`Av`$. Commuting endomorphisms preserving these powers have commuting completions. The completion of $`A+tB`$ equals $`\widehat A+t\widehat B`$ whenever $`A`$ and $`B`$ preserve all powers.
 
-**Proof.** The first assertion is the definition of the operator induced on each quotient. Apply it to the two orders of composition and to the linear combination. Equality on all components proves equality on the inverse limit. $\square$
+**Proof.** The first assertion is the definition of the operator induced on each quotient. Apply it to the two orders of composition and to the linear combination. Equality on all components proves equality on the inverse limit. $`\square`$

@@ -22,6 +22,6 @@ verification:
 
 # Infinitesimal translates of regular coefficients
 
-**Lemma.** Let $\rho$ have differential $T$ in the direction $Y$ on an affine group $K$. If $a(k)=f(\rho(k)v)$ is a regular coefficient, then $(Ya)(k)=f(\rho(k)Tv)$ for every $k\in K$.
+**Lemma.** Let $`\rho`$ have differential $`T`$ in the direction $`Y`$ on an affine group $`K`$. If $`a(k)=f(\rho(k)v)`$ is a regular coefficient, then $`(Ya)(k)=f(\rho(k)Tv)`$ for every $`k\in K`$.
 
-**Proof.** Evaluate the left-invariant derivation on the coefficient at $k$ by evaluating the tangent vector at $1$ on $h\mapsto a(kh)$. This is the coefficient of $v$ against $f\circ\rho(k)$. The defining property of the differential gives the assertion. $\square$
+**Proof.** Evaluate the left-invariant derivation on the coefficient at $`k`$ by evaluating the tangent vector at $`1`$ on $`h\mapsto a(kh)`$. This is the coefficient of $`v`$ against $`f\circ\rho(k)`$. The defining property of the differential gives the assertion. $`\square`$

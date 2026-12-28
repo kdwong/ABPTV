@@ -23,9 +23,9 @@ verification:
   alignment: aligned
 generality:
   reviewed: true
-  prompt: Is the functor defined for an arbitrary commutative base ring \(R\), not
+  prompt: Is the functor defined for an arbitrary commutative base ring $R$, not
     only a field?
-  verdict: Yes. The construction is over any \(R \in \mathsf{CommRingCat}\); restricting
+  verdict: Yes. The construction is over any $R \in \mathsf{CommRingCat}$; restricting
     to a field is a special case.
 tags:
 - hopf-spec
@@ -36,19 +36,21 @@ tags:
 
 # Spec Functor on Hopf Algebras
 
-Let $R$ be a commutative ring. Denote by $\mathsf{CHopf}_R$ the category
-of commutative Hopf algebras over $R$ and by $\mathsf{GrpSch}_R$ the
-category of group schemes over $\operatorname{Spec}R$.
+Let $`R`$ be a commutative ring. Denote by $`\mathsf{CHopf}_R`$ the category
+of commutative Hopf algebras over $`R`$ and by $`\mathsf{GrpSch}_R`$ the
+category of group schemes over $`\mathrm{Spec}R`$.
 
 **Definition.** The contravariant spectrum functor
+
 $$
-\operatorname{Spec}:\mathsf{CHopf}_R^{\mathrm{op}}\longrightarrow\mathsf{GrpSch}_R
+\mathrm{Spec}:\mathsf{CHopf}_R^{\mathrm{op}}\longrightarrow\mathsf{GrpSch}_R
 $$
-assigns to $A$ the [[node:affine_group_schemes.hopf_spec_grpobj_via_yoneda|group scheme represented by $A$]]
-and to a Hopf algebra homomorphism $u:A\to B$ the morphism
-$\operatorname{Spec}B\to\operatorname{Spec}A$ induced by $u$.
-On points with values in any commutative $R$-algebra $C$, this morphism
-sends $f:B\to C$ to $f\circ u$. Preservation of the coproduct and
+
+assigns to $`A`$ the [[node:affine_group_schemes.hopf_spec_grpobj_via_yoneda|group scheme represented by $`A`$]]
+and to a Hopf algebra homomorphism $`u:A\to B`$ the morphism
+$`\mathrm{Spec}B\to\mathrm{Spec}A`$ induced by $`u`$.
+On points with values in any commutative $`R`$-algebra $`C`$, this morphism
+sends $`f:B\to C`$ to $`f\circ u`$. Preservation of the coproduct and
 counit gives a group homomorphism for convolution. Functoriality
 follows from associativity of composition.
 

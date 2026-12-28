@@ -56,23 +56,25 @@ group intertwines the Lie group exponential and the matrix exponential
 through this Lie algebra isomorphism. For each normalized root
 homomorphism and its prescribed compact rotation, the projected
 curve has the form
+
 $$
 \exp\bigl(t(cE_{p,q}-c^{-1}E_{q,p})\bigr)
 $$
-for distinct symplectic positions $p,q$ and a nonzero real scalar $c$.
-Here $E_{p,q}$ denotes the standard symplectic root matrix with
-entry one at $(p,q)$.
+
+for distinct symplectic positions $`p,q`$ and a nonzero real scalar $`c`$.
+Here $`E_{p,q}`$ denotes the standard symplectic root matrix with
+entry one at $`(p,q)`$.
 
 **Proof.** The normalized rank-one homomorphism sends the upper root
 vector into the prescribed root space. Its compatibility with the
 Cartan involution sends the lower root vector into the opposite
 root space. Both vectors are nonzero and satisfy the rank-one
 bracket identity. The comparison with the diagonal symplectic
-Cartan identifies these vectors with $cE_{p,q}$ and $c^{-1}E_{q,p}$.
+Cartan identifies these vectors with $`cE_{p,q}`$ and $`c^{-1}E_{q,p}`$.
 The smooth one-parameter subgroup property identifies the projected
 rotation with the exponential of its normalized compact generator,
 which is the difference of the two vectors. The compatibility of
-the exponentials gives the displayed formula. $\square$
+the exponentials gives the displayed formula. $`\square`$
 
 **Corollary.** Suppose the projections of the prescribed rotations
 are smooth curves in the compact symplectic matrix subgroup and
@@ -84,14 +86,14 @@ the spherical petite Weyl constituent set for those projected curves.
 homomorphism. The projected curves belong to the compact
 symplectic subgroup, so the
 [[node:unitary_shimura.type_c_compact_root_weights|exterior weight and realization results]]
-apply. $\square$
+apply. $`\square`$
 
 **Corollary.** Under the same hypotheses, every inflated two-row
-class of degree $j$ with $1\le j$ and $2j\le n$ occurs in the
+class of degree $`j`$ with $`1\le j`$ and $`2j\le n`$ occurs in the
 spherical petite Weyl constituent set for the projected normalized curves.
 
 **Proof.** The proposition gives the normalized exponential form.
-Apply the [[node:unitary_shimura.type_c_mixed_exterior_tensor|mixed exterior tensor realization]]. $\square$
+Apply the [[node:unitary_shimura.type_c_mixed_exterior_tensor|mixed exterior tensor realization]]. $`\square`$
 
 **Corollary.** If the two chosen symplectic positions represent the
 root functional and the projected curve is compact orthogonal, the
@@ -100,8 +102,8 @@ with one of the two orientations of the real parameter.
 
 **Proof.** The normalized opposite root coefficients at the specified
 positions are reciprocal. Differentiating orthogonality forces them
-to equal $1$ or $-1$. The exponential comparison gives the claimed
-orientation. $\square$
+to equal $`1`$ or $`-1`$. The exponential comparison gives the claimed
+orientation. $`\square`$
 
 **Corollary.** Suppose the Cartan subalgebra corresponds to the full
 diagonal symplectic Cartan and the compact Weyl quotient is identified
@@ -113,24 +115,26 @@ petite as a Weyl representation.
 
 **Proof.** Use the ordered diagonal symplectic base. Its adjacent pairs
 satisfy the rank-two sign exclusions for the projected prescribed
-rotations. The root system has no embedded subsystem of type $G_2$.
+rotations. The root system has no embedded subsystem of type $`G_2`$.
 The [[node:unitary_shimura.linear_petite_spherical_sign|spherical sign comparison]]
-therefore applies to every irreducible constituent. $\square$
+therefore applies to every irreducible constituent. $`\square`$
 
-**Proposition.** Let $H,E,F$ be elements of a complete real normed
-algebra with $[E,F]=H$, $[H,E]=2E$, and $[H,F]=-2F$. If
-$[X,E]=aE$ and $[X,F]=-aF$ for $a\in\mathbb R$, conjugation by
-$\exp(\pi(E-F)/2)$ sends $X$ to $X-aH$.
+**Proposition.** Let $`H,E,F`$ be elements of a complete real normed
+algebra with $`[E,F]=H`$, $`[H,E]=2E`$, and $`[H,F]=-2F`$. If
+$`[X,E]=aE`$ and $`[X,F]=-aF`$ for $`a\in\mathbb R`$, conjugation by
+$`\exp(\pi(E-F)/2)`$ sends $`X`$ to $`X-aH`$.
 
 **Proof.** The function
+
 $$
 X+\frac a2(\cos(2t)-1)H-\frac a2\sin(2t)(E+F)
 $$
-has derivative equal to its bracket with $E-F$ acting on the left.
-Its value at $0$ is $X$. Multiplication on the left by
-$\exp(-t(E-F))$ and on the right by $\exp(t(E-F))$ gives a constant
-function. Evaluation at $t=\pi/2$ gives the stated reflection.
-$\square$
+
+has derivative equal to its bracket with $`E-F`$ acting on the left.
+Its value at $`0`$ is $`X`$. Multiplication on the left by
+$`\exp(-t(E-F))`$ and on the right by $`\exp(t(E-F))`$ gives a constant
+function. Evaluation at $`t=\pi/2`$ gives the stated reflection.
+$`\square`$
 
 **Corollary.** In positive rank, assume the split Cartan maps onto
 the diagonal symplectic Cartan and the group and Lie algebra
@@ -148,10 +152,10 @@ reflection. The regular diagonal criterion for the compact normalizer
 gives membership. The signed permutation of the matrix acts on the
 first diagonal block by the same reflection. Its action on the dual
 Cartan identifies its quotient class with the root reflection. The
-preceding spherical sign comparison now applies. $\square$
+preceding spherical sign comparison now applies. $`\square`$
 
 **Corollary.** Under the hypotheses of the preceding corollary, the
-spherical petite Weyl constituent set in positive-rank diagonal type $C$
+spherical petite Weyl constituent set in positive-rank diagonal type $`C`$
 is the set of irreducible petite Weyl representations for that
 identification.
 
@@ -162,34 +166,34 @@ representation as the trivial representation, an inflated two-row
 representation, or a signed subset representation. The
 [[node:unitary_shimura.trivial_spherical_petite_type|trivial compact type]]
 and the two exterior tensor realizations give all three classes of
-constituents. $\square$
+constituents. $`\square`$
 
 **Proposition.** For the compatible symplectic matrix comparison on
 the finite graph, every prescribed normalized compact rotation lifts
 to a smooth one-parameter subgroup projecting to that rotation. Its
 matrix image is in the orthogonal symplectic subgroup and has smooth
-matrix entries. It equals $\exp(t\,d(Z_\alpha))$, where $Z_\alpha$ is
-the original normalized tangent generator and $d$ is the compatible
+matrix entries. It equals $`\exp(t\thinspace d(Z_\alpha))`$, where $`Z_\alpha`$ is
+the original normalized tangent generator and $`d`$ is the compatible
 matrix Lie algebra isomorphism.
 
-**Proof.** Lift $Z_\alpha$ by the differential of the original
+**Proof.** Lift $`Z_\alpha`$ by the differential of the original
 projection and exponentiate its scalar multiples. Naturality of the
 exponential identifies the resulting projection with the prescribed
 one-parameter subgroup. These projected points are fixed by the
 original Cartan involution, so the symplectic matrices are orthogonal
 by the [[node:unitary_shimura.symplectic_matrix_cartan|compact image comparison]].
 Naturality on the matrix factor gives the indicated exponential.
-$\square$
+$`\square`$
 
 For the orientation comparison at prescribed positions, the matrix
 exponential identity and orthogonality suffice. The root-space
-calculation gives coefficients $c$ and $c^{-1}$ on opposite standard
-root matrices, and orthogonality forces $c=1$ or $c=-1$. This gives
+calculation gives coefficients $`c`$ and $`c^{-1}`$ on opposite standard
+root matrices, and orthogonality forces $`c=1`$ or $`c=-1`$. This gives
 one orientation for the whole projected curve, including the finite
 graph comparison.
 
 The same exponential identity determines the inverse of a quarter
-rotation by replacing $t$ with $-t$. Conjugation on the diagonal
+rotation by replacing $`t`$ with $`-t`$. Conjugation on the diagonal
 Lie Cartan then acts by the prescribed root coreflection, so the
 compact normalizer class of the quarter rotation corresponds to
 the indexed root reflection. The constituent equality and the

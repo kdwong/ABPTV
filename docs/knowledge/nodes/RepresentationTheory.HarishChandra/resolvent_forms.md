@@ -22,8 +22,10 @@ verification:
 
 # A subspace of linear forms satisfying a uniform estimate
 
-**Definition.** Let $P$ be a seminorm on a complex vector space $V$. For an endomorphism $A$ of $V$ take the subspace of $V^*$ consisting of the forms $f$ satisfying
+**Definition.** Let $`P`$ be a seminorm on a complex vector space $`V`$. For an endomorphism $`A`$ of $`V`$ take the subspace of $`V^*`$ consisting of the forms $`f`$ satisfying
+
 $$
- t|f(v)|\le D P(v+tAv)\qquad (v\in V,\ t>0)
+ t|f(v)|\le D P(v+tAv)\qquad (v\in V,\space t>0)
 $$
-for some $D\ge0$ depending on $f$. The triangle inequality and homogeneity show that this is a subspace.
+
+for some $`D\ge0`$ depending on $`f`$. The triangle inequality and homogeneity show that this is a subspace.

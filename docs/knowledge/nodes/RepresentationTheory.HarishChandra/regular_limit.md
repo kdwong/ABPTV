@@ -24,6 +24,6 @@ verification:
 
 # Limits of regular coefficients on a complex line
 
-**Lemma.** If $f$ has regular value $a$ at $x$ on a set $S$ in the character space, then $f(x+tu)\to a$ as $t\to0$ subject to $x+tu\in S$. If $S$ is generic along $u$, then $0$ belongs to the closure of the set of these $t$.
+**Lemma.** If $`f`$ has regular value $`a`$ at $`x`$ on a set $`S`$ in the character space, then $`f(x+tu)\to a`$ as $`t\to0`$ subject to $`x+tu\in S`$. If $`S`$ is generic along $`u`$, then $`0`$ belongs to the closure of the set of these $`t`$.
 
-**Proof.** On the indicated line write $d f=b$ with $d,b$ polynomial, $d(0)\ne0$ and $d(0)a=b(0)$. Near zero the quotient $b/d$ is continuous and coincides with $f$ on the given set. A subset of $\mathbb C$ with countable complement is dense. $\square$
+**Proof.** On the indicated line write $`d f=b`$ with $`d,b`$ polynomial, $`d(0)\ne0`$ and $`d(0)a=b(0)`$. Near zero the quotient $`b/d`$ is continuous and coincides with $`f`$ on the given set. A subset of $`\mathbb C`$ with countable complement is dense. $`\square`$

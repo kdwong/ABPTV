@@ -27,7 +27,7 @@ verification:
 
 # The specialization line in a space of morphisms
 
-Fix a complex spectral line and a parameter $x$. A morphism at $x$
+Fix a complex spectral line and a parameter $`x`$. A morphism at $`x`$
 is a line specialization if it is a regular specialization of a
 family of intertwining maps on the complement of a countable set.
 
@@ -41,6 +41,6 @@ specialization.
 **Proof.** The same fractions suffice on restriction. Remove both
 exceptional sets and the exceptions for the two families of
 intertwiners. The complement is infinite by uncountability of
-$\mathbb C$, hence determines polynomials. Apply the result on
+$`\mathbb C`$, hence determines polynomials. Apply the result on
 two by two minors. Scalar multiples are obtained by constant
-rescaling. $\square$
+rescaling. $`\square`$

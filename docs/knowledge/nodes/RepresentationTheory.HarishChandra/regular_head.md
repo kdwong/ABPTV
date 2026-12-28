@@ -25,16 +25,16 @@ verification:
 # Regular specialization in a parameter space of arbitrary dimension
 
 Consider polynomial families of simultaneous actions with
-the same admissible compact module. At $x$ suppose a morphism
-$L$ spans the morphism space, has greatest proper kernel and
-least nonzero image. On $S$ away from $x$ assume there is an
-injective morphism at each parameter. Then $L$ is a regular
-specialization on $S$ at $x$.
+the same admissible compact module. At $`x`$ suppose a morphism
+$`L`$ spans the morphism space, has greatest proper kernel and
+least nonzero image. On $`S`$ away from $`x`$ assume there is an
+injective morphism at each parameter. Then $`L`$ is a regular
+specialization on $`S`$ at $`x`$.
 
-**Proof.** Choose arbitrary such morphisms $A_z$ and put $A_x=L$.
-Fix $u,f$ with $f(Lu)\ne0$. Normalize by $f(Lu)/f(A_z u)$
+**Proof.** Choose arbitrary such morphisms $`A_z`$ and put $`A_x=L`$.
+Fix $`u,f`$ with $`f(Lu)\ne0`$. Normalize by $`f(Lu)/f(A_z u)`$
 away from the zeros of the denominator and take the zero
-map at its zeros. No $A_z u$ vanishes. Apply regularity of
+map at its zeros. No $`A_z u`$ vanishes. Apply regularity of
 coefficient ratios and the common denominator lemma to
 these vectors in a finite-dimensional compact subspace.
-$\square$
+$`\square`$

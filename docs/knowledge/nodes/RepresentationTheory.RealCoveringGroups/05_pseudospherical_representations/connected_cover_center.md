@@ -20,15 +20,17 @@ verification:
 
 # The center of a connected double cover
 
-**Lemma.** Let \(E\) be a connected Hausdorff topological group, and let
-\(p:E\to G\) be a surjective group homomorphism with kernel of order two.
-Then \(Z(E)=p^{-1}(Z(G))\).
+**Lemma.** Let $`E`$ be a connected Hausdorff topological group, and let
+$`p:E\to G`$ be a surjective group homomorphism with kernel of order two.
+Then $`Z(E)=p^{-1}(Z(G))`$.
 
-**Proof.** Surjectivity gives \(p(Z(E))\subseteq Z(G)\). Conversely, fix
-\(x\in p^{-1}(Z(G))\). The continuous map
-\[
+**Proof.** Surjectivity gives $`p(Z(E))\subseteq Z(G)`$. Conversely, fix
+$`x\in p^{-1}(Z(G))`$. The continuous map
+
+$$
 E\longrightarrow\ker p,\qquad y\longmapsto (yx)(xy)^{-1},
-\]
-takes values in a finite discrete subspace of \(E\). It is therefore
-constant, and its value at the identity is the identity. Thus \(x\) commutes
-with every \(y\in E\). \(\square\)
+$$
+
+takes values in a finite discrete subspace of $`E`$. It is therefore
+constant, and its value at the identity is the identity. Thus $`x`$ commutes
+with every $`y\in E`$. $`\square`$

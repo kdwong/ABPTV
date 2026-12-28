@@ -25,10 +25,10 @@ particular, several general results retain the namespace
 ## Central characters of groups
 
 A [central character](CentralCharacters/GroupCentralCharacter.lean) of
-a complex representation of a group $G$ is a homomorphism
-$\chi:Z(G)\to\mathbb C^\times$ such that each $z\in Z(G)$ acts by
-$\chi(z)$. See [existence and uniqueness](CentralCharacters/CentralCharacterExistence.lean)
-for irreducible finite-dimensional representations. When $Z(G)$ has
+a complex representation of a group $`G`$ is a homomorphism
+$`\chi:Z(G)\to\mathbb C^\times`$ such that each $`z\in Z(G)`$ acts by
+$`\chi(z)`$. See [existence and uniqueness](CentralCharacters/CentralCharacterExistence.lean)
+for irreducible finite-dimensional representations. When $`Z(G)`$ has
 finite index, see also [complete reducibility for a fixed central
 character](CentralCharacters/Semisimplicity.lean) and
 [finite-dimensionality of irreducible representations with a central

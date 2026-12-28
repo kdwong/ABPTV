@@ -91,9 +91,9 @@ the separate theorem goals on
 [[node:unitary_shimura.borel_cartan_comparison|Borel and Cartan comparisons]],
 and [[node:unitary_shimura.connected_double_cover_existence|existence and uniqueness of the connected double cover]].
 
-Let \(\mathbf G\) be a connected, simple, algebraically simply connected
+Let $`\mathbf G`$ be a connected, simple, algebraically simply connected
 [[node:affine_group_schemes.algebraic_group_definition|algebraic group]] over
-\(\mathbb R\), split over \(\mathbb R\), and put \(G=\mathbf G(\mathbb R)\).
+$`\mathbb R`$, split over $`\mathbb R`$, and put $`G=\mathbf G(\mathbb R)`$.
 Here real points have the meaning of the existing
 [[node:affine_group_schemes.points_functor_definition|functor of points]].
 The algebraic assumptions are combined in the
@@ -107,11 +107,11 @@ by maximality after actual extension to an algebraic closure. The underlying
 [[node:affine_group_schemes.closed_normal_subgroups|subgroup schemes]] use the
 existing group objects and their subobjects.
 Algebraic simple connectedness is expressed by requiring every central
-isogeny \(\mathbf H\to\mathbf G\) from a smooth geometrically connected
+isogeny $`\mathbf H\to\mathbf G`$ from a smooth geometrically connected
 affine algebraic group to be an isomorphism. Here a central isogeny is a
 finite faithfully flat group-scheme homomorphism whose kernel is central
 on every test-scheme point group. This condition does not assert
-topological simple connectedness of \(G\).
+topological simple connectedness of $`G`$.
 The all-test-scheme formulation is given in
 [[node:reductive_groups.central_isogeny_definition|central isogenies and algebraic simple connectedness]].
 The real points carry the
@@ -124,41 +124,43 @@ For the following Lie-theoretic definitions, supply finite-dimensional
 Hausdorff real Lie-group structures on these same carriers with these topologies.
 The subgroup inclusions used below are required to be smooth, with
 injective differential at the identity.
-Fix a smooth involutive automorphism $\theta$ of $G$ whose differential
+Fix a smooth involutive automorphism $`\theta`$ of $`G`$ whose differential
 is a [[node:unitary_shimura.cartan_involutions|Cartan involution]].
-Put $K=G^\theta$ and choose a real Borel
-subgroup $\mathbf B$ with point-image subgroup \(B\subseteq G\).
-Choose a subgroup $\mathbf N\subseteq\mathbf B$ satisfying the
+Put $`K=G^\theta`$ and choose a real Borel
+subgroup $`\mathbf B`$ with point-image subgroup $`B\subseteq G`$.
+Choose a subgroup $`\mathbf N\subseteq\mathbf B`$ satisfying the
 [[node:reductive_groups.unipotent_radical_definition|unipotent-radical condition]].
-Its real-point image under the composite inclusion into $\mathbf G$ is
-denoted by $N$. Equivalently, its elements are precisely the points
-factoring through both inclusions; in particular, $N\subseteq B$. Put
-\[
+Its real-point image under the composite inclusion into $`\mathbf G`$ is
+denoted by $`N`$. Equivalently, its elements are precisely the points
+factoring through both inclusions; in particular, $`N\subseteq B`$. Put
+
+$$
 A=B\cap\theta(B),\qquad M=A\cap K,\qquad A^0=(A)^0.
-\]
-Thus \(A\) denotes the entire intersection, whereas \(A^0\) denotes
+$$
+
+Thus $`A`$ denotes the entire intersection, whereas $`A^0`$ denotes
 its identity component. Its identification with a full split Cartan
 subgroup is included in the Borel--Cartan comparison theorem goal.
-Write \(\mathfrak a=\operatorname{Lie}(A)\),
-\(\mathfrak g_0=\operatorname{Lie}(G)\),
-\(\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0\), and
-\(\mathfrak a^*_{\mathbb C}=\operatorname{Hom}_{\mathbb R}(\mathfrak a,\mathbb C)\).
-Let \(\Delta\subset\mathfrak a^*\) be the root system, choose the positive
-roots determined by \(B\), and let \(W\) be its Weyl group. The action on
-parameters is \((w\nu)(H)=\nu(w^{-1}H)\).
+Write $`\mathfrak a=\mathrm{Lie}(A)`$,
+$`\mathfrak g_0=\mathrm{Lie}(G)`$,
+$`\mathfrak g=\mathbb C\otimes_{\mathbb R}\mathfrak g_0`$, and
+$`\mathfrak a^*_{\mathbb C}=\mathrm{Hom}_{\mathbb R}(\mathfrak a,\mathbb C)`$.
+Let $`\Delta\subset\mathfrak a^*`$ be the root system, choose the positive
+roots determined by $`B`$, and let $`W`$ be its Weyl group. The action on
+parameters is $`(w\nu)(H)=\nu(w^{-1}H)`$.
 The Cartan Lie subalgebra and the Borel Lie subalgebra are identified with
-the ranges of the actual differentials of the inclusions of $A$ and $B$,
+the ranges of the actual differentials of the inclusions of $`A`$ and $`B`$,
 respectively. Their linear identifications are induced by those
-differentials. Assume explicitly that $\mathfrak g_0$ is finite dimensional
+differentials. Assume explicitly that $`\mathfrak g_0`$ is finite dimensional
 and semisimple with nondegenerate Killing form, that the image of
-$\operatorname{Lie}(A)$ is a Cartan
+$`\mathrm{Lie}(A)`$ is a Cartan
 subalgebra, and that its adjoint action is triangularizable over
-$\mathbb R$. In particular, neither an unrelated Cartan subalgebra nor
+$`\mathbb R`$. In particular, neither an unrelated Cartan subalgebra nor
 an independently chosen root system is part of this notation. The roots
-determined by $B$ are defined by the condition that their root spaces lie
+determined by $`B`$ are defined by the condition that their root spaces lie
 in its actual Lie subalgebra. The assertion that these roots form a
 positive system is a separate theorem. A specified base of the existing
-canonical root system is compatible with $B$ precisely when its positive
+canonical root system is compatible with $`B`$ precisely when its positive
 roots are exactly this root-space-containment subset.
 The [[node:unitary_shimura.cartan_decomposition|Cartan eigenspace decomposition]]
 gives the direct sum and bracket relations for a specified Lie involution.
@@ -168,58 +170,60 @@ The [[node:root_data.lie_root_system|Lie-root construction and Weyl evaluation]]
 use the actual Cartan subalgebra and canonical root system. Their comparison
 with the roots of the algebraic torus remains a separate theorem.
 
-**Lemma.** If $\theta$ is involutive, then $\theta(A)=A$ and
-$x\in A$ if and only if $x\in B$ and $\theta(x)\in B$. For every
-automorphism $\theta$, one has $M=B\cap K$.
+**Lemma.** If $`\theta`$ is involutive, then $`\theta(A)=A`$ and
+$`x\in A`$ if and only if $`x\in B`$ and $`\theta(x)\in B`$. For every
+automorphism $`\theta`$, one has $`M=B\cap K`$.
 
 **Proof.** Involutivity interchanges the two subgroups in
-$B\cap\theta(B)$. If $x\in B\cap K$, then
-$x=\theta(x)\in\theta(B)$, giving $x\in A\cap K$. The reverse
-inclusion follows from $A\subseteq B$. $\square$
+$`B\cap\theta(B)`$. If $`x\in B\cap K`$, then
+$`x=\theta(x)\in\theta(B)`$, giving $`x\in A\cap K`$. The reverse
+inclusion follows from $`A\subseteq B`$. $`\square`$
 
-A **central double cover** of \(G\) is a surjective covering homomorphism
-\(p:\widetilde G\to G\) whose kernel is the central subgroup
-\(\{1,\epsilon\}\), with \(\epsilon\ne1\). Write
-\(\widetilde H=p^{-1}(H)\) for a subgroup \(H\subseteq G\).
-A representation \(\pi\) of \(\widetilde H\) is **genuine** if
-\(\pi(\epsilon)=-\operatorname{id}\).
-The restriction of the covering projection to \(\widetilde H\) is described by
+A **central double cover** of $`G`$ is a surjective covering homomorphism
+$`p:\widetilde G\to G`$ whose kernel is the central subgroup
+$`\lbrace1,\epsilon\rbrace`$, with $`\epsilon\ne1`$. Write
+$`\widetilde H=p^{-1}(H)`$ for a subgroup $`H\subseteq G`$.
+A representation $`\pi`$ of $`\widetilde H`$ is **genuine** if
+$`\pi(\epsilon)=-\mathrm{id}`$.
+The restriction of the covering projection to $`\widetilde H`$ is described by
 [[node:unitary_shimura.covering_subgroups|central covers over subgroups]].
 For Lie-group statements, the actual covering projection is also smooth.
 The [[node:unitary_shimura.central_double_cover_definition|topological and smooth central-cover definitions]]
 retain the original extension, restricted projection, and distinguished
 kernel element in the subgroup cover.
-For the principal theorems, \(\widetilde G\) is the connected nontrivial
-double cover of \(G\): the smooth central-cover condition is supplemented
+For the principal theorems, $`\widetilde G`$ is the connected nontrivial
+double cover of $`G`$: the smooth central-cover condition is supplemented
 by connectedness of the same total group. Existence and uniqueness are
 separate assertions. A trivial double cover is allowed in statements that
 explicitly treat the linear case.
 
-Write $\widetilde K=p^{-1}(K)$ and suppose that it is compact. Its map
-to $G$ is the restriction of $p$. Fix a complex reductive algebraic group
-$K_{\mathbb C}$ with compact real form $\widetilde K$, including the
-element $\epsilon$ of the covering kernel. The complexified adjoint
-action of $p|_{\widetilde K}$ and the differential of this map determine
+Write $`\widetilde K=p^{-1}(K)`$ and suppose that it is compact. Its map
+to $`G`$ is the restriction of $`p`$. Fix a complex reductive algebraic group
+$`K_{\mathbb C}`$ with compact real form $`\widetilde K`$, including the
+element $`\epsilon`$ of the covering kernel. The complexified adjoint
+action of $`p|_{\widetilde K}`$ and the differential of this map determine
 the actions and embedding of the specified
 [[node:unitary_shimura.harish_chandra_modules|algebraic Harish-Chandra pair]]
-$(\mathfrak g,K_{\mathbb C})$.
+$`(\mathfrak g,K_{\mathbb C})`$.
 
-In the sequel a Harish-Chandra module has a rational $K_{\mathbb C}$-action,
+In the sequel a Harish-Chandra module has a rational $`K_{\mathbb C}`$-action,
 with the compatibility, finite multiplicities and finite generation in
 that definition. A **compact type** is the isomorphism class of a
-finite-dimensional irreducible rational $K_{\mathbb C}$-module. For
-the compact realization one uses its restriction to $\widetilde K$.
+finite-dimensional irreducible rational $`K_{\mathbb C}`$-module. For
+the compact realization one uses its restriction to $`\widetilde K`$.
 The [[node:unitary_shimura.smooth_locally_finite|restricted action]]
-on each finite-dimensional subspace stable under $K_{\mathbb C}$ is
-smooth. Genuineness means that $\epsilon$ acts by $-\operatorname{id}$.
+on each finite-dimensional subspace stable under $`K_{\mathbb C}`$ is
+smooth. Genuineness means that $`\epsilon`$ acts by $`-\mathrm{id}`$.
 
 A **Hermitian form** is a conjugate-linear-in-the-first-variable,
-linear-in-the-second-variable form \(h\) with
-\(h(w,v)=\overline{h(v,w)}\). It is **invariant** when
-\[
+linear-in-the-second-variable form $`h`$ with
+$`h(w,v)=\overline{h(v,w)}`$. It is **invariant** when
+
+$$
 h(kv,kw)=h(v,w),\qquad h(Xv,w)+h(v,Xw)=0
-\]
-for every \(k\in\widetilde K\) and \(X\in\mathfrak g_0\).
+$$
+
+for every $`k\in\widetilde K`$ and $`X\in\mathfrak g_0`$.
 A Harish-Chandra module is **unitarizable** when it admits a positive definite
 invariant Hermitian form. See
 [[node:unitary_shimura.invariant_hermitian_forms|invariant forms]]
@@ -227,8 +231,8 @@ and [[node:unitary_shimura.hermitian_harish_chandra_modules|Hermitian Harish-Cha
 
 Throughout the statements below, equality of irreducible representations
 means isomorphism. Positive semidefiniteness means
-$\operatorname{Re}h(v,v)\geq0$ for every $v$ and permits nonzero radical
-vectors. Positive definiteness requires $\operatorname{Re}h(v,v)>0$
-for every $v\ne0$.
+$`\mathrm{Re}h(v,v)\geq0`$ for every $`v`$ and permits nonzero radical
+vectors. Positive definiteness requires $`\mathrm{Re}h(v,v)>0`$
+for every $`v\ne0`$.
 
 The earlier Lean edition contains supporting arguments in [`AlgebraicSubgroupNotation.lean`](https://github.com/kdwong/ABPTV/blob/975b0697b5c2249e2b5329775a985cd1792dda7d/lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/AlgebraicSubgroupNotation.lean).

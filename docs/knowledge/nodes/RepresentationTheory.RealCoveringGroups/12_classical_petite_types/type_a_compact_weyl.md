@@ -34,25 +34,25 @@ verification:
 
 # The compact Weyl quotient in type A
 
-Let $n\geq 1$, let $G=\operatorname{SL}(n,\mathbb R)$, and let $A$
-be the subgroup of determinant-one diagonal matrices. Let $K$ be the
-image of $\operatorname{SO}(n)$ under its inclusion in $G$. Put
-$N=K\cap N_G(A)$ and $M=K\cap A$.
+Let $`n\geq 1`$, let $`G=\mathrm{SL}(n,\mathbb R)`$, and let $`A`$
+be the subgroup of determinant-one diagonal matrices. Let $`K`$ be the
+image of $`\mathrm{SO}(n)`$ under its inclusion in $`G`$. Put
+$`N=K\cap N_G(A)`$ and $`M=K\cap A`$.
 
-**Proposition.** The homomorphism $N\to S_n$ assigning to a matrix
+**Proposition.** The homomorphism $`N\to S_n`$ assigning to a matrix
 the permutation of the row indices of its nonzero column entries is
-surjective with kernel $M$. Thus $N/M\simeq S_n$.
+surjective with kernel $`M`$. Thus $`N/M\simeq S_n`$.
 
-**Proof.** If $g\in N$ and $a$ is a positive diagonal matrix of
-determinant one, then $b=g^{-1}ag$ is diagonal. Fix a column $j$
-and choose $i$ with $g_{ij}\ne 0$. The equality $ag=gb$ gives
-$b_{jj}=a_{ii}>0$. Thus $g$ normalizes the positive diagonal torus
+**Proof.** If $`g\in N`$ and $`a`$ is a positive diagonal matrix of
+determinant one, then $`b=g^{-1}ag`$ is diagonal. Fix a column $`j`$
+and choose $`i`$ with $`g_{ij}\ne 0`$. The equality $`ag=gb`$ gives
+$`b_{jj}=a_{ii}>0`$. Thus $`g`$ normalizes the positive diagonal torus
 and is a signed permutation matrix. Conversely, every determinant-one
 signed permutation matrix conjugates a diagonal matrix by permuting
-its diagonal entries and therefore belongs to $N$.
+its diagonal entries and therefore belongs to $`N`$.
 
 Each column has a unique nonzero entry. Matrix multiplication composes
 the corresponding permutations, and the kernel consists of the
-diagonal matrices in $N$. Every permutation is represented by a
+diagonal matrices in $`N`$. Every permutation is represented by a
 determinant-one signed permutation matrix. The first isomorphism
-theorem gives the assertion. $\square$
+theorem gives the assertion. $`\square`$

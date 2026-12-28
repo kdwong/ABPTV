@@ -26,44 +26,44 @@ verification:
 
 # Lie bases from a splitting Cartan
 
-**Proposition.** Let $K$ be a field of characteristic zero. Let
-$\mathfrak g$ be a finite-dimensional Lie algebra over $K$ with
-nondegenerate Killing form, $\mathfrak h$ a splitting Cartan
-subalgebra, and $\Delta$ a base of its root system. For every
-$\alpha\in\Delta$, choose a normalized $\mathfrak{sl}_2$ triple
-$(\alpha^\vee,e_\alpha,f_\alpha)$ with $e_\alpha$ and $f_\alpha$
-in the root spaces of $\alpha$ and $-\alpha$, respectively. Then
-the $e_\alpha,f_\alpha$ generate $\mathfrak g$. Together with the
+**Proposition.** Let $`K`$ be a field of characteristic zero. Let
+$`\mathfrak g`$ be a finite-dimensional Lie algebra over $`K`$ with
+nondegenerate Killing form, $`\mathfrak h`$ a splitting Cartan
+subalgebra, and $`\Delta`$ a base of its root system. For every
+$`\alpha\in\Delta`$, choose a normalized $`\mathfrak{sl}_2`$ triple
+$`(\alpha^\vee,e_\alpha,f_\alpha)`$ with $`e_\alpha`$ and $`f_\alpha`$
+in the root spaces of $`\alpha`$ and $`-\alpha`$, respectively. Then
+the $`e_\alpha,f_\alpha`$ generate $`\mathfrak g`$. Together with the
 simple coroots they give a Lie algebra basis in the sense of
-Mathlib, with Cartan matrix equal to that of $\Delta$.
+Mathlib, with Cartan matrix equal to that of $`\Delta`$.
 
-**Proof.** The brackets $[e_\alpha,f_\alpha]$ give the simple
-coroots, which span $\mathfrak h$. Let $\beta$ be a root such
-that $\alpha+\beta$ is a root. In the $\alpha$-string through
-$\beta$, the lowering powers of a highest vector give nonzero
-vectors at the positions of $\beta$ and $\alpha+\beta$. The
-$\mathfrak{sl}_2$ bracket formula shows that $e_\alpha$ takes
-the vector at $\beta$ to a nonzero multiple of the vector at
-$\alpha+\beta$. Each nonzero root space is one-dimensional.
+**Proof.** The brackets $`[e_\alpha,f_\alpha]`$ give the simple
+coroots, which span $`\mathfrak h`$. Let $`\beta`$ be a root such
+that $`\alpha+\beta`$ is a root. In the $`\alpha`$-string through
+$`\beta`$, the lowering powers of a highest vector give nonzero
+vectors at the positions of $`\beta`$ and $`\alpha+\beta`$. The
+$`\mathfrak{sl}_2`$ bracket formula shows that $`e_\alpha`$ takes
+the vector at $`\beta`$ to a nonzero multiple of the vector at
+$`\alpha+\beta`$. Each nonzero root space is one-dimensional.
 Induction by addition of simple roots, applied to both signs,
 therefore gives every root space. These spaces and
-$\mathfrak h$ span $\mathfrak g$. The Cartan bracket is given by
-the root-coroot pairing. For distinct simple roots $\alpha,\beta$
-the difference $\alpha-\beta$ is absent, so
-$[e_\alpha,f_\beta]=0$. $\square$
+$`\mathfrak h`$ span $`\mathfrak g`$. The Cartan bracket is given by
+the root-coroot pairing. For distinct simple roots $`\alpha,\beta`$
+the difference $`\alpha-\beta`$ is absent, so
+$`[e_\alpha,f_\beta]=0`$. $`\square`$
 
 **Corollary.** With the notation of the proposition, let
-$\mathfrak s\subseteq\mathfrak g$ be a Lie subalgebra containing
-every $e_\alpha$ for $\alpha\in\Delta$. Then $\mathfrak s$
-contains the root space of each positive root for $\Delta$.
+$`\mathfrak s\subseteq\mathfrak g`$ be a Lie subalgebra containing
+every $`e_\alpha`$ for $`\alpha\in\Delta`$. Then $`\mathfrak s`$
+contains the root space of each positive root for $`\Delta`$.
 
 **Proof.** Each simple positive root space is spanned by its
-nonzero vector $e_\alpha$. Every positive root is obtained by
+nonzero vector $`e_\alpha`$. Every positive root is obtained by
 successive additions of simple roots with all partial sums roots.
 At each step the root-string bracket used in the proposition gives a
-nonzero vector in the new root space, which lies in $\mathfrak s$
-because both entries of the bracket lie in $\mathfrak s$. That
-vector spans the new root space. $\square$
+nonzero vector in the new root space, which lies in $`\mathfrak s`$
+because both entries of the bracket lie in $`\mathfrak s`$. That
+vector spans the new root space. $`\square`$
 
 **Corollary.** Suppose two simple Lie algebras as in the proposition
 have bases of their root systems with matching Cartan matrices.
@@ -78,24 +78,24 @@ matching Cartan matrices. Compose the inverse of the first projection
 with the second projection. This carries each prescribed simple root
 vector to its counterpart. Taking the bracket of the two vectors of
 opposite sign gives the same assertion for the simple coroot.
-$\square$
+$`\square`$
 
-**Corollary.** Let $\mathfrak g_1$ be simple and let $\mathfrak g_2$
+**Corollary.** Let $`\mathfrak g_1`$ be simple and let $`\mathfrak g_2`$
 have nondegenerate Killing form. Suppose both are finite-dimensional
-over $K$ and have splitting Cartans whose root systems admit bases
+over $`K`$ and have splitting Cartans whose root systems admit bases
 of the same Cartan type. There is an isomorphism
-$\mathfrak g_1\simeq\mathfrak g_2$ carrying the specified splitting
-Cartan of $\mathfrak g_1$ onto that of $\mathfrak g_2$.
+$`\mathfrak g_1\simeq\mathfrak g_2`$ carrying the specified splitting
+Cartan of $`\mathfrak g_1`$ onto that of $`\mathfrak g_2`$.
 
 **Proof.** The matching Cartan types give an isomorphism of the
-root systems. Irreducibility of the root system of $\mathfrak g_1$
-transfers along this isomorphism, so $\mathfrak g_2$ is simple.
+root systems. Irreducibility of the root system of $`\mathfrak g_1`$
+transfers along this isomorphism, so $`\mathfrak g_2`$ is simple.
 The preceding proposition gives Lie algebra bases with the same
 Cartan matrix after relabelling the simple roots. In the proof of the
 isomorphism theorem for simple Lie algebras with matching Cartan
 matrices, the subalgebra generated by the paired simple root vectors
-in $\mathfrak g_1\times\mathfrak g_2$ projects isomorphically onto each
+in $`\mathfrak g_1\times\mathfrak g_2`$ projects isomorphically onto each
 factor. Bracketing the paired vectors for opposite simple roots gives
 the corresponding pairs of simple coroots. The resulting isomorphism
 therefore carries each simple coroot to its counterpart. These coroots
-span their respective Cartans. $\square$
+span their respective Cartans. $`\square`$

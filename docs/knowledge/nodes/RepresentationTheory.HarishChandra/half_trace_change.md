@@ -22,14 +22,15 @@ verification:
 
 # Transport of the normalizing character
 
-**Lemma.** Let $r:\mathfrak p\to\mathfrak l$ and
-$r':\mathfrak p'\to\mathfrak l'$ be Levi projections. If a Lie
-isomorphism $u:\mathfrak p'\to\mathfrak p$ maps $\ker r'$ onto
-$\ker r$, then
+**Lemma.** Let $`r:\mathfrak p\to\mathfrak l`$ and
+$`r':\mathfrak p'\to\mathfrak l'`$ be Levi projections. If a Lie
+isomorphism $`u:\mathfrak p'\to\mathfrak p`$ maps $`\ker r'`$ onto
+$`\ker r`$, then
+
 $$
   \rho_P(uY)=\rho_{P'}(Y)\qquad(Y\in\mathfrak p').
 $$
 
 **Proof.** Restriction gives an isomorphism of the two kernels.
-It conjugates $\operatorname{ad}(Y)|_{\ker r'}$ to
-$\operatorname{ad}(uY)|_{\ker r}$. Take half the trace. $\square$
+It conjugates $`\mathrm{ad}(Y)|_{\ker r'}`$ to
+$`\mathrm{ad}(uY)|_{\ker r}`$. Take half the trace. $`\square`$

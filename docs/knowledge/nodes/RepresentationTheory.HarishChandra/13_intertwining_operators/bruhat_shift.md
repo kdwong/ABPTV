@@ -25,10 +25,11 @@ verification:
 
 # The strict estimate before cancellation of the modular shifts
 
-**Proposition.** Let $x$ and $\xi$ be strictly positive on the simple roots and coroots outside the Levi and zero on the Levi simple roots and coroots. Suppose $w$ is a minimal representative modulo the Levi Weyl group and $\operatorname{Re}\mu\le-x(w\rho_M)$. Let $\beta$ be a nonnegative integral combination of positive roots, with some non-Levi term when $w=1$. Write $d_w$ for the weighted sum of positive roots with negative inverse image. Then
+**Proposition.** Let $`x`$ and $`\xi`$ be strictly positive on the simple roots and coroots outside the Levi and zero on the Levi simple roots and coroots. Suppose $`w`$ is a minimal representative modulo the Levi Weyl group and $`\mathrm{Re}\mu\le-x(w\rho_M)`$. Let $`\beta`$ be a nonnegative integral combination of positive roots, with some non-Levi term when $`w=1`$. Write $`d_w`$ for the weighted sum of positive roots with negative inverse image. Then
+
 $$
- \operatorname{Re}\mu+x(w(\xi-(\rho_m-\rho_M)))-x(d_w)-x(\beta)
+ \mathrm{Re}\mu+x(w(\xi-(\rho_m-\rho_M)))-x(d_w)-x(\beta)
  < x(\xi)-x(\rho_m).
 $$
 
-**Proof.** The inequality on $\mu$ cancels the Levi term. The identity $\rho_m-w\rho_m=d_w$ gives an upper bound $x(w\xi)-x(\rho_m)-x(\beta)$. The strict Weyl inequality suffices if $w\ne1$. If $w=1$ the non-Levi term gives $x(\beta)>0$. $\square$
+**Proof.** The inequality on $`\mu`$ cancels the Levi term. The identity $`\rho_m-w\rho_m=d_w`$ gives an upper bound $`x(w\xi)-x(\rho_m)-x(\beta)`$. The strict Weyl inequality suffices if $`w\ne1`$. If $`w=1`$ the non-Levi term gives $`x(\beta)>0`$. $`\square`$

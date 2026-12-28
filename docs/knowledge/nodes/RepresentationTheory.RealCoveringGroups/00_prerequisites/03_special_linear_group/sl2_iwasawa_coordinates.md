@@ -63,21 +63,31 @@ lean:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), Rank-one source maps following (4.3), p. 710, and source rotations following (4.7), p. 711. The explicit Iwasawa coordinates are auxiliary standard Lie-group background for constructing and studying the source cover. These coordinate formulas are not a separately stated result of ABPTV.
 
-For $z\in S^1=\{w\in\mathbb C:|w|=1\}$ and $t,x\in\mathbb R$, put
+For $`z\in S^1=\lbrace w\in\mathbb C:|w|=1\rbrace`$ and $`t,x\in\mathbb R`$, put
+
 $$
-R(z)=\begin{pmatrix}\operatorname{Re}z&\operatorname{Im}z\\-\operatorname{Im}z&\operatorname{Re}z\end{pmatrix},\qquad
+R(z)=\begin{pmatrix}\mathrm{Re}z&\mathrm{Im}z\\-\mathrm{Im}z&\mathrm{Re}z\end{pmatrix},\qquad
 A(t)=\begin{pmatrix}e^t&0\\0&e^{-t}\end{pmatrix},\qquad
 N(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix}.
 $$
-These are elements of the existing group $\operatorname{SL}_2(\mathbb R)$, with its matrix topology.
 
-**Theorem.** Let $g=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\in\operatorname{SL}_2(\mathbb R)$. Define
+These are elements of the existing group $`\mathrm{SL}_2(\mathbb R)`$, with its matrix topology.
+
+**Theorem.** Let
+
+$$
+g=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb R).
+$$
+
+Define
+
 $$
 r=\sqrt{a^2+c^2},\qquad
 z=\frac a r-i\frac c r,\qquad
 t=\log r,\qquad
 x=\frac{ab+cd}{a^2+c^2}.
 $$
-Then $r>0$, $z\in S^1$, and $g=R(z)A(t)N(x)$. The functions $g\mapsto z$, $g\mapsto t$, and $g\mapsto x$, and the three displayed matrix functions, are continuous. At $g=I$ the coordinates are $z=1$, $t=0$, and $x=0$. Moreover, the map $g\mapsto(z,t,x)$ is a homeomorphism from $\operatorname{SL}_2(\mathbb R)$ to $S^1\times\mathbb R^2$, with inverse $(z,t,x)\mapsto R(z)A(t)N(x)$.
 
-**Proof.** The determinant equation $ad-bc=1$ implies that the first column is nonzero, so $r>0$. The equation $r^2=a^2+c^2$ gives $|z|=1$. Matrix multiplication, the determinant equation, and $e^{\log r}=r$ give the asserted factorization. Each coordinate is a composition of continuous functions with a denominator that is everywhere nonzero. The identity coordinates follow by substitution. Conversely, the first-column radius of $R(z)A(t)N(x)$ is $e^t$, its circle coordinate is $z$, and its unipotent coordinate is $x$, as direct matrix multiplication shows. Thus the two continuous maps are inverse to one another. $\square$
+Then $`r>0`$, $`z\in S^1`$, and $`g=R(z)A(t)N(x)`$. The functions $`g\mapsto z`$, $`g\mapsto t`$, and $`g\mapsto x`$, and the three displayed matrix functions, are continuous. At $`g=I`$ the coordinates are $`z=1`$, $`t=0`$, and $`x=0`$. Moreover, the map $`g\mapsto(z,t,x)`$ is a homeomorphism from $`\mathrm{SL}_2(\mathbb R)`$ to $`S^1\times\mathbb R^2`$, with inverse $`(z,t,x)\mapsto R(z)A(t)N(x)`$.
+
+**Proof.** The determinant equation $`ad-bc=1`$ implies that the first column is nonzero, so $`r>0`$. The equation $`r^2=a^2+c^2`$ gives $`|z|=1`$. Matrix multiplication, the determinant equation, and $`e^{\log r}=r`$ give the asserted factorization. Each coordinate is a composition of continuous functions with a denominator that is everywhere nonzero. The identity coordinates follow by substitution. Conversely, the first-column radius of $`R(z)A(t)N(x)`$ is $`e^t`$, its circle coordinate is $`z`$, and its unipotent coordinate is $`x`$, as direct matrix multiplication shows. Thus the two continuous maps are inverse to one another. $`\square`$

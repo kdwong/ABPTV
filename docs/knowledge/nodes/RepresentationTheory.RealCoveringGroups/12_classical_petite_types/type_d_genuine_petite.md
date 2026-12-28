@@ -30,11 +30,11 @@ verification:
 
 # Genuine petite compact types of the split even spin double cover
 
-For $n\geq 3$, the genuine petite compact types of the connected double
-cover of $\operatorname{Spin}(n,n)$ are the four families in [[result:12.8]].
+For $`n\geq 3`$, the genuine petite compact types of the connected double
+cover of $`\mathrm{Spin}(n,n)`$ are the four families in [[result:12.8]].
 Their inducing classes and contravariant Weyl multiplicities are those
 specified in Table 5, with the normalized complement label
-$\epsilon\sigma$ in even middle degree.
+$`\epsilon\sigma`$ in even middle degree.
 
 **Proof.** The compact comparison identifies the covering compact subgroup
 with the product of the two definite spin groups and identifies its Weyl
@@ -44,6 +44,6 @@ gives the exterior rows, with complementation corresponding to the
 Hodge operator in middle degree. Exchanging the compact factors
 preserves the Weyl action. The contravariant multiplicity follows from
 self-duality of the listed Weyl representations. The petite
-parametrization and the type $D$ Weyl classification give exhaustion.
+parametrization and the type $`D`$ Weyl classification give exhaustion.
 The proof in [[result:12.8]] specifies the highest weights and signs.
-$\square$
+$`\square`$

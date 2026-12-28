@@ -32,4 +32,4 @@ verification:
 
 **Proposition.** For irreducible admissible original inducing module, these conditions imply existence of a gallery value for the single wall, in any common compact realization.
 
-**Proof.** Construct both inner realizations on regular compact sections. The inverse image condition supplies the outer evaluations on the given direct representations by induction in stages. Transport finite generation of the inner source to its compact realization. The opposite line theorem gives the inner specialization and generic simplicity on that line. Apply the one-coordinate induction theorem. $\square$
+**Proof.** Construct both inner realizations on regular compact sections. The inverse image condition supplies the outer evaluations on the given direct representations by induction in stages. Transport finite generation of the inner source to its compact realization. The opposite line theorem gives the inner specialization and generic simplicity on that line. Apply the one-coordinate induction theorem. $`\square`$

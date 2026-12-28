@@ -25,8 +25,8 @@ verification:
 
 # The grading on the inverse limit
 
-**Definition.** The completed grading acts in each quotient by the induced grading. Denote its locally finite part by $J_a$.
+**Definition.** The completed grading acts in each quotient by the induced grading. Denote its locally finite part by $`J_a`$.
 
-**Lemma.** The space of vectors satisfying the eigenvector congruences of exponent $\chi$ in all degrees is the $\chi$-eigenspace of the completed grading.
+**Lemma.** The space of vectors satisfying the eigenvector congruences of exponent $`\chi`$ in all degrees is the $`\chi`$-eigenspace of the completed grading.
 
-**Proof.** All grading operators on the quotients commute with the transition maps, by evaluation on representatives. Equality in the inverse limit is equality in every quotient. $\square$
+**Proof.** All grading operators on the quotients commute with the transition maps, by evaluation on representatives. Equality in the inverse limit is equality in every quotient. $`\square`$

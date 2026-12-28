@@ -49,7 +49,7 @@ For applications to every original algebraic root, I supplies the normalized map
 
 All four results concern the original split reductive group, its original torus and coroots, and its specified smooth double cover. No assertion is obtained by assuming the existence of the root family whose construction is at issue. Theorem II assumes the normalized maps constructed in I; III accepts those integrated maps and the identified curve; IV accepts the resulting smooth curve and its proved periods.
 
-The nonmetaplectic endpoint has square one, with no claim of exact order two. For example, the rank-one map into $\mathrm{PGL}_2(\mathbb R)$ kills $-I$. In the metaplectic case the endpoint has exact order four because its square is the nonidentity covering-kernel element.
+The nonmetaplectic endpoint has square one, with no claim of exact order two. For example, the rank-one map into $`\mathrm{PGL}_2(\mathbb R)`$ kills $`-I`$. In the metaplectic case the endpoint has exact order four because its square is the nonidentity covering-kernel element.
 
 ## Relation to ABPTV
 

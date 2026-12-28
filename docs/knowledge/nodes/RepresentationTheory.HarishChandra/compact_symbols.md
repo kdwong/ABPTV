@@ -27,24 +27,25 @@ verification:
 # The scalar symbols of normalized induction
 
 Consider a simultaneous compact realization of normalized
-inductions with fixed inducing module, parameter $\nu_0+z\lambda$
-and differential $\sigma_z$. Extend $\lambda$ to $\eta$ on
-$\mathfrak g$ by zero on the nilradical and on $\mathfrak k$.
+inductions with fixed inducing module, parameter $`\nu_0+z\lambda`$
+and differential $`\sigma_z`$. Extend $`\lambda`$ to $`\eta`$ on
+$`\mathfrak g`$ by zero on the nilradical and on $`\mathfrak k`$.
 
 **Definition.** Put
+
 $$
- F_X(k)=\eta(\operatorname{Ad}(k)X)-\eta(X),\qquad
- L_X=\sigma_1(X)-\sigma_0(X)-\eta(X)\operatorname{id}.
+ F_X(k)=\eta(\mathrm{Ad}(k)X)-\eta(X),\qquad
+ L_X=\sigma_1(X)-\sigma_0(X)-\eta(X)\mathrm{id}.
 $$
 
-**Lemma.** For every $X$, the family $L_X+t\sigma_0(X)$ lifts
-multiplication by $F_X$.
+**Lemma.** For every $`X`$, the family $`L_X+t\sigma_0(X)`$ lifts
+multiplication by $`F_X`$.
 
-**Proof.** Decompose $\operatorname{Ad}(k)X$ into parabolic and
-compact summands. The compact differential is independent of $z$.
+**Proof.** Decompose $`\mathrm{Ad}(k)X`$ into parabolic and
+compact summands. The compact differential is independent of $`z`$.
 In the parabolic summand, normalized evaluation cancels all terms
-except the difference of characters. Thus $L_X$ is multiplication
-by $F_X$. By affine dependence,
-$L_X+t\sigma_0(X)=t\sigma_{1/t}(X)-\eta(X)$ for $t\ne0$, so this
+except the difference of characters. Thus $`L_X`$ is multiplication
+by $`F_X`$. By affine dependence,
+$`L_X+t\sigma_0(X)=t\sigma_{1/t}(X)-\eta(X)`$ for $`t\ne0`$, so this
 operator preserves every submodule at the reciprocal parameter.
-$\square$
+$`\square`$

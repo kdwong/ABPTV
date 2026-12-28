@@ -29,4 +29,4 @@ complex spanning set.
 **Proof.** Choose finitely many module generators and a finite
 basis of the Lie algebra. Apply all words in this basis to the
 generators. This is a countable set whose span is Lie stable and
-contains all the generators. $\square$
+contains all the generators. $`\square`$

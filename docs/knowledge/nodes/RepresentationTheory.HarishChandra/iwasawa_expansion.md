@@ -24,8 +24,10 @@ verification:
 
 # Iwasawa coefficients of a translated Lie algebra element
 
-**Definition.** For a set $N$ spanning a nilradical and for split and compact directions $H_i,Z_j$ we write the expansion
+**Definition.** For a set $`N`$ spanning a nilradical and for split and compact directions $`H_i,Z_j`$ we write the expansion
+
 $$
- \operatorname{Ad}(k^{-1})X=Y+U_k+\sum_i b_i(k)H_i-\sum_j c_j(k)Z_j
+ \mathrm{Ad}(k^{-1})X=Y+U_k+\sum_i b_i(k)H_i-\sum_j c_j(k)Z_j
 $$
-with $U_k\in\operatorname{span}N$ and fixed regular coefficients $b_i,c_j$. For a weight $\mu$ write $b_\mu=\sum_i\mu_i b_i$.
+
+with $`U_k\in\mathrm{span}N`$ and fixed regular coefficients $`b_i,c_j`$. For a weight $`\mu`$ write $`b_\mu=\sum_i\mu_i b_i`$.

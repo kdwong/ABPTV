@@ -25,14 +25,14 @@ verification:
 
 # An ordinary eigenform inside every nonzero submodule
 
-**Lemma.** Let $V$ be an admissible algebraic module for
-a reductive pair with integral Iwasawa grading $H$. In every
-nonzero submodule $C\subseteq V$ there is a submodule
-$U\subseteq C$ on which a nonzero form $f$ satisfies
-$f(\mathfrak uU)=0$ and $fH=\eta f$ for some $\eta\in\mathbb C$.
+**Lemma.** Let $`V`$ be an admissible algebraic module for
+a reductive pair with integral Iwasawa grading $`H`$. In every
+nonzero submodule $`C\subseteq V`$ there is a submodule
+$`U\subseteq C`$ on which a nonzero form $`f`$ satisfies
+$`f(\mathfrak uU)=0`$ and $`fH=\eta f`$ for some $`\eta\in\mathbb C`$.
 
-**Proof.** Generate $U$ by one nonzero element of $C$.
+**Proof.** Generate $`U`$ by one nonzero element of $`C`$.
 This is a Harish-Chandra module. Its first coinvariants
-are nonzero, finite dimensional and preserved by $H$. Choose
-an eigenform on them and extend its pullback linearly to $V$.
-$\square$
+are nonzero, finite dimensional and preserved by $`H`$. Choose
+an eigenform on them and extend its pullback linearly to $`V`$.
+$`\square`$

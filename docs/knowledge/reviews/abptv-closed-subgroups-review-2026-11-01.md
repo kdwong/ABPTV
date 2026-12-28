@@ -68,7 +68,7 @@ normality condition.
 
 The older dependency `affine_group_schemes.points_functor_definition`
 describes points over a field. The reviewed body explicitly defines
-$G(T)=\operatorname{Hom}_S(T,G)$ for an arbitrary base and arbitrary test
+$`G(T)=\mathrm{Hom}_S(T,G)`$ for an arbitrary base and arbitrary test
 scheme, including its group law induced by the group-scheme operations.
 Therefore the stronger generality of this node does not rely on an
 unstated generalization of that older entry.
@@ -76,7 +76,7 @@ unstated generalization of that older entry.
 ## Proofs and correspondence
 
 The proof of injectivity first uses that the forgetful functor from group
-objects to schemes over $S$ preserves monomorphisms. After this step,
+objects to schemes over $`S`$ preserves monomorphisms. After this step,
 cancellation of the underlying inclusion gives injectivity on every
 represented point group. The written proof now states this step, and
 `subgroupSchemePoints_injective` performs exactly this cancellation.
@@ -95,7 +95,7 @@ whole and trivial subgroups of an arbitrary group. The source correctly
 does not assert that the trivial subgroup scheme is closed over every
 base without an additional separation hypothesis.
 
-For a morphism $f:S'\to S$, `baseChangeSubgroup` applies the existing
+For a morphism $`f:S'\to S`$, `baseChangeSubgroup` applies the existing
 functor `(Over.pullback f).mapGrp` to the actual inclusion and takes its
 existing subobject. The private proof
 `baseChange_preservesMonomorphisms` establishes that this morphism is

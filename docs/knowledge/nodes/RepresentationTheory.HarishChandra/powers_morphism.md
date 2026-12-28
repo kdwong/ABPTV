@@ -24,6 +24,6 @@ verification:
 
 # Nilradical powers under linear maps
 
-**Lemma.** Let $X_i$ and $Y_i$ be two families of linear operators on $V$ and $W$ respectively. Let $V_d$ and $W_d$ be the sums of the images of all words of length $d$ in the respective families. If $f:V\to W$ satisfies $fX_i=Y_i f$, then $f(V_d)\subseteq W_d$. Equality holds for every $d$ if $f$ is surjective.
+**Lemma.** Let $`X_i`$ and $`Y_i`$ be two families of linear operators on $`V`$ and $`W`$ respectively. Let $`V_d`$ and $`W_d`$ be the sums of the images of all words of length $`d`$ in the respective families. If $`f:V\to W`$ satisfies $`fX_i=Y_i f`$, then $`f(V_d)\subseteq W_d`$. Equality holds for every $`d`$ if $`f`$ is surjective.
 
-**Proof.** In degree zero the assertions concern the image of $f$. Passing from $d$ to $d+1$ amounts to applying each operator and taking the sum. The intertwining relation carries inclusions and equalities to the next degree. $\square$
+**Proof.** In degree zero the assertions concern the image of $`f`$. Passing from $`d`$ to $`d+1`$ amounts to applying each operator and taking the sum. The intertwining relation carries inclusions and equalities to the next degree. $`\square`$

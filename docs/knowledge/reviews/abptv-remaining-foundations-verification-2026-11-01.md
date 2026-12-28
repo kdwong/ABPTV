@@ -75,7 +75,7 @@ condition for the original projection and its subgroup restriction.
 Both the smoothness predicate and the actual orbit derivative are proved
 independent of the auxiliary finite-dimensional norm and basis. The original
 vector-space operations are retained. The real Lie action
-`realLieAction` is exactly the restriction along $X\mapsto1\otimes X$ and
+`realLieAction` is exactly the restriction along $`X\mapsto1\otimes X`$ and
 allows the previously checked invariant-form and unitarizability predicates
 to be used directly.
 

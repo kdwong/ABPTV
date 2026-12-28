@@ -24,13 +24,14 @@ verification:
 
 # Nonnegative moments on a sum of eigenspaces
 
-**Lemma.** Suppose the operator $B$ of the difference formula satisfies the symmetry hypotheses. Let $F$ be a finite sum of eigenvectors with distinct nonnegative eigenvalues $r$. The quadratic form $\langle v,Bv\rangle$ is nonnegative on the span of these eigenvectors for the sum of the scalar products on the components.
+**Lemma.** Suppose the operator $`B`$ of the difference formula satisfies the symmetry hypotheses. Let $`F`$ be a finite sum of eigenvectors with distinct nonnegative eigenvalues $`r`$. The quadratic form $`\langle v,Bv\rangle`$ is nonnegative on the span of these eigenvectors for the sum of the scalar products on the components.
 
-**Proof.** For $v=\sum_r c_r v_r$, orthogonality gives $\langle v,Bv\rangle=\sum_r r c_r^2\|v_r\|^2\ge0$. $\square$
+**Proof.** For $`v=\sum_r c_r v_r`$, orthogonality gives $`\langle v,Bv\rangle=\sum_r r c_r^2\Vert v_r\Vert^2\ge0`$. $`\square`$
 
-**Proposition.** For the same $F$ put $G=BF$. For all real $x,y$ one has
+**Proposition.** For the same $`F`$ put $`G=BF`$. For all real $`x,y`$ one has
+
 $$
- 0\le \langle F,G\rangle x^2+2\|G\|^2xy+\langle G,BG\rangle y^2 .
+ 0\le \langle F,G\rangle x^2+2\Vert G\Vert^2xy+\langle G,BG\rangle y^2 .
 $$
 
-**Proof.** Apply the lemma to $v=xF+yG$. Symmetry gives $\langle F,BG\rangle=\langle G,G\rangle$. $\square$
+**Proof.** Apply the lemma to $`v=xF+yG`$. Symmetry gives $`\langle F,BG\rangle=\langle G,G\rangle`$. $`\square`$

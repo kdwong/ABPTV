@@ -25,4 +25,4 @@ verification:
 
 # Restriction, supremum seminorm and compact mean
 
-**Definition.** Given a homomorphism $\iota:L\to K$ from a compact Hausdorff group such that each regular function restricts continuously, put $r(f)=f\circ\iota$, $p(f)=\|r(f)\|_\infty$ and $m(f)=\int_L r(f)\,d\mu$ for a finite Borel measure $\mu$.
+**Definition.** Given a homomorphism $`\iota:L\to K`$ from a compact Hausdorff group such that each regular function restricts continuously, put $`r(f)=f\circ\iota`$, $`p(f)=\Vert r(f)\Vert_\infty`$ and $`m(f)=\int_L r(f)\thinspace d\mu`$ for a finite Borel measure $`\mu`$.

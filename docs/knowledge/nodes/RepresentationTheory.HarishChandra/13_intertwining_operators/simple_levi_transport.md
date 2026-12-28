@@ -24,15 +24,15 @@ verification:
 
 # Transport of the Levi simple roots
 
-Suppose $wy$ is dominant and $w$ inverts exactly those
-positive roots with strictly negative pairing against $y$.
-Then $w$ sends every simple root with zero pairing to a
+Suppose $`wy`$ is dominant and $`w`$ inverts exactly those
+positive roots with strictly negative pairing against $`y`$.
+Then $`w`$ sends every simple root with zero pairing to a
 simple root.
 
-**Proof.** Let $\alpha$ be such a simple root. Then
-$w\alpha$ is positive. If its coroot is not simple it is a sum
-of two positive coroots. Both have zero pairing against $wy$
+**Proof.** Let $`\alpha`$ be such a simple root. Then
+$`w\alpha`$ is positive. If its coroot is not simple it is a sum
+of two positive coroots. Both have zero pairing against $`wy`$
 by dominance. Their inverse images are positive, since
-$w$ preserves signs on roots pairing to zero against $y$.
-This decomposes $\alpha^\vee$ into positive coroots,
-contrary to simplicity. $\square$
+$`w`$ preserves signs on roots pairing to zero against $`y`$.
+This decomposes $`\alpha^\vee`$ into positive coroots,
+contrary to simplicity. $`\square`$

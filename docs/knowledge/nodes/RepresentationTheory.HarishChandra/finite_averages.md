@@ -25,6 +25,6 @@ verification:
 
 # Compact finiteness of translated regular averages
 
-**Proposition.** Suppose $m$ is left invariant on $\mathbb C[K]$ and $F_v(k)=q(\rho(k^{-1})v)$ for a rational representation $\rho$. Then $\ell_h$ belongs to the compact finite contragredient for every regular $h$.
+**Proposition.** Suppose $`m`$ is left invariant on $`\mathbb C[K]`$ and $`F_v(k)=q(\rho(k^{-1})v)`$ for a rational representation $`\rho`$. Then $`\ell_h`$ belongs to the compact finite contragredient for every regular $`h`$.
 
-**Proof.** The orbit of $h$ under left translation spans a finite-dimensional space by the finite tensor expression for its comultiplication. For each $x\in K$, the contragredient translate of $\ell_h$ is $\ell_{h(x^{-1}\cdot)}$, by left invariance. Hence these translates span a finite-dimensional subrepresentation. $\square$
+**Proof.** The orbit of $`h`$ under left translation spans a finite-dimensional space by the finite tensor expression for its comultiplication. For each $`x\in K`$, the contragredient translate of $`\ell_h`$ is $`\ell_{h(x^{-1}\cdot)}`$, by left invariance. Hence these translates span a finite-dimensional subrepresentation. $`\square`$

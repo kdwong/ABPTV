@@ -5,20 +5,22 @@
 The entry `unitary_shimura.compact_short_coroot_of_cayley` now proves the
 converse for every compact imaginary strictly short root at the prescribed
 Cayley Cartan of a supplied strongly orthogonal family of maximal-length
-roots. The split root system is irreducible and not of type \(G_2\).
+roots. The split root system is irreducible and not of type $`G_2`$.
 The real Lie algebra is semisimple, and the real Lie group admits the
 faithful smooth finite-dimensional real matrix representation required by
 the compact rotation theorem. The normalized homomorphisms and all three
 Cayley conditions are retained.
 
-For each such prescribed root \(\delta\), the theorem supplies a split
-root \(\alpha\) of the same canonical squared length and an element
-\(k\) of the compact identity component satisfying
-\[
-\delta^\vee=\operatorname{Ad}(k)(iZ_\alpha)
+For each such prescribed root $`\delta`$, the theorem supplies a split
+root $`\alpha`$ of the same canonical squared length and an element
+$`k`$ of the compact identity component satisfying
+
+$$
+\delta^\vee=\mathrm{Ad}(k)(iZ_\alpha)
 \quad\text{or}\quad
-\delta^\vee=-\operatorname{Ad}(k)(iZ_\alpha).
-\]
+\delta^\vee=-\mathrm{Ad}(k)(iZ_\alpha).
+$$
+
 Strict shortness means that some root at that Cartan has greater squared
 length. The proof derives the two supporting long roots and the required
 coroot plane from the imaginary-root coordinate expansion.
@@ -35,20 +37,22 @@ of their coroots. Consequently two compact roots of the short length whose
 coroots lie in the plane of two orthogonal noncompact long coroots have
 equal or opposite coroots. Applied to the normalized bracket construction,
 this identifies every prescribed compact coroot in that plane with
-\(i[Z_\gamma,Z_\alpha]/2\), up to sign.
+$`i[Z_\gamma,Z_\alpha]/2`$, up to sign.
 
 For the full converse at the supplied Cayley Cartan, the imaginary-root
-criterion gives a real split root \(\xi\) with
-\[
+criterion gives a real split root $`\xi`$ with
+
+$$
 \xi=\sum_{j\in S}\frac{\langle\xi,j^\vee\rangle}{2}j.
-\]
-The family is nonempty because \(\xi\ne0\). Irreducibility and exclusion
-of \(G_2\) make every greater squared root length exactly twice
-\(\ell(\xi)\). Maximality of every selected root therefore permits the
+$$
+
+The family is nonempty because $`\xi\ne0`$. Irreducibility and exclusion
+of $`G_2`$ make every greater squared root length exactly twice
+$`\ell(\xi)`$. Maximality of every selected root therefore permits the
 two-coordinate theorem to be applied. Reflections in the supporting ends
-give a root \(\alpha=(u+v)/2\) of the same length. The polarization and
-the coroot correspondence place \(\delta^\vee\) in the span of
-\(iZ_u,iZ_v\), where the prescribed-plane comparison applies.
+give a root $`\alpha=(u+v)/2`$ of the same length. The polarization and
+the coroot correspondence place $`\delta^\vee`$ in the span of
+$`iZ_u,iZ_v`$, where the prescribed-plane comparison applies.
 
 The public `imaginary_root_coordinates_of_cayley` statement reuses the
 previously established coordinate criterion for the given automorphism.
@@ -116,7 +120,7 @@ include existence of the appropriate maximal-length families in every
 nonexceptional component, comparison with arbitrary prescribed fundamental
 Cartans, and the forward comparison for arbitrary prescribed split short
 roots by Weyl transport from supported half-sums. The exceptional
-noncompact short-root comparisons in odd-rank type \(B\) and type \(G_2\)
+noncompact short-root comparisons in odd-rank type $`B`$ and type $`G_2`$
 remain outstanding.
 
 The componentwise reductive reduction, the original central double cover,

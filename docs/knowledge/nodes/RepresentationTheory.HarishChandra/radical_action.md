@@ -32,8 +32,8 @@ satisfies the affine action conditions with initial value
 evaluation and the first derivative form of the direction.
 
 **Proof.** The space of scalar multipliers at evaluation is stable
-under commutation with $\sigma_0(X)$ for all $X$ by the infinitesimal
+under commutation with $`\sigma_0(X)`$ for all $`X`$ by the infinitesimal
 Iwasawa sum. It contains every linear coefficient of the family.
 These commute and have zero evaluation in radical directions.
 The first derivative formula supplies the bilinear form. Thus the
-precomposition lemma applies. $\square$
+precomposition lemma applies. $`\square`$

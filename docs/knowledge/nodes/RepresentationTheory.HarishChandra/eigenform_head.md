@@ -22,6 +22,6 @@ verification:
 
 # The head detected by an ordinary eigenform
 
-**Lemma.** Let $V$ have an ordinary eigenform of exponent $\chi$ for a specified grading and nilradical. If no proper submodule has this exponent, then $V$ has a greatest proper submodule.
+**Lemma.** Let $`V`$ have an ordinary eigenform of exponent $`\chi`$ for a specified grading and nilradical. If no proper submodule has this exponent, then $`V`$ has a greatest proper submodule.
 
-**Proof.** Fix such an eigenform $f\ne0$. The common kernel of its translates is stable and is proper because the identity is among the translating operators. Restriction to any proper submodule is an eigenform of the same exponent and hence vanishes. Thus the common kernel contains every proper submodule. $\square$
+**Proof.** Fix such an eigenform $`f\ne0`$. The common kernel of its translates is stable and is proper because the identity is among the translating operators. Restriction to any proper submodule is an eigenform of the same exponent and hence vanishes. Thus the common kernel contains every proper submodule. $`\square`$

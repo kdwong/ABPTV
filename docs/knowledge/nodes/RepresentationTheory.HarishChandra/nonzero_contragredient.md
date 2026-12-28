@@ -25,6 +25,6 @@ verification:
 
 # Faithfulness of the finite contragredient
 
-**Lemma.** For every nonzero morphism $T:V\to W$ of pair modules, the finite transpose $T^\vee:W^\vee\to V^\vee$ is nonzero. Transport by isomorphisms and multiplication by a nonzero scalar preserve nonvanishing.
+**Lemma.** For every nonzero morphism $`T:V\to W`$ of pair modules, the finite transpose $`T^\vee:W^\vee\to V^\vee`$ is nonzero. Transport by isomorphisms and multiplication by a nonzero scalar preserve nonvanishing.
 
-**Proof.** Choose $v$ with $Tv\ne0$. Complete reducibility of rational $K$-modules gives $f\in W^\vee$ with $f(Tv)\ne0$. Thus $(T^\vee f)(v)\ne0$. The last assertion follows by applying the inverse isomorphisms and dividing by the scalar. $\square$
+**Proof.** Choose $`v`$ with $`Tv\ne0`$. Complete reducibility of rational $`K`$-modules gives $`f\in W^\vee`$ with $`f(Tv)\ne0`$. Thus $`(T^\vee f)(v)\ne0`$. The last assertion follows by applying the inverse isomorphisms and dividing by the scalar. $`\square`$

@@ -32,7 +32,7 @@ induction in [[node:unitary_shimura.staged_weights]]. Suppose the
 inner target is compact induction in the intermediate Levi, in
 the sense of the compact realization of normalized parabolic
 induction, and the original inducing module is irreducible. Let
-$f$ be a nonzero inner intertwiner obtained by regular specialization.
+$`f`$ be a nonzero inner intertwiner obtained by regular specialization.
 Give its cokernel the quotient actions. Suppose the ambient source
 and target are realized by outer induction from the inner source and
 target. Assume finite compact multiplicities of the ambient target.
@@ -50,4 +50,4 @@ inequalities for the two stages to exclude the given weight from
 the outer induction of this cokernel. Exactness of normalized
 induction implies the asserted injectivity for the canonical
 induction. Transport by the compact evaluations and use regularity
-of the induced family. $\square$
+of the induced family. $`\square`$

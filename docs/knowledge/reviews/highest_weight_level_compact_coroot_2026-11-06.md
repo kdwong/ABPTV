@@ -6,11 +6,13 @@ The new entry `unitary_shimura.compact_short_coroot_of_cayley` proves the
 comparison at a simultaneous Cayley Cartan under its stated root-family
 hypotheses. For orthogonal short roots with long ends in the selected family,
 the compact imaginary coroot is precisely
-\[
+
+$$
 \frac{i}{2}[Z_\gamma,Z_\alpha].
-\]
+$$
+
 Its root has the original short root's canonical squared length. A compact
-identity-component rotation conjugates the prescribed \(iZ_\alpha\) to this
+identity-component rotation conjugates the prescribed $`iZ_\alpha`$ to this
 coroot in a faithful smooth real matrix realization.
 
 The declarations are:

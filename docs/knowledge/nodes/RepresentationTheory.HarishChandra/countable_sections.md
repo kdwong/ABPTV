@@ -24,6 +24,6 @@ verification:
 
 # Countable spanning sets of regular sections
 
-**Lemma.** For a complex affine algebraic group $K$, its coordinate algebra is countably spanned over $\mathbb C$. If $E$ is countably spanned, so is the space of all regular maps $K\to E$ taking values in finite-dimensional subspaces.
+**Lemma.** For a complex affine algebraic group $`K`$, its coordinate algebra is countably spanned over $`\mathbb C`$. If $`E`$ is countably spanned, so is the space of all regular maps $`K\to E`$ taking values in finite-dimensional subspaces.
 
-**Proof.** Monomials in a finite set of algebra generators span $\mathbb C[K]$. Products of these monomials and a countable spanning set of $E$ form a countable family. To express any given section, take coordinates in a finite-dimensional subspace containing its image, extend the coordinate forms linearly to $E$, and expand the resulting regular functions and basis vectors in the two spanning sets. $\square$
+**Proof.** Monomials in a finite set of algebra generators span $`\mathbb C[K]`$. Products of these monomials and a countable spanning set of $`E`$ form a countable family. To express any given section, take coordinates in a finite-dimensional subspace containing its image, extend the coordinate forms linearly to $`E`$, and expand the resulting regular functions and basis vectors in the two spanning sets. $`\square`$

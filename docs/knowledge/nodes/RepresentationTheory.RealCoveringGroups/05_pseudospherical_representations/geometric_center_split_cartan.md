@@ -21,19 +21,21 @@ verification:
 
 # The center on test schemes and the split torus
 
-**Proposition.** Let $G$ be a smooth geometrically connected affine
-algebraic group over $\mathbb R$. Let $T$ be a closed split torus in $G$
-whose tangent image is a splitting Cartan subalgebra $\mathfrak a$ of
-the real Lie algebra. Suppose $\mathfrak a$ contains an element $H$ on
+**Proposition.** Let $`G`$ be a smooth geometrically connected affine
+algebraic group over $`\mathbb R`$. Let $`T`$ be a closed split torus in $`G`$
+whose tangent image is a splitting Cartan subalgebra $`\mathfrak a`$ of
+the real Lie algebra. Suppose $`\mathfrak a`$ contains an element $`H`$ on
 which every root is nonzero. Then
+
 $$
 Z(G(U))\subseteq T(U)
 $$
-for every real test scheme $U$, where $T(U)$ is identified with its
-image in $G(U)$.
 
-**Proof.** Put $s=\exp H$. The algebraic centralizer of $s$ is $T$ by
-the regular split Cartan centralizer theorem. Each $x\in Z(G(U))$
-commutes with the point obtained by pulling $s$ back to $U$. Thus
-$x$ satisfies the equalizer condition defining the algebraic
-centralizer on $U$, and factors through $T$. $\square$
+for every real test scheme $`U`$, where $`T(U)`$ is identified with its
+image in $`G(U)`$.
+
+**Proof.** Put $`s=\exp H`$. The algebraic centralizer of $`s`$ is $`T`$ by
+the regular split Cartan centralizer theorem. Each $`x\in Z(G(U))`$
+commutes with the point obtained by pulling $`s`$ back to $`U`$. Thus
+$`x`$ satisfies the equalizer condition defining the algebraic
+centralizer on $`U`$, and factors through $`T`$. $`\square`$

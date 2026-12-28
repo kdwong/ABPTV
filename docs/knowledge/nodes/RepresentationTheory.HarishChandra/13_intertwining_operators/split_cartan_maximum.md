@@ -27,18 +27,19 @@ verification:
 
 # The compact bound in dominant split directions
 
-**Theorem.** Given split Cartan coordinates, let $x(\alpha_j)>0$ for
-every simple root. For all $i$ and $k\in L$,
+**Theorem.** Given split Cartan coordinates, let $`x(\alpha_j)>0`$ for
+every simple root. For all $`i`$ and $`k\in L`$,
+
 $$
-\operatorname{Re}\kappa(D_i,\operatorname{Ad}(k^{-1})A(x))
-\leq\operatorname{Re}\kappa(D_i,A(x)).
+\mathrm{Re}\kappa(D_i,\mathrm{Ad}(k^{-1})A(x))
+\leq\mathrm{Re}\kappa(D_i,A(x)).
 $$
 
 **Proof.** Reality on the compact orbit implies reality of every
 compact tangent derivative. By the compact maximum lemma for
 commuting translates applied to the common spanning family it suffices
-to consider $k$ for which $y=\operatorname{Ad}(k^{-1})A(x)$ commutes
-with $A(x)$. The normalizer lemma implies that $\operatorname{Ad}(k)$
+to consider $`k`$ for which $`y=\mathrm{Ad}(k^{-1})A(x)`$ commutes
+with $`A(x)`$. The normalizer lemma implies that $`\mathrm{Ad}(k)`$
 preserves the split subspace. The left hand side is therefore
-$x(w\omega_i)$ for some $w$. Weyl dominance bounds it by
-$x(\omega_i)$, as required. $\square$
+$`x(w\omega_i)`$ for some $`w`$. Weyl dominance bounds it by
+$`x(\omega_i)`$, as required. $`\square`$

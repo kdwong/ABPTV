@@ -26,6 +26,6 @@ verification:
 
 # Affine Lie actions on vector polynomials
 
-**Lemma.** If $V$ is countably spanned, $V[z]$ is countably spanned. An affine family of Lie actions $\sigma_z$ induces a Lie action on $V[z]$ by pointwise application. Each lifted operator commutes with multiplication by $z$. The same holds for the lift of an affine family of grading operators. If the weight of each member of a fixed spanning family is independent of $z$, these same commutator identities hold on $V[z]$.
+**Lemma.** If $`V`$ is countably spanned, $`V[z]`$ is countably spanned. An affine family of Lie actions $`\sigma_z`$ induces a Lie action on $`V[z]`$ by pointwise application. Each lifted operator commutes with multiplication by $`z`$. The same holds for the lift of an affine family of grading operators. If the weight of each member of a fixed spanning family is independent of $`z`$, these same commutator identities hold on $`V[z]`$.
 
-**Proof.** Multiply a countable spanning set by all nonnegative powers of $z$. Each affine operator acts pointwise by the evaluation lemma. Evaluating at every point proves the Lie bracket, linearity, scalar commutation and grading identities. $\square$
+**Proof.** Multiply a countable spanning set by all nonnegative powers of $`z`$. Each affine operator acts pointwise by the evaluation lemma. Evaluating at every point proves the Lie bracket, linearity, scalar commutation and grading identities. $`\square`$

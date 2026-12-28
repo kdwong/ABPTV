@@ -45,42 +45,46 @@ tags:
 
 **Source in ABPTV.** [ABPTV](https://doi.org/10.1090/S0894-0347-06-00530-3), [Lemma 13.7](https://doi.org/10.1090/S0894-0347-06-00530-3), p. 737. This is the equality of the Weyl-operator expressions under the torus parameter comparison.
 
-Use the root correspondence \(\alpha\leftrightarrow\alpha^\ell\) and
-the Weyl-equivariant isomorphism \(D=d\Psi:\mathfrak a^\ell\to\mathfrak a\)
+Use the root correspondence $`\alpha\leftrightarrow\alpha^\ell`$ and
+the Weyl-equivariant isomorphism $`D=d\Psi:\mathfrak a^\ell\to\mathfrak a`$
 of [[node:unitary_shimura.associated_linear_group|the associated linear group]].
-Put \(D^t\nu=\nu\circ D_\mathbb C\), where $D_\mathbb C$ is the complex
-scalar extension. Let \(\sigma\) be any complex representation of the common
-Weyl group, and fix a word \(\underline w\) in roots, in particular any
-reduced expression of any $w\in W$. Corresponding ordinary domains are
+Put $`D^t\nu=\nu\circ D_\mathbb C`$, where $`D_\mathbb C`$ is the complex
+scalar extension. Let $`\sigma`$ be any complex representation of the common
+Weyl group, and fix a word $`\underline w`$ in roots, in particular any
+reduced expression of any $`w\in W`$. Corresponding ordinary domains are
 equal, and on that domain
-\[
+
+$$
 A_{\sigma,\tau}(\underline w,\nu)
 =A_{\sigma,1}(\underline w,D^t\nu).
-\]
-The equality also holds as an identity of rational operator-valued functions
-of $\nu$, without finite-dimensionality or unitarity assumptions.
+$$
 
-*Proof.* For every simple root \(\alpha\), the coroot identity gives
-\[
+The equality also holds as an identity of rational operator-valued functions
+of $`\nu`$, without finite-dimensionality or unitarity assumptions.
+
+*Proof.* For every simple root $`\alpha`$, the coroot identity gives
+
+$$
 \langle D^t\nu,(\alpha^\ell)^\vee\rangle
 =\nu(D((\alpha^\ell)^\vee))
 =\tau_\alpha\langle\nu,\alpha^\vee\rangle.
-\]
-Weyl equivariance gives \(D^t(w_i\nu)=w_i(D^t\nu)\), so the same equality
+$$
+
+Weyl equivariance gives $`D^t(w_i\nu)=w_i(D^t\nu)`$, so the same equality
 holds for every factor in the ordered products. Thus corresponding
 denominators, numerators, and factors coincide. Composing the equalities
 in the specified order proves the ordinary-operator assertion.
 
-For the rational assertion, choose a rational basis $(b_j)$ of the coroot
-space, put $F=\operatorname{Frac}(\mathbb C[X_j])$, and extend $\sigma$ to
-$F\otimes_\mathbb C E$. Apply the same argument to the universal parameter
-$b_j\mapsto X_j$. Every denominator is a polynomial with constant term
-$1$, hence is nonzero. This proves the identity in the rational-function
-field. \(\square\)
+For the rational assertion, choose a rational basis $`(b_j)`$ of the coroot
+space, put $`F=\mathrm{Frac}(\mathbb C[X_j])`$, and extend $`\sigma`$ to
+$`F\otimes_\mathbb C E`$. Apply the same argument to the universal parameter
+$`b_j\mapsto X_j`$. Every denominator is a polynomial with constant term
+$`1`$, hence is nonzero. This proves the identity in the rational-function
+field. $`\square`$
 
 The reflection identities are explicit in both constructions of the associated
-datum: the retained-system map is $2I$, and the dual-system map is $2\Gamma$,
-where the normalized invariant-form isomorphism $\Gamma$ intertwines the
+datum: the retained-system map is $`2I`$, and the dual-system map is $`2\Gamma`$,
+where the normalized invariant-form isomorphism $`\Gamma`$ intertwines the
 corresponding reflections. Its coroot multiplier is twice the relative squared
 root length, which the preceding root-length results identify with the
 metaplectic multiplier. Thus the specialized conclusions assume no additional

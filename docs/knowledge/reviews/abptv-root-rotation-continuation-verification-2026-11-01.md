@@ -44,7 +44,7 @@ assertion is supplied as a hypothesis.
 The Iwasawa decomposition and smooth structure use the original matrix
 carrier and its original topology. The smooth structure is constructed
 from an explicit homeomorphism onto the open set
-$(a,c,x)\in\mathbb R^3$ with $a^2+c^2>0$. Matrix coefficients,
+$`(a,c,x)\in\mathbb R^3`$ with $`a^2+c^2>0`$. Matrix coefficients,
 multiplication, inversion, and the literal rotation are smooth. The
 ambient derivative of the rotation is the existing matrix generator.
 An identification between the actual tangent Lie algebra and the

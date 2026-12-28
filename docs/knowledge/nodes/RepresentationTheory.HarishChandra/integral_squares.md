@@ -24,6 +24,6 @@ verification:
 
 # Squares of integral frequencies
 
-**Lemma.** Suppose $Y$ is an integral compact direction, $\rho$ a rational representation and $T=d\rho(Y)$. If $0\ne v$ and $T^2 v=-r v$ for $r\ge 0$, then $\sqrt r$ is an integer.
+**Lemma.** Suppose $`Y`$ is an integral compact direction, $`\rho`$ a rational representation and $`T=d\rho(Y)`$. If $`0\ne v`$ and $`T^2 v=-r v`$ for $`r\ge 0`$, then $`\sqrt r`$ is an integer.
 
-**Proof.** Take a coefficient $a(k)=f(\rho(k)v)$ with $f(v)\ne0$. Differentiating twice gives $Y^2 a=-r a$. Write $s=\sqrt r$. Then $Ya+\sqrt{-1}s a$ is an eigenfunction of eigenvalue $\sqrt{-1}s$ if nonzero. If it vanishes, $a$ is an eigenfunction of eigenvalue $-\sqrt{-1}s$. In either case integrality gives the result. $\square$
+**Proof.** Take a coefficient $`a(k)=f(\rho(k)v)`$ with $`f(v)\ne0`$. Differentiating twice gives $`Y^2 a=-r a`$. Write $`s=\sqrt r`$. Then $`Ya+\sqrt{-1}s a`$ is an eigenfunction of eigenvalue $`\sqrt{-1}s`$ if nonzero. If it vanishes, $`a`$ is an eigenfunction of eigenvalue $`-\sqrt{-1}s`$. In either case integrality gives the result. $`\square`$

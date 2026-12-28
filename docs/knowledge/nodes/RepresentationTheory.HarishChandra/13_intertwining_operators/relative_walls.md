@@ -28,18 +28,20 @@ verification:
 
 # Distinct walls on the space of parabolic characters
 
-Take $\xi$ in the split parameter space $X_J$ of the Levi.
-For each root $\alpha$ with $\langle\xi,\alpha^\vee\rangle>0$
+Take $`\xi`$ in the split parameter space $`X_J`$ of the Levi.
+For each root $`\alpha`$ with $`\langle\xi,\alpha^\vee\rangle>0`$
 use the form
+
 $$
  h_\alpha(y)=\frac{\langle y,\alpha^\vee\rangle}
                   {\langle\xi,\alpha^\vee\rangle}
  \quad (y\in X_J).
 $$
+
 The set of these forms is finite and every member takes value
-one on $\xi$. The sign of each form at $y$ is the sign of the
-coroot pairing at $y$.
+one on $`\xi`$. The sign of each form at $`y`$ is the sign of the
+coroot pairing at $`y`$.
 
 **Proof.** The forms are the image of a subset of a finite root
 system. The denominator in the formula is strictly positive.
-The assertions follow by division. $\square$
+The assertions follow by division. $`\square`$

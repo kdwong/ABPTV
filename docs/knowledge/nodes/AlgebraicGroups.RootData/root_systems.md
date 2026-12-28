@@ -43,24 +43,24 @@ are treated symmetrically in two perfectly paired modules.
 
 ## Root pairing
 
-Let \(R\) be a commutative ring, let \(M\) and \(N\) be \(R\)-modules, and
+Let $`R`$ be a commutative ring, let $`M`$ and $`N`$ be $`R`$-modules, and
 let
 
 $$
 \langle-,-\rangle:M\times N\longrightarrow R
 $$
 
-be a perfect \(R\)-bilinear pairing. Let \(\iota\) be an indexing type. A
-**root pairing** \(P\) consists of:
+be a perfect $`R`$-bilinear pairing. Let $`\iota`$ be an indexing type. A
+**root pairing** $`P`$ consists of:
 
-- an injection \(\alpha:\iota\hookrightarrow M\), whose values
-  \(\alpha_i\) are the roots;
-- an injection \(\alpha^\vee:\iota\hookrightarrow N\), whose values
-  \(\alpha_i^\vee\) are the coroots;
+- an injection $`\alpha:\iota\hookrightarrow M`$, whose values
+  $`\alpha_i`$ are the roots;
+- an injection $`\alpha^\vee:\iota\hookrightarrow N`$, whose values
+  $`\alpha_i^\vee`$ are the coroots;
 - the normalization
-  \(\langle\alpha_i,\alpha_i^\vee\rangle=2\) for every \(i\);
-- for every \(i\), a permutation \(r_i\) of \(\iota\) such that for all
-  \(j\),
+  $`\langle\alpha_i,\alpha_i^\vee\rangle=2`$ for every $`i`$;
+- for every $`i`$, a permutation $`r_i`$ of $`\iota`$ such that for all
+  $`j`$,
 
 $$
 \alpha_j-\langle\alpha_j,\alpha_i^\vee\rangle\alpha_i
@@ -74,45 +74,45 @@ $$
   =\alpha_{r_i(j)}^\vee.
 $$
 
-The same permutation \(r_i\) occurs in both formulas. This records that the
+The same permutation $`r_i`$ occurs in both formulas. This records that the
 reflection on roots and the dual reflection on coroots correspond under the
 common index set.
 
-In Lean, this data is the structure \(RootPairing\ \iota\ R\ M\ N\); see
+In Lean, this data is the structure $`RootPairing\space\iota\space R\space M\space N`$; see
 [[node:root_data.root_pairing|Root Pairings]].
 
 ## Root-system condition
 
-For a root pairing \(P\), Mathlib's predicate \(P.IsRootSystem\) asserts
+For a root pairing $`P`$, Mathlib's predicate $`P.IsRootSystem`$ asserts
 exactly that roots and coroots span their ambient modules:
 
 $$
-\operatorname{span}_R\{\alpha_i:i\in\iota\}=M,
+\mathrm{span}_R\lbrace\alpha_i:i\in\iota\rbrace=M,
 \qquad
-\operatorname{span}_R\{\alpha_i^\vee:i\in\iota\}=N.
+\mathrm{span}_R\lbrace\alpha_i^\vee:i\in\iota\rbrace=N.
 $$
 
-Thus a **root system** in this knowledge base is a root pairing \(P\) together
-with an instance of \(P.IsRootSystem\).
+Thus a **root system** in this knowledge base is a root pairing $`P`$ together
+with an instance of $`P.IsRootSystem`$.
 
 ## Independent refinements
 
-The following are not built into \(IsRootSystem\):
+The following are not built into $`IsRootSystem`$:
 
-- **finite:** assume that the indexing type \(\iota\) is finite;
-- **crystallographic:** \(P.IsCrystallographic\) means every
-  \(\langle\alpha_i,\alpha_j^\vee\rangle\) comes from an integer;
-- **reduced:** \(P.IsReduced\) means linearly dependent roots differ only by
+- **finite:** assume that the indexing type $`\iota`$ is finite;
+- **crystallographic:** $`P.IsCrystallographic`$ means every
+  $`\langle\alpha_i,\alpha_j^\vee\rangle`$ comes from an integer;
+- **reduced:** $`P.IsReduced`$ means linearly dependent roots differ only by
   sign.
 
 Consequently, "finite reduced crystallographic root system" means a
-\(RootPairing\) carrying all four pieces of information: \(Finite\ \iota\),
-\(P.IsRootSystem\), \(P.IsCrystallographic\), and \(P.IsReduced\). See
+$`RootPairing`$ carrying all four pieces of information: $`Finite\space\iota`$,
+$`P.IsRootSystem`$, $`P.IsCrystallographic`$, and $`P.IsReduced`$. See
 [[node:root_data.crystallographic_and_reduced|Crystallographic
 and Reduced Root Systems]].
 
 The familiar Euclidean definition is a realization of this interface over
-\(\mathbb R\), not the primary definition.
+$`\mathbb R`$, not the primary definition.
 
 ## Classification
 
@@ -123,10 +123,10 @@ Finite reduced crystallographic root systems decompose uniquely into
 irreducible ones, and the irreducible ones are classified by the connected
 Dynkin diagrams
 
-\[
-A_n \;(n \ge 1), \quad B_n \;(n \ge 2), \quad C_n \;(n \ge 3), \quad
-D_n \;(n \ge 4), \quad E_6, \quad E_7, \quad E_8, \quad F_4, \quad G_2.
-\]
+$$
+A_n \thickspace(n \ge 1), \quad B_n \thickspace(n \ge 2), \quad C_n \thickspace(n \ge 3), \quad
+D_n \thickspace(n \ge 4), \quad E_6, \quad E_7, \quad E_8, \quad F_4, \quad G_2.
+$$
 
 The classification is developed in
 [Classification of
@@ -134,30 +134,30 @@ Root Systems](https://github.com/Langlandsproject/Langlands/blob/64203c5ffe43d9c
 
 ## Examples (Euclidean realizations)
 
-### \(A_{n-1}\)
+### $`A_{n-1}`$
 
-\(V \subseteq \mathbb{R}^n\) the hyperplane \(\sum x_i = 0\);
-\(\Phi = \{e_i - e_j : i \ne j\}\); Weyl group \(S_n\) acting by
+$`V \subseteq \mathbb{R}^n`$ the hyperplane $`\sum x_i = 0`$;
+$`\Phi = \lbrace e_i - e_j : i \ne j\rbrace`$; Weyl group $`S_n`$ acting by
 permutation.
 
-### \(B_n\)
+### $`B_n`$
 
-\(V = \mathbb{R}^n\);
-\(\Phi = \{\pm e_i \pm e_j : i < j\} \cup \{\pm e_i\}\);
-Weyl group \(\{\pm 1\}^n \rtimes S_n\) (signed permutations).
+$`V = \mathbb{R}^n`$;
+$`\Phi = \lbrace\pm e_i \pm e_j : i < j\rbrace \cup \lbrace\pm e_i\rbrace`$;
+Weyl group $`\lbrace\pm 1\rbrace^n \rtimes S_n`$ (signed permutations).
 
-### \(C_n\) (dual of \(B_n\))
+### $`C_n`$ (dual of $`B_n`$)
 
-\(\Phi = \{\pm e_i \pm e_j : i < j\} \cup \{\pm 2 e_i\}\).
+$`\Phi = \lbrace\pm e_i \pm e_j : i < j\rbrace \cup \lbrace\pm 2 e_i\rbrace`$.
 
-### \(D_n\)
+### $`D_n`$
 
-\(\Phi = \{\pm e_i \pm e_j : i < j\}\); only "two-letter" roots,
+$`\Phi = \lbrace\pm e_i \pm e_j : i < j\rbrace`$; only "two-letter" roots,
 simply laced.
 
-### \(G_2\)
+### $`G_2`$
 
-Rank 2; 12 roots; two root lengths in ratio \(\sqrt{3} : 1\); Weyl group
+Rank 2; 12 roots; two root lengths in ratio $`\sqrt{3} : 1`$; Weyl group
 dihedral of order 12.
 
 ## References

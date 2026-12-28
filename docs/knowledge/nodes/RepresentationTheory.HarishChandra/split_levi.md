@@ -22,4 +22,4 @@ verification:
 
 # The compact and split summands of a minimal Levi algebra
 
-**Definition.** Let $(\mathfrak m_0,C)$ be an algebraic pair. A family $Y_y\in\mathfrak m_0$ describes its split summand if each $Y_y$ is central and fixed by $C$, every element of $\mathfrak m_0$ is $Z+Y_y$ for some $Z\in\mathfrak c=\operatorname{Lie} C$ and some $y$, and there is a linear projection of $\mathfrak m_0$ onto $\mathfrak c$ killing every $Y_y$. The sum is then direct.
+**Definition.** Let $`(\mathfrak m_0,C)`$ be an algebraic pair. A family $`Y_y\in\mathfrak m_0`$ describes its split summand if each $`Y_y`$ is central and fixed by $`C`$, every element of $`\mathfrak m_0`$ is $`Z+Y_y`$ for some $`Z\in\mathfrak c=\mathrm{Lie}\thinspace C`$ and some $`y`$, and there is a linear projection of $`\mathfrak m_0`$ onto $`\mathfrak c`$ killing every $`Y_y`$. The sum is then direct.

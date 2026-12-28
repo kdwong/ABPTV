@@ -156,7 +156,7 @@ is static.
 
 The main remaining analytic construction is a compatible canonical smooth
 manifold and Lie-group structure on the actual point set
-$\mathbf G(\mathbb R)$ with its regular-function topology. The pinned
+$`\mathbf G(\mathbb R)`$ with its regular-function topology. The pinned
 sources already contain algebraic smooth presentations, analytic
 multivariable-polynomial evaluation, and analytic implicit-function charts.
 They do not yet compare the algebraic presentation Jacobian with the actual

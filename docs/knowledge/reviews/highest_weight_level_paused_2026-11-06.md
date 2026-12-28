@@ -24,11 +24,13 @@ Its axiom report contains only the same three logical axioms.
 The temporary proof `HighestWeightCoveredQuarterRotation.lean` is accepted.
 Its public assertion
 `exists_preimageIdentity_adjoint_eq_half_bracket_of_square` constructs
-\(k\in p^{-1}(G^\Theta)^0\) satisfying
-\[
-\operatorname{Ad}(k)X=\tfrac12[Z,X]
-\]
-when \([Z,[Z,X]]=-4X\) and \(dp(Z)\) is fixed by \(d\Theta\).
+$`k\in p^{-1}(G^\Theta)^0`$ satisfying
+
+$$
+\mathrm{Ad}(k)X=\tfrac12[Z,X]
+$$
+
+when $`[Z,[Z,X]]=-4X`$ and $`dp(Z)`$ is fixed by $`d\Theta`$.
 The cover is the original smooth central double cover. Only the base
 group is required to have a faithful smooth matrix representation.
 The proof uses the finite-kernel homomorphism obtained by composing
@@ -100,5 +102,5 @@ The original characterization still requires the appropriate families in
 every nonexceptional component, comparison with arbitrary prescribed
 fundamental Cartans, forward Weyl transport for arbitrary prescribed
 split short roots, the exceptional noncompact short-root cases in
-odd-rank type \(B\) and type \(G_2\), the componentwise reductive
+odd-rank type $`B`$ and type $`G_2`$, the componentwise reductive
 reduction, and the actual covering-group highest-weight application.

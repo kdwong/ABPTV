@@ -27,6 +27,6 @@ verification:
 
 # Weyl transport of split evaluations
 
-**Lemma.** For the complexified split directions $y$ one has $y1=y$, $(yw)v=y(wv)$ and $\langle yw,\lambda\rangle=\langle y,w\lambda\rangle$. The real directions have their ordinary real values, and these separate vectors of $X$.
+**Lemma.** For the complexified split directions $`y`$ one has $`y1=y`$, $`(yw)v=y(wv)`$ and $`\langle yw,\lambda\rangle=\langle y,w\lambda\rangle`$. The real directions have their ordinary real values, and these separate vectors of $`X`$.
 
-**Proof.** The first identities follow by composition of linear maps. Apply a real linear form nonzero on the difference of two distinct vectors to prove separation. $\square$
+**Proof.** The first identities follow by composition of linear maps. Apply a real linear form nonzero on the difference of two distinct vectors to prove separation. $`\square`$

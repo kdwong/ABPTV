@@ -25,22 +25,24 @@ verification:
 
 # Generation of regular sections from one fiber
 
-Let $V$ be a space of regular sections on $K$ with values in an
-$H$-module $E$, with rational translations $\rho$ and evaluation
-$q$ whose translates separate vectors. Suppose $W\subset V$ is
-stable under $K$ and under multiplication by all left $H$-invariant
-regular functions on $K$. Assume $W$ is semisimple on restriction
-to $H$.
+Let $`V`$ be a space of regular sections on $`K`$ with values in an
+$`H`$-module $`E`$, with rational translations $`\rho`$ and evaluation
+$`q`$ whose translates separate vectors. Suppose $`W\subset V`$ is
+stable under $`K`$ and under multiplication by all left $`H`$-invariant
+regular functions on $`K`$. Assume $`W`$ is semisimple on restriction
+to $`H`$.
 
-**Lemma.** If $q(W)=E$, then $W=V$.
+**Lemma.** If $`q(W)=E`$, then $`W=V`$.
 
-**Proof.** Choose an $H$-equivariant section $s:E\to W$ of $q$.
-For $v\in V$ the function
+**Proof.** Choose an $`H`$-equivariant section $`s:E\to W`$ of $`q`$.
+For $`v\in V`$ the function
+
 $$
  F(k)=\rho(k^{-1})s(q(\rho(k)v))
 $$
-is regular, takes values in $W$, and is left $H$-invariant. Write
-it as a finite sum $\sum_i f_i(k)w_i$ in a basis of a finite
-dimensional space containing its image. Each $f_i$ is regular and
-left $H$-invariant. Since $q(\rho(k)F(k))=q(\rho(k)v)$, multiplication
-and addition of sections show that $v=\sum_i f_iw_i\in W$. $\square$
+
+is regular, takes values in $`W`$, and is left $`H`$-invariant. Write
+it as a finite sum $`\sum_i f_i(k)w_i`$ in a basis of a finite
+dimensional space containing its image. Each $`f_i`$ is regular and
+left $`H`$-invariant. Since $`q(\rho(k)F(k))=q(\rho(k)v)`$, multiplication
+and addition of sections show that $`v=\sum_i f_iw_i\in W`$. $`\square`$
