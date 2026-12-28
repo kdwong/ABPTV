@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicTorusRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotients
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeRootMatrices
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 

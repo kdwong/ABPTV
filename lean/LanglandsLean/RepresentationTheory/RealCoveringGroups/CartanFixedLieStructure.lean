@@ -3,7 +3,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStruc
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OpenSubgroupLieStructure
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 
 /-!

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Group.Irreducible.Indecomposable
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryLeviCartan
 
 /-! # The split Cartan and roots of the imaginary-parameter Levi -/
 

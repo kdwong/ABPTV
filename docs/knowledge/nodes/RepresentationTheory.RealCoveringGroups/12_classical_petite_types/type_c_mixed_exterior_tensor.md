@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.type_c_compact_normalizer
@@ -21,7 +22,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorPowerContraction
+  - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExteriorPowerContraction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactMatrixDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCMixedExteriorTensor
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCTwoRowPetiteRealization

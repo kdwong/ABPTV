@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.harish_chandra_modules
@@ -28,45 +29,46 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedUniqueness
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedModule
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedAction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedSmooth
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedPBW
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothSymmetricPower
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedSymbols
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedCentralGeneration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedProjection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedInvariantLifts
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrization
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerPolarization
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerPairing
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedSymbolEvaluation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedComplement
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarTensorSymbols
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedUniqueness
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedModule
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedAction
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedSmooth
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedPBW
+  - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.SmoothSymmetricPower
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedSymbols
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedCentralGeneration
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedProjection
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedInvariantLifts
+  - LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.EnvelopingSymmetrization
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.SymmetricPowerPolarization
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.SymmetricPowerPairing
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.ComplexifiedSymbolEvaluation
+  - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.ComplexifiedComplement
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.ScalarTensorSymbols
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalInvariantSymbols
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.InvariantSymbolRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanCompactProjection
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymmetricPowerAdjointFixed
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanKillingSymbolRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylRepresentatives
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.InvariantSymbolRestriction
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.CartanCompactProjection
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.SymmetricPowerAdjointFixed
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.CartanKillingSymbolRestriction
+  - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.CompactWeylRepresentatives
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedCompactWeyl
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanSymbolLifting
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrizationEquivariance
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedCartanEigenspaceAction
+  - LanglandsLean.RepresentationTheory.HarishChandra.HarishChandraIsomorphism.CompactCartanSymbolLifting
+  - LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.EnvelopingSymmetrizationEquivariance
+  - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.ComplexifiedCartanEigenspaceAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCompactSymbolLifting
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalCentralGeneration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalUniqueness
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOccurrenceBijection
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.JointRepresentationClasses
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactOccurrenceBijection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalHarishChandraClasses
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.PrincipalSeriesHarishChandra
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedCartanRecovery
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedOccurrenceClasses
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.DistinguishedOccurrenceClasses
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPseudosphericalClassBijections
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalClassBijections
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraCenter
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.IrreducibleHarishChandraCharacter
+  - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.HarishChandraCenter
+  - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.IrreducibleHarishChandraCharacter
   declarations:
   - Langlands.RealCoveringGroups.compactLieInductionRelations
   - Langlands.RealCoveringGroups.compactLieInducedModule

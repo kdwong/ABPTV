@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedCoinducedPullback
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.DifferentiatedCoinducedPullback
 import LieGroups.HomomorphismLieAlgebra
 
 /-!

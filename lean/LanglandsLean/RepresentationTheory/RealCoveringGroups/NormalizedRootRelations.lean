@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.NormalizedRootHomomorphisms
 
 /-!
 # Relations for normalized rank-one homomorphisms

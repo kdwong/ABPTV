@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.integrated_root_rotation_periods
@@ -21,13 +22,13 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootConjugation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylInvariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalWeylGeneration
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
+    - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotients
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicNormalizerQuotient
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerTorusAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerWeylGeneration
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPseudosphericalWeylInvariance
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
+    - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.RootChambers
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLocalChart
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootCurves

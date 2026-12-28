@@ -10,6 +10,6 @@ The compact differential-range condition in the existing normalized-homomorphism
 
 ## Results used here
 
-- [Normalized rank-one Lie homomorphisms](normalized_root_homomorphisms.md) — definition formalized. Specifies the existing normalization conditions, including the compact differential range.
-- [Cartan-compatible root homomorphisms in the semisimple setting](semisimple_root_normalization.md) — proved under its stated hypotheses. Constructs the compatible rank-one map and proves the sign alternative in the semisimple derived algebra.
-- [Normalized root homomorphisms from the original Cartan subalgebra](ambient_cartan_root_normalization.md) — proved under its stated hypotheses. Constructs the derived Cartan and the normalized map for the ambient Lie root. This is the reductive constituent used in Theorems I and II.
+- [Normalized rank-one Lie homomorphisms](../../../../RepresentationTheory.HarishChandra/04_pseudospherical_principal_series/01_root_rotations/02_normalization/normalized_root_homomorphisms.md) — definition formalized. Specifies the existing normalization conditions, including the compact differential range.
+- [Cartan-compatible root homomorphisms in the semisimple setting](../../../../RepresentationTheory.HarishChandra/04_pseudospherical_principal_series/01_root_rotations/02_normalization/semisimple_root_normalization.md) — proved under its stated hypotheses. Constructs the compatible rank-one map and proves the sign alternative in the semisimple derived algebra.
+- [Normalized root homomorphisms from the original Cartan subalgebra](../../../../RepresentationTheory.HarishChandra/04_pseudospherical_principal_series/01_root_rotations/02_normalization/ambient_cartan_root_normalization.md) — proved under its stated hypotheses. Constructs the derived Cartan and the normalized map for the ambient Lie root. This is the reductive constituent used in Theorems I and II.

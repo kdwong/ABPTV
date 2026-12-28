@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanInvolution
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.DerivedCartanInvolution
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 import Mathlib.Analysis.Matrix.Hermitian
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointTangent

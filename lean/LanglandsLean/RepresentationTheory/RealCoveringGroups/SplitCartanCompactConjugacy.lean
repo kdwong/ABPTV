@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeights
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AlgebraicCartanWeights
 
 /-!
 # Compact conjugacy of the original split Cartans

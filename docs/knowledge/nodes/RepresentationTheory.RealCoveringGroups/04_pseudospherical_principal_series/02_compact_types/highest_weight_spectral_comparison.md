@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.compact_type_level
@@ -20,11 +21,11 @@ lean:
   repository: langlands
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLevel
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCayleyConjugation
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.RankOneCayleyConjugation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactConstituentLevel
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CayleyCartanRoot
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CayleyCartanRoot
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexSplitCartan
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexCartanRootSpaces
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimultaneousCayleyCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootStrings
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ShortRootRankTwo

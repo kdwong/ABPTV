@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationExistence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SemisimpleRootNormalization
 
 /-!
 # Sign changes of actual normalized compact rotations

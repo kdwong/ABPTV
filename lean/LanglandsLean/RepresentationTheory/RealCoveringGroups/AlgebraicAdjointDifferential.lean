@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointWeights
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointVariation
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.CompactAdjointVariation
 
 /-! # Differentiating the adjoint action of an affine real group -/
 

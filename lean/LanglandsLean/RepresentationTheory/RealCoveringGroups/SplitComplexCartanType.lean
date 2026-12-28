@@ -1,5 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.CartanTypeIntegralPairingTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexSplitCartan
 import TauCeti.LinearAlgebra.RootSystem.Weyl.CartanType
 
 /-!

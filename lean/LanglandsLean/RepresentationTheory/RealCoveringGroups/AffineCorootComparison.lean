@@ -2,7 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultipli
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterNegativeExponential
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterSmoothRealPoints
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneHalfRotation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RepresentationCurveDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.RepresentationCurveDifferential
 
 /-!
 # Diagonal comparison with an original algebraic cocharacter

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRotationRecovery
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRotationDifferential
 

@@ -12,12 +12,12 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.HarishChandra.Hom
-  - LanglandsLean.RepresentationTheory.HarishChandra.Enveloping
-  - LanglandsLean.RepresentationTheory.HarishChandra.Relations
-  - LanglandsLean.RepresentationTheory.HarishChandra.Category
-  - LanglandsLean.RepresentationTheory.HarishChandra.Subquotient
-  - LanglandsLean.RepresentationTheory.HarishChandra.Exact
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Hom
+  - LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.Enveloping
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Relations
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Category
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Subquotient
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Exact
   declarations:
   - Langlands.HarishChandra.Hom
   - Langlands.HarishChandra.composition

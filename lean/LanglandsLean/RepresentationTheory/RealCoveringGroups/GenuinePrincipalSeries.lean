@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeries
 
 /-!
 # Genuineness of normalized principal series

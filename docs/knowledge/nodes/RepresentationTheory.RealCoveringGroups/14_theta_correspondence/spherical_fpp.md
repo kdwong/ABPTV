@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.distinguished_unitarity_criterion
@@ -17,7 +18,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalSphericalFPP
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedFactors
+  - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.ReducedFactors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CanonicalFPP
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.OriginalCartanCoordinates
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedWordDomain

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexCartanRootSpaces
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
 
 /-!

@@ -11,7 +11,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.HarishChandra.Comodules
+  - LanglandsLean.RepresentationTheory.HarishChandra.RationalRepresentations.Comodules
   declarations:
   - Langlands.HarishChandra.comoduleEquivalence
 verification:

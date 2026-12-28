@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.semisimple_root_normalization
@@ -16,7 +17,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootBasis
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CompactRootBasis
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalLinearAction
   declarations:
   - Langlands.RealCoveringGroups.normalizedRootGenerator_opposite_eq_or_eq_neg

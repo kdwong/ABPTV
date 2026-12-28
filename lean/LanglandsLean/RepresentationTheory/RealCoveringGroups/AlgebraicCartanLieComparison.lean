@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieRegularity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedCompactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
 import LieGroups.HomomorphismLieAlgebra

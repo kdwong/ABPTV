@@ -11,8 +11,8 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.HarishChandra.Admissible
-  - LanglandsLean.RepresentationTheory.HarishChandra.Isotypic
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Admissible
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.Isotypic
   declarations:
   - Langlands.HarishChandra.isotypic_decomposition
   - Langlands.HarishChandra.finite_component

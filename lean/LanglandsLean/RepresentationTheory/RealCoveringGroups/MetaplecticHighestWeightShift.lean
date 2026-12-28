@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootDeterminant
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.DifferentiatedFiniteRepresentation
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexCartanRootSpaces
 
 /-!
 Home node: unitary_shimura.metaplectic_determinant_twists.

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorGroupHom
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.VectorGroupHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothVectorCharacterUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm
 

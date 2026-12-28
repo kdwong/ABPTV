@@ -5,6 +5,7 @@ kind: theorem
 status: staged
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.ambient_cartan_root_normalization
@@ -15,10 +16,10 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanRoots
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanTransport
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ProductCartanRoots
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ProductCartanTransport
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootSystemWeyl
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductSplitCartan
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ProductSplitCartan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootHomomorphisms
   declarations:
   - Langlands.RealCoveringGroups.exists_productCartan_rootEquiv

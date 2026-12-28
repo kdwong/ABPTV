@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieCentralRadical
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CompactLieCentralRadical
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanPullback
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRadical
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.DerivedCartanRadical
 
 /-!
 # Complexification of the original reductive Lie algebra

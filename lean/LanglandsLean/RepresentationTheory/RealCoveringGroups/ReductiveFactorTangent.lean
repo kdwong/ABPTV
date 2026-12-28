@@ -1,5 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ReductiveRootNormalization
 
 /-! # Tangent summands of the connected reductive factors -/
 

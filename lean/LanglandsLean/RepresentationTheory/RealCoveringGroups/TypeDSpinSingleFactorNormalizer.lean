@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACofactorCartanInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalTypeANormalizerProjection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorUnit
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorHom
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerTensorUnit
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerTensorHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinCartan
 
 /-! # The single-factor normalizer comparison for the covering type D table -/

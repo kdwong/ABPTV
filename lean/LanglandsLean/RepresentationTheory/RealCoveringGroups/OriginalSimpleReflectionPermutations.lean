@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSimpleReflectionChambers
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.FiniteSimpleReflectionChambers
 
 /-!
 # Original full-Cartan simple reflections and their root permutations

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.SmoothOneParameterSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff

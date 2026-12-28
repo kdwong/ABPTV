@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverContractionComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieEquivalence
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.OpenSubgroupLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
 
 /-!

@@ -17197,3 +17197,3438 @@ The first check of `CoveringBorelInfinitesimalCharacter` reached Lean's default 
 Each assertion with the same quantified variables, hypotheses and conclusion has one proof. References to the three Cartan restriction statements use `CartanRestriction.root_restriction_equiv`, `CartanRestriction.root_span_equiv` and `CartanRestriction.root_system_on_span`. The ambient conjugating exponential and its action on the fixed space are supplied together by `exists_cartan_conjugator_fixing_product`. The formula for the commutator of a diagonal matrix with an arbitrary matrix holds over every commutative ring. We use `diagonal_lie_apply` for all the classical types.
 
 The linear and covering forms of the Levi criterion have a common product decomposition, including the split central vector group. The two assertions of `originalLevi_linear_and_covering_criteria` use their respective representation hypotheses. The two original implications in Proposition 8.1 retain the hypotheses on induction and the real-parameter comparison.
+
+### 2026-12-26. Ordinary induction and standard intertwiners for arbitrary Levi modules
+
+Use all Langlands data $P=MAN$, $\sigma$ irreducible tempered on $M$,
+$\operatorname{Re}\nu$ strictly positive on the coroots of $N$.
+There is no condition on multiplicities of compact types. Work in the
+existing algebraic pair category. For a subpair use right adjoint
+induction with inducing action inflated and shifted by $\nu+\rho_P$.
+Construct the right adjoint by applying the pair relations to Mathlib
+coinduction on the simultaneous actions. The comparison is Frobenius
+reciprocity by evaluation at the identity, including uniqueness of the
+lift. Use the names PairInduction.space, PairInduction.induced and
+PairInduction.frobenius. For a real parabolic this gives the ordinary
+algebraic induced module, with no finite-dimensionality restriction on
+the inducing module.
+
+For the long operator lift the opposite parabolic functional by
+Frobenius reciprocity. Use the leading coefficient formula of Wallach,
+Real Reductive Groups I, §5.3, and duality to show that every proper
+submodule lies in the kernel. The image then gives the unique simple
+quotient and the least nonzero submodule of opposite induction. Keep
+analytic inputs distinct from the algebraic consequences. For a common
+Levi use the unnormalized operators of Knapp and Stein II, §7. Derive
+composition by the measure product for a length-additive triple and
+Fubini's theorem. Transport to Weyl representatives with the inducing
+data transformed at each step. Do not use a normalization on a compact
+type. Record separately the scalar law required of a normalization.
+
+For a fixed Levi let $C(Q)$ be the set of restricted root hyperplanes
+separating the initial chamber from $Q$. The length of a minimal string
+is the number of separating hyperplanes. A step between adjacent chambers
+crosses just one hyperplane. In StandardIntegral.string form successive
+composites along a string of actual parabolics. Compare this composite
+with the single integral by proving nesting of the sets $C(Q)$ from
+minimality and applying the measure product. This also treats arrangements
+which do not admit a simply transitive action by a relative Weyl group.
+
+For a split direction $H$ use the bilinear coefficients
+$m_{v,f}(t)=\langle\pi(\exp tH)v,f\rangle$, with $f$ in the finite
+contragredient. The predicate IsAnalyticCoefficient records precisely
+real analyticity, evaluation at zero and differentiation in the direction
+$H$. Analytic uniqueness gives the commutation formula for every
+eigenvector of $\operatorname{ad}(H)$. From the open cell limit deduce
+covariance of the weak integral under the opposite parabolic. Construct
+the simultaneous morphism by PairInduction.lift. Compare its evaluation
+with the defining scalar integrals. Use this construction also when
+a smooth realization is specified only on the open cell.
+
+The scalar pairing on $\bar N\times\bar N$ is
+$B_{v,f}(n,u)=\langle v(n),f(u)\rangle$. The predicate OpenCellFormula
+records the rescaled integral, contraction, continuity and domination of
+the integrand. Pairing at $u=1$ gives the weak integral. Its values lie
+in the inducing representation when the corresponding linear functionals
+on the inducing dual are representable. Distinguish that representability
+from covariance and from nonvanishing. Prove nonvanishing from density
+on the open cell against a fixed test functional.
+
+For each object $X$ of the existing category GK, recover the two
+actions on its given vector space by restriction to the group and Lie
+generators, denoted by GK.compact and GK.differential. The pair
+relations give these actions and the equality of their joint action with
+the original action. Use these projections for the induced object itself
+when taking its finite contragredient.
+
+For an admissible $H$-module $E$ use the existing finite multiplicity
+condition. Prove finite dimensionality of $\operatorname{Hom}_H(U,E)$ for
+every finite rational $U$ by complete reducibility. If $F$ is locally
+finite and $e:F\to E^*$ intertwines $H$, a covariant bilinear form on
+$U\times F$ annihilating $\ker e$ is represented, at each $u$, by
+a vector of $E$. Prove this by lifting on finite submodules of $F$
+and applying finite-dimensional duality to $\operatorname{Hom}_H(U,E)$.
+This removes the assumption of a vector-valued integral from the
+admissible case. No topology on $E$ is used.
+
+For the integration groups $A,B,U$ in a parabolic triple, prove the
+measure product by the measurable equivalence $(b,a)\mapsto ab^{-1}$
+from $B\times A$ to $U$, using left and right invariance on $U$.
+Equality of the normalizations on one finite positive set suffices.
+Compare with the multiplication law in StandardIntegral.comp after
+pushing forward to the ambient group.
+
+For coherently normalized operators use the rank-one inverse and
+composition along intervals. For adjacent chambers and any fixed
+initial chamber, their sets of separating walls are comparable. Deduce
+the arbitrary-string cocycle by induction along a gallery. On the Weyl
+group first verify comparability using the inversion sets already defined
+for a root pairing. Identity and cancellation are required only where
+both directions are regular, or as identities of meromorphic families.
+Do not assert invertibility at a reducibility parameter.
+
+For a pair of opposite parabolics $P,\bar P$ and the same Levi
+representation $(E,\tau,d)$, the dual inducing data on $P$ consist
+of $E^\vee$ and the character $-\nu$. Denote the negative character by
+Parabolic.dualCharacter and evaluate an embedding of the finite dual of
+the source into induction from these dual data by Parabolic.dualEvaluation.
+Prove the Levi identities and separation of translates by comparing the
+two half traces and the two inclusions of the Levi. Ordinary induction
+from $P$ as the source and from $\bar P$ as the target uses the same
+parameter $\nu$ in both cases.
+
+For meromorphic families work on a fixed compact picture along each
+complex line. Use Mathlib MeromorphicOn on ordinary scalar coefficients.
+At fixed input vector require the intermediate vectors to lie in one
+finite-dimensional subspace, as holds for the compact action in an
+admissible family. Prove meromorphicity of composition by finite
+expansion. Apply the identity principle to unnormalized factorizations
+first in a convergence region and then as germs. Evaluate at regular
+points using continuity. No operator value at a pole is asserted.
+
+Assume $\mathfrak g=j(\mathfrak p)+\mathfrak k$. For normalized
+induction, compact translates of evaluation already separate the
+induced module. Prove this by differentiation in the compact algebra
+and covariance. Restriction of compact intertwiners followed by
+evaluation injects each multiplicity space into the corresponding
+Levi intertwining space. Use the existing finite multiplicity condition
+to prove admissibility of ordinary algebraic induction.
+
+Use weak representability to prove that the canonical map from an
+admissible algebraic module to its finite double contragredient is onto.
+If the contragredient has a greatest proper submodule, its annihilator
+is nonzero and lies in every nonzero submodule. This proves that any
+simple image in the original module is the least nonzero submodule,
+without a scalar choice for the transpose of an intertwiner.
+
+Use the Frobenius form of the dual realization. The identity evaluation
+$\delta:X^\vee\to E^\vee$ is a morphism of the inducing parabolic pair.
+PairInduction.injective_lift_iff identifies injectivity of its unique
+Frobenius lift with separation by the translates of $\delta$. This
+allows the two Levi formulas to be stated for evaluation before lifting.
+
+Comparison with compact realization. A compact section with values in
+an algebraic inducing module $E$ is an $H$-equivariant function $K\to E$
+with finite-dimensional span of values and regular scalar coefficients.
+If an algebraic realization gives exactly these sections on restriction
+to $K$, prove bijectivity of its parabolic Frobenius map to the induced
+object. Compare by translated evaluations. No real globalization
+equivalence is implicit in this assertion.
+
+For a pair $X,Y$ of algebraic modules a bilinear pairing
+$B\colon Y\times X\to\mathbb C$ is invariant when
+$B(ky,x)=B(y,k^{-1}x)$ and $B(Ay,x)=-B(y,Ax)$.
+Use the existing finite contragredient and Representation.Equiv to prove
+that a nondegenerate invariant pairing identifies $Y$ with $X^\vee$
+for admissible $X$. Composing the inverse with parabolic evaluation on
+$Y$ gives the morphism $\delta$ in the long operator theorem. No
+pairing with the full algebraic dual is presumed perfect.
+
+For changes of realization and normalization, let $T\colon V\to W$
+be an intertwiner, $a\colon V\simeq V'$ and $b\colon W\simeq W'$
+isomorphisms of representations. Define the transported intertwiner
+to be $c\,b T a^{-1}$ for $c\in\mathbb C$ using the existing
+Representation.Equiv and IntertwiningMap.comp. Compare kernels and
+images when $c\ne0$ and prove the ordered-product formula by cancellation
+of adjacent inverse isomorphisms. Apply this to the changes of realization
+by fixed Weyl representatives, without assuming a splitting of the
+normalizer.
+
+Construct the algebraic compact realization. For an affine algebraic group
+$K$ write $\mathcal O(K,E)$ for the vector space of regular functions
+with values in a finite-dimensional subspace of $E$. Use a submodule
+of $K\to E$ with the existing scalar Regular predicate. Show by the
+coproduct on the coordinate ring that $x\mapsto(k\mapsto f(kx))$
+is again regular with finite-dimensional span. The compact induction
+CompactInduction.space is the intersection with Mathlib coinduction
+along $H\to K$. Its elements are exactly the previously defined
+IsCompactSection. Establish rationality before constructing the
+infinitesimal action.
+
+For the infinitesimal action use $\mathfrak g=\mathfrak p+\mathfrak k$
+with agreement of the two actions after evaluation on the intersection.
+For $Y=jU+Z$ define $D_Y(v)=d_{\mathfrak p}(U)v(1)+(d_K(Z)v)(1)$.
+Characterize the action by $(Yv)(k)=D_{\operatorname{Ad}(k)Y}(kv)$.
+Prove compact covariance and the bracket by differentiating covariance
+and evaluating on pairs of elements of $\mathfrak p$. Compare the
+resulting module to PairInduction.induced by the existing Frobenius
+lift. No global representation of the real group enters this construction.
+
+Compact averaging and duality for normalized induction. If $V$ is a
+rational module of a reductive algebraic group, average a functional
+$q$ by extending its restriction to $V^K$ as a $K$-invariant functional,
+using complete reducibility. Uniqueness follows by splitting the
+surjection to the trivial representation defined by any nonzero invariant
+functional. Use this characterization on $Y\otimes X$ with $q$ the
+pairing of the two evaluations at the identity. No Haar measure is
+required for this algebraic average.
+
+To check nondegeneracy, take a finite compact submodule in a radical.
+A nonzero evaluation $a\colon U\to E$ has an equivariant partial inverse
+$b\colon E\to U$ for the compact Levi. Its composite $ba$ is a nonzero
+idempotent. Lift the transpose of $b$ from the finite dual by compact
+reciprocity and pair the identity tensor in $U^*\otimes U$. Its value
+is the nonzero trace of $ba$, a contradiction. Use finite biduality in
+the reverse direction.
+
+For the infinitesimal invariance of the average write
+$X=jrX+\kappa sX$ using linear maps $r$ and $s$ to the parabolic
+and compact Lie algebras, respectively. The necessary trace relation is
+$\operatorname{tr}(s\operatorname{ad}(X)\kappa)=-2\rho_P(rX)$.
+Apply the infinitesimal identity on an invariant tensor in
+$\mathfrak g\otimes V$ and take the trace over the compact Lie algebra.
+Compare with the sum of the two normalized twists. Require explicit
+hypotheses on the splitting and traces until derived from the underlying
+Lie data.
+
+Surjectivity and exactness of compact restriction. For a closed algebraic
+inclusion $i\colon H\hookrightarrow K$, restriction on coordinates is
+surjective. Extend the $H$-orbit map of a vector to a regular function on
+$K$. The functions restricting on $H$ to an orbit map form a submodule
+under right $H$-translation. Extend evaluation from this submodule by
+complete reducibility of $H$. Right translation composed with the
+extension gives an equivariant section with prescribed value. Use
+`regularFunctions` and `Parabolic.IsCompactSection` as before.
+The same compact realization proves exactness of normalized induction for
+short exact sequences of inducing modules by lifting compact values
+through a compact Levi splitting. This includes Levi modules of infinite
+dimension and uses no choice of a distinguished compact type.
+
+Maps under induction. For any morphism of inducing data $f$, define
+`PairInduction.map` by Frobenius reciprocity from $f$ composed
+with evaluation. It acts on each value by $f$. Compare with the
+pointwise map by evaluating each translate. Prove linearity, preservation
+of identities, composites and left exact sequences. For the parabolic
+action use `Parabolic.twistHom` on morphisms of Levi modules,
+whose underlying linear map is unchanged. These morphisms give the
+induction of intertwiners in a smaller Levi to the ambient pair.
+
+Induction in stages. Write $Q=LU$, $B=MN_B\subset L$ and $P=BU$.
+The normalized algebraic induction $I_Q^G(I_B^L(E,\nu),\lambda)$
+identifies with $I_P^G(E,\mu)$ when the pullback of $\mu$ is the
+sum of the two pulled back characters. The nilradical of $P$ is the
+extension of $\mathfrak n_B$ by $\mathfrak u$. Trace on this extension
+gives the equality of the half traces. Take the map corresponding by
+Frobenius reciprocity to the composite of the two evaluations.
+Prove bijectivity by compact restriction using $f_k(h)=f(hk)$ and
+regularity of all right translates. Compare the map induced by an
+inner intertwiner with its action on these restricted sections.
+Use `Parabolic.induction_stages` and the existing morphisms and
+spaces of normalized induction.
+
+Chambers and normalization. With fixed Levi, take one real linear form
+per distinct restricted root hyperplane, scaled to be $1$ at a fixed
+regular point. The chamber of a regular vector is determined by the
+subset of negative forms. Prove existence of a minimal gallery by
+perturbing its endpoint in the same chamber and following a line
+parallel to the initial vector, using `Finset` for separating
+hyperplanes. No Coxeter hypothesis is imposed on this arrangement.
+For an increasing interval from $U$ to $V$, the scalar normalization
+is the product of the individual factors on $V\setminus U$. Compare
+this product directly with the scalars in `StandardIntegral` for
+a minimal gallery and for the inversion sets of a reduced word.
+Nonzero inverse relations for adjacent normalized operators are
+additional hypotheses when cancellation is required.
+
+Separation on the compact quotient. Use the ordinary right translation
+representation on `regularFunctions`, already used in the proof of
+surjectivity of evaluation. Make the action available as
+`regularFunctions.rightAction`. For a closed reductive subgroup
+$H\subset K$, its left invariant regular functions separate distinct
+left cosets. If $x\notin H$, a function vanishing on $H$ and nonzero
+at $x$ generates a finite rational representation. Split the subspace
+of functions vanishing on $H$ equivariantly for $H$. The matrix
+coefficients of the conjugates of this projection separate $Hx$ and
+$H$. On the real compact quotient consider the real algebra of
+continuous functions whose pullbacks are restrictions of left
+$H$-invariant regular functions. Use this algebra in the nonvanishing
+lemma. No particular irreducible compact representation is chosen.
+
+The scalar majorant for arbitrary tempered inducing representations.
+Use the convention of right translation. Put $h_i(n)$ equal to the
+coordinates of the minimal Iwasawa projection in the simple coroot
+basis. Thus $h_i(n)\le h_i(c_tn)\le0$ for the positive contraction.
+The two scalar exponents in the estimate of a product of inducing
+sections are $\rho_0+\operatorname{Re}\nu$ and
+$\rho_0-\operatorname{Re}\nu$, averaged over the compact Levi. Here
+$\rho_0$ belongs to the minimal parabolic and $\operatorname{Re}\nu$
+is extended by zero on the Levi coroots. Keep separate the
+Harish-Chandra spherical bound for a tempered representation and
+absolute convergence of the scalar integral over the opposite
+nilradical. Derive the uniform integrable majorant under these classical
+hypotheses by choosing a small positive multiple of the parameter
+and applying Fubini. Use real exponents and the existing scalar
+section pairing.
+
+Rationality along a spectral line. In the common compact realization
+write $\pi_z,\sigma_z$ for the two simultaneous actions at the
+parameter $\nu_0+z\lambda$. The compact actions are constant and the
+infinitesimal actions are affine functions of $z$. Work first with
+one nonzero intertwining operator which is an isomorphism at a simple
+parameter $z_0$. Use this isomorphism to identify the two compact
+spaces. For any two vectors choose a finite sum of compact isotypic
+components containing them. Its canonical projection $p$ commutes
+with every compact intertwiner. Use the existing
+`components` and `finite_component`, and ordinary linear maps.
+On $pV$ take the intertwining equations for $p\pi_z(d)p$ and
+$p\sigma_z(d)p$ for all words $d$. At $z_0$ every nonzero vector
+of $pV$ is cyclic for the compressed family, by simplicity of $V$.
+The common commutant on $pV$ therefore consists of scalars. A single
+nonzero linear coefficient fixes the scale of the restricted
+intertwiner. A finite subsystem of these equations is invertible at
+$z_0$, and its determinant gives a polynomial denominator nonzero
+there. Conclude a polynomial identity for any other coefficient,
+without imposing a preferred compact type or an a priori regularity
+assumption on the operators. This controls ratios. The absolute scalar
+of the intertwining integral and a simultaneous normalization for
+all parabolics are separate questions.
+
+Opposite parabolics of a reductive pair. A closed embedding of pairs
+$(\mathfrak l,H)\to(\mathfrak g,K)$ consists of a closed algebraic
+group embedding $i$ with pullback on coordinates and differential,
+and an injective equivariant Lie homomorphism $b$ extending that
+differential. Use `PairEmbedding` on the existing
+`HarishChandraPair`. A splitting of a parabolic over this
+embedding consists of the Lie inclusion $j$ of $\mathfrak p$,
+Levi quotient $r$ and section $t$ with $jt=b$, $rt=1$.
+Require the compact Levi to normalize the parabolic and act on
+the quotient as on the given Levi. The real parabolic conditions
+used here are $\mathfrak g=\mathfrak p+\mathfrak k$ and
+$\mathfrak p\cap\mathfrak k=\mathfrak h$. Denote these compatible
+maps by `Parabolic.Splitting`. Such maps alone do not assert
+that a subalgebra is parabolic.
+
+Use `Parabolic.Opposite` to express that the two splittings
+are opposite for a given grading element $a\in\mathfrak l$ fixed
+by $H$ and central in $\mathfrak l$. The two parabolics span
+$\mathfrak g$ and the respective radicals are spanned by strictly
+positive and strictly negative real eigenvectors of the adjoint
+action of $a$. This is the real grading description with the compact
+intersection stipulated above. Prove the direct sum of either
+parabolic with the opposite radical using independence of eigenspaces.
+For complex reductive Lie algebras use the existing
+`LieAlgebra.HasCentralRadical`. Prove unimodularity from
+Cartan's criterion. Deduce the compact splitting, invariance of
+half traces, their vanishing on the compact intersection and the
+conditions for normalized induction. Continue to use
+`Parabolic.induction` and its already proved compact comparison.
+The inducing parameter is a Lie character invariant under $H$
+and trivial on $\mathfrak h$. Its strict positivity is a condition
+on the open cell estimates used to construct the long operator.
+
+Compact analytic coefficients. Fix a real one-parameter subgroup
+$a_t$ and its infinitesimal operator $D$ on the finite vectors.
+For scalar functions $b_v(t,k)$ on the compact group, use the precise
+hypothesis that, locally in $t$, $b_v$ extends holomorphically to a
+common disc for all $k$, with derivative equal to $b_{Dv}$ on the
+real diameter and continuous on the compact product after shrinking
+the disc. Write this condition as `AnalyticAlong`. It refers
+to the functions before integration. The translated section coefficient
+is $\Psi_w(k)(\Phi_v(k a_t))$. Its compact integral is proved to have
+the analytic and infinitesimal properties of `IsAnalyticCoefficient`.
+Compare it to the integral on the open cell by the change of measure
+on $H_0\backslash K_0$ and to the algebraic pairing at zero by compact
+averaging. All actions on the original pair module remain algebraic.
+
+For the real sections in `translated_sections` use
+`Representation.coindV` for the given real parabolic map.
+These are left equivariant functions on the real group, varying
+linearly with the algebraic vectors. Their regularity is specified
+separately. The common density character is the multiplier of the
+pairing of the two parabolic representations. Compare the translated
+pair with the integrand on the opposite radical by this multiplier.
+
+Positive real inducing parameters. For the reduced system of
+indivisible restricted roots with base $\Delta$, let $J\subseteq\Delta$
+index the semisimple part of a standard Levi. Write
+`IsParabolicallyPositive` for the condition on a real linear
+functional on the space of cocharacters that its values on the
+simple coroots in $J$ vanish and those on the remaining simple
+coroots are strictly positive. In applications this functional
+is the real part of the inducing character extended trivially over
+the derived Levi. This is a condition on the real part alone.
+Use `RootPairing` and its existing base. Prove strict positivity
+on all positive coroots outside the span of the Levi coroots,
+and hence on the roots crossed by a reduced word with just such
+inversions. In the nonreduced case keep the multiplicities of both
+$\alpha$ and $2\alpha$ in the scalar integral.
+
+Real parabolic sections from compact restriction. For homomorphisms
+$i:P_0\to G_0$, $j:K_0\to G_0$ and factorizations
+$g=i(p(g))j(k(g))$, an equivariant compact function with values
+in the space of the parabolic representation $\sigma$ extends
+uniquely by $f(g)=\sigma(p(g))f(j(k(g)))$. Take compact functions
+of the form $f(j(k))=q(\rho(k)v)$. Use
+`Representation.coindV` itself, and name the resulting linear map
+`Iwasawa.extend`. Prove independence from the Iwasawa factors,
+the compact restriction and equivariance under right translation
+by $K_0$. There is no assumption on the smoothness of a choice
+of Iwasawa factors. Regularity is a property of the extended
+function or its scalar pairings.
+
+Algebraic specialization of an intertwining family. On a parameter
+space $\Omega$ with algebra $R\subset\mathbb C^\Omega$ of polynomial
+functions, a scalar function $f$ on a set $S$ has regular value $a$
+at $x$ if there are $p,q\in R$ with $p(x)\ne 0$, $pf=q$ on $S$
+and $p(x)a=q(x)$. Write this assertion as `HasRegularValue`.
+No choice of continuation is made. Values are unique if every
+polynomial vanishing on $S$ vanishes at $x$. Work with ordinary
+linear maps on the fixed compact realization, testing these equalities
+against its algebraic dual. Use the existing `finite_projection` and
+`rational_linear_system` for passage from polynomial images of
+generators to regularity on all vectors. For an affine complex line
+compare the polynomial algebra with evaluations of `Polynomial ℂ`.
+Clear denominators on a finite set of generators and divide by the
+largest common power of $z-x$ in the resulting numerators. This
+normalization may depend on the line and on the specialization point.
+It makes no assertion about a prescribed Haar or unitary normalization.
+
+Multiplicity of the head and uniqueness of a long intertwiner. For
+$T:X\to Y$ with greatest proper kernel and $J=T(X)$, express
+multiplicity one by proving that every morphism $C\to J$ is zero
+whenever $C$ is a proper submodule of $X$. In finite length this
+says precisely that the occurrence of $J$ as the head accounts for
+its entire Jordan–Hölder multiplicity. Use the existing submodules,
+restricted representations and finite contragredients. No separate
+notion of multiplicity or choice of composition series is necessary.
+Use equality of two algebraic matrix coefficients on all words to
+deduce equality of their leading values. Prove this implication
+from the same matrix coefficient limit and derivatives as in the
+image theorem. With the least nonzero submodule assertion for $Y$
+obtained by applying the head theorem to its contragredient,
+prove uniqueness up to scalar by Schur's lemma. This also gives
+the comparison with any nonzero specialized operator between
+these same modules.
+
+The Jacquet module and the algebraic argument for the head. For a
+complex vector space $D$ and a set $\mathcal N$ of endomorphisms
+spanning the action of a nilradical, put $\mathcal N^0D=D$ and
+$\mathcal N^{k+1}D=\sum_{Y\in\mathcal N}Y\mathcal N^kD$. The
+completion is $\widehat D=\varprojlim_k D/\mathcal N^kD$. Use
+ordinary submodules, quotients and compatible elements in the product
+of the quotients. The names in the namespace `Jacquet` are `power`,
+`completion` and `component`. The completion is distinct from the
+Casselman–Jacquet module, which takes the compact Levi finite and
+opposite nilradical torsion part. Work on its grading eigenspace
+for one extremal exponent. Use the unnormalized actions on the
+coinvariants, so the exponent for $I_P(E^\vee,-\nu)$ at $H$ is
+$\rho_P(H)-\nu(H)-\omega_E(H)$, where $\omega_E(H)$ is the
+scalar of the central Levi element $H$ on $E$.
+
+For $A=d_D(H)$, evaluation $q:D\to E^\vee$ and this scalar $\chi$,
+write the extremal exponent estimate on the kernel as
+$p(A)\ker q\subset\mathcal N D$ with $p(\chi-t)\ne0$ for all
+$t\ge0$. The positivity of the shifts $[A,Y]=c_Y Y$, $c_Y>0$,
+then gives the same assertion for every power of the nilradical
+with possibly different polynomials. Prove by algebra that each
+vector of $E^\vee$ lifts uniquely to an $A$-eigenvector of weight
+$\chi$ in the completion. Prove the covariance and annihilation
+by the opposite nilradical, and the compatibility with passage
+to submodules. Use Casselman duality in its statement on
+Harish-Chandra modules, restricted to these leading vectors.
+State the pairing and the separate exponent estimate as explicit
+inputs. Neither fact is a formal consequence of a general algebraic
+pair. Use the already defined normalized induction, Frobenius
+reciprocity, contragredient, image and multiplicity one theorems.
+
+The grading eigenspace `Jacquet.weightSpace N A χ` is the submodule
+of the completion consisting of $z$ for which $(A-\chi)v\in
+\mathcal N^kD$ whenever the class of $v$ is the $k$-th component
+of $z$. To exhibit it as a submodule, use the kernels of
+$(A-\chi)$ on the quotients and the component projections. Here
+$A$ preserves every power. Use the coordinate description to
+express the continuous action of an operator lowering the filtration degree by at most
+$d$. The $k$-th component of $Yz$ is the class of $Yv$ for $v$
+representing the $(k+d)$-th component. The bound $d$ may exceed one
+for an opposite root vector. Prove existence of such a bound by the
+strict increase of the grading under brackets with the positive
+nilradical and finiteness of the adjoint spectrum.
+
+For a linear operator $T$ on $V$ and $x,y\in\widehat V$, write
+`Jacquet.Acts T x y` if, for each $n$, there exists $m$ such that
+$Tv\equiv y_n\bmod\mathcal N^nV$ for every representative $v$
+of $x_m$. This is the graph of the continuous extension of $T$
+in the filtration topology. Prove uniqueness of its value and its
+compatibility with the linear operations, using the same definition
+for filtration-preserving and degree-lowering actions.
+
+The restriction of Casselman duality used for algebraic induction.
+Let $V$ be an algebraic pair module, $D=V^\vee$, $H$ the compact
+Levi, $Z$ an eigenspace in the nilradical completion of $D$. When
+$Z$ is compact Levi finite and killed by the opposite nilradical,
+Casselman duality gives a map $Z\to V^*$. Use the property
+`Jacquet.IsLeadingPairing` of a specified bilinear pairing on $V\times Z$.
+It requires injectivity in the second variable, equivariance under
+$H$ and infinitesimal invariance whenever the translate belongs to
+$Z$, and compatibility with restriction to submodules of $V\oplus V$.
+For the last property, represent the annihilator of a submodule by
+pairs $(f,-g)$ and take its closure in the two completions. A pair
+$(z,-z')$ in this closure maps to a functional vanishing on that
+submodule. This is the exact naturality assertion used, independent
+of the inducing data, the evaluation, or a long intertwiner. This is
+an external hypothesis at the level of the pairing. The assertion
+that a particular induced module has the required exponent estimate
+is a distinct hypothesis.
+
+### 2026-12-26. Positive generators in a split parabolic
+
+For a parabolic splitting $A$ with projection $r$, Levi inclusion $t$
+and ambient map $j$, and a grading element $a$ in the Levi, use
+`Splitting.positiveDirections A a` for the set of $jY$ with
+$rY=0$ and $[t(a),Y]=cY$ for some real $c>0$. Include zero.
+For opposite parabolics in the specified order the span equals
+the image of the first nilradical. Thus the filtration computed
+with these generators is the ordinary nilradical filtration. This
+choice permits different positive eigenvalues and arbitrary
+relative root multiplicities. Use the central grading element
+in the Levi to specify its scalar on an irreducible admissible
+module by Schur's lemma. The eigenvalue on the dual evaluation is
+$\rho_P(a)-\nu(a)-\omega_E(a)$ for the convention of left parabolic
+equivariance and right translation.
+
+### 2026-12-26. Ordinary exponents
+
+For an operator $A$, a family $N$ of endomorphisms, a complex
+number $\chi$ and a subspace $U\subset D$, the condition
+`Jacquet.ExcludesRay A N χ U` means there exists a polynomial $b$
+such that $b(A)U\subset ND$ and $b(\chi-t)\ne0$ for every real $t\ge0$.
+This asserts only the annihilator condition, with no semisimplicity
+assumption. In applications $U$ is the kernel of evaluation on the
+induction of the dual parameter. State it on that induction itself
+and transfer it along the proved identification with the finite
+contragredient. A finite filtration with successive generalized
+weights off this ray suffices.
+
+### 2026-12-26. Existence of the restricted pairing
+
+Write `Jacquet.HasLeadingPairing h i R a χ` for existence of the
+restricted Casselman pairing on the $\chi$-eigenspace of $a$ in the
+completion of $V^\vee$ for $R$. The statement includes invariance
+of the powers under $a$ to make the eigenspace well defined. This
+invariance already follows from positivity of the grading. No
+operator, evaluation map or quotient of $V$ occurs in the definition.
+
+### 2026-12-26. Minimal Jacquet modules in the full dual
+
+For a set $N_0$ of nilradical generators acting on $D$, define
+`Jacquet.torsion N₀` to be the subspace of $D^*$ annihilating
+$N_0^kD$ for some $k$. The dual actions are negative transposes.
+With $N_0=N\cup N_M$ for a parabolic and a minimal parabolic in
+its Levi, use algebraic separation in $D/ND$ to obtain enough
+test functionals in this subspace. This is the full-dual convention
+for the minimal Jacquet module. It is different from the completion
+of the finite contragredient along a possibly larger parabolic.
+
+### 2026-12-26. Annihilators on test functionals
+
+For $U$ stable under $A$ write `Jacquet.testSpace` for the
+linear forms $f$ admitting a polynomial $b$ with
+$f(b(A)U)=0$ and $b(\chi-t)\ne0$ for every real $t\ge0$.
+These are precisely the forms whose restriction to $U$ has
+a polynomial annihilator under $A^t$ away from the specified ray.
+Use this space to pass through the successive quotients of the
+minimal Bruhat filtration. A generalized weight $\mu$ of the
+contragredient action $-A^t$ supplies a factor $(x+\mu)^m$.
+
+### 2026-12-26. Restriction to a Levi and its ordinary coinvariants
+
+For a closed embedding of pairs $e:(\mathfrak l,H)\to(\mathfrak g,K)$
+the restricted actions are $\rho\circ i,\sigma\circ b$. Prove their
+compatibility as `PairEmbedding.restrict` by pulling regular coefficients
+back along $i$ and using its given differential. For a splitting $A$
+write `Splitting.nilradicalPower A h k` for the Levi submodule
+$\mathfrak n^kV$, using the image under $A.j$ of the kernel of $A.r$
+for $\mathfrak n$. Write `Splitting.coinvariants A h` for the ordinary
+unnormalized quotient $V/\mathfrak nV$ in the existing category of
+Levi pair modules, constructed by `GK.quotient`. The quotient
+projection intertwines the two Levi actions. The normalized
+parabolic restriction would twist this module by $-\rho_P$.
+Use the unnormalized version here so that $a$ acts with its actual
+eigenvalues on the first quotient of the nilradical filtration.
+
+### 2026-12-26. The Rees construction for a nilpotent Lie algebra
+
+Let $\mathfrak u$ be a finite-dimensional nilpotent complex Lie
+algebra acting by $\sigma$ on $D$. For $d\ge0$ and $T\in
+\operatorname{End}(D)$ let $S_d(T)$ denote the operator on sequences
+given by $S_d(T)f(m)=T f(m-d)$, with negative coefficients set to
+zero. Write `Jacquet.shift` for this linear function of $T$ and
+`Jacquet.reesGenerators` for the union of the images of $\sigma$
+in degrees zero and one. The Rees Lie algebra acting on sequences
+is the ordinary Lie subalgebra generated by this set. Its finite
+dimensionality follows from the lower central series. Use
+`enveloping_noetherian` to deduce the Artin–Rees containment
+for the existing filtration `Jacquet.power`. The argument takes
+place in the submodule generated by sequences supported at zero,
+so infinite power series introduce no extra generators.
+
+For a set $N$ of linear operators on $D$ say that a set $S$
+generates $D$ under $N$ if the only $N$-stable complex subspace
+containing $S$ is $D$. Use this condition directly and prove the
+comparison with finite generation over the enveloping algebra
+for a Lie action. Apply the containment to an ordinary minimal
+nilradical on a dual induction. This will control the extremal
+exponent for morphisms of submodules without a choice of
+Casselman pairing or of an intertwining integral.
+
+### 2026-12-26. Submodule morphisms and simple quotients
+
+A nonzero module $D$ is called monoform if every nonzero morphism
+$U\to D$ from a submodule $U\subset D$ is injective. Equivalently
+$D$ and $D/L$ have no common nonzero submodule when $0\ne L\subset D$.
+Indeed a noninjective nonzero morphism from $U$ identifies its image
+with a submodule of $D/\ker f$. Conversely pull a common submodule
+back along $D\to D/L$. See Kanda, *Atom spectra of Grothendieck
+categories*, Definition 4.1.1, for the subquotient definition.
+
+Use `IsMonoform` of a representation, with `Nontrivial` on its
+space and the morphism criterion, applied to the existing joint
+action. Prove the comparison with the graph condition in
+`monoform_iff_graph`. Use this comparison for duality and transport
+under isomorphisms. The dual statement is that no proper submodule
+and the original module have a common nonzero quotient. Use
+surjective simultaneous morphisms, and express the special case
+of a simple head by the existing greatest proper kernel condition.
+The proof applies to all inducing data satisfying the specified
+ordinary exponent and minimal nilradical hypotheses.
+
+### 2026-12-26. Duality on morphisms and change of parabolic
+
+For a morphism $f:X\to Y$ of algebraic pair modules the finite
+transpose $f^\vee:Y^\vee\to X^\vee$ sends $\ell$ to $\ell f$.
+Use the existing `Hom` and `dualLie` to define `Hom.contragredient`.
+Show injectivity for a surjective morphism by evaluation. No
+finite-dimensionality of either module is imposed.
+
+For an embedding $c$ of a pair into itself write $X^c$ for
+restriction by $c$. On joint actions this is composition with the
+existing `Parabolic.inclusion c.i c.b` on the free monoid of
+generators. Prove `PairEmbedding.restrict_joint` by comparing the
+actions on the generators. A dualizing automorphism on the category
+of admissible simple objects means that $J\simeq (J^\vee)^c$
+for every such $J$. Use this as an explicit hypothesis on all
+irreducible admissible modules of the ambient pair. On the Levi
+only the analogous isomorphism for $E$ is needed. The property
+is supplied, in the real algebraic case, by Adams, *The real
+Chevalley involution*, Theorem 1.2, Corollary 1.4 and the proof of
+Lemma 3.7. It is not part of the definition of a Harish-Chandra pair.
+
+For compatible actions of such an automorphism on two parabolic
+subpairs, compare their actual inductions by Frobenius reciprocity.
+An isomorphism of the inducing modules after restriction lifts
+to an isomorphism of the inductions after restriction. Prove the
+identity on evaluations and its uniqueness before applying it to
+dualizing automorphisms or to transport by Weyl representatives.
+
+### Ordinary exponents and products of adjacent operators
+
+For a representation $\pi$ of a monoid $\Gamma$, $N\subseteq\Gamma$,
+$a\in\Gamma$ and $\chi\in\mathbb C$, put
+$$
+ D_{\chi,N}(V)=\{f\in V^*: f(\pi(n)v)=0,\quad
+ f(\pi(a)v)=\chi f(v)\quad(n\in N,\ v\in V)\}.
+$$
+This is the ordinary eigenspace for the transpose in the dual of
+the coinvariants whenever $a$ preserves the relations. The
+contragredient weight is $-\chi$. Use `Jacquet.eigenforms` with
+the existing joint action, its linear pullback along an intertwiner,
+and the comparison with `Jacquet.torsion` in degree one. If the
+cokernel has no such form, pullback is injective on this space.
+Compare with the order-zero functional obtained by evaluation of
+normalized parabolic induction. The corresponding strict inequality
+on the cokernel of an adjacent operator is a separate exponent
+estimate. No nonvanishing of a product is included in these definitions.
+
+### Weights on the dual of a quotient in induction by stages
+
+The ordinary weight of $f$ in the nilradical torsion part of $V^*$
+for the contragredient action of $A$ is $\eta$ if $f\ne0$ and
+$f A=-\eta f$. Write `Jacquet.exponents` for the set of these
+weights. Generalized weight vectors in a nonzero finite Jordan
+chain give an ordinary weight. Retain the negative sign throughout.
+
+Write `Jacquet.HasWeightFiltration A N U S` if the nilradical torsion
+space for $N$ has a finite increasing $-A^*$-stable filtration with
+initial term annihilating $U$ and successive quotients spanned by
+generalized weight vectors with real parts in $S\subseteq\mathbb R$.
+Use the ordinary generalized eigenvector equations modulo each
+preceding term. Compare with `Jacquet.testSpace_filtration` and
+`Jacquet.cokernel_exponent`. The cases used are $U=\ker e$ for the
+inner induction with evaluation $e$, and $U=V$ for the outer
+induction from a quotient. The possible real parts for induction
+in stages are the two usual Bruhat weight formulas with the
+normalization shifts, prior to comparison by Weyl inequalities.
+No strict bound or claim concerning an intertwiner enters the
+filtration predicate.
+
+For two successive Bruhat filtrations fix the positive roots $R$
+of the larger Levi, the simple roots $J$ of the original Levi,
+the real parameter $\xi$ of the contragredient, and the grading
+$x$. Put $\Delta(w)=-\rho_0(x)+\rho_L(w^{-1}x)$ in the real
+group application. In `innerWeights` use the real parts
+$$
+ -\operatorname{Re}\chi-\Delta(w)+x(wv\xi)-x(\xi)
+   -\sum_{j\in J}c_jx(wv\alpha_j)-\sum_{r\in R}d_rx(wr)
+$$
+with the actual positivity and transverse conditions of
+`IsParabolicallyPositive.stage_weight`. The inner label $v$ takes
+the positive roots of $M$ into $R$. In `outerWeights` use
+$\operatorname{Re}\eta+\Delta(w)-e$, with $e\ge0$ and $\eta$ an
+exponent of the inducing module at $w^{-1}x$. The outer label
+$w$ takes $R$ into the positive system. These are sets of real
+numbers, independent of any morphism of the induced modules.
+Compare them by applying the quotient proposition to the inner
+induction and the ordinary eigenform criterion to the outer induction.
+
+### Regular specialization of operators and simultaneous normalization
+
+Let $R$ be a complex algebra of functions on $\Omega$, $S\subseteq\Omega$
+and $x$ in the $R$-Zariski closure of $S$. Fix compact actions on $V,W$
+and variable infinitesimal actions $\sigma_z,\tau_z$. Call a morphism
+$U:V_x\to W_x$ a regular specialization along $S$ if there are compact
+intertwiners $A_z$ which intertwine $\sigma_z,\tau_z$ on $S$ and for
+which every scalar coefficient $\ell(A_zv)$ has the regular value
+$\ell(Uv)$ at $x$ in the sense of `HasRegularValue`. Use
+`IsRegularSpecialization` on the existing `Hom`. There is no
+nonzero condition. Compare with `Parabolic.specialize_induction`,
+where a common scalar is chosen before specialization, and with
+`regular_pairing` for composition. At a simple parameter Schur's
+lemma gives all two by two minors of a pair of operators equal to zero.
+Their vanishing persists at $x$ by uniqueness of regular values.
+
+For a directed system of adjacent parabolics use the reflexive
+transitive closure of the oriented adjacency relation. When every
+vertex is reachable from an initial vertex and the opposite vertex
+is reachable from every vertex, choose one product from the initial
+vertex to each vertex. Normalize an operator on a comparable pair
+by equality of the two resulting maps from the initial vertex.
+Compare all possible products by the minors just described. No
+semisimplicity of the specialized inductions is imposed. The
+normalization at $x$ may depend on the chosen parameter line.
+
+### Compact realizations in a family and induction by stages
+
+Write `Parabolic.IsCompactFamily` for the conjunction of the usual
+conditions on one fixed evaluation map $q:V\to E$. The compact
+translations $v\mapsto(k\mapsto q(kv))$ identify $V$ with all regular
+equivariant sections. At every parameter the given actions form a
+pair module and $q$ satisfies the normalized parabolic covariance.
+This is a property of the morphism for the compact Levi group. Keep
+the split Lie maps and compact actions as parameters. Compare
+`Splitting.compact_family` for existence and
+`equivalence_of_compact` for the canonical isomorphism at one
+parameter. Uniqueness on compact values shows that the comparison
+in stages is independent of the parameter. Consequently the same
+regular specialization applies before and after induction in stages.
+
+### Generic irreducibility in the compact realization
+
+Use the same compact projections `finite_projection` and the same
+polynomial algebra on the spectral line as in specialization.
+A polynomial family of actions of a monoid means that every scalar
+matrix coefficient at each monoid element is a polynomial function
+of the parameter. For a fixed admissible compact action, consider
+families containing the compact operators. At a simple parameter
+the Jacobson density theorem and the scalar commutant imply that
+the compressions to any finite sum of isotypic components span
+all its endomorphisms. The finite dimensional separation theorem
+for polynomial linear systems preserves this spanning property off
+a finite set. Use a countable spanning set of the ambient space
+to deduce simplicity off a countable exceptional set.
+
+This criterion also applies to a polynomial family of operators whose
+algebra is contained in the algebra of a given pair action whenever
+the parameter is nonzero. It then suffices to prove simplicity of
+the limiting operators at zero. Keep the monoid acting by those
+operators separate from the given pair. The limiting operators
+need not satisfy the original Lie relations.
+
+For a complex vector space $V$ write `polynomialOperators V` for
+the subalgebra of families $T(t)$ preserving weakly polynomial
+vector functions. This means that $\ell(v(t))$ polynomial for
+every $\ell\in V^*$ implies $\ell(T(t)v(t))$ polynomial for
+every $\ell\in V^*$. This condition is stable under composition
+without a dimension assumption on $V$. It includes constant
+operators and scalar multiplication by $t$.
+
+For representations $\pi_z$ of a monoid on $V$ let
+`operatorsAtInfinity` be the subalgebra of such families
+for which $T(t)$ preserves every $\pi_{1/t}$-submodule when
+$t\ne0$. An action of the multiplicative monoid of this algebra
+at $t=0$ tests generic simplicity. For a common compact
+realization the infinitesimal actions are $D_X+z M_X$. Put
+$\eta(X)$ equal to the scalar by which $M_X$ acts on evaluation
+and $L_X=M_X-\eta(X)$. Then $L_X+tD_X$ belongs to this algebra.
+For $Y$ in the inducing Levi use the condition
+$L_Y\in\langle L_X L_Z A\rangle$, where $A$ is in the algebra
+generated by all $L_X$. This is the vanishing of the linear part
+of the corresponding coordinate function on the compact orbit.
+Lifting the products and dividing their difference by $t$ yields
+operators at zero inducing the full Levi action on evaluation.
+
+To express the preceding condition in scalar coordinates, put
+$f_X(k)=\eta(\operatorname{Ad}(k)X)-\eta(X)$. For the compact action
+$\rho$ and evaluation $q$ define `IsSymbolLift` for $f$, $A$ and $B$
+by the three requirements
+$$
+ q\rho(k)A=f(k)q\rho(k),\qquad B\in\mathcal D(V),\qquad
+ (t\mapsto A+tB(t))\in\mathcal D_\infty(\pi).
+$$
+Here $\mathcal D(V)$ and $\mathcal D_\infty(\pi)$ are the two
+algebras defined above. The lifts are closed under sums, scalar
+multiplication and products. In a product of at least two
+coordinates $f_X$, the correction term $q B(0)$ is scalar on
+evaluation. By separation, equality of the scalar symbols gives
+equality of the operators $A$. This permits the use of the square
+of the augmentation ideal of scalar functions on the orbit, without
+imposing an equality of differential operators as an extra condition.
+
+Write `Parabolic.orbitCoordinate` for
+$F_X(k)=\eta(\operatorname{Ad}(k)X)-\eta(X)$ and
+`Parabolic.affineSymbol` for $L_X=\sigma_1(X)-\sigma_0(X)-\eta(X)$,
+where $\sigma_z$ is the infinitesimal action in the common compact
+realization. The linear form $\eta$ is the extension of the direction
+of the spectral line by zero on the nilradical and the Lie algebra
+of the compact group. These functions vanish at $1$. No choice of
+Levi representation enters their definition.
+
+### Quadratic vanishing on a semisimple orbit
+
+For functions $F_i$ vanishing at the identity, write
+`Orbit.first` for the complex span of $F_i a$ and
+`Orbit.second` for the span of $F_i F_j a$, with $a$ in the
+algebra generated by the coordinates. These subspaces of all
+functions represent the augmentation ideal and its square.
+For a semisimple $a\in\mathfrak g$ use the direction
+$\eta(X)=\operatorname{tr}(\operatorname{ad}(a)\operatorname{ad}(X))$.
+Take $A=\operatorname{ad}(a)$ and
+$T(k)=\operatorname{Ad}(k)^{-1}A\operatorname{Ad}(k)$. Each linear
+functional of $T-A$ is a centered orbit coordinate by reductivity.
+For a linear functional $f$ satisfying $f(YA)=f(AY)$ and a polynomial
+$p$, the function
+$$
+ k\longmapsto f(p(T(k))-p(A))-f(p'(A)(T(k)-A))
+$$
+lies in `Orbit.second`. Apply this formula to the separable
+minimal polynomial and to $f(Y)=\operatorname{tr}(Cq(A)Y)$ where
+$C$ commutes with $A$ and $qp'\equiv1\bmod p$. This eliminates
+the assumption on the vanishing of the linear part for Levi
+coordinates in the generic simplicity criterion.
+
+### Operators on jets at the identity
+
+Let $U$ be a complex vector space, $q\in U$, and $S,T$ two
+linear maps from a finite dimensional Lie algebra $\mathfrak u$
+to $\operatorname{End}(U)$. Write $J_0=0$ and $J_{m+1}=\mathbb C q+
+\sum_X S_X J_m$. Thus $J_{m+1}$ consists of derivatives of order
+at most $m$. An operator is scalar on the associated graded space
+if on every $J_{m+1}$ its difference from that scalar carries
+$J_{m+1}$ to $J_m$. The intended application has
+$U=\operatorname{Hom}_{\mathbb C}(V,E)$, $q$ evaluation in
+the compact realization, $\mathfrak u=\bar{\mathfrak n}$,
+$S_X u=u\sigma_0(X)$ and $T_X u=u(\sigma_1(X)-\sigma_0(X))$.
+In particular $S$ is an antirepresentation. The $T_X$ commute
+and kill $q$. The commutator $[T_X,S_Y]$ is scalar on the
+associated graded space, with scalar $B(Y,X)$ given by a
+nondegenerate pairing. For bases $e_i,z_i$ dual for $B$ put
+$G(v)=\sum_i S_{z_i}v(e_i)$ for a linear map $v:\mathfrak u\to U$.
+For compatible $v$ of bounded order, define its primitive
+by successive corrections using $G$ and the order filtration.
+The construction fixes a scalar ambiguity without choosing a
+compact type. Starting with $q_0=q$, take $q_{n+1}$ to be
+this primitive for $v(X)=-S_X q_n$.
+
+For the change of the Levi half trace, use the same construction
+on $U\oplus\operatorname{Hom}(\mathfrak u^*,U)$ with initial value
+$(q,0)$. Given the derivation $y=\operatorname{ad}(Y)|_{\mathfrak u}$
+the first operator on the pair is
+$$
+ (u,b)\longmapsto
+ (S_X u,\, f\longmapsto S_X b(f)+f(yX)u-b(f\circ\operatorname{ad}X)).
+$$
+The second acts componentwise. This records the adjoint action
+on the subspace spanned by $Y$ and $\mathfrak u$.
+The counit and the trace on this space yield the desired shift
+$\operatorname{tr} y$ because $\mathfrak u$ is nilpotent.
+These formulas concern a series in the inverse spectral parameter,
+with no assertion of analytic convergence.
+
+In this argument `Jet.IsAffineAction S T q B` means precisely
+that $S$ and $S+T$ are antirepresentations of $\mathfrak u$,
+the $T_X$ commute, they lower derivative order, and
+$[T_X,S_Y]$ induces the scalar $B(Y,X)$ on each graded space.
+Write `Jet.IsDualPair B e z` for the two resolutions of the
+identity by the families $e_i,z_i$. This formulation allows a
+change of dual bases and an empty family in dimension zero.
+
+Write $R$ for the difference of the two infinitesimal actions of
+one Levi element on $\operatorname{Hom}(V,E)$. If $S$ acts by
+precomposition with the nilradical action and $y$ is the
+corresponding derivation of the nilradical, put
+$$
+ m_{R,S}(u,b)=R u+\sum_i S_{d_i} b(d^i)
+$$
+using any basis $d_i$ and dual basis $d^i$ of the nilradical.
+The relation $R S_X=S_X R-S_{yX}$ makes this a morphism from
+the extended action. We use it for the actions at parameters zero
+and one, then subtract the two identities.
+
+For the action $\sigma_0$ on the common compact realization, call
+an endomorphism $A$ a scalar multiplier at evaluation if $qA$ is a
+scalar multiple of $q$, and the same holds after every finite sequence
+of commutators with $\sigma_0(\mathfrak k)$. We only use this condition
+on jets, so it does not require a global scalar function on the compact
+group. The infinitesimal Iwasawa sum and Jacobi identity imply
+stability under commutation with $\sigma_0(\mathfrak g)$.
+
+### A regular direction and the first derivatives
+
+For an affine family of inducing characters $\nu_z$ write
+$\lambda=\nu_1-\nu_0$. A regular direction for two opposite
+splittings is a linear form $\eta$ on $\mathfrak g$ whose restrictions
+to the two parabolic subalgebras are $\lambda$ composed with their
+Levi projections, which vanishes on $\mathfrak k$, and whose
+coadjoint stabilizer in $\mathfrak g$ is contained in the common
+Levi. The reverse containment follows from the parabolic restrictions.
+Write $j_-$ for the inclusion of the kernel of the second projection
+into $\mathfrak g$. On this kernel put
+$$
+ B(Y,X)=\eta([Z,j_-X]),\qquad j_-Y=Y_P+Z,
+ \quad Y_P\in\mathfrak p,\quad Z\in\mathfrak k.
+$$
+The formula is independent of the decomposition, since the
+intersection of the two summands is in the Levi. It is the
+mixed derivative of evaluation and a multiplier at the identity.
+We use the ordinary algebraic dual, and retain the order of the
+arguments in the displayed formula.
+
+### Formal evaluations and formal intertwining operators
+
+Write $D(z)=D(0)+z\dot D$ for any affine family of differential
+actions with $\dot D=D(1)-D(0)$. Write $t=z^{-1}$. A sequence
+$Q_n$ of compact Levi equivariant maps from the common compact
+realization to the inducing space is a formal evaluation for the
+opposite parabolic if $Q_0$ is evaluation and
+$$
+ Q_n D(0)(Y)+Q_{n+1}\dot D(Y)
+ = C(0)(Y) Q_n+\dot C(Y) Q_{n+1}
+$$
+for every $Y$ in the opposite parabolic, where $C(z)$ denotes
+the normalized action on the inducing space. The leading relation
+$Q_0\dot D(Y)=\dot C(Y) Q_0$ will follow independently from the
+choice of direction. For a formal intertwining operator between
+two families on the same compact representation the corresponding
+maps are compact equivariant endomorphisms, $Q_0=1$, the equations
+hold for every $Y$ in the ambient Lie algebra, and the equality
+of the two slopes is included. These definitions express equalities
+of all coefficients without assuming convergence or passage to a
+space of infinite dimensional analytic functions.
+
+The same predicate `IsFormalHom` gives both relations in
+these two cases. It includes the leading equation. We specify
+the value of the zeroth coefficient separately. The actions at
+zero and one suffice to state it for any affine family.
+
+### From formal to numerical parameters
+
+For a complex sequence $c$ put $Lc=(0,c_0,c_1,\ldots)$.
+At parameter $z$ use the linear map $P_z=1-zL$. Fix a sequence
+$d$ with $d_0\ne0$. For each $z$ the unique solution of $P_z c=d$
+is given by $c_0=d_0,\ c_{n+1}=d_{n+1}+z c_n$. These solutions
+are linearly independent over $\mathbb C$ as $z$ varies. Given a
+countably spanned space $U$ of sequences it follows that $d\notin
+P_z U$ outside a countable set. Thus one may choose an algebraic
+linear form on all sequences sending $d$ to one and annihilating
+$P_z U$. For a formal intertwiner take $U$ to be spanned by its
+scalar matrix coefficients as sequences in the formal degree.
+Finite compact multiplicities ensure countable generation of this
+span and representability of every specialized vector. This argument
+does not evaluate any infinite sum at a complex number.
+
+### Specialization along an affine line
+
+Use `IsLineSpecialization` for regular specialization of a
+family of intertwiners on the complement of a countable set in
+a complex parameter line. Regularity means rationality of each
+scalar compact coefficient with denominator nonzero at the
+chosen point. This formulation permits a common countable
+exceptional set for all compact types, and is independent of
+further countable exclusions. It is an assertion about a value
+of a rational family, not about all homomorphisms at that point.
+
+### The compact orbit of a split element
+
+For $\eta\in\mathfrak g^*$, let $A$ be the subalgebra of
+$\mathcal O(K)$ generated by the functions
+$k\mapsto\eta(\operatorname{Ad}(k)X)$, $X\in\mathfrak g$.
+Subtracting their constant values at the identity leaves $A$
+unchanged. We need equality with the left $H$-invariants, where
+$H$ is the stabilizer of the functional in $K$. The assertion
+concerns all regular functions and the full groups of complex
+points, including disconnected groups.
+
+The descent argument uses the following conventions. For an inclusion
+$A\subset B$ the difference of the two images of $f\in B$ means
+$f\otimes 1-1\otimes f$ in $B\otimes_A B$. Equality of values on
+fibres implies nilpotence of this difference by the Nullstellensatz.
+Localizing at a minimal prime of the reduced algebra $A$ makes the
+base a field. In characteristic zero nilpotence of the difference
+then forces $f$ to be scalar if the larger algebra is reduced.
+This gives a common nonzero denominator for a finite-dimensional
+space of invariant functions. Translation of denominators gives an
+ideal of $A$. We consider both the condition that the orbit is closed
+and a differential criterion which implies the necessary assertion
+about this ideal.
+
+### The infinitesimal test on an affine orbit
+
+Let $A$ be a finitely generated complex algebra with derivations
+$D_Z$ linear in a finite-dimensional parameter $Z$. At a complex
+point $u$ write $\mathfrak m=\ker u$. We use the condition
+$$
+ f\in\mathfrak m,\quad u(D_Z f)=0\;\text{for every }Z
+ \quad\Longrightarrow\quad f\in\mathfrak m^2 .
+$$
+It says the indicated vector fields span the tangent space. For
+this purpose an Euler derivation at $u$ means a derivation $T$
+satisfying $Tf-f\in\mathfrak m^2$ for every $f\in\mathfrak m$.
+Choosing coefficients in $\mathfrak m$ for a linear combination
+of the $D_Z$ gives such a derivation. Its action in degree $n$
+on the associated graded algebra is multiplication by $n$.
+The test is imposed on all complex points of the affine closure
+and so can be used to prove that denominators generate the unit
+ideal without assuming an isomorphism of homogeneous spaces.
+
+### Linear coordinates at an arbitrary point of an affine orbit
+
+For $R:\mathfrak g\to \mathbb C^K$ linear let
+$A_R=\mathbb C[R_X:X\in\mathfrak g]$. We call $R_X$ viewed
+in $A_R$ the coordinate of $X$. At a point $u:A_R\to\mathbb C$
+its centered coordinate is $F_X=R_X-u(R_X)$. For the uncentered
+compact orbit map use $R_X(k)=\eta(\operatorname{Ad}(k)X)$.
+The algebra $A_R$ is unchanged when the coordinates are centered.
+For the infinitesimal criterion assume a vector space complement
+$\mathfrak s$ to $\mathfrak k$ with
+$[\mathfrak s,\mathfrak s]\subset\mathfrak k$. Only the sum
+$\mathfrak g=\mathfrak k+\mathfrak s$ and this bracket condition
+are used. In particular no connectedness of $K$ enters.
+
+### Affine lines in the direction of a split grading
+
+For the pair inclusion $e$ for the Levi, use
+`IsGradingLine e a ν` for an affine line of Lie algebra
+characters whose slope is the restriction of
+$\eta=\kappa_{\mathfrak g}(a,-)$ to $\mathfrak l$. We require
+$\eta$ to vanish on $\mathfrak k$, the stabilizer of $\eta$
+in $K$ to be contained in the compact Levi, and the symmetric
+decomposition of the preceding entry. In applications the
+grading of an opposite pair gives the reverse stabilizer inclusion.
+The parameter on this line at which a map is sought need not
+have the same sign as the slope. The same direction can be
+used for all parabolics with the given Levi. On passage to
+induction in stages one may move a varying central character
+of the larger Levi to the outer induction.
+
+### Adjacent parabolics and their intermediate Levi
+
+For two compact realizations with a common inducing module, the
+induction in stages attached to a wall consists of a shared
+outer parabolic, opposite inner parabolics, and the evaluations
+expressing the two compact inductions in stages. The inner
+characters vary on a grading line. The outer character accounts
+for the remaining central twist. The weight assumptions are the
+inner Bruhat filtration of the kernel of evaluation and the
+outer filtrations of inductions of proper quotients of the inner
+target. We use the notation `AdjacentStages` for this collection,
+with the ordinary directions, grading and weight of the global
+eigenforms fixed. The chosen parabolics, characters, compact
+evaluations and filtrations specify no intertwining operator and
+require no equality between compositions.
+
+### Rational families and specialization at an ordinary point
+
+Fix a subalgebra $R$ of complex-valued functions on a parameter
+space, a subset $S$ and a point $y$. The algebra
+`regularAtPoint R S y` consists of functions whose regular
+value, computed on $S$ with numerators and denominators in $R$,
+is their actual value at $y$. On a complex line with polynomial
+$R$, the existence of such a $y\in S$ for a coefficient implies
+that it is rational on $S$ after clearing a nonzero denominator.
+The point $y$ may depend on the coefficient.
+
+For compact intertwiners $A_z$ we write
+`HasOperatorValue R S x A T` if all matrix coefficients
+have the specified regular values at $x$ equal to those of $T$.
+The operator $T$ is a compact intertwiner. The notation refers
+to a particular choice of family and does not include a
+condition of Lie equivariance. This condition, when required,
+is stated separately. We use it in discussing which identities
+for a single simultaneous normalization admit specialization.
+
+### Simultaneous rational normalization
+
+For compact realizations indexed by $i$ with fixed compact
+spaces $V_i$ and variable infinitesimal actions $\sigma_i(z)$
+on a complex line, let $S$ be a common set of parameters.
+We use `IsRationalCocycle` for a system $A_{ji}(z):V_i\to
+V_j$ of compact morphisms, rational in every scalar matrix
+coefficient on $S$, intertwining the infinitesimal actions
+there, with $A_{ii}=1$ and $A_{ki}=A_{kj}A_{ji}$ there for
+all $i,j,k$. Rationality means an equality after clearing
+a polynomial denominator nonzero at some point of $S$.
+Values off $S$ are immaterial. The regular operator values
+at a specified $x$ are given separately. This distinguishes
+the rational identity from evaluation of its individual
+factors.
+
+### Several complex parameters
+
+For a finite-dimensional complex vector space $\Omega$ let
+$R$ be the subalgebra of $\mathbb C^\Omega$ generated by the
+complex linear forms on $\Omega$. For $a\in\Omega$ and
+$S\subseteq\Omega$, write `IsGenericAlong a S` if for each
+$y\in\Omega$ the set of $t\in\mathbb C$ with $y+ta\notin S$
+is at most countable. No claim that the complement is a
+finite union of algebraic hypersurfaces is included. This
+condition implies Zariski density and is stable under
+countable intersections for a fixed direction. The assertions
+about regular values still use the full algebra $R$.
+
+The same notion of a rational cocycle applies over $\Omega$.
+The parameter set $S$ may be replaced by its intersection
+with $\{z\mid d(z)\ne0\}$ for a polynomial $d$ with $d(x)\ne0$.
+For uniqueness of a regular value it suffices that $x$ lie
+in the Zariski closure of $S$. For the rational identities
+on the whole space we prove density in $\Omega$.
+
+### The coordinate at a wall
+
+For adjacent parabolic subgroups with common outer parabolic
+and larger Levi $L'$, let $\ell:\Omega\to\mathbb C$ be the
+coordinate in the one-dimensional split component modulo that
+of $L'$. Normalize it by $\ell(u)=1$ for the direction $u$
+of the common grading. In `AdjacentStages` the two inner
+families depend on $\ell(z)$ and their common outer twist may
+depend on all of $z$. The specialized inner module is taken
+at $\ell(o)$ for $o\in\Omega$. In the one-variable case take
+$\ell=\operatorname{id}$ and $u=1$.
+
+For regular specialization over a variable set write
+`IsRegularAlong u x σ δ T` when $T$ is the regular value
+at $x$ of a family intertwining $\sigma,\delta$ on some
+subset generic along $u$. The coefficients are regular at
+$x$ in all variables. For $\Omega=\mathbb C$ and $u=1$
+this is equivalent to `IsLineSpecialization`.
+
+### The chamber arrangement for a standard Levi
+
+Let $X,Y$ be the paired real spaces of a reduced root system,
+$\Delta$ its simple roots and $J\subset\Delta$. For a parameter
+$\xi$ zero on $J^\vee$ and strictly positive on the remaining
+simple coroots, let $X_J$ be the simultaneous kernel on $X$ of
+the simple coroots in $J$. Use the following forms on $X_J$,
+once each, for the arrangement of relative walls.
+$$
+ h_\alpha(y)=\langle y,\alpha^\vee\rangle/
+                   \langle \xi,\alpha^\vee\rangle,\qquad
+ \langle \xi,\alpha^\vee\rangle>0.
+$$
+The indexing set is the image of this map. A chamber is the
+set of forms negative at some point of $X_J$ lying on none of
+the walls. These conventions include $J=\Delta$. A Weyl element
+is admissible for the standard Levi when $wJ\subset\Delta$.
+Its chamber is determined by the signs of $w\alpha$ on the
+root indices of the forms above.
+
+Write `RelativeChamber P J ξ` for the sign chambers of
+these forms. A chamber $Q$ and a Weyl element $w$ correspond
+if $wJ\subset\Delta$ and, for every root with positive
+$\xi$-pairing, its form belongs to $Q$ exactly when the root
+is inverted by $w$. The equivalence `weylChambers` sends
+this subtype of Weyl elements to chambers. No arbitrary
+representative of a relative root is part of the definition.
+
+### Opposite ordinary exponents
+
+For a module $V$ of a Harish-Chandra pair, a submodule $C$
+and a grading $a$, compare the action of $-a$ on
+$C/\bar{\mathfrak n}C$ with that of $a$ on
+$C^\vee/\mathfrak n C^\vee$. An exponent is detected by a
+nonzero eigenform of the transpose of the grading action on
+the ordinary quotient. We use the convention without any
+additional half trace. Write `OppositeExponents` at $\chi$
+for the following implication for all submodules $C$.
+If the former quotient has exponent $\chi$, the latter
+has some exponent $\chi-t$ with $t\in\mathbb R_{\ge0}$.
+Use $C^\vee=V^\vee/(C^\perp\cap V^\vee)$, so that the
+second functional acts on $V^\vee$ and kills
+$C^\perp\cap V^\vee$. No choice of a pairing between Jacquet
+modules, nor identification with a representation of a real
+group, is part of this condition.
+
+### The grading of a Jacquet completion
+
+For an endomorphism $A$ of a complex vector space $V$, let
+$\operatorname{lf}(A)=\{v\in V:p(A)v=0\text{ for some }
+0\ne p\in\mathbb C[X]\}$. Denote this subspace by
+`finiteFor` and the restriction of $A$ to it by
+`finiteGrading`. If $A$ preserves all $\mathfrak n^k V$,
+`completedGrading` is the action of $A$ on
+$\widehat V=\varprojlim V/\mathfrak n^k V$, given by its
+induced action in each quotient. For a positive grading we
+write `finiteJacquet` for the subspace on which this single
+grading is locally finite. Coincidence with a Jacquet module
+defined using a larger split torus must be justified.
+
+For two such completions with grading operators $A,B$,
+`GradedPairing` means there exists a bilinear pairing on
+their respective finite parts, nondegenerate on the left
+and satisfying $\langle Ax,y\rangle=\langle x,By\rangle$.
+The gradings used on the two opposite sides are $-a$ and $a$,
+so this is infinitesimal invariance in the grading direction.
+The property only requires existence on each module separately.
+It imposes no compatibility with morphisms.
+
+### 2026-12-27. Divisibility and distinct relative walls
+
+Let $\Omega$ be a complex vector space, $R$ its algebra of
+polynomial functions generated by the linear forms, and $o\in
+\Omega$. For $p\in R$, say that a polynomial $d$ preserves
+divisibility by $p$ at $o$ (`PreservesDivisibility`) if
+for all $f,g\in R$ with $df=pg$ there are $a,b\in R$ with
+$a(o)\ne0$ and $af=pb$. This is cancellation modulo the
+principal ideal of $p$ in the local ring. It suffices to impose
+the stated condition before localizing since denominators can
+be cleared. For $S\subset\Omega$, a function $F$ on $S$, and
+a multiplier $m$ we write `HasMultiple` when $dF=mb$ on $S$
+for some such $d$ and $b\in R$. Only $m=1$ and $m=p$ are
+needed. These definitions permit multiplication by the
+coefficients of generic inverses while retaining control of a
+possible common zero of a product.
+
+A one-parameter family across a wall is a family of compact
+intertwiners, regular at the indicated parameter with nonzero
+value and invertible off a countable set. For a normalized
+wall form $\ell$ with $\ell(u)=1$, its pullback is evaluated
+at $\ell(z)$. Products in which the forms are pairwise
+distinct correspond to galleries crossing each separating
+wall at most once. The character space is allowed to have
+any dimension. The divisibility argument requires the distinct
+normalized forms on the actual parameter space. On a fixed
+one-dimensional subspace they may agree, in which case one
+first factors in the full parameter space.
+
+For polynomial functions on $\Omega$ we use
+`IsCoefficientFactor` for the assertion that all scalar
+coefficients of an operator family belong locally at $x$ to
+the ideal generated by a specified $p$. More precisely, for
+each coefficient $c$ there exist $a,b\in R$ with $a(x)\ne 0$
+and $ac=pb$ on the specified dense set. No common bound on
+denominators over all compact types is imposed.
+
+For a fixed rational compact representation $\rho$ and
+normalized forms $(\ell_i)_{i\in I}$, `IsWallProduct`
+is the class of products of one-parameter compact
+endomorphisms with a specified finite set of wall indices,
+each used once. It contains the empty product and the
+one-factor families $A(\ell_i(z))$ with nonzero regular value
+at $\ell_i(x)$ and with $A(t)$ invertible off a countable set.
+Its product operation requires disjoint sets of wall indices.
+An operator between two parameter families has
+`IsGalleryValue` if it is the value at $x$ of such a
+product and the product intertwines the infinitesimal actions
+on a set generic in the prescribed direction. This definition
+does not require nonvanishing of a composite at $x$.
+
+### 2026-12-27. Parabolic induction through a larger Levi
+
+Consider nested Levi pair embeddings $M\to L\to G$, a parabolic
+$A$ of $G$ with Levi $L$, a parabolic $B$ of $L$ with Levi $M$,
+and a parabolic $P$ of $G$ with Levi $M$. The assertion
+`IsParabolicStage` says that the compact map for $P$ is the
+composite, that $\mathfrak p$ is the inverse image of
+$\mathfrak b$ under $r_A$, and that the projections to
+$\mathfrak m$ compose. We use the inclusion $c$ into
+$\operatorname{Lie}(A)$ and the map $s$ to
+$\mathfrak b$ in the commutative square. The input character
+on $\mathfrak b$, pulled back from $\mathfrak m$, is the sum
+of the outer character restricted to $\mathfrak b$ and the
+inner character pulled back from $\mathfrak m$. The direct
+sum of radical spaces and the equality of the modular
+half traces follow from these conditions.
+
+For adjacent parabolics the two inner parabolics are opposite.
+`WallInduction` consists of one such larger Levi, a common
+outer parabolic and twist, opposite inner splittings and a
+one-variable inner grading line. Both direct parabolics satisfy
+the preceding inverse image and character requirements. We
+require the characters to define normalized induction for the
+pairs and require finite generation of the canonical inner
+source at the indicated parameter. All compact realizations,
+inner and outer, are to be obtained by the existence and stages
+theorems. No map between the two inductions is part of these
+assumptions.
+
+### 2026-12-27. Simultaneously normalized standard operators
+
+In the compact realization of all inductions with the same Levi
+and inducing module, write $C_i$ for the set of walls separating
+the initial chamber from chamber $i$. For an affine character
+space $\Omega$, a point $x$ and a direction $w$, we call a family
+$D_{ji}$ a system of normalized standard intertwining operators
+at $x$ if the following conditions hold. For $C_i\subseteq C_j$
+the operator $D_{ji}$ spans the line of regular specializations
+in direction $w$ (regularity is in all variables). The diagonal
+operators are identities, and $D_{ki}=D_{kj}D_{ji}$ for
+$C_i\subseteq C_j\subseteq C_k$. Finally all these values arise
+from one rational cocycle on a Zariski dense set.
+`IsStandardSystem` expresses precisely these conditions for
+the already defined joint morphisms, with arguments in the order
+$i,j$. For incomparable or decreasing pairs no value at $x$ is
+prescribed. The existence proof uses the adjacent values
+constructed in stages, and the comparison with the usual
+operators is through uniqueness of the regular lines. A scalar
+normalization must still be specified for any equality with a
+preassigned family.
+
+### 2026-12-27. Complex relative walls
+
+For the real parameter space $L$ of the Levi and each normalized
+relative wall form $\ell$ on $L$, its complexification is the
+complex-linear map $\mathbb C\otimes_{\mathbb R}L\to\mathbb C$,
+$z\otimes y\mapsto z\ell(y)$. We use extension of scalars
+followed by $\mathbb C\otimes_{\mathbb R}\mathbb R\simeq\mathbb C$
+in `complexWall`. On a larger parameter space $\Omega$ it
+suffices to have forms restricting to these real forms on the
+image of $L$. In either case the forms remain distinct, and they
+all have value one at the image of the positive grading direction.
+
+### 2026-12-27. Restricted half sums and the exponent of a Bruhat piece
+
+Use the reduced system of indivisible restricted roots. For
+a root $\alpha$ write $m_\alpha$ for its multiplicity, with
+twice the multiplicity of $2\alpha$ added when $2\alpha$ is
+a root. The weighted half sum `restrictedHalfSum` is
+$\rho_0=\frac12\sum_{\alpha>0}m_\alpha\alpha$.
+The sum `inversionShift` is the sum of $m_\alpha\alpha$
+over positive $\alpha$ with $w^{-1}\alpha<0$.
+The parameters $m$ may be any real Weyl-invariant function
+for the identity $\rho_0-w\rho_0=\text{inversionShift}(w)$.
+The action on the derivative terms and the tempered
+criterion require separate hypotheses. No density character
+of a parabolic is defined by a choice of multiplicities in
+place of the half trace. When using the formula, one must
+identify the restricted half sum on the grading direction
+with that half trace.
+
+### 2026-12-27. Ordinary Levi exponents in a Bruhat filtration
+
+Let $X$ be the real span of the restricted roots, $J$ the Levi
+simple roots and $H_y$ the action on the inducing representation
+of a split element indexed by $y\in X^*$. Let $\mathcal N_M$
+be a set of operators from the positive root spaces of the
+Levi and let $\rho_M$ be its minimal half sum. The assertion
+`HasTemperedExponents` is the ordinary minimal exponent
+criterion in the unnormalized coinvariant convention. For
+each simultaneous eigenform $f$ killing $\mathcal N_M E$, with
+$fH_y=\eta(y)f$, one requires nonnegative real $c_i$ such that
+$$
+ \operatorname{Re}\eta(y)=y(\rho_M)+\sum_{i\in J}c_i y(\alpha_i)
+ \quad(y\in X^*).
+$$
+This condition is applied to the inducing representation of
+the dual induction, with the unramified twist kept separate.
+The split component acts there with zero real part before
+twisting. Commutativity and the root relations are assumptions
+on the indicated operators. The criterion concerns ordinary
+coinvariants only. Passage to a generalized weight of the
+full-dual torsion in a single transported direction uses the
+joint eigenform theorem and the reduction of torsion order.
+
+### 2026-12-27. Linear maps on successive Bruhat quotients
+
+Write $E$ for the inducing space of the dual induction $D$.
+With $x$ the positive grading and $\xi$ the real part of the
+original parameter, put $B=-A^t$ on $D^*$ and
+$C_w=-H_{x\circ w}^t$ on $E^*$. A linear map $j:E^*\to D^*$
+is a shifted Levi map modulo a $B$-stable subspace $U$
+(`IsShiftedLeviMap`) when, on the minimal Levi torsion,
+$$
+ B j-j C_w=\delta j\pmod U,\qquad
+ \operatorname{Re}\delta=x(w(\xi-(\rho_m-\rho_M)))
+        -x(d_w)-\sum_{\alpha>0}\beta_\alpha x(\alpha).
+$$
+Here $w$ is a minimal coset representative, $d_w$ is the
+weighted inversion shift, $\beta_\alpha$ are nonnegative
+integers, and in the identity cell some non-Levi
+$\beta_\alpha$ is positive. The real shift is prescribed,
+while its imaginary part is immaterial to the estimate.
+One may lift maps into a quotient and extend from torsion by
+linear splittings. No equivariant splitting is required.
+
+The hypothesis `HasBruhatExpansion` requires a finite
+increasing filtration of subspaces of $D^*$ stable for $B$,
+whose last term contains the minimal torsion of $D^*$, whose
+first term kills the evaluation kernel, and whose successive
+terms are contained in the preceding term plus the sum of the
+images of the minimal Levi torsion under these maps. This is
+only the generation and weight-shift assertion required of
+a Bruhat filtration. It imposes no weight inequality on $D^*$
+and does not require the associated quotients to split as
+modules. Its use as an external hypothesis is distinct from
+proving the support filtration theorem for a real group.
+
+### 2026-12-27. Minimal parabolics and a face of the chamber
+
+Let $N$ be a set of root vectors spanning a minimal nilradical.
+For $a,b\in\mathfrak g$, the condition
+`PositivePerturbation N a b` means $[a,b]=0$ and each
+$Y\in N$ has real adjoint weights $c_Y\ge0$ at $a$ and
+$d_Y>0$ at $b$. Thus $a+tb$ is a positive grading for $t>0$.
+For opposite nilradicals use $-a,-b$ on the opposite side.
+The generators need to be simultaneous root vectors. Equality
+of spans suffices when comparing with a generating set on which
+only $a$ acts diagonally.
+
+For a pair module $V$, `HasMinimalPairings` on two opposite
+sets of generators $M,N$ at $a$ means that for one such
+perturbation and every submodule $C$ of $V$, the two spaces
+$C/MC$ and $C^\vee/NC^\vee$ are finite dimensional and the
+locally finite completions admit a graded pairing for every
+positive perturbation. Each grading is tested separately.
+Here $MC$ denotes the sum of images of the generators. No
+pairing at the face and no continuity of the pairings in the
+perturbation parameter are assumed. This is a condition on
+minimal Jacquet modules which may be verified using a single
+Casselman pairing whenever the locally finite parts are
+independent of the positive grading. The required comparison
+at the face is deduced by finite dimensional linear algebra.
+
+The spans in `HasMinimalPairings` may be given by arbitrary
+sets. It suffices that they admit simultaneous generators
+as in `PositivePerturbation`. For an endomorphism $A$ on $D$,
+a set $N$ of operators, and $\chi\in\mathbb C$, the condition
+`IsLeadingQuotient A N χ U` means that every eigenform of $A$
+on $D/ND$ with weight in $\chi-\mathbb R_{\ge0}$ annihilates
+$U\subset D$. Thus when $U=\ker q$ these eigenforms factor
+through $q$. This condition concerns eigenforms, with no
+common polynomial assumed. An ordinary bound on the evaluation
+kernel implies it. The minimal Bruhat expansion also implies
+it directly, by testing a single eigenform at a time.
+
+### 2026-12-27. A fixed pairing for the two grading elements
+
+For simultaneous nonnegative and positive gradings $a,b$
+on the chosen root generators, let $J_b(V)$ be the locally
+$b$-finite part of the completion. The endomorphism
+`PositivePerturbation.wallAction` of $J_b(V)$ is restriction
+of the completed action of $a$. Commutation makes this
+restriction well defined. For two such choices,
+`JointGradedPairing` means a bilinear pairing on the two
+fixed Jacquet modules nondegenerate on the left, intertwining
+both pairs of grading operators. On opposite radicals the
+minus signs in the gradings include the sign of infinitesimal
+invariance. We use the polynomial kernels in the completion
+to deduce the independence of $J_b(V)$ from the choice of
+positive commuting grading when $V/NV$ is finite dimensional.
+A fixed pairing then suffices in place of a separate pairing
+at each positive perturbation.
+
+### 2026-12-27. The simple quotient before specialization
+
+For an algebraic $(\mathfrak g,K)$-module $X$ let $X^\vee$ denote
+its restricted dual. Given the two minimal nilradicals $M,N$
+and a grading $a$, the condition `HasReversePairing` means that
+the coinvariants of $X$ by $M$ and of $X^\vee$ by $N$ are finite
+dimensional and the corresponding Jacquet modules admit a fixed
+pairing nondegenerate on the $X^\vee$ side, invariant under the
+boundary and regular gradings. We allow simultaneous generators
+in each span, as in `HasMinimalPairings`. The comparison
+`HasReversePairing.ordinary` is deduced from the perturbation
+theorem. Together with the forward comparison on proper
+submodules it gives `minimal_generation`. This is a deduction
+of finite generation of the inducing parabolic's standard
+module, separate from any hypothesis on the inductions
+inside the intermediate Levi subgroups.
+
+### 2026-12-27. Finite generation on all chambers from finite length at one
+
+Let $\pi$ be a representation of a monoid on $V$. We use finite
+length in the form of the ascending and descending chain conditions
+on subrepresentations. For a Harish-Chandra pair we deduce these
+conditions from finite generation of a module and of its restricted
+dual by the Noetherian theorem for the enveloping algebra and the
+separation of submodules by restricted dual forms.
+
+For a subspace $I\subset\operatorname{End}(V)$ stable under products
+and left and right multiplication by $\pi$, assume that each element
+of $I$ preserves every subrepresentation. A vector is fixed by $I$
+in the assertion below if some element of $I$ fixes the vector.
+The finite length lemma `finite_local_units` supplies a finite set
+$S\subset V$, depending only on $\pi$, such that pointwise existence
+of these operators for $S$ implies simultaneous existence on each
+finite-dimensional subspace. The subspace $I$ used for comparison
+will consist of special values of endomorphisms in two polynomial
+families, related by generic equivalences, whose second value has
+image in a prescribed submodule. A family is allowed when it takes
+vector functions with polynomial scalar coefficients to functions
+of the same kind. The compact isotypic projections commute with the
+generic equivalences. Determinants after projection to finite sums of
+isotypic components give simultaneous detection of all subquotients
+at the second parameter.
+
+For a wall, `WallStage` will denote the embeddings, opposite
+parabolics and compatible characters of the factorization in stages.
+The condition of finite generation of an inner induction at a
+specified parameter is separate. We retain `WallInduction` for
+the original hypothesis including this condition and prove that
+the latter follows from finite generation of the outer induction,
+using evaluation and the compact action. No assertion of finite
+length for arbitrary admissible modules is implicit.
+
+In this argument `IsOperatorIdeal π I` states that $I$ is
+a linear subspace of endomorphisms closed under multiplication,
+stable under left and right multiplication by the representing
+operators and preserving every subrepresentation. Equivalently
+it is a two-sided ideal in the algebra generated by $\pi$ and $I$
+whose elements preserve the subrepresentation lattice. The proof
+uses the four stated closure properties directly. A local unit on
+a subspace is an element acting identically there.
+
+For a complex algebra $R\subseteq\mathbb C^\Omega$,
+`PreservesSections R A` means that the family $A(z)$ carries
+each $V$-valued function with coefficients in $R$ (all scalar
+linear functional evaluations belong to $R$) to another such
+function. The space `comparisonIdeal` for two families $\pi,\tau$
+and equivalences $e_z$ on $S$ consists of the $A(x)$ preserving
+every $\pi(x)$-submodule for which there is a pair of such families
+$A,B$ with $e_z A(z)=B(z)e_z$ on $S$ and $B(x)V$ contained in the
+specified $\tau(x)$-submodule. The closure properties of
+`IsOperatorIdeal` follow from the representation identities.
+The condition on sections holds for the joint action by affine
+dependence of the Lie operators. Only linear maps and the existing
+joint representations occur in the comparison.
+
+### Localized enveloping algebras in the Bruhat filtration
+
+Let $\ell$ be the grading, $B=-A^t$ on the full induced dual
+and $C_w=-H_{\ell\circ w}^t$ on the full Levi dual, in the
+notation of the ordinary tempered criterion. For the minimal
+coset representative $w$ choose a list of root vectors spanning
+the inversion spaces $\mathfrak g_\alpha$ with $w^{-1}\alpha<0$.
+A root vector of actual root $r_i\alpha_i$ has $r_i=1$ or
+$r_i=2$ for the indivisible root $\alpha_i$. In each separate
+localization $R_i$ at the vector $e_i$, it is a unit and
+$[h_i,e_i]=r_i\ell(\alpha_i)e_i$. Each negative transverse
+generator $Y$ in the enveloping algebra $U$ has
+$[h,Y]=-r\ell(\gamma)Y$, $\gamma>0$ with $w^{-1}\gamma$
+positive outside the Levi. These commutator relations make
+sense in any associative complex algebra.
+
+The maps for one cell are multilinear maps in the localized
+variables, the enveloping algebra variable and the Levi
+functional. Modulo the preceding space they intertwine the
+grading with the sum of the adjoint actions on these factors,
+the contragredient Levi action and the scalar inducing twist.
+This is the infinitesimal action on a tensor product. We
+require spanning only by the values on
+$(e_i^{-1-k_i})_i$, $k_i\ge0$, and words in the negative
+transverse generators. At $w=1$ the empty word is the
+order-zero term and factors through evaluation modulo the
+preceding space.
+
+The declarations in the namespace `Bruhat` use
+`IsCellMap` for this tensor action, `IsCellTerm` for the
+specified evaluations, and `HasCellFiltration` for the
+filtration of the torsion part of the full dual by these
+images. The comparison theorem `HasCellFiltration.expansion`
+deduces `HasBruhatExpansion` by computing the adjoint
+weights on the localized factors and on transverse words.
+The proof imposes no independence of the spanning monomials
+and uses no classification of subquotients of induction.
+
+### Finite generation over the minimal nilradical
+
+For an algebraic $(\mathfrak g,K)$-module $V$ with action $\sigma$
+and a finite-dimensional $K$-stable generating subspace $W$, the
+standard increasing filtration is $F_0=W$,
+$F_{n+1}=F_n+\mathfrak g F_n$. Let $i:\mathfrak u\to\mathfrak g$
+be the minimal nilradical inclusion. Put $R_0=0$ and
+$R_{n+1}=F_n+\mathfrak u F_n$. The space
+$$
+ Q=\prod_{n\ge0} F_n\big/\prod_{n\ge0} R_n
+$$
+is the product of the degree quotients of
+$\operatorname{gr}V/\mathfrak u\operatorname{gr}V$.
+An element $X$ of $\mathfrak g$ acts on it by the shift
+$(v_n)\mapsto(0,\sigma(X)v_0,\sigma(X)v_1,\ldots)$.
+All these actions commute, by the defining identity of a Lie
+representation. Those of $\mathfrak u$ and $\mathfrak k$ vanish.
+Use `Osborne.filtration`, `Osborne.lower`, `Osborne.series`,
+`Osborne.symbol` for these spaces and maps. Multiplication by
+a symbol is the usual associated graded action, as shown by
+evaluating it on sequences concentrated in one degree.
+
+A matrix $(T_{ij})$ of Lie algebra elements, with finite index
+set, is used as follows. Its entries span modulo
+$\mathfrak u+\mathfrak k$, the off-diagonal entries lie in that
+sum, and under the compact action the matrix transforms by
+conjugation with scalar matrices (matrices over $\mathbb C$).
+Thus traces of all powers of $(\sigma(T_{ij}))$ preserve every
+sum of full compact isotypic subspaces. In the typical application
+$T_{ij}$ is dual under an invariant nondegenerate bilinear form to
+a matrix coefficient of a faithful finite-dimensional representation
+in a weight basis for the split component. The annihilator of the
+degree-zero generators in the commutative algebra of symbols
+contains the diagonal power sums. It therefore contains a power
+of the ideal generated by the diagonal symbols. Vanishing in
+high degree implies finite generation over $U(\mathfrak u)$
+in precisely the existing sense `IsFinitelyGeneratedLieAction`.
+No new category of modules is introduced.
+
+## 2026-12-27 — Ordinary minimal coinvariants by polynomial translation
+
+For an integral grading operator $A$ and $f\in V^*$ write
+$m(f,v)(p)=f(p(A)v)$ for $p\in\mathbb C[X]$. This is
+`Osborne.moment`. The translation endomorphism
+`Osborne.translate` of $\mathbb C[X]^*$ is
+$(Tg)(p)=g(p(X+1))$. The positive translates of $S$ span
+$\sum_{m\ge1}T^m S$. For a finite-dimensional $S$ this sum
+can contain $S$ only if $S=0$. Indeed, in that case a finite
+sum already suffices, which would yield a finite-dimensional
+invariant space. The translation has no eigenvectors on the
+algebraic dual.
+
+The relevant geometric assumption is that $\mathfrak u$
+is spanned by elements $X$ for which there is a $Y$ in
+$\mathfrak g$ and an integer $d>0$ such that $X+Y$ is compact
+and $[H,X]=dX$, $[H,Y]=-dY$ for one fixed $H$. This is satisfied
+by taking the height grading and $Y=\theta X$ for a Cartan
+involution $\theta$. A finite compact subspace of the restricted
+dual suffices for testing moments. All these constructions
+refer to the given Harish-Chandra pair and the filtration
+of the preceding entry. The desired nonvanishing is the
+inequality `Jacquet.power (Set.range (σ.comp i)) 1 ≠ ⊤`.
+It is distinct from an assumption about a globalization.
+
+The assertion `Osborne.HasGoodFiltration σ i` means that some
+finite-dimensional generating space $W$ gives $F_N=R_N$ in one
+degree. The filtration lemma implies $F_{n+1}=F_n+i(\mathfrak u)F_n$
+for $n\ge N$. This is the assertion of finite generation of
+$\operatorname{gr}V$ over $\operatorname{gr}U(\mathfrak u)$ for
+the given degree filtration. It also implies finite generation
+of $V$ over $U(\mathfrak u)$.
+
+## 2026-12-27 — Uniform bounds on ordinary exponents
+
+For a finite-dimensional complex Lie algebra $\mathfrak u$,
+a Lie homomorphism $i:\mathfrak u\to\mathfrak g$ and a
+$(\mathfrak g,K)$-module $X$, take the first coinvariants of
+each submodule of $X$. The
+condition `Jacquet.HasBoundedExponents` requires that the
+eigenforms of a grading element on all these first coinvariants
+have exponents with real parts in a single closed bounded interval.
+One may use linear forms on the ambient space by extending a linear form on a subspace to the whole space.
+The condition passes to quotients by pullback. For a finite-dimensional
+first quotient it gives an annihilating polynomial with roots
+in the same interval.
+
+For $N\subseteq\operatorname{End}(V)$ and $U\subseteq V$ use
+`Jacquet.act N U` for $\sum_{Y\in N} YU$. It is a single
+application of the same operation used in `Jacquet.power`.
+The map on subspaces induced by
+$V\to V/\mathfrak u^dV$ is order preserving. With uniform
+bounds and a positive grading, for $d$ large enough it is
+strictly increasing on the lattice of pair submodules.
+This gives a length bound when the first quotient is finite
+dimensional.
+
+The geometric hypotheses are collected as
+`Osborne.IsIwasawa P i A H B`. The split subspace $A$ satisfies
+the Killing orthogonality and semisimplicity hypotheses of
+Theorem 26.7. The integral grading element $H$ and a finite
+set $B$ of root vectors spanning $i(\mathfrak u)$ satisfy
+(27.1). Only the equality of spans and the positive integral
+eigenvalues with compact root sums are used to describe $B$.
+No claim about coinvariants or standard operators is part of
+this definition.
+
+The strengthening `Bruhat.HasCountableCellFiltration` keeps
+the same ambient filtration and the same localized maps as
+`Bruhat.HasCellFiltration`. In each layer a countable set
+of maps must suffice. This records a feature of localized
+monomials and transverse words in fixed finite bases. Only
+countability of the indexing set is needed, since the full
+linear dual of an infinite-dimensional complex vector space
+cannot be countably spanned. With a finite first Levi quotient,
+this proves that the ambient first quotient is finite dimensional.
+
+## Ordinary submodule exponents and the infinitesimal character
+
+For a family of Lie actions $\sigma_j$ on $V_j$ use the ordinary
+action on the unrestricted direct product, with
+$(\sigma(X)v)_j=\sigma_j(X)v_j$. This is
+`Osborne.productAction`. No condition on local finiteness for the
+compact group is imposed upon this auxiliary Lie module. The
+identity for the projection to each factor and its consequence
+for traces of matrix powers are proved directly. The negative
+transpose used on each full dual is the existing
+`HarishChandra.negativeTranspose`.
+
+Use a triangular decomposition refining the integral Iwasawa
+grading $H$. A regular grading $\Delta$ commuting with $H$
+has positive root vectors $S$, negative algebra
+$i_-(\mathfrak n^-)$ and weight-zero directions. The positive
+vectors normalize $\mathfrak u$ and satisfy
+$[H,S]\subseteq\mathfrak u$. The hypotheses are recorded as
+`Osborne.IsRefinement`, including the stated spanning properties.
+One ordinary exponent of $H$ on any nonzero submodule can be
+refined to a weight for $\Delta$ on a functional killed by $S$.
+For an arbitrary family of such functionals, the degree-zero
+polynomial lemma on the direct product gives a common nonzero
+annihilator if the traces of a matrix of adjoint coordinates
+act by common scalars. Only after proving this implication may
+one apply the uniform exponent theorem. The relation between
+the trace operators and the infinitesimal character concerns
+the ambient module alone.
+
+For a square matrix $A$ of Lie elements the condition
+`Osborne.IsCovariant P A` means that the compact action on the
+entries is conjugation by complex matrices and that
+$[X,A]=AU_X-U_XA$ entry by entry for every $X\in\mathfrak g$,
+where $U_X$ is a complex matrix. It is a condition on the
+pair alone. The trace identities imply commutation with each
+action. On normalized induction we prove scalarity of each
+trace by generic simplicity and polynomial specialization.
+The covariant matrices for the adjoint representation are
+chosen in the derived ideal, using the direct decomposition
+of a reductive Lie algebra already available in TauCeti.
+This choice makes the simultaneous infinitesimal and group
+covariance assertions independent of the choice of basis.
+
+In §§30–31 the regularity condition
+`Osborne.IsRegularRefinement` adds three Lie-algebraic properties
+to `Osborne.IsRefinement`. The image of $\operatorname{ad}\Delta$
+lies in $j(\mathfrak n^-)+\operatorname{span}(S)$, the
+centralizer of $\Delta$ is abelian, and its elements act
+semisimply in the adjoint representation. These hold for a
+regular semisimple element with the two root spaces sums from
+a compatible positive system. The first containment is the
+one needed for the Killing orthogonal argument. The covariance
+and spanning assertions for the adjoint and central matrices
+are consequences. To include disconnected compact groups
+one takes full finite compact orbits of a basis of the centre.
+
+## Compact Casimir and finite generation
+
+For the real compact Lie algebra with an invariant positive
+definite form and an orthonormal basis $Z_i$, use the positive
+Casimir $C=-\sum_i Z_i^2$. Zero entries in an indexed family
+are allowed in order to use the same indexing set for compact
+and noncompact directions. The ordinary differential in a
+given module is used throughout. These are the operators
+`Casimir.laplacian` and, for $[Z_i,P_j]=\sum_k a_{ijk}P_k$,
+the matrix of the difference of Casimir actions on
+$P_j W$ and $W$. Concretely, on the real dual of a
+$\lambda$-eigenspace $W$ let $D_i f=t f\circ Z_i$,
+$t=\lambda^{-1/2}$. For a list $F_j=t q P_j|_W$, applying
+$t(C-\lambda)$ on the image of $P_j$ replaces the list by
+$$
+ (BF)_j=-2\sum_{i,k}a_{ijk}D_i F_k
+          -t\sum_{i,k,l}a_{ijk}a_{ikl} F_l .
+$$
+The general linear combination in this formula is
+`Casimir.difference` with the two coefficient arrays supplied
+separately. The identity with the two Casimir actions and
+nonnegative spectrum at a least compact eigenvalue are to be
+proved. The real dual has the inner product from the compact
+real form. No unitary structure for the ambient Lie algebra
+action is required.
+
+For a minimal infinitesimal Iwasawa decomposition choose the
+noncompact directions $P_i$ so that $P_i-Z_i$ belongs to the
+minimal parabolic. Choose $P_h=H$ in the positive chamber with
+$[Z_i,H]=c_iP_i$, where $c_i>0$ on the noncentralizing
+directions and $c_i=0$ otherwise. In the latter case $Z_i$
+already belongs to the minimal parabolic. For a root vector
+$X$ and Cartan involution $\theta$ the choices
+$Z_i=X+\theta X$, $P_i=\theta X-X$ have these signs.
+Index the compact centralizer directions by $P_i=0$ and
+the split directions by $Z_i=0$. A finite-dimensional
+quotient for the minimal parabolic which is nonzero on every
+nonzero pair submodule gives the first-order terms on the
+right of $P_i=Z_i+(P_i-Z_i)$. A uniform upper bound on
+the least Casimir eigenvalue is a conclusion. Finiteness
+of compact spectral sublevels and skew symmetry of the
+compact generators concern only the compact representation.
+The algebraic application uses the finite contragredient pairing,
+the first Levi quotient and normalized induction already defined.
+
+## Compact form and bounded Casimir spectrum
+
+The infinitesimal compact generators are a finite family $z_i$
+of tangent vectors of $K$, possibly padded by zeros. The two
+conditions on a compact real form used below are as follows.
+For each $k\in K$ the images $Z_i$ in $\mathfrak g$ transform
+by a complex orthogonal matrix. On every finite-dimensional
+rational compact module there is a positive real scalar product
+on its real dual making the transposes of $d\rho(z_i)$ skew
+symmetric. The predicate `Casimir.IsCompactForm` records
+precisely these conditions. The differential here is the existing
+`compactDifferential` and the scalar product is
+`InnerProductSpace.Core`. The conditions concern the compact
+factor only. Orthogonality gives compact invariance of the
+negative sum of squares. For the noncompact directions
+`Casimir.IsAdapted` records the two bracket tables, skew
+symmetry and the positive split direction from §32. Their
+relation to the parabolic is $P_i-Z_i\in\mathfrak p_0$.
+This relation is used separately for finite evaluation.
+
+For a family $Z$ of compact endomorphisms, its spectral subspace
+below $r$ is the sum of eigenspaces of $C_Z$ of real eigenvalues
+$\lambda\le r$, taken as complex subspaces. We write
+`Casimir.sublevel`. No diagonalizability or discreteness is
+part of this definition. The finite dimension of a sublevel
+is a separate assertion. Theorems initially isolating that
+assertion keep it explicit. For induction, evaluation is followed
+by the ordinary quotient by the minimal Levi nilradical. Any
+nonzero pair submodule has full evaluation before that quotient,
+by irreducibility of the inducing module and compact separation.
+The bound of §32 and the finite contragredient pairing then
+give finite generation without a filtration of the torsion dual.
+
+## Integral compact directions and finite spectral subspaces
+
+On the compact Lie algebra of the existing affine group $K$,
+call a direction $Y$ integral if every eigenvalue of its
+left-invariant derivation on $\mathcal O(K)$ of the form
+$\sqrt{-1}s$ with $s\in\mathbb R$ has $s\in\mathbb Z$.
+The predicate `Casimir.IsIntegralDirection` refers solely to
+the coordinate ring. A compact circle parametrized with period
+$2\pi$ has this property by restricting a nonzero eigenfunction
+along a suitable translate. The geometric hypothesis
+`Casimir.HasIntegralSpan` asks that such directions in the real
+span of the compact family span $\mathfrak k$ over $\mathbb C$.
+A basis of an integral lattice in a maximal torus and its compact
+conjugates suffice. No finiteness condition on the compact types
+of an induced representation enters this hypothesis.
+
+For a finite list of real numbers $r$, the ordered product of
+$T^2+r$ is denoted by `Casimir.quadraticProduct`, with real
+scalars allowed also on the underlying real space of a complex
+module. This product annihilates a bounded compact spectral
+subspace when $T=d\rho(Y)$ is integral and the list contains
+the squares of the finitely many possible frequencies. Apply
+the preceding filtration of Osborne with zero lower Lie map
+to the inclusion of that subspace. The graded symbols of the
+integral directions act nilpotently there, so the space of
+its infinitesimal translates is finite-dimensional. The passage
+from Lie translates to group translates uses the cotangent space
+and Krull intersection on the coordinate ring and retains all
+components of $K$.
+
+## Specialization of powers of a minimal nilradical
+
+We use `PolynomialModule ℂ V` for $V[z]$ and its usual
+evaluation. This gives finite sums of vector coefficients over
+one complex parameter. Multiplication by $z$ is a complex
+endomorphism. For an affine family of actions
+$\sigma_z=\sigma_0+z(\sigma_1-\sigma_0)$ let
+$\widetilde\sigma$ act on polynomial sections by pointwise
+application. The specialized question concerns precisely
+$\mathfrak u_z^j V$, the powers already defined in
+`Jacquet.power`. The claim is that testing a sufficiently high
+fixed power at uncountably many parameters suffices to test any
+prescribed power at the origin.
+
+For the uniform bound use a vector space $W$, an injective
+endomorphism $T$ and a quotient map $e:W\to V$ with kernel
+$TW$. The jets used here are the ordinary quotients
+$W/T^{m+1}W$. They use the existing linear quotient and its
+induced endomorphisms. They are distinct from the functionals
+in §11. A grading of the nilradical is required to commute
+with $T$ on $W$. All powers and bounds refer to the given
+nilradical. A uniform Artin–Rees argument, using the positive
+weights of this grading, bounds the order at the bottom
+$T^mW/T^{m+1}W$ independently of $m$. This does not presume
+flatness of an ordinary coinvariant quotient at a reducibility
+parameter. A polynomial test on the generic fibres is required
+to be nonzero at the distinguished exponent after specialization.
+The argument uses first the whole minimal nilradical, including
+its Levi directions.
+
+## Affine exponents and the kernel of evaluation
+
+We record possible exponents on an affine line by functions
+$a_i,b_i\in\mathbb C$, $i\in I$, with $I$ countable.
+The expression $a_i+zb_i$ is measured on the unnormalized
+ordinary quotient, with the half trace included in the action.
+For a finite list $L$ of indices write `Jacquet.affineFactors`
+for $\prod_{i\in L}(X-a_i-zb_i)$. Repetitions allow generalized
+exponents. If the nilradical is graded with nonnegative
+weights in $S$, passage to higher quotients adds finite
+sums from $S$. This second grading may have weight zero on
+the minimal Levi nilradical. For the uniform order of
+specialization a different, strictly positive grading is used.
+
+The relative space in the application is the actual subspace
+$\ker(\mathrm{ev}_1)$ of the compact picture. It is invariant
+under the minimal nilradical and the two grading operators.
+The generic spectral hypotheses concern only the first
+ordinary quotient of that subspace. Even when a restricted
+form on it vanishes on $\mathfrak u\ker(\mathrm{ev}_1)$, an
+extension to the ambient space need not vanish on
+$\mathfrak u V$. We shall keep this distinction in passing
+from relative eigenforms to ordinary exponents of the
+induced representation.
+
+For application of spectral specialization to a compact
+realization, the minimal nilradical is given by a Lie
+homomorphism $i:\mathfrak u\to\mathfrak g$ with prescribed
+image. The existence of spanning families of homogeneous
+preimages will be deduced separately for the Iwasawa height
+and the parabolic grading. Only the height must be strictly
+positive. A vector in the kernel of $i$ may be assigned any
+weight in the operator identities. The choice of homogeneous
+families is independent of the parameter and the module.
+The spectral estimate on the kernel of evaluation will be
+transported by the evaluation-preserving equivalence with
+canonical induction.
+
+### Ordinary eigenforms at infinity
+
+For a family over the punctured parameter line put $t=1/z$.
+To compare orders of scalar matrix coefficients at $t=0$,
+work in a complex vector space $M$ with endomorphism $T$,
+given in the application by multiplication by $t$ on
+families of scalars. For a subspace $F\subseteq M$, let
+$\mathcal R_T(F)$ be the sum of the finite-dimensional
+subspaces $W$ with $W\subseteq F+TW$. This is the subspace
+obtained from $F$ by polynomials in $T$ and by solving
+finite systems with constant term the identity. This
+description does not presume that $1-cT$ is invertible
+on spaces of functions with finite support. We use only
+the indicated containment in the definition. When $F$
+is finite dimensional and contains a vector killed by no
+nonzero polynomial, reduction modulo $T\mathcal R_T(F)$
+is nonzero on $F$.
+
+In a fixed admissible compact representation, consider the
+polynomial sections for which the values of a family of
+linear forms on all compact translates belong to
+$\mathcal R_T(F)$. The space of their constant terms is
+compact invariant. Full finite isotypic projections let
+one pass from polynomial sections to constant sections
+if these constant terms exhaust the representation. In
+this application regularity at zero for the scalar values
+will always mean membership in the explicitly specified
+subspace. No analytic convergence of functionals or
+topological formation of a dual is involved.
+
+For a polynomial section $x(t)$ let $\mathcal W$ impose
+regularity of the scalar forms on every compact translate.
+Given a scalar function $a$ on $K$, the relation between
+$x$ and a second polynomial section $y$ is defined by two
+conditions. The identity of compact values at zero is
+$q\rho(k)y(0)=a(k)q\rho(k)x(0)$. On the scalar forms the
+corresponding equality holds modulo $T\mathcal R_T(F)$.
+This relation is preserved by addition and composition.
+For scalar functions vanishing to second order at one we
+also keep the coefficient of $t$ in $q y(t)$. Taking the
+difference of two sections with the same scalar function
+and dividing by $t$ recovers the infinitesimal Levi
+action at the identity.
+
+For the exclusion of relative eigenforms with the evaluation
+slope, write $\phi(v)=\Phi(t\mapsto v)$ and
+$B_Y=D_Y-c_Y$. On $\ker q$ the exact relation is
+$\phi L_Y+T\phi B_Y=0$ for $Y$ in the noncompact Iwasawa
+directions. A first extension to a subspace of finite
+codimension will be obtained from finite-order torsion of
+the extended forms. We shall use a fixed finite-dimensional
+complement $S$ with $\phi S=0$. The error on $S$ takes
+values in a finite-dimensional subspace of $T\phi V$.
+The latter containment for radical directions follows
+from the commutator with the central grading, and for Levi
+directions from the square of the maximal ideal. After
+reduction modulo $T$ the identity $\ker q=\sum_X L_X V$
+is applied once to recover evaluation and a second time
+on $\ker q$ to recover the next order for Levi directions.
+
+### Complex Cartan weights and relative ordinary exponents
+
+Fix a map $j:\mathfrak s\to\mathfrak g$ from the semisimple
+derived algebra. Choose a Cartan subalgebra $\mathfrak t$ and
+a regular grading $\Delta\in\mathfrak t$, writing
+$\mathfrak n^+$ for the sum of root spaces for which the real
+part of the degree is positive. The split directions are
+specified by $B:I\to\mathfrak t$. A Cartan refinement of
+$i:\mathfrak u\to\mathfrak g$ means that $i\mathfrak u$ lies in
+$j\mathfrak n^+$ and is normalized by $j\mathfrak t$ and
+$j\mathfrak n^+$, with
+$[jB(I),j\mathfrak n^+]\subseteq i\mathfrak u$.
+This choice concerns only the Lie algebras. In particular it
+does not prescribe any exponent on a representation.
+
+We use the opposite Harish–Chandra projection for
+$\mathfrak s$ already constructed in the project. Positive
+generators occur on the left, so that a linear form on a
+module of ordinary Cartan weight $\gamma$ determines the
+shifted orbit of $\gamma-\rho$. We shall deduce the affine
+list for ordinary exponents from the scalar central action
+and one family of forms through evaluation. In the inner
+case the actions of compact elements on the derived algebra
+fix the enveloping centre. The compact part of a Cartan
+weight can take only countably many values on each fixed
+compact Cartan element in a countably spanned module.
+
+### Ordinary weights and their permitted slopes
+
+For a Lie action $\sigma$, an inclusion $i:\mathfrak u\to\mathfrak g$
+and a family $Z_y$ of split elements, an ordinary weight
+$\mu$ means that there exists a nonzero linear form vanishing on
+$\sigma(i\mathfrak u)V$ which satisfies $f\sigma(Z_y)=\mu(y)f$
+for every $y$. In the applications the split elements commute
+and normalize the image of $i$. We express generic occurrence of
+an affine weight $c+zb$ by uncountability of the set of complex
+parameters $z$ with this ordinary weight. This is a condition
+on the actual infinitesimal actions, with no choice of a
+filtration of Jacquet modules.
+
+### Minimal Levi subgroups and ordinary weights
+
+Write $C$ for the compact part of a minimal Levi subgroup and
+$\mathfrak m_0$ for the complex Lie algebra of the entire minimal
+Levi subgroup, including the split summand. The assertion
+`IsSplitLevi M Y` means that $\mathfrak m_0$ is the sum of
+$\mathfrak c$ and central elements $Y_y$ fixed by $C$, and that
+there is a linear projection onto $\mathfrak c$ killing every
+$Y_y$. The index $y$ parametrizes the whole complex split
+summand. Values on a real form will be distinguished separately
+when the inequalities for exponents are applied.
+
+An elementary change of positive system is described by two
+minimal parabolics with this Levi subgroup, a compact representative
+of the reflection and their common larger parabolic. All character
+identities use normalized induction. The weight of an ordinary
+functional on an unnormalized quotient therefore acquires the
+difference of the two half traces upon reflection.
+
+### A minimal wall and its transverse directions
+
+For a minimal positive system let $Z_y$ be the split directions
+and let $r(y)=\rho_0(Z_y)$. The data `MinimalWall`
+for $s$ consist of the two parabolics before and after reflection,
+their common stage in the larger Levi, a compact representative
+carrying $Z_y$ to $Z_{sy}$, and their half traces.
+The character space of the minimal Levi contains all affine
+lines $c+zb-r$ on the split summand. If $b\circ s\ne b$,
+the direction of such a line has nonzero wall coordinate.
+Only this last case is required. Neither the generic equivalence
+of the principal series nor the transformation of exponents
+belongs to the wall data.
+
+### Weyl transport on a complex split summand
+
+Let $X$ be the real span of the reduced restricted roots. We identify
+the complexification of $X^*$ with $X^*\times X^*$ by writing
+$y=(y_1,y_2)$ for $y_1+\mathrm i y_2$. Its value on $\lambda\in X$
+is denoted by $\langle y,\lambda\rangle$, and $yw$ denotes
+$(y_1\circ w,y_2\circ w)$ for $w$ in the restricted Weyl group.
+These are `splitValue` and `splitPull`. Ordinary weights
+are evaluated on both real and imaginary directions. Inequalities
+on real parts use the inclusion $y\mapsto (y,0)$.
+
+### An estimate for opposite ordinary exponents
+
+Use a seminorm $p$ on a complex vector space $V$. An operator $A$
+is accretive for $p$ if $p(v)\le p(v+tAv)$ for every $t\ge0$
+and $v\in V$. We use this inequality directly. For $h\ge0$ define
+operators $P_{m,k}$ by $P_{0,k}=P_{m,0}=1$ and
+$$
+ P_{m+1,k+1}=P_{m+1,k}-hP_{m,k+1}A .
+$$
+Equivalently $P_{m+1,k}v=v-h\sum_{j=1}^{k}P_{m,j}Av$.
+These are the polynomials of degree at most $m$ obtained by
+truncation of $(1+hA)^{-k}$ at $A=0$. We use the finite
+recurrence as the definition (`resolventPolynomial`).
+No convergence of an operator series is required. The purpose
+of this estimate is the comparison of ordinary opposite exponents
+for a module and its compact finite contragredient.
+
+### A seminorm controlling the opposite derivatives
+
+Fix a complex vector space $V$, a seminorm $p$ and a finite
+family of endomorphisms $(B_i)$. Write
+$$
+ P(v)=p(v)+\sum_i p(B_i v)
+$$
+for the graph seminorm (`graphSeminorm`). When
+$[A,B_i]=-\alpha_i B_i$, $\alpha_i\ge0$, it is useful to include
+the directions of weight zero in $P$, even though only directions
+of strictly positive weight enter the opposite nilradical.
+On the algebraic dual of $V$ consider the submodule of forms $f$
+for which there is a $D\ge0$ satisfying
+$$
+ t |f(v)|\le D P(v+tAv)\qquad (v\in V,\ t>0).
+$$
+This submodule (`resolventForms`) allows us to use the seminorm
+estimate before imposing any compact finiteness condition on the
+linear forms. The graph seminorm only occurs in estimates. The
+modules, contragredients and intertwining maps remain algebraic.
+
+### Bounds for differentiation in a finitely generated algebra
+
+For a finite generating set $S$ of a complex algebra $\mathcal A$,
+write `PolynomialEstimate S f d C` if every seminorm $q$ bounded
+by $t\ge0$ on all products of at most $d$ generators satisfies
+$q(f)\le Ct$. The empty product is included. Each element of
+$\mathcal A$ has such a bound, by expressing it as a finite sum
+of monomials. The degree and constant can be enlarged. This
+formulation permits the seminorm to vary with the order of
+differentiation. A first-order operator $T$ here means a complex
+linear operator satisfying
+$T(fg)=(T(f)-fT(1))g+fT(g)$. Thus $T$ is a derivation plus
+multiplication by $T(1)$. The estimate will be applied in the
+coordinate algebra of the complex compact group.
+
+### Restriction to a compact real form
+
+Let $K$ be the complex algebraic group of the pair,
+$\mathcal A=\mathbb C[K]$, and let $\iota:L\to K$ be an injective
+homomorphism of a compact Hausdorff group with Zariski dense image.
+Suppose the restrictions of regular functions are continuous
+and stable under complex conjugation. Use the restriction
+$r:\mathcal A\to C(L,\mathbb C)$ (`compactRestriction`),
+the seminorm $p(f)=\|r(f)\|_\infty$ (`compactSup`), and
+$m(f)=\int_L r(f)\,d\mu$ (`compactMean`) for a bi-invariant
+Borel probability measure positive on nonempty open sets.
+These definitions concern scalar regular functions on $K$.
+No measure or topology on a Harish-Chandra module enters the
+construction. Write $F_v(k)=q(\rho(k^{-1})v)$
+(`inverseCoefficient`) for the regular coefficient attached
+to a linear form $q$, and take regular averages
+$\ell_h(v)=m(hF_v)$ (`coefficientAverage`).
+
+### First-order operators and a change of weight
+
+Write $T_{b,D}f=bf+Df$ for multiplication by $b\in\mathcal A$
+plus a derivation $D$ of a commutative complex algebra $\mathcal A$.
+This is `regularOperator`. When $D=\sum_j c_jD_j$ is given in a
+finite family of invariant compact directions we use
+`regularField` for the sum of derivations. Suppose $Dd=t d$.
+The identity
+$$
+ d^n T_{b,D} f=T_{b-nt,D}(d^n f)
+$$
+changes the weight without dividing by $d$. For a compact mean
+$m$ with $m(D_j f)=0$, the formal transpose acting on test functions
+is $h\mapsto bh-\sum_j D_j(c_jh)$.
+
+### Compact tangent directions and short paths
+
+Let $r:\mathcal A\to C(L,\mathbb C)$ be a homomorphism of unital
+algebras and let $D_j$ be finitely many complex derivations.
+Say that they are compact directions at $e$ (`CompactDirections`)
+if at each point their evaluations are tangent to real curves and
+the following local property holds. Given a neighborhood $U$ of
+$e$ and $\delta>0$, every point sufficiently near $e$ can be
+joined to $e$ inside $U$ by a path $\gamma:[0,1]\to L$ with
+$$
+ (r(f)\circ\gamma)'(t)=\sum_j w_j(t)\,r(D_j f)(\gamma(t)),\qquad
+ \sum_j |w_j(t)|\le\delta
+$$
+for every $f\in\mathcal A$. Derivatives at the endpoints may be
+taken on a prolongation of the path. For a real basis of the
+compact Lie algebra one takes left translates of one-parameter
+subgroups and the paths $t\mapsto\exp(tX)$ near the identity.
+The hypotheses refer to the coordinate algebra alone.
+
+### A regular realization of the shifted grading and the opposite directions
+
+For $F:V\to\mathcal A$ linear, a grading operator $A$ on $V$ and
+a square family $(B_i)$, use `RegularFrame` for the existence
+of coefficient expressions
+$$
+ F(Av)=bF(v)+\sum_j c_jD_j F(v),\qquad
+ F(B_iv)=b_iF(v)+\sum_j C_{ij}D_jF(v).
+$$
+Here $D_j$ are compact directions for $r:\mathcal A\to C(L,\mathbb C)$
+at $e$, $\operatorname{Re}r(b)\ge0$, $r(c_j)$ is real and
+$r(\det C)(e)\ne0$. The existence of a regular frame is a property
+of a specified linear coefficient map. It contains no assumption
+about a Jacquet module, a subquotient or a linear functional on the
+contragredient. A weight from a finite-dimensional representation
+will give such a frame from an Iwasawa splitting.
+
+### The real form of the compact algebraic group
+
+For a complex affine group $K$ and a finite list $Y_j$ of elements
+of its Lie algebra, `CompactRealForm` records a compact Hausdorff
+group $L$, an injective homomorphism $L\to K$ with Zariski dense
+image, continuity of restricted regular functions, stability under
+conjugation, a bi-invariant Borel probability measure positive on
+nonempty open sets and the compact direction condition for the
+$Y_j$. The choice of a real form and Haar measure is common to
+all modules and characters. It is independent of any compact type.
+
+### Iwasawa coordinates for the comparison of exponents
+
+Let $N$ be a set spanning a minimal nilradical in $\mathfrak g$,
+let $(H_i)$ be split elements and $(Z_j)$ compact directions.
+For $X,Y\in\mathfrak g$ an Iwasawa expansion with coefficients
+$b_i,c_j\in\mathbb C[K]$ (`IsIwasawaExpansion`) means that
+$$
+ \operatorname{Ad}(k^{-1})X
+    =Y+U_k+\sum_i b_i(k)H_i-\sum_j c_j(k)Z_j,
+    \qquad U_k\in\operatorname{span} N
+$$
+for every $k\in K$. The minus sign accounts for inversion in the
+regular coefficient. We take $X=Y=a$ for the grading and $Y=0$
+for the other directions. The split coordinates of the difference
+$\operatorname{Ad}(k^{-1})a-a$ are nonnegative on the compact
+real form when the $H_i$ are negative simple coroots. For weights
+$\mu_i$ write $b_\mu=\sum_i\mu_i b_i$ (`splitCoefficient`).
+
+To change the weight, take a finite-dimensional algebraic pair
+module $W$, $w\in W$ and $l\in W^*$ with $l(w)=1$. Require $l$
+to annihilate $NW$, to be an ordinary weight for the $H_i$
+with strictly positive real parts and to have the same $a$-weight
+as $w$. Each of the opposite and compact Levi directions $X_j$
+acts on $w$ by a scalar. These conditions (`ExtremalPair`)
+describe the determinant on the opposite nilradical, using the
+top exterior vector and the corresponding projection. They
+concern only the fixed Lie algebra and the compact group. The
+coefficient $d(k)=l(\rho_W(k^{-1})w)$ has $d(1)=1$ and provides
+the required change of weight for arbitrary ordinary exponents.
+
+### A regular grading of two opposite minimal nilradicals
+
+Let $N$ span a minimal nilradical and let $i:\mathfrak u\to\mathfrak g$
+parametrize its opposite. For a strictly regular grading $a$,
+`OppositeFrame` consists of split directions $H_i$ commuting with
+each other and with $a$, all normalizing $\operatorname{span} N$,
+and the compact directions $Z_j$ of a compact real form. Choose
+$X_j$ with $[a,X_j]=-\alpha_j X_j$, $\alpha_j\ge0$, whose
+strictly negative members span the image of $i$. Require the
+Iwasawa expansions of $a$ relative to $a$ and of $X_j$ relative
+to zero, real compact coefficients and nonnegative real split
+coefficients for the former, and a compact coefficient matrix
+invertible at the identity for the latter. Finally take an
+extremal pair as above. All data are attached to the pair and
+the parabolics, independently of the module under consideration.
+The case of a grading on the boundary will be treated by
+positive perturbation in the same minimal parabolic.
+
+### Minimal refinements of a standard parabolic
+
+Fix a reduced restricted root system, a base, the Levi subset and
+a splitting of the parabolic. A `CartanChamber` records the choices
+in §§24–44 for one orientation. These are an Iwasawa decomposition
+for the group and one for the Levi, compact directions adapted to
+the split directions, the refined Cartan subalgebra, the simple
+minimal walls and the condition on Weyl translates of the grading
+on the split Cartan subspace. The compact and semisimple parts,
+normalizers, half traces, cones, and the required spanning families
+are specified explicitly. The chamber depends on the pair and the
+orientation, independently of the inducing module and its character.
+The character equation and the ordinary tempered exponent inequality
+are separate hypotheses. Use a chamber of each orientation with
+the same labeling of the restricted roots, allowing the two split
+embeddings to have opposite signs. The two applications of the
+negative induction theorem will concern respectively the inducing
+module and its restricted contragredient. Comparison on one side
+then suffices for the long image by monoformness on the other side.
+
+### Pullback and scalar extension of a standard family
+
+Let $r:\mathfrak g_1\to\mathfrak g$ be a surjective Lie map,
+let $\lambda$ be a character of $\mathfrak g_1$, and keep the
+same compact group. For the differential $\sigma$ define
+`centralAction` by $\sigma_1(X)=\sigma(rX)+\lambda(X)1$.
+Use `centralHom` and `descendHom` for the same intertwining
+map considered in the two directions. A stable subspace of the
+extended action gives a stable subspace of the original action
+by subtracting the scalar on a lift of each $Y\in\mathfrak g$.
+In a family allow $\lambda=\lambda_z$ to vary with $z$, with the
+same $\lambda_z$ at all parabolics. This preserves the ordinary
+submodule statements, regular specializations, the rational
+cocycle and products including the Weyl product.
+
+For applications to a split central summand take $r$ to be
+the projection along that summand. Require that $r$ preserve
+the adjoint and compact infinitesimal actions, the algebraic
+compact group be unchanged, and each character be invariant
+and zero on the compact directions. The projections on the
+parabolic algebras are to commute with $r$ and with the Levi
+projections, and to identify the nilradicals. Write the enlarged
+Levi action and twist using the same scalar on the common
+central summand, with half traces transported by the radical
+isomorphism. These conditions say exactly that evaluation of
+the new action is normalized parabolic evaluation.
+
+### Projections of pairs and of parabolics
+
+Use `IsPairProjection` for a surjection of the Lie algebras
+with the identical algebraic compact group, compatible with the
+compact differential and the adjoint action. A projection of
+the parabolic splittings (`ParabolicProjection`) consists of
+a homomorphism commuting with their inclusions and Levi
+projections and restricting to a linear isomorphism between their
+nilradicals. Normalization is preserved by trace invariance.
+These descriptions do not impose a choice of matrix realization
+of a central complement.
+
+### Determinant lines in algebraic pair modules
+
+For a finite-dimensional pair module $V$ write $T_n(V)$ for
+its $n$th tensor power with the diagonal action. Use the existing
+diagonal binary tensor product. Specify the universal property
+by restriction of linear forms to pure tensors, a linear bijection
+onto the space of scalar multilinear forms. The underlying vector
+space is finite-dimensional. This characterization agrees with
+the usual universal property by linear duality. The definition
+`PairTensorPower` records the pure multilinear map, spanning and
+extension of forms by this bijection, and the two diagonal action
+identities. Construct such powers by induction starting with the
+trivial one-dimensional module. The alternating sum of pure tensors
+of a basis of the opposite nilradical, divided by the factorial,
+and the projected determinant form give the vector and functional
+of `ExtremalPair`. The differential acts on their two lines by
+the traces on the subspace and on the quotient respectively.
+The determinant character on negative simple coroots has strictly
+positive real part. No irreducibility of the ambient tensor power
+is used.
+
+### Split Cartan subspaces and restricted Iwasawa decompositions
+
+Work with the reduced system of indivisible restricted roots. Let
+$A:\mathfrak a_{\mathbb R}\to\mathfrak g$ denote the real linear
+inclusion, in the coordinates $\mathfrak a_{\mathbb R}=U^*$ for the
+real root space $U$. The structure `SplitCartan` records the
+orthogonal Cartan decomposition, the abelian split subspace,
+and the compact real form with tangent directions. The centralizer
+in $\mathfrak p$ of any strictly positive $A(x)$ is the split
+subspace. Take $D_i$ Killing dual to the simple coroots. Its
+restriction to $\mathfrak a$ is the fundamental weight $\omega_i$.
+The compact normalizer acts on these coordinates by the restricted
+Weyl group. Simultaneous root vectors span $\mathfrak g$.
+The theorem `SplitCartan.maximum` derives the upper bound on
+each coefficient from the critical point argument and Weyl dominance.
+
+A `RestrictedIwasawa` for the two opposite minimal radicals
+uses $H_i$ equal to the negative simple coroots, compact directions
+$Z_j$, and the linear projections of
+$\mathfrak g=\mathfrak n\oplus\mathfrak a\oplus\mathfrak k$.
+The split coordinates are $-\kappa(D_i,-)$. Lift the compact
+directions with negative sign to $\bar{\mathfrak n}+\mathfrak m_c$,
+where $\mathfrak m_c$ is the compact centralizer of $\mathfrak a$.
+Record root vectors, the projection onto $\bar{\mathfrak n}$ along the
+minimal parabolic and the restricted multiplicity of each root.
+These are fixed choices for the entire positive chamber. Construct
+the coefficients of `IsIwasawaExpansion` by regular matrix
+coefficients, verify the determinant at the identity, and obtain
+`OppositeFrame` by `restricted_extremal` and the maximum
+inequality. No hypothesis on any induced representation occurs.
+
+### The head and socle of an algebraic pair module
+
+For an algebraic pair module $X$, define $\operatorname{rad}X$ as
+the intersection of its maximal proper submodules, $\operatorname{hd}X$
+as $X/\operatorname{rad}X$ and $\operatorname{soc}X$ as the sum of its
+minimal nonzero submodules. Use `GK.radical` and `GK.socle`
+as simultaneous subrepresentations, `GK.head` as the existing
+`GK.quotient` by the radical, and `GK.projection` for the map to
+the head. Use `GK.submodule` for the socle with its induced actions.
+The intersections and sums take place in the lattice of subspaces
+with simultaneous stability proved for both actions. For a standard
+induction $I$, its Langlands quotient is its head. Prove that the
+kernel and range of a nonzero long operator are respectively the
+radical and opposite socle and that it induces the unique isomorphism
+of these two simple subquotients commuting with the quotient and
+inclusion maps. The definitions are independent of any intertwiner.
+
+### Grading characters and a relative wall
+
+Write $M\subset L\subset G$ for the Levi groups at a wall, and
+$n:\mathfrak m\to\mathfrak l$, $e:\mathfrak l\to\mathfrak g$
+for their embeddings. For a complex linear family $A$ of central,
+compact-fixed elements in $\mathfrak m$ with image orthogonal to
+the ambient compact algebra, use the usual affine character
+$$
+ \nu_z(X)=\nu_0(X)+\kappa_G(en A(z), en X).
+$$
+Use `IsSplitFamily` for these three conditions and
+`gradingTwist` for the character. This is a family of the
+existing Lie characters. For a real split map take its complex
+linear extension to $\mathbb C\otimes_{\mathbb R} U$.
+
+Normalize a relative wall $\lambda$ by $\lambda(w)=1$. Assume
+$n A(\ker\lambda)$ is central in $\mathfrak l$. Choose a split
+grading $b\in\mathfrak m$ for the inner opposite parabolics such
+that $d=n b$ belongs to $[\mathfrak l,\mathfrak l]$ and
+$n A(w)-d$ is central in $\mathfrak l$. The relative rank-one
+condition used here says that
+$n\mathfrak m\cap[\mathfrak l,\mathfrak l]$ is spanned modulo
+$n[\mathfrak m,\mathfrak m]+\mathfrak k_L$ by $d$. Both Killing
+squares of this nonzero real split direction are positive.
+Write $r=\kappa_G(e d,e d)/\kappa_L(d,d)>0$. The inner character is
+$\mu_t=\nu_0+t\kappa_L(r d,n-)$, the outer character is
+$\eta_z=\kappa_G(en A(z),e-)-\lambda(z)\kappa_L(r d,-)$.
+The outer functional vanishes on the derived algebra by the
+rank-one condition and the nonzero grading spaces. It is fixed if
+the compact group acts trivially on the abelianization.
+
+Use `WallLevi` for the geometric choices, including the two
+inverse images with the prescribed Lie and compact maps.
+Derive `WallStage` with these characters. The actual
+factorization of the two inductions and its use at special
+parameters remain the conclusions of the existing theorems.
+
+Use `WallDirection` for the transverse element $b$ and the
+rank, orthogonality and real split conditions just described.
+Equivalently the two conditions on $\ker\lambda$ and $w$ say
+that $nA(z)-\lambda(z)d$ is central for every $z$. Express the
+rank condition by $X=Y+Z+cb$ when $nX$ lies in the derived
+algebra of the larger Levi, with $Y\in[\mathfrak m,\mathfrak m]$
+and $Z\in\mathfrak k_M$. Write `IsInverseParabolic` for the
+compact composition and the inverse-image equalities in
+`IsParabolicStage` without the character identity. The
+comparison with `IsParabolicStage` is by adjoining precisely
+that identity.
+
+Use `splitExtension a` for the unique complex linear map taking
+$z\otimes y$ to $z\,a(y)$. Its centrality, invariance and
+orthogonality follow by linearity. In the theorem on standard
+modules take $\Omega=\mathbb C\otimes_\mathbb R U$, where $U$
+is the subspace of the real root space annihilating the Levi
+coroots. Use $1\otimes\xi$ both as the specialization parameter
+and the direction of the deformation. Allow any fixed compatible
+character at zero satisfying the normalized real part conditions
+after twisting. At each relative wall it suffices to give the
+larger Levi and the real parabolic geometry. The complex wall
+equation is obtained by scalar extension.
+
+### The compact spectrum without a hypothesis on integral directions
+
+Keep `HasIntegralSpan` and the algebraic proof using periods for
+the statements where they already occur. For a chamber with a
+compact real form, use the following alternative. A finite
+$K$-submodule with scalar compact Casimir $c\le b$ has a positive
+invariant scalar product on the real dual. The transposed
+compact derivatives are skew symmetric. For any nonzero complex
+functional $q$ there is a vector $v$ with $q(v)\ne0$ on which the
+inverse coefficient has supremum at most $2|q(v)|$ and its
+compact derivatives have suprema at most $2(1+|b|)|q(v)|$.
+Apply uniform approximation on the compact real form to detect
+all such coefficients by one regular average. For a finite
+evaluation separating translates, the finitely many resulting
+averages belong to the compact finite dual. Their joint
+annihilator under all translates misses every nonzero scalar
+Casimir submodule with $c\le b$. Complete reducibility gives
+finite-dimensionality of the entire interval. In a Cartan
+chamber this requires geometric compact directions with their
+orthogonal transformation rule. Positivity on every representation
+and the finite spectral conclusion will then be theorems.
+
+### A minimal wall without character assumptions
+
+For the minimal Levi let $Y_y$ run through the split summand of
+$\mathfrak m$. Use $\mathfrak a_0=\operatorname{span}_{\mathbb C}
+\{Y_y\}$ with the inclusion as the split family. Compact
+orthogonality and the fact that the minimal radical consists of
+brackets with a split element imply that the Killing form
+restricted to this space is nondegenerate when its image is
+derived. The resulting family of characters therefore realizes
+every split functional. A compact reflection in the larger Levi
+fixes each split point of its wall, so any slope moved by the
+reflection is transverse. The half traces on the two parabolics
+are transported by conjugation.
+
+Use `MinimalWallLevi` for the compact representative, the
+parabolic splittings, their conjugacy, a split element acting
+surjectively on the radical, the source half trace, the larger
+Levi of §56 and the equation of its wall. Derive `MinimalWall`.
+The older structure expresses the precise character identities
+needed in the reflection argument and remains available
+independently of the construction.
+
+### Restricting an arbitrary representation across a split central factor
+
+Use `IsCentralSplitting` for a projection of algebraic pairs
+$r:\mathfrak g_1\to\mathfrak g$ as in §51 with an equivariant Lie
+section $j$ preserving the compact algebra. The kernel is central
+and fixed by the compact group. Let `centralPart r j` denote
+$1-jr$ as a linear map. It kills all brackets and all compact
+directions. The aim is to derive the form of the enlarged Levi
+action from irreducibility and admissibility. For compatible
+central splittings of the ambient and Levi pairs, construct the
+common scalar of §51 by extending the sum of the two Levi
+characters linearly and composing with the ambient central
+projection. Reduction to the original parabolic follows from
+the bracket description of its radical and the isomorphism of
+the two radicals.
+
+### Simple coroots and ordinary slopes
+
+Use positive coroot projection in the complex Cartan as the
+compatibility condition with the restricted chamber. In real
+split coordinates $Z(y,0)$ require additivity. Choose a complex
+base whose simple coroots modulo the compact algebra are
+nonnegative real combinations of the images of the simple
+restricted coroots. This condition refers only to the root data
+and the Lie embeddings. It is independent of both the inducing
+module and the desired orbit identity. We will use a maximum
+over the finite set of slopes obtained by transport of an
+ordinary weight occurring for uncountably many parameters.
+For each such slope the infinitesimal character gives a full
+complex Weyl translate annihilating the compact directions.
+The maximum and the projected coroots imply dominance, which
+determines the translate. This avoids taking a Weyl orbit
+intersection theorem for arbitrary complex weights as an input.
+
+### Conjugation of parabolics in the Weyl product
+
+Retain the actual algebraic pair, normalized induction and its
+evaluation. For $k\in K$, use the inner automorphism of the
+ambient pair with maps $\operatorname{Ad}(k)$ on the complex
+group and its Lie algebra. Compose the Levi embedding with this
+automorphism. The conjugated parabolic has the same abstract
+Levi and parabolic algebras, with their inclusions followed by
+$\operatorname{Ad}(k)$. The inducing module and character are
+transported by this parametrization. Construct the canonical
+isomorphism of the two normalized inductions from evaluation
+at $k^{-1}$. For the usual formula indexed by Weyl elements use
+one chosen compact representative at each chamber. Compose
+the change of realization with the fixed-Levi standard maps.
+Retain separate statements for arbitrary representatives along
+a chain and for compatible choices at the vertices. In general
+a product of representatives can differ from a chosen lift by
+a compact element of the Levi.
+
+### Restricted and complex Cartan directions
+
+For a complex semisimple Cartan $\mathfrak h$ use the
+restriction of the Killing form. Real split directions are
+specified by an additive map respecting real scalar
+multiplication, with real root values. A compatible complex
+base has simple roots restricting to zero or positive
+multiples of positive restricted roots. The simple restricted
+roots occur among restrictions. The directions in the Cartan
+orthogonal to the split component are compact. Under these
+ordinary conditions, with the simple restricted reflections
+realized by automorphisms, derive the projected coroot cone
+of §61. The coefficients will be given by the root
+coefficients times the ratio of the two squared Killing
+lengths. This reduces the condition on coroots to the
+restriction of roots, retaining restricted multiplicities,
+including roots twice an indivisible root.
+
+### Inner action on the enveloping centre
+
+For a complex semisimple Lie algebra $\mathfrak s$, use the
+inner automorphisms generated by
+$\exp(\operatorname{ad}X)$ for ad-nilpotent $X$. Exponentials
+here are finite polynomial expressions. The compact group need
+not be connected. The relevant structural condition is that
+its adjoint action on $\mathfrak s$ be inner. Deduce the
+invariance of $Z(U(\mathfrak s))$ in the infinitesimal
+character argument. For a single generator, lift finite sums
+and products of vectors to modules on which the derivation
+is nilpotent. Direct sums give sums of vectors, and the diagonal
+derivation on a tensor product gives their products. An element
+annihilated by the derivation is fixed by the exponential.
+
+### Spanning the minimal nilradical by simultaneous weight vectors
+
+Use the existing Cartan refinement. The inverse image of the
+minimal nilradical under the semisimple inclusion is a
+Cartan-stable subspace. Decompose that subspace into its
+intersections with the Cartan weight spaces. In the semisimple
+adjoint representation each weight space is an ordinary
+eigenspace. Map back to the original algebra and extract
+finitely many nonzero spanning vectors. Degrees at the parabolic
+grading are nonnegative because the same subspace is spanned
+by positive homogeneous elements of the parabolic radical and
+elements of degree zero in the Levi.
+
+In the statements using an assembled Cartan chamber, retain
+the geometric assumptions of inner adjoint action on the
+semisimple ideal, the split and compact decomposition of the
+Cartan and the usual restrictions of roots. Derive fixedness
+of the enveloping centre and projection of the coroots. The
+individual lemmas for ordinary leading forms still accept the
+weaker fixedness and coroot hypotheses directly.
+
+### The split weight of a real grading
+
+Specify the restrictions of simple roots on both real and
+imaginary split directions by the complex extension of the
+ordinary restrictions. This determines linearity of the split
+inclusion because the complex simple roots form a basis of the
+dual Cartan. Represent the Killing functional of the real
+grading by an element of the restricted weight space, using
+the real double dual. The squared lengths of the split coroots
+give precisely the signs of its simple coroot pairings. Thus
+the extra weight and its positivity in the ordinary exponent
+argument need not be supplied independently.
+
+### Normalized restriction in the inducing Levi
+
+Use the half trace of the adjoint action on the span of
+the minimal Levi nilradical. A restricted weight represents
+this half trace when its evaluation on every real split
+direction equals half the trace on the invariant nilradical.
+Express invariance by the restricted linear endomorphism
+itself. Uniqueness follows from injectivity of the inclusion.
+The parabolic radical and this Levi nilradical have disjoint
+images and together form the full minimal nilradical. Compare
+their traces using that direct sum inside the ambient algebra.
+The normalization identities of the standard module theorem
+then follow for a purely imaginary fixed character plus the
+real weight of the grading.
+
+### The Killing isomorphism on the split component
+
+Use the unique real linear identification of restricted weights
+with split directions given by the ambient Killing form. The signs
+and zero sets of the simple pairings coincide by the coroot
+formula. Restrict this identification to the annihilator of the
+Levi coroots. The image lies in the subspace killed by the Levi
+roots. The compact orthogonality follows from the minimal
+parabolic, and the parameter at the specified grading is uniquely
+determined by its Killing pairing. No choice of coordinates on the
+relative parameter space is required beyond the split Cartan.
+
+### Centrality and the full compact Levi
+
+A linear functional nonnegative on the open chamber and zero at
+a point of a face annihilates the linear span of the face. Apply
+this observation to positive complex roots and to the differences
+in the compact Weyl inequalities. The first application gives Lie
+centrality by the root space decomposition. For the second, conjugation
+by an element of the compact stabilizer preserves every fundamental
+weight coordinate along that face. The resulting difference commutes
+with the split Cartan and is orthogonal to the compact Lie algebra.
+The Iwasawa decomposition and nondegeneracy on the derived algebra
+therefore force the difference to vanish. Density extends the conclusion
+to the complex compact Levi including its disconnected components.
+
+### Induction of the factors at adjacent walls
+
+For the two parabolics obtained as inverse images in a common
+larger parabolic, consider their normalized compact realizations
+in stages. If the inner evaluations are $r$ and $q$, acting from
+the full section spaces into the compact sections of the wall
+Levi, an adjacent operator $U$ is the induction of a line
+specialization $T$ exactly when $qU=Tr$. The inner normalized
+induction must vary in the single wall coordinate. Require the
+two composite evaluations to be the given evaluations of the
+direct inductions. The inner value is unique once these maps
+are fixed, by surjectivity of $r$. Keep this equation in the
+factorization theorem, so the factors can be used on actual
+compact sections.
+
+### Opposition inside the inducing Levi
+
+Let $J$ be the simple Levi roots. For the Weyl group $W_J$ of the
+Levi and its longest element $w_J$, let $D(y)=-y\circ w_J$ on the
+real dual of the restricted weight space. The permutation $\pi$ of
+$J$ determined by $w_J\alpha_i=-\alpha_{\pi(i)}$ is involutive.
+Both $D$ and $\pi$ are to be constructed. A product of the minimal
+simple reflection representatives in the Cartan decomposition
+centralizes the parabolic grading, hence belongs to the compact
+Levi by the stabilizer condition.
+
+Write $\mathfrak n_M^\pm$ for the linear spans of the two
+systems of minimal Levi radical generators. The Iwasawa expansion
+and its root coordinates give a sum of the two ambient minimal
+radicals and the split centralizer. Projection onto the Levi along
+the ambient parabolic radicals gives the corresponding sum in the
+Levi. For any direction strictly positive on $J$ the three terms
+are the positive, negative and zero spectral subspaces of its
+adjoint action. To see the signs one adds a large multiple of
+the parabolic grading, which acts trivially on the Levi.
+The compact representative therefore exchanges the two radicals.
+Since the total adjoint trace vanishes and the split centralizer
+has zero trace, the two half traces in opposite coordinates are
+the same. Thus $D(y)(\rho_M)=y(\rho_M)$. Use these assertions
+to remove the supplied opposition maps, permutation, and
+normalization conditions from the general standard module
+statements.
+
+For comparison of signs it suffices to take the regular direction
+$\delta$ with value one on every simple restricted root. Then
+$D\delta-\delta$ vanishes on $J$, so its image is central in
+$\mathfrak l$. This gives negation of the single adjoint action
+needed to exchange the two signs. The projection along the
+parabolic radicals intertwines the action of $\mathfrak l$,
+as is seen on each parabolic separately. Use it to project
+the homogeneous ambient generators before comparing their
+eigenvalues in the Levi.
+
+### The half sum as the trace of the Levi action
+
+In the restricted Iwasawa coordinates project the simultaneous
+positive root generators to the Levi along both ambient parabolic
+radicals. Their projections span the minimal radical of the Levi
+and retain their real restricted weights. The adjoint half trace
+is therefore evaluation against a unique real weight, the half
+sum of the weights of any homogeneous basis. This is an existence
+and uniqueness theorem for the existing predicate
+$ \mathrm{IsNilradicalHalfSum} $. The general statements may
+continue to display this weight explicitly. No determination of
+the weight is required of a user of the exponent criterion.
+
+### Standard modules and arbitrary split central characters
+
+Let $\mathfrak g_1=\mathfrak g\oplus\mathfrak z$ with central
+$\mathfrak z$ fixed pointwise by $K$, and likewise on the Levi.
+The Lie section on the Levi is required to preserve the real
+forms. Use the existing central splitting and parabolic
+projection for each parabolic. For every irreducible unitarizable
+Harish-Chandra module of the enlarged Levi the restriction
+to the section is again irreducible and unitarizable. The
+ordinary exponent test concerns only the restricted root
+directions. Write $m,n$ for the Levi projection and section.
+If the given enlarged parameter is $\nu_1$ and $\mu_z$ is
+the family through $\nu_1\circ n$, use the character
+$$
+ \mu_{1,z}(Y)=\nu_1(Y)+\mu_z(mY)-\nu_1(nmY).
+$$
+Adjoining a simultaneous scalar to all infinitesimal actions
+leaves stable subspaces, finite generation, the generic
+intertwining equations and regular values unchanged. Transfer
+the normalized product formula and the description of the
+universal quotient to the actual enlarged algebraic inductions.
+No restriction on the real part along the added centre occurs.
+
+### Scalar normalization without any prescribed compact type
+
+Let $s,t$ denote the initial and opposite chambers. A coherent
+rational system $D_{ij}$ can be rescaled by constants $c_j/c_i$
+with every $c_i\ne0$. The regular lines and rational cocycle are
+preserved even when there is no additional assertion of generic
+simplicity. For nonzero regular choices $B_{ij}$ on increasing
+intervals and $f(B_{st}v)\ne0$, use the ratio
+$$
+ \frac{f(B_{jt} B_{sj} v)}{f(B_{jt} B_{ij} B_{si} v)}.
+$$
+This gives a normalization directly in terms of the specified
+operators, vector and functional. Every denominator is nonzero.
+Equality of the two coefficients on each interval characterizes
+coherence. The value of the ratio is independent of the detecting
+vector and functional. The formulation is valid with arbitrary
+multiplicity of compact types.
+
+### Weak limits on a line
+
+For comparison with a scalar integral use arbitrary linear tests
+on the target of a regular nonzero intertwining operator $T$.
+At least one test must detect $T$ on some vector. The approaching
+parameters $t$ may be confined to any subset $U$ of the complex
+line for which $0$ remains in the closure after removing any
+countable subset. Assume convergence of only the tested
+coefficients, without postulating a specialized operator. The
+minor identities at generic simple parameters determine the
+limits by a unique scalar multiple of $T$. Evaluating at the
+identity and testing against the finite dual of the inducing
+Levi suffices for compact induction.
+
+### Construction of the determinant coordinates
+
+Use the linear Iwasawa expansion, the weights and coordinate
+functionals of the real homogeneous generators $X_j$. Fix a
+direction positive on every simple root. The negative subspace
+of its adjoint action is spanned by the $X_j$ of nonzero weight.
+Projection to it along the nonnegative subspace, followed by the
+given coordinate functionals, produces the quotient coordinates
+for the determinant. The Lie bracket adds eigenvalues, giving the
+kernel stability and normalization requirements. For every
+indivisible restricted root $\alpha$ the required multiplicity
+is the sum of $c\dim\mathfrak g_{c\alpha}$ over the finitely
+many radial factors $c$ of these generators. Representatives of
+simple Weyl reflections identify the simultaneous root spaces,
+including the two signs of a root. A complex root restricting to
+each simple root gives positivity. The intended conclusion is
+existence of the existing restricted Iwasawa coordinates from the
+initial linear expansion, with the determinant coordinates and
+multiplicities constructed rather than specified independently.
+
+### Minimal normalization when there are no simple roots
+
+A chamber specifies its minimal half trace by the source trace of
+each of its simple wall Levis. With no simple root this condition is
+vacuous. Retain the specified half trace in positive restricted
+rank and give it value zero for the empty base. This modifies no
+split direction, Lie algebra, induction, or intertwining operator.
+All split directions then vanish by the simple root basis theorem.
+Use the resulting chamber only where the numerical half trace
+is required. This removes the auxiliary requirement of a simple
+root from the assertions for general standard modules.
+
+### The compact form of a complexified pair
+
+Use the smooth compact real form and the differential comparison already
+included in `ComplexifiedPair`. For any finite real spanning family of
+the compact Lie algebra, the corresponding algebraic derivations act
+along the translated one-parameter subgroups. A continuous linear
+section of the coordinate map and the local exponential yield the
+required short paths. The representative function property gives
+conjugate coordinates. Use Haar measure normalized on the whole compact
+group. The resulting compact form has exactly the given group map and
+the specified infinitesimal generators, so the compact analysis in the
+proof of the two standard module assertions requires no further choice
+of a compact group or of estimates on paths.
+
+### The Hermitian form of a long operator
+
+Use conjugate-first sesquilinear forms and the project's existing
+definition of invariant Hermitian form. For rational compact actions
+$\rho,\tau$, real infinitesimal actions on a spanning family, and
+a dense compact inclusion $r$, a Hermitian duality is a conjugate-linear
+equivalence from the second module onto the finite contragredient
+of the first which intertwines the real actions. It is a pairing of
+two different modules. It need not itself be Hermitian.
+
+For the normalized induction at $\nu$ the Hermitian dual parameter
+is $-\overline{\nu}$ on the same real parabolic, with the Hermitian
+dual of the inducing module. The given positive form on the inducing
+module identifies it with this latter module. Conjugation of the
+parameters is tested on real Lie elements. The hypothesis identifying
+the opposite induction with this Hermitian dual induction is imposed
+only for the Hermitian conclusions. It can be realized by a compact
+representative conjugating the parabolics and an equivalence on the
+inducing data. No such symmetry is imposed on the general quotient
+or product theorems.
+
+Compose the Hermitian duality with the long map. By fullness on the
+compact real form and the one-dimensionality of the opposite space
+of morphisms, this spans the invariant sesquilinear forms. Conjugate
+transposition preserves that line. Normalize at a vector of nonzero
+diagonal value and descend through the quotient. The resulting
+invariant Hermitian form is nondegenerate on the Langlands quotient.
+Its positive semidefiniteness before passing to the quotient is
+equivalent to unitarizability of the quotient. This uses a single
+vector to fix the sign, with no assumption on its compact type.
+
+### Real parabolic directions in a complexification
+
+For a real Lie algebra $\mathfrak g_0$ use the project's complexification
+$\mathbb C\otimes_{\mathbb R}\mathfrak g_0$. Its canonical conjugation
+is the conjugate-linear involution
+$\sigma(z\otimes X)=\overline z\otimes X$. The map
+`HarishChandra.realConjugation` is induced on the tensor product by
+complex conjugation and the identity. Its fixed vectors are precisely
+the vectors $1\otimes X$. The comparison theorem
+`realConjugation_fixed` identifies the two descriptions.
+
+Suppose that the grading is real and that the Levi inclusion is defined
+over $\mathbb R$. The positive spectral subspace of the grading, hence
+the radical, is stable under conjugation. The parabolic is stable and
+the projection commutes with conjugation. The half-trace is real on
+the real parabolic, since a complex linear map commuting with a
+conjugate-linear involution has real trace. The real Iwasawa sum follows
+by taking real parts in the complex sum. Use these conclusions to
+specialize the real parabolic hypotheses of
+`Opposite.hermitian_duality`. This applies to an arbitrary irreducible
+unitarizable inducing module whenever there is a grading reversal
+identifying the parameters and the inducing module with its transform.
+
+### The compact projection in the minimal Iwasawa decomposition
+
+Write $A(y)=-H_y$ in the convention of §§53 and 79. The compact
+projection is determined by the ordinary direct sum with the minimal
+nilradical and the complexified split Cartan. For a basis $Z_j$ of the
+compact algebra the signed coefficients $r_j$ are defined by
+$$
+ Y+\sum_j r_j(Y)Z_j\in\mathfrak n^-+\mathfrak a_{\mathbb C}.
+$$
+Use the ordinary submodule sum and linear forms, as in
+`HarishChandra.negative_coordinates`. The minus sign in the expansion
+agrees with §79. The minimal parabolic intersection property proves
+uniqueness. The real structure proves that the coefficients are real
+on real vectors. The split term is determined by duality of fundamental
+weights and simple coroots. The comparison theorem
+`CartanChamber.restricted_iwasawa_of_basis` produces the existing
+`RestrictedIwasawa` structure from this basis and homogeneous lifts.
+
+### Real changes of compact directions and restricted weight bases
+
+Let $K_c\to K$ be the given compact real form, with the regular
+functions restricted from $K$. A compact direction is the velocity
+of a curve in $K_c$, measured on every regular function. Real linear
+combinations of such velocities are velocities, by multiplication
+and reparametrization of curves. A new finite family spanning the same
+real space therefore defines the same compact real form. Use
+`Jacquet.CompactRealForm.changeDirections` with the original homomorphism
+and Haar measure. Transfer `SplitCartan` to the new basis by
+`SplitCartan.changeDirections`. The split embedding and all normalizer
+identities are unchanged.
+
+Let $\sigma$ be the real structure preserving the split directions
+and fixing the compact generators. Suppose the two minimal radicals
+are spanned by vectors of positive and negative restricted weights
+respectively. Together with the split centralizer they span the
+ambient algebra. Project real vectors of nonpositive weights along
+the sum of the positive radical and the split Cartan. The negatives
+of their projections span the compact algebra. Choose a basis
+from this set and retain its homogeneous lifts. The comparison
+with the prescribed opposite radical is by equality with the
+strictly negative spectral space. Use
+`CartanChamber.restricted_iwasawa_of_roots` to recover
+`RestrictedIwasawa` with these compact directions. The induced
+modules and the standard operators are independent of the auxiliary
+basis in their definitions.
+
+### The two minimal radicals from the Iwasawa sums
+
+Let $A$ be the split embedding and fix the sign convention of §85.
+Use the complement $\mathfrak p_0=\mathfrak p\cap[\mathfrak g,\mathfrak g]$
+of the compact algebra in the situation of the split coordinates.
+Here $\mathfrak p$ denotes the noncompact Cartan summand. Its
+intersection with the compact algebra is central by orthogonality.
+Disjointness on the derived ideal follows by reductivity. The sum
+assertion follows from the minimal Iwasawa sum, because nonzero
+restricted weight vectors are brackets and the split embedding belongs
+to the image of the semisimple ideal. The linear involution with signs
+$+1$ on the compact subalgebra and $-1$ on $\mathfrak p_0$ reverses
+each split adjoint action. Represent it by a linear endomorphism
+satisfying these identities. The proof requires no group involution.
+
+The negative spectral space for an interior direction is already
+determined by a single Iwasawa sum and the reversing involution.
+Applying both sums gives the complete restricted decomposition in
+`CartanChamber.minimal_radicals_span`. The theorem
+`CartanChamber.restricted_iwasawa_of_sums` then gives the same
+restricted coordinates as in §86 assuming only the two minimal
+families of weight generators and the real split data.
+
+### Recognition of restricted root directions
+
+A minimal radical is graded positively by an interior split direction
+if every nonzero eigenvector in the radical for that direction has
+eigenvalue of strictly positive real part. This condition is stated
+directly with the restricted adjoint action and the original inclusion
+of the minimal radical. The comparison will show that every nonzero
+simultaneous weight in this radical is a positive real multiple of a
+positive root of the specified reduced restricted root system.
+The proof uses the reality of absolute root values on the real
+split Cartan, the common centralizer of regular split elements,
+and the covering of the zero hyperplane of a nonzero restricted
+weight by the root hyperplanes. Use
+`CartanChamber.restricted_ray` for the comparison and
+`CartanChamber.restricted_iwasawa_of_gradings` for the resulting
+existence of the full restricted coordinates. A positive multiple
+permits the two weights on a multipliable restricted root line.
+
+### The restricted normalizer from the inner group
+
+For an element of the inner group of the complex semisimple ideal
+the traces of all powers in every finite-dimensional representation
+are invariant. This follows from the algebraic exponential on
+the enveloping algebra since the trace of a commutator is zero.
+Finite interpolation shows that the lists of eigenvalues at conjugate
+Cartan elements have the same support. For two elements in the same
+closed real chamber, use the finite quotient of the Verma module of
+each fundamental weight. Its largest eigenvalue is the value of the
+fundamental weight. The dual basis of simple coroots therefore
+separates these dominant elements. Use
+`Jacquet.inner_dominant_cartan` with the absolute Cartan subalgebra.
+
+Pass to the real split directions by the positive restriction of the
+absolute simple roots and the chosen simple wall representatives.
+Real directions in the complex span are recovered by conjugation.
+A finite union of proper real linear subspaces cannot exhaust
+the space of directions. This gives a single Weyl element for each
+normalizer action. The comparison
+`CartanChamber.split_normalizer` supplies the corresponding identity
+in `SplitCartan`, without any additional normalizer hypothesis.
+
+### Split Cartan coordinates from the involution
+
+Use the existing Cartan chamber and its real split directions $H(x)$.
+The compact Lie algebra is fixed by a complex linear involutive Lie
+automorphism $\theta$ which sends $H(x)$ to $-H(x)$. The real
+structure is a conjugate-linear involutive bracket-preserving map
+fixing the compact directions and all real compact translates of
+$H(x)$. The negative eigenspace of $\theta$ is the noncompact
+summand. The positive eigenspace is the embedded compact Lie algebra.
+The second assertion follows from the minimal sum and strict positivity
+on the minimal nilradical. Use the same separation of spectra to
+identify the centralizer in the noncompact summand. The negative
+eigenspace lies in the derived ideal by the minimal sum, hence its
+compact stability follows by Killing orthogonality and nondegeneracy
+on the derived ideal.
+
+Use `CartanChamber.split_cartan_of_involution` for the existing
+`SplitCartan` with split coordinates $-H(x)$, fundamental weights,
+their Killing duals and the ambient simultaneous weight spaces.
+The normalization of the simple coroot values and the sign of the
+coordinates are part of the conclusion. Apply
+`CartanChamber.restricted_iwasawa_of_involution` to the two
+minimal gradings to obtain `RestrictedIwasawa` with the original
+nilradical spans, retaining the compact real group. No change to the
+definitions of algebraic induction or of standard modules is involved.
+
+### Normalization by the maps out of the standard chamber
+
+Let $s$ be the initial chamber and $t$ the last chamber. For any
+regular nonzero maps $B_i:I_s\to I_i$ with $B_s=1$, normalize
+$T_{ij}$ by $T_{ij}B_i=B_j$ whenever $i\leq j$. The line theorem
+in `IsStandardSystem` and nonvanishing of the ordered products
+give existence and uniqueness. Write
+`IsStandardSystem.prescribe_source` for this result. When just a
+long operator $T$ is prescribed, take $B_t=T$ and all other $B_i$
+from one coherent family. Every nonzero long operator is regular
+by the one-dimensionality of the full Hom space. If $s=t$, require
+the identity, as the empty product is the identity. Reuse the existing
+definition `WallStage.Induces` to describe the factors of the
+resulting simultaneous rational normalization.
+
+Apply `CartanChamber.restricted_iwasawa_of_involution` to recover
+the module theorems from real parabolic and Cartan choices. Use
+the ordinary Levi exponent criterion with the half sum specified
+by its defining trace. Its existence and uniqueness are theorems.
+No action on a distinguished compact type enters the normalization.
+
+### Preservation of the inner factors under a central extension
+
+Two coherent systems on the same compact vector space can differ in
+the Lie algebra actions, while their operators agree on every
+increasing interval. After any coherent renormalization of the
+second system, apply the scalar comparison theorem and rescale the
+first system by the same vertex ratios. Thus the equality of the
+underlying linear maps is preserved. Use
+`IsStandardSystem.match_normalization` and apply this observation
+to `central_parabolic_system`. This carries the identity with
+the induced one-wall maps through the split central extension and
+a prescribed long normalization. The centre acts by its existing
+character and no further operator is introduced on that factor.
+
+### Parabolics of real semisimple elements and their common faces
+
+Let $e:(\mathfrak l,H)\hookrightarrow(\mathfrak g,K)$ be a closed
+embedding of pairs. For $A\in\mathfrak g$ put
+$$
+\mathfrak n(A)=\sum_{r\in\mathbb R,\ r>0}\ker(\operatorname{ad}A-r),
+\qquad \mathfrak p(A)=\mathfrak z_{\mathfrak g}(A)+\mathfrak n(A).
+$$
+Use `positivePart` for the span defining $\mathfrak n(A)$. For
+$A=e(a)$ with $a$ fixed by $H$, assume a real eigenspace
+decomposition, centralizer $e(\mathfrak l)$, compact intersection
+$e(\operatorname{Lie}H)$, and an involution with fixed algebra
+$\mathfrak k$ interchanging $A$ and $-A$. Construct the ordinary
+Lie subalgebra and its Levi projection, obtaining the existing
+`Splitting` and `Opposite`. Compare with every other splitting of
+this grading by equality of embedded parabolics and projections.
+No choice of an additional action on an induced representation is
+involved. For a common face, the nonnegative eigenspaces are the
+inverse image under the outer projection of the corresponding
+nonnegative eigenspaces in the larger centralizer. Use this
+identity to establish `IsInverseParabolic` for both adjacent
+chambers. Distinguish the existence of the closed embeddings of
+Levi pairs from these Lie algebra assertions.
+
+For a splitting $P=(j,r,t)$ over $e$, express the comparison by
+the graph of its existing Levi projection. Write
+`Splitting.IsGradedBy P a` for the equality
+$$
+\{(jX,rX):X\in\mathfrak p\}
+=\{(U,Y):U-e(Y)\in\mathfrak n(e(a))\}.
+$$
+Prove this equality for each member of an opposite pair, and the
+converse for two opposite gradings with real spectrum, common
+centralizer and invariant central element. Thus comparison includes
+the projection needed for normalized induction. At a common face
+the equality of graphs under composition will imply the given
+definition of `IsInverseParabolic`.
+
+### Relative eigenspaces and passage to a face
+
+For a real vector space $V$, linear forms $\gamma_i$ and a real
+linear map $D:V\to\mathfrak g$, write `HasRelativeWeights D γ` for
+the assertion that $\mathfrak g$ is spanned by simultaneous adjoint
+eigenvectors with real weights $0$ or $c\gamma_i$,
+$c\in\mathbb R^\times$. This condition allows all multiples, including
+those of a nonreduced restricted root. Prove it for the existing
+`CartanChamber.inducingDirection` and normalized relative forms by
+restriction of the split weights. Use one eigenspace at a time to
+prove that the zero eigenspace is constant in each open face,
+and to obtain the sum of the two positive summands in the
+comparison `inverse_of_positive_sum`. No chosen ordering of
+proportional roots or extra rank-one reflection is required.
+
+### The larger Levi at an unoriented relative wall
+
+Let $e_0:(\mathfrak m,C)\hookrightarrow(\mathfrak g,K)$ and let
+$J:V\to\mathfrak m$ give the real inducing directions. For a real
+linear form $f$ on $V$, use `RelativeLevi e₀ J f` for the reductive
+pair $(\mathfrak l,H)$ with closed embeddings $n,j$ through which
+$e_0$ factors, having Lie algebra
+$\mathfrak z_{\mathfrak g}(e_0 J(\ker f))$, full compact Lie
+intersection, and component action trivial on its Lie centre.
+Keep the existing reductivity hypotheses on both complex Lie
+algebras of the pair. These data depend on the wall alone.
+They contain neither oriented parabolic nor grading, projection,
+rank condition or operator. Derive the old `WallLevi` data for
+each adjacent crossing using the open face, the real grading,
+and the derived component of a transverse element. Keep the
+group-theoretic existence question explicit.
+
+### Closed subgroups and the compact stabilizer of a wall
+
+For an affine group $G$ in the sense of `ComplexAffineGroup`, identify its points
+with algebra homomorphisms on the coordinate ring under convolution
+by the multiplication law. Use the existing `ComplexAffineGroup`
+for the group of points of a quotient of the coordinate ring by
+the existing vanishing Hopf ideal
+`ReductiveGroups.rationalSubgroupVanishingHopfIdeal`. Denote the
+identification by `convolutionPoints` and the construction on the
+points of a quotient by `closureGroup`. The construction must give
+a surjective pullback of coordinate rings and a dense image of
+the given subgroup, with the induced maps on groups and Lie algebras.
+Use left invariant derivations and their evaluations at the identity
+throughout. The differential `groupDifferential` of a morphism
+specified by pullback is characterized by this evaluation law.
+
+For a wall with Lie algebra $\mathfrak l$, consider the real compact
+subgroup fixing every element of $\mathfrak z(\mathfrak l)$.
+Averaging on it gives complete reducibility on its algebraic closure.
+Recover the full infinitesimal compact centralizer by differentiation
+of functions vanishing on the stabilizer. The comparison with
+`RelativeLevi` must prove the two closed embeddings, their
+differentials, reductivity and the fixed-centre assertion. State any
+hypothesis on components of the original Levi separately. Do not
+assume that the group is connected.
+
+### Lie centralizers in the wall construction
+
+Use `lieCentralizer S` for the Lie subalgebra
+$\mathfrak z_{\mathfrak g}(S)=\{Y\in\mathfrak g:
+[X,Y]=0\text{ for every }X\in S\}$ of a complex Lie algebra.
+Its subtype inclusion supplies the Lie part of the larger
+embedding. For $S=D(\ker\gamma)$ prove reductivity by showing
+that the ambient Killing orthogonal to this subalgebra inside
+it is orthogonal to all of $\mathfrak g$. The same argument
+applies to its fixed algebra under the Cartan involution.
+Use the existing `HasCentralRadical` criterion throughout.
+
+### The group homomorphism in a closed embedding of pairs
+
+A closed embedding between `ComplexAffineGroup` objects is a
+group homomorphism with a surjective pullback of coordinate
+algebras inducing that homomorphism on every complex point.
+Use `GroupEmbedding` for these four fields of `PairEmbedding`
+before a Lie subalgebra of the ambient pair is specified.
+The differential `GroupEmbedding.di` is given by the uniqueness
+theorem `Orbit.groupDifferential` and is not an additional
+choice. Prove that `PairEmbedding.toGroup` has differential
+equal to the one already specified in the pair. Given a closed
+group embedding and an invariant Lie subalgebra containing its
+Lie algebra, construct the pair and the full `PairEmbedding`.
+For a second closed embedding whose pullback kills the larger
+vanishing ideal, prove factorization on groups and on Lie algebras.
+
+### Component groups and the wall character
+
+The pointwise stabilizer of the **real split directions tangent
+to the wall** suffices in the construction above. This replaces
+the earlier requirement of pointwise fixation of the entire Lie
+centre. Let $D$ be the split family, $\alpha$ the normalized
+wall form and $b$ the derived transverse direction. Use
+`RelativeLevi.fixed` for fixation of $nJ(v)$ whenever
+$\gamma(v)=0$ and `WallLevi.fixed` for fixation of
+$nD(z)-\alpha(z)nb$ by the compact group of the larger Levi.
+The former implies the latter by complex linearity.
+The earlier hypothesis of triviality on the abelianization
+implies the latter by reductivity and centrality. Prove this
+comparison as `WallDirection.fixed_of_abelianization`.
+
+The formula for the outer character in `WallDirection.outer_character`
+is unchanged. Invariance follows by decomposing an element of
+the larger Levi into its derived and central parts. On the
+derived part this character vanishes by the rank-one calculation.
+On the centre it equals the ambient Killing pairing with the fixed
+wall direction, since $nb$ is derived. The two preceding conditions
+permit arbitrary component actions on the compact centre. Retain
+the group stabilizer hypothesis of the original end grading.
+The construction of `CompactRealForm.centralizer_pair` therefore
+takes the algebraic closure of the compact stabilizer of $S$
+itself, where $S$ is a real commuting subset.
+
+### Parabolic splittings under a split central extension
+
+Retain the definitions of §§75–76 of the standard module notes,
+in particular `IsCentralSplitting` and `ParabolicProjection`.
+Use the existing graph `Splitting.IsGradedBy` throughout.
+The compact sum and compact intersection for this graph suffice
+to construct the parabolic splitting. Separate this criterion
+from the proof using the Cartan involution. For a projection of
+pairs with fixed central kernel contained in the larger Levi, a
+compatible Lie section takes every positive weight space
+isomorphically onto the corresponding weight space upstairs.
+Prove this on the entire positive sum and deduce
+`Splitting.IsGradedBy.central_projection`. Conversely, use
+the graph criterion to prove `central_lift` for each chamber.
+The kernel inclusion follows from the opposite parabolics
+at the two ends. The normalized characters and the rational
+operators then compare by `central_parabolic_system`.
+In particular this application requires neither supplied
+intermediate central projections nor a family of wall pairs.
+The comparison with the adjacent rank-one operators is made on
+the common compact realization after the central restriction.
+
+### Real compact stabilizers and all complex components
+
+Keep the closed embeddings, compact real form and group
+differential above. For a rational action and a family $S$ whose
+compact orbits are fixed by a conjugate-linear map, prove
+`CompactRealForm.stabilizer_dense`. Every closed algebraic
+subgroup containing the compact pointwise stabilizer contains
+the full complex pointwise stabilizer. The reverse inclusion for
+the algebraic closure follows from the regular matrix coefficients.
+In particular the real compact stabilizer hypothesis of a grading
+suffices wherever the full algebraic stabilizer is used.
+The argument applies to all components of the compact subgroup.
+Use the left invariance of the original compact mean on regular
+functions. Test by powers of a regular left invariant function
+that is nonnegative on the compact form. Positivity of Haar measure
+on open sets excludes the strict separation of the two stabilizers.
+This proof uses no global representation of the noncompact group.
+
+### Minimal Levi and the simple restricted reflections
+
+It remains to construct `MinimalWallLevi` at the simple
+reflections used to study minimal exponents. These walls are
+distinct from the relative arrangement of the inducing parabolic.
+Work with the ordinary real split map $D:V\to\mathfrak g$,
+$V=\mathfrak a_0$, with commuting image in the derived ideal,
+its actual joint weights and the reduced system of their rays.
+The positive nilradical is the sum of the positive real weight
+spaces. Use a representative of each simple restricted reflection
+in the compact algebraic group. The real compact form, its
+conjugation and the Cartan involution supply the same real
+conditions as in §§100–107.
+
+Construct the minimal pair as the centralizer pair of $D(V)$.
+Choose a point in the positive chamber separating the finite
+set of joint weights. Its full stabilizer then fixes every
+$D(v)$, since conjugation preserves each joint weight space and
+the Killing radical meets the derived ideal trivially.
+The compact intersection and the split summand give the
+original `IsSplitLevi`. At each simple reflection construct
+the larger Levi by the already proved relative wall procedure.
+Use the compact stabilizer density theorem for membership of the
+representative in the larger Levi. Obtain conjugation on the
+two minimal parabolics from their graded graphs. Compare
+the parameter spaces by a linear section onto the span of
+the split image. The half trace for all simple reflections is
+the single trace of the initial parabolic. No normalized
+operators are to be assumed in these constructions.
+
+### Cartan presentations and construction of the minimal walls
+
+A Cartan presentation consists of the Cartan refinement, the two
+Iwasawa decompositions, the compact form with its adapted directions,
+the restricted roots and their compatibility, and representatives
+of each simple restricted reflection acting on the split subspace.
+The representative condition is only on the adjoint action. In
+particular there are no parabolic splittings at a wall among the
+choices of a presentation.
+
+Use `CartanPresentation` as the parent of `CartanChamber`.
+The latter adds the initial half trace and the minimal wall Levis,
+retaining its earlier mathematical meaning. The representative
+condition was already implied by the representative in each such
+Levi. The action on both real and imaginary coordinates is the
+complex linear extension of the action on real split vectors.
+The coordinate, centralizer, weight and positivity arguments
+preceding the construction of the walls descend to the parent.
+Preserve the existing declarations on chambers by restriction.
+Prove `CartanPresentation.chamber` under the real form, involution
+and positivity hypotheses, using `minimal_wall_family`. The
+presentation recovered by forgetting the new choices is the
+given one. The standard module theorems can therefore quantify
+over presentations without assuming any wall Levis or half traces.
+
+### Transport to the opposite parabolic
+
+For a Cartan presentation and an ambient Cartan involution
+$\theta$ fixing the compact Lie algebra and negating the split
+directions, use the regularity lemma and the Killing form to
+show that $\theta$ commutes with the full compact adjoint action.
+Restrict it to the centralizer of the grading to obtain $\phi$
+on the Levi. On the two minimal radicals use $\theta i$ and
+$\phi i_M$. Transport the split summands, height vectors,
+compact and noncompact tables, and the semisimple ideal
+embedding by these same maps. Keep the abstract Cartan, base,
+and simple representatives. Transport of the graded projection
+graphs gives the given opposite parabolic and its Levi projection.
+This yields `CartanPresentation.opposite` with real split
+coordinates negated. The inducing module stays on the original
+Levi, with the original positive exponent condition. Apply
+the construction in `real_standard_system` so the final real
+factorization theorems take a single Cartan presentation.
+
+### Independence of the choice of grading in an open face
+
+For $H$ real dominant in an absolute Cartan, every inner
+automorphism fixing $H$ fixes pointwise the real subspace cut
+out by the roots vanishing on $H$. To prove this, let $Y$ be in
+that subspace. Its conjugate centralizes the centralizer of $H$,
+has real root values, and satisfies the same vanishing relations.
+Translate both by $cH$ for $c$ sufficiently large and apply the
+uniqueness of the dominant member of an inner orbit.
+
+Apply this assertion to a Cartan presentation. Every positive
+grading on the same relatively open face has the same compact
+stabilizer. Equality of the signs of all relative weights also
+identifies the centralizers and both radicals. Thus the
+parabolics and the compact Levi can be fixed in advance.
+To construct the standard system use the metric dual of the
+real inducing exponent as an auxiliary grading. Remove the
+assumption that the initially supplied grading is this dual.
+
+### Adapted directions for normalized induction
+
+Use Definition 34.1 of the standard module notes, expressed by
+`Casimir.IsAdapted`. For a Cartan inner product on the real Lie
+algebra and a regular real split direction $H$, set
+$D=\operatorname{ad}H$. The operator $D$ is self-adjoint and
+interchanges the compact and noncompact summands. Diagonalize
+$D^2$ on the compact summand. For a unit eigenvector $Z_i$
+with eigenvalue $s_i^2>0$ put $X_i=-D Z_i/s_i$. The difference
+$X_i-Z_i$ is then a positive eigenvector of $D$. Use $X_i=0$
+when $s_i=0$. Add a normalized copy of $H$ and a basis of its
+orthogonal complement in the noncompact kernel, using zero
+compact entries. A common rescaling ensures the inequality in
+Definition 34.1. The compact action on its real Lie algebra is
+orthogonal and its infinitesimal action on the noncompact
+directions is skew. The real span of the compact directions is
+unchanged, so use `CompactRealForm.changeDirections`.
+The finite dimensional calculation is `Casimir.paired_directions`,
+the bracket calculation is `Casimir.adapted_directions`.
+Compare the resulting data with `CartanPresentation` by lifting
+the differences along the parabolic and taking their projections
+to the normalizer of the minimal radical in the Levi.
+
+### Real Cartan inner product and projection to the Levi
+
+A Cartan inner product on the underlying real space of
+$\mathfrak g$ is a positive definite inner product preserved by
+the compact real group and satisfying
+$$
+  (\operatorname{ad}Z)^*=-\operatorname{ad}(\theta\sigma Z).
+$$
+Here $\sigma$ denotes conjugation for the real form and $\theta$
+the complex Lie algebra involution. Use `InnerProductSpace.Core`
+and the displayed identities. Let $U$ denote the real span of the
+specified compact directions and $W$ the real noncompact
+summand. The conjugate of a real tangent curve is a real tangent
+curve. Regular conjugation on the compact form then gives
+invariance of $U$ under the compact real group. Express $U$ as
+the joint fixed space of $\sigma$ and $\theta$ using the compact
+spanning property. The bracket rules follow. Apply the
+adapted-directions theorem to a regular element of $W$ and
+`Opposite.nonnegative_projection` to the resulting differences.
+The conclusion is the full set of compact-direction fields of
+`CartanPresentation`.
+
+### Positivity and the compact central summand
+
+For the real Cartan metric work with the real part of
+$-\kappa(X,\theta\sigma Y)$, where $\kappa$ is the complex
+Killing form. For semisimple real Lie algebras its restriction
+to real elements is the negative twisted Killing form used in
+`cartanForm`. For a reductive algebra first prove
+nonnegativity. On compact directions this follows from the
+nonpositivity of the trace of the square of a real skew
+adjoint map. On real noncompact directions use a commuting
+compact translate and the real spectrum on the split subspace.
+The null space of the symmetric form lies in the centre by
+Killing separation on the derived algebra. Add the compact
+average of a positive form on the abelianization. This leaves
+all bracket identities unchanged and includes arbitrary
+compact central directions. The real trace identity is
+`Casimir.real_trace_complex` and the compact sign assertion
+is `CompactRealForm.killing_nonpositive`.
+
+### Root data for a standard parabolic and the auxiliary Iwasawa choices
+
+A compatible Cartan refinement for the standard parabolic consists
+of a common split subspace and its real coordinates, the Iwasawa
+sum as a sum of subspaces, a compatible complex Cartan and positive
+system on the semisimple summand, and representatives of the
+simple restricted reflections. The minimal positive radical is the
+sum of the parabolic radical and the minimal positive radical in
+the Levi. Keep the ordinary ungraded description as
+$$
+ \mathfrak g=\mathfrak k+\mathfrak a_{\mathbb C}+\mathfrak u.
+$$
+These are the fields of
+`StandardIntegral.CartanRootData`. The existing
+`CartanPresentation` extends these data by its auxiliary choices,
+with unchanged mathematical meaning and a forgetful projection.
+The comparison theorem `CartanRootData.presentation` is to
+construct that extension from one positive split grading, the
+Cartan involution and the real compact form. In particular the
+grading used in Osborne's lemma is allowed to differ from the
+grading defining the standard parabolic. Obtain integral positive
+weights from the difference of the absolute height element and its
+Cartan involute. Use the split sign and the compact average for
+the real metric. The comparison preserves the original split
+coordinates and both nilradicals. The theorem does not assume
+a family of intertwining operators or an irreducible quotient.
+
+## General results on Harish-Chandra modules
+
+The subject of a result determines its location. Results on arbitrary
+pairs, their modules, the centre of the enveloping algebra and standard
+intertwining operators belong to `RepresentationTheory.HarishChandra`.
+The applications to specified covers, genuine representations and the
+unitary Shimura correspondence remain in `RepresentationTheory.RealCoveringGroups`.
+Within the former topic the subdirectories distinguish the mathematical
+subjects. The subdirectories do not change the names of declarations,
+the identifiers of mathematical entries or their proof status.
+Where a file also treats an application, the general statements precede
+the application in a separate import. The algebraic assertion on the
+centre retains the commutation hypothesis. The assertion for a connected
+compact real form proves the required commutation.
+
+The group central character and the infinitesimal character have
+different domains. The former is defined on the centre of the group,
+the latter on the centre of the universal enveloping algebra. The
+action on the space of linear maps between representations of the
+same central character factors through the central quotient. Both
+`linHomQuotient` and `invariants_linHomQuotient` are shared by the
+averaging argument and the dimension formula for genuine representations.
+The former argument belongs to the general theory and the latter
+requires the specified cover.
+
+The same distinction applies to normalized principal series. The
+rational action, the finite generation criterion and the assertion
+for simple subquotients belong to `Induction.PrincipalSeriesHarishChandra`.
+The genuine constituent, the action of the distinguished kernel
+element and the unitary Shimura correspondence remain applications
+in `RealCoveringGroups`.

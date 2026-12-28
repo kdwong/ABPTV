@@ -3,7 +3,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCompactSpher
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductWeylSign
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductRootSystemWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteWeylBaseIndependence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorGroupIrreducibility
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
 
 /-! # Spherical petite classification of compact products -/

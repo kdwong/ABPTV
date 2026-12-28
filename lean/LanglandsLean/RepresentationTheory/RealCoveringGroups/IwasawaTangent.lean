@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSpan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CompactRootSpan
 
 /-!
 # The tangent complement in the split Iwasawa decomposition

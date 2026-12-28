@@ -5,6 +5,7 @@ kind: definition
 status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.smooth_compact_realization
@@ -16,9 +17,10 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeries
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeriesInducingEquiv
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.PrincipalSeriesHarishChandra
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeriesInducingEquiv
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviPrincipalSeriesPullback
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.GenuinePrincipalSeries
   declarations:

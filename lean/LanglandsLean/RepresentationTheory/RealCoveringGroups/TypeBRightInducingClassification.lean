@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCartanCliffordSpan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NegativeCoordinateCliffordRealizations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSpanningAlgebraClassification
+import LanglandsLean.RepresentationTheory.HarishChandra.Modules.FiniteSpanningAlgebraClassification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
 
 /-! The spin and half-spin classification of all genuine right Cartan types. -/

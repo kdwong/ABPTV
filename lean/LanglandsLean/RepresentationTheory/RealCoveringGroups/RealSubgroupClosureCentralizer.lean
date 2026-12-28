@@ -3,8 +3,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStruc
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedIdealCentralizer
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.DerivedIdealCentralizer
 
 /-! # Centralizers and the Zariski closure of an immersed real subgroup -/
 

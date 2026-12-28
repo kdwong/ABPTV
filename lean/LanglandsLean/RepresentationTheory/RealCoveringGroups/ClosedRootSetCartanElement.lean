@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelLieComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DerivedCartanRootComparison
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryParameterPositiveRoots
 
 /-!
 # A Cartan element positive on a closed set of roots

@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.normalized_principal_series
@@ -12,7 +13,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCentralCharacterTransfer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedGlobalCentralCharacter
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.DistinguishedGlobalCentralCharacter
   declarations:
   - Langlands.RealCoveringGroups.pseudospherical_central_character_bijections_of_inducing_bijection
   - Langlands.RealCoveringGroups.normalized_distinguished_globalCentralCharacter

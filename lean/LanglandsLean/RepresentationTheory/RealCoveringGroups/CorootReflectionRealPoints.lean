@@ -1,7 +1,7 @@
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterSmoothRealPoints
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusCharacters
 import LanglandsLean.AlgebraicGroups.Tori.SplitTorusRealPoints
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCorootDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AlgebraicCorootDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealPointsLieStructure
 import LieGroups.LinearLieAlgebra
 

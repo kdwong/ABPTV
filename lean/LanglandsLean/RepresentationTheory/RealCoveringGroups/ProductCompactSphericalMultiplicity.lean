@@ -1,9 +1,9 @@
 import Mathlib.RepresentationTheory.Invariants
 import Mathlib.Data.Complex.Basic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExteriorTensorIntertwining
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityPullback
 
 /-! # Spherical multiplicities of compact products -/
 

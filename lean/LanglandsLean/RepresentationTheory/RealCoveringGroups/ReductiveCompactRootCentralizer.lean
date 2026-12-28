@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DerivedCartanRootComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SelfCentralizingCompactRoots
 
 /-! # Compact root centralizers in a split reductive Lie algebra -/

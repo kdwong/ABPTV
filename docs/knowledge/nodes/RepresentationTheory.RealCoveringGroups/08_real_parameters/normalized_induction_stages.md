@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.compact_coinduction_exactness
@@ -15,11 +16,11 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInductionStages
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviInducingRestriction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicFiltrationGeometry
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactRestrictionAlong
+  - LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.SmoothCompactRestrictionAlong
   declarations:
   - Langlands.RealCoveringGroups.scalarCharacterTwist
   - Langlands.RealCoveringGroups.exists_originalLevi_inducing_data_at_exponential

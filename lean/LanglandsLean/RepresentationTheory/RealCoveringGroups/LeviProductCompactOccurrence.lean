@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCoinductionExactness
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactCoinductionExactness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedInducedConstituent
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.DistinguishedInducedConstituent
 
 /-!
 # The compact type selected by a Levi Cartan summand

@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupPointStructures
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanComplexification
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
 
 /-!

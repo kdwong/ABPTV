@@ -1,5 +1,5 @@
 import LanglandsLean.AlgebraicGroups.Tori.CocharacterRealPoints
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.SmoothOneParameterSubgroups
 import LanglandsLean.AlgebraicGroups.Tori.RealUnitExponential
 
 /-!

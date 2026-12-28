@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantCharacter
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
 
 /-!
 # Equality of the original determinant characters from real traces

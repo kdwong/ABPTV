@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RootParameters
 import LieGroups.HomomorphismDifferential
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 

@@ -12,6 +12,7 @@ uses:
 lean:
   repository: langlands
   modules:
+    - LanglandsLean.RepresentationTheory.HarishChandra.CentralCharacters.Semisimplicity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
   declarations:
     - Langlands.RealCoveringGroups.genuine_central_character_spec

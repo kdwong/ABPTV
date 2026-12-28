@@ -5,7 +5,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Factor
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.StandardRankOneMultiplicityFamily
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity
 
 /-! # Ordinary values of the factored long operator on the Cartan -/
 

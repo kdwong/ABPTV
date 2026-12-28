@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SemisimpleRootNormalization
 import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 
 /-! # The compact vectors in a four-term root string -/

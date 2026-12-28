@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorPowerContraction
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExteriorPowerContraction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactMatrixDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactRootWeights
 

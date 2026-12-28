@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.LongestElement
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CorootCoordinates
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.LongestElement
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # The canonical FPP direction in the original real root space
@@ -18,17 +19,6 @@ variable {ι X Y : Type*} [Fintype ι]
   [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
   (P : RootPairing ι ℝ X Y) [P.IsRootSystem] [P.IsCrystallographic]
   [P.IsReduced] (b : P.Base)
-
-/-- Every prescribed list of simple-coroot evaluations determines a unique
-weight in the actual root space. -/
-theorem exists_weight_with_simple_coroot_values (c : b.support → ℝ) :
-    ∃ ξ : X, ∀ i : b.support, P.toLinearMap ξ (P.coroot i) = c i := by
-  let f : Y →ₗ[ℝ] ℝ := b.toCoweightBasis.constr ℝ c
-  refine ⟨P.toPerfPair.symm f, ?_⟩
-  intro i
-  change P.toPerfPair (P.toPerfPair.symm f) (P.coroot i) = c i
-  rw [LinearEquiv.apply_symm_apply]
-  simpa only [b.toCoweightBasis_apply] using b.toCoweightBasis.constr_basis ℝ c i
 
 /-- Opposition invariance of the simple-coroot values implies that the
 longest element reverses the weight. -/

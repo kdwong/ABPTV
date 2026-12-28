@@ -15,6 +15,7 @@ uses:
 lean:
   repository: langlands
   modules:
+    - LanglandsLean.RepresentationTheory.HarishChandra.CentralCharacters.FiniteDimension
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteClassification
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
   declarations:

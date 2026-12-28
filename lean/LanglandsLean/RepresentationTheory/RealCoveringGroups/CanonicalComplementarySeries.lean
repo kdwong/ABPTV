@@ -1,4 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalDistinguishedRestriction
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.CanonicalDistinguishedRestriction
 
 /-!
 # Literal complementary-series equality on the identity component

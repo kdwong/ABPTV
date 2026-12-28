@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalHermitianUniqueness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.FiniteCompactIntertwinerLifting
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.SphericalHermitianUniqueness
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.CompactUnitarityDetection
 
 /-! # The spherical unitarity detection hypothesis for a compact family -/
 

@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteForward
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRestrictionIntertwining
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityIrreducibility
 
 /-! # Parametrization of genuine petite compact types -/
 

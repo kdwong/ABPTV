@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity
 import Mathlib.Algebra.Lie.Killing
 import Mathlib.Tactic
 

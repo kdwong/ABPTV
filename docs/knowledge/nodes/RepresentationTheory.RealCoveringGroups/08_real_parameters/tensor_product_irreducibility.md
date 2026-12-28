@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.joint_action_algebra
@@ -18,29 +19,29 @@ uses:
   - unitary_shimura.imaginary_parameter_group_centralizer
 lean:
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductIrreducibility
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductIrreducibility
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductDistinguishedSubquotient
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPiProduct
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductIrreducibility
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.PiTensorProductIrreducibility
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductDistinguishedSubquotient
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.NormalizedInducingPiProduct
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteLeviBorelNormalization
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalPiTensorDecomposition
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalPiTensorDecomposition
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviCartanConjugateConstituents
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.IsotypicEvaluation
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupDecomposition
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupIrreducibility
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorCommonEigenvector
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothExternalTensorGroupDecomposition
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorTrivialFactor
+    - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.IsotypicEvaluation
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorGroupDecomposition
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorGroupIrreducibility
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorCommonEigenvector
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.SmoothExternalTensorGroupDecomposition
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExteriorTensorIntertwining
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorTrivialFactor
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanPiFactorOccurrence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPiProductLieAction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointAction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductJointSubquotient
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.CoinducedPiProductLieAction
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.PiTensorProductJointAction
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.PiTensorProductJointSubquotient
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviChosenProductConstituent
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedFiniteIndexEmbedding
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.JointSubquotientDescent
+    - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.DistinguishedFiniteIndexEmbedding
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.JointSubquotientDescent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactOccurrence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductCompactSpectrum
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation82b

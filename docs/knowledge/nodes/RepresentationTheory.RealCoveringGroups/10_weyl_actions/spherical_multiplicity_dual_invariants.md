@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.compact_multiplicity_weyl_action
@@ -16,9 +17,9 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCompactSphericalMultiplicity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityPullback
   declarations:
   - Langlands.RealCoveringGroups.normalizerSphericalMultiplicityEquivDualInvariants
   - Langlands.RealCoveringGroups.exists_normalizerSphericalMultiplicity_equiv_of_injective_intertwiner

@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupAdjointCubic
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryParameterPositiveRoots
 
 /-!
 # Adjoint determinants along split Cartan exponentials

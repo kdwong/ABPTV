@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterClasses
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityWeylAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalTypes
 
 /-!

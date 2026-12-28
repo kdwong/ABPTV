@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OriginalFinitePullbackDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinTableFiveShape
 
 /-! # The compact-factor weights under isomorphisms of covers

@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualCocharacterDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RationalRootPairingSpan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RationalRootPairingSpan
 
 /-! # Actual rational coroot lattice lift
 The lift is derived by injectivity of the actual differential, not by assuming

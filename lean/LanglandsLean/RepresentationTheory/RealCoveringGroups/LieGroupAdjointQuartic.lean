@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialAdjointQuartic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupAdjointCubic
 
 /-! # Half and quarter rotations under the quartic adjoint identity -/
 

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneMultiplicityScalars
 
 /-!

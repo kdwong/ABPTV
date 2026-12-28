@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteCentralImage
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationProjectionDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieGroupImage
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.CompactLieGroupImage
 
 /-! # Spherical petite multiplicities after adjoining a split central factor -/
 

@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexOneParameterCharacter
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ComplexOneParameterCharacter
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 
 /-!

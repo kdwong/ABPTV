@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.borel_cartan_comparison
@@ -22,7 +23,7 @@ verification:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaUnitarity
+  - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.ThetaUnitarity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaMetaplecticUnitarity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaOriginalMetaplecticUnitarity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.Theorem15

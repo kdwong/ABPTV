@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.IndexTwoEigenspaces
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.IndexTwoEigenspaces
 
 /-!
 # Middle subset size in the even signed permutation group

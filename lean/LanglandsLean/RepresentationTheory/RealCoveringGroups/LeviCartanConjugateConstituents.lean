@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.Modules.QuotientRepresentationIrreducibility
 import Mathlib.RepresentationTheory.Maschke
 
 /-! # Conjugacy of constituents of the restricted covered Cartan coefficient -/

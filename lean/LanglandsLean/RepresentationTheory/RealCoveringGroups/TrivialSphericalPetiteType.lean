@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity
 
 /-! # The trivial spherical compact type
 

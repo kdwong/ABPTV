@@ -5,6 +5,7 @@ kind: theorem
 status: staged
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.notation
@@ -21,7 +22,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.BorelLieComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AdjacentRootBrackets
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AdjacentRootBrackets
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SolvableRootExclusion
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClosedRootSetCartanElement
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SolvableCartanRoots

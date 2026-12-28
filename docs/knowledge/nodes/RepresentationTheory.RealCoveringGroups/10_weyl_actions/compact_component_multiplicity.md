@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.compact_multiplicity_weyl_action
@@ -17,7 +18,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentSphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIdentitySphericalPetite
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIdentityImageAtlas
@@ -25,8 +26,8 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteSignedGenerators
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSphericalComponentGeometry
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCartanNormalizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotientImage
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieGroupImage
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotientImage
+  - LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.CompactLieGroupImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
   declarations:
   - Langlands.RealCoveringGroups.compactCartan_mul_identityComponent_of_meets_components

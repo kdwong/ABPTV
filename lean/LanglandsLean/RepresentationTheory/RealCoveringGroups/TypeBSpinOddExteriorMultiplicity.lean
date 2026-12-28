@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCliffordHomDegrees
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordDegreeSummands
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RepresentationDirectSumSupport
+import LanglandsLean.RepresentationTheory.HarishChandra.Modules.RepresentationDirectSumSupport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBExteriorSummandWeyl
 
 /-! The Weyl multiplicities for ordinary and middle left exterior types in odd rank. -/

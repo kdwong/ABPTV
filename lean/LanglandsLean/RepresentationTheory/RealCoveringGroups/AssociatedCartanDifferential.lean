@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCompactCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RealGroupHomSmooth
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitRealRootDatumCharacters
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterCentralizer
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryParameterCentralizer
 
 /-!
 # The differential of the associated Cartan map

@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanParameterComplexification
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReflectionCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductUnitarity
 
 /-! # Construction of the Cartan matrices in the original multiplicity
 

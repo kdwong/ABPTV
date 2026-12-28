@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleReflectionWordInvariance
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.SimpleReflectionWordInvariance
 
 /-!
 # The exact originally prescribed Cartan parameter map

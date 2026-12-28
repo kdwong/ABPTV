@@ -1,6 +1,6 @@
 import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentIdeal
 import LanglandsLean.AlgebraicGroups.RootData.IdealCartanRoots
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.VanishingCorootBase
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.VanishingCorootBase
 
 /-! # Intrinsic Cartan bases of the simple ideals of a Levi -/
 

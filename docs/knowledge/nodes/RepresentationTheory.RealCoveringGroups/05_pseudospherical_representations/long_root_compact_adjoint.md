@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.compact_positive_root_basis
@@ -22,8 +23,8 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalLongRootBracket
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialAdjointCubic
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ExponentialAdjointCubic
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupAdjointCubic
   declarations:
   - Langlands.RealCoveringGroups.long_root_compact_adjoint_cubic
   - Langlands.RealCoveringGroups.exp_conj_eq_of_adjoint_cubic

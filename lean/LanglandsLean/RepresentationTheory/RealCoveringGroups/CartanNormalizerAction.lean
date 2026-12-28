@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanWeightConjugacy
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteOrbitDominance
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.FiniteOrbitDominance
 
 /-!
 # The actual Cartan normalizer action and dominant evaluations

@@ -5,12 +5,13 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEvenSineKernels
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
+  - LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CompactConvolutionFiniteVectors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRotationDifferential
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactRankOneIntegral

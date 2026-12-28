@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRotationExistence
 
 /-! # Transport of the prescribed root rotations to a reference group -/

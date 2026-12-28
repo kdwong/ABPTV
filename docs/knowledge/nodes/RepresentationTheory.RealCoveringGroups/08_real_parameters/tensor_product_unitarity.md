@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.invariant_hermitian_forms
@@ -13,8 +14,8 @@ uses:
   - unitary_shimura.normalized_principal_series
 lean:
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PiTensorProductUnitarity
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductUnitarity
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.PiTensorProductUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSelectedProductUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearLeviSphericalRestriction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductBorelLogarithms

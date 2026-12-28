@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPseudosphericalTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicRootHomomorphisms
 

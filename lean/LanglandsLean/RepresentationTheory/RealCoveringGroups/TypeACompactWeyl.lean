@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroups
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSignInvariants
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotients
 
 /-! # The compact Weyl quotient of the real special linear group
 

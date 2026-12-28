@@ -1,7 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactComponentMultiplicity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactComponentMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OriginalFinitePullbackDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverFactorization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 
 /-! # Spherical multiplicities under a central quotient -/
 

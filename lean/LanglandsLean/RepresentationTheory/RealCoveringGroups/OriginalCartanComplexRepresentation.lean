@@ -1,6 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitsAlgebraDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteRepresentationUnits
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.SmoothFiniteRepresentationUnits
 import LanglandsLean.AlgebraicGroups.RootData.DerivedCartan
 
 /-!

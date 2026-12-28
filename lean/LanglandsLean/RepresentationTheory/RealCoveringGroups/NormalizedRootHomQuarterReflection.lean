@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedMatrixQuarterReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SemisimpleRootNormalization
 
 /-! # The coroot reflection under a Lie homomorphism into an associative algebra -/
 

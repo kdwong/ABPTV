@@ -2,8 +2,8 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSplitNormalize
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialLinearBlockExtension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorTrivialFactor
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityPullback
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorTrivialFactor
 
 /-! # The type A quotient of the split orthogonal compact normalizer -/
 

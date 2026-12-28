@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSpan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CompactRootSpan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedDifferential
 
 /-!

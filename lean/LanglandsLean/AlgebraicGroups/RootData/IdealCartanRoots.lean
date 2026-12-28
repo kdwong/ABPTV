@@ -1,5 +1,5 @@
 import LanglandsLean.AlgebraicGroups.RootData.LieRootSystem
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanIdealDecomposition
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanIdealDecomposition
 
 /-!
 # Original roots and coroots under complementary-ideal inclusion

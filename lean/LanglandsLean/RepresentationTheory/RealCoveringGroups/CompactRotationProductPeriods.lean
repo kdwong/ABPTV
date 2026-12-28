@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2DiagonalMultiplication
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.SmoothOneParameterSubgroups
 
 /-!
 # Periods of products of compact root rotations

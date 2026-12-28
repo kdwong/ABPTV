@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootAdjoint
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CompactRootAdjoint
 
 /-! # The Killing-form identification intertwines root reflections
 

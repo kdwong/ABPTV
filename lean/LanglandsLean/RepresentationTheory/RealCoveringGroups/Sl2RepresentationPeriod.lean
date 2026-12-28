@@ -1,6 +1,6 @@
 import TauCeti.Algebra.Lie.Sl2.Spectrum
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.NormalizedRootHomomorphisms
 
 /-!
 # The two-pi identity for finite-dimensional rank-one representations

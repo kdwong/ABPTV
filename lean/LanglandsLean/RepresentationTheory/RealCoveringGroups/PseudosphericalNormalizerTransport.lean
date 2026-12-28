@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCharacterAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
 

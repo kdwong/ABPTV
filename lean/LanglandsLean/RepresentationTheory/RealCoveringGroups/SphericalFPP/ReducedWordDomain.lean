@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.LeviLongest
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Coroots
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.ReducedFactors
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.LeviLongest
 
 /-! # The ordinary domain of all reduced-word factors
 

@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootElementSpectral
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 

@@ -1,7 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedRestriction
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.DifferentiatedInduction
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.CoinducedRestriction
 import Mathlib.Tactic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothInducedCompactAction
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.SmoothInducedCompactAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials
 
 /-!

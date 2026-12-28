@@ -2,7 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCompactLinear
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteIntegratedRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteNormalizerRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTensorRankTwo
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerTensorIrreducibility
 
 /-! # Petite extension of the normalizer tensor representation -/
 

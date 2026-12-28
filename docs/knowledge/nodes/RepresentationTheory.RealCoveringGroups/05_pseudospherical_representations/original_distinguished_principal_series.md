@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.notation
@@ -21,7 +22,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorGroupHom
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.VectorGroupHom
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDistinguishedPrincipalSeries
   declarations:
   - Langlands.RealCoveringGroups.nonempty_equiv_inducingType_of_normalizedPrincipalSeries_subquotient

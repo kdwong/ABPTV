@@ -1,7 +1,8 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Coroots
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Products
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.RootDirection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.LeviWords
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.ReducedFactors
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.LeviWords
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.ReducedFactors
 
 /-! # The FPP obstruction for the actual finite root system
 

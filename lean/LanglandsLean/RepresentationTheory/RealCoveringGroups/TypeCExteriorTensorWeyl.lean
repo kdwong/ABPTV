@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCCompactNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCExteriorTensorDiagonal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
 
 /-! # The signed subset representation of the compact Weyl quotient
 

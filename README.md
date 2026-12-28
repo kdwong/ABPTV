@@ -36,10 +36,14 @@ of algebraic modules for a pair and its Serre subcategory of admissible
 modules finitely generated over the enveloping algebra. The
 [proofs](docs/knowledge/nodes/RepresentationTheory.HarishChandra/topics.md)
 include the equivalence of rational representations and right comodules.
+The [catalogue of formalized properties](lean/HarishChandra/README.md)
+states the hypotheses and conclusions for modules, duality, infinitesimal
+characters and induction. The [subject index](lean/LanglandsLean/RepresentationTheory/HarishChandra/README.md)
+groups the Lean sources by topic.
 
 ## Scope of the proofs
 
-We work with [algebraic Harish-Chandra modules](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/harish_chandra_modules.md).
+We work with [algebraic Harish-Chandra modules](docs/knowledge/nodes/RepresentationTheory.HarishChandra/00_prerequisites/02_representations/harish_chandra_modules.md).
 The complex reductive group $K$ may be disconnected. The differential
 of its rational action is taken in the coordinate ring. The
 [correspondence between rational representations and right comodules](ABPTV.md#algebraic-arguments-for-the-unitary-correspondence)

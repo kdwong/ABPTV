@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCompactPrincipalSeries
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CommonCompactPrincipalSeries
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
 
 /-! # Compact convolution on the normalized spherical principal series -/

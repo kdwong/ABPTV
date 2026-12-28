@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.joint_action_algebra
@@ -13,8 +14,10 @@ uses:
 lean:
   repository: langlands
   modules:
+  - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.ComplementarySeries
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientOrbit
+  - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.UnitarySubquotients
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.DistinguishedSubquotientOrbit
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviEquation84
   declarations:
   - Langlands.RealCoveringGroups.IsUnitarizableJointAction

@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalGenuinePetiteExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinOddExteriorMultiplicity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSpinTableSixStatement
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorGroupIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorGroupIrreducibility
 /-! # Converse for the original genuine petite compact types
 
 The bounds concern every

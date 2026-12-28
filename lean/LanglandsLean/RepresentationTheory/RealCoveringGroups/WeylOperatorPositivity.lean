@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperators
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MultiplicityFreeEmbedding
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.MultiplicityFreeEmbedding
 import Mathlib.RepresentationTheory.Maschke
 import Mathlib.Analysis.InnerProductSpace.Positive
 

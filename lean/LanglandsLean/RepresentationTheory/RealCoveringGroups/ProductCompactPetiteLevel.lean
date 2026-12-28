@@ -1,5 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorCommonEigenvector
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorCommonEigenvector
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 
 /-! # Level bounds for external tensor products -/

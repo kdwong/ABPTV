@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AdjacentRootBrackets
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AdjacentRootBrackets
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SolvableRootExclusion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClosedRootSetCartanElement
 

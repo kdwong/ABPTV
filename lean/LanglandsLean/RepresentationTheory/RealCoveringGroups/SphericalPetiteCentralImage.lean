@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalPetiteMultiplicityTransfer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotientImage
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotientImage
 
 /-! # Spherical petite types for compact images under central homomorphisms -/
 

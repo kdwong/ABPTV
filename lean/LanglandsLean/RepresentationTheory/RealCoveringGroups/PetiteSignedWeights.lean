@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSymmetric
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.Modules.QuotientRepresentationIrreducibility
 
 /-!
 # Diagonal weights in the signed permutation group

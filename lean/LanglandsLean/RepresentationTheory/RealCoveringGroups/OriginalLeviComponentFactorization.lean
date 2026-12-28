@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviComponents
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionTransport
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanInvolutionTransport
 
 /-! # The Borel component factorization on the ambient real Levi subgroup -/
 

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductCartanRoots
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ProductCartanRoots
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
 
 /-! # Rank-one homomorphisms for the roots of a product Cartan -/

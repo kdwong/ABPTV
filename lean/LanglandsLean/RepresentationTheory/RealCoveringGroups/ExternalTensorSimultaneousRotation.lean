@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorRotationLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.TensorProductUnitarity
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.TensorProductUnitarity
 
 /-! # Imaginary weights of simultaneous rotations in an external tensor
 

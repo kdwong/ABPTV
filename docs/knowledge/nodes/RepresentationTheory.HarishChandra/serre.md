@@ -12,9 +12,9 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.HarishChandra.Admissible
-  - LanglandsLean.RepresentationTheory.HarishChandra.Noetherian
-  - LanglandsLean.RepresentationTheory.HarishChandra.Serre
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Admissible
+  - LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.Noetherian
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.Serre
   declarations:
   - Langlands.HarishChandra.enveloping_noetherian
   - Langlands.HarishChandra.HC

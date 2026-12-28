@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SemisimpleRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalRootCoordinates
 
 /-! # The prescribed compact generators in type A coordinates -/

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDExteriorTensorWeyl
 
 /-! # Cyclic invariant vectors in compact exterior powers -/

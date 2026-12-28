@@ -1,5 +1,5 @@
 import Mathlib.RepresentationTheory.Intertwining
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotients
 
 /-!
 # Generation of the action on representation classes

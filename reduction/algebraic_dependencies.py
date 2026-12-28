@@ -7,6 +7,7 @@ from pathlib import Path
 from inventory import IMPORT, ROOT, mask_comments, save_json
 
 PREFIX = "LanglandsLean.RepresentationTheory.RealCoveringGroups."
+HC_PREFIX = "LanglandsLean.RepresentationTheory.HarishChandra."
 TARGETS = [
     "JointRepresentationClasses", "JointActionEquivalence", "ThetaUnitarity",
     "ThetaMetaplecticUnitarity", "Theorem14", "Theorem15",
@@ -32,6 +33,16 @@ def closure(graph, root):
     return {name for name in seen if graph[name][2].startswith("ABPTV")}
 
 
+def target_module(graph, target):
+    """Resolve the same target in inventories before and after the subject reorganization."""
+    if PREFIX + target in graph:
+        return PREFIX + target
+    matches = [name for name in graph if name.startswith(HC_PREFIX) and name.endswith("." + target)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one module for {target}, found {matches}")
+    return matches[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -46,8 +57,8 @@ def main():
             after[name] = (IMPORT.findall(mask_comments(src)), len(src.splitlines()), "ABPTV-library")
     report = {}
     for target in TARGETS:
-        original = closure(before, PREFIX + target)
-        reconstructed = closure(after, PREFIX + target)
+        original = closure(before, target_module(before, target))
+        reconstructed = closure(after, target_module(after, target))
         entry = {
             "before_modules": len(original), "after_modules": len(reconstructed),
             "before_lines": sum(before[n][1] for n in original),

@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductCartanKernel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityPullback
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient
 
 /-! # Spherical multiplicity under a split orthogonal matrix realization -/

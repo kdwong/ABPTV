@@ -48,7 +48,7 @@ records the mathematical scope and outstanding verification obligations at that 
 
 ### Algebraic arguments for the unitary correspondence
 
-Fix a [Harish-Chandra pair](docs/knowledge/nodes/RepresentationTheory.RealCoveringGroups/00_prerequisites/02_representations/harish_chandra_modules.md) $(\mathfrak g,K)$.
+Fix a [Harish-Chandra pair](docs/knowledge/nodes/RepresentationTheory.HarishChandra/00_prerequisites/02_representations/harish_chandra_modules.md) $(\mathfrak g,K)$.
 Here $K$ is a possibly disconnected complex reductive algebraic group
 and $\mathfrak g$ is a finite-dimensional complex Lie algebra. Write
 $\iota\colon\operatorname{Lie}(K)\hookrightarrow\mathfrak g$ for the
@@ -66,7 +66,7 @@ The module is finitely generated over $U(\mathfrak g)$, and
 $\operatorname{Hom}_K(\tau,V)$ is finite dimensional for each irreducible
 finite-dimensional rational representation $\tau$ of $K$.
 
-The [equivalence with right comodules](lean/LanglandsLean/RepresentationTheory/RealCoveringGroups/RationalRestriction.lean)
+The [equivalence with right comodules](lean/LanglandsLean/RepresentationTheory/HarishChandra/RationalRepresentations/RationalRestriction.lean)
 over $\mathbb C[K]$ holds without a dimension restriction on $V$.
 Indeed, given $v\in V$, choose a basis $v_1,\ldots,v_m$ of the
 finite-dimensional span of its orbit. Write

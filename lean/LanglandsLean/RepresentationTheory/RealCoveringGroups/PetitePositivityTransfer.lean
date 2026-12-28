@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperatorPositivity
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteIntertwinerProducts
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.CompactUnitarityDetection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerTypes
 
 /-!

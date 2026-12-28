@@ -1,7 +1,8 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviProductLieProjections
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPiProduct
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.NormalizedInducingPiProduct
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 
 /-! # Normalization for multiplication of the Levi inducing subgroups -/

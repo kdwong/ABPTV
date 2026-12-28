@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactAdjointVariation
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.CompactAdjointVariation
 import Mathlib.Tactic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootNilradical
 

@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicitySummands
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicitySummands
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OpenSubgroupLieStructure
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 
 /-!

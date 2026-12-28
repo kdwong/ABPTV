@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CayleyCartanRoot
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CayleyCartanRoot
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.BoundedRootCompactAdjoint
 

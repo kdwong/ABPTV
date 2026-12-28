@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
 
 /-! # The rank-two sign criterion for spherical compact multiplicities -/

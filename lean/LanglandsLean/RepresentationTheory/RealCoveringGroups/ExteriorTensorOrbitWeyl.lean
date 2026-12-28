@@ -1,8 +1,8 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TwoRowDeletionSelfDual
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorOrbitMiddle
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactWeyl
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityIrreducibility
 
 /-! # The Weyl action on a compact exterior tensor orbit
 

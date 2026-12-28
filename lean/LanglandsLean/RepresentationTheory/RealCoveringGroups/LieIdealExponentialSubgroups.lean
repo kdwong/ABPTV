@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
 import Mathlib.Algebra.Lie.CartanCriterion
 

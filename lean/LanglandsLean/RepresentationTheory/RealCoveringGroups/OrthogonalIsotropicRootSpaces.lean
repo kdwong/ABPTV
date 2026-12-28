@@ -1,5 +1,5 @@
 import LanglandsLean.AlgebraicGroups.ClassicalAndExceptionalGroups.DiagonalBracket
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HighestWeightLowering
+import LanglandsLean.RepresentationTheory.HarishChandra.HighestWeights.HighestWeightLowering
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.LinearAlgebra.Matrix.IsDiag
 

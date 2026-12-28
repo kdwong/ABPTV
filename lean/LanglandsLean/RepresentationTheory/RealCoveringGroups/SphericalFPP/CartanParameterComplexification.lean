@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.CartanKillingReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedRootEquiv
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexifiedRootEquiv
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanPullback
 
 /-! # The actual Cartan complexification of the real parameter space

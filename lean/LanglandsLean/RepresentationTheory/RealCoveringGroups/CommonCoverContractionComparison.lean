@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
 
 /-!
 # The original full subgroup inverse images from contraction curves

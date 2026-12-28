@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExternalTensorCommonEigenvector
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExternalTensorCommonEigenvector
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
 
 /-! # Root-pair sign containment in an external tensor product -/

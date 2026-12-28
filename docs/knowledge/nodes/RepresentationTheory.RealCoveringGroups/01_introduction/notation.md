@@ -5,6 +5,7 @@ kind: definition
 status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - affine_group_schemes.algebraic_group_definition
@@ -55,8 +56,8 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypes
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootParameters
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypes
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RootParameters
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
   declarations:
   - Langlands.RealCoveringGroups.cartanFixedSubgroup

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityWeylAction
 
 /-! Target comparison for the literal multiplicity action of Definition 10.5. -/
 

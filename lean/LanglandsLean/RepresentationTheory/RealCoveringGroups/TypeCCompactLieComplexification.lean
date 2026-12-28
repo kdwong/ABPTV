@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexCartanRootSpaces
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-! # Complexification of a real skew-Hermitian matrix Lie algebra -/

@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBSplitNormalizer
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSplitNormalizer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotients
 
 /-! # The compact Cartan intersections in the split orthogonal products
 

@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
+import LanglandsLean.RepresentationTheory.HarishChandra.CentralCharacters.CentralCharacterExistence
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
 import Mathlib.RingTheory.SimpleModule.Isotypic
 
 /-!

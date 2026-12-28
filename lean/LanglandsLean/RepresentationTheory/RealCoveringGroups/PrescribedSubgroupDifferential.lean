@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieRegularity
 import LieGroups.HomomorphismLieAlgebra
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 

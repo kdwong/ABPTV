@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.self_centralizing_compact_root_span
@@ -20,7 +21,7 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicRotationSubgroup
   declarations:
   - Langlands.RealCoveringGroups.exists_lieGroupExp_localHomeomorph

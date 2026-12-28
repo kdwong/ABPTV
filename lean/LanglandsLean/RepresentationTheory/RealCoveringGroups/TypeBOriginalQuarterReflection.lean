@@ -2,7 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBOriginalRootWe
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomQuarterReflection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalQuarterCartanAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalRootProjectionExp
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerQuotients
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerQuotients
 
 /-! # Prescribed root reflections in the original type B compact quotient -/
 

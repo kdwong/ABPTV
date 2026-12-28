@@ -13,6 +13,7 @@ uses:
 lean:
   repository: langlands
   modules:
+    - LanglandsLean.RepresentationTheory.HarishChandra.CentralCharacters.OpenCentre
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCentralCharacter
   declarations:
     - Langlands.RealCoveringGroups.smooth_abelian_covering_central_character_spec

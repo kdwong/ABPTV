@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBMiddleExteriorSpherical
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExteriorTensorIntertwining
 
 /-! # Spherical multiplicities of exterior factor types in the odd orthogonal product -/
 

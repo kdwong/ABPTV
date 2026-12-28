@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ParabolicCompactAction
 
 /-! # Rotation spectra of external tensor products -/
 

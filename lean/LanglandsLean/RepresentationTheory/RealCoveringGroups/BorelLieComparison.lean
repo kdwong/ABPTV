@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
 import Mathlib.GroupTheory.IsPerfect
 
 /-! # Rank-one differential images in solvable groups

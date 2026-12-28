@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.imaginary_parameter_centralizer
@@ -21,9 +22,9 @@ lean:
     - LanglandsLean.AlgebraicGroups.RootData.DynkinComponentIdeal
     - LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
     - LanglandsLean.AlgebraicGroups.RootData.RootIdealGeneration
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.VanishingCorootBase
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.VanishingCorootBase
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviComponentRootHoms
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedIdealCentralizer
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.DerivedIdealCentralizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealSubgroupClosureCentralizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanDerivedIdealClosure
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviIdealClosure
@@ -41,7 +42,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConjugation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitSeriesTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviGenuineSeriesTransport
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryLeviCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveFactorTangent
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviCartanRoots
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorConstituentUnitarity

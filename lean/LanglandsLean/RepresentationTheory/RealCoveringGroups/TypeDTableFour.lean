@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactExteriorCyclicInvariant
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDMiddleExteriorSpherical
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalExteriorTensorLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExteriorTensorIntertwining
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ExteriorTensorIntertwining
 
 /-! # The spherical compact types of ABPTV Table 4
 

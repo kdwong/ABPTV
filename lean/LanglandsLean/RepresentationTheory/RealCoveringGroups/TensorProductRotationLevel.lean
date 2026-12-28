@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteTensorProductDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.FiniteTensorProductDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ParabolicCompactAction
 
 /-! # The sum of the bounds on the two periodic tensor factors -/
 

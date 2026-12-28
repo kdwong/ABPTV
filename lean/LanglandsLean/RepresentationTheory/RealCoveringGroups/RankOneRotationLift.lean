@@ -1,6 +1,6 @@
 import RealCoveringGroup.Groups.Matrix
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootHomomorphisms
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.NormalizedRootHomomorphisms
 import Mathlib.Topology.Homotopy.Lifting
 
 /-!

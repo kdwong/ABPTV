@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerWeylReflectionComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactNormalizerCorrespondence
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactNormalizerCorrespondence
 
 /-! # Generation in the covering normalizer -/
 

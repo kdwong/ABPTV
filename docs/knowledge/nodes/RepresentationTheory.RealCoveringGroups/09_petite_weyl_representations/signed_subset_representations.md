@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.subset_permutation
@@ -16,7 +17,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedSubsetRepresentations
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.IndexTwoEigenspaces
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.IndexTwoEigenspaces
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedSubsetRepresentations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSignedSubsetDuality
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedPermutationGenerators

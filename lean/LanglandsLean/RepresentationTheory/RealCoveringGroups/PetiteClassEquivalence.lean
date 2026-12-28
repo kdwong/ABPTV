@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityDuality
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityWeylAction
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerMultiplicityDuality
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 
 /-! # Bijections induced on representation classes -/

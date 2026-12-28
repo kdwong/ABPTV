@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanInvolutionConjugacy
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AmbientRootNormalization
 
 /-!
 # Full reductive conjugacy fixing the common negative space

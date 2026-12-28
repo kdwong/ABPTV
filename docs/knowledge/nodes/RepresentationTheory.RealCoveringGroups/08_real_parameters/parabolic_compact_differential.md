@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.compact_coinduction_exactness
@@ -15,10 +16,10 @@ uses:
   - unitary_shimura.cocharacter_conjugation
 lean:
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactAction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteTensorProductDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjointDifferential
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.ParabolicCompactAction
+    - LanglandsLean.RepresentationTheory.HarishChandra.RealForms.ComplexifiedGroupAdjoint
+    - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.FiniteTensorProductDifferential
+    - LanglandsLean.RepresentationTheory.HarishChandra.RealForms.ComplexifiedGroupAdjointDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactTangentGeometry
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCompactIntersection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalParabolicFiltrationGeometry

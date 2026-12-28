@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.cartan_involutions
@@ -38,7 +39,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedMatrixRepresentation
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanPositivity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicAdjointComparison
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeights
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AlgebraicCartanWeights
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanEmbedded
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricTorusZeroWeight
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanLieComparison

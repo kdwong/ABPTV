@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.CompactUnitarityDetection
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
 
 /-!
 # Nonnegativity on an exhaustive compact family

@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.OriginalNormalizedInducingDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.VectorCharacterRootDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootGeometry
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.OriginalSimpleRootGeometry
 
 /-!
 # Original simple-root normalized parameters in the actual Cartan coordinates

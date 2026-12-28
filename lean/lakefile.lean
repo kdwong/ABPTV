@@ -15,14 +15,10 @@ lean_lib HarishChandra where
   roots := #[`LanglandsLean.RepresentationTheory.HarishChandra,
              `LanglandsLean.AlgebraicGeometry.Comodule,
              `LanglandsLean.AlgebraicGroups.LinearAlgebraicGroups.InvariantDerivations,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraActionRestriction,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraModules,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.HarishChandraSubquotients,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionAlgebra,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.JointActionGenerators,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.JointRepresentationClasses,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.RationalRestriction,
-             `LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleMultiplicity]
+             `LanglandsLean.AlgebraicGroups.ReductiveGroups.RationalSubgroupClosure,
+             `LanglandsLean.AlgebraicGroups.RootData.DerivedCartan,
+             `LanglandsLean.AlgebraicGroups.RootData.LieEquivCartanRoots,
+             `LanglandsLean.AlgebraicGroups.RootData.LieRootSystem]
 
 @[default_target]
 lean_lib «LanglandsLean» where

@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicitySummands
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicitySummands
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRestrictionClasses
 import Mathlib.RepresentationTheory.FinGroupCharZero
 

@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexNormalizerRootLinearAction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanChamberStabilizer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.RootChambers
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DerivedCartanRootComparison
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
 
 /-! # Generation of the full complex normalizer quotient -/

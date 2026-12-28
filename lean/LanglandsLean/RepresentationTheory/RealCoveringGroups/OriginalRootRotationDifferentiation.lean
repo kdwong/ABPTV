@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedInduction
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.DifferentiatedInduction
 
 /-!
 # Original left differentials along the actual normalized root rotation

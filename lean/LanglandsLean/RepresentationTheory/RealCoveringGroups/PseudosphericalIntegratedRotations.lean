@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalNormalizedTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteRepresentationUnits
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.SmoothFiniteRepresentationUnits
 
 /-!
 # Normalized rotations in the integrated graph

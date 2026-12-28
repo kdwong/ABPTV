@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneCoverFactorization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothOneParameterSubgroups
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.SmoothOneParameterSubgroups
 
 /-!
 # Identification of prescribed root endpoints

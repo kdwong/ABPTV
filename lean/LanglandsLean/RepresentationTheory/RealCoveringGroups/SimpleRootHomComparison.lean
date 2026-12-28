@@ -1,6 +1,6 @@
 import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
 import LanglandsLean.AlgebraicGroups.RootData.RootIdealGeneration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SemisimpleRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedRootRelations
 
 noncomputable section

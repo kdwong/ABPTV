@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.smooth_locally_finite_intertwiner_lifting
@@ -13,12 +14,13 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactTypeCoefficients
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCompactPrincipalSeries
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingManifoldDerivative
+  - LanglandsLean.RepresentationTheory.HarishChandra.MatrixCoefficients.PseudosphericalCompactTypeCoefficients
+  - LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CommonCompactPrincipalSeries
+  - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInducingManifoldDerivative
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLine
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientOrbit
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInducingParameterWeylAction
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.DistinguishedSubquotientOrbit
+  - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.OriginalInducingParameterWeylAction
+  - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.InducingParameterAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGenuineSimpleRootReflection
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricGenuineInducingData
   declarations:

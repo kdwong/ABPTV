@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalProductRotationLevel
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothExternalTensorGroupDecomposition
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.SmoothExternalTensorGroupDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalCayleyReferencePlane
 
 /-! # Exterior powers for an irreducible orthogonal compact product type -/

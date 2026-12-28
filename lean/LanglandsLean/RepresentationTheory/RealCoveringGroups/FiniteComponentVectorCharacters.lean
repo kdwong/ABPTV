@@ -1,6 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.OpenSubgroupLieEquivalence
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
 
 /-!
 # Uniqueness of the original vector characters

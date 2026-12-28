@@ -1,7 +1,7 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCompactIntertwinerLifting
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.FiniteCompactIntertwinerLifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCompactComponentCoinduction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalMultiplicityDualInvariants
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.SphericalMultiplicityDualInvariants
 
 /-! # Realization of a spherical petite Weyl constituent
 

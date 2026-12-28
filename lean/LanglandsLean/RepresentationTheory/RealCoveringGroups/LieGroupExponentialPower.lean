@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponentialLocal
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponentialLocal
 
 /-! # Radial pairings and derivatives of powers in a Lie group -/
 

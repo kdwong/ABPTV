@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.algebraic_cartan_lie_comparison
@@ -15,7 +16,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootSpan
+  - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CompactRootSpan
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationGeneration
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedCompactGeneration
   declarations:

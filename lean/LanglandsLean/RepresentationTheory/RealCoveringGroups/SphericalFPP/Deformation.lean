@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.HermitianPositivityConstantRank
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.HermitianPositivityConstantRank
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Tactic
 

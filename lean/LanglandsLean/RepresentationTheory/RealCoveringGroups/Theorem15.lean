@@ -1,5 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOccurrenceBijection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RationalRestriction
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactOccurrenceBijection
+import LanglandsLean.RepresentationTheory.HarishChandra.RationalRepresentations.RationalRestriction
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaOrthogonalRestriction
 
 /-! # The algebraic form of Theorem 1.5

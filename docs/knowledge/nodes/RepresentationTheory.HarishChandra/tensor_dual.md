@@ -11,9 +11,9 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.HarishChandra.Tensor
-  - LanglandsLean.RepresentationTheory.HarishChandra.FinitePart
-  - LanglandsLean.RepresentationTheory.HarishChandra.Contragredient
+  - LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.Tensor
+  - LanglandsLean.RepresentationTheory.HarishChandra.Duality.FinitePart
+  - LanglandsLean.RepresentationTheory.HarishChandra.Duality.Contragredient
   declarations:
   - Langlands.HarishChandra.tensor
   - Langlands.HarishChandra.contragredient

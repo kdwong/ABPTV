@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Sl2LieAlgebra
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.IntegratedRootRotationPeriods
 
 /-!

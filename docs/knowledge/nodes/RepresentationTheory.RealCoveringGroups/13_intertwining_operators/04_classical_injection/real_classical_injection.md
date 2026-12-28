@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.associated_linear_group
@@ -20,7 +21,7 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteUnitarityTransfer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenConstituentUnitarity
+  - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.ChosenConstituentUnitarity
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalComplementaryInclusion
   declarations:
   - Langlands.RealCoveringGroups.unitarizable_of_petite_positivity_transfer

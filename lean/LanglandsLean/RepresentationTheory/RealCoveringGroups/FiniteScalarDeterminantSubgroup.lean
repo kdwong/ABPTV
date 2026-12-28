@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RepresentationTheory.Basic
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralCharacterExistence
+import LanglandsLean.RepresentationTheory.HarishChandra.CentralCharacters.CentralCharacterExistence
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCharacter
 
 /-!
 # Finiteness of scalar actions with determinant one

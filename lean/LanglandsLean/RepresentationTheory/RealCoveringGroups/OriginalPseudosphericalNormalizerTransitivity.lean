@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
 import Mathlib.Topology.Homotopy.Lifting
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedFamilyOnSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexTorusRootNormalizer

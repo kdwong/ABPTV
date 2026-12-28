@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieEquivalence
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupExponential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.OpenSubgroupLieEquivalence
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupExponential
 
 /-!
 # The original positive Cartan in the identity component

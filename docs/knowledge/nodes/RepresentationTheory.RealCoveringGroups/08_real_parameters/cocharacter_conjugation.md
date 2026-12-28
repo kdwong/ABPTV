@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.root_endpoint_and_weyl_comparisons
@@ -30,14 +31,14 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CocharacterFiltrationSolvability
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GradedBialgebraFixedVectors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnipotentPolynomialPowers
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterPositiveRoots
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanWeights
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryParameterPositiveRoots
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DiagonalCartanWeights
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalSpecializationLieAlgebra
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationGroupComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationProduct
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OppositeSpecializationDominance
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanCentralizer
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DiagonalCartanCentralizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanExponentialCentralizer
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCentralizerGeometry
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RegularCartanFiltration

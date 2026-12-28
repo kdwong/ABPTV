@@ -1,6 +1,7 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedDistinguishedHarishChandra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteUnitarityTransfer
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PrincipalSeriesUnitarityDetection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ChosenConstituentUnitarity
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.PrincipalSeriesUnitarityDetection
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.ChosenConstituentUnitarity
 
 /-!
 # Complementary series of the distinguished constituents

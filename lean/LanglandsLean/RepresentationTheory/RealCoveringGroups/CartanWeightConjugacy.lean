@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedFiniteRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationAdjoint
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.DifferentiatedFiniteRepresentation
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.FiniteRepresentationAdjoint
 
 /-!
 # Actual Cartan weight spaces under normalizer conjugation

@@ -11,7 +11,7 @@ uses:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.HarishChandra.SimpleQuotients
+  - LanglandsLean.RepresentationTheory.HarishChandra.Modules.SimpleQuotients
   declarations:
   - Langlands.HarishChandra.equiv_of_multiplicity
 verification:

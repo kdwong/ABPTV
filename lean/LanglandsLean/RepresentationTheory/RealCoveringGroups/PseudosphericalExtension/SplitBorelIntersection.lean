@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootTriangularDecomposition
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RootTriangularDecomposition
 import Mathlib.Algebra.Lie.Weights.Killing
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.BorelMatrixOrbit

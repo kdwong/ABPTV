@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.symplectic_center
@@ -13,7 +14,7 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticCompactCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticSignConjugacy
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanRealSpectrum
+    - LanglandsLean.RepresentationTheory.HarishChandra.HighestWeights.SplitCartanRealSpectrum
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticFamilyDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SymplecticMatrixRootVectors

@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteTypeSets
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInductionStages
 
 /-!
 # Component characters and petite Weyl constituents

@@ -1,5 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DerivedCartanRootComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootBaseRegularDirection
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DerivedCartanRootComparison
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RootBaseRegularDirection
 import Mathlib.Analysis.Complex.Basic
 
 /-! # The positive derived base and extension of real Cartan parameters -/

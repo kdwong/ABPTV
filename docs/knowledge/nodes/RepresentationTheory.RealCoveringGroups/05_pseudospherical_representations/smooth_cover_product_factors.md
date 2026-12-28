@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.central_double_cover_definition
@@ -16,7 +17,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCoverProductFactors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplementarySubgroups
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OpenSubgroupLieStructure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanFixedLieStructure
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaTangent
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.IwasawaInclusionDifferentials

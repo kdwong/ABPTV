@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AmbientRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootHomomorphismIntegration
 import Mathlib.Tactic
 

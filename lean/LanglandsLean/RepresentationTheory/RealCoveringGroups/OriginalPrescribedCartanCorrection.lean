@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionTransport
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanInvolutionTransport
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFixedReductiveCartanConjugacy
 
 /-!

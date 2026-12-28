@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCompactSymbolLifting
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedInvariantLifts
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieInducedSmooth
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.EnvelopingSymmetrizationEquivariance
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedInvariantLifts
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.CompactLieInducedSmooth
+import LanglandsLean.RepresentationTheory.HarishChandra.EnvelopingAlgebras.EnvelopingSymmetrizationEquivariance
 
 /-! # Central generation for a pseudospherical compact type -/
 

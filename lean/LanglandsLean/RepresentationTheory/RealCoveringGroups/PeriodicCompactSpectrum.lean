@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.FiniteRepresentationDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootRotations
 import Mathlib.Analysis.Complex.Polynomial.Basic
 

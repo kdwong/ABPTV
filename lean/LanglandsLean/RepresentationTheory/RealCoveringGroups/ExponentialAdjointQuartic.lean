@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialAdjointCubic
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ExponentialAdjointCubic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! # Conjugation by an exponential on the adjoint frequencies one and three -/

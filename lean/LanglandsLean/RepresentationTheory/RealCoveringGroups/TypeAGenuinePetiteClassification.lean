@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCoverComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBRightCompactSingleFactorRows
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanFiniteness
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerTensorHom
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerTensorHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ClassicalCompactPetiteFamilies
 
 /-! # Genuine petite compact types for the double cover of the real special linear group

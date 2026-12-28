@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactUnitarityDetection
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.CompactUnitarityDetection
 
 /-!
 # Unitarizability from petite positivity and detection

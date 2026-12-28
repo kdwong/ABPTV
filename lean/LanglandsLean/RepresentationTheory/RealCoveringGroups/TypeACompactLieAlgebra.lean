@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactRankTwo
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexCartanRootSpaces
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexCartanRootSpaces
 
 /-! # The compact orthogonal Lie algebra in type A -/
 

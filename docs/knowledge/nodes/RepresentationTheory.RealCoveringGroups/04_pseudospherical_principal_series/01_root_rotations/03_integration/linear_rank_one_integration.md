@@ -5,6 +5,7 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.rank_one_lie_integration
@@ -26,7 +27,8 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RepresentationCurveDifferential
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.RepresentationExponential
+  - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.RepresentationCurveDifferential
   declarations:
   - Langlands.RealCoveringGroups.hasDerivAt_oneParameter_algebra
   - Langlands.RealCoveringGroups.oneParameter_algebra_eq_exp

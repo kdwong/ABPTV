@@ -1,8 +1,8 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootBaseRegularDirection
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RootBaseRegularDirection
 import LanglandsLean.AlgebraicGroups.RootData.SplitCartanLieBasis
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupInductionRestriction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SemisimpleRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.OpenSubgroupInductionRestriction
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SemisimpleRootNormalization
 
 /-! # Subgroup images for the original Levi factor homomorphisms -/
 

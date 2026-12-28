@@ -1,5 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteIndexUnitarity
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ThetaUnitarity
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.FiniteIndexUnitarity
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.ThetaUnitarity
 
 /-! # Unitarizability under restriction of the odd orthogonal compact group -/
 

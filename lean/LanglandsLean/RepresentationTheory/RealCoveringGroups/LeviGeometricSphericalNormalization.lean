@@ -2,7 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConsti
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelLogarithmDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelRootSigns
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.SphericalInducingNormalization
 
 /-! # Spherical normalizations on the original geometric factor -/
 

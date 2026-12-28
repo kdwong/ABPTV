@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylRepresentatives
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedGroupAdjoint
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedRootEquiv
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.CompactWeylRepresentatives
+import LanglandsLean.RepresentationTheory.HarishChandra.RealForms.ComplexifiedGroupAdjoint
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexifiedRootEquiv
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedQuarterReflection
 
 /-! # The compact Weyl representatives on the complexified Cartan -/

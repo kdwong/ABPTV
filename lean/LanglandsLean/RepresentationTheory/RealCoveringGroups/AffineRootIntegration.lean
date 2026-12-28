@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineRankOneIntegration
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ReductiveRootNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AmbientRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ReductiveRootNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AmbientRootNormalization
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneTorusReflection
 
 /-!

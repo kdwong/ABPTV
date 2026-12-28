@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPositiveCartanCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringInducingProjection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeriesPullback
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeriesPullback
 
 /-!
 # Normalized principal series in original positive Cartan coordinates

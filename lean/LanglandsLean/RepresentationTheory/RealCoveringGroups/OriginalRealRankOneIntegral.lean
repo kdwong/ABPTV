@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CompactConvolutionFiniteVectors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneMultiplicityScalars
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.SphericalInducingNormalization
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-!

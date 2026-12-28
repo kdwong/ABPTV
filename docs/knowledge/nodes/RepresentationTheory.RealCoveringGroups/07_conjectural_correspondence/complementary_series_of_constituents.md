@@ -13,6 +13,7 @@ uses:
 lean:
   repository: langlands
   modules:
+  - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.ComplementarySeries
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplementarySeries
   declarations:
   - Langlands.RealCoveringGroups.complementarySeries

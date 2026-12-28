@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeBPositiveCoordinateReindex
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeAGenuinePetiteLiftedPlanes
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothExternalTensorGroupDecomposition
+import LanglandsLean.RepresentationTheory.HarishChandra.TensorProducts.SmoothExternalTensorGroupDecomposition
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
 
 /-! Smooth transport from the original compact subgroup to its covering product. -/

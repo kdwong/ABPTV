@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringSubgroupLieStructure
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieStructure
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OpenSubgroupLieStructure
 import Mathlib.Topology.Covering.Quotient
 import LieGroups.HomomorphismUniqueness
 import TauCeti.Geometry.Lie.AutomaticSmoothness

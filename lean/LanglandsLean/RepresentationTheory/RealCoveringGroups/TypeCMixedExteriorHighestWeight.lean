@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanMultiplicityContainment
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CartanMultiplicityContainment
 import Mathlib.Algebra.Lie.Matrix
 import TauCeti.Algebra.Lie.Weights.Central
 import TauCeti.Algebra.Lie.Sl2.Basic
@@ -6,7 +6,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.SignedWeylFamilies
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeCTwoRowPetiteRealization
 import Mathlib.Data.Fin.Tuple.Sort
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalHermitianUniqueness
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.SphericalHermitianUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteFamilyExhaustion
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterPetiteTypes
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalCentralQuotient

@@ -1,3 +1,4 @@
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CorootCoordinates
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalFPP.Coordinates
 import TauCeti.LinearAlgebra.RootSystem.Positive
 
@@ -19,15 +20,6 @@ variable {ι X Y : Type*} [Fintype ι]
   [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
   (P : RootPairing ι ℝ X Y) [P.IsCrystallographic] [P.IsReduced] [P.flip.IsReduced]
   (b : P.Base)
-
-/-- The positive coroot expansion may be indexed by the simple roots
-themselves, rather than by all roots with zero coefficients elsewhere. -/
-theorem exists_positive_coroot_coefficients {i : ι} (hi : b.IsPos i) :
-    ∃ c : b.support → ℕ, P.coroot i = ∑ j : b.support, c j • P.coroot j := by
-  classical
-  obtain ⟨c, _, hc⟩ := TauCeti.exists_coroot_eq_sum_nat_of_mem_posRoots P b hi
-  rw [b.support.sum_subtype (p := (· ∈ b.support)) (by simp) (F := inferInstance)] at hc
-  exact ⟨fun j ↦ c j, hc⟩
 
 /-- A positive coroot outside the span of the unviolated simple coroots
 has a positive coefficient on a violated simple coroot. -/

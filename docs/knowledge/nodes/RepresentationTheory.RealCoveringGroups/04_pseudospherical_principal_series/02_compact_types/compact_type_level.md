@@ -5,6 +5,7 @@ kind: definition
 status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.notation
@@ -24,7 +25,7 @@ verification:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRotationLevelRestriction
   declarations:
   - Langlands.RealCoveringGroups.HasRepresentationLevelAtMost

@@ -9,4 +9,4 @@ The Weyl action on compact multiplicity spaces with ABPTV's Hom convention.
 - [Petite compact types and their Weyl constituents](petite_type_sets.md) — formalized.
 - [[node:unitary_shimura.linear_petite_double_edge|Exclusion of the sign character at a double edge]]
 - [[node:unitary_shimura.linear_petite_spherical_sign|Rank-two sign exclusion for spherical compact multiplicities]]
-- [The Weyl Action on Compact Multiplicity Spaces](../../../staged/RepresentationTheory.RealCoveringGroups/10_weyl_actions/multiplicity_weyl_action.md) — broader collection of comparisons.
+- [The Weyl Action on Compact Multiplicity Spaces](../../../staged/RepresentationTheory.HarishChandra/10_weyl_actions/multiplicity_weyl_action.md) — broader collection of comparisons.

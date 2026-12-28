@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.AlgebraicCartanWeights
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.AlgebraicCartanWeights
 
 /-!
 # Generalized root spaces and the original Cartan equivalence

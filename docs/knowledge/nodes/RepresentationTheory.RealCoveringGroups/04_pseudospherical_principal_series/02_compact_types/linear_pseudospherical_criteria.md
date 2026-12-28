@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - tori.split_torus_scheme
@@ -45,18 +46,19 @@ lean:
   modules:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearPseudosphericalTypes
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactCartanComponents
+    - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ConnectedComponents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanComponents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearCartanEndpointGeneration
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearCartanEndpoints
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLinearPseudosphericalTypes
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteIndexUnitarity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteIndexSemisimplicity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupInductionRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OpenSubgroupLieEquivalence
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentPrincipalSeriesRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedSubquotientComparison
+    - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.FiniteIndexUnitarity
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.FiniteIndexSemisimplicity
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeries
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.OpenSubgroupInductionRestriction
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.OpenSubgroupLieEquivalence
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.ComponentPrincipalSeriesRestriction
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.DistinguishedSubquotientRestriction
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.DistinguishedSubquotientComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusCartanFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusLogarithm
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiltrationKernelTopology
@@ -64,25 +66,25 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCartanProductFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitTorusProductFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelProductFactors
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentSphericalMultiplicity
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarPrincipalSeriesComponents
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.ComponentSphericalMultiplicity
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.ScalarPrincipalSeriesComponents
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCharacterExtension
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ScalarDistinguishedRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalDistinguishedRestriction
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSubquotientReparametrization
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedRestrictionUnitarity
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.ScalarDistinguishedRestriction
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CanonicalDistinguishedRestriction
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.SphericalSubquotientReparametrization
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.DistinguishedRestrictionComparison
+    - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.DistinguishedRestrictionUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CanonicalComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSplitLinearRootData
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricBorelPrincipalSeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingPullback
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedPrincipalSeriesPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInducingPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedPrincipalSeriesPullback
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCentralizer
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoinducedPullback
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothCoinducedPullback
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoinducedPullback
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothFiniteCoinducedPullback
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.DifferentiatedCoinducedPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.CoinducedPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.SmoothCoinducedPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.FiniteCoinducedPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.SmoothFiniteCoinducedPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.DifferentiatedCoinducedPullback
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringLieEquivalence
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringFiniteCartanProjection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCoveringSubgroups
@@ -90,9 +92,9 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringInducingProjection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ParabolicCartanKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelTopology
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalTypeSemilinearEquivalence
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalJointSurjectiveComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSurjectiveRealUnitarity
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.SphericalTypeSemilinearEquivalence
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.SphericalJointSurjectiveComparison
+    - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.SphericalSurjectiveRealUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelSphericalPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.GeometricBorelKernelProductFactors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ConnectedGraphCoverings
@@ -102,41 +104,41 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanCoveringComplementarySeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComponentCartanKernelTopology
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveCartanOpenSubgroup
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralTraceSeparation
+    - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.CentralTraceSeparation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteScalarDeterminantSubgroup
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexOneParameterCharacter
+    - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ComplexOneParameterCharacter
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixDeterminantCharacter
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealTraceCharacterComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSubrepresentationDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AdjointStableRepresentationDecomposition
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCentralInfinitesimalScalars
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalInfinitesimalTrace
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RealCentralTraceFactorization
+    - LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.FiniteSubrepresentationDifferential
+    - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.AdjointStableRepresentationDecomposition
+    - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.OriginalCentralInfinitesimalScalars
+    - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.OriginalInfinitesimalTrace
+    - LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.RealCentralTraceFactorization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteCentralCommonKernel
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitsAlgebraDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFiniteMatrixRepresentation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIrreducibleMatrixFamily
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSpanningOriginalSummands
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.FiniteSpanningOriginalSummands
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanComplexRepresentation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanFiniteCommonCover
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFinitePullbackDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FullCentreLieEquivalence
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalHermitianPullback
+    - LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.OriginalFinitePullbackDifferential
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.FullCentreLieEquivalence
+    - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.OriginalHermitianPullback
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalAlgebraicFiniteCommonCover
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteComponentVectorCharacters
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.SphericalInducingNormalization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanCompactConjugacy
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanProductPositiveSpectrum
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.PositiveLieAutomorphismLogarithm
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanProductPositiveSpectrum
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.PositiveLieAutomorphismLogarithm
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanInvolutionConjugacy
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompatibleSplitCartan
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalNormalizationComplementarySeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanInvolutionTransport
+    - LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanInvolutionTransport
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCompactRetraction
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrescribedFiniteCommonCover
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactReflectionPositiveTranslate
+    - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.CompactReflectionPositiveTranslate
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCoverContractionComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixContractionCompactness
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedBorelContraction
@@ -163,37 +165,37 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalFixedReductiveCartanConjugacy
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrescribedCartanCorrection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelRootSigns
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleCyclicCoefficientUniqueness
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSubquotientCoefficientComparison
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OddIntegralPolynomialIdentity
+    - LanglandsLean.RepresentationTheory.HarishChandra.MatrixCoefficients.SimpleCyclicCoefficientUniqueness
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.OriginalSubquotientCoefficientComparison
+    - LanglandsLean.RepresentationTheory.HarishChandra.MatrixCoefficients.OddIntegralPolynomialIdentity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.RankOneEvenSineKernels
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.AffineActionPolynomialCoefficients
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CommonCompactPrincipalSeries
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInducingManifoldDerivative
+    - LanglandsLean.RepresentationTheory.HarishChandra.MatrixCoefficients.AffineActionPolynomialCoefficients
+    - LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CommonCompactPrincipalSeries
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInducingManifoldDerivative
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCompactLine
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
+    - LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CompactConvolutionFiniteVectors
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSineKernelReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRankOneIntegral
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactRootConjugation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelIntertwinerCriterion
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalNormalizedInducingDifferential
+    - LanglandsLean.RepresentationTheory.HarishChandra.Induction.OriginalNormalizedInducingDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootRotationDifferentiation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneAdjointRotation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelUpperRootLogarithm
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRankOneKernelDifferential
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootBaseRegularDirection
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleRootHalfSum
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootGeometry
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RootBaseRegularDirection
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.SimpleRootHalfSum
+    - LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.OriginalSimpleRootGeometry
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootNilradical
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanRootKernelRotation
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootRotationSubspace
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalOtherPositiveKernelDifferential
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesCompactKernel
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteSimpleReflectionChambers
+    - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.FiniteSimpleReflectionChambers
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleReflectionPermutations
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleQuarterRotationWord
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SimpleReflectionWordInvariance
+    - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.SimpleReflectionWordInvariance
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.PrescribedCartanParameterFactorization
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FullSphericalCoveringComparison
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.FullSphericalCoveringCoordinates
@@ -201,7 +203,7 @@ lean:
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalPrincipalSeriesSimpleReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalGeometricSimpleReflection
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringPositiveCartan
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SurjectiveSphericalType
+    - LanglandsLean.RepresentationTheory.HarishChandra.Modules.SurjectiveSphericalType
   declarations:
     - Langlands.RealCoveringGroups.hasRepresentationLevelAtMost_half_iff_trivial_on_identityComponent
     - Langlands.RealCoveringGroups.exists_compactIdentity_lieAdjoint_mem_of_splitCartan

@@ -1,7 +1,7 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootSigns
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCartanLogarithmSection
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalBorelLogarithmComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.SphericalInducingNormalization
 
 /-!
 # The same common Cartan and exact original normalization identities

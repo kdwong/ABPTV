@@ -5,12 +5,13 @@ kind: theorem
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+  - RepresentationTheory.HarishChandra
   - RepresentationTheory.RealCoveringGroups
 uses:
   - unitary_shimura.normalized_induction_stages
 lean:
   modules:
-    - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCentralCharacterUnitarity
+    - LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.SplitCentralCharacterUnitarity
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCentralPrincipalSeries
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitCentralFactor
     - LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviSplitSeriesTransport

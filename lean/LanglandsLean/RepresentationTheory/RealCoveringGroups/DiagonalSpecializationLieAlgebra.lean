@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.DiagonalCartanWeights
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.DiagonalCartanWeights
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecializationKernelLieAlgebra
 
 /-!

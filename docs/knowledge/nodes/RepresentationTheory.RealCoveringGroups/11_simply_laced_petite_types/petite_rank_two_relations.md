@@ -5,6 +5,7 @@ kind: lemma
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.petite_rotation_differential
@@ -22,7 +23,7 @@ lean:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRankTwoRelations
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairSign
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ProductWeylSign
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.RootChambers
+  - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.RootChambers
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteRootPlanes
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteCompactLinearAction
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteSimplyLacedRankTwo

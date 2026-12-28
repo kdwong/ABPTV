@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDSpinCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ActualNormalizerMultiplicity
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.ActualNormalizerMultiplicity
 
 /-! # The actual compact normalizer in the split spin cover -/
 

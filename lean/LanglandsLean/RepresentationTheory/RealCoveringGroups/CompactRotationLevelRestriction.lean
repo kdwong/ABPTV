@@ -1,6 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactTypeLevel
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactTypeLevel
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SmoothRepresentationRestriction
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.SmoothRepresentationRestriction
 
 /-! # The spectral level of the restricted compact representation -/
 

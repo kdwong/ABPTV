@@ -27,6 +27,7 @@ else:
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 TOPIC = "RepresentationTheory.RealCoveringGroups"
+HC_TOPIC = "RepresentationTheory.HarishChandra"
 HONG_KONG = timezone(timedelta(hours=8), "HKT")
 def section_key(folder: str) -> str:
     """Group supporting entries by paper number, independently of folder names."""
@@ -47,8 +48,11 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
     sections["0"] = "General prerequisites (this catalogue only)"
     entries, identities, digest = [], set(), sha256()
     for area in ("nodes", "staged"):
-        folder = knowledge / area / TOPIC
-        for path in sorted(folder.rglob("*.md")):
+        # The general results retain their paper sections under HarishChandra.
+        # Its independent subject entries have no ABPTV section number.
+        paths = list((knowledge / area / TOPIC).rglob("*.md"))
+        paths.extend((knowledge / area / HC_TOPIC).glob("[0-9][0-9]_*/**/*.md"))
+        for path in sorted(paths):
             if path.name == "topics.md":
                 continue
             raw = path.read_bytes()
@@ -63,8 +67,8 @@ def read_entries(root: Path) -> tuple[list[dict], dict[str, str], str]:
             if metadata["id"] in identities:
                 raise ValueError(f"Duplicate mathematical identity: {metadata['id']}")
             identities.add(metadata["id"])
-            relative = path.relative_to(folder)
-            folder_name = relative.parts[0] if len(relative.parts) > 1 else "other"
+            _, *folders, _ = path.relative_to(knowledge / area).parts
+            folder_name = folders[0] if folders else "other"
             section = section_key(folder_name)
             sections.setdefault(section, "Other entries" if section == "other" else
                                 folder_name.replace("_", " "))

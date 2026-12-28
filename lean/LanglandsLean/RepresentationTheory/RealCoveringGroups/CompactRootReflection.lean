@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootTriple
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupAdjointCubic
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupAdjointCubic
 
 /-!
 # Compact-root reflections in the original identity component

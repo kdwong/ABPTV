@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CartanDecomposition
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieGroupDifferential
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.CartanDecomposition
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieGroupDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.Notation
 import Mathlib.Topology.Homotopy.Lifting
 

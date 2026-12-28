@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialAdjointCubic
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ExponentialAdjointCubic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 

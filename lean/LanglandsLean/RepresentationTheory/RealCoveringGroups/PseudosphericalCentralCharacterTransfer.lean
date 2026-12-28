@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOccurrenceBijection
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactOccurrenceBijection
 
 /-!
 # The central-character comparison in Proposition 5.6(4)

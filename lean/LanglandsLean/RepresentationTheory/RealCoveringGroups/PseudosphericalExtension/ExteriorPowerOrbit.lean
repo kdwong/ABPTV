@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalExtension.ProjectiveOrbit
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.ProjectiveOrbit
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration

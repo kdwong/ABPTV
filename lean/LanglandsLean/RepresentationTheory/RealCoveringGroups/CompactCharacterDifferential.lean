@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInductionStages
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PeriodicCompactSpectrum
 
 /-!

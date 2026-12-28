@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactRootBasis
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.CompactRootBasis
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootSubspaceCompactAdjoint
 
 /-! # A self-centralizing span of strongly orthogonal compact root generators -/

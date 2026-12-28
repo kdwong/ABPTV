@@ -2,7 +2,7 @@
 
 [Section overview](../topics.md)
 
-- [Detection of unitarity by compact types](unitarity_detection.md) — definition formalized.
+- [Detection of unitarity by compact types](../../../RepresentationTheory.HarishChandra/13_intertwining_operators/03_positivity/unitarity_detection.md) — definition formalized.
 - [Normalized rank-one intertwining operators and their scalars](normalized_rank_one_scalars.md) — proved; Lemma 13.13, including the original joint intertwiner and all scalar families.
 
 - [Simple intertwining operators on petite compact types](petite_simple_intertwiner.md) — proved; Proposition 13.18.

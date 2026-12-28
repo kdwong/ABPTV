@@ -5,6 +5,7 @@ kind: proposition
 status: proved
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.imaginary_parameter_centralizer
@@ -16,9 +17,9 @@ lean:
   repository: langlands
   modules:
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryParameterGroupCentralizer
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryDominance
+  - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.OriginalImaginaryDominance
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviRankOneRestriction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactWeylRepresentatives
+  - LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.CompactWeylRepresentatives
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.ExponentialSubgroupDifferentialImage
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringExponentialFactors
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalLeviFactorSubgroupImages

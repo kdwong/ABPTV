@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieRegularity
 import LieGroups.LinearLieAlgebra
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpecialOrthogonalConnected
 import Mathlib.Algebra.Lie.Classical

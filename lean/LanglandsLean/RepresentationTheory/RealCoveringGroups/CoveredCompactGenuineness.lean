@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.QuotientRepresentationIrreducibility
+import LanglandsLean.RepresentationTheory.HarishChandra.Modules.QuotientRepresentationIrreducibility
 
 /-! Genuineness under restriction to the finite Cartan. -/
 

@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalIdealCompactRotations
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactImaginaryRootReflection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NoncompactRootSum
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.NoncompactRootSum
 
 /-!
 # Original compact root reflections in an ideal

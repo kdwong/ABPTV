@@ -1,5 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactOccurrenceBijection
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.InfinitesimalCharacters
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactOccurrenceBijection
+import LanglandsLean.RepresentationTheory.HarishChandra.InfinitesimalCharacters.InfinitesimalCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CentralDoubleCover
 
 /-! # The classes at the specified infinitesimal character -/

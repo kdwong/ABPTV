@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootGeometry
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.OriginalSimpleRootGeometry
 
 /-!
 # The original simple-root generator preserves the other positive roots

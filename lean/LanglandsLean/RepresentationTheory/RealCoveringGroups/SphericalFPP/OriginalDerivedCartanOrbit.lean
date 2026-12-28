@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexifiedRootEquiv
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexifiedRootEquiv
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.WeylOperators
 
 /-! # Extending the real Cartan reflection to its complexification -/

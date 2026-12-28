@@ -1,5 +1,5 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalRotationDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactConvolutionFiniteVectors
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactPicture.CompactConvolutionFiniteVectors
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.EvenSineKernelReflection
 
 /-!

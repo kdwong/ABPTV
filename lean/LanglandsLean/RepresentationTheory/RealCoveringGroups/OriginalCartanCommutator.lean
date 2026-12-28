@@ -2,7 +2,7 @@ import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalMetaplectic
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalRootEndpointComparison
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCompactCartanFromInvolution
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CoveringCartanCenterFactors
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.RationalRootPairingSpan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.RationalRootPairingSpan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.RootPairingMetaplecticParity
 
 /-! # The real Hilbert symbol on the original split Cartan

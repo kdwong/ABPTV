@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactIrreducibleRange
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactIrreducibleRange
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeACompactCayleyAtlas
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeDTableFour
 

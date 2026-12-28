@@ -1,4 +1,5 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.FiniteRepresentationLieDifferential
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.LinearRankOneIntegration
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.FiniteRepresentationLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.UnitsAlgebraDifferential
 
 /-!

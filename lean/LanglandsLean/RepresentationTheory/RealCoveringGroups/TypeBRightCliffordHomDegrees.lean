@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.CliffordNormalizerHom
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SpinCliffordDegreeSumRepresentation
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.MultiplicityTensorDirectSum
+import LanglandsLean.RepresentationTheory.HarishChandra.KTypes.MultiplicityTensorDirectSum
 
 /-! The complementary-degree decomposition of the right spin Hom. -/
 

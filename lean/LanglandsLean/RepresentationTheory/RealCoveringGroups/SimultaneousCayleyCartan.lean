@@ -1,4 +1,4 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ComplexSplitCartan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ComplexSplitCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.SelfCentralizingCompactRoots
 
 /-! # The real Cartan after simultaneous Cayley conjugation -/

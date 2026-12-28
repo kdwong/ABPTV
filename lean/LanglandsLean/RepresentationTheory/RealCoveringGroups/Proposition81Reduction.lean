@@ -1,8 +1,10 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalSimpleRootParameterCoordinates
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
 import Mathlib.Algebra.Pointwise.Stabilizer
 import LanglandsLean.AlgebraicGroups.RootData.DynkinComponentTransport
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.ImaginaryLeviCartan
+import LanglandsLean.RepresentationTheory.HarishChandra.RootSystems.ImaginaryLeviCartan
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.LeviLinearFactorComparison
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalImaginaryDominance
+import LanglandsLean.RepresentationTheory.HarishChandra.WeylGroups.OriginalImaginaryDominance
 
 /-! # The deductions in Proposition 8.1 from the two Levi comparisons -/
 

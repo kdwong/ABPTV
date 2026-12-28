@@ -5,6 +5,7 @@ kind: definition
 status: formalized
 primary_topic: RepresentationTheory.RealCoveringGroups
 topics:
+- RepresentationTheory.HarishChandra
 - RepresentationTheory.RealCoveringGroups
 uses:
 - unitary_shimura.notation
@@ -21,11 +22,11 @@ source:
 lean:
   repository: langlands
   modules:
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityWeylAction
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityPrincipalSeries
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerIsotypicMultiplicity
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizerMultiplicityDuality
-  - LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactMultiplicityIrreducibility
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityWeylAction
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityPrincipalSeries
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerIsotypicMultiplicity
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.NormalizerMultiplicityDuality
+  - LanglandsLean.RepresentationTheory.HarishChandra.KTypes.CompactMultiplicityIrreducibility
   - LanglandsLean.RepresentationTheory.RealCoveringGroups.PetiteClassEquivalence
   declarations:
   - Langlands.RealCoveringGroups.CompactMultiplicity

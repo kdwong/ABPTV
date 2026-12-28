@@ -1,6 +1,6 @@
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.AssociatedCartanCharacters
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.PseudosphericalCharacterAction
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.NormalizedInductionStages
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.NormalizedInductionStages
 
 /-! # Tensoring by the associated pseudospherical character
 

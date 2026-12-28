@@ -1,9 +1,9 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.LieRegularity
+import LanglandsLean.RepresentationTheory.HarishChandra.LieGroups.LieRegularity
 import LieGroups.GraphIntegrationLocalDiffeomorph
 import LieGroups.HomomorphismUniqueness
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixGroupLieDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.MatrixInverseTransposeDifferential
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.CompactLieGroupImage
+import LanglandsLean.RepresentationTheory.HarishChandra.CompactGroups.CompactLieGroupImage
 
 /-! # The compact matrix subgroup of the reference group -/
 

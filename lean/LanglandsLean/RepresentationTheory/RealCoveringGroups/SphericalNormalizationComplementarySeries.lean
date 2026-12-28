@@ -1,5 +1,6 @@
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalInducingNormalization
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SphericalSurjectiveRealUnitarity
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.DistinguishedConstituentActions
+import LanglandsLean.RepresentationTheory.HarishChandra.Induction.SphericalInducingNormalization
+import LanglandsLean.RepresentationTheory.HarishChandra.HermitianForms.SphericalSurjectiveRealUnitarity
 
 /-!
 # The original complementary-series sets under the normalization identity

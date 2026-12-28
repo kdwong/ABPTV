@@ -1,5 +1,6 @@
+import LanglandsLean.RepresentationTheory.RealCoveringGroups.OriginalCoveringSubgroupDifferential
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.TypeADiagonalLieCartan
-import LanglandsLean.RepresentationTheory.RealCoveringGroups.SplitCartanPullback
+import LanglandsLean.RepresentationTheory.HarishChandra.CartanDecomposition.SplitCartanPullback
 import LanglandsLean.RepresentationTheory.RealCoveringGroups.OrthogonalIsotropicRootSpaces
 
 /-! # The diagonal Cartan of the full real matrix Lie algebra -/
