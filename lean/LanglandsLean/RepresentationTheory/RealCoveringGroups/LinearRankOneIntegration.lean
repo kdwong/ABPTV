@@ -120,7 +120,7 @@ attribute [local instance] LieRing.ofAssociativeRing
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [FiniteDimensional ℂ V]
 
-local instance linearIntegrationCompleteSpace : CompleteSpace V :=
+local instance rankOneIntegrationCompleteSpace : CompleteSpace V :=
   FiniteDimensional.complete ℂ V
 
 variable {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

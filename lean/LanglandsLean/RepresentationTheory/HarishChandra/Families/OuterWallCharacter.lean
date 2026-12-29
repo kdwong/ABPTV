@@ -1,4 +1,5 @@
 import LanglandsLean.RepresentationTheory.HarishChandra.Parabolics.WallSquare
+import LanglandsLean.RepresentationTheory.HarishChandra.Parabolics.WallCharacterInvariance
 import LanglandsLean.RepresentationTheory.HarishChandra.Induction.SplitTwist
 
 /-! # The character extending in the directions parallel to a relative wall -/
@@ -37,8 +38,9 @@ of the larger Levi. It vanishes on the compact Lie algebra.
 
 Blueprint: harish_chandra.outer_wall_character
 -/
-theorem WallDirection.outer_character (h : IsSplitFamily e A)
-    (he : ∀ X, e.b X = j.b (n.b X)) (hK : ∀ k X, Q.adjoint k X - X ∈ derivedSeries ℂ l 1) :
+theorem WallDirection.outer_character [HasCentralRadical ℂ l] (h : IsSplitFamily e A)
+    (he : ∀ X, e.b X = j.b (n.b X))
+    (hK : ∀ k z, Q.adjoint k (n.b (A z) - α z • n.b W.b) = n.b (A z) - α z • n.b W.b) :
     ∃ η : Ω → LieCharacter ℂ l,
       (∀ z k X, η z (Q.adjoint k X) = η z X) ∧ (∀ z U, η z (Q.embedding U) = 0) ∧
       ∀ z Y, η z Y = killingForm ℂ g (e.b (A z)) (j.b Y) -
@@ -69,6 +71,7 @@ theorem WallDirection.outer_character (h : IsSplitFamily e A)
     change F z ⁅X,Y⁆ = ⁅F z X,F z Y⁆
     rw [hd z _ hh,Ring.lie_def,mul_comm,sub_self]⟩
   refine ⟨η,fun z k X ↦ ?_,hk,hf⟩
-  exact sub_eq_zero.mp ((map_sub (F z) _ _).symm.trans (hd z _ (hK k X)))
+  exact W.character_invariance z (α z) r₀ (F z)
+    (fun Y ↦ by rw [hf,he]) (hd z) (fun k ↦ hK k z) k X
 
 end Langlands.HarishChandra.Parabolic

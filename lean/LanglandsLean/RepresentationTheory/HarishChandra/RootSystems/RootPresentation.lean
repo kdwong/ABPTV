@@ -75,10 +75,14 @@ theorem CartanRootData.presentation [HasCentralRadical ℂ g]
     rw [← C.hi]
     change positivePart (E δ) = Submodule.span ℂ (LinearMap.range i.toLinearMap : Set g)
     rw [Submodule.span_eq,hp]
-  have hl (Y) (hy : ⁅E δ,Y⁆ = 0) : ⁅e.b a,Y⁆ = 0 := by
+  have hl (Y : g) (hy : ⁅E δ,Y⁆ = 0) : ⁅e.b a,Y⁆ = 0 := by
     rw [h₁] at hy
     rw [← C.h₀]
     exact C.interior_centralizer hδ hy C.x
+  have hX (j : I) : ∃ Y, A.j Y = V j - P.embedding (z j) ∧
+      A.r Y ∈ U.incl.range.normalizer := by
+    obtain ⟨r,hp',h⟩ := hV j
+    exact ho.nonnegative_projection (E δ) U.incl hU hm hl hp' h
   refine ⟨{
     toCartanRootData := C
     H' := e.b T
@@ -103,9 +107,6 @@ theorem CartanRootData.presentation [HasCentralRadical ℂ g]
     compact := M'
     orthogonal := horth
     hadapt := hA
-    hX := ?_ },rfl,he,rfl⟩
-  intro j
-  obtain ⟨r,hp',h⟩ := hV j
-  exact ho.nonnegative_projection (E δ) U.incl hU hm hl hp' h
+    hX := hX },rfl,he,rfl⟩
 
 end Langlands.RealCoveringGroups.StandardIntegral

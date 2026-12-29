@@ -1,5 +1,6 @@
 import LanglandsLean.RepresentationTheory.HarishChandra.Induction.ComponentSphericalMultiplicity
 import LanglandsLean.RepresentationTheory.HarishChandra.Induction.ComponentPrincipalSeriesRestriction
+import TauCeti.Geometry.Lie.AutomaticSmoothness
 
 /-!
 # The scalar principal series for the original compact component character

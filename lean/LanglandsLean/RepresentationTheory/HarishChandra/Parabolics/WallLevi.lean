@@ -56,7 +56,7 @@ structure WallLevi (U : Splitting e₀ p) (U' : Splitting e₀ q)
   W : WallDirection e n D α
   opposite : Opposite B B' W.b
   stabilizer : ∀ k, Q.adjoint k (n.b W.b) = n.b W.b → ∃ h, k = n.i h
-  abelianization : ∀ k X, Q.adjoint k X - X ∈ derivedSeries ℂ l 1
+  fixed : ∀ k z, Q.adjoint k (n.b (D z) - α z • n.b W.b) = n.b (D z) - α z • n.b W.b
   cartan : ∃ s : Submodule ℂ l, (∀ X, ∃ Z Y, Y ∈ s ∧ X = Q.embedding Z + Y) ∧
     ∀ Y ∈ s, ∀ X ∈ s, ∃ Z, ⁅Y,X⁆ = Q.embedding Z
 

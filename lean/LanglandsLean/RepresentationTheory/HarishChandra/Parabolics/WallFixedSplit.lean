@@ -34,21 +34,9 @@ theorem WallLevi.fixed_wall (F : WallLevi.{u} U U' D α)
     P.adjoint k (e₀.b (D z)) = e₀.b (D z) := by
   rcases F with @⟨H,grp,l,ring,alg,red,Q,compactRed,e,n,a,ar,aa,A,b,br,ba,B,b',br',ba',
     B',he,hi,hi',W,ho,hs,hK,hθ⟩
-  have := Q.finite
   obtain ⟨h,rfl⟩ := hk
-  have hc (Y : l) : ⁅n.b (D z),Y⁆ = 0 := by
-    have hh := W.transverse z Y
-    rwa [hz,zero_smul,sub_zero] at hh
-  have hc' : Q.adjoint h (n.b (D z)) - n.b (D z) ∈ center ℂ l := by
-    intro X
-    rw [← lie_skew,sub_lie,hc,sub_zero]
-    have hh := congrArg (Q.adjoint h) (hc (Q.adjoint h⁻¹ X))
-    rw [Q.map_lie,← Module.End.mul_apply,← map_mul,mul_inv_cancel,map_one,
-      Module.End.one_apply,map_zero] at hh
-    rw [hh,neg_zero]
-  have hd : Q.adjoint h (n.b (D z)) - n.b (D z) ∈ center ℂ l ⊓ derivedSeries ℂ l 1 :=
-    ⟨hc',hK h _⟩
-  rw [TauCeti.center_inf_derivedSeries_eq_bot ℂ l,LieSubmodule.mem_bot,sub_eq_zero] at hd
+  have hd := hK h z
+  rw [hz,zero_smul,sub_zero] at hd
   change P.adjoint (e.i h) (e₀.b (D z)) = _
   rw [he,e.equivariant,hd]
 
